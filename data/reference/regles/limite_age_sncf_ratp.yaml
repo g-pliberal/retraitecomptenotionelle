@@ -27,7 +27,30 @@ versions:
     1954, qui la créent en appliquant aux deux entreprises l'article 5 du décret n° 53-711 ;
     les règlements de retraite d'avant, que l'index ne porte pas, ne sont pas lus
   fiabilite: faible
-  textes: []
+  textes:
+  - id: LEGIARTI000006501741
+    article: décret n° 53-711 du 9 août 1953, article 5
+    reference: >-
+      Journal officiel du 10 août 1953 (JORFTEXT000000847493), p. 7055, lu au
+      fac-similé ; dans l'index LEGI. Il interdit la mise à la retraite d'office avant
+      la limite des fonctionnaires civils et renvoie l'adaptation à des règlements :
+      il ne fixe lui-même aucune limite aux agents
+    en_vigueur: 1953-09-01
+    publie_le: 1953-08-10
+    citation: >-
+      « A compter du 1er septembre 1953, les personnels appartenant aux entreprises et
+      organismes visés au titre II de la loi du 17 août 1948 et tributaires de régimes
+      particuliers ou spéciaux qui occupent des emplois dont la nature n'est pas
+      susceptible d'entraîner une usure prématurée de l'organisme ou n'est pas
+      subordonnée à des qualités physiques déterminées, et qui remplissent les
+      conditions exigées pour l'ouverture du droit à pension d'ancienneté, ne pourront
+      solliciter leur mise à la retraite avant l'âge auquel les agents de l'Etat peuvent
+      prétendre à pension d'ancienneté, ni être mis d'office à la retraite avant d'avoir
+      atteint la limite d'âge applicable aux fonctionnaires civils de l'Etat, sauf s'ils
+      sont invalides ou font montre d'insuffisance professionnelle. Des mesures
+      d'adaptation seront prises avant le 31 octobre 1953 par des règlements
+      d'administration publique »
+    lu_le: 2026-12-06
   bornes:
     age_atteint: [null, 1954-01-11]
   contenu:

@@ -97,12 +97,85 @@ versions:
 - id: decret_du_24_fevrier_1975
   statut: lue
   textes:
-  - {id: LEGIARTI000006760610, article: 72-2, en_vigueur: 1975-02-28}
-  - {id: LEGIARTI000006760674, article: 72-3, en_vigueur: 1975-02-28}
-  - {id: LEGIARTI000006742678, article: L. 351-13, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006749374, article: R. 351-31, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006749377, article: R. 351-32, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006750048, article: R. 351-33, en_vigueur: 1986-12-01}
+  - id: LEGIARTI000006760610
+    article: 72-2
+    en_vigueur: 1975-02-28
+    citation: >-
+      « La majoration pour conjoint à charge prévue à l'article L. 339 du code de la
+      sécurité sociale est attribuée lorsque le conjoint du titulaire : 1 - A atteint
+      l'âge de soixante-cinq ans ou soixante ans en cas d'inaptitude au travail ; 2 - Ne
+      bénéficie pas d'une pension, allocation ou rente acquise au titre de l'assurance
+      vieillesse ou de l'assurance invalidité en vertu d'un droit propre ou du chef d'un
+      précédent conjoint ; 3 - Ne dispose pas de ressources personnelles qui
+      excéderaient, si elles étaient augmentées du montant intégral de la majoration, le
+      chiffre limite de ressources fixé pour l'attribution de l'allocation aux vieux
+      travailleurs salariés aux personnes seules. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006760674
+    article: 72-3
+    en_vigueur: 1975-02-28
+    citation: >-
+      « La majoration pour conjoint à charge est accordée pour son montant intégral aux
+      titulaires d'une pension de vieillesse substituée à une pension d'invalidité et
+      aux titulaires d'une pension correspondant à une durée d'assurance d'au moins
+      trente-sept ans et demi (soit 150 trimestres). Lorsque cette durée d'assurance est
+      inférieure à trente-sept ans et demi la majoration est réduite à autant de 150°
+      que la pension rémunère de trimestres d'assurance »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006742678
+    article: L. 351-13
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La pension prévue aux articles L. 351-1 et L. 351-8 est assortie d'une
+      majoration lorsque le conjoint à charge du titulaire atteint l'âge fixé par décret
+      en Conseil d'Etat et n'est pas bénéficiaire d'un avantage au titre d'une
+      législation de sécurité sociale. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006749374
+    article: R. 351-31
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La majoration pour conjoint à charge prévue à l'article L. 351-13 est attribuée
+      lorsque le conjoint du titulaire : 1°) a atteint l'âge de soixante-cinq ans ou
+      soixante ans en cas d'inaptitude au travail ; 2°) ne bénéficie pas d'une pension,
+      allocation ou rente acquise au titre de l'assurance vieillesse ou de l'assurance
+      invalidité en vertu d'un droit propre ou du chef d'un précédent conjoint ; 3°) ne
+      dispose pas de ressources personnelles qui excéderaient, si elles étaient
+      augmentées du montant intégral de la majoration, le chiffre limite de ressources
+      fixé pour l'attribution de l'allocation aux vieux travailleurs salariés aux
+      personnes seules. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006749377
+    article: R. 351-32
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La majoration pour conjoint à charge est accordée pour son montant intégral aux
+      titulaires d'une pension de vieillesse substituée à une pension d'invalidité et
+      aux titulaires d'une pension correspondant à une durée d'assurance d'au moins 150
+      trimestres accomplie dans le régime général de sécurité sociale. Lorsque cette
+      durée d'assurance est inférieure à 150 trimestres, la majoration est réduite à
+      autant de cent cinquantièmes que la pension rémunère de trimestres d'assurance »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006750048
+    article: R. 351-33
+    en_vigueur: 1986-12-01
+    citation: >-
+      « La majoration pour conjoint à charge est due à compter de la date d'entrée en
+      jouissance de la pension, si à cette date les conditions d'attribution sont
+      remplies. »
+    lu_le: 2026-12-06
+  - id: JORFTEXT000000856065
+    reference: >-
+      décret n° 76-559 du 25 juin 1976 fixant le montant de divers avantages de
+      vieillesse et d'invalidité, article 1er, Journal officiel du 27 juin 1976, p.
+      3856, lu au fac-similé
+    en_vigueur: 1976-07-01
+    publie_le: 1976-06-27
+    citation: >-
+      « Art. 1er. — Sont portés à 4 000 F par an à compter du 1er juillet 1976 : […] Le
+      montant de la majoration pour conjoint à charge visée aux articles L. 339, L. 370
+      et L. 625 du code de la sécurité sociale »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006760674
   bornes:
     liquidation.date_effet: [1975-03-01, 2007-01-13]

@@ -69,9 +69,23 @@ versions:
     sans doute un artefact de consolidation, que la fiche ne suit pas
   fiabilite: faible
   textes:
-  - {id: LEGIARTI000006368228, article: 21, en_vigueur: 1965-09-12}
+  - id: LEGIARTI000006368228
+    article: 21
+    en_vigueur: 1965-09-12
+    citation: >-
+      « La jouissance de la pension est immédiate : […] 3° Pour les agents du sexe
+      féminin : a) Soit lorsque les intéressées sont mères de trois enfants vivants ou
+      décédés par faits de guerre »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000006368229, article: 21, en_vigueur: 1973-03-18, citation: "d'un enfant vivant âgé de plus de un an et atteint d'une invalidité égale ou supérieure à 80 p. 100"}
-  - {id: LEGIARTI000006368230, article: 21, en_vigueur: 1977-07-19}
+  - id: LEGIARTI000006368230
+    article: 21
+    en_vigueur: 1977-07-19
+    citation: >-
+      « La jouissance de la pension est immédiate : […] 3° Pour les agents du sexe
+      féminin : a) Soit lorsque les intéressées sont mères de trois enfants vivants ou
+      décédés par faits de guerre »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000006368231, article: 21, en_vigueur: 1977-12-31, citation: "Pour les agents du sexe féminin : a) Soit lorsqu'elles sont mères de trois enfants vivants"}
   bornes:
     liquidation.date_effet: [null, 1982-04-02]
@@ -94,14 +108,79 @@ versions:
 - id: code_de_1982
   statut: lue
   textes:
-  - {id: LEGIARTI000006362725, article: L. 24, en_vigueur: 1982-04-02}
-  - {id: LEGIARTI000006362726, article: L. 24, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006368232, article: 21, en_vigueur: 1982-04-02}
-  - {id: LEGIARTI000006368233, article: 21, en_vigueur: 1985-11-19}
-  - {id: LEGIARTI000006368234, article: 21, en_vigueur: 1989-03-03}
-  - {id: LEGIARTI000006400890, article: 25, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006781493, article: 21, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006758610, article: 66, en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362725
+    article: L. 24
+    en_vigueur: 1982-04-02
+    citation: >-
+      « I. - La jouissance de la pension civile est immédiate : […] 3° Pour les femmes
+      fonctionnaires : a) Soit lorsqu'elles sont mères de trois enfants vivants ou
+      décédés par faits de guerre ou d'un enfant vivant âgé de plus d'un an et atteint
+      d'une invalidité égale ou supérieure à 80 %. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006362726
+    article: L. 24
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - La liquidation de la pension intervient : […] 3° Pour les femmes
+      fonctionnaires : a) Soit lorsqu'elles sont mères de trois enfants vivants ou
+      décédés par faits de guerre ou d'un enfant vivant âgé de plus d'un an et atteint
+      d'une invalidité égale ou supérieure à 80 %. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006368232
+    article: 21
+    en_vigueur: 1982-04-02
+    citation: >-
+      « La jouissance de la pension est immédiate : […] 3° Pour les agents du sexe
+      féminin : a) Soit lorsqu'elles sont mères de trois enfants vivants ou décédés pour
+      faits de guerre ou d'un enfant vivant âgé de plus d'un an et atteint d'une
+      invalidité égale ou supérieure à 80 %. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006368233
+    article: 21
+    en_vigueur: 1985-11-19
+    citation: >-
+      « La jouissance de la pension est immédiate : […] 3° Pour les agents du sexe
+      féminin : a) Soit lorsqu'elles sont mères de trois enfants vivants ou décédés pour
+      faits de guerre ou d'un enfant vivant âgé de plus d'un an et atteint d'une
+      invalidité égale ou supérieure à 80 %. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006368234
+    article: 21
+    en_vigueur: 1989-03-03
+    citation: >-
+      « La jouissance de la pension est immédiate : […] 3° Pour les agents du sexe
+      féminin : a) Soit lorsqu'elles sont mères de trois enfants vivants ou décédés pour
+      faits de guerre ou d'un enfant vivant âgé de plus d'un an et atteint d'une
+      invalidité égale ou supérieure à 80 %. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006400890
+    article: 25
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - Les dispositions du I de l'article L. 24 du code des pensions civiles et
+      militaires de retraite s'appliquent aux fonctionnaires mentionnés à l'article 1er
+      du présent décret. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006781493
+    article: 21
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - La liquidation de la pension intervient : […] 3° Lorsque l'intéressé
+      remplit les conditions prévues au 3° du I de l'article L. 24 du code des pensions
+      civiles et militaires de retraite »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006758610
+    article: 66
+    en_vigueur: 2004-01-01
+    citation: >-
+      « II. - Jusqu'au 31 décembre 2008, est fixé comme indiqué dans le tableau suivant
+      le nombre de trimestres nécessaires pour obtenir le pourcentage maximum de la
+      pension civile ou militaire, par dérogation au premier alinéa du I de l'article L.
+      13 : I : Année au cours de laquelle sont réunies les conditions mentionnées au I
+      et au II de l'article L. 24 NOMBRE DE TRIMESTRES nécessaire pour obtenir le
+      pourcentage maximum de la pension civile ou militaire (art. L. 13) I : Jusqu'en
+      2003 ; 150 I : 2004 ; 152 »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006362725
   bornes:
     liquidation.date_effet: [1982-04-02, 2004-12-31]

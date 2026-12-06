@@ -211,8 +211,42 @@ versions:
 - id: anciens_combattants_1976
   statut: lue
   textes:
-  - {id: LEGIARTI000006381607, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 26 décembre 1975", en_vigueur: 1976-01-03}
+  - id: LEGIARTI000006381607
+    article: >-
+      arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 26 décembre 1975
+    en_vigueur: 1976-01-03
+    citation: >-
+      « L'allocation de retraite est normalement liquidée à l'âge de soixante-cinq ans.
+      Cependant elle peut faire l'objet d'une anticipation, au plus tôt à cinquante-cinq
+      ans. Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction ci-après : AGES COEFFICIENTS AGES COEFFICIENTS 55 ans 0,43 60 ans 0,78
+      56 ans 0,50 61 ans 0,83 57 ans 0,57 62 ans 0,88 58 ans 0,64 63 ans 0,92 59 ans
+      0,71 64 ans 0,96 Toutefois, ce coefficient de réduction n'est pas applicable : […]
+      3° Aux anciens combattants et prisonniers de guerre qui bénéficient d'une pension
+      de vieillesse du régime général de sécurité sociale ou du régime agricole des
+      assurances sociales liquidée entre soixante et soixante-cinq ans dans les
+      conditions prévues par la loi n° 73-051 du 21 novembre 1973 et par le décret n°
+      74-428 du 15 mai 1974. »
+    lu_le: 2026-12-06
   - {id: JORFTEXT000000453283, article: "arrêté du 26 décembre 1975, qui modifie les articles 11, 13, 16, 17, 19 à 22 et 25 de l'arrêté du 30 décembre 1970 (analyse du Journal officiel)", en_vigueur: 1976-01-03, publie_le: 1976-01-03}
+  - id: JORFTEXT000000329127
+    reference: >-
+      décret n° 74-428 du 15 mai 1974, article 1er, que l'article 16 de l'arrêté du 30
+      décembre 1970 vise : les âges des anciens combattants et prisonniers de guerre au
+      régime agricole ; Journal officiel du 16 mai 1974, p. 5242, lu au fac-similé
+    publie_le: 1974-05-16
+    citation: >-
+      « Les prestations de vieillesse visées aux décrets susmentionnés du 15 mai 1974,
+      versées aux travailleurs salariés et non salariés de l'agriculture qui sont anciens
+      combattants titulaires de la carte du combattant ou qui ont été détenus comme
+      prisonniers de guerre sont allouées, lorsque les intéressés en formulent la demande
+      avant l'âge de soixante-cinq ans, à partir de : Soixante-quatre ans pour ceux dont
+      la durée de captivité et des services militaires en temps de guerre a été de six à
+      dix-sept mois ; […] Soixante ans pour ceux dont la durée de captivité et des
+      services militaires en temps de guerre a été d'au moins cinquante-quatre mois et
+      pour les anciens prisonniers de guerre évadés justifiant d'une captivité d'au moins
+      six mois ou rapatriés pour maladie. »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006381607
   bornes:
     liquidation.date_effet: [1976-01-03, 1977-07-26]

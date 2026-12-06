@@ -92,7 +92,15 @@ versions:
   textes:
   - {id: LEGIARTI000006368224, article: 19, en_vigueur: 1965-09-12, citation: "Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant pour les trois premiers enfants et à 5 p. 100 par enfant au-delà du troisième, sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article 15"}
   - {id: LEGIARTI000006368225, article: 19, en_vigueur: 1977-12-31, citation: "Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant pour les trois premiers enfants et à 5 p. 100 par enfant au-delà du troisième, sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article 15"}
-  - {id: LEGIARTI000006766757, article: 11, en_vigueur: 1978-03-19}
+  - id: LEGIARTI000006766757
+    article: 11
+    en_vigueur: 1978-03-19
+    citation: >-
+      « V - Le taux de la majoration de la pension est fixé à 10 % de son montant pour
+      les trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le
+      montant de la pension majorée puisse excéder le montant des émoluments de base
+      déterminés à l'article 9. »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [1964-12-01, 1982-07-14]
   contenu:

@@ -33,7 +33,21 @@ versions:
     l'appliquaient à chaque administration depuis 1953 (décret n° 2004-1057, article 4)
     ne sont pas lus
   fiabilite: faible
-  textes: []
+  textes:
+  - id: LEGIARTI000006501739
+    article: décret n° 53-711 du 9 août 1953, article 3
+    reference: >-
+      Journal officiel du 10 août 1953 (JORFTEXT000000847493), p. 7055, lu au
+      fac-similé ; dans l'index LEGI
+    en_vigueur: 1953-09-01
+    publie_le: 1953-08-10
+    citation: >-
+      « Les fonctionnaires et agents des collectivités locales et, sous réserve
+      d'adaptations qui seront déterminées par des règlements d'administration publique,
+      les personnels ouvriers affiliés au régime de retraite de la loi du 2 août 1949
+      seront soumis à des limites d'âge qui ne pourront être inférieures à celles des
+      fonctionnaires civils modifiées par les dispositions de l'article 1er ci-dessus. »
+    lu_le: 2026-12-06
   bornes:
     age_atteint: [null, 2004-10-07]
   contenu:

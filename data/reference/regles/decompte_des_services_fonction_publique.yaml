@@ -223,7 +223,14 @@ versions:
   textes:
   - {id: LEGIARTI000006362923, article: R. 26, en_vigueur: 1964-12-01, citation: "Dans le décompte final des annuités liquidables, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois. La fraction de semestre inférieure à trois mois est négligée"}
   - {id: LEGIARTI000006766751, article: 7, en_vigueur: 1965-10-02, citation: "Dans le décompte final des annuités liquidables, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois. La fraction de semestre inférieure à trois mois est négligée"}
-  - {id: LEGIARTI000006368207, article: 14, en_vigueur: 1985-11-19}
+  - id: LEGIARTI000006368207
+    article: 14
+    en_vigueur: 1985-11-19
+    citation: >-
+      « Dans le décompte final des annuités liquidables la fraction de semestre égale ou
+      supérieure à trois mois est comptée pour six mois, la fraction de semestre
+      inférieure à trois mois est négligée. »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006362923
   bornes:
     liquidation.date_effet: [1967-12-27, 2004-01-01]

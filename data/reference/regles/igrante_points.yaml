@@ -83,6 +83,24 @@ versions:
   - {id: JORFTEXT000000847862, reference: "arrêté du 12 janvier 1967 modifiant l'arrêté du 17 février 1960, analyse seule", publie_le: 1967-01-20}
   - {id: JORFTEXT000000869583, reference: "décret n° 68-1029 du 26 novembre 1968 modifiant l'article 2, alinéa 4 (taux), au fac-similé du Journal officiel du 27 novembre 1968", publie_le: 1968-11-27, lu_le: 2026-11-29}
   - {id: JORFTEXT000000486546, reference: "décret n° 59-1569 du 31 décembre 1959, au fac-similé du Journal officiel du 6 janvier 1960 : article 2 dans sa rédaction d'origine (1 % et 1,5 %)", publie_le: 1960-01-06, lu_le: 2026-11-29}
+  - id: JORFTEXT000000876792
+    reference: >-
+      décret n° 67-65 du 12 janvier 1967 portant modification du décret n° 59-1569,
+      articles 3 et 4, Journal officiel du 20 janvier 1967, p. 795 et 796, lu au
+      fac-similé
+    publie_le: 1967-01-20
+    en_vigueur: 1966-01-01
+    citation: >-
+      « Art. 3. — L'article 2 du décret du 31 décembre 1959 est complété par l'alinéa
+      suivant : « Toutefois, en cas de congé accordé pour cause de maladie, de maternité
+      ou d'accident du travail, des points de retraite gratuits sont attribués aux
+      bénéficiaires du régime dans les conditions fixées par un arrêté du ministre de
+      l'économie et des finances et du ministre des affaires sociales ». La présente
+      disposition est applicable aux arrêts intervenant à partir du 1er janvier 1966.
+      Art. 4. — L'article 8 du décret du 31 décembre 1959 est abrogé et remplacé par
+      l'article 8 suivant : « Les dispositions du présent décret prennent effet à compter
+      du 1er janvier 1960. »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006368165
   bornes:
     revenu.annee: [1960-01-01, 1971-01-01]

@@ -48,7 +48,15 @@ versions:
   textes:
   - {id: LEGIARTI000006367430, article: 17, en_vigueur: 1990-12-02, citation: "A partir du 1er janvier 1991, les sapeurs-pompiers professionnels bénéficient de la prise en compte de l'indemnité de feu pour le calcul de la pension de retraite ainsi que pour les retenues pour pension"}
   - {id: LEGIARTI000006368215, article: 15 bis, en_vigueur: 1991-09-24, citation: "proportion du montant de l'indemnité de feu fixée à deux quinzièmes pour chacune des années 1991 et 1992 et à un quinzième pour chacune des onze années suivantes"}
-  - {id: LEGIARTI000006400880, article: 18, en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006400880
+    article: 18
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les indices servant pour la liquidation des pensions de retraite des
+      sapeurs-pompiers et de leurs ayants cause qui ont exercé pendant au moins quinze
+      ans en qualité de sapeurs-pompiers professionnels sont majorés dans les conditions
+      prévues à l'article 17 de la loi du 28 novembre 1990 susvisée. »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006367430
   bornes:
     liquidation.date_effet: [1991-01-01, 2011-07-01]
