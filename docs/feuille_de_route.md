@@ -8501,15 +8501,14 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 bord (`docs/etat.md`, section 1) : vingt-deux parties prouvées depuis le seul
 texte, les deux filets faits, un contrôle Z3 sur GitHub. Le propriétaire a
 choisi le 6 décembre la traçabilité totale : chaque règle renvoie à son
-texte. Sur 1 546 versions de fiches, 768 citent leur texte mot à mot,
-222 datent leur lecture, 447 ne font que le nommer, 109 n'en ont aucun :
-510 citations ont été retrouvées dans l'index de la DILA. Reste à lire les
-textes que les fiches nomment sans en citer un passage, en commençant par
-ceux dont le Journal officiel est déjà téléchargé. Le propriétaire
+texte. 510 citations ont été retrouvées dans l'index de la DILA, puis les
+Journaux officiels déjà téléchargés lus : 61 textes de plus cités, aucun
+paramètre changé. Reste à trouver un texte aux 107 versions qui n'en ont
+aucun, en cherchant dans l'index de la DILA puis dans les fac-similés, et
+à citer les 436 qui nomment un article sans le citer. Le propriétaire
 décide encore si l'Agirc-Arrco se présume demandée avant le régime général.
-Lire `194/2026-12-06-inventaire-de-la-tracabilite.md`,
-`194/2026-12-06-citations-retrouvees-dans-l-index.md`, puis
-`194/2026-11-21-etape-b-les-filets.md`.
+Lire `194/2026-12-06-inventaire-de-la-tracabilite.md`, puis
+`194/2026-12-06-les-journaux-officiels-deja-telecharges.md`.
 
 **D'où elle vient.** Le 20 novembre 2026, le propriétaire : « j'ai
 l'impression qu'on tourne en rond en découvrant des problèmes par hasard »,
