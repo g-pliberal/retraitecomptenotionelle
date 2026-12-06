@@ -2608,9 +2608,15 @@ def _inventaire() -> list:
 
 def _gestionnaires() -> dict:
     """Les organismes qui gèrent les régimes, que la page Méthode joint à
-    l'inventaire : leur nom, et à qui chacun confie sa gestion (action 188)."""
+    l'inventaire : leur nom, et à qui chacun confie sa gestion (action 188) ;
+    leurs dates et leurs retraités, pour la page « Les caisses » (action 193)."""
+    from retraite_notionnelle.donnees.caisses_du_site import retraites_des_organismes
+
+    retraites = retraites_des_organismes(DONNEES)
     return {
-        code: {"nom": organisme.nom, "operateur": organisme.operateur}
+        code: {"nom": organisme.nom, "operateur": organisme.operateur,
+               "creation": organisme.creation, "fin": organisme.fin,
+               "retraites": retraites.get(code)}
         for code, organisme in charger_gestionnaires(DONNEES).items()
     }
 

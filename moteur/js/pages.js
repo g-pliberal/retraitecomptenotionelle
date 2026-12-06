@@ -16584,9 +16584,11 @@ ${table}`, "les-regimes");
 /**
  * Toutes les caisses, une ligne chacune (6 décembre 2026) : chaque organisme
  * du référentiel des gestionnaires, les régimes qu'il gère, de quand à quand,
- * et qui l'a repris. Les dates sont celles de ses régimes — la création du
- * plus ancien, l'extinction du dernier —, pas celles de l'organisme
- * lui-même, que le dépôt n'a pas encore ; tout est lu dans le paquet.
+ * et qui l'a repris. Ses dates sont les siennes quand le référentiel les
+ * porte, avec le texte qui le crée ou le supprime ; à défaut, celles de ses
+ * régimes — la création du plus ancien, l'extinction du dernier —, dites
+ * telles. Ses retraités sont ceux de l'enquête de la DREES, la démographie
+ * des caisses que le COR ne suit pas. Tout est lu dans le paquet.
  */
 function toutesLesCaisses(lignes, gestionnaires = {}) {
   const parCode = new Map(lignes.map((l) => [l.code, l]));
@@ -16602,23 +16604,43 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
       const absorbant = parCode.get(l.integre_dans);
       return absorbant ? absorbant.gestionnaires || [] : [];
     }))].filter((autre) => autre !== code);
-    return { code, siens, debut, fin, vivant, repreneurs };
+    const propre = gestionnaires[code] || {};
+    const creation = propre.creation ?? null;
+    const disparition = propre.fin ?? null;
+    return {
+      code, siens, repreneurs, creation, disparition,
+      debut: creation ? creation.annee : debut,
+      fin: disparition ? disparition.annee : fin,
+      vivant: disparition ? false : vivant,
+      parSesRegimes: !creation && !disparition && debut !== null,
+      retraites: propre.retraites ?? null,
+    };
   });
   rangees.sort((a, b) => (a.debut ?? 9999) - (b.debut ?? 9999)
     || nomDe(a.code).localeCompare(nomDe(b.code), "fr"));
+  const date = (annee, texte) => (annee === null ? "—" : String(annee))
+    + (texte ? ` <small>(${echapper(texte.texte)})</small>` : "");
+  const effectifs = (serie) => {
+    if (!serie || !serie.annees.length) return "—";
+    const n = serie.annees.length - 1;
+    const derniere = `${g.nombre(serie.retraites[n], 0)} en ${serie.annees[n]}`;
+    return n === 0 ? derniere
+      : `${derniere} <small>(${g.nombre(serie.retraites[0], 0)} en ${serie.annees[0]})</small>`;
+  };
   const corps = rangees.map((r) => [
     echapper(nomDe(r.code)),
     r.siens.map((l) => echapper(l.nom)).join(" ; ") || "—",
-    r.debut === null ? "—" : String(r.debut),
-    r.vivant ? "aujourd'hui" : (r.fin === null ? "—" : String(r.fin)),
+    date(r.debut, r.creation) + (r.parSesRegimes ? " <small>(dates de ses régimes)</small>" : ""),
+    r.vivant ? "aujourd'hui" : date(r.fin, r.disparition),
+    effectifs(r.retraites),
     r.repreneurs.map((autre) => echapper(nomDe(autre))).join(" ; ") || "—",
     gestionnaires[r.code]?.operateur ? echapper(nomDe(gestionnaires[r.code].operateur)) : "—",
   ]);
   const vivantes = rangees.filter((r) => r.vivant).length;
   const table = g.tableau(
-    ["Caisse", "Ses régimes", "Début", "Fin", "Reprise par", "Gestion confiée à"],
+    ["Caisse", "Ses régimes", "Début", "Fin", "Retraités (DREES)", "Reprise par", "Gestion confiée à"],
     corps,
-    ["", "texte long", "", "", "texte", "texte"],
+    ["", "texte long", "texte", "texte", "texte", "texte", "texte"],
     `Les ${rangees.length} caisses, de la plus ancienne à la plus récente`,
     true,
     rangees.map((r) => ({ "data-caisse": r.code })),
@@ -16627,9 +16649,12 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
   );
   return g.depliant(`Toutes les caisses : ${rangees.length}, dont ${vivantes} en activité`, `
 <p>Chaque caisse, chaque service ou fonds qui gère, ou a géré, un régime de
-retraite obligatoire. Les dates sont celles de ses régimes : la création du
-plus ancien, et la fin du dernier, quand tous se sont éteints ou ont été
-repris. « Reprise par » nomme la caisse qui sert depuis les droits.</p>
+retraite obligatoire. Ses dates sont les siennes, avec le texte qui la crée
+ou la supprime ; à défaut, celles de ses régimes : la création du plus ancien,
+et la fin du dernier, quand tous se sont éteints ou ont été repris. Ses
+retraités de droit direct sont ceux que l'enquête annuelle de la DREES auprès
+des caisses dénombre, de 2004 à 2024 : un polypensionné compte dans chacune
+de ses caisses. « Reprise par » nomme la caisse qui sert depuis les droits.</p>
 ${table}`, "toutes-les-caisses-depliant");
 }
 

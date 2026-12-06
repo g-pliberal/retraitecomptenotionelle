@@ -375,14 +375,73 @@ def test_chaque_caisse_du_referentiel_a_sa_ligne_et_ses_dates():
     _, corps = rendre("/caisses")
     rangees = _caisses_du_tableau(corps)
     assert set(rangees) == set(referentiel["gestionnaires"])
-    # Le RSI : ses régimes vont de 1979 (le régime complémentaire des
-    # artisans) à 2020, où le régime général les reprend, que la Cnav gère.
-    assert "1979" in rangees["rsi"] and "2020" in rangees["rsi"]
+    # Le RSI, l'organisme : créé en 2006 (ordonnance du 8 décembre 2005),
+    # supprimé en 2020 (loi du 30 décembre 2017, article 15), ses droits
+    # repris par le régime général, que la Cnav gère.
+    assert "2006" in rangees["rsi"] and "2020" in rangees["rsi"]
+    assert "1979" not in rangees["rsi"]
     assert "Caisse nationale d'assurance vieillesse" in rangees["rsi"]
     # La Cancava et l'Organic s'arrêtent en 2006, reprises par le RSI.
     assert "2006" in rangees["cancava"] and "RSI" in rangees["cancava"]
     # Une caisse vivante le dit.
     assert "aujourd'hui" in rangees["cnracl"] and "1945" in rangees["cnracl"]
+
+
+# Les dates propres des organismes, lues dans leurs textes : (code, création,
+# fin ou None, ce que le texte cité doit contenir).
+DATES_DES_ORGANISMES = [
+    ("cnav", 1967, None, "67-706"),
+    ("caisse_des_depots", 1816, None, "28 avril 1816"),
+    ("fspoeie", 1928, None, "21 mars 1928"),
+    ("cnracl", 1945, None, "45-993"),
+    ("agirc", 1947, 2019, "14 mars 1947"),
+    ("arrco", 1961, 2019, "8 décembre 1961"),
+    ("agirc_arrco", 2019, None, "17 novembre 2017"),
+    ("ircantec", 1971, None, "70-1277"),
+    ("ipacte", None, 1971, "70-1277"),
+    ("igrante", None, 1971, "70-1277"),
+    ("erafp", 2004, None, "2004-569"),
+    ("cnieg", 2005, None, "2004-803"),
+    ("crp_ratp", 2006, None, "2005-1635"),
+    ("cprp_sncf", 2007, None, "2007-730"),
+    ("crpcen", 1937, None, "12 juillet 1937"),
+    ("cnavpl", 1948, None, "48-101"),
+    ("cancava", 1948, 2006, "2005-1528"),
+    ("organic", 1948, 2006, "2005-1528"),
+    ("cnbf", 1948, None, "48-50"),
+    ("rsi", 2006, 2020, "2017-1836"),
+    ("cpsti", 2018, None, "2017-1836"),
+]
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_organisme_date_par_ses_textes_a_ses_propres_dates():
+    """Les dates de l'organisme, quand le dépôt les a, priment celles de ses
+    régimes, et la ligne cite le texte qui le crée ou le supprime ; les
+    autres gardent les dates de leurs régimes, et le disent."""
+    _, corps = rendre("/caisses")
+    rangees = _caisses_du_tableau(corps)
+    for code, creation, fin, texte in DATES_DES_ORGANISMES:
+        ligne = rangees[code]
+        if creation is not None:
+            assert str(creation) in ligne, (code, ligne)
+        assert (fin is None and "aujourd'hui" in ligne) or str(fin) in ligne, (code, ligne)
+        assert texte in ligne, (code, ligne)
+    # Le Crédit foncier n'a pas de dates à lui : celles de ses régimes, dites telles.
+    assert "dates de ses régimes" in rangees["credit_foncier"]
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_les_retraites_de_chaque_organisme_viennent_de_la_drees():
+    """La démographie des caisses que le COR ne suit pas : les retraités de
+    droit direct de l'enquête annuelle de la DREES (``effectifs_retraites.csv``),
+    à la dernière année publiée, et à la première."""
+    _, corps = rendre("/caisses")
+    rangees = _caisses_du_tableau(corps)
+    assert "28 968 en 2024" in rangees["cavimac"]
+    assert "30 623 en 2023" in rangees["cavimac"]
+    assert "62 155 en 2024" in rangees["fspoeie"]
+    assert "14 769 en 2024" in rangees["banque_de_france"]
 
 
 # -- Les réserves de chaque caisse, année par année (6 décembre 2026) ---------

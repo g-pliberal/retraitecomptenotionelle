@@ -253,3 +253,49 @@ def lire(racine: Path) -> dict[str, dict]:
             },
         }
     return caisses
+
+
+#: Les organismes du référentiel (``_gestionnaires.yaml``) et leurs codes dans
+#: ``effectifs_retraites.csv``, l'enquête annuelle de la DREES auprès des
+#: caisses : la démographie des caisses que le COR ne suit pas, la Cavimac ou
+#: le FSPOEIE, et de toutes les autres qu'elle dénombre (action 193,
+#: 6 décembre 2026). Une caisse que la DREES ne publie pas, une section de la
+#: CNAVPL par exemple, n'est pas ici.
+RETRAITES_DREES: dict[str, tuple[str, ...]] = {
+    "cnav": ("cnav",),
+    "msa": ("msa_salaries", "msa_exploitants"),
+    "agirc_arrco": ("agirc_arrco",),
+    "ircantec": ("ircantec",),
+    "etat": ("fonction_publique_etat_civile", "fonction_publique_etat_militaire"),
+    "cnracl": ("cnracl",),
+    "fspoeie": ("fspoeie",),
+    "erafp": ("erafp",),
+    "cprp_sncf": ("sncf",),
+    "crp_ratp": ("ratp",),
+    "cnieg": ("cnieg",),
+    "enim": ("enim",),
+    "crpcen": ("crpcen",),
+    "banque_de_france": ("banque_de_france",),
+    "cavimac": ("cavimac",),
+    "cpsti": ("rci_complementaire",),
+    "cnavpl": ("cnavpl",),
+    "cnbf": ("cnbf",),
+}
+
+
+def retraites_des_organismes(racine: Path) -> dict[str, dict[str, list[int]]]:
+    """Les retraités de droit direct de chaque organisme, aux années où la
+    DREES publie tous ses codes : la somme compte une fois par régime le
+    polypensionné, comme l'enquête."""
+    series: dict[str, dict[int, int]] = {}
+    for ligne in _lignes(racine / "reference" / "regimes" / "effectifs_retraites.csv"):
+        series.setdefault(ligne["caisse"], {})[int(ligne["annee"])] = int(float(ligne["effectifs"]))
+    lus = {}
+    for organisme, codes in RETRAITES_DREES.items():
+        annees = sorted(set.intersection(*(set(series.get(code, {})) for code in codes)))
+        if annees:
+            lus[organisme] = {
+                "annees": annees,
+                "retraites": [somme_ordonnee(series[code][a] for code in codes) for a in annees],
+            }
+    return lus

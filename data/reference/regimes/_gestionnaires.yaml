@@ -15,7 +15,10 @@
 #              lui-même (la Caisse des dépôts, pour la CNRACL ou l'Ircantec) ;
 #   collectif  vrai quand le code nomme un ensemble d'organismes (les caisses
 #              communales d'avant 1945, les caisses de chaque assemblée) ;
-#   note       ce qu'il faut savoir de plus.
+#   note       ce qu'il faut savoir de plus ;
+#   creation, fin  l'année où l'ORGANISME naît ou disparaît, et le texte qui
+#              le dit (`annee`, `texte`) — non celles de ses régimes, que la
+#              page prend à défaut (action 193, 6 décembre 2026).
 #
 # `tests/test_gestionnaires.py` tient le référentiel : chaque régime y nomme un
 # organisme, sauf ceux qu'il déclare un à un ; chaque organisme gère un régime
@@ -29,6 +32,7 @@ gestionnaires:
   # Salariés du privé, et l'outre-mer
   # ---------------------------------------------------------------------------
   cnav:
+    creation: {annee: 1967, texte: "Ordonnance n° 67-706 du 21 août 1967, qui crée la Caisse nationale d'assurance vieillesse des travailleurs salariés"}
     nom: Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite
     note: >-
       Elle gère la branche vieillesse du régime général : elle sert les
@@ -74,15 +78,20 @@ gestionnaires:
   # Complémentaires des salariés
   # ---------------------------------------------------------------------------
   agirc_arrco:
+    creation: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017, au 1er janvier 2019"}
     nom: Fédération Agirc-Arrco
     note: >-
       Les institutions de retraite complémentaire des groupes de protection
       sociale gèrent le régime pour elle, auprès des entreprises et des
       retraités.
   agirc:
+    creation: {annee: 1947, texte: "Convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947"}
+    fin: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017 : l'Agirc et l'Arrco fusionnent au 1er janvier 2019"}
     nom: Association générale des institutions de retraite des cadres (Agirc)
     note: Une fédération d'institutions, fondue dans l'Agirc-Arrco au 1er janvier 2019.
   arrco:
+    creation: {annee: 1961, texte: "Accord national interprofessionnel du 8 décembre 1961"}
+    fin: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017 : l'Agirc et l'Arrco fusionnent au 1er janvier 2019"}
     nom: Association des régimes de retraite complémentaire des salariés (Arrco)
     note: Une fédération d'institutions, fondue dans l'Agirc-Arrco au 1er janvier 2019.
   unirs:
@@ -93,10 +102,13 @@ gestionnaires:
       de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP
     collectif: true
   ipacte:
+    fin: {annee: 1971, texte: "Décret n° 70-1277 du 23 décembre 1970 : l'Ircantec la remplace au 1er janvier 1971"}
     nom: Institution de prévoyance des agents contractuels et temporaires de l'État (IPACTE)
   igrante:
+    fin: {annee: 1971, texte: "Décret n° 70-1277 du 23 décembre 1970 : l'Ircantec la remplace au 1er janvier 1971"}
     nom: Institution générale de retraite des agents non titulaires de l'État (IGRANTE)
   ircantec:
+    creation: {annee: 1971, texte: "Décret n° 70-1277 du 23 décembre 1970, au 1er janvier 1971"}
     nom: >-
       Institution de retraite complémentaire des agents non titulaires de
       l'État et des collectivités publiques (Ircantec)
@@ -122,19 +134,23 @@ gestionnaires:
       travailleurs salariés, que la loi du 14 mars 1941 (article 8) fait
       liquider par le secrétaire d'État au travail.
   caisse_des_depots:
+    creation: {annee: 1816, texte: "Loi du 28 avril 1816 sur les finances, articles 110 et suivants"}
     nom: Caisse des dépôts et consignations
     note: >-
       Elle gère des régimes en propre et, par mandat, pour d'autres
       organismes, par sa direction des politiques sociales.
   cnracl:
+    creation: {annee: 1945, texte: "Ordonnance n° 45-993 du 17 mai 1945"}
     nom: Caisse nationale de retraites des agents des collectivités locales (CNRACL)
     operateur: caisse_des_depots
   fspoeie:
+    creation: {annee: 1928, texte: "Loi du 21 mars 1928, qui institue le fonds et en confie la gestion à la Caisse des dépôts"}
     nom: >-
       Fonds spécial des pensions des ouvriers des établissements industriels
       de l'État (FSPOEIE)
     operateur: caisse_des_depots
   erafp:
+    creation: {annee: 2004, texte: "Décret n° 2004-569 du 18 juin 2004"}
     nom: Établissement de retraite additionnelle de la fonction publique (ERAFP)
     operateur: caisse_des_depots
   caisses_communales:
@@ -186,14 +202,18 @@ gestionnaires:
   # Régimes spéciaux
   # ---------------------------------------------------------------------------
   cprp_sncf:
+    creation: {annee: 2007, texte: "Décret n° 2007-730 du 7 mai 2007"}
     nom: Caisse de prévoyance et de retraite du personnel de la SNCF (CPRP SNCF)
   crp_ratp:
+    creation: {annee: 2006, texte: "Décret n° 2005-1635 du 26 décembre 2005, au 1er janvier 2006"}
     nom: Caisse de retraites du personnel de la RATP (CRP RATP)
   cnieg:
+    creation: {annee: 2005, texte: "Loi n° 2004-803 du 9 août 2004, article 16, au 1er janvier 2005"}
     nom: Caisse nationale des industries électriques et gazières (CNIEG)
   enim:
     nom: Établissement national des invalides de la marine (ENIM)
   crpcen:
+    creation: {annee: 1937, texte: "Loi du 12 juillet 1937"}
     nom: Caisse de retraite et de prévoyance des clercs et employés de notaires (CRPCEN)
   banque_de_france:
     nom: Caisse de réserve des employés de la Banque de France
@@ -249,14 +269,21 @@ gestionnaires:
   # Artisans, commerçants et indépendants
   # ---------------------------------------------------------------------------
   cancava:
+    creation: {annee: 1948, texte: "Loi n° 48-101 du 17 janvier 1948"}
+    fin: {annee: 2006, texte: "Ordonnance n° 2005-1528 du 8 décembre 2005 : le RSI la reprend au 1er juillet 2006"}
     nom: >-
       Caisse autonome nationale de compensation de l'assurance vieillesse
       artisanale (CANCAVA)
   organic:
+    creation: {annee: 1948, texte: "Loi n° 48-101 du 17 janvier 1948"}
+    fin: {annee: 2006, texte: "Ordonnance n° 2005-1528 du 8 décembre 2005 : le RSI la reprend au 1er juillet 2006"}
     nom: Organisation autonome nationale de l'industrie et du commerce (ORGANIC)
   rsi:
+    creation: {annee: 2006, texte: "Ordonnance n° 2005-1528 du 8 décembre 2005, au 1er juillet 2006"}
+    fin: {annee: 2020, texte: "Loi n° 2017-1836 du 30 décembre 2017, article 15 : supprimé au 1er janvier 2020, après deux ans de transition"}
     nom: Caisse nationale du régime social des indépendants (RSI)
   cpsti:
+    creation: {annee: 2018, texte: "Loi n° 2017-1836 du 30 décembre 2017, article 15"}
     nom: Conseil de la protection sociale des travailleurs indépendants (CPSTI)
     operateur: cnav
     note: >-
@@ -268,6 +295,7 @@ gestionnaires:
   # Professions libérales
   # ---------------------------------------------------------------------------
   cnavpl:
+    creation: {annee: 1948, texte: "Loi n° 48-101 du 17 janvier 1948"}
     nom: Caisse nationale d'assurance vieillesse des professions libérales (CNAVPL)
     note: Ses dix sections professionnelles gèrent pour elle le régime de base.
   carmf:
@@ -304,4 +332,5 @@ gestionnaires:
       Caisse de retraite de l'enseignement, des arts appliqués, du sport et
       du tourisme (CREA)
   cnbf:
+    creation: {annee: 1948, texte: "Loi n° 48-50 du 12 janvier 1948"}
     nom: Caisse nationale des barreaux français (CNBF)

@@ -3319,6 +3319,19 @@ class Gestionnaire:
     operateur: str | None = None
     collectif: bool = False
     note: str = ""
+    #: L'année où l'organisme naît, et le texte qui le crée ; ``None`` quand
+    #: le dépôt ne l'a pas (la page prend alors les dates de ses régimes).
+    creation: dict | None = None
+    #: L'année où il disparaît, et le texte qui le supprime.
+    fin: dict | None = None
+
+
+def _date_d_organisme(chemin: Path, code: str, valeur) -> dict | None:
+    if valeur is None:
+        return None
+    if set(valeur) != {"annee", "texte"}:
+        raise ValueError(f"{chemin.name} / {code} : une date porte `annee` et `texte`")
+    return {"annee": int(valeur["annee"]), "texte": " ".join(str(valeur["texte"]).split())}
 
 
 def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
@@ -3326,7 +3339,7 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
     chemin = racine / "reference" / "regimes" / "_gestionnaires.yaml"
     organismes: dict[str, Gestionnaire] = {}
     for code, champs in (charger_yaml(chemin).get("gestionnaires") or {}).items():
-        inconnus = set(champs) - {"nom", "operateur", "collectif", "note"}
+        inconnus = set(champs) - {"nom", "operateur", "collectif", "note", "creation", "fin"}
         if inconnus:
             raise ValueError(f"{chemin.name} / {code} : champs inconnus {sorted(inconnus)}")
         organismes[str(code)] = Gestionnaire(
@@ -3335,6 +3348,8 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
             operateur=champs.get("operateur"),
             collectif=bool(champs.get("collectif", False)),
             note=" ".join(str(champs.get("note") or "").split()),
+            creation=_date_d_organisme(chemin, code, champs.get("creation")),
+            fin=_date_d_organisme(chemin, code, champs.get("fin")),
         )
     return organismes
 
