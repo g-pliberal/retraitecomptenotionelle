@@ -28820,7 +28820,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"age_annulation_decote",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1983-04-01"]},"exception_de":null,"fiabilite":1,"id":"avant_l_ordonnance_de_1982","parametres":{"age":null},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1983-04-01"]},"exception_de":null,"fiabilite":1,"id":"avant_l_ordonnance_de_1982","parametres":{"age":null},"texte":"LEGIARTI000006760656"},
 {"bornes":{"liquidation.date_effet":["1983-04-01","1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"ordonnance_de_1982","parametres":{"age":65},"texte":"LEGIARTI000006760657"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_cinq_ans","parametres":{"age":65},"texte":"LEGIARTI000006749434"},
 {"bornes":{"liquidation.date_effet":["2011-07-01",null]},"exception_de":null,"fiabilite":2,"id":"age_legal_plus_cinq","parametres":{},"renvois":[{"date":"liquidation.date_effet","de":"assure","fiche":"age_legal_par_generation","mois":60,"valeur":"age"}],"texte":"LEGIARTI000023030950"}
@@ -28830,7 +28830,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"age_legal_par_generation",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"avant_la_codification_de_1985","parametres":{"age":60},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"avant_la_codification_de_1985","parametres":{"age":60},"texte":"LEGIARTI000006749340"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_ans","parametres":{"age":60},"texte":"LEGIARTI000006749340"},
 {
 "bornes":{"liquidation.date_effet":["2011-07-01","2011-12-23"]},
@@ -28971,7 +28971,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"age_legal_par_generation",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"avant_la_codification_de_1985","parametres":{"age":60},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"avant_la_codification_de_1985","parametres":{"age":60},"texte":"LEGIARTI000006749340"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_ans","parametres":{"age":60},"texte":"LEGIARTI000006749340"},
 {
 "bornes":{"liquidation.date_effet":["2011-07-01","2011-12-23"]},
@@ -32614,7 +32614,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"age_annulation_decote",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1983-04-01"]},"exception_de":null,"fiabilite":1,"id":"avant_l_ordonnance_de_1982","parametres":{"age":null},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1983-04-01"]},"exception_de":null,"fiabilite":1,"id":"avant_l_ordonnance_de_1982","parametres":{"age":null},"texte":"LEGIARTI000006760656"},
 {"bornes":{"liquidation.date_effet":["1983-04-01","1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"ordonnance_de_1982","parametres":{"age":65},"texte":"LEGIARTI000006760657"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_cinq_ans","parametres":{"age":65},"texte":"LEGIARTI000006749434"},
 {"bornes":{"liquidation.date_effet":["2011-07-01","2023-09-01"]},"exception_de":null,"fiabilite":2,"id":"age_legal_plus_cinq","parametres":{},"renvois":[{"date":"liquidation.date_effet","de":"assure","fiche":"age_legal_par_generation","mois":60,"valeur":"age"}],"texte":"LEGIARTI000023030950"},
@@ -32633,7 +32633,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"age_legal_par_generation",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"avant_la_codification_de_1985","parametres":{"age":60},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"avant_la_codification_de_1985","parametres":{"age":60},"texte":"LEGIARTI000006749340"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_ans","parametres":{"age":60},"texte":"LEGIARTI000006749340"},
 {
 "bornes":{"liquidation.date_effet":["2011-07-01","2011-12-23"]},
@@ -32697,7 +32697,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"age_ouverture_banque_de_france_actifs",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"table":[]},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"table":[]},"texte":"JORFARTI000001483411"},
 {"bornes":{"liquidation.date_effet":["2007-04-01","2012-05-09"]},"exception_de":null,"id":"reglement_de_2007","parametres":{"table":[{"age":55.0,"depuis":"1800-01-01"}]},"texte":"LEGIARTI000006778516"},
 {
 "bornes":{"liquidation.date_effet":["2012-05-09","2014-06-26"]},
@@ -32771,7 +32771,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"asv_auxiliaires_medicaux_valeur_de_service",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2008-01-01"]},"exception_de":null,"id":"index_amv_de_l_exercice","parametres":{"revalorisation_des_tranches":"aucune","tranches":[]},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2008-01-01"]},"exception_de":null,"id":"index_amv_de_l_exercice","parametres":{"revalorisation_des_tranches":"aucune","tranches":[]},"texte":"LEGIARTI000019600614"},
 {
 "bornes":{"liquidation.date_effet":["2008-01-01","2009-01-01"]},
 "exception_de":null,
@@ -33582,7 +33582,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"carcdsf_minoration_age_seul",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2007-10-11"]},"exception_de":null,"id":"statuts_d_avant_octobre_2007","parametres":{"age_taux_plein_par_generation":true,"decote_par_trimestre":0.0125},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2007-10-11"]},"exception_de":null,"id":"statuts_d_avant_octobre_2007","parametres":{"age_taux_plein_par_generation":true,"decote_par_trimestre":0.0125},"texte":"JORFARTI000002267801"},
 {
 "bornes":{"liquidation.date_effet":["2007-10-11","2011-07-01"]},
 "exception_de":null,
@@ -33852,7 +33852,7 @@ null
 "exception_de":null,
 "id":"statuts_d_avant_2009",
 "parametres":{"multiplicateur_par_generation":[{"multiplicateur":0.96,"nes_jusqu_en":1952},{"multiplicateur":0.96,"nes_jusqu_en":1955},{"multiplicateur":0.96,"nes_jusqu_en":null}],"valeur_de_reference":"base_65"},
-"texte":null
+"texte":"JORFARTI000020694602"
 },
 {
 "bornes":{"liquidation.date_effet":["2009-06-07","2011-06-30"]},
@@ -33881,7 +33881,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"cci_paris_departs_anticipes",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1998-01-01"]},"exception_de":null,"id":"avant_1998","parametres":{},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1998-01-01"]},"exception_de":null,"id":"avant_1998","parametres":{},"texte":"JORFTEXT000000752576"},
 {
 "bornes":{"liquidation.date_effet":["1998-01-01","1998-07-01"]},
 "exception_de":null,
@@ -33929,7 +33929,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"cci_paris_droit_a_pension",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1998-01-01"]},"exception_de":null,"id":"avant_1998","parametres":{},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1998-01-01"]},"exception_de":null,"id":"avant_1998","parametres":{},"texte":"JORFTEXT000000752576"},
 {
 "bornes":{"liquidation.date_effet":["1998-01-01","1999-11-01"]},
 "exception_de":null,
@@ -33971,7 +33971,7 @@ null
 "exception_de":null,
 "id":"avant_1998",
 "parametres":{"beneficiaire":"mere","condition":"tout_enfant","eleve_neuf_ans":{"age":9,"services":8,"trimestres":8},"fiabilite":"estimee","reduction_maximale_de_la_duree":0.2,"services_par_enfant":4,"trimestres_par_enfant":4},
-"texte":null
+"texte":"JORFTEXT000000752576"
 },
 {
 "bornes":{"liquidation.date_effet":["1998-01-01","2006-01-01"]},
@@ -34265,7 +34265,13 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"coefficients_anticipation_agirc_arrco",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1976-07-01"]},"exception_de":null,"id":"l_age_seul","parametres":{"exoneration_au_taux_plein":false,"exonerations":[]},"texte":null},
+{
+"bornes":{"liquidation.date_effet":[null,"1976-07-01"]},
+"exception_de":null,
+"id":"l_age_seul",
+"parametres":{"exoneration_au_taux_plein":false,"exonerations":[]},
+"texte":"protocole d'accord du 14 juin 1976 concernant l'attribution d'une retraite sans abattement à certains travailleurs manuels, conclu par le CNPF et la CGPME, la CFDT, la CFTC, la CGC, la CGT et la CGT-FO, hors du Journal officiel ; copie du Medef, https://accords.medef.com/documents/accord_391.pdf"
+},
 {
 "bornes":{"liquidation.date_effet":["1976-07-01","1983-04-01"]},
 "exception_de":null,
@@ -34394,7 +34400,7 @@ null
 "dates_qui_decident":["periode.debut"],
 "id":"conge_supplementaire_naissance",
 "versions":[
-{"bornes":{"periode.debut":[null,"2026-07-01"]},"exception_de":null,"id":"avant_le_conge","parametres":{"existe":false,"fiabilite":"moyenne"},"texte":null},
+{"bornes":{"periode.debut":[null,"2026-07-01"]},"exception_de":null,"id":"avant_le_conge","parametres":{"existe":false,"fiabilite":"moyenne"},"texte":"LEGIARTI000054167657"},
 {
 "bornes":{"periode.debut":["2026-07-01",null]},
 "exception_de":null,
@@ -34416,7 +34422,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"crpn_bonification_enfants",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{},"texte":"LEGIARTI000006845228"},
 {"bornes":{"liquidation.date_effet":["1984-07-01","2005-01-01"]},"exception_de":null,"id":"part_de_la_premiere_tranche_de_1984","parametres":{"enfants_minimum":3,"majoration_de_la_premiere_tranche":0.025},"texte":"LEGIARTI000006845228"},
 {"bornes":{"liquidation.date_effet":["2005-01-01","2013-01-02"]},"exception_de":null,"id":"plafond_mensuel_de_2005","parametres":{"annuites_maximum":25,"code_des_transports_depuis":"2023-11-01","enfants_minimum":3,"taux_du_plafond_mensuel_par_annuite":0.0012},"texte":"LEGIARTI000006845231"},
 {
@@ -34432,7 +34438,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"crpn_majoration_temporaire",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"par_annee_d_effet":{}},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"par_annee_d_effet":{}},"texte":"LEGIARTI000006845228"},
 {
 "bornes":{"liquidation.date_effet":["1984-07-01","1995-07-01"]},
 "exception_de":null,
@@ -34504,7 +34510,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"crpn_ouverture_du_droit",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"age_ouverture":50,"par_annee_d_effet":{}},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"age_ouverture":50,"par_annee_d_effet":{}},"texte":"LEGIARTI000006845221"},
 {
 "bornes":{"liquidation.date_effet":["1984-07-01","1995-07-01"]},
 "exception_de":null,
@@ -34543,7 +34549,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"crpn_pension_des_navigants",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"annuites_maximum":25,"par_annee_d_effet":{},"taux_deuxieme_tranche":0.014,"taux_premiere_tranche":0.0185},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"annuites_maximum":25,"par_annee_d_effet":{},"taux_deuxieme_tranche":0.014,"taux_premiere_tranche":0.0185},"texte":"LEGIARTI000006845228"},
 {
 "bornes":{"liquidation.date_effet":["1984-07-01","1990-07-01"]},
 "exception_de":null,
@@ -34685,7 +34691,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"decompte_des_services_fonction_publique",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1948-09-21"]},"exception_de":null,"id":"avant_le_code_de_1948","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1948-09-21"]},"exception_de":null,"id":"avant_le_code_de_1948","parametres":{"existe":false},"texte":"JORFTEXT000000522949"},
 {
 "bornes":{"liquidation.date_effet":["1948-09-21","1964-12-01"]},
 "exception_de":null,
@@ -34772,7 +34778,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"decote_banque_de_france",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"lecture":null,"table":[]},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"lecture":null,"table":[]},"texte":"JORFARTI000001483411"},
 {
 "bornes":{"liquidation.date_effet":["2007-04-01","2012-05-09"]},
 "exception_de":null,
@@ -34854,7 +34860,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"decote_crpn",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"par_annee_d_effet":{}},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{"par_annee_d_effet":{}},"texte":"LEGIARTI000006845221"},
 {
 "bornes":{"liquidation.date_effet":["1984-07-01","1995-07-01"]},
 "exception_de":null,
@@ -35065,7 +35071,7 @@ null
 "dates_qui_decident":["liquidation.premiere_pension_de_base","droit_acquis"],
 "id":"droits_apres_la_premiere_pension",
 "versions":[
-{"bornes":{"droit_acquis":[null,"2023-01-01"],"liquidation.premiere_pension_de_base":[null,"2015-01-01"]},"exception_de":null,"id":"sans_regle_generale","parametres":{"droits_nouveaux":"selon_le_regime"},"texte":null},
+{"bornes":{"droit_acquis":[null,"2023-01-01"],"liquidation.premiere_pension_de_base":[null,"2015-01-01"]},"exception_de":null,"id":"sans_regle_generale","parametres":{"droits_nouveaux":"selon_le_regime"},"texte":"JORFARTI000028493657"},
 {"bornes":{"droit_acquis":["2023-01-01","2023-09-01"],"liquidation.premiere_pension_de_base":[null,"2015-01-01"]},"exception_de":"loi_2023","id":"transition_2023","parametres":{"droits_nouveaux":"selon_le_regime","exceptions":["cumul_integral"]},"texte":"JORFARTI000047445113"},
 {"bornes":{"droit_acquis":[null,"2023-01-01"],"liquidation.premiere_pension_de_base":["2015-01-01","2027-01-01"]},"exception_de":null,"id":"loi_2014","parametres":{"droits_nouveaux":"aucun","exceptions":["retraite_progressive","pension_militaire","marins_avant_2018"]},"texte":"JORFARTI000028493657"},
 {"bornes":{"droit_acquis":["2023-01-01",null],"liquidation.premiere_pension_de_base":[null,"2027-01-01"]},"exception_de":null,"id":"loi_2023","parametres":{"droits_nouveaux":"aucun","exceptions":["retraite_progressive","cumul_integral","pension_militaire"]},"texte":"JORFARTI000047445113"},
@@ -35544,7 +35550,7 @@ null
 "dates_qui_decident":["age_atteint"],
 "id":"limite_age_contractuels",
 "versions":[
-{"bornes":{"age_atteint":[null,"1947-08-09"]},"exception_de":null,"id":"avant_1947","parametres":{"exceptions":[]},"texte":null},
+{"bornes":{"age_atteint":[null,"1947-08-09"]},"exception_de":null,"id":"avant_1947","parametres":{"exceptions":[]},"texte":"JORFARTI000023022519"},
 {"bornes":{"age_atteint":["1947-08-09","2011-07-01"]},"exception_de":null,"id":"loi_de_1947","parametres":{"exceptions":[],"limites":{"sedentaire":65}},"texte":"LEGIARTI000023096793"},
 {
 "bornes":{"age_atteint":["2011-07-01","2012-03-14"]},
@@ -35672,7 +35678,7 @@ null
 "dates_qui_decident":["age_atteint"],
 "id":"limite_age_militaires",
 "versions":[
-{"bornes":{"age_atteint":[null,"1972-07-14"]},"exception_de":null,"id":"avant_1972","parametres":{"limites":{"non_officier":55,"officier":57}},"texte":null},
+{"bornes":{"age_atteint":[null,"1972-07-14"]},"exception_de":null,"id":"avant_1972","parametres":{"limites":{"non_officier":55,"officier":57}},"texte":"JORFTEXT000000509303"},
 {"bornes":{"age_atteint":["1972-07-14","2005-07-01"]},"exception_de":null,"id":"statut_de_1972","parametres":{"limites":{"non_officier":55,"officier":57}},"texte":"JORFTEXT000000509303"},
 {"bornes":{"age_atteint":["2005-07-01","2008-05-28"]},"exception_de":null,"id":"loi_de_2005","parametres":{"limites":{"non_officier":56,"officier":57}},"texte":"LEGIARTI000006405096"},
 {"bornes":{"age_atteint":["2008-05-28","2009-08-07"]},"exception_de":null,"id":"redaction_de_2008","parametres":{"limites":{"non_officier":56,"officier":57}},"texte":"LEGIARTI000018882417"},
@@ -35793,7 +35799,7 @@ null
 "dates_qui_decident":["age_atteint"],
 "id":"limite_age_seita",
 "versions":[
-{"bornes":{"age_atteint":[null,"1962-07-11"]},"exception_de":null,"id":"avant_1962","parametres":{"exceptions":[]},"texte":null},
+{"bornes":{"age_atteint":[null,"1962-07-11"]},"exception_de":null,"id":"avant_1962","parametres":{"exceptions":[]},"texte":"LEGIARTI000006324578"},
 {"bornes":{"age_atteint":["1962-07-11",null]},"exception_de":null,"id":"statut_de_1962","parametres":{"exceptions":[],"limites":{"sedentaire":65}},"texte":"LEGIARTI000006324578"}
 ]
 },
@@ -35899,7 +35905,7 @@ null
 "prorata":"aucun",
 "regimes":["regime_general"]
 },
-"texte":null
+"texte":"JORFTEXT000000684490"
 },
 {
 "bornes":{"liquidation.date_effet":["1975-03-01","2007-01-13"]},
@@ -36279,7 +36285,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"majoration_enfants_plafond_fonction_publique",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1948-09-21"]},"exception_de":null,"id":"avant_le_code_de_1948","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1948-09-21"]},"exception_de":null,"id":"avant_le_code_de_1948","parametres":{"existe":false},"texte":"JORFTEXT000000522949"},
 {"bornes":{"liquidation.date_effet":["1948-09-21","1964-12-01"]},"exception_de":null,"id":"loi_du_20_septembre_1948","parametres":{"existe":true,"fiabilite":"haute","plafond":"traitement","regimes":["fonction_publique_etat"],"surcote":"dans_le_plafond"},"texte":"JORFTEXT000000684723"},
 {"bornes":{"liquidation.date_effet":["1964-12-01","1982-07-14"]},"exception_de":null,"id":"code_de_1964","parametres":{"existe":true,"fiabilite":"estimee","plafond":"traitement","regimes":["fonction_publique_etat","cnracl","fspoeie"],"surcote":"dans_le_plafond"},"texte":"LEGIARTI000006368224"},
 {"bornes":{"liquidation.date_effet":["1982-07-14","2012-01-01"]},"exception_de":null,"id":"code_de_1982","parametres":{"existe":true,"fiabilite":"moyenne","plafond":"traitement","regimes":["fonction_publique_etat","cnracl","fspoeie"],"surcote":"dans_le_plafond"},"texte":"LEGIARTI000006362713"},
@@ -36513,7 +36519,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"minimum_garanti_banque_de_france",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"minoration":[],"sans_condition":true,"sauvegarde":null},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"minoration":[],"sans_condition":true,"sauvegarde":null},"texte":"JORFARTI000001483411"},
 {"bornes":{"liquidation.date_effet":["2007-04-01","2016-01-01"]},"exception_de":null,"id":"article_34_d_origine","parametres":{"minoration":[],"sans_condition":true,"sauvegarde":null},"texte":"LEGIARTI000006778516"},
 {
 "bornes":{"liquidation.date_effet":["2016-01-01",null]},
@@ -36766,7 +36772,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"minimum_pension_sncf",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},"exception_de":null,"id":"avant_2008","parametres":{"existe":false,"fiabilite":"moyenne"},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},"exception_de":null,"id":"avant_2008","parametres":{"existe":false,"fiabilite":"moyenne"},"texte":"JORFARTI000017881429"},
 {"bornes":{"liquidation.date_effet":["2008-07-01","2017-01-01"]},"exception_de":null,"id":"anciennete_2008","parametres":{"existe":true,"fiabilite":"haute","services_requis_mois":300,"taux_plein":false},"texte":"LEGIARTI000019108319"},
 {
 "bornes":{"liquidation.date_effet":["2017-01-01",null]},
@@ -41403,7 +41409,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"surcote_banque_de_france",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"taux":[],"trimestres_maximum":null},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"taux":[],"trimestres_maximum":null},"texte":"JORFARTI000001483411"},
 {"bornes":{"liquidation.date_effet":["2007-04-01","2016-01-01"]},"exception_de":null,"id":"vingt_trimestres_au_plus","parametres":{"taux":[{"depuis":"2007-04-01","taux":0.0075},{"depuis":"2009-01-01","taux":0.0125}],"trimestres_maximum":20},"texte":"LEGIARTI000006778516"},
 {"bornes":{"liquidation.date_effet":["2016-01-01",null]},"exception_de":null,"id":"sans_limite_de_trimestres","parametres":{"taux":[{"depuis":"2007-04-01","taux":0.0075},{"depuis":"2009-01-01","taux":0.0125}],"trimestres_maximum":null},"texte":"JORFARTI000025824221"}
 ]
@@ -41412,7 +41418,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"surcote_regime_general",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2004-01-01"]},"exception_de":null,"fiabilite":2,"id":"sans_surcote","parametres":{"age_majore":null,"lignes":[]},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2004-01-01"]},"exception_de":null,"fiabilite":2,"id":"sans_surcote","parametres":{"age_majore":null,"lignes":[]},"texte":"JORFARTI000001644265"},
 {"bornes":{"liquidation.date_effet":["2004-01-01","2007-01-01"]},"exception_de":null,"fiabilite":2,"id":"loi_de_2003","parametres":{"age_majore":null,"lignes":[{"apres_l_age_majore":false,"avant":null,"depuis":"2004-01-01","rang_minimum":1,"taux":0.0075}]},"texte":"LEGIARTI000006736524"},
 {
 "bornes":{"liquidation.date_effet":["2007-01-01","2009-01-01"]},
@@ -41468,7 +41474,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"taux_plein_anciens_combattants_prisonniers",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1974-01-01"]},"exception_de":null,"id":"avant_la_loi_du_21_novembre_1973","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1974-01-01"]},"exception_de":null,"id":"avant_la_loi_du_21_novembre_1973","parametres":{"existe":false},"texte":"JORFTEXT000000322528"},
 {
 "bornes":{"liquidation.date_effet":["1974-01-01","1975-01-01"]},
 "exception_de":null,
@@ -41546,7 +41552,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"taux_plein_meres_de_famille_ouvrieres",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1976-07-01"]},"exception_de":null,"id":"avant_la_loi_du_30_decembre_1975","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1976-07-01"]},"exception_de":null,"id":"avant_la_loi_du_30_decembre_1975","parametres":{"existe":false},"texte":"JORFTEXT000000699032"},
 {
 "bornes":{"liquidation.date_effet":["1976-07-01","1983-04-01"]},
 "exception_de":null,
@@ -41567,7 +41573,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"taux_plein_travailleurs_manuels",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1976-07-01"]},"exception_de":null,"id":"avant_la_loi_du_30_decembre_1975","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1976-07-01"]},"exception_de":null,"id":"avant_la_loi_du_30_decembre_1975","parametres":{"existe":false},"texte":"JORFTEXT000000699032"},
 {
 "bornes":{"liquidation.date_effet":["1976-07-01","1977-07-01"]},
 "exception_de":null,
@@ -41609,7 +41615,7 @@ null
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"versement_forfaitaire_unique",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"1974-07-01"]},"exception_de":null,"id":"avant_le_1er_juillet_1974","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1974-07-01"]},"exception_de":null,"id":"avant_le_1er_juillet_1974","parametres":{"existe":false},"texte":"LEGIARTI000006760609"},
 {
 "bornes":{"liquidation.date_effet":["1974-07-01","1985-12-21"]},
 "exception_de":null,
@@ -45629,7 +45635,7 @@ null
 "plafond_avpf":0,
 "seuil_trimestres_cotises":null
 },
-"texte":null
+"texte":"JORFTEXT000000684490"
 },
 {
 "bornes":{"liquidation.date_effet":["1974-07-01","1976-05-12"]},
@@ -228739,7 +228745,7 @@ null
 "exception_de":null,
 "id":"avant_1998",
 "parametres":{"beneficiaire":"mere","condition":"tout_enfant","eleve_neuf_ans":{"age":9,"services":8,"trimestres":8},"fiabilite":"estimee","reduction_maximale_de_la_duree":0.2,"services_par_enfant":4,"trimestres_par_enfant":4},
-"texte":null
+"texte":"JORFTEXT000000752576"
 },
 {
 "bornes":{"liquidation.date_effet":["1998-01-01","2006-01-01"]},
@@ -228859,7 +228865,13 @@ null
 "dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
 "id":"enfants_fonction_publique",
 "versions":[
-{"bornes":{"enfant.naissance":[null,"2004-01-01"],"liquidation.date_effet":[null,"1964-12-01"]},"exception_de":null,"id":"l12b_avant_1964","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"moyenne","services_par_enfant":4,"trimestres_par_enfant":4},"texte":null},
+{
+"bornes":{"enfant.naissance":[null,"2004-01-01"],"liquidation.date_effet":[null,"1964-12-01"]},
+"exception_de":null,
+"id":"l12b_avant_1964",
+"parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"moyenne","services_par_enfant":4,"trimestres_par_enfant":4},
+"texte":"JORFTEXT000000684723"
+},
 {
 "bornes":{"enfant.naissance":[null,"2004-01-01"],"liquidation.date_effet":["1964-12-01","2004-01-01"]},
 "exception_de":null,
@@ -228913,7 +228925,7 @@ null
 "exception_de":null,
 "id":"avant_juillet_2008",
 "parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"estimee","services_par_enfant":4,"services_second_de_deux":8,"trimestres_par_enfant":4,"trimestres_second_de_deux":8},
-"texte":null
+"texte":"LEGIARTI000006632496"
 },
 {
 "bornes":{"enfant.naissance":[null,"2008-07-01"],"liquidation.date_effet":["2008-07-01","2011-03-21"]},
@@ -228957,7 +228969,7 @@ null
 "dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
 "id":"enfants_ratp",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},"exception_de":null,"id":"avant_juillet_2008","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"estimee","services_par_enfant":4,"trimestres_par_enfant":4},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},"exception_de":null,"id":"avant_juillet_2008","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"estimee","services_par_enfant":4,"trimestres_par_enfant":4},"texte":"LEGIARTI000019104831"},
 {
 "bornes":{"enfant.naissance":[null,"2008-07-01"],"liquidation.date_effet":["2008-07-01",null]},
 "exception_de":null,
@@ -228978,7 +228990,7 @@ null
 "dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
 "id":"enfants_sncf",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},"exception_de":null,"id":"avant_juillet_2008","parametres":{"beneficiaire":"mere","fiabilite":"moyenne","services_par_enfant":0,"trimestres_par_enfant":0},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},"exception_de":null,"id":"avant_juillet_2008","parametres":{"beneficiaire":"mere","fiabilite":"moyenne","services_par_enfant":0,"trimestres_par_enfant":0},"texte":"JORFARTI000017881429"},
 {"bornes":{"liquidation.date_effet":["2008-07-01",null]},"exception_de":null,"id":"majoration_2008","parametres":{"beneficiaire":"mere","condition":"accouchement_apres_recrutement","fiabilite":"moyenne","services_par_enfant":0,"trimestres_par_enfant":2},"texte":"JORFARTI000017881377"}
 ]
 },
@@ -230212,7 +230224,7 @@ null
 "id":"reversion_asv_medecins",
 "regimes":["asv_conventionnes"],
 "versions":[
-{"bornes":{"conjoint.deces":[null,"2026-07-18"]},"exception_de":null,"id":"avant_le_reglement_de_2026","parametres":{"fiabilite":"estimee","portee":false},"texte":null},
+{"bornes":{"conjoint.deces":[null,"2026-07-18"]},"exception_de":null,"id":"avant_le_reglement_de_2026","parametres":{"fiabilite":"estimee","portee":false},"texte":"JORFARTI000033538061"},
 {
 "bornes":{"conjoint.deces":["2026-07-18",null]},
 "exception_de":null,
@@ -230227,7 +230239,7 @@ null
 "id":"reversion_carcdsf",
 "regimes":["carcdsf_complementaire"],
 "versions":[
-{"bornes":{"conjoint.deces":[null,"2007-10-11"]},"exception_de":null,"id":"avant_octobre_2007","parametres":{"fiabilite":"estimee","portee":false},"texte":null},
+{"bornes":{"conjoint.deces":[null,"2007-10-11"]},"exception_de":null,"id":"avant_octobre_2007","parametres":{"fiabilite":"estimee","portee":false},"texte":"JORFARTI000002267801"},
 {
 "bornes":{"conjoint.deces":["2007-10-11","2011-07-01"]},
 "exception_de":null,
@@ -230256,7 +230268,7 @@ null
 "id":"reversion_carmf",
 "regimes":["carmf_complementaire"],
 "versions":[
-{"bornes":{"conjoint.deces":[null,"2026-07-18"]},"exception_de":null,"id":"avant_le_reglement_de_2026","parametres":{"fiabilite":"estimee","portee":false},"texte":null},
+{"bornes":{"conjoint.deces":[null,"2026-07-18"]},"exception_de":null,"id":"avant_le_reglement_de_2026","parametres":{"fiabilite":"estimee","portee":false},"texte":"JORFARTI000022758875"},
 {
 "bornes":{"conjoint.deces":["2026-07-18",null]},
 "exception_de":null,
@@ -230271,7 +230283,7 @@ null
 "id":"reversion_cavamac",
 "regimes":["cavamac_complementaire"],
 "versions":[
-{"bornes":{"conjoint.deces":[null,"2011-07-01"]},"exception_de":null,"id":"avant_juillet_2011","parametres":{"fiabilite":"estimee","portee":false},"texte":null},
+{"bornes":{"conjoint.deces":[null,"2011-07-01"]},"exception_de":null,"id":"avant_juillet_2011","parametres":{"fiabilite":"estimee","portee":false},"texte":"JORFTEXT000000342796"},
 {"bornes":{"conjoint.deces":["2011-07-01","2026-07-18"]},"exception_de":null,"id":"statuts_de_2011","parametres":{"age_minimum":65,"ex_conjoints":"tous","fiabilite":"haute","majoration_reversible":0.6,"mariage_minimum_annees":2,"taux":0.6},"texte":"JORFARTI000024270173"},
 {"bornes":{"conjoint.deces":["2026-07-18",null]},"exception_de":null,"id":"reglement_de_2026","parametres":{"age_minimum":65,"ex_conjoints":"tous","fiabilite":"haute","majoration_reversible":0.6,"mariage_minimum_annees":2,"taux":0.6},"texte":"JORFARTI000054436046"}
 ]
@@ -230502,7 +230514,7 @@ null
 "exception_de":null,
 "id":"avant_1980",
 "parametres":{"age_minimum":null,"beneficiaire":"veuve","ex_conjoints":"aucun","fiabilite":"moyenne","mariage_minimum_annees":4,"mariage_services_minimum_annees":2,"perte_au_remariage":["mariage","concubinage"],"taux":0.5},
-"texte":null
+"texte":"JORFTEXT000000684723"
 },
 {
 "bornes":{"liquidation.date_effet":["1980-01-19","2004-01-01"]},
@@ -230756,7 +230768,7 @@ null
 "sans_jouissance_au_deces":["concubinage"],
 "taux":0.5
 },
-"texte":null
+"texte":"JORFARTI000017881429"
 },
 {
 "bornes":{"liquidation.date_effet":["2008-07-01",null]},
