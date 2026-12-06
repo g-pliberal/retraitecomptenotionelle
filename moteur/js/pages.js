@@ -3822,14 +3822,11 @@ ${g.tranche(toutes, true)}
 
 ${g.tranche(regimes, true)}
 
-<div class="note"><strong>D'où viennent les chiffres.</strong> Cotisants et
-retraités de 2024, leurs courbes de 2010 à 2070 (observées jusqu'en 2023,
-projetées ensuite), et d'où vient l'argent de chaque caisse en 2023 : Conseil
-d'orientation des retraites, compléments du rapport annuel de juin 2024.
-Réserves au 31 décembre 2025 : rapport annuel du COR de juin 2026, tableau
-2.3 ; leurs courbes, fin 2012 à fin 2024, le tableau des réserves de chacun
-de ses rapports annuels de 2014 à 2025 (fin 2018 n'y est pas ; fin 2019,
-l'Agirc-Arrco seule ; valeur comptable jusqu'en 2017, de marché ensuite). Prix et valeur des points en 2026 : barèmes de chaque caisse.
+<div class="note"><strong>D'où viennent les chiffres.</strong> Effectifs,
+leurs courbes et financement : compléments du rapport du COR de juin 2024.
+Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
+2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
+2026 : barèmes des caisses.
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;
