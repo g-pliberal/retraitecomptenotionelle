@@ -811,12 +811,14 @@ sources:
   a_relire:
   - >-
     Le militaire radié par limite d'âge après l'âge de la pension différée (L. 25) : le
-    moteur garde l'année où il atteint cet âge pour la durée requise (l'officier des armes
-    né en janvier 1966, entré à trente-quatre ans et radié à cinquante-neuf : 167
-    trimestres, 22 746 € par an), quand L. 25 ne vise que les militaires « autres que ceux
-    mentionnés à l'article L. 24 » et qu'une jouissance différée suppose la radiation :
-    l'année de la radiation donnerait 170 trimestres (22 345 €, −1,8 %). La pratique du
-    service des retraites de l'État n'est pas connue ; au lot du 6 décembre 2026.
+    moteur lit sa durée requise à l'année de la radiation, où sont réunies les conditions
+    du II de L. 24 (loi n° 2003-775, article 66, II ; la Cour des comptes, septembre
+    2026 : l'année du « droit à liquidation immédiate »), L. 25 ne visant que les
+    militaires « autres que ceux mentionnés à l'article L. 24 ». L'officier des armes né
+    en janvier 1966, entré à trente-quatre ans et radié à cinquante-neuf, en 2025 : 170
+    trimestres, 22 345 € par an, et non 167 (22 746 €, −1,8 %), l'année de ses
+    cinquante-deux ans. Aucune pratique publiée du service des retraites de l'État ne
+    tranche ce cas : à relire si elle en publie une (6 décembre 2026).
   - >-
     Pour les pensions qui prennent effet du 1er juillet 2011 à 2015, la loi porte l'âge de
     la pension différée à cinquante-deux ans sans transition : aucune pratique publiée du
@@ -902,6 +904,9 @@ historique:
 - >-
   2026-12-05 — le moteur liquide dès la radiation à la limite d'âge du grade présumé (L. 24,
   II, règle 1) : sans la durée, il attendait l'âge de L. 25, ou l'âge légal.
+- >-
+  2026-12-06 — radié par limite d'âge après l'âge de L. 25, le militaire lit sa durée
+  requise à l'année de la radiation (loi n° 2003-775, article 66, II).
 effet: >-
   Au scénario 1, le militaire radié à la limite d'âge de son grade sans la durée de L. 24,
   II, liquide dès sa radiation : le non-officier né le 15 janvier 1968, engagé en 2014 à

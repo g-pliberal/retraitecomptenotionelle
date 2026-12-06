@@ -848,12 +848,13 @@ export function droitMilitaire(moteur, periode, carriere) {
   } else if (parLimite === null) {
     return null;
   }
-  // La radiation par limite d'âge ne prend la place de l'âge de L. 25 que
-  // quand elle vient avant lui. Venue après, la pension s'ouvre à l'une comme
-  // à l'autre, et seule l'année des conditions, donc la durée requise, en
-  // dépend : le modèle garde l'âge de L. 25, comme avant ce changement (fiche
-  // `ouverture_pension_militaire`, `a_relire`, lot du 6 décembre 2026).
-  if (parLimite !== null && (ageOuverture === undefined || parLimite < ageOuverture - 1e-9)) {
+  // Radié par limite d'âge, le militaire relève de L. 24, II, et non de L. 25,
+  // qui ne vise que les militaires « autres que ceux mentionnés à l'article
+  // L. 24 » : sa pension s'ouvre à la radiation, et sa durée requise se lit à
+  // l'« année au cours de laquelle sont réunies les conditions mentionnées au
+  // I et au II de l'article L. 24 » (loi n° 2003-775, article 66, II ; XXIV,
+  // C, de la loi n° 2023-270 : « pouvant liquider leur pension »).
+  if (parLimite !== null) {
     ageOuverture = parLimite;
     differee = false;
   }

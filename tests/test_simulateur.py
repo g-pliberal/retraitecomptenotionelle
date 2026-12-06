@@ -8529,9 +8529,12 @@ def test_le_militaire_a_limite_haute_parti_a_52_ans_a_la_decote_des_civils(simul
     assert b.montant == pytest.approx(39253.06 * 0.75 * 152 / 166 * (1 - 13 * 0.0125),
                                       rel=1e-4)
     # E. Officier né en janvier 1966, entré à 34 ans, radié à sa limite de
-    # 59 ans : aucune décote, et non les dix trimestres du II.
+    # 59 ans : aucune décote, et non les dix trimestres du II ; la durée
+    # requise de 2025, année de sa radiation, où sont réunies les conditions
+    # du II de L. 24 (loi n° 2003-775, article 66, II), 170 trimestres, et non
+    # celle de ses cinquante-deux ans, âge de L. 25 (167).
     e = _pension_militaire(simulateur, "militaire_officier", 1966, 34.0, 59.0)
-    assert e.montant == pytest.approx(42206.36 * 0.75 * 120 / 167, rel=1e-4)
+    assert e.montant == pytest.approx(42206.36 * 0.75 * 120 / 170, rel=1e-4)
     # D. Officier né en janvier 1971, entré à 30 ans, parti à 55 ans en 2026,
     # son droit ouvert en 2023, après la montée en charge : seize trimestres
     # jusqu'à 59 ans (48 manquent à la durée), 20 %, et non 12,5 %.
