@@ -38,7 +38,12 @@ versions:
       l'article 4 de la loi du 18 août 1936 et de l'article 18 de la loi du 27 février
       1948 relatives au recul de la limite d'âge »
     lu_le: 2026-12-06
-  - {id: LEGIARTI000006362689, article: "L. 10 CPCMR", en_vigueur: 1964-12-01}
+  - id: LEGIARTI000006362689
+    article: L. 10 CPCMR
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les services accomplis postérieurement à la limite d'âge ne peuvent être pris en
+      compte dans une pension, sauf dans les cas exceptionnels prévus par une loi. »
   nee_de: LEGIARTI000006501737
   bornes:
     age_atteint: [null, 2004-01-01]
@@ -95,7 +100,16 @@ versions:
 - id: plafond_de_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000044425138, article: "L. 556-5 CGFP", en_vigueur: 2022-03-01}
+  - id: LEGIARTI000044425138
+    article: L. 556-5 CGFP
+    en_vigueur: 2022-03-01
+    citation: >-
+      « Cette prolongation ne peut avoir pour effet de maintenir le fonctionnaire concerné
+      en activité au-delà de la durée des services liquidables définie à l'article L. 13
+      du code précité ni au-delà d'une durée de dix trimestres. Elle est prise en compte
+      au titre de la constitution et de la liquidation du droit à pension. Cette
+      prolongation intervient, le cas échéant, après application des possibilités de recul
+      de la limite d'âge prévues aux articles L. 556-2 et L. 556-3. »
   - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14, citation: "Le bénéfice cumulé de ce maintien en fonctions, des prolongations d'activité et des reculs de limite d'âge"}
   nee_de: LEGIARTI000047452904
   bornes:

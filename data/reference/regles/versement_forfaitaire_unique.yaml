@@ -96,11 +96,54 @@ versions:
 - id: code_de_la_securite_sociale
   statut: lue
   textes:
-  - {id: LEGIARTI000006742677, article: L. 351-9, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006749367, article: R. 351-26, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000025749165, article: R. 351-26, en_vigueur: 2012-04-27}
-  - {id: LEGIARTI000006743943, article: L. 634-2, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006737974, article: D. 634-9, en_vigueur: 1990-01-01}
+  - id: LEGIARTI000006742677
+    article: L. 351-9
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque le montant de la pension est inférieur à un minimum, un versement
+      forfaitaire unique est substitué à la pension, dans les conditions fixées par décret
+      en Conseil d'Etat. »
+  - id: LEGIARTI000006749367
+    article: R. 351-26
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque le montant annuel de la pension de vieillesse à laquelle l'assuré pourrait
+      prétendre, y compris le cas échéant les avantages complémentaires, est inférieur à
+      175 F, la pension ne peut être servie. Elle est remplacée par un versement
+      forfaitaire unique, égal à quinze fois ce montant. Ce versement est effectué à la
+      date à laquelle l'assuré aurait perçu les premiers arrérages de sa pension. »
+  - id: LEGIARTI000025749165
+    article: R. 351-26
+    en_vigueur: 2012-04-27
+    citation: >-
+      « Lorsque le montant annuel de la pension de vieillesse à laquelle l'assuré pourrait
+      prétendre, y compris le cas échéant les avantages complémentaires, est inférieur à
+      175 F, la pension ne peut être servie. Elle est remplacée par un versement
+      forfaitaire unique, égal à quinze fois ce montant. Ce versement est effectué à la
+      date à laquelle l'assuré aurait perçu les premiers arrérages de sa pension. »
+  - id: LEGIARTI000006743943
+    article: L. 634-2
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Sous réserve d'adaptation par décret, les prestations des régimes d'assurance
+      vieillesse des professions artisanales, industrielles et commerciales sont
+      calculées, liquidées et servies dans les conditions définies au deuxième alinéa de
+      l'article L. 341-15, du premier au quatrième alinéas de l'article L. 351-1, au
+      premier alinéa de l'article L. 351-2, aux 4° et 6° de l'article L. 351-3, aux
+      articles L. 351-4, L. 351-6, L. 351-7 à L. 351-10, L. 351-12, L. 351-13, L. 352-1,
+      L. 353-1 à L. 353-3, au deuxième alinéa de l'article L. 355-1 et à l'article L.
+      355-2. »
+  - id: LEGIARTI000006737974
+    article: D. 634-9
+    en_vigueur: 1990-01-01
+    citation: >-
+      « Pour l'application des dispositions de l'article R. 351-26, sont totalisés le
+      montant annuel de la pension de vieillesse à laquelle l'assuré pourrait prétendre au
+      titre des périodes d'assurance postérieures au 31 décembre 1972, le montant de
+      l'avantage de vieillesse auquel il pourrait prétendre au titre des périodes
+      d'assurance et d'activité non salariée antérieures au 1er janvier 1973 et, le cas
+      échéant, le montant de l'avantage de conjoint dû au titre de ces dernières périodes.
+      »
   - {id: LEGIARTI000006765847, article: "décret n° 73-937 du 2 octobre 1973, article 8",
      en_vigueur: 1990-01-01}
   nee_de: LEGIARTI000006742677
@@ -160,13 +203,65 @@ versions:
   statut: lue
   textes:
   - {id: JORFARTI000028493878, reference: "loi n° 2014-40 du 20 janvier 2014, article 44", en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000028498063, article: L. 161-22-2, en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000047456834, article: L. 161-22-2, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000031986254, article: R. 161-19-1, en_vigueur: 2016-02-08}
-  - {id: LEGIARTI000047960988, article: R. 161-19-1, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000033714121, article: L. 634-2, en_vigueur: 2017-01-01}
+  - id: LEGIARTI000028498063
+    article: L. 161-22-2
+    en_vigueur: 2016-01-01
+    citation: >-
+      « Lorsqu'un assuré n'a relevé au cours de sa carrière que d'un régime de retraite de
+      base et ne justifie pas d'une durée d'assurance, au sens du deuxième alinéa de
+      l'article L. 351-1, au moins égale à un nombre de trimestres fixé par décret en
+      Conseil d'Etat, il perçoit, à sa demande, au plus tôt à l'âge fixé à l'article L.
+      161-17-2, un versement égal au montant des cotisations versées à son régime de
+      retraite, auxquelles sont appliqués les coefficients de revalorisation en vigueur au
+      1er janvier de l'année de la demande applicables aux salaires et cotisations servant
+      de base au calcul des pensions. »
+  - id: LEGIARTI000047456834
+    article: L. 161-22-2
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Lorsqu'un assuré n'a relevé au cours de sa carrière que d'un régime de retraite de
+      base et ne justifie pas d'une durée d'assurance, au sens du deuxième alinéa de
+      l'article L. 351-1, au moins égale à un nombre de trimestres fixé par décret en
+      Conseil d'Etat, il perçoit, à sa demande, au plus tôt à l'âge fixé à l'article L.
+      161-17-2, un versement égal au montant des cotisations versées à son régime de
+      retraite, auxquelles sont appliqués les coefficients de revalorisation en vigueur au
+      1er janvier de l'année de la demande applicables aux salaires et cotisations servant
+      de base au calcul des pensions. »
+  - id: LEGIARTI000031986254
+    article: R. 161-19-1
+    en_vigueur: 2016-02-08
+    citation: >-
+      « Pour l'application de l'article L. 161-22-2, l'assuré doit justifier d'un nombre
+      de trimestres inférieur ou égal à huit. »
+  - id: LEGIARTI000047960988
+    article: R. 161-19-1
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Pour l'application de l'article L. 161-22-2, l'assuré doit justifier d'un nombre
+      de trimestres inférieur ou égal à huit. »
+  - id: LEGIARTI000033714121
+    article: L. 634-2
+    en_vigueur: 2017-01-01
+    citation: >-
+      « Sous réserve d'adaptation par décret, les prestations de l'assurance vieillesse du
+      régime social des indépendants sont calculées, liquidées et servies dans les
+      conditions définies au deuxième alinéa de l'article L. 341-15, du premier au
+      quatrième alinéas de l'article L. 351-1, à l'article L. 351-1-2, au premier alinéa
+      de l'article L. 351-2, à l'article L. 351-3 à l'exception du 7°, aux articles L.
+      351-4 à L. 351-4-2, L. 351-6, L. 351-7 à L. 351-10-1, L. 351-12, L. 351-13, L. 353-1
+      à L. 353-6, au deuxième alinéa de l'article L. 355-1 et à l'article L. 355-2. »
   - {id: LEGIARTI000036391466, article: L. 634-2, en_vigueur: 2018-01-01, citation: "dans les conditions définies aux chapitres Ier à V du titre V du livre III"}
-  - {id: LEGIARTI000006737974, article: D. 634-9, en_vigueur: 1990-01-01}
+  - id: LEGIARTI000006737974
+    article: D. 634-9
+    en_vigueur: 1990-01-01
+    citation: >-
+      « Pour l'application des dispositions de l'article R. 351-26, sont totalisés le
+      montant annuel de la pension de vieillesse à laquelle l'assuré pourrait prétendre au
+      titre des périodes d'assurance postérieures au 31 décembre 1972, le montant de
+      l'avantage de vieillesse auquel il pourrait prétendre au titre des périodes
+      d'assurance et d'activité non salariée antérieures au 1er janvier 1973 et, le cas
+      échéant, le montant de l'avantage de conjoint dû au titre de ces dernières périodes.
+      »
   - {id: JORFARTI000041904643, reference: "décret n° 2020-621 du 22 mai 2020, article 1er, qui abroge D. 634-9",
      en_vigueur: 2020-05-25}
   nee_de: JORFARTI000028493878

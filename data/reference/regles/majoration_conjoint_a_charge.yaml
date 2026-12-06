@@ -223,7 +223,13 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006749378, article: R. 351-32, en_vigueur: 2007-01-13, citation: "au prorata du nombre de trimestres d'assurance effectivement accomplis rapporté à ladite limite"}
-  - {id: LEGIARTI000006749376, article: R. 351-31, en_vigueur: 2007-01-13}
+  - id: LEGIARTI000006749376
+    article: R. 351-31
+    en_vigueur: 2007-01-13
+    citation: >-
+      « La majoration pour conjoint à charge prévue à l'article L. 351-13 est attribuée
+      lorsque le conjoint du titulaire : 1°) a atteint l'âge de soixante-cinq ans ou
+      soixante ans en cas d'inaptitude au travail ; »
   nee_de: LEGIARTI000006749378
   bornes:
     liquidation.date_effet: [2007-01-13, 2011-01-01]

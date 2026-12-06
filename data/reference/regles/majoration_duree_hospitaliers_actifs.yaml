@@ -36,8 +36,26 @@ versions:
 - id: avant_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000006758626, article: 78, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400884, article: 21, en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006758626
+    article: 78
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Pour l'application des dispositions du I de l'article L. 14 du code des pensions
+      civiles et militaires de retraite aux fonctionnaires relevant de la loi n° 86-33 du
+      9 janvier 1986 portant dispositions statutaires relatives à la fonction publique
+      hospitalière, dont la limite d'âge est fixée à soixante ans et qui réunissent les
+      conditions prévues au I de l'article L. 24 du même code à compter de l'année 2008,
+      la durée d'assurance fait l'objet d'une majoration. Cette majoration est fixée à un
+      an par période de dix années de services effectifs. »
+  - id: LEGIARTI000006400884
+    article: 21
+    en_vigueur: 2004-01-01
+    citation: >-
+      « - Les fonctionnaires relevant de la loi du 9 janvier 1986 susvisée, dont la limite
+      d'âge est fixée à soixante ans et qui réunissent les conditions prévues au I de
+      l'article 25 du présent décret à compter de l'année 2008, bénéficient d'une
+      majoration de la durée d'assurance mentionnée à l'article 20 fixée à quatre
+      trimestres par période de dix années de services effectifs. »
   nee_de: LEGIARTI000006758626
   bornes:
     liquidation.date_effet: [null, 2008-01-01]
@@ -52,8 +70,26 @@ versions:
 - id: loi_de_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006758626, article: 78, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400884, article: 21, en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006758626
+    article: 78
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Pour l'application des dispositions du I de l'article L. 14 du code des pensions
+      civiles et militaires de retraite aux fonctionnaires relevant de la loi n° 86-33 du
+      9 janvier 1986 portant dispositions statutaires relatives à la fonction publique
+      hospitalière, dont la limite d'âge est fixée à soixante ans et qui réunissent les
+      conditions prévues au I de l'article L. 24 du même code à compter de l'année 2008,
+      la durée d'assurance fait l'objet d'une majoration. Cette majoration est fixée à un
+      an par période de dix années de services effectifs. »
+  - id: LEGIARTI000006400884
+    article: 21
+    en_vigueur: 2004-01-01
+    citation: >-
+      « - Les fonctionnaires relevant de la loi du 9 janvier 1986 susvisée, dont la limite
+      d'âge est fixée à soixante ans et qui réunissent les conditions prévues au I de
+      l'article 25 du présent décret à compter de l'année 2008, bénéficient d'une
+      majoration de la durée d'assurance mentionnée à l'article 20 fixée à quatre
+      trimestres par période de dix années de services effectifs. »
   nee_de: LEGIARTI000006758626
   bornes:
     liquidation.date_effet: [2008-01-01, 2011-07-01]
@@ -92,8 +128,26 @@ versions:
 - id: loi_du_9_novembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023096779, article: 78, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000023414107, article: 21, en_vigueur: 2011-07-01}
+  - id: LEGIARTI000023096779
+    article: 78
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Pour l'application des dispositions du I de l'article L. 14 du code des pensions
+      civiles et militaires de retraite aux fonctionnaires relevant de la loi n° 86-33 du
+      9 janvier 1986 portant dispositions statutaires relatives à la fonction publique
+      hospitalière, dont la limite d'âge est fixée à soixante-deux ans et qui réunissent
+      les conditions prévues au I de l'article L. 24 du même code à compter de l'année
+      2008, la durée d'assurance fait l'objet d'une majoration. Cette majoration est fixée
+      à un an par période de dix années de services effectifs. »
+  - id: LEGIARTI000023414107
+    article: 21
+    en_vigueur: 2011-07-01
+    citation: >-
+      « III.-Les fonctionnaires relevant de la loi du 9 janvier 1986 susvisée, dont la
+      limite d'âge est fixée à soixante-deux ans et qui réunissent les conditions prévues
+      au I de l'article 25 du présent décret à compter de l'année 2008, bénéficient d'une
+      majoration de la durée d'assurance mentionnée à l'article 20 fixée à quatre
+      trimestres par période de dix années de services effectifs. »
   nee_de: LEGIARTI000023096779
   bornes:
     liquidation.date_effet: [2011-07-01, 2023-09-01]

@@ -28,7 +28,12 @@ versions:
 - id: sans_droit_avant_juillet_1974
   statut: lue
   textes:
-  - {id: LEGIARTI000006755945, article: "loi n° 75-3 du 3 janvier 1975, article 21", en_vigueur: 1974-07-01}
+  - id: LEGIARTI000006755945
+    article: loi n° 75-3 du 3 janvier 1975, article 21
+    en_vigueur: 1974-07-01
+    citation: >-
+      « A l'exclusion des articles du titre II, les dispositions de la présente loi
+      s'appliquent au 1er juillet 1974. »
   bornes:
     periode.debut: [null, 1974-07-01]
   contenu:

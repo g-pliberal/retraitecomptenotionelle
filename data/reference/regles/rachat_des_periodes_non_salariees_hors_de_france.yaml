@@ -31,7 +31,16 @@ versions:
 - id: sans_droit_avant_1966
   statut: lue
   textes:
-  - {id: LEGIARTI000006755710, article: "loi n° 65-555 du 10 juillet 1965, article 6", en_vigueur: 1965-07-11}
+  - id: LEGIARTI000006755710
+    article: loi n° 65-555 du 10 juillet 1965, article 6
+    en_vigueur: 1965-07-11
+    citation: >-
+      « les dispositions de nature législatives ci-dessus substituées sont abrogées.* Des
+      arrêtés fixeront forfaitairement pour chacune des années à prendre en considération,
+      et pour chaque classe de cotisation, le montant du versement à effectuer par les
+      intéressés. Des arrêtés fixeront le montant des versements à effectuer par les
+      personnes exerçant ou ayant exercé une activité agricole au titre des cotisations
+      prévues à l'article 1123 du Code rural. »
   bornes:
     demande.rachat: [null, 1966-09-30]
   contenu:

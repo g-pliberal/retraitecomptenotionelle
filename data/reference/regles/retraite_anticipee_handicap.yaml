@@ -59,11 +59,59 @@ versions:
 - id: decret_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006742671, article: "L. 351-1-3 CSS", en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000006742672, article: "L. 351-1-3 CSS", en_vigueur: 2005-02-12}
-  - {id: LEGIARTI000006736526, article: "D. 351-1-5 CSS", en_vigueur: 2004-03-18}
-  - {id: LEGIARTI000006736528, article: "D. 351-1-6 CSS", en_vigueur: 2004-03-18}
-  - {id: LEGIARTI000006742633, article: "L. 351-8 CSS", en_vigueur: 2003-08-22}
+  - id: LEGIARTI000006742671
+    article: L. 351-1-3 CSS
+    en_vigueur: 2003-08-22
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée
+      dans des conditions fixées par décret pour les assurés handicapés qui ont accompli,
+      alors qu'ils étaient atteints d'une incapacité permanente au moins égale à un taux
+      fixé par décret, une durée d'assurance dans le régime général et, le cas échéant,
+      dans un ou plusieurs autres régimes obligatoires au moins égale à une limite définie
+      par décret, tout ou partie de cette durée ayant donné lieu à cotisations à la charge
+      de l'assuré. »
+  - id: LEGIARTI000006742672
+    article: L. 351-1-3 CSS
+    en_vigueur: 2005-02-12
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée
+      dans des conditions fixées par décret pour les assurés handicapés qui ont accompli,
+      alors qu'ils étaient atteints d'une incapacité permanente au moins égale à un taux
+      fixé par décret, une durée d'assurance dans le régime général et, le cas échéant,
+      dans un ou plusieurs autres régimes obligatoires au moins égale à une limite définie
+      par décret, tout ou partie de cette durée ayant donné lieu à cotisations à la charge
+      de l'assuré. »
+  - id: LEGIARTI000006736526
+    article: D. 351-1-5 CSS
+    en_vigueur: 2004-03-18
+    citation: >-
+      « 4. A cinquante-huit ans pour ceux qui ont accompli, dans les conditions prévues au
+      1°, une durée d'assurance ou de périodes reconnues équivalentes au moins égale à la
+      limite fixée en vertu du deuxième alinéa de l'article L. 351-1 diminuée de 70
+      trimestres et une durée d'assurance ayant donné lieu à cotisations à leur charge au
+      moins égale à cette même limite diminuée de 90 trimestres ; 5. »
+  - id: LEGIARTI000006736528
+    article: D. 351-1-6 CSS
+    en_vigueur: 2004-03-18
+    citation: >-
+      « Le taux d'incapacité permanente prévu à l'article L. 351-1-3 est celui fixé au
+      premier alinéa de l'article L. 241-3 du code de l'action sociale et des familles
+      pour la délivrance de la carte d'invalidité. L'assuré qui demande le bénéfice des
+      dispositions de l'article L. 351-1-3 produit, à l'appui de sa demande, les pièces
+      justifiant de la décision relative à son taux d'incapacité permanente prononcée par
+      l'autorité chargée d'apprécier l'incapacité ouvrant droit à la carte d'invalidité.
+      La liste de ces pièces est fixée par arrêté du ministre chargé de la sécurité
+      sociale. »
+  - id: LEGIARTI000006742633
+    article: L. 351-8 CSS
+    en_vigueur: 2003-08-22
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1°) les assurés qui atteignent un âge déterminé ; 2°)
+      les assurés reconnus inaptes au travail dans les conditions prévues à l'article L.
+      351-7 ; 3°) les anciens déportés ou internés titulaires de la carte de déporté ou
+      interné de la Résistance ou de la carte de déporté ou interné politique ; »
   nee_de: LEGIARTI000006736526
   bornes:
     liquidation.date_effet: [2004-07-01, 2006-01-01]
@@ -91,7 +139,17 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006736527, article: "D. 351-1-5 CSS", en_vigueur: 2005-12-31, citation: "la pension est augmentée à proportion d'un nombre égal au tiers du quotient formé par la durée d'assurance dans le régime accomplie alors que l'assuré justifiait du taux d'incapacité permanente [...] et ayant donné lieu à cotisations à sa charge, d'une part, et la durée d'assurance accomplie dans le régime au sens du troisième alinéa de l'article L. 351-1, d'autre part. Ce nombre est arrondi, le cas échéant, au centième le plus proche"}
-  - {id: LEGIARTI000006742672, article: "L. 351-1-3 CSS", en_vigueur: 2005-02-12}
+  - id: LEGIARTI000006742672
+    article: L. 351-1-3 CSS
+    en_vigueur: 2005-02-12
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée
+      dans des conditions fixées par décret pour les assurés handicapés qui ont accompli,
+      alors qu'ils étaient atteints d'une incapacité permanente au moins égale à un taux
+      fixé par décret, une durée d'assurance dans le régime général et, le cas échéant,
+      dans un ou plusieurs autres régimes obligatoires au moins égale à une limite définie
+      par décret, tout ou partie de cette durée ayant donné lieu à cotisations à la charge
+      de l'assuré. »
   nee_de: LEGIARTI000006736527
   bornes:
     liquidation.date_effet: [2006-01-01, 2011-01-01]
@@ -116,9 +174,41 @@ versions:
 - id: travailleurs_handicapes_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000023035065, article: "L. 351-1-3 CSS", en_vigueur: 2010-11-11}
-  - {id: LEGIARTI000023397584, article: "D. 351-1-5 CSS", en_vigueur: 2011-01-01}
-  - {id: LEGIARTI000023397579, article: "D. 351-1-6 CSS", en_vigueur: 2011-01-01}
+  - id: LEGIARTI000023035065
+    article: L. 351-1-3 CSS
+    en_vigueur: 2010-11-11
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée
+      dans des conditions fixées par décret pour les assurés handicapés qui ont accompli,
+      alors qu'ils étaient atteints d'une incapacité permanente au moins égale à un taux
+      fixé par décret ou qu'ils bénéficiaient de la reconnaissance de la qualité de
+      travailleur handicapé mentionnée à l'article L. 5213-1 du code du travail, une durée
+      d'assurance dans le régime général et, le cas échéant, dans un ou plusieurs autres
+      régimes obligatoires au moins égale à une limite définie par décret, tout ou partie
+      de cette durée ayant donné lieu à cotisations à la charge de l'assuré. »
+  - id: LEGIARTI000023397584
+    article: D. 351-1-5 CSS
+    en_vigueur: 2011-01-01
+    citation: >-
+      « I.-L'âge prévu au premier alinéa de l'article L. 351-1 est abaissé, en application
+      de l'article L. 351-1-3 : 1.A cinquante-cinq ans pour les assurés handicapés qui ont
+      accompli dans le régime général, et, le cas échéant, dans un ou plusieurs autres
+      régimes obligatoires, alors qu'ils étaient atteints d'une incapacité permanente au
+      moins égale à celle prévue à l'article D. 351-1-6 ou avaient été reconnus
+      travailleurs handicapés au sens de l'article L. 5213-2 du code du travail, une durée
+      d'assurance ou de périodes reconnues équivalentes au moins égale à la limite fixée
+      en vertu du deuxième alinéa de l'article L. 351-1 diminuée de 40 trimestres et une
+      durée d'assurance ayant donné lieu à cotisations à leur charge au moins égale à
+      cette même limite diminuée de 60 trimestres ; »
+  - id: LEGIARTI000023397579
+    article: D. 351-1-6 CSS
+    en_vigueur: 2011-01-01
+    citation: >-
+      « L'assuré qui demande le bénéfice des dispositions de l'article L. 351-1-3 produit,
+      à l'appui de sa demande, les pièces justifiant de la décision relative à son taux
+      d'incapacité permanente prononcée par l'autorité chargée d'apprécier l'incapacité
+      ouvrant droit à la carte d'invalidité ou de la reconnaissance de la qualité de
+      travailleur handicapé prévue par l'article L. 5213-2 du code du travail. »
   nee_de: LEGIARTI000023397584
   bornes:
     liquidation.date_effet: [2011-01-01, 2015-01-01]
@@ -138,28 +228,162 @@ versions:
 - id: cinquante_pour_cent_2015
   statut: lue
   textes:
-  - {id: LEGIARTI000028498841, article: "L. 351-1-3 CSS", en_vigueur: 2014-01-22}
+  - id: LEGIARTI000028498841
+    article: L. 351-1-3 CSS
+    en_vigueur: 2014-01-22
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée
+      dans des conditions fixées par décret pour les assurés handicapés qui ont accompli,
+      alors qu'ils étaient atteints d'une incapacité permanente d'au moins 50 %, une durée
+      d'assurance dans le régime général et, le cas échéant, dans un ou plusieurs autres
+      régimes obligatoires au moins égale à une limite définie par décret, tout ou partie
+      de cette durée ayant donné lieu à cotisations à la charge de l'assuré. La pension
+      des intéressés est majorée en fonction de la durée ayant donné lieu à cotisations
+      considérée, dans des conditions précisées par décret. »
   - {id: LEGIARTI000030058836, article: "D. 351-1-5 CSS", en_vigueur: 2015-01-01, citation: "au moins égale à celle prévue à l'article D. 351-1-6"}
-  - {id: LEGIARTI000030058868, article: "D. 351-1-6 CSS", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000028498855, article: "L. 351-8 CSS", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000028498845, article: "L. 24 du code des pensions civiles et militaires",
-     en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000030058902, article: "R. 37 bis du code des pensions civiles et militaires",
-     en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000030188556, article: "R. 33 bis du code des pensions civiles et militaires",
-     en_vigueur: 2015-02-04}
-  - {id: LEGIARTI000030045388, article: "D. 14 du code des pensions civiles et militaires",
-     en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000028498863, article: "L. 14 du code des pensions civiles et militaires",
-     en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000030059003, article: "décret n° 2003-1306, article 25", en_vigueur: 2015-01-01}
+  - id: LEGIARTI000030058868
+    article: D. 351-1-6 CSS
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Le taux d'incapacité permanente prévu à l'article L. 351-1-3 est celui fixé au
+      deuxième alinéa de l'article D. 821-1. »
+  - id: LEGIARTI000028498855
+    article: L. 351-8 CSS
+    en_vigueur: 2014-01-22
+    citation: >-
+      « 1° bis Les assurés ayant interrompu leur activité professionnelle en raison de
+      leur qualité d'aidant familial telle que définie à l'article L. 245-12 du code de
+      l'action sociale et des familles qui atteignent l'âge de soixante-cinq ans dans des
+      conditions déterminées par décret en Conseil d'Etat ; 1° ter Les assurés justifiant
+      d'une incapacité permanente au moins égale à un taux fixé par décret, qui atteignent
+      l'âge mentionné à l'article L. 161-17-2 ; 2°) les assurés reconnus inaptes au
+      travail dans les conditions prévues à l'article L. 351-7 ; »
+  - id: LEGIARTI000028498845
+    article: L. 24 du code des pensions civiles et militaires
+    en_vigueur: 2014-01-22
+    citation: >-
+      « 5° Un décret fixe les conditions dans lesquelles l'âge d'ouverture du droit à
+      pension est abaissé, par rapport à un âge de référence de soixante ans, pour les
+      fonctionnaires handicapés qui totalisent, alors qu'ils étaient atteints d'une
+      incapacité permanente d' au moins 50 %, une durée d'assurance au moins égale à une
+      limite fixée par ce décret, tout ou partie de cette durée ayant donné lieu à
+      versement de retenues pour pensions. »
+  - id: LEGIARTI000030058902
+    article: R. 37 bis du code des pensions civiles et militaires
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Pour les fonctionnaires handicapés mentionnés au 5° du I de l'article L. 24, l'âge
+      d'ouverture du droit à pension est abaissé : 1° A cinquante-cinq ans s'ils
+      justifient alors qu'ils étaient atteints d'une incapacité permanente au moins égale
+      à un taux de 50 %, d'une durée d'assurance au moins égale au nombre de trimestres
+      nécessaire pour obtenir le pourcentage maximum de pension mentionné au deuxième
+      alinéa du I de l'article L. 13, diminué de 40 trimestres, et d'une durée d'assurance
+      ayant donné lieu à cotisation à leur charge au moins égale au nombre de trimestres
+      fixé à l'article L. 13, diminué de 60 trimestres ; »
+  - id: LEGIARTI000030188556
+    article: R. 33 bis du code des pensions civiles et militaires
+    en_vigueur: 2015-02-04
+    citation: >-
+      « I. – Le taux de la majoration de pension prévue au 5° du I de l'article L. 24 est
+      fixé à un tiers du quotient obtenu en divisant la durée des services accomplis au
+      sens de l'article L. 5 durant laquelle l'intéressé était atteint d'une incapacité
+      permanente d'un taux au moins égal à 50 %, par la durée de services et bonifications
+      admise en liquidation. Le taux ainsi obtenu est arrondi, le cas échéant, au centième
+      le plus proche. II. – La pension ainsi majorée ne peut excéder la pension qui aurait
+      été obtenue par application du pourcentage maximum mentionné à l'article L. 13. »
+  - id: LEGIARTI000030045388
+    article: D. 14 du code des pensions civiles et militaires
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Pour bénéficier des dispositions prévues au septième alinéa du I de l'article L.
+      14, le fonctionnaire handicapé doit justifier d'un taux d'incapacité permanente d'au
+      moins 50 %. La condition d'incapacité permanente mentionnée ci-dessus est appréciée
+      dans les conditions prévues à l'article D. 821-1 du code de la sécurité sociale. »
+  - id: LEGIARTI000028498863
+    article: L. 14 du code des pensions civiles et militaires
+    en_vigueur: 2014-01-22
+    citation: >-
+      « Le coefficient de minoration n'est pas applicable aux fonctionnaires handicapés
+      dont l'incapacité permanente est au moins égale à un taux fixé par décret ou mis à
+      la retraite pour invalidité ainsi qu'aux fonctionnaires âgés d'au moins
+      soixante-cinq ans qui bénéficient d'un nombre minimum de trimestres fixé par décret
+      au titre de la majoration de durée d'assurance prévue à l'article L. 12 ter ou qui,
+      pendant une durée et dans des conditions fixées par décret, ont apporté une aide
+      effective à leur enfant bénéficiaire de l'élément de la prestation relevant du 1° de
+      l'article L. 245-3 du code de l'action sociale et des familles. »
+  - id: LEGIARTI000030059003
+    article: décret n° 2003-1306, article 25
+    en_vigueur: 2015-01-01
+    citation: >-
+      « II.-Pour l'application aux fonctionnaires mentionnés à l'article 1er du présent
+      décret des dispositions du 5° du I de l'article L. 24 du code des pensions civiles
+      et militaires de retraite, l'âge d'ouverture du droit à pension est abaissé : 1° A
+      cinquante-cinq ans s'ils justifient, alors qu'ils étaient atteints d'une incapacité
+      permanente au moins égale à un taux de 50 % ou avaient la qualité de travailleur
+      handicapé, d'une durée d'assurance au moins égale au nombre de trimestres nécessaire
+      pour obtenir le pourcentage maximum de pension mentionné au deuxième alinéa du I de
+      l'article 16, diminué de 40 trimestres, et d'une durée d'assurance ayant donné lieu
+      à cotisation à leur charge au moins égale au nombre de trimestres fixé à l'article
+      16, diminué de 60 trimestres ; »
   - {id: LEGIARTI000030188628, article: "décret n° 2003-1306, article 24 bis", en_vigueur: 2015-02-04, citation: "un tiers du quotient obtenu en divisant la durée des services accomplis [...] durant laquelle l'intéressé était atteint d'une incapacité permanente d'un taux au moins égal à 50 %, par la durée de services et bonifications admise en liquidation"}
-  - {id: LEGIARTI000030058999, article: "décret n° 2003-1306, article 20", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000030059021, article: "décret n° 2004-1056, article 22 bis", en_vigueur: 2015-01-01}
+  - id: LEGIARTI000030058999
+    article: décret n° 2003-1306, article 20
+    en_vigueur: 2015-01-01
+    citation: >-
+      « III.-Le coefficient de minoration n'est pas applicable : 1° Aux fonctionnaires
+      handicapés dont l'incapacité permanente est au moins égale à 50 %, dans les
+      conditions prévues à l'article D. 821-1 du code de la sécurité sociale, ou mis à la
+      retraite pour invalidité après avis de la commission de réforme ; 2° Aux
+      fonctionnaires âgés d'au moins soixante-cinq ans qui bénéficient d'un nombre minimum
+      de trimestres, fixé par le décret prévu au septième alinéa du I de l'article L. 14
+      du code des pensions civiles et militaires de retraite, au titre de la majoration de
+      durée d'assurance prévue au II de l'article 21 du présent décret ou qui, pendant une
+      durée et dans des conditions fixées par le même décret, ont apporté une aide
+      effective à leur enfant bénéficiaire de l'élément de la prestation relevant du 1° de
+      l'article L. 245-3 du code de l'action sociale et des familles ; »
+  - id: LEGIARTI000030059021
+    article: décret n° 2004-1056, article 22 bis
+    en_vigueur: 2015-01-01
+    citation: >-
+      « 1° A cinquante-cinq ans s'ils justifient, alors qu'ils étaient atteints d'une
+      incapacité permanente au moins égale à un taux de 50 %, d'une durée d'assurance au
+      moins égale au nombre de trimestres nécessaire pour obtenir le pourcentage maximum
+      de pension mentionné au au deuxième alinéa du I de l'article 13, diminué de 40
+      trimestres, et d'une durée d'assurance ayant donné lieu à cotisation à leur charge
+      au moins égale au nombre de trimestres fixé par l'article 13, diminué de 60
+      trimestres ; »
   - {id: LEGIARTI000030188638, article: "décret n° 2004-1056, article 20 bis", en_vigueur: 2015-02-04, citation: "un tiers du quotient obtenu en divisant la durée des services accomplis [...] durant laquelle l'intéressé était atteint d'une incapacité permanente d'un taux au moins égal à 50 %, par la durée de services et bonifications admise en liquidation"}
-  - {id: LEGIARTI000030059015, article: "décret n° 2004-1056, article 16", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000054891893, article: "règlement du régime complémentaire des indépendants
-       approuvé par l'arrêté du 9 février 2012, article 12", en_vigueur: 2013-01-01}
+  - id: LEGIARTI000030059015
+    article: décret n° 2004-1056, article 16
+    en_vigueur: 2015-01-01
+    citation: >-
+      « III.-Le coefficient de minoration n'est pas applicable : 1° Aux agents handicapés
+      dont l'incapacité permanente est au moins égale à 50 %, dans les conditions prévues
+      à larticle D. 821-1 du code de la sécurité sociale, ou mis à la retraite en
+      application du 2° de l'article 3 ; 2° Aux agents âgés d'au moins soixante-cinq ans
+      qui bénéficient d'un nombre minimum de trimestres, fixé par le décret prévu au
+      septième alinéa du I de l'article L. 14 du code des pensions civiles et militaires
+      de retraite, au titre de la majoration de durée d'assurance prévue au II de
+      l'article 17 du présent décret ou qui, pendant une durée et dans des conditions
+      fixées par le même décret, ont apporté une aide effective à leur enfant bénéficiaire
+      de l'élément de la prestation relevant du 1° de l'article L. 245-3 du code de
+      l'action sociale et des familles ; »
+  - id: LEGIARTI000054891893
+    article: règlement du régime complémentaire des indépendants approuvé par l'arrêté du
+      9 février 2012, article 12
+    en_vigueur: 2013-01-01
+    citation: >-
+      « La pension du régime complémentaire des indépendants est liquidée sans aucun
+      abattement : a) A partir de l'âge fixé à l'article L. 161-17-2 du code de la
+      sécurité sociale et à partir de la première liquidation à taux plein de la retraite
+      de base servie par le régime social des indépendants. b) A partir de l'âge fixé aux
+      articles L. 634-3-2 ou L. 634-3-3 de ce même code si l'assuré remplit les conditions
+      permettant d'ouvrir droit à la retraite anticipée prévue par ces articles. Lorsque
+      l'assuré ne remplit aucune de ces deux conditions, chaque catégorie de points est
+      affecté d'un abattement fonction du nombre de trimestres valables pour la
+      détermination du taux au sens du deuxième alinéa de l'article L. 351-1 du code de la
+      sécurité sociale et de l'âge atteint par l'assuré à la date prévue pour l'entrée en
+      jouissance de la pension. »
   nee_de: LEGIARTI000030058836
   bornes:
     liquidation.date_effet: [2015-01-01, 2023-09-01]
@@ -195,25 +419,186 @@ versions:
 - id: duree_cotisee_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047453110, article: "L. 351-1-3 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047634590, article: "D. 351-1-5 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053355992, article: "D. 351-1-5 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000053355980, article: "D. 351-1-6 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000047452736, article: "L. 351-8 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000051289852, article: "L. 351-8 CSS", en_vigueur: 2025-02-28}
-  - {id: LEGIARTI000047452804, article: "L. 24 du code des pensions civiles et militaires",
-     en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633325, article: "R. 37 bis du code des pensions civiles et militaires",
-     en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000048844775, article: "L. 14 du code des pensions civiles et militaires",
-     en_vigueur: 2023-12-31}
-  - {id: LEGIARTI000047627260, article: "décret n° 2023-435, article 13", en_vigueur: 2023-06-05}
-  - {id: LEGIARTI000050941689, article: "décret n° 2003-1306, article 25", en_vigueur: 2025-01-02}
-  - {id: LEGIARTI000050941679, article: "décret n° 2003-1306, article 20", en_vigueur: 2025-01-02}
-  - {id: LEGIARTI000050941719, article: "décret n° 2004-1056, article 22 bis", en_vigueur: 2025-01-02}
-  - {id: LEGIARTI000050941740, article: "décret n° 2004-1056, article 16", en_vigueur: 2025-01-02}
-  - {id: LEGIARTI000054896398, article: "règlement du régime complémentaire des indépendants
-       approuvé par l'arrêté du 9 février 2012, article 12", en_vigueur: 2024-06-26}
+  - id: LEGIARTI000047453110
+    article: L. 351-1-3 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée
+      dans des conditions fixées par décret pour les assurés handicapés qui ont accompli,
+      alors qu'ils étaient atteints d'une incapacité permanente d'au moins 50 %, une durée
+      d'assurance dans le régime général et, le cas échéant, dans un ou plusieurs autres
+      régimes obligatoires au moins égale à une limite définie par décret, cette durée
+      ayant donné lieu à cotisations à la charge de l'assuré. »
+  - id: LEGIARTI000047634590
+    article: D. 351-1-5 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 5. Entre cinquante-neuf ans et l'âge prévu à l'article L. 161-17-2 pour ceux qui
+      ont accompli, dans les conditions prévues au 1°, une durée d'assurance ayant donné
+      lieu à cotisations à leur charge au moins égale à la limite fixée en vertu du
+      deuxième alinéa de l'article L. 351-1 diminuée de 100 trimestres. I bis.-Les
+      dispositions du I s'appliquent aux assurés nés avant le 1er janvier 1973 sous
+      réserve des adaptations suivantes : 1° Pour les assurés nés jusqu'au 31 décembre
+      1962 inclus et entre le 1er janvier 1970 et le 31 décembre 1972 inclus : »
+  - id: LEGIARTI000053355992
+    article: D. 351-1-5 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « 5. Entre cinquante-neuf ans et l'âge prévu à l'article L. 161-17-2 pour ceux qui
+      ont accompli, dans les conditions prévues au 1°, une durée d'assurance ayant donné
+      lieu à cotisations à leur charge au moins égale à la limite fixée en vertu du
+      deuxième alinéa de l'article L. 351-1 diminuée de 100 trimestres. I bis.-Les
+      dispositions du I s'appliquent aux assurés nés avant le 1er janvier 1973 sous
+      réserve des adaptations suivantes : 1° Pour les assurés nés jusqu'au 31 décembre
+      1962 inclus et entre le 1er janvier 1970 et le 31 décembre 1972 inclus : »
+  - id: LEGIARTI000053355980
+    article: D. 351-1-6 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Le taux d'incapacité permanente prévu à l'article L. 351-1-3 est celui fixé au
+      deuxième alinéa de l'article D. 821-1. »
+  - id: LEGIARTI000047452736
+    article: L. 351-8 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1° Les assurés qui atteignent l'âge prévu au premier
+      alinéa de l'article L. 161-17-2 augmenté de trois années ; 1° bis Les assurés ayant
+      interrompu leur activité professionnelle en raison de leur qualité d'aidant familial
+      telle que définie à l'article L. 245-12 du code de l'action sociale et des familles
+      qui atteignent l'âge de soixante-cinq ans dans des conditions déterminées par décret
+      en Conseil d'Etat ; »
+  - id: LEGIARTI000051289852
+    article: L. 351-8 CSS
+    en_vigueur: 2025-02-28
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1° Les assurés qui atteignent l'âge prévu au premier
+      alinéa de l'article L. 161-17-2 augmenté de trois années ; 1° bis Les assurés ayant
+      interrompu leur activité professionnelle en raison de leur qualité d'aidant familial
+      telle que définie à l'article L. 245-12 du code de l'action sociale et des familles
+      qui atteignent l'âge de soixante-cinq ans dans des conditions déterminées par décret
+      en Conseil d'Etat ; »
+  - id: LEGIARTI000047452804
+    article: L. 24 du code des pensions civiles et militaires
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 4° Lorsque le fonctionnaire ou son conjoint est atteint d'une infirmité ou d'une
+      maladie incurable le plaçant dans l'impossibilité d'exercer une quelconque
+      profession, dans les conditions prévues à l'article L. 31 et sous réserve que le
+      fonctionnaire ait accompli au moins quinze ans de services ; 5° Un décret fixe les
+      conditions dans lesquelles l'âge d'ouverture du droit à pension est abaissé d'une
+      durée pouvant aller jusqu'à neuf ans, par rapport à l'âge mentionné à l'article L.
+      161-17-2 du code de la sécurité sociale, pour les fonctionnaires handicapés qui
+      totalisent, alors qu'ils étaient atteints d'une incapacité permanente d' au moins 50
+      %, une durée d'assurance au moins égale à une limite fixée par ce décret, cette
+      durée ayant donné lieu à versement de retenues pour pensions. »
+  - id: LEGIARTI000047633325
+    article: R. 37 bis du code des pensions civiles et militaires
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 4° A cinquante-huit ans s'ils justifient, alors qu'ils étaient atteints d'une
+      incapacité permanente au moins égale à un taux de 50 %, d'une durée d'assurance
+      ayant donné lieu à cotisation à leur charge au moins égale au nombre de trimestres
+      fixé par l'article L. 13, diminué de 90 trimestres ; 5° A cinquante-neuf ans s'ils
+      justifient, alors qu'ils étaient atteints d'une incapacité permanente au moins égale
+      à un taux de 50 %, d'une durée d'assurance ayant donné lieu à cotisation à leur
+      charge au moins égale au nombre de trimestres fixé par l'article L. 13, diminué de
+      100 trimestres. »
+  - id: LEGIARTI000048844775
+    article: L. 14 du code des pensions civiles et militaires
+    en_vigueur: 2023-12-31
+    citation: >-
+      « IV.-Pour les assurés qui bénéficient d'au moins un trimestre de majoration de
+      durée d'assurance ou de bonification au titre du b du 1° de l'article L. 9, des b et
+      b bis de l'article L. 12 ou des articles L. 12 bis ou L. 12 ter, la durée
+      d'assurance ayant donné lieu à cotisations à la charge de l'assuré, accomplie
+      l'année précédant l'âge mentionné à l'article L. 161-17-2 du code de la sécurité
+      sociale, lorsque celui-ci est égal ou supérieur à soixante-trois ans, et au delà de
+      la limite mentionnée au premier alinéa du I de l'article L. 13 du présent code ouvre
+      droit à une majoration de pension dans les mêmes conditions que celles prévues au
+      III du présent article. »
+  - id: LEGIARTI000047627260
+    article: décret n° 2023-435, article 13
+    en_vigueur: 2023-06-05
+    citation: >-
+      « 1° Pour les agents nés entre le 1er septembre 1961 et le 31 décembre 1962, ainsi
+      que pour ceux nés en 1970, 1971 et 1972, un trimestre supplémentaire ; 2° Pour les
+      agents nés en 1963, 1964, 1967, 1968 et 1969, deux trimestres supplémentaires ; 3°
+      Pour les agents nés en 1965 et 1966, trois trimestres supplémentaires. »
+  - id: LEGIARTI000050941689
+    article: décret n° 2003-1306, article 25
+    en_vigueur: 2025-01-02
+    citation: >-
+      « 4° A cinquante-huit ans s'ils justifient, alors qu'ils étaient atteints d'une
+      incapacité permanente au moins égale à un taux de 50 % ou avaient la qualité de
+      travailleur handicapé, d'une durée d'assurance ayant donné lieu à cotisation à leur
+      charge au moins égale au nombre de trimestres fixé par l'article 16, diminué de 90
+      trimestres ; 5° A cinquante-neuf ans s'ils justifient, alors qu'ils étaient atteints
+      d'une incapacité permanente au moins égale à un taux de 50 % ou avaient la qualité
+      de travailleur handicapé, d'une durée d'assurance ayant donné lieu à cotisation à
+      leur charge au moins égale au nombre de trimestres fixé par l'article 16, diminué de
+      100 trimestres. »
+  - id: LEGIARTI000050941679
+    article: décret n° 2003-1306, article 20
+    en_vigueur: 2025-01-02
+    citation: >-
+      « V.-Pour les assurés qui bénéficient d'au moins un trimestre de majoration de durée
+      d'assurance ou de bonification au titre du b du 1° de l'article 11, des 2° et 3° du
+      I de l'article 15 ou des I et II de l'article 21, la durée d'assurance ayant donné
+      lieu à cotisations à la charge de l'assuré, accomplie l'année précédant l'âge
+      mentionné à l'article L. 161-17-2 du code de la sécurité sociale, lorsque celui-ci
+      est égal ou supérieur à soixante-trois ans, et au-delà de la limite mentionnée au
+      premier alinéa du I de l'article 16 ouvre droit à une majoration de pension dans les
+      mêmes conditions que celles prévues au IV du présent article. Sont prises en compte,
+      pour le bénéfice de la majoration de pension mentionnée à l'alinéa précédent : 1°
+      Les majorations de durée d'assurance accordées au titre des articles L. 351-4, L.
+      351-4-1 et L. 351-5 du code de la sécurité sociale ; »
+  - id: LEGIARTI000050941719
+    article: décret n° 2004-1056, article 22 bis
+    en_vigueur: 2025-01-02
+    citation: >-
+      « 4° A cinquante-huit ans s'ils justifient, alors qu'ils étaient atteints d'une
+      incapacité permanente au moins égale à un taux de 50 %, d'une durée d'assurance
+      ayant donné lieu à cotisation à leur charge au moins égale au nombre de trimestres
+      fixé par l'article 13, diminué de 90 trimestres ; 5° A cinquante-neuf ans s'ils
+      justifient, alors qu'ils étaient atteints d'une incapacité permanente au moins égale
+      à un taux de 50 %, d'une durée d'assurance ayant donné lieu à cotisation à leur
+      charge au moins égale au nombre de trimestres fixé par l'article 13, diminué de 100
+      trimestres. »
+  - id: LEGIARTI000050941740
+    article: décret n° 2004-1056, article 16
+    en_vigueur: 2025-01-02
+    citation: >-
+      « V.-Pour les assurés qui bénéficient d'au moins un trimestre de majoration de durée
+      d'assurance ou de bonification au titre du b du 1° du I de l'article 5, des 2° et 3°
+      du I de l'article 12 ou des I et II de l'article 17, la durée d'assurance ayant
+      donné lieu à cotisations à la charge de l'assuré, accomplie l'année précédant l'âge
+      mentionné à l'article L. 161-17-2 du code de la sécurité sociale, lorsque celui-ci
+      est égal ou supérieur à soixante-trois ans, et au-delà de la limite mentionnée au
+      premier alinéa du I de l'article 13 ouvre droit à une majoration de pension dans les
+      mêmes conditions que celles prévues au IV du présent article. Sont prises en compte,
+      pour le bénéfice de la majoration de pension mentionnée à l'alinéa précédent : 1°
+      Les majorations de durée d'assurance accordées au titre des articles L. 351-4, L.
+      351-4-1 et L. 351-5 du code de la sécurité sociale ; »
+  - id: LEGIARTI000054896398
+    article: règlement du régime complémentaire des indépendants approuvé par l'arrêté du
+      9 février 2012, article 12
+    en_vigueur: 2024-06-26
+    citation: >-
+      « La pension du présent régime est liquidée sans aucun abattement dès lors que la
+      retraite de l'assurance vieillesse de base des indépendants a été liquidée au taux
+      plein : Lorsque cette retraite de base n'est pas liquidée au taux plein, chaque
+      catégorie de points est affecté d'un abattement en fonction du nombre de trimestres
+      valables pour la détermination du taux au sens du deuxième alinéa de l'article L.
+      351-1 du code de la sécurité sociale ou bien du nombre de trimestres séparant l'âge
+      du taux plein au sens du 1° ou du 1° bis de l'article L. 351-8 du même code ou du
+      III de l'article 20 de la loi n° 2010-1330 du 9 novembre 2010 de l'âge atteint par
+      l'assuré à la date prévue pour l'entrée en jouissance de la pension. Les
+      coefficients d'abattement prévus à l'alinéa précédant figurent en annexe 2 du
+      présent règlement. »
   nee_de: LEGIARTI000047634590
   bornes:
     liquidation.date_effet: [2023-09-01, 2026-09-01]
@@ -256,8 +641,23 @@ versions:
 - id: generations_2026
   statut: lue
   textes:
-  - {id: LEGIARTI000054059626, article: "D. 351-1-5 CSS", en_vigueur: 2026-09-01}
-  - {id: LEGIARTI000054059137, article: "décret n° 2023-435, article 13", en_vigueur: 2026-05-09}
+  - id: LEGIARTI000054059626
+    article: D. 351-1-5 CSS
+    en_vigueur: 2026-09-01
+    citation: >-
+      « Pour les assurés nés avant le 1 er janvier 1973, la limite mentionnée aux 1 à 5
+      est remplacée par la durée d'assurance prévue à l'article L. 161-17-3 dans sa
+      rédaction antérieure à la loi n° 2023-270 du 14 avril 2023 de financement
+      rectification de la sécurité sociale pour 2023. »
+  - id: LEGIARTI000054059137
+    article: décret n° 2023-435, article 13
+    en_vigueur: 2026-05-09
+    citation: >-
+      « 2° 168 trimestres, pour les assurés nés entre le 1er janvier 1961 et le 31
+      décembre 1963 ; 3° 169 trimestres, pour les assurés nés entre le 1er janvier 1964 et
+      le 31 décembre 1966 ; 4° 170 trimestres, pour les assurés nés entre le 1er janvier
+      1967 et le 31 décembre 1969 ; 5° 171 trimestres, pour les assurés nés entre le 1er
+      janvier 1970 et le 31 décembre 1972 ; »
   nee_de: LEGIARTI000054059626
   bornes:
     liquidation.date_effet: [2026-09-01, null]

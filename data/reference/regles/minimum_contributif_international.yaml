@@ -31,7 +31,17 @@ versions:
 - id: minimum_proratise_avant_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006742925, article: "L. 351-10 CSS", en_vigueur: 1986-07-17}
+  - id: LEGIARTI000006742925
+    article: L. 351-10 CSS
+    en_vigueur: 1986-07-17
+    citation: >-
+      « La pension de vieillesse au taux plein est assortie, le cas échéant, d'une
+      majoration permettant de porter cette prestation à un montant minimum tenant compte
+      de la durée d'assurance et fixé par décret. La majoration pour enfants, la
+      majoration pour conjoint à charge, prévues à l'article L. 351-12 et au premier
+      alinéa de l'article L. 351-13 du présent code, et la rente des retraites ouvrières
+      et paysannes prévue à l'article 115 de l'ordonnance n°45-2454 du 19 octobre 1945
+      s'ajoutent à ce montant minimum. »
   - {reference: "circulaire ministérielle du 13 juillet 1993, point II B 2 a", publie_le: 1993-07-13}
   bornes:
     liquidation.date_effet: [null, 2004-01-01]
@@ -52,8 +62,29 @@ versions:
 - id: minimum_majore_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006742926, article: "L. 351-10 CSS", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000019959492, article: "L. 351-10 CSS", en_vigueur: 2008-12-19}
+  - id: LEGIARTI000006742926
+    article: L. 351-10 CSS
+    en_vigueur: 2004-01-01
+    citation: >-
+      « La pension de vieillesse au taux plein est assortie, le cas échéant, d'une
+      majoration permettant de porter cette prestation, lors de sa liquidation, à un
+      montant minimum tenant compte de la durée d'assurance accomplie par l'assuré dans le
+      régime général, le cas échéant rapportée à la durée d'assurance accomplie tant dans
+      le régime général que dans un ou plusieurs autres régimes obligatoires, lorsque
+      celle-ci dépasse la limite visée au deuxième alinéa de l'article L. 351-1 et fixé
+      par décret. Ce montant minimum est majoré au titre des périodes ayant donné lieu à
+      cotisations à la charge de l'assuré. »
+  - id: LEGIARTI000019959492
+    article: L. 351-10 CSS
+    en_vigueur: 2008-12-19
+    citation: >-
+      « La pension de vieillesse au taux plein est assortie, le cas échéant, d'une
+      majoration permettant de porter cette prestation, lors de sa liquidation, à un
+      montant minimum tenant compte de la durée d'assurance accomplie par l'assuré dans le
+      régime général, le cas échéant rapportée à la durée d'assurance accomplie tant dans
+      le régime général que dans un ou plusieurs autres régimes obligatoires, lorsque
+      celle-ci dépasse la limite visée au deuxième alinéa de l'article L. 351-1 et fixé
+      par décret. »
   - {reference: "circulaire Cnav n° 2004/8 du 12 février 2004, point 42 ; circulaire Cnav n° 2005/36 du 29 juillet 2005, points 3, 4 et 442",
      publie_le: 2005-07-29}
   nee_de: LEGIARTI000006742926
@@ -105,7 +136,17 @@ versions:
   - {id: LEGIARTI000036391874, article: "L. 173-2 CSS", en_vigueur: 2018-01-01, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
   - {id: LEGIARTI000023719554, article: "R. 173-7 CSS", en_vigueur: 2011-03-17, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
   - {id: LEGIARTI000019959488, article: "L. 351-10-1 CSS", en_vigueur: 2008-12-19, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
-  - {id: LEGIARTI000047453225, article: "L. 351-10 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047453225
+    article: L. 351-10 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La majoration de pension prévue à l'article L. 351-1-2 s'ajoute également à ce
+      montant minimum dans des conditions prévues par décret. Le montant du minimum prévu
+      à la première phrase du premier alinéa du présent article et celui du minimum majoré
+      prévu à la seconde phrase du même premier alinéa sont revalorisés, au 1er janvier de
+      chaque année, d'un taux au moins égal à l'évolution, depuis le 1er janvier
+      précédent, du salaire minimum de croissance mentionné à l'article L. 3231-2 du code
+      du travail. »
   - {reference: "circulaire Cnav n° 2010/54 du 21 mai 2010, note technique n° 3, point 12 ; circulaires Cnav n° 2011/80, 2013/51 et 2015/45, point 26",
      publie_le: 2015-10-01}
   nee_de: LEGIARTI000023271329

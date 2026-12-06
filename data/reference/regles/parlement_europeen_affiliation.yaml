@@ -58,7 +58,17 @@ versions:
   statut: lue
   textes:
   - {reference: "décision 2005/684/CE, Euratom du Parlement européen du 28 septembre 2005 portant adoption du statut des députés au Parlement européen, article 14 (EUR-Lex)", en_vigueur: 2009-07-14}
-  - {id: LEGIARTI000022405517, article: "loi n° 79-563, article 6, rédaction du 30 juin 2010", en_vigueur: 2010-06-30}
+  - id: LEGIARTI000022405517
+    article: loi n° 79-563, article 6, rédaction du 30 juin 2010
+    en_vigueur: 2010-06-30
+    citation: >-
+      « Les indemnités prévues à l'article 1er, éventuellement réduites dans les
+      conditions prévues à l'article 2, sont soumises aux cotisations prévues à l'article
+      41 de l'ordonnance n° 67-706 du 21 août 1967 relative à l'organisation
+      administrative et financière de la sécurité sociale et aux cotisations dues au titre
+      du régime complémentaire. Toutefois, les membres du Conseil économique, social et
+      environnemental élus au Parlement européen demeurent affiliés à la caisse des
+      retraites instituée en application de la loi n° 57-761 du 10 juillet 1957. »
   bornes:
     periode.debut: [2009-07-14, null]
   contenu:

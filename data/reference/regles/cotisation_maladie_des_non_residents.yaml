@@ -42,11 +42,58 @@ versions:
   textes:
   - {id: LEGIARTI000037950374, article: "L. 160-3 du code de la sécurité sociale", en_vigueur: 2019-07-01, citation: "lorsque la France est exclusivement compétente"}
   - {id: LEGIARTI000048683656, article: "L. 131-9 du code de la sécurité sociale", en_vigueur: 2023-12-28}
-  - {id: LEGIARTI000037456300, article: "D. 242-8 du code de la sécurité sociale", en_vigueur: 2018-09-30}
-  - {id: LEGIARTI000052041125, article: "décret n° 2007-1056 du 28 juin 2007, art. 7", en_vigueur: 2025-08-03}
-  - {id: LEGIARTI000037456798, article: "décret n° 46-2769 du 27 novembre 1946, art. 91", en_vigueur: 2018-09-30}
-  - {id: LEGIARTI000006765039, article: "décret n° 46-2769 du 27 novembre 1946, art. 139", en_vigueur: 2002-05-05}
-  - {id: LEGIARTI000031137571, article: "décret n° 46-2769 du 27 novembre 1946, art. 141", en_vigueur: 2015-09-06}
+  - id: LEGIARTI000037456300
+    article: D. 242-8 du code de la sécurité sociale
+    en_vigueur: 2018-09-30
+    citation: >-
+      « Le taux de la cotisation d'assurance maladie, maternité, invalidité, décès assise
+      sur les avantages de retraite mentionnés à l'article L. 131-2, autres que ceux
+      servis par les organismes du régime général de sécurité sociale des salariés, est
+      fixé à 1 % pour les personnes qui remplissent les conditions définies à l'article L.
+      136-1. Toutefois, pour les personnes mentionnées à l'article L. 131-9 : »
+  - id: LEGIARTI000052041125
+    article: décret n° 2007-1056 du 28 juin 2007, art. 7
+    en_vigueur: 2025-08-03
+    citation: >-
+      « Par dérogation aux dispositions de l'alinéa précédent, et conformément aux
+      dispositions de l'article D. 242-8 du code de la sécurité sociale, le taux des
+      cotisations à la charge des pensionnés mentionnés à l'alinéa précédent et de
+      l'article L. 131-9 du même code est fixé à 3,20 % sur le montant de la retraite de
+      base et à 4,20 % sur le montant des avantages de retraite complémentaire. VI.-Les
+      taux des cotisations dues par les anciens agents de l'ancien réseau Alsace-Lorraine
+      mentionnés au I de l'article 1er-1 de l'annexe au décret n° 2010-1362 du 10 novembre
+      2010 relatif au régime de prévoyance du personnel de la société nationale SNCF et
+      ses filiales et groupements d'intérêt économique relevant du champ du I de l'article
+      L. 2101-2 du code des transports sont les suivants : 2 % du montant trimestriel de
+      la pension inférieur à un plafond fixé à 5 128 euros ; »
+  - id: LEGIARTI000037456798
+    article: décret n° 46-2769 du 27 novembre 1946, art. 91
+    en_vigueur: 2018-09-30
+    citation: >-
+      « Pour les personnes qui relèvent des dispositions de l'article L. 131-9 du code de
+      la sécurité sociale, le taux des cotisations est : a) Par dérogation aux
+      dispositions du 3° de l'article D. 711-5 dudit code, de 3,70 % pour : -les pensions
+      de vieillesse, les pensions d'invalidité et les pensions de réversion prévues au
+      titre IV du présent décret ainsi que leurs avantages accessoires, à l'exception de
+      ceux mentionnés aux articles 139 et 141 du présent décret ; »
+  - id: LEGIARTI000006765039
+    article: décret n° 46-2769 du 27 novembre 1946, art. 139
+    en_vigueur: 2002-05-05
+    citation: >-
+      « Les pensions de vieillesse, éventuellement augmentées en application de l'article
+      138, sont majorées d'un dixième pour tout bénéficiaire de l'un ou l'autre sexe ayant
+      eu au moins trois enfants. Ouvrent également droit à cette majoration les enfants
+      élevés pendant neuf ans au moins avant leur seizième anniversaire par le
+      bénéficiaire et à sa charge ou à celle de son conjoint. »
+  - id: LEGIARTI000031137571
+    article: décret n° 46-2769 du 27 novembre 1946, art. 141
+    en_vigueur: 2015-09-06
+    citation: >-
+      « Les bénéficiaires d'une pension de vieillesse résidant en France ont droit, sur
+      leur demande, à une allocation au titre de chacun de leurs enfants à charge au sens
+      de l'assurance maladie du présent régime. Le montant mensuel de l'allocation est de
+      213,57 € au 1er avril 2013 lorsque la pension de vieillesse est calculée sur la base
+      de soixante trimestres au moins ; »
   nee_de: LEGIARTI000037950374
   bornes:
     pension.echeance: [2019-07-01, null]

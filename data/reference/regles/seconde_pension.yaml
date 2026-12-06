@@ -25,8 +25,12 @@ versions:
 - id: sans_droit_avant_2023
   statut: lue
   textes:
-  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26, qui crée la nouvelle pension",
-     publie_le: 2023-04-15}
+  - id: JORFARTI000047445113
+    article: loi n° 2023-270 du 14 avril 2023, article 26, qui crée la nouvelle pension
+    publie_le: 2023-04-15
+    citation: >-
+      « XII.-Le présent article entre en vigueur le 1er septembre 2023, sous réserve des
+      dispositions suivantes : »
   bornes:
     liquidation.date_effet: [null, 2023-09-01]
   contenu:
@@ -51,30 +55,126 @@ versions:
   - {id: LEGIARTI000051289731, article: "L. 161-22-1-1 CSS", en_vigueur: 2025-02-28, citation: "La nouvelle pension de vieillesse, résultant de l'exercice d'une activité professionnelle faisant suite à la liquidation d'une première pension, bénéficie du taux plein"}
   - {id: LEGIARTI000047958952, article: "D. 161-2-22-1 CSS", en_vigueur: 2023-09-01, citation: "5 % du montant annuel du plafond"}
   - {id: LEGIARTI000047960982, article: "R. 161-19-2 CSS", en_vigueur: 2023-09-01, citation: "calculée, liquidée et servie dans les conditions applicables à la pension de vieillesse dans le régime dont relève l'assuré au titre de cette nouvelle pension"}
-  - {id: LEGIARTI000053335651, article: "R. 351-29 CSS, III : le salaire mensuel moyen du salarié",
-     en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000047961824, article: "D. 634-1 CSS, qui écarte R. 351-29 pour l'indépendant",
-     en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000049917702, article: "D. 634-1 CSS, qui écarte R. 351-29 pour l'indépendant",
-     en_vigueur: 2024-07-09}
-  - {id: LEGIARTI000047961079, article: "R. 634-1 CSS : le revenu annuel moyen de l'indépendant",
-     en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053356087, article: "D. 634-1 CSS, qui n'écarte plus R. 351-29",
-     en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000053356107, article: "D. 634-3 CSS : R. 351-29 pour l'indépendant, sans ses III et IV",
-     en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000048838330, article: "D. 633-2 CSS : l'assiette minimale de l'artisan et du commerçant, sans dispense du pensionné",
-     en_vigueur: 2023-12-31}
-  - {id: LEGIARTI000054891743, article: "règlement du RCI, article 4 : les cotisations du retraité « ne sont pas productives de droits »",
-     en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000054895766, article: "règlement du RCI, article 4, « Sous réserve des dispositions du deuxième alinéa de l'article 27 »",
-     en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054892085, article: "règlement du RCI, article 27 : le service de la pension en cumul, sans droit nouveau",
-     en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000054906642, article: "règlement du RCI, article 27, réduit à son premier alinéa jusqu'en 2025",
-     en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054906651, article: "règlement du RCI, article 27 : la seconde pension du RCI en cumul intégral",
-     en_vigueur: 2025-01-01}
+  - id: LEGIARTI000053335651
+    article: 'R. 351-29 CSS, III : le salaire mensuel moyen du salarié'
+    en_vigueur: 2026-01-01
+    citation: >-
+      « 2° L'année d'entrée en jouissance de la pension ; 3° Les années comprenant
+      uniquement des périodes prévues à l'article L. 351-3. II.-Les caisses primaires
+      assurant le service des indemnités journalières mentionnées au 2° de l'article L.
+      330-1 fournissent aux caisses chargées de la gestion de l'assurance vieillesse les
+      renseignements permettant de prendre en compte, pour la détermination du salaire
+      servant de base au calcul de la pension, les indemnités journalières mentionnées au
+      deuxième alinéa du I. III.-Pour l'application de l'article L. 161-22-1-1, le salaire
+      servant de base au calcul de la pension mentionné au premier alinéa du I est le
+      salaire mensuel moyen correspondant aux cotisations versées au cours de chaque année
+      civile ayant donné lieu, au titre de la nouvelle pension, à la validation d'au moins
+      un trimestre selon les règles définies à l'article R. 351-9. »
+  - id: LEGIARTI000047961824
+    article: D. 634-1 CSS, qui écarte R. 351-29 pour l'indépendant
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Sont applicables, en matière d'assurance vieillesse, aux travailleurs indépendants
+      mentionnés à l'article L. 631-1, et ce pour les périodes postérieures au 31 décembre
+      1972, les dispositions règlementaires des chapitres 1er à 5 du titre V du livre III,
+      à l'exception des articles R. 351-11, R. 351-29, R. 351-29-1, R. 351-37-1 à R.
+      351-37-11, sous réserve des adaptations suivantes : »
+  - id: LEGIARTI000049917702
+    article: D. 634-1 CSS, qui écarte R. 351-29 pour l'indépendant
+    en_vigueur: 2024-07-09
+    citation: >-
+      « Sont applicables, en matière d'assurance vieillesse, aux travailleurs indépendants
+      mentionnés à l'article L. 631-1, et ce pour les périodes postérieures au 31 décembre
+      1972, les dispositions règlementaires des chapitres 1er à 5 et 8 du titre V du livre
+      III, à l'exception des articles R. 351-11, R. 351-29, R. 351-29-1, R. 351-37-1 à R.
+      351-37-11. »
+  - id: LEGIARTI000047961079
+    article: 'R. 634-1 CSS : le revenu annuel moyen de l''indépendant'
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Toutefois et sous réserve des dispositions des articles R. 173-4-3 et R. 634-1-1,
+      lorsque l'assuré aura accompli postérieurement au 31 décembre 1972 plus de
+      vingt-cinq années d'assurance au titre des régimes dont il s'agit, il sera tenu
+      compte des cotisations versées au cours des vingt-cinq années civiles dont la prise
+      en considération est la plus avantageuse pour l'intéressé. Par dérogation aux
+      alinéas précédents, il est tenu compte du revenu annuel de l'année durant laquelle
+      la pension mentionnée à l'article L. 161-22-1-1 prend effet. »
+  - id: LEGIARTI000053356087
+    article: D. 634-1 CSS, qui n'écarte plus R. 351-29
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Sont applicables, en matière d'assurance vieillesse, aux travailleurs indépendants
+      mentionnés à l'article L. 631-1, et ce pour les périodes postérieures au 31 décembre
+      1972, les dispositions règlementaires des chapitres 1er à 5 et 8 du titre V du livre
+      III, à l'exception des articles R. 351-11, R. 351-37-1 à R. 351-37-11. »
+  - id: LEGIARTI000053356107
+    article: 'D. 634-3 CSS : R. 351-29 pour l''indépendant, sans ses III et IV'
+    en_vigueur: 2026-01-01
+    citation: >-
+      « 5° Le 2° du C du I n'est pas applicable au calcul de la pension liquidée en
+      application de l'article L. 161-22-1 ; 6° Au 3° du C du I, sont ajoutés les mots :
+      “et à l'article D. 634-2” ; 7° Les III et IV ne sont pas applicables. »
+  - id: LEGIARTI000048838330
+    article: 'D. 633-2 CSS : l''assiette minimale de l''artisan et du commerçant, sans dispense
+      du pensionné'
+    en_vigueur: 2023-12-31
+    citation: >-
+      « Pour les assurés en activité, autres que ceux mentionnés à l'article D. 633-12, la
+      cotisation annuelle est assise pour partie sur le revenu d'activité, tel que défini
+      à l'article L. 131-6, dans la limite du plafond mentionné au premier alinéa de
+      l'article L. 241-3 et pour partie sur la totalité de ce revenu d'activité. La
+      cotisation annuelle ne peut être calculée sur une assiette inférieure à 450 fois le
+      montant horaire du salaire minimum de croissance en vigueur le 1er janvier de
+      l'année considérée et sans application du deuxième alinéa de l'article R. 613-17. Le
+      présent alinéa s'applique aux travailleurs indépendants dont la durée d'affiliation
+      est au moins égale à quatre-vingt-dix jours au cours de cette même année. »
+  - id: LEGIARTI000054891743
+    article: 'règlement du RCI, article 4 : les cotisations du retraité « ne sont pas productives
+      de droits »'
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Sous réserve des dispositions de l'article 31, les cotisations versées au régime
+      d'assurance vieillesse complémentaire obligatoire par un retraité de ce régime
+      afférentes à des périodes postérieures à la date d'arrêt du compte ne sont pas
+      productives de droits. »
+  - id: LEGIARTI000054895766
+    article: règlement du RCI, article 4, « Sous réserve des dispositions du deuxième alinéa
+      de l'article 27 »
+    en_vigueur: 2024-06-26
+    citation: >-
+      « Sous réserve des dispositions du deuxième alinéa de l'article 27 et de l'article
+      31, les cotisations versées au présent régime par un retraité de ce régime
+      afférentes à des périodes postérieures à la date d'arrêt du compte ne sont pas
+      productives de droits. »
+  - id: LEGIARTI000054892085
+    article: 'règlement du RCI, article 27 : le service de la pension en cumul, sans droit
+      nouveau'
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Lorsque l'assuré est soumis à une suspension dans le régime de base en application
+      des alinéas 2 et 3 de l'article L. 634-6 du code de la sécurité sociale, le service
+      de la pension de vieillesse complémentaire est suspendu pour la même durée. L'assuré
+      peut bénéficier du service intégral de sa pension de vieillesse complémentaire
+      lorsque les conditions visées aux alinéas 4 à 6 de l'article L. 634-6 du code de la
+      sécurité sociale sont remplies. »
+  - id: LEGIARTI000054906642
+    article: règlement du RCI, article 27, réduit à son premier alinéa jusqu'en 2025
+    en_vigueur: 2024-06-26
+    citation: >-
+      « Les dispositions de la section 3 du chapitre 4 du titre III du livre VI du code de
+      la sécurité sociale sont applicables au service de la pension de vieillesse liquidée
+      au titre du présent régime. »
+  - id: LEGIARTI000054906651
+    article: 'règlement du RCI, article 27 : la seconde pension du RCI en cumul intégral'
+    en_vigueur: 2025-01-01
+    citation: >-
+      « Aucun droit ne peut être acquis dans le présent régime après la liquidation d'une
+      seconde pension de vieillesse résultant des nouveaux droits mentionnés au précédent
+      alinéa. La seconde pension de vieillesse est calculée, liquidée et servie dans les
+      conditions applicables à la pension de vieillesse du présent régime. La demande de
+      liquidation de la seconde pension de vieillesse au présent régime est effectuée en
+      même temps que celle du régime de base au moyen du formulaire mentionné à l'article
+      R. 161-19-3 du code de la sécurité sociale. »
   nee_de: JORFARTI000047445113
   bornes:
     liquidation.date_effet: [2023-09-01, null]
@@ -174,9 +274,27 @@ versions:
 - id: lfss_2026
   statut: lue
   textes:
-  - {id: LEGIARTI000053279747, article: "L. 161-22-1-1 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000054908896, article: "règlement du RCI, article 27, au cumul entier du 3° du A du III de L. 161-22",
-     en_vigueur: 2027-01-01}
+  - id: LEGIARTI000053279747
+    article: L. 161-22-1-1 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Par dérogation, ledit article n'est pas applicable lorsque le titulaire de la
+      pension est entré en jouissance, avant cette date, d'une autre pension de vieillesse
+      de base, à l'exception d'une pension liquidée au titre des 1° à 5° de l'article L.
+      161-22-1-2 du code de la sécurité sociale dans sa rédaction résultant dudit article.
+      Les assurés mentionnés au 2° de l'article L. 161-22-1 se constituent de nouveaux
+      droits à pension au titre des régimes de base dans les conditions prévues au présent
+      article, sans préjudice des dispositions ou des stipulations régissant les régimes
+      complémentaires auxquels ils sont affiliés. »
+  - id: LEGIARTI000054908896
+    article: règlement du RCI, article 27, au cumul entier du 3° du A du III de L. 161-22
+    en_vigueur: 2027-01-01
+    citation: >-
+      « Les dispositions des articles L. 161-22 et L. 634-6-1 du code de la sécurité
+      sociale sont applicables au service de la pension de vieillesse liquidée au titre du
+      présent régime. Lorsque les conditions mentionnées au 3° du A du III de l'article L.
+      161-22 du code de la sécurité sociale sont réunies, l'assuré se constitue de
+      nouveaux droits à pension au titre du présent régime. »
   nee_de: LEGIARTI000053279747
   bornes:
     liquidation.date_effet: [2023-09-01, null]

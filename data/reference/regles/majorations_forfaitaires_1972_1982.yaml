@@ -138,12 +138,31 @@ versions:
   - id: LEGIARTI000006755694
     article: loi n° 75-1279 du 30 décembre 1975, article 3
     en_vigueur: 1976-07-01
+    citation: >-
+      « Sont majorées forfaitairement de 5 p. 100 : Les pensions de vieillesse dues au
+      titre des articles L. 331 à L. 335 du code de la sécurité sociale, dont l'entrée en
+      jouissance est antérieure au 1er janvier 1973 et qui ont été liquidées sur la base
+      de la durée maximum d'assurance susceptible d'être prise en compte à leur date
+      d'entrée en jouissance ; »
   - id: LEGIARTI000006755695
     article: loi n° 75-1279 du 30 décembre 1975, article 4
     en_vigueur: 1976-07-01
+    citation: >-
+      « Les dispositions de la présente loi prendront effet au 1er juillet 1976. Toutefois
+      les assurés visés à l'avant-dernier alinéa de l'article L. 332 du code de la
+      sécurité sociale, dont la pension prendra effet avant le 1er juillet 1977, ne
+      pourront bénéficier à soixante ans du taux normalement applicable à soixante-cinq
+      ans que s'ils justifient d'une durée d'assurance supérieure à celle prévue audit
+      alinéa. »
   - id: LEGIARTI000006755703
     article: loi n° 77-657 du 28 juin 1977, article 1er
     en_vigueur: 1977-06-29
+    citation: >-
+      « Sont majorées forfaitairement de 5 p. 100 à compter du 1er octobre 1977 : Les
+      pensions de vieillesse dues au titre des articles L. 331 à L. 335 du code de la
+      sécurité sociale, dont l'entrée en jouissance est antérieure au 1er janvier 1973 et
+      qui ont été liquidées sur la base de la durée maximum d'assurance susceptible d'être
+      prise en compte à leur date d'entrée en jouissance ; »
   - id: LEGIARTI000006756135
     article: loi n° 82-599 du 13 juillet 1982, article 1er
     en_vigueur: 1982-12-01
@@ -152,6 +171,8 @@ versions:
   - id: LEGIARTI000006756136
     article: loi n° 82-599 du 13 juillet 1982, article 2
     en_vigueur: 1982-12-01
+    citation: >-
+      « 4 % quand elles ont pris effet entre le 1er janvier et le 31 décembre 1972 ; »
   nee_de: LEGIARTI000006755694
   bornes:
     liquidation.date_effet: [1972-01-01, 1973-01-01]
@@ -240,6 +261,9 @@ versions:
   - id: LEGIARTI000006756135
     article: loi n° 82-599 du 13 juillet 1982, article 1er
     en_vigueur: 1982-12-01
+    citation: >-
+      « 1,5 % quand elles ont pris effet entre le 1er janvier et le 31 décembre 1974 et
+      ont été liquidées sur la base d'une durée d'assurance de trente-six années. »
   bornes:
     liquidation.date_effet: [1975-01-01, null]
   contenu:

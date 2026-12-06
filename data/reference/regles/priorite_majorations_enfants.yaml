@@ -104,8 +104,26 @@ versions:
 - id: decret_1975
   statut: lue
   textes:
-  - {id: LEGIARTI000006762040, article: "décret n° 75-109, article 16", en_vigueur: 1975-02-26}
-  - {id: LEGIARTI000006762047, article: "décret n° 75-109, article 20", en_vigueur: 1975-02-26}
+  - id: LEGIARTI000006762040
+    article: décret n° 75-109, article 16
+    en_vigueur: 1975-02-26
+    citation: >-
+      « Lorsque les intéressées ont été affiliées successivement, alternativement ou
+      simultanément à un ou plusieurs des régimes visés à l'alinéa précédent, à
+      l'exception du régime général, la majoration de durée d'assurance est accordée par
+      le régime auquel l'intéressée a été affiliée en dernier lieu et, subsidiairement, en
+      cas d'affiliations simultanées, par le régime susceptible d'attribuer la pension la
+      plus élevée. La majoration prévue à l'article L. 342-1 du code de la sécurité
+      sociale ne peut être cumulée, pour un même enfant, avec un avantage de même nature
+      accordé, en vertu d'un autre texte, au titre d'un régime de base obligatoire. »
+  - id: LEGIARTI000006762047
+    article: décret n° 75-109, article 20
+    en_vigueur: 1975-02-26
+    citation: >-
+      « Les dispositions des articles 4 à 8 et 11 à 19 du présent décret s'appliquent aux
+      avantages prenant effet postérieurement au 30 juin 1974. Les articles 6 et 7
+      s'appliquent également, à compter du 1er juillet 1974, aux conjoints survivants qui
+      étaient titulaires, avant cette date, d'un avantage de réversion. »
   nee_de: LEGIARTI000006762040
   bornes:
     liquidation.date_effet: [1974-07-01, 1982-07-23]
@@ -138,7 +156,15 @@ versions:
 - id: r173_15_1985
   statut: lue
   textes:
-  - {id: LEGIARTI000006747882, article: R. 173-15, en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006747882
+    article: R. 173-15
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La majoration de durée d'assurance prévue, en faveur des mères de famille, à
+      l'article L. 351-4 est accordée, par priorité, par le régime général de sécurité
+      sociale lorsque les intéressés ont été affiliés successivement, alternativement ou
+      simultanément à ce régime et aux régimes de protection sociale agricole, des
+      professions artisanales ou des professions industrielles et commerciales. »
   nee_de: LEGIARTI000006747882
   bornes:
     liquidation.date_effet: [1985-12-21, 2001-09-18]
@@ -148,7 +174,17 @@ versions:
 - id: r173_15_2001
   statut: lue
   textes:
-  - {id: LEGIARTI000006747883, article: R. 173-15, en_vigueur: 2001-09-18}
+  - id: LEGIARTI000006747883
+    article: R. 173-15
+    en_vigueur: 2001-09-18
+    citation: >-
+      « Toutefois, pour les assurées relevant de l'article 86 du décret n° 90-1215 du 20
+      décembre 1990 modifié relatif au régime de retraite et de prévoyance des clercs et
+      employés de notaires et qui ont été affiliées soit à un seul des régimes mentionnés
+      au premier alinéa, soit à plusieurs de ces régimes, la majoration n'est pas accordée
+      par le régime spécial dès lors que l'intéressée justifie dans l'autre régime ou l'un
+      des autres régimes concernés d'une durée d'affiliation supérieure à celle du régime
+      spécial. »
   nee_de: LEGIARTI000006747883
   bornes:
     liquidation.date_effet: [2001-09-18, 2008-08-24]
@@ -160,7 +196,18 @@ versions:
 - id: r173_15_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019375554, article: R. 173-15, en_vigueur: 2008-08-24}
+  - id: LEGIARTI000019375554
+    article: R. 173-15
+    en_vigueur: 2008-08-24
+    citation: >-
+      « Toutefois, pour les assurées comptant moins de quinze années de versement de
+      cotisations ou de périodes assimilées au titre du décret n° 90-1215 du 20 décembre
+      1990 modifié relatif au régime de retraite et de prévoyance des clercs et employés
+      de notaires et qui ont été affiliées soit à un seul des régimes mentionnés au
+      premier alinéa, soit à plusieurs de ces régimes, la majoration n'est pas accordée
+      par le régime spécial dès lors que l'intéressée justifie dans l'autre régime ou l'un
+      des autres régimes concernés d'une durée d'affiliation supérieure à celle du régime
+      spécial. »
   nee_de: LEGIARTI000019375554
   bornes:
     liquidation.date_effet: [2008-08-24, 2011-05-30]
@@ -172,9 +219,34 @@ versions:
 - id: r173_15_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000024083898, article: R. 173-15, en_vigueur: 2011-05-30}
-  - {id: LEGIARTI000030059086, article: R. 173-15, en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000034595998, article: R. 173-15, en_vigueur: 2017-05-06}
+  - id: LEGIARTI000024083898
+    article: R. 173-15
+    en_vigueur: 2011-05-30
+    citation: >-
+      « De même lorsque le régime spécial est en concurrence avec les régimes de base
+      mentionnés aux premier et deuxième alinéas ci-dessus et qu'il est tenu de servir une
+      pension proportionnelle de vieillesse calculée selon les règles du régime général au
+      titre de la coordination, il est fait application des règles édictées auxdits
+      alinéas et donnant compétence prioritairement au régime général ou, à défaut, au
+      régime de la dernière affiliation et subsidiairement, en cas d'affiliations
+      simultanées, au régime susceptible d'attribuer la pension la plus élevée. La
+      majoration de durée d'assurance susceptible d'être mise à la charge du régime
+      spécial, dans les cas où la prise en charge de cette majoration lui incombe en vertu
+      des règles de priorité ci-dessus, est celle prévue à l'article L. 351-4. »
+  - id: LEGIARTI000030059086
+    article: R. 173-15
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Les dispositions des deux premiers alinéas sont applicables à la majoration de
+      durée d'assurance instituée à l'article L. 351-4-2, lorsqu'elle est prévue dans les
+      régimes mentionnés aux mêmes alinéas. »
+  - id: LEGIARTI000034595998
+    article: R. 173-15
+    en_vigueur: 2017-05-06
+    citation: >-
+      « Les dispositions des deux premiers alinéas sont applicables à la majoration de
+      durée d'assurance instituée à l'article L. 351-4-2, lorsqu'elle est prévue dans les
+      régimes mentionnés aux mêmes alinéas. »
   nee_de: LEGIARTI000024083898
   bornes:
     liquidation.date_effet: [2011-05-30, null]

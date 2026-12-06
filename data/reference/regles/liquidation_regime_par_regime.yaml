@@ -44,21 +44,132 @@ versions:
 - id: chaque_regime_a_sa_date
   statut: lue
   textes:
-  - {id: LEGIARTI000053280889, article: "L. 161-17-2 CSS", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000047452804, article: "L. 24 CPCMR", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047452796, article: "L. 25 CPCMR", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000024266924, article: "arrêté du 30 décembre 1970 (Ircantec), article 16",
-     en_vigueur: 2011-07-01}
+  - id: LEGIARTI000053280889
+    article: L. 161-17-2 CSS
+    en_vigueur: 2025-12-31
+    citation: >-
+      « 5° Soixante-trois ans et trois mois, pour les assurés nés en 1966 ; 6°
+      Soixante-trois ans et six mois, pour les assurés nés en 1967 ; 7° Soixante-trois ans
+      et neuf mois, pour les assurés nés en 1968. Pour les assurés nés avant le 1 er
+      septembre 1961, il est celui applicable en application du présent article dans sa
+      rédaction antérieure à la loi n° 2025-1403 du 30 décembre 2025 de financement de la
+      sécurité sociale pour 2026. »
+  - id: LEGIARTI000047452804
+    article: L. 24 CPCMR
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Par dérogation au premier alinéa du présent 1°, la liquidation de la pension peut,
+      pour les fonctionnaires occupant ou ayant occupé un emploi classé en catégorie
+      active, intervenir à compter d'un âge anticipé égal à l'âge mentionné au premier
+      alinéa de l'article L. 161-17-2 du code de la sécurité sociale diminué de cinq
+      années. Cette faculté est ouverte à la condition que le fonctionnaire puisse se
+      prévaloir, au total, d'au moins dix-sept ans de services accomplis indifféremment
+      dans de tels emplois, dits services actifs. »
+  - id: LEGIARTI000047452796
+    article: L. 25 CPCMR
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 5° Avant l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale,
+      pour les militaires autres que ceux mentionnés à l'article L. 24 du présent code,
+      lorsqu'ils ont accompli à la date de leur radiation des cadres ou des contrôles
+      moins de quinze ans de services effectifs. Pour l'application des dispositions du
+      présent article, les règles de liquidation de la pension sont celles en vigueur au
+      moment de sa mise en paiement. Le traitement ou la solde mentionnés à l'article L.
+      15 sont revalorisés pendant la période comprise entre la radiation des cadres et la
+      mise en paiement de la pension, conformément aux dispositions de l'article L. 16. »
+  - id: LEGIARTI000024266924
+    article: arrêté du 30 décembre 1970 (Ircantec), article 16
+    en_vigueur: 2011-07-01
+    citation: >-
+      « d) Les agents et anciens agents nés entre le 1er juillet 1951 et le 31 décembre
+      1955 inclus ayant eu ou élevé au moins trois enfants, visés au IV de l'article 20 de
+      la loi n° 2010-1330 du 9 novembre 2010 ou au IV de l'article 21 de la loi n°
+      2010-1330 du 9 novembre 2010. Paragraphe 2. Les agents ou anciens agents ayant un
+      âge compris entre l'âge prévu à l'article L. 161-17-2 du code de la sécurité sociale
+      et l'âge prévu au 1° de l'article L. 351-8 du même code à la date d'effet de la
+      liquidation de leur allocation et justifiant d'une durée d'assurance inférieure à
+      celle déterminée au deuxième alinéa de l'article L. 351-1 du code de la sécurité
+      sociale peuvent également faire liquider leur retraite par anticipation. »
   - {reference: "accord national interprofessionnel du 17 novembre 2017 (Agirc-Arrco), article 84, version applicable au 1er janvier 2019",
      en_vigueur: 2019-01-01}
-  - {id: LEGIARTI000006845207, article: "code de l'aviation civile, R. 426-11-1", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000024795153, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000044496243, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2021-12-16}
+  - id: LEGIARTI000006845207
+    article: code de l'aviation civile, R. 426-11-1
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Le droit à pension à taux plein d'un affilié est ouvert aux conditions suivantes :
+      Avoir atteint l'âge de cinquante ans ; Avoir validé un nombre d'annuités au moins
+      égal à : 25, lorsque N est supérieur ou égal à 7 ; (32 - N), lorsque N est supérieur
+      à 2 et inférieur à 7 ; 30, lorsque N est inférieur ou égal à 2. »
+  - id: LEGIARTI000024795153
+    article: code de l'aviation civile, R. 426-11
+    en_vigueur: 2012-01-01
+    citation: >-
+      « 2° Justifier de vingt annuités acquises au titre des services valables pour la
+      retraite tels qu'ils sont définis à l'article R. 426-13. Cette condition n'est pas
+      requise lorsque l'assuré a atteint l'âge prévu à l'article R. 426-12. II.-A.-La
+      pension est dite à taux plein si l'affilié réunit cumulativement à la date d'effet
+      de la pension les conditions suivantes : 1° Avoir atteint l'âge de cinquante-cinq
+      ans ou justifier de trente annuités acquises au titre des services valables pour la
+      retraite tels qu'ils sont définis à l'article R. 426-13 ; »
+  - id: LEGIARTI000044496243
+    article: code de l'aviation civile, R. 426-11
+    en_vigueur: 2021-12-16
+    citation: >-
+      « I.-Une pension de retraite est servie à l'affilié qui demande la liquidation de
+      ses droits à pension, dans les conditions précisées aux articles suivants, dès lors
+      qu'il réunit cumulativement à la date d'effet de la pension les conditions suivantes
+      : 1° Avoir atteint l'âge de cinquante ans ; 2° Justifier de vingt annuités acquises
+      au titre des services valables pour la retraite tels qu'ils sont définis à l'article
+      R. 426-13. Cette condition n'est pas requise lorsque l'assuré a atteint l'âge prévu
+      à l'article R. 426-12. »
   - {id: LEGIARTI000048325100, article: "code des transports, R. 6527-21", en_vigueur: 2023-11-01, citation: "dans les conditions prévues par les articles R. 6527-22, R. 6527-27, R. 6527-49 et R. 6527-50"}
-  - {id: LEGIARTI000036880164, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 2018-05-07}
-  - {id: LEGIARTI000006845221, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845222, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845227, article: "code de l'aviation civile, R. 426-15-4", en_vigueur: 1995-07-01}
+  - id: LEGIARTI000036880164
+    article: code de l'aviation civile, R. 426-16-1
+    en_vigueur: 2018-05-07
+    citation: >-
+      « Pour la période de jouissance comprise entre l'âge auquel l'affilié aura atteint
+      le nombre d'annuités nécessaires pour l'ouverture du droit à pension, et ce au plus
+      tôt à l'âge mentionné au 1° du A du II de l'article R. 426-11, et l'âge mentionné à
+      l'article L. 161-17-2 du code de la sécurité sociale, la pension mensuelle est
+      assortie d'une majoration, d'un montant de 0,8 % du plafond mensuel de calcul des
+      cotisations de la sécurité sociale en vigueur, par annuité validée dans la limite de
+      vingt-cinq, si l'affilié remplit les conditions prévues pour la liquidation d'une
+      pension sans décote dans les conditions prévues aux articles R. 426-11, R. 426-15-2,
+      R. 426-15-3 et R. 426-17. »
+  - id: LEGIARTI000006845221
+    article: code de l'aviation civile, R. 426-15-1
+    en_vigueur: 1984-07-01
+    citation: >-
+      « L'entrée en jouissance de la pension prévue à l'article R. 426-11 ne peut être
+      antérieure à la date à laquelle l'intéressé a atteint l'âge de cinquante ans.
+      Toutefois, l'entrée en jouissance prend effet immédiatement lorsque la cessation
+      d'activité est postérieure à l'âge de quarante-cinq ans accomplis, pour l'affilié
+      qui compte vingt-cinq annuités valables pour la retraite et qui demande la
+      liquidation anticipée de sa pension, sous réserve des réductions prévues à l'article
+      R. 425-18. »
+  - id: LEGIARTI000006845222
+    article: code de l'aviation civile, R. 426-15-1
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Le droit à pension peut être ouvert par anticipation : a) Pour les pensions à taux
+      plein, postérieurement au quarante-cinquième anniversaire, avec application des
+      coefficients de minoration prévus à l'article R. 426-18 ; b) Pour les pensions
+      proportionnelles, à l'exception de celles visées à l'article R. 426-11-3,
+      postérieurement au cinquantième anniversaire, si l'intéressé ne justifie pas du
+      nombre de jours validés nécessaires à l'ouverture du droit à pension proportionnelle
+      conformément aux dispositions du deuxième alinéa de l'article R. 426-11-2, avec
+      application des coefficients actuariels d'anticipation prévus à l'article R.
+      426-18-1. »
+  - id: LEGIARTI000006845227
+    article: code de l'aviation civile, R. 426-15-4
+    en_vigueur: 1995-07-01
+    citation: >-
+      « La jouissance de la pension est subordonnée à la cessation de toute activité de
+      navigant, ou de membre d'équipage, inscrits ou non sur les registres spéciaux,
+      exercée dans les catégories : essais et réception, transport aérien, travail aérien,
+      tant en France qu'à l'étranger. Sauf disposition particulière contraire, l'entrée en
+      jouissance d'une pension pour laquelle un droit est ouvert prend effet le premier
+      jour du mois suivant la réception de la demande. »
   - id: LEGIARTI000024779267
     article: décret n° 2011-1500 du 10 novembre 2011, article 26
     en_vigueur: 2012-01-01
@@ -73,21 +184,150 @@ versions:
       décembre 2017, à 18,5 annuités ; 7° Du 1er janvier 2018 au 31 décembre 2018, à 19
       annuités ; 8° Du 1er janvier 2019 au 31 décembre 2019, à 19,5 annuités. »
     lu_le: 2026-12-06
-  - {id: LEGIARTI000047634571, article: "D. 351-1-1 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053356023, article: "D. 351-1-1 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000054059621, article: "D. 351-1-1 CSS", en_vigueur: 2026-09-01}
-  - {id: LEGIARTI000047453031, article: "L. 643-3 CSS, IV", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053280388, article: "L. 643-3 CSS, IV", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000047453026, article: "L. 643-4 CSS, 2° et 3°", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047634694, article: "D. 643-14 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047634688, article: "D. 351-1-14 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053355951, article: "D. 351-1-14 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000006743795, article: "L. 643-5 CSS", en_vigueur: 2005-08-03}
-  - {id: LEGIARTI000006742675, article: "L. 351-7 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000023035688, article: "L. 351-1 CSS", en_vigueur: 2010-11-11}
+  - id: LEGIARTI000047634571
+    article: D. 351-1-1 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 4° A soixante-trois ans pour les assurés qui ont débuté leur activité avant l'âge
+      de vingt-et-un ans. II.-Les dispositions du 3° du I s'appliquent aux assurés nés
+      entre le 1er septembre 1961 et le 31 décembre 1969 sous réserve des adaptations
+      suivantes : 1° Pour les assurés nés entre le 1er septembre 1961 et 31 août 1963
+      inclus, le nombre : “ soixante-deux ” est remplacé par le nombre : “ soixante ” ; 2°
+      Pour les assurés nés entre le 1er septembre 1963 et le 31 décembre 1968 inclus, les
+      mots : “ soixante-deux ans ” sont remplacés par les mots : “ l'âge prévu à l'article
+      L. 161-17-2 minoré de deux ans et six mois ” ; »
+  - id: LEGIARTI000053356023
+    article: D. 351-1-1 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « 4° A soixante-trois ans pour les assurés qui ont débuté leur activité avant l'âge
+      de vingt-et-un ans. II.-Les dispositions du 3° du I s'appliquent aux assurés nés
+      entre le 1er septembre 1961 et le 31 décembre 1969 sous réserve des adaptations
+      suivantes : 1° Pour les assurés nés entre le 1er septembre 1961 et 31 août 1963
+      inclus, le nombre : “ soixante-deux ” est remplacé par le nombre : “ soixante ” ; 2°
+      Pour les assurés nés entre le 1er septembre 1963 et le 31 décembre 1968 inclus, les
+      mots : “ soixante-deux ans ” sont remplacés par les mots : “ l'âge prévu à l'article
+      L. 161-17-2 minoré de deux ans et six mois ” ; »
+  - id: LEGIARTI000054059621
+    article: D. 351-1-1 CSS
+    en_vigueur: 2026-09-01
+    citation: >-
+      « 3° Pour les assurés nés en 1964, les mots : “soixante-deux ans” sont remplacés par
+      les mots : “soixante ans et six mois” ; 4° Pour les assurés nés entre le 1 er
+      janvier 1965 et le 30 novembre 1965 inclus et pour les assurés nés entre le 1 er
+      décembre et le 31 décembre 1965 inclus, les mots : “soixante-deux ans” sont
+      remplacés respectivement par les mots : “soixante ans et neuf mois” et “soixante ans
+      et huit mois” ; 5° Pour les assurés nés en 1970, les mots : “ soixante-deux ans ”
+      sont remplacés par les mots : “ soixante-et-un ans et neuf mois ”. »
+  - id: LEGIARTI000047453031
+    article: L. 643-3 CSS, IV
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Pour les assurés qui bénéficient d'au moins un trimestre de majoration de durée
+      d'assurance au titre des articles L. 351-4, L. 351-4-1 ou L. 351-5, la durée
+      d'assurance ayant donné lieu à cotisations à la charge de l'assuré, accomplie
+      l'année précédant l'âge mentionné à l'article L. 161-17-2, lorsque celui-ci est égal
+      ou supérieur à soixante-trois ans, et au delà de la limite mentionnée au deuxième
+      alinéa de l'article L. 351-1 ouvre droit à une majoration de pension dans les mêmes
+      conditions que celles prévues à la première phrase du quatrième alinéa du présent I
+      et sous réserve de l'application de la seconde phrase du même quatrième alinéa. »
+  - id: LEGIARTI000053280388
+    article: L. 643-3 CSS, IV
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Pour les assurés qui bénéficient d'au moins un trimestre de majoration de durée
+      d'assurance au titre des articles L. 351-4, L. 351-4-1 ou L. 351-5, la durée
+      d'assurance ayant donné lieu à cotisations à la charge de l'assuré, accomplie
+      l'année précédant l'âge mentionné à l'article L. 161-17-2, lorsque celui-ci est égal
+      ou supérieur à soixante-trois ans, et au delà de la limite mentionnée au deuxième
+      alinéa de l'article L. 351-1 ouvre droit à une majoration de pension dans les mêmes
+      conditions que celles prévues à la première phrase du quatrième alinéa du présent I
+      et sous réserve de l'application de la seconde phrase du même quatrième alinéa. »
+  - id: LEGIARTI000047453026
+    article: L. 643-4 CSS, 2° et 3°
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Sont liquidées sans coefficient de réduction, même s'ils ne justifient pas de la
+      durée d'assurance prévue à l'article L. 643-3, les pensions de retraite : 1° Des
+      assurés ayant atteint l'âge déterminé en application du 1° de l'article L. 351-8 ;
+      2° Des assurés ayant atteint l'âge prévu au IV de l'article L. 643-3 et relevant de
+      l'une des catégories suivantes : a) Reconnus inaptes au travail dans les conditions
+      prévues à l'article L. 643-5 ; »
+  - id: LEGIARTI000047634694
+    article: D. 643-14 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « L'âge prévu au IV de l'article L. 643-3 est celui prévu à l'article D. 351-1-14. »
+  - id: LEGIARTI000047634688
+    article: D. 351-1-14 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « L'âge prévu au premier alinéa de l'article L. 351-1 est abaissé, en application de
+      l'article L. 351-1-5, à soixante-deux ans pour les assurés reconnus inaptes au
+      travail dans les conditions prévues à l'article L. 351-7 et pour les assurés dont
+      l'incapacité permanente est supérieure ou égale au pourcentage prévu pour
+      l'application de l'article L. 821-2. »
+  - id: LEGIARTI000053355951
+    article: D. 351-1-14 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « L'âge prévu au premier alinéa de l'article L. 351-1 est abaissé, en application de
+      l'article L. 351-1-5, à soixante-deux ans pour les assurés reconnus inaptes au
+      travail dans les conditions prévues à l'article L. 351-7 et pour les assurés dont
+      l'incapacité permanente est supérieure ou égale au pourcentage prévu pour
+      l'application de l'article L. 821-2. »
+  - id: LEGIARTI000006743795
+    article: L. 643-5 CSS
+    en_vigueur: 2005-08-03
+    citation: >-
+      « 1° A compter de la date de publication du décret en Conseil d'Etat prévu au V de
+      l'article L. 121-4 du code de commerce, aux conjoints adhérant à cette date, à
+      l'assurance volontaire vieillesse des travailleurs non salariés en application des
+      dispositions des 5° et 6° de l'article L. 742-6 du code de la sécurité sociale ; 2°
+      A compter du premier jour du quatrième trimestre civil suivant la date de
+      publication du décret en Conseil d'Etat prévu au V de l'article L. 121-4 du code de
+      commerce, aux conjoints collaborateurs mentionnés à l'article L. 622-8 du code de la
+      sécurité sociale autres que ceux mentionnés au 1° du présent XIV. »
+  - id: LEGIARTI000006742675
+    article: L. 351-7 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Peut être reconnu inapte au travail, l'assuré qui n'est pas en mesure de
+      poursuivre l'exercice de son emploi sans nuire gravement à sa santé et qui se trouve
+      définitivement atteint d'une incapacité de travail médicalement constatée, compte
+      tenu de ses aptitudes physiques et mentales à l'exercice d'une activité
+      professionnelle, et dont le taux est fixé par décret en Conseil d'Etat. »
+  - id: LEGIARTI000023035688
+    article: L. 351-1 CSS
+    en_vigueur: 2010-11-11
+    citation: >-
+      « L'assurance vieillesse garantit une pension de retraite à l'assuré qui en demande
+      la liquidation à partir de l'âge mentionné à l'article L. 161-17-2. Le montant de la
+      pension résulte de l'application au salaire annuel de base d'un taux croissant,
+      jusqu'à un maximum dit " taux plein ", en fonction de la durée d'assurance, dans une
+      limite déterminée, tant dans le régime général que dans un ou plusieurs autres
+      régimes obligatoires, ainsi que de celle des périodes reconnues équivalentes, ou en
+      fonction de l'âge auquel est demandée cette liquidation. »
   - {id: LEGIARTI000025014605, article: "L. 161-17-2 CSS", en_vigueur: 2011-12-23, citation: "soixante-deux ans pour les assurés nés à compter du 1er janvier 1955"}
-  - {id: LEGIARTI000025089933, article: "D. 161-2-1-9 CSS", en_vigueur: 2011-12-31}
-  - {id: LEGIARTI000047634502, article: "D. 161-2-1-9 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000025089933
+    article: D. 161-2-1-9 CSS
+    en_vigueur: 2011-12-31
+    citation: >-
+      « L'âge prévu au second alinéa de l'article L. 161-17-2 est fixé à : 1° Soixante ans
+      pour les assurés nés avant le 1er juillet 1951 ; 2° Soixante ans et quatre mois pour
+      les assurés nés entre le 1er juillet 1951 et le 31 décembre 1951 inclus ; 3°
+      Soixante ans et neuf mois pour les assurés nés en 1952 ; 4° Soixante et un ans et
+      deux mois pour les assurés nés en 1953 ; 5° Soixante et un ans et sept mois pour les
+      assurés nés en 1954 ; 6° Soixante deux ans pour les assurés nés à compter du 1er
+      janvier 1955. »
+  - id: LEGIARTI000047634502
+    article: D. 161-2-1-9 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 11° Soixante-trois ans et trois mois pour les assurés nés en 1965 ; 12°
+      Soixante-trois ans et six mois pour les assurés nés en 1966 ; 13° Soixante-trois ans
+      et neuf mois pour les assurés nés en 1967 ; 14° Soixante-quatre ans pour les assurés
+      nés à compter du 1er janvier 1968. »
   - {id: JORFARTI000031740853, article: "statuts de la CAVOM, articles 14 et 23 (arrêté du 30 décembre 2015, annexe)",
      en_vigueur: 2016-01-01}
   - {id: JORFARTI000050823056, article: "statuts de la CAVOM, article 14 (arrêté du 12 décembre 2024, annexe, II, 4°)",

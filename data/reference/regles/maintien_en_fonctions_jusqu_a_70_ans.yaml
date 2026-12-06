@@ -23,8 +23,19 @@ versions:
 - id: avant_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000044425146, article: "L. 556-1 CGFP", en_vigueur: 2022-03-01}
-  - {id: LEGIARTI000006362689, article: "L. 10 CPCMR", en_vigueur: 1964-12-01}
+  - id: LEGIARTI000044425146
+    article: L. 556-1 CGFP
+    en_vigueur: 2022-03-01
+    citation: >-
+      « Le fonctionnaire ne peut être maintenu en fonctions au-delà de l'âge limite de
+      l'activité dans l'emploi qu'il occupe, sous réserve des exceptions prévues par les
+      dispositions en vigueur. »
+  - id: LEGIARTI000006362689
+    article: L. 10 CPCMR
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les services accomplis postérieurement à la limite d'âge ne peuvent être pris en
+      compte dans une pension, sauf dans les cas exceptionnels prévus par une loi. »
   nee_de: LEGIARTI000006362689
   bornes:
     age_atteint: [null, 2023-06-14]

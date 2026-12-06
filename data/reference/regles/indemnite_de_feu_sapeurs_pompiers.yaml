@@ -34,7 +34,13 @@ versions:
 - id: avant_1991
   statut: lue
   textes:
-  - {id: LEGIARTI000006367430, article: 17, en_vigueur: 1990-12-02}
+  - id: LEGIARTI000006367430
+    article: 17
+    en_vigueur: 1990-12-02
+    citation: >-
+      « Pour permettre la prise en compte progressive de l'indemnité de feu dans leur
+      pension, la retenue pour pension actuellement supportée par les intéressés est
+      majorée dans des conditions fixées par décret en Conseil d'Etat. »
   nee_de: LEGIARTI000006367430
   bornes:
     liquidation.date_effet: [null, 1991-01-01]
@@ -92,9 +98,43 @@ versions:
 - id: decret_du_30_decembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023414111, article: 18, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000023096771, article: 17, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000042683770, article: 17, en_vigueur: 2021-01-01}
+  - id: LEGIARTI000023414111
+    article: 18
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Les indices servant pour la liquidation des pensions de retraite des
+      sapeurs-pompiers et de leurs ayants cause qui ont exercé pendant au moins dix-sept
+      ans en qualité de sapeurs-pompiers professionnels sont majorés dans les conditions
+      prévues à l'article 17 de la loi du 28 novembre 1990 susvisée. La majoration de la
+      pension de retraite des sapeurs-pompiers qui n'ont pas effectué la totalité de leur
+      carrière en qualité de sapeurs-pompiers professionnels, liquidée sur la base du
+      dernier indice brut détenu au cours des six derniers mois en qualité de
+      sapeur-pompier professionnel, est calculée proportionnellement à la durée des
+      services accomplis en qualité de sapeur-pompier professionnel. »
+  - id: LEGIARTI000023096771
+    article: 17
+    en_vigueur: 2011-07-01
+    citation: >-
+      « La jouissance de la majoration de pension résultant de l'intégration de cette
+      indemnité est subordonnée à l'accomplissement d'une durée de services effectifs de
+      dix-sept ans en qualité de sapeur-pompier professionnel et est différée jusqu'à
+      l'âge de cinquante-sept ans, ces deux dernières conditions n'étant pas applicables
+      aux sapeurs-pompiers professionnels qui sont radiés des cadres ou mis à la retraite
+      pour invalidité et aux ayants cause de ces fonctionnaires décédés avant leur
+      admission à la retraite. »
+  - id: LEGIARTI000042683770
+    article: 17
+    en_vigueur: 2021-01-01
+    citation: >-
+      « La jouissance de la majoration de pension résultant de l'intégration de cette
+      indemnité est subordonnée à l'accomplissement d'une durée de services effectifs de
+      dix-sept ans en qualité de sapeur-pompier professionnel, y compris la durée
+      accomplie sur les emplois de directeur départemental et de directeur départemental
+      adjoint des services d'incendie et de secours, et est différée jusqu'à l'âge de
+      cinquante-sept ans, ces deux dernières conditions n'étant pas applicables aux
+      sapeurs-pompiers professionnels qui sont radiés des cadres ou mis à la retraite pour
+      invalidité et aux ayants cause de ces fonctionnaires décédés avant leur admission à
+      la retraite. »
   - {id: LEGIARTI000048697305, article: 17, en_vigueur: 2023-12-28, citation: "déterminée sur la base du taux de l'indemnité de feu effectivement perçue, appliqué au dernier traitement indiciaire brut détenu depuis six mois au moins en qualité de sapeur-pompier professionnel, et proratisée sur les seules années de service accomplies en cette qualité"}
   nee_de: LEGIARTI000023414111
   bornes:

@@ -123,12 +123,46 @@ versions:
   textes:
   - {id: LEGIARTI000006362713, article: L. 18, en_vigueur: 1982-07-14, citation: "sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article L. 15"}
   - {id: LEGIARTI000006362714, article: L. 18, en_vigueur: 1991-07-27, citation: "sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article L. 15"}
-  - {id: LEGIARTI000006368226, article: 19, en_vigueur: 1985-11-19}
-  - {id: LEGIARTI000006766758, article: 11, en_vigueur: 1985-03-10}
+  - id: LEGIARTI000006368226
+    article: 19
+    en_vigueur: 1985-11-19
+    citation: >-
+      « V - Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant
+      pour les trois premiers enfants et à 5 p. 100 par enfant au-delà du troisième, sans
+      que le montant de la pension majorée puisse excéder le montant des émoluments de
+      base déterminés à l'article 15. »
+  - id: LEGIARTI000006766758
+    article: 11
+    en_vigueur: 1985-03-10
+    citation: >-
+      « V - Le taux de la majoration de la pension est fixé à 10 % de son montant pour les
+      trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le montant
+      de la pension majorée puisse excéder le montant des émoluments de base déterminés à
+      l'article 9. (1) L. n° 70-459, 4 juin 1970, art. 6. »
   - {id: LEGIARTI000006400887, article: 24, en_vigueur: 2004-01-01, citation: "En cas de dépassement, le montant de la pension et de la majoration pour enfants sont réduits à due proportion par rapport à 100 % du traitement précité revalorisé"}
   - {id: LEGIARTI000006400888, article: 24, en_vigueur: 2006-12-13, citation: "En cas de dépassement, le montant de la pension et de la majoration pour enfants sont réduits à due proportion par rapport à 100 % du traitement précité revalorisé"}
-  - {id: LEGIARTI000006781490, article: 20, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006781491, article: 20, en_vigueur: 2006-12-13}
+  - id: LEGIARTI000006781490
+    article: 20
+    en_vigueur: 2004-01-01
+    citation: >-
+      « V. - Le taux de majoration de la pension est fixé à 10 % de son montant pour les
+      trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le montant
+      de la pension majorée puisse excéder le montant des émoluments de base au calcul de
+      la pension et mentionnés à l'article 14. En cas de dépassement, le montant de la
+      pension et celui de la majoration pour enfants sont réduits à due proportion par
+      rapport à 100 % des émoluments de base revalorisés dans les mêmes conditions que
+      celles prévues par l'article 15. »
+  - id: LEGIARTI000006781491
+    article: 20
+    en_vigueur: 2006-12-13
+    citation: >-
+      « V. - Le taux de majoration de la pension est fixé à 10 % de son montant pour les
+      trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le montant
+      de la pension majorée puisse excéder le montant des émoluments de base au calcul de
+      la pension et mentionnés à l'article 14. En cas de dépassement, le montant de la
+      pension et celui de la majoration pour enfants sont réduits à due proportion par
+      rapport à 100 % des émoluments de base revalorisés dans les mêmes conditions que
+      celles prévues par l'article 15. »
   nee_de: LEGIARTI000006362713
   bornes:
     liquidation.date_effet: [1982-07-14, 2012-01-01]
@@ -152,8 +186,27 @@ versions:
 - id: loi_de_finances_pour_2012
   statut: lue
   textes:
-  - {id: LEGIARTI000025048273, article: 163, en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000025076852, article: L. 18, en_vigueur: 2012-01-01}
+  - id: LEGIARTI000025048273
+    article: 163
+    en_vigueur: 2012-01-01
+    citation: >-
+      « - Le I est applicable aux fonctionnaires relevant de la Caisse nationale de
+      retraites des agents des collectivités locales ainsi qu'aux ouvriers relevant du
+      régime de retraite des ouvriers des établissements industriels de l'Etat, dans les
+      conditions prévues par décret en Conseil d'Etat. III. - Le présent article est
+      applicable aux instances en cours à la date du 13 janvier 2011, la révision des
+      pensions prenant effet à compter de la date de réception par l'administration de la
+      demande qui est à l'origine de ces instances. »
+  - id: LEGIARTI000025076852
+    article: L. 18
+    en_vigueur: 2012-01-01
+    citation: >-
+      « V. – Le taux de la majoration de la pension est fixé à 10 % de son montant pour
+      les trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le
+      montant de la pension majorée puisse excéder le montant du traitement ou de la solde
+      mentionné à l'article L. 15 et revalorisé dans les conditions prévues à l'article L.
+      16. En cas de dépassement, les montants de la pension et de la majoration sont
+      réduits à due proportion. »
   nee_de: LEGIARTI000025048273
   bornes:
     liquidation.date_effet: [2012-01-01, 2020-12-29]
@@ -179,10 +232,45 @@ versions:
   statut: lue
   textes:
   - {id: "ECLI:FR:CECHR:2020:428626.20201229", en_vigueur: 2020-12-29}
-  - {id: LEGIARTI000047453210, article: L. 18, en_vigueur: 2023-04-16}
-  - {id: LEGIARTI000047456782, article: L. 18, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047985951, article: 24, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047985989, article: 20, en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047453210
+    article: L. 18
+    en_vigueur: 2023-04-16
+    citation: >-
+      « V. – Le taux de la majoration de la pension est fixé à 10 % de son montant pour
+      les trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le
+      montant de la pension majorée puisse excéder le montant du traitement ou de la solde
+      mentionné à l'article L. 15 et revalorisé dans les conditions prévues à l'article L.
+      16. »
+  - id: LEGIARTI000047456782
+    article: L. 18
+    en_vigueur: 2023-09-01
+    citation: >-
+      « V. – Le taux de la majoration de la pension est fixé à 10 % de son montant pour
+      les trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le
+      montant de la pension majorée puisse excéder le montant du traitement ou de la solde
+      mentionné à l'article L. 15 et revalorisé dans les conditions prévues à l'article L.
+      16. »
+  - id: LEGIARTI000047985951
+    article: 24
+    en_vigueur: 2023-09-01
+    citation: >-
+      « V.-Le taux de la majoration de la pension est fixé à 10 % de son montant pour les
+      trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le montant
+      de la pension majorée puisse excéder le montant du traitement mentionné à l'article
+      17. En cas de dépassement, le montant de la pension et de la majoration pour enfants
+      sont réduits à due proportion par rapport à 100 % du traitement précité revalorisé
+      dans les conditions prévues par l'article 19. »
+  - id: LEGIARTI000047985989
+    article: 20
+    en_vigueur: 2023-09-01
+    citation: >-
+      « V. - Le taux de majoration de la pension est fixé à 10 % de son montant pour les
+      trois premiers enfants et à 5 % par enfant au-delà du troisième, sans que le montant
+      de la pension majorée puisse excéder le montant des émoluments de base au calcul de
+      la pension et mentionnés à l'article 14. En cas de dépassement, le montant de la
+      pension et celui de la majoration pour enfants sont réduits à due proportion par
+      rapport à 100 % des émoluments de base revalorisés dans les mêmes conditions que
+      celles prévues par l'article 15. »
   nee_de: "ECLI:FR:CECHR:2020:428626.20201229"
   bornes:
     liquidation.date_effet: [2020-12-29, null]

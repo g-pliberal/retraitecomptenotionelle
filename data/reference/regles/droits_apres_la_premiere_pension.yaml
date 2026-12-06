@@ -95,8 +95,15 @@ versions:
 - id: loi_2014
   statut: lue
   textes:
-  - {id: JORFARTI000028493657, article: "loi n° 2014-40 du 20 janvier 2014, article 19",
-     publie_le: 2014-01-21}
+  - id: JORFARTI000028493657
+    article: loi n° 2014-40 du 20 janvier 2014, article 19
+    publie_le: 2014-01-21
+    citation: >-
+      « L. 161-22-1 A. - La reprise d'activité par le bénéficiaire d'une pension de
+      vieillesse personnelle servie par un régime de retraite de base légalement
+      obligatoire n'ouvre droit à aucun avantage de vieillesse, de droit direct ou dérivé,
+      auprès d'aucun régime légal ou rendu légalement obligatoire d'assurance vieillesse,
+      de base ou complémentaire. »
   - {id: LEGIARTI000028496884, article: "L. 161-22-1 A CSS", en_vigueur: 2014-01-22, citation: "La reprise d'activité par le bénéficiaire d'une pension de vieillesse personnelle servie par un régime de retraite de base légalement obligatoire n'ouvre droit à aucun avantage de vieillesse, de droit direct ou dérivé, auprès d'aucun régime légal ou rendu légalement obligatoire d'assurance vieillesse, de base ou complémentaire"}
   nee_de: JORFARTI000028493657
   bornes:
@@ -123,10 +130,28 @@ versions:
 - id: loi_2023
   statut: lue
   textes:
-  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26",
-     publie_le: 2023-04-15}
+  - id: JORFARTI000047445113
+    article: loi n° 2023-270 du 14 avril 2023, article 26
+    publie_le: 2023-04-15
+    citation: >-
+      « 3° La liquidation des pensions de droit direct ou dérivé intervenant à compter du
+      1er septembre 2023 prend en compte, le cas échéant, les droits en vue d'une nouvelle
+      pension de vieillesse constitués à partir du 1er janvier 2023 en application du 2°
+      de l'article L. 161-22-1 et de l'article L. 161-22-1-1 du code de la sécurité
+      sociale, dans leur rédaction résultant du présent article ; »
   - {id: LEGIARTI000047453688, article: "L. 161-22-1 CSS", en_vigueur: 2023-09-01, citation: "La reprise ou la poursuite d'une activité professionnelle par le bénéficiaire d'une pension de vieillesse personnelle servie par un régime de retraite de base légalement obligatoire n'ouvre droit à aucun avantage de vieillesse"}
-  - {id: LEGIARTI000047450790, article: "L. 161-22-1-1 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047450790
+    article: L. 161-22-1-1 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les assurés mentionnés au 2° de l'article L. 161-22-1 se constituent de nouveaux
+      droits à pension au titre des régimes de base dans les conditions prévues au présent
+      article, sans préjudice des dispositions ou des stipulations régissant les régimes
+      complémentaires auxquels ils sont affiliés. Ces nouveaux droits sont sans incidence
+      sur le montant de la pension de vieillesse résultant de la première liquidation. La
+      nouvelle pension de vieillesse, résultant de l'exercice d'une activité
+      professionnelle faisant suite à la liquidation d'une première pension, bénéficie du
+      taux plein ou du pourcentage maximum mentionnés à l'article L. 161-17-3. »
   nee_de: JORFARTI000047445113
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
@@ -155,7 +180,15 @@ versions:
 - id: lfss_2026
   statut: lue
   textes:
-  - {id: LEGIARTI000053279754, article: "L. 161-22-1 CSS", en_vigueur: 2026-01-01}
+  - id: LEGIARTI000053279754
+    article: L. 161-22-1 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Par dérogation, ledit article n'est pas applicable lorsque le titulaire de la
+      pension est entré en jouissance, avant cette date, d'une autre pension de vieillesse
+      de base, à l'exception d'une pension liquidée au titre des 1° à 5° de l'article L.
+      161-22-1-2 du code de la sécurité sociale dans sa rédaction résultant dudit article.
+      »
   - {id: LEGIARTI000053279758, article: "L. 161-22-1-2 CSS", en_vigueur: 2025-12-31, citation: "titulaires d'une pension militaire prévue à l'article L. 6"}
   - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "à l'âge [...] prévu au 1° de l'article L. 351-8"}
   nee_de: LEGIARTI000053279758

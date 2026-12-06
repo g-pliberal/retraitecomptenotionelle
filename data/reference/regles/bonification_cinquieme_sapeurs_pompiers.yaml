@@ -34,7 +34,16 @@ versions:
 - id: avant_le_decret_de_1986
   statut: lue
   textes:
-  - {id: LEGIARTI000006317431, article: 125, en_vigueur: 1983-12-30}
+  - id: LEGIARTI000006317431
+    article: 125
+    en_vigueur: 1983-12-30
+    citation: >-
+      « Cet avantage est également accordé aux sapeurs-pompiers professionnels radiés des
+      cadres pour invalidité imputable au service. Cette bonification ne peut avoir pour
+      effet de porter à plus de trente-sept annuités et demie la durée des services
+      effectifs pris en compte dans la pension, sans préjudice des dispositions communes
+      relatives aux bonifications de service sous un plafond global de quarante annuités.
+      »
   - {id: JORFTEXT000000700722, en_vigueur: 1986-02-07}
   nee_de: JORFTEXT000000700722
   bornes:
@@ -131,8 +140,30 @@ versions:
 - id: decret_du_30_decembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023414050, article: 15, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000023033669, article: 125, en_vigueur: 2011-07-01}
+  - id: LEGIARTI000023414050
+    article: 15
+    en_vigueur: 2011-07-01
+    citation: >-
+      « b) Aux sapeurs-pompiers professionnels admis au bénéfice du congé pour raison
+      opérationnelle, mis à la retraite et radiés des cadres à la fin du mois de leur
+      cinquante-septième anniversaire et qui ont accompli vingt-sept ans de services
+      effectifs, pris en compte dans la constitution de leurs droits à pension, dont
+      dix-sept en qualité de sapeurs-pompiers professionnels ; »
+  - id: LEGIARTI000023033669
+    article: 125
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Les sapeurs-pompiers professionnels de tous grades des services d'incendie et de
+      secours, bénéficient à compter de l'âge de cinquante-sept ans et sous certaines
+      conditions, notamment d'une durée minimale de service susceptible d'être prise en
+      compte dans la constitution de leurs droits à pension du régime de retraite des
+      agents des collectivités locales et d'une durée de dix-sept ans de service effectif
+      en qualité de sapeur-pompier professionnel, d'une bonification du temps du service
+      accompli pour la liquidation de leur pension de retraite dans la limite de cinq
+      annuités. Cet avantage est également accordé aux sapeurs-pompiers professionnels
+      radiés des cadres pour invalidité imputable au service ainsi qu'aux sapeurs-pompiers
+      professionnels reclassés pour raison opérationnelle et aux sapeurs-pompiers
+      professionnels admis au bénéfice d'un congé pour raison opérationnelle. »
   nee_de: LEGIARTI000023414050
   bornes:
     liquidation.date_effet: [2011-07-01, 2023-09-01]
@@ -170,7 +201,19 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000047633112, article: 15, en_vigueur: 2023-09-01, citation: "sous réserve d'avoir accompli dix-sept années en cette qualité et vingt-sept années de service en tant que fonctionnaire"}
-  - {id: LEGIARTI000047452950, article: 125, en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047452950
+    article: 125
+    en_vigueur: 2023-09-01
+    citation: >-
+      « - Les fonctionnaires occupant ou ayant occupé des emplois de sapeur-pompier
+      professionnel de tous grades, y compris les emplois de directeur départemental, de
+      directeur départemental adjoint et de sous-directeur des services d'incendie et de
+      secours, bénéficient, sous certaines conditions, notamment d'une durée minimale de
+      service susceptible d'être prise en compte dans la constitution de leurs droits à
+      pension du régime de retraite des agents des collectivités territoriales et d'une
+      durée de dix-sept ans de service effectif en qualité de sapeur-pompier
+      professionnel, d'une bonification du cinquième du temps du service accompli pour la
+      liquidation de leur pension de retraite, dans la limite de cinq annuités. »
   - {id: LEGIARTI000054590023, article: 15, en_vigueur: 2026-08-01, citation: "sous réserve d'avoir accompli dix-sept années en cette qualité et vingt-sept années de service en tant que fonctionnaire"}
   nee_de: LEGIARTI000047633112
   bornes:

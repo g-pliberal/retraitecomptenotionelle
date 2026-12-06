@@ -250,7 +250,20 @@ versions:
   - {id: LEGIARTI000006772207, article: "décret n° 98-183, article 11", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
   - {id: LEGIARTI000006772208, article: "décret n° 98-183, article 12", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
   - {id: LEGIARTI000006772211, article: "décret n° 98-183, article 15", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
-  - {id: LEGIARTI000006735518, article: "code de la sécurité sociale, D. 173-1 (les droits non liquidés à ce titre au 31 décembre 1997 deviennent la rente : décret n° 98-183, article 7, 2°)", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006735518
+    article: 'code de la sécurité sociale, D. 173-1 (les droits non liquidés à ce titre au
+      31 décembre 1997 deviennent la rente : décret n° 98-183, article 7, 2°)'
+    en_vigueur: 1985-12-21
+    citation: >-
+      « 1°) aux assurés qui ont été affiliés successivement ou alternativement au régime
+      général de sécurité sociale applicable aux assurés des professions non-agricoles et
+      à un ou plusieurs régimes spéciaux de retraites relevant de l'article R. 711-1 ou de
+      l'article R. 711-24 ; 2°) aux assurés qui ont été affiliés successivement ou
+      alternativement à plusieurs régimes spéciaux de retraites ; 3°) aux assurés qui ont
+      cessé d'être soumis à un régime spécial de retraites sans avoir droit à une pension
+      d'invalidité ou de vieillesse à jouissance immédiate ou différée et qui ne sont
+      devenus ultérieurement tributaires ni d'un autre régime spécial ni du régime général
+      de sécurité sociale. »
   nee_de: LEGIARTI000006757374
   bornes:
     liquidation.date_effet: [1998-01-01, null]

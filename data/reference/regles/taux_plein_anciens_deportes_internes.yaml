@@ -48,7 +48,16 @@ versions:
       décret n° 65-315 du 23 avril 1965 complétant l'article L. 332 du code de la
       sécurité sociale, lu au fac-similé du Journal officiel du 24 avril 1965, p. 3200
     publie_le: 1965-04-24
-  - {id: LEGIARTI000006760672, article: 70-1, en_vigueur: 1973-01-01}
+  - id: LEGIARTI000006760672
+    article: 70-1
+    en_vigueur: 1973-01-01
+    citation: >-
+      « Pour les assurés justifiant d'au moins trente-sept années et demie d'assurance
+      (soit 150 trimestres) qui sont reconnus inaptes au travail par la caisse chargée de
+      la gestion du risque vieillesse ou qui sont anciens déportés et internés titulaires
+      de la carte de déporté ou interné de la Résistance ou de la carte de déporté ou
+      interné politique, la pension liquidée à un âge compris entre soixante ans et
+      soixante-cinq ans est égale à 50 p. 100 du salaire de base. »
   nee_de: JORFTEXT000000852134
   bornes:
     liquidation.date_effet: [1965-05-01, 1983-04-01]
@@ -74,9 +83,39 @@ versions:
 - id: ordonnance_du_26_mars_1982
   statut: lue
   textes:
-  - {id: LEGIARTI000006742632, article: L. 351-8, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000051289852, article: L. 351-8, en_vigueur: 2025-02-28}
-  - {id: LEGIARTI000006736520, article: D. 351-1, en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006742632
+    article: L. 351-8
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1°) les assurés qui atteignent un âge déterminé ; 2°)
+      les assurés reconnus inaptes au travail dans les conditions prévues à l'article L.
+      351-7 ; 3°) les anciens déportés ou internés titulaires de la carte de déporté ou
+      interné de la Résistance ou de la carte de déporté ou interné politique ; »
+  - id: LEGIARTI000051289852
+    article: L. 351-8
+    en_vigueur: 2025-02-28
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1° Les assurés qui atteignent l'âge prévu au premier
+      alinéa de l'article L. 161-17-2 augmenté de trois années ; »
+  - id: LEGIARTI000006736520
+    article: D. 351-1
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Seules les périodes accomplies postérieurement au 1er septembre 1939 peuvent, au
+      titre de l'article L. 161-19, être assimilées à des périodes d'assurance pour
+      l'ouverture du droit et la liquidation de la pension de vieillesse, sous réserve que
+      les intéressés aient ensuite exercé, en premier lieu, une activité au titre de
+      laquelle des cotisations ont été versées au régime général de sécurité sociale. Pour
+      bénéficier des dispositions susmentionnées, les intéressés doivent apporter la
+      preuve qu'ils ont été mobilisés ou prisonniers de guerre ou qu'ils se sont trouvés
+      dans l'une des situations énumérées ci-dessus, au moyen de la production des pièces
+      prévues par l'article 3 de l'arrêté du 9 septembre 1946 ou, éventuellement, d'une
+      attestation délivrée par le ministère ou l'office national des anciens combattants.
+      »
   nee_de: LEGIARTI000006742632
   bornes:
     liquidation.date_effet: [1983-04-01, null]

@@ -127,9 +127,34 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000044425144, article: "L. 556-2 CGFP", en_vigueur: 2022-03-01}
-  - {id: LEGIARTI000044425142, article: "L. 556-3 CGFP", en_vigueur: 2022-03-01}
-  - {id: LEGIARTI000044425140, article: "L. 556-4 CGFP", en_vigueur: 2022-03-01}
-  - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14}
+  - id: LEGIARTI000044425142
+    article: L. 556-3 CGFP
+    en_vigueur: 2022-03-01
+    citation: >-
+      « La limite d'âge est reculée d'une année pour tout fonctionnaire qui, au moment où
+      il atteignait sa cinquantième année, était parent d'au moins trois enfants vivants,
+      à la condition qu'il soit apte à l'exercice de ses fonctions. Ce recul de la limite
+      d'âge limite ne peut se cumuler avec celui prévu à l'article L. 556-2 que si l'un
+      des enfants à charge est atteint d'une invalidité égale ou supérieure à 80 % ou
+      ouvre droit au versement de l'allocation aux adultes handicapés. »
+  - id: LEGIARTI000044425140
+    article: L. 556-4 CGFP
+    en_vigueur: 2022-03-01
+    citation: >-
+      « Tout fonctionnaire ascendant d'un ou plusieurs enfants morts pour la France
+      bénéficie d'un recul de la limite d'âge de son activité d'une année par enfant
+      décédé dans ces conditions. Le même avantage est accordé au fonctionnaire qui, sans
+      pouvoir se prévaloir de la qualité d'ascendant, a, conformément aux dispositions des
+      articles L. 141-13 et L. 143-1 du code des pensions militaires d'invalidité et des
+      victimes de guerre, élevé et entretenu un enfant mort pour la France et durablement
+      remplacé auprès de lui ses parents ou l'un deux. »
+  - id: LEGIARTI000047452904
+    article: L. 556-1 CGFP
+    en_vigueur: 2023-06-14
+    citation: >-
+      « Le bénéfice cumulé de ce maintien en fonctions, des prolongations d'activité et
+      des reculs de limite d'âge prévus aux articles L. 556-2 à L. 556-5 ne peut conduire
+      le fonctionnaire à être maintenu en fonctions au delà de soixante-dix ans. »
   nee_de: LEGIARTI000047452904
   bornes:
     age_atteint: [2023-06-14, null]

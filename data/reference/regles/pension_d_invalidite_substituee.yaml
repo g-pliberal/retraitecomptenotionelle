@@ -99,8 +99,20 @@ versions:
       qu'il s'agit d'un invalide du premier groupe ou d'un invalide du deuxième groupe.
       »
     lu_le: 2026-12-06
-  - {id: LEGIARTI000006760594, article: "décret n° 45-0179 du 29 décembre 1945, article 59",
-     en_vigueur: 1972-12-30}
+  - id: LEGIARTI000006760594
+    article: décret n° 45-0179 du 29 décembre 1945, article 59
+    en_vigueur: 1972-12-30
+    citation: >-
+      « Pour la détermination du salaire annuel moyen servant de base au calcul de la
+      pension d'invalidité, il est fait application des dispositions du paragraphe 2 de
+      l'article 71, des paragraphes III et VIII (alinéa 1) de l'article 74. Les salaires
+      annuels pris en considération pour déterminer le salaire de base sont les salaires
+      revalorisés par application des coefficients mentionnés à l'article L. 313 du code
+      de la sécurité sociale. 3. Sont retenues les dix années civiles d'assurance
+      accomplies postérieurement au 31 décembre 1947 qui ont précédé soit l'interruption
+      de travail suivie d'invalidité, soit la constatation médicale de l'invalidité
+      résultant de l'usure prématurée de l'organisme, et dont la prise en considération
+      est la plus avantageuse pour l'assuré. »
   - id: LEGIARTI000006761874
     article: décret n° 61-272 du 28 mars 1961, article 2
     en_vigueur: 1984-02-23
@@ -144,7 +156,16 @@ versions:
   - {id: LEGIARTI000006742612, article: "L. 341-16 CSS", en_vigueur: 1985-12-21, citation: "ultérieurement liquidés, lorsqu'il en fait la demande, dans les conditions prévues aux articles L. 351-1 et L. 351-8"}
   - {id: LEGIARTI000006742613, article: "L. 341-16 CSS", en_vigueur: 2003-08-22, citation: "ultérieurement liquidés, lorsqu'il en fait la demande, dans les conditions prévues aux articles L. 351-1 et L. 351-8"}
   - {id: LEGIARTI000006749330, article: "R. 341-22 CSS", en_vigueur: 1985-12-21, citation: "fixée au premier jour du mois suivant le soixantième anniversaire du pensionné"}
-  - {id: LEGIARTI000006742597, article: "L. 341-4 CSS", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006742597
+    article: L. 341-4 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « En vue de la détermination du montant de la pension, les invalides sont classés
+      comme suit : 1°) invalides capables d'exercer une activité rémunérée ; 2°) invalides
+      absolument incapables d'exercer une profession quelconque ; 3°) invalides qui, étant
+      absolument incapables d'exercer une profession, sont, en outre, dans l'obligation
+      d'avoir recours à l'assistance d'une tierce personne pour effectuer les actes
+      ordinaires de la vie. »
   - {id: LEGIARTI000006742598, article: "L. 341-5 CSS", en_vigueur: 1985-12-21, citation: "Le montant minimum de la pension d'invalidité [...] ne peut être inférieur au montant de l'allocation aux vieux travailleurs salariés"}
   - {id: JORFTEXT000000504456, article: "loi n° 83-430 du 31 mai 1983, articles 3 et 7 (fac-similé du JO du 1er juin 1983)", publie_le: 1983-06-01, en_vigueur: 1983-04-01, lu_le: 2026-12-01, citation: "Les dispositions de l'article 3 sont applicables aux pensions de vieillesse substituées à des pensions d'invalidité à compter du 1er avril 1983."}
   - {id: JORFTEXT000000320660, article: "loi n° 84-575 du 9 juillet 1984, article 5",
@@ -222,7 +243,15 @@ versions:
 - id: age_legal_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000024112993, article: "R. 341-22 CSS", en_vigueur: 2011-06-03}
+  - id: LEGIARTI000024112993
+    article: R. 341-22 CSS
+    en_vigueur: 2011-06-03
+    citation: >-
+      « L'entrée en jouissance de la pension de vieillesse substituée à la pension
+      d'invalidité, en application de l'article L. 341-15, est fixée au premier jour du
+      mois suivant la date à laquelle le pensionné atteint l'âge prévu à l'article L.
+      161-17-2. L'âge minimum prévu au premier alinéa de l'article L. 341-16 est celui
+      mentionné à l'article R. 351-2. »
   nee_de: LEGIARTI000024112993
   bornes:
     liquidation.date_effet: [2011-07-01, 2017-09-01]
@@ -247,7 +276,18 @@ versions:
   textes:
   - {id: LEGIARTI000033689553, article: "L. 341-17 CSS", en_vigueur: 2016-12-25, citation: "bénéficie du revenu de remplacement mentionné à l'article L. 5421-2 du code du travail"}
   - {id: LEGIARTI000034736797, article: "D. 341-1 CSS", en_vigueur: 2017-09-01, citation: "au plus tard jusqu'à l'âge prévu au premier alinéa de l'article L. 351-1 augmenté de six mois"}
-  - {id: LEGIARTI000041398892, article: "L. 341-16 CSS", en_vigueur: 2020-01-01}
+  - id: LEGIARTI000041398892
+    article: L. 341-16 CSS
+    en_vigueur: 2020-01-01
+    citation: >-
+      « Par dérogation aux dispositions de l'article L. 341-15, lorsque l'assuré exerce
+      une activité professionnelle, la pension de vieillesse allouée au titre de
+      l'inaptitude au travail n'est attribuée que si l'assuré en fait expressément la
+      demande. L'assuré qui exerce une activité professionnelle et qui, à l'âge prévu au
+      premier alinéa de l'article L. 351-1, ne demande pas l'attribution de la pension de
+      vieillesse substituée continue de bénéficier de sa pension d'invalidité jusqu'à la
+      date à laquelle il demande le bénéfice de sa pension de retraite et au plus tard
+      jusqu'à l'âge mentionné au 1° de l'article L. 351-8. »
   nee_de: LEGIARTI000034736797
   bornes:
     liquidation.date_effet: [2017-09-01, 2023-09-01]
@@ -274,11 +314,40 @@ versions:
   textes:
   - {id: LEGIARTI000047453137, article: "L. 341-15 CSS", en_vigueur: 2023-09-01, citation: "La pension d'invalidité prend fin à l'âge prévu à l'article L. 351-1-5"}
   - {id: LEGIARTI000047453121, article: "L. 341-16 CSS", en_vigueur: 2023-09-01, citation: "dans les conditions prévues aux articles L. 351-1, à l'exclusion de son premier alinéa, et L. 351-8"}
-  - {id: LEGIARTI000047453130, article: "L. 341-17 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047453130
+    article: L. 341-17 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les premier, troisième et avant-dernier alinéas de l'article L. 341-16
+      s'appliquent à l'assuré qui, à un âge fixé par décret, exerce une activité
+      professionnelle et qui, lorsqu'il atteint l'âge prévu à l'article L. 351-1-5 ,
+      bénéficie du revenu de remplacement mentionné à l'article L. 5421-2 du code du
+      travail. »
   - {id: LEGIARTI000047633241, article: "R. 341-22 CSS", en_vigueur: 2023-09-01, citation: "au premier jour du mois suivant la date à laquelle le pensionné atteint l'âge prévu à l'article L. 351-1-5"}
-  - {id: LEGIARTI000047634682, article: "D. 341-1 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047449233, article: "L. 351-1-5 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047634707, article: "D. 634-10 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047634682
+    article: D. 341-1 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Le bénéfice de sa pension d'invalidité peut, s'il ne reprend pas d'activité
+      professionnelle, être maintenu dans les conditions mentionnées à l'article L. 341-17
+      au plus tard jusqu'à l'âge prévu à l'article L. 351-1-5 augmenté de six mois. »
+  - id: LEGIARTI000047449233
+    article: L. 351-1-5 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée,
+      dans des conditions fixées par décret, pour les assurés reconnus inaptes au travail
+      dans les conditions prévues à l'article L. 351-7 et pour ceux justifiant d'une
+      incapacité permanente au moins égale à un taux fixé par décret. »
+  - id: LEGIARTI000047634707
+    article: D. 634-10 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les assurés titulaires d'une pension d'invalidité servie au titre d'un régime visé
+      à l'article L. 632-1 ont droit, à partir du premier jour du mois suivant l'âge prévu
+      par l'article L. 351-1-5, à la pension de vieillesse allouée en cas d'inaptitude au
+      travail, laquelle se substitue, dans les conditions fixées par ledit régime, à leur
+      pension d'invalidité. »
   nee_de: LEGIARTI000047453137
   bornes:
     liquidation.date_effet: [2023-09-01, null]

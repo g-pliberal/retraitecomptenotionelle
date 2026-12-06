@@ -81,8 +81,20 @@ versions:
   statut: lue
   textes:
   - {id: LEGITEXT000006068508, article: loi n° 75-3, en_vigueur: 1974-07-01}
-  - {id: LEGIARTI000006742625, article: L. 351-4, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006742626, article: L. 351-4, en_vigueur: 2001-12-26}
+  - id: LEGIARTI000006742625
+    article: L. 351-4
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Les femmes assurées ayant élevé un ou plusieurs enfants dans les conditions
+      prévues au deuxième alinéa de l'article L. 342-4, bénéficient d'une majoration de
+      leur durée d'assurance par enfant élevé dans lesdites conditions. »
+  - id: LEGIARTI000006742626
+    article: L. 351-4
+    en_vigueur: 2001-12-26
+    citation: >-
+      « Les femmes assurées sociales ayant élevé un ou plusieurs enfants bénéficient d'une
+      majoration de leur durée d'assurance par enfant élevé dans des conditions fixées par
+      décret. »
   nee_de: LEGITEXT000006068508
   bornes:
     liquidation.date_effet: [1974-07-01, 2004-01-01]
@@ -102,8 +114,26 @@ versions:
 - id: mda_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006742627, article: L. 351-4, en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000006736529, article: D. 351-1-7, en_vigueur: 2003-12-30}
+  - id: LEGIARTI000006742627
+    article: L. 351-4
+    en_vigueur: 2003-08-22
+    citation: >-
+      « Les femmes assurées sociales bénéficient d'une majoration de leur durée
+      d'assurance d'un trimestre pour toute année durant laquelle elles ont élevé un
+      enfant, dans des conditions fixées par décret, dans la limite de huit trimestres par
+      enfant. »
+  - id: LEGIARTI000006736529
+    article: D. 351-1-7
+    en_vigueur: 2003-12-30
+    citation: >-
+      « Pour le bénéfice de la majoration prévue à l'article L. 351-4, il est attribué un
+      trimestre d'assurance à compter soit de la naissance de l'enfant, soit de son
+      adoption ou de sa prise en charge effective si elle est postérieure à la naissance.
+      Il est en outre attribué, dans la limite de sept trimestres pour chaque bénéficiaire
+      de la majoration de durée d'assurance et jusqu'au seizième anniversaire de l'enfant,
+      un trimestre d'assurance supplémentaire, à chacune de ses dates anniversaires, ou
+      pour chaque période d'un an à compter de son adoption ou sa prise en charge
+      effective. »
   - id: LEGIARTI000006226751
     article: décret n° 2003-1280 du 26 décembre 2003, article 3
     en_vigueur: 2003-12-30
@@ -139,9 +169,21 @@ versions:
   - id: LEGIARTI000021537916
     article: L. 351-4 (loi n° 2009-1646, pensions prenant effet à compter du 1er avril 2010)
     en_vigueur: 2009-12-28
+    citation: >-
+      « II.-Il est institué au bénéfice du père ou de la mère assuré social une majoration
+      de durée d'assurance de quatre trimestres attribuée pour chaque enfant mineur au
+      titre de son éducation pendant les quatre années suivant sa naissance ou son
+      adoption. »
   - id: JORFARTI000021529299
     article: loi n° 2009-1646, article 65, IX (enfants nés ou adoptés avant le 1er janvier 2010)
     en_vigueur: 2009-12-28
+    citation: >-
+      « IX. ― Pour les enfants nés ou adoptés avant le 1er janvier 2010, les majorations
+      prévues aux II et III de l'article L. 351-4 du code de la sécurité sociale sont
+      attribuées à la mère sauf si, dans un délai d'un an à compter de la publication de
+      la présente loi, le père de l'enfant apporte la preuve auprès de la caisse
+      d'assurance vieillesse qu'il a élevé seul l'enfant pendant une ou plusieurs années
+      au cours de ses quatre premières années ou des quatre années suivant son adoption. »
   nee_de: LEGIARTI000021537916
   bornes:
     liquidation.date_effet: [2010-04-01, null]
@@ -163,6 +205,12 @@ versions:
   - id: LEGIARTI000021537916
     article: L. 351-4 (loi n° 2009-1646, pensions prenant effet à compter du 1er avril 2010)
     en_vigueur: 2009-12-28
+    citation: >-
+      « II.-Il est institué au bénéfice du père ou de la mère assuré social une majoration
+      de durée d'assurance de quatre trimestres attribuée pour chaque enfant mineur au
+      titre de son éducation pendant les quatre années suivant sa naissance ou son
+      adoption. Les parents désignent d'un commun accord le bénéficiaire de la majoration
+      ou, le cas échéant, définissent la répartition entre eux de cet avantage. »
   nee_de: LEGIARTI000021537916
   bornes:
     liquidation.date_effet: [2010-04-01, null]

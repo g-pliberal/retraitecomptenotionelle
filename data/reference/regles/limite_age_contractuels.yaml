@@ -44,8 +44,21 @@ versions:
 - id: loi_de_1947
   statut: lue
   textes:
-  - {id: LEGIARTI000023096793, article: "loi n° 47-1465 du 8 août 1947, article 20", en_vigueur: 2011-07-01}
-  - {id: JORFARTI000023022519, article: "loi n° 2010-1330, article 38", en_vigueur: 2010-11-10}
+  - id: LEGIARTI000023096793
+    article: loi n° 47-1465 du 8 août 1947, article 20
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Tout employé auxiliaire ou agent contractuel de l'Etat, des départements, des
+      communes et de tous services publics peut, sur sa demande, être maintenu en activité
+      jusqu'à l'âge de soixante-sept ans, s'il réunit les conditions intellectuelles et
+      physiques suffisantes. »
+  - id: JORFARTI000023022519
+    article: loi n° 2010-1330, article 38
+    en_vigueur: 2010-11-10
+    citation: >-
+      « XIV. ― A l'article 20 de la loi n° 47-1465 du 8 août 1947 relative à certaines
+      dispositions d'ordre financier et à l'article L. 422-7 du code des communes, les
+      mots : « soixante-cinq » sont remplacés par les mots : « soixante-sept ». »
   nee_de: LEGIARTI000023096793
   bornes:
     age_atteint: [1947-08-09, 2011-07-01]
@@ -67,8 +80,22 @@ versions:
 - id: loi_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023096793, article: "loi n° 47-1465 du 8 août 1947, article 20", en_vigueur: 2011-07-01}
-  - {id: JORFARTI000023022519, article: "loi n° 2010-1330, article 38, XIV et XIX", en_vigueur: 2010-11-10}
+  - id: LEGIARTI000023096793
+    article: loi n° 47-1465 du 8 août 1947, article 20
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Tout employé auxiliaire ou agent contractuel de l'Etat, des départements, des
+      communes et de tous services publics peut, sur sa demande, être maintenu en activité
+      jusqu'à l'âge de soixante-sept ans, s'il réunit les conditions intellectuelles et
+      physiques suffisantes. »
+  - id: JORFARTI000023022519
+    article: loi n° 2010-1330, article 38, XIV et XIX
+    en_vigueur: 2010-11-10
+    citation: >-
+      « « vingt-cinq » sont remplacés par les mots : « vingt-sept » ; 2° Il est ajouté une
+      phrase ainsi rédigée : « Cette limite d'âge évolue conformément au II de l'article
+      31 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites. » II. ―
+      Au troisième alinéa de l'article 1er de la même loi, les mots : »
   nee_de: LEGIARTI000023096793
   bornes:
     age_atteint: [2011-07-01, 2012-03-14]
@@ -127,7 +154,16 @@ versions:
 - id: code_general_2022
   statut: lue
   textes:
-  - {id: LEGIARTI000044425120, article: "L. 556-13 CGFP", en_vigueur: 2022-03-01}
+  - id: LEGIARTI000044425120
+    article: L. 556-13 CGFP
+    en_vigueur: 2022-03-01
+    citation: >-
+      « Après application, le cas échéant, de l'article L. 556-12, les agents contractuels
+      dont la durée d'assurance tous régimes est inférieure à celle définie à l'article 5
+      de la loi n° 2003-775 du 21 août 2003 portant réforme des retraites peuvent sur leur
+      demande, sous réserve de l'intérêt du service et de leur aptitude physique et sans
+      préjudice des règles applicables en matière de recrutement, de renouvellement et de
+      fin de contrat, bénéficier d'une prolongation d'activité. »
   - reference: >-
       L. 556-11 et L. 556-12 du code général de la fonction publique, que l'index LEGI du
       dépôt ne porte pas, et que L. 556-13 et la loi n° 2023-270 citent
@@ -155,7 +191,17 @@ versions:
 - id: reforme_2023
   statut: lue
   textes:
-  - {id: JORFARTI000047445097, article: "loi n° 2023-270, article 10, VIII, 5°", en_vigueur: 2023-06-14}
+  - id: JORFARTI000047445097
+    article: loi n° 2023-270, article 10, VIII, 5°
+    en_vigueur: 2023-06-14
+    citation: >-
+      « 5° L'article L. 556-11 est complété par trois alinéas ainsi rédigés : « Toutefois,
+      l'agent contractuel occupant un emploi auquel s'applique la limite d'âge mentionnée
+      au premier alinéa ou une limite d'âge qui lui est égale ou supérieure peut, sur
+      autorisation, être maintenu en fonctions jusqu'à l'âge de soixante-dix ans. « Le
+      refus d'autorisation est motivé. « Le bénéfice cumulé de ce maintien en fonctions et
+      des reculs de limite d'âge prévus à l'article L. 556-12 ne peut conduire l'agent
+      contractuel à être maintenu en fonctions au delà de soixante-dix ans. » ; »
   nee_de: JORFARTI000047445097
   bornes:
     age_atteint: [2023-06-14, null]

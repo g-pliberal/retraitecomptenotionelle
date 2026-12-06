@@ -38,7 +38,14 @@ versions:
 - id: sans_droit_avant_1975
   statut: lue
   textes:
-  - {id: LEGIARTI000006762369, article: "décret n° 75-467 du 11 juin 1975, article 1er", en_vigueur: 1975-06-13}
+  - id: LEGIARTI000006762369
+    article: décret n° 75-467 du 11 juin 1975, article 1er
+    en_vigueur: 1975-06-13
+    citation: >-
+      « Les dispositions du chapitre Ier du titre III du décret susvisé du 29 décembre
+      1945 sont applicables, aux conditions fixées ci-après, aux mères de famille et aux
+      femmes chargées de famille visées par le dernier membre de phrase du troisième
+      alinéa de l'article L. 244 du code de la sécurité sociale. »
   bornes:
     demande.adhesion: [null, 1975-06-13]
   contenu:

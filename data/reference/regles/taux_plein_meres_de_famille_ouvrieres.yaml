@@ -59,7 +59,24 @@ versions:
       décret n° 76-404 du 10 mai 1976 portant application de la loi n° 75-1279, dont
       l'index JORF ne garde que la notice
     publie_le: 1976-05-12
-  - {id: LEGIARTI000006760658, article: 70-2, en_vigueur: 1978-03-16}
+  - id: LEGIARTI000006760658
+    article: 70-2
+    en_vigueur: 1978-03-16
+    citation: >-
+      « a) Des travailleurs manuels salariés mentionnés au sixième alinéa de l'article L.
+      332 du code de la sécurité sociale qui réunissent quarante et un ans d'assurance
+      dans le régime général ou dans ce régime et celui des salariés agricoles et
+      justifient avoir exercé un travail défini à l'article 70-3 pendant au moins cinq ans
+      au cours des quinze dernières années précédant leur demande de liquidation de
+      pension. b) Des mères de famille salariées mentionnées au septième alinéa de
+      l'article L. 332 du code de la sécurité sociale qui réunissent trente ans
+      d'assurance dans le régime général ou dans ce régime et celui des salariés agricoles
+      et justifient avoir exercé un travail manuel ouvrier au sens de l'article 70-4
+      pendant au moins cinq ans au cours des quinze dernières années précédant leur
+      demande de liquidation de pension. c) Des femmes assurées mentionnées au huitième
+      alinéa de l'article L. 332 du code de la sécurité sociale qui réunissent trente-sept
+      ans et demi d'assurance dans le régime général ou dans ce régime et celui des
+      salariés agricoles : »
   nee_de: JORFTEXT000000699032
   bornes:
     liquidation.date_effet: [1976-07-01, 1983-04-01]
@@ -88,8 +105,31 @@ versions:
 - id: ordonnance_du_26_mars_1982
   statut: lue
   textes:
-  - {id: LEGIARTI000006742632, article: L. 351-8, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000051289852, article: L. 351-8, en_vigueur: 2025-02-28}
+  - id: LEGIARTI000006742632
+    article: L. 351-8
+    en_vigueur: 1985-12-21
+    citation: >-
+      « 4°) les mères de famille salariées justifiant d'une durée minimum d'assurance dans
+      le régime général, ou dans ce régime et celui des salariés agricoles qui ont élevé
+      au moins un nombre minimum d'enfants, dans les conditions prévues au deuxième alinéa
+      de l'article L. 342-4, et qui ont exercé un travail manuel ouvrier pendant une durée
+      déterminée ; 5°) les anciens prisonniers de guerre lorsque, sur leur demande, leur
+      pension est liquidée à un âge variant suivant la durée de captivité dans des
+      conditions fixées par décret. »
+  - id: LEGIARTI000051289852
+    article: L. 351-8
+    en_vigueur: 2025-02-28
+    citation: >-
+      « 2° Les assurés reconnus inaptes au travail et les assurés justifiant d'une
+      incapacité permanente au moins égale à un taux fixé par décret admis à demander la
+      liquidation de leur pension de retraite dans les conditions prévues à l'article L.
+      351-1-5 ; 3° Les anciens déportés ou internés titulaires de la carte de déporté ou
+      interné de la Résistance ou de la carte de déporté ou interné politique ; 4° Les
+      mères de famille salariées justifiant d'une durée minimum d'assurance dans le régime
+      général, ou dans ce régime et celui des salariés agricoles qui ont élevé au moins un
+      nombre minimum d'enfants, dans les conditions prévues au deuxième alinéa de
+      l'article L. 342-4, et qui ont exercé un travail manuel ouvrier pendant une durée
+      déterminée ; »
   - {id: LEGIARTI000006749363, article: R. 351-23, en_vigueur: 1985-12-21, citation: "avoir exercé pendant au moins cinq ans, au cours des quinze dernières années précédant leur demande de liquidation de pension, un travail manuel ouvrier"}
   nee_de: LEGIARTI000006742632
   bornes:

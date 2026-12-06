@@ -40,7 +40,13 @@ versions:
     décret en dit
   fiabilite: moyenne, le tableau et le décret de 1953 sont lus, les lois de 1946 et 1947 ne le sont pas
   textes:
-  - {id: LEGIARTI000006451369, article: "loi du 18 août 1936, article 1er", en_vigueur: 1954-06-12}
+  - id: LEGIARTI000006451369
+    article: loi du 18 août 1936, article 1er
+    en_vigueur: 1954-06-12
+    citation: >-
+      « Catégorie B 1er échelon, soixante-sept ans ; Police soixante ans. 2ème échelon,
+      soixante-cinq ans ; Police cinquante-neuf ans. 3ème échelon, soixante-deux ans;
+      Police cinquante-six ans. 4ème échelon, soixante ans ; »
   - id: LEGIARTI000006501737
     article: décret n° 53-711 du 9 août 1953, article 1er
     en_vigueur: 1953-08-10
@@ -86,7 +92,15 @@ versions:
       l'État, articles 1er à 3, lus sur Légifrance
     publie_le: 1975-12-31
     en_vigueur: 1975-12-31
-  - {id: LEGIARTI000006272985, article: "loi n° 75-1280, article 4", en_vigueur: 1975-12-31}
+  - id: LEGIARTI000006272985
+    article: loi n° 75-1280, article 4
+    en_vigueur: 1975-12-31
+    citation: >-
+      « Sont abrogées les dispositions de l'article 1er de la loi du 18 août 1936 modifiée
+      concernant les mises à la retraite par ancienneté en tant qu'elles sont contraires à
+      la présente loi. Sont également abrogés l'article 2 de cette même loi du 18 août
+      1936 et le premier alinéa de l'article 18 de l'ordonnance n° 45-1708 du 31 juillet
+      1945. »
   nee_de: JORFTEXT000000699206
   bornes:
     age_atteint: [1976-01-01, 1985-01-01]
@@ -174,7 +188,12 @@ versions:
       décret n° 2011-2103 du 30 décembre 2011, articles 1er et 8 (JORFARTI000025061553,
       JORFARTI000025061595)
     en_vigueur: 2011-12-31
-  - {id: LEGIARTI000006362690, article: "L. 10 CPCMR", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362690
+    article: L. 10 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les services accomplis postérieurement à la limite d'âge dans les conditions
+      prévues par la loi sont pris en compte dans la pension. »
   nee_de: LEGIARTI000023031762
   bornes:
     age_atteint: [2011-07-01, 2022-03-01]
@@ -215,12 +234,26 @@ versions:
 - id: code_general_2022
   statut: lue
   textes:
-  - {id: LEGIARTI000044425146, article: "L. 556-1 CGFP", en_vigueur: 2022-03-01}
+  - id: LEGIARTI000044425146
+    article: L. 556-1 CGFP
+    en_vigueur: 2022-03-01
+    citation: >-
+      « Le fonctionnaire ne peut être maintenu en fonctions au-delà de l'âge limite de
+      l'activité dans l'emploi qu'il occupe, sous réserve des exceptions prévues par les
+      dispositions en vigueur. Cette limite d'âge est fixée à : 1° Soixante-sept ans pour
+      celui occupant un emploi ne relevant pas de la catégorie active, au sens du premier
+      alinéa du 1° du I de l'article L. 24 du code des pensions civiles et militaires de
+      retraite ; »
   - {id: LEGIARTI000044425136, article: "L. 556-6 CGFP", en_vigueur: 2022-03-01}
   - {id: LEGIARTI000044425132, article: "L. 556-8 CGFP", en_vigueur: 2022-03-01}
   - {id: LEGIARTI000044425130, article: "L. 556-9 CGFP", en_vigueur: 2022-03-01}
   - {id: LEGIARTI000044425128, article: "L. 556-10 CGFP", en_vigueur: 2022-03-01}
-  - {id: LEGIARTI000006362690, article: "L. 10 CPCMR", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362690
+    article: L. 10 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les services accomplis postérieurement à la limite d'âge dans les conditions
+      prévues par la loi sont pris en compte dans la pension. »
   nee_de: LEGIARTI000044425146
   bornes:
     age_atteint: [2022-03-01, 2023-06-14]
@@ -255,7 +288,16 @@ versions:
 - id: reforme_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14}
+  - id: LEGIARTI000047452904
+    article: L. 556-1 CGFP
+    en_vigueur: 2023-06-14
+    citation: >-
+      « Cette limite d'âge est fixée à : 1° Soixante-sept ans pour celui occupant un
+      emploi ne relevant pas de la catégorie active, au sens du deuxième alinéa du 1° du I
+      de l'article L. 24 du code des pensions civiles et militaires de retraite ; 2° Un
+      âge au plus égal à la limite définie au 1° ci-dessus pour celui occupant un emploi
+      de la catégorie active figurant sur la nomenclature établie en application du 1° du
+      I de l'article L. 24 du code précité. »
   - {id: LEGIARTI000044425136, article: "L. 556-6 CGFP", en_vigueur: 2022-03-01}
   - reference: >-
       L. 556-8 et L. 556-8-1 CGFP, dans la rédaction du VIII, 3° et 4°, de l'article 10 de
@@ -267,7 +309,12 @@ versions:
       loi n° 84-834, article 1er, rédaction du 14 juin 2023 (JORFTEXT000000320891), lu sur
       Légifrance
     en_vigueur: 2023-06-14
-  - {id: LEGIARTI000006362690, article: "L. 10 CPCMR", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362690
+    article: L. 10 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les services accomplis postérieurement à la limite d'âge dans les conditions
+      prévues par la loi sont pris en compte dans la pension. »
   nee_de: LEGIARTI000047452904
   bornes:
     age_atteint: [2023-06-14, null]

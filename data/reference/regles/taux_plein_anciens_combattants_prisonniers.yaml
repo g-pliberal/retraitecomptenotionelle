@@ -63,7 +63,16 @@ versions:
       décret n° 74-54 du 23 janvier 1974 fixant les modalités d'application de la loi n°
       73-1051, dont l'index JORF ne garde que la notice
     publie_le: 1974-01-24
-  - {id: LEGIARTI000006762026, article: 1, en_vigueur: 1975-01-05}
+  - id: LEGIARTI000006762026
+    article: 1
+    en_vigueur: 1975-01-05
+    citation: >-
+      « La pension accordée aux anciens combattants et anciens prisonniers de guerre sur
+      justification de leur durée de captivité et de services militaires ne peut être
+      liquidée au taux de 50 p. 100, sous réserve de l'application de l'article 72-1 du
+      décret du 29 décembre 1945 modifié, que si les intéressés ont atteint, à la date
+      d'entrée en jouissance de leur pension, l'âge de : Soixante-trois ans si l'entrée en
+      jouissance se situe en 1974 ; »
   nee_de: JORFTEXT000000322528
   bornes:
     liquidation.date_effet: [1974-01-01, 1975-01-01]
@@ -89,7 +98,20 @@ versions:
 - id: decret_du_23_janvier_1974
   statut: lue
   textes:
-  - {id: LEGIARTI000006762026, article: 1, en_vigueur: 1975-01-05}
+  - id: LEGIARTI000006762026
+    article: 1
+    en_vigueur: 1975-01-05
+    citation: >-
+      « I - La pension des assurés justifiant d'au moins trente-sept ans et demi
+      d'assurance qui sont anciens combattants titulaires de la carte du combattant ou qui
+      ont été détenus comme prisonniers de guerre est égale à 50 p. 100 du salaire de base
+      lorsqu'elle est liquidée avant l'âge de soixante-cinq ans et à partir de :
+      Soixante-quatre ans pour ceux dont la durée de captivité et des services militaires
+      en temps de guerre a été de six à dix-sept mois ; Soixante-trois ans pour ceux dont
+      la durée de captivité et des services militaires en temps de guerre a été de
+      dix-huit à vingt-neuf mois ; Soixante-deux ans pour ceux dont la durée de captivité
+      et des services militaires en temps de guerre a été de trente à quarante et un mois
+      ; »
   nee_de: LEGIARTI000006762026
   bornes:
     liquidation.date_effet: [1975-01-01, 1985-12-21]
@@ -122,7 +144,20 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006736530, article: D. 351-2, en_vigueur: 1985-12-21, citation: "Bénéficient du \" taux plein \" même s'ils ne justifient pas de la durée requise d'assurance [...] les anciens prisonniers de guerre ou les anciens combattants titulaires de la carte du combattant, lorsque, sur leur demande, leur pension est liquidée avant l'âge de soixante-cinq ans et à partir de"}
-  - {id: LEGIARTI000006742632, article: L. 351-8, en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006742632
+    article: L. 351-8
+    en_vigueur: 1985-12-21
+    citation: >-
+      « 2°) les assurés reconnus inaptes au travail dans les conditions prévues à
+      l'article L. 351-7 ; 3°) les anciens déportés ou internés titulaires de la carte de
+      déporté ou interné de la Résistance ou de la carte de déporté ou interné politique ;
+      4°) les mères de famille salariées justifiant d'une durée minimum d'assurance dans
+      le régime général, ou dans ce régime et celui des salariés agricoles qui ont élevé
+      au moins un nombre minimum d'enfants, dans les conditions prévues au deuxième alinéa
+      de l'article L. 342-4, et qui ont exercé un travail manuel ouvrier pendant une durée
+      déterminée ; 5°) les anciens prisonniers de guerre lorsque, sur leur demande, leur
+      pension est liquidée à un âge variant suivant la durée de captivité dans des
+      conditions fixées par décret. »
   nee_de: LEGIARTI000006736530
   bornes:
     liquidation.date_effet: [1985-12-21, 2011-07-01]
@@ -147,8 +182,36 @@ versions:
 - id: pratique_de_la_caisse_depuis_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000006736530, article: D. 351-2, en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000047634554, article: D. 351-2, en_vigueur: 2023-09-01}
+  - id: LEGIARTI000006736530
+    article: D. 351-2
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Bénéficient du " taux plein " même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général ou un ou plusieurs
+      autres régimes obligatoires, les anciens prisonniers de guerre ou les anciens
+      combattants titulaires de la carte du combattant, lorsque, sur leur demande, leur
+      pension est liquidée avant l'âge de soixante-cinq ans et à partir de : 1°)
+      soixante-quatre ans pour ceux dont la durée de captivité et des services militaires
+      en temps de guerre a été de six à dix-sept mois ; 2°) soixante-trois ans pour ceux
+      dont la durée de captivité et des services militaires en temps de guerre a été de
+      dix-huit à vingt-neuf mois ; 3°) soixante-deux ans pour ceux dont la durée de
+      captivité et des services militaires en temps de guerre a été de trente à quarante
+      et un mois ; »
+  - id: LEGIARTI000047634554
+    article: D. 351-2
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Bénéficient du " taux plein " même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général ou un ou plusieurs
+      autres régimes obligatoires, les anciens prisonniers de guerre ou les anciens
+      combattants titulaires de la carte du combattant, lorsque, sur leur demande, leur
+      pension est liquidée avant l'âge de soixante-cinq ans et à partir de : 1°)
+      soixante-quatre ans pour ceux dont la durée de captivité et des services militaires
+      en temps de guerre a été de six à dix-sept mois ; 2°) soixante-trois ans pour ceux
+      dont la durée de captivité et des services militaires en temps de guerre a été de
+      dix-huit à vingt-neuf mois ; 3°) soixante-deux ans pour ceux dont la durée de
+      captivité et des services militaires en temps de guerre a été de trente à quarante
+      et un mois ; »
   - reference: >-
       circulaire Cnav n° 2024-29 du 30 octobre 2024, introduction, base de législation de
       la Cnav
@@ -183,7 +246,14 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000049917724, article: D. 351-2, en_vigueur: 2024-07-09, citation: "à compter du lendemain de la publication dudit décret, soit le 8 juillet 2024"}
-  - {id: LEGIARTI000051289852, article: L. 351-8, en_vigueur: 2025-02-28}
+  - id: LEGIARTI000051289852
+    article: L. 351-8
+    en_vigueur: 2025-02-28
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1° Les assurés qui atteignent l'âge prévu au premier
+      alinéa de l'article L. 161-17-2 augmenté de trois années ; »
   nee_de: LEGIARTI000049917724
   bornes:
     liquidation.date_effet: [2024-07-08, null]

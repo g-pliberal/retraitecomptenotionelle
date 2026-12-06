@@ -53,9 +53,34 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006451453, article: 1er, en_vigueur: 1957-04-09, citation: "une bonification pour la liquidation de ladite pension, égale à un cinquième du temps qu'ils ont effectivement passé en position d'activité dans des services actifs de police"}
-  - {id: LEGIARTI000006451459, article: 6, en_vigueur: 1957-04-09}
-  - {id: LEGIARTI000006696955, article: 24, en_vigueur: 1996-05-29}
-  - {id: LEGIARTI000006696956, article: 24, en_vigueur: 2007-02-06}
+  - id: LEGIARTI000006451459
+    article: 6
+    en_vigueur: 1957-04-09
+    citation: >-
+      « Toutefois, les agents de la sûreté nationale répondant aux conditions ci-dessus et
+      dont la mise à la retraite par limite d'âge ou pour invalidité, s'effectuera entre
+      le 1er janvier 1957 et le 1er juillet 1959, bénéficieront seulement d'une
+      bonification égale aux deux tiers de celle prévue à l'article 1er. »
+  - id: LEGIARTI000006696955
+    article: 24
+    en_vigueur: 1996-05-29
+    citation: >-
+      « I. - La limite d'âge des fonctionnaires appartenant aux corps du personnel de
+      surveillance de l'administration pénitentiaire est fixée à cinquante-cinq ans. II. -
+      Les fonctionnaires des corps mentionnés au I ci-dessus bénéficient, s'ils sont
+      radiés des cadres par limite d'âge ou par invalidité, d'une bonification pour la
+      liquidation de la pension égale au cinquième du temps qu'ils ont effectivement passé
+      en position d'activité dans ces corps. »
+  - id: LEGIARTI000006696956
+    article: 24
+    en_vigueur: 2007-02-06
+    citation: >-
+      « I. - La limite d'âge des fonctionnaires appartenant aux corps du personnel de
+      surveillance de l'administration pénitentiaire est fixée à cinquante-cinq ans. II. -
+      Les fonctionnaires des corps mentionnés au I ci-dessus bénéficient, s'ils sont
+      radiés des cadres par limite d'âge ou par invalidité, d'une bonification pour la
+      liquidation de la pension égale au cinquième du temps qu'ils ont effectivement passé
+      en position d'activité dans ces corps. »
   nee_de: LEGIARTI000006451453
   bornes:
     liquidation.date_effet: [1957-01-01, 2011-07-01]
@@ -88,8 +113,31 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000023033645, article: 1er, en_vigueur: 2011-07-01, citation: "au-delà de cinquante-sept ans"}
-  - {id: LEGIARTI000023033650, article: 2, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000023033660, article: 24, en_vigueur: 2011-07-01}
+  - id: LEGIARTI000023033650
+    article: 2
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Par dérogation aux dispositions du 1° du I de l'article L. 24 du code des pensions
+      civiles et militaires de retraite, les personnels des services actifs de police
+      appartenant aux catégories énumérées au premier alinéa de l'article 1er et à
+      l'article 6 de la présente loi peuvent être admis à la retraite, sur leur demande, à
+      la double condition de justifier de vingt-sept années de services effectifs ouvrant
+      droit à la bonification précitée ou de services militaires obligatoires et de se
+      trouver à cinq ans au plus de la limite d'âge de leur grade. Cette limite d'âge
+      évolue conformément au II de l'article 31 de la loi n° 2010-1330 du 9 novembre 2010
+      portant réforme des retraites. »
+  - id: LEGIARTI000023033660
+    article: 24
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Les services accomplis au-delà de la limite d'âge ne sont pas pris en compte pour
+      le calcul de la bonification. Par dérogation au 1° du I de l'article L. 24 du code
+      des pensions civiles et militaires de retraite, la liquidation de la pension civile
+      intervient pour les fonctionnaires de ces corps qui sont admis à la retraite sur
+      leur demande s'ils justifient de vingt-sept années de services effectifs en position
+      d'activité dans ces corps ou de services militaires obligatoires et s'ils se
+      trouvent à moins de cinq ans de la limite d'âge de leur corps prévue au I du présent
+      article. »
   nee_de: LEGIARTI000023033645
   bornes:
     liquidation.date_effet: [2011-07-01, 2023-09-01]
@@ -116,10 +164,52 @@ versions:
 - id: loi_du_14_avril_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047452953, article: 1er, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000048697299, article: 1er, en_vigueur: 2023-12-28}
-  - {id: LEGIARTI000047453009, article: 24, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000048697310, article: 24, en_vigueur: 2023-12-28}
+  - id: LEGIARTI000047452953
+    article: 1er
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les agents et les anciens agents des services actifs de police de la préfecture de
+      police, soumis à la loi n° 48-1504 du 28 septembre 1948 relative au statut spécial
+      des personnels de police, dont la limite d'âge était, au 1er décembre 1956, égale à
+      cinquante-cinq ans, bénéficient, à compter du 1er janvier 1957, s'ils ont droit à
+      une pension d'ancienneté ou à une pension proportionnelle pour invalidité ou par
+      limite d'âge, d'une bonification pour la liquidation de ladite pension, égale à un
+      cinquième du temps qu'ils ont effectivement passé en position d'activité dans des
+      services actifs de police. »
+  - id: LEGIARTI000048697299
+    article: 1er
+    en_vigueur: 2023-12-28
+    citation: >-
+      « Les agents et les anciens agents des services actifs de police de la préfecture de
+      police, soumis à la loi n° 48-1504 du 28 septembre 1948 relative au statut spécial
+      des personnels de police, dont la limite d'âge était, au 1er décembre 1956, égale à
+      cinquante-cinq ans, bénéficient, à compter du 1er janvier 1957, d'une bonification,
+      égale à un cinquième du temps qu'ils ont effectivement passé en position d'activité
+      dans des services actifs de police. Cette bonification ne peut être supérieure à
+      cinq annuités.Cette bonification est accordée sous réserve de la condition de durée
+      de services mentionnée au onzième alinéa du 1° du I de l'article L. 24 du code des
+      pensions civiles et militaires de retraite. »
+  - id: LEGIARTI000047453009
+    article: 24
+    en_vigueur: 2023-09-01
+    citation: >-
+      « I.- (Abrogé) II.-Les fonctionnaires appartenant ou ayant appartenu aux corps du
+      personnel de surveillance de l'administration pénitentiaire bénéficient, sous
+      réserve de vérifier la condition de durée de services mentionnée au onzième alinéa
+      du 1° du I de l'article L. 24 du code des pensions civiles et militaires de
+      retraite, d'une bonification pour la liquidation de la pension égale au cinquième du
+      temps qu'ils ont effectivement passé en position d'activité dans ces corps. »
+  - id: LEGIARTI000048697310
+    article: 24
+    en_vigueur: 2023-12-28
+    citation: >-
+      « I.- (Abrogé) II.-Les fonctionnaires et anciens fonctionnaires appartenant ou ayant
+      appartenu aux corps du personnel de surveillance de l'administration pénitentiaire
+      bénéficient, sous réserve de vérifier la condition de durée de services mentionnée
+      au onzième alinéa du 1° du I de l'article L. 24 du code des pensions civiles et
+      militaires de retraite, d'une bonification pour la liquidation de la pension égale
+      au cinquième du temps qu'ils ont effectivement passé en position d'activité dans ces
+      corps. »
   - {id: LEGIARTI000047452833, article: L. 12, en_vigueur: 2023-09-01, citation: "dans la limite de vingt trimestres"}
   nee_de: LEGIARTI000047452953
   bornes:

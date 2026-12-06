@@ -58,9 +58,36 @@ versions:
   textes:
   - {id: LEGIARTI000006362844, article: "L. 84 CPCMR", en_vigueur: 2004-01-01, citation: "L'article L. 161-22 du code de la sécurité sociale n'est pas applicable"}
   - {id: LEGIARTI000006362846, article: "L. 85 CPCMR", en_vigueur: 2004-01-01, citation: "Le montant brut des revenus d'activité [...] ne peut, par année civile, excéder le tiers du montant brut de la pension pour l'année considérée. Lorsqu'un excédent est constaté, il est déduit de la pension après application d'un abattement égal à la moitié du minimum fixé au a de l'article L. 17"}
-  - {id: LEGIARTI000006362848, article: "L. 86 CPCMR", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006362850, article: "L. 86-1 CPCMR", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006363055, article: "R. 92 CPCMR", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362848
+    article: L. 86 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « 1° Les titulaires de pensions civiles et militaires ou d'une solde de réforme
+      allouées pour invalidité ; 2° Les titulaires de pensions militaires non officiers
+      rémunérant moins de vingt-cinq ans de services et les titulaires de pensions
+      militaires atteignant la limite d'âge du grade qu'ils détenaient en activité ou la
+      limite de durée de services qui leur était applicable en activité, même dans le cas
+      où ces pensions se trouveraient modifiées à la suite de services nouveaux effectués
+      pendant un rappel à l'activité donnant lieu à promotion de grade ; 3° Les titulaires
+      de pensions ayant atteint, avant le 1er janvier 2004, la limite d'âge qui leur était
+      applicable dans leur ancien emploi. »
+  - id: LEGIARTI000006362850
+    article: L. 86-1 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les employeurs mentionnés au deuxième alinéa de l'article L. 84 sont les suivants
+      : 1° Les administrations de l'Etat et leurs établissements publics ne présentant pas
+      un caractère industriel ou commercial ; 2° Les collectivités territoriales et les
+      établissements publics ne présentant pas un caractère industriel ou commercial qui
+      leur sont rattachés ; 3° Les établissements énumérés à l'article 2 de la loi n°
+      86-33 du 9 janvier 1986 portant dispositions statutaires relatives à la fonction
+      publique hospitalière. »
+  - id: LEGIARTI000006363055
+    article: R. 92 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Pour l'application des règles prévues à l'article L. 84, sont considérées comme
+      revenus d'activité par année civile : 1° S'agissant des activités salariées : »
   bornes:
     liquidation.date_effet: [2004-01-01, null]
     periode.debut: [null, 2009-01-01]
@@ -119,7 +146,17 @@ versions:
 - id: regles_communes_2027
   statut: lue
   textes:
-  - {id: LEGIARTI000053279635, article: "L. 84 CPCMR", en_vigueur: 2025-12-31}
+  - id: LEGIARTI000053279635
+    article: L. 84 CPCMR
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Par dérogation, ledit article n'est pas applicable lorsque le titulaire de la
+      pension est entré en jouissance, avant cette date, d'une autre pension de vieillesse
+      de base, à l'exception d'une pension liquidée au titre des 1° à 5° de l'article L.
+      161-22-1-2 du code de la sécurité sociale dans sa rédaction résultant dudit article.
+      Sous réserve du présent titre, les articles L. 161-22 à L. 161-22-1-4 du code de la
+      sécurité sociale s'appliquent à l'ensemble des personnes régies par le présent code.
+      »
   - {id: LEGIARTI000053279638, article: "L. 86 CPCMR", en_vigueur: 2025-12-31, citation: "la limite de durée de services"}
   - reference: >-
       décret n° 2026-1016 du 2 novembre 2026, article 1er (JORFARTI000055047298) : R. 91

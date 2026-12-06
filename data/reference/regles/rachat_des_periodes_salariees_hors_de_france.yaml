@@ -31,7 +31,15 @@ versions:
 - id: sans_droit_avant_1966
   statut: lue
   textes:
-  - {id: LEGIARTI000006755707, article: "loi n° 65-555 du 10 juillet 1965, article 2", en_vigueur: 1965-07-11}
+  - id: LEGIARTI000006755707
+    article: loi n° 65-555 du 10 juillet 1965, article 2
+    en_vigueur: 1965-07-11
+    citation: >-
+      « Les travailleurs salariés ou assimilés visés au deuxième alinéa de l'article L.
+      244 du Code de la sécurité sociale qui adhèrent à l'assurance volontaire pourront,
+      pour les périodes durant lesquelles ils ont exercé, depuis le 1er juillet 1930, une
+      activité salariée hors du territoire français, acquérir des droits à l'assurance
+      vieillesse moyennant le versement des cotisations afférentes à ces périodes. »
   bornes:
     demande.rachat: [null, 1966-05-17]
   contenu:

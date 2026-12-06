@@ -102,8 +102,33 @@ versions:
 - id: salaire_moyen_reduit_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006747869, article: "R. 173-4-3 CSS", en_vigueur: 2004-02-15}
-  - {id: LEGIARTI000006747870, article: "R. 173-4-3 CSS", en_vigueur: 2006-01-28}
+  - id: LEGIARTI000006747869
+    article: R. 173-4-3 CSS
+    en_vigueur: 2004-02-15
+    citation: >-
+      « Lorsque l'assuré a acquis, dans deux ou plusieurs des régimes d'assurance
+      vieillesse mentionnés par l'article L. 200-2 et les 1° et 2° de l'article L. 621-3
+      ainsi que par l'article L. 722-20 du code rural, des droits à pension dont le
+      montant est fixé sur la base d'un salaire ou revenu annuel moyen soumis à
+      cotisations, le nombre d'années retenu pour calculer ce salaire ou revenu est
+      déterminé, pour les pensions prenant effet postérieurement au 31 décembre 2003, en
+      multipliant le nombre d'années fixé dans le régime considéré, par les articles R.
+      351-29 et R. 351-29-1 ou R. 634-1 et R. 634-1-1, par le rapport entre la durée
+      d'assurance accomplie au sein de ce régime et le total des durées d'assurance
+      accomplies dans les régimes susvisés. »
+  - id: LEGIARTI000006747870
+    article: R. 173-4-3 CSS
+    en_vigueur: 2006-01-28
+    citation: >-
+      « Lorsque l'assuré a acquis, dans deux ou plusieurs des régimes d'assurance
+      vieillesse mentionnés par l'article L. 200-2 et au 2° de l'article L. 611-1 ainsi
+      que par l'article L. 722-20 du code rural, des droits à pension dont le montant est
+      fixé sur la base d'un salaire ou revenu annuel moyen soumis à cotisations, le nombre
+      d'années retenu pour calculer ce salaire ou revenu est déterminé, pour les pensions
+      prenant effet postérieurement au 31 décembre 2003, en multipliant le nombre d'années
+      fixé dans le régime considéré, par les articles R. 351-29 et R. 351-29-1 ou R. 634-1
+      et R. 634-1-1, par le rapport entre la durée d'assurance accomplie au sein de ce
+      régime et le total des durées d'assurance accomplies dans les régimes susvisés. »
   - {reference: "circulaire Cnav n° 2004/29 du 30 juin 2004, point 2 ; circulaire ministérielle DSS/3A/DACI/2008/219 du 3 juillet 2008 ; circulaire Cnav n° 2008/58 du 20 octobre 2008, points 1 à 8",
      publie_le: 2008-10-20}
   - {reference: "circulaire Cnav n° 2012/26 du 14 mars 2012, annexe, qui se substitue au tableau des circulaires n° 2008/58 et 2010/30 ; circulaire Cnav n° 2013/56 du 19 décembre 2013 (la Croatie)",
@@ -154,8 +179,34 @@ versions:
   - {id: "http://data.europa.eu/eli/reg/2009/987/oj", article: "règlement (CE) n° 987/2009 du 16 septembre 2009, article 43 (version consolidée CELEX 02009R0987-20180101)",
      en_vigueur: 2010-05-01}
   - {reference: "circulaire Cnav n° 2010/54 du 21 mai 2010, note technique n° 2", publie_le: 2010-05-21}
-  - {id: LEGIARTI000022287439, article: "R. 173-4-3 CSS", en_vigueur: 2010-05-08}
-  - {id: LEGIARTI000038790394, article: "R. 173-4-3 CSS", en_vigueur: 2019-07-08}
+  - id: LEGIARTI000022287439
+    article: R. 173-4-3 CSS
+    en_vigueur: 2010-05-08
+    citation: >-
+      « Lorsque l'assuré a acquis, dans deux ou plusieurs des régimes d'assurance
+      vieillesse mentionnés par l'article L. 200-2 et au 2° de l'article L. 611-1 ainsi
+      que par l'article L. 722-20 du code rural et de la pêche maritime, des droits à
+      pension dont le montant est fixé sur la base d'un salaire ou revenu annuel moyen
+      soumis à cotisations, le nombre d'années retenu pour calculer ce salaire ou revenu
+      est déterminé, pour les pensions prenant effet postérieurement au 31 décembre 2003,
+      en multipliant le nombre d'années fixé dans le régime considéré, par les articles R.
+      351-29 et R. 351-29-1 ou R. 634-1 et R. 634-1-1, par le rapport entre la durée
+      d'assurance accomplie au sein de ce régime et le total des durées d'assurance
+      accomplies dans les régimes susvisés. »
+  - id: LEGIARTI000038790394
+    article: R. 173-4-3 CSS
+    en_vigueur: 2019-07-08
+    citation: >-
+      « Lorsqu'un assuré a relevé, successivement, alternativement ou simultanément, du
+      régime général de sécurité sociale, du régime des salariés agricoles ou du régime
+      social des indépendants, au sein desquels il a acquis des droits à pension dont le
+      montant est fixé sur la base d'un salaire ou revenu annuel moyen soumis à
+      cotisations, le nombre d'années retenu pour calculer ce salaire ou revenu est
+      déterminé, pour les pensions prenant effet postérieurement au 31 décembre 2003, en
+      multipliant le nombre d'années fixé dans le régime considéré, par les articles R.
+      351-29 et R. 351-29-1 ou R. 634-1 et R. 634-1-1, par le rapport entre la durée
+      d'assurance accomplie au sein de ce régime et le total des durées d'assurance
+      accomplies dans les régimes susvisés. »
   nee_de: "http://data.europa.eu/eli/reg/2004/883/oj"
   bornes:
     liquidation.date_effet: [2010-05-01, 2022-07-01]
@@ -189,8 +240,28 @@ versions:
 - id: salaire_moyen_lura_2022
   statut: lue
   textes:
-  - {id: LEGIARTI000034595887, article: "R. 173-4-4-1 CSS", en_vigueur: 2017-07-01}
-  - {id: LEGIARTI000053335493, article: "R. 173-4-4-1 CSS", en_vigueur: 2026-01-01}
+  - id: LEGIARTI000034595887
+    article: R. 173-4-4-1 CSS
+    en_vigueur: 2017-07-01
+    citation: >-
+      « Lorsqu'un assuré relève ou a relevé successivement, alternativement ou
+      simultanément du régime général de sécurité sociale, du régime des salariés
+      agricoles et du régime social des indépendants, le régime compétent en application
+      de l'article R. 173-4-4 calcule la pension, en fonction des paramètres prévus au I
+      de l'article L. 173-1-2, selon ses modalités et règles de liquidation, dans les
+      conditions suivantes : 1° La durée d'assurance mentionnée à l'article R. 351-6,
+      s'apprécie en tenant compte de l'ensemble des périodes d'assurance retenues pour la
+      détermination du droit à pension au titre de chacun des régimes mentionnés au
+      premier alinéa ; »
+  - id: LEGIARTI000053335493
+    article: R. 173-4-4-1 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « 3° La majoration de durée d'assurance mentionnée à l'article R. 351-7, s'applique
+      pour chaque trimestre accompli dans l'un des régimes mentionnés au premier alinéa ;
+      4° Pour la détermination des années civiles mentionnées au A du I de l'article R.
+      351-29 , les salaires et revenus servant de base au calcul de la pension sont
+      définis dans les conditions mentionnées à l'article L. 173-1-2 ; »
   - {reference: "circulaire Cnav n° 2021/33 du 24 novembre 2021, « Revenu annuel moyen de base – pension communautaire »",
      publie_le: 2021-11-24}
   bornes:

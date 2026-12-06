@@ -35,7 +35,12 @@ versions:
   textes:
   - {id: JORFTEXT000000509071, article: "loi n° 88-16 du 5 janvier 1988, qui crée la retraite progressive",
      publie_le: 1988-01-06}
-  - {id: LEGIARTI000006749445, article: "R. 351-39 CSS", en_vigueur: 1988-05-04}
+  - id: LEGIARTI000006749445
+    article: R. 351-39 CSS
+    en_vigueur: 1988-05-04
+    citation: >-
+      « La durée d'assurance et de périodes reconnues équivalentes mentionnée au 2° du
+      premier alinéa de l'article L. 351-15 est fixée à 150 trimestres. »
   bornes:
     liquidation.date_effet: [null, 1988-05-04]
   contenu:
@@ -51,10 +56,31 @@ versions:
   textes:
   - {id: JORFTEXT000000509071, article: "loi n° 88-16 du 5 janvier 1988", publie_le: 1988-01-06}
   - {id: LEGIARTI000006742644, article: "L. 351-15 CSS", en_vigueur: 1988-01-06, citation: "entraîne la liquidation et le service de la même fraction de pension dans chacun des régimes"}
-  - {id: LEGIARTI000006749445, article: "R. 351-39 CSS", en_vigueur: 1988-05-04}
-  - {id: LEGIARTI000006749397, article: "R. 351-41 CSS", en_vigueur: 1988-05-04}
+  - id: LEGIARTI000006749445
+    article: R. 351-39 CSS
+    en_vigueur: 1988-05-04
+    citation: >-
+      « La durée d'assurance et de périodes reconnues équivalentes mentionnée au 2° du
+      premier alinéa de l'article L. 351-15 est fixée à 150 trimestres. »
+  - id: LEGIARTI000006749397
+    article: R. 351-41 CSS
+    en_vigueur: 1988-05-04
+    citation: >-
+      « La fraction de pension de vieillesse servie en application de l'article L. 351-15
+      est fixée à : 1° 30 % lorsque la durée de travail à temps partiel est au plus égale
+      à 80 % et au moins égale à 60 % de la durée de travail à temps complet ; 2° 50 %
+      lorsque la durée de travail à temps partiel est inférieure à 60 % et au moins égale
+      à 40 % de la durée de travail à temps complet ; 3° 70 % lorsque la durée de travail
+      à temps partiel est inférieure à 40 % de la durée de travail à temps complet. »
   - {id: LEGIARTI000006743802, article: "L. 643-8-1 CSS", en_vigueur: 1988-01-06, citation: "dans des conditions fixées par décret"}
-  - {id: LEGIARTI000006738005, article: "D. 634-16 CSS", en_vigueur: 1991-02-01}
+  - id: LEGIARTI000006738005
+    article: D. 634-16 CSS
+    en_vigueur: 1991-02-01
+    citation: >-
+      « La fraction de pension de vieillesse servie en application de l'article L. 634-3-1
+      est fixée à : 1. 30 p. 100 pour une réduction de 20 à 40 p. 100 des revenus tirés de
+      l'activité artisanale, industrielle ou commerciale ; 2. 50 p. 100 pour une réduction
+      de 40 à 60 p. 100 ; 3. 70 p. 100 pour une réduction de plus de 60 p. 100. »
   nee_de: JORFTEXT000000509071
   bornes:
     liquidation.date_effet: [1988-05-04, 1993-08-28]
@@ -89,7 +115,13 @@ versions:
 - id: cent_soixante_trimestres_1993
   statut: lue
   textes:
-  - {id: LEGIARTI000006749446, article: "R. 351-39 CSS", en_vigueur: 1993-08-28}
+  - id: LEGIARTI000006749446
+    article: R. 351-39 CSS
+    en_vigueur: 1993-08-28
+    citation: >-
+      « Sous réserve des dispositions de l'article R. 351-45, la durée d'assurance et de
+      périodes reconnues équivalentes mentionnée au 2° du premier alinéa de l'article L.
+      351-15 est fixée à 160 trimestres. »
   bornes:
     liquidation.date_effet: [1993-08-28, 2006-06-08]
   contenu:
@@ -109,10 +141,39 @@ versions:
 - id: pension_complete_recalculee_2006
   statut: lue
   textes:
-  - {id: LEGIARTI000006749447, article: "R. 351-39 CSS", en_vigueur: 2006-06-08}
+  - id: LEGIARTI000006749447
+    article: R. 351-39 CSS
+    en_vigueur: 2006-06-08
+    citation: >-
+      « La durée d'assurance et de périodes reconnues équivalentes mentionnée au 2° de
+      l'article L. 351-15 est fixée à 150 trimestres. »
   - {id: LEGIARTI000006736551, article: "D. 351-15 CSS", en_vigueur: 2006-06-08, citation: "liquidée dans les conditions de droit commun. Toutefois, elle ne peut être inférieure au montant entier ayant servi de base au calcul de la fraction [...], le cas échéant revalorisé"}
-  - {id: LEGIARTI000006742645, article: "L. 351-15 CSS", en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000023034598, article: "L. 351-15 CSS", en_vigueur: 2010-11-11}
+  - id: LEGIARTI000006742645
+    article: L. 351-15 CSS
+    en_vigueur: 2003-08-22
+    citation: >-
+      « L'assuré qui exerce une activité à temps partiel au sens de l'article L. 212-4-2
+      du code du travail peut demander la liquidation de sa pension de vieillesse et le
+      service d'une fraction de celle-ci à condition : 1°) D'avoir atteint l'âge prévu au
+      premier alinéa de l'article L. 351-1 ; 2°) De justifier d'une durée déterminée
+      d'assurance et de périodes reconnues équivalentes dans un ou plusieurs des régimes
+      d'assurance vieillesse dont relèvent respectivement les salariés du régime général,
+      les salariés agricoles et les personnes non salariées des professions artisanales,
+      industrielles et commerciales, des professions libérales et des professions
+      agricoles ; »
+  - id: LEGIARTI000023034598
+    article: L. 351-15 CSS
+    en_vigueur: 2010-11-11
+    citation: >-
+      « L'assuré qui exerce une activité à temps partiel au sens de l'article L. 3123-1 du
+      code du travail peut demander la liquidation de sa pension de vieillesse et le
+      service d'une fraction de celle-ci à condition : 1° D'avoir atteint l'âge prévu au
+      premier alinéa de l'article L. 351-1 ; 2° De justifier d'une durée d'assurance et de
+      périodes reconnues équivalentes dans un ou plusieurs des régimes d'assurance
+      vieillesse dont relèvent respectivement les salariés du régime général, les salariés
+      agricoles et les personnes non salariées des professions artisanales, industrielles
+      et commerciales, des professions libérales et des professions agricoles fixée à 150
+      trimestres. »
   bornes:
     liquidation.date_effet: [2006-06-08, 2014-01-22]
   contenu:
@@ -136,8 +197,13 @@ versions:
 - id: deux_ans_avant_2014
   statut: lue
   textes:
-  - {id: JORFARTI000028493650, article: "loi n° 2014-40 du 20 janvier 2014, article 18",
-     publie_le: 2014-01-21}
+  - id: JORFARTI000028493650
+    article: loi n° 2014-40 du 20 janvier 2014, article 18
+    publie_le: 2014-01-21
+    citation: >-
+      « I. ― L'article L. 351-15 du code de la sécurité sociale est ainsi modifié : 1° Le
+      1° est complété par les mots : « diminué de deux années, sans pouvoir être inférieur
+      à soixante ans » ; »
   - {id: LEGIARTI000028498553, article: "L. 351-15 CSS", en_vigueur: 2014-01-22, citation: "l'âge prévu au premier alinéa de l'article L. 351-1 diminué de deux années, sans pouvoir être inférieur à soixante ans"}
   nee_de: JORFARTI000028493650
   bornes:
@@ -169,10 +235,44 @@ versions:
   - {id: LEGIARTI000029916110, article: "R. 351-41 CSS", en_vigueur: 2014-12-18, citation: "le coefficient de minoration du taux plein [...] ne peut excéder 25 %"}
   - {id: LEGIARTI000036130391, article: "R. 351-41 CSS", en_vigueur: 2017-12-03, citation: "arrondie à l'unité la plus proche. La fraction égale à 0,5 est comptée pour 1"}
   - {id: LEGIARTI000045681420, article: "R. 351-41 CSS", en_vigueur: 2022-01-01, citation: "arrondie à l'unité la plus proche. La fraction égale à 0,5 est comptée pour 1"}
-  - {id: LEGIARTI000029916142, article: "D. 634-16 CSS", en_vigueur: 2014-12-18}
-  - {id: LEGIARTI000029916172, article: "D. 732-167 code rural", en_vigueur: 2014-12-18}
-  - {id: LEGIARTI000036391731, article: "L. 351-15 CSS", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000044629917, article: "L. 351-15 CSS", en_vigueur: 2022-01-01}
+  - id: LEGIARTI000029916142
+    article: D. 634-16 CSS
+    en_vigueur: 2014-12-18
+    citation: >-
+      « La fraction de pension de vieillesse servie en application de l'article L. 634-3-1
+      est égale à la différence entre 100 % et la fraction de réduction des revenus tirés
+      de l'activité artisanale, industrielle ou commerciale, sans que la fraction de cette
+      réduction ne puisse être inférieure à 40 % et supérieure à 80 %. »
+  - id: LEGIARTI000029916172
+    article: D. 732-167 code rural
+    en_vigueur: 2014-12-18
+    citation: >-
+      « 1° D'avoir atteint l'âge fixé au premier alinéa de l'article R. 732-39 diminué de
+      deux années, sans pouvoir être inférieur à 60 ans ; 2° De justifier d'une durée
+      d'assurance et de périodes reconnues équivalentes fixée à l'article R. 351-39 du
+      code de la sécurité sociale ; »
+  - id: LEGIARTI000036391731
+    article: L. 351-15 CSS
+    en_vigueur: 2018-01-01
+    citation: >-
+      « 1° D'avoir atteint l'âge prévu au premier alinéa de l'article L. 351-1 diminué de
+      deux années, sans pouvoir être inférieur à soixante ans ; 2° De justifier d'une
+      durée d'assurance et de périodes reconnues équivalentes fixées par décret en Conseil
+      d'Etat. Cette demande entraîne la liquidation provisoire et le service de la même
+      fraction de pension dans le régime général, le régime des salariés agricoles, le
+      régime des professions libérales et le régime des non-salariés agricoles. La
+      fraction de pension qui est servie varie dans des conditions fixées par voie
+      réglementaire en fonction de la durée du travail à temps partiel ; »
+  - id: LEGIARTI000044629917
+    article: L. 351-15 CSS
+    en_vigueur: 2022-01-01
+    citation: >-
+      « I.-L'assuré qui exerce, à titre exclusif, une activité à temps partiel, au sens de
+      l'article L. 3123-1 du code du travail, ou à temps réduit par rapport à la durée
+      maximale légale, réglementaire ou conventionnelle exprimée en jours peut demander la
+      liquidation de sa pension de vieillesse et le service d'une fraction de celle-ci à
+      condition : 1° D'avoir atteint l'âge prévu au premier alinéa de l'article L. 351-1
+      diminué de deux années, sans pouvoir être inférieur à soixante ans ; »
   nee_de: JORFTEXT000029913989
   bornes:
     liquidation.date_effet: [2014-12-18, 2023-09-01]
@@ -209,23 +309,90 @@ versions:
   - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26", publie_le: 2023-04-15, citation: "la liquidation provisoire et le service d'une même fraction de pension dans tous les régimes de retraite de base légalement obligatoires"}
   - {id: JORFTEXT000047956244, article: "décret n° 2023-751 du 10 août 2023", publie_le: 2023-08-11, citation: "et l'étend aux fonctionnaires de la fonction publique territoriale et hospitalière, aux ouvriers de l'Etat ainsi qu'aux professionnels libéraux et avocats"}
   - {id: JORFTEXT000047956389, article: "décret n° 2023-753 du 10 août 2023", publie_le: 2023-08-11}
-  - {id: LEGIARTI000047961574, article: "D. 161-2-24 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047961574
+    article: D. 161-2-24 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « L'âge d'ouverture du droit à la retraite progressive mentionné au premier alinéa
+      de l'article L. 161-22-1-5 correspond à l'âge défini par l'article L. 161-17-2
+      abaissé de deux ans. »
   - {id: LEGIARTI000047961040, article: "R. 161-19-5 CSS", en_vigueur: 2023-09-01, citation: "dans un ou plusieurs régimes obligatoires de base"}
-  - {id: LEGIARTI000047961034, article: "R. 161-19-6 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047961034
+    article: R. 161-19-6 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « I. - La quotité de temps de travail mentionnée au 1° de l'article L. 161-22-1-5 ne
+      peut être inférieure à 40 % ou supérieure à 80 % de la durée de travail à temps
+      complet. Cette quotité de travail, exprimée en pourcentage, est arrondie à l'unité
+      la plus proche. La fraction égale à 0,5 est comptée pour 1. »
   - {id: LEGIARTI000047959203, article: "D. 161-2-24-3 CSS", en_vigueur: 2023-09-01, citation: "la différence entre 100 % et la quotité de travail"}
-  - {id: LEGIARTI000047450663, article: "L. 161-22-1-7 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047450663
+    article: L. 161-22-1-7 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Le service de la fraction de pension est remplacé par le service de la pension
+      complète, à la demande de l'assuré, lorsque celui-ci en remplit les conditions
+      d'attribution. La pension complète est liquidée en tenant compte du montant de la
+      pension initiale et de la durée d'assurance accomplie depuis la liquidation de
+      celle-ci, dans des conditions fixées par décret. Le bénéfice de la retraite
+      progressive ne peut pas être à nouveau demandé. »
   - {id: LEGIARTI000047959215, article: "D. 161-2-24-7 CSS", en_vigueur: 2023-09-01, citation: "liquidée dans les conditions de droit commun. Toutefois, elle ne peut être inférieure au montant entier ayant servi de base au calcul de la fraction"}
   - {id: LEGIARTI000047451909, article: "L. 89 bis CPCMR", en_vigueur: 2023-09-01, citation: "liquidée dans les conditions et selon les modalités de calcul applicables à sa date d'effet"}
-  - {id: LEGIARTI000047451911, article: "L. 89 ter CPCMR", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047451911
+    article: L. 89 ter CPCMR
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La pension complète est liquidée en tenant compte des services accomplis pendant
+      la durée de perception de la pension partielle et du montant de la pension initiale,
+      dans des conditions fixées par voie réglementaire. Le service de la pension
+      partielle prend fin à titre définitif lorsque la pension complète intervient ou
+      lorsque le fonctionnaire reprend une activité à temps plein ou à temps complet. Le
+      service de la pension partielle est suspendu lorsque le fonctionnaire, en dehors des
+      cas prévus au deuxième alinéa, ne réunit plus les conditions pour en bénéficier. »
   - {id: LEGIARTI000047957966, article: "D. 37-1 CPCMR", en_vigueur: 2023-08-12, citation: "la liquidation provisoire et le service d'une même fraction de pension dans tous les régimes de retraite de base légalement obligatoires"}
-  - {id: LEGIARTI000047957977, article: "D. 37-2 CPCMR", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047957977
+    article: D. 37-2 CPCMR
+    en_vigueur: 2023-09-01
+    citation: >-
+      « III.-L'absence de renouvellement, la suppression, la suspension, la modification
+      de l'autorisation mentionnée au 3° du II de l'article D. 37-1 ou la modification
+      mentionnée au 2° du IV est signalée par l'employeur du fonctionnaire au service des
+      retraites de l'Etat. IV.-Le service de la pension partielle prend fin à titre
+      définitif aux dates suivantes : 1° A compter de la prise d'effet de la pension
+      complète ; 2° Le premier jour du mois suivant la reprise, par le fonctionnaire qui
+      exerçait à titre exclusif son activité à temps partiel ou exerçait dans les
+      conditions mentionnées au sixième alinéa de l'article L. 89 bis, d'une activité à
+      temps plein sur un emploi à temps complet, ou le jour même de cette reprise si elle
+      a lieu le premier jour du mois. »
   - {id: LEGIARTI000047957987, article: "D. 37-3 CPCMR", en_vigueur: 2023-09-01, citation: "liquidée dans les conditions et selon les modalités de calcul applicables à sa date d'effet"}
-  - {id: LEGIARTI000047960180, article: "décret n° 2003-1306, article 49 sexies (CNRACL)",
-     en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047960290, article: "décret n° 2004-1056, article 34 sexies (FSPOEIE)",
-     en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047908882, article: "annexe 3 au statut national des IEG, article 21-1",
-     en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047960180
+    article: décret n° 2003-1306, article 49 sexies (CNRACL)
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La pension complète est liquidée dans les conditions et selon les modalités de
+      calcul applicables à sa date d'effet. Elle inclut, au titre des périodes prises en
+      compte dans la liquidation mentionnées à l'article 13 et la durée d'assurance
+      mentionnée à l'article 20, les services accomplis pendant la retraite progressive,
+      augmentés, le cas échéant, des bonifications de durée des services ou des
+      majorations de durée d'assurance. »
+  - id: LEGIARTI000047960290
+    article: décret n° 2004-1056, article 34 sexies (FSPOEIE)
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La pension complète est liquidée dans les conditions et selon les modalités de
+      calcul applicables à sa date d'effet. Elle inclut, au titre des périodes prises en
+      compte dans la liquidation mentionnée à l'article 10 et la durée d'assurance
+      mentionnée à l'article 16, les services accomplis pendant la retraite progressive,
+      augmentés, le cas échéant, des bonifications de durée des services ou des
+      majorations de durée d'assurance. »
+  - id: LEGIARTI000047908882
+    article: annexe 3 au statut national des IEG, article 21-1
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La durée minimale d'affiliation comprend l'ensemble des périodes cotisées et
+      effectivement travaillées ainsi que les arrêts de travail visés au a du paragraphe
+      1er et aux paragraphes 2, 3 et 4 de l'article 22 du statut national et les périodes
+      mentionnées au III de l'article 5. »
   nee_de: JORFARTI000047445113
   bornes:
     liquidation.date_effet: [2023-09-01, 2025-09-01]
@@ -274,10 +441,36 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000051944356, article: "D. 161-2-24 CSS", en_vigueur: 2025-07-24, citation: "L'âge d'ouverture du droit à la retraite progressive [...] est égal à soixante ans"}
-  - {id: LEGIARTI000052437156, article: "L. 161-22-1-5 CSS", en_vigueur: 2025-10-26}
+  - id: LEGIARTI000052437156
+    article: L. 161-22-1-5 CSS
+    en_vigueur: 2025-10-26
+    citation: >-
+      « I.-Le bénéfice d'une retraite progressive est accordé, à condition d'avoir atteint
+      un âge, inférieur à celui mentionné à l'article L. 161-17-2, déterminé par décret,
+      et de justifier d'une durée d'assurance et de périodes reconnues équivalentes fixées
+      par décret en Conseil d'Etat, à : 1° L'assuré qui exerce une activité salariée ou
+      non salariée à temps partiel ou à temps réduit par rapport à la durée maximale
+      légale ou conventionnelle de travail exprimée en jours ou en demi-journées et qui
+      justifie d'une quotité de temps de travail comprise entre deux limites définies par
+      décret en Conseil d'Etat ; »
   - {id: LEGIARTI000053355891, article: "D. 161-2-24-3 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000048834938, article: "L. 89 bis CPCMR", en_vigueur: 2023-12-31}
-  - {id: LEGIARTI000051944347, article: "D. 37-1 CPCMR", en_vigueur: 2025-07-24}
+  - id: LEGIARTI000048834938
+    article: L. 89 bis CPCMR
+    en_vigueur: 2023-12-31
+    citation: >-
+      « 2° Justifie d'une durée d'assurance mentionnée à l'article L. 14 du présent code
+      égale à celle fixée au premier alinéa de l'article L. 161-22-1-5 du code de la
+      sécurité sociale. Le bénéfice de la pension partielle entraîne l'application du
+      sixième alinéa du même article L. 161-22-1-5, dont les autres dispositions ne sont
+      pas applicables. La pension partielle est liquidée dans les conditions et selon les
+      modalités de calcul applicables à sa date d'effet. Le montant servi varie en
+      fonction de la quotité de travail à temps partiel effectuée. »
+  - id: LEGIARTI000051944347
+    article: D. 37-1 CPCMR
+    en_vigueur: 2025-07-24
+    citation: >-
+      « 2° L'autorisation mentionnée à l'article L. 612-1 du code général de la fonction
+      publique a été transmise par son employeur au service des retraites de l'Etat. »
   - id: LEGIARTI000051944733
     article: >-
       décret n° 2003-1306, article 49 bis (CNRACL), rédaction du décret n° 2025-680 du 15

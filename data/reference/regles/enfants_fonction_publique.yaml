@@ -68,7 +68,16 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006362901, article: R. 13, en_vigueur: 1964-12-01, citation: "en faveur des femmes fonctionnaires"}
-  - {id: LEGIARTI000006362695, article: L. 12, en_vigueur: 1982-07-14}
+  - id: LEGIARTI000006362695
+    article: L. 12
+    en_vigueur: 1982-07-14
+    citation: >-
+      « b) Bonification accordée aux femmes fonctionnaires pour chacun de leurs enfants
+      légitimes, de leurs enfants naturels dont la filiation est établie ou de leurs
+      enfants adoptifs et, sous réserve qu'ils aient été élevés pendant neuf ans au moins
+      avant leur vingt et unième année révolue, pour chacun des autres enfants énumérés au
+      paragraphe II de l'article L. 18. c) Bénéfices de campagne, notamment en temps de
+      guerre et pour services à la mer et outre-mer. »
   nee_de: LEGIARTI000006362901
   bornes:
     enfant.naissance: [null, 2004-01-01]
@@ -87,8 +96,32 @@ versions:
 - id: l12b_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006362696, article: L. 12, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006362902, article: R. 13, en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362696
+    article: L. 12
+    en_vigueur: 2004-01-01
+    citation: >-
+      « b bis La bonification prévue au b est acquise aux femmes fonctionnaires ou
+      militaires ayant accouché au cours de leurs années d'études, antérieurement à leur
+      recrutement dans la fonction publique, dès lors que ce recrutement est intervenu
+      dans un délai de deux ans après l'obtention du diplôme nécessaire pour se présenter
+      au concours, sans que puisse leur être opposée une condition d'interruption
+      d'activité ; c) Bénéfices de campagne dans le cas de services militaires, notamment
+      pour services à la mer et outre-mer ; »
+  - id: LEGIARTI000006362902
+    article: R. 13
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le bénéfice des dispositions du b de l'article L. 12 est subordonné à une
+      interruption d'activité d'une durée continue au moins égale à deux mois dans le
+      cadre d'un congé pour maternité, d'un congé pour adoption, d'un congé parental ou
+      d'un congé de présence parentale, prévus par les articles 34 (5°), 54 et 54 bis de
+      la loi n° 84-16 du 11 janvier 1984 portant dispositions statutaires relatives à la
+      fonction publique de l'Etat et les articles 53 (2°), 65-1 et 65-3 de la loi n°
+      72-662 du 13 juillet 1972 portant statut général des militaires, ou d'une
+      disponibilité pour élever un enfant de moins de huit ans prévue par l'article 47 du
+      décret n° 85-986 du 16 septembre 1985 relatif au régime particulier de certaines
+      positions des fonctionnaires de l'Etat et à certaines modalités de cessation
+      définitive de fonctions. »
   nee_de: LEGIARTI000006362696
   bornes:
     enfant.naissance: [null, 2004-01-01]
@@ -109,7 +142,15 @@ versions:
 - id: l12b_2011_decret
   statut: lue
   textes:
-  - {id: LEGIARTI000023449727, article: R. 13, en_vigueur: 2011-01-01}
+  - id: LEGIARTI000023449727
+    article: R. 13
+    en_vigueur: 2011-01-01
+    citation: >-
+      « 2° La réduction d'activité est constituée d'une période de service à temps partiel
+      d'une durée continue d'au moins quatre mois pour une quotité de temps de travail de
+      50 % de la durée du service que les agents à temps plein exerçant les mêmes
+      fonctions doivent effectuer, d'au moins cinq mois pour une quotité de 60 % et d'au
+      moins sept mois pour une quotité de 70 %. »
   - {id: LEGIARTI000006362696, article: L. 12, en_vigueur: 2004-01-01}
   nee_de: LEGIARTI000023449727
   bornes:
@@ -132,7 +173,15 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000023096747, article: L. 12, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000023449727, article: R. 13, en_vigueur: 2011-01-01}
+  - id: LEGIARTI000023449727
+    article: R. 13
+    en_vigueur: 2011-01-01
+    citation: >-
+      « 2° La réduction d'activité est constituée d'une période de service à temps partiel
+      d'une durée continue d'au moins quatre mois pour une quotité de temps de travail de
+      50 % de la durée du service que les agents à temps plein exerçant les mêmes
+      fonctions doivent effectuer, d'au moins cinq mois pour une quotité de 60 % et d'au
+      moins sept mois pour une quotité de 70 %. »
   nee_de: LEGIARTI000023096747
   bornes:
     enfant.naissance: [null, 2004-01-01]
@@ -153,7 +202,13 @@ versions:
 - id: l12bis
   statut: lue
   textes:
-  - {id: LEGIARTI000006362697, article: L. 12 bis, en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362697
+    article: L. 12 bis
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Pour chacun de leurs enfants nés à compter du 1er janvier 2004, les femmes,
+      fonctionnaires ou militaires, ayant accouché postérieurement à leur recrutement,
+      bénéficient d'une majoration de durée d'assurance fixée à deux trimestres. »
   nee_de: LEGIARTI000006362697
   bornes:
     enfant.naissance: [2004-01-01, null]
@@ -172,12 +227,44 @@ versions:
 - id: l12bter
   statut: lue
   textes:
-  - {id: LEGIARTI000053280361, article: L. 12 (b ter), en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000053280367, article: L. 12 bis, en_vigueur: 2025-12-31}
+  - id: LEGIARTI000053280361
+    article: L. 12 (b ter)
+    en_vigueur: 2025-12-31
+    citation: >-
+      « b bis La bonification prévue au b est acquise aux femmes fonctionnaires ou
+      militaires ayant accouché au cours de leurs années d'études, antérieurement à leur
+      recrutement dans la fonction publique, dès lors que ce recrutement est intervenu
+      dans un délai de deux ans après l'obtention du diplôme nécessaire pour se présenter
+      au concours, sans que puisse leur être opposée une condition d'interruption
+      d'activité ; b ter) Bonification d'un trimestre pour chacun de leurs enfants nés
+      depuis le 1er janvier 2004, pour les femmes fonctionnaires ou militaires, ayant
+      accouché postérieurement à leur recrutement ; c) Bénéfices de campagne dans le cas
+      de services militaires, notamment pour services à la mer et outre-mer ; »
+  - id: LEGIARTI000053280367
+    article: L. 12 bis
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Pour chacun de leurs enfants nés à compter du 1er janvier 2004, les femmes,
+      fonctionnaires ou militaires, ayant accouché postérieurement à leur recrutement,
+      bénéficient d'une majoration de durée d'assurance fixée à deux trimestres, dont l'un
+      est pris en compte au titre de la bonification prévue au b ter de l'article L. 12. »
   - {id: LEGITEXT000053265238, article: "loi n° 2025-1403, article 104", en_vigueur: 2025-12-31}
   - {id: LEGITEXT000054586750, article: "décret n° 2026-699 (CNRACL, FSPOEIE)", en_vigueur: 2026-08-01}
-  - {id: LEGIARTI000054590048, article: "décret n° 2004-1056 (ouvriers de l'État), article 12, I, 2° bis", en_vigueur: 2026-08-01}
-  - {id: LEGIARTI000054590077, article: "décret n° 2004-1056 (ouvriers de l'État), article 17, I", en_vigueur: 2026-08-01}
+  - id: LEGIARTI000054590048
+    article: décret n° 2004-1056 (ouvriers de l'État), article 12, I, 2° bis
+    en_vigueur: 2026-08-01
+    citation: >-
+      « 2° bis Une bonification d'un trimestre pour chacun de leurs enfants nés depuis le
+      1 er janvier 2004, pour les ouvrières ayant accouché postérieurement à leur
+      recrutement ; »
+  - id: LEGIARTI000054590077
+    article: décret n° 2004-1056 (ouvriers de l'État), article 17, I
+    en_vigueur: 2026-08-01
+    citation: >-
+      « I. - Pour chacun de leurs enfants nés à compter du 1er janvier 2004, les ouvrières
+      ayant accouché postérieurement à leur recrutement bénéficient d'une majoration de la
+      durée d'assurance mentionnée à l'article 16 fixée à deux trimestres, dont l'un est
+      pris en compte au titre de la bonification prévue au 2° bis de l'article 12. »
   nee_de: LEGIARTI000053280361
   bornes:
     enfant.naissance: [2004-01-01, null]

@@ -60,7 +60,16 @@ versions:
 - id: loi_boulin_1972
   statut: lue
   textes:
-  - {id: LEGIARTI000006760672, article: "décret n° 45-0179, article 70-1", en_vigueur: 1973-01-01}
+  - id: LEGIARTI000006760672
+    article: décret n° 45-0179, article 70-1
+    en_vigueur: 1973-01-01
+    citation: >-
+      « Pour les assurés justifiant d'au moins trente-sept années et demie d'assurance
+      (soit 150 trimestres) qui sont reconnus inaptes au travail par la caisse chargée de
+      la gestion du risque vieillesse ou qui sont anciens déportés et internés titulaires
+      de la carte de déporté ou interné de la Résistance ou de la carte de déporté ou
+      interné politique, la pension liquidée à un âge compris entre soixante ans et
+      soixante-cinq ans est égale à 50 p. 100 du salaire de base. »
   - {id: JORFTEXT000000508794, article: "loi n° 71-1132 du 31 décembre 1971 (loi Boulin)",
      publie_le: 1972-01-05}
   - {reference: "circulaire Cnav n° 2/72 du 31 janvier 1972, qui applique la loi au 1er janvier 1972",
@@ -88,11 +97,50 @@ versions:
 - id: taux_plein_1983
   statut: lue
   textes:
-  - {id: LEGIARTI000006742675, article: "L. 351-7 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006742632, article: "L. 351-8 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006742633, article: "L. 351-8 CSS", en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000006749360, article: "R. 351-21 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006753508, article: "R. 815-1 CSS", en_vigueur: 2007-01-13}
+  - id: LEGIARTI000006742675
+    article: L. 351-7 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Peut être reconnu inapte au travail, l'assuré qui n'est pas en mesure de
+      poursuivre l'exercice de son emploi sans nuire gravement à sa santé et qui se trouve
+      définitivement atteint d'une incapacité de travail médicalement constatée, compte
+      tenu de ses aptitudes physiques et mentales à l'exercice d'une activité
+      professionnelle, et dont le taux est fixé par décret en Conseil d'Etat. »
+  - id: LEGIARTI000006742632
+    article: L. 351-8 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1°) les assurés qui atteignent un âge déterminé ; 2°)
+      les assurés reconnus inaptes au travail dans les conditions prévues à l'article L.
+      351-7 ; »
+  - id: LEGIARTI000006742633
+    article: L. 351-8 CSS
+    en_vigueur: 2003-08-22
+    citation: >-
+      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
+      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
+      autres régimes obligatoires : 1°) les assurés qui atteignent un âge déterminé ; 2°)
+      les assurés reconnus inaptes au travail dans les conditions prévues à l'article L.
+      351-7 ; »
+  - id: LEGIARTI000006749360
+    article: R. 351-21 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La définition contenue dans l'article L. 351-7 est applicable à l'inaptitude au
+      sens des articles L. 351-8, L. 357-10 et L. 357-14 et de l'article R. 351-31. Le
+      taux d'incapacité de travail prévu à l'article L. 351-7 est fixé à 50 %. Pour
+      apprécier si le requérant n'est pas en mesure de poursuivre l'exercice de son emploi
+      sans nuire gravement à sa santé, il est tenu compte, lorsque l'intéressé n'exerce
+      aucune activité professionnelle au moment de sa demande, de la dernière activité
+      exercée au cours des cinq années antérieures. »
+  - id: LEGIARTI000006753508
+    article: R. 815-1 CSS
+    en_vigueur: 2007-01-13
+    citation: >-
+      « L'âge mentionné à l'article L. 815-1 est fixé à soixante-cinq ans. Il est abaissé
+      à soixante ans pour les personnes mentionnées aux 2° à 5° de l'article L. 351-8. »
   - {id: JORFTEXT000000888522, article: "ordonnance n° 82-270 du 26 mars 1982", publie_le: 1982-03-28}
   - {id: LEGIARTI000006743792, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000006743794, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
@@ -131,10 +179,36 @@ versions:
 - id: age_legal_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000023030950, article: "L. 351-8 CSS", en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000028498855, article: "L. 351-8 CSS", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000024113113, article: "R. 815-1 CSS", en_vigueur: 2011-06-03}
-  - {id: LEGIARTI000024111743, article: "R. 351-24-3 CSS", en_vigueur: 2011-06-03}
+  - id: LEGIARTI000023030950
+    article: L. 351-8 CSS
+    en_vigueur: 2011-07-01
+    citation: >-
+      « - Par dérogation aux dispositions de l'article L. 351-8 du code de la sécurité
+      sociale, l'âge mentionné au 1° dudit article est fixé à soixante-cinq ans pour les
+      assurés nés entre le 1er juillet 1951 et le 31 décembre 1955 inclus lorsqu'ils
+      remplissent les conditions suivantes : »
+  - id: LEGIARTI000028498855
+    article: L. 351-8 CSS
+    en_vigueur: 2014-01-22
+    citation: >-
+      « 1° Les assurés qui atteignent l'âge prévu à l'article L. 161-17-2 augmenté de cinq
+      années ; »
+  - id: LEGIARTI000024113113
+    article: R. 815-1 CSS
+    en_vigueur: 2011-06-03
+    citation: >-
+      « L'âge mentionné à l'article L. 815-1 est fixé à soixante-cinq ans. Il est abaissé
+      à l'âge prévu à l'article L. 161-17-2 pour les personnes mentionnées aux 2° à 5° de
+      l'article L. 351-8. »
+  - id: LEGIARTI000024111743
+    article: R. 351-24-3 CSS
+    en_vigueur: 2011-06-03
+    citation: >-
+      « Sont considérés comme handicapés, pour l'application du 1° ter de l'article L.
+      351-8, les assurés dont l'incapacité permanente est supérieure au pourcentage prévu
+      pour l'application de l'article L. 821-2. La condition d'incapacité permanente
+      mentionnée ci-dessus est appréciée dans les conditions prévues au titre IV du livre
+      II du code de l'action sociale et des familles. »
   - {id: LEGIARTI000006743792, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000023035054, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2010-11-11, lu_le: 2026-12-05}
   - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
@@ -163,9 +237,30 @@ versions:
 - id: incapacite_permanente_2015
   statut: lue
   textes:
-  - {id: LEGIARTI000028498855, article: "L. 351-8 CSS", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000030058882, article: "R. 351-24-3 CSS", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000030058891, article: "R. 815-1 CSS", en_vigueur: 2015-01-01}
+  - id: LEGIARTI000028498855
+    article: L. 351-8 CSS
+    en_vigueur: 2014-01-22
+    citation: >-
+      « 1° ter Les assurés justifiant d'une incapacité permanente au moins égale à un taux
+      fixé par décret, qui atteignent l'âge mentionné à l'article L. 161-17-2 ; 2°) les
+      assurés reconnus inaptes au travail dans les conditions prévues à l'article L. 351-7
+      ; »
+  - id: LEGIARTI000030058882
+    article: R. 351-24-3 CSS
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Bénéficient des dispositions du 1° ter de l'article L. 351-8 les assurés dont
+      l'incapacité permanente est supérieure ou égale au pourcentage prévu pour
+      l'application de l'article L. 821-2. La condition d'incapacité permanente mentionnée
+      au 1° ter et ci-dessus est appréciée dans les conditions prévues au titre IV du
+      livre II du code de l'action sociale et des familles. »
+  - id: LEGIARTI000030058891
+    article: R. 815-1 CSS
+    en_vigueur: 2015-01-01
+    citation: >-
+      « L'âge mentionné à l'article L. 815-1 est fixé à soixante-cinq ans. Il est abaissé
+      à l'âge prévu à l'article L. 161-17-2 pour les personnes mentionnées au 1° ter et
+      aux 2° à 5° de l'article L. 351-8. »
   - {id: LEGIARTI000006743792, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000023035054, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2010-11-11, lu_le: 2026-12-05}
   - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
@@ -195,14 +290,72 @@ versions:
 - id: soixante_deux_ans_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047449233, article: "L. 351-1-5 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047634688, article: "D. 351-1-14 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053355951, article: "D. 351-1-14 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000047452736, article: "L. 351-8 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000051289852, article: "L. 351-8 CSS", en_vigueur: 2025-02-28}
-  - {id: LEGIARTI000047633276, article: "R. 815-1 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047453128, article: "L. 351-7-1 A CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633303, article: "R. 351-24-3 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047449233
+    article: L. 351-1-5 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La condition d'âge prévue au premier alinéa de l'article L. 351-1 est abaissée,
+      dans des conditions fixées par décret, pour les assurés reconnus inaptes au travail
+      dans les conditions prévues à l'article L. 351-7 et pour ceux justifiant d'une
+      incapacité permanente au moins égale à un taux fixé par décret. »
+  - id: LEGIARTI000047634688
+    article: D. 351-1-14 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « L'âge prévu au premier alinéa de l'article L. 351-1 est abaissé, en application de
+      l'article L. 351-1-5, à soixante-deux ans pour les assurés reconnus inaptes au
+      travail dans les conditions prévues à l'article L. 351-7 et pour les assurés dont
+      l'incapacité permanente est supérieure ou égale au pourcentage prévu pour
+      l'application de l'article L. 821-2. »
+  - id: LEGIARTI000053355951
+    article: D. 351-1-14 CSS
+    en_vigueur: 2026-01-01
+    citation: >-
+      « L'âge prévu au premier alinéa de l'article L. 351-1 est abaissé, en application de
+      l'article L. 351-1-5, à soixante-deux ans pour les assurés reconnus inaptes au
+      travail dans les conditions prévues à l'article L. 351-7 et pour les assurés dont
+      l'incapacité permanente est supérieure ou égale au pourcentage prévu pour
+      l'application de l'article L. 821-2. »
+  - id: LEGIARTI000047452736
+    article: L. 351-8 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 2° Les assurés reconnus inaptes au travail et les assurés justifiant d'une
+      incapacité permanente au moins égale à un taux fixé par décret admis à demander la
+      liquidation de leur pension de retraite dans les conditions prévues à l'article L.
+      351-1-5 ; »
+  - id: LEGIARTI000051289852
+    article: L. 351-8 CSS
+    en_vigueur: 2025-02-28
+    citation: >-
+      « 2° Les assurés reconnus inaptes au travail et les assurés justifiant d'une
+      incapacité permanente au moins égale à un taux fixé par décret admis à demander la
+      liquidation de leur pension de retraite dans les conditions prévues à l'article L.
+      351-1-5 ; »
+  - id: LEGIARTI000047633276
+    article: R. 815-1 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « L'âge mentionné à l'article L. 815-1 est fixé à soixante-cinq ans. Il est abaissé
+      à l'âge prévu à l'article L. 351-1-5 pour les personnes mentionnées aux 2° à 5° de
+      l'article L. 351-8. »
+  - id: LEGIARTI000047453128
+    article: L. 351-7-1 A CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La pension de retraite de l'assuré bénéficiaire de l'allocation aux adultes
+      handicapés mentionnée aux articles L. 821-1 et L. 821-2 est liquidée à la date à
+      laquelle celui-ci atteint l'âge prévu à l'article L. 351-1-5, sauf s'il s'y oppose
+      dans des conditions fixées par décret. »
+  - id: LEGIARTI000047633303
+    article: R. 351-24-3 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Bénéficient des dispositions du 2° de l'article L. 351-8 les assurés dont
+      l'incapacité permanente est supérieure ou égale au pourcentage prévu pour
+      l'application de l'article L. 821-2. La condition d'incapacité permanente mentionnée
+      au 2° et ci-dessus est appréciée dans les conditions prévues au titre IV du livre II
+      du code de l'action sociale et des familles. »
   - {id: LEGIARTI000047453026, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000047453031, article: "L. 643-3 CSS (base des libéraux, IV)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000047634694, article: "D. 643-14 CSS (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}

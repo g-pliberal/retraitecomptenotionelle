@@ -50,17 +50,74 @@ versions:
 - id: code_1964
   statut: lue
   textes:
-  - {id: LEGIARTI000006362667, article: "L. 4 CPCMR", en_vigueur: 1964-12-01}
+  - id: LEGIARTI000006362667
+    article: L. 4 CPCMR
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Le droit à la pension est acquis : 1° Aux fonctionnaires après quinze années
+      accomplies de services civils et militaires effectifs ; 2° Sans condition de durée
+      de services aux fonctionnaires radiés des cadres pour invalidité résultant ou non de
+      l'exercice des fonctions. »
   - {id: LEGIARTI000006362725, article: "L. 24 CPCMR", en_vigueur: 1982-04-02, citation: "La jouissance de la pension civile est immédiate : [...] 2° Pour les fonctionnaires civils mis à la retraite pour invalidité"}
-  - {id: LEGIARTI000006362741, article: "L. 27 CPCMR", en_vigueur: 1964-12-01}
-  - {id: LEGIARTI000006362742, article: "L. 27 CPCMR", en_vigueur: 1991-07-27}
+  - id: LEGIARTI000006362741
+    article: L. 27 CPCMR
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Le fonctionnaire civil qui se trouve dans l'incapacité permanente de continuer ses
+      fonctions en raison d'infirmités résultant de blessures ou de maladies contractées
+      ou aggravées, soit en service, soit en accomplissant un acte de dévouement dans un
+      intérêt public, soit en exposant ses jours pour sauver la vie d'une ou plusieurs
+      personnes, peut être radié des cadres par anticipation, soit sur sa demande, soit
+      d'office à l'expiration d'un délai de douze mois à compter de sa mise en congé si
+      cette dernière a été prononcée en application de l'article 36 (2°) de l'ordonnance
+      du 4 février 1959 relative au statut général des fonctionnaires ou à la fin du congé
+      qui lui a été accordé en application de l'article 36 (3°) de ladite ordonnance. »
+  - id: LEGIARTI000006362742
+    article: L. 27 CPCMR
+    en_vigueur: 1991-07-27
+    citation: >-
+      « Le fonctionnaire civil qui se trouve dans l'incapacité permanente de continuer ses
+      fonctions en raison d'infirmités résultant de blessures ou de maladie contractées ou
+      aggravées soit en service, soit en accomplissant un acte de dévouement dans un
+      intérêt public, soit en exposant ses jours pour sauver la vie d'une ou plusieurs
+      personnes et qui n'a pu être reclassé dans un autre corps en application de
+      l'article 63 de la loi n° 84-16 du 11 janvier 1984 précitée peut être radié des
+      cadres par anticipation soit sur sa demande, soit d'office à l'expiration d'un délai
+      de douze mois à compter de sa mise en congé si cette dernière a été prononcée en
+      application des 2° et 3° de l'article 34 de la même loi ou à la fin du congé qui lui
+      a été accordé en application du 4° du même article. »
   - {id: LEGIARTI000006362743, article: "L. 28 CPCMR", en_vigueur: 1964-12-01, citation: "une rente viagère d'invalidité cumulable avec la pension rémunérant les services"}
   - {id: LEGIARTI000006362744, article: "L. 28 CPCMR", en_vigueur: 2000-04-13, citation: "une rente viagère d'invalidité cumulable avec la pension rémunérant les services"}
-  - {id: LEGIARTI000006362746, article: "L. 29 CPCMR", en_vigueur: 1964-12-01}
-  - {id: LEGIARTI000006362747, article: "L. 29 CPCMR", en_vigueur: 1991-07-27}
+  - id: LEGIARTI000006362746
+    article: L. 29 CPCMR
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Le fonctionnaire civil qui se trouve dans l'incapacité permanente de continuer ses
+      fonctions en raison d'une invalidité ne résultant pas du service peut être radié des
+      cadres par anticipation soit sur sa demande, soit d'office ; »
+  - id: LEGIARTI000006362747
+    article: L. 29 CPCMR
+    en_vigueur: 1991-07-27
+    citation: >-
+      « Le fonctionnaire civil qui se trouve dans l'incapacité permanente de continuer ses
+      fonctions en raison d'une invalidité ne résultant pas du service et qui n'a pu être
+      reclassé dans un autre corps en application de l'article 63 de la loi n° 84-16 du 11
+      janvier 1984 précitée peut être radié des cadres par anticipation soit sur sa
+      demande, soit d'office ; »
   - {id: LEGIARTI000006362748, article: "L. 30 CPCMR", en_vigueur: 1964-12-01, citation: "Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être inférieur à 50 % des émoluments de base"}
   - {id: LEGIARTI000006362749, article: "L. 30 CPCMR", en_vigueur: 2000-04-13, citation: "Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être inférieur à 50 % des émoluments de base"}
-  - {id: LEGIARTI000006362711, article: "L. 17 CPCMR", en_vigueur: 1975-12-28}
+  - id: LEGIARTI000006362711
+    article: L. 17 CPCMR
+    en_vigueur: 1975-12-28
+    citation: >-
+      « Le montant de la pension ne peut être inférieur : a) Lorsque la pension rémunère
+      vingt-cinq années au moins de services effectifs, au traitement brut afférent à
+      l'indice 100 prévu par l'article 1er du décret n° 48-1108 du 10 juillet 1948 et les
+      textes subséquents ; b) Lorsque la pension rémunère moins de vingt-cinq années de
+      services effectifs, à 4 p. 100 du traitement brut afférent à l'indice 100 prévu par
+      l'article 1er du décret n° 48-1108 du 10 juillet 1948 et les textes subséquents par
+      année de services effectifs et de bonifications prévues à l'article L. 12 du présent
+      code. »
   nee_de: LEGIARTI000006362746
   bornes:
     liquidation.date_effet: [1964-12-01, 2004-01-01]
@@ -99,16 +156,98 @@ versions:
   textes:
   - {id: LEGIARTI000006362704, article: "L. 14 CPCMR", en_vigueur: 2004-01-01, citation: "Le coefficient de minoration n'est pas applicable aux fonctionnaires handicapés dont l'incapacité permanente est au moins égale à 80 % ou mis à la retraite pour invalidité"}
   - {id: LEGIARTI000006362712, article: "L. 17 CPCMR", en_vigueur: 2004-01-01, citation: "Lorsque la pension rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent pour cette durée de quinze ans, par année de services effectifs"}
-  - {id: LEGIARTI000006362726, article: "L. 24 CPCMR", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006362745, article: "L. 28 CPCMR", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400865, article: "décret n° 2003-1306, article 7", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400898, article: "décret n° 2003-1306, article 30", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006362726
+    article: L. 24 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « 2° Lorsque le fonctionnaire est mis à la retraite pour invalidité et qu'il n'a pas
+      pu être reclassé dans un emploi compatible avec son état de santé ; 3° Pour les
+      femmes fonctionnaires : a) Soit lorsqu'elles sont mères de trois enfants vivants ou
+      décédés par faits de guerre ou d'un enfant vivant âgé de plus d'un an et atteint
+      d'une invalidité égale ou supérieure à 80 %. »
+  - id: LEGIARTI000006362745
+    article: L. 28 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Il en est également ainsi lorsque l'entrée en jouissance de la pension est
+      différée en application de l'article L. 25 du présent code. Le montant de la rente
+      d'invalidité est fixé à la fraction du traitement ou de la solde de base définis à
+      l'article L. 15 égale au pourcentage d'invalidité. Si le montant de ce traitement ou
+      de cette solde de base dépasse un montant correspondant à la valeur de l'indice
+      majoré 681 au 1er janvier 2004, revalorisé dans les conditions prévues à l'article
+      L. 16, la fraction dépassant cette limite n'est comptée que pour le tiers. »
+  - id: LEGIARTI000006400865
+    article: décret n° 2003-1306, article 7
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le droit à pension est acquis : 1° Aux fonctionnaires après quinze années
+      accomplies de services civils et militaires effectifs. 2° Sans condition de durée de
+      services aux fonctionnaires rayés des cadres pour invalidité résultant ou non de
+      l'exercice des fonctions. »
+  - id: LEGIARTI000006400898
+    article: décret n° 2003-1306, article 30
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le fonctionnaire qui se trouve dans l'impossibilité définitive et absolue de
+      continuer ses fonctions par suite de maladie, blessure ou infirmité grave dûment
+      établie peut être admis à la retraite soit d'office, soit sur demande. Lorsque
+      l'admission à la retraite pour invalidité intervient après que les conditions
+      d'ouverture du droit à une pension de droit commun sont remplies par ailleurs, la
+      liquidation des droits s'effectue selon la réglementation la plus favorable pour le
+      fonctionnaire. »
   - {id: LEGIARTI000006400883, article: "décret n° 2003-1306, article 20", en_vigueur: 2004-01-01, citation: "après avis de la commission de réforme"}
-  - {id: LEGIARTI000006400885, article: "décret n° 2003-1306, article 22", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400902, article: "décret n° 2003-1306, article 34", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400904, article: "décret n° 2003-1306, article 36", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400908, article: "décret n° 2003-1306, article 39", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006781471, article: "décret n° 2004-1056, article 3", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006400885
+    article: décret n° 2003-1306, article 22
+    en_vigueur: 2004-01-01
+    citation: >-
+      « 3° Lorsque la pension rémunère moins de quinze années de services effectifs, à un
+      quinzième du montant défini à l'alinéa précédent pour cette durée de 15 ans, par
+      année de services effectifs. Le montant du minimum garanti est revalorisé dans les
+      conditions prévues à l'article 19. »
+  - id: LEGIARTI000006400902
+    article: décret n° 2003-1306, article 34
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal
+      à 60 %, le montant de la pension prévue aux articles 36 et 39 ne peut être inférieur
+      à 50 % du traitement visé à l'article 17. En outre, si le fonctionnaire est dans
+      l'obligation d'avoir recours d'une manière constante à l'assistance d'une tierce
+      personne pour accomplir les actes ordinaires de la vie, il a droit à une majoration
+      spéciale dont le montant est égal à la valeur de l'indice majoré 227 au 1er janvier
+      2004 revalorisé dans les conditions prévues à l'article 19. »
+  - id: LEGIARTI000006400904
+    article: décret n° 2003-1306, article 36
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le fonctionnaire qui a été mis dans l'impossibilité permanente de continuer ses
+      fonctions en raison d'infirmités résultant de blessures ou de maladies contractées
+      ou aggravées, soit en service, soit en accomplissant un acte de dévouement dans un
+      intérêt public, soit en exposant ses jours pour sauver la vie d'une ou plusieurs
+      personnes, peut être mis à la retraite par anticipation soit sur sa demande, soit
+      d'office, à l'expiration des délais prévus au troisième alinéa de l'article 30 et a
+      droit à la pension rémunérant les services prévue au 2° de l'article 7 et au 2° du I
+      de l'article L. 24 du code des pensions civiles et militaires de retraite. »
+  - id: LEGIARTI000006400908
+    article: décret n° 2003-1306, article 39
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le fonctionnaire qui se trouve dans l'incapacité permanente de continuer ses
+      fonctions en raison d'une invalidité ne résultant pas du service peut être mis à la
+      retraite par anticipation soit sur demande, soit d'office dans les délais prévus au
+      troisième alinéa de l'article 30. L'intéressé a droit à la pension rémunérant les
+      services prévue au 2° de l'article 7 et au 2° du I de l'article L. 24 du code des
+      pensions civiles et militaires de retraite sous réserve que ses blessures ou
+      maladies aient été contractées ou aggravées au cours d'une période durant laquelle
+      il acquérait des droits à pension. »
+  - id: LEGIARTI000006781471
+    article: décret n° 2004-1056, article 3
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le droit à pension est acquis : 1° Aux agents après quinze années accomplies de
+      services civils et militaires effectifs ; 2° Sans condition de durée de services aux
+      agents se trouvant dans l'impossibilité définitive et absolue d'assurer leur emploi.
+      Cette impossibilité est constatée dans les conditions prévues aux articles 23 et 24.
+      »
   - {id: LEGIARTI000006781489, article: "décret n° 2004-1056, article 19", en_vigueur: 2004-01-01, citation: "après avis de la commission de réforme"}
   nee_de: LEGIARTI000006362704
   bornes:
@@ -145,26 +284,132 @@ versions:
 - id: reforme_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023096809, article: "L. 4 CPCMR", en_vigueur: 2010-11-11}
+  - id: LEGIARTI000023096809
+    article: L. 4 CPCMR
+    en_vigueur: 2010-11-11
+    citation: >-
+      « Le droit à la pension est acquis : 1° Aux fonctionnaires après une durée fixée par
+      décret en Conseil d'Etat ; 2° Sans condition de durée de services aux fonctionnaires
+      radiés des cadres pour invalidité résultant ou non de l'exercice des fonctions. »
   - {id: LEGIARTI000023033916, article: "L. 17 CPCMR", en_vigueur: 2010-11-11, citation: "Lorsque la pension liquidée au motif d'invalidité rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent [...] par année de services effectifs"}
   - {id: LEGIARTI000048697797, article: "L. 17 CPCMR", en_vigueur: 2023-12-28, citation: "Lorsque la pension liquidée au motif d'invalidité rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent [...] par année de services effectifs"}
-  - {id: LEGIARTI000048844775, article: "L. 14 CPCMR", en_vigueur: 2023-12-31}
-  - {id: LEGIARTI000047452804, article: "L. 24 CPCMR", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000048844775
+    article: L. 14 CPCMR
+    en_vigueur: 2023-12-31
+    citation: >-
+      « Le coefficient de minoration n'est pas applicable aux militaires radiés des cadres
+      par suite d'infirmité. III. – Lorsque la durée d'assurance, définie au premier
+      alinéa du I, est supérieure au nombre de trimestres nécessaires pour obtenir le
+      pourcentage maximum mentionné à l'article L. 13 et que le fonctionnaire civil a
+      atteint l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale, un
+      coefficient de majoration s'applique au montant de la pension liquidée en
+      application des articles L. 13 et L. 15. »
+  - id: LEGIARTI000047452804
+    article: L. 24 CPCMR
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 4° Lorsque le fonctionnaire ou son conjoint est atteint d'une infirmité ou d'une
+      maladie incurable le plaçant dans l'impossibilité d'exercer une quelconque
+      profession, dans les conditions prévues à l'article L. 31 et sous réserve que le
+      fonctionnaire ait accompli au moins quinze ans de services ; 5° Un décret fixe les
+      conditions dans lesquelles l'âge d'ouverture du droit à pension est abaissé d'une
+      durée pouvant aller jusqu'à neuf ans, par rapport à l'âge mentionné à l'article L.
+      161-17-2 du code de la sécurité sociale, pour les fonctionnaires handicapés qui
+      totalisent, alors qu'ils étaient atteints d'une incapacité permanente d' au moins 50
+      %, une durée d'assurance au moins égale à une limite fixée par ce décret, cette
+      durée ayant donné lieu à versement de retenues pour pensions. »
   - {id: LEGIARTI000038923379, article: "L. 27 CPCMR", en_vigueur: 2019-08-08, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
-  - {id: LEGIARTI000042567436, article: "L. 28 CPCMR", en_vigueur: 2022-02-01}
+  - id: LEGIARTI000042567436
+    article: L. 28 CPCMR
+    en_vigueur: 2022-02-01
+    citation: >-
+      « La rente d'invalidité est liquidée, concédée, payée et revalorisée dans les mêmes
+      conditions que la pension prévue à l'article L. 27. Le total de la pension et de la
+      rente d'invalidité est élevé au produit du pourcentage maximum prévu à l'article L.
+      13 par le traitement mentionné à l'article L. 15 et revalorisé dans les conditions
+      prévues à l'article L. 341-6 du code de la sécurité sociale lorsque le fonctionnaire
+      civil est mis à la retraite à la suite d'un attentat ou d'une lutte dans l'exercice
+      de ses fonctions ou d'un acte de dévouement dans un intérêt public ou pour avoir
+      exposé ses jours pour sauver la vie d'une ou plusieurs personnes. Toutefois, le taux
+      de l'invalidité rémunérable doit être au moins égal à 60 %. »
   - {id: LEGIARTI000028498334, article: "L. 29 CPCMR", en_vigueur: 2014-01-22, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
   - {id: LEGIARTI000038923366, article: "L. 29 CPCMR", en_vigueur: 2019-08-08, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
-  - {id: LEGIARTI000028498350, article: "L. 30 CPCMR", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000028498346, article: "L. 30 bis CPCMR", en_vigueur: 2014-01-22}
+  - id: LEGIARTI000028498350
+    article: L. 30 CPCMR
+    en_vigueur: 2014-01-22
+    citation: >-
+      « Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60
+      %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être
+      inférieur à 50 % du traitement mentionné à l'article L. 15 et revalorisé dans les
+      conditions prévues à l'article L. 341-6 du code de la sécurité sociale. »
+  - id: LEGIARTI000028498346
+    article: L. 30 bis CPCMR
+    en_vigueur: 2014-01-22
+    citation: >-
+      « Lorsque le fonctionnaire est dans l'obligation d'avoir recours d'une manière
+      constante à l'assistance d'une tierce personne pour accomplir les actes ordinaires
+      de la vie, il a droit à une majoration spéciale d'un montant correspondant à la
+      valeur de l'indice majoré 227 au 1er janvier 2004, revalorisé dans les conditions
+      prévues à l'article L. 341-6 du code de la sécurité sociale. Le droit à cette
+      majoration est également ouvert au fonctionnaire relevant du deuxième alinéa de
+      l'article L. 28. »
   - {id: LEGIARTI000028498340, article: "L. 30 ter CPCMR", en_vigueur: 2014-01-22, citation: "le montant total des prestations accordées au fonctionnaire invalide, à l'exclusion des majorations prévues aux articles L. 18 et L. 30 bis, ne peut excéder le montant du traitement mentionné à l'article L. 15"}
-  - {id: LEGIARTI000023414028, article: "décret n° 2003-1306, article 7", en_vigueur: 2011-01-01}
-  - {id: LEGIARTI000049428950, article: "décret n° 2003-1306, article 30", en_vigueur: 2024-04-18}
+  - id: LEGIARTI000023414028
+    article: décret n° 2003-1306, article 7
+    en_vigueur: 2011-01-01
+    citation: >-
+      « Le droit à pension est acquis : 1° Aux fonctionnaires après deux années accomplies
+      de services civils et militaires effectifs. 2° Sans condition de durée de services
+      aux fonctionnaires rayés des cadres pour invalidité résultant ou non de l'exercice
+      des fonctions. »
+  - id: LEGIARTI000049428950
+    article: décret n° 2003-1306, article 30
+    en_vigueur: 2024-04-18
+    citation: >-
+      « Le fonctionnaire qui se trouve dans l'impossibilité définitive et absolue de
+      continuer ses fonctions par suite de maladie, blessure ou infirmité grave dûment
+      établie peut être admis à la retraite soit d'office, soit sur demande. Lorsque
+      l'admission à la retraite pour invalidité intervient après que les conditions
+      d'ouverture du droit à une pension de droit commun sont remplies par ailleurs, la
+      liquidation des droits s'effectue selon la réglementation la plus favorable pour le
+      fonctionnaire. »
   - {id: LEGIARTI000050941662, article: "décret n° 2003-1306, article 22", en_vigueur: 2025-01-02, citation: "Lorsque la pension liquidée au motif d'invalidité rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent [...] par année de services effectifs"}
-  - {id: LEGIARTI000030188623, article: "décret n° 2003-1306, article 34", en_vigueur: 2015-02-04}
+  - id: LEGIARTI000030188623
+    article: décret n° 2003-1306, article 34
+    en_vigueur: 2015-02-04
+    citation: >-
+      « Sans préjudice du plafond fixé au V de l'article 24, le montant total des
+      prestations accordées au fonctionnaire invalide, à l'exclusion des majorations
+      prévues à l'article 24 et au deuxième alinéa, ne peut excéder le montant du
+      traitement mentionné à l'article 17 et revalorisé dans les conditions prévues à
+      l'article L. 341-6 du code de la sécurité sociale. »
   - {id: LEGIARTI000029134970, article: "décret n° 2003-1306, article 36", en_vigueur: 2014-06-26, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
-  - {id: LEGIARTI000045350834, article: "décret n° 2003-1306, article 37", en_vigueur: 2022-03-14}
+  - id: LEGIARTI000045350834
+    article: décret n° 2003-1306, article 37
+    en_vigueur: 2022-03-14
+    citation: >-
+      « Il en est également ainsi lorsque la liquidation de la pension intervient en
+      application de l'article 26. Le droit à la majoration prévue à l'article 34 du
+      présent décret est également ouvert à cet ancien fonctionnaire. II.-Le montant de la
+      rente d'invalidité est fixé à la fraction du traitement, défini à l'article 17,
+      égale au pourcentage d'invalidité. Si le montant de ce traitement dépasse un montant
+      correspondant à la valeur de l'indice majoré 681 au 1er janvier 2004, revalorisé
+      dans les conditions prévues à l'article L. 341-6 du code de la sécurité sociale, la
+      fraction dépassant cette limite n'est comptée que pour le tiers. »
   - {id: LEGIARTI000029134983, article: "décret n° 2003-1306, article 39", en_vigueur: 2014-06-26, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
-  - {id: LEGIARTI000051969283, article: "décret n° 2004-1056, article 3", en_vigueur: 2025-10-01}
+  - id: LEGIARTI000051969283
+    article: décret n° 2004-1056, article 3
+    en_vigueur: 2025-10-01
+    citation: >-
+      « Le droit à pension est acquis : 1° Aux agents après deux années accomplies de
+      services civils et militaires effectifs ; 2° Sans condition de durée de services aux
+      agents se trouvant dans l'impossibilité définitive et absolue d'assurer leur emploi.
+      Lorsque l'impossibilité définitive et absolue pour cet ouvrier d'exercer son emploi
+      survient avant que l'intéressé ait atteint la limite d'âge de son emploi, elle est
+      constatée par le ministre dont relève l'ouvrier après avis de la commission médicale
+      prévue à l'article 3 du décret n° 2025-694 du 23 juillet 2025 portant diverses
+      dispositions applicables aux personnels ouvriers de l'Etat en matière de congés,
+      réunie en formation plénière. »
   nee_de: LEGIARTI000023096809
   bornes:
     liquidation.date_effet: [2011-01-01, null]

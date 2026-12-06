@@ -39,9 +39,39 @@ versions:
     ou rattachés au reclassement des agents du Maroc et de Tunisie (décret n° 60-25)
   fiabilite: haute pour l'existence et la population, nulle pour le calcul
   textes:
-  - {id: LEGIARTI000006452068, article: "ordonnance n° 58-1036 du 29 octobre 1958, article 1er", en_vigueur: 1958-11-01}
-  - {id: LEGIARTI000006452074, article: "ordonnance n° 58-1036, article 7", en_vigueur: 1958-11-01}
-  - {id: LEGIARTI000006928885, article: "décret n° 93-426 du 18 mars 1993, article 2", en_vigueur: 1993-03-24}
+  - id: LEGIARTI000006452068
+    article: ordonnance n° 58-1036 du 29 octobre 1958, article 1er
+    en_vigueur: 1958-11-01
+    citation: >-
+      « Aux agents sons statut des régies ferroviaires. Toutefois, elles ne s'appliquent
+      ni aux gouverneurs généraux et gouverneurs de la France d'outre-mer, ni au cadre des
+      chercheurs administrés par l'office de la recherche scientifique d'outre-mer, ni aux
+      personnels de l'enseignement supérieur qui appartiennent aux cadres de l'éducation
+      nationale, ni au personnel des trésoreries des territoires d'outre-mer qui demeure
+      Constitué en Cadre métropolitain relevant du ministre des finances. »
+  - id: LEGIARTI000006452074
+    article: ordonnance n° 58-1036, article 7
+    en_vigueur: 1958-11-01
+    citation: >-
+      « Le Gouvernement est autorisé à passer avec la Société nationale des chemins de fer
+      français une convention en vue d'assurer le reclassement des agents sous statut des
+      régies ferroviaires qui cesseraient de servir outre-mer pour des raisons autres
+      qu'une démission on une mise à la retraite. Ces agents pourront en outre être
+      intégrés dans les services publics métropolitains. »
+  - id: LEGIARTI000006928885
+    article: décret n° 93-426 du 18 mars 1993, article 2
+    en_vigueur: 1993-03-24
+    citation: >-
+      « 2°) au " Fonds national de solidarité " est remplacée par la référence au " fonds
+      de solidarité vieillesse instituée par l'article L135-1 du code de la sécurité
+      sociale " ou au " fonds spécial d'invalidité mentionné par l'article L815-3-1 du
+      même code " ; II Toute référence, dans les textes législatifs et règlementaires au "
+      fonds spécial " ou " fonds spécial d'allocation vieillesse " est remplacée par la
+      référence au " service de l'allocation spéciale vieillesse ". Les organismes et
+      collectivités ci-après devront verser audit fonds spécial les sommes suivantes,
+      calculées sur la base indiquée à l'article 1er et correspondant à leur contribution
+      au financement de ce fonds pour l'année 1993 : Caisse nationale d'assurance
+      vieillesse : »
   bornes:
     liquidation.date_effet: [null, 1993-09-30]
   contenu:
@@ -71,8 +101,24 @@ versions:
   fiabilite: haute pour la gestion, nulle pour le calcul
   textes:
   - {id: LEGIARTI000006758772, article: "loi n° 64-1330 du 26 décembre 1964, article 1er", en_vigueur: 1964-12-29}
-  - {id: LEGIARTI000006758773, article: "loi n° 64-1330, article 2", en_vigueur: 1964-12-29}
-  - {id: LEGIARTI000006321982, article: "loi n° 2003-1312 du 30 décembre 2003, article 80, I, 23°", en_vigueur: 2004-12-31}
+  - id: LEGIARTI000006758773
+    article: loi n° 64-1330, article 2
+    en_vigueur: 1964-12-29
+    citation: >-
+      « Cependant, pour les bénéficiaires qui ont atteint ou atteindront l'âge de soixante
+      ans avant le 1er juillet 1966, le taux de liquidation correspondra à celui qui leur
+      aurait été appliqué en Algérie pour l'entrée en jouissance d'une pension
+      d'ancienneté normale. »
+  - id: LEGIARTI000006321982
+    article: loi n° 2003-1312 du 30 décembre 2003, article 80, I, 23°
+    en_vigueur: 2004-12-31
+    citation: >-
+      « 23° La garantie de l'Etat accordée au financement des régimes spécifiques de
+      retraites versées aux personnels de chemins de fer secondaires d'intérêt général ou
+      de voies ferrées d'intérêt local : le chemin de fer de La Mure et la ligne Lyon -
+      Croix-Rousse, les pensions des anciens agents des chemins de fer d'Afrique du Nord
+      et du Niger-Méditerranée, des transports urbains tunisiens et marocains et du chemin
+      de fer franco-éthopien ; »
   bornes:
     liquidation.date_effet: [1993-09-30, 2025-01-01]
   contenu:
@@ -88,8 +134,26 @@ versions:
 - id: equilibre_par_la_cnav
   statut: lue
   textes:
-  - {id: LEGIARTI000048701250, article: "code de la sécurité sociale, L. 134-3, 3°, i et j", en_vigueur: 2025-01-01}
-  - {id: LEGIARTI000051288904, article: "code de la sécurité sociale, L. 134-3", en_vigueur: 2025-02-28}
+  - id: LEGIARTI000048701250
+    article: code de la sécurité sociale, L. 134-3, 3°, i et j
+    en_vigueur: 2025-01-01
+    citation: >-
+      « Sont retracés dans les comptes de la Caisse nationale d'assurance vieillesse, qui
+      en assure l'équilibre financier, le solde des charges et des produits : 1° Du régime
+      spécial mentionné à l'article L. 715-1 ; 2° Des risques vieillesse et veuvage de la
+      branche mentionnée au 2° de l'article L. 722-27 du code rural et de la pêche
+      maritime ; 3° A compter du premier exercice au terme duquel leurs fonds propres sont
+      négatifs : »
+  - id: LEGIARTI000051288904
+    article: code de la sécurité sociale, L. 134-3
+    en_vigueur: 2025-02-28
+    citation: >-
+      « Sont retracés dans les comptes de la Caisse nationale d'assurance vieillesse, qui
+      en assure l'équilibre financier, le solde des charges et des produits : 1° Du régime
+      spécial mentionné à l'article L. 715-1 ; 2° Des risques vieillesse et veuvage de la
+      branche mentionnée au 2° de l'article L. 722-27 du code rural et de la pêche
+      maritime ; 3° A compter du premier exercice au terme duquel leurs fonds propres sont
+      négatifs : »
   nee_de: LEGIARTI000048701250
   bornes:
     liquidation.date_effet: [2025-01-01, null]

@@ -67,7 +67,13 @@ versions:
 - id: maintien_en_activite
   statut: lue
   textes:
-  - {id: LEGIARTI000006420141, article: "loi n° 74-696 du 7 août 1974, article 30", en_vigueur: 1979-12-22}
+  - id: LEGIARTI000006420141
+    article: loi n° 74-696 du 7 août 1974, article 30
+    en_vigueur: 1979-12-22
+    citation: >-
+      « Dans les mêmes conditions, les agents relevant des statuts de l'Office, âgés de
+      cinquante-cinq ans ou plus au 31 décembre 1974 pourront, sur leur demande, être mis
+      en position spéciale. »
   nee_de: LEGIARTI000006420141
   bornes:
     assure.generation: [1920-01-01, null]
