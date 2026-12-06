@@ -46,11 +46,11 @@ versions:
 - id: loi_2023
   statut: lue
   textes:
-  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26", publie_le: 2023-04-15}
-  - {id: LEGIARTI000047450790, article: "L. 161-22-1-1 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000051289731, article: "L. 161-22-1-1 CSS", en_vigueur: 2025-02-28}
-  - {id: LEGIARTI000047958952, article: "D. 161-2-22-1 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047960982, article: "R. 161-19-2 CSS", en_vigueur: 2023-09-01}
+  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26", publie_le: 2023-04-15, citation: "La nouvelle pension de vieillesse, résultant de l'exercice d'une activité professionnelle faisant suite à la liquidation d'une première pension, bénéficie du taux plein"}
+  - {id: LEGIARTI000047450790, article: "L. 161-22-1-1 CSS", en_vigueur: 2023-09-01, citation: "La nouvelle pension de vieillesse, résultant de l'exercice d'une activité professionnelle faisant suite à la liquidation d'une première pension, bénéficie du taux plein"}
+  - {id: LEGIARTI000051289731, article: "L. 161-22-1-1 CSS", en_vigueur: 2025-02-28, citation: "La nouvelle pension de vieillesse, résultant de l'exercice d'une activité professionnelle faisant suite à la liquidation d'une première pension, bénéficie du taux plein"}
+  - {id: LEGIARTI000047958952, article: "D. 161-2-22-1 CSS", en_vigueur: 2023-09-01, citation: "5 % du montant annuel du plafond"}
+  - {id: LEGIARTI000047960982, article: "R. 161-19-2 CSS", en_vigueur: 2023-09-01, citation: "calculée, liquidée et servie dans les conditions applicables à la pension de vieillesse dans le régime dont relève l'assuré au titre de cette nouvelle pension"}
   - {id: LEGIARTI000053335651, article: "R. 351-29 CSS, III : le salaire mensuel moyen du salarié",
      en_vigueur: 2026-01-01}
   - {id: LEGIARTI000047961824, article: "D. 634-1 CSS, qui écarte R. 351-29 pour l'indépendant",

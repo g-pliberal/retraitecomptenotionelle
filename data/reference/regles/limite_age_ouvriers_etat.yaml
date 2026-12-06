@@ -49,10 +49,10 @@ versions:
 - id: decret_de_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006234954, article: "décret n° 2004-1057, article 1er", en_vigueur: 2004-10-07}
-  - {id: LEGIARTI000006234955, article: "décret n° 2004-1057, article 2", en_vigueur: 2004-10-07}
+  - {id: LEGIARTI000006234954, article: "décret n° 2004-1057, article 1er", en_vigueur: 2004-10-07, citation: "Sous réserve des droits au recul des limites d'âge reconnus au titre des dispositions de la loi du 18 août 1936 [...], la limite d'âge des personnels relevant du régime des pensions des ouvriers des établissements industriels de l'Etat est fixée à soixante-cinq ans. Toutefois, pour le personnel ayant effectivement accompli quinze ans de services dans des emplois comportant des risques particuliers d'insalubrité, la limite d'âge est fixée à soixante ans"}
+  - {id: LEGIARTI000006234955, article: "décret n° 2004-1057, article 2", en_vigueur: 2004-10-07, citation: "A titre transitoire, pour le personnel dont la limite d'âge était inférieure"}
   - {id: LEGIARTI000006234956, article: "décret n° 2004-1057, article 3", en_vigueur: 2004-10-07}
-  - {id: LEGIARTI000006781476, article: "décret n° 2004-1056, article 7", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006781476, article: "décret n° 2004-1056, article 7", en_vigueur: 2004-01-01, citation: "Les services accomplis postérieurement à la limite d'âge sont pris en compte dans les conditions prévues par l'article 1er-1 de la loi du 13 septembre 1984"}
   nee_de: LEGIARTI000006234954
   bornes:
     age_atteint: [2004-10-07, 2011-07-01]

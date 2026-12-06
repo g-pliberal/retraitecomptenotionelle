@@ -34,11 +34,11 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000486546, reference: "décret n° 59-1569 du 31 décembre 1959, analyse du Journal officiel : article 7, validation de services", publie_le: 1960-01-06}
-  - {id: LEGIARTI000006381705, article: "arrêté du 17 février 1960, article 14", en_vigueur: 1960-03-01}
-  - {id: LEGIARTI000006381706, article: "arrêté du 17 février 1960, article 15", en_vigueur: 1960-03-01}
+  - {id: LEGIARTI000006381705, article: "arrêté du 17 février 1960, article 14", en_vigueur: 1960-03-01, citation: "les salaires de référence figurent au tableau annexé"}
+  - {id: LEGIARTI000006381706, article: "arrêté du 17 février 1960, article 15", en_vigueur: 1960-03-01, citation: "Les agents et anciens agents ainsi que leurs ayants droit peuvent, sur leur demande, faire prendre en compte les services antérieurs au 1er janvier 1960 ou à la date d'effet de l'arrêté d'extension. Ils doivent effectuer un versement égal au montant des cotisations qui auraient été acquittées au titre du présent régime, s'il avait été en vigueur aux époques où ces services ont été accomplis, les salaires à retenir pour le calcul desdites cotisations étant limités aux montants figurant en annexe ; le service employeur effectue un versement égal à une fois et demie le précédent"}
   - {id: LEGIARTI000006381707, article: "arrêté du 17 février 1960, annexe", en_vigueur: 1960-03-01}
   - {id: JORFTEXT000000621013, reference: "arrêté du 18 juin 1962, analyse seule : suspension de la moitié des cotisations des services antérieurs à 1960", publie_le: 1962-07-21}
-  - {id: LEGIARTI000006381642, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 1971-02-09}
+  - {id: LEGIARTI000006381642, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 1971-02-09, citation: "compte tenu des éléments figurant dans les tableaux visés par ces articles"}
   nee_de: JORFTEXT000000486546
   bornes:
     revenu.annee: [null, 1960-01-01]
@@ -72,7 +72,7 @@ versions:
 - id: trois_plafonds
   statut: lue
   textes:
-  - {id: LEGIARTI000006368165, article: "décret n° 59-1569, article 2", en_vigueur: 1960-01-06}
+  - {id: LEGIARTI000006368165, article: "décret n° 59-1569, article 2", en_vigueur: 1960-01-06, citation: "l'ensemble de la rémunération perçue par les bénéficiaires, à l'exclusion des éléments à caractère familial, des indemnités représentatives de frais et des prestations familiales, dans la limite du triple du plafond des cotisations du régime général des assurances sociales. Toutefois, en ce qui concerne le personnel affilié au régime de retraites complémentaire créé par le décret du 12 décembre 1951, les cotisations ne sont assises que sur la fraction de la rémunération inférieure audit plafond"}
   - {id: LEGIARTI000006368166, article: "décret n° 59-1569, article 3", en_vigueur: 1960-01-06}
   - {id: LEGIARTI000006368167, article: "décret n° 59-1569, article 4", en_vigueur: 1960-01-06}
   - {id: LEGIARTI000006368168, article: "décret n° 59-1569, article 5", en_vigueur: 1960-01-06}
@@ -155,7 +155,7 @@ versions:
   - {id: LEGIARTI000006271608, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 1973-04-01}
   - {id: LEGIARTI000019515140, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 2008-09-25}
   - {id: LEGIARTI000036754937, article: "décret n° 70-1277, article 12, I à III", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000006382664, article: "arrêté du 10 mars 1971, article 1er", en_vigueur: 1971-03-27}
+  - {id: LEGIARTI000006382664, article: "arrêté du 10 mars 1971, article 1er", en_vigueur: 1971-03-27, citation: "Avant transfert à l'I.R.C.A.N.T.E.C., le nombre de points attribués au 31 décembre 1970 au titre du régime institué par le décret n° 59-1569 du 31 décembre 1959 (I.G.R.A.N.T.E.) est majoré forfaitairement de 3,50 % sans versement de cotisations. Cette majoration prend effet du 1er janvier 1971"}
   - {id: LEGIARTI000036755182, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 2018-03-31}
   - {id: LEGIARTI000006773438, article: "décret n° 78-44 du 16 janvier 1978, article 1er", en_vigueur: 1978-01-18}
   nee_de: LEGITEXT000006061718

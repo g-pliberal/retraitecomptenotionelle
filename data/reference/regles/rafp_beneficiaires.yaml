@@ -22,7 +22,7 @@ versions:
 - id: avant_2005
   statut: lue
   textes:
-  - {id: LEGIARTI000006758621, article: "loi n° 2003-775, article 76, VII", en_vigueur: 2005-01-01, publie_le: 2003-08-22}
+  - {id: LEGIARTI000006758621, article: "loi n° 2003-775, article 76, VII", en_vigueur: 2005-01-01, publie_le: 2003-08-22, citation: "entrera en vigueur le 1er janvier 2005"}
   nee_de: LEGIARTI000006758621
   bornes:
     revenu.annee: [null, 2005-01-01]

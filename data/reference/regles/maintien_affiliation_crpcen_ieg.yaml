@@ -42,9 +42,9 @@ versions:
 - id: loi_2023_270
   statut: lue
   textes:
-  - {id: JORFARTI000047445082, article: "loi n° 2023-270 du 14 avril 2023, article 1er, III et V", publie_le: 2023-04-15}
+  - {id: JORFARTI000047445082, article: "loi n° 2023-270 du 14 avril 2023, article 1er, III et V", publie_le: 2023-04-15, citation: "les personnels salariés recrutés avant le 1er septembre 2023 et qui remplissent, sans aucune interruption à compter de cette date, les conditions d'affiliation à ce régime"}
   - {id: LEGIARTI000047452586, article: "loi du 12 juillet 1937, article 1er, § 2", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047452582, article: "loi n° 2004-803 du 9 août 2004, article 16, I", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047452582, article: "loi n° 2004-803 du 9 août 2004, article 16, I", en_vigueur: 2023-09-01, citation: "les personnels salariés recrutés avant le 1er septembre 2023 et qui remplissent, sans aucune interruption à compter de cette date, les conditions d'affiliation à ce régime"}
   - {id: LEGIARTI000047909906, article: "décret n° 90-1215 du 20 décembre 1990, article 2, 2°", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047908882, article: "statut national du personnel des IEG (décret n° 46-1541), annexe 3, article 1er", en_vigueur: 2023-09-01}
   nee_de: JORFARTI000047445082
@@ -63,9 +63,9 @@ versions:
 - id: lfss_2024
   statut: lue
   textes:
-  - {id: JORFARTI000048668717, article: "loi n° 2023-1250 du 26 décembre 2023, article 15, V, VI et VIII", publie_le: 2023-12-27}
-  - {id: LEGIARTI000048701185, article: "loi du 12 juillet 1937, article 1er, § 2", en_vigueur: 2024-01-01}
-  - {id: LEGIARTI000048701181, article: "loi n° 2004-803 du 9 août 2004, article 16, I", en_vigueur: 2024-01-01}
+  - {id: JORFARTI000048668717, article: "loi n° 2023-1250 du 26 décembre 2023, article 15, V, VI et VIII", publie_le: 2023-12-27, citation: "En cas de suspension ou de rupture du contrat de travail intervenue avant le 1er septembre 2023, quelle qu'en soit la cause, l'affiliation est maintenue pour une durée maximale de dix ans à compter de la suspension ou de la rupture du contrat"}
+  - {id: LEGIARTI000048701185, article: "loi du 12 juillet 1937, article 1er, § 2", en_vigueur: 2024-01-01, citation: "En cas de suspension ou de rupture du contrat de travail intervenue avant le 1er septembre 2023, quelle qu'en soit la cause, l'affiliation est maintenue pour une durée maximale de dix ans à compter de la suspension ou de la rupture du contrat"}
+  - {id: LEGIARTI000048701181, article: "loi n° 2004-803 du 9 août 2004, article 16, I", en_vigueur: 2024-01-01, citation: "En cas de suspension ou de rupture du contrat de travail intervenue avant le 1er septembre 2023, quelle qu'en soit la cause, l'affiliation est maintenue pour une durée maximale de dix ans à compter de la suspension ou de la rupture du contrat"}
   - {id: LEGIARTI000051830772, article: "décret n° 90-1215 du 20 décembre 1990, article 2, 2°", en_vigueur: 2025-07-02}
   - {id: LEGIARTI000051830767, article: "décret n° 90-1215 du 20 décembre 1990, article 4, 2°", en_vigueur: 2025-07-02}
   - {id: LEGIARTI000052088701, article: "décret n° 2025-799 du 11 août 2025, article 1er", en_vigueur: 2025-08-14}

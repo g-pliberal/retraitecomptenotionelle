@@ -125,11 +125,11 @@ versions:
 - id: loi_du_14_avril_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047453001, article: 78, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633098, article: 21, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000050941672, article: 21, en_vigueur: 2025-01-02}
-  - {id: LEGIARTI000054590043, article: 21, en_vigueur: 2026-08-01}
-  - {id: LEGIARTI000048844775, article: L. 14, en_vigueur: 2023-12-31}
+  - {id: LEGIARTI000047453001, article: 78, en_vigueur: 2023-09-01, citation: "personnes ayant ou ayant eu la qualité de fonctionnaire hospitalier"}
+  - {id: LEGIARTI000047633098, article: 21, en_vigueur: 2023-09-01, citation: "dans la limite de vingt trimestres"}
+  - {id: LEGIARTI000050941672, article: 21, en_vigueur: 2025-01-02, citation: "dans la limite de vingt trimestres"}
+  - {id: LEGIARTI000054590043, article: 21, en_vigueur: 2026-08-01, citation: "dans la limite de vingt trimestres"}
+  - {id: LEGIARTI000048844775, article: L. 14, en_vigueur: 2023-12-31, citation: "dans la limite de vingt trimestres"}
   nee_de: LEGIARTI000047453001
   bornes:
     liquidation.date_effet: [2023-09-01, null]

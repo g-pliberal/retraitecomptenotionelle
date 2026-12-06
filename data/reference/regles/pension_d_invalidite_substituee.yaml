@@ -106,14 +106,14 @@ versions:
 - id: plancher_avts_1983
   statut: lue
   textes:
-  - {id: LEGIARTI000006742610, article: "L. 341-15 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006742611, article: "L. 341-15 CSS", en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000019959677, article: "L. 341-15 CSS", en_vigueur: 2008-12-19}
-  - {id: LEGIARTI000006742612, article: "L. 341-16 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006742613, article: "L. 341-16 CSS", en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000006749330, article: "R. 341-22 CSS", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006742610, article: "L. 341-15 CSS", en_vigueur: 1985-12-21, citation: "La pension d'invalidité prend fin à l'âge minimum auquel s'ouvre le droit à pension de vieillesse. Elle est remplacée à partir de cet âge par la pension de vieillesse allouée en cas d'inaptitude au travail. La pension de vieillesse substituée à une pension d'invalidité ne peut être inférieure au montant de l'allocation aux vieux travailleurs salariés"}
+  - {id: LEGIARTI000006742611, article: "L. 341-15 CSS", en_vigueur: 2003-08-22, citation: "les titulaires d'une pension d'invalidité liquidée avant le 31 mai 1983 peuvent prétendre à une pension de vieillesse qui ne peut être inférieure à la pension d'invalidité dont bénéficiait l'invalide à cet âge"}
+  - {id: LEGIARTI000019959677, article: "L. 341-15 CSS", en_vigueur: 2008-12-19, citation: "les titulaires d'une pension d'invalidité liquidée avant le 31 mai 1983 peuvent prétendre à une pension de vieillesse qui ne peut être inférieure à la pension d'invalidité dont bénéficiait l'invalide à cet âge"}
+  - {id: LEGIARTI000006742612, article: "L. 341-16 CSS", en_vigueur: 1985-12-21, citation: "ultérieurement liquidés, lorsqu'il en fait la demande, dans les conditions prévues aux articles L. 351-1 et L. 351-8"}
+  - {id: LEGIARTI000006742613, article: "L. 341-16 CSS", en_vigueur: 2003-08-22, citation: "ultérieurement liquidés, lorsqu'il en fait la demande, dans les conditions prévues aux articles L. 351-1 et L. 351-8"}
+  - {id: LEGIARTI000006749330, article: "R. 341-22 CSS", en_vigueur: 1985-12-21, citation: "fixée au premier jour du mois suivant le soixantième anniversaire du pensionné"}
   - {id: LEGIARTI000006742597, article: "L. 341-4 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006742598, article: "L. 341-5 CSS", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006742598, article: "L. 341-5 CSS", en_vigueur: 1985-12-21, citation: "Le montant minimum de la pension d'invalidité [...] ne peut être inférieur au montant de l'allocation aux vieux travailleurs salariés"}
   - {id: JORFTEXT000000504456, article: "loi n° 83-430 du 31 mai 1983, articles 3 et 7 (fac-similé du JO du 1er juin 1983)", publie_le: 1983-06-01, en_vigueur: 1983-04-01, lu_le: 2026-12-01, citation: "Les dispositions de l'article 3 sont applicables aux pensions de vieillesse substituées à des pensions d'invalidité à compter du 1er avril 1983."}
   - {id: JORFTEXT000000320660, article: "loi n° 84-575 du 9 juillet 1984, article 5",
      publie_le: 1984-07-10}
@@ -161,7 +161,7 @@ versions:
 - id: invalide_qui_travaille_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000021537943, article: "L. 341-16 CSS", en_vigueur: 2010-03-01}
+  - {id: LEGIARTI000021537943, article: "L. 341-16 CSS", en_vigueur: 2010-03-01, citation: "la pension de vieillesse allouée au titre de l'inaptitude au travail n'est concédée que si l'assuré en fait expressément la demande. L'assuré qui exerce une activité professionnelle et qui, à l'âge prévu au premier alinéa de l'article L. 351-1, ne demande pas l'attribution de la pension de vieillesse substituée continue de bénéficier de sa pension d'invalidité jusqu'à la date pour laquelle il demande le bénéfice de sa pension de retraite et au plus tard jusqu'à l'âge mentionné au 1° de l'article L. 351-8"}
   nee_de: LEGIARTI000021537943
   bornes:
     liquidation.date_effet: [2010-03-01, 2011-07-01]
@@ -213,8 +213,8 @@ versions:
 - id: demandeurs_d_emploi_2017
   statut: lue
   textes:
-  - {id: LEGIARTI000033689553, article: "L. 341-17 CSS", en_vigueur: 2016-12-25}
-  - {id: LEGIARTI000034736797, article: "D. 341-1 CSS", en_vigueur: 2017-09-01}
+  - {id: LEGIARTI000033689553, article: "L. 341-17 CSS", en_vigueur: 2016-12-25, citation: "bénéficie du revenu de remplacement mentionné à l'article L. 5421-2 du code du travail"}
+  - {id: LEGIARTI000034736797, article: "D. 341-1 CSS", en_vigueur: 2017-09-01, citation: "au plus tard jusqu'à l'âge prévu au premier alinéa de l'article L. 351-1 augmenté de six mois"}
   - {id: LEGIARTI000041398892, article: "L. 341-16 CSS", en_vigueur: 2020-01-01}
   nee_de: LEGIARTI000034736797
   bornes:
@@ -240,10 +240,10 @@ versions:
 - id: soixante_deux_ans_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047453137, article: "L. 341-15 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047453121, article: "L. 341-16 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047453137, article: "L. 341-15 CSS", en_vigueur: 2023-09-01, citation: "La pension d'invalidité prend fin à l'âge prévu à l'article L. 351-1-5"}
+  - {id: LEGIARTI000047453121, article: "L. 341-16 CSS", en_vigueur: 2023-09-01, citation: "dans les conditions prévues aux articles L. 351-1, à l'exclusion de son premier alinéa, et L. 351-8"}
   - {id: LEGIARTI000047453130, article: "L. 341-17 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633241, article: "R. 341-22 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047633241, article: "R. 341-22 CSS", en_vigueur: 2023-09-01, citation: "au premier jour du mois suivant la date à laquelle le pensionné atteint l'âge prévu à l'article L. 351-1-5"}
   - {id: LEGIARTI000047634682, article: "D. 341-1 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047449233, article: "L. 351-1-5 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047634707, article: "D. 634-10 CSS", en_vigueur: 2023-09-01}

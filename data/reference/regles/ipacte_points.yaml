@@ -42,7 +42,7 @@ versions:
   - {id: LEGIARTI000006381675, article: "arrêté du 12 décembre 1951, annexe I", en_vigueur: 1951-12-18}
   - {id: LEGIARTI000006381676, article: "arrêté du 12 décembre 1951, annexe II", en_vigueur: 1951-12-18}
   - {id: LEGIARTI000006381677, article: "arrêté du 12 décembre 1951, annexe VI, première des vingt-huit grilles (LEGIARTI000006381677 à LEGIARTI000006381704)", en_vigueur: 1951-12-18}
-  - {id: LEGIARTI000006381642, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 1971-02-09}
+  - {id: LEGIARTI000006381642, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 1971-02-09, citation: "compte tenu des éléments figurant dans les tableaux visés par ces articles"}
   nee_de: LEGIARTI000006381674
   bornes:
     revenu.annee: [null, 1947-01-01]
@@ -74,13 +74,13 @@ versions:
 - id: quatre_plafonds
   statut: lue
   textes:
-  - {id: LEGIARTI000006368158, article: "décret n° 51-1445, article 2", en_vigueur: 1951-12-18}
-  - {id: LEGIARTI000006368159, article: "décret n° 51-1445, article 7", en_vigueur: 1951-12-18}
+  - {id: LEGIARTI000006368158, article: "décret n° 51-1445, article 2", en_vigueur: 1951-12-18, citation: "une rémunération brute, ramenée à l'année, égale au traitement budgétaire d'un agent titulaire de l'Etat classé à l'indice 225"}
+  - {id: LEGIARTI000006368159, article: "décret n° 51-1445, article 7", en_vigueur: 1951-12-18, citation: "la fraction de la rémunération excédant le plafond des assurances sociales du régime général, à l'exclusion des éléments à caractère familial, des indemnités représentatives de frais et des prestations familiales, et dans la limite du quadruple dudit plafond"}
   - {id: LEGIARTI000006368160, article: "décret n° 51-1445, article 8", en_vigueur: 1951-12-18}
   - {id: LEGIARTI000006368161, article: "décret n° 51-1445, article 9", en_vigueur: 1951-12-18}
-  - {id: LEGIARTI000006368163, article: "décret n° 51-1445, article 10", en_vigueur: 1951-12-18}
+  - {id: LEGIARTI000006368163, article: "décret n° 51-1445, article 10", en_vigueur: 1951-12-18, citation: "avantages de retraite équivalents"}
   - {id: LEGIARTI000006381673, article: "arrêté du 12 décembre 1951, article 8", en_vigueur: 1951-12-18}
-  - {id: LEGIARTI000006368164, article: "décret n° 55-773 du 9 juin 1955, article 2 (départements, communes et leurs établissements)", en_vigueur: 1955-06-10}
+  - {id: LEGIARTI000006368164, article: "décret n° 55-773 du 9 juin 1955, article 2 (départements, communes et leurs établissements)", en_vigueur: 1955-06-10, citation: "la qualification d'ingénieur diplômé, ou une qualification technique assimilée"}
   - {id: JORFTEXT000000691041, reference: "décret n° 51-1445 du 12 décembre 1951, au fac-similé du Journal officiel du 18 décembre 1951, p. 12445 et 12446 : articles 3, 7 et 11, dans leur rédaction d'origine", publie_le: 1951-12-18, lu_le: 2026-12-01}
   - {id: JORFTEXT000000833532, reference: "arrêté du 12 décembre 1951, au fac-similé du Journal officiel du 18 décembre 1951, p. 12446 à 12449 : articles 8, 10, 11, 15, 16 et 19, annexes III et IV", publie_le: 1951-12-18, lu_le: 2026-12-01}
   - {id: JORFTEXT000000319082, reference: "décret n° 49-1224 du 28 août 1949, article 7, au fac-similé du Journal officiel du 9 septembre 1949, p. 9103", publie_le: 1949-09-09, lu_le: 2026-12-01}
@@ -169,7 +169,7 @@ versions:
 - id: quatre_plafonds_trois_quarts
   statut: lue
   textes:
-  - {id: LEGIARTI000006368159, article: "décret n° 51-1445, article 7", en_vigueur: 1951-12-18}
+  - {id: LEGIARTI000006368159, article: "décret n° 51-1445, article 7", en_vigueur: 1951-12-18, citation: "toutefois et à compter du 1er janvier 1961, cette limite est portée à 4,75 fois le plafond des cotisations du régime général des assurances sociales"}
   - {id: LEGIARTI000006381673, article: "arrêté du 12 décembre 1951, article 8", en_vigueur: 1951-12-18}
   - {id: LEGIARTI000006381676, article: "arrêté du 12 décembre 1951, annexe II", en_vigueur: 1951-12-18}
   - {id: JORFTEXT000000870158, reference: "décret n° 61-377 du 13 avril 1961 modifiant l'article 7, premier alinéa (assiette), titre seul", publie_le: 1961-04-19}
@@ -217,9 +217,9 @@ versions:
   statut: lue
   textes:
   - {id: LEGITEXT000006061718, reference: "décret n° 70-1277 du 23 décembre 1970 portant création de l'Ircantec", publie_le: 1970-12-30}
-  - {id: LEGIARTI000006271608, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 1973-04-01}
-  - {id: LEGIARTI000019515140, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 2008-09-25}
-  - {id: LEGIARTI000036754937, article: "décret n° 70-1277, article 12, I et II", en_vigueur: 2018-03-31}
+  - {id: LEGIARTI000006271608, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 1973-04-01, citation: "Les dispositions des décrets n° 51-1445 du 12 décembre 1951, n° 55-773 du 9 juin 1955, n° 59-1569 du 31 décembre 1959 et n° 61-451 du 18 avril 1961 modifiés sont annulées et remplacées par celles du présent décret"}
+  - {id: LEGIARTI000019515140, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 2008-09-25, citation: "Les dispositions des décrets n° 51-1445 du 12 décembre 1951, n° 55-773 du 9 juin 1955, n° 59-1569 du 31 décembre 1959 et n° 61-451 du 18 avril 1961 modifiés sont annulées et remplacées par celles du présent décret"}
+  - {id: LEGIARTI000036754937, article: "décret n° 70-1277, article 12, I et II", en_vigueur: 2018-03-31, citation: "Les dispositions des décrets n° 51-1445 du 12 décembre 1951, n° 55-773 du 9 juin 1955, n° 59-1569 du 31 décembre 1959 et n° 61-451 du 18 avril 1961 modifiés sont annulées et remplacées par celles du présent décret"}
   - {id: LEGIARTI000006381642, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 1971-02-09}
   - {id: LEGIARTI000036755182, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 2018-03-31}
   - {id: LEGIARTI000006773438, article: "décret n° 78-44 du 16 janvier 1978, article 1er", en_vigueur: 1978-01-18}

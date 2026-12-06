@@ -31,17 +31,17 @@ versions:
       sur Légifrance
     publie_le: 1984-09-14
     en_vigueur: 1984-09-14
-  - {id: LEGIARTI000006450494, article: "loi n° 86-1304, article 4", en_vigueur: 1986-12-26}
-  - {id: LEGIARTI000023096763, article: "L. 952-10 code de l'éducation", en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000042813109, article: "L. 952-10 code de l'éducation", en_vigueur: 2020-12-27}
-  - {id: LEGIARTI000044588867, article: "L. 952-10 code de l'éducation", en_vigueur: 2022-01-01}
-  - {id: LEGIARTI000023035776, article: "ordonnance n° 58-1270, article 76-1-1", en_vigueur: 2010-11-12}
-  - {id: LEGIARTI000048434714, article: "ordonnance n° 58-1270, article 76-1-1", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000048438958, article: "ordonnance n° 58-1270, article 76-1-1", en_vigueur: 2025-12-01}
-  - {id: LEGIARTI000024106623, article: "loi n° 84-834, article 3", en_vigueur: 2011-06-01}
-  - {id: LEGIARTI000032443343, article: "loi n° 84-834, article 3", en_vigueur: 2016-04-22}
-  - {id: LEGIARTI000006450736, article: "loi n° 84-834, article 7-1", en_vigueur: 2007-02-21}
-  - {id: LEGIARTI000025500308, article: "loi n° 84-834, article 7-1", en_vigueur: 2012-03-14}
+  - {id: LEGIARTI000006450494, article: "loi n° 86-1304, article 4", en_vigueur: 1986-12-26, citation: "conservent la rémunération afférente aux grade, classe et échelon qu'ils détenaient"}
+  - {id: LEGIARTI000023096763, article: "L. 952-10 code de l'éducation", en_vigueur: 2011-07-01, citation: "maintenus en activité, en surnombre, jusqu'au 31 août suivant la date à laquelle ils atteignent l'âge de soixante-huit ans"}
+  - {id: LEGIARTI000042813109, article: "L. 952-10 code de l'éducation", en_vigueur: 2020-12-27, citation: "restent en fonctions jusqu'au 31 août"}
+  - {id: LEGIARTI000044588867, article: "L. 952-10 code de l'éducation", en_vigueur: 2022-01-01, citation: "restent en fonctions jusqu'au 31 août"}
+  - {id: LEGIARTI000023035776, article: "ordonnance n° 58-1270, article 76-1-1", en_vigueur: 2010-11-12, citation: "conservent la rémunération afférente aux grade, classe et échelon qu'ils détenaient"}
+  - {id: LEGIARTI000048434714, article: "ordonnance n° 58-1270, article 76-1-1", en_vigueur: 2023-11-22, citation: "conservent la rémunération afférente aux grade, classe et échelon qu'ils détenaient"}
+  - {id: LEGIARTI000048438958, article: "ordonnance n° 58-1270, article 76-1-1", en_vigueur: 2025-12-01, citation: "conservent la rémunération afférente aux grade, classe et échelon qu'ils détenaient"}
+  - {id: LEGIARTI000024106623, article: "loi n° 84-834, article 3", en_vigueur: 2011-06-01, citation: "différées à la date de cessation de leur prolongation d'activité"}
+  - {id: LEGIARTI000032443343, article: "loi n° 84-834, article 3", en_vigueur: 2016-04-22, citation: "différées à la date de cessation de leur prolongation d'activité"}
+  - {id: LEGIARTI000006450736, article: "loi n° 84-834, article 7-1", en_vigueur: 2007-02-21, citation: "jusqu'au renouvellement de l'assemblée délibérante"}
+  - {id: LEGIARTI000025500308, article: "loi n° 84-834, article 7-1", en_vigueur: 2012-03-14, citation: "jusqu'au renouvellement de l'assemblée délibérante"}
   - reference: >-
       L. 911-9 du code de l'éducation et L. 133-7-1 et L. 233-7 du code de justice
       administrative, dans la rédaction de l'article 10, VII et X, de la loi n° 2023-270

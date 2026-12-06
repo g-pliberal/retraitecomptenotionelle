@@ -111,7 +111,7 @@ versions:
 - id: decret_de_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019231972, article: "statut national, annexe, article 4", en_vigueur: 2008-07-05}
+  - {id: LEGIARTI000019231972, article: "statut national, annexe, article 4", en_vigueur: 2008-07-05, citation: "l'agent qui atteint l'âge de soixante-cinq ans sans avoir pris l'initiative d'un départ en inactivité est mis en inactivité à l'initiative de son employeur. Toutefois, l'âge limite [...] est reculé d'une année par enfant à charge, sans que la prolongation d'activité puisse être supérieure à trois ans [...]. L'âge limite est également reculé d'une année pour tout agent qui, au moment où il atteignait sa cinquantième année, était parent d'au moins trois enfants vivants"}
   nee_de: LEGIARTI000019231972
   bornes:
     age_atteint: [2008-07-05, 2011-03-21]
@@ -173,7 +173,7 @@ versions:
 - id: decret_de_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047908873, article: "statut national, annexe, article 4", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047908873, article: "statut national, annexe, article 4", en_vigueur: 2023-09-01, citation: "Sous réserve de leur aptitude physique, les agents qui atteignent l'âge limite mentionné aux alinéas précédents peuvent, sur autorisation, être maintenus en activité jusqu'à l'âge de soixante-dix ans. Le refus d'autorisation est motivé. Le bénéfice cumulé de ce maintien en activité et des reculs de limite d'âge prévus aux alinéas précédents ne peut conduire l'agent à être maintenu en activité au-delà de soixante-dix ans"}
   nee_de: LEGIARTI000047908873
   bornes:
     age_atteint: [2023-09-01, null]

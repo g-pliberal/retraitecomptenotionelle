@@ -53,8 +53,8 @@ versions:
     la reconduisent n'est pas lu
   fiabilite: haute pour 1977, inconnue depuis 1999
   textes:
-  - {id: LEGIARTI000028213954, article: "loi organique n° 99-209 du 19 mars 1999, article 78", en_vigueur: 2013-11-17}
-  - {id: LEGIARTI000028213949, article: "loi organique n° 99-209, article 163", en_vigueur: 2013-11-17}
+  - {id: LEGIARTI000028213954, article: "loi organique n° 99-209 du 19 mars 1999, article 78", en_vigueur: 2013-11-17, citation: "le régime de sécurité sociale et de retraite"}
+  - {id: LEGIARTI000028213949, article: "loi organique n° 99-209, article 163", en_vigueur: 2013-11-17, citation: "le régime de sécurité sociale et de retraite"}
   bornes:
     liquidation.date_effet: [1977-07-22, null]
   contenu:

@@ -102,10 +102,10 @@ versions:
   textes:
   - {id: LEGIARTI000054906642, article: "règlement du RCI, article 27, premier alinéa", en_vigueur: 2024-06-26,
      publie_le: 2024-06-25}
-  - {id: LEGIARTI000054906651, article: "règlement du RCI, article 27", en_vigueur: 2025-01-01}
-  - {id: LEGIARTI000047453664, article: "L. 634-6 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000054906651, article: "règlement du RCI, article 27", en_vigueur: 2025-01-01, citation: "Les dispositions de la section 3 du chapitre 4 du titre III du livre VI du code de la sécurité sociale sont applicables au service de la pension de vieillesse liquidée au titre du présent régime"}
+  - {id: LEGIARTI000047453664, article: "L. 634-6 CSS", en_vigueur: 2023-09-01, citation: "la pension servie par ce régime est réduite à due concurrence du dépassement"}
   - {id: LEGIARTI000047961809, article: "D. 634-11-2 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000041966552, article: "D. 634-11-5 CSS", en_vigueur: 2020-05-25}
+  - {id: LEGIARTI000041966552, article: "D. 634-11-5 CSS", en_vigueur: 2020-05-25, citation: "Le montant mensuel net de la pension est réduit du montant moyen mensuel du dépassement"}
   nee_de: LEGIARTI000054906642
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
@@ -133,7 +133,7 @@ versions:
   textes:
   - {id: LEGIARTI000054908896, article: "règlement du RCI, article 27", en_vigueur: 2027-01-01,
      publie_le: 2026-09-24}
-  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31}
+  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "est appliquée, par priorité, sur les pensions versées par les régimes de retraite de base. La somme des réductions imputée sur chaque pension ne peut excéder la réduction"}
   nee_de: LEGIARTI000054908896
   bornes:
     liquidation.premiere_pension_de_base: [2027-01-01, null]

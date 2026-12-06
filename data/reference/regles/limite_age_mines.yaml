@@ -48,15 +48,15 @@ versions:
   textes:
   - {id: LEGIARTI000020255044, article: "décret n° 54-51 du 16 janvier 1954, article 1er", en_vigueur: 1954-01-18}
   - {id: LEGIARTI000020255045, article: "décret n° 54-51, article 2", en_vigueur: 1954-01-18}
-  - {id: LEGIARTI000020255046, article: "décret n° 54-51, article 3", en_vigueur: 1954-01-18}
+  - {id: LEGIARTI000020255046, article: "décret n° 54-51, article 3", en_vigueur: 1954-01-18, citation: "Tout agent peut, dans l'intérêt du service, être admis à rester en activité au delà de l'âge limite défini ci-dessus. Ce maintien au service prend fin à l'initiative de l'une ou de l'autre partie, sous réserve des règles applicables en matière de préavis"}
   - id: JORFTEXT000000486481
     publie_le: 1954-01-17
     reference: >-
       décret n° 54-51 du 16 janvier 1954, articles 1er à 4, au Journal officiel n° 13 du
       17 janvier 1954, p. 662-663, transcrits du fac-similé, les articles 1er à 3 relus sur
       l'image de la vue 6 (data/reference/textes/apportes/decrets_1954_01_16_ieg_mines.md)
-  - {id: LEGIARTI000006765058, article: "décret n° 46-2769, article 146, rédaction du 30 décembre 1971", en_vigueur: 1971-12-30}
-  - {id: LEGIARTI000006765059, article: "décret n° 46-2769, article 146, rédaction du 16 mars 1985", en_vigueur: 1985-03-16}
+  - {id: LEGIARTI000006765058, article: "décret n° 46-2769, article 146, rédaction du 30 décembre 1971", en_vigueur: 1971-12-30, citation: "L'assurance vieillesse garantit une rente ou pension de retraite aux affiliés âgés de cinquante-cinq ans"}
+  - {id: LEGIARTI000006765059, article: "décret n° 46-2769, article 146, rédaction du 16 mars 1985", en_vigueur: 1985-03-16, citation: "L'assurance vieillesse garantit une rente ou pension de retraite aux affiliés âgés de cinquante-cinq ans"}
   nee_de: LEGIARTI000020255045
   bornes:
     age_atteint: [1954-01-18, 1993-01-01]
@@ -103,8 +103,8 @@ versions:
   fiabilite: moyenne
   textes:
   - {id: LEGIARTI000006765060, article: "décret n° 46-2769, article 146, rédaction du 1er janvier 1993", en_vigueur: 1993-01-01}
-  - {id: LEGIARTI000006765004, article: "décret n° 46-2769, article 125, rédaction du 1er janvier 1993", en_vigueur: 1993-01-01}
-  - {id: LEGIARTI000006765005, article: "décret n° 46-2769, article 125, rédaction du 5 mai 2002", en_vigueur: 2002-05-05}
+  - {id: LEGIARTI000006765004, article: "décret n° 46-2769, article 125, rédaction du 1er janvier 1993", en_vigueur: 1993-01-01, citation: "L'assurance vieillesse garantit une pension aux affiliés âgés de cinquante-cinq ans au moins, sous réserve des dispositions prévues aux articles suivants de la présente section"}
+  - {id: LEGIARTI000006765005, article: "décret n° 46-2769, article 125, rédaction du 5 mai 2002", en_vigueur: 2002-05-05, citation: "L'assurance vieillesse garantit une pension aux affiliés âgés de cinquante-cinq ans au moins, sous réserve des dispositions prévues aux articles suivants de la présente section"}
   - {id: LEGIARTI000020255046, article: "décret n° 54-51, article 3", en_vigueur: 1954-01-18}
   bornes:
     age_atteint: [1993-01-01, null]

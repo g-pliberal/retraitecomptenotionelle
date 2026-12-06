@@ -41,7 +41,7 @@ versions:
 - id: l_351_4
   statut: lue
   textes:
-  - {id: LEGIARTI000021537913, article: "code de la sécurité sociale, L. 723-10-1-1", en_vigueur: 2009-12-28, publie_le: 2009-12-27}
+  - {id: LEGIARTI000021537913, article: "code de la sécurité sociale, L. 723-10-1-1", en_vigueur: 2009-12-28, publie_le: 2009-12-27, citation: "adaptées en tant que de besoin par décret"}
   nee_de: LEGIARTI000021537913
   bornes:
     liquidation.date_effet: [2010-04-01, 2010-11-11]

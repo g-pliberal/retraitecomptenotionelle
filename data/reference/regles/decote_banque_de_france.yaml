@@ -62,8 +62,8 @@ versions:
 - id: tableau_par_periode_de_liquidation
   statut: lue
   textes:
-  - {id: LEGIARTI000006778516, article: "décret n° 2007-262 du 27 février 2007, règlement annexé, articles 32 et 70, rédaction d'origine", en_vigueur: 2007-02-28, publie_le: 2007-02-28}
-  - {id: LEGIARTI000020085558, article: "même règlement, mêmes articles, au mot près", en_vigueur: 2009-01-01}
+  - {id: LEGIARTI000006778516, article: "décret n° 2007-262 du 27 février 2007, règlement annexé, articles 32 et 70, rédaction d'origine", en_vigueur: 2007-02-28, publie_le: 2007-02-28, citation: "1er juillet 2021 au 30 juin 2022. 1,250 % 64 ans et 3 trimestres 59 ans et 3 trimestres"}
+  - {id: LEGIARTI000020085558, article: "même règlement, mêmes articles, au mot près", en_vigueur: 2009-01-01, citation: "1er juillet 2021 au 30 juin 2022. 1,250 % 64 ans et 3 trimestres 59 ans et 3 trimestres"}
   nee_de: LEGIARTI000006778516
   bornes:
     liquidation.date_effet: [2007-04-01, 2012-05-09]
@@ -121,9 +121,9 @@ versions:
 - id: tableau_par_periode_de_naissance
   statut: lue
   textes:
-  - {id: LEGIARTI000025882187, article: "même règlement, articles 32 et 70, rédaction du décret n° 2012-701 du 7 mai 2012, article 36", en_vigueur: 2012-05-09, publie_le: 2012-05-08}
-  - {id: JORFARTI000025824249, article: "décret n° 2012-701 du 7 mai 2012, article 36", en_vigueur: 2012-05-09, publie_le: 2012-05-08}
-  - {id: LEGIARTI000047909725, article: "même règlement, article 70, rédaction du 1er janvier 2025 : les lignes des nés avant 1956 retirées du premier tableau, les autres au mot près", en_vigueur: 2025-01-01}
+  - {id: LEGIARTI000025882187, article: "même règlement, articles 32 et 70, rédaction du décret n° 2012-701 du 7 mai 2012, article 36", en_vigueur: 2012-05-09, publie_le: 2012-05-08, citation: "1er semestre 1949 Lim. âge - 7 trimestres Lim. âge - 15 trimestres Lim. âge - 16 trimestres"}
+  - {id: JORFARTI000025824249, article: "décret n° 2012-701 du 7 mai 2012, article 36", en_vigueur: 2012-05-09, publie_le: 2012-05-08, citation: "personnels de direction à partir du quatrième degré nés avant le 1er janvier 1956"}
+  - {id: LEGIARTI000047909725, article: "même règlement, article 70, rédaction du 1er janvier 2025 : les lignes des nés avant 1956 retirées du premier tableau, les autres au mot près", en_vigueur: 2025-01-01, citation: "1er semestre 1949 Lim. âge - 7 trimestres Lim. âge - 15 trimestres Lim. âge - 16 trimestres"}
   nee_de: LEGIARTI000025882187
   bornes:
     liquidation.date_effet: [2012-05-09, null]

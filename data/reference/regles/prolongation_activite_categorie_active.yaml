@@ -97,7 +97,7 @@ versions:
 - id: loi_de_2009
   statut: lue
   textes:
-  - {id: LEGIARTI000019959717, article: "loi n° 84-834, article 1-3", en_vigueur: 2010-01-01}
+  - {id: LEGIARTI000019959717, article: "loi n° 84-834, article 1-3", en_vigueur: 2010-01-01, citation: "Sous réserve des droits au recul des limites d'âge prévus par l'article 4 de la loi du 18 août 1936 [...], les fonctionnaires [...] appartenant à des corps ou des cadres d'emplois dont la limite d'âge est inférieure à soixante-cinq ans sont, sur leur demande, lorsqu'ils atteignent cette limite d'âge, maintenus en activité jusqu'à l'âge de soixante-cinq ans [...] sous réserve de leur aptitude physique"}
   nee_de: LEGIARTI000019959717
   bornes:
     age_atteint: [2010-01-01, 2011-07-01]
@@ -119,7 +119,7 @@ versions:
 - id: loi_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023031998, article: "loi n° 84-834, article 1-3", en_vigueur: 2011-07-01}
+  - {id: LEGIARTI000023031998, article: "loi n° 84-834, article 1-3", en_vigueur: 2011-07-01, citation: "jusqu'à un âge égal à la limite d'âge prévue au même premier alinéa"}
   nee_de: LEGIARTI000023031998
   bornes:
     age_atteint: [2011-07-01, 2022-03-01]
@@ -135,7 +135,7 @@ versions:
 - id: code_general_2022
   statut: lue
   textes:
-  - {id: LEGIARTI000044425134, article: "L. 556-7 CGFP", en_vigueur: 2022-03-01}
+  - {id: LEGIARTI000044425134, article: "L. 556-7 CGFP", en_vigueur: 2022-03-01, citation: "Le fonctionnaire appartenant à un corps ou à un cadre d'emplois dont la limite d'âge est inférieure à celle fixée au 1° de l'article L. 556-1 est maintenu en activité jusqu'à l'âge égal à la limite d'âge, sur sa demande lorsqu'il atteint cette limite d'âge, prévue au même 1° sous réserve de son aptitude physique. Cette disposition intervient, le cas échéant, sous réserve des possibilités de recul de la limite d'âge prévues aux articles L. 556-2, L. 556-3 et L. 556-5"}
   nee_de: LEGIARTI000044425134
   bornes:
     age_atteint: [2022-03-01, 2023-06-14]
@@ -153,7 +153,7 @@ versions:
 - id: reforme_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047452899, article: "L. 556-7 CGFP", en_vigueur: 2023-06-14}
+  - {id: LEGIARTI000047452899, article: "L. 556-7 CGFP", en_vigueur: 2023-06-14, citation: "bénéficie, à sa demande et sous réserve de son aptitude physique, d'une prolongation d'activité jusqu'à l'âge fixé au même 1°"}
   nee_de: LEGIARTI000047452899
   bornes:
     age_atteint: [2023-06-14, null]

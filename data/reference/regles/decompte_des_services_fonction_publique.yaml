@@ -221,8 +221,8 @@ versions:
 - id: code_de_1964
   statut: lue
   textes:
-  - {id: LEGIARTI000006362923, article: R. 26, en_vigueur: 1964-12-01}
-  - {id: LEGIARTI000006766751, article: 7, en_vigueur: 1965-10-02}
+  - {id: LEGIARTI000006362923, article: R. 26, en_vigueur: 1964-12-01, citation: "Dans le décompte final des annuités liquidables, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois. La fraction de semestre inférieure à trois mois est négligée"}
+  - {id: LEGIARTI000006766751, article: 7, en_vigueur: 1965-10-02, citation: "Dans le décompte final des annuités liquidables, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois. La fraction de semestre inférieure à trois mois est négligée"}
   - {id: LEGIARTI000006368207, article: 14, en_vigueur: 1985-11-19}
   nee_de: LEGIARTI000006362923
   bornes:
@@ -246,17 +246,17 @@ versions:
 - id: loi_du_21_aout_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006362924, article: R. 26, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400878, article: 16, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000029134964, article: 16, en_vigueur: 2014-06-26}
-  - {id: LEGIARTI000047633108, article: 16, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000054059126, article: 16, en_vigueur: 2026-05-09}
+  - {id: LEGIARTI000006362924, article: R. 26, en_vigueur: 2004-01-01, citation: "Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de trimestre inférieure à quarante-cinq jours est négligée"}
+  - {id: LEGIARTI000006400878, article: 16, en_vigueur: 2004-01-01, citation: "Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de trimestre inférieure à quarante-cinq jours est négligée"}
+  - {id: LEGIARTI000029134964, article: 16, en_vigueur: 2014-06-26, citation: "Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de trimestre inférieure à quarante-cinq jours est négligée"}
+  - {id: LEGIARTI000047633108, article: 16, en_vigueur: 2023-09-01, citation: "Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de trimestre inférieure à quarante-cinq jours est négligée"}
+  - {id: LEGIARTI000054059126, article: 16, en_vigueur: 2026-05-09, citation: "Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de trimestre inférieure à quarante-cinq jours est négligée"}
   - {id: LEGIARTI000006781482, article: 13, en_vigueur: 2004-01-01}
   - {id: LEGIARTI000029134285, article: 13, en_vigueur: 2014-06-26}
   - {id: LEGIARTI000047633193, article: 13, en_vigueur: 2023-09-01}
   - {id: LEGIARTI000054059133, article: 13, en_vigueur: 2026-05-09}
-  - {id: LEGIARTI000048844775, article: L. 14, en_vigueur: 2023-12-31}
-  - {id: LEGIARTI000054590030, article: 20, en_vigueur: 2026-08-01}
+  - {id: LEGIARTI000048844775, article: L. 14, en_vigueur: 2023-12-31, citation: "totalise la durée des services et bonifications admissibles en liquidation"}
+  - {id: LEGIARTI000054590030, article: 20, en_vigueur: 2026-08-01, citation: "totalise la durée des services et bonifications admissibles en liquidation"}
   - {id: LEGIARTI000048697797, article: L. 17, en_vigueur: 2023-12-28}
   - {id: "ECLI:FR:CESSR:2010:311495.20100202", en_vigueur: 2010-02-02}
   nee_de: LEGIARTI000006362924

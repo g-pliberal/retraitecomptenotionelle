@@ -61,8 +61,8 @@ versions:
 - id: bonification_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, articles 12 à 14", en_vigueur: 2008-06-30}
-  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national, article 12", en_vigueur: 2009-01-01}
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, articles 12 à 14", en_vigueur: 2008-06-30, citation: "quelle que soit leur date de naissance"}
+  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national, article 12", en_vigueur: 2009-01-01, citation: "quelle que soit leur date de naissance"}
   nee_de: LEGIARTI000019226006
   bornes:
     enfant.naissance: [null, 2008-07-01]
@@ -91,8 +91,8 @@ versions:
 - id: bonification_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000023733902, article: "annexe 3 au statut national, article 12", en_vigueur: 2011-03-21}
-  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 12 à 14", en_vigueur: 2025-08-06}
+  - {id: LEGIARTI000023733902, article: "annexe 3 au statut national, article 12", en_vigueur: 2011-03-21, citation: "avant la cessation d'activité dans les industries électriques et gazières et antérieurement au 1er juillet 2008"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 12 à 14", en_vigueur: 2025-08-06, citation: "avant la cessation d'activité dans les industries électriques et gazières et antérieurement au 1er juillet 2008"}
   nee_de: LEGIARTI000023733902
   bornes:
     enfant.naissance: [null, 2008-07-01]
@@ -118,8 +118,8 @@ versions:
 - id: majoration_article_14
   statut: lue
   textes:
-  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 14", en_vigueur: 2008-06-30}
-  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 14", en_vigueur: 2025-08-06}
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 14", en_vigueur: 2008-06-30, citation: "au titre de l'accouchement"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 14", en_vigueur: 2025-08-06, citation: "au titre de l'accouchement"}
   nee_de: LEGIARTI000019226006
   bornes:
     enfant.naissance: [2008-07-01, null]

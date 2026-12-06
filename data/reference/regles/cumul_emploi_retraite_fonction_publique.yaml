@@ -36,7 +36,7 @@ versions:
 - id: limite_d_age_1970
   statut: lue
   textes:
-  - {id: LEGIARTI000006362847, article: "L. 86 CPCMR", en_vigueur: 1970-12-31}
+  - {id: LEGIARTI000006362847, article: "L. 86 CPCMR", en_vigueur: 1970-12-31, citation: "rayés des cadres [...] avant d'avoir atteint la limite d'âge qui leur était applicable dans leur ancien emploi, et qui perçoivent une rémunération d'activité servie par l'une des collectivités énumérées à l'article L. 84, ne peuvent bénéficier de leur pension avant d'avoir atteint l'âge correspondant à cette limite d'âge, sauf à percevoir [...] l'excédent de la pension sur le montant de cette rémunération"}
   bornes:
     liquidation.date_effet: [null, 2004-01-01]
   contenu:
@@ -56,8 +56,8 @@ versions:
 - id: tiers_de_la_pension_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006362844, article: "L. 84 CPCMR", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006362846, article: "L. 85 CPCMR", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006362844, article: "L. 84 CPCMR", en_vigueur: 2004-01-01, citation: "L'article L. 161-22 du code de la sécurité sociale n'est pas applicable"}
+  - {id: LEGIARTI000006362846, article: "L. 85 CPCMR", en_vigueur: 2004-01-01, citation: "Le montant brut des revenus d'activité [...] ne peut, par année civile, excéder le tiers du montant brut de la pension pour l'année considérée. Lorsqu'un excédent est constaté, il est déduit de la pension après application d'un abattement égal à la moitié du minimum fixé au a de l'article L. 17"}
   - {id: LEGIARTI000006362848, article: "L. 86 CPCMR", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006362850, article: "L. 86-1 CPCMR", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006363055, article: "R. 92 CPCMR", en_vigueur: 2004-01-01}
@@ -82,7 +82,7 @@ versions:
 - id: cumul_integral_2009
   statut: lue
   textes:
-  - {id: LEGIARTI000019959634, article: "L. 84 CPCMR", en_vigueur: 2008-12-19}
+  - {id: LEGIARTI000019959634, article: "L. 84 CPCMR", en_vigueur: 2008-12-19, citation: "peut être entièrement cumulée"}
   bornes:
     liquidation.date_effet: [2004-01-01, null]
     liquidation.premiere_pension_de_base: [null, 2015-01-01]
@@ -99,8 +99,8 @@ versions:
 - id: tout_employeur_2015
   statut: lue
   textes:
-  - {id: LEGIARTI000028498621, article: "L. 84 CPCMR", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000047453522, article: "L. 84 CPCMR", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000028498621, article: "L. 84 CPCMR", en_vigueur: 2014-01-22, citation: "les articles L. 161-22 et L. 161-22-1 A du même code ne sont pas applicables aux bénéficiaires d'une pension militaire"}
+  - {id: LEGIARTI000047453522, article: "L. 84 CPCMR", en_vigueur: 2023-09-01, citation: "de l'un des employeurs mentionnés à l'article L. 86-1, ou de tout autre employeur pour les fonctionnaires civils"}
   bornes:
     liquidation.date_effet: [2004-01-01, null]
     liquidation.premiere_pension_de_base: [2015-01-01, 2027-01-01]
@@ -120,7 +120,7 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000053279635, article: "L. 84 CPCMR", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000053279638, article: "L. 86 CPCMR", en_vigueur: 2025-12-31}
+  - {id: LEGIARTI000053279638, article: "L. 86 CPCMR", en_vigueur: 2025-12-31, citation: "la limite de durée de services"}
   - reference: >-
       décret n° 2026-1016 du 2 novembre 2026, article 1er (JORFARTI000055047298) : R. 91
       abrogé, R. 92 renvoyé à L. 86 ; décret n° 2026-1017 du 2 novembre 2026, article 1er

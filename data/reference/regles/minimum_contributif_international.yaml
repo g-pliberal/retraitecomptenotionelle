@@ -101,10 +101,10 @@ versions:
 - id: ecretement_et_subsidiarite_2012
   statut: lue
   textes:
-  - {id: LEGIARTI000023271329, article: "L. 173-2 CSS", en_vigueur: 2010-12-22}
-  - {id: LEGIARTI000036391874, article: "L. 173-2 CSS", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000023719554, article: "R. 173-7 CSS", en_vigueur: 2011-03-17}
-  - {id: LEGIARTI000019959488, article: "L. 351-10-1 CSS", en_vigueur: 2008-12-19}
+  - {id: LEGIARTI000023271329, article: "L. 173-2 CSS", en_vigueur: 2010-12-22, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
+  - {id: LEGIARTI000036391874, article: "L. 173-2 CSS", en_vigueur: 2018-01-01, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
+  - {id: LEGIARTI000023719554, article: "R. 173-7 CSS", en_vigueur: 2011-03-17, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
+  - {id: LEGIARTI000019959488, article: "L. 351-10-1 CSS", en_vigueur: 2008-12-19, citation: "français et étrangers, ainsi que des régimes des organisations internationales"}
   - {id: LEGIARTI000047453225, article: "L. 351-10 CSS", en_vigueur: 2023-09-01}
   - {reference: "circulaire Cnav n° 2010/54 du 21 mai 2010, note technique n° 3, point 12 ; circulaires Cnav n° 2011/80, 2013/51 et 2015/45, point 26",
      publie_le: 2015-10-01}

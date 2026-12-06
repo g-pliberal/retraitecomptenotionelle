@@ -65,7 +65,7 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000305864, reference: "décret n° 75-109 du 24 février 1975, article 11", en_vigueur: 1975-02-26}
-  - {id: LEGIARTI000006760609, article: 72, en_vigueur: 1975-02-26}
+  - {id: LEGIARTI000006760609, article: 72, en_vigueur: 1975-02-26, citation: "Lorsque le montant annuel de la pension de vieillesse à laquelle l'assuré pourrait prétendre, y compris le cas échéant les avantages complémentaires, est inférieur à 175 F, la pension ne peut être servie. Elle est remplacée par un versement forfaitaire unique, égal à quinze fois ce montant."}
   nee_de: JORFTEXT000000305864
   bornes:
     liquidation.date_effet: [1974-07-01, 1985-12-21]
@@ -165,7 +165,7 @@ versions:
   - {id: LEGIARTI000031986254, article: R. 161-19-1, en_vigueur: 2016-02-08}
   - {id: LEGIARTI000047960988, article: R. 161-19-1, en_vigueur: 2023-09-01}
   - {id: LEGIARTI000033714121, article: L. 634-2, en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000036391466, article: L. 634-2, en_vigueur: 2018-01-01}
+  - {id: LEGIARTI000036391466, article: L. 634-2, en_vigueur: 2018-01-01, citation: "dans les conditions définies aux chapitres Ier à V du titre V du livre III"}
   - {id: LEGIARTI000006737974, article: D. 634-9, en_vigueur: 1990-01-01}
   - {id: JORFARTI000041904643, reference: "décret n° 2020-621 du 22 mai 2020, article 1er, qui abroge D. 634-9",
      en_vigueur: 2020-05-25}

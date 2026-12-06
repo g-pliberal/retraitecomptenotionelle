@@ -33,7 +33,7 @@ versions:
 - id: deliberation_2005
   statut: lue
   textes:
-  - {id: LEGIARTI000006453306, article: "décret n° 2004-569, article 8", en_vigueur: 2004-06-19}
+  - {id: LEGIARTI000006453306, article: "décret n° 2004-569, article 8", en_vigueur: 2004-06-19, citation: "après application d'un barème actuariel modulant cette valeur en fonction de l'âge de liquidation"}
   - {id: LEGIARTI000006453307, article: "décret n° 2004-569, article 9", en_vigueur: 2004-06-19}
   - {id: LEGIARTI000019412514, article: "arrêté du 26 novembre 2004, article 12", en_vigueur: 2004-12-01}
   - reference: >-

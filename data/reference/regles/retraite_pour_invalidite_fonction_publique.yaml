@@ -51,15 +51,15 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006362667, article: "L. 4 CPCMR", en_vigueur: 1964-12-01}
-  - {id: LEGIARTI000006362725, article: "L. 24 CPCMR", en_vigueur: 1982-04-02}
+  - {id: LEGIARTI000006362725, article: "L. 24 CPCMR", en_vigueur: 1982-04-02, citation: "La jouissance de la pension civile est immédiate : [...] 2° Pour les fonctionnaires civils mis à la retraite pour invalidité"}
   - {id: LEGIARTI000006362741, article: "L. 27 CPCMR", en_vigueur: 1964-12-01}
   - {id: LEGIARTI000006362742, article: "L. 27 CPCMR", en_vigueur: 1991-07-27}
-  - {id: LEGIARTI000006362743, article: "L. 28 CPCMR", en_vigueur: 1964-12-01}
-  - {id: LEGIARTI000006362744, article: "L. 28 CPCMR", en_vigueur: 2000-04-13}
+  - {id: LEGIARTI000006362743, article: "L. 28 CPCMR", en_vigueur: 1964-12-01, citation: "une rente viagère d'invalidité cumulable avec la pension rémunérant les services"}
+  - {id: LEGIARTI000006362744, article: "L. 28 CPCMR", en_vigueur: 2000-04-13, citation: "une rente viagère d'invalidité cumulable avec la pension rémunérant les services"}
   - {id: LEGIARTI000006362746, article: "L. 29 CPCMR", en_vigueur: 1964-12-01}
   - {id: LEGIARTI000006362747, article: "L. 29 CPCMR", en_vigueur: 1991-07-27}
-  - {id: LEGIARTI000006362748, article: "L. 30 CPCMR", en_vigueur: 1964-12-01}
-  - {id: LEGIARTI000006362749, article: "L. 30 CPCMR", en_vigueur: 2000-04-13}
+  - {id: LEGIARTI000006362748, article: "L. 30 CPCMR", en_vigueur: 1964-12-01, citation: "Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être inférieur à 50 % des émoluments de base"}
+  - {id: LEGIARTI000006362749, article: "L. 30 CPCMR", en_vigueur: 2000-04-13, citation: "Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être inférieur à 50 % des émoluments de base"}
   - {id: LEGIARTI000006362711, article: "L. 17 CPCMR", en_vigueur: 1975-12-28}
   nee_de: LEGIARTI000006362746
   bornes:
@@ -97,19 +97,19 @@ versions:
 - id: reforme_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006362704, article: "L. 14 CPCMR", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006362712, article: "L. 17 CPCMR", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006362704, article: "L. 14 CPCMR", en_vigueur: 2004-01-01, citation: "Le coefficient de minoration n'est pas applicable aux fonctionnaires handicapés dont l'incapacité permanente est au moins égale à 80 % ou mis à la retraite pour invalidité"}
+  - {id: LEGIARTI000006362712, article: "L. 17 CPCMR", en_vigueur: 2004-01-01, citation: "Lorsque la pension rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent pour cette durée de quinze ans, par année de services effectifs"}
   - {id: LEGIARTI000006362726, article: "L. 24 CPCMR", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006362745, article: "L. 28 CPCMR", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006400865, article: "décret n° 2003-1306, article 7", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006400898, article: "décret n° 2003-1306, article 30", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400883, article: "décret n° 2003-1306, article 20", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006400883, article: "décret n° 2003-1306, article 20", en_vigueur: 2004-01-01, citation: "après avis de la commission de réforme"}
   - {id: LEGIARTI000006400885, article: "décret n° 2003-1306, article 22", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006400902, article: "décret n° 2003-1306, article 34", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006400904, article: "décret n° 2003-1306, article 36", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006400908, article: "décret n° 2003-1306, article 39", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006781471, article: "décret n° 2004-1056, article 3", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006781489, article: "décret n° 2004-1056, article 19", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006781489, article: "décret n° 2004-1056, article 19", en_vigueur: 2004-01-01, citation: "après avis de la commission de réforme"}
   nee_de: LEGIARTI000006362704
   bornes:
     liquidation.date_effet: [2004-01-01, 2011-01-01]
@@ -146,24 +146,24 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000023096809, article: "L. 4 CPCMR", en_vigueur: 2010-11-11}
-  - {id: LEGIARTI000023033916, article: "L. 17 CPCMR", en_vigueur: 2010-11-11}
-  - {id: LEGIARTI000048697797, article: "L. 17 CPCMR", en_vigueur: 2023-12-28}
+  - {id: LEGIARTI000023033916, article: "L. 17 CPCMR", en_vigueur: 2010-11-11, citation: "Lorsque la pension liquidée au motif d'invalidité rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent [...] par année de services effectifs"}
+  - {id: LEGIARTI000048697797, article: "L. 17 CPCMR", en_vigueur: 2023-12-28, citation: "Lorsque la pension liquidée au motif d'invalidité rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent [...] par année de services effectifs"}
   - {id: LEGIARTI000048844775, article: "L. 14 CPCMR", en_vigueur: 2023-12-31}
   - {id: LEGIARTI000047452804, article: "L. 24 CPCMR", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000038923379, article: "L. 27 CPCMR", en_vigueur: 2019-08-08}
+  - {id: LEGIARTI000038923379, article: "L. 27 CPCMR", en_vigueur: 2019-08-08, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
   - {id: LEGIARTI000042567436, article: "L. 28 CPCMR", en_vigueur: 2022-02-01}
-  - {id: LEGIARTI000028498334, article: "L. 29 CPCMR", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000038923366, article: "L. 29 CPCMR", en_vigueur: 2019-08-08}
+  - {id: LEGIARTI000028498334, article: "L. 29 CPCMR", en_vigueur: 2014-01-22, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
+  - {id: LEGIARTI000038923366, article: "L. 29 CPCMR", en_vigueur: 2019-08-08, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
   - {id: LEGIARTI000028498350, article: "L. 30 CPCMR", en_vigueur: 2014-01-22}
   - {id: LEGIARTI000028498346, article: "L. 30 bis CPCMR", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000028498340, article: "L. 30 ter CPCMR", en_vigueur: 2014-01-22}
+  - {id: LEGIARTI000028498340, article: "L. 30 ter CPCMR", en_vigueur: 2014-01-22, citation: "le montant total des prestations accordées au fonctionnaire invalide, à l'exclusion des majorations prévues aux articles L. 18 et L. 30 bis, ne peut excéder le montant du traitement mentionné à l'article L. 15"}
   - {id: LEGIARTI000023414028, article: "décret n° 2003-1306, article 7", en_vigueur: 2011-01-01}
   - {id: LEGIARTI000049428950, article: "décret n° 2003-1306, article 30", en_vigueur: 2024-04-18}
-  - {id: LEGIARTI000050941662, article: "décret n° 2003-1306, article 22", en_vigueur: 2025-01-02}
+  - {id: LEGIARTI000050941662, article: "décret n° 2003-1306, article 22", en_vigueur: 2025-01-02, citation: "Lorsque la pension liquidée au motif d'invalidité rémunère moins de quinze années de services effectifs, à un quinzième du montant défini à l'alinéa précédent [...] par année de services effectifs"}
   - {id: LEGIARTI000030188623, article: "décret n° 2003-1306, article 34", en_vigueur: 2015-02-04}
-  - {id: LEGIARTI000029134970, article: "décret n° 2003-1306, article 36", en_vigueur: 2014-06-26}
+  - {id: LEGIARTI000029134970, article: "décret n° 2003-1306, article 36", en_vigueur: 2014-06-26, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
   - {id: LEGIARTI000045350834, article: "décret n° 2003-1306, article 37", en_vigueur: 2022-03-14}
-  - {id: LEGIARTI000029134983, article: "décret n° 2003-1306, article 39", en_vigueur: 2014-06-26}
+  - {id: LEGIARTI000029134983, article: "décret n° 2003-1306, article 39", en_vigueur: 2014-06-26, citation: "est revalorisée dans les conditions fixées à l'article L. 341-6 du code de la sécurité sociale"}
   - {id: LEGIARTI000051969283, article: "décret n° 2004-1056, article 3", en_vigueur: 2025-10-01}
   nee_de: LEGIARTI000023096809
   bornes:

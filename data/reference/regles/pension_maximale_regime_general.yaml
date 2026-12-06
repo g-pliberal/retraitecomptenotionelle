@@ -92,7 +92,7 @@ versions:
 - id: arrete_du_28_janvier_1972
   statut: lue
   textes:
-  - {id: LEGIARTI000006760613, article: 72-1, en_vigueur: 1972-01-29}
+  - {id: LEGIARTI000006760613, article: 72-1, en_vigueur: 1972-01-29, citation: "Le montant maximum que ne pourront dépasser les pensions servies au cours de la période du 1er janvier 1972 au 31 décembre 1974 est fixé par arrêté du ministre chargé de la sécurité sociale"}
   - id: JORFTEXT000000483786
     reference: >-
       arrêté du 28 janvier 1972 fixant le plafond des pensions de vieillesse servies au

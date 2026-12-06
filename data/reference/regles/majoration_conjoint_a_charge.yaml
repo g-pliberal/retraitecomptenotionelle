@@ -149,7 +149,7 @@ versions:
 - id: decret_du_12_janvier_2007
   statut: lue
   textes:
-  - {id: LEGIARTI000006749378, article: R. 351-32, en_vigueur: 2007-01-13}
+  - {id: LEGIARTI000006749378, article: R. 351-32, en_vigueur: 2007-01-13, citation: "au prorata du nombre de trimestres d'assurance effectivement accomplis rapporté à ladite limite"}
   - {id: LEGIARTI000006749376, article: R. 351-31, en_vigueur: 2007-01-13}
   nee_de: LEGIARTI000006749378
   bornes:
@@ -186,7 +186,7 @@ versions:
 - id: loi_du_9_novembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023033932, article: L. 351-13, en_vigueur: 2010-11-11}
+  - {id: LEGIARTI000023033932, article: L. 351-13, en_vigueur: 2010-11-11, citation: "La majoration prévue au premier alinéa est supprimée à compter du 1er janvier 2011. Toutefois, elle est maintenue pour les pensionnés qui en bénéficiaient au 31 décembre 2010, tant qu'ils en remplissent les conditions d'attribution"}
   nee_de: LEGIARTI000023033932
   bornes:
     liquidation.date_effet: [2011-01-01, null]

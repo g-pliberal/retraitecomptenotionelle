@@ -34,8 +34,8 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006275326, article: "loi n° 87-563 du 17 juillet 1987, article 1er", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757149, article: "loi n° 87-563 du 17 juillet 1987, article 3", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757151, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 1987-08-01}
+  - {id: LEGIARTI000006757149, article: "loi n° 87-563 du 17 juillet 1987, article 3", en_vigueur: 1987-08-01, citation: "les personnes exerçant une activité professionnelle salariée ou non salariée"}
+  - {id: LEGIARTI000006757151, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 1987-08-01, citation: "automatiquement revalorisé à la même date et du même taux que le plafond des cotisations du régime général"}
   - {id: LEGIARTI000006757152, article: "loi n° 87-563 du 17 juillet 1987, article 6", en_vigueur: 1987-08-01}
   - {id: LEGIARTI000006757156, article: "loi n° 87-563 du 17 juillet 1987, article 9", en_vigueur: 1987-08-01}
   - {id: LEGIARTI000006757158, article: "loi n° 87-563 du 17 juillet 1987, article 11", en_vigueur: 1987-08-01}
@@ -43,9 +43,9 @@ versions:
   - {id: LEGIARTI000006757161, article: "loi n° 87-563 du 17 juillet 1987, article 13", en_vigueur: 1987-08-01}
   - {id: LEGIARTI000006757171, article: "loi n° 87-563 du 17 juillet 1987, article 16", en_vigueur: 1987-08-01}
   - {id: LEGIARTI000006774242, article: "décret n° 89-110 du 20 février 1989, article 7", en_vigueur: 1989-02-22}
-  - {id: LEGIARTI000006774246, article: "décret n° 89-110 du 20 février 1989, article 8", en_vigueur: 1989-02-22}
-  - {id: LEGIARTI000006774247, article: "décret n° 89-110 du 20 février 1989, article 9", en_vigueur: 1989-02-22}
-  - {id: LEGIARTI000006774248, article: "décret n° 89-110 du 20 février 1989, article 10", en_vigueur: 1989-02-22}
+  - {id: LEGIARTI000006774246, article: "décret n° 89-110 du 20 février 1989, article 8", en_vigueur: 1989-02-22, citation: "Pour toute période d'assurance comprise entre le 1er mai 1960 et le 31 juillet 1987, les revenus professionnels annuels pris en compte sont fixés forfaitairement à 97 000 F"}
+  - {id: LEGIARTI000006774247, article: "décret n° 89-110 du 20 février 1989, article 9", en_vigueur: 1989-02-22, citation: "est abaissée à 108 trimestres pour les pensions dont l'entrée en jouissance intervient entre le 1er août 1987 et le 31 décembre 1987. Elle est égale à 110 trimestres au 1er janvier 1988 ; elle augmente ultérieurement de 4 trimestres par année civile"}
+  - {id: LEGIARTI000006774248, article: "décret n° 89-110 du 20 février 1989, article 10", en_vigueur: 1989-02-22, citation: "deux mois de cotisations sur la base de 173 heures 1/3 de travail"}
   - {id: LEGIARTI000006774252, article: "décret n° 89-110 du 20 février 1989, article 14", en_vigueur: 1989-02-22}
   - {id: LEGIARTI000006771091, article: "décret n° 96-72 du 29 janvier 1996, article 1er", en_vigueur: 1996-01-31}
   - {id: LEGIARTI000006771093, article: "décret n° 96-72 du 29 janvier 1996, article 3", en_vigueur: 1996-01-31}
@@ -118,8 +118,8 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000030920168, reference: "ordonnance n° 2015-896 du 23 juillet 2015 portant réforme du régime d'assurance vieillesse applicable à Saint-Pierre-et-Miquelon, articles 1er et 4", publie_le: 2015-07-24}
-  - {id: LEGIARTI000030930367, article: "loi n° 87-563 du 17 juillet 1987, article 4", en_vigueur: 2015-07-25}
-  - {id: LEGIARTI000030930361, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 2015-07-25}
+  - {id: LEGIARTI000030930367, article: "loi n° 87-563 du 17 juillet 1987, article 4", en_vigueur: 2015-07-25, citation: "A compter du 1er janvier 2026"}
+  - {id: LEGIARTI000030930361, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 2015-07-25, citation: "40 ans pour les assurés nés avant 1956 ; 38 ans pour les assurés nés en 1956"}
   - {id: LEGIARTI000031825970, article: "décret n° 89-110 du 20 février 1989, article 38-3", en_vigueur: 2016-01-01}
   - {id: LEGIARTI000034740766, article: "décret n° 2017-1000 du 10 mai 2017, article 3", en_vigueur: 2017-05-12}
   nee_de: JORFTEXT000030920168

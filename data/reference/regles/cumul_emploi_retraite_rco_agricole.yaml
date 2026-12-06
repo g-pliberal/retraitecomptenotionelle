@@ -26,10 +26,10 @@ versions:
   textes:
   - {id: LEGIARTI000006780986, article: "décret n° 2003-146 du 20 février 2003, article 7",
      en_vigueur: 2003-02-22}
-  - {id: LEGIARTI000006597596, article: "D. 732-157 du code rural", en_vigueur: 2005-04-22}
-  - {id: LEGIARTI000023395113, article: "D. 732-157 du code rural", en_vigueur: 2011-01-01}
-  - {id: LEGIARTI000028958295, article: "D. 732-157 du code rural", en_vigueur: 2014-02-01}
-  - {id: LEGIARTI000053365777, article: "D. 732-157 du code rural", en_vigueur: 2026-01-01}
+  - {id: LEGIARTI000006597596, article: "D. 732-157 du code rural", en_vigueur: 2005-04-22, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}
+  - {id: LEGIARTI000023395113, article: "D. 732-157 du code rural", en_vigueur: 2011-01-01, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}
+  - {id: LEGIARTI000028958295, article: "D. 732-157 du code rural", en_vigueur: 2014-02-01, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}
+  - {id: LEGIARTI000053365777, article: "D. 732-157 du code rural", en_vigueur: 2026-01-01, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}
   nee_de: LEGIARTI000006780986
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
@@ -46,7 +46,7 @@ versions:
 - id: imputee_apres_les_bases_2027
   statut: lue
   textes:
-  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31}
+  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "est appliquée, par priorité, sur les pensions versées par les régimes de retraite de base"}
   nee_de: LEGIARTI000053279730
   bornes:
     liquidation.premiere_pension_de_base: [2027-01-01, null]

@@ -94,8 +94,8 @@ versions:
 - id: loi_de_2012
   statut: lue
   textes:
-  - {id: LEGIARTI000025494907, article: "loi n° 84-834, article 6-1", en_vigueur: 2012-03-14}
-  - {id: JORFARTI000025490328, article: "loi n° 2012-347, article 115", en_vigueur: 2012-03-14}
+  - {id: LEGIARTI000025494907, article: "loi n° 84-834, article 6-1", en_vigueur: 2012-03-14, citation: "dont la durée d'assurance tous régimes est inférieure à celle définie à l'article 5 de la loi n° 2003-775 [...] peuvent sur leur demande [...] être maintenus en activité"}
+  - {id: JORFARTI000025490328, article: "loi n° 2012-347, article 115", en_vigueur: 2012-03-14, citation: "dont la durée d'assurance tous régimes est inférieure à celle définie à l'article 5 de la loi n° 2003-775 [...] peuvent sur leur demande [...] être maintenus en activité"}
   nee_de: LEGIARTI000025494907
   bornes:
     age_atteint: [2012-03-14, 2022-03-01]

@@ -35,7 +35,7 @@ versions:
 - id: veuves_1946
   statut: lue
   textes:
-  - {id: LEGIARTI000006632496, article: "annexe 3 au statut national, article 6", en_vigueur: 1946-06-01}
+  - {id: LEGIARTI000006632496, article: "annexe 3 au statut national, article 6", en_vigueur: 1946-06-01, citation: "une prestation pension dite de réversibilité égale à 50 % de la prestation pension"}
   nee_de: LEGIARTI000006632496
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
@@ -57,8 +57,8 @@ versions:
 - id: conjoints_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2008-06-30}
-  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2025-08-06}
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2008-06-30, citation: "une pension de réversion égale à la moitié, majoration pour enfant comprise, de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son décès"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2025-08-06, citation: "une pension de réversion égale à la moitié, majoration pour enfant comprise, de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son décès"}
   nee_de: LEGIARTI000019226006
   bornes:
     liquidation.date_effet: [2008-07-01, null]

@@ -146,7 +146,7 @@ versions:
   textes:
   - {id: LEGIARTI000019959547, article: "L. 161-19-1 CSS", en_vigueur: 2008-12-19}
   - {id: LEGIARTI000022287794, article: "L. 161-19-1 CSS", en_vigueur: 2010-05-08}
-  - {id: LEGIARTI000021500546, article: "R. 161-16-1 CSS", en_vigueur: 2009-12-21}
+  - {id: LEGIARTI000021500546, article: "R. 161-16-1 CSS", en_vigueur: 2009-12-21, citation: "de date à date, pour autant de trimestres qu'elles comportent de fois 90 jours"}
   - {id: LEGIARTI000020082993, article: "R. 351-27 CSS", en_vigueur: 2009-01-01}
   - {id: LEGIARTI000006749344, article: "R. 351-4 CSS", en_vigueur: 2004-09-16}
   - {id: LEGIARTI000022287538, article: "R. 351-4 CSS", en_vigueur: 2010-05-08}

@@ -35,8 +35,8 @@ versions:
 - id: loi_1979
   statut: lue
   textes:
-  - {id: LEGIARTI000006273317, article: "loi n° 79-563 du 6 juillet 1979, article 6", en_vigueur: 1979-07-07}
-  - {id: LEGIARTI000006273318, article: "même article, rédaction du 22 août 2003", en_vigueur: 2003-08-22}
+  - {id: LEGIARTI000006273317, article: "loi n° 79-563 du 6 juillet 1979, article 6", en_vigueur: 1979-07-07, citation: "Pour les pensions de retraite, ils sont affiliés à l'assurance vieillesse du régime général de sécurité sociale et au régime complémentaire de retraite institué au profit des agents non titulaires des collectivités publiques"}
+  - {id: LEGIARTI000006273318, article: "même article, rédaction du 22 août 2003", en_vigueur: 2003-08-22, citation: "Pour les pensions de retraite, ils sont affiliés à l'assurance vieillesse du régime général de sécurité sociale et au régime complémentaire de retraite institué au profit des agents non titulaires des collectivités publiques"}
   nee_de: LEGIARTI000006273317
   bornes:
     periode.debut: [1979-07-07, 2009-07-14]

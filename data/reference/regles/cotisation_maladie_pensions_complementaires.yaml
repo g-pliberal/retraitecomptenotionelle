@@ -48,8 +48,8 @@ versions:
   vise: pensions_servies
   textes:
   - {id: LEGIARTI000006736395, article: "D. 242-8 du code de la sécurité sociale", en_vigueur: 1997-12-30}
-  - {id: LEGIARTI000037456300, article: "D. 242-8 du code de la sécurité sociale", en_vigueur: 2018-09-30}
-  - {id: LEGIARTI000047453476, article: "L. 131-2 du code de la sécurité sociale", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000037456300, article: "D. 242-8 du code de la sécurité sociale", en_vigueur: 2018-09-30, citation: "Le taux de la cotisation d'assurance maladie, maternité, invalidité, décès assise sur les avantages de retraite mentionnés à l'article L. 131-2, autres que ceux servis par les organismes du régime général de sécurité sociale des salariés, est fixé à 1 % pour les personnes qui remplissent les conditions définies à l'article L. 136-1"}
+  - {id: LEGIARTI000047453476, article: "L. 131-2 du code de la sécurité sociale", en_vigueur: 2023-09-01, citation: "servis aux assurés du régime général, soit qu'ils aient été financés en tout ou partie par une contribution de l'employeur, soit qu'ils aient donné lieu à rachat de cotisations"}
   nee_de: LEGIARTI000006736395
   bornes:
     pension.echeance: [1997-12-30, null]

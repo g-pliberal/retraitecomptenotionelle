@@ -48,9 +48,9 @@ versions:
 - id: loi_de_financement_pour_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006758879, article: 37, en_vigueur: 2003-12-19}
-  - {id: LEGIARTI000006229484, article: 2, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400881, article: 18-1, en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006758879, article: 37, en_vigueur: 2003-12-19, citation: "la prise en compte de la prime spéciale de sujétion, dans la limite de 10 % de leur traitement indiciaire, pour le calcul de la pension de retraite ainsi que pour les retenues pour pension"}
+  - {id: LEGIARTI000006229484, article: 2, en_vigueur: 2004-01-01, citation: "pour 20 % de son montant en 2004, 40 % en 2005, 60 % en 2006, 80 % en 2007 et 100 % à partir de l'année 2008"}
+  - {id: LEGIARTI000006400881, article: 18-1, en_vigueur: 2004-01-01, citation: "est liquidé sur la base de la moyenne des montants mensuels de la prime spéciale de sujétion perçue pendant les six derniers mois d'activité"}
   nee_de: LEGIARTI000006758879
   bornes:
     liquidation.date_effet: [2004-01-01, 2011-07-01]
@@ -87,7 +87,7 @@ versions:
 - id: loi_du_9_novembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023096769, article: 37, en_vigueur: 2011-07-01}
+  - {id: LEGIARTI000023096769, article: 37, en_vigueur: 2011-07-01, citation: "à partir de l'âge de cinquante-sept ans et à condition d'avoir accompli dix-sept ans de services effectifs dans la fonction publique hospitalière"}
   - {id: LEGIARTI000023414181, article: 18-1, en_vigueur: 2011-01-01}
   - {id: LEGIARTI000044810809, article: 18-1, en_vigueur: 2022-01-01}
   nee_de: LEGIARTI000023096769

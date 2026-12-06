@@ -90,7 +90,7 @@ versions:
   textes:
   - {id: LEGIARTI000006742632, article: L. 351-8, en_vigueur: 1985-12-21}
   - {id: LEGIARTI000051289852, article: L. 351-8, en_vigueur: 2025-02-28}
-  - {id: LEGIARTI000006749363, article: R. 351-23, en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006749363, article: R. 351-23, en_vigueur: 1985-12-21, citation: "avoir exercé pendant au moins cinq ans, au cours des quinze dernières années précédant leur demande de liquidation de pension, un travail manuel ouvrier"}
   nee_de: LEGIARTI000006742632
   bornes:
     liquidation.date_effet: [1983-04-01, null]

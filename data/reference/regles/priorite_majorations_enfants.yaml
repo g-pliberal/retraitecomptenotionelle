@@ -123,7 +123,7 @@ versions:
 - id: decret_1982
   statut: lue
   textes:
-  - {id: LEGIARTI000006762041, article: "décret n° 75-109, article 16", en_vigueur: 1982-07-23}
+  - {id: LEGIARTI000006762041, article: "décret n° 75-109, article 16", en_vigueur: 1982-07-23, citation: "si celui-ci est susceptible d'accorder en vertu de ses propres règles une pension"}
   nee_de: LEGIARTI000006762041
   bornes:
     liquidation.date_effet: [1982-07-23, 1985-12-21]

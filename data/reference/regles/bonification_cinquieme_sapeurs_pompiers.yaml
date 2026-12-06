@@ -51,7 +51,7 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000700722, en_vigueur: 1986-02-07}
-  - {id: LEGIARTI000006368203, article: 11, en_vigueur: 1986-02-07}
+  - {id: LEGIARTI000006368203, article: 11, en_vigueur: 1986-02-07, citation: "une bonification du cinquième du temps de service qu'ils ont effectivement accompli en qualité de sapeurs-pompiers professionnels, sans que cette bonification puisse dépasser cinq ans"}
   nee_de: JORFTEXT000000700722
   bornes:
     liquidation.date_effet: [1986-02-07, 2004-01-01]
@@ -91,8 +91,8 @@ versions:
 - id: decret_de_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006400876, article: 15, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400877, article: 15, en_vigueur: 2005-05-12}
+  - {id: LEGIARTI000006400876, article: 15, en_vigueur: 2004-01-01, citation: "ne peut dépasser vingt trimestres ni avoir pour effet de porter le nombre des trimestres liquidables dans la pension au-delà du maximum"}
+  - {id: LEGIARTI000006400877, article: 15, en_vigueur: 2005-05-12, citation: "ne peut dépasser vingt trimestres ni avoir pour effet de porter le nombre des trimestres liquidables dans la pension au-delà du maximum"}
   nee_de: LEGIARTI000006400876
   bornes:
     liquidation.date_effet: [2004-01-01, 2011-07-01]
@@ -169,9 +169,9 @@ versions:
 - id: decret_du_3_juin_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047633112, article: 15, en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047633112, article: 15, en_vigueur: 2023-09-01, citation: "sous réserve d'avoir accompli dix-sept années en cette qualité et vingt-sept années de service en tant que fonctionnaire"}
   - {id: LEGIARTI000047452950, article: 125, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000054590023, article: 15, en_vigueur: 2026-08-01}
+  - {id: LEGIARTI000054590023, article: 15, en_vigueur: 2026-08-01, citation: "sous réserve d'avoir accompli dix-sept années en cette qualité et vingt-sept années de service en tant que fonctionnaire"}
   nee_de: LEGIARTI000047633112
   bornes:
     liquidation.date_effet: [2023-09-01, null]

@@ -33,7 +33,7 @@ versions:
 - id: sans_condition_avant_1983
   statut: lue
   textes:
-  - {id: LEGIARTI000006741547, article: "L. 161-22 CSS", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006741547, article: "L. 161-22 CSS", en_vigueur: 1985-12-21, citation: "une pension de vieillesse prenant effet postérieurement au 31 mars 1983"}
   bornes:
     liquidation.date_effet: [null, 1983-04-01]
   contenu:
@@ -74,18 +74,18 @@ versions:
 - id: plafond_du_dernier_salaire_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006741560, article: "L. 161-22 CSS", en_vigueur: 2003-08-22}
+  - {id: LEGIARTI000006741560, article: "L. 161-22 CSS", en_vigueur: 2003-08-22, citation: "ajoutés aux pensions servies [...] ainsi que par les régimes complémentaires"}
   - {id: LEGIARTI000006735313, article: "D. 161-2-7 CSS", en_vigueur: 2004-10-22}
-  - {id: LEGIARTI000006735315, article: "D. 161-2-9 CSS", en_vigueur: 2004-10-22}
+  - {id: LEGIARTI000006735315, article: "D. 161-2-9 CSS", en_vigueur: 2004-10-22, citation: "ne peut être inférieur au montant mensuel du salaire minimum de croissance"}
   - {id: LEGIARTI000006735323, article: "D. 161-2-15 CSS", en_vigueur: 2004-10-22}
-  - {id: LEGIARTI000006735324, article: "D. 161-2-16 CSS", en_vigueur: 2004-10-22}
+  - {id: LEGIARTI000006735324, article: "D. 161-2-16 CSS", en_vigueur: 2004-10-22, citation: "n'est pas due pour le mois civil"}
   - {id: LEGIARTI000006743959, article: "L. 634-6 CSS", en_vigueur: 2003-08-22}
-  - {id: LEGIARTI000006737985, article: "D. 634-11-2 CSS", en_vigueur: 2004-08-03}
+  - {id: LEGIARTI000006737985, article: "D. 634-11-2 CSS", en_vigueur: 2004-08-03, citation: "ne doivent pas excéder la moitié du plafond"}
   - {id: LEGIARTI000006737989, article: "D. 634-11-5 CSS", en_vigueur: 2004-08-03}
   - {id: LEGIARTI000006743797, article: "L. 643-6 CSS", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006738158, article: "D. 643-10 CSS", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006738159, article: "D. 643-10 CSS", en_vigueur: 2005-08-24}
-  - {id: LEGIARTI000019661799, article: "D. 643-10 CSS", en_vigueur: 2008-10-19}
+  - {id: LEGIARTI000006738158, article: "D. 643-10 CSS", en_vigueur: 2004-01-01, citation: "égal, annuellement, au plafond"}
+  - {id: LEGIARTI000006738159, article: "D. 643-10 CSS", en_vigueur: 2005-08-24, citation: "égal, annuellement, au plafond"}
+  - {id: LEGIARTI000019661799, article: "D. 643-10 CSS", en_vigueur: 2008-10-19, citation: "égal, annuellement, au plafond"}
   bornes:
     liquidation.date_effet: [2004-01-01, null]
     periode.debut: [null, 2007-01-01]
@@ -129,11 +129,11 @@ versions:
   textes:
   - {id: JORFARTI000001688673, article: "loi n° 2006-1640 du 21 décembre 2006, article 105",
      publie_le: 2006-12-22}
-  - {id: LEGIARTI000006741561, article: "L. 161-22 CSS", en_vigueur: 2006-12-22}
+  - {id: LEGIARTI000006741561, article: "L. 161-22 CSS", en_vigueur: 2006-12-22, citation: "à 160 % du salaire minimum de croissance ou"}
   - {id: LEGIARTI000006735313, article: "D. 161-2-7 CSS", en_vigueur: 2004-10-22}
   - {id: LEGIARTI000006735315, article: "D. 161-2-9 CSS", en_vigueur: 2004-10-22}
   - {id: LEGIARTI000006735323, article: "D. 161-2-15 CSS", en_vigueur: 2004-10-22}
-  - {id: LEGIARTI000006735324, article: "D. 161-2-16 CSS", en_vigueur: 2004-10-22}
+  - {id: LEGIARTI000006735324, article: "D. 161-2-16 CSS", en_vigueur: 2004-10-22, citation: "pas due pour le mois civil"}
   - {id: LEGIARTI000006743959, article: "L. 634-6 CSS", en_vigueur: 2003-08-22}
   - {id: LEGIARTI000006737985, article: "D. 634-11-2 CSS", en_vigueur: 2004-08-03}
   - {id: LEGIARTI000006737989, article: "D. 634-11-5 CSS", en_vigueur: 2004-08-03}
@@ -179,16 +179,16 @@ versions:
 - id: cumul_liberalise_2009
   statut: lue
   textes:
-  - {id: LEGIARTI000019959680, article: "L. 161-22 CSS", en_vigueur: 2008-12-19}
-  - {id: LEGIARTI000022267321, article: "L. 161-22 CSS", en_vigueur: 2010-05-08}
+  - {id: LEGIARTI000019959680, article: "L. 161-22 CSS", en_vigueur: 2008-12-19, citation: "peut être entièrement cumulée"}
+  - {id: LEGIARTI000022267321, article: "L. 161-22 CSS", en_vigueur: 2010-05-08, citation: "peut être entièrement cumulée"}
   - {id: LEGIARTI000021640145, article: "D. 161-2-8 CSS", en_vigueur: 2010-01-01}
   - {id: LEGIARTI000021640140, article: "D. 161-2-9 CSS", en_vigueur: 2010-01-01}
   - {id: LEGIARTI000021640126, article: "D. 161-2-15 CSS", en_vigueur: 2010-01-01}
   - {id: LEGIARTI000021640118, article: "D. 161-2-16 CSS", en_vigueur: 2010-01-01}
-  - {id: LEGIARTI000019959660, article: "L. 634-6 CSS", en_vigueur: 2008-12-19}
+  - {id: LEGIARTI000019959660, article: "L. 634-6 CSS", en_vigueur: 2008-12-19, citation: "peut être entièrement cumulée"}
   - {id: LEGIARTI000021640164, article: "D. 634-11-2 CSS", en_vigueur: 2010-01-01}
   - {id: LEGIARTI000021640157, article: "D. 634-11-5 CSS", en_vigueur: 2010-01-01}
-  - {id: LEGIARTI000019959656, article: "L. 643-6 CSS", en_vigueur: 2008-12-19}
+  - {id: LEGIARTI000019959656, article: "L. 643-6 CSS", en_vigueur: 2008-12-19, citation: "peut être entièrement cumulée"}
   - {id: LEGIARTI000021640177, article: "D. 643-10 CSS", en_vigueur: 2010-01-01}
   - {id: LEGIARTI000023441985, article: "D. 643-10 CSS", en_vigueur: 2011-01-17}
   - {id: LEGIARTI000023431338, article: "D. 643-10-1 CSS", en_vigueur: 2011-01-17}
@@ -244,13 +244,13 @@ versions:
   textes:
   - {id: JORFARTI000028493657, article: "loi n° 2014-40 du 20 janvier 2014, article 19",
      publie_le: 2014-01-21}
-  - {id: LEGIARTI000028498569, article: "L. 161-22 CSS", en_vigueur: 2015-01-01}
+  - {id: LEGIARTI000028498569, article: "L. 161-22 CSS", en_vigueur: 2015-01-01, citation: "est applicable aux assurés dont la première pension prend effet à compter du 1er janvier 2015"}
   - {id: LEGIARTI000030060179, article: "D. 161-2-15 CSS", en_vigueur: 2015-01-01}
   - {id: LEGIARTI000030060205, article: "D. 161-2-16 CSS", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000028498591, article: "L. 634-6 CSS", en_vigueur: 2014-01-22}
+  - {id: LEGIARTI000028498591, article: "L. 634-6 CSS", en_vigueur: 2014-01-22, citation: "est applicable aux assurés dont la première pension prend effet à compter du 1er janvier 2015"}
   - {id: LEGIARTI000030060007, article: "D. 634-11-2 CSS", en_vigueur: 2015-01-01}
   - {id: LEGIARTI000030060063, article: "D. 634-11-5 CSS", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000028498584, article: "L. 643-6 CSS", en_vigueur: 2014-01-22}
+  - {id: LEGIARTI000028498584, article: "L. 643-6 CSS", en_vigueur: 2014-01-22, citation: "est applicable aux assurés dont la première pension prend effet à compter du 1er janvier 2015"}
   - {id: LEGIARTI000030060099, article: "D. 643-10-1 CSS", en_vigueur: 2015-01-01}
   - {id: LEGIARTI000030060110, article: "D. 643-10-2 CSS", en_vigueur: 2015-01-01}
   nee_de: JORFARTI000028493657
@@ -285,16 +285,16 @@ versions:
   - {id: JORFARTI000028493684, article: "loi n° 2014-40 du 20 janvier 2014, article 20",
      publie_le: 2014-01-21}
   - {id: LEGIARTI000028498569, article: "L. 161-22 CSS", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000033713940, article: "L. 161-22 CSS", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000047453712, article: "L. 161-22 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000051289735, article: "L. 161-22 CSS", en_vigueur: 2025-02-28}
+  - {id: LEGIARTI000033713940, article: "L. 161-22 CSS", en_vigueur: 2017-01-01, citation: "chacune des pensions servies par ces régimes est réduite à due concurrence du dépassement"}
+  - {id: LEGIARTI000047453712, article: "L. 161-22 CSS", en_vigueur: 2023-09-01, citation: "chacune des pensions servies par ces régimes est réduite à due concurrence du dépassement"}
+  - {id: LEGIARTI000051289735, article: "L. 161-22 CSS", en_vigueur: 2025-02-28, citation: "chacune des pensions servies par ces régimes est réduite à due concurrence du dépassement"}
   - {id: LEGIARTI000047961745, article: "D. 161-2-7 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047961712, article: "D. 161-2-10 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047961681, article: "D. 161-2-15 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047961674, article: "D. 161-2-16 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000034306173, article: "D. 161-2-16 CSS", en_vigueur: 2017-04-01}
-  - {id: LEGIARTI000034306141, article: "D. 634-11-2 CSS", en_vigueur: 2017-04-01}
-  - {id: LEGIARTI000047961809, article: "D. 634-11-2 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047961674, article: "D. 161-2-16 CSS", en_vigueur: 2023-09-01, citation: "Le montant de la réduction de chacune des pensions [...] est égal au montant du dépassement"}
+  - {id: LEGIARTI000034306173, article: "D. 161-2-16 CSS", en_vigueur: 2017-04-01, citation: "Le montant de la réduction de chacune des pensions [...] est égal au montant du dépassement"}
+  - {id: LEGIARTI000034306141, article: "D. 634-11-2 CSS", en_vigueur: 2017-04-01, citation: "ne doivent pas excéder la moitié du plafond"}
+  - {id: LEGIARTI000047961809, article: "D. 634-11-2 CSS", en_vigueur: 2023-09-01, citation: "ne doivent pas excéder la moitié du plafond"}
   - {id: LEGIARTI000034306134, article: "D. 634-11-5 CSS", en_vigueur: 2017-04-01}
   - {id: LEGIARTI000041966552, article: "D. 634-11-5 CSS", en_vigueur: 2020-05-25}
   - {id: LEGIARTI000031686248, article: "L. 643-6 CSS", en_vigueur: 2015-12-23}

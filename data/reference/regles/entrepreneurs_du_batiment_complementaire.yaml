@@ -390,7 +390,7 @@ versions:
   textes:
   - {id: LEGIARTI000006781229, article: "décret n° 50-60, article 1er", en_vigueur: 1998-03-25}
   - {id: LEGIARTI000006781236, article: "décret n° 50-60, article 6", en_vigueur: 1998-03-25}
-  - {id: LEGIARTI000006781237, article: "décret n° 50-60, article 6 bis", en_vigueur: 1998-03-25}
+  - {id: LEGIARTI000006781237, article: "décret n° 50-60, article 6 bis", en_vigueur: 1998-03-25, citation: "en fonction de l'équilibre général du régime et dans la limite de l'évolution de l'indice des prix hors tabac"}
   - id: LEGIARTI000026885834
     article: "décret n° 50-60, article 6 bis (décret n° 2012-1520, article 3)"
     en_vigueur: 2013-01-01

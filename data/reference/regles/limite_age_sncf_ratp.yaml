@@ -83,7 +83,7 @@ versions:
 - id: decret_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000021764893, article: "décret n° 2010-105, article 1er", en_vigueur: 2010-01-31}
+  - {id: LEGIARTI000021764893, article: "décret n° 2010-105, article 1er", en_vigueur: 2010-01-31, citation: "La limite d'âge à laquelle les agents du cadre permanent de la Société nationale des chemins de fer français et de la Régie autonome des transports parisiens sont admis à la retraite est fixée à soixante-cinq ans"}
   nee_de: LEGIARTI000021764893
   bornes:
     age_atteint: [2010-01-31, 2011-03-21]
@@ -107,8 +107,8 @@ versions:
     porte pas, n'est pas lu, mais sa notice et sa rédaction de 2023 le sont
   fiabilite: moyenne, les deux bouts lus, la marche supposée
   textes:
-  - {id: JORFTEXT000023728583, article: "décret n° 2011-288, notice", en_vigueur: 2011-03-21}
-  - {id: LEGIARTI000048031571, article: "décret n° 2011-288, article 1er", en_vigueur: 2023-09-01}
+  - {id: JORFTEXT000023728583, article: "décret n° 2011-288, notice", en_vigueur: 2011-03-21, citation: "applique ainsi les mêmes mesures que celles retenues pour les régimes spéciaux de retraite des fonctionnaires"}
+  - {id: LEGIARTI000048031571, article: "décret n° 2011-288, article 1er", en_vigueur: 2023-09-01, citation: "nés à compter du 1er janvier 1962, la limite d'âge est fixée à soixante-sept ans"}
   bornes:
     age_atteint: [2011-03-21, 2023-09-01]
   contenu:
@@ -140,7 +140,7 @@ versions:
     rédaction de 2023 garde sans la reproduire
   fiabilite: moyenne
   textes:
-  - {id: LEGIARTI000048031571, article: "décret n° 2011-288, article 1er", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000048031571, article: "décret n° 2011-288, article 1er", en_vigueur: 2023-09-01, citation: "Pour les agents du cadre permanent de la société nationale SNCF ou ses filiales [...] et de la Régie autonome des transports parisiens nés à compter du 1er janvier 1962, la limite d'âge est fixée à soixante-sept ans. Toutefois, l'agent occupant un emploi qui ne relève pas d'une catégorie ouvrant droit [...] à l'abaissement de l'âge d'ouverture du droit à pension en raison des sujétions ou des risques inhérents aux fonctions exercées peut, sur autorisation de son employeur, être maintenu en fonctions, jusqu'à l'âge de soixante-dix ans. Le refus d'autorisation est motivé"}
   - {id: JORFARTI000048011119, article: "décret n° 2023-840, article 3", en_vigueur: 2023-09-01}
   bornes:
     age_atteint: [2023-09-01, null]

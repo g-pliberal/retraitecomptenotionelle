@@ -33,7 +33,7 @@ versions:
 - id: statut_de_1946
   statut: lue
   textes:
-  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 à 3, rédaction de 1946", en_vigueur: 1946-06-01}
+  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 à 3, rédaction de 1946", en_vigueur: 1946-06-01, citation: "Les agents mères de famille ayant eu trois enfants bénéficieront d'une bonification d'âge et de service d'une année par enfant"}
   nee_de: LEGIARTI000006632496
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
@@ -58,8 +58,8 @@ versions:
 - id: reforme_de_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019226006, article: "statut national, annexe 3, articles 10, II, et 16, I, rédaction du décret n° 2008-627", en_vigueur: 2008-06-30, publie_le: 2008-06-29}
-  - {id: LEGIARTI000020085612, article: "même annexe, articles 10, II, et 16, I", en_vigueur: 2009-01-01}
+  - {id: LEGIARTI000019226006, article: "statut national, annexe 3, articles 10, II, et 16, I, rédaction du décret n° 2008-627", en_vigueur: 2008-06-30, publie_le: 2008-06-29, citation: "de un an par tranche de trois ans"}
+  - {id: LEGIARTI000020085612, article: "même annexe, articles 10, II, et 16, I", en_vigueur: 2009-01-01, citation: "de un an par tranche de trois ans"}
   nee_de: LEGIARTI000019226006
   bornes:
     liquidation.date_effet: [2008-07-01, 2011-03-21]
@@ -87,18 +87,18 @@ versions:
 - id: reforme_de_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000023733902, article: "statut national, annexe 3, articles 10, II, 16, I, et 45, V, rédaction du décret n° 2011-290", en_vigueur: 2011-03-21, publie_le: 2011-03-20}
-  - {id: LEGIARTI000024588157, article: "même annexe, mêmes articles", en_vigueur: 2011-09-26}
-  - {id: LEGIARTI000026950690, article: "même annexe, mêmes articles", en_vigueur: 2013-04-01}
-  - {id: LEGIARTI000029150159, article: "même annexe, mêmes articles", en_vigueur: 2014-06-28}
-  - {id: LEGIARTI000030058926, article: "même annexe, mêmes articles", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000031800065, article: "même annexe, mêmes articles", en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000029150204, article: "même annexe, mêmes articles", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000034764555, article: "même annexe, mêmes articles", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000036755043, article: "même annexe, mêmes articles", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02}
-  - {id: LEGIARTI000042597001, article: "même annexe, mêmes articles", en_vigueur: 2020-12-03}
-  - {id: LEGIARTI000047908882, article: "même annexe, mêmes articles", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000023733902, article: "statut national, annexe 3, articles 10, II, 16, I, et 45, V, rédaction du décret n° 2011-290", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000024588157, article: "même annexe, mêmes articles", en_vigueur: 2011-09-26, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000026950690, article: "même annexe, mêmes articles", en_vigueur: 2013-04-01, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000029150159, article: "même annexe, mêmes articles", en_vigueur: 2014-06-28, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000030058926, article: "même annexe, mêmes articles", en_vigueur: 2015-01-01, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000031800065, article: "même annexe, mêmes articles", en_vigueur: 2016-01-01, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000029150204, article: "même annexe, mêmes articles", en_vigueur: 2017-01-01, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000034764555, article: "même annexe, mêmes articles", en_vigueur: 2018-01-01, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000036755043, article: "même annexe, mêmes articles", en_vigueur: 2018-03-31, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000042597001, article: "même annexe, mêmes articles", en_vigueur: 2020-12-03, citation: "agents nés à compter du 1er janvier 1962"}
+  - {id: LEGIARTI000047908882, article: "même annexe, mêmes articles", en_vigueur: 2023-09-01, citation: "agents nés à compter du 1er janvier 1962"}
   nee_de: LEGIARTI000023733902
   bornes:
     liquidation.date_effet: [2011-03-21, 2025-01-01]
@@ -139,8 +139,8 @@ versions:
 - id: reforme_de_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 10, II, 16, I, et 45, I ter et V, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
-  - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06}
+  - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 10, II, 16, I, et 45, I ter et V, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "1° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale ; 2° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale abaissé de cinq ans, s'il totalise dix-sept ans de services effectifs actifs, insalubres et militaires"}
+  - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06, citation: "1° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale ; 2° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale abaissé de cinq ans, s'il totalise dix-sept ans de services effectifs actifs, insalubres et militaires"}
   - {id: LEGIARTI000047452768, article: "code de la sécurité sociale, L. 161-17-2", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000051289659, article: "code de la sécurité sociale, L. 161-17-2", en_vigueur: 2025-02-28}
   - {id: LEGIARTI000053280889, article: "code de la sécurité sociale, L. 161-17-2", en_vigueur: 2025-12-31}

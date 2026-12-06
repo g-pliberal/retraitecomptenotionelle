@@ -157,9 +157,9 @@ versions:
 - id: code_de_1968
   statut: lue
   textes:
-  - {id: LEGIARTI000006791972, article: "code des pensions de retraite des marins, R. 2", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - {id: LEGIARTI000006791972, article: "code des pensions de retraite des marins, R. 2", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "Le droit à pension d'ancienneté est acquis lorsque se trouve remplie la double condition de cinquante ans d'âge et de vingt-cinq années de services accomplis dans les conditions indiquées aux articles L. 10 à L. 13 et R. 6 à R. 10"}
   - {id: LEGIARTI000006791883, article: "même code, L. 4", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
-  - {id: LEGIARTI000006791989, article: "même code, R. 13", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - {id: LEGIARTI000006791989, article: "même code, R. 13", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "La pension d'ancienneté dont le marin demande la liquidation avant l'âge de cinquante-cinq ans est égale, par année de service, à 2 % du salaire annuel défini à l'article R. 11, sans que le nombre des annuités liquidables puisse dépasser vingt-cinq"}
   nee_de: LEGIARTI000006791972
   bornes:
     liquidation.date_effet: [1968-03-31, 1985-11-07]

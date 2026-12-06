@@ -27,7 +27,7 @@ versions:
 - id: avant_2005
   statut: lue
   textes:
-  - {id: LEGIARTI000006758621, article: "loi n° 2003-775, article 76, VII", en_vigueur: 2005-01-01, publie_le: 2003-08-22}
+  - {id: LEGIARTI000006758621, article: "loi n° 2003-775, article 76, VII", en_vigueur: 2005-01-01, publie_le: 2003-08-22, citation: "entrera en vigueur le 1er janvier 2005"}
   nee_de: LEGIARTI000006758621
   bornes:
     revenu.annee: [null, 2005-01-01]
@@ -44,7 +44,7 @@ versions:
   - {id: LEGIARTI000006453300, article: "décret n° 2004-569, article 2", en_vigueur: 2004-06-19}
   - {id: LEGIARTI000036070837, article: "décret n° 2004-569, article 2", en_vigueur: 2017-11-23}
   - {id: LEGIARTI000037457096, article: "décret n° 2004-569, article 2", en_vigueur: 2018-09-30}
-  - {id: LEGIARTI000039240968, article: "décret n° 2004-569, article 2", en_vigueur: 2019-10-19}
+  - {id: LEGIARTI000039240968, article: "décret n° 2004-569, article 2", en_vigueur: 2019-10-19, citation: "ou de la solde brute totale"}
   - {id: LEGIARTI000006453301, article: "décret n° 2004-569, article 3", en_vigueur: 2004-06-19}
   - {id: LEGIARTI000006453302, article: "décret n° 2004-569, article 4", en_vigueur: 2004-06-19}
   - {id: LEGIARTI000037457092, article: "décret n° 2004-569, article 4", en_vigueur: 2018-09-30}
@@ -90,8 +90,8 @@ versions:
 - id: hors_protection_complementaire
   statut: lue
   textes:
-  - {id: LEGIARTI000046874577, article: "loi n° 2003-775, article 76, I et III", en_vigueur: 2023-01-01}
-  - {id: LEGIARTI000046852332, article: "loi n° 2022-1726, article 162, IV et V", en_vigueur: 2023-01-01}
+  - {id: LEGIARTI000046874577, article: "loi n° 2003-775, article 76, I et III", en_vigueur: 2023-01-01, citation: "Par dérogation au premier alinéa, la participation d'un employeur public au financement d'un contrat collectif de protection sociale complémentaire auquel la souscription des agents est rendue obligatoire [...] est exclue de cette assiette"}
+  - {id: LEGIARTI000046852332, article: "loi n° 2022-1726, article 162, IV et V", en_vigueur: 2023-01-01, citation: "le remboursement prévu au II de l'article 4 de l'ordonnance n° 2021-175 du 17 février 2021 relative à la protection sociale complémentaire dans la fonction publique, versé aux agents publics de l'Etat et aux militaires"}
   - {id: LEGIARTI000039240968, article: "décret n° 2004-569, article 2", en_vigueur: 2019-10-19}
   - {id: LEGIARTI000047751473, article: "décret n° 2004-569, article 2", en_vigueur: 2023-06-30}
   - {id: LEGIARTI000049424057, article: "décret n° 2004-569, article 2", en_vigueur: 2024-04-17}
@@ -129,7 +129,7 @@ versions:
 - id: hors_activite_hospitaliere
   statut: lue
   textes:
-  - {id: LEGIARTI000048691415, article: "loi n° 2003-775, article 76, I et III", en_vigueur: 2024-09-01}
+  - {id: LEGIARTI000048691415, article: "loi n° 2003-775, article 76, I et III", en_vigueur: 2024-09-01, citation: "Conformément au IV de l'article 33 de la loi n° 2023-1268 du 27 décembre 2023, ces dispositions entrent en vigueur le 1er septembre 2024"}
   - {id: LEGIARTI000049424057, article: "décret n° 2004-569, article 2", en_vigueur: 2024-04-17}
   - {id: LEGIARTI000006453301, article: "décret n° 2004-569, article 3", en_vigueur: 2004-06-19}
   - {id: LEGIARTI000037457092, article: "décret n° 2004-569, article 4", en_vigueur: 2018-09-30}

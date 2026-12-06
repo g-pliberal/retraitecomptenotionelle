@@ -37,8 +37,8 @@ versions:
   - {id: LEGITEXT000006062837, reference: "décret n° 78-283 du 28 février 1978 rendant obligatoire le régime de prestations supplémentaires de vieillesse des chirurgiens-dentistes conventionnés", en_vigueur: 1978-01-01}
   - {id: LEGITEXT000006063390, reference: "décret n° 81-1046 du 24 novembre 1981 relatif au régime des prestations supplémentaires de vieillesse des directeurs de laboratoires privés d'analyses médicales", en_vigueur: 1981-07-01}
   - {id: LEGITEXT000006064424, reference: "décret n° 84-254 du 5 avril 1984 rendant obligatoire le régime de prestations supplémentaires de vieillesse des sages-femmes conventionnées", en_vigueur: 1984-01-01}
-  - {id: LEGIARTI000025077318, article: "décret n° 84-254, article 3", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000054168483, article: "décret n° 78-283, article 2", en_vigueur: 2026-07-01}
+  - {id: LEGIARTI000025077318, article: "décret n° 84-254, article 3", en_vigueur: 2012-01-01, citation: "une prestation égale à 18 points de retraite par année de cotisations antérieure ou postérieure au 1er janvier 1984"}
+  - {id: LEGIARTI000054168483, article: "décret n° 78-283, article 2", en_vigueur: 2026-07-01, citation: "Les cotisations et les prestations [...] sont exprimées en fonction de la lettre clé C"}
   nee_de: LEGITEXT000006062390
   bornes:
     revenu.annee: [null, 2007-01-01]

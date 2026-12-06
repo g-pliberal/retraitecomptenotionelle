@@ -44,7 +44,7 @@ versions:
 - id: decret_de_2002
   statut: lue
   textes:
-  - {id: LEGIARTI000006765539, article: "décret n° 68-382, article 6, IV et V", en_vigueur: 2002-03-14}
+  - {id: LEGIARTI000006765539, article: "décret n° 68-382, article 6, IV et V", en_vigueur: 2002-03-14, citation: "IV. Les artistes du ballet peuvent être mis à la retraite à l'initiative du théâtre à quarante-deux ans d'âge. La mise à la retraite peut, par décision du théâtre et avec accord de l'intéressé, être retardée jusqu'au 31 juillet suivant sa date anniversaire"}
   nee_de: LEGIARTI000006765539
   bornes:
     age_atteint: [2002-03-14, 2008-07-01]
@@ -67,7 +67,7 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000018231995, article: "décret n° 2008-240, article 2", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000018231999, article: "décret n° 2008-240, article 3", en_vigueur: 2008-07-01}
+  - {id: LEGIARTI000018231999, article: "décret n° 2008-240, article 3", en_vigueur: 2008-07-01, citation: "Le présent décret entre en vigueur au 1er juillet 2008"}
   nee_de: LEGIARTI000018231995
   bornes:
     age_atteint: [2008-07-01, 2011-08-13]
@@ -93,7 +93,7 @@ versions:
 - id: decret_de_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000024468609, article: "décret n° 2008-240, article 2", en_vigueur: 2011-08-13}
+  - {id: LEGIARTI000024468609, article: "décret n° 2008-240, article 2", en_vigueur: 2011-08-13, citation: "67 ans pour les autres catégories de personnel"}
   nee_de: LEGIARTI000024468609
   bornes:
     age_atteint: [2011-08-13, null]

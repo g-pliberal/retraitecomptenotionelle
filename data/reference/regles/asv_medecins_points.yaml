@@ -34,8 +34,8 @@ versions:
   statut: lue
   textes:
   - {id: LEGITEXT000006062007, reference: "décret n° 72-968 du 27 octobre 1972 tendant à rendre obligatoire le régime des prestations supplémentaires de vieillesse des médecins conventionnés", en_vigueur: 1972-07-01}
-  - {id: LEGIARTI000024871109, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000054168410, article: "décret n° 72-968, article 2, rédaction du décret n° 2026-418", en_vigueur: 2026-07-01}
+  - {id: LEGIARTI000024871109, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2012-01-01, citation: "Lorsque la période de cotisation est inférieure à une année, les points sont attribués au prorata du nombre de trimestres cotisés"}
+  - {id: LEGIARTI000054168410, article: "décret n° 72-968, article 2, rédaction du décret n° 2026-418", en_vigueur: 2026-07-01, citation: "Lorsque la période de cotisation est inférieure à une année, les points sont attribués au prorata du nombre de trimestres cotisés"}
   nee_de: LEGITEXT000006062007
   bornes:
     revenu.annee: [null, 1972-07-01]
@@ -52,11 +52,11 @@ versions:
   statut: lue
   textes:
   - {id: LEGITEXT000006062007, reference: "décret n° 72-968 du 27 octobre 1972 tendant à rendre obligatoire le régime des prestations supplémentaires de vieillesse des médecins conventionnés", en_vigueur: 1972-07-01}
-  - {id: LEGIARTI000024871109, article: "décret n° 72-968, article 2", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000006738371, article: "D. 645-2 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006738372, article: "D. 645-2 CSS", en_vigueur: 1986-01-01}
+  - {id: LEGIARTI000024871109, article: "décret n° 72-968, article 2", en_vigueur: 2012-01-01, citation: "30,16 points de retraite pour les périodes de cotisation comprises entre le 1er juillet 1972 et le 31 décembre 1993"}
+  - {id: LEGIARTI000006738371, article: "D. 645-2 CSS", en_vigueur: 1985-12-21, citation: "la cotisation annuelle des bénéficiaires"}
+  - {id: LEGIARTI000006738372, article: "D. 645-2 CSS", en_vigueur: 1986-01-01, citation: "la cotisation annuelle des bénéficiaires"}
   - {id: LEGIARTI000006738166, article: "D. 645-3 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006738373, article: "D. 645-2 CSS", en_vigueur: 1993-03-30}
+  - {id: LEGIARTI000006738373, article: "D. 645-2 CSS", en_vigueur: 1993-03-30, citation: "la cotisation annuelle des bénéficiaires"}
   - {id: LEGIARTI000006738167, article: "D. 645-3 CSS", en_vigueur: 1993-03-30}
   - id: LEGIARTI000006765951
     article: décret n° 72-968, article 6, du 1er juillet 1981 au 28 avril 1988
@@ -186,7 +186,7 @@ versions:
 - id: vingt_sept_points
   statut: lue
   textes:
-  - {id: LEGIARTI000024871109, article: "décret n° 72-968, article 2", en_vigueur: 2012-01-01}
+  - {id: LEGIARTI000024871109, article: "décret n° 72-968, article 2", en_vigueur: 2012-01-01, citation: "27 points pour les périodes de cotisation postérieures au 31 décembre 1993"}
   - {id: LEGIARTI000006738374, article: "D. 645-2 CSS", en_vigueur: 1994-01-01}
   - {id: LEGIARTI000006738168, article: "D. 645-3 CSS", en_vigueur: 1994-07-08}
   - id: LEGIARTI000006765957
@@ -203,7 +203,7 @@ versions:
   - {id: LEGIARTI000006738169, article: "D. 645-3 CSS", en_vigueur: 1995-08-31}
   - {id: LEGIARTI000006738376, article: "D. 645-2 CSS", en_vigueur: 1999-01-01}
   - {id: LEGIARTI000023380413, article: "D. 645-2 CSS", en_vigueur: 2010-12-31}
-  - {id: LEGIARTI000006743830, article: "L. 645-5 CSS", en_vigueur: 2006-01-01}
+  - {id: LEGIARTI000006743830, article: "L. 645-5 CSS", en_vigueur: 2006-01-01, citation: "Les points non liquidés et acquis antérieurement au 1er janvier 2006 ouvrent droit à un montant annuel de pension égal à la somme des produits du nombre de points acquis chaque année par une valeur de service du point"}
   - id: LEGIARTI000006765944
     article: décret n° 72-968, article 2, du 8 juillet 1994 au 28 mars 1999
     en_vigueur: 1994-07-08
@@ -270,9 +270,9 @@ versions:
   statut: lue
   textes:
   - {id: LEGITEXT000024853546, reference: "décret n° 2011-1644 du 25 novembre 2011 relatif au régime des prestations complémentaires de vieillesse des médecins libéraux", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000024853551, article: "décret n° 2011-1644, article 1er", en_vigueur: 2012-01-01}
+  - {id: LEGIARTI000024853551, article: "décret n° 2011-1644, article 1er", en_vigueur: 2012-01-01, citation: "revalorisé chaque année en fonction de l'évolution constatée du revenu moyen"}
   - {id: LEGIARTI000033090911, article: "décret n° 2011-1644, article 2", en_vigueur: 2016-09-05}
-  - {id: LEGIARTI000024853554, article: "décret n° 2011-1644, article 3", en_vigueur: 2012-01-01}
+  - {id: LEGIARTI000024853554, article: "décret n° 2011-1644, article 3", en_vigueur: 2012-01-01, citation: "dans la limite de neuf points par an"}
   - {id: LEGIARTI000024853558, article: "décret n° 2011-1644, article 5", en_vigueur: 2012-01-01}
   - {id: LEGIARTI000033090908, article: "décret n° 2011-1644, article 4", en_vigueur: 2016-09-05}
   - {id: LEGIARTI000052567955, article: "décret n° 2011-1644, article 4", en_vigueur: 2025-11-14}
@@ -363,13 +363,13 @@ versions:
 - id: ajustement_a_quatre_pour_cent
   statut: lue
   textes:
-  - {id: LEGIARTI000052567960, article: "décret n° 2011-1644, article 2, rédaction du décret n° 2025-1076", en_vigueur: 2025-11-14}
+  - {id: LEGIARTI000052567960, article: "décret n° 2011-1644, article 2, rédaction du décret n° 2025-1076", en_vigueur: 2025-11-14, citation: "aux cotisations et aux prestations dues au titre des périodes courant à compter du 1er janvier 2026"}
   - {id: LEGIARTI000054168407, article: "décret n° 72-968, article 1er, rédaction du décret n° 2026-418", en_vigueur: 2026-07-01}
-  - {id: LEGIARTI000054168410, article: "décret n° 72-968, article 2", en_vigueur: 2026-07-01}
+  - {id: LEGIARTI000054168410, article: "décret n° 72-968, article 2", en_vigueur: 2026-07-01, citation: "qui ne peuvent obtenir aucun nouveau droit à retraite au titre des cotisations versées"}
   - {id: LEGIARTI000054168413, article: "décret n° 72-968, article 3", en_vigueur: 2026-07-01}
   - {id: LEGIARTI000054168420, article: "décret n° 72-968, article 4", en_vigueur: 2026-07-01}
   - {id: LEGIARTI000054168401, article: "décret n° 72-968, article 5-2", en_vigueur: 2026-07-01}
-  - {id: LEGIARTI000054168425, article: "décret n° 72-968, article 7", en_vigueur: 2026-07-01}
+  - {id: LEGIARTI000054168425, article: "décret n° 72-968, article 7", en_vigueur: 2026-07-01, citation: "sont attribuées aux médecins ayant exercé, pendant au moins un an, leur activité professionnelle non-salariée dans le cadre des conventions"}
   nee_de: LEGIARTI000052567960
   bornes:
     revenu.annee: [2026-01-01, null]

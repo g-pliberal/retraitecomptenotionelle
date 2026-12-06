@@ -43,13 +43,13 @@ versions:
 - id: residence_six_mois_2006
   statut: lue
   textes:
-  - {id: LEGIARTI000006744832, article: "L. 815-1 CSS", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000028498876, article: "L. 815-1 CSS", en_vigueur: 2014-01-22}
+  - {id: LEGIARTI000006744832, article: "L. 815-1 CSS", en_vigueur: 2006-01-01, citation: "Toute personne justifiant d'une résidence stable et régulière sur le territoire métropolitain ou dans un département mentionné à l'article L. 751-1 et ayant atteint un âge minimum bénéficie d'une allocation de solidarité aux personnes âgées"}
+  - {id: LEGIARTI000028498876, article: "L. 815-1 CSS", en_vigueur: 2014-01-22, citation: "Toute personne justifiant d'une résidence stable et régulière sur le territoire métropolitain ou dans un département mentionné à l'article L. 751-1 et ayant atteint un âge minimum bénéficie d'une allocation de solidarité aux personnes âgées"}
   - {id: LEGIARTI000031323911, article: "L. 815-1 CSS", en_vigueur: 2015-10-16}
-  - {id: LEGIARTI000006746841, article: "R. 115-6 CSS", en_vigueur: 2007-03-18}
-  - {id: LEGIARTI000031795401, article: "R. 111-2 CSS", en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000034096402, article: "R. 111-2 CSS", en_vigueur: 2017-02-27}
-  - {id: LEGIARTI000038701577, article: "R. 111-2 CSS", en_vigueur: 2019-11-01}
+  - {id: LEGIARTI000006746841, article: "R. 115-6 CSS", en_vigueur: 2007-03-18, citation: "sont réputées avoir en France le lieu de leur séjour principal les personnes qui y séjournent pendant plus de six mois au cours de l'année civile de versement des prestations"}
+  - {id: LEGIARTI000031795401, article: "R. 111-2 CSS", en_vigueur: 2016-01-01, citation: "sont réputées avoir en France le lieu de leur séjour principal les personnes qui y séjournent pendant plus de six mois au cours de l'année civile de versement des prestations"}
+  - {id: LEGIARTI000034096402, article: "R. 111-2 CSS", en_vigueur: 2017-02-27, citation: "sont réputées avoir en France le lieu de leur séjour principal les personnes qui y séjournent pendant plus de six mois au cours de l'année civile de versement des prestations"}
+  - {id: LEGIARTI000038701577, article: "R. 111-2 CSS", en_vigueur: 2019-11-01, citation: "sont réputées avoir en France le lieu de leur séjour principal les personnes qui y séjournent pendant plus de six mois au cours de l'année civile de versement des prestations"}
   - {id: "http://data.europa.eu/eli/reg/2004/883/oj", article: "règlement (CE) n° 883/2004, article 70 et annexe X, France, d)",
      en_vigueur: 2010-05-01}
   nee_de: LEGIARTI000006744832
@@ -73,7 +73,7 @@ versions:
 - id: residence_neuf_mois_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047453234, article: "L. 815-1 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047453234, article: "L. 815-1 CSS", en_vigueur: 2023-09-01, citation: "aux pensions prenant effet à compter du 1er septembre 2023"}
   - {id: LEGIARTI000054477905, article: "L. 815-1 CSS", en_vigueur: 2026-07-23}
   - {id: LEGIARTI000047961995, article: "R. 111-2 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000049451865, article: "R. 111-2 CSS", en_vigueur: 2025-01-01}

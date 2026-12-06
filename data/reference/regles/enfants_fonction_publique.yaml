@@ -67,7 +67,7 @@ versions:
 - id: l12b_1964
   statut: lue
   textes:
-  - {id: LEGIARTI000006362901, article: R. 13, en_vigueur: 1964-12-01}
+  - {id: LEGIARTI000006362901, article: R. 13, en_vigueur: 1964-12-01, citation: "en faveur des femmes fonctionnaires"}
   - {id: LEGIARTI000006362695, article: L. 12, en_vigueur: 1982-07-14}
   nee_de: LEGIARTI000006362901
   bornes:

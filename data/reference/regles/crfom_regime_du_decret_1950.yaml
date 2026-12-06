@@ -38,7 +38,7 @@ versions:
     règles de durée, de taux et d'âge ne sont pas lues
   fiabilite: haute pour l'existence et les tributaires, nulle pour le calcul
   textes:
-  - {id: LEGIARTI000020851163, article: "loi du 14 avril 1924, article 71", en_vigueur: 1924-04-16}
+  - {id: LEGIARTI000020851163, article: "loi du 14 avril 1924, article 71", en_vigueur: 1924-04-16, citation: "les fonctionnaires et agents des cadres locaux européens des colonies, pays de protectorat et territoires à mandat"}
   bornes:
     liquidation.date_effet: [null, 1950-04-24]
   contenu:
@@ -91,7 +91,7 @@ versions:
 - id: affiliation_d_office_1976
   statut: lue
   textes:
-  - {id: LEGIARTI000006272976, article: "loi n° 75-1278 du 30 décembre 1975, article 73", en_vigueur: 1975-12-31}
+  - {id: LEGIARTI000006272976, article: "loi n° 75-1278 du 30 décembre 1975, article 73", en_vigueur: 1975-12-31, citation: "Les fonctionnaires en activité relevant du régime spécial du décret du 21 avril 1950 sont affiliés d'office à compter du 1er janvier 1976 au régime général des pensions civiles et militaires de retraite. Ils conserveront la limite d'âge dont ils relevaient antérieurement au 1er janvier 1976 ainsi que le bénéfice des bonifications prévues à l'article 9"}
   nee_de: LEGIARTI000006272976
   bornes:
     liquidation.date_effet: [1976-01-01, null]

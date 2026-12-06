@@ -39,7 +39,7 @@ versions:
 - id: avant_la_loi_de_1957
   statut: lue
   textes:
-  - {id: LEGIARTI000006451453, article: 1er, en_vigueur: 1957-04-09}
+  - {id: LEGIARTI000006451453, article: 1er, en_vigueur: 1957-04-09, citation: "à compter du 1er janvier 1957"}
   nee_de: LEGIARTI000006451453
   bornes:
     liquidation.date_effet: [null, 1957-01-01]
@@ -52,7 +52,7 @@ versions:
 - id: loi_de_1957
   statut: lue
   textes:
-  - {id: LEGIARTI000006451453, article: 1er, en_vigueur: 1957-04-09}
+  - {id: LEGIARTI000006451453, article: 1er, en_vigueur: 1957-04-09, citation: "une bonification pour la liquidation de ladite pension, égale à un cinquième du temps qu'ils ont effectivement passé en position d'activité dans des services actifs de police"}
   - {id: LEGIARTI000006451459, article: 6, en_vigueur: 1957-04-09}
   - {id: LEGIARTI000006696955, article: 24, en_vigueur: 1996-05-29}
   - {id: LEGIARTI000006696956, article: 24, en_vigueur: 2007-02-06}
@@ -87,7 +87,7 @@ versions:
 - id: loi_du_9_novembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023033645, article: 1er, en_vigueur: 2011-07-01}
+  - {id: LEGIARTI000023033645, article: 1er, en_vigueur: 2011-07-01, citation: "au-delà de cinquante-sept ans"}
   - {id: LEGIARTI000023033650, article: 2, en_vigueur: 2011-07-01}
   - {id: LEGIARTI000023033660, article: 24, en_vigueur: 2011-07-01}
   nee_de: LEGIARTI000023033645
@@ -120,7 +120,7 @@ versions:
   - {id: LEGIARTI000048697299, article: 1er, en_vigueur: 2023-12-28}
   - {id: LEGIARTI000047453009, article: 24, en_vigueur: 2023-09-01}
   - {id: LEGIARTI000048697310, article: 24, en_vigueur: 2023-12-28}
-  - {id: LEGIARTI000047452833, article: L. 12, en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047452833, article: L. 12, en_vigueur: 2023-09-01, citation: "dans la limite de vingt trimestres"}
   nee_de: LEGIARTI000047452953
   bornes:
     liquidation.date_effet: [2023-09-01, null]

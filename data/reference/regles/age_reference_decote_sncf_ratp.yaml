@@ -60,10 +60,10 @@ versions:
 - id: sans_decote_avant_juillet_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000019108289, article: "décret n° 2008-639 (SNCF), article 35, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085571, article: "même article", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000019104897, article: "décret n° 2008-637 (RATP), article 51, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085597, article: "même article", en_vigueur: 2009-01-01}
+  - {id: LEGIARTI000019108289, article: "décret n° 2008-639 (SNCF), article 35, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Le coefficient de minoration prévu au I de l'article 13 n'est applicable qu'aux personnes remplissant les conditions définies aux articles 1er et 3 à compter du 1er juillet 2010"}
+  - {id: LEGIARTI000020085571, article: "même article", en_vigueur: 2009-01-01, citation: "Le coefficient de minoration prévu au I de l'article 13 n'est applicable qu'aux personnes remplissant les conditions définies aux articles 1er et 3 à compter du 1er juillet 2010"}
+  - {id: LEGIARTI000019104897, article: "décret n° 2008-637 (RATP), article 51, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Le coefficient de minoration prévu au I de l'article 24 n'est applicable qu'aux personnes remplissant les conditions définies aux articles 6 et 8 à 12 à compter du 1er juillet 2010"}
+  - {id: LEGIARTI000020085597, article: "même article", en_vigueur: 2009-01-01, citation: "Le coefficient de minoration prévu au I de l'article 24 n'est applicable qu'aux personnes remplissant les conditions définies aux articles 6 et 8 à 12 à compter du 1er juillet 2010"}
   nee_de: LEGIARTI000019108289
   bornes:
     liquidation.date_effet: [2008-07-01, null]
@@ -86,25 +86,25 @@ versions:
 - id: age_minimum_majore_de_cinq_ans
   statut: lue
   textes:
-  - {id: LEGIARTI000019108313, article: "décret n° 2008-639 (SNCF), article 13, I, 1°", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085562, article: "même article", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000023733121, article: "même article, rédaction du décret n° 2011-291", en_vigueur: 2011-03-21, publie_le: 2011-03-20}
-  - {id: LEGIARTI000032935163, article: "même article", en_vigueur: 2016-07-24}
-  - {id: LEGIARTI000023733189, article: "même article", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000041417130, article: "même article", en_vigueur: 2020-01-01}
-  - {id: LEGIARTI000042597040, article: "même article", en_vigueur: 2020-12-03}
-  - {id: LEGIARTI000045021319, article: "même article", en_vigueur: 2022-01-02}
-  - {id: LEGIARTI000019108289, article: "décret n° 2008-639, article 35, II", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000020085571, article: "même article", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000029165209, article: "même article, rédaction du décret n° 2014-712", en_vigueur: 2014-06-29, publie_le: 2014-06-28}
-  - {id: LEGIARTI000048240179, article: "même article, II, rédaction du décret n° 2023-967", en_vigueur: 2023-10-22, publie_le: 2023-10-21}
-  - {id: LEGIARTI000048897024, article: "même article, II", en_vigueur: 2024-01-07}
-  - {id: LEGIARTI000019104847, article: "décret n° 2008-637 (RATP), article 24, I, 1°", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085589, article: "même article", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000023732870, article: "même article, rédaction du décret n° 2011-292", en_vigueur: 2011-03-21, publie_le: 2011-03-20}
-  - {id: LEGIARTI000023732931, article: "même article", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000047910472, article: "même article", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000050710687, article: "même article", en_vigueur: 2024-12-04}
+  - {id: LEGIARTI000019108313, article: "décret n° 2008-639 (SNCF), article 13, I, 1°", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000020085562, article: "même article", en_vigueur: 2009-01-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000023733121, article: "même article, rédaction du décret n° 2011-291", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000032935163, article: "même article", en_vigueur: 2016-07-24, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000023733189, article: "même article", en_vigueur: 2017-01-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000041417130, article: "même article", en_vigueur: 2020-01-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000042597040, article: "même article", en_vigueur: 2020-12-03, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000045021319, article: "même article", en_vigueur: 2022-01-02, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000019108289, article: "décret n° 2008-639, article 35, II", en_vigueur: 2008-07-01, citation: "L'âge auquel le coefficient de minoration s'annule correspond, pour la période comprise entre le 1er juillet 2010 et le 30 juin 2011 inclus, à l'âge de référence mentionné au 1° du I de l'article 13 diminué de seize trimestres. Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus"}
+  - {id: LEGIARTI000020085571, article: "même article", en_vigueur: 2009-01-01, citation: "L'âge auquel le coefficient de minoration s'annule correspond, pour la période comprise entre le 1er juillet 2010 et le 30 juin 2011 inclus, à l'âge de référence mentionné au 1° du I de l'article 13 diminué de seize trimestres. Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus"}
+  - {id: LEGIARTI000029165209, article: "même article, rédaction du décret n° 2014-712", en_vigueur: 2014-06-29, publie_le: 2014-06-28, citation: "L'âge auquel le coefficient de minoration s'annule correspond, pour la période comprise entre le 1er juillet 2010 et le 30 juin 2011 inclus, à l'âge de référence mentionné au 1° du I de l'article 13 diminué de seize trimestres. Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus"}
+  - {id: LEGIARTI000048240179, article: "même article, II, rédaction du décret n° 2023-967", en_vigueur: 2023-10-22, publie_le: 2023-10-21, citation: "L'âge auquel le coefficient de minoration s'annule correspond, pour la période comprise entre le 1er juillet 2010 et le 30 juin 2011 inclus, à l'âge de référence mentionné au 1° du I de l'article 13 diminué de seize trimestres. Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus"}
+  - {id: LEGIARTI000048897024, article: "même article, II", en_vigueur: 2024-01-07, citation: "L'âge auquel le coefficient de minoration s'annule correspond, pour la période comprise entre le 1er juillet 2010 et le 30 juin 2011 inclus, à l'âge de référence mentionné au 1° du I de l'article 13 diminué de seize trimestres. Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus"}
+  - {id: LEGIARTI000019104847, article: "décret n° 2008-637 (RATP), article 24, I, 1°", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000020085589, article: "même article", en_vigueur: 2009-01-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000023732870, article: "même article, rédaction du décret n° 2011-292", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000023732931, article: "même article", en_vigueur: 2017-01-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000047910472, article: "même article", en_vigueur: 2023-09-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
+  - {id: LEGIARTI000050710687, article: "même article", en_vigueur: 2024-12-04, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
   - {id: LEGIARTI000019104897, article: "décret n° 2008-637, article 51, II", en_vigueur: 2008-07-01}
   - {id: LEGIARTI000020085597, article: "même article", en_vigueur: 2009-01-01}
   - {id: LEGIARTI000029137521, article: "même article, rédaction du décret n° 2014-668", en_vigueur: 2014-06-26, publie_le: 2014-06-25}

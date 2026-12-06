@@ -53,12 +53,12 @@ versions:
 - id: anciennete_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019108319, article: "décret n° 2008-639, article 15", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000030598853, article: "décret n° 2008-639, article 15", en_vigueur: 2015-05-18}
-  - {id: LEGIARTI000019108252, article: "décret n° 2008-639, article 1er", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000019108259, article: "décret n° 2008-639, article 3", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000023733100, article: "décret n° 2008-639, article 3", en_vigueur: 2011-03-21}
-  - {id: LEGIARTI000032935184, article: "décret n° 2008-639, article 3", en_vigueur: 2016-07-24}
+  - {id: LEGIARTI000019108319, article: "décret n° 2008-639, article 15", en_vigueur: 2008-07-01, citation: "Le montant du minimum de pension est égal à 3 367,02 € par trimestre à compter du 1er juillet 2008 et à 3 379,38 € par trimestre à compter du 1er décembre 2008"}
+  - {id: LEGIARTI000030598853, article: "décret n° 2008-639, article 15", en_vigueur: 2015-05-18, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
+  - {id: LEGIARTI000019108252, article: "décret n° 2008-639, article 1er", en_vigueur: 2008-07-01, citation: "a droit à une pension de retraite lorsqu'il a au moins vingt-cinq années de services valables pour la retraite et atteint l'âge"}
+  - {id: LEGIARTI000019108259, article: "décret n° 2008-639, article 3", en_vigueur: 2008-07-01, citation: "une pension de retraite proportionnelle"}
+  - {id: LEGIARTI000023733100, article: "décret n° 2008-639, article 3", en_vigueur: 2011-03-21, citation: "une pension de retraite proportionnelle"}
+  - {id: LEGIARTI000032935184, article: "décret n° 2008-639, article 3", en_vigueur: 2016-07-24, citation: "une pension de retraite proportionnelle"}
   - {id: LEGIARTI000023730143, article: "décret n° 2011-291, article 18", en_vigueur: 2011-03-21}
   nee_de: LEGIARTI000019108319
   bornes:
@@ -90,23 +90,23 @@ versions:
 - id: taux_plein_2017
   statut: lue
   textes:
-  - {id: LEGIARTI000023733127, article: "décret n° 2008-639, article 15", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000045021306, article: "décret n° 2008-639, article 15", en_vigueur: 2022-01-02}
-  - {id: LEGIARTI000048240197, article: "décret n° 2008-639, article 15", en_vigueur: 2023-10-22}
-  - {id: LEGIARTI000048896995, article: "décret n° 2008-639, article 15", en_vigueur: 2024-01-07}
-  - {id: LEGIARTI000023733092, article: "décret n° 2008-639, article 1er", en_vigueur: 2011-03-21}
-  - {id: LEGIARTI000032935195, article: "décret n° 2008-639, article 1er", en_vigueur: 2016-07-24}
-  - {id: LEGIARTI000041417135, article: "décret n° 2008-639, article 1er", en_vigueur: 2020-01-01}
-  - {id: LEGIARTI000045021371, article: "décret n° 2008-639, article 1er", en_vigueur: 2022-01-02}
-  - {id: LEGIARTI000048240230, article: "décret n° 2008-639, article 1er", en_vigueur: 2023-10-22}
-  - {id: LEGIARTI000048897095, article: "décret n° 2008-639, article 1er", en_vigueur: 2024-01-07}
+  - {id: LEGIARTI000023733127, article: "décret n° 2008-639, article 15", en_vigueur: 2017-01-01, citation: "Si le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 13, est égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné à l'article 12 ou si l'intéressé a atteint l'âge auquel s'annule le coefficient de minoration prévu au I de l'article 13 ou si la liquidation intervient pour les motifs prévus au II de l'article 3, à l'article 4 et à l'article 5, le montant de la pension d'ancienneté ne peut être inférieur à un montant minimal défini au IV ci-dessous"}
+  - {id: LEGIARTI000045021306, article: "décret n° 2008-639, article 15", en_vigueur: 2022-01-02, citation: "Si le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 13, est égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné à l'article 12 ou si l'intéressé a atteint l'âge auquel s'annule le coefficient de minoration prévu au I de l'article 13 ou si la liquidation intervient pour les motifs prévus au II de l'article 3, à l'article 4 et à l'article 5, le montant de la pension d'ancienneté ne peut être inférieur à un montant minimal défini au IV ci-dessous"}
+  - {id: LEGIARTI000048240197, article: "décret n° 2008-639, article 15", en_vigueur: 2023-10-22, citation: "Si le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 13, est égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné à l'article 12 ou si l'intéressé a atteint l'âge auquel s'annule le coefficient de minoration prévu au I de l'article 13 ou si la liquidation intervient pour les motifs prévus au II de l'article 3, à l'article 4 et à l'article 5, le montant de la pension d'ancienneté ne peut être inférieur à un montant minimal défini au IV ci-dessous"}
+  - {id: LEGIARTI000048896995, article: "décret n° 2008-639, article 15", en_vigueur: 2024-01-07, citation: "Si le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 13, est égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné à l'article 12 ou si l'intéressé a atteint l'âge auquel s'annule le coefficient de minoration prévu au I de l'article 13 ou si la liquidation intervient pour les motifs prévus au II de l'article 3, à l'article 4 et à l'article 5, le montant de la pension d'ancienneté ne peut être inférieur à un montant minimal défini au IV ci-dessous"}
+  - {id: LEGIARTI000023733092, article: "décret n° 2008-639, article 1er", en_vigueur: 2011-03-21, citation: "au moins vingt-sept années de services valables pour la retraite"}
+  - {id: LEGIARTI000032935195, article: "décret n° 2008-639, article 1er", en_vigueur: 2016-07-24, citation: "au moins vingt-sept années de services valables pour la retraite"}
+  - {id: LEGIARTI000041417135, article: "décret n° 2008-639, article 1er", en_vigueur: 2020-01-01, citation: "au moins vingt-sept années de services valables pour la retraite"}
+  - {id: LEGIARTI000045021371, article: "décret n° 2008-639, article 1er", en_vigueur: 2022-01-02, citation: "au moins vingt-sept années de services valables pour la retraite"}
+  - {id: LEGIARTI000048240230, article: "décret n° 2008-639, article 1er", en_vigueur: 2023-10-22, citation: "au moins vingt-sept années de services valables pour la retraite"}
+  - {id: LEGIARTI000048897095, article: "décret n° 2008-639, article 1er", en_vigueur: 2024-01-07, citation: "au moins vingt-sept années de services valables pour la retraite"}
   - {id: LEGIARTI000041417176, article: "décret n° 2008-639, article 3", en_vigueur: 2020-01-01}
   - {id: LEGIARTI000045021364, article: "décret n° 2008-639, article 3", en_vigueur: 2022-01-02}
   - {id: LEGIARTI000048897100, article: "décret n° 2008-639, article 3", en_vigueur: 2024-01-07}
-  - {id: LEGIARTI000023732614, article: "décret n° 2008-639, article 37-1", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000029165223, article: "décret n° 2008-639, article 37-1", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000048240186, article: "décret n° 2008-639, article 37-1", en_vigueur: 2023-10-22}
-  - {id: LEGIARTI000048896987, article: "décret n° 2008-639, article 37-1", en_vigueur: 2024-01-07}
+  - {id: LEGIARTI000023732614, article: "décret n° 2008-639, article 37-1", en_vigueur: 2017-01-01, citation: "la durée de services de vingt-sept ans [...] est abaissée : ― à vingt-cinq ans pour les agents qui atteignent la durée de services de vingt-cinq ans [...] avant le 1er janvier 2017 ; ― à vingt-cinq ans et quatre mois [...] en 2017 ; ― à vingt-cinq ans et huit mois [...] en 2018 ; ― à vingt-six ans [...] en 2019 ; ― à vingt-six ans et quatre mois [...] en 2020 ; ― à vingt-six ans et huit mois [...] en 2021"}
+  - {id: LEGIARTI000029165223, article: "décret n° 2008-639, article 37-1", en_vigueur: 2017-01-01, citation: "la durée de services de vingt-sept ans [...] est abaissée : ― à vingt-cinq ans pour les agents qui atteignent la durée de services de vingt-cinq ans [...] avant le 1er janvier 2017 ; ― à vingt-cinq ans et quatre mois [...] en 2017 ; ― à vingt-cinq ans et huit mois [...] en 2018 ; ― à vingt-six ans [...] en 2019 ; ― à vingt-six ans et quatre mois [...] en 2020 ; ― à vingt-six ans et huit mois [...] en 2021"}
+  - {id: LEGIARTI000048240186, article: "décret n° 2008-639, article 37-1", en_vigueur: 2023-10-22, citation: "la durée de services de vingt-sept ans [...] est abaissée : ― à vingt-cinq ans pour les agents qui atteignent la durée de services de vingt-cinq ans [...] avant le 1er janvier 2017 ; ― à vingt-cinq ans et quatre mois [...] en 2017 ; ― à vingt-cinq ans et huit mois [...] en 2018 ; ― à vingt-six ans [...] en 2019 ; ― à vingt-six ans et quatre mois [...] en 2020 ; ― à vingt-six ans et huit mois [...] en 2021"}
+  - {id: LEGIARTI000048896987, article: "décret n° 2008-639, article 37-1", en_vigueur: 2024-01-07, citation: "la durée de services de vingt-sept ans [...] est abaissée : ― à vingt-cinq ans pour les agents qui atteignent la durée de services de vingt-cinq ans [...] avant le 1er janvier 2017 ; ― à vingt-cinq ans et quatre mois [...] en 2017 ; ― à vingt-cinq ans et huit mois [...] en 2018 ; ― à vingt-six ans [...] en 2019 ; ― à vingt-six ans et quatre mois [...] en 2020 ; ― à vingt-six ans et huit mois [...] en 2021"}
   - {id: LEGIARTI000023730143, article: "décret n° 2011-291, article 18", en_vigueur: 2011-03-21}
   nee_de: LEGIARTI000023733127
   bornes:

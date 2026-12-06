@@ -34,8 +34,8 @@ versions:
   statut: lue
   textes:
   - {id: JORFARTI000036376107, reference: "arrêté du Bureau de l'Assemblée nationale n° 11/XV du 8 novembre 2017, article 28 : publication du règlement de la Caisse de pensions des députés et des anciens députés consolidé au 1er janvier 2018", publie_le: 2018-01-04}
-  - {id: JORFARTI000036376118, reference: "règlement de la Caisse de pensions des députés et des anciens députés, articles 1er et 2", publie_le: 2018-01-04}
-  - {id: JORFARTI000036376120, reference: "règlement de la Caisse de pensions des députés et des anciens députés, article 5", publie_le: 2018-01-04}
+  - {id: JORFARTI000036376118, reference: "règlement de la Caisse de pensions des députés et des anciens députés, articles 1er et 2", publie_le: 2018-01-04, citation: "Son équilibre financier est assuré dans les conditions fixées par la loi validée du 3 octobre 1941"}
+  - {id: JORFARTI000036376120, reference: "règlement de la Caisse de pensions des députés et des anciens députés, article 5", publie_le: 2018-01-04, citation: "une retenue obligatoire sur l'indemnité parlementaire augmentée de l'indemnité de résidence et de l'indemnité de fonction"}
   - reference: >-
       règlement de la Caisse de pensions des députés et des anciens députés, à jour des
       arrêtés du Bureau de 2023 et de 2026, articles 1er à 56 et arrêté des Questeurs

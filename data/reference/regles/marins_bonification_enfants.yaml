@@ -80,7 +80,7 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000335854, article: "code des pensions de retraite des marins, R. 14, rédaction d'origine (décret n° 68-292 du 21 mars 1968, Journal officiel du 31 mars 1968, p. 3363, fac-similé), que l'index LEGI ne porte pas", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
-  - {id: LEGIARTI000006791911, article: "code des pensions de retraite des marins, L. 17", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - {id: LEGIARTI000006791911, article: "code des pensions de retraite des marins, L. 17", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "pour les titulaires ayant élevé au moins deux enfants jusqu'à un âge déterminé"}
   - {id: JORFTEXT000000335558, article: "décret n° 79-791 du 13 septembre 1979 : « bonifications pour enfants : remplace l'art. R14 du code » (analyse du Journal officiel)", en_vigueur: 1979-09-15, publie_le: 1979-09-15}
   nee_de: LEGIARTI000006791911
   bornes:
@@ -103,10 +103,10 @@ versions:
 - id: neuf_ans_d_education
   statut: lue
   textes:
-  - {id: LEGIARTI000006791991, article: "code des pensions de retraite des marins, R. 14, rédaction du décret n° 79-791", en_vigueur: 1979-09-15, publie_le: 1979-09-15}
+  - {id: LEGIARTI000006791991, article: "code des pensions de retraite des marins, R. 14, rédaction du décret n° 79-791", en_vigueur: 1979-09-15, publie_le: 1979-09-15, citation: "Pour l'application de l'article L. 17, à l'exception des enfants décédés par fait de guerre, ne peuvent être pris en compte pour ouvrir droit à bonification que les enfants qui ont été élevés pendant au moins neuf ans, soit avant leur seizième anniversaire, soit avant l'âge où ils ont cessé d'être à charge au sens de l'article L. 527 du Code de la sécurité sociale. [...] Le taux de la bonification de pension est fixé à 5 % de son montant pour deux enfants, à 10 % pour trois enfants et à 15 % au-delà"}
   - {id: JORFTEXT000000335558, article: "décret n° 79-791 du 13 septembre 1979 modifiant certaines dispositions du code des pensions de retraite des marins", en_vigueur: 1979-09-15, publie_le: 1979-09-15}
   - {id: LEGIARTI000006791911, article: "même code, L. 17, jusqu'au 30 novembre 2010", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000023079215, article: "code des transports, L. 5552-22, rédaction de l'ordonnance n° 2010-1307 du 28 octobre 2010, qui reprend L. 17", en_vigueur: 2010-12-01}
+  - {id: LEGIARTI000023079215, article: "code des transports, L. 5552-22, rédaction de l'ordonnance n° 2010-1307 du 28 octobre 2010, qui reprend L. 17", en_vigueur: 2010-12-01, citation: "La pension des titulaires ayant élevé au moins deux enfants jusqu'à un âge fixé par décret en Conseil d'Etat est bonifiée d'un pourcentage fixé par décret qui varie suivant le nombre des enfants"}
   nee_de: LEGIARTI000006791991
   bornes:
     liquidation.date_effet: [1979-09-15, null]

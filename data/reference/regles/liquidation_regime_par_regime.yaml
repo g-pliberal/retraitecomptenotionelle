@@ -54,7 +54,7 @@ versions:
   - {id: LEGIARTI000006845207, article: "code de l'aviation civile, R. 426-11-1", en_vigueur: 1995-07-01}
   - {id: LEGIARTI000024795153, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2012-01-01}
   - {id: LEGIARTI000044496243, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2021-12-16}
-  - {id: LEGIARTI000048325100, article: "code des transports, R. 6527-21", en_vigueur: 2023-11-01}
+  - {id: LEGIARTI000048325100, article: "code des transports, R. 6527-21", en_vigueur: 2023-11-01, citation: "dans les conditions prévues par les articles R. 6527-22, R. 6527-27, R. 6527-49 et R. 6527-50"}
   - {id: LEGIARTI000036880164, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 2018-05-07}
   - {id: LEGIARTI000006845221, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1984-07-01}
   - {id: LEGIARTI000006845222, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1995-07-01}
@@ -72,7 +72,7 @@ versions:
   - {id: LEGIARTI000006743795, article: "L. 643-5 CSS", en_vigueur: 2005-08-03}
   - {id: LEGIARTI000006742675, article: "L. 351-7 CSS", en_vigueur: 1985-12-21}
   - {id: LEGIARTI000023035688, article: "L. 351-1 CSS", en_vigueur: 2010-11-11}
-  - {id: LEGIARTI000025014605, article: "L. 161-17-2 CSS", en_vigueur: 2011-12-23}
+  - {id: LEGIARTI000025014605, article: "L. 161-17-2 CSS", en_vigueur: 2011-12-23, citation: "soixante-deux ans pour les assurés nés à compter du 1er janvier 1955"}
   - {id: LEGIARTI000025089933, article: "D. 161-2-1-9 CSS", en_vigueur: 2011-12-31}
   - {id: LEGIARTI000047634502, article: "D. 161-2-1-9 CSS", en_vigueur: 2023-09-01}
   - {id: JORFARTI000031740853, article: "statuts de la CAVOM, articles 14 et 23 (arrêté du 30 décembre 2015, annexe)",

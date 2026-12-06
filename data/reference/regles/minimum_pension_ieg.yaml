@@ -39,8 +39,8 @@ versions:
 - id: minimum_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19", en_vigueur: 2008-06-30}
-  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 19", en_vigueur: 2025-08-06}
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19", en_vigueur: 2008-06-30, citation: "de huit cents euros bruts pour une durée de services de quinze ans minimum"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 19", en_vigueur: 2025-08-06, citation: "de huit cents euros bruts pour une durée de services de quinze ans minimum"}
   nee_de: LEGIARTI000019226006
   bornes:
     liquidation.date_effet: [2008-07-01, null]

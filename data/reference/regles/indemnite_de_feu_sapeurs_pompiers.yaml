@@ -46,8 +46,8 @@ versions:
 - id: loi_du_28_novembre_1990
   statut: lue
   textes:
-  - {id: LEGIARTI000006367430, article: 17, en_vigueur: 1990-12-02}
-  - {id: LEGIARTI000006368215, article: 15 bis, en_vigueur: 1991-09-24}
+  - {id: LEGIARTI000006367430, article: 17, en_vigueur: 1990-12-02, citation: "A partir du 1er janvier 1991, les sapeurs-pompiers professionnels bénéficient de la prise en compte de l'indemnité de feu pour le calcul de la pension de retraite ainsi que pour les retenues pour pension"}
+  - {id: LEGIARTI000006368215, article: 15 bis, en_vigueur: 1991-09-24, citation: "proportion du montant de l'indemnité de feu fixée à deux quinzièmes pour chacune des années 1991 et 1992 et à un quinzième pour chacune des onze années suivantes"}
   - {id: LEGIARTI000006400880, article: 18, en_vigueur: 2004-01-01}
   nee_de: LEGIARTI000006367430
   bornes:
@@ -87,7 +87,7 @@ versions:
   - {id: LEGIARTI000023414111, article: 18, en_vigueur: 2011-07-01}
   - {id: LEGIARTI000023096771, article: 17, en_vigueur: 2011-07-01}
   - {id: LEGIARTI000042683770, article: 17, en_vigueur: 2021-01-01}
-  - {id: LEGIARTI000048697305, article: 17, en_vigueur: 2023-12-28}
+  - {id: LEGIARTI000048697305, article: 17, en_vigueur: 2023-12-28, citation: "déterminée sur la base du taux de l'indemnité de feu effectivement perçue, appliqué au dernier traitement indiciaire brut détenu depuis six mois au moins en qualité de sapeur-pompier professionnel, et proratisée sur les seules années de service accomplies en cette qualité"}
   nee_de: LEGIARTI000023414111
   bornes:
     liquidation.date_effet: [2011-07-01, 2025-01-02]
@@ -121,7 +121,7 @@ versions:
 - id: decret_du_31_decembre_2024
   statut: lue
   textes:
-  - {id: LEGIARTI000050941686, article: 18, en_vigueur: 2025-01-02}
+  - {id: LEGIARTI000050941686, article: 18, en_vigueur: 2025-01-02, citation: "Toutefois, la majoration n'est pas proratisée pour les sapeurs-pompiers ou anciens sapeurs-pompiers professionnels qui bénéficient du pourcentage maximum de la pension, sans qu'ils aient recours aux autres services accomplis au sein du régime du présent décret ni aux éventuelles bonifications liées à l'exercice d'un autre emploi particulier que celui de sapeur-pompier"}
   - {id: JORFTEXT000050935358, en_vigueur: 2025-01-01}
   nee_de: LEGIARTI000050941686
   bornes:

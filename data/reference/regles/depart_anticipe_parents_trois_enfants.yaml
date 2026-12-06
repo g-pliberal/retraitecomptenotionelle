@@ -70,9 +70,9 @@ versions:
   fiabilite: faible
   textes:
   - {id: LEGIARTI000006368228, article: 21, en_vigueur: 1965-09-12}
-  - {id: LEGIARTI000006368229, article: 21, en_vigueur: 1973-03-18}
+  - {id: LEGIARTI000006368229, article: 21, en_vigueur: 1973-03-18, citation: "d'un enfant vivant âgé de plus de un an et atteint d'une invalidité égale ou supérieure à 80 p. 100"}
   - {id: LEGIARTI000006368230, article: 21, en_vigueur: 1977-07-19}
-  - {id: LEGIARTI000006368231, article: 21, en_vigueur: 1977-12-31}
+  - {id: LEGIARTI000006368231, article: 21, en_vigueur: 1977-12-31, citation: "Pour les agents du sexe féminin : a) Soit lorsqu'elles sont mères de trois enfants vivants"}
   bornes:
     liquidation.date_effet: [null, 1982-04-02]
   contenu:
@@ -133,10 +133,10 @@ versions:
 - id: loi_du_30_decembre_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006362727, article: L. 24, en_vigueur: 2004-12-31}
-  - {id: LEGIARTI000006362728, article: L. 24, en_vigueur: 2005-02-12}
-  - {id: LEGIARTI000006362729, article: L. 24, en_vigueur: 2005-07-01}
-  - {id: LEGIARTI000006362730, article: L. 24, en_vigueur: 2006-06-28}
+  - {id: LEGIARTI000006362727, article: L. 24, en_vigueur: 2004-12-31, citation: "3° Lorsque le fonctionnaire civil est parent de trois enfants vivants, ou décédés par faits de guerre, [...] à condition qu'il ait, pour chaque enfant, interrompu son activité dans des conditions fixées par décret en Conseil d'Etat. Sont assimilées à l'interruption d'activité [...] les périodes n'ayant pas donné lieu à cotisation obligatoire dans un régime de retraite de base"}
+  - {id: LEGIARTI000006362728, article: L. 24, en_vigueur: 2005-02-12, citation: "3° Lorsque le fonctionnaire civil est parent de trois enfants vivants, ou décédés par faits de guerre, [...] à condition qu'il ait, pour chaque enfant, interrompu son activité dans des conditions fixées par décret en Conseil d'Etat. Sont assimilées à l'interruption d'activité [...] les périodes n'ayant pas donné lieu à cotisation obligatoire dans un régime de retraite de base"}
+  - {id: LEGIARTI000006362729, article: L. 24, en_vigueur: 2005-07-01, citation: "3° Lorsque le fonctionnaire civil est parent de trois enfants vivants, ou décédés par faits de guerre, [...] à condition qu'il ait, pour chaque enfant, interrompu son activité dans des conditions fixées par décret en Conseil d'Etat. Sont assimilées à l'interruption d'activité [...] les périodes n'ayant pas donné lieu à cotisation obligatoire dans un régime de retraite de base"}
+  - {id: LEGIARTI000006362730, article: L. 24, en_vigueur: 2006-06-28, citation: "3° Lorsque le fonctionnaire civil est parent de trois enfants vivants, ou décédés par faits de guerre, [...] à condition qu'il ait, pour chaque enfant, interrompu son activité dans des conditions fixées par décret en Conseil d'Etat. Sont assimilées à l'interruption d'activité [...] les périodes n'ayant pas donné lieu à cotisation obligatoire dans un régime de retraite de base"}
   - {id: LEGIARTI000006362957, article: R. 37, en_vigueur: 2005-05-11}
   - {id: LEGIARTI000006362958, article: R. 37, en_vigueur: 2006-05-12}
   - {id: LEGIARTI000006362959, article: R. 37, en_vigueur: 2006-06-30}
@@ -186,15 +186,15 @@ versions:
 - id: loi_du_9_novembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023023951, article: 44, en_vigueur: 2010-11-11}
+  - {id: LEGIARTI000023023951, article: 44, en_vigueur: 2010-11-11, citation: "le fonctionnaire civil et le militaire ayant accompli quinze années de services civils ou militaires effectifs avant le 1er janvier 2012 et parent à cette date de trois enfants vivants, ou décédés par faits de guerre, conserve la possibilité de liquider sa pension par anticipation à condition d'avoir, pour chaque enfant, interrompu ou réduit son activité"}
   - {id: LEGIARTI000023033603, article: L. 24, en_vigueur: 2011-07-01}
   - {id: LEGIARTI000023449688, article: R. 37, en_vigueur: 2011-01-01}
   - {id: LEGIARTI000032726567, article: R. 37, en_vigueur: 2016-06-19}
   - {id: LEGIARTI000050941566, article: R. 37, en_vigueur: 2025-01-02}
   - {id: LEGIARTI000051969132, article: R. 37, en_vigueur: 2025-10-01}
   - {id: LEGIARTI000054175249, article: R. 37, en_vigueur: 2026-06-01}
-  - {id: LEGIARTI000023395017, article: 65-2, en_vigueur: 2011-01-01}
-  - {id: LEGIARTI000023395028, article: 50-2, en_vigueur: 2011-01-01}
+  - {id: LEGIARTI000023395017, article: 65-2, en_vigueur: 2011-01-01, citation: "Lorsque la durée de services et bonifications correspondant à cette année n'est pas fixée, la durée exigée est celle correspondant à la dernière génération pour laquelle elle a été fixée"}
+  - {id: LEGIARTI000023395028, article: 50-2, en_vigueur: 2011-01-01, citation: "Lorsque la durée de services et bonifications correspondant à cette année n'est pas fixée, la durée exigée est celle correspondant à la dernière génération pour laquelle elle a été fixée"}
   - {id: JORFTEXT000023334792, en_vigueur: 2011-01-01}
   nee_de: LEGIARTI000023023951
   bornes:

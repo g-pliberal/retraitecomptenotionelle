@@ -162,7 +162,7 @@ versions:
 - id: redaction_du_14_juillet_1982
   statut: lue
   textes:
-  - {id: LEGIARTI000006362695, article: L. 12, en_vigueur: 1982-07-14}
+  - {id: LEGIARTI000006362695, article: L. 12, en_vigueur: 1982-07-14, citation: "à la condition qu'ils aient accompli au moins quinze ans de services militaires effectifs ou qu'ils aient été rayés des cadres pour invalidité ; le maximum de bonifications est donné aux militaires qui quittent le service à cinquante-cinq ans ; la bonification est diminuée d'une annuité pour chaque année supplémentaire de service jusqu'à l'âge de cinquante-huit ans"}
   - {id: LEGIARTI000006362703, article: L. 14, en_vigueur: 1964-12-01}
   nee_de: LEGIARTI000006362695
   bornes:
@@ -201,7 +201,7 @@ versions:
 - id: loi_du_21_aout_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006362696, article: L. 12, en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006362696, article: L. 12, en_vigueur: 2004-01-01, citation: "Le pourcentage maximum fixé à l'article L 13 peut-être augmenté de cinq points du chef des bonifications prévues au présent article"}
   - {id: JORFARTI000001644270, article: 48, publie_le: 2003-08-22}
   - {id: JORFARTI000001145696, article: 80, publie_le: 2003-08-22}
   nee_de: JORFARTI000001644270
@@ -238,10 +238,10 @@ versions:
 - id: loi_du_9_novembre_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023096747, article: L. 12, en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000030949157, article: L. 12, en_vigueur: 2015-07-30}
-  - {id: LEGIARTI000037200561, article: L. 12, en_vigueur: 2018-07-15}
-  - {id: LEGIARTI000047926152, article: L. 12, en_vigueur: 2023-08-03}
+  - {id: LEGIARTI000023096747, article: L. 12, en_vigueur: 2011-07-01, citation: "jusqu'à l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale"}
+  - {id: LEGIARTI000030949157, article: L. 12, en_vigueur: 2015-07-30, citation: "jusqu'à l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale"}
+  - {id: LEGIARTI000037200561, article: L. 12, en_vigueur: 2018-07-15, citation: "jusqu'à l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale"}
+  - {id: LEGIARTI000047926152, article: L. 12, en_vigueur: 2023-08-03, citation: "jusqu'à l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale"}
   - {id: JORFARTI000023022519, article: 38, publie_le: 2010-11-10}
   - {id: JORFARTI000023022348, article: 118, publie_le: 2010-11-10}
   nee_de: JORFARTI000023022519
@@ -280,9 +280,9 @@ versions:
 - id: loi_du_14_avril_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047452833, article: L. 12, en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053280361, article: L. 12, en_vigueur: 2025-12-31}
-  - {id: JORFARTI000047445097, article: 10, publie_le: 2023-04-15}
+  - {id: LEGIARTI000047452833, article: L. 12, en_vigueur: 2023-09-01, citation: "peuvent se cumuler, dans la limite de vingt trimestres"}
+  - {id: LEGIARTI000053280361, article: L. 12, en_vigueur: 2025-12-31, citation: "peuvent se cumuler, dans la limite de vingt trimestres"}
+  - {id: JORFARTI000047445097, article: 10, publie_le: 2023-04-15, citation: "peuvent se cumuler, dans la limite de vingt trimestres"}
   nee_de: JORFARTI000047445097
   bornes:
     liquidation.date_effet: [2023-09-01, null]

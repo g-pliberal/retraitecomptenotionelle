@@ -47,10 +47,10 @@ versions:
 - id: duree_tous_regimes
   statut: lue
   textes:
-  - {id: LEGIARTI000028498813, article: "code rural, L. 732-56, V et VI", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000046806448, article: "code rural, L. 732-56, V et VI", en_vigueur: 2022-12-25}
+  - {id: LEGIARTI000028498813, article: "code rural, L. 732-56, V et VI", en_vigueur: 2014-01-22, citation: "au moins égale à la durée requise par l'article L. 732-25 pour ouvrir droit à une pension à taux plein"}
+  - {id: LEGIARTI000046806448, article: "code rural, L. 732-56, V et VI", en_vigueur: 2022-12-25, citation: "au moins égale à la durée requise par l'article L. 732-25 pour ouvrir droit à une pension à taux plein"}
   - {id: LEGIARTI000028941346, article: "code rural, D. 732-151-1", en_vigueur: 2014-02-01}
-  - {id: LEGIARTI000028941720, article: "code rural, D. 732-154-1", en_vigueur: 2014-02-01}
+  - {id: LEGIARTI000028941720, article: "code rural, D. 732-154-1", en_vigueur: 2014-02-01, citation: "66 points de retraite complémentaire obligatoire par an"}
   - {id: LEGIARTI000028941700, article: "code rural, D. 732-154-2", en_vigueur: 2014-02-01}
   - {id: LEGIARTI000028941729, article: "code rural, D. 732-154-3", en_vigueur: 2014-02-01}
   nee_de: LEGIARTI000028498813

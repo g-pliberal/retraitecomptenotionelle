@@ -52,9 +52,9 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006778516, article: "décret n° 2007-262 du 27 février 2007, règlement annexé, article 33, rédaction d'origine", en_vigueur: 2007-02-28, publie_le: 2007-02-28}
-  - {id: LEGIARTI000020085558, article: "même règlement, article 33, rédaction du décret n° 2008-1514 du 30 décembre 2008", en_vigueur: 2009-01-01}
-  - {id: JORFARTI000020018201, article: "décret n° 2008-1514 du 30 décembre 2008, article 1er, I, 3° et II, 2°", en_vigueur: 2009-01-01, publie_le: 2008-12-31}
-  - {id: LEGIARTI000025882187, article: "même règlement, article 33, rédaction du décret n° 2012-701 du 7 mai 2012, et article 72, II", en_vigueur: 2012-05-09, publie_le: 2012-05-08}
+  - {id: LEGIARTI000020085558, article: "même règlement, article 33, rédaction du décret n° 2008-1514 du 30 décembre 2008", en_vigueur: 2009-01-01, citation: "Sont pris en compte pour ce calcul les trimestres entiers cotisés"}
+  - {id: JORFARTI000020018201, article: "décret n° 2008-1514 du 30 décembre 2008, article 1er, I, 3° et II, 2°", en_vigueur: 2009-01-01, publie_le: 2008-12-31, citation: "Sont pris en compte pour ce calcul les trimestres entiers cotisés"}
+  - {id: LEGIARTI000025882187, article: "même règlement, article 33, rédaction du décret n° 2012-701 du 7 mai 2012, et article 72, II", en_vigueur: 2012-05-09, publie_le: 2012-05-08, citation: "Sont pris en compte pour ce calcul les trimestres entiers cotisés"}
   nee_de: LEGIARTI000006778516
   bornes:
     liquidation.date_effet: [2007-04-01, 2016-01-01]

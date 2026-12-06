@@ -50,10 +50,10 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000509071, article: "loi n° 88-16 du 5 janvier 1988", publie_le: 1988-01-06}
-  - {id: LEGIARTI000006742644, article: "L. 351-15 CSS", en_vigueur: 1988-01-06}
+  - {id: LEGIARTI000006742644, article: "L. 351-15 CSS", en_vigueur: 1988-01-06, citation: "entraîne la liquidation et le service de la même fraction de pension dans chacun des régimes"}
   - {id: LEGIARTI000006749445, article: "R. 351-39 CSS", en_vigueur: 1988-05-04}
   - {id: LEGIARTI000006749397, article: "R. 351-41 CSS", en_vigueur: 1988-05-04}
-  - {id: LEGIARTI000006743802, article: "L. 643-8-1 CSS", en_vigueur: 1988-01-06}
+  - {id: LEGIARTI000006743802, article: "L. 643-8-1 CSS", en_vigueur: 1988-01-06, citation: "dans des conditions fixées par décret"}
   - {id: LEGIARTI000006738005, article: "D. 634-16 CSS", en_vigueur: 1991-02-01}
   nee_de: JORFTEXT000000509071
   bornes:
@@ -110,7 +110,7 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006749447, article: "R. 351-39 CSS", en_vigueur: 2006-06-08}
-  - {id: LEGIARTI000006736551, article: "D. 351-15 CSS", en_vigueur: 2006-06-08}
+  - {id: LEGIARTI000006736551, article: "D. 351-15 CSS", en_vigueur: 2006-06-08, citation: "liquidée dans les conditions de droit commun. Toutefois, elle ne peut être inférieure au montant entier ayant servi de base au calcul de la fraction [...], le cas échéant revalorisé"}
   - {id: LEGIARTI000006742645, article: "L. 351-15 CSS", en_vigueur: 2003-08-22}
   - {id: LEGIARTI000023034598, article: "L. 351-15 CSS", en_vigueur: 2010-11-11}
   bornes:
@@ -138,7 +138,7 @@ versions:
   textes:
   - {id: JORFARTI000028493650, article: "loi n° 2014-40 du 20 janvier 2014, article 18",
      publie_le: 2014-01-21}
-  - {id: LEGIARTI000028498553, article: "L. 351-15 CSS", en_vigueur: 2014-01-22}
+  - {id: LEGIARTI000028498553, article: "L. 351-15 CSS", en_vigueur: 2014-01-22, citation: "l'âge prévu au premier alinéa de l'article L. 351-1 diminué de deux années, sans pouvoir être inférieur à soixante ans"}
   nee_de: JORFARTI000028493650
   bornes:
     liquidation.date_effet: [2014-01-22, 2014-12-18]
@@ -165,10 +165,10 @@ versions:
   textes:
   - {id: JORFTEXT000029913989, article: "décret n° 2014-1513 du 16 décembre 2014",
      publie_le: 2014-12-17}
-  - {id: LEGIARTI000029916118, article: "R. 351-39 CSS", en_vigueur: 2014-12-18}
-  - {id: LEGIARTI000029916110, article: "R. 351-41 CSS", en_vigueur: 2014-12-18}
-  - {id: LEGIARTI000036130391, article: "R. 351-41 CSS", en_vigueur: 2017-12-03}
-  - {id: LEGIARTI000045681420, article: "R. 351-41 CSS", en_vigueur: 2022-01-01}
+  - {id: LEGIARTI000029916118, article: "R. 351-39 CSS", en_vigueur: 2014-12-18, citation: "au régime général et, le cas échéant, dans un ou plusieurs autres régimes obligatoires"}
+  - {id: LEGIARTI000029916110, article: "R. 351-41 CSS", en_vigueur: 2014-12-18, citation: "le coefficient de minoration du taux plein [...] ne peut excéder 25 %"}
+  - {id: LEGIARTI000036130391, article: "R. 351-41 CSS", en_vigueur: 2017-12-03, citation: "arrondie à l'unité la plus proche. La fraction égale à 0,5 est comptée pour 1"}
+  - {id: LEGIARTI000045681420, article: "R. 351-41 CSS", en_vigueur: 2022-01-01, citation: "arrondie à l'unité la plus proche. La fraction égale à 0,5 est comptée pour 1"}
   - {id: LEGIARTI000029916142, article: "D. 634-16 CSS", en_vigueur: 2014-12-18}
   - {id: LEGIARTI000029916172, article: "D. 732-167 code rural", en_vigueur: 2014-12-18}
   - {id: LEGIARTI000036391731, article: "L. 351-15 CSS", en_vigueur: 2018-01-01}
@@ -206,20 +206,20 @@ versions:
 - id: tous_regimes_2023
   statut: lue
   textes:
-  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26", publie_le: 2023-04-15}
-  - {id: JORFTEXT000047956244, article: "décret n° 2023-751 du 10 août 2023", publie_le: 2023-08-11}
+  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26", publie_le: 2023-04-15, citation: "la liquidation provisoire et le service d'une même fraction de pension dans tous les régimes de retraite de base légalement obligatoires"}
+  - {id: JORFTEXT000047956244, article: "décret n° 2023-751 du 10 août 2023", publie_le: 2023-08-11, citation: "et l'étend aux fonctionnaires de la fonction publique territoriale et hospitalière, aux ouvriers de l'Etat ainsi qu'aux professionnels libéraux et avocats"}
   - {id: JORFTEXT000047956389, article: "décret n° 2023-753 du 10 août 2023", publie_le: 2023-08-11}
   - {id: LEGIARTI000047961574, article: "D. 161-2-24 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047961040, article: "R. 161-19-5 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047961040, article: "R. 161-19-5 CSS", en_vigueur: 2023-09-01, citation: "dans un ou plusieurs régimes obligatoires de base"}
   - {id: LEGIARTI000047961034, article: "R. 161-19-6 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047959203, article: "D. 161-2-24-3 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047959203, article: "D. 161-2-24-3 CSS", en_vigueur: 2023-09-01, citation: "la différence entre 100 % et la quotité de travail"}
   - {id: LEGIARTI000047450663, article: "L. 161-22-1-7 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047959215, article: "D. 161-2-24-7 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047451909, article: "L. 89 bis CPCMR", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047959215, article: "D. 161-2-24-7 CSS", en_vigueur: 2023-09-01, citation: "liquidée dans les conditions de droit commun. Toutefois, elle ne peut être inférieure au montant entier ayant servi de base au calcul de la fraction"}
+  - {id: LEGIARTI000047451909, article: "L. 89 bis CPCMR", en_vigueur: 2023-09-01, citation: "liquidée dans les conditions et selon les modalités de calcul applicables à sa date d'effet"}
   - {id: LEGIARTI000047451911, article: "L. 89 ter CPCMR", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047957966, article: "D. 37-1 CPCMR", en_vigueur: 2023-08-12}
+  - {id: LEGIARTI000047957966, article: "D. 37-1 CPCMR", en_vigueur: 2023-08-12, citation: "la liquidation provisoire et le service d'une même fraction de pension dans tous les régimes de retraite de base légalement obligatoires"}
   - {id: LEGIARTI000047957977, article: "D. 37-2 CPCMR", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047957987, article: "D. 37-3 CPCMR", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047957987, article: "D. 37-3 CPCMR", en_vigueur: 2023-09-01, citation: "liquidée dans les conditions et selon les modalités de calcul applicables à sa date d'effet"}
   - {id: LEGIARTI000047960180, article: "décret n° 2003-1306, article 49 sexies (CNRACL)",
      en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047960290, article: "décret n° 2004-1056, article 34 sexies (FSPOEIE)",
@@ -273,7 +273,7 @@ versions:
 - id: soixante_ans_2025
   statut: lue
   textes:
-  - {id: LEGIARTI000051944356, article: "D. 161-2-24 CSS", en_vigueur: 2025-07-24}
+  - {id: LEGIARTI000051944356, article: "D. 161-2-24 CSS", en_vigueur: 2025-07-24, citation: "L'âge d'ouverture du droit à la retraite progressive [...] est égal à soixante ans"}
   - {id: LEGIARTI000052437156, article: "L. 161-22-1-5 CSS", en_vigueur: 2025-10-26}
   - {id: LEGIARTI000053355891, article: "D. 161-2-24-3 CSS", en_vigueur: 2026-01-01}
   - {id: LEGIARTI000048834938, article: "L. 89 bis CPCMR", en_vigueur: 2023-12-31}

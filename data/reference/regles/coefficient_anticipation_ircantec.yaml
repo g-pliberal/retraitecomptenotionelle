@@ -491,7 +491,7 @@ versions:
 - id: ages_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000024266924, article: "arrêté du 30 décembre 1970, article 16, rédaction du 1er juillet 2011", en_vigueur: 2011-07-01}
+  - {id: LEGIARTI000024266924, article: "arrêté du 30 décembre 1970, article 16, rédaction du 1er juillet 2011", en_vigueur: 2011-07-01, citation: "majoré de 0,0175 par trimestre écoulé"}
   nee_de: LEGIARTI000024266924
   bornes:
     liquidation.date_effet: [2011-07-01, 2018-03-31]

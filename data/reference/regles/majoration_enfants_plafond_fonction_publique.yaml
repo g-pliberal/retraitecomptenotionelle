@@ -90,8 +90,8 @@ versions:
     décembre 1964, où le code de 1964 remplace celui de 1948
   fiabilite: faible
   textes:
-  - {id: LEGIARTI000006368224, article: 19, en_vigueur: 1965-09-12}
-  - {id: LEGIARTI000006368225, article: 19, en_vigueur: 1977-12-31}
+  - {id: LEGIARTI000006368224, article: 19, en_vigueur: 1965-09-12, citation: "Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant pour les trois premiers enfants et à 5 p. 100 par enfant au-delà du troisième, sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article 15"}
+  - {id: LEGIARTI000006368225, article: 19, en_vigueur: 1977-12-31, citation: "Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant pour les trois premiers enfants et à 5 p. 100 par enfant au-delà du troisième, sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article 15"}
   - {id: LEGIARTI000006766757, article: 11, en_vigueur: 1978-03-19}
   bornes:
     liquidation.date_effet: [1964-12-01, 1982-07-14]
@@ -113,12 +113,12 @@ versions:
 - id: code_de_1982
   statut: lue
   textes:
-  - {id: LEGIARTI000006362713, article: L. 18, en_vigueur: 1982-07-14}
-  - {id: LEGIARTI000006362714, article: L. 18, en_vigueur: 1991-07-27}
+  - {id: LEGIARTI000006362713, article: L. 18, en_vigueur: 1982-07-14, citation: "sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article L. 15"}
+  - {id: LEGIARTI000006362714, article: L. 18, en_vigueur: 1991-07-27, citation: "sans que le montant de la pension majorée puisse excéder le montant des émoluments de base déterminés à l'article L. 15"}
   - {id: LEGIARTI000006368226, article: 19, en_vigueur: 1985-11-19}
   - {id: LEGIARTI000006766758, article: 11, en_vigueur: 1985-03-10}
-  - {id: LEGIARTI000006400887, article: 24, en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000006400888, article: 24, en_vigueur: 2006-12-13}
+  - {id: LEGIARTI000006400887, article: 24, en_vigueur: 2004-01-01, citation: "En cas de dépassement, le montant de la pension et de la majoration pour enfants sont réduits à due proportion par rapport à 100 % du traitement précité revalorisé"}
+  - {id: LEGIARTI000006400888, article: 24, en_vigueur: 2006-12-13, citation: "En cas de dépassement, le montant de la pension et de la majoration pour enfants sont réduits à due proportion par rapport à 100 % du traitement précité revalorisé"}
   - {id: LEGIARTI000006781490, article: 20, en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006781491, article: 20, en_vigueur: 2006-12-13}
   nee_de: LEGIARTI000006362713

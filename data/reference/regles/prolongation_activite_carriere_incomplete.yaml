@@ -41,7 +41,7 @@ versions:
 - id: loi_de_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006450727, article: "loi n° 84-834, article 1-1", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006450727, article: "loi n° 84-834, article 1-1", en_vigueur: 2004-01-01, citation: "Sous réserve des droits au recul des limites d'âge reconnus au titre des dispositions de la loi du 18 août 1936 [...], les fonctionnaires dont la durée des services liquidables est inférieure à celle définie à l'article L. 13 du code des pensions civiles et militaires de retraite peuvent, lorsqu'ils atteignent les limites d'âge applicables aux corps auxquels ils appartiennent, sur leur demande, sous réserve de l'intérêt du service et de leur aptitude physique, être maintenus en activité. La prolongation d'activité [...] ne peut avoir pour effet de maintenir le fonctionnaire concerné en activité au-delà de la durée des services liquidables prévue à l'article L. 13 du même code ni au-delà d'une durée de dix trimestres. Cette prolongation d'activité est prise en compte au titre de la constitution et de la liquidation du droit à pension"}
   nee_de: LEGIARTI000006450727
   bornes:
     age_atteint: [2004-01-01, 2022-03-01]
@@ -64,7 +64,7 @@ versions:
 - id: code_general_2022
   statut: lue
   textes:
-  - {id: LEGIARTI000044425138, article: "L. 556-5 CGFP", en_vigueur: 2022-03-01}
+  - {id: LEGIARTI000044425138, article: "L. 556-5 CGFP", en_vigueur: 2022-03-01, citation: "sur sa demande, lorsqu'il atteint la limite d'âge qui lui est applicable dans le corps ou le cadre d'emplois auquel il appartient [...], sous réserve de l'intérêt du service et de son aptitude physique"}
   nee_de: LEGIARTI000044425138
   bornes:
     age_atteint: [2022-03-01, 2023-06-14]
@@ -83,7 +83,7 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000044425138, article: "L. 556-5 CGFP", en_vigueur: 2022-03-01}
-  - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14}
+  - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14, citation: "Le bénéfice cumulé de ce maintien en fonctions, des prolongations d'activité et des reculs de limite d'âge"}
   nee_de: LEGIARTI000047452904
   bornes:
     age_atteint: [2023-06-14, null]

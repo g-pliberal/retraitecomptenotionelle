@@ -101,7 +101,7 @@ versions:
 - id: imputee_apres_les_bases_2027
   statut: lue
   textes:
-  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31}
+  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "est appliquée, par priorité, sur les pensions versées par les régimes de retraite de base. La somme des réductions imputée sur chaque pension ne peut excéder la réduction"}
   nee_de: LEGIARTI000053279730
   bornes:
     liquidation.premiere_pension_de_base: [2027-01-01, null]

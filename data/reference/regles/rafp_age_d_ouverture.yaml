@@ -21,7 +21,7 @@ versions:
 - id: soixante_ans
   statut: lue
   textes:
-  - {id: LEGIARTI000006453304, article: "décret n° 2004-569, article 6", en_vigueur: 2004-06-19}
+  - {id: LEGIARTI000006453304, article: "décret n° 2004-569, article 6", en_vigueur: 2004-06-19, citation: "l'ouverture des droits est subordonnée à la condition qu'ils aient atteint l'âge de soixante ans et aient été admis à la retraite au titre du régime des pensions civiles et militaires de retraite ou du régime de la Caisse nationale de retraites des agents des collectivités locales"}
   nee_de: LEGIARTI000006453304
   bornes:
     liquidation.date_effet: [null, 2011-06-03]
@@ -38,8 +38,8 @@ versions:
 - id: age_legal
   statut: lue
   textes:
-  - {id: LEGIARTI000024113145, article: "décret n° 2004-569, article 6", en_vigueur: 2011-06-03}
-  - {id: LEGIARTI000036070843, article: "décret n° 2004-569, article 6", en_vigueur: 2017-11-23}
+  - {id: LEGIARTI000024113145, article: "décret n° 2004-569, article 6", en_vigueur: 2011-06-03, citation: "l'ouverture des droits est subordonnée à la condition qu'ils aient atteint l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale et aient été admis à la retraite"}
+  - {id: LEGIARTI000036070843, article: "décret n° 2004-569, article 6", en_vigueur: 2017-11-23, citation: "l'ouverture des droits est subordonnée à la condition qu'ils aient atteint l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale et aient été admis à la retraite"}
   nee_de: LEGIARTI000024113145
   bornes:
     liquidation.date_effet: [2011-06-03, null]

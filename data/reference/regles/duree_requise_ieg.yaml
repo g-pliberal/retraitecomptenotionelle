@@ -35,7 +35,7 @@ versions:
     et liquide plus tard : le calendrier, qui part de 151 trimestres pour le second
     semestre de 2008, lui laisse les cent cinquante de l'annexe de 1946
   textes:
-  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 3, rédaction de 1946", en_vigueur: 1946-06-01}
+  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 3, rédaction de 1946", en_vigueur: 1946-06-01, citation: "2 % du salaire ou traitement annuel"}
   nee_de: LEGIARTI000006632496
   bornes:
     ouverture_du_droit: [null, 2008-07-01]
@@ -100,13 +100,13 @@ versions:
 - id: table_de_2014
   statut: lue
   textes:
-  - {id: LEGIARTI000029150159, article: "statut national, annexe 3, article 45, I, rédaction du décret n° 2014-698", en_vigueur: 2014-06-28, publie_le: 2014-06-27}
-  - {id: LEGIARTI000029150204, article: "même annexe, articles 9-1 et 45, I, rédaction pour les pensions prenant effet au 1er janvier 2017", en_vigueur: 2017-01-01, publie_le: 2014-06-27}
-  - {id: LEGIARTI000034764555, article: "même annexe, mêmes articles", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000036755043, article: "même annexe, mêmes articles", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02}
-  - {id: LEGIARTI000042597001, article: "même annexe, mêmes articles", en_vigueur: 2020-12-03}
-  - {id: LEGIARTI000047908882, article: "même annexe, mêmes articles", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000029150159, article: "statut national, annexe 3, article 45, I, rédaction du décret n° 2014-698", en_vigueur: 2014-06-28, publie_le: 2014-06-27, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
+  - {id: LEGIARTI000029150204, article: "même annexe, articles 9-1 et 45, I, rédaction pour les pensions prenant effet au 1er janvier 2017", en_vigueur: 2017-01-01, publie_le: 2014-06-27, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
+  - {id: LEGIARTI000034764555, article: "même annexe, mêmes articles", en_vigueur: 2018-01-01, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
+  - {id: LEGIARTI000036755043, article: "même annexe, mêmes articles", en_vigueur: 2018-03-31, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
+  - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
+  - {id: LEGIARTI000042597001, article: "même annexe, mêmes articles", en_vigueur: 2020-12-03, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
+  - {id: LEGIARTI000047908882, article: "même annexe, mêmes articles", en_vigueur: 2023-09-01, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
   - {id: LEGIARTI000047909955, article: "même annexe, article 45, I bis et I ter, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
   nee_de: LEGIARTI000029150159
   bornes:
@@ -141,8 +141,8 @@ versions:
 - id: tables_de_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 9, 9-1 et 45, I, I bis et I ter, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
-  - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06}
+  - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 9, 9-1 et 45, I, I bis et I ter, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "pour les assurés remplissant les conditions de liquidation de la pension avant le 1er janvier 2025"}
+  - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06, citation: "pour les assurés remplissant les conditions de liquidation de la pension avant le 1er janvier 2025"}
   nee_de: LEGIARTI000047909955
   bornes:
     ouverture_du_droit: [2025-01-01, null]

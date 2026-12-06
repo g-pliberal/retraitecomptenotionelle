@@ -75,8 +75,8 @@ versions:
 - id: loi_1987
   statut: lue
   textes:
-  - {id: LEGIARTI000006742652, article: L. 353-5, en_vigueur: 1988-01-01}
-  - {id: LEGIARTI000006742653, article: L. 353-5, en_vigueur: 1990-01-25}
+  - {id: LEGIARTI000006742652, article: L. 353-5, en_vigueur: 1988-01-01, citation: "en cas de remariage ou de vie maritale"}
+  - {id: LEGIARTI000006742653, article: L. 353-5, en_vigueur: 1990-01-25, citation: "en cas de remariage ou de vie maritale"}
   - {id: LEGIARTI000006749456, article: R. 353-9, en_vigueur: 1988-05-08}
   - {id: LEGIARTI000006749457, article: R. 353-9, en_vigueur: 1990-11-30}
   - {id: LEGIARTI000006749416, article: R. 353-10, en_vigueur: 1988-05-08}

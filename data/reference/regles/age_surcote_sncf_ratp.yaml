@@ -31,8 +31,8 @@ versions:
     trimestres « effectués après le 1er juillet 2008 »
   fiabilite: haute, la surcote des deux décrets ne pouvant rien compter avant cette date
   textes:
-  - {id: LEGIARTI000019108313, article: "décret n° 2008-639 (SNCF), article 13, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000019104847, article: "décret n° 2008-637 (RATP), article 24, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
+  - {id: LEGIARTI000019108313, article: "décret n° 2008-639 (SNCF), article 13, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "effectués après le 1er juillet 2008"}
+  - {id: LEGIARTI000019104847, article: "décret n° 2008-637 (RATP), article 24, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "effectués après le 1er juillet 2008"}
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:
@@ -45,10 +45,10 @@ versions:
 - id: soixante_ans
   statut: lue
   textes:
-  - {id: LEGIARTI000019108313, article: "décret n° 2008-639 (SNCF), article 13, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085562, article: "même article", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000019104847, article: "décret n° 2008-637 (RATP), article 24, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085589, article: "même article", en_vigueur: 2009-01-01}
+  - {id: LEGIARTI000019108313, article: "décret n° 2008-639 (SNCF), article 13, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Lorsque la durée d'assurance, définie au III ci-après, est supérieure au nombre de trimestres nécessaires pour obtenir le pourcentage maximum de la pension mentionné à l'article 12, sans être inférieure à cent soixante trimestres, et que l'agent a atteint l'âge de soixante ans, un coefficient de majoration s'applique"}
+  - {id: LEGIARTI000020085562, article: "même article", en_vigueur: 2009-01-01, citation: "Lorsque la durée d'assurance, définie au III ci-après, est supérieure au nombre de trimestres nécessaires pour obtenir le pourcentage maximum de la pension mentionné à l'article 12, sans être inférieure à cent soixante trimestres, et que l'agent a atteint l'âge de soixante ans, un coefficient de majoration s'applique"}
+  - {id: LEGIARTI000019104847, article: "décret n° 2008-637 (RATP), article 24, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "celui prévu pour les fonctionnaires de l'Etat en application du III de l'article L. 14 du code des pensions civiles et militaires de retraite"}
+  - {id: LEGIARTI000020085589, article: "même article", en_vigueur: 2009-01-01, citation: "celui prévu pour les fonctionnaires de l'Etat en application du III de l'article L. 14 du code des pensions civiles et militaires de retraite"}
   nee_de: LEGIARTI000019108313
   bornes:
     liquidation.date_effet: [2008-07-01, 2011-03-21]
@@ -131,7 +131,7 @@ versions:
   - {id: LEGIARTI000054622824, article: "même article", en_vigueur: 2026-08-07}
   - {id: LEGIARTI000047913991, article: "décret n° 2008-637 (RATP), article 6, II, 4° : soixante-quatre ans, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
   - {id: LEGIARTI000047914227, article: "décret n° 2008-637, article 24, II et IV", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
-  - {id: LEGIARTI000047914257, article: "décret n° 2008-637, article 51-1, II, 3°", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
+  - {id: LEGIARTI000047914257, article: "décret n° 2008-637, article 51-1, II, 3°", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "L'âge d'ouverture du droit à pension de soixante-quatre ans mentionné au 4° du II de l'article 6 s'applique aux agents nés à compter du 1er janvier 1970"}
   nee_de: LEGIARTI000048240186
   bornes:
     liquidation.date_effet: [2025-01-01, null]

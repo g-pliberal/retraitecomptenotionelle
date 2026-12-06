@@ -105,7 +105,7 @@ versions:
   textes:
   - {id: LEGIARTI000006766767, article: "décret n° 65-836, article 19", en_vigueur: 1979-01-05}
   - {id: LEGIARTI000006766772, article: "décret n° 65-836, article 21", en_vigueur: 1979-01-05}
-  - {id: LEGIARTI000006766763, article: "décret n° 65-836, article 16", en_vigueur: 1982-01-01}
+  - {id: LEGIARTI000006766763, article: "décret n° 65-836, article 16", en_vigueur: 1982-01-01, citation: "Les veuves des tributaires de la présente loi ont droit à une pension égale à 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir au jour de son décès"}
   - {id: LEGIARTI000006766769, article: "décret n° 65-836, article 20", en_vigueur: 1965-10-02}
   - {id: LEGIARTI000006766768, article: "décret n° 65-836, article 19", en_vigueur: 1985-03-10}
   - {id: LEGIARTI000006766770, article: "décret n° 65-836, article 20", en_vigueur: 1985-03-10}
@@ -141,13 +141,13 @@ versions:
 - id: conjoints_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006781501, article: "décret n° 2004-1056, article 25", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006781501, article: "décret n° 2004-1056, article 25", en_vigueur: 2004-01-01, citation: "Les conjoints ont droit à une pension égale à 50 % de la pension obtenue par l'intéressé ou qu'il aurait pu obtenir au jour du décès"}
   - {id: LEGIARTI000006781502, article: "décret n° 2004-1056, article 26", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006781505, article: "décret n° 2004-1056, article 29", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006781506, article: "décret n° 2004-1056, article 30", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006781507, article: "décret n° 2004-1056, article 31", en_vigueur: 2004-01-01}
   - {id: LEGIARTI000006781509, article: "décret n° 2004-1056, article 32", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000029134298, article: "décret n° 2004-1056, article 25", en_vigueur: 2014-06-26}
+  - {id: LEGIARTI000029134298, article: "décret n° 2004-1056, article 25", en_vigueur: 2014-06-26, citation: "Les conjoints ont droit à une pension égale à 50 % de la pension obtenue par l'intéressé ou qu'il aurait pu obtenir au jour du décès"}
   - {id: LEGIARTI000029134302, article: "décret n° 2004-1056, article 32", en_vigueur: 2014-06-26}
   - {id: LEGIARTI000030188546, article: "décret n° 2004-1056, article 29", en_vigueur: 2015-02-04}
   - {id: LEGIARTI000030188543, article: "décret n° 2004-1056, article 32", en_vigueur: 2015-02-04}

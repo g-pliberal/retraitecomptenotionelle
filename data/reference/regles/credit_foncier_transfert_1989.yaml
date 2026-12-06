@@ -47,8 +47,8 @@ versions:
 - id: rentes_de_transfert
   statut: lue
   textes:
-  - {id: LEGIARTI000006756499, article: "loi n° 89-18 du 13 janvier 1989, article 13", en_vigueur: 1989-01-14}
-  - {id: LEGIARTI000006774339, article: "décret n° 89-157 du 8 mars 1989, article 1er", en_vigueur: 1989-03-10}
+  - {id: LEGIARTI000006756499, article: "loi n° 89-18 du 13 janvier 1989, article 13", en_vigueur: 1989-01-14, citation: "A compter du 1er janvier 1989, les salariés du Crédit foncier de France sont affiliés au régime général de sécurité sociale pour l'ensemble des risques"}
+  - {id: LEGIARTI000006774339, article: "décret n° 89-157 du 8 mars 1989, article 1er", en_vigueur: 1989-03-10, citation: "égal à 30 p. 100 du salaire plafond moyen"}
   - {id: LEGIARTI000006774340, article: "décret n° 89-157, article 2", en_vigueur: 1989-03-10}
   - {id: LEGIARTI000006774341, article: "décret n° 89-157, article 3", en_vigueur: 1989-03-10}
   - {id: LEGIARTI000006774342, article: "décret n° 89-157, article 4", en_vigueur: 1989-03-10}

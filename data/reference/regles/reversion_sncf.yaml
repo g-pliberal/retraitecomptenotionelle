@@ -69,23 +69,23 @@ versions:
 - id: conjoints_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019108265, article: "décret n° 2008-639, article 18", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000029165237, article: "décret n° 2008-639, article 18", en_vigueur: 2014-06-29}
-  - {id: LEGIARTI000045021301, article: "décret n° 2008-639, article 18", en_vigueur: 2022-01-02}
-  - {id: LEGIARTI000019108270, article: "décret n° 2008-639, article 19", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000020085560, article: "décret n° 2008-639, article 19", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000019108266, article: "décret n° 2008-639, article 20", en_vigueur: 2008-07-01}
+  - {id: LEGIARTI000019108265, article: "décret n° 2008-639, article 18", en_vigueur: 2008-07-01, citation: "Les pensions de conjoints ou d'ex-conjoints sont, le cas échéant, majorées dans les conditions fixées à l'article 16"}
+  - {id: LEGIARTI000029165237, article: "décret n° 2008-639, article 18", en_vigueur: 2014-06-29, citation: "Les pensions de conjoints ou d'ex-conjoints sont, le cas échéant, majorées dans les conditions fixées à l'article 16"}
+  - {id: LEGIARTI000045021301, article: "décret n° 2008-639, article 18", en_vigueur: 2022-01-02, citation: "Les pensions de conjoints ou d'ex-conjoints sont, le cas échéant, majorées dans les conditions fixées à l'article 16"}
+  - {id: LEGIARTI000019108270, article: "décret n° 2008-639, article 19", en_vigueur: 2008-07-01, citation: "si la durée de son mariage avec l'agent atteignait au moins deux ans le jour de la cessation des fonctions de ce dernier ou, lorsque cette condition n'est pas remplie, si la durée du mariage [...] atteignait au moins quatre ans au moment du décès du retraité, cette durée étant ramenée à deux ans s'il existe un ou plusieurs enfants issus du mariage"}
+  - {id: LEGIARTI000020085560, article: "décret n° 2008-639, article 19", en_vigueur: 2009-01-01, citation: "si la durée de son mariage avec l'agent atteignait au moins deux ans le jour de la cessation des fonctions de ce dernier ou, lorsque cette condition n'est pas remplie, si la durée du mariage [...] atteignait au moins quatre ans au moment du décès du retraité, cette durée étant ramenée à deux ans s'il existe un ou plusieurs enfants issus du mariage"}
+  - {id: LEGIARTI000019108266, article: "décret n° 2008-639, article 20", en_vigueur: 2008-07-01, citation: "tant qu'il existe un ayant droit, égale à la moitié de ladite pension"}
   - {id: LEGIARTI000019108271, article: "décret n° 2008-639, article 21", en_vigueur: 2008-07-01}
   - {id: LEGIARTI000019108267, article: "décret n° 2008-639, article 22", en_vigueur: 2008-07-01}
   - {id: LEGIARTI000030597108, article: "décret n° 2008-639, article 22", en_vigueur: 2016-01-01}
   - {id: LEGIARTI000019108268, article: "décret n° 2008-639, article 23", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000019108272, article: "décret n° 2008-639, article 31", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000019108319, article: "décret n° 2008-639, article 15", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000030598853, article: "décret n° 2008-639, article 15", en_vigueur: 2015-05-18}
-  - {id: LEGIARTI000023733127, article: "décret n° 2008-639, article 15", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000045021306, article: "décret n° 2008-639, article 15", en_vigueur: 2022-01-02}
-  - {id: LEGIARTI000048240197, article: "décret n° 2008-639, article 15", en_vigueur: 2023-10-22}
-  - {id: LEGIARTI000048896995, article: "décret n° 2008-639, article 15", en_vigueur: 2024-01-07}
+  - {id: LEGIARTI000019108272, article: "décret n° 2008-639, article 31", en_vigueur: 2008-07-01, citation: "Le conjoint survivant qui se remarie perçoit, sans revalorisation ultérieure, la pension dont il bénéficiait antérieurement à son nouvel état"}
+  - {id: LEGIARTI000019108319, article: "décret n° 2008-639, article 15", en_vigueur: 2008-07-01, citation: "Le montant du minimum de pension est égal à 3 367,02 € par trimestre à compter du 1er juillet 2008 et à 3 379,38 € par trimestre à compter du 1er décembre 2008"}
+  - {id: LEGIARTI000030598853, article: "décret n° 2008-639, article 15", en_vigueur: 2015-05-18, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
+  - {id: LEGIARTI000023733127, article: "décret n° 2008-639, article 15", en_vigueur: 2017-01-01, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
+  - {id: LEGIARTI000045021306, article: "décret n° 2008-639, article 15", en_vigueur: 2022-01-02, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
+  - {id: LEGIARTI000048240197, article: "décret n° 2008-639, article 15", en_vigueur: 2023-10-22, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
+  - {id: LEGIARTI000048896995, article: "décret n° 2008-639, article 15", en_vigueur: 2024-01-07, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
   - {id: LEGIARTI000019108274, article: "décret n° 2008-639, article 30", en_vigueur: 2008-07-01}
   - {id: LEGIARTI000020085578, article: "décret n° 2008-639, article 30", en_vigueur: 2009-01-01}
   - {id: LEGIARTI000029165205, article: "décret n° 2008-639, article 30", en_vigueur: 2014-06-29}
@@ -151,7 +151,7 @@ versions:
 - id: minimum_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019108265, article: "décret n° 2008-639, article 18", en_vigueur: 2008-07-01}
+  - {id: LEGIARTI000019108265, article: "décret n° 2008-639, article 18", en_vigueur: 2008-07-01, citation: "est portée à 51,3 % de ce montant au 1er juillet 2008"}
   nee_de: LEGIARTI000019108265
   exception_de: conjoints_2008
   bornes:
@@ -176,7 +176,7 @@ versions:
 - id: minimum_2009
   statut: lue
   textes:
-  - {id: LEGIARTI000019108265, article: "décret n° 2008-639, article 18", en_vigueur: 2008-07-01}
+  - {id: LEGIARTI000019108265, article: "décret n° 2008-639, article 18", en_vigueur: 2008-07-01, citation: "à 52,7 % de ce montant au 1er juillet 2009"}
   nee_de: LEGIARTI000019108265
   exception_de: conjoints_2008
   bornes:

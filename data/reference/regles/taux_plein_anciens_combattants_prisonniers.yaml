@@ -121,7 +121,7 @@ versions:
 - id: article_d_351_2
   statut: lue
   textes:
-  - {id: LEGIARTI000006736530, article: D. 351-2, en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006736530, article: D. 351-2, en_vigueur: 1985-12-21, citation: "Bénéficient du \" taux plein \" même s'ils ne justifient pas de la durée requise d'assurance [...] les anciens prisonniers de guerre ou les anciens combattants titulaires de la carte du combattant, lorsque, sur leur demande, leur pension est liquidée avant l'âge de soixante-cinq ans et à partir de"}
   - {id: LEGIARTI000006742632, article: L. 351-8, en_vigueur: 1985-12-21}
   nee_de: LEGIARTI000006736530
   bornes:
@@ -182,7 +182,7 @@ versions:
 - id: decret_du_7_juillet_2024
   statut: lue
   textes:
-  - {id: LEGIARTI000049917724, article: D. 351-2, en_vigueur: 2024-07-09}
+  - {id: LEGIARTI000049917724, article: D. 351-2, en_vigueur: 2024-07-09, citation: "à compter du lendemain de la publication dudit décret, soit le 8 juillet 2024"}
   - {id: LEGIARTI000051289852, article: L. 351-8, en_vigueur: 2025-02-28}
   nee_de: LEGIARTI000049917724
   bornes:

@@ -31,8 +31,8 @@ versions:
 - id: avantages_d_avant_1973
   statut: lue
   textes:
-  - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01, citation: "postérieures au 31 décembre 1972"}
+  - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21, citation: "postérieures au 31 décembre 1972"}
   - id: LEGIARTI000006763983
     article: "décret n° 66-248 du 31 mars 1966, article 21"
     en_vigueur: 1966-04-22
@@ -253,14 +253,14 @@ versions:
       la part des revenus qui n'excèdent pas le tiers du plafond visé à l'article
       L. 663-9 du code de la sécurité sociale ; 1,82 p. 100 de la part des revenus
       comprise entre le tiers et le montant dudit plafond. »
-  - {id: LEGIARTI000006766001, article: "décret n° 78-206, article 1er", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01}
+  - {id: LEGIARTI000006766001, article: "décret n° 78-206, article 1er", en_vigueur: 1978-01-01, citation: "un régime complémentaire obligatoire d'assurance vieillesse en faveur des conjoints coexistants et survivants"}
+  - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01, citation: "au titre des périodes d'assurance ou périodes assimilées postérieures au 31 décembre 1972, les avantages qui résultaient des dispositions législatives et réglementaires en vigueur à cette date, sous déduction, le cas échéant, des prestations du régime de base"}
   - {id: LEGIARTI000006766003, article: "décret n° 78-206, article 3", en_vigueur: 1978-01-01}
   - {id: LEGIARTI000006766007, article: "décret n° 78-206, article 5", en_vigueur: 1978-01-01}
   - {id: LEGIARTI000006766008, article: "décret n° 78-206, article 6", en_vigueur: 1978-01-01}
   - {id: LEGIARTI000006766010, article: "décret n° 78-206, article 8", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006738054, article: "D. 635-32 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006738054, article: "D. 635-32 CSS", en_vigueur: 1985-12-21, citation: "un régime complémentaire obligatoire d'assurance vieillesse en faveur des conjoints coexistants et survivants"}
+  - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21, citation: "au titre des périodes d'assurance ou périodes assimilées postérieures au 31 décembre 1972, les avantages qui résultaient des dispositions législatives et réglementaires en vigueur à cette date, sous déduction, le cas échéant, des prestations du régime de base"}
   - {id: LEGIARTI000006738057, article: "D. 635-35 CSS", en_vigueur: 1985-12-21}
   - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21}
   - {id: LEGIARTI000006738060, article: "D. 635-37 CSS", en_vigueur: 1985-12-21}
@@ -304,7 +304,7 @@ versions:
 - id: un_et_demi_et_trois_et_demi
   statut: lue
   textes:
-  - {id: LEGIARTI000006738096, article: "D. 635-36 CSS", en_vigueur: 1998-01-01}
+  - {id: LEGIARTI000006738096, article: "D. 635-36 CSS", en_vigueur: 1998-01-01, citation: "1,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond"}
   - id: JORFARTI000001807581
     article: "décret n° 97-1247 du 29 décembre 1997, article 2"
     citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1998. »"
@@ -326,7 +326,7 @@ versions:
 - id: deux_et_demi_et_trois_quatre_vingt_quinze
   statut: lue
   textes:
-  - {id: LEGIARTI000006738097, article: "D. 635-36 CSS", en_vigueur: 1999-01-01}
+  - {id: LEGIARTI000006738097, article: "D. 635-36 CSS", en_vigueur: 1999-01-01, citation: "2,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond"}
   - id: JORFARTI000001235708
     article: "décret n° 98-1215 du 29 décembre 1998, article 2"
     citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1999. »"

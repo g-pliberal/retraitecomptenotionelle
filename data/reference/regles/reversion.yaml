@@ -463,7 +463,7 @@ versions:
 - id: abattement_2005
   statut: lue
   textes:
-  - {id: LEGIARTI000006749454, article: R. 353-1, en_vigueur: 2004-12-30}
+  - {id: LEGIARTI000006749454, article: R. 353-1, en_vigueur: 2004-12-30, citation: "font l'objet d'un abattement de 30 % s'il est âgé de 55 ans ou plus"}
   - {id: LEGIARTI000006736552, article: D. 353-1-1, en_vigueur: 2004-08-25}
   - {id: LEGIARTI000006781420, article: "décret n° 2004-858, article 24", en_vigueur: 2004-12-30}
   - {id: LEGIARTI000006749413, article: R. 353-6, en_vigueur: 1985-12-21}

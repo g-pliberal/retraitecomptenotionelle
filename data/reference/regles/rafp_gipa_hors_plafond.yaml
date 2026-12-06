@@ -42,7 +42,7 @@ versions:
 - id: gipa
   statut: lue
   textes:
-  - {id: LEGIARTI000019492450, article: "décret n° 2008-964, article 1er", en_vigueur: 2008-09-18}
+  - {id: LEGIARTI000019492450, article: "décret n° 2008-964, article 1er", en_vigueur: 2008-09-18, citation: "fait partie des éléments de rémunération soumis à cotisations"}
   - {id: LEGIARTI000019492448, article: "décret n° 2008-964, article 2", en_vigueur: 2008-09-18}
   - {id: LEGIARTI000028892713, article: "décret n° 2014-452, article 1er", en_vigueur: 2014-05-05}
   nee_de: LEGIARTI000019492450

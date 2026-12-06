@@ -37,9 +37,9 @@ versions:
 - id: elements_indexes
   statut: lue
   textes:
-  - {id: LEGIARTI000048805651, article: "loi n° 2003-775, article 76 bis", en_vigueur: 2023-12-31}
-  - {id: LEGIARTI000049421934, article: "décret n° 2004-569, article 15-1", en_vigueur: 2024-04-17}
-  - {id: LEGIARTI000049421936, article: "décret n° 2004-569, article 15-2", en_vigueur: 2024-04-17}
+  - {id: LEGIARTI000048805651, article: "loi n° 2003-775, article 76 bis", en_vigueur: 2023-12-31, citation: "l'ensemble des éléments de rémunération afférents à leur affectation dans ces territoires et indexés sur leur traitement indiciaire"}
+  - {id: LEGIARTI000049421934, article: "décret n° 2004-569, article 15-1", en_vigueur: 2024-04-17, citation: "à peine de forclusion, dans un délai de deux mois suivant sa prise de poste"}
+  - {id: LEGIARTI000049421936, article: "décret n° 2004-569, article 15-2", en_vigueur: 2024-04-17, citation: "réparti à parts égales entre l'employeur et le bénéficiaire"}
   - {id: LEGIARTI000049419467, article: "décret n° 2024-348, article 2", en_vigueur: 2024-04-17}
   nee_de: LEGIARTI000048805651
   bornes:
@@ -65,8 +65,8 @@ versions:
 - id: majorations_mensuelles
   statut: lue
   textes:
-  - {id: LEGIARTI000051202149, article: "loi n° 2003-775, article 76 bis", en_vigueur: 2025-02-16}
-  - {id: LEGIARTI000053548472, article: "loi n° 2003-775, article 76 bis", en_vigueur: 2026-02-21}
+  - {id: LEGIARTI000051202149, article: "loi n° 2003-775, article 76 bis", en_vigueur: 2025-02-16, citation: "les indemnités spécifiques à leur affectation dans ces territoires, versées mensuellement et correspondant à une majoration de leur traitement ou de leur solde"}
+  - {id: LEGIARTI000053548472, article: "loi n° 2003-775, article 76 bis", en_vigueur: 2026-02-21, citation: "les indemnités spécifiques à leur affectation dans ces territoires, versées mensuellement et correspondant à une majoration de leur traitement ou de leur solde"}
   - {id: LEGIARTI000053194296, article: "décret n° 2024-839, article 3-1", en_vigueur: 2025-12-28}
   nee_de: LEGIARTI000051202149
   bornes:

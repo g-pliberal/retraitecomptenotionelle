@@ -85,10 +85,10 @@ versions:
 - id: valeur_fixee_par_decret
   statut: lue
   textes:
-  - {id: LEGIARTI000006743785, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2004-01-01, publie_le: 2003-08-22}
-  - {id: LEGIARTI000006738137, article: "code de la sécurité sociale, D. 643-1, dernier alinéa", en_vigueur: 2004-01-01, publie_le: 2004-05-29}
-  - {id: LEGIARTI000006738138, article: "code de la sécurité sociale, D. 643-1, dernier alinéa", en_vigueur: 2005-08-24, publie_le: 2005-08-24}
-  - {id: LEGIARTI000006244142, article: "décret n° 2005-1004 du 22 août 2005, article 4", en_vigueur: 2005-08-24, publie_le: 2005-08-24}
+  - {id: LEGIARTI000006743785, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2004-01-01, publie_le: 2003-08-22, citation: "Le montant de la pension servie par le régime d'assurance vieillesse de base des professions libérales est obtenu par le produit du nombre total de points porté au compte de l'intéressé par la valeur de service du point. La valeur de service du point est fixée par décret, après avis de la Caisse nationale d'assurance vieillesse des professions libérales, en fonction de l'équilibre des produits et des charges du régime"}
+  - {id: LEGIARTI000006738137, article: "code de la sécurité sociale, D. 643-1, dernier alinéa", en_vigueur: 2004-01-01, publie_le: 2004-05-29, citation: "La valeur de service du point est égale à 0,484 Euros"}
+  - {id: LEGIARTI000006738138, article: "code de la sécurité sociale, D. 643-1, dernier alinéa", en_vigueur: 2005-08-24, publie_le: 2005-08-24, citation: "à 0,493 euros pour les prestations servies au titre de l'année 2005"}
+  - {id: LEGIARTI000006244142, article: "décret n° 2005-1004 du 22 août 2005, article 4", en_vigueur: 2005-08-24, publie_le: 2005-08-24, citation: "Pour les années 2006, 2007 et 2008, la valeur de service du point [...] est revalorisée d'un coefficient qui ne peut être inférieur à celui prévu à l'article L. 161-23-1 [...] pour les pensions de vieillesse du régime général"}
   nee_de: LEGIARTI000006743785
   bornes:
     liquidation.date_effet: [2004-01-01, 2008-12-19]
@@ -117,8 +117,8 @@ versions:
   textes:
   - {id: LEGIARTI000019959482, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2008-12-19, publie_le: 2008-12-18}
   - {id: LEGIARTI000021537907, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2009-12-28}
-  - {id: LEGIARTI000019959486, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2008-12-19}
-  - {id: LEGIARTI000023025187, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2010-11-11}
+  - {id: LEGIARTI000019959486, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2008-12-19, citation: "au 1er avril de chaque année"}
+  - {id: LEGIARTI000023025187, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2010-11-11, citation: "au 1er avril de chaque année"}
   - {id: LEGIARTI000028498366, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2014-01-22}
   - {id: LEGIARTI000031688460, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2015-12-23}
   - {id: LEGIARTI000036393194, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2018-01-01}

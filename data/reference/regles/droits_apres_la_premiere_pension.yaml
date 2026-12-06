@@ -97,7 +97,7 @@ versions:
   textes:
   - {id: JORFARTI000028493657, article: "loi n° 2014-40 du 20 janvier 2014, article 19",
      publie_le: 2014-01-21}
-  - {id: LEGIARTI000028496884, article: "L. 161-22-1 A CSS", en_vigueur: 2014-01-22}
+  - {id: LEGIARTI000028496884, article: "L. 161-22-1 A CSS", en_vigueur: 2014-01-22, citation: "La reprise d'activité par le bénéficiaire d'une pension de vieillesse personnelle servie par un régime de retraite de base légalement obligatoire n'ouvre droit à aucun avantage de vieillesse, de droit direct ou dérivé, auprès d'aucun régime légal ou rendu légalement obligatoire d'assurance vieillesse, de base ou complémentaire"}
   nee_de: JORFARTI000028493657
   bornes:
     liquidation.premiere_pension_de_base: [2015-01-01, 2027-01-01]
@@ -125,7 +125,7 @@ versions:
   textes:
   - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26",
      publie_le: 2023-04-15}
-  - {id: LEGIARTI000047453688, article: "L. 161-22-1 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047453688, article: "L. 161-22-1 CSS", en_vigueur: 2023-09-01, citation: "La reprise ou la poursuite d'une activité professionnelle par le bénéficiaire d'une pension de vieillesse personnelle servie par un régime de retraite de base légalement obligatoire n'ouvre droit à aucun avantage de vieillesse"}
   - {id: LEGIARTI000047450790, article: "L. 161-22-1-1 CSS", en_vigueur: 2023-09-01}
   nee_de: JORFARTI000047445113
   bornes:
@@ -156,8 +156,8 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000053279754, article: "L. 161-22-1 CSS", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000053279758, article: "L. 161-22-1-2 CSS", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31}
+  - {id: LEGIARTI000053279758, article: "L. 161-22-1-2 CSS", en_vigueur: 2025-12-31, citation: "titulaires d'une pension militaire prévue à l'article L. 6"}
+  - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "à l'âge [...] prévu au 1° de l'article L. 351-8"}
   nee_de: LEGIARTI000053279758
   bornes:
     liquidation.premiere_pension_de_base: [2027-01-01, null]

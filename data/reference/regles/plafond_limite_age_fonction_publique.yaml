@@ -45,7 +45,7 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006451372, article: "loi du 18 août 1936, article 4", en_vigueur: 1986-12-26}
-  - {id: LEGIARTI000006450727, article: "loi n° 84-834, article 1-1", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006450727, article: "loi n° 84-834, article 1-1", en_vigueur: 2004-01-01, citation: "Sous réserve des droits au recul"}
   - {id: LEGIARTI000044425138, article: "L. 556-5 CGFP", en_vigueur: 2022-03-01}
   - {id: LEGIARTI000044425134, article: "L. 556-7 CGFP", en_vigueur: 2022-03-01}
   nee_de: LEGIARTI000006451372
@@ -64,7 +64,7 @@ versions:
 - id: soixante_dix_ans
   statut: lue
   textes:
-  - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14}
+  - {id: LEGIARTI000047452904, article: "L. 556-1 CGFP", en_vigueur: 2023-06-14, citation: "Le bénéfice cumulé de ce maintien en fonctions, des prolongations d'activité et des reculs de limite d'âge prévus aux articles L. 556-2 à L. 556-5 ne peut conduire le fonctionnaire à être maintenu en fonctions au delà de soixante-dix ans"}
   - {id: LEGIARTI000044425138, article: "L. 556-5 CGFP", en_vigueur: 2022-03-01}
   - {id: LEGIARTI000047452899, article: "L. 556-7 CGFP", en_vigueur: 2023-06-14}
   nee_de: LEGIARTI000047452904
