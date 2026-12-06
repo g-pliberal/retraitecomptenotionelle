@@ -43,7 +43,7 @@ VERSIONS_SANS_PREUVES = 229
 #: déclaration que rien ne trace. Hausse voulue de 148 à 154, le 5 décembre 2026 :
 #: la fiche ravgdt_allocation_viagere entre au paquet pour les points depuis 2005,
 #: ses six versions d'ancien format sans trace de lecture (sa note, historique).
-VERSIONS_LUES_SANS_TRACE = 125
+VERSIONS_LUES_SANS_TRACE = 81
 #: Les constantes du moteur qui sont du droit à migrer, datées ou non, et
 #: celles d'entre elles dont la fiche reste à désigner.
 CONSTANTES_A_MIGRER = 166
