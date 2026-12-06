@@ -61,6 +61,9 @@ versions:
   bornes:
     revenu.annee: [1963-01-01, 1990-10-24]
   contenu:
+    parametres:
+      # Q138, approximation déclarée : le barème de l'exercice 2005, ramené par les prix.
+      forme_empruntee_a_l_exercice: 2005
     financement: >-
       « des cotisations mises à la charge des gérants en fonctions et prélevées sur les
       remises allouées pour la vente des tabacs » et « une participation du fonds des
@@ -98,6 +101,9 @@ versions:
   bornes:
     revenu.annee: [1990-10-24, 2005-01-01]
   contenu:
+    parametres:
+      # Q138, approximation déclarée : le barème de l'exercice 2005, ramené par les prix.
+      forme_empruntee_a_l_exercice: 2005
     taux: >-
       « Le taux des cotisations à la charge des débitants est fixé à 2 % du montant des
       remises brutes allouées à ces gérants pour la vente des tabacs. Le taux de la
@@ -327,16 +333,17 @@ versions:
 approximations:
 - version: [taux_ministeriel_et_plafond_de_remises, deux_pour_cent_des_remises_brutes]
   ecart: >-
-    Avant l'exercice 2005, en attente d'un choix du propriétaire, le modèle convertit la seule
-    cotisation du gérant à 49 centimes de rente par euro revalorisé (rendements_points.csv,
-    ligne gerants_debits_tabac, niveau `estimee`), le rapport de la valeur de service à la
-    valeur d'achat de 2026, 2,42 / 4,94, comme si un point coûtait 4,94 € de cotisation ;
-    l'article 14 le fait coûter cent fois la valeur d'achat en remises corrigées. Depuis
-    l'exercice 2005, les points se comptent au texte (pointsTabac).
+    Avant l'exercice 2005, les tranches de remises de l'article 15 ne sont pas dans l'index
+    et aucun exemple chiffré n'est publié : le modèle compte ces exercices à la forme de
+    l'article 14 de 2005 (pointsTabac), ses tranches (8 100, 16 100, 38 800 €) et sa valeur
+    d'achat de 3,59 € ramenées à l'exercice par les prix, fiabilité moyenne (lot du 4
+    décembre 2026, Q138, retenu par les sources). La pratique de la caisse reste à confirmer
+    (question posée à la Caisse des dépôts). Jusqu'au 6 décembre 2026, ces exercices
+    étaient servis au rendement de la cotisation, 49 centimes de rente par euro.
   effet: >-
-    pour une gérante née en 1961, de 1995 à 2025 à 20 000 € de remises, partie à 65 ans :
-    5 029,21 € par an, dont 3 015,44 € pour les dix exercices de 1995 à 2004 et 2 013,77 €
-    pour les 832,14 points de 2005 à 2025
+    pour une gérante née en 1961, dix exercices de 1995 à 2004 à 20 000 € de remises,
+    partie à 65 ans en 2026 : rente entière de 1 103,62 € par an au lieu de 3 015,43 € au
+    rendement, servie aux 10/15 de l'article 16 (735,74 €)
 - version: [taux_ministeriel_et_plafond_de_remises, deux_pour_cent_des_remises_brutes,
     points_tabac_a_valeur_d_achat, taux_par_produit, taux_unique_decroissant]
   ecart: >-
@@ -387,7 +394,8 @@ code:
   parametres: >-
     regimes/gerants_debits_tabac.yaml : assiette, taux_cotisation_retraite, type_calcul,
     bareme_points, valeur_point_euros ; contenu.parametres de chaque version :
-    tranches_des_remises_euros, valeur_d_achat_par_exercice ;
+    tranches_des_remises_euros, valeur_d_achat_par_exercice,
+    forme_empruntee_a_l_exercice ;
     regimes/rendements_points.csv : gerants_debits_tabac
   tests: >-
     tests/test_ravgdt.py ; tests/temoins/simulations.json, les carrières du statut
@@ -401,6 +409,10 @@ code:
     l'exercice 2005, en attente d'un choix du propriétaire, acquerir convertit encore la
     cotisation par le rendement (rendements_points.csv, 0,49).
 historique:
+- >-
+  2026-12-06 — Q138 : les exercices d'avant 2005 se comptent à la forme de 2005, tranches
+  et valeur d'achat ramenées par les prix (pointsTabac) ; les lignes de cotisation de 1963
+  à 2005 portent bareme_points. La lecture retenue par les sources du lot du 4 décembre.
 - >-
   2026-12-05 — le moteur lit la fiche (bareme_points: ravgdt_remises_corrigees) : les points
   depuis l'exercice 2005 se comptent sur les remises corrigées, la version

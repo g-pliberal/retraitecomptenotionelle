@@ -255,15 +255,33 @@ def test_sous_sept_ans_ou_sous_trois_cents_points_un_capital_de_dix_annuites(
 @pytest.mark.rapide
 def test_les_points_d_avant_2005_entrent_au_prorata_des_quinziemes(simulateur):
     """Les quinzièmes de l'article 16 (rédaction de 2005) valent pour tout le compte,
-    les points d'avant l'exercice 2005 compris, que le modèle sert encore au rendement
-    de la cotisation : 10 exercices de 1995 à 2004 à 20 000 €, née en janvier 1961,
-    partie à 65 ans en 2026. Leur rente entière, au rendement, était de 3 015,43 € par
-    an avant cette règle ; elle est servie aux 10/15 : 2 010,29 €."""
+    les points d'avant l'exercice 2005 compris, comptés à la forme de 2005 (Q138) :
+    10 exercices de 1995 à 2004 à 20 000 €, née en janvier 1961, partie à 65 ans en
+    2026. Leur rente entière est de 1 103,62 € par an (3 015,43 € au rendement de la
+    cotisation, avant Q138) ; elle est servie aux 10/15 : 735,74 €."""
     pension = _pension_tabac(simulateur, _carriere(
         simulateur, {annee: 20_000.0 for annee in range(1995, 2005)}))
     assert "10/15" in pension.detail
-    assert pension.montant == pytest.approx(3_015.43 * 10 / 15, abs=0.01)
+    assert pension.montant == pytest.approx(1_103.62 * 10 / 15, abs=0.01)
     assert pension.capital is None
+
+
+@pytest.mark.rapide
+def test_les_points_d_avant_2005_se_comptent_a_la_forme_de_2005(simulateur):
+    """Le barème d'avant 2005 n'est pas lu (les tranches de l'article 15 manquent à
+    l'index, aucun exemple chiffré) : ses exercices se comptent à la forme de l'article
+    14 de 2005, tranches et valeur d'achat de 2005 ramenées à l'exercice par les prix
+    (lot du 4 décembre 2026, Q138, approximation déclarée). 10 exercices de 1995 à 2004
+    à 20 000 €, née en janvier 1961, partie à 65 ans en 2026 : servis 2,42 € le point,
+    aux 10/15 de l'article 16."""
+    prix = simulateur.macro.coefficient_prix
+    points = 0.0
+    for annee in range(1995, 2005):
+        k = prix(2005, annee)
+        points += k * _remises_corrigees(20_000.0 / k) / (100 * 3.59 * k)
+    pension = _pension_tabac(simulateur, _carriere(
+        simulateur, {annee: 20_000.0 for annee in range(1995, 2005)}))
+    assert pension.montant == pytest.approx(points * 2.42 * 10 / 15, abs=0.01)
 
 
 @pytest.mark.rapide
