@@ -2233,6 +2233,35 @@ def source_comptes_complementaires() -> dict[tuple, float]:
     return dict(sorted(valeurs.items()))
 
 
+#: Les deux blocs du compte d'une caisse en milliards d'euros de 2023, et leur
+#: poste : ce que la page « Les caisses » trace d'année en année (action 193).
+POSTES_COMPTES_EUROS: dict[str, str] = {
+    "Dépenses totales en milliards d'euros 2023": "depenses",
+    "Ressources totales en milliards d'euros 2023": "ressources",
+}
+
+
+def source_comptes_regimes() -> dict[tuple, float]:
+    """Les dépenses et les ressources de chaque régime, 2010-2070, en
+    milliards d'euros de 2023, au scénario de référence du COR de juin 2024.
+
+    Le pendant en euros de ``comptes_complementaires.csv``, pour toutes les
+    caisses du classeur, le régime général et la fonction publique d'État
+    compris. Les ressources comprennent les produits financiers et ce que
+    l'État verse à l'équilibre. L'année 2023 se recoupe aux comptes clos de la
+    Commission des comptes de la Sécurité sociale à moins d'un millième près
+    (``tests/test_page_caisses.py``).
+    """
+    valeurs: dict[tuple, float] = {}
+    for ligne in _cor_regimes()["valeurs"]:
+        regime = REGIMES_COR.get(ligne["regime"])
+        poste = POSTES_COMPTES_EUROS.get(ligne["bloc"])
+        if regime is None or poste is None or ligne["serie"] not in SERIES_DE_REFERENCE:
+            continue
+        valeurs[(str(ligne["annee"]), regime, poste)] = ligne["valeur"]
+    return dict(sorted(valeurs.items()))
+
+
 #: Les deux blocs du classeur du COR qui portent les effectifs de cotisants, et
 #: l'unité que chacun annonce. Le classeur écrit « en millions » sur dix-sept
 #: feuilles et « en milliers » sur trois — CRPCEN, CRPNPAC, FSPOEIE —, et la
@@ -8112,6 +8141,51 @@ CERTIFICATIONS = (
             "#    s'épuisent, un « besoin de financement » couvrant alors le solde.",
             "# 3. LA CNBF est d'un seul tenant, base et complémentaire.",
             "# 4. LES ANNÉES de départ varient : 2019 pour le RCI, 2023 pour la CNBF.",
+            "#",
+            "# Ne pas modifier à la main : les valeurs seraient écrasées au prochain",
+            "# scripts/verifier_donnees.py --appliquer.",
+        ),
+    ),
+    Certification(
+        nom="comptes_regimes",
+        chemin=REFERENCE / "regimes" / "comptes_regimes.csv",
+        cles=("annee", "regime", "poste"),
+        colonne="montant_md",
+        source=source_comptes_regimes,
+        origine="COR, compléments du rapport annuel de juin 2024, "
+                "projections détaillées par régime",
+        decimales=6,
+        tolerance=5.1e-7,
+        niveau="haute",
+        entete=(
+            "# Les dépenses et les ressources de chaque caisse, année par année, jusqu'en 2070",
+            "# source_id: cor_regimes",
+            "# unite: milliards d'euros constants de 2023",
+            "# fiabilite:",
+            "#   haute (2010-2070) : compléments du rapport annuel du COR de juin",
+            "#             2024, classeur des projections détaillées par régime,",
+            "#             scénario de référence ; recontrôlés par",
+            "#             scripts/verifier_donnees.py contre le classeur.",
+            "#",
+            "# À QUOI CETTE SÉRIE SERT",
+            "# ------------------------",
+            "# À la page « Les caisses » (action 193) : ce que chaque caisse",
+            "# encaisse et dépense, d'année en année. comptes_complementaires.csv",
+            "# en porte la part de PIB, pour les complémentaires seules.",
+            "#",
+            "# CE QU'IL FAUT SAVOIR AVANT DE S'EN SERVIR",
+            "# ------------------------------------------",
+            "# 1. LE MILLÉSIME : celui de juin 2024, le seul publié",
+            "#    (structure_financement.csv dit pourquoi) ; observé jusqu'en",
+            "#    2023, projeté au-delà, à législation inchangée.",
+            "# 2. DES EUROS DE 2023, non des euros courants : 2023 se recoupe aux",
+            "#    comptes clos de la Commission des comptes de la Sécurité sociale",
+            "#    (FPE 60,2 Md€, CNRACL 27,0 Md€ de charges vieillesse), les autres",
+            "#    années non.",
+            "# 3. LES RESSOURCES comprennent les produits financiers et ce que",
+            "#    l'État ou d'autres caisses versent à l'équilibre : là où elles",
+            "#    égalent les dépenses (FPE, SNCF, RATP), un tiers comble l'écart.",
+            "# 4. LA CNBF est d'un seul tenant, base et complémentaire.",
             "#",
             "# Ne pas modifier à la main : les valeurs seraient écrasées au prochain",
             "# scripts/verifier_donnees.py --appliquer.",

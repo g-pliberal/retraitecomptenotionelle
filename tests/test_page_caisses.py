@@ -314,6 +314,28 @@ def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
         assert len(d["annees"]) == len(d["cotisants"]) == len(d["retraites"]), ident
 
 
+def test_les_recettes_et_les_depenses_de_chaque_caisse_courent_de_2010_a_2070(caisses):
+    # Le COR de juin 2024 les donne en milliards d'euros de 2023 ; l'année
+    # 2023 se recoupe donc aux comptes clos que la Commission des comptes de
+    # la Sécurité sociale publie en millions d'euros courants (fiches de
+    # régime, « Tableau 1 • Données générales ») : fonction publique d'État,
+    # 60 220 de charges et autant de produits ; CNRACL, branche vieillesse,
+    # 26 963 de charges pour 24 440 de produits ; CNIEG, 8 629 pour 8 836 ;
+    # SNCF, branche vieillesse, 5 400 de charges.
+    attendus = {"fpe": (60.220, 60.220), "cnracl": (26.963, 24.440),
+                "cnieg": (8.629, 8.836), "sncf": (5.400, None)}
+    for ident, (depenses, ressources) in attendus.items():
+        comptes = caisses[ident]["comptes"]
+        i = comptes["annees"].index(2023)
+        assert comptes["depenses"][i] == pytest.approx(depenses, rel=5e-3), ident
+        if ressources is not None:
+            assert comptes["ressources"][i] == pytest.approx(ressources, rel=5e-3), ident
+    for ident, caisse in caisses.items():
+        comptes = caisse["comptes"]
+        assert comptes["annees"] == list(range(2010, 2071)), ident
+        assert len(comptes["depenses"]) == len(comptes["ressources"]) == 61, ident
+
+
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
     _, corps = rendre("/caisses")
