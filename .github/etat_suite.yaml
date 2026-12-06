@@ -1,18 +1,19 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: bd39171a9d6172f19f4b508aea3ec2816f3490e3
-date: 2026-12-06T16:22:49Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47670000684
+etat: rouge
+sources: 32f12919804977e158a67854a2064e41fccd646f
+date: 2026-12-06T20:02:39Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47692889444
+echecs:
+  - "FAILED tests/test_ecrans.py::test_les_reglages_de_l_affichage_suivent_le_lecteur_sur_les_neuf_pages - AssertionError: 1 écarts :"
 presomptions: vert
 durees:
-  fabrique: 267
-  suite: 508
-  tranche_1: 330
-  tranche_2: 444
-  tranche_3: 213
-  tranche_4: 508
-  garde: 390
+  fabrique: 588
+  suite: 631
+  tranche_1: 316
+  tranche_2: 598
+  tranche_3: 572
+  tranche_4: 631
+  garde: 266
 bouge:
-  temoins: 7 sur 1011
-  plus_grand_ecart: "statut_gerant_debit_tabac_1935, scénario 1 : 18 810 € → 14 586 € par an (−22,45 %)"
+  temoins: 0 sur 1011
