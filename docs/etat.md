@@ -40,16 +40,16 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
-| salariés du privé, régimes de base | 441 | 22 | 6 | 240 | 94 | 79 | 308 | 49 |
-| salariés du privé, complémentaires | 206 | 13 | 1 | 134 | 53 | 5 | 111 | 24 |
-| fonction publique | 325 | 13 | 17 | 184 | 93 | 18 | 218 | 37 |
-| artisans, commerçants et autres non-salariés | 262 | 20 | 4 | 160 | 58 | 20 | 177 | 46 |
-| régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 200 | 49 |
-| libéraux et avocats | 351 | 13 | 0 | 245 | 70 | 23 | 190 | 33 |
-| régimes spéciaux | 550 | 22 | 2 | 350 | 160 | 16 | 385 | 34 |
-| retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 16 | 13 |
+| salariés du privé, régimes de base | 441 | 22 | 6 | 240 | 94 | 79 | 319 | 49 |
+| salariés du privé, complémentaires | 206 | 13 | 1 | 134 | 53 | 5 | 129 | 24 |
+| fonction publique | 325 | 13 | 17 | 184 | 93 | 18 | 233 | 37 |
+| artisans, commerçants et autres non-salariés | 262 | 20 | 4 | 160 | 58 | 20 | 185 | 46 |
+| régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 205 | 49 |
+| libéraux et avocats | 351 | 13 | 0 | 245 | 70 | 23 | 243 | 33 |
+| régimes spéciaux | 550 | 22 | 2 | 350 | 160 | 16 | 437 | 34 |
+| retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1598 | 22 | 29 | 1025 | 402 | 120 | 1024 | 98 |
+| toute la carte | 1598 | 22 | 29 | 1025 | 402 | 120 | 1188 | 98 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1598 parties, 219 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
