@@ -3,8 +3,9 @@ id: enfants_ieg
 intitule: >-
   Trimestres des enfants au régime spécial des industries électriques et gazières :
   une bonification de services d'un an par enfant né avant le 1er juillet 2008 — et,
-  depuis le 21 mars 2011, avant la cessation d'activité dans les IEG —, doublée pour
-  le second d'une fratrie de deux, à l'agent qui a interrompu son activité deux mois ;
+  hors des pensions de juillet 2008 à mars 2011, avant la cessation d'activité dans les
+  IEG —, doublée pour le second d'une fratrie de deux, à l'agent qui a interrompu son
+  activité deux mois, réservée avant le 27 octobre 1981 aux mères de trois enfants ;
   pour les enfants nés depuis, aux agents féminins, une majoration de durée
   d'assurance de deux trimestres pour le premier enfant de la fratrie et de quatre
   pour les autres, comptée pour la décote et la surcote seulement.
@@ -27,23 +28,15 @@ dates_qui_decident:
 - enfant.naissance
 - liquidation.date_effet
 # Les versions forment un partage de ces deux dates (§ 4.1) : la date d'effet de la
-# pension sépare l'annexe de 1946 de celle de 2008, puis la rédaction du 21 mars 2011,
+# pension sépare le texte de 1946 de la circulaire de 1981, puis de l'annexe de 2008, puis la rédaction du 21 mars 2011,
 # qui borne la bonification à l'enfant né avant la cessation d'activité ; la naissance
 # de l'enfant sépare la bonification (article 12) de la majoration (article 14).
 # `contenu.parametres` est ce que le moteur lit (MajorationsPourEnfants, dans les
 # deux moteurs) : `trimestres_premier_enfant` vaut pour l'enfant né le premier,
 # `trimestres_second_de_deux` pour le second d'une fratrie de deux.
 versions:
-- id: avant_juillet_2008
-  statut: supposee
-  hypothese: >-
-    l'annexe 3 de 1946, seule rédaction de l'index jusqu'au 30 juin 2008, réserve la
-    « bonification d'âge et de service d'une année par enfant » aux « agents mères de
-    famille ayant eu trois enfants » ; la CNIEG décrit au COR (25 mai 2016) les
-    bonifications que la réforme a supprimées pour les enfants nés depuis le 1er
-    juillet 2008 — « 1 an par enfant et 2 ans pour le second enfant de la fratrie de
-    2 enfants » — : on prête aux pensions d'avant juillet 2008 la règle de l'article 12
-  fiabilite: faible
+- id: texte_de_1946
+  statut: lue
   textes:
   - id: LEGIARTI000006632496
     article: >-
@@ -54,9 +47,45 @@ versions:
       « Les agents mères de famille ayant eu trois enfants bénéficieront d'une
       bonification d'âge et de service d'une année par enfant. »
   bornes:
-    liquidation.date_effet: [null, 2008-07-01]
+    liquidation.date_effet: [null, 1981-10-27]
   contenu:
-    droit: 4 trimestres par enfant, 8 pour le second d'une fratrie de deux, en services et en durée
+    droit: >-
+      4 trimestres par enfant, en services et en durée, sans doublement du second de
+      deux, venu en 1981
+    beneficiaire: la mère de trois enfants au moins
+    parametres:
+      trimestres_par_enfant: 4
+      services_par_enfant: 4
+      beneficiaire: mere
+      enfants_minimum: 3
+      condition: tout_enfant
+      fiabilite: moyenne
+  exemples: aucun trouvé
+- id: circulaire_de_1981
+  statut: supposee
+  hypothese: >-
+    la caisse appliquait l'annexe de 1946 comme le dit la note 57 du statut annoté (CMCAS,
+    mise à jour du 9 juin 2007) sous le § 1 de l'article 3 : « Bonification d'une année
+    pour chaque enfant né avant la cessation d'activité (N. 81-35 du 27 octobre 1981 :
+    trois ans pour deux enfants) » ; la circulaire PERS N. 81-35, non publiée, n'a pas été
+    lue, et l'on prête la date de la circulaire à la date d'effet de la pension, et à la
+    même circulaire l'extension à la mère d'un ou deux enfants, que la note ne date pas
+  fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006632496
+    article: >-
+      statut national du personnel des industries électriques et gazières, annexe 3,
+      article 3, § 1, rédaction de 1946, que la circulaire interprète
+    en_vigueur: 1946-06-01
+    citation: >-
+      « Les agents mères de famille ayant eu trois enfants bénéficieront d'une
+      bonification d'âge et de service d'une année par enfant. »
+  bornes:
+    liquidation.date_effet: [1981-10-27, 2008-07-01]
+  contenu:
+    droit: >-
+      4 trimestres par enfant né avant la cessation d'activité, 8 pour le second d'une
+      fratrie de deux, en services et en durée
     beneficiaire: la mère
     parametres:
       trimestres_par_enfant: 4
@@ -64,8 +93,8 @@ versions:
       trimestres_second_de_deux: 8
       services_second_de_deux: 8
       beneficiaire: mere
-      condition: tout_enfant
-      fiabilite: estimee
+      condition: ne_avant_radiation
+      fiabilite: moyenne
   exemples: aucun trouvé
 - id: bonification_2008
   statut: lue
@@ -151,7 +180,7 @@ versions:
       fiabilite: moyenne
   exemples: aucun trouvé
 approximations:
-- version: [avant_juillet_2008, bonification_2008, bonification_2011]
+- version: [texte_de_1946, circulaire_de_1981, bonification_2008, bonification_2011]
   ecart: >-
     la bonification va à la mère, dont l'interruption d'activité est présumée par son
     congé de maternité ; le père qui a pris deux mois de congé n'en reçoit pas. La
@@ -159,12 +188,26 @@ approximations:
     « bonification d'âge » : cinquante-sept ans au lieu de soixante pour deux enfants,
     génération 1956, CNIEG au COR, 25 mai 2016), que le modèle ne porte pas
   effet: non mesuré
-- version: [bonification_2008, bonification_2011, majoration_article_14, avant_juillet_2008]
+- version: [bonification_2008, bonification_2011, majoration_article_14, circulaire_de_1981, texte_de_1946]
   ecart: >-
     la fratrie est faite des enfants nés avant la date d'effet de la pension, et le rang
     se lit à la date de naissance : des jumeaux premiers-nés comptent chacun pour le
     premier, et deux jumeaux seuls ne font pas de second ; en 2008, le second d'une
     fratrie de deux né après la cessation d'activité garde son doublement
+  effet: non mesuré
+- version: [texte_de_1946]
+  ecart: >-
+    le § 2 de l'article 3 donne, à la lettre, la bonification à « l'agent mère de
+    famille » partie avec une pension proportionnelle, sans les trois enfants du § 1 ;
+    le modèle suit le § 1 pour toute pension, faute de savoir comment la caisse lisait
+    le § 2
+  effet: non mesuré
+- version: [circulaire_de_1981]
+  ecart: >-
+    la mère de trois enfants dont deux seulement sont nés avant la cessation d'activité
+    reçoit quatre trimestres pour chacun d'eux : la fratrie compte les trois. La note de
+    la circulaire (« trois ans pour deux enfants ») pourrait se lire comme les seuls
+    enfants qui ouvrent la bonification, et donner huit au second
   effet: non mesuré
 - version: [majoration_article_14]
   ecart: >-
@@ -185,10 +228,10 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    L'annexe 3 telle que l'appliquait la caisse avant le 1er juillet 2008 : l'index ne
-    porte que la rédaction de 1946, qui réserve la bonification aux mères de trois
-    enfants ; la version avant_juillet_2008 suit la CNIEG, qui la décrit pour tout
-    enfant.
+    La circulaire PERS N. 81-35 du 27 octobre 1981, que la note 57 du statut annoté cite
+    sans la reproduire : sa date d'effet, et si c'est elle qui étend la bonification à
+    la mère d'un ou deux enfants, ou une décision plus ancienne. Avant elle, le texte
+    de 1946 seul est suivi : la mère de trois enfants au moins.
   lectures:
   - type: legifrance
     reference: >-
@@ -198,6 +241,22 @@ sources:
       ajoute « avant la cessation d'activité » et la réduction d'activité — et du 6
       août 2025 (LEGIARTI000052046924)
     date: 2025-08-06
+  - type: autre
+    reference: >-
+      Statut national du personnel des IEG annoté, « Dernière mise à jour : 9 juin
+      2007 », publié par les CMCAS, annexe 3, article 3, note 57 sous le § 1 : «
+      Bonification d'une année pour chaque enfant né avant la cessation d'activité (N.
+      81-35 du 27 octobre 1981 : trois ans pour deux enfants). » ; copie de l'extrait
+      dans le dossier du projet, architecture/ieg-bonification-des-meres/
+    date: 2026-12-06
+    url: https://portail-qualif.cmcas.com/wp-content/blogs.dir/51/files/StatutIEG.pdf
+  - type: autre
+    reference: >-
+      HALDE, délibération n° 2006-306 du 18 décembre 2006 : la CNIEG refuse à un père de
+      quatre enfants la « bonification d'ancienneté d'un an par enfant réservée aux
+      seuls agents féminins » par les § 1 et 2 de l'article 3 de l'annexe 3
+    date: 2006-12-18
+    url: https://juridique.defenseurdesdroits.fr/doc_num.php?explnum_id=1081
   - type: autre
     reference: >-
       CNIEG, page « Bonifications au titre des enfants », lue le 5 octobre 2026 (sans
@@ -238,7 +297,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
     trimestres_second_de_deux, services_second_de_deux, beneficiaire, condition,
-    fiabilite, trimestres_premier_enfant
+    fiabilite, trimestres_premier_enfant, enfants_minimum
   tests: [tests/test_priorite_enfants.py]
   moteur: >-
     MajorationsPourEnfants lit les versions de cette fiche, le rang de l'enfant et la
@@ -250,6 +309,13 @@ historique:
   doublement du second de deux, deux trimestres par enfant né depuis et non deux puis
   quatre, et, depuis le 1er septembre 2026, un trimestre de services que seuls le code
   des pensions, la CNRACL et le FSPOEIE accordent (décret n° 2026-699).
+- >-
+  2026-12-06 — la version d'avant juillet 2008 est coupée en deux (action 194) : le texte
+  de 1946, qui ne donne la bonification qu'aux mères de trois enfants, jusqu'au 26
+  octobre 1981 ; puis la circulaire N. 81-35, que cite le statut annoté de 2007, qui
+  la donne pour chaque enfant né avant la cessation d'activité, trois ans pour deux.
+  Le modèle donnait à toute mère un an par enfant, doublé pour le second de deux, à
+  toute date et même pour l'enfant né après le départ des IEG.
 effet: >-
   Toute mère agente des IEG : quatre trimestres de services par enfant né avant le 1er
   juillet 2008, et non avant 2004, huit pour le second de deux ; pour les enfants nés

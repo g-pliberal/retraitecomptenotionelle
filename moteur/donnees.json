@@ -228920,11 +228920,12 @@ null
 "dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
 "id":"enfants_ieg",
 "versions":[
+{"bornes":{"liquidation.date_effet":[null,"1981-10-27"]},"exception_de":null,"id":"texte_de_1946","parametres":{"beneficiaire":"mere","condition":"tout_enfant","enfants_minimum":3,"fiabilite":"moyenne","services_par_enfant":4,"trimestres_par_enfant":4},"texte":"LEGIARTI000006632496"},
 {
-"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},
+"bornes":{"liquidation.date_effet":["1981-10-27","2008-07-01"]},
 "exception_de":null,
-"id":"avant_juillet_2008",
-"parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"estimee","services_par_enfant":4,"services_second_de_deux":8,"trimestres_par_enfant":4,"trimestres_second_de_deux":8},
+"id":"circulaire_de_1981",
+"parametres":{"beneficiaire":"mere","condition":"ne_avant_radiation","fiabilite":"moyenne","services_par_enfant":4,"services_second_de_deux":8,"trimestres_par_enfant":4,"trimestres_second_de_deux":8},
 "texte":"LEGIARTI000006632496"
 },
 {

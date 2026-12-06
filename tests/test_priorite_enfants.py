@@ -254,6 +254,47 @@ def test_les_ieg_doublent_le_second_de_deux(simulateur):
     assert (seul.trimestres, seul.services) == (2, 0)
 
 
+def test_les_ieg_avant_1981_s_en_tiennent_au_texte_de_1946(simulateur):
+    """Annexe 3 de 1946, article 3, § 1 : « Les agents mères de famille ayant
+    eu trois enfants bénéficieront d'une bonification d'âge et de service
+    d'une année par enfant. » La mère de deux enfants partie en 1978 n'en a
+    pas ; celle de trois a un an pour chacun, sans doublement, venu en 1981."""
+    metiers = [("salarie_prive_non_cadre", 20), ("agent_ieg", 25)]
+    deux = _majoration(simulateur, 1918, metiers, 60,
+                       naissances=("1945-03-01", "1948-06-01"))
+    assert deux is None or "enfants_ieg" not in deux.dispositifs
+    trois = _majoration(simulateur, 1918, metiers, 60, enfants=3,
+                        naissances=("1945-03-01", "1948-06-01", "1950-01-01"))
+    assert (_seul(trois.dispositifs), trois.trimestres, trois.services) == (
+        "enfants_ieg", 4 + 4 + 4, 4 + 4 + 4)
+
+
+def test_les_ieg_de_1981_a_2008_l_enfant_ne_avant_la_cessation(simulateur):
+    """Circulaire PERS N. 81-35 du 27 octobre 1981, note 57 du statut annoté
+    (mise à jour du 9 juin 2007) : « Bonification d'une année pour chaque
+    enfant né avant la cessation d'activité (N. 81-35 du 27 octobre 1981 :
+    trois ans pour deux enfants). » Partie des IEG en 1983, la mère d'un
+    enfant né en 1986 n'a de bonification que pour l'aîné."""
+    metiers = [("salarie_prive_non_cadre", 20), ("agent_ieg", 22),
+               ("salarie_prive_non_cadre", 38)]
+    deux = _majoration(simulateur, 1945, metiers, 60,
+                       naissances=("1970-03-01", "1986-06-01"))
+    aine, cadet = deux.enfants
+    assert (aine.regime, aine.version, aine.trimestres) == ("ieg", "circulaire_de_1981", 4)
+    assert (cadet.regime, cadet.trimestres) == ("regime_general", 8)
+    # Le cadet, né après le départ, relève du régime général : ses huit
+    # trimestres sont ceux de L. 351-4, non de la circulaire.
+    # Partie en 1983, juste après la circulaire, la mère de deux enfants a
+    # déjà ses trois ans.
+    en_1983 = _majoration(simulateur, 1923, metiers[:2], 60,
+                          naissances=("1950-03-01", "1955-06-01"))
+    assert (_seul(en_1983.dispositifs), en_1983.trimestres, en_1983.services) == (
+        "enfants_ieg", 4 + 8, 4 + 8)
+    restee = _majoration(simulateur, 1945, metiers[:2], 60,
+                         naissances=("1970-03-01", "1975-06-01"))
+    assert (restee.trimestres, restee.services) == (4 + 8, 4 + 8)
+
+
 def test_la_crpcen_coupe_au_1er_juillet_2006(simulateur):
     """Décret n° 90-1215, article 92 : quatre trimestres au taux par enfant né
     avant le 1er juillet 2006, aux conditions de L. 12 b (I) ; pour les enfants
