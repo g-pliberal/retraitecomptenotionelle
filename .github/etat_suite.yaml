@@ -1,18 +1,17 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 20f69e5d91ed56171b82ab1c8d037c5be24d84dc
-date: 2026-12-05T21:11:06Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47567262458
+sources: 86ea1f280db4196e49721907a5f94f7170ca3344
+date: 2026-12-06T01:31:03Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47591743206
 presomptions: vert
 durees:
-  fabrique: 683
-  suite: 546
-  tranche_1: 354
-  tranche_2: 458
-  tranche_3: 389
-  tranche_4: 546
-  garde: 268
+  fabrique: 568
+  suite: 511
+  tranche_1: 409
+  tranche_2: 430
+  tranche_3: 372
+  tranche_4: 511
+  garde: 271
 bouge:
-  temoins: 1009 sur 1011
-  plus_grand_ecart: "statut_agent_chemins_fer_secondaires_1925, scénario 4 : 2 096 € → 3 837 € par an (+83,09 %)"
+  temoins: 0 sur 1011
