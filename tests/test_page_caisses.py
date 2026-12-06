@@ -344,6 +344,15 @@ def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
         assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
 
 
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_fiche_trace_ses_recettes_et_ses_depenses_dans_le_temps():
+    _, corps = rendre("/caisses")
+    for c in CAISSES:
+        fiche = html.unescape(_fiche(corps, c.ident))
+        assert "Recettes et dépenses, de 2010 à 2070" in fiche, c.ident
+        assert "milliards d'euros de 2023" in fiche, c.ident
+
+
 def _fiche(corps: str, ident: str) -> str:
     """La fiche d'une caisse, jusqu'à la suivante : ses graphiques portent
     chacun leur dépliant de données, qu'un premier ``</details>`` couperait."""

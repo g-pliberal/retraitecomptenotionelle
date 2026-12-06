@@ -3730,6 +3730,28 @@ function reservesDeLaCaisse(c) {
   );
 }
 
+/**
+ * Les recettes et les dépenses de la caisse, d'année en année (6 décembre
+ * 2026) : celles du COR de juin 2024, en milliards d'euros de 2023, observées
+ * jusqu'en 2023 puis projetées à législation inchangée. Les recettes
+ * comprennent ce que l'État ou d'autres caisses versent à l'équilibre.
+ */
+function comptesDeLaCaisse(c) {
+  const k = c.comptes;
+  if (!k || k.annees.length < 2) return "";
+  const plusGrand = Math.max(...k.depenses, ...k.ressources);
+  const decimales = plusGrand < 2 ? 2 : plusGrand < 20 ? 1 : 0;
+  const repere = k.annees[0] <= DERNIERE_ANNEE_OBSERVEE_COR ? DERNIERE_ANNEE_OBSERVEE_COR : null;
+  return g.graphique(
+    `Recettes et dépenses, de ${k.annees[0]} à ${k.annees[k.annees.length - 1]}`,
+    k.annees, [
+      new g.Serie("Recettes", k.ressources, "var(--actuel)"),
+      new g.Serie("Dépenses", k.depenses, "var(--liberal)"),
+    ], "milliards d'euros de 2023", false, decimales, true,
+    repere, repere ? "projection du COR" : "",
+  );
+}
+
 function ficheDeLaCaisse(ident, c) {
   const t = TEXTE_DES_CAISSES[ident];
   const reserves = c.reserves
@@ -3750,7 +3772,9 @@ function ficheDeLaCaisse(ident, c) {
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
     + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
     + question(6, "Combien de cotisants et de retraités, d'année en année",
-      demographieDeLaCaisse(c)), `caisse-${ident}`);
+      demographieDeLaCaisse(c))
+    + question(7, "Combien elle encaisse et dépense, d'année en année",
+      comptesDeLaCaisse(c)), `caisse-${ident}`);
 }
 
 function caissesDeRetraite(contexte) {
