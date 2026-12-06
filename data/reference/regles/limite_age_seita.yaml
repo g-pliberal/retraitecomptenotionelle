@@ -38,8 +38,20 @@ versions:
 - id: statut_de_1962
   statut: lue
   textes:
-  - {id: LEGIARTI000006324578, article: "décret n° 62-766, article 111", en_vigueur: 1962-07-11}
-  - {id: LEGIARTI000006324817, article: "décret n° 62-766, article 137", en_vigueur: 1995-02-02}
+  - id: LEGIARTI000006324578
+    article: décret n° 62-766, article 111
+    en_vigueur: 1962-07-11
+    citation: >-
+      « Tout agent atteignant la limite d'âge est obligatoirement retraité à compter du
+      premier jour du mois qui suit celui au cours duquel il atteint cette limite. La limite
+      d'âge est ainsi fixée : Soixante ans pour les agents féminins occupant un emploi
+      d'ouvrière. Soixante cinq ans pour tous les autres agents »
+  - id: LEGIARTI000006324817
+    article: décret n° 62-766, article 137
+    en_vigueur: 1995-02-02
+    citation: >-
+      « Aucun agent ne peut être maintenu en activité au-delà de la limite d'âge fixée pour
+      son emploi par le présent décret »
   nee_de: LEGIARTI000006324578
   bornes:
     age_atteint: [1962-07-11, null]

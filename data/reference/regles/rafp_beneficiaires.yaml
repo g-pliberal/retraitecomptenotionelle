@@ -34,10 +34,59 @@ versions:
 - id: fonctionnaires_magistrats_militaires
   statut: lue
   textes:
-  - {id: LEGIARTI000006758621, article: "loi n° 2003-775, article 76, II", en_vigueur: 2005-01-01, publie_le: 2003-08-22}
-  - {id: LEGIARTI000023096773, article: "loi n° 2003-775, article 76, II", en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000046874577, article: "loi n° 2003-775, article 76, II", en_vigueur: 2023-01-01}
-  - {id: LEGIARTI000048691415, article: "loi n° 2003-775, article 76, II", en_vigueur: 2024-09-01}
+  - id: LEGIARTI000006758621
+    article: loi n° 2003-775, article 76, II
+    en_vigueur: 2005-01-01
+    publie_le: 2003-08-22
+    citation: >-
+      « II. - Le bénéfice du régime est ouvert : 1° Aux fonctionnaires civils auxquels
+      s'appliquent les lois n° 83-634 du 13 juillet 1983 portant droits et obligations des
+      fonctionnaires et n° 84-16 du 11 janvier 1984 portant dispositions statutaires
+      relatives à la fonction publique de l'Etat, ainsi que les lois n° 84-53 du 26 janvier
+      1984 portant dispositions statutaires relatives à la fonction publique territoriale et
+      n° 86-33 du 9 janvier 1986 portant dispositions statutaires relatives à la fonction
+      publique hospitalière ; 2° Aux magistrats de l'ordre judiciaire ; 3° Aux militaires de
+      tous grades possédant le statut de militaire de carrière ou servant en vertu d'un
+      contrat ; 4° A leurs conjoints survivants ainsi qu'à leurs orphelins. »
+  - id: LEGIARTI000023096773
+    article: loi n° 2003-775, article 76, II
+    en_vigueur: 2011-07-01
+    citation: >-
+      « II.-Le bénéfice du régime est ouvert : 1° Aux fonctionnaires civils auxquels
+      s'appliquent les lois n° 83-634 du 13 juillet 1983 portant droits et obligations des
+      fonctionnaires et n° 84-16 du 11 janvier 1984 portant dispositions statutaires
+      relatives à la fonction publique de l'Etat, ainsi que les lois n° 84-53 du 26 janvier
+      1984 portant dispositions statutaires relatives à la fonction publique territoriale et
+      n° 86-33 du 9 janvier 1986 portant dispositions statutaires relatives à la fonction
+      publique hospitalière ; 2° Aux magistrats de l'ordre judiciaire ; 3° Aux militaires de
+      tous grades possédant le statut de militaire de carrière ou servant en vertu d'un
+      contrat ; 4° A leurs conjoints survivants ainsi qu'à leurs orphelins. »
+  - id: LEGIARTI000046874577
+    article: loi n° 2003-775, article 76, II
+    en_vigueur: 2023-01-01
+    citation: >-
+      « II.-Le bénéfice du régime est ouvert : 1° Aux fonctionnaires civils auxquels
+      s'appliquent les lois n° 83-634 du 13 juillet 1983 portant droits et obligations des
+      fonctionnaires et n° 84-16 du 11 janvier 1984 portant dispositions statutaires
+      relatives à la fonction publique de l'Etat, ainsi que les lois n° 84-53 du 26 janvier
+      1984 portant dispositions statutaires relatives à la fonction publique territoriale et
+      n° 86-33 du 9 janvier 1986 portant dispositions statutaires relatives à la fonction
+      publique hospitalière ; 2° Aux magistrats de l'ordre judiciaire ; 3° Aux militaires de
+      tous grades possédant le statut de militaire de carrière ou servant en vertu d'un
+      contrat ; 4° A leurs conjoints survivants ainsi qu'à leurs orphelins. »
+  - id: LEGIARTI000048691415
+    article: loi n° 2003-775, article 76, II
+    en_vigueur: 2024-09-01
+    citation: >-
+      « II.-Le bénéfice du régime est ouvert : 1° Aux fonctionnaires civils auxquels
+      s'appliquent les lois n° 83-634 du 13 juillet 1983 portant droits et obligations des
+      fonctionnaires et n° 84-16 du 11 janvier 1984 portant dispositions statutaires
+      relatives à la fonction publique de l'Etat, ainsi que les lois n° 84-53 du 26 janvier
+      1984 portant dispositions statutaires relatives à la fonction publique territoriale et
+      n° 86-33 du 9 janvier 1986 portant dispositions statutaires relatives à la fonction
+      publique hospitalière ; 2° Aux magistrats de l'ordre judiciaire ; 3° Aux militaires de
+      tous grades possédant le statut de militaire de carrière ou servant en vertu d'un
+      contrat ; 4° A leurs conjoints survivants ainsi qu'à leurs orphelins. »
   nee_de: LEGIARTI000006758621
   bornes:
     revenu.annee: [2005-01-01, null]

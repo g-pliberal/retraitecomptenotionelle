@@ -48,19 +48,69 @@ versions:
 - id: suspendue_avec_la_base_2009
   statut: lue
   textes:
-  - {id: JORFARTI000021059798, article: "règlement du RCO des artisans, article 23, II, approuvé le 7 juillet 2009",
-     publie_le: 2009-09-22}
-  - {id: JORFARTI000021059824, article: "règlement du NRCO des industriels et commerçants, article 10, approuvé le 7 juillet 2009",
-     publie_le: 2009-09-22}
-  - {id: LEGIARTI000054892085, article: "règlement du RCI, article 27", en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000019959660, article: "L. 634-6 CSS : ses alinéas 2 et 3, le seuil et la suspension",
-     en_vigueur: 2008-12-19}
-  - {id: LEGIARTI000028498591, article: "L. 634-6 CSS : la réduction, pour la première pension de 2015",
-     en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000036391441, article: "L. 634-6 CSS", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000041966556, article: "D. 634-11-2 CSS : le seuil, la moitié du plafond", en_vigueur: 2020-05-25}
-  - {id: LEGIARTI000034306134, article: "D. 634-11-5 CSS : la réduction, pour les activités de 2017",
-     en_vigueur: 2017-04-01}
+  - id: JORFARTI000021059798
+    article: règlement du RCO des artisans, article 23, II, approuvé le 7 juillet 2009
+    publie_le: 2009-09-22
+    citation: >-
+      « L'assuré peut bénéficier du service intégral de sa pension de vieillesse
+      complémentaire lorsque les conditions visées aux alinéas 4 à 6 de l'article L. 634-6
+      du code de la sécurité sociale sont remplies. Lorsque l'assuré est soumis à une
+      suspension dans le régime de base en application des alinéas 2 et 3 de l'article L.
+      634-6, le service de la pension de vieillesse complémentaire est suspendu pour la même
+      durée. »
+  - id: JORFARTI000021059824
+    article: règlement du NRCO des industriels et commerçants, article 10, approuvé le 7 juillet 2009
+    publie_le: 2009-09-22
+    citation: >-
+      « L'assuré peut bénéficier du service intégral de sa pension de vieillesse
+      complémentaire lorsque les conditions visées aux alinéas 4 à 6 de l'article L. 634-6
+      du code de la sécurité sociale sont remplies. Lorsque l'assuré est soumis à une
+      suspension dans le régime de base en application des alinéas 2 et 3 de l'article L.
+      634-6, le service de la pension de vieillesse complémentaire est suspendu pour la même
+      durée. »
+  - id: LEGIARTI000054892085
+    article: règlement du RCI, article 27
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Lorsque l'assuré est soumis à une suspension dans le régime de base en application
+      des alinéas 2 et 3 de l'article L. 634-6 du code de la sécurité sociale, le service de
+      la pension de vieillesse complémentaire est suspendu pour la même durée. »
+  - id: LEGIARTI000019959660
+    article: 'L. 634-6 CSS : ses alinéas 2 et 3, le seuil et la suspension'
+    en_vigueur: 2008-12-19
+    citation: >-
+      « Les dispositions du premier alinéa ne sont pas opposables à l'assuré qui demande le
+      bénéfice de sa pension au titre de l'article L. 634-3-1. »
+  - id: LEGIARTI000028498591
+    article: 'L. 634-6 CSS : la réduction, pour la première pension de 2015'
+    en_vigueur: 2014-01-22
+    citation: >-
+      « Les dispositions du premier alinéa de l'article L. 161-22 ne sont pas opposables à
+      l'assuré qui demande le bénéfice de sa pension au titre de l'article L. 634-3-1. »
+  - id: LEGIARTI000036391441
+    article: L. 634-6 CSS
+    en_vigueur: 2018-01-01
+    citation: >-
+      « Les dispositions du premier alinéa de l'article L. 161-22 ne sont pas opposables à
+      l'assuré qui demande le bénéfice de sa pension au titre de l'article L. 634-3-1. »
+  - id: LEGIARTI000041966556
+    article: 'D. 634-11-2 CSS : le seuil, la moitié du plafond'
+    en_vigueur: 2020-05-25
+    citation: >-
+      « Pour l'application du premier alinéa de l'article L. 634-6, les revenus
+      professionnels annuels non salariés définis à l'article L. 131-6 procurés par
+      l'exercice d'une activité par l'assuré postérieurement à l'entrée en jouissance de sa
+      pension ne doivent pas excéder la moitié du plafond prévu au premier alinéa de
+      l'article L. 241-3, rapportée à la durée de cet exercice lorsque cette durée est
+      inférieure à un an. »
+  - id: LEGIARTI000034306134
+    article: 'D. 634-11-5 CSS : la réduction, pour les activités de 2017'
+    en_vigueur: 2017-04-01
+    citation: >-
+      « La réduction de pension prévue au deuxième alinéa de l'article L. 634-6 s'applique à
+      compter du mois suivant celui au cours duquel la caisse a notifié à l'assuré le
+      dépassement des seuils prévus à l'article D. 634-11-2 et le montant de cette
+      réduction. »
   nee_de: JORFARTI000021059798
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
@@ -100,11 +150,28 @@ versions:
 - id: reduite_comme_la_base_2024
   statut: lue
   textes:
-  - {id: LEGIARTI000054906642, article: "règlement du RCI, article 27, premier alinéa", en_vigueur: 2024-06-26,
-     publie_le: 2024-06-25}
+  - id: LEGIARTI000054906642
+    article: règlement du RCI, article 27, premier alinéa
+    en_vigueur: 2024-06-26
+    publie_le: 2024-06-25
+    citation: >-
+      « Les dispositions de la section 3 du chapitre 4 du titre III du livre VI du code de
+      la sécurité sociale sont applicables au service de la pension de vieillesse liquidée
+      au titre du présent régime »
   - {id: LEGIARTI000054906651, article: "règlement du RCI, article 27", en_vigueur: 2025-01-01, citation: "Les dispositions de la section 3 du chapitre 4 du titre III du livre VI du code de la sécurité sociale sont applicables au service de la pension de vieillesse liquidée au titre du présent régime"}
   - {id: LEGIARTI000047453664, article: "L. 634-6 CSS", en_vigueur: 2023-09-01, citation: "la pension servie par ce régime est réduite à due concurrence du dépassement"}
-  - {id: LEGIARTI000047961809, article: "D. 634-11-2 CSS", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047961809
+    article: D. 634-11-2 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Pour l'application du premier alinéa de l'article L. 634-6, les revenus
+      professionnels annuels non salariés définis à l'article L. 131-6 procurés par
+      l'exercice d'une activité par l'assuré postérieurement à l'entrée en jouissance de sa
+      pension ne doivent pas excéder la moitié du plafond prévu au premier alinéa de
+      l'article L. 241-3, rapportée à la durée de cet exercice lorsque cette durée est
+      inférieure à un an. Lorsque l'assuré poursuit son activité conformément au deuxième
+      alinéa de l'article D. 634-11-1, les revenus pris en compte sont également rapportés à
+      la durée de cet exercice, lorsque celle-ci est inférieure à un an. »
   - {id: LEGIARTI000041966552, article: "D. 634-11-5 CSS", en_vigueur: 2020-05-25, citation: "Le montant mensuel net de la pension est réduit du montant moyen mensuel du dépassement"}
   nee_de: LEGIARTI000054906642
   bornes:
@@ -131,8 +198,14 @@ versions:
 - id: imputee_apres_les_bases_2027
   statut: lue
   textes:
-  - {id: LEGIARTI000054908896, article: "règlement du RCI, article 27", en_vigueur: 2027-01-01,
-     publie_le: 2026-09-24}
+  - id: LEGIARTI000054908896
+    article: règlement du RCI, article 27
+    en_vigueur: 2027-01-01
+    publie_le: 2026-09-24
+    citation: >-
+      « Les dispositions des articles L. 161-22 et L. 634-6-1 du code de la sécurité sociale
+      sont applicables au service de la pension de vieillesse liquidée au titre du présent
+      régime »
   - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "est appliquée, par priorité, sur les pensions versées par les régimes de retraite de base. La somme des réductions imputée sur chaque pension ne peut excéder la réduction"}
   nee_de: LEGIARTI000054908896
   bornes:

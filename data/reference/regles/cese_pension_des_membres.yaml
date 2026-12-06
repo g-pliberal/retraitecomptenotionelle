@@ -37,8 +37,20 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000692927, reference: "loi n° 57-761 du 10 juillet 1957 complétant l'article 28 de la loi n° 50-10 : « Le Conseil économique est habilité à instituer, pour ses membres, une caisse de retraite », analyse du Journal officiel", publie_le: 1957-07-11}
-  - {id: LEGIARTI000006562302, article: "décret n° 59-601 du 5 mai 1959, article 8", en_vigueur: 1959-05-07}
-  - {id: LEGIARTI000022658661, article: "décret n° 59-601 du 5 mai 1959, article 8", en_vigueur: 2010-07-31}
+  - id: LEGIARTI000006562302
+    article: décret n° 59-601 du 5 mai 1959, article 8
+    en_vigueur: 1959-05-07
+    citation: >-
+      « La caisse des retraites instituée par le Conseil économique en application de la loi
+      du 10 juillet 1957 est maintenue au profit des membres du Conseil économique et
+      social. »
+  - id: LEGIARTI000022658661
+    article: décret n° 59-601 du 5 mai 1959, article 8
+    en_vigueur: 2010-07-31
+    citation: >-
+      « La caisse des retraites instituée par le Conseil économique en application de la loi
+      du 10 juillet 1957 est maintenue au profit des membres du Conseil économique, social
+      et environnemental. »
   - reference: >-
       règlement de la caisse de retraites des membres du Conseil économique, social et
       environnemental au 1er janvier 2025, avis conforme du Bureau du 5 novembre 2024,
@@ -260,10 +272,36 @@ versions:
 - id: regime_general_et_ircantec
   statut: lue
   textes:
-  - {id: JORFARTI000047445082, article: "loi n° 2023-270 du 14 avril 2023, article 1er, VI, 4° et 14°, et IX", publie_le: 2023-04-15}
-  - {id: LEGIARTI000047452607, article: "L. 381-32 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047452641, article: "L. 921-2-1 CSS", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000048701019, article: "L. 921-2-1 CSS", en_vigueur: 2024-01-01}
+  - id: JORFARTI000047445082
+    article: loi n° 2023-270 du 14 avril 2023, article 1er, VI, 4° et 14°, et IX
+    publie_le: 2023-04-15
+    citation: >-
+      « Les membres du Conseil économique, social et environnemental sont affiliés à
+      l'assurance vieillesse du régime général de sécurité sociale »
+  - id: LEGIARTI000047452607
+    article: L. 381-32 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les membres du Conseil économique, social et environnemental sont affiliés à
+      l'assurance vieillesse du régime général de sécurité sociale »
+  - id: LEGIARTI000047452641
+    article: L. 921-2-1 CSS
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les agents contractuels de droit public et les personnes mentionnées à l'article L.
+      381-32 sont affiliés à un régime de retraite complémentaire obligatoire relevant de
+      l'article L. 921-2, dénommé " Institution de retraite complémentaire des agents non
+      titulaires de l'Etat et des collectivités publiques ” et défini par voie
+      réglementaire. »
+  - id: LEGIARTI000048701019
+    article: L. 921-2-1 CSS
+    en_vigueur: 2024-01-01
+    citation: >-
+      « Les agents contractuels de droit public et les personnes mentionnées à l'article L.
+      381-32 sont affiliés à un régime de retraite complémentaire obligatoire relevant de
+      l'article L. 921-2, dénommé " Institution de retraite complémentaire des agents non
+      titulaires de l'Etat et des collectivités publiques ” et défini par voie
+      réglementaire. »
   nee_de: JORFARTI000047445082
   bornes:
     entree_dans_un_regime: [2023-09-01, null]

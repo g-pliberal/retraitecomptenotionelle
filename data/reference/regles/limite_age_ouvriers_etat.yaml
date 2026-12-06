@@ -65,7 +65,17 @@ versions:
   textes:
   - {id: LEGIARTI000006234954, article: "décret n° 2004-1057, article 1er", en_vigueur: 2004-10-07, citation: "Sous réserve des droits au recul des limites d'âge reconnus au titre des dispositions de la loi du 18 août 1936 [...], la limite d'âge des personnels relevant du régime des pensions des ouvriers des établissements industriels de l'Etat est fixée à soixante-cinq ans. Toutefois, pour le personnel ayant effectivement accompli quinze ans de services dans des emplois comportant des risques particuliers d'insalubrité, la limite d'âge est fixée à soixante ans"}
   - {id: LEGIARTI000006234955, article: "décret n° 2004-1057, article 2", en_vigueur: 2004-10-07, citation: "A titre transitoire, pour le personnel dont la limite d'âge était inférieure"}
-  - {id: LEGIARTI000006234956, article: "décret n° 2004-1057, article 3", en_vigueur: 2004-10-07}
+  - id: LEGIARTI000006234956
+    article: décret n° 2004-1057, article 3
+    en_vigueur: 2004-10-07
+    citation: >-
+      « A titre transitoire, pour le personnel mentionné au deuxième alinéa de l'article
+      1er, les limites d'âge prévues à l'article 2 sont abaissées : 1° De six mois jusqu'au
+      31 décembre 2004 ; 2° D'un an jusqu'au 31 décembre 2005 ; 3° De deux ans et demi
+      jusqu'au 31 décembre 2006 ; 4° De trois ans et demi jusqu'au 31 décembre 2007 ; 5° De
+      quatre ans et demi jusqu'au 31 décembre 2008 ; 6° De cinq ans jusqu'au 31 décembre
+      2009 ; 7° De cinq ans jusqu'au 31 décembre 2010 ; 8° De cinq ans jusqu'au 31 décembre
+      2011 ; 9° De cinq ans jusqu'au 31 décembre 2012. »
   - {id: LEGIARTI000006781476, article: "décret n° 2004-1056, article 7", en_vigueur: 2004-01-01, citation: "Les services accomplis postérieurement à la limite d'âge sont pris en compte dans les conditions prévues par l'article 1er-1 de la loi du 13 septembre 1984"}
   nee_de: LEGIARTI000006234954
   bornes:
@@ -104,9 +114,36 @@ versions:
 - id: transition_jusqu_en_2012
   statut: lue
   textes:
-  - {id: LEGIARTI000023414132, article: "décret n° 2004-1057, article 1er", en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000006234955, article: "décret n° 2004-1057, article 2", en_vigueur: 2004-10-07}
-  - {id: LEGIARTI000006234956, article: "décret n° 2004-1057, article 3", en_vigueur: 2004-10-07}
+  - id: LEGIARTI000023414132
+    article: décret n° 2004-1057, article 1er
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Sous réserve des droits au recul des limites d'âge reconnus au titre des
+      dispositions de la loi du 18 août 1936 concernant les mises à la retraite par
+      ancienneté, la limite d'âge des personnels relevant du régime des pensions des
+      ouvriers des établissements industriels de l'Etat est fixée à soixante-sept ans.
+      Toutefois, pour le personnel ayant effectivement accompli dix-sept ans de services
+      dans des emplois comportant des risques particuliers d'insalubrité, la limite d'âge
+      est fixée à soixante-deux ans. »
+  - id: LEGIARTI000006234955
+    article: décret n° 2004-1057, article 2
+    en_vigueur: 2004-10-07
+    citation: >-
+      « A titre transitoire, pour le personnel dont la limite d'âge était inférieure à celle
+      prévue au premier alinéa de l'article 1er, la limite d'âge est fixée à : 1° Soixante
+      ans et six mois jusqu'au 31 décembre 2004 ; 2° Soixante et un ans jusqu'au 31 décembre
+      2005 ; 3° Soixante et un ans et six mois jusqu'au 31 décembre 2006 ; »
+  - id: LEGIARTI000006234956
+    article: décret n° 2004-1057, article 3
+    en_vigueur: 2004-10-07
+    citation: >-
+      « A titre transitoire, pour le personnel mentionné au deuxième alinéa de l'article
+      1er, les limites d'âge prévues à l'article 2 sont abaissées : 1° De six mois jusqu'au
+      31 décembre 2004 ; 2° D'un an jusqu'au 31 décembre 2005 ; 3° De deux ans et demi
+      jusqu'au 31 décembre 2006 ; 4° De trois ans et demi jusqu'au 31 décembre 2007 ; 5° De
+      quatre ans et demi jusqu'au 31 décembre 2008 ; 6° De cinq ans jusqu'au 31 décembre
+      2009 ; 7° De cinq ans jusqu'au 31 décembre 2010 ; 8° De cinq ans jusqu'au 31 décembre
+      2011 ; 9° De cinq ans jusqu'au 31 décembre 2012. »
   nee_de: LEGIARTI000023414132
   bornes:
     age_atteint: [2011-07-01, 2013-01-01]
@@ -124,8 +161,24 @@ versions:
 - id: loi_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000023414132, article: "décret n° 2004-1057, article 1er", en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000023394391, article: "décret n° 2004-1057, article 3-1", en_vigueur: 2011-07-01}
+  - id: LEGIARTI000023414132
+    article: décret n° 2004-1057, article 1er
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Sous réserve des droits au recul des limites d'âge reconnus au titre des
+      dispositions de la loi du 18 août 1936 concernant les mises à la retraite par
+      ancienneté, la limite d'âge des personnels relevant du régime des pensions des
+      ouvriers des établissements industriels de l'Etat est fixée à soixante-sept ans.
+      Toutefois, pour le personnel ayant effectivement accompli dix-sept ans de services
+      dans des emplois comportant des risques particuliers d'insalubrité, la limite d'âge
+      est fixée à soixante-deux ans. »
+  - id: LEGIARTI000023394391
+    article: décret n° 2004-1057, article 3-1
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Les limites d'âge mentionnées à l'article 1er du présent décret évoluent
+      conformément aux valeurs respectivement fixées par le décret prévu au II de l'article
+      28 et au II de l'article 31 de la loi n° 2010-1330 »
   nee_de: LEGIARTI000023394391
   bornes:
     age_atteint: [2013-01-01, 2023-09-01]
@@ -151,9 +204,29 @@ versions:
 - id: reforme_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000047633407, article: "décret n° 2004-1057, article 1er", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000023394391, article: "décret n° 2004-1057, article 3-1", en_vigueur: 2011-07-01}
-  - {id: LEGIARTI000050941751, article: "décret n° 2004-1056, article 7", en_vigueur: 2025-01-02}
+  - id: LEGIARTI000047633407
+    article: décret n° 2004-1057, article 1er
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les dispositions des trois derniers alinéas de l'article L. 556-1 relatives au
+      maintien en fonctions ainsi que des articles L. 556-2 à L. 556-5 et de l'article L.
+      556-7 du code général de la fonction publique sont applicables aux ouvriers de l'Etat
+      »
+  - id: LEGIARTI000023394391
+    article: décret n° 2004-1057, article 3-1
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Les limites d'âge mentionnées à l'article 1er du présent décret évoluent
+      conformément aux valeurs respectivement fixées par le décret prévu au II de l'article
+      28 et au II de l'article 31 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme
+      des retraites. »
+  - id: LEGIARTI000050941751
+    article: décret n° 2004-1056, article 7
+    en_vigueur: 2025-01-02
+    citation: >-
+      « Les services accomplis postérieurement à la limite d'âge sont pris en compte dans
+      les conditions prévues aux articles L. 556-1, L. 556-5 et L. 556-7 du code général de
+      la fonction publique »
   nee_de: LEGIARTI000047633407
   bornes:
     age_atteint: [2023-09-01, null]

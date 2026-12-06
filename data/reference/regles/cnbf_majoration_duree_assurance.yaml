@@ -29,7 +29,16 @@ versions:
 - id: avant_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000021537913, article: "code de la sécurité sociale, L. 723-10-1-1", en_vigueur: 2009-12-28, publie_le: 2009-12-27}
+  - id: LEGIARTI000021537913
+    article: code de la sécurité sociale, L. 723-10-1-1
+    en_vigueur: 2009-12-28
+    publie_le: 2009-12-27
+    citation: >-
+      « LOI n° 2009-1646 du 24 décembre 2009 art 65 VIII : les présentes dispositions sont
+      applicables aux pensions de retraite prenant effet à compter du 1er avril 2010. Les
+      assurés du présent régime bénéficient des dispositions prévues à l'article L. 351-4,
+      adaptées en tant que de besoin par décret pour tenir compte des modalités
+      particulières de calcul de la pension de ce régime. »
   nee_de: LEGIARTI000021537913
   bornes:
     liquidation.date_effet: [null, 2010-04-01]
@@ -58,7 +67,13 @@ versions:
 - id: l_351_4_et_4_1
   statut: lue
   textes:
-  - {id: LEGIARTI000023034964, article: "code de la sécurité sociale, L. 723-10-1-1", en_vigueur: 2010-11-11}
+  - id: LEGIARTI000023034964
+    article: code de la sécurité sociale, L. 723-10-1-1
+    en_vigueur: 2010-11-11
+    citation: >-
+      « Les assurés du présent régime bénéficient des dispositions prévues aux articles L.
+      351-4 et L. 351-4-1, adaptées en tant que de besoin par décret pour tenir compte des
+      modalités particulières de calcul de la pension de ce régime. »
   - id: LEGIARTI000024083917
     article: "code de la sécurité sociale, R. 723-40, 5°"
     en_vigueur: 2011-05-30
@@ -66,6 +81,13 @@ versions:
       les périodes de majoration de durée d'assurance sont comptées comme périodes du
       régime quand l'assuré n'a relevé que de lui, ou qu'il est compétent en vertu de
       R. 173-15, dans la limite de la durée du 1° de R. 723-37
+    citation: >-
+      « 5° Les périodes attribuées au titre des majorations de durée d'assurance pour
+      enfants mentionnées à l'article L. 351-4, lorsque l'assuré n'a relevé d'aucun autre
+      régime que celui de la Caisse nationale des barreaux français, ou lorsque celle-ci a
+      compétence pour attribuer ces majorations en application de l'article R. 173-15. Ces
+      périodes ne peuvent avoir pour effet de porter le total des périodes d'assurance
+      au-delà de la durée d'assurance mentionnée au 1° de l'article R. 723-37. »
   nee_de: LEGIARTI000023034964
   bornes:
     liquidation.date_effet: [2010-11-11, 2014-01-22]
@@ -75,9 +97,30 @@ versions:
 - id: l_351_4_a_351_4_2
   statut: lue
   textes:
-  - {id: LEGIARTI000028498910, article: "code de la sécurité sociale, L. 723-10-1-1", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000037055745, article: "code de la sécurité sociale, L. 653-3", en_vigueur: 2018-06-14}
-  - {id: LEGIARTI000038893089, article: "code de la sécurité sociale, R. 653-4, 5°", en_vigueur: 2019-11-01}
+  - id: LEGIARTI000028498910
+    article: code de la sécurité sociale, L. 723-10-1-1
+    en_vigueur: 2014-01-22
+    citation: >-
+      « Les assurés du présent régime bénéficient des dispositions prévues aux articles L.
+      351-4 à L. 351-4-2, adaptées en tant que de besoin par décret pour tenir compte des
+      modalités particulières de calcul de la pension de ce régime. »
+  - id: LEGIARTI000037055745
+    article: code de la sécurité sociale, L. 653-3
+    en_vigueur: 2018-06-14
+    citation: >-
+      « Les assurés du présent régime bénéficient des dispositions prévues aux articles L.
+      351-4 à L. 351-4-2, adaptées en tant que de besoin par décret pour tenir compte des
+      modalités particulières de calcul de la pension de ce régime. »
+  - id: LEGIARTI000038893089
+    article: code de la sécurité sociale, R. 653-4, 5°
+    en_vigueur: 2019-11-01
+    citation: >-
+      « 5° Les périodes attribuées au titre des majorations de durée d'assurance pour
+      enfants mentionnées à l'article L. 351-4, lorsque l'assuré n'a relevé d'aucun autre
+      régime que celui de la Caisse nationale des barreaux français, ou lorsque celle-ci a
+      compétence pour attribuer ces majorations en application de l'article R. 173-15. Ces
+      périodes ne peuvent avoir pour effet de porter le total des périodes d'assurance
+      au-delà de la durée d'assurance mentionnée au 1° de l'article R. 653-1 ; »
   nee_de: LEGIARTI000028498910
   bornes:
     liquidation.date_effet: [2014-01-22, 2023-09-01]
@@ -100,6 +143,9 @@ versions:
       les assurés du régime « bénéficient des dispositions prévues aux articles
       L. 351-4 à L. 351-4-2 et L. 351-12 », pour les pensions prenant effet à compter
       du 1er septembre 2023 (loi n° 2023-270, article 21, II)
+    citation: >-
+      « bénéficient des dispositions prévues aux articles L. 351-4 à L. 351-4-2 et L. 351-12
+      »
   nee_de: LEGIARTI000047453367
   bornes:
     liquidation.date_effet: [2023-09-01, null]

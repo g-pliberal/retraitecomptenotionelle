@@ -100,7 +100,18 @@ versions:
     l'index ne porte que leurs analyses
   fiabilite: haute pour la gestion, nulle pour le calcul
   textes:
-  - {id: LEGIARTI000006758772, article: "loi n° 64-1330 du 26 décembre 1964, article 1er", en_vigueur: 1964-12-29}
+  - id: LEGIARTI000006758772
+    article: loi n° 64-1330 du 26 décembre 1964, article 1er
+    en_vigueur: 1964-12-29
+    citation: >-
+      « La validation prévue aux deux alinéas précédents incombe aux institutions françaises
+      gérant les régimes obligatoires de base visées au chapitre V, titre II du livre III
+      (assurance vieillesse du régime général des assurances sociales), au livre VII
+      (allocation aux vieux travailleurs salariés et allocation aux mères de famille) et au
+      titre Ier du livre VIII du code de la sécurité sociale (allocation vieillesse des
+      non-salariés) et à l'article 1039 du code rural, ainsi qu'à la caisse nationale des
+      barreaux français et aux institutions des régimes spéciaux prévus à l'article 3 du
+      titre 1er du livre 1er du code de la sécurité sociale. »
   - id: LEGIARTI000006758773
     article: loi n° 64-1330, article 2
     en_vigueur: 1964-12-29

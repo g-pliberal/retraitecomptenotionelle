@@ -105,11 +105,62 @@ versions:
   - {id: LEGIARTI000023732931, article: "même article", en_vigueur: 2017-01-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
   - {id: LEGIARTI000047910472, article: "même article", en_vigueur: 2023-09-01, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
   - {id: LEGIARTI000050710687, article: "même article", en_vigueur: 2024-12-04, citation: "la durée qui sépare l'âge auquel la pension est liquidée d'un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension applicable à l'assuré majoré de cinq ans"}
-  - {id: LEGIARTI000019104897, article: "décret n° 2008-637, article 51, II", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000020085597, article: "même article", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000029137521, article: "même article, rédaction du décret n° 2014-668", en_vigueur: 2014-06-26, publie_le: 2014-06-25}
-  - {id: LEGIARTI000047910458, article: "même article", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047914257, article: "décret n° 2008-637, article 51-1, VII, 2°, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
+  - id: LEGIARTI000019104897
+    article: décret n° 2008-637, article 51, II
+    en_vigueur: 2008-07-01
+    citation: >-
+      « II. ― Le coefficient de minoration prévu au I de l'article 24 n'est applicable
+      qu'aux personnes remplissant les conditions définies aux articles 6 et 8 à 12 à
+      compter du 1er juillet 2010. Pour les assurés remplissant les conditions définies à
+      ces articles entre le 1er juillet 2010 et le 30 juin 2011 inclus, son taux est fixé
+      par trimestre manquant à un dixième du taux prévu au premier alinéa du I de l'article
+      24. Pour les assurés remplissant les conditions définies à ces articles
+      postérieurement au 30 juin 2011, ce taux augmente du même montant au 1er juillet de
+      chaque année jusqu'à égaler le taux prévu au premier alinéa du I de l'article 24.
+      L'âge auquel le coefficient de minoration s'annule correspond, pour la période
+      comprise entre le 1er juillet 2010 et le 30 juin 2011 inclus, à l'âge de référence
+      mentionné au 1° du I de l'article 24 diminué de seize trimestres. Pour les périodes
+      postérieures au 30 juin 2011, cette diminution est réduite de deux trimestres au 1er
+      juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un trimestre au 1er
+      juillet de chaque année jusqu'au 30 juin 2024 inclus. »
+  - id: LEGIARTI000020085597
+    article: même article
+    en_vigueur: 2009-01-01
+    citation: >-
+      « Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux
+      trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un
+      trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus. »
+  - id: LEGIARTI000029137521
+    article: même article, rédaction du décret n° 2014-668
+    en_vigueur: 2014-06-26
+    publie_le: 2014-06-25
+    citation: >-
+      « Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux
+      trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un
+      trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus. »
+  - id: LEGIARTI000047910458
+    article: même article
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Pour les périodes postérieures au 30 juin 2011, cette diminution est réduite de deux
+      trimestres au 1er juillet de chaque année jusqu'au 30 juin 2013 inclus puis d'un
+      trimestre au 1er juillet de chaque année jusqu'au 30 juin 2024 inclus. »
+  - id: LEGIARTI000047914257
+    article: décret n° 2008-637, article 51-1, VII, 2°, rédaction du décret n° 2023-690
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « VII.-1° A titre transitoire, l'âge mentionné au 1° de l'article 27, auquel s'annule
+      le coefficient de minoration prévu au I de l'article 24 et au II de l'article 51, est
+      minoré pour l'application du 1° de l'article 27 d'un nombre de trimestres fixé comme
+      indiqué dans le tableau suivant : ANNÉE AU COURS DE LAQUELLE est atteint l'âge
+      d'ouverture du droit à une pension de retraite NOMBRE DE TRIMESTRES MINORANT l'âge
+      mentionné au 1° de l'article 27 2017 9 trimestres 2018 7 trimestres 2019 5 trimestres
+      2020 3 trimestres 2021 1 trimestre 2° A compter du 1er janvier 2025 et jusqu'au 31
+      décembre 2033 inclus, l'âge auquel le coefficient de minoration s'annule correspond à
+      l'âge de référence mentionné au 1° du I de l'article 24 applicable avant l'entrée en
+      vigueur du décret n° 2023-690 du 28 juillet 2023 relatif au régime spécial de retraite
+      du personnel de la Régie autonome des transports parisiens. »
   nee_de: LEGIARTI000019108313
   bornes:
     liquidation.date_effet: [2008-07-01, null]
@@ -146,11 +197,43 @@ versions:
 - id: age_fixe_depuis_2025
   statut: lue
   textes:
-  - {id: LEGIARTI000048240205, article: "décret n° 2008-639 (SNCF), article 13, I, 1°, rédaction du a du 6° de l'article 1er du décret n° 2023-967, pensions prenant effet à compter du 1er janvier 2025", en_vigueur: 2023-10-22, publie_le: 2023-10-21}
-  - {id: LEGIARTI000048897107, article: "même article", en_vigueur: 2024-01-07}
-  - {id: LEGIARTI000054622824, article: "même article, rédaction du décret n° 2026-738", en_vigueur: 2026-08-07, publie_le: 2026-08-06}
-  - {id: LEGIARTI000047914227, article: "décret n° 2008-637 (RATP), article 24, I, 1°, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
-  - {id: LEGIARTI000047914257, article: "décret n° 2008-637, article 51-1, II et VII, 2°", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
+  - id: LEGIARTI000048240205
+    article: décret n° 2008-639 (SNCF), article 13, I, 1°, rédaction du a du 6° de l'article 1er du décret n° 2023-967, pensions prenant effet à compter du 1er janvier 2025
+    en_vigueur: 2023-10-22
+    publie_le: 2023-10-21
+    citation: >-
+      « un âge de référence fixé à cinquante-sept ans pour les agents mentionnés au 1° du I
+      de l'article 1 et à soixante-deux ans pour les agents mentionnés au 2° du I du même
+      article »
+  - id: LEGIARTI000048897107
+    article: même article
+    en_vigueur: 2024-01-07
+    citation: >-
+      « un âge de référence fixé à cinquante-sept ans pour les agents mentionnés au 1° du I
+      de l'article 1 et à soixante-deux ans pour les agents mentionnés au 2° du I du même
+      article »
+  - id: LEGIARTI000054622824
+    article: même article, rédaction du décret n° 2026-738
+    en_vigueur: 2026-08-07
+    publie_le: 2026-08-06
+    citation: >-
+      « un âge de référence fixé à cinquante-sept ans pour les agents mentionnés au 1° du I
+      de l'article 1 et à soixante-deux ans pour les agents mentionnés au 2° du I du même
+      article »
+  - id: LEGIARTI000047914227
+    article: décret n° 2008-637 (RATP), article 24, I, 1°, rédaction du décret n° 2023-690
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « un âge de référence correspondant à l'âge minimum d'ouverture du droit à pension
+      applicable à l'assuré majoré de trois ans à l'issue des dispositions prévues aux 1°,
+      2° et 3° du II de l'article 51-1 »
+  - id: LEGIARTI000047914257
+    article: décret n° 2008-637, article 51-1, II et VII, 2°
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « A compter du 1er janvier 2025 et jusqu'au 31 décembre 2033 inclus »
   nee_de: LEGIARTI000048240205
   bornes:
     liquidation.date_effet: [2008-07-01, null]

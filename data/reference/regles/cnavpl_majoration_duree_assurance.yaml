@@ -32,7 +32,16 @@ versions:
 - id: avant_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000021537910, article: "code de la sécurité sociale, L. 643-1-1", en_vigueur: 2009-12-28, publie_le: 2009-12-27}
+  - id: LEGIARTI000021537910
+    article: code de la sécurité sociale, L. 643-1-1
+    en_vigueur: 2009-12-28
+    publie_le: 2009-12-27
+    citation: >-
+      « LOI n° 2009-1646 du 24 décembre 2009 art 65 VIII : les présentes dispositions sont
+      applicables aux pensions de retraite prenant effet à compter du 1er avril 2010. Les
+      assurés du présent régime bénéficient des dispositions prévues à l'article L. 351-4,
+      adaptées en tant que de besoin par décret pour tenir compte des modalités
+      particulières de calcul de la pension de ce régime. »
   nee_de: LEGIARTI000021537910
   bornes:
     liquidation.date_effet: [null, 2010-04-01]
@@ -45,7 +54,14 @@ versions:
 - id: l_351_4
   statut: lue
   textes:
-  - {id: LEGIARTI000021537910, article: "code de la sécurité sociale, L. 643-1-1", en_vigueur: 2009-12-28, publie_le: 2009-12-27}
+  - id: LEGIARTI000021537910
+    article: code de la sécurité sociale, L. 643-1-1
+    en_vigueur: 2009-12-28
+    publie_le: 2009-12-27
+    citation: >-
+      « Les assurés du présent régime bénéficient des dispositions prévues à l'article L.
+      351-4, adaptées en tant que de besoin par décret pour tenir compte des modalités
+      particulières de calcul de la pension de ce régime »
   nee_de: LEGIARTI000021537910
   bornes:
     liquidation.date_effet: [2010-04-01, 2010-11-11]
@@ -62,8 +78,26 @@ versions:
   textes:
   - {id: LEGIARTI000023034968, article: "code de la sécurité sociale, L. 643-1-1", en_vigueur: 2010-11-11, publie_le: 2010-11-10, citation: "Les assurés du présent régime bénéficient des dispositions prévues aux articles L. 351-4 et L. 351-4-1"}
   - {id: LEGIARTI000028498913, article: "code de la sécurité sociale, L. 643-1-1", en_vigueur: 2014-01-22, publie_le: 2014-01-21, citation: "applicable aux périodes de prise en charge intervenues à compter du 1er février 2014"}
-  - {id: LEGIARTI000025263095, article: "code de la sécurité sociale, D. 643-2, 5°", en_vigueur: 2012-03-01, publie_le: 2012-01-31}
-  - {id: LEGIARTI000039123748, article: "code de la sécurité sociale, D. 643-2, 5°", en_vigueur: 2019-11-01}
+  - id: LEGIARTI000025263095
+    article: code de la sécurité sociale, D. 643-2, 5°
+    en_vigueur: 2012-03-01
+    publie_le: 2012-01-31
+    citation: >-
+      « Sont comptées comme périodes d'assurance dans le régime : 1° Les périodes ayant
+      donné lieu au versement effectif des cotisations ; 2° Les périodes ayant donné lieu
+      aux exonérations de cotisations prononcées en application de l'article L. 642-3 ; 3°
+      Les périodes de mobilisation et de captivité mentionnées à l'article L. 161-19, et les
+      périodes de service national légal ; 4° Les périodes ayant donné lieu au versement
+      prévu à l'article L. 643-2-1 ; 5° Les périodes attribuées par le présent régime au
+      titre de la majoration de durée d'assurance pour enfant mentionnée à l'article L.
+      643-1-1. »
+  - id: LEGIARTI000039123748
+    article: code de la sécurité sociale, D. 643-2, 5°
+    en_vigueur: 2019-11-01
+    citation: >-
+      « 4° Les périodes ayant donné lieu au versement prévu à l'article L. 643-2-1 ; 5° Les
+      périodes attribuées par le présent régime au titre de la majoration de durée
+      d'assurance pour enfant mentionnée à l'article L. 643-1-1 ; »
   nee_de: LEGIARTI000023034968
   bornes:
     liquidation.date_effet: [2010-11-11, 2023-09-01]
@@ -83,9 +117,28 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000047453363, article: "code de la sécurité sociale, L. 643-1-1", en_vigueur: 2023-09-01, publie_le: 2023-04-15, citation: "Les assurés du présent régime bénéficient des dispositions prévues aux articles L. 351-4 à L. 351-4-2 et L. 351-12"}
-  - {id: LEGIARTI000047453031, article: "code de la sécurité sociale, L. 643-3, I", en_vigueur: 2023-09-01, publie_le: 2023-04-15}
-  - {id: LEGIARTI000053280388, article: "code de la sécurité sociale, L. 643-3, I", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000039123748, article: "code de la sécurité sociale, D. 643-2, 5°", en_vigueur: 2019-11-01}
+  - id: LEGIARTI000047453031
+    article: code de la sécurité sociale, L. 643-3, I
+    en_vigueur: 2023-09-01
+    publie_le: 2023-04-15
+    citation: >-
+      « IV.-La condition d'âge prévue au premier alinéa du I du présent article est
+      abaissée, dans des conditions fixées par décret, pour les assurés relevant des 2° et
+      3° de l'article L. 643-4. »
+  - id: LEGIARTI000053280388
+    article: code de la sécurité sociale, L. 643-3, I
+    en_vigueur: 2025-12-31
+    citation: >-
+      « IV. - La condition d'âge prévue au premier alinéa du I du présent article est
+      abaissée, dans des conditions fixées par décret, pour les assurés relevant des 2° et
+      3° de l'article L. 643-4. »
+  - id: LEGIARTI000039123748
+    article: code de la sécurité sociale, D. 643-2, 5°
+    en_vigueur: 2019-11-01
+    citation: >-
+      « 4° Les périodes ayant donné lieu au versement prévu à l'article L. 643-2-1 ; 5° Les
+      périodes attribuées par le présent régime au titre de la majoration de durée
+      d'assurance pour enfant mentionnée à l'article L. 643-1-1 ; »
   nee_de: LEGIARTI000047453363
   bornes:
     liquidation.date_effet: [2023-09-01, null]

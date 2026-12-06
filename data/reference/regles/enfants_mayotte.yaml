@@ -31,7 +31,13 @@ versions:
 - id: decret_de_1987
   statut: lue
   textes:
-  - {id: LEGIARTI000006770153, article: "décret n° 87-175 du 16 mars 1987, article 5", en_vigueur: 1987-01-01}
+  - id: LEGIARTI000006770153
+    article: décret n° 87-175 du 16 mars 1987, article 5
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Les femmes salariées ayant élevé un ou plusieurs enfants avant leur seizième
+      anniversaire au moins pendant neuf ans obtiennent une bonification de durée
+      d'assurance d'un an par enfant dans la limite de trois »
   nee_de: LEGIARTI000006770153
   bornes:
     liquidation.date_effet: [null, 2003-01-01]
@@ -137,14 +143,26 @@ versions:
 - id: l351_4_depuis_2012
   statut: lue
   textes:
-  - {id: LEGIARTI000025022551, article: "ordonnance n° 2002-411, article 9", en_vigueur: 2012-01-01}
+  - id: LEGIARTI000025022551
+    article: ordonnance n° 2002-411, article 9
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Une majoration de durée d'assurance pour enfants est attribuée aux assurés sociaux
+      dans les conditions prévues par les dispositions des I à VIII de l'article L. 351-4 du
+      code de la sécurité sociale »
   - id: LEGIARTI000025016992
     article: ordonnance n° 2011-1923 du 22 décembre 2011, article 26
     en_vigueur: 2012-01-01
     citation: >-
       Sauf lorsqu'elle en dispose autrement, les dispositions de la présente ordonnance
       entrent en vigueur le 1er janvier 2012.
-  - {id: LEGIARTI000026514425, article: "décret n° 2003-589, article 4", en_vigueur: 2012-10-21}
+  - id: LEGIARTI000026514425
+    article: décret n° 2003-589, article 4
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Ce délai s'applique également à la demande d'un père d'un enfant né ou adopté avant
+      le 1er janvier 2013 de bénéficier de tout ou partie des majorations prévues aux II et
+      III de l'article L. 351-4. »
   nee_de: LEGIARTI000025022551
   bornes:
     liquidation.date_effet: [2012-01-01, null]

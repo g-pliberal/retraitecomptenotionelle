@@ -31,7 +31,13 @@ versions:
 - id: avant_la_fermeture
   statut: lue
   textes:
-  - {id: JORFARTI000047445082, article: "loi n° 2023-270 du 14 avril 2023, article 1er, IX", en_vigueur: 2023-04-15}
+  - id: JORFARTI000047445082
+    article: loi n° 2023-270 du 14 avril 2023, article 1er, IX
+    en_vigueur: 2023-04-15
+    citation: >-
+      « IX.-Le 4° du VI s'applique aux membres du Conseil économique, social et
+      environnemental entrant en fonction à compter du 1er septembre 2023. Les I à V, les 1°
+      à 3° et 5° à 14° du VI et le VIII entrent en vigueur à la même date. »
   bornes:
     liquidation.date_effet: [null, 2023-09-01]
   contenu:
@@ -43,10 +49,37 @@ versions:
   statut: lue
   textes:
   - {id: JORFARTI000047445082, article: "loi n° 2023-270 du 14 avril 2023, article 1er, III et V", publie_le: 2023-04-15, citation: "les personnels salariés recrutés avant le 1er septembre 2023 et qui remplissent, sans aucune interruption à compter de cette date, les conditions d'affiliation à ce régime"}
-  - {id: LEGIARTI000047452586, article: "loi du 12 juillet 1937, article 1er, § 2", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047452586
+    article: loi du 12 juillet 1937, article 1er, § 2
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Par. 2 - Cette caisse a pour objet la constitution, au profit de l'affilié, d'une
+      pension en cas d'invalidité prématurée, la gestion des risques maladie, longue
+      maladie, maternité et décès, le versement d'indemnités en cas de chômage et,
+      éventuellement, la création d'œuvres sanitaires et sociales, dans des conditions
+      déterminées par le décret en Conseil d'Etat prévu à l'article 5 de la présente loi.
+      L'affiliation à cette caisse est obligatoire pour tous les clercs et employés, dès
+      leur entrée en fonctions, selon des modalités définies par décret en Conseil d'Etat.
+      Cette caisse a également pour objet la constitution, au profit des clercs et employés
+      de notaire recrutés avant le 1er septembre 2023 et qui remplissent, sans aucune
+      interruption à compter de cette date, les conditions d'affiliation à la caisse, d'une
+      pension en cas de vieillesse et, en cas de décès, d'une pension au profit du conjoint
+      et des enfants mineurs. »
   - {id: LEGIARTI000047452582, article: "loi n° 2004-803 du 9 août 2004, article 16, I", en_vigueur: 2023-09-01, citation: "les personnels salariés recrutés avant le 1er septembre 2023 et qui remplissent, sans aucune interruption à compter de cette date, les conditions d'affiliation à ce régime"}
-  - {id: LEGIARTI000047909906, article: "décret n° 90-1215 du 20 décembre 1990, article 2, 2°", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047908882, article: "statut national du personnel des IEG (décret n° 46-1541), annexe 3, article 1er", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047909906
+    article: décret n° 90-1215 du 20 décembre 1990, article 2, 2°
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 2° Au titre de l'assurance vieillesse et du versement des pensions de réversion et
+      d'orphelin, les assurés mentionnés au 1° recrutés avant le 1er septembre 2023 qui
+      remplissent, sans aucune interruption à compter de cette date, les conditions
+      d'affiliation à ce régime. »
+  - id: LEGIARTI000047908882
+    article: statut national du personnel des IEG (décret n° 46-1541), annexe 3, article 1er
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les services validés au titre des 2°, 3° et 5° ne peuvent être pris en compte pour
+      parfaire la condition de durée minimale d'affiliation prévue à l'article 1er. »
   nee_de: JORFARTI000047445082
   bornes:
     liquidation.date_effet: [2023-09-01, 2024-01-01]
@@ -66,11 +99,43 @@ versions:
   - {id: JORFARTI000048668717, article: "loi n° 2023-1250 du 26 décembre 2023, article 15, V, VI et VIII", publie_le: 2023-12-27, citation: "En cas de suspension ou de rupture du contrat de travail intervenue avant le 1er septembre 2023, quelle qu'en soit la cause, l'affiliation est maintenue pour une durée maximale de dix ans à compter de la suspension ou de la rupture du contrat"}
   - {id: LEGIARTI000048701185, article: "loi du 12 juillet 1937, article 1er, § 2", en_vigueur: 2024-01-01, citation: "En cas de suspension ou de rupture du contrat de travail intervenue avant le 1er septembre 2023, quelle qu'en soit la cause, l'affiliation est maintenue pour une durée maximale de dix ans à compter de la suspension ou de la rupture du contrat"}
   - {id: LEGIARTI000048701181, article: "loi n° 2004-803 du 9 août 2004, article 16, I", en_vigueur: 2024-01-01, citation: "En cas de suspension ou de rupture du contrat de travail intervenue avant le 1er septembre 2023, quelle qu'en soit la cause, l'affiliation est maintenue pour une durée maximale de dix ans à compter de la suspension ou de la rupture du contrat"}
-  - {id: LEGIARTI000051830772, article: "décret n° 90-1215 du 20 décembre 1990, article 2, 2°", en_vigueur: 2025-07-02}
-  - {id: LEGIARTI000051830767, article: "décret n° 90-1215 du 20 décembre 1990, article 4, 2°", en_vigueur: 2025-07-02}
-  - {id: LEGIARTI000052088701, article: "décret n° 2025-799 du 11 août 2025, article 1er", en_vigueur: 2025-08-14}
-  - {id: LEGIARTI000052046341, article: "décret n° 2025-761 du 4 août 2025, article 1er", en_vigueur: 2025-08-06}
-  - {id: LEGIARTI000052046924, article: "statut national du personnel des IEG (décret n° 46-1541), annexe 3, article 1er", en_vigueur: 2025-08-06}
+  - id: LEGIARTI000051830772
+    article: décret n° 90-1215 du 20 décembre 1990, article 2, 2°
+    en_vigueur: 2025-07-02
+    citation: >-
+      « 2° Au titre de l'assurance vieillesse et du versement des pensions de réversion et
+      d'orphelin, les assurés mentionnés au 1° recrutés avant le 1er septembre 2023 qui
+      remplissent, à compter de cette date, les conditions d'affiliation à ce régime prévues
+      au paragraphe 2 de l'article 1 er de la loi du 12 juillet 1937 susvisée. »
+  - id: LEGIARTI000051830767
+    article: décret n° 90-1215 du 20 décembre 1990, article 4, 2°
+    en_vigueur: 2025-07-02
+    citation: >-
+      « 2° Au titre de l'assurance vieillesse et du versement des pensions de réversion et
+      d'orphelin, les assurés mentionnés au 1° recrutés avant le 1er septembre 2023 qui
+      remplissent, à compter de cette date, les conditions d'affiliation à ce régime prévues
+      au paragraphe 2 de l'article 1 er de la loi du 12 juillet 1937 susvisée. »
+  - id: LEGIARTI000052088701
+    article: décret n° 2025-799 du 11 août 2025, article 1er
+    en_vigueur: 2025-08-14
+    citation: >-
+      « 10° Le congé pour la création ou la reprise d'entreprise prévu au 1° de l'article L.
+      3142-105 du code du travail ; 11° Le congé pour les salariés natifs des départements
+      d'outre-mer travaillant en métropole prévu à l'article 18.6 de la convention
+      collective nationale du notariat du 8 juin 2001 ; »
+  - id: LEGIARTI000052046341
+    article: décret n° 2025-761 du 4 août 2025, article 1er
+    en_vigueur: 2025-08-06
+    citation: >-
+      « 2° Le congé parental d'éducation prévu au 1° de l'article L. 1225-47 du même code ;
+      3° Le congé de présence parentale prévu à l'article L. 1225-62 du même code ; 4° Le
+      congé de solidarité familiale prévu à l'article L. 3142-6 du même code ; »
+  - id: LEGIARTI000052046924
+    article: statut national du personnel des IEG (décret n° 46-1541), annexe 3, article 1er
+    en_vigueur: 2025-08-06
+    citation: >-
+      « Les services validés au titre des 2°, 3° et 5° ne peuvent être pris en compte pour
+      parfaire la condition de durée minimale d'affiliation prévue à l'article 1er. »
   nee_de: JORFARTI000048668717
   bornes:
     liquidation.date_effet: [2024-01-01, null]

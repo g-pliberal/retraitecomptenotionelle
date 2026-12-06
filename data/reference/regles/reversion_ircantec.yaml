@@ -36,9 +36,29 @@ versions:
 - id: veuves_1971
   statut: lue
   textes:
-  - {id: LEGIARTI000006381623, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 1971-02-09}
-  - {id: LEGIARTI000006381628, article: "arrêté du 30 décembre 1970, article 21", en_vigueur: 1971-02-09}
-  - {id: LEGIARTI000006368133, article: "décret n° 70-1277, article 11", en_vigueur: 1970-12-30}
+  - id: LEGIARTI000006381623
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 1971-02-09
+    citation: >-
+      « Par. 2 - En aucun cas, le nombre de points attribués à la veuve d'un retraité ne
+      peut dépasser celui qui a été acquis par le mari, compte tenu, éventuellement du
+      coefficient d'anticipation correspondant à l'âge atteint par ce dernier lors de sa
+      cessation d'activité. »
+  - id: LEGIARTI000006381628
+    article: arrêté du 30 décembre 1970, article 21
+    en_vigueur: 1971-02-09
+    citation: >-
+      « L'allocation cesse à la majorité ou au décès du dernier enfant, la veuve pouvant
+      toutefois, à partir de l'âge de cinquante ans, faire valoir les droits résultant de
+      l'article 20 ci-dessus. »
+  - id: LEGIARTI000006368133
+    article: décret n° 70-1277, article 11
+    en_vigueur: 1970-12-30
+    citation: >-
+      « Toutes dispositions contraires contenues dans le décret n° 70-1277 du 23 décembre
+      1970 sont annulées. Les modalités d'application du présent décret seront fixées par
+      arrêté du ministre de l'économie et des finances, du ministre de la santé publique et
+      de la sécurité sociale et du ministre de l'intérieur. »
   nee_de: LEGIARTI000006381623
   bornes:
     conjoint.deces: [null, 1976-01-03]
@@ -71,8 +91,24 @@ versions:
 - id: veufs_1976
   statut: lue
   textes:
-  - {id: LEGIARTI000006381624, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 1976-01-03}
-  - {id: LEGIARTI000006381629, article: "arrêté du 30 décembre 1970, article 21", en_vigueur: 1976-01-03}
+  - id: LEGIARTI000006381624
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 1976-01-03
+    citation: >-
+      « Le veuf non remarié d'un agent ou d'un ancien agent a droit, à partir de soixante
+      ans, à une allocation de retraite calculée sur la moitié des points acquis par le
+      défunt et dans la limite de 26.000 points. Par. 2 - En aucun cas le nombre de points
+      attribués au conjoint survivant d'un retraité ne peut dépasser celui acquis par
+      l'affilié, compte tenu éventuellement du coefficient d'anticipation correspondant à
+      l'âge atteint par ce dernier lors de sa cessation d'activité. »
+  - id: LEGIARTI000006381629
+    article: arrêté du 30 décembre 1970, article 21
+    en_vigueur: 1976-01-03
+    citation: >-
+      « La veuve remplissant les conditions prévues à l'article 20 peut, quel que soit son
+      âge, bénéficier, dès le décès de son mari, de l'allocation prévue à cet article si
+      elle a au moins deux enfants /M/mineurs/M/ARR. 1978-03-23 : de moins de 21 ans// à sa
+      charge au moment du décès. »
   nee_de: LEGIARTI000006381624
   bornes:
     conjoint.deces: [1976-01-03, 1980-03-18]
@@ -104,8 +140,22 @@ versions:
 - id: divorces_1980
   statut: lue
   textes:
-  - {id: LEGIARTI000006381625, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 1980-03-18}
-  - {id: LEGIARTI000006381630, article: "arrêté du 30 décembre 1970, article 21", en_vigueur: 1980-03-18}
+  - id: LEGIARTI000006381625
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 1980-03-18
+    citation: >-
+      « Par. 2 - L'ancien conjoint divorcé non remarié a droit dans les mêmes conditions
+      d'âge à l'allocation prévue au paragraphe 1. Lorsque, au décès de l'auteur du droit,
+      il existe un conjoint et un ou plusieurs anciens conjoints divorcés non remariés,
+      l'allocation est répartie entre le conjoint survivant et le ou les anciens conjoints
+      divorcés non remariés, au prorata de la durée respective de chaque mariage. »
+  - id: LEGIARTI000006381630
+    article: arrêté du 30 décembre 1970, article 21
+    en_vigueur: 1980-03-18
+    citation: >-
+      « Pour obtenir la liquidation de son allocation, le conjoint ou l'ancien conjoint
+      survivant doit formuler une demande accompagnée des pièces justificatives de sa
+      situation matrimoniale. »
   nee_de: LEGIARTI000006381625
   bornes:
     conjoint.deces: [1980-03-18, 1994-01-06]
@@ -139,7 +189,14 @@ versions:
 - id: enfant_1994
   statut: lue
   textes:
-  - {id: LEGIARTI000006381626, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 1994-01-06}
+  - id: LEGIARTI000006381626
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 1994-01-06
+    citation: >-
+      « Par. 4 - Le droit à l'allocation de veuf ou de veuve ou d'ancien conjoint est
+      reconnu si le mariage a duré au moins quatre ans ou s'il a été contracté deux ans au
+      moins avant que l'assujetti n'ait atteint l'âge de cinquante-cinq ans ou ait cessé les
+      fonctions au titre desquelles il était affilié au présent régime. »
   nee_de: LEGIARTI000006381626
   bornes:
     conjoint.deces: [1994-01-06, 2004-01-01]
@@ -172,15 +229,86 @@ versions:
 - id: conjoints_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006381627, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000036755178, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000049864855, article: "arrêté du 30 décembre 1970, article 20", en_vigueur: 2024-09-01}
-  - {id: LEGIARTI000006381631, article: "arrêté du 30 décembre 1970, article 21", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000036755227, article: "arrêté du 30 décembre 1970, article 21", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000036755337, article: "arrêté du 30 décembre 1970, article 22", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000049864853, article: "arrêté du 30 décembre 1970, article 23", en_vigueur: 2024-09-01}
-  - {id: LEGIARTI000036755216, article: "arrêté du 30 décembre 1970, article 24", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000019511940, article: "arrêté du 30 décembre 1970, article 25", en_vigueur: 2008-09-25}
+  - id: LEGIARTI000006381627
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Paragraphe 1. Le conjoint non remarié d'un agent ou d'un ancien agent a droit, à
+      partir de cinquante ans, à une allocation de retraite calculée sur la moitié des
+      points acquis par l'agent ou l'ancien agent décédé, sans qu'il soit tenu compte du
+      coefficient de réduction dont ce total a pu être affecté pour la liquidation de la
+      retraite du conjoint (1). »
+  - id: LEGIARTI000036755178
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 2018-03-31
+    citation: >-
+      « I. Le conjoint non remarié d'un agent ou d'un ancien agent a droit, à partir de
+      cinquante ans, à une allocation de retraite calculée sur la moitié des points acquis
+      par l'agent ou l'ancien agent décédé, sans qu'il soit tenu compte du coefficient de
+      réduction dont ce total a pu être affecté pour la liquidation de la retraite du
+      conjoint (1). »
+  - id: LEGIARTI000049864855
+    article: arrêté du 30 décembre 1970, article 20
+    en_vigueur: 2024-09-01
+    citation: >-
+      « I. - Le conjoint non remarié d'un agent ou d'un ancien agent a droit, à partir de
+      cinquante ans, à une allocation de retraite calculée sur la moitié des points acquis
+      par l'agent ou l'ancien agent décédé, sans qu'il soit tenu compte du coefficient de
+      réduction dont ce total a pu être affecté pour la liquidation de la retraite du
+      conjoint (1). »
+  - id: LEGIARTI000006381631
+    article: arrêté du 30 décembre 1970, article 21
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Cette allocation lui est servie soit à partir du premier jour du mois suivant le
+      décès de l'agent si, à cette date, il remplit la condition d'âge prévue au paragraphe
+      1 de l'article 20 ci-dessus, soit, dans le cas contraire, du premier jour du mois
+      suivant la date à compter de laquelle cette condition d'âge est remplie. »
+  - id: LEGIARTI000036755227
+    article: arrêté du 30 décembre 1970, article 21
+    en_vigueur: 2018-03-31
+    citation: >-
+      « Cette allocation lui est servie soit à partir du premier jour du mois suivant le
+      décès de l'agent si, à cette date, il remplit la condition d'âge prévue au I de
+      l'article 20, soit, dans le cas contraire, du premier jour du mois suivant la date à
+      compter de laquelle cette condition d'âge est remplie. »
+  - id: LEGIARTI000036755337
+    article: arrêté du 30 décembre 1970, article 22
+    en_vigueur: 2018-03-31
+    citation: >-
+      « L'allocation de veuf, de veuve ou d'ancien conjoint est supprimée lorsque le
+      bénéficiaire vient à se remarier. Dans ce cas, si l'intéressé redevient veuf ou
+      divorcé après son dernier mariage, il peut sur sa demande recouvrer son droit à
+      l'allocation de réversion. Si son dernier mariage lui ouvre également droit à une
+      allocation au titre du régime de l'IRCANTEC, le conjoint survivant ou l'ancien
+      conjoint remarié redevenu veuf ou divorcé peut opter pour l'allocation du montant le
+      plus élevé. »
+  - id: LEGIARTI000049864853
+    article: arrêté du 30 décembre 1970, article 23
+    en_vigueur: 2024-09-01
+    citation: >-
+      « Les enfants âgés de moins de vingt et un ans ont chacun droit après le décès de
+      leurs parents et jusqu'à leur vingt et unième anniversaire à une allocation calculée
+      sur le cinquième du nombre des points acquis par l'agent décédé, sans qu'il soit tenu
+      compte du coefficient d'anticipation dont ces points ont pu être affectés. »
+  - id: LEGIARTI000036755216
+    article: arrêté du 30 décembre 1970, article 24
+    en_vigueur: 2018-03-31
+    citation: >-
+      « Pour l'application des dispositions des articles 21 et 23 sont assimilés aux enfants
+      âgés de moins de vingt et un ans les enfants qui au jour du décès du dernier de leurs
+      parents se trouvaient à la charge effective de ce dernier par suite d'une infirmité
+      permanente les mettant dans l'impossibilité de gagner leur vie. L'allocation
+      d'orphelin est suspendue si l'enfant cesse d'être dans l'impossibilité de gagner sa
+      vie. »
+  - id: LEGIARTI000019511940
+    article: arrêté du 30 décembre 1970, article 25
+    en_vigueur: 2008-09-25
+    citation: >-
+      « Lorsque le nombre de points est inférieur à 300, il n'est pas versé d'allocation ;
+      l'intéressé reçoit lors de la liquidation un versement unique égal au produit du total
+      des points de retraite par le salaire de référence de l'année précédant la date de la
+      liquidation. »
   nee_de: LEGIARTI000006381627
   bornes:
     conjoint.deces: [2004-01-01, null]

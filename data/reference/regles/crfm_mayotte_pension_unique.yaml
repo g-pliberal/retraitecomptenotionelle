@@ -54,16 +54,100 @@ versions:
 - id: pension_unique
   statut: lue
   textes:
-  - {id: LEGIARTI000006386575, article: "loi n° 2001-616 du 11 juillet 2001, article 64-1, VII", en_vigueur: 2007-02-06}
-  - {id: LEGIARTI000034109989, article: "loi n° 2001-616, article 64-1, VII à XI", en_vigueur: 2017-03-02}
-  - {id: LEGIARTI000026637112, article: "décret n° 2012-1256 du 13 novembre 2012, article 2", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000026637120, article: "décret n° 2012-1256, article 3", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000026637119, article: "décret n° 2012-1256, article 5", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000026637129, article: "décret n° 2012-1256, article 9", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000026637132, article: "décret n° 2012-1256, article 10", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000026637135, article: "décret n° 2012-1256, article 14", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000026637137, article: "décret n° 2012-1256, article 15", en_vigueur: 2012-11-16}
-  - {id: LEGIARTI000027239454, article: "décret n° 2013-255 du 26 mars 2013, article 2", en_vigueur: 2013-03-29}
+  - id: LEGIARTI000006386575
+    article: loi n° 2001-616 du 11 juillet 2001, article 64-1, VII
+    en_vigueur: 2007-02-06
+    citation: >-
+      « VII. - Les agents mentionnés aux II et III qui sont intégrés ou titularisés dans un
+      des corps ou cadres d'emplois mentionnés au II demeurent assujettis pour les risques
+      sociaux autres que la vieillesse et l'invalidité aux régimes de sécurité sociale
+      auxquels ils sont affiliés à la date de publication de la loi n° 2003-660 du 21
+      juillet 2003 précitée. »
+  - id: LEGIARTI000034109989
+    article: loi n° 2001-616, article 64-1, VII à XI
+    en_vigueur: 2017-03-02
+    citation: >-
+      « VII. - Les agents mentionnés aux II et III qui sont intégrés ou titularisés dans un
+      des corps ou cadres d'emplois mentionnés au II demeurent assujettis pour les risques
+      sociaux autres que la vieillesse et l'invalidité aux régimes de sécurité sociale
+      auxquels ils sont affiliés à la date de publication de la loi n° 2003-660 du 21
+      juillet 2003 précitée. Ils sont affiliés, au jour de leur intégration ou de leur
+      titularisation et au plus tôt à compter du premier jour du sixième mois qui suit la
+      publication de la loi n° 2007-148 du 2 février 2007 de modernisation de la fonction
+      publique, au régime spécial de retraite correspondant au corps ou cadre d'emplois
+      d'intégration ou de titularisation. Les services effectués par ces agents sont pris en
+      compte dans une pension unique liquidée comme suit : - les services effectués
+      antérieurement à l'affiliation au régime spécial précité sont pris en compte selon les
+      règles applicables, au 1er janvier 2006, dans le régime de la caisse de retraite des
+      fonctionnaires et agents des collectivités publiques de Mayotte en retenant les
+      derniers émoluments soumis à retenue pour pension perçus par l'intéressé depuis six
+      mois au moins avant l'affiliation au régime spécial de retraite ; »
+  - id: LEGIARTI000026637112
+    article: décret n° 2012-1256 du 13 novembre 2012, article 2
+    en_vigueur: 2012-11-16
+    citation: >-
+      « Le droit à pension unique est acquis aux agents mentionnés à l'article 1er qui
+      remplissent la condition de deux années de services civils et militaires effectifs
+      prévue à l'article R. 4-1 du code des pensions civiles et militaires de retraite et à
+      l'article 7 du décret du 26 décembre 2003 susvisé. »
+  - id: LEGIARTI000026637120
+    article: décret n° 2012-1256, article 3
+    en_vigueur: 2012-11-16
+    citation: >-
+      « Elle est notifiée à l'agent concerné au terme d'un délai de six mois à compter de la
+      date de publication du présent décret. »
+  - id: LEGIARTI000026637119
+    article: décret n° 2012-1256, article 5
+    en_vigueur: 2012-11-16
+    citation: >-
+      « La part de pension mentionnée à l'article 3 est revalorisée jusqu'à la concession de
+      la pension unique dans les conditions prévues pour la revalorisation des pensions
+      concédées au titre du régime spécial d'accueil. »
+  - id: LEGIARTI000026637129
+    article: décret n° 2012-1256, article 9
+    en_vigueur: 2012-11-16
+    citation: >-
+      « Le montant de la pension unique ne peut être inférieur aux montants définis à
+      l'article L. 17 du code des pensions civiles et militaires de retraite ou à l'article
+      22 du décret du 26 décembre 2003 susvisé, dès lors que le bénéficiaire remplit les
+      conditions prévues à ces mêmes articles. »
+  - id: LEGIARTI000026637132
+    article: décret n° 2012-1256, article 10
+    en_vigueur: 2012-11-16
+    citation: >-
+      « Les enfants nés après l'affiliation du fonctionnaire au régime spécial précité sont
+      pris en compte conformément aux dispositions prévues aux articles L. 9, L. 9 ter et L.
+      12 bis du code des pensions civiles et militaires de retraite ou à l'article 11 et au
+      I de l'article 21 du décret du 26 décembre 2003 susvisé. »
+  - id: LEGIARTI000026637135
+    article: décret n° 2012-1256, article 14
+    en_vigueur: 2012-11-16
+    citation: >-
+      « Les agents mentionnés à l'article 1er qui choisissent de ne pas conserver, à titre
+      personnel, le bénéfice de l'âge d'ouverture de leurs droits à pension et la limite
+      d'âge prévus au septième alinéa du VII de l'article 64-1 de la loi du 11 juillet 2001
+      susvisé doivent faire connaître leur choix au ministre ou à la collectivité dont ils
+      relèvent au moins six mois avant la date à laquelle ils auraient atteint l'âge
+      d'ouverture du droit. »
+  - id: LEGIARTI000026637137
+    article: décret n° 2012-1256, article 15
+    en_vigueur: 2012-11-16
+    citation: >-
+      « Le versement de cotisations prévu au VIII de l'article 64-1 de la loi du 11 juillet
+      2001 susvisée est calculé sur la base des derniers traitements soumis à cotisations
+      pour pensions au titre du régime spécial de retraite du corps ou cadre d'emplois
+      d'intégration ou de titularisation de l'intéressé, compte tenu du ou des plafonds
+      prévus pour le calcul des cotisations de sécurité sociale au cours de la période où il
+      a été soumis au régime spécial de retraite précité. »
+  - id: LEGIARTI000027239454
+    article: décret n° 2013-255 du 26 mars 2013, article 2
+    en_vigueur: 2013-03-29
+    citation: >-
+      « 2° Par le service des retraites de l'Etat lorsque l'assuré occupait, au moment où il
+      a cessé d'être affilié à la caisse de retraite des fonctionnaires et agents des
+      collectivités publiques de Mayotte, un emploi qui aurait donné lieu à affiliation au
+      service des retraites de l'Etat si les dispositions du VII de l'article 64-1 de la loi
+      du 11 juillet 2001 susvisée lui avaient été applicables. »
   nee_de: LEGIARTI000006386575
   bornes:
     liquidation.date_effet: [2007-08-01, null]

@@ -55,9 +55,22 @@ versions:
   - {id: LEGIARTI000024871109, article: "décret n° 72-968, article 2", en_vigueur: 2012-01-01, citation: "30,16 points de retraite pour les périodes de cotisation comprises entre le 1er juillet 1972 et le 31 décembre 1993"}
   - {id: LEGIARTI000006738371, article: "D. 645-2 CSS", en_vigueur: 1985-12-21, citation: "la cotisation annuelle des bénéficiaires"}
   - {id: LEGIARTI000006738372, article: "D. 645-2 CSS", en_vigueur: 1986-01-01, citation: "la cotisation annuelle des bénéficiaires"}
-  - {id: LEGIARTI000006738166, article: "D. 645-3 CSS", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006738166
+    article: D. 645-3 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le montant de la cotisation annuelle des régimes d'assurance maladie cités au 2° de
+      l'article L. 645-2 est fixé au double de la cotisation des bénéficiaires pour chacune
+      des catégories professionnelles intéressées. »
   - {id: LEGIARTI000006738373, article: "D. 645-2 CSS", en_vigueur: 1993-03-30, citation: "la cotisation annuelle des bénéficiaires"}
-  - {id: LEGIARTI000006738167, article: "D. 645-3 CSS", en_vigueur: 1993-03-30}
+  - id: LEGIARTI000006738167
+    article: D. 645-3 CSS
+    en_vigueur: 1993-03-30
+    citation: >-
+      « Le montant de la cotisation annuelle des régimes d'assurance maladie cités au 2° de
+      l'article L. 645-2 est égal à la cotisation exigible des bénéficiaires pratiquant les
+      tarifs conventionnels pour les médecins et au double de celle-ci pour chacune des
+      autres catégories professionnelles concernées. »
   - id: LEGIARTI000006765951
     article: décret n° 72-968, article 6, du 1er juillet 1981 au 28 avril 1988
     en_vigueur: 1981-07-01
@@ -187,8 +200,20 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000024871109, article: "décret n° 72-968, article 2", en_vigueur: 2012-01-01, citation: "27 points pour les périodes de cotisation postérieures au 31 décembre 1993"}
-  - {id: LEGIARTI000006738374, article: "D. 645-2 CSS", en_vigueur: 1994-01-01}
-  - {id: LEGIARTI000006738168, article: "D. 645-3 CSS", en_vigueur: 1994-07-08}
+  - id: LEGIARTI000006738374
+    article: D. 645-2 CSS
+    en_vigueur: 1994-01-01
+    citation: >-
+      « 2°) pour les chirurgiens-dentistes, à treize fois la valeur, au 1er janvier de
+      l'année en cause, du tarif conventionnel de la lettre-clé C fixé dans les conditions
+      prévues par l'article L. 162-9 ; »
+  - id: LEGIARTI000006738168
+    article: D. 645-3 CSS
+    en_vigueur: 1994-07-08
+    citation: >-
+      « Le montant de la cotisation annuelle des régimes d'assurance maladie cités au 2° de
+      l'article L. 645-2 est fixé au double de la cotisation des bénéficiaires pour chacune
+      des catégories professionnelles intéressées. »
   - id: LEGIARTI000006765957
     article: décret n° 72-968, article 6, depuis le 8 juillet 1994
     en_vigueur: 1994-07-08
@@ -199,10 +224,39 @@ versions:
       43,333 2 fois la valeur au 1er janvier 1993 du tarif de la consultation du médecin
       omnipraticien conventionné servant de base au remboursement par les organismes
       d'assurance maladie. »
-  - {id: LEGIARTI000006738375, article: "D. 645-2 CSS", en_vigueur: 1995-01-01}
-  - {id: LEGIARTI000006738169, article: "D. 645-3 CSS", en_vigueur: 1995-08-31}
-  - {id: LEGIARTI000006738376, article: "D. 645-2 CSS", en_vigueur: 1999-01-01}
-  - {id: LEGIARTI000023380413, article: "D. 645-2 CSS", en_vigueur: 2010-12-31}
+  - id: LEGIARTI000006738375
+    article: D. 645-2 CSS
+    en_vigueur: 1995-01-01
+    citation: >-
+      « 2°) pour les chirurgiens-dentistes, à 46,33 fois la valeur, au 1er janvier de
+      l'année en cause, du tarif conventionnel de la lettre-clé C fixé dans les conditions
+      prévues par l'article L. 162-9 ; »
+  - id: LEGIARTI000006738169
+    article: D. 645-3 CSS
+    en_vigueur: 1995-08-31
+    citation: >-
+      « Le montant de la cotisation visé à l'alinéa précédent est réparti au prorata, sur la
+      base du dernier exercice connu, du montant des prestations en nature de l'assurance
+      maladie et maternité servies par chacun des régimes, à l'exclusion des prestations de
+      l'assurance volontaire visées aux articles L. 742-1 à L. 742-3, R. 742-1 à R. 742-40,
+      de l'assurance personnelle visées aux articles L. 741-1 à L. 741-13, R. 741-1 à R.
+      741-40 et D. 741-15 et de la participation au financement des avantages sociaux des
+      praticiens et auxiliaires médicaux conventionnés visées aux articles L. 722-1 à L.
+      722-9 et L. 645-2, R. 722-1 à R. 722-5. »
+  - id: LEGIARTI000006738376
+    article: D. 645-2 CSS
+    en_vigueur: 1999-01-01
+    citation: >-
+      « 2°) pour les chirurgiens-dentistes, à cinquante fois la valeur, au 1er janvier de
+      l'année en cause, du tarif conventionnel de la lettre-clé C fixé dans les conditions
+      prévues par l'article L. 162-9 ; »
+  - id: LEGIARTI000023380413
+    article: D. 645-2 CSS
+    en_vigueur: 2010-12-31
+    citation: >-
+      « La cotisation due par les assurés reprenant ou poursuivant une activité relevant de
+      l'article L. 643-6 est fixée, en application de la seconde phrase du premier alinéa de
+      l'article L. 645-2, à compter de l'exercice 2011, à 3 %. »
   - {id: LEGIARTI000006743830, article: "L. 645-5 CSS", en_vigueur: 2006-01-01, citation: "Les points non liquidés et acquis antérieurement au 1er janvier 2006 ouvrent droit à un montant annuel de pension égal à la somme des produits du nombre de points acquis chaque année par une valeur de service du point"}
   - id: LEGIARTI000006765944
     article: décret n° 72-968, article 2, du 8 juillet 1994 au 28 mars 1999
@@ -271,13 +325,54 @@ versions:
   textes:
   - {id: LEGITEXT000024853546, reference: "décret n° 2011-1644 du 25 novembre 2011 relatif au régime des prestations complémentaires de vieillesse des médecins libéraux", en_vigueur: 2012-01-01}
   - {id: LEGIARTI000024853551, article: "décret n° 2011-1644, article 1er", en_vigueur: 2012-01-01, citation: "revalorisé chaque année en fonction de l'évolution constatée du revenu moyen"}
-  - {id: LEGIARTI000033090911, article: "décret n° 2011-1644, article 2", en_vigueur: 2016-09-05}
+  - id: LEGIARTI000033090911
+    article: décret n° 2011-1644, article 2
+    en_vigueur: 2016-09-05
+    citation: >-
+      « Par dérogation aux dispositions de l'alinéa précédent, la cotisation d'ajustement
+      due par les médecins au titre des deux premières années civiles d'activité non
+      salariée dans le cadre de la convention mentionnée à l'article L. 162-14 du code de la
+      sécurité sociale est assise sur les mêmes bases forfaitaires que celle due au titre du
+      deuxième alinéa de l'article L. 131-6-2 du même code. »
   - {id: LEGIARTI000024853554, article: "décret n° 2011-1644, article 3", en_vigueur: 2012-01-01, citation: "dans la limite de neuf points par an"}
-  - {id: LEGIARTI000024853558, article: "décret n° 2011-1644, article 5", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000033090908, article: "décret n° 2011-1644, article 4", en_vigueur: 2016-09-05}
-  - {id: LEGIARTI000052567955, article: "décret n° 2011-1644, article 4", en_vigueur: 2025-11-14}
-  - {id: LEGIARTI000026799784, article: "L. 645-5 CSS", en_vigueur: 2012-12-19}
-  - {id: LEGIARTI000041455350, article: "D. 645-2 CSS", en_vigueur: 2020-01-01}
+  - id: LEGIARTI000024853558
+    article: décret n° 2011-1644, article 5
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Par dérogation aux dispositions du I de l'article 4, la valeur de service mentionnée
+      au premier alinéa de l'article L. 645-5 du code de la sécurité sociale est égale, pour
+      les 300 premiers points des pensions de réversion, à 15,55 euros. »
+  - id: LEGIARTI000033090908
+    article: décret n° 2011-1644, article 4
+    en_vigueur: 2016-09-05
+    citation: >-
+      « 2° S'agissant des points liquidés à compter du 1er janvier 2011 : 15,55 euros pour
+      le premier semestre de l'exercice 2012 ; 13 euros à compter du second semestre de
+      l'exercice 2012. »
+  - id: LEGIARTI000052567955
+    article: décret n° 2011-1644, article 4
+    en_vigueur: 2025-11-14
+    citation: >-
+      « 2° S'agissant des points liquidés à compter du 1er janvier 2011 : 15,55 euros pour
+      le premier semestre de l'exercice 2012 ; 13 euros à compter du second semestre de
+      l'exercice 2012 et jusqu'à l'exercice 2020 ; 13,05 euros pour l'exercice 2021 ; 13,19
+      euros pour l'exercice 2022 ; 13,45 euros à compter de l'exercice 2023 ; 13,58 euros à
+      compter de l'exercice 2025. »
+  - id: LEGIARTI000026799784
+    article: L. 645-5 CSS
+    en_vigueur: 2012-12-19
+    citation: >-
+      « La valeur de service du point de retraite pour les prestations de droit direct et
+      les pensions de réversion liquidées antérieurement au 1er janvier 2006 est fixée par
+      décret pour chacun des régimes. »
+  - id: LEGIARTI000041455350
+    article: D. 645-2 CSS
+    en_vigueur: 2020-01-01
+    citation: >-
+      « La cotisation due par les assurés reprenant ou poursuivant une activité relevant de
+      l'article L. 643-6 ainsi que par les assurés relevant de l'article L. 642-4-2 est
+      fixée, en application de la seconde phrase du premier alinéa de l'article L. 645-2 et
+      du premier alinéa de l'article L. 645-2-1, à 3 %. »
   - id: LEGIARTI000024853556
     article: décret n° 2011-1644, article 4, du 1er janvier 2012 au 5 septembre 2016
     en_vigueur: 2012-01-01
@@ -364,11 +459,39 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000052567960, article: "décret n° 2011-1644, article 2, rédaction du décret n° 2025-1076", en_vigueur: 2025-11-14, citation: "aux cotisations et aux prestations dues au titre des périodes courant à compter du 1er janvier 2026"}
-  - {id: LEGIARTI000054168407, article: "décret n° 72-968, article 1er, rédaction du décret n° 2026-418", en_vigueur: 2026-07-01}
+  - id: LEGIARTI000054168407
+    article: décret n° 72-968, article 1er, rédaction du décret n° 2026-418
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Les médecins bénéficient du régime de prestations complémentaires de vieillesse
+      prévu par l'article L. 645-1 du code de la sécurité sociale dans les conditions
+      définies par le présent décret. »
   - {id: LEGIARTI000054168410, article: "décret n° 72-968, article 2", en_vigueur: 2026-07-01, citation: "qui ne peuvent obtenir aucun nouveau droit à retraite au titre des cotisations versées"}
-  - {id: LEGIARTI000054168413, article: "décret n° 72-968, article 3", en_vigueur: 2026-07-01}
-  - {id: LEGIARTI000054168420, article: "décret n° 72-968, article 4", en_vigueur: 2026-07-01}
-  - {id: LEGIARTI000054168401, article: "décret n° 72-968, article 5-2", en_vigueur: 2026-07-01}
+  - id: LEGIARTI000054168413
+    article: décret n° 72-968, article 3
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Pour les médecins et étudiants en médecine ayant opté pour le dispositif prévu à
+      l'article L. 642-4-2 du code de la sécurité sociale, l'affiliation prend effet au
+      premier jour du trimestre civil au cours duquel est effectué le premier paiement des
+      cotisations et contributions mentionnées à l'article D. 642-4-3 du code de la sécurité
+      sociale, dans les conditions fixées à l'article R. 642-4 du même code. »
+  - id: LEGIARTI000054168420
+    article: décret n° 72-968, article 4
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Les dispositions du présent article ne sont pas applicables aux médecins et
+      étudiants en médecine ayant opté pour le dispositif prévu à l'article L. 642-4-2 du
+      code de la sécurité sociale. »
+  - id: LEGIARTI000054168401
+    article: décret n° 72-968, article 5-2
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Les conditions d'attribution et de service des prestations du présent régime sont
+      précisées par un règlement de la section professionnelle mentionnée au 3° de l'article
+      R. 641-1 du code de la sécurité sociale, approuvé par arrêté du ministre chargé de la
+      sécurité sociale, après avis de la Caisse nationale d'assurance vieillesse des
+      professions libérales. »
   - {id: LEGIARTI000054168425, article: "décret n° 72-968, article 7", en_vigueur: 2026-07-01, citation: "sont attribuées aux médecins ayant exercé, pendant au moins un an, leur activité professionnelle non-salariée dans le cadre des conventions"}
   nee_de: LEGIARTI000052567960
   bornes:

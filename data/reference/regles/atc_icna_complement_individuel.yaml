@@ -38,7 +38,18 @@ versions:
   - id: formule_2016
     statut: lue
     textes:
-      - {id: LEGIARTI000030024692, article: "art. 6-1, II, créé par la loi n° 2014-1654, art. 124", en_vigueur: 2015-01-01}
+      - id: LEGIARTI000030024692
+        article: art. 6-1, II, créé par la loi n° 2014-1654, art. 124
+        en_vigueur: 2015-01-01
+        citation: >-
+          « II.-Les ingénieurs du contrôle de la navigation aérienne radiés des cadres par
+          limite d'âge ou pour invalidité à compter du 1er janvier 2012, lorsqu'ils n'ont
+          pas pu acquérir la durée des services et bonifications nécessaire pour obtenir le
+          pourcentage maximum de liquidation de la pension civile et militaire défini à
+          l'article L. 13 du code des pensions civiles et militaires de retraite, sont
+          susceptibles de bénéficier d'un complément individuel temporaire pendant la même
+          durée que celle fixée pour l'allocation temporaire complémentaire définie au
+          premier alinéa du I du présent article. »
       - {id: LEGIARTI000033737533, article: "décret n° 2016-1892, art. 1er", en_vigueur: 2016-12-30, lu_le: 2026-11-24}
     nee_de: LEGIARTI000030024692
     bornes:

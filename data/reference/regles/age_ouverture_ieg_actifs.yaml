@@ -141,9 +141,33 @@ versions:
   textes:
   - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 10, II, 16, I, et 45, I ter et V, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "1° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale ; 2° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale abaissé de cinq ans, s'il totalise dix-sept ans de services effectifs actifs, insalubres et militaires"}
   - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06, citation: "1° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale ; 2° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale abaissé de cinq ans, s'il totalise dix-sept ans de services effectifs actifs, insalubres et militaires"}
-  - {id: LEGIARTI000047452768, article: "code de la sécurité sociale, L. 161-17-2", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000051289659, article: "code de la sécurité sociale, L. 161-17-2", en_vigueur: 2025-02-28}
-  - {id: LEGIARTI000053280889, article: "code de la sécurité sociale, L. 161-17-2", en_vigueur: 2025-12-31}
+  - id: LEGIARTI000047452768
+    article: code de la sécurité sociale, L. 161-17-2
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Cet âge est fixé par décret dans la limite de l'âge mentionné au premier alinéa pour
+      les assurés nés avant le 1er janvier 1968 et, pour ceux nés entre le 1er septembre
+      1961 et le 31 décembre 1967, de manière croissante, à raison de trois mois par
+      génération. »
+  - id: LEGIARTI000051289659
+    article: code de la sécurité sociale, L. 161-17-2
+    en_vigueur: 2025-02-28
+    citation: >-
+      « L'âge d'ouverture du droit à une pension de retraite mentionné au premier alinéa de
+      l'article L. 351-1 du présent code, au 1° du I de l'article L. 24 et au 1° de
+      l'article L. 25 du code des pensions civiles et militaires de retraite est fixé à
+      soixante-quatre ans pour les assurés nés à compter du 1er janvier 1968. Cet âge est
+      fixé par décret dans la limite de l'âge mentionné au premier alinéa pour les assurés
+      nés avant le 1er janvier 1968 et, pour ceux nés entre le 1er septembre 1961 et le 31
+      décembre 1967, de manière croissante, à raison de trois mois par génération. »
+  - id: LEGIARTI000053280889
+    article: code de la sécurité sociale, L. 161-17-2
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Cet âge est fixé à : 1° Soixante-deux ans et trois mois, pour les assurés nés entre
+      le 1 er septembre 1961 et le 31 décembre 1961 ; 2° Soixante-deux ans et six mois, pour
+      les assurés nés en 1962 ; 3° Soixante-deux ans et neuf mois, pour les assurés nés
+      entre le 1 er janvier 1963 et le 31 mars 1965 ; »
   nee_de: LEGIARTI000047909955
   bornes:
     liquidation.date_effet: [2025-01-01, null]

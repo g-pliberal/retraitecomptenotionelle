@@ -41,8 +41,24 @@ versions:
     semestre de 1958, dont le droit s'ouvre au premier semestre de 2008
   fiabilite: haute à la SNCF, dont la caisse l'écrit ; moyenne à la RATP
   textes:
-  - {id: LEGIARTI000019108289, article: "décret n° 2008-639 (SNCF), article 35, I", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000019104897, article: "décret n° 2008-637 (RATP), article 51, I", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
+  - id: LEGIARTI000019108289
+    article: décret n° 2008-639 (SNCF), article 35, I
+    en_vigueur: 2008-07-01
+    publie_le: 2008-07-01
+    citation: >-
+      « I. - La durée des services et bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension mentionné à l'article 12 est fixée à 151 trimestres pour les
+      personnes remplissant les conditions définies aux articles 1er à 5 entre le 1er
+      juillet et le 31 décembre 2008 inclus. »
+  - id: LEGIARTI000019104897
+    article: décret n° 2008-637 (RATP), article 51, I
+    en_vigueur: 2008-07-01
+    publie_le: 2008-07-01
+    citation: >-
+      « I. ― La durée des services et bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension mentionné à l'article 23 est fixée à cent cinquante et un
+      trimestres pour les assurés remplissant les conditions définies aux articles 6 à 13
+      entre le 1er juillet et le 31 décembre 2008 inclus. »
   bornes:
     ouverture_du_droit: [null, 2008-07-01]
   contenu:
@@ -60,11 +76,51 @@ versions:
   - {id: LEGIARTI000019108289, article: "décret n° 2008-639 (SNCF), article 35, I", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "est fixée à 151 trimestres pour les personnes remplissant les conditions définies aux articles 1er à 5 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes remplissant les conditions [...] postérieurement au 31 décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à l'article 5 de la loi n° 2003-775 du 21 août 2003"}
   - {id: LEGIARTI000020085571, article: "même article", en_vigueur: 2009-01-01, citation: "est fixée à 151 trimestres pour les personnes remplissant les conditions définies aux articles 1er à 5 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes remplissant les conditions [...] postérieurement au 31 décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à l'article 5 de la loi n° 2003-775 du 21 août 2003"}
   - {id: LEGIARTI000029165209, article: "même article, rédaction du décret n° 2014-712", en_vigueur: 2014-06-29, publie_le: 2014-06-28, citation: "jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018"}
-  - {id: LEGIARTI000029149846, article: "décret n° 2008-639, article 12-1, rédaction du décret n° 2014-712, pensions prenant effet à compter du 1er janvier 2017", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000019104897, article: "décret n° 2008-637 (RATP), article 51, I", en_vigueur: 2008-07-01, publie_le: 2008-07-01}
-  - {id: LEGIARTI000020085597, article: "même article", en_vigueur: 2009-01-01}
+  - id: LEGIARTI000029149846
+    article: décret n° 2008-639, article 12-1, rédaction du décret n° 2014-712, pensions prenant effet à compter du 1er janvier 2017
+    en_vigueur: 2017-01-01
+    citation: >-
+      « La durée des services et des bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension est celle qui est en vigueur lorsque les agents atteignent l'âge
+      de cinquante-cinq ans. Par dérogation à l'alinéa précédent, la durée des services et
+      des bonifications exigée des agents qui remplissent les conditions de liquidation
+      d'une pension avant l'âge de cinquante-cinq ans est celle exigée des agents atteignant
+      l'âge de cinquante-cinq ans l'année à compter de laquelle la liquidation peut
+      intervenir. »
+  - id: LEGIARTI000019104897
+    article: décret n° 2008-637 (RATP), article 51, I
+    en_vigueur: 2008-07-01
+    publie_le: 2008-07-01
+    citation: >-
+      « I. ― La durée des services et bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension mentionné à l'article 23 est fixée à cent cinquante et un
+      trimestres pour les assurés remplissant les conditions définies aux articles 6 à 13
+      entre le 1er juillet et le 31 décembre 2008 inclus. Pour les assurés remplissant les
+      conditions définies à ces articles postérieurement au 31 décembre 2008, elle augmente
+      d'un trimestre au 1er janvier et au 1er juillet de chaque année jusqu'au 1er juillet
+      2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un trimestre au 1er juillet
+      de chaque année jusqu'à atteindre la durée maximum définie à l'article 5 de la loi n°
+      2003-775 du 21 août 2003 susvisée. »
+  - id: LEGIARTI000020085597
+    article: même article
+    en_vigueur: 2009-01-01
+    citation: >-
+      « Pour les assurés remplissant les conditions définies à ces articles postérieurement
+      au 31 décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de
+      chaque année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012,
+      puis d'un trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum
+      définie à l'article 5 de la loi n° 2003-775 du 21 août 2003 susvisée. »
   - {id: LEGIARTI000029137521, article: "même article, rédaction du décret n° 2014-668", en_vigueur: 2014-06-26, publie_le: 2014-06-25, citation: "jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018"}
-  - {id: LEGIARTI000029132058, article: "décret n° 2008-637, article 23-1, rédaction du décret n° 2014-668, pensions prenant effet à compter du 1er janvier 2017", en_vigueur: 2017-01-01}
+  - id: LEGIARTI000029132058
+    article: décret n° 2008-637, article 23-1, rédaction du décret n° 2014-668, pensions prenant effet à compter du 1er janvier 2017
+    en_vigueur: 2017-01-01
+    citation: >-
+      « La durée des services et des bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension est celle qui est en vigueur lorsque les agents atteignent l'âge
+      de soixante ans. Par dérogation à l'alinéa précédent, la durée des services et des
+      bonifications exigée des agents qui remplissent les conditions de liquidation d'une
+      pension avant l'âge de soixante ans est celle exigée des agents atteignant l'âge de
+      soixante ans l'année à compter de laquelle la liquidation peut intervenir. »
   nee_de: LEGIARTI000019108289
   bornes:
     ouverture_du_droit: [2008-07-01, 2019-07-01]
@@ -99,15 +155,118 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000029165209, article: "décret n° 2008-639 (SNCF), article 35, I, rédaction du décret n° 2014-712", en_vigueur: 2014-06-29, publie_le: 2014-06-28, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres pour les agents nés entre le 1er juillet 1964 et le 31 décembre 1965 ; 168 trimestres pour les agents nés entre le 1er janvier 1966 et le 31 décembre 1968 ; [...] 172 trimestres pour les agents à partir du 1er janvier 1978"}
-  - {id: LEGIARTI000048240179, article: "même article, I bis, rédaction du décret n° 2023-967", en_vigueur: 2023-10-22, publie_le: 2023-10-21}
-  - {id: LEGIARTI000048897024, article: "même article", en_vigueur: 2024-01-07}
-  - {id: LEGIARTI000029149846, article: "décret n° 2008-639, article 12-1", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000048240219, article: "même article, « Jusqu'au 31 décembre 2024 »", en_vigueur: 2023-10-22, publie_le: 2023-10-21}
-  - {id: LEGIARTI000029137521, article: "décret n° 2008-637 (RATP), article 51, I, rédaction du décret n° 2014-668", en_vigueur: 2014-06-26, publie_le: 2014-06-25}
-  - {id: LEGIARTI000047910458, article: "même article", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000029132058, article: "décret n° 2008-637, article 23-1", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000050710691, article: "même article, « jusqu'au 31 décembre 2024 »", en_vigueur: 2024-12-04}
-  - {id: LEGIARTI000047914257, article: "décret n° 2008-637, article 51-1, IX, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
+  - id: LEGIARTI000048240179
+    article: même article, I bis, rédaction du décret n° 2023-967
+    en_vigueur: 2023-10-22
+    publie_le: 2023-10-21
+    citation: >-
+      « 1° Pour les agents relevant du 2° du I de l'article 1, à compter du 1er janvier
+      2025, elle est fixée à : -167 trimestres pour les agents nés entre le 1er juillet 1964
+      et le 31 décembre 1965 ; -168 trimestres pour les agents nés entre le 1er janvier 1966
+      et le 31 décembre 1967 ; -169 trimestres pour les agents nés entre le 1er janvier et
+      le 31 décembre 1968 ; -170 trimestres pour les agents nés entre le 1er janvier 1969 et
+      le 31 décembre 1970 ; -171 trimestres pour les agents nés entre le 1er janvier 1971 et
+      le 31 décembre 1972 ; -172 trimestres pour les agents nés à partir du 1er janvier 1973
+      ; »
+  - id: LEGIARTI000048897024
+    article: même article
+    en_vigueur: 2024-01-07
+    citation: >-
+      « 1° Pour les agents relevant du champ du 2° du I de l'article 1, à compter du 1er
+      janvier 2025, elle est fixée à : -167 trimestres pour les agents nés entre le 1er
+      juillet 1964 et le 31 décembre 1965 ; -168 trimestres pour les agents nés entre le 1er
+      janvier 1966 et le 31 décembre 1967 ; -169 trimestres pour les agents nés entre le 1er
+      janvier et le 31 décembre 1968 ; -170 trimestres pour les agents nés entre le 1er
+      janvier 1969 et le 31 décembre 1970 ; -171 trimestres pour les agents nés entre le 1er
+      janvier 1971 et le 31 décembre 1972 ; -172 trimestres pour les agents nés à partir du
+      1er janvier 1973 ; »
+  - id: LEGIARTI000029149846
+    article: décret n° 2008-639, article 12-1
+    en_vigueur: 2017-01-01
+    citation: >-
+      « La durée des services et des bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension est celle qui est en vigueur lorsque les agents atteignent l'âge
+      de cinquante-cinq ans. Par dérogation à l'alinéa précédent, la durée des services et
+      des bonifications exigée des agents qui remplissent les conditions de liquidation
+      d'une pension avant l'âge de cinquante-cinq ans est celle exigée des agents atteignant
+      l'âge de cinquante-cinq ans l'année à compter de laquelle la liquidation peut
+      intervenir »
+  - id: LEGIARTI000048240219
+    article: même article, « Jusqu'au 31 décembre 2024 »
+    en_vigueur: 2023-10-22
+    publie_le: 2023-10-21
+    citation: >-
+      « Jusqu'au 31 décembre 2024, la durée des services et des bonifications exigée des
+      agents qui remplissent les conditions de liquidation d'une pension avant l'âge de
+      cinquante-cinq ans est celle exigée des agents atteignant l'âge de cinquante-cinq ans
+      l'année à compter de laquelle la liquidation peut intervenir. A compter du 1er janvier
+      2025, par dérogation au I de l'article 35, la durée des services et des bonifications
+      requise pour les agents qui remplissent les conditions de liquidation d'une pension
+      avant l'âge de cinquante-cinq ans est fixée à cent soixante-dix trimestres. »
+  - id: LEGIARTI000029137521
+    article: décret n° 2008-637 (RATP), article 51, I, rédaction du décret n° 2014-668
+    en_vigueur: 2014-06-26
+    publie_le: 2014-06-25
+    citation: >-
+      « I.-La durée des services et bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension mentionné à l'article 23 est fixée à 151 pour les assurés
+      remplissant les conditions définies aux articles 6 à 13 entre le 1er juillet et le 31
+      décembre 2008 inclus. Pour les assurés remplissant les conditions définies à ces
+      articles postérieurement au 31 décembre 2008, elle augmente d'un trimestre au 1er
+      janvier et au 1er juillet de chaque année jusqu'au 1er juillet 2012 inclus, d'un
+      trimestre au 1er décembre 2012, puis d'un trimestre au 1er juillet de chaque année
+      jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018. A compter du 1er
+      juillet 2019, elle est fixée à : 167 trimestres, pour les assurés nés entre le 1er
+      juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les assurés nés entre le
+      1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les assurés nés entre
+      le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les assurés nés
+      entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les assurés
+      nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les
+      assurés nés à partir du 1er janvier 1973. »
+  - id: LEGIARTI000047910458
+    article: même article
+    en_vigueur: 2023-09-01
+    citation: >-
+      « A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les assurés
+      nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les
+      assurés nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour
+      les assurés nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres,
+      pour les assurés nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171
+      trimestres, pour les assurés nés entre le 1er janvier 1970 et le 31 décembre 1972 ;
+      172 trimestres, pour les assurés nés à partir du 1er janvier 1973. »
+  - id: LEGIARTI000029132058
+    article: décret n° 2008-637, article 23-1
+    en_vigueur: 2017-01-01
+    citation: >-
+      « La durée des services et des bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension est celle qui est en vigueur lorsque les agents atteignent l'âge
+      de soixante ans. Par dérogation à l'alinéa précédent, la durée des services et des
+      bonifications exigée des agents qui remplissent les conditions de liquidation d'une
+      pension avant l'âge de soixante ans est celle exigée des agents atteignant l'âge de
+      soixante ans l'année à compter de laquelle la liquidation peut intervenir. »
+  - id: LEGIARTI000050710691
+    article: même article, « jusqu'au 31 décembre 2024 »
+    en_vigueur: 2024-12-04
+    citation: >-
+      « Par dérogation à l'alinéa précédent, jusqu'au 31 décembre 2024, la durée des
+      services et des bonifications exigée des agents qui remplissent les conditions de
+      liquidation d'une pension avant l'âge de soixante ans est celle exigée des agents
+      atteignant l'âge de soixante ans l'année à compter de laquelle la liquidation peut
+      intervenir. Par dérogation au premier alinéa du présent article et au I de l'article
+      51, à compter du 1er janvier 2025, la durée des services et des bonifications exigée
+      des agents qui remplissent les conditions de liquidation d'une pension avant l'âge de
+      soixante ans est fixée à 170 trimestres. »
+  - id: LEGIARTI000047914257
+    article: décret n° 2008-637, article 51-1, IX, rédaction du décret n° 2023-690
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « IX.-Par dérogation aux articles 6,8,23-1 et 51, l'âge d'ouverture des droits et la
+      durée des services et bonifications nécessaire pour obtenir le pourcentage maximum de
+      la pension mentionné à l'article 23 pour les assurés remplissant les conditions de
+      liquidation de la pension avant le 1er janvier 2025 sont égaux à ceux applicables
+      avant l'entrée en vigueur du décret n° 2023-690 du 28 juillet 2023 relatif au régime
+      spécial de retraite du personnel de la Régie autonome des transports parisiens. »
   nee_de: LEGIARTI000029165209
   bornes:
     ouverture_du_droit: [2019-07-01, 2025-01-01]
@@ -146,10 +305,57 @@ versions:
   - {id: LEGIARTI000048240179, article: "décret n° 2008-639 (SNCF), article 35, I et II, rédaction du décret n° 2023-967, pensions prenant effet à compter du 1er janvier 2025", en_vigueur: 2023-10-22, publie_le: 2023-10-21, citation: "Pour le calcul du nombre de trimestres supplémentaires prévu au 2° du I de l'article 13"}
   - {id: LEGIARTI000048897024, article: "même article", en_vigueur: 2024-01-07, citation: "Pour le calcul du nombre de trimestres supplémentaires prévu au 2° du I de l'article 13"}
   - {id: LEGIARTI000048240219, article: "décret n° 2008-639, article 12-1", en_vigueur: 2023-10-22, publie_le: 2023-10-21, citation: "A compter du 1er janvier 2025, par dérogation au I de l'article 35, la durée des services et des bonifications requise pour les agents qui remplissent les conditions de liquidation d'une pension avant l'âge de cinquante-cinq ans est fixée à cent soixante-dix trimestres. Cette durée augmente d'un trimestre tous les trois ans pour atteindre cent soixante-douze trimestres en 2031"}
-  - {id: LEGIARTI000047914242, article: "décret n° 2008-637 (RATP), article 51, I, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
-  - {id: LEGIARTI000052292971, article: "même article, rédaction du décret n° 2025-970", en_vigueur: 2025-09-27, publie_le: 2025-09-26}
-  - {id: LEGIARTI000050710691, article: "décret n° 2008-637, article 23-1", en_vigueur: 2024-12-04}
-  - {id: LEGIARTI000047910476, article: "même article, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
+  - id: LEGIARTI000047914242
+    article: décret n° 2008-637 (RATP), article 51, I, rédaction du décret n° 2023-690
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « I.-La durée des services et bonifications nécessaire à l'obtention du pourcentage
+      maximum de la pension mentionné à l'article 23 est fixée à 151 pour les assurés
+      remplissant les conditions définies aux articles 6 à 13 entre le 1er juillet et le 31
+      décembre 2008 inclus. Pour les assurés remplissant les conditions définies à ces
+      articles postérieurement au 31 décembre 2008, elle augmente d'un trimestre au 1er
+      janvier et au 1er juillet de chaque année jusqu'au 1er juillet 2012 inclus, d'un
+      trimestre au 1er décembre 2012, puis d'un trimestre au 1er juillet de chaque année
+      jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018. A compter du 1er
+      janvier 2025, elle est fixée à : 167 trimestres, pour les assurés nés entre le 1er
+      juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les assurés nés entre le
+      1er janvier 1961 et le 31 décembre 1962 ; 169 trimestres, pour les assurés nés entre
+      le 1er janvier et le 31 décembre 1963 ; 170 trimestres, pour les assurés nés entre le
+      1er janvier 1964 et le 31 décembre 1965 ; 171 trimestres, pour les assurés nés entre
+      le 1er janvier 1966 et le 31 décembre 1967 ; 172 trimestres, pour les assurés nés à
+      partir du 1er janvier 1968. »
+  - id: LEGIARTI000052292971
+    article: même article, rédaction du décret n° 2025-970
+    en_vigueur: 2025-09-27
+    publie_le: 2025-09-26
+    citation: >-
+      « A compter du 1er janvier 2025, elle est fixée à : 167 trimestres, pour les assurés
+      nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les
+      assurés nés entre le 1er janvier 1961 et le 31 décembre 1962 ; 169 trimestres, pour
+      les assurés nés entre le 1er janvier et le 31 décembre 1963 ; 170 trimestres, pour les
+      assurés nés entre le 1er janvier 1964 et le 31 décembre 1965 ; 171 trimestres, pour
+      les assurés nés entre le 1er janvier 1966 et le 31 décembre 1967 ; 172 trimestres,
+      pour les assurés nés à partir du 1er janvier 1968. »
+  - id: LEGIARTI000050710691
+    article: décret n° 2008-637, article 23-1
+    en_vigueur: 2024-12-04
+    citation: >-
+      « Par dérogation au premier alinéa du présent article et au I de l'article 51, à
+      compter du 1er janvier 2025, la durée des services et des bonifications exigée des
+      agents qui remplissent les conditions de liquidation d'une pension avant l'âge de
+      soixante ans est fixée à 170 trimestres. Cette durée augmente d'un trimestre tous les
+      trois ans pour atteindre 172 trimestres au 1er janvier 2031. »
+  - id: LEGIARTI000047910476
+    article: même article, rédaction du décret n° 2023-690
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « Par dérogation au premier alinéa du présent article et au I de l'article 51, à
+      compter du 1er janvier 2025, la durée des services et des bonifications exigée des
+      agents qui remplissent les conditions de liquidation d'une pension avant l'âge de
+      soixante ans est fixée à 170 trimestres. Cette durée augmente d'un trimestre tous les
+      trois ans pour atteindre 172 trimestres au 1er janvier 2031. »
   nee_de: LEGIARTI000048240179
   bornes:
     ouverture_du_droit: [2025-01-01, null]

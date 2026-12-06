@@ -31,8 +31,20 @@ versions:
 - id: aucune_majoration
   statut: lue
   textes:
-  - {id: LEGIARTI000006381606, article: "arrêté du 30 décembre 1970, article 16 : « L'allocation de retraite est liquidée à l'âge de soixante-cinq ans », sans majoration de celle liquidée plus tard", en_vigueur: 1971-02-09, publie_le: 1971-02-09}
-  - {id: LEGIARTI000006381612, article: "même article, dernière rédaction avant les majorations, sans elles", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006381606
+    article: 'arrêté du 30 décembre 1970, article 16 : « L''allocation de retraite est liquidée à l''âge de soixante-cinq ans », sans majoration de celle liquidée plus tard'
+    en_vigueur: 1971-02-09
+    publie_le: 1971-02-09
+    citation: >-
+      « L'allocation de retraite est liquidée à l'âge de soixante-cinq ans »
+  - id: LEGIARTI000006381612
+    article: même article, dernière rédaction avant les majorations, sans elles
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction prévus au paragraphe 1 en assimilant à l'âge de soixante-cinq ans l'âge
+      auquel l'intéressé aurait effectivement accompli la durée d'assurance fixée en
+      application de l'article L. 351-1 précité. »
   bornes:
     liquidation.date_effet: [null, 2010-01-01]
   contenu:
@@ -82,7 +94,13 @@ versions:
 - id: ages_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000024266924, article: "arrêté du 30 décembre 1970, article 16, paragraphe 4, rédaction du 1er juillet 2011", en_vigueur: 2011-07-01}
+  - id: LEGIARTI000024266924
+    article: arrêté du 30 décembre 1970, article 16, paragraphe 4, rédaction du 1er juillet 2011
+    en_vigueur: 2011-07-01
+    citation: >-
+      « accomplie après l'âge prévu à l'article L. 161-17-2 du code de la sécurité sociale
+      et la limite prévue à l'article L. 351-1 du même code et avant l'âge prévu au 1° de
+      l'article L. 351-8 du même code »
   nee_de: LEGIARTI000024266924
   bornes:
     liquidation.date_effet: [2011-07-01, 2023-09-14]
@@ -107,7 +125,17 @@ versions:
 - id: precisions_de_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000048065521, article: "arrêté du 30 décembre 1970, article 16, IV, rédaction de l'arrêté du 11 septembre 2023", en_vigueur: 2023-09-14}
+  - id: LEGIARTI000048065521
+    article: arrêté du 30 décembre 1970, article 16, IV, rédaction de l'arrêté du 11 septembre 2023
+    en_vigueur: 2023-09-14
+    citation: >-
+      « Lorsque le trimestre ayant donné lieu à cotisation débute avant l'âge prévu au 1° et
+      se termine après l'atteinte de ce même âge, le trimestre accompli est pris en compte
+      dans la durée d'assurance donnant lieu à la majoration du total des points prévus au
+      présent 2°. En aucun cas une même période ne peut donner lieu à la fois à
+      l'attribution de la majoration prévue au 1° et à celle prévue au 2° du présent
+      article. 3° Pour l'application du présent IV, un trimestre équivaut à une période de
+      90 jours »
   - {id: JORFTEXT000048063234, article: "arrêté du 11 septembre 2023 portant modification de l'arrêté du 30 décembre 1970 (titre au Journal officiel)", en_vigueur: 2023-09-14, publie_le: 2023-09-13}
   nee_de: LEGIARTI000048065521
   bornes:

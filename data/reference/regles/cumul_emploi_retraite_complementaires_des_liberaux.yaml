@@ -42,35 +42,130 @@ versions:
 - id: statuts_des_sections
   statut: lue
   textes:
-  - {id: JORFARTI000001859980, article: "statuts de la CARCDSF, article 25, arrêté du 1er octobre 2007",
-     publie_le: 2007-10-10}
-  - {id: JORFARTI000023336805, article: "statuts de la CARCDSF, article 57, arrêté du 28 décembre 2010",
-     publie_le: 2011-01-01}
-  - {id: JORFARTI000023909792, article: "statuts de la CARCDSF, article 47, arrêté du 13 avril 2011",
-     publie_le: 2011-04-27}
-  - {id: JORFARTI000023448554, article: "statuts de la CARPV, arrêté du 11 janvier 2011",
-     publie_le: 2011-01-19}
-  - {id: JORFARTI000024270173, article: "statuts de la CAVAMAC, article 14, arrêté du 23 juin 2011",
-     publie_le: 2011-06-29}
-  - {id: JORFARTI000024612007, article: "statuts de la CARMF, article 15, 3, arrêté du 28 septembre 2011",
-     publie_le: 2011-09-30}
-  - {id: JORFARTI000032511119, article: "statuts de la CAVAMAC, article 14, arrêté du 4 mai 2016",
-     publie_le: 2016-05-11}
-  - {id: JORFARTI000034975971, article: "statuts de la CPRN, article 22, arrêté du 31 mai 2017",
-     publie_le: 2017-06-21}
-  - {id: JORFARTI000042311285, article: "statuts de la CAVOM, article 15, arrêté du 28 août 2020",
-     publie_le: 2020-09-06}
-  - {id: JORFARTI000044220745, article: "statuts de la CARPV, article 47, arrêté du 18 octobre 2021",
-     publie_le: 2021-10-19}
-  - {id: JORFARTI000047977908, article: "statuts de la CAVAMAC, article 14, arrêté du 4 août 2023",
-     publie_le: 2023-08-18}
-  - {id: JORFARTI000054436046, article: "règlement de la CAVAMAC, article 3, arrêté du 10 juillet 2026",
-     publie_le: 2026-07-17}
-  - {id: JORFARTI000054435969, article: "règlement de la CAVOM, article 2, arrêté du 10 juillet 2026",
-     publie_le: 2026-07-17}
-  - {id: LEGIARTI000019959656, article: "L. 643-6 CSS : le seuil, la suspension", en_vigueur: 2008-12-19}
-  - {id: LEGIARTI000023441985, article: "D. 643-10 CSS : le seuil, le plafond de la sécurité sociale",
-     en_vigueur: 2011-01-17}
+  - id: JORFARTI000001859980
+    article: statuts de la CARCDSF, article 25, arrêté du 1er octobre 2007
+    publie_le: 2007-10-10
+    citation: >-
+      « Le versement de la retraite complémentaire est suspendu pour tout allocataire qui
+      reprend l'exercice de la profession de chirurgien-dentiste »
+  - id: JORFARTI000023336805
+    article: statuts de la CARCDSF, article 57, arrêté du 28 décembre 2010
+    publie_le: 2011-01-01
+    citation: >-
+      « « Lorsque l'assuré est soumis à une suspension de sa pension dans le régime de base
+      en application des deuxième et troisième alinéas de l'article L. 643-6 du code de la
+      sécurité sociale, le service de la pension du régime complémentaire de vieillesse est
+      suspendu pour la même durée. »
+  - id: JORFARTI000023909792
+    article: statuts de la CARCDSF, article 47, arrêté du 13 avril 2011
+    publie_le: 2011-04-27
+    citation: >-
+      « Lorsque l'assuré est soumis à une suspension de sa pension dans le régime de base en
+      application des deuxième et troisième alinéas de l'article L. 643-6 du code de la
+      sécurité sociale, le service de la pension du régime complémentaire de vieillesse est
+      suspendu pour la même durée. »
+  - id: JORFARTI000023448554
+    article: statuts de la CARPV, arrêté du 11 janvier 2011
+    publie_le: 2011-01-19
+    citation: >-
+      « le service de la pension est suspendu pendant la durée qui aurait procuré au
+      vétérinaire un montant brut d'allocations au titre du régime complémentaire égal au
+      montant du dépassement excédant ce seuil »
+  - id: JORFARTI000024270173
+    article: statuts de la CAVAMAC, article 14, arrêté du 23 juin 2011
+    publie_le: 2011-06-29
+    citation: >-
+      « Lorsque l'assuré est soumis à une suspension de sa pension dans le régime de base en
+      application des deuxième et troisième alinéas de l'article L. 643-6 du code de la
+      sécurité sociale, le service de la pension du régime complémentaire de vieillesse est
+      suspendu pour la même durée. »
+  - id: JORFARTI000024612007
+    article: statuts de la CARMF, article 15, 3, arrêté du 28 septembre 2011
+    publie_le: 2011-09-30
+    citation: >-
+      « le service de la pension est suspendu, conjointement à celui des autres pensions des
+      régimes obligatoires de vieillesse versées par la caisse et à concurrence du montant
+      du dépassement, sans que cette suspension puisse excéder une année »
+  - id: JORFARTI000032511119
+    article: statuts de la CAVAMAC, article 14, arrêté du 4 mai 2016
+    publie_le: 2016-05-11
+    citation: >-
+      « Un assuré peut poursuivre ou reprendre une activité professionnelle sous réserve du
+      respect des dispositions mentionnées aux articles L. 161-22, L. 161-22-1 A, L. 643-6
+      et D. 643-10 et D. 643-10.1 du code de la sécurité sociale »
+  - id: JORFARTI000034975971
+    article: statuts de la CPRN, article 22, arrêté du 31 mai 2017
+    publie_le: 2017-06-21
+    citation: >-
+      « « 2. - Chaque notaire est affecté, au 1er janvier de chaque année, dans la classe de
+      cotisation correspondant à la moyenne de ses produits de base pour les années n-4 à
+      n-2, tels que définis à l'article 8 des présents statuts, dans les conditions prévues
+      par le décret n° 49-579 du 22 avril 1949 relatif au régime d'assurance vieillesse
+      complémentaire des notaires. »
+  - id: JORFARTI000042311285
+    article: statuts de la CAVOM, article 15, arrêté du 28 août 2020
+    publie_le: 2020-09-06
+    citation: >-
+      « le montant de la pension du régime de base est diminué à due concurrence du montant
+      du dépassement. Si le revenu dépasse le seuil après cette diminution, le montant du
+      régime complémentaire est diminué à due concurrence du montant du dépassement »
+  - id: JORFARTI000044220745
+    article: statuts de la CARPV, article 47, arrêté du 18 octobre 2021
+    publie_le: 2021-10-19
+    citation: >-
+      « « PARTIE 2 « COTISATIONS « Art. 42. - Assiette de cotisation. « La cotisation
+      annuelle au régime complémentaire des vétérinaires est fonction des revenus d'activité
+      non salariée mentionnés aux articles L. 131-6 et suivants du code de la sécurité
+      sociale de l'année précédente (N-1). « Pour les vétérinaires exerçant les fonctions
+      mentionnées aux 11°, 12° et 23° de l'article L. 311-3 du code de la sécurité sociale,
+      la cotisation annuelle est fonction de leur rémunération nette fiscale annuelle de
+      l'année précédente (N-1). »
+  - id: JORFARTI000047977908
+    article: statuts de la CAVAMAC, article 14, arrêté du 4 août 2023
+    publie_le: 2023-08-18
+    citation: >-
+      « dans les mêmes conditions que pour le régime de base »
+  - id: JORFARTI000054436046
+    article: règlement de la CAVAMAC, article 3, arrêté du 10 juillet 2026
+    publie_le: 2026-07-17
+    citation: >-
+      « dans les mêmes conditions que pour le régime de base »
+  - id: JORFARTI000054435969
+    article: règlement de la CAVOM, article 2, arrêté du 10 juillet 2026
+    publie_le: 2026-07-17
+    citation: >-
+      « le montant du régime complémentaire est diminué à due concurrence du montant du
+      dépassement »
+  - id: LEGIARTI000019959656
+    article: 'L. 643-6 CSS : le seuil, la suspension'
+    en_vigueur: 2008-12-19
+    citation: >-
+      « Les dispositions du premier alinéa ne font pas obstacle à l'exercice d'une activité
+      procurant des revenus inférieurs à un seuil déterminé dans des conditions fixées par
+      décret. Lorsque l'assuré reprend une activité lui procurant des revenus supérieurs à
+      ceux prévus à l'alinéa précédent, il en informe la section professionnelle compétente
+      et le service de sa pension est suspendu. Par dérogation aux trois précédents alinéas,
+      et sous réserve que l'assuré ait liquidé ses pensions de vieillesse personnelles
+      auprès de la totalité des régimes légaux ou rendus légalement obligatoires, de base et
+      complémentaires, français et étrangers, ainsi que des régimes des organisations
+      internationales dont il a relevé, une pension de vieillesse peut être entièrement
+      cumulée avec une activité professionnelle : a) A partir de l'âge prévu au 1° de
+      l'article L. 351-8 ; b) A partir de l'âge prévu au premier alinéa de l'article L.
+      351-1, lorsque l'assuré justifie d'une durée d'assurance et de périodes reconnues
+      équivalentes mentionnée au deuxième alinéa du même article au moins égale à la limite
+      mentionnée au même alinéa. »
+  - id: LEGIARTI000023441985
+    article: 'D. 643-10 CSS : le seuil, le plafond de la sécurité sociale'
+    en_vigueur: 2011-01-17
+    citation: >-
+      « Le seuil de revenus nets issus de l'activité libérale, prévu au deuxième alinéa de
+      l'article L. 643-6, est égal, annuellement, au plafond prévu à l'article L. 241-3,
+      rapporté à la durée d'affiliation au titre de l'activité libérale exercée
+      postérieurement à l'entrée en jouissance de la pension lorsque cette durée est
+      inférieure à un an. Lorsque l'assuré poursuit son activité dans les conditions prévues
+      aux premier et deuxième alinéas de l'article D. 643-10-1, les revenus pris en compte
+      sont également rapportés à la durée d'affiliation au titre de l'activité libérale,
+      lorsque celle-ci est inférieure à un an. »
   nee_de: JORFARTI000001859980
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
@@ -124,10 +219,25 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000053279730, article: "L. 161-22 CSS", en_vigueur: 2025-12-31, citation: "est appliquée, par priorité, sur les pensions versées par les régimes de retraite de base"}
-  - {id: JORFARTI000054435749, article: "règlements de la CARCDSF, article 20, II, arrêté du 10 juillet 2026",
-     publie_le: 2026-07-17}
-  - {id: JORFARTI000054435859, article: "règlements de la CARMF, article 7, arrêté du 10 juillet 2026",
-     publie_le: 2026-07-17}
+  - id: JORFARTI000054435749
+    article: règlements de la CARCDSF, article 20, II, arrêté du 10 juillet 2026
+    publie_le: 2026-07-17
+    citation: >-
+      « « II. - Dispositions applicables aux affiliés dont la première pension de vieillesse
+      de base prend effet à compter du 1 er janvier 2027 « Pour les affiliés dont la
+      première pension de vieillesse de base prend effet à compter du 1 er janvier 2027, le
+      cumul de la pension de vieillesse du régime complémentaire avec les revenus
+      professionnels ou de remplacement est régi par les dispositions de l'article L. 161-22
+      du code de la sécurité sociale, sous réserve des dispositions propres au présent
+      régime. »
+  - id: JORFARTI000054435859
+    article: règlements de la CARMF, article 7, arrêté du 10 juillet 2026
+    publie_le: 2026-07-17
+    citation: >-
+      « 2° Pour les assurés qui entrent en jouissance de leur première pension de vieillesse
+      de base à compter du 1 er janvier 2027, le bénéfice de la retraite complémentaire peut
+      être cumulé avec l'exercice d'une activité libérale dans les conditions prévues à
+      l'article L. 161-22 du code de la sécurité sociale ; &laquo; »
   nee_de: LEGIARTI000053279730
   bornes:
     liquidation.premiere_pension_de_base: [2027-01-01, null]

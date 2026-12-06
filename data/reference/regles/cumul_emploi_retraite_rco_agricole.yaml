@@ -24,8 +24,14 @@ versions:
 - id: suit_la_base_2003
   statut: lue
   textes:
-  - {id: LEGIARTI000006780986, article: "décret n° 2003-146 du 20 février 2003, article 7",
-     en_vigueur: 2003-02-22}
+  - id: LEGIARTI000006780986
+    article: décret n° 2003-146 du 20 février 2003, article 7
+    en_vigueur: 2003-02-22
+    citation: >-
+      « Pour les personnes mentionnées au II de l'article L. 732-56 du code rural, la date
+      d'effet de la pension de retraite complémentaire obligatoire est fixée au 1er avril
+      2003. Les dispositions des articles L. 732-39 et L. 732-40 du code rural sont
+      applicables à la pension de retraite complémentaire obligatoire. »
   - {id: LEGIARTI000006597596, article: "D. 732-157 du code rural", en_vigueur: 2005-04-22, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}
   - {id: LEGIARTI000023395113, article: "D. 732-157 du code rural", en_vigueur: 2011-01-01, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}
   - {id: LEGIARTI000028958295, article: "D. 732-157 du code rural", en_vigueur: 2014-02-01, citation: "Les dispositions des articles L. 732-39 et L. 732-40 sont applicables à la pension de retraite complémentaire obligatoire"}

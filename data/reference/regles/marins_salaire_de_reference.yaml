@@ -123,7 +123,16 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000522971, article: "loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des pensions des marins français du commerce et de la pêche, article 4 (nouveaux articles 12 à 14 de la loi du 12 avril 1941), article 14 (nouvel article 55) et article 29 (JO n° 226 du 23 septembre 1948, p. 9366-9369 ; transcription textes/apportes/loi_1948_09_22_pensions_des_marins.md)", en_vigueur: 1948-01-01, publie_le: 1948-09-23, lu_le: 2026-11-22}
-  - {id: LEGIARTI000006757996, article: "même loi, article 13, qui porte l'allocation minima des agents du service général à 0,75 % du salaire forfaitaire de leurs fonctions par annuité", en_vigueur: 1948-01-01}
+  - id: LEGIARTI000006757996
+    article: même loi, article 13, qui porte l'allocation minima des agents du service général à 0,75 % du salaire forfaitaire de leurs fonctions par annuité
+    en_vigueur: 1948-01-01
+    citation: >-
+      « Le montant de l'allocation minima prévue en faveur des anciens agents du service
+      général par l'article 52 de la loi du 12 avril 1941, modifié par la loi n° 46-2240 du
+      16 octobre 1946, est porté, pour chaque annuité liquidable, à 0,75 % du salaire
+      forfaitaire correspondant, en application des articles 12 et 55 modifiés de la loi du
+      12 avril 1941, aux fonctions occupées par l'intéressé avant la cessation de ses
+      services. »
   - {id: JORFTEXT000000684723, article: "loi n° 48-1450 du 20 septembre 1948 portant réforme du régime des pensions civiles et militaires, article 65 : « En attendant la fixation du minimum vital prévu à l'article 32 de la loi du 19 octobre 1946 relative au statut général des fonctionnaires, ce minimum sera, pour l'application de la présente loi, représenté par 80 p. 100 du traitement brut afférent à l'indice 100 prévu à l'article 1er du décret du 10 juillet 1948 » (transcription textes/apportes/loi_1948_09_20_pensions_civiles_et_militaires.md)", publie_le: 1948-09-21}
   - {id: JORFTEXT000000335854, article: "décret n° 68-292 du 21 mars 1968 portant codification : « création d'un code des pensions de retraite des marins, abroge la loi du 12-04-1941 » (analyse du Journal officiel)", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
   nee_de: JORFTEXT000000522971
@@ -176,7 +185,13 @@ versions:
   textes:
   - {id: LEGIARTI000006791987, article: "code des pensions de retraite des marins, R. 11", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "toute période inférieure à trente jours est considérée comme ayant été accomplie dans la catégorie la plus avantageuse"}
   - {id: LEGIARTI000006791988, article: "même code, R. 12", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "Dans le décompte final des services entrant en compte pour la pension, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois ; la fraction de semestre inférieure à trois mois est négligée"}
-  - {id: LEGIARTI000006791907, article: "même code, L. 14", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - id: LEGIARTI000006791907
+    article: même code, L. 14
+    en_vigueur: 1968-03-31
+    publie_le: 1968-03-31
+    citation: >-
+      « Le montant des pensions d'ancienneté, proportionnelles ou spéciales est fixé par
+      voie réglementaire sur la base du salaire forfaitaire défini à l'article L. 42. »
   - {id: LEGIARTI000006791949, article: "même code, L. 42", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "en tenant compte des fonctions remplies par les intéressés et du salaire moyen correspondant à ces fonctions"}
   - id: LEGIARTI000006561748
     article: >-
@@ -191,7 +206,14 @@ versions:
       « Les indices minimum et maximum de la hiérarchie générale sont respectivement
       égaux à 100 et à 800. »
     lu_le: 2026-12-06
-  - {id: LEGIARTI000006454537, article: "décret n° 85-1148 du 24 octobre 1985, article 7, rédaction d'origine : « Pour l'application des dispositions législatives et réglementaires se référant au traitement de l'indice 100 prévu par le décret du 10 juillet 1948 susvisé, ce traitement est constitué par le traitement afférent à l'indice majoré 150 (indice brut 100) »", en_vigueur: 1985-11-05}
+  - id: LEGIARTI000006454537
+    article: 'décret n° 85-1148 du 24 octobre 1985, article 7, rédaction d''origine : « Pour l''application des dispositions législatives et réglementaires se référant au traitement de l''indice 100 prévu par le décret du 10 juillet 1948 susvisé, ce traitement est constitué par le traitement afférent à l''indice majoré 150 (indice brut 100) »'
+    en_vigueur: 1985-11-05
+    citation: >-
+      « Pour l'application des dispositions législatives et réglementaires se référant au
+      traitement de l'indice 100 prévu par le décret du 10 juillet 1948 susvisé, ce
+      traitement est constitué par le traitement afférent à l'indice majoré 150 (indice brut
+      100) »
   nee_de: LEGIARTI000006791987
   bornes:
     liquidation.date_effet: [1968-03-31, 1999-04-09]
@@ -246,18 +268,110 @@ versions:
 - id: contrats_simultanes
   statut: lue
   textes:
-  - {id: LEGIARTI000006792028, article: "code des pensions de retraite des marins, R. 31, rédaction du décret n° 99-265", en_vigueur: 1999-04-09, publie_le: 1999-04-09}
-  - {id: JORFARTI000002485617, article: "décret n° 99-265 du 1er avril 1999 modifiant le code des pensions de retraite des marins, qui y insère un titre V « dispositions relatives aux salariés à temps partiel »", en_vigueur: 1999-04-09, publie_le: 1999-04-09}
-  - {id: LEGIARTI000006791987, article: "même code, R. 11", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000006791988, article: "même code, R. 12", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000006791907, article: "même code, L. 14, jusqu'au 8 septembre 2005", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000006791908, article: "même article, qui y ajoute le versement forfaitaire unique, jusqu'au 30 novembre 2010", en_vigueur: 2005-09-09}
-  - {id: LEGIARTI000006791949, article: "même code, L. 42, jusqu'au 30 novembre 2010", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000023079221, article: "code des transports, L. 5552-19, rédaction de l'ordonnance n° 2010-1307 du 28 octobre 2010, qui reprend L. 14 : le salaire forfaitaire « correspondant, sous réserve d'un abattement au-delà d'un plafond, à la catégorie dans laquelle se trouvait le marin pendant une période déterminée »", en_vigueur: 2010-12-01}
-  - {id: LEGIARTI000006454537, article: "décret n° 85-1148 du 24 octobre 1985, article 7 : le traitement de l'indice 100, celui de l'indice majoré 150 (indice brut 100) à sa rédaction d'origine", en_vigueur: 1985-11-05}
-  - {id: LEGIARTI000019111495, article: "même article, rédaction du décret n° 2008-622 du 27 juin 2008, article 2, 3° : « Pour l'application des dispositions législatives et réglementaires se référant au traitement de l'indice 100 ou de l'indice brut 100, ce traitement est constitué par le traitement afférent à l'indice majoré 201 »", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000047751780, article: "même article, rédaction du décret n° 2023-519 du 28 juin 2023, article 2 : « l'indice majoré 208 », en vigueur le 1er janvier 2024", en_vigueur: 2024-01-01}
-  - {id: LEGIARTI000047751772, article: "même décret, article 3, rédaction du décret n° 2023-519 : la valeur annuelle du traitement de l'indice 100 majoré « est fixée à 5 907,34 € à compter du 1er juillet 2023 », le point de 59,0734 € du plafond", en_vigueur: 2023-07-01}
+  - id: LEGIARTI000006792028
+    article: code des pensions de retraite des marins, R. 31, rédaction du décret n° 99-265
+    en_vigueur: 1999-04-09
+    publie_le: 1999-04-09
+    citation: >-
+      « Pour la détermination de la catégorie moyenne visée au 1° de l'article R. 11 ou de
+      la catégorie visée au 2° du même article, lorsque le marin a été classé, pendant une
+      période d'exécution simultanée de plusieurs contrats de travail à temps partiel, dans
+      des catégories différentes au titre de chacun de ces contrats, il est procédé, avant
+      d'effectuer les calculs prévus à l'article R. 11 (1° et 2°), à la détermination de la
+      catégorie moyenne de cette période »
+  - id: JORFARTI000002485617
+    article: décret n° 99-265 du 1er avril 1999 modifiant le code des pensions de retraite des marins, qui y insère un titre V « dispositions relatives aux salariés à temps partiel »
+    en_vigueur: 1999-04-09
+    publie_le: 1999-04-09
+    citation: >-
+      « R. 31. - Pour la détermination de la catégorie moyenne visée au 1o de l'article R.
+      11 ou de la catégorie visée au 2o du même article, lorsque le marin a été classé,
+      pendant une période d'exécution simultanée de plusieurs contrats de travail à temps
+      partiel, dans des catégories différentes au titre de chacun de ces contrats, il est
+      procédé, avant d'effectuer les calculs prévus à l'article R. 11 (1o et 2o), à la
+      détermination de la catégorie moyenne de cette période dans les conditions ci-après :
+      « - l'indice de la catégorie dans laquelle s'est trouvé classé l'intéressé pour
+      l'exécution de chacun des contrats de travail est multiplié par le pourcentage
+      correspondant au rapport entre la durée du travail retenue pour le contrat considéré
+      et la durée légale ou conventionnelle du travail ; »
+  - id: LEGIARTI000006791987
+    article: même code, R. 11
+    en_vigueur: 1968-03-31
+    citation: >-
+      « Dans le décompte des années de services retenues pour le classement de la pension,
+      toute période inférieure à trente jours est considérée comme ayant été accomplie dans
+      la catégorie la plus avantageuse au titre de laquelle l'intéressé a cotisé au cours du
+      même mois ; 2° Si au cours de sa carrière l'intéressé a occupé pendant cinq ans au
+      moins des fonctions supérieures à celles de sa dernière activité, et sauf dans le cas
+      où cette situation a été la conséquence d'une mesure disciplinaire, la pension est
+      calculée sur la base du salaire de la catégorie correspondant auxdites fonctions ; 3°
+      Lorsque le salaire ainsi défini excède huit fois le montant du traitement brut
+      correspondant à l'indice 100 dans la fonction publique, la portion dépassant cette
+      limite n'est comptée que pour moitié. »
+  - id: LEGIARTI000006791988
+    article: même code, R. 12
+    en_vigueur: 1968-03-31
+    citation: >-
+      « Dans le décompte final des services entrant en compte pour la pension, la fraction
+      de semestre égale ou supérieure à trois mois est comptée pour six mois ; la fraction
+      de semestre inférieure à trois mois est négligée. »
+  - id: LEGIARTI000006791907
+    article: même code, L. 14, jusqu'au 8 septembre 2005
+    en_vigueur: 1968-03-31
+    citation: >-
+      « Le montant des pensions d'ancienneté, proportionnelles ou spéciales est fixé par
+      voie réglementaire sur la base du salaire forfaitaire défini à l'article L. 42. »
+  - id: LEGIARTI000006791908
+    article: même article, qui y ajoute le versement forfaitaire unique, jusqu'au 30 novembre 2010
+    en_vigueur: 2005-09-09
+    citation: >-
+      « Le montant des pensions d'ancienneté, proportionnelles ou spéciales est fixé par
+      voie réglementaire sur la base du salaire forfaitaire défini à l'article L. 42.
+      Lorsque le montant de ces pensions est inférieur au minimum fixé par le décret en
+      Conseil d'Etat, mentionné à l'article L. 351-9 du code de la sécurité sociale, le
+      versement forfaitaire unique prévu par cette disposition s'applique. »
+  - id: LEGIARTI000006791949
+    article: même code, L. 42, jusqu'au 30 novembre 2010
+    en_vigueur: 1968-03-31
+    citation: >-
+      « Pour la détermination de ce salaire forfaitaire, les marins sont classés par
+      catégorie selon les équivalences de fonctions reconnues pour l'application du présent
+      code. En cas de modification générale des salaires dépassant 5 % par rapport aux taux
+      antérieurs, il est procédé à la révision du salaire forfaitaire. »
+  - id: LEGIARTI000023079221
+    article: 'code des transports, L. 5552-19, rédaction de l''ordonnance n° 2010-1307 du 28 octobre 2010, qui reprend L. 14 : le salaire forfaitaire « correspondant, sous réserve d''un abattement au-delà d''un plafond, à la catégorie dans laquelle se trouvait le marin pendant une période déterminée »'
+    en_vigueur: 2010-12-01
+    citation: >-
+      « correspondant, sous réserve d'un abattement au-delà d'un plafond, à la catégorie
+      dans laquelle se trouvait le marin pendant une période déterminée »
+  - id: LEGIARTI000006454537
+    article: 'décret n° 85-1148 du 24 octobre 1985, article 7 : le traitement de l''indice 100, celui de l''indice majoré 150 (indice brut 100) à sa rédaction d''origine'
+    en_vigueur: 1985-11-05
+    citation: >-
+      « Application des articles 12 et 13 du décret n° 66-809 du 28 octobre 1966 modifié par
+      le décret n° 80-612 du 31 juillet 1980 ; Application de l'article 65 de la loi du 11
+      janvier 1984 susvisée ; »
+  - id: LEGIARTI000019111495
+    article: 'même article, rédaction du décret n° 2008-622 du 27 juin 2008, article 2, 3° : « Pour l''application des dispositions législatives et réglementaires se référant au traitement de l''indice 100 ou de l''indice brut 100, ce traitement est constitué par le traitement afférent à l''indice majoré 201 »'
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Pour l'application des dispositions législatives et réglementaires se référant au
+      traitement de l'indice 100 ou de l'indice brut 100, ce traitement est constitué par le
+      traitement afférent à l'indice majoré 201 »
+  - id: LEGIARTI000047751780
+    article: 'même article, rédaction du décret n° 2023-519 du 28 juin 2023, article 2 : « l''indice majoré 208 », en vigueur le 1er janvier 2024'
+    en_vigueur: 2024-01-01
+    citation: >-
+      « Pour l'application des dispositions législatives et réglementaires se référant au
+      traitement de l'indice 100 ou de l'indice brut 100, ce traitement est constitué par le
+      traitement afférent à l'indice majoré 208. Par dérogation à l'alinéa précédent, ce
+      même traitement est constitué par le traitement afférent à l'indice majoré 250 pour
+      l'application de l'article 65 de la loi du 11 janvier 1984 susvisée. »
+  - id: LEGIARTI000047751772
+    article: 'même décret, article 3, rédaction du décret n° 2023-519 : la valeur annuelle du traitement de l''indice 100 majoré « est fixée à 5 907,34 € à compter du 1er juillet 2023 », le point de 59,0734 € du plafond'
+    en_vigueur: 2023-07-01
+    citation: >-
+      « est fixée à 5 907,34 € à compter du 1er juillet 2023 »
   nee_de: LEGIARTI000006792028
   bornes:
     liquidation.date_effet: [1999-04-09, null]

@@ -227,6 +227,20 @@ versions:
   - id: LEGIARTI000006767474
     article: décret n° 79-262, article 2 (Cipav), du 21 juin 1985 au 30 décembre 2012
     en_vigueur: 1985-06-21
+    citation: >-
+      « Classe 10 portant attribution de quarante points de retraite. Les montants des
+      cotisations des classes 2, 3, 5, 7 et 10 sont respectivement égaux à deux, trois,
+      cinq, sept et dix fois le montant de la cotisation de la classe 1. La cotisation due
+      par chaque assujetti est celle de la classe à laquelle correspond, dans les conditions
+      fixées par les statuts prévus à l'article 5, son revenu professionnel net provenant de
+      l'activité libérale et pour les architectes et agréés en architecture visés à
+      l'article 35 de la loi n° 77-2 du 3 janvier 1977, le revenu net salarié provenant de
+      l'activité exercée en qualité d'associé d'une société d'architecture. A titre
+      transitoire, les classes 5, 7 et 10 ne deviennent obligatoires en fonction du revenu
+      professionnel qu'à compter du 1er janvier 1980 pour la classe 5, du 1er janvier 1981
+      pour la classe 7 et du 1er janvier 1982 pour la classe 10. Les adhérents peuvent
+      toutefois opter dans les conditions prévues auxdits statuts pour la classe
+      immédiatement supérieure à celle qui correspond à leur revenu. »
   - id: LEGIARTI000006776821
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 1993
     en_vigueur: 1982-08-04
@@ -297,9 +311,20 @@ versions:
   - id: LEGIARTI000006770088
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 28 janvier 2008
     en_vigueur: 1987-03-13
+    citation: >-
+      « Classe 12 correspondant à 144 points de retraite ; Classe 15 correspondant à 180
+      points de retraite. Classe 18 correspondant à 216 points de retraite. La cotisation
+      due par chaque assujetti est celle de la classe à laquelle correspond, dans les
+      conditions fixées par les statuts prévus à l'article 5, son revenu professionnel net
+      provenant de son activité libérale. »
   - id: LEGIARTI000006767474
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 30 décembre 2012
     en_vigueur: 1985-06-21
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      six classes de cotisation : Classe 1 portant attribution de quatre points de retraite
+      ; Classe 2 portant attribution de huit points de retraite ; Classe 3 portant
+      attribution de douze points de retraite ; »
   - id: LEGIARTI000006767475
     article: décret n° 79-262, article 2-1 (Cipav), du 1er janvier 2000 au 1er janvier 2023
     en_vigueur: 2000-01-01
@@ -402,6 +427,10 @@ versions:
   - id: LEGIARTI000006767474
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 30 décembre 2012
     en_vigueur: 1985-06-21
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      six classes de cotisation : Classe 1 portant attribution de quatre points de retraite
+      ; Classe 2 portant attribution de huit points de retraite ; »
   - id: JORFARTI000023448554
     article: >-
       arrêté du 11 janvier 2011 (JORFTEXT000023448547), annexe, titre II, article 4 des
@@ -451,9 +480,25 @@ versions:
       même phrase
     publie_le: 2012-04-14
     en_vigueur: 2012-04-15
+    citation: >-
+      « Sont également affiliés à la CAVEC les conjoints ou les partenaires liés à
+      l'adhérent par un pacte civil de solidarité qui ont opté pour le statut de conjoint
+      collaborateur au sens des articles L. 121-4 et L. 121-8 du code de commerce. » Article
+      3-4 Classe de cotisation L'article 3-4 est ainsi rédigé : « a) L'assuré est tenu de
+      cotiser annuellement dans l'une des classes de cotisation mentionnées à l'article 3-3
+      en fonction de son revenu d'activité provenant de l'ensemble des activités non
+      salariées de l'avant-dernière année. »
   - id: LEGIARTI000018042862
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 30 décembre 2012
     en_vigueur: 2008-01-28
+    citation: >-
+      « Les experts-comptables salariés inscrits à l'ordre des experts-comptables sont tenus
+      de cotiser en classe C. Toutefois, ils ont la faculté d'opter chaque année pour la
+      classe immédiatement supérieure. Le montant des cotisations est fixé par décret sur
+      proposition du conseil d'administration de la section professionnelle. La cotisation
+      ainsi fixée peut être majorée, à la demande des intéressés, d'une cotisation
+      facultative de 30 % qui ouvre droit à une prestation supplémentaire au profit du
+      conjoint survivant dans les conditions fixées par les statuts. »
   - id: LEGIARTI000006776823
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 30 décembre 2012
     en_vigueur: 1997-12-02
@@ -469,6 +514,8 @@ versions:
   - id: LEGIARTI000006767474
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 30 décembre 2012
     en_vigueur: 1985-06-21
+    citation: >-
+      « Classe 2 portant attribution de huit points de retraite ; »
   nee_de: JORFARTI000025395367
   bornes:
     revenu.annee: [2012-01-01, 2013-01-01]
@@ -531,6 +578,12 @@ versions:
   - id: JORFARTI000025395367
     article: statuts de la CAVEC, article 3.4, depuis le 24 février 2012
     en_vigueur: 2012-02-24
+    citation: >-
+      « En l'absence de revenu professionnel net sur l'avant-dernière année, la cotisation
+      est appelée en classe 1. » ; ― à l'alinéa 5, les mots : « l'assuré » sont remplacés
+      par les mots : « l'adhérent » ; ― l'alinéa 6 est supprimé ; ― sont ajoutés à la fin de
+      l'article quatre alinéas ainsi rédigés : « b) La cotisation du conjoint collaborateur
+      est égale au quart ou à la moitié de celle du professionnel libéral. »
   nee_de: LEGIARTI000026892951
   bornes:
     revenu.annee: [2013-01-01, 2014-01-01]
@@ -574,6 +627,13 @@ versions:
       phrase
     publie_le: 2015-12-01
     en_vigueur: 2015-12-02
+    citation: >-
+      « « La cotisation annuelle du conjoint collaborateur est égale, au choix, à 25 % ou 50
+      % de celle du vétérinaire. « Lorsqu'un vétérinaire commence l'exercice de la
+      profession en cours d'année, la cotisation est due à compter du premier jour du
+      trimestre civil suivant son installation. « La cotisation des vétérinaires à la date
+      d'effet de leur affiliation est appelée sur la base de la classe B pendant les deux
+      premières années civiles d'activité. »
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), du 25 juin 2015 au 1er janvier 2022
     en_vigueur: 2015-06-25
@@ -598,9 +658,23 @@ versions:
   - id: LEGIARTI000026892951
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 1er janvier 2023
     en_vigueur: 2013-01-01
+    citation: >-
+      « Le montant des cotisations est fixé par décret sur proposition du conseil
+      d'administration de la section professionnelle mentionnée à l'article 1er. La
+      cotisation ainsi fixée peut faire l'objet d'un appel réduit dans les conditions fixées
+      par les statuts prévus à l'article 5. Le taux d'appel, qui ne peut être inférieur à 80
+      % de la cotisation ci-dessus prévue, est proposé par le conseil d'administration de la
+      section professionnelle susmentionnée, lors de l'élaboration du budget prévisionnel du
+      régime. A la cotisation ainsi fixée peut s'ajouter, à la demande des intéressés, une
+      cotisation égale à 25 p. 100 du montant de la cotisation à laquelle correspond leur
+      revenu professionnel ou, le cas échéant, de leur classe d'option. »
   - id: LEGIARTI000026885098
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 14 novembre 2025
     en_vigueur: 2012-12-30
+    citation: >-
+      « (1) Décret n° 2012-1485 du 27 décembre 2012, article 20 : Les onzième et quatorzième
+      alinéas de l'article 2 du décret du 21 mai 1953 susvisé , dans leur rédaction
+      résultant du présent décret, entrent en vigueur le 1er janvier 2013. »
   nee_de: JORFARTI000028939421
   bornes:
     revenu.annee: [2014-01-01, 2016-01-01]
@@ -634,6 +708,11 @@ versions:
   - id: LEGIARTI000026892951
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 1er janvier 2023
     en_vigueur: 2013-01-01
+    citation: >-
+      « Les adhérents peuvent toutefois opter dans les conditions prévues auxdits statuts
+      pour la classe immédiatement supérieure à celle qui correspond à leur revenu. Le
+      montant des cotisations est fixé par décret sur proposition du conseil
+      d'administration de la section professionnelle mentionnée à l'article 1er. »
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 2022
     en_vigueur: 2015-06-25
@@ -650,12 +729,32 @@ versions:
   - id: JORFARTI000031549970
     article: statuts de la CARPV, article 4, depuis le 2 décembre 2015
     en_vigueur: 2015-12-02
+    citation: >-
+      « « A chaque cotisation versée peut s'ajouter, à la demande des intéressés, une
+      majoration égale à 20 % de ladite cotisation. Cette majoration ouvre droit à une
+      prestation supplémentaire en faveur du conjoint survivant dans les conditions prévues
+      à l'article 21 ci-après. « En cas de radiation en cours d'année, la cotisation est due
+      au prorata du nombre de trimestres d'exercice professionnel, tout trimestre commencé
+      étant dû. » ; 2° Au deuxième alinéa de l'article 12, les mots : « de 45 actes médicaux
+      vétérinaires avec application du taux d'appel prévu à l'article 4 » sont remplacés par
+      les mots : « égal à 1,5 fois le prix d'achat du point » ; »
   - id: LEGIARTI000026885098
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 14 novembre 2025
     en_vigueur: 2012-12-30
+    citation: >-
+      « (1) Décret n° 2012-1485 du 27 décembre 2012, article 20 : Les onzième et quatorzième
+      alinéas de l'article 2 du décret du 21 mai 1953 susvisé , dans leur rédaction
+      résultant du présent décret, entrent en vigueur le 1er janvier 2013. »
   - id: JORFARTI000025395367
     article: statuts de la CAVEC, article 3.4, jusqu'au 5 septembre 2018
     en_vigueur: 2012-02-24
+    citation: >-
+      « « En l'absence de revenu d'activité sur l'avant-dernière année, la cotisation est
+      appelée en classe A. » ; ― après l'alinéa , est inséré un alinéa ainsi rédigé : « b)
+      Sauf option pour la classe B, l'adhérent est inscrit d'office en classe A pour les
+      deux premières années civiles d'exercice » ; ― à l'alinéa 6, avant les mots : « Les
+      experts-comptables » est inséré un « c » ; ― l'alinéa 5 est supprimé ; ― à l'alinéa 7,
+      avant les mots : « La cotisation » est inséré un « d) ». »
   nee_de: JORFARTI000031680320
   bornes:
     revenu.annee: [2016-01-01, 2019-01-01]
@@ -706,9 +805,18 @@ versions:
   - id: LEGIARTI000026885098
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 14 novembre 2025
     en_vigueur: 2012-12-30
+    citation: >-
+      « (1) Décret n° 2012-1485 du 27 décembre 2012, article 20 : Les onzième et quatorzième
+      alinéas de l'article 2 du décret du 21 mai 1953 susvisé , dans leur rédaction
+      résultant du présent décret, entrent en vigueur le 1er janvier 2013. »
   - id: JORFARTI000031680320
     article: statuts de la Cipav, article 3.4, depuis le 1er janvier 2016
     en_vigueur: 2016-01-01
+    citation: >-
+      « « L'adhérent qui justifie avoir perçu, au titre de l'année précédente, un revenu
+      d'activité non salarié inférieur à 15 % du plafond de la sécurité sociale en vigueur
+      au 1er janvier de l'année en cours, peut, à sa demande expresse, être dispensé de
+      cette cotisation. »
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 2022
     en_vigueur: 2015-06-25
@@ -754,9 +862,28 @@ versions:
   - id: LEGIARTI000026892951
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 1er janvier 2023
     en_vigueur: 2013-01-01
+    citation: >-
+      « Les montants des cotisations des classes B, C, D, E, F, G et H sont respectivement
+      égaux à 2,3,5,7,11,12 et 13 fois le montant de la cotisation de la classe A. La
+      cotisation due par chaque assujetti est celle de la classe à laquelle correspond, dans
+      les conditions fixées par les statuts prévus à l'article 5, son revenu d'activité tel
+      que défini à l'article L. 131-6 du code de la sécurité sociale et pour les architectes
+      et agréés en architecture visés à l'article 35 de la loi n° 77-2 du 3 janvier 1977, le
+      revenu net salarié provenant de l'activité exercée en qualité d'associé d'une société
+      d'architecture. Les adhérents peuvent toutefois opter dans les conditions prévues
+      auxdits statuts pour la classe immédiatement supérieure à celle qui correspond à leur
+      revenu. Le montant des cotisations est fixé par décret sur proposition du conseil
+      d'administration de la section professionnelle mentionnée à l'article 1er. »
   - id: JORFARTI000037363871
     article: statuts de la CAVEC, depuis le 5 septembre 2018
     en_vigueur: 2018-09-05
+    citation: >-
+      « Article 3 « Classe de cotisation « 1. L'affilié est tenu de cotiser annuellement
+      dans l'une des classes de cotisation mentionnées à l'article 2 ci-dessus en fonction
+      de son revenu d'activité provenant de l'ensemble des activités non salariées non
+      agricoles de l'exercice précédent. « Le revenu d'activité est celui retenu pour le
+      calcul de l'impôt sur le revenu tel que défini par l'article L. 131-6 du code de la
+      sécurité sociale. »
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 2022
     en_vigueur: 2015-06-25
@@ -806,9 +933,17 @@ versions:
   - id: LEGIARTI000026892951
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 1er janvier 2023
     en_vigueur: 2013-01-01
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      huit classes de cotisation : - la classe A portant attribution annuelle de 36 points ;
+      »
   - id: JORFARTI000043302736
     article: statuts de la Cipav, depuis le 31 mars 2021
     en_vigueur: 2021-03-31
+    citation: >-
+      « - Détermination de la classe de cotisation « L'adhérent qui commence son activité
+      relève d'office à titre provisionnel de la classe A jusqu'à connaissance du revenu
+      déclaré au titre de sa première année d'activité. »
   - id: JORFARTI000044554134
     article: >-
       arrêté du 16 décembre 2021 (JORFTEXT000044554124), annexe, 15° et 16°, articles 3.3
@@ -825,6 +960,10 @@ versions:
   - id: LEGIARTI000026885098
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 14 novembre 2025
     en_vigueur: 2012-12-30
+    citation: >-
+      « (1) Décret n° 2012-1485 du 27 décembre 2012, article 20 : Les onzième et quatorzième
+      alinéas de l'article 2 du décret du 21 mai 1953 susvisé , dans leur rédaction
+      résultant du présent décret, entrent en vigueur le 1er janvier 2013. »
   nee_de: LEGIARTI000044223137
   bornes:
     revenu.annee: [2022-01-01, 2023-01-01]
@@ -863,6 +1002,10 @@ versions:
   - id: LEGIARTI000026885098
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 14 novembre 2025
     en_vigueur: 2012-12-30
+    citation: >-
+      « (1) Décret n° 2012-1485 du 27 décembre 2012, article 20 : Les onzième et quatorzième
+      alinéas de l'article 2 du décret du 21 mai 1953 susvisé , dans leur rédaction
+      résultant du présent décret, entrent en vigueur le 1er janvier 2013. »
   - id: JORFARTI000049880543
     article: >-
       arrêté du 2 juillet 2024 (JORFTEXT000049880539), annexe, II, 1°, article 3 des

@@ -33,22 +33,140 @@ versions:
 - id: decret_de_1987
   statut: lue
   textes:
-  - {id: LEGIARTI000006756839, article: "loi n° 85-10 du 3 janvier 1985, article 98", en_vigueur: 1985-01-04}
-  - {id: LEGIARTI000006770149, article: "décret n° 87-175 du 16 mars 1987, article 1er", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770150, article: "décret n° 87-175 du 16 mars 1987, article 2", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770151, article: "décret n° 87-175 du 16 mars 1987, article 3", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770153, article: "décret n° 87-175 du 16 mars 1987, article 5", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770157, article: "décret n° 87-175 du 16 mars 1987, article 8", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770158, article: "décret n° 87-175 du 16 mars 1987, article 9", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770160, article: "décret n° 87-175 du 16 mars 1987, article 11", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770161, article: "décret n° 87-175 du 16 mars 1987, article 12", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770162, article: "décret n° 87-175 du 16 mars 1987, article 13", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770172, article: "décret n° 87-175 du 16 mars 1987, article 21", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006770180, article: "décret n° 87-175 du 16 mars 1987, article 27", en_vigueur: 1987-01-01}
-  - {id: LEGIARTI000006698332, article: "ordonnance n° 2002-411 du 27 mars 2002, article 21", en_vigueur: 2003-01-01}
-  - {id: LEGIARTI000006781035, article: "décret n° 2003-589 du 1er juillet 2003, article 16", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000006781029, article: "décret n° 2003-589 du 1er juillet 2003, article 10", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000006781032, article: "décret n° 2003-589 du 1er juillet 2003, article 13", en_vigueur: 2003-07-02}
+  - id: LEGIARTI000006756839
+    article: loi n° 85-10 du 3 janvier 1985, article 98
+    en_vigueur: 1985-01-04
+    citation: >-
+      « Un régime de retraite est créé à Mayotte au profit des salariés du secteur privé et
+      des salariés de droit privé du secteur public. Ce régime est mis en place par voie
+      réglementaire sur proposition du représentant de l'Etat dans la collectivité
+      territoriale. Il est géré par la caisse de prévoyance sociale de Mayotte, qui en
+      assure le financement sur le produit des cotisations qu'elle reçoit. »
+  - id: LEGIARTI000006770149
+    article: décret n° 87-175 du 16 mars 1987, article 1er
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Le régime de retraite créé par le présent décret est applicable aux salariés du
+      secteur privé et aux salariés de droit privé du secteur public résidant à Mayotte. Il
+      est géré par la caisse de prévoyance sociale de Mayotte. »
+  - id: LEGIARTI000006770150
+    article: décret n° 87-175 du 16 mars 1987, article 2
+    en_vigueur: 1987-01-01
+    citation: >-
+      « [ Décret 87-175 du 16 mars 1987 art. 27 alinéa 2 : à titre transitoire, l'âge fixé
+      aux alinéas 1 et 2 du présent article est abaissé de cinq ans. art. 27 alinéa 3 : la
+      durée d'assurance mentionnée au premier alinéa du présent article est de 120
+      trimestres. art. 27 alinéa 4 : la durée d'assurance mentionnée aux deuxième et
+      troisième alinéas du présent article est de 20 trimestres. »
+  - id: LEGIARTI000006770151
+    article: décret n° 87-175 du 16 mars 1987, article 3
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Pour le calcul de la durée d'assurance, il y a lieu de retenir autant de trimestres
+      que le salaire annuel correspondant aux retenues subies par l'assuré sur sa
+      rémunération représente de fois le montant du salaire minimum interprofessionnel
+      garanti en vigueur à Mayotte au 1er janvier de l'année considérée calculé sur la base
+      de 200 heures, avec un maximum de quatre trimestres par année civile. »
+  - id: LEGIARTI000006770153
+    article: décret n° 87-175 du 16 mars 1987, article 5
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Les femmes salariées ayant élevé un ou plusieurs enfants avant leur seizième
+      anniversaire au moins pendant neuf ans obtiennent une bonification de durée
+      d'assurance d'un an par enfant dans la limite de trois. »
+  - id: LEGIARTI000006770157
+    article: décret n° 87-175 du 16 mars 1987, article 8
+    en_vigueur: 1987-01-01
+    citation: >-
+      « [ Décret 87-175 du 16 mars 1987 art. 27 alinéa 3 : à titre transitoire, la durée
+      d'assurance mentionnée au présent article est de 120 trimestres. La durée maximum
+      d'assurance susceptible d'être prise en compte dans le calcul de la pension est de 150
+      trimestres. »
+  - id: LEGIARTI000006770158
+    article: décret n° 87-175 du 16 mars 1987, article 9
+    en_vigueur: 1987-01-01
+    citation: >-
+      « La pension d'ancienneté et la pension proportionnelle sont calculées sur la base du
+      salaire annuel moyen des cinq meilleures années civiles d'assurance pris en compte
+      dans la limite du plafond de cotisations fixé par arrêté préfectoral et revalorisé
+      dans les conditions prévues à l'article 10 du présent texte. »
+  - id: LEGIARTI000006770160
+    article: décret n° 87-175 du 16 mars 1987, article 11
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Le taux de la pension d'ancienneté et celui de la pension proportionnelle sont fixés
+      à 1,5 p. 100 du salaire annuel moyen visé à l'article 9 par année civile liquidable. »
+  - id: LEGIARTI000006770161
+    article: décret n° 87-175 du 16 mars 1987, article 12
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Pour les seuls assurés réunissant au moins 60 trimestres d'assurance, la pension de
+      vieillesse liquidée conformément aux articles 8 à 11 du présent décret ne peut être
+      inférieure à un minimum égal à 22,5 p. 100 de la valeur annuelle du salaire minimum
+      interprofessionnel garanti calculée en fonction de la durée légale du travail en
+      vigueur à Mayotte au 1er janvier de l'année considérée. »
+  - id: LEGIARTI000006770162
+    article: décret n° 87-175 du 16 mars 1987, article 13
+    en_vigueur: 1987-01-01
+    citation: >-
+      « [ Décret 87-175 du 16 mars 1987 art. 27 alinéa 2 : à titre transitoire, l'âge fixé
+      au présent article est abaissé de cinq ans. I. - Les veuves de salariés monogames ont
+      droit dès l'âge de cinquante-cinq ans à une pension égale à 50 p. 100 de la pension
+      d'ancienneté ou de la pension proportionnelle obtenue par le mari ou qu'il aurait
+      obtenue le jour de son décès. II. - Le droit à pension de la veuve est subordonné au
+      fait que le mariage ait été antérieur d'au moins deux ans à la date du décès du
+      conjoint. »
+  - id: LEGIARTI000006770172
+    article: décret n° 87-175 du 16 mars 1987, article 21
+    en_vigueur: 1987-01-01
+    citation: >-
+      « Les bénéficiaires du présent régime de retraite et leurs employeurs versent des
+      cotisations dont le taux est fixé par arrêté préfectoral. Le salaire servant au calcul
+      des cotisations est pris en compte dans la limite d'un plafond déterminé chaque année
+      par arrêté préfectoral. »
+  - id: LEGIARTI000006770180
+    article: décret n° 87-175 du 16 mars 1987, article 27
+    en_vigueur: 1987-01-01
+    citation: >-
+      « A titre transitoire et dans l'attente d'une transformation du statut de la
+      collectivité territoriale de Mayotte : - les âges fixés à l'article 2 (1er et 2e
+      alinéa), à l'article 6 (2e et 3e alinéa) et à l'article 13 sont abaissés de cinq ans ;
+      - la durée d'assurance mentionnée au premier alinéa de l'article 2, au deuxième alinéa
+      de l'article 6 et à l'article 8 est de 120 trimestres ; - la durée d'assurance fixée
+      aux deuxième et troisième alinéas de l'article 2, au troisième alinéa de l'article 6
+      et à l'article 26 est de 20 trimestres. »
+  - id: LEGIARTI000006698332
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 21
+    en_vigueur: 2003-01-01
+    citation: >-
+      « I. - Les pensions servies à la date d'entrée en vigueur de la présente ordonnance en
+      application de l'article 98 de la loi du 3 janvier 1985 susvisée sont liquidées à
+      nouveau en application des règles établies par le présent titre, dans le cas où ce
+      calcul est plus favorable à l'assuré. »
+  - id: LEGIARTI000006781035
+    article: décret n° 2003-589 du 1er juillet 2003, article 16
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Pour l'application du I de l'article 21 de l'ordonnance du 27 mars 2002 susvisée,
+      les pensions sont liquidées à nouveau en appliquant les règles des sections 2, 3 et 4
+      du présent décret prévues pour les pensions prenant effet en 2003 dans le cas où ce
+      calcul est plus favorable à l'assuré. »
+  - id: LEGIARTI000006781029
+    article: décret n° 2003-589 du 1er juillet 2003, article 10
+    en_vigueur: 2003-07-02
+    citation: >-
+      « II. - Toutefois, pour les pensions prenant effet avant le 1er janvier 2010, l'âge
+      requis pour l'obtention du taux plein par les assurés est de : Soixante ans pour les
+      pensions prenant effet en 2003, 2004, 2005 ; »
+  - id: LEGIARTI000006781032
+    article: décret n° 2003-589 du 1er juillet 2003, article 13
+    en_vigueur: 2003-07-02
+    citation: >-
+      « La durée maximum d'assurance, prise en compte pour le calcul de la pension de
+      vieillesse dans le régime de retraite de base obligatoire créé par l'article 5 de
+      l'ordonnance précitée, est égale à la durée prévue à l'article 9 du présent décret. Si
+      l'assuré justifie d'une durée d'assurance inférieure dans ce régime, la pension est
+      réduite au prorata de cette durée par rapport à la durée maximale. »
   nee_de: LEGIARTI000006770149
   bornes:
     liquidation.date_effet: [null, 2003-01-01]
@@ -102,27 +220,180 @@ versions:
 - id: ordonnance_de_2002
   statut: lue
   textes:
-  - {id: LEGIARTI000006698316, article: "ordonnance n° 2002-411 du 27 mars 2002, article 6", en_vigueur: 2003-01-01}
-  - {id: LEGIARTI000025022563, article: "ordonnance n° 2002-411 du 27 mars 2002, article 6", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000006698323, article: "ordonnance n° 2002-411 du 27 mars 2002, article 12", en_vigueur: 2003-01-01}
-  - {id: LEGIARTI000025022540, article: "ordonnance n° 2002-411 du 27 mars 2002, article 12", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000006781021, article: "décret n° 2003-589 du 1er juillet 2003, article 2", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000026514429, article: "décret n° 2003-589 du 1er juillet 2003, article 2", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000006781026, article: "décret n° 2003-589 du 1er juillet 2003, article 7", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000026514457, article: "décret n° 2003-589 du 1er juillet 2003, article 7", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000006781027, article: "décret n° 2003-589 du 1er juillet 2003, article 8", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000026514455, article: "décret n° 2003-589 du 1er juillet 2003, article 8", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000033155442, article: "décret n° 2003-589 du 1er juillet 2003, article 8", en_vigueur: 2016-09-26}
-  - {id: LEGIARTI000006781041, article: "décret n° 2003-589 du 1er juillet 2003, article 21", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000023019089, article: "décret n° 2003-589 du 1er juillet 2003, article 21", en_vigueur: 2010-11-08}
-  - {id: LEGIARTI000026514398, article: "décret n° 2003-589 du 1er juillet 2003, article 21", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000006698330, article: "ordonnance n° 2002-411 du 27 mars 2002, article 19", en_vigueur: 2003-01-01}
-  - {id: LEGIARTI000025022442, article: "ordonnance n° 2002-411 du 27 mars 2002, article 19, qui ne garde que le financement, par « le produit des cotisations et la contribution prévus à l'article 28-2 de l'ordonnance du 20 décembre 1996 », jusqu'au 1er janvier 2028", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000025018554, article: "ordonnance n° 96-1122 du 20 décembre 1996, article 28-1", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000006781028, article: "décret n° 2003-589 du 1er juillet 2003, article 9", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000026514449, article: "décret n° 2003-589 du 1er juillet 2003, article 9", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000006781030, article: "décret n° 2003-589 du 1er juillet 2003, article 11", en_vigueur: 2003-07-02}
-  - {id: LEGIARTI000026514446, article: "décret n° 2003-589 du 1er juillet 2003, article 11", en_vigueur: 2012-10-21}
+  - id: LEGIARTI000006698316
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 6
+    en_vigueur: 2003-01-01
+    citation: >-
+      « Le régime de retraite garantit une pension de retraite à l'assuré qui en demande la
+      liquidation à partir de l'âge prévu au premier alinéa de l'article L. 351-1 du code de
+      la sécurité sociale et qui justifie d'une durée minimale d'assurance. »
+  - id: LEGIARTI000025022563
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 6
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Cet âge est fixé par décret, de manière croissante par génération et dans la limite
+      de l'âge mentionné au premier alinéa du présent article, pour les assurés nés avant le
+      1er janvier 1961. »
+  - id: LEGIARTI000006698323
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 12
+    en_vigueur: 2003-01-01
+    citation: >-
+      « Le montant de la pension résulte de l'application au salaire annuel de base d'un
+      taux croissant, jusqu'à un maximum dit "taux plein", en fonction de la durée
+      d'assurance, dans une limite déterminée ou en fonction de l'âge auquel est demandée la
+      liquidation de la pension. Les modalités de calcul du salaire de base, des périodes
+      d'assurance et des taux correspondant aux durées d'assurance et à l'âge de liquidation
+      sont définies par décret. »
+  - id: LEGIARTI000025022540
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 12
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Bénéficient également du taux plein les assurés qui remplissent les conditions
+      prévues au 1° ter de l'article L. 351-8 du code de la sécurité sociale ou celles
+      prévues à l'article 10 de la présente ordonnance. »
+  - id: LEGIARTI000006781021
+    article: décret n° 2003-589 du 1er juillet 2003, article 2
+    en_vigueur: 2003-07-02
+    citation: >-
+      « L'âge de l'ouverture du droit à pension de vieillesse est fixé à soixante ans.
+      Toutefois, en application de l'article 22 de l'ordonnance du 27 mars 2002 susvisée,
+      pour les pensions prenant effet avant le 1er janvier 2010, l'âge d'ouverture du droit
+      à pension est fixé à : Cinquante-cinq ans pour les pensions prenant effet en 2003,2004
+      et 2005 ; Cinquante-six ans pour les pensions prenant effet en 2006 ; Cinquante-sept
+      ans pour les pensions prenant effet en 2007 ; Cinquante-huit ans pour les pensions
+      prenant effet en 2008 ; Cinquante-neuf ans pour les pensions prenant effet en 2009. »
+  - id: LEGIARTI000026514429
+    article: décret n° 2003-589 du 1er juillet 2003, article 2
+    en_vigueur: 2012-10-21
+    citation: >-
+      « L'âge d'ouverture du droit à pension de vieillesse est fixé à : 1° Soixante ans pour
+      les assurés nés avant le 1er janvier 1956 ; 2° Soixante ans et quatre mois pour les
+      assurés nés en 1956 ; 3° Soixante ans et huit mois pour les assurés nés en 1957 ; 4°
+      Soixante et un ans pour les assurés nés en 1958 ; 5° Soixante et un ans et quatre mois
+      pour les assurés nés en 1959 ; 6° Soixante et un ans et huit mois pour les assurés nés
+      en 1960 ; 7° Soixante-deux ans pour les assurés nés à compter du 1er janvier 1961. »
+  - id: LEGIARTI000006781026
+    article: décret n° 2003-589 du 1er juillet 2003, article 7
+    en_vigueur: 2003-07-02
+    citation: >-
+      « II.-Toutefois, pour les pensions prenant effet en 2003,2004 et 2005, le nombre
+      d'années mentionné au I du présent article est de cinq années. »
+  - id: LEGIARTI000026514457
+    article: décret n° 2003-589 du 1er juillet 2003, article 7
+    en_vigueur: 2012-10-21
+    citation: >-
+      « II.-Toutefois, pour les pensions prenant effet en 2003,2004 et 2005, le nombre
+      d'années mentionné au I du présent article est de cinq années. »
+  - id: LEGIARTI000006781027
+    article: décret n° 2003-589 du 1er juillet 2003, article 8
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Pour le calcul de la durée d'assurance, il y a lieu de retenir autant de trimestres
+      que le salaire annuel correspondant aux retenues subies par l'assuré sur sa
+      rémunération représente de fois le montant du salaire minimum garanti en vigueur à
+      Mayotte au 1er janvier de l'année considérée, calculé sur la base de 200 heures, avec
+      un maximum de quatre trimestres par année civile. »
+  - id: LEGIARTI000026514455
+    article: décret n° 2003-589 du 1er juillet 2003, article 8
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Pour le calcul de la durée d'assurance, il y a lieu de retenir autant de trimestres
+      que le salaire annuel correspondant aux retenues subies par l'assuré sur sa
+      rémunération représente de fois le montant du salaire minimum garanti en vigueur à
+      Mayotte au 1er janvier de l'année considérée, calculé sur la base de 200 heures, avec
+      un maximum de quatre trimestres par année civile. »
+  - id: LEGIARTI000033155442
+    article: décret n° 2003-589 du 1er juillet 2003, article 8
+    en_vigueur: 2016-09-26
+    citation: >-
+      « 2° Pour les périodes postérieures au 31 décembre 2016, autant de trimestres que le
+      salaire annuel correspondant aux retenues subies par l'assuré sur sa rémunération
+      représente de fois le montant du salaire minimum garanti en vigueur à Mayotte au 1er
+      janvier de l'année considérée, calculé sur la base de 150 heures, avec un maximum de
+      quatre trimestres par année civile. »
+  - id: LEGIARTI000006781041
+    article: décret n° 2003-589 du 1er juillet 2003, article 21
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Le plafond mentionné à l'article 19-II de la section 1 du titre II de l'ordonnance
+      du 27 mars 2002 susvisée est fixé à 825 Euros par mois. Ce montant est revalorisé
+      chaque année conformément au taux d'évolution du salaire minimum garanti en vigueur à
+      Mayotte au 1er janvier de chaque année majoré de trois points. Les taux des
+      cotisations mentionnés au même article sont fixés à 10 % pour l'employeur et à 4 %
+      pour le salarié. Les dispositions du présent article sont applicables aux gains et
+      rémunérations perçus à compter du 1er janvier 2003. »
+  - id: LEGIARTI000023019089
+    article: décret n° 2003-589 du 1er juillet 2003, article 21
+    en_vigueur: 2010-11-08
+    citation: >-
+      « Le plafond mentionné au II de l'article 19 de l'ordonnance du 27 mars 2002 susvisée
+      est fixé à 1 070 euros par mois pour les rémunérations ou gains versés à compter du
+      1er janvier 2011. Ce montant est revalorisé chaque année conformément au taux
+      d'évolution du plafond en vigueur en métropole au 1er janvier de chaque année, majoré
+      de cinq points et un dixième. Les taux des cotisations mentionnés au même article sont
+      fixés à 10 % pour l'employeur et à 4 % pour le salarié. »
+  - id: LEGIARTI000026514398
+    article: décret n° 2003-589 du 1er juillet 2003, article 21
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Le plafond mentionné au II de l'article 19 de l'ordonnance du 27 mars 2002 susvisée
+      est fixé à 1 070 euros par mois pour les rémunérations ou gains versés à compter du
+      1er janvier 2011. Ce montant est revalorisé chaque année conformément au taux
+      d'évolution du plafond en vigueur en métropole au 1er janvier de chaque année, majoré
+      de cinq points et un dixième. Les taux des cotisations mentionnés au même article sont
+      fixés à 10 % pour l'employeur et à 4 % pour le salarié. »
+  - id: LEGIARTI000006698330
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 19
+    en_vigueur: 2003-01-01
+    citation: >-
+      « II. - Un décret fixe le plafond ainsi que les taux des cotisations prévues au 1° du
+      I. Ces cotisations sont recouvrées par la caisse de prévoyance sociale de Mayotte dans
+      les conditions prévues au III de l'article 22 de l'ordonnance du 20 décembre 1996
+      susvisée. »
+  - id: LEGIARTI000025022442
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 19, qui ne garde que le financement, par « le produit des cotisations et la contribution prévus à l'article 28-2 de l'ordonnance du 20 décembre 1996 », jusqu'au 1er janvier 2028
+    en_vigueur: 2012-01-01
+    citation: >-
+      « le produit des cotisations et la contribution prévus à l'article 28-2 de
+      l'ordonnance du 20 décembre 1996 »
+  - id: LEGIARTI000025018554
+    article: ordonnance n° 96-1122 du 20 décembre 1996, article 28-1
+    en_vigueur: 2012-01-01
+    citation: >-
+      « I. ― Pour l'application du présent titre, les rémunérations des travailleurs
+      salariés sont celles énumérées à l'article L. 242-1 du code de la sécurité sociale, à
+      l'exception de celles mentionnées aux deuxième et treizième alinéas de ce même
+      article. »
+  - id: LEGIARTI000006781028
+    article: décret n° 2003-589 du 1er juillet 2003, article 9
+    en_vigueur: 2003-07-02
+    citation: >-
+      « II.-Toutefois, pour les pensions prenant effet en 2003, la durée d'assurance requise
+      pour l'obtention du taux plein est de 64 trimestres, puis, chaque année, cette durée
+      est augmentée de quatre trimestres supplémentaires pour atteindre 160 trimestres. »
+  - id: LEGIARTI000026514449
+    article: décret n° 2003-589 du 1er juillet 2003, article 9
+    en_vigueur: 2012-10-21
+    citation: >-
+      « II.-Toutefois, pour les pensions prenant effet en 2003, la durée d'assurance requise
+      pour l'obtention du taux plein est de 64 trimestres, puis, chaque année, cette durée
+      est augmentée de quatre trimestres supplémentaires pour atteindre 160 trimestres. »
+  - id: LEGIARTI000006781030
+    article: décret n° 2003-589 du 1er juillet 2003, article 11
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Pour les assurés qui ne remplissent pas les conditions de durée d'assurance prévues
+      au I et au II de l'article 9 du présent décret, le taux applicable à leur salaire
+      annuel de base est déterminé à partir du taux plein auquel est appliqué un coefficient
+      de minoration. »
+  - id: LEGIARTI000026514446
+    article: décret n° 2003-589 du 1er juillet 2003, article 11
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Pour les assurés qui ne remplissent pas les conditions de durée d'assurance prévues
+      au I et au II de l'article 9 du présent décret, le taux applicable à leur salaire
+      annuel de base est déterminé à partir du taux plein auquel est appliqué un coefficient
+      de minoration. »
   nee_de: LEGIARTI000006698316
   bornes:
     liquidation.date_effet: [2003-01-01, 2018-01-01]
@@ -163,32 +434,235 @@ versions:
 - id: duree_a_la_generation
   statut: lue
   textes:
-  - {id: LEGIARTI000048697769, article: "ordonnance n° 2002-411 du 27 mars 2002, article 6", en_vigueur: 2023-12-28}
-  - {id: LEGIARTI000053281077, article: "ordonnance n° 2002-411 du 27 mars 2002, article 6", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000047453021, article: "ordonnance n° 2002-411 du 27 mars 2002, article 12", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000034110000, article: "ordonnance n° 2002-411 du 27 mars 2002, article 14", en_vigueur: 2019-01-01}
-  - {id: LEGIARTI000049915788, article: "décret n° 2003-589 du 1er juillet 2003, article 2", en_vigueur: 2024-07-10}
-  - {id: LEGIARTI000054059636, article: "décret n° 2003-589 du 1er juillet 2003, article 2", en_vigueur: 2026-09-01}
-  - {id: LEGIARTI000033155445, article: "décret n° 2003-589 du 1er juillet 2003, article 7", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000033155442, article: "décret n° 2003-589 du 1er juillet 2003, article 8", en_vigueur: 2016-09-26}
-  - {id: LEGIARTI000048241292, article: "décret n° 2003-589 du 1er juillet 2003, article 8", en_vigueur: 2023-10-22}
-  - {id: LEGIARTI000026514398, article: "décret n° 2003-589 du 1er juillet 2003, article 21", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000033155436, article: "décret n° 2003-589 du 1er juillet 2003, article 9", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000053354929, article: "décret n° 2003-589 du 1er juillet 2003, article 10", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000033155432, article: "décret n° 2003-589 du 1er juillet 2003, article 11", en_vigueur: 2016-09-26}
-  - {id: LEGIARTI000051228498, article: "décret n° 2003-589 du 1er juillet 2003, article 15", en_vigueur: 2025-02-22}
-  - {id: LEGIARTI000048241267, article: "décret n° 2003-589 du 1er juillet 2003, article 17", en_vigueur: 2023-10-22}
-  - {id: LEGIARTI000025021004, article: "ordonnance n° 2002-411 du 27 mars 2002, article 23-1", en_vigueur: 2012-07-01}
-  - {id: LEGIARTI000025036406, article: "ordonnance n° 2002-411 du 27 mars 2002, article 23-1", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000054468933, article: "ordonnance n° 2002-411 du 27 mars 2002, article 23-1", en_vigueur: 2026-07-23}
-  - {id: LEGIARTI000025021012, article: "ordonnance n° 2002-411 du 27 mars 2002, article 23-4", en_vigueur: 2012-07-01}
-  - {id: LEGIARTI000047453493, article: "ordonnance n° 2002-411 du 27 mars 2002, article 23-4", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000053279805, article: "ordonnance n° 2002-411 du 27 mars 2002, article 23-4", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000026513336, article: "décret n° 2003-589 du 1er juillet 2003, article 32", en_vigueur: 2012-10-21}
-  - {id: LEGIARTI000038680068, article: "décret n° 2011-2085 du 30 décembre 2011, article 4-2", en_vigueur: 2019-06-25}
-  - {id: LEGIARTI000053297541, article: "décret n° 2011-2085 du 30 décembre 2011, article 4-2", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000047447830, article: "loi n° 2023-270 du 14 avril 2023, article 19", en_vigueur: 2023-04-16}
-  - {id: LEGIARTI000048237957, article: "décret n° 2023-966 du 20 octobre 2023, article 2", en_vigueur: 2023-10-22}
+  - id: LEGIARTI000048697769
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 6
+    en_vigueur: 2023-12-28
+    citation: >-
+      « Cet âge est fixé par décret, de manière croissante par génération et dans la limite
+      de l'âge mentionné au premier alinéa du présent article, pour les assurés nés entre le
+      1er janvier 1962 et le 31 décembre 1968. »
+  - id: LEGIARTI000053281077
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 6
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Cet âge est fixé par décret, de manière croissante par génération et dans la limite
+      de l'âge mentionné au premier alinéa du présent article, pour les assurés nés entre le
+      1er janvier 1962 et le 31 décembre 1969. »
+  - id: LEGIARTI000047453021
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 12
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Bénéficient également du taux plein les assurés qui remplissent les conditions
+      prévues au 2° de l'article L. 351-8 du code de la sécurité sociale ou celles prévues à
+      l'article 10 de la présente ordonnance. »
+  - id: LEGIARTI000034110000
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 14
+    en_vigueur: 2019-01-01
+    citation: >-
+      « Pour les assurés réunissant les conditions du taux plein, la pension de vieillesse
+      ne peut être inférieure à un montant minimal, tenant compte de la durée d'assurance
+      accomplie dans le régime de base d'assurance vieillesse, le cas échéant rapporté à la
+      durée d'assurance accomplie par l'assuré tant dans ce régime que dans un ou plusieurs
+      autres régimes de base obligatoires, lorsque celle-ci dépasse la limite mentionnée au
+      premier alinéa de l'article 6 de la présente ordonnance. »
+  - id: LEGIARTI000049915788
+    article: décret n° 2003-589 du 1er juillet 2003, article 2
+    en_vigueur: 2024-07-10
+    citation: >-
+      « L'âge d'ouverture du droit à pension de vieillesse est fixé à : 1° Soixante ans pour
+      les assurés nés avant le 1er janvier 1956 ; 2° Soixante ans et quatre mois pour les
+      assurés nés en 1956 ; »
+  - id: LEGIARTI000054059636
+    article: décret n° 2003-589 du 1er juillet 2003, article 2
+    en_vigueur: 2026-09-01
+    citation: >-
+      « L'âge d'ouverture du droit à pension de vieillesse est fixé à : 1° Soixante ans pour
+      les assurés nés avant le 1er janvier 1956 ; 2° Soixante ans et quatre mois pour les
+      assurés nés en 1956 ; »
+  - id: LEGIARTI000033155445
+    article: décret n° 2003-589 du 1er juillet 2003, article 7
+    en_vigueur: 2018-01-01
+    citation: >-
+      « II. — Pour les pensions prenant effet après le 31 décembre 2017 et avant le 1er
+      janvier 2028, le salaire annuel moyen est déterminé comme suit : 16 années pour
+      l'assuré né avant 1957 ; 17 années pour l'assuré né en 1957 ; 18 années pour l'assuré
+      né en 1958 ; 19 années pour l'assuré né en 1959 ; 20 années pour l'assuré né en 1960 ;
+      21 années pour l'assuré né en 1961 ; 22 années pour l'assuré né en 1962 ; 23 années
+      pour l'assuré né en 1963 ; 24 années pour l'assuré né en 1964. »
+  - id: LEGIARTI000033155442
+    article: décret n° 2003-589 du 1er juillet 2003, article 8
+    en_vigueur: 2016-09-26
+    citation: >-
+      « 2° Pour les périodes postérieures au 31 décembre 2016, autant de trimestres que le
+      salaire annuel correspondant aux retenues subies par l'assuré sur sa rémunération
+      représente de fois le montant du salaire minimum garanti en vigueur à Mayotte au 1er
+      janvier de l'année considérée, calculé sur la base de 150 heures, avec un maximum de
+      quatre trimestres par année civile. »
+  - id: LEGIARTI000048241292
+    article: décret n° 2003-589 du 1er juillet 2003, article 8
+    en_vigueur: 2023-10-22
+    citation: >-
+      « 3° Pour les périodes postérieures au 31 décembre 2017, autant de trimestres que le
+      salaire annuel correspondant aux retenues subies par l'assuré sur sa rémunération
+      représente de fois le montant du salaire minimum de croissance en vigueur à Mayotte au
+      1er janvier de l'année considérée, calculé sur la base de 150 heures, avec un maximum
+      de quatre trimestres par année civile. »
+  - id: LEGIARTI000026514398
+    article: décret n° 2003-589 du 1er juillet 2003, article 21
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Le plafond mentionné au II de l'article 19 de l'ordonnance du 27 mars 2002 susvisée
+      est fixé à 1 070 euros par mois pour les rémunérations ou gains versés à compter du
+      1er janvier 2011. Ce montant est revalorisé chaque année conformément au taux
+      d'évolution du plafond en vigueur en métropole au 1er janvier de chaque année, majoré
+      de cinq points et un dixième. Les taux des cotisations mentionnés au même article sont
+      fixés à 10 % pour l'employeur et à 4 % pour le salarié. »
+  - id: LEGIARTI000033155436
+    article: décret n° 2003-589 du 1er juillet 2003, article 9
+    en_vigueur: 2018-01-01
+    citation: >-
+      « II. — Pour les pensions prenant effet après le 31 décembre 2017 et avant le 1er
+      janvier 2035, la durée d'assurance est fixée à : 120 trimestres pour les assurés nés
+      avant 1956 ; 124 trimestres pour les assurés nés en 1956 ; 128 trimestres pour les
+      assurés nés en 1957 ; 132 trimestres pour les assurés nés en 1958 ; 136 trimestres
+      pour les assurés nés en 1959 ; 140 trimestres pour les assurés nés en 1960 ; 144
+      trimestres pour les assurés nés en 1961 ; 148 trimestres pour les assurés nés en 1962
+      ; 152 trimestres pour les assurés nés en 1963 ; 156 trimestres pour les assurés nés en
+      1964 ; 160 trimestres pour les assurés nés en 1965 ; 162 trimestres pour les assurés
+      nés en 1966 ; 164 trimestres pour les assurés nés en 1967 ; 166 trimestres pour les
+      assurés nés en 1968 ; 168 trimestres pour les assurés nés en 1969 ; 169 trimestres
+      pour les assurés nés en 1970 ; 170 trimestres pour les assurés nés en 1971 ; 171
+      trimestres pour les assurés nés en 1972. »
+  - id: LEGIARTI000053354929
+    article: décret n° 2003-589 du 1er juillet 2003, article 10
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Sont considérés comme handicapés, pour l'application du présent alinéa, les assurés
+      dont l'incapacité permanente, appréciée dans les conditions de l'article 1er du décret
+      n° 2003-576 du 27 juin 2003 portant application des dispositions du chapitre II du
+      titre VI de l'ordonnance n° 2002-411 du 27 mars 2002 relative à la protection
+      sanitaire et sociale à Mayotte, est supérieure au pourcentage prévu au même article. »
+  - id: LEGIARTI000033155432
+    article: décret n° 2003-589 du 1er juillet 2003, article 11
+    en_vigueur: 2016-09-26
+    citation: >-
+      « Pour chaque trimestre ainsi retenu, le coefficient de minoration à appliquer au taux
+      plein est de 2,5 % pour les pensions ayant pris effet avant le 1er janvier 2026. »
+  - id: LEGIARTI000051228498
+    article: décret n° 2003-589 du 1er juillet 2003, article 15
+    en_vigueur: 2025-02-22
+    citation: >-
+      « I.-Le montant minimal mentionné à l' article 14 de l'ordonnance n° 2002-411 du 27
+      mars 2002 relative à la protection sanitaire et sociale à Mayotte est attribué aux
+      personnes qui réunissent les conditions d'obtention du taux plein définies aux
+      articles 9 et 10 du présent décret. II.-Au 1er janvier 2024, le montant mentionné au I
+      est un montant mensuel égal à 54,9212 % de 151,67 fois le montant du salaire minimum
+      de croissance brut horaire applicable à Mayotte au 1er janvier 2024. »
+  - id: LEGIARTI000048241267
+    article: décret n° 2003-589 du 1er juillet 2003, article 17
+    en_vigueur: 2023-10-22
+    citation: >-
+      « Ces ressources sont appréciées selon les modalités et dans les conditions fixées par
+      l'article 26 du présent décret. Toutefois, elles ne comprennent pas : 1° Les revenus
+      d'activité et de remplacement de l'assuré décédé ; »
+  - id: LEGIARTI000025021004
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 23-1
+    en_vigueur: 2012-07-01
+    citation: >-
+      « I. ― Sous réserve des dispositions des chapitres III et IV du présent titre, les
+      résidents à Mayotte ayant la qualité de travailleurs non salariés des professions
+      artisanales, industrielles et commerciales, et agricoles sont affiliés obligatoirement
+      au régime de retraite de base obligatoire de sécurité sociale défini à l'article 5
+      dans les conditions prévues par la présente section. »
+  - id: LEGIARTI000025036406
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 23-1
+    en_vigueur: 2015-01-01
+    citation: >-
+      « I. ― Sous réserve des dispositions des chapitres III et IV du présent titre, les
+      résidents à Mayotte ayant la qualité de travailleurs non salariés des professions
+      artisanales, industrielles et commerciales sont affiliés obligatoirement au régime de
+      retraite de base obligatoire de sécurité sociale défini à l'article 5 dans les
+      conditions prévues par la présente section. »
+  - id: LEGIARTI000054468933
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 23-1
+    en_vigueur: 2026-07-23
+    citation: >-
+      « I. ― Sous réserve des dispositions des chapitres III et IV du présent titre, les
+      résidents à Mayotte ayant la qualité de travailleurs non salariés des professions
+      artisanales, industrielles, commerciales et professions libérales relevant de
+      l'article L. 631-1 du code de la sécurité sociale sont affiliés obligatoirement au
+      régime de retraite de base obligatoire de sécurité sociale défini à l'article 5 dans
+      les conditions prévues par la présente section. »
+  - id: LEGIARTI000025021012
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 23-4
+    en_vigueur: 2012-07-01
+    citation: >-
+      « I. ― Le droit à pension de vieillesse des travailleurs non salariés est déterminé
+      selon les dispositions prévues au chapitre Ier du présent titre, à l'exception de son
+      article 18, sous réserve des adaptations rendues nécessaires par la spécificité de
+      l'activité des travailleurs non salariés et fixées par décret, notamment pour la
+      détermination du revenu annuel moyen servant de base au calcul de la pension. II. ―
+      Les dispositions des articles 23-1 à 23-4 entrent en vigueur le 1er juillet 2012. »
+  - id: LEGIARTI000047453493
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 23-4
+    en_vigueur: 2023-09-01
+    citation: >-
+      « - L'article L. 634-6 du code de la sécurité sociale est applicable aux travailleurs
+      non salariés mentionnés à l'article 23-1 de la présente ordonnance sous réserve de
+      l'adaptation suivante : Au premier alinéa, la référence : “ L. 631-1 ” est remplacée
+      par les mots : “ 23-1 de l'ordonnance n° 2002-411 du 27 mars 2002 relative à la
+      protection sanitaire et sociale à Mayotte ”. II. - Les dispositions des articles 23-1
+      à 23-4 entrent en vigueur le 1er juillet 2012. »
+  - id: LEGIARTI000053279805
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 23-4
+    en_vigueur: 2025-12-31
+    citation: >-
+      « II. - Les dispositions des articles 23-1 à 23-4 entrent en vigueur le 1er juillet
+      2012. »
+  - id: LEGIARTI000026513336
+    article: décret n° 2003-589 du 1er juillet 2003, article 32
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Le revenu annuel moyen mentionné au I de l'article 23-4 de l'ordonnance du 27 mars
+      2002 susvisée correspond à l'ensemble des cotisations permettant la validation d'au
+      moins un trimestre d'assurance et versées pendant le nombre d'années d'assurance
+      défini à l'article 7. Toutefois, il n'est pas tenu compte, à moins que cette
+      neutralisation ne soit défavorable à l'assuré, des revenus professionnels
+      correspondant à des années civiles qui comportent deux trimestres ou plus de périodes
+      assimilées à des périodes d'assurance en application de l'article 3. »
+  - id: LEGIARTI000038680068
+    article: décret n° 2011-2085 du 30 décembre 2011, article 4-2
+    en_vigueur: 2019-06-25
+    citation: >-
+      « Elle ne peut être calculée sur une assiette inférieure à 450 fois le salaire horaire
+      minimum interprofessionnel de croissance applicable à Mayotte prévu à l'article L.
+      3231-2 du code du travail. »
+  - id: LEGIARTI000053297541
+    article: décret n° 2011-2085 du 30 décembre 2011, article 4-2
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Elle ne peut être calculée sur une assiette inférieure à 450 fois le salaire horaire
+      minimum interprofessionnel de croissance applicable à Mayotte prévu à l'article L.
+      3231-2 du code du travail. »
+  - id: LEGIARTI000047447830
+    article: loi n° 2023-270 du 14 avril 2023, article 19
+    en_vigueur: 2023-04-16
+    citation: >-
+      « La pension majorée en application des quatre premiers alinéas du présent II est
+      ensuite revalorisée dans les conditions prévues à l'article 13 de l'ordonnance n°
+      2002-411 du 27 mars 2002 précitée. La majoration prévue au présent II est due à
+      compter du 1er septembre 2023 et versée au plus tard en septembre 2024. »
+  - id: LEGIARTI000048237957
+    article: décret n° 2023-966 du 20 octobre 2023, article 2
+    en_vigueur: 2023-10-22
+    citation: >-
+      « 2° Pour la détermination des droits à la prise en charge intégrale de la
+      participation mentionnée à l'article 20-11 de l'ordonnance n° 96-1122 du 20 décembre
+      1996 relative à l'amélioration de la santé publique, à l'assurance maladie, maternité,
+      invalidité, décès et autonomie, au financement de la sécurité sociale à Mayotte et à
+      la caisse de sécurité sociale de Mayotte, lorsque l'assuré lorsque l'assuré en
+      bénéficiait au 31 août 2023. » III. - Les salaires portés au compte mentionnés au III
+      de l'article 19 de la loi du 14 avril 2023 susvisée sont revalorisés de 10 %. »
   nee_de: LEGIARTI000033155445
   bornes:
     liquidation.date_effet: [2018-01-01, 2028-01-01]
@@ -258,8 +732,30 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000054456323, reference: "ordonnance n° 2026-647 du 22 juillet 2026 relative à l'extension et à l'adaptation du code de la sécurité sociale à Mayotte et à l'accélération de la convergence sociale, et son rapport au Président de la République (JORFARTI000054456299)", publie_le: 2026-07-23}
-  - {id: LEGIARTI000054474883, article: "code de la sécurité sociale, L. 759-1", en_vigueur: 2028-01-01}
-  - {id: LEGIARTI000054474823, article: "code de la sécurité sociale, L. 759-22", en_vigueur: 2028-01-01}
+  - id: LEGIARTI000054474883
+    article: code de la sécurité sociale, L. 759-1
+    en_vigueur: 2028-01-01
+    citation: >-
+      « Pour l'application des dispositions du présent code à Mayotte : 1° Les références au
+      salaire minimum de croissance sont remplacées par les références au salaire minimum de
+      croissance applicable à Mayotte ; 2° Les références au plafond de la sécurité sociale
+      ou au plafond de la sécurité sociale prévu à l'article L. 241-3 sont remplacées par
+      les références au plafond de la sécurité sociale applicable à Mayotte. »
+  - id: LEGIARTI000054474823
+    article: code de la sécurité sociale, L. 759-22
+    en_vigueur: 2028-01-01
+    citation: >-
+      « I. - Pour l'ouverture du droit et pour le calcul des pensions de vieillesse des
+      assurés justifiant d'une durée minimale d'assurance précisée par décret dans le régime
+      mentionné à l'article 5 de l'ordonnance n° 2002-411 relative à la protection sanitaire
+      et sociale à Mayotte dans sa rédaction en vigueur avant son abrogation par
+      l'ordonnance n° 2026-647 du 22 juillet 2026, ou ayant été affiliés exclusivement à ce
+      même régime, prenant effet avant le 1 er janvier 2035 : 1° L'article L. 161-17-2 est
+      applicable sous réserve des adaptations suivantes : a) Au premier alinéa, l'année 1969
+      est remplacée par l'année 1970 ; b) Le second alinéa et les 1° à 7° sont remplacés par
+      un alinéa ainsi rédigé : “Cet âge est fixé par décret, de manière croissante par
+      génération et dans la limite de l'âge mentionné au premier alinéa, pour les assurés
+      nés avant le 31 décembre 1969. ” ; c) Le dernier alinéa n'est pas applicable ; »
   nee_de: JORFTEXT000054456323
   bornes:
     liquidation.date_effet: [2028-01-01, null]

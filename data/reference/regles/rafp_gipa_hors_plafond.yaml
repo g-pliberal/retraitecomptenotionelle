@@ -43,7 +43,13 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000019492450, article: "décret n° 2008-964, article 1er", en_vigueur: 2008-09-18, citation: "fait partie des éléments de rémunération soumis à cotisations"}
-  - {id: LEGIARTI000019492448, article: "décret n° 2008-964, article 2", en_vigueur: 2008-09-18}
+  - id: LEGIARTI000019492448
+    article: décret n° 2008-964, article 2
+    en_vigueur: 2008-09-18
+    citation: >-
+      « Le présent décret est applicable aux montants versés au titre de 2008, 2009, 2010,
+      2011 en application du décret n° 2008-539 du 6 juin 2008 relatif à l'instauration
+      d'une indemnité dite de garantie individuelle de pouvoir d'achat. »
   - {id: LEGIARTI000028892713, article: "décret n° 2014-452, article 1er", en_vigueur: 2014-05-05}
   nee_de: LEGIARTI000019492450
   bornes:

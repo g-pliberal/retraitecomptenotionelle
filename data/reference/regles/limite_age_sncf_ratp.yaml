@@ -164,7 +164,17 @@ versions:
   fiabilite: moyenne
   textes:
   - {id: LEGIARTI000048031571, article: "décret n° 2011-288, article 1er", en_vigueur: 2023-09-01, citation: "Pour les agents du cadre permanent de la société nationale SNCF ou ses filiales [...] et de la Régie autonome des transports parisiens nés à compter du 1er janvier 1962, la limite d'âge est fixée à soixante-sept ans. Toutefois, l'agent occupant un emploi qui ne relève pas d'une catégorie ouvrant droit [...] à l'abaissement de l'âge d'ouverture du droit à pension en raison des sujétions ou des risques inhérents aux fonctions exercées peut, sur autorisation de son employeur, être maintenu en fonctions, jusqu'à l'âge de soixante-dix ans. Le refus d'autorisation est motivé"}
-  - {id: JORFARTI000048011119, article: "décret n° 2023-840, article 3", en_vigueur: 2023-09-01}
+  - id: JORFARTI000048011119
+    article: décret n° 2023-840, article 3
+    en_vigueur: 2023-09-01
+    citation: >-
+      « L'article 1er du décret du 18 mars 2011 susviséest complété par deux alinéas ainsi
+      rédigés : « Toutefois, l'agent occupant un emploi qui ne relève pas d'une catégorie
+      ouvrant droit, en vertu des dispositions régissant le régime spécial de retraite
+      concerné, à l'abaissement de l'âge d'ouverture du droit à pension en raison des
+      sujétions ou des risques inhérents aux fonctions exercées peut, sur autorisation de
+      son employeur, être maintenu en fonctions, jusqu'à l'âge de soixante-dix ans. « Le
+      refus d'autorisation est motivé. » »
   bornes:
     age_atteint: [2023-09-01, null]
   contenu:

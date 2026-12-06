@@ -578,7 +578,12 @@ versions:
       « Si les conditions de ressources ne sont pas remplies à la date de la demande,
       elles sont appréciées à la date du décès, compte tenu des dispositions en vigueur à
       cette date. »
-  - {id: LEGIARTI000006753697, article: R. 815-25, en_vigueur: 1985-12-21, change: "les ressources que compte l'allocation supplémentaire, auxquelles R. 353-1 renvoie (« R. 815-25 et suivants »)"}
+  - id: LEGIARTI000006753697
+    article: R. 815-25
+    en_vigueur: 1985-12-21
+    change: les ressources que compte l'allocation supplémentaire, auxquelles R. 353-1 renvoie (« R. 815-25 et suivants »)
+    citation: >-
+      « 10°) de l'allocation de logement prévue à l'article L. 831-1. »
   - id: LEGIARTI000006753755
     article: R. 815-32
     en_vigueur: 1985-12-21

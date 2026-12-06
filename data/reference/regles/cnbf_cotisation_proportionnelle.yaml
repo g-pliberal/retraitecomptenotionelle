@@ -24,7 +24,15 @@ versions:
 - id: aucune
   statut: lue
   textes:
-  - {id: LEGIARTI000006744352, article: "code de la sécurité sociale, L. 723-5", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006744352
+    article: code de la sécurité sociale, L. 723-5
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La caisse instituée par l'article L. 723-1 perçoit, outre le montant des droits de
+      plaidoirie mentionnés à l'article L. 723-3, une cotisation annuelle obligatoire pour
+      tous les avocats, à l'exception de ceux qui en sont exonérés. Elle peut être graduée
+      suivant l'âge lors de la prestation de serment et l'ancienneté d'exercice depuis la
+      prestation de serment. »
   bornes:
     revenu.annee: [null, 1992-01-01]
   contenu:
@@ -37,7 +45,17 @@ versions:
 - id: decret_de_1992
   statut: lue
   textes:
-  - {id: LEGIARTI000006744353, article: "code de la sécurité sociale, L. 723-5", en_vigueur: 1991-01-20}
+  - id: LEGIARTI000006744353
+    article: code de la sécurité sociale, L. 723-5
+    en_vigueur: 1991-01-20
+    citation: >-
+      « La caisse instituée par l'article L. 723-1 perçoit, outre le montant des droits de
+      plaidoirie mentionnés à l'article L. 723-3, une cotisation annuelle obligatoire pour
+      tous les avocats, à l'exception de ceux qui en sont exonérés. Elle peut être graduée
+      suivant l'âge lors de la prestation de serment et l'ancienneté d'exercice depuis la
+      prestation de serment. La caisse perçoit également une cotisation assise sur les
+      revenus professionnels tirés de la profession d'avocat de l'avant-dernière année
+      retenus pour le calcul de l'impôt sur le revenu ; son taux est fixé par décret. »
   - id: LEGIARTI000006776623
     article: "décret n° 92-923 du 2 septembre 1992, article 1"
     en_vigueur: 1992-09-08
@@ -77,7 +95,13 @@ versions:
       « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article
       L. 723-5 est fixé à 2 % dans la limite de sept fois la première tranche de
       revenus du régime de retraite complémentaire mentionné à l'article L. 723-14. »
-  - {id: LEGIARTI000006752396, article: "code de la sécurité sociale, R. 723-19", en_vigueur: 2004-12-30}
+  - id: LEGIARTI000006752396
+    article: code de la sécurité sociale, R. 723-19
+    en_vigueur: 2004-12-30
+    citation: >-
+      « En cas d'absence de déclaration, la caisse fixe elle-même le montant des revenus à
+      prendre en compte pour le calcul des cotisations, dans la limite du plafond de revenus
+      prévu au deuxième alinéa de l'article L. 723-5. »
   nee_de: LEGIARTI000006776624
   bornes:
     revenu.annee: [2001-01-01, 2012-01-01]
@@ -88,16 +112,49 @@ versions:
 - id: d_723_2_0
   statut: lue
   textes:
-  - {id: LEGIARTI000026117523, article: "code de la sécurité sociale, D. 723-2-0", en_vigueur: 2012-07-04, change: "2,03 % en 2012, 2,20 % en 2013"}
-  - {id: LEGIARTI000028435862, article: "code de la sécurité sociale, D. 723-2-0", en_vigueur: 2014-01-01, change: "2,60 % en 2014"}
-  - {id: LEGIARTI000029924547, article: "code de la sécurité sociale, D. 723-2-0", en_vigueur: 2015-01-01, change: "2,80 % en 2015, 3,00 % en 2016, 3,10 % à compter de 2017"}
+  - id: LEGIARTI000026117523
+    article: code de la sécurité sociale, D. 723-2-0
+    en_vigueur: 2012-07-04
+    change: 2,03 % en 2012, 2,20 % en 2013
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article L.
+      723-5 est fixé, dans la limite de sept fois la première tranche de revenus du régime
+      de retraite complémentaire mentionné à l'article L. 723-14, à : a) 2,03 % pour l'année
+      2012 ; b) 2,20 % pour l'année 2013 ; c) 2,30 % pour l'année 2014 ; d) 2,40 % pour
+      l'année 2015 ; e) 2,50 % à compter de l'année 2016. »
+  - id: LEGIARTI000028435862
+    article: code de la sécurité sociale, D. 723-2-0
+    en_vigueur: 2014-01-01
+    change: 2,60 % en 2014
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article L.
+      723-5 est fixé, dans la limite de sept fois la première tranche de revenus du régime
+      de retraite complémentaire mentionné à l'article L. 723-14, à : a) 2,60 % pour l'année
+      2014 ; b) 2,70 % pour l'année 2015 ; c) 2,80 % à compter de l'année 2016. »
+  - id: LEGIARTI000029924547
+    article: code de la sécurité sociale, D. 723-2-0
+    en_vigueur: 2015-01-01
+    change: 2,80 % en 2015, 3,00 % en 2016, 3,10 % à compter de 2017
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article L.
+      723-5 est fixé, dans la limite de sept fois la première tranche de revenus du régime
+      de retraite complémentaire mentionné à l'article L. 723-14, à : a) 2,80 % pour l'année
+      2015 ; b) 3,00 % pour l'année 2016 ; c) 3,10 % à compter de l'année 2017. »
   - id: LEGIARTI000025013865
     article: "code de la sécurité sociale, L. 723-5"
     en_vigueur: 2011-12-23
     citation: >-
       « une cotisation assise sur les revenus définis en application des articles
       L. 131-6, L. 131-6-1 et L. 131-6-2 dans la limite d'un plafond fixé par décret »
-  - {id: LEGIARTI000026892147, article: "code de la sécurité sociale, R. 723-19", en_vigueur: 2012-12-31}
+  - id: LEGIARTI000026892147
+    article: code de la sécurité sociale, R. 723-19
+    en_vigueur: 2012-12-31
+    citation: >-
+      « Pour le calcul de la cotisation annuelle prévue au deuxième alinéa de l'article L.
+      723-5, les avocats exerçant en qualité de travailleur indépendant sont tenus de
+      déclarer, à la Caisse nationale des barreaux français, leur revenu d'activité au plus
+      tard à une date fixée par arrêté du ministre chargé de la sécurité sociale. En cas
+      d'absence de déclaration, les dispositions des articles R. 242-14 sont applicables. »
   nee_de: LEGIARTI000026117523
   bornes:
     revenu.annee: [2012-01-01, 2016-01-01]
@@ -116,8 +173,22 @@ versions:
 - id: d_723_1_1
   statut: lue
   textes:
-  - {id: LEGIARTI000031794004, article: "code de la sécurité sociale, D. 723-1-1", en_vigueur: 2016-01-01, change: "3,10 %, et 3 % en 2016 par dérogation"}
-  - {id: LEGIARTI000038788897, article: "code de la sécurité sociale, D. 652-1", en_vigueur: 2019-07-08, change: "3,10 %"}
+  - id: LEGIARTI000031794004
+    article: code de la sécurité sociale, D. 723-1-1
+    en_vigueur: 2016-01-01
+    change: 3,10 %, et 3 % en 2016 par dérogation
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article L.
+      723-5 est fixé, dans la limite de sept fois la première tranche de revenus du régime
+      de retraite complémentaire mentionné à l'article L. 723-14, à 3,10 %. »
+  - id: LEGIARTI000038788897
+    article: code de la sécurité sociale, D. 652-1
+    en_vigueur: 2019-07-08
+    change: 3,10 %
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article L.
+      652-7 est fixé, dans la limite de sept fois la première tranche de revenus du régime
+      de retraite complémentaire mentionné à l'article L. 654-1, à 3,10 %. »
   nee_de: LEGIARTI000031794004
   bornes:
     revenu.annee: [2016-01-01, 2025-01-01]
@@ -133,7 +204,14 @@ versions:
 - id: d_652_1_de_2025
   statut: lue
   textes:
-  - {id: LEGIARTI000052567887, article: "code de la sécurité sociale, D. 652-1", en_vigueur: 2025-11-14, change: "3,20 %, pour les périodes courant à compter du 1er janvier 2025"}
+  - id: LEGIARTI000052567887
+    article: code de la sécurité sociale, D. 652-1
+    en_vigueur: 2025-11-14
+    change: 3,20 %, pour les périodes courant à compter du 1er janvier 2025
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article L.
+      652-7 est fixé, dans la limite de sept fois la première tranche de revenus du régime
+      de retraite complémentaire mentionné à l'article L. 654-1, à 3,20 %. »
   nee_de: LEGIARTI000052567887
   bornes:
     revenu.annee: [2025-01-01, null]

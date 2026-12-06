@@ -8501,14 +8501,13 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 bord (`docs/etat.md`, section 1) : vingt-deux parties prouvées depuis le seul
 texte, les deux filets faits, un contrôle Z3 sur GitHub. Le propriétaire a
 choisi le 6 décembre la traçabilité totale : chaque règle renvoie à son
-texte. Trois passes ont cité les textes des fiches mot à mot, depuis l'index
+texte. Quatre passes ont cité les textes des fiches mot à mot, depuis l'index
 de la DILA et les Journaux officiels déjà téléchargés ; la dernière a couvert
-le régime général, la MSA salariés, le RSI et la fonction publique. Aucun
-paramètre n'a changé. Restent 321 versions qui nomment un texte sans le
-citer, surtout les autres régimes et des textes hors de LEGI, et 107 versions
-sans texte. Le propriétaire décide encore si l'Agirc-Arrco se présume
-demandée avant le régime général. Lire
-`194/2026-12-06-citations-des-grands-regimes.md`, puis
+tous les autres régimes. Aucun paramètre n'a changé. Restent 145 versions qui
+nomment un texte sans le citer, des textes hors de LEGI ou que l'index ne
+résume que par leur sommaire, et 107 versions sans texte. Le propriétaire
+décide encore si l'Agirc-Arrco se présume demandée avant le régime général.
+Lire `194/2026-12-06-citations-des-autres-regimes.md`, puis
 `194/2026-12-06-inventaire-de-la-tracabilite.md`.
 
 **D'où elle vient.** Le 20 novembre 2026, le propriétaire : « j'ai

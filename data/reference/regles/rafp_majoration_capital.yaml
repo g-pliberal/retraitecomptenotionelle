@@ -34,8 +34,25 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006453306, article: "décret n° 2004-569, article 8", en_vigueur: 2004-06-19, citation: "après application d'un barème actuariel modulant cette valeur en fonction de l'âge de liquidation"}
-  - {id: LEGIARTI000006453307, article: "décret n° 2004-569, article 9", en_vigueur: 2004-06-19}
-  - {id: LEGIARTI000019412514, article: "arrêté du 26 novembre 2004, article 12", en_vigueur: 2004-12-01}
+  - id: LEGIARTI000006453307
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2004-06-19
+    citation: >-
+      « La prestation est servie sous forme de capital lorsque le nombre de points acquis au
+      jour de la liquidation est inférieur à un nombre de points correspondant à une rente
+      annuelle de 205 Euros calculée sur la base de la valeur de service du point au titre
+      de l'année 2005. »
+  - id: LEGIARTI000019412514
+    article: arrêté du 26 novembre 2004, article 12
+    en_vigueur: 2004-12-01
+    citation: >-
+      « Le montant du capital auquel le prestataire peut prétendre se déduit du montant de
+      la rente annuelle par application d'un barème actuariel établi par le conseil
+      d'administration de l'établissement. Lorsque suite à une révision des droits
+      intervenue après que le capital ait été versé, le montant de la prestation issue de
+      cette révision dépasse en termes annuels le seuil fixé par l'article 9 du décret du 18
+      juin 2004 susvisé, il est procédé à une retenue sur le montant des arrérages à verser,
+      dans des conditions assurant la neutralité actuarielle de l'opération. »
   - reference: >-
       ERAFP, rapport annuel 2012, annexes 1 et 2 (hors JORF) : la délibération du 10
       novembre 2005, que le site de l'ERAFP ne publie pas, n'est lue que là
@@ -76,11 +93,44 @@ versions:
 - id: deliberation_2015
   statut: lue
   textes:
-  - {id: LEGIARTI000006453306, article: "décret n° 2004-569, article 8", en_vigueur: 2004-06-19}
-  - {id: LEGIARTI000037483754, article: "décret n° 2004-569, article 8", en_vigueur: 2018-10-11}
-  - {id: LEGIARTI000006453307, article: "décret n° 2004-569, article 9", en_vigueur: 2004-06-19}
-  - {id: LEGIARTI000037483756, article: "décret n° 2004-569, article 9", en_vigueur: 2018-10-11}
-  - {id: LEGIARTI000019412514, article: "arrêté du 26 novembre 2004, article 12", en_vigueur: 2004-12-01}
+  - id: LEGIARTI000006453306
+    article: décret n° 2004-569, article 8
+    en_vigueur: 2004-06-19
+    citation: >-
+      « Ce barème est établi par le conseil d'administration de l'établissement public
+      gestionnaire du régime. »
+  - id: LEGIARTI000037483754
+    article: décret n° 2004-569, article 8
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Ce barème est établi par le conseil d'administration de l'établissement public
+      gestionnaire du régime. »
+  - id: LEGIARTI000006453307
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2004-06-19
+    citation: >-
+      « La prestation est servie sous forme de capital lorsque le nombre de points acquis au
+      jour de la liquidation est inférieur à un nombre de points correspondant à une rente
+      annuelle de 205 Euros calculée sur la base de la valeur de service du point au titre
+      de l'année 2005. »
+  - id: LEGIARTI000037483756
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Le montant du capital est déterminé sur la base du montant de la rente annuelle par
+      application d'un barème actuariel établi par le conseil d'administration de
+      l'établissement. »
+  - id: LEGIARTI000019412514
+    article: arrêté du 26 novembre 2004, article 12
+    en_vigueur: 2004-12-01
+    citation: >-
+      « Le montant du capital auquel le prestataire peut prétendre se déduit du montant de
+      la rente annuelle par application d'un barème actuariel établi par le conseil
+      d'administration de l'établissement. Lorsque suite à une révision des droits
+      intervenue après que le capital ait été versé, le montant de la prestation issue de
+      cette révision dépasse en termes annuels le seuil fixé par l'article 9 du décret du 18
+      juin 2004 susvisé, il est procédé à une retenue sur le montant des arrérages à verser,
+      dans des conditions assurant la neutralité actuarielle de l'opération. »
   - reference: >-
       délibération du conseil d'administration de l'ERAFP du 5 février 2015 portant sur
       la fixation des paramètres du Régime (hors JORF, publiée sur rafp.fr)
@@ -122,7 +172,13 @@ versions:
 - id: fractionnement_2019
   statut: lue
   textes:
-  - {id: LEGIARTI000037483756, article: "décret n° 2004-569, article 9", en_vigueur: 2018-10-11}
+  - id: LEGIARTI000037483756
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Lorsque, suite à une régularisation des droits intervenue après la liquidation
+      initiale du capital, le nombre de points acquis est supérieur ou égal à 5 125, la
+      rente prévue à l'article 8 se substitue au versement du solde du capital. »
   - reference: >-
       délibération n° 7 du conseil d'administration de l'ERAFP du 8 février 2024, NOR
       ECOY2403506X (hors JORF ; publiée sur rafp.fr et au Bulletin officiel de
@@ -155,7 +211,15 @@ versions:
 - id: fractionnement_2020
   statut: lue
   textes:
-  - {id: LEGIARTI000037483756, article: "décret n° 2004-569, article 9", en_vigueur: 2018-10-11}
+  - id: LEGIARTI000037483756
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Le montant du capital est déterminé sur la base du montant de la rente annuelle par
+      application d'un barème actuariel établi par le conseil d'administration de
+      l'établissement. Le conseil d'administration peut décider que le capital est versé par
+      fractions lorsque le nombre de points acquis à la date de la liquidation est supérieur
+      ou égal à un seuil qu'il détermine et inférieur à 5 125. »
   - reference: >-
       délibération n° 5 du conseil d'administration de l'ERAFP du 30 avril 2020 (hors
       JORF ; publiée sur rafp.fr et au Bulletin officiel de l'administration centrale)
@@ -192,7 +256,15 @@ versions:
 - id: conversion_2022
   statut: lue
   textes:
-  - {id: LEGIARTI000037483756, article: "décret n° 2004-569, article 9", en_vigueur: 2018-10-11}
+  - id: LEGIARTI000037483756
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Le montant du capital est déterminé sur la base du montant de la rente annuelle par
+      application d'un barème actuariel établi par le conseil d'administration de
+      l'établissement. Le conseil d'administration peut décider que le capital est versé par
+      fractions lorsque le nombre de points acquis à la date de la liquidation est supérieur
+      ou égal à un seuil qu'il détermine et inférieur à 5 125. »
   - reference: >-
       délibération n° 2 du conseil d'administration de l'ERAFP du 16 décembre 2021,
       NOR ECOY2138219X (hors JORF, publiée sur rafp.fr), et son annexe
@@ -230,8 +302,23 @@ versions:
 - id: fractionnement_2024
   statut: lue
   textes:
-  - {id: LEGIARTI000037483754, article: "décret n° 2004-569, article 8", en_vigueur: 2018-10-11}
-  - {id: LEGIARTI000037483756, article: "décret n° 2004-569, article 9", en_vigueur: 2018-10-11}
+  - id: LEGIARTI000037483754
+    article: décret n° 2004-569, article 8
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Le montant de la rente annuelle est égal au produit du nombre de points acquis par
+      la valeur de service du point, après application d'un barème actuariel modulant cette
+      valeur en fonction de l'âge de liquidation de la retraite additionnelle. »
+  - id: LEGIARTI000037483756
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2018-10-11
+    citation: >-
+      « Le solde du capital, y compris le cas échéant la part résultant de la régularisation
+      de droits non connus lors de la liquidation initiale, est payé au plus tard le
+      seizième mois suivant la date de la liquidation initiale. Lorsque, suite à une
+      régularisation des droits intervenue après la liquidation initiale du capital, le
+      nombre de points acquis est supérieur ou égal à 5 125, la rente prévue à l'article 8
+      se substitue au versement du solde du capital. »
   - reference: >-
       délibération n° 7 du conseil d'administration de l'ERAFP du 8 février 2024, NOR
       ECOY2403506X (hors JORF ; publiée sur rafp.fr et au Bulletin officiel de

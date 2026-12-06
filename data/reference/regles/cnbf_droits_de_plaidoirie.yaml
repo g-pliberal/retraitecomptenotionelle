@@ -36,7 +36,13 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948", publie_le: 1948-01-13}
-  - {id: LEGIARTI000006744349, article: "code de la sécurité sociale, L. 723-3", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006744349
+    article: code de la sécurité sociale, L. 723-3
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Un décret en Conseil d'Etat fixe les modalités selon lesquelles les avocats dont
+      l'activité principale n'est pas la plaidoirie versent une contribution équivalente aux
+      droits de plaidoirie. »
   bornes:
     revenu.annee: [1948-01-13, 1995-01-01]
   contenu:
@@ -46,7 +52,16 @@ versions:
 - id: contribution_de_1995
   statut: lue
   textes:
-  - {id: LEGIARTI000006744351, article: "code de la sécurité sociale, L. 723-3", en_vigueur: 1994-07-27}
+  - id: LEGIARTI000006744351
+    article: code de la sécurité sociale, L. 723-3
+    en_vigueur: 1994-07-27
+    citation: >-
+      « Les revenus professionnels non salariés et les rémunérations pris en compte pour le
+      calcul de la contribution équivalente sont appréciés dans la limite d'un plafond fixé
+      dans les conditions prévues au dernier alinéa du présent article. Les sommes
+      recouvrées par application du présent article et des dispositions de l'article L.
+      723-4 couvrent le tiers des charges du régime d'assurance vieillesse de base de
+      l'année courante. »
   - id: LEGIARTI000006498312
     article: "décret n° 95-161 du 15 février 1995, article 10"
     en_vigueur: 1995-02-17
@@ -54,7 +69,21 @@ versions:
       « la Caisse nationale des barreaux français constate le montant moyen de revenu
       professionnel correspondant à l'activité qui donne lieu à la perception d'un
       droit de plaidoirie »
-  - {id: LEGIARTI000006498313, article: "décret n° 95-161, article 11", en_vigueur: 1995-02-17}
+  - id: LEGIARTI000006498313
+    article: décret n° 95-161, article 11
+    en_vigueur: 1995-02-17
+    citation: >-
+      « II. - La contribution équivalente due par la société d'avocats est assise sur les
+      revenus professionnels et les rémunérations nettes versés aux associés affiliés à la
+      caisse et aux avocats salariés affiliés à la caisse qu'elle emploie, dans la limite du
+      plafond mentionné au I ci-dessus. III. - Les revenus professionnels et les
+      rémunérations nettes retenus dans l'assiette définie aux I et II ci-dessus sont ceux
+      déclarés l'année précédente par les avocats pour le calcul de leur cotisation de
+      retraite complémentaire ou ceux déclarés, dans les trois mois suivant la date limite
+      de souscription de déclaration de revenus fixée à l'article 175 du code général des
+      impôts, par les sociétés d'avocats pour leurs affiliés à la caisse. La déclaration est
+      complétée par l'indication du nombre de droits effectivement versés au cours de
+      l'avant-dernière année. »
   - {id: LEGIARTI000030047412, article: "code de la sécurité sociale, R. 723-26-3", en_vigueur: 2015-01-01, citation: "« Le montant du droit de plaidoirie est fixé à 13 euros. »"}
   nee_de: LEGIARTI000006498312
   bornes:
@@ -76,7 +105,12 @@ versions:
       « Lorsque leur activité principale n'est pas la plaidoirie, les avocats non
       salariés et les sociétés d'avocats [...] versent une contribution équivalente aux
       droits de plaidoirie. »
-  - {id: LEGIARTI000038770176, article: "code de la sécurité sociale, R. 652-28", en_vigueur: 2019-07-08, change: "13 €"}
+  - id: LEGIARTI000038770176
+    article: code de la sécurité sociale, R. 652-28
+    en_vigueur: 2019-07-08
+    change: 13 €
+    citation: >-
+      « Le montant du droit de plaidoirie est fixé à 13 euros. »
   - id: LEGIARTI000038770185
     article: "code de la sécurité sociale, R. 652-31"
     en_vigueur: 2019-07-08

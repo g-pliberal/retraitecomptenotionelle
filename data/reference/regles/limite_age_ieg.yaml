@@ -35,7 +35,13 @@ versions:
     l'agent à la retraite d'office avant la limite d'âge des fonctionnaires civils
   fiabilite: faible
   textes:
-  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, rédaction de 1946", en_vigueur: 1946-06-01}
+  - id: LEGIARTI000006632496
+    article: statut national, annexe 3, article 3, rédaction de 1946
+    en_vigueur: 1946-06-01
+    citation: >-
+      « Paragraphe 3. Décompte des prestations pensions d'ancienneté et d'ancienneté
+      proportionnelle. 1. - A représentant le nombre d'annuités décomptées conformément au
+      paragraphe 6 de l'article 1er du présent annexe. »
   - id: LEGIARTI000006501741
     article: décret n° 53-711 du 9 août 1953, article 5
     en_vigueur: 1953-12-27
@@ -78,8 +84,22 @@ versions:
   textes:
   - {id: JORFTEXT000000302162, article: "décret n° 54-50 du 16 janvier 1954, article 2", en_vigueur: 1954-01-18}
   - {reference: "Cour de cassation, chambre sociale, 9 mars 2016, n° 14-25.840, publié au bulletin : l'article 2 du décret n° 54-50, cité par la cour d'appel de Paris le 24 septembre 2014", lu_le: 2026-10-17}
-  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1, rédaction de 1946", en_vigueur: 1946-06-01}
-  - {id: LEGIARTI000019673153, article: "décret n° 2008-1072 du 20 octobre 2008, article 1er, qui abroge le décret n° 54-50", en_vigueur: 2008-10-23}
+  - id: LEGIARTI000006632496
+    article: statut national, annexe 3, article 3, § 1, rédaction de 1946
+    en_vigueur: 1946-06-01
+    citation: >-
+      « Pour avoir droit aux prestations : pension d'ancienneté, un agent doit avoir 55 ans
+      d'âge, s'il appartient aux services insalubres ou actifs, 60 ans d'âge, s'il
+      appartient aux services sédentaires - et doit totaliser 25 ans de service décomptés
+      conformément au paragraphe 5 de l'article 1er de la présente annexe »
+  - id: LEGIARTI000019673153
+    article: décret n° 2008-1072 du 20 octobre 2008, article 1er, qui abroge le décret n° 54-50
+    en_vigueur: 2008-10-23
+    citation: >-
+      « Le décret n° 54-50 du 16 janvier 1954 portant règlement d'administration publique
+      pour l'application au personnel d'Electricité de France et de Gaz de France du décret
+      du 9 août 1953 susvisé relatif au régime des retraites des personnels de l'Etat et des
+      services publics est abrogé. »
   bornes:
     age_atteint: [1954-01-18, 2007-11-28]
   contenu:
@@ -151,7 +171,12 @@ versions:
 - id: decret_de_2011
   statut: lue
   textes:
-  - {id: LEGIARTI000023732109, article: "statut national, annexe, article 4", en_vigueur: 2011-03-21}
+  - id: LEGIARTI000023732109
+    article: statut national, annexe, article 4
+    en_vigueur: 2011-03-21
+    citation: >-
+      « l'agent qui atteint l'âge de soixante-sept ans sans avoir pris l'initiative d'un
+      départ en inactivité est mis en inactivité à l'initiative de son employeur »
   nee_de: LEGIARTI000023732109
   bornes:
     age_atteint: [2011-03-21, 2023-09-01]

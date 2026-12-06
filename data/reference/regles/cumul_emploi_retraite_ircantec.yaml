@@ -48,10 +48,25 @@ versions:
 - id: l_161_22_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006381602, article: "arrêté du 30 décembre 1970, article 14", en_vigueur: 2004-01-01}
-  - {id: LEGIARTI000024266914, article: "arrêté du 30 décembre 1970, article 14", en_vigueur: 2011-06-27}
-  - {id: LEGIARTI000033713940, article: "L. 161-22 CSS : son troisième alinéa, la réduction",
-     en_vigueur: 2017-01-01}
+  - id: LEGIARTI000006381602
+    article: arrêté du 30 décembre 1970, article 14
+    en_vigueur: 2004-01-01
+    citation: >-
+      « La reprise d'activité est autorisée dans les conditions prévues à l'article L.
+      161-22 du code de la sécurité sociale »
+  - id: LEGIARTI000024266914
+    article: arrêté du 30 décembre 1970, article 14
+    en_vigueur: 2011-06-27
+    citation: >-
+      « Le cumul d'une allocation de retraite avec l'exercice d'une activité professionnelle
+      entraînant un assujettissement à l'IRCANTEC est possible dans les conditions prévues à
+      l'article L. 161-22 »
+  - id: LEGIARTI000033713940
+    article: 'L. 161-22 CSS : son troisième alinéa, la réduction'
+    en_vigueur: 2017-01-01
+    citation: >-
+      « chacune des pensions servies par ces régimes est réduite à due concurrence du
+      dépassement »
   nee_de: LEGIARTI000006381602
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
@@ -74,8 +89,22 @@ versions:
 - id: sans_le_troisieme_alinea_2020
   statut: lue
   textes:
-  - {id: LEGIARTI000042696848, article: "arrêté du 30 décembre 1970, article 14", en_vigueur: 2020-12-19}
-  - {id: LEGIARTI000049864857, article: "arrêté du 30 décembre 1970, article 14", en_vigueur: 2024-09-01}
+  - id: LEGIARTI000042696848
+    article: arrêté du 30 décembre 1970, article 14
+    en_vigueur: 2020-12-19
+    citation: >-
+      « Le cumul d'une allocation de retraite avec l'exercice d'une activité professionnelle
+      entraînant un assujettissement à l'IRCANTEC est possible dans les conditions prévues à
+      l'article L. 161-22 du code de la sécurité sociale à l'exception de son troisième
+      alinéa »
+  - id: LEGIARTI000049864857
+    article: arrêté du 30 décembre 1970, article 14
+    en_vigueur: 2024-09-01
+    citation: >-
+      « Le cumul d'une allocation de retraite avec l'exercice d'une activité professionnelle
+      entraînant un assujettissement à l'IRCANTEC est possible dans les conditions prévues à
+      l'article L. 161-22 du code de la sécurité sociale à l'exception de son troisième
+      alinéa »
   nee_de: LEGIARTI000042696848
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]

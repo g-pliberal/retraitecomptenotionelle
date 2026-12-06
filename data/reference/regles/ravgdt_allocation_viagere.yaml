@@ -32,7 +32,14 @@ versions:
 - id: services_d_avant_1963
   statut: lue
   textes:
-  - {id: LEGIARTI000006775424, article: "décret n° 63-1104 du 30 octobre 1963, article 4", en_vigueur: 1963-11-08}
+  - id: LEGIARTI000006775424
+    article: décret n° 63-1104 du 30 octobre 1963, article 4
+    en_vigueur: 1963-11-08
+    citation: >-
+      « Les conditions dans lesquelles les services accomplis par les gérants de débits de
+      tabac antérieurement au 1er janvier 1963 seront pris en compte pour la détermination
+      de leurs droits à allocation seront pris en compte pour la détermination de leurs
+      droits à allocation seront fixées par le règlement intérieur. »
   nee_de: LEGIARTI000006775424
   bornes:
     revenu.annee: [null, 1963-01-01]
@@ -49,14 +56,71 @@ versions:
 - id: taux_ministeriel_et_plafond_de_remises
   statut: lue
   textes:
-  - {id: LEGIARTI000006775417, article: "décret n° 63-1104, article 2", en_vigueur: 1963-11-08}
-  - {id: LEGIARTI000006775424, article: "décret n° 63-1104, article 4", en_vigueur: 1963-11-08}
-  - {id: LEGIARTI000006787840, article: "arrêté du 13 novembre 1963, article 5", en_vigueur: 1963-11-21}
-  - {id: LEGIARTI000006787848, article: "arrêté du 13 novembre 1963, article 6", en_vigueur: 1963-11-21}
-  - {id: LEGIARTI000006787856, article: "arrêté du 13 novembre 1963, article 6, rédaction de 1981", en_vigueur: 1981-08-15}
-  - {id: LEGIARTI000006787893, article: "arrêté du 13 novembre 1963, article 16", en_vigueur: 1963-11-21}
-  - {id: LEGIARTI000006787896, article: "arrêté du 13 novembre 1963, article 17", en_vigueur: 1963-11-21}
-  - {id: LEGIARTI000006787899, article: "arrêté du 13 novembre 1963, article 18", en_vigueur: 1963-11-21}
+  - id: LEGIARTI000006775417
+    article: décret n° 63-1104, article 2
+    en_vigueur: 1963-11-08
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : Des cotisations mises à
+      la charge des gérants en fonctions et prélevées sur les remises allouées pour la vente
+      des tabacs ; Une participation du fonds des redevances des débits de tabac égale au
+      double de la cotisation des gérants ; Les produits financiers procurés par les
+      ressources du régime ; Des recettes diverses. »
+  - id: LEGIARTI000006775424
+    article: décret n° 63-1104, article 4
+    en_vigueur: 1963-11-08
+    citation: >-
+      « Le montant à l'allocation est égal au produit du nombre des points par la valeur du
+      point fixée chaque année par le ministre des finances et des affaires économiques, sur
+      proposition de la commission instituée par l'article 5 ci-après. »
+  - id: LEGIARTI000006787840
+    article: arrêté du 13 novembre 1963, article 5
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Le financement du régime est assuré par : Des cotisations mises à la charge des
+      gérants en fonctions et prélevées sur les remises allouées pour la vente des tabacs.
+      Une participation du fonds des redevances des débits de tabac égale au double de la
+      cotisation des gérants ; Les produits financiers procurés par le placement des
+      ressources du régime ; Des recettes diverses. »
+  - id: LEGIARTI000006787848
+    article: arrêté du 13 novembre 1963, article 6
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Le taux des cotisations des gérants est fixé par le ministre des finances et des
+      affaires économiques ; lorsque les remises dépassent 30.000 F par an, la fraction qui
+      excède ce chiffre ne supporte pas de cotisation ; le plafond de 30.000 F varie dans
+      les conditions fixées à l'article 18 ci-après. »
+  - id: LEGIARTI000006787856
+    article: arrêté du 13 novembre 1963, article 6, rédaction de 1981
+    en_vigueur: 1981-08-15
+    citation: >-
+      « Le taux des cotisations des gérants est fixé par le ministre délégué auprès du
+      ministre de l'économie et des finances, chargé du budget ; lorsque les remises
+      dépassent 290.000 F par an, la fraction qui excède ce chiffre ne supporte pas de
+      cotisation ; ce plafond soumis à cotisation varie dans les conditions fixées par
+      l'article 18 ci-après. »
+  - id: LEGIARTI000006787893
+    article: arrêté du 13 novembre 1963, article 16
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Les allocations servies aux bénéficiaires du régime sont égales au produit du nombre
+      des points "tabac" accumulés par la valeur du point d'allocation viagère. »
+  - id: LEGIARTI000006787896
+    article: arrêté du 13 novembre 1963, article 17
+    en_vigueur: 1963-11-21
+    citation: >-
+      « La valeur du point d'allocation viagère est fixée chaque année par le ministre des
+      finances et des affaires économiques après avis de la commission prévue à l'article 2.
+      Cette valeur s'établit à 1 F pour l'année 1963. »
+  - id: LEGIARTI000006787899
+    article: arrêté du 13 novembre 1963, article 18
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Les limites des tranches de remises figurant aux articles 6 et 15 ci-dessus peuvent
+      être modifiées par le ministre des finances et des affaires économiques, après avis de
+      la commission, lorsque l'application du coefficient visé à l'article 17 fait
+      apparaître une variation de la valeur du point d'allocation au moins égale à 10 % par
+      rapport à l'année de référence lors de la première modification, puis par rapport à la
+      modification précédente lors des variations ultérieures. »
   nee_de: LEGIARTI000006775417
   bornes:
     revenu.annee: [1963-01-01, 1990-10-24]
@@ -92,11 +156,48 @@ versions:
 - id: deux_pour_cent_des_remises_brutes
   statut: lue
   textes:
-  - {id: LEGIARTI000006774753, article: "décret n° 90-424 du 16 mai 1990, article 2", en_vigueur: 1990-05-24}
-  - {id: LEGIARTI000006775418, article: "décret n° 63-1104, article 2", en_vigueur: 1990-05-24}
-  - {id: LEGIARTI000006787841, article: "arrêté du 13 novembre 1963, article 5", en_vigueur: 1990-10-24}
-  - {id: LEGIARTI000006787842, article: "arrêté du 13 novembre 1963, article 5 bis", en_vigueur: 1990-10-24}
-  - {id: LEGIARTI000006787894, article: "arrêté du 13 novembre 1963, article 16", en_vigueur: 1991-12-18}
+  - id: LEGIARTI000006774753
+    article: décret n° 90-424 du 16 mai 1990, article 2
+    en_vigueur: 1990-05-24
+    citation: >-
+      « Le taux des cotisations des gérants au régime d'allocation viagère et le taux de la
+      participation du fonds des redevances sont fixés par arrêté. »
+  - id: LEGIARTI000006775418
+    article: décret n° 63-1104, article 2
+    en_vigueur: 1990-05-24
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : - des cotisations
+      prélevées sur les remises allouées pour la vente des tabacs aux gérants en fonctions ;
+      - une participation du fonds des redevances des débits de tabac ; - les produits
+      financiers procurés par les ressources du régime ; - des recettes diverses. »
+  - id: LEGIARTI000006787841
+    article: arrêté du 13 novembre 1963, article 5
+    en_vigueur: 1990-10-24
+    citation: >-
+      « Le financement du régime est assuré par : - des cotisations mises à la charge des
+      gérants en fonctions et prélevées sur les remises allouées pour la vente des tabacs ;
+      - une participation du fonds des redevances des débits de tabac ; - les produits
+      financiers procurés par le placement des ressources du régime ; - des recettes
+      diverses. »
+  - id: LEGIARTI000006787842
+    article: arrêté du 13 novembre 1963, article 5 bis
+    en_vigueur: 1990-10-24
+    citation: >-
+      « Le taux des cotisations à la charge des débitants est fixé à 2 % du montant des
+      remises brutes allouées à ces gérants pour la vente des tabacs. Le taux de la
+      participation du fonds des redevances des débits de tabac est égal au double de celui
+      de la cotisation des gérants. »
+  - id: LEGIARTI000006787894
+    article: arrêté du 13 novembre 1963, article 16
+    en_vigueur: 1991-12-18
+    citation: >-
+      « Les allocations servies aux bénéficiaires du régime sont égales au produit du nombre
+      des points "tabac" accumulés par la valeur du point d'allocation viagère. Les gérants
+      dont le compte est crédité de moins de quinze ans de services ont droit à une
+      allocation annuelle calculée sur la base d'autant de quinzièmes des "points tabac"
+      acquis qu'ont été effectuées d'années de services complètes. Les droits des anciens
+      gérants qui ont exercé pendant moins d'un an sont liquidés sur la base d'une durée de
+      services égale à une année. »
   nee_de: LEGIARTI000006787842
   bornes:
     revenu.annee: [1990-10-24, 2005-01-01]
@@ -123,16 +224,91 @@ versions:
 - id: points_tabac_a_valeur_d_achat
   statut: lue
   textes:
-  - {id: LEGIARTI000006775419, article: "décret n° 63-1104, article 2", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006775425, article: "décret n° 63-1104, article 4", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787881, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787882, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2006-08-10}
-  - {id: LEGIARTI000006787895, article: "arrêté du 13 novembre 1963, article 16", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787878, article: "arrêté du 13 novembre 1963, article 13", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787875, article: "arrêté du 13 novembre 1963, article 12", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787914, article: "arrêté du 13 novembre 1963, article 20", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787918, article: "arrêté du 13 novembre 1963, article 21", en_vigueur: 2006-01-01}
-  - {id: LEGIARTI000006787920, article: "arrêté du 13 novembre 1963, article 22", en_vigueur: 2006-01-01}
+  - id: LEGIARTI000006775419
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000006775425
+    article: décret n° 63-1104, article 4
+    en_vigueur: 2006-01-01
+    citation: >-
+      « La valeur d'achat du point et la valeur de service du point sont fixées chaque année
+      par arrêté du ministre chargé du budget, après avis ou sur proposition de la
+      commission consultative mentionnée à l'article 5, dans le respect des objectifs
+      définis au dernier alinéa de l'article 2. A compter de 2006, la valeur de service du
+      point est sous-indexée chaque année, pendant dix ans, d'un point par rapport à
+      l'inflation hors tabac constatée pour l'année civile précédente. Le montant de
+      l'allocation est égal au produit du nombre des points, tel que déterminé dans les
+      conditions fixées par arrêté du ministre chargé du budget, par la valeur de service du
+      point. Les conditions dans lesquelles les services accomplis par les gérants de débits
+      de tabac antérieurement au 1er janvier 1963 seront pris en compte pour la
+      détermination de leurs droits à allocation seront pris en compte pour la détermination
+      de leurs droits à allocation seront fixées par le règlement intérieur. »
+  - id: LEGIARTI000006787881
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2006-01-01
+    citation: >-
+      « III. - Au 1er janvier 2006 : - la valeur d'achat du point est de 3,59 Euros, pour
+      l'exercice 2005 ; - la valeur de service du point est de 1,99 Euros. Cette valeur est
+      révisée le 1er juillet de chaque année, selon les modalités prévues au quatrième
+      alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000006787882
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2006-08-10
+    citation: >-
+      « III. 1. Au 1er janvier 2006, la valeur d'achat du point est de 3,59 euros pour
+      l'exercice 2005. 2. Au 1er juillet 2006, la valeur de service du point est de 2 euros.
+      Cette valeur est révisée le 1er juillet de chaque année, selon les modalités prévues
+      au quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000006787895
+    article: arrêté du 13 novembre 1963, article 16
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Bénéficient d'une allocation annuelle sous forme de rente : - les gérants dont le
+      compte est crédité d'au moins 15 ans de service et de plus de 400 points. »
+  - id: LEGIARTI000006787878
+    article: arrêté du 13 novembre 1963, article 13
+    en_vigueur: 2006-01-01
+    citation: >-
+      « La demande d'allocation doit être présentée, au plus tôt, dans les trois mois qui
+      précèdent la cessation des fonctions. L'entrée en jouissance de l'allocation est fixée
+      au premier jour du trimestre civil suivant celui au cours duquel la demande a été
+      formulée. »
+  - id: LEGIARTI000006787875
+    article: arrêté du 13 novembre 1963, article 12
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Le rapport du service médical est ensuite transmis pour avis à la commission
+      consultative mentionnée à l'article 2. A défaut d'être réunis, les membres de la
+      commission consultative sont saisis du rapport individuellement par courrier avec
+      accusé de réception. A défaut de réponse de leur part dans un délai de trente jours à
+      compter de la date de réception du rapport, ils sont réputés suivre l'avis y figurant.
+      Le rapport du service médical est établi par référence au barème d'invalidité de la
+      profession de gérant de débit de tabac publié en annexe au présent arrêté. »
+  - id: LEGIARTI000006787914
+    article: arrêté du 13 novembre 1963, article 20
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Le décès d'un gérant ou ancien gérant ouvre droit à une allocation de réversion au
+      profit : - de son conjoint survivant ; »
+  - id: LEGIARTI000006787918
+    article: arrêté du 13 novembre 1963, article 21
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Le point de départ du paiement des arrérages est fixé dans les mêmes conditions que
+      pour l'allocation d'orphelin mineur visée à l'alinéa a du présent article. »
+  - id: LEGIARTI000006787920
+    article: arrêté du 13 novembre 1963, article 22
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Les allocations sont payées trimestriellement et d'avance au début de chaque
+      trimestre civil. Les paiements sont effectués par virement postal ou bancaire à un
+      compte ouvert au nom du bénéficiaire. »
   nee_de: LEGIARTI000006775419
   bornes:
     revenu.annee: [2005-01-01, 2007-12-30]
@@ -200,18 +376,120 @@ versions:
 - id: taux_par_produit
   statut: lue
   textes:
-  - {id: LEGIARTI000017841661, article: "décret n° 63-1104, article 2", en_vigueur: 2007-12-30}
-  - {id: LEGIARTI000020285795, article: "décret n° 63-1104, article 2", en_vigueur: 2009-02-21}
-  - {id: LEGIARTI000021660892, article: "décret n° 63-1104, article 2", en_vigueur: 2010-01-01}
-  - {id: LEGIARTI000023410290, article: "décret n° 63-1104, article 2", en_vigueur: 2011-01-01}
-  - {id: LEGIARTI000025103123, article: "décret n° 63-1104, article 2", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000026875974, article: "décret n° 63-1104, article 2", en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000028426767, article: "décret n° 63-1104, article 2", en_vigueur: 2014-01-01}
-  - {id: LEGIARTI000032191946, article: "décret n° 63-1104, article 2, rédaction du décret n° 2016-289", en_vigueur: 2016-03-13}
-  - {id: LEGIARTI000019231764, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2008-07-23}
-  - {id: LEGIARTI000028436653, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2014-01-01}
-  - {id: LEGIARTI000030083322, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000031872087, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2016-01-01}
+  - id: LEGIARTI000017841661
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2007-12-30
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000020285795
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2009-02-21
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000021660892
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2010-01-01
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000023410290
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2011-01-01
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000025103123
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000026875974
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Le ministre chargé du budget, après avis ou sur proposition de la commission
+      consultative mentionnée à l'article 5, assure le pilotage du régime en vue d'assurer
+      le respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de
+      trente ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté
+      en 2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000028426767
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2014-01-01
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : ANNÉES CIGARES et cigarillos AUTRES
+      produits du tabac 2014 1,778 % 1,831 % 2015 1,778 % 1,820 % 2016 1,778 % 1,809 % Le
+      taux de cotisation des gérants peut être modifié par décret du ministre chargé du
+      budget, après avis ou sur proposition de la commission consultative mentionnée à
+      l'article 5 ; b) Une cotisation de l'Etat égale au double de celle des débitants ; c)
+      Les produits financiers procurés par les ressources du régime ; d) Des recettes
+      diverses. »
+  - id: LEGIARTI000032191946
+    article: décret n° 63-1104, article 2, rédaction du décret n° 2016-289
+    en_vigueur: 2016-03-13
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : ANNÉES CIGARES et cigarillos AUTRES
+      produits du tabac 2014 1,778 % 1,831 % 2015 1,778 % 1,820 % 2016 1,778 % 1,809 % Le
+      taux de cotisation des gérants peut être modifié par décret du ministre chargé du
+      budget, après avis ou sur proposition de la commission consultative mentionnée à
+      l'article 5 ; b) Une cotisation de l'Etat égale au double de celle des débitants moins
+      le montant du produit du droit de consommation sur les tabacs versé au bénéfice du
+      régime d'allocations viagères des gérants de débits de tabac (RAVGDT) conformément au
+      j du 7° de l'article L. 131-8 du code de la sécurité sociale ; c) Les produits
+      financiers procurés par les ressources du régime ; d) Des recettes diverses. »
+  - id: LEGIARTI000019231764
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2008-07-23
+    citation: >-
+      « III. 1. Au 1er janvier 2008, la valeur d'achat du point est de 3,59 euros, pour
+      l'exercice 2007 ; 2. Au 1er juillet 2008, la valeur de service du point est de 2,02
+      euros. Cette valeur est révisée le 1er juillet de chaque année, selon les modalités
+      prévues au quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000028436653
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2014-01-01
+    citation: >-
+      « III. 1. A compter du 1er janvier 2014, la valeur d'achat du point est de 3,65 euros
+      ; 2. Au 1er juillet 2013, la valeur de service du point est de 2,11 euros. Cette
+      valeur est révisée le 1er juillet de chaque année, selon les modalités prévues au
+      quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000030083322
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2015-01-01
+    citation: >-
+      « III. 1. A compter du 1er janvier 2015, la valeur d'achat du point est de 3,67 euros
+      ; 2. Au 1er juillet 2014, la valeur de service du point est de 2,11 euros. Cette
+      valeur est révisée le 1er juillet de chaque année, selon les modalités prévues au
+      quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000031872087
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2016-01-01
+    citation: >-
+      « III. 1. A compter du 1er janvier 2016, la valeur d'achat du point est de 3,71 euros
+      ; 2. Au 1er juillet 2015, la valeur de service du point est de 2,11 euros. Cette
+      valeur est révisée le 1er juillet de chaque année, selon les modalités prévues au
+      quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
   nee_de: LEGIARTI000017841661
   bornes:
     revenu.annee: [2007-12-30, 2017-01-01]
@@ -256,23 +534,185 @@ versions:
 - id: taux_unique_decroissant
   statut: lue
   textes:
-  - {id: LEGIARTI000033841104, article: "décret n° 63-1104, article 2", en_vigueur: 2017-01-01}
-  - {id: LEGIARTI000037964584, article: "décret n° 63-1104, article 2", en_vigueur: 2018-12-29}
-  - {id: LEGIARTI000039392393, article: "décret n° 63-1104, article 2", en_vigueur: 2019-11-17}
-  - {id: LEGIARTI000044832478, article: "décret n° 63-1104, article 2", en_vigueur: 2022-01-01}
-  - {id: LEGIARTI000047216040, article: "décret n° 63-1104, article 2", en_vigueur: 2023-03-01}
-  - {id: LEGIARTI000048725388, article: "décret n° 63-1104, article 2", en_vigueur: 2024-01-01}
-  - {id: LEGIARTI000039392390, article: "décret n° 63-1104, article 4", en_vigueur: 2019-11-17}
-  - {id: LEGIARTI000033840576, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2016-12-29}
-  - {id: LEGIARTI000039725125, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2019-12-28}
-  - {id: LEGIARTI000048928301, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2024-01-01}
-  - {id: LEGIARTI000053322968, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2025-12-27}
-  - {id: LEGIARTI000054271296, article: "arrêté du 13 novembre 1963, article 14", en_vigueur: 2026-06-19}
-  - {id: LEGIARTI000037439002, article: "arrêté du 13 novembre 1963, article 11", en_vigueur: 2018-09-28}
-  - {id: LEGIARTI000039392423, article: "arrêté du 13 novembre 1963, article 12", en_vigueur: 2019-11-17}
-  - {id: LEGIARTI000037438992, article: "arrêté du 13 novembre 1963, article 20", en_vigueur: 2018-09-28}
-  - {id: LEGIARTI000039392413, article: "arrêté du 13 novembre 1963, article 21", en_vigueur: 2019-11-17}
-  - {id: LEGIARTI000037438986, article: "arrêté du 13 novembre 1963, article 24", en_vigueur: 2018-09-28}
+  - id: LEGIARTI000033841104
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2017-01-01
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : ANNÉES PRODUITS DU TABAC 2017 1,695
+      % 2018 1,660 % 2019 1,643 % 2020 1,626 % 2021 1,610 % Le taux de cotisation des
+      gérants peut être modifié par décret du ministre chargé du budget, après avis ou sur
+      proposition de la commission consultative mentionnée à l'article 5 ; b) Une cotisation
+      de l'Etat égale au double de celle des débitants moins le montant du produit du droit
+      de consommation sur les tabacs versé au bénéfice du régime d'allocations viagères des
+      gérants de débits de tabac (RAVGDT) conformément au j du 7° de l'article L. 131-8 du
+      code de la sécurité sociale ; c) Les produits financiers procurés par les ressources
+      du régime ; d) Des recettes diverses. »
+  - id: LEGIARTI000037964584
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2018-12-29
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : ANNÉES PRODUITS DU TABAC 2017 1,695
+      % 2018 1,660 % 2019 1,610 % 2020 1,610 % 2021 1,610 % Le taux de cotisation des
+      gérants peut être modifié par décret du ministre chargé du budget, après avis ou sur
+      proposition de la commission consultative mentionnée à l'article 5 ; b) Une cotisation
+      de l'Etat égale au double de celle des débitants moins le montant du produit du droit
+      de consommation sur les tabacs versé au bénéfice du régime d'allocations viagères des
+      gérants de débits de tabac (RAVGDT) conformément au j du 7° de l'article L. 131-8 du
+      code de la sécurité sociale ; c) Les produits financiers procurés par les ressources
+      du régime ; d) Des recettes diverses. »
+  - id: LEGIARTI000039392393
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2019-11-17
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : ANNÉES PRODUITS DU TABAC 2017 1,695
+      % 2018 1,660 % 2019 1,610 % 2020 1,610 % 2021 1,610 % Le taux de cotisation des
+      gérants peut être modifié par décret du ministre chargé du budget ; b) Une cotisation
+      de l'Etat égale au double de celle des débitants moins le montant du produit du droit
+      de consommation sur les tabacs versé au bénéfice du régime d'allocations viagères des
+      gérants de débits de tabac (RAVGDT) conformément au j du 7° de l'article L. 131-8 du
+      code de la sécurité sociale ; c) Les produits financiers procurés par les ressources
+      du régime ; d) Des recettes diverses. »
+  - id: LEGIARTI000044832478
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2022-01-01
+    citation: >-
+      « Le ministre chargé du budget assure le pilotage du régime en vue d'assurer le
+      respect des obligations suivantes : 1. Maintenir son équilibre à l'horizon de trente
+      ans ; 2. Maintenir, à remise comparable, son taux de rendement tel que constaté en
+      2005, si l'équilibre mentionné au 1 ci-dessus est garanti. »
+  - id: LEGIARTI000047216040
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2023-03-01
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : Année Taux de cotisation au RAVGDT
+      sur la remise brute France continentale Corse Au 1er mars 2023 1,594 % 1,592 % Au 1er
+      avril 2023 1,586 % 1,584 % Au 1er janvier 2024 1,570 % 1,572 % Au 1er janvier 2025
+      1,555 % 1,551 % Le taux de cotisation des gérants peut être modifié par décret du
+      ministre chargé du budget ; b) Une cotisation de l'Etat égale au double de celle des
+      débitants moins le montant du produit du droit de consommation sur les tabacs versé au
+      bénéfice du régime d'allocations viagères des gérants de débits de tabac (RAVGDT)
+      conformément au j du 7° de l'article L. 131-8 du code de la sécurité sociale ; c) Les
+      produits financiers procurés par les ressources du régime ; d) Des recettes diverses.
+      »
+  - id: LEGIARTI000048725388
+    article: décret n° 63-1104, article 2
+    en_vigueur: 2024-01-01
+    citation: >-
+      « Le régime institué à l'article précédent est financé par : a) Une cotisation basée
+      sur la remise visée au 3° du I de l'article 570 du code général des impôts, dont les
+      taux sont fixés conformément au tableau ci-après : Année Taux de cotisation au RAVGDT
+      sur la remise brute France continentale Corse Au 1er mars 2023 1,594 % 1,592 % Au 1er
+      avril 2023 1,586 % 1,584 % Au 1er janvier 2024 1,570 % 1,572 % Au 1er janvier 2025
+      1,555 % 1,551 % Le taux de cotisation des gérants peut être modifié par décret du
+      ministre chargé du budget ; b) Une cotisation de l'Etat égale au double de celle des
+      débitants moins le montant du produit du droit de consommation sur les tabacs versé au
+      bénéfice du régime d'allocations viagères des gérants de débits de tabac (RAVGDT)
+      conformément au j du 7° de l'article L. 131-8 du code de la sécurité sociale ; c) Les
+      produits financiers procurés par les ressources du régime ; d) Des recettes diverses.
+      »
+  - id: LEGIARTI000039392390
+    article: décret n° 63-1104, article 4
+    en_vigueur: 2019-11-17
+    citation: >-
+      « Les conditions dans lesquelles les services accomplis par les gérants de débits de
+      tabac antérieurement au 1er janvier 1963 seront pris en compte pour la détermination
+      de leurs droits à allocation seront pris en compte pour la détermination de leurs
+      droits à allocation seront fixées par le règlement intérieur. »
+  - id: LEGIARTI000033840576
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2016-12-29
+    citation: >-
+      « III. 1. A compter du 1er janvier 2017, la valeur d'achat du point est de 3,80 euros
+      ; 2. Au 1er juillet 2016, la valeur de service du point est de 2,11 euros. Cette
+      valeur est révisée le 1er juillet de chaque année, selon les modalités prévues au
+      quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000039725125
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2019-12-28
+    citation: >-
+      « III. 1. A compter du 1er janvier 2020, la valeur d'achat du point est de 4,06 €. 2.
+      Au 1er juillet 2019, la valeur de service du point est de 2,12. Cette valeur est
+      révisée le 1er juillet de chaque année, selon les modalités prévues au quatrième
+      alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000048928301
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2024-01-01
+    citation: >-
+      « III. 1. A compter du 1er janvier 2024, la valeur d'achat du point est de 4,54 €. 2.
+      Au 1er juillet 2023, la valeur de service du point est de 2,27 euros. Cette valeur est
+      révisée le 1er juillet de chaque année, selon les modalités prévues au quatrième
+      alinéa de l'article 4 du décret du 30 octobre 1963 modifié. »
+  - id: LEGIARTI000053322968
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2025-12-27
+    citation: >-
+      « III. 1. A compter du 1 er janvier 2026, la valeur d'achat du point est de 4,94 € 2.
+      A compter du 1 er juillet 2025, la valeur de service du point est de 2,42 €. »
+  - id: LEGIARTI000054271296
+    article: arrêté du 13 novembre 1963, article 14
+    en_vigueur: 2026-06-19
+    citation: >-
+      « III. 1. A compter du 1 er janvier 2026, la valeur d'achat du point est de 4,94 € 2.
+      A compter du 1 er juillet 2026, la valeur de service du point est de 2,44 €. »
+  - id: LEGIARTI000037439002
+    article: arrêté du 13 novembre 1963, article 11
+    en_vigueur: 2018-09-28
+    citation: >-
+      « A compter du 1er janvier 1991, le droit à l'allocation viagère est ouvert aux
+      anciens gérants, quelle que soit la durée de leur gestion. Les droits des anciens
+      gérants qui ont exercé pendant moins d'un an sont liquidés sur la base d'une durée de
+      services égale à une année. Sur demande des gérants, cette allocation peut être servie
+      à partir de soixante ans révolus. Dans ce cas, il est opéré à titre définitif une
+      réduction sur l'allocation viagère de : – 23 % si le service prend effet entre le
+      soixantième et le soixante et unième anniversaire ; – 19 % entre le soixante et unième
+      et le soixante-deuxième anniversaire ; – 15 % entre le soixante-deuxième et le
+      soixante-troisième anniversaire ; – 11 % entre le soixante-troisième et le
+      soixante-quatrième anniversaire ; – 6 % entre le soixante-quatrième et le
+      soixante-cinquième anniversaire. »
+  - id: LEGIARTI000039392423
+    article: arrêté du 13 novembre 1963, article 12
+    en_vigueur: 2019-11-17
+    citation: >-
+      « Le rapport du médecin est établi par référence au barème d'invalidité de la
+      profession de gérant de débit de tabac publié en annexe au présent arrêté. »
+  - id: LEGIARTI000037438992
+    article: arrêté du 13 novembre 1963, article 20
+    en_vigueur: 2018-09-28
+    citation: >-
+      « Le décès d'un gérant ou ancien gérant ouvre droit à une allocation de réversion au
+      profit : – de son conjoint survivant ; – du (ou des) conjoint(s) séparé(s) de corps ou
+      divorcé(s), si le décès est intervenu après le 31 décembre 1975. »
+  - id: LEGIARTI000039392413
+    article: arrêté du 13 novembre 1963, article 21
+    en_vigueur: 2019-11-17
+    citation: >-
+      « Le point de départ du paiement des arrérages est fixé dans les mêmes conditions que
+      pour l'allocation d'orphelin mineur visée à l'alinéa a du présent article. »
+  - id: LEGIARTI000037438986
+    article: arrêté du 13 novembre 1963, article 24
+    en_vigueur: 2018-09-28
+    citation: >-
+      « Lorsqu'une allocation de réversion revient à l'ayant droit d' un gérant ayant
+      accompli : 1. Plus de 15 ans de service : – si la base de cette allocation est de plus
+      de 200 points, l'allocation de réversion est une rente annuelle égale au produit du
+      nombre de points multiplié par la valeur de service du point ; – si la base de cette
+      allocation est de moins de 200 points, l'allocation de réversion est une rente
+      annuelle calculée sur la base de 200 points multipliée par la valeur de service du
+      point. 2. Une durée d'exercice comprise entre 7 et 15 ans : – si la base de calcul de
+      cette allocation est de moins de 150 points, l'allocation de réversion est un capital
+      sous forme de versement unique ; – si la base de calcul de cette allocation est de
+      plus de 150 points, l'allocation de réversion est une rente annuelle égale au produit
+      du nombre de points multiplié par la valeur de service du point. 3. Une durée
+      d'exercice inférieure à 7 ans : l'allocation est un capital sous forme de versement
+      unique, quel que soit le nombre de points. »
   nee_de: LEGIARTI000033841104
   bornes:
     revenu.annee: [2017-01-01, null]

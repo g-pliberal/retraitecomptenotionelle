@@ -19,7 +19,12 @@ versions:
 - id: avant_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006744100, article: "code de la sécurité sociale, L. 723-10-1, I", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006744100
+    article: code de la sécurité sociale, L. 723-10-1, I
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - La liquidation de la pension peut être demandée à partir de l'âge prévu au
+      premier alinéa de l'article L. 351-1. »
   bornes:
     liquidation.date_effet: [null, 2004-01-01]
   contenu:
@@ -55,8 +60,23 @@ versions:
       « Cette majoration est égale à 0, 75 % par trimestre accompli à compter du 1er
       janvier 2004 et avant le 1er juillet 2010 et à 1, 25 % par trimestre accompli à
       compter du 1er juillet 2010. »
-  - {id: LEGIARTI000025014525, article: "code de la sécurité sociale, L. 723-10-1", en_vigueur: 2011-12-23}
-  - {id: LEGIARTI000038770288, article: "code de la sécurité sociale, R. 653-3", en_vigueur: 2019-07-08}
+  - id: LEGIARTI000025014525
+    article: code de la sécurité sociale, L. 723-10-1
+    en_vigueur: 2011-12-23
+    citation: >-
+      « I.-La liquidation de la pension peut être demandée à partir de l'âge prévu au
+      premier alinéa de l'article L. 351-1. »
+  - id: LEGIARTI000038770288
+    article: code de la sécurité sociale, R. 653-3
+    en_vigueur: 2019-07-08
+    citation: >-
+      « La majoration prévue au dernier alinéa du I de l'article L. 653-2 est applicable au
+      titre des périodes d'activité ayant donné lieu à cotisations à la charge de l'assuré
+      accomplies à compter du 1er janvier 2004 après l'âge prévu au premier alinéa de
+      l'article L. 351-1 et au-delà de la limite mentionnée au deuxième alinéa du même
+      article. Cette majoration est égale à 0,75 % par trimestre accompli à compter du 1er
+      janvier 2004 et avant le 1er juillet 2010 et à 1,25 % par trimestre accompli à compter
+      du 1er juillet 2010. »
   bornes:
     liquidation.date_effet: [2010-07-02, 2023-09-01]
   contenu:
@@ -79,8 +99,23 @@ versions:
       l'année précédant l'âge mentionné à l'article L. 161-17-2, lorsque celui-ci est
       égal ou supérieur à soixante-trois ans, et au delà de la limite mentionnée au
       deuxième alinéa de l'article L. 351-1 ouvre droit à une majoration de pension »
-  - {id: LEGIARTI000053280412, article: "code de la sécurité sociale, L. 653-2", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000047985846, article: "code de la sécurité sociale, R. 653-3", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000053280412
+    article: code de la sécurité sociale, L. 653-2
+    en_vigueur: 2025-12-31
+    citation: >-
+      « IV. - La condition d'âge prévue au premier alinéa du I du présent article est
+      abaissée, dans des conditions fixées par décret, pour les assurés relevant des 2° et
+      3° de l'article L. 653-4. »
+  - id: LEGIARTI000047985846
+    article: code de la sécurité sociale, R. 653-3
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Cette majoration est égale à 0,75 % par trimestre accompli à compter du 1er janvier
+      2004 et avant le 1er juillet 2010 et à 1,25 % par trimestre accompli à compter du 1er
+      juillet 2010. En application du dernier alinéa du I de l'article L. 653-2, sont prises
+      en compte, pour le bénéfice de la majoration de pension mentionnée à l'avant-dernier
+      alinéa du même I, les majorations de durée d'assurance et les bonifications
+      mentionnées à l'article R. 351-2-1. »
   nee_de: LEGIARTI000047453090
   bornes:
     liquidation.date_effet: [2023-09-01, null]

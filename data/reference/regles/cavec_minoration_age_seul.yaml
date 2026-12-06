@@ -156,6 +156,16 @@ versions:
     article: statuts de 2018, partie 2, article 12, ses deux premières phrases
     en_vigueur: 2018-09-05
     publie_le: 2018-09-04
+    citation: >-
+      « « TITRE 2 « PRESTATIONS DU RÉGIME DE RETRAITE COMPLÉMENTAIRE « Article 11 « Montant
+      de la pension de retraite complémentaire « Le montant de la retraite est égal au
+      nombre de points acquis par l'intéressé multiplié par la valeur du point fixée
+      annuellement par le conseil d'administration, diminué, le cas échant, par le
+      coefficient de réduction prévu à l'article 12. « Article 12 « Conditions de
+      liquidation de la retraite complémentaire « La retraite est liquidée sur demande de
+      l'affilié adressée par lettre recommandée : « - à 65 ans à taux plein ; « - entre 60
+      et 65 ans, avec application d'un abattement définitif de 1,25 % par trimestre manquant
+      ; »
   nee_de: JORFARTI000038689131
   bornes:
     liquidation.date_effet: [2019-06-28, 2026-07-18]
@@ -194,6 +204,10 @@ versions:
       approuvé par arrêté du ministre chargé de la sécurité sociale »
     en_vigueur: 2026-07-01
     publie_le: 2026-05-31
+    citation: >-
+      « un règlement de la section professionnelle des experts comptables et des
+      commissaires aux comptes, approuvé par arrêté du ministre chargé de la sécurité
+      sociale »
   - id: JORFARTI000054153813
     article: décret n° 2026-418, article 30
     en_vigueur: 2026-07-01

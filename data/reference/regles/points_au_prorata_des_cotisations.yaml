@@ -30,9 +30,32 @@ versions:
 - id: avant_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006758645, article: "loi n° 2003-775, article 96, II", en_vigueur: 2004-01-01, publie_le: 2003-08-22}
-  - {id: LEGIARTI000006758646, article: "loi n° 2003-775, article 96, II", en_vigueur: 2003-12-19}
-  - {id: LEGIARTI000006751837, article: "code de la sécurité sociale, R. 643-10", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006758645
+    article: loi n° 2003-775, article 96, II
+    en_vigueur: 2004-01-01
+    publie_le: 2003-08-22
+    citation: >-
+      « les droits acquis par les personnes affiliées au régime de base des professions
+      libérales sont transformés en points. Pour le calcul de ces droits, un soixantième de
+      l'allocation visée à l'article L. 811-1 du code de la sécurité sociale vaut 100 points
+      »
+  - id: LEGIARTI000006758646
+    article: loi n° 2003-775, article 96, II
+    en_vigueur: 2003-12-19
+    citation: >-
+      « les droits acquis par les personnes affiliées au régime de base des professions
+      libérales sont transformés en points. Pour le calcul de ces droits, un soixantième de
+      l'allocation visée à l'article L. 811-1 du code de la sécurité sociale vaut 100 points
+      »
+  - id: LEGIARTI000006751837
+    article: code de la sécurité sociale, R. 643-10
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque cette durée d'assurance est supérieure à quinze années, le montant de
+      l'allocation est majoré d'un soixantième du montant de l'allocation aux vieux
+      travailleurs salariés par trimestre d'assurance accompli au-delà du soixantième
+      antérieurement à la date d'effet de l'allocation, dans la limite de quatre-vingt-dix
+      soixantièmes. »
   nee_de: LEGIARTI000006758645
   bornes:
     revenu.annee: [null, 2004-01-01]
@@ -69,7 +92,15 @@ versions:
   - {id: LEGIARTI000026704782, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2013-01-01, citation: "la part de ces revenus excédant le seuil fixé au 1°, dans la limite de cinq fois le plafond annuel"}
   - {id: LEGIARTI000006743771, article: "code de la sécurité sociale, L. 642-1", en_vigueur: 2004-01-01, publie_le: 2003-08-22, citation: "La cotisation afférente à chaque tranche ouvre droit à l'acquisition d'un nombre de points déterminé par décret"}
   - {id: LEGIARTI000025013900, article: "code de la sécurité sociale, L. 642-1", en_vigueur: 2011-12-23, citation: "La cotisation afférente à chaque tranche ouvre droit à l'acquisition d'un nombre de points déterminé par décret"}
-  - {id: LEGIARTI000006751822, article: "code de la sécurité sociale, R. 643-1", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006751822
+    article: code de la sécurité sociale, R. 643-1
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Toute personne qui commence ou cesse d'exercer une profession libérale est tenue de
+      le déclarer dans le délai d'un mois à la section professionnelle dont elle relève, en
+      vue de son immatriculation ou de sa radiation. La date d'effet de l'immatriculation ou
+      de la radiation est le premier jour du trimestre civil suivant le début ou la fin de
+      l'activité professionnelle. »
   nee_de: LEGIARTI000006738137
   bornes:
     revenu.annee: [2004-01-01, 2015-01-01]
@@ -103,19 +134,96 @@ versions:
 - id: points_de_2015
   statut: lue
   textes:
-  - {id: LEGIARTI000029825121, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2015-01-01, publie_le: 2014-11-29}
-  - {id: LEGIARTI000029825130, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2015-01-01, publie_le: 2014-11-29}
-  - {id: LEGIARTI000030034616, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000030818722, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2015-07-01}
-  - {id: LEGIARTI000030910750, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2015-07-19}
-  - {id: LEGIARTI000034624570, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2017-05-06}
-  - {id: LEGIARTI000041966479, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2020-05-25}
-  - {id: LEGIARTI000038750258, article: "code de la sécurité sociale, R. 613-17", en_vigueur: 2019-07-08}
-  - {id: LEGIARTI000029109141, article: "code de la sécurité sociale, L. 642-1", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000037062040, article: "code de la sécurité sociale, L. 642-1", en_vigueur: 2018-06-14}
-  - {id: LEGIARTI000030055082, article: "code de la sécurité sociale, R. 643-1", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000036704457, article: "code de la sécurité sociale, R. 643-1", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000047265883, article: "code de la sécurité sociale, R. 643-1", en_vigueur: 2023-03-05}
+  - id: LEGIARTI000029825121
+    article: code de la sécurité sociale, D. 643-1
+    en_vigueur: 2015-01-01
+    publie_le: 2014-11-29
+    citation: >-
+      « Le versement de la cotisation annuelle correspondant au plafond de revenu fixé au 1°
+      de l'article D. 642-3 ouvre droit à l'attribution de 525 points de retraite. Le
+      versement de la cotisation annuelle correspondant au plafond de la tranche des revenus
+      définie au 2° de l'article D. 642-3 ouvre droit à l'attribution de 25 points de
+      retraite. »
+  - id: LEGIARTI000029825130
+    article: code de la sécurité sociale, D. 642-3, 1° et 2°
+    en_vigueur: 2015-01-01
+    publie_le: 2014-11-29
+    citation: >-
+      « la part de ces revenus n'excédant pas cinq fois le plafond annuel »
+  - id: LEGIARTI000030034616
+    article: code de la sécurité sociale, D. 642-3, 1° et 2°
+    en_vigueur: 2015-01-01
+    citation: >-
+      « la part de ces revenus n'excédant pas cinq fois le plafond annuel »
+  - id: LEGIARTI000030818722
+    article: code de la sécurité sociale, D. 642-3, 1° et 2°
+    en_vigueur: 2015-07-01
+    citation: >-
+      « la part de ces revenus n'excédant pas cinq fois le plafond annuel »
+  - id: LEGIARTI000030910750
+    article: code de la sécurité sociale, D. 642-3, 1° et 2°
+    en_vigueur: 2015-07-19
+    citation: >-
+      « la part de ces revenus n'excédant pas cinq fois le plafond annuel »
+  - id: LEGIARTI000034624570
+    article: code de la sécurité sociale, D. 642-3, 1° et 2°
+    en_vigueur: 2017-05-06
+    citation: >-
+      « la part de ces revenus n'excédant pas cinq fois le plafond annuel »
+  - id: LEGIARTI000041966479
+    article: code de la sécurité sociale, D. 642-3, 1° et 2°
+    en_vigueur: 2020-05-25
+    citation: >-
+      « la part de ces revenus n'excédant pas cinq fois le plafond annuel »
+  - id: LEGIARTI000038750258
+    article: code de la sécurité sociale, R. 613-17
+    en_vigueur: 2019-07-08
+    citation: >-
+      « La valeur du plafond de la sécurité sociale retenue pour le calcul des cotisations
+      dues par les travailleurs indépendants est la valeur annuelle de ce plafond, tel que
+      prévu à l'article L. 241-3, en vigueur au 1er janvier de l'année au titre de laquelle
+      ces cotisations sont dues. En cas de période d'affiliation inférieure à une année,
+      cette valeur est réduite au prorata de la durée d'affiliation. »
+  - id: LEGIARTI000029109141
+    article: code de la sécurité sociale, L. 642-1
+    en_vigueur: 2015-01-01
+    citation: >-
+      « La cotisation afférente à chaque tranche ouvre droit à l'acquisition d'un nombre de
+      points déterminé par décret. Un décret fixe le nombre de points attribué aux personnes
+      exonérées de tout ou partie des cotisations en application de l'article L. 642-3. »
+  - id: LEGIARTI000037062040
+    article: code de la sécurité sociale, L. 642-1
+    en_vigueur: 2018-06-14
+    citation: >-
+      « La cotisation afférente à chaque tranche ouvre droit à l'acquisition d'un nombre de
+      points déterminé par décret. Un décret fixe le nombre de points attribué aux personnes
+      exonérées de tout ou partie des cotisations en application de l'article L. 642-3. »
+  - id: LEGIARTI000030055082
+    article: code de la sécurité sociale, R. 643-1
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Par dérogation à l'article R. 622-4, la date d'effet de l'affiliation ou de la
+      radiation d'une personne qui commence ou cesse d'exercer une profession libérale est
+      le premier jour du trimestre civil suivant le début ou la fin de l'activité
+      professionnelle. »
+  - id: LEGIARTI000036704457
+    article: code de la sécurité sociale, R. 643-1
+    en_vigueur: 2018-01-01
+    citation: >-
+      « Par dérogation à l'article R. 611-3, la date d'effet de l'affiliation ou de la
+      radiation d'une personne qui commence ou cesse d'exercer une profession libérale est
+      le premier jour du trimestre civil suivant le début ou la fin de l'activité
+      professionnelle. »
+  - id: LEGIARTI000047265883
+    article: code de la sécurité sociale, R. 643-1
+    en_vigueur: 2023-03-05
+    citation: >-
+      « Par dérogation à l'article R. 611-3, la date d'effet de l'affiliation ou de la
+      radiation d'une personne qui commence ou cesse d'exercer une profession libérale est
+      le premier jour du trimestre civil suivant le début ou la fin de l'activité
+      professionnelle. Les dispositions du présent article ne s'appliquent pas aux
+      travailleurs indépendants libéraux affiliés à la section professionnelle mentionnée au
+      11° de l'article R. 641-1. »
   nee_de: LEGIARTI000029825121
   bornes:
     revenu.annee: [2015-01-01, 2025-01-01]
@@ -143,10 +251,37 @@ versions:
   textes:
   - {id: LEGIARTI000049904642, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2024-07-07, publie_le: 2024-07-06, citation: "au titre des périodes courant à compter du 1er janvier 2025"}
   - {id: LEGIARTI000049904651, article: "code de la sécurité sociale, D. 642-3, 1° et 2°", en_vigueur: 2024-07-07, publie_le: 2024-07-06, citation: "au titre des périodes courant à compter du 1er janvier 2025"}
-  - {id: LEGIARTI000038750258, article: "code de la sécurité sociale, R. 613-17", en_vigueur: 2019-07-08}
-  - {id: LEGIARTI000037062040, article: "code de la sécurité sociale, L. 642-1", en_vigueur: 2018-06-14}
-  - {id: LEGIARTI000051289006, article: "code de la sécurité sociale, L. 642-1", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000047265883, article: "code de la sécurité sociale, R. 643-1", en_vigueur: 2023-03-05}
+  - id: LEGIARTI000038750258
+    article: code de la sécurité sociale, R. 613-17
+    en_vigueur: 2019-07-08
+    citation: >-
+      « La valeur du plafond de la sécurité sociale retenue pour le calcul des cotisations
+      dues par les travailleurs indépendants est la valeur annuelle de ce plafond, tel que
+      prévu à l'article L. 241-3, en vigueur au 1er janvier de l'année au titre de laquelle
+      ces cotisations sont dues. En cas de période d'affiliation inférieure à une année,
+      cette valeur est réduite au prorata de la durée d'affiliation. »
+  - id: LEGIARTI000037062040
+    article: code de la sécurité sociale, L. 642-1
+    en_vigueur: 2018-06-14
+    citation: >-
+      « Un décret fixe le nombre de points attribué aux personnes exonérées de tout ou
+      partie des cotisations en application de l'article L. 642-3. »
+  - id: LEGIARTI000051289006
+    article: code de la sécurité sociale, L. 642-1
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Un décret fixe le nombre de points attribué aux personnes exonérées de tout ou
+      partie des cotisations en application de l'article L. 642-3. »
+  - id: LEGIARTI000047265883
+    article: code de la sécurité sociale, R. 643-1
+    en_vigueur: 2023-03-05
+    citation: >-
+      « Par dérogation à l'article R. 611-3, la date d'effet de l'affiliation ou de la
+      radiation d'une personne qui commence ou cesse d'exercer une profession libérale est
+      le premier jour du trimestre civil suivant le début ou la fin de l'activité
+      professionnelle. Les dispositions du présent article ne s'appliquent pas aux
+      travailleurs indépendants libéraux affiliés à la section professionnelle mentionnée au
+      11° de l'article R. 641-1. »
   nee_de: LEGIARTI000049904642
   bornes:
     revenu.annee: [2025-01-01, null]

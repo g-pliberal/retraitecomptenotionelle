@@ -33,7 +33,15 @@ versions:
 - id: valeurs_de_2008
   statut: lue
   textes:
-  - {id: JORFARTI000036376107, reference: "arrêté du Bureau de l'Assemblée nationale n° 11/XV du 8 novembre 2017, article 28 : publication du règlement de la Caisse de pensions des députés et des anciens députés consolidé au 1er janvier 2018", publie_le: 2018-01-04}
+  - id: JORFARTI000036376107
+    reference: 'arrêté du Bureau de l''Assemblée nationale n° 11/XV du 8 novembre 2017, article 28 : publication du règlement de la Caisse de pensions des députés et des anciens députés consolidé au 1er janvier 2018'
+    publie_le: 2018-01-04
+    citation: >-
+      « Sur la proposition du président et des questeurs, Arrête : Article 28. - Le texte du
+      règlement de la Caisse de pensions des députés et anciens députés, consolidé à la date
+      du 1er janvier 2018, est publié au Journal officiel. Fait à Paris, au Palais-Bourbon,
+      le 8 novembre 2017. Pour le Bureau et par délégation : Le président, FRANCOIS DE RUGY
+      RÈGLEMENT DE LA CAISSE DE PENSIONS DES DÉPUTÉS ET DES ANCIENS DÉPUTÉS »
   - {id: JORFARTI000036376118, reference: "règlement de la Caisse de pensions des députés et des anciens députés, articles 1er et 2", publie_le: 2018-01-04, citation: "Son équilibre financier est assuré dans les conditions fixées par la loi validée du 3 octobre 1941"}
   - {id: JORFARTI000036376120, reference: "règlement de la Caisse de pensions des députés et des anciens députés, article 5", publie_le: 2018-01-04, citation: "une retenue obligatoire sur l'indemnité parlementaire augmentée de l'indemnité de résidence et de l'indemnité de fonction"}
   - reference: >-
@@ -100,8 +108,21 @@ versions:
 - id: valeurs_a_l_age_d_ouverture
   statut: lue
   textes:
-  - {id: JORFARTI000047879565, reference: "arrêté du Bureau de l'Assemblée nationale n° 34/XVI du 19 juillet 2023, articles 1er à 6, en vigueur le 1er septembre 2023", publie_le: 2023-07-25}
-  - {id: JORFARTI000054113947, reference: "arrêté du Bureau de l'Assemblée nationale n° 49/XVII du 13 mai 2026, articles 1er à 4", publie_le: 2026-05-20}
+  - id: JORFARTI000047879565
+    reference: arrêté du Bureau de l'Assemblée nationale n° 34/XVI du 19 juillet 2023, articles 1er à 6, en vigueur le 1er septembre 2023
+    publie_le: 2023-07-25
+    citation: >-
+      « Article 2 - L'article 8 du même Règlement est ainsi modifié : 1° Au 1, les mots : «
+      âgé de 62 ans » sont remplacés par les mots : « né à compter du 1er janvier 1968 et
+      âgé de soixante-quatre ans » ; »
+  - id: JORFARTI000054113947
+    reference: arrêté du Bureau de l'Assemblée nationale n° 49/XVII du 13 mai 2026, articles 1er à 4
+    publie_le: 2026-05-20
+    citation: >-
+      « Sur la proposition de la Présidente et des Questeures, Arrête : Article premier :
+      L'article 8 du Règlement de la Caisse de pensions et de sécurité sociale des députés
+      et des anciens députés est ainsi modifié : 1° Au 1, l'année : « 1968 » est remplacée
+      par l'année : « 1969 » ; »
   - reference: >-
       règlement de la Caisse de pensions des députés et des anciens députés, à jour au
       13 mai 2026, articles 8, 21 et 21 ter (site de l'Assemblée nationale)
@@ -130,7 +151,14 @@ versions:
 - id: valeurs_a_soixante_quatre_ans
   statut: lue
   textes:
-  - {id: JORFARTI000054113947, reference: "arrêté du Bureau de l'Assemblée nationale n° 49/XVII du 13 mai 2026, article 1er", publie_le: 2026-05-20}
+  - id: JORFARTI000054113947
+    reference: arrêté du Bureau de l'Assemblée nationale n° 49/XVII du 13 mai 2026, article 1er
+    publie_le: 2026-05-20
+    citation: >-
+      « Sur la proposition de la Présidente et des Questeures, Arrête : Article premier :
+      L'article 8 du Règlement de la Caisse de pensions et de sécurité sociale des députés
+      et des anciens députés est ainsi modifié : 1° Au 1, l'année : « 1968 » est remplacée
+      par l'année : « 1969 » ; »
   bornes:
     assure.generation: [1969-01-01, null]
   contenu:

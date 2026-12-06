@@ -56,11 +56,62 @@ versions:
 - id: soixantiemes_de_l_allocation
   statut: lue
   textes:
-  - {id: LEGIARTI000006743784, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006751837, article: "code de la sécurité sociale, R. 643-10", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006751839, article: "code de la sécurité sociale, R. 643-11", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006758645, article: "loi n° 2003-775, article 96, II", en_vigueur: 2004-01-01, publie_le: 2003-08-22}
-  - {id: LEGIARTI000006758646, article: "loi n° 2003-775, article 96, II", en_vigueur: 2003-12-19}
+  - id: LEGIARTI000006743784
+    article: code de la sécurité sociale, L. 643-1
+    en_vigueur: 1985-12-21
+    citation: >-
+      « L'allocation de vieillesse du régime des professions libérales est liquidée et
+      calculée en fonction du montant de l'allocation aux vieux travailleurs salariés
+      mentionnée au chapitre Ier du titre I du livre VIII compte tenu de la durée
+      d'assurance de l'assuré ou périodes assimilées dans la limite d'un maximum.
+      L'allocation est, le cas échéant, portée au montant de l'allocation aux vieux
+      travailleurs salariés en ajoutant aux périodes d'assurances les périodes d'exercice de
+      l'activité libérale antérieures à l'obligation de cotiser, sous réserve de
+      l'application de l'article L. 643-6. »
+  - id: LEGIARTI000006751837
+    article: code de la sécurité sociale, R. 643-10
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque cette durée d'assurance est supérieure à quinze années, le montant de
+      l'allocation est majoré d'un soixantième du montant de l'allocation aux vieux
+      travailleurs salariés par trimestre d'assurance accompli au-delà du soixantième
+      antérieurement à la date d'effet de l'allocation, dans la limite de quatre-vingt-dix
+      soixantièmes. »
+  - id: LEGIARTI000006751839
+    article: code de la sécurité sociale, R. 643-11
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque les périodes d'assurance définies à l'article R. 643-12 sont inférieures à
+      quinze années et que le total de ces périodes et des périodes d'exercice définies à
+      l'article R. 643-13 atteint au moins quinze années, l'allocation vieillesse qui est
+      versée est égale à l'allocation aux vieux travailleurs salariés. »
+  - id: LEGIARTI000006758645
+    article: loi n° 2003-775, article 96, II
+    en_vigueur: 2004-01-01
+    publie_le: 2003-08-22
+    citation: >-
+      « II. - A cette date, les droits acquis par les personnes affiliées au régime de base
+      des professions libérales sont transformés en points. Pour le calcul de ces droits, un
+      soixantième de l'allocation visée à l'article L. 811-1 du code de la sécurité sociale
+      vaut 100 points au sens de l'article L. 643-1 du même code. Les droits liquidés au
+      titre du régime de base des professions libérales jusqu'au 31 décembre 2003 sont
+      transformés en points dans les conditions prévues à l'alinéa précédent, au prorata de
+      leur montant monétaire à la même date. La durée d'assurance des affiliés au régime de
+      base des professions libérales correspond au nombre de trimestres validés dans ledit
+      régime par les intéressés. »
+  - id: LEGIARTI000006758646
+    article: loi n° 2003-775, article 96, II
+    en_vigueur: 2003-12-19
+    citation: >-
+      « II. - A cette date, les droits acquis par les personnes affiliées au régime de base
+      des professions libérales sont transformés en points. Pour le calcul de ces droits, un
+      soixantième de l'allocation visée à l'article L. 811-1 du code de la sécurité sociale
+      vaut 100 points au sens de l'article L. 643-1 du même code. Les droits liquidés au
+      titre du régime de base des professions libérales jusqu'au 31 décembre 2003 sont
+      transformés en points dans les conditions prévues à l'alinéa précédent, au prorata de
+      leur montant monétaire à la même date. La durée d'assurance des affiliés au régime de
+      base des professions libérales correspond au nombre de trimestres validés dans ledit
+      régime par les intéressés. »
   nee_de: LEGIARTI000006743784
   bornes:
     liquidation.date_effet: [1985-12-21, 2004-01-01]
@@ -115,15 +166,57 @@ versions:
 - id: revalorisee_comme_les_pensions
   statut: lue
   textes:
-  - {id: LEGIARTI000019959482, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2008-12-19, publie_le: 2008-12-18}
-  - {id: LEGIARTI000021537907, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2009-12-28}
+  - id: LEGIARTI000019959482
+    article: code de la sécurité sociale, L. 643-1
+    en_vigueur: 2008-12-19
+    publie_le: 2008-12-18
+    citation: >-
+      « La valeur de service du point est revalorisée dans les conditions prévues à
+      l'article L. 161-23-1 »
+  - id: LEGIARTI000021537907
+    article: code de la sécurité sociale, L. 643-1
+    en_vigueur: 2009-12-28
+    citation: >-
+      « La valeur de service du point est revalorisée dans les conditions prévues à
+      l'article L. 161-23-1 »
   - {id: LEGIARTI000019959486, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2008-12-19, citation: "au 1er avril de chaque année"}
   - {id: LEGIARTI000023025187, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2010-11-11, citation: "au 1er avril de chaque année"}
-  - {id: LEGIARTI000028498366, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2014-01-22}
-  - {id: LEGIARTI000031688460, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2015-12-23}
-  - {id: LEGIARTI000036393194, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000051289722, article: "code de la sécurité sociale, L. 161-23-1", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000046188473, article: "loi n° 2022-1158 du 16 août 2022, article 9, I", en_vigueur: 2022-08-18}
+  - id: LEGIARTI000028498366
+    article: code de la sécurité sociale, L. 161-23-1
+    en_vigueur: 2014-01-22
+    citation: >-
+      « Le coefficient annuel de revalorisation des pensions de vieillesse servies par le
+      régime général et les régimes alignés sur lui est fixé, au 1er octobre de chaque
+      année, conformément à l'évolution prévisionnelle en moyenne annuelle des prix à la
+      consommation hors tabac prévue, pour l'année considérée, dans le rapport économique,
+      social et financier annexé au projet de loi de finances. »
+  - id: LEGIARTI000031688460
+    article: code de la sécurité sociale, L. 161-23-1
+    en_vigueur: 2015-12-23
+    citation: >-
+      « Le coefficient annuel de revalorisation des pensions de vieillesse servies par le
+      régime général et les régimes alignés sur lui est fixé, au 1er octobre de chaque
+      année, par application du coefficient mentionné à l'article L. 161-25. »
+  - id: LEGIARTI000036393194
+    article: code de la sécurité sociale, L. 161-23-1
+    en_vigueur: 2018-01-01
+    citation: >-
+      « Le coefficient annuel de revalorisation des pensions de vieillesse servies par le
+      régime général et les régimes alignés sur lui est fixé, au 1er janvier de chaque
+      année, par application du coefficient mentionné à l'article L. 161-25. »
+  - id: LEGIARTI000051289722
+    article: code de la sécurité sociale, L. 161-23-1
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Le coefficient annuel de revalorisation des pensions de vieillesse servies par le
+      régime général, par le régime des salariés agricoles et par le régime des non-salariés
+      des professions agricoles est fixé, au 1er janvier de chaque année, par application du
+      coefficient mentionné à l'article L. 161-25. »
+  - id: LEGIARTI000046188473
+    article: loi n° 2022-1158 du 16 août 2022, article 9, I
+    en_vigueur: 2022-08-18
+    citation: >-
+      « le 1er juillet 2022, par application d'un coefficient égal à 1,04 »
   nee_de: LEGIARTI000019959482
   bornes:
     liquidation.date_effet: [2008-12-19, null]

@@ -90,18 +90,72 @@ versions:
 - id: reglement_de_2024
   statut: lue
   textes:
-  - {id: LEGIARTI000054907326, article: "règlement du RCI, article 39", en_vigueur: 2024-06-26,
-     publie_le: 2024-06-25}
-  - {id: LEGIARTI000054907340, article: "règlement du RCI, article 40", en_vigueur: 2024-06-26,
-     publie_le: 2024-06-25}
-  - {id: LEGIARTI000054907403, article: "règlement du RCI, article 41", en_vigueur: 2024-06-26,
-     publie_le: 2024-06-25}
-  - {id: LEGIARTI000054906651, article: "règlement du RCI, article 27 : la seconde pension du cumul intégral",
-     en_vigueur: 2025-01-01}
-  - {id: LEGIARTI000054908885, article: "règlement du RCI, article 39, au revenu de référence de D. 635-9",
-     en_vigueur: 2027-01-01, publie_le: 2026-09-24}
-  - {id: LEGIARTI000054908882, article: "règlement du RCI, article 41", en_vigueur: 2027-01-01,
-     publie_le: 2026-09-24}
+  - id: LEGIARTI000054907326
+    article: règlement du RCI, article 39
+    en_vigueur: 2024-06-26
+    publie_le: 2024-06-25
+    citation: >-
+      « Lorsque le montant de la pension d'un assuré est composé, au total, de moins de 40
+      points de retraite, le service de la pension est remplacé par un versement forfaitaire
+      unique, dont le montant est égal au produit du nombre de points de retraite en cause
+      par la valeur du revenu de référence visé aux articles D. 635-7 et D. 635-9 du code de
+      la sécurité sociale et au chapitre Ier du titre II du présent règlement. La valeur du
+      revenu de référence à prendre en compte est celle en vigueur au jour de la date
+      d'effet de la pension de l'assuré. »
+  - id: LEGIARTI000054907340
+    article: règlement du RCI, article 40
+    en_vigueur: 2024-06-26
+    publie_le: 2024-06-25
+    citation: >-
+      « A l'exception des chauffeurs de taxi et des ressortissants du régime d'assurance
+      vieillesse de Saint-Pierre-et-Miquelon cités à l'article 11, lorsque les droits acquis
+      par l'assuré dans le régime d'assurance vieillesse de base ont fait l'objet d'un
+      versement forfaitaire unique, le paiement de la pension complémentaire à titre
+      personnel est automatiquement effectué sous forme de versement forfaitaire unique,
+      selon la formule définie à l'article 39, quel que soit le montant des points acquis
+      par l'assuré au titre du présent régime. »
+  - id: LEGIARTI000054907403
+    article: règlement du RCI, article 41
+    en_vigueur: 2024-06-26
+    publie_le: 2024-06-25
+    citation: >-
+      « I. - Lorsque le montant de la pension de conjoint survivant est composé, au total,
+      de moins de 40 points de retraite acquis, le service de la pension est remplacé par un
+      versement forfaitaire unique, dont le montant est égal au produit du nombre de points
+      de retraite en cause par la valeur du revenu de référence visé aux articles D. 635-7
+      et D. 635-9 du code de la sécurité sociale et au chapitre Ier du titre II du présent
+      règlement. La valeur du revenu de référence à prendre en compte est celle en vigueur
+      au jour de la date d'effet de la pension de l'assuré. »
+  - id: LEGIARTI000054906651
+    article: 'règlement du RCI, article 27 : la seconde pension du cumul intégral'
+    en_vigueur: 2025-01-01
+    citation: >-
+      « La seconde pension de vieillesse est calculée, liquidée et servie dans les
+      conditions applicables à la pension de vieillesse du présent régime »
+  - id: LEGIARTI000054908885
+    article: règlement du RCI, article 39, au revenu de référence de D. 635-9
+    en_vigueur: 2027-01-01
+    publie_le: 2026-09-24
+    citation: >-
+      « Lorsque le montant de la pension d'un assuré est composé, au total, de moins de 40
+      points de retraite, le service de la pension est remplacé par un versement forfaitaire
+      unique, dont le montant est égal au produit du nombre de points de retraite en cause
+      par la valeur du revenu de référence visé à l'article D. 635-9 du code de la sécurité
+      sociale et au chapitre Ier du titre II du présent règlement. La valeur du revenu de
+      référence à prendre en compte est celle en vigueur au jour de la date d'effet de la
+      pension de l'assuré. »
+  - id: LEGIARTI000054908882
+    article: règlement du RCI, article 41
+    en_vigueur: 2027-01-01
+    publie_le: 2026-09-24
+    citation: >-
+      « I. - Lorsque le montant de la pension de conjoint survivant ou divorcé est composé,
+      au total, de moins de 40 points de retraite acquis, le service de la pension est
+      remplacé par un versement forfaitaire unique, dont le montant est égal au produit du
+      nombre de points de retraite en cause par la valeur du revenu de référence visé à
+      l'article D. 635-9 du code de la sécurité sociale et au chapitre Ier du titre II du
+      présent règlement. La valeur du revenu de référence à prendre en compte est celle en
+      vigueur au jour de la date d'effet de la pension du conjoint survivant ou divorcé. »
   nee_de: LEGIARTI000054907326
   bornes:
     liquidation.date_effet: [2024-06-26, null]

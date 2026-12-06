@@ -255,16 +255,67 @@ versions:
       comprise entre le tiers et le montant dudit plafond. »
   - {id: LEGIARTI000006766001, article: "décret n° 78-206, article 1er", en_vigueur: 1978-01-01, citation: "un régime complémentaire obligatoire d'assurance vieillesse en faveur des conjoints coexistants et survivants"}
   - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01, citation: "au titre des périodes d'assurance ou périodes assimilées postérieures au 31 décembre 1972, les avantages qui résultaient des dispositions législatives et réglementaires en vigueur à cette date, sous déduction, le cas échéant, des prestations du régime de base"}
-  - {id: LEGIARTI000006766003, article: "décret n° 78-206, article 3", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006766007, article: "décret n° 78-206, article 5", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006766008, article: "décret n° 78-206, article 6", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006766010, article: "décret n° 78-206, article 8", en_vigueur: 1978-01-01}
+  - id: LEGIARTI000006766003
+    article: décret n° 78-206, article 3
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Lorsqu'un assuré a bénéficié de l'exonération pendant plus de quatre ans, le montant
+      des prestations du régime complémentaire auxquelles il peut ouvrir droit
+      ultérieurement est réduit, sous réserve des dispositions de l'article 22-III du décret
+      susvisé du 31 mars 1966, au prorata des années ayant donné lieu au versement des
+      cotisations dudit régime. »
+  - id: LEGIARTI000006766007
+    article: décret n° 78-206, article 5
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Les dispositions des articles 1er à 19 du décret du 22 janvier 1973 susvisé, à
+      l'exception de celles des articles 11 et 15, sont applicables à la cotisation
+      additionnelle visée à l'article 3 ci-dessus. »
+  - id: LEGIARTI000006766008
+    article: décret n° 78-206, article 6
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Celle-ci est assise sur le revenu servant de base au calcul de la cotisation
+      d'assurance volontaire. »
+  - id: LEGIARTI000006766010
+    article: décret n° 78-206, article 8
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Le régime complémentaire institué par le présent décret reprend les droits et
+      obligations du régime transitoire institué par le décret susvisé du 5 juin 1975. Les
+      exonérations accordées en application du troisième alinéa de l'article 3 dudit décret,
+      au titre des années 1975, 1976 et 1977, sont prises en considération pour le décompte
+      du délai de quatre ans prévu au troisième alinéa de l'article 3 du présent décret. »
   - {id: LEGIARTI000006738054, article: "D. 635-32 CSS", en_vigueur: 1985-12-21, citation: "un régime complémentaire obligatoire d'assurance vieillesse en faveur des conjoints coexistants et survivants"}
   - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21, citation: "au titre des périodes d'assurance ou périodes assimilées postérieures au 31 décembre 1972, les avantages qui résultaient des dispositions législatives et réglementaires en vigueur à cette date, sous déduction, le cas échéant, des prestations du régime de base"}
-  - {id: LEGIARTI000006738057, article: "D. 635-35 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006738060, article: "D. 635-37 CSS", en_vigueur: 1985-12-21}
-  - {id: LEGIARTI000006738061, article: "D. 635-38 CSS", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006738057
+    article: D. 635-35 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le régime complémentaire institué par l'article D. 635-32 est financé par une
+      cotisation additionnelle à la cotisation du régime de base, à la charge des assujettis
+      dudit régime de base. »
+  - id: LEGIARTI000006738095
+    article: D. 635-36 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le taux de la cotisation est fixé à : 1°) 0,50 p. 100 des revenus ou de la part des
+      revenus qui n'excèdent pas le tiers du plafond mentionné à l'article L. 633-10 ; 2°)
+      1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit
+      plafond. »
+  - id: LEGIARTI000006738060
+    article: D. 635-37 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Les dispositions de la section 2 du chapitre 3 du présent titre, à l'exception de
+      celles de l'article D. 633-12, sont applicables à la cotisation additionnelle
+      mentionnée à l'article D. 635-35. »
+  - id: LEGIARTI000006738061
+    article: D. 635-38 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Celle-ci est assise sur le revenu servant de base au calcul de la cotisation
+      d'assurance volontaire. »
   - reference: >-
       réponse à la question écrite n° 40291, JO de l'Assemblée nationale du 23
       septembre 1996, p. 5085 (les taux de 0,50 % et 1,82 % en 1996)

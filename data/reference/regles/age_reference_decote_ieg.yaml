@@ -30,8 +30,19 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 3, rédaction de 1946", en_vigueur: 1946-06-01, citation: "2 % du salaire ou traitement annuel"}
-  - {id: LEGIARTI000019226006, article: "même annexe, article 45, II, rédaction du décret n° 2008-627", en_vigueur: 2008-06-30, publie_le: 2008-06-29}
-  - {id: LEGIARTI000020085612, article: "même annexe, article 45, II", en_vigueur: 2009-01-01}
+  - id: LEGIARTI000019226006
+    article: même annexe, article 45, II, rédaction du décret n° 2008-627
+    en_vigueur: 2008-06-30
+    publie_le: 2008-06-29
+    citation: >-
+      « n'est applicable qu'aux personnes remplissant les conditions définies à l'article 16
+      à compter du 1er juillet 2010 »
+  - id: LEGIARTI000020085612
+    article: même annexe, article 45, II
+    en_vigueur: 2009-01-01
+    citation: >-
+      « n'est applicable qu'aux personnes remplissant les conditions définies à l'article 16
+      à compter du 1er juillet 2010 »
   nee_de: LEGIARTI000006632496
   bornes:
     ouverture_du_droit: [null, 2010-07-01]
@@ -103,8 +114,21 @@ versions:
 - id: age_minimum_majore_de_trois_ans
   statut: lue
   textes:
-  - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 10, I, 1°, et 45, II, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
-  - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06}
+  - id: LEGIARTI000047909955
+    article: statut national, annexe 3, articles 10, I, 1°, et 45, II, rédaction du décret n° 2023-692
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « Pour les pensions prenant effet à compter du 1er janvier 2025, l'âge auquel le
+      coefficient de minoration s'annule est égal à : - soixante-deux ans pour les agents
+      mentionnés au 2° du I de l'article 16 nés avant le 1er janvier 1975 »
+  - id: LEGIARTI000052046924
+    article: même annexe, mêmes articles
+    en_vigueur: 2025-08-06
+    citation: >-
+      « Pour les pensions prenant effet à compter du 1er janvier 2025, l'âge auquel le
+      coefficient de minoration s'annule est égal à : - soixante-deux ans pour les agents
+      mentionnés au 2° du I de l'article 16 nés avant le 1er janvier 1975 »
   nee_de: LEGIARTI000047909955
   bornes:
     ouverture_du_droit: [2025-01-01, null]

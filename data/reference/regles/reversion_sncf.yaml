@@ -75,10 +75,51 @@ versions:
   - {id: LEGIARTI000019108270, article: "décret n° 2008-639, article 19", en_vigueur: 2008-07-01, citation: "si la durée de son mariage avec l'agent atteignait au moins deux ans le jour de la cessation des fonctions de ce dernier ou, lorsque cette condition n'est pas remplie, si la durée du mariage [...] atteignait au moins quatre ans au moment du décès du retraité, cette durée étant ramenée à deux ans s'il existe un ou plusieurs enfants issus du mariage"}
   - {id: LEGIARTI000020085560, article: "décret n° 2008-639, article 19", en_vigueur: 2009-01-01, citation: "si la durée de son mariage avec l'agent atteignait au moins deux ans le jour de la cessation des fonctions de ce dernier ou, lorsque cette condition n'est pas remplie, si la durée du mariage [...] atteignait au moins quatre ans au moment du décès du retraité, cette durée étant ramenée à deux ans s'il existe un ou plusieurs enfants issus du mariage"}
   - {id: LEGIARTI000019108266, article: "décret n° 2008-639, article 20", en_vigueur: 2008-07-01, citation: "tant qu'il existe un ayant droit, égale à la moitié de ladite pension"}
-  - {id: LEGIARTI000019108271, article: "décret n° 2008-639, article 21", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000019108267, article: "décret n° 2008-639, article 22", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000030597108, article: "décret n° 2008-639, article 22", en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000019108268, article: "décret n° 2008-639, article 23", en_vigueur: 2008-07-01}
+  - id: LEGIARTI000019108271
+    article: décret n° 2008-639, article 21
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Nonobstant les dispositions de l'article 20, chaque orphelin, au sens du III de
+      l'article 19, a droit jusqu'à l'âge de vingt et un ans à une pension égale à 10 % de
+      la pension obtenue par l'agent ou qu'il aurait pu obtenir au jour de son décès, sans
+      que le total des pensions attribuées au conjoint survivant, aux conjoints divorcés et
+      aux orphelins puisse excéder le montant de la pension attribuée ou qui aurait été
+      attribuée à l'agent. S'il y a excédent, il est procédé à la réduction temporaire des
+      pensions des orphelins. »
+  - id: LEGIARTI000019108267
+    article: décret n° 2008-639, article 22
+    en_vigueur: 2008-07-01
+    citation: >-
+      « 2° S'il existe un conjoint survivant et un ou plusieurs conjoints divorcés, le
+      partage de la pension de réversion est opéré lors de la liquidation des droits du
+      premier d'entre eux qui en fait la demande. Si, à cette date, l'un des ayants droit ne
+      peut bénéficier de la fraction de la pension de réversion ou, dans le cas contraire,
+      n'en fait pas la demande, celle-ci est servie à l'autre ou aux autres ayants droit,
+      dans les proportions définies à l'article 20, jusqu'au jour où l'intéressé bénéficiera
+      de la fraction de pension de réversion, laquelle prendra effet au premier jour du
+      trimestre suivant celui au cours duquel il déposera sa demande. »
+  - id: LEGIARTI000030597108
+    article: décret n° 2008-639, article 22
+    en_vigueur: 2016-01-01
+    citation: >-
+      « 2° S'il existe un conjoint survivant et un ou plusieurs conjoints divorcés, le
+      partage de la pension de réversion est opéré lors de la liquidation des droits du
+      premier d'entre eux qui en fait la demande. Si, à cette date, l'un des ayants droit ne
+      peut bénéficier de la fraction de la pension de réversion ou, dans le cas contraire,
+      n'en fait pas la demande, celle-ci est servie à l'autre ou aux autres ayants droit,
+      dans les proportions définies à l'article 20, jusqu'au jour où l'intéressé bénéficiera
+      de la fraction de pension de réversion, laquelle prendra effet au premier jour du mois
+      suivant celui au cours duquel il déposera sa demande. »
+  - id: LEGIARTI000019108268
+    article: décret n° 2008-639, article 23
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Les pensions de réversion des personnes seules âgées d'au moins 55 ans et de moins
+      de 65 ans ne peuvent être inférieures au montant de l'allocation de solidarité aux
+      personnes âgées mentionnée à l'article L. 815-9 du code de la sécurité sociale. Cette
+      règle n'est toutefois pas applicable aux pensions servies en application des règles de
+      coordination interrégimes et aux avantages de retraites complémentaires mentionnés à
+      l'article 33. »
   - {id: LEGIARTI000019108272, article: "décret n° 2008-639, article 31", en_vigueur: 2008-07-01, citation: "Le conjoint survivant qui se remarie perçoit, sans revalorisation ultérieure, la pension dont il bénéficiait antérieurement à son nouvel état"}
   - {id: LEGIARTI000019108319, article: "décret n° 2008-639, article 15", en_vigueur: 2008-07-01, citation: "Le montant du minimum de pension est égal à 3 367,02 € par trimestre à compter du 1er juillet 2008 et à 3 379,38 € par trimestre à compter du 1er décembre 2008"}
   - {id: LEGIARTI000030598853, article: "décret n° 2008-639, article 15", en_vigueur: 2015-05-18, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
@@ -86,9 +127,32 @@ versions:
   - {id: LEGIARTI000045021306, article: "décret n° 2008-639, article 15", en_vigueur: 2022-01-02, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
   - {id: LEGIARTI000048240197, article: "décret n° 2008-639, article 15", en_vigueur: 2023-10-22, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
   - {id: LEGIARTI000048896995, article: "décret n° 2008-639, article 15", en_vigueur: 2024-01-07, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
-  - {id: LEGIARTI000019108274, article: "décret n° 2008-639, article 30", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000020085578, article: "décret n° 2008-639, article 30", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000029165205, article: "décret n° 2008-639, article 30", en_vigueur: 2014-06-29}
+  - id: LEGIARTI000019108274
+    article: décret n° 2008-639, article 30
+    en_vigueur: 2008-07-01
+    citation: >-
+      « A compter du 1er janvier 2009, les pensions sont revalorisées du taux prévu pour les
+      fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions
+      civiles et militaires de retraite, sous réserve des dispositions transitoires
+      précisées au III de l'article 35. Cette revalorisation intervient au 1er janvier de
+      chaque année et s'applique aux pensions dont la date d'effet est au plus tard ce même
+      1er janvier. »
+  - id: LEGIARTI000020085578
+    article: décret n° 2008-639, article 30
+    en_vigueur: 2009-01-01
+    citation: >-
+      « A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date
+      prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des
+      pensions civiles et militaires de retraite, sous réserve des dispositions transitoires
+      précisées au III de l'article 35. »
+  - id: LEGIARTI000029165205
+    article: décret n° 2008-639, article 30
+    en_vigueur: 2014-06-29
+    citation: >-
+      « Les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires
+      de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires
+      de retraite, à l'exception des pensions de réforme qui sont revalorisées dans les
+      conditions fixées à l'article L. 341-6 du code de la sécurité sociale. »
   nee_de: LEGIARTI000019108265
   bornes:
     liquidation.date_effet: [2008-07-01, null]

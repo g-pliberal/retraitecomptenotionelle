@@ -31,7 +31,14 @@ versions:
 - id: avant_1983
   statut: lue
   textes:
-  - {id: LEGIARTI000006451460, article: 6 bis, en_vigueur: 1983-12-30}
+  - id: LEGIARTI000006451460
+    article: 6 bis
+    en_vigueur: 1983-12-30
+    citation: >-
+      « A partir du 1er janvier 1983, le calcul de la pension de retraite, ainsi que les
+      retenues pour pension des personnels des services actifs de police, seront déterminés,
+      par dérogation aux articles L. 15 et L. 61 du code des pensions civiles et militaires
+      de retraite, dans des conditions fixées par décret en Conseil d'Etat. »
   nee_de: LEGIARTI000006451460
   bornes:
     liquidation.date_effet: [null, 1983-01-01]

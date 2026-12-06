@@ -151,7 +151,12 @@ versions:
   - {id: KALIARTI000047205218, article: "accord national interprofessionnel du 17 novembre 2017, article 106", en_vigueur: 2021-01-01, lu_le: 2026-11-21}
   - {id: KALIARTI000036731861, article: "accord national interprofessionnel du 17 novembre 2017, article 107", en_vigueur: 2019-01-01, lu_le: 2026-11-21}
   - {id: KALIARTI000036731971, article: "accord national interprofessionnel du 17 novembre 2017, article 116", en_vigueur: 2019-01-01, lu_le: 2026-11-21}
-  - {id: LEGIARTI000047452643, article: "code de la sécurité sociale, L. 921-1", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047452643
+    article: code de la sécurité sociale, L. 921-1
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Cette solidarité s'étend aux opérations visées au dernier alinéa de l'article L.
+      922-1 du présent code. »
   - reference: >-
       accord national interprofessionnel du 17 novembre 2017, « applicable au 1er
       janvier 2019 », annexé à la circulaire Agirc-Arrco 2018-09-DC (hors JORF)

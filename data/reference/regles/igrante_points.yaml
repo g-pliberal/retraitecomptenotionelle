@@ -73,9 +73,38 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006368165, article: "décret n° 59-1569, article 2", en_vigueur: 1960-01-06, citation: "l'ensemble de la rémunération perçue par les bénéficiaires, à l'exclusion des éléments à caractère familial, des indemnités représentatives de frais et des prestations familiales, dans la limite du triple du plafond des cotisations du régime général des assurances sociales. Toutefois, en ce qui concerne le personnel affilié au régime de retraites complémentaire créé par le décret du 12 décembre 1951, les cotisations ne sont assises que sur la fraction de la rémunération inférieure audit plafond"}
-  - {id: LEGIARTI000006368166, article: "décret n° 59-1569, article 3", en_vigueur: 1960-01-06}
-  - {id: LEGIARTI000006368167, article: "décret n° 59-1569, article 4", en_vigueur: 1960-01-06}
-  - {id: LEGIARTI000006368168, article: "décret n° 59-1569, article 5", en_vigueur: 1960-01-06}
+  - id: LEGIARTI000006368166
+    article: décret n° 59-1569, article 3
+    en_vigueur: 1960-01-06
+    citation: >-
+      « Il est constitué, pour l'application du présent décret, une institution de
+      prévoyance fonctionnant dans les conditions prévues par l'article L. 4 du code de la
+      sécurité sociale et dont les statuts devront être approuvés par le ministre des
+      finances et des affaires économiques et le ministre du travail. En attendant la mise
+      en place du conseil d'administration de l'institution, un conseil d'administration
+      paritaire provisoire sera constitué par arrêté des ministres visés à l'alinéa
+      précédent. »
+  - id: LEGIARTI000006368167
+    article: décret n° 59-1569, article 4
+    en_vigueur: 1960-01-06
+    citation: >-
+      « L'institution prévue à l'article précédent confie les opérations de gestion du
+      régime de retraites à la caisse nationale de prévoyance qui tient, à cet effet, dans
+      ses écritures, une comptabilité distincte. Les modalités d'application de la présente
+      disposition sont déterminées par convention passée entre les deux organismes susvisés
+      et soumise à l'approbation du ministre des finances et des affaires économiques et du
+      ministre du travail. »
+  - id: LEGIARTI000006368168
+    article: décret n° 59-1569, article 5
+    en_vigueur: 1960-01-06
+    citation: >-
+      « L'institution prévue à l'article 3 pourra passer avec toute institution ou
+      association d'institutions de retraite poursuivant le même objet qu'elle-même, des
+      conventions tendant à régler la situation des personnels ayant accompli, ou qui
+      accompliront ultérieurement, des services en dehors des administrations de l'Etat. Les
+      conventions prévues au présent article devront, préalablement à leur application, être
+      approuvées par le ministre des finances et des affaires économiques et le ministre du
+      travail. »
   - {id: JORFTEXT000000486546, reference: "décret n° 59-1569, analyse du Journal officiel : articles 1er, 6 et 8, absents de LEGI", publie_le: 1960-01-06}
   - {id: JORFTEXT000000262782, reference: "arrêté du 17 février 1960, analyse du Journal officiel : articles 1er à 13 et 16 à 24, absents de LEGI", publie_le: 1960-03-01}
   - {id: JORFTEXT000000305990, reference: "décret n° 60-1019 du 19 septembre 1960 ajoutant un article 5 bis (limite d'âge, indemnité de licenciement, allocation de retraite), analyse seule", publie_le: 1960-09-24}
@@ -170,12 +199,55 @@ versions:
   statut: lue
   textes:
   - {id: LEGITEXT000006061718, reference: "décret n° 70-1277 du 23 décembre 1970 portant création de l'Ircantec", publie_le: 1970-12-30}
-  - {id: LEGIARTI000006271608, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 1973-04-01}
-  - {id: LEGIARTI000019515140, article: "décret n° 70-1277, article 12, paragraphes 1 et 2", en_vigueur: 2008-09-25}
-  - {id: LEGIARTI000036754937, article: "décret n° 70-1277, article 12, I à III", en_vigueur: 2018-03-31}
+  - id: LEGIARTI000006271608
+    article: décret n° 70-1277, article 12, paragraphes 1 et 2
+    en_vigueur: 1973-04-01
+    citation: >-
+      « Toutes dispositions contraires contenues dans le décret n° 70-1277 du 23 décembre
+      1970 sont annulées. Par. 1 - Les dispositions des décrets n° 51-1445 du 12 décembre
+      1951, n° 55-773 du 9 juin 1955, n° 59-1569 du 31 décembre 1959 et n° 61-451 du 18
+      avril 1961 modifiés sont annulées et remplacées par celles du présent décret sous les
+      réserves visées aux paragraphes suivants. Par. 2 - Les articles 2 et 7 (par. 1) du
+      présent décret relatifs à l'I.R.C.A.N.T.E.C. et aux assiettes de cotisations entreront
+      en vigueur à partir du 1er janvier 1971. »
+  - id: LEGIARTI000019515140
+    article: décret n° 70-1277, article 12, paragraphes 1 et 2
+    en_vigueur: 2008-09-25
+    citation: >-
+      « Paragraphe 3-Pour les collectivités locales qui ont été affiliées à un seul des deux
+      régimes institués par les décrets n° 51-1445 du 12 décembre 1951 et n° 59-1569 du 31
+      décembre 1959, le régime géré par l'I.R.C.A.N.T.E.C. s'appliquera de plein droit, à
+      compter de la date d'effet des articles 2 et 7 (par. 1) du présent décret, aux
+      catégories de personnel qui bénéficiaient de l'ancien régime complémentaire.
+      Paragraphe 4-Les dispositions du III de l'article 2 s'appliquent à compter du 1er
+      janvier 2018. »
+  - id: LEGIARTI000036754937
+    article: décret n° 70-1277, article 12, I à III
+    en_vigueur: 2018-03-31
+    citation: >-
+      « I-Les dispositions des décrets n° 51-1445 du 12 décembre 1951, n° 55-773 du 9 juin
+      1955, n° 59-1569 du 31 décembre 1959 et n° 61-451 du 18 avril 1961 modifiés sont
+      annulées et remplacées par celles du présent décret sous les réserves visées aux
+      paragraphes suivants. II-Les articles 2 et 7 du présent décret relatifs à
+      l'I.R.C.A.N.T.E.C. et aux assiettes de cotisations entreront en vigueur à partir du
+      1er janvier 1971. »
   - {id: LEGIARTI000006382664, article: "arrêté du 10 mars 1971, article 1er", en_vigueur: 1971-03-27, citation: "Avant transfert à l'I.R.C.A.N.T.E.C., le nombre de points attribués au 31 décembre 1970 au titre du régime institué par le décret n° 59-1569 du 31 décembre 1959 (I.G.R.A.N.T.E.) est majoré forfaitairement de 3,50 % sans versement de cotisations. Cette majoration prend effet du 1er janvier 1971"}
-  - {id: LEGIARTI000036755182, article: "arrêté du 30 décembre 1970, article 26", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000006773438, article: "décret n° 78-44 du 16 janvier 1978, article 1er", en_vigueur: 1978-01-18}
+  - id: LEGIARTI000036755182
+    article: arrêté du 30 décembre 1970, article 26
+    en_vigueur: 2018-03-31
+    citation: >-
+      « Toutefois, pour les services accomplis avant la date d'application des articles 2 et
+      6 du décret du 23 décembre 1970 (IRCANTEC), les validations des services passés seront
+      effectuées dans les conditions antérieurement fixées par : L'article 2 du décret n°
+      51-1445 du 12 décembre 1951 ; »
+  - id: LEGIARTI000006773438
+    article: décret n° 78-44 du 16 janvier 1978, article 1er
+    en_vigueur: 1978-01-18
+    citation: >-
+      « Les services accomplis avant le 1er janvier 1971 par les agents visés à l'article
+      1er du décret n° 70-1277 du 23 décembre 1970 susvisé sont validés suivant les règles
+      applicables aux ressortissants du régime institué par le décret n° 51-1445 du 12
+      décembre 1951 susvisé. »
   nee_de: LEGITEXT000006061718
   bornes:
     revenu.annee: [1971-01-01, null]

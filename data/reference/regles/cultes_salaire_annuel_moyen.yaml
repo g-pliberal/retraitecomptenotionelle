@@ -87,6 +87,12 @@ versions:
   - id: LEGIARTI000006744308
     article: code de la sécurité sociale, L. 721-6, rédaction du 23 décembre 1997 au 20 décembre 2005
     en_vigueur: 1997-12-23
+    citation: >-
+      « Les prestations afférentes aux périodes d'assurance antérieures au 1er janvier 1998
+      sont indiquées dans les conditions législatives et réglementaires en vigueur au 31
+      décembre 1997. Le minimum et le maximum mentionnés à l'article L. 721-6 dans sa
+      rédaction antérieure au 1er janvier 1998 sont revalorisés dans les conditions prévues
+      à l'article L. 351-11. »
   - id: LEGIARTI000006742805
     article: L. 382-27, rédaction du 20 décembre 2005 au 19 décembre 2008, qui reprend L. 721-6
     en_vigueur: 2005-12-20
@@ -125,9 +131,22 @@ versions:
   - id: LEGIARTI000006744304
     article: L. 721-3, rédaction du 23 décembre 1997 au 1er janvier 2002
     en_vigueur: 1997-12-23
+    citation: >-
+      « I. - Les charges résultant des dispositions de la présente section et de la section
+      4 sont couvertes par : 1° Des cotisations à la charge des assurés, assises sur une
+      base forfaitaire ou sur la pension mentionnée à l'article L. 721-9 ; 2° Des
+      cotisations à la charge des associations, des congrégations ou collectivités
+      religieuses dont relèvent les assurés, assises sur une base forfaitaire ; 3° Les
+      recettes résultant de l'application de l'article L. 134-14 ; »
   - id: LEGIARTI000006744308
     article: L. 721-6, rédaction du 23 décembre 1997 au 20 décembre 2005
     en_vigueur: 1997-12-23
+    citation: >-
+      « Les prestations afférentes aux périodes d'assurance antérieures au 1er janvier 1998
+      sont indiquées dans les conditions législatives et réglementaires en vigueur au 31
+      décembre 1997. Le minimum et le maximum mentionnés à l'article L. 721-6 dans sa
+      rédaction antérieure au 1er janvier 1998 sont revalorisés dans les conditions prévues
+      à l'article L. 351-11. »
   - id: JORFTEXT000000389402
     article: >-
       décret n° 98-490 du 17 juin 1998, articles 4, 5 et 12, qui récrivent R. 721-29 et
@@ -163,6 +182,9 @@ versions:
   - id: LEGIARTI000006752336
     article: la même, rédaction du 29 décembre 1999 au 1er novembre 2006, mot pour mot
     en_vigueur: 1999-12-29
+    citation: >-
+      « Le salaire annuel moyen mentionné à l'article R. 351-29 est déterminé en retenant la
+      base forfaitaire prévue à l'article R. 721-30. »
   - id: LEGIARTI000006749831
     article: R. 382-121, qui la reprend depuis le 1er novembre 2006
     en_vigueur: 2006-11-01
@@ -221,10 +243,14 @@ versions:
   - id: LEGIARTI000006752926
     article: R. 721-29, rédaction du 26 février 2004 au 1er novembre 2006, la base de l'assuré, dans les mêmes termes
     en_vigueur: 2004-02-26
+    citation: >-
+      « augmentée de la valeur de la garantie mensuelle de rémunération la plus élevée »
   - id: JORFARTI000002456069
     article: décret n° 2004-181 du 23 février 2004, article 1er, V et VI, qui récrivent R. 721-29 et R. 721-30
     en_vigueur: 2004-02-26
     publie_le: 2004-02-26
+    citation: >-
+      « augmentée de la valeur de la garantie mensuelle de rémunération la plus élevée »
   - id: JORFARTI000001248766
     article: loi n° 2000-37 du 19 janvier 2000, article 32, I
     en_vigueur: 2000-01-20
@@ -239,18 +265,34 @@ versions:
   - id: LEGIARTI000006744305
     article: L. 721-3, rédaction du 1er janvier 2002 au 20 décembre 2005, les deux cotisations « assises sur une base forfaitaire »
     en_vigueur: 2002-01-01
+    citation: >-
+      « 2° Des cotisations à la charge des associations, des congrégations ou collectivités
+      religieuses dont relèvent les assurés, assises sur une base forfaitaire ; 3° Les
+      recettes résultant de l'application de l'article L. 134-14 ; 4° Une contribution du
+      fonds institué par l'article L. 135-1 dans les conditions fixées par l'article L.
+      135-2 ; »
   - id: LEGIARTI000006752336
     article: R. 721-39-2, rédaction du 29 décembre 1999 au 1er novembre 2006
     en_vigueur: 1999-12-29
+    citation: >-
+      « Le salaire annuel moyen mentionné à l'article R. 351-29 est déterminé en retenant la
+      base forfaitaire prévue à l'article R. 721-30. »
   - id: LEGIARTI000006749796
     article: R. 382-90, qui reprend R. 721-30, clause transitoire comprise, depuis le 1er novembre 2006
     en_vigueur: 2006-11-01
+    citation: >-
+      « augmentée de la valeur de la garantie mensuelle de rémunération la plus élevée »
   - id: LEGIARTI000006749795
     article: R. 382-89, qui reprend R. 721-29, dans les mêmes termes
     en_vigueur: 2006-11-01
+    citation: >-
+      « augmentée de la valeur de la garantie mensuelle de rémunération la plus élevée »
   - id: LEGIARTI000006749831
     article: R. 382-121, la base de R. 382-90 au salaire annuel moyen
     en_vigueur: 2006-11-01
+    citation: >-
+      « Le salaire annuel moyen mentionné à l'article R. 351-29 est déterminé en retenant la
+      base forfaitaire prévue à l'article R. 382-90. »
   nee_de: LEGIARTI000006752066
   bornes:
     liquidation.date_effet: [1998-01-01, null]
@@ -302,6 +344,13 @@ versions:
   - id: LEGIARTI000006752926
     article: R. 721-29, rédaction du 26 février 2004 au 1er novembre 2006
     en_vigueur: 2004-02-26
+    citation: >-
+      « La base forfaitaire prévue au 1° du I de l'article L. 721-3 est égale, par mois, à
+      la valeur horaire du salaire minimum de croissance en vigueur, multipliée par le
+      nombre légal d'heures de travail mensuel en vigueur. A titre transitoire, du 1er
+      janvier 2002 jusqu'au 30 juin 2005, cette base est augmentée de la valeur de la
+      garantie mensuelle de rémunération la plus élevée prévue à l'article 32 de la loi n°
+      2000-37 du 19 janvier 2000 modifiée. »
   - id: LEGIARTI000006749795
     article: R. 382-89, en vigueur depuis le 1er novembre 2006, la base de l'assuré
     en_vigueur: 2006-11-01
@@ -319,12 +368,24 @@ versions:
   - id: LEGIARTI000006749831
     article: R. 382-121, en vigueur depuis le 1er novembre 2006
     en_vigueur: 2006-11-01
+    citation: >-
+      « Le salaire annuel moyen mentionné à l'article R. 351-29 est déterminé en retenant la
+      base forfaitaire prévue à l'article R. 382-90. »
   - id: LEGIARTI000006752336
     article: R. 721-39-2, rédaction du 29 décembre 1999 au 1er novembre 2006
     en_vigueur: 1999-12-29
+    citation: >-
+      « Le salaire annuel moyen mentionné à l'article R. 351-29 est déterminé en retenant la
+      base forfaitaire prévue à l'article R. 721-30. »
   - id: LEGIARTI000006744305
     article: L. 721-3, rédaction du 1er janvier 2002 au 20 décembre 2005
     en_vigueur: 2002-01-01
+    citation: >-
+      « 2° Des cotisations à la charge des associations, des congrégations ou collectivités
+      religieuses dont relèvent les assurés, assises sur une base forfaitaire ; 3° Les
+      recettes résultant de l'application de l'article L. 134-14 ; 4° Une contribution du
+      fonds institué par l'article L. 135-1 dans les conditions fixées par l'article L.
+      135-2 ; »
   - id: LEGIARTI000006742803
     article: L. 382-25, rédaction du 20 décembre 2005 au 14 juin 2018, qui reprend L. 721-3
     en_vigueur: 2005-12-20

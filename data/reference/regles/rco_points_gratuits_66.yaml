@@ -49,10 +49,31 @@ versions:
   textes:
   - {id: LEGIARTI000028498813, article: "code rural, L. 732-56, V et VI", en_vigueur: 2014-01-22, citation: "au moins égale à la durée requise par l'article L. 732-25 pour ouvrir droit à une pension à taux plein"}
   - {id: LEGIARTI000046806448, article: "code rural, L. 732-56, V et VI", en_vigueur: 2022-12-25, citation: "au moins égale à la durée requise par l'article L. 732-25 pour ouvrir droit à une pension à taux plein"}
-  - {id: LEGIARTI000028941346, article: "code rural, D. 732-151-1", en_vigueur: 2014-02-01}
+  - id: LEGIARTI000028941346
+    article: code rural, D. 732-151-1
+    en_vigueur: 2014-02-01
+    citation: >-
+      « Les personnes mentionnées au 2° du V de l'article L. 732-56 bénéficient du régime
+      d'assurance vieillesse complémentaire obligatoire à condition de justifier, à la date
+      d'effet de leur pension de retraite de base, de dix-sept années et demie d'assurance
+      au titre d'activités non salariées agricoles accomplies à titre exclusif ou principal.
+      »
   - {id: LEGIARTI000028941720, article: "code rural, D. 732-154-1", en_vigueur: 2014-02-01, citation: "66 points de retraite complémentaire obligatoire par an"}
-  - {id: LEGIARTI000028941700, article: "code rural, D. 732-154-2", en_vigueur: 2014-02-01}
-  - {id: LEGIARTI000028941729, article: "code rural, D. 732-154-3", en_vigueur: 2014-02-01}
+  - id: LEGIARTI000028941700
+    article: code rural, D. 732-154-2
+    en_vigueur: 2014-02-01
+    citation: >-
+      « 2° Les périodes d'assurance accomplies avant le 1er janvier 2011 en qualité d'aide
+      familial au sens de l'article L. 732-34 ; 3° Les périodes d'assurance accomplies avant
+      le 1er janvier 2009 en qualité de conjoint participant aux travaux au sens de
+      l'article L. 732-34 ; »
+  - id: LEGIARTI000028941729
+    article: code rural, D. 732-154-3
+    en_vigueur: 2014-02-01
+    citation: >-
+      « Il ne peut être attribué plus de dix-sept annuités de points de retraite
+      complémentaire obligatoire au titre des périodes mentionnées aux 1° à 4° de l'article
+      D. 732-154-2. »
   nee_de: LEGIARTI000028498813
   bornes:
     pension.echeance: [2014-02-01, 2023-09-01]
@@ -80,8 +101,29 @@ versions:
 - id: taux_plein
   statut: lue
   textes:
-  - {id: LEGIARTI000047453314, article: "code rural, L. 732-56, V et VI", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047961246, article: "code rural, D. 732-154-1", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047453314
+    article: code rural, L. 732-56, V et VI
+    en_vigueur: 2023-09-01
+    citation: >-
+      « V.-Bénéficient également du présent régime les personnes ayant, pour les périodes
+      antérieures au 1er janvier 2003, exercé à titre exclusif ou principal en qualité de
+      chef d'exploitation ou d'entreprise agricole lorsque l'assuré ne justifie pas d'une
+      durée minimale d'assurance à ce titre et les personnes ayant, pour les périodes
+      antérieures au 1er janvier 2011, exercé à titre exclusif ou principal en qualité
+      d'aide familial défini à l'article L. 732-34, en qualité de conjoint participant aux
+      travaux défini au même article L. 732-34 ou en qualité de collaborateur d'exploitation
+      ou d'entreprise agricole défini à l'article L. 732-35 dont la retraite servie à titre
+      personnel a pris effet : 1° Avant le 1er janvier 1997 et qui justifient d'un minimum
+      de périodes d'assurance au titre d'activités non salariées agricoles accomplies à
+      titre exclusif ou principal ; »
+  - id: LEGIARTI000047961246
+    article: code rural, D. 732-154-1
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Les personnes mentionnées au V de l'article L. 732-56 bénéficient de l'attribution
+      sans contrepartie de cotisation de 66 points de retraite complémentaire obligatoire
+      par an, pour tout ou partie des périodes d'assurance définies à l'article D. 732-154-2
+      dans la limite du nombre d'annuités fixé à l'article D. 732-154-3. »
   nee_de: LEGIARTI000047453314
   bornes:
     pension.echeance: [2023-09-01, 2026-01-01]
@@ -95,9 +137,38 @@ versions:
 - id: majorations_de_duree
   statut: lue
   textes:
-  - {id: LEGIARTI000051289591, article: "code rural, L. 732-56, V et VI", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000053365762, article: "code rural, D. 732-151-1", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000053365768, article: "code rural, D. 732-154-2", en_vigueur: 2026-01-01}
+  - id: LEGIARTI000051289591
+    article: code rural, L. 732-56, V et VI
+    en_vigueur: 2026-01-01
+    citation: >-
+      « V.-Bénéficient également du présent régime les personnes ayant, pour les périodes
+      antérieures au 1er janvier 2003, exercé à titre exclusif ou principal en qualité de
+      chef d'exploitation ou d'entreprise agricole lorsque l'assuré ne justifie pas d'une
+      durée minimale d'assurance à ce titre et les personnes ayant, pour les périodes
+      antérieures au 1er janvier 2011, exercé à titre exclusif ou principal en qualité
+      d'aide familial défini à l'article L. 722-7-2, en qualité de conjoint participant aux
+      travaux défini à l'article L. 732-34, dans sa rédaction antérieure à la loi n°
+      2025-199 du 28 février 2025 de financement de la sécurité sociale pour 2025, ou en
+      qualité de collaborateur d'exploitation ou d'entreprise agricole défini à l'article L.
+      732-35 dont la retraite servie à titre personnel a pris effet : 1° Avant le 1er
+      janvier 1997 et qui justifient d'un minimum de périodes d'assurance au titre
+      d'activités non salariées agricoles accomplies à titre exclusif ou principal ; »
+  - id: LEGIARTI000053365762
+    article: code rural, D. 732-151-1
+    en_vigueur: 2026-01-01
+    citation: >-
+      « I. - Les personnes mentionnées au 1° du V de l'article L. 732-56 bénéficient du
+      régime d'assurance vieillesse complémentaire obligatoire à condition de justifier, à
+      la date d'effet de leur pension de retraite de base, de trente-deux années et demie
+      d'assurance au titre d'activités non salariées agricoles accomplies à titre exclusif
+      ou principal. »
+  - id: LEGIARTI000053365768
+    article: code rural, D. 732-154-2
+    en_vigueur: 2026-01-01
+    citation: >-
+      « 2° Les périodes d'assurance accomplies avant le 1er janvier 2011 en qualité d'aide
+      familial au sens de l'article L. 732-34 dans sa rédaction antérieure à la loi n°
+      2025-199 du 28 février 2025 de financement de la sécurité sociale pour 2025 ; »
   nee_de: LEGIARTI000053365768
   bornes:
     pension.echeance: [2026-01-01, null]

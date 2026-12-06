@@ -52,18 +52,99 @@ versions:
 - id: calendrier_de_2008
   statut: lue
   textes:
-  - {id: LEGIARTI000019226006, article: "statut national, annexe 3, articles 9 et 45, I, rédaction du décret n° 2008-627", en_vigueur: 2008-06-30, publie_le: 2008-06-29}
-  - {id: LEGIARTI000020085612, article: "même annexe, mêmes articles", en_vigueur: 2009-01-01}
-  - {id: LEGIARTI000023733902, article: "même annexe, mêmes articles", en_vigueur: 2011-03-21}
-  - {id: LEGIARTI000024588157, article: "même annexe, mêmes articles", en_vigueur: 2011-09-26}
-  - {id: LEGIARTI000026950690, article: "même annexe, mêmes articles", en_vigueur: 2013-04-01}
-  - {id: LEGIARTI000029150159, article: "même annexe, articles 9 et 45, I, rédaction du décret n° 2014-698", en_vigueur: 2014-06-28, publie_le: 2014-06-27}
-  - {id: LEGIARTI000030058926, article: "même annexe, mêmes articles", en_vigueur: 2015-01-01}
-  - {id: LEGIARTI000031800065, article: "même annexe, mêmes articles", en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000029150204, article: "même annexe, articles 9, 9-1 et 45, I, rédaction pour les pensions prenant effet au 1er janvier 2017", en_vigueur: 2017-01-01, publie_le: 2014-06-27}
-  - {id: LEGIARTI000034764555, article: "même annexe, mêmes articles", en_vigueur: 2018-01-01}
-  - {id: LEGIARTI000036755043, article: "même annexe, mêmes articles", en_vigueur: 2018-03-31}
-  - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02}
+  - id: LEGIARTI000019226006
+    article: statut national, annexe 3, articles 9 et 45, I, rédaction du décret n° 2008-627
+    en_vigueur: 2008-06-30
+    publie_le: 2008-06-29
+    citation: >-
+      « est fixée à 151 trimestres pour les personnes remplissant les conditions définies à
+      l'article 16 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes
+      remplissant les conditions définies à l'article 16 ci-dessus postérieurement au 31
+      décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque
+      année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un
+      trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à
+      l'article 5 de la loi n° 2003-775 »
+  - id: LEGIARTI000020085612
+    article: même annexe, mêmes articles
+    en_vigueur: 2009-01-01
+    citation: >-
+      « est fixée à 151 trimestres pour les personnes remplissant les conditions définies à
+      l'article 16 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes
+      remplissant les conditions définies à l'article 16 ci-dessus postérieurement au 31
+      décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque
+      année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un
+      trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à
+      l'article 5 de la loi n° 2003-775 »
+  - id: LEGIARTI000023733902
+    article: même annexe, mêmes articles
+    en_vigueur: 2011-03-21
+    citation: >-
+      « est fixée à 151 trimestres pour les personnes remplissant les conditions définies à
+      l'article 16 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes
+      remplissant les conditions définies à l'article 16 ci-dessus postérieurement au 31
+      décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque
+      année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un
+      trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à
+      l'article 5 de la loi n° 2003-775 »
+  - id: LEGIARTI000024588157
+    article: même annexe, mêmes articles
+    en_vigueur: 2011-09-26
+    citation: >-
+      « est fixée à 151 trimestres pour les personnes remplissant les conditions définies à
+      l'article 16 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes
+      remplissant les conditions définies à l'article 16 ci-dessus postérieurement au 31
+      décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque
+      année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un
+      trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à
+      l'article 5 de la loi n° 2003-775 »
+  - id: LEGIARTI000026950690
+    article: même annexe, mêmes articles
+    en_vigueur: 2013-04-01
+    citation: >-
+      « est fixée à 151 trimestres pour les personnes remplissant les conditions définies à
+      l'article 16 entre le 1er juillet et le 31 décembre 2008 inclus. Pour les personnes
+      remplissant les conditions définies à l'article 16 ci-dessus postérieurement au 31
+      décembre 2008, elle augmente d'un trimestre au 1er janvier et au 1er juillet de chaque
+      année jusqu'au 1er juillet 2012 inclus, d'un trimestre au 1er décembre 2012, puis d'un
+      trimestre au 1er juillet de chaque année jusqu'à atteindre la durée maximum définie à
+      l'article 5 de la loi n° 2003-775 »
+  - id: LEGIARTI000029150159
+    article: même annexe, articles 9 et 45, I, rédaction du décret n° 2014-698
+    en_vigueur: 2014-06-28
+    publie_le: 2014-06-27
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
+  - id: LEGIARTI000030058926
+    article: même annexe, mêmes articles
+    en_vigueur: 2015-01-01
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
+  - id: LEGIARTI000031800065
+    article: même annexe, mêmes articles
+    en_vigueur: 2016-01-01
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
+  - id: LEGIARTI000029150204
+    article: même annexe, articles 9, 9-1 et 45, I, rédaction pour les pensions prenant effet au 1er janvier 2017
+    en_vigueur: 2017-01-01
+    publie_le: 2014-06-27
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
+  - id: LEGIARTI000034764555
+    article: même annexe, mêmes articles
+    en_vigueur: 2018-01-01
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
+  - id: LEGIARTI000036755043
+    article: même annexe, mêmes articles
+    en_vigueur: 2018-03-31
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
+  - id: LEGIARTI000038189976
+    article: même annexe, mêmes articles
+    en_vigueur: 2019-03-02
+    citation: >-
+      « jusqu'à atteindre la durée de 166 trimestres au 1er juillet 2018 »
   nee_de: LEGIARTI000019226006
   bornes:
     ouverture_du_droit: [2008-07-01, 2019-07-01]
@@ -107,7 +188,16 @@ versions:
   - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
   - {id: LEGIARTI000042597001, article: "même annexe, mêmes articles", en_vigueur: 2020-12-03, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
   - {id: LEGIARTI000047908882, article: "même annexe, mêmes articles", en_vigueur: 2023-09-01, citation: "A compter du 1er juillet 2019, elle est fixée à : 167 trimestres, pour les agents nés entre le 1er juillet 1959 et le 31 décembre 1960 ; 168 trimestres, pour les agents nés entre le 1er janvier 1961 et le 31 décembre 1963 ; 169 trimestres, pour les agents nés entre le 1er janvier 1964 et le 31 décembre 1966 ; 170 trimestres, pour les agents nés entre le 1er janvier 1967 et le 31 décembre 1969 ; 171 trimestres, pour les agents nés entre le 1er janvier 1970 et le 31 décembre 1972 ; 172 trimestres, pour les agents nés à partir du 1er janvier 1973"}
-  - {id: LEGIARTI000047909955, article: "même annexe, article 45, I bis et I ter, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30}
+  - id: LEGIARTI000047909955
+    article: même annexe, article 45, I bis et I ter, rédaction du décret n° 2023-692
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « I bis. - Pour les agents nés entre le 1er janvier 1963 et le 31 décembre 1972, les
+      dispositions du I s'appliquent en retranchant aux durées d'assurance minimale cotisées
+      définies au I : 1° Pour les agents nés en 1963, 1964, 1965, 1967, 1970, 1971 et 1972,
+      un trimestre supplémentaire ; 2° Pour les agents nés en 1966, 1968 et 1969, deux
+      trimestres supplémentaires. »
   nee_de: LEGIARTI000029150159
   bornes:
     ouverture_du_droit: [2019-07-01, 2025-01-01]

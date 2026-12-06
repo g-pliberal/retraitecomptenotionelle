@@ -388,8 +388,21 @@ versions:
 - id: regime_ferme
   statut: lue
   textes:
-  - {id: LEGIARTI000006781229, article: "décret n° 50-60, article 1er", en_vigueur: 1998-03-25}
-  - {id: LEGIARTI000006781236, article: "décret n° 50-60, article 6", en_vigueur: 1998-03-25}
+  - id: LEGIARTI000006781229
+    article: décret n° 50-60, article 1er
+    en_vigueur: 1998-03-25
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment
+      n'admet plus d'adhérent et ne perçoit plus de cotisation des affiliés »
+  - id: LEGIARTI000006781236
+    article: décret n° 50-60, article 6
+    en_vigueur: 1998-03-25
+    citation: >-
+      « Un règlement établi par la Caisse autonome nationale d'assurance vieillesse de
+      l'industrie et du commerce et approuvé par les ministres chargés de la sécurité
+      sociale, du budget et des petites et moyennes entreprises, du commerce et de
+      l'artisanat fixe les conditions de fonctionnement du régime, notamment celles dans
+      lesquelles les prestations continuent à être liquidées et versées. »
   - {id: LEGIARTI000006781237, article: "décret n° 50-60, article 6 bis", en_vigueur: 1998-03-25, citation: "en fonction de l'équilibre général du régime et dans la limite de l'évolution de l'indice des prix hors tabac"}
   - id: LEGIARTI000026885834
     article: "décret n° 50-60, article 6 bis (décret n° 2012-1520, article 3)"
@@ -402,7 +415,16 @@ versions:
       régime mentionné à l'article L. 611-1 du code de la sécurité sociale en fonction
       de l'équilibre général du régime et dans la limite du coefficient fixé à
       l'article L. 161-23-1 du même code. »
-  - {id: JORFARTI000001613833, article: "décret n° 97-1218 du 26 décembre 1997, R. 635-2 : gestion par l'Organic", publie_le: 1997-12-28}
+  - id: JORFARTI000001613833
+    article: 'décret n° 97-1218 du 26 décembre 1997, R. 635-2 : gestion par l''Organic'
+    publie_le: 1997-12-28
+    citation: >-
+      « Art. 1er. - A la sous-section 1 de la section 3 du chapitre V du titre III du livre
+      VI du code de la sécurité sociale, il est créé un article R. 635-2, ainsi rédigé : «
+      Art. R. 635-2. - La Caisse autonome de l'assurance vieillesse de l'industrie et du
+      commerce (ORGANIC) gère le régime d'assurance vieillesse complémentaire des
+      entrepreneurs du bâtiment organisé par le décret no 50-60 du 11 janvier 1950 modifié.
+      »
   - {id: JORFTEXT000000561630, article: "arrêté du 15 janvier 1999, approbation du règlement du régime (publié au Bulletin officiel)", publie_le: 1999-02-09}
   - {id: JORFTEXT000000391338, article: "arrêté du 6 avril 2001, modifications du règlement (articles 16 et 17, Bulletin officiel)", publie_le: 2001-04-28}
   - id: JORFARTI000001878905
@@ -421,7 +443,15 @@ versions:
       « La valeur du point de retraite est fixée chaque année à effet du 1er avril par
       le conseil d'administration de la caisse nationale du régime mentionné à
       l'article L. 611-1 »
-  - {id: LEGIARTI000037062054, article: "L. 635-1 CSS, rédaction en vigueur (la même phrase)", en_vigueur: 2018-06-14}
+  - id: LEGIARTI000037062054
+    article: L. 635-1 CSS, rédaction en vigueur (la même phrase)
+    en_vigueur: 2018-06-14
+    citation: >-
+      « Le régime complémentaire obligatoire d'assurance vieillesse du régime social des
+      indépendants assure le financement des pensions versées aux bénéficiaires du régime
+      d'assurance vieillesse complémentaire des entrepreneurs du bâtiment. La couverture des
+      charges est assurée par des cotisations calculées en application des articles L. 131-6
+      à L. 131-6-2 et L. 613-7. »
   - id: LEGIARTI000033728448
     article: "L. 635-1 CSS (loi n° 2016-1827, article 34)"
     en_vigueur: 2016-12-25

@@ -58,10 +58,38 @@ versions:
 - id: reglement_2013
   statut: lue
   textes:
-  - {id: LEGIARTI000025397326, article: "arrêté du 9 février 2012, règlement, articles 16 à 35", en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000054891949, article: "arrêté du 9 février 2012, règlement, article 17", en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000054892008, article: "arrêté du 9 février 2012, règlement, article 22", en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000054892280, article: "arrêté du 9 février 2012, règlement, article 41, II : rien après un versement unique", en_vigueur: 2013-01-01}
+  - id: LEGIARTI000025397326
+    article: arrêté du 9 février 2012, règlement, articles 16 à 35
+    en_vigueur: 2013-01-01
+    citation: >-
+      « RÈGLEMENT DU RÉGIME COMPLÉMENTAIRE D'ASSURANCE VIEILLESSE DES INDÉPENDANTS ARTISANS,
+      INDUSTRIELS ET COMMERÇANTS »
+  - id: LEGIARTI000054891949
+    article: arrêté du 9 février 2012, règlement, article 17
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Sous réserve que l'intéressé en fasse la demande dans les formes prévues à l'article
+      45 du présent règlement, le droit à pension de réversion dans le régime complémentaire
+      d'assurance vieillesse est ouvert sous les conditions suivantes : - avoir la qualité
+      de conjoint marié ou de conjoint divorcé de l'assuré décédé ; - avoir atteint l'âge
+      visé à l'article L. 353-1 du code de la sécurité sociale ; »
+  - id: LEGIARTI000054892008
+    article: arrêté du 9 février 2012, règlement, article 22
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Lorsque l'assuré est remarié après un divorce, la pension de réversion à laquelle il
+      est susceptible d'ouvrir droit à son décès, est partagée entre son conjoint survivant
+      et le ou les précédents conjoints divorcés au prorata de la durée respective de chaque
+      mariage, la durée de chaque mariage étant déterminée de date à date et arrondie au
+      nombre de mois inférieur. »
+  - id: LEGIARTI000054892280
+    article: 'arrêté du 9 février 2012, règlement, article 41, II : rien après un versement unique'
+    en_vigueur: 2013-01-01
+    citation: >-
+      « II. - Le versement forfaitaire unique visé aux articles 39 et 40 du présent
+      règlement, au titre de la pension d'assurance vieillesse complémentaire de l'assuré,
+      fait obstacle à l'attribution d'une pension de réversion dans le régime complémentaire
+      visé par le présent règlement. »
   nee_de: LEGIARTI000025397326
   bornes:
     conjoint.deces: [2013-01-01, 2021-01-01]
@@ -99,10 +127,42 @@ versions:
   - {reference: "circulaire Cnav n° 2021-4 du 25 janvier 2021, § 9", en_vigueur: 2021-01-01}
   - {reference: "circulaire Cnav n° 2024-07 du 16 janvier 2024, § 9", en_vigueur: 2024-01-01}
   - {reference: "circulaire Cnav n° 2026-01 du 5 janvier 2026, § 9", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000049779679, article: "arrêté du 9 février 2012, règlement, articles 16 à 35", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054896509, article: "arrêté du 9 février 2012, règlement, article 17", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054907403, article: "arrêté du 9 février 2012, règlement, article 41", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054892008, article: "arrêté du 9 février 2012, règlement, article 22", en_vigueur: 2013-01-01}
+  - id: LEGIARTI000049779679
+    article: arrêté du 9 février 2012, règlement, articles 16 à 35
+    en_vigueur: 2024-06-26
+    citation: >-
+      « RÈGLEMENT DU RÉGIME COMPLÉMENTAIRE D'ASSURANCE VIEILLESSE DES TRAVAILLEURS
+      INDEPENDANTS RELEVANT DES DISPOSITIONS DE L'ARTICLE L. 631-1 DU CODE DE LA SECURITE
+      SOCIALE »
+  - id: LEGIARTI000054896509
+    article: arrêté du 9 février 2012, règlement, article 17
+    en_vigueur: 2024-06-26
+    citation: >-
+      « - avoir atteint l'âge visé à l'article L. 353-1 du code de la sécurité sociale ; -
+      disposer de ressources, personnelles ou du ménage, n'excédant pas le plafond de
+      ressources fixé chaque année par décision l'instance délibérante mentionnée au
+      deuxième alinéa de l'article L. 612-2 du code de la sécurité sociale. »
+  - id: LEGIARTI000054907403
+    article: arrêté du 9 février 2012, règlement, article 41
+    en_vigueur: 2024-06-26
+    citation: >-
+      « I. - Lorsque le montant de la pension de conjoint survivant est composé, au total,
+      de moins de 40 points de retraite acquis, le service de la pension est remplacé par un
+      versement forfaitaire unique, dont le montant est égal au produit du nombre de points
+      de retraite en cause par la valeur du revenu de référence visé aux articles D. 635-7
+      et D. 635-9 du code de la sécurité sociale et au chapitre Ier du titre II du présent
+      règlement. »
+  - id: LEGIARTI000054892008
+    article: arrêté du 9 février 2012, règlement, article 22
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Lorsque le conjoint survivant et le ou les précédents conjoints divorcés ne
+      réunissent pas tous à la même date les conditions d'attribution de la pension de
+      réversion du régime complémentaire fixées par l'article 17, les parts de pension de
+      réversion qui leur sont respectivement dues sont déterminées lors de la liquidation
+      des droits du premier d'entre eux qui en fait la demande ; ces parts de pensions de
+      réversion sont ensuite liquidées au fur et à mesure que les intéressés justifient
+      qu'ils réunissent les conditions sus-rappelées. »
   - {id: LEGIARTI000049782878, article: "arrêté du 9 février 2012, règlement, articles 16 à 35", en_vigueur: 2025-01-01}
   - {id: LEGIARTI000052379026, article: "arrêté du 9 février 2012, règlement, articles 16 à 35", en_vigueur: 2027-01-01}
   bornes:

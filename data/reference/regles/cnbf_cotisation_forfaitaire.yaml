@@ -42,9 +42,35 @@ versions:
     citation: >-
       une « cotisation annuelle obligatoire pour tous les avocats [...] Elle peut être
       graduée suivant l'âge lors de la prestation de serment et l'ancienneté »
-  - {id: LEGIARTI000006752092, article: "code de la sécurité sociale, R. 723-16", en_vigueur: 1992-09-02}
-  - {id: LEGIARTI000006752394, article: "code de la sécurité sociale, R. 723-18", en_vigueur: 2004-12-30}
-  - {id: LEGIARTI000006744090, article: "code de la sécurité sociale, L. 723-5-1", en_vigueur: 2002-01-18}
+  - id: LEGIARTI000006752092
+    article: code de la sécurité sociale, R. 723-16
+    en_vigueur: 1992-09-02
+    citation: >-
+      « Le montant de la cotisation prévue au premier alinéa de l'article L. 723-5 est fixé,
+      chaque année , sur la proposition du conseil d'administration de la caisse nationale
+      des barreaux, par l'assemblée générale prévue à l'article R. 723-2, statuant à la
+      majorité des deux tiers des membres présents ou représentés. Dans le cas où cette
+      majorité n'est pas réunie, la cotisation est de plein droit égale à celle de l'année
+      précédente. »
+  - id: LEGIARTI000006752394
+    article: code de la sécurité sociale, R. 723-18
+    en_vigueur: 2004-12-30
+    citation: >-
+      « La cotisation prévue au premier alinéa de l'article L. 723-5 est due par tous les
+      avocats affiliés à la Caisse nationale des barreaux français. Son montant est fixé,
+      chaque année, sur proposition du conseil d'administration de la caisse, par
+      l'assemblée générale prévue à l'article R. 723-2, statuant à la majorité simple des
+      membres présents ou représentés. Dans le cas où cette majorité n'est pas réunie, la
+      cotisation est de plein droit égale à celle de l'année précédente. »
+  - id: LEGIARTI000006744090
+    article: code de la sécurité sociale, L. 723-5-1
+    en_vigueur: 2002-01-18
+    citation: >-
+      « Sont exonérées du paiement du quart de la cotisation forfaitaire mentionnée au
+      premier alinéa de l'article L. 723-5 les femmes ayant accouché durant l'année au titre
+      de laquelle ladite cotisation est appelée. La période ouvrant droit à exonération est
+      le trimestre civil au cours duquel survient l'accouchement. Les dispositions de
+      l'article L. 131-7 ne sont pas applicables à cette exonération. »
   nee_de: LEGIARTI000006744352
   bornes:
     revenu.annee: [1948-01-13, 2016-01-01]
@@ -64,10 +90,44 @@ versions:
 - id: baremes_publies
   statut: lue
   textes:
-  - {id: LEGIARTI000037063233, article: "code de la sécurité sociale, L. 652-7", en_vigueur: 2018-06-14}
-  - {id: LEGIARTI000051288997, article: "code de la sécurité sociale, L. 652-7", en_vigueur: 2026-01-01}
-  - {id: LEGIARTI000037063243, article: "code de la sécurité sociale, L. 652-4", en_vigueur: 2018-06-14}
-  - {id: LEGIARTI000038770146, article: "code de la sécurité sociale, R. 652-18", en_vigueur: 2019-07-08}
+  - id: LEGIARTI000037063233
+    article: code de la sécurité sociale, L. 652-7
+    en_vigueur: 2018-06-14
+    citation: >-
+      « La caisse instituée par l'article L. 652-1 perçoit, outre le montant des droits de
+      plaidoirie mentionnés à l'article L. 652-6, une cotisation annuelle obligatoire pour
+      tous les avocats, à l'exception de ceux qui en sont exonérés. Elle peut être graduée
+      suivant l'âge lors de la prestation de serment et l'ancienneté d'exercice depuis la
+      prestation de serment. »
+  - id: LEGIARTI000051288997
+    article: code de la sécurité sociale, L. 652-7
+    en_vigueur: 2026-01-01
+    citation: >-
+      « La caisse instituée par l'article L. 652-1 perçoit, outre le montant des droits de
+      plaidoirie mentionnés à l'article L. 652-6, une cotisation annuelle obligatoire pour
+      tous les avocats, à l'exception de ceux qui en sont exonérés. Elle peut être graduée
+      suivant l'âge lors de la prestation de serment et l'ancienneté d'exercice depuis la
+      prestation de serment. »
+  - id: LEGIARTI000037063243
+    article: code de la sécurité sociale, L. 652-4
+    en_vigueur: 2018-06-14
+    citation: >-
+      « Les délibérations de l'assemblée générale des délégués de la caisse nationale des
+      barreaux français fixant le montant de la cotisation prévue à l'article L. 652-7 et le
+      montant des retraites ne deviennent exécutoires que si, dans un délai déterminé à
+      compter du jour où leur texte a été communiqué aux autorités compétentes de l'Etat,
+      aucune de celles-ci n'a fait connaître qu'elle s'opposait à leur application. »
+  - id: LEGIARTI000038770146
+    article: code de la sécurité sociale, R. 652-18
+    en_vigueur: 2019-07-08
+    citation: >-
+      « La cotisation prévue au premier alinéa de l'article L. 652-7 et la cotisation prévue
+      au premier alinéa de l'article L. 652-9 sont dues par tous les avocats affiliés à la
+      Caisse nationale des barreaux français. Leurs montants respectifs sont fixés, chaque
+      année, sur proposition du conseil d'administration de la caisse, par l'assemblée
+      générale prévue à l'article R. 652-2, statuant à la majorité simple des membres
+      présents ou représentés. Dans le cas où cette majorité n'est pas réunie, le montant de
+      chacune de ces cotisations est de plein droit égal à celui de l'année précédente. »
   - id: LEGIARTI000037057467
     article: "code de la sécurité sociale, L. 652-8"
     en_vigueur: 2018-06-14

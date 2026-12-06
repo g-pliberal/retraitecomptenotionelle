@@ -33,26 +33,109 @@ versions:
 - id: loi_de_1987
   statut: lue
   textes:
-  - {id: LEGIARTI000006275326, article: "loi n° 87-563 du 17 juillet 1987, article 1er", en_vigueur: 1987-08-01}
+  - id: LEGIARTI000006275326
+    article: loi n° 87-563 du 17 juillet 1987, article 1er
+    en_vigueur: 1987-08-01
+    citation: >-
+      « Il est créé dans la collectivité territoriale de Saint-Pierre-et-Miquelon un régime
+      d'assurance vieillesse comportant une assurance vieillesse de base et la garantie de
+      prestations minimales de vieillesse. »
   - {id: LEGIARTI000006757149, article: "loi n° 87-563 du 17 juillet 1987, article 3", en_vigueur: 1987-08-01, citation: "les personnes exerçant une activité professionnelle salariée ou non salariée"}
   - {id: LEGIARTI000006757151, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 1987-08-01, citation: "automatiquement revalorisé à la même date et du même taux que le plafond des cotisations du régime général"}
-  - {id: LEGIARTI000006757152, article: "loi n° 87-563 du 17 juillet 1987, article 6", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757156, article: "loi n° 87-563 du 17 juillet 1987, article 9", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757158, article: "loi n° 87-563 du 17 juillet 1987, article 11", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757159, article: "loi n° 87-563 du 17 juillet 1987, article 12", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757161, article: "loi n° 87-563 du 17 juillet 1987, article 13", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006757171, article: "loi n° 87-563 du 17 juillet 1987, article 16", en_vigueur: 1987-08-01}
-  - {id: LEGIARTI000006774242, article: "décret n° 89-110 du 20 février 1989, article 7", en_vigueur: 1989-02-22}
+  - id: LEGIARTI000006757152
+    article: loi n° 87-563 du 17 juillet 1987, article 6
+    en_vigueur: 1987-08-01
+    citation: >-
+      « L'assurance vieillesse de base garantit une pension de retraite à l'assuré qui en
+      demande la liquidation à partir d'un âge déterminé. »
+  - id: LEGIARTI000006757156
+    article: loi n° 87-563 du 17 juillet 1987, article 9
+    en_vigueur: 1987-08-01
+    citation: >-
+      « Ordonnance 77-1102 du 26 septembre 1977 art. 7 alinéa 2 applicable aux titres Ier et
+      II de la présente loi. Les assurés ayant dépassé l'âge fixé en application du 1° de
+      l'article 11 bénéficient d'une majoration de leur durée d'assurance qui est fonction
+      du nombre d'années supplémentaires par rapport à cet âge. »
+  - id: LEGIARTI000006757158
+    article: loi n° 87-563 du 17 juillet 1987, article 11
+    en_vigueur: 1987-08-01
+    citation: >-
+      « 2° Les assurés reconnus inaptes au travail dans les conditions prévues par l'article
+      10 ; »
+  - id: LEGIARTI000006757159
+    article: loi n° 87-563 du 17 juillet 1987, article 12
+    en_vigueur: 1987-08-01
+    citation: >-
+      « Lorsque le montant de la pension est inférieur à un minimum, un versement
+      forfaitaire unique est substitué à la pension. »
+  - id: LEGIARTI000006757161
+    article: loi n° 87-563 du 17 juillet 1987, article 13
+    en_vigueur: 1987-08-01
+    citation: >-
+      « Ordonnance 77-1102 du 26 septembre 1977 art. 7 alinéa 2 applicable aux titres Ier et
+      II de la présente loi. »
+  - id: LEGIARTI000006757171
+    article: loi n° 87-563 du 17 juillet 1987, article 16
+    en_vigueur: 1987-08-01
+    citation: >-
+      « ordonnance 77-1102 du 26 septembre 1977 art. 7 alinéa 2 applicable aux titres Ier et
+      II de la présente loi. Décret 89-110 du 20 février 1989 art. 19 : pour la mise en
+      oeuvre du présent article, les articles R353-1, R353-3, R353-4, R353-5, R353-6,
+      R353-7, R353-8, R354-1, D171-1, D353-1, D355-1 du code de la sécurité sociale sont
+      applicables. »
+  - id: LEGIARTI000006774242
+    article: décret n° 89-110 du 20 février 1989, article 7
+    en_vigueur: 1989-02-22
+    citation: >-
+      « La référence au régime général figurant dans les articles R. 351-6 et R. 351-7 est
+      remplacée par la référence au régime local. Il appartient à la caisse de prévoyance
+      sociale de faire la demande prévue à l'article R. 351-38 du code de la sécurité
+      sociale auprès des autres régimes. »
   - {id: LEGIARTI000006774246, article: "décret n° 89-110 du 20 février 1989, article 8", en_vigueur: 1989-02-22, citation: "Pour toute période d'assurance comprise entre le 1er mai 1960 et le 31 juillet 1987, les revenus professionnels annuels pris en compte sont fixés forfaitairement à 97 000 F"}
   - {id: LEGIARTI000006774247, article: "décret n° 89-110 du 20 février 1989, article 9", en_vigueur: 1989-02-22, citation: "est abaissée à 108 trimestres pour les pensions dont l'entrée en jouissance intervient entre le 1er août 1987 et le 31 décembre 1987. Elle est égale à 110 trimestres au 1er janvier 1988 ; elle augmente ultérieurement de 4 trimestres par année civile"}
   - {id: LEGIARTI000006774248, article: "décret n° 89-110 du 20 février 1989, article 10", en_vigueur: 1989-02-22, citation: "deux mois de cotisations sur la base de 173 heures 1/3 de travail"}
-  - {id: LEGIARTI000006774252, article: "décret n° 89-110 du 20 février 1989, article 14", en_vigueur: 1989-02-22}
-  - {id: LEGIARTI000006771091, article: "décret n° 96-72 du 29 janvier 1996, article 1er", en_vigueur: 1996-01-31}
-  - {id: LEGIARTI000006771093, article: "décret n° 96-72 du 29 janvier 1996, article 3", en_vigueur: 1996-01-31}
+  - id: LEGIARTI000006774252
+    article: décret n° 89-110 du 20 février 1989, article 14
+    en_vigueur: 1989-02-22
+    citation: >-
+      « Pour la mise en oeuvre de l'article 12 de la loi du 17 juillet 1987 susvisée,
+      l'article R. 351-26 du code de la sécurité sociale est applicable sous les réserves
+      suivantes : 1° Le montant de 175 F au 1er juillet 1974 est remplacé par le montant de
+      632 F au 1er août 1987 ; 2° Les prestations en nature de l'assurance maladie
+      mentionnées au quatrième alinéa sont celles prévues par le régime d'assurance maladie
+      de Saint-Pierre-et-Miquelon ; 3° Les arrêtés mentionnés au cinquième alinéa sont ceux
+      pris en application de l'article 13 de la loi susvisée. »
+  - id: LEGIARTI000006771091
+    article: décret n° 96-72 du 29 janvier 1996, article 1er
+    en_vigueur: 1996-01-31
+    citation: >-
+      « La majoration de la durée d'assurance prévue au deuxième alinéa de l'article 9 de la
+      loi du 17 juillet 1987 susvisée est fixée à deux ans pour chaque enfant ayant été,
+      pendant au moins neuf ans avant son seizième anniversaire, élevé par l'assurée et à sa
+      charge ou à celle de son conjoint. »
+  - id: LEGIARTI000006771093
+    article: décret n° 96-72 du 29 janvier 1996, article 3
+    en_vigueur: 1996-01-31
+    citation: >-
+      « La majoration prévue à l'article 20 de la même loi est égale à 10 p. 100 du montant
+      de la pension lorsque le bénéficiaire de l'un ou l'autre sexe a élevé au moins trois
+      enfants dans les conditions prévues par l'article 1er du présent décret. Elle est due
+      à la date d'entrée en jouissance de la pension si les conditions d'attribution
+      mentionnées à l'alinéa précédent sont remplies à cette date. Dans le cas contraire,
+      elle est due à compter du premier jour du mois suivant la date à laquelle ces
+      conditions sont remplies. »
   - {id: JORFTEXT000000473617, reference: "arrêté du 12 septembre 1983 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon, article 6 (fac-similé du Journal officiel, p. 3060)", publie_le: 1983-10-09}
   - {id: JORFTEXT000000655536, reference: "arrêté du 20 mars 1984 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon (analyse du Journal officiel)", publie_le: 1984-03-30}
   - {id: JORFTEXT000000479787, reference: "arrêté du 11 juillet 1989 fixant le taux des cotisations au régime d'assurance vieillesse de Saint-Pierre-et-Miquelon (analyse du Journal officiel)", publie_le: 1989-08-05}
-  - {id: JORFARTI000002330312, reference: "arrêté du 29 janvier 1996 modifiant l'arrêté du 12 septembre 1983 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon, article 1er", publie_le: 1996-01-31}
+  - id: JORFARTI000002330312
+    reference: arrêté du 29 janvier 1996 modifiant l'arrêté du 12 septembre 1983 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon, article 1er
+    publie_le: 1996-01-31
+    citation: >-
+      « Art. 1er. - L'article 6 de l'arrêté du 12 septembre 1983 susvisé est rédigé comme
+      suit : << Art. 6. - Le taux des cotisations au régime d'assurance vieillesse de
+      Saint-Pierre-et-Miquelon est fixé à 5,5 p. 100 à la charge de l'employeur et à 5,5 p.
+      100 à la charge du salarié. A compter du 1er janvier 1998, le taux de cotisation
+      d'assurance vieillesse à la charge du salarié est fixé à 6 p. 100. >> »
   - {id: JORFARTI000002138276, reference: "arrêté du 24 septembre 1998 modifiant l'arrêté du 12 septembre 1983, article 1er (article 10 : non-salariés)", publie_le: 1998-10-17}
   nee_de: LEGIARTI000006275326
   bornes:
@@ -121,7 +204,18 @@ versions:
   - {id: LEGIARTI000030930367, article: "loi n° 87-563 du 17 juillet 1987, article 4", en_vigueur: 2015-07-25, citation: "A compter du 1er janvier 2026"}
   - {id: LEGIARTI000030930361, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 2015-07-25, citation: "40 ans pour les assurés nés avant 1956 ; 38 ans pour les assurés nés en 1956"}
   - {id: LEGIARTI000031825970, article: "décret n° 89-110 du 20 février 1989, article 38-3", en_vigueur: 2016-01-01}
-  - {id: LEGIARTI000034740766, article: "décret n° 2017-1000 du 10 mai 2017, article 3", en_vigueur: 2017-05-12}
+  - id: LEGIARTI000034740766
+    article: décret n° 2017-1000 du 10 mai 2017, article 3
+    en_vigueur: 2017-05-12
+    citation: >-
+      « I. - Les dispositions des paragraphes 2 et 3 de la sous-section 4 de la section 1 du
+      chapitre Ier du titre VI du livre Ier du code de la sécurité sociale (deuxième partie
+      : décrets en Conseil d'Etat) sont applicables à Saint-Pierre-et-Miquelon sous réserve
+      des adaptations suivantes : 1° L'article R. 161-16 n'est pas applicable ; 2° Au
+      premier alinéa de l'article R. 161-16-1, les mots : « par le titre IV du livre VII »
+      sont remplacés par les mots : « par le titre Ier du décret n° 10 mai 2017 du 10 mai
+      2017 relatif à l'assurance vieillesse-veuvage applicable à Saint-Pierre-et-Miquelon »
+      ; »
   nee_de: JORFTEXT000030920168
   bornes:
     liquidation.date_effet: [2016-07-01, 2023-09-01]
@@ -160,11 +254,53 @@ versions:
 - id: reforme_de_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000048697709, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 2023-12-28}
-  - {id: LEGIARTI000046454724, article: "loi n° 87-563 du 17 juillet 1987, article 4", en_vigueur: 2024-12-01}
-  - {id: LEGIARTI000051225413, article: "décret n° 2017-1000 du 10 mai 2017, article 6-2", en_vigueur: 2025-02-22}
-  - {id: LEGIARTI000051225415, article: "décret n° 2017-1000 du 10 mai 2017, article 6-3", en_vigueur: 2025-02-22}
-  - {id: LEGIARTI000051227223, article: "décret n° 2017-1000 du 10 mai 2017, article 7", en_vigueur: 2025-02-22}
+  - id: LEGIARTI000048697709
+    article: loi n° 87-563 du 17 juillet 1987, article 5
+    en_vigueur: 2023-12-28
+    citation: >-
+      « 2° Les dispositions du chapitre III du titre VII du livre Ier du code de la sécurité
+      sociale (partie législative), sous réserve des adaptations suivantes : a) Au premier
+      alinéa de l'article L. 173-1, les mots : " régime général " sont remplacés par les
+      mots : " régime de sécurité sociale applicable à Saint-Pierre-et-Miquelon " ; b) Au
+      premier alinéa de l'article L. 173-2, avant les mots : " et au 2° de l'article L.
+      611-1 ", sont insérés les mots : ", à l'article 1er de la loi n° 87-563 du 17 juillet
+      1987 " ; »
+  - id: LEGIARTI000046454724
+    article: loi n° 87-563 du 17 juillet 1987, article 4
+    en_vigueur: 2024-12-01
+    citation: >-
+      « Les dispositions de l'article L. 382-42 du code de la sécurité sociale sont
+      applicables. »
+  - id: LEGIARTI000051225413
+    article: décret n° 2017-1000 du 10 mai 2017, article 6-2
+    en_vigueur: 2025-02-22
+    citation: >-
+      « Les taux de cotisations mentionnés au 2° du IV de l'article 4 de la loi du 17
+      juillet 1987 susvisée sont fixés conformément aux dispositions suivantes : 1° Pour les
+      cotisations mentionnées au I de l'article 4 précité : RÉMUNÉRATIONS VERSÉES EMPLOYEUR
+      SALARIÉ Du 1er janvier au 31 décembre 2024 8,00 % 6,74 % Du 1er janvier au 31 décembre
+      2025 8,27 % 6,82 % 2° Pour les cotisations mentionnées au II de l'article 4 précité :
+      RÉMUNÉRATIONS VERSÉES EMPLOYEUR SALARIÉ Du 1er janvier au 31 décembre 2027 0,48 % 0,10
+      % Du 1er janvier au 31 décembre 2028 0,95 % 0,20 % Du 1er janvier au 31 décembre 2029
+      1,42 % 0,30 % »
+  - id: LEGIARTI000051225415
+    article: décret n° 2017-1000 du 10 mai 2017, article 6-3
+    en_vigueur: 2025-02-22
+    citation: >-
+      « Pour l'application du V de l'article 4 de la loi du 17 juillet 1987 susvisée, les
+      cotisations mentionnées au 1° du I de l'article sont majorées dans les conditions
+      suivantes : RÉMUNÉRATIONS VERSÉES EMPLOYEUR SALARIÉ A compter du 1er janvier 2025 0,10
+      % 0,10 % »
+  - id: LEGIARTI000051227223
+    article: décret n° 2017-1000 du 10 mai 2017, article 7
+    en_vigueur: 2025-02-22
+    citation: >-
+      « En application des dispositions prévues au h du 3° de l'article 5 de la loi n°
+      87-563 du 17 juillet 1987 portant réforme du régime d'assurance vieillesse applicable
+      à Saint-Pierre-et-Miquelon, l'âge prévu au 1° de l'article L. 351-8 du code de la
+      sécurité sociale est fixé à soixante-cinq ans pour les assurés qui : 1° Soit
+      bénéficient d'au moins un trimestre au titre de la majoration de durée d'assurance
+      prévue à l'article L. 351-4-1 du code de la sécurité sociale ; »
   nee_de: LEGIARTI000048697709
   bornes:
     liquidation.date_effet: [2023-09-01, 2026-03-01]
@@ -187,9 +323,36 @@ versions:
 - id: suspension_de_2026
   statut: lue
   textes:
-  - {id: LEGIARTI000053281072, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 2025-12-31}
-  - {id: LEGIARTI000054477924, article: "loi n° 87-563 du 17 juillet 1987, article 5", en_vigueur: 2026-07-23}
-  - {id: LEGIARTI000054978205, article: "décret n° 2017-1000 du 10 mai 2017, article 3", en_vigueur: 2026-10-14}
+  - id: LEGIARTI000053281072
+    article: loi n° 87-563 du 17 juillet 1987, article 5
+    en_vigueur: 2025-12-31
+    citation: >-
+      « 2° Les dispositions du chapitre III du titre VII du livre Ier du code de la sécurité
+      sociale (partie législative), sous réserve des adaptations suivantes : a) Au premier
+      alinéa de l'article L. 173-1, les mots : " régime général " sont remplacés par les
+      mots : " régime de sécurité sociale applicable à Saint-Pierre-et-Miquelon " ; b) Au
+      premier alinéa de l'article L. 173-2, avant les mots : " et au 2° de l'article L.
+      611-1 ", sont insérés les mots : ", à l'article 1er de la loi n° 87-563 du 17 juillet
+      1987 " ; »
+  - id: LEGIARTI000054477924
+    article: loi n° 87-563 du 17 juillet 1987, article 5
+    en_vigueur: 2026-07-23
+    citation: >-
+      « 2° Les dispositions du chapitre III du titre VII du livre Ier du code de la sécurité
+      sociale (partie législative), sous réserve des adaptations suivantes : a) Au premier
+      alinéa de l'article L. 173-1, les mots : " régime général " sont remplacés par les
+      mots : " régime de sécurité sociale applicable à Saint-Pierre-et-Miquelon " ; b) Au
+      premier alinéa de l'article L. 173-2, avant les mots : " et au 2° de l'article L.
+      611-1 ", sont insérés les mots : ", à l'article 1er de la loi n° 87-563 du 17 juillet
+      1987 " ; »
+  - id: LEGIARTI000054978205
+    article: décret n° 2017-1000 du 10 mai 2017, article 3
+    en_vigueur: 2026-10-14
+    citation: >-
+      « 2° Au premier alinéa de l'article R. 161-16-1, les mots : " par le titre IV du livre
+      VII " sont remplacés par les mots : " par le titre Ier du décret n° 10 mai 2017 du 10
+      mai 2017 relatif à l'assurance vieillesse-veuvage applicable à
+      Saint-Pierre-et-Miquelon " ; »
   nee_de: LEGIARTI000053281072
   bornes:
     liquidation.date_effet: [2026-03-01, null]

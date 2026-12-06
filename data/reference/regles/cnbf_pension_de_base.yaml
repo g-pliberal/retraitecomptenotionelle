@@ -247,7 +247,14 @@ versions:
       calculée en fonction du montant de l'allocation aux vieux travailleurs salariés
       [...] compte tenu de la durée d'assurance de l'assuré ou périodes assimilées dans
       la limite d'un maximum. »
-  - {id: LEGIARTI000006752986, article: "code de la sécurité sociale, R. 723-35", en_vigueur: 2001-06-22}
+  - id: LEGIARTI000006752986
+    article: code de la sécurité sociale, R. 723-35
+    en_vigueur: 2001-06-22
+    citation: >-
+      « Le droit à pension proportionnelle est acquis aux avocats et anciens avocats âgés de
+      soixante-cinq ans qui, lors de la cessation de leur activité professionnelle, survenue
+      postérieurement au 1er janvier 1959, comptaient quinze ans d'exercice de la profession
+      d'avocat . »
   nee_de: LEGIARTI000006744359
   bornes:
     liquidation.date_effet: [1992-01-01, 2004-01-01]
@@ -286,8 +293,20 @@ versions:
       L. 723-11. La fraction de l'allocation aux vieux travailleurs salariés est
       calculée proportionnellement au nombre de trimestres validés par la Caisse
       nationale des barreaux français. »
-  - {id: LEGIARTI000021667117, article: "code de la sécurité sociale, R. 723-37", en_vigueur: 2010-01-09}
-  - {id: LEGIARTI000006744360, article: "code de la sécurité sociale, L. 723-11", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000021667117
+    article: code de la sécurité sociale, R. 723-37
+    en_vigueur: 2010-01-09
+    citation: >-
+      « 2° Si ce nombre est inférieur à cent soixante et au moins égal à soixante, le
+      montant de la pension est celui fixé en application de l'article R. 723-43 calculé
+      proportionnellement au nombre de trimestres validés ; »
+  - id: LEGIARTI000006744360
+    article: code de la sécurité sociale, L. 723-11
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les assurés ne justifiant pas d'une durée d'assurance déterminée ont droit à une
+      fraction de l'allocation aux vieux travailleurs salariés mentionnée au chapitre Ier du
+      titre Ier du livre VIII en fonction de cette durée. »
   - {id: LEGIARTI000006752440, article: "code de la sécurité sociale, R. 723-43", en_vigueur: 2004-12-30, citation: "« Le montant de la pension de retraite est fixé par l'assemblée générale sur proposition du conseil d'administration. »"}
   - id: JORFARTI000001653736
     article: "décret n° 2004-1449 du 23 décembre 2004, article 4"
@@ -297,6 +316,10 @@ versions:
       garde les modalités d'avant 2004 à qui comptait au 31 décembre 2003 au moins
       cent soixante-neuf trimestres à la caisse et continue d'exercer, si elles lui
       sont plus favorables
+    citation: >-
+      « Pour l'exercice 2004, les majorations de retard sont celles prévues au troisième
+      alinéa de l'article R. 723-16-1 et au dernier alinéa de l'article R. 723-18 du code de
+      la sécurité sociale en vigueur au 31 décembre 2003. »
   nee_de: LEGIARTI000006744100
   bornes:
     liquidation.date_effet: [2004-01-01, 2010-07-02]
@@ -325,7 +348,13 @@ versions:
       soixante, [...] calculé proportionnellement au nombre de trimestres validés ;
       3° Si ce nombre est inférieur à soixante, il est fait application des
       dispositions de l'article L. 723-11. »
-  - {id: JORFARTI000022414909, article: "décret n° 2010-734 du 30 juin 2010, article 2", publie_le: 2010-07-01}
+  - id: JORFARTI000022414909
+    article: décret n° 2010-734 du 30 juin 2010, article 2
+    publie_le: 2010-07-01
+    citation: >-
+      « Aux 1° et 2° de l'article R. 723-37 du code de la sécurité sociale, les mots : «
+      cent soixante » sont remplacés par les mots : « la durée d'assurance telle qu'elle
+      résulte de l'application du deuxième alinéa de l'article L. 351-1 ». »
   nee_de: LEGIARTI000022417469
   bornes:
     liquidation.date_effet: [2010-07-02, 2017-01-01]
@@ -344,7 +373,16 @@ versions:
     change: >-
       abroge L. 723-11 ; « s'applique aux pensions prenant effet à compter du 1er
       janvier 2017 »
-  - {id: LEGIARTI000034596074, article: "code de la sécurité sociale, R. 723-37", en_vigueur: 2017-05-06}
+    citation: >-
+      « s'applique aux pensions prenant effet à compter du 1er janvier 2017 »
+  - id: LEGIARTI000034596074
+    article: code de la sécurité sociale, R. 723-37
+    en_vigueur: 2017-05-06
+    citation: >-
+      « 2° Si ce nombre est inférieur à la durée d'assurance telle qu'elle résulte de
+      l'application du deuxième alinéa de l'article L. 351-1 , le montant de la pension est
+      celui fixé en application de l'article R. 723-43 calculé proportionnellement au nombre
+      de trimestres validés. »
   - id: LEGIARTI000038770282
     article: "code de la sécurité sociale, R. 653-1"
     en_vigueur: 2019-07-08
@@ -353,7 +391,17 @@ versions:
       l'application du deuxième alinéa de l'article L. 351-1, le montant de la pension
       est celui fixé en application de l'article R. 653-7 calculé proportionnellement
       au nombre de trimestres validés. »
-  - {id: LEGIARTI000047961076, article: "code de la sécurité sociale, R. 653-7", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000047961076
+    article: code de la sécurité sociale, R. 653-7
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Le montant de la pension de retraite est fixé par l'assemblée générale sur
+      proposition du conseil d'administration. La pension de retraite servie aux
+      bénéficiaires de la pension pour invalidité permanente prévue à l'article R. 653-22 ne
+      peut être inférieure à la moitié du montant fixé par l'assemblée générale en
+      application des dispositions du premier alinéa. Le montant de la pension de vieillesse
+      mentionnée à l'article L. 161-22-1-1 est, le cas échéant, fixé conformément au premier
+      alinéa. »
   nee_de: JORFARTI000033680703
   bornes:
     liquidation.date_effet: [2017-01-01, null]

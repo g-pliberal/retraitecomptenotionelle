@@ -174,8 +174,25 @@ versions:
 - id: arrete_de_1970
   statut: lue
   textes:
-  - {id: LEGIARTI000006368109, article: "décret n° 70-1277 du 23 décembre 1970, article 2 : l'institution « constituée, pour l'application du présent décret », le 1er janvier 1971, jour où le régime remplace l'IPACTE et l'IGRANTE", en_vigueur: 1971-01-01}
-  - {id: LEGIARTI000006381606, article: "arrêté du 30 décembre 1970, article 16", en_vigueur: 1971-02-09, publie_le: 1971-02-09}
+  - id: LEGIARTI000006368109
+    article: 'décret n° 70-1277 du 23 décembre 1970, article 2 : l''institution « constituée, pour l''application du présent décret », le 1er janvier 1971, jour où le régime remplace l''IPACTE et l''IGRANTE'
+    en_vigueur: 1971-01-01
+    citation: >-
+      « Cette institution, dénommée Institution de retraite complémentaire des agents non
+      titulaires de l'Etat et des collectivités publiques (I.R.C.A.N.T.E.C.), se substitue à
+      compter de la date prévue à l'article 12 aux institutions créées par les décrets n°
+      51-1445 du 12 décembre 1951 et n° 59-1569 du 31 décembre 1959. »
+  - id: LEGIARTI000006381606
+    article: arrêté du 30 décembre 1970, article 16
+    en_vigueur: 1971-02-09
+    publie_le: 1971-02-09
+    citation: >-
+      « Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction ci-après : AGES COEFFICIENTS AGES COEFFICIENTS 55 ans 0,43 60 ans 0,78 56
+      ans 0,50 61 ans 0,83 57 ans 0,57 62 ans 0,88 58 ans 0,64 63 ans 0,92 59 ans 0,71 64
+      ans 0,96 Toutefois, ce coefficient de réduction n'est pas applicable : 1° Dans le cas
+      d'une inaptitude au travail reconnue entre soixante et soixante-cinq ans par la
+      sécurité sociale. »
   - {id: JORFTEXT000000833718, article: "arrêté du 30 décembre 1970, qui annule et remplace les arrêtés de l'IPACTE et de l'IGRANTE (analyse du Journal officiel)", en_vigueur: 1971-02-09, publie_le: 1971-02-09}
   nee_de: LEGIARTI000006368109
   bornes:
@@ -275,7 +292,14 @@ versions:
 - id: travailleurs_manuels_1977
   statut: lue
   textes:
-  - {id: LEGIARTI000006381608, article: "arrêté du 30 décembre 1970, article 16, rédaction du 26 juillet 1977", en_vigueur: 1977-07-26}
+  - id: LEGIARTI000006381608
+    article: arrêté du 30 décembre 1970, article 16, rédaction du 26 juillet 1977
+    en_vigueur: 1977-07-26
+    citation: >-
+      « 4° Aux travailleurs manuels et mères de famille qui bénéficient d'une pension de
+      vieillesse du régime général de sécurité sociale entre soixante et soixante-cinq ans
+      dans les conditions prévues par la loi n° 75-1279 du 30 décembre 1975 et par le décret
+      n° 76-404 du 10 mai 1976. »
   nee_de: LEGIARTI000006381608
   bornes:
     liquidation.date_effet: [1977-07-26, 1978-09-30]
@@ -302,7 +326,16 @@ versions:
 - id: femmes_de_la_loi_de_1977
   statut: lue
   textes:
-  - {id: LEGIARTI000006381609, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 20 septembre 1978", en_vigueur: 1978-09-30}
+  - id: LEGIARTI000006381609
+    article: arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 20 septembre 1978
+    en_vigueur: 1978-09-30
+    citation: >-
+      « Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction ci-après : AGES COEFFICIENTS AGES COEFFICIENTS 55 ans 0,43 60 ans 0,78 56
+      ans 0,50 61 ans 0,83 57 ans 0,57 62 ans 0,88 58 ans 0,64 63 ans 0,92 59 ans 0,71 64
+      ans 0,96 Toutefois, ce coefficient de réduction n'est pas applicable : 1° Dans le cas
+      d'une inaptitude au travail reconnue entre soixante et soixante-cinq ans par la
+      sécurité sociale. »
   - {id: JORFTEXT000000861183, article: "arrêté du 20 septembre 1978 relatif aux modalités de fonctionnement du régime (titre au Journal officiel)", en_vigueur: 1978-09-30, publie_le: 1978-09-30}
   - {id: JORFTEXT000000522844, article: "loi n° 77-774 du 12 juillet 1977 (analyse du Journal officiel ; le texte de son article 1er, qui modifie L. 332, n'est pas dans l'index)", en_vigueur: 1977-07-13, publie_le: 1977-07-13, citation: "TENDANT A ACCORDER AUX FEMMES ASSUREES AU REGIME GENERAL DE SECURITE SOCIALE,ATTEIGNANT L'AGE DE 60 ANS,LA PENSION DE VIEILLESSE AU TAUX NORMALEMENT APPLICABLE A 65 ANS"}
   - {id: LEGIARTI000006760658, article: "décret n° 45-0179 du 29 décembre 1945, article 70-2, c), qui dit la femme de la loi du 12 juillet 1977", en_vigueur: 1978-03-16, citation: "c) Des femmes assurées mentionnées au huitième alinéa de l'article L. 332 du code de la sécurité sociale qui réunissent trente-sept ans et demi d'assurance dans le régime général ou dans ce régime et celui des salariés agricoles : Lorsque la pension prend effet à une date comprise dans la période du 1er janvier au 31 décembre 1978 et qu'à cette date l'intéressée a atteint l'âge de soixante-trois ans ; Lorsque la pension prend effet à une date postérieure au 31 décembre 1978 et qu'à cette date l'intéressée a atteint l'âge de soixante ans."}
@@ -340,13 +373,29 @@ versions:
   textes:
   - {id: LEGIARTI000006381610, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 26 juillet 1983, son 6°, a) et b)", en_vigueur: 1983-08-31, citation: "6° a) A compter du 1er juillet 1982 aux agents visés aux articles L. 351-16 et L. 351-17 du code du travail remplissant les conditions fixées par l'article 9, alinéa 2, de l'ordonnance du 26 mars 1982 susvisée ; b) A compter du 1er juillet 1982, aux anciens agents remplissant les conditions fixées par l'article 9, alinéa 3, de l'ordonnance du 26 mars 1982 susvisée"}
   - {id: JORFTEXT000000837384, article: "arrêté du 26 juillet 1983 : le coefficient « n'est plus applicable, à compter du 01-07-1982 » aux bénéficiaires de l'ordonnance n° 82-270 du 26 mars 1982 (analyse du Journal officiel)", en_vigueur: 1983-08-31, publie_le: 1983-08-31}
-  - {id: LEGIARTI000006381609, article: "arrêté du 30 décembre 1970, article 16, rédaction de 1978, sa table et son 5°", en_vigueur: 1978-09-30}
+  - id: LEGIARTI000006381609
+    article: arrêté du 30 décembre 1970, article 16, rédaction de 1978, sa table et son 5°
+    en_vigueur: 1978-09-30
+    citation: >-
+      « Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction ci-après : AGES COEFFICIENTS AGES COEFFICIENTS 55 ans 0,43 60 ans 0,78 56
+      ans 0,50 61 ans 0,83 57 ans 0,57 62 ans 0,88 58 ans 0,64 63 ans 0,92 59 ans 0,71 64
+      ans 0,96 Toutefois, ce coefficient de réduction n'est pas applicable : 1° Dans le cas
+      d'une inaptitude au travail reconnue entre soixante et soixante-cinq ans par la
+      sécurité sociale. »
   - {id: LEGIARTI000006275868, article: "ordonnance n° 82-270 du 26 mars 1982, article 9, que le 6° a) et b) nomme ; LEGI l'imprime en un seul paragraphe, de trois phrases", en_vigueur: 1982-07-01, citation: "Les dispositions de la présente ordonnance entreront en vigueur le 1er avril 1983. Toutefois, les personnels visés aux articles L. 351-16 et L. 351-17 du code du travail, âgés d'au moins soixante-trois ans et justifiant d'une durée d'assurance de 150 trimestres, bénéficient, dès le 1er juillet 1982, du taux plein défini à l'article 1er de la présente ordonnance. En outre, à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les assurés, âgés d'au moins soixante ans et inscrits comme demandeur d'emploi à la date du 1er février 1982, peuvent bénéficier des dispositions de l'article L. 332 b du code de la sécurité sociale sans avoir à satisfaire aux conditions posées par l'article L. 333, dès lors qu'ils justifient, dans le régime général ou dans ce régime et un ou plusieurs autres régimes obligatoires de base, d'une durée d'assurance au moins égale à quarante trimestres."}
   - {id: LEGIARTI000006763435, article: "décret n° 82-628 du 21 juillet 1982, article 13 : la durée du 6° a), tous régimes de base", en_vigueur: 1982-07-23, citation: "La durée d'assurance dont doivent justifier les personnels visés à l'article 9, deuxième alinéa, de l'ordonnance du 26 mars 1982 susvisée pour bénéficier, dès le 1er juillet 1982, du taux plein peut avoir été accomplie dans le régime général ou dans ce régime et un ou plusieurs autres régimes de base obligatoires."}
   - {id: LEGIARTI000006759661, article: "ordonnance n° 82-270 du 26 mars 1982, rapport au Président de la République : la durée de la réforme, puis qui sont les « personnels »", en_vigueur: 1983-04-01, citation: "une durée d'assurance d'au moins 150 trimestres obtenue en totalisant les périodes cotisées et assimilées dans un ou plusieurs régimes de base quels qu'ils soient […] elle entrera en vigueur, selon des modalités spécifiques, dès le 1er juillet 1982 pour les agents non titulaires de l'Etat, des collectivités locales, des établissements et entreprises publiques qui n'ont pas accès actuellement au dispositif de la garantie de ressources"}
   - {id: LEGIARTI000006763436, article: "décret n° 82-628 du 21 juillet 1982, article 14 : qui est l'assuré du 6° b)", en_vigueur: 1982-07-23, citation: "Les dispositions du troisième alinéa de l'article 9 de l'ordonnance n° 82-270 du 26 mars 1982 s'appliquent aux assurés qui sont en situation de chômage constaté à la date d'entrée en jouissance de leur pension et qui étaient inscrits comme demandeur d'emploi à la date du 1er février 1982."}
   - {id: JORFTEXT000000654120, article: "arrêté du 27 janvier 1983, qui écrit ces exonérations dans l'article 16 (analyse du Journal officiel ; son texte, et le rectificatif du 12 mars 1983, ne sont pas dans l'index)", en_vigueur: 1983-02-05, publie_le: 1983-02-05, citation: "RECT. JO DU 12-03-1983 P756 MODIFICATION DE L'ART. 16 (AL. 2) DE L'ARRETE DU 30-12-1970. […] EST LIQUIDEE,SANS COEFFICIENT DE REDUCTION AVANT 65 ANS,AU BENEFICE DES ASSURES AYANT 63 ANS ET 150 TRIMESTRES D'ASSURANCE ET DES ASSURES DEMANDEURS D'EMPLOI A LA DATE DU 01-02-1982 AYANT 40 TRIMESTRES D'ASSURANCE (A COMPTER DU 01-07-1982),AU BENEFICE DES ASSURES TITULAIRES,AU TITRE DU REGIME GENERAL (OU AGRICOLE) DE SECURITE SOCIALE,D'UNE PENSION A TAUX PLEIN (A COMPTER DU 01-04-1983) ET ENFIN AUX AGENTS EN CESSATION ANTICIPEE D'ACTIVITE."}
-  - {id: LEGIARTI000006760658, article: "décret n° 45-0179 du 29 décembre 1945, article 70-2, c), la femme de la loi du 12 juillet 1977 (version femmes_de_la_loi_de_1977)", en_vigueur: 1978-03-16}
+  - id: LEGIARTI000006760658
+    article: décret n° 45-0179 du 29 décembre 1945, article 70-2, c), la femme de la loi du 12 juillet 1977 (version femmes_de_la_loi_de_1977)
+    en_vigueur: 1978-03-16
+    citation: >-
+      « Lorsque la pension prend effet à une date postérieure au 31 décembre 1978 et qu'à
+      cette date l'intéressée a atteint l'âge de soixante ans. Toutefois, pour les pensions
+      prenant effet avant le 1er juillet 1977, la durée d'assurance prévue au a est portée à
+      quarante-trois ans. »
   nee_de: LEGIARTI000006381610
   bornes:
     liquidation.date_effet: [1982-07-01, 1983-04-01]
@@ -389,7 +438,16 @@ versions:
   - {id: LEGIARTI000006381610, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 26 juillet 1983, son 6° c) et son II", en_vigueur: 1983-08-31, citation: "c) A compter du 1er avril 1983, aux agents ou anciens agents justifiant d'une durée d'assurance susceptible de les faire bénéficier au titre du régime général ou du régime d'assurances sociales agricoles d'une pension au taux plein dans les conditions définies par l'article L. 331 du code de la sécurité sociale"}
   - {id: JORFTEXT000000837384, article: "arrêté du 26 juillet 1983 : « et à compter du 01-04-1983, aux agents susceptibles de bénéficier à 60 ans d'une pension à taux plein au titre du régime général ou de celui des assurances sociales agricoles » (analyse du Journal officiel)", en_vigueur: 1983-08-31, publie_le: 1983-08-31}
   - {id: JORFTEXT000000654120, article: "arrêté du 27 janvier 1983, qui écrit le premier l'exonération au taux plein dans l'article 16 : « AU BENEFICE DES ASSURES TITULAIRES,AU TITRE DU REGIME GENERAL (OU AGRICOLE) DE SECURITE SOCIALE,D'UNE PENSION A TAUX PLEIN (A COMPTER DU 01-04-1983) » (analyse du Journal officiel ; le II n'y est pas)", en_vigueur: 1983-02-05, publie_le: 1983-02-05}
-  - {id: LEGIARTI000006381609, article: "arrêté du 30 décembre 1970, article 16, rédaction de 1978, sa table", en_vigueur: 1978-09-30}
+  - id: LEGIARTI000006381609
+    article: arrêté du 30 décembre 1970, article 16, rédaction de 1978, sa table
+    en_vigueur: 1978-09-30
+    citation: >-
+      « Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction ci-après : AGES COEFFICIENTS AGES COEFFICIENTS 55 ans 0,43 60 ans 0,78 56
+      ans 0,50 61 ans 0,83 57 ans 0,57 62 ans 0,88 58 ans 0,64 63 ans 0,92 59 ans 0,71 64
+      ans 0,96 Toutefois, ce coefficient de réduction n'est pas applicable : 1° Dans le cas
+      d'une inaptitude au travail reconnue entre soixante et soixante-cinq ans par la
+      sécurité sociale. »
   - {id: LEGIARTI000006275868, article: "ordonnance n° 82-270 du 26 mars 1982, article 9, deuxième phrase : le 6° a), sans terme (version ordonnance_du_26_mars_1982)", en_vigueur: 1982-07-01, citation: "Toutefois, les personnels visés aux articles L. 351-16 et L. 351-17 du code du travail, âgés d'au moins soixante-trois ans et justifiant d'une durée d'assurance de 150 trimestres, bénéficient, dès le 1er juillet 1982, du taux plein défini à l'article 1er de la présente ordonnance."}
   - {id: LEGIARTI000006763435, article: "décret n° 82-628 du 21 juillet 1982, article 13 : la durée du 6° a), tous régimes de base (version ordonnance_du_26_mars_1982)", en_vigueur: 1982-07-23, citation: "La durée d'assurance dont doivent justifier les personnels visés à l'article 9, deuxième alinéa, de l'ordonnance du 26 mars 1982 susvisée pour bénéficier, dès le 1er juillet 1982, du taux plein peut avoir été accomplie dans le régime général ou dans ce régime et un ou plusieurs autres régimes de base obligatoires."}
   nee_de: LEGIARTI000006381610
@@ -431,10 +489,23 @@ versions:
 - id: escalier_au_trimestre_1983
   statut: lue
   textes:
-  - {id: LEGIARTI000006381610, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 26 juillet 1983", en_vigueur: 1983-08-31}
+  - id: LEGIARTI000006381610
+    article: arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 26 juillet 1983
+    en_vigueur: 1983-08-31
+    citation: >-
+      « En cas de prise de retraite entre soixante ans et soixante-deux ans, le coefficient
+      applicable à soixante ans, soit 0,78, est majoré de 0,012 5 par trimestre écoulé entre
+      l'âge de soixante ans et l'âge atteint lors de la liquidation de la retraite ; »
   - {id: JORFTEXT000000837384, article: "arrêté du 26 juillet 1983 : les coefficients de réduction « variant selon l'âge de liquidation et fixés désormais par trimestre » (analyse du Journal officiel)", en_vigueur: 1983-08-31, publie_le: 1983-08-31}
   - {id: LEGIARTI000006381611, article: "arrêté du 30 décembre 1970, article 16, rédaction du 2 octobre 1990, en vigueur jusqu'au 1er janvier 2004 : le 6° a), mot pour mot celui de 1983", en_vigueur: 1990-10-02, citation: "6° a) A compter du 1er juillet 1982 aux agents visés aux articles L. 351-16 et L. 351-17 du code du travail remplissant les conditions fixées par l'article 9, alinéa 2, de l'ordonnance du 26 mars 1982 susvisée"}
-  - {id: LEGIARTI000006763435, article: "décret n° 82-628 du 21 juillet 1982, article 13 : la durée du 6° a), tous régimes de base (version ordonnance_du_26_mars_1982)", en_vigueur: 1982-07-23}
+  - id: LEGIARTI000006763435
+    article: 'décret n° 82-628 du 21 juillet 1982, article 13 : la durée du 6° a), tous régimes de base (version ordonnance_du_26_mars_1982)'
+    en_vigueur: 1982-07-23
+    citation: >-
+      « La durée d'assurance dont doivent justifier les personnels visés à l'article 9,
+      deuxième alinéa, de l'ordonnance du 26 mars 1982 susvisée pour bénéficier, dès le 1er
+      juillet 1982, du taux plein peut avoir été accomplie dans le régime général ou dans ce
+      régime et un ou plusieurs autres régimes de base obligatoires. »
   - {id: JORFARTI000002450292, article: "arrêté du 26 décembre 2003 (JORFTEXT000000246821), publié au Journal officiel du 30 décembre 2003, article 3, III : il récrit le a du 6° du paragraphe 1 de l'article 16 de l'arrêté du 30 décembre 1970", en_vigueur: 2004-01-01, publie_le: 2003-12-30, citation: "III. - Le a du 6° du paragraphe 1 est rédigé ainsi qu'il suit : « a) Aux agents et anciens agents admis à faire liquider leur retraite au régime général en application de l'article L. 351-1-1 du code de la sécurité sociale ; »"}
   - {id: JORFARTI000001472523, article: "arrêté du 26 décembre 2003, article 7 : l'entrée en vigueur de l'arrêté, donc le terme du 6° a) de 1982 au 31 décembre 2003", en_vigueur: 2004-01-01, publie_le: 2003-12-30, citation: "Les dispositions du présent arrêté entrent en vigueur le 1er janvier 2004."}
   nee_de: LEGIARTI000006381610
@@ -484,7 +555,18 @@ versions:
 - id: retraite_anticipee_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006381612, article: "arrêté du 30 décembre 1970, article 16, rédaction du 1er janvier 2004", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006381612
+    article: arrêté du 30 décembre 1970, article 16, rédaction du 1er janvier 2004
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Paragraphe 2. Les agents ou anciens agents âgés de soixante à soixante-cinq ans à la
+      date d'effet de la liquidation de leur allocation et justifiant d'une durée
+      d'assurance inférieure à celle déterminée en application du troisième alinéa de
+      l'article L. 351-1 du code de la sécurité sociale peuvent également faire liquider
+      leur retraite par anticipation. Dans ce cas, le total des points de retraite est
+      affecté des coefficients de réduction prévus au paragraphe 1 en assimilant à l'âge de
+      soixante-cinq ans l'âge auquel l'intéressé aurait effectivement accompli la durée
+      d'assurance fixée en application de l'article L. 351-1 précité »
   - {id: JORFARTI000002450292, article: "arrêté du 26 décembre 2003 (JORFTEXT000000246821), publié au Journal officiel du 30 décembre 2003, article 3, III : il récrit le a du 6° du paragraphe 1 de l'article 16 de l'arrêté du 30 décembre 1970", en_vigueur: 2004-01-01, publie_le: 2003-12-30, citation: "III. - Le a du 6° du paragraphe 1 est rédigé ainsi qu'il suit : « a) Aux agents et anciens agents admis à faire liquider leur retraite au régime général en application de l'article L. 351-1-1 du code de la sécurité sociale ; »"}
   - {id: JORFARTI000001472523, article: "arrêté du 26 décembre 2003, article 7 : l'entrée en vigueur de l'arrêté, donc le terme du 6° a) de 1982 au 31 décembre 2003", en_vigueur: 2004-01-01, publie_le: 2003-12-30, citation: "Les dispositions du présent arrêté entrent en vigueur le 1er janvier 2004."}
   nee_de: LEGIARTI000006381612
@@ -567,7 +649,24 @@ versions:
 - id: handicapes_a_l_age_legal_2018
   statut: lue
   textes:
-  - {id: LEGIARTI000036755233, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 29 mars 2018", en_vigueur: 2018-03-31}
+  - id: LEGIARTI000036755233
+    article: arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 29 mars 2018
+    en_vigueur: 2018-03-31
+    citation: >-
+      « 3° Aux personnes qui bénéficient d'une pension de vieillesse à taux plein du régime
+      général de sécurité sociale ou du régime agricole des assurances sociales à l'âge de
+      soixante-cinq ans, à savoir : a) Les agents et anciens agents visés au 1 bis de
+      l'article L. 351-8 du code de la sécurité sociale ayant interrompu leur activité
+      professionnelle en raison de leur qualité d'aidant familial telle que définie à
+      l'article L. 245-12 du code de l'action sociale et des familles ; b) (abrogé) c) Les
+      agents et anciens agents qui ont apporté une aide effective à leur enfant bénéficiaire
+      de l'élément de la prestation relevant du 1° de l'article L. 245-3 du code de l'action
+      sociale et des familles, visés au III de l'article 20 de la loi n° 2010-1330 du 9
+      novembre 2010 ou au III de l'article 21 de la loi n° 2010-1330 du 9 novembre 2010 ; d)
+      Les agents et anciens agents nés entre le 1er juillet 1951 et le 31 décembre 1955
+      inclus ayant eu ou élevé au moins trois enfants, visés au IV de l'article 20 de la loi
+      n° 2010-1330 du 9 novembre 2010 ou au IV de l'article 21 de la loi n° 2010-1330 du 9
+      novembre 2010. »
   - {id: JORFTEXT000036750696, article: "arrêté du 29 mars 2018 portant modification de l'arrêté du 30 décembre 1970 (titre au Journal officiel)", en_vigueur: 2018-03-31, publie_le: 2018-03-30}
   nee_de: LEGIARTI000036755233
   bornes:
@@ -595,7 +694,24 @@ versions:
 - id: compte_de_prevention_2018
   statut: lue
   textes:
-  - {id: LEGIARTI000037845437, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 18 décembre 2018", en_vigueur: 2018-12-21}
+  - id: LEGIARTI000037845437
+    article: arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 18 décembre 2018
+    en_vigueur: 2018-12-21
+    citation: >-
+      « 3° Aux personnes qui bénéficient d'une pension de vieillesse à taux plein du régime
+      général de sécurité sociale ou du régime agricole des assurances sociales à l'âge de
+      soixante-cinq ans, à savoir : a) Les agents et anciens agents visés au 1 bis de
+      l'article L. 351-8 du code de la sécurité sociale ayant interrompu leur activité
+      professionnelle en raison de leur qualité d'aidant familial telle que définie à
+      l'article L. 245-12 du code de l'action sociale et des familles ; b) (abrogé) c) Les
+      agents et anciens agents qui ont apporté une aide effective à leur enfant bénéficiaire
+      de l'élément de la prestation relevant du 1° de l'article L. 245-3 du code de l'action
+      sociale et des familles, visés au III de l'article 20 de la loi n° 2010-1330 du 9
+      novembre 2010 ou au III de l'article 21 de la loi n° 2010-1330 du 9 novembre 2010 ; d)
+      Les agents et anciens agents nés entre le 1er juillet 1951 et le 31 décembre 1955
+      inclus ayant eu ou élevé au moins trois enfants, visés au IV de l'article 20 de la loi
+      n° 2010-1330 du 9 novembre 2010 ou au IV de l'article 21 de la loi n° 2010-1330 du 9
+      novembre 2010. »
   - {id: JORFTEXT000037833127, article: "arrêté du 18 décembre 2018 portant modification de l'arrêté du 30 décembre 1970 (titre au Journal officiel)", en_vigueur: 2018-12-21, publie_le: 2018-12-20}
   nee_de: LEGIARTI000037845437
   bornes:
@@ -622,7 +738,14 @@ versions:
 - id: ancres_fixes_2023
   statut: lue
   textes:
-  - {id: LEGIARTI000048065521, article: "arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 11 septembre 2023", en_vigueur: 2023-09-14}
+  - id: LEGIARTI000048065521
+    article: arrêté du 30 décembre 1970, article 16, rédaction de l'arrêté du 11 septembre 2023
+    en_vigueur: 2023-09-14
+    citation: >-
+      « En cas de liquidation de la retraite entre l'âge de 64 ans et l'âge prévu au 1° de
+      l'article L. 351-8 susvisé, le coefficient applicable à 64 ans, soit 0,88, est majoré
+      de 0,01 par trimestre écoulé entre 64 ans et l'âge atteint lors de la liquidation de
+      la retraite. »
   - {id: JORFTEXT000048063234, article: "arrêté du 11 septembre 2023 portant modification de l'arrêté du 30 décembre 1970 (titre au Journal officiel)", en_vigueur: 2023-09-14, publie_le: 2023-09-13}
   nee_de: LEGIARTI000048065521
   bornes:

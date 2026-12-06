@@ -53,11 +53,49 @@ versions:
 - id: majoration_2008
   statut: lue
   textes:
-  - {id: JORFARTI000017881377, article: "décret n° 2008-47, article 1er (article 13-1 III du règlement)", en_vigueur: 2008-07-01}
-  - {id: JORFARTI000017881429, article: "décret n° 2008-47, article 3 (entrée en vigueur au 1er juillet 2008)", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000019108313, article: "décret n° 2008-639, article 13 III", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000054622824, article: "décret n° 2008-639, article 13 III", en_vigueur: 2026-08-07}
-  - {id: LEGIARTI000054622839, article: "décret n° 2008-639, article 9 (les seules bonifications)", en_vigueur: 2026-08-07}
+  - id: JORFARTI000017881377
+    article: décret n° 2008-47, article 1er (article 13-1 III du règlement)
+    en_vigueur: 2008-07-01
+    citation: >-
+      « « I. ― La durée des services et bonifications nécessaire à l'obtention du
+      pourcentage maximum de la pension mentionné au 1 de l'article 13 ci-dessus est fixée à
+      151 trimestres pour les personnes remplissant les conditions définies aux articles 7 à
+      10-1 ci-dessus entre le 1er juillet et le 31 décembre 2008 inclus. »
+  - id: JORFARTI000017881429
+    article: décret n° 2008-47, article 3 (entrée en vigueur au 1er juillet 2008)
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Le présent décret entre en vigueur le 1er juillet 2008, à l'exception des b du 5°,
+      12°, 13° et 15° de l'article 1er. »
+  - id: LEGIARTI000019108313
+    article: décret n° 2008-639, article 13 III
+    en_vigueur: 2008-07-01
+    citation: >-
+      « 2° Une année civile ne peut compter pour plus de quatre trimestres, sous réserve des
+      majorations de durée de services et des bonifications prévues par le présent
+      règlement. »
+  - id: LEGIARTI000054622824
+    article: décret n° 2008-639, article 13 III
+    en_vigueur: 2026-08-07
+    citation: >-
+      « II. – Lorsque la durée d'assurance, définie au III ci-après, est supérieure au
+      nombre de trimestres nécessaires pour obtenir le pourcentage maximum de la pension
+      mentionné à l'article 12, sans être inférieure à cent soixante trimestres, et que
+      l'agent a atteint l'âge mentionné au premier alinéa de l'article L. 161-17-2 du code
+      de la sécurité sociale, un coefficient de majoration s'applique au montant de la
+      pension calculée en application de l'article 12. Le nombre de trimestres pris en
+      compte pour ce calcul est égal, à la date de liquidation de la pension, au nombre de
+      trimestres d'assurance au sens du III ci-après, cotisés et effectués après le 1er
+      juillet 2008, au-delà de l'âge mentionné au premier alinéa de l'article L. 161-17-2 du
+      code de la sécurité sociale et en sus du nombre de trimestres mentionné à l'alinéa
+      précédent. »
+  - id: LEGIARTI000054622839
+    article: décret n° 2008-639, article 9 (les seules bonifications)
+    en_vigueur: 2026-08-07
+    citation: >-
+      « Les bonifications prévues au présent 2° sont prises en compte dès lors que la
+      pension rémunère au moins quinze années de services effectifs. Elles sont prises en
+      compte sans condition de durée pour les agents réformés. »
   nee_de: JORFARTI000017881377
   bornes:
     liquidation.date_effet: [2008-07-01, null]

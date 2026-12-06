@@ -158,7 +158,13 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006791972, article: "code des pensions de retraite des marins, R. 2", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "Le droit à pension d'ancienneté est acquis lorsque se trouve remplie la double condition de cinquante ans d'âge et de vingt-cinq années de services accomplis dans les conditions indiquées aux articles L. 10 à L. 13 et R. 6 à R. 10"}
-  - {id: LEGIARTI000006791883, article: "même code, L. 4", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - id: LEGIARTI000006791883
+    article: même code, L. 4
+    en_vigueur: 1968-03-31
+    publie_le: 1968-03-31
+    citation: >-
+      « Le droit à pension d'ancienneté est acquis lorsque se trouvent remplies des
+      conditions déterminées d'âge et de durée de services. »
   - {id: LEGIARTI000006791989, article: "même code, R. 13", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "La pension d'ancienneté dont le marin demande la liquidation avant l'âge de cinquante-cinq ans est égale, par année de service, à 2 % du salaire annuel défini à l'article R. 11, sans que le nombre des annuités liquidables puisse dépasser vingt-cinq"}
   nee_de: LEGIARTI000006791972
   bornes:
@@ -195,14 +201,77 @@ versions:
 - id: levee_a_cinquante_deux_ans_et_demi
   statut: lue
   textes:
-  - {id: LEGIARTI000006791990, article: "code des pensions de retraite des marins, R. 13, rédaction du décret n° 85-1159", en_vigueur: 1985-11-07, publie_le: 1985-11-07}
+  - id: LEGIARTI000006791990
+    article: code des pensions de retraite des marins, R. 13, rédaction du décret n° 85-1159
+    en_vigueur: 1985-11-07
+    publie_le: 1985-11-07
+    citation: >-
+      « Le maximum des annuités liquidables dans les pensions d'ancienneté est fixé à
+      trente-sept annuités et demie. Il peut être porté à quarante annuités du chef des
+      bonifications prévues aux articles L. 11-1° et R. 6. En outre, le maximum des annuités
+      liquidables dans les pensions d'ancienneté dont la liquidation est demandée avant
+      cinquante-cinq ans est fixé à vingt-cinq annuités. Ce maximum n'est toutefois pas
+      applicable : a) Dans le cas de pension liquidée dans les conditions prévues aux
+      articles L. 6 et R. 4 ; b) Dans le cas de pension liquidée au profit d'un marin âgé
+      d'au moins cinquante-deux ans et demi, réunissant trente-sept annuités et demie de
+      services »
   - {id: JORFTEXT000000872716, article: "décret n° 85-1159 du 5 novembre 1985 modifiant l'article R. 13 en ce qui concerne le calcul des pensions liquidées avant l'âge de 55 ans : « ils doivent être âgés d'au moins 52 ans et demi et justifier de 37 annuités et demie de services » (analyse du Journal officiel)", en_vigueur: 1985-11-07, publie_le: 1985-11-07}
-  - {id: LEGIARTI000006791972, article: "même code, R. 2", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000006791883, article: "même code, L. 4, jusqu'au 30 novembre 2010", en_vigueur: 1968-03-31}
-  - {id: LEGIARTI000023079263, article: "code des transports, L. 5552-4, rédaction de l'ordonnance n° 2010-1307 du 28 octobre 2010, qui reprend le premier alinéa de L. 4", en_vigueur: 2010-12-01}
-  - {id: LEGIARTI000023079261, article: "code des transports, L. 5552-5, qui reprend son deuxième alinéa", en_vigueur: 2010-12-01}
-  - {id: LEGIARTI000023654328, article: "même article, qui y ajoute la suspension de la pension du marin qui reprend la navigation", en_vigueur: 2010-12-01}
-  - {id: LEGIARTI000023079221, article: "code des transports, L. 5552-19 : la pension, « dans la limite d'un maximum d'annuités » fixé par décret en Conseil d'Etat", en_vigueur: 2010-12-01}
+  - id: LEGIARTI000006791972
+    article: même code, R. 2
+    en_vigueur: 1968-03-31
+    citation: >-
+      « Le droit à pension d'ancienneté est acquis lorsque se trouve remplie la double
+      condition de cinquante ans d'âge et de vingt-cinq années de services accomplis dans
+      les conditions indiquées aux articles L. 10 à L. 13 et R. 6 à R. 10. L'âge d'entrée en
+      jouissance de la pension, prévu au deuxième alinéa de l'article L. 4, est fixé à
+      cinquante-cinq ans. »
+  - id: LEGIARTI000006791883
+    article: même code, L. 4, jusqu'au 30 novembre 2010
+    en_vigueur: 1968-03-31
+    citation: >-
+      « Le droit à pension d'ancienneté est acquis lorsque se trouvent remplies des
+      conditions déterminées d'âge et de durée de services. Toutefois, si le marin continue,
+      après l'âge normal d'ouverture du droit à pension, à naviguer ou à accomplir des
+      services valables pour la pension, l'entrée en jouissance de celle-ci est reportée
+      jusqu'à un âge fixé par voie réglementaire ou jusqu'à la cessation de l'activité si
+      celle-ci est antérieure à cet âge. »
+  - id: LEGIARTI000023079263
+    article: code des transports, L. 5552-4, rédaction de l'ordonnance n° 2010-1307 du 28 octobre 2010, qui reprend le premier alinéa de L. 4
+    en_vigueur: 2010-12-01
+    citation: >-
+      « Le droit à pension d'ancienneté est acquis lorsque se trouvent remplies des
+      conditions d'âge et de durée de services fixées par décret en Conseil d'Etat. »
+  - id: LEGIARTI000023079261
+    article: code des transports, L. 5552-5, qui reprend son deuxième alinéa
+    en_vigueur: 2010-12-01
+    citation: >-
+      « Si le marin continue, après l'âge d'ouverture du droit à pension, à naviguer ou à
+      accomplir des services entrant en compte pour la pension, l'entrée en jouissance de
+      celle-ci est reportée jusqu'à la date de cessation de l'activité et au plus tard à un
+      âge fixé par décret en Conseil d'Etat. »
+  - id: LEGIARTI000023654328
+    article: même article, qui y ajoute la suspension de la pension du marin qui reprend la navigation
+    en_vigueur: 2010-12-01
+    citation: >-
+      « Si le marin continue, après l'âge d'ouverture du droit à pension, à naviguer ou à
+      accomplir des services entrant en compte pour la pension, l'entrée en jouissance de
+      celle-ci est reportée jusqu'à la date de cessation de l'activité et au plus tard à un
+      âge fixé par décret en Conseil d'Etat. En cas de reprise de l'une de ces activités
+      après liquidation de la pension, celle-ci est suspendue jusqu'à la date ou l'âge
+      mentionnés au premier alinéa. »
+  - id: LEGIARTI000023079221
+    article: 'code des transports, L. 5552-19 : la pension, « dans la limite d''un maximum d''annuités » fixé par décret en Conseil d''Etat'
+    en_vigueur: 2010-12-01
+    citation: >-
+      « Le montant de la pension d'ancienneté, proportionnelle ou spéciale, est égal, par
+      année de service, à un pourcentage du salaire forfaitaire annuel mentionné à l'article
+      L. 5553-5, correspondant, sous réserve d'un abattement au-delà d'un plafond, à la
+      catégorie dans laquelle se trouvait le marin pendant une période déterminée, dans la
+      limite d'un maximum d'annuités. Ce pourcentage, cet abattement, ce plafond, cette
+      période et ce maximum sont fixés par décret en Conseil d'Etat. Lorsque leur montant
+      est inférieur au minimum fixé par le décret en Conseil d'Etat mentionné à l'article L.
+      351-9 du code de la sécurité sociale, le versement forfaitaire unique prévu par cette
+      disposition s'applique. »
   nee_de: LEGIARTI000006791990
   bornes:
     liquidation.date_effet: [1985-11-07, null]

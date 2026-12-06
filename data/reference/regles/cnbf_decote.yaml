@@ -20,7 +20,14 @@ versions:
 - id: avant_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006752984, article: "code de la sécurité sociale, R. 723-35", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006752984
+    article: code de la sécurité sociale, R. 723-35
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le droit à pension proportionnelle est acquis aux avocats et anciens avocats âgés de
+      soixante-cinq ans qui, lors de la cessation de leur activité professionnelle, survenue
+      postérieurement au 1er janvier 1959, comptaient vingt ans d'exercice de la profession
+      d'avocat . »
   bornes:
     liquidation.date_effet: [null, 2004-01-01]
   contenu:
@@ -42,7 +49,12 @@ versions:
       l'article L. 723-10-1. Le plus petit de ces nombres est pris en considération.
       Le coefficient de minoration est égal à 1,25 % par trimestre manquant dans la
       limite de vingt trimestres. »
-  - {id: LEGIARTI000006744100, article: "code de la sécurité sociale, L. 723-10-1, I", en_vigueur: 2004-01-01}
+  - id: LEGIARTI000006744100
+    article: code de la sécurité sociale, L. 723-10-1, I
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - La liquidation de la pension peut être demandée à partir de l'âge prévu au
+      premier alinéa de l'article L. 351-1. »
   nee_de: LEGIARTI000006744100
   bornes:
     liquidation.date_effet: [2004-01-01, 2011-06-03]
@@ -52,9 +64,48 @@ versions:
 - id: loi_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000024113046, article: "code de la sécurité sociale, R. 723-38", en_vigueur: 2011-06-03}
-  - {id: LEGIARTI000038770285, article: "code de la sécurité sociale, R. 653-2", en_vigueur: 2019-07-08}
-  - {id: LEGIARTI000047633285, article: "code de la sécurité sociale, R. 653-2", en_vigueur: 2023-09-01}
+  - id: LEGIARTI000024113046
+    article: code de la sécurité sociale, R. 723-38
+    en_vigueur: 2011-06-03
+    citation: >-
+      « La réduction prévue au troisième alinéa du I de l'article L. 723-10-1 est fonction
+      soit du nombre de trimestres correspondant à la durée séparant l'âge auquel la pension
+      de retraite prend effet du soixante-cinquième anniversaire s'ils remplissent les
+      conditions prévues au 1° bis ou au 1° ter de l'article L. 351-8 ou aux III ou IV de
+      l'article 20 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites
+      ou, dans le cas contraire, de l'âge prévu au 1° de l'article L. 351-8, soit du nombre
+      de trimestres supplémentaires qui serait nécessaire, à la date d'effet de la pension
+      de retraite, pour relever du deuxième alinéa du I de l'article L. 723-10-1. Le plus
+      petit de ces nombres est pris en considération. Le coefficient de minoration est égal
+      à 1,25 % par trimestre manquant dans la limite de vingt trimestres. »
+  - id: LEGIARTI000038770285
+    article: code de la sécurité sociale, R. 653-2
+    en_vigueur: 2019-07-08
+    citation: >-
+      « La réduction prévue au troisième alinéa du I de l'article L. 653-2 est fonction soit
+      du nombre de trimestres correspondant à la durée séparant l'âge auquel la pension de
+      retraite prend effet du soixante-cinquième anniversaire s'ils remplissent les
+      conditions prévues au 1° bis ou au 1° ter de l'article L. 351-8 ou aux III ou IV de
+      l'article 20 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites
+      ou, dans le cas contraire, de l'âge prévu au 1° de l'article L. 351-8, soit du nombre
+      de trimestres supplémentaires qui serait nécessaire, à la date d'effet de la pension
+      de retraite, pour relever du deuxième alinéa du I de l'article L. 653-2. Le plus petit
+      de ces nombres est pris en considération. Le coefficient de minoration est égal à 1,25
+      % par trimestre manquant dans la limite de vingt trimestres. »
+  - id: LEGIARTI000047633285
+    article: code de la sécurité sociale, R. 653-2
+    en_vigueur: 2023-09-01
+    citation: >-
+      « La réduction prévue au troisième alinéa du I de l'article L. 653-2 est fonction soit
+      du nombre de trimestres correspondant à la durée séparant l'âge auquel la pension de
+      retraite prend effet du soixante-cinquième anniversaire s'ils remplissent les
+      conditions prévues au 1° bis ou au 2° de l'article L. 351-8 ou aux III ou IV de
+      l'article 20 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites
+      ou, dans le cas contraire, de l'âge prévu au 1° de l'article L. 351-8, soit du nombre
+      de trimestres supplémentaires qui serait nécessaire, à la date d'effet de la pension
+      de retraite, pour relever du deuxième alinéa du I de l'article L. 653-2. Le plus petit
+      de ces nombres est pris en considération. Le coefficient de minoration est égal à 1,25
+      % par trimestre manquant dans la limite de vingt trimestres. »
   nee_de: LEGIARTI000024113046
   bornes:
     liquidation.date_effet: [2011-06-03, null]

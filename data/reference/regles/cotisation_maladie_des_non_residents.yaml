@@ -41,7 +41,13 @@ versions:
   vise: pensions_servies
   textes:
   - {id: LEGIARTI000037950374, article: "L. 160-3 du code de la sécurité sociale", en_vigueur: 2019-07-01, citation: "lorsque la France est exclusivement compétente"}
-  - {id: LEGIARTI000048683656, article: "L. 131-9 du code de la sécurité sociale", en_vigueur: 2023-12-28}
+  - id: LEGIARTI000048683656
+    article: L. 131-9 du code de la sécurité sociale
+    en_vigueur: 2023-12-28
+    citation: >-
+      « sont applicables aux personnes qui ne remplissent pas les conditions de résidence
+      définies à l'article L. 136-1 et qui bénéficient à titre obligatoire de la prise en
+      charge de leurs frais de santé en application de l'article L. 160-1 »
   - id: LEGIARTI000037456300
     article: D. 242-8 du code de la sécurité sociale
     en_vigueur: 2018-09-30

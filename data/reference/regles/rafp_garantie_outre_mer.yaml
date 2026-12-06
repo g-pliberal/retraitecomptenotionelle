@@ -47,8 +47,24 @@ versions:
   - {id: LEGIARTI000053548472, article: "loi n° 2003-775, article 76 bis, II et IV", en_vigueur: 2026-02-21, citation: "après application du barème actuariel du régime"}
   - {id: LEGIARTI000050003428, article: "décret n° 2024-839, article 1er", en_vigueur: 2024-07-18, citation: "en activité au 1er janvier 2024"}
   - {id: LEGIARTI000050003431, article: "décret n° 2024-839, article 2", en_vigueur: 2024-07-18, citation: "en activité au 1er janvier 2024"}
-  - {id: LEGIARTI000053218448, article: "décret n° 2024-839, article 2", en_vigueur: 2025-12-28}
-  - {id: LEGIARTI000050003435, article: "décret n° 2024-839, article 3", en_vigueur: 2024-07-18}
+  - id: LEGIARTI000053218448
+    article: décret n° 2024-839, article 2
+    en_vigueur: 2025-12-28
+    citation: >-
+      « 2° Vérifie le respect des conditions d'éligibilité à la garantie prévues au II de
+      l'article 76 bis de la loi du 21 août 2003 susvisée et, le cas échéant, procède au
+      calcul du montant de la cotisation supplémentaire unique de l'Etat prévue au même
+      article ; »
+  - id: LEGIARTI000050003435
+    article: décret n° 2024-839, article 3
+    en_vigueur: 2024-07-18
+    citation: >-
+      « Le Service des retraites de l'Etat vérifie l'éligibilité des pensionnés du code des
+      pensions militaires d'invalidité et des victimes de guerre à la garantie mentionnée au
+      II de l'article 76 bis de la loi du 21 août 2003. Lorsqu'un pensionné bénéficie de
+      cette garantie, le Service des retraites de l'Etat liquide la cotisation
+      supplémentaire unique de l'Etat mentionnée au II de l'article 76 bis de la loi du 21
+      août 2003 susvisée. »
   nee_de: LEGIARTI000048805651
   bornes:
     liquidation.date_effet: [2024-01-01, null]

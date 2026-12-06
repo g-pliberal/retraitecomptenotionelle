@@ -328,32 +328,119 @@ versions:
       Soixante-trois ans et six mois pour les assurés nés en 1966 ; 13° Soixante-trois ans
       et neuf mois pour les assurés nés en 1967 ; 14° Soixante-quatre ans pour les assurés
       nés à compter du 1er janvier 1968. »
-  - {id: JORFARTI000031740853, article: "statuts de la CAVOM, articles 14 et 23 (arrêté du 30 décembre 2015, annexe)",
-     en_vigueur: 2016-01-01}
-  - {id: JORFARTI000050823056, article: "statuts de la CAVOM, article 14 (arrêté du 12 décembre 2024, annexe, II, 4°)",
-     en_vigueur: 2025-01-01}
-  - {id: JORFARTI000054435969, article: "règlement de la CAVOM, article 1er, I (arrêté du 10 juillet 2026, annexe I)",
-     en_vigueur: 2026-07-18}
-  - {id: JORFARTI000031255547, article: "statuts de la CARPIMKO, articles 11, 12 et 12 quater (arrêté du 31 juillet 2015, annexe)",
-     en_vigueur: 2015-10-03}
-  - {id: JORFARTI000048880643, article: "statuts de la CARPIMKO, articles 11, 12 et 12 quater (arrêté du 27 décembre 2023, annexe)",
-     en_vigueur: 2024-01-10}
-  - {id: JORFARTI000054435915, article: "règlement de la CARPIMKO, articles 2, 3 et 6 (arrêté du 10 juillet 2026, annexe, III)",
-     en_vigueur: 2026-07-18}
-  - {id: JORFARTI000028387445, article: "statuts de la CPRN, articles 14 et 15 (arrêté du 16 décembre 2013, annexe)",
-     en_vigueur: 2014-01-01}
-  - {id: JORFARTI000034975971, article: "statuts de la CPRN, article 18 (arrêté du 31 mai 2017, annexe)",
-     en_vigueur: 2017-06-22}
-  - {id: JORFARTI000048679350, article: "statuts de la CPRN, article 18 (arrêté du 29 novembre 2023, annexe)",
-     en_vigueur: 2024-01-01}
-  - {id: JORFARTI000054435995, article: "règlement de la CPRN, article 4 (arrêté du 10 juillet 2026, annexe)",
-     en_vigueur: 2026-07-18}
-  - {id: JORFARTI000020694605, article: "statuts de la CAVP, partie III, article 15 (arrêté du 11 mai 2009, annexe)",
-     en_vigueur: 2009-06-07}
-  - {id: JORFARTI000024270214, article: "statuts de la CAVP, article 15 (arrêté du 23 juin 2011, annexe)",
-     en_vigueur: 2011-06-30}
-  - {id: JORFARTI000054436087, article: "règlement de la CAVP, article 12 (arrêté du 10 juillet 2026, annexe)",
-     en_vigueur: 2026-07-18}
+  - id: JORFARTI000031740853
+    article: statuts de la CAVOM, articles 14 et 23 (arrêté du 30 décembre 2015, annexe)
+    en_vigueur: 2016-01-01
+    citation: >-
+      « ANNEXE A L'ARRÊTÉ DU 30 DECEMBRE 2015 PORTANT APPROBATION DES MODIFICATIONS
+      STATUTAIRES APPORTÉES AUX STATUTS DE LA SECTION PROFESSIONNELLE DES OFFICIERS
+      MINISTÉRIELS, DES OFFICIERS PUBLICS ET DES COMPAGNIES JUDICIAIRES Les statuts du
+      régime d'assurance vieillesse complémentaire des officiers ministériels, officiers
+      publics et des compagnies judiciaires sont ainsi modifiés : 1° L'article 5 est
+      remplacé par les dispositions suivantes : « Chaque année, la cotisation de l'affilié
+      est calculée comme il est dit au décret n° 79-265 du 27 mars 1979. « En application du
+      2e alinéa de l'article L. 644-1 du code de la sécurité sociale, un décret, pris sur
+      proposition du conseil d'administration et après avis de la CNAVPL, fixe chaque année
+      : « - le pourcentage à appliquer au revenu professionnel pour déterminer la cotisation
+      ; »
+  - id: JORFARTI000050823056
+    article: statuts de la CAVOM, article 14 (arrêté du 12 décembre 2024, annexe, II, 4°)
+    en_vigueur: 2025-01-01
+    citation: >-
+      « « 1° L'âge d'ouverture des droits à pensions est fixé à : « a) 62 ans pour les
+      affiliés relevant du a du 2° de l'article L. 643-4 du code de la sécurité sociale ; »
+  - id: JORFARTI000054435969
+    article: règlement de la CAVOM, article 1er, I (arrêté du 10 juillet 2026, annexe I)
+    en_vigueur: 2026-07-18
+    citation: >-
+      « « 3° En cas de liquidation avant l'âge fixé au 2°, un coefficient d'anticipation est
+      appliqué à la pension de retraite. Ce coefficient est fixé à 5 % par année manquante
+      entre l'âge auquel est demandée la liquidation de la retraite, qui ne peut être
+      inférieur à l'âge fixé au 1°, et l'âge prévu au 2°. « Ce coefficient n'est pas
+      susceptible de fractionnement. « II. - Prise d'effet et paiement de la retraite « La
+      retraite prend effet au plus tôt au premier jour du trimestre civil qui suit le
+      dernier des faits ci-après : « - la demande prévue au deuxième alinéa du I du présent
+      article ; »
+  - id: JORFARTI000031255547
+    article: statuts de la CARPIMKO, articles 11, 12 et 12 quater (arrêté du 31 juillet 2015, annexe)
+    en_vigueur: 2015-10-03
+    citation: >-
+      « « Tout trimestre incomplet par rapport à l'âge de liquidation est considéré comme un
+      trimestre d'anticipation. « Les abattements appliqués en cas de départ anticipé des
+      assurés nés avant le 1er janvier 1956 sont définis à l'article 12 quater 2. » ; »
+  - id: JORFARTI000048880643
+    article: statuts de la CARPIMKO, articles 11, 12 et 12 quater (arrêté du 27 décembre 2023, annexe)
+    en_vigueur: 2024-01-10
+    citation: >-
+      « 2° L'article 11 est ainsi modifié : a) Au deuxième alinéa, les mots : « 67 ans pour
+      les assurés nés à compter du 1er janvier 1961 » sont remplacés par les mots : « l'âge
+      prévu au 1° de l'article L. 351-8 du code de la sécurité sociale » ; b) Les troisième
+      à neuvième alinéas sont remplacés par huit alinéas ainsi rédigés : « 2) A partir de
+      l'âge prévu à l'article L. 161-17-2 du même code et avant l'âge mentionné au 1 au
+      profit des assurés remplissant les conditions leur permettant de liquider leur pension
+      du régime de base sans abattement ; »
+  - id: JORFARTI000054435915
+    article: règlement de la CARPIMKO, articles 2, 3 et 6 (arrêté du 10 juillet 2026, annexe, III)
+    en_vigueur: 2026-07-18
+    citation: >-
+      « « 2) A partir de l'âge prévu à l'article L. 161-17-2 du même code et avant l'âge
+      mentionné au 1 au profit des assurés remplissant les conditions leur permettant de
+      liquider leur pension du régime de base sans abattement ; »
+  - id: JORFARTI000028387445
+    article: statuts de la CPRN, articles 14 et 15 (arrêté du 16 décembre 2013, annexe)
+    en_vigueur: 2014-01-01
+    citation: >-
+      « « Pour les affiliés nés à compter du 1er janvier 1954 : « ― l'âge légal d'ouverture
+      des droits est celui visé à l'article L. 161-17-2 du code de la sécurité sociale
+      différé de vingt-quatre mois ; »
+  - id: JORFARTI000034975971
+    article: statuts de la CPRN, article 18 (arrêté du 31 mai 2017, annexe)
+    en_vigueur: 2017-06-22
+    citation: >-
+      « « Pour les affiliés nés à compter du 1er janvier 1954 : «- l'âge légal d'ouverture
+      des droits est celui visé à l'article L. 161-17-2 du code de la sécurité sociale
+      différé de vingt-quatre mois ; »
+  - id: JORFARTI000048679350
+    article: statuts de la CPRN, article 18 (arrêté du 29 novembre 2023, annexe)
+    en_vigueur: 2024-01-01
+    citation: >-
+      « « L'âge de l'ouverture du droit à pension de retraite est celui mentionné à
+      l'article L. 161-17-2 du code de la sécurité sociale. »
+  - id: JORFARTI000054435995
+    article: règlement de la CPRN, article 4 (arrêté du 10 juillet 2026, annexe)
+    en_vigueur: 2026-07-18
+    citation: >-
+      « « L'âge de l'ouverture du droit à pension de retraite est celui mentionné à
+      l'article L. 161-17-2 du code de la sécurité sociale. »
+  - id: JORFARTI000020694605
+    article: statuts de la CAVP, partie III, article 15 (arrêté du 11 mai 2009, annexe)
+    en_vigueur: 2009-06-07
+    citation: >-
+      « Article 15 L'affilié remplissant les conditions pour prétendre au versement de la
+      pension de retraite du régime complémentaire peut demander à en bénéficier dès l'âge
+      de 60 ans. La pension de retraite est alors réduite par application d'un coefficient
+      d'anticipation qui est fonction du nombre de trimestres manquants, à la date d'effet
+      des droits, pour atteindre l'âge de 65 ans. Ce coefficient est égal à 1, 25 % par
+      trimestre manquant dans la limite de 20 trimestres. »
+  - id: JORFARTI000024270214
+    article: statuts de la CAVP, article 15 (arrêté du 23 juin 2011, annexe)
+    en_vigueur: 2011-06-30
+    citation: >-
+      « Article 14 : Il est inséré, après le quatrième alinéa, un alinéa ainsi rédigé : « A
+      compter du 1er janvier 2013, la pension de retraite est payable mensuellement à terme
+      échu. » Article 15 : Cet article est remplacé par les dispositions suivantes : «
+      Article 15 L'affilié remplissant les conditions pour prétendre au versement de la
+      pension de retraite du régime complémentaire peut demander à en bénéficier dès l'âge
+      d'ouverture du droit à pension de retraite tel qu'il est fixé à l'article L. 161-17-2
+      du code de la sécurité sociale. »
+  - id: JORFARTI000054436087
+    article: règlement de la CAVP, article 12 (arrêté du 10 juillet 2026, annexe)
+    en_vigueur: 2026-07-18
+    citation: >-
+      « « Article 12 « Coefficients de minoration et de majoration « L'affilié peut demander
+      à bénéficier de sa pension de retraite du régime complémentaire dès l'âge d'ouverture
+      du droit à pension de retraite tel qu'il est fixé à l'article L. 161-17-2 du code de
+      la sécurité sociale. »
   bornes:
     liquidation.date_effet: [null, null]
   contenu:

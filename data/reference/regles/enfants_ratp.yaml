@@ -53,10 +53,45 @@ versions:
 - id: bonification_article_20
   statut: lue
   textes:
-  - {id: LEGIARTI000019104831, article: "décret n° 2008-637, article 20, 3°", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000047914213, article: "décret n° 2008-637, article 20, 3°", en_vigueur: 2025-01-01}
-  - {id: LEGIARTI000019104813, article: "décret n° 2008-637, article 6, 1°, b (l'interruption d'activité)", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000050710693, article: "décret n° 2008-637, article 23 (les bonifications liquidables)", en_vigueur: 2024-12-04}
+  - id: LEGIARTI000019104831
+    article: décret n° 2008-637, article 20, 3°
+    en_vigueur: 2008-07-01
+    citation: >-
+      « 3° Une bonification d'une année est accordée au titre des enfants nés, adoptés ou
+      recueillis avant le 1er juillet 2008 au profit des assurés qui satisfont aux
+      conditions définies au b du 1° de l'article 6 ; 4° Les bénéfices de campagne sont
+      accordés dans les mêmes conditions que pour les fonctionnaires civils de l'Etat. »
+  - id: LEGIARTI000047914213
+    article: décret n° 2008-637, article 20, 3°
+    en_vigueur: 2025-01-01
+    citation: >-
+      « 3° Une bonification d'une année est accordée au titre des enfants nés, adoptés ou
+      recueillis avant le 1er juillet 2008 au profit des assurés qui satisfont aux
+      conditions définies au b du 1° du II de l'article 6 ; 4° Les bénéfices de campagne
+      sont accordés dans les mêmes conditions que pour les fonctionnaires civils de l'Etat.
+      »
+  - id: LEGIARTI000019104813
+    article: décret n° 2008-637, article 6, 1°, b (l'interruption d'activité)
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Le droit à pension est subordonné à une durée de services effectifs d'au moins un
+      an, sous réserve des dispositions du VI de l'article 51. Ce droit est ouvert : 1° Sans
+      condition d'âge : a) Lorsque l'assuré est mis en réforme dans les conditions définies
+      à l'article 13 ; b) Lorsque l'assuré est parent de trois enfants, vivants ou décédés
+      par faits de guerre, ou d'un enfant vivant âgé de plus d'un an et atteint d'une
+      invalidité égale ou supérieure à 80 %, sous réserve qu'il justifie d'au moins quinze
+      ans de services civils effectifs comptant pour la retraite et d'une interruption
+      d'activité pour chaque enfant d'une durée continue d'au moins deux mois comprise entre
+      le premier jour de la quatrième semaine précédant la naissance ou l'adoption et le
+      dernier jour de la seizième semaine suivant la naissance ou l'adoption. »
+  - id: LEGIARTI000050710693
+    article: décret n° 2008-637, article 23 (les bonifications liquidables)
+    en_vigueur: 2024-12-04
+    citation: >-
+      « La durée des périodes et bonifications mentionnées aux articles 19 et 20 prises en
+      compte pour la liquidation s'exprime en trimestres. Dans le décompte final des
+      trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq
+      jours est prise en compte pour un trimestre. »
   nee_de: LEGIARTI000019104831
   bornes:
     enfant.naissance: [null, 2008-07-01]
@@ -81,8 +116,22 @@ versions:
 - id: majoration_article_24
   statut: lue
   textes:
-  - {id: LEGIARTI000019104847, article: "décret n° 2008-637, article 24 III", en_vigueur: 2008-07-01}
-  - {id: LEGIARTI000047914227, article: "décret n° 2008-637, article 24 III", en_vigueur: 2025-01-01}
+  - id: LEGIARTI000019104847
+    article: décret n° 2008-637, article 24 III
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Pour chacun de leurs enfants nés à compter du 1er juillet 2008, les femmes ayant
+      accouché postérieurement à leur recrutement par la régie bénéficient d'une majoration
+      de durée d'assurance fixée à deux trimestres pour le premier enfant et à quatre
+      trimestres pour les autres enfants. »
+  - id: LEGIARTI000047914227
+    article: décret n° 2008-637, article 24 III
+    en_vigueur: 2025-01-01
+    citation: >-
+      « Pour chacun de leurs enfants nés à compter du 1er juillet 2008, les femmes ayant
+      accouché postérieurement à leur recrutement par la régie bénéficient d'une majoration
+      de durée d'assurance fixée à deux trimestres pour le premier enfant et à quatre
+      trimestres pour les autres enfants. »
   nee_de: LEGIARTI000019104847
   bornes:
     enfant.naissance: [2008-07-01, null]

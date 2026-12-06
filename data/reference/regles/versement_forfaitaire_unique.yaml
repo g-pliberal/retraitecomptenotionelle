@@ -144,8 +144,12 @@ versions:
       d'assurance et d'activité non salariée antérieures au 1er janvier 1973 et, le cas
       échéant, le montant de l'avantage de conjoint dû au titre de ces dernières périodes.
       »
-  - {id: LEGIARTI000006765847, article: "décret n° 73-937 du 2 octobre 1973, article 8",
-     en_vigueur: 1990-01-01}
+  - id: LEGIARTI000006765847
+    article: décret n° 73-937 du 2 octobre 1973, article 8
+    en_vigueur: 1990-01-01
+    citation: >-
+      « Les dispositions de l'article R. 351-26 susvisé sont applicables aux prestations de
+      vieillesse visées à l'article L. 634-3 »
   nee_de: LEGIARTI000006742677
   bornes:
     liquidation.date_effet: [1985-12-21, 2016-01-01]
@@ -202,7 +206,12 @@ versions:
 - id: loi_du_20_janvier_2014
   statut: lue
   textes:
-  - {id: JORFARTI000028493878, reference: "loi n° 2014-40 du 20 janvier 2014, article 44", en_vigueur: 2016-01-01}
+  - id: JORFARTI000028493878
+    reference: loi n° 2014-40 du 20 janvier 2014, article 44
+    en_vigueur: 2016-01-01
+    citation: >-
+      « IV. ― L'article L. 351-9 du même code est abrogé. V. ― Le présent article s'applique
+      aux assurés dont l'ensemble des pensions prend effet à compter du 1er janvier 2016 »
   - id: LEGIARTI000028498063
     article: L. 161-22-2
     en_vigueur: 2016-01-01
@@ -262,8 +271,13 @@ versions:
       d'assurance et d'activité non salariée antérieures au 1er janvier 1973 et, le cas
       échéant, le montant de l'avantage de conjoint dû au titre de ces dernières périodes.
       »
-  - {id: JORFARTI000041904643, reference: "décret n° 2020-621 du 22 mai 2020, article 1er, qui abroge D. 634-9",
-     en_vigueur: 2020-05-25}
+  - id: JORFARTI000041904643
+    reference: décret n° 2020-621 du 22 mai 2020, article 1er, qui abroge D. 634-9
+    en_vigueur: 2020-05-25
+    citation: >-
+      « III.-Le livre 7 du même code est ainsi modifié : 1° Le titre 2 et les articles D.
+      722-1 à D. 722-10, D. 722-15-5, D. 742-19, D. 742-36, D. 742-38, D. 742-40, D. 742-42
+      à D. 742-45, D. 756-1 et D. 756-2 sont abrogés ; »
   nee_de: JORFARTI000028493878
   bornes:
     liquidation.date_effet: [2016-01-01, null]

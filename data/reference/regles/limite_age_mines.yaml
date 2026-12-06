@@ -60,8 +60,25 @@ versions:
 - id: decret_de_1954
   statut: lue
   textes:
-  - {id: LEGIARTI000020255044, article: "décret n° 54-51 du 16 janvier 1954, article 1er", en_vigueur: 1954-01-18}
-  - {id: LEGIARTI000020255045, article: "décret n° 54-51, article 2", en_vigueur: 1954-01-18}
+  - id: LEGIARTI000020255044
+    article: décret n° 54-51 du 16 janvier 1954, article 1er
+    en_vigueur: 1954-01-18
+    citation: >-
+      « Les agents affiliés à la caisse autonome nationale de sécurité sociale dans les
+      mines, et les employés, techniciens, agents de maîtrise, ingénieurs et assimilés
+      affiliés soit à la caisse de retraites des ingénieurs des mines, soit à la caisse de
+      retraites des employés des mines, demeurent soumis, en ce qui concerne l'âge
+      d'ouverture de leurs droits à rente ou pension d'ancienneté normale, proportionnelle
+      ou complémentaire, aux dispositions du décret du 27 novembre 1946 susvisé et des
+      règlements des régimes complémentaires. »
+  - id: LEGIARTI000020255045
+    article: décret n° 54-51, article 2
+    en_vigueur: 1954-01-18
+    citation: >-
+      « L'âge limite de maintien en activité des personnels désignés à l'article 1er du
+      présent décret est l'âge fixé pour l'ouverture du droit à rente ou pension de retraite
+      par les dispositions du premier alinéa de l'article 146 du décret n° 46-2769 du 27
+      novembre 1946 portant organisation de la sécurité sociale dans les mines. »
   - {id: LEGIARTI000020255046, article: "décret n° 54-51, article 3", en_vigueur: 1954-01-18, citation: "Tout agent peut, dans l'intérêt du service, être admis à rester en activité au delà de l'âge limite défini ci-dessus. Ce maintien au service prend fin à l'initiative de l'une ou de l'autre partie, sous réserve des règles applicables en matière de préavis"}
   - id: JORFTEXT000000486481
     publie_le: 1954-01-17
@@ -116,10 +133,28 @@ versions:
     passé
   fiabilite: moyenne
   textes:
-  - {id: LEGIARTI000006765060, article: "décret n° 46-2769, article 146, rédaction du 1er janvier 1993", en_vigueur: 1993-01-01}
+  - id: LEGIARTI000006765060
+    article: décret n° 46-2769, article 146, rédaction du 1er janvier 1993
+    en_vigueur: 1993-01-01
+    citation: >-
+      « Tout affilié au régime minier, âgé de moins de cinquante ans et reconnu atteint dans
+      les conditions prévues au livre IV du code de la sécurité sociale d'une incapacité
+      permanente au moins égale à 30 p. 100 résultant de la pneumoconiose professionnelle,
+      peut bénéficier, à sa demande, d'une allocation d'attente à condition de cesser toute
+      activité professionnelle entraînant l'affiliation obligatoire au régime minier en
+      vertu du présent décret. Cette allocation ne peut se cumuler avec une pension servie
+      en application de l'article 89 de la loi du 23 décembre 1960 susvisée, ni avec une
+      pension d'invalidité. »
   - {id: LEGIARTI000006765004, article: "décret n° 46-2769, article 125, rédaction du 1er janvier 1993", en_vigueur: 1993-01-01, citation: "L'assurance vieillesse garantit une pension aux affiliés âgés de cinquante-cinq ans au moins, sous réserve des dispositions prévues aux articles suivants de la présente section"}
   - {id: LEGIARTI000006765005, article: "décret n° 46-2769, article 125, rédaction du 5 mai 2002", en_vigueur: 2002-05-05, citation: "L'assurance vieillesse garantit une pension aux affiliés âgés de cinquante-cinq ans au moins, sous réserve des dispositions prévues aux articles suivants de la présente section"}
-  - {id: LEGIARTI000020255046, article: "décret n° 54-51, article 3", en_vigueur: 1954-01-18}
+  - id: LEGIARTI000020255046
+    article: décret n° 54-51, article 3
+    en_vigueur: 1954-01-18
+    citation: >-
+      « Tout agent peut, dans l'intérêt du service, être admis à rester en activité au delà
+      de l'âge limite défini ci-dessus. Ce maintien au service prend fin à l'initiative de
+      l'une ou de l'autre partie, sous réserve des règles applicables en matière de préavis.
+      »
   bornes:
     age_atteint: [1993-01-01, null]
   contenu:

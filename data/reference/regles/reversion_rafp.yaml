@@ -32,17 +32,103 @@ versions:
 - id: decret_2004
   statut: lue
   textes:
-  - {id: LEGIARTI000006453308, article: "décret n° 2004-569, article 10", en_vigueur: 2004-06-19}
-  - {id: LEGIARTI000036070850, article: "décret n° 2004-569, article 10", en_vigueur: 2017-11-23}
-  - {id: LEGIARTI000037483756, article: "décret n° 2004-569, article 9", en_vigueur: 2018-10-11}
-  - {id: LEGIARTI000036070843, article: "décret n° 2004-569, article 6", en_vigueur: 2017-11-23}
-  - {id: LEGIARTI000019412507, article: "arrêté du 26 novembre 2004, article 4", en_vigueur: 2004-12-01}
-  - {id: LEGIARTI000019412506, article: "arrêté du 26 novembre 2004, article 5", en_vigueur: 2004-12-01}
-  - {id: LEGIARTI000019412508, article: "arrêté du 26 novembre 2004, article 6", en_vigueur: 2004-12-01}
-  - {id: LEGIARTI000025127705, article: "arrêté du 26 novembre 2004, article 6", en_vigueur: 2011-12-31}
-  - {id: LEGIARTI000019412509, article: "arrêté du 26 novembre 2004, article 7", en_vigueur: 2004-12-01}
-  - {id: LEGIARTI000019412511, article: "arrêté du 26 novembre 2004, article 9", en_vigueur: 2004-12-01}
-  - {id: LEGIARTI000019412512, article: "arrêté du 26 novembre 2004, article 10", en_vigueur: 2004-12-01}
+  - id: LEGIARTI000006453308
+    article: décret n° 2004-569, article 10
+    en_vigueur: 2004-06-19
+    citation: >-
+      « Les conjoints survivants mentionnés à l'article 6 ont droit à une prestation de
+      réversion égale à 50 % de la prestation obtenue par le bénéficiaire ou qu'il aurait pu
+      obtenir au titre des droits acquis au jour de son décès. »
+  - id: LEGIARTI000036070850
+    article: décret n° 2004-569, article 10
+    en_vigueur: 2017-11-23
+    citation: >-
+      « Les conjoints survivants des bénéficiaires mentionnés à l'article 6 ont droit à une
+      prestation de réversion égale à 50 % de la prestation obtenue par le bénéficiaire ou
+      qu'il aurait pu obtenir au titre des droits acquis au jour de son décès. »
+  - id: LEGIARTI000037483756
+    article: décret n° 2004-569, article 9
+    en_vigueur: 2018-10-11
+    citation: >-
+      « La prestation est servie sous forme de capital lorsque le nombre de points acquis
+      est inférieur à 5 125. »
+  - id: LEGIARTI000036070843
+    article: décret n° 2004-569, article 6
+    en_vigueur: 2017-11-23
+    citation: >-
+      « Pour les bénéficiaires mentionnés aux 1°, 2° et 3° du II de l'article 76 de la loi
+      du 21 août 2003 susvisée, l'ouverture des droits est subordonnée à la condition qu'ils
+      aient atteint l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale
+      et aient été admis à la retraite au titre du régime des pensions civiles et militaires
+      de retraite ou du régime de la Caisse nationale de retraites des agents des
+      collectivités locales ou au titre du régime général d'assurance vieillesse s'il s'agit
+      de fonctionnaires affiliés rétroactivement à ce régime ou au titre d'un régime de
+      retraite étranger. »
+  - id: LEGIARTI000019412507
+    article: arrêté du 26 novembre 2004, article 4
+    en_vigueur: 2004-12-01
+    citation: >-
+      « Le conjoint survivant, le conjoint séparé de corps et le conjoint divorcé peuvent
+      prétendre à la prestation de réversion prévue par l'article 10 du décret du 18 juin
+      2004 susvisé. »
+  - id: LEGIARTI000019412506
+    article: arrêté du 26 novembre 2004, article 5
+    en_vigueur: 2004-12-01
+    citation: >-
+      « Pour obtenir la liquidation de sa prestation, le conjoint ou l'ex-conjoint survivant
+      doit formuler une demande selon des modalités définies par le conseil d'administration
+      de l'établissement. Cette demande est effectuée conjointement avec celle relative à la
+      pension de réversion du régime principal d'affiliation, dont les règles sont prévues,
+      selon le cas, par l'article D. 20 du code des pensions civiles et militaires de
+      retraite, par l'article 59 du décret du 26 décembre 2003 susvisé ou par l'article R.
+      173-4-1 du code de la sécurité sociale. »
+  - id: LEGIARTI000019412508
+    article: arrêté du 26 novembre 2004, article 6
+    en_vigueur: 2004-12-01
+    citation: >-
+      « Le conjoint survivant a droit à une prestation de réversion égale à 50 % de la
+      prestation obtenue par le bénéficiaire ou qu'il aurait pu obtenir au titre des droits
+      acquis au jour de son décès en liquidant sa pension à l'âge de son décès. En cas de
+      décès de l'auteur du droit avant l'âge de 60 ans, l'âge de liquidation retenu pour le
+      calcul de la prestation est celui de 60 ans. La prestation additionnelle de réversion
+      est servie sous forme de rente. Elle est toutefois versée sous forme de capital
+      lorsque son montant, au jour de sa date de prise d'effet, est inférieur au seuil fixé
+      à l'article 9 du décret du 18 juin 2004 susvisé. »
+  - id: LEGIARTI000025127705
+    article: arrêté du 26 novembre 2004, article 6
+    en_vigueur: 2011-12-31
+    citation: >-
+      « Le conjoint survivant a droit à une prestation de réversion égale à 50 % de la
+      prestation obtenue par le bénéficiaire ou qu'il aurait pu obtenir au titre des droits
+      acquis au jour de son décès en liquidant sa pension à l'âge de son décès. En cas de
+      décès de l'auteur du droit avant l'âge prévu par l'article L. 161-17-2 du code de la
+      sécurité sociale, l'âge de liquidation retenu pour le calcul de la prestation est
+      celui mentionné à l'article L. 161-17-2 du code de la sécurité sociale. La prestation
+      additionnelle de réversion est servie sous forme de rente. Elle est toutefois versée
+      sous forme de capital lorsque son montant, au jour de sa date de prise d'effet, est
+      inférieur au seuil fixé à l'article 9 du décret du 18 juin 2004 susvisé. »
+  - id: LEGIARTI000019412509
+    article: arrêté du 26 novembre 2004, article 7
+    en_vigueur: 2004-12-01
+    citation: >-
+      « Peuvent prétendre à la prestation additionnelle d'orphelin les enfants légitimes,
+      naturels reconnus et adoptifs du bénéficiaire. En cas de pluralité d'enfants, le
+      partage et la réduction éventuelle sont opérés par parts égales à titre définitif. »
+  - id: LEGIARTI000019412511
+    article: arrêté du 26 novembre 2004, article 9
+    en_vigueur: 2004-12-01
+    citation: >-
+      « La prestation additionnelle d'orphelin est servie sous forme de rente. Elle est
+      toutefois versée sous forme de capital lorsque son montant est au jour de la date de
+      prise d'effet de la prestation inférieur au seuil fixé à l'article 9 du décret du 18
+      juin 2004 susvisé. Ce montant s'apprécie en valeur brute et par tête. »
+  - id: LEGIARTI000019412512
+    article: arrêté du 26 novembre 2004, article 10
+    en_vigueur: 2004-12-01
+    citation: >-
+      « La prestation additionnelle de réversion ou d'orphelin est cumulable avec une
+      rémunération d'activité ainsi qu'avec tout avantage servi par des régimes de retraite
+      de base, complémentaires ou additionnels, quels qu'ils soient. »
   nee_de: LEGIARTI000006453308
   bornes:
     conjoint.deces: [null, null]
