@@ -9,7 +9,7 @@ intitule: >-
   caisse depuis le recul de l'âge légal de 2010, et, depuis le 8 juillet 2024, de
   soixante-six ans à l'âge légal.
 domaine: decote_surcote
-regimes: [regime_general, msa_salaries, cancava, organic, rsi]
+regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
@@ -125,7 +125,7 @@ versions:
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
       paliers:
       - {des_mois: 6, age: 64}
       - {des_mois: 18, age: 63}
@@ -171,7 +171,7 @@ versions:
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
       paliers:
       - {des_mois: 6, age: 64}
       - {des_mois: 18, age: 63}
@@ -210,7 +210,7 @@ versions:
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
       paliers:
       - {des_mois: 6, age: 64}
       - {des_mois: 18, age: 63}
@@ -272,7 +272,7 @@ versions:
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
       paliers:
       - {des_mois: 6, age: 64}
       - {des_mois: 18, age: 63}
@@ -313,7 +313,7 @@ versions:
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
       paliers:
       - {des_mois: 6, avant_l_age_du_taux_plein: 1}
       - {des_mois: 18, avant_l_age_du_taux_plein: 2}

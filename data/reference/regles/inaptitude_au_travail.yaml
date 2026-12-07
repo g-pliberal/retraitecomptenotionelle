@@ -15,7 +15,7 @@ intitule: >-
   2023 (L. 643-4, 2°, a ; D. 643-14) ; la Cipav, depuis 2022, au taux plein de sa
   base.
 domaine: age
-regimes: [regime_general, msa_salaries, cancava, organic, rsi, assurances_sociales, cnavpl,
+regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi, assurances_sociales, cnavpl,
   cipav_complementaire]
 etape: ouvrir_le_droit
 face: droit
@@ -400,7 +400,7 @@ approximations:
   effet: non mesuré
 - ecart: >-
     les régimes que la fiche ne nomme pas gardent leur décote ou leur coefficient pour
-    l'inapte : les exploitants agricoles, la base des libéraux avant 2004 (son
+    l'inapte : la base des libéraux avant 2004 (son
     allocation, fiche cnavpl_allocation_avant_2004), les avocats, les régimes spéciaux, et les complémentaires des indépendants, dont les textes ne sont
     pas lus ; l'Agirc et l'Arrco d'avant 1983 aussi, dont les règlements d'alors ne le
     sont pas
@@ -469,8 +469,7 @@ sources:
     À lire : l'article L. 332 du code de 1956, que la loi n° 71-1132 réécrit, et la
     rédaction de l'article 70-1 du décret de 1945 applicable en 1972, que l'index ne
     porte qu'à compter du 1er janvier 1973 ; l'article de la loi n° 2010-1330 qui fait
-    suivre l'âge légal aux inaptes ; les règles propres aux exploitants agricoles
-    (L. 732-23 du code rural), à l'allocation des libéraux d'avant 2004 (L. 643-2 de
+    suivre l'âge légal aux inaptes ; les règles propres à l'allocation des libéraux d'avant 2004 (L. 643-2 de
     1985, l'âge de l'inapte fixé par décret), aux avocats et aux régimes spéciaux, que
     la fiche ne couvre pas ; l'inaptitude des régimes des assurances
     sociales d'avant 1945.
@@ -483,6 +482,28 @@ sources:
     `--num L351-7` rendait d'abord les articles homonymes du code de la construction ;
     la fiche et l'inventaire des avantages citent désormais les bons articles.
   lectures:
+  - type: jorf
+    reference: >-
+      exploitants agricoles (msa_non_salaries), lus le 7 décembre 2026 : loi n° 52-799,
+      article 18, I, rédaction de la loi n° 55-21 (JO du 7 janvier 1955, p. 340) :
+      « Aura droit à retraite à l'âge de soixante-cinq ans, ou de soixante ans en cas
+      d'inaptitude au travail, tout chef d'exploitation » ; ancien code rural, article
+      1122 du 5 juillet 1980 (LEGIARTI000006581025), le même ; article 1120-2 du
+      8 janvier 1986 (LEGIARTI000006581006) : « La pension de retraite peut être
+      accordée à partir de l'âge de soixante ans aux assurés reconnus inaptes au
+      travail » ; article 1121 du 8 janvier 1986 (LEGIARTI000006581009) : le
+      coefficient de minoration « n'est pas applicable au montant de la retraite
+      forfaitaire et de la retraite proportionnelle liquidée en application de
+      l'article 1120-2 » ; L. 732-23 (2000, LEGIARTI000006585538) : « à partir de
+      l'âge fixé en application de l'article L. 732-18 aux assurés reconnus inaptes
+      au travail dans les conditions prévues à l'article L. 351-7 du code de la
+      sécurité sociale » ; L. 732-25 (2014, LEGIARTI000028498264) : le coefficient
+      « n'est pas applicable au montant de la pension de retraite forfaitaire et de
+      la pension de retraite proportionnelle liquidées en application de l'article
+      L. 732-23 ». L'exploitant suit donc l'âge et le taux plein de la
+      fiche ; approximation : les pensions de 1952 à 1954, d'avant la loi n° 55-21,
+      lisent la même règle, et l'exploitant est reconnu inapte comme le salarié.
+    date: 2026-12-07
   - type: legifrance
     reference: >-
       arrêté du 30 décembre 1970 (Ircantec), article 16, dans ses rédactions de 1971
@@ -580,6 +601,8 @@ textes_sans_effet:
    motif: "la procédure de la reconnaissance : rapport médical, fiche du médecin du travail"}
 - {id: LEGIARTI000006749362, article: "R. 351-22 CSS", en_vigueur: 2001-06-22,
    motif: "la même procédure, et le silence de quatre mois qui vaut rejet"}
+- {id: LEGIARTI000051289444, article: "L. 732-23 code rural", en_vigueur: 2026-01-01,
+   motif: "loi n° 2025-199, pour les pensions depuis le 1er janvier 2026 : « Les 2°, 3° et 7° à 9° de l'article L. 351-3 et l'article L. 351-5 du code de la sécurité sociale ne sont pas applicables à la détermination de la durée d'assurance, ni le 4° de l'article L. 351-8 du même code pour le bénéfice du taux plein dans le régime des non-salariés des professions agricoles » ; rien de l'inaptitude, au 2° de L. 351-8"}
 historique:
 - >-
   2026-09-30 — née avec le quatrième domaine, l'invalidité et l'inaptitude, ouvert à la

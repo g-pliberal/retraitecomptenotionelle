@@ -5382,6 +5382,15 @@ export function abattementRegimeDeBase(moteur, periode, carriere, trimestres, re
   if (invalidite.tauxPleinDeLInapte(moteur, periode.regime, carriere, ageLiquidation)) {
     return 1.0;
   }
+  // De même l'ancien déporté et l'ancien combattant, dans le régime en points
+  // que leur fiche nomme : le coefficient de minoration des exploitants « n'est
+  // pas applicable » à la retraite « liquidée en application de l'article
+  // 1120-2 » (ancien code rural, article 1121, du 8 janvier 1986), puis de
+  // L. 732-23 (L. 732-25), qui nomment les 3° et 5° de L. 351-8.
+  if (categories.tauxPleinParCategorie(moteur, periode.regime, carriere, null,
+    ageLiquidation) !== null) {
+    return 1.0;
+  }
   // La complémentaire des indépendants que la fiche `retraite_anticipee_handicap`
   // nomme, sans abattement au départ anticipé des assurés handicapés.
   if (handicap && moteur.invalidites.regimes("handicap").has(periode.regime)) {

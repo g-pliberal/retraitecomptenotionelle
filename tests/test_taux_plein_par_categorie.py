@@ -459,3 +459,58 @@ def test_les_deux_moteurs_servent_les_memes_taux_pleins():
     requetes = [{**REQUETE, **cas} for cas in CAS]
     obtenus = sortie_figee("comparer-liquidation.mjs", requetes)
     assert "taux 50.000%" in json.dumps(obtenus, ensure_ascii=False)
+
+
+# -- l'exploitant agricole inapte ---------------------------------------------------
+
+def _exploitant(simulateur, naissance: int, debut: float, age: float, invalidite):
+    """Exploitant agricole né le 15 mars, à son compte depuis ``debut`` ans : son
+    ouverture, et le détail de sa retraite agricole."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=3, jour_naissance=15, sexe="H",
+        metiers=[Metier(affiliation="exploitant_agricole", age_debut=debut,
+                        niveau_salaire=1.0)],
+        age_liquidation=age, macro=simulateur.macro, invalidite=invalidite)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    agricole = {p.regime: p for p in resultat.pensions_par_regime}["msa_non_salaries"]
+    return resultat.liquidation_ouverte, resultat.age_ouverture_opposable, agricole.detail
+
+
+INAPTE = {"inaptitude": True}
+
+
+def test_l_exploitant_agricole_inapte_part_a_soixante_ans_avant_1986():
+    """Loi n° 52-799, article 18, I, dans la rédaction de la loi n° 55-21 (JO du
+    7 janvier 1955, p. 340) : « Aura droit à retraite à l'âge de soixante-cinq ans,
+    ou de soixante ans en cas d'inaptitude au travail, tout chef d'exploitation »,
+    repris à l'article 1122 de l'ancien code rural (rédaction du 5 juillet 1980)."""
+    simulateur = Simulateur()
+    ouverte, age, _ = _exploitant(simulateur, 1914, 20, 60.0, INAPTE)
+    assert (ouverte, age) == (True, 60.0)
+    assert _exploitant(simulateur, 1914, 20, 60.0, None)[:2] == (False, 65.0)
+
+
+@pytest.mark.parametrize("naissance, age, invalidite", [
+    (1926, 60.0, INAPTE),              # 1986 : l'âge du régime est de 64 ans
+    (1930, 60.0, INAPTE),              # 1990
+    (1930, 60.0, {"mois_de_guerre": 54}),
+    (1955, 62.0, INAPTE),              # 2017
+])
+def test_l_exploitant_agricole_inapte_n_a_pas_de_coefficient_de_minoration(
+        naissance, age, invalidite):
+    """Article 1120-2 de l'ancien code rural (rédaction du 8 janvier 1986) : « La
+    pension de retraite peut être accordée à partir de l'âge de soixante ans aux
+    assurés reconnus inaptes au travail [...] ainsi qu'à ceux qui sont mentionnés
+    au c et au e de l'article L. 332 du code de la sécurité sociale » ; article
+    1121 : le coefficient de minoration « n'est pas applicable au montant de la
+    retraite forfaitaire et de la retraite proportionnelle liquidée en
+    application de l'article 1120-2 ». Depuis 2000, L. 732-23 et L. 732-25,
+    dernière phrase, de même. Vingt-cinq ans d'activité : sans le titre, le
+    coefficient s'applique."""
+    simulateur = Simulateur()
+    ouverte, _, detail = _exploitant(simulateur, naissance, 35, age, invalidite)
+    assert ouverte
+    assert "coefficient d'anticipation" not in detail
+    if naissance >= 1930:
+        assert "coefficient d'anticipation" in _exploitant(
+            simulateur, naissance, 35, age, None)[2]
