@@ -23,5 +23,16 @@ base commune du COR ; seuls la CNBF (base 684 M€, complémentaire 1 372 M€) 
 la complémentaire MSA (76,4 M€) s'y raccordent. On ne les mêle pas au tableau :
 l'en-tête de `reserves_regimes_historique.csv` le dit. Le trou reste.
 
-**Reste.** La liste des sections au fac-similé du JO du 24 juillet 1948 ; les
-textes fondateurs des 25 organismes sans date propre.
+**La liste des sections de 1948.** Le fac-similé du JO du 24 juillet 1948
+n'est ni à l'index `sources/fac_similes.csv` du dossier du projet ni au dépôt
+privé des fac-similés, et Légifrance comme Gallica refusent le conteneur. Le
+résumé JORF (JORFTEXT000000850897) dit que l'article 3 institue quatorze
+sections ; LEGI n'en garde que la version du 1er janvier 1978 au 21 décembre
+1985 (LEGIARTI000006764025), où figurent les onze sections datées de 1948 :
+notaires (2°), officiers ministériels (3°), médecins (4°), chirurgiens-dentistes
+(5°), pharmaciens (6°), sages-femmes (7°), auxiliaires médicaux (8°),
+vétérinaires (9°), artistes et musiciens (10°), agents d'assurance (11°),
+architectes et ingénieurs (13°), experts-comptables (14°). Rien ne contredit
+les dates ; rien n'a changé. Que chacune soit déjà dans le texte de 1948, et
+non ajoutée avant 1978 (le décret n° 48-2005 du 31 décembre 1948 modifie
+l'article 3), reste à lire au fac-similé, que seul Gilles peut fournir.
