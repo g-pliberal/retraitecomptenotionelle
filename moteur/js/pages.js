@@ -3895,8 +3895,14 @@ function caissesDeRetraite(contexte) {
   const tete = g.affiche(
     "Les caisses",
     "Une vingtaine de caisses. <span class=\"cle-texte\">Chacune ses règles.</span>",
-    "Chaque bulle est une caisse de retraite. Plus elle est grosse, plus elle "
-    + "paie de retraités. Touchez-en une pour voir comment elle marche.",
+    `Chaque bulle est l'une des ${idents.length} caisses qui ont une fiche : `
+    + "plus elle est grosse, plus elle paie de retraités. Touchez-en une pour "
+    + "voir comment elle marche. Les "
+    + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
+    + "d'hier et d'aujourd'hui, petites caisses et sections comprises, sont dans "
+    + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `
+    + 'data-vers="toutes-les-caisses-depliant">la liste de toutes les caisses</a>, '
+    + "plus bas.",
   );
   const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident])).join("\n");
   // Tous les régimes que les fiches recensent, et ce que le modèle en calcule :

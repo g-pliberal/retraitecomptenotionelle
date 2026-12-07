@@ -609,3 +609,16 @@ def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
         assert len(re.findall(r'<a href="https://www\.legifrance\.gouv\.fr/', textes.group(1))) >= 1, c.ident
         for reference in TEXTES_DES_FICHES.get(c.ident, ()):
             assert reference in textes.group(1), (c.ident, reference)
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
+    # Gilles, 7 décembre 2026 : « Pourquoi je ne vois que 18 points ? » La
+    # carte ne montre que les caisses qui ont une fiche ; les 77 organismes
+    # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
+    _, corps = rendre("/caisses")
+    texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
+    assert "18 caisses qui ont une fiche" in texte
+    assert "77 organismes" in texte
+    tete = corps[:corps.index('class="carte-des-caisses"')]
+    assert 'toutes-les-caisses-depliant"' in tete
