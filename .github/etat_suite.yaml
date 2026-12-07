@@ -1,19 +1,17 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 8943806dbcbd6a5549d4fef1dc4c0147df735da7
-date: 2026-12-07T11:01:26Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47802076292
-echecs:
-  - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[adresse1] - AssertionError: /simuler : 7394 mots tout déplié, 7362 au plus"
+etat: vert
+sources: 6880dab3e182a0ad2e1a7f48d236d8bb2802f41b
+date: 2026-12-07T11:22:22Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47805432025
 presomptions: vert
 durees:
-  fabrique: 761
-  suite: 535
-  tranche_1: 367
-  tranche_2: 535
-  tranche_3: 532
-  tranche_4: 479
-  garde: 376
+  fabrique: 488
+  suite: 618
+  tranche_1: 382
+  tranche_2: 618
+  tranche_3: 381
+  tranche_4: 381
+  garde: 345
 bouge:
   temoins: 51 sur 1011
