@@ -92,11 +92,12 @@ versions:
       décret n° 74-1194 du 31 décembre 1974 modifiant le décret n° 74-54, dont l'index JORF
       ne garde que la notice ; lu au fac-similé du Journal officiel du 5 janvier 1975,
       p. 285 (dossier du projet, JORF_19750105_4.pdf). Il remplace l'article 1er, II,
-      d'origine, qui montait de 63 ans en 1974 à 61 ans en 1976 comme les décrets
-      n° 74-428 et 74-434 du 15 mai 1974 (JO du 16 mai 1974, p. 5242 et 5257). Les
+      d'origine, non relu (JO du 24 janvier 1974), que les décrets n° 74-428 et 74-434
+      du 15 mai 1974 (JO du 16 mai 1974, p. 5242 et 5257) laissent supposer montant de
+      63 ans en 1974 à 61 ans en 1976, comme les leurs. Les
       décrets n° 74-1195 (Alsace-Moselle, décret n° 74-191, article 1er, b), 74-1196
       (professions libérales, décret n° 74-436, article 2) et 74-1197 (artisans et
-      commerçants, décret n° 74-434, article 2, II), au même numéro, p. 285 et 286, et
+      commerçants, décret n° 74-434, article 2, II), au même numéro, p. 285 à 287, et
       le décret n° 75-86 du 11 février 1975 (salariés et non-salariés agricoles, décret
       n° 74-428, article 2 ; JO du 13 février 1975, p. 1860, JORF_19750213_37.pdf), y
       écrivent les mêmes deux étapes
@@ -338,14 +339,16 @@ approximations:
     Le modèle sert la règle du régime général aux salariés agricoles, aux artisans et aux
     commerçants aux mêmes dates : lus au fac-similé le 7 décembre 2026, leurs textes la
     confirment — mêmes paliers (décret n° 74-427, article 1er, § 2 bis ; décret n° 74-428,
-    article 1er ; décret n° 74-434, article 2, I), mêmes étapes, 63 ans en 1974 puis 60 ans
+    article 1er ; décret n° 74-434, article 1er, qui renvoie à l'article 1er du décret
+    n° 74-54), mêmes étapes, 63 ans en 1974 puis 60 ans
     dès 1975 (décrets n° 74-1197 et 75-86). L'exploitant agricole n'est pas servi : son
     allocation et sa retraite de base s'ouvrent pourtant de même (décret n° 74-426,
-    articles 1er et 2 ; décret n° 74-428), mais le modèle ne lui oppose pas les soixante-cinq
-    ans de l'article 1122 du code rural, que l'âge du palier abaisserait.
+    articles 1er et 2 ; décret n° 74-428), mais le modèle ne lui oppose pas l'âge
+    d'ouverture de sa retraite (soixante-cinq ans jusqu'en 1985 à l'article 1122 du code
+    rural, puis 64 à 61 ans de 1986 à 1989), que l'âge du palier abaisserait.
   effet: >-
     nul pour les salariés agricoles, les artisans et les commerçants ; l'exploitant
-    agricole parti avant soixante-cinq ans de 1974 à 1989, ancien combattant ou non, a
+    agricole parti avant cet âge de 1974 à 1989, ancien combattant ou non, a
     déjà sa retraite à la date demandée
 - ecart: >-
     La réduction de la durée requise des appelés d'Afrique du Nord (L. 351-7-1, R. 351-45,

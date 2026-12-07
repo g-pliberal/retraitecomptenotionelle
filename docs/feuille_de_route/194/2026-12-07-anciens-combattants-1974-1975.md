@@ -12,7 +12,7 @@ par leur nom de fichier, ni par le numéro d'un de leurs décrets).
   74-436 (professions libérales). Tous écrivent les paliers de 64 à 60 ans
   selon les mois de captivité et de services de guerre, et une montée de
   63 ans en 1974, 62 en 1975, 61 en 1976.
-- JO du 5 janvier 1975 (`JORF_19750105_4.pdf`), p. 285 et 286 : décrets
+- JO du 5 janvier 1975 (`JORF_19750105_4.pdf`), p. 285 à 287 : décrets
   n° 74-1194 (régime général, décret n° 74-54), 74-1195 (Alsace-Moselle),
   74-1196 (libéraux), 74-1197 (artisans et commerçants). Chacun remplace la
   montée par deux étapes : « Soixante-trois ans […] en 1974 ; Soixante ans

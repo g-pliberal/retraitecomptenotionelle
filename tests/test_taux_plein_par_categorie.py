@@ -354,7 +354,7 @@ def _artisan_combattant(simulateur, affiliation: str, age: float):
                                                   ("commercant", "organic_avant_1973")])
 def test_l_artisan_ancien_combattant_a_ses_droits_d_avant_1973_a_soixante_ans_des_1975(
         simulateur, affiliation, section):
-    """Le décret n° 74-1197 du 31 décembre 1974 (JO du 5 janvier 1975, p. 286)
+    """Le décret n° 74-1197 du 31 décembre 1974 (JO du 5 janvier 1975, p. 287)
     remplace l'article 2-II du décret n° 74-434, qui montait de 63 ans en 1974 à
     61 en 1976 : « Soixante-trois ans, si l'entrée en jouissance de la prestation
     se situe en 1974 ; « Soixante ans, si l'entrée en jouissance de la prestation
