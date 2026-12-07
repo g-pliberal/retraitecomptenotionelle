@@ -8468,16 +8468,18 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 7 décembre 2026.** La page « Les caisses » (`caisses/`) montre
-dix-huit caisses en bulles, chacune avec sa fiche : ses cotisants et retraités,
-ses recettes et dépenses de 2010 à 2070 (COR, juin 2024), ses réserves de fin
-2012 à fin 2025 pour neuf, et les textes de ce qu'elle affirme ; puis les 77
-organismes du référentiel : 52 datés par leurs textes, 25 qui gardent les
-dates de leurs régimes et disent pourquoi, les retraités DREES de 18, ceux et
-les cotisants des dix sections de la CNAVPL selon son recueil. Fin 2018 des
-réserves n'existe pas sur la base du COR. Reste : la liste des sections au
-fac-similé du JO du 24 juillet 1948, absent ; LEGI n'a que celle de 1978.
-Note : `193/2026-12-07-sections-cnavpl-et-fin-2018.md`.
+**Reprise, au 7 décembre 2026.** La page « Les caisses » (`caisses/`) a
+vingt-huit fiches en bulles : les dix-huit du COR (effectifs, comptes de 2010
+à 2070, réserves), et, depuis la demande de Gilles du 7 décembre (« tous les
+régimes traités de la même façon »), les dix complémentaires des libéraux,
+leurs effectifs pris au recueil de la CNAVPL ; ce qui leur manque, la fiche le
+dit. Puis les 77 organismes du référentiel. Reste, une session par étape : les
+61 autres régimes vivants, famille par famille ; leurs cotisants et retraités
+aux rapports des caisses et annexes du budget ; financement et réserves des
+sections ; la pension moyenne de toutes ; le JO du 24 juillet 1948,
+absent. Commencer par les spéciaux qui ont un
+chiffre DREES (FSPOEIE, Cavimac). Note :
+`193/2026-12-07-une-fiche-par-regime-liberaux.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

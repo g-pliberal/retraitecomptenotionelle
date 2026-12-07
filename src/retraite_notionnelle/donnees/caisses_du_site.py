@@ -85,6 +85,36 @@ CAISSES: tuple[Caisse, ...] = (
 )
 
 
+@dataclass(frozen=True)
+class Section:
+    """Une complémentaire de profession libérale, que le COR ne suit pas : sa
+    fiche prend les cotisants et les allocataires de droit direct de sa
+    section, au recueil statistique de la CNAVPL (Gilles, 7 décembre 2026 :
+    « tous les régimes traités de la même façon »)."""
+
+    ident: str
+    #: Son code dans ``effectifs_sections_cnavpl.csv``.
+    section: str
+    #: Son code dans ``valeurs_point.csv``, quand le prix et la valeur du
+    #: point y sont publiés tous deux.
+    point: str | None = None
+
+
+#: Les complémentaires des dix sections, la plus grande d'abord.
+SECTIONS: tuple[Section, ...] = (
+    Section("cipav", "cipav", "cipav_complementaire"),
+    Section("carmf", "carmf", "carmf_complementaire"),
+    Section("carpimko", "carpimko"),
+    Section("cavp", "cavp"),
+    Section("carcdsf", "carcdsf", "carcdsf_complementaire"),
+    Section("cavamac", "cavamac"),
+    Section("cavec", "cavec"),
+    Section("cprn", "cprn"),
+    Section("carpv", "carpv", "carpv_complementaire"),
+    Section("cavom", "cavom"),
+)
+
+
 def _lignes(chemin: Path):
     with chemin.open(encoding="utf-8") as fichier:
         yield from csv.DictReader(ligne for ligne in fichier if not ligne.startswith("#"))
@@ -251,8 +281,49 @@ def lire(racine: Path) -> dict[str, dict]:
                 "valeur": p["valeur_service"],
                 "appel": p.get("taux_appel", 1.0),
             },
+            "source": "COR",
+            "annee": ANNEE_EFFECTIFS,
         }
+    for section in SECTIONS:
+        caisses[section.ident] = _fiche_de_section(section, regimes, points)
     return caisses
+
+
+def _fiche_de_section(section: Section, regimes: Path, points) -> dict:
+    """La fiche d'une complémentaire libérale : les effectifs de sa section,
+    la dernière année du recueil, et leur suite sans trou jusqu'à elle ; ce
+    que le COR ne publie pas pour elle (financement, comptes, réserves) reste
+    vide plutôt qu'inventé."""
+    serie: dict[int, tuple[int, int]] = {}
+    for ligne in _lignes(regimes / "effectifs_sections_cnavpl.csv"):
+        if ligne["section"] == section.section:
+            serie[int(ligne["annee"])] = (int(ligne["cotisants"]), int(ligne["allocataires"]))
+    derniere = max(serie)
+    premiere = derniere
+    while premiere - 1 in serie:
+        premiere -= 1
+    annees = list(range(premiere, derniere + 1))
+    p = points.get(section.point) if section.point else None
+    return {
+        "cotisants": serie[derniere][0],
+        "retraites": serie[derniere][1],
+        "demographie": {
+            "annees": annees,
+            "cotisants": [serie[a][0] for a in annees],
+            "retraites": [serie[a][1] for a in annees],
+        },
+        "comptes": None,
+        "financement": None,
+        "reserves": None,
+        "historique_reserves": None,
+        "point": None if p is None else {
+            "prix": p["salaire_reference"],
+            "valeur": p["valeur_service"],
+            "appel": p.get("taux_appel", 1.0),
+        },
+        "source": "CNAVPL",
+        "annee": derniere,
+    }
 
 
 #: Les organismes du référentiel (``_gestionnaires.yaml``) et leurs codes dans

@@ -3530,6 +3530,157 @@ const TEXTE_DES_CAISSES = {
     fait: (c) => `${g.nombre(c.cotisants / c.retraites, 1)} avocats en `
       + "activité pour un retraité : la profession est jeune.",
   },
+  // Les complémentaires des dix sections de la CNAVPL (Gilles, 7 décembre
+  // 2026 : « tous les régimes traités de la même façon »). Le COR ne les suit
+  // pas : leurs effectifs viennent du recueil statistique de la CNAVPL, et ce
+  // qu'aucune source du dépôt ne donne encore, leur fiche le dit.
+  cipav: {
+    regime: "cipav_complementaire",
+    famille: "Indépendants et libéraux", court: "Cipav",
+    nom: "La complémentaire de la Cipav",
+    pour: "Architectes, ingénieurs-conseils, géomètres, psychologues, "
+      + "ostéopathes et la plupart des métiers libéraux sans caisse à eux.",
+    mode: "points",
+    droits: "Une cotisation proportionnelle au revenu achète des points : "
+      + "11 % jusqu'au plafond de la Sécurité sociale, 21 % de un à quatre "
+      + "plafonds, depuis 2025.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les affiliés, propose ; l'État fixe les "
+      + "règles par décret.",
+    fait: () => "C'est la caisse « par défaut » des libéraux : un métier sans "
+      + "section à lui y cotise.",
+  },
+  carmf: {
+    regime: "carmf_complementaire",
+    famille: "Indépendants et libéraux", court: "Médecins",
+    nom: "La complémentaire des médecins (CARMF)",
+    pour: "Les médecins libéraux, au-dessus de la base commune des libéraux.",
+    mode: "points",
+    droits: "Une cotisation de 11,8 % du revenu, jusqu'à 3,5 plafonds de la "
+      + "Sécurité sociale, achète des points.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les médecins, propose les règles ; l'État "
+      + "les approuve par arrêté.",
+    fait: () => "Sa cotisation maximale dépasse 19 000 € par an en 2026 : "
+      + "c'est le plus lourd des deux étages.",
+  },
+  carpimko: {
+    regime: "carpimko_complementaire",
+    famille: "Indépendants et libéraux", court: "Auxiliaires médicaux",
+    nom: "La complémentaire des auxiliaires médicaux (CARPIMKO)",
+    pour: "Infirmiers, kinés, pédicures-podologues, orthophonistes et "
+      + "orthoptistes libéraux.",
+    mode: "points",
+    droits: "Depuis 2026, une cotisation de 8,7 % du revenu, jusqu'à trois "
+      + "plafonds de la Sécurité sociale, achète des points.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les affiliés, propose les règles ; l'État "
+      + "les fixe par décret.",
+    fait: () => "La plus nombreuse des dix caisses de libéraux.",
+  },
+  cavp: {
+    regime: "cavp_complementaire",
+    famille: "Indépendants et libéraux", court: "Pharmaciens",
+    nom: "La complémentaire des pharmaciens (CAVP)",
+    pour: "Pharmaciens et biologistes libéraux.",
+    mode: "points",
+    droits: "Une cotisation fixe, 7 657 € en 2026, achète des points. Un "
+      + "second volet, en capitalisation, se paie à part, par classes.",
+    calcul: "Pension annuelle = vos points × la valeur du point, plus la "
+      + "rente du volet capitalisé.",
+    decide: "Son conseil, élu par les pharmaciens, propose les règles ; "
+      + "l'État les approuve par arrêté.",
+    fait: (c) => (c.retraites > c.cotisants
+      ? "Elle compte plus de retraités que de cotisants."
+      : "La seule caisse de libéraux à capitaliser une part des droits."),
+  },
+  carcdsf: {
+    regime: "carcdsf_complementaire",
+    famille: "Indépendants et libéraux", court: "Dentistes, sages-femmes",
+    nom: "La complémentaire des dentistes et des sages-femmes (CARCDSF)",
+    pour: "Chirurgiens-dentistes et sages-femmes libéraux, ces dernières "
+      + "depuis 2009.",
+    mode: "points",
+    droits: "Une part fixe, 3 210,60 € en 2026, et une part proportionnelle "
+      + "au revenu achètent des points.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les deux professions, propose les règles ; "
+      + "l'État les approuve par arrêté.",
+    fait: () => "Selon la caisse, environ la moitié de la pension d'un "
+      + "dentiste, et le quart de celle d'une sage-femme.",
+  },
+  cavamac: {
+    regime: "cavamac_complementaire",
+    famille: "Indépendants et libéraux", court: "Agents d'assurance",
+    nom: "La complémentaire des agents généraux d'assurance (CAVAMAC)",
+    pour: "Les agents généraux et les mandataires non salariés de "
+      + "l'assurance.",
+    mode: "points",
+    droits: "Une cotisation proportionnelle aux commissions achète des "
+      + "points ; les compagnies d'assurance mandantes en paient environ un "
+      + "tiers.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les agents, propose les règles ; l'État "
+      + "les approuve par arrêté.",
+    fait: () => "La seule caisse de libéraux où des entreprises cotisent "
+      + "pour leurs mandataires.",
+  },
+  cavec: {
+    regime: "cavec_complementaire",
+    famille: "Indépendants et libéraux", court: "Experts-comptables",
+    nom: "La complémentaire des experts-comptables (CAVEC)",
+    pour: "Experts-comptables et commissaires aux comptes.",
+    mode: "points",
+    droits: "Une cotisation par classe, selon le revenu, achète un nombre "
+      + "fixe de points.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les affiliés, propose les règles ; l'État "
+      + "les approuve par arrêté.",
+    fait: () => "Elle gère aussi, pour la CNAVPL, la base de ses affiliés.",
+  },
+  cprn: {
+    regime: "cprn_complementaire",
+    famille: "Indépendants et libéraux", court: "Notaires",
+    nom: "La complémentaire des notaires (CPRN)",
+    pour: "Les notaires libéraux, titulaires d'office ou associés.",
+    mode: "points",
+    droits: "Deux sections en points : la B, une cotisation par classe ; la "
+      + "C, une cotisation proportionnelle.",
+    calcul: "Pension annuelle = vos points de chaque section × la valeur du "
+      + "point de cette section.",
+    decide: "Son conseil, élu par les notaires, propose les règles ; l'État "
+      + "les approuve par arrêté.",
+    fait: () => "La section B a sa propre ligne dans la liste des régimes.",
+  },
+  carpv: {
+    regime: "carpv_complementaire",
+    famille: "Indépendants et libéraux", court: "Vétérinaires",
+    nom: "La complémentaire des vétérinaires (CARPV)",
+    pour: "Les vétérinaires non salariés inscrits à l'Ordre.",
+    mode: "points",
+    droits: "Une cotisation par classe, selon le revenu, achète un nombre "
+      + "fixe de points.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les vétérinaires, propose ; un décret fixe "
+      + "les cotisations chaque année.",
+    fait: () => "La plus petite des dix sections, où le complémentaire pèse "
+      + "plus lourd que la base.",
+  },
+  cavom: {
+    regime: "cavom_complementaire",
+    famille: "Indépendants et libéraux", court: "Officiers ministériels",
+    nom: "La complémentaire des officiers ministériels (CAVOM)",
+    pour: "Commissaires de justice, greffiers des tribunaux de commerce, "
+      + "administrateurs et mandataires judiciaires, avocats aux Conseils.",
+    mode: "points",
+    droits: "Une cotisation de 12,5 % du revenu, jusqu'à huit plafonds de la "
+      + "Sécurité sociale, achète des points.",
+    calcul: "Pension annuelle = vos points × la valeur du point.",
+    decide: "Son conseil, élu par les affiliés, propose les règles ; l'État "
+      + "les approuve par arrêté.",
+    fait: () => "Ses salariés cotisent au même régime que les libéraux, à un "
+      + "taux moindre.",
+  },
   msa_exploitants: {
     regime: "msa_non_salaries",
     famille: "Agriculture", court: "Exploitants", nom: "La MSA, exploitants agricoles",
@@ -3685,6 +3836,44 @@ const TEXTES_DES_CAISSES = {
     ["code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", "LEGIARTI000037063247"],
     ["code de la sécurité sociale, L. 653-2 : la pension de base", "LEGIARTI000053280412"],
   ],
+  cipav: [
+    ["arrêté du 9 mars 1987 portant approbation des régimes complémentaires des architectes, ingénieurs, techniciens, experts et conseils", "LEGIARTI000006784842"],
+    ["décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)", "JORFARTI000054153655"],
+  ],
+  carmf: [
+    ["décret n° 49-579 du 22 avril 1949 : le régime complémentaire des médecins", "JORFTEXT000000300433"],
+  ],
+  carpimko: [
+    ["décret n° 84-143 du 22 février 1984, article 2 : le régime complémentaire des auxiliaires médicaux", "LEGIARTI000006766332"],
+    ["décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143 récrit", "JORFARTI000054153756"],
+  ],
+  cavp: [
+    ["décret n° 49-580 du 22 avril 1949, article 2 : la part répartie", "LEGIARTI000054168167"],
+    ["règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", "JORFARTI000054436087"],
+  ],
+  carcdsf: [
+    ["décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes", "JORFTEXT000019994840"],
+    ["règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", "JORFTEXT000054435736"],
+  ],
+  cavamac: [
+    ["décret n° 67-1169 du 22 décembre 1967 relatif au régime complémentaire des agents généraux d'assurances", "JORFTEXT000000852184"],
+    ["règlement du régime approuvé par l'arrêté du 10 juillet 2026", "JORFARTI000054436046"],
+  ],
+  cavec: [
+    ["statuts approuvés par l'arrêté du 22 février 2008, article 3.13 : le taux plein et l'abattement", "JORFARTI000018197778"],
+    ["arrêté du 4 juillet 2025, article 20 des statuts : la majoration pour trois enfants", "JORFARTI000051849616"],
+  ],
+  cprn: [
+    ["statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013", "JORFTEXT000028387437"],
+  ],
+  carpv: [
+    ["statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021", "JORFTEXT000044220734"],
+    ["décret n° 2021-1358 : les cotisations du régime complémentaire", "LEGIARTI000044223137"],
+  ],
+  cavom: [
+    ["décret n° 79-265 du 27 mars 1979, article 2 : la cotisation", "LEGIARTI000054168585"],
+    ["décret n° 2015-1875 du 30 décembre 2015 : la cotisation proportionnelle", "JORFTEXT000031740732"],
+  ],
   msa_exploitants: [
     ["code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", "LEGIARTI000053280317"],
     ["code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", "LEGIARTI000053280353"],
@@ -3768,7 +3957,7 @@ function personnagesDeLaCaisse(ident, c) {
     + `<svg class="caisse-gens" viewBox="0 0 ${largeur} 60" aria-hidden="true">`
     + `${actifs}<text x="${xPour}" y="40">pour</text>${retraites}</svg>`
     + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} cotisants, `
-    + `${g.nombre(c.retraites, 0)} retraités en 2024.</p>`;
+    + `${g.nombre(c.retraites, 0)} retraités en ${c.annee || 2024}.</p>`;
 }
 
 /** Le billet de 100 € : d'où vient l'argent de la caisse. */
@@ -3817,8 +4006,13 @@ function demographieDeLaCaisse(c) {
     new g.Serie("Cotisants", d.cotisants.map((v) => v / echelle), "var(--actuel)"),
     new g.Serie("Retraités", d.retraites.map((v) => v / echelle), "var(--liberal)"),
   ];
-  const repere = d.annees[0] <= DERNIERE_ANNEE_OBSERVEE_COR ? DERNIERE_ANNEE_OBSERVEE_COR : null;
-  return g.graphique(
+  const duCor = (c.source || "COR") === "COR";
+  const repere = duCor && d.annees[0] <= DERNIERE_ANNEE_OBSERVEE_COR
+    ? DERNIERE_ANNEE_OBSERVEE_COR : null;
+  const source = c.source === "CNAVPL"
+    ? "<p class=\"caisse-note\">Cotisants et allocataires de droit direct de la "
+      + "section, au recueil statistique de la CNAVPL.</p>" : "";
+  return source + g.graphique(
     `Cotisants et retraités, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : "milliers", false, decimales, true,
     repere, repere ? "projection du COR" : "",
@@ -3863,9 +4057,24 @@ function comptesDeLaCaisse(c) {
   );
 }
 
+/**
+ * Ce qu'une fiche ne sait pas encore, pour un régime que le COR ne suit pas
+ * (Gilles, 7 décembre 2026) : la fiche le dit, plutôt que de se taire ou de
+ * laisser croire à un zéro.
+ */
+const PAS_ENCORE_RELEVE = {
+  financement: "D'où vient son argent n'est pas encore relevé : le COR ne le "
+    + "publie pas pour ce régime.",
+  reserves: "Ses réserves ne sont pas encore relevées une à une : le COR "
+    + "compte ensemble celles des dix caisses de libéraux.",
+  comptes: "Ses recettes et ses dépenses ne sont pas encore relevées : le COR "
+    + "ne les publie pas pour ce régime.",
+};
+
 function ficheDeLaCaisse(ident, c) {
   const t = TEXTE_DES_CAISSES[ident];
-  const reserves = c.reserves
+  const duCor = (c.source || "COR") === "COR";
+  const reserves = !duCor && !c.reserves ? PAS_ENCORE_RELEVE.reserves : c.reserves
     ? `${c.reserves.montant_md ? `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`
       : "Aucune"} de réserves fin 2025`
       + (c.reserves.mois ? `, soit ${c.reserves.mois} mois de pensions.` : ".")
@@ -3879,13 +4088,14 @@ function ficheDeLaCaisse(ident, c) {
     + question(3, "Comment la pension est calculée",
       `<p>${t.calcul}</p>${c.point ? rendementDuPoint(c.point) : ""}`)
     + question(4, "D'où vient son argent, sur 100 €",
-      `${billetDeLaCaisse(c)}<p>${reserves}</p>${reservesDeLaCaisse(c)}`)
+      `${c.financement ? billetDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.financement}</p>`}`
+      + `<p>${reserves}</p>${reservesDeLaCaisse(c)}`)
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
     + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
     + question(6, "Combien de cotisants et de retraités, d'année en année",
       demographieDeLaCaisse(c))
     + question(7, "Combien elle encaisse et dépense, d'année en année",
-      comptesDeLaCaisse(c))
+      c.comptes ? comptesDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.comptes}</p>`)
     + textesDeLaCaisse(ident), `caisse-${ident}`);
 }
 
@@ -3975,7 +4185,7 @@ function caissesDeRetraite(contexte) {
     "Les caisses",
     `${vivants.length} régimes servent encore des pensions. `
     + "<span class=\"cle-texte\">Chacun ses règles.</span>",
-    `Les ${idents.length} régimes qui ont une fiche, ceux que suit le COR, sont en `
+    `Les ${idents.length} régimes qui ont une fiche sont en `
     + "bulle, avec la caisse qui gère chacun : plus elle est grosse, plus le "
     + "régime paie de retraités. Touchez-en une pour voir comment il marche. "
     + `Les ${autres.length} autres sont en pastille, et mènent à la liste des `
@@ -4007,7 +4217,8 @@ ${g.tranche(regimes, true)}
 leurs courbes et financement : compléments du rapport du COR de juin 2024.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
-2026 : barèmes des caisses.
+2026 : barèmes des caisses. Complémentaires des libéraux : recueil
+statistique 2025 de la CNAVPL.
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;
