@@ -35,6 +35,27 @@ versions:
       qui suit la demande sans pouvoir être antérieure au soixante-cinquième anniversaire,
       ou lorsque le requérant est reconnu inapte au travail, au soixantième anniversaire. »
     lu_le: 2026-12-01
+  - id: JORFTEXT000000670367
+    article: >-
+      décret n° 50-109 du 20 janvier 1950, article 1er, Journal officiel du 22 janvier
+      1950, p. 833, lu au fac-similé
+    publie_le: 1950-01-22
+    citation: >-
+      « L'attribution de l'allocation vieillesse aux assujettis de la section
+      professionnelle des architectes, et de la section professionnelle des experts
+      comptables et des comptables agréés est subordonnée à la cessation de l'activité
+      professionnelle. »
+    lu_le: 2026-12-07
+  - id: JORFTEXT000000675976
+    article: >-
+      décret n° 50-1409 du 31 octobre 1950, article 1er, Journal officiel du 14 novembre
+      1950, p. 11604, lu au fac-similé
+    publie_le: 1950-11-14
+    citation: >-
+      « L'attribution de l'allocation vieillesse aux assujettis à la section
+      professionnelle des vétérinaires est subordonnée à la cessation de toute activité
+      professionnelle non salariée. »
+    lu_le: 2026-12-07
   nee_de: JORFTEXT000000300180
   bornes:
     liquidation.date_effet: [null, 1984-12-13]
@@ -50,6 +71,14 @@ versions:
       age_ouverture: 65
       age_taux_plein: 65
       decote_par_trimestre: null
+    conditions: >-
+      la cessation de l'activité, que le départ déclaré représente, comme dans les
+      versions suivantes ; les décrets pris sur l'article 14 du décret n° 49-456 l'exigent
+      section par section, dès 1950 des architectes et des experts comptables (décret
+      n° 50-109) et des vétérinaires (décret n° 50-1409, « toute activité professionnelle
+      non salariée »). Les autres sections, et la date d'effet de ces deux décrets, ne
+      sont pas lues : le modèle exige la cessation de toutes, ce qui ne change le montant
+      d'aucune allocation
   exemples: aucun trouvé
   exemples_cherches: >-
     l'index du Journal officiel de la DILA, le 1er décembre 2026 : les notices des quatorze
