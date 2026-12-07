@@ -3423,7 +3423,7 @@ const TEXTE_DES_CAISSES = {
       + "en réserve. Elle n'a aucune dette.",
   },
   fpe: {
-    regime: "fonction_publique_etat",
+    regime: "fonction_publique_etat", gerePar: "le SRE (DGFiP)",
     famille: "Fonction publique", court: "État",
     nom: "Les fonctionnaires de l'État",
     pour: "Enseignants, policiers, militaires, agents des ministères : une "
@@ -3662,6 +3662,7 @@ const TEXTES_DES_CAISSES = {
     ["code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", "LEGIARTI000053280906"],
     ["code des pensions civiles et militaires de retraite, L. 14 : la décote", "LEGIARTI000048844775"],
     ["code des pensions civiles et militaires de retraite, L. 15 : le traitement des six derniers mois", "LEGIARTI000006362708"],
+    ["décret n° 2009-1052 du 26 août 2009, article 1 : le service des retraites de l'État, rattaché au directeur général des finances publiques", "LEGIARTI000040486366"],
   ],
   cnracl: [
     ["décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite des fonctionnaires affiliés à la CNRACL", "JORFTEXT000000611945"],
@@ -3892,7 +3893,8 @@ function ficheDeLaCaisse(ident, c) {
  * La caisse qui gère le régime d'une bulle (Gilles, 7 décembre 2026 : la
  * carte montre des régimes, chacun avec sa caisse) : le gestionnaire que
  * l'inventaire lui donne, par son sigle quand son nom en porte un ; `gerePar`
- * abrège, dans le texte d'une caisse, un nom sans sigle trop long pour la bulle.
+ * abrège, dans le texte d'une caisse, un nom sans sigle trop long pour la bulle,
+ * ou nomme le service qui gère pour l'État (le SRE, décret n° 2009-1052).
  */
 function caisseDuRegime(code, inventaire, gestionnaires) {
   const ligne = (inventaire || []).find((l) => l.code === code);

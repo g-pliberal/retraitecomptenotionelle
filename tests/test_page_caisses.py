@@ -583,7 +583,7 @@ def test_chaque_fiche_a_reserves_trace_leur_courbe():
 # textes, liés à Légifrance quand ils y sont.
 TEXTES_DES_FICHES = {
     "cnav": ("R. 351-9", "R. 351-29", "L. 241-3"),
-    "fpe": ("L. 13", "L. 15"),
+    "fpe": ("L. 13", "L. 15", "2009-1052"),
     "cnracl": ("2003-1306",),
     "ircantec": ("70-1277",),
     "rafp": ("2004-569",),
@@ -628,7 +628,7 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
 #: des gestionnaires (Gilles, 7 décembre 2026 : des régimes, chacun avec sa
 #: caisse).
 CAISSE_DE_CHAQUE_BULLE = {
-    "cnav": "Cnav", "agirc_arrco": "Fédération Agirc-Arrco", "fpe": "L'État",
+    "cnav": "Cnav", "agirc_arrco": "Fédération Agirc-Arrco", "fpe": "le SRE (DGFiP)",
     "cnracl": "CNRACL", "ircantec": "Ircantec", "rafp": "ERAFP", "rci": "CPSTI",
     "cnavpl": "CNAVPL", "cnbf": "CNBF", "msa_exploitants": "MSA",
     "msa_salaries": "MSA", "sncf": "CPRP SNCF", "ratp": "CRP RATP",
