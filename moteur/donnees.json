@@ -198559,6 +198559,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":65.0,
+"age_ouverture_des_anciens_combattants":{"1974":63.0,"1975":60.0},
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -198617,6 +198618,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":65.0,
+"age_ouverture_des_anciens_combattants":{"1974":63.0,"1975":60.0},
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -198675,6 +198677,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":64.0,
+"age_ouverture_des_anciens_combattants":{"1974":63.0,"1975":60.0},
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -198733,6 +198736,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":63.0,
+"age_ouverture_des_anciens_combattants":{"1974":63.0,"1975":60.0},
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -198791,6 +198795,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":62.0,
+"age_ouverture_des_anciens_combattants":{"1974":63.0,"1975":60.0},
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -198849,6 +198854,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":61.0,
+"age_ouverture_des_anciens_combattants":{"1974":63.0,"1975":60.0},
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,

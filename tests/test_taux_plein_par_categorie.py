@@ -370,6 +370,46 @@ def test_l_artisan_ancien_combattant_a_ses_droits_d_avant_1973_a_soixante_ans_de
     assert "servie à partir" not in pensions[section].detail
 
 
+def _exploitant_combattant(simulateur, naissance: int, age: float, mois: int | None):
+    """Exploitant agricole né le 15 mars, à son compte depuis vingt ans, ``mois``
+    mois de captivité et de services de guerre : son ouverture."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=3, jour_naissance=15, sexe="H",
+        metiers=[Metier(affiliation="exploitant_agricole", age_debut=20, niveau_salaire=1.0)],
+        age_liquidation=age, macro=simulateur.macro,
+        invalidite={"mois_de_guerre": mois} if mois else None)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return resultat.liquidation_ouverte, resultat.age_ouverture_opposable
+
+
+def test_l_exploitant_agricole_ancien_combattant_part_avant_soixante_cinq_ans():
+    """Décret n° 74-428 du 15 mai 1974 (JO du 16 mai 1974, p. 5242), article 1er :
+    les prestations « versées aux travailleurs salariés et non salariés de
+    l'agriculture qui sont anciens combattants titulaires de la carte du combattant
+    ou qui ont été détenus comme prisonniers de guerre sont allouées [...] à partir
+    de : [...] Soixante ans pour ceux dont la durée de captivité et des services
+    militaires en temps de guerre a été d'au moins cinquante-quatre mois » ;
+    article 2, dans la rédaction du décret n° 75-86 (JO du 13 février 1975,
+    p. 1860) : « Soixante-trois ans si l'entrée en jouissance se situe en 1974 ;
+    Soixante ans si l'entrée en jouissance se situe en 1975 ou postérieurement. »
+    L'exploitant, à qui l'article 1122 du code rural oppose soixante-cinq ans,
+    part ainsi le 1er janvier 1975, et en 1986, où
+    l'âge du régime est de soixante-quatre ans, dès soixante ans."""
+    simulateur = Simulateur()
+    # Les âges se comptent du premier jour du mois qui suit la naissance (le
+    # 1er avril 1914) : le 1er janvier 1975 est à soixante ans et neuf mois.
+    assert _exploitant_combattant(simulateur, 1914, 60.0, 54) == (
+        False, pytest.approx(60 + 9 / 12))
+    assert _exploitant_combattant(simulateur, 1914, 61.0, 54) == (
+        True, pytest.approx(60 + 9 / 12))
+    assert _exploitant_combattant(simulateur, 1926, 60.0, 54) == (True, 60.0)
+    # Trente mois : le palier de soixante-deux ans.
+    assert _exploitant_combattant(simulateur, 1926, 61.0, 30) == (False, 62.0)
+    # Sans titre : l'âge du régime.
+    assert _exploitant_combattant(simulateur, 1914, 61.0, None) == (False, 65.0)
+    assert _exploitant_combattant(simulateur, 1926, 60.0, None) == (False, 64.0)
+
+
 # -- la saisie ------------------------------------------------------------------
 
 def test_la_saisie_porte_les_trois_titres_et_les_reecrit():

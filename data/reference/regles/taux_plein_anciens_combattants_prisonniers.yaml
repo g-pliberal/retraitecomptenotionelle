@@ -341,15 +341,19 @@ approximations:
     confirment — mêmes paliers (décret n° 74-427, article 1er, § 2 bis ; décret n° 74-428,
     article 1er ; décret n° 74-434, article 1er, qui renvoie à l'article 1er du décret
     n° 74-54), mêmes étapes, 63 ans en 1974 puis 60 ans
-    dès 1975 (décrets n° 74-1197 et 75-86). L'exploitant agricole n'est pas servi : son
-    allocation et sa retraite de base s'ouvrent pourtant de même (décret n° 74-426,
-    articles 1er et 2 ; décret n° 74-428), mais le modèle ne lui oppose pas l'âge
-    d'ouverture de sa retraite (soixante-cinq ans jusqu'en 1985 à l'article 1122 du code
-    rural, puis 64 à 61 ans de 1986 à 1989), que l'âge du palier abaisserait.
+    dès 1975 (décrets n° 74-1197 et 75-86). L'exploitant agricole, à qui l'article 1122
+    du code rural oppose soixante-cinq ans jusqu'en 1985, puis 64 à 61 ans de 1986 à
+    1989, ouvre ses droits à l'âge du palier, pas avant 63 ans en 1974 et 60 ans dès 1975
+    (décret n° 74-426, articles 1er et 2 ; décret n° 74-428, article 1er ; décret
+    n° 75-86 ; `age_ouverture_des_anciens_combattants` de `msa_non_salaries`, lus au
+    fac-similé le 7 décembre 2026). Le modèle nomme cette ouverture « inaptitude »
+    (`motif_ouverture`), faute d'un motif à elle : le nom ne change ni le montant ni ce
+    que le site affiche.
   effet: >-
     nul pour les salariés agricoles, les artisans et les commerçants ; l'exploitant
-    agricole parti avant cet âge de 1974 à 1989, ancien combattant ou non, a
-    déjà sa retraite à la date demandée
+    agricole ancien combattant parti de 1974 à 1989 avant l'âge du régime, servi depuis
+    le 7 décembre 2026 (né en mars 1926, cinquante-quatre mois de guerre : sa retraite
+    au 1er avril 1986, à soixante ans, et non au 1er avril 1988)
 - ecart: >-
     La réduction de la durée requise des appelés d'Afrique du Nord (L. 351-7-1, R. 351-45,
     IV, loi n° 95-5 du 3 janvier 1995) n'est pas servie : un trimestre de moins pour les

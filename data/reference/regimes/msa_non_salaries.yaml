@@ -76,6 +76,12 @@ liquidation:
   - du: 1974-01-01
     au: 1981-01-01
     age_ouverture: 65
+    # Décret n° 74-428, article 1er (JO du 16 mai 1974, p. 5242), et article 2
+    # dans la rédaction du décret n° 75-86 (JO du 13 février 1975, p. 1860) :
+    # l'âge du palier des mois de guerre, pas avant 63 ans en 1974, 60 ans
+    # « en 1975 ou postérieurement » ; jusqu'en 1989, où l'âge du régime
+    # descend à soixante ans.
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 1.0
@@ -123,6 +129,7 @@ liquidation:
   - du: 1981-01-01
     au: 1986-01-01
     age_ouverture: 65
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 150
     duree_proratisation_trimestres: 100
@@ -161,6 +168,7 @@ liquidation:
   - du: 1986-01-01
     au: 1987-01-01
     age_ouverture: 64
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 150
     duree_proratisation_trimestres: 134
@@ -237,6 +245,7 @@ liquidation:
   - du: 1987-01-01
     au: 1988-01-01
     age_ouverture: 63
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 150
     duree_proratisation_trimestres: 138
@@ -253,6 +262,7 @@ liquidation:
   - du: 1988-01-01
     au: 1989-01-01
     age_ouverture: 62
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 150
     duree_proratisation_trimestres: 142
@@ -269,6 +279,7 @@ liquidation:
   - du: 1989-01-01
     au: 1990-01-01
     age_ouverture: 61
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 150
     duree_proratisation_trimestres: 146
