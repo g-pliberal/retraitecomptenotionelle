@@ -382,13 +382,13 @@ gestionnaires:
       Caisse d'assurance vieillesse des officiers ministériels, officiers
       publics et des compagnies judiciaires (CAVOM)
   cipav:
-    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des architectes, ingénieurs, techniciens et conseils, que le décret n° 77-1324 du 22 novembre 1977 fond avec d'autres"}
+    creation: {annee: 1978, texte: "Décret n° 77-1324 du 22 novembre 1977 portant fusion de sections professionnelles : la Cipav, née de la fusion des sections des architectes et des ingénieurs et techniciens, instituées par l'article 3 du décret n° 48-1179 du 19 juillet 1948, commence ses opérations le 1er janvier 1978 (CNAVPL, recueil statistique 2025)"}
     nom: Caisse interprofessionnelle de prévoyance et d'assurance vieillesse (Cipav)
   cprn:
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des notaires"}
     nom: Caisse de prévoyance et de retraite des notaires (CPRN)
   crea:
-    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celles des artistes et des professeurs de musique, nommées CREA en 1977"}
+    creation: {annee: 1977, texte: "Arrêté du 4 juillet 1977 approuvant les statuts de la section des artistes et des musiciens, nommée Caisse de retraite de l'enseignement et des arts appliqués : née de la fusion des sections des artistes (CAVAR) et des musiciens (CAVMU), elle commence ses opérations le 1er janvier 1977 (CNAVPL, recueil statistique 2025)"}
     fin: {annee: 2004, texte: "Décret n° 2004-461 du 27 mai 2004, article 13, VIII : ses affiliés passent à la Cipav au 1er janvier 2004"}
     nom: >-
       Caisse de retraite de l'enseignement, des arts appliqués, du sport et

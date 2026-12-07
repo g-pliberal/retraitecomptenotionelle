@@ -8473,10 +8473,11 @@ dix-huit caisses en bulles, chacune avec sa fiche : ses cotisants et retraités,
 ses recettes et dépenses de 2010 à 2070 (COR, juin 2024), ses réserves de fin
 2012 à fin 2025 pour neuf, et les textes de ce qu'elle affirme ; puis les 77
 organismes du référentiel : 52 datés par leurs textes, 25 qui gardent les
-dates de leurs régimes et disent pourquoi, les retraités DREES de 18. Restent :
-les effectifs des sections de la CNAVPL (rapport de chaque section) ; fin 2018
-des réserves ; la liste des sections au fac-similé du JO du 24 juillet 1948.
-Note : `193/2026-12-07-toutes-les-caisses-datees-et-citees.md`.
+dates de leurs régimes et disent pourquoi, les retraités DREES de 18, ceux et
+les cotisants des dix sections de la CNAVPL selon son recueil. Fin 2018 des
+réserves n'existe pas sur la base du COR. Reste : la liste des sections au
+fac-similé du JO du 24 juillet 1948.
+Note : `193/2026-12-07-sections-cnavpl-et-fin-2018.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

@@ -34,7 +34,7 @@ import pytest
 import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
-from retraite_notionnelle.donnees.caisses_du_site import CAISSES, lire
+from retraite_notionnelle.donnees.caisses_du_site import CAISSES, lire, retraites_des_organismes
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
 from retraite_notionnelle.web.site import disponible, module, rendre
 
@@ -440,9 +440,9 @@ DATES_DES_ORGANISMES = [
     ("cavamac", 1948, None, "48-1179"),
     ("cavec", 1948, None, "48-1179"),
     ("cavom", 1948, None, "48-1179"),
-    ("cipav", 1948, None, "77-1324"),
+    ("cipav", 1978, None, "77-1324"),
     ("cprn", 1948, None, "48-1179"),
-    ("crea", 1948, 2004, "2004-461"),
+    ("crea", 1977, 2004, "2004-461"),
 ]
 
 
@@ -477,6 +477,41 @@ def test_les_retraites_de_chaque_organisme_viennent_de_la_drees():
     assert "30 623 en 2023" in rangees["cavimac"]
     assert "62 155 en 2024" in rangees["fspoeie"]
     assert "14 769 en 2024" in rangees["banque_de_france"]
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_les_sections_de_la_cnavpl_ont_leurs_retraites_et_leurs_cotisants():
+    """La DREES ne compte pas les sections de la CNAVPL une à une : leurs
+    cotisants et leurs allocataires de droit direct viennent du recueil
+    statistique 2025 de la CNAVPL (tableaux des sections, effectifs de
+    l'exercice ; 7 décembre 2026), recopiés de sa page 33 et de ses tableaux
+    historiques."""
+    lus = retraites_des_organismes(DONNEES)
+    attendus = {  # section : (cotisants, allocataires) de l'exercice 2025, p. 33
+        "cprn": (12_210, 5_554), "cavom": (3_923, 3_115), "carmf": (125_952, 96_065),
+        "carcdsf": (49_572, 26_749), "cavp": (27_586, 29_829),
+        "carpimko": (253_961, 89_356), "carpv": (11_771, 4_992),
+        "cavamac": (11_777, 25_573), "cavec": (15_223, 12_275),
+        "cipav": (168_613, 131_349),
+    }
+    for section, (cotisants, allocataires) in attendus.items():
+        serie = lus[section]
+        assert serie["annees"][-1] == 2025, section
+        assert serie["retraites"][-1] == allocataires, section
+        assert serie["cotisants"][-1] == cotisants, section
+        assert serie["source"] == "CNAVPL", section
+    # Les dix somment à l'ensemble des professions libérales de la page 33.
+    assert sum(a for _, a in attendus.values()) == 424_857
+    assert sum(c for c, _ in attendus.values()) == 680_588
+    # La CREA, fondue dans la Cipav au 1er janvier 2004 : 1977 à 2003.
+    assert lus["crea"]["annees"][0] == 1977 and lus["crea"]["annees"][-1] == 2003
+    # La Cipav de 2000 : les géomètres viennent d'y entrer (73 252 cotisants).
+    cipav = lus["cipav"]
+    assert cipav["cotisants"][cipav["annees"].index(2000)] == 73_252
+    _, corps = rendre("/caisses")
+    rangees = _caisses_du_tableau(corps)
+    assert "96 065 en 2025" in rangees["carmf"] and "CNAVPL" in rangees["carmf"]
+    assert "131 349 en 2025" in rangees["cipav"]
 
 
 # -- Les réserves de chaque caisse, année par année (6 décembre 2026) ---------

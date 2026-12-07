@@ -973,6 +973,19 @@ institutions:
           programme (action 186, chantier 6). Il est à la p. 100 du rapport
           entier (RA_2026_def.pdf).
 
+      - id: cnavpl_recueil_statistique_2025
+        titre: >-
+          Recueil statistique 2025 de l'assurance vieillesse des professions
+          libérales : cotisants et allocataires de chaque section, par exercice
+        url: https://www.cnavpl.fr/wp-content/uploads/2026/04/Recueil-2025_VersionWEB.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_sections_cnavpl.csv
+        note: >-
+          La démographie des dix sections de la CNAVPL, que la DREES ne
+          compte pas une à une, voulue pour la page des caisses le 7 décembre
+          2026 (action 193).
+
       - id: cor_reserves_regimes_historique
         titre: >-
           Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le

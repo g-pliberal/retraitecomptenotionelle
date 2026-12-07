@@ -16723,8 +16723,12 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
     if (!serie || !serie.annees.length) return "—";
     const n = serie.annees.length - 1;
     const derniere = `${g.nombre(serie.retraites[n], 0)} en ${serie.annees[n]}`;
-    return n === 0 ? derniere
-      : `${derniere} <small>(${g.nombre(serie.retraites[0], 0)} en ${serie.annees[0]})</small>`;
+    const premiere = n === 0 ? ""
+      : ` <small>(${g.nombre(serie.retraites[0], 0)} en ${serie.annees[0]})</small>`;
+    // Les sections de la CNAVPL : leur recueil, et leurs cotisants (7 décembre 2026).
+    const cotisants = serie.cotisants
+      ? ` <small>; ${g.nombre(serie.cotisants[n], 0)} cotisants</small>` : "";
+    return `${derniere}${premiere}${cotisants} <small>${echapper(serie.source || "DREES")}</small>`;
   };
   const corps = rangees.map((r) => [
     echapper(nomDe(r.code)),
@@ -16738,7 +16742,7 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
   ]);
   const vivantes = rangees.filter((r) => r.vivant).length;
   const table = g.tableau(
-    ["Caisse", "Ses régimes", "Début", "Fin", "Retraités (DREES)", "Reprise par", "Gestion confiée à"],
+    ["Caisse", "Ses régimes", "Début", "Fin", "Retraités de droit direct", "Reprise par", "Gestion confiée à"],
     corps,
     ["", "texte long", "texte", "texte", "texte", "texte", "texte"],
     `Les ${rangees.length} caisses, de la plus ancienne à la plus récente`,
@@ -16755,7 +16759,9 @@ et la fin du dernier, quand tous se sont éteints ou ont été repris, avec la
 raison pour laquelle elle n'a pas de dates à elle. Ses
 retraités de droit direct sont ceux que l'enquête annuelle de la DREES auprès
 des caisses dénombre, de 2004 à 2024 : un polypensionné compte dans chacune
-de ses caisses. « Reprise par » nomme la caisse qui sert depuis les droits.</p>
+de ses caisses. La DREES ne compte pas une à une les sections de la CNAVPL :
+leurs allocataires et leurs cotisants viennent du recueil statistique 2025 de
+la CNAVPL, effectifs de chaque exercice. « Reprise par » nomme la caisse qui sert depuis les droits.</p>
 ${table}`, "toutes-les-caisses-depliant");
 }
 

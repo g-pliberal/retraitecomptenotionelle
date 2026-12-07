@@ -283,19 +283,42 @@ RETRAITES_DREES: dict[str, tuple[str, ...]] = {
 }
 
 
-def retraites_des_organismes(racine: Path) -> dict[str, dict[str, list[int]]]:
+#: Les sections de la CNAVPL, et la CREA, que la DREES ne compte pas une à
+#: une : leurs cotisants et allocataires de droit direct, du recueil
+#: statistique 2025 de la CNAVPL (``effectifs_sections_cnavpl.csv``,
+#: 7 décembre 2026).
+SECTIONS_CNAVPL = ("cprn", "cavom", "carmf", "carcdsf", "cavp", "carpimko", "carpv",
+                   "cavamac", "cavec", "cipav", "crea")
+
+
+def retraites_des_organismes(racine: Path) -> dict[str, dict]:
     """Les retraités de droit direct de chaque organisme, aux années où la
     DREES publie tous ses codes : la somme compte une fois par régime le
-    polypensionné, comme l'enquête."""
+    polypensionné, comme l'enquête. Les sections de la CNAVPL, que la DREES
+    ne dénombre pas, viennent du recueil de la CNAVPL, avec leurs cotisants ;
+    ``source`` dit d'où vient chaque série."""
     series: dict[str, dict[int, int]] = {}
     for ligne in _lignes(racine / "reference" / "regimes" / "effectifs_retraites.csv"):
         series.setdefault(ligne["caisse"], {})[int(ligne["annee"])] = int(float(ligne["effectifs"]))
-    lus = {}
+    lus: dict[str, dict] = {}
     for organisme, codes in RETRAITES_DREES.items():
         annees = sorted(set.intersection(*(set(series.get(code, {})) for code in codes)))
         if annees:
             lus[organisme] = {
                 "annees": annees,
                 "retraites": [somme_ordonnee(series[code][a] for code in codes) for a in annees],
+                "source": "DREES",
             }
+    sections: dict[str, dict[int, tuple[int, int]]] = {}
+    for ligne in _lignes(racine / "reference" / "regimes" / "effectifs_sections_cnavpl.csv"):
+        sections.setdefault(ligne["section"], {})[int(ligne["annee"])] = (
+            int(ligne["cotisants"]), int(ligne["allocataires"]))
+    for section in SECTIONS_CNAVPL:
+        annees = sorted(sections[section])
+        lus[section] = {
+            "annees": annees,
+            "retraites": [sections[section][a][1] for a in annees],
+            "cotisants": [sections[section][a][0] for a in annees],
+            "source": "CNAVPL",
+        }
     return lus
