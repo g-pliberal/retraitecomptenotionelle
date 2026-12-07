@@ -4299,7 +4299,12 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     "/saviez-vous": (645, 0, 0, 0),
     # Les caisses (action 193) : une affiche, ses bulles et une note, 184 mots
     # le 17 novembre 2026 ; chaque caisse se lit dans sa fiche, repliée.
-    "/caisses": (200, 0, 0, 0),
+    # Relevée le 7 décembre 2026, de 200 à 300 mots, pour 294 lus : à la
+    # demande de Gilles, chaque bulle nomme la caisse qui gère son régime, et
+    # l'affiche compte les régimes qui servent encore des pensions. Ce sont des
+    # étiquettes de la carte, que le décompte ne distingue pas d'une phrase,
+    # comme celles des flux de Coût ; les 71 autres régimes sont repliés.
+    "/caisses": (300, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

@@ -3958,14 +3958,18 @@ function caissesDeRetraite(contexte) {
       const nom = autres.filter((a) => a.nom.split(" (")[0] === court).length > 1 ? l.nom : court;
       const caisse = caisseDuRegime(l.code, inventaire, contexte.paquet.gestionnaires || {});
       return `<li><a class="pastille-regime" href="${g.lien("/caisses", "les-regimes")}" `
-        + `data-vers="les-regimes" data-regime="${l.code}" `
-        + `title="${echapper(caisse ? `géré par ${caisse}` : "")}">${echapper(nom)}</a></li>`;
+        + `data-vers="les-regimes" data-regime="${l.code}">${echapper(nom)}`
+        + (caisse ? `<small class="gere-par">géré par ${echapper(caisse)}</small>` : "")
+        + "</a></li>";
     }).join("");
     return `<div class="famille-de-caisses"><h3>${echapper(libelle)}</h3>`
       + `<ul class="pastilles">${items}</ul></div>`;
   }).join("");
-  const autresRegimes = `<div class="autres-regimes"><h2>Les ${autres.length} autres, `
-    + "sans fiche</h2>" + pastilles + "</div>";
+  // Repliées : leurs noms dépliés passeraient le budget de lecture de la page,
+  // et la caisse de chacune se lit en clair, jamais en infobulle.
+  const autresRegimes = `<div class="autres-regimes">`
+    + g.depliant(`Les ${autres.length} autres, sans fiche`, pastilles, "autres-regimes")
+    + "</div>";
 
   const tete = g.affiche(
     "Les caisses",
