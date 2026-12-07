@@ -27,6 +27,7 @@ mois-là. Les carrières commencent à vingt ans, sauf mention : le maximum de
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -57,8 +58,9 @@ def _coefficient(simulateur: Simulateur, naissance: int, depart: float,
     # Pension de février 1975 : trente-huit années depuis la création de la
     # caisse, en 1937, sous les quarante-deux du maximum de 70 % en
     # soixantièmes que le décret n° 70-654 fixe jusqu'au 1er février 1977 :
-    # aucune majoration.
-    (1908, 67, 1.0),
+    # aucune majoration : le taux du maximum, 70 %, que les trente-huit
+    # années proratisent (test des soixantièmes, plus bas).
+    (1908, 67, 0.70 / 0.75),
     # Pension de février 1979 : quarante-deux années depuis 1937, au maximum
     # de 75 % en cinquantièmes du décret n° 77-44 ; février 1977 à février
     # 1979, deux années entières, 10 %.
@@ -78,6 +80,39 @@ def _coefficient(simulateur: Simulateur, naissance: int, depart: float,
 def test_cinq_pour_cent_par_annee_apres_soixante_cinq_ans(simulateur, naissance, depart,
                                                           attendu):
     assert _coefficient(simulateur, naissance, depart) == pytest.approx(attendu)
+
+
+def _taux(simulateur: Simulateur, naissance: int, debut: int, depart: float) -> float:
+    carriere = simulateur.carriere_simple(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="F",
+        affiliation="clerc_de_notaire", age_debut=debut, age_liquidation=depart)
+    detail = next(p.detail for p in simulateur.scenario_actuel.calculer(carriere)
+                  .pensions_par_regime if p.regime == "crpcen")
+    taux, duree, requise = re.search(r"taux ([\d.]+)% × (\d+)/(\d+)", detail).groups()
+    return float(taux) / 100 * int(duree) / int(requise)
+
+
+@pytest.mark.parametrize("naissance, debut, attendu", [
+    # Pension de février 1975, trente années depuis 1945 : 30/60 = 50 %, et non
+    # les 120/150 × 75 % = 60 % de la règle de 1977.
+    (1915, 30, 30 / 60),
+    # Pension de février 1975, au travail depuis 1930 : trente-huit années
+    # depuis 1937, 38/60 = 63,33 %, sous le maximum de 70 %.
+    (1915, 15, 38 / 60),
+    # Pension de février 1977, quarante années depuis 1937, sous la règle du
+    # décret n° 77-44 (cinquantièmes, 75 %) : 75 %.
+    (1917, 15, 0.75),
+])
+def test_de_1970_a_1977_la_pension_se_compte_en_soixantiemes_jusqu_a_70_pour_cent(
+        simulateur, naissance, debut, attendu):
+    """Décret n° 70-654 du 17 juillet 1970, article 2 (JO du 22 juillet 1970,
+    en vigueur le 1er août), au § 2 de l'article 22 du décret n° 51-721 : « La
+    pension est égale à autant de soixantièmes du salaire annuel fixé au
+    paragraphe 4 ci-après que l'assuré compte d'années d'assurance, sans pouvoir
+    dépasser 70 p. 100 dudit salaire. » Le décret n° 77-44 (en vigueur le 1er
+    février 1977) passe aux cinquantièmes, jusqu'à 75 %. Le modèle servait les
+    cinquantièmes depuis 1937."""
+    assert _taux(simulateur, naissance, debut, 60) == pytest.approx(attendu)
 
 
 def test_rien_sans_le_maximum(simulateur):
