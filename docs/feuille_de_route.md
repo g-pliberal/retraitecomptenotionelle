@@ -8497,15 +8497,15 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 
 ### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
 
-**Reprise, au 6 décembre 2026.** La carte de justesse est au tableau de
+**Reprise, au 7 décembre 2026.** La carte de justesse est au tableau de
 bord (`docs/etat.md`, section 1). Le propriétaire a choisi la traçabilité
 totale : chaque règle renvoie à son texte. Cinq passes ont cité les textes
 mot à mot ; la dernière a fondé environ soixante-dix fiches présumées, et 32
-versions disent ce qui a été cherché sans succès. Aucun paramètre n'a
-changé. Restent les 145 versions qui nomment un texte sans le citer, et des
-écarts à vérifier chacun en son étape : l'âge des femmes de la loi de 1948
-(la réversion est corrigée, `194/2026-12-06-loi-de-1948-reversion.md`, et la
-bonification des mères IEG, `194/2026-12-06-bonification-des-meres-ieg.md`).
+versions disent ce qui a été cherché sans succès. Restent les 145 versions
+qui nomment un texte sans le citer. La réversion de la loi de 1948 et la
+bonification des mères IEG sont corrigées ; l'âge réduit des mères
+fonctionnaires, de 1948 à 1967, était déjà au texte
+(`194/2026-12-07-age-des-meres-deja-porte.md`).
 Le propriétaire décide encore
 si l'Agirc-Arrco se présume demandée avant le régime général. Lire
 `194/2026-12-06-textes-des-regles-presumees.md`, puis
