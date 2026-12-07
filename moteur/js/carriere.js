@@ -1587,6 +1587,8 @@ export class Carriere {
           ([autre, union]) => Object.freeze({
             personne: autre, mariage: union.debut, divorce: union.fin.date,
             remariage: chrono.debutDuMenage(this.chronologie, autre),
+            aSonProfit: Array.isArray(union.fin.au_profit_exclusif_de)
+              ? union.fin.au_profit_exclusif_de.includes(autre) : null,
           })))
         : Object.freeze([]);
     }

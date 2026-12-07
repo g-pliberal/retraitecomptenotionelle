@@ -372,9 +372,12 @@ export function moisDeMariage(debut, fin) {
  * le dit (`partage: parts_egales`), une part égale à chacun, quelle que soit la
  * durée des mariages : aux ouvriers de l'État avant 1979, « la pension est
  * divisée en parts égales entre la veuve et la femme divorcée » (décret
- * n° 65-836, article 19, II, de 1965).
+ * n° 65-836, article 19, II, de 1965). Quand la version le dit
+ * (`part_minimale_du_survivant`), le prorata ne lui laisse pas moins : la
+ * veuve du fonctionnaire garde au moins la moitié depuis la loi de décembre
+ * 1966 qui récrit L. 45.
  */
-function partDuSurvivant(carriere, conjoint, deces, admis, partage) {
+function partDuSurvivant(carriere, conjoint, deces, admis, partage, minimum = null) {
   let autres = 0;
   let admises = 0;
   for (const ex of carriere.exConjoints) {
@@ -390,7 +393,8 @@ function partDuSurvivant(carriere, conjoint, deces, admis, partage) {
     return 1.0;
   }
   const propre = moisDeMariage(conjoint.mariage, deces);
-  return propre / (propre + autres);
+  const part = propre / (propre + autres);
+  return minimum === null || minimum === undefined ? part : Math.max(part, Number(minimum));
 }
 
 /** Le précédent conjoint s'est-il remarié avant le décès de l'assuré ? */
@@ -415,15 +419,25 @@ function admisAuRegimeGeneral(parametres, deces, enfants) {
 /**
  * Les précédents conjoints qui partagent la réversion d'un autre régime, selon
  * ce que la version dit (`ex_conjoints`) : aucun, ceux qui ne se sont pas
- * remariés avant le décès, ou tous. Voir `_admis_ailleurs` du Python.
+ * remariés avant le décès, ou tous. Quand elle le dit, seuls ceux dont le
+ * divorce a été prononcé à leur profit (`ex_conjoints_a_leur_profit`) — la
+ * saisie muette le présume —, et seuls les divorces prononcés depuis une date
+ * (`ex_conjoints_divorces_depuis`) : la femme divorcée du fonctionnaire avant
+ * 1980 (loi du 14 avril 1924, article 26 ; loi n° 48-1450, article 35 ; code
+ * de 1964, L. 44) et de l'ouvrier de l'État avant 1979 (décret n° 65-836,
+ * article 19). Voir `_admis_ailleurs` du Python.
  */
 function admisAilleurs(parametres, deces) {
   const regle = parametres.ex_conjoints ?? "aucun";
+  const aLeurProfit = parametres.ex_conjoints_a_leur_profit === true;
+  const depuis = parametres.ex_conjoints_divorces_depuis ?? null;
+  const ouvert = (ex) => (!aLeurProfit || ex.aSonProfit !== false)
+    && (depuis === null || ex.divorce >= depuis);
   if (regle === "tous") {
-    return () => true;
+    return ouvert;
   }
   if (regle === "non_remaries") {
-    return (ex) => !remarieAvant(ex, deces);
+    return (ex) => ouvert(ex) && !remarieAvant(ex, deces);
   }
   return () => false;
 }
@@ -2287,7 +2301,7 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     // des mariages, et la ligne arrêtée par son union nouvelle.
     const part = entiereAuConjoint(parametres, carriere, conjoint) ? 1.0
       : partDuSurvivant(carriere, conjoint, deces, admisAilleurs(parametres, deces),
-        parametres.partage);
+        parametres.partage, parametres.part_minimale_du_survivant);
     if (MOITIE_SOUS_CONDITION_DE_MARIAGE.includes(fiche.id)) {
       const effet = effetDuMariage(parametres, conjoint, deces, depart, enfants, lendemain);
       const servie = effet !== null;

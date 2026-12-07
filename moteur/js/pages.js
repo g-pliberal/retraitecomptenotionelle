@@ -1175,6 +1175,13 @@ function exConjointFormulaire(saisie, rang) {
       date),
     g.champ(`ex${rang}_remariage`, "Son remariage", ex.remariage ?? "",
       "facultatif : « 2001-09 »", "text", date),
+    g.liste(`ex${rang}_profit`, "Divorce prononcé à son profit exclusif",
+      [["", "Je ne sais pas"], ["oui", "Oui"], ["non", "Non"]], ex.profit ?? "",
+      rang === 1
+        ? "Ne compte que pour un fonctionnaire mort avant 1980, ou un ouvrier de "
+          + "l'État mort avant 1979 : seul l'ex-époux à qui le divorce a profité "
+          + "partage alors la réversion. Sans réponse, le simulateur le présume."
+        : ""),
   ].join("");
 }
 

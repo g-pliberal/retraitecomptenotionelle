@@ -992,6 +992,100 @@ def test_le_fspoeie_partage_par_moitie_avec_l_ex_epouse_avant_1979(
     assert ligne.montant == pytest.approx(0.50 * 20000.0 * part)
 
 
+#: La femme divorcée d'un fonctionnaire, mariée de juin 1905 à juin 1930 (loi
+#: de 1924), ou de juin 1925 à juin 1950 (loi de 1948, code de 1964).
+_DIVORCEE_1924 = {"naissance": "1883", "mariage": "1905-06", "divorce": "1930-06"}
+_DIVORCEE_1948 = {"naissance": "1902", "mariage": "1925-06", "divorce": "1950-06"}
+
+
+@pytest.mark.parametrize("naissance, conjoint, mariage, deces, ex, part, version", [
+    # Loi de 1924 : la veuve et la femme divorcée à son profit se partagent la
+    # pension par moitié (article 26), quelle que soit la durée des mariages.
+    # La saisie qui ne dit pas en faveur de qui le divorce a été prononcé : à son
+    # profit, présumé, comme aux ouvriers de l'État.
+    (1880, "1890", "1937-12", "1947-03-10", _DIVORCEE_1924, 0.5, "loi_de_1924"),
+    (1880, "1890", "1937-12", "1947-03-10", {**_DIVORCEE_1924, "divorce_a_son_profit": True},
+     0.5, "loi_de_1924"),
+    # Prononcé contre elle, ou aux torts partagés : rien (article 26, premier alinéa).
+    (1880, "1890", "1937-12", "1947-03-10", {**_DIVORCEE_1924, "divorce_a_son_profit": False},
+     1.0, "loi_de_1924"),
+    # Un divorce antérieur à la loi : rien (« en cas de divorce postérieur à la
+    # présente loi »).
+    (1880, "1890", "1937-12", "1947-03-10", {**_DIVORCEE_1924, "divorce": "1920-06"},
+     1.0, "loi_de_1924"),
+    # Remariée avant le décès : la loi de 1924 ne lui retire rien.
+    (1880, "1890", "1937-12", "1947-03-10", {**_DIVORCEE_1924, "remariage": "1935-01"},
+     0.5, "loi_de_1924"),
+    # Loi de 1948 : au prorata de la durée des mariages (article 35, III), 87
+    # mois (décembre 1952 à mars 1960) contre 300.
+    (1895, "1910", "1952-12", "1960-03-10", _DIVORCEE_1948, 87 / 387, "loi_de_1948"),
+    # Remariée avant le décès : elle perd son droit (article 35, II).
+    (1895, "1910", "1952-12", "1960-03-10", {**_DIVORCEE_1948, "remariage": "1955-01"},
+     1.0, "loi_de_1948"),
+    # Le divorce qui n'est pas prononcé à son profit exclusif : rien (article 35, I).
+    (1895, "1910", "1952-12", "1960-03-10", {**_DIVORCEE_1948, "divorce_a_son_profit": False},
+     1.0, "loi_de_1948"),
+    # Code de 1964 : par parts égales (L. 45), sauf remariage avant le décès.
+    (1900, "1915", "1956-06", "1966-06-10", _DIVORCEE_1948, 0.5, "code_de_1964"),
+    (1900, "1915", "1956-06", "1966-06-10", {**_DIVORCEE_1948, "remariage": "1960-01"},
+     1.0, "code_de_1964"),
+    (1900, "1915", "1956-06", "1966-06-10", {**_DIVORCEE_1948, "divorce_a_son_profit": False},
+     1.0, "code_de_1964"),
+    # Depuis la loi de décembre 1966 : au prorata de la durée des mariages, la
+    # veuve gardant au moins la moitié. Mort en juin 1968 : 144 mois contre 300,
+    # la veuve garde la moitié ; mariée en 1940, 336 mois contre 204 de
+    # l'ex-épouse (1922-1939), 336/540.
+    (1900, "1915", "1956-06", "1968-06-10", _DIVORCEE_1948, 0.5, "partage_1967"),
+    (1900, "1915", "1940-06", "1968-06-10",
+     {"naissance": "1902", "mariage": "1922-06", "divorce": "1939-06"}, 336 / 540,
+     "partage_1967"),
+])
+def test_la_divorcee_a_son_profit_partage_la_reversion_du_fonctionnaire(
+        simulateur, naissance, conjoint, mariage, deces, ex, part, version):
+    """Loi du 14 avril 1924, article 26 (JO du 15 avril 1924, p. 3497) : « En
+    cas de divorce postérieur à la présente loi et prononcé au profit de la
+    femme, celle-ci aura droit [...] à la pension définie à l'article 23. En cas
+    de remariage du mari, si celui-ci a laissé une veuve ayant droit à pension,
+    cette pension sera, le cas échéant, partagée par moitié entre la veuve et la
+    femme divorcée. » Loi n° 48-1450, article 35 (JO du 21 septembre 1948,
+    p. 9303) : « En cas de divorce prononcé au profit exclusif de la femme,
+    celle-ci a droit [...] à la pension définie à l'article 32, paragraphe I » ;
+    « La femme divorcée qui s'est remariée avant le décès de son premier mari
+    perd son droit à pension » ; la pension « est répartie entre la veuve et la
+    femme divorcée [...] au prorata de la durée totale des années de mariage ».
+    Code de 1964 (JO du 30 décembre 1964, p. 11841-11842), L. 44 et L. 45 : la
+    divorcée à son profit exclusif, non remariée avant le décès ; « la pension
+    est divisée en parts égales entre la veuve et la femme divorcée ». La loi
+    adoptée le 21 décembre 1966 (Sénat, texte définitif n° 92, 1966-1967) récrit
+    L. 45 : la pension « est répartie entre la veuve et la femme divorcée au
+    prorata de la durée totale des années de mariage, sans que toutefois la part
+    de la veuve puisse être inférieure à la moitié ». Une pension de 30 000 :
+    15 000 de réversion, partagés."""
+    carriere = _carriere(simulateur, naissance, 60.0, conjoint, deces, mariage=mariage,
+                         ex_conjoints=(ex,))
+    ligne, = reversion(simulateur.scenario_actuel,
+                       [("fonction_publique_etat", 30000.0, HAUTE)], carriere,
+                       int(deces[:4])).regimes
+    assert (ligne.version, ligne.motif) == (version, "servie")
+    assert ligne.part == pytest.approx(part)
+    assert ligne.montant == pytest.approx(15000.0 * part)
+
+
+@pytest.mark.parametrize("profit, part", [(None, 0.5), (False, 1.0)])
+def test_le_fspoeie_lit_en_faveur_de_qui_le_divorce_a_ete_prononce(simulateur, profit, part):
+    """Décret n° 65-836, article 19 (JO du 2 octobre 1965) : seule la femme
+    divorcée « à son profit exclusif » partage la pension de l'ouvrier ; la
+    saisie qui le dit autrement l'en écarte."""
+    ex = {"naissance": "1902", "mariage": "1925-06", "divorce": "1950-06"}
+    if profit is not None:
+        ex["divorce_a_son_profit"] = profit
+    carriere = _carriere(simulateur, 1900, 60.0, "1915", "1966-06-10", mariage="1956-06",
+                         ex_conjoints=(ex,))
+    ligne, = reversion(simulateur.scenario_actuel, [("fspoeie", 20000.0, HAUTE)],
+                       carriere, 1966).regimes
+    assert ligne.part == pytest.approx(part)
+
+
 @pytest.mark.parametrize("mariage, deces, servie", [
     # Marié avant le départ, en 2012 : aucune condition.
     ("2009-12", "2013-02-10", True),
@@ -4275,6 +4369,9 @@ def test_sans_conjoint_pas_de_reversion(simulateur):
     ({"conjoint": "1962", "mariage": "1984", "ex1": "1958", "ex1_mariage": "1980",
       "ex1_divorce": "1985"}, "précède le divorce d'un précédent mariage"),
     ({"conjoint": "1962", "mariage": "1990", "ex1": "1958", "ex1_mariage": "1980",
+      "ex1_divorce": "1985", "ex1_profit": "peut-etre"},
+     "Précédent conjoint n° 1 : le divorce a été prononcé à son profit exclusif"),
+    ({"conjoint": "1962", "mariage": "1990", "ex1": "1958", "ex1_mariage": "1980",
       "ex1_divorce": "1985", "ex2": "1959", "ex2_mariage": "1984", "ex2_divorce": "1988"},
      "Précédent conjoint n° 2 : le mariage suit les deux naissances"),
 ])
@@ -4733,6 +4830,22 @@ def test_l_adresse_garde_les_precedents_conjoints():
     assert relue.nouvelle_union_depuis == "2025-03"
 
 
+@pytest.mark.parametrize("profit, declare", [("oui", True), ("non", False), (None, None)])
+def test_la_saisie_dit_en_faveur_de_qui_le_divorce_a_ete_prononce(profit, declare):
+    """La femme divorcée d'un fonctionnaire n'a droit, avant 1980, que si le
+    divorce a été prononcé à son profit (loi de 1924, article 26 ; loi de 1948,
+    article 35 ; code de 1964, L. 44) : la saisie le demande (« ex1_profit »),
+    le garde dans l'adresse et le donne à la chronologie ; sans réponse, rien."""
+    from urllib.parse import parse_qsl
+
+    requete = {**PARTAGE, **({"ex1_profit": profit} if profit else {})}
+    saisie = saisie_du_portage(requete)
+    relue = saisie_du_portage(dict(parse_qsl(saisie.requete())))
+    assert relue.ex_conjoints == saisie.ex_conjoints
+    ex, = saisie.conjointDeclare()["ex_conjoints"]
+    assert ex.get("divorce_a_son_profit") == declare
+
+
 def test_la_page_dit_le_partage_et_le_remariage():
     """La carte dit la part du survivant et la fin de la réversion que son
     union nouvelle arrête ; le formulaire demande les précédents conjoints."""
@@ -4743,6 +4856,7 @@ def test_la_page_dit_le_partage_et_le_remariage():
     assert "au prorata des mariages" in page
     assert "jusqu'en avril 2025, que son union nouvelle arrête" in page
     assert 'name="ex1_mariage" value="1980-06"' in page
+    assert 'name="ex1_profit"' in page
     assert "aucun précédent mariage" not in page
 
 

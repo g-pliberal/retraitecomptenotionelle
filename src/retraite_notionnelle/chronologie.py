@@ -611,8 +611,10 @@ def _variations(declarees, prefixe: str, nature: str, quoi: str, debut: str, ava
 
 def _ex_conjoint(assure: dict, rang: int, ex: dict) -> tuple[list[dict], dict]:
     """Un précédent conjoint de l'assuré : sa naissance, le mariage qui les a
-    unis, que le divorce clôt, et, s'il le dit, son remariage — le ménage où il
-    vit depuis, comme celui du conjoint survivant."""
+    unis, que le divorce clôt — prononcé à son profit exclusif ou non, s'il le
+    dit (``au_profit_exclusif_de``, la liste de ceux à qui il a profité seuls)
+    —, et, s'il le dit, son remariage — le ménage où il vit depuis, comme celui
+    du conjoint survivant."""
     personne = f"{EX_CONJOINT}_{rang}"
     jour, precision = date_declaree(ex["naissance"], "la naissance d'un précédent conjoint")
     faits = [fait(f"naissance_{personne}", personne, "naissance", jour,
@@ -627,6 +629,9 @@ def _ex_conjoint(assure: dict, rang: int, ex: dict) -> tuple[list[dict], dict]:
     if divorce <= mariage["debut"]:
         raise ValueError(f"un divorce le {divorce}, avant le mariage")
     mariage["fin"] = {"date": divorce, "cause": "divorce"}
+    if ex.get("divorce_a_son_profit") in (True, False):
+        mariage["fin"]["au_profit_exclusif_de"] = (
+            [personne] if ex["divorce_a_son_profit"] else [])
     if ex.get("remariage") is not None:
         remariage = date_declaree(ex["remariage"], "le remariage")[0]
         if remariage <= divorce:

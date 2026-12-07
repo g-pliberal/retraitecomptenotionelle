@@ -178,6 +178,9 @@ class ExConjoint:
     divorce: str
     #: Son remariage (AAAA-MM-JJ), s'il le dit.
     remariage: str | None = None
+    #: Le divorce a-t-il été prononcé à son profit exclusif ? ``None`` quand la
+    #: saisie ne le dit pas.
+    a_son_profit: bool | None = None
 
 
 @dataclass(frozen=True)

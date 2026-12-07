@@ -8507,7 +8507,9 @@ au remariage, et la bonification des mères IEG sont corrigées ; l'âge réduit
 fonctionnaires, de 1948 à 1967, était déjà au texte
 (`194/2026-12-07-age-des-meres-deja-porte.md`).
 Les clercs partis avant 1970 sont à leurs règles
-(`194/2026-12-07-clercs-de-notaires-avant-1970.md`).
+(`194/2026-12-07-clercs-de-notaires-avant-1970.md`) ; la divorcée à son profit
+partage la réversion du fonctionnaire
+(`194/2026-12-07-divorcee-a-son-profit.md`).
 Le propriétaire décide encore
 si l'Agirc-Arrco se présume demandée avant le régime général. Lire
 `194/2026-12-06-textes-des-regles-presumees.md`, puis

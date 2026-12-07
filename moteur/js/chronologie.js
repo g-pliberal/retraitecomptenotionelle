@@ -545,8 +545,9 @@ function variations(declarees, prefixe, nature, quoi, debut, avant, fin, deja, d
 
 /**
  * Un précédent conjoint de l'assuré : sa naissance, le mariage qui les a unis,
- * que le divorce clôt, et, s'il le dit, son remariage. Voir `_ex_conjoint` du
- * Python.
+ * que le divorce clôt — prononcé à son profit exclusif ou non, s'il le dit
+ * (`au_profit_exclusif_de`, la liste de ceux à qui il a profité seuls) —, et,
+ * s'il le dit, son remariage. Voir `_ex_conjoint` du Python.
  */
 function exConjoint(assure, rang, ex) {
   const personneEx = `${EX_CONJOINT}_${rang}`;
@@ -565,6 +566,9 @@ function exConjoint(assure, rang, ex) {
     throw new Error(`un divorce le ${divorce}, avant le mariage`);
   }
   mariage.fin = { date: divorce, cause: "divorce" };
+  if (ex.divorce_a_son_profit === true || ex.divorce_a_son_profit === false) {
+    mariage.fin.au_profit_exclusif_de = ex.divorce_a_son_profit ? [personneEx] : [];
+  }
   if (ex.remariage !== null && ex.remariage !== undefined) {
     const [remariage] = dateDeclaree(ex.remariage, "le remariage");
     if (remariage <= divorce) {

@@ -37,7 +37,7 @@ versions:
       loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions
       militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du Journal
       officiel du 15 avril 1924, p. 3497 (dossier du projet, JORF_19240415_105.pdf)
-    article: articles 23 et 27
+    article: articles 23, 26 et 27
     publie_le: 1924-04-15
     citation: >-
       « Les veuves des fonctionnaires et employés civils ont droit à une pension égale à
@@ -52,7 +52,14 @@ versions:
       cessation. » ; article 27 : « Si la veuve se remarie, elle peut, à l'expiration
       de l'année qui suit son nouveau mariage, renoncer à sa pension. Dans ce cas, elle
       a droit au versement immédiat d'un capital représentant trois annuités de cette
-      pension »
+      pension » ; article 26 : « La femme séparée de corps ou divorcée, lorsque le
+      jugement a été prononcé contre elle, ne peut prétendre à la pension de veuve
+      [...] En cas de divorce postérieur à la présente loi et prononcé au profit de
+      la femme, celle-ci aura droit, ainsi que les enfants mineurs, à la pension
+      définie à l'article 23. En cas de remariage du mari, si celui-ci a laissé une
+      veuve ayant droit à pension, cette pension sera, le cas échéant, partagée par
+      moitié entre la veuve et la femme divorcée ; au décès de l'une, sa part
+      accroîtra à l'autre, sauf réversion de droit au profit d'enfants mineurs. »
     lu_le: 2026-12-07
   nee_de: JORFTEXT000000522949
   # La loi de 1948 ne vaut que pour les droits ouverts après sa promulgation
@@ -62,15 +69,18 @@ versions:
     liquidation.date_effet: [null, 1948-09-21]
   contenu:
     droit: 50 % de la pension obtenue par le mari ou qu'il aurait obtenue
-    beneficiaire: la veuve
+    beneficiaire: la veuve ; la femme divorcée à son profit après la loi (article 26)
     conditions: >-
       le mariage contracté deux ans au moins avant la cessation d'activité, sauf
       enfant issu d'un mariage antérieur à elle ; aucune autre voie : ni les six ans
       ni les trois ans de mariage de l'article 36 de la loi de 1948. Le remariage
       n'éteint pas la pension : la veuve peut y renoncer contre trois annuités, ce
-      que le modèle ne sert pas. La femme divorcée à son profit après 1924 a droit
-      à la pension de l'article 23, partagée par moitié avec la veuve (article 26) :
-      le modèle ne la sert pas. Comme pour 1948, le modèle lit la cessation au
+      que le modèle ne sert pas. La femme divorcée à son profit depuis la loi du 14
+      avril 1924 (publiée le 15, borne comprise) a droit à la pension de l'article 23, partagée par moitié avec la veuve
+      (article 26), même remariée : la loi ne le lui retire pas ; la saisie qui ne
+      dit pas en faveur de qui le divorce a été prononcé le présume à son profit,
+      comme aux ouvriers de l'État ; le modèle ne lui demande pas la condition de
+      mariage de l'article 23, ni ne fait accroître sa part au décès de l'une. Comme pour 1948, le modèle lit la cessation au
       départ et ne distingue pas la pension d'invalidité, où le mariage doit
       précéder l'événement. La borne est la date d'effet : un décès du 1er au 20
       septembre 1948, qui prend effet le 1er octobre, passe à la loi de 1948. La
@@ -78,7 +88,10 @@ versions:
       son propre texte lu
     parametres:
       taux: 0.50
-      ex_conjoints: aucun
+      ex_conjoints: tous
+      ex_conjoints_a_leur_profit: true
+      ex_conjoints_divorces_depuis: "1924-04-15"
+      partage: parts_egales
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
       mariage_minimum_annees: null
@@ -102,7 +115,7 @@ versions:
       Journal officiel du 21 septembre 1948 (dépôt privé des fac-similés,
       JORF_19480921_224.pdf), dont l'OCR entremêle les colonnes
     article: >-
-      article 32, I, III et X, et article 36, I
+      article 32, I, III et X, article 35 et article 36, I
     publie_le: 1948-09-21
     citation: >-
       « I. — Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p.
@@ -129,7 +142,17 @@ versions:
       pension est immédiate. » ; article 32, X (p. 9303) : « Les veuves remariées ou
       vivant en état de concubinage notoire percevront, sans augmentation de taux, les
       émoluments dont elles bénéficiaient antérieurement à leur nouvel état. »
-    lu_le: 2026-12-06
+      ; article 35 : « I. — La femme, séparée de corps ou
+      divorcée, lorsque le jugement n'a pas été prononcé exclusivement en sa faveur,
+      ne peut prétendre à la pension de veuve [...] II. — En cas de divorce prononcé
+      au profit exclusif de la femme, celle-ci a droit, ainsi que les enfants
+      mineurs, à la pension définie à l'article 32, paragraphe I. [...] La femme
+      divorcée qui s'est remariée avant le décès de son premier mari perd son droit
+      à pension. III. — En cas de remariage du mari, si celui-ci a laissé une veuve
+      ayant droit à la pension définie à l'article 32, paragraphe I, cette pension
+      est répartie entre la veuve et la femme divorcée — sauf renonciation volontaire
+      de sa part — au prorata de la durée totale des années de mariage. » (p. 9303)
+    lu_le: 2026-12-07
   - id: JORFTEXT000000875638
     reference: >-
       loi n° 64-1339 du 26 décembre 1964, Journal officiel du 30 décembre 1964, page
@@ -153,7 +176,7 @@ versions:
     liquidation.date_effet: [1948-09-21, 1965-01-01]
   contenu:
     droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
-    beneficiaire: la veuve
+    beneficiaire: la veuve ; la femme divorcée à son profit exclusif (article 35)
     conditions: >-
       le mariage contracté deux ans au moins avant la cessation d'activité, sauf
       enfant issu d'un mariage antérieur à elle ; à défaut (article 36, I), trois
@@ -175,11 +198,16 @@ versions:
       « déjà concédée » : le modèle l'étend à la veuve dont le droit s'est ouvert
       avant décembre 1964 et qui se remarie après, que l'article 2 laisse hors du
       code nouveau, et donc hors de la perte de L. 46. Une union close avant la
-      date d'effet ne fige rien. La femme divorcée à son profit exclusif (article 35,
-      II) n'est pas servie
+      date d'effet ne fige rien. La femme divorcée à son profit exclusif, non
+      remariée avant le décès, partage la pension avec la veuve au prorata des
+      mariages (article 35, II et III), que le modèle compte en mois comme au
+      régime général, là où le texte dit « années de mariage » ; la saisie muette
+      la présume divorcée à son profit ; le modèle ne lui demande pas la condition
+      de mariage de l'article 32, III
     parametres:
       taux: 0.50
-      ex_conjoints: aucun
+      ex_conjoints: non_remaries
+      ex_conjoints_a_leur_profit: true
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
       mariage_minimum_annees: 6
@@ -209,14 +237,22 @@ versions:
       et militaires de retraite, lue au fac-similé du Journal officiel du 30 décembre
       1964 (dépôt privé des fac-similés, JORF_19641230_304.pdf)
     article: >-
-      L. 38 du code annexé
+      L. 38, L. 44 et L. 45 du code annexé
     publie_le: 1964-12-30
     citation: >-
       « Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p. 100
       de la pension obtenue par le mari ou qu'il aurait pu obtenir au jour de son décès,
       et augmentée, le cas échéant, de la moitié de la rente d'invalidité dont il
-      bénéficiait ou aurait pu bénéficier. »
-    lu_le: 2026-12-06
+      bénéficiait ou aurait pu bénéficier. » ; L. 44 : « En cas de divorce prononcé
+      au profit exclusif de la femme, celle-ci, sauf si elle s'est remariée avant le
+      décès de son premier mari, a droit à la pension définie au premier alinéa de
+      l'article L. 38. » ; L. 45 : « Lorsque, au décès du mari, il existe une veuve
+      ayant droit à la pension définie au premier alinéa de l'article L. 38 et une
+      femme divorcée à son profit exclusif, la pension est divisée en parts égales
+      entre la veuve et la femme divorcée, sauf renonciation volontaire de cette
+      dernière ou remariage de sa part avant le décès de son premier mari. » (p.
+      11841-11842)
+    lu_le: 2026-12-07
   - id: LEGIARTI000006362767
     article: L. 39
     en_vigueur: 1964-12-01
@@ -226,22 +262,73 @@ versions:
       Ou si le mariage, antérieur ou postérieur à la cessation de l'activité, a duré
       au moins quatre années. »
   bornes:
-    liquidation.date_effet: [1965-01-01, 1980-01-19]
+    liquidation.date_effet: [1965-01-01, 1967-01-01]
   contenu:
     droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
-    beneficiaire: la veuve
+    beneficiaire: la veuve ; la femme divorcée à son profit exclusif (L. 44)
     conditions: >-
       deux ans de services depuis le mariage, sauf enfant issu du mariage antérieur
-      à la cessation ; à défaut, un enfant issu du mariage, ou quatre ans de mariage
+      à la cessation ; à défaut, un enfant issu du mariage, ou quatre ans de mariage ;
+      la femme divorcée à son profit exclusif, non remariée avant le décès, partage
+      la pension par parts égales avec la veuve (L. 44 et L. 45) ; la saisie muette
+      la présume divorcée à son profit ; le modèle ne lui demande pas la condition
+      de mariage de L. 39
     parametres:
       taux: 0.50
-      ex_conjoints: aucun
+      ex_conjoints: non_remaries
+      ex_conjoints_a_leur_profit: true
+      partage: parts_egales
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
       fiabilite: haute
+  exemples: aucun trouvé
+- id: partage_1967
+  statut: supposee
+  hypothese: >-
+    la loi adoptée définitivement par le Sénat le 21 décembre 1966 (texte définitif
+    n° 92, 1966-1967), dont ni le numéro ni la date de promulgation ne sont lus,
+    récrit le premier alinéa de L. 45 ; elle est présumée valoir pour les réversions
+    qui prennent effet depuis le 1er janvier 1967. La loi n° 75-617 du 11 juillet
+    1975 (articles 13 et 14, en vigueur le 1er janvier 1976) et la loi n° 78-753 du
+    17 juillet 1978, qui touchent encore L. 44 et L. 45, ne sont pas lues : le
+    modèle garde jusqu'en 1980 la règle de 1966
+  fiabilite: faible
+  textes:
+  - reference: >-
+      texte définitif n° 92 du Sénat, session 1966-1967, adopté le 21 décembre 1966
+      (https://www.senat.fr/leg/1966-1967/ta1966_1967_0092.pdf), lu le 7 décembre
+      2026 par la relecture
+    article: L. 45, premier alinéa
+    en_vigueur: 1967-01-01
+    citation: >-
+      la pension « est répartie entre la veuve et la femme divorcée au prorata de la
+      durée totale des années de mariage, sans que toutefois la part de la veuve
+      puisse être inférieure à la moitié »
+    lu_le: 2026-12-07
+  bornes:
+    liquidation.date_effet: [1967-01-01, 1980-01-19]
+  contenu:
+    droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
+    beneficiaire: la veuve ; la femme divorcée à son profit exclusif (L. 44)
+    conditions: >-
+      celles du code de 1964 (L. 39) ; la femme divorcée à son profit exclusif, non
+      remariée avant le décès, partage la pension avec la veuve au prorata des
+      mariages, comptés en mois comme au régime général, la veuve gardant au moins
+      la moitié ; la saisie muette la présume divorcée à son profit
+    parametres:
+      taux: 0.50
+      ex_conjoints: non_remaries
+      ex_conjoints_a_leur_profit: true
+      part_minimale_du_survivant: 0.5
+      beneficiaire: veuve
+      mariage_services_minimum_annees: 2
+      mariage_minimum_annees: 4
+      age_minimum: null
+      perte_au_remariage: [mariage, concubinage]
+      fiabilite: estimee
   exemples: aucun trouvé
 - id: veuves_1980
   statut: lue
@@ -732,7 +819,9 @@ code:
     admisAilleurs, finAuRemariage, jusquAuRemariage, gelAuRemariage ;
     moteur/js/regimes.js : Reversions
   parametres: >-
-    contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
+    contenu.parametres de chaque version : taux, ex_conjoints,
+    ex_conjoints_a_leur_profit, ex_conjoints_divorces_depuis, partage,
+    part_minimale_du_survivant, beneficiaire,
     mariage_services_minimum_annees, mariage_minimum_annees,
     age_si_seule_la_duree_du_mariage, mariage_avec_enfant_annees,
     enfant_si_mariage_avant_cessation, age_minimum, perte_au_remariage,

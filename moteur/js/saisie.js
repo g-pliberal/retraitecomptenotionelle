@@ -2617,6 +2617,7 @@ export class Saisie {
       ex_conjoints: this.ex_conjoints.map((ex) => ({
         naissance: ex.naissance, mariage: ex.mariage, divorce: ex.divorce,
         remariage: ex.remariage || null,
+        ...(ex.profit ? { divorce_a_son_profit: ex.profit === "oui" } : {}),
       })),
     };
   }
@@ -3643,6 +3644,11 @@ export class Saisie {
         throw new ErreurSaisie(
           `Précédent conjoint n° ${rang} : son remariage suit le divorce.`);
       }
+      if (ex.profit && !PROFITS_DU_DIVORCE.includes(ex.profit)) {
+        throw new ErreurSaisie(
+          `Précédent conjoint n° ${rang} : le divorce a été prononcé à son profit `
+          + "exclusif (« oui »), ou non (« non ») ; laisser vide si vous ne savez pas.");
+      }
       finPrecedente = jours.divorce;
     });
     if (dates.mariage < finPrecedente) {
@@ -3693,6 +3699,7 @@ export class Saisie {
       ...Object.fromEntries(this.ex_conjoints.flatMap((ex, i) => [
         [`ex${i + 1}`, ex.naissance], [`ex${i + 1}_mariage`, ex.mariage],
         [`ex${i + 1}_divorce`, ex.divorce], [`ex${i + 1}_remariage`, ex.remariage],
+        [`ex${i + 1}_profit`, ex.profit],
       ]).filter(([, valeur]) => valeur)),
       ...(this.progressive !== null
         ? { progressive: this.moisDe(this.progressive, true),
@@ -3947,14 +3954,20 @@ function metiersSaisis(parametres, salairePrecedent, moisDeNaissance, tolerante 
 
 /**
  * Les précédents conjoints, lus dans « ex1… » et « ex2… » : la naissance
- * (« ex1 »), le mariage (« _mariage »), le divorce (« _divorce ») et le
- * remariage (« _remariage »). Une ligne commencée se refuse sans l'un des trois
- * premiers.
+ * (« ex1 »), le mariage (« _mariage »), le divorce (« _divorce »), le
+ * remariage (« _remariage ») et, s'il le dit, si le divorce a été prononcé à
+ * son profit exclusif (« _profit » : « oui » ou « non »), que la réversion des
+ * fonctionnaires d'avant 1980 lit. Une ligne commencée se refuse sans l'un des
+ * trois premiers.
  */
+//: Les réponses à « le divorce a-t-il été prononcé à son profit exclusif ? ».
+export const PROFITS_DU_DIVORCE = Object.freeze(["oui", "non"]);
+
 function exConjointsSaisis(parametres, tolerante = false) {
   const exConjoints = [];
   for (let rang = 1; rang <= EX_CONJOINTS_MAXIMUM; rang += 1) {
-    const [naissance, mariage, divorce, remariage] = ["", "_mariage", "_divorce", "_remariage"]
+    const [naissance, mariage, divorce, remariage, profit] = [
+      "", "_mariage", "_divorce", "_remariage", "_profit"]
       .map((suffixe) => String(parametres[`ex${rang}${suffixe}`] ?? "").trim());
     if (!naissance && !mariage && !divorce && !remariage) {
       continue;
@@ -3968,7 +3981,7 @@ function exConjointsSaisis(parametres, tolerante = false) {
         + "mariage et celle du divorce, ou laisser sa ligne entièrement vide.",
       );
     }
-    exConjoints.push({ naissance, mariage, divorce, remariage });
+    exConjoints.push({ naissance, mariage, divorce, remariage, profit });
   }
   return exConjoints;
 }
