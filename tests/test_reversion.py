@@ -849,21 +849,62 @@ def test_la_reversion_de_la_loi_de_1924(simulateur, mariage, deces, enfants, uni
     assert ligne[2:6] == attendu
 
 
-def test_la_veuve_remariee_de_la_loi_de_1948_garde_sa_pension(simulateur):
+@pytest.mark.parametrize("union, depuis, jusqua, gel, leve", [
+    # Remariée en mai 1962, toujours mariée : figée pour de bon.
+    ("mariage", "1962-05-01", None, "1962-05-01", None),
+    # En concubinage de 1961 à juin 1963 : la loi de 1964 lui rend sa pension
+    # entière à sa date d'effet, le 1er décembre 1964 (article 10).
+    ("concubinage", "1961-02-01", "1963-06-15", "1961-02-01", "1964-12-01"),
+    # Le nouveau mariage dissous en septembre 1975 : entière de ce jour.
+    ("mariage", "1962-05-01", "1975-09-20", "1962-05-01", "1975-09-20"),
+])
+def test_la_veuve_remariee_de_la_loi_de_1948_garde_sa_pension_figee(
+        simulateur, union, depuis, jusqua, gel, leve):
     """Loi n° 48-1450, article 32, X (JO du 21 septembre 1948, p. 9303) : « Les
     veuves remariées ou vivant en état de concubinage notoire percevront, sans
     augmentation de taux, les émoluments dont elles bénéficiaient antérieurement
-    à leur nouvel état. » Marié deux ans avant son départ de 1955, mort en mars
-    1960 ; sa veuve se remarie en mai 1962 : elle garde la moitié de sa pension
-    (le modèle ne la gèle pas). Le code de 1964 seul l'éteint (L. 46)."""
+    à leur nouvel état. » Loi n° 64-1339, article 10 : elles « recouvreront
+    l'intégralité de leur allocation ou de leur pension à compter de la date,
+    soit de la dissolution du nouveau mariage, par décès ou divorce, soit de la
+    cessation du concubinage ou, si ces circonstances sont déjà intervenues, à
+    compter de la date d'effet de la présente loi » (le 1er décembre 1964).
+    Marié deux ans avant son départ de 1955, mort en mars 1960 : sa veuve garde
+    la moitié de sa pension, que son nouvel état fige ; le code de 1964 seul
+    l'éteint (L. 46)."""
     carriere = _carriere(simulateur, 1895, 60.0, "1910", "1960-03-10", mariage="1952-12",
-                         nouvelle_union="mariage", union_depuis="1962-05-01")
+                         nouvelle_union=union, union_depuis=depuis, union_fin=jusqua)
     resultat = reversion(simulateur.scenario_actuel,
                          [("fonction_publique_etat", 30000.0, HAUTE)], carriere, 1960)
     ligne, = resultat.regimes
     assert (round(ligne.montant, 2), ligne.motif, ligne.version) == (15000.0, "servie",
                                                                       "loi_de_1948")
-    assert ligne.fin is None
+    assert (ligne.fin, ligne.gel, ligne.gel_leve) == (None, gel, leve)
+
+
+@pytest.mark.parametrize("jusqua", ["1963-09-01", "1970-06-15"])
+def test_le_gel_leve_avant_la_jouissance_differee_ne_fige_rien(simulateur, jusqua):
+    """Veuve née en 1925, mariée six ans sans enfant : sa jouissance est
+    différée à ses cinquante-cinq ans (article 36, I), en février 1980. Son
+    union nouvelle, close avant, et le gel levé avant cette date (au plus tôt
+    le 1er décembre 1964, loi n° 64-1339, article 10), ne la fige pas."""
+    carriere = _carriere(simulateur, 1900, 55.0, "1925", "1962-03-10", mariage="1954-06",
+                         nouvelle_union="mariage", union_depuis="1963-05-01",
+                         union_fin=jusqua)
+    ligne, = reversion(simulateur.scenario_actuel,
+                       [("fonction_publique_etat", 30000.0, HAUTE)], carriere, 1962).regimes
+    assert (ligne.version, ligne.date_effet, ligne.gel, ligne.gel_leve) == (
+        "loi_de_1948", "1980-02-01", None, None)
+
+
+def test_la_veuve_de_la_loi_de_1924_remariee_n_est_pas_figee(simulateur):
+    """Loi du 14 avril 1924, article 27 : la veuve remariée « peut » renoncer à
+    sa pension ; aucun texte lu ne la fige. La loi de 1948 ne vaut que pour les
+    droits ouverts après elle (article 64)."""
+    carriere = _carriere(simulateur, 1880, 60.0, "1890", "1947-03-10", mariage="1937-12",
+                         nouvelle_union="mariage", union_depuis="1950-05-01")
+    ligne, = reversion(simulateur.scenario_actuel,
+                       [("fonction_publique_etat", 30000.0, HAUTE)], carriere, 1947).regimes
+    assert (ligne.version, ligne.gel) == ("loi_de_1924", None)
 
 
 @pytest.mark.parametrize("mariage, deces, version, servie", [
@@ -4666,6 +4707,19 @@ def test_le_concubinage_eteint_la_reversion_de_la_fonction_publique(saisies, uni
         "naissance": "1958", "liquidation": "62", "conjoint": "1960", "deces": "2023-05",
         "statut": "fonctionnaire_etat", "nouvelle_union": union})["regimes"]}
     assert lignes["fonction_publique_etat"]["motif"] == motif
+
+
+def test_la_page_dit_la_reversion_figee_par_le_remariage():
+    """La carte dit d'où le remariage fige la réversion de la loi de 1948, et
+    d'où la loi n° 64-1339 la rend entière (article 10)."""
+    from retraite_notionnelle.web.site import rendre
+
+    _, page = rendre("/simuler", {
+        "naissance": "1900", "liquidation": "55", "conjoint": "1910", "mariage": "1952-12",
+        "deces": "1960-03", "statut": "fonctionnaire_etat", "nouvelle_union": "mariage",
+        "nouvelle_union_depuis": "1962-05", "nouvelle_union_fin": "1963-06"})
+    assert ("figée à partir de mai 1962 par son union nouvelle, sans revalorisation, "
+            "puis entière de nouveau à partir de décembre 1964") in page
 
 
 def test_l_adresse_garde_les_precedents_conjoints():

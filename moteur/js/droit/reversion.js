@@ -143,7 +143,7 @@ export class ReversionRegime {
     ecretement_du_maximum = 0.0, maximum = 0.0, plafond = 0.0,
     ressources_retenues = 0.0, plafond_du_menage = false, periode_de_reference = 0,
     ressources_examinees_au = null, moments_examines = [],
-    part = 1.0, fin = null,
+    part = 1.0, fin = null, gel = null, gel_leve = null,
     limite_cumul = 0.0,
     majoration_forfaitaire_enfants = 0.0, majoration_forfaitaire_enfants_etapes = [],
     majorations_forfaitaires = [], cumul_effet = null, reduction_du_cumul = 0.0,
@@ -207,6 +207,11 @@ export class ReversionRegime {
     // Le jour où l'union nouvelle du survivant éteint la réversion, quand elle
     // suit la date d'effet ; null sinon.
     this.fin = fin;
+    // Le jour d'où l'union nouvelle du survivant fige la réversion, payée
+    // « sans augmentation de taux », et celui où il en recouvre l'intégralité,
+    // null quand l'union dure : voir `gelAuRemariage`. null sans gel.
+    this.gel = gel;
+    this.gel_leve = gel_leve;
     // La limite de cumul de la réversion d'avant juillet 2004 avec les
     // retraites du survivant (D. 355-1) ; 0 sans elle.
     this.limite_cumul = limite_cumul;
@@ -269,6 +274,7 @@ export class ReversionRegime {
       periode_de_reference: this.periode_de_reference,
       ressources_examinees_au: this.ressources_examinees_au,
       moments_examines: [...this.moments_examines], part: this.part, fin: this.fin,
+      gel: this.gel, gel_leve: this.gel_leve,
       limite_cumul: this.limite_cumul,
       majoration_forfaitaire_enfants: this.majoration_forfaitaire_enfants,
       majoration_forfaitaire_enfants_etapes: this.majoration_forfaitaire_enfants_etapes.map(
@@ -455,14 +461,50 @@ function finAuRemariage(parametres, conjoint) {
   return moisSuivant(conjoint.nouvelle_union_depuis);
 }
 
+/** Un jour, ou un mois `AAAA-MM` pris à son premier jour. */
+function auJour(date) {
+  return date.length === 7 ? `${date}-01` : date;
+}
+
+/**
+ * La ligne figée par l'union nouvelle du survivant, quand la version la dit
+ * payée « sans augmentation de taux » (`gel_au_remariage`, loi n° 48-1450,
+ * article 32, X) : `gel`, le jour de cette union, ou la date d'effet qu'elle
+ * précède ; `gel_leve`, le jour où le survivant en recouvre l'intégralité, la
+ * fin de l'union, mais pas avant `gel_leve_au_plus_tot` (loi n° 64-1339,
+ * article 10), null quand l'union dure.
+ */
+function gelAuRemariage(ligne, parametres, conjoint) {
+  const union = conjoint.nouvelle_union ?? null;
+  const depuis = conjoint.nouvelle_union_depuis ?? null;
+  if (union === null || depuis === null || ligne.date_effet === null || ligne.montant <= 0
+      || !(parametres.gel_au_remariage ?? []).includes(union)) {
+    return ligne;
+  }
+  const jour = auJour(String(depuis));
+  const gel = jour > ligne.date_effet ? jour : ligne.date_effet;
+  const finUnion = conjoint.nouvelle_union_fin ?? null;
+  let leve = finUnion === null ? null : auJour(String(finUnion));
+  const auPlusTot = parametres.gel_leve_au_plus_tot ?? null;
+  if (leve !== null && auPlusTot !== null && leve < String(auPlusTot)) {
+    leve = String(auPlusTot);
+  }
+  if (leve !== null && leve <= ligne.date_effet) {
+    // Le gel levé avant la date d'effet ne fige rien.
+    return ligne;
+  }
+  return ligne.avec({ gel, gel_leve: leve });
+}
+
 /**
  * La ligne, arrêtée par l'union nouvelle du survivant : sans montant quand
- * l'union précède sa date d'effet, jusqu'à elle sinon.
+ * l'union précède sa date d'effet, jusqu'à elle sinon ; ou figée par elle,
+ * quand la version le dit (`gelAuRemariage`).
  */
 function jusquAuRemariage(ligne, parametres, conjoint) {
   const fin = finAuRemariage(parametres, conjoint);
   if (fin === null || ligne.date_effet === null || ligne.montant <= 0) {
-    return ligne;
+    return gelAuRemariage(ligne, parametres, conjoint);
   }
   if (fin <= ligne.date_effet) {
     return ligne.avec({ montant: 0.0, motif: "remariage", majoration: 0.0 });

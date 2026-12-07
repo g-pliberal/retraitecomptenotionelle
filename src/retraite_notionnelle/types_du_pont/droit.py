@@ -742,6 +742,12 @@ class ReversionRegime:
     #: (``perte_au_remariage``), quand elle suit la date d'effet ; ``None``
     #: sinon.
     fin: str | None = None
+    #: Le jour d'où l'union nouvelle du survivant fige la réversion, payée
+    #: « sans augmentation de taux » (``gel_au_remariage``, loi n° 48-1450,
+    #: article 32, X), et celui où il en recouvre l'intégralité (loi
+    #: n° 64-1339, article 10), ``None`` quand l'union dure ; ``None`` sans gel.
+    gel: str | None = None
+    gel_leve: str | None = None
     #: La limite de cumul de la réversion d'avant juillet 2004 avec les
     #: retraites personnelles du survivant (D. 355-1) : la plus haute de la
     #: limite forfaitaire, de la limite calculée et de la réversion même ;
@@ -813,7 +819,8 @@ class ReversionRegime:
                 "periode_de_reference": self.periode_de_reference,
                 "ressources_examinees_au": self.ressources_examinees_au,
                 "moments_examines": list(self.moments_examines), "part": self.part,
-                "fin": self.fin, "limite_cumul": self.limite_cumul,
+                "fin": self.fin, "gel": self.gel, "gel_leve": self.gel_leve,
+                "limite_cumul": self.limite_cumul,
                 "majoration_forfaitaire_enfants": self.majoration_forfaitaire_enfants,
                 "majoration_forfaitaire_enfants_etapes": [
                     {"date": jour, "montant": montant}

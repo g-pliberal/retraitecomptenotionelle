@@ -102,7 +102,7 @@ versions:
       Journal officiel du 21 septembre 1948 (dépôt privé des fac-similés,
       JORF_19480921_224.pdf), dont l'OCR entremêle les colonnes
     article: >-
-      article 32, I et III, et article 36, I
+      article 32, I, III et X, et article 36, I
     publie_le: 1948-09-21
     citation: >-
       « I. — Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p.
@@ -126,8 +126,24 @@ versions:
       l'âge de cinquante-cinq ans. Au cas d'existence, au moment du décès du mari, d'un
       ou plusieurs enfants issus du mariage, le droit à pension de veuve est acquis
       après une durée de trois années seulement de ce mariage, et la jouissance de la
-      pension est immédiate. »
+      pension est immédiate. » ; article 32, X (p. 9303) : « Les veuves remariées ou
+      vivant en état de concubinage notoire percevront, sans augmentation de taux, les
+      émoluments dont elles bénéficiaient antérieurement à leur nouvel état. »
     lu_le: 2026-12-06
+  - id: JORFTEXT000000875638
+    reference: >-
+      loi n° 64-1339 du 26 décembre 1964, Journal officiel du 30 décembre 1964, page
+      11836 (data/reference/textes/apportes/loi_1964_12_26_code_des_pensions_civiles_et_militaires.md)
+    article: article 10 de la loi
+    publie_le: 1964-12-30
+    citation: >-
+      « Les veuves dont l'allocation a été supprimée ou dont la pension déjà concédée
+      est payée sans augmentation de taux en raison d'un remariage ou d'un état de
+      concubinage notoire recouvreront l'intégralité de leur allocation ou de leur
+      pension à compter de la date, soit de la dissolution du nouveau mariage, par
+      décès ou divorce, soit de la cessation du concubinage ou, si ces circonstances
+      sont déjà intervenues, à compter de la date d'effet de la présente loi. »
+    lu_le: 2026-12-07
   nee_de: JORFTEXT000000684723
   # Le code de 1964 vaut pour les décès depuis le 1er décembre 1964 (loi n°
   # 64-1339, articles 1er et 2) ; la réversion prend effet le mois qui suit le
@@ -151,7 +167,15 @@ versions:
       remariées ou vivant en état de concubinage notoire percevront, sans
       augmentation de taux, les émoluments dont elles bénéficiaient
       antérieurement à leur nouvel état » (article 32, X, p. 9303) ; le modèle la
-      garde, sans la geler. La femme divorcée à son profit exclusif (article 35,
+      garde, figée du jour de ce nouvel état (gel_au_remariage). Elle en
+      « recouvre l'intégralité » à la dissolution du nouveau mariage ou à la
+      cessation du concubinage, ou, s'ils précèdent la loi n° 64-1339, à sa date
+      d'effet, le 1er décembre 1964 (article 10 de cette loi,
+      gel_leve_au_plus_tot). L'article 10 est transitoire ; il vise la pension
+      « déjà concédée » : le modèle l'étend à la veuve dont le droit s'est ouvert
+      avant décembre 1964 et qui se remarie après, que l'article 2 laisse hors du
+      code nouveau, et donc hors de la perte de L. 46. Une union close avant la
+      date d'effet ne fige rien. La femme divorcée à son profit exclusif (article 35,
       II) n'est pas servie
     parametres:
       taux: 0.50
@@ -164,6 +188,8 @@ versions:
       enfant_si_mariage_avant_cessation: true
       age_minimum: null
       perte_au_remariage: []
+      gel_au_remariage: [mariage, concubinage]
+      gel_leve_au_plus_tot: '1964-12-01'
       fiabilite: moyenne
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -703,12 +729,14 @@ textes_sans_effet:
 code:
   javascript: >-
     moteur/js/droit/reversion.js : reversion, effetDuMariage, partDuSurvivant,
-    admisAilleurs, finAuRemariage, jusquAuRemariage ; moteur/js/regimes.js : Reversions
+    admisAilleurs, finAuRemariage, jusquAuRemariage, gelAuRemariage ;
+    moteur/js/regimes.js : Reversions
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
     mariage_services_minimum_annees, mariage_minimum_annees,
     age_si_seule_la_duree_du_mariage, mariage_avec_enfant_annees,
-    enfant_si_mariage_avant_cessation, age_minimum, perte_au_remariage, fiabilite
+    enfant_si_mariage_avant_cessation, age_minimum, perte_au_remariage,
+    gel_au_remariage, gel_leve_au_plus_tot, fiabilite
   tests: >-
     tests/test_reversion.py ; les témoins reversion_fonctionnaire,
     reversion_fonctionnaire_mort_en_activite et

@@ -7358,6 +7358,14 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     if (ligne.fin !== null) {
       parts.push(`jusqu'en ${mois(ligne.fin)}, que son union nouvelle arrête`);
     }
+    // Payée « sans augmentation de taux » depuis l'union nouvelle (loi de
+    // 1948, article 32, X), puis entière quand elle cesse (loi n° 64-1339,
+    // article 10) : le montant que la ligne affiche ne suit plus les prix.
+    if ((ligne.gel ?? null) !== null) {
+      parts.push(`figée ${aPartirDe(ligne.gel)} par son union nouvelle, sans revalorisation`
+        + (ligne.gel_leve === null ? ""
+          : `, puis entière de nouveau ${aPartirDe(ligne.gel_leve)}`));
+    }
     return parts.length ? ` <span class="discret">(${parts.join(" ; ")})</span>` : "";
   };
   // Le régime général reverse la pension sans le minimum contributif qui la
