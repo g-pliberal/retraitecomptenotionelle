@@ -265,6 +265,23 @@ def test_chaque_regime_cite_ses_textes_et_les_lie_a_legifrance():
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_ratp_cite_son_reglement_des_retraites():
+    # 7 décembre 2026 : la ligne de la RATP citait le décret n° 2008-1514 du
+    # 30 décembre 2008, « relatif à certains régimes spéciaux de sécurité
+    # sociale et au régime de retraites complémentaire des assurances
+    # sociales en faveur des agents non titulaires de l'Etat » (JORF du 31
+    # décembre 2008), sous un titre qui n'est pas le sien. Le règlement des
+    # retraites de la RATP est le décret n° 2008-637 du 30 juin 2008 (JORF du
+    # 1er juillet 2008, JORFTEXT000019103570).
+    _, corps = rendre("/caisses")
+    rangee = _rangees(corps)["ratp"]
+    assert "2008-1514" not in rangee
+    assert ("décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du "
+            "personnel de la Régie autonome des transports parisiens") in _texte(rangee)
+    assert 'href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000019103570"' in rangee
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_liste_des_regimes_n_est_qu_a_un_endroit():
     # Méthode la portait : elle y renvoie désormais, sans la redire.
     _, methode = rendre("/methode")
@@ -637,6 +654,8 @@ TEXTES_DES_FICHES = {
     "msa_rco": ("L. 732-56",),
     "cnbf_complementaire": ("L. 654-1",),
     "asv_conventionnes": ("72-968",),
+    "cps_polynesie": ("2004-192", "87-11"),
+    "cps_polynesie_tranche_b": ("2004-192", "95-180"),
 }
 
 
@@ -696,6 +715,8 @@ CAISSE_DE_CHAQUE_BULLE = {
     "ircec_raap": "IRCEC", "ircec_racd": "IRCEC", "ircec_racl": "IRCEC",
     "cafat_nouvelle_caledonie": "CAFAT", "cssm_mayotte": "CSSM",
     "asv_conventionnes": "CARMF",
+    # La Caisse de prévoyance sociale de Polynésie française (7 décembre 2026).
+    "cps_polynesie": "CPS", "cps_polynesie_tranche_b": "CPS",
     # Les complémentaires que compte la DREES (7 décembre 2026).
     "msa_rco": "MSA", "cnbf_complementaire": "CNBF",
 }
@@ -932,6 +953,20 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         "asv_conventionnes": ("CARMF", {2022: (92_020 + 30_935, 83_840 + 21_478),
                                         2023: (90_535 + 31_854, 87_859 + 22_004),
                                         2024: (89_735 + 33_027, 91_553 + 22_551)}),
+        # La CPS de Polynésie, tranches A et B, au rapport public annuel 2021
+        # du COSR de Polynésie française (source CPS 2021) : « Cotisants » et
+        # « Retraite + Réversion » du tableau de la tranche A (p. 28), et du
+        # tableau de la tranche B (p. 30), de 2003 à 2020.
+        "cps_polynesie": ("CPS", dict(zip(range(2003, 2021), zip(
+            (76_209, 77_875, 79_124, 81_417, 84_721, 82_765, 80_340, 78_009, 75_932,
+             74_655, 73_292, 73_009, 73_455, 75_248, 77_807, 78_659, 80_360, 77_178),
+            (15_584, 16_662, 17_658, 18_752, 19_910, 21_293, 22_703, 24_407, 26_199,
+             27_728, 28_627, 29_177, 29_390, 30_770, 31_602, 32_835, 34_662, 34_613))))),
+        "cps_polynesie_tranche_b": ("CPS", dict(zip(range(2003, 2021), zip(
+            (30_595, 31_663, 33_168, 35_510, 37_128, 38_948, 38_237, 37_660, 37_056,
+             36_587, 35_951, 35_008, 35_652, 36_349, 37_099, 38_493, 39_601, 37_024),
+            (4_210, 4_712, 5_108, 5_524, 6_091, 6_721, 7_332, 8_062, 8_981,
+             9_764, 10_386, 10_758, 11_063, 11_727, 12_196, 12_902, 13_975, 13_954))))),
     }
     assert [r.ident for r in PROPRES] == list(attendus)
     for ident, (source, annees) in attendus.items():
@@ -964,7 +999,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
             assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
-        assert "rapport d'activité" in fiche or "Sénat" in fiche, r.ident
+        assert "rapport d'activité" in fiche or "Sénat" in fiche or "COSR" in fiche, r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
         assert "caisses de libéraux" not in fiche, r.ident
@@ -987,6 +1022,17 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
     assert "1,1 cotisant pour un retraité" in asv
     assert "122 762 cotisants, 114 104 retraités en 2024" in asv
     assert "rapport d'activité 2024 de la CARMF" in asv
+    # La CPS de Polynésie, fin 2020 (COSR, rapport 2021) : tranche A, 77 178
+    # cotisants pour 34 613 pensionnés, 2,2 ; tranche B, 37 024 pour 13 954,
+    # 2,7 (le rapport l'écrit 2,65). Le rapport est de 2021 : la fiche le dit,
+    # et nomme la source cherchée.
+    for ident, (cotisants, retraites, rapport) in {
+            "cps_polynesie": ("77 178", "34 613", "2,2"),
+            "cps_polynesie_tranche_b": ("37 024", "13 954", "2,7")}.items():
+        cps = _texte(_fiche(corps, ident)).replace("\u00a0", " ").replace("\u202f", " ")
+        assert f"{cotisants} cotisants, {retraites} retraités en 2020" in cps, ident
+        assert f"{rapport} cotisants pour un retraité" in cps, ident
+        assert "COSR" in cps and "Source cherchée" in cps, ident
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")

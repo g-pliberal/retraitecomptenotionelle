@@ -19465,6 +19465,38 @@ true
 "retraites":5554,
 "source":"CNAVPL"
 },
+"cps_polynesie":{
+"annee":2020,
+"comptes":null,
+"cotisants":77178,
+"demographie":{
+"annees":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],
+"cotisants":[76209,77875,79124,81417,84721,82765,80340,78009,75932,74655,73292,73009,73455,75248,77807,78659,80360,77178],
+"retraites":[15584,16662,17658,18752,19910,21293,22703,24407,26199,27728,28627,29177,29390,30770,31602,32835,34662,34613]
+},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":null,
+"retraites":34613,
+"source":"CPS"
+},
+"cps_polynesie_tranche_b":{
+"annee":2020,
+"comptes":null,
+"cotisants":37024,
+"demographie":{
+"annees":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],
+"cotisants":[30595,31663,33168,35510,37128,38948,38237,37660,37056,36587,35951,35008,35652,36349,37099,38493,39601,37024],
+"retraites":[4210,4712,5108,5524,6091,6721,7332,8062,8981,9764,10386,10758,11063,11727,12196,12902,13975,13954]
+},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":null,
+"retraites":13954,
+"source":"CPS"
+},
 "crpcen":{
 "annee":2024,
 "comptes":{
@@ -45341,7 +45373,7 @@ null
 "raison_hors_champ":"",
 "statuts":["agent_ratp"],
 "succede_a":[],
-"textes":[{"id":null,"reference":"loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)"},{"id":null,"reference":"décret n° 2008-1514 du 30 décembre 2008 relatif au régime spécial de retraite du personnel de la RATP"}]
+"textes":[{"id":null,"reference":"loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)"},{"id":"JORFTEXT000019103570","reference":"décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens"}]
 },
 {
 "code":"ieg",

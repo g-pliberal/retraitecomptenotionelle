@@ -1899,8 +1899,8 @@ inventaire:
     textes:
     - {reference: "loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)",
       id: null}
-    - {reference: "décret n° 2008-1514 du 30 décembre 2008 relatif au régime spécial\
-        \ de retraite du personnel de la RATP", id: null}
+    - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites\
+        \ du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570}
 
   - code: ieg
     nom: Régime spécial des industries électriques et gazières (CNIEG)

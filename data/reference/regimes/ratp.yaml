@@ -28,7 +28,7 @@ inventaire:
   statuts: [agent_ratp]
   textes:
     - {reference: "loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)", id: null}
-    - {reference: "décret n° 2008-1514 du 30 décembre 2008 relatif au régime spécial de retraite du personnel de la RATP", id: null}
+    - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2008-637, article 25 (LEGIARTI000047910443) : 10 % pour
 # les trois premiers enfants et 5 % par enfant au-delà. Le règlement

@@ -4314,7 +4314,10 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # De 420 à 430, pour 425 lus, le même jour : la bulle de l'ASV des
     # médecins, que la CARMF compte, cinq mots. Toujours juste assez, la même
     # décision attendant Gilles.
-    "/caisses": (430, 0, 0, 0),
+    # De 430 à 450, pour 444 lus, le même jour : les bulles des deux tranches
+    # de la CPS de Polynésie, que compte le COSR, sept mots chacune. Juste
+    # assez encore, la même décision attendant Gilles.
+    "/caisses": (450, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

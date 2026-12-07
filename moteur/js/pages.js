@@ -4064,6 +4064,46 @@ const TEXTE_DES_CAISSES = {
       + `en ${c.demographie.annees[0]}, ${g.nombre(c.retraites, 0)} en ${c.annee}, `
       + "à cotisants presque égaux.",
   },
+  cps_polynesie: {
+    regime: "cps_polynesie", gerePar: "CPS",
+    famille: "Outre-mer", court: "Salariés de Polynésie",
+    nom: "La retraite des salariés de Polynésie française, tranche A (CPS)",
+    pour: "Les salariés de Polynésie française, sur leur salaire sous le "
+      + "plafond de la tranche A, 269 000 F CFP par mois en 2026 : la Polynésie "
+      + "a son propre régime, à la place du régime général.",
+    mode: "annuités", droits: "Des années d'assurance : trente-huit années "
+      + "pleines donnent le taux entier depuis 2023, au prorata en deçà.",
+    calcul: "Pension = 70 % du salaire de référence, la moyenne des 180 "
+      + "meilleurs mois des 240 derniers, × années ÷ 38, dès 62 ans ; abattue "
+      + "de 0,5 % par trimestre manquant, jusqu'à 65 ans.",
+    decide: "L'assemblée de la Polynésie française, par loi du pays ; le "
+      + "conseil des ministres fixe chaque année le taux et le plafond.",
+    argent: "Les cotisations, deux tiers pour l'employeur et un tiers pour le "
+      + "salarié : 23,53 % du salaire sous le plafond depuis 2023.",
+    fait: (c) => `Ses retraités ont plus que doublé, de ${g.nombre(c.demographie.retraites[0], 0)} `
+      + `en ${c.demographie.annees[0]} à ${g.nombre(c.retraites, 0)} en ${c.annee}, `
+      + `pour ${g.nombre(c.demographie.cotisants[0], 0)} puis `
+      + `${g.nombre(c.cotisants, 0)} cotisants.`,
+  },
+  cps_polynesie_tranche_b: {
+    regime: "cps_polynesie_tranche_b", gerePar: "CPS",
+    famille: "Outre-mer", court: "Tranche B de Polynésie",
+    nom: "La retraite des salariés de Polynésie française, tranche B (CPS)",
+    pour: "Les salariés de Polynésie française payés au-dessus du plafond de "
+      + "la tranche A, sur leur salaire jusqu'à 525 000 F CFP par mois en "
+      + "2026 : une complémentaire obligatoire, depuis 1996.",
+    mode: "points", droits: "Des points : chaque année, le salaire de la "
+      + "tranche divisé par le salaire horaire de référence.",
+    calcul: "Pension = points × valeur du point, 2 % du salaire horaire de "
+      + "référence : 20,49 F CFP depuis mai 2024, soit 2 % par an du salaire "
+      + "de la tranche.",
+    decide: "L'assemblée de la Polynésie française, par loi du pays ; le "
+      + "conseil des ministres fixe le taux, le plancher et le plafond.",
+    argent: "Les cotisations des salariés et des employeurs : 17,43 % du "
+      + "salaire de la tranche depuis 2016.",
+    fait: (c) => `Ses retraités ont plus que triplé, de ${g.nombre(c.demographie.retraites[0], 0)} `
+      + `en ${c.demographie.annees[0]} à ${g.nombre(c.retraites, 0)} en ${c.annee}.`,
+  },
 };
 
 /**
@@ -4233,6 +4273,14 @@ const TEXTES_DES_CAISSES = {
   asv_conventionnes: [
     ["décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation", "LEGIARTI000054168410"],
   ],
+  cps_polynesie: [
+    ["loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", "JORFARTI000001668814"],
+    ["délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)", null],
+  ],
+  cps_polynesie_tranche_b: [
+    ["loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", "JORFARTI000001668814"],
+    ["délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)", null],
+  ],
   msa_rco: [
     ["code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", "LEGIARTI000051289591"],
     ["code rural et de la pêche maritime, D. 732-165 : la cotisation", "LEGIARTI000049904700"],
@@ -4372,6 +4420,10 @@ const SOURCE_DES_EFFECTIFS = {
   CARMF: "Médecins conventionnés, et allocataires de l'ASV, médecins et "
     + "conjoints survivants, au 1er juillet, aux rapports du directeur 2022 et "
     + "2023 et au rapport d'activité 2024 de la CARMF.",
+  CPS: "Cotisants et pensionnés, réversions comprises, au rapport public "
+    + "annuel 2021 du COSR de Polynésie française, d'après la CPS : le dernier "
+    + "en ligne. Source cherchée pour 2021 et après : les rapports annuels de "
+    + "la CPS.",
   DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
     + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
     + "loi affilie les mêmes personnes aux deux régimes.",

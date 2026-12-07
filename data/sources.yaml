@@ -1060,6 +1060,24 @@ institutions:
           de la CARCDSF (chiffres clés 2025) et de la CAVP (chiffres clés 2025)
           ne comptent pas les allocataires de leur ASV à part.
 
+      - id: cosr_polynesie_rapport_2021
+        titre: >-
+          Rapport public annuel 2021 du Conseil d'orientation et de suivi des
+          retraites de Polynésie française (COSR) : les cotisants et les
+          pensionnés des tranches A et B du régime des salariés, 2003 à 2020
+        url: https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Tableaux « des cotisants et des bénéficiaires par types de pensions
+          TA » (p. 28) et « Régime tranche B - Les actifs cotisants les
+          pensionnés » (p. 30), source CPS 2021, voulus pour la page des
+          caisses le 7 décembre 2026 (action 193). Aucun rapport plus récent
+          de la CPS ni du COSR n'a été trouvé en ligne ce jour-là : le site de
+          la CPS ne publie pas ses rapports annuels, celui de l'ARASS s'arrête
+          à 2021.
+
       - id: cor_reserves_regimes_historique
         titre: >-
           Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le

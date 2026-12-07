@@ -2,7 +2,8 @@
 # source_id: ircec_rapports_activite (RAAP, RACD, RACL),
 #            cafat_rapport_activite_2025 (régime retraite de la CAFAT),
 #            senat_avis_609_2025_mayotte (CSSM),
-#            carmf_rapports_asv (ASV des médecins)
+#            carmf_rapports_asv (ASV des médecins),
+#            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -38,6 +39,16 @@
 #    d'activité 2024 de la CARMF. Ses réserves ne sont pas ici. Les quatre
 #    autres ASV (CARPIMKO, CARCDSF, CAVP) n'ont pas de ligne : leurs caisses
 #    ne publient pas leurs allocataires à part (action 193, 7 décembre 2026).
+# 3 ter. LA CPS DE POLYNÉSIE est comptée par le Conseil d'orientation et de
+#    suivi des retraites (COSR) de Polynésie française, dans son rapport
+#    public annuel 2021, « source CPS 2021 » : tranche A, le tableau « des
+#    cotisants et des bénéficiaires par types de pensions TA » (p. 28),
+#    lignes « Cotisants » et « Retraite + Réversion » ; tranche B, le tableau
+#    « Régime tranche B - Les actifs cotisants les pensionnés » (p. 30),
+#    lignes « Cotisants » et « Retraites + réversion », de 2003 à 2020. Aucun
+#    rapport plus récent n'a été trouvé en ligne le 7 décembre 2026 : ni sur
+#    cps.pf, ni sur le site de l'ARASS (action 193). Ses réserves ne sont
+#    pas ici.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -47,6 +58,7 @@
 #       https://www.cafat.nc/wp-content/uploads/RA2025-STAT_modifs-reserves.pdf
 #       https://www.senat.fr/rap/a24-609/a24-609_mono.html
 #       https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
+#       https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
 annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2023,ircec_raap,47198,22217,IRCEC,,
 2024,ircec_raap,47440,25554,IRCEC,0.824,312
@@ -61,3 +73,39 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2022,asv_conventionnes,122955,105318,CARMF,,
 2023,asv_conventionnes,122389,109863,CARMF,,
 2024,asv_conventionnes,122762,114104,CARMF,,
+2003,cps_polynesie,76209,15584,CPS,,
+2004,cps_polynesie,77875,16662,CPS,,
+2005,cps_polynesie,79124,17658,CPS,,
+2006,cps_polynesie,81417,18752,CPS,,
+2007,cps_polynesie,84721,19910,CPS,,
+2008,cps_polynesie,82765,21293,CPS,,
+2009,cps_polynesie,80340,22703,CPS,,
+2010,cps_polynesie,78009,24407,CPS,,
+2011,cps_polynesie,75932,26199,CPS,,
+2012,cps_polynesie,74655,27728,CPS,,
+2013,cps_polynesie,73292,28627,CPS,,
+2014,cps_polynesie,73009,29177,CPS,,
+2015,cps_polynesie,73455,29390,CPS,,
+2016,cps_polynesie,75248,30770,CPS,,
+2017,cps_polynesie,77807,31602,CPS,,
+2018,cps_polynesie,78659,32835,CPS,,
+2019,cps_polynesie,80360,34662,CPS,,
+2020,cps_polynesie,77178,34613,CPS,,
+2003,cps_polynesie_tranche_b,30595,4210,CPS,,
+2004,cps_polynesie_tranche_b,31663,4712,CPS,,
+2005,cps_polynesie_tranche_b,33168,5108,CPS,,
+2006,cps_polynesie_tranche_b,35510,5524,CPS,,
+2007,cps_polynesie_tranche_b,37128,6091,CPS,,
+2008,cps_polynesie_tranche_b,38948,6721,CPS,,
+2009,cps_polynesie_tranche_b,38237,7332,CPS,,
+2010,cps_polynesie_tranche_b,37660,8062,CPS,,
+2011,cps_polynesie_tranche_b,37056,8981,CPS,,
+2012,cps_polynesie_tranche_b,36587,9764,CPS,,
+2013,cps_polynesie_tranche_b,35951,10386,CPS,,
+2014,cps_polynesie_tranche_b,35008,10758,CPS,,
+2015,cps_polynesie_tranche_b,35652,11063,CPS,,
+2016,cps_polynesie_tranche_b,36349,11727,CPS,,
+2017,cps_polynesie_tranche_b,37099,12196,CPS,,
+2018,cps_polynesie_tranche_b,38493,12902,CPS,,
+2019,cps_polynesie_tranche_b,39601,13975,CPS,,
+2020,cps_polynesie_tranche_b,37024,13954,CPS,,

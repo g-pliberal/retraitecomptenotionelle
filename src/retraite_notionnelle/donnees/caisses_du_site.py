@@ -155,7 +155,8 @@ class RegimePropre:
 
 
 #: Les complémentaires des artistes-auteurs, les caisses d'outre-mer, puis
-#: l'ASV des médecins, que la CARMF compte au 1er juillet.
+#: l'ASV des médecins, que la CARMF compte au 1er juillet, et les deux tranches
+#: de la CPS de Polynésie, que compte le COSR de Polynésie française.
 PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("ircec_raap", "ircec_raap"),
     RegimePropre("ircec_racd", "ircec_racd"),
@@ -163,6 +164,8 @@ PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("cafat_nouvelle_caledonie", "cafat_nouvelle_caledonie"),
     RegimePropre("cssm_mayotte", "cssm_mayotte"),
     RegimePropre("asv_conventionnes", "asv_conventionnes"),
+    RegimePropre("cps_polynesie", "cps_polynesie"),
+    RegimePropre("cps_polynesie_tranche_b", "cps_polynesie_tranche_b"),
 )
 
 
