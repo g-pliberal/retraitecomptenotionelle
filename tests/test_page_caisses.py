@@ -35,7 +35,7 @@ import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
 from retraite_notionnelle.donnees.caisses_du_site import (
-    CAISSES, CCSS, PROPRES, SECTIONS, lire, retraites_des_organismes)
+    CAISSES, CCSS, COMPLEMENTAIRES, PROPRES, SECTIONS, lire, retraites_des_organismes)
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
 from retraite_notionnelle.web.site import disponible, module, rendre
 
@@ -100,7 +100,8 @@ def test_le_point_de_2026_est_celui_des_baremes(caisses):
 
 def test_chaque_caisse_a_toutes_ses_donnees(caisses):
     assert list(caisses) == ([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
-                             + [r.ident for r in CCSS] + [r.ident for r in PROPRES])
+                             + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
+                             + [r.ident for r in COMPLEMENTAIRES])
     for ident, caisse in caisses.items():
         # Les régimes fermés n'ont plus de cotisant (7 décembre 2026), et la
         # CSSM ne publie pas les siens.
@@ -169,7 +170,8 @@ def test_les_caisses_viennent_dans_l_ordre_des_familles():
     ordre = re.findall(r'id="caisse-([a-z_]+)"', corps)
     assert ordre[:2] == ["cnav", "agirc_arrco"]
     assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
-                                   + [r.ident for r in CCSS] + [r.ident for r in PROPRES])
+                                   + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
+                                   + [r.ident for r in COMPLEMENTAIRES])
     # Les caisses de libéraux suivent la CNAVPL et la CNBF, dans leur famille.
     assert ordre.index("cnbf") < ordre.index("cipav") < ordre.index("msa_exploitants")
 
@@ -360,7 +362,7 @@ def test_les_recettes_et_les_depenses_de_chaque_caisse_courent_de_2010_a_2070(ca
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
     _, corps = rendre("/caisses")
-    for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES):
+    for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES, *COMPLEMENTAIRES):
         if c.ident in SANS_COTISANTS_PUBLIES:
             continue
         fiche = _fiche(corps, c.ident)
@@ -632,13 +634,15 @@ TEXTES_DES_FICHES = {
     "ircec_racl": ("61-1304",),
     "cafat_nouvelle_caledonie": ("99-209",),
     "cssm_mayotte": ("87-175", "2002-411"),
+    "msa_rco": ("L. 732-56",),
+    "cnbf_complementaire": ("L. 654-1",),
 }
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
     _, corps = rendre("/caisses")
-    for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES):
+    for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES, *COMPLEMENTAIRES):
         fiche = _fiche(corps, c.ident)
         textes = re.search(r'<p class="caisse-textes">(.*?)</p>', fiche, re.S)
         assert textes, c.ident
@@ -654,7 +658,8 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/caisses")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    assert (f"{len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES)} régimes qui ont "
+    assert (f"{len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(COMPLEMENTAIRES)} "
+            "régimes qui ont "
             "une fiche") in texte
     assert "77 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
@@ -689,6 +694,8 @@ CAISSE_DE_CHAQUE_BULLE = {
     # Les régimes que comptent leurs caisses (7 décembre 2026).
     "ircec_raap": "IRCEC", "ircec_racd": "IRCEC", "ircec_racl": "IRCEC",
     "cafat_nouvelle_caledonie": "CAFAT", "cssm_mayotte": "CSSM",
+    # Les complémentaires que compte la DREES (7 décembre 2026).
+    "msa_rco": "MSA", "cnbf_complementaire": "CNBF",
 }
 
 
@@ -978,3 +985,59 @@ def test_la_fiche_sans_cotisants_publies_le_dit_et_nomme_la_source_cherchee():
         assert "Infinity" not in fiche and "NaN" not in fiche and "null" not in fiche, ident
     cssm = _texte(_fiche(corps, "cssm_mayotte")).replace("\u00a0", " ").replace("\u202f", " ")
     assert "3 525 retraités en 2024" in cssm
+
+
+# -- Les complémentaires que compte la DREES (7 décembre 2026) ----------------
+#
+# La complémentaire des exploitants agricoles (RCO) et celle des avocats : la
+# DREES compte leurs retraités de droit direct dans son enquête annuelle
+# auprès des caisses (``effectifs_retraites.csv``, codes
+# ``msa_exploitants_complementaire`` et ``cnbf_complementaire``) ; leurs
+# cotisants sont ceux du régime de base, que le COR compte, parce que la loi
+# y affilie les mêmes personnes : le chef d'exploitation (code rural, L. 732-56,
+# I), et depuis 2011 le collaborateur et l'aide familial (IV), cotisants de
+# base de la MSA ; tous les avocats (code de la sécurité sociale, L. 654-1).
+
+def test_les_complementaires_que_compte_la_drees_ont_leur_fiche(caisses):
+    attendus = {  # fiche : {année : (cotisants du COR, retraités de la DREES)}
+        "msa_rco": {2014: (506_018, 706_515), 2024: (425_916, 616_621)},
+        "cnbf_complementaire": {2023: (73_823, 15_004), 2024: (73_497, 15_731)},
+    }
+    assert [r.ident for r in COMPLEMENTAIRES] == list(attendus)
+    for ident, annees in attendus.items():
+        c = caisses[ident]
+        assert (c["cotisants"], c["retraites"], c["annee"]) == (*annees[2024], 2024), ident
+        assert c["source"] == "DREES", ident
+        d = c["demographie"]
+        premiere = min(annees)
+        assert d["annees"] == list(range(premiere, 2025)), ident
+        assert (d["cotisants"][0], d["retraites"][0]) == annees[premiere], ident
+        assert c["financement"] is None and c["comptes"] is None, ident
+        assert c["reserves"] is None, ident
+    # Le point de la CNBF en 2026 : 12,5229 € d'achat, 1,0262 € de service.
+    assert caisses["cnbf_complementaire"]["point"] == {
+        "prix": 12.5229, "valeur": 1.0262, "appel": 1.0}
+    # La RCO n'a pas de prix du point publié : la valeur seule, au texte.
+    assert caisses["msa_rco"]["point"] is None
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_fiche_d_une_complementaire_dit_ses_cotisants_et_sa_source():
+    _, corps = rendre("/caisses")
+    for r in COMPLEMENTAIRES:
+        fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
+        assert "DREES" in fiche and "régime de base" in fiche, r.ident
+        assert "pas encore relevé" in fiche, r.ident
+        assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
+    # RCO 2024 : 425 916 cotisants pour 616 621 retraités, 1 pour 1,4.
+    rco = _texte(_fiche(corps, "msa_rco")).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "cotisant pour 1,4 retraités" in rco
+    assert "425 916 cotisants, 616 621 retraités en 2024" in rco
+    # CNBF : 73 497 avocats pour 15 731 retraités, 4,7 ; 100 € cotisés
+    # rapportent 100 / 12,5229 × 1,0262 = 8,19 € par an.
+    cnbf = _texte(_fiche(corps, "cnbf_complementaire")).replace("\u00a0", " ") \
+        .replace("\u202f", " ")
+    assert "4,7 cotisants pour un retraité" in cnbf
+    assert "8,19 €" in cnbf

@@ -4307,7 +4307,11 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # De 300 à 400, pour 373 lus, le même jour : Gilles veut « tous les
     # régimes traités de la même façon », et chaque régime qui gagne sa fiche
     # gagne sa bulle ; les dix complémentaires des libéraux d'abord.
-    "/caisses": (400, 0, 0, 0),
+    # De 400 à 420, pour 416 lus, le même jour : les bulles de la RCO agricole
+    # et de la complémentaire des avocats, huit mots chacune. Relevée juste
+    # assez, en attendant que Gilles choisisse entre un budget qui suit le
+    # nombre de fiches et des familles repliées.
+    "/caisses": (420, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

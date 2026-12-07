@@ -3548,6 +3548,23 @@ const TEXTE_DES_CAISSES = {
     fait: (c) => `${g.nombre(c.cotisants / c.retraites, 1)} avocats en `
       + "activité pour un retraité : la profession est jeune.",
   },
+  cnbf_complementaire: {
+    regime: "cnbf_complementaire",
+    famille: "Indépendants et libéraux", court: "Avocats, complémentaire",
+    nom: "La complémentaire des avocats (CNBF)",
+    pour: "Tous les avocats, en plus de leur retraite de base, à la même caisse.",
+    mode: "points",
+    droits: "Des points, achetés par une cotisation proportionnelle au revenu "
+      + "professionnel : la classe C1 s'impose, les classes C2 et C2+ se "
+      + "choisissent.",
+    calcul: "Pension = vos points × la valeur du point.",
+    decide: "Les avocats élisent le conseil de la CNBF, qui fixe le point ; "
+      + "un décret approuve le régime.",
+    reserves: "Ses réserves sont comptées avec celles du régime de base, dans "
+      + "la fiche de la caisse des avocats.",
+    fait: (c) => `${g.nombre(c.cotisants / c.retraites, 1)} avocats en activité `
+      + "pour un retraité de la complémentaire.",
+  },
   // Les complémentaires des dix sections de la CNAVPL (Gilles, 7 décembre
   // 2026 : « tous les régimes traités de la même façon »). Le COR ne les suit
   // pas : leurs effectifs viennent du recueil statistique de la CNAVPL, et ce
@@ -3711,6 +3728,25 @@ const TEXTE_DES_CAISSES = {
     decide: "Le Parlement et le gouvernement ; la MSA gère.",
     fait: (c) => `Sur 100 € de pension, ${parts(c.financement.cotisations)} € `
       + "seulement viennent des cotisations des agriculteurs.",
+  },
+  msa_rco: {
+    regime: "msa_rco",
+    famille: "Agriculture", court: "Exploitants, complémentaire",
+    nom: "La complémentaire des exploitants agricoles (RCO, MSA)",
+    pour: "Les exploitants agricoles, en plus de leur retraite de base : le "
+      + "chef d'exploitation depuis 2003, le conjoint collaborateur et l'aide "
+      + "familial depuis 2011.",
+    mode: "points",
+    droits: "Des points, achetés par une cotisation de 4 % du revenu "
+      + "professionnel, sur 1 820 Smic horaires au moins, que le minimum paie "
+      + "133 par an ; depuis 2026, jusqu'à 3 % de plus selon le revenu.",
+    calcul: "Pension = points × valeur du point, 0,3954 € en 2026. Le chef "
+      + "d'exploitation reçoit des points gratuits pour ses années d'avant "
+      + "2003.",
+    decide: "Le gouvernement fixe la cotisation et la valeur du point ; la MSA "
+      + "gère.",
+    fait: (c) => `Ses cotisants baissent : ${g.nombre(c.demographie.cotisants[0], 0)} `
+      + `en ${c.demographie.annees[0]}, ${g.nombre(c.cotisants, 0)} en ${c.annee}.`,
   },
   msa_salaries: {
     regime: "msa_salaries",
@@ -4175,6 +4211,13 @@ const TEXTES_DES_CAISSES = {
     ["décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", "LEGIARTI000006770150"],
     ["ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", "LEGIARTI000033155436"],
   ],
+  msa_rco: [
+    ["code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", "LEGIARTI000051289591"],
+    ["code rural et de la pêche maritime, D. 732-165 : la cotisation", "LEGIARTI000049904700"],
+  ],
+  cnbf_complementaire: [
+    ["code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats", "LEGIARTI000037057630"],
+  ],
 };
 
 /** Les textes d'une fiche, chacun lié à Légifrance quand il y est. */
@@ -4304,6 +4347,9 @@ const SOURCE_DES_EFFECTIFS = {
     + "de la CAFAT.",
   CSSM: "Titulaires d'une pension au 31 décembre 2024, selon la CSSM, dans "
     + "l'avis du Sénat sur la refondation de Mayotte.",
+  DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
+    + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
+    + "loi affilie les mêmes personnes aux deux régimes.",
 };
 
 function demographieDeLaCaisse(c) {
@@ -4404,7 +4450,7 @@ function ficheDeLaCaisse(ident, c) {
   const duCor = (c.source || "COR") === "COR";
   const pasDeReserves = c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
     : PAS_ENCORE_RELEVE.reservesHorsCor;
-  const reserves = !duCor && !c.reserves ? pasDeReserves : c.reserves
+  const reserves = !duCor && !c.reserves ? t.reserves || pasDeReserves : c.reserves
     ? `${!c.reserves.montant_md ? "Aucune"
       : c.reserves.montant_md < 1 ? `${g.nombre(c.reserves.montant_md * 1000, 0)} millions d'euros`
         : `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`} de réserves `

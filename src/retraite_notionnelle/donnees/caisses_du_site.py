@@ -164,6 +164,34 @@ PROPRES: tuple[RegimePropre, ...] = (
 )
 
 
+@dataclass(frozen=True)
+class Complementaire:
+    """Une complémentaire dont la DREES compte les retraités de droit direct
+    (``effectifs_retraites.csv``) et dont la loi affilie les cotisants du
+    régime de base, que le COR compte (``cotisants.csv``) : sa fiche prend
+    les uns et les autres, aux années où les deux sont publiés (7 décembre
+    2026)."""
+
+    ident: str
+    #: Son code dans ``effectifs_retraites.csv``.
+    drees: str
+    #: Le code de son régime de base dans ``cotisants.csv``.
+    base: str
+    #: Son code dans ``valeurs_point.csv``, quand le prix et la valeur du
+    #: point y sont publiés tous deux.
+    point: str | None = None
+
+
+#: La complémentaire des exploitants agricoles, dont le code rural, L. 732-56,
+#: affilie le chef d'exploitation (I), et depuis 2011 le collaborateur et
+#: l'aide familial (IV) ; celle des avocats, que le code de la sécurité
+#: sociale, L. 654-1, institue pour tous.
+COMPLEMENTAIRES: tuple[Complementaire, ...] = (
+    Complementaire("msa_rco", "msa_exploitants_complementaire", "msa_exploitants"),
+    Complementaire("cnbf_complementaire", "cnbf_complementaire", "cnbf", "cnbf_complementaire"),
+)
+
+
 def _lignes(chemin: Path):
     with chemin.open(encoding="utf-8") as fichier:
         yield from csv.DictReader(ligne for ligne in fichier if not ligne.startswith("#"))
@@ -339,7 +367,53 @@ def lire(racine: Path) -> dict[str, dict]:
         caisses[regime.ident] = _fiche_de_la_ccss(regime, regimes)
     for propre in PROPRES:
         caisses[propre.ident] = _fiche_de_sa_caisse(propre, regimes)
+    drees = _series_drees(regimes / "effectifs_retraites.csv")
+    for complementaire in COMPLEMENTAIRES:
+        caisses[complementaire.ident] = _fiche_de_la_complementaire(
+            complementaire, series_cotisants, drees, points)
     return caisses
+
+
+def _series_drees(chemin: Path) -> dict[str, dict[int, int]]:
+    """Les retraités de droit direct de chaque code de la DREES, par année."""
+    lus: dict[str, dict[int, int]] = {}
+    for ligne in _lignes(chemin):
+        lus.setdefault(ligne["caisse"], {})[int(ligne["annee"])] = int(float(ligne["effectifs"]))
+    return lus
+
+
+def _fiche_de_la_complementaire(regime: Complementaire, cotisants, drees, points) -> dict:
+    """La fiche d'une complémentaire : ses retraités selon la DREES, les
+    cotisants de sa base selon le COR, sans trou jusqu'à la dernière année
+    de la DREES ; ce que le dépôt n'a pas encore pour elle reste vide."""
+    retraites = drees[regime.drees]
+    base = cotisants[regime.base]
+    derniere = max(retraites)
+    premiere = derniere
+    while premiere - 1 in retraites and premiere - 1 in base:
+        premiere -= 1
+    annees = list(range(premiere, derniere + 1))
+    p = points.get(regime.point) if regime.point else None
+    return {
+        "cotisants": base[derniere],
+        "retraites": retraites[derniere],
+        "demographie": {
+            "annees": annees,
+            "cotisants": [base[a] for a in annees],
+            "retraites": [retraites[a] for a in annees],
+        },
+        "comptes": None,
+        "financement": None,
+        "reserves": None,
+        "historique_reserves": None,
+        "point": None if p is None else {
+            "prix": p["salaire_reference"],
+            "valeur": p["valeur_service"],
+            "appel": p.get("taux_appel", 1.0),
+        },
+        "source": "DREES",
+        "annee": derniere,
+    }
 
 
 def _fiche_de_sa_caisse(regime: RegimePropre, regimes: Path) -> dict:

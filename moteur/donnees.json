@@ -18750,6 +18750,7 @@ true
 "retraites":19611,
 "source":"COR"
 },
+"cnbf_complementaire":{"annee":2024,"comptes":null,"cotisants":73497,"demographie":{"annees":[2023,2024],"cotisants":[73823,73497],"retraites":[15004,15731]},"financement":null,"historique_reserves":null,"point":{"appel":1.0,"prix":12.5229,"valeur":1.0262},"reserves":null,"retraites":15731,"source":"DREES"},
 "cnieg":{
 "annee":2024,
 "comptes":{
@@ -22215,6 +22216,18 @@ true
 "reserves":null,
 "retraites":1050563,
 "source":"COR"
+},
+"msa_rco":{
+"annee":2024,
+"comptes":null,
+"cotisants":425916,
+"demographie":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"cotisants":[506018,496716,488318,480462,469685,460336,452102,445511,438542,432402,425916],"retraites":[706515,694224,679834,659667,656885,646298,631012,625235,615748,605977,616621]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":null,
+"retraites":616621,
+"source":"DREES"
 },
 "msa_salaries":{
 "annee":2024,
