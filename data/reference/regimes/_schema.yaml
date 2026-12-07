@@ -827,9 +827,10 @@ champs_periode:
       plus tôt à l'âge de la dernière année de la table qui ne suit pas
       celle de la date d'effet — droits d'avant 1973 des artisans et des
       commerçants : « Soixante-trois ans, si l'entrée en jouissance de la
-      prestation se situe en 1974 ; Soixante deux ans […] en 1975 ; Soixante
-      et un ans […] en 1976 » (décret n° 74-434, article 2). `null` : rien de
-      propre à ces assurés.
+      prestation se situe en 1974 ; Soixante ans, si l'entrée en jouissance de
+      la prestation se situe en 1975 ou postérieurement » (décret n° 74-434,
+      article 2, II, rédaction du décret n° 74-1197 du 31 décembre 1974). `null` :
+      rien de propre à ces assurés.
     defaut: null
 
   age_ouverture_de_l_inapte:

@@ -87,6 +87,30 @@ versions:
       décret du 29 décembre 1945 modifié, que si les intéressés ont atteint, à la date
       d'entrée en jouissance de leur pension, l'âge de : Soixante-trois ans si l'entrée en
       jouissance se situe en 1974 ; »
+  - id: JORFTEXT000000700829
+    reference: >-
+      décret n° 74-1194 du 31 décembre 1974 modifiant le décret n° 74-54, dont l'index JORF
+      ne garde que la notice ; lu au fac-similé du Journal officiel du 5 janvier 1975,
+      p. 285 (dossier du projet, JORF_19750105_4.pdf). Il remplace l'article 1er, II,
+      d'origine, qui montait de 63 ans en 1974 à 61 ans en 1976 comme les décrets
+      n° 74-428 et 74-434 du 15 mai 1974 (JO du 16 mai 1974, p. 5242 et 5257). Les
+      décrets n° 74-1195 (Alsace-Moselle, décret n° 74-191, article 1er, b), 74-1196
+      (professions libérales, décret n° 74-436, article 2) et 74-1197 (artisans et
+      commerçants, décret n° 74-434, article 2, II), au même numéro, p. 285 et 286, et
+      le décret n° 75-86 du 11 février 1975 (salariés et non-salariés agricoles, décret
+      n° 74-428, article 2 ; JO du 13 février 1975, p. 1860, JORF_19750213_37.pdf), y
+      écrivent les mêmes deux étapes
+    article: 1er
+    publie_le: 1975-01-05
+    citation: >-
+      « La pension accordée aux anciens combattants et anciens prisonniers de guerre sur
+      justification de leur durée de captivité et de services militaires ne peut être
+      liquidée au taux de 50 p. 100, sous réserve de l'application de l'article 72-1 du
+      décret du 29 décembre 1945 modifié, que si les intéressés ont atteint, à la date
+      d'entrée en jouissance de leur pension, l'âge de : « Soixante-trois ans si l'entrée
+      en jouissance se situe en 1974 ; « Soixante ans si l'entrée en jouissance se situe
+      en 1975 ou postérieurement. »
+    lu_le: 2026-12-07
   nee_de: JORFTEXT000000322528
   bornes:
     liquidation.date_effet: [1974-01-01, 1975-01-01]
@@ -311,10 +335,18 @@ approximations:
   effet: non mesuré ; les seuls anciens combattants de ces générations
 - version: [premiere_annee_1974, decret_du_23_janvier_1974, article_d_351_2, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
   ecart: >-
-    Le modèle sert la règle du régime général aux salariés agricoles (décret n° 74-427), aux
-    artisans et aux commerçants (décrets n° 74-432 et 74-433, puis D. 634-4) aux mêmes
-    dates, que leurs textes ne sont pas lus.
-  effet: non mesuré
+    Le modèle sert la règle du régime général aux salariés agricoles, aux artisans et aux
+    commerçants aux mêmes dates : lus au fac-similé le 7 décembre 2026, leurs textes la
+    confirment — mêmes paliers (décret n° 74-427, article 1er, § 2 bis ; décret n° 74-428,
+    article 1er ; décret n° 74-434, article 2, I), mêmes étapes, 63 ans en 1974 puis 60 ans
+    dès 1975 (décrets n° 74-1197 et 75-86). L'exploitant agricole n'est pas servi : son
+    allocation et sa retraite de base s'ouvrent pourtant de même (décret n° 74-426,
+    articles 1er et 2 ; décret n° 74-428), mais le modèle ne lui oppose pas les soixante-cinq
+    ans de l'article 1122 du code rural, que l'âge du palier abaisserait.
+  effet: >-
+    nul pour les salariés agricoles, les artisans et les commerçants ; l'exploitant
+    agricole parti avant soixante-cinq ans de 1974 à 1989, ancien combattant ou non, a
+    déjà sa retraite à la date demandée
 - ecart: >-
     La réduction de la durée requise des appelés d'Afrique du Nord (L. 351-7-1, R. 351-45,
     IV, loi n° 95-5 du 3 janvier 1995) n'est pas servie : un trimestre de moins pour les
@@ -331,9 +363,10 @@ sources:
   prochaine_relecture: 2027-04-30
   a_relire:
   - >-
-    Lire la loi n° 73-1051 et la rédaction de 1974 du décret n° 74-54, dont l'index ne
-    garde que les notices et la rédaction de 1975, et les décrets n° 74-427, 74-432 et
-    74-433 du 15 mai 1974, aux salariés agricoles, aux artisans et aux commerçants.
+    Lire la rédaction de 1974 du décret n° 74-54 (JO du 24 janvier 1974, dépôt privé des
+    fac-similés, JORF_19740124_21.pdf), que le décret n° 74-1194 a remplacée ; les
+    décrets du 15 mai 1974 et leurs modifications du 31 décembre 1974 et du 11 février
+    1975 sont lus au fac-similé (7 décembre 2026).
   lectures:
   - type: legifrance
     reference: >-

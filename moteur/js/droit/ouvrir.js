@@ -1196,8 +1196,8 @@ export function ageOuverture(moteur, periode, carriere, invaliditeComprise = tru
  * l'année de ce mois, l'année d'« entrée en jouissance » (décret n° 74-434,
  * article 2). L'artisan né en mars 1915, trente mois de captivité, reçoit ses
  * droits d'avant 1973 à soixante-deux ans en 1977 ; né en mars 1912, avec
- * cinquante-quatre mois, il lui faut soixante-trois ans en 1974, soixante-deux
- * en 1975 : le 1er janvier 1975.
+ * cinquante-quatre mois, il lui faut soixante-trois ans en 1974, soixante
+ * dès 1975 (décret n° 74-1197) : le 1er janvier 1975.
  */
 export function ageDeLAncienCombattant(moteur, periode, carriere) {
   const table = periode.age_ouverture_des_anciens_combattants ?? null;

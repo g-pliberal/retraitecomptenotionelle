@@ -339,6 +339,37 @@ def test_les_quarante_et_un_ans_ne_changent_rien_d_autre(simulateur):
     assert "taux 25.000%" in pensions["cancava"].detail
 
 
+def _artisan_combattant(simulateur, affiliation: str, age: float):
+    """Né le 15 mars 1914, à son compte depuis vingt ans, cinquante-quatre mois de
+    captivité et de services de guerre : la date d'effet et ses pensions."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1914, mois_naissance=3, jour_naissance=15, sexe="H",
+        metiers=[Metier(affiliation=affiliation, age_debut=20, niveau_salaire=1.0)],
+        age_liquidation=age, macro=simulateur.macro, invalidite={"mois_de_guerre": 54})
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return commun.date_d_effet(carriere), {p.regime: p for p in resultat.pensions_par_regime}
+
+
+@pytest.mark.parametrize("affiliation, section", [("artisan", "cancava_avant_1973"),
+                                                  ("commercant", "organic_avant_1973")])
+def test_l_artisan_ancien_combattant_a_ses_droits_d_avant_1973_a_soixante_ans_des_1975(
+        simulateur, affiliation, section):
+    """Le décret n° 74-1197 du 31 décembre 1974 (JO du 5 janvier 1975, p. 286)
+    remplace l'article 2-II du décret n° 74-434, qui montait de 63 ans en 1974 à
+    61 en 1976 : « Soixante-trois ans, si l'entrée en jouissance de la prestation
+    se situe en 1974 ; « Soixante ans, si l'entrée en jouissance de la prestation
+    se situe en 1975 ou postérieurement. » Cinquante-quatre mois : le palier de
+    soixante ans. Parti à soixante ans le 1er avril 1974, il reçoit ses droits
+    d'avant 1973 le 1er janvier 1975 (et non 1976) ; parti à soixante et un ans
+    le 1er avril 1975, dès ce jour."""
+    effet, pensions = _artisan_combattant(simulateur, affiliation, 60.0)
+    assert effet == "1974-04-01"
+    assert "servie à partir du 1er janvier 1975" in pensions[section].detail
+    effet, pensions = _artisan_combattant(simulateur, affiliation, 61.0)
+    assert effet == "1975-04-01"
+    assert "servie à partir" not in pensions[section].detail
+
+
 # -- la saisie ------------------------------------------------------------------
 
 def test_la_saisie_porte_les_trois_titres_et_les_reecrit():
