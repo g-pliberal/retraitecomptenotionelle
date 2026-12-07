@@ -515,3 +515,26 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.111
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: banque_de_france
+  rang: 290
+  famille: Régimes spéciaux
+  court: Banque de France
+  nom: La caisse de la Banque de France
+  gere_par: sa caisse
+  pour: Les agents de la Banque de France embauchés avant septembre 2023.
+  mode: trimestres
+  droits: Des trimestres de service.
+  calcul: >-
+    Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
+    exigés).
+  decide: La Banque de France et le gouvernement.
+  fait: >-
+    {reserves_md} milliards de réserves : {ans_de_reserves} ans de pensions.
+  textes:
+    - {reference: "décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France", id: JORFTEXT000000244150}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}

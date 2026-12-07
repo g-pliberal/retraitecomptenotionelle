@@ -386,3 +386,35 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.1110
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: fpe
+  rang: 30
+  famille: Fonction publique
+  court: État
+  nom: Les fonctionnaires de l'État
+  gere_par: le SRE (DGFiP)
+  pour: >-
+    Enseignants, policiers, militaires, agents des ministères : une seule
+    pension, base et complémentaire réunies.
+  mode: trimestres
+  droits: >-
+    Chaque trimestre de service compte. Les primes n'ouvrent presque pas de
+    droits ici : elles vont à la RAFP.
+  calcul: >-
+    Pension = traitement indiciaire des 6 derniers mois × 75 % × (vos
+    trimestres ÷ les trimestres exigés). Pas de moyenne sur 25 ans : c'est la
+    fin de carrière qui compte.
+  decide: Le Parlement, par la loi. Les pensions sont payées par le budget de l'État.
+  fait: >-
+    Il n'y a pas de caisse : l'État paie les pensions de ses anciens agents,
+    et verse pour cela une contribution sur le traitement de ses agents
+    actifs, fixée pour équilibrer le compte.
+  textes:
+    - {reference: "code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", id: LEGIARTI000053280906}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 14 : la décote", id: LEGIARTI000048844775}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 15 : le traitement des six derniers mois", id: LEGIARTI000006362708}
+    - {reference: "décret n° 2009-1052 du 26 août 2009, article 1 : le service des retraites de l'État, rattaché au directeur général des finances publiques", id: LEGIARTI000040486366}

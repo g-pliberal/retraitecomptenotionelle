@@ -212,3 +212,31 @@ cotisation:
   - du: 2025-01-01
     assiette: plafonnee_8_pass
     taux_cotisation_retraite: 0.0650
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: ircec_racl
+  rang: 400
+  famille: Indépendants et libéraux
+  court: Auteurs lyriques
+  nom: La complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)
+  pour: >-
+    Les auteurs et compositeurs de musique et les dialoguistes de doublage
+    dont les droits Sacem passent le seuil d'affiliation.
+  mode: points
+  droits: Des points, achetés par 6,5 % des droits d'auteur de l'année précédente.
+  calcul: >-
+    Pension = points × valeur du point. En 2026, un point coûte 10,304 € et
+    rapporte 0,618 € de pension par an.
+  argent: >-
+    Les cotisations prélevées sur les droits Sacem (rapport d'activité de
+    l'IRCEC).
+  decide: Le conseil d'administration de l'IRCEC, sous le décret du 4 décembre 1961.
+  fait: >-
+    {cotisants} cotisants en {annee}, {cotisants_premiere_annee} un an plus
+    tôt.
+  textes:
+    - {reference: "décret n° 61-1304 du 4 décembre 1961, article 1er : le régime", id: LEGIARTI000006781613}
+    - {reference: "décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012", id: LEGIARTI000025102783}

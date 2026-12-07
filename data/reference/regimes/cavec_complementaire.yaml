@@ -321,3 +321,24 @@ cotisation:
       majoration vaut pour les pensions qui prennent effet depuis le 7
       juillet 2025, lendemain de sa publication (`date_effet` de la période
       de 2026).
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cavec
+  rang: 180
+  famille: Indépendants et libéraux
+  court: Experts-comptables
+  nom: La complémentaire des experts-comptables (CAVEC)
+  pour: Experts-comptables et commissaires aux comptes.
+  mode: points
+  droits: Une cotisation par classe, selon le revenu, achète un nombre fixe de points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les affiliés, propose les règles ; l'État les
+    approuve par arrêté.
+  fait: Elle gère aussi, pour la CNAVPL, la base de ses affiliés.
+  textes:
+    - {reference: "statuts approuvés par l'arrêté du 22 février 2008, article 3.13 : le taux plein et l'abattement", id: JORFARTI000018197778}
+    - {reference: "arrêté du 4 juillet 2025, article 20 des statuts : la majoration pour trois enfants", id: JORFARTI000051849616}

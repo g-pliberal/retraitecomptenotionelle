@@ -487,3 +487,30 @@ cotisation:
       partielle : le décompte le plus favorable à l'affilié. Aucun statut de la caisse ne date la
       règle dans l'index : elle est servie depuis 2008, où tombent les
       derniers articles des statuts de 1979, et rien avant.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cipav
+  rang: 120
+  famille: Indépendants et libéraux
+  court: Cipav
+  nom: La complémentaire de la Cipav
+  pour: >-
+    Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et
+    la plupart des métiers libéraux sans caisse à eux.
+  mode: points
+  droits: >-
+    Une cotisation proportionnelle au revenu achète des points : 11 % jusqu'au
+    plafond de la Sécurité sociale, 21 % de un à quatre plafonds, depuis 2025.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les affiliés, propose ; l'État fixe les règles par
+    décret.
+  fait: >-
+    C'est la caisse « par défaut » des libéraux : un métier sans section à lui
+    y cotise.
+  textes:
+    - {reference: "arrêté du 9 mars 1987 portant approbation des régimes complémentaires des architectes, ingénieurs, techniciens, experts et conseils", id: LEGIARTI000006784842}
+    - {reference: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)", id: JORFARTI000054153655}

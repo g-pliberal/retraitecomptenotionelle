@@ -1174,3 +1174,36 @@ cotisation:
     part_salariale: 0.4054
     taux_cotisation_deplafonnee: 0.0000
     part_salariale_deplafonnee: 0.0000
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cssm_mayotte
+  rang: 420
+  famille: Outre-mer
+  court: Salariés de Mayotte
+  nom: La retraite des salariés de Mayotte (CSSM)
+  pour: >-
+    Les salariés et les indépendants de Mayotte, qui ont leur régime propre
+    depuis 1987, sans complémentaire obligatoire.
+  mode: trimestres
+  droits: >-
+    Des trimestres, à des cotisations qui rejoignent peu à peu celles de
+    l'Hexagone.
+  calcul: >-
+    Pension = salaire annuel moyen, sous le plafond de la caisse × 50 % ×
+    (trimestres ÷ trimestres exigés), comme au régime général.
+  cotisants_manquent: >-
+    Source cherchée : le rapport d'activité de la CSSM, qui ne les donne qu'en
+    image, ou la Cnav, qui l'appuie. Le Sénat compte 14 932 « comptes actifs
+    de cotisants », toutes branches : des comptes, non des personnes.
+  decide: >-
+    Le gouvernement, par ordonnance et décret ; ses règles rejoignent celles
+    du régime général, génération après génération.
+  fait: >-
+    {retraites} retraités en {annee}, parmi les 6 840 bénéficiaires de
+    prestations vieillesse de la CSSM (Sénat, avis n° 609).
+  textes:
+    - {reference: "décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", id: LEGIARTI000006770150}
+    - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", id: LEGIARTI000033155436}

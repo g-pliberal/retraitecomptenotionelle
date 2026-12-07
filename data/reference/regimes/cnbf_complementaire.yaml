@@ -516,3 +516,31 @@ cotisation:
     borne_haute_euros: 212535
     taux_cotisation_retraite: 0.1580
     notes: Cinquième tranche de la grille, classe C1 (barème 2026).
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cnbf_complementaire
+  rang: 110
+  famille: Indépendants et libéraux
+  court: Avocats, complémentaire
+  nom: La complémentaire des avocats (CNBF)
+  pour: Tous les avocats, en plus de leur retraite de base, à la même caisse.
+  mode: points
+  droits: >-
+    Des points, achetés par une cotisation proportionnelle au revenu
+    professionnel : la classe C1 s'impose, les classes C2 et C2+ se
+    choisissent.
+  calcul: Pension = vos points × la valeur du point.
+  reserves: >-
+    Ses réserves sont comptées avec celles du régime de base, dans la fiche de
+    la caisse des avocats.
+  decide: >-
+    Les avocats élisent le conseil de la CNBF, qui fixe le point ; un décret
+    approuve le régime.
+  fait: >-
+    {cotisants_par_retraite} avocats en activité pour un retraité de la
+    complémentaire.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats", id: LEGIARTI000037057630}

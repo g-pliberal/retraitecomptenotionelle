@@ -335,3 +335,26 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.1229
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cnieg
+  rang: 260
+  famille: Régimes spéciaux
+  court: Énergie
+  nom: La caisse des industries électriques et gazières (CNIEG)
+  pour: Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.
+  mode: trimestres
+  droits: Des trimestres de service.
+  calcul: >-
+    Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
+    exigés).
+  decide: Le gouvernement, par décret.
+  fait: >-
+    Une taxe sur vos factures d'électricité et de gaz, la contribution
+    tarifaire d'acheminement, paie une part de ces pensions.
+  textes:
+    - {reference: "loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement", id: JORFTEXT000000787077}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}

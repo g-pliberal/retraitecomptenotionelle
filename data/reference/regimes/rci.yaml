@@ -123,3 +123,28 @@ cotisation:
     taux_cotisation_retraite: 0.0910
     notes: >-
       D. 635-7, même état : seconde tranche portée à 9,1 %, même report au 1er janvier 2025.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: rci
+  rang: 80
+  famille: Indépendants et libéraux
+  court: RCI
+  nom: La complémentaire des indépendants (RCI)
+  pour: >-
+    Artisans et commerçants : leur deuxième étage. Leur base est l'Assurance
+    retraite.
+  mode: points
+  droits: Les cotisations, prélevées par l'Urssaf, achètent des points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Le Conseil de la protection sociale des travailleurs indépendants (CPSTI),
+    formé de représentants des artisans et commerçants.
+  fait: >-
+    {ans_de_reserves} ans de pensions en réserve : l'une des caisses les mieux
+    dotées.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants", id: LEGIARTI000037062054}
+    - {reference: "code de la sécurité sociale, L. 612-1 : le rôle du CPSTI", id: LEGIARTI000036391010}

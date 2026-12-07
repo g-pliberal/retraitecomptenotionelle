@@ -410,3 +410,36 @@ cotisation:
     assiette: plafonnee
     taux_cotisation_retraite: 0.1400
     part_salariale: 0.30
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cafat_nouvelle_caledonie
+  rang: 410
+  famille: Outre-mer
+  court: Salariés de Nouvelle-Calédonie
+  nom: La retraite des salariés de Nouvelle-Calédonie (CAFAT)
+  gere_par: CAFAT
+  pour: >-
+    Les salariés de Nouvelle-Calédonie, du privé et contractuels publics : la
+    Nouvelle-Calédonie a son propre régime, à la place du régime général.
+  mode: points
+  droits: Des points, achetés par les cotisations sur le salaire.
+  calcul: >-
+    Pension = points × valeur du point ; le taux plein demande 62 ans et
+    trente-sept années d'activité en 2026.
+  argent: >-
+    Les cotisations des salariés et des employeurs ; le régime est en déficit
+    chaque année depuis 2018 et puise dans ses réserves (rapport d'activité
+    2025 de la CAFAT).
+  decide: >-
+    Le congrès de la Nouvelle-Calédonie, par délibération ; le conseil
+    d'administration de la CAFAT fixe chaque année la valeur du point, son
+    prix et le rendement.
+  fait: >-
+    Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee},
+    {cotisants} fin {annee}, quand ses pensionnés montent.
+  textes:
+    - {reference: "loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 22 : la protection sociale est de sa compétence", id: JORFTEXT000000393606}
+    - {reference: "délibération n° 458 du 8 janvier 2009 portant réforme de l'assurance vieillesse, rédaction du 24 février 2022 (congrès, hors JORF)", id: null}

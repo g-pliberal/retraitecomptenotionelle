@@ -767,3 +767,28 @@ servi:
       au taux plein  cotisation forfaitaire de 1 988 € à partir de la
       sixième année, 3,2 % du revenu net.
       Au-delà de 2026, la pension et le forfait suivent les prix.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cnbf
+  rang: 100
+  famille: Indépendants et libéraux
+  court: Avocats
+  nom: La caisse des avocats (CNBF)
+  pour: Les avocats, base et complémentaire.
+  mode: forfait
+  droits: >-
+    Une base forfaitaire selon la durée d'exercice, et une complémentaire en
+    points.
+  calcul: >-
+    Base : un montant fixe pour une carrière complète, quel que soit le
+    revenu. Complémentaire : vos points × leur valeur.
+  decide: Les avocats élisent son conseil.
+  fait: >-
+    {cotisants_par_retraite} avocats en activité pour un retraité : la
+    profession est jeune.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", id: LEGIARTI000037063247}
+    - {reference: "code de la sécurité sociale, L. 653-2 : la pension de base", id: LEGIARTI000053280412}

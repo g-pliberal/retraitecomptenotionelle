@@ -366,3 +366,26 @@ cotisation:
       fiches voisines ne la portent pas davantage. La borne de début est
       celle du décret n° 50-1318 du 21 octobre 1950, qui institue le
       régime au sein de la caisse créée deux ans plus tôt.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: carpv
+  rang: 200
+  famille: Indépendants et libéraux
+  court: Vétérinaires
+  nom: La complémentaire des vétérinaires (CARPV)
+  pour: Les vétérinaires non salariés inscrits à l'Ordre.
+  mode: points
+  droits: Une cotisation par classe, selon le revenu, achète un nombre fixe de points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les vétérinaires, propose ; un décret fixe les
+    cotisations chaque année.
+  fait: >-
+    La plus petite des dix sections, où le complémentaire pèse plus lourd que
+    la base.
+  textes:
+    - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021", id: JORFTEXT000044220734}
+    - {reference: "décret n° 2021-1358 : les cotisations du régime complémentaire", id: LEGIARTI000044223137}

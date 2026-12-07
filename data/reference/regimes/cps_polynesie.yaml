@@ -771,3 +771,39 @@ cotisation:
       cps_polynesie_cotisation_vieillesse, approximations) ; le plafond du
       salaire de référence (plafond_polynesie, cps_polynesie_plafonds.csv) reste
       gelé de même, pour ne pas dépasser le plancher de la tranche B.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cps_polynesie
+  rang: 440
+  famille: Outre-mer
+  court: Salariés de Polynésie
+  nom: La retraite des salariés de Polynésie française, tranche A (CPS)
+  gere_par: CPS
+  pour: >-
+    Les salariés de Polynésie française, sur leur salaire sous le plafond de
+    la tranche A, 269 000 F CFP par mois en 2026 : la Polynésie a son propre
+    régime, à la place du régime général.
+  mode: annuités
+  droits: >-
+    Des années d'assurance : trente-huit années pleines donnent le taux entier
+    depuis 2023, au prorata en deçà.
+  calcul: >-
+    Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois
+    des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par
+    trimestre manquant, jusqu'à 65 ans.
+  argent: >-
+    Les cotisations, deux tiers pour l'employeur et un tiers pour le salarié :
+    23,53 % du salaire sous le plafond depuis 2023.
+  decide: >-
+    L'assemblée de la Polynésie française, par loi du pays ; le conseil des
+    ministres fixe chaque année le taux et le plafond.
+  fait: >-
+    Ses retraités ont plus que doublé, de {retraites_premiere_annee} en
+    {premiere_annee} à {retraites} en {annee}, pour {cotisants_premiere_annee}
+    puis {cotisants} cotisants.
+  textes:
+    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814}
+    - {reference: "délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)", id: null}

@@ -292,3 +292,28 @@ cotisation:
     assiette: plafonnee_8_pass
     assiette_minimale_pass: 0.19
     taux_cotisation_retraite: 0.125
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cavom
+  rang: 210
+  famille: Indépendants et libéraux
+  court: Officiers ministériels
+  nom: La complémentaire des officiers ministériels (CAVOM)
+  pour: >-
+    Commissaires de justice, greffiers des tribunaux de commerce,
+    administrateurs et mandataires judiciaires, avocats aux Conseils.
+  mode: points
+  droits: >-
+    Une cotisation de 12,5 % du revenu, jusqu'à huit plafonds de la Sécurité
+    sociale, achète des points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les affiliés, propose les règles ; l'État les
+    approuve par arrêté.
+  fait: Ses salariés cotisent au même régime que les libéraux, à un taux moindre.
+  textes:
+    - {reference: "décret n° 79-265 du 27 mars 1979, article 2 : la cotisation", id: LEGIARTI000054168585}
+    - {reference: "décret n° 2015-1875 du 30 décembre 2015 : la cotisation proportionnelle", id: JORFTEXT000031740732}

@@ -26,3 +26,29 @@ inventaire:
     services d'Algérie sont validés par la loi de 1964 sur les rapatriés ;
     le règlement de la caisse, approuvé en 1996, n'est pas publié (fiche
     `regies_ferroviaires_pensions_en_extinction`).
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: regies_ferroviaires_outre_mer
+  rang: 360
+  famille: Régimes spéciaux
+  court: Chemins de fer d'outre-mer
+  nom: La caisse des régies ferroviaires d'outre-mer
+  gere_par: l'État
+  pour: >-
+    Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord,
+    fermée aux indépendances.
+  mode: annuités
+  droits: Des années de service, avant 1962.
+  calcul: Selon le règlement de la caisse, que le Journal officiel ne publie pas.
+  argent: >-
+    Plus aucune cotisation : la Cnav équilibre ses comptes depuis 2025.
+  decide: L'État, qui gère la caisse depuis 1993.
+  fait: >-
+    Ses pensionnés s'éteignent : {retraites_premiere_annee} en
+    {premiere_annee}, {retraites} en {annee}.
+  textes:
+    - {reference: "décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État", id: JORFTEXT000000332371}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime", id: LEGIARTI000048701250}

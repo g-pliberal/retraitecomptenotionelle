@@ -174,3 +174,32 @@ cotisation:
   - du: 2024-01-01
     assiette: plafonnee_13_pass
     taux_cotisation_retraite: 0.0800
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: ircec_racd
+  rang: 390
+  famille: Indépendants et libéraux
+  court: Auteurs dramatiques
+  nom: La complémentaire des auteurs et compositeurs dramatiques (RACD, IRCEC)
+  pour: >-
+    Les auteurs de théâtre, de cinéma et de télévision, dès le premier euro de
+    droits d'auteur.
+  mode: points
+  droits: >-
+    Des points, achetés par 8 % des droits d'auteur, que les sociétés
+    d'auteurs prélèvent.
+  calcul: >-
+    Pension = points × valeur du point. En 2026, un point coûte 4,78 € et
+    rapporte 0,421 € de pension par an.
+  argent: >-
+    Les cotisations prélevées sur les droits d'auteur par la SACD, la Scam et
+    les producteurs (rapport d'activité de l'IRCEC).
+  decide: Le conseil d'administration de l'IRCEC, sous le décret du 11 mars 1964.
+  fait: >-
+    {cotisants} auteurs cotisent en {annee}, {cotisants_premiere_annee} en
+    {premiere_annee}.
+  textes:
+    - {reference: "décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits", id: LEGIARTI000006761271}

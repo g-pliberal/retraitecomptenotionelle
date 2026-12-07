@@ -523,3 +523,39 @@ cotisation:
     taux_cotisation_deplafonnee: 0.0241   # prélevée sur la TOTALITÉ du salaire, n'ouvre aucun droit
     part_salariale_deplafonnee: 0.1660
     part_salariale: 0.4466   # du taux plafonné
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cnav
+  rang: 10
+  famille: Salariés du privé
+  court: Régime général
+  nom: L'Assurance retraite (Cnav)
+  gere_par: la Cnav
+  pour: >-
+    Salariés du privé, contractuels du public, artisans et commerçants : la
+    retraite de base de presque tout le monde.
+  mode: trimestres
+  droits: >-
+    Vous validez un trimestre chaque fois que vous gagnez l'équivalent de 150
+    heures au Smic, quatre au plus par an. Le chômage, la maladie ou la
+    maternité en donnent aussi.
+  calcul: >-
+    Pension = salaire moyen de vos 25 meilleures années × 50 % × (vos
+    trimestres ÷ les trimestres exigés pour votre année de naissance). Le
+    salaire compte jusqu'au plafond de la Sécurité sociale. S'il vous manque
+    des trimestres, une décote s'ajoute, sauf si vous partez à 67 ans.
+  decide: >-
+    Le Parlement fixe les règles et l'âge ; le gouvernement revalorise les
+    pensions chaque 1er janvier.
+  fait: >-
+    Depuis 2025, elle paie aussi les déficits des régimes spéciaux fermés
+    (SNCF, RATP, mines…), et l'État la rembourse.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 351-1 : le taux et la durée", id: LEGIARTI000023035688}
+    - {reference: "code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic", id: LEGIARTI000053335598}
+    - {reference: "code de la sécurité sociale, R. 351-29 : les meilleures années, sous le plafond", id: LEGIARTI000053335651}
+    - {reference: "code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote", id: LEGIARTI000051289852}
+    - {reference: "code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés", id: LEGIARTI000051289018}

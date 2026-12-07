@@ -530,3 +530,37 @@ cotisation:
     borne_haute_euros: 52794.00
     notes: >-
       Au-delà de 2026, les bornes de 2026 gelées, faute de série (voir la tranche A).
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cps_polynesie_tranche_b
+  rang: 450
+  famille: Outre-mer
+  court: Tranche B de Polynésie
+  nom: La retraite des salariés de Polynésie française, tranche B (CPS)
+  gere_par: CPS
+  pour: >-
+    Les salariés de Polynésie française payés au-dessus du plafond de la
+    tranche A, sur leur salaire jusqu'à 525 000 F CFP par mois en 2026 : une
+    complémentaire obligatoire, depuis 1996.
+  mode: points
+  droits: >-
+    Des points : chaque année, le salaire de la tranche divisé par le salaire
+    horaire de référence.
+  calcul: >-
+    Pension = points × valeur du point, 2 % du salaire horaire de référence :
+    20,49 F CFP depuis mai 2024, soit 2 % par an du salaire de la tranche.
+  argent: >-
+    Les cotisations des salariés et des employeurs : 17,43 % du salaire de la
+    tranche depuis 2016.
+  decide: >-
+    L'assemblée de la Polynésie française, par loi du pays ; le conseil des
+    ministres fixe le taux, le plancher et le plafond.
+  fait: >-
+    Ses retraités ont plus que triplé, de {retraites_premiere_annee} en
+    {premiere_annee} à {retraites} en {annee}.
+  textes:
+    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814}
+    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)", id: null}

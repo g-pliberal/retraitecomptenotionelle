@@ -619,3 +619,32 @@ cotisation:
       d'avant septembre 2023, que la fiche servait à 1,25 %, gardent
       0,75 %, celui de juillet à septembre 2023 compris, à la façon de
       la CARMF et du guide 2024 de la CNAVPL.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cnavpl
+  rang: 90
+  famille: Indépendants et libéraux
+  court: Libéraux
+  nom: Les caisses des professions libérales (CNAVPL)
+  pour: >-
+    Médecins, kinés, pharmaciens, architectes, experts-comptables… Une base
+    commune, puis une complémentaire par métier (CARMF, CARPIMKO, CIPAV…).
+  mode: points
+  droits: >-
+    La base est en points, achetés par une cotisation sur le revenu. Chaque
+    profession a ensuite ses propres règles.
+  calcul: >-
+    Pension de base annuelle = vos points × la valeur du point. La
+    complémentaire dépend de la caisse de votre métier.
+  decide: >-
+    Chaque caisse est gérée par des élus de sa profession ; l'État valide les
+    règles.
+  fait: >-
+    {reserves_md} milliards d'euros de réserves, presque tous dans les caisses
+    de métier.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 641-1 : une caisse nationale et des sections professionnelles", id: LEGIARTI000036391505}
+    - {reference: "code de la sécurité sociale, L. 643-1 : la retraite de base en points", id: LEGIARTI000021537907}

@@ -1200,3 +1200,24 @@ cotisation:
     assiette: deplafonnee
     taux_cotisation_retraite: 0.1303
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: crpcen
+  rang: 300
+  famille: Régimes spéciaux
+  court: Notaires
+  nom: La caisse des clercs et employés de notaire (CRPCEN)
+  pour: Les salariés des études de notaire embauchés avant septembre 2023.
+  mode: trimestres
+  droits: Des trimestres.
+  calcul: Pension selon le salaire et la durée, avec ses règles propres.
+  decide: Le gouvernement, avec un conseil d'administration de la profession.
+  fait: >-
+    Un régime spécial qui vit de ses cotisations : {part.cotisations} € sur
+    100.
+  textes:
+    - {reference: "loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", id: JORFTEXT000000717193}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}

@@ -397,3 +397,27 @@ cotisation:
     assiette: deplafonnee
     assiette_facteur_revenu: 2.553
     taux_cotisation_retraite: 0.041
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cprn
+  rang: 190
+  famille: Indépendants et libéraux
+  court: Notaires
+  nom: La complémentaire des notaires (CPRN)
+  pour: Les notaires libéraux, titulaires d'office ou associés.
+  mode: points
+  droits: >-
+    Deux sections en points : la B, une cotisation par classe ; la C, une
+    cotisation proportionnelle.
+  calcul: >-
+    Pension annuelle = vos points de chaque section × la valeur du point de
+    cette section.
+  decide: >-
+    Son conseil, élu par les notaires, propose les règles ; l'État les
+    approuve par arrêté.
+  fait: La section B a sa propre ligne dans la liste des régimes.
+  textes:
+    - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013", id: JORFTEXT000028387437}

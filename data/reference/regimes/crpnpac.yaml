@@ -402,3 +402,28 @@ cotisation:
       1er novembre 2023. Et le maximum de quarante trimestres n'est pas écrit : il se
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: crpn
+  rang: 310
+  famille: Régimes spéciaux
+  court: Navigants de l'aviation
+  nom: La caisse du personnel navigant de l'aviation civile (CRPN)
+  pour: >-
+    Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général
+    et de l'Agirc-Arrco, pas à leur place.
+  mode: trimestres
+  droits: Des annuités de vol.
+  calcul: >-
+    Pension = 1,85 % du salaire de la carrière par annuité ; le taux plein,
+    55,5 %, demande trente annuités.
+  decide: >-
+    Le gouvernement, par décret ; un conseil de la profession fixe le taux
+    d'appel.
+  fait: >-
+    {reserves_md} milliards de réserves : {ans_de_reserves} ans de pensions.
+  textes:
+    - {reference: "code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote", id: LEGIARTI000048325102}

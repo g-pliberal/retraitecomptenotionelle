@@ -366,3 +366,29 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.111
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: fspoeie
+  rang: 70
+  famille: Fonction publique
+  court: Ouvriers de l'État
+  nom: Les ouvriers de l'État (FSPOEIE)
+  gere_par: la Caisse des dépôts
+  pour: >-
+    Les ouvriers des établissements industriels de l'État : arsenaux, ateliers
+    de la Défense, Imprimerie nationale.
+  mode: trimestres
+  droits: Chaque trimestre de service compte, comme pour les fonctionnaires.
+  calcul: >-
+    Pension = salaire des 6 derniers mois × 75 % × (vos trimestres ÷ les
+    trimestres exigés).
+  decide: Le gouvernement, par décret ; la Caisse des dépôts gère le fonds pour l'État.
+  fait: >-
+    {retraites_par_cotisant} retraités pour un ouvrier en activité : l'État
+    verse {part.etat} € sur 100 de ce que le fonds reçoit.
+  textes:
+    - {reference: "décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État", id: LEGIARTI000006767403}
+    - {reference: "décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec", id: LEGIARTI000006781477}

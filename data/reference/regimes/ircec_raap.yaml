@@ -275,3 +275,35 @@ servi:
   - du: 1962-01-01
     valeur_point_euros: 9.75
     valeur_point_annee: 2026
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: ircec_raap
+  rang: 380
+  famille: Indépendants et libéraux
+  court: Artistes-auteurs
+  nom: La complémentaire des artistes-auteurs (RAAP, IRCEC)
+  pour: >-
+    Écrivains, illustrateurs, graphistes, photographes, compositeurs,
+    traducteurs : en plus du régime général, dès 10 143 € de revenus
+    artistiques (2024).
+  mode: points
+  droits: Des points, achetés par une cotisation de 8 % des revenus artistiques.
+  calcul: >-
+    Pension = points × valeur du point. En 2026, un point coûte 90,30 € et
+    rapporte 9,75 € de pension par an.
+  argent: >-
+    Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour 5
+    530 auteurs du livre, au titre du prêt en bibliothèque (6 millions d'euros
+    en 2024, rapport d'activité de l'IRCEC).
+  decide: >-
+    Le conseil d'administration de l'IRCEC, sous des statuts que le
+    gouvernement approuve par arrêté.
+  fait: >-
+    Ses retraités montent vite : {retraites_premiere_annee} en
+    {premiere_annee}, {retraites} en {annee}.
+  textes:
+    - {reference: "décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs", id: LEGIARTI000006781618}
+    - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", id: LEGIARTI000028255012}

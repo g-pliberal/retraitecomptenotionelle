@@ -296,3 +296,26 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.1085
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: sncf
+  rang: 250
+  famille: Régimes spéciaux
+  court: SNCF
+  nom: La caisse de la SNCF
+  pour: Les cheminots embauchés au statut avant 2020.
+  mode: trimestres
+  droits: Des trimestres de service, comme les fonctionnaires.
+  calcul: >-
+    Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
+    exigés).
+  decide: Le gouvernement, par décret.
+  fait: >-
+    Fermée aux embauchés depuis 2020. Sur 100 € de pension, {part.etat} €
+    viennent de l'État.
+  textes:
+    - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", id: JORFTEXT000019107455}
+    - {reference: "loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", id: null}

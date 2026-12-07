@@ -509,3 +509,26 @@ cotisation:
       Tranche B à compter de 2029 : 20,70 % appelés, 7,82 % et 12,88 %, de un à
       huit plafonds ; les taux théoriques de 6,16 % et 10,14 % du décret
       n° 2026-926 au taux d'appel de 127 %, arrondis au centième.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: ircantec
+  rang: 50
+  famille: Fonction publique
+  court: Ircantec
+  nom: L'Ircantec
+  pour: >-
+    Les contractuels de l'État, des collectivités et des hôpitaux, et les élus
+    locaux : leur complémentaire.
+  mode: points
+  droits: >-
+    Comme à l'Agirc-Arrco, les cotisations achètent des points, avec un taux
+    d'appel.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: Son conseil d'administration propose, l'État décide par décret.
+  fait: >-
+    {ans_de_reserves} ans de pensions en réserve.
+  textes:
+    - {reference: "décret n° 70-1277 du 23 décembre 1970 portant création du régime", id: JORFTEXT000000306984}

@@ -406,3 +406,29 @@ cotisation:
       durée, porté au minimum contributif au taux plein —, et ne fait que de
       celles d'après 1998 le salaire annuel moyen et la durée de la fraction
       du régime général (fiche `cultes_fractions_de_pension`, `droit/cultes.py`).
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cavimac
+  rang: 320
+  famille: Régimes spéciaux
+  court: Cultes
+  nom: Le régime des cultes (Cavimac)
+  pour: >-
+    Les ministres des cultes et les membres des congrégations religieuses, qui
+    n'ont pas de salaire.
+  mode: trimestres
+  droits: >-
+    Des trimestres, sur un revenu forfaitaire égal au Smic ; l'assuré et sa
+    collectivité religieuse se partagent la cotisation.
+  calcul: >-
+    Depuis 2009, celui du régime général : revenu moyen × 50 % × (vos
+    trimestres ÷ les trimestres exigés).
+  decide: Le gouvernement, par décret ; le régime général équilibre ses comptes.
+  fait: >-
+    Ses pensionnés diminuent : {retraites_premiere_annee} en {premiere_annee},
+    {retraites} en {annee}.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 382-15 : le régime des ministres des cultes et des membres des congrégations", id: LEGIARTI000031686004}

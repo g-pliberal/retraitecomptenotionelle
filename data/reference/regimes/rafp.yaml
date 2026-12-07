@@ -129,3 +129,30 @@ cotisation:
     plafond_primes_traitement: 0.20   # décret 2004-569, art. 2
     taux_cotisation_retraite: 0.10
     part_salariale: 0.50   # décret 2004-569 : 5 % agent, 5 % employeur
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: rafp
+  rang: 60
+  famille: Fonction publique
+  court: RAFP
+  nom: La RAFP
+  pour: >-
+    Tous les fonctionnaires : une petite retraite en plus, sur leurs primes.
+  mode: points
+  droits: >-
+    10 % des primes (5 % payés par l'agent, 5 % par l'employeur, sur des
+    primes allant jusqu'à 20 % du traitement) achètent des points. L'argent
+    est placé.
+  calcul: >-
+    Pension annuelle = vos points × la valeur du point. Sous 5 125 points,
+    elle est versée en une fois.
+  decide: Un établissement public, l'ERAFP, sous la tutelle de l'État.
+  fait: >-
+    Le seul régime public obligatoire qui place l'argent de ses cotisants :
+    {part.placements_et_divers} € sur 100 de ses recettes viennent des
+    placements.
+  textes:
+    - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points", id: JORFTEXT000000803653}

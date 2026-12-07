@@ -882,3 +882,28 @@ servi:
   - {du: 2024-01-01, au: 2025-01-01, valeur_point_euros: 30.81, valeur_point_annee: null}  # guide « Comprendre sa retraite », mise à jour 2024
   - {du: 2025-01-01, au: 2026-01-01, valeur_point_euros: 31.50, valeur_point_annee: null}  # guide 2025 et mémento 2025
   - {du: 2026-01-01, valeur_point_euros: 31.82, valeur_point_annee: 2026}  # page « Quels régimes composent ma retraite » de la caisse, lue le 24 novembre 2026
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: carcdsf
+  rang: 160
+  famille: Indépendants et libéraux
+  court: Dentistes, sages-femmes
+  nom: La complémentaire des dentistes et des sages-femmes (CARCDSF)
+  pour: Chirurgiens-dentistes et sages-femmes libéraux, ces dernières depuis 2009.
+  mode: points
+  droits: >-
+    Une part fixe, 3 210,60 € en 2026, et une part proportionnelle au revenu
+    achètent des points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les deux professions, propose les règles ; l'État les
+    approuve par arrêté.
+  fait: >-
+    Selon la caisse, environ la moitié de la pension d'un dentiste, et le
+    quart de celle d'une sage-femme.
+  textes:
+    - {reference: "décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes", id: JORFTEXT000019994840}
+    - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", id: JORFTEXT000054435736}

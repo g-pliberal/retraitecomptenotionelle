@@ -345,3 +345,28 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.1110
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cnracl
+  rang: 40
+  famille: Fonction publique
+  court: CNRACL
+  nom: La CNRACL
+  pour: Fonctionnaires des mairies, des départements, des régions et des hôpitaux.
+  mode: trimestres
+  droits: >-
+    Les mêmes règles que les fonctionnaires de l'État : des trimestres de
+    service.
+  calcul: >-
+    Pension = traitement des 6 derniers mois × 75 % × (vos trimestres ÷ les
+    trimestres exigés).
+  decide: Le Parlement et le gouvernement. Elle est gérée par la Caisse des dépôts.
+  fait: >-
+    Elle n'a plus de réserves et l'État ne la renfloue pas :
+    {part.non_finance} € sur 100 de ses dépenses n'avaient pas de financement
+    en 2023.
+  textes:
+    - {reference: "décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite des fonctionnaires affiliés à la CNRACL", id: JORFTEXT000000611945}

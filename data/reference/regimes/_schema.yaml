@@ -140,7 +140,12 @@ champs_regime:
       reserves: "ses réserves, quand le COR ne les compte pas ; facultatif"
       cotisants_manquent: "la source cherchée, quand la caisse ne publie pas ses cotisants ; facultatif"
       decide: "qui décide"
-      fait: "ce qu'il faut en retenir"
+      fait: >-
+        ce qu'il faut en retenir ; un code entre accolades y est un chiffre de la
+        caisse que la page écrit (`CHIFFRES_DES_CAISSES`, moteur/js/pages.js :
+        annee, cotisants, retraites, part.<poste>, ans_de_reserves…). En deux
+        branches, `si_plus_de_retraites_que_de_cotisants` et `sinon`, quand la
+        phrase dépend de ce rapport
       textes: "les textes que la fiche cite, chacun `{reference, id}` (identifiant DILA, ou null)"
   inventaire:
     description: >-

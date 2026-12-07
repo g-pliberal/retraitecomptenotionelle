@@ -8545,16 +8545,15 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 196. Une fiche par régime : la bulle de « Les caisses » dans le fichier de son régime — `en cours`
 
-**Reprise, au 7 décembre 2026.** Le texte que la page « Les caisses »
-montre pour une caisse s'écrit désormais dans le fichier de son régime
-(`data/reference/regimes/`), sous un bloc `caisse`, à côté des règles. Le
-calcul ne lit pas ce bloc. La RATP est passée la première : sa page est
-identique à l'octet. Les autres bulles sont encore dans `moteur/js/pages.js`
-(`TEXTE_DES_CAISSES`, `TEXTES_DES_CAISSES`). Reste, une session par étape :
-déplacer ces bulles par un script, page identique, avec les codes de leurs
-chiffres ; puis une seule liste de textes par régime ; puis les montants de
-la prose rattachés aux champs de la fiche. Pendant le déplacement, l'action
-193 n'ajoute pas de bulle. Note : `196/2026-12-07-le-bloc-caisse-et-la-ratp.md`.
+**Reprise, au 7 décembre 2026.** Les 46 bulles de la page « Les caisses »
+s'écrivent dans le fichier de leur régime (`data/reference/regimes/`), bloc
+`caisse` ; `pages.js` n'en porte plus aucune. Page identique à l'octet. Un
+`fait` qui compte y nomme ses chiffres par des codes entre accolades
+(`CHIFFRES_DES_CAISSES`). Reste : les codes de données de chaque caisse
+(`CAISSES`, `SECTIONS`… de `caisses_du_site.py`) dans le bloc ; puis l'étape
+C, une liste de textes par régime et les erreurs de classement ; puis D.
+L'action 193 peut de nouveau ajouter des bulles, dans les fiches. Note :
+`196/2026-12-07-les-45-bulles-dans-leurs-fiches.md`.
 
 **D'où elle vient.** Le 7 décembre 2026, le propriétaire demande s'il ne
 serait pas logique de tout regrouper, pour chaque régime, dans la même fiche
@@ -8567,8 +8566,9 @@ fusionner.
 
 A. le bloc `caisse`, son schéma, le chargeur qui le contrôle, le paquet qui le
    porte, la page qui le lit, et la RATP en pilote — fait ;
-B. les autres bulles déplacées par un script, et les codes de leurs chiffres
-   (`CAISSES` de `caisses_du_site.py`) dans le bloc, page identique ;
+B. les autres bulles déplacées par un script, page identique — fait ; et
+   les codes de leurs chiffres (`CAISSES` de `caisses_du_site.py`) dans le
+   bloc ;
 C. une seule liste de textes par régime, et les erreurs de classement des
    caisses relevées le 7 décembre (CANSSM, Urssaf, CFE, SRE, CPRPF,
    Pacifique, ASV des médecins) ;

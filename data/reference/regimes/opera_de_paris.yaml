@@ -253,3 +253,24 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.1085
     perimetre_taux: agent_seul
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: opera_de_paris
+  rang: 330
+  famille: Régimes spéciaux
+  court: Opéra de Paris
+  nom: La caisse de l'Opéra national de Paris
+  pour: >-
+    Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
+  mode: trimestres
+  droits: Des trimestres de service.
+  calcul: >-
+    Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
+    exigés).
+  decide: Le gouvernement, par décret.
+  fait: Les artistes du ballet peuvent partir dès 40 ans.
+  textes:
+    - {reference: "décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit", id: LEGIARTI000006765539}

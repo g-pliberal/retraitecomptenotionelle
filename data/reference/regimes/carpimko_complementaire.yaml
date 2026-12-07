@@ -635,3 +635,28 @@ cotisation:
     assiette: plafonnee_3_pass
     assiette_minimale_pass: 0.5
     taux_cotisation_retraite: 0.087
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: carpimko
+  rang: 140
+  famille: Indépendants et libéraux
+  court: Auxiliaires médicaux
+  nom: La complémentaire des auxiliaires médicaux (CARPIMKO)
+  pour: >-
+    Infirmiers, kinés, pédicures-podologues, orthophonistes et orthoptistes
+    libéraux.
+  mode: points
+  droits: >-
+    Depuis 2026, une cotisation de 8,7 % du revenu, jusqu'à trois plafonds de
+    la Sécurité sociale, achète des points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les affiliés, propose les règles ; l'État les fixe
+    par décret.
+  fait: La plus nombreuse des dix caisses de libéraux.
+  textes:
+    - {reference: "décret n° 84-143 du 22 février 1984, article 2 : le régime complémentaire des auxiliaires médicaux", id: LEGIARTI000006766332}
+    - {reference: "décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143 récrit", id: JORFARTI000054153756}

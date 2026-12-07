@@ -224,3 +224,32 @@ cotisation:
       2026 avec leurs versions de 2014, 2023 et 2026 : fiche
       `rco_points_gratuits_66` ; la MSA en comptait 448 000 bénéficiaires en
       2017.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: msa_rco
+  rang: 230
+  famille: Agriculture
+  court: Exploitants, complémentaire
+  nom: La complémentaire des exploitants agricoles (RCO, MSA)
+  pour: >-
+    Les exploitants agricoles, en plus de leur retraite de base : le chef
+    d'exploitation depuis 2003, le conjoint collaborateur et l'aide familial
+    depuis 2011.
+  mode: points
+  droits: >-
+    Des points, achetés par une cotisation de 4 % du revenu professionnel, sur
+    1 820 Smic horaires au moins, que le minimum paie 133 par an ; depuis
+    2026, jusqu'à 3 % de plus selon le revenu.
+  calcul: >-
+    Pension = points × valeur du point, 0,3954 € en 2026. Le chef
+    d'exploitation reçoit des points gratuits pour ses années d'avant 2003.
+  decide: Le gouvernement fixe la cotisation et la valeur du point ; la MSA gère.
+  fait: >-
+    Ses cotisants baissent : {cotisants_premiere_annee} en {premiere_annee},
+    {cotisants} en {annee}.
+  textes:
+    - {reference: "code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", id: LEGIARTI000051289591}
+    - {reference: "code rural et de la pêche maritime, D. 732-165 : la cotisation", id: LEGIARTI000049904700}

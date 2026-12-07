@@ -479,3 +479,31 @@ cotisation:
     cotisation_forfaitaire_euros: 7657.00
     cotisation_forfaitaire_annee: 2026
     points_par_trimestre_valide: 1
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cavp
+  rang: 150
+  famille: Indépendants et libéraux
+  court: Pharmaciens
+  nom: La complémentaire des pharmaciens (CAVP)
+  pour: Pharmaciens et biologistes libéraux.
+  mode: points
+  droits: >-
+    Une cotisation fixe, 7 657 € en 2026, achète des points. Un second volet,
+    en capitalisation, se paie à part, par classes.
+  calcul: >-
+    Pension annuelle = vos points × la valeur du point, plus la rente du volet
+    capitalisé.
+  decide: >-
+    Son conseil, élu par les pharmaciens, propose les règles ; l'État les
+    approuve par arrêté.
+  fait:
+    si_plus_de_retraites_que_de_cotisants: >-
+      Elle compte plus de retraités que de cotisants.
+    sinon: La seule caisse de libéraux à capitaliser une part des droits.
+  textes:
+    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 : la part répartie", id: LEGIARTI000054168167}
+    - {reference: "règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", id: JORFARTI000054436087}

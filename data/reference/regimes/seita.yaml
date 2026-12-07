@@ -400,3 +400,31 @@ cotisation:
       publique à partir de cette date. Avant 1984, la base LEGI ne porte
       aucune version : les 7 % de la fonction publique de l'époque
       tiennent lieu d'estimation.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: seita
+  rang: 350
+  famille: Régimes spéciaux
+  court: Ex-SEITA
+  nom: Le régime du personnel de l'ex-SEITA
+  pour: >-
+    Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis,
+    il ne fait plus que payer des pensions.
+  mode: annuités
+  droits: Des années de service, jusqu'en 1981 pour les derniers entrés.
+  calcul: >-
+    Pension = traitement de base × 2 % par année de service, 75 % au plus ; 10
+    % de plus pour trois enfants élevés.
+  argent: >-
+    Plus aucune cotisation : l'État paie les pensions sur son budget, au
+    programme 195.
+  decide: Le gouvernement, par décret ; l'APC liquide et paie pour l'État.
+  fait: >-
+    Fermé aux recrutements en 1981 : aucun cotisant, {retraites} pensions en
+    {annee}, que l'État paie.
+  textes:
+    - {reference: "décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus", id: LEGIARTI000006324645}
+    - {reference: "loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste", id: LEGIARTI000006302124}

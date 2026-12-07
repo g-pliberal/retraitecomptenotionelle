@@ -133,3 +133,32 @@ servi:
   - du: 2019-01-01
     plafond_majoration_enfants: 2367.48
     plafond_majoration_annee: 2025
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: agirc_arrco
+  rang: 20
+  famille: Salariés du privé
+  court: Agirc-Arrco
+  nom: L'Agirc-Arrco
+  pour: >-
+    Tous les salariés du privé : c'est leur retraite complémentaire, le
+    deuxième étage.
+  mode: points
+  droits: >-
+    Chaque euro cotisé achète des points. On paie davantage que ce qui achète
+    des points (le « taux d'appel ») : ce surplus finance le régime sans
+    ouvrir de droits.
+  calcul: >-
+    Pension annuelle = vos points × la valeur du point. Les syndicats et le
+    patronat fixent le prix et la valeur du point chaque automne.
+  decide: Les syndicats et le patronat seuls, par accord. L'État n'y décide rien.
+  fait: >-
+    Ses règles l'obligent à garder au moins six mois de pensions en réserve.
+    Elle n'a aucune dette.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire", id: LEGIARTI000047452643}
+    - {reference: "arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié", id: null}
+    - {reference: "accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans", id: null}

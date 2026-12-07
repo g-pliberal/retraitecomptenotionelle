@@ -396,3 +396,25 @@ cotisation:
     taux_cotisation_deplafonnee: 0.0241
     part_salariale: 0.4466
     part_salariale_deplafonnee: 0.166
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: msa_salaries
+  rang: 240
+  famille: Agriculture
+  court: Salariés agricoles
+  nom: La MSA, salariés agricoles
+  pour: Ouvriers agricoles, salariés des coopératives et du Crédit agricole.
+  mode: trimestres
+  droits: Les mêmes règles que le régime général, et l'Agirc-Arrco en complémentaire.
+  calcul: >-
+    Pension = salaire moyen des 25 meilleures années × 50 % × (trimestres ÷
+    trimestres exigés).
+  decide: Le Parlement et le gouvernement ; la MSA gère.
+  fait: >-
+    {part.autres_caisses} € sur 100 viennent des autres caisses, par la
+    compensation entre régimes.
+  textes:
+    - {reference: "code rural et de la pêche maritime, L. 742-3 : les règles du régime général", id: LEGIARTI000047453569}

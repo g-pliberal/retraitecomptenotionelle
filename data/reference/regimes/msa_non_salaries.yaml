@@ -1015,3 +1015,27 @@ servi:
       2025 [...] revalorisée dans les conditions prévues à l'article
       L. 161-23-1 » (R. 732-66, LEGIARTI000054059787) : 4,630301 € en 2026 ;
       jusqu'au 4 décembre 2026, la fiche la ramenait aux prix, 4,669308 €.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: msa_exploitants
+  rang: 220
+  famille: Agriculture
+  court: Exploitants
+  nom: La MSA, exploitants agricoles
+  pour: Agriculteurs, viticulteurs, éleveurs à leur compte.
+  mode: trimestres
+  droits: Des trimestres, et des points proportionnels au revenu agricole.
+  calcul: >-
+    Pension = une part forfaitaire + une part en points, puis une
+    complémentaire obligatoire en points. Une carrière complète garantit au
+    moins 85 % du Smic net.
+  decide: Le Parlement et le gouvernement ; la MSA gère.
+  fait: >-
+    Sur 100 € de pension, {part.cotisations} € seulement viennent des
+    cotisations des agriculteurs.
+  textes:
+    - {reference: "code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", id: LEGIARTI000053280317}
+    - {reference: "code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", id: LEGIARTI000053280353}

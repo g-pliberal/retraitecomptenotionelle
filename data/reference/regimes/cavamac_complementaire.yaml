@@ -584,3 +584,26 @@ servi:
       année » (règlement de 2026, article 15).
     valeur_point_euros: 0.4123
     valeur_point_annee: 2026
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: cavamac
+  rang: 170
+  famille: Indépendants et libéraux
+  court: Agents d'assurance
+  nom: La complémentaire des agents généraux d'assurance (CAVAMAC)
+  pour: Les agents généraux et les mandataires non salariés de l'assurance.
+  mode: points
+  droits: >-
+    Une cotisation proportionnelle aux commissions achète des points ; les
+    compagnies d'assurance mandantes en paient environ un tiers.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les agents, propose les règles ; l'État les approuve
+    par arrêté.
+  fait: La seule caisse de libéraux où des entreprises cotisent pour leurs mandataires.
+  textes:
+    - {reference: "décret n° 67-1169 du 22 décembre 1967 relatif au régime complémentaire des agents généraux d'assurances", id: JORFTEXT000000852184}
+    - {reference: "règlement du régime approuvé par l'arrêté du 10 juillet 2026", id: JORFARTI000054436046}

@@ -620,3 +620,24 @@ cotisation:
       généralisée (remise forfaitaire de l'article 2). Le décret n° 2008-338 le redit pour la pêche : « 10,85 % » de
       cotisation personnelle (article 8). C'est le taux que la fiche portait
       seul depuis 1930.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: enim
+  rang: 270
+  famille: Régimes spéciaux
+  court: Marins
+  nom: La caisse des marins (ENIM)
+  pour: Les marins de commerce et de pêche.
+  mode: trimestres
+  droits: Des trimestres de navigation.
+  calcul: >-
+    Pension calculée sur un salaire forfaitaire, selon la catégorie du marin,
+    et la durée de navigation.
+  decide: Le gouvernement.
+  fait: L'État paie {part.etat} € sur 100.
+  textes:
+    - {reference: "code des transports, L. 5551-1 : les marins affiliés", id: LEGIARTI000042175295}
+    - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie", id: JORFTEXT000000512335}

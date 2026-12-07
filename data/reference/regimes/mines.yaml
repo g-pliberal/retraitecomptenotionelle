@@ -1078,3 +1078,24 @@ servi:
       mineur a travaillé : à trente ans de mine, il lui donne l'âge du fond,
       et non la majoration de 0,15 % par trimestre au fond de l'article 138
       — ce que `docs/limites.md` dit.
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: mines
+  rang: 280
+  famille: Régimes spéciaux
+  court: Mines
+  nom: La caisse des mines (CANSSM)
+  gere_par: la Caisse des dépôts
+  pour: Les anciens mineurs et leurs veuves.
+  mode: trimestres
+  droits: Des trimestres de travail à la mine.
+  calcul: Pension selon la durée de service et des barèmes propres à la profession.
+  decide: Le gouvernement.
+  fait: >-
+    {cotisants} cotisants pour {retraites} retraités : les mines ont fermé, et
+    l'État paie.
+  textes:
+    - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981}

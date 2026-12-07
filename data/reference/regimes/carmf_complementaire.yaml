@@ -879,3 +879,27 @@ cotisation:
     taux_cotisation_retraite: 0.1180
     dispense_de_debut: {annees: 2, avant_l_age: 40, depuis: 2027}
     exemption_passe_l_age: {age: 75, depuis: 2027}
+
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
+# code entre accolades, dans `fait`, est un chiffre que la page y écrit.
+caisse:
+  ident: carmf
+  rang: 130
+  famille: Indépendants et libéraux
+  court: Médecins
+  nom: La complémentaire des médecins (CARMF)
+  pour: Les médecins libéraux, au-dessus de la base commune des libéraux.
+  mode: points
+  droits: >-
+    Une cotisation de 11,8 % du revenu, jusqu'à 3,5 plafonds de la Sécurité
+    sociale, achète des points.
+  calcul: Pension annuelle = vos points × la valeur du point.
+  decide: >-
+    Son conseil, élu par les médecins, propose les règles ; l'État les
+    approuve par arrêté.
+  fait: >-
+    Sa cotisation maximale dépasse 19 000 € par an en 2026 : c'est le plus
+    lourd des deux étages.
+  textes:
+    - {reference: "décret n° 49-579 du 22 avril 1949 : le régime complémentaire des médecins", id: JORFTEXT000000300433}
