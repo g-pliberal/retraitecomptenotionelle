@@ -17272,6 +17272,7 @@ true
 "retraites":12851834,
 "source":"COR"
 },
+"asv_conventionnes":{"annee":2024,"comptes":null,"cotisants":122762,"demographie":{"annees":[2022,2023,2024],"cotisants":[122955,122389,122762],"retraites":[105318,109863,114104]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":114104,"source":"CARMF"},
 "banque_de_france":{
 "annee":2024,
 "comptes":{

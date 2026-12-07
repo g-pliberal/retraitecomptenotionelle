@@ -4045,6 +4045,25 @@ const TEXTE_DES_CAISSES = {
       + "6 840 bénéficiaires de prestations vieillesse de la CSSM (Sénat, "
       + "avis n° 609).",
   },
+  asv_conventionnes: {
+    regime: "asv_conventionnes", gerePar: "CARMF",
+    famille: "Indépendants et libéraux", court: "ASV des médecins",
+    nom: "Le troisième étage des médecins conventionnés (ASV, CARMF)",
+    pour: "Les médecins libéraux conventionnés, en secteur 1 et en secteur 2, "
+      + "en plus de leur base et de leur complémentaire.",
+    mode: "points", droits: "Des points : 27 par an pour la part forfaitaire "
+      + "de la cotisation, jusqu'à neuf de plus pour sa part proportionnelle.",
+    calcul: "Pension = points × valeur du point, 11,71 € en 2025, gelée par "
+      + "décret depuis 2024.",
+    decide: "Le gouvernement, par décret : le n° 72-968 du 27 octobre 1972 "
+      + "fixe les points et la cotisation.",
+    argent: "Les cotisations des médecins ; l'assurance maladie paie les deux "
+      + "tiers de celle des médecins de secteur 1 (rapport d'activité 2024 de "
+      + "la CARMF).",
+    fait: (c) => `Ses allocataires montent vite : ${g.nombre(c.demographie.retraites[0], 0)} `
+      + `en ${c.demographie.annees[0]}, ${g.nombre(c.retraites, 0)} en ${c.annee}, `
+      + "à cotisants presque égaux.",
+  },
 };
 
 /**
@@ -4211,6 +4230,9 @@ const TEXTES_DES_CAISSES = {
     ["décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", "LEGIARTI000006770150"],
     ["ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", "LEGIARTI000033155436"],
   ],
+  asv_conventionnes: [
+    ["décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation", "LEGIARTI000054168410"],
+  ],
   msa_rco: [
     ["code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", "LEGIARTI000051289591"],
     ["code rural et de la pêche maritime, D. 732-165 : la cotisation", "LEGIARTI000049904700"],
@@ -4347,6 +4369,9 @@ const SOURCE_DES_EFFECTIFS = {
     + "de la CAFAT.",
   CSSM: "Titulaires d'une pension au 31 décembre 2024, selon la CSSM, dans "
     + "l'avis du Sénat sur la refondation de Mayotte.",
+  CARMF: "Médecins conventionnés, et allocataires de l'ASV, médecins et "
+    + "conjoints survivants, au 1er juillet, aux rapports du directeur 2022 et "
+    + "2023 et au rapport d'activité 2024 de la CARMF.",
   DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
     + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
     + "loi affilie les mêmes personnes aux deux régimes.",

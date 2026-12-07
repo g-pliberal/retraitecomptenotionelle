@@ -4311,7 +4311,10 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # et de la complémentaire des avocats, huit mots chacune. Relevée juste
     # assez, en attendant que Gilles choisisse entre un budget qui suit le
     # nombre de fiches et des familles repliées.
-    "/caisses": (420, 0, 0, 0),
+    # De 420 à 430, pour 425 lus, le même jour : la bulle de l'ASV des
+    # médecins, que la CARMF compte, cinq mots. Toujours juste assez, la même
+    # décision attendant Gilles.
+    "/caisses": (430, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

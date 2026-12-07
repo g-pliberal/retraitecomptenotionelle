@@ -1,7 +1,8 @@
 # Cotisants, retraités et réserves des régimes que ni le COR ni la Commission des comptes ne comptent, au rapport de leur caisse, par année
 # source_id: ircec_rapports_activite (RAAP, RACD, RACL),
 #            cafat_rapport_activite_2025 (régime retraite de la CAFAT),
-#            senat_avis_609_2025_mayotte (CSSM)
+#            senat_avis_609_2025_mayotte (CSSM),
+#            carmf_rapports_asv (ASV des médecins)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -28,6 +29,15 @@
 #    et le rapport d'activité 2024 de la caisse ne les publie qu'en image.
 #    Ses 3 525 retraités sont les titulaires d'une pension, sur 6 840
 #    bénéficiaires de prestations vieillesse (allocations comprises).
+# 3 bis. L'ASV DES MÉDECINS (CARMF) est comptée au 1er juillet, non au
+#    31 décembre : cotisants, les médecins conventionnés de secteur 1 et de
+#    secteur 2 du tableau « Répartition des affiliés par régime et secteur »
+#    (2024 : 89 735 + 33 027) ; retraités, les médecins retraités du « régime
+#    ASV » et les conjoints survivants qui en ont la réversion (2024 :
+#    91 553 + 22 551). Rapports du directeur 2022 et 2023, rapport
+#    d'activité 2024 de la CARMF. Ses réserves ne sont pas ici. Les quatre
+#    autres ASV (CARPIMKO, CARCDSF, CAVP) n'ont pas de ligne : leurs caisses
+#    ne publient pas leurs allocataires à part (action 193, 7 décembre 2026).
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -36,6 +46,7 @@
 #       https://www.ircec.fr/wp-content/uploads/2024/09/rapport-activite-ircec2023-rgaa-web.pdf
 #       https://www.cafat.nc/wp-content/uploads/RA2025-STAT_modifs-reserves.pdf
 #       https://www.senat.fr/rap/a24-609/a24-609_mono.html
+#       https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
 annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2023,ircec_raap,47198,22217,IRCEC,,
 2024,ircec_raap,47440,25554,IRCEC,0.824,312
@@ -47,3 +58,6 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2024,cafat_nouvelle_caledonie,64488,41790,CAFAT,,
 2025,cafat_nouvelle_caledonie,63574,42748,CAFAT,0.087,
 2024,cssm_mayotte,,3525,CSSM,,
+2022,asv_conventionnes,122955,105318,CARMF,,
+2023,asv_conventionnes,122389,109863,CARMF,,
+2024,asv_conventionnes,122762,114104,CARMF,,

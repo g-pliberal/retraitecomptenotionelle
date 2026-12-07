@@ -1042,6 +1042,24 @@ institutions:
           3 525 retraités sur 6 840 bénéficiaires de prestations vieillesse,
           selon la CSSM ; ses cotisants ne sont publiés nulle part en texte.
 
+      - id: carmf_rapports_asv
+        titre: >-
+          Rapports du directeur 2022 et 2023 et rapport d'activité 2024 de la
+          CARMF : les affiliés et les allocataires du régime ASV au 1er juillet
+        url: https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
+        acces: document
+        urls_secondaires:
+          - https://carmf.fr/doc/documents/rapport/rapport-du-directeur-2023.pdf
+          - https://carmf.fr/doc/documents/rapport/rapport-du-directeur-2022.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Médecins conventionnés de secteur 1 et 2, médecins retraités et
+          conjoints survivants du régime ASV, voulus pour la page des caisses
+          le 7 décembre 2026 (action 193). Les rapports de la CARPIMKO (2021),
+          de la CARCDSF (chiffres clés 2025) et de la CAVP (chiffres clés 2025)
+          ne comptent pas les allocataires de leur ASV à part.
+
       - id: cor_reserves_regimes_historique
         titre: >-
           Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le

@@ -636,6 +636,7 @@ TEXTES_DES_FICHES = {
     "cssm_mayotte": ("87-175", "2002-411"),
     "msa_rco": ("L. 732-56",),
     "cnbf_complementaire": ("L. 654-1",),
+    "asv_conventionnes": ("72-968",),
 }
 
 
@@ -694,6 +695,7 @@ CAISSE_DE_CHAQUE_BULLE = {
     # Les régimes que comptent leurs caisses (7 décembre 2026).
     "ircec_raap": "IRCEC", "ircec_racd": "IRCEC", "ircec_racl": "IRCEC",
     "cafat_nouvelle_caledonie": "CAFAT", "cssm_mayotte": "CSSM",
+    "asv_conventionnes": "CARMF",
     # Les complémentaires que compte la DREES (7 décembre 2026).
     "msa_rco": "MSA", "cnbf_complementaire": "CNBF",
 }
@@ -922,6 +924,14 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
                                                2025: (63_574, 42_748)}),
         # CSSM, au 31 décembre 2024 (Sénat, avis n° 609) : pas de cotisants.
         "cssm_mayotte": ("CSSM", {2024: (None, 3_525)}),
+        # L'ASV des médecins, au 1er juillet (CARMF, rapports du directeur
+        # 2022 et 2023, rapport d'activité 2024) : cotisants, les médecins
+        # conventionnés de secteur 1 et 2 ; retraités, les médecins qui ont
+        # leur allocation ASV et les conjoints qui en ont la réversion
+        # (2024 : 89 735 + 33 027 ; 91 553 + 22 551).
+        "asv_conventionnes": ("CARMF", {2022: (92_020 + 30_935, 83_840 + 21_478),
+                                        2023: (90_535 + 31_854, 87_859 + 22_004),
+                                        2024: (89_735 + 33_027, 91_553 + 22_551)}),
     }
     assert [r.ident for r in PROPRES] == list(attendus)
     for ident, (source, annees) in attendus.items():
@@ -971,6 +981,12 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
     assert "1,9 cotisant pour un retraité" in raap
     assert "824 millions d'euros de réserves fin 2024, soit 312 mois de pensions" in raap
     assert "Sofia" in raap
+    # L'ASV des médecins, au 1er juillet 2024 : 122 762 cotisants pour
+    # 114 104 allocataires, 1,1 ; sans réserves comptées.
+    asv = _texte(_fiche(corps, "asv_conventionnes")).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "1,1 cotisant pour un retraité" in asv
+    assert "122 762 cotisants, 114 104 retraités en 2024" in asv
+    assert "rapport d'activité 2024 de la CARMF" in asv
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")

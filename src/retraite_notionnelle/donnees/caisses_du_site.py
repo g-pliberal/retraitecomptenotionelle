@@ -154,13 +154,15 @@ class RegimePropre:
     regime: str
 
 
-#: Les complémentaires des artistes-auteurs, puis les caisses d'outre-mer.
+#: Les complémentaires des artistes-auteurs, les caisses d'outre-mer, puis
+#: l'ASV des médecins, que la CARMF compte au 1er juillet.
 PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("ircec_raap", "ircec_raap"),
     RegimePropre("ircec_racd", "ircec_racd"),
     RegimePropre("ircec_racl", "ircec_racl"),
     RegimePropre("cafat_nouvelle_caledonie", "cafat_nouvelle_caledonie"),
     RegimePropre("cssm_mayotte", "cssm_mayotte"),
+    RegimePropre("asv_conventionnes", "asv_conventionnes"),
 )
 
 

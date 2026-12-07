@@ -8469,16 +8469,16 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 7 décembre 2026.** La page « Les caisses » (`caisses/`) a
-quarante-trois fiches en bulles : les vingt du COR, les dix complémentaires
-des libéraux (CNAVPL), six régimes de la Commission des comptes, cinq que
-compte leur caisse (IRCEC, CAFAT, CSSM), et deux complémentaires que compte
-la DREES, la RCO agricole et celle des avocats, avec les cotisants de leur
-régime de base. Reste, une session par étape : les 46 autres régimes vivants
-(les cinq ASV, la section B des notaires, CPS de Polynésie et de
-Saint-Pierre, Wallis, CFE...) ; le budget de lecture de la page, relevé à 420
-mots, attend Gilles (budget qui suit les fiches, ou familles repliées) ;
-financement et réserves des autres ; la pension moyenne. Note :
-`193/2026-12-07-une-fiche-par-regime-complementaires-drees.md`.
+quarante-quatre fiches en bulles : les vingt du COR, les dix complémentaires
+des libéraux (CNAVPL), six régimes de la Commission des comptes, six que
+compte leur caisse (IRCEC, CAFAT, CSSM, ASV des médecins à la CARMF), et
+deux complémentaires que compte la DREES. Reste, une session par étape : les
+45 autres régimes vivants (quatre ASV sans allocataires publiés à part, la
+section B des notaires, CPS de Polynésie et de Saint-Pierre, Wallis,
+CFE...) ; le budget de lecture de la page, relevé à 430 mots, attend Gilles
+(budget qui suit les fiches, ou familles repliées) ; financement et réserves
+des autres ; la pension moyenne. Note :
+`193/2026-12-07-une-fiche-par-regime-asv.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur
