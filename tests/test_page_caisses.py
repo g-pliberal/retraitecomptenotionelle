@@ -628,7 +628,7 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
 #: des gestionnaires (Gilles, 7 décembre 2026 : des régimes, chacun avec sa
 #: caisse).
 CAISSE_DE_CHAQUE_BULLE = {
-    "cnav": "Cnav", "agirc_arrco": "Fédération Agirc-Arrco", "fpe": "le SRE (DGFiP)",
+    "cnav": "la Cnav", "agirc_arrco": "Fédération Agirc-Arrco", "fpe": "le SRE (DGFiP)",
     "cnracl": "CNRACL", "ircantec": "Ircantec", "rafp": "ERAFP", "rci": "CPSTI",
     "cnavpl": "CNAVPL", "cnbf": "CNBF", "msa_exploitants": "MSA",
     "msa_salaries": "MSA", "sncf": "CPRP SNCF", "ratp": "CRP RATP",
@@ -648,3 +648,6 @@ def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
         bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
         bulle = bulle[:bulle.index("</a>")]
         assert f"géré par {caisse}" in html.unescape(bulle), (ident, bulle)
+    # Gilles, 7 décembre : la bulle de la Cnav est un régime, le régime général.
+    bulle = carte[carte.index('data-vers="caisse-cnav"'):]
+    assert bulle[bulle.index(">") + 1:].startswith("Régime général<small>")

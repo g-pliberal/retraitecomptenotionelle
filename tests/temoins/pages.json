@@ -1348,7 +1348,7 @@
    "<div class=\"famille-de-caisses\">",
    "<h2>Salariés du privé</h2>",
    "<ul class=\"bulles\">",
-   "<li><a class=\"bulle-caisse grande\" style=\"--diametre:9.50rem\" href=\"./#caisse-cnav\" data-vers=\"caisse-cnav\">Assurance retraite<small>14,8 M retraités</small><small class=\"gere-par\">géré par Cnav</small></a></li>",
+   "<li><a class=\"bulle-caisse grande\" style=\"--diametre:9.50rem\" href=\"./#caisse-cnav\" data-vers=\"caisse-cnav\">Régime général<small>14,8 M retraités</small><small class=\"gere-par\">géré par la Cnav</small></a></li>",
    "<li><a class=\"bulle-caisse grande\" style=\"--diametre:8.84rem\" href=\"./#caisse-agirc_arrco\" data-vers=\"caisse-agirc_arrco\">Agirc-Arrco<small>12,9 M retraités</small><small class=\"gere-par\">géré par Fédération Agirc-Arrco</small></a></li>",
    "</ul>",
    "</div>",

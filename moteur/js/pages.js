@@ -3386,8 +3386,8 @@ const POSTES_FINANCEMENT = [
  */
 const TEXTE_DES_CAISSES = {
   cnav: {
-    regime: "regime_general",
-    famille: "Salariés du privé", court: "Assurance retraite",
+    regime: "regime_general", gerePar: "la Cnav",
+    famille: "Salariés du privé", court: "Régime général",
     nom: "L'Assurance retraite (Cnav)",
     pour: "Salariés du privé, contractuels du public, artisans et commerçants : "
       + "la retraite de base de presque tout le monde.",
