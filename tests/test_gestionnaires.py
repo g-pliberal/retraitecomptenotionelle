@@ -165,3 +165,47 @@ def test_chaque_organisme_a_ses_dates_ou_dit_pourquoi_il_prend_celles_de_ses_reg
             assert len(date["texte"]) > 20, code
         else:
             assert len(raison) > 20, code
+
+
+def test_les_erreurs_de_classement_du_7_decembre_sont_corrigees():
+    """Le constat du 7 décembre 2026 (action 196, étape C) : la caisse des
+    mines est la CANSSM, que la Caisse des dépôts gère par mandat ; l'Urssaf
+    et la CFE encaissent, aucune ne sert de pension ; la CPRP SNCF s'appelle
+    CPRPF depuis le décret n° 2024-10 du 5 janvier 2024 ; la caisse locale des
+    fonctionnaires ne couvre que la Nouvelle-Calédonie ; l'ASV de la CARMF
+    est celle des seuls médecins, les autres professions ayant la leur."""
+    organismes = charger_gestionnaires(RACINE_DONNEES)
+    par_code = {ligne.code: ligne for ligne in charger_inventaire(RACINE_DONNEES)}
+    assert organismes["canssm"].operateur == "caisse_des_depots"
+    assert par_code["mines"].gestionnaires == ("canssm",)
+    assert "urssaf" not in organismes and "cfe" not in organismes
+    assert par_code["micro_entrepreneurs"].gestionnaires == ("cnav", "cnavpl")
+    assert par_code["caisse_francais_etranger"].gestionnaires == ("cnav",)
+    assert "personnel ferroviaire (CPRPF)" in organismes["cprp_sncf"].nom
+    assert "2024-10" in organismes["cprp_sncf"].note
+    pacifique = par_code["fonctionnaires_pacifique"]
+    assert "Nouvelle-Calédonie" in pacifique.nom and "Polynésie" not in pacifique.nom
+    assert "Nouvelle-Calédonie" in pacifique.population
+    assert par_code["asv_conventionnes"].population == "Médecins conventionnés"
+    assert "médecins" in par_code["asv_conventionnes"].nom
+
+
+#: Les organismes qui ne sont pas des caisses (constat du 7 décembre 2026) :
+#: la page les distingue par leur nature, et non plus par leur seul nom.
+NATURES_ATTENDUES = {
+    "etat": "etat",
+    "caisse_des_depots": "operateur",
+    "agirc_arrco": "federation", "agirc": "federation", "arrco": "federation",
+    "unirs": "federation",
+    "cci_paris": "employeur", "port_strasbourg": "employeur", "credit_foncier": "employeur",
+}
+
+
+def test_chaque_organisme_dit_s_il_est_une_caisse_ou_quoi_d_autre():
+    organismes = charger_gestionnaires(RACINE_DONNEES)
+    for code, nature in NATURES_ATTENDUES.items():
+        assert organismes[code].nature == nature, code
+    for code, organisme in organismes.items():
+        assert organisme.nature in {"caisse", "ensemble", "etat", "operateur",
+                                    "federation", "employeur"}, code
+        assert (organisme.nature == "ensemble") == organisme.collectif, code

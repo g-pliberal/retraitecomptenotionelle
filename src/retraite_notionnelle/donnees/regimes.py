@@ -3367,6 +3367,15 @@ class Gestionnaire:
     #: de caisses, une caisse d'employeur, un texte fondateur que le dépôt
     #: n'a pas (action 193, 7 décembre 2026).
     dates_de_ses_regimes: str = ""
+    #: Ce qu'il est (constat du 7 décembre 2026, action 196) : une caisse, ou
+    #: un ensemble de caisses (``collectif``), l'État, un opérateur qui gère
+    #: pour d'autres (la Caisse des dépôts), une fédération d'institutions
+    #: (l'Agirc, l'Arrco), un employeur qui sert lui-même les pensions.
+    nature: str = "caisse"
+
+
+#: Les natures d'organisme ; la page des caisses les nomme (`pages.js`).
+NATURES_D_ORGANISME = ("caisse", "ensemble", "etat", "operateur", "federation", "employeur")
 
 
 def _date_d_organisme(chemin: Path, code: str, valeur) -> dict | None:
@@ -3377,13 +3386,25 @@ def _date_d_organisme(chemin: Path, code: str, valeur) -> dict | None:
     return {"annee": int(valeur["annee"]), "texte": " ".join(str(valeur["texte"]).split())}
 
 
+def _nature(chemin: Path, code, champs: dict) -> str:
+    """La nature d'un organisme : un ensemble quand il est ``collectif``, une
+    caisse quand le référentiel ne dit rien d'autre."""
+    defaut = "ensemble" if champs.get("collectif") else "caisse"
+    nature = str(champs.get("nature") or defaut)
+    if nature not in NATURES_D_ORGANISME:
+        raise ValueError(f"{chemin.name} / {code} : nature inconnue {nature!r}")
+    if (nature == "ensemble") != bool(champs.get("collectif")):
+        raise ValueError(f"{chemin.name} / {code} : un ensemble, et lui seul, est `collectif`")
+    return nature
+
+
 def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
     """Le référentiel des organismes, ``reference/regimes/_gestionnaires.yaml``."""
     chemin = racine / "reference" / "regimes" / "_gestionnaires.yaml"
     organismes: dict[str, Gestionnaire] = {}
     for code, champs in (charger_yaml(chemin).get("gestionnaires") or {}).items():
         inconnus = set(champs) - {"nom", "operateur", "collectif", "note", "creation", "fin",
-                                  "dates_de_ses_regimes"}
+                                  "dates_de_ses_regimes", "nature"}
         if inconnus:
             raise ValueError(f"{chemin.name} / {code} : champs inconnus {sorted(inconnus)}")
         organismes[str(code)] = Gestionnaire(
@@ -3395,6 +3416,7 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
             creation=_date_d_organisme(chemin, code, champs.get("creation")),
             fin=_date_d_organisme(chemin, code, champs.get("fin")),
             dates_de_ses_regimes=" ".join(str(champs.get("dates_de_ses_regimes") or "").split()),
+            nature=_nature(chemin, code, champs),
         )
     return organismes
 

@@ -446,6 +446,8 @@ DATES_DES_ORGANISMES = [
     ("cnieg", 2005, None, "2004-803"),
     ("crp_ratp", 2006, None, "2005-1635"),
     ("cprp_sncf", 2007, None, "2007-730"),
+    # La caisse des mines, que la Caisse des dépôts gère par mandat (7 décembre 2026).
+    ("canssm", 1946, None, "46-2769"),
     ("crpcen", 1937, None, "12 juillet 1937"),
     ("cnavpl", 1948, None, "48-101"),
     ("cancava", 1948, 2006, "2005-1528"),
@@ -454,12 +456,10 @@ DATES_DES_ORGANISMES = [
     ("rsi", 2006, 2020, "2017-1836"),
     ("cpsti", 2018, None, "2017-1836"),
     # Le 7 décembre 2026 : les trente et un autres que leurs textes datent.
-    ("urssaf", 1960, None, "60-452"),
     ("cssm", 1997, None, "96-1122"),
     ("cps_saint_pierre_et_miquelon", 1977, None, "77-1102"),
     ("cps_polynesie", 1956, None, "année de création"),
     ("cafat", 1958, None, "58-390/CG"),
-    ("cfe", 1984, None, "84-604"),
     ("cnrv", 1850, 1949, "18 juin 1850"),
     ("caisses_retraites_ouvrieres", 1910, 1930, "5 avril 1910"),
     ("caisses_assurances_sociales", 1930, 1945, "45-2250"),
@@ -681,7 +681,9 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     assert (f"{len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(COMPLEMENTAIRES)} "
             "régimes qui ont "
             "une fiche") in texte
-    assert "77 organismes" in texte
+    # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
+    # qui ne servent aucune pension, sortent.
+    assert "76 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
 
@@ -693,10 +695,12 @@ CAISSE_DE_CHAQUE_BULLE = {
     "cnav": "la Cnav", "agirc_arrco": "Fédération Agirc-Arrco", "fpe": "le SRE (DGFiP)",
     "cnracl": "CNRACL", "ircantec": "Ircantec", "rafp": "ERAFP", "rci": "CPSTI",
     "cnavpl": "CNAVPL", "cnbf": "CNBF", "msa_exploitants": "MSA",
-    "msa_salaries": "MSA", "sncf": "CPRP SNCF", "ratp": "CRP RATP",
+    "msa_salaries": "MSA", "sncf": "CPRPF", "ratp": "CRP RATP",
     "cnieg": "CNIEG", "enim": "ENIM", "crpcen": "CRPCEN",
     # Deux noms sans sigle, trop longs pour une bulle : la bulle les abrège.
-    "mines": "la Caisse des dépôts", "banque_de_france": "sa caisse",
+    "banque_de_france": "sa caisse",
+    # La caisse des mines est la CANSSM (constat du 7 décembre 2026).
+    "mines": "CANSSM",
     # Les complémentaires des libéraux (Gilles, 7 décembre 2026 : tous les
     # régimes traités de la même façon), chacune gérée par sa section.
     "cipav": "Cipav", "carmf": "CARMF", "carpimko": "CARPIMKO", "cavp": "CAVP",
@@ -1103,3 +1107,25 @@ def test_la_fiche_d_une_complementaire_dit_ses_cotisants_et_sa_source():
         .replace("\u202f", " ")
     assert "4,7 cotisants pour un retraité" in cnbf
     assert "8,19 €" in cnbf
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_liste_des_organismes_dit_lesquels_sont_des_caisses():
+    """Constat du 7 décembre 2026 : la page appelait « caisses » l'État, la
+    Caisse des dépôts, les fédérations de l'Agirc et de l'Arrco, les
+    employeurs qui servent eux-mêmes et les ensembles de caisses. Elle dit
+    désormais la nature de chacun, et ne compte comme caisses que les caisses."""
+    referentiel = yaml.safe_load(
+        (DONNEES / "reference" / "regimes" / "_gestionnaires.yaml").read_text(encoding="utf-8"))
+    organismes = referentiel["gestionnaires"]
+    caisses = [c for c, o in organismes.items()
+               if o.get("nature", "caisse") == "caisse" and not o.get("collectif")]
+    _, corps = rendre("/caisses")
+    texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corps)))
+    assert f"Tous les organismes : {len(organismes)}, dont {len(caisses)} caisses" in texte
+    rangees = _caisses_du_tableau(corps)
+    assert "employeur" in rangees["cci_paris"]
+    assert "fédération" in rangees["agirc_arrco"]
+    assert "gère pour d'autres" in rangees["caisse_des_depots"]
+    assert "ensemble de caisses" in rangees["caisses_communales"]
+    assert "caisse" in rangees["canssm"] and "Caisse des dépôts" in rangees["canssm"]

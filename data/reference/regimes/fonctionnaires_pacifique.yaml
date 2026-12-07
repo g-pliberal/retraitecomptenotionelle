@@ -38,8 +38,11 @@ inventaire:
   section: fonction_publique
   rang: 130
   gestionnaire: clr_nouvelle_caledonie
-  nom: Caisses de retraite des fonctionnaires de Nouvelle-Calédonie et de Polynésie française
-  population: Fonctionnaires territoriaux et communaux du Pacifique
+  # La fiche ne décrit que la caisse locale de retraites de la
+  # Nouvelle-Calédonie ; le versant polynésien n'a ni règle ni caisse au
+  # dépôt (constat du 7 décembre 2026).
+  nom: Caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie
+  population: Fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
   couverture: partiel
   statuts: [fonctionnaire_pacifique]
   textes:

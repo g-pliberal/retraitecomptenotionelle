@@ -8545,15 +8545,14 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 196. Une fiche par régime : la bulle de « Les caisses » dans le fichier de son régime — `en cours`
 
-**Reprise, au 7 décembre 2026.** Les 46 bulles de la page « Les caisses »
-s'écrivent dans le fichier de leur régime (`data/reference/regimes/`), bloc
-`caisse` ; `pages.js` n'en porte plus aucune. Page identique à l'octet. Un
-`fait` qui compte y nomme ses chiffres par des codes entre accolades
-(`CHIFFRES_DES_CAISSES`). Reste : les codes de données de chaque caisse
-(`CAISSES`, `SECTIONS`… de `caisses_du_site.py`) dans le bloc ; puis l'étape
-C, une liste de textes par régime et les erreurs de classement ; puis D.
-L'action 193 peut de nouveau ajouter des bulles, dans les fiches. Note :
-`196/2026-12-07-les-45-bulles-dans-leurs-fiches.md`.
+**Reprise, au 7 décembre 2026.** Les 46 bulles de « Les caisses »
+sont dans les fiches de leur régime, bloc `caisse`. Les erreurs de
+classement du constat du 7 décembre sont corrigées : Urssaf et CFE
+retirées, CANSSM ajoutée, CPRPF, Pacifique, ASV des médecins, la `nature`
+organisme (76, dont 57 caisses). Reste : les codes de données de chaque
+caisse dans le bloc (étape B) ; une seule liste de textes par régime, le nom
+du SRE, la Polynésie (étape C) ; puis D. Note :
+`196/2026-12-07-erreurs-de-classement.md`.
 
 **D'où elle vient.** Le 7 décembre 2026, le propriétaire demande s'il ne
 serait pas logique de tout regrouper, pour chaque régime, dans la même fiche

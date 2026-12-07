@@ -10,7 +10,9 @@ integre_dans: null
 inventaire:
   section: non_salaries
   rang: 240
-  gestionnaire: cfe
+  # La CFE encaisse l'assurance volontaire ; la Cnav sert la pension
+  # (constat du 7 décembre 2026).
+  gestionnaire: cnav
   couverture: routage
   statuts: [assure_volontaire_expatrie]
   textes:

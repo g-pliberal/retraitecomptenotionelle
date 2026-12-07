@@ -3784,7 +3784,7 @@ function caissesDeRetraite(contexte) {
     + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
     + "anciens compris, à "
     + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `
-    + 'data-vers="toutes-les-caisses-depliant">la liste de toutes les caisses</a>, '
+    + 'data-vers="toutes-les-caisses-depliant">la liste de tous les organismes</a>, '
     + "plus bas.",
   );
   const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident], TEXTE[ident])).join("\n");
@@ -16581,6 +16581,21 @@ ${table}`, "les-regimes");
  * telles. Ses retraités sont ceux de l'enquête de la DREES, la démographie
  * des caisses que le COR ne suit pas. Tout est lu dans le paquet.
  */
+/**
+ * Ce qu'est chaque organisme qui n'est pas une caisse (constat du 7 décembre
+ * 2026, action 196) : la page appelait « caisses » l'État, la Caisse des
+ * dépôts, les fédérations de l'Agirc et de l'Arrco, les employeurs qui servent
+ * eux-mêmes et les ensembles de caisses. La nature vient du référentiel.
+ */
+const NATURES_D_ORGANISME = {
+  caisse: "caisse",
+  ensemble: "ensemble de caisses",
+  etat: "l'État",
+  operateur: "opérateur, qui gère pour d'autres",
+  federation: "fédération d'institutions",
+  employeur: "employeur, qui sert lui-même les pensions",
+};
+
 function toutesLesCaisses(lignes, gestionnaires = {}) {
   const parCode = new Map(lignes.map((l) => [l.code, l]));
   const nomDe = (code) => gestionnaires[code]?.nom ?? code;
@@ -16623,8 +16638,10 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
       ? ` <small>; ${g.nombre(serie.cotisants[n], 0)} cotisants</small>` : "";
     return `${derniere}${premiere}${cotisants} <small>${echapper(serie.source || "DREES")}</small>`;
   };
+  const natureDe = (code) => gestionnaires[code]?.nature ?? "caisse";
   const corps = rangees.map((r) => [
     echapper(nomDe(r.code)),
+    echapper(NATURES_D_ORGANISME[natureDe(r.code)] ?? natureDe(r.code)),
     r.siens.map((l) => echapper(l.nom)).join(" ; ") || "—",
     date(r.debut, r.creation) + (r.parSesRegimes ? " <small>(dates de ses régimes"
       + (r.raison ? ` : ${echapper(r.raison)}` : "") + ")</small>" : ""),
@@ -16634,19 +16651,24 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
     gestionnaires[r.code]?.operateur ? echapper(nomDe(gestionnaires[r.code].operateur)) : "—",
   ]);
   const vivantes = rangees.filter((r) => r.vivant).length;
+  const caisses = rangees.filter((r) => natureDe(r.code) === "caisse").length;
   const table = g.tableau(
-    ["Caisse", "Ses régimes", "Début", "Fin", "Retraités de droit direct", "Reprise par", "Gestion confiée à"],
+    ["Organisme", "Nature", "Ses régimes", "Début", "Fin", "Retraités de droit direct", "Reprise par", "Gestion confiée à"],
     corps,
-    ["", "texte long", "texte", "texte", "texte", "texte", "texte"],
-    `Les ${rangees.length} caisses, de la plus ancienne à la plus récente`,
+    ["", "texte", "texte long", "texte", "texte", "texte", "texte", "texte"],
+    `Les ${rangees.length} organismes, du plus ancien au plus récent`,
     true,
     rangees.map((r) => ({ "data-caisse": r.code })),
     true,
     "toutes-les-caisses",
   );
-  return g.depliant(`Toutes les caisses : ${rangees.length}, dont ${vivantes} en activité`, `
+  return g.depliant(`Tous les organismes : ${rangees.length}, dont ${caisses} caisses ; `
+    + `${vivantes} en activité`, `
 <p>Chaque caisse, chaque service ou fonds qui gère, ou a géré, un régime de
-retraite obligatoire. Ses dates sont les siennes, avec le texte qui la crée
+retraite obligatoire. Tous ne sont pas des caisses, et la deuxième colonne le
+dit : l'État, la Caisse des dépôts, qui gère pour d'autres, les fédérations
+d'institutions, l'Agirc et l'Arrco, les employeurs qui servent eux-mêmes les
+pensions de leur personnel, les ensembles de caisses. Ses dates sont les siennes, avec le texte qui la crée
 ou la supprime ; à défaut, celles de ses régimes : la création du plus ancien,
 et la fin du dernier, quand tous se sont éteints ou ont été repris, avec la
 raison pour laquelle elle n'a pas de dates à elle. Ses

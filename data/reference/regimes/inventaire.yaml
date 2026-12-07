@@ -1566,9 +1566,10 @@ inventaire:
 
   - code: fonctionnaires_pacifique
     nom: >-
-      Caisses de retraite des fonctionnaires de Nouvelle-Calédonie et de Polynésie française
+      Caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie
     famille: fonction_publique
-    population: Fonctionnaires territoriaux et communaux du Pacifique
+    population: >-
+      Fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
     creation: 1954
     fermeture: null
     extinction: null
@@ -2059,7 +2060,7 @@ inventaire:
     extinction: null
     succede_a: []
     integre_dans: null
-    gestionnaire: caisse_des_depots
+    gestionnaire: canssm
     couverture: partiel
     statuts: [mineur]
     textes:
@@ -3161,7 +3162,7 @@ inventaire:
     extinction: null
     succede_a: []
     integre_dans: null
-    gestionnaire: urssaf
+    gestionnaire: [cnav, cnavpl]
     couverture: routage
     statuts: [micro_entrepreneur]
     textes:
@@ -3591,12 +3592,9 @@ inventaire:
 
   - code: asv_conventionnes
     nom: >-
-      Prestations complémentaires de vieillesse des professionnels de santé conventionnés
-      (ASV)
+      Prestation complémentaire de vieillesse des médecins conventionnés (ASV)
     famille: liberal
-    population: >-
-      Médecins, chirurgiens-dentistes, sages-femmes, auxiliaires médicaux et directeurs
-      de laboratoire conventionnés
+    population: Médecins conventionnés
     creation: 1972
     fermeture: null
     extinction: null
@@ -3796,7 +3794,7 @@ inventaire:
     extinction: null
     succede_a: []
     integre_dans: null
-    gestionnaire: cfe
+    gestionnaire: cnav
     couverture: routage
     statuts: [assure_volontaire_expatrie]
     textes:

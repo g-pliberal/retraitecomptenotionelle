@@ -10,7 +10,10 @@ integre_dans: null
 inventaire:
   section: non_salaries
   rang: 80
-  gestionnaire: urssaf
+  # La pension vient du régime général (artisans, commerçants) ou de la
+  # CNAVPL et de ses sections (libéraux) ; l'Urssaf encaisse, et ne sert
+  # aucune pension (constat du 7 décembre 2026).
+  gestionnaire: [cnav, cnavpl]
   couverture: routage
   statuts: [micro_entrepreneur]
   textes:

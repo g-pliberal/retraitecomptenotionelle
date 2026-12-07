@@ -19,6 +19,11 @@
 #   creation, fin  l'année où l'ORGANISME naît ou disparaît, et le texte qui
 #              le dit (`annee`, `texte`) — non celles de ses régimes, que la
 #              page prend à défaut (action 193, 6 décembre 2026) ;
+#   nature     ce qu'il est, quand ce n'est pas une caisse : `etat`,
+#              `operateur` (qui gère pour d'autres, la Caisse des dépôts),
+#              `federation` (d'institutions : l'Agirc, l'Arrco), `employeur`
+#              (qui sert lui-même les pensions de son personnel) ; un
+#              `collectif` est un ensemble (constat du 7 décembre 2026) ;
 #   dates_de_ses_regimes  sinon, pourquoi l'organisme garde les dates de ses
 #              régimes : un ensemble de caisses, une caisse d'employeur, un
 #              texte fondateur que le dépôt n'a pas (7 décembre 2026).
@@ -42,10 +47,6 @@ gestionnaires:
       pensions en Île-de-France, les Carsat en région, les caisses générales
       de sécurité sociale outre-mer. Depuis 2020, elle sert aussi la retraite
       de base des artisans et des commerçants.
-  urssaf:
-    creation: {annee: 1960, texte: "Décret n° 60-452 du 12 mai 1960 relatif à l'organisation et au fonctionnement de la sécurité sociale, qui généralise les unions de recouvrement ; leur caisse nationale, l'Acoss, naît de l'ordonnance n° 67-706 du 21 août 1967"}
-    nom: Urssaf Caisse nationale (ex-Acoss) et le réseau des Urssaf
-    note: Elles recouvrent les cotisations ; aucune ne sert de pension.
   msa:
     dates_de_ses_regimes: "Un réseau de caisses mutuelles, la caisse centrale et les caisses locales, qu'aucun texte unique ne crée : ce sont les dates de ses régimes"
     nom: Mutualité sociale agricole (MSA)
@@ -66,9 +67,6 @@ gestionnaires:
     dates_de_ses_regimes: "Le texte qui la crée, une délibération de l'assemblée territoriale, n'est pas au dépôt ; elle gère les retraites des salariés depuis le 1er janvier 2012, après la caisse locale de retraites (IEOM, rapport annuel 2020)"
     nom: Caisse des prestations sociales de Wallis-et-Futuna
     note: Héritière de la caisse locale de retraites.
-  cfe:
-    creation: {annee: 1984, texte: "Loi n° 84-604 du 13 juillet 1984, article 15, et décret n° 85-292 du 1er mars 1985 sur la tutelle de la caisse"}
-    nom: Caisse des Français de l'étranger (CFE)
   cnrv:
     creation: {annee: 1850, texte: "Loi du 18 juin 1850 créant une caisse de retraites pour la vieillesse ; nommée Caisse nationale par la loi du 20 juillet 1886"}
     nom: Caisse nationale des retraites pour la vieillesse (CNRV)
@@ -94,6 +92,7 @@ gestionnaires:
   # Complémentaires des salariés
   # ---------------------------------------------------------------------------
   agirc_arrco:
+    nature: federation
     creation: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017, au 1er janvier 2019"}
     nom: Fédération Agirc-Arrco
     note: >-
@@ -101,16 +100,19 @@ gestionnaires:
       sociale gèrent le régime pour elle, auprès des entreprises et des
       retraités.
   agirc:
+    nature: federation
     creation: {annee: 1947, texte: "Convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947"}
     fin: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017 : l'Agirc et l'Arrco fusionnent au 1er janvier 2019"}
     nom: Association générale des institutions de retraite des cadres (Agirc)
     note: Une fédération d'institutions, fondue dans l'Agirc-Arrco au 1er janvier 2019.
   arrco:
+    nature: federation
     creation: {annee: 1961, texte: "Accord national interprofessionnel du 8 décembre 1961"}
     fin: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017 : l'Agirc et l'Arrco fusionnent au 1er janvier 2019"}
     nom: Association des régimes de retraite complémentaire des salariés (Arrco)
     note: Une fédération d'institutions, fondue dans l'Agirc-Arrco au 1er janvier 2019.
   unirs:
+    nature: federation
     creation: {annee: 1957, texte: "Accord du 15 mai 1957, qui crée l'UNIRS (hors JORF, non lu)"}
     nom: Union nationale des institutions de retraite des salariés (UNIRS)
   institutions_professionnelles:
@@ -144,6 +146,7 @@ gestionnaires:
   # Fonction publique
   # ---------------------------------------------------------------------------
   etat:
+    nature: etat
     dates_de_ses_regimes: "L'État n'est pas une caisse : ses pensions sont une dépense de son budget"
     nom: L'État
     note: >-
@@ -155,6 +158,7 @@ gestionnaires:
       travailleurs salariés, que la loi du 14 mars 1941 (article 8) fait
       liquider par le secrétaire d'État au travail.
   caisse_des_depots:
+    nature: operateur
     creation: {annee: 1816, texte: "Loi du 28 avril 1816 sur les finances, articles 110 et suivants"}
     nom: Caisse des dépôts et consignations
     note: >-
@@ -235,7 +239,20 @@ gestionnaires:
   # ---------------------------------------------------------------------------
   cprp_sncf:
     creation: {annee: 2007, texte: "Décret n° 2007-730 du 7 mai 2007"}
-    nom: Caisse de prévoyance et de retraite du personnel de la SNCF (CPRP SNCF)
+    nom: Caisse de prévoyance et de retraite du personnel ferroviaire (CPRPF)
+    note: >-
+      La caisse de prévoyance et de retraite du personnel de la SNCF (CPRP
+      SNCF) jusqu'au décret n° 2024-10 du 5 janvier 2024, qui lui donne son
+      nom actuel (JORFTEXT000048865493), et qu'elle abrège en « CPR ».
+  canssm:
+    creation: {annee: 1946, texte: "Décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines"}
+    nom: Caisse autonome nationale de la sécurité sociale dans les mines (CANSSM)
+    operateur: caisse_des_depots
+    note: >-
+      La caisse du régime des mines ; la Caisse des dépôts en gère la
+      vieillesse et l'invalidité par mandat (rapports d'activité « Retraite
+      des mines » ; réponse ministérielle à la question écrite AN n° 60014,
+      13e législature). La DREES la compte comme caisse (EACR, code 0080).
   crp_ratp:
     creation: {annee: 2006, texte: "Décret n° 2005-1635 du 26 décembre 2005, au 1er janvier 2006"}
     nom: Caisse de retraites du personnel de la RATP (CRP RATP)
@@ -258,6 +275,7 @@ gestionnaires:
     dates_de_ses_regimes: "Sa caisse vient de l'organisation de 1812 ; le dépôt n'a lu que son statut de 1968 (décret n° 68-960 du 11 octobre 1968)"
     nom: Caisse de retraites des personnels de la Comédie-Française (CRPCF)
   port_strasbourg:
+    nature: employeur
     dates_de_ses_regimes: "Une caisse d'employeur, réglée par un acte de l'établissement, hors Journal officiel : ce sont les dates de son régime"
     nom: Port autonome de Strasbourg
   camr:
@@ -282,6 +300,7 @@ gestionnaires:
     fin: {annee: 2013, texte: "Projets annuels de performances du programme 195 : le régime s'éteint fin 2013, au décès de son dernier pensionné"}
     nom: Caisse des retraites de l'Imprimerie nationale
   credit_foncier:
+    nature: employeur
     dates_de_ses_regimes: "Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime"
     nom: Crédit foncier de France
   apfr:
@@ -290,6 +309,7 @@ gestionnaires:
       L'association nationale chargée de la prestation de fidélisation et de
       reconnaissance des sapeurs-pompiers volontaires (APFR)
   cci_paris:
+    nature: employeur
     dates_de_ses_regimes: "Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime"
     nom: Chambre de commerce et d'industrie de Paris
   caisse_compagnie_generale_eaux:
