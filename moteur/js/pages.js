@@ -3922,7 +3922,8 @@ function caissesDeRetraite(contexte) {
           ? `${g.nombre(c.retraites / 1e6, 1)} M` : `${g.nombre(c.retraites / 1e3, 0)} k`;
         return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
-          + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}">`
+          + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
+          + `data-regime="${TEXTE_DES_CAISSES[ident].regime}">`
           + `${TEXTE_DES_CAISSES[ident].court}<small>${effectif} retraités</small>`
           + `<small class="gere-par">géré par ${echapper(TEXTE_DES_CAISSES[ident].gerePar
             || caisseDuRegime(TEXTE_DES_CAISSES[ident].regime, contexte.paquet.inventaire,
@@ -3930,13 +3931,40 @@ function caissesDeRetraite(contexte) {
       }).join("");
     return `<div class="famille-de-caisses"><h2>${famille}</h2><ul class="bulles">${bulles}</ul></div>`;
   }).join("");
+  // Les régimes qui servent encore des pensions et n'ont pas de fiche
+  // (Gilles, 7 décembre 2026) : chacun en pastille, par famille de
+  // l'inventaire, qui mène à sa ligne dans la liste des régimes.
+  const inventaire = contexte.paquet.inventaire || [];
+  const enBulle = new Set(idents.map((ident) => TEXTE_DES_CAISSES[ident].regime));
+  const vivants = inventaire.filter((l) => (l.extinction ?? null) === null);
+  const autres = vivants.filter((l) => !enBulle.has(l.code));
+  const pastilles = Object.entries(FAMILLES_INVENTAIRE).map(([cle, libelle]) => {
+    const siens = autres.filter((l) => l.famille === cle);
+    if (!siens.length) return "";
+    const items = siens.map((l) => {
+      // Le nom sans sa parenthèse, sauf quand deux régimes le partagent.
+      const court = l.nom.split(" (")[0];
+      const nom = autres.filter((a) => a.nom.split(" (")[0] === court).length > 1 ? l.nom : court;
+      const caisse = caisseDuRegime(l.code, inventaire, contexte.paquet.gestionnaires || {});
+      return `<li><a class="pastille-regime" href="${g.lien("/caisses", "les-regimes")}" `
+        + `data-vers="les-regimes" data-regime="${l.code}" `
+        + `title="${echapper(caisse ? `géré par ${caisse}` : "")}">${echapper(nom)}</a></li>`;
+    }).join("");
+    return `<div class="famille-de-caisses"><h3>${echapper(libelle)}</h3>`
+      + `<ul class="pastilles">${items}</ul></div>`;
+  }).join("");
+  const autresRegimes = `<div class="autres-regimes"><h2>Les ${autres.length} autres, `
+    + "sans fiche</h2>" + pastilles + "</div>";
 
   const tete = g.affiche(
     "Les caisses",
-    "Une vingtaine de régimes. <span class=\"cle-texte\">Chacun ses règles.</span>",
-    `Chaque bulle est l'un des ${idents.length} régimes qui ont une fiche, avec `
-    + "la caisse qui le gère : plus elle est grosse, plus le régime paie de "
-    + "retraités. Touchez-en une pour voir comment il marche. Les "
+    `${vivants.length} régimes servent encore des pensions. `
+    + "<span class=\"cle-texte\">Chacun ses règles.</span>",
+    `Les ${idents.length} régimes qui ont une fiche, ceux que suit le COR, sont en `
+    + "bulle, avec la caisse qui gère chacun : plus elle est grosse, plus le "
+    + "régime paie de retraités. Touchez-en une pour voir comment il marche. "
+    + `Les ${autres.length} autres sont en pastille, et mènent à la liste des `
+    + "régimes. Les "
     + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
     + "d'hier et d'aujourd'hui, petites caisses et sections comprises, sont dans "
     + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `
@@ -3952,7 +3980,7 @@ function caissesDeRetraite(contexte) {
   return `
 ${tete}
 
-${g.tranche(`<div class="carte-des-caisses">${carte}</div>`)}
+${g.tranche(`<div class="carte-des-caisses">${carte}${autresRegimes}</div>`)}
 
 ${g.tranche(fiches, true)}
 

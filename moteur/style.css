@@ -2591,6 +2591,12 @@ body.calcul-en-cours::after {
 .carte-des-caisses { display: grid; gap: 1.25rem; }
 .famille-de-caisses h2 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--texte-doux); letter-spacing: 0.04em; }
 .bulles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.autres-regimes { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
+.autres-regimes > h2 { font-size: 1.15rem; margin: 0.5rem 0 0; }
+.autres-regimes h3 { font-size: 0.85rem; margin: 0 0 0.35rem; color: var(--texte-doux); }
+.pastilles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pastille-regime { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.74rem; line-height: 1.3; border: 1px solid var(--petrole); color: var(--petrole); text-decoration: none; }
+.pastille-regime:hover, .pastille-regime:focus-visible { background: var(--safran); }
 .bulle-caisse {
   width: var(--diametre); height: var(--diametre); border-radius: 50%;
   display: grid; place-content: center; text-align: center; padding: 0.3rem;

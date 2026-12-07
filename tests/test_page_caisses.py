@@ -643,7 +643,7 @@ def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
     _, corps = rendre("/caisses")
     carte = corps[corps.index('class="carte-des-caisses"'):]
     carte = carte[:carte.index("</div>\n</div>") if "</div>\n</div>" in carte else len(carte)]
-    assert "Une vingtaine de régimes" in re.sub(r"<[^>]+>", " ", corps)
+    assert "régimes servent encore des pensions" in re.sub(r"<[^>]+>", " ", corps)
     for ident, caisse in CAISSE_DE_CHAQUE_BULLE.items():
         bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
         bulle = bulle[:bulle.index("</a>")]
@@ -651,3 +651,21 @@ def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
     # Gilles, 7 décembre : la bulle de la Cnav est un régime, le régime général.
     bulle = carte[carte.index('data-vers="caisse-cnav"'):]
     assert bulle[bulle.index(">") + 1:].startswith("Régime général<small>")
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_carte_montre_tous_les_regimes_qui_servent_encore_des_pensions():
+    # Gilles, 7 décembre 2026 : « Il faudrait tous les régimes qui servent
+    # encore des pensions. » Ceux de l'inventaire sans date d'extinction : les
+    # régimes des fiches en bulle, les autres en pastille, chacun une fois.
+    import json
+    paquet = json.loads((DONNEES.parent / "moteur" / "donnees.json").read_text(encoding="utf-8"))
+    lignes = paquet["inventaire"]
+    vivants = {l["code"] for l in lignes if l.get("extinction") is None}
+    _, corps = rendre("/caisses")
+    carte = corps[corps.index('class="carte-des-caisses"'):]
+    carte = carte[:carte.index('id="caisse-')]
+    montres = re.findall(r'data-regime="([a-z0-9_]+)"', carte)
+    assert sorted(montres) == sorted(vivants)
+    texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
+    assert f"{len(vivants)} régimes servent encore des pensions" in texte
