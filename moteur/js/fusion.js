@@ -32,6 +32,7 @@ export const ORDRE_SALAIRE_REFERENCE = [
   "4_meilleures_annees",
   "5_meilleures_annees",
   "10_meilleures_annees",
+  "10_meilleures_annees_consecutives",
   "25_meilleures_annees",
   "carriere_entiere",
   "sans_objet",

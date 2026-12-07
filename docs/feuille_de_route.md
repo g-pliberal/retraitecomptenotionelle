@@ -8506,6 +8506,8 @@ qui nomment un texte sans le citer. La réversion de la loi de 1948 et la
 bonification des mères IEG sont corrigées ; l'âge réduit des mères
 fonctionnaires, de 1948 à 1967, était déjà au texte
 (`194/2026-12-07-age-des-meres-deja-porte.md`).
+Les clercs partis avant 1970 sont à leurs règles
+(`194/2026-12-07-clercs-de-notaires-avant-1970.md`).
 Le propriétaire décide encore
 si l'Agirc-Arrco se présume demandée avant le régime général. Lire
 `194/2026-12-06-textes-des-regles-presumees.md`, puis

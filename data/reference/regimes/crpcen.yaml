@@ -43,24 +43,20 @@ inventaire:
     notaires (décret n° 67-601), puis 6,75 % aux notaires et 8,75 % aux
     clercs à compter du 1er juin 1968 (décret n° 68-434), puis 7,45 % aux notaires
     (décret n° 70-766).
-    Avant le décret de 1990, le salaire des dix meilleures années, écrêté
-    de trois à sept plafonds, est prêté. Les fac-similés lus le 7 décembre
-    2026 disent autre chose avant 1985 (rédaction de l'index LEGI) : le
-    décret du 30 juin 1939 (JO du 2 juillet 1939, articles 22 à 26) sert, à
-    soixante ans, une rente capitalisée portée à un minimum de « soixante-
-    cinquièmes » du salaire moyen par année jusqu'à trente, puis un cent
-    trentième, au plus 55 % ; le décret n° 51-721 (JO du 9 juin 1951,
-    article 22) des soixantièmes jusqu'à trente années, puis un cent
-    vingtième, au plus 60 %, sur les « dix dernières années d'assurances
-    accomplies avant l'âge de soixante ans », compté pour moitié au-delà de
-    deux plafonds ; le décret n° 54-1140 (JO du 19 novembre 1954, p. 10863)
-    les « dix meilleures années consécutives », pour moitié au-delà de trois
-    plafonds, sans borne à sept. La borne de sept plafonds entre le 1er août
-    1970 (décret n° 70-654, article 2) ; « consécutives » tombe le 1er
-    février 1977 (décret n° 77-44, article 4, III) : de 1970 à 1977, le
-    modèle prête les dix meilleures années non consécutives. Il sert
-    jusqu'en 1970 les cinquantièmes jusqu'à 75 % : les deux pentes de 1951
-    ne s'écrivent pas dans ses paramètres. Le décret n° 77-44 garde à
+    Avant 1970, les règles des fac-similés lus le 7 décembre 2026 sont
+    écrites (lignes de 1937, 1951 et 1954) : les deux pentes, le salaire
+    « réellement perçu », sans revalorisation, des dix dernières années
+    (1951) puis des dix meilleures consécutives (1954), sans borne à sept
+    plafonds. Restent prêtés : le salaire de 1977 à 1990, les dix
+    meilleures années revalorisées, écrêtées de trois à sept plafonds ; les
+    « coefficients de révision » que le conseil d'administration pouvait
+    fixer avant 1977 (décret n° 51-721, article 22, § 5), dont on ne sait
+    s'ils l'ont été ; les années arrondies à l'année entière inférieure
+    (article 23, § 3) ; les services d'avant le 1er juillet 1939, comptés à
+    95 % pour les clercs en fonctions en 1937 (article 45), et ceux d'avant
+    1937, que le modèle ne compte pas ; la révision au 1er juillet 1951 des
+    pensions déjà servies (article 48) ; la liquidation anticipée de 1939,
+    réduite au tarif de la rente (article 26). Le décret n° 77-44 garde à
     l'assurée partie à cinquante-cinq ans avec vingt-cinq années les
     soixantièmes jusqu'à 70 %, jusqu'à ce que le décret n° 78-780 (non lu)
     l'abroge : le modèle lui sert les cinquantièmes dès 1977.
@@ -91,13 +87,14 @@ structure:
   type_calcul: annuites
 liquidation:
   - du: 1937-01-01
-    au: 1970-08-01
+    au: 1951-07-01
     age_ouverture: 55
     age_taux_plein: 60
-    duree_requise_trimestres: 150
-    taux_plein: 0.75
-    salaire_reference: 10_meilleures_annees
-    ecretement_salaire_reference: [3, 0.5, 7]
+    duree_requise_trimestres: 143
+    taux_plein: 0.55
+    trimestres_pour_moitie_au_dela: 120
+    salaire_reference: carriere_entiere
+    salaires_reellement_percus: true
     decote_par_trimestre: null
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -121,14 +118,87 @@ liquidation:
       dans le notariat — l'essentiel des affiliés —, soixante ans celui
       des hommes et des carrières courtes ; la fiche garde le premier, et
       l'inventaire porte le second comme manque.
+      LE DÉCRET DU 30 JUIN 1939 (fac-similé du JO du 2 juillet 1939), article
+      24 : « La pension est égale à autant de soixante-cinquièmes du salaire
+      annuel moyen résultant des cotisations versées après l'âge de trente
+      ans que l'assuré compte d'années d'assurance » ; au-delà de trente
+      années, « un cent trentième dudit salaire moyen par année d'assurance
+      au-dessus de trente années, sans pouvoir dépasser 55 p. 100 ». Le
+      maximum s'atteint donc à 120 trimestres pleins puis 23 comptés pour
+      moitié : 55 % × 143 trimestres, un deux cent soixantième par
+      trimestre. Le salaire moyen est celui des cotisations, sans
+      revalorisation, de toute la carrière au régime : un assuré qui part
+      avant 1951 a plus de trente ans en 1937. La pension d'assurance
+      vieillesse est la rente capitalisée du compte individuel, « et, s'il
+      y a lieu, » un complément qui la porte à ce minimum (articles 22 et
+      23) : le modèle sert le minimum, la rente de quatorze années de
+      versements au plus ne le passant pas. Le décret ne pose aucun
+      écrêtement. Le décret n° 51-721, article 48, révise au 1er juillet
+      1951 les pensions déjà servies aux règles nouvelles : le modèle ne le
+      fait pas.
+  - du: 1951-07-01
+    au: 1954-11-21
+    age_ouverture: 55
+    age_taux_plein: 60
+    duree_requise_trimestres: 144
+    taux_plein: 0.60
+    trimestres_pour_moitie_au_dela: 120
+    salaire_reference: 10_dernieres_annees
+    ecretement_salaire_reference: [2, 0.5, null]
+    salaires_reellement_percus: true
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
+    notes: >-
+      LE DÉCRET N° 51-721 DU 8 JUIN 1951 (fac-similé du JO du 9 juin 1951, en
+      vigueur le 1er juillet, article 48), article 22 : « La pension est
+      égale à autant de soixantièmes du salaire annuel de base [...] que
+      l'assuré compte d'années d'assurance » (§ 2) ; au-delà de trente
+      années, « un cent-vingtième du salaire annuel de base par année
+      d'assurance au delà de la trentième, sans pouvoir dépasser 60 p. 100 »
+      (§ 3) : 120 trimestres pleins puis 48 pour moitié, 60 % × 144. Le
+      salaire de base, « le salaire annuel moyen réellement perçu par
+      l'assuré au cours des dix dernières années d'assurances accomplies
+      avant l'âge de soixante ans ou avant l'âge servant de base à la
+      liquidation, si ce mode de calcul est plus avantageux », « compté que
+      pour moitié pour la part excédant deux fois le plafond » (§ 4) : le
+      modèle prend les dix années avant le départ, les mêmes à soixante ans.
+      Le conseil d'administration peut fixer des « coefficients de révision
+      applicables aux salaires » en cas de variation importante (§ 5) : on
+      ne sait s'il l'a fait, et le modèle prend les salaires perçus. Le
+      reste : la ligne de 1937, et ses notes.
+  - du: 1954-11-21
+    au: 1970-08-01
+    age_ouverture: 55
+    age_taux_plein: 60
+    duree_requise_trimestres: 144
+    taux_plein: 0.60
+    trimestres_pour_moitie_au_dela: 120
+    salaire_reference: 10_meilleures_annees_consecutives
+    ecretement_salaire_reference: [3, 0.5, null]
+    salaires_reellement_percus: true
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
+    notes: >-
+      LE DÉCRET N° 54-1140 DU 7 NOVEMBRE 1954 (fac-similé du JO du 19 novembre
+      1954, p. 10863, en vigueur le 21) remplace le § 4 de l'article 22 du
+      décret n° 51-721 : « le salaire annuel moyen réellement perçu par
+      l'assuré au cours des dix meilleures années consécutives d'assurance »,
+      « compté que pour moitié pour la part excédant trois fois le plafond »,
+      sans borne haute. Les deux pentes : la ligne de 1951 ; le reste : la
+      ligne de 1937, et ses notes.
   - du: 1970-08-01
     au: 1977-02-01
     age_ouverture: 55
     age_taux_plein: 60
     duree_requise_trimestres: 168
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 10_meilleures_annees_consecutives
     ecretement_salaire_reference: [3, 0.5, 7]
+    salaires_reellement_percus: true
     decote_par_trimestre: null
     surcote_par_trimestre: null
     majoration_apres_age: majoration_apres_age_crpcen
@@ -144,9 +214,12 @@ liquidation:
       juillet 1970, article 2, au § 2 de l'article 22 du décret n° 51-721,
       fac-similé du JO du 22 juillet 1970) : 70 % en quarante-deux années,
       cent soixante-huit trimestres. Le décret n° 77-44 passe aux
-      cinquantièmes, jusqu'à 75 %, au 1er février 1977 (ligne suivante). La
-      majoration après soixante-cinq ans et le reste : la ligne de 1937, et
-      ses notes.
+      cinquantièmes, jusqu'à 75 %, au 1er février 1977 (ligne suivante). Le
+      salaire de base reste celui du décret n° 54-1140, « réellement perçu »
+      au cours des « dix meilleures années consécutives », que le décret
+      n° 70-654 borne à sept plafonds, jusqu'au décret n° 77-44 (article 4,
+      III). La majoration après soixante-cinq ans et le reste : la ligne de
+      1937, et ses notes.
   - du: 1977-02-01
     au: 2008-07-01
     age_ouverture: 55

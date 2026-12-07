@@ -790,7 +790,7 @@ class PeriodeRegime:
     #: jusqu'au premier nombre, compté pour la part du deuxième au-delà, et
     #: pour rien au-delà du troisième — la CRPCEN, « pour moitié » de trois à
     #: sept plafonds (décret n° 90-1215, article 89). ``None`` : aucun.
-    ecretement_salaire_reference: tuple[float, float, float] | None
+    ecretement_salaire_reference: tuple[float, float, float | None] | None
     #: Le PLAFOND du salaire de référence, en traitements de l'indice 100 de
     #: la fonction publique, au-delà duquel la portion du salaire ne compte que
     #: pour ``part_au_dela_du_plafond`` : les marins, huit traitements et
@@ -1101,6 +1101,16 @@ class PeriodeRegime:
     #: n° 87-175, article 9 ; décret n° 2003-589, article 7, II). ``None`` :
     #: celui que dit ``salaire_reference``.
     nombre_de_meilleures_annees: int | None = None
+    #: Les TRIMESTRES au-delà desquels chacun ne compte plus que pour moitié
+    #: dans la pension : les clercs de notaires avant 1970, un soixante-cinquième
+    #: puis un cent trentième (décret du 30 juin 1939, article 24), un
+    #: soixantième puis un cent vingtième (décret n° 51-721, article 22)
+    #: au-delà de trente années. ``None`` : chacun compte en entier.
+    trimestres_pour_moitie_au_dela: int | None = None
+    #: Le salaire de référence sur les salaires RÉELLEMENT PERÇUS, sans les
+    #: revaloriser : les clercs de notaires de 1951 à 1977 (décret n° 51-721,
+    #: article 22, § 4), et le salaire moyen de 1939.
+    salaires_reellement_percus: bool = False
     #: Le même nombre selon la génération, ``((génération, années), …)`` par
     #: génération croissante : les pensions de Mayotte de 2018 à 2027 (décret
     #: n° 2003-589, article 7, II, rédaction du 1er janvier 2018). ``()`` :
@@ -2894,7 +2904,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     ),
     "ecretement_salaire_reference": lambda p, lieu: (
         None if p.get("ecretement_salaire_reference") is None
-        else tuple(float(x) for x in p["ecretement_salaire_reference"])
+        else tuple(None if x is None else float(x)
+                   for x in p["ecretement_salaire_reference"])
     ),
     "plafond_en_traitements_de_l_indice_100": lambda p, lieu: (
         None if p.get("plafond_en_traitements_de_l_indice_100") is None
@@ -3022,6 +3033,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         lieu),
     "surcote_a_l_age_atteint_le": lambda p, lieu: _jour_du_champ(
         p.get("surcote_a_l_age_atteint_le"), "surcote_a_l_age_atteint_le", lieu),
+    "trimestres_pour_moitie_au_dela": lambda p, lieu: (
+        None if p.get("trimestres_pour_moitie_au_dela") is None
+        else int(p["trimestres_pour_moitie_au_dela"])),
+    "salaires_reellement_percus": lambda p, lieu: bool(
+        p.get("salaires_reellement_percus", False)),
     "nombre_de_meilleures_annees": lambda p, lieu: (
         None if p.get("nombre_de_meilleures_annees") is None
         else int(p["nombre_de_meilleures_annees"])),

@@ -929,6 +929,13 @@ def _champs_du_paquet(p) -> dict:
                 # JavaScript le lit nul.
                 **({"trimestres_retenus_maximum": p.trimestres_retenus_maximum}
                    if p.trimestres_retenus_maximum is not None else {}),
+                # Les clercs de notaires avant 1977 seuls : absents, le moteur
+                # JavaScript compte chaque trimestre en entier, et revalorise
+                # les salaires du salaire de référence.
+                **({"trimestres_pour_moitie_au_dela": p.trimestres_pour_moitie_au_dela}
+                   if p.trimestres_pour_moitie_au_dela is not None else {}),
+                **({"salaires_reellement_percus": True}
+                   if p.salaires_reellement_percus else {}),
                 # La dernière période de la caisse du CESE le pose : absent,
                 # le moteur JavaScript sert la pension normale à tout mandat.
                 **({"allocation_viagere": dict(p.allocation_viagere)}

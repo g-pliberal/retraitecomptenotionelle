@@ -1155,7 +1155,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // la durée du taux plein, trente annuités, de 2012 à 2016.
     let trimestresRegime = limiteNavigants !== null
       ? Math.min(numerateur, Math.max(limiteNavigants, proratisation))
-      : Math.min(numerateur, proratisation + bonifications);
+      : Math.min(pourMoitieAuDela(numerateur, periode.trimestres_pour_moitie_au_dela),
+        proratisation + bonifications);
     // Rapport des trimestres liquidables à la durée requise, borné au taux
     // maximum — 80/75 avec des bonifications, un sans elles.
     const rapportMaximum = limiteNavigants !== null
@@ -3502,10 +3503,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     if (ecretement !== null) {
       // L'écrêtement de la CRPCEN (décret n° 90-1215, article 89) : voir
       // liquider.py.
+      // Sans borne haute (`null`) de 1954 à 1970 (décret n° 54-1140).
       const [seuil, part, haut] = ecretement;
       const plafond = moteur.macro.plafond_securite_sociale.valeur(annee) * fraction;
+      const borne = haut === null ? Infinity : haut * plafond;
       revenu = Math.min(revenu, seuil * plafond)
-        + part * Math.max(0.0, Math.min(revenu, haut * plafond) - seuil * plafond);
+        + part * Math.max(0.0, Math.min(revenu, borne) - seuil * plafond);
     }
     return revenu;
   };
@@ -3582,6 +3585,16 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       regle.apres_soixante_ans_a_defaut
         ? trimestresAvantSoixanteAns(moteur, carriere, codesAdmis) : null,
     );
+  }
+  // LES SALAIRES RÉELLEMENT PERÇUS des clercs de notaires de 1939 à 1977
+  // (décret n° 51-721, article 22, § 4) : sans revalorisation.
+  const retenusAuCompte = periode.salaires_reellement_percus ? nominaux : revenus;
+  if (reference === SALAIRE_DES_MEILLEURES_CONSECUTIVES && anneesRetenues === null) {
+    return moyenneDesMeilleuresConsecutives(retenusAuCompte,
+      anneesDesRevenus.map((annee) => parAnnee.get(annee)[1]), 10);
+  }
+  if (reference === "carriere_entiere" && periode.salaires_reellement_percus) {
+    return nominaux.reduce((total, valeur) => total + valeur, 0.0) / nominaux.length;
   }
   const dernieres = dernieresAnnees(reference);
   if (dernieres !== null && anneesRetenues === null) {
@@ -3946,6 +3959,45 @@ function moyenneDesDernieresAnnees(moteur, code, nombre, annees, nominaux, reval
 export function meilleuresAnneesDuReglement(reference) {
   const lu = /^(\d)(?:_(\d))?_meilleures_annees$/.exec(reference ?? "");
   return lu === null ? null : Number(lu[1]) + (lu[2] === undefined ? 0 : Number(lu[2]) / 10);
+}
+
+/** Le salaire de référence des dix meilleures années consécutives. */
+export const SALAIRE_DES_MEILLEURES_CONSECUTIVES = "10_meilleures_annees_consecutives";
+
+/**
+ * LE SALAIRE ANNUEL MOYEN DES MEILLEURES ANNÉES CONSÉCUTIVES d'assurance, celui
+ * des clercs de notaires de 1954 à 1977 (décret n° 54-1140, au § 4 de l'article
+ * 22 du décret n° 51-721) : la meilleure moyenne de `nombre` années d'assurance
+ * qui se suivent, chacune rendue à l'année pleine par sa fraction ; toutes, s'il
+ * y en a moins.
+ */
+export function moyenneDesMeilleuresConsecutives(salaires, fractions, nombre) {
+  const largeur = Math.min(nombre, salaires.length);
+  let meilleure = -Infinity;
+  for (let debut = 0; debut + largeur <= salaires.length; debut += 1) {
+    let somme = 0.0;
+    let poids = 0.0;
+    for (let rang = debut; rang < debut + largeur; rang += 1) {
+      somme += salaires[rang];
+      poids += fractions[rang] > 0 ? fractions[rang] : 1.0;
+    }
+    meilleure = Math.max(meilleure, somme / poids);
+  }
+  return meilleure;
+}
+
+/**
+ * Les trimestres d'une pension dont chacun, au-delà de `seuil`, ne compte que
+ * pour moitié : les clercs de notaires avant le 1er août 1970, un
+ * soixante-cinquième puis un cent trentième par année (décret du 30 juin 1939,
+ * article 24), un soixantième puis un cent vingtième (décret n° 51-721,
+ * article 22, §§ 2 et 3), au-delà de trente années. `seuil` nul : tous.
+ */
+export function pourMoitieAuDela(trimestres, seuil) {
+  if (seuil === null || seuil === undefined || trimestres <= seuil) {
+    return trimestres;
+  }
+  return seuil + (trimestres - seuil) / 2;
 }
 
 /** La fiche des indemnités journalières de maternité au salaire annuel moyen. */

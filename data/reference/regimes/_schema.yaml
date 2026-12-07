@@ -412,6 +412,7 @@ champs_periode:
     valeurs: ["dernier_salaire", "derniers_6_mois", "1_5_meilleures_annees",
               "2_meilleures_annees", "3_meilleures_annees", "4_meilleures_annees",
               "5_meilleures_annees", "10_meilleures_annees",
+              "10_meilleures_annees_consecutives", "10_dernieres_annees",
               "25_meilleures_annees", "carriere_entiere", "sans_objet"]
 
   assiette:
@@ -546,6 +547,23 @@ champs_periode:
       `annuites_au_taux_de_leur_annee`. `null` : la pension normale à tout
       mandat.
     defaut: null
+
+  trimestres_pour_moitie_au_dela:
+    description: >-
+      Trimestres au-delà desquels chacun ne compte que pour moitié dans la
+      pension, avant la borne de la durée requise. Les clercs de notaires avant
+      le 1er août 1970 : un soixante-cinquième puis un cent trentième par année
+      au-delà de trente (décret du 30 juin 1939, article 24), un soixantième
+      puis un cent vingtième (décret n° 51-721, article 22, §§ 2 et 3).
+    unite: trimestres
+    defaut: null
+
+  salaires_reellement_percus:
+    description: >-
+      Le salaire de référence sur les salaires « réellement perçus », sans
+      revalorisation : les clercs de notaires de 1939 à 1977 (décret
+      n° 51-721, article 22, § 4 ; décret n° 54-1140).
+    defaut: false
 
   trimestres_retenus_maximum:
     description: >-
