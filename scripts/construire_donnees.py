@@ -2624,6 +2624,7 @@ def _gestionnaires() -> dict:
     return {
         code: {"nom": organisme.nom, "operateur": organisme.operateur,
                "creation": organisme.creation, "fin": organisme.fin,
+               "dates_de_ses_regimes": organisme.dates_de_ses_regimes or None,
                "retraites": retraites.get(code)}
         for code, organisme in charger_gestionnaires(DONNEES).items()
     }

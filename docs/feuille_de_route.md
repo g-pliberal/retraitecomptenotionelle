@@ -8468,17 +8468,15 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 6 décembre 2026.** La page « Les caisses » (`caisses/`) montre
+**Reprise, au 7 décembre 2026.** La page « Les caisses » (`caisses/`) montre
 dix-huit caisses en bulles, chacune avec sa fiche : ses cotisants et retraités,
-ses recettes et dépenses en euros de 2023, de 2010 à 2070 (COR, juin 2024),
-et, pour les neuf qui en ont, ses réserves de fin 2012 à fin 2025 ; puis la
-table des 77 caisses du référentiel : les dates propres de 21 d'entre elles,
-avec leurs textes, celles de leurs régimes pour les autres, et les retraités
-DREES de 18 ; puis celle des régimes. Restent : les dates des 56 autres
-organismes ; les sections de la CNAVPL, que la DREES ne dénombre pas (rapports
-de chaque section) ; fin 2018 des réserves. Notes :
-`193/2026-12-06-dates-et-retraites-des-organismes.md`,
-`193/2026-12-06-toutes-les-caisses-dans-le-temps.md`.
+ses recettes et dépenses de 2010 à 2070 (COR, juin 2024), ses réserves de fin
+2012 à fin 2025 pour neuf, et les textes de ce qu'elle affirme ; puis les 77
+organismes du référentiel : 52 datés par leurs textes, 25 qui gardent les
+dates de leurs régimes et disent pourquoi, les retraités DREES de 18. Restent :
+les effectifs des sections de la CNAVPL (rapport de chaque section) ; fin 2018
+des réserves ; la liste des sections au fac-similé du JO du 24 juillet 1948.
+Note : `193/2026-12-07-toutes-les-caisses-datees-et-citees.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

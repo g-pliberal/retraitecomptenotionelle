@@ -411,6 +411,38 @@ DATES_DES_ORGANISMES = [
     ("cnbf", 1948, None, "48-50"),
     ("rsi", 2006, 2020, "2017-1836"),
     ("cpsti", 2018, None, "2017-1836"),
+    # Le 7 décembre 2026 : les trente et un autres que leurs textes datent.
+    ("urssaf", 1960, None, "60-452"),
+    ("cssm", 1997, None, "96-1122"),
+    ("cps_saint_pierre_et_miquelon", 1977, None, "77-1102"),
+    ("cps_polynesie", 1956, None, "année de création"),
+    ("cafat", 1958, None, "58-390/CG"),
+    ("cfe", 1984, None, "84-604"),
+    ("cnrv", 1850, 1949, "18 juin 1850"),
+    ("caisses_retraites_ouvrieres", 1910, 1930, "5 avril 1910"),
+    ("caisses_assurances_sociales", 1930, 1945, "45-2250"),
+    ("unirs", 1957, 1962, "15 mai 1957"),
+    ("crpn", 1951, None, "51-482"),
+    ("ircec", 1962, None, "62-420"),
+    ("crfom", 1924, None, "14 avril 1924"),
+    ("clr_nouvelle_caledonie", 1954, None, "54-48"),
+    ("caisse_cese", 1957, None, "57-761"),
+    ("camr", 1922, None, "22 juillet 1922"),
+    ("cavimac", 1979, None, "78-4"),
+    ("apc", 1963, None, "6 mars 1963"),
+    ("caisse_imprimerie_nationale", 1927, 2013, "29 juin 1927"),
+    ("apfr", 2005, None, "2005-1150"),
+    ("carmf", 1948, None, "48-1179"),
+    ("carcdsf", 1948, None, "2008-1421"),
+    ("cavp", 1948, None, "48-1179"),
+    ("carpimko", 1948, None, "48-1179"),
+    ("carpv", 1948, None, "48-1179"),
+    ("cavamac", 1948, None, "48-1179"),
+    ("cavec", 1948, None, "48-1179"),
+    ("cavom", 1948, None, "48-1179"),
+    ("cipav", 1948, None, "77-1324"),
+    ("cprn", 1948, None, "48-1179"),
+    ("crea", 1948, 2004, "2004-461"),
 ]
 
 
@@ -427,8 +459,11 @@ def test_chaque_organisme_date_par_ses_textes_a_ses_propres_dates():
             assert str(creation) in ligne, (code, ligne)
         assert (fin is None and "aujourd'hui" in ligne) or str(fin) in ligne, (code, ligne)
         assert texte in ligne, (code, ligne)
-    # Le Crédit foncier n'a pas de dates à lui : celles de ses régimes, dites telles.
+    # Le Crédit foncier n'a pas de dates à lui : celles de ses régimes, dites
+    # telles, et pourquoi (7 décembre 2026).
     assert "dates de ses régimes" in rangees["credit_foncier"]
+    assert "caisse d'employeur" in rangees["credit_foncier"]
+    assert "ensemble de caisses" in rangees["caisses_communales"]
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -506,3 +541,36 @@ def test_chaque_fiche_a_reserves_trace_leur_courbe():
     for c in CAISSES:
         fiche = _fiche(corps, c.ident)
         assert ("Réserves, de " in fiche) == bool(c.reserves), c.ident
+
+
+# Ce que chaque fiche affirme, le texte qui le dit (7 décembre 2026) : la règle
+# de calcul, l'âge, la fermeture, le financement — chaque fiche cite ses
+# textes, liés à Légifrance quand ils y sont.
+TEXTES_DES_FICHES = {
+    "cnav": ("R. 351-9", "R. 351-29", "L. 241-3"),
+    "fpe": ("L. 13", "L. 15"),
+    "cnracl": ("2003-1306",),
+    "ircantec": ("70-1277",),
+    "rafp": ("2004-569",),
+    "rci": ("L. 635-1", "L. 612-1"),
+    "cnavpl": ("L. 641-1", "L. 643-1"),
+    "msa_exploitants": ("L. 732-24", "L. 732-63"),
+    "msa_salaries": ("L. 742-3",),
+    "sncf": ("2008-639", "2018-515"),
+    "ratp": ("2023-270",),
+    "cnieg": ("2004-803", "2023-270"),
+    "banque_de_france": ("2007-262", "2023-270"),
+    "crpcen": ("12 juillet 1937", "2023-270"),
+}
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
+    _, corps = rendre("/caisses")
+    for c in CAISSES:
+        fiche = _fiche(corps, c.ident)
+        textes = re.search(r'<p class="caisse-textes">(.*?)</p>', fiche, re.S)
+        assert textes, c.ident
+        assert len(re.findall(r'<a href="https://www\.legifrance\.gouv\.fr/', textes.group(1))) >= 1, c.ident
+        for reference in TEXTES_DES_FICHES.get(c.ident, ()):
+            assert reference in textes.group(1), (c.ident, reference)

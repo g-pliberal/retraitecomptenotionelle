@@ -18,7 +18,10 @@
 #   note       ce qu'il faut savoir de plus ;
 #   creation, fin  l'année où l'ORGANISME naît ou disparaît, et le texte qui
 #              le dit (`annee`, `texte`) — non celles de ses régimes, que la
-#              page prend à défaut (action 193, 6 décembre 2026).
+#              page prend à défaut (action 193, 6 décembre 2026) ;
+#   dates_de_ses_regimes  sinon, pourquoi l'organisme garde les dates de ses
+#              régimes : un ensemble de caisses, une caisse d'employeur, un
+#              texte fondateur que le dépôt n'a pas (7 décembre 2026).
 #
 # `tests/test_gestionnaires.py` tient le référentiel : chaque régime y nomme un
 # organisme, sauf ceux qu'il déclare un à un ; chaque organisme gère un régime
@@ -40,36 +43,49 @@ gestionnaires:
       de sécurité sociale outre-mer. Depuis 2020, elle sert aussi la retraite
       de base des artisans et des commerçants.
   urssaf:
+    creation: {annee: 1960, texte: "Décret n° 60-452 du 12 mai 1960 relatif à l'organisation et au fonctionnement de la sécurité sociale, qui généralise les unions de recouvrement ; leur caisse nationale, l'Acoss, naît de l'ordonnance n° 67-706 du 21 août 1967"}
     nom: Urssaf Caisse nationale (ex-Acoss) et le réseau des Urssaf
     note: Elles recouvrent les cotisations ; aucune ne sert de pension.
   msa:
+    dates_de_ses_regimes: "Un réseau de caisses mutuelles, la caisse centrale et les caisses locales, qu'aucun texte unique ne crée : ce sont les dates de ses régimes"
     nom: Mutualité sociale agricole (MSA)
     note: La caisse centrale (CCMSA) et ses caisses locales, pour les salariés et les exploitants.
   cssm:
+    creation: {annee: 1997, texte: "Ordonnance n° 96-1122 du 20 décembre 1996, articles 22 et 35 : la Caisse de prévoyance sociale de Mayotte, organisme de droit privé, au 1er janvier 1997 ; nommée caisse de sécurité sociale par l'ordonnance n° 2004-688 du 12 juillet 2004"}
     nom: Caisse de sécurité sociale de Mayotte (CSSM)
   cps_saint_pierre_et_miquelon:
+    creation: {annee: 1977, texte: "Ordonnance n° 77-1102 du 26 septembre 1977 portant extension et adaptation au département de Saint-Pierre-et-Miquelon de diverses dispositions relatives aux affaires sociales, articles 4 et suivants"}
     nom: Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon
   cps_polynesie:
+    creation: {annee: 1956, texte: "Assemblée de la Polynésie française, réponse du ministre de l'économie à une question orale, novembre 2022 : « depuis 1956, année de création de la caisse de prévoyance sociale » (texte fondateur local, hors JORF, non lu)"}
     nom: Caisse de prévoyance sociale de la Polynésie française (CPS)
   cafat:
+    creation: {annee: 1958, texte: "Arrêté n° 58-390/CG du 26 décembre 1958 portant organisation et fonctionnement de la caisse de compensation des prestations familiales de la Nouvelle-Calédonie (JONC), cité par l'arrêté n° 58-391/CG du même jour"}
     nom: CAFAT, la caisse de sécurité sociale de la Nouvelle-Calédonie
   cps_wallis_et_futuna:
+    dates_de_ses_regimes: "Le texte qui la crée, une délibération de l'assemblée territoriale, n'est pas au dépôt ; elle gère les retraites des salariés depuis le 1er janvier 2012, après la caisse locale de retraites (IEOM, rapport annuel 2020)"
     nom: Caisse des prestations sociales de Wallis-et-Futuna
     note: Héritière de la caisse locale de retraites.
   cfe:
+    creation: {annee: 1984, texte: "Loi n° 84-604 du 13 juillet 1984, article 15, et décret n° 85-292 du 1er mars 1985 sur la tutelle de la caisse"}
     nom: Caisse des Français de l'étranger (CFE)
   cnrv:
+    creation: {annee: 1850, texte: "Loi du 18 juin 1850 créant une caisse de retraites pour la vieillesse ; nommée Caisse nationale par la loi du 20 juillet 1886"}
     nom: Caisse nationale des retraites pour la vieillesse (CNRV)
     operateur: caisse_des_depots
   caisses_retraites_ouvrieres:
+    creation: {annee: 1910, texte: "Loi du 5 avril 1910 sur les retraites ouvrières et paysannes"}
     nom: >-
       Les caisses des retraites ouvrières et paysannes : la Caisse nationale
       des retraites pour la vieillesse et les caisses agréées
     collectif: true
   caisses_assurances_sociales:
+    creation: {annee: 1930, texte: "Loi du 5 avril 1928 sur les assurances sociales, modifiée par la loi du 30 avril 1930, en vigueur au 1er juillet 1930"}
+    fin: {annee: 1945, texte: "Ordonnance n° 45-2250 du 4 octobre 1945 portant organisation de la sécurité sociale"}
     nom: Les caisses d'assurances sociales, départementales ou d'affinité
     collectif: true
   institution_alsace_lorraine:
+    dates_de_ses_regimes: "Née du droit allemand, avant le retour à la France, et reprise par le régime général : le dépôt n'a pas lu ses textes"
     nom: >-
       L'institution d'assurance invalidité-vieillesse d'Alsace-Lorraine, à
       Strasbourg (Landesversicherungsanstalt)
@@ -95,8 +111,10 @@ gestionnaires:
     nom: Association des régimes de retraite complémentaire des salariés (Arrco)
     note: Une fédération d'institutions, fondue dans l'Agirc-Arrco au 1er janvier 2019.
   unirs:
+    creation: {annee: 1957, texte: "Accord du 15 mai 1957, qui crée l'UNIRS (hors JORF, non lu)"}
     nom: Union nationale des institutions de retraite des salariés (UNIRS)
   institutions_professionnelles:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-
       Les institutions des régimes professionnels de salariés, des banques,
       de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP
@@ -114,16 +132,19 @@ gestionnaires:
       l'État et des collectivités publiques (Ircantec)
     operateur: caisse_des_depots
   crpn:
+    creation: {annee: 1951, texte: "Loi n° 51-482 du 27 avril 1951 instituant un régime complémentaire de retraite au bénéfice du personnel navigant professionnel de l'aéronautique civile, et décret n° 52-43 du 7 janvier 1952, qui en organise la caisse"}
     nom: >-
       Caisse de retraite du personnel navigant professionnel de
       l'aéronautique civile (CRPN)
   ircec:
+    creation: {annee: 1962, texte: "Décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse complémentaire commun aux artistes graphiques et plastiques et aux professeurs de musique, musiciens, auteurs et compositeurs ; nommée IRCEC par le décret n° 2011-2074 du 30 décembre 2011"}
     nom: Institution de retraite complémentaire de l'enseignement et de la création (IRCEC)
 
   # ---------------------------------------------------------------------------
   # Fonction publique
   # ---------------------------------------------------------------------------
   etat:
+    dates_de_ses_regimes: "L'État n'est pas une caisse : ses pensions sont une dépense de son budget"
     nom: L'État
     note: >-
       Les pensions qu'il sert sont une dépense de son budget, et non d'une
@@ -154,45 +175,56 @@ gestionnaires:
     nom: Établissement de retraite additionnelle de la fonction publique (ERAFP)
     operateur: caisse_des_depots
   caisses_communales:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: Les caisses communales de retraite et la Caisse intercommunale de retraites
     collectif: true
   caisses_alsace_moselle:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-
       Les caisses locales de retraite des collectivités et établissements
       publics d'Alsace-Moselle
     collectif: true
   crfom:
+    creation: {annee: 1924, texte: "Loi du 14 avril 1924 portant réforme du régime des pensions civiles et militaires, article 71, qui crée la caisse intercoloniale de retraites"}
     nom: >-
       Caisse de retraites de la France d'outre-mer (CRFOM), d'abord Caisse
       intercoloniale de retraites
   caisses_afrique_du_nord:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-
       La Caisse générale des retraites de l'Algérie, la Caisse marocaine des
       retraites et la Société de prévoyance des fonctionnaires tunisiens
     collectif: true
   crfm:
+    dates_de_ses_regimes: "Le texte qui la crée n'est pas au dépôt ; la loi n° 2001-616 du 11 juillet 2001, article 64-1, IX, prévoit sa dissolution"
     nom: >-
       Caisse de retraite des fonctionnaires et agents des collectivités
       publiques de Mayotte (CRFM)
   clr_nouvelle_caledonie:
+    creation: {annee: 1954, texte: "Décret n° 54-48 du 4 janvier 1954 portant création et organisation de la caisse locale de retraites de la Nouvelle-Calédonie et dépendances"}
     nom: Caisse locale de retraites de Nouvelle-Calédonie (CLR)
 
   # ---------------------------------------------------------------------------
   # Assemblées et élus
   # ---------------------------------------------------------------------------
   caisses_des_assemblees:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: Les caisses de pensions de l'Assemblée nationale et du Sénat
     collectif: true
   caisse_cese:
+    creation: {annee: 1957, texte: "Loi n° 57-761 du 10 juillet 1957, qui habilite le Conseil économique à instituer sa caisse de retraite, et décret n° 59-601 du 5 mai 1959"}
     nom: Caisse de retraite des anciens membres du Conseil économique, social et environnemental
   caisse_union_francaise:
+    dates_de_ses_regimes: "Le texte qui la crée n'est pas au dépôt ; la loi n° 62-698 du 27 juin 1962 règle ses pensions après la fin de l'Assemblée"
     nom: Caisse de retraite des membres de l'ancienne Assemblée de l'Union française
   assemblees_du_pacifique:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-
       Les assemblées de la Polynésie française et de la Nouvelle-Calédonie,
       et l'assureur auprès duquel chacune a placé son régime
     collectif: true
   organismes_elus_locaux:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-
       Les organismes auprès desquels les collectivités ont constitué les
       régimes de leurs élus avant 1992
@@ -211,26 +243,34 @@ gestionnaires:
     creation: {annee: 2005, texte: "Loi n° 2004-803 du 9 août 2004, article 16, au 1er janvier 2005"}
     nom: Caisse nationale des industries électriques et gazières (CNIEG)
   enim:
+    dates_de_ses_regimes: "Héritier de la caisse des invalides de la marine de Colbert ; le dépôt n'a lu que son organisation de 1953 (décret n° 53-953 du 30 septembre 1953)"
     nom: Établissement national des invalides de la marine (ENIM)
   crpcen:
     creation: {annee: 1937, texte: "Loi du 12 juillet 1937"}
     nom: Caisse de retraite et de prévoyance des clercs et employés de notaires (CRPCEN)
   banque_de_france:
+    dates_de_ses_regimes: "Sa caisse de réserve date des premières années de la Banque ; le texte qui la crée n'est pas au dépôt"
     nom: Caisse de réserve des employés de la Banque de France
   opera_de_paris:
+    dates_de_ses_regimes: "Sa caisse vient de l'Académie royale de musique ; le dépôt n'a lu que son statut de 1968 (décret n° 68-382 du 5 avril 1968)"
     nom: Caisse de retraites des personnels de l'Opéra national de Paris (CROPERA)
   comedie_francaise:
+    dates_de_ses_regimes: "Sa caisse vient de l'organisation de 1812 ; le dépôt n'a lu que son statut de 1968 (décret n° 68-960 du 11 octobre 1968)"
     nom: Caisse de retraites des personnels de la Comédie-Française (CRPCF)
   port_strasbourg:
+    dates_de_ses_regimes: "Une caisse d'employeur, réglée par un acte de l'établissement, hors Journal officiel : ce sont les dates de son régime"
     nom: Port autonome de Strasbourg
   camr:
+    creation: {annee: 1922, texte: "Loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways"}
     nom: >-
       Caisse autonome mutuelle de retraites des agents des chemins de fer
       secondaires et des tramways (CAMR)
   cavimac:
+    creation: {annee: 1979, texte: "Loi n° 78-4 du 2 janvier 1978 relative aux régimes d'assurance maladie, maternité, invalidité, vieillesse applicables aux ministres des cultes, et décret n° 79-607 du 3 juillet 1979 : la caisse mutuelle d'assurance vieillesse des cultes (CAMAVIC), devenue la CAVIMAC"}
     nom: Caisse d'assurance vieillesse, invalidité et maladie des cultes (CAVIMAC)
     note: La CAMAVIC jusqu'en 1998.
   apc:
+    creation: {annee: 1963, texte: "Arrêté du 6 mars 1963 autorisant le fonctionnement de l'Association pour la prévoyance collective, cité par l'arrêté du 9 mai 1995"}
     nom: Association pour la prévoyance collective (APC)
     note: >-
       Elle liquide et paie, par désignation de l'État, les pensions du
@@ -238,30 +278,40 @@ gestionnaires:
       des maîtres du privé (arrêté du 24 mars 1987) et le régime additionnel
       des enseignants du privé (arrêté du 9 octobre 2013).
   caisse_imprimerie_nationale:
+    creation: {annee: 1927, texte: "Loi du 29 juin 1927, qui institue le régime de retraites des personnels de l'Imprimerie nationale"}
+    fin: {annee: 2013, texte: "Projets annuels de performances du programme 195 : le régime s'éteint fin 2013, au décès de son dernier pensionné"}
     nom: Caisse des retraites de l'Imprimerie nationale
   credit_foncier:
+    dates_de_ses_regimes: "Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime"
     nom: Crédit foncier de France
   apfr:
+    creation: {annee: 2005, texte: "Loi n° 96-370 du 3 mai 1996, article 15-1, dans la rédaction de la loi n° 2004-811 du 13 août 2004, et décret n° 2005-1150 du 13 septembre 2005"}
     nom: >-
       L'association nationale chargée de la prestation de fidélisation et de
       reconnaissance des sapeurs-pompiers volontaires (APFR)
   cci_paris:
+    dates_de_ses_regimes: "Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime"
     nom: Chambre de commerce et d'industrie de Paris
   caisse_compagnie_generale_eaux:
+    dates_de_ses_regimes: "Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime"
     nom: La caisse de retraites de la Compagnie générale des eaux
   caisse_cci_roubaix:
+    dates_de_ses_regimes: "Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime"
     nom: >-
       Caisse de retraites des employés de la chambre de commerce et
       d'industrie de Roubaix
   caisses_ports_autonomes:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: Les caisses de retraites des ports autonomes de Bordeaux, du Havre et de Marseille
     collectif: true
   crcgmf:
+    dates_de_ses_regimes: "Une caisse de groupe, institution de retraite supplémentaire depuis l'arrêté du 10 avril 1995 ; le texte qui la crée n'est pas au dépôt"
     nom: >-
       Caisse de retraites du personnel sédentaire du groupe de la Compagnie
       générale maritime et financière (CRCGMF)
     operateur: caisse_des_depots
   crcfe:
+    dates_de_ses_regimes: "Une caisse de société, que la loi n° 77-770 du 12 juillet 1977 fait payer par la France ; le texte qui la crée n'est pas au dépôt"
     nom: Caisse de retraite du chemin de fer franco-éthiopien (CRCFE)
     operateur: caisse_des_depots
 
@@ -299,35 +349,47 @@ gestionnaires:
     nom: Caisse nationale d'assurance vieillesse des professions libérales (CNAVPL)
     note: Ses dix sections professionnelles gèrent pour elle le régime de base.
   carmf:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des médecins"}
     nom: Caisse autonome de retraite des médecins de France (CARMF)
   carcdsf:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des chirurgiens-dentistes ; celle des sages-femmes s'y fond au 1er janvier 2009 (décret n° 2008-1421 du 19 décembre 2008)"}
     nom: Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)
   cavp:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des pharmaciens"}
     nom: Caisse d'assurance vieillesse des pharmaciens (CAVP)
   carpimko:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des auxiliaires médicaux"}
     nom: >-
       Caisse autonome de retraite et de prévoyance des infirmiers,
       masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et
       orthoptistes (CARPIMKO)
   carpv:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des vétérinaires"}
     nom: Caisse autonome de retraite et de prévoyance des vétérinaires (CARPV)
   cavamac:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des agents généraux d'assurance"}
     nom: >-
       Caisse d'allocation vieillesse des agents généraux et des mandataires
       non salariés de l'assurance et de la capitalisation (CAVAMAC)
   cavec:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des experts-comptables"}
     nom: >-
       Caisse d'assurance vieillesse des experts-comptables et des
       commissaires aux comptes (CAVEC)
   cavom:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des officiers ministériels, officiers publics et compagnies judiciaires"}
     nom: >-
       Caisse d'assurance vieillesse des officiers ministériels, officiers
       publics et des compagnies judiciaires (CAVOM)
   cipav:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des architectes, ingénieurs, techniciens et conseils, que le décret n° 77-1324 du 22 novembre 1977 fond avec d'autres"}
     nom: Caisse interprofessionnelle de prévoyance et d'assurance vieillesse (Cipav)
   cprn:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des notaires"}
     nom: Caisse de prévoyance et de retraite des notaires (CPRN)
   crea:
+    creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celles des artistes et des professeurs de musique, nommées CREA en 1977"}
+    fin: {annee: 2004, texte: "Décret n° 2004-461 du 27 mai 2004, article 13, VIII : ses affiliés passent à la Cipav au 1er janvier 2004"}
     nom: >-
       Caisse de retraite de l'enseignement, des arts appliqués, du sport et
       du tourisme (CREA)

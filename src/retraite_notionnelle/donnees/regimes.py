@@ -3350,6 +3350,10 @@ class Gestionnaire:
     creation: dict | None = None
     #: L'année où il disparaît, et le texte qui le supprime.
     fin: dict | None = None
+    #: Sans date à lui, pourquoi il garde celles de ses régimes : un ensemble
+    #: de caisses, une caisse d'employeur, un texte fondateur que le dépôt
+    #: n'a pas (action 193, 7 décembre 2026).
+    dates_de_ses_regimes: str = ""
 
 
 def _date_d_organisme(chemin: Path, code: str, valeur) -> dict | None:
@@ -3365,7 +3369,8 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
     chemin = racine / "reference" / "regimes" / "_gestionnaires.yaml"
     organismes: dict[str, Gestionnaire] = {}
     for code, champs in (charger_yaml(chemin).get("gestionnaires") or {}).items():
-        inconnus = set(champs) - {"nom", "operateur", "collectif", "note", "creation", "fin"}
+        inconnus = set(champs) - {"nom", "operateur", "collectif", "note", "creation", "fin",
+                                  "dates_de_ses_regimes"}
         if inconnus:
             raise ValueError(f"{chemin.name} / {code} : champs inconnus {sorted(inconnus)}")
         organismes[str(code)] = Gestionnaire(
@@ -3376,6 +3381,7 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
             note=" ".join(str(champs.get("note") or "").split()),
             creation=_date_d_organisme(chemin, code, champs.get("creation")),
             fin=_date_d_organisme(chemin, code, champs.get("fin")),
+            dates_de_ses_regimes=" ".join(str(champs.get("dates_de_ses_regimes") or "").split()),
         )
     return organismes
 

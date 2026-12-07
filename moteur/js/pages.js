@@ -3625,6 +3625,95 @@ const TEXTE_DES_CAISSES = {
   },
 };
 
+/**
+ * Les textes de ce que chaque fiche affirme (7 décembre 2026) : la règle de
+ * calcul, la fermeture, le financement. Les articles de code sont ceux en
+ * vigueur, lus dans l'index LEGI de la DILA ; les autres textes, au JORF.
+ * Chacun est lié à Légifrance par son identifiant (`adresseLegifrance`).
+ */
+const TEXTES_DES_CAISSES = {
+  cnav: [
+    ["code de la sécurité sociale, L. 351-1 : le taux et la durée", "LEGIARTI000023035688"],
+    ["code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic", "LEGIARTI000053335598"],
+    ["code de la sécurité sociale, R. 351-29 : les meilleures années, sous le plafond", "LEGIARTI000053335651"],
+    ["code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote", "LEGIARTI000051289852"],
+    ["code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés", "LEGIARTI000051289018"],
+  ],
+  agirc_arrco: [
+    ["code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire", "LEGIARTI000047452643"],
+    ["arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié", null],
+    ["accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans", null],
+  ],
+  fpe: [
+    ["code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", "LEGIARTI000053280906"],
+    ["code des pensions civiles et militaires de retraite, L. 14 : la décote", "LEGIARTI000048844775"],
+    ["code des pensions civiles et militaires de retraite, L. 15 : le traitement des six derniers mois", "LEGIARTI000006362708"],
+  ],
+  cnracl: [
+    ["décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite des fonctionnaires affiliés à la CNRACL", "JORFTEXT000000611945"],
+  ],
+  ircantec: [
+    ["décret n° 70-1277 du 23 décembre 1970 portant création du régime", "JORFTEXT000000306984"],
+  ],
+  rafp: [
+    ["décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points", "JORFTEXT000000803653"],
+  ],
+  rci: [
+    ["code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants", "LEGIARTI000037062054"],
+    ["code de la sécurité sociale, L. 612-1 : le rôle du CPSTI", "LEGIARTI000036391010"],
+  ],
+  cnavpl: [
+    ["code de la sécurité sociale, L. 641-1 : une caisse nationale et des sections professionnelles", "LEGIARTI000036391505"],
+    ["code de la sécurité sociale, L. 643-1 : la retraite de base en points", "LEGIARTI000021537907"],
+  ],
+  cnbf: [
+    ["code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", "LEGIARTI000037063247"],
+    ["code de la sécurité sociale, L. 653-2 : la pension de base", "LEGIARTI000053280412"],
+  ],
+  msa_exploitants: [
+    ["code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", "LEGIARTI000053280317"],
+    ["code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", "LEGIARTI000053280353"],
+  ],
+  msa_salaries: [
+    ["code rural et de la pêche maritime, L. 742-3 : les règles du régime général", "LEGIARTI000047453569"],
+  ],
+  sncf: [
+    ["décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", "JORFTEXT000019107455"],
+    ["loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", null],
+  ],
+  ratp: [
+    ["code de la sécurité sociale, R. 711-1 : les régimes spéciaux", "LEGIARTI000048031379"],
+    ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
+  ],
+  cnieg: [
+    ["loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement", "JORFTEXT000000787077"],
+    ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
+  ],
+  enim: [
+    ["code des transports, L. 5551-1 : les marins affiliés", "LEGIARTI000042175295"],
+    ["loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie", "JORFTEXT000000512335"],
+  ],
+  mines: [
+    ["décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", "JORFTEXT000000867981"],
+  ],
+  banque_de_france: [
+    ["décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France", "JORFTEXT000000244150"],
+    ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
+  ],
+  crpcen: [
+    ["loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", "JORFTEXT000000717193"],
+    ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
+  ],
+};
+
+/** Les textes d'une fiche, chacun lié à Légifrance quand il y est. */
+function textesDeLaCaisse(ident) {
+  const textes = (TEXTES_DES_CAISSES[ident] || [])
+    .map(([reference, id]) => ({ reference, id }));
+  return `<p class="caisse-textes"><b>Les textes</b> ${textesDuRegime(textes)
+    .split("<br>").join(" ; ")}.</p>`;
+}
+
 /** Une part du financement, en euros sur cent, arrondie. */
 function parts(part) {
   return Math.round((part || 0) * 100);
@@ -3781,7 +3870,8 @@ function ficheDeLaCaisse(ident, c) {
     + question(6, "Combien de cotisants et de retraités, d'année en année",
       demographieDeLaCaisse(c))
     + question(7, "Combien elle encaisse et dépense, d'année en année",
-      comptesDeLaCaisse(c)), `caisse-${ident}`);
+      comptesDeLaCaisse(c))
+    + textesDeLaCaisse(ident), `caisse-${ident}`);
 }
 
 function caissesDeRetraite(contexte) {
@@ -16626,6 +16716,7 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
       vivant: disparition ? false : vivant,
       parSesRegimes: !creation && !disparition && debut !== null,
       retraites: propre.retraites ?? null,
+      raison: propre.dates_de_ses_regimes ?? null,
     };
   });
   rangees.sort((a, b) => (a.debut ?? 9999) - (b.debut ?? 9999)
@@ -16642,7 +16733,8 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
   const corps = rangees.map((r) => [
     echapper(nomDe(r.code)),
     r.siens.map((l) => echapper(l.nom)).join(" ; ") || "—",
-    date(r.debut, r.creation) + (r.parSesRegimes ? " <small>(dates de ses régimes)</small>" : ""),
+    date(r.debut, r.creation) + (r.parSesRegimes ? " <small>(dates de ses régimes"
+      + (r.raison ? ` : ${echapper(r.raison)}` : "") + ")</small>" : ""),
     r.vivant ? "aujourd'hui" : date(r.fin, r.disparition),
     effectifs(r.retraites),
     r.repreneurs.map((autre) => echapper(nomDe(autre))).join(" ; ") || "—",
@@ -16663,7 +16755,8 @@ function toutesLesCaisses(lignes, gestionnaires = {}) {
 <p>Chaque caisse, chaque service ou fonds qui gère, ou a géré, un régime de
 retraite obligatoire. Ses dates sont les siennes, avec le texte qui la crée
 ou la supprime ; à défaut, celles de ses régimes : la création du plus ancien,
-et la fin du dernier, quand tous se sont éteints ou ont été repris. Ses
+et la fin du dernier, quand tous se sont éteints ou ont été repris, avec la
+raison pour laquelle elle n'a pas de dates à elle. Ses
 retraités de droit direct sont ceux que l'enquête annuelle de la DREES auprès
 des caisses dénombre, de 2004 à 2024 : un polypensionné compte dans chacune
 de ses caisses. « Reprise par » nomme la caisse qui sert depuis les droits.</p>

@@ -149,3 +149,19 @@ def test_un_regime_integre_garde_le_gestionnaire_qu_il_avait():
     assert par_code["organic"].gestionnaires == ("organic",)
     assert par_code["rsi"].gestionnaires == ("rsi",)
     assert par_code["regime_general"].gestionnaires == ("cnav",)
+
+
+def test_chaque_organisme_a_ses_dates_ou_dit_pourquoi_il_prend_celles_de_ses_regimes():
+    """Le 7 décembre 2026, le propriétaire veut la page des caisses entière
+    (action 193) : chaque organisme porte sa création ou sa fin, avec le
+    texte qui la dit, ou la raison pour laquelle il garde les dates de ses
+    régimes — un ensemble de caisses, une caisse d'employeur, un texte
+    fondateur que le dépôt n'a pas. Aucun ne s'en dispense en silence."""
+    for code, organisme in charger_gestionnaires(RACINE_DONNEES).items():
+        date = organisme.creation or organisme.fin
+        raison = organisme.dates_de_ses_regimes
+        assert bool(date) != bool(raison), code
+        if date:
+            assert len(date["texte"]) > 20, code
+        else:
+            assert len(raison) > 20, code
