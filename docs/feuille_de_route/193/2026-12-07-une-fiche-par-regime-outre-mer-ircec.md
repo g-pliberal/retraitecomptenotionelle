@@ -34,3 +34,10 @@ prestataires, 1,9 ; 824 M€ de réserves, 312 mois de prestations.
 2. Le RAAP au taux aménagé, compris dans les effectifs du RAAP : pastille.
 3. Les cotisants de la CSSM ; la série 2023 de la CSSM ; les années
    d'avant 2023 de l'IRCEC (rapports 2018 à 2022 en ligne).
+
+**La suite rouge.** Le budget de lecture de `/caisses` (400 mots avant tout
+dépliant) cédait depuis les régimes fermés : 459, puis 501 avec ces cinq
+fiches. La note des sources passe dans un dépliant, l'introduction se
+resserre : 397. Chaque bulle coûte six mots : les 48 régimes qui restent n'y
+tiendront pas. À décider avec Gilles : un budget qui suit le nombre de
+fiches, comme celui de la page des avantages, ou des familles repliées.

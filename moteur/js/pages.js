@@ -4521,12 +4521,11 @@ function caissesDeRetraite(contexte) {
     `${vivants.length} régimes servent encore des pensions. `
     + "<span class=\"cle-texte\">Chacun ses règles.</span>",
     `Les ${idents.length} régimes qui ont une fiche sont en `
-    + "bulle, avec la caisse qui gère chacun : plus elle est grosse, plus le "
-    + "régime paie de retraités. Touchez-en une pour voir comment il marche. "
-    + `Les ${autres.length} autres sont en pastille, et mènent à la liste des `
-    + "régimes. Les "
+    + "bulle, à la taille de leurs retraités : touchez-en une. "
+    + `Les ${autres.length} autres, en pastille, mènent à la liste des `
+    + "régimes ; les "
     + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
-    + "d'hier et d'aujourd'hui, petites caisses et sections comprises, sont dans "
+    + "anciens compris, à "
     + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `
     + 'data-vers="toutes-les-caisses-depliant">la liste de toutes les caisses</a>, '
     + "plus bas.",
@@ -4548,13 +4547,15 @@ ${g.tranche(toutes, true)}
 
 ${g.tranche(regimes, true)}
 
-<div class="note"><strong>D'où viennent les chiffres.</strong> Effectifs,
+<div class="note">${g.depliant("D'où viennent les chiffres", `<p>Effectifs,
 leurs courbes et financement : compléments du rapport du COR de juin 2024.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
 2026 : barèmes des caisses. Complémentaires des libéraux : recueil
 statistique 2025 de la CNAVPL. Cavimac, Opéra et Comédie-Française :
 rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
+IRCEC, CAFAT et CSSM : rapports d'activité de leur caisse, et l'avis du
+Sénat sur Mayotte.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;
