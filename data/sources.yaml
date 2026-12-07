@@ -1000,6 +1000,48 @@ institutions:
           la Cavimac, l'Opéra, la Comédie-Française et les régimes fermés,
           voulue pour la page des caisses le 7 décembre 2026 (action 193).
 
+      - id: ircec_rapports_activite
+        titre: >-
+          Rapports d'activité 2023 et 2024 de l'IRCEC : cotisants,
+          prestataires et réserves du RAAP, du RACD et du RACL
+        url: https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.ircec.fr/wp-content/uploads/2024/09/rapport-activite-ircec2023-rgaa-web.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          La démographie des trois complémentaires des artistes-auteurs, que
+          ni le COR ni la Commission des comptes ne comptent, voulue pour la
+          page des caisses le 7 décembre 2026 (action 193).
+
+      - id: cafat_rapport_activite_2025
+        titre: >-
+          Rapport d'activité 2025 de la CAFAT, éléments statistiques et
+          financiers : le rapport démographique du régime Retraite
+        url: https://www.cafat.nc/wp-content/uploads/RA2025-STAT_modifs-reserves.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Salariés et pensionnés au 31 décembre 2023, 2024 et 2025, et les
+          réserves du régime fin 2025, voulus pour la page des caisses le
+          7 décembre 2026 (action 193). Le jeu « indicateurs-cafat » de
+          data.gouv.nc ne donne que les comptes cotisants, des employeurs.
+
+      - id: senat_avis_609_2025_mayotte
+        titre: >-
+          Sénat, avis n° 609 (2024-2025) sur le projet de loi de programmation
+          pour la refondation de Mayotte : les prestations vieillesse de la
+          CSSM au 31 décembre 2024
+        url: https://www.senat.fr/rap/a24-609/a24-609_mono.html
+        acces: page
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          3 525 retraités sur 6 840 bénéficiaires de prestations vieillesse,
+          selon la CSSM ; ses cotisants ne sont publiés nulle part en texte.
+
       - id: cor_reserves_regimes_historique
         titre: >-
           Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le

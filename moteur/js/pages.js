@@ -3911,6 +3911,104 @@ const TEXTE_DES_CAISSES = {
     fait: (c) => `${g.nombre(c.retraites, 0)} pensionnés en ${c.annee} : `
       + "seules des réversions se liquident encore.",
   },
+  // Les régimes que comptent leurs caisses (7 décembre 2026) : les trois
+  // complémentaires de l'IRCEC, la CAFAT et la CSSM, que ni le COR ni la
+  // Commission des comptes ne suivent ; `cotisantsManquent` dit, quand la
+  // caisse ne publie pas ses cotisants, quelle source les donnerait.
+  ircec_raap: {
+    regime: "ircec_raap",
+    famille: "Indépendants et libéraux", court: "Artistes-auteurs",
+    nom: "La complémentaire des artistes-auteurs (RAAP, IRCEC)",
+    pour: "Écrivains, illustrateurs, graphistes, photographes, compositeurs, "
+      + "traducteurs : en plus du régime général, dès 10 143 € de revenus "
+      + "artistiques (2024).",
+    mode: "points", droits: "Des points, achetés par une cotisation de 8 % "
+      + "des revenus artistiques.",
+    calcul: "Pension = points × valeur du point. En 2026, un point coûte "
+      + "90,30 € et rapporte 9,75 € de pension par an.",
+    decide: "Le conseil d'administration de l'IRCEC, sous des statuts que le "
+      + "gouvernement approuve par arrêté.",
+    argent: "Les cotisations des artistes-auteurs ; la Sofia en paie la moitié "
+      + "pour 5 530 auteurs du livre, au titre du prêt en bibliothèque "
+      + "(6 millions d'euros en 2024, rapport d'activité de l'IRCEC).",
+    fait: (c) => `Ses retraités montent vite : ${g.nombre(c.demographie.retraites[0], 0)} `
+      + `en ${c.demographie.annees[0]}, ${g.nombre(c.retraites, 0)} en ${c.annee}.`,
+  },
+  ircec_racd: {
+    regime: "ircec_racd",
+    famille: "Indépendants et libéraux", court: "Auteurs dramatiques",
+    nom: "La complémentaire des auteurs et compositeurs dramatiques (RACD, IRCEC)",
+    pour: "Les auteurs de théâtre, de cinéma et de télévision, dès le premier "
+      + "euro de droits d'auteur.",
+    mode: "points", droits: "Des points, achetés par 8 % des droits "
+      + "d'auteur, que les sociétés d'auteurs prélèvent.",
+    calcul: "Pension = points × valeur du point. En 2026, un point coûte "
+      + "4,78 € et rapporte 0,421 € de pension par an.",
+    decide: "Le conseil d'administration de l'IRCEC, sous le décret du "
+      + "11 mars 1964.",
+    argent: "Les cotisations prélevées sur les droits d'auteur par la SACD, la "
+      + "Scam et les producteurs (rapport d'activité de l'IRCEC).",
+    fait: (c) => `${g.nombre(c.cotisants, 0)} auteurs cotisent en ${c.annee}, `
+      + `${g.nombre(c.demographie.cotisants[0], 0)} en ${c.demographie.annees[0]}.`,
+  },
+  ircec_racl: {
+    regime: "ircec_racl",
+    famille: "Indépendants et libéraux", court: "Auteurs lyriques",
+    nom: "La complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)",
+    pour: "Les auteurs et compositeurs de musique et les dialoguistes de "
+      + "doublage dont les droits Sacem passent le seuil d'affiliation.",
+    mode: "points", droits: "Des points, achetés par 6,5 % des droits "
+      + "d'auteur de l'année précédente.",
+    calcul: "Pension = points × valeur du point. En 2026, un point coûte "
+      + "10,304 € et rapporte 0,618 € de pension par an.",
+    decide: "Le conseil d'administration de l'IRCEC, sous le décret du "
+      + "4 décembre 1961.",
+    argent: "Les cotisations prélevées sur les droits Sacem (rapport "
+      + "d'activité de l'IRCEC).",
+    fait: (c) => `${g.nombre(c.cotisants, 0)} cotisants en ${c.annee}, `
+      + `${g.nombre(c.demographie.cotisants[0], 0)} un an plus tôt.`,
+  },
+  cafat_nouvelle_caledonie: {
+    regime: "cafat_nouvelle_caledonie", gerePar: "CAFAT",
+    famille: "Outre-mer", court: "Salariés de Nouvelle-Calédonie",
+    nom: "La retraite des salariés de Nouvelle-Calédonie (CAFAT)",
+    pour: "Les salariés de Nouvelle-Calédonie, du privé et contractuels "
+      + "publics : la Nouvelle-Calédonie a son propre régime, à la place du "
+      + "régime général.",
+    mode: "points", droits: "Des points, achetés par les cotisations sur le "
+      + "salaire.",
+    calcul: "Pension = points × valeur du point ; le taux plein demande "
+      + "62 ans et trente-sept années d'activité en 2026.",
+    decide: "Le congrès de la Nouvelle-Calédonie, par délibération ; le "
+      + "conseil d'administration de la CAFAT fixe chaque année la valeur du "
+      + "point, son prix et le rendement.",
+    argent: "Les cotisations des salariés et des employeurs ; le régime est en "
+      + "déficit chaque année depuis 2018 et puise dans ses réserves (rapport "
+      + "d'activité 2025 de la CAFAT).",
+    fait: (c) => `Ses salariés reculent : ${g.nombre(c.demographie.cotisants[0], 0)} `
+      + `fin ${c.demographie.annees[0]}, ${g.nombre(c.cotisants, 0)} fin ${c.annee}, `
+      + "quand ses pensionnés montent.",
+  },
+  cssm_mayotte: {
+    regime: "cssm_mayotte",
+    famille: "Outre-mer", court: "Salariés de Mayotte",
+    nom: "La retraite des salariés de Mayotte (CSSM)",
+    pour: "Les salariés et les indépendants de Mayotte, qui ont leur régime "
+      + "propre depuis 1987, sans complémentaire obligatoire.",
+    mode: "trimestres", droits: "Des trimestres, à des cotisations qui "
+      + "rejoignent peu à peu celles de l'Hexagone.",
+    calcul: "Pension = salaire annuel moyen, sous le plafond de la caisse × "
+      + "50 % × (trimestres ÷ trimestres exigés), comme au régime général.",
+    decide: "Le gouvernement, par ordonnance et décret ; ses règles rejoignent "
+      + "celles du régime général, génération après génération.",
+    cotisantsManquent: "Source cherchée : le rapport d'activité de la CSSM, "
+      + "qui ne les donne qu'en image, ou la Cnav, qui l'appuie. Le Sénat "
+      + "compte 14 932 « comptes actifs de cotisants », toutes branches : des "
+      + "comptes, non des personnes.",
+    fait: (c) => `${g.nombre(c.retraites, 0)} retraités en ${c.annee}, parmi les `
+      + "6 840 bénéficiaires de prestations vieillesse de la CSSM (Sénat, "
+      + "avis n° 609).",
+  },
 };
 
 /**
@@ -4058,6 +4156,25 @@ const TEXTES_DES_CAISSES = {
   chemin_fer_franco_ethiopien: [
     ["loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français", "JORFTEXT000000704674"],
   ],
+  ircec_raap: [
+    ["décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs", "LEGIARTI000006781618"],
+    ["arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", "LEGIARTI000028255012"],
+  ],
+  ircec_racd: [
+    ["décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits", "LEGIARTI000006761271"],
+  ],
+  ircec_racl: [
+    ["décret n° 61-1304 du 4 décembre 1961, article 1er : le régime", "LEGIARTI000006781613"],
+    ["décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012", "LEGIARTI000025102783"],
+  ],
+  cafat_nouvelle_caledonie: [
+    ["loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 22 : la protection sociale est de sa compétence", "JORFTEXT000000393606"],
+    ["délibération n° 458 du 8 janvier 2009 portant réforme de l'assurance vieillesse, rédaction du 24 février 2022 (congrès, hors JORF)", null],
+  ],
+  cssm_mayotte: [
+    ["décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", "LEGIARTI000006770150"],
+    ["ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", "LEGIARTI000033155436"],
+  ],
 };
 
 /** Les textes d'une fiche, chacun lié à Légifrance quand il y est. */
@@ -4075,6 +4192,7 @@ function parts(part) {
 
 /** Les petits personnages : cotisants pour un retraité, ou l'inverse. */
 function personnagesDeLaCaisse(ident, c) {
+  if (c.cotisants === null) return cotisantsInconnus(ident, c);
   if (!c.cotisants) return personneNePaie(c);
   const rapport = c.cotisants / c.retraites;
   const figure = (x, classe, part, rang) => {
@@ -4129,6 +4247,17 @@ function personneNePaie(c) {
     + `retraités en ${c.annee || 2024}.</p>`;
 }
 
+/**
+ * Une caisse qui ne publie pas ses cotisants (7 décembre 2026) : pas de
+ * rapport inventé, les retraités seuls, et la source qui les donnerait.
+ */
+function cotisantsInconnus(ident, c) {
+  return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants ne sont pas "
+    + "publiés</p>"
+    + `<p class="caisse-note">${g.nombre(c.retraites, 0)} retraités en `
+    + `${c.annee}. ${TEXTE_DES_CAISSES[ident].cotisantsManquent || ""}</p>`;
+}
+
 /** Le billet de 100 € : d'où vient l'argent de la caisse. */
 function billetDeLaCaisse(c) {
   const postes = POSTES_FINANCEMENT
@@ -4164,8 +4293,27 @@ function rendementDuPoint(point) {
  */
 const DERNIERE_ANNEE_OBSERVEE_COR = 2023;
 
+/**
+ * D'où viennent les effectifs d'un régime que compte sa caisse (7 décembre
+ * 2026) : le rapport qui les publie, et ce qu'il appelle un retraité.
+ */
+const SOURCE_DES_EFFECTIFS = {
+  IRCEC: "Cotisants, hors taxés d'office, et prestataires de droits propres "
+    + "ou de réversion, aux rapports d'activité de l'IRCEC.",
+  CAFAT: "Salariés et pensionnés au 31 décembre, au rapport d'activité 2025 "
+    + "de la CAFAT.",
+  CSSM: "Titulaires d'une pension au 31 décembre 2024, selon la CSSM, dans "
+    + "l'avis du Sénat sur la refondation de Mayotte.",
+};
+
 function demographieDeLaCaisse(c) {
   const d = c.demographie;
+  if (d && d.annees.length === 1) {
+    return `<p>Une seule année relevée, ${d.annees[0]} : la série viendra des `
+      + "rapports des années d'avant.</p>"
+      + (SOURCE_DES_EFFECTIFS[c.source]
+        ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "");
+  }
   if (!d || d.annees.length < 2) return "";
   const plusGrand = Math.max(...d.cotisants, ...d.retraites);
   const enMillions = plusGrand >= 2e6;
@@ -4186,7 +4334,9 @@ function demographieDeLaCaisse(c) {
     : c.source === "CCSS"
       ? "<p class=\"caisse-note\">Cotisants, et bénéficiaires d'une pension de "
         + "vieillesse, de droit direct ou de réversion, au rapport à la "
-        + "Commission des comptes de la Sécurité sociale.</p>" : "";
+        + "Commission des comptes de la Sécurité sociale.</p>"
+      : SOURCE_DES_EFFECTIFS[c.source]
+        ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "";
   return source + g.graphique(
     `Cotisants et retraités, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : enPersonnes ? "personnes" : "milliers",
@@ -4255,8 +4405,10 @@ function ficheDeLaCaisse(ident, c) {
   const pasDeReserves = c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
     : PAS_ENCORE_RELEVE.reservesHorsCor;
   const reserves = !duCor && !c.reserves ? pasDeReserves : c.reserves
-    ? `${c.reserves.montant_md ? `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`
-      : "Aucune"} de réserves fin 2025`
+    ? `${!c.reserves.montant_md ? "Aucune"
+      : c.reserves.montant_md < 1 ? `${g.nombre(c.reserves.montant_md * 1000, 0)} millions d'euros`
+        : `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`} de réserves `
+      + `fin ${c.reserves.annee || 2025}`
       + (c.reserves.mois ? `, soit ${c.reserves.mois} mois de pensions.` : ".")
     : "Aucune réserve : ce qui entre dans l'année est versé dans l'année.";
   const question = (rang, titre, corps) => `<div class="caisse-question">`

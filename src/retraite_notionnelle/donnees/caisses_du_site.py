@@ -143,6 +143,27 @@ CCSS: tuple[RegimeCcss, ...] = (
 )
 
 
+@dataclass(frozen=True)
+class RegimePropre:
+    """Un régime que ni le COR ni la Commission des comptes ne comptent : sa
+    fiche prend ses cotisants, ses retraités et ses réserves au rapport de sa
+    caisse (``effectifs_caisses_propres.csv``, 7 décembre 2026)."""
+
+    ident: str
+    #: Son code dans ``effectifs_caisses_propres.csv``, celui de sa fiche.
+    regime: str
+
+
+#: Les complémentaires des artistes-auteurs, puis les caisses d'outre-mer.
+PROPRES: tuple[RegimePropre, ...] = (
+    RegimePropre("ircec_raap", "ircec_raap"),
+    RegimePropre("ircec_racd", "ircec_racd"),
+    RegimePropre("ircec_racl", "ircec_racl"),
+    RegimePropre("cafat_nouvelle_caledonie", "cafat_nouvelle_caledonie"),
+    RegimePropre("cssm_mayotte", "cssm_mayotte"),
+)
+
+
 def _lignes(chemin: Path):
     with chemin.open(encoding="utf-8") as fichier:
         yield from csv.DictReader(ligne for ligne in fichier if not ligne.startswith("#"))
@@ -316,7 +337,48 @@ def lire(racine: Path) -> dict[str, dict]:
         caisses[section.ident] = _fiche_de_section(section, regimes, points)
     for regime in CCSS:
         caisses[regime.ident] = _fiche_de_la_ccss(regime, regimes)
+    for propre in PROPRES:
+        caisses[propre.ident] = _fiche_de_sa_caisse(propre, regimes)
     return caisses
+
+
+def _fiche_de_sa_caisse(regime: RegimePropre, regimes: Path) -> dict:
+    """La fiche d'un régime que compte sa caisse : cotisants (``None`` quand
+    elle ne les publie pas) et retraités d'année en année, sans trou jusqu'à
+    la dernière, et les réserves que publie le rapport de la dernière."""
+    lignes = {int(l["annee"]): l for l in _lignes(regimes / "effectifs_caisses_propres.csv")
+              if l["regime"] == regime.regime}
+    derniere = max(lignes)
+    premiere = derniere
+    while premiere - 1 in lignes:
+        premiere -= 1
+    annees = list(range(premiere, derniere + 1))
+
+    def cotisants(annee: int) -> int | None:
+        valeur = lignes[annee]["cotisants"]
+        return int(valeur) if valeur else None
+
+    fin = lignes[derniere]
+    return {
+        "cotisants": cotisants(derniere),
+        "retraites": int(fin["beneficiaires"]),
+        "demographie": {
+            "annees": annees,
+            "cotisants": [cotisants(a) for a in annees],
+            "retraites": [int(lignes[a]["beneficiaires"]) for a in annees],
+        },
+        "comptes": None,
+        "financement": None,
+        "reserves": None if not fin["reserves_md"] else {
+            "montant_md": float(fin["reserves_md"]),
+            "mois": int(fin["reserves_mois"]) if fin["reserves_mois"] else None,
+            "annee": derniere,
+        },
+        "historique_reserves": None,
+        "point": None,
+        "source": fin["source"],
+        "annee": derniere,
+    }
 
 
 def _fiche_de_la_ccss(regime: RegimeCcss, regimes: Path) -> dict:

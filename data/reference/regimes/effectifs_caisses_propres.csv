@@ -1,0 +1,49 @@
+# Cotisants, retraités et réserves des régimes que ni le COR ni la Commission des comptes ne comptent, au rapport de leur caisse, par année
+# source_id: ircec_rapports_activite (RAAP, RACD, RACL),
+#            cafat_rapport_activite_2025 (régime retraite de la CAFAT),
+#            senat_avis_609_2025_mayotte (CSSM)
+# unite: personnes ; réserves en milliards d'euros, fin d'année
+# fiabilite:
+#   haute : les « baromètres des régimes » des rapports d'activité 2023
+#           (p. 15 à 21) et 2024 (p. 13 à 19) de l'IRCEC ; le tableau « Le
+#           rapport démographique » du rapport d'activité 2025 de la CAFAT
+#           (éléments statistiques, régime Retraite) ; l'avis n° 609
+#           (2024-2025) du Sénat sur le projet de loi de programmation pour
+#           la refondation de Mayotte, qui cite la CSSM. Recopiés le
+#           7 décembre 2026 (action 193) du texte des PDF et de la page.
+#
+# CE QU'IL FAUT SAVOIR AVANT DE S'EN SERVIR
+# ------------------------------------------
+# 1. LES RETRAITÉS de l'IRCEC sont ses « prestataires » : droits propres et
+#    réversions (RAAP 2024 : 23 355 + 2 199). Ses cotisants sont ceux du
+#    baromètre, hors taxés d'office (RAAP 2024 : 47 440 ; 49 801 avec eux,
+#    au 31 décembre, en tête du rapport).
+# 2. LA CAFAT compte des salariés et des pensionnés au 31 décembre, hors
+#    versement forfaitaire unique ; ses « comptes cotisants » (45 090 en
+#    2024) sont des employeurs, et ne sont pas ici. Ses réserves, 10,4
+#    milliards de F CFP fin 2025, sont converties à la parité fixe de
+#    1 000 F CFP pour 8,38 € : 0,087 milliard d'euros.
+# 3. LA CSSM n'a pas ses cotisants : le rapport du Sénat donne 14 932
+#    « comptes actifs de cotisants », des employeurs de toutes les branches,
+#    et le rapport d'activité 2024 de la caisse ne les publie qu'en image.
+#    Ses 3 525 retraités sont les titulaires d'une pension, sur 6 840
+#    bénéficiaires de prestations vieillesse (allocations comprises).
+# 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
+#    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
+#    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
+#
+# PDF : https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
+#       https://www.ircec.fr/wp-content/uploads/2024/09/rapport-activite-ircec2023-rgaa-web.pdf
+#       https://www.cafat.nc/wp-content/uploads/RA2025-STAT_modifs-reserves.pdf
+#       https://www.senat.fr/rap/a24-609/a24-609_mono.html
+annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
+2023,ircec_raap,47198,22217,IRCEC,,
+2024,ircec_raap,47440,25554,IRCEC,0.824,312
+2023,ircec_racd,27313,7574,IRCEC,,
+2024,ircec_racd,29438,8433,IRCEC,0.269,228
+2023,ircec_racl,7255,3312,IRCEC,,
+2024,ircec_racl,8210,3586,IRCEC,,
+2023,cafat_nouvelle_caledonie,76253,40862,CAFAT,,
+2024,cafat_nouvelle_caledonie,64488,41790,CAFAT,,
+2025,cafat_nouvelle_caledonie,63574,42748,CAFAT,0.087,
+2024,cssm_mayotte,,3525,CSSM,,

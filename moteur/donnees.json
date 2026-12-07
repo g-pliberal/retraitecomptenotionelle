@@ -17602,6 +17602,18 @@ true
 "retraites":14754,
 "source":"COR"
 },
+"cafat_nouvelle_caledonie":{
+"annee":2025,
+"comptes":null,
+"cotisants":63574,
+"demographie":{"annees":[2023,2024,2025],"cotisants":[76253,64488,63574],"retraites":[40862,41790,42748]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":{"annee":2025,"mois":null,"montant_md":0.087},
+"retraites":42748,
+"source":"CAFAT"
+},
 "carcdsf":{
 "annee":2025,
 "comptes":null,
@@ -20235,6 +20247,7 @@ true
 "retraites":19481,
 "source":"COR"
 },
+"cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3525]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3525,"source":"CSSM"},
 "enim":{
 "annee":2024,
 "comptes":{
@@ -21545,6 +21558,9 @@ true
 "retraites":2091322,
 "source":"COR"
 },
+"ircec_raap":{"annee":2024,"comptes":null,"cotisants":47440,"demographie":{"annees":[2023,2024],"cotisants":[47198,47440],"retraites":[22217,25554]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":312,"montant_md":0.824},"retraites":25554,"source":"IRCEC"},
+"ircec_racd":{"annee":2024,"comptes":null,"cotisants":29438,"demographie":{"annees":[2023,2024],"cotisants":[27313,29438],"retraites":[7574,8433]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":228,"montant_md":0.269},"retraites":8433,"source":"IRCEC"},
+"ircec_racl":{"annee":2024,"comptes":null,"cotisants":8210,"demographie":{"annees":[2023,2024],"cotisants":[7255,8210],"retraites":[3312,3586]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3586,"source":"IRCEC"},
 "mines":{
 "annee":2024,
 "comptes":{

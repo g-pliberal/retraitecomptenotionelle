@@ -35,7 +35,7 @@ import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
 from retraite_notionnelle.donnees.caisses_du_site import (
-    CAISSES, CCSS, SECTIONS, lire, retraites_des_organismes)
+    CAISSES, CCSS, PROPRES, SECTIONS, lire, retraites_des_organismes)
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
 from retraite_notionnelle.web.site import disponible, module, rendre
 
@@ -44,6 +44,9 @@ DONNEES = Path(__file__).resolve().parents[1] / "data"
 
 #: Les régimes fermés, sans cotisant (7 décembre 2026).
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien")
+
+#: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
+SANS_COTISANTS_PUBLIES = ("cssm_mayotte",)
 
 
 @pytest.fixture(scope="module")
@@ -97,9 +100,13 @@ def test_le_point_de_2026_est_celui_des_baremes(caisses):
 
 def test_chaque_caisse_a_toutes_ses_donnees(caisses):
     assert list(caisses) == ([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
-                             + [r.ident for r in CCSS])
+                             + [r.ident for r in CCSS] + [r.ident for r in PROPRES])
     for ident, caisse in caisses.items():
-        # Les régimes fermés n'ont plus de cotisant (7 décembre 2026).
+        # Les régimes fermés n'ont plus de cotisant (7 décembre 2026), et la
+        # CSSM ne publie pas les siens.
+        if ident in SANS_COTISANTS_PUBLIES:
+            assert caisse["cotisants"] is None, ident
+            continue
         assert caisse["cotisants"] > 0 or ident in FERMES, ident
         assert caisse["retraites"] > 0, ident
     for c in CAISSES:
@@ -162,7 +169,7 @@ def test_les_caisses_viennent_dans_l_ordre_des_familles():
     ordre = re.findall(r'id="caisse-([a-z_]+)"', corps)
     assert ordre[:2] == ["cnav", "agirc_arrco"]
     assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
-                                   + [r.ident for r in CCSS])
+                                   + [r.ident for r in CCSS] + [r.ident for r in PROPRES])
     # Les caisses de libéraux suivent la CNAVPL et la CNBF, dans leur famille.
     assert ordre.index("cnbf") < ordre.index("cipav") < ordre.index("msa_exploitants")
 
@@ -353,7 +360,9 @@ def test_les_recettes_et_les_depenses_de_chaque_caisse_courent_de_2010_a_2070(ca
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
     _, corps = rendre("/caisses")
-    for c in (*CAISSES, *SECTIONS, *CCSS):
+    for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES):
+        if c.ident in SANS_COTISANTS_PUBLIES:
+            continue
         fiche = _fiche(corps, c.ident)
         assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
 
@@ -618,13 +627,18 @@ TEXTES_DES_FICHES = {
     "seita": ("62-766", "84-603"),
     "regies_ferroviaires_outre_mer": ("93-1150", "L. 134-3"),
     "chemin_fer_franco_ethiopien": ("77-770",),
+    "ircec_raap": ("62-420",),
+    "ircec_racd": ("64-226",),
+    "ircec_racl": ("61-1304",),
+    "cafat_nouvelle_caledonie": ("99-209",),
+    "cssm_mayotte": ("87-175", "2002-411"),
 }
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
     _, corps = rendre("/caisses")
-    for c in (*CAISSES, *SECTIONS, *CCSS):
+    for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES):
         fiche = _fiche(corps, c.ident)
         textes = re.search(r'<p class="caisse-textes">(.*?)</p>', fiche, re.S)
         assert textes, c.ident
@@ -640,7 +654,8 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/caisses")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    assert f"{len(CAISSES) + len(SECTIONS) + len(CCSS)} régimes qui ont une fiche" in texte
+    assert (f"{len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES)} régimes qui ont "
+            "une fiche") in texte
     assert "77 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
@@ -671,6 +686,9 @@ CAISSE_DE_CHAQUE_BULLE = {
     # depuis le décret n° 93-1150 ; la CRCFE, par la Caisse des dépôts.
     "seita": "APC", "regies_ferroviaires_outre_mer": "l'État",
     "chemin_fer_franco_ethiopien": "CRCFE",
+    # Les régimes que comptent leurs caisses (7 décembre 2026).
+    "ircec_raap": "IRCEC", "ircec_racd": "IRCEC", "ircec_racl": "IRCEC",
+    "cafat_nouvelle_caledonie": "CAFAT", "cssm_mayotte": "CSSM",
 }
 
 
@@ -875,3 +893,88 @@ def test_le_graphique_d_un_petit_regime_compte_en_personnes():
     fiche = _texte(_fiche(corps, "chemin_fer_franco_ethiopien"))
     assert "Retraités (personnes)" in fiche
     assert "2023 0 4 2024 0 3 2025 0 2" in fiche
+
+
+# -- Les régimes que comptent leurs caisses (7 décembre 2026) -----------------
+#
+# Les trois complémentaires de l'IRCEC, la CAFAT et la CSSM : ni le COR ni la
+# Commission des comptes ne les comptent ; leurs effectifs viennent du rapport
+# de leur caisse (``effectifs_caisses_propres.csv``), et la fiche dit ce qui
+# manque, avec la source cherchée.
+
+def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
+    attendus = {  # fiche : source, {année : (cotisants, retraités)}
+        # IRCEC, baromètres des rapports d'activité 2023 et 2024 : cotisants
+        # hors taxés d'office, prestataires de droits propres et réversions.
+        "ircec_raap": ("IRCEC", {2023: (47_198, 22_217), 2024: (47_440, 25_554)}),
+        "ircec_racd": ("IRCEC", {2023: (27_313, 7_574), 2024: (29_438, 8_433)}),
+        "ircec_racl": ("IRCEC", {2023: (7_255, 3_312), 2024: (8_210, 3_586)}),
+        # CAFAT, rapport d'activité 2025, « Le rapport démographique ».
+        "cafat_nouvelle_caledonie": ("CAFAT", {2023: (76_253, 40_862),
+                                               2024: (64_488, 41_790),
+                                               2025: (63_574, 42_748)}),
+        # CSSM, au 31 décembre 2024 (Sénat, avis n° 609) : pas de cotisants.
+        "cssm_mayotte": ("CSSM", {2024: (None, 3_525)}),
+    }
+    assert [r.ident for r in PROPRES] == list(attendus)
+    for ident, (source, annees) in attendus.items():
+        c = caisses[ident]
+        derniere = max(annees)
+        assert (c["cotisants"], c["retraites"], c["annee"]) == (*annees[derniere], derniere), ident
+        assert c["source"] == source, ident
+        assert c["demographie"] == {
+            "annees": list(annees),
+            "cotisants": [a[0] for a in annees.values()],
+            "retraites": [a[1] for a in annees.values()],
+        }, ident
+        assert c["financement"] is None and c["comptes"] is None, ident
+        assert c["point"] is None, ident
+    # Réserves fin 2024 : 824 M€ au RAAP, « vingt-six années de prestations » ;
+    # 269 M€ au RACD, « dix-neuf années ». La CAFAT : 10,4 milliards de F CFP
+    # fin 2025, à 8,38 € les 1 000 F CFP. Le RACL n'en a qu'un montant prévu.
+    assert caisses["ircec_raap"]["reserves"] == {"montant_md": 0.824, "mois": 312, "annee": 2024}
+    assert caisses["ircec_racd"]["reserves"] == {"montant_md": 0.269, "mois": 228, "annee": 2024}
+    assert caisses["cafat_nouvelle_caledonie"]["reserves"] == {
+        "montant_md": 0.087, "mois": None, "annee": 2025}
+    assert caisses["ircec_racl"]["reserves"] is None
+    assert caisses["cssm_mayotte"]["reserves"] is None
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source():
+    _, corps = rendre("/caisses")
+    for r in PROPRES:
+        fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
+        assert "rapport d'activité" in fiche or "Sénat" in fiche, r.ident
+        assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
+        assert "projection du COR" not in fiche, r.ident
+        assert "caisses de libéraux" not in fiche, r.ident
+    # La CAFAT, fin 2025 : 63 574 salariés pour 42 748 pensionnés, 1,5 ; le
+    # rapport l'écrit 1,49.
+    cafat = _texte(_fiche(corps, "cafat_nouvelle_caledonie")).replace("\u00a0", " ") \
+        .replace("\u202f", " ")
+    assert "1,5 cotisant pour un retraité" in cafat
+    assert "63 574 cotisants, 42 748 retraités en 2025" in cafat
+    assert "87 millions d'euros de réserves fin 2025" in cafat
+    # Le RAAP, 2024 : 47 440 cotisants pour 25 554 prestataires, 1,9 ; 824
+    # millions de réserves, 312 mois de prestations.
+    raap = _texte(_fiche(corps, "ircec_raap")).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "1,9 cotisant pour un retraité" in raap
+    assert "824 millions d'euros de réserves fin 2024, soit 312 mois de pensions" in raap
+    assert "Sofia" in raap
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_fiche_sans_cotisants_publies_le_dit_et_nomme_la_source_cherchee():
+    _, corps = rendre("/caisses")
+    for ident in SANS_COTISANTS_PUBLIES:
+        fiche = _fiche(corps, ident)
+        fiche = _texte(fiche[:fiche.index('class="caisse-textes"')]).replace("\u00a0", " ").replace("\u202f", " ")
+        assert "cotisants ne sont pas publiés" in fiche, ident
+        assert "Source cherchée" in fiche, ident
+        assert "aucun cotisant" not in fiche, ident
+        assert "Infinity" not in fiche and "NaN" not in fiche and "null" not in fiche, ident
+    cssm = _texte(_fiche(corps, "cssm_mayotte")).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "3 525 retraités en 2024" in cssm
