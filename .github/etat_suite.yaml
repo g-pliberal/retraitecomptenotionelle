@@ -1,19 +1,19 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 8eb5e1e84eef72b7fbbcedcbb0e3c9ff0e888d72
-date: 2026-12-07T21:44:17Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47920857866
+sources: 8491e5fd37ded2492b3a74fb240c12e49c3a7d34
+date: 2026-12-07T22:05:47Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47925785386
 echecs:
   - "FAILED tests/test_affirmations.py::test_l_extrait_est_encore_dans_la_page[caisses.d_ou_viennent_les_chiffres] - AssertionError: caisses.d_ou_viennent_les_chiffres : « D'où viennent les chiffres. » n'est plus dans /caisses"
 presomptions: vert
 durees:
-  fabrique: 566
-  suite: 506
-  tranche_1: 324
-  tranche_2: 506
-  tranche_3: 381
-  tranche_4: 366
-  garde: 275
+  fabrique: 583
+  suite: 585
+  tranche_1: 316
+  tranche_2: 565
+  tranche_3: 329
+  tranche_4: 585
+  garde: 221
 bouge:
   temoins: 0 sur 1011
