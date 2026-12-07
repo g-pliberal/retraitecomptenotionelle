@@ -35,7 +35,8 @@ import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
 from retraite_notionnelle.donnees.caisses_du_site import (
-    CAISSES, CCSS, COMPLEMENTAIRES, PROPRES, SECTIONS, lire, retraites_des_organismes)
+    CAISSES, CCSS, COMPLEMENTAIRES, PROPRES, SANS_CHIFFRES, SECTIONS, lire,
+    retraites_des_organismes)
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
 from retraite_notionnelle.web.site import disponible, module, rendre
 
@@ -47,6 +48,9 @@ FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien
 
 #: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
 SANS_COTISANTS_PUBLIES = ("cssm_mayotte",)
+
+#: Les régimes dont une seule année est relevée : pas de courbe à tracer.
+UNE_SEULE_ANNEE = ("gerants_debits_tabac",)
 
 
 @pytest.fixture(scope="module")
@@ -101,8 +105,11 @@ def test_le_point_de_2026_est_celui_des_baremes(caisses):
 def test_chaque_caisse_a_toutes_ses_donnees(caisses):
     assert list(caisses) == ([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
                              + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
+                             + [r.ident for r in SANS_CHIFFRES]
                              + [r.ident for r in COMPLEMENTAIRES])
     for ident, caisse in caisses.items():
+        if ident in {r.ident for r in SANS_CHIFFRES}:
+            continue
         # Les régimes fermés n'ont plus de cotisant (7 décembre 2026), et la
         # CSSM ne publie pas les siens.
         if ident in SANS_COTISANTS_PUBLIES:
@@ -171,6 +178,7 @@ def test_les_caisses_viennent_dans_l_ordre_des_familles():
     assert ordre[:2] == ["cnav", "agirc_arrco"]
     assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
                                    + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
+                                   + [r.ident for r in SANS_CHIFFRES]
                                    + [r.ident for r in COMPLEMENTAIRES])
     # Les caisses de libéraux suivent la CNAVPL et la CNBF, dans leur famille.
     assert ordre.index("cnbf") < ordre.index("cipav") < ordre.index("msa_exploitants")
@@ -351,6 +359,9 @@ def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
     assert fpe["retraites"][fpe["annees"].index(2024)] == 1641776 + 387735
     for ident, caisse in caisses.items():
         d = caisse["demographie"]
+        if d is None:  # un régime sans effectif publié
+            assert ident in {r.ident for r in SANS_CHIFFRES}, ident
+            continue
         assert len(d["annees"]) == len(d["cotisants"]) == len(d["retraites"]), ident
 
 
@@ -383,6 +394,9 @@ def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
         if c.ident in SANS_COTISANTS_PUBLIES:
             continue
         fiche = _fiche(corps, c.ident)
+        if c.ident in UNE_SEULE_ANNEE:
+            assert "Une seule année relevée" in _texte(fiche), c.ident
+            continue
         assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
 
 
@@ -678,7 +692,9 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/caisses")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    assert (f"{len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(COMPLEMENTAIRES)} "
+    fiches = (len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(SANS_CHIFFRES)
+              + len(COMPLEMENTAIRES))
+    assert (f"{fiches} "
             "régimes qui ont "
             "une fiche") in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
@@ -971,6 +987,9 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
              36_587, 35_951, 35_008, 35_652, 36_349, 37_099, 38_493, 39_601, 37_024),
             (4_210, 4_712, 5_108, 5_524, 6_091, 6_721, 7_332, 8_062, 8_981,
              9_764, 10_386, 10_758, 11_063, 11_727, 12_196, 12_902, 13_975, 13_954))))),
+        # Les gérants de débits de tabac, au projet annuel de performances de
+        # la mission « Régimes sociaux et de retraite » du PLF 2026 (p. 61).
+        "gerants_debits_tabac": ("PAP", {2022: (25_078, 37_696)}),
     }
     assert [r.ident for r in PROPRES] == list(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1003,7 +1022,8 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
             assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
-        assert "rapport d'activité" in fiche or "Sénat" in fiche or "COSR" in fiche, r.ident
+        assert ("rapport d'activité" in fiche or "Sénat" in fiche or "COSR" in fiche
+                or "projet annuel de performances" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
         assert "caisses de libéraux" not in fiche, r.ident
@@ -1129,3 +1149,62 @@ def test_la_liste_des_organismes_dit_lesquels_sont_des_caisses():
     assert "gère pour d'autres" in rangees["caisse_des_depots"]
     assert "ensemble de caisses" in rangees["caisses_communales"]
     assert "caisse" in rangees["canssm"] and "Caisse des dépôts" in rangees["canssm"]
+
+
+# -- Les libéraux restants, et le régime des buralistes (7 décembre 2026) -------
+#
+# Gilles veut tous les régimes traités de même. Les quatre autres troisièmes
+# étages des professions de santé (PCV), la section B des notaires et le RAAP
+# au taux aménagé n'ont aucun effectif publié à part : leur fiche le dit, et
+# nomme la source cherchée, plutôt que de les laisser sans fiche. Les gérants
+# de débits de tabac sont comptés au projet annuel de performances de la
+# mission « Régimes sociaux et de retraite » du PLF 2026 (p. 61) : « En 2022,
+# le régime comptait 25 078 cotisants et 37 696 pensionnés, soit un ratio
+# démographique cotisants/retraités de 0,67. »
+
+LIBERAUX_SANS_CHIFFRE = (
+    "asv_auxiliaires_medicaux", "asv_chirurgiens_dentistes", "asv_sages_femmes",
+    "asv_directeurs_laboratoire", "cprn_section_b", "ircec_raap_taux_amenage")
+
+
+def test_les_gerants_de_debits_de_tabac_sont_comptes_au_pap(caisses):
+    c = caisses["gerants_debits_tabac"]
+    assert (c["cotisants"], c["retraites"], c["annee"]) == (25_078, 37_696, 2022)
+    assert c["source"] == "PAP"
+    assert c["demographie"]["annees"] == [2022]
+
+
+def test_un_regime_sans_effectif_publie_a_sa_fiche_vide_de_chiffres(caisses):
+    assert {r.ident for r in SANS_CHIFFRES} == set(LIBERAUX_SANS_CHIFFRE)
+    for ident in LIBERAUX_SANS_CHIFFRE:
+        c = caisses[ident]
+        # Rien d'inventé : ni cotisants, ni retraités, ni série.
+        assert c["cotisants"] is None and c["retraites"] is None, ident
+        assert c["demographie"] is None and c["annee"] is None, ident
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
+    _, corps = rendre("/caisses")
+    for ident in LIBERAUX_SANS_CHIFFRE:
+        brut = _fiche(corps, ident)
+        fiche = _texte(brut).replace(" ", " ").replace(" ", " ")
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in brut, (ident, rang)
+        assert "ne sont pas publiés à part" in fiche, ident
+        assert "Source cherchée" in fiche, ident
+        assert "NaN" not in fiche and "null" not in fiche and "Infinity" not in fiche, ident
+        # Sa bulle est sur la carte, à la plus petite taille, sans compte.
+        bulle = re.search(rf'<a class="bulle-caisse[^"]*"[^>]*data-vers="caisse-{ident}"'
+                          r'[^>]*>(.*?)</a>', corps, re.S)
+        assert bulle and "effectifs ?" in bulle.group(1), ident
+    # Les buralistes : 25 078 cotisants pour 37 696 pensionnés, un pour 1,5.
+    tabac = _texte(_fiche(corps, "gerants_debits_tabac")).replace(" ", " ") \
+        .replace(" ", " ")
+    assert "cotisant pour 1,5 retraités" in tabac
+    assert "25 078 cotisants, 37 696 retraités en 2022" in tabac
+    assert "projet annuel de performances" in tabac
+    # Ils quittent la liste des régimes sans fiche.
+    autres = corps[corps.index('class="autres-regimes"'):]
+    for ident in (*LIBERAUX_SANS_CHIFFRE, "gerants_debits_tabac"):
+        assert f'data-regime="{ident}"' not in autres, ident

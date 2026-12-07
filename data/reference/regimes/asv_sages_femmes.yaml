@@ -215,3 +215,36 @@ servi:
       3 décembre 2026 (action 191) : 6,10 € de 2025 étaient projetés en
       arrière sur les prix. La pension liquidée depuis 2012 n'est pas
       revalorisée ; le modèle la revalorise sur les prix.
+caisse:
+  ident: asv_sages_femmes
+  rang: 433
+  famille: Indépendants et libéraux
+  court: PCV des sages-femmes
+  nom: Le troisième étage des sages-femmes conventionnées (PCV, CARCDSF)
+  gere_par: CARCDSF
+  pour: >-
+    Les sages-femmes libérales conventionnées, en plus de leur base et de
+    leur complémentaire.
+  mode: points
+  droits: >-
+    Dix-huit points par an pour un forfait de 780 €, dont 260 € à la charge
+    de la sage-femme en 2025, sans part sur le revenu.
+  calcul: >-
+    Pension = points × valeur de service, 6,10 € en 2025 pour les points
+    acquis depuis 2006 ; moins 1,25 % par trimestre manquant avant 67 ans.
+  argent: >-
+    Les cotisations des sages-femmes ; l'assurance maladie paie les deux
+    tiers du forfait (guide de la CNAVPL, 2025).
+  effectifs_manquent: >-
+    Source cherchée : les PCV comptées à part par la CARCDSF, dont les
+    « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes
+    confondus 9 200 sages-femmes cotisantes et 2 400 retraitées.
+  decide: >-
+    Le gouvernement, par décret : le n° 2011-2002 du 28 décembre 2011 fixe le
+    forfait et la valeur du point.
+  fait: >-
+    Le conventionnement oblige à cotiser, et l'assurance maladie paie les deux
+    tiers du forfait.
+  textes:
+    - {reference: "décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année", id: LEGIARTI000025077318}
+    - {reference: "décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service", id: LEGIARTI000052567982}

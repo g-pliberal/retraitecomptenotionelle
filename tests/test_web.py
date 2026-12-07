@@ -4317,7 +4317,12 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # De 430 à 450, pour 444 lus, le même jour : les bulles des deux tranches
     # de la CPS de Polynésie, que compte le COSR, sept mots chacune. Juste
     # assez encore, la même décision attendant Gilles.
-    "/caisses": (450, 0, 0, 0),
+    # De 450 à 505, pour 501 lus, le même jour : sept bulles de plus, huit
+    # mots chacune, les quatre autres troisièmes étages des professions de
+    # santé, la section B des notaires, le RAAP à demi-taux, dont aucun
+    # effectif n'est publié à part, et les gérants de débits de tabac. Juste
+    # assez, la même décision attendant Gilles.
+    "/caisses": (505, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

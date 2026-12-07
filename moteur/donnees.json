@@ -16974,6 +16974,40 @@ true
 ["accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans",null]
 ]
 },
+"asv_auxiliaires_medicaux":{
+"argent":"Les cotisations des auxiliaires ; l'assurance maladie paie les deux tiers du forfait et 60 % de l'ajustement (guide de la CNAVPL, 2025).",
+"calcul":"Pension = points × valeur de service, revalorisée sur les prix depuis 2010.",
+"court":"PCV des auxiliaires médicaux",
+"decide":"Le gouvernement, par décret : le n° 2008-1044 du 10 octobre 2008 fixe le forfait, l'ajustement et les points.",
+"droits":"Des points : 24,5 par an pour le forfait, 222 € à la charge de l'auxiliaire en 2025, et d'autres pour l'ajustement de 0,40 % du revenu.",
+"effectifsManquent":"Source cherchée : un rapport d'activité de la CARPIMKO plus récent que celui de 2021, qui ne compte que les retraités de la caisse, tous régimes confondus (75 751 droits propres fin 2021), ou une demande à la caisse.",
+"fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus grande part de la cotisation.",
+"famille":"Indépendants et libéraux",
+"gerePar":"CARPIMKO",
+"mode":"points",
+"nom":"Le troisième étage des auxiliaires médicaux conventionnés (PCV, CARPIMKO)",
+"pour":"Les infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux conventionnés, en plus de leur base et de leur complémentaire.",
+"rang":431,
+"regime":"asv_auxiliaires_medicaux",
+"textes":[["décret n° 75-891 du 23 septembre 1975 : le régime rendu obligatoire","LEGITEXT000006062390"],["décret n° 2008-1044 du 10 octobre 2008 : forfait, ajustement, points","LEGIARTI000019600602"]]
+},
+"asv_chirurgiens_dentistes":{
+"argent":"Les cotisations des dentistes ; l'assurance maladie paie les deux tiers du forfait et la moitié de l'ajustement (guide de la CNAVPL, 2025).",
+"calcul":"Pension = points × valeur de service, 28,5747 € en 2025 pour les points acquis depuis 2006 ; moins 1,25 % par trimestre manquant avant 67 ans.",
+"court":"PCV des dentistes",
+"decide":"Le gouvernement, par décret : le n° 2007-458 du 25 mars 2007 fixe le forfait, l'ajustement et la valeur du point.",
+"droits":"Des points : dix par an pour le forfait, 1 648,76 € à la charge du dentiste en 2025, et jusqu'à 1,93 de plus pour l'ajustement sur le revenu.",
+"effectifsManquent":"Source cherchée : les PCV comptées à part par la CARCDSF, dont les « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes confondus 41 200 dentistes cotisants et 25 300 retraités.",
+"fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus grande part de la cotisation.",
+"famille":"Indépendants et libéraux",
+"gerePar":"CARCDSF",
+"mode":"points",
+"nom":"Le troisième étage des chirurgiens-dentistes conventionnés (PCV, CARCDSF)",
+"pour":"Les chirurgiens-dentistes libéraux conventionnés, en plus de leur base et de leur complémentaire.",
+"rang":432,
+"regime":"asv_chirurgiens_dentistes",
+"textes":[["décret n° 78-283 du 28 février 1978 : le régime rendu obligatoire","LEGITEXT000006062837"],["décret n° 2007-458 du 25 mars 2007 : forfait, ajustement, valeur de service","LEGIARTI000006261863"]]
+},
 "asv_conventionnes":{
 "argent":"Les cotisations des médecins ; l'assurance maladie paie les deux tiers de celle des médecins de secteur 1 (rapport d'activité 2024 de la CARMF).",
 "calcul":"Pension = points × valeur du point, 11,71 € en 2025, gelée par décret depuis 2024.",
@@ -16989,6 +17023,40 @@ true
 "rang":430,
 "regime":"asv_conventionnes",
 "textes":[["décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation","LEGIARTI000054168410"]]
+},
+"asv_directeurs_laboratoire":{
+"argent":"Les cotisations des biologistes ; l'assurance maladie paie les deux tiers du forfait et la moitié de l'ajustement (guide de la CNAVPL, 2025).",
+"calcul":"Pension = points × valeur de service, 0,3927 € en 2025 pour les points acquis depuis 2006.",
+"court":"PCV des biologistes",
+"decide":"Le gouvernement, par décret : le n° 2007-597 du 24 avril 2007 fixe le forfait, l'ajustement et la valeur du point.",
+"droits":"Des points : 262 par an pour le forfait, 713 € à la charge du biologiste en 2025, et jusqu'à 50 de plus pour l'ajustement sur le revenu.",
+"effectifsManquent":"Source cherchée : les PCV comptées à part par la CAVP, dont les « chiffres clés » 2025 comptent 2 843 biologistes cotisants, mais les allocataires de tous ses régimes ensemble.",
+"fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus grande part de la cotisation.",
+"famille":"Indépendants et libéraux",
+"gerePar":"CAVP",
+"mode":"points",
+"nom":"Le troisième étage des directeurs de laboratoire conventionnés (PCV, CAVP)",
+"pour":"Les pharmaciens biologistes libéraux qui dirigent un laboratoire d'analyses conventionné, en plus de leur base et de leur complémentaire.",
+"rang":434,
+"regime":"asv_directeurs_laboratoire",
+"textes":[["décret n° 81-1046 du 24 novembre 1981 : le régime des directeurs de laboratoire","LEGITEXT000006063390"],["décret n° 2007-597 du 24 avril 2007 : forfait, ajustement, valeur de service","LEGIARTI000046813870"]]
+},
+"asv_sages_femmes":{
+"argent":"Les cotisations des sages-femmes ; l'assurance maladie paie les deux tiers du forfait (guide de la CNAVPL, 2025).",
+"calcul":"Pension = points × valeur de service, 6,10 € en 2025 pour les points acquis depuis 2006 ; moins 1,25 % par trimestre manquant avant 67 ans.",
+"court":"PCV des sages-femmes",
+"decide":"Le gouvernement, par décret : le n° 2011-2002 du 28 décembre 2011 fixe le forfait et la valeur du point.",
+"droits":"Dix-huit points par an pour un forfait de 780 €, dont 260 € à la charge de la sage-femme en 2025, sans part sur le revenu.",
+"effectifsManquent":"Source cherchée : les PCV comptées à part par la CARCDSF, dont les « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes confondus 9 200 sages-femmes cotisantes et 2 400 retraitées.",
+"fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie les deux tiers du forfait.",
+"famille":"Indépendants et libéraux",
+"gerePar":"CARCDSF",
+"mode":"points",
+"nom":"Le troisième étage des sages-femmes conventionnées (PCV, CARCDSF)",
+"pour":"Les sages-femmes libérales conventionnées, en plus de leur base et de leur complémentaire.",
+"rang":433,
+"regime":"asv_sages_femmes",
+"textes":[["décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année","LEGIARTI000025077318"],["décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service","LEGIARTI000052567982"]]
 },
 "banque_de_france":{
 "calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
@@ -17299,6 +17367,22 @@ true
 "regime":"cprn_complementaire",
 "textes":[["statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013","JORFTEXT000028387437"]]
 },
+"cprn_section_b":{
+"calcul":"Pension = points × valeur de service, liquidée avec la section C, aux mêmes âges et coefficients.",
+"court":"Notaires, section B",
+"decide":"Le conseil d'administration de la caisse fixe les bornes des classes ; le gouvernement, par décret, les classes et leurs points.",
+"droits":"Chaque année, un nombre fixe de points, celui de la classe où le notaire cotise, quel que soit son revenu ; depuis 2014, la classe suit les produits de l'office.",
+"effectifsManquent":"Source cherchée : un rapport de la CPRN qui compte à part la section B ; le recueil de la CNAVPL compte les notaires de toute la complémentaire, sur la fiche de la CPRN.",
+"fait":"Les mêmes notaires que la complémentaire de la CPRN, comptés avec elle : la section B n'a pas d'effectif à elle.",
+"famille":"Indépendants et libéraux",
+"gerePar":"CPRN",
+"mode":"points",
+"nom":"La section B de la complémentaire des notaires (CPRN)",
+"pour":"Les notaires en exercice, titulaires d'office ou associés, à côté de la section C, proportionnelle au revenu.",
+"rang":435,
+"regime":"cprn_section_b",
+"textes":[["décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B","LEGIARTI000054168089"]]
+},
 "cps_polynesie":{
 "argent":"Les cotisations, deux tiers pour l'employeur et un tiers pour le salarié : 23,53 % du salaire sous le plafond depuis 2023.",
 "calcul":"Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par trimestre manquant, jusqu'à 65 ans.",
@@ -17429,6 +17513,21 @@ true
 "regime":"fspoeie",
 "textes":[["décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État","LEGIARTI000006767403"],["décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec","LEGIARTI000006781477"]]
 },
+"gerants_debits_tabac":{
+"argent":"Les cotisations des gérants, et pour les deux tiers une part du droit d'accise sur les tabacs ; depuis la loi de finances pour 2025, une subvention de l'État qui la remplace, 71,4 millions d'euros en 2026 (projet annuel de performances du PLF 2026).",
+"calcul":"Allocation = points × valeur de service, 2,42 € au 1er juillet 2025, à taux plein à 65 ans.",
+"court":"Buralistes",
+"decide":"Le gouvernement, par décret ; le ministre fixe chaque année le prix et la valeur du point.",
+"droits":"Des points, achetés par la cotisation sur les remises : 4,94 € le point au 1er janvier 2026.",
+"fait":"Un buraliste qui cotise pour un et demi qui touchent : {cotisants} cotisants pour {retraites} pensionnés en {annee}.",
+"famille":"Régimes spéciaux",
+"mode":"points",
+"nom":"L'allocation viagère des gérants de débits de tabac (RAVGDT)",
+"pour":"Les gérants de débits de tabac, sur les remises que leur vaut la vente des tabacs, en plus du régime des commerçants.",
+"rang":375,
+"regime":"gerants_debits_tabac",
+"textes":[["décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère","LEGIARTI000006774753"],["arrêté du 13 novembre 1963 : les remises, les points, leur valeur","LEGIARTI000006787842"]]
+},
 "ircantec":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
 "court":"Ircantec",
@@ -17457,6 +17556,22 @@ true
 "rang":380,
 "regime":"ircec_raap",
 "textes":[["décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs","LEGIARTI000006781618"],["arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC","LEGIARTI000028255012"]]
+},
+"ircec_raap_taux_amenage":{
+"calcul":"Pension = points × valeur de service du RAAP, comme pour tout artiste- auteur.",
+"court":"RAAP au taux aménagé",
+"decide":"Le gouvernement, par décret : le n° 62-420 du 11 avril 1962 fixe le demi-taux.",
+"droits":"Les points du RAAP, achetés à la moitié de son taux.",
+"effectifsManquent":"Source cherchée : un rapport de l'IRCEC qui compte à part les auteurs au taux aménagé ; ses rapports d'activité les comptent avec tout le RAAP, sur la fiche du RAAP.",
+"fait":"Un barème du RAAP plus qu'un régime : les mêmes points, à moitié prix de cotisation.",
+"famille":"Indépendants et libéraux",
+"gerePar":"IRCEC",
+"mode":"points",
+"nom":"Le RAAP à demi-taux des auteurs du RACD et du RACL (IRCEC)",
+"pour":"Les auteurs dramatiques et les compositeurs de musique, qui cotisent déjà au RACD ou au RACL.",
+"rang":436,
+"regime":"ircec_raap_taux_amenage",
+"textes":[["décret n° 62-420 du 11 avril 1962, article 2 II : la moitié du taux","LEGIARTI000041766050"]]
 },
 "ircec_racd":{
 "argent":"Les cotisations prélevées sur les droits d'auteur par la SACD, la Scam et les producteurs (rapport d'activité de l'IRCEC).",
@@ -17963,7 +18078,11 @@ true
 "retraites":12851834,
 "source":"COR"
 },
+"asv_auxiliaires_medicaux":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"asv_chirurgiens_dentistes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_conventionnes":{"annee":2024,"comptes":null,"cotisants":122762,"demographie":{"annees":[2022,2023,2024],"cotisants":[122955,122389,122762],"retraites":[105318,109863,114104]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":114104,"source":"CARMF"},
+"asv_directeurs_laboratoire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"asv_sages_femmes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "banque_de_france":{
 "annee":2024,
 "comptes":{
@@ -20156,6 +20275,7 @@ true
 "retraites":5554,
 "source":"CNAVPL"
 },
+"cprn_section_b":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cps_polynesie":{
 "annee":2020,
 "comptes":null,
@@ -21891,6 +22011,7 @@ true
 "retraites":63318,
 "source":"COR"
 },
+"gerants_debits_tabac":{"annee":2022,"comptes":null,"cotisants":25078,"demographie":{"annees":[2022],"cotisants":[25078],"retraites":[37696]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":37696,"source":"PAP"},
 "ircantec":{
 "annee":2024,
 "comptes":{
@@ -22284,6 +22405,7 @@ true
 "source":"COR"
 },
 "ircec_raap":{"annee":2024,"comptes":null,"cotisants":47440,"demographie":{"annees":[2023,2024],"cotisants":[47198,47440],"retraites":[22217,25554]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":312,"montant_md":0.824},"retraites":25554,"source":"IRCEC"},
+"ircec_raap_taux_amenage":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "ircec_racd":{"annee":2024,"comptes":null,"cotisants":29438,"demographie":{"annees":[2023,2024],"cotisants":[27313,29438],"retraites":[7574,8433]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":228,"montant_md":0.269},"retraites":8433,"source":"IRCEC"},
 "ircec_racl":{"annee":2024,"comptes":null,"cotisants":8210,"demographie":{"annees":[2023,2024],"cotisants":[7255,8210],"retraites":[3312,3586]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3586,"source":"IRCEC"},
 "mines":{

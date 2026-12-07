@@ -125,3 +125,31 @@ cotisation:
       mémo et la page de calcul de l'IRCEC publient pour 2026. Assiette,
       seuil d'affiliation et plafond de trois plafonds de la Sécurité
       sociale : ceux du RAAP, que la fiche `ircec_raap` décrit.
+caisse:
+  ident: ircec_raap_taux_amenage
+  rang: 436
+  famille: Indépendants et libéraux
+  court: RAAP au taux aménagé
+  nom: Le RAAP à demi-taux des auteurs du RACD et du RACL (IRCEC)
+  gere_par: IRCEC
+  pour: >-
+    Les auteurs dramatiques et les compositeurs de musique, qui cotisent déjà
+    au RACD ou au RACL.
+  mode: points
+  droits: >-
+    Les points du RAAP, achetés à la moitié de son taux.
+  calcul: >-
+    Pension = points × valeur de service du RAAP, comme pour tout artiste-
+    auteur.
+  effectifs_manquent: >-
+    Source cherchée : un rapport de l'IRCEC qui compte à part les auteurs au
+    taux aménagé ; ses rapports d'activité les comptent avec tout le RAAP,
+    sur la fiche du RAAP.
+  decide: >-
+    Le gouvernement, par décret : le n° 62-420 du 11 avril 1962 fixe le
+    demi-taux.
+  fait: >-
+    Un barème du RAAP plus qu'un régime : les mêmes points, à moitié prix de
+    cotisation.
+  textes:
+    - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II : la moitié du taux", id: LEGIARTI000041766050}

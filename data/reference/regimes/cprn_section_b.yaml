@@ -103,3 +103,33 @@ cotisation:
       la section B naît, cinq classes, la classe de base d'office faute
       d'option. Les classes, leurs points et la classe d'office de chaque
       rédaction, jusqu'au décret n° 2026-418 : fiche `cprn_section_b_classes`.
+caisse:
+  ident: cprn_section_b
+  rang: 435
+  famille: Indépendants et libéraux
+  court: Notaires, section B
+  nom: La section B de la complémentaire des notaires (CPRN)
+  gere_par: CPRN
+  pour: >-
+    Les notaires en exercice, titulaires d'office ou associés, à côté de la
+    section C, proportionnelle au revenu.
+  mode: points
+  droits: >-
+    Chaque année, un nombre fixe de points, celui de la classe où le notaire
+    cotise, quel que soit son revenu ; depuis 2014, la classe suit les
+    produits de l'office.
+  calcul: >-
+    Pension = points × valeur de service, liquidée avec la section C, aux
+    mêmes âges et coefficients.
+  effectifs_manquent: >-
+    Source cherchée : un rapport de la CPRN qui compte à part la section B ;
+    le recueil de la CNAVPL compte les notaires de toute la complémentaire,
+    sur la fiche de la CPRN.
+  decide: >-
+    Le conseil d'administration de la caisse fixe les bornes des classes ; le
+    gouvernement, par décret, les classes et leurs points.
+  fait: >-
+    Les mêmes notaires que la complémentaire de la CPRN, comptés avec elle :
+    la section B n'a pas d'effectif à elle.
+  textes:
+    - {reference: "décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B", id: LEGIARTI000054168089}

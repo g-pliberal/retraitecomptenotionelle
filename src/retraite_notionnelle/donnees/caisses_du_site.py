@@ -156,7 +156,9 @@ class RegimePropre:
 
 #: Les complémentaires des artistes-auteurs, les caisses d'outre-mer, puis
 #: l'ASV des médecins, que la CARMF compte au 1er juillet, et les deux tranches
-#: de la CPS de Polynésie, que compte le COSR de Polynésie française.
+#: de la CPS de Polynésie, que compte le COSR de Polynésie française ; les
+#: gérants de débits de tabac, que compte le projet annuel de performances de
+#: la mission « Régimes sociaux et de retraite ».
 PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("ircec_raap", "ircec_raap"),
     RegimePropre("ircec_racd", "ircec_racd"),
@@ -166,6 +168,30 @@ PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("asv_conventionnes", "asv_conventionnes"),
     RegimePropre("cps_polynesie", "cps_polynesie"),
     RegimePropre("cps_polynesie_tranche_b", "cps_polynesie_tranche_b"),
+    RegimePropre("gerants_debits_tabac", "gerants_debits_tabac"),
+)
+
+
+@dataclass(frozen=True)
+class RegimeSansChiffre:
+    """Un régime dont aucun rapport ne publie à part les cotisants ni les
+    retraités : sa fiche le dit, et le bloc ``caisse`` de son régime nomme la
+    source cherchée (``effectifs_manquent``), plutôt que de le laisser sans
+    fiche (Gilles, 7 décembre 2026)."""
+
+    ident: str
+
+
+#: Les quatre autres troisièmes étages des professions de santé, que leurs
+#: caisses ne comptent que tous régimes confondus ; la section B des notaires
+#: et le RAAP au taux aménagé, comptés avec la CPRN et le RAAP.
+SANS_CHIFFRES: tuple[RegimeSansChiffre, ...] = (
+    RegimeSansChiffre("asv_auxiliaires_medicaux"),
+    RegimeSansChiffre("asv_chirurgiens_dentistes"),
+    RegimeSansChiffre("asv_sages_femmes"),
+    RegimeSansChiffre("asv_directeurs_laboratoire"),
+    RegimeSansChiffre("cprn_section_b"),
+    RegimeSansChiffre("ircec_raap_taux_amenage"),
 )
 
 
@@ -372,6 +398,8 @@ def lire(racine: Path) -> dict[str, dict]:
         caisses[regime.ident] = _fiche_de_la_ccss(regime, regimes)
     for propre in PROPRES:
         caisses[propre.ident] = _fiche_de_sa_caisse(propre, regimes)
+    for sans in SANS_CHIFFRES:
+        caisses[sans.ident] = _fiche_sans_chiffre()
     drees = _series_drees(regimes / "effectifs_retraites.csv")
     for complementaire in COMPLEMENTAIRES:
         caisses[complementaire.ident] = _fiche_de_la_complementaire(
@@ -457,6 +485,16 @@ def _fiche_de_sa_caisse(regime: RegimePropre, regimes: Path) -> dict:
         "point": None,
         "source": fin["source"],
         "annee": derniere,
+    }
+
+
+def _fiche_sans_chiffre() -> dict:
+    """La fiche d'un régime dont aucun effectif n'est publié à part : rien
+    d'inventé, tout vide."""
+    return {
+        "cotisants": None, "retraites": None, "demographie": None, "comptes": None,
+        "financement": None, "reserves": None, "historique_reserves": None,
+        "point": None, "source": None, "annee": None,
     }
 
 
@@ -598,7 +636,8 @@ def retraites_des_organismes(racine: Path) -> dict[str, dict]:
 
 
 #: Les champs du bloc ``caisse`` que le portage nomme autrement.
-NOMS_DU_PORTAGE = {"gere_par": "gerePar", "cotisants_manquent": "cotisantsManquent"}
+NOMS_DU_PORTAGE = {"gere_par": "gerePar", "cotisants_manquent": "cotisantsManquent",
+                   "effectifs_manquent": "effectifsManquent"}
 
 
 def bulles(racine: Path) -> dict[str, dict]:

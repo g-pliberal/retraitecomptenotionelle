@@ -94,11 +94,11 @@ def test_le_portage_ne_porte_plus_aucune_bulle():
     assert "TEXTES_DES_CAISSES" not in pages
 
 
-def test_les_46_bulles_sont_dans_les_fiches_de_leur_regime():
+def test_les_53_bulles_sont_dans_les_fiches_de_leur_regime():
     lues = bulles(DONNEES)
-    assert len(lues) == 46
+    assert len(lues) == 53
     assert list(lues)[:3] == ["cnav", "agirc_arrco", "fpe"]
-    assert len({b["rang"] for b in lues.values()}) == 46
+    assert len({b["rang"] for b in lues.values()}) == 53
     cnav = fiche_de_regime(DONNEES, "regime_general")["caisse"]
     assert cnav["ident"] == "cnav"
     assert cnav["gere_par"] == "la Cnav"

@@ -325,3 +325,37 @@ servi:
       de leur tranche (avant 1995, de 1995 à 2005 : fiche
       `asv_chirurgiens_dentistes_valeur_de_service`, que la liquidation
       nomme par `valeur_par_tranche`).
+caisse:
+  ident: asv_chirurgiens_dentistes
+  rang: 432
+  famille: Indépendants et libéraux
+  court: PCV des dentistes
+  nom: Le troisième étage des chirurgiens-dentistes conventionnés (PCV, CARCDSF)
+  gere_par: CARCDSF
+  pour: >-
+    Les chirurgiens-dentistes libéraux conventionnés, en plus de leur base et
+    de leur complémentaire.
+  mode: points
+  droits: >-
+    Des points : dix par an pour le forfait, 1 648,76 € à la charge du
+    dentiste en 2025, et jusqu'à 1,93 de plus pour l'ajustement sur le
+    revenu.
+  calcul: >-
+    Pension = points × valeur de service, 28,5747 € en 2025 pour les points
+    acquis depuis 2006 ; moins 1,25 % par trimestre manquant avant 67 ans.
+  argent: >-
+    Les cotisations des dentistes ; l'assurance maladie paie les deux tiers
+    du forfait et la moitié de l'ajustement (guide de la CNAVPL, 2025).
+  effectifs_manquent: >-
+    Source cherchée : les PCV comptées à part par la CARCDSF, dont les
+    « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes
+    confondus 41 200 dentistes cotisants et 25 300 retraités.
+  decide: >-
+    Le gouvernement, par décret : le n° 2007-458 du 25 mars 2007 fixe le
+    forfait, l'ajustement et la valeur du point.
+  fait: >-
+    Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus
+    grande part de la cotisation.
+  textes:
+    - {reference: "décret n° 78-283 du 28 février 1978 : le régime rendu obligatoire", id: LEGITEXT000006062837}
+    - {reference: "décret n° 2007-458 du 25 mars 2007 : forfait, ajustement, valeur de service", id: LEGIARTI000006261863}

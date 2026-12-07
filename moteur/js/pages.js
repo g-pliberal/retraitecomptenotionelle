@@ -3439,6 +3439,7 @@ function parts(part) {
 
 /** Les petits personnages : cotisants pour un retraité, ou l'inverse. */
 function personnagesDeLaCaisse(ident, c, t) {
+  if (c.retraites === null) return effectifsInconnus(t);
   if (c.cotisants === null) return cotisantsInconnus(t, c);
   if (!c.cotisants) return personneNePaie(c);
   const rapport = c.cotisants / c.retraites;
@@ -3505,6 +3506,16 @@ function cotisantsInconnus(t, c) {
     + `${c.annee}. ${t.cotisantsManquent || ""}</p>`;
 }
 
+/**
+ * Un régime dont aucun rapport ne compte à part ni les cotisants ni les
+ * retraités (7 décembre 2026) : la fiche le dit, et nomme la source cherchée.
+ */
+function effectifsInconnus(t) {
+  return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants et ses retraités ne "
+    + "sont pas publiés à part</p>"
+    + `<p class="caisse-note">${t.effectifsManquent || ""}</p>`;
+}
+
 /** Le billet de 100 € : d'où vient l'argent de la caisse. */
 function billetDeLaCaisse(c) {
   const postes = POSTES_FINANCEMENT
@@ -3558,6 +3569,8 @@ const SOURCE_DES_EFFECTIFS = {
     + "annuel 2021 du COSR de Polynésie française, d'après la CPS : le dernier "
     + "en ligne. Source cherchée pour 2021 et après : les rapports annuels de "
     + "la CPS.",
+  PAP: "Cotisants et pensionnés, au projet annuel de performances de la "
+    + "mission « Régimes sociaux et de retraite » du PLF 2026.",
   DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
     + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
     + "loi affilie les mêmes personnes aux deux régimes.",
@@ -3682,7 +3695,7 @@ function ficheDeLaCaisse(ident, c, t) {
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
     + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
     + question(6, "Combien de cotisants et de retraités, d'année en année",
-      demographieDeLaCaisse(c))
+      c.retraites === null ? `<p>${t.effectifsManquent || ""}</p>` : demographieDeLaCaisse(c))
     + question(7, "Combien elle encaisse et dépense, d'année en année",
       c.comptes ? comptesDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.comptes}</p>`)
     + textesDeLaCaisse(t), `caisse-${ident}`);
@@ -3721,22 +3734,24 @@ function caissesDeRetraite(contexte) {
   // L'ordre de la page est celui du texte, par famille, et non celui du
   // paquet, dont les clés sont rangées par ordre alphabétique.
   const idents = Object.keys(TEXTE).filter((ident) => ident in donnees);
-  const plusGrande = Math.max(...idents.map((ident) => donnees[ident].retraites));
+  // Un régime sans effectif publié a sa bulle, à la plus petite taille.
+  const plusGrande = Math.max(...idents.map((ident) => donnees[ident].retraites || 0));
   const familles = [...new Set(idents.map((ident) => TEXTE[ident].famille))];
   const carte = familles.map((famille) => {
     const bulles = idents.filter((ident) => TEXTE[ident].famille === famille)
       .map((ident) => {
         const c = donnees[ident];
-        const diametre = Math.max(5.2, Math.sqrt(c.retraites / plusGrande) * 9.5);
+        const diametre = Math.max(5.2, Math.sqrt((c.retraites || 0) / plusGrande) * 9.5);
         // Sous mille, le compte exact : « 0 k » effaçait la Comédie-Française.
-        const effectif = c.retraites >= 1e6 ? `${g.nombre(c.retraites / 1e6, 1)} M`
+        const effectif = c.retraites === null ? null : c.retraites >= 1e6 ? `${g.nombre(c.retraites / 1e6, 1)} M`
           : c.retraites >= 1e3 ? `${g.nombre(c.retraites / 1e3, 0)} k`
             : g.nombre(c.retraites, 0);
         return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
           + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
           + `data-regime="${TEXTE[ident].regime}">`
-          + `${TEXTE[ident].court}<small>${effectif} retraités</small>`
+          + `${TEXTE[ident].court}<small>${effectif === null ? "effectifs ?"
+            : `${effectif} retraités`}</small>`
           + `<small class="gere-par">géré par ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
               contexte.paquet.gestionnaires || {}))}</small></a></li>`;

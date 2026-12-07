@@ -320,3 +320,37 @@ servi:
       d'avant 2006 ont la valeur de leur tranche d'années (fiche
       `asv_auxiliaires_medicaux_valeur_de_service`, que la liquidation
       nomme par `valeur_par_tranche`).
+caisse:
+  ident: asv_auxiliaires_medicaux
+  rang: 431
+  famille: Indépendants et libéraux
+  court: PCV des auxiliaires médicaux
+  nom: Le troisième étage des auxiliaires médicaux conventionnés (PCV, CARPIMKO)
+  gere_par: CARPIMKO
+  pour: >-
+    Les infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes
+    et orthoptistes libéraux conventionnés, en plus de leur base et de leur
+    complémentaire.
+  mode: points
+  droits: >-
+    Des points : 24,5 par an pour le forfait, 222 € à la charge de
+    l'auxiliaire en 2025, et d'autres pour l'ajustement de 0,40 % du revenu.
+  calcul: >-
+    Pension = points × valeur de service, revalorisée sur les prix depuis
+    2010.
+  argent: >-
+    Les cotisations des auxiliaires ; l'assurance maladie paie les deux tiers
+    du forfait et 60 % de l'ajustement (guide de la CNAVPL, 2025).
+  effectifs_manquent: >-
+    Source cherchée : un rapport d'activité de la CARPIMKO plus récent que
+    celui de 2021, qui ne compte que les retraités de la caisse, tous régimes
+    confondus (75 751 droits propres fin 2021), ou une demande à la caisse.
+  decide: >-
+    Le gouvernement, par décret : le n° 2008-1044 du 10 octobre 2008 fixe le
+    forfait, l'ajustement et les points.
+  fait: >-
+    Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus
+    grande part de la cotisation.
+  textes:
+    - {reference: "décret n° 75-891 du 23 septembre 1975 : le régime rendu obligatoire", id: LEGITEXT000006062390}
+    - {reference: "décret n° 2008-1044 du 10 octobre 2008 : forfait, ajustement, points", id: LEGIARTI000019600602}

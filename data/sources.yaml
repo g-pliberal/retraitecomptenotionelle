@@ -1060,6 +1060,21 @@ institutions:
           de la CARCDSF (chiffres clés 2025) et de la CAVP (chiffres clés 2025)
           ne comptent pas les allocataires de leur ASV à part.
 
+      - id: pap_2026_regimes_sociaux_retraite
+        titre: >-
+          Projet annuel de performances de la mission « Régimes sociaux et de
+          retraite », annexe au projet de loi de finances pour 2026 : les
+          cotisants et les pensionnés du régime d'allocation viagère des
+          gérants de débits de tabac
+        url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088020/file/PAP2026_BG_Regimes_sociaux_retraite_RB.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Programme 195, action 08, « Caractéristiques du régime » (p. 61) :
+          25 078 cotisants et 37 696 pensionnés en 2022, ratio de 0,67. Voulu
+          pour la page des caisses le 7 décembre 2026 (action 193).
+
       - id: cosr_polynesie_rapport_2021
         titre: >-
           Rapport public annuel 2021 du Conseil d'orientation et de suivi des

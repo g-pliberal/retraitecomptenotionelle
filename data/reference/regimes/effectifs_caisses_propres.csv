@@ -3,7 +3,8 @@
 #            cafat_rapport_activite_2025 (régime retraite de la CAFAT),
 #            senat_avis_609_2025_mayotte (CSSM),
 #            carmf_rapports_asv (ASV des médecins),
-#            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B)
+#            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B),
+#            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -49,6 +50,13 @@
 #    rapport plus récent n'a été trouvé en ligne le 7 décembre 2026 : ni sur
 #    cps.pf, ni sur le site de l'ARASS (action 193). Ses réserves ne sont
 #    pas ici.
+# 3 quater. LES GÉRANTS DE DÉBITS DE TABAC (RAVGDT) sont comptés au projet
+#    annuel de performances de la mission « Régimes sociaux et de retraite »
+#    du PLF 2026, action 08 du programme 195 (p. 61) : « En 2022, le régime
+#    comptait 25 078 cotisants et 37 696 pensionnés, soit un ratio
+#    démographique cotisants/retraités de 0,67. » Une seule année : la Caisse
+#    des dépôts, qui le gère, ne publie pas ses effectifs dans son rapport
+#    annuel 2024 ; les PAP d'avant restent à lire. Ses réserves ne sont pas ici.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -109,3 +117,4 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2018,cps_polynesie_tranche_b,38493,12902,CPS,,
 2019,cps_polynesie_tranche_b,39601,13975,CPS,,
 2020,cps_polynesie_tranche_b,37024,13954,CPS,,
+2022,gerants_debits_tabac,25078,37696,PAP,,

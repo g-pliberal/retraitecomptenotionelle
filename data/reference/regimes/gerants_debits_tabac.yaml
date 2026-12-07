@@ -231,3 +231,33 @@ servi:
       courants. La révision du 1er juillet 2027 n'est pas publiée : la dernière valeur suit
       les prix au-delà de 2026 (hypothèse). Elle sert les points comptés depuis l'exercice
       2005 (fiche ravgdt_allocation_viagere), et ceux d'avant, comptés à sa forme.
+caisse:
+  ident: gerants_debits_tabac
+  rang: 375
+  famille: Régimes spéciaux
+  court: Buralistes
+  nom: L'allocation viagère des gérants de débits de tabac (RAVGDT)
+  pour: >-
+    Les gérants de débits de tabac, sur les remises que leur vaut la vente
+    des tabacs, en plus du régime des commerçants.
+  mode: points
+  droits: >-
+    Des points, achetés par la cotisation sur les remises : 4,94 € le point
+    au 1er janvier 2026.
+  calcul: >-
+    Allocation = points × valeur de service, 2,42 € au 1er juillet 2025, à
+    taux plein à 65 ans.
+  argent: >-
+    Les cotisations des gérants, et pour les deux tiers une part du droit
+    d'accise sur les tabacs ; depuis la loi de finances pour 2025, une
+    subvention de l'État qui la remplace, 71,4 millions d'euros en 2026
+    (projet annuel de performances du PLF 2026).
+  decide: >-
+    Le gouvernement, par décret ; le ministre fixe chaque année le prix et
+    la valeur du point.
+  fait: >-
+    Un buraliste qui cotise pour un et demi qui touchent : {cotisants}
+    cotisants pour {retraites} pensionnés en {annee}.
+  textes:
+    - {reference: "décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère", id: LEGIARTI000006774753}
+    - {reference: "arrêté du 13 novembre 1963 : les remises, les points, leur valeur", id: LEGIARTI000006787842}
