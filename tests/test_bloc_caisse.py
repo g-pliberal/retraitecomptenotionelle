@@ -1,0 +1,83 @@
+"""Le bloc ``caisse`` d'un fichier de régime : la bulle de « Les caisses ».
+
+Décidé par le propriétaire le 7 décembre 2026 (action 196, étude « une fiche
+unique par régime ») : ce que la page « Les caisses » dit d'une caisse s'écrit
+dans le fichier de son régime principal, à côté de ses règles, et non plus dans
+``moteur/js/pages.js``. Les chiffres de la caisse restent dans leurs tableaux
+annuels ; le calcul ne lit pas ce bloc. La RATP migre la première, en pilote :
+sa bulle est celle que la page montrait le 7 décembre 2026, mot pour mot.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from retraite_notionnelle.donnees.caisses_du_site import bulles
+from retraite_notionnelle.donnees.regimes import fiche_de_regime, fichiers_de_regimes
+from retraite_notionnelle.web.site import disponible, rendre
+
+RACINE = Path(__file__).resolve().parents[1]
+DONNEES = RACINE / "data"
+
+
+def test_la_ratp_porte_sa_bulle_dans_sa_fiche():
+    caisse = fiche_de_regime(DONNEES, "ratp")["caisse"]
+    assert caisse["ident"] == "ratp"
+    assert caisse["court"] == "RATP"
+    assert caisse["nom"] == "La caisse de la RATP"
+    assert caisse["famille"] == "Régimes spéciaux"
+    assert caisse["pour"] == "Les agents embauchés avant septembre 2023."
+    assert [t["id"] for t in caisse["textes"]] == [
+        "LEGIARTI000048031379", "JORFTEXT000047445077"]
+
+
+def test_la_bulle_de_la_ratp_n_est_plus_recopiee_dans_le_portage():
+    pages = (RACINE / "moteur" / "js" / "pages.js").read_text(encoding="utf-8")
+    assert not re.search(r"^  ratp: [{\[]$", pages, re.M)
+
+
+def _depot(tmp_path: Path, caisse: dict) -> Path:
+    dossier = tmp_path / "reference" / "regimes"
+    dossier.mkdir(parents=True)
+    fiche = {"code": "essai", "inventaire": {"couverture": "hors_champ"}, "caisse": caisse}
+    (dossier / "essai.yaml").write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
+    return tmp_path
+
+
+def test_un_champ_inconnu_du_bloc_caisse_est_refuse(tmp_path):
+    racine = _depot(tmp_path, {"ident": "essai", "rang": 10, "couleur": "rouge"})
+    with pytest.raises(ValueError, match="champs inconnus dans `caisse`"):
+        fichiers_de_regimes(racine)
+
+
+def test_les_bulles_se_lisent_dans_les_fiches_rangees_par_rang():
+    lues = bulles(DONNEES)
+    assert lues["ratp"]["regime"] == "ratp"
+    assert lues["ratp"]["nom"] == "La caisse de la RATP"
+    assert lues["ratp"]["textes"][1] == [
+        "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés "
+        "du 1er septembre 2023", "JORFTEXT000047445077"]
+    rangs = [b["rang"] for b in lues.values()]
+    assert rangs == sorted(rangs)
+
+
+def test_le_paquet_porte_les_bulles():
+    paquet = json.loads((RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
+    assert paquet["bulles_des_caisses"] == bulles(DONNEES)
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_ratp_garde_sa_place_et_son_texte_sur_la_page():
+    _, corps = rendre("/caisses")
+    ordre = re.findall(r'data-vers="caisse-(\w+)"', corps)
+    assert ordre.index("sncf") + 1 == ordre.index("ratp") == ordre.index("cnieg") - 1
+    ratp = corps[corps.index('id="caisse-ratp"'):corps.index('id="caisse-cnieg"')]
+    ratp = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", ratp))
+    assert "La caisse de la RATP" in ratp
+    assert "Les agents embauchés avant septembre 2023." in ratp
+    assert "Fermée aux embauchés depuis septembre 2023" in ratp
+    assert "R. 711-1" in ratp

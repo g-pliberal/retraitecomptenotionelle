@@ -3082,6 +3082,9 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         # La page « Les caisses » (action 193) : effectifs, financement,
         # réserves et point de chaque grande caisse.
         "caisses": caisses_du_site.lire(DONNEES),
+        # Le texte de leurs bulles, lu dans le bloc `caisse` de chaque fichier
+        # de régime (action 196).
+        "bulles_des_caisses": caisses_du_site.bulles(DONNEES),
         "distribution_pensions": _distribution_pensions(),
         "patrimoine_menages": _patrimoine_menages(),
         "distribution_pensions_sexes": _distribution_pensions_sexes(),

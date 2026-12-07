@@ -595,3 +595,32 @@ def retraites_des_organismes(racine: Path) -> dict[str, dict]:
             "source": "CNAVPL",
         }
     return lus
+
+
+#: Les champs du bloc ``caisse`` que le portage nomme autrement.
+NOMS_DU_PORTAGE = {"gere_par": "gerePar", "cotisants_manquent": "cotisantsManquent"}
+
+
+def bulles(racine: Path) -> dict[str, dict]:
+    """Le texte de chaque bulle de la page, lu dans le bloc ``caisse`` du
+    fichier de son régime (action 196), rangé par ``rang``.
+
+    Chaque bulle nomme son régime, le fichier qui la porte ; ses textes sont
+    rendus en paires « référence, identifiant », comme le portage les cite.
+    """
+    from .regimes import fichiers_de_regimes
+
+    lues = []
+    for _, fiche in fichiers_de_regimes(racine):
+        caisse = fiche.get("caisse")
+        if not caisse:
+            continue
+        bulle = {"regime": fiche["code"]}
+        for champ, valeur in caisse.items():
+            if champ == "ident":
+                continue
+            if champ == "textes":
+                valeur = [[t["reference"], t.get("id")] for t in valeur]
+            bulle[NOMS_DU_PORTAGE.get(champ, champ)] = valeur
+        lues.append((caisse["rang"], caisse["ident"], bulle))
+    return {ident: bulle for _, ident, bulle in sorted(lues, key=lambda l: l[0])}

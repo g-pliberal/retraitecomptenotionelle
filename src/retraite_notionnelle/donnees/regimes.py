@@ -2342,6 +2342,14 @@ FICHIERS_HORS_REGIMES = ("inventaire.yaml", "pivots.yaml",
 CHAMPS_DE_L_INVENTAIRE = ("section", "rang", "nom", "population", "gestionnaire",
                           "couverture", "statuts", "textes", "manque", "raison_hors_champ")
 
+#: Les champs du bloc ``caisse`` d'un fichier de régime : la bulle de la page
+#: « Les caisses », que le calcul ne lit pas (action 196, décision du
+#: propriétaire du 7 décembre 2026). ``ident`` est l'adresse de la fiche sur la
+#: page, ``rang`` sa place, de dix en dix ; ``textes``, ceux qu'elle cite.
+CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "court", "nom", "gere_par", "pour",
+                       "mode", "droits", "calcul", "argent", "reserves",
+                       "cotisants_manquent", "decide", "fait", "textes")
+
 #: Les interrupteurs d'une période, et ce qu'ils valent quand elle n'en pose
 #: pas. Un interrupteur choisit une règle au lieu de porter un paramètre ; il ne
 #: prend pas de valeur, il RENVOIE à la fiche de ``data/reference/regles/`` qui
@@ -2464,6 +2472,11 @@ def fichiers_de_regimes(racine: Path) -> tuple[tuple[Path, dict], ...]:
         if inconnus:
             raise ValueError(
                 f"{chemin.name} : champs inconnus dans `inventaire` : {sorted(inconnus)}")
+        caisse = fiche.get("caisse", {})
+        inconnus = set(caisse) - set(CHAMPS_DE_LA_CAISSE)
+        if inconnus:
+            raise ValueError(
+                f"{chemin.name} : champs inconnus dans `caisse` : {sorted(inconnus)}")
         calcule = ligne.get("couverture") in COUVERTURES_CALCULEES
         if calcule != ("liquidation" in fiche):
             raise ValueError(

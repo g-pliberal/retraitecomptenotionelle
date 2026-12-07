@@ -3773,17 +3773,7 @@ const TEXTE_DES_CAISSES = {
     fait: (c) => "Fermée aux embauchés depuis 2020. Sur 100 € de pension, "
       + `${parts(c.financement.etat)} € viennent de l'État.`,
   },
-  ratp: {
-    regime: "ratp",
-    famille: "Régimes spéciaux", court: "RATP", nom: "La caisse de la RATP",
-    pour: "Les agents embauchés avant septembre 2023.",
-    mode: "trimestres", droits: "Des trimestres de service.",
-    calcul: "Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ "
-      + "trimestres exigés).",
-    decide: "Le gouvernement, par décret.",
-    fait: () => "Fermée aux embauchés depuis septembre 2023 : ils cotisent au "
-      + "régime général et à l'Agirc-Arrco.",
-  },
+
   cnieg: {
     regime: "ieg",
     famille: "Régimes spéciaux", court: "Énergie",
@@ -4201,10 +4191,7 @@ const TEXTES_DES_CAISSES = {
     ["décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", "JORFTEXT000019107455"],
     ["loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", null],
   ],
-  ratp: [
-    ["code de la sécurité sociale, R. 711-1 : les régimes spéciaux", "LEGIARTI000048031379"],
-    ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
-  ],
+
   cnieg: [
     ["loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement", "JORFTEXT000000787077"],
     ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
@@ -4290,10 +4277,22 @@ const TEXTES_DES_CAISSES = {
   ],
 };
 
+/**
+ * Le texte de chaque bulle, rangé par `rang` : celles que les fiches de régime
+ * portent dans leur bloc `caisse` (paquet `bulles_des_caisses`, action 196),
+ * et celles que le portage porte encore, de dix en dix dans son ordre.
+ */
+function textesDesCaisses(paquet) {
+  const ici = Object.entries(TEXTE_DES_CAISSES).map(([ident, t], i) =>
+    [ident, { ...t, rang: 10 * (i + 1), textes: TEXTES_DES_CAISSES[ident] || [] }]);
+  const desFiches = Object.entries(paquet.bulles_des_caisses || {}).map(([ident, b]) =>
+    [ident, { ...b, fait: () => b.fait }]);
+  return Object.fromEntries([...ici, ...desFiches].sort(([, a], [, b]) => a.rang - b.rang));
+}
+
 /** Les textes d'une fiche, chacun lié à Légifrance quand il y est. */
-function textesDeLaCaisse(ident) {
-  const textes = (TEXTES_DES_CAISSES[ident] || [])
-    .map(([reference, id]) => ({ reference, id }));
+function textesDeLaCaisse(t) {
+  const textes = t.textes.map(([reference, id]) => ({ reference, id }));
   return `<p class="caisse-textes"><b>Les textes</b> ${textesDuRegime(textes)
     .split("<br>").join(" ; ")}.</p>`;
 }
@@ -4304,8 +4303,8 @@ function parts(part) {
 }
 
 /** Les petits personnages : cotisants pour un retraité, ou l'inverse. */
-function personnagesDeLaCaisse(ident, c) {
-  if (c.cotisants === null) return cotisantsInconnus(ident, c);
+function personnagesDeLaCaisse(ident, c, t) {
+  if (c.cotisants === null) return cotisantsInconnus(t, c);
   if (!c.cotisants) return personneNePaie(c);
   const rapport = c.cotisants / c.retraites;
   const figure = (x, classe, part, rang) => {
@@ -4364,11 +4363,11 @@ function personneNePaie(c) {
  * Une caisse qui ne publie pas ses cotisants (7 décembre 2026) : pas de
  * rapport inventé, les retraités seuls, et la source qui les donnerait.
  */
-function cotisantsInconnus(ident, c) {
+function cotisantsInconnus(t, c) {
   return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants ne sont pas "
     + "publiés</p>"
     + `<p class="caisse-note">${g.nombre(c.retraites, 0)} retraités en `
-    + `${c.annee}. ${TEXTE_DES_CAISSES[ident].cotisantsManquent || ""}</p>`;
+    + `${c.annee}. ${t.cotisantsManquent || ""}</p>`;
 }
 
 /** Le billet de 100 € : d'où vient l'argent de la caisse. */
@@ -4522,8 +4521,7 @@ const PAS_ENCORE_RELEVE = {
     + "ne les publie pas pour ce régime.",
 };
 
-function ficheDeLaCaisse(ident, c) {
-  const t = TEXTE_DES_CAISSES[ident];
+function ficheDeLaCaisse(ident, c, t) {
   const duCor = (c.source || "COR") === "COR";
   const pasDeReserves = c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
     : PAS_ENCORE_RELEVE.reservesHorsCor;
@@ -4537,7 +4535,7 @@ function ficheDeLaCaisse(ident, c) {
   const question = (rang, titre, corps) => `<div class="caisse-question">`
     + `<h3><span>${rang}</span>${titre}</h3>${corps}</div>`;
   return g.depliant(t.nom, `<p class="caisse-pour">${t.pour}</p>`
-    + question(1, "Qui paie pour qui ?", personnagesDeLaCaisse(ident, c))
+    + question(1, "Qui paie pour qui ?", personnagesDeLaCaisse(ident, c, t))
     + question(2, "Comment on gagne des droits",
       `<p class="caisse-mode">Compte en <b>${t.mode}</b></p><p>${t.droits}</p>`)
     + question(3, "Comment la pension est calculée",
@@ -4552,7 +4550,7 @@ function ficheDeLaCaisse(ident, c) {
       demographieDeLaCaisse(c))
     + question(7, "Combien elle encaisse et dépense, d'année en année",
       c.comptes ? comptesDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.comptes}</p>`)
-    + textesDeLaCaisse(ident), `caisse-${ident}`);
+    + textesDeLaCaisse(t), `caisse-${ident}`);
 }
 
 /**
@@ -4584,13 +4582,14 @@ function caisseDuRegime(code, inventaire, gestionnaires) {
 
 function caissesDeRetraite(contexte) {
   const donnees = contexte.paquet.caisses;
+  const TEXTE = textesDesCaisses(contexte.paquet);
   // L'ordre de la page est celui du texte, par famille, et non celui du
   // paquet, dont les clés sont rangées par ordre alphabétique.
-  const idents = Object.keys(TEXTE_DES_CAISSES).filter((ident) => ident in donnees);
+  const idents = Object.keys(TEXTE).filter((ident) => ident in donnees);
   const plusGrande = Math.max(...idents.map((ident) => donnees[ident].retraites));
-  const familles = [...new Set(idents.map((ident) => TEXTE_DES_CAISSES[ident].famille))];
+  const familles = [...new Set(idents.map((ident) => TEXTE[ident].famille))];
   const carte = familles.map((famille) => {
-    const bulles = idents.filter((ident) => TEXTE_DES_CAISSES[ident].famille === famille)
+    const bulles = idents.filter((ident) => TEXTE[ident].famille === famille)
       .map((ident) => {
         const c = donnees[ident];
         const diametre = Math.max(5.2, Math.sqrt(c.retraites / plusGrande) * 9.5);
@@ -4601,10 +4600,10 @@ function caissesDeRetraite(contexte) {
         return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
           + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
-          + `data-regime="${TEXTE_DES_CAISSES[ident].regime}">`
-          + `${TEXTE_DES_CAISSES[ident].court}<small>${effectif} retraités</small>`
-          + `<small class="gere-par">géré par ${echapper(TEXTE_DES_CAISSES[ident].gerePar
-            || caisseDuRegime(TEXTE_DES_CAISSES[ident].regime, contexte.paquet.inventaire,
+          + `data-regime="${TEXTE[ident].regime}">`
+          + `${TEXTE[ident].court}<small>${effectif} retraités</small>`
+          + `<small class="gere-par">géré par ${echapper(TEXTE[ident].gerePar
+            || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
               contexte.paquet.gestionnaires || {}))}</small></a></li>`;
       }).join("");
     return `<div class="famille-de-caisses"><h2>${famille}</h2><ul class="bulles">${bulles}</ul></div>`;
@@ -4613,7 +4612,7 @@ function caissesDeRetraite(contexte) {
   // (Gilles, 7 décembre 2026) : chacun en pastille, par famille de
   // l'inventaire, qui mène à sa ligne dans la liste des régimes.
   const inventaire = contexte.paquet.inventaire || [];
-  const enBulle = new Set(idents.map((ident) => TEXTE_DES_CAISSES[ident].regime));
+  const enBulle = new Set(idents.map((ident) => TEXTE[ident].regime));
   const vivants = inventaire.filter((l) => (l.extinction ?? null) === null
     && !(l.code in SANS_PENSION));
   const autres = vivants.filter((l) => !enBulle.has(l.code));
@@ -4653,7 +4652,7 @@ function caissesDeRetraite(contexte) {
     + 'data-vers="toutes-les-caisses-depliant">la liste de toutes les caisses</a>, '
     + "plus bas.",
   );
-  const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident])).join("\n");
+  const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident], TEXTE[ident])).join("\n");
   // Tous les régimes que les fiches recensent, et ce que le modèle en calcule :
   // la liste est fabriquée depuis l'inventaire du paquet, jamais recopiée.
   const regimes = inventaireSection(contexte.paquet.inventaire,

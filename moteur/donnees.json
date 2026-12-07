@@ -16955,6 +16955,22 @@ true
 "pib":2991056.0,
 "premiere_annee_projetee":2026
 },
+"bulles_des_caisses":{
+"ratp":{
+"calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
+"court":"RATP",
+"decide":"Le gouvernement, par décret.",
+"droits":"Des trimestres de service.",
+"fait":"Fermée aux embauchés depuis septembre 2023 : ils cotisent au régime général et à l'Agirc-Arrco.",
+"famille":"Régimes spéciaux",
+"mode":"trimestres",
+"nom":"La caisse de la RATP",
+"pour":"Les agents embauchés avant septembre 2023.",
+"rang":255,
+"regime":"ratp",
+"textes":[["code de la sécurité sociale, R. 711-1 : les régimes spéciaux","LEGIARTI000048031379"],["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"]]
+}
+},
 "caisses":{
 "agirc_arrco":{
 "annee":2024,

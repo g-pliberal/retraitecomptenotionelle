@@ -117,6 +117,31 @@ champs_regime:
   liquidation: "lignes datées au jour, cf. champs_periode : ce qui liquide une pension selon sa date d'effet"
   cotisation:  "lignes datées à l'année, une par tranche, cf. champs_periode : ce qui s'acquiert dans l'année"
   servi:       "lignes datées au jour, cf. champs_periode : ce qui vaut pour une pension en cours de service ; facultatif"
+  caisse:
+    description: >-
+      la bulle de la page « Les caisses », pour le régime principal d'une
+      caisse qui en a une (action 196, décision du propriétaire du 7 décembre
+      2026) : ce que la page dit de la caisse, que le calcul ne lit pas. Les
+      chiffres (cotisants, financement, réserves) restent dans leurs tableaux
+      annuels. Facultatif ; le chargeur refuse un champ qu'il ne connaît pas
+      (`CHAMPS_DE_LA_CAISSE`, donnees/regimes.py).
+    champs:
+      ident: "l'adresse de la fiche sur la page (`#caisse-<ident>`), qui peut différer du code du régime"
+      rang: "sa place sur la page, de dix en dix"
+      famille: "le titre du groupe de bulles où elle se range"
+      court: "le nom de la bulle"
+      nom: "le titre de la fiche"
+      gere_par: "la caisse que nomme la bulle, quand l'inventaire n'en donne pas un nom assez court ; facultatif"
+      pour: "qui elle couvre"
+      mode: "trimestres ou points"
+      droits: "comment on y gagne des droits"
+      calcul: "comment la pension se calcule"
+      argent: "d'où vient son argent, quand le COR ne le ventile pas ; facultatif"
+      reserves: "ses réserves, quand le COR ne les compte pas ; facultatif"
+      cotisants_manquent: "la source cherchée, quand la caisse ne publie pas ses cotisants ; facultatif"
+      decide: "qui décide"
+      fait: "ce qu'il faut en retenir"
+      textes: "les textes que la fiche cite, chacun `{reference, id}` (identifiant DILA, ou null)"
   inventaire:
     description: >-
       la ligne du régime dans l'inventaire de tous les régimes, calculés ou

@@ -29,6 +29,25 @@ inventaire:
   textes:
     - {reference: "loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)", id: null}
     - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570}
+# LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
+# que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
+caisse:
+  ident: ratp
+  rang: 255
+  famille: Régimes spéciaux
+  court: RATP
+  nom: La caisse de la RATP
+  pour: Les agents embauchés avant septembre 2023.
+  mode: trimestres
+  droits: Des trimestres de service.
+  calcul: Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).
+  decide: Le gouvernement, par décret.
+  fait: >-
+    Fermée aux embauchés depuis septembre 2023 : ils cotisent au régime général
+    et à l'Agirc-Arrco.
+  textes:
+    - {reference: "code de la sécurité sociale, R. 711-1 : les régimes spéciaux", id: LEGIARTI000048031379}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2008-637, article 25 (LEGIARTI000047910443) : 10 % pour
 # les trois premiers enfants et 5 % par enfant au-delà. Le règlement
