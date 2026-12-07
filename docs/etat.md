@@ -29,29 +29,29 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **73 sur 363** (242 exemples : 233 reproduits, 9 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **194 sur 363**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **73 sur 363**, par 1 142 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **73 sur 363**, par 1 143 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **270 sur 363**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **302 sur 363**, soit 1539 versions, dont 220 supposées ; le partage des versions se contrôle sur chacune.
+- Découpées en versions : **302 sur 363**, soit 1540 versions, dont 219 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1600**, dont 10 avec témoin et 12 au texte seul. 29 fausses (section 2), 1027 approchées, 402 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1601**, dont 10 avec témoin et 12 au texte seul. 29 fausses (section 2), 1028 approchées, 402 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
 | salariés du privé, régimes de base | 441 | 22 | 6 | 240 | 94 | 79 | 319 | 49 |
 | salariés du privé, complémentaires | 206 | 13 | 1 | 134 | 53 | 5 | 129 | 24 |
-| fonction publique | 326 | 13 | 17 | 185 | 93 | 18 | 233 | 37 |
+| fonction publique | 327 | 13 | 17 | 186 | 93 | 18 | 235 | 37 |
 | artisans, commerçants et autres non-salariés | 262 | 20 | 4 | 160 | 58 | 20 | 185 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 205 | 49 |
 | libéraux et avocats | 351 | 13 | 0 | 245 | 70 | 23 | 243 | 33 |
 | régimes spéciaux | 551 | 22 | 2 | 351 | 160 | 16 | 438 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1600 | 22 | 29 | 1027 | 402 | 120 | 1189 | 98 |
+| toute la carte | 1601 | 22 | 29 | 1028 | 402 | 120 | 1191 | 98 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1600 parties, 220 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1601 parties, 219 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **529 quantités sur 818** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -134,10 +134,10 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Statut | Rédactions |
 |---|---|
 | rattachées à une version | 2 558 |
-| sans effet | 181 |
-| à rattacher | 614 |
+| sans effet | 182 |
+| à rattacher | 616 |
 | à examiner | 6 137 |
-| sans statut | 9 039 |
+| sans statut | 9 036 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 33 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
 
@@ -615,7 +615,7 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 614 rédactions à rattacher à une version de la fiche qui les cite, 6 137 à examiner, et 9 039 sans statut, que le cliquet tient à 9 039 au plus. Les textes qui en ont le plus : `css` 4 625, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
+- **Les textes** : 616 rédactions à rattacher à une version de la fiche qui les cite, 6 137 à examiner, et 9 036 sans statut, que le cliquet tient à 9 036 au plus. Les textes qui en ont le plus : `css` 4 625, `decret_46_2769` 938, `rural` 831, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.
