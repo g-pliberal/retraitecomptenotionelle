@@ -3862,6 +3862,55 @@ const TEXTE_DES_CAISSES = {
     fait: () => "Machinistes, électriciens, régisseurs et pompiers ouvrent "
       + "leur droit à 57 ans, cinq ans avant les autres.",
   },
+  // Les régimes fermés (7 décembre 2026) : plus aucun cotisant ; `argent` dit
+  // qui paie leurs pensions, à la place du billet de 100 €.
+  seita: {
+    regime: "seita",
+    famille: "Régimes spéciaux", court: "Ex-SEITA",
+    nom: "Le régime du personnel de l'ex-SEITA",
+    pour: "Le personnel des tabacs et allumettes recruté avant 1981 ; fermé "
+      + "depuis, il ne fait plus que payer des pensions.",
+    mode: "annuités", droits: "Des années de service, jusqu'en 1981 pour les "
+      + "derniers entrés.",
+    calcul: "Pension = traitement de base × 2 % par année de service, 75 % "
+      + "au plus ; 10 % de plus pour trois enfants élevés.",
+    decide: "Le gouvernement, par décret ; l'APC liquide et paie pour l'État.",
+    argent: "Plus aucune cotisation : l'État paie les pensions sur son "
+      + "budget, au programme 195.",
+    fait: (c) => `Fermé aux recrutements en 1981 : aucun cotisant, `
+      + `${g.nombre(c.retraites, 0)} pensions en ${c.annee}, que l'État paie.`,
+  },
+  regies_ferroviaires_outre_mer: {
+    regime: "regies_ferroviaires_outre_mer", gerePar: "l'État",
+    famille: "Régimes spéciaux", court: "Chemins de fer d'outre-mer",
+    nom: "La caisse des régies ferroviaires d'outre-mer",
+    pour: "Les anciens agents des chemins de fer coloniaux et d'Afrique du "
+      + "Nord, fermée aux indépendances.",
+    mode: "annuités", droits: "Des années de service, avant 1962.",
+    calcul: "Selon le règlement de la caisse, que le Journal officiel ne "
+      + "publie pas.",
+    decide: "L'État, qui gère la caisse depuis 1993.",
+    argent: "Plus aucune cotisation : la Cnav équilibre ses comptes depuis "
+      + "2025.",
+    fait: (c) => `Ses pensionnés s'éteignent : ${g.nombre(c.demographie.retraites[0], 0)} `
+      + `en ${c.demographie.annees[0]}, ${g.nombre(c.retraites, 0)} en ${c.annee}.`,
+  },
+  chemin_fer_franco_ethiopien: {
+    regime: "chemin_fer_franco_ethiopien",
+    famille: "Régimes spéciaux", court: "Chemin de fer franco-éthiopien",
+    nom: "La caisse du chemin de fer franco-éthiopien (CRCFE)",
+    pour: "Les anciens agents français de la ligne Djibouti - Addis-Abeba, "
+      + "et leurs veuves.",
+    mode: "annuités", droits: "Des années de service à la compagnie, avant "
+      + "1977.",
+    calcul: "Selon le règlement de la compagnie figé au 12 juillet 1977 ; "
+      + "seules des réversions se liquident encore.",
+    decide: "L'État ; la Caisse des dépôts gère pour lui.",
+    argent: "Plus aucune cotisation : l'État paie les pensions sur son "
+      + "budget, depuis la loi du 12 juillet 1977.",
+    fait: (c) => `${g.nombre(c.retraites, 0)} pensionnés en ${c.annee} : `
+      + "seules des réversions se liquident encore.",
+  },
 };
 
 /**
@@ -3998,6 +4047,17 @@ const TEXTES_DES_CAISSES = {
     ["décret n° 68-960 du 11 octobre 1968, article 51 : l'âge d'ouverture du droit", "LEGIARTI000029134323"],
     ["décret n° 68-960 du 11 octobre 1968, article 12 : la durée exigée", "LEGIARTI000029134341"],
   ],
+  seita: [
+    ["décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus", "LEGIARTI000006324645"],
+    ["loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste", "LEGIARTI000006302124"],
+  ],
+  regies_ferroviaires_outre_mer: [
+    ["décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État", "JORFTEXT000000332371"],
+    ["code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime", "LEGIARTI000048701250"],
+  ],
+  chemin_fer_franco_ethiopien: [
+    ["loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français", "JORFTEXT000000704674"],
+  ],
 };
 
 /** Les textes d'une fiche, chacun lié à Légifrance quand il y est. */
@@ -4015,6 +4075,7 @@ function parts(part) {
 
 /** Les petits personnages : cotisants pour un retraité, ou l'inverse. */
 function personnagesDeLaCaisse(ident, c) {
+  if (!c.cotisants) return personneNePaie(c);
   const rapport = c.cotisants / c.retraites;
   const figure = (x, classe, part, rang) => {
     const corps = `<circle cx="${x}" cy="14" r="9"/>`
@@ -4048,6 +4109,24 @@ function personnagesDeLaCaisse(ident, c) {
     + `${actifs}<text x="${xPour}" y="40">pour</text>${retraites}</svg>`
     + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} cotisants, `
     + `${g.nombre(c.retraites, 0)} retraités en ${c.annee || 2024}.</p>`;
+}
+
+/**
+ * Un régime fermé n'a plus de cotisant (7 décembre 2026) : pas de rapport à
+ * dessiner, des retraités seuls, qu'un autre paie.
+ */
+function personneNePaie(c) {
+  const corps = (x) => `<g class="retraite"><circle cx="${x}" cy="14" r="9"/>`
+    + `<rect x="${x - 12}" y="26" width="24" height="32" rx="10"/></g>`;
+  const n = Math.min(Math.max(Math.round(c.retraites), 1), 8);
+  let dessin = "";
+  for (let k = 0; k < n; k += 1) dessin += corps(20 + k * 30);
+  return `<p class="caisse-chiffre">0</p><p>aucun cotisant : ses retraités `
+    + "sont payés par d'autres</p>"
+    + `<svg class="caisse-gens" viewBox="0 0 ${Math.max(20 + n * 30, 200)} 60" `
+    + `aria-hidden="true">${dessin}</svg>`
+    + `<p class="caisse-note">Aucun cotisant, ${g.nombre(c.retraites, 0)} `
+    + `retraités en ${c.annee || 2024}.</p>`;
 }
 
 /** Le billet de 100 € : d'où vient l'argent de la caisse. */
@@ -4090,8 +4169,10 @@ function demographieDeLaCaisse(c) {
   if (!d || d.annees.length < 2) return "";
   const plusGrand = Math.max(...d.cotisants, ...d.retraites);
   const enMillions = plusGrand >= 2e6;
-  const echelle = enMillions ? 1e6 : 1e3;
-  const decimales = plusGrand / echelle < 20 ? 1 : 0;
+  // Sous mille, des personnes : en milliers, la CRCFE lisait « 0,0 ».
+  const enPersonnes = plusGrand < 1e3;
+  const echelle = enMillions ? 1e6 : enPersonnes ? 1 : 1e3;
+  const decimales = enPersonnes || plusGrand / echelle >= 20 ? 0 : 1;
   const series = [
     new g.Serie("Cotisants", d.cotisants.map((v) => v / echelle), "var(--actuel)"),
     new g.Serie("Retraités", d.retraites.map((v) => v / echelle), "var(--liberal)"),
@@ -4108,7 +4189,8 @@ function demographieDeLaCaisse(c) {
         + "Commission des comptes de la Sécurité sociale.</p>" : "";
   return source + g.graphique(
     `Cotisants et retraités, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
-    d.annees, series, enMillions ? "millions" : "milliers", false, decimales, true,
+    d.annees, series, enMillions ? "millions" : enPersonnes ? "personnes" : "milliers",
+    false, decimales, true,
     repere, repere ? "projection du COR" : "",
   );
 }
@@ -4186,7 +4268,8 @@ function ficheDeLaCaisse(ident, c) {
     + question(3, "Comment la pension est calculée",
       `<p>${t.calcul}</p>${c.point ? rendementDuPoint(c.point) : ""}`)
     + question(4, "D'où vient son argent, sur 100 €",
-      `${c.financement ? billetDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.financement}</p>`}`
+      `${c.financement ? billetDeLaCaisse(c)
+        : `<p>${t.argent || PAS_ENCORE_RELEVE.financement}</p>`}`
       + `<p>${reserves}</p>${reservesDeLaCaisse(c)}`)
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
     + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
@@ -4236,8 +4319,10 @@ function caissesDeRetraite(contexte) {
       .map((ident) => {
         const c = donnees[ident];
         const diametre = Math.max(5.2, Math.sqrt(c.retraites / plusGrande) * 9.5);
-        const effectif = c.retraites >= 1e6
-          ? `${g.nombre(c.retraites / 1e6, 1)} M` : `${g.nombre(c.retraites / 1e3, 0)} k`;
+        // Sous mille, le compte exact : « 0 k » effaçait la Comédie-Française.
+        const effectif = c.retraites >= 1e6 ? `${g.nombre(c.retraites / 1e6, 1)} M`
+          : c.retraites >= 1e3 ? `${g.nombre(c.retraites / 1e3, 0)} k`
+            : g.nombre(c.retraites, 0);
         return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
           + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}" `

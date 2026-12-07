@@ -42,6 +42,10 @@ from retraite_notionnelle.web.site import disponible, module, rendre
 DONNEES = Path(__file__).resolve().parents[1] / "data"
 
 
+#: Les régimes fermés, sans cotisant (7 décembre 2026).
+FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien")
+
+
 @pytest.fixture(scope="module")
 def caisses() -> dict:
     return lire(DONNEES)
@@ -95,7 +99,9 @@ def test_chaque_caisse_a_toutes_ses_donnees(caisses):
     assert list(caisses) == ([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
                              + [r.ident for r in CCSS])
     for ident, caisse in caisses.items():
-        assert caisse["cotisants"] > 0 and caisse["retraites"] > 0, ident
+        # Les régimes fermés n'ont plus de cotisant (7 décembre 2026).
+        assert caisse["cotisants"] > 0 or ident in FERMES, ident
+        assert caisse["retraites"] > 0, ident
     for c in CAISSES:
         assert caisses[c.ident]["source"] == "COR", c.ident
         assert 0.85 < sum(caisses[c.ident]["financement"].values()) < 1.12, c.ident
@@ -609,6 +615,9 @@ TEXTES_DES_FICHES = {
     "cavimac": ("L. 382-15",),
     "opera_de_paris": ("68-382",),
     "comedie_francaise": ("68-960",),
+    "seita": ("62-766", "84-603"),
+    "regies_ferroviaires_outre_mer": ("93-1150", "L. 134-3"),
+    "chemin_fer_franco_ethiopien": ("77-770",),
 }
 
 
@@ -657,6 +666,11 @@ CAISSE_DE_CHAQUE_BULLE = {
     # Caisse des dépôts gère pour l'État, et quatre caisses à elles.
     "fspoeie": "la Caisse des dépôts", "crpn": "CRPN", "cavimac": "CAVIMAC",
     "opera_de_paris": "CROPERA", "comedie_francaise": "CRPCF",
+    # Les régimes fermés (7 décembre 2026) : l'APC paie pour l'État les
+    # pensions de la SEITA (arrêté du 9 mai 1995) ; l'État gère les régies
+    # depuis le décret n° 93-1150 ; la CRCFE, par la Caisse des dépôts.
+    "seita": "APC", "regies_ferroviaires_outre_mer": "l'État",
+    "chemin_fer_franco_ethiopien": "CRCFE",
 }
 
 
@@ -779,6 +793,11 @@ def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
         "cavimac": ((35_857, 17_383), (32_301, 17_683), (30_746, 17_610)),
         "opera_de_paris": ((1_909, 1_817), (1_930, 1_769), (1_959, 1_787)),
         "comedie_francaise": ((445, 347), (443, 352), (448, 352)),
+        # Les régimes fermés : plus aucun cotisant (zéro en 2023, case vide
+        # ensuite, que le fichier porte 0).
+        "seita": ((6_955, 0), (6_102, 0), (6_131, 0)),
+        "regies_ferroviaires_outre_mer": ((46, 0), (40, 0), (34, 0)),
+        "chemin_fer_franco_ethiopien": ((4, 0), (3, 0), (2, 0)),
     }
     assert {r.ident for r in CCSS} == set(attendus)
     for ident, annees in attendus.items():
@@ -807,3 +826,52 @@ def test_la_fiche_d_un_regime_de_la_commission_des_comptes_dit_sa_source():
         # Ce qui ne vaut que pour les libéraux ne se lit pas ailleurs.
         assert "caisses de libéraux" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
+
+
+# -- Les régimes fermés (7 décembre 2026) -------------------------------------
+#
+# L'ex-SEITA, les régies ferroviaires d'outre-mer et le chemin de fer franco-
+# éthiopien n'ont plus de cotisant : la fiche le dit, au lieu de diviser par
+# zéro, et dit qui paie à la place.
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
+    _, corps = rendre("/caisses")
+    for ident in FERMES:
+        fiche = _texte(_fiche(corps, ident)).replace("\u00a0", " ").replace("\u202f", " ")
+        assert "aucun cotisant" in fiche, ident
+        assert "Infinity" not in fiche and "NaN" not in fiche, ident
+        assert "pas encore relevé" not in fiche.split("Combien de cotisants")[0] \
+            .split("D'où vient son argent")[1].split("réserves")[0], ident
+    # SEITA, mai 2026 : 6 131 bénéficiaires en 2025, aucun cotisant ; l'État
+    # paie, au programme 195 de son budget.
+    seita = _texte(_fiche(corps, "seita")).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "6 131 retraités en 2025" in seita
+    assert "programme 195" in seita
+    regies = _texte(_fiche(corps, "regies_ferroviaires_outre_mer"))
+    assert "Cnav" in regies
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_bulle_d_un_petit_regime_compte_ses_retraites_un_a_un():
+    # 448 retraités à la Comédie-Française, 2 au chemin de fer franco-
+    # éthiopien : « 0 k » les effaçait.
+    _, corps = rendre("/caisses")
+    carte = corps[corps.index('class="carte-des-caisses"'):]
+    for ident, effectif in (("comedie_francaise", "448 retraités"),
+                            ("chemin_fer_franco_ethiopien", "2 retraités"),
+                            ("seita", "6 k retraités")):
+        bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
+        bulle = _texte(bulle[:bulle.index("</a>")]).replace("\u00a0", " ").replace("\u202f", " ")
+        assert effectif in bulle, (ident, bulle)
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_le_graphique_d_un_petit_regime_compte_en_personnes():
+    # Sous mille, en milliers, le chemin de fer franco-éthiopien lisait
+    # « 0,0 » trois années de suite : 4, 3 et 2 bénéficiaires en 2023, 2024
+    # et 2025 au rapport à la Commission des comptes.
+    _, corps = rendre("/caisses")
+    fiche = _texte(_fiche(corps, "chemin_fer_franco_ethiopien"))
+    assert "Retraités (personnes)" in fiche
+    assert "2023 0 4 2024 0 3 2025 0 2" in fiche

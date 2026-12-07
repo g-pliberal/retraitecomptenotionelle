@@ -8469,17 +8469,16 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 7 décembre 2026.** La page « Les caisses » (`caisses/`) a
-trente-trois fiches en bulles : les vingt du COR (FSPOEIE et CRPN compris),
-les dix complémentaires des libéraux (recueil de la CNAVPL), et la Cavimac,
-l'Opéra et la Comédie-Française, leurs effectifs pris au rapport à la
-Commission des comptes de la Sécurité sociale (`effectifs_ccss.csv`, qui
-porte aussi l'ex-SEITA, la CRRFOM et la CRCFE, sans cotisant). Reste, une
-session par étape : les 56 autres régimes vivants, famille par famille, en
-commençant par les fermés du fichier (la fiche doit savoir dire « aucun
-cotisant ») ; financement et réserves des sections et des régimes de la
-Commission (ses tableaux de charges et produits) ; la pension moyenne de
-toutes ; le JO du 24 juillet 1948, absent. Note :
-`193/2026-12-07-une-fiche-par-regime-speciaux.md`.
+trente-six fiches en bulles : les vingt du COR (FSPOEIE et CRPN compris),
+les dix complémentaires des libéraux (recueil de la CNAVPL), et six régimes
+pris au rapport à la Commission des comptes de la Sécurité sociale
+(`effectifs_ccss.csv`) : Cavimac, Opéra, Comédie-Française, et les fermés,
+ex-SEITA, CRRFOM et CRCFE, dont la fiche dit « aucun cotisant » et qui paie.
+Reste, une session par étape : les 53 autres régimes vivants, famille par
+famille (IRCEC, CPS, CAFAT, CSSM, MSA RCO, ASV...) ; financement et réserves
+des sections et des régimes de la Commission ; la pension moyenne de toutes ;
+le JO du 24 juillet 1948, absent. Note :
+`193/2026-12-07-une-fiche-par-regime-fermes.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

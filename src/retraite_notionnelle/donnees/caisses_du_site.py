@@ -131,11 +131,15 @@ class RegimeCcss:
     regime: str
 
 
-#: Les régimes spéciaux qui cotisent encore, la plus grande caisse d'abord.
+#: Les régimes spéciaux qui cotisent encore, la plus grande caisse d'abord,
+#: puis les régimes fermés, qui n'ont plus de cotisant (7 décembre 2026).
 CCSS: tuple[RegimeCcss, ...] = (
     RegimeCcss("cavimac", "cavimac"),
     RegimeCcss("opera_de_paris", "opera_de_paris"),
     RegimeCcss("comedie_francaise", "comedie_francaise"),
+    RegimeCcss("seita", "seita"),
+    RegimeCcss("regies_ferroviaires_outre_mer", "regies_ferroviaires_outre_mer"),
+    RegimeCcss("chemin_fer_franco_ethiopien", "chemin_fer_franco_ethiopien"),
 )
 
 

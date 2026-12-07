@@ -17731,6 +17731,7 @@ true
 "retraites":29829,
 "source":"CNAVPL"
 },
+"chemin_fer_franco_ethiopien":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[4,3,2]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2,"source":"CCSS"},
 "cipav":{
 "annee":2025,
 "comptes":null,
@@ -23613,6 +23614,8 @@ true
 "retraites":1175071,
 "source":"COR"
 },
+"regies_ferroviaires_outre_mer":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[46,40,34]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":34,"source":"CCSS"},
+"seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
 "sncf":{
 "annee":2024,
 "comptes":{
