@@ -2635,6 +2635,6 @@ affirmations:
 
   - id: caisses.d_ou_viennent_les_chiffres
     page: /caisses
-    extrait: "D'où viennent les chiffres."
-    porte: l'intertitre de la note des sources
+    extrait: "D'où viennent les chiffres"
+    porte: le titre du dépliant de la note des sources
     etat: sans_portee
