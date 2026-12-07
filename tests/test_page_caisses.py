@@ -35,7 +35,7 @@ import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
 from retraite_notionnelle.donnees.caisses_du_site import (
-    CAISSES, SECTIONS, lire, retraites_des_organismes)
+    CAISSES, CCSS, SECTIONS, lire, retraites_des_organismes)
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
 from retraite_notionnelle.web.site import disponible, module, rendre
 
@@ -92,7 +92,8 @@ def test_le_point_de_2026_est_celui_des_baremes(caisses):
 
 
 def test_chaque_caisse_a_toutes_ses_donnees(caisses):
-    assert list(caisses) == [c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
+    assert list(caisses) == ([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
+                             + [r.ident for r in CCSS])
     for ident, caisse in caisses.items():
         assert caisse["cotisants"] > 0 and caisse["retraites"] > 0, ident
     for c in CAISSES:
@@ -154,7 +155,8 @@ def test_les_caisses_viennent_dans_l_ordre_des_familles():
     _, corps = rendre("/caisses")
     ordre = re.findall(r'id="caisse-([a-z_]+)"', corps)
     assert ordre[:2] == ["cnav", "agirc_arrco"]
-    assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS])
+    assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
+                                   + [r.ident for r in CCSS])
     # Les caisses de libéraux suivent la CNAVPL et la CNBF, dans leur famille.
     assert ordre.index("cnbf") < ordre.index("cipav") < ordre.index("msa_exploitants")
 
@@ -345,7 +347,7 @@ def test_les_recettes_et_les_depenses_de_chaque_caisse_courent_de_2010_a_2070(ca
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
     _, corps = rendre("/caisses")
-    for c in (*CAISSES, *SECTIONS):
+    for c in (*CAISSES, *SECTIONS, *CCSS):
         fiche = _fiche(corps, c.ident)
         assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
 
@@ -602,13 +604,18 @@ TEXTES_DES_FICHES = {
     "cnieg": ("2004-803", "2023-270"),
     "banque_de_france": ("2007-262", "2023-270"),
     "crpcen": ("12 juillet 1937", "2023-270"),
+    "fspoeie": ("67-711", "2004-1056"),
+    "crpn": ("R. 6527-22",),
+    "cavimac": ("L. 382-15",),
+    "opera_de_paris": ("68-382",),
+    "comedie_francaise": ("68-960",),
 }
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
     _, corps = rendre("/caisses")
-    for c in (*CAISSES, *SECTIONS):
+    for c in (*CAISSES, *SECTIONS, *CCSS):
         fiche = _fiche(corps, c.ident)
         textes = re.search(r'<p class="caisse-textes">(.*?)</p>', fiche, re.S)
         assert textes, c.ident
@@ -624,7 +631,7 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/caisses")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    assert f"{len(CAISSES) + len(SECTIONS)} régimes qui ont une fiche" in texte
+    assert f"{len(CAISSES) + len(SECTIONS) + len(CCSS)} régimes qui ont une fiche" in texte
     assert "77 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
@@ -646,6 +653,10 @@ CAISSE_DE_CHAQUE_BULLE = {
     "cipav": "Cipav", "carmf": "CARMF", "carpimko": "CARPIMKO", "cavp": "CAVP",
     "carcdsf": "CARCDSF", "cavamac": "CAVAMAC", "cavec": "CAVEC", "cprn": "CPRN",
     "carpv": "CARPV", "cavom": "CAVOM",
+    # Les régimes spéciaux qui suivent (7 décembre 2026) : le FSPOEIE, que la
+    # Caisse des dépôts gère pour l'État, et quatre caisses à elles.
+    "fspoeie": "la Caisse des dépôts", "crpn": "CRPN", "cavimac": "CAVIMAC",
+    "opera_de_paris": "CROPERA", "comedie_francaise": "CRPCF",
 }
 
 
@@ -740,3 +751,59 @@ def test_la_fiche_d_une_complementaire_liberale_dit_ce_qu_elle_sait_et_ce_qui_ma
     assert "1,3" in carmf and "4,48 €" in carmf
     # CAVAMAC : 11 777 cotisants pour 25 573 allocataires, un pour 2,2.
     assert "cotisant pour 2,2 retraités" in _texte(_fiche(corps, "cavamac"))
+
+
+# -- Les régimes spéciaux suivants (7 décembre 2026) ----------------------------
+#
+# Le FSPOEIE et la CRPN sont aux compléments du COR de juin 2024 comme les
+# dix-huit premières : ils ont leur fiche entière. La Cavimac, l'Opéra et la
+# Comédie-Française n'y sont pas : leurs cotisants et leurs bénéficiaires
+# viennent du tableau 1 du chapitre 4 du rapport à la Commission des comptes
+# de la Sécurité sociale (octobre 2024, octobre 2025, mai 2026).
+
+
+def test_le_fspoeie_et_la_crpn_ont_leur_fiche_du_cor(caisses):
+    # COR, juin 2024 : 17 349 cotisants et 63 318 retraités au FSPOEIE en
+    # 2024 ; 35 654 et 19 481 à la CRPN, dont les réserves font 5,1 milliards
+    # fin 2025, 70 mois de pensions.
+    assert (caisses["fspoeie"]["cotisants"], caisses["fspoeie"]["retraites"]) == (17349, 63318)
+    assert (caisses["crpn"]["cotisants"], caisses["crpn"]["retraites"]) == (35654, 19481)
+    assert caisses["crpn"]["reserves"] == {"montant_md": 5.1, "mois": 70}
+    # Le FSPOEIE vit de la subvention de l'État : 76,7 % de ses ressources.
+    assert caisses["fspoeie"]["financement"]["etat"] == pytest.approx(0.767, abs=5e-4)
+    assert caisses["fspoeie"]["source"] == caisses["crpn"]["source"] == "COR"
+
+
+def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
+    attendus = {  # fiche : (bénéficiaires vieillesse, cotisants) 2023, 2024, 2025
+        "cavimac": ((35_857, 17_383), (32_301, 17_683), (30_746, 17_610)),
+        "opera_de_paris": ((1_909, 1_817), (1_930, 1_769), (1_959, 1_787)),
+        "comedie_francaise": ((445, 347), (443, 352), (448, 352)),
+    }
+    assert {r.ident for r in CCSS} == set(attendus)
+    for ident, annees in attendus.items():
+        c = caisses[ident]
+        assert (c["retraites"], c["cotisants"], c["annee"]) == (*annees[-1], 2025), ident
+        assert c["source"] == "CCSS", ident
+        assert c["demographie"] == {
+            "annees": [2023, 2024, 2025],
+            "cotisants": [a[1] for a in annees],
+            "retraites": [a[0] for a in annees],
+        }, ident
+        assert c["financement"] is None and c["comptes"] is None, ident
+        assert c["reserves"] is None and c["point"] is None, ident
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_fiche_d_un_regime_de_la_commission_des_comptes_dit_sa_source():
+    _, corps = rendre("/caisses")
+    for r in CCSS:
+        fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
+        assert "en 2025" in fiche, r.ident
+        assert "Commission des comptes de la Sécurité sociale" in fiche, r.ident
+        assert "pas encore relevé" in fiche, r.ident
+        # Ce qui ne vaut que pour les libéraux ne se lit pas ailleurs.
+        assert "caisses de libéraux" not in fiche, r.ident
+        assert "projection du COR" not in fiche, r.ident

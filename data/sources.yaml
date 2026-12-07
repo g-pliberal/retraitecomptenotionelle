@@ -986,6 +986,20 @@ institutions:
           compte pas une à une, voulue pour la page des caisses le 7 décembre
           2026 (action 193).
 
+      - id: dss_ccss_effectifs_regimes
+        titre: >-
+          Effectifs de bénéficiaires et de cotisants des régimes de base hors
+          régime général (rapports à la Commission des comptes de la Sécurité
+          sociale, chapitre 4, tableau 1 : octobre 2024, octobre 2025, mai 2026)
+        url: https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_ccss.csv
+        note: >-
+          La démographie des petits régimes de base que le COR ne suit pas,
+          la Cavimac, l'Opéra, la Comédie-Française et les régimes fermés,
+          voulue pour la page des caisses le 7 décembre 2026 (action 193).
+
       - id: cor_reserves_regimes_historique
         titre: >-
           Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le

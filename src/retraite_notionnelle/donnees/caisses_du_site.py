@@ -82,6 +82,10 @@ CAISSES: tuple[Caisse, ...] = (
     Caisse("mines", ("canssm",), "canssm"),
     Caisse("banque_de_france", ("banque_de_france",), "banque_de_france", ("banque_de_france",)),
     Caisse("crpcen", ("crpcen",), "crpcen", ("crpcen",)),
+    # Deux régimes que le COR suit aussi, et qui ont leur fiche depuis le
+    # 7 décembre 2026 (Gilles : « tous les régimes traités de la même façon »).
+    Caisse("fspoeie", ("fspoeie",), "fspoeie"),
+    Caisse("crpn", ("crpnpac",), "crpnpac", ("crpnpac",)),
 )
 
 
@@ -112,6 +116,26 @@ SECTIONS: tuple[Section, ...] = (
     Section("cprn", "cprn"),
     Section("carpv", "carpv", "carpv_complementaire"),
     Section("cavom", "cavom"),
+)
+
+
+@dataclass(frozen=True)
+class RegimeCcss:
+    """Un petit régime de base que le COR ne suit pas : sa fiche prend ses
+    cotisants et ses bénéficiaires d'une pension de vieillesse au rapport à
+    la Commission des comptes de la Sécurité sociale (``effectifs_ccss.csv``,
+    7 décembre 2026)."""
+
+    ident: str
+    #: Son code dans ``effectifs_ccss.csv``, celui de sa fiche de règles.
+    regime: str
+
+
+#: Les régimes spéciaux qui cotisent encore, la plus grande caisse d'abord.
+CCSS: tuple[RegimeCcss, ...] = (
+    RegimeCcss("cavimac", "cavimac"),
+    RegimeCcss("opera_de_paris", "opera_de_paris"),
+    RegimeCcss("comedie_francaise", "comedie_francaise"),
 )
 
 
@@ -286,7 +310,40 @@ def lire(racine: Path) -> dict[str, dict]:
         }
     for section in SECTIONS:
         caisses[section.ident] = _fiche_de_section(section, regimes, points)
+    for regime in CCSS:
+        caisses[regime.ident] = _fiche_de_la_ccss(regime, regimes)
     return caisses
+
+
+def _fiche_de_la_ccss(regime: RegimeCcss, regimes: Path) -> dict:
+    """La fiche d'un régime que suit la Commission des comptes : ses
+    cotisants et ses bénéficiaires d'année en année, sans trou jusqu'à la
+    dernière ; ce que le dépôt n'a pas encore pour lui reste vide."""
+    serie: dict[int, tuple[int, int]] = {}
+    for ligne in _lignes(regimes / "effectifs_ccss.csv"):
+        if ligne["regime"] == regime.regime:
+            serie[int(ligne["annee"])] = (int(ligne["cotisants"]), int(ligne["beneficiaires"]))
+    derniere = max(serie)
+    premiere = derniere
+    while premiere - 1 in serie:
+        premiere -= 1
+    annees = list(range(premiere, derniere + 1))
+    return {
+        "cotisants": serie[derniere][0],
+        "retraites": serie[derniere][1],
+        "demographie": {
+            "annees": annees,
+            "cotisants": [serie[a][0] for a in annees],
+            "retraites": [serie[a][1] for a in annees],
+        },
+        "comptes": None,
+        "financement": None,
+        "reserves": None,
+        "historique_reserves": None,
+        "point": None,
+        "source": "CCSS",
+        "annee": derniere,
+    }
 
 
 def _fiche_de_section(section: Section, regimes: Path, points) -> dict:

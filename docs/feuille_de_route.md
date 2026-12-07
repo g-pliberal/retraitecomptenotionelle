@@ -8469,17 +8469,17 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 7 décembre 2026.** La page « Les caisses » (`caisses/`) a
-vingt-huit fiches en bulles : les dix-huit du COR (effectifs, comptes de 2010
-à 2070, réserves), et, depuis la demande de Gilles du 7 décembre (« tous les
-régimes traités de la même façon »), les dix complémentaires des libéraux,
-leurs effectifs pris au recueil de la CNAVPL ; ce qui leur manque, la fiche le
-dit. Puis les 77 organismes du référentiel. Reste, une session par étape : les
-61 autres régimes vivants, famille par famille ; leurs cotisants et retraités
-aux rapports des caisses et annexes du budget ; financement et réserves des
-sections ; la pension moyenne de toutes ; le JO du 24 juillet 1948,
-absent. Commencer par les spéciaux qui ont un
-chiffre DREES (FSPOEIE, Cavimac). Note :
-`193/2026-12-07-une-fiche-par-regime-liberaux.md`.
+trente-trois fiches en bulles : les vingt du COR (FSPOEIE et CRPN compris),
+les dix complémentaires des libéraux (recueil de la CNAVPL), et la Cavimac,
+l'Opéra et la Comédie-Française, leurs effectifs pris au rapport à la
+Commission des comptes de la Sécurité sociale (`effectifs_ccss.csv`, qui
+porte aussi l'ex-SEITA, la CRRFOM et la CRCFE, sans cotisant). Reste, une
+session par étape : les 56 autres régimes vivants, famille par famille, en
+commençant par les fermés du fichier (la fiche doit savoir dire « aucun
+cotisant ») ; financement et réserves des sections et des régimes de la
+Commission (ses tableaux de charges et produits) ; la pension moyenne de
+toutes ; le JO du 24 juillet 1948, absent. Note :
+`193/2026-12-07-une-fiche-par-regime-speciaux.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

@@ -3485,6 +3485,24 @@ const TEXTE_DES_CAISSES = {
       + `cotisants : ${parts(c.financement.placements_et_divers)} € sur 100 de `
       + "ses recettes viennent des placements.",
   },
+  // Les ouvriers de l'État, que le COR suit aussi (7 décembre 2026 : « tous
+  // les régimes traités de la même façon »).
+  fspoeie: {
+    regime: "fspoeie", gerePar: "la Caisse des dépôts",
+    famille: "Fonction publique", court: "Ouvriers de l'État",
+    nom: "Les ouvriers de l'État (FSPOEIE)",
+    pour: "Les ouvriers des établissements industriels de l'État : arsenaux, "
+      + "ateliers de la Défense, Imprimerie nationale.",
+    mode: "trimestres",
+    droits: "Chaque trimestre de service compte, comme pour les fonctionnaires.",
+    calcul: "Pension = salaire des 6 derniers mois × 75 % × (vos trimestres ÷ "
+      + "les trimestres exigés).",
+    decide: "Le gouvernement, par décret ; la Caisse des dépôts gère le fonds "
+      + "pour l'État.",
+    fait: (c) => `${g.nombre(c.retraites / c.cotisants, 1)} retraités pour un `
+      + `ouvrier en activité : l'État verse ${parts(c.financement.etat)} € sur 100 `
+      + "de ce que le fonds reçoit.",
+  },
   rci: {
     regime: "rci",
     famille: "Indépendants et libéraux", court: "RCI",
@@ -3788,6 +3806,62 @@ const TEXTE_DES_CAISSES = {
     fait: (c) => `Un régime spécial qui vit de ses cotisations : `
       + `${parts(c.financement.cotisations)} € sur 100.`,
   },
+  // Les régimes spéciaux suivants (7 décembre 2026) : la CRPN, que le COR
+  // suit ; la Cavimac, l'Opéra et la Comédie-Française, dont les effectifs
+  // viennent du rapport à la Commission des comptes de la Sécurité sociale.
+  crpn: {
+    regime: "crpnpac",
+    famille: "Régimes spéciaux", court: "Navigants de l'aviation",
+    nom: "La caisse du personnel navigant de l'aviation civile (CRPN)",
+    pour: "Pilotes, mécaniciens et hôtesses et stewards : en plus du régime "
+      + "général et de l'Agirc-Arrco, pas à leur place.",
+    mode: "trimestres", droits: "Des annuités de vol.",
+    calcul: "Pension = 1,85 % du salaire de la carrière par annuité ; le taux "
+      + "plein, 55,5 %, demande trente annuités.",
+    decide: "Le gouvernement, par décret ; un conseil de la profession fixe "
+      + "le taux d'appel.",
+    fait: (c) => `${g.nombre(c.reserves.montant_md, 1)} milliards de `
+      + `réserves : ${g.nombre(c.reserves.mois / 12, 0)} ans de pensions.`,
+  },
+  cavimac: {
+    regime: "cavimac",
+    famille: "Régimes spéciaux", court: "Cultes",
+    nom: "Le régime des cultes (Cavimac)",
+    pour: "Les ministres des cultes et les membres des congrégations "
+      + "religieuses, qui n'ont pas de salaire.",
+    mode: "trimestres",
+    droits: "Des trimestres, sur un revenu forfaitaire égal au Smic ; "
+      + "l'assuré et sa collectivité religieuse se partagent la cotisation.",
+    calcul: "Depuis 2009, celui du régime général : revenu moyen × 50 % × "
+      + "(vos trimestres ÷ les trimestres exigés).",
+    decide: "Le gouvernement, par décret ; le régime général équilibre ses "
+      + "comptes.",
+    fait: (c) => `Ses pensionnés diminuent : ${g.nombre(c.demographie.retraites[0], 0)} `
+      + `en ${c.demographie.annees[0]}, ${g.nombre(c.retraites, 0)} en ${c.annee}.`,
+  },
+  opera_de_paris: {
+    regime: "opera_de_paris",
+    famille: "Régimes spéciaux", court: "Opéra de Paris",
+    nom: "La caisse de l'Opéra national de Paris",
+    pour: "Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.",
+    mode: "trimestres", droits: "Des trimestres de service.",
+    calcul: "Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ "
+      + "trimestres exigés).",
+    decide: "Le gouvernement, par décret.",
+    fait: () => "Les artistes du ballet peuvent partir dès 40 ans.",
+  },
+  comedie_francaise: {
+    regime: "comedie_francaise",
+    famille: "Régimes spéciaux", court: "Comédie-Française",
+    nom: "La caisse de la Comédie-Française",
+    pour: "Les comédiens et les personnels de la Comédie-Française.",
+    mode: "trimestres", droits: "Des trimestres de service.",
+    calcul: "Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ "
+      + "trimestres exigés).",
+    decide: "Le gouvernement, par décret.",
+    fait: () => "Machinistes, électriciens, régisseurs et pompiers ouvrent "
+      + "leur droit à 57 ans, cinq ans avant les autres.",
+  },
 };
 
 /**
@@ -3907,6 +3981,22 @@ const TEXTES_DES_CAISSES = {
   crpcen: [
     ["loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", "JORFTEXT000000717193"],
     ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", "JORFTEXT000047445077"],
+  ],  fspoeie: [
+    ["décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État", "LEGIARTI000006767403"],
+    ["décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec", "LEGIARTI000006781477"],
+  ],
+  crpn: [
+    ["code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote", "LEGIARTI000048325102"],
+  ],
+  cavimac: [
+    ["code de la sécurité sociale, L. 382-15 : le régime des ministres des cultes et des membres des congrégations", "LEGIARTI000031686004"],
+  ],
+  opera_de_paris: [
+    ["décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit", "LEGIARTI000006765539"],
+  ],
+  comedie_francaise: [
+    ["décret n° 68-960 du 11 octobre 1968, article 51 : l'âge d'ouverture du droit", "LEGIARTI000029134323"],
+    ["décret n° 68-960 du 11 octobre 1968, article 12 : la durée exigée", "LEGIARTI000029134341"],
   ],
 };
 
@@ -4011,7 +4101,11 @@ function demographieDeLaCaisse(c) {
     ? DERNIERE_ANNEE_OBSERVEE_COR : null;
   const source = c.source === "CNAVPL"
     ? "<p class=\"caisse-note\">Cotisants et allocataires de droit direct de la "
-      + "section, au recueil statistique de la CNAVPL.</p>" : "";
+      + "section, au recueil statistique de la CNAVPL.</p>"
+    : c.source === "CCSS"
+      ? "<p class=\"caisse-note\">Cotisants, et bénéficiaires d'une pension de "
+        + "vieillesse, de droit direct ou de réversion, au rapport à la "
+        + "Commission des comptes de la Sécurité sociale.</p>" : "";
   return source + g.graphique(
     `Cotisants et retraités, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : "milliers", false, decimales, true,
@@ -4067,6 +4161,8 @@ const PAS_ENCORE_RELEVE = {
     + "publie pas pour ce régime.",
   reserves: "Ses réserves ne sont pas encore relevées une à une : le COR "
     + "compte ensemble celles des dix caisses de libéraux.",
+  reservesHorsCor: "Ses réserves ne sont pas encore relevées : le COR ne les "
+    + "publie pas pour ce régime.",
   comptes: "Ses recettes et ses dépenses ne sont pas encore relevées : le COR "
     + "ne les publie pas pour ce régime.",
 };
@@ -4074,7 +4170,9 @@ const PAS_ENCORE_RELEVE = {
 function ficheDeLaCaisse(ident, c) {
   const t = TEXTE_DES_CAISSES[ident];
   const duCor = (c.source || "COR") === "COR";
-  const reserves = !duCor && !c.reserves ? PAS_ENCORE_RELEVE.reserves : c.reserves
+  const pasDeReserves = c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
+    : PAS_ENCORE_RELEVE.reservesHorsCor;
+  const reserves = !duCor && !c.reserves ? pasDeReserves : c.reserves
     ? `${c.reserves.montant_md ? `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`
       : "Aucune"} de réserves fin 2025`
       + (c.reserves.mois ? `, soit ${c.reserves.mois} mois de pensions.` : ".")
@@ -4218,7 +4316,8 @@ leurs courbes et financement : compléments du rapport du COR de juin 2024.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
 2026 : barèmes des caisses. Complémentaires des libéraux : recueil
-statistique 2025 de la CNAVPL.
+statistique 2025 de la CNAVPL. Cavimac, Opéra et Comédie-Française :
+rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;

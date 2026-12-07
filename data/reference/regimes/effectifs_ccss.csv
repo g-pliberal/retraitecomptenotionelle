@@ -1,0 +1,45 @@
+# Bénéficiaires d'une pension de vieillesse et cotisants des petits régimes de base, par année
+# source_id: dss_ccss_effectifs_regimes
+# unite: personnes
+# fiabilite:
+#   haute : le tableau 1 du chapitre 4 (« Effectifs de bénéficiaires et de
+#           cotisants des régimes de base hors régime général ») des rapports
+#           à la Commission des comptes de la Sécurité sociale d'octobre 2024
+#           (année 2023, p. 149), d'octobre 2025 (2024, p. 143) et de mai 2026
+#           (2025, p. 137), colonnes « bénéficiaires vieillesse » et
+#           « cotisants » de la branche vieillesse, recopiées le 7 décembre
+#           2026 (action 193) du texte des PDF, ligne par ligne.
+#
+# CE QU'IL FAUT SAVOIR AVANT DE S'EN SERVIR
+# ------------------------------------------
+# 1. LES BÉNÉFICIAIRES sont ceux d'une pension de vieillesse, de droit direct
+#    ou de réversion, et non les seuls retraités de droit direct que compte
+#    la DREES (`effectifs_retraites.csv`) : 32 301 à la Cavimac en 2024, pour
+#    28 968 retraités de droit direct selon la DREES.
+# 2. LES RÉGIMES FERMÉS n'ont plus de cotisant : l'ex-SEITA, les régies
+#    ferroviaires d'outre-mer (CRRFOM) et le chemin de fer franco-éthiopien
+#    (CRCFE). Le rapport d'octobre 2024 l'écrit par un zéro, ceux de 2025 et
+#    de 2026 laissent la case vide ; le fichier porte 0.
+# 3. LES RÉGIMES DU COR (FSPOEIE, CNIEG, SNCF...) sont aussi au tableau ; leur
+#    démographie se lit chez le COR (`cotisants.csv`), et ils ne sont pas ici.
+#
+# PDF : https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf
+annee,regime,beneficiaires,cotisants
+2023,cavimac,35857,17383
+2024,cavimac,32301,17683
+2025,cavimac,30746,17610
+2023,opera_de_paris,1909,1817
+2024,opera_de_paris,1930,1769
+2025,opera_de_paris,1959,1787
+2023,comedie_francaise,445,347
+2024,comedie_francaise,443,352
+2025,comedie_francaise,448,352
+2023,seita,6955,0
+2024,seita,6102,0
+2025,seita,6131,0
+2023,regies_ferroviaires_outre_mer,46,0
+2024,regies_ferroviaires_outre_mer,40,0
+2025,regies_ferroviaires_outre_mer,34,0
+2023,chemin_fer_franco_ethiopien,4,0
+2024,chemin_fer_franco_ethiopien,3,0
+2025,chemin_fer_franco_ethiopien,2,0
