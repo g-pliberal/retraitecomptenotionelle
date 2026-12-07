@@ -8548,7 +8548,7 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 **Reprise, au 7 décembre 2026.** Les 46 bulles de « Les caisses »
 sont dans les fiches de leur régime, bloc `caisse`. Les erreurs de
 classement du constat du 7 décembre sont corrigées : Urssaf et CFE
-retirées, CANSSM ajoutée, CPRPF, Pacifique, ASV des médecins, la `nature`
+retirées, CANSSM ajoutée, CPRPF, Pacifique, ASV des médecins, la `nature` de chaque
 organisme (76, dont 57 caisses). Reste : les codes de données de chaque
 caisse dans le bloc (étape B) ; une seule liste de textes par régime, le nom
 du SRE, la Polynésie (étape C) ; puis D. Note :
