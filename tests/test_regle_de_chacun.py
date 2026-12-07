@@ -97,8 +97,9 @@ A_L_ANNEE_D_EFFET = {
     ("crpcen", "duree"): (1977, 1977, (
         "décret n° 77-44, article 4, II, au § 2 de l'article 22 du décret n° 51-721 : "
         "des cinquantièmes jusqu'à 75 % à compter du 1er février 1977, au lieu des "
-        "soixantièmes jusqu'à 70 % du décret n° 70-654 ; les nés de 1920 et 1921, "
-        "partis à cinquante-cinq ou cinquante-six ans, s'y lisent en 1977")),
+        "soixantièmes jusqu'à 70 % du décret n° 70-654 ; la bascule se lit en 1977, "
+        "entre cinquante-six et cinquante-sept ans pour les nés de 1920, entre "
+        "cinquante-cinq et cinquante-six pour ceux de 1921")),
     ("cultes_alsace_moselle", "age"): (2001, 2002, (
         "arrêté du 29 mai 2001, à l'article 7 du règlement du 19 mars 1910, « 65 » "
         "remplacé par « 60 » à compter du 25 juin 2001 (fiche "

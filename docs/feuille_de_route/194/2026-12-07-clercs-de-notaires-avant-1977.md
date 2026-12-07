@@ -39,7 +39,13 @@ Avec quarante-deux années ou plus, 70 % au lieu de 75 %. Test :
 Avant 1970, le modèle sert encore les cinquantièmes jusqu'à 75 %. Les deux
 pentes de 1951 (un soixantième puis un cent vingtième) ne s'écrivent pas dans
 les paramètres du moteur ; le salaire des dix dernières années (1951) ou des
-dix meilleures consécutives (1954) non plus. On ne sait pas quand
-« consécutives » et la borne de sept plafonds ont changé entre 1954 et 1985.
+dix meilleures consécutives (1954) non plus. La borne de sept plafonds entre
+le 1er août 1970 (décret n° 70-654) ; « consécutives » tombe le 1er février
+1977 (décret n° 77-44, article 4, III) : de 1970 à 1977 le modèle prête les
+dix meilleures non consécutives. L'assurée partie à cinquante-cinq ans avec
+vingt-cinq années garde les soixantièmes jusqu'à 70 % après 1977, jusqu'au
+décret n° 78-780 (non lu) : le modèle lui sert les cinquantièmes (une clerc
+née en 1921 partie à cinquante-six ans en février 1977 : 72 % au modèle,
+60 % au texte). Relecture sur Fable 5.2 faite.
 Un chantier de moteur, à décider : il ne touche que des pensions liquidées
 avant 1970.
