@@ -68,8 +68,14 @@ versions:
       enfant issu d'un mariage antérieur à elle ; aucune autre voie : ni les six ans
       ni les trois ans de mariage de l'article 36 de la loi de 1948. Le remariage
       n'éteint pas la pension : la veuve peut y renoncer contre trois annuités, ce
-      que le modèle ne sert pas. La loi ne régit que l'État : la CNRACL, créée en
-      1945, a la même ligne faute de son propre texte lu
+      que le modèle ne sert pas. La femme divorcée à son profit après 1924 a droit
+      à la pension de l'article 23, partagée par moitié avec la veuve (article 26) :
+      le modèle ne la sert pas. Comme pour 1948, le modèle lit la cessation au
+      départ et ne distingue pas la pension d'invalidité, où le mariage doit
+      précéder l'événement. La borne est la date d'effet : un décès du 1er au 20
+      septembre 1948, qui prend effet le 1er octobre, passe à la loi de 1948. La
+      loi ne régit que l'État : la CNRACL, créée en 1945, a la même ligne faute de
+      son propre texte lu
     parametres:
       taux: 0.50
       ex_conjoints: aucun
@@ -81,7 +87,7 @@ versions:
       enfant_si_mariage_avant_cessation: true
       age_minimum: null
       perte_au_remariage: []
-      fiabilite: haute
+      fiabilite: moyenne
   exemples: aucun trouvé
   exemples_cherches: >-
     le 7 décembre 2026, dans les exemples officiels du dépôt : aucune réversion de
@@ -140,7 +146,13 @@ versions:
       veuve. Le code de 1964 ramène ces durées à quatre ans, et à l'enfant seul.
       Le modèle lit la cessation au départ ; ni le cas de la pension
       proportionnelle d'invalidité, où le mariage doit précéder l'événement, ni la
-      pension d'ancienneté que demande l'article 36 n'y sont distingués
+      pension d'ancienneté que demande l'article 36 n'y sont distingués. Le
+      remariage ou le concubinage notoire n'éteint pas la pension : « Les veuves
+      remariées ou vivant en état de concubinage notoire percevront, sans
+      augmentation de taux, les émoluments dont elles bénéficiaient
+      antérieurement à leur nouvel état » (article 32, X, p. 9303) ; le modèle la
+      garde, sans la geler. La femme divorcée à son profit exclusif (article 35,
+      II) n'est pas servie
     parametres:
       taux: 0.50
       ex_conjoints: aucun
@@ -151,7 +163,7 @@ versions:
       mariage_avec_enfant_annees: 3
       enfant_si_mariage_avant_cessation: true
       age_minimum: null
-      perte_au_remariage: [mariage, concubinage]
+      perte_au_remariage: []
       fiabilite: moyenne
   exemples: aucun trouvé
   exemples_cherches: >-

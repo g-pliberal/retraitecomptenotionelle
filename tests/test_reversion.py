@@ -821,8 +821,11 @@ def test_la_condition_de_mariage_de_la_loi_de_1948(
     # Parti en février 1940, marié en juin 1940, mort en mars 1947 : six ans
     # neuf mois de mariage, que la loi de 1924 ne compte pas.
     ("1940-06", "1947-03-10", 0, None, (0.0, "mariage", "loi_de_1924", "1947-04-01")),
-    # Un enfant né après la cessation ne lève pas la condition non plus.
+    # Un enfant ne lève la condition que d'un mariage antérieur à la cessation :
+    # marié en juin 1940, après elle, rien.
     ("1940-06", "1947-03-10", 1, None, (0.0, "mariage", "loi_de_1924", "1947-04-01")),
+    # Marié en juin 1939, huit mois avant la cessation, avec un enfant : la moitié.
+    ("1939-06", "1947-03-10", 1, None, (15000.0, "servie", "loi_de_1924", "1947-04-01")),
     # Marié en 1937, deux ans avant la cessation : la moitié, et la veuve
     # remariée en 1950 la garde (article 27).
     ("1937-12", "1947-03-10", 0, "mariage", (15000.0, "servie", "loi_de_1924", "1947-04-01")),
@@ -844,6 +847,23 @@ def test_la_reversion_de_la_loi_de_1924(simulateur, mariage, deces, enfants, uni
     ligne, = _lignes(simulateur, carriere, [("fonction_publique_etat", 30000.0)],
                      int(deces[:4]))
     assert ligne[2:6] == attendu
+
+
+def test_la_veuve_remariee_de_la_loi_de_1948_garde_sa_pension(simulateur):
+    """Loi n° 48-1450, article 32, X (JO du 21 septembre 1948, p. 9303) : « Les
+    veuves remariées ou vivant en état de concubinage notoire percevront, sans
+    augmentation de taux, les émoluments dont elles bénéficiaient antérieurement
+    à leur nouvel état. » Marié deux ans avant son départ de 1955, mort en mars
+    1960 ; sa veuve se remarie en mai 1962 : elle garde la moitié de sa pension
+    (le modèle ne la gèle pas). Le code de 1964 seul l'éteint (L. 46)."""
+    carriere = _carriere(simulateur, 1895, 60.0, "1910", "1960-03-10", mariage="1952-12",
+                         nouvelle_union="mariage", union_depuis="1962-05-01")
+    resultat = reversion(simulateur.scenario_actuel,
+                         [("fonction_publique_etat", 30000.0, HAUTE)], carriere, 1960)
+    ligne, = resultat.regimes
+    assert (round(ligne.montant, 2), ligne.motif, ligne.version) == (15000.0, "servie",
+                                                                      "loi_de_1948")
+    assert ligne.fin is None
 
 
 @pytest.mark.parametrize("mariage, deces, version, servie", [
