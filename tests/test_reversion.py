@@ -817,6 +817,35 @@ def test_la_condition_de_mariage_de_la_loi_de_1948(
     assert ligne[2:6] == attendu
 
 
+@pytest.mark.parametrize("mariage, deces, enfants, union, attendu", [
+    # Parti en février 1940, marié en juin 1940, mort en mars 1947 : six ans
+    # neuf mois de mariage, que la loi de 1924 ne compte pas.
+    ("1940-06", "1947-03-10", 0, None, (0.0, "mariage", "loi_de_1924", "1947-04-01")),
+    # Un enfant né après la cessation ne lève pas la condition non plus.
+    ("1940-06", "1947-03-10", 1, None, (0.0, "mariage", "loi_de_1924", "1947-04-01")),
+    # Marié en 1937, deux ans avant la cessation : la moitié, et la veuve
+    # remariée en 1950 la garde (article 27).
+    ("1937-12", "1947-03-10", 0, "mariage", (15000.0, "servie", "loi_de_1924", "1947-04-01")),
+])
+def test_la_reversion_de_la_loi_de_1924(simulateur, mariage, deces, enfants, union, attendu):
+    """Loi du 14 avril 1924, article 23 (JO du 15 avril 1924, p. 3497) : « Les
+    veuves des fonctionnaires et employés civils ont droit à une pension égale
+    à 50 p. 100 de la retraite d'ancienneté ou d'invalidité obtenue par leur
+    mari », « que le mariage ait été contracté deux ans avant la cessation de
+    l'activité, à moins qu'il existe un ou plusieurs enfants issus du mariage
+    antérieur à cette cessation ». Ni les six ans, ni les trois ans de mariage
+    de l'article 36 de la loi de 1948. Article 27 : « Si la veuve se remarie,
+    elle peut, à l'expiration de l'année qui suit son nouveau mariage,
+    renoncer à sa pension » contre trois annuités : le remariage ne l'éteint
+    pas."""
+    carriere = _carriere(simulateur, 1880, 60.0, "1890", deces, mariage=mariage,
+                         enfants=enfants, nouvelle_union=union,
+                         union_depuis="1950-05-01" if union else None)
+    ligne, = _lignes(simulateur, carriere, [("fonction_publique_etat", 30000.0)],
+                     int(deces[:4]))
+    assert ligne[2:6] == attendu
+
+
 @pytest.mark.parametrize("mariage, deces, version, servie", [
     ("2013-05", "2015-02-10", "conjoints_2006", False),
     ("2009-12", "2015-02-10", "conjoints_2006", True),

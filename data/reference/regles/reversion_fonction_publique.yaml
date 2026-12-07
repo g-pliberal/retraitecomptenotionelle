@@ -29,12 +29,65 @@ dates_qui_decident:
 # la veuve seule avant 2004, les conjoints depuis, et le complément porté au
 # niveau de l'ASPA pour les réversions liquidées depuis le 1er janvier 2025.
 versions:
+- id: loi_de_1924
+  statut: lue
+  textes:
+  - id: JORFTEXT000000522949
+    reference: >-
+      loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions
+      militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du Journal
+      officiel du 15 avril 1924, p. 3497 (dossier du projet, JORF_19240415_105.pdf)
+    article: articles 23 et 27
+    publie_le: 1924-04-15
+    citation: >-
+      « Les veuves des fonctionnaires et employés civils ont droit à une pension égale à
+      50 p. 100 de la retraite d'ancienneté ou d'invalidité obtenue par leur mari ou
+      qu'il aurait obtenue le jour de son décès, suivant que la durée de ses services
+      lui eût donné droit à cette date à une pension d'ancienneté ou à une pension
+      d'invalidité. Ce droit à pension est subordonné à la condition, s'il s'agit d'une
+      pension d'invalidité, que le mariage soit antérieur à l'événement qui a amené la
+      mise à la retraite ou la mort du mari et, s'il s'agit d'une pension d'ancienneté,
+      que le mariage ait été contracté deux ans avant la cessation de l'activité, à
+      moins qu'il existe un ou plusieurs enfants issus du mariage antérieur à cette
+      cessation. » ; article 27 : « Si la veuve se remarie, elle peut, à l'expiration
+      de l'année qui suit son nouveau mariage, renoncer à sa pension. Dans ce cas, elle
+      a droit au versement immédiat d'un capital représentant trois annuités de cette
+      pension »
+    lu_le: 2026-12-07
+  nee_de: JORFTEXT000000522949
+  # La loi de 1948 ne vaut que pour les droits ouverts après sa promulgation
+  # (loi n° 48-1450, article 64) : la réversion d'un décès d'avant le 21
+  # septembre 1948 reste à la loi de 1924.
+  bornes:
+    liquidation.date_effet: [null, 1948-09-21]
+  contenu:
+    droit: 50 % de la pension obtenue par le mari ou qu'il aurait obtenue
+    beneficiaire: la veuve
+    conditions: >-
+      le mariage contracté deux ans au moins avant la cessation d'activité, sauf
+      enfant issu d'un mariage antérieur à elle ; aucune autre voie : ni les six ans
+      ni les trois ans de mariage de l'article 36 de la loi de 1948. Le remariage
+      n'éteint pas la pension : la veuve peut y renoncer contre trois annuités, ce
+      que le modèle ne sert pas. La loi ne régit que l'État : la CNRACL, créée en
+      1945, a la même ligne faute de son propre texte lu
+    parametres:
+      taux: 0.50
+      ex_conjoints: aucun
+      beneficiaire: veuve
+      mariage_services_minimum_annees: 2
+      mariage_minimum_annees: null
+      age_si_seule_la_duree_du_mariage: null
+      mariage_avec_enfant_annees: null
+      enfant_si_mariage_avant_cessation: true
+      age_minimum: null
+      perte_au_remariage: []
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 7 décembre 2026, dans les exemples officiels du dépôt : aucune réversion de
+    fonctionnaire n'y prend effet avant 1948
 - id: loi_de_1948
-  statut: supposee
-  hypothese: >-
-    la loi du 20 septembre 1948 est lue ; on la prête aussi aux pensions d'avant
-    elle, sous la loi du 14 avril 1924, qui n'a pas été relue
-  fiabilite: moyenne
+  statut: lue
   textes:
   - id: JORFTEXT000000684723
     reference: >-
@@ -69,12 +122,13 @@ versions:
       après une durée de trois années seulement de ce mariage, et la jouissance de la
       pension est immédiate. »
     lu_le: 2026-12-06
+  nee_de: JORFTEXT000000684723
   # Le code de 1964 vaut pour les décès depuis le 1er décembre 1964 (loi n°
   # 64-1339, articles 1er et 2) ; la réversion prend effet le mois qui suit le
   # décès : un décès de novembre 1964 prend effet le 1er décembre, sous la loi
   # de 1948.
   bornes:
-    liquidation.date_effet: [null, 1965-01-01]
+    liquidation.date_effet: [1948-09-21, 1965-01-01]
   contenu:
     droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
     beneficiaire: la veuve
