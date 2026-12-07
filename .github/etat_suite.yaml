@@ -1,19 +1,19 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 3b4e280c6fc65fd88cc5bd6cf613349a1972103d
-date: 2026-12-07T12:01:33Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47812730759
+sources: ec79c23a7b9c92365a1aea8044ce640f554f3b07
+date: 2026-12-07T12:53:37Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47821862913
 echecs:
-  - "FAILED tests/test_web.py::test_aucune_page_ne_depasse_son_budget_de_lecture[/caisses] - AssertionError: /caisses : 204 mots de prose à traverser avant d'avoir rien déplié, 200 au plus"
+  - "FAILED tests/test_web.py::test_aucune_page_ne_depasse_son_budget_de_lecture[/caisses] - AssertionError: /caisses : 272 mots de prose à traverser avant d'avoir rien déplié, 200 au plus"
 presomptions: vert
 durees:
-  fabrique: 294
-  suite: 508
-  tranche_1: 401
-  tranche_2: 255
-  tranche_3: 450
-  tranche_4: 508
-  garde: 370
+  fabrique: 388
+  suite: 500
+  tranche_1: 379
+  tranche_2: 231
+  tranche_3: 303
+  tranche_4: 500
+  garde: 376
 bouge:
   temoins: 0 sur 1011
