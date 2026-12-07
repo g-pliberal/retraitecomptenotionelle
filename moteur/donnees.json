@@ -45869,7 +45869,7 @@ null
 "raison_hors_champ":"La cotisation de solidarité n'ouvre aucun droit à retraite : il n'y a rien à porter au compte.",
 "statuts":[],
 "succede_a":[],
-"textes":[{"id":null,"reference":"code rural et de la pêche maritime, L. 731-23"}]
+"textes":[{"id":"LEGIARTI000048683403","reference":"code rural et de la pêche maritime, L. 731-23"}]
 }
 ],
 "limite_cumul_reversion":{

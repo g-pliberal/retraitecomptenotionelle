@@ -3890,6 +3890,16 @@ function ficheDeLaCaisse(ident, c) {
 }
 
 /**
+ * Les lignes de l'inventaire qui ne servent aucune pension, et le texte qui
+ * le dit : la carte des régimes les passe.
+ */
+const SANS_PENSION = {
+  cotisants_solidarite: "code rural et de la pêche maritime, L. 731-23 : une "
+    + "cotisation de solidarité, due sous le seuil d'affiliation de L. 722-5, "
+    + "qui n'ouvre aucun droit à pension",
+};
+
+/**
  * La caisse qui gère le régime d'une bulle (Gilles, 7 décembre 2026 : la
  * carte montre des régimes, chacun avec sa caisse) : le gestionnaire que
  * l'inventaire lui donne, par son sigle quand son nom en porte un ; `gerePar`
@@ -3936,7 +3946,8 @@ function caissesDeRetraite(contexte) {
   // l'inventaire, qui mène à sa ligne dans la liste des régimes.
   const inventaire = contexte.paquet.inventaire || [];
   const enBulle = new Set(idents.map((ident) => TEXTE_DES_CAISSES[ident].regime));
-  const vivants = inventaire.filter((l) => (l.extinction ?? null) === null);
+  const vivants = inventaire.filter((l) => (l.extinction ?? null) === null
+    && !(l.code in SANS_PENSION));
   const autres = vivants.filter((l) => !enBulle.has(l.code));
   const pastilles = Object.entries(FAMILLES_INVENTAIRE).map(([cle, libelle]) => {
     const siens = autres.filter((l) => l.famille === cle);

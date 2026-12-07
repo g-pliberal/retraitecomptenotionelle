@@ -661,7 +661,10 @@ def test_la_carte_montre_tous_les_regimes_qui_servent_encore_des_pensions():
     import json
     paquet = json.loads((DONNEES.parent / "moteur" / "donnees.json").read_text(encoding="utf-8"))
     lignes = paquet["inventaire"]
-    vivants = {l["code"] for l in lignes if l.get("extinction") is None}
+    # Les cotisants de solidarité agricoles n'ont pas de régime : la cotisation
+    # du code rural, L. 731-23, est due par ceux qui restent sous le seuil
+    # d'affiliation de L. 722-5, et ne verse aucune pension.
+    vivants = {l["code"] for l in lignes if l.get("extinction") is None} - {"cotisants_solidarite"}
     _, corps = rendre("/caisses")
     carte = corps[corps.index('class="carte-des-caisses"'):]
     carte = carte[:carte.index('id="caisse-')]
