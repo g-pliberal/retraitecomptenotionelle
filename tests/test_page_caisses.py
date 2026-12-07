@@ -618,7 +618,33 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/caisses")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    assert "18 caisses qui ont une fiche" in texte
+    assert "18 régimes qui ont une fiche" in texte
     assert "77 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
+
+
+#: Le régime de chaque bulle, et la caisse qui le gère selon le référentiel
+#: des gestionnaires (Gilles, 7 décembre 2026 : des régimes, chacun avec sa
+#: caisse).
+CAISSE_DE_CHAQUE_BULLE = {
+    "cnav": "Cnav", "agirc_arrco": "Fédération Agirc-Arrco", "fpe": "L'État",
+    "cnracl": "CNRACL", "ircantec": "Ircantec", "rafp": "ERAFP", "rci": "CPSTI",
+    "cnavpl": "CNAVPL", "cnbf": "CNBF", "msa_exploitants": "MSA",
+    "msa_salaries": "MSA", "sncf": "CPRP SNCF", "ratp": "CRP RATP",
+    "cnieg": "CNIEG", "enim": "ENIM", "crpcen": "CRPCEN",
+    # Deux noms sans sigle, trop longs pour une bulle : la bulle les abrège.
+    "mines": "la Caisse des dépôts", "banque_de_france": "sa caisse",
+}
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
+    _, corps = rendre("/caisses")
+    carte = corps[corps.index('class="carte-des-caisses"'):]
+    carte = carte[:carte.index("</div>\n</div>") if "</div>\n</div>" in carte else len(carte)]
+    assert "Une vingtaine de régimes" in re.sub(r"<[^>]+>", " ", corps)
+    for ident, caisse in CAISSE_DE_CHAQUE_BULLE.items():
+        bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
+        bulle = bulle[:bulle.index("</a>")]
+        assert f"géré par {caisse}" in html.unescape(bulle), (ident, bulle)

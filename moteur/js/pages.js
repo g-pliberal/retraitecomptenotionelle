@@ -3386,6 +3386,7 @@ const POSTES_FINANCEMENT = [
  */
 const TEXTE_DES_CAISSES = {
   cnav: {
+    regime: "regime_general",
     famille: "Salariés du privé", court: "Assurance retraite",
     nom: "L'Assurance retraite (Cnav)",
     pour: "Salariés du privé, contractuels du public, artisans et commerçants : "
@@ -3405,6 +3406,7 @@ const TEXTE_DES_CAISSES = {
       + "spéciaux fermés (SNCF, RATP, mines…), et l'État la rembourse.",
   },
   agirc_arrco: {
+    regime: "agirc_arrco",
     famille: "Salariés du privé", court: "Agirc-Arrco", nom: "L'Agirc-Arrco",
     pour: "Tous les salariés du privé : c'est leur retraite complémentaire, le "
       + "deuxième étage.",
@@ -3421,6 +3423,7 @@ const TEXTE_DES_CAISSES = {
       + "en réserve. Elle n'a aucune dette.",
   },
   fpe: {
+    regime: "fonction_publique_etat",
     famille: "Fonction publique", court: "État",
     nom: "Les fonctionnaires de l'État",
     pour: "Enseignants, policiers, militaires, agents des ministères : une "
@@ -3438,6 +3441,7 @@ const TEXTE_DES_CAISSES = {
       + "traitement de ses agents actifs, fixée pour équilibrer le compte.",
   },
   cnracl: {
+    regime: "cnracl",
     famille: "Fonction publique", court: "CNRACL", nom: "La CNRACL",
     pour: "Fonctionnaires des mairies, des départements, des régions et des "
       + "hôpitaux.",
@@ -3453,6 +3457,7 @@ const TEXTE_DES_CAISSES = {
       + "n'avaient pas de financement en 2023.",
   },
   ircantec: {
+    regime: "ircantec",
     famille: "Fonction publique", court: "Ircantec", nom: "L'Ircantec",
     pour: "Les contractuels de l'État, des collectivités et des hôpitaux, et "
       + "les élus locaux : leur complémentaire.",
@@ -3465,6 +3470,7 @@ const TEXTE_DES_CAISSES = {
       + "réserve.",
   },
   rafp: {
+    regime: "rafp",
     famille: "Fonction publique", court: "RAFP", nom: "La RAFP",
     pour: "Tous les fonctionnaires : une petite retraite en plus, sur leurs "
       + "primes.",
@@ -3480,6 +3486,7 @@ const TEXTE_DES_CAISSES = {
       + "ses recettes viennent des placements.",
   },
   rci: {
+    regime: "rci",
     famille: "Indépendants et libéraux", court: "RCI",
     nom: "La complémentaire des indépendants (RCI)",
     pour: "Artisans et commerçants : leur deuxième étage. Leur base est "
@@ -3494,6 +3501,7 @@ const TEXTE_DES_CAISSES = {
       + "réserve : l'une des caisses les mieux dotées.",
   },
   cnavpl: {
+    regime: "cnavpl",
     famille: "Indépendants et libéraux", court: "Libéraux",
     nom: "Les caisses des professions libérales (CNAVPL)",
     pour: "Médecins, kinés, pharmaciens, architectes, experts-comptables… Une "
@@ -3510,6 +3518,7 @@ const TEXTE_DES_CAISSES = {
       + "réserves, presque tous dans les caisses de métier.",
   },
   cnbf: {
+    regime: "cnbf",
     famille: "Indépendants et libéraux", court: "Avocats",
     nom: "La caisse des avocats (CNBF)", pour: "Les avocats, base et complémentaire.",
     mode: "forfait",
@@ -3522,6 +3531,7 @@ const TEXTE_DES_CAISSES = {
       + "activité pour un retraité : la profession est jeune.",
   },
   msa_exploitants: {
+    regime: "msa_non_salaries",
     famille: "Agriculture", court: "Exploitants", nom: "La MSA, exploitants agricoles",
     pour: "Agriculteurs, viticulteurs, éleveurs à leur compte.",
     mode: "trimestres",
@@ -3534,6 +3544,7 @@ const TEXTE_DES_CAISSES = {
       + "seulement viennent des cotisations des agriculteurs.",
   },
   msa_salaries: {
+    regime: "msa_salaries",
     famille: "Agriculture", court: "Salariés agricoles",
     nom: "La MSA, salariés agricoles",
     pour: "Ouvriers agricoles, salariés des coopératives et du Crédit agricole.",
@@ -3547,6 +3558,7 @@ const TEXTE_DES_CAISSES = {
       + "des autres caisses, par la compensation entre régimes.",
   },
   sncf: {
+    regime: "sncf",
     famille: "Régimes spéciaux", court: "SNCF", nom: "La caisse de la SNCF",
     pour: "Les cheminots embauchés au statut avant 2020.",
     mode: "trimestres", droits: "Des trimestres de service, comme les fonctionnaires.",
@@ -3557,6 +3569,7 @@ const TEXTE_DES_CAISSES = {
       + `${parts(c.financement.etat)} € viennent de l'État.`,
   },
   ratp: {
+    regime: "ratp",
     famille: "Régimes spéciaux", court: "RATP", nom: "La caisse de la RATP",
     pour: "Les agents embauchés avant septembre 2023.",
     mode: "trimestres", droits: "Des trimestres de service.",
@@ -3567,6 +3580,7 @@ const TEXTE_DES_CAISSES = {
       + "régime général et à l'Agirc-Arrco.",
   },
   cnieg: {
+    regime: "ieg",
     famille: "Régimes spéciaux", court: "Énergie",
     nom: "La caisse des industries électriques et gazières (CNIEG)",
     pour: "Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant "
@@ -3579,6 +3593,7 @@ const TEXTE_DES_CAISSES = {
       + "contribution tarifaire d'acheminement, paie une part de ces pensions.",
   },
   enim: {
+    regime: "marins",
     famille: "Régimes spéciaux", court: "Marins", nom: "La caisse des marins (ENIM)",
     pour: "Les marins de commerce et de pêche.",
     mode: "trimestres", droits: "Des trimestres de navigation.",
@@ -3588,6 +3603,7 @@ const TEXTE_DES_CAISSES = {
     fait: (c) => `L'État paie ${parts(c.financement.etat)} € sur 100.`,
   },
   mines: {
+    regime: "mines", gerePar: "la Caisse des dépôts",
     famille: "Régimes spéciaux", court: "Mines", nom: "La caisse des mines (CANSSM)",
     pour: "Les anciens mineurs et leurs veuves.",
     mode: "trimestres", droits: "Des trimestres de travail à la mine.",
@@ -3599,6 +3615,7 @@ const TEXTE_DES_CAISSES = {
       + "l'État paie.",
   },
   banque_de_france: {
+    regime: "banque_de_france", gerePar: "sa caisse",
     famille: "Régimes spéciaux", court: "Banque de France",
     nom: "La caisse de la Banque de France",
     pour: "Les agents de la Banque de France embauchés avant septembre 2023.",
@@ -3610,6 +3627,7 @@ const TEXTE_DES_CAISSES = {
       + `réserves : ${g.nombre(c.reserves.mois / 12, 0)} ans de pensions.`,
   },
   crpcen: {
+    regime: "crpcen",
     famille: "Régimes spéciaux", court: "Notaires",
     nom: "La caisse des clercs et employés de notaire (CRPCEN)",
     pour: "Les salariés des études de notaire embauchés avant septembre 2023.",
@@ -3870,6 +3888,22 @@ function ficheDeLaCaisse(ident, c) {
     + textesDeLaCaisse(ident), `caisse-${ident}`);
 }
 
+/**
+ * La caisse qui gère le régime d'une bulle (Gilles, 7 décembre 2026 : la
+ * carte montre des régimes, chacun avec sa caisse) : le gestionnaire que
+ * l'inventaire lui donne, par son sigle quand son nom en porte un ; `gerePar`
+ * abrège, dans le texte d'une caisse, un nom sans sigle trop long pour la bulle.
+ */
+function caisseDuRegime(code, inventaire, gestionnaires) {
+  const ligne = (inventaire || []).find((l) => l.code === code);
+  const noms = ((ligne && ligne.gestionnaires) || []).map((g) => {
+    const nom = (gestionnaires[g] && gestionnaires[g].nom) || g;
+    const sigle = nom.match(/\(([^)]+)\)/);
+    return sigle ? sigle[1] : nom;
+  });
+  return noms.join(" et ");
+}
+
 function caissesDeRetraite(contexte) {
   const donnees = contexte.paquet.caisses;
   // L'ordre de la page est celui du texte, par famille, et non celui du
@@ -3887,17 +3921,20 @@ function caissesDeRetraite(contexte) {
         return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
           + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}">`
-          + `${TEXTE_DES_CAISSES[ident].court}<small>${effectif} retraités</small></a></li>`;
+          + `${TEXTE_DES_CAISSES[ident].court}<small>${effectif} retraités</small>`
+          + `<small class="gere-par">géré par ${echapper(TEXTE_DES_CAISSES[ident].gerePar
+            || caisseDuRegime(TEXTE_DES_CAISSES[ident].regime, contexte.paquet.inventaire,
+              contexte.paquet.gestionnaires || {}))}</small></a></li>`;
       }).join("");
     return `<div class="famille-de-caisses"><h2>${famille}</h2><ul class="bulles">${bulles}</ul></div>`;
   }).join("");
 
   const tete = g.affiche(
     "Les caisses",
-    "Une vingtaine de caisses. <span class=\"cle-texte\">Chacune ses règles.</span>",
-    `Chaque bulle est l'une des ${idents.length} caisses qui ont une fiche : `
-    + "plus elle est grosse, plus elle paie de retraités. Touchez-en une pour "
-    + "voir comment elle marche. Les "
+    "Une vingtaine de régimes. <span class=\"cle-texte\">Chacun ses règles.</span>",
+    `Chaque bulle est l'un des ${idents.length} régimes qui ont une fiche, avec `
+    + "la caisse qui le gère : plus elle est grosse, plus le régime paie de "
+    + "retraités. Touchez-en une pour voir comment il marche. Les "
     + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
     + "d'hier et d'aujourd'hui, petites caisses et sections comprises, sont dans "
     + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `
