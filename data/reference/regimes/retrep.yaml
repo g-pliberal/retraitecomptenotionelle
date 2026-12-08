@@ -43,3 +43,37 @@ inventaire:
     services d'enseignement, servies jusqu'à la pension réelle du régime
     général, puis éteintes. La fiche `retrep_avantages_temporaires` le
     décrit en dix versions, du 1er janvier 1980 à aujourd'hui.
+caisse:
+  ident: retrep
+  rang: 73
+  famille: Fonction publique
+  court: Maîtres du privé, départ anticipé
+  nom: Le régime temporaire de retraite des maîtres du privé (RETREP)
+  gere_par: APC
+  pour: >-
+    Les maîtres et documentalistes de l'enseignement privé sous contrat, qui
+    partent au même âge que leurs collègues titulaires du public.
+  mode: trimestres
+  droits: >-
+    Les services d'enseignement ; quinze ans au moins pour partir à l'âge du
+    maître public.
+  calcul: >-
+    Avant l'âge du régime général, l'État verse ce que paieraient le régime
+    général et la complémentaire au taux plein ; puis leur vraie pension.
+  argent: >-
+    L'État, en entier, sur le programme 139 ; 877 080 € de frais de gestion
+    versés à l'APC en 2024 (rapport annuel de performances).
+  effectifs_manquent: >-
+    Source cherchée : le nombre de maîtres servis par l'APC, que ni le
+    rapport annuel de performances 2024 de l'enseignement scolaire ni le
+    projet annuel de la mission ne publient.
+  decide: >-
+    Le gouvernement, par décret, codifié au code de l'éducation ; l'APC
+    liquide et paie pour l'État.
+  fait: >-
+    Un avantage temporaire : il s'éteint quand le régime général prend le
+    relais.
+  textes:
+    - {reference: "décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres", id: LEGITEXT000006063310}
+    - {reference: "code de l'éducation, L. 914-1-1 : le régime temporaire de retraite", id: LEGIARTI000025058639}
+    - {reference: "code de l'éducation, R. 914-120 : les conditions du départ", id: LEGIARTI000020055876}

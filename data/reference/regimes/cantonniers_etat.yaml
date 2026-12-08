@@ -37,3 +37,29 @@ inventaire:
     ne reste que des pensions résiduelles, gérées en fonds spéciaux par
     la Caisse des dépôts : plus de carrière à simuler. L'index n'a des
     textes de 1896 et 1950 que les titres.
+caisse:
+  ident: cantonniers_etat
+  rang: 79
+  famille: Fonction publique
+  court: Cantonniers de l'État
+  nom: Les retraites des cantonniers de l'État et les fonds spéciaux
+  gere_par: Caisse des dépôts
+  pour: >-
+    Les anciens cantonniers et agents des Ponts et Chaussées, du chemin de
+    fer de l'Hérault et des cantonniers de l'Isère.
+  mode: rentes
+  droits: Des rentes viagères, constituées avant la sécurité sociale.
+  calcul: >-
+    Une rente viagère, que le décret de 1896 organise ; il ne reste que des
+    pensions résiduelles.
+  argent: >-
+    Des fonds spéciaux, que la Caisse des dépôts gère pour les services qui
+    en ont eu les agents.
+  effectifs_manquent: >-
+    Source cherchée : les rentiers de ces fonds, que la Caisse des dépôts
+    gère sans les compter dans son rapport annuel.
+  decide: Le gouvernement, par décret ; la Caisse des dépôts liquide et paie.
+  fait: Un régime d'avant 1945, qui ne sert plus que des pensions résiduelles.
+  textes:
+    - {reference: "décret du 22 février 1896 : la retraite des cantonniers de l'État", id: JORFTEXT000000848515}
+    - {reference: "décret n° 93-426 du 18 mars 1993, article 2 : les fonds spéciaux", id: LEGIARTI000006928885}

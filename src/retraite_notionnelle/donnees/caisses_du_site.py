@@ -158,7 +158,8 @@ class RegimePropre:
 #: l'ASV des médecins, que la CARMF compte au 1er juillet, et les deux tranches
 #: de la CPS de Polynésie, que compte le COSR de Polynésie française ; les
 #: gérants de débits de tabac, que compte le projet annuel de performances de
-#: la mission « Régimes sociaux et de retraite ».
+#: la mission « Régimes sociaux et de retraite » ; les fonctionnaires de
+#: Nouvelle-Calédonie, que compte leur gouvernement (8 décembre 2026).
 PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("ircec_raap", "ircec_raap"),
     RegimePropre("ircec_racd", "ircec_racd"),
@@ -169,6 +170,7 @@ PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("cps_polynesie", "cps_polynesie"),
     RegimePropre("cps_polynesie_tranche_b", "cps_polynesie_tranche_b"),
     RegimePropre("gerants_debits_tabac", "gerants_debits_tabac"),
+    RegimePropre("fonctionnaires_pacifique", "fonctionnaires_pacifique"),
 )
 
 
@@ -184,7 +186,9 @@ class RegimeSansChiffre:
 
 #: Les quatre autres troisièmes étages des professions de santé, que leurs
 #: caisses ne comptent que tous régimes confondus ; la section B des notaires
-#: et le RAAP au taux aménagé, comptés avec la CPRN et le RAAP.
+#: et le RAAP au taux aménagé, comptés avec la CPRN et le RAAP ; puis huit
+#: régimes de la fonction publique, fermés, payés par l'État ou gérés en
+#: fonds, dont personne ne publie les effectifs à part (8 décembre 2026).
 SANS_CHIFFRES: tuple[RegimeSansChiffre, ...] = (
     RegimeSansChiffre("asv_auxiliaires_medicaux"),
     RegimeSansChiffre("asv_chirurgiens_dentistes"),
@@ -192,6 +196,14 @@ SANS_CHIFFRES: tuple[RegimeSansChiffre, ...] = (
     RegimeSansChiffre("asv_directeurs_laboratoire"),
     RegimeSansChiffre("cprn_section_b"),
     RegimeSansChiffre("ircec_raap_taux_amenage"),
+    RegimeSansChiffre("crfom"),
+    RegimeSansChiffre("fonctionnaires_algerie_maroc_tunisie"),
+    RegimeSansChiffre("crfm_mayotte"),
+    RegimeSansChiffre("caisses_locales_alsace_moselle"),
+    RegimeSansChiffre("cultes_alsace_moselle"),
+    RegimeSansChiffre("retrep"),
+    RegimeSansChiffre("atc_icna"),
+    RegimeSansChiffre("cantonniers_etat"),
 )
 
 

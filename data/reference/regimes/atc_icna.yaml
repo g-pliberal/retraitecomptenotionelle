@@ -45,3 +45,33 @@ inventaire:
     mois de 1998 à 2026, chaque montant à son arrêté, est préparée hors du
     dépôt (dossier du projet `architecture/atc-icna/`, versions-proposees.yaml,
     § 2), à verser avec la prestation temporaire.
+caisse:
+  ident: atc_icna
+  rang: 74
+  famille: Fonction publique
+  court: Contrôleurs aériens, allocation
+  nom: L'allocation temporaire complémentaire des contrôleurs aériens (ATC-ICNA)
+  gere_par: Caisse des dépôts
+  pour: >-
+    Les ingénieurs du contrôle de la navigation aérienne radiés des cadres,
+    en plus de leur pension de fonctionnaire de l'État.
+  mode: forfait
+  droits: >-
+    Une part de l'indemnité spéciale de qualification, que la pension de
+    l'État ne compte pas.
+  calcul: >-
+    Allocation = un pourcentage de l'indemnité, fixé par la loi selon l'année
+    de radiation, pour un temps ; depuis 2016, un complément individuel.
+  argent: >-
+    Un fonds de gestion créé en 1998, que la Caisse des dépôts tient.
+  effectifs_manquent: >-
+    Source cherchée : les allocataires du fonds, que la Caisse des dépôts
+    nomme dans sa carte des régimes sans les compter.
+  decide: Le Parlement, par la loi de 1989 sur le corps, et le gouvernement, par décret.
+  fait: >-
+    Une prestation temporaire, servie à côté de la pension, et non une
+    pension.
+  textes:
+    - {reference: "loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation", id: LEGIARTI000053279787}
+    - {reference: "décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire", id: LEGITEXT000033737524}
+    - {reference: "décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion", id: JORFTEXT000000574356}

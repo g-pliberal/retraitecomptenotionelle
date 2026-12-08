@@ -43,3 +43,31 @@ inventaire:
     caisse dont l'effectif est publié n'a plus que deux pensionnés. Le
     statut territorial route vers la CNRACL, ce qui est juste pour les
     collectivités affiliées.
+caisse:
+  ident: caisses_locales_alsace_moselle
+  rang: 76
+  famille: Fonction publique
+  court: Collectivités d'Alsace-Moselle
+  nom: Les régimes locaux des collectivités d'Alsace-Moselle
+  gere_par: Les collectivités et la Caisse des dépôts
+  pour: >-
+    Les titulaires des collectivités d'Alsace-Moselle qui ne sont pas à la
+    CNRACL : des dizaines de régimes, un par collectivité.
+  mode: annuités
+  droits: Des années de services, au règlement local de chaque caisse.
+  calcul: >-
+    Celui du règlement de chaque caisse, qu'aucun journal officiel ne
+    publie.
+  argent: >-
+    Les collectivités ; celles qui ont rejoint la CNRACL y ont affilié leurs
+    titulaires.
+  effectifs_manquent: >-
+    Source cherchée : un recensement des caisses locales. La seule dont
+    l'effectif est publié, celle du personnel départemental du Haut-Rhin,
+    avait deux pensionnés fin 2022 (Caisse des dépôts).
+  decide: Chaque collectivité, par son règlement.
+  fait: >-
+    Des régimes qui s'éteignent : les collectivités rejoignent la CNRACL.
+  textes:
+    - {reference: "décret n° 2003-1306 du 26 décembre 2003, article 66 : l'affiliation à la CNRACL", id: LEGIARTI000023414174}
+    - {reference: "décret n° 84-104 du 9 février 1984, article 2 : la liste des caisses", id: LEGIARTI000006766410}

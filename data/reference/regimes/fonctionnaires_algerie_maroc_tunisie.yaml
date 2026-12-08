@@ -34,3 +34,32 @@ inventaire:
     les dahirs marocains et tunisiens n'y sont que par leurs homologations
     et les règles de coordination (services du 1er avril 1938 au 1er
     juillet 1962). Aucun cotisant depuis 1962.
+caisse:
+  ident: fonctionnaires_algerie_maroc_tunisie
+  rang: 78
+  famille: Fonction publique
+  court: Fonctionnaires d'Afrique du Nord
+  nom: Les caisses des fonctionnaires d'Algérie, du Maroc et de Tunisie
+  gere_par: L'État
+  pour: >-
+    Les anciens fonctionnaires français d'Algérie, du Maroc et de Tunisie,
+    dont l'État garantit les pensions depuis l'indépendance.
+  mode: annuités
+  droits: >-
+    Des années de services, jusqu'en 1962 au plus tard ; celles d'Algérie de
+    1938 à 1962 sont validées et coordonnées.
+  calcul: >-
+    Celui du règlement de chaque caisse, que la loi garantit ; les services
+    se coordonnent avec les pensions civiles et militaires.
+  argent: >-
+    Plus aucune cotisation depuis 1962 : l'État garantit les pensions.
+  effectifs_manquent: >-
+    Source cherchée : les pensions garanties comptées à part ; le service des
+    retraites de l'État n'en publie pas le nombre.
+  decide: Le Parlement, par les lois de garantie ; le gouvernement, par décret.
+  fait: >-
+    Fermées en 1962 : aucun cotisant, des pensions que l'État garantit.
+  textes:
+    - {reference: "décret du 16 juillet 1907 : la caisse des retraites de l'Algérie", id: JORFTEXT000000664903}
+    - {reference: "décret n° 68-326 du 5 avril 1968 : les services d'Algérie validés", id: JORFTEXT000000514424}
+    - {reference: "loi n° 81-734 du 3 août 1981, article 26 : la garantie de l'État", id: LEGIARTI000006273652}

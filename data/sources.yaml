@@ -1075,6 +1075,24 @@ institutions:
           25 078 cotisants et 37 696 pensionnés en 2022, ratio de 0,67. Voulu
           pour la page des caisses le 7 décembre 2026 (action 193).
 
+      - id: gnc_communique_clr_2022
+        titre: >-
+          Communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars 2022
+          sur la réforme des retraites des fonctionnaires : les affiliés et
+          les pensionnés de la caisse locale de retraites (CLR), fin 2019 et
+          fin 2020
+        url: https://gouv.nc/sites/default/files/atoms/files/2022.03.09_cp_reforme_des_retraites_des_fonctionnaires_ok.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          « À la fin de l'année 2020, le régime couvrait une population
+          d'environ 10 947 agents affiliés (contre 10 699 agents affiliés à
+          fin 2019), ainsi que 5 307 pensionnés (contre 5183 à fin 2019),
+          dont 4 678 pensions principales. » Voulu pour la page des caisses le
+          8 décembre 2026 (action 193). Source cherchée pour après 2020 : les
+          rapports d'activité de la CLR, que le conteneur n'a pas trouvés.
+
       - id: cosr_polynesie_rapport_2021
         titre: >-
           Rapport public annuel 2021 du Conseil d'orientation et de suivi des

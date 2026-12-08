@@ -116,3 +116,35 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.0
     perimetre_taux: agent_seul
+caisse:
+  ident: cultes_alsace_moselle
+  rang: 72
+  famille: Fonction publique
+  court: Cultes d'Alsace-Moselle
+  nom: Les pensions des ministres des cultes d'Alsace-Moselle
+  gere_par: L'État
+  pour: >-
+    Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle,
+    que l'État rémunère, et leurs veuves et orphelins.
+  mode: annuités
+  droits: >-
+    Des années de services, dix au moins ; aucune cotisation n'est retenue.
+  calcul: >-
+    Pension = traitement × 20/60 après dix ans, plus 1/60 par année jusqu'à
+    trente, 1/120 au-delà, 45/60 au plus ; à 60 ans depuis 2001.
+  argent: >-
+    L'État, sur son budget : les pensions sont « de l'État » depuis 2007.
+  effectifs_manquent: >-
+    Source cherchée : le nombre de pensionnés, que l'État paie avec ses
+    fonctionnaires. En fonction, 1 144 ministres des cultes au 31 décembre
+    2022 (réponse à la question écrite n° 7183, JO du 31 octobre 2023).
+  decide: >-
+    Le gouvernement, par décret, qui modifie la loi locale de 1909 ; le
+    ministère de l'intérieur liquide.
+  fait: >-
+    Une pension de l'État sans cotisation, au barème d'une loi locale de
+    1909, d'avant le retour de l'Alsace-Moselle à la France.
+  textes:
+    - {reference: "loi locale du 15 novembre 1909 : traitements et pensions des ministres des cultes", id: JORFTEXT000000315082}
+    - {reference: "arrêté du 29 mai 2001 : 60 ans au lieu de 65", id: JORFTEXT000000590423}
+    - {reference: "décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État", id: JORFTEXT000000279682}

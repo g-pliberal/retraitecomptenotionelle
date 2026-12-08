@@ -4322,7 +4322,11 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # santé, la section B des notaires, le RAAP à demi-taux, dont aucun
     # effectif n'est publié à part, et les gérants de débits de tabac. Juste
     # assez, la même décision attendant Gilles.
-    "/caisses": (505, 0, 0, 0),
+    # De 505 à 590, pour 586 lus, le 8 décembre : neuf bulles de plus, la
+    # fonction publique (la CLR de Nouvelle-Calédonie, comptée par son
+    # gouvernement, et huit régimes sans effectif publié à part), neuf mots
+    # environ chacune. Juste assez, la même décision attendant Gilles.
+    "/caisses": (590, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

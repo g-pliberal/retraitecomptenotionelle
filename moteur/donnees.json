@@ -17058,6 +17058,23 @@ true
 "regime":"asv_sages_femmes",
 "textes":[["décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année","LEGIARTI000025077318"],["décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service","LEGIARTI000052567982"]]
 },
+"atc_icna":{
+"argent":"Un fonds de gestion créé en 1998, que la Caisse des dépôts tient.",
+"calcul":"Allocation = un pourcentage de l'indemnité, fixé par la loi selon l'année de radiation, pour un temps ; depuis 2016, un complément individuel.",
+"court":"Contrôleurs aériens, allocation",
+"decide":"Le Parlement, par la loi de 1989 sur le corps, et le gouvernement, par décret.",
+"droits":"Une part de l'indemnité spéciale de qualification, que la pension de l'État ne compte pas.",
+"effectifsManquent":"Source cherchée : les allocataires du fonds, que la Caisse des dépôts nomme dans sa carte des régimes sans les compter.",
+"fait":"Une prestation temporaire, servie à côté de la pension, et non une pension.",
+"famille":"Fonction publique",
+"gerePar":"Caisse des dépôts",
+"mode":"forfait",
+"nom":"L'allocation temporaire complémentaire des contrôleurs aériens (ATC-ICNA)",
+"pour":"Les ingénieurs du contrôle de la navigation aérienne radiés des cadres, en plus de leur pension de fonctionnaire de l'État.",
+"rang":74,
+"regime":"atc_icna",
+"textes":[["loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation","LEGIARTI000053279787"],["décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire","LEGITEXT000033737524"],["décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion","JORFTEXT000000574356"]]
+},
 "banque_de_france":{
 "calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
 "court":"Banque de France",
@@ -17088,6 +17105,40 @@ true
 "rang":410,
 "regime":"cafat_nouvelle_caledonie",
 "textes":[["loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 22 : la protection sociale est de sa compétence","JORFTEXT000000393606"],["délibération n° 458 du 8 janvier 2009 portant réforme de l'assurance vieillesse, rédaction du 24 février 2022 (congrès, hors JORF)",null]]
+},
+"caisses_locales_alsace_moselle":{
+"argent":"Les collectivités ; celles qui ont rejoint la CNRACL y ont affilié leurs titulaires.",
+"calcul":"Celui du règlement de chaque caisse, qu'aucun journal officiel ne publie.",
+"court":"Collectivités d'Alsace-Moselle",
+"decide":"Chaque collectivité, par son règlement.",
+"droits":"Des années de services, au règlement local de chaque caisse.",
+"effectifsManquent":"Source cherchée : un recensement des caisses locales. La seule dont l'effectif est publié, celle du personnel départemental du Haut-Rhin, avait deux pensionnés fin 2022 (Caisse des dépôts).",
+"fait":"Des régimes qui s'éteignent : les collectivités rejoignent la CNRACL.",
+"famille":"Fonction publique",
+"gerePar":"Les collectivités et la Caisse des dépôts",
+"mode":"annuités",
+"nom":"Les régimes locaux des collectivités d'Alsace-Moselle",
+"pour":"Les titulaires des collectivités d'Alsace-Moselle qui ne sont pas à la CNRACL : des dizaines de régimes, un par collectivité.",
+"rang":76,
+"regime":"caisses_locales_alsace_moselle",
+"textes":[["décret n° 2003-1306 du 26 décembre 2003, article 66 : l'affiliation à la CNRACL","LEGIARTI000023414174"],["décret n° 84-104 du 9 février 1984, article 2 : la liste des caisses","LEGIARTI000006766410"]]
+},
+"cantonniers_etat":{
+"argent":"Des fonds spéciaux, que la Caisse des dépôts gère pour les services qui en ont eu les agents.",
+"calcul":"Une rente viagère, que le décret de 1896 organise ; il ne reste que des pensions résiduelles.",
+"court":"Cantonniers de l'État",
+"decide":"Le gouvernement, par décret ; la Caisse des dépôts liquide et paie.",
+"droits":"Des rentes viagères, constituées avant la sécurité sociale.",
+"effectifsManquent":"Source cherchée : les rentiers de ces fonds, que la Caisse des dépôts gère sans les compter dans son rapport annuel.",
+"fait":"Un régime d'avant 1945, qui ne sert plus que des pensions résiduelles.",
+"famille":"Fonction publique",
+"gerePar":"Caisse des dépôts",
+"mode":"rentes",
+"nom":"Les retraites des cantonniers de l'État et les fonds spéciaux",
+"pour":"Les anciens cantonniers et agents des Ponts et Chaussées, du chemin de fer de l'Hérault et des cantonniers de l'Isère.",
+"rang":79,
+"regime":"cantonniers_etat",
+"textes":[["décret du 22 février 1896 : la retraite des cantonniers de l'État","JORFTEXT000000848515"],["décret n° 93-426 du 18 mars 1993, article 2 : les fonds spéciaux","LEGIARTI000006928885"]]
 },
 "carcdsf":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
@@ -17421,6 +17472,40 @@ true
 ["délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)",null]
 ]
 },
+"crfm_mayotte":{
+"argent":"Plus de cotisation à la caisse depuis 2007 : la CNRACL ou l'État versent les pensions, la caisse ne préliquidant que la part antérieure.",
+"calcul":"Une pension unique : la part d'avant l'intégration sur les derniers émoluments, à 55 ans sauf option ; la suite aux règles d'accueil.",
+"court":"Fonctionnaires de Mayotte, avant 2011",
+"decide":"Le Parlement, par la loi de 2001 relative à Mayotte, qui dissout la caisse.",
+"droits":"Les années de services d'avant l'intégration, au règlement de la caisse au 1er janvier 2006.",
+"effectifsManquent":"Source cherchée : un compte à part. Le service des retraites de l'État compte ces pensions avec celles de ses fonctionnaires (jaune pensions).",
+"fait":"Une caisse en liquidation, dont les retraités sont payés par la CNRACL ou par l'État.",
+"famille":"Fonction publique",
+"gerePar":"CRFM",
+"mode":"annuités",
+"nom":"La caisse de retraite des fonctionnaires de Mayotte (CRFM)",
+"pour":"Les agents des collectivités publiques de Mayotte d'avant leur intégration dans les fonctions publiques, achevée fin 2010.",
+"rang":75,
+"regime":"crfm_mayotte",
+"textes":[["loi n° 2001-616 du 11 juillet 2001, article 64-1 : intégration et dissolution","LEGIARTI000025950147"],["décret n° 2013-255 du 26 mars 2013, article 2 : la CNRACL ou l'État paient","LEGIARTI000027239454"]]
+},
+"crfom":{
+"argent":"Plus aucune cotisation depuis 1976 : l'État sert les pensions.",
+"calcul":"Celui du décret du 21 avril 1950, que le dépôt n'a pas encore lu ; une retenue de 6 % du traitement pendant l'activité.",
+"court":"Fonctionnaires coloniaux",
+"decide":"Le Parlement : la loi de finances pour 1976 a fermé la caisse.",
+"droits":"Des années de services, jusqu'en 1975 ; les suivantes comptent aux pensions civiles et militaires.",
+"effectifsManquent":"Source cherchée : les pensions de la caisse comptées à part ; le service des retraites de l'État n'en publie pas le nombre.",
+"fait":"Fermée en 1976 : aucun cotisant, des pensions que l'État paie.",
+"famille":"Fonction publique",
+"gerePar":"L'État",
+"mode":"annuités",
+"nom":"La caisse de retraites de la France d'outre-mer (CRFOM)",
+"pour":"Les fonctionnaires des cadres coloniaux ; fermée en 1976, elle ne fait plus que payer des pensions.",
+"rang":77,
+"regime":"crfom",
+"textes":[["loi du 14 avril 1924, article 71 : la caisse intercoloniale","LEGIARTI000020851163"],["décret n° 50-1348 du 27 octobre 1950, article 43 : la retenue de 6 %","LEGIARTI000006504747"],["loi n° 75-1278 du 30 décembre 1975, article 73 : la fermeture","LEGIARTI000006272976"]]
+},
 "crpcen":{
 "calcul":"Pension selon le salaire et la durée, avec ses règles propres.",
 "court":"Notaires",
@@ -17464,6 +17549,23 @@ true
 "regime":"cssm_mayotte",
 "textes":[["décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte","LEGIARTI000006770150"],["ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein","LEGIARTI000033155436"]]
 },
+"cultes_alsace_moselle":{
+"argent":"L'État, sur son budget : les pensions sont « de l'État » depuis 2007.",
+"calcul":"Pension = traitement × 20/60 après dix ans, plus 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus ; à 60 ans depuis 2001.",
+"court":"Cultes d'Alsace-Moselle",
+"decide":"Le gouvernement, par décret, qui modifie la loi locale de 1909 ; le ministère de l'intérieur liquide.",
+"droits":"Des années de services, dix au moins ; aucune cotisation n'est retenue.",
+"effectifsManquent":"Source cherchée : le nombre de pensionnés, que l'État paie avec ses fonctionnaires. En fonction, 1 144 ministres des cultes au 31 décembre 2022 (réponse à la question écrite n° 7183, JO du 31 octobre 2023).",
+"fait":"Une pension de l'État sans cotisation, au barème d'une loi locale de 1909, d'avant le retour de l'Alsace-Moselle à la France.",
+"famille":"Fonction publique",
+"gerePar":"L'État",
+"mode":"annuités",
+"nom":"Les pensions des ministres des cultes d'Alsace-Moselle",
+"pour":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, que l'État rémunère, et leurs veuves et orphelins.",
+"rang":72,
+"regime":"cultes_alsace_moselle",
+"textes":[["loi locale du 15 novembre 1909 : traitements et pensions des ministres des cultes","JORFTEXT000000315082"],["arrêté du 29 mai 2001 : 60 ans au lieu de 65","JORFTEXT000000590423"],["décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État","JORFTEXT000000279682"]]
+},
 "enim":{
 "calcul":"Pension calculée sur un salaire forfaitaire, selon la catégorie du marin, et la durée de navigation.",
 "court":"Marins",
@@ -17477,6 +17579,39 @@ true
 "rang":270,
 "regime":"marins",
 "textes":[["code des transports, L. 5551-1 : les marins affiliés","LEGIARTI000042175295"],["loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie","JORFTEXT000000512335"]]
+},
+"fonctionnaires_algerie_maroc_tunisie":{
+"argent":"Plus aucune cotisation depuis 1962 : l'État garantit les pensions.",
+"calcul":"Celui du règlement de chaque caisse, que la loi garantit ; les services se coordonnent avec les pensions civiles et militaires.",
+"court":"Fonctionnaires d'Afrique du Nord",
+"decide":"Le Parlement, par les lois de garantie ; le gouvernement, par décret.",
+"droits":"Des années de services, jusqu'en 1962 au plus tard ; celles d'Algérie de 1938 à 1962 sont validées et coordonnées.",
+"effectifsManquent":"Source cherchée : les pensions garanties comptées à part ; le service des retraites de l'État n'en publie pas le nombre.",
+"fait":"Fermées en 1962 : aucun cotisant, des pensions que l'État garantit.",
+"famille":"Fonction publique",
+"gerePar":"L'État",
+"mode":"annuités",
+"nom":"Les caisses des fonctionnaires d'Algérie, du Maroc et de Tunisie",
+"pour":"Les anciens fonctionnaires français d'Algérie, du Maroc et de Tunisie, dont l'État garantit les pensions depuis l'indépendance.",
+"rang":78,
+"regime":"fonctionnaires_algerie_maroc_tunisie",
+"textes":[["décret du 16 juillet 1907 : la caisse des retraites de l'Algérie","JORFTEXT000000664903"],["décret n° 68-326 du 5 avril 1968 : les services d'Algérie validés","JORFTEXT000000514424"],["loi n° 81-734 du 3 août 1981, article 26 : la garantie de l'État","LEGIARTI000006273652"]]
+},
+"fonctionnaires_pacifique":{
+"argent":"Les cotisations des fonctionnaires et de leurs employeurs, relevées à plusieurs reprises ; déficitaire, la caisse a reçu des mesures d'urgence en 2023 et 2024 (avis n° 06/2024 du CESE de Nouvelle-Calédonie).",
+"calcul":"Pension = traitement × 2 % par annuité dans le décret de 1954 ; depuis les réformes, une minoration de 5 % à 9 % de toutes les pensions servies.",
+"court":"Fonctionnaires de Nouvelle-Calédonie",
+"decide":"Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.",
+"droits":"Des années de services ; la pension d'ancienneté en demandait trente, six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.",
+"fait":"{cotisants} agents affiliés pour {retraites} pensionnés fin {annee} : {cotisants_par_retraite} pour un, quand ils étaient huit pour un en 1986.",
+"famille":"Fonction publique",
+"gerePar":"CLR",
+"mode":"annuités",
+"nom":"La caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie (CLR)",
+"pour":"Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes : ils ont leur propre caisse, à la place de la CNRACL.",
+"rang":71,
+"regime":"fonctionnaires_pacifique",
+"textes":[["décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites","JORFTEXT000000486473"],["code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)",null]]
 },
 "fpe":{
 "calcul":"Pension = traitement indiciaire des 6 derniers mois × 75 % × (vos trimestres ÷ les trimestres exigés). Pas de moyenne sur 25 ans : c'est la fin de carrière qui compte.",
@@ -17730,6 +17865,23 @@ true
 "rang":360,
 "regime":"regies_ferroviaires_outre_mer",
 "textes":[["décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État","JORFTEXT000000332371"],["code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime","LEGIARTI000048701250"]]
+},
+"retrep":{
+"argent":"L'État, en entier, sur le programme 139 ; 877 080 € de frais de gestion versés à l'APC en 2024 (rapport annuel de performances).",
+"calcul":"Avant l'âge du régime général, l'État verse ce que paieraient le régime général et la complémentaire au taux plein ; puis leur vraie pension.",
+"court":"Maîtres du privé, départ anticipé",
+"decide":"Le gouvernement, par décret, codifié au code de l'éducation ; l'APC liquide et paie pour l'État.",
+"droits":"Les services d'enseignement ; quinze ans au moins pour partir à l'âge du maître public.",
+"effectifsManquent":"Source cherchée : le nombre de maîtres servis par l'APC, que ni le rapport annuel de performances 2024 de l'enseignement scolaire ni le projet annuel de la mission ne publient.",
+"fait":"Un avantage temporaire : il s'éteint quand le régime général prend le relais.",
+"famille":"Fonction publique",
+"gerePar":"APC",
+"mode":"trimestres",
+"nom":"Le régime temporaire de retraite des maîtres du privé (RETREP)",
+"pour":"Les maîtres et documentalistes de l'enseignement privé sous contrat, qui partent au même âge que leurs collègues titulaires du public.",
+"rang":73,
+"regime":"retrep",
+"textes":[["décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres","LEGITEXT000006063310"],["code de l'éducation, L. 914-1-1 : le régime temporaire de retraite","LEGIARTI000025058639"],["code de l'éducation, R. 914-120 : les conditions du départ","LEGIARTI000020055876"]]
 },
 "seita":{
 "argent":"Plus aucune cotisation : l'État paie les pensions sur son budget, au programme 195.",
@@ -18083,6 +18235,7 @@ true
 "asv_conventionnes":{"annee":2024,"comptes":null,"cotisants":122762,"demographie":{"annees":[2022,2023,2024],"cotisants":[122955,122389,122762],"retraites":[105318,109863,114104]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":114104,"source":"CARMF"},
 "asv_directeurs_laboratoire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_sages_femmes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"atc_icna":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "banque_de_france":{
 "annee":2024,
 "comptes":{
@@ -18425,6 +18578,8 @@ true
 "retraites":42748,
 "source":"CAFAT"
 },
+"caisses_locales_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"cantonniers_etat":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "carcdsf":{
 "annee":2025,
 "comptes":null,
@@ -20308,6 +20463,8 @@ true
 "retraites":13954,
 "source":"CPS"
 },
+"crfm_mayotte":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"crfom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crpcen":{
 "annee":2024,
 "comptes":{
@@ -21093,6 +21250,7 @@ true
 "source":"COR"
 },
 "cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3525]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3525,"source":"CSSM"},
+"cultes_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "enim":{
 "annee":2024,
 "comptes":{
@@ -21485,6 +21643,8 @@ true
 "retraites":63525,
 "source":"COR"
 },
+"fonctionnaires_algerie_maroc_tunisie":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"fonctionnaires_pacifique":{"annee":2020,"comptes":null,"cotisants":10947,"demographie":{"annees":[2019,2020],"cotisants":[10699,10947],"retraites":[5183,5307]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":5307,"source":"GNC"},
 "fpe":{
 "annee":2024,
 "comptes":{
@@ -24490,6 +24650,7 @@ true
 "source":"COR"
 },
 "regies_ferroviaires_outre_mer":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[46,40,34]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":34,"source":"CCSS"},
+"retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
 "sncf":{
 "annee":2024,

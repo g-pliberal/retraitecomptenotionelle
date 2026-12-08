@@ -4,7 +4,8 @@
 #            senat_avis_609_2025_mayotte (CSSM),
 #            carmf_rapports_asv (ASV des médecins),
 #            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B),
-#            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac)
+#            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac),
+#            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -57,6 +58,11 @@
 #    démographique cotisants/retraités de 0,67. » Une seule année : la Caisse
 #    des dépôts, qui le gère, ne publie pas ses effectifs dans son rapport
 #    annuel 2024 ; les PAP d'avant restent à lire. Ses réserves ne sont pas ici.
+# 3 quinquies. LA CAISSE LOCALE DE RETRAITES DES FONCTIONNAIRES DE
+#    NOUVELLE-CALÉDONIE (CLR) est comptée par le communiqué du gouvernement de
+#    la Nouvelle-Calédonie du 9 mars 2022 : agents affiliés et pensionnés,
+#    pensions de réversion comprises (4 678 « pensions principales » sur
+#    5 307 fin 2020), fin 2019 et fin 2020. Ses réserves ne sont pas ici.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -118,3 +124,5 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2019,cps_polynesie_tranche_b,39601,13975,CPS,,
 2020,cps_polynesie_tranche_b,37024,13954,CPS,,
 2022,gerants_debits_tabac,25078,37696,PAP,,
+2019,fonctionnaires_pacifique,10699,5183,GNC,,
+2020,fonctionnaires_pacifique,10947,5307,GNC,,

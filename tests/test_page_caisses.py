@@ -990,6 +990,9 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # Les gérants de débits de tabac, au projet annuel de performances de
         # la mission « Régimes sociaux et de retraite » du PLF 2026 (p. 61).
         "gerants_debits_tabac": ("PAP", {2022: (25_078, 37_696)}),
+        # Les fonctionnaires de Nouvelle-Calédonie, au communiqué de leur
+        # gouvernement du 9 mars 2022 : agents affiliés et pensionnés.
+        "fonctionnaires_pacifique": ("GNC", {2019: (10_699, 5_183), 2020: (10_947, 5_307)}),
     }
     assert [r.ident for r in PROPRES] == list(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1023,7 +1026,8 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
         for rang in range(1, 8):
             assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
         assert ("rapport d'activité" in fiche or "Sénat" in fiche or "COSR" in fiche
-                or "projet annuel de performances" in fiche), r.ident
+                or "projet annuel de performances" in fiche
+                or "gouvernement de la Nouvelle-Calédonie" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
         assert "caisses de libéraux" not in fiche, r.ident
@@ -1175,8 +1179,9 @@ def test_les_gerants_de_debits_de_tabac_sont_comptes_au_pap(caisses):
 
 
 def test_un_regime_sans_effectif_publie_a_sa_fiche_vide_de_chiffres(caisses):
-    assert {r.ident for r in SANS_CHIFFRES} == set(LIBERAUX_SANS_CHIFFRE)
-    for ident in LIBERAUX_SANS_CHIFFRE:
+    assert {r.ident for r in SANS_CHIFFRES} == {*LIBERAUX_SANS_CHIFFRE,
+                                                 *FONCTION_PUBLIQUE_SANS_CHIFFRE}
+    for ident in (*LIBERAUX_SANS_CHIFFRE, *FONCTION_PUBLIQUE_SANS_CHIFFRE):
         c = caisses[ident]
         # Rien d'inventé : ni cotisants, ni retraités, ni série.
         assert c["cotisants"] is None and c["retraites"] is None, ident
@@ -1207,4 +1212,54 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
     # Ils quittent la liste des régimes sans fiche.
     autres = corps[corps.index('class="autres-regimes"'):]
     for ident in (*LIBERAUX_SANS_CHIFFRE, "gerants_debits_tabac"):
+        assert f'data-regime="{ident}"' not in autres, ident
+
+
+# -- La fonction publique : les neuf autres régimes (8 décembre 2026) ---------
+#
+# Gilles veut tous les régimes traités de même. La caisse locale de retraites
+# des fonctionnaires de Nouvelle-Calédonie est comptée par le gouvernement de
+# la Nouvelle-Calédonie, communiqué du 9 mars 2022 : « À la fin de l'année
+# 2020, le régime couvrait une population d'environ 10 947 agents affiliés
+# (contre 10 699 agents affiliés à fin 2019), ainsi que 5 307 pensionnés
+# (contre 5183 à fin 2019) ». Les huit autres n'ont aucun effectif publié à
+# part : régimes fermés dont l'État ou la CNRACL sert les pensions avec les
+# siennes, fonds de la Caisse des dépôts, avantages temporaires que l'APC
+# paie pour l'État, pensions des cultes payées par l'État.
+
+FONCTION_PUBLIQUE_SANS_CHIFFRE = (
+    "crfom", "fonctionnaires_algerie_maroc_tunisie", "crfm_mayotte",
+    "caisses_locales_alsace_moselle", "cultes_alsace_moselle", "retrep",
+    "atc_icna", "cantonniers_etat")
+
+
+def test_la_caisse_locale_de_nouvelle_caledonie_est_comptee_par_son_gouvernement(caisses):
+    c = caisses["fonctionnaires_pacifique"]
+    assert (c["cotisants"], c["retraites"], c["annee"]) == (10_947, 5_307, 2020)
+    assert c["demographie"] == {"annees": [2019, 2020], "cotisants": [10_699, 10_947],
+                                "retraites": [5_183, 5_307]}
+    assert c["source"] == "GNC"
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
+    _, corps = rendre("/caisses")
+    for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, "fonctionnaires_pacifique"):
+        brut = _fiche(corps, ident)
+        fiche = _texte(brut).replace("\u00a0", " ").replace("\u202f", " ")
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in brut, (ident, rang)
+        assert "NaN" not in fiche and "null" not in fiche and "undefined" not in fiche, ident
+        if ident != "fonctionnaires_pacifique":
+            assert "ne sont pas publiés à part" in fiche, ident
+            assert "Source cherchée" in fiche, ident
+    # La CLR : 10 947 affiliés pour 5 307 pensionnés fin 2020, 2,1 pour un.
+    clr = _texte(_fiche(corps, "fonctionnaires_pacifique")).replace("\u00a0", " ") \
+        .replace("\u202f", " ")
+    assert "2,1" in clr and "gouvernement de la Nouvelle-Calédonie" in clr
+    # Les cultes d'Alsace-Moselle : 1 144 ministres en fonction fin 2022.
+    assert "1 144" in _texte(_fiche(corps, "cultes_alsace_moselle")).replace("\u00a0", " ") \
+        .replace("\u202f", " ")
+    autres = corps[corps.index('class="autres-regimes"'):]
+    for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, "fonctionnaires_pacifique"):
         assert f'data-regime="{ident}"' not in autres, ident

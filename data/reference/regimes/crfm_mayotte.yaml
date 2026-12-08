@@ -32,3 +32,33 @@ inventaire:
     sur ses derniers émoluments, et l'âge de 55 ans, sauf option ; ce
     règlement, adopté localement, n'est pas dans l'index (fiche
     `crfm_mayotte_pension_unique`).
+caisse:
+  ident: crfm_mayotte
+  rang: 75
+  famille: Fonction publique
+  court: Fonctionnaires de Mayotte, avant 2011
+  nom: La caisse de retraite des fonctionnaires de Mayotte (CRFM)
+  gere_par: CRFM
+  pour: >-
+    Les agents des collectivités publiques de Mayotte d'avant leur
+    intégration dans les fonctions publiques, achevée fin 2010.
+  mode: annuités
+  droits: >-
+    Les années de services d'avant l'intégration, au règlement de la caisse
+    au 1er janvier 2006.
+  calcul: >-
+    Une pension unique : la part d'avant l'intégration sur les derniers
+    émoluments, à 55 ans sauf option ; la suite aux règles d'accueil.
+  argent: >-
+    Plus de cotisation à la caisse depuis 2007 : la CNRACL ou l'État versent
+    les pensions, la caisse ne préliquidant que la part antérieure.
+  effectifs_manquent: >-
+    Source cherchée : un compte à part. Le service des retraites de l'État
+    compte ces pensions avec celles de ses fonctionnaires (jaune pensions).
+  decide: Le Parlement, par la loi de 2001 relative à Mayotte, qui dissout la caisse.
+  fait: >-
+    Une caisse en liquidation, dont les retraités sont payés par la CNRACL
+    ou par l'État.
+  textes:
+    - {reference: "loi n° 2001-616 du 11 juillet 2001, article 64-1 : intégration et dissolution", id: LEGIARTI000025950147}
+    - {reference: "décret n° 2013-255 du 26 mars 2013, article 2 : la CNRACL ou l'État paient", id: LEGIARTI000027239454}

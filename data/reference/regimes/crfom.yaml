@@ -25,3 +25,33 @@ inventaire:
     limite d'âge du cadre ni les bonifications de services hors d'Europe
     que la loi leur garde ; le dépôt n'a pas le règlement du décret
     n° 50-461 du 21 avril 1950 (fiche `crfom_regime_du_decret_1950`).
+caisse:
+  ident: crfom
+  rang: 77
+  famille: Fonction publique
+  court: Fonctionnaires coloniaux
+  nom: La caisse de retraites de la France d'outre-mer (CRFOM)
+  gere_par: L'État
+  pour: >-
+    Les fonctionnaires des cadres coloniaux ; fermée en 1976, elle ne fait
+    plus que payer des pensions.
+  mode: annuités
+  droits: >-
+    Des années de services, jusqu'en 1975 ; les suivantes comptent aux
+    pensions civiles et militaires.
+  calcul: >-
+    Celui du décret du 21 avril 1950, que le dépôt n'a pas encore lu ; une
+    retenue de 6 % du traitement pendant l'activité.
+  argent: >-
+    Plus aucune cotisation depuis 1976 : l'État sert les pensions.
+  effectifs_manquent: >-
+    Source cherchée : les pensions de la caisse comptées à part ; le service
+    des retraites de l'État n'en publie pas le nombre.
+  decide: >-
+    Le Parlement : la loi de finances pour 1976 a fermé la caisse.
+  fait: >-
+    Fermée en 1976 : aucun cotisant, des pensions que l'État paie.
+  textes:
+    - {reference: "loi du 14 avril 1924, article 71 : la caisse intercoloniale", id: LEGIARTI000020851163}
+    - {reference: "décret n° 50-1348 du 27 octobre 1950, article 43 : la retenue de 6 %", id: LEGIARTI000006504747}
+    - {reference: "loi n° 75-1278 du 30 décembre 1975, article 73 : la fermeture", id: LEGIARTI000006272976}

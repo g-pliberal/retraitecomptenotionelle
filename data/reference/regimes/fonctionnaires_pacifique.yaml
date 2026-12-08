@@ -1013,3 +1013,32 @@ cotisation:
     textes:
       taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2027-01-01 : retenue 13,1 %, contribution 28,5 % — délibération n° 346 : contribution « A partir du 1er janvier 2027 », sans terme", depuis: "2027-01-01"}
       assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2027-01-01"}
+caisse:
+  ident: fonctionnaires_pacifique
+  rang: 71
+  famille: Fonction publique
+  court: Fonctionnaires de Nouvelle-Calédonie
+  nom: La caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie (CLR)
+  gere_par: CLR
+  pour: >-
+    Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses
+    communes : ils ont leur propre caisse, à la place de la CNRACL.
+  mode: annuités
+  droits: >-
+    Des années de services ; la pension d'ancienneté en demandait trente,
+    six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.
+  calcul: >-
+    Pension = traitement × 2 % par annuité dans le décret de 1954 ; depuis
+    les réformes, une minoration de 5 % à 9 % de toutes les pensions servies.
+  argent: >-
+    Les cotisations des fonctionnaires et de leurs employeurs, relevées à
+    plusieurs reprises ; déficitaire, la caisse a reçu des mesures d'urgence
+    en 2023 et 2024 (avis n° 06/2024 du CESE de Nouvelle-Calédonie).
+  decide: >-
+    Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.
+  fait: >-
+    {cotisants} agents affiliés pour {retraites} pensionnés fin {annee} :
+    {cotisants_par_retraite} pour un, quand ils étaient huit pour un en 1986.
+  textes:
+    - {reference: "décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites", id: JORFTEXT000000486473}
+    - {reference: "code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)", id: null}

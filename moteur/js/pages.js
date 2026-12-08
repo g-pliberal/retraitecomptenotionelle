@@ -3571,6 +3571,9 @@ const SOURCE_DES_EFFECTIFS = {
     + "la CPS.",
   PAP: "Cotisants et pensionnés, au projet annuel de performances de la "
     + "mission « Régimes sociaux et de retraite » du PLF 2026.",
+  GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
+    + "2020, au communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars "
+    + "2022. Source cherchée pour la suite : les rapports d'activité de la CLR.",
   DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
     + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
     + "loi affilie les mêmes personnes aux deux régimes.",
@@ -3827,7 +3830,8 @@ Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 statistique 2025 de la CNAVPL. Cavimac, Opéra et Comédie-Française :
 rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
 IRCEC, CAFAT et CSSM : rapports d'activité de leur caisse, et l'avis du
-Sénat sur Mayotte.</p>`, "sources-des-caisses")}
+Sénat sur Mayotte. Fonctionnaires de Nouvelle-Calédonie : communiqué de
+leur gouvernement du 9 mars 2022.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;
