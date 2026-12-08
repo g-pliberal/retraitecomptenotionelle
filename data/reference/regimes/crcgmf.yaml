@@ -35,3 +35,27 @@ inventaire:
     les régimes légalement obligatoires. Son règlement n'est pas publié,
     et l'index ne dit pas quel régime de base couvrait ce personnel avant
     1990.
+caisse:
+  ident: crcgmf
+  rang: 486
+  famille: Régimes spéciaux
+  court: Transat et Messageries, à terre
+  nom: La caisse de retraites du personnel sédentaire de la CGMF (CRCGMF)
+  pour: >-
+    Le personnel à terre de la Transat et des Messageries maritimes ; les
+    navigants relèvent de l'ENIM.
+  mode: rentes
+  droits: Des années de service dans les compagnies, sous leurs anciens statuts.
+  calcul: >-
+    Un supplément aux pensions du régime général et des complémentaires, au
+    règlement de la caisse.
+  argent: >-
+    Les fonds de la caisse, devenue en 1995 une institution de retraite
+    supplémentaire, gérée par la Caisse des dépôts.
+  effectifs_manquent: >-
+    Source cherchée : ses pensionnés, que la Caisse des dépôts ne compte pas
+    dans son rapport annuel.
+  decide: Ses statuts, approuvés par arrêté en 1990 et 1995.
+  fait: Une caisse d'entreprise, devenue institution de retraite supplémentaire.
+  textes:
+    - {reference: "arrêté du 10 avril 1995 : les statuts et le règlement de la caisse", id: JORFARTI000002170505}

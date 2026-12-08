@@ -3577,6 +3577,13 @@ const SOURCE_DES_EFFECTIFS = {
   IEOM: "Salariés déclarés à la CPSWF au 30 juin, sans les fonctionnaires de "
     + "l'État, et retraités de l'année, aux rapports annuels économiques de "
     + "l'IEOM, 2021 à 2025, d'après la CPSWF.",
+  CDC: "Actifs qui cotisent et pensions en paiement au 31 décembre, au "
+    + "rapport d'activité annuel de la Caisse des dépôts sur le fonds, de 2018 "
+    + "à 2021. "
+    + "Source cherchée pour la suite : un rapport d'après 2021.",
+  ASSEMBLEES: "Pensionnés fin 2025 : 1 926 anciens députés, au rapport de la "
+    + "commission des comptes de l'Assemblée nationale, et 746 anciens "
+    + "sénateurs, au rapport du Sénat sur ses comptes.",
   DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
     + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
     + "loi affilie les mêmes personnes aux deux régimes.",
@@ -3793,18 +3800,22 @@ function caissesDeRetraite(contexte) {
   }).join("");
   // Repliées : leurs noms dépliés passeraient le budget de lecture de la page,
   // et la caisse de chacune se lit en clair, jamais en infobulle.
-  const autresRegimes = `<div class="autres-regimes">`
+  // Tous ont leur fiche depuis le 8 décembre 2026 : plus de liste repliée.
+  const autresRegimes = autres.length ? `<div class="autres-regimes">`
     + g.depliant(`Les ${autres.length} autres, sans fiche`, pastilles, "autres-regimes")
-    + "</div>";
+    + "</div>" : "";
 
   const tete = g.affiche(
     "Les caisses",
     `${vivants.length} régimes servent encore des pensions. `
     + "<span class=\"cle-texte\">Chacun ses règles.</span>",
-    `Les ${idents.length} régimes qui ont une fiche sont en `
-    + "bulle, à la taille de leurs retraités : touchez-en une. "
-    + `Les ${autres.length} autres, en pastille, mènent à la liste des `
-    + "régimes ; les "
+    (autres.length
+      ? `Les ${idents.length} régimes qui ont une fiche sont en `
+        + "bulle, à la taille de leurs retraités : touchez-en une. "
+        + `Les ${autres.length} autres, en pastille, mènent à la liste des `
+        + "régimes ; les "
+      : "Tous ont leur fiche, en bulle, à la taille de leurs retraités : "
+        + "touchez-en une ; les ")
     + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
     + "anciens compris, à "
     + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `

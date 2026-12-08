@@ -349,3 +349,30 @@ cotisation:
 # revalorisée comme celle de l'État (rapport d'activité 2019 de la Caisse des
 # dépôts : « Les retraites de base ont été revalorisées de 0,3 % au 1er janvier
 # 2019 »), ce que le moteur fait déjà.
+caisse:
+  ident: canssm_personnel
+  rang: 376
+  famille: Régimes spéciaux
+  court: Personnel de la caisse des mines
+  nom: La retraite des statutaires de la caisse des mines (CANSSM)
+  gere_par: Caisse des dépôts
+  pour: >-
+    Les agents statutaires de la caisse de sécurité sociale des mines,
+    recrutés jusqu'au 30 avril 2005.
+  mode: annuités
+  droits: Des années de service, au statut de la caisse.
+  calcul: >-
+    Pension = traitement × un taux par annuité, comme au code des pensions
+    civiles.
+  argent: >-
+    Les retenues des agents et la part de leur employeur, versées au fonds
+    que gère la Caisse des dépôts.
+  decide: >-
+    Le statut de la caisse, approuvé par arrêté ; la Caisse des dépôts gère
+    depuis 2009.
+  fait: >-
+    Fermé en 2005 : {cotisants} agents cotisent encore pour {retraites}
+    pensions fin {annee}.
+  textes:
+    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel", id: LEGIARTI000006764858}
+    - {reference: "arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés", id: JORFTEXT000021334669}

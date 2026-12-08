@@ -421,3 +421,26 @@ cotisation:
       19 décembre 2012, L. 715-1 ne compte plus de cotisations parmi les ressources du
       régime (LEGIARTI000026801979) ; la ligne reste ouverte, aucun agent embauché
       avant le 1er octobre 1954 n'étant plus en service.
+caisse:
+  ident: chemins_fer_secondaires
+  rang: 484
+  famille: Régimes spéciaux
+  court: Chemins de fer secondaires
+  nom: Le régime des chemins de fer secondaires et des tramways (loi de 1922)
+  gere_par: la Cnav
+  pour: >-
+    Les agents des chemins de fer secondaires, d'intérêt local et des
+    tramways embauchés avant le 1er octobre 1954.
+  mode: annuités
+  droits: Des années de service, jusqu'à la fermeture de 1954.
+  calcul: Pension = salaire × un taux par annuité, en deux parts depuis 1944.
+  argent: >-
+    Fermé aux embauches en 1954 : l'État paie, au programme « Régimes sociaux
+    et de retraite ».
+  effectifs_manquent: >-
+    Source cherchée : ses pensionnés, que le projet annuel de performances de
+    ce programme ne compte pas.
+  decide: Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.
+  fait: Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.
+  textes:
+    - {reference: "loi du 22 juillet 1922 : les retraites des chemins de fer secondaires", id: LEGITEXT000006073319}

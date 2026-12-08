@@ -396,3 +396,29 @@ cotisation:
       1er novembre 2023. Et le maximum de quarante trimestres n'est pas écrit : il se
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
+caisse:
+  ident: crpnpac_tranche_2
+  rang: 480
+  famille: Régimes spéciaux
+  court: Navigants, tranche 2
+  nom: La seconde tranche de la retraite des navigants (CRPN)
+  gere_par: CRPN
+  pour: >-
+    Le personnel navigant de l'aviation civile, sur la part du salaire de
+    quatre à huit plafonds de la Sécurité sociale.
+  mode: annuités
+  droits: Des annuités, comme en première tranche, sur la part haute du salaire.
+  calcul: >-
+    Pension = salaire de la tranche × un taux par annuité, plus faible qu'en
+    première tranche.
+  argent: >-
+    Les cotisations des navigants et des compagnies, versées à la CRPN avec
+    celles de la première tranche.
+  reserves: Les réserves de la CRPN, communes aux deux tranches.
+  effectifs_manquent: >-
+    Source cherchée : les navigants qui cotisent en seconde tranche, et leurs
+    pensionnés, que la CRPN compte avec ceux de la première.
+  decide: Le gouvernement, par décret au code de l'aviation civile.
+  fait: Une seconde tranche du même régime, pour les plus hauts salaires.
+  textes:
+    - {reference: "code de l'aviation civile, R. 426-16-1-1 : la seconde tranche", id: null}

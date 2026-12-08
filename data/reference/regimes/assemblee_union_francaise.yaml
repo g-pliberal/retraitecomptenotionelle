@@ -27,3 +27,23 @@ inventaire:
     n'a pu y acquérir de droit depuis, et les survivants éventuels,
     majeurs en 1958, ont plus de quatre-vingt-cinq ans. Le régime suivait celui des députés, que la ligne des assemblées
     parlementaires décrit.
+caisse:
+  ident: assemblee_union_francaise
+  rang: 491
+  famille: Régimes spéciaux
+  court: Union française
+  nom: La caisse de retraite des anciens membres de l'Assemblée de l'Union française
+  pour: >-
+    Les anciens conseillers de l'Assemblée de l'Union française, disparue en
+    1958, et leurs ayants droit.
+  mode: annuités
+  droits: Des années de mandat, jusqu'en 1958.
+  calcul: Calculée comme celle des députés (loi du 27 juin 1962).
+  argent: Plus aucun cotisant depuis 1958.
+  effectifs_manquent: >-
+    Source cherchée : les pensions encore servies, qu'aucun rapport ne
+    compte.
+  decide: Le Parlement, par la loi de 1962.
+  fait: Une assemblée disparue, dont la caisse ne sert plus que des pensions résiduelles.
+  textes:
+    - {reference: "loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée", id: JORFTEXT000000313963}

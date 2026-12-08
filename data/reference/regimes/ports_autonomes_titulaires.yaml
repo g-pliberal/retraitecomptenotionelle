@@ -48,3 +48,23 @@ inventaire:
     Bordeaux parmi les régimes spéciaux dont il modifie la cotisation
     maladie des actifs et des retraités. Il faudrait les règlements, aux
     archives des ports ou au Bulletin officiel des ministères.
+caisse:
+  ident: ports_autonomes_titulaires
+  rang: 483
+  famille: Régimes spéciaux
+  court: Ports autonomes, titulaires
+  nom: Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille
+  pour: >-
+    Le personnel titulaire de trois ports et de leurs chambres de commerce,
+    sous des règlements antérieurs à la sécurité sociale.
+  mode: annuités
+  droits: Des années de service, au règlement de chaque port.
+  calcul: Pension = traitement × un taux par annuité, au règlement de chaque port.
+  argent: Les retenues des agents et ce que chaque port verse à sa caisse.
+  effectifs_manquent: >-
+    Source cherchée : les comptes des trois caisses, qui ne publient ni leurs
+    cotisants ni leurs pensionnés.
+  decide: Chaque port, par son règlement, approuvé par arrêté.
+  fait: Trois règlements anciens, que chaque port garde pour ses titulaires.
+  textes:
+    - {reference: "arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux", id: JORFTEXT000000426789}

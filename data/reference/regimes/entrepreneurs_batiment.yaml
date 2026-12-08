@@ -49,3 +49,27 @@ inventaire:
     statutaire), le taux de la cotisation de valorisation et la valeur de
     service du point ne sont pas au JO : règlements statutaires de la caisse,
     celui de 1999 au Bulletin officiel.
+caisse:
+  ident: entrepreneurs_batiment
+  rang: 503
+  famille: Indépendants et libéraux
+  court: Entrepreneurs du bâtiment
+  nom: La complémentaire des entrepreneurs du bâtiment et des travaux publics
+  pour: >-
+    Les entrepreneurs du bâtiment et des travaux publics employeurs de
+    personnel, affiliés avant sa fermeture en 1998.
+  mode: points
+  droits: >-
+    Des points, sur une cotisation assise sur les salaires qu'ils versaient,
+    et des classes facultatives.
+  calcul: Pension = points × valeur du point, à 65 ans ; réversion à 60 %.
+  argent: Fermé en 1998, il sert ses pensions jusqu'à extinction.
+  effectifs_manquent: >-
+    Source cherchée : ses pensionnés, que le CPSTI compte avec ceux de la
+    complémentaire des indépendants.
+  decide: >-
+    Le conseil de la protection sociale des travailleurs indépendants
+    (CPSTI).
+  fait: Fermé le 25 mars 1998, il ne sert plus que des pensions acquises.
+  textes:
+    - {reference: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950", id: JORFTEXT000000669397}

@@ -32,3 +32,27 @@ inventaire:
     affilie les élus indemnisés à la CAFAT, sauf ceux qui gardent un régime
     obligatoire (fiche `elus_nouvelle_caledonie_cafat`). Aucun texte
     polynésien lu : LexPol refuse la connexion.
+caisse:
+  ident: elus_pacifique
+  rang: 490
+  famille: Régimes spéciaux
+  court: Élus du Pacifique
+  nom: Les retraites des élus de Polynésie française et de Nouvelle-Calédonie
+  pour: >-
+    Les élus et les membres du gouvernement de la Polynésie française et de
+    la Nouvelle-Calédonie, provinces comprises.
+  mode: annuités
+  droits: Ceux que chaque assemblée fixe pour ses membres, par délibération.
+  calcul: >-
+    Au règlement de chaque assemblée ; certains élus sont affiliés à la CAFAT
+    ou à la CPS.
+  argent: Ce que chaque assemblée y consacre, par délibération.
+  effectifs_manquent: >-
+    Source cherchée : les comptes des assemblées, qui ne publient ni leurs
+    élus pensionnés ni leurs cotisants.
+  decide: >-
+    Le congrès et les provinces de la Nouvelle-Calédonie, l'assemblée de la
+    Polynésie française.
+  fait: Des régimes d'assemblée, fixés sur place.
+  textes:
+    - {reference: "loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres", id: LEGIARTI000028213954}

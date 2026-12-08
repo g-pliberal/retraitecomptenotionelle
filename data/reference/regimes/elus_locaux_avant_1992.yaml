@@ -37,3 +37,27 @@ inventaire:
     s'ajoutent à l'Ircantec, que les statuts des élus locaux routent depuis 1973 ou 1992,
     et à la retraite par rente que la loi de 1992 a ouverte (FONPEL,
     CAREL), facultative. Aucun règlement n'est publié.
+caisse:
+  ident: elus_locaux_avant_1992
+  rang: 489
+  famille: Régimes spéciaux
+  court: Élus locaux, avant 1992
+  nom: Les régimes par rente des élus locaux d'avant 1992
+  pour: >-
+    Les anciens conseillers généraux, régionaux et municipaux affiliés aux
+    caisses que leurs collectivités avaient créées avant 1992.
+  mode: rentes
+  droits: Des rentes acquises jusqu'en 1992, figées depuis.
+  calcul: >-
+    Une rente, au règlement de chaque caisse ; la Caisse des dépôts gère
+    celles de cinq départements.
+  argent: >-
+    Les collectivités, qui couvrent le déficit (loi du 3 février 1992,
+    article 32).
+  effectifs_manquent: >-
+    Source cherchée : les rentiers de ces caisses, que ni les collectivités
+    ni la Caisse des dépôts ne comptent.
+  decide: La loi de 1992, qui fait honorer les droits acquis.
+  fait: Des droits d'avant 1992, que les collectivités paient jusqu'au bout.
+  textes:
+    - {reference: "loi n° 92-108 du 3 février 1992, article 32 : les droits acquis honorés", id: LEGIARTI000006367557}

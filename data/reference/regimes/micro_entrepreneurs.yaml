@@ -48,3 +48,28 @@ inventaire:
     2023 ; l'arrondi des points du RCI à l'entier ; la location de meublés
     de tourisme (D. 613-4, c : 6 % des recettes ; D. 613-6 : 50,20 % à la
     base et 18,60 % au RCI en 2026), que la saisie n'offre pas.
+caisse:
+  ident: micro_entrepreneurs
+  rang: 500
+  famille: Indépendants et libéraux
+  court: Micro-entrepreneurs
+  nom: Le régime micro-social des micro-entrepreneurs
+  pour: >-
+    Les artisans, commerçants et libéraux non réglementés qui cotisent sur
+    leur chiffre d'affaires.
+  mode: trimestres
+  droits: >-
+    Des trimestres, validés sur le chiffre d'affaires après un abattement de
+    71 %, 50 % ou 34 %.
+  calcul: Le calcul du régime général ou de la CNAVPL, qui servent la pension.
+  argent: >-
+    Une cotisation unique, en pourcentage du chiffre d'affaires, que l'Urssaf
+    répartit.
+  effectifs_manquent: >-
+    Source cherchée : leurs retraités, comptés avec ceux du régime général et
+    de la CNAVPL. L'Urssaf compte 2,9 millions de micro-entrepreneurs inscrits
+    fin 2024, dont tous ne déclarent pas de chiffre d'affaires.
+  decide: Le Parlement et le gouvernement, au code de la sécurité sociale.
+  fait: Une façon de cotiser plus qu'un régime ; les droits vont au régime général.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 133-6-8 : le régime micro-social", id: LEGIARTI000033712872}

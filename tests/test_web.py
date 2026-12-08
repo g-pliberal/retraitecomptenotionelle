@@ -4330,7 +4330,13 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # régimes de base et complémentaires du privé (Wallis-et-Futuna, compté
     # par l'IEOM, et sept sans effectif publié à part), huit mots environ
     # chacune. Juste assez, la même décision attendant Gilles.
-    "/caisses": (650, 0, 0, 0),
+    # De 650 à 880, pour 873 lus, le 8 décembre : les dix-neuf dernières
+    # bulles, quinze régimes spéciaux et quatre de non-salariés, chacune son
+    # nom court, « effectifs ? » ou son compte, et sa caisse ; la liste
+    # repliée des régimes sans fiche, vide, disparaît. Tous les régimes ont
+    # désormais leur bulle : le budget ne bougera plus qu'avec l'inventaire.
+    # Juste assez, la décision (budget ou familles repliées) attendant Gilles.
+    "/caisses": (880, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

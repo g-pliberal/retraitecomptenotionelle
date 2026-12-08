@@ -32,3 +32,26 @@ inventaire:
     la Caisse des dépôts verse aux anciens agents ; la page du fonds ne
     publie ni le nombre de bénéficiaires ni le financement. Les droits de
     base sont ceux du régime général.
+caisse:
+  ident: sudac
+  rang: 487
+  famille: Régimes spéciaux
+  court: Air comprimé de Paris
+  nom: Les pensions des anciens agents de la SUDAC
+  gere_par: Caisse des dépôts
+  pour: >-
+    Les anciens agents de la Société urbaine de distribution d'air comprimé,
+    concessionnaire de la Ville de Paris.
+  mode: forfait
+  droits: Leur pension statutaire, devenue une allocation différentielle.
+  calcul: >-
+    Allocation = pension statutaire − pensions du régime général et des
+    complémentaires ; elle baisse quand celles-ci montent.
+  argent: La société, pour le compte de laquelle la Caisse des dépôts verse.
+  effectifs_manquent: >-
+    Source cherchée : les allocataires, que la Caisse des dépôts gère sans
+    les compter dans son rapport annuel.
+  decide: Le statut de la société ; la Caisse des dépôts paie par délégation.
+  fait: Une pension d'entreprise qui s'efface devant celles de droit commun.
+  textes:
+    - {reference: "arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension", id: JORFARTI000001092999}

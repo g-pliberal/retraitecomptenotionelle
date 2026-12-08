@@ -8469,14 +8469,14 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 8 décembre 2026.** La page « Les caisses » (`caisses/`) a
-soixante-dix fiches, chacune écrite dans le bloc `caisse` de son régime :
-les vingt du COR, les dix sections de la CNAVPL, six de la Commission des
-comptes, onze que compte leur caisse, le PAP, leur gouvernement ou l'IEOM
-(Wallis-et-Futuna, 2020 à 2025), deux que compte la DREES, et vingt et une
-sans effectif publié à part, dont la fiche nomme la source cherchée
-(`effectifs_manquent`). Reste : 19 régimes (quinze spéciaux, quatre de
-non-salariés) ; le budget de lecture, à 650 mots, attend Gilles ; la pension
-moyenne. Note : `193/2026-12-08-une-fiche-par-regime-prive.md`.
+une fiche pour chacun des 89 régimes qui servent des pensions, écrite dans
+le bloc `caisse` du régime : vingt du COR, dix sections de la CNAVPL, six de
+la Commission des comptes, treize que compte leur caisse, le PAP, leur
+gouvernement, l'IEOM, la Caisse des dépôts ou les assemblées, deux de la
+DREES, trente-huit sans effectif publié à part (`effectifs_manquent`). La
+liste des régimes sans fiche a disparu. Reste : le budget de lecture, à 880
+mots, attend Gilles ; les séries des fiches à une année ; la pension
+moyenne. Note : `193/2026-12-08-une-fiche-par-regime-derniers.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

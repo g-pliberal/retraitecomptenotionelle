@@ -58,3 +58,21 @@ cotisation:
     assiette: hors_primes
     taux_cotisation_retraite: 0.1085
     perimetre_taux: agent_seul
+caisse:
+  ident: port_strasbourg
+  rang: 482
+  famille: Régimes spéciaux
+  court: Port de Strasbourg
+  nom: La retraite du personnel du Port autonome de Strasbourg
+  pour: Les agents du Port autonome de Strasbourg, sous son règlement de retraite.
+  mode: annuités
+  droits: Des années de service au port.
+  calcul: Pension = traitement × un taux par annuité, au règlement du port.
+  argent: Les retenues des agents et ce que le port y verse.
+  effectifs_manquent: >-
+    Source cherchée : les comptes du port, qui ne publient ni ses cotisants
+    ni ses pensionnés.
+  decide: Le port, par son règlement de retraite.
+  fait: Un régime propre à un seul établissement, réglé par lui.
+  textes:
+    - {reference: "règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)", id: null}

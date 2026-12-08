@@ -18,3 +18,25 @@ inventaire:
   raison_hors_champ: >-
     Une prestation financée par les collectivités, sans cotisation du
     bénéficiaire : ce n'est pas un régime de retraite au sens du modèle.
+caisse:
+  ident: sapeurs_pompiers_volontaires
+  rang: 492
+  famille: Régimes spéciaux
+  court: Sapeurs-pompiers volontaires
+  nom: La prestation de fidélisation des sapeurs-pompiers volontaires
+  pour: >-
+    Les sapeurs-pompiers volontaires qui cessent le service après au moins
+    quinze ans.
+  mode: forfait
+  droits: Des années de service, par tranches de cinq ans.
+  calcul: Une allocation annuelle, qui monte avec chaque tranche de service.
+  argent: >-
+    Les services d'incendie et l'État, sans cotisation du volontaire ; l'État
+    y a mis 17,65 millions d'euros en 2024.
+  effectifs_manquent: >-
+    Source cherchée : les bénéficiaires, que l'APFR, qui gère la prestation,
+    ne publie pas.
+  decide: Le Parlement, par la loi de 1996 ; l'APFR gère et contrôle.
+  fait: Une reconnaissance du volontariat plus qu'une retraite.
+  textes:
+    - {reference: "loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation", id: LEGIARTI000006367738}

@@ -505,3 +505,29 @@ cotisation:
     assiette: deplafonnee
     taux_cotisation_retraite: 0.3255
     part_salariale: 0.333333
+caisse:
+  ident: assemblees_parlementaires
+  rang: 377
+  famille: Régimes spéciaux
+  court: Parlementaires
+  nom: Les caisses de pensions des députés et des sénateurs
+  gere_par: leurs assemblées
+  pour: Les députés et les sénateurs, chacun à la caisse de son assemblée.
+  mode: annuités
+  droits: Des années de mandat, par une cotisation sur l'indemnité parlementaire.
+  calcul: >-
+    Pension = indemnité × un taux par annuité ; réformée en 2010, 2018 et 2023
+    sur le modèle de la fonction publique.
+  argent: >-
+    Pour les députés en 2025 : 5,95 millions d'euros de cotisations, 11,69 de
+    l'Assemblée et 59,17 de subvention d'équilibre, pour 76,83 de pensions.
+  cotisants_manquent: >-
+    Source cherchée : le nombre de parlementaires qui cotisent, que ni
+    l'Assemblée ni le Sénat ne publient ; 577 députés et 348 sénateurs
+    siègent.
+  decide: Le Bureau de chaque assemblée, qui fixe seul le règlement de sa caisse.
+  fait: >-
+    {retraites} pensionnés fin {annee} pour 925 sièges ; l'Assemblée paie
+    plus des trois quarts des pensions de ses anciens députés.
+  textes:
+    - {reference: "règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018", id: JORFARTI000036376107}

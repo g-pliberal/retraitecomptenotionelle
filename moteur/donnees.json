@@ -16992,6 +16992,39 @@ true
 "reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
 "textes":[["code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006","LEGIARTI000047452643"]]
 },
+"assemblee_union_francaise":{
+"argent":"Plus aucun cotisant depuis 1958.",
+"calcul":"Calculée comme celle des députés (loi du 27 juin 1962).",
+"court":"Union française",
+"decide":"Le Parlement, par la loi de 1962.",
+"droits":"Des années de mandat, jusqu'en 1958.",
+"effectifsManquent":"Source cherchée : les pensions encore servies, qu'aucun rapport ne compte.",
+"fait":"Une assemblée disparue, dont la caisse ne sert plus que des pensions résiduelles.",
+"famille":"Régimes spéciaux",
+"mode":"annuités",
+"nom":"La caisse de retraite des anciens membres de l'Assemblée de l'Union française",
+"pour":"Les anciens conseillers de l'Assemblée de l'Union française, disparue en 1958, et leurs ayants droit.",
+"rang":491,
+"regime":"assemblee_union_francaise",
+"textes":[["loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée","JORFTEXT000000313963"]]
+},
+"assemblees_parlementaires":{
+"argent":"Pour les députés en 2025 : 5,95 millions d'euros de cotisations, 11,69 de l'Assemblée et 59,17 de subvention d'équilibre, pour 76,83 de pensions.",
+"calcul":"Pension = indemnité × un taux par annuité ; réformée en 2010, 2018 et 2023 sur le modèle de la fonction publique.",
+"cotisantsManquent":"Source cherchée : le nombre de parlementaires qui cotisent, que ni l'Assemblée ni le Sénat ne publient ; 577 députés et 348 sénateurs siègent.",
+"court":"Parlementaires",
+"decide":"Le Bureau de chaque assemblée, qui fixe seul le règlement de sa caisse.",
+"droits":"Des années de mandat, par une cotisation sur l'indemnité parlementaire.",
+"fait":"{retraites} pensionnés fin {annee} pour 925 sièges ; l'Assemblée paie plus des trois quarts des pensions de ses anciens députés.",
+"famille":"Régimes spéciaux",
+"gerePar":"leurs assemblées",
+"mode":"annuités",
+"nom":"Les caisses de pensions des députés et des sénateurs",
+"pour":"Les députés et les sénateurs, chacun à la caisse de son assemblée.",
+"rang":377,
+"regime":"assemblees_parlementaires",
+"textes":[["règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018","JORFARTI000036376107"]]
+},
 "asv_auxiliaires_medicaux":{
 "argent":"Les cotisations des auxiliaires ; l'assurance maladie paie les deux tiers du forfait et 60 % de l'ajustement (guide de la CNAVPL, 2025).",
 "calcul":"Pension = points × valeur de service, revalorisée sur les prix depuis 2010.",
@@ -17158,6 +17191,38 @@ true
 "regime":"caisses_locales_alsace_moselle",
 "textes":[["décret n° 2003-1306 du 26 décembre 2003, article 66 : l'affiliation à la CNRACL","LEGIARTI000023414174"],["décret n° 84-104 du 9 février 1984, article 2 : la liste des caisses","LEGIARTI000006766410"]]
 },
+"cancava_avant_1973":{
+"argent":"Celui du régime général, qui sert ces points depuis 2020.",
+"calcul":"Pension = points × valeur du point, servie à part de la pension alignée (L. 634-3).",
+"court":"Artisans, avant 1973",
+"decide":"Le gouvernement, par décret ; la Cnav sert depuis 2020.",
+"droits":"Des points, acquis de 1949 à 1972.",
+"effectifsManquent":"Source cherchée : les retraités qui ont des points d'avant 1973, que la Cnav compte avec tous les anciens indépendants.",
+"fait":"Des droits d'avant l'alignement de 1973, servis à côté de la pension.",
+"famille":"Indépendants et libéraux",
+"mode":"points",
+"nom":"Les points des artisans d'avant 1973",
+"pour":"Les artisans, pour leurs années d'activité de 1949 à 1972, avant l'alignement sur le régime général.",
+"rang":501,
+"regime":"cancava_avant_1973",
+"textes":[["code de la sécurité sociale, L. 634-3 : les droits d'avant 1973","LEGIARTI000036391704"],["décret n° 64-994 du 17 septembre 1964 : les points","LEGIARTI000006764529"]]
+},
+"canssm_personnel":{
+"argent":"Les retenues des agents et la part de leur employeur, versées au fonds que gère la Caisse des dépôts.",
+"calcul":"Pension = traitement × un taux par annuité, comme au code des pensions civiles.",
+"court":"Personnel de la caisse des mines",
+"decide":"Le statut de la caisse, approuvé par arrêté ; la Caisse des dépôts gère depuis 2009.",
+"droits":"Des années de service, au statut de la caisse.",
+"fait":"Fermé en 2005 : {cotisants} agents cotisent encore pour {retraites} pensions fin {annee}.",
+"famille":"Régimes spéciaux",
+"gerePar":"Caisse des dépôts",
+"mode":"annuités",
+"nom":"La retraite des statutaires de la caisse des mines (CANSSM)",
+"pour":"Les agents statutaires de la caisse de sécurité sociale des mines, recrutés jusqu'au 30 avril 2005.",
+"rang":376,
+"regime":"canssm_personnel",
+"textes":[["décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel","LEGIARTI000006764858"],["arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés","JORFTEXT000021334669"]]
+},
 "cantonniers_etat":{
 "argent":"Des fonds spéciaux, que la Caisse des dépôts gère pour les services qui en ont eu les agents.",
 "calcul":"Une rente viagère, que le décret de 1896 organise ; il ne reste que des pensions résiduelles.",
@@ -17319,6 +17384,22 @@ true
 "regime":"cavp_complementaire",
 "textes":[["décret n° 49-580 du 22 avril 1949, article 2 : la part répartie","LEGIARTI000054168167"],["règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026","JORFARTI000054436087"]]
 },
+"cese_membres":{
+"argent":"Les retenues des membres et une subvention d'équilibre du Conseil.",
+"calcul":"Pension = indemnité × un taux par annuité, au règlement de la caisse.",
+"court":"Membres du CESE",
+"decide":"Le bureau du CESE, par son règlement, sous la loi de 1957.",
+"droits":"Des années de mandat, par une retenue égale à 3,42 fois celle d'un fonctionnaire.",
+"effectifsManquent":"Source cherchée : les pensionnés et les membres qui cotisent encore, que le CESE ne publie pas.",
+"fait":"Fermée en 2023, elle ne garde que les membres désignés avant.",
+"famille":"Régimes spéciaux",
+"mode":"annuités",
+"nom":"La caisse de retraites des anciens membres du CESE",
+"pour":"Les membres du Conseil économique, social et environnemental désignés avant le 1er septembre 2023 ; les suivants vont au régime général et à l'Ircantec.",
+"rang":488,
+"regime":"cese_membres",
+"textes":[["règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)",null]]
+},
 "chemin_fer_franco_ethiopien":{
 "argent":"Plus aucune cotisation : l'État paie les pensions sur son budget, depuis la loi du 12 juillet 1977.",
 "calcul":"Selon le règlement de la compagnie figé au 12 juillet 1977 ; seules des réversions se liquident encore.",
@@ -17333,6 +17414,23 @@ true
 "rang":370,
 "regime":"chemin_fer_franco_ethiopien",
 "textes":[["loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français","JORFTEXT000000704674"]]
+},
+"chemins_fer_secondaires":{
+"argent":"Fermé aux embauches en 1954 : l'État paie, au programme « Régimes sociaux et de retraite ».",
+"calcul":"Pension = salaire × un taux par annuité, en deux parts depuis 1944.",
+"court":"Chemins de fer secondaires",
+"decide":"Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.",
+"droits":"Des années de service, jusqu'à la fermeture de 1954.",
+"effectifsManquent":"Source cherchée : ses pensionnés, que le projet annuel de performances de ce programme ne compte pas.",
+"fait":"Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.",
+"famille":"Régimes spéciaux",
+"gerePar":"la Cnav",
+"mode":"annuités",
+"nom":"Le régime des chemins de fer secondaires et des tramways (loi de 1922)",
+"pour":"Les agents des chemins de fer secondaires, d'intérêt local et des tramways embauchés avant le 1er octobre 1954.",
+"rang":484,
+"regime":"chemins_fer_secondaires",
+"textes":[["loi du 22 juillet 1922 : les retraites des chemins de fer secondaires","LEGITEXT000006073319"]]
 },
 "cipav":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
@@ -17542,6 +17640,22 @@ true
 "regime":"cps_saint_pierre_et_miquelon",
 "textes":[["loi n° 87-563 du 17 juillet 1987, article 5 : durée et âges par génération","LEGIARTI000054477924"],["décret n° 2017-1000 du 10 mai 2017 : l'assurance vieillesse-veuvage de l'archipel","LEGIARTI000034740766"]]
 },
+"crcgmf":{
+"argent":"Les fonds de la caisse, devenue en 1995 une institution de retraite supplémentaire, gérée par la Caisse des dépôts.",
+"calcul":"Un supplément aux pensions du régime général et des complémentaires, au règlement de la caisse.",
+"court":"Transat et Messageries, à terre",
+"decide":"Ses statuts, approuvés par arrêté en 1990 et 1995.",
+"droits":"Des années de service dans les compagnies, sous leurs anciens statuts.",
+"effectifsManquent":"Source cherchée : ses pensionnés, que la Caisse des dépôts ne compte pas dans son rapport annuel.",
+"fait":"Une caisse d'entreprise, devenue institution de retraite supplémentaire.",
+"famille":"Régimes spéciaux",
+"mode":"rentes",
+"nom":"La caisse de retraites du personnel sédentaire de la CGMF (CRCGMF)",
+"pour":"Le personnel à terre de la Transat et des Messageries maritimes ; les navigants relèvent de l'ENIM.",
+"rang":486,
+"regime":"crcgmf",
+"textes":[["arrêté du 10 avril 1995 : les statuts et le règlement de la caisse","JORFARTI000002170505"]]
+},
 "crfm_mayotte":{
 "argent":"Plus de cotisation à la caisse depuis 2007 : la CNRACL ou l'État versent les pensions, la caisse ne préliquidant que la part antérieure.",
 "calcul":"Une pension unique : la part d'avant l'intégration sur les derniers émoluments, à 55 ans sauf option ; la suite aux règles d'accueil.",
@@ -17604,6 +17718,24 @@ true
 "regime":"crpnpac",
 "textes":[["code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote","LEGIARTI000048325102"]]
 },
+"crpnpac_tranche_2":{
+"argent":"Les cotisations des navigants et des compagnies, versées à la CRPN avec celles de la première tranche.",
+"calcul":"Pension = salaire de la tranche × un taux par annuité, plus faible qu'en première tranche.",
+"court":"Navigants, tranche 2",
+"decide":"Le gouvernement, par décret au code de l'aviation civile.",
+"droits":"Des annuités, comme en première tranche, sur la part haute du salaire.",
+"effectifsManquent":"Source cherchée : les navigants qui cotisent en seconde tranche, et leurs pensionnés, que la CRPN compte avec ceux de la première.",
+"fait":"Une seconde tranche du même régime, pour les plus hauts salaires.",
+"famille":"Régimes spéciaux",
+"gerePar":"CRPN",
+"mode":"annuités",
+"nom":"La seconde tranche de la retraite des navigants (CRPN)",
+"pour":"Le personnel navigant de l'aviation civile, sur la part du salaire de quatre à huit plafonds de la Sécurité sociale.",
+"rang":480,
+"regime":"crpnpac_tranche_2",
+"reserves":"Les réserves de la CRPN, communes aux deux tranches.",
+"textes":[["code de l'aviation civile, R. 426-16-1-1 : la seconde tranche",null]]
+},
 "cssm_mayotte":{
 "calcul":"Pension = salaire annuel moyen, sous le plafond de la caisse × 50 % × (trimestres ÷ trimestres exigés), comme au régime général.",
 "cotisantsManquent":"Source cherchée : le rapport d'activité de la CSSM, qui ne les donne qu'en image, ou la Cnav, qui l'appuie. Le Sénat compte 14 932 « comptes actifs de cotisants », toutes branches : des comptes, non des personnes.",
@@ -17636,6 +17768,22 @@ true
 "regime":"cultes_alsace_moselle",
 "textes":[["loi locale du 15 novembre 1909 : traitements et pensions des ministres des cultes","JORFTEXT000000315082"],["arrêté du 29 mai 2001 : 60 ans au lieu de 65","JORFTEXT000000590423"],["décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État","JORFTEXT000000279682"]]
 },
+"elus_locaux_avant_1992":{
+"argent":"Les collectivités, qui couvrent le déficit (loi du 3 février 1992, article 32).",
+"calcul":"Une rente, au règlement de chaque caisse ; la Caisse des dépôts gère celles de cinq départements.",
+"court":"Élus locaux, avant 1992",
+"decide":"La loi de 1992, qui fait honorer les droits acquis.",
+"droits":"Des rentes acquises jusqu'en 1992, figées depuis.",
+"effectifsManquent":"Source cherchée : les rentiers de ces caisses, que ni les collectivités ni la Caisse des dépôts ne comptent.",
+"fait":"Des droits d'avant 1992, que les collectivités paient jusqu'au bout.",
+"famille":"Régimes spéciaux",
+"mode":"rentes",
+"nom":"Les régimes par rente des élus locaux d'avant 1992",
+"pour":"Les anciens conseillers généraux, régionaux et municipaux affiliés aux caisses que leurs collectivités avaient créées avant 1992.",
+"rang":489,
+"regime":"elus_locaux_avant_1992",
+"textes":[["loi n° 92-108 du 3 février 1992, article 32 : les droits acquis honorés","LEGIARTI000006367557"]]
+},
 "elus_locaux_ircantec":{
 "argent":"Les cotisations des élus et de leurs collectivités, au pot commun de l'Ircantec.",
 "calcul":"Pension = points × valeur du point de l'Ircantec, 1 105 € par an en moyenne pour un élu (2024).",
@@ -17654,6 +17802,22 @@ true
 "reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
 "textes":[["code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec","LEGIARTI000006390053"],["code de la sécurité sociale, L. 382-31 : le régime général des élus","LEGIARTI000048697317"]]
 },
+"elus_pacifique":{
+"argent":"Ce que chaque assemblée y consacre, par délibération.",
+"calcul":"Au règlement de chaque assemblée ; certains élus sont affiliés à la CAFAT ou à la CPS.",
+"court":"Élus du Pacifique",
+"decide":"Le congrès et les provinces de la Nouvelle-Calédonie, l'assemblée de la Polynésie française.",
+"droits":"Ceux que chaque assemblée fixe pour ses membres, par délibération.",
+"effectifsManquent":"Source cherchée : les comptes des assemblées, qui ne publient ni leurs élus pensionnés ni leurs cotisants.",
+"fait":"Des régimes d'assemblée, fixés sur place.",
+"famille":"Régimes spéciaux",
+"mode":"annuités",
+"nom":"Les retraites des élus de Polynésie française et de Nouvelle-Calédonie",
+"pour":"Les élus et les membres du gouvernement de la Polynésie française et de la Nouvelle-Calédonie, provinces comprises.",
+"rang":490,
+"regime":"elus_pacifique",
+"textes":[["loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres","LEGIARTI000028213954"]]
+},
 "enim":{
 "calcul":"Pension calculée sur un salaire forfaitaire, selon la catégorie du marin, et la durée de navigation.",
 "court":"Marins",
@@ -17667,6 +17831,38 @@ true
 "rang":270,
 "regime":"marins",
 "textes":[["code des transports, L. 5551-1 : les marins affiliés","LEGIARTI000042175295"],["loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie","JORFTEXT000000512335"]]
+},
+"enseignants_prive_additionnel":{
+"argent":"Les cotisations de l'État employeur et des maîtres.",
+"calcul":"Pension = points × valeur du point, pour rapprocher la pension de celle d'un enseignant du public.",
+"court":"Maîtres du privé, additionnel",
+"decide":"Le gouvernement, par décret et arrêté, sous la loi de 2005.",
+"droits":"Des points, achetés par une cotisation que l'État et le maître paient à parts égales.",
+"effectifsManquent":"Source cherchée : les maîtres qui cotisent et les allocataires, que ni le régime ni le ministère ne publient.",
+"fait":"Un étage de plus, propre aux maîtres du privé, depuis la loi de 2005.",
+"famille":"Régimes spéciaux",
+"mode":"points",
+"nom":"Le régime additionnel des maîtres du privé sous contrat",
+"pour":"Les maîtres de l'enseignement privé sous contrat, payés par l'État, en plus du régime général et de l'Agirc-Arrco, depuis 2005.",
+"rang":481,
+"regime":"enseignants_prive_additionnel",
+"textes":[["décret n° 2005-1233 du 30 septembre 2005 : le régime additionnel","LEGITEXT000006052499"]]
+},
+"entrepreneurs_batiment":{
+"argent":"Fermé en 1998, il sert ses pensions jusqu'à extinction.",
+"calcul":"Pension = points × valeur du point, à 65 ans ; réversion à 60 %.",
+"court":"Entrepreneurs du bâtiment",
+"decide":"Le conseil de la protection sociale des travailleurs indépendants (CPSTI).",
+"droits":"Des points, sur une cotisation assise sur les salaires qu'ils versaient, et des classes facultatives.",
+"effectifsManquent":"Source cherchée : ses pensionnés, que le CPSTI compte avec ceux de la complémentaire des indépendants.",
+"fait":"Fermé le 25 mars 1998, il ne sert plus que des pensions acquises.",
+"famille":"Indépendants et libéraux",
+"mode":"points",
+"nom":"La complémentaire des entrepreneurs du bâtiment et des travaux publics",
+"pour":"Les entrepreneurs du bâtiment et des travaux publics employeurs de personnel, affiliés avant sa fermeture en 1998.",
+"rang":503,
+"regime":"entrepreneurs_batiment",
+"textes":[["loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950","JORFTEXT000000669397"]]
 },
 "fonctionnaires_algerie_maroc_tunisie":{
 "argent":"Plus aucune cotisation depuis 1962 : l'État garantit les pensions.",
@@ -17826,6 +18022,22 @@ true
 "regime":"ircec_racl",
 "textes":[["décret n° 61-1304 du 4 décembre 1961, article 1er : le régime","LEGIARTI000006781613"],["décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012","LEGIARTI000025102783"]]
 },
+"micro_entrepreneurs":{
+"argent":"Une cotisation unique, en pourcentage du chiffre d'affaires, que l'Urssaf répartit.",
+"calcul":"Le calcul du régime général ou de la CNAVPL, qui servent la pension.",
+"court":"Micro-entrepreneurs",
+"decide":"Le Parlement et le gouvernement, au code de la sécurité sociale.",
+"droits":"Des trimestres, validés sur le chiffre d'affaires après un abattement de 71 %, 50 % ou 34 %.",
+"effectifsManquent":"Source cherchée : leurs retraités, comptés avec ceux du régime général et de la CNAVPL. L'Urssaf compte 2,9 millions de micro-entrepreneurs inscrits fin 2024, dont tous ne déclarent pas de chiffre d'affaires.",
+"fait":"Une façon de cotiser plus qu'un régime ; les droits vont au régime général.",
+"famille":"Indépendants et libéraux",
+"mode":"trimestres",
+"nom":"Le régime micro-social des micro-entrepreneurs",
+"pour":"Les artisans, commerçants et libéraux non réglementés qui cotisent sur leur chiffre d'affaires.",
+"rang":500,
+"regime":"micro_entrepreneurs",
+"textes":[["code de la sécurité sociale, L. 133-6-8 : le régime micro-social","LEGIARTI000033712872"]]
+},
 "mines":{
 "calcul":"Pension selon la durée de service et des barèmes propres à la profession.",
 "court":"Mines",
@@ -17896,6 +18108,39 @@ true
 "regime":"opera_de_paris",
 "textes":[["décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit","LEGIARTI000006765539"]]
 },
+"organic_avant_1973":{
+"argent":"Celui du régime général, qui sert ces points depuis 2020.",
+"calcul":"Pension = points × valeur du point, servie à part de la pension alignée (L. 634-3).",
+"court":"Commerçants, avant 1973",
+"decide":"Le gouvernement, par décret ; la Cnav sert depuis 2020.",
+"droits":"Des points, acquis de 1949 à 1972.",
+"effectifsManquent":"Source cherchée : les retraités qui ont des points d'avant 1973, que la Cnav compte avec tous les anciens indépendants.",
+"fait":"Des droits d'avant l'alignement de 1973, servis à côté de la pension.",
+"famille":"Indépendants et libéraux",
+"mode":"points",
+"nom":"Les points des commerçants d'avant 1973",
+"pour":"Les industriels et commerçants, pour leurs années d'activité de 1949 à 1972, avant l'alignement sur le régime général.",
+"rang":502,
+"regime":"organic_avant_1973",
+"textes":[["code de la sécurité sociale, L. 634-3 : les droits d'avant 1973","LEGIARTI000036391704"],["décret n° 66-248 du 31 mars 1966 : les points","LEGIARTI000006763964"]]
+},
+"ortf":{
+"argent":"La Cnav porte le solde du régime (code de la sécurité sociale, L. 134-3).",
+"calcul":"Des allocations supplémentaires de retraite, ajoutées aux pensions de droit commun des anciens agents.",
+"court":"ORTF",
+"decide":"Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.",
+"droits":"Des services à l'Office, jusqu'à sa dissolution.",
+"effectifsManquent":"Source cherchée : les allocataires, que ni le projet annuel de performances ni la Cnav ne comptent à part.",
+"fait":"Un régime fermé avec l'Office, qui ne sert plus que des allocations.",
+"famille":"Régimes spéciaux",
+"gerePar":"l'État et la Cnav",
+"mode":"forfait",
+"nom":"Les retraites des personnels de l'ORTF",
+"pour":"Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.",
+"rang":485,
+"regime":"ortf",
+"textes":[["code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav","LEGIARTI000051288904"],["loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans","LEGIARTI000006420141"]]
+},
 "parlement_europeen":{
 "argent":"L'État, qui verse l'indemnité et ses cotisations.",
 "calcul":"Celui du régime général, plus les points de l'Ircantec.",
@@ -17913,6 +18158,38 @@ true
 "regime":"parlement_europeen",
 "reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
 "textes":[["loi n° 79-563 du 6 juillet 1979, article 6 : l'affiliation au régime général et à l'Ircantec","LEGIARTI000022405517"]]
+},
+"port_strasbourg":{
+"argent":"Les retenues des agents et ce que le port y verse.",
+"calcul":"Pension = traitement × un taux par annuité, au règlement du port.",
+"court":"Port de Strasbourg",
+"decide":"Le port, par son règlement de retraite.",
+"droits":"Des années de service au port.",
+"effectifsManquent":"Source cherchée : les comptes du port, qui ne publient ni ses cotisants ni ses pensionnés.",
+"fait":"Un régime propre à un seul établissement, réglé par lui.",
+"famille":"Régimes spéciaux",
+"mode":"annuités",
+"nom":"La retraite du personnel du Port autonome de Strasbourg",
+"pour":"Les agents du Port autonome de Strasbourg, sous son règlement de retraite.",
+"rang":482,
+"regime":"port_strasbourg",
+"textes":[["règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)",null]]
+},
+"ports_autonomes_titulaires":{
+"argent":"Les retenues des agents et ce que chaque port verse à sa caisse.",
+"calcul":"Pension = traitement × un taux par annuité, au règlement de chaque port.",
+"court":"Ports autonomes, titulaires",
+"decide":"Chaque port, par son règlement, approuvé par arrêté.",
+"droits":"Des années de service, au règlement de chaque port.",
+"effectifsManquent":"Source cherchée : les comptes des trois caisses, qui ne publient ni leurs cotisants ni leurs pensionnés.",
+"fait":"Trois règlements anciens, que chaque port garde pour ses titulaires.",
+"famille":"Régimes spéciaux",
+"mode":"annuités",
+"nom":"Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille",
+"pour":"Le personnel titulaire de trois ports et de leurs chambres de commerce, sous des règlements antérieurs à la sécurité sociale.",
+"rang":483,
+"regime":"ports_autonomes_titulaires",
+"textes":[["arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux","JORFTEXT000000426789"]]
 },
 "rafp":{
 "calcul":"Pension annuelle = vos points × la valeur du point. Sous 5 125 points, elle est versée en une fois.",
@@ -18007,6 +18284,22 @@ true
 "regime":"retrep",
 "textes":[["décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres","LEGITEXT000006063310"],["code de l'éducation, L. 914-1-1 : le régime temporaire de retraite","LEGIARTI000025058639"],["code de l'éducation, R. 914-120 : les conditions du départ","LEGIARTI000020055876"]]
 },
+"sapeurs_pompiers_volontaires":{
+"argent":"Les services d'incendie et l'État, sans cotisation du volontaire ; l'État y a mis 17,65 millions d'euros en 2024.",
+"calcul":"Une allocation annuelle, qui monte avec chaque tranche de service.",
+"court":"Sapeurs-pompiers volontaires",
+"decide":"Le Parlement, par la loi de 1996 ; l'APFR gère et contrôle.",
+"droits":"Des années de service, par tranches de cinq ans.",
+"effectifsManquent":"Source cherchée : les bénéficiaires, que l'APFR, qui gère la prestation, ne publie pas.",
+"fait":"Une reconnaissance du volontariat plus qu'une retraite.",
+"famille":"Régimes spéciaux",
+"mode":"forfait",
+"nom":"La prestation de fidélisation des sapeurs-pompiers volontaires",
+"pour":"Les sapeurs-pompiers volontaires qui cessent le service après au moins quinze ans.",
+"rang":492,
+"regime":"sapeurs_pompiers_volontaires",
+"textes":[["loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation","LEGIARTI000006367738"]]
+},
 "seita":{
 "argent":"Plus aucune cotisation : l'État paie les pensions sur son budget, au programme 195.",
 "calcul":"Pension = traitement de base × 2 % par année de service, 75 % au plus ; 10 % de plus pour trois enfants élevés.",
@@ -18035,6 +18328,23 @@ true
 "rang":250,
 "regime":"sncf",
 "textes":[["décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF","JORFTEXT000019107455"],["loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020",null]]
+},
+"sudac":{
+"argent":"La société, pour le compte de laquelle la Caisse des dépôts verse.",
+"calcul":"Allocation = pension statutaire − pensions du régime général et des complémentaires ; elle baisse quand celles-ci montent.",
+"court":"Air comprimé de Paris",
+"decide":"Le statut de la société ; la Caisse des dépôts paie par délégation.",
+"droits":"Leur pension statutaire, devenue une allocation différentielle.",
+"effectifsManquent":"Source cherchée : les allocataires, que la Caisse des dépôts gère sans les compter dans son rapport annuel.",
+"fait":"Une pension d'entreprise qui s'efface devant celles de droit commun.",
+"famille":"Régimes spéciaux",
+"gerePar":"Caisse des dépôts",
+"mode":"forfait",
+"nom":"Les pensions des anciens agents de la SUDAC",
+"pour":"Les anciens agents de la Société urbaine de distribution d'air comprimé, concessionnaire de la Ville de Paris.",
+"rang":487,
+"regime":"sudac",
+"textes":[["arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension","JORFARTI000001092999"]]
 },
 "wallis_et_futuna":{
 "argent":"Les cotisations seules : 2,2 milliards de F CFP en 2025 pour 1,7 de prestations (IEOM).",
@@ -18371,6 +18681,8 @@ true
 "source":"COR"
 },
 "arrco_cultes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"assemblee_union_francaise":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"assemblees_parlementaires":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[2672]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2672,"source":"ASSEMBLEES"},
 "asv_auxiliaires_medicaux":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_chirurgiens_dentistes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_conventionnes":{"annee":2024,"comptes":null,"cotisants":122762,"demographie":{"annees":[2022,2023,2024],"cotisants":[122955,122389,122762],"retraites":[105318,109863,114104]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":114104,"source":"CARMF"},
@@ -18721,6 +19033,8 @@ true
 },
 "caisse_francais_etranger":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "caisses_locales_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"cancava_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"canssm_personnel":{"annee":2021,"comptes":null,"cotisants":72,"demographie":{"annees":[2018,2019,2020,2021],"cotisants":[106,101,90,72],"retraites":[588,567,598,568]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":568,"source":"CDC"},
 "cantonniers_etat":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "carcdsf":{
 "annee":2025,
@@ -18852,7 +19166,9 @@ true
 "retraites":29829,
 "source":"CNAVPL"
 },
+"cese_membres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemin_fer_franco_ethiopien":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[4,3,2]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2,"source":"CCSS"},
+"chemins_fer_secondaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cipav":{
 "annee":2025,
 "comptes":null,
@@ -20607,6 +20923,7 @@ true
 "source":"CPS"
 },
 "cps_saint_pierre_et_miquelon":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"crcgmf":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crfm_mayotte":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crfom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crpcen":{
@@ -21393,9 +21710,12 @@ true
 "retraites":19481,
 "source":"COR"
 },
+"crpnpac_tranche_2":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3525]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3525,"source":"CSSM"},
 "cultes_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"elus_locaux_avant_1992":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_locaux_ircantec":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"elus_pacifique":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "enim":{
 "annee":2024,
 "comptes":{
@@ -21788,6 +22108,8 @@ true
 "retraites":63525,
 "source":"COR"
 },
+"enseignants_prive_additionnel":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"entrepreneurs_batiment":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "fonctionnaires_algerie_maroc_tunisie":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "fonctionnaires_pacifique":{"annee":2020,"comptes":null,"cotisants":10947,"demographie":{"annees":[2019,2020],"cotisants":[10699,10947],"retraites":[5183,5307]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":5307,"source":"GNC"},
 "fpe":{
@@ -22713,6 +23035,7 @@ true
 "ircec_raap_taux_amenage":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "ircec_racd":{"annee":2024,"comptes":null,"cotisants":29438,"demographie":{"annees":[2023,2024],"cotisants":[27313,29438],"retraites":[7574,8433]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":228,"montant_md":0.269},"retraites":8433,"source":"IRCEC"},
 "ircec_racl":{"annee":2024,"comptes":null,"cotisants":8210,"demographie":{"annees":[2023,2024],"cotisants":[7255,8210],"retraites":[3312,3586]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3586,"source":"IRCEC"},
+"micro_entrepreneurs":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "mines":{
 "annee":2024,
 "comptes":{
@@ -23701,7 +24024,11 @@ true
 "source":"COR"
 },
 "opera_de_paris":{"annee":2025,"comptes":null,"cotisants":1787,"demographie":{"annees":[2023,2024,2025],"cotisants":[1817,1769,1787],"retraites":[1909,1930,1959]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1959,"source":"CCSS"},
+"organic_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"ortf":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "parlement_europeen":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"port_strasbourg":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"ports_autonomes_titulaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "rafp":{
 "annee":2024,
 "comptes":{
@@ -24798,6 +25125,7 @@ true
 "regies_ferroviaires_outre_mer":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[46,40,34]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":34,"source":"CCSS"},
 "regimes_professionnels_integres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"sapeurs_pompiers_volontaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
 "sncf":{
 "annee":2024,
@@ -25191,6 +25519,7 @@ true
 "retraites":159041,
 "source":"COR"
 },
+"sudac":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "wallis_et_futuna":{"annee":2025,"comptes":null,"cotisants":2395,"demographie":{"annees":[2020,2021,2022,2023,2024,2025],"cotisants":[2303,2257,2344,2298,2285,2395],"retraites":[822,833,845,873,907,951]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":951,"source":"IEOM"}
 },
 "calendriers_duree_requise":{

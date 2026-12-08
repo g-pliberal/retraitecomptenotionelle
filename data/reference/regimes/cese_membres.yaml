@@ -561,3 +561,26 @@ cotisation:
       2021). Régime fermé aux membres désignés à compter du 1er septembre
       2023, portés au régime général et à
       l'Ircantec par le routage.
+caisse:
+  ident: cese_membres
+  rang: 488
+  famille: Régimes spéciaux
+  court: Membres du CESE
+  nom: La caisse de retraites des anciens membres du CESE
+  pour: >-
+    Les membres du Conseil économique, social et environnemental désignés
+    avant le 1er septembre 2023 ; les suivants vont au régime général et à
+    l'Ircantec.
+  mode: annuités
+  droits: >-
+    Des années de mandat, par une retenue égale à 3,42 fois celle d'un
+    fonctionnaire.
+  calcul: Pension = indemnité × un taux par annuité, au règlement de la caisse.
+  argent: Les retenues des membres et une subvention d'équilibre du Conseil.
+  effectifs_manquent: >-
+    Source cherchée : les pensionnés et les membres qui cotisent encore, que
+    le CESE ne publie pas.
+  decide: Le bureau du CESE, par son règlement, sous la loi de 1957.
+  fait: Fermée en 2023, elle ne garde que les membres désignés avant.
+  textes:
+    - {reference: "règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)", id: null}

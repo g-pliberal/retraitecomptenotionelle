@@ -212,3 +212,27 @@ cotisation:
       fraction porte sur des pensions déjà minorées. TAUX : 1,5 % patronal
       et 1,5 % salarial, le droit commun de l'arrêté une fois la
       dérogation épuisée (art. 1, LEGIARTI000049688551).
+caisse:
+  ident: enseignants_prive_additionnel
+  rang: 481
+  famille: Régimes spéciaux
+  court: Maîtres du privé, additionnel
+  nom: Le régime additionnel des maîtres du privé sous contrat
+  pour: >-
+    Les maîtres de l'enseignement privé sous contrat, payés par l'État, en
+    plus du régime général et de l'Agirc-Arrco, depuis 2005.
+  mode: points
+  droits: >-
+    Des points, achetés par une cotisation que l'État et le maître paient à
+    parts égales.
+  calcul: >-
+    Pension = points × valeur du point, pour rapprocher la pension de celle
+    d'un enseignant du public.
+  argent: Les cotisations de l'État employeur et des maîtres.
+  effectifs_manquent: >-
+    Source cherchée : les maîtres qui cotisent et les allocataires, que ni le
+    régime ni le ministère ne publient.
+  decide: Le gouvernement, par décret et arrêté, sous la loi de 2005.
+  fait: Un étage de plus, propre aux maîtres du privé, depuis la loi de 2005.
+  textes:
+    - {reference: "décret n° 2005-1233 du 30 septembre 2005 : le régime additionnel", id: LEGITEXT000006052499}

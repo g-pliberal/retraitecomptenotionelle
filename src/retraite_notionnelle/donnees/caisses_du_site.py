@@ -160,7 +160,9 @@ class RegimePropre:
 #: gérants de débits de tabac, que compte le projet annuel de performances de
 #: la mission « Régimes sociaux et de retraite » ; les fonctionnaires de
 #: Nouvelle-Calédonie, que compte leur gouvernement ; les salariés de
-#: Wallis-et-Futuna, que compte l'IEOM (8 décembre 2026).
+#: Wallis-et-Futuna, que compte l'IEOM ; le personnel statutaire de la CANSSM,
+#: que compte la Caisse des dépôts, et les parlementaires, dont l'Assemblée
+#: et le Sénat comptent les pensionnés (8 décembre 2026).
 PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("ircec_raap", "ircec_raap"),
     RegimePropre("ircec_racd", "ircec_racd"),
@@ -173,6 +175,8 @@ PROPRES: tuple[RegimePropre, ...] = (
     RegimePropre("gerants_debits_tabac", "gerants_debits_tabac"),
     RegimePropre("fonctionnaires_pacifique", "fonctionnaires_pacifique"),
     RegimePropre("wallis_et_futuna", "wallis_et_futuna"),
+    RegimePropre("canssm_personnel", "canssm_personnel"),
+    RegimePropre("assemblees_parlementaires", "assemblees_parlementaires"),
 )
 
 
@@ -192,7 +196,9 @@ class RegimeSansChiffre:
 #: régimes de la fonction publique, fermés, payés par l'État ou gérés en
 #: fonds, dont personne ne publie les effectifs à part (8 décembre 2026) ;
 #: enfin sept régimes de base et complémentaires du privé, que leur caisse
-#: compte avec ceux d'un plus grand régime, ou ne compte pas.
+#: compte avec ceux d'un plus grand régime, ou ne compte pas ; enfin treize
+#: régimes spéciaux et quatre de non-salariés, fermés, gérés en fonds, ou
+#: comptés avec un plus grand (8 décembre 2026).
 SANS_CHIFFRES: tuple[RegimeSansChiffre, ...] = (
     RegimeSansChiffre("asv_auxiliaires_medicaux"),
     RegimeSansChiffre("asv_chirurgiens_dentistes"),
@@ -215,6 +221,23 @@ SANS_CHIFFRES: tuple[RegimeSansChiffre, ...] = (
     RegimeSansChiffre("elus_locaux_ircantec"),
     RegimeSansChiffre("regimes_professionnels_integres"),
     RegimeSansChiffre("parlement_europeen"),
+    RegimeSansChiffre("crpnpac_tranche_2"),
+    RegimeSansChiffre("enseignants_prive_additionnel"),
+    RegimeSansChiffre("port_strasbourg"),
+    RegimeSansChiffre("ports_autonomes_titulaires"),
+    RegimeSansChiffre("chemins_fer_secondaires"),
+    RegimeSansChiffre("ortf"),
+    RegimeSansChiffre("crcgmf"),
+    RegimeSansChiffre("sudac"),
+    RegimeSansChiffre("cese_membres"),
+    RegimeSansChiffre("elus_locaux_avant_1992"),
+    RegimeSansChiffre("elus_pacifique"),
+    RegimeSansChiffre("assemblee_union_francaise"),
+    RegimeSansChiffre("sapeurs_pompiers_volontaires"),
+    RegimeSansChiffre("micro_entrepreneurs"),
+    RegimeSansChiffre("cancava_avant_1973"),
+    RegimeSansChiffre("organic_avant_1973"),
+    RegimeSansChiffre("entrepreneurs_batiment"),
 )
 
 

@@ -231,3 +231,26 @@ cotisation:
   - du: 2013-01-01
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
+caisse:
+  ident: organic_avant_1973
+  rang: 502
+  famille: Indépendants et libéraux
+  court: Commerçants, avant 1973
+  nom: Les points des commerçants d'avant 1973
+  pour: >-
+    Les industriels et commerçants, pour leurs années d'activité de 1949 à 1972, avant l'alignement
+    sur le régime général.
+  mode: points
+  droits: Des points, acquis de 1949 à 1972.
+  calcul: >-
+    Pension = points × valeur du point, servie à part de la pension alignée
+    (L. 634-3).
+  argent: Celui du régime général, qui sert ces points depuis 2020.
+  effectifs_manquent: >-
+    Source cherchée : les retraités qui ont des points d'avant 1973, que la
+    Cnav compte avec tous les anciens indépendants.
+  decide: Le gouvernement, par décret ; la Cnav sert depuis 2020.
+  fait: Des droits d'avant l'alignement de 1973, servis à côté de la pension.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 634-3 : les droits d'avant 1973", id: LEGIARTI000036391704}
+    - {reference: "décret n° 66-248 du 31 mars 1966 : les points", id: LEGIARTI000006763964}

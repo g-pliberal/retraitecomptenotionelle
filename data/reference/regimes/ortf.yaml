@@ -26,3 +26,27 @@ inventaire:
     « allocations supplémentaires de retraite » (loi n° 74-696, article
     30 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget
     général en 2026.
+caisse:
+  ident: ortf
+  rang: 485
+  famille: Régimes spéciaux
+  court: ORTF
+  nom: Les retraites des personnels de l'ORTF
+  gere_par: l'État et la Cnav
+  pour: Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.
+  mode: forfait
+  droits: Des services à l'Office, jusqu'à sa dissolution.
+  calcul: >-
+    Des allocations supplémentaires de retraite, ajoutées aux pensions de
+    droit commun des anciens agents.
+  argent: >-
+    La Cnav porte le solde du régime (code de la sécurité sociale,
+    L. 134-3).
+  effectifs_manquent: >-
+    Source cherchée : les allocataires, que ni le projet annuel de
+    performances ni la Cnav ne comptent à part.
+  decide: Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.
+  fait: Un régime fermé avec l'Office, qui ne sert plus que des allocations.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav", id: LEGIARTI000051288904}
+    - {reference: "loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans", id: LEGIARTI000006420141}

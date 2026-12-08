@@ -6,7 +6,9 @@
 #            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B),
 #            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac),
 #            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie),
-#            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna)
+#            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
+#            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
+#            comptes_assemblees_2025 (députés et sénateurs)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -70,6 +72,16 @@
 #    30 juin (2 395 en 2025, p. 36), publics et privés, sans les fonctionnaires
 #    de l'État, qui n'y cotisent pas ; retraités, ceux que « la CPSWF
 #    comptabilise » dans l'année (951 en 2025, p. 140). Pas de réserves.
+#    LE PERSONNEL STATUTAIRE DE LA CANSSM, par les rapports d'activité de la
+#    Caisse des dépôts sur son fonds (2019, 2020, 2021) : « 72 actifs
+#    cotisaient au 31 décembre 2021, contre 90 au 31 décembre 2020 » ; « 568
+#    pensions étaient mises en paiement, contre 598 » ; 2018 lu dans le
+#    rapport de 2019 (106 actifs, 588 pensions). Aucun rapport après 2021.
+#    LES PARLEMENTAIRES, fin 2025 : 1 926 pensionnés de la Caisse de pensions
+#    des députés (rapport de la commission des comptes de l'Assemblée, exercice
+#    2025, p. 17) et 746 sénateurs pensionnés au 31 décembre (rapport du Sénat
+#    sur ses comptes de 2025) : 2 672. Les cotisants ne sont publiés par
+#    aucune des deux ; 577 députés et 348 sénateurs siègent.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -80,6 +92,9 @@
 #       https://www.senat.fr/rap/a24-609/a24-609_mono.html
 #       https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
 #       https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
+#       https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
+#       https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
+#       https://www.senat.fr/rap/r25-628/r25-6281.pdf
 annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2023,ircec_raap,47198,22217,IRCEC,,
 2024,ircec_raap,47440,25554,IRCEC,0.824,312
@@ -139,3 +154,8 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2023,wallis_et_futuna,2298,873,IEOM,,
 2024,wallis_et_futuna,2285,907,IEOM,,
 2025,wallis_et_futuna,2395,951,IEOM,,
+2018,canssm_personnel,106,588,CDC,,
+2019,canssm_personnel,101,567,CDC,,
+2020,canssm_personnel,90,598,CDC,,
+2021,canssm_personnel,72,568,CDC,,
+2025,assemblees_parlementaires,,2672,ASSEMBLEES,,

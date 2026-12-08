@@ -47,10 +47,10 @@ DONNEES = Path(__file__).resolve().parents[1] / "data"
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien")
 
 #: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
-SANS_COTISANTS_PUBLIES = ("cssm_mayotte",)
+SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "assemblees_parlementaires")
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
-UNE_SEULE_ANNEE = ("gerants_debits_tabac",)
+UNE_SEULE_ANNEE = ("gerants_debits_tabac", "assemblees_parlementaires")
 
 
 @pytest.fixture(scope="module")
@@ -174,7 +174,8 @@ def test_les_caisses_viennent_dans_l_ordre_des_familles():
     # Le régime général d'abord, puis l'Agirc-Arrco : l'ordre de la page, et
     # non celui, alphabétique, des clés du paquet.
     _, corps = rendre("/caisses")
-    ordre = re.findall(r'id="caisse-([a-z_]+)"', corps)
+    # Des chiffres dans l'adresse depuis le 8 décembre 2026 (avant_1973).
+    ordre = re.findall(r'id="caisse-([a-z0-9_]+)"', corps)
     assert ordre[:2] == ["cnav", "agirc_arrco"]
     assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
                                    + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
@@ -694,9 +695,11 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     fiches = (len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(SANS_CHIFFRES)
               + len(COMPLEMENTAIRES))
-    assert (f"{fiches} "
-            "régimes qui ont "
-            "une fiche") in texte
+    # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
+    # plus de pastille, et le dit.
+    assert fiches == 89
+    assert "Tous ont leur fiche" in texte
+    assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent.
     assert "76 organismes" in texte
@@ -999,6 +1002,18 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         "wallis_et_futuna": ("IEOM", {2020: (2_303, 822), 2021: (2_257, 833),
                                       2022: (2_344, 845), 2023: (2_298, 873),
                                       2024: (2_285, 907), 2025: (2_395, 951)}),
+        # Le personnel statutaire de la CANSSM, aux rapports d'activité de la
+        # Caisse des dépôts (2019 à 2021) : « 72 actifs cotisaient au
+        # 31 décembre 2021, contre 90 au 31 décembre 2020 » ; « 568 pensions
+        # étaient mises en paiement, contre 598 au 31 décembre 2020 ».
+        "canssm_personnel": ("CDC", {2018: (106, 588), 2019: (101, 567),
+                                     2020: (90, 598), 2021: (72, 568)}),
+        # Les parlementaires, fin 2025 : 1 926 pensionnés de la Caisse de
+        # pensions des députés (rapport de la commission des comptes de
+        # l'Assemblée sur l'exercice 2025, p. 17) et 746 sénateurs pensionnés
+        # (rapport du Sénat sur ses comptes de 2025, r25-628). Les cotisants
+        # ne sont publiés ni par l'une ni par l'autre.
+        "assemblees_parlementaires": ("ASSEMBLEES", {2025: (None, 1_926 + 746)}),
     }
     assert [r.ident for r in PROPRES] == list(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1185,12 +1200,21 @@ def test_les_gerants_de_debits_de_tabac_sont_comptes_au_pap(caisses):
     assert c["demographie"]["annees"] == [2022]
 
 
+def _autres(corps: str) -> str:
+    """La liste repliée des régimes sans fiche ; vide quand tous en ont une."""
+    debut = corps.find('class="autres-regimes"')
+    return "" if debut < 0 else corps[debut:]
+
+
 def test_un_regime_sans_effectif_publie_a_sa_fiche_vide_de_chiffres(caisses):
     assert {r.ident for r in SANS_CHIFFRES} == {*LIBERAUX_SANS_CHIFFRE,
                                                  *FONCTION_PUBLIQUE_SANS_CHIFFRE,
-                                                 *PRIVE_SANS_CHIFFRE}
+                                                 *PRIVE_SANS_CHIFFRE,
+                                                 *SPECIAUX_SANS_CHIFFRE,
+                                                 *NON_SALARIES_SANS_CHIFFRE}
     for ident in (*LIBERAUX_SANS_CHIFFRE, *FONCTION_PUBLIQUE_SANS_CHIFFRE,
-                  *PRIVE_SANS_CHIFFRE):
+                  *PRIVE_SANS_CHIFFRE, *SPECIAUX_SANS_CHIFFRE,
+                  *NON_SALARIES_SANS_CHIFFRE):
         c = caisses[ident]
         # Rien d'inventé : ni cotisants, ni retraités, ni série.
         assert c["cotisants"] is None and c["retraites"] is None, ident
@@ -1219,7 +1243,7 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
     assert "25 078 cotisants, 37 696 retraités en 2022" in tabac
     assert "projet annuel de performances" in tabac
     # Ils quittent la liste des régimes sans fiche.
-    autres = corps[corps.index('class="autres-regimes"'):]
+    autres = _autres(corps)
     for ident in (*LIBERAUX_SANS_CHIFFRE, "gerants_debits_tabac"):
         assert f'data-regime="{ident}"' not in autres, ident
 
@@ -1269,7 +1293,7 @@ def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
     # Les cultes d'Alsace-Moselle : 1 144 ministres en fonction fin 2022.
     assert "1 144" in _texte(_fiche(corps, "cultes_alsace_moselle")).replace("\u00a0", " ") \
         .replace("\u202f", " ")
-    autres = corps[corps.index('class="autres-regimes"'):]
+    autres = _autres(corps)
     for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, "fonctionnaires_pacifique"):
         assert f'data-regime="{ident}"' not in autres, ident
 
@@ -1334,6 +1358,71 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
     assert "57 000" in net(_fiche(corps, "caisse_francais_etranger"))
     # Saint-Pierre-et-Miquelon : 17,4 millions d'euros de pensions en 2024.
     assert "17,4 millions" in net(_fiche(corps, "cps_saint_pierre_et_miquelon"))
-    autres = corps[corps.index('class="autres-regimes"'):]
+    autres = _autres(corps)
     for ident in (*PRIVE_SANS_CHIFFRE, "wallis_et_futuna"):
         assert f'data-regime="{ident}"' not in autres, ident
+
+
+# -- Les régimes spéciaux et de non-salariés qui restaient (8 décembre 2026) --
+#
+# Gilles : « J'aimerais que tous les régimes soient traités de la même
+# façon. » Les dix-neuf derniers. Deux ont des effectifs publiés : le
+# personnel statutaire de la CANSSM, que la Caisse des dépôts compte dans ses
+# rapports d'activité jusqu'en 2021, et les parlementaires, dont l'Assemblée
+# (1 926 pensionnés en 2025) et le Sénat (746) comptent les pensionnés, non
+# les cotisants. Les dix-sept autres n'en ont aucun à part : caisses fermées
+# sans rapport publié, tranche de la CRPN comptée avec elle, droits d'avant
+# 1973 servis par la Cnav avec la pension alignée, micro-entrepreneurs
+# comptés par l'Urssaf (2 914 000 administrativement actifs fin 2024) mais
+# retraités du régime général ou de la CNAVPL.
+
+SPECIAUX_SANS_CHIFFRE = (
+    "crpnpac_tranche_2", "enseignants_prive_additionnel", "port_strasbourg",
+    "ports_autonomes_titulaires", "chemins_fer_secondaires", "ortf", "crcgmf",
+    "sudac", "cese_membres", "elus_locaux_avant_1992", "elus_pacifique",
+    "assemblee_union_francaise", "sapeurs_pompiers_volontaires")
+
+NON_SALARIES_SANS_CHIFFRE = (
+    "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973",
+    "entrepreneurs_batiment")
+
+
+def test_le_personnel_de_la_canssm_est_compte_par_la_caisse_des_depots(caisses):
+    c = caisses["canssm_personnel"]
+    assert (c["cotisants"], c["retraites"], c["annee"]) == (72, 568, 2021)
+    assert c["demographie"]["annees"] == [2018, 2019, 2020, 2021]
+
+
+def test_les_parlementaires_sont_comptes_par_leurs_assemblees(caisses):
+    c = caisses["assemblees_parlementaires"]
+    assert (c["cotisants"], c["retraites"], c["annee"]) == (None, 2_672, 2025)
+    assert c["source"] == "ASSEMBLEES"
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
+    _, corps = rendre("/caisses")
+    net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
+    tous = (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE, "canssm_personnel",
+            "assemblees_parlementaires")
+    assert len(tous) == 19
+    for ident in tous:
+        brut = _fiche(corps, ident)
+        fiche = net(brut)
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in brut, (ident, rang)
+        assert not re.search(r"\b(NaN|null|undefined|Infinity)\b", fiche), ident
+        assert "Source cherchée" in fiche, ident
+        if ident in (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE):
+            assert "ne sont pas publiés à part" in fiche, ident
+    # La CANSSM, fin 2021 : 72 cotisants pour 568 pensions, un pour 7,9.
+    canssm = net(_fiche(corps, "canssm_personnel"))
+    assert "72 cotisants, 568 retraités en 2021" in canssm
+    assert "cotisant pour 7,9 retraités" in canssm and "Caisse des dépôts" in canssm
+    # Les parlementaires, fin 2025 : 2 672 pensionnés, pour 925 sièges.
+    elus = net(_fiche(corps, "assemblees_parlementaires"))
+    assert "2 672 retraités en 2025" in elus
+    assert "1 926" in elus and "746" in elus and "577 députés" in elus
+    # Les micro-entrepreneurs : 2,914 millions inscrits fin 2024 (Urssaf).
+    assert "2,9 millions" in net(_fiche(corps, "micro_entrepreneurs"))
+    assert _autres(corps) == ""

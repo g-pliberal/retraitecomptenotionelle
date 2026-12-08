@@ -1075,6 +1075,46 @@ institutions:
           25 078 cotisants et 37 696 pensionnés en 2022, ratio de 0,67. Voulu
           pour la page des caisses le 7 décembre 2026 (action 193).
 
+      - id: cdc_rapports_statutaires_canssm
+        titre: >-
+          Rapports d'activité de la Caisse des dépôts sur le fonds de retraite
+          des statutaires de la CANSSM, 2019 à 2021 : les actifs qui cotisent
+          et les pensions en paiement au 31 décembre
+        url: https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Rapport 2021 : « 72 actifs cotisaient au 31 décembre 2021, contre 90
+          au 31 décembre 2020 » ; « Au 31 décembre 2021, 568 pensions étaient
+          mises en paiement, contre 598 au 31 décembre 2020. » Rapport 2020
+          (rapport-canssm2020.pdf) : 90 contre 101, 598 contre 567 ; rapport
+          2019 (rapport-statutaires19.pdf) : 101 contre 106, 567 contre 588.
+          Aucun rapport en ligne après 2021. Voulu pour la page des caisses le
+          8 décembre 2026 (action 193).
+
+      - id: comptes_assemblees_2025
+        titre: >-
+          Rapports sur les comptes de 2025 de l'Assemblée nationale et du
+          Sénat : les pensionnés de la Caisse de pensions des députés et de la
+          Caisse des retraites des anciens sénateurs
+        url: https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Assemblée, rapport de la commission spéciale chargée de vérifier et
+          d'apurer les comptes, exercice 2025, p. 17 : « La charge des
+          retraites des anciens députés s'élève à 76,83 M€ (+ 0,4 % par
+          rapport à 2024) pour 1 926 pensionnés », payée par 5,95 M€ de
+          cotisations des députés, 11,69 M€ de l'Assemblée et 59,17 M€ de
+          subvention d'équilibre. Sénat, rapport r25-628
+          (https://www.senat.fr/rap/r25-628/r25-6281.pdf) : « Sénateurs
+          pensionnés 746 757 » au 31 décembre 2025 et 2024. Ni l'un ni l'autre
+          ne compte ses cotisants. Le rapport de l'Assemblée sur 2024 ne donne
+          pas le nombre de pensionnés. Voulu pour la page des caisses le
+          8 décembre 2026 (action 193).
+
       - id: ieom_wallis_et_futuna_2021_2025
         titre: >-
           Rapports annuels économiques de l'IEOM sur Wallis-et-Futuna, 2021 à
