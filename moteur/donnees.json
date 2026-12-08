@@ -16974,6 +16974,24 @@ true
 ["accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans",null]
 ]
 },
+"arrco_cultes":{
+"argent":"Les cotisations des collectivités religieuses et de leurs membres, au pot commun de l'Agirc-Arrco.",
+"calcul":"Pension = points × valeur du point de l'Agirc-Arrco.",
+"court":"Cultes, complémentaire",
+"decide":"Le Parlement, qui les affilie ; les partenaires sociaux de l'Agirc-Arrco pour le reste.",
+"droits":"Des points de l'Agirc-Arrco, achetés sur un forfait, non sur un salaire ; la CAVIMAC encaisse.",
+"effectifsManquent":"Source cherchée : le nombre de ministres qui cotisent et de pensionnés, que ni la CAVIMAC ni l'Agirc-Arrco ne publient à part.",
+"fait":"Les points sont ceux de tous les salariés ; seule l'assiette est propre.",
+"famille":"Salariés du privé",
+"gerePar":"Agirc-Arrco",
+"mode":"points",
+"nom":"La retraite complémentaire des cultes (Agirc-Arrco)",
+"pour":"Les ministres des cultes et les religieux payés individuellement, depuis 2006.",
+"rang":22,
+"regime":"arrco_cultes",
+"reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
+"textes":[["code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006","LEGIARTI000047452643"]]
+},
 "asv_auxiliaires_medicaux":{
 "argent":"Les cotisations des auxiliaires ; l'assurance maladie paie les deux tiers du forfait et 60 % de l'ajustement (guide de la CNAVPL, 2025).",
 "calcul":"Pension = points × valeur de service, revalorisée sur les prix depuis 2010.",
@@ -17106,6 +17124,23 @@ true
 "regime":"cafat_nouvelle_caledonie",
 "textes":[["loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 22 : la protection sociale est de sa compétence","JORFTEXT000000393606"],["délibération n° 458 du 8 janvier 2009 portant réforme de l'assurance vieillesse, rédaction du 24 février 2022 (congrès, hors JORF)",null]]
 },
+"caisse_francais_etranger":{
+"argent":"Les cotisations des adhérents seuls, que la CFE reverse à la Cnav : 299,5 millions d'euros en 2014 (IGAS et IGF).",
+"calcul":"Celui du régime général : la Cnav sert la pension, avec celle des autres trimestres.",
+"court":"Français de l'étranger",
+"decide":"Le Parlement et le gouvernement, au code de la sécurité sociale.",
+"droits":"Des trimestres du régime général, achetés par une cotisation volontaire que la CFE encaisse.",
+"effectifsManquent":"Source cherchée : les rapports d'activité de la CFE, qui ne comptent plus à part ses adhérents à la vieillesse ; 57 000 en 2014 (IGAS et IGF).",
+"fait":"Une porte d'entrée au régime général, sans pension à part.",
+"famille":"Salariés du privé",
+"gerePar":"CFE et Cnav",
+"mode":"trimestres",
+"nom":"L'assurance volontaire vieillesse des Français de l'étranger (CFE)",
+"pour":"Les Français qui travaillent hors de France, salariés ou non, et choisissent de continuer leur retraite française.",
+"rang":21,
+"regime":"caisse_francais_etranger",
+"textes":[["code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France","LEGIARTI000047453412"],["loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger","LEGITEXT000006064599"]]
+},
 "caisses_locales_alsace_moselle":{
 "argent":"Les collectivités ; celles qui ont rejoint la CNRACL y ont affilié leurs titulaires.",
 "calcul":"Celui du règlement de chaque caisse, qu'aucun journal officiel ne publie.",
@@ -17153,6 +17188,24 @@ true
 "rang":160,
 "regime":"carcdsf_complementaire",
 "textes":[["décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes","JORFTEXT000019994840"],["règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026","JORFTEXT000054435736"]]
+},
+"carcom":{
+"argent":"Les cotisations, au pot commun de l'Agirc-Arrco, qui sert aussi les points d'avant.",
+"calcul":"Pension = points × valeur du point ; l'ANGDM paie l'avance avant l'âge du régime.",
+"court":"Mineurs, complémentaire",
+"decide":"Les partenaires sociaux de l'Agirc-Arrco, depuis l'accord de 2017.",
+"droits":"Des points, ceux de l'Agirc-Arrco depuis 2019 ; le mineur de fond les prend plus tôt.",
+"effectifsManquent":"Source cherchée : le nombre de mineurs pensionnés au titre de la CARCOM, que l'Agirc-Arrco ne publie pas à part, ni l'ANGDM.",
+"fait":"Une caisse dont les mines ont fermé : ses droits vivent dans l'Agirc-Arrco.",
+"famille":"Salariés du privé",
+"gerePar":"Agirc-Arrco",
+"mode":"points",
+"nom":"La retraite complémentaire des ouvriers mineurs (CARCOM)",
+"pour":"Les ouvriers des Charbonnages de France et des houillères, depuis 1961.",
+"rang":23,
+"regime":"carcom",
+"reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
+"textes":[["décret n° 2004-1466 du 23 décembre 2004, article 2 : les allocations de l'ANGDM","LEGIARTI000036405021"]]
 },
 "carmf":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
@@ -17472,6 +17525,23 @@ true
 ["délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)",null]
 ]
 },
+"cps_saint_pierre_et_miquelon":{
+"argent":"Les cotisations n'en couvrent que la moitié : 17,4 millions d'euros de pensions en 2024, 8,5 de déficit, que la CNAM comble (IEDOM).",
+"calcul":"Pension = salaire annuel moyen × taux × (trimestres ÷ trimestres exigés), les formules du régime général.",
+"court":"Saint-Pierre-et-Miquelon",
+"decide":"Le Parlement et le gouvernement, par des textes propres à l'archipel, que la caisse prépare.",
+"droits":"Des trimestres, comme au régime général, avec une durée requise et des âges propres, en retard de quelques générations.",
+"effectifsManquent":"Source cherchée : les rapports d'activité de la CPS, qui ne sont pas en ligne ; l'IEDOM ne publie que ses comptes.",
+"fait":"Un régime calqué sur le régime général, que la solidarité nationale équilibre.",
+"famille":"Outre-mer",
+"gerePar":"CPS",
+"mode":"trimestres",
+"nom":"La retraite de la Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon",
+"pour":"Les salariés et les indépendants de l'archipel, 97 % de sa population ; les marins relèvent de l'ENIM.",
+"rang":470,
+"regime":"cps_saint_pierre_et_miquelon",
+"textes":[["loi n° 87-563 du 17 juillet 1987, article 5 : durée et âges par génération","LEGIARTI000054477924"],["décret n° 2017-1000 du 10 mai 2017 : l'assurance vieillesse-veuvage de l'archipel","LEGIARTI000034740766"]]
+},
 "crfm_mayotte":{
 "argent":"Plus de cotisation à la caisse depuis 2007 : la CNRACL ou l'État versent les pensions, la caisse ne préliquidant que la part antérieure.",
 "calcul":"Une pension unique : la part d'avant l'intégration sur les derniers émoluments, à 55 ans sauf option ; la suite aux règles d'accueil.",
@@ -17565,6 +17635,24 @@ true
 "rang":72,
 "regime":"cultes_alsace_moselle",
 "textes":[["loi locale du 15 novembre 1909 : traitements et pensions des ministres des cultes","JORFTEXT000000315082"],["arrêté du 29 mai 2001 : 60 ans au lieu de 65","JORFTEXT000000590423"],["décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État","JORFTEXT000000279682"]]
+},
+"elus_locaux_ircantec":{
+"argent":"Les cotisations des élus et de leurs collectivités, au pot commun de l'Ircantec.",
+"calcul":"Pension = points × valeur du point de l'Ircantec, 1 105 € par an en moyenne pour un élu (2024).",
+"court":"Élus locaux",
+"decide":"Le Parlement, qui les affilie ; le gouvernement fixe les paramètres de l'Ircantec.",
+"droits":"Des points de l'Ircantec, sur l'indemnité ; au-dessus de la moitié du plafond, le régime général aussi.",
+"effectifsManquent":"Source cherchée : les élus cotisants, que l'Ircantec ne donne qu'en part, 6,4 % de ses 3 204 400 cotisants en 2023 ; 201 300 élus allocataires fin 2024.",
+"fait":"À peu près un élu cotisant pour un élu retraité.",
+"famille":"Salariés du privé",
+"gerePar":"Ircantec",
+"mode":"points",
+"nom":"La retraite des élus locaux à l'Ircantec",
+"pour":"Les maires, adjoints et autres élus locaux qui touchent une indemnité de fonction.",
+"rang":25,
+"regime":"elus_locaux_ircantec",
+"reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
+"textes":[["code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec","LEGIARTI000006390053"],["code de la sécurité sociale, L. 382-31 : le régime général des élus","LEGIARTI000048697317"]]
 },
 "enim":{
 "calcul":"Pension calculée sur un salaire forfaitaire, selon la catégorie du marin, et la durée de navigation.",
@@ -17808,6 +17896,24 @@ true
 "regime":"opera_de_paris",
 "textes":[["décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit","LEGIARTI000006765539"]]
 },
+"parlement_europeen":{
+"argent":"L'État, qui verse l'indemnité et ses cotisations.",
+"calcul":"Celui du régime général, plus les points de l'Ircantec.",
+"court":"Parlement européen",
+"decide":"Le Parlement, par la loi de 1979 ; l'Union pour sa pension depuis 2009.",
+"droits":"Des trimestres du régime général et des points de l'Ircantec ; depuis 2009, l'Union verse sa propre pension.",
+"effectifsManquent":"Source cherchée : le nombre d'anciens représentants pensionnés à ce titre, que ni la Cnav ni l'Ircantec ne publient.",
+"fait":"Une affiliation, non une caisse : deux pensions de droit commun.",
+"famille":"Salariés du privé",
+"gerePar":"Cnav et Ircantec",
+"mode":"points",
+"nom":"La retraite des représentants français au Parlement européen",
+"pour":"Les représentants de la France au Parlement européen, qui ne sont ni députés ni sénateurs, sur l'indemnité de l'État.",
+"rang":26,
+"regime":"parlement_europeen",
+"reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
+"textes":[["loi n° 79-563 du 6 juillet 1979, article 6 : l'affiliation au régime général et à l'Ircantec","LEGIARTI000022405517"]]
+},
 "rafp":{
 "calcul":"Pension annuelle = vos points × la valeur du point. Sous 5 125 points, elle est versée en une fois.",
 "court":"RAFP",
@@ -17866,6 +17972,24 @@ true
 "regime":"regies_ferroviaires_outre_mer",
 "textes":[["décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État","JORFTEXT000000332371"],["code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime","LEGIARTI000048701250"]]
 },
+"regimes_professionnels_integres":{
+"argent":"L'Agirc-Arrco pour les points, les employeurs du métier pour le complément.",
+"calcul":"Les droits figés sont convertis ; un complément paie l'écart avec l'ancien régime.",
+"court":"Régimes intégrés",
+"decide":"Les accords de chaque profession, puis ceux de l'Agirc-Arrco.",
+"droits":"Ceux d'avant l'intégration, figés à leur date ; ceux d'après, des points de l'Agirc-Arrco.",
+"effectifsManquent":"Source cherchée : le nombre de pensionnés de chaque régime intégré, que les institutions ne publient pas.",
+"fait":"Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments.",
+"famille":"Salariés du privé",
+"gerePar":"Institutions professionnelles",
+"mode":"points",
+"nom":"Les régimes professionnels intégrés à l'Agirc-Arrco",
+"pour":"Les anciens des banques, de la sécurité sociale, des caisses d'épargne, des CCI, les VRP et les cadres agricoles.",
+"rang":24,
+"regime":"regimes_professionnels_integres",
+"reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
+"textes":[["loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne","LEGIARTI000006711574"]]
+},
 "retrep":{
 "argent":"L'État, en entier, sur le programme 139 ; 877 080 € de frais de gestion versés à l'APC en 2024 (rapport annuel de performances).",
 "calcul":"Avant l'âge du régime général, l'État verse ce que paieraient le régime général et la complémentaire au taux plein ; puis leur vraie pension.",
@@ -17911,6 +18035,22 @@ true
 "rang":250,
 "regime":"sncf",
 "textes":[["décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF","JORFTEXT000019107455"],["loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020",null]]
+},
+"wallis_et_futuna":{
+"argent":"Les cotisations seules : 2,2 milliards de F CFP en 2025 pour 1,7 de prestations (IEOM).",
+"calcul":"Pension = salaire des quinze meilleures années × 2,6 % par an pour quinze ans, puis 1,3 % ; à 60 ans, dès 57 ans avec trente-cinq ans.",
+"court":"Salariés de Wallis-et-Futuna",
+"decide":"L'assemblée territoriale, par délibération, et l'administrateur supérieur, par arrêté.",
+"droits":"Des années de cotisation, quinze au moins, à 21 % du salaire, deux tiers à l'employeur.",
+"fait":"{cotisants} cotisants pour {retraites} retraités en {annee} ; les instituteurs, passés fonctionnaires de l'État en 2026, en sortiront.",
+"famille":"Outre-mer",
+"gerePar":"CPSWF",
+"mode":"annuités",
+"nom":"La retraite des salariés de Wallis-et-Futuna (CPSWF)",
+"pour":"Les salariés du privé et les agents publics déclarés sur le territoire ; les fonctionnaires de l'État n'y cotisent pas.",
+"rang":460,
+"regime":"wallis_et_futuna",
+"textes":[["Caisse des prestations sociales de Wallis et Futuna : les délibérations de l'assemblée territoriale, hors JORF",null],["décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité sociale, délibérée par l'assemblée territoriale","LEGIARTI000006387396"]]
 }
 },
 "caisses":{
@@ -18230,6 +18370,7 @@ true
 "retraites":12851834,
 "source":"COR"
 },
+"arrco_cultes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_auxiliaires_medicaux":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_chirurgiens_dentistes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_conventionnes":{"annee":2024,"comptes":null,"cotisants":122762,"demographie":{"annees":[2022,2023,2024],"cotisants":[122955,122389,122762],"retraites":[105318,109863,114104]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":114104,"source":"CARMF"},
@@ -18578,6 +18719,7 @@ true
 "retraites":42748,
 "source":"CAFAT"
 },
+"caisse_francais_etranger":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "caisses_locales_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cantonniers_etat":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "carcdsf":{
@@ -18596,6 +18738,7 @@ true
 "retraites":26749,
 "source":"CNAVPL"
 },
+"carcom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "carmf":{
 "annee":2025,
 "comptes":null,
@@ -20463,6 +20606,7 @@ true
 "retraites":13954,
 "source":"CPS"
 },
+"cps_saint_pierre_et_miquelon":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crfm_mayotte":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crfom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crpcen":{
@@ -21251,6 +21395,7 @@ true
 },
 "cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3525]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3525,"source":"CSSM"},
 "cultes_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"elus_locaux_ircantec":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "enim":{
 "annee":2024,
 "comptes":{
@@ -23556,6 +23701,7 @@ true
 "source":"COR"
 },
 "opera_de_paris":{"annee":2025,"comptes":null,"cotisants":1787,"demographie":{"annees":[2023,2024,2025],"cotisants":[1817,1769,1787],"retraites":[1909,1930,1959]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1959,"source":"CCSS"},
+"parlement_europeen":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "rafp":{
 "annee":2024,
 "comptes":{
@@ -24650,6 +24796,7 @@ true
 "source":"COR"
 },
 "regies_ferroviaires_outre_mer":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[46,40,34]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":34,"source":"CCSS"},
+"regimes_professionnels_integres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
 "sncf":{
@@ -25043,7 +25190,8 @@ true
 "reserves":null,
 "retraites":159041,
 "source":"COR"
-}
+},
+"wallis_et_futuna":{"annee":2025,"comptes":null,"cotisants":2395,"demographie":{"annees":[2020,2021,2022,2023,2024,2025],"cotisants":[2303,2257,2344,2298,2285,2395],"retraites":[822,833,845,873,907,951]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":951,"source":"IEOM"}
 },
 "calendriers_duree_requise":{
 "assemblee_nationale":[[22800,160,2],[24108,161,2],[24120,162,2],[24132,163,2],[24144,164,2],[24156,165,2],[24180,166,2],[24216,167,2],[24252,168,2],[24284,169,2],[24306,170,2],[24336,171,2],[24348,172,2]],

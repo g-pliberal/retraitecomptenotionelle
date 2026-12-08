@@ -93,3 +93,34 @@ cotisation:
     assiette: deplafonnee
     taux_cotisation_retraite: 0.1600
     part_salariale: 0.30
+caisse:
+  ident: regimes_professionnels_integres
+  rang: 24
+  famille: Salariés du privé
+  court: Régimes intégrés
+  nom: Les régimes professionnels intégrés à l'Agirc-Arrco
+  gere_par: Institutions professionnelles
+  pour: >-
+    Les anciens des banques, de la sécurité sociale, des caisses d'épargne,
+    des CCI, les VRP et les cadres agricoles.
+  mode: points
+  droits: >-
+    Ceux d'avant l'intégration, figés à leur date ; ceux d'après, des points
+    de l'Agirc-Arrco.
+  calcul: >-
+    Les droits figés sont convertis ; un complément paie l'écart avec
+    l'ancien régime.
+  argent: >-
+    L'Agirc-Arrco pour les points, les employeurs du métier pour le
+    complément.
+  reserves: >-
+    Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.
+  effectifs_manquent: >-
+    Source cherchée : le nombre de pensionnés de chaque régime intégré, que
+    les institutions ne publient pas.
+  decide: >-
+    Les accords de chaque profession, puis ceux de l'Agirc-Arrco.
+  fait: >-
+    Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments.
+  textes:
+    - {reference: "loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne", id: LEGIARTI000006711574}

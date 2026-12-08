@@ -1075,6 +1075,71 @@ institutions:
           25 078 cotisants et 37 696 pensionnés en 2022, ratio de 0,67. Voulu
           pour la page des caisses le 7 décembre 2026 (action 193).
 
+      - id: ieom_wallis_et_futuna_2021_2025
+        titre: >-
+          Rapports annuels économiques de l'IEOM sur Wallis-et-Futuna, 2021 à
+          2025 : les salariés déclarés à la Caisse des prestations sociales
+          (CPSWF) au 30 juin, et les retraités qu'elle compte dans l'année
+        url: https://www.ieom.fr/IMG/pdf/rapport_annuel_wallis-et-futuna_2025.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Rapport 2025, p. 36 : « Au 30 juin 2025, on dénombre 2859 (+3,7%)
+          salariés dont 2 395 salariés déclarés localement, à la Caisse des
+          prestations sociales de Wallis-et-Futuna », tableau de 2020 à 2025 ;
+          p. 140 : « En 2025, la CPSWF comptabilise 951 retraités, contre 907
+          en 2024. » Rapport 2024 : 907 contre 873 ; rapport 2023
+          (rapport_ieom_wf_2023_basse_def.pdf) : 873 contre 845 ; rapport
+          2021 : 833 contre 822 en 2020. Voulu pour la page des caisses le
+          8 décembre 2026 (action 193).
+
+      - id: iedom_saint_pierre_et_miquelon_2024
+        titre: >-
+          Rapport annuel économique 2024 de l'IEDOM sur Saint-Pierre-et-Miquelon :
+          les comptes de la Caisse de prévoyance sociale, branche vieillesse
+          comprise, de 2019 à 2024
+        url: https://www.iedom.fr/IMG/pdf/ra_spm_2024.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/cps_saint_pierre_et_miquelon.yaml
+        note: >-
+          P. 142, « Données CPS 2024 » : branche vieillesse 17,4 millions
+          d'euros en 2024, solde de la branche -8,5 millions, la CNAM
+          équilibrant la caisse (48,8 millions). Ni cotisants ni retraités.
+          Lu pour la page des caisses le 8 décembre 2026 (action 193).
+
+      - id: ircantec_rapport_activite_2024
+        titre: >-
+          Ircantec, rapport d'activité 2024 (juin 2025) : annexes
+          statistiques, les élus parmi les cotisants et les allocataires
+        url: https://www.ircantec.retraites.fr/sites/default/files/RA_2024_Ircantec_ACC.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/elus_locaux_ircantec.yaml
+        note: >-
+          « Les élus représentent près de 9 % des allocataires (201 300) »,
+          au 31 décembre 2024 ; les élus cotisants, en part seulement : 6,4 %
+          des 3 204 400 cotisants de 2023 (« Répartition des cotisants par
+          famille d'employeurs »). Le rapport 2023 : 204 100 élus
+          allocataires. Lu pour la page des caisses le 8 décembre 2026
+          (action 193).
+
+      - id: igas_igf_cfe_2015
+        titre: >-
+          IGAS et IGF, « La Caisse des Français de l'étranger : son activité
+          et les conditions de son intervention », rapport n° 2015-025, juillet
+          2015
+        url: https://www.vie-publique.fr/files/rapport/pdf/154000688.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/caisse_francais_etranger.yaml
+        note: >-
+          « La CFE compte 57 000 adhérents au risque vieillesse en 2014 » ;
+          elle a « recouvré 299,5 M€ pour le compte de la CNAV au titre de
+          l'assurance volontaire vieillesse ». Lu pour la page des caisses le
+          8 décembre 2026 (action 193).
+
       - id: gnc_communique_clr_2022
         titre: >-
           Communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars 2022

@@ -3574,6 +3574,9 @@ const SOURCE_DES_EFFECTIFS = {
   GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
     + "2020, au communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars "
     + "2022. Source cherchée pour la suite : les rapports d'activité de la CLR.",
+  IEOM: "Salariés déclarés à la CPSWF au 30 juin, sans les fonctionnaires de "
+    + "l'État, et retraités de l'année, aux rapports annuels économiques de "
+    + "l'IEOM, 2021 à 2025, d'après la CPSWF.",
   DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
     + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
     + "loi affilie les mêmes personnes aux deux régimes.",
@@ -3676,7 +3679,10 @@ function ficheDeLaCaisse(ident, c, t) {
   const duCor = (c.source || "COR") === "COR";
   const pasDeReserves = c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
     : PAS_ENCORE_RELEVE.reservesHorsCor;
-  const reserves = !duCor && !c.reserves ? t.reserves || pasDeReserves : c.reserves
+  // Un régime sans effectif publié qui verse au pot d'un plus grand dit les
+  // réserves de celui-ci, non « Aucune réserve » (8 décembre 2026).
+  const reserves = t.reserves && !c.reserves ? t.reserves
+    : !duCor && !c.reserves ? pasDeReserves : c.reserves
     ? `${!c.reserves.montant_md ? "Aucune"
       : c.reserves.montant_md < 1 ? `${g.nombre(c.reserves.montant_md * 1000, 0)} millions d'euros`
         : `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`} de réserves `
@@ -3831,7 +3837,8 @@ statistique 2025 de la CNAVPL. Cavimac, Opéra et Comédie-Française :
 rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
 IRCEC, CAFAT et CSSM : rapports d'activité de leur caisse, et l'avis du
 Sénat sur Mayotte. Fonctionnaires de Nouvelle-Calédonie : communiqué de
-leur gouvernement du 9 mars 2022.</p>`, "sources-des-caisses")}
+leur gouvernement du 9 mars 2022. Wallis-et-Futuna : rapports annuels de
+l'IEOM, 2021 à 2025.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;

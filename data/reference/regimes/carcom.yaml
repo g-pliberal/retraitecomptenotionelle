@@ -287,3 +287,33 @@ servi:
   - du: 2019-01-01
     plafond_majoration_enfants: 2367.48  # celui de la fiche `agirc_arrco`
     plafond_majoration_annee: 2025
+caisse:
+  ident: carcom
+  rang: 23
+  famille: Salariés du privé
+  court: Mineurs, complémentaire
+  nom: La retraite complémentaire des ouvriers mineurs (CARCOM)
+  gere_par: Agirc-Arrco
+  pour: >-
+    Les ouvriers des Charbonnages de France et des houillères, depuis 1961.
+  mode: points
+  droits: >-
+    Des points, ceux de l'Agirc-Arrco depuis 2019 ; le mineur de fond les
+    prend plus tôt.
+  calcul: >-
+    Pension = points × valeur du point ; l'ANGDM paie l'avance avant l'âge
+    du régime.
+  argent: >-
+    Les cotisations, au pot commun de l'Agirc-Arrco, qui sert aussi les
+    points d'avant.
+  reserves: >-
+    Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.
+  effectifs_manquent: >-
+    Source cherchée : le nombre de mineurs pensionnés au titre de la CARCOM,
+    que l'Agirc-Arrco ne publie pas à part, ni l'ANGDM.
+  decide: >-
+    Les partenaires sociaux de l'Agirc-Arrco, depuis l'accord de 2017.
+  fait: >-
+    Une caisse dont les mines ont fermé : ses droits vivent dans l'Agirc-Arrco.
+  textes:
+    - {reference: "décret n° 2004-1466 du 23 décembre 2004, article 2 : les allocations de l'ANGDM", id: LEGIARTI000036405021}

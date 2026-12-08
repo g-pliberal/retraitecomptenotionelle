@@ -207,3 +207,34 @@ servi:
   - du: 2019-01-01
     plafond_majoration_enfants: 2367.48
     plafond_majoration_annee: 2025
+caisse:
+  ident: arrco_cultes
+  rang: 22
+  famille: Salariés du privé
+  court: Cultes, complémentaire
+  nom: La retraite complémentaire des cultes (Agirc-Arrco)
+  gere_par: Agirc-Arrco
+  pour: >-
+    Les ministres des cultes et les religieux payés individuellement, depuis
+    2006.
+  mode: points
+  droits: >-
+    Des points de l'Agirc-Arrco, achetés sur un forfait, non sur un salaire ;
+    la CAVIMAC encaisse.
+  calcul: >-
+    Pension = points × valeur du point de l'Agirc-Arrco.
+  argent: >-
+    Les cotisations des collectivités religieuses et de leurs membres, au
+    pot commun de l'Agirc-Arrco.
+  reserves: >-
+    Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.
+  effectifs_manquent: >-
+    Source cherchée : le nombre de ministres qui cotisent et de pensionnés,
+    que ni la CAVIMAC ni l'Agirc-Arrco ne publient à part.
+  decide: >-
+    Le Parlement, qui les affilie ; les partenaires sociaux de l'Agirc-Arrco
+    pour le reste.
+  fait: >-
+    Les points sont ceux de tous les salariés ; seule l'assiette est propre.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006", id: LEGIARTI000047452643}

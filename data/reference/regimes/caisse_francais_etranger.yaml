@@ -66,3 +66,33 @@ inventaire:
     complémentaire individuelle que la CFE propose par contrat, le remboursement du rachat
     de 2023 à 2025 (loi n° 2023-270, non lue), et le public des apprentis en mobilité hors
     de l'Union européenne.
+caisse:
+  ident: caisse_francais_etranger
+  rang: 21
+  famille: Salariés du privé
+  court: Français de l'étranger
+  nom: L'assurance volontaire vieillesse des Français de l'étranger (CFE)
+  gere_par: CFE et Cnav
+  pour: >-
+    Les Français qui travaillent hors de France, salariés ou non, et
+    choisissent de continuer leur retraite française.
+  mode: trimestres
+  droits: >-
+    Des trimestres du régime général, achetés par une cotisation volontaire
+    que la CFE encaisse.
+  calcul: >-
+    Celui du régime général : la Cnav sert la pension, avec celle des
+    autres trimestres.
+  argent: >-
+    Les cotisations des adhérents seuls, que la CFE reverse à la Cnav : 299,5
+    millions d'euros en 2014 (IGAS et IGF).
+  effectifs_manquent: >-
+    Source cherchée : les rapports d'activité de la CFE, qui ne comptent plus
+    à part ses adhérents à la vieillesse ; 57 000 en 2014 (IGAS et IGF).
+  decide: >-
+    Le Parlement et le gouvernement, au code de la sécurité sociale.
+  fait: >-
+    Une porte d'entrée au régime général, sans pension à part.
+  textes:
+    - {reference: "code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France", id: LEGIARTI000047453412}
+    - {reference: "loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger", id: LEGITEXT000006064599}

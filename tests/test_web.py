@@ -4326,7 +4326,11 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # fonction publique (la CLR de Nouvelle-Calédonie, comptée par son
     # gouvernement, et huit régimes sans effectif publié à part), neuf mots
     # environ chacune. Juste assez, la même décision attendant Gilles.
-    "/caisses": (590, 0, 0, 0),
+    # De 590 à 650, pour 648 lus, le 8 décembre : huit bulles de plus, les
+    # régimes de base et complémentaires du privé (Wallis-et-Futuna, compté
+    # par l'IEOM, et sept sans effectif publié à part), huit mots environ
+    # chacune. Juste assez, la même décision attendant Gilles.
+    "/caisses": (650, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

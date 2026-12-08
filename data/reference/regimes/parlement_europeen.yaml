@@ -37,3 +37,32 @@ inventaire:
     route les deux régimes sur ce revenu, et dire, pour les mandats
     postérieurs au 14 juillet 2009, que la pension européenne est hors du
     modèle. La fiche `parlement_europeen_affiliation` lit l'article 6.
+caisse:
+  ident: parlement_europeen
+  rang: 26
+  famille: Salariés du privé
+  court: Parlement européen
+  nom: La retraite des représentants français au Parlement européen
+  gere_par: Cnav et Ircantec
+  pour: >-
+    Les représentants de la France au Parlement européen, qui ne sont ni
+    députés ni sénateurs, sur l'indemnité de l'État.
+  mode: points
+  droits: >-
+    Des trimestres du régime général et des points de l'Ircantec ; depuis
+    2009, l'Union verse sa propre pension.
+  calcul: >-
+    Celui du régime général, plus les points de l'Ircantec.
+  argent: >-
+    L'État, qui verse l'indemnité et ses cotisations.
+  reserves: >-
+    Les réserves de l'Ircantec, communes à tous ses affiliés.
+  effectifs_manquent: >-
+    Source cherchée : le nombre d'anciens représentants pensionnés à ce titre,
+    que ni la Cnav ni l'Ircantec ne publient.
+  decide: >-
+    Le Parlement, par la loi de 1979 ; l'Union pour sa pension depuis 2009.
+  fait: >-
+    Une affiliation, non une caisse : deux pensions de droit commun.
+  textes:
+    - {reference: "loi n° 79-563 du 6 juillet 1979, article 6 : l'affiliation au régime général et à l'Ircantec", id: LEGIARTI000022405517}

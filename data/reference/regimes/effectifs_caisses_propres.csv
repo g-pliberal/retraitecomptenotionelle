@@ -5,7 +5,8 @@
 #            carmf_rapports_asv (ASV des médecins),
 #            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B),
 #            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac),
-#            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie)
+#            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie),
+#            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -63,6 +64,12 @@
 #    la Nouvelle-Calédonie du 9 mars 2022 : agents affiliés et pensionnés,
 #    pensions de réversion comprises (4 678 « pensions principales » sur
 #    5 307 fin 2020), fin 2019 et fin 2020. Ses réserves ne sont pas ici.
+# 3 sexies. LA RETRAITE DES SALARIÉS DE WALLIS-ET-FUTUNA (CPSWF) est comptée
+#    par les rapports annuels économiques de l'IEOM, 2021 à 2025, d'après
+#    la CPSWF : cotisants, les « emplois déclarés localement » à la caisse au
+#    30 juin (2 395 en 2025, p. 36), publics et privés, sans les fonctionnaires
+#    de l'État, qui n'y cotisent pas ; retraités, ceux que « la CPSWF
+#    comptabilise » dans l'année (951 en 2025, p. 140). Pas de réserves.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -126,3 +133,9 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois
 2022,gerants_debits_tabac,25078,37696,PAP,,
 2019,fonctionnaires_pacifique,10699,5183,GNC,,
 2020,fonctionnaires_pacifique,10947,5307,GNC,,
+2020,wallis_et_futuna,2303,822,IEOM,,
+2021,wallis_et_futuna,2257,833,IEOM,,
+2022,wallis_et_futuna,2344,845,IEOM,,
+2023,wallis_et_futuna,2298,873,IEOM,,
+2024,wallis_et_futuna,2285,907,IEOM,,
+2025,wallis_et_futuna,2395,951,IEOM,,

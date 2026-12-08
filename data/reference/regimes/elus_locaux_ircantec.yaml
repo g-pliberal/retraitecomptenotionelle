@@ -33,3 +33,37 @@ inventaire:
     effet depuis. Hors du champ : les retraites par rente (FONPEL, CAREL),
     facultatives (CGCT, L. 2123-27), et le versement pour la retraite des
     périodes de mandat (CSS, L. 351-14-1), qui relève des rachats.
+caisse:
+  ident: elus_locaux_ircantec
+  rang: 25
+  famille: Salariés du privé
+  court: Élus locaux
+  nom: La retraite des élus locaux à l'Ircantec
+  gere_par: Ircantec
+  pour: >-
+    Les maires, adjoints et autres élus locaux qui touchent une indemnité de
+    fonction.
+  mode: points
+  droits: >-
+    Des points de l'Ircantec, sur l'indemnité ; au-dessus de la moitié du
+    plafond, le régime général aussi.
+  calcul: >-
+    Pension = points × valeur du point de l'Ircantec, 1 105 € par an en
+    moyenne pour un élu (2024).
+  argent: >-
+    Les cotisations des élus et de leurs collectivités, au pot commun de
+    l'Ircantec.
+  reserves: >-
+    Les réserves de l'Ircantec, communes à tous ses affiliés.
+  effectifs_manquent: >-
+    Source cherchée : les élus cotisants, que l'Ircantec ne donne qu'en part,
+    6,4 % de ses 3 204 400 cotisants en 2023 ; 201 300 élus allocataires fin
+    2024.
+  decide: >-
+    Le Parlement, qui les affilie ; le gouvernement fixe les paramètres de
+    l'Ircantec.
+  fait: >-
+    À peu près un élu cotisant pour un élu retraité.
+  textes:
+    - {reference: "code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec", id: LEGIARTI000006390053}
+    - {reference: "code de la sécurité sociale, L. 382-31 : le régime général des élus", id: LEGIARTI000048697317}

@@ -993,6 +993,12 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # Les fonctionnaires de Nouvelle-Calédonie, au communiqué de leur
         # gouvernement du 9 mars 2022 : agents affiliés et pensionnés.
         "fonctionnaires_pacifique": ("GNC", {2019: (10_699, 5_183), 2020: (10_947, 5_307)}),
+        # Les salariés de Wallis-et-Futuna, aux rapports annuels économiques
+        # de l'IEOM (2023, 2024, 2025) : les salariés déclarés à la CPSWF au
+        # 30 juin, et les retraités que la CPSWF « comptabilise » dans l'année.
+        "wallis_et_futuna": ("IEOM", {2020: (2_303, 822), 2021: (2_257, 833),
+                                      2022: (2_344, 845), 2023: (2_298, 873),
+                                      2024: (2_285, 907), 2025: (2_395, 951)}),
     }
     assert [r.ident for r in PROPRES] == list(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1027,7 +1033,8 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
             assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
         assert ("rapport d'activité" in fiche or "Sénat" in fiche or "COSR" in fiche
                 or "projet annuel de performances" in fiche
-                or "gouvernement de la Nouvelle-Calédonie" in fiche), r.ident
+                or "gouvernement de la Nouvelle-Calédonie" in fiche
+                or "IEOM" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
         assert "caisses de libéraux" not in fiche, r.ident
@@ -1180,8 +1187,10 @@ def test_les_gerants_de_debits_de_tabac_sont_comptes_au_pap(caisses):
 
 def test_un_regime_sans_effectif_publie_a_sa_fiche_vide_de_chiffres(caisses):
     assert {r.ident for r in SANS_CHIFFRES} == {*LIBERAUX_SANS_CHIFFRE,
-                                                 *FONCTION_PUBLIQUE_SANS_CHIFFRE}
-    for ident in (*LIBERAUX_SANS_CHIFFRE, *FONCTION_PUBLIQUE_SANS_CHIFFRE):
+                                                 *FONCTION_PUBLIQUE_SANS_CHIFFRE,
+                                                 *PRIVE_SANS_CHIFFRE}
+    for ident in (*LIBERAUX_SANS_CHIFFRE, *FONCTION_PUBLIQUE_SANS_CHIFFRE,
+                  *PRIVE_SANS_CHIFFRE):
         c = caisses[ident]
         # Rien d'inventé : ni cotisants, ni retraités, ni série.
         assert c["cotisants"] is None and c["retraites"] is None, ident
@@ -1262,4 +1271,69 @@ def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
         .replace("\u202f", " ")
     autres = corps[corps.index('class="autres-regimes"'):]
     for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, "fonctionnaires_pacifique"):
+        assert f'data-regime="{ident}"' not in autres, ident
+
+
+# -- Les régimes de base et complémentaires du privé (8 décembre 2026) --------
+#
+# Gilles veut tous les régimes traités de même. La retraite des salariés de
+# Wallis-et-Futuna est comptée par l'IEOM, rapport annuel économique 2025
+# (p. 36 et 140) : « Au 30 juin 2025, on dénombre 2859 (+3,7%) salariés dont
+# 2 395 salariés déclarés localement, à la Caisse des prestations sociales de
+# Wallis-et-Futuna » ; « En 2025, la CPSWF comptabilise 951 retraités, contre
+# 907 en 2024. » Les sept autres n'ont aucun effectif publié à part : la CPS
+# de Saint-Pierre-et-Miquelon ne publie que ses comptes (IEDOM), la CFE ne
+# fait qu'encaisser pour la Cnav, les points des cultes, des mineurs et des
+# régimes intégrés sont dans l'Agirc-Arrco, les élus et les représentants au
+# Parlement européen à l'Ircantec, qui ne compte ses élus cotisants qu'en part
+# (6,4 % de 3 204 400 en 2023) et ses élus allocataires en arrondi (201 300
+# fin 2024, rapport d'activité 2024, p. 60).
+
+PRIVE_SANS_CHIFFRE = (
+    "cps_saint_pierre_et_miquelon", "caisse_francais_etranger", "arrco_cultes",
+    "carcom", "elus_locaux_ircantec", "regimes_professionnels_integres",
+    "parlement_europeen")
+
+
+def test_wallis_et_futuna_est_compte_par_l_ieom(caisses):
+    c = caisses["wallis_et_futuna"]
+    assert (c["cotisants"], c["retraites"], c["annee"]) == (2_395, 951, 2025)
+    assert c["source"] == "IEOM"
+    assert c["demographie"]["annees"] == list(range(2020, 2026))
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
+    _, corps = rendre("/caisses")
+    net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
+    for ident in (*PRIVE_SANS_CHIFFRE, "wallis_et_futuna"):
+        brut = _fiche(corps, ident)
+        fiche = net(brut)
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in brut, (ident, rang)
+        # Le mot entier : la dernière fiche court jusqu'à la liste des régimes,
+        # qui dit « nulle part ».
+        assert not re.search(r"\b(NaN|null|undefined)\b", fiche), ident
+        if ident != "wallis_et_futuna":
+            assert "ne sont pas publiés à part" in fiche, ident
+            assert "Source cherchée" in fiche, ident
+    # Wallis-et-Futuna : 2 395 salariés déclarés pour 951 retraités, 2,5.
+    wallis = net(_fiche(corps, "wallis_et_futuna"))
+    assert "2 395 cotisants, 951 retraités en 2025" in wallis
+    assert "2,5 cotisants pour un retraité" in wallis and "IEOM" in wallis
+    # Les points de l'Agirc-Arrco et de l'Ircantec ont leurs réserves : la
+    # fiche ne dit pas « Aucune réserve » d'un régime qui verse dans leur pot.
+    for ident in ("arrco_cultes", "carcom", "regimes_professionnels_integres",
+                  "elus_locaux_ircantec", "parlement_europeen"):
+        fiche = net(_fiche(corps, ident))
+        assert "Aucune réserve" not in fiche, ident
+        assert "réserves de l'" in fiche, ident
+    # Les élus : 201 300 allocataires fin 2024, à peu près un pour un.
+    assert "201 300" in net(_fiche(corps, "elus_locaux_ircantec"))
+    # La CFE : 57 000 adhérents à l'assurance volontaire en 2014 (IGAS-IGF).
+    assert "57 000" in net(_fiche(corps, "caisse_francais_etranger"))
+    # Saint-Pierre-et-Miquelon : 17,4 millions d'euros de pensions en 2024.
+    assert "17,4 millions" in net(_fiche(corps, "cps_saint_pierre_et_miquelon"))
+    autres = corps[corps.index('class="autres-regimes"'):]
+    for ident in (*PRIVE_SANS_CHIFFRE, "wallis_et_futuna"):
         assert f'data-regime="{ident}"' not in autres, ident
