@@ -3518,8 +3518,8 @@ inventaire:
       id: null}
     manque: >-
       La section B, par classes, est la fiche cprn_section_b, servie au plancher. La
-      section C est assise sur le revenu de l'année même, et non sur la moyenne des
-      produits des exercices N-4 à N-2 dans la limite de trois fois celle du notariat.
+      section C est assise sur le revenu de l'année même, plutôt que sur la moyenne
+      des produits des exercices N-4 à N-2 dans la limite de trois fois celle du notariat.
       Les versions de 1983, 2005 et 2014 de l'article 2 du décret n° 49-578 datent la
       section C à 4,5 % des produits de l'office, mais rien n'est consolidé avant 1983
       ; les statuts d'avant 2014 ne sont pas dans l'index.

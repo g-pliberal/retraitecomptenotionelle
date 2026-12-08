@@ -44,3 +44,8 @@ Saint-Pierre-et-Miquelon ; le rapport d'activité 2024 de la CFE ; les
 effectifs des cultes à la CAVIMAC, de la CARCOM à l'Agirc-Arrco ou à
 l'ANGDM, des régimes intégrés, des anciens représentants au Parlement
 européen.
+
+**Rouge réparé.** La course de GitHub sur 360b503 était rouge :
+`test_le_procede_ce_n_est_pas_x_c_est_y_a_disparu[/caisses]` trouvait
+« , et non » dans la fiche de l'ATC-ICNA et dans le manque de la CPRN,
+section C. Les deux phrases sont récrites, sans changer ce qu'elles disent.
