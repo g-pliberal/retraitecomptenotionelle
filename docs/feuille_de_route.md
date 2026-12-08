@@ -8474,9 +8474,10 @@ le bloc `caisse` du régime : vingt du COR, dix sections de la CNAVPL, six de
 la Commission des comptes, treize que compte leur caisse, le PAP, leur
 gouvernement, l'IEOM, la Caisse des dépôts ou les assemblées, deux de la
 DREES, trente-huit sans effectif publié à part (`effectifs_manquent`). La
-liste des régimes sans fiche a disparu. Reste : le budget de lecture, à 880
-mots, attend Gilles ; les séries des fiches à une année ; la pension
-moyenne. Note : `193/2026-12-08-une-fiche-par-regime-derniers.md`.
+liste des régimes sans fiche a disparu. Le budget de lecture, à 880 mots,
+suit les fiches (Gilles, 8 décembre : « on garde le contenu »). Reste : les
+séries des fiches à une année ; la pension moyenne. Note :
+`193/2026-12-08-une-fiche-par-regime-derniers.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

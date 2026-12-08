@@ -29,7 +29,8 @@ connaître le ratio cotisants/retraités. » Suite de
   vide, et le chapeau dit « Tous ont leur fiche ». Test d'ordre des fiches :
   des chiffres dans l'adresse (`cancava_avant_1973`).
 - Budget de lecture de `/caisses` relevé de 650 à 880 (873 lus), expliqué
-  dans `tests/test_web.py`, la décision attendant toujours Gilles.
+  dans `tests/test_web.py`. Gilles tranche le même jour : « Pas trop de
+  problème avec les mots. [...] on garde le contenu. » Pas de repli par famille.
 
 **Exemple chiffré.** Personnel de la CANSSM, fin 2021 : 72 cotisants pour
 568 pensions, un pour 7,9 ; 106 pour 588 fin 2018. Parlementaires, fin
