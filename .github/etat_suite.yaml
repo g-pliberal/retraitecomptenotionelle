@@ -1,21 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 8b9bba86e2d6f0ed5001b3c3c0aad6ea002c15ec
-date: 2026-12-18T08:28:09Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/50252642633
+sources: c8717e1d701467c55f1cc6d266530048a4d4fdb9
+date: 2026-12-19T08:06:43Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/50461147327
 echecs:
   - "FAILED tests/test_textes.py::test_aucune_loi_modifiee_n_attend_sa_reponse_au_dela_de_quatorze_jours - assert ['marins_sala...sans_effet).'] == []"
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_textes.py::test_aucune_loi_modifiee_n_attend_sa_reponse_au_dela_de_quatorze_jours - assert ['marins_sala...sans_effet).'] == []"
 durees:
-  fabrique: 585
-  suite: 705
-  tranche_1: 624
-  tranche_2: 650
-  tranche_3: 539
-  tranche_4: 705
-  garde: 316
+  fabrique: 572
+  suite: 798
+  tranche_1: 487
+  tranche_2: 302
+  tranche_3: 356
+  tranche_4: 798
+  garde: 253
 bouge:
   temoins: 0 sur 1011
