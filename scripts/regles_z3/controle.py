@@ -4,7 +4,8 @@ Pour une propriété, Z3 cherche un contre-exemple HORS des cas attendus qui la
 nomment : s'il n'en trouve aucun, elle est prouvée sur tout son champ, à ces
 cas près ; s'il en trouve, ce sont des surprises, rendues chiffrées. Chaque cas
 attendu est ensuite cherché seul : une déclaration que plus rien ne réalise
-(le droit ou le moteur a changé) se signale aussi."""
+(le droit ou le moteur a changé) se signale aussi. Une question trop lourde
+d'un bloc se prouve d'abord par étapes, quand la propriété en déclare."""
 from __future__ import annotations
 
 import datetime
@@ -16,6 +17,7 @@ import z3
 from .calcul import ecrire_jour, ecrire_mois, entier_du_jour
 
 DELAI_MS = 600_000      # au-delà, la propriété est « indécise »
+DELAI_ETAPE_MS = 60_000  # au-delà, l'étape n'est pas prouvée, et la question se pose d'un bloc
 
 
 @dataclass
@@ -64,18 +66,40 @@ def _exemple(prop, mod) -> dict:
     return {"champs": champs, "texte": prop.lire(mod)}
 
 
-def _solveur(prop, *contraintes):
+def _solveur(*contraintes, delai: int | None = None):
     s = z3.Solver()
-    s.set("timeout", DELAI_MS)
-    s.add(*prop.hypotheses, *contraintes)
+    s.set("timeout", delai or DELAI_MS)
+    s.add(*contraintes)
     return s
+
+
+def prouvee_par_etapes(prop, *exclus) -> bool:
+    """Vrai si les étapes de la propriété la prouvent : chacune sur tout son
+    champ, les précédentes acquises ; puis la conclusion, par elles seules, les
+    `termes` de la règle remplacés par des nombres quelconques. Ce qui vaut de
+    tous les nombres que les étapes lient vaut de ceux de la règle. Faux ne dit
+    rien de la propriété : une étape manque, ou n'a pas suffi."""
+    if not prop.etapes:
+        return False
+    *champ, contraire = prop.hypotheses
+    s = _solveur(*champ, *exclus, delai=DELAI_ETAPE_MS)
+    for _, etape in prop.etapes:
+        s.push()
+        s.add(z3.Not(etape))
+        if s.check() != z3.unsat:
+            return False
+        s.pop()
+        s.add(etape)
+    quelconques = [(t, z3.FreshConst(t.sort())) for t in prop.termes]
+    conclusion = [z3.substitute(c, *quelconques) for c in (*[e for _, e in prop.etapes], contraire)]
+    return _solveur(*conclusion, delai=DELAI_ETAPE_MS).check() == z3.unsat
 
 
 def realise(prop, attendu):
     """Un contre-exemple que le cas attendu couvre ; None s'il n'y en a plus.
     De préférence né depuis 1900 et pensionné depuis 1945 : l'exemple se lit
     mieux."""
-    s = _solveur(prop, contrainte(prop, attendu))
+    s = _solveur(*prop.hypotheses, contrainte(prop, attendu))
     s.push()
     s.add(*[t >= (1900 * 12 if nom.startswith("ne") else 1945 * 12)
             for nom, (t, genre) in prop.champs.items() if genre == "mois"])
@@ -89,8 +113,10 @@ def verifier(prop, attendus, maximum: int = 3) -> Resultat:
     t0 = time.time()
     miens = [a for a in attendus if a["propriete"] == prop.id]
     r = Resultat(prop)
-    s = _solveur(prop, *([z3.Not(z3.Or(*[contrainte(prop, a) for a in miens]))] if miens else []))
-    while len(r.surprises) < maximum:
+    exclus = [z3.Not(contrainte(prop, a)) for a in miens]
+    s = _solveur(*prop.hypotheses, *exclus)
+    par_etapes = prouvee_par_etapes(prop, *exclus)
+    while not par_etapes and len(r.surprises) < maximum:
         issue = s.check()
         if issue == z3.unknown:
             r.statut = "indecise"

@@ -18,6 +18,7 @@ l'emploient se sautent, et la suite complète n'en dépend pas.
 
 from __future__ import annotations
 
+import copy
 import sys
 from pathlib import Path
 
@@ -123,6 +124,69 @@ def test_chaque_cas_attendu_nomme_une_propriete_du_controle_et_s_y_realise(regle
         prop = props[a["propriete"]]
         assert set(a["cas"]) <= set(prop.champs), (a["titre"], sorted(prop.champs))
         assert controle.realise(prop, a) is not None, a["titre"]
+
+
+def test_travailler_plus_longtemps_se_prouve_par_etapes(regles, monkeypatch):
+    """« Partir plus tard en travaillant » et « un mois de plus depuis 2004 » :
+    d'un bloc, Z3 ne répond pas en dix minutes. Facteur par facteur, le taux, la
+    durée retenue et la surcote se prouvent en quelques secondes, et leur
+    produit avec eux."""
+    controle, _, questions, extrait = regles
+    import z3
+    from regles_z3.pension import Modele
+    monkeypatch.setattr(controle, "DELAI_MS", 20_000)
+    props = [p for p in questions.de_la_pension(Modele(RACINE, extrait)) if p.etapes]
+    assert {p.id: controle.verifier(p, _attendus()).statut for p in props} == {
+        "pension.partir_plus_tard_en_travaillant": "attendue",
+        "pension.un_mois_de_plus_depuis_2004": "prouvee"}
+    # Des carrières y répondent : sur un champ vide, tout se prouverait.
+    for p in props:
+        exclus = [z3.Not(controle.contrainte(p, a)) for a in _attendus() if a["propriete"] == p.id]
+        champ = z3.Solver()
+        champ.add(*p.hypotheses[:-1], *exclus)
+        assert champ.check() == z3.sat, p.id
+
+
+def test_une_surcote_perdue_ressort_malgre_les_etapes(regles):
+    """La surcote annulée pour les départs depuis le 1er janvier 2009 : un mois
+    de plus au travail coûte alors tout ce qu'elle avait donné, et le contrôle
+    rend une carrière qui part de décembre 2008 à janvier 2009."""
+    controle, _, questions, extrait = regles
+    from regles_z3 import fiches
+    from regles_z3.pension import Modele
+    paquet = copy.deepcopy(fiches.charger(RACINE))
+    derniere = fiches.versions_triees(paquet["surcote_regime_general"])[-1]
+    assert derniere["bornes"]["liquidation.date_effet"] == ["2009-01-01", None]
+    for ligne in derniere["parametres"]["lignes"]:
+        ligne["taux"] = 0
+    props = {p.id: p for p in questions.de_la_pension(Modele(RACINE, extrait, paquet=paquet))}
+    r = controle.verifier(props["pension.un_mois_de_plus_depuis_2004"], _attendus(), maximum=1)
+    assert r.statut == "surprise"
+    assert r.surprises[0]["champs"]["depart"] == "2008-12", r.surprises
+    assert r.surprises[0]["champs"]["report"] == "2009-01", r.surprises
+
+
+def test_une_preuve_par_etapes_ne_cache_pas_un_contre_exemple(regles):
+    """« Un nombre plus grand a un carré plus grand » : vrai des positifs, faux
+    dès qu'un négatif est permis. Une étape fausse, ou des étapes qui ne
+    suffisent pas à la conclusion, ne prouvent rien : le contrôle rend le
+    contre-exemple, comme sans étapes."""
+    controle, _, questions, _ = regles
+    import z3
+    x, y = z3.Ints("carre_x carre_y")
+
+    def carre(plancher, etapes):
+        return questions.Propriete(
+            "essai.carre", "essai", [x >= plancher, y > x, y * y < x * x],
+            {"x": (x, "entier"), "y": (y, "entier")}, lambda mod: "",
+            etapes=etapes, termes=[x, y])
+
+    positif, plus_grand = ("x n'est pas négatif", x >= 0), ("y est plus grand", y > x)
+    assert controle.verifier(carre(0, [positif, plus_grand]), []).statut == "prouvee"
+    for etapes in ([positif, plus_grand], [plus_grand], []):
+        r = controle.verifier(carre(-3, etapes), [], maximum=1)
+        assert r.statut == "surprise", etapes
+        assert r.surprises[0]["champs"]["x"] < 0
 
 
 def test_la_comparaison_au_moteur_signale_un_ecart(regles):

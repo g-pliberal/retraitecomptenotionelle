@@ -25,9 +25,14 @@ from .pension import Modele, date_effet
 class Propriete:
     id: str
     titre: str
-    hypotheses: list
+    hypotheses: list                   # la dernière : le contraire de la propriété
     champs: dict                       # nom -> (terme Z3, genre)
     lire: Callable = field(repr=False)  # modèle -> le contre-exemple, en clair
+    # La preuve par étapes (`controle.prouvee_par_etapes`), pour une question que
+    # Z3 ne tranche pas d'un bloc : ce que chaque étape établit, dans l'ordre, et
+    # les termes dont la conclusion ne retient que cela.
+    etapes: list = field(default_factory=list)   # (nom, contrainte Z3)
+    termes: list = field(default_factory=list)
 
 
 def val(mod, e) -> int:
@@ -231,8 +236,17 @@ def de_la_pension(M: Modele) -> list[Propriete]:
     sans_a, _ = M.pension(g, m1, T, False)
     sans_b, _ = M.pension(g, m2, T, False)
     travail = T2 == T + (m2 / 3 - m1 / 3)          # un trimestre par trimestre civil achevé
-    pa, _ = M.pension(g, m1, T)
+    pa, xa = M.pension(g, m1, T)
     pb, xb = M.pension(g, m2, T2)
+    # La pension est un produit : le taux, la part de la durée, la surcote. Qui
+    # travaille plus longtemps garde ou augmente chacun d'eux.
+    facteur_par_facteur = {
+        "etapes": [
+            ("la durée validée ne baisse pas", z3.And(T > 0, T2 >= T)),
+            ("la durée de proratisation ne change pas", z3.And(xa["D"] > 0, xb["D"] == xa["D"])),
+            ("le taux ne baisse pas", z3.And(xa["taux"] >= 0, xb["taux"] >= xa["taux"])),
+            ("la surcote ne baisse pas", z3.And(xa["surcote"] >= 0, xb["surcote"] >= xa["surcote"]))],
+        "termes": [T, T2] + [x[piece] for x in (xa, xb) for piece in ("taux", "D", "surcote")]}
     sa, _, _ = M.surcote(g, m1, T, M.rg(g, date_effet(m1)))
     deux = lambda mod, avec=True, T2_=T2: (f"né en {_m(mod, g)} | {voir(mod, m1, T, avec)} | "
                                            f"{voir(mod, m2, T2_, avec)}")
@@ -251,11 +265,11 @@ def de_la_pension(M: Modele) -> list[Propriete]:
         Propriete("pension.partir_plus_tard_en_travaillant",
                   "Pension : partir plus tard en continuant de travailler ne la baisse jamais",
                   [M.admis(g, m1, T), m1 < m2, travail, pb < pa], plus_tard,
-                  lambda mod: deux(mod)),
+                  lambda mod: deux(mod), **facteur_par_facteur),
         Propriete("pension.un_mois_de_plus_depuis_2004",
                   "Pension : depuis 2004, un mois de plus au travail ne la baisse jamais",
                   [M.admis(g, m1, T), m1 >= gen(2004, 1), m2 == m1 + 1, travail, pb < pa], plus_tard,
-                  lambda mod: deux(mod)),
+                  lambda mod: deux(mod), **facteur_par_facteur),
         Propriete("pension.surcote_acquise",
                   "Surcote : un changement de version ne baisse jamais la surcote déjà acquise",
                   [M.admis(g, m1, T), m1 >= gen(2004, 1), m2 == m1 + 1, travail,
