@@ -2322,10 +2322,13 @@ BLOCS_RETRAITES_COR: dict[str, float] = {
 }
 #: La fonction publique d'État, seule feuille du classeur qui partage ses
 #: retraités entre civils et militaires : on garde les deux lignes, sous les
-#: codes de caisse de la DREES, plutôt que l'ensemble.
+#: codes de caisse de la DREES, et l'ensemble, que le COR publie « sans double
+#: comptes » et que leur somme dépasse : qui a les deux pensions y compte deux
+#: fois (action 193, 22 décembre 2026).
 VERSANTS_FPE_COR: dict[str, str] = {
     "Civils": "fonction_publique_etat_civile",
     "Militaires": "fonction_publique_etat_militaire",
+    "Ensemble": "fonction_publique_etat",
 }
 
 
@@ -2341,9 +2344,9 @@ def source_retraites_regimes() -> dict[tuple, float]:
     (action 147 de la feuille de route, étape 9).
 
     Seule la ligne « Ensemble » est retenue, sauf pour la fonction publique
-    d'État, dont le classeur publie aussi les civils et les militaires : ce
-    sont eux qui sont gardés, sous les codes de caisse de la DREES, que la
-    grille des cas types emploie. Rien n'est complété : l'année de départ
+    d'État, dont le classeur publie aussi les civils et les militaires : ils
+    sont gardés à côté de l'ensemble, sous les codes de caisse de la DREES, que
+    la grille des cas types emploie. Rien n'est complété : l'année de départ
     varie d'une feuille à l'autre, comme pour les cotisants.
     """
     valeurs: dict[tuple, float] = {}
@@ -8360,7 +8363,11 @@ CERTIFICATIONS = (
             "#    dont les retraités ont presque tous une autre pension, croissent",
             "#    bien plus vite que les personnes.",
             "# 4. LA FONCTION PUBLIQUE D'ÉTAT est partagée par le COR lui-même",
-            "#    entre civils et militaires, sous les codes de la DREES.",
+            "#    entre civils et militaires, sous les codes de la DREES. La",
+            "#    ligne fonction_publique_etat est son ensemble, « sans double",
+            "#    comptes » : civils et militaires n'y somment pas, parce que qui",
+            "#    touche les deux pensions compte dans chacun. Ne pas additionner",
+            "#    les trois.",
             "#",
             "# Ne pas modifier ces valeurs à la main : elles seraient écrasées",
             "# au prochain scripts/verifier_donnees.py --appliquer.",

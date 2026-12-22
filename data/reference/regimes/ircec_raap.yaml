@@ -302,7 +302,7 @@ caisse:
     Le conseil d'administration de l'IRCEC, sous des statuts que le
     gouvernement approuve par arrêté.
   fait: >-
-    Ses retraités montent vite : {retraites_premiere_annee} en
+    Ses bénéficiaires montent vite : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}.
   textes:
     - {reference: "décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs", id: LEGIARTI000006781618}

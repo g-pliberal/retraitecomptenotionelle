@@ -384,8 +384,7 @@ caisse:
     Son conseil, élu par les vétérinaires, propose ; un décret fixe les
     cotisations chaque année.
   fait: >-
-    La plus petite des dix sections, où le complémentaire pèse plus lourd que
-    la base.
+    Chez les vétérinaires, la complémentaire pèse plus lourd que la base.
   textes:
     - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021", id: JORFTEXT000044220734}
     - {reference: "décret n° 2021-1358 : les cotisations du régime complémentaire", id: LEGIARTI000044223137}

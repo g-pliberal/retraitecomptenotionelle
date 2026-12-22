@@ -35,7 +35,9 @@ def _lignes(chemin):
 def test_les_reserves_de_fin_2025_somment_aux_totaux_du_cor():
     """Tableau 2.3 du rapport du COR de juin 2026 (p. 100) : 5,3 Md€ aux
     régimes de base, 15,7 aux régimes spéciaux, 202,9 aux complémentaires,
-    223,9 en tout — le total que ``reserves_retraite.csv`` porte déjà."""
+    223,9 en tout — le total que ``reserves_retraite.csv`` porte déjà. La
+    RAFP, 53,6 Md€ au tableau 2.4, est un groupe à part, hors du total : ses
+    placements provisionnent ses engagements."""
     sommes = defaultdict(float)
     for ligne in _lignes(REGIMES / "reserves_regimes.csv"):
         if ligne["poste"] == "reserves":
@@ -43,6 +45,7 @@ def test_les_reserves_de_fin_2025_somment_aux_totaux_du_cor():
     assert sommes["base"] == pytest.approx(5.3, abs=1e-9)
     assert sommes["speciaux"] == pytest.approx(15.7, abs=1e-9)
     assert sommes["complementaires"] == pytest.approx(202.9, abs=1e-9)
+    assert sommes.pop("capitalisation") == 53.6
     total = [float(l["montant"]) for l in _lignes(RACINE_DONNEES / "reference" / "macro"
                                                    / "reserves_retraite.csv")
              if l["annee"] == "2025" and l["poste"] == "reserves_regimes"]

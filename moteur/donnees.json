@@ -16959,7 +16959,7 @@ true
 "agirc_arrco":{
 "calcul":"Pension annuelle = vos points × la valeur du point. Les syndicats et le patronat fixent le prix et la valeur du point chaque automne.",
 "court":"Agirc-Arrco",
-"decide":"Les syndicats et le patronat seuls, par accord. L'État n'y décide rien.",
+"decide":"Les syndicats et le patronat négocient ses règles par accord ; les ministres rendent cet accord obligatoire pour tous, par arrêté.",
 "droits":"Chaque euro cotisé achète des points. On paie davantage que ce qui achète des points (le « taux d'appel ») : ce surplus finance le régime sans ouvrir de droits.",
 "fait":"Ses règles l'obligent à garder au moins six mois de pensions en réserve. Elle n'a aucune dette.",
 "famille":"Salariés du privé",
@@ -16970,7 +16970,7 @@ true
 "regime":"agirc_arrco",
 "textes":[
 ["code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire","LEGIARTI000047452643"],
-["arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié",null],
+["arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié","JORFTEXT000036847920"],
 ["accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans",null]
 ]
 },
@@ -17065,7 +17065,7 @@ true
 "court":"ASV des médecins",
 "decide":"Le gouvernement, par décret : le n° 72-968 du 27 octobre 1972 fixe les points et la cotisation.",
 "droits":"Des points : 27 par an pour la part forfaitaire de la cotisation, jusqu'à 9,5 de plus pour sa part proportionnelle, neuf avant 2026.",
-"fait":"Ses allocataires montent vite : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}, à cotisants presque égaux.",
+"fait":"Ses médecins retraités montent vite : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}, à cotisants presque égaux.",
 "famille":"Indépendants et libéraux",
 "gerePar":"CARMF",
 "mode":"points",
@@ -17180,7 +17180,7 @@ true
 "court":"Collectivités d'Alsace-Moselle",
 "decide":"Chaque collectivité, par son règlement.",
 "droits":"Des années de services, au règlement local de chaque caisse.",
-"effectifsManquent":"Source cherchée : un recensement des caisses locales. La seule dont l'effectif est publié, celle du personnel départemental du Haut-Rhin, avait deux pensionnés fin 2022 (Caisse des dépôts).",
+"effectifsManquent":"Source cherchée : un recensement des caisses locales. La seule dont l'effectif est publié, celle du personnel départemental du Haut-Rhin, n'avait plus qu'un pensionné fin 2025 (Caisse des dépôts).",
 "fait":"Des régimes qui s'éteignent : les collectivités rejoignent la CNRACL.",
 "famille":"Fonction publique",
 "gerePar":"Les collectivités et la Caisse des dépôts",
@@ -17291,7 +17291,7 @@ true
 "court":"Auxiliaires médicaux",
 "decide":"Son conseil, élu par les affiliés, propose les règles ; l'État les fixe par décret.",
 "droits":"Depuis 2026, une cotisation de 8,7 % du revenu, jusqu'à trois plafonds de la Sécurité sociale, achète des points.",
-"fait":"La plus nombreuse des dix caisses de libéraux.",
+"fait":"La plus nombreuse des dix caisses de libéraux, hors micro-entrepreneurs ; avec eux, la Cipav passe devant.",
 "famille":"Indépendants et libéraux",
 "mode":"points",
 "nom":"La complémentaire des auxiliaires médicaux (CARPIMKO)",
@@ -17305,7 +17305,7 @@ true
 "court":"Vétérinaires",
 "decide":"Son conseil, élu par les vétérinaires, propose ; un décret fixe les cotisations chaque année.",
 "droits":"Une cotisation par classe, selon le revenu, achète un nombre fixe de points.",
-"fait":"La plus petite des dix sections, où le complémentaire pèse plus lourd que la base.",
+"fait":"Chez les vétérinaires, la complémentaire pèse plus lourd que la base.",
 "famille":"Indépendants et libéraux",
 "mode":"points",
 "nom":"La complémentaire des vétérinaires (CARPV)",
@@ -17437,20 +17437,22 @@ true
 "court":"Cipav",
 "decide":"Son conseil, élu par les affiliés, propose ; l'État fixe les règles par décret.",
 "droits":"Une cotisation proportionnelle au revenu achète des points : 11 % jusqu'au plafond de la Sécurité sociale, 21 % de un à quatre plafonds, depuis 2025.",
-"fait":"C'est la caisse « par défaut » des libéraux : un métier sans section à lui y cotise.",
+"fait":"Un nouveau libéral dont le métier n'est pas dans la liste de la loi n'y entre plus, depuis 2018 en micro-entreprise et 2019 sinon : il relève du régime général.",
 "famille":"Indépendants et libéraux",
 "mode":"points",
 "nom":"La complémentaire de la Cipav",
-"pour":"Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et la plupart des métiers libéraux sans caisse à eux.",
+"pour":"Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et les quelques autres métiers que la loi nomme.",
 "rang":120,
 "regime":"cipav_complementaire",
 "textes":[
 ["arrêté du 9 mars 1987 portant approbation des régimes complémentaires des architectes, ingénieurs, techniciens, experts et conseils","LEGIARTI000006784842"],
-["décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)","JORFARTI000054153655"]
+["décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)","JORFARTI000054153655"],
+["code de la sécurité sociale, L. 640-1 : les métiers affiliés","LEGIARTI000036391511"],
+["loi n° 2017-1836 du 30 décembre 2017, article 15 : les autres au régime général","JORFARTI000036339157"]
 ]
 },
 "cnav":{
-"calcul":"Pension = salaire moyen de vos 25 meilleures années × 50 % × (vos trimestres ÷ les trimestres exigés pour votre année de naissance). Le salaire compte jusqu'au plafond de la Sécurité sociale. S'il vous manque des trimestres, une décote s'ajoute, sauf si vous partez à 67 ans.",
+"calcul":"Pension = salaire moyen de vos 25 meilleures années × 50 % × (vos trimestres ÷ les trimestres exigés pour votre année de naissance). Depuis septembre 2026, on en retient 24 pour le parent d'un enfant et 23 à partir de deux, si des trimestres lui sont comptés pour eux. Le salaire compte jusqu'au plafond de la Sécurité sociale. S'il vous manque des trimestres, une décote s'ajoute, sauf si vous partez à 67 ans.",
 "court":"Régime général",
 "decide":"Le Parlement fixe les règles et l'âge ; le gouvernement revalorise les pensions chaque 1er janvier.",
 "droits":"Vous validez un trimestre chaque fois que vous gagnez l'équivalent de 150 heures au Smic, quatre au plus par an. Le chômage, la maladie ou la maternité en donnent aussi.",
@@ -17467,7 +17469,8 @@ true
 ["code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic","LEGIARTI000053335598"],
 ["code de la sécurité sociale, R. 351-29 : les meilleures années, sous le plafond","LEGIARTI000053335651"],
 ["code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote","LEGIARTI000051289852"],
-["code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés","LEGIARTI000051289018"]
+["code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés","LEGIARTI000051289018"],
+["code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026","LEGIARTI000054589934"]
 ]
 },
 "cnavpl":{
@@ -17532,7 +17535,7 @@ true
 "court":"CNRACL",
 "decide":"Le Parlement et le gouvernement. Elle est gérée par la Caisse des dépôts.",
 "droits":"Les mêmes règles que les fonctionnaires de l'État : des trimestres de service.",
-"fait":"Elle n'a plus de réserves et l'État ne la renfloue pas : {part.non_finance} € sur 100 de ses dépenses n'avaient pas de financement en 2023.",
+"fait":"Elle n'a plus de réserves et l'État ne la renfloue pas : {part.non_finance} € sur 100 de ses dépenses n'avaient pas de financement en {annee_financement}.",
 "famille":"Fonction publique",
 "mode":"trimestres",
 "nom":"La CNRACL",
@@ -17587,11 +17590,11 @@ true
 },
 "cps_polynesie":{
 "argent":"Les cotisations, deux tiers pour l'employeur et un tiers pour le salarié : 23,53 % du salaire sous le plafond depuis 2023.",
-"calcul":"Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par trimestre manquant, jusqu'à 65 ans.",
+"calcul":"Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par trimestre manquant, jusqu'à 65 ans. Par approximation, le simulateur prend les dix meilleures années.",
 "court":"Salariés de Polynésie",
 "decide":"L'assemblée de la Polynésie française, par loi du pays ; le conseil des ministres fixe chaque année le taux et le plafond.",
 "droits":"Des années d'assurance : trente-huit années pleines donnent le taux entier depuis 2023, au prorata en deçà.",
-"fait":"Ses retraités ont plus que doublé, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}, pour {cotisants_premiere_annee} puis {cotisants} cotisants.",
+"fait":"Ses bénéficiaires ont plus que doublé, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}, pour {cotisants_premiere_annee} puis {cotisants} cotisants.",
 "famille":"Outre-mer",
 "gerePar":"CPS",
 "mode":"annuités",
@@ -17610,7 +17613,7 @@ true
 "court":"Tranche B de Polynésie",
 "decide":"L'assemblée de la Polynésie française, par loi du pays ; le conseil des ministres fixe le taux, le plancher et le plafond.",
 "droits":"Des points : chaque année, le salaire de la tranche divisé par le salaire horaire de référence.",
-"fait":"Ses retraités ont plus que triplé, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.",
+"fait":"Ses bénéficiaires ont plus que triplé, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.",
 "famille":"Outre-mer",
 "gerePar":"CPS",
 "mode":"points",
@@ -17695,7 +17698,7 @@ true
 "court":"Notaires",
 "decide":"Le gouvernement, avec un conseil d'administration de la profession.",
 "droits":"Des trimestres.",
-"fait":"Un régime spécial qui vit de ses cotisations : {part.cotisations} € sur 100.",
+"fait":"Un régime spécial qui vit de ses cotisations : {part.cotisations} € sur 100 en {annee_financement}.",
 "famille":"Régimes spéciaux",
 "mode":"trimestres",
 "nom":"La caisse des clercs et employés de notaire (CRPCEN)",
@@ -17742,7 +17745,7 @@ true
 "court":"Salariés de Mayotte",
 "decide":"Le gouvernement, par ordonnance et décret ; ses règles rejoignent celles du régime général, génération après génération.",
 "droits":"Des trimestres, à des cotisations qui rejoignent peu à peu celles de l'Hexagone.",
-"fait":"{retraites} retraités en {annee}, parmi les 6 840 bénéficiaires de prestations vieillesse de la CSSM (Sénat, avis n° 609).",
+"fait":"{retraites} bénéficiaires d'une pension en {annee}, parmi les 6 894 bénéficiaires de prestations vieillesse de la CSSM.",
 "famille":"Outre-mer",
 "mode":"trimestres",
 "nom":"La retraite des salariés de Mayotte (CSSM)",
@@ -17823,7 +17826,7 @@ true
 "court":"Marins",
 "decide":"Le gouvernement.",
 "droits":"Des trimestres de navigation.",
-"fait":"L'État paie {part.etat} € sur 100.",
+"fait":"L'État a payé {part.etat} € sur 100 en {annee_financement}.",
 "famille":"Régimes spéciaux",
 "mode":"trimestres",
 "nom":"La caisse des marins (ENIM)",
@@ -17922,7 +17925,7 @@ true
 "court":"Ouvriers de l'État",
 "decide":"Le gouvernement, par décret ; la Caisse des dépôts gère le fonds pour l'État.",
 "droits":"Chaque trimestre de service compte, comme pour les fonctionnaires.",
-"fait":"{retraites_par_cotisant} retraités pour un ouvrier en activité : l'État verse {part.etat} € sur 100 de ce que le fonds reçoit.",
+"fait":"{retraites_par_cotisant} retraités pour un ouvrier en activité : sur 100 € reçus par le fonds en {annee_financement}, {part.etat} € venaient de l'État.",
 "famille":"Fonction publique",
 "gerePar":"la Caisse des dépôts",
 "mode":"trimestres",
@@ -17967,7 +17970,7 @@ true
 "court":"Artistes-auteurs",
 "decide":"Le conseil d'administration de l'IRCEC, sous des statuts que le gouvernement approuve par arrêté.",
 "droits":"Des points, achetés par une cotisation de 8 % des revenus artistiques.",
-"fait":"Ses retraités montent vite : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}.",
+"fait":"Ses bénéficiaires montent vite : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}.",
 "famille":"Indépendants et libéraux",
 "mode":"points",
 "nom":"La complémentaire des artistes-auteurs (RAAP, IRCEC)",
@@ -17977,12 +17980,12 @@ true
 "textes":[["décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs","LEGIARTI000006781618"],["arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC","LEGIARTI000028255012"]]
 },
 "ircec_raap_taux_amenage":{
-"calcul":"Pension = points × valeur de service du RAAP, comme pour tout artiste- auteur.",
+"calcul":"Pension = points × valeur de service du RAAP, comme pour tout artiste-auteur.",
 "court":"RAAP au taux aménagé",
 "decide":"Le gouvernement, par décret : le n° 62-420 du 11 avril 1962 fixe le demi-taux.",
-"droits":"Les points du RAAP, achetés à la moitié de son taux.",
+"droits":"Des points du RAAP, au prix de tous : la cotisation est réduite de moitié, donc les points aussi.",
 "effectifsManquent":"Source cherchée : un rapport de l'IRCEC qui compte à part les auteurs au taux aménagé ; ses rapports d'activité les comptent avec tout le RAAP, sur la fiche du RAAP.",
-"fait":"Un barème du RAAP plus qu'un régime : les mêmes points, à moitié prix de cotisation.",
+"fait":"Un barème du RAAP plus qu'un régime : moitié moins de cotisation, moitié moins de points.",
 "famille":"Indépendants et libéraux",
 "gerePar":"IRCEC",
 "mode":"points",
@@ -18039,11 +18042,12 @@ true
 "textes":[["code de la sécurité sociale, L. 133-6-8 : le régime micro-social","LEGIARTI000033712872"]]
 },
 "mines":{
+"argent":"Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses comptes, et l'État la rembourse.",
 "calcul":"Pension selon la durée de service et des barèmes propres à la profession.",
 "court":"Mines",
 "decide":"Le gouvernement.",
 "droits":"Des trimestres de travail à la mine.",
-"fait":"{cotisants} cotisants pour {retraites} retraités : les mines ont fermé, et l'État paie.",
+"fait":"{cotisants} cotisants pour {retraites} retraités : les mines ont fermé, et d'autres paient ces pensions.",
 "famille":"Régimes spéciaux",
 "mode":"trimestres",
 "nom":"La caisse des mines (CANSSM)",
@@ -18053,18 +18057,22 @@ true
 "textes":[["décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines","JORFTEXT000000867981"]]
 },
 "msa_exploitants":{
-"calcul":"Pension = une part forfaitaire + une part en points, puis une complémentaire obligatoire en points. Une carrière complète garantit au moins 85 % du Smic net.",
+"calcul":"Depuis le 1er janvier 2026, pension = une part sur le revenu moyen des meilleures années depuis 2016, au taux du régime général + une part forfaitaire et des points pour les années d'avant. On retient 25 meilleures années en tout ; 24 pour le parent d'un enfant et 23 à partir de deux, si des trimestres lui sont comptés pour eux. Les pensions de 2026 et de 2027 sont provisoires : la MSA les recalculera en 2028. S'y ajoute une complémentaire obligatoire en points. Une carrière complète garantit au moins 85 % du Smic net.",
 "court":"Exploitants",
 "decide":"Le Parlement et le gouvernement ; la MSA gère.",
-"droits":"Des trimestres, et des points proportionnels au revenu agricole.",
-"fait":"Sur 100 € de pension, {part.cotisations} € seulement viennent des cotisations des agriculteurs.",
+"droits":"Des trimestres et, depuis 2016, un revenu inscrit chaque année au compte ; avant 2016, des points proportionnels au revenu agricole.",
+"fait":"Sur 100 € reçus par le régime en {annee_financement}, {part.cotisations} € seulement venaient des cotisations des agriculteurs.",
 "famille":"Agriculture",
 "mode":"trimestres",
 "nom":"La MSA, exploitants agricoles",
 "pour":"Agriculteurs, viticulteurs, éleveurs à leur compte.",
 "rang":220,
 "regime":"msa_non_salaries",
-"textes":[["code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle","LEGIARTI000053280317"],["code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole","LEGIARTI000053280353"]]
+"textes":[
+["code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle","LEGIARTI000053280317"],
+["code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole","LEGIARTI000053280353"],
+["code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026","LEGIARTI000054589934"]
+]
 },
 "msa_rco":{
 "calcul":"Pension = points × valeur du point, 0,3954 € en 2026. Le chef d'exploitation reçoit des points gratuits pour ses années d'avant 2003.",
@@ -18081,18 +18089,18 @@ true
 "textes":[["code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011","LEGIARTI000051289591"],["code rural et de la pêche maritime, D. 732-165 : la cotisation","LEGIARTI000049904700"]]
 },
 "msa_salaries":{
-"calcul":"Pension = salaire moyen des 25 meilleures années × 50 % × (trimestres ÷ trimestres exigés).",
+"calcul":"Pension = salaire moyen des 25 meilleures années × 50 % × (trimestres ÷ trimestres exigés). Depuis septembre 2026, on en retient 24 pour le parent d'un enfant et 23 à partir de deux, si des trimestres lui sont comptés pour eux.",
 "court":"Salariés agricoles",
 "decide":"Le Parlement et le gouvernement ; la MSA gère.",
 "droits":"Les mêmes règles que le régime général, et l'Agirc-Arrco en complémentaire.",
-"fait":"{part.autres_caisses} € sur 100 viennent des autres caisses, par la compensation entre régimes.",
+"fait":"{part.autres_caisses} € sur 100 venaient des autres caisses en {annee_financement}, par la compensation entre régimes.",
 "famille":"Agriculture",
 "mode":"trimestres",
 "nom":"La MSA, salariés agricoles",
 "pour":"Ouvriers agricoles, salariés des coopératives et du Crédit agricole.",
 "rang":240,
 "regime":"msa_salaries",
-"textes":[["code rural et de la pêche maritime, L. 742-3 : les règles du régime général","LEGIARTI000047453569"]]
+"textes":[["code rural et de la pêche maritime, L. 742-3 : les règles du régime général","LEGIARTI000047453569"],["code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026","LEGIARTI000054589934"]]
 },
 "opera_de_paris":{
 "calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
@@ -18196,16 +18204,18 @@ true
 "court":"RAFP",
 "decide":"Un établissement public, l'ERAFP, sous la tutelle de l'État.",
 "droits":"10 % des primes (5 % payés par l'agent, 5 % par l'employeur, sur des primes allant jusqu'à 20 % du traitement) achètent des points. L'argent est placé.",
-"fait":"Le seul régime public obligatoire qui place l'argent de ses cotisants : {part.placements_et_divers} € sur 100 de ses recettes viennent des placements.",
+"fait":"Le seul régime public obligatoire qui place l'argent de ses cotisants : {part.placements_et_divers} € sur 100 de ses recettes venaient des placements en {annee_financement}.",
 "famille":"Fonction publique",
 "mode":"points",
 "nom":"La RAFP",
 "pour":"Tous les fonctionnaires : une petite retraite en plus, sur leurs primes.",
 "rang":60,
 "regime":"rafp",
+"sansRapport":"Pas de rapport ici : le COR compte d'un côté tous les agents qui ont cotisé au moins une fois, de l'autre les rentes et les capitaux versés dans l'année. En 2025, 4,4 millions d'agents ont cotisé, et 659 774 rentes étaient en paiement (rapport 2025 de l'ERAFP).",
 "textes":[["décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points","JORFTEXT000000803653"]]
 },
 "ratp":{
+"argent":"Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses comptes, et l'État la rembourse.",
 "calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
 "court":"RATP",
 "decide":"Le gouvernement, par décret.",
@@ -18234,7 +18244,7 @@ true
 "textes":[["code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants","LEGIARTI000037062054"],["code de la sécurité sociale, L. 612-1 : le rôle du CPSTI","LEGIARTI000036391010"]]
 },
 "regies_ferroviaires_outre_mer":{
-"argent":"Plus aucune cotisation : la Cnav équilibre ses comptes depuis 2025.",
+"argent":"Plus aucune cotisation. La loi charge la Cnav d'équilibrer ses comptes depuis 2025, mais les Comptes de la Sécurité sociale y inscrivent encore 1 million d'euros de l'État en 2025 et en 2026.",
 "calcul":"Selon le règlement de la caisse, que le Journal officiel ne publie pas.",
 "court":"Chemins de fer d'outre-mer",
 "decide":"L'État, qui gère la caisse depuis 1993.",
@@ -18301,12 +18311,12 @@ true
 "textes":[["loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation","LEGIARTI000006367738"]]
 },
 "seita":{
-"argent":"Plus aucune cotisation : l'État paie les pensions sur son budget, au programme 195.",
+"argent":"Plus aucune cotisation. L'État payait les pensions sur son budget, au programme 195, jusqu'en 2024. Depuis 2025, la Cnav équilibre les comptes, et l'État la rembourse.",
 "calcul":"Pension = traitement de base × 2 % par année de service, 75 % au plus ; 10 % de plus pour trois enfants élevés.",
 "court":"Ex-SEITA",
 "decide":"Le gouvernement, par décret ; l'APC liquide et paie pour l'État.",
 "droits":"Des années de service, jusqu'en 1981 pour les derniers entrés.",
-"fait":"Fermé aux recrutements en 1981 : aucun cotisant, {retraites} pensions en {annee}, que l'État paie.",
+"fait":"Fermé aux recrutements en 1981 : aucun cotisant, {retraites} bénéficiaires en {annee}.",
 "famille":"Régimes spéciaux",
 "mode":"annuités",
 "nom":"Le régime du personnel de l'ex-SEITA",
@@ -18316,11 +18326,12 @@ true
 "textes":[["décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus","LEGIARTI000006324645"],["loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste","LEGIARTI000006302124"]]
 },
 "sncf":{
+"argent":"Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses comptes, et l'État la rembourse.",
 "calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
 "court":"SNCF",
 "decide":"Le gouvernement, par décret.",
 "droits":"Des trimestres de service, comme les fonctionnaires.",
-"fait":"Fermée aux embauchés depuis 2020. Sur 100 € de pension, {part.etat} € viennent de l'État.",
+"fait":"Fermée aux embauchés depuis 2020. Sur 100 € reçus en {annee_financement}, {part.etat} € venaient de l'État.",
 "famille":"Régimes spéciaux",
 "mode":"trimestres",
 "nom":"La caisse de la SNCF",
@@ -18348,11 +18359,11 @@ true
 },
 "wallis_et_futuna":{
 "argent":"Les cotisations seules : 2,2 milliards de F CFP en 2025 pour 1,7 de prestations (IEOM).",
-"calcul":"Pension = salaire des quinze meilleures années × 2,6 % par an pour quinze ans, puis 1,3 % ; à 60 ans, dès 57 ans avec trente-cinq ans.",
+"calcul":"Pension = salaire des quinze meilleures années × 2,6 % par an pour quinze ans, puis 1,3 % ; à 60 ans, dès 57 ans avec trente-cinq ans. Par approximation, le simulateur prend les dix meilleures années.",
 "court":"Salariés de Wallis-et-Futuna",
 "decide":"L'assemblée territoriale, par délibération, et l'administrateur supérieur, par arrêté.",
 "droits":"Des années de cotisation, quinze au moins, à 21 % du salaire, deux tiers à l'employeur.",
-"fait":"{cotisants} cotisants pour {retraites} retraités en {annee} ; les instituteurs, passés fonctionnaires de l'État en 2026, en sortiront.",
+"fait":"{cotisants} emplois déclarés pour {retraites} retraités en {annee} ; les instituteurs, passés fonctionnaires de l'État en 2026, en sortiront.",
 "famille":"Outre-mer",
 "gerePar":"CPSWF",
 "mode":"annuités",
@@ -18366,6 +18377,7 @@ true
 "caisses":{
 "agirc_arrco":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -18685,12 +18697,25 @@ true
 "assemblees_parlementaires":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[2672]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2672,"source":"ASSEMBLEES"},
 "asv_auxiliaires_medicaux":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_chirurgiens_dentistes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"asv_conventionnes":{"annee":2024,"comptes":null,"cotisants":122762,"demographie":{"annees":[2022,2023,2024],"cotisants":[122955,122389,122762],"retraites":[105318,109863,114104]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":114104,"source":"CARMF"},
+"asv_conventionnes":{
+"annee":2025,
+"comptes":null,
+"cotisants":124722,
+"demographie":{"annees":[2022,2023,2024,2025],"cotisants":[122955,122389,122762,124722],"retraites":[83840,87859,91553,94862]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":null,
+"retraites":94862,
+"reversions":23015,
+"source":"CARMF"
+},
 "asv_directeurs_laboratoire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_sages_femmes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "atc_icna":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "banque_de_france":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -19187,6 +19212,7 @@ true
 },
 "cnav":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -19579,6 +19605,7 @@ true
 },
 "cnavpl":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -19971,6 +19998,7 @@ true
 },
 "cnbf":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -20178,6 +20206,7 @@ true
 "cnbf_complementaire":{"annee":2024,"comptes":null,"cotisants":73497,"demographie":{"annees":[2023,2024],"cotisants":[73823,73497],"retraites":[15004,15731]},"financement":null,"historique_reserves":null,"point":{"appel":1.0,"prix":12.5229,"valeur":1.0262},"reserves":null,"retraites":15731,"source":"DREES"},
 "cnieg":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -20570,6 +20599,7 @@ true
 },
 "cnracl":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -20928,6 +20958,7 @@ true
 "crfom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crpcen":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -21320,6 +21351,7 @@ true
 },
 "crpn":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -21711,13 +21743,14 @@ true
 "source":"COR"
 },
 "crpnpac_tranche_2":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3525]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3525,"source":"CSSM"},
+"cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3579]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3579,"source":"CSSM"},
 "cultes_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_locaux_avant_1992":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_locaux_ircantec":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_pacifique":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "enim":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -22114,6 +22147,7 @@ true
 "fonctionnaires_pacifique":{"annee":2020,"comptes":null,"cotisants":10947,"demographie":{"annees":[2019,2020],"cotisants":[10699,10947],"retraites":[5183,5307]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":5307,"source":"GNC"},
 "fpe":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -22367,73 +22401,74 @@ true
 1893125
 ],
 "retraites":[
-1870220,
-1890421,
-1909943,
-1934519,
-1956015,
-1972785,
-1989185,
-2007253,
-2021014,
-2029511,
-2039509,
-2047987,
-2052504,
-2054335,
-2051863,
-2049937,
-2043612,
-2036296,
-2032320,
-2029307,
-2025348,
-2023153,
-2019642,
-2014426,
-2008318,
-2000751,
-1993073,
-1984365,
-1974660,
-1967300,
-1957418,
-1950346,
-1941720,
-1934497,
-1926675,
-1919950,
-1915801,
-1914137,
-1912714,
-1912386,
-1913545,
-1916796,
-1920705,
-1927427,
-1934079,
-1944683,
-1952840,
-1962712,
-1972637,
-1982443,
-1991354,
-2002866,
+1852292,
+1871806,
+1890635,
+1914426,
+1935080,
+1950909,
+1966541,
+1983122,
+1996814,
+2005100,
 2014441,
-2022166,
-2029617,
-2037698
+2022473,
+2026429,
+2027628,
+2024662,
+2022538,
+2015544,
+2007900,
+2003735,
+2000145,
+1995671,
+1992987,
+1989027,
+1983344,
+1976971,
+1969072,
+1960901,
+1951927,
+1942112,
+1934599,
+1924823,
+1917958,
+1909608,
+1902808,
+1895235,
+1888915,
+1885580,
+1884277,
+1883384,
+1883809,
+1885774,
+1889385,
+1894086,
+1901091,
+1908389,
+1919452,
+1928473,
+1939327,
+1949967,
+1960773,
+1970430,
+1982881,
+1995039,
+2003521,
+2011958,
+2020549
 ]
 },
 "financement":{"autres_caisses":0.017098,"cotisations":0.122008,"etat":0.860337,"placements_et_divers":0.000558},
 "historique_reserves":null,
 "point":null,
 "reserves":null,
-"retraites":2029511,
+"retraites":2005100,
 "source":"COR"
 },
 "fspoeie":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -22641,6 +22676,7 @@ true
 "gerants_debits_tabac":{"annee":2022,"comptes":null,"cotisants":25078,"demographie":{"annees":[2022],"cotisants":[25078],"retraites":[37696]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":37696,"source":"PAP"},
 "ircantec":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -23038,6 +23074,7 @@ true
 "micro_entrepreneurs":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "mines":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -23301,6 +23338,7 @@ true
 },
 "msa_exploitants":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -23705,6 +23743,7 @@ true
 },
 "msa_salaries":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -24031,6 +24070,7 @@ true
 "ports_autonomes_titulaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "rafp":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -24415,14 +24455,15 @@ true
 ]
 },
 "financement":{"cotisations":0.662255,"placements_et_divers":0.337745},
-"historique_reserves":null,
+"historique_reserves":{"annees":[2025],"montants_md":[53.6]},
 "point":{"appel":1.0,"prix":1.4596,"valeur":0.05671},
-"reserves":null,
+"reserves":{"mois":null,"montant_md":53.6},
 "retraites":663851,
 "source":"COR"
 },
 "ratp":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -24812,6 +24853,7 @@ true
 },
 "rci":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -25129,6 +25171,7 @@ true
 "seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
 "sncf":{
 "annee":2024,
+"annee_financement":2023,
 "comptes":{
 "annees":[
 2010,
@@ -25980,14 +26023,14 @@ true
 }
 },
 "certification":{
-"dernier_passage_le":"2026-12-05",
+"dernier_passage_le":"2026-12-22",
 "series":{
-"age_annulation_decote":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"57d74b3f1712324d","identiques":77,"niveau":"haute","source":"DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote","valeurs":77,"verifiee_le":"2026-12-05"},
+"age_annulation_decote":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"57d74b3f1712324d","identiques":77,"niveau":"haute","source":"DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote","valeurs":77,"verifiee_le":"2026-12-22"},
 "age_conjoncturel_depart":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"1a04519c9e9e0628","identiques":57,"niveau":"certifiee","source":"DREES, panorama « Les retraités et les retraites »","valeurs":57,"verifiee_le":"2026-09-21"},
 "age_conjoncturel_depart_panorama":{"ajoutees":6,"colonne":"age","corrigees":0,"empreinte":"47bbd9ebfa96b63d","identiques":0,"niveau":"certifiee","source":"DREES, panorama « Les retraités et les retraites » 2026, fiche 15","valeurs":6,"verifiee_le":"2026-11-03"},
 "age_depart_csp":{"ajoutees":56,"colonne":"age","corrigees":0,"empreinte":"0d26a7daf9dbd7e0","identiques":0,"niveau":"haute","source":"DREES, enquête Emploi de l'INSEE (âge de départ par CSP)","valeurs":56,"verifiee_le":"2026-09-21"},
 "age_legal_par_version":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"6c5885e3d90cb30b","identiques":38,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, rédaction par rédaction","valeurs":38,"verifiee_le":"2026-11-21"},
-"age_ouverture_requis":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"9c1a62966d5febe6","identiques":79,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation","valeurs":79,"verifiee_le":"2026-12-05"},
+"age_ouverture_requis":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"9c1a62966d5febe6","identiques":79,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation","valeurs":79,"verifiee_le":"2026-12-22"},
 "allocation_supplementaire_cnav":{"ajoutees":0,"colonne":"supplementaire","corrigees":0,"empreinte":"ffca5fe1d90f78c9","identiques":17,"niveau":"haute","source":"Cnav, barème « Allocation supplémentaire - Montant »","valeurs":17,"verifiee_le":"2026-12-01"},
 "allocation_supplementaire_journal_officiel":{"ajoutees":0,"colonne":"supplementaire","corrigees":0,"empreinte":"2ee9688ea523f268","identiques":34,"niveau":"certifiee","source":"DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse et de l'allocation supplémentaire","valeurs":34,"verifiee_le":"2026-12-01"},
 "allocation_supplementaire_menage_cnav":{"ajoutees":0,"colonne":"supplementaire_menage","corrigees":0,"empreinte":"24e4dde591354cbf","identiques":3,"niveau":"haute","source":"Cnav, barème « Allocation supplémentaire - Montant »","valeurs":3,"verifiee_le":"2026-10-16"},
@@ -26049,12 +26092,13 @@ true
 "carriere_longue":{"ajoutees":0,"colonne":"age_depart","corrigees":0,"empreinte":"772bd49feb2afbea","identiques":80,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale L. 351-1-1 et D. 351-1-1 (I et II)","valeurs":80,"verifiee_le":"2026-11-21"},
 "carriere_longue_par_version":{"ajoutees":0,"colonne":"age_depart","corrigees":0,"empreinte":"3e0036684291e1d4","identiques":69,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale D. 351-1-1 (I et II), rédaction par rédaction","valeurs":69,"verifiee_le":"2026-11-21"},
 "coefficient_minoration":{"ajoutees":0,"colonne":"coefficient","corrigees":0,"empreinte":"4b9bcbfdd6753594","identiques":76,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale R. 351-27","valeurs":76,"verifiee_le":"2026-11-21"},
-"comptes_complementaires":{"ajoutees":1617,"colonne":"part_pib","corrigees":0,"empreinte":"888c0b4455c7bf58","identiques":0,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":1617,"verifiee_le":"2026-11-07"},
+"comptes_complementaires":{"ajoutees":0,"colonne":"part_pib","corrigees":0,"empreinte":"888c0b4455c7bf58","identiques":1617,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":1617,"verifiee_le":"2026-12-22"},
+"comptes_regimes":{"ajoutees":0,"colonne":"montant_md","corrigees":0,"empreinte":"55ecc49145c54aed","identiques":2684,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":2684,"verifiee_le":"2026-12-22"},
 "comptes_retraite":{"ajoutees":0,"colonne":"part_pib","corrigees":0,"empreinte":"ec20cca8112cb3b5","identiques":48,"niveau":"haute","source":"COR, rapport annuel, comptes du système de retraite (rapports à la CCSS consolidés)","valeurs":48,"verifiee_le":"2026-10-06"},
 "comptes_retraite_projetes":{"ajoutees":0,"colonne":"part_pib","corrigees":0,"empreinte":"c44a6b03a69ad80a","identiques":90,"niveau":"projetee","source":"COR, rapport annuel, scénario de référence","valeurs":90,"verifiee_le":"2026-10-06"},
 "comptes_retraite_variantes":{"ajoutees":0,"colonne":"part_pib","corrigees":0,"empreinte":"ed23ee3fc046c6cb","identiques":360,"niveau":"projetee","source":"COR, rapport annuel, figures de sensibilité de la dépense et du solde aux hypothèses de productivité et de chômage","valeurs":360,"verifiee_le":"2026-10-06"},
 "conditions_selon_l_age_residents":{"ajoutees":480,"colonne":"valeur","corrigees":0,"empreinte":"c7946346cd5dc6c7","identiques":330,"niveau":"certifiee","source":"DREES, échantillon interrégimes de retraités (EIR)","valeurs":810,"verifiee_le":"2026-11-03"},
-"cotisants_regimes":{"ajoutees":0,"colonne":"cotisants","corrigees":47,"empreinte":"5642724ff04e9126","identiques":1101,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":1148,"verifiee_le":"2026-10-13"},
+"cotisants_regimes":{"ajoutees":0,"colonne":"cotisants","corrigees":0,"empreinte":"5642724ff04e9126","identiques":1148,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":1148,"verifiee_le":"2026-12-22"},
 "courbe_taux_sans_risque":{"ajoutees":30,"colonne":"taux_continu","corrigees":0,"empreinte":"c3c0709a0059d26f","identiques":0,"niveau":"certifiee","source":"BCE, portail de données, jeu YC (souverains AAA, Svensson)","valeurs":30,"verifiee_le":"2026-09-18"},
 "credits_ministeres":{
 "ajoutees":69,
@@ -26083,7 +26127,7 @@ true
 "dispersion_salaires":{"ajoutees":0,"colonne":"salaire_relatif","corrigees":0,"empreinte":"911d8e9e39eed486","identiques":382,"niveau":"certifiee","source":"INSEE Melodi, DS_DERA_PRIVE_SERIES_LONGUES (centiles)","valeurs":382,"verifiee_le":"2026-10-05"},
 "dispersion_salaires_sexe":{"ajoutees":790,"colonne":"salaire_relatif","corrigees":0,"empreinte":"75e2be11f8981a38","identiques":0,"niveau":"certifiee","source":"INSEE Melodi, DS_DERA_PRIVE_SERIES_LONGUES (centiles par sexe)","valeurs":790,"verifiee_le":"2026-10-11"},
 "distribution_pensions":{"ajoutees":138,"colonne":"part_pct","corrigees":0,"empreinte":"f449061ccd0888d1","identiques":0,"niveau":"certifiee","source":"DREES, échantillon interrégimes de retraités (EIR)","valeurs":138,"verifiee_le":"2026-09-14"},
-"droits_derives":{"ajoutees":0,"colonne":"masse_meur","corrigees":0,"empreinte":"1798975d604f1718","identiques":305,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":305,"verifiee_le":"2026-09-20"},
+"droits_derives":{"ajoutees":0,"colonne":"masse_meur","corrigees":0,"empreinte":"1798975d604f1718","identiques":305,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":305,"verifiee_le":"2026-12-22"},
 "duree_assurance_generations":{"ajoutees":0,"colonne":"trimestres","corrigees":0,"empreinte":"12c48b3f9f58d71f","identiques":22,"niveau":"haute","source":"COR, rapport annuel, durée moyenne d'assurance par génération (EIR 2020)","valeurs":22,"verifiee_le":"2026-10-06"},
 "duree_assurance_generations_projetee":{"ajoutees":0,"colonne":"trimestres","corrigees":0,"empreinte":"70922e5f34d73667","identiques":94,"niveau":"projetee","source":"COR, rapport annuel, durée moyenne d'assurance par génération (TRAJECTOiRE)","valeurs":94,"verifiee_le":"2026-10-06"},
 "duree_assurance_requise":{"ajoutees":0,"colonne":"trimestres","corrigees":0,"empreinte":"e9e92547790979c8","identiques":20,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale L. 161-17-3","valeurs":20,"verifiee_le":"2026-11-21"},
@@ -26100,7 +26144,7 @@ true
 "durees_echelon_duree_moyenne":{"ajoutees":0,"colonne":"duree_moyenne","corrigees":0,"empreinte":"def11913b4582bdc","identiques":3323,"niveau":"certifiee","source":"DILA, base LEGI, tableaux de durées d'échelon des statuts, par l'index du dépôt","valeurs":3323,"verifiee_le":"2026-11-03"},
 "durees_echelon_rang":{"ajoutees":0,"colonne":"rang","corrigees":0,"empreinte":"733a6c435385bcb1","identiques":14521,"niveau":"certifiee","source":"DILA, base LEGI, tableaux de durées d'échelon des statuts, par l'index du dépôt","valeurs":14521,"verifiee_le":"2026-11-03"},
 "durees_validees_actifs":{"ajoutees":1134,"colonne":"valeur","corrigees":0,"empreinte":"67c0667beedc61a4","identiques":0,"niveau":"certifiee","source":"DREES, panorama « Les retraités et les retraites » 2026, fiche 12 (EIC 2021)","valeurs":1134,"verifiee_le":"2026-11-03"},
-"effectifs_retraites":{"ajoutees":0,"colonne":"effectifs","corrigees":0,"empreinte":"16f187a2309d5b1b","identiques":334,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":334,"verifiee_le":"2026-09-20"},
+"effectifs_retraites":{"ajoutees":0,"colonne":"effectifs","corrigees":1,"empreinte":"dc9a3c4062a29d8e","identiques":333,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":334,"verifiee_le":"2026-12-22"},
 "employeur_public_chemins_fer_secondaires":{
 "ajoutees":0,
 "colonne":"taux",
@@ -26110,7 +26154,7 @@ true
 "niveau":"certifiee",
 "source":"fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et n° 91-227, n° 91-613, article 12",
 "valeurs":38,
-"verifiee_le":"2026-12-05"
+"verifiee_le":"2026-12-22"
 },
 "employeur_public_chemins_fer_secondaires_avant_1955":{
 "ajoutees":0,
@@ -26121,7 +26165,7 @@ true
 "niveau":"haute",
 "source":"fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, article 7, loi du 18 novembre 1942, article 6, ordonnance du 29 novembre 1944, article 8 (l'État « au moins » 1 %)",
 "valeurs":32,
-"verifiee_le":"2026-12-05"
+"verifiee_le":"2026-12-22"
 },
 "employeur_public_cnracl_gestionnaire":{"ajoutees":0,"colonne":"taux","corrigees":0,"empreinte":"9061fd34656bebfc","identiques":40,"niveau":"certifiee","source":"CNRACL, documentation juridique, « Cotisations — historique des taux applicables »","valeurs":40,"verifiee_le":"2026-09-22"},
 "employeur_public_cnracl_journal_officiel":{"ajoutees":0,"colonne":"taux","corrigees":0,"empreinte":"acd0d99a25bca141","identiques":41,"niveau":"certifiee","source":"DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 5 II, et décret n° 47-1846 du 19 septembre 1947, article 3","valeurs":41,"verifiee_le":"2026-09-22"},
@@ -26159,7 +26203,7 @@ true
 "employeur_public_sncf_avant_2007":{"ajoutees":0,"colonne":"taux","corrigees":0,"empreinte":"f093d49ffbf5ef09","identiques":15,"niveau":"certifiee","source":"DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 8 II","valeurs":15,"verifiee_le":"2026-10-17"},
 "employeur_public_sncf_textes":{"ajoutees":0,"colonne":"taux","corrigees":0,"empreinte":"1cd4a73db65abbc8","identiques":5,"niveau":"certifiee","source":"DILA, arrêtés annuels du taux T1 (base JORF) et décret n° 2007-1056 du 28 juin 2007, article 2 IV (base LEGI)","valeurs":5,"verifiee_le":"2026-09-22"},
 "engagements_retraite":{"ajoutees":0,"colonne":"part_pib","corrigees":0,"empreinte":"5e0e4e97aded5479","identiques":6,"niveau":"haute","source":"Eurostat, tableau supplémentaire sur les retraites du SEC 2010 (nasa_10_pens1, poste F63_LE)","valeurs":6,"verifiee_le":"2026-09-20"},
-"esperance_65_derivee":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"eb9ed5da75656a7a","identiques":28,"niveau":"haute","source":"dérivée des quotients INED de Vallin et Meslé","valeurs":28,"verifiee_le":"2026-12-05"},
+"esperance_65_derivee":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"eb9ed5da75656a7a","identiques":28,"niveau":"haute","source":"dérivée des quotients INED de Vallin et Meslé","valeurs":28,"verifiee_le":"2026-12-22"},
 "esperances_projetees":{"ajoutees":0,"colonne":"valeur","corrigees":508,"empreinte":"9344898fd5a7bd97","identiques":92,"niveau":"projetee","source":"INSEE, projections de population 2026, espérances publiées sous les quotients projetés","valeurs":600,"verifiee_le":"2026-10-07"},
 "esperances_projetees_variantes":{"ajoutees":1200,"colonne":"valeur","corrigees":0,"empreinte":"32a2c0044bc635d2","identiques":0,"niveau":"projetee","source":"INSEE, projections de population 2026, espérances publiées sous les quotients des hypothèses d'espérance de vie basse et haute","valeurs":1200,"verifiee_le":"2026-10-13"},
 "esperances_vie":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"0ddd59a38e01cfd9","identiques":450,"niveau":"certifiee","source":"INSEE BDM (e0, e60) et OCDE DSD_HEALTH_STAT@DF_LE (e65)","valeurs":450,"verifiee_le":"2026-09-13"},
@@ -26203,8 +26247,8 @@ true
 "masse_salariale_privee":{"ajoutees":29,"colonne":"montant_meur","corrigees":0,"empreinte":"5f1c6d45c61d9641","identiques":0,"niveau":"certifiee","source":"Urssaf, jeu open data « masse salariale du secteur privé, France entière »","valeurs":29,"verifiee_le":"2026-09-21"},
 "minimum_contributif":{"ajoutees":11,"colonne":"valeur","corrigees":0,"empreinte":"639c45e9e772a7d3","identiques":0,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale R. 351-25, D. 351-2-1 et D. 173-21-0-0-1","valeurs":11,"verifiee_le":"2026-10-04"},
 "minimum_contributif_cnav":{"ajoutees":90,"colonne":"valeur","corrigees":0,"empreinte":"a22b5d886e0a199d","identiques":0,"niveau":"haute","source":"Cnav, barèmes « Montant minimum de la retraite personnelle » et « Plafond de retraites personnelles pour l'attribution du minimum »","valeurs":90,"verifiee_le":"2026-10-04"},
-"minimum_contributif_liquidants":{"ajoutees":12,"colonne":"part","corrigees":0,"empreinte":"758941d6119bc8b6","identiques":38,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":50,"verifiee_le":"2026-10-11"},
-"minimum_contributif_montant":{"ajoutees":35,"colonne":"montant","corrigees":0,"empreinte":"e3b2f2b708d6706d","identiques":0,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":35,"verifiee_le":"2026-10-11"},
+"minimum_contributif_liquidants":{"ajoutees":0,"colonne":"part","corrigees":0,"empreinte":"758941d6119bc8b6","identiques":50,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":50,"verifiee_le":"2026-12-22"},
+"minimum_contributif_montant":{"ajoutees":0,"colonne":"montant","corrigees":0,"empreinte":"e3b2f2b708d6706d","identiques":35,"niveau":"certifiee","source":"DREES, enquête annuelle auprès des caisses de retraite (EACR)","valeurs":35,"verifiee_le":"2026-12-22"},
 "minimum_garanti_indice":{"ajoutees":0,"colonne":"indice_majore","corrigees":0,"empreinte":"edcee2bbabc6d02b","identiques":10,"niveau":"certifiee","source":"DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V","valeurs":10,"verifiee_le":"2026-09-17"},
 "minimum_garanti_part":{"ajoutees":0,"colonne":"part_15_ans","corrigees":0,"empreinte":"c55abedf9a3ebfb5","identiques":10,"niveau":"certifiee","source":"DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V","valeurs":10,"verifiee_le":"2026-09-17"},
 "minimum_garanti_points_15_30":{"ajoutees":0,"colonne":"points_15_30","corrigees":0,"empreinte":"9cb988adb4af7778","identiques":10,"niveau":"certifiee","source":"DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V","valeurs":10,"verifiee_le":"2026-09-17"},
@@ -26239,7 +26283,7 @@ true
 "valeurs":242,
 "verifiee_le":"2026-09-20"
 },
-"part_droits_derives":{"ajoutees":0,"colonne":"part","corrigees":0,"empreinte":"513a1110b9cd20e9","identiques":61,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, masses de pensions de droit direct et de droit dérivé","valeurs":61,"verifiee_le":"2026-10-05"},
+"part_droits_derives":{"ajoutees":0,"colonne":"part","corrigees":0,"empreinte":"513a1110b9cd20e9","identiques":61,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, masses de pensions de droit direct et de droit dérivé","valeurs":61,"verifiee_le":"2026-12-22"},
 "pension_minimum_avant_1983_cnav":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"b4df54fbf9b7d328","identiques":53,"niveau":"haute","source":"Cnav, barème « Allocation aux vieux travailleurs salariés […] - Montant »","valeurs":53,"verifiee_le":"2026-12-01"},
 "pension_minimum_avant_1983_journal_officiel":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"dd71ec70a939b3ed","identiques":51,"niveau":"certifiee","source":"DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse","valeurs":51,"verifiee_le":"2026-12-01"},
 "pensions_brutes_nettes":{"ajoutees":60,"colonne":"valeur","corrigees":0,"empreinte":"0a314790daa766cd","identiques":0,"niveau":"certifiee","source":"DREES, tableau 2.1-a (EIR, modèle Ancetre)","valeurs":60,"verifiee_le":"2026-10-24"},
@@ -26293,7 +26337,7 @@ true
 "retraite_progressive_cnav":{"ajoutees":33,"colonne":"valeur","corrigees":0,"empreinte":"996eacabbb714fe3","identiques":0,"niveau":"haute","source":"DREES, panorama « Les retraités et les retraites » 2026, fiche 22, graphique 1 (recueil statistique de la Cnav)","valeurs":33,"verifiee_le":"2026-11-03"},
 "retraites_generations":{"ajoutees":627,"colonne":"valeur","corrigees":0,"empreinte":"10d50573679dba0c","identiques":0,"niveau":"certifiee","source":"DREES, panorama « Les retraités et les retraites » 2026, fiches 1, 16 et 17 (EIR 2020, EACR)","valeurs":627,"verifiee_le":"2026-11-03"},
 "retraites_generations_ancetre":{"ajoutees":12,"colonne":"valeur","corrigees":0,"empreinte":"3aac72ae907f2590","identiques":0,"niveau":"haute","source":"DREES, panorama « Les retraités et les retraites » 2026, fiche 1, graphique 3 (modèle Ancetre)","valeurs":12,"verifiee_le":"2026-11-03"},
-"retraites_regimes":{"ajoutees":1284,"colonne":"retraites","corrigees":0,"empreinte":"4768571bcc1cece7","identiques":0,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":1284,"verifiee_le":"2026-10-05"},
+"retraites_regimes":{"ajoutees":56,"colonne":"retraites","corrigees":0,"empreinte":"90214de3cccbe961","identiques":1284,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":1340,"verifiee_le":"2026-12-22"},
 "revenus_non_salaries":{"ajoutees":78,"colonne":"valeur","corrigees":0,"empreinte":"39613d9f79146f67","identiques":0,"niveau":"certifiee","source":"INSEE, Emploi et revenus des indépendants 2025, fiches 1.3 et 1.6","valeurs":78,"verifiee_le":"2026-10-17"},
 "reversion_beneficiaires":{"ajoutees":0,"colonne":"part_pct","corrigees":0,"empreinte":"dd72e36a1da14399","identiques":78,"niveau":"certifiee","source":"DREES, panorama « Les retraités et les retraites » 2026, fiche 3, graphiques 2 et 4","valeurs":78,"verifiee_le":"2026-11-03"},
 "salaire_moyen":{"ajoutees":0,"colonne":"variation_nominale","corrigees":0,"empreinte":"1b8332a5465c4c4c","identiques":76,"niveau":"certifiee","source":"INSEE BDM, idbanks 011785411 et 011793486","valeurs":76,"verifiee_le":"2026-10-06"},
@@ -26338,16 +26382,16 @@ true
 "smic_annuel":{"ajoutees":75,"colonne":"smic_annuel","corrigees":0,"empreinte":"8bf0b9fde09ffae0","identiques":0,"niveau":"certifiee","source":"INSEE, séries longues sur les salaires (tableaux SM02 et SM01), puis BDM, idbank 000822484","valeurs":75,"verifiee_le":"2026-10-06"},
 "smic_horaire":{"ajoutees":0,"colonne":"smic_horaire","corrigees":0,"empreinte":"ae70d65a06091452","identiques":21,"niveau":"certifiee","source":"DILA, base LEGI, décrets portant relèvement du salaire minimum de croissance","valeurs":21,"verifiee_le":"2026-11-06"},
 "smic_horaire_releves":{"ajoutees":0,"colonne":"smic_horaire","corrigees":0,"empreinte":"f89b81c49602bd71","identiques":13,"niveau":"certifiee","source":"DILA, base LEGI, décrets portant relèvement du salaire minimum de croissance (relèvements en cours d'année)","valeurs":13,"verifiee_le":"2026-11-06"},
-"structure_financement_regimes":{"ajoutees":0,"colonne":"part","corrigees":0,"empreinte":"d79e8592a3ac0fe8","identiques":930,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":930,"verifiee_le":"2026-10-05"},
+"structure_financement_regimes":{"ajoutees":0,"colonne":"part","corrigees":0,"empreinte":"d79e8592a3ac0fe8","identiques":930,"niveau":"haute","source":"COR, compléments du rapport annuel de juin 2024, projections détaillées par régime","valeurs":930,"verifiee_le":"2026-12-22"},
 "structure_ressources_retraite":{"ajoutees":0,"colonne":"part","corrigees":0,"empreinte":"22f206f06f991dc0","identiques":132,"niveau":"haute","source":"COR, rapport annuel, structure des ressources du système de retraite","valeurs":132,"verifiee_le":"2026-10-06"},
-"taux_cotisation_alignes":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"96cbdfc1425eb733","identiques":192,"niveau":"haute","source":"la série du régime général du dépôt, que les cultes portent faute d'un barème propre","valeurs":192,"verifiee_le":"2026-12-05"},
+"taux_cotisation_alignes":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"96cbdfc1425eb733","identiques":192,"niveau":"haute","source":"la série du régime général du dépôt, que les cultes portent faute d'un barème propre","valeurs":192,"verifiee_le":"2026-12-22"},
 "taux_cotisation_annuels":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"221f749af3a0886c","identiques":194,"niveau":"haute","source":"OpenFisca-France, barèmes datés de la cotisation vieillesse (cnav, artisans, commerçants, indépendants)","valeurs":194,"verifiee_le":"2026-09-15"},
 "taux_cotisation_avant_1967":{"ajoutees":132,"colonne":"valeur","corrigees":0,"empreinte":"a508951393a0aece","identiques":0,"niveau":"estimee","source":"COR d'après la Cnav, taux des assurances sociales 1945-1967 ; part vieillesse conventionnelle de 8,5/21","valeurs":132,"verifiee_le":"2026-09-14"},
 "taux_cotisation_journal_officiel":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"9c16ff1ba3178b7c","identiques":368,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale D. 242-4 et décret n° 81-1013 ; code rural D. 741-35 et décret n° 50-444","valeurs":368,"verifiee_le":"2026-09-15"},
 "taux_cotisation_mayotte":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"153bb30d7e5a640a","identiques":16,"niveau":"certifiee","source":"DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4-2","valeurs":16,"verifiee_le":"2026-12-04"},
-"taux_cotisation_mayotte_decret_2003":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"3d4a7f1fa162ba96","identiques":36,"niveau":"certifiee","source":"DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21","valeurs":36,"verifiee_le":"2026-12-05"},
-"taux_cotisation_mayotte_montee":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"d278aed0e2bbe21c","identiques":60,"niveau":"estimee","source":"présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)","valeurs":60,"verifiee_le":"2026-12-05"},
-"taux_cotisation_mayotte_notice":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"f4634b017220c863","identiques":4,"niveau":"moyenne","source":"DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)","valeurs":4,"verifiee_le":"2026-12-05"},
+"taux_cotisation_mayotte_decret_2003":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"3d4a7f1fa162ba96","identiques":36,"niveau":"certifiee","source":"DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21","valeurs":36,"verifiee_le":"2026-12-22"},
+"taux_cotisation_mayotte_montee":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"d278aed0e2bbe21c","identiques":60,"niveau":"estimee","source":"présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)","valeurs":60,"verifiee_le":"2026-12-22"},
+"taux_cotisation_mayotte_notice":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"f4634b017220c863","identiques":4,"niveau":"moyenne","source":"DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)","valeurs":4,"verifiee_le":"2026-12-22"},
 "taux_cotisation_mayotte_presume":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"ada27764016639f6","identiques":14,"niveau":"estimee","source":"DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4 ; attribution à l'indépendant présumée","valeurs":14,"verifiee_le":"2026-12-04"},
 "taux_cotisation_mayotte_salaries":{"ajoutees":0,"colonne":"valeur","corrigees":2,"empreinte":"c0a4167680ae9eba","identiques":58,"niveau":"certifiee","source":"DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4","valeurs":60,"verifiee_le":"2026-12-04"},
 "taux_cotisation_non_salaries":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"9f2c4982af5d1dc3","identiques":18,"niveau":"certifiee","source":"DILA, base LEGI, code de la sécurité sociale D. 633-3","valeurs":18,"verifiee_le":"2026-10-13"},
@@ -26360,9 +26404,9 @@ true
 "niveau":"certifiee",
 "source":"DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
 "valeurs":132,
-"verifiee_le":"2026-12-05"
+"verifiee_le":"2026-12-22"
 },
-"taux_cotisation_saint_pierre_et_miquelon_analyse":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"dfcc2e39928edc12","identiques":28,"niveau":"haute","source":"DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)","valeurs":28,"verifiee_le":"2026-12-05"},
+"taux_cotisation_saint_pierre_et_miquelon_analyse":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"dfcc2e39928edc12","identiques":28,"niveau":"haute","source":"DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)","valeurs":28,"verifiee_le":"2026-12-22"},
 "taux_moyens_agirc_arrco":{"ajoutees":90,"colonne":"taux","corrigees":0,"empreinte":"c0e356d7ff169a26","identiques":0,"niveau":"haute","source":"DREES, modèle Trajectoire 1.1.2, paramètres de cotisation (paramCotis.csv)","valeurs":90,"verifiee_le":"2026-10-05"},
 "taux_prelevement_retraite":{"ajoutees":0,"colonne":"taux","corrigees":0,"empreinte":"3e75b26026f10e0f","identiques":24,"niveau":"haute","source":"COR, rapport annuel, déterminants de l'évolution des ressources du système de retraite","valeurs":24,"verifiee_le":"2026-10-06"},
 "taux_prelevement_retraite_projete":{"ajoutees":0,"colonne":"taux","corrigees":0,"empreinte":"1b9e29fbe6638df8","identiques":45,"niveau":"projetee","source":"COR, rapport annuel, scénario de référence","valeurs":45,"verifiee_le":"2026-10-06"},
@@ -26488,11 +26532,11 @@ true
 "niveau":"haute",
 "source":"OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026",
 "valeurs":29,
-"verifiee_le":"2026-12-05"
+"verifiee_le":"2026-12-22"
 },
 "valeurs_point_independants":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"9ad21fa99cbf95a9","identiques":85,"niveau":"haute","source":"IPP, barèmes des régimes de retraite des indépendants ; huit valeurs des tables de l'ex-RSI que publie la Cnav","valeurs":85,"verifiee_le":"2026-10-31"},
 "valeurs_point_ircantec":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"08dba684ba1976e6","identiques":153,"niveau":"certifiee","source":"Caisse des dépôts, barèmes Ircantec (IRC_BAR_01 et IRC_BAR_02)","valeurs":153,"verifiee_le":"2026-10-05"},
-"valeurs_point_ircantec_publiees":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"7341e6669d5f7a9d","identiques":23,"niveau":"haute","source":"Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026","valeurs":23,"verifiee_le":"2026-12-05"},
+"valeurs_point_ircantec_publiees":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"7341e6669d5f7a9d","identiques":23,"niveau":"haute","source":"Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026","valeurs":23,"verifiee_le":"2026-12-22"},
 "valeurs_point_msa":{"ajoutees":1,"colonne":"valeur","corrigees":0,"empreinte":"ab3ae48f5cff7e39","identiques":21,"niveau":"certifiee","source":"DILA, base LEGI, code rural D. 732-166","valeurs":22,"verifiee_le":"2026-10-19"},
 "valeurs_point_rafp":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"105e66ec7c4bbe5d","identiques":44,"niveau":"certifiee","source":"ERAFP, évolution des valeurs du point depuis la création du RAFP","valeurs":44,"verifiee_le":"2026-10-05"},
 "valeurs_point_rci_cnav":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"ac79db347e9e4d0e","identiques":6,"niveau":"haute","source":"Cnav, base de législation : barèmes du point RCI (circulaires Cnav 2023/33, 2024/36 et 2025/31)","valeurs":6,"verifiee_le":"2026-10-05"},
@@ -34400,7 +34444,7 @@ null
 511452.033186816
 ]
 },
-"fspoeie":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"fiabilites":[3,3,3,3,3,3,3,3,3,3,3],"interpolation":"ponctuelle","valeurs":[66532.0,66765.0,66098.0,65426.0,65372.0,66616.0,66055.0,65378.0,64439.0,63501.0,62155.0]},
+"fspoeie":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"fiabilites":[3,3,3,3,3,3,3,3,3,3,3],"interpolation":"ponctuelle","valeurs":[66532.0,66765.0,66098.0,65426.0,65372.0,66573.0,66055.0,65378.0,64439.0,63501.0,62155.0]},
 "ircantec":{
 "annees":[
 2004,
@@ -44835,7 +44879,7 @@ null
 "nature":"caisse",
 "nom":"Fonds spécial des pensions des ouvriers des établissements industriels de l'État (FSPOEIE)",
 "operateur":"caisse_des_depots",
-"retraites":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"retraites":[66532,66765,66098,65426,65372,66616,66055,65378,64439,63501,62155],"source":"DREES"}
+"retraites":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"retraites":[66532,66765,66098,65426,65372,66573,66055,65378,64439,63501,62155],"source":"DREES"}
 },
 "igrante":{"creation":null,"dates_de_ses_regimes":null,"fin":{"annee":1971,"texte":"Décret n° 70-1277 du 23 décembre 1970 : l'Ircantec la remplace au 1er janvier 1971"},"nature":"caisse","nom":"Institution générale de retraite des agents non titulaires de l'État (IGRANTE)","operateur":null,"retraites":null},
 "institution_alsace_lorraine":{
@@ -231774,7 +231818,7 @@ null
 "services":{"2018":1.0004732394366196,"2019":1.0004732394366196,"2020":1.0004732394366196,"2021":1.0004732394366196,"2022":0.9999774647887324,"2023":0.9984901408450706,"2024":0.9984901408450706,"2025":0.9917851147174036,"2026":1.030934527140459},
 "vente":{"2018":1.0023661971830988,"2019":1.0023661971830988,"2020":1.0023661971830988,"2021":1.0023661971830988,"2022":1.0014783875667799,"2023":0.998814958717824,"2024":0.998814958717824,"2025":0.9921077513845199,"2026":1.0312698994654879}
 },
-"version":50,
+"version":51,
 "versions_des_fiches":{
 "carriere_longue_reputes_cotises_autres":{
 "dates_qui_decident":["liquidation.date_effet"],

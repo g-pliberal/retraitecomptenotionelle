@@ -1092,9 +1092,12 @@ caisse:
   mode: trimestres
   droits: Des trimestres de travail à la mine.
   calcul: Pension selon la durée de service et des barèmes propres à la profession.
+  argent: >-
+    Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses
+    comptes, et l'État la rembourse.
   decide: Le gouvernement.
   fait: >-
     {cotisants} cotisants pour {retraites} retraités : les mines ont fermé, et
-    l'État paie.
+    d'autres paient ces pensions.
   textes:
     - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981}

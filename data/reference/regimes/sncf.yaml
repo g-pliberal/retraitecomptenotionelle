@@ -312,10 +312,13 @@ caisse:
   calcul: >-
     Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
     exigés).
+  argent: >-
+    Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses
+    comptes, et l'État la rembourse.
   decide: Le gouvernement, par décret.
   fait: >-
-    Fermée aux embauchés depuis 2020. Sur 100 € de pension, {part.etat} €
-    viennent de l'État.
+    Fermée aux embauchés depuis 2020. Sur 100 € reçus en {annee_financement},
+    {part.etat} € venaient de l'État.
   textes:
     - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", id: JORFTEXT000019107455}
     - {reference: "loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", id: null}

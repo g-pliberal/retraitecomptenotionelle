@@ -2349,7 +2349,7 @@ CHAMPS_DE_L_INVENTAIRE = ("section", "rang", "nom", "population", "gestionnaire"
 CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "court", "nom", "gere_par", "pour",
                        "mode", "droits", "calcul", "argent", "reserves",
                        "cotisants_manquent", "effectifs_manquent", "decide", "fait",
-                       "textes")
+                       "sans_rapport", "textes")
 
 #: Les interrupteurs d'une période, et ce qu'ils valent quand elle n'en pose
 #: pas. Un interrupteur choisit une règle au lieu de porter un paramètre ; il ne

@@ -69,7 +69,7 @@ CAISSES: tuple[Caisse, ...] = (
     Caisse("fpe", ("fonction_publique_etat",), "fonction_publique_etat"),
     Caisse("cnracl", ("cnracl",), "cnracl", ("cnracl",)),
     Caisse("ircantec", ("ircantec",), "ircantec", ("ircantec",), "ircantec"),
-    Caisse("rafp", ("erafp",), "erafp", (), "rafp"),
+    Caisse("rafp", ("erafp",), "erafp", ("erafp",), "rafp"),
     Caisse("rci", ("rci_complementaire",), "rci_complementaire", ("rci_complementaire",)),
     Caisse("cnavpl", ("cnavpl",), "cnavpl", ("cnavpl", "cnavpl_complementaire")),
     Caisse("cnbf", ("cnbf",), "cnbf", ("cnbf", "cnbf_complementaire")),
@@ -275,30 +275,23 @@ def _lignes(chemin: Path):
 
 
 def _effectifs(chemin: Path, colonne: str) -> dict[str, int]:
-    """Les effectifs de l'année, par code ; la fonction publique d'État, que
-    ``retraites_projetes.csv`` sépare en civils et militaires, d'un tenant."""
+    """Les effectifs de l'année, par code. La fonction publique d'État se lit
+    à son ensemble, sans ses versants : qui touche une pension civile et une
+    militaire compterait deux fois (22 décembre 2026)."""
     lus: dict[str, int] = {}
     for ligne in _lignes(chemin):
         if int(ligne["annee"]) != ANNEE_EFFECTIFS:
             continue
-        code = ligne["caisse"]
-        if code.startswith("fonction_publique_etat"):
-            code = "fonction_publique_etat"
-        lus[code] = lus.get(code, 0) + int(float(ligne[colonne]))
+        lus[ligne["caisse"]] = int(float(ligne[colonne]))
     return lus
 
 
 def _series(chemin: Path, colonne: str) -> dict[str, dict[int, int]]:
-    """Les effectifs de chaque année, par code, la fonction publique d'État
-    d'un tenant comme dans ``_effectifs`` (action 193, 6 décembre 2026)."""
+    """Les effectifs de chaque année, par code (action 193, 6 décembre
+    2026)."""
     lus: dict[str, dict[int, int]] = {}
     for ligne in _lignes(chemin):
-        code = ligne["caisse"]
-        if code.startswith("fonction_publique_etat"):
-            code = "fonction_publique_etat"
-        annees = lus.setdefault(code, {})
-        annee = int(ligne["annee"])
-        annees[annee] = annees.get(annee, 0) + int(float(ligne[colonne]))
+        lus.setdefault(ligne["caisse"], {})[int(ligne["annee"])] = int(float(ligne[colonne]))
     return lus
 
 
@@ -425,6 +418,7 @@ def lire(racine: Path) -> dict[str, dict]:
             "comptes": _compte(caisse.effectifs, comptes),
             "financement": {poste: part for poste, part in financement[caisse.financement].items()
                             if part > 0},
+            "annee_financement": ANNEE_FINANCEMENT,
             "reserves": None if not lues else {
                 "montant_md": round(somme_ordonnee(m for m, _ in lues), 1),
                 "mois": lues[0][1] if len(lues) == 1 else None,
@@ -498,7 +492,8 @@ def _fiche_de_la_complementaire(regime: Complementaire, cotisants, drees, points
 def _fiche_de_sa_caisse(regime: RegimePropre, regimes: Path) -> dict:
     """La fiche d'un régime que compte sa caisse : cotisants (``None`` quand
     elle ne les publie pas) et retraités d'année en année, sans trou jusqu'à
-    la dernière, et les réserves que publie le rapport de la dernière."""
+    la dernière, les réserves que publie le rapport de la dernière, et les
+    conjoints survivants quand il les compte à part (``reversions``)."""
     lignes = {int(l["annee"]): l for l in _lignes(regimes / "effectifs_caisses_propres.csv")
               if l["regime"] == regime.regime}
     derniere = max(lignes)
@@ -515,6 +510,7 @@ def _fiche_de_sa_caisse(regime: RegimePropre, regimes: Path) -> dict:
     return {
         "cotisants": cotisants(derniere),
         "retraites": int(fin["beneficiaires"]),
+        **({"reversions": int(fin["reversions"])} if fin["reversions"] else {}),
         "demographie": {
             "annees": annees,
             "cotisants": [cotisants(a) for a in annees],
@@ -683,7 +679,8 @@ def retraites_des_organismes(racine: Path) -> dict[str, dict]:
 
 #: Les champs du bloc ``caisse`` que le portage nomme autrement.
 NOMS_DU_PORTAGE = {"gere_par": "gerePar", "cotisants_manquent": "cotisantsManquent",
-                   "effectifs_manquent": "effectifsManquent"}
+                   "effectifs_manquent": "effectifsManquent",
+                   "sans_rapport": "sansRapport"}
 
 
 def bulles(racine: Path) -> dict[str, dict]:

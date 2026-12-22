@@ -498,8 +498,8 @@ caisse:
   court: Cipav
   nom: La complémentaire de la Cipav
   pour: >-
-    Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et
-    la plupart des métiers libéraux sans caisse à eux.
+    Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et les
+    quelques autres métiers que la loi nomme.
   mode: points
   droits: >-
     Une cotisation proportionnelle au revenu achète des points : 11 % jusqu'au
@@ -509,8 +509,11 @@ caisse:
     Son conseil, élu par les affiliés, propose ; l'État fixe les règles par
     décret.
   fait: >-
-    C'est la caisse « par défaut » des libéraux : un métier sans section à lui
-    y cotise.
+    Un nouveau libéral dont le métier n'est pas dans la liste de la loi n'y entre
+    plus, depuis 2018 en micro-entreprise et 2019 sinon : il relève du régime
+    général.
   textes:
     - {reference: "arrêté du 9 mars 1987 portant approbation des régimes complémentaires des architectes, ingénieurs, techniciens, experts et conseils", id: LEGIARTI000006784842}
     - {reference: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)", id: JORFARTI000054153655}
+    - {reference: "code de la sécurité sociale, L. 640-1 : les métiers affiliés", id: LEGIARTI000036391511}
+    - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 : les autres au régime général", id: JORFARTI000036339157}

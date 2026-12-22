@@ -3388,6 +3388,7 @@ const POSTES_FINANCEMENT = [
  */
 const CHIFFRES_DES_CAISSES = {
   annee: (c) => `${c.annee}`,
+  annee_financement: (c) => `${c.annee_financement}`,
   premiere_annee: (c) => `${c.demographie.annees[0]}`,
   cotisants: (c) => g.nombre(c.cotisants, 0),
   retraites: (c) => g.nombre(c.retraites, 0),
@@ -3438,11 +3439,46 @@ function parts(part) {
   return Math.round((part || 0) * 100);
 }
 
+/**
+ * Qui le rapport d'une caisse compte (22 décembre 2026) : une source qui
+ * réunit les veuves et les veufs aux retraités compte des bénéficiaires, une
+ * autre des pensions, et l'IEOM des emplois déclarés. Par source, ou par
+ * fiche ; sans ligne ici, des cotisants et des retraités.
+ */
+const BENEFICIAIRES = { retraite: "bénéficiaire", retraites: "bénéficiaires" };
+const PENSIONNES = { retraite: "pensionné", retraites: "pensionnés" };
+const MOTS_DES_EFFECTIFS = {
+  CCSS: BENEFICIAIRES,
+  IRCEC: BENEFICIAIRES,
+  CPS: BENEFICIAIRES,
+  GNC: BENEFICIAIRES,
+  CSSM: BENEFICIAIRES,
+  CAFAT: PENSIONNES,
+  PAP: PENSIONNES,
+  ASSEMBLEES: PENSIONNES,
+  CDC: { retraite: "pension", retraites: "pensions", un: "une" },
+  IEOM: { cotisant: "emploi déclaré", cotisants: "emplois déclarés" },
+  rafp: { cotisants: "agents ayant déjà cotisé", retraites: "rentes et capitaux" },
+};
+
+function motsDesEffectifs(ident, c) {
+  return { cotisant: "cotisant", cotisants: "cotisants", retraite: "retraité",
+    retraites: "retraités", un: "un",
+    ...(MOTS_DES_EFFECTIFS[ident] || MOTS_DES_EFFECTIFS[c.source]) };
+}
+
+/** Un rapport entre effectifs : passé dix, sa décimale n'apprend rien. */
+function rapportEcrit(x) {
+  return g.nombre(x, x >= 10 ? 0 : 1);
+}
+
 /** Les petits personnages : cotisants pour un retraité, ou l'inverse. */
 function personnagesDeLaCaisse(ident, c, t) {
+  if (t.sansRapport) return `<p>${t.sansRapport}</p>`;
   if (c.retraites === null) return effectifsInconnus(t);
-  if (c.cotisants === null) return cotisantsInconnus(t, c);
-  if (!c.cotisants) return personneNePaie(c);
+  const mots = motsDesEffectifs(ident, c);
+  if (c.cotisants === null) return cotisantsInconnus(t, c, mots);
+  if (!c.cotisants) return personneNePaie(c, mots);
   const rapport = c.cotisants / c.retraites;
   const figure = (x, classe, part, rang) => {
     const corps = `<circle cx="${x}" cy="14" r="9"/>`
@@ -3467,43 +3503,49 @@ function personnagesDeLaCaisse(ident, c, t) {
   const x0 = xPour + 70;
   const [retraites, nRetraites] = rangee(rapport >= 1 ? 1 : 1 / rapport, x0, "retraite", "retraite");
   const largeur = Math.max(x0 + nRetraites * 30, 200);
-  const grand = rapport >= 1 ? g.nombre(rapport, 1) : "1";
-  const phrase = rapport >= 1
-    ? `cotisant${rapport >= 2 ? "s" : ""} pour un retraité`
-    : `cotisant pour ${g.nombre(1 / rapport, 1)} retraités`;
+  const pareil = rapport > 0.95 && rapport < 1.05;
+  const grand = rapport >= 1 && !pareil ? rapportEcrit(rapport) : "1";
+  const phrase = pareil ? `${mots.cotisant} pour ${mots.un} ${mots.retraite}, à peu près`
+    : rapport >= 1
+      ? `${rapport >= 2 ? mots.cotisants : mots.cotisant} pour ${mots.un} ${mots.retraite}`
+      : `${mots.cotisant} pour ${rapportEcrit(1 / rapport)} ${mots.retraites}`;
+  // La CNAVPL compte les affiliés de chaque section à la base commune.
+  const base = c.source === "CNAVPL" ? ", au régime de base" : "";
+  const conjoints = c.reversions
+    ? `, et ${g.nombre(c.reversions, 0)} conjoints survivants` : "";
   return `<p class="caisse-chiffre">${grand}</p><p>${phrase}</p>`
     + `<svg class="caisse-gens" viewBox="0 0 ${largeur} 60" aria-hidden="true">`
     + `${actifs}<text x="${xPour}" y="40">pour</text>${retraites}</svg>`
-    + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} cotisants, `
-    + `${g.nombre(c.retraites, 0)} retraités en ${c.annee || 2024}.</p>`;
+    + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} ${mots.cotisants}, `
+    + `${g.nombre(c.retraites, 0)} ${mots.retraites} en ${c.annee || 2024}${conjoints}${base}.</p>`;
 }
 
 /**
  * Un régime fermé n'a plus de cotisant (7 décembre 2026) : pas de rapport à
  * dessiner, des retraités seuls, qu'un autre paie.
  */
-function personneNePaie(c) {
+function personneNePaie(c, mots) {
   const corps = (x) => `<g class="retraite"><circle cx="${x}" cy="14" r="9"/>`
     + `<rect x="${x - 12}" y="26" width="24" height="32" rx="10"/></g>`;
   const n = Math.min(Math.max(Math.round(c.retraites), 1), 8);
   let dessin = "";
   for (let k = 0; k < n; k += 1) dessin += corps(20 + k * 30);
-  return `<p class="caisse-chiffre">0</p><p>aucun cotisant : ses retraités `
-    + "sont payés par d'autres</p>"
+  return `<p class="caisse-chiffre">0</p><p>aucun cotisant : d'autres `
+    + "paient ces pensions</p>"
     + `<svg class="caisse-gens" viewBox="0 0 ${Math.max(20 + n * 30, 200)} 60" `
     + `aria-hidden="true">${dessin}</svg>`
-    + `<p class="caisse-note">Aucun cotisant, ${g.nombre(c.retraites, 0)} `
-    + `retraités en ${c.annee || 2024}.</p>`;
+    + `<p class="caisse-note">Le rapport ne lui compte pas de cotisant, et `
+    + `${g.nombre(c.retraites, 0)} ${mots.retraites} en ${c.annee || 2024}.</p>`;
 }
 
 /**
  * Une caisse qui ne publie pas ses cotisants (7 décembre 2026) : pas de
  * rapport inventé, les retraités seuls, et la source qui les donnerait.
  */
-function cotisantsInconnus(t, c) {
+function cotisantsInconnus(t, c, mots) {
   return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants ne sont pas "
     + "publiés</p>"
-    + `<p class="caisse-note">${g.nombre(c.retraites, 0)} retraités en `
+    + `<p class="caisse-note">${g.nombre(c.retraites, 0)} ${mots.retraites} en `
     + `${c.annee}. ${t.cotisantsManquent || ""}</p>`;
 }
 
@@ -3527,8 +3569,12 @@ function billetDeLaCaisse(c) {
     + `${euros >= 9 ? `<b>${g.euros(euros)}</b>` : ""}</span>`)).join("");
   const legende = postes.map(([cle, libelle, euros]) => (
     `<li><i class="poste-${cle}"></i>${g.euros(euros)} : ${libelle}</li>`)).join("");
+  const somme = postes.reduce((total, [, , euros]) => total + euros, 0);
   return `<div class="caisse-billet" role="img" aria-label="D'où viennent 100 € `
-    + `de pension">${barre}</div><ul class="caisse-legende">${legende}</ul>`;
+    + `de ressources en ${c.annee_financement}">${barre}</div>`
+    + `<ul class="caisse-legende">${legende}</ul>`
+    + (somme === 100 ? "" : `<p class="caisse-note">Ces parts font ${g.euros(somme)} `
+      + "au total : ce sont celles du COR, arrondies, et elles ne tombent pas juste.</p>");
 }
 
 /** Ce que rapportent 100 € cotisés, dans une caisse en points. */
@@ -3561,11 +3607,12 @@ const SOURCE_DES_EFFECTIFS = {
     + "ou de réversion, aux rapports d'activité de l'IRCEC.",
   CAFAT: "Salariés et pensionnés au 31 décembre, au rapport d'activité 2025 "
     + "de la CAFAT.",
-  CSSM: "Titulaires d'une pension au 31 décembre 2024, selon la CSSM, dans "
-    + "l'avis du Sénat sur la refondation de Mayotte.",
-  CARMF: "Médecins conventionnés, et allocataires de l'ASV, médecins et "
-    + "conjoints survivants, au 1er juillet, aux rapports du directeur 2022 et "
-    + "2023 et au rapport d'activité 2024 de la CARMF.",
+  CSSM: "Bénéficiaires d'une pension, réversions comprises, au rapport "
+    + "d'activité 2024 de la CSSM.",
+  CARMF: "Médecins conventionnés, et médecins retraités qui touchent l'ASV, "
+    + "sans les conjoints survivants, au 1er juillet, aux rapports du "
+    + "directeur 2022 et 2023 et aux rapports d'activité 2024 et 2025 de la "
+    + "CARMF.",
   CPS: "Cotisants et pensionnés, réversions comprises, au rapport public "
     + "annuel 2021 du COSR de Polynésie française, d'après la CPS : le dernier "
     + "en ligne. Source cherchée pour 2021 et après : les rapports annuels de "
@@ -3575,7 +3622,7 @@ const SOURCE_DES_EFFECTIFS = {
   GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
     + "2020, au communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars "
     + "2022. Source cherchée pour la suite : les rapports d'activité de la CLR.",
-  IEOM: "Salariés déclarés à la CPSWF au 30 juin, sans les fonctionnaires de "
+  IEOM: "Emplois déclarés à la CPSWF au 30 juin, sans les fonctionnaires de "
     + "l'État, et retraités de l'année, aux rapports annuels économiques de "
     + "l'IEOM, 2021 à 2025, d'après la CPSWF.",
   CDC: "Actifs qui cotisent et pensions en paiement au 31 décembre, au "
@@ -3590,7 +3637,7 @@ const SOURCE_DES_EFFECTIFS = {
     + "loi affilie les mêmes personnes aux deux régimes.",
 };
 
-function demographieDeLaCaisse(c) {
+function demographieDeLaCaisse(ident, c) {
   const d = c.demographie;
   if (d && d.annees.length === 1) {
     return `<p>Une seule année relevée, ${d.annees[0]} : la série viendra des `
@@ -3605,16 +3652,19 @@ function demographieDeLaCaisse(c) {
   const enPersonnes = plusGrand < 1e3;
   const echelle = enMillions ? 1e6 : enPersonnes ? 1 : 1e3;
   const decimales = enPersonnes || plusGrand / echelle >= 20 ? 0 : 1;
+  const mots = motsDesEffectifs(ident, c);
+  const titre = (mot) => mot[0].toUpperCase() + mot.slice(1);
   const series = [
-    new g.Serie("Cotisants", d.cotisants.map((v) => v / echelle), "var(--actuel)"),
-    new g.Serie("Retraités", d.retraites.map((v) => v / echelle), "var(--liberal)"),
+    new g.Serie(titre(mots.cotisants), d.cotisants.map((v) => v / echelle), "var(--actuel)"),
+    new g.Serie(titre(mots.retraites), d.retraites.map((v) => v / echelle), "var(--liberal)"),
   ];
   const duCor = (c.source || "COR") === "COR";
   const repere = duCor && d.annees[0] <= DERNIERE_ANNEE_OBSERVEE_COR
     ? DERNIERE_ANNEE_OBSERVEE_COR : null;
   const source = c.source === "CNAVPL"
     ? "<p class=\"caisse-note\">Cotisants et allocataires de droit direct de la "
-      + "section, au recueil statistique de la CNAVPL.</p>"
+      + "section au régime de base, hors micro-entrepreneurs et conjoints "
+      + "collaborateurs, au recueil statistique de la CNAVPL.</p>"
     : c.source === "CCSS"
       ? "<p class=\"caisse-note\">Cotisants, et bénéficiaires d'une pension de "
         + "vieillesse, de droit direct ou de réversion, au rapport à la "
@@ -3622,7 +3672,7 @@ function demographieDeLaCaisse(c) {
       : SOURCE_DES_EFFECTIFS[c.source]
         ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "";
   return source + g.graphique(
-    `Cotisants et retraités, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
+    `${titre(mots.cotisants)} et ${mots.retraites}, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : enPersonnes ? "personnes" : "milliers",
     false, decimales, true,
     repere, repere ? "projection du COR" : "",
@@ -3679,24 +3729,26 @@ const PAS_ENCORE_RELEVE = {
     + "compte ensemble celles des dix caisses de libéraux.",
   reservesHorsCor: "Ses réserves ne sont pas encore relevées : le COR ne les "
     + "publie pas pour ce régime.",
+  // Le COR suit cette caisse, et son tableau n'a pas de ligne pour elle.
+  reservesDuCor: "Le COR ne lui compte pas de réserves fin 2025 (rapport de "
+    + "juin 2026, tableau 2.3).",
   comptes: "Ses recettes et ses dépenses ne sont pas encore relevées : le COR "
     + "ne les publie pas pour ce régime.",
 };
 
 function ficheDeLaCaisse(ident, c, t) {
-  const duCor = (c.source || "COR") === "COR";
-  const pasDeReserves = c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
-    : PAS_ENCORE_RELEVE.reservesHorsCor;
-  // Un régime sans effectif publié qui verse au pot d'un plus grand dit les
-  // réserves de celui-ci, non « Aucune réserve » (8 décembre 2026).
-  const reserves = t.reserves && !c.reserves ? t.reserves
-    : !duCor && !c.reserves ? pasDeReserves : c.reserves
-    ? `${!c.reserves.montant_md ? "Aucune"
-      : c.reserves.montant_md < 1 ? `${g.nombre(c.reserves.montant_md * 1000, 0)} millions d'euros`
-        : `${g.nombre(c.reserves.montant_md, 1)} milliards d'euros`} de réserves `
-      + `fin ${c.reserves.annee || 2025}`
-      + (c.reserves.mois ? `, soit ${c.reserves.mois} mois de pensions.` : ".")
-    : "Aucune réserve : ce qui entre dans l'année est versé dans l'année.";
+  // Une réserve absente des données n'est pas une réserve nulle (22 décembre
+  // 2026) : « Aucune » ne se dit que d'un montant publié à zéro. Un régime qui
+  // verse au pot d'un plus grand dit les réserves de celui-ci.
+  const r = c.reserves;
+  const reserves = !r
+    ? t.reserves || (c.source === "CNAVPL" ? PAS_ENCORE_RELEVE.reserves
+      : c.source === "COR" ? PAS_ENCORE_RELEVE.reservesDuCor
+        : PAS_ENCORE_RELEVE.reservesHorsCor)
+    : (!r.montant_md ? "Aucune réserve"
+      : `${r.montant_md < 1 ? `${g.nombre(r.montant_md * 1000, 0)} millions d'euros`
+        : `${g.nombre(r.montant_md, 1)} milliards d'euros`} de réserves`)
+      + ` fin ${r.annee || 2025}${r.mois ? `, soit ${r.mois} mois de pensions` : ""}.`;
   const question = (rang, titre, corps) => `<div class="caisse-question">`
     + `<h3><span>${rang}</span>${titre}</h3>${corps}</div>`;
   return g.depliant(t.nom, `<p class="caisse-pour">${t.pour}</p>`
@@ -3705,14 +3757,15 @@ function ficheDeLaCaisse(ident, c, t) {
       `<p class="caisse-mode">Compte en <b>${t.mode}</b></p><p>${t.droits}</p>`)
     + question(3, "Comment la pension est calculée",
       `<p>${t.calcul}</p>${c.point ? rendementDuPoint(c.point) : ""}`)
-    + question(4, "D'où vient son argent, sur 100 €",
-      `${c.financement ? billetDeLaCaisse(c)
+    + question(4, `D'où vient son argent${c.financement ? `, sur 100 € en ${c.annee_financement}` : ""}`,
+      `${c.financement ? billetDeLaCaisse(c) + (t.argent ? `<p>${t.argent}</p>` : "")
         : `<p>${t.argent || PAS_ENCORE_RELEVE.financement}</p>`}`
       + `<p>${reserves}</p>${reservesDeLaCaisse(c)}`)
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
     + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
     + question(6, "Combien de cotisants et de retraités, d'année en année",
-      c.retraites === null ? `<p>${t.effectifsManquent || ""}</p>` : demographieDeLaCaisse(c))
+      c.retraites === null ? `<p>${t.effectifsManquent || ""}</p>`
+        : demographieDeLaCaisse(ident, c))
     + question(7, "Combien elle encaisse et dépense, d'année en année",
       c.comptes ? comptesDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.comptes}</p>`)
     + textesDeLaCaisse(t), `caisse-${ident}`);
@@ -3768,7 +3821,7 @@ function caissesDeRetraite(contexte) {
           + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
           + `data-regime="${TEXTE[ident].regime}">`
           + `${TEXTE[ident].court}<small>${effectif === null ? "effectifs ?"
-            : `${effectif} retraités`}</small>`
+            : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
           + `<small class="gere-par">géré par ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
               contexte.paquet.gestionnaires || {}))}</small></a></li>`;
@@ -3847,8 +3900,8 @@ Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2026 : barèmes des caisses. Complémentaires des libéraux : recueil
 statistique 2025 de la CNAVPL. Cavimac, Opéra et Comédie-Française :
 rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
-IRCEC, CAFAT et CSSM : rapports d'activité de leur caisse, et l'avis du
-Sénat sur Mayotte. Fonctionnaires de Nouvelle-Calédonie : communiqué de
+RAFP : rapport 2025 de l'ERAFP. IRCEC, CAFAT, CSSM et ASV des médecins :
+rapports d'activité de leur caisse. Fonctionnaires de Nouvelle-Calédonie : communiqué de
 leur gouvernement du 9 mars 2022. Wallis-et-Futuna : rapports annuels de
 l'IEOM, 2021 à 2025.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
@@ -17053,7 +17106,7 @@ function programme(contexte) {
         `des ${g.terme("trimestres")}, et ${regimes} barèmes différents`,
         "une cotisation versée, et elle seule"],
       ["Ce qui fait le montant",
-        `vos ${g.terme("25 meilleures années", "salaire de référence")}, `
+        `vos ${g.terme("23 à 25 meilleures années", "salaire de référence")}, `
         + "un taux, une durée",
         "votre compte, divisé par votre espérance de vie"],
       ...ligneDuMontant(contexte.bilan().ecarts),

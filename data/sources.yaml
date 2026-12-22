@@ -971,7 +971,23 @@ institutions:
           data/reference/regimes/reserves_regimes.csv : le point de départ de
           la projection des complémentaires sous les décisions 36 à 48 du
           programme (action 186, chantier 6). Il est à la p. 100 du rapport
-          entier (RA_2026_def.pdf).
+          entier (RA_2026_def.pdf). Le même fichier porte, dans un groupe à
+          part et hors du total, les 53,6 Md€ de la RAFP (tableau 2.4), que
+          l'ERAFP publie à la p. 4 de son rapport 2025
+          (erafp_rapport_activite_2025).
+
+      - id: erafp_rapport_activite_2025
+        titre: >-
+          Rapport 2025 de l'ERAFP : l'actif placé, les cotisants et les rentes
+          de la retraite additionnelle de la fonction publique
+        url: https://media.rafp.fr/s3fs-public/2026-06/RAFP-RA2025-V6.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/reserves_regimes.csv
+        note: >-
+          53,6 Md€ d'actifs fin 2025 en valeur de marché (p. 4), 4,4 millions
+          d'agents cotisants et 659 774 rentes, pour la fiche de la RAFP
+          (action 193, 22 décembre 2026).
 
       - id: cnavpl_recueil_statistique_2025
         titre: >-
@@ -1029,6 +1045,19 @@ institutions:
           7 décembre 2026 (action 193). Le jeu « indicateurs-cafat » de
           data.gouv.nc ne donne que les comptes cotisants, des employeurs.
 
+      - id: cssm_rapport_activite_2024
+        titre: >-
+          Rapport d'activité 2024 de la CSSM : les bénéficiaires de
+          prestations vieillesse à Mayotte
+        url: https://www.cssm.fr/uploads/accueil/ra%202024%20vf.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Page 36, une image : 6 894 bénéficiaires de prestations vieillesse,
+          dont 3 579 retraités de droit propre et de réversion, relevés le
+          22 décembre 2026 (action 193).
+
       - id: senat_avis_609_2025_mayotte
         titre: >-
           Sénat, avis n° 609 (2024-2025) sur le projet de loi de programmation
@@ -1041,14 +1070,18 @@ institutions:
         note: >-
           3 525 retraités sur 6 840 bénéficiaires de prestations vieillesse,
           selon la CSSM ; ses cotisants ne sont publiés nulle part en texte.
+          Remplacé le 22 décembre 2026 par le rapport de la caisse
+          (cssm_rapport_activite_2024) ; il ne sert plus qu'aux « comptes
+          actifs de cotisants » que la fiche cite.
 
       - id: carmf_rapports_asv
         titre: >-
-          Rapports du directeur 2022 et 2023 et rapport d'activité 2024 de la
-          CARMF : les affiliés et les allocataires du régime ASV au 1er juillet
-        url: https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
+          Rapports du directeur 2022 et 2023 et rapports d'activité 2024 et
+          2025 de la CARMF : les affiliés et les allocataires du régime ASV au 1er juillet
+        url: https://www.carmf.fr/doc/documents/rapport/rapport-activite-2025.pdf
         acces: document
         urls_secondaires:
+          - https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
           - https://carmf.fr/doc/documents/rapport/rapport-du-directeur-2023.pdf
           - https://carmf.fr/doc/documents/rapport/rapport-du-directeur-2022.pdf
         statut_integration: saisi

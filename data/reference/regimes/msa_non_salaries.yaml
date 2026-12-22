@@ -1027,15 +1027,23 @@ caisse:
   nom: La MSA, exploitants agricoles
   pour: Agriculteurs, viticulteurs, éleveurs à leur compte.
   mode: trimestres
-  droits: Des trimestres, et des points proportionnels au revenu agricole.
+  droits: >-
+    Des trimestres et, depuis 2016, un revenu inscrit chaque année au compte ;
+    avant 2016, des points proportionnels au revenu agricole.
   calcul: >-
-    Pension = une part forfaitaire + une part en points, puis une
-    complémentaire obligatoire en points. Une carrière complète garantit au
-    moins 85 % du Smic net.
+    Depuis le 1er janvier 2026, pension = une part sur le revenu moyen des
+    meilleures années depuis 2016, au taux du régime général + une part
+    forfaitaire et des points pour les années d'avant. On retient 25 meilleures
+    années en tout ; 24 pour le parent d'un enfant et 23 à partir de deux, si des
+    trimestres lui sont comptés pour eux. Les pensions de 2026 et de 2027 sont
+    provisoires : la MSA les recalculera en 2028. S'y ajoute une complémentaire
+    obligatoire en points. Une carrière complète garantit au moins 85 % du Smic
+    net.
   decide: Le Parlement et le gouvernement ; la MSA gère.
   fait: >-
-    Sur 100 € de pension, {part.cotisations} € seulement viennent des
-    cotisations des agriculteurs.
+    Sur 100 € reçus par le régime en {annee_financement}, {part.cotisations} €
+    seulement venaient des cotisations des agriculteurs.
   textes:
     - {reference: "code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", id: LEGIARTI000053280317}
     - {reference: "code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", id: LEGIARTI000053280353}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}

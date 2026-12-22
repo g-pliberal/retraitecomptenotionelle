@@ -30,7 +30,11 @@
 #    dont les retraités ont presque tous une autre pension, croissent
 #    bien plus vite que les personnes.
 # 4. LA FONCTION PUBLIQUE D'ÉTAT est partagée par le COR lui-même
-#    entre civils et militaires, sous les codes de la DREES.
+#    entre civils et militaires, sous les codes de la DREES. La
+#    ligne fonction_publique_etat est son ensemble, « sans double
+#    comptes » : civils et militaires n'y somment pas, parce que qui
+#    touche les deux pensions compte dans chacun. Ne pas additionner
+#    les trois.
 #
 # Ne pas modifier ces valeurs à la main : elles seraient écrasées
 # au prochain scripts/verifier_donnees.py --appliquer.
@@ -122,6 +126,7 @@ annee,caisse,retraites,fiabilite
 2015,crpnpac,15777,haute
 2015,enim,69522,haute
 2015,erafp,133244,haute
+2015,fonction_publique_etat,1852292,haute
 2015,fonction_publique_etat_civile,1501802,haute
 2015,fonction_publique_etat_militaire,368418,haute
 2015,ircantec,1695658,haute
@@ -141,6 +146,7 @@ annee,caisse,retraites,fiabilite
 2016,crpnpac,16186,haute
 2016,enim,68650,haute
 2016,erafp,149462,haute
+2016,fonction_publique_etat,1871806,haute
 2016,fonction_publique_etat_civile,1520723,haute
 2016,fonction_publique_etat_militaire,369698,haute
 2016,ircantec,1731699,haute
@@ -160,6 +166,7 @@ annee,caisse,retraites,fiabilite
 2017,crpnpac,16513,haute
 2017,enim,68356,haute
 2017,erafp,191159,haute
+2017,fonction_publique_etat,1890635,haute
 2017,fonction_publique_etat_civile,1538583,haute
 2017,fonction_publique_etat_militaire,371360,haute
 2017,ircantec,1768014,haute
@@ -179,6 +186,7 @@ annee,caisse,retraites,fiabilite
 2018,crpnpac,16826,haute
 2018,enim,67782,haute
 2018,erafp,242976,haute
+2018,fonction_publique_etat,1914426,haute
 2018,fonction_publique_etat_civile,1561182,haute
 2018,fonction_publique_etat_militaire,373337,haute
 2018,ircantec,1805914,haute
@@ -198,6 +206,7 @@ annee,caisse,retraites,fiabilite
 2019,crpnpac,17229,haute
 2019,enim,67120,haute
 2019,erafp,292027,haute
+2019,fonction_publique_etat,1935080,haute
 2019,fonction_publique_etat_civile,1580028,haute
 2019,fonction_publique_etat_militaire,375987,haute
 2019,ircantec,1848397,haute
@@ -217,6 +226,7 @@ annee,caisse,retraites,fiabilite
 2020,crpnpac,17860,haute
 2020,enim,66193,haute
 2020,erafp,343893,haute
+2020,fonction_publique_etat,1950909,haute
 2020,fonction_publique_etat_civile,1594790,haute
 2020,fonction_publique_etat_militaire,377995,haute
 2020,ircantec,1902026,haute
@@ -236,6 +246,7 @@ annee,caisse,retraites,fiabilite
 2021,crpnpac,19148,haute
 2021,enim,65110,haute
 2021,erafp,405821,haute
+2021,fonction_publique_etat,1966541,haute
 2021,fonction_publique_etat_civile,1610683,haute
 2021,fonction_publique_etat_militaire,378502,haute
 2021,ircantec,1953614,haute
@@ -255,6 +266,7 @@ annee,caisse,retraites,fiabilite
 2022,crpnpac,19549,haute
 2022,enim,64065,haute
 2022,erafp,478062,haute
+2022,fonction_publique_etat,1983122,haute
 2022,fonction_publique_etat_civile,1626525,haute
 2022,fonction_publique_etat_militaire,380728,haute
 2022,ircantec,1998430,haute
@@ -276,6 +288,7 @@ annee,caisse,retraites,fiabilite
 2023,crpnpac,19525,haute
 2023,enim,62928,haute
 2023,erafp,575747,haute
+2023,fonction_publique_etat,1996814,haute
 2023,fonction_publique_etat_civile,1636967,haute
 2023,fonction_publique_etat_militaire,384047,haute
 2023,ircantec,2043323,haute
@@ -297,6 +310,7 @@ annee,caisse,retraites,fiabilite
 2024,crpnpac,19481,haute
 2024,enim,63525,haute
 2024,erafp,663851,haute
+2024,fonction_publique_etat,2005100,haute
 2024,fonction_publique_etat_civile,1641776,haute
 2024,fonction_publique_etat_militaire,387735,haute
 2024,fspoeie,63318,haute
@@ -319,6 +333,7 @@ annee,caisse,retraites,fiabilite
 2025,crpnpac,19335,haute
 2025,enim,63852,haute
 2025,erafp,730371,haute
+2025,fonction_publique_etat,2014441,haute
 2025,fonction_publique_etat_civile,1647396,haute
 2025,fonction_publique_etat_militaire,392113,haute
 2025,fspoeie,61817,haute
@@ -341,6 +356,7 @@ annee,caisse,retraites,fiabilite
 2026,crpnpac,19166,haute
 2026,enim,63733,haute
 2026,erafp,799239,haute
+2026,fonction_publique_etat,2022473,haute
 2026,fonction_publique_etat_civile,1652757,haute
 2026,fonction_publique_etat_militaire,395230,haute
 2026,fspoeie,60627,haute
@@ -363,6 +379,7 @@ annee,caisse,retraites,fiabilite
 2027,crpnpac,19084,haute
 2027,enim,63348,haute
 2027,erafp,886017,haute
+2027,fonction_publique_etat,2026429,haute
 2027,fonction_publique_etat_civile,1654208,haute
 2027,fonction_publique_etat_militaire,398296,haute
 2027,fspoeie,59443,haute
@@ -385,6 +402,7 @@ annee,caisse,retraites,fiabilite
 2028,crpnpac,19127,haute
 2028,enim,62775,haute
 2028,erafp,976930,haute
+2028,fonction_publique_etat,2027628,haute
 2028,fonction_publique_etat_civile,1652638,haute
 2028,fonction_publique_etat_militaire,401697,haute
 2028,fspoeie,58199,haute
@@ -407,6 +425,7 @@ annee,caisse,retraites,fiabilite
 2029,crpnpac,19304,haute
 2029,enim,62034,haute
 2029,erafp,1051151,haute
+2029,fonction_publique_etat,2024662,haute
 2029,fonction_publique_etat_civile,1646802,haute
 2029,fonction_publique_etat_militaire,405061,haute
 2029,fspoeie,56870,haute
@@ -429,6 +448,7 @@ annee,caisse,retraites,fiabilite
 2030,crpnpac,19524,haute
 2030,enim,61155,haute
 2030,erafp,1130282,haute
+2030,fonction_publique_etat,2022538,haute
 2030,fonction_publique_etat_civile,1641924,haute
 2030,fonction_publique_etat_militaire,408013,haute
 2030,fspoeie,55515,haute
@@ -451,6 +471,7 @@ annee,caisse,retraites,fiabilite
 2031,crpnpac,19845,haute
 2031,enim,60176,haute
 2031,erafp,1200542,haute
+2031,fonction_publique_etat,2015544,haute
 2031,fonction_publique_etat_civile,1633132,haute
 2031,fonction_publique_etat_militaire,410480,haute
 2031,fspoeie,54082,haute
@@ -473,6 +494,7 @@ annee,caisse,retraites,fiabilite
 2032,crpnpac,20379,haute
 2032,enim,59124,haute
 2032,erafp,1289527,haute
+2032,fonction_publique_etat,2007900,haute
 2032,fonction_publique_etat_civile,1624123,haute
 2032,fonction_publique_etat_militaire,412173,haute
 2032,fspoeie,52565,haute
@@ -495,6 +517,7 @@ annee,caisse,retraites,fiabilite
 2033,crpnpac,21072,haute
 2033,enim,58025,haute
 2033,erafp,1400821,haute
+2033,fonction_publique_etat,2003735,haute
 2033,fonction_publique_etat_civile,1617997,haute
 2033,fonction_publique_etat_militaire,414323,haute
 2033,fspoeie,50993,haute
@@ -517,6 +540,7 @@ annee,caisse,retraites,fiabilite
 2034,crpnpac,21821,haute
 2034,enim,56901,haute
 2034,erafp,1508331,haute
+2034,fonction_publique_etat,2000145,haute
 2034,fonction_publique_etat_civile,1612380,haute
 2034,fonction_publique_etat_militaire,416927,haute
 2034,fspoeie,49369,haute
@@ -539,6 +563,7 @@ annee,caisse,retraites,fiabilite
 2035,crpnpac,22570,haute
 2035,enim,55769,haute
 2035,erafp,1617116,haute
+2035,fonction_publique_etat,1995671,haute
 2035,fonction_publique_etat_civile,1606200,haute
 2035,fonction_publique_etat_militaire,419148,haute
 2035,fspoeie,47725,haute
@@ -561,6 +586,7 @@ annee,caisse,retraites,fiabilite
 2036,crpnpac,23274,haute
 2036,enim,54663,haute
 2036,erafp,1725888,haute
+2036,fonction_publique_etat,1992987,haute
 2036,fonction_publique_etat_civile,1602325,haute
 2036,fonction_publique_etat_militaire,420828,haute
 2036,fspoeie,46025,haute
@@ -583,6 +609,7 @@ annee,caisse,retraites,fiabilite
 2037,crpnpac,23884,haute
 2037,enim,53597,haute
 2037,erafp,1834117,haute
+2037,fonction_publique_etat,1989027,haute
 2037,fonction_publique_etat_civile,1596642,haute
 2037,fonction_publique_etat_militaire,423000,haute
 2037,fspoeie,44185,haute
@@ -605,6 +632,7 @@ annee,caisse,retraites,fiabilite
 2038,crpnpac,24403,haute
 2038,enim,52532,haute
 2038,erafp,1939960,haute
+2038,fonction_publique_etat,1983344,haute
 2038,fonction_publique_etat_civile,1588896,haute
 2038,fonction_publique_etat_militaire,425530,haute
 2038,fspoeie,42297,haute
@@ -627,6 +655,7 @@ annee,caisse,retraites,fiabilite
 2039,crpnpac,24801,haute
 2039,enim,51479,haute
 2039,erafp,2042670,haute
+2039,fonction_publique_etat,1976971,haute
 2039,fonction_publique_etat_civile,1579874,haute
 2039,fonction_publique_etat_militaire,428444,haute
 2039,fspoeie,40452,haute
@@ -649,6 +678,7 @@ annee,caisse,retraites,fiabilite
 2040,crpnpac,25087,haute
 2040,enim,50462,haute
 2040,erafp,2141267,haute
+2040,fonction_publique_etat,1969072,haute
 2040,fonction_publique_etat_civile,1569478,haute
 2040,fonction_publique_etat_militaire,431273,haute
 2040,fspoeie,38615,haute
@@ -671,6 +701,7 @@ annee,caisse,retraites,fiabilite
 2041,crpnpac,25282,haute
 2041,enim,49498,haute
 2041,erafp,2239198,haute
+2041,fonction_publique_etat,1960901,haute
 2041,fonction_publique_etat_civile,1559326,haute
 2041,fonction_publique_etat_militaire,433747,haute
 2041,fspoeie,36824,haute
@@ -693,6 +724,7 @@ annee,caisse,retraites,fiabilite
 2042,crpnpac,25381,haute
 2042,enim,48568,haute
 2042,erafp,2337335,haute
+2042,fonction_publique_etat,1951927,haute
 2042,fonction_publique_etat_civile,1547358,haute
 2042,fonction_publique_etat_militaire,437007,haute
 2042,fspoeie,34989,haute
@@ -715,6 +747,7 @@ annee,caisse,retraites,fiabilite
 2043,crpnpac,25393,haute
 2043,enim,47665,haute
 2043,erafp,2431744,haute
+2043,fonction_publique_etat,1942112,haute
 2043,fonction_publique_etat_civile,1533796,haute
 2043,fonction_publique_etat_militaire,440864,haute
 2043,fspoeie,33109,haute
@@ -737,6 +770,7 @@ annee,caisse,retraites,fiabilite
 2044,crpnpac,25326,haute
 2044,enim,46794,haute
 2044,erafp,2526445,haute
+2044,fonction_publique_etat,1934599,haute
 2044,fonction_publique_etat_civile,1522894,haute
 2044,fonction_publique_etat_militaire,444406,haute
 2044,fspoeie,31300,haute
@@ -759,6 +793,7 @@ annee,caisse,retraites,fiabilite
 2045,crpnpac,25187,haute
 2045,enim,45944,haute
 2045,erafp,2621637,haute
+2045,fonction_publique_etat,1924823,haute
 2045,fonction_publique_etat_civile,1510271,haute
 2045,fonction_publique_etat_militaire,447147,haute
 2045,fspoeie,29539,haute
@@ -781,6 +816,7 @@ annee,caisse,retraites,fiabilite
 2046,crpnpac,24993,haute
 2046,enim,45108,haute
 2046,erafp,2714625,haute
+2046,fonction_publique_etat,1917958,haute
 2046,fonction_publique_etat_civile,1499305,haute
 2046,fonction_publique_etat_militaire,451041,haute
 2046,fspoeie,27770,haute
@@ -803,6 +839,7 @@ annee,caisse,retraites,fiabilite
 2047,crpnpac,24749,haute
 2047,enim,44289,haute
 2047,erafp,2802836,haute
+2047,fonction_publique_etat,1909608,haute
 2047,fonction_publique_etat_civile,1484837,haute
 2047,fonction_publique_etat_militaire,456883,haute
 2047,fspoeie,26044,haute
@@ -825,6 +862,7 @@ annee,caisse,retraites,fiabilite
 2048,crpnpac,24465,haute
 2048,enim,43498,haute
 2048,erafp,2888844,haute
+2048,fonction_publique_etat,1902808,haute
 2048,fonction_publique_etat_civile,1471260,haute
 2048,fonction_publique_etat_militaire,463237,haute
 2048,fspoeie,24383,haute
@@ -847,6 +885,7 @@ annee,caisse,retraites,fiabilite
 2049,crpnpac,24151,haute
 2049,enim,42726,haute
 2049,erafp,2975450,haute
+2049,fonction_publique_etat,1895235,haute
 2049,fonction_publique_etat_civile,1455780,haute
 2049,fonction_publique_etat_militaire,470895,haute
 2049,fspoeie,22766,haute
@@ -869,6 +908,7 @@ annee,caisse,retraites,fiabilite
 2050,crpnpac,23814,haute
 2050,enim,41989,haute
 2050,erafp,3059729,haute
+2050,fonction_publique_etat,1888915,haute
 2050,fonction_publique_etat_civile,1441874,haute
 2050,fonction_publique_etat_militaire,478076,haute
 2050,fspoeie,21233,haute
@@ -891,6 +931,7 @@ annee,caisse,retraites,fiabilite
 2051,crpnpac,23472,haute
 2051,enim,41292,haute
 2051,erafp,3141725,haute
+2051,fonction_publique_etat,1885580,haute
 2051,fonction_publique_etat_civile,1429046,haute
 2051,fonction_publique_etat_militaire,486755,haute
 2051,fspoeie,19785,haute
@@ -913,6 +954,7 @@ annee,caisse,retraites,fiabilite
 2052,crpnpac,23120,haute
 2052,enim,40651,haute
 2052,erafp,3219795,haute
+2052,fonction_publique_etat,1884277,haute
 2052,fonction_publique_etat_civile,1416470,haute
 2052,fonction_publique_etat_militaire,497667,haute
 2052,fspoeie,18367,haute
@@ -935,6 +977,7 @@ annee,caisse,retraites,fiabilite
 2053,crpnpac,22787,haute
 2053,enim,40060,haute
 2053,erafp,3294824,haute
+2053,fonction_publique_etat,1883384,haute
 2053,fonction_publique_etat_civile,1404519,haute
 2053,fonction_publique_etat_militaire,508195,haute
 2053,fspoeie,17010,haute
@@ -957,6 +1000,7 @@ annee,caisse,retraites,fiabilite
 2054,crpnpac,22512,haute
 2054,enim,39521,haute
 2054,erafp,3366648,haute
+2054,fonction_publique_etat,1883809,haute
 2054,fonction_publique_etat_civile,1392824,haute
 2054,fonction_publique_etat_militaire,519562,haute
 2054,fspoeie,15760,haute
@@ -979,6 +1023,7 @@ annee,caisse,retraites,fiabilite
 2055,crpnpac,22335,haute
 2055,enim,39027,haute
 2055,erafp,3435158,haute
+2055,fonction_publique_etat,1885774,haute
 2055,fonction_publique_etat_civile,1382211,haute
 2055,fonction_publique_etat_militaire,531334,haute
 2055,fspoeie,14585,haute
@@ -1001,6 +1046,7 @@ annee,caisse,retraites,fiabilite
 2056,crpnpac,22303,haute
 2056,enim,38571,haute
 2056,erafp,3500710,haute
+2056,fonction_publique_etat,1889385,haute
 2056,fonction_publique_etat_civile,1373626,haute
 2056,fonction_publique_etat_militaire,543170,haute
 2056,fspoeie,13483,haute
@@ -1023,6 +1069,7 @@ annee,caisse,retraites,fiabilite
 2057,crpnpac,22428,haute
 2057,enim,38154,haute
 2057,erafp,3561040,haute
+2057,fonction_publique_etat,1894086,haute
 2057,fonction_publique_etat_civile,1365984,haute
 2057,fonction_publique_etat_militaire,554721,haute
 2057,fspoeie,12453,haute
@@ -1045,6 +1092,7 @@ annee,caisse,retraites,fiabilite
 2058,crpnpac,22732,haute
 2058,enim,37784,haute
 2058,erafp,3617551,haute
+2058,fonction_publique_etat,1901091,haute
 2058,fonction_publique_etat_civile,1362558,haute
 2058,fonction_publique_etat_militaire,564869,haute
 2058,fspoeie,11481,haute
@@ -1067,6 +1115,7 @@ annee,caisse,retraites,fiabilite
 2059,crpnpac,23221,haute
 2059,enim,37462,haute
 2059,erafp,3673138,haute
+2059,fonction_publique_etat,1908389,haute
 2059,fonction_publique_etat_civile,1358161,haute
 2059,fonction_publique_etat_militaire,575918,haute
 2059,fspoeie,10582,haute
@@ -1089,6 +1138,7 @@ annee,caisse,retraites,fiabilite
 2060,crpnpac,23893,haute
 2060,enim,37167,haute
 2060,erafp,3730141,haute
+2060,fonction_publique_etat,1919452,haute
 2060,fonction_publique_etat_civile,1357884,haute
 2060,fonction_publique_etat_militaire,586799,haute
 2060,fspoeie,9791,haute
@@ -1111,6 +1161,7 @@ annee,caisse,retraites,fiabilite
 2061,crpnpac,24781,haute
 2061,enim,36884,haute
 2061,erafp,3786802,haute
+2061,fonction_publique_etat,1928473,haute
 2061,fonction_publique_etat_civile,1355890,haute
 2061,fonction_publique_etat_militaire,596950,haute
 2061,fspoeie,9087,haute
@@ -1133,6 +1184,7 @@ annee,caisse,retraites,fiabilite
 2062,crpnpac,25903,haute
 2062,enim,36629,haute
 2062,erafp,3842793,haute
+2062,fonction_publique_etat,1939327,haute
 2062,fonction_publique_etat_civile,1355791,haute
 2062,fonction_publique_etat_militaire,606921,haute
 2062,fspoeie,8429,haute
@@ -1155,6 +1207,7 @@ annee,caisse,retraites,fiabilite
 2063,crpnpac,27257,haute
 2063,enim,36404,haute
 2063,erafp,3898376,haute
+2063,fonction_publique_etat,1949967,haute
 2063,fonction_publique_etat_civile,1355517,haute
 2063,fonction_publique_etat_militaire,617120,haute
 2063,fspoeie,7808,haute
@@ -1177,6 +1230,7 @@ annee,caisse,retraites,fiabilite
 2064,crpnpac,28838,haute
 2064,enim,36197,haute
 2064,erafp,3951879,haute
+2064,fonction_publique_etat,1960773,haute
 2064,fonction_publique_etat_civile,1355176,haute
 2064,fonction_publique_etat_militaire,627267,haute
 2064,fspoeie,7213,haute
@@ -1199,6 +1253,7 @@ annee,caisse,retraites,fiabilite
 2065,crpnpac,30656,haute
 2065,enim,35998,haute
 2065,erafp,4004253,haute
+2065,fonction_publique_etat,1970430,haute
 2065,fonction_publique_etat_civile,1354941,haute
 2065,fonction_publique_etat_militaire,636413,haute
 2065,fspoeie,6641,haute
@@ -1221,6 +1276,7 @@ annee,caisse,retraites,fiabilite
 2066,crpnpac,32716,haute
 2066,enim,35812,haute
 2066,erafp,4054361,haute
+2066,fonction_publique_etat,1982881,haute
 2066,fonction_publique_etat_civile,1356156,haute
 2066,fonction_publique_etat_militaire,646710,haute
 2066,fspoeie,6122,haute
@@ -1243,6 +1299,7 @@ annee,caisse,retraites,fiabilite
 2067,crpnpac,35011,haute
 2067,enim,35643,haute
 2067,erafp,4098636,haute
+2067,fonction_publique_etat,1995039,haute
 2067,fonction_publique_etat_civile,1357863,haute
 2067,fonction_publique_etat_militaire,656578,haute
 2067,fspoeie,5652,haute
@@ -1265,6 +1322,7 @@ annee,caisse,retraites,fiabilite
 2068,crpnpac,37534,haute
 2068,enim,35492,haute
 2068,erafp,4138257,haute
+2068,fonction_publique_etat,2003521,haute
 2068,fonction_publique_etat_civile,1356876,haute
 2068,fonction_publique_etat_militaire,665290,haute
 2068,fspoeie,5199,haute
@@ -1287,6 +1345,7 @@ annee,caisse,retraites,fiabilite
 2069,crpnpac,40279,haute
 2069,enim,35357,haute
 2069,erafp,4175123,haute
+2069,fonction_publique_etat,2011958,haute
 2069,fonction_publique_etat_civile,1356210,haute
 2069,fonction_publique_etat_militaire,673407,haute
 2069,fspoeie,4781,haute
@@ -1309,6 +1368,7 @@ annee,caisse,retraites,fiabilite
 2070,crpnpac,43231,haute
 2070,enim,35235,haute
 2070,erafp,4209855,haute
+2070,fonction_publique_etat,2020549,haute
 2070,fonction_publique_etat_civile,1355911,haute
 2070,fonction_publique_etat_militaire,681787,haute
 2070,fspoeie,4387,haute

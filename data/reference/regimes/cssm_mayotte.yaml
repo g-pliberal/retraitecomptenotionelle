@@ -1202,8 +1202,8 @@ caisse:
     Le gouvernement, par ordonnance et décret ; ses règles rejoignent celles
     du régime général, génération après génération.
   fait: >-
-    {retraites} retraités en {annee}, parmi les 6 840 bénéficiaires de
-    prestations vieillesse de la CSSM (Sénat, avis n° 609).
+    {retraites} bénéficiaires d'une pension en {annee}, parmi les 6 894
+    bénéficiaires de prestations vieillesse de la CSSM.
   textes:
     - {reference: "décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", id: LEGIARTI000006770150}
     - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", id: LEGIARTI000033155436}

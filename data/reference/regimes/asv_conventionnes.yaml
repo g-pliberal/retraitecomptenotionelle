@@ -1122,7 +1122,7 @@ caisse:
     Le gouvernement, par décret : le n° 72-968 du 27 octobre 1972 fixe les
     points et la cotisation.
   fait: >-
-    Ses allocataires montent vite : {retraites_premiere_annee} en
+    Ses médecins retraités montent vite : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}, à cotisants presque égaux.
   textes:
     - {reference: "décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation", id: LEGIARTI000054168410}

@@ -6770,8 +6770,8 @@ referents:
     publication: non_public
     documentation:
       - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3565.pdf
-      - https://www.info-retraite.fr/portail-info/files/live/sites/PortailInformationnel/files/images/PDF/Rapport/UNION-RETRAITE_RA-2023_BD.pdf
-      - https://www.info-retraite.fr/portail-info/sites/PortailInformationnel/home/mon-estimation-retraite.html
+      - https://www.cor-retraites.fr/sites/default/files/2024-09/Doc%2003_Rapport%20d%27activit%C3%A9%20Union%20Retraite.pdf
+      - https://www.info-retraite.fr/portail-info/services/mon-estimation-retraite
     licence: sans objet
     usage: resultats_publies
     confronte: [scenario_1]
@@ -6831,8 +6831,8 @@ referents:
     lu_dans:
       - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3565.pdf
       - https://www.cor-retraites.fr/sites/default/files/2021-01/Audition%20COR%20-%20pr%C3%A9sentation%20St%C3%A9phane%20Bonnet.pdf
-      - https://www.info-retraite.fr/portail-info/files/live/sites/PortailInformationnel/files/images/PDF/Rapport/UNION-RETRAITE_RA-2023_BD.pdf
-      - https://www.info-retraite.fr/portail-info/sites/PortailInformationnel/home/mon-estimation-retraite.html
+      - https://www.cor-retraites.fr/sites/default/files/2024-09/Doc%2003_Rapport%20d%27activit%C3%A9%20Union%20Retraite.pdf
+      - https://www.info-retraite.fr/portail-info/services/mon-estimation-retraite
       - https://www.force-ouvriere.fr/agirc-arrco-un-nouveau-simulateur-base-sur-les-donnees-reelles?lang=fr
     note: >-
       Le document n° 4 du COR (séance du 6 juillet 2016, doc-3565) est la

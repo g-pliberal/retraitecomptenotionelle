@@ -656,7 +656,9 @@ caisse:
   decide: >-
     Son conseil, élu par les affiliés, propose les règles ; l'État les fixe
     par décret.
-  fait: La plus nombreuse des dix caisses de libéraux.
+  fait: >-
+    La plus nombreuse des dix caisses de libéraux, hors micro-entrepreneurs ; avec
+    eux, la Cipav passe devant.
   textes:
     - {reference: "décret n° 84-143 du 22 février 1984, article 2 : le régime complémentaire des auxiliaires médicaux", id: LEGIARTI000006766332}
     - {reference: "décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143 récrit", id: JORFARTI000054153756}

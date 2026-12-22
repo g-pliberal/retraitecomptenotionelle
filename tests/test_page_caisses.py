@@ -65,8 +65,10 @@ def test_les_effectifs_sont_ceux_du_cor_en_2024(caisses):
     assert caisses["cnav"]["retraites"] == 14830231
     assert caisses["mines"]["cotisants"] == 765
     assert caisses["mines"]["retraites"] == 89513
-    # La fonction publique d'État : civils (1 641 776) et militaires (387 735).
-    assert caisses["fpe"]["retraites"] == 1641776 + 387735
+    # La fonction publique d'État : l'« Ensemble » du COR, « sans double
+    # comptes », et non la somme des civils (1 641 776) et des militaires
+    # (387 735), qui compte deux fois qui touche les deux pensions.
+    assert caisses["fpe"]["retraites"] == 2005100
 
 
 def test_le_financement_est_celui_de_2023_regroupe_en_six_postes(caisses):
@@ -357,7 +359,7 @@ def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
     assert caisses["cnracl"]["demographie"]["annees"][0] == 2023
     fpe = caisses["fpe"]["demographie"]
     assert fpe["annees"][0] == 2015
-    assert fpe["retraites"][fpe["annees"].index(2024)] == 1641776 + 387735
+    assert fpe["retraites"][fpe["annees"].index(2024)] == 2005100
     for ident, caisse in caisses.items():
         d = caisse["demographie"]
         if d is None:  # un régime sans effectif publié
@@ -398,7 +400,8 @@ def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
         if c.ident in UNE_SEULE_ANNEE:
             assert "Une seule année relevée" in _texte(fiche), c.ident
             continue
-        assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
+        titre = re.search(r"(\w+(?: \w+)*) et (\w+(?: et \w+)?), de \d{4} à \d{4}", fiche)
+        assert "<svg" in fiche and titre, c.ident
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -632,7 +635,8 @@ def test_chaque_fiche_a_reserves_trace_leur_courbe():
     _, corps = rendre("/caisses")
     for c in CAISSES:
         fiche = _fiche(corps, c.ident)
-        assert ("Réserves, de " in fiche) == bool(c.reserves), c.ident
+        # La RAFP n'a que fin 2025, hors des tableaux annuels du COR.
+        assert ("Réserves, de " in fiche) == (bool(c.reserves) and c.ident != "rafp"), c.ident
 
 
 # Ce que chaque fiche affirme, le texte qui le dit (7 décembre 2026) : la règle
@@ -917,7 +921,7 @@ def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
     # SEITA, mai 2026 : 6 131 bénéficiaires en 2025, aucun cotisant ; l'État
     # paie, au programme 195 de son budget.
     seita = _texte(_fiche(corps, "seita")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "6 131 retraités en 2025" in seita
+    assert "6 131 bénéficiaires en 2025" in seita
     assert "programme 195" in seita
     regies = _texte(_fiche(corps, "regies_ferroviaires_outre_mer"))
     assert "Cnav" in regies
@@ -929,9 +933,9 @@ def test_la_bulle_d_un_petit_regime_compte_ses_retraites_un_a_un():
     # éthiopien : « 0 k » les effaçait.
     _, corps = rendre("/caisses")
     carte = corps[corps.index('class="carte-des-caisses"'):]
-    for ident, effectif in (("comedie_francaise", "448 retraités"),
-                            ("chemin_fer_franco_ethiopien", "2 retraités"),
-                            ("seita", "6 k retraités")):
+    for ident, effectif in (("comedie_francaise", "448 bénéficiaires"),
+                            ("chemin_fer_franco_ethiopien", "2 bénéficiaires"),
+                            ("seita", "6 k bénéficiaires")):
         bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
         bulle = _texte(bulle[:bulle.index("</a>")]).replace("\u00a0", " ").replace("\u202f", " ")
         assert effectif in bulle, (ident, bulle)
@@ -944,7 +948,7 @@ def test_le_graphique_d_un_petit_regime_compte_en_personnes():
     # et 2025 au rapport à la Commission des comptes.
     _, corps = rendre("/caisses")
     fiche = _texte(_fiche(corps, "chemin_fer_franco_ethiopien"))
-    assert "Retraités (personnes)" in fiche
+    assert "Bénéficiaires (personnes)" in fiche
     assert "2023 0 4 2024 0 3 2025 0 2" in fiche
 
 
@@ -966,16 +970,17 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         "cafat_nouvelle_caledonie": ("CAFAT", {2023: (76_253, 40_862),
                                                2024: (64_488, 41_790),
                                                2025: (63_574, 42_748)}),
-        # CSSM, au 31 décembre 2024 (Sénat, avis n° 609) : pas de cotisants.
-        "cssm_mayotte": ("CSSM", {2024: (None, 3_525)}),
+        # CSSM, rapport d'activité 2024, p. 36 : « dont 3 579 retraités de
+        # droits propre et de pension de réversion » ; pas de cotisants.
+        "cssm_mayotte": ("CSSM", {2024: (None, 3_579)}),
         # L'ASV des médecins, au 1er juillet (CARMF, rapports du directeur
-        # 2022 et 2023, rapport d'activité 2024) : cotisants, les médecins
-        # conventionnés de secteur 1 et 2 ; retraités, les médecins qui ont
-        # leur allocation ASV et les conjoints qui en ont la réversion
-        # (2024 : 89 735 + 33 027 ; 91 553 + 22 551).
-        "asv_conventionnes": ("CARMF", {2022: (92_020 + 30_935, 83_840 + 21_478),
-                                        2023: (90_535 + 31_854, 87_859 + 22_004),
-                                        2024: (89_735 + 33_027, 91_553 + 22_551)}),
+        # 2022 et 2023, rapports d'activité 2024 et 2025) : cotisants, les
+        # médecins conventionnés de secteur 1 et 2 ; retraités, les seuls
+        # médecins, sans les conjoints survivants (2025 : 23 015).
+        "asv_conventionnes": ("CARMF", {2022: (92_020 + 30_935, 83_840),
+                                        2023: (90_535 + 31_854, 87_859),
+                                        2024: (89_735 + 33_027, 91_553),
+                                        2025: (90_261 + 34_461, 94_862)}),
         # La CPS de Polynésie, tranches A et B, au rapport public annuel 2021
         # du COSR de Polynésie française (source CPS 2021) : « Cotisants » et
         # « Retraite + Réversion » du tableau de la tranche A (p. 28), et du
@@ -1057,21 +1062,21 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
     # rapport l'écrit 1,49.
     cafat = _texte(_fiche(corps, "cafat_nouvelle_caledonie")).replace("\u00a0", " ") \
         .replace("\u202f", " ")
-    assert "1,5 cotisant pour un retraité" in cafat
-    assert "63 574 cotisants, 42 748 retraités en 2025" in cafat
+    assert "1,5 cotisant pour un pensionné" in cafat
+    assert "63 574 cotisants, 42 748 pensionnés en 2025" in cafat
     assert "87 millions d'euros de réserves fin 2025" in cafat
     # Le RAAP, 2024 : 47 440 cotisants pour 25 554 prestataires, 1,9 ; 824
     # millions de réserves, 312 mois de prestations.
     raap = _texte(_fiche(corps, "ircec_raap")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "1,9 cotisant pour un retraité" in raap
+    assert "1,9 cotisant pour un bénéficiaire" in raap
     assert "824 millions d'euros de réserves fin 2024, soit 312 mois de pensions" in raap
     assert "Sofia" in raap
-    # L'ASV des médecins, au 1er juillet 2024 : 122 762 cotisants pour
-    # 114 104 allocataires, 1,1 ; sans réserves comptées.
+    # L'ASV des médecins, au 1er juillet 2025 : 124 722 cotisants pour
+    # 94 862 médecins retraités, 1,3 ; sans réserves comptées.
     asv = _texte(_fiche(corps, "asv_conventionnes")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "1,1 cotisant pour un retraité" in asv
-    assert "122 762 cotisants, 114 104 retraités en 2024" in asv
-    assert "rapport d'activité 2024 de la CARMF" in asv
+    assert "1,3 cotisant pour un retraité" in asv
+    assert "124 722 cotisants, 94 862 retraités en 2025" in asv
+    assert "rapports d'activité 2024 et 2025 de la CARMF" in asv
     # La CPS de Polynésie, fin 2020 (COSR, rapport 2021) : tranche A, 77 178
     # cotisants pour 34 613 pensionnés, 2,2 ; tranche B, 37 024 pour 13 954,
     # 2,7 (le rapport l'écrit 2,65). Le rapport est de 2021 : la fiche le dit,
@@ -1080,8 +1085,8 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
             "cps_polynesie": ("77 178", "34 613", "2,2"),
             "cps_polynesie_tranche_b": ("37 024", "13 954", "2,7")}.items():
         cps = _texte(_fiche(corps, ident)).replace("\u00a0", " ").replace("\u202f", " ")
-        assert f"{cotisants} cotisants, {retraites} retraités en 2020" in cps, ident
-        assert f"{rapport} cotisants pour un retraité" in cps, ident
+        assert f"{cotisants} cotisants, {retraites} bénéficiaires en 2020" in cps, ident
+        assert f"{rapport} cotisants pour un bénéficiaire" in cps, ident
         assert "COSR" in cps and "Source cherchée" in cps, ident
 
 
@@ -1096,7 +1101,7 @@ def test_la_fiche_sans_cotisants_publies_le_dit_et_nomme_la_source_cherchee():
         assert "aucun cotisant" not in fiche, ident
         assert "Infinity" not in fiche and "NaN" not in fiche and "null" not in fiche, ident
     cssm = _texte(_fiche(corps, "cssm_mayotte")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "3 525 retraités en 2024" in cssm
+    assert "3 579 bénéficiaires en 2024" in cssm
 
 
 # -- Les complémentaires que compte la DREES (7 décembre 2026) ----------------
@@ -1239,8 +1244,8 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
     # Les buralistes : 25 078 cotisants pour 37 696 pensionnés, un pour 1,5.
     tabac = _texte(_fiche(corps, "gerants_debits_tabac")).replace(" ", " ") \
         .replace(" ", " ")
-    assert "cotisant pour 1,5 retraités" in tabac
-    assert "25 078 cotisants, 37 696 retraités en 2022" in tabac
+    assert "cotisant pour 1,5 pensionnés" in tabac
+    assert "25 078 cotisants, 37 696 pensionnés en 2022" in tabac
     assert "projet annuel de performances" in tabac
     # Ils quittent la liste des régimes sans fiche.
     autres = _autres(corps)
@@ -1343,8 +1348,8 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
             assert "Source cherchée" in fiche, ident
     # Wallis-et-Futuna : 2 395 salariés déclarés pour 951 retraités, 2,5.
     wallis = net(_fiche(corps, "wallis_et_futuna"))
-    assert "2 395 cotisants, 951 retraités en 2025" in wallis
-    assert "2,5 cotisants pour un retraité" in wallis and "IEOM" in wallis
+    assert "2 395 emplois déclarés, 951 retraités en 2025" in wallis
+    assert "2,5 emplois déclarés pour un retraité" in wallis and "IEOM" in wallis
     # Les points de l'Agirc-Arrco et de l'Ircantec ont leurs réserves : la
     # fiche ne dit pas « Aucune réserve » d'un régime qui verse dans leur pot.
     for ident in ("arrco_cultes", "carcom", "regimes_professionnels_integres",
@@ -1417,11 +1422,11 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
             assert "ne sont pas publiés à part" in fiche, ident
     # La CANSSM, fin 2021 : 72 cotisants pour 568 pensions, un pour 7,9.
     canssm = net(_fiche(corps, "canssm_personnel"))
-    assert "72 cotisants, 568 retraités en 2021" in canssm
-    assert "cotisant pour 7,9 retraités" in canssm and "Caisse des dépôts" in canssm
+    assert "72 cotisants, 568 pensions en 2021" in canssm
+    assert "cotisant pour 7,9 pensions" in canssm and "Caisse des dépôts" in canssm
     # Les parlementaires, fin 2025 : 2 672 pensionnés, pour 925 sièges.
     elus = net(_fiche(corps, "assemblees_parlementaires"))
-    assert "2 672 retraités en 2025" in elus
+    assert "2 672 pensionnés en 2025" in elus
     assert "1 926" in elus and "746" in elus and "577 députés" in elus
     # Les micro-entrepreneurs : 2,914 millions inscrits fin 2024 (Urssaf).
     assert "2,9 millions" in net(_fiche(corps, "micro_entrepreneurs"))

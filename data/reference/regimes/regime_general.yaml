@@ -543,10 +543,12 @@ caisse:
     heures au Smic, quatre au plus par an. Le chômage, la maladie ou la
     maternité en donnent aussi.
   calcul: >-
-    Pension = salaire moyen de vos 25 meilleures années × 50 % × (vos
-    trimestres ÷ les trimestres exigés pour votre année de naissance). Le
-    salaire compte jusqu'au plafond de la Sécurité sociale. S'il vous manque
-    des trimestres, une décote s'ajoute, sauf si vous partez à 67 ans.
+    Pension = salaire moyen de vos 25 meilleures années × 50 % × (vos trimestres ÷
+    les trimestres exigés pour votre année de naissance). Depuis septembre 2026,
+    on en retient 24 pour le parent d'un enfant et 23 à partir de deux, si des
+    trimestres lui sont comptés pour eux. Le salaire compte jusqu'au plafond de la
+    Sécurité sociale. S'il vous manque des trimestres, une décote s'ajoute, sauf
+    si vous partez à 67 ans.
   decide: >-
     Le Parlement fixe les règles et l'âge ; le gouvernement revalorise les
     pensions chaque 1er janvier.
@@ -559,3 +561,4 @@ caisse:
     - {reference: "code de la sécurité sociale, R. 351-29 : les meilleures années, sous le plafond", id: LEGIARTI000053335651}
     - {reference: "code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote", id: LEGIARTI000051289852}
     - {reference: "code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés", id: LEGIARTI000051289018}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}

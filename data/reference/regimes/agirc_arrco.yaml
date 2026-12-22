@@ -154,11 +154,13 @@ caisse:
   calcul: >-
     Pension annuelle = vos points × la valeur du point. Les syndicats et le
     patronat fixent le prix et la valeur du point chaque automne.
-  decide: Les syndicats et le patronat seuls, par accord. L'État n'y décide rien.
+  decide: >-
+    Les syndicats et le patronat négocient ses règles par accord ; les ministres
+    rendent cet accord obligatoire pour tous, par arrêté.
   fait: >-
     Ses règles l'obligent à garder au moins six mois de pensions en réserve.
     Elle n'a aucune dette.
   textes:
     - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire", id: LEGIARTI000047452643}
-    - {reference: "arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié", id: null}
+    - {reference: "arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié", id: JORFTEXT000036847920}
     - {reference: "accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans", id: null}

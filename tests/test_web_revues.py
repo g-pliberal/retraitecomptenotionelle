@@ -92,7 +92,7 @@ def test_le_jargon_du_relecteur_porte_sa_definition():
 
     accueil = rendre("/", {})[1]
     assert {"trimestres", "décote", "surcote", "taux plein", "répartition",
-            "25 meilleures années"} <= termes(accueil)
+            "23 à 25 meilleures années"} <= termes(accueil)
     cout = rendre("/cout", {})[1]
     # Coût s'ouvre sans « répartition » ni « comptes notionnels » depuis le 16
     # novembre 2026 (action 189, étape 2) ; Cas types dit son réglage annuel

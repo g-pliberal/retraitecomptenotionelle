@@ -791,9 +791,10 @@ caisse:
     Des années d'assurance : trente-huit années pleines donnent le taux entier
     depuis 2023, au prorata en deçà.
   calcul: >-
-    Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois
-    des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par
-    trimestre manquant, jusqu'à 65 ans.
+    Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois des
+    240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par trimestre
+    manquant, jusqu'à 65 ans. Par approximation, le simulateur prend les dix
+    meilleures années.
   argent: >-
     Les cotisations, deux tiers pour l'employeur et un tiers pour le salarié :
     23,53 % du salaire sous le plafond depuis 2023.
@@ -801,7 +802,7 @@ caisse:
     L'assemblée de la Polynésie française, par loi du pays ; le conseil des
     ministres fixe chaque année le taux et le plafond.
   fait: >-
-    Ses retraités ont plus que doublé, de {retraites_premiere_annee} en
+    Ses bénéficiaires ont plus que doublé, de {retraites_premiere_annee} en
     {premiere_annee} à {retraites} en {annee}, pour {cotisants_premiere_annee}
     puis {cotisants} cotisants.
   textes:

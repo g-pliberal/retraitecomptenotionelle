@@ -43,12 +43,13 @@ def _colonne(lettres: str) -> int:
 
 
 def feuilles(donnees: bytes, noms: tuple[str, ...] | None = None,
-             ) -> dict[str, dict[tuple[int, int], float | str]]:
+             *, booleens: bool = False) -> dict[str, dict[tuple[int, int], float | str]]:
     """Grilles du classeur, par nom de feuille.
 
     Chaque grille associe un couple ``(ligne, colonne)``, en indices commençant
     à zéro, à la valeur de la cellule — un ``float`` pour un nombre, une ``str``
-    pour un texte. Les cellules vides sont absentes.
+    pour un texte. Les cellules vides sont absentes, et les booléens aussi, à
+    moins que ``booleens`` ne les demande.
 
     ``noms`` restreint la lecture à ces feuilles, celles du classeur qui n'en
     sont pas étant absentes du résultat : les deux classeurs de l'EACR portent
@@ -91,6 +92,8 @@ def feuilles(donnees: bytes, noms: tuple[str, ...] | None = None,
                 position = (int(reference.group(2)) - 1, _colonne(reference.group(1)))
                 if cellule.get("t") == "s":
                     grille[position] = chaines[int(valeur.text)]
+                elif booleens and cellule.get("t") == "b":
+                    grille[position] = valeur.text == "1"
                 elif cellule.get("t") in (None, "n"):
                     grille[position] = float(valeur.text)
             grilles[nom] = grille

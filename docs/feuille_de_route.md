@@ -8467,16 +8467,17 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 8 décembre 2026.** La page « Les caisses » (`caisses/`) a
-une fiche pour chacun des 89 régimes qui servent des pensions, écrite dans
-le bloc `caisse` du régime : vingt du COR, dix sections de la CNAVPL, six de
-la Commission des comptes, treize que compte leur caisse, le PAP, leur
-gouvernement, l'IEOM, la Caisse des dépôts ou les assemblées, deux de la
-DREES, trente-huit sans effectif publié à part (`effectifs_manquent`). La
-liste des régimes sans fiche a disparu. Le budget de lecture, à 880 mots,
-suit les fiches (Gilles, 8 décembre : « on garde le contenu »). Reste : les
-séries des fiches à une année ; la pension moyenne. Note :
-`193/2026-12-08-une-fiche-par-regime-derniers.md`.
+**Reprise, au 22 décembre 2026.** La page « Les caisses » (`caisses/`) a une
+fiche pour chacun des 89 régimes qui servent des pensions, écrite dans le bloc
+`caisse` du régime. Leurs phrases fausses sont corrigées, chacune contre sa
+source ; `tests/test_phrases_des_fiches.py` les garde. Lire `docs/definitions.md`
+avant d'ajouter un chiffre. Reste, dans l'ordre :
+mettre en tête de chaque fiche l'effectif observé le plus récent, au lieu de la
+projection du COR de juin 2024 (la courbe des clercs de notaire monte en 2024
+alors que leur régime est fermé) ; revoir le titre de la page, qui compte des
+fiches et non des régimes ; compléter les séries des fiches à une seule année ;
+ajouter la pension moyenne. Note :
+`193/2026-12-22-les-phrases-fausses-des-fiches.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

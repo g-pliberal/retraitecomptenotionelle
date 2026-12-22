@@ -789,8 +789,9 @@ export const GLOSSAIRE = Object.freeze({
     + "exigée, ou à l'âge où la décote s'annule quelle que soit la durée.",
   "salaire de référence":
     "Le salaire sur lequel le système actuel calcule la pension : la "
-    + "moyenne des 25 meilleures années au régime général, le dernier "
-    + "traitement dans la fonction publique.",
+    + "moyenne des 25 meilleures années au régime général (24 pour le "
+    + "parent d'un enfant, 23 à partir de deux, depuis septembre 2026), le "
+    + "dernier traitement dans la fonction publique.",
   "table de conversion":
     "La table qui dit combien d'années il reste à vivre, en moyenne, à un "
     + "retraité de votre génération à l'âge du départ. Unisexe : la même "

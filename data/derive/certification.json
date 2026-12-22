@@ -1,5 +1,5 @@
 {
- "dernier_passage_le": "2026-12-05",
+ "dernier_passage_le": "2026-12-22",
  "series": {
   "age_annulation_decote": {
    "ajoutees": 0,
@@ -10,7 +10,7 @@
    "niveau": "haute",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote",
    "valeurs": 77,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "age_conjoncturel_depart": {
    "ajoutees": 0,
@@ -65,7 +65,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation",
    "valeurs": 79,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "allocation_supplementaire_cnav": {
    "ajoutees": 0,
@@ -299,15 +299,26 @@
    "verifiee_le": "2026-11-21"
   },
   "comptes_complementaires": {
-   "ajoutees": 1617,
+   "ajoutees": 0,
    "colonne": "part_pib",
    "corrigees": 0,
    "empreinte": "888c0b4455c7bf58",
-   "identiques": 0,
+   "identiques": 1617,
    "niveau": "haute",
    "source": "COR, compléments du rapport annuel de juin 2024, projections détaillées par régime",
    "valeurs": 1617,
-   "verifiee_le": "2026-11-07"
+   "verifiee_le": "2026-12-22"
+  },
+  "comptes_regimes": {
+   "ajoutees": 0,
+   "colonne": "montant_md",
+   "corrigees": 0,
+   "empreinte": "55ecc49145c54aed",
+   "identiques": 2684,
+   "niveau": "haute",
+   "source": "COR, compléments du rapport annuel de juin 2024, projections détaillées par régime",
+   "valeurs": 2684,
+   "verifiee_le": "2026-12-22"
   },
   "comptes_retraite": {
    "ajoutees": 0,
@@ -356,13 +367,13 @@
   "cotisants_regimes": {
    "ajoutees": 0,
    "colonne": "cotisants",
-   "corrigees": 47,
+   "corrigees": 0,
    "empreinte": "5642724ff04e9126",
-   "identiques": 1101,
+   "identiques": 1148,
    "niveau": "haute",
    "source": "COR, compléments du rapport annuel de juin 2024, projections détaillées par régime",
    "valeurs": 1148,
-   "verifiee_le": "2026-10-13"
+   "verifiee_le": "2026-12-22"
   },
   "courbe_taux_sans_risque": {
    "ajoutees": 30,
@@ -571,7 +582,7 @@
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 305,
-   "verifiee_le": "2026-09-20"
+   "verifiee_le": "2026-12-22"
   },
   "duree_assurance_generations": {
    "ajoutees": 0,
@@ -752,13 +763,13 @@
   "effectifs_retraites": {
    "ajoutees": 0,
    "colonne": "effectifs",
-   "corrigees": 0,
-   "empreinte": "16f187a2309d5b1b",
-   "identiques": 334,
+   "corrigees": 1,
+   "empreinte": "dc9a3c4062a29d8e",
+   "identiques": 333,
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 334,
-   "verifiee_le": "2026-09-20"
+   "verifiee_le": "2026-12-22"
   },
   "employeur_public_chemins_fer_secondaires": {
    "ajoutees": 0,
@@ -769,7 +780,7 @@
    "niveau": "certifiee",
    "source": "fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et n° 91-227, n° 91-613, article 12",
    "valeurs": 38,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "employeur_public_chemins_fer_secondaires_avant_1955": {
    "ajoutees": 0,
@@ -780,7 +791,7 @@
    "niveau": "haute",
    "source": "fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, article 7, loi du 18 novembre 1942, article 6, ordonnance du 29 novembre 1944, article 8 (l'État « au moins » 1 %)",
    "valeurs": 32,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "employeur_public_cnracl_gestionnaire": {
    "ajoutees": 0,
@@ -967,7 +978,7 @@
    "niveau": "haute",
    "source": "dérivée des quotients INED de Vallin et Meslé",
    "valeurs": 28,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "esperances_projetees": {
    "ajoutees": 0,
@@ -1333,26 +1344,26 @@
    "verifiee_le": "2026-10-04"
   },
   "minimum_contributif_liquidants": {
-   "ajoutees": 12,
+   "ajoutees": 0,
    "colonne": "part",
    "corrigees": 0,
    "empreinte": "758941d6119bc8b6",
-   "identiques": 38,
+   "identiques": 50,
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 50,
-   "verifiee_le": "2026-10-11"
+   "verifiee_le": "2026-12-22"
   },
   "minimum_contributif_montant": {
-   "ajoutees": 35,
+   "ajoutees": 0,
    "colonne": "montant",
    "corrigees": 0,
    "empreinte": "e3b2f2b708d6706d",
-   "identiques": 0,
+   "identiques": 35,
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 35,
-   "verifiee_le": "2026-10-11"
+   "verifiee_le": "2026-12-22"
   },
   "minimum_garanti_indice": {
    "ajoutees": 0,
@@ -1517,7 +1528,7 @@
    "niveau": "haute",
    "source": "COR, compléments du rapport annuel de juin 2024, masses de pensions de droit direct et de droit dérivé",
    "valeurs": 61,
-   "verifiee_le": "2026-10-05"
+   "verifiee_le": "2026-12-22"
   },
   "pension_minimum_avant_1983_cnav": {
    "ajoutees": 0,
@@ -2103,15 +2114,15 @@
    "verifiee_le": "2026-11-03"
   },
   "retraites_regimes": {
-   "ajoutees": 1284,
+   "ajoutees": 56,
    "colonne": "retraites",
    "corrigees": 0,
-   "empreinte": "4768571bcc1cece7",
-   "identiques": 0,
+   "empreinte": "90214de3cccbe961",
+   "identiques": 1284,
    "niveau": "haute",
    "source": "COR, compléments du rapport annuel de juin 2024, projections détaillées par régime",
-   "valeurs": 1284,
-   "verifiee_le": "2026-10-05"
+   "valeurs": 1340,
+   "verifiee_le": "2026-12-22"
   },
   "revenus_non_salaries": {
    "ajoutees": 78,
@@ -2276,7 +2287,7 @@
    "niveau": "haute",
    "source": "COR, compléments du rapport annuel de juin 2024, projections détaillées par régime",
    "valeurs": 930,
-   "verifiee_le": "2026-10-05"
+   "verifiee_le": "2026-12-22"
   },
   "structure_ressources_retraite": {
    "ajoutees": 0,
@@ -2298,7 +2309,7 @@
    "niveau": "haute",
    "source": "la série du régime général du dépôt, que les cultes portent faute d'un barème propre",
    "valeurs": 192,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "taux_cotisation_annuels": {
    "ajoutees": 0,
@@ -2353,7 +2364,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21",
    "valeurs": 36,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "taux_cotisation_mayotte_montee": {
    "ajoutees": 0,
@@ -2364,7 +2375,7 @@
    "niveau": "estimee",
    "source": "présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)",
    "valeurs": 60,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "taux_cotisation_mayotte_notice": {
    "ajoutees": 0,
@@ -2375,7 +2386,7 @@
    "niveau": "moyenne",
    "source": "DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)",
    "valeurs": 4,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "taux_cotisation_mayotte_presume": {
    "ajoutees": 0,
@@ -2419,7 +2430,7 @@
    "niveau": "certifiee",
    "source": "DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
    "valeurs": 132,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "taux_cotisation_saint_pierre_et_miquelon_analyse": {
    "ajoutees": 0,
@@ -2430,7 +2441,7 @@
    "niveau": "haute",
    "source": "DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
    "valeurs": 28,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "taux_moyens_agirc_arrco": {
    "ajoutees": 90,
@@ -2727,7 +2738,7 @@
    "niveau": "haute",
    "source": "OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026",
    "valeurs": 29,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "valeurs_point_independants": {
    "ajoutees": 0,
@@ -2760,7 +2771,7 @@
    "niveau": "haute",
    "source": "Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026",
    "valeurs": 23,
-   "verifiee_le": "2026-12-05"
+   "verifiee_le": "2026-12-22"
   },
   "valeurs_point_msa": {
    "ajoutees": 1,

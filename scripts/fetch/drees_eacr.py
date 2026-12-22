@@ -28,9 +28,12 @@ UN MÊME COUPLE, PLUSIEURS MILLÉSIMES
 -------------------------------------
 La DREES empile les campagnes : l'effectif de la MSA en 2014 est publié par
 l'EACR 2014 puis corrigé par l'EACR 2015, et les deux lignes coexistent dans le
-classeur. On retient la plus RÉCENTE, au millésime lu dans le libellé de la
-source — c'est la valeur corrigée. Les désaccords sont minces : nuls pour la
-moitié des couples, et 2,5 % au pire.
+classeur. On retient celle que la DREES marque elle-même, colonne
+``PlusRécent`` : c'est la valeur corrigée. L'année lue dans le libellé de la
+source, qu'on suivait jusqu'au 22 décembre 2026, manquait la révision du
+FSPOEIE pour 2019 (« FSPOEIE_rétro20 » : 66 573, et non 66 616), la seule
+valeur que la règle change. Les désaccords sont minces : nuls pour la moitié
+des couples, et 2,5 % au pire.
 
 LE MINIMUM CONTRIBUTIF DES NOUVEAUX RETRAITÉS
 ---------------------------------------------
@@ -171,7 +174,7 @@ def classeur_portant(telecharges: list[tuple[str, bytes]], feuille: str,
 @functools.lru_cache(maxsize=4)
 def _grille(contenu: bytes, feuille: str) -> dict[tuple[int, int], float | str]:
     """La feuille, lue une fois pour toutes les grandeurs qu'on y prend."""
-    return feuilles(contenu, (feuille,))[feuille]
+    return feuilles(contenu, (feuille,), booleens=True)[feuille]
 
 
 def _millesime(source: str) -> int:
@@ -190,7 +193,8 @@ def _lignes(grille: dict[tuple[int, int], float | str]):
 def lire_cadrage(contenu: bytes, champ: str = CHAMP,
                  mesure: str = "effectifs", sexe: str = "Ensemble",
                  ) -> tuple[dict[str, str], dict[str, dict[str, float]]]:
-    """Une grandeur du cadrage, par caisse et par année, millésime le plus récent.
+    """Une grandeur du cadrage, par caisse et par année, à la campagne que
+    la DREES marque comme la plus récente.
 
     Rend deux tables : le libellé de chaque caisse, et la grandeur demandée
     indexée par année. Les caisses sont désignées par leur CODE et non par leur
@@ -206,26 +210,21 @@ def lire_cadrage(contenu: bytes, champ: str = CHAMP,
     lit l'une des trois modalités de la feuille, « Ensemble » par défaut.
     """
     libelles: dict[str, str] = {}
-    # (code, année) -> (millésime de la campagne, libellé de la source, effectif)
-    retenues: dict[tuple[str, int], tuple[int, str, float]] = {}
+    effectifs: dict[str, dict[str, float]] = {}
     for cellule in _lignes(_grille(contenu, FEUILLE)):
         if cellule.get("Champ") != champ or cellule.get("Sexe") != sexe:
             continue
         if any(cellule.get(nom) != "Ensemble" for nom in TOTALISEES if nom != "Sexe"):
             continue
         effectif = cellule.get(mesure)
-        if not isinstance(effectif, float) or effectif <= 0:
+        if (not cellule.get("PlusRécent") or not isinstance(effectif, float)
+                or effectif <= 0):
             continue
-        code, annee = str(cellule["CC"]), int(cellule["Année"])
-        source = str(cellule.get("Source") or "")
-        rang = (_millesime(source), source, effectif)
-        if rang[:2] > retenues.get((code, annee), (-1, ""))[:2]:
-            retenues[(code, annee)] = rang
+        code, annee = str(cellule["CC"]), str(int(cellule["Année"]))
+        if annee in effectifs.get(code, {}):
+            raise ValueError(f"{FEUILLE} : deux campagnes marquées pour {code}, {annee}")
+        effectifs.setdefault(code, {})[annee] = effectif
         libelles[code] = str(cellule["Caisse"])
-
-    effectifs: dict[str, dict[str, float]] = {}
-    for (code, annee), (_, _, effectif) in sorted(retenues.items()):
-        effectifs.setdefault(code, {})[str(annee)] = effectif
     return libelles, effectifs
 
 

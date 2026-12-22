@@ -152,7 +152,12 @@ caisse:
   decide: Un établissement public, l'ERAFP, sous la tutelle de l'État.
   fait: >-
     Le seul régime public obligatoire qui place l'argent de ses cotisants :
-    {part.placements_et_divers} € sur 100 de ses recettes viennent des
-    placements.
+    {part.placements_et_divers} € sur 100 de ses recettes venaient des placements
+    en {annee_financement}.
+  sans_rapport: >-
+    Pas de rapport ici : le COR compte d'un côté tous les agents qui ont cotisé au
+    moins une fois, de l'autre les rentes et les capitaux versés dans l'année. En
+    2025, 4,4 millions d'agents ont cotisé, et 659 774 rentes étaient en paiement
+    (rapport 2025 de l'ERAFP).
   textes:
     - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points", id: JORFTEXT000000803653}

@@ -1216,8 +1216,8 @@ caisse:
   calcul: Pension selon le salaire et la durée, avec ses règles propres.
   decide: Le gouvernement, avec un conseil d'administration de la profession.
   fait: >-
-    Un régime spécial qui vit de ses cotisations : {part.cotisations} € sur
-    100.
+    Un régime spécial qui vit de ses cotisations : {part.cotisations} € sur 100 en
+    {annee_financement}.
   textes:
     - {reference: "loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", id: JORFTEXT000000717193}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}

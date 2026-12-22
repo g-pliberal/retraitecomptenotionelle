@@ -27,11 +27,14 @@
 #    complémentaire (`cnbf_complementaire`). Dans `comptes_complementaires.csv`,
 #    qui suit le classeur du COR, `cnbf` est la caisse entière.
 # 3. La complémentaire agricole est en valeur comptable (astérisque du COR).
-# 4. Hors champ : le FRR (20,7 Md€, `reserves_retraite.csv`) et les régimes en
-#    capitalisation (RAFP, 53,6 Md€ en valeur de marché ; régime de la CAVP),
-#    au tableau 2.4.
+# 4. LA RAFP (`erafp`, groupe `capitalisation`) est hors du tableau et de son
+#    total : ses 53,6 Md€, en valeur de marché, sont au tableau 2.4 et au
+#    rapport 2025 de l'ERAFP (p. 4). Ils provisionnent ses engagements. La
+#    ligne ne sert qu'à sa fiche (22 décembre 2026, action 193).
+# 5. Hors champ : le FRR (20,7 Md€, `reserves_retraite.csv`) et le régime en
+#    capitalisation de la CAVP, au tableau 2.4.
 #
-# Les groupes somment aux sous-totaux du tableau — 5,3, 15,7 et 202,9 Md€ —,
+# Les trois autres groupes somment aux sous-totaux du tableau — 5,3, 15,7 et 202,9 Md€ —,
 # et leur total, 223,9 Md€, au total de `reserves_retraite.csv`
 # (`tests/test_integration_complementaires.py`).
 annee,regime,groupe,poste,montant_md,mois_prestations,fiabilite
@@ -48,3 +51,4 @@ annee,regime,groupe,poste,montant_md,mois_prestations,fiabilite
 2025,cnbf_complementaire,complementaires,reserves,2.2,85,haute
 2025,crpnpac,complementaires,reserves,5.1,70,haute
 2025,msa_exploitants_complementaire,complementaires,reserves,0.4,4,haute
+2025,erafp,capitalisation,reserves,53.6,,haute

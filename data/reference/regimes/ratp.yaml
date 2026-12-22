@@ -41,6 +41,9 @@ caisse:
   mode: trimestres
   droits: Des trimestres de service.
   calcul: Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).
+  argent: >-
+    Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses
+    comptes, et l'État la rembourse.
   decide: Le gouvernement, par décret.
   fait: >-
     Fermée aux embauchés depuis septembre 2023 : ils cotisent au régime général

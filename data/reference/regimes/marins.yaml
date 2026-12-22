@@ -637,7 +637,8 @@ caisse:
     Pension calculée sur un salaire forfaitaire, selon la catégorie du marin,
     et la durée de navigation.
   decide: Le gouvernement.
-  fait: L'État paie {part.etat} € sur 100.
+  fait: >-
+    L'État a payé {part.etat} € sur 100 en {annee_financement}.
   textes:
     - {reference: "code des transports, L. 5551-1 : les marins affiliés", id: LEGIARTI000042175295}
     - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie", id: JORFTEXT000000512335}
