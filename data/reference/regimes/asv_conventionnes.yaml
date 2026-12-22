@@ -837,7 +837,12 @@ cotisation:
     cotisation_forfaitaire_annee: 2026
     points_par_trimestre_valide: 6.75
     points_ajustement_par_forfait: 18
-    points_ajustement_maximum: 9
+    points_ajustement_maximum: 9.5
+    notes: >-
+      « dans la limite de 9,5 points par an » d'ajustement, au lieu de
+      neuf, pour les cotisations des périodes courant depuis le 1er janvier
+      2026 (décret n° 2011-1644, art. 3, rédaction du décret n° 2026-1179,
+      art. 8 et 14, LEGIARTI000055271401), depuis le 22 décembre 2026.
 servi:
   - du: 1972-01-01
     au: 1990-01-01
@@ -922,7 +927,8 @@ servi:
       fois la cotisation d'ajustement divisée par le forfait, neuf au
       plus. Le rapport est le même sur la part du médecin et sur le total,
       puisque les caisses paient deux fois chacune des deux. La calculette
-      de la CARMF le vérifie en 2026 : 28,25 points à 10 000 € de revenu,
+      de la CARMF le vérifiait en septembre 2026, avant que le décret
+      n° 2026-1179 ne porte le plafond de 2026 à 9,5 : 28,25 points à 10 000 € de revenu,
       33,02 à 48 060 €, 35,76 à 70 000 €, 36 au-delà. En 2012 l'ajustement
       à 0,25 % n'ouvre qu'un point environ. VALEUR DE SERVICE : « s'agissant des points liquidés à
       compter du 1er janvier 2011 : […] 13 euros à compter du second
@@ -1105,10 +1111,10 @@ caisse:
   mode: points
   droits: >-
     Des points : 27 par an pour la part forfaitaire de la cotisation, jusqu'à
-    neuf de plus pour sa part proportionnelle.
+    9,5 de plus pour sa part proportionnelle, neuf avant 2026.
   calcul: >-
-    Pension = points × valeur du point, 11,71 € en 2025, gelée par décret
-    depuis 2024.
+    Pension = points × valeur du point, 11,82 € depuis 2025 pour un départ
+    depuis 2017, fixée par décret.
   argent: >-
     Les cotisations des médecins ; l'assurance maladie paie les deux tiers de
     celle des médecins de secteur 1 (rapport d'activité 2024 de la CARMF).

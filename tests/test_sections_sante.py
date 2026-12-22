@@ -1257,12 +1257,16 @@ def test_la_dispense_de_la_carmf_retire_2_270_euros_a_la_medecin_de_26_ans(
     le modèle servait 44 511,19 €, est depuis le 14 novembre 2026 à la valeur
     de service de 2026 portée aux prix, et non plus à celle de 2025 (1,75 % de
     hausse en 2026) : 44 511,19 / 1,0175 = 43 745,64 € au coefficient 1,21,
-    soit, à 1,2025 (ligne 18) : 43 745,64 / 1,21 × 1,2025 = 43 474,49 €."""
+    soit, à 1,2025 (ligne 18) : 43 745,64 / 1,21 × 1,2025 = 43 474,49 €.
+    Depuis le 22 décembre 2026, le plafond d'ajustement de 2026 est de 9,5
+    points (décret n° 2026-1179, article 8) : quarante et une années au
+    plafond, 41 × 36,5 = 1 496,5 points et non plus 41 × 36 = 1 476, soit
+    43 474,49 × 1 496,5 / 1 476 = 44 078,30 €."""
     pensions = debuts_a_la_carmf["2001-01-01|26"]
     assert "cotisations revalorisées 948,513 €" in pensions["carmf_complementaire"]["detail"]
     assert 53_368.40 - pensions["carmf_complementaire"]["montant"] == pytest.approx(
         2_270.09, abs=0.005)
-    assert pensions["asv_conventionnes"]["montant"] == pytest.approx(43_474.49, abs=0.005)
+    assert pensions["asv_conventionnes"]["montant"] == pytest.approx(44_078.30, abs=0.005)
     assert pensions["cnavpl"]["montant"] == pytest.approx(31_726.78, abs=0.005)
 
 
@@ -1493,7 +1497,10 @@ def test_l_exemption_de_la_carmf_retire_300_euros_a_la_medecin_de_76_ans(
     La base et l'ASV, que l'article ne vise pas, ne bougent pas. L'ASV, que
     le modèle servait 22 383,12 €, est depuis le 14 novembre 2026 à la valeur
     de service de 2026 portée aux prix, et non plus à celle de 2025 (1,75 % de
-    hausse en 2026) : 22 383,12 / 1,0175 = 21 998,15 €."""
+    hausse en 2026) : 22 383,12 / 1,0175 = 21 998,15 €. Depuis le 22 décembre
+    2026, le plafond d'ajustement de 2026 est de 9,5 points (décret
+    n° 2026-1179, article 8) : un demi-point de plus en 2026, un quart au
+    semestre de 2027, 0,75 × 12,02685 × 1,30 = 11,73 €, 22 009,87 €."""
     pensions = departs_passe_75_ans["1951-01-01|76.5"]
     # Depuis le 20 novembre 2026, toutes les années jusqu'en 2026 sont en
     # points : rien ne reste au rendement, le semestre exempté de 2027, seul
@@ -1503,7 +1510,7 @@ def test_l_exemption_de_la_carmf_retire_300_euros_a_la_medecin_de_76_ans(
     assert "cotisations revalorisées" not in pensions["carmf_complementaire"]["detail"]
     assert 24_855.19 - pensions["carmf_complementaire"]["montant"] == pytest.approx(
         300.22, abs=0.005)
-    assert pensions["asv_conventionnes"]["montant"] == pytest.approx(21_998.15, abs=0.005)
+    assert pensions["asv_conventionnes"]["montant"] == pytest.approx(22_009.87, abs=0.005)
     # La base date ses vingt-trois trimestres de surcote (R. 643-8, depuis le
     # 23 novembre 2026) : huit, d'octobre 2021 à septembre 2023, à 0,75 %, et
     # quinze à 1,25 %, × 1,2475 et non plus × 1,2875 : 18 281,12 × 1,2475 /

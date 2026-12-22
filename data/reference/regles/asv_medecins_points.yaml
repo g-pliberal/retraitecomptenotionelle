@@ -5,8 +5,8 @@ intitule: >-
   que les caisses d'assurance maladie paient aux deux tiers, un nombre fixe de points par
   année cotisée — 37,52 avant juillet 1972, 30,16 jusqu'en 1993, 27 depuis —, au prorata
   des trimestres ; depuis 2012, une cotisation d'ajustement proportionnelle au revenu lui
-  en ajoute neuf au plus par an ; la prestation vaut les points multipliés par une valeur
-  de service qui dépend, depuis 2006, de l'année d'acquisition et de l'année de
+  en ajoute neuf au plus par an, 9,5 depuis 2026 ; la prestation vaut les points
+  multipliés par une valeur de service qui dépend, depuis 2006, de l'année d'acquisition et de l'année de
   liquidation, après au moins un an d'exercice conventionné.
 domaine: points
 regimes: [asv_conventionnes]
@@ -459,6 +459,14 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000052567960, article: "décret n° 2011-1644, article 2, rédaction du décret n° 2025-1076", en_vigueur: 2025-11-14, citation: "aux cotisations et aux prestations dues au titre des périodes courant à compter du 1er janvier 2026"}
+  - id: LEGIARTI000055271401
+    article: décret n° 2011-1644, article 3, rédaction du décret n° 2026-1179 (articles 8 et 14)
+    en_vigueur: 2026-12-17
+    lu_le: 2026-12-22
+    citation: >-
+      « s'appliquent aux cotisations dues au titre des périodes courant à compter du 1er
+      janvier 2026 » ; « dans la limite de 9,5 points par an » : le plafond que porte la
+      fiche asv_medecins_ajustement, version decret_de_2026
   - id: LEGIARTI000054168407
     article: décret n° 72-968, article 1er, rédaction du décret n° 2026-418
     en_vigueur: 2026-07-01
@@ -500,7 +508,8 @@ versions:
     ajustement: >-
       « 4 % à compter de l'exercice 2026 », « aux cotisations et aux prestations dues au
       titre des périodes courant à compter du 1er janvier 2026 » (article 2, rédaction du
-      décret n° 2025-1076)
+      décret n° 2025-1076) ; « dans la limite de 9,5 points par an » d'ajustement au lieu
+      de neuf, pour les mêmes périodes (article 3, rédaction du décret n° 2026-1179)
     conditions: >-
       depuis le 1er juillet 2026 (décret n° 2026-418), les prestations « sont attribuées
       aux médecins ayant exercé, pendant au moins un an, leur activité professionnelle

@@ -1265,12 +1265,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 43562.88865492046,
+    "pension_annuelle": 43570.07970898296,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,224.61 points × valeur de service 12.02685 € × coefficient de majoration 1.0250",
-      "montant": 15096.400412314362,
+      "detail": "1,225.19 points × valeur de service 12.02685 € × coefficient de majoration 1.0250",
+      "montant": 15103.59146637686,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -5477,12 +5477,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 56304.61333025672,
+    "pension_annuelle": 56307.57448650671,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,348.41 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
-      "montant": 19165.686745883522,
+      "detail": "1,348.62 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
+      "montant": 19168.64790213352,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -7368,12 +7368,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 126299.5826642016,
+    "pension_annuelle": 126903.3949902409,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,476.00 points × valeur de service 24.494187 € × coefficient de majoration 1.2025",
-      "montant": 43474.48747482941,
+      "detail": "1,496.50 points × valeur de service 24.494187 € × coefficient de majoration 1.2025",
+      "montant": 44078.29980086871,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -11337,12 +11337,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 64266.28387809933,
+    "pension_annuelle": 64278.010056849336,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,406.99 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
-      "montant": 21998.148155371877,
+      "detail": "1,407.74 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
+      "montant": 22009.874334121876,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -12691,12 +12691,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 56805.657027904614,
+    "pension_annuelle": 56809.802646654614,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,356.66 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
-      "montant": 19282.948533383522,
+      "detail": "1,356.95 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
+      "montant": 19287.094152133523,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -12809,12 +12809,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 63380.59533728333,
+    "pension_annuelle": 63392.32151603333,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,391.91 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
-      "montant": 21762.373787971876,
+      "detail": "1,392.66 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
+      "montant": 21774.099966721875,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -14560,12 +14560,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 65069.83803533086,
+    "pension_annuelle": 65381.72701615325,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "972.00 points × valeur de service 19.21238 € × coefficient de majoration 1.2025",
-      "montant": 22456.006619212767,
+      "detail": "985.50 points × valeur de service 19.21238 € × coefficient de majoration 1.2025",
+      "montant": 22767.895600035168,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -20934,12 +20934,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 44431.04630579243,
+    "pension_annuelle": 44439.884787745556,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,233.61 points × valeur de service 12.02685 € × coefficient de majoration 1.0375",
-      "montant": 15392.80356824198,
+      "detail": "1,234.32 points × valeur de service 12.02685 € × coefficient de majoration 1.0375",
+      "montant": 15401.642050195103,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -20996,12 +20996,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 65936.14331167759,
+    "pension_annuelle": 66242.66810855463,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,008.00 points × valeur de service 18.881946 € × coefficient de majoration 1.2025",
-      "montant": 22887.184833486484,
+      "detail": "1,021.50 points × valeur de service 18.881946 € × coefficient de majoration 1.2025",
+      "montant": 23193.709630363534,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -21221,12 +21221,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 62634.0815210567,
+    "pension_annuelle": 62645.807699806704,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,376.83 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
-      "montant": 21526.599420571874,
+      "detail": "1,377.58 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
+      "montant": 21538.325599321877,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -22799,12 +22799,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45134.58268150639,
+    "pension_annuelle": 45143.00147650639,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,240.40 points × valeur de service 12.02685 € × coefficient de majoration 1.0500",
-      "montant": 15664.00445999459,
+      "detail": "1,241.07 points × valeur de service 12.02685 € × coefficient de majoration 1.0500",
+      "montant": 15672.423254994592,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -24409,12 +24409,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 41767.11253665421,
+    "pension_annuelle": 41772.59775540421,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,215.61 points × valeur de service 11.82 € × coefficient de majoration 1.0125",
-      "montant": 14548.111349028744,
+      "detail": "1,216.07 points × valeur de service 11.82 € × coefficient de majoration 1.0125",
+      "montant": 14553.596567778743,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },

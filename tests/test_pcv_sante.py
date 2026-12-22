@@ -125,6 +125,30 @@ def test_les_points_du_medecin_ne_changent_pas(simulateur):
         360.0 + 0.0024 * 40000, rel=1e-5)
 
 
+def test_le_medecin_a_neuf_points_et_demi_d_ajustement_depuis_2026(simulateur):
+    """Décret n° 2011-1644, article 3, rédaction du décret n° 2026-1179 (article
+    8), qui vaut, dit son article 14, pour les cotisations « dues au titre des
+    périodes courant à compter du 1er janvier 2026 » : « dans la limite de 9,5
+    points par an », neuf auparavant. À 100 000 € de revenu en 2026, 18 × 4 000
+    / 5 751 = 12,52 points d'ajustement, que le plafond ramène à 9,5 : 36,5
+    points pour l'année, au lieu de 36."""
+    catalogue = simulateur.catalogue["asv_conventionnes"]
+    assert catalogue.de_l_annee(2025)[0].points_ajustement_maximum == 9
+    assert catalogue.de_l_annee(2026)[0].points_ajustement_maximum == 9.5
+
+
+def test_la_sage_femme_paie_260_euros_en_2026_comme_en_2025(simulateur):
+    """Décret n° 2011-2002, article 1er, rédaction du décret n° 2026-1179
+    (articles 9 et 14) : « 780 euros pour les exercices 2015 à 2026 », dont le
+    tiers à la sage-femme, 260 € courants en 2026 comme en 2025, que le modèle
+    ne projette plus sur les prix de 2025 à 2026."""
+    catalogue = simulateur.catalogue["asv_sages_femmes"]
+    for annee in (2025, 2026):
+        periode = catalogue.de_l_annee(annee)[0]
+        assert periode.cotisation_forfaitaire_euros == pytest.approx(260.0), annee
+        assert periode.cotisation_forfaitaire_annee == annee
+
+
 def test_le_dentiste_compte_ses_points_au_plafond(simulateur):
     """Au-delà de cinq plafonds, 1,93 point d'ajustement depuis 2019 ; dix
     points de forfait par an."""

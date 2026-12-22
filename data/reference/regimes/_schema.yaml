@@ -1369,7 +1369,7 @@ champs_periode:
       champ multiplie la cotisation proportionnelle divisée par la cotisation
       forfaitaire, le second plafonne le résultat, par an. C'est l'ASV des
       médecins depuis 2012 — 18 fois l'ajustement sur le forfait, neuf points
-      au plus (décret n° 2011-1644, art. 3).
+      au plus, 9,5 depuis 2026 (décret n° 2011-1644, art. 3).
     defaut: null
 
   part_assurance_maladie_forfait:

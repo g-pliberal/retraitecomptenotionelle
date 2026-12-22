@@ -1049,14 +1049,11 @@ approximations:
 - version: [decret_2026_418]
   textes: décret n° 79-265, article 2, I, rédaction du 1er juillet 2026
   ecart: >-
-    Le taux de 2026 n'est pas trouvé à l'index JORF du dépôt : le décret n° 2025-1076
-    fixe celui de 2025 (12,50 %), et sa notice annonce, pour les libéraux, « les
-    modifications des taux de cotisation de retraite complémentaire issus de la réforme
-    de l'assiette » au 1er janvier 2026, et son article 14, « Pour l'année 2026 », ne
-    nomme que les médecins, les chirurgiens-dentistes et sages-femmes et les auxiliaires
-    médicaux (JORFARTI000052565558) : l'index ne porte pas de taux de 2026 pour la
-    CAVOM. Le modèle garde 12,5 %, que la page de la CAVOM donne pour 2026.
-  effet: non mesuré
+    Le décret n° 2026-1179 du 15 décembre 2026 (article 11, 2°, JORFARTI000055260101)
+    fixe pour 2026 le taux de 12,50 % et la valeur d'achat du point de 55,1390 €, que le
+    modèle sert. Après 2026, le taux de chaque année attend son décret : le modèle
+    reconduit 12,5 %.
+  effet: aucun en 2026 ; inconnu ensuite
 - version: [decret_2026_418]
   textes: >-
     décret n° 79-265, article 2, I, deuxième alinéa, rédaction du 1er juillet 2026, « Le

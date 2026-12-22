@@ -3,8 +3,8 @@ id: asv_medecins_ajustement
 intitule: >-
   ASV des médecins depuis 2012 : 27 points pour la cotisation forfaitaire, plus
   18 fois la cotisation d'ajustement divisée par le forfait — les deux tiers des 27
-  points —, arrondis au centième, neuf points au plus par an ; la cotisation
-  d'ajustement assise sur le revenu de l'avant-dernière année, dans la limite de cinq
+  points —, arrondis au centième, neuf points au plus par an, 9,5 depuis 2026 ; la
+  cotisation d'ajustement assise sur le revenu de l'avant-dernière année, dans la limite de cinq
   plafonds.
 domaine: points
 regimes: [asv_conventionnes]
@@ -59,7 +59,7 @@ versions:
   statut: lue
   textes:
   - id: LEGIARTI000024853554
-    article: décret n° 2011-1644 du 25 novembre 2011, article 3, rédaction unique
+    article: décret n° 2011-1644 du 25 novembre 2011, article 3, rédaction en vigueur jusqu'au 17 décembre 2026
     en_vigueur: 2012-01-01
     citation: >-
       « Le versement de la cotisation annuelle d'ajustement mentionnée à l'article 2
@@ -132,7 +132,7 @@ versions:
       à compter du 1er janvier 2012. »
   nee_de: LEGIARTI000024853554
   bornes:
-    revenu.annee: [2012-01-01, null]
+    revenu.annee: [2012-01-01, 2026-01-01]
   contenu:
     parametres:
       points_par_trimestre_valide: 6.75
@@ -145,8 +145,44 @@ versions:
       cotisation d'ajustement au taux de l'exercice, sur le revenu de l'avant-dernière
       année, dans la limite de cinq plafonds de l'exercice
   exemples: aucun trouvé
+- id: decret_de_2026
+  statut: lue
+  textes:
+  - id: LEGIARTI000055271401
+    article: >-
+      décret n° 2011-1644, article 3, rédaction du décret n° 2026-1179 du 15 décembre
+      2026 (article 8)
+    en_vigueur: 2026-12-17
+    lu_le: 2026-12-22
+    citation: >-
+      « Conformément à l'article 14 du décret n° 2026-1179 du 15 décembre 2026, ces
+      dispositions, dans leur rédaction résultant de l'article 8 du décret précité,
+      s'appliquent aux cotisations dues au titre des périodes courant à compter du 1er
+      janvier 2026. » ; « Le versement de la cotisation annuelle [...] ouvre droit à
+      l'attribution d'un nombre de points supplémentaires de retraite, dans la limite de
+      9,5 points par an » : le reste de l'article ne change pas
+  - id: JORFTEXT000055260043
+    article: décret n° 2026-1179 du 15 décembre 2026, articles 8 et 14
+    publie_le: 2026-12-16
+    lu_le: 2026-12-22
+    citation: >-
+      l'article 8 remplace, à l'article 3 du décret n° 2011-1644, « neuf » par « 9,5 » ;
+      l'article 14 l'applique aux cotisations des périodes courant depuis le 1er janvier
+      2026
+  nee_de: LEGIARTI000055271401
+  bornes:
+    revenu.annee: [2026-01-01, null]
+  contenu:
+    parametres:
+      points_par_trimestre_valide: 6.75
+      points_ajustement_par_forfait: 18
+      points_ajustement_maximum: 9.5
+    droit: >-
+      comme en 2012, sauf le plafond des points d'ajustement : 9,5 points au plus par an
+      au lieu de neuf, pour les exercices 2026 et suivants
+  exemples: aucun trouvé
 approximations:
-- version: [decret_de_2011]
+- version: [decret_de_2011, decret_de_2026]
   textes: >-
     décret n° 2011-1644, article 2, dans chacune de ses rédactions : « perçus la
     deuxième année précédant celle au titre de laquelle la cotisation est appelée » ;
@@ -156,7 +192,7 @@ approximations:
     Le modèle assied la cotisation d'ajustement sur le revenu de l'exercice même, le
     décret sur celui de l'avant-dernière année ; le plafond et le forfait sont ceux de
     l'exercice dans les deux cas. Un revenu qui croît donne au modèle des points de
-    trop, un revenu qui baisse des points de moins, sous le plafond de neuf points.
+    trop, un revenu qui baisse des points de moins, sous le plafond de 9,5 points.
     Cas posé à la main, exercice 2026, taux de 4 %, forfait total de 5 751 € (les 1 917
     € du médecin, un tiers) : revenu de 40 000 € en 2024 et de 42 000 € en 2026. Le
     décret : 18 × (4 % × 40 000) / 5 751 = 18 × 1 600 / 5 751 = 5,0078, 5,01 points.
@@ -178,7 +214,7 @@ approximations:
     0,2504 point de trop pour l'exercice (l'assiette seule), soit 0,2504 × 11,82 = 2,96 €
     de pension annuelle par exercice ainsi cotisé, à la valeur de service de 2025 des
     points liquidés depuis 2017 (décret n° 2011-1644, article 4, II, 3°).
-- version: [decret_de_2011]
+- version: [decret_de_2011, decret_de_2026]
   textes: >-
     décret n° 2011-1644, article 3 : « arrondi au centième le plus proche »
   ecart: >-
@@ -188,7 +224,7 @@ approximations:
   effet: >-
     au plus 0,005 × 11,82 = 0,06 € de pension annuelle par exercice ; dans le cas posé,
     0,0022 × 11,82 = 0,03 €.
-- version: [decret_de_2011]
+- version: [decret_de_2011, decret_de_2026]
   textes: >-
     décret n° 2011-1644, article 2, rédaction du 30 décembre 2012 : les deux premières
     années, « les mêmes bases forfaitaires que celle due au titre du deuxième alinéa de
@@ -203,7 +239,7 @@ approximations:
   effet: >-
     inconnu tant que le revenu forfaitaire n'est pas lu ; deux exercices au plus par
     carrière.
-- version: [decret_de_2011]
+- version: [decret_de_2011, decret_de_2026]
   textes: >-
     décret n° 2011-1644, article 1er : le forfait « revalorisé chaque année en fonction
     de l'évolution constatée du revenu moyen » depuis 2017
@@ -314,7 +350,7 @@ code:
     ajoute les points d'ajustement : 18 fois le rapport de la cotisation d'ajustement au
     forfait (`points_ajustement_par_forfait`), toutes deux comptées entières, la part de
     l'assurance maladie comprise (`PeriodeRegime.ajustement_total`), neuf points au plus
-    pour une année entière, à proportion de ses mois sinon
+    pour une année entière, 9,5 depuis 2026, à proportion de ses mois sinon
     (`points_ajustement_maximum`). Le forfait est celui que la période date
     (`cotisation_forfaitaire_euros`, `cotisation_forfaitaire_annee`), porté par les prix
     aux années qui n'en publient pas : de 2017 à 2024, celui de 2016. L'assiette est le

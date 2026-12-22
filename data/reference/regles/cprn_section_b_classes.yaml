@@ -439,6 +439,34 @@ versions:
       « ÂGE à la date de classement — COEFFICIENT de majoration à appliquer à la cotisation
       de base de classement » : « 25 ans 1,000 » […] « 34 ans 1,013 » […] « 65 ans 1,681 »
       […] « 95 ans et au-delà 0,519 »
+  - id: LEGIARTI000055271371
+    article: >-
+      décret n° 49-578, annexe 1, rédaction du décret n° 2026-1179 du 15 décembre 2026
+      (articles 2 et 14)
+    en_vigueur: 2026-12-17
+    lu_le: 2026-12-22
+    citation: >-
+      « s'appliquent aux cotisations dues au titre des périodes courant à compter du 1er
+      juillet 2026 » ; le tableau des coefficients par âge, inchangé de 25 à 95 ans ; «
+      Première prestation de serment antérieure au 1er janvier 2014 : En cas de montée de
+      classe, la cotisation globale de la nouvelle classe s'obtient en ajoutant à la
+      cotisation de la classe initiale la cotisation de base complémentaire correspondant à
+      l'augmentation de la classe sollicitée, multipliée par le coefficient de majoration
+      correspondant à l'âge du notaire à la date du changement de classe [...]. En cas de
+      baisse de classe, la cotisation globale de la nouvelle classe s'obtient en multipliant
+      la cotisation de la classe initiale par le rapport de la nouvelle classe sur la classe
+      initiale. A compter de 2029, les coefficients d'âge sont définitivement gelés à la
+      valeur appliquée en 2028. Première prestation de serment à compter du 1er janvier 2014
+      : La cotisation est égale au nombre de points de la classe multiplié par 115 % du coût
+      d'acquisition du point de la section B. » : les règles des statuts de 2013 et de
+      2017, que la fiche sert déjà, et que le décret écrit à nouveau
+  - id: JORFARTI000055260101
+    article: décret n° 2026-1179 du 15 décembre 2026, article 11, 1°
+    publie_le: 2026-12-16
+    lu_le: 2026-12-22
+    citation: >-
+      « Pour l'année 2026 [...] 1° Section professionnelle des notaires : - cotisation
+      forfaitaire de la section B classe 1 : 2 791,20 euros »
   - id: JORFARTI000054435995
     article: >-
       règlement d'assurance vieillesse complémentaire approuvé par l'arrêté du 10 juillet
@@ -513,6 +541,7 @@ versions:
       montee_par_an_des_assermentes_avant_2014: 1
       affectation_systematique_des: 2029
       coefficient_des_assermentes_depuis_2014: 1.15
+      coefficients_geles_a_leur_valeur_de: 2028
     table:
       fichier: legislation/cprn_coefficients_d_age_par_version.csv
       lignes:
@@ -520,12 +549,14 @@ versions:
       cle: age
       valeur: coefficient
     conditions: >-
-      depuis le 1er juillet 2026, l'annexe 1 du décret ne porte que le tableau des
-      coefficients par âge : les 115 % du notaire assermenté depuis 2014 ne sont plus écrits
-      dans aucun texte lu, et la caisse les applique (plaquette 2026, rapport d'activité
-      2025) ; la classe de l'exercice 2026, affectée au 1er janvier, l'a été sous l'article 9
-      des statuts de 2017, de même règle ; aucun décret ne fixe dans l'index JORF le montant
-      de 2026, 2 791,20 €, que la caisse appelle
+      du 1er juillet au 16 décembre 2026, l'annexe 1 du décret ne portait que le tableau des
+      coefficients par âge ; le décret n° 2026-1179 y écrit à nouveau, pour les cotisations
+      des périodes courant depuis le 1er juillet 2026, la montée et la baisse de classe du
+      notaire assermenté avant 2014, le gel des coefficients d'âge à leur valeur de 2028 et
+      les 115 % du notaire assermenté depuis 2014, que la caisse appliquait (plaquette 2026,
+      rapport d'activité 2025) ; la classe de l'exercice 2026, affectée au 1er janvier, l'a été sous l'article 9
+      des statuts de 2017, de même règle ; le montant de la classe 1 de 2026, 2 791,20 €, que
+      la caisse appelait, est celui que le décret n° 2026-1179 fixe (article 11)
   exemples:
   - cprn_plaquette_2026_classe_1
   - cprn_rapport_2025_point_b_2026
@@ -583,9 +614,7 @@ approximations:
   ecart: >-
     depuis le 1er juillet 2026, le décret écrit que le notaire « peut » cotiser en classe 1
     les six premières années : le modèle lit la classe 1 comme celle du débutant qui ne dit
-    rien, faute de connaître la pratique de la caisse et la classe de ses produits ; les 115 %
-    du notaire assermenté depuis 2014, que le décret n'écrit plus, restent appliqués comme
-    la caisse le fait en 2026
+    rien, faute de connaître la pratique de la caisse et la classe de ses produits
   effet: >-
     aucun sur les exemples de la caisse, qui appellent la classe 1 au débutant de 2026 :
     3 209,88 € pour 10 points
@@ -653,13 +682,10 @@ sources:
     soit 17,3864 €, que 2025 recoupe (17,5950 € pour + 1,2 %)
   a_relire:
   - >-
-    le décret qui fixe le montant de la classe 1 de 2026 : l'article 2 l'exige chaque année
-    depuis le 1er juillet 2026, le décret n° 2025-1076 ne fixe que 2025 pour les notaires, et
-    l'index JORF au 23 novembre 2026 n'en porte aucun ; la caisse appelle 2 791,20 €
-  - >-
     les 115 % des notaires assermentés depuis 2014 : écrits par l'annexe 1 des statuts de
-    2013 et de 2017, ils ne le sont plus dans le décret depuis le 1er juillet 2026, dont
-    l'annexe 1 ne porte que les coefficients par âge ; la caisse les applique en 2026
+    2013 et de 2017, puis par celle du décret depuis sa rédaction du décret n° 2026-1179,
+    pour les périodes courant depuis le 1er juillet 2026 ; ils manquaient au décret du 1er
+    juillet au 16 décembre 2026, quand la caisse les appliquait déjà
   - >-
     les bornes des classes depuis 2014 : le conseil d'administration les fixe en pourcentage
     des produits moyens du notariat, sans les publier ; la règle du huitième, écrite dès

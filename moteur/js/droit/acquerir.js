@@ -1586,8 +1586,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
               && periode.points_ajustement_par_forfait !== undefined
               && forfaitAnnuel > 0) {
             // Les points d'AJUSTEMENT de l'ASV des médecins : 18 fois la
-            // cotisation proportionnelle sur le forfait, neuf au plus
-            // (décret n° 2011-1644, art. 3). Ils suivent le revenu, là où
+            // cotisation proportionnelle sur le forfait, neuf au plus,
+            // 9,5 depuis 2026 (décret n° 2011-1644, art. 3). Ils suivent le revenu, là où
             // les 27 points du forfait ne suivent que la durée. Le rapport
             // est celui des cotisations TOTALES, part de l'assurance maladie
             // comprise (décret n° 2008-1044, art. 4).

@@ -178,6 +178,7 @@ cotisation:
       fiche le projette sur les prix depuis 2015, quand le texte le garde
       en euros.
   - du: 2025-01-01
+    au: 2026-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -194,6 +195,20 @@ cotisation:
       la limite de douze trimestres » avant 67 ans ; majoration de 10 %
       pour trois enfants (guide de l'assurance vieillesse des professions
       libérales, CNAVPL, 2025, p. 90-91).
+  - du: 2026-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.000000
+    part_assurance_maladie_forfait: 0.666667
+    cotisation_forfaitaire_euros: 260.00
+    cotisation_forfaitaire_annee: 2026
+    points_par_trimestre_valide: 4.5
+    notes: >-
+      « 780 euros pour les exercices 2015 à 2026 » (décret n° 2011-2002,
+      article 1er, rédaction du décret n° 2026-1179, art. 9 et 14,
+      LEGIARTI000055271410), dont le tiers à la sage-femme, 260 € courants
+      en 2026 comme en 2025, depuis le 22 décembre 2026 : jusque-là, les
+      260 € de 2025 étaient projetés sur les prix. Au-delà de 2026, aucun
+      texte : 260 € de 2026 sur les prix.
 servi:
   - du: 1984-01-01
     au: 2008-03-09

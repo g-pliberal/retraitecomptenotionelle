@@ -230,17 +230,19 @@ versions:
     conditions: aucune
   exemples: aucun trouvé
 - id: depuis_2026
-  statut: supposee
-  hypothese: >-
-    les taux de 2025, 11 % et 21 %, valent encore en 2026 et après : l'article 2 les
-    fait fixer « chaque année par décret », et l'index JORF, à jour du 6 novembre 2026,
-    n'a aucun décret qui les fixe pour 2026 ; l'article 14 du décret n° 2025-1076, «
-    Pour l'année 2026 », ne nomme que trois sections, et pas la Cipav ; la borne de
-    quatre plafonds, elle, est lue (« à compter de l'exercice 2025 »)
-  fiabilite: >-
-    moyenne : la borne de la seconde tranche est au texte ; les deux taux et le coût du
-    point de 2026 ne sont dans aucun texte lu
+  statut: lue
   textes:
+  - id: JORFARTI000055260101
+    article: décret n° 2026-1179 du 15 décembre 2026, article 11, 6° (l'année 2026)
+    publie_le: 2026-12-16
+    lu_le: 2026-12-22
+    citation: >-
+      « Pour l'année 2026, les cotisations aux régimes d'assurance vieillesse
+      complémentaire [...] sont déterminées selon les modalités suivantes : [...] 6°
+      Section professionnelle des professions libérales mentionnée au 11° de l'article
+      R. 641-1 du code de la sécurité sociale : - taux de la cotisation proportionnelle
+      de première tranche : 11 % ; - taux de la cotisation proportionnelle de la
+      deuxième tranche : 21 % ; - valeur d'achat du point : 47,40 euros. »
   - id: LEGIARTI000054168526
     article: >-
       décret n° 79-262, article 2, rédaction du décret n° 2026-418, en vigueur le 1er
@@ -285,8 +287,8 @@ versions:
       deuxieme_tranche: {assiette: tranche_1_4_pass, taux_cotisation_retraite: 0.21}
     droit: >-
       la première tranche jusqu'au plafond de l'année, la seconde d'un à quatre
-      plafonds, aux taux qu'un décret de l'année fixerait ; le modèle reconduit 11 % et
-      21 % ; les points, depuis le 1er juillet 2026, « arrondi[s] à la décimale la plus
+      plafonds, à 11 % et 21 % en 2026, taux que le modèle reconduit après 2026, faute
+      du décret de chaque année à venir ; les points, depuis le 1er juillet 2026, « arrondi[s] à la décimale la plus
       proche » au décret lui-même, comme aux statuts depuis 2023
     conditions: aucune
   exemples: aucun trouvé
@@ -294,69 +296,38 @@ approximations:
 - version: [exercice_2023, exercice_2024, exercice_2025, depuis_2026]
   textes: >-
     décret n° 79-262, article 2, III (rédactions de 2023 et du 1er juillet 2026) ;
-    décrets n° 2023-1351, 2024-1214 et 2025-1076 (valeur d'achat du point) ; statuts,
+    décrets n° 2023-1351, 2024-1214, 2025-1076 et 2026-1179 (valeur d'achat du point) ; statuts,
     article 3.3, III (arrêté du 20 mars 2023)
   ecart: >-
     Le texte achète des points : la cotisation de l'année divisée par le coût
-    d'acquisition du point au 1er janvier (45,30 € en 2023, 47,40 € en 2024 et 2025),
+    d'acquisition du point au 1er janvier (45,30 € en 2023, 47,40 € de 2024 à 2026),
     arrondie à la décimale, servis à la valeur de service de la liquidation, que le
     conseil d'administration fixe (article 5-2 depuis le 1er juillet 2026) et que le
-    Journal officiel ne publie pas. Le modèle ne compte pas de points : il revalorise
-    la cotisation par les prix jusqu'à la liquidation et la sert au rendement de
-    l'année de liquidation, 6,10 % depuis 2023 (`rendements_points.csv`). Les deux
-    s'accordent quand le coût du point suit les prix ; ils divergent quand il est
-    gelé, comme de 2024 à 2025. Cas posé : 150 000 € de revenu en 2025, cotisation
-    26 790,00 € ; liquidation en 2026. Le modèle : 26 790,00 × 1,0175 (ses prix de
-    2025 à 2026) × 0,061 = 1 662,79 € par an. Le texte : 26 790,00 / 47,40 = 565,19,
-    arrondi à 565,2 points, à la valeur de service que le rendement du modèle suppose,
-    0,061 × 47,40 = 2,8914 € : 565,2 × 2,8914 = 1 634,22 €. Le modèle sert 28,57 € par
-    an de trop pour cet exercice, 1,75 % : le coût du point de 2026 n'étant fixé par
-    aucun texte lu, l'écart tient à cette supposition.
+    Journal officiel ne publie pas. Le modèle compte ces points depuis le 20 novembre
+    2026, au coût de chaque année jusqu'en 2026 et à la valeur de service de la caisse
+    (`valeurs_point.csv`) ; les cotisations de 2027 et après, dont le coût du point n'est
+    pas publié, sont servies au rendement de l'année de liquidation. Cas posé : 150 000 €
+    de revenu en 2025, cotisation 26 790,00 € ; liquidation en 2026. 26 790,00 / 47,40 =
+    565,19 points, à 2,89 € : 1 633,40 € par an, que le texte arrondit à 565,2 points,
+    1 633,43 €.
   effet: >-
-    +28,57 € de pension annuelle pour l'exercice 2025 d'un revenu de 150 000 €, liquidé
-    en 2026, si la valeur de service de 2026 est 2,8914 € et le coût du point 47,40 € ;
-    calcul posé à la main, les prix du modèle lus par `coefficient_prix` (essai du 6
-    novembre 2026).
+    l'arrondi seul jusqu'à l'exercice 2026 (0,03 € dans le cas posé) ; ensuite, l'écart
+    entre la hausse du coût du point et celle des prix, inconnu
 - version: [depuis_2026]
   textes: >-
     décret n° 79-262, article 2, I : « fixé chaque année par décret » ; décret n°
-    2025-1076, article 14, qui ne nomme pas la Cipav
+    2026-1179, article 11, 6°, « Pour l'année 2026 »
   ecart: >-
-    Nul décret lu ne fixe les taux ni le coût du point de 2026 ; le modèle reconduit
-    11 % et 21 %. Ce n'est pas une erreur prouvée : aucun texte ne dit d'autres taux. Ce
-    que la reconduction engage, si 2026 reprenait les taux de 2023 et 2024, 9 % et 22 %,
-    au plafond de 2026, P = 4 005 × 12 = 48 060 €, et au coût du point de 2025, 47,40 €,
-    servi à 2,8914 € (0,061 × 47,40 : un euro de cotisation rend 0,061 € de pension).
-    L'écart de cotisation, celle du modèle moins celle de l'hypothèse, vaut 0,02 × R
-    jusqu'au plafond, 0,02 × P − 0,01 × (R − P) d'un à quatre plafonds, et −0,01 × 3 P
-    + 0,02 × P = −480,60 € au-delà. Il est le plus grand au plafond, 0,02 × 48 060 =
-    961,20 €, 961,20 / 47,40 = 20,2785 points, 961,20 × 0,061 = 58,63 € de pension
-    par an que le modèle servirait de trop ; nul à trois plafonds (0,02 × 48 060 = 0,01
-    × 96 120 : R = 144 180 €) ; le plus bas dès quatre plafonds (192 240 €), −480,60 €,
-    −10,1392 points, −480,60 × 0,061 = −29,32 € par an. Deux cas : à 40 000 €, 0,11 ×
-    40 000 = 4 400,00 € contre 0,09 × 40 000 = 3 600,00 €, 800,00 €, 16,8776 points,
-    800,00 × 0,061 = 48,80 € ; à 150 000 €, 0,11 × 48 060 + 0,21 × 101 940 = 26 694,00 €
-    contre 0,09 × 48 060 + 0,22 × 101 940 = 26 752,20 €, 58,20 € de moins, 1,2278
-    point, 58,20 × 0,061 = 3,55 € de moins. Les points arrondis à la décimale, comme le
-    veut le texte, déplacent chaque écart d'au plus 0,1 point, 0,29 € : à 40 000 €,
-    92,8 − 75,9 = 16,9 points, 48,86 € ; à 150 000 €, 563,2 − 564,4 = −1,2 point,
-    −3,47 € ; au plafond, 111,5 − 91,3 = 20,2 points, 58,41 € ; à quatre plafonds,
-    750,3 − 760,4 = −10,1 points, −29,20 €. Au propriétaire : le décret qui fixe les
-    paramètres de la Cipav pour 2026.
-  effet: >-
-    de −29,32 € (revenu de quatre plafonds et plus, 192 240 €) à +58,63 € (revenu égal
-    au plafond, 48 060 €) de pension annuelle par exercice 2026, nul à trois plafonds
-    (144 180 €), si les taux de 2026 étaient ceux de 2023 et 2024 (9 % et 22 %) ; 0 € si
-    la reconduction vaut ; à ±0,29 € près, les points arrondis à la décimale. Plafond de
-    2026 : 4 005 × 12 = 48 060 € (arrêté du 22 décembre 2025, JORFARTI000053143455).
+    Les taux de 2026 sont lus, 11 % et 21 % ; ceux de 2027 et des années suivantes
+    attendent leur décret, et le modèle reconduit ceux de 2026.
+  effet: aucun en 2026 ; inconnu ensuite
 - version: [exercice_2023, exercice_2024, exercice_2025, depuis_2026]
   textes: >-
     statuts, article 3.3, III (arrêté du 20 mars 2023) ; décret n° 79-262, article 2,
     III, rédaction du 1er juillet 2026
   ecart: >-
-    Les points sont arrondis « à la décimale la plus proche » ; le modèle, qui n'en
-    compte pas, ne l'arrondit pas : au plus 0,05 point par exercice, 0,05 × 2,8914 =
-    0,14 € de pension annuelle.
+    Les points sont arrondis « à la décimale la plus proche » ; le modèle ne
+    les arrondit pas : au plus 0,05 point par exercice, 0,05 × 2,89 = 0,14 € de pension annuelle.
   effet: au plus 0,14 € de pension annuelle par exercice, dans un sens ou dans l'autre
 - version: [exercice_2023, exercice_2024, exercice_2025, depuis_2026]
   textes: >-
@@ -413,18 +384,17 @@ effet: >-
   2024 : la fiche coupait la seconde tranche à trois. Lue au droit le 6 novembre 2026
   (action 130) : cinq versions sur l'année du revenu, les classes d'avant 2023,
   laissées à leur fiche, les exercices 2023, 2024 et 2025 de leurs décrets, et 2026,
-  supposé, que nul décret lu ne chiffre ; les deux tranches et leurs taux rendus par
-  les deux moteurs au centime ; aucune erreur ; le rendement au lieu du coût du point
-  (28,57 € par an de trop dans le cas posé) et les taux de 2026 déclarés, au
-  propriétaire.
+  du sien depuis le 22 décembre 2026 ; les deux tranches et leurs taux rendus par
+  les deux moteurs au centime ; aucune erreur. Les points de la caisse
+  remplacent le rendement depuis le 20 novembre 2026 (action 191).
 sources:
   lu_le: 2026-11-06
   prochaine_relecture: 2027-01-31
   a_relire:
   - Confronter à la calculette de la Cipav quand elle sera joignable.
   - >-
-    Le décret qui fixe pour 2026 les taux des deux tranches et le coût d'acquisition du
-    point de la Cipav, et celui de 2027 : remplacer la reconduction dès qu'un texte les
+    Le décret qui fixera pour 2027 les taux des deux tranches et le coût d'acquisition du
+    point de la Cipav : remplacer la reconduction dès qu'un texte les
     donne.
   lectures:
   - type: legifrance
