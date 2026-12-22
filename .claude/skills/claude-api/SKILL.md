@@ -47,7 +47,7 @@ session ou un agent, et ce qu'il coûte.
   11 novembre 2026, et l'effort : `high` pour
   Opus, Sonnet et Fable 5.2, par `modelSettings` et non par
   `CLAUDE_CODE_EFFORT_LEVEL`, qui passerait devant celui que déclarent les
-  agents) ; Opus 5.5 pour une étape qui écrit une règle du scénario 1, et
+  agents) ; Opus 5.6 pour une étape qui écrit une règle du scénario 1, et
   Fable 5.2 pour la relire avant publication (`CLAUDE.md`), depuis le
   21 novembre 2026 ; du 9 au 21 novembre, Fable 5.2 l'écrivait. Le détail
   est dans la note `2026-11-21-opus-ecrit-fable-relit.md` et les notes
