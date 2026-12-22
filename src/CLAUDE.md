@@ -62,9 +62,10 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   revalorisation servie et la garantie de population ; elle dit aussi que le
   retrait d'une paire n'attend plus sa relecture.
 - **Les temps tiennent à des mémoires** qu'il ne faut pas contourner :
-  `charger_yaml` (qui rend une copie), `charger_serie_annuelle` et la table
-  des quotients de mortalité, indexées sur la signature du fichier, partagées
-  et jamais modifiées ; le temps d'un calcul, les chargeurs marqués
+  `charger_yaml`, qui rend une copie et relit le fichier dont un octet
+  change ; `charger_serie_annuelle` et la table des quotients de mortalité,
+  indexées sur la date et la taille du fichier, partagées et jamais
+  modifiées ; le temps d'un calcul, les chargeurs marqués
   `une_fois_par_instantane` ne regardent le disque qu'une fois
   (`chargement.instantane`), un `stat` coûtant cher sous Windows ; les lois
   de mortalité calibrées, gardées dans

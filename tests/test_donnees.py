@@ -1303,10 +1303,31 @@ def test_l_inventaire_est_la_vue_des_fichiers_de_regimes():
     )
 
 
+def test_le_yaml_est_relu_a_taille_et_date_identiques(tmp_path):
+    import os
+
+    from retraite_notionnelle.donnees.chargement import charger_yaml
+
+    chemin = tmp_path / "effectifs.yaml"
+    chemin.write_bytes(b"valeurs: [14, 11]\n")
+    debut = chemin.stat()
+    charge = charger_yaml(chemin)
+    charge["valeurs"][0] = 50
+    assert charger_yaml(chemin) == {"valeurs": [14, 11]}
+
+    chemin.write_bytes(b"valeurs: [14, 12]\n")
+    os.utime(chemin, ns=(debut.st_atime_ns, debut.st_mtime_ns))
+    assert chemin.stat().st_size == debut.st_size
+    assert chemin.stat().st_mtime_ns == debut.st_mtime_ns
+    assert charger_yaml(chemin) == {"valeurs": [14, 12]}
+    chemin.unlink()
+    with pytest.raises(FileNotFoundError):
+        charger_yaml(chemin)
+
+
 def test_le_chargeur_refuse_une_ligne_d_inventaire_qui_ment(tmp_path):
     """Un régime calculé porte des périodes, un régime qui ne l'est pas n'en
     porte pas ; un champ inconnu dans la ligne serait perdu sans bruit."""
-    import os
     import shutil
 
     import yaml
@@ -1320,19 +1341,14 @@ def test_le_chargeur_refuse_une_ligne_d_inventaire_qui_ment(tmp_path):
         shutil.copy(source / nom, dossier / nom)
     assert [c.stem for c, _ in fichiers_de_regimes(tmp_path)] == ["avts", "ortf"]
     ortf = yaml.safe_load((source / "ortf.yaml").read_text(encoding="utf-8"))
-    for rang, (ecart, message) in enumerate((
+    for ecart, message in (
         ({"liquidation": []}, "porte des blocs de paramètres"),
         ({"inventaire": {**ortf["inventaire"], "couverture": "partiel"}}, "sans bloc de liquidation"),
         ({"inventaire": {**ortf["inventaire"], "manques": "x"}}, "champs inconnus"),
-    )):
+    ):
         chemin = dossier / "ortf.yaml"
         chemin.write_text(
             yaml.safe_dump({**ortf, **ecart}, allow_unicode=True), encoding="utf-8")
-        # `charger_yaml` reconnaît un fichier à sa date et à sa taille : le
-        # premier et le troisième font la même, et, écrits dans le même tic
-        # d'horloge de Windows, passeraient pour un seul fichier.
-        etat = chemin.stat()
-        os.utime(chemin, ns=(etat.st_atime_ns, etat.st_mtime_ns + rang * 10**9))
         with pytest.raises(ValueError, match=message):
             fichiers_de_regimes(tmp_path)
 

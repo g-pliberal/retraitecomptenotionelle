@@ -223,8 +223,9 @@ def instantane() -> Iterator[None]:
     """Le temps d'un calcul, les données sont celles de son début.
 
     Les chargeurs du disque se gardent sur la signature du fichier, sa date et
-    sa taille, pour relire une donnée modifiée sans qu'on ait à rien vider :
-    c'est un ``stat`` à chaque appel. Sous Windows, il coûte deux à trois cents
+    sa taille — ``charger_yaml``, sur ses octets —, pour relire une donnée
+    modifiée sans qu'on ait à rien vider : c'est un ``stat`` ou une lecture à
+    chaque appel. Sous Windows, un ``stat`` coûte deux à trois cents
     microsecondes, et la construction des carrières en faisait près de trois
     cent mille par coût agrégé, le tiers de son temps (feuille de route,
     action 135). Dans un instantané, un chargeur marqué
@@ -468,17 +469,16 @@ def valeur_par_generation(
 # change. `yaml.safe_load` ne le choisit jamais de lui-même.
 _LECTEUR = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
-# Les fiches de régimes pèsent 1,4 Mo de YAML, relus en entier à chaque
-# construction d'un contexte : c'était 1,5 s par simulation partie de zéro, et
-# l'essentiel des sept minutes de la suite de tests. On garde donc l'arbre
-# analysé, indexé par la signature du fichier (mtime et taille) pour qu'une
-# donnée modifiée soit relue sans qu'on ait à vider quoi que ce soit.
-# La valeur gardée est la forme `pickle` de l'arbre, et non l'arbre : la
-# recharger revient à en faire une copie neuve, trois fois plus vite que
-# `deepcopy` (1,0 ms contre 2,9 ms sur la plus grosse fiche). Un contenu que
-# `pickle` refuserait — il n'y en a pas, `safe_load` ne rend que des types
+# Les fiches de régimes pèsent 1,4 Mo de YAML : les analyser à chaque
+# construction d'un contexte coûtait 1,5 s par simulation partie de zéro. On
+# garde donc l'arbre analysé avec les octets dont il vient, une version par
+# fichier. Ce sont ces octets qui disent si le fichier a changé, et non sa date
+# et sa taille : deux écritures rapprochées peuvent les laisser identiques, et
+# la correction se perdait. L'arbre est gardé sous sa forme `pickle`, qui se
+# recharge en copie neuve trois fois plus vite que par `deepcopy` ; un contenu
+# que `pickle` refuserait — il n'y en a pas, `safe_load` ne rend que des types
 # simples — retombe sur `deepcopy`.
-_YAML_EN_CACHE: dict[tuple[str, int, int], bytes | dict] = {}
+_YAML_EN_CACHE: dict[Path, tuple[bytes, bytes | dict]] = {}
 
 #: Qui veut voir ce que le modèle lit de chaque YAML : ``scripts/lectures_du_modele.py``
 #: y substitue au dictionnaire rendu un dictionnaire qui note les champs lus
@@ -496,30 +496,23 @@ def _a_garder(contenu: dict) -> bytes | dict:
     try:
         return pickle.dumps(contenu, protocol=pickle.HIGHEST_PROTOCOL)
     except (pickle.PicklingError, TypeError, RecursionError):  # pragma: no cover
-        return contenu
+        return copy.deepcopy(contenu)
 
 
 def charger_yaml(chemin: Path) -> dict:
     """Lit un YAML, en mémorisant l'arbre analysé d'un appel à l'autre.
 
-    L'appelant reçoit une copie profonde, comme avant : le dictionnaire rendu
-    reste librement modifiable sans que la mémorisation en garde trace. La
-    copie coûte cent fois moins cher que l'analyse (4 ms contre 400 ms pour la
-    plus grosse fiche), et le cache se périme tout seul dès que le fichier
-    change sur le disque.
+    L'appelant reçoit une copie profonde : le dictionnaire rendu reste
+    librement modifiable sans que la mémorisation en garde trace. Un fichier
+    dont un octet change est relu, même à date et à taille égales.
     """
-    try:
-        etat = chemin.stat()
-        cle = (str(chemin), etat.st_mtime_ns, etat.st_size)
-    except OSError:  # pragma: no cover - le fichier manquant lèvera plus bas
-        cle = None
-    if cle is not None and cle in _YAML_EN_CACHE:
-        contenu = _copie(_YAML_EN_CACHE[cle])
+    brut = chemin.read_bytes()
+    garde = _YAML_EN_CACHE.get(chemin)
+    if garde is not None and brut == garde[0]:
+        contenu = _copie(garde[1])
     else:
-        with chemin.open(encoding="utf-8") as flux:
-            contenu = yaml.load(flux, Loader=_LECTEUR) or {}
-        if cle is not None:
-            _YAML_EN_CACHE[cle] = _a_garder(contenu)
+        contenu = yaml.load(brut.decode("utf-8"), Loader=_LECTEUR) or {}
+        _YAML_EN_CACHE[chemin] = (brut, _a_garder(contenu))
     return contenu if SUIVI is None else SUIVI(chemin, contenu)
 
 

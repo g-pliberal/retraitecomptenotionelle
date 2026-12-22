@@ -1563,6 +1563,17 @@ def test_des_donnees_d_ailleurs_ont_leur_paquet(donnees_d_ailleurs):
         1968.0, 1969.0, 66.25, 3]
 
 
+def test_le_paquet_des_donnees_copiees_lit_leur_vocabulaire(donnees_d_ailleurs):
+    fichier = donnees_d_ailleurs / "reference" / "vocabulaire" / "valeurs.yaml"
+    texte = fichier.read_text(encoding="utf-8")
+    assert texte.count("valeur: 15\n") == 1
+    fichier.write_text(texte.replace("valeur: 15\n", "valeur: 17\n"), encoding="utf-8")
+    def jour(paquet):
+        return json.loads(paquet)["presomptions"]["jour_de_naissance"]["valeur"]
+    assert jour(pont.paquet_des_donnees(donnees_d_ailleurs)) == 17
+    assert jour(pont.paquet_des_donnees()) == 15
+
+
 def test_le_paquet_de_donnees_d_ailleurs_ne_lit_rien_de_celles_du_depot(monkeypatch, tmp_path):
     """Bâti depuis des données d'ailleurs, le paquet ne lit rien de celles du
     dépôt : la fabrique y lit ce que sa racine désigne (``DONNEES``), et une

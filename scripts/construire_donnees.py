@@ -2266,20 +2266,25 @@ def _accords_internationaux() -> dict:
     return charger_accords_internationaux(DONNEES)
 
 
+def _dossier_vocabulaire() -> Path:
+    """Lire le vocabulaire dans le même jeu que les données du calcul."""
+    return DONNEES / "reference" / "vocabulaire"
+
+
 def _presomptions() -> dict:
     """Les présomptions du vocabulaire (docs/architecture.md, § 5.6) : ce que
     chacune dit et sa valeur. La chronologie du site en lit la valeur quand
     elle complète ce que la saisie ne dit pas, comme celle du Python la lit
     au vocabulaire."""
     return {nom: {"dit": presomption["dit"], "valeur": presomption["valeur"]}
-            for nom, presomption in sorted(vocabulaire.presomptions().items())}
+            for nom, presomption in sorted(vocabulaire.presomptions(_dossier_vocabulaire()).items())}
 
 
 def _sortes_d_evenement() -> dict:
     """Ce que chaque sorte d'événement appelle (docs/architecture.md, § 7.4) :
     ``liquider``, avec quel motif et quelle nature. L'échéancier du site le
     lit, comme celui du Python le lit au vocabulaire."""
-    sortes = vocabulaire.valeurs()["listes"]["sortes_d_evenement"]["valeurs"]
+    sortes = vocabulaire.valeurs(_dossier_vocabulaire())["listes"]["sortes_d_evenement"]["valeurs"]
     return {nom: {cle: sorte[cle] for cle in ("liquider", "motif", "nature") if cle in sorte}
             for nom, sorte in sorted(sortes.items())}
 
@@ -2288,7 +2293,7 @@ def _neutralisations() -> list[str]:
     """Ce qu'un calcul peut neutraliser (docs/architecture.md, § 4.8 et 6.4) :
     le contexte de la liquidation du site refuse le reste, comme celui du
     Python."""
-    return sorted(vocabulaire.liste("neutralisations"))
+    return sorted(vocabulaire.liste("neutralisations", _dossier_vocabulaire()))
 
 
 def _univers() -> list[dict]:

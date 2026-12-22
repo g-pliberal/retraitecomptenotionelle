@@ -1167,8 +1167,8 @@ def _charger(chemin: str, signature: tuple) -> Prelevements:
 def charger_prelevements(racine_donnees: Path) -> Prelevements:
     """Les profils de prélèvements hors retraite, mémorisés sur la signature.
 
-    Même convention que ``charger_yaml`` et ``charger_serie_annuelle`` : un
-    fichier modifié est relu sans qu'on ait à vider quoi que ce soit.
+    Même convention que ``charger_serie_annuelle`` : un fichier modifié est
+    relu sans qu'on ait à vider quoi que ce soit.
     """
     chemin = racine_donnees / "reference" / "legislation" / "prelevements_remuneration.yaml"
     try:
