@@ -37,7 +37,7 @@ from retraite_notionnelle.donnees.prelevements_historiques import (
     charger_prelevements_historiques, famille_de_la_fiche)
 from retraite_notionnelle.remuneration import (
     charger_prelevements, fiche_depuis_brut, profil_de_la_fiche, salaire_brut_depuis_net)
-from retraite_notionnelle.web.site import module
+from retraite_notionnelle.web.site import module, site
 
 from facade import Carriere, ConstructeurCompte, Simulateur
 
@@ -191,6 +191,54 @@ def test_l_indemnite_journaliere_est_celle_de_la_profession(
     assert lignes.get("indemnites_journalieres", 0.0) == pytest.approx(attendue, abs=0.01)
 
 
+# Le décret n° 2026-1179 du 15 décembre 2026, article 1er : « le taux : "0,30 %"
+# est remplacé par le taux : "0,40 %" » ; son article 14 l'applique « aux
+# cotisations dues au titre des périodes courant, à compter du 1er janvier 2027 ».
+
+
+@pytest.mark.parametrize("statut, annee, revenu, attendue", [
+    ("profession_liberale", 2026, 60_000.0, 180.0),
+    ("profession_liberale", 2027, 60_000.0, 240.0),
+    ("medecin_liberal", 2027, 60_000.0, 240.0),
+    ("artisan", 2027, 60_000.0, 300.0),
+    ("commercant", 2027, 60_000.0, 300.0),
+    ("avocat", 2027, 60_000.0, 0.0)])
+def test_l_indemnite_journaliere_des_liberaux_passe_a_0_40_pour_cent_en_2027(
+        simulateur, statut, annee, revenu, attendue):
+    lignes = [ligne.salarie for ligne in _fiche(simulateur, statut, annee, revenu).lignes
+              if ligne.code == "indemnites_journalieres"]
+    assert len(lignes) <= 1
+    assert sum(lignes) == pytest.approx(attendue, abs=0.01)
+
+
+def test_l_indemnite_de_2027_s_arrete_a_trois_plafonds(simulateur):
+    """Le décret de 2026 ne change que le taux : l'assiette reste « trois fois
+    ce même plafond »."""
+    plafond = simulateur.macro.plafond_securite_sociale(2027)
+    lignes = {ligne.code: ligne.salarie for ligne in
+              _fiche(simulateur, "expert_comptable", 2027, 5 * plafond).lignes}
+    assert lignes["indemnites_journalieres"] == pytest.approx(0.004 * 3 * plafond, abs=0.01)
+
+
+def test_le_net_de_2027_ne_compte_la_hausse_de_l_indemnite_qu_une_fois(simulateur):
+    """Le cycle de vie part de la fiche de l'année de la ligne et y remet les
+    prélèvements de l'histoire : la hausse de 2027 est dans l'une et dans
+    l'autre, et le net d'un libéral ne la perd qu'une fois. Il est celui de sa
+    fiche, en 2026 comme après."""
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le cycle de vie ne se lit pas ici")
+    portage = module("carriere")
+    carriere = portage.Carriere({
+        "annee_naissance": 1975, "sexe": "H", "age_liquidation": 57, "jour_naissance": 15,
+        "lignes": [portage.AnneeCarriere({"annee": annee, "affiliation": "medecin_liberal",
+                                          "trimestres_valides": 4, "revenu": 60_000.0})
+                   for annee in range(2010, 2032)]})
+    nets = module("cycle-de-vie").revenus_nets(site().contexte.simulateur(), carriere)
+    for annee in range(2026, 2030):
+        fiche = _fiche(simulateur, "medecin_liberal", annee, 60_000.0, annee_entree=2010)
+        assert nets[annee] == pytest.approx(fiche.net, abs=0.01), annee
+
+
 @pytest.mark.parametrize("statut", ("artisan", "commercant", "profession_liberale",
                                     "medecin_liberal", "avocat"))
 def test_la_fiche_de_l_annee_courante_preleve_ce_que_l_histoire_refait(
@@ -229,7 +277,8 @@ def test_la_fiche_de_l_annee_courante_preleve_ce_que_l_histoire_refait(
 CAS = (("avocat", 2026, 60_000.0), ("avocat", 2026, 250_000.0), ("avocat", 2010, 60_000.0),
        ("avocat", 2016, 30_000.0), ("profession_liberale", 2022, 27_000.0),
        ("profession_liberale", 2022, 60_000.0), ("profession_liberale", 1990, 40_000.0),
-       ("profession_liberale", 2026, 60_000.0), ("agent_general_assurance", 2026, 60_000.0),
+       ("profession_liberale", 2026, 60_000.0), ("profession_liberale", 2027, 60_000.0),
+       ("agent_general_assurance", 2026, 60_000.0),
        ("notaire", 2026, 60_000.0), ("medecin_liberal", 2026, 90_000.0),
        ("medecin_liberal", 1990, 50_000.0), ("pharmacien", 1980, 40_000.0),
        ("expert_comptable", 2026, 50_000.0), ("veterinaire", 2026, 50_000.0),

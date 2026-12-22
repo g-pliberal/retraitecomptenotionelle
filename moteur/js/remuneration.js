@@ -400,11 +400,17 @@ export class ProfilRemuneration {
 
   /**
    * Ce poste est-il dû à ce revenu, pour cet assuré ? `annee`, celle de la
-   * fiche, que `depuis` borne : la complémentaire santé, depuis 2016.
+   * fiche, que `depuis` et `jusqu_en` bornent : la complémentaire santé, depuis
+   * 2016 ; l'indemnité journalière des libéraux, à un taux jusqu'en 2026, à un
+   * autre depuis 2027.
    */
   static du(poste, brut, plafondAnnuel, cadre, famille = null, annee = null) {
     if (poste.depuis !== null && poste.depuis !== undefined && annee !== null
         && annee < poste.depuis) {
+      return false;
+    }
+    if (poste.jusqu_en !== null && poste.jusqu_en !== undefined && annee !== null
+        && annee > poste.jusqu_en) {
       return false;
     }
     // Un poste qui n'est pas celui de tous les indépendants — l'indemnité

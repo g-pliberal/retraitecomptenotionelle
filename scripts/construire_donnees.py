@@ -2527,6 +2527,7 @@ def _prelevements_remuneration() -> dict:
                     # forfait en part du plafond, que la saisie peut régler,
                     # et sa part patronale dans l'assiette de la CSG.
                     "depuis": poste.depuis,
+                    "jusqu_en": poste.jusqu_en,
                     "forfait_salarie": poste.forfait_salarie,
                     "forfait_employeur": poste.forfait_employeur,
                     "reglable_par_la_saisie": poste.reglable_par_la_saisie,

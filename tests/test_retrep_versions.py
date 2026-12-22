@@ -279,6 +279,7 @@ def test_les_retouches_sans_effet_sont_declarees_avec_leur_motif():
         "LEGIARTI000041435366",   # R. 914-128 : « recteur d'académie »
         "LEGIARTI000041435351",   # R. 914-129 : « recteur d'académie »
         "LEGIARTI000045351224",   # R. 914-121 : « conseil médical »
+        "LEGIARTI000045351217",   # R. 914-133 : « conseil médical »
     }
     for texte in sans_effet.values():
         assert len(texte.get("motif") or "") > 40, texte["id"]

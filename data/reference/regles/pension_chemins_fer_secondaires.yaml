@@ -1697,6 +1697,10 @@ versions:
   - {id: LEGIARTI000006744043, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 1992-01-04, lu_le: 2026-11-24,
      citation: "les prestations et les salaires servant de base à leur calcul sont revalorisés dans les mêmes conditions que les avantages de vieillesse du régime général"}
   - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000030486500, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 2015-04-17, lu_le: 2026-12-22,
+     citation: "Les prestations servies en application des articles 12 à 17,18 et 25 bis de la loi du 22 juillet 1922 susvisée"}
+  - {id: LEGIARTI000037064442, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 2018-06-14, lu_le: 2026-12-22,
+     citation: "Les prestations et les salaires servant de base à leur calcul sont revalorisés dans les mêmes conditions que les avantages de vieillesse du régime général de sécurité sociale et les salaires servant de base à leur calcul."}
   nee_de: LEGIARTI000006738884
   bornes:
     liquidation.date_effet: [1992-10-01, null]

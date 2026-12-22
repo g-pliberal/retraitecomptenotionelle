@@ -626,6 +626,8 @@ versions:
   textes:
   - {id: LEGIARTI000026801979, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 2012-12-19, lu_le: 2026-11-24,
      citation: "Les ressources du régime spécial sont constituées d'une contribution de la caisse autonome de retraites complémentaires et de prévoyance du transport déterminée dans des conditions fixées par décret."}
+  - {id: LEGIARTI000037064442, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 2018-06-14, lu_le: 2026-12-22,
+     citation: "Les ressources du régime spécial sont constituées d'une contribution de la caisse autonome de retraites complémentaires et de prévoyance du transport déterminée dans des conditions fixées par décret."}
   nee_de: LEGIARTI000026801979
   bornes:
     revenu.annee: [2012-12-19, null]
@@ -726,6 +728,10 @@ textes_sans_effet:
    motif: "la répartition et le fonds de réserve de la caisse"}
 - {id: LEGIARTI000006757619, article: "article 24", en_vigueur: 1944-12-03, lu_le: 2026-11-24,
    motif: "les intérêts de retard dus par l'exploitant"}
+- {id: LEGIARTI000006757566, article: "article 10", en_vigueur: 1980-07-09, lu_le: 2026-12-22,
+   motif: "la répartition et le fonds de réserve de la caisse : seul « un règlement d'administration publique » devient « un décret en Conseil d'Etat »"}
+- {id: LEGIARTI000006757620, article: "article 24", en_vigueur: 2006-03-24, lu_le: 2026-12-22,
+   motif: "les intérêts de retard dus par l'exploitant et le privilège de la caisse : seul le renvoi change, « l'article 2331 du code civil » pour l'article 2101"}
 effet: >-
   Le compte des scénarios 2 à 6 reçoit 7 % du salaire hors primes de 1930 à 1954, rien
   avant ni après ; le texte fait verser 5 % dès 1923, 5,5 % puis 6 % jusqu'en septembre

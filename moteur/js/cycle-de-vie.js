@@ -693,7 +693,12 @@ function netAnnualise(simulateur, carriere, ligne, indemnite = 0.0, imposable = 
   } else {
     retraite = fiche.retraiteSalarie;
   }
-  const horsRetraite = historique.horsRetraiteAnnuel(famille, courante, annualise, plafond, retraite)
+  // La fiche d'un indépendant prend d'elle-même le taux d'une année à venir
+  // qu'un décret a déjà fixé (`jusqu_en`, `depuis` : l'indemnité journalière des
+  // libéraux en 2027) : l'histoire n'a plus à l'y remettre.
+  const prelevee = FAMILLES_INDEPENDANTES.includes(famille)
+    ? Math.max(courante, ligne.annee) : courante;
+  const horsRetraite = historique.horsRetraiteAnnuel(famille, prelevee, annualise, plafond, retraite)
     - historique.horsRetraiteAnnuel(famille, ligne.annee, annualise, plafond, retraite);
   let equilibre = 0.0;
   for (const l of fiche.lignes) if (POSTES_EQUILIBRE.includes(l.code)) equilibre += l.salarie;

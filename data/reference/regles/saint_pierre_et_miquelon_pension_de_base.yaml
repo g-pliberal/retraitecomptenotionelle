@@ -136,6 +136,15 @@ versions:
       Saint-Pierre-et-Miquelon est fixé à 5,5 p. 100 à la charge de l'employeur et à 5,5 p.
       100 à la charge du salarié. A compter du 1er janvier 1998, le taux de cotisation
       d'assurance vieillesse à la charge du salarié est fixé à 6 p. 100. >> »
+  - id: LEGIARTI000006782470
+    article: arrêté du 12 septembre 1983, article 6, dans la rédaction de l'arrêté du 29 janvier 1996
+    en_vigueur: 1996-01-31
+    lu_le: 2026-12-22
+    citation: >-
+      « Le taux des cotisations au régime d'assurance vieillesse de Saint-Pierre-et-Miquelon
+      est fixé à 5,5 p. 100 à la charge de l'employeur et à 5,5 p. 100 à la charge du
+      salarié. A compter du 1er janvier 1998, le taux de cotisation d'assurance vieillesse à
+      la charge du salarié est fixé à 6 p. 100. »
   - {id: JORFARTI000002138276, reference: "arrêté du 24 septembre 1998 modifiant l'arrêté du 12 septembre 1983, article 1er (article 10 : non-salariés)", publie_le: 1998-10-17}
   nee_de: LEGIARTI000006275326
   bornes:

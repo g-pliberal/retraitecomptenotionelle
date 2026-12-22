@@ -715,6 +715,7 @@ postes_independant: &postes_independant
     retraite: false
     dans_la_reduction_generale: false
     familles: [liberal]
+    jusqu_en: 2026
     salarie:
       - {jusqu_en_plafonds: 3, taux: 0.0030}
       - {jusqu_en_plafonds: null, taux: 0.0000}
@@ -729,6 +730,25 @@ postes_independant: &postes_independant
     textes:
       - "Article D. 621-3 du code de la sécurité sociale, version en vigueur (LEGIARTI000049904537)"
       - "Décret n° 2021-755 du 12 juin 2021, articles 2 et 3"
+
+  - code: indemnites_journalieres
+    libelle: "Indemnités journalières"
+    retraite: false
+    dans_la_reduction_generale: false
+    familles: [liberal]
+    depuis: 2027
+    salarie:
+      - {jusqu_en_plafonds: 3, taux: 0.0040}
+      - {jusqu_en_plafonds: null, taux: 0.0000}
+    employeur: []
+    note: >-
+      Le même poste à compter de 2027 : « le taux : "0,30 %" est remplacé par le
+      taux : "0,40 %" », pour les « cotisations dues au titre des périodes
+      courant, à compter du 1er janvier 2027 ». L'assiette, trois plafonds, ne
+      change pas ; ni le taux des artisans et commerçants.
+    textes:
+      - "Décret n° 2026-1179 du 15 décembre 2026, articles 1er et 14 (JORFTEXT000055260043)"
+      - "Article D. 621-3 du code de la sécurité sociale, version du 17 décembre 2026 (LEGIARTI000055271346)"
 
   - code: invalidite_deces
     libelle: "Invalidité et décès"

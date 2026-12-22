@@ -1808,6 +1808,15 @@ textes_sans_effet:
   motif: >-
     « la commission de réforme compétente » devient « le conseil médical compétent », qui
     la remplace pour les fonctionnaires ; le droit sans condition de durée reste entier
+- id: LEGIARTI000045351217
+  article: R. 914-133, rédaction du 14 mars 2022
+  en_vigueur: 2022-03-14
+  citation: "dont l'imputabilité au service est reconnue par le conseil médical postérieurement à la date de la résiliation du contrat ou du retrait de l'agrément"
+  lu_le: 2026-12-22
+  motif: >-
+    « la commission de réforme » devient « le conseil médical » ; le reste de la rédaction
+    de 2011 mot pour mot : l'avantage du maître au contrat résilié, sa durée et la rente
+    viagère d'invalidité, dont la part encore à écrire reste dans `textes_a_rattacher`
 textes_a_rattacher:
 - reference: >-
     R. 914-133, R. 914-134 et R. 914-136 du code de l'éducation (décret n° 78-252,

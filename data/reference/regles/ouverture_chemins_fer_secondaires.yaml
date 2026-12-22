@@ -131,6 +131,8 @@ versions:
   - {id: LEGIARTI000006757552, article: "article 3", en_vigueur: 1946-05-18, lu_le: 2026-11-24}
   - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24,
      citation: "Les prestations servies en application des articles 12 à 17, 18 et 25 bis de la loi du 22 juillet 1922"}
+  - {id: LEGIARTI000030486500, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 2015-04-17, lu_le: 2026-12-22,
+     citation: "Les prestations servies en application des articles 12 à 17,18 et 25 bis de la loi du 22 juillet 1922 susvisée"}
   - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 5 (article 12, 1°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
      citation: "1° Le droit à pension d'ancienneté est acquis aux agents employés ou ouvriers de l'un ou de l'autre sexe, à soixante ans d'âge après trente ans accomplis de services effectifs valables pour la retraite. Toutefois, il suffit de cinquante-cinq ans d'âge et de vingt-cinq ans de services valables pour la retraite pour les agents qui ont passé quinze ans au moins dans la catégorie B (service actif) ;"}
   - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 5 (article 12, 2°)", publie_le: 1944-12-03, lu_le: 2026-11-29,

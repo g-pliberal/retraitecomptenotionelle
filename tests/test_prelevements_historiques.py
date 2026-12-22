@@ -609,6 +609,12 @@ def test_les_marches_des_independants_y_sont(historique):
         (0.072 * 5.0 + 0.065) / 6.0)
     assert taux("liberal", dt.date(2022, 6, 1), 0.3) == pytest.approx(0.003)
     assert taux("avocat", dt.date(2022, 6, 1), 0.3) == 0.0
+    # Décret n° 2026-1179, articles 1er et 14 : 0,40 % depuis le 1er janvier
+    # 2027, sous trois plafonds ; l'avocat, qui paie la même maladie, n'en paie pas.
+    for jour, attendu in ((dt.date(2026, 12, 1), 180.0), (dt.date(2027, 1, 1), 240.0)):
+        assert (historique.maladie_independant("liberal", jour, 60_000.0, 48_060.0)
+                - historique.maladie_independant("avocat", jour, 60_000.0, 48_060.0)
+                ) == pytest.approx(attendu)
     assert taux("commercant", dt.date(1969, 6, 1), 0.8) == 0.0
 
     def famille(jour, niveau):

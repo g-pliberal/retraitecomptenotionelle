@@ -605,6 +605,8 @@ versions:
   - {id: LEGIARTI000006757601, article: "article 17 bis", en_vigueur: 1992-04-02, lu_le: 2026-11-24,
      citation: "Lorsque la pension rémunère au moins trente années de services effectifs valables pour la retraite ou vingt-cinq années au moins si le titulaire a accompli au moins quinze années de services dans un emploi de la catégorie B, son montant annuel, non compris les majorations pour enfants visées à l'article 12-4°, ne peut être inférieur à 42.906 F pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1991 et antérieure au 1er juillet 1992 ; 43.678 F pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1992, sous réserve de l'application des dispositions de l'article 13-4° de la loi modifiée du 22 juillet 1922."}
   - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1 (prestations des articles 12 à 17)", en_vigueur: 1992-10-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000030486500, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 2015-04-17, lu_le: 2026-12-22,
+     citation: "Les prestations servies en application des articles 12 à 17,18 et 25 bis de la loi du 22 juillet 1922 susvisée"}
   nee_de: LEGIARTI000006757601
   bornes:
     liquidation.date_effet: [1992-07-01, null]

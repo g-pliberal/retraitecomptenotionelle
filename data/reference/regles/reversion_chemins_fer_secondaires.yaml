@@ -206,6 +206,8 @@ versions:
      citation: "e) Les majorations s'ajoutent, le cas échéant, à la pension de réversion dans les mêmes proportions que la pension de réversion elle-même, sous réserve que les bénéficiaires aient élevé les enfants dans les conditions susexposées pour l'ouverture du droit aux majorations."}
   - {id: LEGIARTI000006757577, article: "article 12, 4°, e (la majoration pour enfants suit la réversion)", en_vigueur: 1970-02-14, lu_le: 2026-11-24}
   - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000030486500, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 2015-04-17, lu_le: 2026-12-22,
+     citation: "Les prestations servies en application des articles 12 à 17,18 et 25 bis de la loi du 22 juillet 1922 susvisée"}
   nee_de: JORFTEXT000000685300
   bornes:
     liquidation.date_effet: [1961-10-22, null]

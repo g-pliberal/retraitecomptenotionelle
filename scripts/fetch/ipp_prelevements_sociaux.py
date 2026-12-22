@@ -338,6 +338,9 @@ LUES_AUX_TEXTES: dict[str, list[dict]] = {
          "texte": "Décret 2022-1529 du 7/12/2022, art. 4 : CSS, D. 621-3 (LEGIARTI000046714732)"},
         {"depuis": "2025-01-01", **_BAREME_2025, "ij_sous_trois_plafonds": 0.003,
          "texte": _TEXTE_2025},
+        {"depuis": "2027-01-01", **_BAREME_2025, "ij_sous_trois_plafonds": 0.004,
+         "texte": "Décret 2026-1179 du 15/12/2026, art. 1 et 14 : 0,40 % aux périodes courant "
+                  "depuis le 1er janvier 2027 ; CSS, D. 621-3 (LEGIARTI000055271346)"},
     ],
 }
 

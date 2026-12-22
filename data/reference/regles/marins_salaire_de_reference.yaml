@@ -135,6 +135,13 @@ versions:
       services. »
   - {id: JORFTEXT000000684723, article: "loi n° 48-1450 du 20 septembre 1948 portant réforme du régime des pensions civiles et militaires, article 65 : « En attendant la fixation du minimum vital prévu à l'article 32 de la loi du 19 octobre 1946 relative au statut général des fonctionnaires, ce minimum sera, pour l'application de la présente loi, représenté par 80 p. 100 du traitement brut afférent à l'indice 100 prévu à l'article 1er du décret du 10 juillet 1948 » (transcription textes/apportes/loi_1948_09_20_pensions_civiles_et_militaires.md)", publie_le: 1948-09-21}
   - {id: JORFTEXT000000335854, article: "décret n° 68-292 du 21 mars 1968 portant codification : « création d'un code des pensions de retraite des marins, abroge la loi du 12-04-1941 » (analyse du Journal officiel)", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - id: LEGIARTI000006759087
+    article: loi n° 53-306 du 10 avril 1953, article 1er, qui relève les salaires forfaitaires de l'article 55
+    en_vigueur: 1953-04-10
+    lu_le: 2026-12-22
+    citation: >-
+      « un décret pris en application de l'article 55 de la loi du 12 avril 1941 […]
+      majorera de 23 P. 100 les salaires forfaitaires, avec effet du 1er janvier 1953. »
   nee_de: JORFTEXT000000522971
   bornes:
     liquidation.date_effet: [1948-01-01, 1968-03-31]

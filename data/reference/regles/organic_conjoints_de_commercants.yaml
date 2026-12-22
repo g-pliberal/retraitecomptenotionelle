@@ -80,6 +80,13 @@ versions:
     citation: >-
       « Pour chacune des années 1973 et 1974, la cotisation forfaitaire prévue à
       l'article 4 (II, a) du décret n° 75-455 du 5 juin 1975 »
+  - id: LEGIARTI000006781849
+    article: "arrêté du 15 juin 1966, article 1er quinquies, 4°"
+    en_vigueur: 1983-03-15
+    lu_le: 2026-12-22
+    citation: >-
+      « Pour chacune des années 1973 et 1974, la cotisation forfaitaire prévue à
+      l'article 4 (II, A) du décret n° 75-455 du 5 juin 1975 »
   - {id: JORFTEXT000000702152, reference: "Conseil d'État, 22 juillet 1977, n° 284 : annulation du décret n° 75-455"}
   - id: LEGIARTI000006766010
     article: "décret n° 78-206, article 8"
@@ -153,6 +160,13 @@ versions:
     citation: >-
       « Pour chacune des années 1975, 1976 et 1977, la cotisation annuelle prévue à
       l'article 4 (II, b) dudit décret »
+  - id: LEGIARTI000006781849
+    article: "arrêté du 15 juin 1966, article 1er quinquies, 4°"
+    en_vigueur: 1983-03-15
+    lu_le: 2026-12-22
+    citation: >-
+      « Pour chacune des années 1975, 1976 et 1977, la cotisation annuelle prévue à
+      l'article 4 (II, B) dudit décret »
   nee_de: JORFTEXT000000513294
   bornes:
     revenu.annee: [1975-01-01, 1977-01-01]

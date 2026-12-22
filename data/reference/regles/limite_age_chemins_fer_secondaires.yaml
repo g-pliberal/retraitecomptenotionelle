@@ -65,6 +65,8 @@ versions:
      citation: "Art. 3. — L'admission à la retraite pour ancienneté est prononcée obligatoirement d'office quand l'intéressé atteint l'âge de soixante ans en ce qui concerne les agents dont l'âge d'ouverture du droit à pension d'ancienneté est fixé à cinquante-cinq ans, et quand l'intéressé atteint l'âge de soixante-cinq ans en ce qui concerne les agents dont l'âge d'ouverture du droit à pension d'ancienneté est fixé à soixante ans."}
   - {reference: "décret n° 54-25 du 9 janvier 1954, articles 1er et 2 (même page)", en_vigueur: 1954-01-11, publie_le: 1954-01-10, lu_le: 2026-11-24,
      citation: "Art. 1er. — Les bénéficiaires du régime des retraites institué par la loi du 22 juillet 1922 restent soumis aux dispositions de cette loi en ce qui concerne l'âge d'ouverture du droit à pension d'ancienneté. Art. 2. — L'admission à la retraite peut être prononcée d'office, dans les conditions prévues par la loi du 22 juillet 1922, lorsque se trouve remplie la double condition d'âge et d'ancienneté de services requise par cette loi pour l'ouverture du droit à pension d'ancienneté."}
+  - {id: LEGIARTI000006757577, article: "article 12, 1° (l'âge d'ouverture dont dépend la limite)", en_vigueur: 1970-02-14, lu_le: 2026-12-22,
+     citation: "Toutefois, il suffit de cinquante-cinq ans d'âge et de vingt-cinq ans de services valables pour la retraite pour les agents qui ont passé quinze ans au moins dans la catégorie B (service actif)"}
   bornes:
     age_atteint: [1954-01-11, null]
   contenu:
@@ -137,6 +139,9 @@ sources:
   - type: legifrance
     reference: loi du 22 juillet 1922, articles 12 et 14, toutes leurs rédactions dans l'index LEGI
     date: 2026-11-24
+textes_sans_effet:
+- {id: LEGIARTI000006757585, article: "article 14", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-12-22,
+   motif: "l'article règle la retraite proportionnelle, non l'admission d'office ; il ne parle même plus de « limite d'âge », mais de « l'âge fixé pour la retraite » : « Tout agent qui, en période normale, aura atteint l'âge fixé pour la retraite avant d'avoir la durée d'affiliation prévue par la loi, aura droit, s'il a au moins quinze ans d'affiliation, à une retraite proportionnelle »"}
 effet: >-
   Tout agent du régime dont le départ saisi passe soixante-cinq ans (soixante pour
   l'agent du service actif) depuis 1954 : il est admis d'office à la retraite à cette

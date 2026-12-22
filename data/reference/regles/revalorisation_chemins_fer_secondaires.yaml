@@ -1401,6 +1401,8 @@ sources:
       de vie
     date: 2026-11-24
 textes_sans_effet:
+- {id: LEGIARTI000030486500, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 2015-04-17, lu_le: 2026-12-22,
+   motif: "l'article énumère les dépenses du régime, sans dire comment elles se revalorisent (L. 715-1 le dit) ; il ne perd que les dépenses du fonds spécial et la contribution de gestion administrative : « Les dépenses du régime spécial [...] sont constituées par : 1° Les prestations servies en application des articles 12 à 17,18 et 25 bis »"}
 - {id: JORFTEXT000000335765, reference: "loi n° 51-1081 du 10 septembre 1951, Journal officiel n° 215 du 12 septembre 1951, p. 9500, transcrit dans data/reference/textes/apportes/loi_1951_09_10_rentes_viageres_reseaux_secondaires.md", article: "article unique", publie_le: 1951-09-12, lu_le: 2026-11-29,
    citation: "Article unique. — A compter du premier du mois suivant la promulgation de la présente loi, la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways est autorisée à majorer de 300 p. 100 les rentes constituées avant le 1er septembre 1939 et de 100 p. 100 celles constituées entre le 1er septembre 1939 et le 1er janvier 1946.",
    motif: "autorise la caisse à majorer, depuis le 1er octobre 1951, de 300 % les rentes constituées avant le 1er septembre 1939 et de 100 % celles constituées du 1er septembre 1939 au 1er janvier 1946 : ces rentes viagères, que la caisse sert à l'agent parti avant quinze ans d'affiliation (article 17), ne sont pas des pensions, et le modèle ne les sert pas"}

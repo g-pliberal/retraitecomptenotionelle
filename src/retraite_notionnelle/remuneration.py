@@ -491,6 +491,9 @@ class Poste:
     #: La première année où il est dû : la complémentaire santé, depuis le
     #: 1er janvier 2016 (L. 911-7). ``None`` = toujours.
     depuis: int | None = None
+    #: La dernière année où il est dû, quand un décret en change le taux : un
+    #: second poste du même code prend la suite (``depuis``). ``None`` = toujours.
+    jusqu_en: int | None = None
     #: Un montant fixe, en part du plafond ANNUEL, salarié et employeur, au
     #: lieu de taux : la complémentaire santé. Il s'ajoute aux segments.
     forfait_salarie: float = 0.0
@@ -514,8 +517,10 @@ class Poste:
            famille: str | None = None, annee: int | None = None) -> bool:
         """Le poste est-il dû ? ``famille`` : celle de la fiche, celle que
         ses régimes ne rangent ailleurs à défaut (``FAMILLE_PAR_DEFAUT``) ;
-        ``annee`` : celle de la fiche, que ``depuis`` borne."""
+        ``annee`` : celle de la fiche, que ``depuis`` et ``jusqu_en`` bornent."""
         if self.depuis is not None and annee is not None and annee < self.depuis:
+            return False
+        if self.jusqu_en is not None and annee is not None and annee > self.jusqu_en:
             return False
         if (self.familles is not None
                 and (famille or FAMILLE_PAR_DEFAUT) not in self.familles):
@@ -1008,6 +1013,7 @@ def _poste(contenu) -> Poste:
         familles=(None if contenu.get("familles") is None
                   else frozenset(contenu["familles"])),
         depuis=None if contenu.get("depuis") is None else int(contenu["depuis"]),
+        jusqu_en=None if contenu.get("jusqu_en") is None else int(contenu["jusqu_en"]),
         forfait_salarie=float((contenu.get("forfait_en_plafonds") or {}).get("salarie", 0.0)),
         forfait_employeur=float(
             (contenu.get("forfait_en_plafonds") or {}).get("employeur", 0.0)),
