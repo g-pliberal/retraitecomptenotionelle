@@ -1097,7 +1097,7 @@ caisse:
     comptes, et l'État la rembourse.
   decide: Le gouvernement.
   fait: >-
-    {cotisants} cotisants pour {retraites} retraités : les mines ont fermé, et
-    d'autres paient ces pensions.
+    {cotisants} cotisants pour {retraites} retraités en {annee} : les mines ont
+    fermé, et d'autres paient ces pensions.
   textes:
     - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981}

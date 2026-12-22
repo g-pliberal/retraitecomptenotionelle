@@ -8,7 +8,8 @@
 #            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie),
 #            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
-#            comptes_assemblees_2025 (députés et sénateurs)
+#            comptes_assemblees_2025 (députés et sénateurs),
+#            grandes_caisses_effectifs (régime général, Agirc-Arrco, CNBF, CRPN, RAFP, complémentaire des médecins)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -88,6 +89,35 @@
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
+# 5. LES COLONNES `compte` ET `date_compte` (22 décembre 2026) disent ce que
+#    la source compte sous `beneficiaires` et à quelle date : `droit_direct`,
+#    les retraités par leur propre travail, leurs veuves et veufs à part ;
+#    `droit_direct_et_reversion`, les deux ensemble ; `pensionnes`,
+#    `pensions`, `retraites`, `rentes`, le mot de la source, qui ne précise
+#    pas ; `cotisants_seuls`, des cotisants dont les retraités se lisent à la
+#    DREES. `annee` : la source compte dans l'année, ou ne dit pas le jour.
+# 6. LES GRANDES CAISSES dont la tête de fiche ne vient pas des Comptes de la
+#    Sécurité sociale (22 décembre 2026) :
+#    - régime général, 2025 : cotisants, salariés et indépendants, à l'annexe 1
+#      du PLFSS 2027 (tableau 1, 21 901 057) ; retraités de droit direct et
+#      réversions servies seules, aux « Principaux chiffres du régime général
+#      au 31 décembre 2025 » de la Cnav (14 894 844 et 672 606). Aucun compte
+#      de 2024 de même définition n'a été trouvé ;
+#    - Agirc-Arrco, 2024 : « Chiffres clés 2026 », p. 21 du PDF, relevé par le
+#      fil de l'évaluation (/mnt/project-files/notes) ; le site de
+#      l'Agirc-Arrco refuse le conteneur, le nombre n'a pas été relu ici ;
+#      les Comptes d'octobre 2025 (p. 237) l'arrondissent à 20 040 000 ;
+#    - CNBF : rapport 2025, p. 49, un tableau en image, au 31 décembre ;
+#      réversions, l'écart de ses deux colonnes de pensionnés. Les Comptes
+#      ont 79 787 cotisants en moyenne de 2025 : on garde les deux nombres
+#      de la caisse, comptés le même jour ;
+#    - CRPN, 2024 : Cour des comptes, S2025-1632, p. 12 et 14 : 36 000
+#      cotisants, arrondi ; 25 491 pensionnés « dont 80 % de droit direct et
+#      20 % de droit dérivé », soit 20 400 et 5 100, calcul du dépôt ;
+#    - RAFP, 2025 : rapport de l'ERAFP, p. 15 et 16 : agents ayant cotisé,
+#      arrondi, et rentes en paiement ; les deux ne se divisent pas ;
+#    - complémentaire des médecins (CARMF), 1er juillet 2025 : rapport
+#      d'activité 2025, p. 13 et 18.
 #
 # PDF : https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
 #       https://www.ircec.fr/wp-content/uploads/2024/09/rapport-activite-ircec2023-rgaa-web.pdf
@@ -99,68 +129,82 @@
 #       https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
 #       https://www.senat.fr/rap/r25-628/r25-6281.pdf
-annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
-2023,ircec_raap,47198,22217,IRCEC,,,
-2024,ircec_raap,47440,25554,IRCEC,0.824,312,
-2023,ircec_racd,27313,7574,IRCEC,,,
-2024,ircec_racd,29438,8433,IRCEC,0.269,228,
-2023,ircec_racl,7255,3312,IRCEC,,,
-2024,ircec_racl,8210,3586,IRCEC,,,
-2023,cafat_nouvelle_caledonie,76253,40862,CAFAT,,,
-2024,cafat_nouvelle_caledonie,64488,41790,CAFAT,,,
-2025,cafat_nouvelle_caledonie,63574,42748,CAFAT,0.087,,
-2024,cssm_mayotte,,3579,CSSM,,,
-2022,asv_conventionnes,122955,83840,CARMF,,,21478
-2023,asv_conventionnes,122389,87859,CARMF,,,22004
-2024,asv_conventionnes,122762,91553,CARMF,,,22551
-2025,asv_conventionnes,124722,94862,CARMF,,,23015
-2003,cps_polynesie,76209,15584,CPS,,,
-2004,cps_polynesie,77875,16662,CPS,,,
-2005,cps_polynesie,79124,17658,CPS,,,
-2006,cps_polynesie,81417,18752,CPS,,,
-2007,cps_polynesie,84721,19910,CPS,,,
-2008,cps_polynesie,82765,21293,CPS,,,
-2009,cps_polynesie,80340,22703,CPS,,,
-2010,cps_polynesie,78009,24407,CPS,,,
-2011,cps_polynesie,75932,26199,CPS,,,
-2012,cps_polynesie,74655,27728,CPS,,,
-2013,cps_polynesie,73292,28627,CPS,,,
-2014,cps_polynesie,73009,29177,CPS,,,
-2015,cps_polynesie,73455,29390,CPS,,,
-2016,cps_polynesie,75248,30770,CPS,,,
-2017,cps_polynesie,77807,31602,CPS,,,
-2018,cps_polynesie,78659,32835,CPS,,,
-2019,cps_polynesie,80360,34662,CPS,,,
-2020,cps_polynesie,77178,34613,CPS,,,
-2003,cps_polynesie_tranche_b,30595,4210,CPS,,,
-2004,cps_polynesie_tranche_b,31663,4712,CPS,,,
-2005,cps_polynesie_tranche_b,33168,5108,CPS,,,
-2006,cps_polynesie_tranche_b,35510,5524,CPS,,,
-2007,cps_polynesie_tranche_b,37128,6091,CPS,,,
-2008,cps_polynesie_tranche_b,38948,6721,CPS,,,
-2009,cps_polynesie_tranche_b,38237,7332,CPS,,,
-2010,cps_polynesie_tranche_b,37660,8062,CPS,,,
-2011,cps_polynesie_tranche_b,37056,8981,CPS,,,
-2012,cps_polynesie_tranche_b,36587,9764,CPS,,,
-2013,cps_polynesie_tranche_b,35951,10386,CPS,,,
-2014,cps_polynesie_tranche_b,35008,10758,CPS,,,
-2015,cps_polynesie_tranche_b,35652,11063,CPS,,,
-2016,cps_polynesie_tranche_b,36349,11727,CPS,,,
-2017,cps_polynesie_tranche_b,37099,12196,CPS,,,
-2018,cps_polynesie_tranche_b,38493,12902,CPS,,,
-2019,cps_polynesie_tranche_b,39601,13975,CPS,,,
-2020,cps_polynesie_tranche_b,37024,13954,CPS,,,
-2022,gerants_debits_tabac,25078,37696,PAP,,,
-2019,fonctionnaires_pacifique,10699,5183,GNC,,,
-2020,fonctionnaires_pacifique,10947,5307,GNC,,,
-2020,wallis_et_futuna,2303,822,IEOM,,,
-2021,wallis_et_futuna,2257,833,IEOM,,,
-2022,wallis_et_futuna,2344,845,IEOM,,,
-2023,wallis_et_futuna,2298,873,IEOM,,,
-2024,wallis_et_futuna,2285,907,IEOM,,,
-2025,wallis_et_futuna,2395,951,IEOM,,,
-2018,canssm_personnel,106,588,CDC,,,
-2019,canssm_personnel,101,567,CDC,,,
-2020,canssm_personnel,90,598,CDC,,,
-2021,canssm_personnel,72,568,CDC,,,
-2025,assemblees_parlementaires,,2672,ASSEMBLEES,,,
+#       https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/Tableaux_Annexe_1.xlsx
+#       https://www.statistiques-recherche.lassuranceretraite.fr/app/uploads/2026/02/Les-Principaux-Chiffres-du-Regime-General-au-31-decembre-2025.pdf
+#       https://www.agirc-arrco.fr/storage/chiffrAA_2026_VF.pdf
+#       https://www.cnbf.fr/wp-content/uploads/2026/11/CNBF-Rapport-2025-V11.06.pdf
+#       https://www.ccomptes.fr/sites/default/files/2025-12/20251210-S2025-1632-Caisse-de-retraite-du-personnel-navigant-de-l-aviation-civile.pdf
+#       https://media.rafp.fr/s3fs-public/2026-06/RAFP-RA2025-V6.pdf
+annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions,compte,date_compte
+2023,ircec_raap,47198,22217,IRCEC,,,,droit_direct_et_reversion,annee
+2024,ircec_raap,47440,25554,IRCEC,0.824,312,,droit_direct_et_reversion,annee
+2023,ircec_racd,27313,7574,IRCEC,,,,droit_direct_et_reversion,annee
+2024,ircec_racd,29438,8433,IRCEC,0.269,228,,droit_direct_et_reversion,annee
+2023,ircec_racl,7255,3312,IRCEC,,,,droit_direct_et_reversion,annee
+2024,ircec_racl,8210,3586,IRCEC,,,,droit_direct_et_reversion,annee
+2023,cafat_nouvelle_caledonie,76253,40862,CAFAT,,,,pensionnes,31_decembre
+2024,cafat_nouvelle_caledonie,64488,41790,CAFAT,,,,pensionnes,31_decembre
+2025,cafat_nouvelle_caledonie,63574,42748,CAFAT,0.087,,,pensionnes,31_decembre
+2024,cssm_mayotte,,3579,CSSM,,,,droit_direct_et_reversion,31_decembre
+2022,asv_conventionnes,122955,83840,CARMF,,,21478,droit_direct,1er_juillet
+2023,asv_conventionnes,122389,87859,CARMF,,,22004,droit_direct,1er_juillet
+2024,asv_conventionnes,122762,91553,CARMF,,,22551,droit_direct,1er_juillet
+2025,asv_conventionnes,124722,94862,CARMF,,,23015,droit_direct,1er_juillet
+2003,cps_polynesie,76209,15584,CPS,,,,droit_direct_et_reversion,annee
+2004,cps_polynesie,77875,16662,CPS,,,,droit_direct_et_reversion,annee
+2005,cps_polynesie,79124,17658,CPS,,,,droit_direct_et_reversion,annee
+2006,cps_polynesie,81417,18752,CPS,,,,droit_direct_et_reversion,annee
+2007,cps_polynesie,84721,19910,CPS,,,,droit_direct_et_reversion,annee
+2008,cps_polynesie,82765,21293,CPS,,,,droit_direct_et_reversion,annee
+2009,cps_polynesie,80340,22703,CPS,,,,droit_direct_et_reversion,annee
+2010,cps_polynesie,78009,24407,CPS,,,,droit_direct_et_reversion,annee
+2011,cps_polynesie,75932,26199,CPS,,,,droit_direct_et_reversion,annee
+2012,cps_polynesie,74655,27728,CPS,,,,droit_direct_et_reversion,annee
+2013,cps_polynesie,73292,28627,CPS,,,,droit_direct_et_reversion,annee
+2014,cps_polynesie,73009,29177,CPS,,,,droit_direct_et_reversion,annee
+2015,cps_polynesie,73455,29390,CPS,,,,droit_direct_et_reversion,annee
+2016,cps_polynesie,75248,30770,CPS,,,,droit_direct_et_reversion,annee
+2017,cps_polynesie,77807,31602,CPS,,,,droit_direct_et_reversion,annee
+2018,cps_polynesie,78659,32835,CPS,,,,droit_direct_et_reversion,annee
+2019,cps_polynesie,80360,34662,CPS,,,,droit_direct_et_reversion,annee
+2020,cps_polynesie,77178,34613,CPS,,,,droit_direct_et_reversion,annee
+2003,cps_polynesie_tranche_b,30595,4210,CPS,,,,droit_direct_et_reversion,annee
+2004,cps_polynesie_tranche_b,31663,4712,CPS,,,,droit_direct_et_reversion,annee
+2005,cps_polynesie_tranche_b,33168,5108,CPS,,,,droit_direct_et_reversion,annee
+2006,cps_polynesie_tranche_b,35510,5524,CPS,,,,droit_direct_et_reversion,annee
+2007,cps_polynesie_tranche_b,37128,6091,CPS,,,,droit_direct_et_reversion,annee
+2008,cps_polynesie_tranche_b,38948,6721,CPS,,,,droit_direct_et_reversion,annee
+2009,cps_polynesie_tranche_b,38237,7332,CPS,,,,droit_direct_et_reversion,annee
+2010,cps_polynesie_tranche_b,37660,8062,CPS,,,,droit_direct_et_reversion,annee
+2011,cps_polynesie_tranche_b,37056,8981,CPS,,,,droit_direct_et_reversion,annee
+2012,cps_polynesie_tranche_b,36587,9764,CPS,,,,droit_direct_et_reversion,annee
+2013,cps_polynesie_tranche_b,35951,10386,CPS,,,,droit_direct_et_reversion,annee
+2014,cps_polynesie_tranche_b,35008,10758,CPS,,,,droit_direct_et_reversion,annee
+2015,cps_polynesie_tranche_b,35652,11063,CPS,,,,droit_direct_et_reversion,annee
+2016,cps_polynesie_tranche_b,36349,11727,CPS,,,,droit_direct_et_reversion,annee
+2017,cps_polynesie_tranche_b,37099,12196,CPS,,,,droit_direct_et_reversion,annee
+2018,cps_polynesie_tranche_b,38493,12902,CPS,,,,droit_direct_et_reversion,annee
+2019,cps_polynesie_tranche_b,39601,13975,CPS,,,,droit_direct_et_reversion,annee
+2020,cps_polynesie_tranche_b,37024,13954,CPS,,,,droit_direct_et_reversion,annee
+2022,gerants_debits_tabac,25078,37696,PAP,,,,pensionnes,annee
+2019,fonctionnaires_pacifique,10699,5183,GNC,,,,droit_direct_et_reversion,31_decembre
+2020,fonctionnaires_pacifique,10947,5307,GNC,,,,droit_direct_et_reversion,31_decembre
+2020,wallis_et_futuna,2303,822,IEOM,,,,retraites,30_juin
+2021,wallis_et_futuna,2257,833,IEOM,,,,retraites,30_juin
+2022,wallis_et_futuna,2344,845,IEOM,,,,retraites,30_juin
+2023,wallis_et_futuna,2298,873,IEOM,,,,retraites,30_juin
+2024,wallis_et_futuna,2285,907,IEOM,,,,retraites,30_juin
+2025,wallis_et_futuna,2395,951,IEOM,,,,retraites,30_juin
+2018,canssm_personnel,106,588,CDC,,,,pensions,31_decembre
+2019,canssm_personnel,101,567,CDC,,,,pensions,31_decembre
+2020,canssm_personnel,90,598,CDC,,,,pensions,31_decembre
+2021,canssm_personnel,72,568,CDC,,,,pensions,31_decembre
+2025,assemblees_parlementaires,,2672,ASSEMBLEES,,,,pensionnes,31_decembre
+2025,regime_general,21901057,14894844,CNAV,,,672606,droit_direct,31_decembre
+2024,agirc_arrco,20059735,,AGIRC_ARRCO,,,,cotisants_seuls,annee
+2023,cnbf,76731,16056,CNBF,,,3708,droit_direct,31_decembre
+2024,cnbf,78047,16806,CNBF,,,3997,droit_direct,31_decembre
+2025,cnbf,79638,17599,CNBF,,,4069,droit_direct,31_decembre
+2024,crpnpac,36000,20400,CRPN,,,5100,droit_direct,annee
+2025,rafp,4400000,659774,ERAFP,,,,rentes,31_decembre
+2025,carmf_complementaire,127260,93692,CARMF_COMPLEMENTAIRE,,,,droit_direct,1er_juillet

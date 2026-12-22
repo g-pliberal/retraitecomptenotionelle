@@ -92,13 +92,14 @@ def test_la_rafp_ne_montre_pas_de_rapport_entre_agents_et_rentes(fiches):
 
 
 def test_les_fonctionnaires_de_l_etat_se_comptent_sans_double_compte(caisses):
-    # COR, juin 2024, feuille FPE, « Ensemble », « sans double comptes ».
-    assert caisses["fpe"]["retraites"] == 2_005_100
+    # DREES, fin 2024 : 1 641 380 civils et 376 810 militaires, moins les 24 411
+    # qui touchent les deux pensions (COR, juin 2024, feuille FPE).
+    assert caisses["fpe"]["retraites"] == 1_641_380 + 376_810 - 24_411
 
 
 @pytest.mark.parametrize("ident,mot", [
     # Les réversions sont comprises : Commission des comptes, IRCEC, COSR, CLR, CSSM.
-    ("cavimac", "30 746 bénéficiaires"), ("opera_de_paris", "1 959 bénéficiaires"),
+    ("opera_de_paris", "1 959 bénéficiaires"),
     ("comedie_francaise", "448 bénéficiaires"), ("seita", "6 131 bénéficiaires"),
     ("ircec_raap", "25 554 bénéficiaires"), ("cps_polynesie", "34 613 bénéficiaires"),
     ("fonctionnaires_pacifique", "5 307 bénéficiaires"),
@@ -132,7 +133,9 @@ def test_l_asv_compte_ses_medecins_et_ses_conjoints_a_part(caisses, fiches):
 def test_les_complementaires_de_liberaux_disent_que_leurs_effectifs_sont_ceux_de_la_base(fiches):
     for section in SECTIONS:
         fiche = fiches[section.ident]
-        assert "au régime de base" in fiche[:fiche.index("Comment on gagne")], section.ident
+        # La CARMF publie ceux de sa complémentaire.
+        assert ("au régime de base" in fiche[:fiche.index("Comment on gagne")]) \
+            == (section.ident != "carmf"), section.ident
 
 
 def test_un_superlatif_se_verifie_aux_effectifs(caisses):
@@ -218,7 +221,7 @@ def test_la_fiche_dit_que_le_simulateur_prend_dix_annees(fiches, ident):
 
 
 def test_un_grand_rapport_n_a_pas_de_decimale_et_un_pour_un_se_dit(fiches):
-    assert "cotisant pour 117 retraités" in fiches["mines"]
+    assert "cotisant pour 123 retraités" in fiches["mines"]
     assert "à peu près" in fiches["cnieg"]
     for ident, fiche in fiches.items():
         assert not re.search(r"pour 1,0 ", fiche), ident

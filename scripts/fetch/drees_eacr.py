@@ -58,7 +58,8 @@ savoir :
 
 Le fichier produit, ``data/brut/drees_eacr.json``, est le document source : il
 n'est pas lu par le modèle, seulement par ``scripts/verifier_donnees.py``, qui
-en écrit ``data/reference/regimes/effectifs_retraites.csv``, la réversion de
+en écrit ``data/reference/regimes/effectifs_retraites.csv``, les veuves et les
+veufs de ``data/reference/regimes/effectifs_reversions.csv``, la réversion de
 ``data/reference/macro/droits_derives.csv``, la part des nouveaux retraités
 au minimum contributif, ``data/reference/regimes/minimum_contributif_liquidants.csv``,
 et le montant moyen qu'il leur sert, ``data/reference/regimes/minimum_contributif_montant.csv``.
@@ -106,6 +107,11 @@ CHAMP = "ddir"
 #: exactement le ``m2`` de ``ddert``.
 CHAMP_DERIVE = "ddert"
 COLONNE_DERIVE = "m2"
+
+#: Champ des bénéficiaires de la SEULE réversion : les veuves et les veufs
+#: sans droit direct dans la caisse, que la fiche d'un régime donne à côté de
+#: ses retraités (décision 2 de la note 0010).
+CHAMP_REVERSION_SEULE = "dders"
 
 #: Dimensions qu'on ne ventile pas — on veut le total de la caisse. Le sexe se
 #: lit à part quand on le demande (:func:`lire_cadrage`).
@@ -305,6 +311,7 @@ def main() -> int:
     derives_libelles, derives_effectifs = lire_cadrage(
         contenu, CHAMP_DERIVE, "effectifs")
     _, derives_montants = lire_cadrage(contenu, CHAMP_DERIVE, COLONNE_DERIVE)
+    _, reversions_seules = lire_cadrage(contenu, CHAMP_REVERSION_SEULE)
     libelles = {**derives_libelles, **libelles}
     derives = {
         code: {
@@ -321,6 +328,8 @@ def main() -> int:
         "unite": "personnes",
         "caisses": dict(sorted(libelles.items())),
         "effectifs": {code: effectifs[code] for code in sorted(effectifs)},
+        "reversions_seules": {
+            code: reversions_seules[code] for code in sorted(reversions_seules)},
         "droits_derives": {
             "champ": CHAMP_DERIVE,
             "colonne": COLONNE_DERIVE,

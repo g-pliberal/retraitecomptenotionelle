@@ -777,6 +777,8 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "employeur_public_etat_militaires":
             "legislation/contribution_employeur_militaires.csv",
         "effectifs_retraites": "regimes/effectifs_retraites.csv",
+        # Les veuves et les veufs que la page des caisses compte à part.
+        "effectifs_reversions": "regimes/effectifs_reversions.csv",
         # La part des nouveaux retraités au minimum contributif, et le montant
         # moyen qu'il leur sert, que le modèle ne lit pas : ses grilles s'y
         # confrontent (action 137).

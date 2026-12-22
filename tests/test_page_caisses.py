@@ -7,7 +7,8 @@ comment on y gagne des droits, comment la pension se calcule, d'où vient son
 argent et qui décide.
 
 Les valeurs attendues viennent des sources, lues à la main dans les fichiers
-du dépôt qui les portent : les cotisants et les retraités de 2024 et la
+du dépôt qui les portent : les derniers cotisants et retraités observés
+(``tests/test_chiffres_observes.py`` en a la table) ; leurs courbes et la
 structure de financement de 2023, des compléments du rapport du COR de juin
 2024 (``cotisants.csv``, ``retraites_projetes.csv``,
 ``structure_financement.csv``) ; les réserves de fin 2025, du tableau 2.3 du
@@ -58,17 +59,12 @@ def caisses() -> dict:
     return lire(DONNEES)
 
 
-def test_les_effectifs_sont_ceux_du_cor_en_2024(caisses):
-    # COR, juin 2024 : 22 410 157 cotisants et 14 830 231 retraités de droit
-    # direct au régime général ; aux mines, 765 cotisants pour 89 513 retraités.
-    assert caisses["cnav"]["cotisants"] == 22410157
-    assert caisses["cnav"]["retraites"] == 14830231
-    assert caisses["mines"]["cotisants"] == 765
-    assert caisses["mines"]["retraites"] == 89513
-    # La fonction publique d'État : l'« Ensemble » du COR, « sans double
-    # comptes », et non la somme des civils (1 641 776) et des militaires
-    # (387 735), qui compte deux fois qui touche les deux pensions.
-    assert caisses["fpe"]["retraites"] == 2005100
+def test_les_effectifs_de_tete_sont_observes(caisses):
+    # Décision du propriétaire, 22 décembre 2026. Mines, 2024 : 699 cotisants
+    # aux Comptes d'octobre 2026, 86 133 retraités à l'enquête de la DREES ; le
+    # COR en projetait 765 et 89 513. Les autres : test_chiffres_observes.py.
+    mines = caisses["mines"]
+    assert (mines["cotisants"], mines["retraites"], mines["annee"]) == (699, 86133, 2024)
 
 
 def test_le_financement_est_celui_de_2023_regroupe_en_six_postes(caisses):
@@ -143,10 +139,10 @@ def test_la_page_montre_chaque_caisse_et_son_fonctionnement():
     for c in CAISSES:
         assert f'href="#caisse-{c.ident}"' in corps or f'data-vers="caisse-{c.ident}"' in corps, c.ident
         assert f'id="caisse-{c.ident}"' in corps, c.ident
-    # La CNRACL : 2 194 281 cotisants pour 1 387 162 retraités, soit 1,6.
+    # La CNRACL, 2024 : 2 151 694 cotisants pour 1 393 246 retraités, soit 1,5.
     cnracl = corps[corps.index('id="caisse-cnracl"'):]
     cnracl = cnracl[:cnracl.index("</details>")]
-    assert "1,6" in cnracl
+    assert "1,5" in cnracl
     assert "7 €" in re.sub(r"<[^>]+>", "", cnracl).replace("\u00a0", " ").replace("\u202f", " ")
     # La SNCF : 61 € sur 100 viennent de l'État.
     sncf = corps[corps.index('id="caisse-sncf"'):]
@@ -351,7 +347,8 @@ def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
     cnav = caisses["cnav"]["demographie"]
     assert cnav["annees"][0] == 2010 and cnav["annees"][-1] == 2070
     i = cnav["annees"].index(2024)
-    # La même valeur que l'année seule de la fiche : COR, juin 2024.
+    # COR, juin 2024 : 22 410 157 cotisants et 14 830 231 retraités de droit
+    # direct au régime général.
     assert cnav["cotisants"][i] == 22410157
     assert cnav["retraites"][i] == 14830231
     # La CNRACL ne commence qu'en 2023 au COR ; la fonction publique d'État,
@@ -359,6 +356,8 @@ def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
     assert caisses["cnracl"]["demographie"]["annees"][0] == 2023
     fpe = caisses["fpe"]["demographie"]
     assert fpe["annees"][0] == 2015
+    # L'« Ensemble » du COR, « sans double comptes », et non la somme des
+    # civils (1 641 776) et des militaires (387 735).
     assert fpe["retraites"][fpe["annees"].index(2024)] == 2005100
     for ident, caisse in caisses.items():
         d = caisse["demographie"]
@@ -795,8 +794,10 @@ def test_la_carte_montre_tous_les_regimes_qui_servent_encore_des_pensions():
 
 
 def test_chaque_complementaire_liberale_a_sa_fiche_et_ses_effectifs(caisses):
+    # La CARMF, elle, compte ceux de sa complémentaire : 127 260 cotisants et
+    # 93 692 retraités au 1er juillet 2025 (son rapport d'activité 2025).
     attendus = {  # fiche : (cotisants, allocataires) de l'exercice 2025, p. 33
-        "cipav": (168_613, 131_349), "carmf": (125_952, 96_065),
+        "cipav": (168_613, 131_349), "carmf": (127_260, 93_692),
         "carpimko": (253_961, 89_356), "cavp": (27_586, 29_829),
         "carcdsf": (49_572, 26_749), "cavamac": (11_777, 25_573),
         "cavec": (15_223, 12_275), "cprn": (12_210, 5_554),
@@ -834,10 +835,14 @@ def test_la_fiche_d_une_complementaire_liberale_dit_ce_qu_elle_sait_et_ce_qui_ma
         assert "Aucune réserve" not in fiche, s.ident
         textes = re.search(r'<p class="caisse-textes">(.*?)</p>', _fiche(corps, s.ident), re.S)
         assert textes and "legifrance.gouv.fr" in textes.group(1), s.ident
-    # CARMF : 125 952 cotisants pour 96 065 allocataires, soit 1,3 ; 100 €
+    # Cipav, avec ses micro-entrepreneurs (recueil 2025, p. 33) : 168 613 +
+    # 183 942 cotisants pour 131 349 + 55 713 retraités, soit 1,9.
+    cipav = _texte(_fiche(corps, "cipav")).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "352 555 cotisants pour 187 062 retraités, soit 1,9" in cipav
+    # CARMF : 127 260 cotisants pour 93 692 retraités, soit 1,4 ; 100 €
     # cotisés rapportent 100 / 1 723,003472 × 77,14 = 4,48 € par an.
     carmf = _texte(_fiche(corps, "carmf")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "1,3" in carmf and "4,48 €" in carmf
+    assert "1,4 cotisant pour un retraité" in carmf and "4,48 €" in carmf
     # CAVAMAC : 11 777 cotisants pour 25 573 allocataires, un pour 2,2.
     assert "cotisant pour 2,2 retraités" in _texte(_fiche(corps, "cavamac"))
 
@@ -852,11 +857,8 @@ def test_la_fiche_d_une_complementaire_liberale_dit_ce_qu_elle_sait_et_ce_qui_ma
 
 
 def test_le_fspoeie_et_la_crpn_ont_leur_fiche_du_cor(caisses):
-    # COR, juin 2024 : 17 349 cotisants et 63 318 retraités au FSPOEIE en
-    # 2024 ; 35 654 et 19 481 à la CRPN, dont les réserves font 5,1 milliards
-    # fin 2025, 70 mois de pensions.
-    assert (caisses["fspoeie"]["cotisants"], caisses["fspoeie"]["retraites"]) == (17349, 63318)
-    assert (caisses["crpn"]["cotisants"], caisses["crpn"]["retraites"]) == (35654, 19481)
+    # Leurs effectifs sont dans test_chiffres_observes.py. Les réserves de la
+    # CRPN font 5,1 milliards fin 2025, 70 mois de pensions.
     assert caisses["crpn"]["reserves"] == {"montant_md": 5.1, "mois": 70}
     # Le FSPOEIE vit de la subvention de l'État : 76,7 % de ses ressources.
     assert caisses["fspoeie"]["financement"]["etat"] == pytest.approx(0.767, abs=5e-4)
@@ -864,8 +866,13 @@ def test_le_fspoeie_et_la_crpn_ont_leur_fiche_du_cor(caisses):
 
 
 def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
+    # La Cavimac a ses retraités de droit direct à l'enquête de la DREES, qui
+    # s'arrête à 2024 : test_chiffres_observes.py.
+    cavimac = caisses["cavimac"]
+    assert cavimac["source"] == "CCSS"
+    assert cavimac["demographie"] == {
+        "annees": [2023, 2024], "cotisants": [17_383, 17_683], "retraites": [30_623, 28_968]}
     attendus = {  # fiche : (bénéficiaires vieillesse, cotisants) 2023, 2024, 2025
-        "cavimac": ((35_857, 17_383), (32_301, 17_683), (30_746, 17_610)),
         "opera_de_paris": ((1_909, 1_817), (1_930, 1_769), (1_959, 1_787)),
         "comedie_francaise": ((445, 347), (443, 352), (448, 352)),
         # Les régimes fermés : plus aucun cotisant (zéro en 2023, case vide
@@ -874,7 +881,7 @@ def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
         "regies_ferroviaires_outre_mer": ((46, 0), (40, 0), (34, 0)),
         "chemin_fer_franco_ethiopien": ((4, 0), (3, 0), (2, 0)),
     }
-    assert {r.ident for r in CCSS} == set(attendus)
+    assert {r.ident for r in CCSS} == {*attendus, "cavimac"}
     for ident, annees in attendus.items():
         c = caisses[ident]
         assert (c["retraites"], c["cotisants"], c["annee"]) == (*annees[-1], 2025), ident
@@ -895,8 +902,11 @@ def test_la_fiche_d_un_regime_de_la_commission_des_comptes_dit_sa_source():
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
             assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
-        assert "en 2025" in fiche, r.ident
-        assert "Commission des comptes de la Sécurité sociale" in fiche, r.ident
+        if r.ident == "cavimac":
+            assert "observés en 2024" in fiche and "Comptes de la Sécurité sociale" in fiche
+        else:
+            assert "observés en 2025" in fiche, r.ident
+            assert "Commission des comptes de la Sécurité sociale" in fiche, r.ident
         assert "pas encore relevé" in fiche, r.ident
         # Ce qui ne vaut que pour les libéraux ne se lit pas ailleurs.
         assert "caisses de libéraux" not in fiche, r.ident
@@ -921,7 +931,7 @@ def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
     # SEITA, mai 2026 : 6 131 bénéficiaires en 2025, aucun cotisant ; l'État
     # paie, au programme 195 de son budget.
     seita = _texte(_fiche(corps, "seita")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "6 131 bénéficiaires en 2025" in seita
+    assert "6 131 bénéficiaires observés en 2025" in seita
     assert "programme 195" in seita
     regies = _texte(_fiche(corps, "regies_ferroviaires_outre_mer"))
     assert "Cnav" in regies
@@ -1063,7 +1073,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
     cafat = _texte(_fiche(corps, "cafat_nouvelle_caledonie")).replace("\u00a0", " ") \
         .replace("\u202f", " ")
     assert "1,5 cotisant pour un pensionné" in cafat
-    assert "63 574 cotisants, 42 748 pensionnés en 2025" in cafat
+    assert "63 574 cotisants, 42 748 pensionnés observés en 2025" in cafat
     assert "87 millions d'euros de réserves fin 2025" in cafat
     # Le RAAP, 2024 : 47 440 cotisants pour 25 554 prestataires, 1,9 ; 824
     # millions de réserves, 312 mois de prestations.
@@ -1075,7 +1085,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
     # 94 862 médecins retraités, 1,3 ; sans réserves comptées.
     asv = _texte(_fiche(corps, "asv_conventionnes")).replace("\u00a0", " ").replace("\u202f", " ")
     assert "1,3 cotisant pour un retraité" in asv
-    assert "124 722 cotisants, 94 862 retraités en 2025" in asv
+    assert "124 722 cotisants, 94 862 retraités observés en 2025" in asv
     assert "rapports d'activité 2024 et 2025 de la CARMF" in asv
     # La CPS de Polynésie, fin 2020 (COSR, rapport 2021) : tranche A, 77 178
     # cotisants pour 34 613 pensionnés, 2,2 ; tranche B, 37 024 pour 13 954,
@@ -1085,7 +1095,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
             "cps_polynesie": ("77 178", "34 613", "2,2"),
             "cps_polynesie_tranche_b": ("37 024", "13 954", "2,7")}.items():
         cps = _texte(_fiche(corps, ident)).replace("\u00a0", " ").replace("\u202f", " ")
-        assert f"{cotisants} cotisants, {retraites} bénéficiaires en 2020" in cps, ident
+        assert f"{cotisants} cotisants, {retraites} bénéficiaires observés en 2020" in cps, ident
         assert f"{rapport} cotisants pour un bénéficiaire" in cps, ident
         assert "COSR" in cps and "Source cherchée" in cps, ident
 
@@ -1101,7 +1111,7 @@ def test_la_fiche_sans_cotisants_publies_le_dit_et_nomme_la_source_cherchee():
         assert "aucun cotisant" not in fiche, ident
         assert "Infinity" not in fiche and "NaN" not in fiche and "null" not in fiche, ident
     cssm = _texte(_fiche(corps, "cssm_mayotte")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "3 579 bénéficiaires en 2024" in cssm
+    assert "3 579 bénéficiaires observés en 2024" in cssm
 
 
 # -- Les complémentaires que compte la DREES (7 décembre 2026) ----------------
@@ -1110,15 +1120,17 @@ def test_la_fiche_sans_cotisants_publies_le_dit_et_nomme_la_source_cherchee():
 # DREES compte leurs retraités de droit direct dans son enquête annuelle
 # auprès des caisses (``effectifs_retraites.csv``, codes
 # ``msa_exploitants_complementaire`` et ``cnbf_complementaire``) ; leurs
-# cotisants sont ceux du régime de base, que le COR compte, parce que la loi
+# cotisants sont ceux du régime de base, observés, parce que la loi
 # y affilie les mêmes personnes : le chef d'exploitation (code rural, L. 732-56,
 # I), et depuis 2011 le collaborateur et l'aide familial (IV), cotisants de
 # base de la MSA ; tous les avocats (code de la sécurité sociale, L. 654-1).
 
 def test_les_complementaires_que_compte_la_drees_ont_leur_fiche(caisses):
-    attendus = {  # fiche : {année : (cotisants du COR, retraités de la DREES)}
-        "msa_rco": {2014: (506_018, 706_515), 2024: (425_916, 616_621)},
-        "cnbf_complementaire": {2023: (73_823, 15_004), 2024: (73_497, 15_731)},
+    # Les cotisants de la RCO viennent du COR jusqu'en 2022, puis des Comptes ;
+    # ceux des avocats, du rapport de leur caisse.
+    attendus = {  # fiche : {année : (cotisants, retraités de la DREES)}
+        "msa_rco": {2014: (506_018, 706_515), 2024: (420_847, 616_621)},
+        "cnbf_complementaire": {2023: (76_731, 15_004), 2024: (78_047, 15_731)},
     }
     assert [r.ident for r in COMPLEMENTAIRES] == list(attendus)
     for ident, annees in attendus.items():
@@ -1148,15 +1160,15 @@ def test_la_fiche_d_une_complementaire_dit_ses_cotisants_et_sa_source():
         assert "DREES" in fiche and "régime de base" in fiche, r.ident
         assert "pas encore relevé" in fiche, r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
-    # RCO 2024 : 425 916 cotisants pour 616 621 retraités, 1 pour 1,4.
+    # RCO 2024 : 420 847 cotisants pour 616 621 retraités, 1 pour 1,5.
     rco = _texte(_fiche(corps, "msa_rco")).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "cotisant pour 1,4 retraités" in rco
-    assert "425 916 cotisants, 616 621 retraités en 2024" in rco
-    # CNBF : 73 497 avocats pour 15 731 retraités, 4,7 ; 100 € cotisés
+    assert "cotisant pour 1,5 retraités" in rco
+    assert "420 847 cotisants, 616 621 retraités observés en 2024" in rco
+    # CNBF : 78 047 avocats pour 15 731 retraités, 5,0 ; 100 € cotisés
     # rapportent 100 / 12,5229 × 1,0262 = 8,19 € par an.
     cnbf = _texte(_fiche(corps, "cnbf_complementaire")).replace("\u00a0", " ") \
         .replace("\u202f", " ")
-    assert "4,7 cotisants pour un retraité" in cnbf
+    assert "5,0 cotisants pour un retraité" in cnbf
     assert "8,19 €" in cnbf
 
 
@@ -1245,7 +1257,7 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
     tabac = _texte(_fiche(corps, "gerants_debits_tabac")).replace(" ", " ") \
         .replace(" ", " ")
     assert "cotisant pour 1,5 pensionnés" in tabac
-    assert "25 078 cotisants, 37 696 pensionnés en 2022" in tabac
+    assert "25 078 cotisants, 37 696 pensionnés observés en 2022" in tabac
     assert "projet annuel de performances" in tabac
     # Ils quittent la liste des régimes sans fiche.
     autres = _autres(corps)
@@ -1348,7 +1360,7 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
             assert "Source cherchée" in fiche, ident
     # Wallis-et-Futuna : 2 395 salariés déclarés pour 951 retraités, 2,5.
     wallis = net(_fiche(corps, "wallis_et_futuna"))
-    assert "2 395 emplois déclarés, 951 retraités en 2025" in wallis
+    assert "2 395 emplois déclarés, 951 retraités observés en 2025" in wallis
     assert "2,5 emplois déclarés pour un retraité" in wallis and "IEOM" in wallis
     # Les points de l'Agirc-Arrco et de l'Ircantec ont leurs réserves : la
     # fiche ne dit pas « Aucune réserve » d'un régime qui verse dans leur pot.
@@ -1422,11 +1434,11 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
             assert "ne sont pas publiés à part" in fiche, ident
     # La CANSSM, fin 2021 : 72 cotisants pour 568 pensions, un pour 7,9.
     canssm = net(_fiche(corps, "canssm_personnel"))
-    assert "72 cotisants, 568 pensions en 2021" in canssm
+    assert "72 cotisants, 568 pensions observées en 2021" in canssm
     assert "cotisant pour 7,9 pensions" in canssm and "Caisse des dépôts" in canssm
     # Les parlementaires, fin 2025 : 2 672 pensionnés, pour 925 sièges.
     elus = net(_fiche(corps, "assemblees_parlementaires"))
-    assert "2 672 pensionnés en 2025" in elus
+    assert "2 672 pensionnés observés en 2025" in elus
     assert "1 926" in elus and "746" in elus and "577 députés" in elus
     # Les micro-entrepreneurs : 2,914 millions inscrits fin 2024 (Urssaf).
     assert "2,9 millions" in net(_fiche(corps, "micro_entrepreneurs"))

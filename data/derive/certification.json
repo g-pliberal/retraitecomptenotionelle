@@ -771,6 +771,17 @@
    "valeurs": 334,
    "verifiee_le": "2026-12-22"
   },
+  "effectifs_reversions": {
+   "ajoutees": 331,
+   "colonne": "reversions_seules",
+   "corrigees": 0,
+   "empreinte": "3767e33687c8b6d4",
+   "identiques": 0,
+   "niveau": "certifiee",
+   "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
+   "valeurs": 331,
+   "verifiee_le": "2026-12-22"
+  },
   "employeur_public_chemins_fer_secondaires": {
    "ajoutees": 0,
    "colonne": "taux",

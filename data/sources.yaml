@@ -1006,7 +1006,9 @@ institutions:
         titre: >-
           Effectifs de bénéficiaires et de cotisants des régimes de base hors
           régime général (rapports à la Commission des comptes de la Sécurité
-          sociale, chapitre 4, tableau 1 : octobre 2024, octobre 2025, mai 2026)
+          sociale, chapitre 4, tableau 1 : octobre 2024, octobre 2025, mai 2026,
+          octobre 2026 et ses fiches 4.8 à 4.14 ; chapitre 6 d'octobre 2025
+          pour l'Ircantec et la complémentaire des indépendants)
         url: https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf
         acces: document
         statut_integration: saisi
@@ -1015,6 +1017,33 @@ institutions:
           La démographie des petits régimes de base que le COR ne suit pas,
           la Cavimac, l'Opéra, la Comédie-Française et les régimes fermés,
           voulue pour la page des caisses le 7 décembre 2026 (action 193).
+          Depuis le 22 décembre 2026, les cotisants des grands régimes aussi,
+          de 2023 à 2025 : ils passent en tête de leurs fiches, avant les
+          projections du COR. L'édition d'octobre paraît chaque année ; elle
+          se relit fin novembre (`docs/definitions.md`).
+
+      - id: grandes_caisses_effectifs
+        titre: >-
+          Cotisants et retraités observés du régime général, de l'Agirc-Arrco,
+          des avocats, du personnel navigant, de la RAFP et de
+          la complémentaire des médecins, au dernier rapport de chacun
+        url: https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/Tableaux_Annexe_1.xlsx
+        acces: document
+        urls_secondaires:
+          - https://www.statistiques-recherche.lassuranceretraite.fr/app/uploads/2026/02/Les-Principaux-Chiffres-du-Regime-General-au-31-decembre-2025.pdf
+          - https://www.agirc-arrco.fr/storage/chiffrAA_2026_VF.pdf
+          - https://www.cnbf.fr/wp-content/uploads/2026/11/CNBF-Rapport-2025-V11.06.pdf
+          - https://www.ccomptes.fr/sites/default/files/2025-12/20251210-S2025-1632-Caisse-de-retraite-du-personnel-navigant-de-l-aviation-civile.pdf
+          - https://media.rafp.fr/s3fs-public/2026-06/RAFP-RA2025-V6.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Ce que ni les Comptes de la Sécurité sociale ni l'enquête de la DREES
+          ne comptent, pour la tête des fiches de la page des caisses
+          (action 193, 22 décembre 2026). L'en-tête du fichier dit la page de
+          chaque nombre, et lesquels la source arrondit. Le document de
+          l'Agirc-Arrco n'a pas pu être rouvert le jour de la saisie : son
+          nombre de cotisants vient d'un premier relevé.
 
       - id: ircec_rapports_activite
         titre: >-
@@ -1909,6 +1938,7 @@ institutions:
         recuperation: scripts/fetch/drees_eacr.py
         cible: >-
           data/reference/regimes/effectifs_retraites.csv,
+          data/reference/regimes/effectifs_reversions.csv,
           data/reference/macro/droits_derives.csv,
           data/reference/regimes/minimum_contributif_liquidants.csv,
           data/reference/regimes/minimum_contributif_montant.csv

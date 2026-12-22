@@ -2569,19 +2569,9 @@ CAISSES_EACR: tuple[tuple[str, str], ...] = (
 )
 
 
-def source_effectifs_retraites() -> dict[tuple, float]:
-    """Effectifs de retraités de droit direct, caisse par caisse et année par année.
-
-    Le dénombrement exhaustif de l'enquête annuelle auprès des caisses de
-    retraite. Il sert à PONDÉRER les cas types de la page « Coût » : sans lui,
-    l'agent de conduite pèse ce que pèse le salarié au salaire moyen.
-
-    Une caisse absente de ``CAISSES_EACR`` ferait échouer le contrôle plutôt que
-    de disparaître en silence : la DREES ajoute des caisses d'une campagne à
-    l'autre — la Cavimac est apparue en 2023 —, et une série qu'on ne nomme pas
-    est une série qu'on ne voit pas.
-    """
-    effectifs = _eacr()["effectifs"]
+def _par_caisse_eacr(effectifs: dict[str, dict[str, float]]) -> dict[tuple, float]:
+    """Un effectif de l'EACR, du code de la DREES au nom du dépôt : là où deux
+    codes d'une même caisse se recouvrent, le plus récent l'emporte."""
     inconnues = set(effectifs) - {code for code, _ in CAISSES_EACR}
     if inconnues:
         raise SourceAbsente(
@@ -2594,6 +2584,37 @@ def source_effectifs_retraites() -> dict[tuple, float]:
             if code >= par_caisse.get(cle, ("", 0.0))[0]:
                 par_caisse[cle] = (code, valeur)
     return {cle: valeur for cle, (_, valeur) in par_caisse.items()}
+
+
+def source_effectifs_retraites() -> dict[tuple, float]:
+    """Effectifs de retraités de droit direct, caisse par caisse et année par année.
+
+    Le dénombrement exhaustif de l'enquête annuelle auprès des caisses de
+    retraite. Il sert à PONDÉRER les cas types de la page « Coût » : sans lui,
+    l'agent de conduite pèse ce que pèse le salarié au salaire moyen.
+
+    Une caisse absente de ``CAISSES_EACR`` ferait échouer le contrôle plutôt que
+    de disparaître en silence : la DREES ajoute des caisses d'une campagne à
+    l'autre — la Cavimac est apparue en 2023 —, et une série qu'on ne nomme pas
+    est une série qu'on ne voit pas.
+    """
+    return _par_caisse_eacr(_eacr()["effectifs"])
+
+
+def source_effectifs_reversions() -> dict[tuple, float]:
+    """Les veuves et les veufs qui n'ont que la réversion, caisse par caisse.
+
+    Le champ ``dders`` du même tableau : avec le droit direct, il fait tous les
+    bénéficiaires de la caisse, sans compter deux fois qui a les deux. La page
+    des caisses le donne à côté des retraités ; aucun calcul ne le lit.
+    """
+    charge = _eacr()
+    if "reversions_seules" not in charge:
+        raise SourceAbsente(
+            "data/brut/drees_eacr.json ne porte pas la réversion seule — "
+            "relancer scripts/fetch/drees_eacr.py"
+        )
+    return _par_caisse_eacr(charge["reversions_seules"])
 
 
 def source_droits_derives() -> dict[tuple, float]:
@@ -8626,6 +8647,35 @@ CERTIFICATIONS = (
             "# docs/limites.md §5 bis dit le sens du biais qui reste.",
             "#",
             "# Ne pas modifier les années certifiées à la main : elles seraient écrasées",
+            "# au prochain scripts/verifier_donnees.py --appliquer.",
+        ),
+    ),
+    Certification(
+        nom="effectifs_reversions",
+        chemin=REFERENCE / "regimes" / "effectifs_reversions.csv",
+        cles=("annee", "caisse"),
+        colonne="reversions_seules",
+        source=source_effectifs_reversions,
+        origine="DREES, enquête annuelle auprès des caisses de retraite (EACR)",
+        decimales=0,
+        tolerance=0.51,
+        unite=" veuves et veufs",
+        entete=(
+            "# Veuves et veufs qui n'ont que la réversion, par caisse, France",
+            "# source_id: drees_eacr",
+            "# unite: personnes",
+            "# fiabilite:",
+            "#   certifiee (2004-2024) : effectifs de l'enquête annuelle auprès des",
+            "#             caisses de retraite, feuille A-Cadrage, champ `dders`,",
+            "#             recontrôlés par scripts/verifier_donnees.py.",
+            "#",
+            "# Au 31 décembre, qui touche une réversion de la caisse sans y avoir de",
+            "# pension pour son propre travail. Avec `effectifs_retraites.csv`, tous",
+            "# les bénéficiaires de la caisse, une fois chacun. Une personne compte",
+            "# dans chacune de ses caisses. Sert à la page des caisses, à côté des",
+            "# retraités ; aucun calcul ne le lit.",
+            "#",
+            "# Ne pas modifier ces valeurs à la main : elles seraient écrasées",
             "# au prochain scripts/verifier_donnees.py --appliquer.",
         ),
     ),

@@ -6,9 +6,9 @@ des choses différentes, et deux chiffres justes peuvent se contredire. Ce
 document fixe le sens que chaque mot a ici. Les décisions du propriétaire dont
 il vient sont dans `docs/decisions/0010-les-definitions-des-regimes.md`.
 
-Il dit la règle à suivre. La page « Les caisses » ne l'applique pas encore
-partout : ce qui reste à y faire est à l'action 193 de
-`docs/feuille_de_route.md`.
+Il dit la règle à suivre. La page « Les caisses » l'applique aux chiffres de
+tête de ses fiches ; son titre et ses familles ne la suivent pas encore, et ce
+qui reste à y faire est à l'action 193 de `docs/feuille_de_route.md`.
 
 ## Trois réflexes
 
@@ -129,6 +129,7 @@ La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
 |---|---|---|
 | cotisants d'un régime de base | Comptes de la Sécurité sociale, chaque octobre | `data/reference/regimes/effectifs_ccss.csv` |
 | retraités d'un régime | DREES, enquête annuelle auprès des caisses, chaque printemps | `data/reference/regimes/effectifs_retraites.csv` |
+| veuves et veufs qui n'ont que la réversion | la même enquête de la DREES | `data/reference/regimes/effectifs_reversions.csv` |
 | ce que ni l'une ni l'autre ne compte | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |
 | projections par régime | COR, compléments au rapport annuel | `data/reference/regimes/cotisants.csv`, `data/reference/regimes/retraites_projetes.csv` |
 | liste officielle des régimes de base | annexe 1 du PLFSS, chaque octobre | |
@@ -136,7 +137,12 @@ La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
 
 Une édition nouvelle révise parfois une année passée : on cite l'édition dont
 vient le chiffre, et on prend la plus récente. Une mise à jour par an suffit,
-fin novembre, quand toutes ont paru.
+fin novembre, quand toutes ont paru : `effectifs_ccss.csv` et
+`effectifs_caisses_propres.csv` se complètent à la main, une ligne par régime
+et par année ; `scripts/fetch/drees_eacr.py`, puis
+`scripts/verifier_donnees.py`, refont les deux fichiers de la DREES. La tête
+des fiches suit d'elle-même la dernière année que les deux sources ont en
+commun. Une année en retard ne bloque rien : les tests en avertissent.
 
 **Deux sources en désaccord** : garder les deux, afficher celle que désigne ce
 tableau, et ne jamais faire la moyenne. On cherche l'écart dans la définition

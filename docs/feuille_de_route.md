@@ -8469,15 +8469,14 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 22 décembre 2026.** La page « Les caisses » (`caisses/`) a une
 fiche pour chacun des 89 régimes qui servent des pensions, écrite dans le bloc
-`caisse` du régime. Leurs phrases fausses sont corrigées, chacune contre sa
-source ; `tests/test_phrases_des_fiches.py` les garde. Lire `docs/definitions.md`
-avant d'ajouter un chiffre. Reste, dans l'ordre :
-mettre en tête de chaque fiche l'effectif observé le plus récent, au lieu de la
-projection du COR de juin 2024 (la courbe des clercs de notaire monte en 2024
-alors que leur régime est fermé) ; revoir le titre de la page, qui compte des
-fiches et non des régimes ; compléter les séries des fiches à une seule année ;
-ajouter la pension moyenne. Note :
-`193/2026-12-22-les-phrases-fausses-des-fiches.md`.
+`caisse` du régime. En tête de chaque fiche, le dernier effectif observé, avec
+son année et ses sources ; le COR ne dessine plus que les courbes
+(`tests/test_chiffres_observes.py`). Lire `docs/definitions.md` avant d'ajouter
+un chiffre : la mise à jour de fin novembre y est. Reste, dans l'ordre : revoir
+le titre de la page, qui compte des fiches et non des régimes, et ses
+familles ; relire à la source les cotisants de l'Agirc-Arrco ; compléter les
+séries des fiches à une seule année ; ajouter la pension moyenne. Note :
+`193/2026-12-22-les-chiffres-observes-en-tete.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

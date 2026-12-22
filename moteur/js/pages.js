@@ -3366,8 +3366,8 @@ ${g.tranche(`<div class="paire">
 // Chaque grande caisse de retraite, comment elle marche : demandée par le
 // propriétaire le 17 novembre 2026, sur la maquette qu'il a validée. Les
 // chiffres viennent du paquet (`paquet.caisses`, fabriqué par
-// `donnees/caisses_du_site.py`) : effectifs de 2024 et financement de 2023 du
-// COR, réserves de fin 2025, point de 2026. Le texte, lui, est ici : ce que
+// `donnees/caisses_du_site.py`) : derniers effectifs observés, financement de
+// 2023 et courbes du COR, réserves de fin 2025, point de 2026. Le texte, lui, est ici : ce que
 // chaque caisse couvre, comment on y gagne des droits, comment la pension se
 // calcule, qui décide.
 
@@ -3459,12 +3459,26 @@ const MOTS_DES_EFFECTIFS = {
   CDC: { retraite: "pension", retraites: "pensions", un: "une" },
   IEOM: { cotisant: "emploi déclaré", cotisants: "emplois déclarés" },
   rafp: { cotisants: "agents ayant déjà cotisé", retraites: "rentes et capitaux" },
+  // Les Comptes n'en donnent que des bénéficiaires, la DREES ses retraités.
+  cavimac: {},
+};
+
+/** Ceux qu'une fiche compte à part de ses retraités : d'ordinaire, qui n'a
+ * dans la caisse que la réversion d'un autre. */
+const SURVIVANTS = {
+  asv_conventionnes: "conjoints survivants",
+  crpn: "conjoints ou enfants d'affiliés décédés",
 };
 
 function motsDesEffectifs(ident, c) {
   return { cotisant: "cotisant", cotisants: "cotisants", retraite: "retraité",
     retraites: "retraités", un: "un",
     ...(MOTS_DES_EFFECTIFS[ident] || MOTS_DES_EFFECTIFS[c.source]) };
+}
+
+/** L'année d'un chiffre de tête, et ce qu'il est : tous sont observés. */
+function observes(c, mots) {
+  return `${mots.un === "une" ? "observées" : "observés"} en ${c.annee}`;
 }
 
 /** Un rapport entre effectifs : passé dix, sa décimale n'apprend rien. */
@@ -3510,14 +3524,15 @@ function personnagesDeLaCaisse(ident, c, t) {
       ? `${rapport >= 2 ? mots.cotisants : mots.cotisant} pour ${mots.un} ${mots.retraite}`
       : `${mots.cotisant} pour ${rapportEcrit(1 / rapport)} ${mots.retraites}`;
   // La CNAVPL compte les affiliés de chaque section à la base commune.
-  const base = c.source === "CNAVPL" ? ", au régime de base" : "";
-  const conjoints = c.reversions
-    ? `, et ${g.nombre(c.reversions, 0)} conjoints survivants` : "";
+  const base = c.source === "CNAVPL" && !c.sources_de_tete ? ", au régime de base" : "";
+  const conjoints = !c.reversions ? "" : SURVIVANTS[ident]
+    ? `, et ${g.nombre(c.reversions, 0)} ${SURVIVANTS[ident]}`
+    : `, et ${g.nombre(c.reversions, 0)} veuves et veufs qui n'ont ici que la réversion`;
   return `<p class="caisse-chiffre">${grand}</p><p>${phrase}</p>`
     + `<svg class="caisse-gens" viewBox="0 0 ${largeur} 60" aria-hidden="true">`
     + `${actifs}<text x="${xPour}" y="40">pour</text>${retraites}</svg>`
     + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} ${mots.cotisants}, `
-    + `${g.nombre(c.retraites, 0)} ${mots.retraites} en ${c.annee || 2024}${conjoints}${base}.</p>`;
+    + `${g.nombre(c.retraites, 0)} ${mots.retraites} ${observes(c, mots)}${conjoints}${base}.</p>`;
 }
 
 /**
@@ -3535,7 +3550,7 @@ function personneNePaie(c, mots) {
     + `<svg class="caisse-gens" viewBox="0 0 ${Math.max(20 + n * 30, 200)} 60" `
     + `aria-hidden="true">${dessin}</svg>`
     + `<p class="caisse-note">Le rapport ne lui compte pas de cotisant, et `
-    + `${g.nombre(c.retraites, 0)} ${mots.retraites} en ${c.annee || 2024}.</p>`;
+    + `${g.nombre(c.retraites, 0)} ${mots.retraites} ${observes(c, mots)}.</p>`;
 }
 
 /**
@@ -3545,8 +3560,8 @@ function personneNePaie(c, mots) {
 function cotisantsInconnus(t, c, mots) {
   return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants ne sont pas "
     + "publiés</p>"
-    + `<p class="caisse-note">${g.nombre(c.retraites, 0)} ${mots.retraites} en `
-    + `${c.annee}. ${t.cotisantsManquent || ""}</p>`;
+    + `<p class="caisse-note">${g.nombre(c.retraites, 0)} ${mots.retraites} `
+    + `${observes(c, mots)}. ${t.cotisantsManquent || ""}</p>`;
 }
 
 /**
@@ -3599,6 +3614,78 @@ function rendementDuPoint(point) {
 const DERNIERE_ANNEE_OBSERVEE_COR = 2023;
 
 /**
+ * D'où viennent les cotisants et les retraités de tête (note de décision
+ * 0010) : la source de chacun, nommée une fois par fiche.
+ */
+const SOURCES_DE_TETE = {
+  cotisants: {
+    CCSS: "aux Comptes de la Sécurité sociale",
+    CNAV: "salariés et indépendants, à l'annexe 1 du PLFSS 2027",
+    AGIRC_ARRCO: "aux chiffres 2026 de l'Agirc-Arrco",
+    CNBF: "au rapport 2025 de la CNBF, le 31 décembre",
+    CRPN: "nombre arrondi, au rapport de la Cour des comptes de décembre 2025",
+    ERAFP: "agents qui ont cotisé, nombre arrondi, au rapport 2025 de l'ERAFP",
+    CARMF_COMPLEMENTAIRE: "au 1er juillet, au rapport d'activité 2025 de la CARMF",
+  },
+  retraites: {
+    DREES: "à l'enquête de la DREES auprès des caisses",
+    CCSS: "aux mêmes Comptes",
+    CNAV: "aux chiffres de la Cnav au 31 décembre 2025",
+    CNBF: "au même rapport",
+    CRPN: "80 % des 25 491 pensionnés que compte la Cour, qui divise par tous, "
+      + "capitaux uniques compris, et trouve 1,42 cotisant pour un",
+    ERAFP: "rentes en paiement, au même rapport",
+    CARMF_COMPLEMENTAIRE: "au même rapport, dans la complémentaire",
+  },
+};
+
+/** Ce qu'une fiche ajoute à ses sources de tête. */
+const PRECISIONS_DE_TETE = {
+  fpe: " Les 24 411 personnes qui, selon le COR, touchent une pension civile "
+    + "et une militaire y comptent une fois.",
+  cnracl: " Les Comptes ne trouvent que 1 273 479 retraités : cet écart reste inexpliqué.",
+  crpn: " Les Comptes de la Sécurité sociale comptent 42 133 cotisants : cet "
+    + "écart reste inexpliqué.",
+  msa_rco: " La loi affilie les mêmes personnes au régime de base et à la "
+    + "complémentaire. Dans la courbe, les cotisants viennent du COR jusqu'en "
+    + "2022, puis des Comptes.",
+  cnbf_complementaire: " La loi affilie les mêmes personnes au régime de base "
+    + "et à la complémentaire.",
+};
+
+/**
+ * Pourquoi le COR s'écarte de l'observé de plus de cinq pour cent
+ * (`ecart_du_cor`, que `donnees/caisses_du_site.py` mesure).
+ */
+const ECARTS_DU_COR = {
+  cnavpl: "Le COR compte sans doute tous les micro-entrepreneurs inscrits, même "
+    + "ceux qui n'ont rien facturé, donc rien cotisé.",
+  cnbf: "Parmi les retraités, le COR compte sans doute une partie des veuves "
+    + "et des veufs ; l'écart des cotisants reste inexpliqué.",
+  rci: "Le COR écarte qui gagne trop peu pour acquérir un point et une partie "
+    + "des micro-entrepreneurs, que les Comptes gardent : cela explique sans "
+    + "doute l'écart.",
+  mines: "Cet écart reste inexpliqué.",
+  crpcen: "Il partait de 60 378 en 2023, alors que le régime est fermé aux "
+    + "nouveaux depuis septembre 2023 : ce bond reste inexpliqué, et la courbe "
+    + "du COR n'est pas montrée.",
+};
+
+function sourcesDeLaTete(ident, c) {
+  const s = c.sources_de_tete;
+  if (!s) return "";
+  const e = c.ecart_du_cor;
+  if (e && !ECARTS_DU_COR[ident]) throw new Error(`écart au COR inexpliqué : ${ident}`);
+  return `<p class="caisse-note">En tête de fiche, année ${c.annee}. Cotisants : `
+    + `${SOURCES_DE_TETE.cotisants[s.cotisants]}. Retraités : `
+    + `${SOURCES_DE_TETE.retraites[s.retraites]}.${PRECISIONS_DE_TETE[ident] || ""}`
+    + (e ? ` Pour ${e.annee}, le COR projetait ${e.mesures.map((m) => `${g.nombre(m.cor, 0)} `
+      + `${m.mesure === "cotisants" ? "cotisants" : "retraités"}, contre ${g.nombre(m.observe, 0)} observés`).join(", et ")}. `
+      + ECARTS_DU_COR[ident] : "")
+    + "</p>";
+}
+
+/**
  * D'où viennent les effectifs d'un régime que compte sa caisse (7 décembre
  * 2026) : le rapport qui les publie, et ce qu'il appelle un retraité.
  */
@@ -3632,9 +3719,6 @@ const SOURCE_DES_EFFECTIFS = {
   ASSEMBLEES: "Pensionnés fin 2025 : 1 926 anciens députés, au rapport de la "
     + "commission des comptes de l'Assemblée nationale, et 746 anciens "
     + "sénateurs, au rapport du Sénat sur ses comptes.",
-  DREES: "Retraités de droit direct, à l'enquête annuelle de la DREES auprès "
-    + "des caisses ; cotisants, ceux du régime de base, que le COR compte : la "
-    + "loi affilie les mêmes personnes aux deux régimes.",
 };
 
 function demographieDeLaCaisse(ident, c) {
@@ -3653,25 +3737,30 @@ function demographieDeLaCaisse(ident, c) {
   const echelle = enMillions ? 1e6 : enPersonnes ? 1 : 1e3;
   const decimales = enPersonnes || plusGrand / echelle >= 20 ? 0 : 1;
   const mots = motsDesEffectifs(ident, c);
+  const tete = sourcesDeLaTete(ident, c);
   const titre = (mot) => mot[0].toUpperCase() + mot.slice(1);
   const series = [
     new g.Serie(titre(mots.cotisants), d.cotisants.map((v) => v / echelle), "var(--actuel)"),
     new g.Serie(titre(mots.retraites), d.retraites.map((v) => v / echelle), "var(--liberal)"),
   ];
-  const duCor = (c.source || "COR") === "COR";
-  const repere = duCor && d.annees[0] <= DERNIERE_ANNEE_OBSERVEE_COR
-    ? DERNIERE_ANNEE_OBSERVEE_COR : null;
+  const repere = c.observe_jusqu_en && d.annees[0] <= c.observe_jusqu_en
+    ? c.observe_jusqu_en : null;
   const source = c.source === "CNAVPL"
-    ? "<p class=\"caisse-note\">Cotisants et allocataires de droit direct de la "
+    ? `<p class="caisse-note">${tete ? "Courbe : cotisants" : "Cotisants"} et `
+      + "allocataires de droit direct de la "
       + "section au régime de base, hors micro-entrepreneurs et conjoints "
-      + "collaborateurs, au recueil statistique de la CNAVPL.</p>"
-    : c.source === "CCSS"
+      + "collaborateurs, au recueil statistique de la CNAVPL."
+      + `${ident === "cipav" ? " En 2025, avec les "
+        + "micro-entrepreneurs, 352 555 cotisants pour 187 062 retraités, soit 1,9 pour un." : ""}</p>`
+    : c.source === "CCSS" && !tete
       ? "<p class=\"caisse-note\">Cotisants, et bénéficiaires d'une pension de "
         + "vieillesse, de droit direct ou de réversion, au rapport à la "
         + "Commission des comptes de la Sécurité sociale.</p>"
       : SOURCE_DES_EFFECTIFS[c.source]
         ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "";
-  return source + g.graphique(
+  const projetee = c.observe_jusqu_en && !repere
+    ? "<p class=\"caisse-note\">Toute cette courbe est une projection du COR.</p>" : "";
+  return tete + source + projetee + g.graphique(
     `${titre(mots.cotisants)} et ${mots.retraites}, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : enPersonnes ? "personnes" : "milliers",
     false, decimales, true,
@@ -3893,8 +3982,14 @@ ${g.tranche(toutes, true)}
 
 ${g.tranche(regimes, true)}
 
-<div class="note">${g.depliant("D'où viennent les chiffres", `<p>Effectifs,
-leurs courbes et financement : compléments du rapport du COR de juin 2024.
+<div class="note">${g.depliant("D'où viennent les chiffres", `<p>Les effectifs
+en tête de fiche sont observés, les derniers publiés pour les cotisants et les
+retraités d'une même année. D'ordinaire, les cotisants, en moyenne de l'année,
+viennent des Comptes de la Sécurité sociale, et les retraités, au 31 décembre,
+de l'enquête de la DREES ; sinon, du rapport de la caisse. Un même retraité
+figure sur plusieurs fiches quand il touche plusieurs pensions : elles ne
+s'additionnent pas. Courbes, projections et
+financement : compléments du rapport du COR de juin 2024.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
 2026 : barèmes des caisses. Complémentaires des libéraux : recueil

@@ -1,4 +1,4 @@
-# Bénéficiaires d'une pension de vieillesse et cotisants des petits régimes de base, par année
+# Bénéficiaires d'une pension de vieillesse et cotisants des régimes de base hors régime général, par année
 # source_id: dss_ccss_effectifs_regimes
 # unite: personnes
 # fiabilite:
@@ -20,26 +20,104 @@
 #    ferroviaires d'outre-mer (CRRFOM) et le chemin de fer franco-éthiopien
 #    (CRCFE). Le rapport d'octobre 2024 l'écrit par un zéro, ceux de 2025 et
 #    de 2026 laissent la case vide ; le fichier porte 0.
-# 3. LES RÉGIMES DU COR (FSPOEIE, CNIEG, SNCF...) sont aussi au tableau ; leur
-#    démographie se lit chez le COR (`cotisants.csv`), et ils ne sont pas ici.
+# 3. LES GRANDS RÉGIMES (22 décembre 2026) : les Comptes donnent leurs
+#    COTISANTS de tête sur la page des caisses ; leurs retraités de droit
+#    direct se lisent à la DREES. Les Comptes révisent leurs années passées,
+#    et leur tableau 1 ne dit pas toujours comme leurs fiches de régime : on
+#    prend l'édition la plus récente, et la fiche du régime quand elle existe.
+#    2023, édition d'octobre 2024, p. 149, sauf la CNAVPL ; 2024, édition
+#    d'octobre 2025, p. 143 ; 2025, édition d'octobre 2026, p. 155. De
+#    l'édition d'octobre 2026, fiches 4.8 à 4.14 (p. 187 à 199), pour 2024 et
+#    2025 : MSA salariés, MSA exploitants, État, CNRACL, SNCF, CNIEG, CNAVPL
+#    (2023 compris). L'État de 2024 y passe de 2 008 352 cotisants à
+#    1 968 835, la CNAVPL de 882 980 à 869 724, la MSA salariés de 764 922 à
+#    766 966 ; en 2025, la MSA salariés a 787 298 cotisants au tableau 1 et
+#    780 553 à sa fiche.
+# 4. LES CLERCS DE NOTAIRES DE 2025 (`crpcen`) sont arrondis par la source :
+#    50 000 cotisants.
+# 5. `droit_direct` n'est rempli que pour la CNAVPL, dont le compte de 2024
+#    (460 992) est celui de la DREES (460 991) à une personne près : 2025 se
+#    lit donc ici avant que la DREES ne paraisse. Ailleurs les deux diffèrent
+#    (CNIEG 2024 : 142 959 contre 136 781), et la colonne reste vide.
 #
-# PDF : https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf
-annee,regime,beneficiaires,cotisants
-2023,cavimac,35857,17383
-2024,cavimac,32301,17683
-2025,cavimac,30746,17610
-2023,opera_de_paris,1909,1817
-2024,opera_de_paris,1930,1769
-2025,opera_de_paris,1959,1787
-2023,comedie_francaise,445,347
-2024,comedie_francaise,443,352
-2025,comedie_francaise,448,352
-2023,seita,6955,0
-2024,seita,6102,0
-2025,seita,6131,0
-2023,regies_ferroviaires_outre_mer,46,0
-2024,regies_ferroviaires_outre_mer,40,0
-2025,regies_ferroviaires_outre_mer,34,0
-2023,chemin_fer_franco_ethiopien,4,0
-2024,chemin_fer_franco_ethiopien,3,0
-2025,chemin_fer_franco_ethiopien,2,0
+# 6. DEUX COMPLÉMENTAIRES, l'Ircantec et celle des indépendants
+#    (`rci_complementaire`), viennent du chapitre 6 de l'édition d'octobre 2025
+#    (p. 241 et 245), que celle d'octobre 2026 n'a plus. Les cotisants des
+#    indépendants y sont « y compris micro-entrepreneurs » ; le COR, lui,
+#    écarte qui gagne trop peu pour un point et les micro-entrepreneurs
+#    imposés aux bénéfices non commerciaux (sa fiche de juin 2024, note 8) :
+#    1 669 913 en 2022, contre 2 841 967 ici en 2023.
+# 7. NON REPRIS du même chapitre, faute de mieux qu'un doute : le personnel
+#    navigant (42 133 cotisants en 2024, contre 36 000 à la Cour des comptes
+#    et 35 654 au COR ; la fiche dit l'écart) ; l'Agirc-Arrco (20 040 000,
+#    arrondi, qui confirme les 20 059 735 de la caisse).
+#
+# PDF : https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf
+#       https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf
+#       https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-octobre%202024.pdf
+#       https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf
+annee,regime,beneficiaires,cotisants,droit_direct
+2023,cavimac,35857,17383,
+2024,cavimac,32301,17683,
+2025,cavimac,30746,17610,
+2023,opera_de_paris,1909,1817,
+2024,opera_de_paris,1930,1769,
+2025,opera_de_paris,1959,1787,
+2023,comedie_francaise,445,347,
+2024,comedie_francaise,443,352,
+2025,comedie_francaise,448,352,
+2023,seita,6955,0,
+2024,seita,6102,0,
+2025,seita,6131,0,
+2023,regies_ferroviaires_outre_mer,46,0,
+2024,regies_ferroviaires_outre_mer,40,0,
+2025,regies_ferroviaires_outre_mer,34,0,
+2023,chemin_fer_franco_ethiopien,4,0,
+2024,chemin_fer_franco_ethiopien,3,0,
+2025,chemin_fer_franco_ethiopien,2,0,
+2023,msa_salaries,2243317,754895,
+2024,msa_salaries,2199236,766966,
+2025,msa_salaries,2157692,780553,
+2023,msa_exploitants,1174497,429423,
+2024,msa_exploitants,1138955,420847,
+2025,msa_exploitants,1106103,412451,
+2023,fonction_publique_etat,2260513,2041020,
+2024,fonction_publique_etat,2276819,1968835,
+2025,fonction_publique_etat,2284818,1955788,
+2023,fspoeie,81554,17790,
+2024,fspoeie,80384,16612,
+2025,fspoeie,79062,15613,
+2023,cnracl,1323278,2191490,
+2024,cnracl,1352056,2151694,
+2025,cnracl,1396350,2145774,
+2023,canssm,188436,773,
+2024,canssm,178290,699,
+2025,canssm,168362,586,
+2023,cnieg,178993,135775,
+2024,cnieg,182396,133091,
+2025,cnieg,181877,128863,
+2023,sncf,231815,112621,
+2024,sncf,226744,108877,
+2025,sncf,221579,105581,
+2023,ratp,46662,39956,
+2024,ratp,51853,39334,
+2025,ratp,51606,34840,
+2023,cnavpl,484179,883385,
+2024,cnavpl,515646,869724,460992
+2025,cnavpl,543147,867642,487086
+2023,enim,103202,29879,
+2024,enim,102001,30132,
+2025,enim,100752,30402,
+2023,crpcen,80793,66563,
+2024,crpcen,81468,55263,
+2025,crpcen,82130,50000,
+2023,banque_de_france,17056,7038,
+2024,banque_de_france,17103,6639,
+2025,banque_de_france,17047,6125,
+2023,cnbf,19977,76731,
+2024,cnbf,21479,78047,
+2025,cnbf,21558,79787,
+2023,ircantec,2451060,3204400,
+2024,ircantec,2490893,3245400,
+2023,rci_complementaire,1479837,2841967,
+2024,rci_complementaire,1514155,2988540,

@@ -387,8 +387,8 @@ caisse:
     trimestres exigés).
   decide: Le gouvernement, par décret ; la Caisse des dépôts gère le fonds pour l'État.
   fait: >-
-    {retraites_par_cotisant} retraités pour un ouvrier en activité : sur 100 €
-    reçus par le fonds en {annee_financement}, {part.etat} € venaient de l'État.
+    {retraites_par_cotisant} retraités pour un ouvrier en activité en {annee} :
+    sur 100 € reçus par le fonds en {annee_financement}, {part.etat} € venaient de l'État.
   textes:
     - {reference: "décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État", id: LEGIARTI000006767403}
     - {reference: "décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec", id: LEGIARTI000006781477}

@@ -541,6 +541,6 @@ caisse:
     approuve le régime.
   fait: >-
     {cotisants_par_retraite} avocats en activité pour un retraité de la
-    complémentaire.
+    complémentaire en {annee}.
   textes:
     - {reference: "code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats", id: LEGIARTI000037057630}

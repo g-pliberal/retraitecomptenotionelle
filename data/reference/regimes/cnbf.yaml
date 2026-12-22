@@ -787,8 +787,8 @@ caisse:
     revenu. Complémentaire : vos points × leur valeur.
   decide: Les avocats élisent son conseil.
   fait: >-
-    {cotisants_par_retraite} avocats en activité pour un retraité : la
-    profession est jeune.
+    {cotisants_par_retraite} avocats en activité pour un retraité en {annee} :
+    la profession est jeune.
   textes:
     - {reference: "code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", id: LEGIARTI000037063247}
     - {reference: "code de la sécurité sociale, L. 653-2 : la pension de base", id: LEGIARTI000053280412}
