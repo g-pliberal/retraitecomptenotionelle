@@ -1,6 +1,6 @@
 # Action 194 : le contrôle Z3 repart, le barème des buralistes déclaré
 
-**La panne.** « Propriétés du droit (Z3) » était rouge depuis le 7 décembre
+**La panne.** « Propriétés du droit (Z3) » était rouge depuis le 6 décembre
 2026 : un de ses tests échouait, et l'étape du contrôle se sautait. Un seul
 renvoi en cause sur tous ceux des régimes, le barème en points des gérants de
 débits de tabac. Il cite son texte « depuis le 1er janvier 2005 », et les
