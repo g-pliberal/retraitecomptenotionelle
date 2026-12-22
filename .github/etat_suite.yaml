@@ -1,18 +1,17 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: b1580f6ac1bb1921c308d9c54aeecbb8215b69ff
-date: 2026-12-22T21:44:25Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51168699766
+sources: 8f3b061413a7043c9e4b7b1b354ee82600aa20b0
+date: 2026-12-22T22:39:29Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51184609546
 presomptions: vert
 durees:
-  fabrique: 750
-  suite: 503
-  tranche_1: 466
-  tranche_2: 420
-  tranche_3: 503
-  tranche_4: 382
-  garde: 320
+  fabrique: 488
+  suite: 624
+  tranche_1: 436
+  tranche_2: 624
+  tranche_3: 539
+  tranche_4: 417
+  garde: 277
 bouge:
-  temoins: 7 sur 1011
-  plus_grand_ecart: "statut_gerant_debit_tabac_1935, scénario 1 : 14 586 € → 19 867 € par an (+36,20 %)"
+  temoins: 0 sur 1011
