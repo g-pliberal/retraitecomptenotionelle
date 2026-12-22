@@ -224,6 +224,13 @@ def _cas_releve() -> list[tuple[str, dict]]:
             "releve": lignes_releve(1998, 2015, "salarie_prive_non_cadre", 14000)
             + "," + lignes_releve(2016, 2038, "fonctionnaire_etat", 26000),
         }),
+        # Entré à la RATP en mars 2023, avant sa fermeture de septembre : le mois
+        # que le relevé ne porte pas, et que la page demande cette année-là.
+        ("releve_entree_l_annee_de_la_fermeture", {
+            "releve": lignes_releve(1998, 2022, "salarie_prive_non_cadre", 14000)
+            + "," + lignes_releve(2023, 2038, "agent_ratp", 40000),
+            "entree_agent_ratp": "2023-03",
+        }),
         # Le champ « Interruptions » reste lu : il donne à l'année son motif, ce
         # que le relevé ne sait pas dire. Le revenu de la ligne devient alors le
         # salaire de référence des régimes complémentaires.

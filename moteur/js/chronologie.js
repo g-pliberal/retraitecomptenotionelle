@@ -1081,6 +1081,29 @@ export function duReleve({
 }
 
 /**
+ * La chronologie d'un relevé, et le mois d'entrée que la personne dit pour un
+ * statut : une copie, où l'année d'emploi que ce mois désigne le porte
+ * (`mois_entree`). `entrees` : pour chaque affiliation, « AAAA-MM ». Le relevé
+ * ne donne que l'année ; sans ce mois, l'entrée se date de janvier. Voir
+ * `avec_mois_d_entree` du Python.
+ */
+export function avecMoisDEntree(chronologie, entrees, personne_ = ASSURE) {
+  const faits = (chronologie.faits ?? []).map((f) => ({ ...f }));
+  for (const affiliation of Object.keys(entrees).sort()) {
+    const [date] = dateDeclaree(entrees[affiliation], `l'entrée sous « ${affiliation} »`);
+    const rang = faits.findIndex((f) => f.personne === personne_ && f.sorte === EMPLOI
+      && f.attributs.affiliation === affiliation && "revenu" in f.attributs
+      && f.debut.slice(0, 4) === date.slice(0, 4));
+    if (rang < 0) {
+      throw new Error(`l'entrée sous « ${affiliation} » dite en ${date.slice(0, 7)} : `
+        + "le relevé n'y porte aucun emploi cette année-là");
+    }
+    faits[rang].attributs = { ...faits[rang].attributs, mois_entree: Number(date.slice(5, 7)) };
+  }
+  return { ...chronologie, faits };
+}
+
+/**
  * La chronologie, et les périodes assimilées que la personne déclare : une
  * copie, où chacune devient un fait `periode_assimilee`, dans l'ordre, après
  * ses autres faits. Chaque période : son `motif`, son `debut` et sa `fin` (la

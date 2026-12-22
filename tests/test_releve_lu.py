@@ -813,6 +813,53 @@ def test_le_releve_incomplet_avant_le_depart_est_dit():
         assert dite == bool(lecture.lignes), nom
 
 
+def test_le_releve_date_dit_le_mois_d_entree_dans_un_statut():
+    """Le relevé d'info-retraite date chaque période : le début de la première
+    d'un statut est son mois d'entrée, que la saisie n'aurait sinon qu'à
+    l'année. La même année, un emploi d'un autre régime n'en dit rien, une
+    période sans emploi non plus ; un relevé sans dates ne dit rien."""
+    def entrees(texte: str) -> dict[str, str]:
+        (brut,) = _lire_en_lot([{"lignes": texte.strip().split("\n"), "entrees": True}])
+        return brut["entrees"]
+
+    entete = ("Relevé de carrière\nDétail de votre carrière\n"
+              "Employeur/activité Date début Date fin Revenus* Régime(s)\n")
+    assert entrees(entete + """
+LIBRAIRIE DES QUAIS
+03/01/2022 31/12/2022 24 000 € L’Assurance retraite, Agirc-Arrco
+02/01/2023 28/02/2023 4 000 € L’Assurance retraite, Agirc-Arrco
+TRANSPORTS
+09/10/2023 31/12/2023 5 000 € CRP RATP
+06/03/2023 08/10/2023 21 000 € CRP RATP
+01/01/2024 31/12/2024 32 000 € CRP RATP
+""") == {"salarie_prive_non_cadre": "2022-01", "agent_ratp": "2023-03"}
+    assert entrees(entete + """
+TRANSPORTS
+02/01/2023 28/02/2023 Chômage 1 trimestre CRP RATP
+02/10/2023 31/12/2023 9 000 € CRP RATP
+""") == {"agent_ratp": "2023-10"}
+    # Une période sans montant, à zéro ou de maladie date l'entrée autant qu'une
+    # autre ; commencée une année d'avant — à cheval sur deux ans, ou l'année
+    # que le relevé attribue à un autre régime —, l'entrée est de janvier au
+    # plus tard. Un mois trop tardif ferait refuser un agent d'avant la fermeture.
+    apres = "\nAGENCE\n01/10/2023 31/12/2023 9 000 € CRP RATP"
+    for avant, mois in (("01/03/2023 31/08/2023 2 trimestres CRP RATP", "2023-03"),
+                        ("01/03/2023 31/08/2023 CRP RATP", "2023-03"),
+                        ("01/03/2023 31/08/2023 0 € CRP RATP", "2023-03"),
+                        ("01/03/2023 30/09/2023 Maladie 2 trimestres CRP RATP", "2023-03"),
+                        ("01/10/2022 31/08/2023 29 000 € CRP RATP", "2023-01"),
+                        ("03/01/2022 30/06/2022 24 000 € L’Assurance retraite\n"
+                         "01/07/2022 31/12/2022 9 000 € CRP RATP", "2023-01")):
+        assert entrees(entete + "TRANSPORTS\n" + avant + apres)["agent_ratp"] == mois, avant
+    assert entrees(entete + "TRANSPORTS\n06/03/2023 31/12/2023 3 trimestres CRP RATP") == {
+        "agent_ratp": "2023-03"}
+    # La ligne d'une seule complémentaire ne date pas le statut d'au-dessus.
+    assert entrees(entete + "TRANSPORTS\n01/10/2023 31/12/2023 9 000 € CRP RATP\n"
+                   "LIBRAIRIE\n02/01/2023 31/01/2023 900 € Agirc-Arrco") == {
+        "agent_ratp": "2023-10"}
+    assert entrees("Relevé de carrière\nCRP RATP\n2023 28 000 € 4 trimestres") == {}
+
+
 def _arret(lignes: list[str]) -> list[str]:
     return [note for note in lire_releve(lignes).notes
             if note.startswith("Le relevé s'arrête le ")]

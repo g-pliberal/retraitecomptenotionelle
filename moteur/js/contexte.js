@@ -10,7 +10,7 @@
  */
 
 import { DateMois, MOIS_PAR_AN } from "./calendrier.js";
-import { prolongerReleve, salaireMoyenAnnuel } from "./carriere.js";
+import { anneeDEntree, prolongerReleve, salaireMoyenAnnuel } from "./carriere.js";
 import { formaterBorne } from "./regimes.js";
 import { PARAMETRES_DEFAUT, cleParametres } from "./config.js";
 import { AssietteActivite } from "./assiette.js";
@@ -696,6 +696,7 @@ export class Contexte {
       releve = releveJusquAuDepart(simulateur, saisie, releve, motifs);
     }
     const carriere = simulateur.carriereReleve({
+      entrees: moisDEntree(simulateur.affiliations, saisie, releve),
       annee_naissance: saisie.naissance,
       mois_naissance: saisie.naissance_mois,
       jour_naissance: saisie.jourDeclare,
@@ -1044,7 +1045,7 @@ function verifierStatutsOuverts(affiliations, carriere, parcours) {
  * Le relevé ne compte pas de métiers : il porte des ANNÉES, dont chacune nomme
  * son statut. La date opposée à la fermeture est donc la première année
  * d'emploi déclarée sous ce statut, celle du recrutement (`anneeDEntree`) —
- * janvier, faute d'un mois que le relevé ne donne pas —, et la phrase le dit
+ * au mois que l'assuré a dit (`moisDEntree`), sinon en janvier —, et la phrase le dit
  * plutôt que de parler d'un « métier n° 2 » qui n'existe nulle part sur la
  * page.
  */
@@ -1057,9 +1058,25 @@ function verifierStatutsReleve(affiliations, carriere) {
     const [fermeture, entree] = ferme;
     throw new ErreurSaisie(phraseStatutFerme(
       affiliations, code, fermeture,
-      `la première année déclarée en emploi sous ce statut est ${entree.annee}`,
-    ));
+      Object.hasOwn(carriere.dates_entree, code)
+        ? `vous dites y entrer en ${entree}`
+        : `la première année déclarée en emploi sous ce statut est ${entree.annee}`,
+    ) + ` Dans le relevé, il s'écrit « ${affiliations.relevePar(code)} ».`);
   }
+}
+
+/**
+ * Les mois d'entrée dits qui tranchent : ceux d'un statut dont le relevé ouvre
+ * l'emploi l'année même où il ferme aux recrutés, en cours d'année. Les autres,
+ * restés d'un relevé retouché depuis, ne datent rien.
+ */
+function moisDEntree(affiliations, saisie, releve) {
+  const emplois = releve.filter((ligne) => ligne.type_periode === "emploi");
+  return Object.fromEntries(saisie.entrees.filter(([code]) => {
+    const annee = anneeDEntree(emplois, code);
+    return annee !== null && saisie.moisDEntreeDit(code, annee) !== null
+      && affiliations.fermetureEnCoursDAnnee(code, annee) !== null;
+  }));
 }
 
 /** `[fermeture, entrée]` si ce statut se déclare trop tard, sinon `null`. */

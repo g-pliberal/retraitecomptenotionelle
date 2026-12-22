@@ -516,6 +516,11 @@ export const MOIS_DE_GUERRE_MAXIMUM = 240;
  * sur le catalogue.
  */
 export const PREFIXE_DEMANDE = "demande_";
+/**
+ * Le préfixe des champs qui disent le mois d'entrée dans un statut que le relevé
+ * n'a daté qu'à l'année : « entree_agent_ratp=2023-10 ». Le code du statut suit.
+ */
+export const PREFIXE_ENTREE = "entree_";
 const CODE_DE_REGIME = /^[a-z][a-z0-9_]*$/;
 
 /**
@@ -845,6 +850,10 @@ export const DEFAUTS = Object.freeze({
   //: `depart_de_chaque_regime` date chaque pension (fiche
   //: `liquidation_regime_par_regime`).
   demandes: Object.freeze([]),
+  //: Le mois d'entrée dans un statut que le relevé porte, quand l'assuré le dit
+  //: (`PREFIXE_ENTREE`) : `[statut, « AAAA-MM »]`. Il ne sert qu'à l'année où le
+  //: statut ferme aux recrutés en cours d'année (`Contexte.moisDEntree`).
+  entrees: Object.freeze([]),
   //: L'invalidité et l'inaptitude (fiches `pension_d_invalidite_substituee`,
   //: `inaptitude_au_travail` et `retraite_pour_invalidite_fonction_publique`) :
   //: l'âge où la pension d'invalidité de la Sécurité sociale a commencé, que
@@ -1133,6 +1142,7 @@ export class Saisie {
         ? null : reel(parametres, "emploi_retraite_salaire", 0.0),
       emploi_retraite_employeur: parmi(parametres, "emploi_retraite_employeur",
         EMPLOYEURS_APRES_DEPART, "autre"),
+      entrees: entreesSaisies(parametres),
       demandes: demandesSaisies(parametres, origineDesAges(moisDeNaissance, jourNaissance)),
       invalidite: [undefined, null, ""].includes(parametres.invalidite) ? null
         : ageSaisi(parametres, "invalidite", 0.0, moisDeNaissance),
@@ -1597,7 +1607,8 @@ export class Saisie {
   /**
    * Le mois d'entrée dans cette affiliation, tel que la carrière le datera
    * (`Carriere.dateEntree`) : l'ouverture du premier métier qui la porte, ou
-   * janvier de sa première année d'emploi sur le relevé (`anneeDEntree`), une
+   * sa première année d'emploi sur le relevé (`anneeDEntree`), au mois dit
+   * (`moisDEntreeDit`) ou, faute de mieux, en janvier, une
    * année d'interruption ne l'ouvrant pas ; `null` si elle n'y figure pas, ou
    * tant que le relevé ne se lit pas. C'est lui qui choisit la fiche de paie
    * d'un régime fermé aux nouveaux entrants, par laquelle un net remonte au
@@ -1615,11 +1626,20 @@ export class Saisie {
         return null;
       }
       const annee = anneeDEntree(lignes, affiliation);
-      return annee === null ? null : new DateMois(annee, 1);
+      return annee === null ? null
+        : new DateMois(annee, this.moisDEntreeDit(affiliation, annee) ?? 1);
     }
     const debuts = this.lignesCarriere.filter((ligne) => !ligne.sans_emploi
       && this.affiliationDe(ligne.statut) === affiliation).map((ligne) => ligne.debut);
     return debuts.length ? this.dateDe(Math.min(...debuts)) : null;
+  }
+
+  /** Le mois d'entrée dit pour cette affiliation, s'il est de cette année ; sinon null. */
+  moisDEntreeDit(affiliation, annee) {
+    const dite = this.entrees.find(([code]) => code === affiliation);
+    if (dite === undefined) return null;
+    const [an, mois] = dite[1].split("-").map(Number);
+    return an === annee ? mois : null;
   }
 
   /**
@@ -3717,6 +3737,8 @@ export class Saisie {
             ? null : this.emploi_retraite_employeur],
         ].filter(([, valeur]) => valeur !== null))
         : {}),
+      ...Object.fromEntries(this.entrees.map(
+        ([code, mois]) => [`${PREFIXE_ENTREE}${code}`, mois])),
       ...Object.fromEntries(this.demandes.map(
         ([code, age_]) => [`${PREFIXE_DEMANDE}${code}`, this.moisDe(age_, true)])),
       ...Object.fromEntries([
@@ -4289,6 +4311,30 @@ function dateSaisie(parametres, nom) {
     throw new ErreurSaisie(`« ${nom} » : jour attendu entre 01 et 31 (reçu : ${brut}).`);
   }
   return { annee, mois, jour };
+}
+
+/**
+ * Les mois d'entrée que l'adresse dit, un par statut, dans l'ordre de leurs
+ * codes : « entree_<statut> », en « AAAA-MM ». Un champ vide ne dit rien.
+ */
+function entreesSaisies(parametres) {
+  const entrees = [];
+  for (const cle of Object.keys(parametres).sort()) {
+    if (!cle.startsWith(PREFIXE_ENTREE) || [undefined, null, ""].includes(parametres[cle])) {
+      continue;
+    }
+    const code = cle.slice(PREFIXE_ENTREE.length);
+    const date = dateSaisie(parametres, cle);
+    if (!CODE_DE_REGIME.test(code) || date === null) {
+      throw new ErreurSaisie(
+        `« ${cle} » : mois d'entrée dans un statut attendu en « AAAA-MM », comme `
+        + "« entree_agent_ratp=2023-10 ».",
+      );
+    }
+    entrees.push([code, `${String(date.annee).padStart(4, "0")}-`
+      + `${String(date.mois).padStart(2, "0")}`]);
+  }
+  return entrees;
 }
 
 /**

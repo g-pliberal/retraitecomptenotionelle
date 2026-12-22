@@ -18,7 +18,8 @@
  * présence de points Agirc, avant leur fusion de 2019, qui le dit. Le mois,
  * seul le relevé tous régimes d'info-retraite le donne, qui date chacune de
  * ses périodes : la saisie n'en garde que l'année, et la lecture ne retient
- * que la date où finit la dernière, pour dire à l'assuré une dernière année
+ * que le mois d'entrée dans chaque statut (`entrees`), qui tranche l'année où
+ * un régime ferme aux recrutés, et la date où finit la dernière, pour dire à l'assuré une dernière année
  * qui s'arrête avant décembre, que la simulation compterait pourtant entière
  * et dont elle prolongerait le revenu jusqu'au départ. Et le revenu du relevé
  * du régime général est PLAFONNÉ : la caisse ne reporte au compte que la part
@@ -242,6 +243,10 @@ export const MOTIFS = [
   ["sans activite", "sans_activite"],
   ["inactivite", "sans_activite"],
 ];
+
+/** Les motifs d'une période où l'assuré n'est pas en emploi : elle n'ouvre aucun statut. */
+const HORS_EMPLOI = new Set(["chomage_non_indemnise", "chomage_indemnise",
+  "service_militaire", "education_enfant", "sans_activite"]);
 
 /**
  * Ce à quoi se reconnaît un relevé, et sans quoi l'on ne lit rien.
@@ -596,6 +601,9 @@ export function lireReleve(lignes, anneeMaximale = null, revenuDesPoints = null)
   // La date où finit la période datée la plus tardive — `[année, mois, jour]` —,
   // que seul le relevé d'info-retraite écrit.
   let fin = null;
+  // Le mois où commence la première période datée de chaque statut, que le même
+  // relevé écrit : `année × 12 + mois - 1`.
+  const debuts = new Map();
 
   // Le plafond des années lues : celui que l'appelant donne, resserré par la
   // date d'édition du document quand il la porte. Ce qui est postérieur est une
@@ -678,6 +686,18 @@ export function lireReleve(lignes, anneeMaximale = null, revenuDesPoints = null)
 
     const { annee, nombres, plage, parLaDate, dates } = anneeEtNombres(ligne);
     if (annee === null) continue;
+    // L'ENTRÉE DANS UN STATUT se lit avant tout tri : une période sans montant,
+    // de maladie, ou à cheval sur deux ans ne fait pas une ligne de carrière,
+    // mais dit que l'agent y était déjà. Une ligne de complémentaire seule ne
+    // dit pas le statut ; une période hors de tout emploi n'y fait pas entrer.
+    if (dates >= 2 && courant !== null && section !== null && section.genre !== "indice"
+        && !HORS_EMPLOI.has(motifDe(plat))) {
+      const [, , mois, millesime] = [...ligne.matchAll(DATE)][0].map(Number);
+      const rang = millesime * 12 + mois - 1;
+      if (mois >= 1 && mois <= MOIS.length) {
+        debuts.set(courant.statut, Math.min(debuts.get(courant.statut) ?? rang, rang));
+      }
+    }
     if (plage) { ignorees.push(ligne); continue; }
     // UNE LIGNE DE TABLEAU PORTE QUELQUES COLONNES, PAS QUARANTE. Un PDF peut
     // porter deux fois le même texte — une couche visible, mise en page, et une
@@ -1009,10 +1029,30 @@ export function lireReleve(lignes, anneeMaximale = null, revenuDesPoints = null)
   }
   return {
     lignes: lues, interruptions: fusionner(interruptions), ignorees, regimes,
-    notes, naissance, moisDeNaissance,
+    notes, naissance, moisDeNaissance, entrees: moisDEntreeLus(lues, debuts),
   };
 }
 
+
+/**
+ * Le mois d'entrée dans chaque statut lu, « AAAA-MM », l'année où la carrière le
+ * porte pour la première fois : le début de sa première période datée, ou
+ * janvier quand elle a commencé plus tôt — l'année d'avant peut être allée à un
+ * autre régime. Un statut que le relevé ne date pas si tôt n'y figure pas.
+ */
+function moisDEntreeLus(lues, debuts) {
+  const entrees = {};
+  const vus = new Set();
+  for (const { annee, statut, revenu, motif } of lues) {
+    if (vus.has(statut) || (revenu <= 0 && motif)) continue;
+    vus.add(statut);
+    const rang = Math.max(debuts.get(statut) ?? Infinity, annee * 12);
+    if (rang < (annee + 1) * 12) {
+      entrees[statut] = `${annee}-${String((rang % 12) + 1).padStart(2, "0")}`;
+    }
+  }
+  return entrees;
+}
 
 /**
  * Le revenu que disent les points d'une année, le statut qui le porte, et s'il

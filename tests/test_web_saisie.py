@@ -23,7 +23,7 @@ from retraite_notionnelle.config import Parametres
 from retraite_notionnelle.donnees.chargement import charger_periodes_non_travaillees
 from retraite_notionnelle.web.site import ErreurSite, disponible, module, rendre, site
 import facade
-from outils_pont import refus_de_la_saisie, saisie_du_portage
+from outils_pont import RefusDuPortage, refus_de_la_saisie, saisie_du_portage
 from outils_web import (
     _echelle, _prose, contexte, montants_du_portage, page, pages, saisies,
 )
@@ -1299,6 +1299,164 @@ def test_un_statut_ferme_est_refuse_aussi_sur_un_releve():
     })
     with pytest.raises(ErreurSite, match=refus_de_la_saisie("première année déclarée")):
         site().contexte.simuler(saisie)
+
+
+#: Les neuf statuts fermés aux recrutés EN COURS D'ANNÉE, et le mois où chacun
+#: ferme : loi n° 2023-270, art. 1er, et décrets de 2023 pour les cinq du
+#: 1er septembre 2023 ; décret n° 2010-975 (mines) ; 1er mai 2005 (CANSSM) ;
+#: 1er octobre 1954 (chemins de fer secondaires). Le statut de droit commun de
+#: qui entre ensuite, et ses régimes de l'année d'après.
+_PRIVE = ("salarie_prive_non_cadre", {"regime_general", "agirc_arrco"})
+_PUBLIC = ("contractuel_public", {"regime_general", "ircantec"})
+FERMES_EN_COURS_D_ANNEE = {
+    "agent_ratp": (2023, 9, "ratp", _PRIVE),
+    "agent_ieg": (2023, 9, "ieg", _PRIVE),
+    "clerc_de_notaire": (2023, 9, "crpcen", _PRIVE),
+    "agent_banque_de_france": (2023, 9, "banque_de_france", _PRIVE),
+    "membre_cese": (2023, 9, "cese_membres", _PUBLIC),
+    "mineur": (2010, 9, "mines", ("salarie_prive_non_cadre", {"regime_general", "arrco"})),
+    "agent_statutaire_canssm": (2005, 5, "canssm_personnel", _PUBLIC),
+    "agent_chemins_fer_secondaires":
+        (1954, 10, "chemins_fer_secondaires", ("salarie_prive_non_cadre", {"regime_general"})),
+    "agent_chemins_fer_secondaires_actif":
+        (1954, 10, "chemins_fer_secondaires", ("salarie_prive_non_cadre", {"regime_general"})),
+}
+
+
+def _entre_en(statut: str, annee: int, mois: int | None = None, **champs) -> dict:
+    """Un relevé de vingt-cinq ans sous ce statut, qui commence cette année-là,
+    et le mois d'entrée quand il est dit."""
+    releve = ",".join(f"{a}:{statut}:{30000 if a > 1960 else 3000}:4"
+                      for a in range(annee, annee + 25))
+    return {"naissance": str(annee - 25), "liquidation": "64", "releve": releve,
+            **({f"entree_{statut}": f"{annee}-{mois:02d}"} if mois else {}), **champs}
+
+
+def _regimes(comparaison) -> set[str]:
+    return {pension.regime for pension in comparaison.actuel.pensions_par_regime}
+
+
+def test_une_embauche_d_octobre_2023_a_la_ratp_mene_au_droit_commun(saisies):
+    """La RATP est fermée « aux recrutés à compter du 1er septembre 2023 »
+    (loi n° 2023-270, art. 1er). Un relevé ne porte que l'année : « 2023 » se
+    lisait janvier, et l'embauché d'octobre gardait le régime spécial. Son mois
+    d'entrée dit, il est refusé comme le même métier daté au mois, et le statut
+    que le refus nomme mène au régime général et à l'Agirc-Arrco."""
+    with pytest.raises(RefusDuPortage) as refus:
+        saisies.simuler(_entre_en("agent_ratp", 2023, 10))
+    message = str(refus.value)
+    assert "depuis septembre 2023" in message
+    assert "octobre 2023" in message
+    assert "« Salarié du secteur privé, non cadre »" in message
+    assert "Dans le relevé, il s'écrit « salarie_prive_non_cadre »." in message
+    assert _regimes(saisies.simuler(_entre_en("salarie_prive_non_cadre", 2023))) == {
+        "regime_general", "agirc_arrco"}
+
+
+@pytest.mark.parametrize("statut", FERMES_EN_COURS_D_ANNEE)
+def test_le_mois_d_entree_tranche_l_annee_de_la_fermeture(statut, saisies):
+    """Le mois d'avant garde l'ancien régime ; le mois de la fermeture est déjà
+    au droit commun. Sans mois, l'adresse déjà partagée se calcule comme avant."""
+    annee, mois, ancien, (commun, regimes) = FERMES_EN_COURS_D_ANNEE[statut]
+    muette = saisies.simuler(_entre_en(statut, annee))
+    avant = saisies.simuler(_entre_en(statut, annee, mois - 1))
+    assert ancien in _regimes(avant)
+    assert _regimes(muette) == _regimes(avant)
+    entree = avant.carriere.dates_entree[statut]
+    assert (entree.annee, entree.mois) == (annee, mois - 1)
+    libelle = site().contexte.simulateur().affiliations.libelle(commun)
+    with pytest.raises(RefusDuPortage, match=re.escape(f"« {libelle} »")):
+        saisies.simuler(_entre_en(statut, annee, mois))
+    assert regimes <= _regimes(saisies.simuler(_entre_en(commun, annee)))
+
+
+def test_seuls_les_neuf_statuts_fermes_en_cours_d_annee_demandent_le_mois(page):
+    """Le champ n'apparaît que si la première année d'emploi sous le statut est
+    celle de sa fermeture, et que celle-ci tombe en cours d'année."""
+    affiliations = site().contexte.simulateur().affiliations
+    fermes = {code: borne for code in affiliations.codes
+              if (borne := affiliations.fermeture_entrants(code)) is not None}
+    assert {code: (borne.annee, borne.mois) for code, borne in fermes.items()
+            if borne.mois != 1} == {
+        code: cas[:2] for code, cas in FERMES_EN_COURS_D_ANNEE.items()}
+    for code, borne in fermes.items():
+        texte = page("/simuler", **_entre_en(code, borne.annee))
+        assert (f'name="entree_{code}"' in texte) == (code in FERMES_EN_COURS_D_ANNEE), code
+        texte = page("/simuler", **_entre_en(code, borne.annee - 1))
+        assert 'name="entree_' not in texte, code
+
+
+def test_la_page_demande_le_mois_et_dit_ce_qu_elle_suppose(page):
+    """Sans mois, la page calcule comme avant et le dit ; le mois choisi, elle se
+    tait, le garde, et montre encore le champ sous le refus."""
+    suppose = "le calcul vous suppose entré avant septembre 2023"
+    texte = page("/simuler", **_entre_en("agent_ratp", 2023))
+    assert suppose in texte
+    assert '<option value="2023-10">octobre 2023</option>' in texte
+    texte = page("/simuler", **_entre_en("agent_ratp", 2023, 3))
+    assert suppose not in texte
+    assert '<option value="2023-03" selected>mars 2023</option>' in texte
+    texte = page("/simuler", **_entre_en("agent_ratp", 2023, 10))
+    assert "Saisie refusée" in texte
+    assert '<option value="2023-10" selected>octobre 2023</option>' in texte
+
+
+def test_un_releve_a_corriger_garde_le_mois_deja_dit(page):
+    """Le relevé mal formé ne dit plus quel mois demander : le champ caché
+    garde celui qui était dit, que le formulaire corrigé renvoie."""
+    texte = page("/simuler", naissance=1998, liquidation=64, releve="2023:agent_ratp",
+                 entree_agent_ratp="2023-10")
+    assert "Saisie refusée" in texte
+    assert '<input type="hidden" name="entree_agent_ratp" value="2023-10">' in texte
+
+
+def test_janvier_vaut_aussi_pour_qui_est_entre_avant(page):
+    """Entré fin 2022, une année que le relevé laisse à un autre employeur,
+    l'agent a 2023 pour première année : janvier est sa réponse."""
+    texte = page("/simuler", **_entre_en("agent_ratp", 2023))
+    assert '<option value="2023-01">janvier 2023, ou avant</option>' in texte
+    assert "jamais le mois" not in texte
+
+
+def test_une_annee_sans_emploi_n_ouvre_pas_le_statut(page, saisies):
+    """Au chômage en 2022 sous le statut, au travail en 2023 : l'entrée est de
+    2023, et son mois se demande ; au chômage en 2023, elle est de 2024."""
+    champs = _entre_en("agent_ratp", 2022)
+    texte = page("/simuler", **champs, interruptions="2022:2022:chomage_indemnise")
+    assert 'name="entree_agent_ratp"' in texte
+    with pytest.raises(RefusDuPortage, match="est 2024"):
+        saisies.simuler({**_entre_en("agent_ratp", 2023, 3),
+                         "interruptions": "2023:2023:chomage_indemnise"})
+
+
+def test_le_mois_d_entree_voyage_dans_l_adresse():
+    """Il s'y réécrit tel quel, et la saisie date l'entrée comme la carrière."""
+    saisie = saisie_du_portage(_entre_en("clerc_de_notaire", 2023, 3))
+    parametres = dict(parse_qsl(saisie.requete()))
+    assert parametres["entree_clerc_de_notaire"] == "2023-03"
+    lue = saisie.date_entree("clerc_de_notaire")
+    attendue = site().contexte.carriere(saisie).date_entree("clerc_de_notaire")
+    assert (lue.annee, lue.mois) == (attendue.annee, attendue.mois) == (2023, 3)
+
+
+@pytest.mark.parametrize("champs, refus", [
+    ({"entree_agent_ratp": "2023-13"}, "mois attendu entre 01 et 12"),
+    ({"entree_agent_ratp": "octobre"}, "mois d'entrée"),
+    ({"entree_Agent RATP": "2023-10"}, "mois d'entrée"),
+])
+def test_un_mois_d_entree_illisible_est_refuse(champs, refus):
+    with pytest.raises(ErreurSite, match=refus_de_la_saisie(refus)):
+        saisie_du_portage({**_entre_en("agent_ratp", 2023), **champs})
+
+
+def test_un_mois_d_entree_qui_ne_tranche_rien_ne_change_rien(saisies):
+    """Le relevé retouché après coup, un mois d'une autre année ou d'un autre
+    statut reste dans l'adresse : il ne date rien."""
+    champs = _entre_en("agent_ratp", 2015)
+    for reste in ({"entree_agent_ratp": "2023-10"}, {"entree_agent_ratp": "2015-06"},
+                  {"entree_agent_ieg": "2023-10"}):
+        carriere = saisies.simuler({**champs, **reste}).carriere
+        assert carriere.dates_entree == {}, reste
 
 
 def test_un_statut_inconnu_du_releve_est_refuse():

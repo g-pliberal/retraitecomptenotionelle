@@ -569,6 +569,29 @@ def test_l_enfant_invalide_a_80_pour_cent_est_un_fait_de_l_enfant(macro):
     assert facade.fait(releve, "enfant_invalide") == DateMois(2001, 1)
 
 
+def test_le_mois_d_entree_dit_d_un_releve_date_l_annee_d_emploi(macro):
+    """Le relevé ne donne que l'année d'une entrée ; le mois que l'assuré dit
+    va à l'année d'emploi qu'il désigne, et date l'entrée de la carrière. Les
+    deux jumeaux font la même chronologie ; sans mois, elle ne change pas."""
+    from retraite_notionnelle.calendrier import DateMois
+    options = {"annee_naissance": 1990, "sexe": "H", "age_liquidation": 64.0, "releve": [
+        LigneRelevee(annee=2022, affiliation="salarie_prive_non_cadre", revenu=30000.0),
+        LigneRelevee(annee=2023, affiliation="agent_ratp", revenu=30000.0),
+        LigneRelevee(annee=2024, affiliation="agent_ratp", revenu=30000.0)]}
+    construite = chronologie.du_releve(**options)
+    assert chronologie.avec_mois_d_entree(construite, {}) == construite
+    avec = chronologie.completer(
+        chronologie.avec_mois_d_entree(construite, {"agent_ratp": "2023-03"}))
+    assert [f["attributs"].get("mois_entree") for f in avec["faits"]
+            if f["sorte"] == "periode_d_activite"] == [None, 3, None]
+    carriere = Carriere.depuis_releve(macro=macro, **options, entrees={"agent_ratp": "2023-03"})
+    assert carriere.chronologie == avec
+    assert carriere.dates_entree == {"agent_ratp": DateMois(2023, 3)}
+    assert Carriere.depuis_releve(macro=macro, **options).dates_entree == {}
+    with pytest.raises(ValueError, match="aucun emploi cette année-là"):
+        chronologie.avec_mois_d_entree(construite, {"agent_ratp": "2021-03"})
+
+
 @pytest.mark.parametrize("declaree, message", [
     ({"enfant": 3, "depuis": None}, "l'invalidité de enfant_3, qui n'a pas de naissance dite"),
     ({"enfant": 1, "depuis": "1989-12"},

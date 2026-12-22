@@ -955,6 +955,22 @@ Année Employeur ou situation Revenu d'activité Trimestres
 """
 
 
+def _releve_ratp(periode: str) -> str:
+    """Un relevé d'info-retraite qui entre à la RATP en 2023."""
+    return ("Relevé de carrière\nDétail de votre carrière\n"
+            "Employeur/activité Date début Date fin Revenus* Régime(s)\nTRANSPORTS\n"
+            f"{periode}\n01/01/2024 31/12/2024 32 000 € CRP RATP\n")
+
+
+#: Le mois d'entrée que le formulaire porte après le dépôt, et ce qu'il en dit.
+MOIS_D_ENTREE = """(() => {
+  const menu = document.querySelector('#contenu select[name="entree_agent_ratp"]');
+  return { mois: menu && menu.value, menus: document.querySelectorAll(
+             '#contenu select[name^="entree_"]').length,
+           rapport: document.querySelector("#contenu .rapport-releve").textContent };
+})()"""
+
+
 def _deposer(nom: str, texte: str) -> str:
     """Le geste de qui dépose un fichier sur l'encadré du relevé."""
     return f"""(() => {{
@@ -999,6 +1015,19 @@ COURSES = [
         ],
         "rendre": MESSAGES,
     },
+    *({
+        # Un relevé qui entre à la RATP l'année de sa fermeture, daté puis non.
+        "nom": nom, "depart": "simuler/#naissance=1995-01-01&liquidation=2059-02",
+        "retenir": [],
+        "etapes": [{"jusqua": PRETE}, *(etape for texte in textes for etape in (
+            {"geste": _deposer("releve.txt", texte)},
+            {"jusqua": 'document.querySelector("#contenu .rapport-releve")'
+                       '.textContent.includes("années lues")'}, {"pause": 500}))],
+        "rendre": MOIS_D_ENTREE,
+    } for nom, textes in (
+        ("relevé daté", [_releve_ratp("02/10/2023 31/12/2023 9 000 € CRP RATP")]),
+        ("relevé sans date", [_releve_ratp("02/10/2023 31/12/2023 9 000 € CRP RATP"),
+                              _releve_ratp("2023 9 000 € 4 trimestres CRP RATP")]))),
     {
         # Un PDF déposé, dont la lecture attend son module ; puis un relevé en
         # texte, lu jusqu'au bout pendant ce temps ; puis le module du PDF.
@@ -1053,6 +1082,19 @@ def test_le_dernier_releve_depose_l_emporte():
     assert not course["fautes"], course["fautes"]
     assert "années lues" in course["rapport"] and not course["echec"], course["rapport"]
     assert "1998" in course["releve"], course["releve"]
+
+
+def test_le_releve_depose_porte_le_mois_d_entree_ou_le_demande():
+    """L'année où la RATP ferme aux recrutés, le mois d'entrée décide du
+    régime. Le relevé d'info-retraite date ses périodes : le mois en est repris,
+    et l'assuré n'a pas à le redire. Un relevé sans dates le laisse à préciser,
+    et n'hérite pas du mois du relevé déposé avant lui."""
+    date, muet = _courses()["relevé daté"], _courses()["relevé sans date"]
+    assert not date["fautes"] and not muet["fautes"], (date["fautes"], muet["fautes"])
+    assert (date["mois"], date["menus"]) == ("2023-10", 1), date["rapport"]
+    assert "octobre 2023, repris du relevé" in date["rapport"]
+    assert (muet["mois"], muet["menus"]) == ("", 1), muet["rapport"]
+    assert "à préciser sous le relevé" in muet["rapport"]
 
 
 # -- le panneau « Affichage » ------------------------------------------------

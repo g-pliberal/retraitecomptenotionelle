@@ -999,6 +999,7 @@ def _depuis_releve(
         reversion_agricole=None,
         prolongations_de_la_charge=(),
         enfants_invalides=(),
+        entrees=None,
 ): ...
 
 

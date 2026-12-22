@@ -24,7 +24,7 @@ import {
 } from "./calendrier.js";
 import {
   AFFILIATIONS_AGRICOLES, CONJOINTS_COLLABORATEURS, ancrageSalaireMoyen, bornesDeformation,
-  salaireMoyenAnnuel,
+  anneeDEntree, salaireMoyenAnnuel,
 } from "./carriere.js";
 import { repartition } from "./capitalisation.js";
 import { CourbeTauxSansRisque } from "./taux.js";
@@ -83,7 +83,7 @@ import {
   AGES_REFERENCE, AGE_DEBUT_MAXIMAL, AGE_DEBUT_MINIMAL, AGE_LIQUIDATION_MAXIMAL,
   AGE_LIQUIDATION_MINIMAL, ANNEE_MAXIMALE, ANNEE_MINIMALE, CLES_MODELISATION,
   CODES_SANS_EMPLOI, CONTRIBUTIONS_ETAT, CONVERSIONS_ACQUIS, CUMUL, DEFAUTS,
-  EMPLOYEURS_APRES_DEPART, PREFIXE_DEMANDE,
+  EMPLOYEURS_APRES_DEPART, PREFIXE_DEMANDE, PREFIXE_ENTREE,
   ACTIVITES_A_L_ETRANGER, AUTRE_ETAT, ENFANTS_MAXIMUM, ETRANGER_MAXIMUM, ErreurSaisie,
   MUTUELLE_MAXIMUM, ASSIMILEES_MAXIMUM, DISPOSITIFS_D_INSERTION, MOTIFS_D_ASSIMILATION,
   INDEXATIONS, LISSAGE_MAXIMUM, METIERS_MAXIMUM,
@@ -1121,7 +1121,7 @@ export function formulaire(saisie, contexte, comparaison = null) {
   ${reglagesSansChamp(saisie)}
   <h2 class="serif" style="margin-top:0">Votre carrière${bulleDuTitre(saisie)}</h2>
   <p class="consigne" style="margin-top:0.3rem">${consigneDuFormulaire(saisie)}</p>
-  ${releveFormulaire(saisie)}
+  ${releveFormulaire(saisie, affiliations)}
   ${basculeSituation(saisie)}
   ${desaccordDeSituation(saisie, contexte)}
   <div class="grille">${identite}</div>
@@ -1742,7 +1742,7 @@ export const EXEMPLE_RELEVE = "1998:salarie_prive_non_cadre:14200:4\n"
  * d'où vient la carrière. Ce qui le branche est dans `routeur.js`, avec le
  * reste de ce qui vit entre deux rendus.
  */
-function releveFormulaire(saisie) {
+function releveFormulaire(saisie, affiliations) {
   const bulle = g.bulle(
     "Ce que le relevé remplace, et comment il se lit",
     "Sans les trimestres, le modèle les déduit du montant. Le revenu est celui "
@@ -1782,9 +1782,63 @@ function releveFormulaire(saisie) {
   ${g.zone("releve", "Relevé de carrière", saisie.releve,
     `au plus ${RELEVE_MAXIMUM} lignes ; vide, la carrière est celle des `
     + "périodes, plus bas", 10,
-    { placeholder: EXEMPLE_RELEVE, spellcheck: "false" })}
+    { placeholder: EXEMPLE_RELEVE, spellcheck: "false" })}${entreesFormulaire(saisie, affiliations)}
 </details>
 `;
+}
+
+/**
+ * Les statuts dont le relevé ouvre l'emploi l'année même où ils ferment aux
+ * recrutés, en cours d'année : `[code, année, fermeture]`. L'année seule n'y
+ * tranche pas entre l'ancien régime et le droit commun. `null` tant que le
+ * relevé ne se lit pas.
+ */
+function entreesATrancher(saisie, affiliations) {
+  if (!saisie.releveActif) return [];
+  let lignes;
+  try {
+    lignes = saisie.releveAnalyse().filter((ligne) => ligne.type_periode === "emploi");
+  } catch (erreur) {
+    if (!(erreur instanceof ErreurSaisie)) throw erreur;
+    return null;
+  }
+  return [...new Set(lignes.map((ligne) => ligne.affiliation))]
+    .map((code) => {
+      const annee = anneeDEntree(lignes, code);
+      return [code, annee, affiliations.fermetureEnCoursDAnnee(code, annee)];
+    })
+    .filter(([, , fermeture]) => fermeture !== null);
+}
+
+/**
+ * Les mêmes champs pour un relevé qu'on vient de déposer, avant tout calcul :
+ * `requete` est celle du formulaire, et porte les mois que le relevé date.
+ */
+export function moisDEntreeDuReleve(requete, contexte) {
+  const saisie = saisieRefusee(requete, contexte.paquet.presomptions);
+  return saisie === null ? ""
+    : entreesFormulaire(saisie, contexte.simulateur().affiliations);
+}
+
+/**
+ * Le mois d'entrée, demandé pour chaque statut que l'année seule ne tranche pas.
+ * Un relevé à corriger garde, cachés, les mois déjà dits.
+ */
+function entreesFormulaire(saisie, affiliations) {
+  const aTrancher = entreesATrancher(saisie, affiliations);
+  if (aTrancher === null) {
+    return saisie.entrees.map(([code, mois]) => g.cache(`${PREFIXE_ENTREE}${code}`, mois))
+      .join("");
+  }
+  return aTrancher.map(([code, annee, fermeture]) => {
+    const mois = saisie.moisDEntreeDit(code, annee);
+    const valeur = (rang) => `${annee}-${String(rang).padStart(2, "0")}`;
+    return g.liste(`${PREFIXE_ENTREE}${code}`, `Mois d'entrée : ${affiliations.libelle(code)}`,
+      [["", "à préciser"], ...NOMS_DE_MOIS.map((nom, i) => [valeur(i + 1),
+        `${nom} ${annee}${i === 0 ? ", ou avant" : ""}`])],
+      mois === null ? "" : valeur(mois),
+      `ce statut est fermé aux recrutés depuis ${formaterBorne(fermeture)}`);
+  }).join("");
 }
 
 //: Ce que le champ de revenu ne demande PAS, et ce qu'un retraité saisit à la
@@ -2747,10 +2801,22 @@ function resumeReleve(contexte, saisie, controle = []) {
     + `${libelles}. Les métiers, le profil de carrière et le niveau de revenu `
     + "du formulaire n'ont pas servi : aucun revenu n'est reconstitué, ils "
     + "sont lus un par un. Une ligne vaut une année civile entière, sauf "
-    + "celle du départ, que la date de liquidation tronque : la saisie ne garde "
-    + "que l'année, jamais le mois, et l'année d'entrée dans la vie active reste "
+    + "celle du départ, que la date de liquidation tronque : la ligne ne dit "
+    + "que l'année, et l'année d'entrée dans la vie active reste "
     + `donc comptée pour une année pleine.${suiteDuReleve(contexte, saisie, releve)}`
-    + `${sousValidees(controle)}</p>`;
+    + `${sousValidees(controle)}</p>${entreesSupposees(saisie, affiliations)}`;
+}
+
+/** Ce que le calcul suppose du mois d'entrée que la page demande et n'a pas encore. */
+function entreesSupposees(saisie, affiliations) {
+  return (entreesATrancher(saisie, affiliations) ?? [])
+    .filter(([code, annee]) => saisie.moisDEntreeDit(code, annee) === null)
+    .map(([code, annee, fermeture]) => '<div class="note"><strong>En quel mois de '
+      + `${annee} êtes-vous entré ?</strong> « ${echapper(affiliations.libelle(code))} » `
+      + `ne recrute plus depuis ${formaterBorne(fermeture)}. Faute du mois, le calcul vous `
+      + `suppose entré avant ${formaterBorne(fermeture)}, donc à l'ancien régime. `
+      + "Choisissez-le sous votre relevé, dans le formulaire.</div>")
+    .join("");
 }
 
 /**

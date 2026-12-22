@@ -1931,9 +1931,8 @@ export class Carriere {
 
   /**
    * Mois d'entrée dans ce statut, ou null s'il n'y figure pas : celui que le
-   * parcours a daté quand il en vient ; sinon janvier de la première année
-   * d'emploi, ce qui vaut pour une carrière construite ligne à ligne, et pour
-   * un relevé.
+   * parcours a daté quand il en vient, ou que l'assuré a dit de son relevé ;
+   * sinon janvier de la première année d'emploi.
    */
   dateEntree(affiliation) {
     if (Object.prototype.hasOwnProperty.call(this.dates_entree, affiliation)) {
@@ -2440,7 +2439,8 @@ export class Carriere {
    * les régimes liquident.
    *
    * **Ce qui est lu, et ce qui ne l'est pas.** Le relevé donne l'année ; il ne
-   * donne pas le mois. Chaque ligne vaut donc une année civile PLEINE, sauf
+   * donne pas le mois, que `entrees` dit au besoin pour l'entrée dans un statut
+   * (« AAAA-MM », par affiliation). Chaque ligne vaut donc une année civile PLEINE, sauf
    * celle de la liquidation, dont la pension coupe le millésime à une date que
    * le modèle, lui, connaît. L'année d'entrée dans la vie active reste comptée
    * pour une année entière alors qu'elle est presque toujours tronquée : le
@@ -2476,14 +2476,15 @@ export class Carriere {
     reversion_agricole = null,
     prolongations_de_la_charge = [],
     enfants_invalides = [],
+    entrees = null,
   }) {
     const chronologie = preparer(chrono.avecEnfantsInvalides(chrono.avecProlongationsDeLaCharge(
-      chrono.avecPeriodesAssimilees(chrono.duReleve({
+      chrono.avecPeriodesAssimilees(chrono.avecMoisDEntree(chrono.duReleve({
         annee_naissance, sexe, releve, age_liquidation, mois_naissance,
         nombre_enfants, part_primes, naissances_enfants, jour_naissance,
         presomptions: macro.paquet.presomptions, conjoint, deces, retraite_progressive,
         emploi_retraite, demandes_de_pension, invalidite, etranger, reversion_agricole,
-      }), periodes_assimilees), prolongations_de_la_charge), enfants_invalides),
+      }), entrees ?? {}), periodes_assimilees), prolongations_de_la_charge), enfants_invalides),
     macro.paquet.presomptions);
     return Carriere.depuisChronologie(chronologie, macro, chrono.ASSURE, identifiant);
   }
@@ -2617,6 +2618,12 @@ export class Carriere {
     if (relevees.length > 0) {
       lignes = lignesDuReleve(dateNaissance, relevees, chrono.moisDe(acte.debut),
         macro, identifiant, progressive, naissance.attributs.sexe);
+      for (const { debut, attributs } of relevees) {
+        if (attributs.mois_entree !== undefined) {
+          datesEntree[attributs.affiliation] = new DateMois(chrono.moisDe(debut).annee,
+            attributs.mois_entree);
+        }
+      }
     } else if (periodes.length > 0) {
       [lignes, datesEntree] = lignesDuParcours(dateNaissance, periodes,
         chrono.moisDe(acte.debut), macro, progressive, naissance.attributs.sexe);

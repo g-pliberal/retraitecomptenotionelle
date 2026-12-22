@@ -40,6 +40,7 @@ let VERSION_PAQUET = null;
 let rendre = null;
 let requeteBasculee = null;
 let requeteSansPeriode = null;
+let moisDEntreeDuReleve = null;
 let revenuDesPoints = null;
 
 let modules = null;
@@ -50,7 +51,7 @@ function lesModules() {
   ]).then(([saisie, moduleContexte, pages, releve]) => {
     ({ Saisie, RELEVE_MAXIMUM } = saisie);
     ({ Contexte, VERSION_PAQUET } = moduleContexte);
-    ({ rendre, requeteBasculee, requeteSansPeriode } = pages);
+    ({ rendre, requeteBasculee, requeteSansPeriode, moisDEntreeDuReleve } = pages);
     ({ revenuDesPoints } = releve);
   }).catch((erreur) => {
     modules = null;
@@ -1587,6 +1588,26 @@ function lignesIgnorees(ignorees) {
     + `<ul>${montrees}${reste}</ul>`;
 }
 
+/**
+ * Le mois d'entrée dans un statut fermé en cours d'année, posé sous le relevé
+ * qu'on vient de déposer : déjà choisi quand le relevé date la période, à
+ * préciser sinon. Rend ce que le compte rendu en dit.
+ */
+function poserLesMoisDEntree(formulaire, champ, entrees) {
+  for (const ancien of formulaire.querySelectorAll('[name^="entree_"]')) {
+    (ancien.type === "hidden" ? ancien : ancien.closest("div")).remove();
+  }
+  const requete = Object.fromEntries(new URLSearchParams(requeteDuFormulaire(formulaire)));
+  for (const [statut, mois] of Object.entries(entrees)) { requete[`entree_${statut}`] = mois; }
+  champ.closest("div").insertAdjacentHTML("afterend", moisDEntreeDuReleve(requete, contexte));
+  return [...formulaire.querySelectorAll('select[name^="entree_"]')].map((menu) => {
+    const nom = neutraliser(nomDuChamp(formulaire, menu));
+    return menu.value
+      ? `« ${nom} » : ${neutraliser(menu.selectedOptions[0].textContent)}, repris du relevé.`
+      : `« ${nom} » : à préciser sous le relevé, qui ne le dit pas.`;
+  });
+}
+
 // Un numéro par relevé déposé : seul le dernier écrit. Un second fichier déposé
 // pendant qu'un premier se lit l'emporte, même lu avant lui ; la lecture
 // dépassée s'arrête à sa prochaine attente, sans rien écrire.
@@ -1700,6 +1721,7 @@ async function deposerLeReleve(contenu, fichier) {
         if (options) { options.open = true; }
       }
     }
+    faits.push(...poserLesMoisDEntree(formulaire, champ, lecture.entrees));
     // Les champs viennent de changer sans qu'une touche ait été frappée : les
     // écouteurs qui suivent la saisie — l'âge sous chaque date, les statuts
     // fermés — ne se réveilleraient pas sans cela.

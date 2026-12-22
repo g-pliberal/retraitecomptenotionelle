@@ -45,7 +45,7 @@ function convertisseur(nom) {
 }
 
 const cas = JSON.parse(readFileSync(process.argv[2], "utf8"));
-const sortie = cas.map(({ lignes, anneeMaximale = null, convertisseur: nom = null }) => {
+const sortie = cas.map(({ lignes, anneeMaximale = null, convertisseur: nom = null, entrees = false }) => {
   const lecture = lireReleve(lignes, anneeMaximale, convertisseur(nom));
   return {
     lignes: lecture.lignes.map((ligne) => [ligne.annee, ligne.statut, ligne.revenu,
@@ -57,6 +57,8 @@ const sortie = cas.map(({ lignes, anneeMaximale = null, convertisseur: nom = nul
     naissance: lecture.naissance,
     mois_de_naissance: lecture.moisDeNaissance,
     saisie: parametresDe(lecture),
+    // Le mois d'entrée de chaque statut, à qui le demande.
+    ...(entrees ? { entrees: lecture.entrees ?? {} } : {}),
   };
 });
 

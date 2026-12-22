@@ -44,7 +44,8 @@ Ce que les faits portent, par sorte :
   ``niveau_salaire`` (en multiples du salaire moyen par tête de l'année) et le
   ``profil`` de progression, et ``cumul`` pour une activité qui s'ajoute à la
   principale ; d'un relevé, le ``revenu`` de l'année, en euros courants, et
-  ses ``trimestres`` quand le relevé les porte ; dans les deux cas, la
+  ses ``trimestres`` quand le relevé les porte, et le ``mois_entree`` dans le
+  statut quand la personne le dit (:func:`avec_mois_d_entree`) ; dans les deux cas, la
   ``part_primes`` de la rémunération, et la ``quotite`` d'une période à temps
   partiel, entre zéro et un, absente à temps plein — un parcours coupe ses
   métiers au 1er janvier des années où elle change ; ``apprentissage`` pour
@@ -1070,6 +1071,25 @@ def du_releve(annee_naissance: int, sexe: str, releve: list["LigneRelevee"],
                                          reversion_agricole=reversion_agricole)
     return {"schema_version": SCHEMA_VERSION, "faits": naissance + periodes + depart,
             "liens": liens}
+
+
+def avec_mois_d_entree(chronologie: dict, entrees: dict[str, str],
+                       personne: str = ASSURE) -> dict:
+    """La chronologie d'un relevé, et le mois d'entrée que la personne dit pour
+    un statut : une copie, où l'année d'emploi que ce mois désigne le porte
+    (``mois_entree``). ``entrees`` : pour chaque affiliation, « AAAA-MM ». Le
+    relevé ne donne que l'année ; sans ce mois, l'entrée se date de janvier."""
+    faits = [dict(f) for f in chronologie.get("faits") or []]
+    for affiliation in sorted(entrees):
+        date = date_declaree(entrees[affiliation], f"l'entrée sous « {affiliation} »")[0]
+        porteur = next((f for f in faits if f["personne"] == personne and f["sorte"] == EMPLOI
+                        and f["attributs"].get("affiliation") == affiliation
+                        and "revenu" in f["attributs"] and f["debut"][:4] == date[:4]), None)
+        if porteur is None:
+            raise ValueError(f"l'entrée sous « {affiliation} » dite en {date[:7]} : "
+                             "le relevé n'y porte aucun emploi cette année-là")
+        porteur["attributs"] = {**porteur["attributs"], "mois_entree": int(date[5:7])}
+    return {**chronologie, "faits": faits}
 
 
 def avec_periodes_assimilees(chronologie: dict, declarees: list | tuple,

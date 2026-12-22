@@ -3549,6 +3549,19 @@ export class Affiliations {
     return DateMois.depuisRang(Math.min(...bornes));
   }
 
+  /**
+   * La fermeture de ce statut aux nouveaux entrants, quand elle tombe EN COURS
+   * de cette année ; null sinon. C'est l'année où une entrée dite sans son mois
+   * ne tranche pas entre l'ancien régime et le droit commun : fermé un
+   * 1er janvier, le statut se juge à l'année seule.
+   */
+  fermetureEnCoursDAnnee(affiliation, annee) {
+    if (!this.contient(affiliation)) return null;
+    const fermeture = this.fermetureEntrants(affiliation);
+    return fermeture !== null && fermeture.annee === annee && fermeture.mois > 1
+      ? fermeture : null;
+  }
+
   /** Le statut de droit commun dont relève qui entre après la fermeture. */
   relevePar(affiliation) {
     return this._profil(affiliation).releve_par ?? null;
