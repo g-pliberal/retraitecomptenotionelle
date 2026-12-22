@@ -1,0 +1,191 @@
+# Les définitions : régime, caisse, cotisant, retraité
+
+À lire avant d'ajouter un régime, un effectif ou un compte, ou de diviser un
+nombre par un autre. Dans les sources officielles, les mêmes mots désignent
+des choses différentes, et deux chiffres justes peuvent se contredire. Ce
+document fixe le sens que chaque mot a ici. Les décisions du propriétaire dont
+il vient sont dans `docs/decisions/0010-les-definitions-des-regimes.md`.
+
+Il dit la règle à suivre. La page « Les caisses » ne l'applique pas encore
+partout : ce qui reste à y faire est à l'action 193 de
+`docs/feuille_de_route.md`.
+
+## Trois réflexes
+
+1. **Nommer l'objet** : un statut, un régime, un organisme, ou une ligne
+   d'une publication ?
+2. **Qualifier le chiffre** : qui il compte, à quelle date, dans quel champ,
+   en quelle unité, selon quelle édition de quelle source. Ce qui manque
+   s'écrit comme manquant, et ne s'estime pas en silence.
+3. **Vérifier que deux chiffres se comparent** avant de les additionner, de
+   les diviser ou de lire une évolution.
+
+## Quatre objets à ne pas confondre
+
+| Objet | Ce que c'est | Où il est |
+|---|---|---|
+| Statut | la situation professionnelle d'une personne à une date ; elle mène à un ou plusieurs régimes | `data/reference/legislation/affiliations.yaml` |
+| Régime | un ensemble de règles de cotisation et de pension pour une population | un fichier de `data/reference/regimes/` |
+| Organisme | la personne morale qui gère le régime ; dans la langue courante, la caisse | `data/reference/regimes/_gestionnaires.yaml` |
+| Ligne statistique | le découpage d'une publication : un code de la DREES, une ligne des Comptes de la Sécurité sociale | les tableaux d'effectifs, et `src/retraite_notionnelle/donnees/caisses_du_site.py`, qui les relie aux fiches |
+
+« Régime » désigne toujours les règles, jamais la caisse. Un policier et un
+contrôleur aérien ont deux statuts et un même régime de base ; un salarié du
+privé a un statut et deux régimes. Un organisme peut gérer plusieurs régimes.
+
+Le `gestionnaire` répond du régime. L'`operateur` est l'organisme à qui il
+confie la gestion quotidienne, quand il ne la fait pas lui-même : la Caisse
+des dépôts pour la CNRACL, la Cnav pour le régime complémentaire des
+indépendants. « Qui décide » (`decide`) et qui paie sont deux autres
+questions.
+
+Ne sont pas des régimes : une prestation (le minimum vieillesse, le minimum
+contributif, la réversion), un secteur conventionnel, une catégorie active, une
+épargne facultative. L'inventaire en garde quelques-unes, pour que rien ne
+manque, et le dit : l'allocation aux vieux travailleurs salariés (`avts`), que
+le modèle calcule, ou la prestation de fidélisation des sapeurs-pompiers
+volontaires, qui n'est pas non plus le régime qui indemnise leurs accidents.
+
+Il n'y a pas « un » nombre de régimes. La liste officielle des régimes de base
+(annexe 1 du PLFSS), les membres de l'Union Retraite, les codes de l'enquête
+de la DREES et l'inventaire du dépôt ne comptent pas la même chose : un
+nombre s'écrit avec ce qu'il compte.
+
+## Ranger un régime
+
+- **L'étage** (`etage`) : `base` ; `complementaire`, le deuxième étage
+  obligatoire ; `integre`, quand une seule pension tient les deux rôles ;
+  `additionnel`, un étage de plus, comme la RAFP ou l'ASV.
+- **La famille.** La liste de référence est celle du simulateur : `prive`,
+  `public`, `independant`, `agricole`, `special`, `outre_mer`, `elus`,
+  `hors_emploi`. La fiche d'un régime en prend une que porte l'un de ses
+  statuts ; une exception se déclare, avec sa raison.
+- **L'ouverture.** Un régime **fermé** (`fermeture`) ne prend plus de nouveaux
+  entrants, mais des affiliés peuvent y cotiser encore ; **éteint**
+  (`extinction`), il n'existe plus ; **absorbé** (`integre_dans`), un autre
+  sert ses droits. Le mois exact d'une fermeture est au statut
+  (`entres_avant`).
+
+## Compter les cotisants et les retraités
+
+**Un cotisant** est une personne dont l'activité a donné lieu à un versement
+au régime. Les sources le comptent dans l'année, en moyenne de l'année ou un
+jour donné : le tableau dit laquelle. Un affilié sans activité dans l'année et
+un micro-entrepreneur qui n'a rien facturé n'ont rien cotisé ; une source qui
+les compte se signale.
+
+**Un retraité** est une personne vivante au 31 décembre qui touche une pension
+acquise par son propre travail : le « droit direct ». Celle qui touche une
+réversion est une veuve ou un veuf, qu'on donne à côté. Quand la source ne
+sépare pas les deux, on écrit **bénéficiaires**.
+
+Pour un même régime, à la même date et dans la même source :
+
+- tous les bénéficiaires = le droit direct + la réversion seule ;
+- toutes les réversions = la réversion seule + ceux qui ont les deux.
+
+Additionner le droit direct et toutes les réversions compte deux fois ceux qui
+ont les deux. De même, additionner les régimes compte des pensions, non des
+personnes : un retraité en touche souvent plusieurs. Seule la DREES publie un
+nombre de personnes tous régimes confondus.
+
+## Trois règles pour diviser
+
+1. **Une seule source par terme, et la même année.** Les cotisants viennent des
+   Comptes de la Sécurité sociale, les retraités de l'enquête de la DREES
+   auprès des caisses. Pour une complémentaire, la caisse donne ses cotisants.
+   Quand l'une des deux sources manque, le rapport de la caisse la remplace, ou
+   l'annexe 1 du PLFSS, si elle compte les mêmes personnes.
+2. **Des retraités de droit direct.** Si la source ne donne que le total avec
+   les veuves et les veufs, la fiche écrit « bénéficiaires ».
+3. **L'année, et le mot « observé » ou « projeté », à côté de chaque
+   chiffre.**
+
+**Quand l'une des trois manque, on donne les deux nombres sans les diviser.**
+
+Le rapport tiré de ces deux sources croise une moyenne de l'année (les Comptes)
+et un compte au 31 décembre (la DREES). C'est le seul croisement admis
+d'office, et la page le dit une fois ; tout autre se déclare sur la fiche.
+
+La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
+
+- **Le dernier chiffre observé passe en tête.** Les projections du Conseil
+  d'orientation des retraites (COR) dessinent la courbe de l'avenir, et rien
+  d'autre ; la page « Coût », qui projette, les garde.
+- **Pas de recopie de la base vers la complémentaire**, ni l'inverse, sauf
+  quand la loi affilie les mêmes personnes aux deux, et en le disant : les
+  exploitants agricoles et les avocats.
+- **Le rapport démographique du COR** divise des classes d'âge de la
+  population. Ce n'est pas un nombre de cotisants par retraité. Un rapport dont
+  les retraités sont comptés « en équivalent carrière complète » non plus.
+- **Un régime fermé** se compare mal à un régime ouvert : sa fiche dit la
+  fermeture à côté du rapport. Celui-ci ne baisse pas toujours ; il remonte si
+  les retraités diminuent plus vite que les cotisants.
+- **La RAFP** place l'argent de ses cotisants : ce rapport n'en dit rien.
+
+## Quelle source pour quoi
+
+| Besoin | Source | Dans le dépôt |
+|---|---|---|
+| cotisants d'un régime de base | Comptes de la Sécurité sociale, chaque octobre | `data/reference/regimes/effectifs_ccss.csv` |
+| retraités d'un régime | DREES, enquête annuelle auprès des caisses, chaque printemps | `data/reference/regimes/effectifs_retraites.csv` |
+| ce que ni l'une ni l'autre ne compte | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |
+| projections par régime | COR, compléments au rapport annuel | `data/reference/regimes/cotisants.csv`, `data/reference/regimes/retraites_projetes.csv` |
+| liste officielle des régimes de base | annexe 1 du PLFSS, chaque octobre | |
+| règles et paramètres | les textes, sur Légifrance | `docs/veille_droit.md` |
+
+Une édition nouvelle révise parfois une année passée : on cite l'édition dont
+vient le chiffre, et on prend la plus récente. Une mise à jour par an suffit,
+fin novembre, quand toutes ont paru.
+
+**Deux sources en désaccord** : garder les deux, afficher celle que désigne ce
+tableau, et ne jamais faire la moyenne. On cherche l'écart dans la définition
+d'abord, dans la date ensuite, dans une erreur en dernier. Au-delà de cinq pour
+cent, la fiche l'explique, ou dit qu'il reste inexpliqué.
+
+## Les comptes
+
+- **Ne pas mêler les périmètres** : le compte d'un régime, l'ensemble des
+  régimes de base (les lois de financement), le système de retraite au sens du
+  COR (base et complémentaires, sans la RAFP) et les administrations de
+  sécurité sociale de la comptabilité nationale sont quatre ensembles
+  différents.
+- **Un solde nul ne prouve pas l'équilibre.** Quand l'État ou la Cnav comble le
+  déficit d'un régime, on écrit qui paie et combien, jamais « excédent » ou
+  « déficit ».
+- **Un régime sans compte publié à part** porte la mention « inclus dans … »,
+  jamais une part estimée sans le dire.
+- **Les totaux.** Ceux que le dépôt additionne lui-même comptent les cinq
+  départements d'outre-mer, et laissent à part les autres collectivités
+  d'outre-mer et l'international. Un total publié garde le territoire de sa
+  source, qu'on nomme.
+
+## Les ruptures de série
+
+Une variation qui tombe sur l'une de ces dates n'est pas d'abord un fait
+démographique ou financier.
+
+| Date | Ce qui change | Ce que cela fait aux séries |
+|---|---|---|
+| 1er janvier 1973 | artisans et commerçants alignés sur le régime général | les périodes d'avant restent en points |
+| 1er janvier 2013 | les deux complémentaires des indépendants fusionnent (RCI) | les séries d'avant s'additionnent |
+| 1er juillet 2017 | une seule pension pour les régimes alignés, pour les assurés nés depuis 1953 | moins de nouvelles pensions à compter |
+| 1er janvier 2019 | l'Agirc et l'Arrco fusionnent | un cadre comptait dans les deux |
+| 1er janvier 2020 | les indépendants entrent au régime général ; la SNCF ferme aux nouveaux | la Cnav change de code à la DREES |
+| 1er septembre 2023 | ferment aux nouveaux : RATP, industries électriques et gazières, clercs de notaires, Banque de France, CESE | les nouveaux cotisent au régime général et à une complémentaire |
+| 1er janvier 2025 | la Cnav équilibre les régimes de la SNCF, de la RATP, des mines et de l'ex-SEITA, et l'État la rembourse | la subvention de l'État à ces régimes tombe à zéro |
+| 1er janvier 2026 | le Fonds de solidarité vieillesse passe à la branche vieillesse | les comptes de la Cnav changent de contenu |
+
+## Avant d'écrire
+
+**Un régime de plus** : est-ce bien un régime, et non un statut, un organisme
+ou une prestation ? Puis son étage, sa famille, ses dates et leurs textes, son
+gestionnaire, les lignes statistiques qui le comptent, et ses statuts
+(`data/reference/regimes/_schema.yaml` décrit chaque champ).
+
+**Un chiffre de plus** : lire la note de champ de la source avant le chiffre ;
+écrire en tête du tableau qui il compte et à quelle date ; quand personne ne le
+publie, nommer la source cherchée (`cotisants_manquent`, `effectifs_manquent`)
+plutôt que de laisser croire à un zéro.
+
+**Une évolution** : passer d'abord par les ruptures ci-dessus.

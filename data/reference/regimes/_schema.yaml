@@ -139,6 +139,7 @@ champs_regime:
       argent: "d'où vient son argent, quand le COR ne le ventile pas ; facultatif"
       reserves: "ses réserves, quand le COR ne les compte pas ; facultatif"
       cotisants_manquent: "la source cherchée, quand la caisse ne publie pas ses cotisants ; facultatif"
+      effectifs_manquent: "la source cherchée, quand personne ne publie à part ni les cotisants ni les retraités du régime ; facultatif"
       decide: "qui décide"
       fait: >-
         ce qu'il faut en retenir ; un code entre accolades y est un chiffre de la

@@ -18,6 +18,10 @@ règle du scénario 1 ne s'écrit qu'en suivant `docs/veille_droit.md`.
   coupe pas, `--carte` imprime le tableau des jeux de règles, et toute
   réforme qui touche un régime est coupée, absorbée ou déclarée
   `non_appliquee`.
+- **Un régime, un effectif, un compte** : `docs/definitions.md` dit ce que
+  chaque mot désigne, quelle source prendre et ce qui se divise ; le lire
+  avant d'ajouter un régime, un nombre de cotisants ou de retraités, ou un
+  rapport entre les deux.
 - **Une donnée neuve ou corrigée** arrive avec le test qui la recoupe à sa
   source — un total publié, un exemple, une valeur lue —, écrit et vu rouge
   avant elle (le test d'abord, `CLAUDE.md`).

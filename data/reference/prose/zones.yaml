@@ -127,6 +127,15 @@ fichiers:
     defaut: produit
 
   # ------------------------------------------------------------------------
+  # Le cadre de définitions : ce que veulent dire régime, caisse, cotisant,
+  # retraité, et ce qu'on a le droit de diviser. Des règles, sans chiffre
+  # mesuré ; `tests/test_definitions.py` tient les codes et les chemins qu'il
+  # nomme. Les décisions dont il vient sont dans la note 0010, gelée.
+  # ------------------------------------------------------------------------
+  docs/definitions.md:
+    defaut: etat
+
+  # ------------------------------------------------------------------------
   # Le tableau de bord (docs/architecture.md, § 9.1), écrit en entier par
   # `scripts/tableau_de_bord.py` depuis les registres, et tenu par
   # test_le_tableau_de_bord_n_est_pas_perime. Le coût du travail, qui se lit
