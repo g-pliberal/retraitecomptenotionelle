@@ -1,0 +1,56 @@
+# Le prix du tabac, 1962-2005 : la dépense des ménages en tabac, en euros courants et aux prix
+# de l'année de base (volume chaîné, prix de 2020), en millions d'euros. Leur rapport est
+# l'indice du prix moyen de vente au détail, dont la série publiée (idbank 011781338) n'a qu'une
+# décimale.
+# source_id: insee_cna_prix_du_tabac
+# unite: million d'euros
+# fiabilite: haute (comptes nationaux annuels, base 2020, série mise à jour le 29 mai 2026,
+#            relevée par l'API de la BDM le 22 décembre 2026)
+# Sert au coefficient de référence du RAVGDT, que l'article 14 de l'arrêté du 13 novembre 1963
+# fait suivre « le prix moyen de vente au détail des tabacs » (fiche ravgdt_allocation_viagere,
+# coefficient_de_reference_par_exercice ; tests/test_ravgdt.py le recalcule).
+annee,prix_courants,prix_chaines
+1962,646,21957
+1963,713,22643
+1964,744,22783
+1965,792,24240
+1966,821,25118
+1967,868,26569
+1968,946,27772
+1969,1025,28750
+1970,1081,30309
+1971,1131,31586
+1972,1198,31488
+1973,1334,32981
+1974,1434,35242
+1975,1539,37361
+1976,1675,37513
+1977,1893,39424
+1978,2065,39314
+1979,2380,41501
+1980,2742,42462
+1981,3183,43002
+1982,3903,43963
+1983,4388,45252
+1984,4832,46878
+1985,5044,49443
+1986,5379,49547
+1987,5708,50034
+1988,6213,49848
+1989,6594,50758
+1990,6808,51906
+1991,7063,53130
+1992,7769,52884
+1993,8832,50640
+1994,10008,49416
+1995,10686,48704
+1996,11307,47951
+1997,11783,46340
+1998,12426,47459
+1999,13058,47816
+2000,13741,48116
+2001,14603,48620
+2002,15297,47000
+2003,15264,41016
+2004,15716,33912
+2005,15699,33723

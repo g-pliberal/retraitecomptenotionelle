@@ -12,6 +12,8 @@ articles:
 - 1er à 5
 - en entier
 versions:
+- ravgdt_allocation_viagere#services_d_avant_1963
+- ravgdt_allocation_viagere#remises_corrigees_de_1963
 - ravgdt_cotisation#cotisation_de_1963
 - ravgdt_reversion#veuve_de_1971
 lu_le: 2026-11-29

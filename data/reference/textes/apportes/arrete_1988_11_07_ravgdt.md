@@ -11,6 +11,7 @@ articles:
 - 1er à 3
 - en entier
 versions:
+- ravgdt_allocation_viagere#tranches_a_130_pour_cent
 - ravgdt_cotisation#cotisation_de_1963
 lu_le: 2026-11-29
 etabli: Transcription faite par une session Claude Code depuis la couche texte du fac-similé de la DILA

@@ -187,16 +187,3 @@ attendus:
     Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
     présomption déclarée dans ircec_racl.yaml (notes, « ÂGE MINIMUM ») et
     docs/feuille_de_route/191/2026-12-05-ircec-age-minimum-avant-2014.md.
-- propriete: renvoi.gerants_debits_tabac.bareme_points
-  nature: ecart_connu
-  titre: >-
-    Le RAVGDT des gérants de débits de tabac : le barème en points de l'exercice 2005
-    (tranches et valeur d'achat, ramenées par les prix) est présumé aux exercices d'avant,
-    dont les tranches de remises ne sont pas dans l'index
-  cas: {date_effet: [null, 2004-12-31]}
-  source: >-
-    Arrêté du 13 novembre 1963, article 14, III : « la valeur d'achat du point est de
-    3,59 Euros, pour l'exercice 2005 » (LEGIARTI000006787881) ; approximation déclarée dans
-    gerants_debits_tabac.yaml (`manque`), dans la fiche ravgdt_allocation_viagere
-    (`forme_empruntee_a_l_exercice`) et
-    docs/feuille_de_route/191/2026-12-06-ravgdt-points-d-avant-2005.md.

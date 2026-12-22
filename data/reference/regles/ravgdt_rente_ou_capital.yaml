@@ -676,8 +676,8 @@ approximations:
 - version: rente_ou_capital_de_2006
   ecart: >-
     Le modèle ne sert pas l'allocation complémentaire du second de deux époux gérants (article
-    23, III, b). Les points d'avant l'exercice 2005, au rendement de la cotisation, entrent au
-    seuil et au minimum pour ce que vaut leur rente divisée par la valeur de service. La durée
+    23, III, b). Les points d'avant l'exercice 2005, au coefficient de référence estimé (fiche
+    ravgdt_allocation_viagere), entrent au seuil et au minimum comme les autres. La durée
     de services est celle des années d'exercice que la carrière déclare ; à 300 points tout
     juste, de sept à quinze ans, le texte ne donne ni la rente (« supérieur à 300 ») ni le
     capital (« inférieur à 300 ») : le modèle verse le capital.
@@ -691,8 +691,8 @@ approximations:
     2015 à 2025 à 40 000 € valaient au modèle 4 928,08 € pour 1 177,40 € au texte
 - version: [points_par_valeur_du_point_de_1963, remboursement_a_coefficients, minimum_de_150_points, remboursement_et_epoux_successifs_de_1978, minimum_de_300_points_et_quinziemes_de_1982, minimum_de_300_points_et_capital, prorata_des_quinziemes]
   ecart: >-
-    Les valeurs du point servi de 1964 à 2005 ne sont pas lues ; le modèle sert toute pension au
-    rendement de 2026, sans le minimum de 150, 155 ou 300 points, les quinzièmes, le capital, le
+    Les valeurs du point servi de 1964 à 2005 ne sont pas lues ; le modèle sert toute pension à
+    une valeur estimée à la date d'effet, sans le minimum de 150, 155 ou 300 points, les quinzièmes, le capital, le
     remboursement des points ni l'allocation du second époux.
   effet: non mesuré
 - version: minimum_de_150_points

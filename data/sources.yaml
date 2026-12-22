@@ -187,6 +187,21 @@ institutions:
           Seule source pour 1930-1949, que la BDM ne couvre pas. Tableau à
           télécharger et convertisseur franc/euro, à saisir à la main.
 
+      - id: insee_cna_prix_du_tabac
+        titre: >-
+          Comptes nationaux annuels, base 2020 : consommation des ménages en tabac, à prix
+          courants et à prix chaînés, 1959-2025
+        url: https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/011781340+011781339
+        idbank: ["011781340", "011781339"]
+        acces: api
+        statut_integration: saisi
+        cible: data/reference/macro/prix_du_tabac.csv
+        note: >-
+          Le rapport des deux séries donne l'indice du prix du tabac (idbank 011781338, publié à
+          une décimale). Il porte le coefficient de référence du RAVGDT de 1963 à 2004, que le
+          ministre fixait « en fonction du prix moyen de vente au détail des tabacs » et que
+          rien ne publie.
+
       - id: insee_ipc_melodi
         titre: Indice des prix à la consommation (jeu principal)
         url: https://api.insee.fr/melodi/data/DS_IPC_PRINC

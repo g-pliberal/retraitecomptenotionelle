@@ -11,6 +11,8 @@ articles:
 - 1er à 5
 - en entier
 versions:
+- ravgdt_allocation_viagere#services_d_avant_1963
+- ravgdt_allocation_viagere#tranches_a_120_pour_cent
 - ravgdt_age_et_reduction#services_apres_soixante_cinq_ans
 - ravgdt_cotisation#cotisation_de_1963
 - ravgdt_rente_ou_capital#minimum_de_150_points

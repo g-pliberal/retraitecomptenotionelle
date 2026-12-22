@@ -31,12 +31,12 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 - Citées dans le code par leur identifiant : **194 sur 363**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
 - Désignées par les interrupteurs des fichiers de régime : **73 sur 363**, par 1 143 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **270 sur 363**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **302 sur 363**, soit 1542 versions, dont 219 supposées ; le partage des versions se contrôle sur chacune.
+- Découpées en versions : **302 sur 363**, soit 1543 versions, dont 219 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1603**, dont 10 avec témoin et 12 au texte seul. 29 fausses (section 2), 1030 approchées, 402 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1604**, dont 10 avec témoin et 12 au texte seul. 29 fausses (section 2), 1032 approchées, 401 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
@@ -46,12 +46,12 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | artisans, commerçants et autres non-salariés | 262 | 20 | 4 | 160 | 58 | 20 | 185 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 205 | 49 |
 | libéraux et avocats | 352 | 13 | 0 | 246 | 70 | 23 | 245 | 33 |
-| régimes spéciaux | 551 | 22 | 2 | 351 | 160 | 16 | 438 | 34 |
+| régimes spéciaux | 552 | 22 | 2 | 353 | 159 | 16 | 439 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1603 | 22 | 29 | 1030 | 402 | 120 | 1193 | 98 |
+| toute la carte | 1604 | 22 | 29 | 1032 | 401 | 120 | 1194 | 98 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1603 parties, 219 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1604 parties, 219 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **524 quantités sur 824** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -135,10 +135,10 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 752 |
+| rattachées à une version | 2 749 |
 | sans effet | 216 |
-| à rattacher | 618 |
-| à examiner | 6 399 |
+| à rattacher | 619 |
+| à examiner | 6 401 |
 | sans statut | 9 036 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 33 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
@@ -463,7 +463,7 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `rafp_beneficiaires` | approchee | Les deux statuts d'ouvrier de l'État, que le routage affiliait au RAFP de 2005 au 28 septembre 2026 : ils n'y cotisent plus, et la rente se… |
 | `rafp_majoration_capital` | approchee | Tout fonctionnaire qui touche son RAFP hors d'un âge entier, ou avant mars 2015 : jusqu'à 5,4 % de plus qu'au barème par âge entier, à 74 a… |
 | `ravgdt_age_et_reduction` | approchee | Les gérants de débits de tabac qui partent avant soixante-cinq ans : le modèle leur sert l'allocation sans la réduction définitive de 6 à 2… |
-| `ravgdt_allocation_viagere` | approchee | Les gérants de débits de tabac et leurs conjoints : leur allocation viagère, que le modèle sert à soixante-cinq ans, et sans doute à un ren… |
+| `ravgdt_allocation_viagere` | approchee | Les gérants de débits de tabac et leurs conjoints : leur allocation viagère, aux points de leurs remises de chaque année |
 | `ravgdt_cotisation` | approchee | Les gérants de débits de tabac : la cotisation que le modèle prélève, au taux du décret depuis 2006 (1,555 % en 2025), à 2 % avant, sans le… |
 | `ravgdt_rente_ou_capital` | approchee | Les gérants de débits de tabac de moins de quinze ans de gestion ou de peu de remises : depuis 2006, le modèle proratise, relève à 400 poin… |
 | `ravgdt_reversion` | approchee | Les conjoints et orphelins des gérants de débits de tabac : la réversion, ses seuils et son capital. |
@@ -618,7 +618,7 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 618 rédactions à rattacher à une version de la fiche qui les cite, 6 399 à examiner, et 9 036 sans statut, que le cliquet tient à 9 036 au plus. Les textes qui en ont le plus : `css` 4 625, `decret_46_2769` 938, `rural` 831, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
+- **Les textes** : 619 rédactions à rattacher à une version de la fiche qui les cite, 6 401 à examiner, et 9 036 sans statut, que le cliquet tient à 9 036 au plus. Les textes qui en ont le plus : `css` 4 625, `decret_46_2769` 938, `rural` 831, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.

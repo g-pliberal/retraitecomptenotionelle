@@ -11,6 +11,7 @@ articles:
 - 1er à 10
 - en entier
 versions:
+- ravgdt_allocation_viagere#services_d_avant_1963
 - ravgdt_age_et_reduction#quelle_que_soit_la_duree
 - ravgdt_rente_ou_capital#prorata_des_quinziemes
 - ravgdt_reversion#sans_duree_minimale_de_1991

@@ -13,8 +13,8 @@ import yaml
 RACINE = Path(__file__).resolve().parents[1]
 REGLES = RACINE / "data" / "reference" / "regles"
 APPORTES = RACINE / "data" / "reference" / "textes" / "apportes"
-FICHES = ["ravgdt_age_et_reduction", "ravgdt_cotisation", "ravgdt_rente_ou_capital",
-          "ravgdt_reversion"]
+FICHES = ["ravgdt_age_et_reduction", "ravgdt_allocation_viagere", "ravgdt_cotisation",
+          "ravgdt_rente_ou_capital", "ravgdt_reversion"]
 
 
 def _plat(texte: str) -> str:
@@ -252,36 +252,271 @@ def test_sous_sept_ans_ou_sous_trois_cents_points_un_capital_de_dix_annuites(
     assert pension.montant == pytest.approx(capital / 10, abs=0.01)
 
 
+# --- Le moteur : les points d'avant l'exercice 2005 --------------------------------
+
+FRANCS_PAR_EURO = 6.55957
+
+#: Les arrêtés qui récrivent l'article 15, par premier exercice : leur transcription du
+#: Journal officiel. Celle de 1963 est lue dans LEGI (LEGIARTI000006787884) et sur le
+#: fac-similé du 21 novembre 1963, p. 10376.
+ARRETES_DES_TRANCHES = {
+    1968: "arrete_1968_06_17_ravgdt", 1970: "arrete_1970_06_22_ravgdt",
+    1972: "arrete_1972_08_08_ravgdt", 1975: "arrete_1974_10_18_ravgdt",
+    1976: "arrete_1975_09_05_ravgdt", 1977: "arrete_1977_11_15_ravgdt",
+    1978: "arrete_1978_07_18_ravgdt", 1981: "arrete_1981_07_23_ravgdt",
+    1985: "arrete_1985_07_31_ravgdt", 1986: "arrete_1986_07_11_ravgdt",
+    1988: "arrete_1988_11_07_ravgdt", 1990: "arrete_1990_10_10_ravgdt",
+    1992: "arrete_1992_09_18_ravgdt", 1996: "arrete_1996_07_29_ravgdt"}
+TRANCHES_DE_1963 = [(0, 5000, 1), (5000, 10000, 2 / 3), (10000, 20000, 1 / 2),
+                    (20000, 30000, 1 / 3)]
+
+
+def _francs(nombre: str) -> int:
+    return int(re.sub(r"[ .\u00a0\u202f]", "", nombre))
+
+
+def _tranches_de_l_arrete(cle: str):
+    """Les tranches de l'article 15 qu'écrit la transcription ``cle`` : les limites et
+    leurs coefficients, dans l'ordre, puis la règle des petites remises (seuil,
+    majoration), ou None."""
+    corps = _corps(cle)
+    texte = corps[corps.index("Par remises corrigées"):]
+    texte = texte[:texte.index("Les tranches ainsi définies")]
+    nombre = r"(\d[\d .\u00a0\u202f]*\d)"
+    petites = re.search(rf"inférieur à {nombre} F, il est compté pour moitié et majoré de "
+                        rf"{nombre} F", texte)
+    if petites:
+        bornes = [_francs(re.search(rf"n'excédant pas {nombre} F", texte)[1])]
+        bornes += [_francs(m[2]) for m in re.finditer(
+            rf"fraction comprise en(?:tre)?(?: \[sic\])? {nombre}(?: F)? et {nombre} F", texte)]
+        coefficients = [1, 2 / 3, 1 / 2, 1 / 3]
+        assert re.findall(r"en totalité pour la|pour les deux tiers pour|pour la moitié pour|"
+                          r"pour le tiers pour", texte) == [
+            "en totalité pour la", "pour les deux tiers pour", "pour la moitié pour",
+            "pour le tiers pour"]
+    else:
+        premiere = re.search(rf"n'excédant pas {nombre} F est comptée à raison de (\d+) p\. 100",
+                             texte)
+        bornes, coefficients = [_francs(premiere[1])], [int(premiere[2]) / 100]
+        mots = {"en totalité": 1, "pour les deux tiers": 2 / 3, "pour la moitié": 1 / 2,
+                "pour le tiers": 1 / 3}
+        for m in re.finditer(rf"comprise entre {nombre} F et {nombre} F est comptée "
+                             rf"({'|'.join(mots)})", texte):
+            assert _francs(m[1]) == bornes[-1] + 1
+            bornes.append(_francs(m[2]))
+            coefficients.append(mots[m[3]])
+    assert _francs(re.search(rf"tranche dépassant {nombre} F n'est pas prise", texte)[1]) \
+        == bornes[-1]
+    tranches = list(zip([0, *bornes[:-1]], bornes, coefficients, strict=True))
+    return tranches, petites and (_francs(petites[1]), _francs(petites[2]))
+
+
+def _bareme(annee: int):
+    """Les tranches et la règle des petites remises de l'exercice, au texte."""
+    redaction = max((debut for debut in ARRETES_DES_TRANCHES if debut <= annee), default=1963)
+    if redaction == 1963:
+        return TRANCHES_DE_1963, (500, 250)
+    return _tranches_de_l_arrete(ARRETES_DES_TRANCHES[redaction])
+
+
+def _corrigees_en_francs(annee: int, remises: float) -> float:
+    """Les remises corrigées de l'article 15, en francs de l'exercice."""
+    tranches, petites = _bareme(annee)
+    if petites and remises < petites[0]:
+        return remises / 2 + petites[1]
+    return sum(max(0.0, min(remises, haut) - bas) * part for bas, haut, part in tranches)
+
+
+def _prix_du_tabac() -> dict[int, float]:
+    """L'indice du prix du tabac, 1962-2005 : la dépense des ménages à prix courants sur la
+    dépense à prix chaînés (Insee, comptes nationaux, base 2020)."""
+    lignes = (RACINE / "data/reference/macro/prix_du_tabac.csv").read_text(
+        encoding="utf-8").splitlines()
+    rangs = [ligne.split(",") for ligne in lignes if ligne[:1].isdigit()]
+    return {int(annee): float(courants) / float(chaines) for annee, courants, chaines in rangs}
+
+
+def _coefficient_de_reference(annee: int) -> float:
+    """Le coefficient de l'article 14, en francs, estimé. Jusqu'en 1975, « en fonction du prix
+    moyen de vente au détail des tabacs » seul, depuis 1 pour 1962, dont les points sont
+    « 1 p. 100 » des remises corrigées (article 19) ; depuis l'exercice 1976, « et du taux
+    moyen pondéré des remises » (arrêté du 5 septembre 1975), 8 % de 1976 à 2005 : la valeur
+    d'achat de 2005, 3,59 €, ramenée par le prix du tabac."""
+    prix = _prix_du_tabac()
+    if annee < 1976:
+        return prix[annee] / prix[1962]
+    return 3.59 * FRANCS_PAR_EURO * prix[annee] / prix[2005]
+
+
+def _points_d_avant_2005(annee: int, remises: float) -> float:
+    """« (Remises corrigées x 1) / (100 x coefficient de référence) » (article 14,
+    LEGIARTI000006787879), en francs, aux tranches de l'exercice."""
+    return (_corrigees_en_francs(annee, remises * FRANCS_PAR_EURO)
+            / (100 * _coefficient_de_reference(annee)))
+
+
 @pytest.mark.rapide
-def test_les_points_d_avant_2005_entrent_au_prorata_des_quinziemes(simulateur):
-    """Les quinzièmes de l'article 16 (rédaction de 2005) valent pour tout le compte,
-    les points d'avant l'exercice 2005 compris, comptés à la forme de 2005 (Q138) :
-    10 exercices de 1995 à 2004 à 20 000 €, née en janvier 1961, partie à 65 ans en
-    2026. Leur rente entière est de 1 103,62 € par an (3 015,43 € au rendement de la
-    cotisation, avant Q138) ; elle est servie aux 10/15 : 735,74 €."""
+def test_le_coefficient_de_reference_suit_le_prix_du_tabac():
+    """La fiche porte, exercice par exercice de 1963 à 2004, le coefficient recalculé depuis
+    les séries de l'Insee ; et le paquet de Gauloises, source indépendante, dit le même
+    chemin : 1,25 F en 1962, 1,70 F en 1975, 5,28 F en 1988 (stats.fourastie-sauvy.org)."""
+    fiche = yaml.safe_load((REGLES / "ravgdt_allocation_viagere.yaml").read_text(
+        encoding="utf-8"))
+    portes = {}
+    for version in fiche["versions"]:
+        portes |= (version["contenu"].get("parametres") or {}).get(
+            "coefficient_de_reference_par_exercice", {})
+    assert sorted(portes) == list(range(1963, 2005))
+    assert portes == {annee: pytest.approx(_coefficient_de_reference(annee), abs=5e-5)
+                      for annee in portes}
+    prix = _prix_du_tabac()
+    assert prix[1975] / prix[1962] == pytest.approx(1.70 / 1.25, rel=0.05)
+    assert prix[1988] / prix[1962] == pytest.approx(5.28 / 1.25, rel=0.05)
+
+
+@pytest.mark.rapide
+@pytest.mark.parametrize("annee, remises, corrigees", [
+    # 6 200 + 2/3 × 6 200 + 1/2 × 12 400 + 1/3 × 200 ; aux tranches de 1963, 15 000 F.
+    (1970, 25_000, 16_600.0),
+    # 1,2 × 2 880 + 4 320 + 2/3 × 2 800.
+    (1975, 10_000, 9_642.67),
+    # 1,3 × 4 700 + 11 800 + 2/3 × 16 500 + 1/2 × 46 200 + 1/3 × 20 800.
+    (1981, 100_000, 58_943.33),
+    # Au-delà de la dernière limite, plus rien : 5 000 + 3 333,33 + 5 000 + 3 333,33.
+    (1963, 45_000, 16_666.67),
+    # « inférieur à 500 F, il est compté pour moitié et majoré de 250 F ».
+    (1963, 400, 450.0)])
+def test_les_remises_corrigees_posees_a_la_main(annee, remises, corrigees):
+    assert _corrigees_en_francs(annee, remises) == pytest.approx(corrigees, abs=0.005)
+
+
+@pytest.mark.rapide
+@pytest.mark.parametrize("annee", [1963, *ARRETES_DES_TRANCHES])
+def test_la_fiche_porte_les_tranches_de_chaque_arrete(annee):
+    """Les tranches de chaque rédaction de l'article 15, relues dans la transcription de
+    l'arrêté, sont celles de la version de la fiche qui vaut à cet exercice."""
+    fiche = yaml.safe_load((REGLES / "ravgdt_allocation_viagere.yaml").read_text(
+        encoding="utf-8"))
+    jour = f"{annee}-01-01"
+    (version,) = [v for v in fiche["versions"]
+                  if str(v["bornes"]["revenu.annee"][0] or "") <= jour
+                  < str(v["bornes"]["revenu.annee"][1] or "9999")]
+    parametres = version["contenu"]["parametres"]
+    tranches, petites = _bareme(annee)
+    assert [tuple(t) for t in parametres["tranches_des_remises_francs"][annee]] == [
+        pytest.approx(t) for t in tranches]
+    assert tuple(parametres.get("petites_remises_francs", {}).get(annee, ())) == (petites or ())
+    assert {t["id"] for t in version["textes"]} >= {
+        ARRETES_DES_TRANCHES.get(annee, "LEGIARTI000006787884")}
+
+
+@pytest.mark.rapide
+@pytest.mark.parametrize("remises", [20_000.0, 200_000.0])
+def test_les_points_d_avant_2005_se_comptent_aux_tranches_de_leur_exercice(
+        simulateur, remises):
+    """Dix exercices de 1995 à 2004, née en janvier 1961, partie à 65 ans en 2026 : la
+    première fraction compte pour 130 %, et rien ne compte au-delà de 670 800 F en 1995,
+    de 719 800 F ensuite ; servis 2,42 € le point, aux 10/15 de l'article 16 (rédaction
+    de 2005), qui vaut pour tout le compte."""
+    points = sum(_points_d_avant_2005(annee, remises)
+                 for annee in range(1995, 2005))
     pension = _pension_tabac(simulateur, _carriere(
-        simulateur, {annee: 20_000.0 for annee in range(1995, 2005)}))
+        simulateur, {annee: remises for annee in range(1995, 2005)}))
     assert "10/15" in pension.detail
-    assert pension.montant == pytest.approx(1_103.62 * 10 / 15, abs=0.01)
+    assert pension.montant == pytest.approx(points * 2.42 * 10 / 15, rel=1e-4)
     assert pension.capital is None
 
 
 @pytest.mark.rapide
-def test_les_points_d_avant_2005_se_comptent_a_la_forme_de_2005(simulateur):
-    """Le barème d'avant 2005 n'est pas lu (les tranches de l'article 15 manquent à
-    l'index, aucun exemple chiffré) : ses exercices se comptent à la forme de l'article
-    14 de 2005, tranches et valeur d'achat de 2005 ramenées à l'exercice par les prix
-    (lot du 4 décembre 2026, Q138, approximation déclarée). 10 exercices de 1995 à 2004
-    à 20 000 €, née en janvier 1961, partie à 65 ans en 2026 : servis 2,42 € le point,
-    aux 10/15 de l'article 16."""
-    prix = simulateur.macro.coefficient_prix
-    points = 0.0
-    for annee in range(1995, 2005):
-        k = prix(2005, annee)
-        points += k * _remises_corrigees(20_000.0 / k) / (100 * 3.59 * k)
+def test_de_1963_a_2004_chaque_exercice_prend_ses_tranches(simulateur):
+    """Quarante-deux exercices, les quinze rédactions de l'article 15, à des remises que
+    chacune coupe : 3 000 € par an, né en janvier 1945, partie à 65 ans en 2010, servie
+    2,05 € le point (fichier du régime, bloc servi)."""
+    points = sum(_points_d_avant_2005(annee, 3_000.0)
+                 for annee in range(1963, 2005))
+    assert points > 400
     pension = _pension_tabac(simulateur, _carriere(
-        simulateur, {annee: 20_000.0 for annee in range(1995, 2005)}))
-    assert pension.montant == pytest.approx(points * 2.42 * 10 / 15, abs=0.01)
+        simulateur, {annee: 3_000.0 for annee in range(1963, 2005)}, naissance=1945))
+    assert pension.montant == pytest.approx(points * 2.05, rel=1e-4)
+
+
+@pytest.mark.rapide
+def test_les_petites_remises_sont_majorees_et_un_exercice_sans_remise_ne_l_est_pas(simulateur):
+    """« inférieur à 500 F, il est compté pour moitié et majoré de 250 F » : 60 € de remises
+    en 1965, 393,57 F, font 446,79 F corrigés. Un exercice sans remise ne fait pas de
+    point : la majoration s'ajoute à des remises."""
+    remises = {annee: 60.0 for annee in range(1963, 1968)} | {
+        annee: 20_000.0 for annee in range(1985, 2005)}
+    assert _corrigees_en_francs(1965, 60 * FRANCS_PAR_EURO) == pytest.approx(446.79, abs=0.005)
+    points = sum(_points_d_avant_2005(annee, montant) for annee, montant in remises.items())
+    pension = _pension_tabac(simulateur, _carriere(simulateur, remises, naissance=1945))
+    assert pension.montant == pytest.approx(points * 2.05, abs=0.05)
+    sans = _carriere(simulateur, remises | {1967: 0.0}, naissance=1945)
+    points -= _points_d_avant_2005(1967, 60.0)
+    assert _pension_tabac(simulateur, sans).montant == pytest.approx(points * 2.05, abs=0.05)
+
+
+#: La limite haute de la fraction comptée pour les deux tiers, que chaque arrêté relève
+#: quand la valeur du point a varié (article 18), en francs : 10 000 F en 1963, où le point
+#: vaut 1 F (article 17). Celle de 1975 ne bouge pas : l'arrêté change la forme, non l'échelle.
+LIMITES = {1963: 10_000} | {annee: None for annee in ARRETES_DES_TRANCHES if annee != 1975}
+
+
+def _valeur_du_point_d_avant_2006(annee: int) -> float:
+    """La valeur de service, en francs, estimée par les limites des tranches, qui « peuvent
+    être modifiées » quand elle varie (article 18), d'un pas annuel constant entre deux
+    arrêtés. Jusqu'en 1980, depuis 1 F en 1963 ; depuis 1981, où la formule de l'article 17
+    passe de dix à six ans de remises (arrêté du 30 décembre 1980) sans que les limites
+    suivent, en remontant de 1,99 € au 1er janvier 2006, la limite étant de 16 100 € pour
+    l'exercice 2005."""
+    limites = {debut: _bareme(debut)[0][-3][1] for debut in LIMITES}
+    limites[2005] = 16_100 * FRANCS_PAR_EURO
+    bas = max(debut for debut in limites if debut <= annee)
+    haut = min((debut for debut in limites if debut > annee), default=bas + 1)
+    pas = limites.get(haut, limites[bas]) / limites[bas]
+    limite = limites[bas] * pas ** ((annee - bas) / (haut - bas))
+    return limite / 10_000 if annee <= 1980 else 1.99 * limite / 16_100
+
+
+def _formule_de_l_article_17(annee: int) -> float:
+    """« Le montant des remises » moyen des années passées, sur celui de 1962 : dix ans
+    jusqu'en 1980, six depuis 1981 ; depuis 1983, le total des six ans « x 0,19 » (arrêté du
+    23 février 1983), soit la moyenne et 14 % de plus. Les remises : la dépense de tabac de l'Insee, au taux
+    moyen des remises, supposé monter en ligne droite de 6,2 % en 1957 à 8 % en 1976, puis
+    constant."""
+    lignes = [ligne.split(",") for ligne in (RACINE / "data/reference/macro/prix_du_tabac.csv")
+              .read_text(encoding="utf-8").splitlines() if ligne[:4].isdigit()]
+    depense = {int(ligne[0]): float(ligne[1]) for ligne in lignes}
+    remises = {a: d * min(8.0, 6.2 + 1.8 * (a - 1957) / 19) for a, d in depense.items()}
+    fenetre = range(annee - (10 if annee <= 1980 else 6), annee)
+    return (sum(remises[a] for a in fenetre) * (0.19 if annee >= 1983 else 1 / len(fenetre))
+            / remises[1962])
+
+
+@pytest.mark.rapide
+def test_la_valeur_du_point_d_avant_2006_suit_les_limites_des_tranches(simulateur):
+    """1 F en 1963 (article 17), 1,1 F en 1968, 1,44 F en 1972, 2,19 F en 1977 ; 4,08 F en
+    1981, 8 F en 1985, 12,05 F en 1996. La formule de l'article 17, posée sur la dépense de
+    tabac de l'Insee, donne la même à 13 % près de 1972 à 1987, l'année où le ministre fixe
+    la valeur. Le gérant né en janvier 1916, parti à 65 ans en 1981 : 4,08 F le point."""
+    regime = yaml.safe_load((RACINE / "data/reference/regimes/gerants_debits_tabac.yaml")
+                            .read_text(encoding="utf-8"))
+    portees = {ligne["du"].year: ligne for ligne in regime["servi"] if ligne["du"].year < 2006}
+    assert sorted(portees) == list(range(1963, 2006))
+    for annee, ligne in portees.items():
+        assert ligne["valeur_point_annee"] is None
+        assert ligne["valeur_point_euros"] * FRANCS_PAR_EURO == pytest.approx(
+            _valeur_du_point_d_avant_2006(annee), abs=5e-4)
+    assert [round(_valeur_du_point_d_avant_2006(a), 2)
+            for a in (1963, 1968, 1972, 1977, 1981, 1985, 1996)
+            ] == [1.0, 1.1, 1.44, 2.19, 4.08, 8.0, 12.05]
+    ecarts = {a: _valeur_du_point_d_avant_2006(a) / _formule_de_l_article_17(a) - 1
+              for a in range(1972, 1988)}
+    assert max(map(abs, ecarts.values())) < 0.13, ecarts
+    remises = {annee: 300.0 for annee in range(1963, 1981)}
+    points = sum(_points_d_avant_2005(annee, montant) for annee, montant in remises.items())
+    pension = _pension_tabac(simulateur, _carriere(simulateur, remises, naissance=1916))
+    assert pension.montant == pytest.approx(points * 4.079 / FRANCS_PAR_EURO, rel=5e-4)
 
 
 @pytest.mark.rapide

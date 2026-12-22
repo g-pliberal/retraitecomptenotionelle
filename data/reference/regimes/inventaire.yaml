@@ -2377,11 +2377,12 @@ inventaire:
     - {reference: "arrêté du 13 novembre 1963 pris pour l'application du décret du 30\
         \ octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842}
     manque: >-
-      Le revenu saisi tient lieu de remises sur les tabacs, sans le plafond de remises
-      de l'article 6 jusqu'en 2005 ; les points d'avant l'exercice 2005, faute du barème
-      de l'article 15 et du coefficient de référence, se comptent à la forme de 2005,
-      tranches et valeur d'achat ramenées par les prix (Q138, approximation) ; le taux
-      d'avant 1990 est projeté. Depuis l'exercice 2005, les remises corrigées du texte.
+      Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation ignore
+      le plafond de remises de l'article 6 jusqu'en 2005. Les points d'avant l'exercice
+      2005 se comptent aux tranches de chaque arrêté, mais le coefficient de référence,
+      que rien ne publie, est estimé par le prix du tabac, et la valeur du point de
+      1964 à 2005 par les limites des tranches. Les services d'avant 1963 ne donnent
+      aucun point ; le taux d'avant 1990 est projeté.
 
   - code: imprimerie_nationale
     nom: Caisse des retraites de l'Imprimerie nationale

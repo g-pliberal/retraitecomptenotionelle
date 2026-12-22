@@ -11,6 +11,7 @@ articles:
 - 1er et 2
 - en entier
 versions:
+- ravgdt_allocation_viagere#tranches_a_130_pour_cent
 - ravgdt_cotisation#deux_pour_cent_de_1990
 lu_le: 2026-11-29
 etabli: Transcription faite par une session Claude Code depuis la couche texte du fac-similé de la DILA

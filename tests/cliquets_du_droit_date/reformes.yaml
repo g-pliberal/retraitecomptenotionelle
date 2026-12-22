@@ -18,7 +18,7 @@
 # guider la lecture, ce que la fiche a : aucune version (la migration de la
 # note 0009 la découpera), ou les débuts de ses versions la même année.
 
-cliquet_a_faire: 83
+cliquet_a_faire: 82
 
 couples:
   "crpn_talon / navigants_2018": {classe: portee, version: sept_cent_quatre_vingt_quinze_euros, texte: "décret n° 2018-337, article 2, II, cité sous R. 426-16-3 (LEGIARTI000036880143) : « ces dispositions entrent en vigueur le 1er janvier 2019 »"}
@@ -78,7 +78,8 @@ couples:
   "pension_non_salaries_agricoles_2026 / agricole_2025": {classe: a_faire, commentaire: "fiche sans version"}
   "raap_classe_speciale / ircec_1981_classes": {classe: a_faire, commentaire: "fiche sans version"}
   "raap_taux_amenage_racd_racl / ircec_2016": {classe: a_faire, commentaire: "fiche sans version"}
-  "ravgdt_allocation_viagere / ravgdt_1963": {classe: a_faire, commentaire: "réforme du 1963-11-21 ; une version commence le 1963-01-01"}
+  "ravgdt_allocation_viagere / ravgdt_1963": {classe: portee, version: remises_corrigees_de_1963, texte: "décret n° 63-1104, art. 1er, rédaction du 1er janvier 2012 (LEGIARTI000025103127) : « Il est institué, à compter du 1er janvier 1963, un régime d'allocations viagères en faveur des gérants de débits de tabac ordinaires » ; la version court depuis l'origine du régime"}
+  "ravgdt_allocation_viagere / ravgdt_1990": {classe: portee, version: tranches_a_130_pour_cent, texte: "arrêté du 10 octobre 1990, art. 4, JO du 24 octobre 1990 (data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md) : « Au titre des services accomplis depuis le 1er janvier 1990, l'article 15 du règlement intérieur est ainsi modifié » ; la version porte ces tranches dans ses paramètres, sans en commencer une"}
   "ravgdt_age_et_reduction / ravgdt_1963": {classe: portee, version: soixante_cinq_ans_et_quinze_ans_de_services, texte: "décret n° 63-1104, art. 1er, rédaction du 1er janvier 2012 (LEGIARTI000025103127) : « Il est institué, à compter du 1er janvier 1963, un régime d'allocations viagères en faveur des gérants de débits de tabac ordinaires » ; la version court depuis l'origine du régime"}
   "ravgdt_age_et_reduction / ravgdt_1990": {classe: portee, version: quelle_que_soit_la_duree, texte: "arrêté du 10 octobre 1990, art. 3, JO du 24 octobre 1990 (data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md) : « A compter du 1er janvier 1991, le droit à l'allocation viagère est ouvert aux anciens gérants, quelle que soit la durée de leur gestion »"}
   "ravgdt_cotisation / ravgdt_1963": {classe: portee, version: cotisation_de_1963, texte: "décret n° 63-1104, art. 1er, rédaction du 1er janvier 2012 (LEGIARTI000025103127) : « Il est institué, à compter du 1er janvier 1963, un régime d'allocations viagères en faveur des gérants de débits de tabac ordinaires » ; la version court depuis l'origine du régime"}

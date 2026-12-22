@@ -1677,6 +1677,8 @@ autre correction de ces écarts depuis les notes.
    sont portés. La ligne d'inventaire dit encore le barème du point « hors
    index », faux depuis 2006 (`:97-101` ; `regimes/gerants_debits_tabac.yaml`,
    `manque`). Fiche `ravgdt_allocation_viagere`.
+   Corrigé en décembre 2026 : les points se comptent sur les remises, aux tranches
+   de chaque arrêté (`191/2026-12-22-ravgdt-les-vraies-tranches.md`).
 2. **CESE : l'allocation viagère des mandats courts**
    (`145/2026-10-13-etape-2-six-regimes.md:54-61`). Le premier écart de la note,
    les annuités au pourcentage de la liquidation, est corrigé (action 121).

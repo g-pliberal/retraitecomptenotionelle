@@ -564,63 +564,75 @@ export function pointsMsa(moteur, periode, annee, revenu) {
   return Math.floor(points + 0.5 + 1e-9);
 }
 
-/**
- * La fiche des points de retraite proportionnelle de 1981 à 1989, au revenu
- * cadastral : ses versions portent le barème du décret n° 80-808 (article 8
- * et annexe, repris par R. 732-69 du code rural « pour les années 1981 et
- * suivantes ») et le rapport qui déduit le revenu cadastral du revenu.
- */
 export const FICHE_DES_POINTS_TABAC = "ravgdt_allocation_viagere";
 
 /**
- * LES POINTS TABAC d'un exercice, depuis 2005 : « Remises corrigées/100 x valeur
- * d'achat du point » (arrêté du 13 novembre 1963, article 14) ; les remises
- * corrigées comptent chaque fraction des remises de l'exercice pour le
- * coefficient de sa tranche (article 15, « A compter de l'exercice 2005 »).
- * La version de la fiche à l'exercice donne les tranches et la valeur d'achat
- * de l'exercice, fixée au 1er janvier suivant ; au-delà de la dernière lue, elle
- * suit les prix (hypothèse, fiabilité moyenne). Rend [points, fiabilité], ou
- * null si la fiche ne compte pas cet exercice.
+ * LES POINTS TABAC d'un exercice : les remises corrigées de l'article 15,
+ * divisées par cent fois un prix (arrêté du 13 novembre 1963, article 14).
+ * Les remises corrigées comptent chaque fraction des remises de l'exercice pour
+ * le coefficient de sa tranche, et rien au-delà de la dernière. Depuis
+ * l'exercice 2005, le prix est la « valeur d'achat du point », fixée au 1er
+ * janvier suivant ; au-delà de la dernière lue, elle suit les prix (hypothèse,
+ * fiabilité moyenne). Avant, `pointsTabacEnFrancs`. Rend [points, fiabilité],
+ * ou null si la fiche ne compte pas cet exercice.
  */
 export function pointsTabac(moteur, annee, remises) {
-  let version = moteur.fichesDatees.versionAuxDates(FICHE_DES_POINTS_TABAC,
-    { "revenu.annee": `${annee}-01-01` });
-  let parametres = version?.parametres ?? {};
-  let tranches = parametres.tranches_des_remises_euros;
-  // Avant 2005, le barème n'est pas lu : la version emprunte la forme d'un
-  // exercice, ses tranches et sa valeur d'achat ramenées par les prix (Q138).
-  let ramene = 1.0;
-  const empruntee = parametres.forme_empruntee_a_l_exercice;
-  if (!tranches && empruntee !== undefined) {
-    version = moteur.fichesDatees.versionAuxDates(FICHE_DES_POINTS_TABAC,
-      { "revenu.annee": `${empruntee}-01-01` });
-    parametres = version?.parametres ?? {};
-    tranches = parametres.tranches_des_remises_euros;
-    ramene = moteur.macro.coefficientPrix(empruntee, annee);
+  const parametres = moteur.fichesDatees.versionAuxDates(FICHE_DES_POINTS_TABAC,
+    { "revenu.annee": `${annee}-01-01` })?.parametres ?? {};
+  if (parametres.tranches_des_remises_francs) {
+    return [pointsTabacEnFrancs(parametres, annee, remises * FRANCS_PAR_EURO),
+      Fiabilite.ESTIMEE];
   }
+  const tranches = parametres.tranches_des_remises_euros;
   if (!tranches) {
     return null;
   }
-  let corrigees = 0.0;
-  for (const [bas, haut, coefficient] of tranches) {
-    corrigees += Math.max(0.0, Math.min(remises, haut === null || haut === undefined
-      ? Infinity : haut * ramene) - bas * ramene) * coefficient;
-  }
-  if (ramene !== 1.0) {
-    const achat = parametres.valeur_d_achat_par_exercice[empruntee];
-    return [corrigees / (100 * achat * ramene), Fiabilite.MOYENNE];
-  }
   const lues = parametres.valeur_d_achat_par_exercice ?? {};
-  let achat = lues[annee] ?? lues[String(annee)];
+  let achat = lues[annee];
   let fiabilite = Fiabilite.CERTIFIEE;
   if (achat === undefined) {
     const derniere = Math.max(...Object.keys(lues).map(Number));
     achat = lues[derniere] * moteur.macro.coefficientPrix(derniere, annee);
     fiabilite = Fiabilite.MOYENNE;
   }
-  return [corrigees / (100 * achat), fiabilite];
+  return [remisesCorrigees(tranches, remises) / (100 * achat), fiabilite];
 }
 
+/** Les remises corrigées de l'article 15 : chaque fraction pour son coefficient. */
+function remisesCorrigees(tranches, remises) {
+  let corrigees = 0.0;
+  for (const [bas, haut, coefficient] of tranches) {
+    corrigees += Math.max(0.0, Math.min(remises, haut ?? Infinity) - bas) * coefficient;
+  }
+  return corrigees;
+}
+
+/**
+ * Les points tabac d'un exercice de 1963 à 2004, sur ses remises en francs :
+ * « (Remises corrigées x 1) / (100 x coefficient de référence) » (article 14).
+ * Les tranches sont celles du dernier arrêté qui vaut à l'exercice ; jusqu'en
+ * 1974, des remises sous un seuil comptent « pour moitié » et sont majorées.
+ * Le coefficient, que rien ne publie, est estimé par le prix du tabac (fiche,
+ * approximations).
+ */
+export function pointsTabacEnFrancs(parametres, annee, remises) {
+  if (!(remises > 0)) {
+    return 0.0;
+  }
+  const redaction = Math.max(...Object.keys(parametres.tranches_des_remises_francs)
+    .map(Number).filter((debut) => debut <= annee));
+  const [seuil, majoration] = parametres.petites_remises_francs?.[redaction] ?? [0, 0];
+  const corrigees = remises < seuil ? remises / 2 + majoration
+    : remisesCorrigees(parametres.tranches_des_remises_francs[redaction], remises);
+  return corrigees / (100 * parametres.coefficient_de_reference_par_exercice[annee]);
+}
+
+/**
+ * La fiche des points de retraite proportionnelle de 1981 à 1989, au revenu
+ * cadastral : ses versions portent le barème du décret n° 80-808 (article 8
+ * et annexe, repris par R. 732-69 du code rural « pour les années 1981 et
+ * suivantes ») et le rapport qui déduit le revenu cadastral du revenu.
+ */
 export const FICHE_DES_POINTS_AU_REVENU_CADASTRAL = "points_agricoles_au_revenu_cadastral";
 
 /** Les francs d'un euro : le barème de 1981 est écrit en francs. */

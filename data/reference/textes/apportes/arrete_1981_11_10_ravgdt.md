@@ -13,6 +13,7 @@ articles:
 - 1er à 5
 - en entier
 versions:
+- ravgdt_allocation_viagere#services_d_avant_1963
 - ravgdt_age_et_reduction#services_apres_soixante_cinq_ans
 - ravgdt_age_et_reduction#six_ans_de_services_de_1982
 - ravgdt_age_et_reduction#anticipation_et_six_ans_de_services

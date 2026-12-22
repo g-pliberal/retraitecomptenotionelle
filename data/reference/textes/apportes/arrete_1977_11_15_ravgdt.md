@@ -12,6 +12,7 @@ articles:
 - 1er à 4
 - en entier
 versions:
+- ravgdt_allocation_viagere#tranches_a_130_pour_cent
 - ravgdt_cotisation#cotisation_de_1963
 - ravgdt_rente_ou_capital#minimum_de_150_points
 - ravgdt_rente_ou_capital#remboursement_et_epoux_successifs_de_1978

@@ -11,6 +11,7 @@ articles:
 - 1er à 5
 - en entier
 versions:
+- ravgdt_allocation_viagere#tranches_a_130_pour_cent
 - ravgdt_age_et_reduction#quelle_que_soit_la_duree
 - ravgdt_cotisation#cotisation_de_1963
 - ravgdt_cotisation#deux_pour_cent_de_1990

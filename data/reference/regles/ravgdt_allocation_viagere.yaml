@@ -2,8 +2,9 @@ schema_version: 1
 id: ravgdt_allocation_viagere
 intitule: >-
   Le gérant de débit de tabac acquiert chaque année des « points tabac » sur les remises
-  que lui vaut la vente des tabacs — depuis 2006, ses remises corrigées divisées par
-  cent fois la valeur d'achat du point —, cotise sur ces remises, 2 % jusqu'en 2007 puis
+  que lui vaut la vente des tabacs — ses remises corrigées, comptées par tranches, divisées
+  par cent fois la valeur d'achat du point, « coefficient de référence » jusqu'à l'exercice
+  2004 —, cotise sur ces remises, 2 % jusqu'en 2007 puis
   de 1,98 % à 1,55 %, l'État versant le double, et touche à soixante-cinq ans, ou dès
   soixante avec une réduction définitive, une allocation égale à ses points multipliés
   par la valeur de service du point, en rente s'il a quinze ans de gestion, au prorata
@@ -26,201 +27,600 @@ ecrit:
 dates_qui_decident:
 - revenu.annee
 # `revenu.annee` est l'année des remises, qui décide du taux, du plafond et du prix
-# du point. Aucune version n'est lue par un moteur : le modèle calcule le régime par
-# sa fiche (regimes/gerants_debits_tabac.yaml) et un rendement, que `code` nomme.
+# du point. Le moteur lit les versions depuis l'exercice 1963 (`code`) ; les services
+# d'avant 1963 ne sont pas portés.
 versions:
 - id: services_d_avant_1963
   statut: lue
   textes:
   - id: LEGIARTI000006775424
-    article: décret n° 63-1104 du 30 octobre 1963, article 4
+    article: décret n° 63-1104 du 30 octobre 1963, art. 4, rédaction d'origine
     en_vigueur: 1963-11-08
     citation: >-
-      « Les conditions dans lesquelles les services accomplis par les gérants de débits de
-      tabac antérieurement au 1er janvier 1963 seront pris en compte pour la détermination
-      de leurs droits à allocation seront pris en compte pour la détermination de leurs
-      droits à allocation seront fixées par le règlement intérieur. »
-  nee_de: LEGIARTI000006775424
+      « Les conditions dans lesquelles les services accomplis par les gérants de débits de tabac
+      antérieurement au 1er janvier 1963 seront pris en compte pour la détermination de leurs
+      droits à allocation […] seront fixées par le règlement intérieur »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787903
+    article: arrêté du 13 novembre 1963, art. 19, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Chaque période de deux années de services antérieurs au 31 décembre 1962 donne droit à un
+      nombre de points égal à 1 % des remises allouées au gérant en 1962, le montant desdites
+      remises étant au préalable corrigé dans les conditions prévues à l'article 15 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787906
+    article: arrêté du 13 novembre 1963, art. 19, rédaction de l'arrêté du 18 octobre 1974
+    en_vigueur: 1974-11-03
+    citation: >-
+      « Les services accomplis avant la mise en vigueur du régime donnent droit à un nombre de
+      points tabac égal à la moitié de ceux afférents à l'année de références multipliés par
+      l'ancienneté acquise avant le 1er janvier 1963 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787908
+    article: arrêté du 13 novembre 1963, art. 19, rédaction du 1er janvier 2006
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Les points tabac alloués au titre des services validés gratuitement dans les conditions
+      prévues au présent article sont majorés de 20 % pour déterminer, conformément aux
+      dispositions de l'article 16 ci-dessus, les arrérages et prestations payables
+      postérieurement au 31 décembre 1974 »
+    lu_le: 2026-11-24
+  - id: arrete_1972_08_08_ravgdt
+    article: >-
+      arrêté du 8 août 1972, art. 2 (article 19), Journal officiel du 2 septembre 1972, p. 9457 et
+      9458, transcrit dans data/reference/textes/apportes/arrete_1972_08_08_ravgdt.md
+    en_vigueur: 1972-09-02
+    publie_le: 1972-09-02
+    citation: >-
+      « Les services accomplis avant la mise en vigueur du régime donnent droit à un nombre de
+      points tabac égal à la moitié de ceux afférents à l'année de référence multipliés par
+      l'ancienneté acquise avant le 1er janvier 1963 » ; « multiplié par un coefficient
+      d'actualisation fixé par le ministre de l'économie et des finances »
+    lu_le: 2026-11-29
+  - id: arrete_1974_10_18_ravgdt
+    article: >-
+      arrêté du 18 octobre 1974, art. 3 (article 19, alinéa c), Journal officiel du 3 novembre
+      1974, p. 11151, transcrit dans data/reference/textes/apportes/arrete_1974_10_18_ravgdt.md
+    en_vigueur: 1974-11-03
+    publie_le: 1974-11-03
+    citation: >-
+      « sont majorés de 20 p. 100 pour déterminer, conformément aux dispositions de l'article 16
+      ci-dessus, les arrérages et prestations payables postérieurement au 31 décembre 1974 »
+    lu_le: 2026-11-29
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 3, 1° (article 19, b, dernier alinéa), Journal officiel,
+      numéro complémentaire du 20 novembre 1981, p. 10131 et 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Elle peut relever de la déchéance de leurs droits les gérants qui, n'étant pas en fonctions
+      au 1er janvier 1963 et n'ayant pas sollicité la validation des services accomplis
+      antérieurement à cette date avant l'expiration du délai de forclusion prévu au présent
+      article, souscrivent une demande à cet effet et justifient avoir acquis une ancienneté
+      totale de services au moins égale aux minima exigés à l'article 11 pour obtenir le service
+      d'une allocation »
+    lu_le: 2026-11-29
+  - id: arrete_1991_12_10_ravgdt
+    article: >-
+      arrêté du 10 décembre 1991, art. 4 (article 19, b), Journal officiel du 18 décembre 1991,
+      p. 16470, transcrit dans data/reference/textes/apportes/arrete_1991_12_10_ravgdt.md
+    en_vigueur: 1991-12-18
+    publie_le: 1991-12-18
+    citation: >-
+      « Au quatrième alinéa de l'article 19 b du règlement intérieur, la phrase : « ... et
+      justifiant avoir acquis une ancienneté totale de services au moins égale aux minima exigés
+      à l'article 11 pour obtenir le service d'une allocation » est supprimée »
+    lu_le: 2026-11-29
+  # LEGI date du 3 novembre 1974 la rédaction de l'article 19 que l'arrêté du 8 août 1972 a écrite
+  # (Journal officiel du 2 septembre 1972) ; celui du 18 octobre 1974 n'y ajoute que l'alinéa c.
+  nee_de: LEGIARTI000006787903
   bornes:
     revenu.annee: [null, 1963-01-01]
+  # Lue en entier au Journal officiel : l'arrêté du 10 novembre 1981, que LEGI ignore, ne fixe
+  # aucun délai neuf, quoi qu'en dise son analyse à l'index JORF (« AVANT LE 01-01-1983 ») ; il
+  # rapporte la levée de la forclusion aux minima de l'article 11, quinze ou six ans.
   contenu:
     droit: >-
-      « Les conditions dans lesquelles les services accomplis par les gérants de débits
-      de tabac antérieurement au 1er janvier 1963 seront pris en compte pour la
-      détermination de leurs droits à allocation […] seront fixées par le règlement
-      intérieur » (article 4), que l'index ne porte pas
+      les services d'avant le 1er janvier 1963 sont validés gratuitement : la moitié des points
+      de l'année de référence par année d'ancienneté acquise avant cette date. Pour le gérant en
+      fonctions le 1er janvier 1963, l'année de référence est 1962, et ses points valent 1 % de
+      ses remises de 1962 corrigées selon l'article 15 ; pour celui qui avait cessé avant, la
+      dernière année civile complète d'activité, ses remises multipliées d'abord par un
+      coefficient d'actualisation que fixe le ministre (non lu), la demande étant présentée avant
+      le 31 décembre 1967. La rédaction d'origine disait le même compte, par périodes de deux ans.
+      La commission peut lever la forclusion du gérant qui n'était pas en fonctions le 1er janvier
+      1963 s'il justifie la durée minimale de l'article 11 : quinze ans, puis, depuis le
+      20 novembre 1981, les « minima » de cet article (six ans pour une demande produite après
+      1981), et aucune depuis le 18 décembre 1991, qui ôte la condition.
+    majoration: >-
+      ces points sont majorés de 20 % pour les arrérages payables après le 31 décembre 1974 : une
+      partie que choisit l'échéance (pension.echeance), lue dans les rédactions de 1991 et de 2006
+    parametres:
+      points_par_annee_d_anciennete: 0.5
+      part_des_remises_de_l_annee_de_reference: 0.01
+      majoration_des_arrerages_apres_1974: 0.20
+      coefficient_d_actualisation: non lu
   exemples: aucun trouvé
   exemples_cherches: >-
-    la page du RAVGDT sur douane.gouv.fr (mise à jour le 31 juillet 2026), lue le 24
-    novembre 2026 : rien sur les services d'avant 1963 ; aucun autre exemple publié
-- id: taux_ministeriel_et_plafond_de_remises
+    la page du RAVGDT sur douane.gouv.fr (mise à jour le 31 juillet 2026), lue le 24 novembre 2026 :
+    rien sur les services d'avant 1963 ; aucun autre exemple publié
+- id: remises_corrigees_de_1963
   statut: lue
   textes:
-  - id: LEGIARTI000006775417
-    article: décret n° 63-1104, article 2
-    en_vigueur: 1963-11-08
-    citation: >-
-      « Le régime institué à l'article précédent est financé par : Des cotisations mises à
-      la charge des gérants en fonctions et prélevées sur les remises allouées pour la vente
-      des tabacs ; Une participation du fonds des redevances des débits de tabac égale au
-      double de la cotisation des gérants ; Les produits financiers procurés par les
-      ressources du régime ; Des recettes diverses. »
   - id: LEGIARTI000006775424
-    article: décret n° 63-1104, article 4
+    article: décret n° 63-1104 du 30 octobre 1963, art. 4, rédaction d'origine
     en_vigueur: 1963-11-08
     citation: >-
-      « Le montant à l'allocation est égal au produit du nombre des points par la valeur du
-      point fixée chaque année par le ministre des finances et des affaires économiques, sur
-      proposition de la commission instituée par l'article 5 ci-après. »
-  - id: LEGIARTI000006787840
-    article: arrêté du 13 novembre 1963, article 5
+      « Le nombre de points acquis annuellement est calculé en fonction des remises allouées sur
+      la vente des tabacs, corrigées dans les conditions fixées par le règlement intérieur »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787879
+    article: arrêté du 13 novembre 1963, art. 14, rédaction d'origine
     en_vigueur: 1963-11-21
     citation: >-
-      « Le financement du régime est assuré par : Des cotisations mises à la charge des
-      gérants en fonctions et prélevées sur les remises allouées pour la vente des tabacs.
-      Une participation du fonds des redevances des débits de tabac égale au double de la
-      cotisation des gérants ; Les produits financiers procurés par le placement des
-      ressources du régime ; Des recettes diverses. »
-  - id: LEGIARTI000006787848
-    article: arrêté du 13 novembre 1963, article 6
+      « (Remises corrigées x 1) / (100 x coefficient de référence). Le coefficient de référence
+      est fixé chaque année par le ministre des finances et des affaires économiques, sur
+      proposition de la commission, en fonction du prix moyen de vente au détail des tabacs
+      fabriqués »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787884
+    article: arrêté du 13 novembre 1963, art. 15, rédaction d'origine
     en_vigueur: 1963-11-21
     citation: >-
-      « Le taux des cotisations des gérants est fixé par le ministre des finances et des
-      affaires économiques ; lorsque les remises dépassent 30.000 F par an, la fraction qui
-      excède ce chiffre ne supporte pas de cotisation ; le plafond de 30.000 F varie dans
-      les conditions fixées à l'article 18 ci-après. »
-  - id: LEGIARTI000006787856
-    article: arrêté du 13 novembre 1963, article 6, rédaction de 1981
-    en_vigueur: 1981-08-15
-    citation: >-
-      « Le taux des cotisations des gérants est fixé par le ministre délégué auprès du
-      ministre de l'économie et des finances, chargé du budget ; lorsque les remises
-      dépassent 290.000 F par an, la fraction qui excède ce chiffre ne supporte pas de
-      cotisation ; ce plafond soumis à cotisation varie dans les conditions fixées par
-      l'article 18 ci-après. »
-  - id: LEGIARTI000006787893
-    article: arrêté du 13 novembre 1963, article 16
-    en_vigueur: 1963-11-21
-    citation: >-
-      « Les allocations servies aux bénéficiaires du régime sont égales au produit du nombre
-      des points "tabac" accumulés par la valeur du point d'allocation viagère. »
-  - id: LEGIARTI000006787896
-    article: arrêté du 13 novembre 1963, article 17
-    en_vigueur: 1963-11-21
-    citation: >-
-      « La valeur du point d'allocation viagère est fixée chaque année par le ministre des
-      finances et des affaires économiques après avis de la commission prévue à l'article 2.
-      Cette valeur s'établit à 1 F pour l'année 1963. »
+      « Lorsque le montant des remises est inférieur à 500 F il est compté pour moitié et majoré
+      de 250 F. Lorsque ce montant est égal ou supérieur à 500 F, il est compté en totalité pour
+      la fraction n'excédant pas 5.000 F, pour les deux tiers pour la fraction comprise entre
+      5.000 et 10.000 F, pour la moitié pour la fraction comprise entre 10.000 et 20.000 F, pour
+      le tiers pour la fraction comprise entre 20.000 et 30.000 F. La tranche dépassant 30.000 F
+      n'est pas prise en considération »
+    lu_le: 2026-11-24
   - id: LEGIARTI000006787899
-    article: arrêté du 13 novembre 1963, article 18
+    article: arrêté du 13 novembre 1963, art. 18, rédaction d'origine
     en_vigueur: 1963-11-21
     citation: >-
-      « Les limites des tranches de remises figurant aux articles 6 et 15 ci-dessus peuvent
-      être modifiées par le ministre des finances et des affaires économiques, après avis de
-      la commission, lorsque l'application du coefficient visé à l'article 17 fait
-      apparaître une variation de la valeur du point d'allocation au moins égale à 10 % par
-      rapport à l'année de référence lors de la première modification, puis par rapport à la
-      modification précédente lors des variations ultérieures. »
-  nee_de: LEGIARTI000006775417
+      « Les limites des tranches de remises figurant aux articles 6 et 15 ci-dessus peuvent être
+      modifiées par le ministre des finances et des affaires économiques, après avis de la
+      commission, lorsque l'application du coefficient visé à l'article 17 fait apparaître une
+      variation de la valeur du point d'allocation au moins égale à 10 % »
+    lu_le: 2026-11-24
+  # Les rédactions de 1968, 1970 et 1972, lues au Journal officiel : `id` est la clé de la
+  # transcription (data/reference/textes/apportes/<id>.md).
+  - id: arrete_1968_06_17_ravgdt
+    article: >-
+      arrêté du 17 juin 1968, art. 1er (article 15) et 2, Journal officiel du 3 juillet 1968,
+      p. 6255 et 6256, transcrit dans data/reference/textes/apportes/arrete_1968_06_17_ravgdt.md
+    en_vigueur: 1968-01-01
+    publie_le: 1968-07-03
+    citation: >-
+      « Lorsque le montant des remises est inférieur à 560 F, il est compté pour moitié et majoré
+      de 280 F » ; « pour le tiers pour la fraction comprise entre 22.000 F et 33.000 F » ; « Les
+      dispositions du présent arrêté prennent effet du 1er janvier 1968 »
+    lu_le: 2026-11-29
+  - id: arrete_1970_06_22_ravgdt
+    article: >-
+      arrêté du 22 juin 1970, art. 1er (article 15) et 2, Journal officiel du 8 juillet 1970,
+      p. 6415, transcrit dans data/reference/textes/apportes/arrete_1970_06_22_ravgdt.md
+    en_vigueur: 1970-01-01
+    publie_le: 1970-07-08
+    citation: >-
+      « Lorsque le montant des remises est inférieur à 640 F, il est compté pour moitié et majoré
+      de 320 F » ; « La tranche dépassant 37.200 F n'est pas prise en considération » ; « Les
+      dispositions du présent arrêté prennent effet du 1er janvier 1970 »
+    lu_le: 2026-11-29
+  - id: arrete_1972_08_08_ravgdt
+    article: >-
+      arrêté du 8 août 1972, art. 1er (article 15), Journal officiel du 2 septembre 1972, p. 9457
+      et 9458, transcrit dans data/reference/textes/apportes/arrete_1972_08_08_ravgdt.md
+    en_vigueur: 1972-01-01
+    publie_le: 1972-09-02
+    citation: >-
+      « Les articles 6 et 15 de l'arrêté du 13 novembre 1963 sont, à compter du 1er janvier 1972,
+      modifiés comme il suit » ; « Lorsque le montant des remises est inférieur à 720 F, il est
+      compté pour moitié et majoré de 360 F » ; « La tranche dépassant 43.200 F n'est pas prise en
+      considération »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787879
   bornes:
-    revenu.annee: [1963-01-01, 1990-10-24]
+    revenu.annee: [1963-01-01, 1975-01-01]
+  # Bornes lues : le régime est institué « à compter du 1er janvier 1963 » (décret, article 1er,
+  # LEGIARTI000025103127) ; l'arrêté du 18 octobre 1974 change la forme des remises corrigées pour
+  # les services « à compter du 1er janvier 1975 » (version tranches_a_120_pour_cent).
   contenu:
+    droit: >-
+      les points d'un exercice valent les remises corrigées divisées par cent fois le
+      coefficient de référence de l'exercice. Les remises corrigées comptent la première fraction
+      des remises en totalité, les suivantes pour les deux tiers, la moitié et le tiers, et rien
+      au-delà de la dernière limite, qui égale le plafond des remises cotisées ; des remises sous
+      un seuil comptent pour moitié, plus la moitié du seuil. Quatre rédactions, chacune pour les
+      exercices à partir du 1er janvier que dit son arrêté : 1963 (seuil de 500 F, dernière
+      limite de 30 000 F), 1968 (560 F, 33 000 F), 1970 (640 F, 37 200 F), 1972 (720 F, 43 200 F)
     parametres:
-      # Q138, approximation déclarée : le barème de l'exercice 2005, ramené par les prix.
-      forme_empruntee_a_l_exercice: 2005
-    financement: >-
-      « des cotisations mises à la charge des gérants en fonctions et prélevées sur les
-      remises allouées pour la vente des tabacs » et « une participation du fonds des
-      redevances des débits de tabac égale au double de la cotisation des gérants »
-      (décret, article 2) ; « Le taux des cotisations des gérants est fixé par le
-      ministre », sans chiffre lu ; la fraction des remises au-delà d'un plafond « ne
-      supporte pas de cotisation » : 30 000 F en 1963, 33 000 F en 1968, 37 200 F en
-      1970, 43 200 F en 1972, 120 000 F au 18 octobre 1974, 156 000 F au 3 octobre 1975,
-      192 000 F au 14 décembre 1977, 217 000 F au 10 août 1978, 290 000 F au 15 août
-      1981 (arrêté, article 6, ses neuf rédactions)
-    points: >-
-      « Le nombre de points acquis annuellement est calculé en fonction des remises
-      allouées sur la vente des tabacs, corrigées dans les conditions fixées par le
-      règlement intérieur » (décret, article 4) ; les tranches de remises de l'article
-      15 de l'arrêté ne sont pas dans l'index ; l'allocation vaut les points par « la
-      valeur du point d'allocation viagère » (article 16), qui « s'établit à 1 F pour
-      l'année 1963 » et suit jusqu'en 1987 le rapport des remises totales (article 17)
-    relevement_des_plafonds: >-
-      les limites des tranches se relèvent quand la valeur du point a varié de 10 % au
-      moins depuis le dernier changement, de 5 % depuis 1988 (article 18)
+      # Article 15, en francs de l'exercice, par premier exercice de chaque rédaction : chaque
+      # fraction, de la première borne à la seconde, compte pour son coefficient ; rien au-delà.
+      tranches_des_remises_francs:
+        1963:
+          - [0, 5000, 1]
+          - [5000, 10000, 0.6666666666666666]
+          - [10000, 20000, 0.5]
+          - [20000, 30000, 0.3333333333333333]
+        1968:
+          - [0, 5600, 1]
+          - [5600, 11000, 0.6666666666666666]
+          - [11000, 22000, 0.5]
+          - [22000, 33000, 0.3333333333333333]
+        1970:
+          - [0, 6200, 1]
+          - [6200, 12400, 0.6666666666666666]
+          - [12400, 24800, 0.5]
+          - [24800, 37200, 0.3333333333333333]
+        1972:
+          - [0, 7200, 1]
+          - [7200, 14400, 0.6666666666666666]
+          - [14400, 28800, 0.5]
+          - [28800, 43200, 0.3333333333333333]
+      # « Lorsque le montant des remises est inférieur à 500 F il est compté pour moitié et
+      # majoré de 250 F » : le seuil, la majoration.
+      petites_remises_francs:
+        1963: [500, 250]
+        1968: [560, 280]
+        1970: [640, 320]
+        1972: [720, 360]
+      # Article 14 : le coefficient de référence, en francs, estimé, que rien ne publie
+      # (approximations) : 1 pour 1962, suivant le prix du tabac, jusqu'en 1975 ; 3,59 € pour
+      # 2005, ramené par le prix du tabac, depuis 1976.
+      coefficient_de_reference_par_exercice:
+        1963: 1.0703
+        1964: 1.1099
+        1965: 1.1105
+        1966: 1.1110
+        1967: 1.1104
+        1968: 1.1578
+        1969: 1.2118
+        1970: 1.2123
+        1971: 1.2171
+        1972: 1.2932
+        1973: 1.3748
+        1974: 1.3830
   exemples: aucun trouvé
   exemples_cherches: >-
-    Légifrance (rédactions de 1964), les arrêtés de 1968 à 1990 lus au Journal officiel, la
-    page du RAVGDT sur douane.gouv.fr, lue le 24 novembre 2026 : aucun exemple chiffré
-    d'avant 2005, ni la valeur d'un coefficient de référence
-- id: deux_pour_cent_des_remises_brutes
+    Légifrance (rédactions de 1964), les arrêtés de 1968, 1970 et 1972 lus au Journal officiel, la
+    page du RAVGDT sur douane.gouv.fr : aucun exemple chiffré d'avant 2005, ni la valeur d'un
+    coefficient de référence
+  # Cas posé à la main : 25 000 F de remises de l'exercice 1970 font 6 200 + 2/3 × 6 200
+  # + 1/2 × 12 400 + 1/3 × 200 = 16 600 F de remises corrigées ; aux tranches de 1963, 15 000 F.
+- id: tranches_a_120_pour_cent
   statut: lue
   textes:
-  - id: LEGIARTI000006774753
-    article: décret n° 90-424 du 16 mai 1990, article 2
-    en_vigueur: 1990-05-24
+  - id: arrete_1974_10_18_ravgdt
+    article: >-
+      arrêté du 18 octobre 1974, art. 1er (article 15), Journal officiel du 3 novembre 1974,
+      p. 11151, transcrit dans data/reference/textes/apportes/arrete_1974_10_18_ravgdt.md
+    en_vigueur: 1975-01-01
+    publie_le: 1974-11-03
     citation: >-
-      « Le taux des cotisations des gérants au régime d'allocation viagère et le taux de la
-      participation du fonds des redevances sont fixés par arrêté. »
-  - id: LEGIARTI000006775418
-    article: décret n° 63-1104, article 2
-    en_vigueur: 1990-05-24
+      « Au titre des services accomplis à compter du 1er janvier 1975, les articles 6 et 15 du
+      règlement intérieur » ; « La fraction des remises n'excédant pas 2 880 F est comptée à raison
+      de 120 p. 100 de son montant » ; « La tranche dépassant 120 000 F n'est pas prise en
+      considération »
+    lu_le: 2026-11-29
+  - id: arrete_1975_09_05_ravgdt
+    article: >-
+      arrêté du 5 septembre 1975, art. 1er (article 15) et 2 (article 14), Journal officiel du
+      3 octobre 1975, p. 10247, transcrit dans
+      data/reference/textes/apportes/arrete_1975_09_05_ravgdt.md
+    en_vigueur: 1976-01-01
+    publie_le: 1975-10-03
     citation: >-
-      « Le régime institué à l'article précédent est financé par : - des cotisations
-      prélevées sur les remises allouées pour la vente des tabacs aux gérants en fonctions ;
-      - une participation du fonds des redevances des débits de tabac ; - les produits
-      financiers procurés par les ressources du régime ; - des recettes diverses. »
-  - id: LEGIARTI000006787841
-    article: arrêté du 13 novembre 1963, article 5
-    en_vigueur: 1990-10-24
-    citation: >-
-      « Le financement du régime est assuré par : - des cotisations mises à la charge des
-      gérants en fonctions et prélevées sur les remises allouées pour la vente des tabacs ;
-      - une participation du fonds des redevances des débits de tabac ; - les produits
-      financiers procurés par le placement des ressources du régime ; - des recettes
-      diverses. »
-  - id: LEGIARTI000006787842
-    article: arrêté du 13 novembre 1963, article 5 bis
-    en_vigueur: 1990-10-24
-    citation: >-
-      « Le taux des cotisations à la charge des débitants est fixé à 2 % du montant des
-      remises brutes allouées à ces gérants pour la vente des tabacs. Le taux de la
-      participation du fonds des redevances des débits de tabac est égal au double de celui
-      de la cotisation des gérants. »
-  - id: LEGIARTI000006787894
-    article: arrêté du 13 novembre 1963, article 16
-    en_vigueur: 1991-12-18
-    citation: >-
-      « Les allocations servies aux bénéficiaires du régime sont égales au produit du nombre
-      des points "tabac" accumulés par la valeur du point d'allocation viagère. Les gérants
-      dont le compte est crédité de moins de quinze ans de services ont droit à une
-      allocation annuelle calculée sur la base d'autant de quinzièmes des "points tabac"
-      acquis qu'ont été effectuées d'années de services complètes. Les droits des anciens
-      gérants qui ont exercé pendant moins d'un an sont liquidés sur la base d'une durée de
-      services égale à une année. »
-  nee_de: LEGIARTI000006787842
+      « Au titre des services accomplis à compter du 1er janvier 1976, les articles 6 et 15 du
+      règlement intérieur » ; « La fraction des remises n'excédant pas 3 600 F est comptée à raison
+      de 120 p. 100 de son montant » ; « Le coefficient de référence est fixé chaque année par le
+      ministre de l'économie et des finances, sur proposition de la commission, en fonction du prix
+      moyen de vente au détail des tabacs fabriqués et du taux moyen pondéré des remises allouées
+      aux débitants de tabac »
+    lu_le: 2026-11-29
+  nee_de: arrete_1974_10_18_ravgdt
   bornes:
-    revenu.annee: [1990-10-24, 2005-01-01]
+    revenu.annee: [1975-01-01, 1977-01-01]
   contenu:
+    droit: >-
+      la forme de 1963 sans la règle des petites remises : la première fraction des remises compte
+      pour 120 %, les suivantes en totalité, pour les deux tiers, la moitié et le tiers, et rien
+      au-delà de la dernière limite, qui égale le plafond des remises cotisées ; les tranches de
+      1975 pour l'exercice 1975, celles de 1976 pour l'exercice 1976. Les points restent les
+      remises corrigées divisées par cent fois le coefficient de référence
     parametres:
-      # Q138, approximation déclarée : le barème de l'exercice 2005, ramené par les prix.
-      forme_empruntee_a_l_exercice: 2005
-    taux: >-
-      « Le taux des cotisations à la charge des débitants est fixé à 2 % du montant des
-      remises brutes allouées à ces gérants pour la vente des tabacs. Le taux de la
-      participation du fonds des redevances des débits de tabac est égal au double de
-      celui de la cotisation des gérants » (article 5 bis) ; le plafond de 290 000 F de
-      l'article 6 demeure jusqu'en 2006
-    allocation: >-
-      depuis le 18 décembre 1991, « les gérants dont le compte est crédité de moins de
-      quinze ans de services ont droit à une allocation annuelle calculée sur la base
-      d'autant de quinzièmes des "points tabac" acquis qu'ont été effectuées d'années de
-      service » (article 16)
+      # Article 15, en francs de l'exercice, par premier exercice de chaque rédaction : chaque
+      # fraction, de la première borne à la seconde, compte pour son coefficient ; rien au-delà.
+      tranches_des_remises_francs:
+        1975:
+          - [0, 2880, 1.2]
+          - [2880, 7200, 1]
+          - [7200, 14400, 0.6666666666666666]
+          - [14400, 34560, 0.5]
+          - [34560, 120000, 0.3333333333333333]
+        1976:
+          - [0, 3600, 1.2]
+          - [3600, 9100, 1]
+          - [9100, 18200, 0.6666666666666666]
+          - [18200, 43600, 0.5]
+          - [43600, 156000, 0.3333333333333333]
+      # Article 14 : le coefficient de référence, en francs, estimé, que rien ne publie
+      # (approximations) : 1 pour 1962, suivant le prix du tabac, jusqu'en 1975 ; 3,59 € pour
+      # 2005, ramené par le prix du tabac, depuis 1976.
+      coefficient_de_reference_par_exercice:
+        1975: 1.4001
+        1976: 2.2587
   exemples: aucun trouvé
   exemples_cherches: >-
-    les arrêtés de 1990 à 1996 lus au Journal officiel ; Légifrance (rédactions consolidées
-    au 1er juin 1992, 1993, 1996, 1997 et 2005) ; la page du RAVGDT sur douane.gouv.fr, lue
-    le 24 novembre 2026 : aucun exemple chiffré, ni la valeur d'un coefficient de référence
+    les arrêtés du 18 octobre 1974 et du 5 septembre 1975 lus au Journal officiel ; la page du
+    RAVGDT sur douane.gouv.fr : aucun exemple chiffré
+  # Cas posé à la main : 10 000 F de remises de l'exercice 1975 font 1,2 × 2 880 + 4 320
+  # + 2/3 × 2 800 = 9 642,67 F de remises corrigées ; aux tranches de 1972, 9 066,67 F.
+- id: tranches_a_130_pour_cent
+  statut: lue
+  textes:
+  - id: arrete_1977_11_15_ravgdt
+    article: >-
+      arrêté du 15 novembre 1977, art. 1er (article 15), Journal officiel, numéro complémentaire
+      du 14 décembre 1977, p. 8291 et 8292, transcrit dans
+      data/reference/textes/apportes/arrete_1977_11_15_ravgdt.md
+    en_vigueur: 1977-01-01
+    publie_le: 1977-12-14
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1977, les articles 6 et 15 de
+      l'arrêté du 13 novembre 1963 modifié » ; « La fraction des remises n'excédant pas 3 200 F est
+      comptée à raison de 130 p. 100 de son montant » ; « La tranche dépassant 192 000 F n'est pas
+      prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1978_07_18_ravgdt
+    article: >-
+      arrêté du 18 juillet 1978, art. 1er (article 15), Journal officiel, numéro complémentaire du
+      10 août 1978, p. 6324, transcrit dans
+      data/reference/textes/apportes/arrete_1978_07_18_ravgdt.md
+    en_vigueur: 1978-01-01
+    publie_le: 1978-08-10
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1978, les articles 6 et 15 du
+      règlement intérieur » ; « La fraction des remises n'excédant pas 3 500 F est comptée à raison
+      de 130 p. 100 de son montant » ; « La tranche dépassant 217 000 F n'est pas prise en
+      considération »
+    lu_le: 2026-11-29
+  - id: arrete_1981_07_23_ravgdt
+    article: >-
+      arrêté du 23 juillet 1981, art. 1er (article 15), Journal officiel, numéro complémentaire du
+      15 août 1981, p. 7311, transcrit dans
+      data/reference/textes/apportes/arrete_1981_07_23_ravgdt.md
+    en_vigueur: 1981-01-01
+    publie_le: 1981-08-15
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1981, les articles 6 et 15 du
+      règlement intérieur » ; « La fraction des remises n'excédant pas 4 700 F est comptée à raison
+      de 130 p. 100 de son montant » ; « La tranche dépassant 290 000 F n'est pas prise en
+      considération »
+    lu_le: 2026-11-29
+  - id: arrete_1985_07_31_ravgdt
+    article: >-
+      arrêté du 31 juillet 1985, art. 1er (article 15), Journal officiel du 30 août 1985,
+      p. 10018, transcrit dans data/reference/textes/apportes/arrete_1985_07_31_ravgdt.md
+    en_vigueur: 1985-01-01
+    publie_le: 1985-08-30
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1985, l'article 15 du règlement
+      intérieur » ; « La tranche dépassant 484 000 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1986_07_11_ravgdt
+    article: >-
+      arrêté du 11 juillet 1986, art. 1er (article 15), Journal officiel du 20 août 1986,
+      p. 10112, transcrit dans data/reference/textes/apportes/arrete_1986_07_11_ravgdt.md
+    en_vigueur: 1986-01-01
+    publie_le: 1986-08-20
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1986, l'article 15 du règlement
+      intérieur » ; « La tranche dépassant 539 000 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1988_11_07_ravgdt
+    article: >-
+      arrêté du 7 novembre 1988, art. 1er (article 18) et 2 (article 15), Journal officiel du
+      16 novembre 1988, p. 14354, transcrit dans
+      data/reference/textes/apportes/arrete_1988_11_07_ravgdt.md
+    en_vigueur: 1988-01-01
+    publie_le: 1988-11-16
+    citation: >-
+      « A compter du 1er janvier 1988, l'article 18 du règlement intérieur est ainsi modifié » ;
+      « Au titre des services accomplis depuis le 1er janvier 1988, l'article 15 du règlement
+      intérieur est ainsi modifié » ; « La tranche dépassant 576 600 F n'est pas prise en
+      considération »
+    lu_le: 2026-11-29
+  - id: arrete_1990_10_10_ravgdt
+    article: >-
+      arrêté du 10 octobre 1990, art. 4 (article 15), Journal officiel du 24 octobre 1990,
+      p. 12866, transcrit dans data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md
+    en_vigueur: 1990-01-01
+    publie_le: 1990-10-24
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1990, l'article 15 du règlement
+      intérieur est ainsi modifié » ; « La tranche dépassant 626 200 F n'est pas prise en
+      considération »
+    lu_le: 2026-11-29
+  - id: arrete_1992_09_18_ravgdt
+    article: >-
+      arrêté du 18 septembre 1992, art. 1er (article 15), Journal officiel du 26 septembre 1992,
+      p. 13367, transcrit dans data/reference/textes/apportes/arrete_1992_09_18_ravgdt.md
+    en_vigueur: 1992-01-01
+    publie_le: 1992-09-26
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1992, l'article 15 du règlement
+      intérieur »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787887
+    article: arrêté du 13 novembre 1963, art. 15, rédaction de l'arrêté du 18 septembre 1992
+    en_vigueur: 1992-09-26
+    citation: >-
+      « La fraction des remises n'excédant pas 13 000 F est comptée à raison de 130 p. 100 de son
+      montant ; la fraction comprise entre 13 001 F et 45 400 F est comptée en totalité ; la
+      fraction comprise entre 45 401 F et 90 800 F est comptée pour les deux tiers ; la fraction
+      comprise entre 90 801 F et 218 500 F est comptée pour la moitié ; la fraction comprise entre
+      218 501 F et 670 800 F est comptée pour le tiers. La tranche dépassant 670 800 F n'est pas
+      prise en considération »
+    lu_le: 2026-11-24
+  - id: arrete_1996_07_29_ravgdt
+    article: >-
+      arrêté du 29 juillet 1996, art. 1er (article 15), Journal officiel du 3 août 1996, p. 11777
+      et 11778, transcrit dans data/reference/textes/apportes/arrete_1996_07_29_ravgdt.md
+    en_vigueur: 1996-01-01
+    publie_le: 1996-08-03
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1996, l'article 15 du règlement
+      intérieur est ainsi modifié »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787888
+    article: arrêté du 13 novembre 1963, art. 15, rédaction de l'arrêté du 29 juillet 1996
+    en_vigueur: 1996-08-03
+    citation: >-
+      « La fraction des remises n'excédant pas 14 000 F est comptée à raison de 130 p. 100 de son
+      montant ; la fraction comprise entre 14 001 F et 48 800 F est comptée en totalité ; la
+      fraction comprise entre 48 801 F et 97 500 F est comptée pour les deux tiers ; la fraction
+      comprise entre 97 501 F et 234 500 F est comptée pour la moitié ; la fraction comprise entre
+      234 501 F et 719 800 F est comptée pour le tiers. La tranche dépassant 719 800 F n'est pas
+      prise en considération »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787880
+    article: arrêté du 13 novembre 1963, art. 14, rédaction de l'arrêté du 5 septembre 1975
+    en_vigueur: 1975-10-03
+    citation: >-
+      « Le nombre de points "tabac" acquis au titre d'une année résulte de la formule suivante :
+      (Remises corrigées x 1) / (100 x coefficient de référence) »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787885
+    article: >-
+      arrêté du 13 novembre 1963, art. 15, rédaction du 1er janvier 1988 au 24 octobre 1990, sans
+      texte dans Légifrance, qui liste les arrêtés qui l'ont réécrite
+    en_vigueur: 1988-01-01
+    citation: >-
+      « Modifié par Arrêté 1968-06-17 art. 1 JORF 3 juillet 1968 en vigueur le 1er janvier 1968 […]
+      Modifié par Arrêté 1988-11-07 art. 2 JORF 16 novembre 1988 en vigueur le 1er janvier 1988 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787901
+    article: arrêté du 13 novembre 1963, art. 18, rédaction du 1er janvier 1988
+    en_vigueur: 1988-01-01
+    citation: >-
+      « Les limites des tranches de remises figurant aux articles 6 et 15 peuvent être modifiées
+      par le ministre du budget lorsque la valeur du point d'allocation viagère présente une
+      variation au moins égale à 5 % de la valeur observée lors du précédent changement de limites
+      de tranches »
+    lu_le: 2026-11-24
+  nee_de: arrete_1977_11_15_ravgdt
+  bornes:
+    revenu.annee: [1977-01-01, 2005-01-01]
+  # Bornes lues : chaque arrêté dit l'exercice où ses tranches partent, celui du 23 juillet 1981
+  # compris (exercices 1981 à 1984) ; Légifrance ne liste aucun autre arrêté entre 1978 et 1985 ; la
+  # fin est la rédaction de 2006, qui vaut « A compter de l'exercice 2005 ».
+  contenu:
+    droit: >-
+      la forme de 1975, la première fraction des remises comptant pour 130 % : les tranches de 1977
+      pour l'exercice 1977, de 1978 pour 1978 à 1980, de 1981 pour 1981 à 1984, de 1985
+      pour 1985, de 1986 pour 1986 et 1987, de 1988 pour 1988 et 1989, de 1990 pour 1990 et 1991,
+      de 1992 pour 1992 à 1995, de 1996 pour 1996 à 2004. La dernière limite est aussi le plafond
+      des remises cotisées (article 6) : écrit à part jusqu'en 1981, puis, depuis l'arrêté du
+      10 novembre 1981, défini par elle (fiche ravgdt_cotisation)
+    parametres:
+      # Article 15, en francs de l'exercice, par premier exercice de chaque rédaction : chaque
+      # fraction, de la première borne à la seconde, compte pour son coefficient ; rien au-delà.
+      tranches_des_remises_francs:
+        1977:
+          - [0, 3200, 1.3]
+          - [3200, 10900, 1]
+          - [10900, 21900, 0.6666666666666666]
+          - [21900, 52500, 0.5]
+          - [52500, 192000, 0.3333333333333333]
+        1978:
+          - [0, 3500, 1.3]
+          - [3500, 12100, 1]
+          - [12100, 24200, 0.6666666666666666]
+          - [24200, 58000, 0.5]
+          - [58000, 217000, 0.3333333333333333]
+        1981:
+          - [0, 4700, 1.3]
+          - [4700, 16500, 1]
+          - [16500, 33000, 0.6666666666666666]
+          - [33000, 79200, 0.5]
+          - [79200, 290000, 0.3333333333333333]
+        1985:
+          - [0, 9200, 1.3]
+          - [9200, 32300, 1]
+          - [32300, 64700, 0.6666666666666666]
+          - [64700, 155500, 0.5]
+          - [155500, 484000, 0.3333333333333333]
+        1986:
+          - [0, 10400, 1.3]
+          - [10400, 36500, 1]
+          - [36500, 73000, 0.6666666666666666]
+          - [73000, 175700, 0.5]
+          - [175700, 539000, 0.3333333333333333]
+        1988:
+          - [0, 11200, 1.3]
+          - [11200, 39100, 1]
+          - [39100, 78100, 0.6666666666666666]
+          - [78100, 187900, 0.5]
+          - [187900, 576600, 0.3333333333333333]
+        1990:
+          - [0, 12100, 1.3]
+          - [12100, 42400, 1]
+          - [42400, 84800, 0.6666666666666666]
+          - [84800, 204000, 0.5]
+          - [204000, 626200, 0.3333333333333333]
+        1992:
+          - [0, 13000, 1.3]
+          - [13000, 45400, 1]
+          - [45400, 90800, 0.6666666666666666]
+          - [90800, 218500, 0.5]
+          - [218500, 670800, 0.3333333333333333]
+        1996:
+          - [0, 14000, 1.3]
+          - [14000, 48800, 1]
+          - [48800, 97500, 0.6666666666666666]
+          - [97500, 234500, 0.5]
+          - [234500, 719800, 0.3333333333333333]
+      # Article 14 : le coefficient de référence, en francs, estimé, que rien ne publie
+      # (approximations) : 1 pour 1962, suivant le prix du tabac, jusqu'en 1975 ; 3,59 € pour
+      # 2005, ramené par le prix du tabac, depuis 1976.
+      coefficient_de_reference_par_exercice:
+        1977: 2.4289
+        1978: 2.6570
+        1979: 2.9010
+        1980: 3.2666
+        1981: 3.7443
+        1982: 4.4909
+        1983: 4.9052
+        1984: 5.2141
+        1985: 5.1605
+        1986: 5.4917
+        1987: 5.7709
+        1988: 6.3049
+        1989: 6.5716
+        1990: 6.6348
+        1991: 6.7247
+        1992: 7.4313
+        1993: 8.8225
+        1994: 10.2448
+        1995: 11.0988
+        1996: 11.9282
+        1997: 12.8625
+        1998: 13.2445
+        1999: 13.8143
+        2000: 14.4462
+        2001: 15.1933
+        2002: 16.4639
+        2003: 18.8252
+        2004: 23.4430
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les arrêtés de 1977 à 1996 lus au Journal officiel ; Légifrance (rédactions consolidées au 1er
+    juin 1992, 1993, 1996, 1997 et 2005) ; la page du RAVGDT sur douane.gouv.fr : aucun exemple
+    chiffré, ni la valeur d'un coefficient de référence
 - id: points_tabac_a_valeur_d_achat
   statut: lue
   textes:
@@ -771,47 +1171,59 @@ versions:
     officiels : 20 000 € de remises deviennent 15 383,33 € de remises corrigées, soit
     42,8505 points à 3,59 €
 approximations:
-- version: [taux_ministeriel_et_plafond_de_remises, deux_pour_cent_des_remises_brutes]
+- version: [remises_corrigees_de_1963, tranches_a_120_pour_cent, tranches_a_130_pour_cent]
   ecart: >-
-    Avant l'exercice 2005, les tranches de remises de l'article 15 ne sont pas dans l'index
-    et aucun exemple chiffré n'est publié : le modèle compte ces exercices à la forme de
-    l'article 14 de 2005 (pointsTabac), ses tranches (8 100, 16 100, 38 800 €) et sa valeur
-    d'achat de 3,59 € ramenées à l'exercice par les prix, fiabilité moyenne (lot du 4
-    décembre 2026, Q138, retenu par les sources). La pratique de la caisse reste à confirmer
-    (question posée à la Caisse des dépôts). Jusqu'au 6 décembre 2026, ces exercices
-    étaient servis au rendement de la cotisation, 49 centimes de rente par euro.
+    Les tranches de remises sont lues, arrêté par arrêté ; le coefficient de référence de
+    l'article 14, que le ministre fixait chaque année, ne se trouve ni à Légifrance ni au
+    Journal officiel. Il est estimé. Jusqu'à l'exercice 1975, « en fonction du prix moyen de
+    vente au détail des tabacs fabriqués » (article 14, rédaction de 1963) : 1 F pour 1962, ce
+    que dit l'article 19 (les points de 1962 valent « 1 % des remises » corrigées), puis le
+    prix du tabac de l'Insee (macro/prix_du_tabac.csv). Depuis l'exercice 1976, le texte y
+    ajoute le « taux moyen pondéré des remises » (arrêté du 5 septembre 1975) : la valeur
+    d'achat de l'exercice 2005, 3,59 €, soit 23,55 F, ramenée à l'exercice par le même prix,
+    le taux des remises étant à 8 % en 1976 comme en 2005 (Revue des tabacs, octobre 2009). Les
+    deux morceaux ne se rejoignent pas : le coefficient passe de 1,40 F en 1975 à 2,26 F en 1976.
+    Partis de 1 F en 1962, le prix et le taux des remises (6,2 % en 1957, pris pour 1962, 8 % en
+    1976) mènent à 20,4 F en 2005, non à 23,55 F : il reste environ 15 % que rien n'explique.
+    L'article 14 récrit est daté du 3 octobre 1975, sans dire de quel exercice il part : le modèle
+    le lit à l'exercice 1976, comme les tranches du même arrêté ; lu dès 1975, il donnerait un
+    tiers de points de moins à ce seul exercice. Un exercice sans remise ne donne aucun point,
+    quand la règle des petites remises, à la lettre, compterait 250 F. Fiabilité estimée ; la
+    caisse seule a la série.
   effet: >-
-    pour une gérante née en 1961, dix exercices de 1995 à 2004 à 20 000 € de remises,
-    partie à 65 ans en 2026 : rente entière de 1 103,62 € par an au lieu de 3 015,43 € au
-    rendement, servie aux 10/15 de l'article 16 (735,74 €)
-- version: [taux_ministeriel_et_plafond_de_remises, deux_pour_cent_des_remises_brutes,
+    pour une gérante née en 1961, dix exercices de 1995 à 2004 à 20 000 € de remises, partie
+    à 65 ans en 2026 : 1 137,10 € par an, au lieu de 735,74 € à la forme de 2005 ramenée par
+    les prix de toute la consommation, que le modèle appliquait jusqu'au 22 décembre 2026. Un
+    coefficient de 10 % plus haut donne 9 % de points de moins
+- version: [remises_corrigees_de_1963, tranches_a_120_pour_cent, tranches_a_130_pour_cent]
+  ecart: >-
+    La valeur de service du point n'est lue que pour 1963 (1 F, article 17) et depuis 2006 ; pour
+    une date d'effet de 1964 à 2005, elle suit les limites des tranches, que l'article 18 permet de
+    relever quand elle varie : depuis 1 F jusqu'en 1980, en remontant de 1,99 € depuis 1981 (bloc
+    servi du fichier du régime).
+  effet: >-
+    les seules pensions parties avant 2006 ; à la date d'effet de 1981, 4,08 F le point au lieu de
+    6,07 F, les 1,99 € de 2006 ramenés par les prix. L'article 17 donnerait environ 3,80 F
+- version: services_d_avant_1963
+  ecart: >-
+    Les services d'avant le 1er janvier 1963, validés gratuitement (article 19), ne donnent aucun
+    point dans le modèle.
+  effet: non mesuré ; la moitié des points de 1962 par année de gestion d'avant 1963
+- version: [remises_corrigees_de_1963, tranches_a_120_pour_cent, tranches_a_130_pour_cent,
     points_tabac_a_valeur_d_achat, taux_par_produit, taux_unique_decroissant]
   ecart: >-
-    Le taux de 2 % est appliqué de 1963 à aujourd'hui, et le revenu saisi tient lieu de
-    remises sans le plafond de 1963 à 2006 (30 000 F en 1963, 290 000 F depuis 1981) ;
-    le droit donne un taux fixé par le ministre avant 1990, puis 1,98 % à 1,555 % depuis
-    2008 ; et, depuis 2006, les points suivent les remises, non la cotisation. Depuis
-    l'exercice 2005, le modèle compte les points sur les remises (pointsTabac) ; le taux du
-    décret est au fichier du régime depuis 2006 (fiche ravgdt_cotisation).
-  effet: non mesuré
-- version: taux_unique_decroissant
-  ecart: >-
-    L'allocation est servie à soixante-cinq ans, sans l'anticipation dès soixante ans
-    et ses réductions de 6 à 23 %, sans la liquidation pour invalidité, sans les seuils
-    de quinze ans et de 400 points, le prorata de sept à quinze ans et le capital en
-    deçà, sans les seuils de la réversion ; le rendement est le même de 1963 à 2100,
-    quand la valeur de service a été sous-indexée de 2006 à 2015 et que le rapport des
-    deux valeurs est passé de 0,55 en 2005 à 0,49 en 2026.
-  effet: non mesuré
+    Le revenu saisi tient lieu de remises. Avant 2006, la cotisation est prélevée à 2 % sur toutes
+    les remises, sans le plafond de l'article 6, et avant 1990 le taux que fixait le ministre n'est
+    pas lu (fiche ravgdt_cotisation) ; les points, eux, ne comptent rien au-delà de la dernière
+    tranche.
+  effet: sur la cotisation seule ; les points suivent les remises, non la cotisation
 sources:
-  lu_le: 2026-10-13
+  lu_le: 2026-12-22
   prochaine_relecture: 2027-07-31
   a_relire:
   - >-
-    Trouver la correction des remises (décret, article 4 : « corrigées dans les
-    conditions fixées par arrêté ») et l'article 15 de l'arrêté de 1963 (tranches de
-    remises), absents de l'index : c'est d'eux que dépend l'écart de rendement que la
-    fiche signale, et qui ferait de l'allocation du modèle le double de celle du droit.
+    Obtenir de la Caisse des dépôts le coefficient de référence de chaque exercice de 1963 à 2004
+    (article 14) et la valeur de service du point de 1964 à 2005 (article 17), que rien ne publie.
   - >-
     Lire chaque 1er juillet la valeur de service, et chaque 1er janvier la valeur
     d'achat (arrêté, article 14), et chaque décret qui fixe le taux de l'année
@@ -824,31 +1236,55 @@ sources:
       (neuf rédactions), 11, 12, 13, 14 (trente-trois rédactions, de 2006 à 2026), 16,
       17, 18, 20, 21, 22, 24 et annexe : index LEGI du dépôt, à jour au 12 octobre 2026
     date: 2026-10-13
+  - type: legifrance
+    reference: >-
+      arrêté du 13 novembre 1963, articles 14, 15, 17, 18 et 19 (LEGI, rédactions d'origine ;
+      fac-similé du Journal officiel n° 272 du 21 novembre 1963, p. 10376), et les
+      arrêtés qui le modifient de 1968 à 1996, transcrits dans data/reference/textes/apportes/
+    date: 2026-12-22
+  - type: autre
+    reference: >-
+      comptes nationaux, consommation de tabac des ménages en valeur et en volume, 1962-2005
+      (data/reference/macro/prix_du_tabac.csv, source insee_cna_prix_du_tabac)
+    date: 2026-12-22
+  - type: autre
+    reference: >-
+      Revue des tabacs, octobre 2009, le taux de la remise des débitants depuis 1951
+      (https://sup.sorbonne-universite.fr/sites/default/files/files/Tabac_2009-10-21_REVUE_DES_TABACS.pdf)
+    date: 2026-12-22
 reformes: [ravgdt_1963, ravgdt_1990]
 code:
   interrupteurs:
     bareme_points: ravgdt_remises_corrigees
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir, pointsTabac, FICHE_DES_POINTS_TABAC ;
+    moteur/js/droit/acquerir.js : acquerir, pointsTabac, pointsTabacEnFrancs, FICHE_DES_POINTS_TABAC ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     regimes/gerants_debits_tabac.yaml : assiette, taux_cotisation_retraite, type_calcul,
-    bareme_points, valeur_point_euros ; contenu.parametres de chaque version :
-    tranches_des_remises_euros, valeur_d_achat_par_exercice,
-    forme_empruntee_a_l_exercice ;
-    regimes/rendements_points.csv : gerants_debits_tabac
+    bareme_points, valeur_point_euros ;
+    contenu.parametres de chaque version : points_par_annee_d_anciennete,
+    part_des_remises_de_l_annee_de_reference, majoration_des_arrerages_apres_1974,
+    coefficient_d_actualisation, tranches_des_remises_francs, petites_remises_francs,
+    coefficient_de_reference_par_exercice, tranches_des_remises_euros,
+    valeur_d_achat_par_exercice
   tests: >-
     tests/test_ravgdt.py ; tests/temoins/simulations.json, les carrières du statut
     gerant_debit_tabac
   moteur: >-
-    `bareme_points: ravgdt_remises_corrigees`, sur les lignes de cotisation du fichier du
-    régime depuis 2005 : les points d'un exercice valent ses remises corrigées aux tranches
-    de l'article 15, divisées par cent fois la valeur d'achat de l'exercice (pointsTabac) ;
-    au-delà de la dernière valeur d'achat lue, celle-ci suit les prix. Ils sont servis à la
-    valeur de service du bloc servi du fichier du régime, au jour de la date d'effet. Avant
-    l'exercice 2005, en attente d'un choix du propriétaire, acquerir convertit encore la
-    cotisation par le rendement (rendements_points.csv, 0,49).
+    `bareme_points: ravgdt_allocation_viagere`, sur les lignes de cotisation du fichier du
+    régime : les points d'un exercice valent ses remises corrigées aux tranches de l'article
+    15, divisées par cent fois la valeur d'achat de l'exercice (pointsTabac). Jusqu'à l'exercice
+    2004, le compte se fait en francs, aux tranches de la dernière rédaction partie à cette
+    date et au coefficient de référence estimé (pointsTabacEnFrancs) ; au-delà de la
+    dernière valeur d'achat lue, celle-ci suit les prix. Les points sont servis à la valeur de
+    service du bloc servi du fichier du régime, au jour de la date d'effet.
 historique:
+- >-
+  2026-12-22 — les exercices de 1963 à 2004 se comptent aux tranches de leurs propres arrêtés
+  (remises_corrigees_de_1963, tranches_a_120_pour_cent, tranches_a_130_pour_cent), en francs, au
+  lieu de la forme de 2005 ; le coefficient de référence, que rien ne publie, est estimé par le
+  prix du tabac, et non plus par celui de toute la consommation ; la valeur de service d'avant
+  2006 suit les limites des tranches (docs/feuille_de_route/191/2026-12-22-ravgdt-les-vraies-tranches.md).
 - >-
   2026-12-06 — Q138 : les exercices d'avant 2005 se comptent à la forme de 2005, tranches
   et valeur d'achat ramenées par les prix (pointsTabac) ; les lignes de cotisation de 1963
@@ -869,6 +1305,5 @@ historique:
   le taux de chaque année (décret, article 2) et les règles de liquidation ; la lecture
   ne change aucun chiffre, et signale un rendement du modèle double de celui du barème.
 effet: >-
-  Les gérants de débits de tabac et leurs conjoints :
-  leur allocation viagère, que le modèle sert à soixante-cinq ans, et sans doute à un
-  rendement double de celui du barème.
+  Les gérants de débits de tabac et leurs conjoints : leur allocation viagère, aux points de
+  leurs remises de chaque année ; ceux d'avant 2005 dépendent d'un coefficient estimé.

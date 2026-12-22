@@ -28,12 +28,13 @@ inventaire:
     - {reference: "décret n° 63-1104 du 30 octobre 1963 relatif au régime d'allocation viagère des gérants de débits de tabac, modifié par le décret n° 90-424 du 16 mai 1990", id: LEGIARTI000006774753}
     - {reference: "arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842}
   manque: >-
-    Le revenu saisi tient lieu de remises sur les tabacs, sans le plafond
-    de remises de l'article 6 jusqu'en 2005 ; les points d'avant
-    l'exercice 2005, faute du barème de l'article 15 et du coefficient de
-    référence, se comptent à la forme de 2005, tranches et valeur d'achat
-    ramenées par les prix (Q138, approximation) ; le taux d'avant 1990 est
-    projeté. Depuis l'exercice 2005, les remises corrigées du texte.
+    Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation
+    ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points
+    d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais
+    le coefficient de référence, que rien ne publie, est estimé par le prix
+    du tabac, et la valeur du point de 1964 à 2005 par les limites des
+    tranches. Les services d'avant 1963 ne donnent aucun point ; le taux
+    d'avant 1990 est projeté.
 structure:
   type_calcul: points
 liquidation:
@@ -55,15 +56,14 @@ liquidation:
       compter. ASSIETTE : « les remises allouées pour la vente des tabacs
       », dans la limite d'un plafond de remises (art. 6, 30 000 F en 1963,
       290 000 F en 1981, LEGIARTI000006787856) ; le revenu saisi tient
-      lieu de remises, sans plafond. POINTS : « la valeur du point
-      d'allocation viagère est fixée chaque année par le ministre » et «
-      s'établit à 1 F pour l'année 1963 », indexée sur la moyenne des
-      remises (art. 17, LEGIARTI000006787896) ; le barème actuel est hors
-      index — prix d'achat 4,94 € au 1er janvier 2026, valeur de service
-      2,42 € au 1er juillet 2025 (Caisse des dépôts) —, d'où un rendement
-      de 49 centimes de rente par euro cotisé par le gérant dans
-      `rendements_points.csv`, le fonds payant les deux autres tiers ;
-      niveau `estimee`. Allocation à taux plein à 65 ans, sans décote lue.
+      lieu de remises, sans plafond pour la cotisation. POINTS : les
+      remises corrigées par tranches (art. 15), divisées par cent fois le
+      coefficient de référence de l'exercice (art. 14), et non la
+      cotisation (fiche ravgdt_allocation_viagere) ; servis à la valeur
+      du point, « 1 F pour l'année 1963 » (art. 17,
+      LEGIARTI000006787896 ; bloc servi).
+      Pour un départ avant 65 ans, l'allocation est servie sans la
+      réduction que le texte prévoit depuis 1987, portée depuis 2005.
       TAUX : « fixé par le ministre des finances » (art. 6,
       LEGIARTI000006787848), sans chiffre dans l'index avant 1990 ; le
       taux de 2 % de 1990 est projeté en arrière.
@@ -122,7 +122,7 @@ cotisation:
     assiette_facteur_revenu: 1.0
     bareme_points: ravgdt_allocation_viagere
     textes:
-      bareme_points: {id: LEGIARTI000006787881, depuis: "2005-01-01"}
+      bareme_points: {id: LEGIARTI000006787879, depuis: "1963-01-01"}
   - du: 1990-01-01
     au: 2005-01-01
     assiette: deplafonnee
@@ -130,7 +130,7 @@ cotisation:
     assiette_facteur_revenu: 1.0
     bareme_points: ravgdt_allocation_viagere
     textes:
-      bareme_points: {id: LEGIARTI000006787881, depuis: "2005-01-01"}
+      bareme_points: {id: LEGIARTI000006787880, depuis: "1975-10-03"}
     notes: >-
       LA FICHE PORTE LA COTISATION DU GÉRANT SEULE — le statut est sans
       employeur — et décrit la participation du fonds des redevances des
@@ -139,15 +139,12 @@ cotisation:
       compter. ASSIETTE : « les remises allouées pour la vente des tabacs
       », dans la limite d'un plafond de remises (art. 6, 30 000 F en 1963,
       290 000 F en 1981, LEGIARTI000006787856) ; le revenu saisi tient
-      lieu de remises, sans plafond. POINTS : « la valeur du point
-      d'allocation viagère est fixée chaque année par le ministre » et «
-      s'établit à 1 F pour l'année 1963 », indexée sur la moyenne des
-      remises (art. 17, LEGIARTI000006787896) ; le barème actuel est hors
-      index — prix d'achat 4,94 € au 1er janvier 2026, valeur de service
-      2,42 € au 1er juillet 2025 (Caisse des dépôts) —, d'où un rendement
-      de 49 centimes de rente par euro cotisé par le gérant dans
-      `rendements_points.csv`, le fonds payant les deux autres tiers ;
-      niveau `estimee`. Allocation à taux plein à 65 ans, sans décote lue.
+      lieu de remises, sans plafond pour la cotisation. POINTS : les
+      remises corrigées par tranches (art. 15), divisées par cent fois le
+      coefficient de référence de l'exercice (art. 14), et non la
+      cotisation (fiche ravgdt_allocation_viagere) ; servis à la valeur
+      du point, « 1 F pour l'année 1963 » (art. 17,
+      LEGIARTI000006787896 ; bloc servi).
       TAUX : « 2 % du montant des remises brutes allouées à ces gérants
       pour la vente des tabacs », participation du fonds « égale au double
       » (art. 5 bis, LEGIARTI000006787842, 24 octobre 1990, jusqu'au
@@ -198,14 +195,63 @@ cotisation:
       du gérant ne porte pas : le statut est sans employeur.
 servi:
   - du: 1963-01-01
-    au: 2006-01-01
-    valeur_point_euros: 1.99
-    valeur_point_annee: 2006
+    au: 1964-01-01
+    valeur_point_euros: 0.1524
+    valeur_point_annee: null
     notes: >-
-      HYPOTHÈSE, pour une date d'effet d'avant 2006 : les
-      valeurs de 1964 à 2005 sont introuvables (1 F en 1963, arrêté du 13 novembre 1963,
-      article 17). La ligne prend 1,99 €, la valeur « Au 1er janvier 2006 » (article 14, III,
-      LEGIARTI000006787881), ramenée par les prix à l'année de la date d'effet.
+      ESTIMATION, pour une date d'effet d'avant 2006 : les valeurs de 1964 à 2005 sont
+      introuvables. « Cette valeur s'établit à 1 F pour l'année 1963 » (arrêté du 13 novembre
+      1963, article 17), et les limites des tranches « peuvent être modifiées » quand elle varie
+      (article 18) : elle monte donc comme elles, d'un pas annuel constant entre deux arrêtés.
+      Jusqu'en 1980, depuis 1 F en 1963 (1,1 F en 1968, 1,44 F en 1972, 2,19 F en 1977). Depuis
+      1981, où la formule passe de la moyenne de dix ans à celle de six ans de remises (arrêté du
+      30 décembre 1980), hausse que les limites n'ont pas suivie, en remontant des 1,99 € du
+      1er janvier 2006 (article 14, III, LEGIARTI000006787881) : 4,08 F en 1981, 8 F en 1985,
+      12,05 F en 1996. La formule de l'article 17, posée sur la dépense de tabac de l'Insee et un
+      taux des remises supposé, donne la même à 13 % près de 1972 à 1987 ; depuis, le ministre
+      fixe la valeur.
+  - {du: 1964-01-01, au: 1965-01-01, valeur_point_euros: 0.1554, valeur_point_annee: null}
+  - {du: 1965-01-01, au: 1966-01-01, valeur_point_euros: 0.1584, valeur_point_annee: null}
+  - {du: 1966-01-01, au: 1967-01-01, valeur_point_euros: 0.1614, valeur_point_annee: null}
+  - {du: 1967-01-01, au: 1968-01-01, valeur_point_euros: 0.1645, valeur_point_annee: null}
+  - {du: 1968-01-01, au: 1969-01-01, valeur_point_euros: 0.1677, valeur_point_annee: null}
+  - {du: 1969-01-01, au: 1970-01-01, valeur_point_euros: 0.1780, valeur_point_annee: null}
+  - {du: 1970-01-01, au: 1971-01-01, valeur_point_euros: 0.1890, valeur_point_annee: null}
+  - {du: 1971-01-01, au: 1972-01-01, valeur_point_euros: 0.2037, valeur_point_annee: null}
+  - {du: 1972-01-01, au: 1973-01-01, valeur_point_euros: 0.2195, valeur_point_annee: null}
+  - {du: 1973-01-01, au: 1974-01-01, valeur_point_euros: 0.2328, valeur_point_annee: null}
+  - {du: 1974-01-01, au: 1975-01-01, valeur_point_euros: 0.2468, valeur_point_annee: null}
+  - {du: 1975-01-01, au: 1976-01-01, valeur_point_euros: 0.2617, valeur_point_annee: null}
+  - {du: 1976-01-01, au: 1977-01-01, valeur_point_euros: 0.2775, valeur_point_annee: null}
+  - {du: 1977-01-01, au: 1978-01-01, valeur_point_euros: 0.3339, valeur_point_annee: null}
+  - {du: 1978-01-01, au: 1979-01-01, valeur_point_euros: 0.3689, valeur_point_annee: null}
+  - {du: 1979-01-01, au: 1980-01-01, valeur_point_euros: 0.4091, valeur_point_annee: null}
+  - {du: 1980-01-01, au: 1981-01-01, valeur_point_euros: 0.4537, valeur_point_annee: null}
+  - {du: 1981-01-01, au: 1982-01-01, valeur_point_euros: 0.6218, valeur_point_annee: null}
+  - {du: 1982-01-01, au: 1983-01-01, valeur_point_euros: 0.7358, valeur_point_annee: null}
+  - {du: 1983-01-01, au: 1984-01-01, valeur_point_euros: 0.8707, valeur_point_annee: null}
+  - {du: 1984-01-01, au: 1985-01-01, valeur_point_euros: 1.0303, valeur_point_annee: null}
+  - {du: 1985-01-01, au: 1986-01-01, valeur_point_euros: 1.2191, valeur_point_annee: null}
+  - {du: 1986-01-01, au: 1987-01-01, valeur_point_euros: 1.3755, valeur_point_annee: null}
+  - {du: 1987-01-01, au: 1988-01-01, valeur_point_euros: 1.4228, valeur_point_annee: null}
+  - {du: 1988-01-01, au: 1989-01-01, valeur_point_euros: 1.4716, valeur_point_annee: null}
+  - {du: 1989-01-01, au: 1990-01-01, valeur_point_euros: 1.5335, valeur_point_annee: null}
+  - {du: 1990-01-01, au: 1991-01-01, valeur_point_euros: 1.5979, valeur_point_annee: null}
+  - {du: 1991-01-01, au: 1992-01-01, valeur_point_euros: 1.6535, valeur_point_annee: null}
+  - {du: 1992-01-01, au: 1993-01-01, valeur_point_euros: 1.7110, valeur_point_annee: null}
+  - {du: 1993-01-01, au: 1994-01-01, valeur_point_euros: 1.7417, valeur_point_annee: null}
+  - {du: 1994-01-01, au: 1995-01-01, valeur_point_euros: 1.7730, valeur_point_annee: null}
+  - {du: 1995-01-01, au: 1996-01-01, valeur_point_euros: 1.8048, valeur_point_annee: null}
+  - {du: 1996-01-01, au: 1997-01-01, valeur_point_euros: 1.8372, valeur_point_annee: null}
+  - {du: 1997-01-01, au: 1998-01-01, valeur_point_euros: 1.8536, valeur_point_annee: null}
+  - {du: 1998-01-01, au: 1999-01-01, valeur_point_euros: 1.8701, valeur_point_annee: null}
+  - {du: 1999-01-01, au: 2000-01-01, valeur_point_euros: 1.8868, valeur_point_annee: null}
+  - {du: 2000-01-01, au: 2001-01-01, valeur_point_euros: 1.9036, valeur_point_annee: null}
+  - {du: 2001-01-01, au: 2002-01-01, valeur_point_euros: 1.9206, valeur_point_annee: null}
+  - {du: 2002-01-01, au: 2003-01-01, valeur_point_euros: 1.9377, valeur_point_annee: null}
+  - {du: 2003-01-01, au: 2004-01-01, valeur_point_euros: 1.9550, valeur_point_annee: null}
+  - {du: 2004-01-01, au: 2005-01-01, valeur_point_euros: 1.9724, valeur_point_annee: null}
+  - {du: 2005-01-01, au: 2006-01-01, valeur_point_euros: 1.9900, valeur_point_annee: null}
   - {du: 2006-01-01, au: 2006-07-01, valeur_point_euros: 1.99, valeur_point_annee: null}
   - {du: 2006-07-01, au: 2008-07-01, valeur_point_euros: 2.00, valeur_point_annee: null}
   - {du: 2008-07-01, au: 2009-07-01, valeur_point_euros: 2.02, valeur_point_annee: null}
@@ -229,8 +275,8 @@ servi:
       2,09 € (2012), 2,11 € (2013), 2,12 € (2019), 2,13 € (2020), 2,16 € (2022), 2,27 €
       (2023), 2,38 € (2024), 2,42 € (2025) et 2,44 € depuis le 1er juillet 2026, en euros
       courants. La révision du 1er juillet 2027 n'est pas publiée : la dernière valeur suit
-      les prix au-delà de 2026 (hypothèse). Elle sert les points comptés depuis l'exercice
-      2005 (fiche ravgdt_allocation_viagere), et ceux d'avant, comptés à sa forme.
+      les prix au-delà de 2026 (hypothèse). Elle sert tous les points, ceux d'avant 2005
+      compris (fiche ravgdt_allocation_viagere).
 caisse:
   ident: gerants_debits_tabac
   rang: 375
@@ -242,11 +288,14 @@ caisse:
     des tabacs, en plus du régime des commerçants.
   mode: points
   droits: >-
-    Des points, achetés par la cotisation sur les remises : 4,94 € le point
-    au 1er janvier 2026.
+    Des points, comptés sur les remises et non sur la cotisation : les
+    remises de l'année, réduites par tranches, divisées par cent fois la
+    valeur d'achat du point, 4,94 € au 1er janvier 2026.
   calcul: >-
-    Allocation = points × valeur de service, 2,42 € au 1er juillet 2025, à
-    taux plein à 65 ans.
+    Allocation = points × valeur de service, 2,44 € au 1er juillet 2026, à
+    taux plein à 65 ans, ou dès 60 ans avec une réduction définitive ; avant
+    quinze ans de gestion, une part de cette rente, ou un capital versé
+    une fois. Les points d'avant 2005 sont estimés : leur prix d'achat n'est pas publié.
   argent: >-
     Les cotisations des gérants, et pour les deux tiers une part du droit
     d'accise sur les tabacs ; depuis la loi de finances pour 2025, une

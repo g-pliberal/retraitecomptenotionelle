@@ -23,3 +23,6 @@ dans ses dix minutes (`pension.un_mois_de_plus_depuis_2004` et
 `pension.partir_plus_tard_en_travaillant`). C'était déjà le cas à la dernière
 course verte, le 6 décembre. Elles portent la course à une vingtaine de
 minutes et restent un avertissement : ni faute trouvée, ni preuve.
+
+**Corrigé le 22 décembre 2026** : les tranches d'avant 2005 étaient au dépôt, et le modèle les
+lit désormais (`191/2026-12-22-ravgdt-les-vraies-tranches.md`).

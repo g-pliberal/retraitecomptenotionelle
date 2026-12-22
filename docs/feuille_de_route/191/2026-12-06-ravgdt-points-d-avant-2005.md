@@ -23,3 +23,6 @@ Témoins : les sept statut_gerant_debit_tabac baissent, de −4 % à −22 % au
 scénario 1 (les générations les plus anciennes, aux carrières d'avant 2005,
 le plus). La pratique de la caisse reste à confirmer (question posée à la
 Caisse des dépôts).
+
+**Corrigé le 22 décembre 2026** : les tranches d'avant 2005 étaient au dépôt, et le modèle les
+lit désormais (`2026-12-22-ravgdt-les-vraies-tranches.md`).
