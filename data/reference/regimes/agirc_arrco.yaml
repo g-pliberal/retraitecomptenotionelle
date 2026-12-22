@@ -148,9 +148,9 @@ caisse:
     deuxième étage.
   mode: points
   droits: >-
-    Chaque euro cotisé achète des points. On paie davantage que ce qui achète
-    des points (le « taux d'appel ») : ce surplus finance le régime sans
-    ouvrir de droits.
+    Une partie seulement de ce qu'on verse achète des points. Le reste, le
+    surplus du « taux d'appel » et les « contributions d'équilibre », finance
+    le régime sans ouvrir de droits.
   calcul: >-
     Pension annuelle = vos points × la valeur du point. Les syndicats et le
     patronat fixent le prix et la valeur du point chaque automne.

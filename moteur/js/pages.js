@@ -3592,18 +3592,32 @@ function billetDeLaCaisse(c) {
       + "au total : ce sont celles du COR, arrondies, et elles ne tombent pas juste.</p>");
 }
 
-/** Ce que rapportent 100 € cotisés, dans une caisse en points. */
+/**
+ * Ce que rapportent 100 € cotisés, dans une caisse en points. À l'Agirc-Arrco
+ * (`sous_plafond`), une contribution d'équilibre s'ajoute au taux d'appel, et
+ * n'achète pas non plus de points.
+ */
 function rendementDuPoint(point) {
-  const rente = 100 / point.appel / point.prix * point.valeur;
+  const bas = point.sous_plafond;
+  const rente = (bas ? 100 * bas.acquisitif / bas.verse : 100 / point.appel)
+    / point.prix * point.valeur;
+  const surplus = point.appel > 1
+    ? `, et l'on paie ${g.nombre((point.appel - 1) * 100, 0)} % `
+      + "de plus que ce qui achète des points" : "";
   return `<p class="caisse-rendement">En 2026, un point coûte `
     + `${g.nombre(point.prix, 2)} € et rapporte ${g.nombre(point.valeur, 4)} € `
     + "de pension par an"
-    + (point.appel > 1 ? `, et l'on paie ${g.nombre((point.appel - 1) * 100, 0)} % `
-      + "de plus que ce qui achète des points" : "")
+    + (bas ? ". Pour un salaire sous le plafond de la Sécurité sociale "
+      + `(${g.euros(bas.plafond_mensuel)} par mois), le salarié et l'employeur `
+      + `versent ensemble ${g.pourcentage(bas.verse, false, 2)} du salaire, dont `
+      + `${g.pourcentage(bas.acquisitif, false, 2)} seulement achètent des points` : surplus)
     + `. <strong>100 € cotisés rapportent ${g.nombre(rente, 2)} € de `
     + "pension par an, à vie</strong> : il faut "
     + `${g.nombre(100 / rente, 1)} ans de retraite pour récupérer sa mise, `
-    + "hors revalorisation.</p>";
+    + "hors revalorisation."
+    // « Chiffr'Agirc-Arrco », édition 2026, p. 14.
+    + (bas ? " L'Agirc-Arrco publie un rendement de 5,61 % pour 2025 : elle n'y "
+      + "compte pas la contribution d'équilibre général." : "") + "</p>";
 }
 
 /**

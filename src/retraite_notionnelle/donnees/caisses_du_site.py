@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..somme import somme_ordonnee
+from .chargement import charger_yaml
 
 ANNEE_FINANCEMENT = 2023
 ANNEE_POINT = 2026
@@ -510,6 +511,22 @@ def _point(chemin: Path) -> dict[str, dict[str, float]]:
     return point
 
 
+def _sous_plafond(racine: Path) -> dict[str, float]:
+    """Ce que verse à l'Agirc-Arrco un salaire sous le plafond de la Sécurité
+    sociale, salarié et employeur ensemble, et ce qui en achète des points. Le
+    taux appelé n'est pas tout : la contribution d'équilibre général s'y ajoute,
+    sans droits. Mêmes taux que la page « Droits non cotisés »."""
+    taux = charger_yaml(racine / "reference" / "legislation" / "frontiere_contributive.yaml")[
+        "taux_agirc_arrco"]["tranches"][0]
+    plafonds = {int(ligne["annee"]): float(ligne["pass_eur"]) for ligne in _lignes(
+        racine / "reference" / "macro" / "plafond_securite_sociale.csv")}
+    return {
+        "plafond_mensuel": round(plafonds[ANNEE_POINT] / 12),
+        "verse": round(taux["taux_appele"] + taux["contribution_equilibre_general"], 6),
+        "acquisitif": taux["taux_calcul_des_points"],
+    }
+
+
 def lire(racine: Path) -> dict[str, dict]:
     """Chaque caisse de la page : ses effectifs, son financement regroupé,
     ses effectifs d'année en année (``demographie``), ses dépenses et ses
@@ -575,6 +592,8 @@ def lire(racine: Path) -> dict[str, dict]:
                 "prix": p["salaire_reference"],
                 "valeur": p["valeur_service"],
                 "appel": p.get("taux_appel", 1.0),
+                **({"sous_plafond": _sous_plafond(racine)}
+                   if caisse.ident == "agirc_arrco" else {}),
             },
             "source": "COR",
         }

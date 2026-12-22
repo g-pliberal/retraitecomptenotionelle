@@ -94,8 +94,12 @@ def test_les_reserves_sont_celles_de_fin_2025(caisses):
 
 
 def test_le_point_de_2026_est_celui_des_baremes(caisses):
+    # L'Agirc-Arrco, sous le plafond (4 005 € par mois en 2026) : 7,87 % appelés
+    # et 2,15 % de contribution d'équilibre général, 10,02 % versés, dont 6,20 %
+    # achètent des points (fiche « Taux de cotisations » de la fédération).
     assert caisses["agirc_arrco"]["point"] == {
-        "prix": 20.1877, "valeur": 1.4587, "appel": 1.27}
+        "prix": 20.1877, "valeur": 1.4587, "appel": 1.27,
+        "sous_plafond": {"plafond_mensuel": 4005, "verse": 0.1002, "acquisitif": 0.062}}
     assert caisses["ircantec"]["point"] == {
         "prix": 5.787, "valeur": 0.56053, "appel": 1.269643}
     assert caisses["rafp"]["point"] == {"prix": 1.4596, "valeur": 0.05671, "appel": 1.0}
@@ -150,11 +154,23 @@ def test_la_page_montre_chaque_caisse_et_son_fonctionnement():
     sncf = corps[corps.index('id="caisse-sncf"'):]
     sncf = re.sub(r"<[^>]+>", "", sncf[:sncf.index("</details>")]).replace("\u00a0", " ").replace("\u202f", " ")
     assert "61 €" in sncf
-    # L'Agirc-Arrco : 100 € cotisés rapportent 5,69 € de pension par an
-    # (100 / 1,27 / 20,1877 × 1,4587).
+    # L'Agirc-Arrco : 100 € cotisés rapportent 4,47 € de pension par an
+    # (100 × 6,20 / 10,02 / 20,1877 × 1,4587), et se récupèrent en 22,4 ans.
+    # Jusqu'au 22 décembre 2026, la fiche annonçait 5,69 € : elle oubliait la
+    # contribution d'équilibre général, qui n'achète aucun point.
     aa = corps[corps.index('id="caisse-agirc_arrco"'):]
     aa = re.sub(r"<[^>]+>", "", aa[:aa.index("</details>")]).replace("\u00a0", " ").replace("\u202f", " ")
-    assert "5,69 €" in aa
+    for mots in ("10,02 % du salaire", "6,20 % seulement achètent des points",
+                 "100 € cotisés rapportent 4,47 €", "22,4 ans", "contributions d'équilibre",
+                 # « Chiffr'Agirc-Arrco » 2026, p. 14 : la caisse ne divise que
+                 # par le taux d'appel.
+                 "publie un rendement de 5,61 % pour 2025"):
+        assert mots in aa, mots
+    # L'Ircantec n'a que son taux d'appel (100 / 1,269643 / 5,787 × 0,56053).
+    ircantec = corps[corps.index('id="caisse-ircantec"'):]
+    ircantec = re.sub(r"<[^>]+>", "", ircantec[:ircantec.index("</details>")]).replace("\u00a0", " ").replace("\u202f", " ")
+    assert "27 % de plus que ce qui achète des points" in ircantec
+    assert "100 € cotisés rapportent 7,63 €" in ircantec
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")

@@ -74,6 +74,13 @@ def test_les_pages_toutes_faites_sont_celles_du_site(attendues):
     assert sorted(attendues) == sorted([*_chemins(), "sitemap.xml"])
 
 
+def test_aucune_page_sortie_du_site_ne_reste_servie():
+    """Un dossier qui porte un ``index.html`` est servi à son adresse. Le
+    22 décembre 2026, ``caisses/`` devenait ``regimes/``, et le rebasage de
+    l'envoi a rendu l'ancienne page au dépôt, avec son titre faux."""
+    assert {page.parent.name for page in RACINE.glob("*/index.html")} == set(DOSSIERS)
+
+
 @pytest.mark.parametrize("chemin", [*_chemins(), "sitemap.xml"])
 def test_une_page_toute_faite_est_a_jour(attendues, chemin):
     """Le fichier du dépôt est celui que le script fabriquerait : une retouche du
