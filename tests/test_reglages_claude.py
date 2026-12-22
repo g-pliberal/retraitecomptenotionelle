@@ -19,7 +19,8 @@ démarrent sans le `CLAUDE.md` de la racine, une carte du dépôt dans leur
 consigne (note « Les éclaireurs sans le `CLAUDE.md` racine ») ; et les outils
 que le dépôt n'emploie pas sortent de chaque requête (note « Le contexte de
 départ »). Le 14 novembre 2026 : la sortie d'une commande Bash plafonnée (note
-« La sortie de Bash plafonnée à 10 000 caractères »).
+« La sortie de Bash plafonnée à 10 000 caractères »). Le 22 décembre 2026 : Opus 5.6,
+le modèle par défaut, à `high` comme Opus 5.5.
 """
 
 import json
@@ -83,6 +84,7 @@ def test_l_effort_se_regle_par_modele_et_non_par_la_variable():
     assert efforts == {
         "claude-fable-5-2": "high",
         "claude-opus-5-5": "high",
+        "claude-opus-5-6": "high",
         "claude-sonnet-5-5": "high",
     }
 
