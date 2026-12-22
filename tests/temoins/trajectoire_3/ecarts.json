@@ -21,14 +21,15 @@
      "statut": "concorde"
     },
     "pension_totale": {
-     "depot": 1381.11,
-     "ecart": 0.0029,
+     "depot": 1376.68,
+     "ecart": -0.0003,
      "statut": "concorde",
      "trajectoire": 1377.07
     },
     "points_arrco": {
-     "ecart": -0.2613,
-     "statut": "concorde"
+     "declare_en_octobre": "dans sa borne",
+     "ecart": -0.2944,
+     "statut": "ecart"
     },
     "points_rafp": {
      "declare_en_octobre": "dans sa borne",
@@ -251,23 +252,27 @@
    "objet": "cas type 10 du COR : non-cadre du privé puis fonctionnaire territorial",
    "quantites": {
     "carriere_longue": {
-     "ecart": -1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "fonction_publique": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
-     "depot": 1093.62,
-     "ecart": -0.0963,
+     "depot": 1225.35,
+     "ecart": 0.0125,
      "statut": "ecart",
      "trajectoire": 1210.21
     },
     "minimum": {
-     "ecart": -1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "pension_totale": {
-     "depot": 1540.82,
-     "ecart": -0.0931,
+     "autre_date": true,
+     "depot": 1647.95,
+     "ecart": -0.0301,
      "statut": "ecart",
      "trajectoire": 1699.04
     },
@@ -281,8 +286,8 @@
     },
     "rafp": {
      "declare_en_octobre": "hors de sa borne",
-     "depot": 35.44,
-     "ecart": -0.0185,
+     "depot": 36.38,
+     "ecart": 0.0074,
      "statut": "ecart",
      "trajectoire": 36.11
     },
@@ -291,22 +296,34 @@
      "statut": "concorde"
     },
     "regime_general": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
-     "depot": 296.75,
-     "ecart": 0.0049,
-     "statut": "concorde",
+     "depot": 299.68,
+     "ecart": 0.0148,
+     "statut": "ecart",
      "trajectoire": 295.3
     },
+    "report_fonction_publique": {
+     "ecart": 14,
+     "statut": "ecart"
+    },
+    "report_regime_general": {
+     "ecart": 14,
+     "statut": "ecart"
+    },
     "salaire_annuel_moyen": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
-     "ecart": 0.0236,
+     "ecart": 0.0326,
      "statut": "ecart"
     },
     "taux": {
-     "ecart": -0.0125,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "traitement_de_reference": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
      "ecart": -0.0119,
      "statut": "ecart"
@@ -316,7 +333,8 @@
      "statut": "concorde"
     },
     "trimestres_requis": {
-     "ecart": 1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "valeur_point_agirc_arrco": {
@@ -332,11 +350,21 @@
    "objet": "cas type 10 du COR : non-cadre du privé puis fonctionnaire territorial",
    "quantites": {
     "carriere_longue": {
+     "autre_date": true,
      "declare_en_octobre": "dans sa borne",
      "ecart": -1.0,
      "statut": "ecart"
     },
+    "report_fonction_publique": {
+     "ecart": 24,
+     "statut": "ecart"
+    },
+    "report_regime_general": {
+     "ecart": 24,
+     "statut": "ecart"
+    },
     "taux": {
+     "autre_date": true,
      "declare_en_octobre": "dans sa borne",
      "ecart": -0.025,
      "statut": "ecart"
@@ -347,8 +375,9 @@
      "statut": "ecart"
     },
     "trimestres_requis": {
+     "autre_date": true,
      "ecart": 0.0,
-     "statut": "concorde"
+     "statut": "ecart"
     }
    }
   },
@@ -622,20 +651,20 @@
      "statut": "concorde"
     },
     "msa_non_salaries": {
-     "depot": 681.88,
-     "ecart": -0.0092,
+     "depot": 695.54,
+     "ecart": 0.0106,
      "statut": "ecart",
      "trajectoire": 688.24
     },
     "msa_rco": {
-     "depot": 171.02,
-     "ecart": 0.4155,
+     "depot": 159.36,
+     "ecart": 0.3191,
      "statut": "ecart",
      "trajectoire": 120.81
     },
     "pension_totale": {
-     "depot": 852.9,
-     "ecart": 0.0542,
+     "depot": 854.9,
+     "ecart": 0.0567,
      "statut": "ecart",
      "trajectoire": 809.06
     },
@@ -675,14 +704,14 @@
      "statut": "ecart"
     },
     "msa_non_salaries": {
-     "depot": 741.29,
-     "ecart": -0.2188,
+     "depot": 742.4,
+     "ecart": -0.2177,
      "statut": "ecart",
      "trajectoire": 948.98
     },
     "msa_rco": {
-     "depot": 326.64,
-     "ecart": 1.519,
+     "depot": 325.52,
+     "ecart": 1.5104,
      "statut": "ecart",
      "trajectoire": 129.67
     },
@@ -1292,13 +1321,13 @@
      "statut": "concorde"
     },
     "pension_totale": {
-     "depot": 1280.03,
-     "ecart": -0.0439,
+     "depot": 1278.73,
+     "ecart": -0.0448,
      "statut": "ecart",
      "trajectoire": 1338.76
     },
     "points_arrco": {
-     "ecart": -0.174,
+     "ecart": -0.1771,
      "statut": "concorde"
     },
     "regime_general": {
@@ -1443,16 +1472,19 @@
    "objet": "cas type 2 du COR : non-cadre du privé, carrière complète",
    "quantites": {
     "carriere_longue": {
-     "ecart": -1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "minimum": {
+     "autre_date": true,
      "ecart": 0.0,
-     "statut": "concorde"
+     "statut": "ecart"
     },
     "pension_totale": {
-     "depot": 1622.02,
-     "ecart": -0.0411,
+     "autre_date": true,
+     "depot": 1554.55,
+     "ecart": -0.0809,
      "statut": "ecart",
      "trajectoire": 1691.48
     },
@@ -1461,19 +1493,26 @@
      "statut": "concorde"
     },
     "regime_general": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
-     "depot": 1198.77,
-     "ecart": -0.0039,
-     "statut": "concorde",
+     "depot": 1221.09,
+     "ecart": 0.0147,
+     "statut": "ecart",
      "trajectoire": 1203.42
     },
+    "report_regime_general": {
+     "ecart": 8,
+     "statut": "ecart"
+    },
     "salaire_annuel_moyen": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
      "ecart": 0.0147,
      "statut": "ecart"
     },
     "taux": {
-     "ecart": -0.0125,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "trimestres": {
@@ -1481,7 +1520,8 @@
      "statut": "concorde"
     },
     "trimestres_requis": {
-     "ecart": 1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "valeur_point_agirc_arrco": {
@@ -1532,13 +1572,13 @@
      "statut": "concorde"
     },
     "pension_totale": {
-     "depot": 933.63,
-     "ecart": -0.0537,
+     "depot": 932.61,
+     "ecart": -0.0547,
      "statut": "ecart",
      "trajectoire": 986.62
     },
     "points_arrco": {
-     "ecart": -0.177,
+     "ecart": -0.1805,
      "statut": "concorde"
     },
     "regime_general": {
@@ -1681,16 +1721,19 @@
    "objet": "cas type 2 bis du COR : le cas 2, au SMIC toute la carrière",
    "quantites": {
     "carriere_longue": {
-     "ecart": -1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "minimum": {
-     "ecart": -1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "pension_totale": {
-     "depot": 1162.27,
-     "ecart": -0.0836,
+     "autre_date": true,
+     "depot": 1151.08,
+     "ecart": -0.0924,
      "statut": "ecart",
      "trajectoire": 1268.34
     },
@@ -1699,19 +1742,26 @@
      "statut": "concorde"
     },
     "regime_general": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
-     "depot": 848.58,
-     "ecart": -0.0615,
+     "depot": 903.93,
+     "ecart": -0.0003,
      "statut": "ecart",
      "trajectoire": 904.19
     },
+    "report_regime_general": {
+     "ecart": 8,
+     "statut": "ecart"
+    },
     "salaire_annuel_moyen": {
+     "autre_date": true,
      "declare_en_octobre": "hors de sa borne",
      "ecart": 0.0147,
      "statut": "ecart"
     },
     "taux": {
-     "ecart": -0.0125,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "trimestres": {
@@ -1719,7 +1769,8 @@
      "statut": "concorde"
     },
     "trimestres_requis": {
-     "ecart": 1.0,
+     "autre_date": true,
+     "ecart": 0.0,
      "statut": "ecart"
     },
     "valeur_point_agirc_arrco": {
@@ -1774,13 +1825,13 @@
      "statut": "concorde"
     },
     "pension_totale": {
-     "depot": 1159.32,
-     "ecart": 0.0577,
+     "depot": 1158.02,
+     "ecart": 0.0565,
      "statut": "ecart",
      "trajectoire": 1096.07
     },
     "points_arrco": {
-     "ecart": -0.0261,
+     "ecart": -0.0299,
      "statut": "concorde"
     },
     "regime_general": {
@@ -2031,13 +2082,13 @@
      "statut": "concorde"
     },
     "pension_totale": {
-     "depot": 1110.83,
-     "ecart": -0.0601,
+     "depot": 1109.53,
+     "ecart": -0.0612,
      "statut": "ecart",
      "trajectoire": 1181.82
     },
     "points_arrco": {
-     "ecart": -0.1694,
+     "ecart": -0.1731,
      "statut": "concorde"
     },
     "regime_general": {
@@ -4436,7 +4487,7 @@
    }
   }
  },
- "lecture": "ecart : dépôt moins TRAJECTOiRE, en trimestres pour les durées, en années pour l'âge, relatif pour le reste (voir tests/test_trajectoire.py, ecarts_du_cas) ; depot et trajectoire : pensions mensuelles brutes, hors majoration pour enfants, en euros du départ. Un écart n'est pas une erreur du dépôt : seul le texte tranche.",
+ "lecture": "ecart : dépôt moins TRAJECTOiRE, en trimestres pour les durées, en années pour l'âge, relatif pour le reste (voir tests/test_trajectoire.py, ecarts_du_cas) ; depot et trajectoire : pensions mensuelles brutes, hors majoration pour enfants, en euros du départ. report_… : de combien de mois le dépôt reporte une base dont le droit n'est pas ouvert à la date demandée ; autre_date : la quantité y est lue, et ne concorde donc pas. Un écart n'est pas une erreur du dépôt : seul le texte tranche.",
  "modele": "TRAJECTOiRE",
  "version": "3.3.2 (DESCRIPTION) ; commit « trajectoire v3.3.2 (20 novembre 2026) »"
 }

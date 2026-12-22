@@ -6335,18 +6335,17 @@ mémoire sur le seul code du modèle ; `actions/cache` sur GitHub.
 
 ### 137. Les autres modèles publics : le registre exhaustif, puis leur confrontation — `en cours`
 
-**Reprise, au 20 novembre 2026.** Fait : le registre (70 modèles) ; Destinie
+**Reprise, au 22 décembre 2026.** Fait : le registre (70 modèles) ; Destinie
 2, TRAJECTOiRE, Ines et EUROMOD exécutés à part ; les treize modèles « jamais
-confrontés », tous confrontés. TRAJECTOiRE est passé à la version 3.3.2 : la
-confrontation tourne désormais chaque lundi dans GitHub, sans poste, et ouvre
-un ticket quand une quantité qui concordait s'écarte. Sa référence est
-`tests/temoins/trajectoire_3/ecarts.json` : 85 cas, dont le médecin libéral et
-l'exploitant agricole du COR. Reste : lire au texte les écarts nouveaux —
-l'ASV, la base des libéraux, l'exploitant agricole, la carrière longue de la
-génération 1964 partie avant septembre 2026 ; mettre à jour le registre et le
-témoin d'octobre, qui disent encore la version 1.1.2 ; la campagne 2025 de
-l'EACR, au printemps 2027. Commencer par la note du 20 novembre,
-`2026-11-20-trajectoire-3-dans-github.md`.
+confrontés », tous confrontés. La confrontation à TRAJECTOiRE 3.3.2 tourne
+chaque lundi dans GitHub et ouvre un ticket quand une quantité qui concordait
+s'écarte. Rouge depuis le 7 décembre, elle est réparée : le modèle était
+juste, la référence datait. `python scripts/confronter_trajectoire.py
+--temoin` la rejoue sans R, en quelques secondes. Reste : lire au texte les
+écarts de l'ASV, de la base des libéraux et de l'exploitant agricole ; mettre
+à jour le registre et le témoin d'octobre, qui disent encore la version
+1.1.2 ; la campagne 2025 de l'EACR, au printemps 2027. Commencer par la note
+du 22 décembre, `2026-12-22-trajectoire-les-reports.md`.
 
 **Demande**, le 1er octobre 2026 : « Quels sont les autres modèles publics
 autres que openfisca ? », puis : « Ajoute les modèles qui ne sont pas encore

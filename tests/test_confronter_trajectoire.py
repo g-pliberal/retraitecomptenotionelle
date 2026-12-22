@@ -61,6 +61,45 @@ def test_un_ecart_qui_bouge_de_moins_que_le_seuil_n_a_pas_bouge():
     assert bilan == {"ruptures": [], "accords": [], "deplaces": [], "nouveaux": []}
 
 
+def test_une_base_servie_a_une_autre_date_ne_concorde_pas():
+    """Le salarié né en 1964 du COR part en janvier 2026 avec 170 trimestres :
+    la loi en demande 171 aux pensions d'avant le 1er septembre 2026
+    (L. 161-17-3), et le dépôt reporte sa base à ce jour-là. Ce qu'il y lit —
+    170 trimestres, le taux plein — ne concorde pas avec un départ de janvier."""
+    quantites = {
+        "taux": {"ecart": 0.0, "statut": "concorde"},
+        "trimestres_requis": {"ecart": 0.0, "statut": "concorde"},
+        "carriere_longue": {"ecart": 0.0, "statut": "concorde"},
+        "regime_general": {"ecart": 0.001, "statut": "concorde"},
+        "trimestres": {"ecart": 0.0, "statut": "concorde"},
+        "valeur_point_agirc_arrco": {"ecart": 0.0, "statut": "concorde"},
+    }
+    confrontation.marquer_les_reports(quantites, {"regime_general": 8})
+    assert quantites["report_regime_general"] == {"ecart": 8, "statut": "ecart"}
+    for quantite in ("taux", "trimestres_requis", "carriere_longue", "regime_general"):
+        assert quantites[quantite]["statut"] == "ecart"
+        assert quantites[quantite]["autre_date"] is True
+    for quantite in ("trimestres", "valeur_point_agirc_arrco"):
+        assert quantites[quantite] == {"ecart": 0.0, "statut": "concorde"}
+
+
+def test_sans_report_rien_n_est_marque():
+    quantites = {"taux": {"ecart": 0.0, "statut": "concorde"}}
+    confrontation.marquer_les_reports(quantites, {})
+    assert quantites == {"taux": {"ecart": 0.0, "statut": "concorde"}}
+
+
+def test_la_reference_dit_le_report_de_la_generation_1964():
+    """De janvier 2026 au 1er septembre, huit mois ; de juillet 2025, quatorze."""
+    cas = json.loads(confrontation.REFERENCE.read_text(encoding="utf-8"))["cas"]
+    for code, famille, mois in (("cor_2_1964", "regime_general", 8),
+                                ("cor_2bis_1964", "regime_general", 8),
+                                ("cor_10_1964", "regime_general", 14),
+                                ("cor_10_1964", "fonction_publique", 14)):
+        assert cas[code]["quantites"][f"report_{famille}"]["ecart"] == mois
+        assert cas[code]["quantites"]["trimestres_requis"]["statut"] == "ecart"
+
+
 def test_la_reference_et_son_temoin_disent_la_version_epinglee():
     reference = json.loads(confrontation.REFERENCE.read_text(encoding="utf-8"))
     temoin = json.loads(confrontation.TEMOIN.read_text(encoding="utf-8"))

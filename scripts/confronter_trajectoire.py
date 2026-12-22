@@ -4,6 +4,7 @@
     python scripts/confronter_trajectoire.py            # exécute R, confronte, vérifie
     python scripts/confronter_trajectoire.py --sorties DOSSIER   # relit des sorties de R
     python scripts/confronter_trajectoire.py --figer    # récrit la référence
+    python scripts/confronter_trajectoire.py --temoin   # sans R : rejoue le témoin figé
     python scripts/confronter_trajectoire.py --epingle  # imprime le commit épinglé
 
 À quoi il sert. `scripts/fetch/trajectoire.py` a figé, le 5 octobre 2026, les
@@ -138,6 +139,27 @@ def _statut(test, quantite: str, ecart: float) -> str:
     return "ecart" if abs(ecart) > TOLERANCE_AJOUTEE + 1e-12 else "concorde"
 
 
+#: Ce que le dépôt lit à la date où sa base s'ouvre, quand il la reporte.
+LUES_AU_REPORT = ("trimestres_requis", "taux", "carriere_longue", "minimum", "pension_totale")
+SALAIRES_DE_REFERENCE = {"regime_general": "salaire_annuel_moyen",
+                         "fonction_publique": "traitement_de_reference"}
+
+
+def marquer_les_reports(quantites: dict[str, dict], reports: dict[str, int]) -> None:
+    """Une base que le dépôt n'ouvre pas à la date demandée, et sert plus tard :
+    le report, en mois, est un écart, et ce qui se lit à cette autre date ne
+    peut pas concorder, si proches que soient les chiffres."""
+    if not reports:
+        return
+    marquees = set(LUES_AU_REPORT)
+    for famille in reports:
+        marquees |= {famille, f"majoration_{famille}", SALAIRES_DE_REFERENCE.get(famille)}
+    for quantite in marquees & set(quantites):
+        quantites[quantite].update(statut="ecart", autre_date=True)
+    for famille, mois in reports.items():
+        quantites[f"report_{famille}"] = {"ecart": mois, "statut": "ecart"}
+
+
 def _arrondi(ecart: float) -> float | None:
     """L'écart au dix-millième ; aucun, quand TRAJECTOiRE ne sert rien là où le
     dépôt sert (l'écart relatif n'a pas de sens, le statut reste « ecart »)."""
@@ -206,6 +228,7 @@ def confronter(document: dict) -> dict:
             quantites["pension_totale"] = {
                 "depot": _mensuel(total_d), "trajectoire": _mensuel(total_t),
                 "ecart": _arrondi(ecart), "statut": _statut(test, "pension_totale", ecart)}
+        marquer_les_reports(quantites, depot["reports"])
         cas_confrontes[code] = {
             "objet": cas["objet"],
             "depart": cas["trajectoire"]["liquidation"]["date"],
@@ -219,7 +242,9 @@ def confronter(document: dict) -> dict:
             "ecart : dépôt moins TRAJECTOiRE, en trimestres pour les durées, en années "
             "pour l'âge, relatif pour le reste (voir tests/test_trajectoire.py, "
             "ecarts_du_cas) ; depot et trajectoire : pensions mensuelles brutes, hors "
-            "majoration pour enfants, en euros du départ. Un écart n'est pas une erreur "
+            "majoration pour enfants, en euros du départ. report_… : de combien de mois "
+            "le dépôt reporte une base dont le droit n'est pas ouvert à la date demandée ; "
+            "autre_date : la quantité y est lue, et ne concorde donc pas. Un écart n'est pas une erreur "
             "du dépôt : seul le texte tranche."),
         "cas": cas_confrontes,
     }
@@ -300,6 +325,9 @@ def main(arguments: list[str] | None = None) -> int:
     lecteur = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     lecteur.add_argument("--sorties", type=Path, metavar="DOSSIER",
                          help="relit les sorties de R d'une exécution gardée")
+    lecteur.add_argument("--temoin", action="store_true",
+                         help="sans R : rejoue le témoin figé de la version épinglée, pour "
+                              "voir ce que le dépôt a déplacé (avec --figer, l'admettre)")
     lecteur.add_argument("--figer", action="store_true",
                          help="récrit la référence et le témoin au lieu de vérifier")
     lecteur.add_argument("--resultats", type=Path, metavar="DOSSIER",
@@ -311,14 +339,15 @@ def main(arguments: list[str] | None = None) -> int:
         print(ETIQUETTE, COMMIT)
         return 0
     dossier = None
-    if options.sorties is None:
+    if options.sorties is None and not options.temoin:
         if shutil.which("Rscript") is None:
             print("Rscript est introuvable : installer R et TRAJECTOiRE (voir le workflow "
                   "trajectoire.yml).", file=sys.stderr)
             return 2
         dossier = Path(tempfile.mkdtemp(prefix="trajectoire_"))
     try:
-        document = temoin_des_sorties(options.sorties or executer(dossier))
+        document = (json.loads(TEMOIN.read_text(encoding="utf-8")) if options.temoin
+                    else temoin_des_sorties(options.sorties or executer(dossier)))
     finally:
         if dossier is not None:
             shutil.rmtree(dossier, ignore_errors=True)

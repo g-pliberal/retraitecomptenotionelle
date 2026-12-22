@@ -153,6 +153,19 @@ def _famille(regime: str) -> str:
     return regime
 
 
+def _reports(departs, liquidation: str) -> dict[str, int]:
+    """Les pensions de base que le dépôt ne sert pas à la date demandée, faute de
+    droit ouvert ce jour-là, et de combien de mois il les reporte. Le RAFP, que
+    la loi n'ouvre qu'à l'âge légal, et les complémentaires n'en sont pas."""
+    reports: dict[str, int] = {}
+    for depart in departs:
+        mois = _mois(str(depart.date_effet)) - _mois(liquidation)
+        for famille in {_famille(regime) for regime in depart.regimes}:
+            if mois > 0 and famille not in ("rafp", "complementaires"):
+                reports[famille] = max(mois, reports.get(famille, 0))
+    return reports
+
+
 def mesures_du_depot(saisies: Saisies, requete: dict) -> dict:
     """Ce que le scénario 1 sert à la requête du témoin : brut annuel, en euros
     de la liquidation, minimum compris et majoration pour enfants à part ; les
@@ -167,6 +180,7 @@ def mesures_du_depot(saisies: Saisies, requete: dict) -> dict:
         "age_ouverture": actuel.age_ouverture_opposable,
         "montants": {}, "points": {}, "valeurs": {}, "majorations": {},
         "rafp_en_capital": False, "minimum": False,
+        "reports": _reports(actuel.departs, requete["liquidation"]),
     }
     for pension in actuel.pensions_par_regime:
         regime, famille = pension.regime, _famille(pension.regime)
@@ -977,3 +991,16 @@ def test_la_surcote_du_fonctionnaire_ne_compte_que_les_trimestres_entiers(mesure
     depot, _ = mesures["cor_11_1964"]
     assert (depot["trimestres"], depot["trimestres_requis"]) == (170.0, 170.0)
     assert depot["taux"] == pytest.approx(0.75, abs=1e-9)
+
+
+def test_le_report_d_une_base_se_lit_dans_les_departs(saisies):
+    """Né en janvier 1964, 170 trimestres, parti en janvier 2026 : 171 sont
+    requis avant le 1er septembre 2026 (L. 161-17-3), la base attend huit mois ;
+    l'Agirc-Arrco, demandée sans elle, part au jour dit et n'est pas un report."""
+    temoin_3 = RACINE / "tests" / "temoins" / "trajectoire_3" / "temoin.json"
+    cas = json.loads(temoin_3.read_text(encoding="utf-8"))["cas"]
+    assert mesures_du_depot(saisies, cas["cor_2_1964"]["requete"])["reports"] == {
+        "regime_general": 8}
+    assert mesures_du_depot(saisies, cas["cor_2_1963"]["requete"])["reports"] == {}
+    # Le RAFP s'ouvre à l'âge légal, la pension civile avant lui : pas une base.
+    assert mesures_du_depot(saisies, cas["cor_9_1960"]["requete"])["reports"] == {}
