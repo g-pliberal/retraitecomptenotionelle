@@ -47,6 +47,7 @@ import {
   AGIRC_ARRCO as AGIRC_ARRCO_DU_CUMUL, COMPLEMENTAIRES_DES_INDEPENDANTS,
   COMPLEMENTAIRES_DES_LIBERAUX, PRIORITE as PRIORITE_DU_CUMUL,
 } from "./droit/cumul.js";
+import { partsDeLaMajoration } from "./droit/commun.js";
 import { radiation as radiationALaLimite } from "./droit/limite_age.js";
 import { financer } from "./bilan.js";
 import { COMPOSANTE_GARANTIE } from "./agregats.js";
@@ -6971,6 +6972,37 @@ const PLANCHERS_NON_MAJORES = {
 const ANNEE_FIN_PEREQUATION = 2004;
 
 /**
+ * Ce que le départ ouvrait des seules pensions servies aujourd'hui, en euros du
+ * départ : leur total, et la majoration pour enfants qu'elles portent. Celles
+ * qui n'ont pas commencé (`droit/departs.js`) sont dans la pension du départ,
+ * non dans celle d'aujourd'hui : les laisser d'un seul côté ferait lire une
+ * baisse que personne n'a subie.
+ */
+function departDesPensionsServies(comparaison, catalogue) {
+  const { actuel, parametres } = comparaison;
+  const vivante = comparaison.aujourd_hui.actuel;
+  const servis = new Set(vivante.regimes.map((r) => r.regime));
+  const aVenir = actuel.pensions_par_regime.filter((p) => !servis.has(p.regime));
+  if (aVenir.length === 0) {
+    return { total: actuel.pension_annuelle, majoration: vivante.majoration_enfants,
+      aVenir: false };
+  }
+  // La majoration garde les parts des régimes servis.
+  let majoration = 0.0;
+  let differe = 0.0;
+  for (const [code, part] of partsDeLaMajoration(actuel.avantages_appliques)) {
+    if (servis.has(code)) majoration += part;
+    else differe += part;
+  }
+  for (const { regime, montant } of aVenir) {
+    const provisionnee = parametres.isoler_capitalisation
+      && catalogue.obtenir(regime).hors_repartition;
+    if (!provisionnee) differe += montant;
+  }
+  return { total: actuel.pension_annuelle - differe, majoration, aVenir: true };
+}
+
+/**
  * De la pension du départ à celle d'aujourd'hui, régime par régime.
  *
  * C'EST LE CALCUL QUI MANQUAIT À LA PAGE. Un retraité y lisait sa pension du
@@ -7028,17 +7060,31 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       + `${relevent})</span>`;
   };
 
+  // Une pension qui n'a pas commencé au départ se lit en euros de sa date, que
+  // sa ligne dit ; le total, lui, la compte en euros du départ.
+  const nomDate = (code) => {
+    const effet = comparaison.actuel.pensions_par_regime
+      .find((p) => p.regime === code)?.date_effet;
+    if (effet == null) return echapper(nomRegime(code));
+    const date = new DateMois(...effet.split("-").slice(0, 2).map(Number));
+    if (date.rang === carriere.dateLiquidation.rang) return echapper(nomRegime(code));
+    return `${echapper(nomRegime(code))} <span class="discret">(commencée en `
+      + `${echapper(String(date))} : montant de cette date, en euros de ${date.annee}, que `
+      + `le total ramène à ceux de ${annee})</span>`;
+  };
+
+  const depart = departDesPensionsServies(comparaison, catalogue);
   const lignes = [];
   for (const regime of actuel.regimes) {
     if (regime.hors_repartition || regime.au_depart <= 0) continue;
-    lignes.push([echapper(nomRegime(regime.regime)), mois(regime.au_depart),
+    lignes.push([nomDate(regime.regime), mois(regime.au_depart),
       `×${g.nombre(regime.coefficient, 4)}`, mois(regime.aujourd_hui),
       regleSuivie(regime)]);
   }
-  if (actuel.majoration_enfants > 0) {
-    lignes.push(["+ Majoration pour enfants", mois(actuel.majoration_enfants),
-      `×${g.nombre(actuel.coefficient_majoration, 4)}`,
-      mois(actuel.majoration_enfants * actuel.coefficient_majoration),
+  if (depart.majoration > 0) {
+    const majoration = actuel.majoration_enfants * actuel.coefficient_majoration;
+    lignes.push(["+ Majoration pour enfants", mois(depart.majoration),
+      `×${g.nombre(majoration / depart.majoration, 4)}`, mois(majoration),
       "celle des régimes qui la portent"]);
   }
   if (actuel.minimum_vieillesse_au_depart > 0 || actuel.minimum_vieillesse > 0) {
@@ -7048,7 +7094,8 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       "allocation différentielle, recalculée sur le barème de "
       + `${courante} à partir de 65 ans`]);
   }
-  const totalDepart = comparaison.actuel.pension_annuelle;
+  const rienDeServi = actuel.regimes.length === 0 && lignes.length === 0;
+  const totalDepart = rienDeServi ? 0.0 : depart.total;
   const total = actuel.pension_annuelle;
   lignes.push(["<strong>Pension du système actuel</strong>",
     `<strong>${mois(totalDepart)}</strong>`,
@@ -7056,12 +7103,12 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     `<strong>${mois(total)}</strong>`, ""]);
   for (const regime of actuel.regimes) {
     if (regime.hors_repartition && regime.au_depart > 0) {
-      lignes.push([`hors total — ${echapper(nomRegime(regime.regime))}`,
+      lignes.push([`hors total — ${nomDate(regime.regime)}`,
         mois(regime.au_depart), `×${g.nombre(regime.coefficient, 4)}`,
         mois(regime.aujourd_hui), regleSuivie(regime)]);
     }
   }
-  const tableau = g.tableau(
+  const tableau = rienDeServi ? "" : g.tableau(
     ["Régime", `Au départ, en euros de ${annee}`, "Revalorisation",
       `En ${courante}`, "Règle suivie"],
     lignes,
@@ -7141,10 +7188,17 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       + `que lue : ${reserves.join(" ; ")}.</p>`
     : "";
 
-  return g.depliant("Votre pension, de votre départ à aujourd'hui", `
-<p class="chapeau">Votre pension a pris effet en ${departDate}. Ce que vous
+  const aVenir = depart.aVenir
+    ? ` Vos pensions qui n'ont pas encore commencé n'y sont pas, ni au départ ni
+en ${courante} : elles s'y ajouteront à leur date.` : "";
+  const chapeau = rienDeServi
+    ? `Parti en ${departDate}, vous ne touchez encore rien du système actuel : votre
+pension n'y a pas encore commencé. Il n'y a donc pas de chemin à refaire.`
+    : `Votre pension a pris effet en ${departDate}. Ce que vous
 touchez aujourd'hui, c'est elle, revalorisée chaque année par le texte de
-chaque régime — et non par les prix. Le tableau refait le chemin.</p>
+chaque régime — et non par les prix. Le tableau refait le chemin.${aVenir}`;
+  return g.depliant("Votre pension, de votre départ à aujourd'hui", `
+<p class="chapeau">${chapeau}</p>
 ${tableau}
 ${ecart}
 ${tranche}

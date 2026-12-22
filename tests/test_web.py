@@ -1029,6 +1029,85 @@ def test_la_composition_se_tait_tant_qu_une_pension_reste_a_venir():
     assert ligne == "", ligne
 
 
+def _chemin_de_la_pension(champs: dict[str, str]) -> tuple[str, list[list[str]]]:
+    """Le dépliant « Votre pension, de votre départ à aujourd'hui » : son texte
+    et les lignes de son tableau."""
+    corps = rendre("/simuler", champs)[1]
+    bloc = _bloc(corps, 'id="resultats-aujourdhui"', "</details>")
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", bloc))), _cellules(bloc)
+
+
+@pytest.mark.parametrize("nom, champs, au_depart, en_2026, ecart", [
+    # 10 617,07 + 1 090,66 € servis au départ, ×1,0090 ; les prix, ×1,0175.
+    ("navigant parti en 2025, son régime général à venir",
+     {"naissance": "1965", "statut": "personnel_navigant", "debut": "24",
+      "liquidation": "60", "salaire": "5"}, 11707.73, 11813.10, "-0,8"),
+    # Une seule pension servie, ×1,0312 ; les prix, ×1,0271.
+    ("mineur parti en 2024, sa complémentaire à venir",
+     {"naissance": "1968", "statut": "mineur", "debut": "20", "liquidation": "56",
+      "salaire": "1"}, 1589.32, 1638.91, "+0,4"),
+    # La majoration de 10 % de la seule pension servie, 158,93 € ; celle de la
+    # complémentaire viendra avec elle.
+    ("le même, trois enfants",
+     {"naissance": "1968", "statut": "mineur", "debut": "20", "liquidation": "56",
+      "salaire": "1", "enfants": "3"}, 1748.25, 1802.80, "+0,4"),
+])
+def test_le_chemin_de_la_pension_ne_compte_au_depart_que_ce_qui_est_servi(
+        nom, champs, au_depart, en_2026, ecart):
+    """Une pension qui n'a pas commencé n'est ni dans le total du départ ni dans
+    celui d'aujourd'hui. Le premier la comptait seul, et la page annonçait au
+    navigant une baisse de 35,5 % qu'il n'a pas subie. Chaque total est la
+    somme de ses lignes, et l'écart est celui de ces deux totaux, aux prix
+    près."""
+    texte, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "profil": "ascendant",
+         "montants": "brut", **champs})
+    rang = next(i for i, c in enumerate(cellules) if c[0] == "Pension du système actuel")
+    lignes = cellules[1:rang]
+    for colonne, attendu in ((1, au_depart), (3, en_2026)):
+        total, = _nombres(cellules[rang][colonne])
+        assert total == pytest.approx(attendu, abs=0.02), nom
+        assert total == pytest.approx(
+            sum(_nombres(ligne[colonne])[0] for ligne in lignes), abs=0.03), nom
+    assert re.search(rf"soit {re.escape(ecart)}\s%", texte), f"{nom} : {texte}"
+    assert "n'ont pas encore commencé" in texte, nom
+
+
+def test_le_chemin_de_la_pension_ne_perd_pas_tout_quand_rien_n_est_servi():
+    """Le salarié parti en 2025 qui ne demande son régime général que pour 2027
+    ne touche encore rien : sa pension n'a pas commencé, elle n'a pas baissé de
+    100 %."""
+    texte, cellules = _chemin_de_la_pension(
+        {"naissance": "1963", "sexe": "H", "debut": "20", "liquidation": "62",
+         "unite_revenu": "moyen", "salaire": "1", "demande_regime_general": "2027-05"})
+    assert "pas encore commencé" in texte
+    assert "100,0" not in texte and "a pris effet" not in texte, texte
+    assert cellules == []
+
+
+def test_le_chemin_de_la_pension_date_celle_qui_n_a_pas_commence_au_depart():
+    """Le mineur parti en février 2015 ne touche sa complémentaire qu'en février
+    2020, à soixante ans : ses 425,15 € sont ceux de sa date, non des euros de
+    2015, et la colonne ne fait donc pas le total. La ligne le dit ; celle des
+    mines, servie dès le départ, ne dit rien."""
+    _, cellules = _chemin_de_la_pension(
+        {"naissance": "1960", "sexe": "H", "statut": "mineur", "debut": "20",
+         "liquidation": "55", "unite_revenu": "moyen", "salaire": "1",
+         "profil": "ascendant", "montants": "brut"})
+    mines = next(c for c in cellules if "CANSSM" in c[0])
+    complementaire = next(c for c in cellules if "CARCOM" in c[0])
+    assert _nombres(complementaire[1]) == [425.15]
+    assert "commencée en février 2020" in complementaire[0]
+    assert "euros de 2020" in complementaire[0]
+    assert "commencée" not in mines[0]
+
+
+def test_le_chemin_de_la_pension_se_tait_sur_l_avenir_quand_tout_est_servi():
+    """Toutes ses pensions servies, le lecteur ne lit rien de pensions à venir."""
+    texte, _ = _chemin_de_la_pension({"naissance": "1945", "liquidation": "60"})
+    assert "pas encore commencé" not in texte
+
+
 @pytest.mark.parametrize("residence", [None, "ES"])
 def test_la_cotisation_de_la_sncf_reste_sur_son_regime_integre(saisies, residence):
     """Décret n° 2007-1056, art. 7, IV : l'agent de la SNCF paie 0,70 % de SA
