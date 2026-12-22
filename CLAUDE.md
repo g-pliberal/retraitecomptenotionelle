@@ -192,7 +192,7 @@ journal de veille en finissant. On y cherche dans le JORF et LEGI par l'index
 de la DILA, sans jamais retélécharger les dumps.
 
 Une étape qui écrit ou change une règle du scénario 1 se mène sur Opus 5.6,
-et se relit sur Fable 5.2 avant d'être publiée, l'un et l'autre à `high`.
+et un second Opus 5.6, qui ne l'a pas écrite, la relit avant l'envoi, à `high`.
 Ouverte sur un autre modèle, la session le dit au propriétaire dès son début,
 qui bascule par `/model opus` tant que le contexte est court : chaque modèle a
 son cache, et une bascule le réécrit en entier. L'agent à qui elle confie une

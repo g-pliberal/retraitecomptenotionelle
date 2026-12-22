@@ -48,8 +48,9 @@ session ou un agent, et ce qu'il coûte.
   Opus, Sonnet et Fable 5.2, par `modelSettings` et non par
   `CLAUDE_CODE_EFFORT_LEVEL`, qui passerait devant celui que déclarent les
   agents) ; Opus 5.6 pour une étape qui écrit une règle du scénario 1, et
-  Fable 5.2 pour la relire avant publication (`CLAUDE.md`), depuis le
-  21 novembre 2026 ; du 9 au 21 novembre, Fable 5.2 l'écrivait. Le détail
+  un second Opus 5.6 pour la relire avant publication (`CLAUDE.md`), depuis le
+  22 décembre 2026 ; Fable 5.2 l'écrivait du 9 au 21 novembre, puis la
+  relisait. Le détail d'avant
   est dans la note `2026-11-21-opus-ecrit-fable-relit.md` et les notes
   `2026-10-17-trois-modeles.md`, `2026-11-09-fable-5-2.md`,
   `2026-11-09-effort-selon-le-billet.md` et `2026-11-11-plateforme-claude.md`
