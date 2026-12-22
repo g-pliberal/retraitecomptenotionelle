@@ -260,7 +260,7 @@ cotisation:
 caisse:
   ident: opera_de_paris
   rang: 330
-  famille: Régimes spéciaux
+  famille: special
   court: Opéra de Paris
   nom: La caisse de l'Opéra national de Paris
   pour: >-

@@ -373,7 +373,7 @@ cotisation:
 caisse:
   ident: fspoeie
   rang: 70
-  famille: Fonction publique
+  famille: public
   court: Ouvriers de l'État
   nom: Les ouvriers de l'État (FSPOEIE)
   gere_par: la Caisse des dépôts

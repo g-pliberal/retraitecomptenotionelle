@@ -14,6 +14,7 @@ son `operateur` : la Caisse des dépôts gère ainsi la CNRACL ou l'Ircantec.
 from __future__ import annotations
 
 from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.donnees.caisses_du_site import regimes_des_fiches
 from retraite_notionnelle.donnees.regimes import charger_gestionnaires, charger_inventaire
 
 #: Les régimes dont aucune source du dépôt ne nomme l'organisme qui les gère,
@@ -122,12 +123,12 @@ def test_les_gestionnaires_sont_ceux_que_les_sources_nomment():
 
 def test_le_document_des_regimes_compte_les_gestionnaires_et_les_nomme():
     """`docs/regimes.md` dit combien d'organismes gèrent les régimes encore en
-    vie — ni éteints, ni fondus dans un autre — et les nomme chacun."""
+    vie — ceux qui ont une fiche sur le site — et les nomme chacun."""
     from pathlib import Path
 
     organismes = charger_gestionnaires(RACINE_DONNEES)
     vivantes = [ligne for ligne in charger_inventaire(RACINE_DONNEES)
-                if ligne.extinction is None and ligne.integre_dans is None]
+                if ligne.code in regimes_des_fiches(RACINE_DONNEES)]
     actifs = {code for ligne in vivantes for code in ligne.gestionnaires}
     texte = (Path(__file__).resolve().parents[1] / "docs" / "regimes.md").read_text(encoding="utf-8")
     assert "<!-- gestionnaires:debut -->" in texte

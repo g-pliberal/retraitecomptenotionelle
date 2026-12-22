@@ -6,9 +6,9 @@ des choses différentes, et deux chiffres justes peuvent se contredire. Ce
 document fixe le sens que chaque mot a ici. Les décisions du propriétaire dont
 il vient sont dans `docs/decisions/0010-les-definitions-des-regimes.md`.
 
-Il dit la règle à suivre. La page « Les caisses » l'applique aux chiffres de
-tête de ses fiches ; son titre et ses familles ne la suivent pas encore, et ce
-qui reste à y faire est à l'action 193 de `docs/feuille_de_route.md`.
+Il dit la règle à suivre. La page « Les régimes de retraite » l'applique : ses
+fiches, leur compte, leurs familles et leurs chiffres de tête. Ce qui reste à y
+faire est à l'action 193 de `docs/feuille_de_route.md`.
 
 ## Trois réflexes
 
@@ -188,6 +188,13 @@ démographique ou financier.
 ou une prestation ? Puis son étage, sa famille, ses dates et leurs textes, son
 gestionnaire, les lignes statistiques qui le comptent, et ses statuts
 (`data/reference/regimes/_schema.yaml` décrit chaque champ).
+
+La fiche dit ce qu'elle décrit : `role`, dans son bloc `caisse`, marque un
+régime fermé qui verse encore, un renvoi vers une autre fiche, une part de
+régime ou une prestation ; absent, c'est un régime en cours. La page compte les
+fiches par rôle, et l'inventaire compte les mêmes lignes
+(`regimes_des_fiches`). Sa famille est celle du statut de ses affiliés ; une
+exception s'explique dans `raison_de_la_famille`, sans quoi un test la refuse.
 
 **Un chiffre de plus** : lire la note de champ de la source avant le chiffre ;
 écrire en tête du tableau qui il compte et à quelle date ; quand personne ne le

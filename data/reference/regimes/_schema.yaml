@@ -119,7 +119,7 @@ champs_regime:
   servi:       "lignes datées au jour, cf. champs_periode : ce qui vaut pour une pension en cours de service ; facultatif"
   caisse:
     description: >-
-      la bulle de la page « Les caisses », pour le régime principal d'une
+      la bulle de la page « Les régimes de retraite », pour le régime principal d'une
       caisse qui en a une (action 196, décision du propriétaire du 7 décembre
       2026) : ce que la page dit de la caisse, que le calcul ne lit pas. Les
       chiffres (cotisants, financement, réserves) restent dans leurs tableaux
@@ -128,7 +128,20 @@ champs_regime:
     champs:
       ident: "l'adresse de la fiche sur la page (`#caisse-<ident>`), qui peut différer du code du régime"
       rang: "sa place sur la page, de dix en dix"
-      famille: "le titre du groupe de bulles où elle se range"
+      famille: >-
+        le groupe de bulles où elle se range : un code de `FAMILLES_STATUT`
+        (donnees/affiliations.py), la liste du menu du simulateur, et celui d'un
+        des statuts du régime
+      raison_de_la_famille: "pourquoi cette famille n'est celle d'aucun de ses statuts ; exigé alors, et alors seulement"
+      role:
+        description: >-
+          ce qu'est la fiche, quand elle ne décrit pas un régime en cours ; le
+          titre de la page en fait le compte ; facultatif
+        valeurs:
+          ferme: "un régime fermé, qui verse ses dernières pensions"
+          renvoi: "une affiliation, dont la pension vient d'un autre régime"
+          part: "une part d'un autre régime : un étage, une section, un barème, des droits d'avant"
+          prestation: "une prestation voisine de la retraite, qui n'est pas un régime"
       court: "le nom de la bulle"
       nom: "le titre de la fiche"
       gere_par: "la caisse que nomme la bulle, quand l'inventaire n'en donne pas un nom assez court ; facultatif"

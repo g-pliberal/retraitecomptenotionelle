@@ -1085,7 +1085,7 @@ servi:
 caisse:
   ident: mines
   rang: 280
-  famille: Régimes spéciaux
+  famille: special
   court: Mines
   nom: La caisse des mines (CANSSM)
   pour: Les anciens mineurs et leurs veuves.

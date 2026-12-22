@@ -40,7 +40,8 @@ inventaire:
 caisse:
   ident: parlement_europeen
   rang: 26
-  famille: Salariés du privé
+  famille: elus
+  role: renvoi
   court: Parlement européen
   nom: La retraite des représentants français au Parlement européen
   gere_par: Cnav et Ircantec

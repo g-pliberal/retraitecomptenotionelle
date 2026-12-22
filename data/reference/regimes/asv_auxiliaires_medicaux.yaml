@@ -323,7 +323,7 @@ servi:
 caisse:
   ident: asv_auxiliaires_medicaux
   rang: 431
-  famille: Indépendants et libéraux
+  famille: independant
   court: PCV des auxiliaires médicaux
   nom: Le troisième étage des auxiliaires médicaux conventionnés (PCV, CARPIMKO)
   gere_par: CARPIMKO

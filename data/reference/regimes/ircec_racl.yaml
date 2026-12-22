@@ -219,7 +219,10 @@ cotisation:
 caisse:
   ident: ircec_racl
   rang: 400
-  famille: Indépendants et libéraux
+  famille: independant
+  raison_de_la_famille: >-
+    les artistes-auteurs travaillent en indépendants ; le simulateur les range
+    au privé parce que leur retraite de base est au régime général
   court: Auteurs lyriques
   nom: La complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)
   pour: >-

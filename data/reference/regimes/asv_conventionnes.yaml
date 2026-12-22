@@ -1101,7 +1101,7 @@ servi:
 caisse:
   ident: asv_conventionnes
   rang: 430
-  famille: Indépendants et libéraux
+  famille: independant
   court: ASV des médecins
   nom: Le troisième étage des médecins conventionnés (ASV, CARMF)
   gere_par: CARMF

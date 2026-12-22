@@ -59,7 +59,7 @@ RESULTATS = f"simuler/#{REQUETE}"
 #: chaque page dans son dossier (action 174), les résultats entre le
 #: formulaire vierge et la page Coût.
 ROUTES = ["./", "simuler/", RESULTATS, "cout/", "risque/", "partager/",
-          "saviez-vous/", "caisses/", "cas-types/", "avantages/", "methode/"]
+          "saviez-vous/", "regimes/", "cas-types/", "avantages/", "methode/"]
 
 #: La fenêtre qu'on rétrécit sans changer de page, au large, sur une page qui
 #: pose des schémas de front, d'un écran à l'autre : du bureau à la tablette en
@@ -1210,7 +1210,7 @@ def _affichages() -> tuple:
 
 
 def test_les_onglets_tiennent_sur_une_rangee_au_bureau():
-    """Le 18 novembre 2026, le propriétaire veut voir « Les caisses » au
+    """Le 18 novembre 2026, le propriétaire veut voir « Les régimes de retraite » au
     bandeau (action 193). Ses dix onglets tiennent sur une rangée au bureau :
     sur deux, le bandeau poussait la carte des flux de Coût hors de l'écran."""
     for course in _affichages():

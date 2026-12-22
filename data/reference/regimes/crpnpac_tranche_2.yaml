@@ -399,7 +399,8 @@ cotisation:
 caisse:
   ident: crpnpac_tranche_2
   rang: 480
-  famille: Régimes spéciaux
+  famille: special
+  role: part
   court: Navigants, tranche 2
   nom: La seconde tranche de la retraite des navigants (CRPN)
   gere_par: CRPN

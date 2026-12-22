@@ -486,7 +486,7 @@ cotisation:
 caisse:
   ident: cavp
   rang: 150
-  famille: Indépendants et libéraux
+  famille: independant
   court: Pharmaciens
   nom: La complémentaire des pharmaciens (CAVP)
   pour: Pharmaciens et biologistes libéraux.

@@ -1016,7 +1016,10 @@ cotisation:
 caisse:
   ident: fonctionnaires_pacifique
   rang: 71
-  famille: Fonction publique
+  famille: public
+  raison_de_la_famille: >-
+    ce sont des fonctionnaires ; le simulateur les range outre-mer, avec les
+    autres statuts de leur territoire
   court: Fonctionnaires de Nouvelle-Calédonie
   nom: La caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie (CLR)
   gere_par: CLR

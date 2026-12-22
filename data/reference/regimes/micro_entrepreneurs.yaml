@@ -51,7 +51,8 @@ inventaire:
 caisse:
   ident: micro_entrepreneurs
   rang: 500
-  famille: Indépendants et libéraux
+  famille: independant
+  role: renvoi
   court: Micro-entrepreneurs
   nom: Le régime micro-social des micro-entrepreneurs
   pour: >-

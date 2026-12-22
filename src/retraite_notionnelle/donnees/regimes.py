@@ -11,6 +11,7 @@ from functools import cached_property
 from pathlib import Path
 
 from ..somme import somme_ordonnee
+from .affiliations import FAMILLES_STATUT
 from .axes import en_vigueur_au_jour, famille, tranches_de_l_annee, verifier_les_blocs
 from .chargement import Fiabilite, au_mois, charger_yaml, une_fois_par_instantane
 
@@ -2343,13 +2344,18 @@ CHAMPS_DE_L_INVENTAIRE = ("section", "rang", "nom", "population", "gestionnaire"
                           "couverture", "statuts", "textes", "manque", "raison_hors_champ")
 
 #: Les champs du bloc ``caisse`` d'un fichier de régime : la bulle de la page
-#: « Les caisses », que le calcul ne lit pas (action 196, décision du
+#: « Les régimes de retraite », que le calcul ne lit pas (action 196, décision du
 #: propriétaire du 7 décembre 2026). ``ident`` est l'adresse de la fiche sur la
 #: page, ``rang`` sa place, de dix en dix ; ``textes``, ceux qu'elle cite.
-CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "court", "nom", "gere_par", "pour",
+CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "raison_de_la_famille",
+                       "role", "court", "nom", "gere_par", "pour",
                        "mode", "droits", "calcul", "argent", "reserves",
                        "cotisants_manquent", "effectifs_manquent", "decide", "fait",
                        "sans_rapport", "textes")
+
+#: Ce qu'est une fiche du site qui ne compte pas comme un régime en cours
+#: (``caisse.role``, décrit dans ``_schema.yaml``) ; sans ce champ, un régime.
+ROLES_DE_LA_CAISSE = ("ferme", "renvoi", "part", "prestation")
 
 #: Les interrupteurs d'une période, et ce qu'ils valent quand elle n'en pose
 #: pas. Un interrupteur choisit une règle au lieu de porter un paramètre ; il ne
@@ -2478,6 +2484,10 @@ def fichiers_de_regimes(racine: Path) -> tuple[tuple[Path, dict], ...]:
         if inconnus:
             raise ValueError(
                 f"{chemin.name} : champs inconnus dans `caisse` : {sorted(inconnus)}")
+        for champ, admis in (("famille", FAMILLES_STATUT), ("role", ROLES_DE_LA_CAISSE)):
+            if champ in caisse and caisse[champ] not in admis:
+                raise ValueError(
+                    f"{chemin.name} : `caisse.{champ}` inconnu : {caisse[champ]!r}")
         calcule = ligne.get("couverture") in COUVERTURES_CALCULEES
         if calcule != ("liquidation" in fiche):
             raise ValueError(

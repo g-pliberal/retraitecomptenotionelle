@@ -581,7 +581,7 @@ cotisation:
 caisse:
   ident: cps_saint_pierre_et_miquelon
   rang: 470
-  famille: Outre-mer
+  famille: outre_mer
   court: Saint-Pierre-et-Miquelon
   nom: La retraite de la Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon
   gere_par: CPS

@@ -233,7 +233,7 @@ servi:
 caisse:
   ident: asv_sages_femmes
   rang: 433
-  famille: Indépendants et libéraux
+  famille: independant
   court: PCV des sages-femmes
   nom: Le troisième étage des sages-femmes conventionnées (PCV, CARCDSF)
   gere_par: CARCDSF

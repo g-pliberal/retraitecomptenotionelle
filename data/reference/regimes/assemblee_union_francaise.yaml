@@ -30,7 +30,8 @@ inventaire:
 caisse:
   ident: assemblee_union_francaise
   rang: 491
-  famille: Régimes spéciaux
+  famille: elus
+  role: ferme
   court: Union française
   nom: La caisse de retraite des anciens membres de l'Assemblée de l'Union française
   pour: >-

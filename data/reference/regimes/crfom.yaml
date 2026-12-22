@@ -28,7 +28,8 @@ inventaire:
 caisse:
   ident: crfom
   rang: 77
-  famille: Fonction publique
+  famille: public
+  role: ferme
   court: Fonctionnaires coloniaux
   nom: La caisse de retraites de la France d'outre-mer (CRFOM)
   gere_par: L'État

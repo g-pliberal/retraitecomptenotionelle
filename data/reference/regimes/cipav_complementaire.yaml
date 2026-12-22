@@ -494,7 +494,7 @@ cotisation:
 caisse:
   ident: cipav
   rang: 120
-  famille: Indépendants et libéraux
+  famille: independant
   court: Cipav
   nom: La complémentaire de la Cipav
   pour: >-

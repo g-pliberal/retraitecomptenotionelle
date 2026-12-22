@@ -516,7 +516,7 @@ cotisation:
 caisse:
   ident: ircantec
   rang: 50
-  famille: Fonction publique
+  famille: public
   court: Ircantec
   nom: L'Ircantec
   pour: >-

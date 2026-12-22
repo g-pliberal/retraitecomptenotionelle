@@ -1,7 +1,7 @@
-"""Le bloc ``caisse`` d'un fichier de régime : la bulle de « Les caisses ».
+"""Le bloc ``caisse`` d'un fichier de régime : la bulle de « Les régimes de retraite ».
 
 Décidé par le propriétaire le 7 décembre 2026 (action 196, étude « une fiche
-unique par régime ») : ce que la page « Les caisses » dit d'une caisse s'écrit
+unique par régime ») : ce que la page « Les régimes de retraite » dit d'une caisse s'écrit
 dans le fichier de son régime principal, à côté de ses règles, et non plus dans
 ``moteur/js/pages.js``. Les chiffres de la caisse restent dans leurs tableaux
 annuels ; le calcul ne lit pas ce bloc. La RATP migre la première, en pilote :
@@ -29,7 +29,7 @@ def test_la_ratp_porte_sa_bulle_dans_sa_fiche():
     assert caisse["ident"] == "ratp"
     assert caisse["court"] == "RATP"
     assert caisse["nom"] == "La caisse de la RATP"
-    assert caisse["famille"] == "Régimes spéciaux"
+    assert caisse["famille"] == "special"
     assert caisse["pour"] == "Les agents embauchés avant septembre 2023."
     assert [t["id"] for t in caisse["textes"]] == [
         "LEGIARTI000048031379", "JORFTEXT000047445077"]
@@ -54,6 +54,13 @@ def test_un_champ_inconnu_du_bloc_caisse_est_refuse(tmp_path):
         fichiers_de_regimes(racine)
 
 
+@pytest.mark.parametrize("champ, valeur", [("famille", "Régimes spéciaux"), ("role", "divers")])
+def test_une_famille_ou_un_role_inconnu_est_refuse(tmp_path, champ, valeur):
+    caisse = {"ident": "essai", "rang": 10, "famille": "special", champ: valeur}
+    with pytest.raises(ValueError, match=f"`caisse.{champ}` inconnu"):
+        fichiers_de_regimes(_depot(tmp_path, caisse))
+
+
 def test_les_bulles_se_lisent_dans_les_fiches_rangees_par_rang():
     lues = bulles(DONNEES)
     assert lues["ratp"]["regime"] == "ratp"
@@ -72,7 +79,7 @@ def test_le_paquet_porte_les_bulles():
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_ratp_garde_sa_place_et_son_texte_sur_la_page():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     ordre = re.findall(r'data-vers="caisse-(\w+)"', corps)
     assert ordre.index("sncf") + 1 == ordre.index("ratp") == ordre.index("cnieg") - 1
     ratp = corps[corps.index('id="caisse-ratp"'):corps.index('id="caisse-cnieg"')]
@@ -116,7 +123,7 @@ def test_un_fait_qui_compte_nomme_ses_chiffres():
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_page_remplit_les_codes_des_chiffres():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     fiches = corps[corps.index('id="caisse-cnav"'):]
     assert not re.search(r"\{[a-z_.]+\}", fiches)
     cnracl = corps[corps.index('id="caisse-cnracl"'):corps.index('id="caisse-ircantec"')]

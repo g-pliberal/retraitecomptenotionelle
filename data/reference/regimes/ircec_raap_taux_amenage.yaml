@@ -128,7 +128,11 @@ cotisation:
 caisse:
   ident: ircec_raap_taux_amenage
   rang: 436
-  famille: Indépendants et libéraux
+  famille: independant
+  raison_de_la_famille: >-
+    les artistes-auteurs travaillent en indépendants ; le simulateur les range
+    au privé parce que leur retraite de base est au régime général
+  role: part
   court: RAAP au taux aménagé
   nom: Le RAAP à demi-taux des auteurs du RACD et du RACL (IRCEC)
   gere_par: IRCEC

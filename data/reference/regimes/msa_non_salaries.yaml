@@ -1022,7 +1022,7 @@ servi:
 caisse:
   ident: msa_exploitants
   rang: 220
-  famille: Agriculture
+  famille: agricole
   court: Exploitants
   nom: La MSA, exploitants agricoles
   pour: Agriculteurs, viticulteurs, éleveurs à leur compte.

@@ -40,7 +40,8 @@ inventaire:
 caisse:
   ident: elus_locaux_avant_1992
   rang: 489
-  famille: Régimes spéciaux
+  famille: elus
+  role: ferme
   court: Élus locaux, avant 1992
   nom: Les régimes par rente des élus locaux d'avant 1992
   pour: >-

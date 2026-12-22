@@ -198,7 +198,7 @@ cotisation:
 caisse:
   ident: comedie_francaise
   rang: 340
-  famille: Régimes spéciaux
+  famille: special
   court: Comédie-Française
   nom: La caisse de la Comédie-Française
   pour: Les comédiens et les personnels de la Comédie-Française.

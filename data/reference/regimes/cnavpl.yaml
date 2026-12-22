@@ -626,7 +626,7 @@ cotisation:
 caisse:
   ident: cnavpl
   rang: 90
-  famille: Indépendants et libéraux
+  famille: independant
   court: Libéraux
   nom: Les caisses des professions libérales (CNAVPL)
   pour: >-

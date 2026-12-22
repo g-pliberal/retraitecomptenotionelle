@@ -407,7 +407,8 @@ cotisation:
 caisse:
   ident: seita
   rang: 350
-  famille: Régimes spéciaux
+  famille: special
+  role: ferme
   court: Ex-SEITA
   nom: Le régime du personnel de l'ex-SEITA
   pour: >-

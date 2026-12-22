@@ -36,7 +36,8 @@ inventaire:
 caisse:
   ident: elus_locaux_ircantec
   rang: 25
-  famille: Salariés du privé
+  famille: elus
+  role: renvoi
   court: Élus locaux
   nom: La retraite des élus locaux à l'Ircantec
   gere_par: Ircantec

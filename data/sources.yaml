@@ -1056,9 +1056,8 @@ institutions:
           Ce que ni les Comptes de la Sécurité sociale ni l'enquête de la DREES
           ne comptent, pour la tête des fiches de la page des caisses
           (action 193, 22 décembre 2026). L'en-tête du fichier dit la page de
-          chaque nombre, et lesquels la source arrondit. Le document de
-          l'Agirc-Arrco n'a pas pu être rouvert le jour de la saisie : son
-          nombre de cotisants vient d'un premier relevé.
+          chaque nombre, et lesquels la source arrondit. Le nombre de
+          l'Agirc-Arrco a été relu le 22 décembre 2026.
 
       - id: ircec_rapports_activite
         titre: >-

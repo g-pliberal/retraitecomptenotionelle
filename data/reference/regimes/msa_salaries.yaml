@@ -403,7 +403,7 @@ cotisation:
 caisse:
   ident: msa_salaries
   rang: 240
-  famille: Agriculture
+  famille: agricole
   court: Salariés agricoles
   nom: La MSA, salariés agricoles
   pour: Ouvriers agricoles, salariés des coopératives et du Crédit agricole.

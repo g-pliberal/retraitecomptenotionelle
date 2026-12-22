@@ -119,9 +119,10 @@ export const GROUPES_NAVIGATION = [
   // redisait un dépliant des résultats, et « Sources » est devenue la fin de la
   // page Méthode. Leurs adresses mènent là où leur contenu est allé — voir
   // `ANCIENNES_ROUTES` dans `pages.js`.
-  // « Les caisses » le 17 novembre 2026 (action 193) : comment marche chaque
+  // « Les régimes de retraite » le 17 novembre 2026 (action 193) : comment marche chaque
   // caisse de retraite, pour qui veut comprendre le système avant de le juger.
-  ["Pour vérifier", [["/caisses", "Les caisses"], ["/cas-types", "Carrières types"],
+  // Le nom et l'adresse sont du 22 décembre : la page a une fiche par régime.
+  ["Pour vérifier", [["/regimes", "Les régimes de retraite"], ["/cas-types", "Carrières types"],
     ["/avantages", "Droits non cotisés"], ["/methode", "Méthode et sources"]]],
 ];
 
@@ -616,7 +617,7 @@ export function pied() {
     d'aucune caisse et ne vaut ni relevé de carrière, ni estimation de vos droits.
     Seule votre caisse fait foi
     (<a href="https://www.info-retraite.fr/">info-retraite.fr</a>).
-    Comment marche chaque caisse : <a href="${route("/caisses")}">les caisses</a>.</p></div>
+    Comment marche chaque régime : <a href="${route("/regimes")}">les régimes de retraite</a>.</p></div>
     <div class="colonne"><h2>Modèle ouvert</h2>
     <p>Code et données sur <a href="${DEPOT}">GitHub</a> (code sous licence
     Apache 2.0, infographies et textes sous

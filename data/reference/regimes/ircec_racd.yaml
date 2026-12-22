@@ -181,7 +181,10 @@ cotisation:
 caisse:
   ident: ircec_racd
   rang: 390
-  famille: Indépendants et libéraux
+  famille: independant
+  raison_de_la_famille: >-
+    les artistes-auteurs travaillent en indépendants ; le simulateur les range
+    au privé parce que leur retraite de base est au régime général
   court: Auteurs dramatiques
   nom: La complémentaire des auteurs et compositeurs dramatiques (RACD, IRCEC)
   pour: >-

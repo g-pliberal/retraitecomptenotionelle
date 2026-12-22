@@ -46,7 +46,8 @@ inventaire:
 caisse:
   ident: caisses_locales_alsace_moselle
   rang: 76
-  famille: Fonction publique
+  famille: public
+  role: ferme
   court: Collectivités d'Alsace-Moselle
   nom: Les régimes locaux des collectivités d'Alsace-Moselle
   gere_par: Les collectivités et la Caisse des dépôts

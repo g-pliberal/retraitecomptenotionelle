@@ -352,7 +352,7 @@ cotisation:
 caisse:
   ident: canssm_personnel
   rang: 376
-  famille: Régimes spéciaux
+  famille: special
   court: Personnel de la caisse des mines
   nom: La retraite des statutaires de la caisse des mines (CANSSM)
   gere_par: Caisse des dépôts

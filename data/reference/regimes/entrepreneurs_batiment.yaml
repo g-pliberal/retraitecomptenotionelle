@@ -52,7 +52,8 @@ inventaire:
 caisse:
   ident: entrepreneurs_batiment
   rang: 503
-  famille: Indépendants et libéraux
+  famille: independant
+  role: ferme
   court: Entrepreneurs du bâtiment
   nom: La complémentaire des entrepreneurs du bâtiment et des travaux publics
   pour: >-

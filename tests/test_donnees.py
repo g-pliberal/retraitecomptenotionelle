@@ -828,7 +828,7 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         # projection des décisions 36 à 48 déforme (action 186, chantier 6).
         "comptes_complementaires": "regimes/comptes_complementaires.csv",
         # Les dépenses et les ressources de chaque régime, même classeur, pour
-        # leurs courbes sur la page « Les caisses » (action 193).
+        # leurs courbes sur la page « Les régimes de retraite » (action 193).
         "comptes_regimes": "regimes/comptes_regimes.csv",
         "cotisants_regimes": "regimes/cotisants.csv",
         "retraites_regimes": "regimes/retraites_projetes.csv",

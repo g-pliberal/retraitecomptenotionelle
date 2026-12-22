@@ -424,7 +424,8 @@ cotisation:
 caisse:
   ident: chemins_fer_secondaires
   rang: 484
-  famille: Régimes spéciaux
+  famille: special
+  role: ferme
   court: Chemins de fer secondaires
   nom: Le régime des chemins de fer secondaires et des tramways (loi de 1922)
   gere_par: la Cnav

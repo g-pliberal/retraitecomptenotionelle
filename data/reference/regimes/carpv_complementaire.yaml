@@ -373,7 +373,7 @@ cotisation:
 caisse:
   ident: carpv
   rang: 200
-  famille: Indépendants et libéraux
+  famille: independant
   court: Vétérinaires
   nom: La complémentaire des vétérinaires (CARPV)
   pour: Les vétérinaires non salariés inscrits à l'Ordre.

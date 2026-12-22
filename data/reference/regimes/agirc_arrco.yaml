@@ -140,7 +140,7 @@ servi:
 caisse:
   ident: agirc_arrco
   rang: 20
-  famille: Salariés du privé
+  famille: prive
   court: Agirc-Arrco
   nom: L'Agirc-Arrco
   pour: >-

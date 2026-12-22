@@ -352,7 +352,7 @@ cotisation:
 caisse:
   ident: cnracl
   rang: 40
-  famille: Fonction publique
+  famille: public
   court: CNRACL
   nom: La CNRACL
   pour: Fonctionnaires des mairies, des départements, des régions et des hôpitaux.

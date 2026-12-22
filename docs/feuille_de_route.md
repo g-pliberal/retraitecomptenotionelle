@@ -8469,15 +8469,15 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 22 décembre 2026.** La page « Les caisses » (`caisses/`) a une
-fiche pour chacun des 89 régimes qui servent des pensions, écrite dans le bloc
-`caisse` du régime. En tête de chaque fiche, le dernier effectif observé, avec
-son année et ses sources ; le COR ne dessine plus que les courbes
-(`tests/test_chiffres_observes.py`). Lire `docs/definitions.md` avant d'ajouter
-un chiffre : la mise à jour de fin novembre y est. Reste, dans l'ordre : revoir
-le titre de la page, qui compte des fiches et non des régimes, et ses
-familles ; relire à la source les cotisants de l'Agirc-Arrco ; compléter les
-séries des fiches à une seule année ; ajouter la pension moyenne. Note :
+**Reprise, au 22 décembre 2026.** La page « Les régimes de retraite »
+(`regimes/`) a 89 fiches, écrites dans le bloc `caisse` de chaque régime :
+58 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role`. Chacune
+nomme l'organisme qui la gère, et suit la famille de son statut, sauf raison
+écrite. En tête, le dernier effectif observé, avec son année et ses sources ;
+le COR ne dessine que les courbes. Lire `docs/definitions.md` avant d'ajouter
+une fiche ou un chiffre : la mise à jour de fin novembre y est. Reste, dans
+l'ordre : compléter les séries des fiches à une seule année ; ajouter la pension
+moyenne. Notes : `193/2026-12-22-le-nom-le-compte-et-les-familles.md` et
 `193/2026-12-22-les-chiffres-observes-en-tete.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
@@ -8541,7 +8541,7 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 196. Une fiche par régime : la bulle de « Les caisses » dans le fichier de son régime — `en cours`
 
-**Reprise, au 7 décembre 2026.** Les 46 bulles de « Les caisses »
+**Reprise, au 7 décembre 2026.** Les 46 bulles de la page des régimes
 sont dans les fiches de leur régime, bloc `caisse`. Les erreurs de
 classement du constat du 7 décembre sont corrigées : Urssaf et CFE
 retirées, CANSSM ajoutée, CPRPF, Pacifique, ASV des médecins, la `nature` de chaque

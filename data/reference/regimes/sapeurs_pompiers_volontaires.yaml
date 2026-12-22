@@ -21,7 +21,8 @@ inventaire:
 caisse:
   ident: sapeurs_pompiers_volontaires
   rang: 492
-  famille: Régimes spéciaux
+  famille: special
+  role: prestation
   court: Sapeurs-pompiers volontaires
   nom: La prestation de fidélisation des sapeurs-pompiers volontaires
   pour: >-

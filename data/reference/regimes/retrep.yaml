@@ -46,7 +46,8 @@ inventaire:
 caisse:
   ident: retrep
   rang: 73
-  famille: Fonction publique
+  famille: public
+  role: prestation
   court: Maîtres du privé, départ anticipé
   nom: Le régime temporaire de retraite des maîtres du privé (RETREP)
   gere_par: APC

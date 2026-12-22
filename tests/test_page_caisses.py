@@ -1,4 +1,4 @@
-"""La page « Les caisses » : chaque caisse de retraite, comment elle marche.
+"""La page « Les régimes de retraite » : chaque caisse de retraite, comment elle marche.
 
 Demandée par le propriétaire le 17 novembre 2026 (action 193) : « je veux les
 fonctionnements de chaque caisse », sur la maquette qu'il a validée. La page
@@ -36,9 +36,11 @@ import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
 from retraite_notionnelle.donnees.caisses_du_site import (
-    CAISSES, CCSS, COMPLEMENTAIRES, PROPRES, SANS_CHIFFRES, SECTIONS, lire,
-    retraites_des_organismes)
-from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
+    CAISSES, CCSS, COMPLEMENTAIRES, PROPRES, SANS_CHIFFRES, SECTIONS, bulles, lire,
+    regimes_des_fiches, retraites_des_organismes)
+from retraite_notionnelle.donnees.affiliations import FAMILLES_STATUT, Affiliations
+from retraite_notionnelle.donnees.regimes import (
+    CatalogueRegimes, charger_inventaire, fichiers_de_regimes)
 from retraite_notionnelle.web.site import disponible, module, rendre
 
 DONNEES = Path(__file__).resolve().parents[1] / "data"
@@ -129,8 +131,8 @@ def test_le_paquet_porte_les_caisses(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_page_montre_chaque_caisse_et_son_fonctionnement():
-    titre, corps = rendre("/caisses")
-    assert titre == "Les caisses"
+    titre, corps = rendre("/regimes")
+    assert titre == "Les régimes de retraite"
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     for nom in ("Assurance retraite", "Agirc-Arrco", "CNRACL", "Ircantec", "RAFP",
                 "SNCF", "RATP", "Banque de France", "Mines"):
@@ -160,18 +162,18 @@ def test_la_page_est_au_menu():
     # Le propriétaire veut voir la page : un onglet du bandeau, au groupe
     # « Pour vérifier », et le pied de chaque page y mène aussi.
     g = module("gabarit")
-    assert "/caisses" in g.PAGES
-    assert "/caisses" in [chemin for chemin, _ in g.LIENS]
-    # Le lien est relatif à la page rendue : « caisses/ », « ../caisses/ »,
+    assert "/regimes" in g.PAGES
+    assert "/regimes" in [chemin for chemin, _ in g.LIENS]
+    # Le lien est relatif à la page rendue : « regimes/ », « ../regimes/ »,
     # ou « ./ » sur la page elle-même.
-    assert re.search(r'href="(\.\./caisses/|caisses/|\./)">les caisses</a>', g.pied())
+    assert re.search(r'href="(\.\./regimes/|regimes/|\./)">les régimes de retraite</a>', g.pied())
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_les_caisses_viennent_dans_l_ordre_des_familles():
     # Le régime général d'abord, puis l'Agirc-Arrco : l'ordre de la page, et
     # non celui, alphabétique, des clés du paquet.
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     # Des chiffres dans l'adresse depuis le 8 décembre 2026 (avant_1973).
     ordre = re.findall(r'id="caisse-([a-z0-9_]+)"', corps)
     assert ordre[:2] == ["cnav", "agirc_arrco"]
@@ -209,7 +211,7 @@ def _rangees(corps: str) -> dict[str, str]:
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_de_l_inventaire_est_sur_la_page_avec_son_statut():
     lignes = charger_inventaire(DONNEES)
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _rangees(corps)
     assert list(rangees) == [ligne.code for ligne in lignes]
     for ligne in lignes:
@@ -223,7 +225,7 @@ def test_chaque_regime_que_le_modele_calcule_est_sur_la_page():
     # Le modèle calcule les régimes du catalogue : chacun a sa ligne, marquée
     # calculée, en entier ou en partie. Une fiche qu'on y ajoute paraît sans
     # que personne ne la recopie, et la page qui l'oublierait échoue ici.
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _rangees(corps)
     for regime in CatalogueRegimes(DONNEES):
         assert regime.code in rangees, regime.code
@@ -234,19 +236,20 @@ def test_chaque_regime_que_le_modele_calcule_est_sur_la_page():
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_le_titre_de_la_liste_compte_ce_que_le_modele_calcule():
     lignes = charger_inventaire(DONNEES)
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     entiers = sum(ligne.couverture == "modelise" for ligne in lignes)
     partiels = sum(ligne.couverture == "partiel" for ligne in lignes)
     resume = re.search(r'id="les-regimes".*?<summary>(.*?)</summary>', corps, re.S)
     assert resume, "la liste des régimes n'est pas un dépliant de la page"
     assert _texte(resume.group(1)).strip() == (
-        f"Les {len(lignes)} régimes : {entiers} calculés en entier, {partiels} en partie")
+        f"L'inventaire complet, disparus compris : {len(lignes)} lignes, dont {entiers} "
+        f"calculées en entier et {partiels} en partie")
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_cite_ses_textes_et_les_lie_a_legifrance():
     lignes = charger_inventaire(DONNEES)
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _rangees(corps)
     for ligne in lignes:
         rangee = rangees[ligne.code]
@@ -280,7 +283,7 @@ def test_la_ratp_cite_son_reglement_des_retraites():
     # décembre 2008), sous un titre qui n'est pas le sien. Le règlement des
     # retraites de la RATP est le décret n° 2008-637 du 30 juin 2008 (JORF du
     # 1er juillet 2008, JORFTEXT000019103570).
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangee = _rangees(corps)["ratp"]
     assert "2008-1514" not in rangee
     assert ("décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du "
@@ -293,7 +296,7 @@ def test_la_liste_des_regimes_n_est_qu_a_un_endroit():
     # Méthode la portait : elle y renvoie désormais, sans la redire.
     _, methode = rendre("/methode")
     assert '<table id="inventaire">' not in methode
-    assert re.search(r'href="\.\./caisses/#les-regimes"', methode)
+    assert re.search(r'href="\.\./regimes/#les-regimes"', methode)
 
 
 # -- Les droits non cotisés : chaque dispositif, et ce que le modèle en fait ---
@@ -391,7 +394,7 @@ def test_les_recettes_et_les_depenses_de_chaque_caisse_courent_de_2010_a_2070(ca
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES, *COMPLEMENTAIRES):
         if c.ident in SANS_COTISANTS_PUBLIES:
             continue
@@ -405,7 +408,7 @@ def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_trace_ses_recettes_et_ses_depenses_dans_le_temps():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for c in CAISSES:
         fiche = html.unescape(_fiche(corps, c.ident))
         assert "Recettes et dépenses, de 2010 à 2070" in fiche, c.ident
@@ -431,7 +434,7 @@ def _caisses_du_tableau(corps: str) -> dict[str, str]:
 def test_chaque_caisse_du_referentiel_a_sa_ligne_et_ses_dates():
     referentiel = yaml.safe_load(
         (DONNEES / "reference" / "regimes" / "_gestionnaires.yaml").read_text(encoding="utf-8"))
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _caisses_du_tableau(corps)
     assert set(rangees) == set(referentiel["gestionnaires"])
     # Le RSI, l'organisme : créé en 2006 (ordonnance du 8 décembre 2005),
@@ -510,7 +513,7 @@ def test_chaque_organisme_date_par_ses_textes_a_ses_propres_dates():
     """Les dates de l'organisme, quand le dépôt les a, priment celles de ses
     régimes, et la ligne cite le texte qui le crée ou le supprime ; les
     autres gardent les dates de leurs régimes, et le disent."""
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _caisses_du_tableau(corps)
     for code, creation, fin, texte in DATES_DES_ORGANISMES:
         ligne = rangees[code]
@@ -530,7 +533,7 @@ def test_les_retraites_de_chaque_organisme_viennent_de_la_drees():
     """La démographie des caisses que le COR ne suit pas : les retraités de
     droit direct de l'enquête annuelle de la DREES (``effectifs_retraites.csv``),
     à la dernière année publiée, et à la première."""
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _caisses_du_tableau(corps)
     assert "28 968 en 2024" in rangees["cavimac"]
     assert "30 623 en 2023" in rangees["cavimac"]
@@ -567,7 +570,7 @@ def test_les_sections_de_la_cnavpl_ont_leurs_retraites_et_leurs_cotisants():
     # La Cipav de 2000 : les géomètres viennent d'y entrer (73 252 cotisants).
     cipav = lus["cipav"]
     assert cipav["cotisants"][cipav["annees"].index(2000)] == 73_252
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     rangees = _caisses_du_tableau(corps)
     assert "96 065 en 2025" in rangees["carmf"] and "CNAVPL" in rangees["carmf"]
     assert "131 349 en 2025" in rangees["cipav"]
@@ -631,7 +634,7 @@ def test_les_reserves_de_chaque_caisse_courent_d_annee_en_annee(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_a_reserves_trace_leur_courbe():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for c in CAISSES:
         fiche = _fiche(corps, c.ident)
         # La RAFP n'a que fin 2025, hors des tableaux annuels du COR.
@@ -679,7 +682,7 @@ TEXTES_DES_FICHES = {
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for c in (*CAISSES, *SECTIONS, *CCSS, *PROPRES, *COMPLEMENTAIRES):
         fiche = _fiche(corps, c.ident)
         textes = re.search(r'<p class="caisse-textes">(.*?)</p>', fiche, re.S)
@@ -694,14 +697,13 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # Gilles, 7 décembre 2026 : « Pourquoi je ne vois que 18 points ? » La
     # carte ne montre que les caisses qui ont une fiche ; les 77 organismes
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     fiches = (len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(SANS_CHIFFRES)
               + len(COMPLEMENTAIRES))
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
-    # plus de pastille, et le dit.
+    # plus de pastille.
     assert fiches == 89
-    assert "Tous ont leur fiche" in texte
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent.
@@ -750,10 +752,9 @@ CAISSE_DE_CHAQUE_BULLE = {
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     carte = corps[corps.index('class="carte-des-caisses"'):]
     carte = carte[:carte.index("</div>\n</div>") if "</div>\n</div>" in carte else len(carte)]
-    assert "régimes servent encore des pensions" in re.sub(r"<[^>]+>", " ", corps)
     for ident, caisse in CAISSE_DE_CHAQUE_BULLE.items():
         bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
         bulle = bulle[:bulle.index("</a>")]
@@ -775,13 +776,130 @@ def test_la_carte_montre_tous_les_regimes_qui_servent_encore_des_pensions():
     # du code rural, L. 731-23, est due par ceux qui restent sous le seuil
     # d'affiliation de L. 722-5, et ne verse aucune pension.
     vivants = {l["code"] for l in lignes if l.get("extinction") is None} - {"cotisants_solidarite"}
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     carte = corps[corps.index('class="carte-des-caisses"'):]
     carte = carte[:carte.index('id="caisse-')]
     montres = re.findall(r'data-regime="([a-z0-9_]+)"', carte)
     assert sorted(montres) == sorted(vivants)
-    texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    assert f"{len(vivants)} régimes servent encore des pensions" in texte
+    # Une seule règle de compte (22 décembre 2026) : la page, la liste et le
+    # document comptent les régimes qui ont une fiche, et ce sont ceux-là.
+    assert regimes_des_fiches(DONNEES) == vivants
+
+
+# -- Le nom, le titre et les familles (Gilles, 22 décembre 2026) --------------
+#
+# « D'accord sur les quatre » : la page s'appelle « Les régimes de retraite »,
+# son titre compte des fiches et dit ce qu'elles sont, et chacune se range dans
+# une famille du simulateur (note de décision 0010).
+
+#: Ce que ne sont pas des régimes en cours, relevé fiche à fiche le 8 décembre
+#: 2026, corrigé le 22 : l'ex-SEITA et les chemins de fer secondaires n'ont plus
+#: de cotisant, le personnel de la CANSSM en a encore.
+ROLES = {
+    # Fermés, sans autre avenir que leurs dernières pensions.
+    "ferme": {
+        "assemblee_union_francaise", "seita", "chemins_fer_secondaires", "crfm_mayotte", "crfom",
+        "fonctionnaires_algerie_maroc_tunisie", "ortf", "regies_ferroviaires_outre_mer",
+        "chemin_fer_franco_ethiopien", "crcgmf", "sudac", "cantonniers_etat",
+        "caisses_locales_alsace_moselle", "elus_locaux_avant_1992", "entrepreneurs_batiment"},
+    # Une affiliation : la pension vient d'un autre régime.
+    "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
+               "parlement_europeen"},
+    # Un étage, une section ou un barème d'un autre régime.
+    "part": {
+        "crpnpac_tranche_2", "cps_polynesie_tranche_b", "cprn_section_b",
+        "ircec_raap_taux_amenage", "cancava_avant_1973", "organic_avant_1973",
+        "arrco_cultes", "carcom", "regimes_professionnels_integres"},
+    # Une prestation à côté de la retraite.
+    "prestation": {"sapeurs_pompiers_volontaires", "retrep", "atc_icna"},
+}
+
+#: Les fiches dont la famille n'est celle d'aucun de leurs statuts : les cas que
+#: Gilles a voulus à part, chacun disant sa raison dans son fichier.
+FAMILLES_D_EXCEPTION = {"ircec_raap", "ircec_raap_taux_amenage", "ircec_racd", "ircec_racl",
+                        "fonctionnaires_pacifique"}
+
+
+def _une_ligne(code: str) -> str:
+    return _texte(code).replace("\u00a0", " ").replace("\u202f", " ").strip()
+
+
+def test_chaque_fiche_qui_n_est_pas_un_regime_en_cours_dit_ce_qu_elle_est():
+    lus: dict[str, set] = {}
+    for bulle in bulles(DONNEES).values():
+        lus.setdefault(bulle.get("role"), set()).add(bulle["regime"])
+    en_cours = lus.pop(None)
+    assert lus == ROLES
+    assert len(en_cours) == 58
+
+
+def test_un_regime_ferme_n_a_plus_de_cotisant(caisses):
+    # Le critère du titre : quand la source compte les cotisants, zéro fait un
+    # régime fermé, et un seul cotisant l'exclut.
+    for ident, bulle in bulles(DONNEES).items():
+        cotisants = caisses[ident]["cotisants"]
+        if cotisants is not None and bulle.get("role") in (None, "ferme"):
+            assert (cotisants == 0) == (bulle.get("role") == "ferme"), ident
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
+    _, corps = rendre("/regimes")
+    titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
+        r"<h1>(.*?)</h1>", corps, re.S).group(1)))
+    assert titre == ("89 fiches : 58 régimes, 15 régimes fermés qui versent leurs "
+                     "dernières pensions et 16 fiches annexes.")
+    assert "servent encore des pensions" not in _une_ligne(corps)
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_fiche_nomme_son_gestionnaire_et_son_role():
+    _, corps = rendre("/regimes")
+    phrases = {"ferme": "Régime fermé", "renvoi": "Fiche annexe", "part": "Fiche annexe",
+               "prestation": "Fiche annexe"}
+    for ident, bulle in bulles(DONNEES).items():
+        fiche = _une_ligne(_fiche(corps, ident).split("Qui paie pour qui")[0])
+        assert "Géré par : " in fiche, ident
+        for role, phrase in phrases.items():
+            attendu = phrases.get(bulle.get("role")) == phrase
+            assert (phrase in fiche) == attendu, (ident, role)
+    for ident, caisse in CAISSE_DE_CHAQUE_BULLE.items():
+        fiche = _une_ligne(_fiche(corps, ident).split("Qui paie pour qui")[0])
+        assert caisse in fiche.split("Géré par : ")[1], (ident, fiche)
+    # L'opérateur aussi, comme dans l'inventaire : la Caisse des dépôts.
+    cnracl = _une_ligne(_fiche(corps, "cnracl").split("Qui paie pour qui")[0])
+    assert "gestion confiée à : Caisse des dépôts et consignations" in cnracl
+
+
+def test_chaque_fiche_est_dans_une_famille_de_ses_statuts():
+    affiliations = Affiliations(DONNEES)
+    statuts = {ligne.code: ligne.statuts for ligne in charger_inventaire(DONNEES)}
+    ecarts = set()
+    for bulle in bulles(DONNEES).values():
+        assert bulle["famille"] in FAMILLES_STATUT, bulle["regime"]
+        familles = {affiliations.famille(s) for s in statuts[bulle["regime"]]}
+        if familles and bulle["famille"] not in familles:
+            ecarts.add(bulle["regime"])
+    assert ecarts == FAMILLES_D_EXCEPTION
+    motives = {fiche["code"] for _, fiche in fichiers_de_regimes(DONNEES)
+               if (fiche.get("caisse") or {}).get("raison_de_la_famille")}
+    assert motives == ecarts
+    # Sans statut au simulateur, la population de la fiche décide.
+    familles = {b["regime"]: b["famille"] for b in bulles(DONNEES).values()}
+    for elus in ("parlement_europeen", "elus_locaux_avant_1992", "elus_pacifique",
+                 "assemblee_union_francaise"):
+        assert familles[elus] == "elus", elus
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_carte_range_les_fiches_comme_le_menu_du_simulateur():
+    _, corps = rendre("/regimes")
+    carte = corps[corps.index('class="carte-des-caisses"'):corps.index('id="caisse-')]
+    assert [_une_ligne(t) for t in re.findall(r"<h2>(.*?)</h2>", carte)] == \
+        list(FAMILLES_STATUT.values())
+    # Les fiches suivent l'ordre des bulles.
+    assert re.findall(r'data-vers="caisse-([a-z0-9_]+)"', carte) == \
+        re.findall(r'id="caisse-([a-z0-9_]+)"', corps)
 
 
 # -- Une fiche pour chaque régime (Gilles, 7 décembre 2026) -------------------
@@ -823,7 +941,7 @@ def test_chaque_complementaire_liberale_a_sa_fiche_et_ses_effectifs(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_d_une_complementaire_liberale_dit_ce_qu_elle_sait_et_ce_qui_manque():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for s in SECTIONS:
         fiche = _texte(_fiche(corps, s.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
@@ -897,7 +1015,7 @@ def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_d_un_regime_de_la_commission_des_comptes_dit_sa_source():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for r in CCSS:
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
@@ -921,7 +1039,7 @@ def test_la_fiche_d_un_regime_de_la_commission_des_comptes_dit_sa_source():
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for ident in FERMES:
         fiche = _texte(_fiche(corps, ident)).replace("\u00a0", " ").replace("\u202f", " ")
         assert "aucun cotisant" in fiche, ident
@@ -941,7 +1059,7 @@ def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
 def test_la_bulle_d_un_petit_regime_compte_ses_retraites_un_a_un():
     # 448 retraités à la Comédie-Française, 2 au chemin de fer franco-
     # éthiopien : « 0 k » les effaçait.
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     carte = corps[corps.index('class="carte-des-caisses"'):]
     for ident, effectif in (("comedie_francaise", "448 bénéficiaires"),
                             ("chemin_fer_franco_ethiopien", "2 bénéficiaires"),
@@ -956,7 +1074,7 @@ def test_le_graphique_d_un_petit_regime_compte_en_personnes():
     # Sous mille, en milliers, le chemin de fer franco-éthiopien lisait
     # « 0,0 » trois années de suite : 4, 3 et 2 bénéficiaires en 2023, 2024
     # et 2025 au rapport à la Commission des comptes.
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     fiche = _texte(_fiche(corps, "chemin_fer_franco_ethiopien"))
     assert "Bénéficiaires (personnes)" in fiche
     assert "2023 0 4 2024 0 3 2025 0 2" in fiche
@@ -1056,7 +1174,7 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for r in PROPRES:
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
@@ -1102,7 +1220,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_sans_cotisants_publies_le_dit_et_nomme_la_source_cherchee():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for ident in SANS_COTISANTS_PUBLIES:
         fiche = _fiche(corps, ident)
         fiche = _texte(fiche[:fiche.index('class="caisse-textes"')]).replace("\u00a0", " ").replace("\u202f", " ")
@@ -1152,7 +1270,7 @@ def test_les_complementaires_que_compte_la_drees_ont_leur_fiche(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_d_une_complementaire_dit_ses_cotisants_et_sa_source():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for r in COMPLEMENTAIRES:
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
@@ -1183,7 +1301,7 @@ def test_la_liste_des_organismes_dit_lesquels_sont_des_caisses():
     organismes = referentiel["gestionnaires"]
     caisses = [c for c, o in organismes.items()
                if o.get("nature", "caisse") == "caisse" and not o.get("collectif")]
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corps)))
     assert f"Tous les organismes : {len(organismes)}, dont {len(caisses)} caisses" in texte
     rangees = _caisses_du_tableau(corps)
@@ -1240,7 +1358,7 @@ def test_un_regime_sans_effectif_publie_a_sa_fiche_vide_de_chiffres(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for ident in LIBERAUX_SANS_CHIFFRE:
         brut = _fiche(corps, ident)
         fiche = _texte(brut).replace(" ", " ").replace(" ", " ")
@@ -1293,7 +1411,7 @@ def test_la_caisse_locale_de_nouvelle_caledonie_est_comptee_par_son_gouvernement
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, "fonctionnaires_pacifique"):
         brut = _fiche(corps, ident)
         fiche = _texte(brut).replace("\u00a0", " ").replace("\u202f", " ")
@@ -1345,7 +1463,7 @@ def test_wallis_et_futuna_est_compte_par_l_ieom(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     for ident in (*PRIVE_SANS_CHIFFRE, "wallis_et_futuna"):
         brut = _fiche(corps, ident)
@@ -1418,7 +1536,7 @@ def test_les_parlementaires_sont_comptes_par_leurs_assemblees(caisses):
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
-    _, corps = rendre("/caisses")
+    _, corps = rendre("/regimes")
     net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     tous = (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE, "canssm_personnel",
             "assemblees_parlementaires")

@@ -51,7 +51,7 @@ inventaire:
 caisse:
   ident: ports_autonomes_titulaires
   rang: 483
-  famille: Régimes spéciaux
+  famille: special
   court: Ports autonomes, titulaires
   nom: Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille
   pour: >-

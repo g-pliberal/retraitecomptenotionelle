@@ -215,7 +215,7 @@ cotisation:
 caisse:
   ident: enseignants_prive_additionnel
   rang: 481
-  famille: Régimes spéciaux
+  famille: prive
   court: Maîtres du privé, additionnel
   nom: Le régime additionnel des maîtres du privé sous contrat
   pour: >-

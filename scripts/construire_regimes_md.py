@@ -26,6 +26,7 @@ sys.path.insert(0, str(RACINE / "src"))
 
 from retraite_notionnelle.somme import somme_ordonnee
 from retraite_notionnelle.config import RACINE_DONNEES  # noqa: E402
+from retraite_notionnelle.donnees.caisses_du_site import regimes_des_fiches  # noqa: E402
 from retraite_notionnelle.donnees.regimes import (  # noqa: E402
     charger_gestionnaires, charger_inventaire)
 
@@ -118,14 +119,15 @@ def tableaux(lignes) -> str:
 
 def gestionnaires(lignes) -> str:
     """Les organismes qui gèrent les régimes : ceux des régimes encore en vie —
-    ni éteints, ni fondus dans un autre —, puis ceux qui ont disparu avec les
-    leurs, ou les ont laissés à un autre (action 188)."""
+    qui ont une fiche sur le site —, puis ceux qui ont disparu avec les leurs,
+    ou les ont laissés à un autre (action 188)."""
     organismes = charger_gestionnaires(RACINE_DONNEES)
     gere: dict[str, list] = {code: [] for code in organismes}
     for ligne in lignes:
         for code in ligne.gestionnaires:
             gere[code].append(ligne)
-    vivante = lambda ligne: ligne.extinction is None and ligne.integre_dans is None  # noqa: E731
+    en_fiche = regimes_des_fiches(RACINE_DONNEES)
+    vivante = lambda ligne: ligne.code in en_fiche  # noqa: E731
     vivantes = [ligne for ligne in lignes if vivante(ligne)]
     actifs = [code for code in organismes if any(vivante(l) for l in gere[code])]
     disparus = [code for code in organismes if gere[code] and code not in actifs]
@@ -134,8 +136,8 @@ def gestionnaires(lignes) -> str:
     sans = [ligne.nom for ligne in lignes if not ligne.gestionnaires]
     compte_ = (
         f"**{len(actifs)} gestionnaires** gèrent les {len(vivantes)} lignes de "
-        "l'inventaire encore en vie — ni éteintes, ni fondues dans un autre "
-        f"régime ; {len(deleguent)} d'entre eux confient leur gestion à un autre "
+        "l'inventaire encore en vie, celles qui ont une fiche sur la page « Les "
+        f"régimes de retraite » ; {len(deleguent)} d'entre eux confient leur gestion à un autre "
         f"organisme ({' ; '.join(operateurs)}). {len(disparus)} gestionnaires ont "
         "disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut "
         "nommer un ensemble, les caisses des deux assemblées par exemple. "

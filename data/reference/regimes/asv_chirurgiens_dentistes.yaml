@@ -328,7 +328,7 @@ servi:
 caisse:
   ident: asv_chirurgiens_dentistes
   rang: 432
-  famille: Indépendants et libéraux
+  famille: independant
   court: PCV des dentistes
   nom: Le troisième étage des chirurgiens-dentistes conventionnés (PCV, CARCDSF)
   gere_par: CARCDSF

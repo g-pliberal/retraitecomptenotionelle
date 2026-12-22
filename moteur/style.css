@@ -418,7 +418,7 @@ nav .deplier { display: none; }
 }
 /* Un onglet : une pastille pétrole foncé, en casse normale, de 44 points de
    haut (WCAG 2.5.8). Resserrée le 18 novembre 2026, pour que les dix onglets,
-   « Les caisses » compris, tiennent sur une rangée au bureau. */
+   « Les régimes de retraite » compris, tiennent sur une rangée au bureau. */
 header.bandeau nav a {
   color: var(--bandeau-texte); text-decoration: none;
   font-size: var(--t-petit); font-weight: 600; white-space: nowrap;
@@ -426,6 +426,13 @@ header.bandeau nav a {
   padding: 0 0.5rem; border-radius: var(--rayon-petit);
   background: var(--petrole-fonce); border-bottom: 4px solid transparent;
   transition: color 0.15s, background-color 0.15s;
+}
+/* Le 22 décembre 2026, le nom de la page des régimes s'allonge : au bureau, les
+   libellés perdent un point plutôt que l'étiquette « Pour vérifier ». */
+@media (min-width: 48.01rem) {
+  header.bandeau nav a { font-size: 0.875rem; }
+  nav .groupe.secondaire .etiquette { margin: 0 0.25rem 0 0; padding-left: 0.25rem; }
+  header.bandeau nav, nav .groupe.secondaire { gap: 0.0625rem; }
 }
 header.bandeau nav a:hover { color: var(--or); }
 header.bandeau nav a[aria-current="page"] {

@@ -33,7 +33,7 @@ pytestmark = pytest.mark.skipif(not disponible(),
 #: Les neuf pages en dossier, avec leur titre — l'accueil est la racine.
 DOSSIERS = {
     "simuler": "Simuler", "cout": "Coût", "risque": "Pourquoi changer",
-    "partager": "Partager", "saviez-vous": "Le saviez-vous ?", "caisses": "Les caisses",
+    "partager": "Partager", "saviez-vous": "Le saviez-vous ?", "regimes": "Les régimes de retraite",
     "cas-types": "Carrières types", "avantages": "Droits non cotisés",
     "methode": "Méthode et sources",
 }
@@ -42,7 +42,7 @@ DOSSIERS = {
 TITRE_DE_L_ACCUEIL = "Retraite à comptes notionnels — programme et simulateur"
 
 #: Les pages qui dessinent des tracés, donc deux dessins.
-AVEC_TRACES = ("cout", "avantages", "caisses")
+AVEC_TRACES = ("cout", "avantages", "regimes")
 
 g = module("gabarit")
 

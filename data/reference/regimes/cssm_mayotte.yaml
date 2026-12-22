@@ -1181,7 +1181,7 @@ cotisation:
 caisse:
   ident: cssm_mayotte
   rang: 420
-  famille: Outre-mer
+  famille: outre_mer
   court: Salariés de Mayotte
   nom: La retraite des salariés de Mayotte (CSSM)
   pour: >-

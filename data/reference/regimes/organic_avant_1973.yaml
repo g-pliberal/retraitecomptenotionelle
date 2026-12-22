@@ -234,7 +234,8 @@ cotisation:
 caisse:
   ident: organic_avant_1973
   rang: 502
-  famille: Indépendants et libéraux
+  famille: independant
+  role: part
   court: Commerçants, avant 1973
   nom: Les points des commerçants d'avant 1973
   pour: >-

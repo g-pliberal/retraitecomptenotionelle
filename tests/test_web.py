@@ -579,7 +579,7 @@ def test_le_paquet_contient_les_donnees_du_modele():
             "calibrations", "valeurs_point", "rendements_points", "hypotheses"} <= set(paquet)
     # Le référentiel des organismes, que la page Méthode joint à l'inventaire
     # (action 188) : leur nom, et à qui chacun confie sa gestion ; sa date de
-    # création, son texte et ses retraités, pour la page « Les caisses »
+    # création, son texte et ses retraités, pour la page « Les régimes de retraite »
     # (action 193).
     cnracl = paquet["gestionnaires"]["cnracl"]
     assert cnracl["nom"] == \
@@ -4417,7 +4417,7 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # Gilles a tranché le 8 décembre : « Pas trop de problème avec les mots.
     # Il y a beaucoup de contenu, on garde le contenu. » Le budget suit les
     # fiches, sans repli par famille.
-    "/caisses": (880, 0, 0, 0),
+    "/regimes": (880, 0, 0, 0),
     # Cas types et Données ont gagné, à la revue de septembre 2026, ce qu'un
     # lecteur doit lire AVANT les chiffres : la clé de lecture des grilles et
     # la trajectoire du système actuel pour l'une, le résumé en langage

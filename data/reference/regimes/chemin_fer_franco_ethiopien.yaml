@@ -40,7 +40,8 @@ inventaire:
 caisse:
   ident: chemin_fer_franco_ethiopien
   rang: 370
-  famille: Régimes spéciaux
+  famille: special
+  role: ferme
   court: Chemin de fer franco-éthiopien
   nom: La caisse du chemin de fer franco-éthiopien (CRCFE)
   pour: Les anciens agents français de la ligne Djibouti - Addis-Abeba, et leurs veuves.

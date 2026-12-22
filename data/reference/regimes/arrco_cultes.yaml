@@ -210,7 +210,8 @@ servi:
 caisse:
   ident: arrco_cultes
   rang: 22
-  famille: Salariés du privé
+  famille: special
+  role: part
   court: Cultes, complémentaire
   nom: La retraite complémentaire des cultes (Agirc-Arrco)
   gere_par: Agirc-Arrco

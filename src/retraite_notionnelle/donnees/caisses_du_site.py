@@ -1,4 +1,4 @@
-"""Les caisses de la page « Les caisses » : ce que le site montre de chacune.
+"""Les caisses de la page « Les régimes de retraite » : ce que le site montre de chacune.
 
 Demandée par le propriétaire le 17 novembre 2026 (action 193). Le site montre,
 pour chaque grande caisse de retraite, combien de cotisants paient pour un
@@ -851,10 +851,16 @@ def bulles(racine: Path) -> dict[str, dict]:
             continue
         bulle = {"regime": fiche["code"]}
         for champ, valeur in caisse.items():
-            if champ == "ident":
+            if champ in ("ident", "raison_de_la_famille"):
                 continue
             if champ == "textes":
                 valeur = [[t["reference"], t.get("id")] for t in valeur]
             bulle[NOMS_DU_PORTAGE.get(champ, champ)] = valeur
         lues.append((caisse["rang"], caisse["ident"], bulle))
     return {ident: bulle for _, ident, bulle in sorted(lues, key=lambda l: l[0])}
+
+
+def regimes_des_fiches(racine: Path) -> set[str]:
+    """Les régimes qui ont une fiche sur le site : le seul compte que la page,
+    son inventaire et ``docs/regimes.md`` donnent (22 décembre 2026)."""
+    return {bulle["regime"] for bulle in bulles(racine).values()}

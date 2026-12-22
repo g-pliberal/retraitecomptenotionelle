@@ -119,7 +119,7 @@ cotisation:
 caisse:
   ident: cultes_alsace_moselle
   rang: 72
-  famille: Fonction publique
+  famille: special
   court: Cultes d'Alsace-Moselle
   nom: Les pensions des ministres des cultes d'Alsace-Moselle
   gere_par: L'État

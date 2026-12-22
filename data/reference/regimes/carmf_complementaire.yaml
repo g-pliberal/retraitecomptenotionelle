@@ -886,7 +886,7 @@ cotisation:
 caisse:
   ident: carmf
   rang: 130
-  famille: Indépendants et libéraux
+  famille: independant
   court: Médecins
   nom: La complémentaire des médecins (CARMF)
   pour: Les médecins libéraux, au-dessus de la base commune des libéraux.

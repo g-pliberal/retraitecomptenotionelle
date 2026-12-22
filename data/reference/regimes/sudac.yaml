@@ -35,7 +35,8 @@ inventaire:
 caisse:
   ident: sudac
   rang: 487
-  famille: Régimes spéciaux
+  famille: special
+  role: ferme
   court: Air comprimé de Paris
   nom: Les pensions des anciens agents de la SUDAC
   gere_par: Caisse des dépôts

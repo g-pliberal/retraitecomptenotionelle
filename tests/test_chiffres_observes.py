@@ -70,7 +70,7 @@ def _net(code: str) -> str:
 
 @pytest.fixture(scope="module")
 def corps() -> str:
-    return rendre("/caisses")[1]
+    return rendre("/regimes")[1]
 
 
 @pytest.fixture(scope="module")
@@ -169,6 +169,12 @@ def test_la_fiche_nomme_la_source_de_sa_tete(caisses, fiches):
         suite = _sources(fiche)
         for source in caisses[ident]["sources_de_tete"].values():
             assert noms[source] in suite, (ident, source)
+
+
+@pytest_node
+def test_les_cotisants_de_l_agirc_arrco_disent_leur_date_et_leur_champ(fiches):
+    """« Chiffres clés 2026 », p. 21 : un compte de fin d'année, hors Ircem."""
+    assert "en fin d'année, sans les salariés de particuliers" in _sources(fiches["agirc_arrco"])
 
 
 @pytest_node

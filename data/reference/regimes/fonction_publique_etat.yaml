@@ -393,7 +393,7 @@ cotisation:
 caisse:
   ident: fpe
   rang: 30
-  famille: Fonction publique
+  famille: public
   court: État
   nom: Les fonctionnaires de l'État
   gere_par: le SRE (DGFiP)

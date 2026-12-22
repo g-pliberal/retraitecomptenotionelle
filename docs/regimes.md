@@ -211,20 +211,21 @@ repris par un autre.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**53 gestionnaires** gèrent les 86 lignes de l'inventaire encore en vie — ni éteintes, ni fondues dans un autre régime ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 23 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**57 gestionnaires** gèrent les 89 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
 | Gestionnaire | Géré par | Régimes |
 |---|---|---|
 | Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite | — | Régime général de la Sécurité sociale (Cnav) ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec ; Droits en points d'avant 1973 du régime de base des artisans ; Droits en points d'avant 1973 du régime de base des industriels et commerçants ; Régime micro-social des micro-entrepreneurs ; Caisse des Français de l'étranger et assurance volontaire vieillesse |
-| Mutualité sociale agricole (MSA) | — | Assurances sociales agricoles, salariés (MSA) ; Assurance vieillesse des non-salariés agricoles (MSA) ; Retraite complémentaire obligatoire des non-salariés agricoles ; Cotisants de solidarité agricoles |
+| Mutualité sociale agricole (MSA) | — | Assurances sociales agricoles, salariés (MSA) ; Assurance vieillesse des non-salariés agricoles (MSA) ; Retraite complémentaire obligatoire des non-salariés agricoles |
 | Caisse de sécurité sociale de Mayotte (CSSM) | — | Régime de retraite des salariés de Mayotte (Caisse de sécurité sociale de Mayotte) |
 | Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon | — | Régime de retraite de la Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon |
 | Caisse de prévoyance sociale de la Polynésie française (CPS) | — | Régime de retraite des travailleurs salariés de Polynésie française (CPS) ; Régime de retraite des travailleurs salariés de Polynésie française, tranche B (CPS) |
 | CAFAT, la caisse de sécurité sociale de la Nouvelle-Calédonie | — | Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT) |
 | Caisse des prestations sociales de Wallis-et-Futuna | — | Retraite des salariés de Wallis-et-Futuna |
 | Fédération Agirc-Arrco | — | Retraite complémentaire obligatoire des cultes (Arrco, puis Agirc-Arrco) ; Caisse de retraite complémentaire des ouvriers mineurs (CARCOM) ; Régime unifié Agirc-Arrco |
+| Les institutions des régimes professionnels de salariés, des banques, de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP | — | Régimes professionnels de salariés intégrés à l'Agirc-Arrco |
 | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | Caisse des dépôts et consignations | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques ; Affiliation des élus locaux à l'Ircantec ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec |
 | Caisse de retraite du personnel navigant professionnel de l'aéronautique civile (CRPN) | — | Caisse de retraite du personnel navigant professionnel de l'aéronautique civile, tranche 1 ; Caisse de retraite du personnel navigant, tranche 2 |
 | Institution de retraite complémentaire de l'enseignement et de la création (IRCEC) | — | Régime des artistes-auteurs professionnels (IRCEC) ; RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) ; Régime des auteurs et compositeurs dramatiques (IRCEC) ; Régime des auteurs et compositeurs lyriques (IRCEC) |
@@ -233,7 +234,10 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse nationale de retraites des agents des collectivités locales (CNRACL) | Caisse des dépôts et consignations | Caisse nationale de retraites des agents des collectivités locales |
 | Fonds spécial des pensions des ouvriers des établissements industriels de l'État (FSPOEIE) | Caisse des dépôts et consignations | Fonds spécial des pensions des ouvriers des établissements industriels de l'État |
 | Établissement de retraite additionnelle de la fonction publique (ERAFP) | Caisse des dépôts et consignations | Retraite additionnelle de la fonction publique |
+| Les caisses locales de retraite des collectivités et établissements publics d'Alsace-Moselle | — | Régimes locaux de retraite des collectivités et établissements publics d'Alsace-Moselle |
+| Caisse de retraites de la France d'outre-mer (CRFOM), d'abord Caisse intercoloniale de retraites | — | Caisse intercoloniale de retraites, puis Caisse de retraites de la France d'outre-mer (CRFOM) |
 | La Caisse générale des retraites de l'Algérie, la Caisse marocaine des retraites et la Société de prévoyance des fonctionnaires tunisiens | — | Caisse générale des retraites de l'Algérie, Caisse marocaine des retraites et Société de prévoyance des fonctionnaires tunisiens (pensions garanties) |
+| Caisse de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM) | — | Caisse de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM) |
 | Caisse locale de retraites de Nouvelle-Calédonie (CLR) | — | Caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie |
 | Les caisses de pensions de l'Assemblée nationale et du Sénat | — | Caisses de retraite des anciens députés, des anciens sénateurs et des personnels des assemblées |
 | Caisse de retraite des anciens membres du Conseil économique, social et environnemental | — | Caisse de retraite des anciens membres du Conseil économique, social et environnemental |
@@ -282,13 +286,9 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Association générale des institutions de retraite des cadres (Agirc) | — | Association générale des institutions de retraite des cadres ; Agirc, barème des entreprises créées après 1981 |
 | Association des régimes de retraite complémentaire des salariés (Arrco) | — | Association des régimes de retraite complémentaire des salariés ; Arrco, tranche 2 des non-cadres ; Arrco, tranche 2 des entreprises créées après 1997 |
 | Union nationale des institutions de retraite des salariés (UNIRS) | — | Union nationale des institutions de retraite des salariés |
-| Les institutions des régimes professionnels de salariés, des banques, de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP | — | Régimes professionnels de salariés intégrés à l'Agirc-Arrco |
 | Institution de prévoyance des agents contractuels et temporaires de l'État (IPACTE) | — | Institution de prévoyance des agents contractuels et temporaires de l'État |
 | Institution générale de retraite des agents non titulaires de l'État (IGRANTE) | — | Institution générale de retraite des agents non titulaires de l'État ; IGRANTE, tranche 2 des non-titulaires hors IPACTE |
 | Les caisses communales de retraite et la Caisse intercommunale de retraites | — | Caisses communales de retraite et Caisse intercommunale de retraites |
-| Les caisses locales de retraite des collectivités et établissements publics d'Alsace-Moselle | — | Régimes locaux de retraite des collectivités et établissements publics d'Alsace-Moselle |
-| Caisse de retraites de la France d'outre-mer (CRFOM), d'abord Caisse intercoloniale de retraites | — | Caisse intercoloniale de retraites, puis Caisse de retraites de la France d'outre-mer (CRFOM) |
-| Caisse de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM) | — | Caisse de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM) |
 | Caisse des retraites de l'Imprimerie nationale | — | Caisse des retraites de l'Imprimerie nationale |
 | Crédit foncier de France | — | Régime spécial de retraite du Crédit foncier de France |
 | Chambre de commerce et d'industrie de Paris | — | Régime spécial d'assurance vieillesse du personnel de la chambre de commerce et d'industrie de Paris |

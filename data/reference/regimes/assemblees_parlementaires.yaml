@@ -508,7 +508,7 @@ cotisation:
 caisse:
   ident: assemblees_parlementaires
   rang: 377
-  famille: Régimes spéciaux
+  famille: elus
   court: Parlementaires
   nom: Les caisses de pensions des députés et des sénateurs
   gere_par: leurs assemblées

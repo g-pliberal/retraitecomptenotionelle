@@ -34,7 +34,7 @@ inventaire:
 caisse:
   ident: ratp
   rang: 255
-  famille: Régimes spéciaux
+  famille: special
   court: RATP
   nom: La caisse de la RATP
   pour: Les agents embauchés avant septembre 2023.

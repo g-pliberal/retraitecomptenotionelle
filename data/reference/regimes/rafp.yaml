@@ -136,7 +136,7 @@ cotisation:
 caisse:
   ident: rafp
   rang: 60
-  famille: Fonction publique
+  famille: public
   court: RAFP
   nom: La RAFP
   pour: >-

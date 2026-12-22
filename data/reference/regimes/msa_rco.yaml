@@ -231,7 +231,7 @@ cotisation:
 caisse:
   ident: msa_rco
   rang: 230
-  famille: Agriculture
+  famille: agricole
   court: Exploitants, complémentaire
   nom: La complémentaire des exploitants agricoles (RCO, MSA)
   pour: >-

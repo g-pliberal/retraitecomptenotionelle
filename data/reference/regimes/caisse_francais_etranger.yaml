@@ -69,7 +69,8 @@ inventaire:
 caisse:
   ident: caisse_francais_etranger
   rang: 21
-  famille: Salariés du privé
+  famille: hors_emploi
+  role: renvoi
   court: Français de l'étranger
   nom: L'assurance volontaire vieillesse des Français de l'étranger (CFE)
   gere_par: CFE et Cnav

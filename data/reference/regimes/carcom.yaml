@@ -290,7 +290,8 @@ servi:
 caisse:
   ident: carcom
   rang: 23
-  famille: Salariés du privé
+  famille: special
+  role: part
   court: Mineurs, complémentaire
   nom: La retraite complémentaire des ouvriers mineurs (CARCOM)
   gere_par: Agirc-Arrco

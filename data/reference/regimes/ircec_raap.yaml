@@ -282,7 +282,10 @@ servi:
 caisse:
   ident: ircec_raap
   rang: 380
-  famille: Indépendants et libéraux
+  famille: independant
+  raison_de_la_famille: >-
+    les artistes-auteurs travaillent en indépendants ; le simulateur les range
+    au privé parce que leur retraite de base est au régime général
   court: Artistes-auteurs
   nom: La complémentaire des artistes-auteurs (RAAP, IRCEC)
   pour: >-

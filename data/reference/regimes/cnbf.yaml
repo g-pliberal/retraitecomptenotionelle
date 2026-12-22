@@ -774,7 +774,7 @@ servi:
 caisse:
   ident: cnbf
   rang: 100
-  famille: Indépendants et libéraux
+  famille: independant
   court: Avocats
   nom: La caisse des avocats (CNBF)
   pour: Les avocats, base et complémentaire.

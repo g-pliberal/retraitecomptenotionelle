@@ -303,7 +303,7 @@ cotisation:
 caisse:
   ident: sncf
   rang: 250
-  famille: Régimes spéciaux
+  famille: special
   court: SNCF
   nom: La caisse de la SNCF
   pour: Les cheminots embauchés au statut avant 2020.

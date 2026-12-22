@@ -342,7 +342,7 @@ cotisation:
 caisse:
   ident: cnieg
   rang: 260
-  famille: Régimes spéciaux
+  famille: special
   court: Énergie
   nom: La caisse des industries électriques et gazières (CNIEG)
   pour: Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.

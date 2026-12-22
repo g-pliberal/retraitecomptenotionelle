@@ -530,7 +530,7 @@ cotisation:
 caisse:
   ident: cnav
   rang: 10
-  famille: Salariés du privé
+  famille: prive
   court: Régime général
   nom: L'Assurance retraite (Cnav)
   gere_par: la Cnav

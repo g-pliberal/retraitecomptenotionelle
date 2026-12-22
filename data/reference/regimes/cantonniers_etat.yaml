@@ -40,7 +40,8 @@ inventaire:
 caisse:
   ident: cantonniers_etat
   rang: 79
-  famille: Fonction publique
+  famille: public
+  role: ferme
   court: Cantonniers de l'État
   nom: Les retraites des cantonniers de l'État et les fonds spéciaux
   gere_par: Caisse des dépôts

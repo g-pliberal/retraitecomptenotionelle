@@ -1207,7 +1207,7 @@ cotisation:
 caisse:
   ident: crpcen
   rang: 300
-  famille: Régimes spéciaux
+  famille: special
   court: Notaires
   nom: La caisse des clercs et employés de notaire (CRPCEN)
   pour: Les salariés des études de notaire embauchés avant septembre 2023.

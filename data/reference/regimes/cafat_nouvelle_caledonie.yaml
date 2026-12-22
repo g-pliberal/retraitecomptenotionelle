@@ -417,7 +417,7 @@ cotisation:
 caisse:
   ident: cafat_nouvelle_caledonie
   rang: 410
-  famille: Outre-mer
+  famille: outre_mer
   court: Salariés de Nouvelle-Calédonie
   nom: La retraite des salariés de Nouvelle-Calédonie (CAFAT)
   gere_par: CAFAT

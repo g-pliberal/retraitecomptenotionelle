@@ -564,7 +564,7 @@ cotisation:
 caisse:
   ident: cese_membres
   rang: 488
-  famille: Régimes spéciaux
+  famille: elus
   court: Membres du CESE
   nom: La caisse de retraites des anciens membres du CESE
   pour: >-

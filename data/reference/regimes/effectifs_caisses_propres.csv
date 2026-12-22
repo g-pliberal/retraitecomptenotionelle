@@ -103,9 +103,10 @@
 #      réversions servies seules, aux « Principaux chiffres du régime général
 #      au 31 décembre 2025 » de la Cnav (14 894 844 et 672 606). Aucun compte
 #      de 2024 de même définition n'a été trouvé ;
-#    - Agirc-Arrco, 2024 : « Chiffres clés 2026 », p. 21 du PDF, relevé par le
-#      fil de l'évaluation (/mnt/project-files/notes) ; le site de
-#      l'Agirc-Arrco refuse le conteneur, le nombre n'a pas été relu ici ;
+#    - Agirc-Arrco, 2024 : « Chiffres clés 2026 », p. 21 du PDF (imprimée 19),
+#      relu le 22 décembre 2026 : 11 064 259 hommes et 8 995 476 femmes, en fin
+#      d'année, sans les salariés de particuliers (Ircem) ; la série est rompue
+#      en 2023 ;
 #      les Comptes d'octobre 2025 (p. 237) l'arrondissent à 20 040 000 ;
 #    - CNBF : rapport 2025, p. 49, un tableau en image, au 31 décembre ;
 #      réversions, l'écart de ses deux colonnes de pensionnés. Les Comptes
@@ -201,7 +202,7 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2021,canssm_personnel,72,568,CDC,,,,pensions,31_decembre
 2025,assemblees_parlementaires,,2672,ASSEMBLEES,,,,pensionnes,31_decembre
 2025,regime_general,21901057,14894844,CNAV,,,672606,droit_direct,31_decembre
-2024,agirc_arrco,20059735,,AGIRC_ARRCO,,,,cotisants_seuls,annee
+2024,agirc_arrco,20059735,,AGIRC_ARRCO,,,,cotisants_seuls,31_decembre
 2023,cnbf,76731,16056,CNBF,,,3708,droit_direct,31_decembre
 2024,cnbf,78047,16806,CNBF,,,3997,droit_direct,31_decembre
 2025,cnbf,79638,17599,CNBF,,,4069,droit_direct,31_decembre

@@ -136,7 +136,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 51
+VERSION = 52
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -2623,7 +2623,7 @@ def _inventaire() -> list:
 def _gestionnaires() -> dict:
     """Les organismes qui gèrent les régimes, que la page Méthode joint à
     l'inventaire : leur nom, et à qui chacun confie sa gestion (action 188) ;
-    leurs dates et leurs retraités, pour la page « Les caisses » (action 193)."""
+    leurs dates et leurs retraités, pour la page « Les régimes de retraite » (action 193)."""
     from retraite_notionnelle.donnees.caisses_du_site import retraites_des_organismes
 
     retraites = retraites_des_organismes(DONNEES)
@@ -3086,7 +3086,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "population": _population(),
         "effectifs_retraites": _effectifs_retraites(),
         "effectifs_cotisants": _effectifs_cotisants(),
-        # La page « Les caisses » (action 193) : effectifs, financement,
+        # La page « Les régimes de retraite » (action 193) : effectifs, financement,
         # réserves et point de chaque grande caisse.
         "caisses": caisses_du_site.lire(DONNEES),
         # Le texte de leurs bulles, lu dans le bloc `caisse` de chaque fichier

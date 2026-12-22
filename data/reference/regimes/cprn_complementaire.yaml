@@ -404,7 +404,7 @@ cotisation:
 caisse:
   ident: cprn
   rang: 190
-  famille: Indépendants et libéraux
+  famille: independant
   court: Notaires
   nom: La complémentaire des notaires (CPRN)
   pour: Les notaires libéraux, titulaires d'office ou associés.

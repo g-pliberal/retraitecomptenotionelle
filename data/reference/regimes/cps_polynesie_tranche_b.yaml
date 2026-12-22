@@ -537,7 +537,8 @@ cotisation:
 caisse:
   ident: cps_polynesie_tranche_b
   rang: 450
-  famille: Outre-mer
+  famille: outre_mer
+  role: part
   court: Tranche B de Polynésie
   nom: La retraite des salariés de Polynésie française, tranche B (CPS)
   gere_par: CPS

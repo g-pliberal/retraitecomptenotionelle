@@ -312,13 +312,13 @@ def test_l_inventaire_est_une_table_qui_se_filtre_et_se_trie(contexte):
     Une seule table, chaque ligne portant sa famille et sa couverture en
     ``data-``, un champ de recherche et deux menus devant elle, des en-têtes
     qui sont des boutons de tri. Sans script, elle se lit entière. Elle est
-    sur la page « Les caisses » depuis le 21 novembre 2026, et non plus sur
+    sur la page « Les régimes de retraite » depuis le 21 novembre 2026, et non plus sur
     Méthode : la liste de tous les régimes est la suite des caisses.
     """
     from retraite_notionnelle.config import RACINE_DONNEES
     from retraite_notionnelle.donnees.regimes import charger_inventaire
 
-    corps = rendre("/caisses", {})[1]
+    corps = rendre("/regimes", {})[1]
     lignes = charger_inventaire(RACINE_DONNEES)
     table = re.search(r'<table id="inventaire">.*?</table>', corps, re.S).group(0)
     rangs = re.findall(r'<tr data-famille="([^"]+)" data-couverture="([^"]+)" data-fiabilite="[^"]*" data-code="[^"]+">', table)
@@ -356,13 +356,14 @@ def test_l_inventaire_nomme_le_gestionnaire_de_chaque_regime():
     la table des régimes dit qui gère chacun — la caisse, le service ou le
     fonds —, d'après `data/reference/regimes/_gestionnaires.yaml`, et à qui il
     en confie la gestion quand il ne la fait pas lui-même ; la phrase qui
-    l'ouvre compte les organismes des régimes encore en vie."""
+    l'ouvre compte les organismes des régimes qui ont une fiche."""
     import html
 
     from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.caisses_du_site import regimes_des_fiches
     from retraite_notionnelle.donnees.regimes import charger_gestionnaires, charger_inventaire
 
-    corps = rendre("/caisses", {})[1]
+    corps = rendre("/regimes", {})[1]
     table = re.search(r'<table id="inventaire">.*?</table>', corps, re.S).group(0)
     assert ">Géré par<" in table
     organismes = charger_gestionnaires(RACINE_DONNEES)
@@ -378,10 +379,11 @@ def test_l_inventaire_nomme_le_gestionnaire_de_chaque_regime():
     # La CNRACL confie sa gestion à la Caisse des dépôts.
     assert "gestion confiée à : Caisse des dépôts et consignations" in par_code["cnracl"]
     assert "gestion confiée à" not in par_code["regime_general"]
-    vivantes = [l for l in lignes if l.extinction is None and l.integre_dans is None]
+    # Le même compte que le titre de la page : les lignes qui ont une fiche.
+    vivantes = [l for l in lignes if l.code in regimes_des_fiches(RACINE_DONNEES)]
     actifs = {code for ligne in vivantes for code in ligne.gestionnaires}
     texte = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", corps)).split())
-    assert (f"{len(actifs)} organismes gèrent les {len(vivantes)} régimes encore en vie"
+    assert (f"{len(actifs)} organismes gèrent les {len(vivantes)} lignes qui ont une fiche"
             in texte)
     assert "blob/main/data/reference/regimes/_gestionnaires.yaml" in corps
 
@@ -1602,16 +1604,16 @@ def test_la_navigation_met_l_electeur_d_abord():
     # publier, ce qu'on fait APRÈS avoir lu, et non un cinquième onglet en tête.
     assert pages == [["../", "../simuler/", "./", "../risque/"],
                      ["../partager/", "../saviez-vous/"],
-                     ["../caisses/", "../cas-types/", "../avantages/", "../methode/"]]
+                     ["../regimes/", "../cas-types/", "../avantages/", "../methode/"]]
     libelles = [re.findall(r">([^<]+)</a>", liens) for _, _, liens in groupes]
     assert libelles == [["Programme", "Simuler", "Coût", "Pourquoi changer"],
                         ["Partager", "Le saviez-vous ?"],
-                        ["Les caisses", "Carrières types", "Droits non cotisés",
+                        ["Les régimes de retraite", "Carrières types", "Droits non cotisés",
                          "Méthode et sources"]]
     assert 'href="./" aria-current="page"' in entete
     assert [chemin for chemin, _ in g.LIENS] == [
         "/", "/simuler", "/cout", "/risque", "/partager", "/saviez-vous",
-        "/caisses", "/cas-types", "/avantages", "/methode"]
+        "/regimes", "/cas-types", "/avantages", "/methode"]
     # Le titre de chaque page est le libellé de son onglet : c'est lui que
     # l'onglet du navigateur affiche.
     assert dict(g.LIENS) == TITRES
@@ -1922,8 +1924,8 @@ def test_la_page_risque_range_ses_sections_et_se_relie():
 def test_la_page_donnees_se_lit_comme_une_base():
     """Deux tables filtrables et triables : l'inventaire, croisé par famille,
     couverture et fiabilité, et les séries certifiées, par niveau. L'inventaire
-    est sur la page « Les caisses » depuis le 21 novembre 2026."""
-    caisses = rendre("/caisses", {})[1]
+    est sur la page « Les régimes de retraite » depuis le 21 novembre 2026."""
+    caisses = rendre("/regimes", {})[1]
     corps = rendre("/methode", {})[1]
     inventaire = re.search(r'<table id="inventaire">.*?</table>', caisses, re.S).group(0)
     assert 'id="inventaire-fiabilite"' in caisses and 'data-filtre="fiabilite"' in caisses
@@ -1982,7 +1984,7 @@ INCISES_MAXIMUM = {
     # refuse de trancher à la place du lecteur.
     "/avantages": 3,
     # Écrite le 17 novembre 2026 sans aucune (action 193).
-    "/caisses": 0,
+    "/regimes": 0,
 }
 
 

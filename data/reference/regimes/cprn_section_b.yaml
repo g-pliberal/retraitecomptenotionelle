@@ -106,7 +106,8 @@ cotisation:
 caisse:
   ident: cprn_section_b
   rang: 435
-  famille: Indépendants et libéraux
+  famille: independant
+  role: part
   court: Notaires, section B
   nom: La section B de la complémentaire des notaires (CPRN)
   gere_par: CPRN

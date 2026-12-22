@@ -627,7 +627,7 @@ cotisation:
 caisse:
   ident: enim
   rang: 270
-  famille: Régimes spéciaux
+  famille: special
   court: Marins
   nom: La caisse des marins (ENIM)
   pour: Les marins de commerce et de pêche.

@@ -37,7 +37,8 @@ inventaire:
 caisse:
   ident: fonctionnaires_algerie_maroc_tunisie
   rang: 78
-  famille: Fonction publique
+  famille: public
+  role: ferme
   court: Fonctionnaires d'Afrique du Nord
   nom: Les caisses des fonctionnaires d'Algérie, du Maroc et de Tunisie
   gere_par: L'État

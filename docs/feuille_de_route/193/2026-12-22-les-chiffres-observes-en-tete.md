@@ -34,11 +34,12 @@ qu'il reste inexpliqué. La courbe des clercs s'arrête à l'observé.
   compte la Cour des comptes, part qu'elle donne. Le calcul est de nous. Les Comptes comptent 42 133
   cotisants, la Cour 36 000 : l'écart est écrit, et reste inexpliqué. De même
   pour les retraités de la CNRACL, 9 % de moins aux Comptes qu'à la DREES.
-- Le nombre de cotisants de l'Agirc-Arrco (20 059 735) vient du relevé de
-  l'évaluation : le site de la caisse refusait la connexion ce jour-là. Les Comptes d'octobre 2025 l'arrondissent
-  à 20 040 000.
+- Le nombre de cotisants de l'Agirc-Arrco (20 059 735) a été relu le
+  22 décembre 2026 dans ses « Chiffres clés 2026 » (p. 21 du PDF) : c'est un
+  compte de fin d'année, sans les salariés de particuliers. Les Comptes
+  d'octobre 2025 l'arrondissent à 20 040 000.
 
-**Reste** : relire ce nombre à la source. La mise à jour annuelle est dans
+**Reste** : la mise à jour annuelle est dans
 `docs/definitions.md` ; en décembre, les tests avertissent d'une édition en
 retard, sans bloquer.
 

@@ -389,7 +389,7 @@ cotisation:
 caisse:
   ident: wallis_et_futuna
   rang: 460
-  famille: Outre-mer
+  famille: outre_mer
   court: Salariés de Wallis-et-Futuna
   nom: La retraite des salariés de Wallis-et-Futuna (CPSWF)
   gere_par: CPSWF

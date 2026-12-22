@@ -35,9 +35,10 @@ inventaire:
 caisse:
   ident: elus_pacifique
   rang: 490
-  famille: Régimes spéciaux
+  famille: elus
   court: Élus du Pacifique
   nom: Les retraites des élus de Polynésie française et de Nouvelle-Calédonie
+  gere_par: les assemblées polynésienne et calédonienne, et leurs assureurs
   pour: >-
     Les élus et les membres du gouvernement de la Polynésie française et de
     la Nouvelle-Calédonie, provinces comprises.

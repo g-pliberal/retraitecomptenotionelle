@@ -230,7 +230,8 @@ cotisation:
 caisse:
   ident: cancava_avant_1973
   rang: 501
-  famille: Indépendants et libéraux
+  famille: independant
+  role: part
   court: Artisans, avant 1973
   nom: Les points des artisans d'avant 1973
   pour: >-

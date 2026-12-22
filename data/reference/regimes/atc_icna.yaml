@@ -48,7 +48,8 @@ inventaire:
 caisse:
   ident: atc_icna
   rang: 74
-  famille: Fonction publique
+  famille: public
+  role: prestation
   court: Contrôleurs aériens, allocation
   nom: L'allocation temporaire complémentaire des contrôleurs aériens (ATC-ICNA)
   gere_par: Caisse des dépôts

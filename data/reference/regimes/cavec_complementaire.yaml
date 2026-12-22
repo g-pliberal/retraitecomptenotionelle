@@ -328,7 +328,7 @@ cotisation:
 caisse:
   ident: cavec
   rang: 180
-  famille: Indépendants et libéraux
+  famille: independant
   court: Experts-comptables
   nom: La complémentaire des experts-comptables (CAVEC)
   pour: Experts-comptables et commissaires aux comptes.

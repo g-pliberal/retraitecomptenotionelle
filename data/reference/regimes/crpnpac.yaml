@@ -409,7 +409,7 @@ cotisation:
 caisse:
   ident: crpn
   rang: 310
-  famille: Régimes spéciaux
+  famille: special
   court: Navigants de l'aviation
   nom: La caisse du personnel navigant de l'aviation civile (CRPN)
   pour: >-

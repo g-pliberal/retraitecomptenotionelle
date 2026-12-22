@@ -95,7 +95,7 @@ flowchart LR
   routeur["Routeur<br/>moteur/js/routeur.js, puis<br/>rendre() de pages.js"]
   simuler["Simuler<br/>saisie.js lit et vérifie"]
   agregees["Coût, Carrières types,<br/>Droits non cotisés"]
-  texte["Programme, Pourquoi changer,<br/>Partager, Le saviez-vous ?,<br/>Les caisses, Méthode et sources"]
+  texte["Programme, Pourquoi changer,<br/>Partager, Le saviez-vous ?,<br/>Les régimes de retraite, Méthode et sources"]
   simulateur["Simulateur<br/>simulateur.js, six scénarios"]
   agregats["Tables du coût<br/>agregats.js, lues sans recalcul"]
   ecran["Page affichée<br/>gabarit.js, style.css"]
@@ -155,7 +155,7 @@ rien envoyer.
 | Pourquoi changer | `risque/` | Votre retraite sera-t-elle payée, et ce qu'en sait la recherche. | texte et paquet |
 | Partager | `partager/` | Les chiffres du programme, en cartes à partager en image. | texte et paquet |
 | Le saviez-vous ? | `saviez-vous/` | Des règles du système actuel, chacune avec son texte officiel. | texte et paquet |
-| Les caisses | `caisses/` | Chaque caisse de retraite : qui paie pour qui, comment on y gagne des droits, d'où vient son argent, qui décide. | texte et paquet |
+| Les régimes de retraite | `regimes/` | Chaque régime de retraite et sa caisse : qui paie pour qui, comment on y gagne des droits, d'où vient son argent, qui décide. | texte et paquet |
 | Carrières types | `cas-types/` | La grille des carrières types, génération par génération. | précalculé |
 | Droits non cotisés | `avantages/` | Ce que le système donne sans cotisation, et ce qu'on paie sans rien recevoir. | précalculé |
 | Méthode et sources | `methode/` | Comment le calcul se fait, la fiabilité des séries, les licences. | texte et paquet |

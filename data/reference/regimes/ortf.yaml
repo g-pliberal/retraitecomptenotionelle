@@ -29,7 +29,8 @@ inventaire:
 caisse:
   ident: ortf
   rang: 485
-  famille: Régimes spéciaux
+  famille: special
+  role: ferme
   court: ORTF
   nom: Les retraites des personnels de l'ORTF
   gere_par: l'État et la Cnav

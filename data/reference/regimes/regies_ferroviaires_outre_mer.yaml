@@ -33,7 +33,8 @@ inventaire:
 caisse:
   ident: regies_ferroviaires_outre_mer
   rang: 360
-  famille: Régimes spéciaux
+  famille: special
+  role: ferme
   court: Chemins de fer d'outre-mer
   nom: La caisse des régies ferroviaires d'outre-mer
   gere_par: l'État

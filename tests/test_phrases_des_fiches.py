@@ -1,4 +1,4 @@
-"""Ce que les fiches de « Les caisses » disent, contre leur source.
+"""Ce que les fiches de « Les régimes de retraite » disent, contre leur source.
 
 L'évaluation du 22 décembre 2026 (action 193) a relevé des phrases fausses :
 une réserve jamais relevée s'affichait « Aucune réserve », la CARPV passait
@@ -29,7 +29,7 @@ def caisses() -> dict:
 
 @pytest.fixture(scope="module")
 def corps() -> str:
-    return rendre("/caisses")[1]
+    return rendre("/regimes")[1]
 
 
 def _net(code: str) -> str:

@@ -523,7 +523,7 @@ cotisation:
 caisse:
   ident: cnbf_complementaire
   rang: 110
-  famille: Indépendants et libéraux
+  famille: independant
   court: Avocats, complémentaire
   nom: La complémentaire des avocats (CNBF)
   pour: Tous les avocats, en plus de leur retraite de base, à la même caisse.

@@ -96,7 +96,8 @@ cotisation:
 caisse:
   ident: regimes_professionnels_integres
   rang: 24
-  famille: Salariés du privé
+  famille: prive
+  role: part
   court: Régimes intégrés
   nom: Les régimes professionnels intégrés à l'Agirc-Arrco
   gere_par: Institutions professionnelles

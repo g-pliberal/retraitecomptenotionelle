@@ -413,7 +413,7 @@ cotisation:
 caisse:
   ident: cavimac
   rang: 320
-  famille: Régimes spéciaux
+  famille: special
   court: Cultes
   nom: Le régime des cultes (Cavimac)
   pour: >-

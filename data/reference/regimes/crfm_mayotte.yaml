@@ -35,7 +35,8 @@ inventaire:
 caisse:
   ident: crfm_mayotte
   rang: 75
-  famille: Fonction publique
+  famille: public
+  role: ferme
   court: Fonctionnaires de Mayotte, avant 2011
   nom: La caisse de retraite des fonctionnaires de Mayotte (CRFM)
   gere_par: CRFM

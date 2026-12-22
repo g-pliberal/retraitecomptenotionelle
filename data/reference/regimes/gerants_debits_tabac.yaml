@@ -280,7 +280,7 @@ servi:
 caisse:
   ident: gerants_debits_tabac
   rang: 375
-  famille: Régimes spéciaux
+  famille: independant
   court: Buralistes
   nom: L'allocation viagère des gérants de débits de tabac (RAVGDT)
   pour: >-

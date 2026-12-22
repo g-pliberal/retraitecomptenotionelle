@@ -130,7 +130,7 @@ cotisation:
 caisse:
   ident: rci
   rang: 80
-  famille: Indépendants et libéraux
+  famille: independant
   court: RCI
   nom: La complémentaire des indépendants (RCI)
   pour: >-

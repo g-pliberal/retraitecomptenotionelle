@@ -2625,7 +2625,7 @@ affirmations:
   # ------------------------------------------------------------------------
 
   - id: caisses.rendement_du_point
-    page: /caisses
+    page: /regimes
     extrait: "de pension par an, à vie"
     porte: >-
       ce que rapportent 100 euros cotisés dans une caisse en points, au prix,
@@ -2634,7 +2634,7 @@ affirmations:
     controle: rendement_du_point_des_caisses
 
   - id: caisses.d_ou_viennent_les_chiffres
-    page: /caisses
+    page: /regimes
     extrait: "D'où viennent les chiffres"
     porte: le titre du dépliant de la note des sources
     etat: sans_portee

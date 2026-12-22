@@ -287,7 +287,7 @@ export const DESCRIPTIONS = {
   "/saviez-vous": "Douze règles du système de retraite actuel en une carte "
     + "chacune : les seuils, les cotisations sans droits, la réversion, les "
     + "caisses à part. Chaque carte cite le texte officiel qui la fonde.",
-  "/caisses": "Chaque caisse de retraite, comment elle marche : qui paie pour "
+  "/regimes": "Chaque régime de retraite, comment il marche : qui paie pour "
     + "qui, comment on y gagne des droits, comment la pension se calcule, "
     + "d'où vient son argent et qui décide.",
 };
@@ -299,7 +299,7 @@ export const TITRES = {
   "/risque": "Pourquoi changer",
   "/partager": "Partager",
   "/saviez-vous": "Le saviez-vous ?",
-  "/caisses": "Les caisses",
+  "/regimes": "Les régimes de retraite",
   "/cas-types": "Carrières types",
   "/avantages": "Droits non cotisés",
   "/methode": "Méthode et sources",
@@ -354,8 +354,8 @@ export function rendre(contexte, cheminDemande, parametres = null, largeur = nul
   if (chemin === "/saviez-vous") {
     return [TITRES[chemin], saviezVous()];
   }
-  if (chemin === "/caisses") {
-    return [TITRES[chemin], caissesDeRetraite(contexte)];
+  if (chemin === "/regimes") {
+    return [TITRES[chemin], regimesDeRetraite(contexte)];
   }
   if (chemin in PAGES_AGREGEES) {
     return [TITRES[chemin], refus + agregee(chemin, contexte, regles, requete)];
@@ -3361,9 +3361,9 @@ ${g.tranche(`<div class="paire">
  * l'image porte la référence du texte ; le lien, sous la barre de partage,
  * mène au texte lui-même.
  */
-// -- Les caisses (action 193) -------------------------------------------------
+// -- Les régimes de retraite (action 193) ------------------------------------
 //
-// Chaque grande caisse de retraite, comment elle marche : demandée par le
+// Chaque régime, sa caisse, et comment il marche : demandée par le
 // propriétaire le 17 novembre 2026, sur la maquette qu'il a validée. Les
 // chiffres viennent du paquet (`paquet.caisses`, fabriqué par
 // `donnees/caisses_du_site.py`) : derniers effectifs observés, financement de
@@ -3621,7 +3621,8 @@ const SOURCES_DE_TETE = {
   cotisants: {
     CCSS: "aux Comptes de la Sécurité sociale",
     CNAV: "salariés et indépendants, à l'annexe 1 du PLFSS 2027",
-    AGIRC_ARRCO: "aux chiffres 2026 de l'Agirc-Arrco",
+    AGIRC_ARRCO: "aux chiffres 2026 de l'Agirc-Arrco, en fin d'année, sans les "
+      + "salariés de particuliers",
     CNBF: "au rapport 2025 de la CNBF, le 31 décembre",
     CRPN: "nombre arrondi, au rapport de la Cour des comptes de décembre 2025",
     ERAFP: "agents qui ont cotisé, nombre arrondi, au rapport 2025 de l'ERAFP",
@@ -3825,7 +3826,29 @@ const PAS_ENCORE_RELEVE = {
     + "ne les publie pas pour ce régime.",
 };
 
-function ficheDeLaCaisse(ident, c, t) {
+/**
+ * Ce qu'est une fiche qui ne décrit pas un régime en cours (`role`, au bloc
+ * `caisse` du régime) : le titre de la page en fait le compte.
+ */
+const ROLES_DES_FICHES = {
+  ferme: "Régime fermé, qui verse ses dernières pensions.",
+  renvoi: "Fiche annexe : une affiliation, dont la pension vient d'un autre régime.",
+  part: "Fiche annexe : une part d'un autre régime.",
+  prestation: "Fiche annexe : une prestation voisine de la retraite.",
+};
+
+/** Le nom de chaque organisme, et de celui à qui il confie sa gestion. */
+function organismesEnClair(codes, gestionnaires) {
+  const nomDe = (code) => gestionnaires[code]?.nom ?? code;
+  return (codes || []).map((code) => {
+    const operateur = gestionnaires[code]?.operateur;
+    return operateur
+      ? `${nomDe(code)}, gestion confiée à : ${nomDe(operateur)}`
+      : nomDe(code);
+  }).join(" ; ");
+}
+
+function ficheDeLaCaisse(ident, c, t, gerePar) {
   // Une réserve absente des données n'est pas une réserve nulle (22 décembre
   // 2026) : « Aucune » ne se dit que d'un montant publié à zéro. Un régime qui
   // verse au pot d'un plus grand dit les réserves de celui-ci.
@@ -3841,6 +3864,8 @@ function ficheDeLaCaisse(ident, c, t) {
   const question = (rang, titre, corps) => `<div class="caisse-question">`
     + `<h3><span>${rang}</span>${titre}</h3>${corps}</div>`;
   return g.depliant(t.nom, `<p class="caisse-pour">${t.pour}</p>`
+    + `<p class="caisse-note">Géré par : ${echapper(gerePar)}.`
+    + `${t.role ? ` ${ROLES_DES_FICHES[t.role]}` : ""}</p>`
     + question(1, "Qui paie pour qui ?", personnagesDeLaCaisse(ident, c, t))
     + question(2, "Comment on gagne des droits",
       `<p class="caisse-mode">Compte en <b>${t.mode}</b></p><p>${t.droits}</p>`)
@@ -3887,15 +3912,17 @@ function caisseDuRegime(code, inventaire, gestionnaires) {
   return noms.join(" et ");
 }
 
-function caissesDeRetraite(contexte) {
+function regimesDeRetraite(contexte) {
   const donnees = contexte.paquet.caisses;
   const TEXTE = textesDesCaisses(contexte.paquet);
-  // L'ordre de la page est celui du texte, par famille, et non celui du
-  // paquet, dont les clés sont rangées par ordre alphabétique.
-  const idents = Object.keys(TEXTE).filter((ident) => ident in donnees);
+  const gestionnaires = contexte.paquet.gestionnaires || {};
+  // Les familles sont celles du menu du simulateur, dans son ordre (22 décembre
+  // 2026) ; dans chacune, l'ordre du texte, et non celui, alphabétique, du paquet.
+  const familles = Object.keys(FAMILLES_STATUT);
+  const idents = familles.flatMap((famille) => Object.keys(TEXTE)
+    .filter((ident) => ident in donnees && TEXTE[ident].famille === famille));
   // Un régime sans effectif publié a sa bulle, à la plus petite taille.
   const plusGrande = Math.max(...idents.map((ident) => donnees[ident].retraites || 0));
-  const familles = [...new Set(idents.map((ident) => TEXTE[ident].famille))];
   const carte = familles.map((famille) => {
     const bulles = idents.filter((ident) => TEXTE[ident].famille === famille)
       .map((ident) => {
@@ -3907,15 +3934,16 @@ function caissesDeRetraite(contexte) {
             : g.nombre(c.retraites, 0);
         return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
-          + `href="${g.lien("/caisses", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
+          + `href="${g.lien("/regimes", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
           + `data-regime="${TEXTE[ident].regime}">`
           + `${TEXTE[ident].court}<small>${effectif === null ? "effectifs ?"
             : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
           + `<small class="gere-par">géré par ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
-              contexte.paquet.gestionnaires || {}))}</small></a></li>`;
+              gestionnaires))}</small></a></li>`;
       }).join("");
-    return `<div class="famille-de-caisses"><h2>${famille}</h2><ul class="bulles">${bulles}</ul></div>`;
+    return bulles && `<div class="famille-de-caisses"><h2>${FAMILLES_STATUT[famille]}</h2>`
+      + `<ul class="bulles">${bulles}</ul></div>`;
   }).join("");
   // Les régimes qui servent encore des pensions et n'ont pas de fiche
   // (Gilles, 7 décembre 2026) : chacun en pastille, par famille de
@@ -3933,7 +3961,7 @@ function caissesDeRetraite(contexte) {
       const court = l.nom.split(" (")[0];
       const nom = autres.filter((a) => a.nom.split(" (")[0] === court).length > 1 ? l.nom : court;
       const caisse = caisseDuRegime(l.code, inventaire, contexte.paquet.gestionnaires || {});
-      return `<li><a class="pastille-regime" href="${g.lien("/caisses", "les-regimes")}" `
+      return `<li><a class="pastille-regime" href="${g.lien("/regimes", "les-regimes")}" `
         + `data-vers="les-regimes" data-regime="${l.code}">${echapper(nom)}`
         + (caisse ? `<small class="gere-par">géré par ${echapper(caisse)}</small>` : "")
         + "</a></li>";
@@ -3948,29 +3976,32 @@ function caissesDeRetraite(contexte) {
     + g.depliant(`Les ${autres.length} autres, sans fiche`, pastilles, "autres-regimes")
     + "</div>" : "";
 
+  // Le titre compte des fiches et dit ce qu'elles sont (Gilles, 22 décembre
+  // 2026) : toutes ne décrivent pas un régime en cours.
+  const fermes = idents.filter((ident) => TEXTE[ident].role === "ferme").length;
+  const annexes = idents.filter((ident) => TEXTE[ident].role).length - fermes;
   const tete = g.affiche(
-    "Les caisses",
-    `${vivants.length} régimes servent encore des pensions. `
-    + "<span class=\"cle-texte\">Chacun ses règles.</span>",
-    (autres.length
-      ? `Les ${idents.length} régimes qui ont une fiche sont en `
-        + "bulle, à la taille de leurs retraités : touchez-en une. "
-        + `Les ${autres.length} autres, en pastille, mènent à la liste des `
-        + "régimes ; les "
-      : "Tous ont leur fiche, en bulle, à la taille de leurs retraités : "
-        + "touchez-en une ; les ")
-    + `${Object.keys(contexte.paquet.gestionnaires || {}).length} organismes, `
-    + "anciens compris, à "
-    + `<a href="${g.lien("/caisses", "toutes-les-caisses-depliant")}" `
-    + 'data-vers="toutes-les-caisses-depliant">la liste de tous les organismes</a>, '
-    + "plus bas.",
+    "Les régimes de retraite",
+    `${idents.length} fiches : <span class="cle-texte">${idents.length - fermes - annexes} `
+    + `régimes</span>, ${fermes} régimes fermés qui versent leurs dernières pensions et `
+    + `${annexes} fiches annexes.`,
+    "Chaque bulle a la taille de ses retraités : touchez-en une. "
+    + "Une fiche annexe décrit une part, un renvoi ou une prestation. "
+    + (autres.length ? `Les ${autres.length} régimes sans fiche, en pastille, `
+      + "mènent à l'inventaire. " : "")
+    + `<a href="${g.lien("/regimes", "toutes-les-caisses-depliant")}" `
+    + 'data-vers="toutes-les-caisses-depliant">Les '
+    + `${Object.keys(gestionnaires).length} organismes</a>, plus bas.`,
   );
-  const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident], TEXTE[ident])).join("\n");
+  const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident],
+    TEXTE[ident], TEXTE[ident].gerePar || organismesEnClair(
+      (inventaire.find((l) => l.code === TEXTE[ident].regime) || {}).gestionnaires,
+      gestionnaires))).join("\n");
   // Tous les régimes que les fiches recensent, et ce que le modèle en calcule :
   // la liste est fabriquée depuis l'inventaire du paquet, jamais recopiée.
   const regimes = inventaireSection(contexte.paquet.inventaire,
-    contexte.simulateur().catalogue, contexte.paquet.gestionnaires);
-  const toutes = toutesLesCaisses(contexte.paquet.inventaire, contexte.paquet.gestionnaires);
+    contexte.simulateur().catalogue, gestionnaires, enBulle);
+  const toutes = toutesLesCaisses(contexte.paquet.inventaire, gestionnaires);
   return `
 ${tete}
 
@@ -16711,21 +16742,15 @@ function periodeInventaire(creation, fermeture, extinction) {
  * `gestionnaires` est le référentiel des organismes (`_gestionnaires.yaml`,
  * action 188) : chaque ligne n'en porte que les codes, la colonne « Géré par »
  * en écrit le nom, et celui de l'organisme à qui il confie sa gestion.
+ * `enFiche` porte les codes des régimes qui ont une fiche sur la page.
  */
-function inventaireSection(lignes, catalogue, gestionnaires = {}) {
+function inventaireSection(lignes, catalogue, gestionnaires, enFiche) {
   const fiabilites = new Map();
   for (const regime of catalogue) {
     fiabilites.set(regime.code, nomFiabilite(regime.fiabilite));
   }
-  const nomDe = (code) => gestionnaires[code]?.nom ?? code;
-  const gerePar = (codes) => (codes || []).map((code) => {
-    const operateur = gestionnaires[code]?.operateur;
-    return operateur
-      ? `${nomDe(code)} — gestion confiée à : ${nomDe(operateur)}`
-      : nomDe(code);
-  }).join(" ; ");
-  const vivantes = lignes.filter(
-    (l) => (l.extinction ?? null) === null && (l.integre_dans ?? null) === null);
+  // Le même compte que le titre de la page : les lignes qui ont une fiche.
+  const vivantes = lignes.filter((l) => enFiche.has(l.code));
   const organismesVivants = new Set(vivantes.flatMap((l) => l.gestionnaires || []));
   const comptes = {};
   for (const [cle] of COUVERTURES_INVENTAIRE) {
@@ -16744,7 +16769,7 @@ function inventaireSection(lignes, catalogue, gestionnaires = {}) {
   for (const ligne of lignes) {
     corps.push([
       echapper(ligne.nom),
-      cellule(gerePar(ligne.gestionnaires)),
+      cellule(organismesEnClair(ligne.gestionnaires, gestionnaires)),
       echapper(FAMILLES_INVENTAIRE[ligne.famille]),
       echapper(lecture[ligne.couverture]),
       cellule(g.fiabiliteEnClair(fiabilites.get(ligne.code) ?? "")),
@@ -16792,8 +16817,8 @@ function inventaireSection(lignes, catalogue, gestionnaires = {}) {
     true,
     "inventaire",
   );
-  const titre = `Les ${lignes.length} régimes : ${comptes.modelise} calculés en entier, `
-    + `${comptes.partiel} en partie`;
+  const titre = `L'inventaire complet, disparus compris : ${lignes.length} lignes, dont `
+    + `${comptes.modelise} calculées en entier et ${comptes.partiel} en partie`;
   return g.depliant(titre, `
 <p>Tous les régimes de retraite obligatoires, actuels et disparus : ${phrase}.
 Cette liste est fabriquée depuis les fiches du modèle
@@ -16806,7 +16831,7 @@ les régimes qui l'accueillent. Chaque ligne cite ses textes, liés à Légifran
 quand ils y sont. « Géré par » nomme
 <a href="${g.DEPOT}/blob/main/data/reference/regimes/_gestionnaires.yaml">l'organisme</a>
 qui le gère, ou l'a géré en dernier : ${organismesVivants.size} organismes
-gèrent les ${vivantes.length} régimes encore en vie. Cherchez, filtrez, ou triez en cliquant un en-tête.</p>
+gèrent les ${vivantes.length} lignes qui ont une fiche. Cherchez, filtrez, ou triez en cliquant un en-tête.</p>
 ${filtres}
 ${table}`, "les-regimes");
 }
@@ -17026,7 +17051,7 @@ function methodeSources(contexte) {
     ) + g.fiche(
       "Régimes recensés", String(inventaire),
       `dont ${simulateur.catalogue.taille} calculés, `
-      + `<a href="${g.lien("/caisses", "les-regimes")}">un par un</a>`,
+      + `<a href="${g.lien("/regimes", "les-regimes")}">un par un</a>`,
     ) + g.fiche(
       "Institutions citées", institutions,
       "INSEE, COR, DREES, Cnav, Légifrance…",
@@ -17046,7 +17071,7 @@ robustes encore.</div>`;
     ) + g.fiche(
       "Régimes recensés", String(inventaire),
       `dont ${simulateur.catalogue.taille} calculés, `
-      + `<a href="${g.lien("/caisses", "les-regimes")}">un par un</a>`,
+      + `<a href="${g.lien("/regimes", "les-regimes")}">un par un</a>`,
     ) + g.fiche(
       "Institutions citées", institutions,
       "INSEE, COR, DREES, Cnav, Légifrance…",
@@ -17350,7 +17375,7 @@ function programmePourquoi(contexte) {
   const inventaire = (contexte.paquet.inventaire || []).length;
   return `
 <p>La retraite française ? Un empilement de régimes, plus qu'un système.
-Ce site en <a href="${g.lien("/caisses", "les-regimes")}">recense ${inventaire}</a>, actuels et
+Ce site en <a href="${g.lien("/regimes", "les-regimes")}">recense ${inventaire}</a>, actuels et
 disparus, et en calcule ${regimes}. Chacun a son âge de départ, son assiette, son
 taux, sa durée exigée et son minimum.</p>
 <ul class="serree">

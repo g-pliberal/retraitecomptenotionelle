@@ -2234,7 +2234,7 @@ def source_comptes_complementaires() -> dict[tuple, float]:
 
 
 #: Les deux blocs du compte d'une caisse en milliards d'euros de 2023, et leur
-#: poste : ce que la page « Les caisses » trace d'année en année (action 193).
+#: poste : ce que la page « Les régimes de retraite » trace d'année en année (action 193).
 POSTES_COMPTES_EUROS: dict[str, str] = {
     "Dépenses totales en milliards d'euros 2023": "depenses",
     "Ressources totales en milliards d'euros 2023": "ressources",
@@ -8193,7 +8193,7 @@ CERTIFICATIONS = (
             "#",
             "# À QUOI CETTE SÉRIE SERT",
             "# ------------------------",
-            "# À la page « Les caisses » (action 193) : ce que chaque caisse",
+            "# À la page « Les régimes de retraite » (action 193) : ce que chaque caisse",
             "# encaisse et dépense, d'année en année. comptes_complementaires.csv",
             "# en porte la part de PIB, pour les complémentaires seules.",
             "#",

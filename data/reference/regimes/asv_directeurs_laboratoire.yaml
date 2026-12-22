@@ -371,7 +371,7 @@ servi:
 caisse:
   ident: asv_directeurs_laboratoire
   rang: 434
-  famille: Indépendants et libéraux
+  famille: independant
   court: PCV des biologistes
   nom: Le troisième étage des directeurs de laboratoire conventionnés (PCV, CAVP)
   gere_par: CAVP
