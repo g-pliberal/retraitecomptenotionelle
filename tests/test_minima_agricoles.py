@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pytest
 
-from retraite_notionnelle.types_du_pont.carriere import Metier
+from retraite_notionnelle.types_du_pont.carriere import LigneRelevee, Metier
 from retraite_notionnelle.donnees.chargement import Fiabilite
 from retraite_notionnelle.types_du_pont.droit import PensionRegime
 
@@ -320,6 +320,47 @@ def test_une_carriere_complete_de_chef_partie_en_2022_touche_la_garantie_publiee
     assert math.floor(_cible(simulateur, carriere) / 12 * 100 + 1e-6) / 100 == 1067.91
     agricoles = pensions["msa_non_salaries"] + pensions["msa_rco"]
     assert agricoles / 12 == pytest.approx(1067.91, abs=0.02)
+
+
+def test_une_carriere_complete_de_chef_partie_en_2026_touche_la_garantie_publiee(simulateur):
+    """La MSA écrit « une garantie de retraite minimale portée à 1214,40 € par
+    mois au 1er janvier 2026 » : quarante-six ans de chef à faible revenu, parti
+    à 66 ans au taux plein, ses deux pensions agricoles la valent, à un demi-point
+    près."""
+    carriere = _chef(simulateur, 1960, 66)
+    assert carriere.annee_liquidation == 2026
+    _, avantages, pensions = _resultat(simulateur, carriere)
+    assert "complement_differentiel_rco" in avantages
+    agricoles = pensions["msa_non_salaries"] + pensions["msa_rco"]
+    assert agricoles / 12 == pytest.approx(1214.40, abs=0.02)
+
+
+@pytest.mark.parametrize("trimestres_de_2008, complement", [
+    (1, None),
+    # (85 % × 1 820 × 9,4201 € − 10 847,22 €) × 70 / 167 − 822,83 €.
+    (2, (0.85 * 1820 * 9.4201 - 10847.22) * 70 / 167 - 822.83),
+])
+def test_le_complement_de_2026_veut_dix_sept_annees_et_demie_de_chef(
+        simulateur, trimestres_de_2008, complement):
+    """D. 732-166-1, II : « dix-sept années et demie d'assurance accomplies en
+    qualité de chef d'exploitation », soixante-dix trimestres. Chef de 2009 à
+    2025, soixante-huit trimestres, et une fin d'année 2008 : à soixante-neuf,
+    rien ; à soixante-dix, le complément de D. 732-166-4, « CD = (P × 1 820 ×
+    SMICnet-PMRmax) x DCE/DR-(N x vpRCO) », arrondi au point (0,3954 €)."""
+    releve = [LigneRelevee(2008, "exploitant_agricole", 750.0 * trimestres_de_2008,
+                           trimestres_de_2008)]
+    releve += [LigneRelevee(annee, "exploitant_agricole", 3000.0, 4)
+               for annee in range(2009, 2026)]
+    carriere = simulateur.carriere_releve(
+        annee_naissance=1958, sexe="H", age_liquidation=67.9, jour_naissance=15,
+        releve=releve)
+    _, avantages, _ = _resultat(simulateur, carriere)
+    if complement is None:
+        assert "pension_majoree_reference" in avantages
+        assert "complement_differentiel_rco" not in avantages
+    else:
+        assert avantages["complement_differentiel_rco"].montant == pytest.approx(
+            complement, abs=0.3954)
 
 
 # -- le scénario 1 --------------------------------------------------------------

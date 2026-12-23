@@ -99,6 +99,23 @@ def test_les_coefficients_de_l_agirc_arrco_sont_ceux_de_l_age_revolu(simulateur)
     assert not _regle(simulateur, FICHE_DU_VERSEMENT_AGIRC_ARRCO, "2003-12-01")["existe"]
 
 
+@pytest.mark.parametrize("annee, coefficients", [
+    (2024, {50: 41.6, 60: 31.3, 62: 29.2, 65: 26.2, 67: 24.2}),
+    (2025, {50: 41.7, 55: 36.6, 60: 31.4, 62: 29.4, 65: 26.3, 67: 24.3}),
+])
+def test_les_tables_de_2024_et_de_2025_sont_celles_des_circulaires(
+        simulateur, annee, coefficients):
+    """Circulaires Agirc-Arrco n° 2023-15-DRJ et n° 2024-15-DRJ, colonne des
+    droits directs ; le seuil est l'équivalent de cent points, compris (accord
+    du 17 novembre 2017, article 107)."""
+    for jour in (f"{annee}-01-01", f"{annee}-12-01"):
+        regle = _regle(simulateur, FICHE_DU_VERSEMENT_AGIRC_ARRCO, jour)
+        (allocation,) = regle["allocations"]
+        assert (allocation["seuil_points"], allocation["seuil_compris"]) == (100, True)
+        assert {age: completer.coefficient_du_versement(regle, float(age))[0]
+                for age in coefficients} == coefficients
+
+
 def test_le_seuil_de_l_ircantec_a_change_deux_fois(simulateur):
     """Arrêté du 30 décembre 1970, article 25 : moins de 500 points jusqu'en 1975,
     moins de 100 jusqu'en septembre 2008, moins de 300 depuis."""
@@ -249,6 +266,18 @@ def test_l_agirc_arrco_compare_l_allocation_a_cent_points(simulateur):
                                               (1979, "salarie_prive_non_cadre", 6000.0)])
     assert grande["arrco"].montant > 128.41
     assert grande["arrco"].capital is None
+
+
+@pytest.mark.parametrize("naissance, coefficient", [(1962, 29.2), (1963, 29.4)])
+def test_le_capital_agirc_arrco_suit_la_table_de_l_annee_du_depart(
+        simulateur, naissance, coefficient):
+    """Partie à 62 ans en 2024, puis en 2025, pour une seule année cotisée :
+    l'allocation annuelle, sous cent points, par le coefficient de 62 ans de
+    la table de l'année."""
+    arrco = _pensions(simulateur, naissance, 62,
+                      [(1984, "salarie_prive_non_cadre", 2000.0)])["arrco"]
+    assert 0 < arrco.montant < 100 * 1.4159
+    assert arrco.capital == pytest.approx(coefficient * arrco.montant)
 
 
 def test_l_ircantec_verse_les_points_au_salaire_de_reference_d_avant(simulateur):

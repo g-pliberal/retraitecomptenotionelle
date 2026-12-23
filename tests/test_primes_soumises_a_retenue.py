@@ -314,6 +314,20 @@ def test_dix_sept_ans_de_sapeur_pompier_depuis_2011_quinze_avant(simulateur):
     assert f"+ prime de 19.00% × {(16 + 1 / 12) / (38 + 1 / 12):.4f})" in pension.detail
 
 
+def test_depuis_2025_dix_sept_ans_de_sapeur_pompier_ouvrent_la_majoration(simulateur):
+    """Décret n° 2003-1306, article 18, depuis le 2 janvier 2025 : né le
+    15 janvier 1968, parti en février 2025. Sapeur-pompier depuis ses quarante
+    ans, dix-sept ans et un mois de services : la majoration, au prorata de ses
+    trente-cinq ans et un mois ; depuis ses quarante et un ans, seize ans et un
+    mois : rien."""
+    def detail(debut: float) -> str:
+        metiers = [Metier(SEDENTAIRE, 22.0, 1.0), Metier(POMPIER, debut, 1.0)]
+        return _pension(simulateur, _parcours(simulateur, metiers, 1968, 57.0),
+                        "cnracl")[1].detail
+    assert f"+ prime de 25.00% × {(17 + 1 / 12) / (35 + 1 / 12):.4f})" in detail(40.0)
+    assert "prime" not in detail(41.0)
+
+
 def test_les_droits_acquis_a_la_bascule_gardent_la_majoration(simulateur):
     """La loi diffère la jouissance de la majoration jusqu'à l'âge de la
     catégorie active ; elle ne la retire pas. Le sapeur-pompier né en 1975,
@@ -387,3 +401,23 @@ def test_entree_dans_le_corps_depuis_2004_au_prorata(simulateur):
     _, pension = _pension(simulateur, _parcours(simulateur, metiers, 1975, 62.0, "F"),
                           "cnracl")
     assert _supplement(pension.detail)[0] == f" × {(27 + 1 / 12) / (42 + 1 / 12):.4f}"
+
+
+def test_le_supplement_veut_dix_sept_ans_de_services_hospitaliers(simulateur):
+    """Loi n° 2003-1199, article 37 : le supplément « est ouvert à partir de
+    l'âge de cinquante-sept ans et à condition d'avoir accompli dix-sept ans de
+    services effectifs dans la fonction publique hospitalière », pour une prime
+    comptée « dans la limite de 10 % de [son] traitement indiciaire ». Née le
+    15 janvier 1964, partie en février 2021 à cinquante-sept ans : entrée à
+    quarante ans, elle a dix-sept ans et un mois, tous dans le corps ; entrée à
+    quarante et un ans, seize ans et un mois, et rien."""
+    _, pension = _pension(simulateur, _parcours(
+        simulateur, [Metier(AIDE_SOIGNANT, 40.0, 1.0)], 1964, 57.0, "F"), "cnracl")
+    facteurs, montant = _supplement(pension.detail)
+    traitement = float(re.search(r"SR ([\d,]+\.\d\d) € ×", pension.detail)
+                       .group(1).replace(",", ""))
+    assert facteurs == ""
+    assert montant == pytest.approx(0.1 * traitement, abs=0.01)
+    _, pension = _pension(simulateur, _parcours(
+        simulateur, [Metier(AIDE_SOIGNANT, 41.0, 1.0)], 1964, 57.0, "F"), "cnracl")
+    assert "supplément" not in pension.detail

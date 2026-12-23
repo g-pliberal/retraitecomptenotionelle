@@ -347,6 +347,17 @@ def test_avant_2023_le_contractuel_part_a_sa_limite(simulateur):
             == (65.0, 65.0, version, ())
 
 
+def test_en_2022_le_contractuel_ne_en_1955_part_a_soixante_sept_ans(simulateur):
+    """Loi n° 2010-1330, article 28, I : « nés à compter du 1er janvier 1955, la
+    limite d'âge est fixée à soixante-sept ans » ; né le 15 avril 1955, il
+    l'atteint en avril 2022, sous le code général de la fonction publique, avant
+    le maintien jusqu'à soixante-dix ans ouvert le 14 juin 2023."""
+    radiation = limite_age.radiation(simulateur.scenario_actuel, _simple(
+        simulateur, "contractuel_public", 1955, 70, mois_naissance=4))
+    assert (radiation.limite, radiation.age, radiation.version, radiation.reculs) \
+        == (67.0, 67.0, "code_general_2022", ())
+
+
 def test_la_limite_atteinte_en_decembre_fait_partir_la_pension_en_janvier(simulateur):
     """Né le 15 août 1951, le contractuel a soixante ans en 2011 : sa limite
     est de soixante-cinq ans et quatre mois (L. 556-11 CGFP, marche du décret
@@ -378,6 +389,34 @@ def test_l_ouvrier_suit_les_paliers_du_decret_de_2004(simulateur):
         assert (radiation.fiche, radiation.limite, radiation.age, radiation.version) \
             == (limite_age.FICHE_DES_OUVRIERS, limite, limite, "decret_de_2004")
         assert sorted(radiation.regimes) == ["fspoeie"]
+
+
+@pytest.mark.parametrize("statut, naissance, mois, limite", [
+    ("ouvrier_etat", 1950, 3, 65),
+    ("ouvrier_etat", 1951, 8, 65 + 4 / 12),
+    ("ouvrier_etat", 1952, 3, 65 + 9 / 12),
+    ("ouvrier_etat", 1953, 3, 66 + 2 / 12),
+    ("ouvrier_etat", 1954, 3, 66 + 7 / 12),
+    ("ouvrier_etat", 1955, 3, 67),
+    ("ouvrier_etat_actif", 1956, 3, 60),
+    ("ouvrier_etat_actif", 1956, 9, 60 + 4 / 12),
+    ("ouvrier_etat_actif", 1957, 3, 60 + 9 / 12),
+    ("ouvrier_etat_actif", 1958, 3, 61 + 2 / 12),
+    ("ouvrier_etat_actif", 1959, 3, 61 + 7 / 12),
+    ("ouvrier_etat_actif", 1960, 3, 62),
+])
+def test_la_loi_de_2010_releve_la_limite_de_l_ouvrier_par_generation(
+        simulateur, statut, naissance, mois, limite):
+    """Loi n° 2010-1330, articles 28 et 31 : la limite de soixante-cinq ans
+    passe à soixante-sept, celle de soixante à soixante-deux, à raison de quatre
+    mois pour qui atteint l'ancien âge d'ouverture, soixante ou cinquante-cinq
+    ans, au second semestre 2011, puis de cinq mois par génération jusqu'en
+    2014. Une limite atteinte de 2013 à août 2023."""
+    radiation = limite_age.radiation(simulateur.scenario_actuel, _simple(
+        simulateur, statut, naissance, 72, mois_naissance=mois))
+    assert (radiation.fiche, radiation.version) \
+        == (limite_age.FICHE_DES_OUVRIERS, "loi_de_2010")
+    assert radiation.limite == pytest.approx(limite)
 
 
 def test_depuis_2023_l_ouvrier_insalubre_est_prolonge_jusqu_a_la_limite_des_autres(simulateur):

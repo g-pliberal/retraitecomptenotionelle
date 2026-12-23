@@ -8551,6 +8551,35 @@ def test_le_militaire_a_limite_haute_parti_a_52_ans_a_la_decote_des_civils(simul
                                       rel=1e-4)
 
 
+@pytest.mark.parametrize("naissance, entree, depart, services, requis, decote", [
+    # Entré à 22 ans, son droit ouvert en 2015 (166 trimestres requis, limite
+    # de 59 ans moins cinq trimestres), parti en 2022 à 55 ans avec 33 ans et
+    # cinq de bonification : onze trimestres jusqu'à 57 ans et 9 mois,
+    # quatorze jusqu'à la durée.
+    (1967, 22.0, 55.0, 152, 166, 11),
+    # Le même, né en 1968, son droit ouvert en 2017 (limite moins trois
+    # trimestres), parti en 2020 à 52 ans et demi : vingt-trois trimestres
+    # jusqu'à 58 ans et 3 mois, vingt-quatre jusqu'à la durée ; vingt retenus.
+    (1968, 22.0, 52.5, 142, 166, 20),
+    # Entré à 34 ans, son droit ouvert en 2023 à 52 ans, parti en 2024 à
+    # 53 ans : vingt-quatre trimestres jusqu'à 59 ans ; vingt retenus.
+    (1971, 34.0, 53.0, 91, 168, 20),
+])
+def test_la_decote_des_civils_du_militaire_s_arrete_a_vingt_trimestres(
+        simulateur, naissance, entree, depart, services, requis, decote):
+    """L. 14, I : « un coefficient de minoration de 1,25 % s'applique au montant
+    de la pension [...] dans la limite de vingt trimestres », que le II étend
+    au militaire radié à partir de 52 ans quand sa limite d'âge est d'au moins
+    57 ans. Le plus petit des deux comptes, posé à la main, pour l'officier
+    parti avant puis depuis le 1er septembre 2023 (action 194, les règles que
+    rien ne gardait)."""
+    pension = _pension_militaire(simulateur, "militaire_officier", naissance, entree, depart)
+    traitement = float(re.search(r"SR ([\d,]+\.\d\d) €", pension.detail)
+                       .group(1).replace(",", ""))
+    assert pension.montant == pytest.approx(
+        traitement * 0.75 * services / requis * (1 - decote * 0.0125), abs=0.01)
+
+
 def test_le_militaire_se_classe_a_l_age_de_sa_radiation(simulateur):
     """« Mis à la retraite à compter de l'âge de cinquante-deux ans » (L. 14,
     II) : l'âge de la radiation des cadres, non celui où la pension différée
