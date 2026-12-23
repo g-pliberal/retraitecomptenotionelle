@@ -5912,13 +5912,12 @@ de statuts et les `manque` de la page Méthode.
 **Reprise, au 23 décembre 2026.** L'action réduit ce que coûte un changement
 du modèle, en temps et en jetons, sans céder sur les vérifications. Le
 propriétaire trouvait la mise en ligne trop lente : un envoi mettait de quinze à
-vingt-sept minutes à paraître sur le site, et davantage quand un autre le
-suivait. La suite se joue maintenant sur huit machines, les tests qui visitent le
-site dans un navigateur ne se jouent plus quatre fois, et chaque envoi se
-vérifie aussitôt, sans attendre le précédent ; une version ancienne ne recouvre
-jamais une plus neuve. Par quoi commencer : comparer la durée des courses, puis
-raccourcir la fabrication des fichiers, l'étape la plus longue. Dernière note :
-`2026-12-23-la-mise-en-ligne-plus-rapide.md`.
+vingt-sept minutes à paraître sur le site. La suite se joue maintenant sur huit
+machines, chaque envoi se vérifie sans attendre le précédent, et la suite part en
+même temps que la fabrication des fichiers ; elle ne rejoue que si celle-ci en
+refait un. Par quoi commencer : comparer la durée des courses, puis raccourcir la
+fabrication, dont presque tout le temps va aux valeurs de référence des tests.
+Dernière note : `2026-12-23-la-mise-en-ligne-plus-rapide.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus

@@ -104,8 +104,8 @@ def test_la_garde_rejoue_les_tests_rapides_sous_d_autres_presomptions():
                              .read_text(encoding="utf-8"))["jobs"]
     garde = next(e for e in travaux["garde"]["steps"] if e.get("id") == "garde")
     assert f"{PRESOMPTIONS_DECALEES}=1 python -m pytest -m rapide" in garde["run"]
-    assert travaux["garde"]["needs"] == "fabrique"
-    assert "garde" in travaux["publier"]["needs"]
+    assert travaux["garde_de_front"]["steps"] == travaux["garde"]["steps"]
+    assert {"garde", "garde_de_front"} <= set(travaux["publier"]["needs"])
     publier = next(e for e in travaux["publier"]["steps"]
                    if "publier_fabrique.sh" in e.get("run", ""))
     assert publier["env"]["GARDE"] == "${{ steps.course.outputs.garde }}"
@@ -313,12 +313,19 @@ def test_les_durees_de_la_suite_se_relevent_par_fichier(tmp_path):
                                     "tests/sous/test_d.py": 61.5})
     texte = durees_suite.tableau(durees)
     assert [l for l in texte.splitlines() if not l.startswith("#")] == [
-        "tests/sous/test_d.py\t62", "tests/test_a.py\t4"]
+        "tests/sous/test_d.py\t62\t62", "tests/test_a.py\t4\t4"]
     # Le greffon qui découpe la suite en tranches relit ce qui s'écrit ici.
     from retraite_notionnelle import pytest_parallele
 
-    assert pytest_parallele.lire_durees(texte) == {"tests/sous/test_d.py": 62.0,
-                                                   "tests/test_a.py": 4.0}
+    assert pytest_parallele.lire_durees(texte) == {"tests/sous/test_d.py": (62.0, 62.0),
+                                                   "tests/test_a.py": (4.0, 4.0)}
+    # Une course ne mesure qu'une des deux colonnes : l'autre reste, et un
+    # fichier que la suite ne joue plus s'en va.
+    avant = texte + "tests/test_parti.py\t9\t9\n"
+    apres = durees_suite.tableau({"tests/test_a.py": 1.2, "tests/sous/test_d.py": 0.2},
+                                 avant, avec_memoire=True)
+    assert [l for l in apres.splitlines() if not l.startswith("#")] == [
+        "tests/sous/test_d.py\t62\t0", "tests/test_a.py\t4\t1"]
 
 
 @pytest.mark.parametrize("bouge", [False, True, "verdict"])
@@ -382,7 +389,7 @@ def test_la_course_se_rassemble_de_ses_tranches(tmp_path):
     # 1,4 s et 2,4 s, et le fichier commun aux deux tranches, 1,5 + 1,5 s.
     assert [l for l in (dossier / "durees.tsv").read_text(encoding="utf-8").splitlines()
             if not l.startswith("#")] == [
-        "tests/test_1.py\t1", "tests/test_2.py\t2", "tests/test_commun.py\t3"]
+        "tests/test_1.py\t1\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3"]
     verte = _course(tmp_path / "verte", {1: ("0 300", "a\n"), 2: ("0 200", "b\n")}, "1 90")
     rendu = rassembler_course.rassembler(verte, tranches=2, fabrication="success",
                                          duree_fabrique="80", memoire="")
@@ -405,17 +412,20 @@ def test_une_tranche_qui_ne_rend_rien_rougit_la_suite(tmp_path):
     assert not (dossier / "durees.tsv").exists()
 
 
-def test_une_course_partie_avec_sa_memoire_ne_publie_pas_ses_durees(tmp_path):
-    """Les tranches se pèsent sur la suite sans mémoire des calculs, la plus
-    longue : une course qui a repris la mémoire d'une autre n'en dit rien, et
-    ne récrit pas le tableau. Une fabrique en échec, elle, n'a lancé ni la
-    suite ni la garde."""
+def test_une_course_partie_avec_sa_memoire_garde_les_durees_sans_elle(tmp_path):
+    """Les tranches se pèsent sur les deux mesures : une course qui a repris la
+    mémoire d'une autre écrit la sienne, et garde celle d'une course sans
+    mémoire. Une fabrique en échec, elle, ne mesure rien."""
     import rassembler_course
 
     dossier = _course(tmp_path / "a", {1: ("0 30", "a\n"), 2: ("0 20", "b\n")}, "0 9")
     rendu = rassembler_course.rassembler(dossier, tranches=2, fabrication="success",
-                                         duree_fabrique="80", memoire="calculs-e1-yaml6-12")
-    assert rendu["suite"] == "success" and rendu["durees_suite"] == ""
+                                         duree_fabrique="80", memoire="calculs-e1-yaml6-12",
+                                         avant="tests/test_1.py\t50\t9\n")
+    assert rendu["suite"] == "success"
+    assert [l for l in Path(rendu["durees_suite"]).read_text(encoding="utf-8").splitlines()
+            if not l.startswith("#")] == [
+        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3"]
     rendu = rassembler_course.rassembler(tmp_path / "b", tranches=2, fabrication="failure",
                                          duree_fabrique="12", memoire="")
     assert rendu == {"suite": "skipped", "garde": "skipped", "durees": "fabrique=12",
@@ -672,8 +682,14 @@ def test_une_course_lancee_a_la_main_part_sans_memoire():
                           .read_text(encoding="utf-8"))
     # PyYAML lit la clé `on` comme le booléen vrai.
     assert flux[True]["push"] == {"branches": ["main"]}
-    assert _memoire_de_la_course()["if"] == (
-        "github.event_name == 'push' && steps.sources.outputs.relevee != 'oui'")
+    assert _memoire_de_la_course()["if"] == "github.event_name == 'push'"
+    # De front, la suite et la garde la reprennent aussi : un envoi seul en lance.
+    for nom in ("suite_de_front", "garde_de_front"):
+        assert flux["jobs"][nom]["if"].startswith("github.event_name == 'push' && ")
+        (reprise,) = [e for e in _etapes_de_la_course(nom)
+                      if e.get("uses", "").startswith("actions/cache")]
+        assert reprise["if"] == "env.PREFIXE != ''"
+        assert reprise["with"] == _memoire_de_la_course()["with"]
     # Et seule une course verte la garde, garde des présomptions comprise.
     (garder,) = [e for e in _etapes_de_la_course("publier")
                  if e.get("uses", "").startswith("actions/cache")]
@@ -697,36 +713,88 @@ def _shell(etape: dict) -> list[str]:
             if etape.get("shell") == "bash" else ["bash", "-e", "-c"])
 
 
+def test_la_suite_va_de_front_avec_la_fabrique_et_ne_compte_que_si_rien_n_est_refait():
+    """Le 23 décembre 2026, la suite attendait près de cinq minutes que la
+    fabrique finisse, qui n'avait rien refait dans 17 envois sur 21 (action
+    135). Elle part maintenant avec elle, sur l'arbre envoyé. La fabrique
+    refait un fichier : ce verdict-là ne compte pas, et la suite rejoue sur ses
+    fichiers. La fabrique ne dit rien, faute d'avoir fini : aucun ne compte,
+    et la course est rouge."""
+    travaux = _flux_des_tests()["jobs"]
+    for nom in ("suite", "garde"):
+        front, apres = travaux[f"{nom}_de_front"], travaux[nom]
+        assert front["needs"] == "depart"
+        assert front["if"] == ("github.event_name == 'push' "
+                               "&& needs.depart.outputs.relevee != 'oui'")
+        assert front["steps"] == apres["steps"]
+        assert front.get("strategy") == apres.get("strategy")
+        assert front["env"] == {"PREFIXE": "front-", "FABRIQUE_DE_FRONT": "1"}
+        assert apres["env"] == {"PREFIXE": ""}
+        # Un rouge de front ne rougit pas la course : `publier` en décide.
+        assert front["continue-on-error"] is True and "continue-on-error" not in apres
+        assert apres["needs"] == ["depart", "fabrique"]
+        assert " ".join(apres["if"].split()) == (
+            "needs.fabrique.outputs.issue == 'success' && (github.event_name != 'push' "
+            "|| needs.fabrique.outputs.refait == 'oui')")
+        (reprendre,) = [e for e in front["steps"]
+                        if e.get("uses", "").startswith("actions/download-artifact@")]
+        assert reprendre["if"] == "env.PREFIXE == ''"
+    assert travaux["fabrique"]["outputs"]["refait"] == "${{ steps.passer.outputs.refait }}"
+    publier = travaux["publier"]
+    assert publier["env"]["PREFIXE"] == (
+        "${{ github.event_name == 'push' && needs.fabrique.outputs.refait == 'non' "
+        "&& 'front-' || '' }}")
+    noms = [e["with"].get("pattern") or e["with"]["name"] for e in publier["steps"]
+            if e.get("uses", "").startswith("actions/download-artifact@")]
+    assert noms == ["fabrique", "${{ env.PREFIXE }}tranche-*", "${{ env.PREFIXE }}garde"]
+
+
+def test_les_tranches_de_front_se_rangent_sous_leur_nom(tmp_path):
+    etape = next(e for e in _etapes_de_la_course("publier") if e.get("id") == "nommer")
+    assert etape["if"] == "env.PREFIXE != ''"
+    for nom in ("front-tranche-1", "front-tranche-2", "garde"):
+        (tmp_path / "course" / nom).mkdir(parents=True)
+        (tmp_path / "course" / nom / "issue.txt").write_text(nom, encoding="utf-8")
+    for _ in range(2):
+        subprocess.run([*_shell(etape), etape["run"]], check=True, capture_output=True,
+                       env={**os.environ, "RUNNER_TEMP": str(tmp_path), "PREFIXE": "front-"})
+    assert sorted(c.name for c in (tmp_path / "course").iterdir()) == [
+        "garde", "tranche-1", "tranche-2"]
+    assert (tmp_path / "course" / "tranche-2" / "issue.txt").read_text() == "front-tranche-2"
+
+
 def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
     """Le 14 novembre 2026, la course tenait 47 minutes sans mémoire sur une
     seule machine, dont 36 pour la suite et 3 pour la garde (action 135). Elle
-    se partage : la fabrique d'abord, sur le dernier ``main`` ; puis la suite,
-    en tranches, et la garde, chacune sur sa machine ; puis le travail qui
-    publie. ``main`` peut avancer entre deux travaux : chacun reprend le commit
-    que la fabrique a refait, et non la tête du moment. Une tranche rouge
+    se partage : la fabrique ; la suite, en tranches, et la garde, chacune sur
+    sa machine ; puis le travail qui publie. ``main`` peut avancer entre deux
+    travaux : chacun reprend le commit de l'envoi, et non la tête du moment. Une tranche rouge
     n'arrête pas les autres, dont le verdict nomme aussi les échecs."""
     flux = _flux_des_tests()
     travaux = flux["jobs"]
-    assert list(travaux) == ["fabrique", "suite", "garde", "publier", "en_ligne"]
+    assert list(travaux) == [
+        "depart", "fabrique", "suite_de_front", "suite", "garde_de_front", "garde",
+        "publier", "en_ligne"]
 
     def depart(nom: str) -> dict:
         (etape,) = [e for e in travaux[nom]["steps"]
                     if e.get("uses", "").startswith("actions/checkout@")]
         return etape["with"]
 
-    assert depart("fabrique") == {"ref": "${{ github.ref_name }}", "fetch-depth": 200}
-    assert travaux["fabrique"]["outputs"]["sources"] == "${{ steps.sources.outputs.sha }}"
-    for nom in ("suite", "garde"):
-        assert travaux[nom]["needs"] == "fabrique"
-        assert travaux[nom]["if"] == "needs.fabrique.outputs.issue == 'success'"
-        assert depart(nom) == {"ref": "${{ needs.fabrique.outputs.sources }}"}
+    assert depart("fabrique") == {
+        "ref": "${{ needs.depart.outputs.sources }}", "fetch-depth": 200}
+    assert depart("depart") == {"ref": "${{ github.sha }}"}
+    assert travaux["depart"]["outputs"]["sources"] == "${{ steps.sources.outputs.sha }}"
+    for nom in ("suite", "suite_de_front", "garde", "garde_de_front"):
+        assert depart(nom) == {"ref": "${{ needs.depart.outputs.sources }}"}
     # Le travail qui publie tourne même après un échec : il en écrit le verdict.
-    assert travaux["publier"]["needs"] == ["fabrique", "suite", "garde"]
+    assert travaux["publier"]["needs"] == [
+        "depart", "fabrique", "suite_de_front", "garde_de_front", "suite", "garde"]
     # Sauf si la course a laissé la place à celle d'un envoi plus récent.
     assert travaux["publier"]["if"] == (
-        "${{ !cancelled() && needs.fabrique.outputs.relevee != 'oui' }}")
+        "${{ !cancelled() && needs.depart.outputs.relevee != 'oui' }}")
     assert depart("publier") == {
-        "ref": "${{ needs.fabrique.outputs.sources || github.ref_name }}"}
+        "ref": "${{ needs.depart.outputs.sources || github.ref_name }}"}
     tranches = int(flux["env"]["TRANCHES"])
     assert tranches >= 2
     assert travaux["suite"]["strategy"] == {
@@ -746,7 +814,7 @@ def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
                               "if": f"steps.{nom}.outcome != 'success'", "run": "exit 1"}
     assert next(e for e in travaux["suite"]["steps"]
                 if e.get("uses", "").startswith("actions/upload-artifact@")
-                )["with"]["name"] == "tranche-${{ matrix.tranche }}"
+                )["with"]["name"] == "${{ env.PREFIXE }}tranche-${{ matrix.tranche }}"
     course = next(e for e in travaux["publier"]["steps"] if e.get("id") == "course")
     assert course["env"] == {
         "FABRICATION": "${{ needs.fabrique.outputs.issue }}",
@@ -831,7 +899,8 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
         etape = next(e for e in travaux[travail]["steps"] if e.get("id") == identifiant)
         temp.mkdir(exist_ok=True)
         subprocess.run([*_shell(etape), etape["run"]], cwd=cwd, check=True,
-                       capture_output=True, env={**env, "RUNNER_TEMP": str(temp)})
+                       capture_output=True, env={**env, "RUNNER_TEMP": str(temp),
+                                                 "GITHUB_OUTPUT": str(temp / "sortie")})
 
     def arbre(depot: Path) -> dict[str, bytes]:
         return {str(c.relative_to(depot)): c.read_bytes() for c in sorted(depot.rglob("*"))
@@ -853,6 +922,7 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
     # La fabrique : rien de refait d'abord, puis trois fichiers et un calcul.
     fabrique = cloner("fabrique")
     jouer("fabrique", "passer", fabrique, tmp_path / "t0")
+    assert (tmp_path / "t0" / "sortie").read_text() == "refait=non\n"
     vide = cloner("vide")
     (tmp_path / "t0" / "tranche").mkdir()
     jouer("suite", "reprendre", vide, tmp_path / "t0")
@@ -866,6 +936,7 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
     (fabrique / ".cache" / "calculs" / "e1" / "fabrique").write_bytes(b"f")
     (fabrique / ".cache" / "fabrique.json").write_bytes(b'{"t\xc3\xa9moins": "e1"}\n')
     jouer("fabrique", "passer", fabrique, tmp_path / "t1")
+    assert (tmp_path / "t1" / "sortie").read_text() == "refait=oui\n"
     artefact = tmp_path / "t1" / "fabrique"
     assert sorted(c.name for c in artefact.iterdir()) == [
         "calculs.tar", "fabrique.json", "fabrique.patch"]
@@ -1023,8 +1094,8 @@ def courses_de_front(tmp_path):
             self.git("push", "-q", "origin", "HEAD:main", cwd=self.session)
             return self.git("rev-parse", "HEAD", cwd=self.session)
 
-        def partir(self, depth=1):
-            self.git("clone", "-q", f"--depth={depth}", f"file://{self.nu}", str(self.course),
+        def partir(self):
+            self.git("clone", "-q", "--depth=1", f"file://{self.nu}", str(self.course),
                      cwd=tmp_path)
 
         def jouer(self, *commande, **variables):
@@ -1102,19 +1173,17 @@ def test_une_course_partie_en_retard_laisse_la_place(courses_de_front, auteur, r
     dont la course vérifiera tout : elle s'arrête là, sans verdict. Un commit
     du robot, lui, n'a pas de course à lui, et ne l'arrête pas."""
     depot = courses_de_front
-    envoi = depot.envoyer(a="1")
+    depot.envoyer(a="1")
+    depot.partir()
     depot.envoyer(auteur, b="2")
-    depot.partir(depth=200)
-    fabrique = _flux_des_tests()["jobs"]["fabrique"]
-    etape = next(e for e in fabrique["steps"] if e.get("id") == "sources")
-    lignes = depot.jouer(*_shell(etape), etape["run"], ENVOI=envoi, EVENEMENT="push")
+    travaux = _flux_des_tests()["jobs"]
+    etape = next(e for e in travaux["depart"]["steps"] if e.get("id") == "sources")
+    lignes = depot.jouer(*_shell(etape), etape["run"], EVENEMENT="push")
     assert ("relevee=oui" in lignes) == relevee
-    assert "relevee=oui" not in depot.jouer(*_shell(etape), etape["run"], ENVOI=envoi,
-                                            EVENEMENT="schedule")
-    assert fabrique["outputs"]["relevee"] == "${{ steps.sources.outputs.relevee }}"
-    apres = fabrique["steps"][fabrique["steps"].index(etape) + 1:]
-    assert all("steps.sources.outputs.relevee != 'oui'" in e.get("if", "")
-               or "steps.fabriquer.outcome == 'success'" in e.get("if", "") for e in apres)
+    assert "relevee=oui" not in depot.jouer(*_shell(etape), etape["run"], EVENEMENT="schedule")
+    assert travaux["depart"]["outputs"]["relevee"] == "${{ steps.sources.outputs.relevee }}"
+    for nom in ("fabrique", "suite_de_front", "garde_de_front", "publier"):
+        assert "needs.depart.outputs.relevee != 'oui'" in travaux[nom]["if"]
 
 
 def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
@@ -1150,7 +1219,7 @@ def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
                        for quoi in ("ordre", "deploiement"))
     assert "scripts/site_depasse.sh" in ordre["run"]
     assert deployer["if"] == "steps.ordre.outputs.depasse != 'oui'"
-    assert deploiement["needs"] == ["fabrique", "publier"]
+    assert deploiement["needs"] == ["depart", "publier"]
     assert "needs.publier.outputs.en_ligne == 'oui'" in deploiement["if"]
     assert deploiement["permissions"] == {
         "contents": "read", "pages": "write", "id-token": "write"}

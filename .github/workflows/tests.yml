@@ -4,8 +4,8 @@
 #
 # Le dépôt pousse directement sur main, sans pull request (CLAUDE.md). Les
 # sessions ne régénèrent plus les fichiers fabriqués avant d'envoyer, ni ne
-# lancent la suite complète : c'est ici que tout se refait, sur le DERNIER
-# main — non sur le commit qui a lancé la course —, dans cet ordre :
+# lancent la suite complète : c'est ici que tout se refait, sur l'arbre envoyé,
+# dans cet ordre, 1 et 2 allant de front tant que 1 ne refait aucun fichier :
 #
 # 1. `scripts/regenerer.py` refait le paquet, les mesures que l'accueil cite,
 #    les témoins, le chiffrage, les tableaux, le tableau de bord et les
@@ -39,9 +39,10 @@
 # Une course lancée par un envoi reprend la mémoire des calculs
 # (`.cache/calculs`) de la dernière course verte faite sur le même modèle
 # (action 135) : la fabrique et la suite y passent de dix-neuf minutes à neuf.
-# Que le modèle bouge, et elle part sans mémoire ; elle écrit alors ce que
-# chaque fichier de tests a duré (`.github/durees_suite.tsv`), où les tranches
-# de la course suivante se pèsent (`--tranche`, `pytest_parallele.py`).
+# Que le modèle bouge, et elle part sans mémoire. Chaque course écrit ce que
+# chaque fichier de tests a duré (`.github/durees_suite.tsv`), sans mémoire ou
+# avec, où les tranches de la suivante se pèsent (`--tranche`,
+# `pytest_parallele.py`).
 #
 # Il se lance aussi à la main, sur n'importe quelle branche (onglet Actions,
 # « Run workflow ») : il y fabrique et pousse de même, sur cette branche, et
@@ -69,12 +70,40 @@ env:
   TRANCHES: 8
 
 jobs:
-  fabrique:
+  # Le commit de la course, celui de l'envoi, que chaque travail reprend. Si une
+  # session a envoyé depuis, sa course à elle vérifie tout, et celle-ci s'arrête ;
+  # un commit du robot n'en lance pas, et ne l'arrête pas.
+  depart:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     outputs:
       sources: ${{ steps.sources.outputs.sha }}
       relevee: ${{ steps.sources.outputs.relevee }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Les sources de la course
+        id: sources
+        env:
+          EVENEMENT: ${{ github.event_name }}
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git fetch --quiet origin "$GITHUB_REF_NAME"
+          depuis=$(git log --format=%an HEAD..FETCH_HEAD | grep -vxF 'github-actions[bot]' || true)
+          if [ "$EVENEMENT" = push ] && [ -n "$depuis" ]; then
+            echo "::notice::Un envoi plus récent a sa course : celle-ci lui laisse la place."
+            echo "relevee=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+  fabrique:
+    needs: depart
+    if: needs.depart.outputs.relevee != 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      refait: ${{ steps.passer.outputs.refait }}
       issue: ${{ steps.fabriquer.outcome }}
       duree: ${{ steps.fabriquer.outputs.duree }}
       modele: ${{ steps.empreinte.outputs.modele }}
@@ -82,41 +111,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ needs.depart.outputs.sources }}
           # Assez d'histoire pour retrouver le dernier main publié (« Ce qui
           # a bougé », plus bas).
           fetch-depth: 200
 
-      # Le commit de la course : celui que chaque travail reprend. Si une session
-      # a envoyé depuis, sa course à elle vérifie tout, et celle-ci s'arrête ; un
-      # commit du robot n'en lance pas, et ne l'arrête pas.
-      - name: Les sources de la course
-        id: sources
-        env:
-          ENVOI: ${{ github.sha }}
-          EVENEMENT: ${{ github.event_name }}
-        run: |
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          depuis=$(git log --format=%an "$ENVOI..HEAD" 2>/dev/null | grep -vxF 'github-actions[bot]' || true)
-          if [ "$EVENEMENT" = push ] && [ -n "$depuis" ]; then
-            echo "::notice::Un envoi plus récent a sa course : celle-ci lui laisse la place."
-            echo "relevee=oui" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-python@v7
-        if: steps.sources.outputs.relevee != 'oui'
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: pyproject.toml
 
       - uses: actions/setup-node@v7
-        if: steps.sources.outputs.relevee != 'oui'
         with:
           node-version: "22"
 
       - name: Installer le paquet et ses outils de test
-        if: steps.sources.outputs.relevee != 'oui'
         run: pip install -e '.[dev]'
 
       # La mémoire des calculs, d'une course à l'autre (action 135). Sa clé est
@@ -127,8 +137,7 @@ jobs:
       # rendre une clé vide. `tests/test_outillage.py` le tient.
       - name: L'empreinte du modèle
         id: empreinte
-        if: steps.sources.outputs.relevee != 'oui'
-        run: |
+        run: &empreinte |
           modele=$(python -c 'import yaml; from retraite_notionnelle import memoire; print(memoire.empreinte(), yaml.__version__, sep="-yaml")')
           echo "modele=$modele" >> "$GITHUB_OUTPUT"
 
@@ -139,9 +148,9 @@ jobs:
       # qui publie : lancée à la main, la course ne reprend ni ne garde rien.
       - name: La mémoire des calculs
         id: memoire
-        if: github.event_name == 'push' && steps.sources.outputs.relevee != 'oui'
+        if: github.event_name == 'push'
         uses: actions/cache/restore@v6
-        with:
+        with: &memoire
           path: .cache/calculs
           key: calculs-${{ steps.empreinte.outputs.modele }}-${{ github.run_id }}
           restore-keys: calculs-${{ steps.empreinte.outputs.modele }}-
@@ -149,7 +158,6 @@ jobs:
       # Le piège écrit la durée de l'étape, qu'elle réussisse ou non.
       - name: Fabriquer
         id: fabriquer
-        if: steps.sources.outputs.relevee != 'oui'
         continue-on-error: true
         shell: bash
         run: |
@@ -168,10 +176,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/fabrique" .cache/calculs
           git add -A
           git diff --cached --binary HEAD > "$RUNNER_TEMP/fabrique/fabrique.patch"
+          refait=non
+          if [ -s "$RUNNER_TEMP/fabrique/fabrique.patch" ]; then refait=oui; fi
           tar -cf "$RUNNER_TEMP/fabrique/calculs.tar" .cache/calculs
           if [ -f .cache/fabrique.json ]; then
             cp .cache/fabrique.json "$RUNNER_TEMP/fabrique/fabrique.json"
           fi
+          echo "refait=$refait" >> "$GITHUB_OUTPUT"
 
       # Ce que les témoins ont bougé depuis les derniers fichiers que la course
       # a publiés — l'envoi porte souvent ses témoins refaits —, et la plus grande
@@ -192,22 +203,36 @@ jobs:
           path: ${{ runner.temp }}/fabrique
           retention-days: 1
 
+  # La suite et la garde jouent deux fois au plus (action 135). DE FRONT, dès le
+  # départ, sur l'arbre envoyé tel quel, pendant que la fabrique travaille : si
+  # elle ne refait aucun fichier, cet arbre est celui qui se publie, et leur
+  # verdict vaut. Si elle en refait un, ils ne comptent pas, et APRÈS elle la
+  # suite et la garde rejouent sur ses fichiers. De front, les tests qui
+  # refabriquent un fichier pour le comparer se sautent (`FABRIQUE_DE_FRONT`) :
+  # la fabrique fait cette comparaison même. Chaque nuit, et à la main, rien ne
+  # va de front.
+  #
   # La suite complète, en tranches de fichiers entiers (`--tranche`,
   # `pytest_parallele.py`), une par machine. Une tranche rouge n'arrête pas
   # les autres : le verdict nomme tous les échecs.
-  suite:
-    needs: fabrique
-    if: needs.fabrique.outputs.issue == 'success'
+  suite_de_front:
+    needs: depart
+    if: github.event_name == 'push' && needs.depart.outputs.relevee != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
+    # Son rouge ne compte que si la fabrique ne refait rien : `publier` le dit.
+    continue-on-error: true
+    env:
+      PREFIXE: front-
+      FABRIQUE_DE_FRONT: "1"
+    strategy: &tranches
       fail-fast: false
       matrix:
         tranche: [1, 2, 3, 4, 5, 6, 7, 8]
-    steps:
+    steps: &suite
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.fabrique.outputs.sources }}
+          ref: ${{ needs.depart.outputs.sources }}
 
       - uses: actions/setup-python@v7
         with:
@@ -222,7 +247,20 @@ jobs:
       - name: Installer le paquet et ses outils de test
         run: pip install -e '.[dev]'
 
+      # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
+      # la dernière course verte sur le même modèle.
+      - name: L'empreinte du modèle
+        id: empreinte
+        if: env.PREFIXE != ''
+        run: *empreinte
+
+      - name: La mémoire des calculs
+        if: env.PREFIXE != ''
+        uses: actions/cache/restore@v6
+        with: *memoire
+
       - uses: actions/download-artifact@v7
+        if: env.PREFIXE == ''
         with:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
@@ -296,13 +334,25 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: tranche-${{ matrix.tranche }}
+          name: ${{ env.PREFIXE }}tranche-${{ matrix.tranche }}
           path: ${{ runner.temp }}/tranche
           retention-days: 1
 
       - name: Le verdict de la tranche
         if: steps.suite.outcome != 'success'
         run: exit 1
+
+  suite:
+    needs: [depart, fabrique]
+    if: >-
+      needs.fabrique.outputs.issue == 'success'
+      && (github.event_name != 'push' || needs.fabrique.outputs.refait == 'oui')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PREFIXE: ""
+    strategy: *tranches
+    steps: *suite
 
   # La garde des présomptions (action 135, levier 2) : les tests rapides,
   # rejoués sous d'autres présomptions que celles du vocabulaire
@@ -311,15 +361,20 @@ jobs:
   # naissance. Son verdict s'écrit à part dans `.github/etat_suite.yaml` : il
   # ne retient pas les fichiers fabriqués, justes si la suite est verte, mais
   # rend la course rouge.
-  garde:
-    needs: fabrique
-    if: needs.fabrique.outputs.issue == 'success'
+  garde_de_front:
+    needs: depart
+    if: github.event_name == 'push' && needs.depart.outputs.relevee != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    steps:
+    # Son rouge ne compte que si la fabrique ne refait rien : `publier` le dit.
+    continue-on-error: true
+    env:
+      PREFIXE: front-
+      FABRIQUE_DE_FRONT: "1"
+    steps: &garde
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.fabrique.outputs.sources }}
+          ref: ${{ needs.depart.outputs.sources }}
 
       - uses: actions/setup-python@v7
         with:
@@ -334,7 +389,20 @@ jobs:
       - name: Installer le paquet et ses outils de test
         run: pip install -e '.[dev]'
 
+      # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
+      # la dernière course verte sur le même modèle.
+      - name: L'empreinte du modèle
+        id: empreinte
+        if: env.PREFIXE != ''
+        run: *empreinte
+
+      - name: La mémoire des calculs
+        if: env.PREFIXE != ''
+        uses: actions/cache/restore@v6
+        with: *memoire
+
       - uses: actions/download-artifact@v7
+        if: env.PREFIXE == ''
         with:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
@@ -379,7 +447,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: garde
+          name: ${{ env.PREFIXE }}garde
           path: ${{ runner.temp }}/garde
           retention-days: 1
 
@@ -387,19 +455,33 @@ jobs:
         if: steps.garde.outcome != 'success'
         run: exit 1
 
+  garde:
+    needs: [depart, fabrique]
+    if: >-
+      needs.fabrique.outputs.issue == 'success'
+      && (github.event_name != 'push' || needs.fabrique.outputs.refait == 'oui')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PREFIXE: ""
+    steps: *garde
+
   # Le verdict, les fichiers refaits, la mémoire des calculs et le site : ce
   # travail tourne aussi après un échec, dont il écrit le verdict.
   publier:
-    needs: [fabrique, suite, garde]
-    if: ${{ !cancelled() && needs.fabrique.outputs.relevee != 'oui' }}
+    needs: [depart, fabrique, suite_de_front, garde_de_front, suite, garde]
+    if: ${{ !cancelled() && needs.depart.outputs.relevee != 'oui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Ceux qui comptent : partis de front, si la fabrique dit n'avoir rien refait.
+    env:
+      PREFIXE: ${{ github.event_name == 'push' && needs.fabrique.outputs.refait == 'non' && 'front-' || '' }}
     outputs:
       en_ligne: ${{ steps.pages.outputs.actions }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.fabrique.outputs.sources || github.ref_name }}
+          ref: ${{ needs.depart.outputs.sources || github.ref_name }}
 
       - uses: actions/setup-python@v7
         with:
@@ -416,14 +498,24 @@ jobs:
       - uses: actions/download-artifact@v7
         continue-on-error: true
         with:
-          pattern: tranche-*
+          pattern: ${{ env.PREFIXE }}tranche-*
           path: ${{ runner.temp }}/course
 
       - uses: actions/download-artifact@v7
         continue-on-error: true
         with:
-          name: garde
+          name: ${{ env.PREFIXE }}garde
           path: ${{ runner.temp }}/course/garde
+
+      - name: Les tranches sous leur nom
+        id: nommer
+        if: env.PREFIXE != ''
+        run: |
+          for tranche in "$RUNNER_TEMP/course/$PREFIXE"tranche-*; do
+            if [ -d "$tranche" ]; then
+              mv "$tranche" "$RUNNER_TEMP/course/${tranche##*/"$PREFIXE"}"
+            fi
+          done
 
       - name: Reprendre la fabrique
         id: reprendre
@@ -521,7 +613,7 @@ jobs:
   # Un déploiement à la fois, chacun à son tour, et jamais d'une version plus
   # ancienne que celle qui a déjà passé la suite.
   en_ligne:
-    needs: [fabrique, publier]
+    needs: [depart, publier]
     if: ${{ !cancelled() && needs.publier.outputs.en_ligne == 'oui' }}
     runs-on: ubuntu-latest
     concurrency:
@@ -538,7 +630,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.fabrique.outputs.sources }}
+          ref: ${{ needs.depart.outputs.sources }}
 
       - id: ordre
         run: bash scripts/site_depasse.sh

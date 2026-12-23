@@ -30,8 +30,7 @@ def test_les_tranches_se_partagent_les_fichiers_selon_leur_duree():
     chargée, la première à égalité. Posé à la main sur cinq fichiers de 10, 7,
     5, 4 et 3 secondes, en deux tranches : a (10) ; b (7) ; c avec b (12) ;
     d avec a (14) ; e avec b et c (15). Soit 14 et 15 secondes."""
-    durees = {"tests/a.py": 10, "tests/b.py": 7, "tests/c.py": 5, "tests/d.py": 4,
-              "tests/e.py": 3}
+    durees = {f"tests/{nom}.py": (s, s) for nom, s in zip("abcde", (10, 7, 5, 4, 3))}
     assert greffon.repartir(sorted(durees), durees, 2) == {
         "tests/a.py": 1, "tests/d.py": 1,
         "tests/b.py": 2, "tests/c.py": 2, "tests/e.py": 2}
@@ -46,13 +45,28 @@ def test_un_fichier_sans_duree_connue_pese_une_seconde():
         "tests/a.py": 1, "tests/b.py": 2, "tests/c.py": 1, "tests/d.py": 2, "tests/e.py": 1}
     # Deux secondes pèsent plus qu'un fichier inconnu, qui pèse plus qu'une demie.
     assert greffon.repartir(["tests/n.py", "tests/a.py", "tests/z.py"],
-                            {"tests/z.py": 2, "tests/a.py": 0.5}, 3) == {
+                            {"tests/z.py": (2, 2), "tests/a.py": (0.5, 0.5)}, 3) == {
         "tests/z.py": 1, "tests/n.py": 2, "tests/a.py": 3}
 
 
-def test_les_durees_se_lisent_d_un_tableau_a_deux_colonnes():
-    texte = "# fichier\tsecondes\ntests/a.py\t12\n\ntests/b.py\t3\n"
-    assert greffon.lire_durees(texte) == {"tests/a.py": 12.0, "tests/b.py": 3.0}
+def test_les_tranches_s_equilibrent_avec_et_sans_memoire_des_calculs():
+    """Le 23 décembre 2026, pesées sans mémoire, les tranches d'une course qui
+    l'avait reprise tenaient de 93 à 309 secondes. Posé à la main : sans
+    mémoire, a tient tout le temps d'une moitié, c et d de l'autre ; avec, b
+    tient la sienne et a ne pèse rien. Sans mémoire seule, a serait seul, et b,
+    c et d ensemble : 20 secondes sur 20. Sur les deux, b va avec a : 10 et 10
+    des deux côtés."""
+    durees = {"tests/a.py": (10, 0), "tests/b.py": (0, 10), "tests/c.py": (5, 5),
+              "tests/d.py": (5, 5)}
+    assert greffon.repartir(sorted(durees), durees, 2) == {
+        "tests/a.py": 1, "tests/b.py": 1, "tests/c.py": 2, "tests/d.py": 2}
+
+
+def test_les_durees_se_lisent_d_un_tableau_a_deux_mesures():
+    """Sans mémoire des calculs, puis avec ; une ligne qui n'en a qu'une, d'un
+    tableau d'avant, vaut pour les deux."""
+    texte = "# fichier\tsans\tavec\ntests/a.py\t12\t4\n\ntests/b.py\t3\n"
+    assert greffon.lire_durees(texte) == {"tests/a.py": (12.0, 4.0), "tests/b.py": (3.0, 3.0)}
 
 
 @pytest.mark.parametrize("choix", ["0/2", "3/2", "1", "a/b", "1/0"])

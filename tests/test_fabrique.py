@@ -81,3 +81,18 @@ def test_une_etape_retenue_est_a_jour_tant_que_rien_ne_bouge(monkeypatch, tmp_pa
     monkeypatch.setenv(fabrique.SANS_MEMOIRE, "1")
     empreintes["paquet"] = "a"
     assert not fabrique.a_jour("paquet")
+
+
+def test_de_front_la_fabrique_compare_et_la_suite_non(monkeypatch):
+    """De front avec la fabrique, la suite ne refabrique rien : son verdict ne
+    compte que si la fabrique n'a rien refait (``tests.yml``, action 135). La
+    course de nuit, elle, refait tout ; et la fabrique ne se croit jamais à
+    jour pour autant."""
+    monkeypatch.setattr(fabrique, "a_jour", lambda etape: False)
+    monkeypatch.delenv(fabrique.SANS_MEMOIRE, raising=False)
+    monkeypatch.delenv(fabrique.DE_FRONT, raising=False)
+    assert not fabrique.compare_ailleurs("paquet")
+    monkeypatch.setenv(fabrique.DE_FRONT, "1")
+    assert fabrique.compare_ailleurs("paquet") and not fabrique.a_jour("paquet")
+    monkeypatch.setenv(fabrique.SANS_MEMOIRE, "1")
+    assert not fabrique.compare_ailleurs("paquet")

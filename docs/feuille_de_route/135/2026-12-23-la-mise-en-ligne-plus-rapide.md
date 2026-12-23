@@ -45,5 +45,22 @@ la suite ; un verdict ancien ne remplace pas le plus neuf, et ne s'inscrit qu'au
 journal. Quand les machines manquent, une course qui part après l'envoi suivant
 lui laisse la place, sans verdict.
 
-**Ce qui reste.** La fabrique, de quatre à treize minutes selon ce qu'elle
-reprend de la mémoire des calculs : deux courses de front ne se la passent pas.
+**La suite de front avec la fabrique, le même jour.** Une mise en ligne tient
+douze minutes : 4 min 35 de fabrique, puis 5 min 50 de suite. Le propriétaire
+accepte (« Oui ») de les mener ensemble et de mieux répartir les tests. Dès
+l'envoi, la suite et la garde jouent sur l'arbre tel quel, pendant que la fabrique
+travaille. Elle ne refait rien, 17 envois sur 21 depuis la veille : leur verdict
+vaut, l'arbre étant celui qui se publie. Elle refait un fichier : il ne compte pas,
+et tout rejoue sur ses fichiers, comme avant. Elle échoue ou ne dit rien : la
+course est rouge. Les quatre tests qui refabriquent un fichier pour le comparer se
+sautent de front (`FABRIQUE_DE_FRONT`) : la fabrique fait cette comparaison.
+
+**Les tranches pesées deux fois.** Elles se pesaient sur la suite sans mémoire des
+calculs, et tenaient avec elle de 93 à 309 secondes. `.github/durees_suite.tsv`
+porte maintenant les deux mesures, et le partage équilibre les deux. Sa colonne
+« avec » vient d'abord des tranches de la course de `629d32e`, lues par
+`durees_suite.py` ; chaque course la refait ensuite.
+
+**Ce qui reste.** La fabrique, dont presque tout le temps va aux témoins : les
+calculer sur plusieurs machines. Et `test_grille_large.py`, que sa tranche joue
+seule ou presque, à couper en deux.

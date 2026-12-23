@@ -523,7 +523,7 @@ def test_le_paquet_est_a_jour(contexte):
     un envoi, reprend la mémoire de la fabrique de sa course, et chaque nuit
     refait tout).
     """
-    if fabrique.a_jour("paquet"):
+    if fabrique.compare_ailleurs("paquet"):
         pytest.skip("paquet inchangé depuis la dernière fabrication")
     construction = _construction()
     for chemin, contenu in construction.sorties(contexte).items():
@@ -622,7 +622,7 @@ def test_les_temoins_du_portage_sont_a_jour():
     une régénération réussie, rien à refaire (``fabrique.py``). Au bit près
     sous Linux ; ailleurs, à la dernière décimale près (``_fichier_a_jour``).
     """
-    if fabrique.a_jour("témoins"):
+    if fabrique.compare_ailleurs("témoins"):
         pytest.skip("témoins inchangés depuis la dernière fabrication")
     import importlib.util
     from pathlib import Path

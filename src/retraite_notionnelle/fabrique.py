@@ -12,7 +12,10 @@ régénération vient de faire.
 Sur une machine neuve, rien n'est gardé : tout se refait, et tout se vérifie.
 GitHub passe cette mémoire de sa fabrique aux tranches de sa suite, après un
 envoi, et chaque nuit s'en passe (``tests.yml``). ``FABRIQUE_SANS_MEMOIRE=1``
-s'en passe ici.
+s'en passe ici. Quand la suite tourne de front avec la fabrique, sur l'arbre
+que celle-ci refait au même moment, ``FABRIQUE_DE_FRONT=1`` lui dit que la
+comparaison se fait là-bas : son verdict ne compte que si la fabrique n'a rien
+trouvé à refaire.
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ from .pont import version_de_node
 
 FICHIER = RACINE_PROJET / ".cache" / "fabrique.json"
 SANS_MEMOIRE = "FABRIQUE_SANS_MEMOIRE"
+DE_FRONT = "FABRIQUE_DE_FRONT"
 
 #: Ce que chaque étape lit et écrit, en chemins du dépôt : un dossier vaut tout
 #: ce que git y suit ou y verrait. Large à dessein : une entrée oubliée
@@ -130,6 +134,15 @@ def a_jour(etape: str) -> bool:
         return False
     gardee = _registre().get(etape)
     return gardee is not None and gardee == empreinte(etape)
+
+
+def compare_ailleurs(etape: str) -> bool:
+    """Un test qui refabrique pour comparer a-t-il son travail déjà fait : par
+    une régénération qui vient de réussir, ou par la fabrique qui tourne de
+    front ? ``FABRIQUE_SANS_MEMOIRE`` l'emporte, et fait tout refaire."""
+    if os.environ.get(DE_FRONT) and not os.environ.get(SANS_MEMOIRE):
+        return True
+    return a_jour(etape)
 
 
 def retenir(etape: str) -> None:

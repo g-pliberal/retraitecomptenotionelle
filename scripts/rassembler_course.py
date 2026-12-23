@@ -16,8 +16,8 @@ tire ce que `scripts/publier_fabrique.sh` attend :
 - `durees` : ce que la fabrique, la suite — sa tranche la plus longue —,
   chaque tranche et la garde ont duré, en secondes ;
 - `durees_suite` : le tableau des durées par fichier de tests
-  (`scripts/durees_suite.py`), écrit seulement quand la course est partie sans
-  mémoire des calculs et que chaque tranche a rendu les siennes ;
+  (`scripts/durees_suite.py`), écrit quand chaque tranche a rendu les siennes :
+  la course en refait une colonne, sans mémoire des calculs ou avec ;
 - `<dossier>/suite.txt` et `<dossier>/garde.txt` : les sorties, bout à bout.
 
 Entrées, par l'environnement : TRANCHES, le nombre de tranches ; FABRICATION,
@@ -36,6 +36,10 @@ from pathlib import Path
 import durees_suite
 
 
+#: Le tableau des durées que la course précédente a publié.
+TABLEAU = Path(".github") / "durees_suite.tsv"
+
+
 def _issue(dossier: Path) -> tuple[bool, str] | None:
     """L'issue d'un travail — nulle ou non — et sa durée ; rien s'il n'a rien
     rendu."""
@@ -47,7 +51,7 @@ def _issue(dossier: Path) -> tuple[bool, str] | None:
 
 
 def rassembler(dossier: Path, tranches: int, fabrication: str, duree_fabrique: str,
-               memoire: str) -> dict[str, str]:
+               memoire: str, avant: str = "") -> dict[str, str]:
     durees = [f"fabrique={duree_fabrique}"] if duree_fabrique else []
     if fabrication != "success":
         return {"suite": "skipped", "garde": "skipped", "durees": " ".join(durees),
@@ -73,9 +77,10 @@ def rassembler(dossier: Path, tranches: int, fabrication: str, duree_fabrique: s
             (dossier / "garde" / "garde.txt").read_text(encoding="utf-8"), encoding="utf-8")
     tableau = ""
     releves = [dossier / f"tranche-{rang}" / "durees.xml" for rang in range(1, tranches + 1)]
-    if not memoire and all(releve.is_file() for releve in releves):
+    if all(releve.is_file() for releve in releves):
         tableau = str(dossier / "durees.tsv")
-        Path(tableau).write_text(durees_suite.tableau(durees_suite.par_fichier(releves)),
+        Path(tableau).write_text(durees_suite.tableau(durees_suite.par_fichier(releves), avant,
+                                                      avec_memoire=bool(memoire)),
                                  encoding="utf-8")
     return {
         "suite": "success" if len(rendues) == tranches
@@ -89,6 +94,7 @@ def rassembler(dossier: Path, tranches: int, fabrication: str, duree_fabrique: s
 if __name__ == "__main__":
     rendu = rassembler(Path(sys.argv[1]), int(os.environ["TRANCHES"]),
                        os.environ.get("FABRICATION", ""),
-                       os.environ.get("DUREE_FABRIQUE", ""), os.environ.get("MEMOIRE", ""))
+                       os.environ.get("DUREE_FABRIQUE", ""), os.environ.get("MEMOIRE", ""),
+                       TABLEAU.read_text(encoding="utf-8") if TABLEAU.is_file() else "")
     for nom, valeur in rendu.items():
         print(f"{nom}={valeur}")

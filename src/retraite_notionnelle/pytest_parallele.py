@@ -17,13 +17,15 @@ La course de GitHub la découpe en plus en tranches, une par travail
 trente-six minutes sur les quatre cœurs d'une seule machine, le 14 novembre
 2026. Une tranche joue des fichiers entiers — les tests d'un fichier partagent
 des calculs lourds, que deux machines feraient deux fois —, répartis selon ce
-que chacun a duré à la dernière course sans mémoire (:data:`DUREES`).
+que chacun a duré aux dernières courses, sans mémoire et avec (:data:`DUREES`).
 """
 
 from __future__ import annotations
 
 import os
 from pathlib import Path
+
+from .somme import somme_ordonnee
 
 #: Le poids, en octets, au-delà duquel des fichiers visés se répartissent eux
 #: aussi : ``test_web.py`` visé seul tenait près de quatre minutes en série, le
@@ -32,8 +34,8 @@ from pathlib import Path
 POIDS_REPARTI = 60_000
 
 #: Ce que chaque fichier de tests a duré, en secondes de processus, à la
-#: dernière course de GitHub partie sans mémoire des calculs : la course
-#: l'écrit (``scripts/durees_suite.py``, ``scripts/publier_fabrique.sh``), les
+#: dernière course de GitHub partie sans mémoire des calculs, puis à la
+#: dernière qui l'avait reprise : la course l'écrit (``scripts/durees_suite.py``, ``scripts/publier_fabrique.sh``), les
 #: tranches s'y pèsent.
 DUREES = Path(".github") / "durees_suite.tsv"
 
@@ -60,28 +62,37 @@ def lire_tranche(choix: str) -> tuple[int, int]:
     return rang, nombre
 
 
-def lire_durees(texte: str) -> dict[str, float]:
-    """Le tableau des durées : un fichier et ses secondes par ligne, séparés
-    d'une tabulation ; une ligne vide ou de commentaire (``#``) ne compte pas."""
+def lire_durees(texte: str) -> dict[str, tuple[float, float]]:
+    """Le tableau des durées : un fichier, ses secondes sans mémoire des calculs
+    et ses secondes avec, séparés d'une tabulation ; une seule mesure vaut pour
+    les deux ; une ligne vide ou de commentaire (``#``) ne compte pas."""
     durees = {}
     for ligne in texte.splitlines():
         if ligne.strip() and not ligne.startswith("#"):
-            fichier, secondes = ligne.split("\t")[:2]
-            durees[fichier] = float(secondes)
+            fichier, sans, *avec = ligne.split("\t")
+            durees[fichier] = (float(sans), float(avec[0] if avec else sans))
     return durees
 
 
 def repartir(fichiers, durees, tranches: int) -> dict[str, int]:
     """La tranche de chaque fichier, de 1 à ``tranches`` : le plus long
-    d'abord, chacun dans la tranche la moins chargée, la première à égalité ;
-    à durée égale, dans l'ordre des noms. La même liste et les mêmes durées
-    donnent le même partage sur chaque machine de la course."""
-    charges = [0.0] * tranches
+    d'abord, chacun dans la tranche qu'il charge le moins, la première à
+    égalité ; à durée égale, dans l'ordre des noms. Chaque durée se compte en
+    part de la suite, sans mémoire des calculs et avec : une tranche pèse la
+    plus grande des deux, car le partage se fait avant de savoir laquelle
+    vaudra. La même liste et les mêmes durées donnent le même partage sur
+    chaque machine de la course."""
+    secondes = {fichier: durees.get(fichier, (DUREE_INCONNUE,) * 2) for fichier in fichiers}
+    totaux = [somme_ordonnee(mesure) or 1.0 for mesure in zip(*secondes.values())]
+    poids = {fichier: [s / total for s, total in zip(mesures, totaux)]
+             for fichier, mesures in secondes.items()}
+    charges = [[0.0, 0.0] for _ in range(tranches)]
     partage = {}
-    poids = {fichier: durees.get(fichier, DUREE_INCONNUE) for fichier in fichiers}
-    for fichier in sorted(poids, key=lambda f: (-poids[f], f)):
-        rang = charges.index(min(charges))
-        charges[rang] += poids[fichier]
+    for fichier in sorted(poids, key=lambda f: (-max(poids[f]), f)):
+        apres = [[c + p for c, p in zip(charge, poids[fichier])] for charge in charges]
+        rang = min(range(tranches),
+                   key=lambda r: (round(max(apres[r]), 9), r))
+        charges[rang] = apres[rang]
         partage[fichier] = rang + 1
     return partage
 

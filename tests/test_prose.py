@@ -88,7 +88,7 @@ def test_aucun_chiffre_ancre_n_a_derive(request):
     les mesures du portage propres à la plateforme ne comptent pas
     (``PROPRES_A_LINUX``).
     """
-    if fabrique.a_jour("prose"):
+    if fabrique.compare_ailleurs("prose"):
         pytest.skip("chiffres ancrés inchangés depuis la dernière fabrication")
     anomalies = request.getfixturevalue("anomalies")
     derives = [a for a in anomalies if a.genre == "derive" and tenue(a)]

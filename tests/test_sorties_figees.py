@@ -104,7 +104,7 @@ def test_le_temoin_refait_revient_a_l_octet():
     juste après elle, rien à refaire (``fabrique.py``), comme
     ``test_web.py::test_les_temoins_du_portage_sont_a_jour``."""
     _sans_node()
-    if fabrique.a_jour("témoins"):
+    if fabrique.compare_ailleurs("témoins"):
         pytest.skip("témoins inchangés depuis la dernière fabrication")
     import importlib.util
 

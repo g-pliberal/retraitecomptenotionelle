@@ -24,8 +24,7 @@
 # que chaque étape a duré, en secondes (`fabrique=470 suite=2162 garde=175`),
 # que le verdict porte : une course qui s'allonge se voit ; DUREES_SUITE, le
 # tableau de ce que chaque fichier de tests a duré (`scripts/durees_suite.py`),
-# que la course ne passe que partie sans mémoire des calculs, et qui se publie
-# alors comme le verdict, dans `.github/durees_suite.tsv` ; BOUGE, le fichier
+# sans mémoire des calculs et avec, et qui se publie comme le verdict, dans `.github/durees_suite.tsv` ; BOUGE, le fichier
 # où la fabrique a relevé ce que les témoins ont bougé, et de combien la plus
 # grande pension (`resumer_temoins.py --verdict`), que le verdict et le
 # message du commit reprennent.

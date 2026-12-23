@@ -5,8 +5,8 @@ et chaque tranche écrit ses durées, test par test (`pytest --junitxml`). Ce
 script les somme par fichier de tests, sur toutes les tranches, et en écrit le
 tableau : `python scripts/durees_suite.py tranche-1.xml tranche-2.xml`.
 `scripts/publier_fabrique.sh` le publie avec le verdict, dans
-`.github/durees_suite.tsv`, quand la course est partie sans mémoire des
-calculs ; le greffon `pytest_parallele` s'y pèse pour partager les fichiers
+`.github/durees_suite.tsv`, en deux colonnes : la dernière course partie sans
+mémoire des calculs, et la dernière qui l'avait reprise ; le greffon `pytest_parallele` s'y pèse pour partager les fichiers
 entre les tranches de la course suivante, et une session y lit, sans API
 GitHub, où passe le temps de la suite (action 135).
 
@@ -44,15 +44,25 @@ def par_fichier(sorties: list[Path]) -> dict[str, float]:
     return durees
 
 
-def tableau(durees: dict[str, float]) -> str:
-    """Un fichier et ses secondes entières par ligne, dans l'ordre des noms ;
-    ce qui pèse moins d'une seconde ne s'écrit pas, et ne change donc pas le
-    tableau d'une course à l'autre."""
+def tableau(durees: dict[str, float], avant: str = "", avec_memoire: bool = False) -> str:
+    """Un fichier par ligne, dans l'ordre des noms, et ses secondes entières,
+    sans mémoire des calculs puis avec. La course n'a mesuré que l'une : l'autre
+    se reprend du tableau d'``avant``, et, faute d'y être, vaut la nouvelle. Ce
+    qui pèse moins d'une seconde des deux côtés ne s'écrit pas."""
+    anciennes = {}
+    for ligne in avant.splitlines():
+        if ligne.strip() and not ligne.startswith("#"):
+            fichier, sans, *avec = ligne.split("\t")
+            anciennes[fichier] = [int(sans), int(avec[0] if avec else sans)]
     lignes = ["# Ce que chaque fichier de tests a duré, en secondes de processus, à la",
-              "# dernière course de tests.yml partie sans mémoire des calculs : écrit par",
-              "# GitHub (scripts/durees_suite.py), jamais à la main. Action 135."]
-    lignes += [f"{fichier}\t{round(secondes)}" for fichier, secondes in sorted(durees.items())
-               if round(secondes) >= 1]
+              "# dernière course de tests.yml partie sans mémoire des calculs, puis à la",
+              "# dernière qui l'avait reprise : écrit par GitHub (scripts/durees_suite.py),",
+              "# jamais à la main. Action 135."]
+    for fichier, secondes in sorted(durees.items()):
+        mesures = anciennes.get(fichier, [round(secondes)] * 2)
+        mesures[avec_memoire] = round(secondes)
+        if max(mesures) >= 1:
+            lignes.append(f"{fichier}\t{mesures[0]}\t{mesures[1]}")
     return "\n".join(lignes) + "\n"
 
 
