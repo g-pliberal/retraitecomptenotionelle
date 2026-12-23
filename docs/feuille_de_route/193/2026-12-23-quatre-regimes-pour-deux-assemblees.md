@@ -12,7 +12,7 @@ deux : il y en a quatre, chacun avec son règlement, sa caisse et ses comptes.
 | Régime | Pensionnés fin 2025 | Simulé |
 |---|---|---|
 | Députés (`assemblees_parlementaires`, code gardé) | 1 926 | oui |
-| Sénateurs (`senateurs`) | 746 | aux règles des députés |
+| Sénateurs (`senateurs`) | 746 | estimés, voir la note suivante |
 | Personnel de l'Assemblée nationale | 1 445 | non |
 | Personnel du Sénat | 1 258 | non |
 
@@ -28,14 +28,15 @@ d'avant 1992. Personne ne publie leurs comptes à part : elles restent une fiche
 
 **Le règlement du Sénat n'est pas publié.** Le Journal officiel n'a que l'ordre
 du jour de son Bureau, et celui du régime par points (arrêté de Questure
-n° 2010-1329) a été refusé à Sauvegarde retraites. Les sénateurs gardent les règles des députés, et la fiche
-le dit. L'écart est grand : Public Sénat (12 juillet 2023) donne 2 200 euros nets
+n° 2010-1329) a été refusé à Sauvegarde retraites. Les sénateurs gardaient les règles des députés à cette
+étape. L'écart est grand : Public Sénat (12 juillet 2023) donne 2 200 euros nets
 par mois pour un mandat de six ans, 1 800 depuis la réforme de 2023 ; le
-simulateur sert environ la moitié de ces 1 800 euros, faute du régime complémentaire par points
-et de la vraie valeur de l'annuité.
+simulateur servait environ la moitié de ces 1 800 euros, faute du régime complémentaire par points
+et de la vraie valeur de l'annuité. Le propriétaire a choisi le même jour de
+l'estimer (`2026-12-23-la-pension-des-senateurs-estimee.md`).
 
 **Aucune simulation ne bouge** : le statut `parlementaire` reste aux députés, le
-statut `senateur` s'ajoute au menu avec les mêmes règles.
+statut `senateur` s'ajoute au menu, aux mêmes règles à cette étape.
 
 Tests : `tests/test_page_caisses.py`, `tests/test_regimes_des_elus.py`,
 `tests/test_gestionnaires.py`.

@@ -2,7 +2,7 @@ code: senateurs
 rang: 735
 nom: Pensions des anciens sénateurs
 famille: special
-# Intégré, par assimilation aux députés : le règlement de la caisse n'est pas
+# Intégré, comme les députés : le règlement de la caisse n'est pas
 # publié, et le Sénat dit que sa pension joint une part de base, en annuités, et
 # une part complémentaire, en points, l'une et l'autre dans la même caisse.
 etage: integre
@@ -35,30 +35,33 @@ inventaire:
   manque: >-
     Le règlement de la caisse n'est pas publié : le Journal officiel ne porte que
     l'ordre du jour du Bureau du Sénat, qui a refusé de communiquer celui de son
-    régime par points (Sauvegarde retraites, étude n° 55). La fiche applique aux
-    sénateurs les règles des députés : âges, durées, taux par annuité, retenue.
-    Ce qu'on sait du Sénat s'en écarte. La pension y est bien plus haute : un
-    mandat de six ans donnait environ 2 200 euros nets par mois, 1 800 après la
-    réforme de 2023 (Public Sénat, 12 juillet 2023), quand cinq ans de mandat
-    de député en donnent 684. L'annuité y valait 2,94 % de la seule indemnité
-    de base, d'après le relevé d'un sénateur parti en 2008 (même étude), et un régime complémentaire par points, cotisé presque
-    autant (2,19 millions d'euros en 2025, contre 2,38 pour la base), s'y
-    ajoute : il n'est pas porté. La retenue du Sénat, 9,46 % en 2010, est
-    remplacée par celle des députés. La suspension de 2026, que l'Assemblée a
-    transposée, est appliquée sans texte du Sénat.
+    régime par points (Sauvegarde retraites, étude n° 55). La pension est donc
+    estimée d'après deux montants que Public Sénat a donnés le 12 juillet 2023 :
+    2 200 euros nets par mois pour un mandat de six ans, 1 800 après la réforme,
+    base et complémentaire ensemble. Les sénateurs élus pour la première fois en
+    septembre 2023 ont le barème réduit dès leur élection : la fiche ne le leur
+    applique qu'à partir de 2027, comme aux autres. Les âges sont ceux des
+    députés, suspension de 2026 comprise, sans texte du Sénat pour celle-ci. La
+    part du Sénat d'avant 2012, lue pour 2008 seulement, et la réversion de 60 % ne sont pas portées.
 structure:
   type_calcul: annuites
-# LES PARAMÈTRES SONT CEUX DES DÉPUTÉS (`assemblees_parlementaires.yaml`, où chaque
-# période cite le règlement), faute d'un règlement publié : voir `manque`. Qui les
-# change là les change ici (`tests/test_regimes_des_elus.py` compare les deux).
+# LA PENSION EST ESTIMÉE (décision du propriétaire, 23 décembre 2026), le règlement de
+# la caisse n'étant pas publié : la fiche `senateurs_pension_des_anciens_senateurs` en
+# donne le calcul. Base et complémentaire ensemble, une annuité vaut 5,38 % de
+# l'indemnité, 4,40 % à partir de 2027, et la pension s'arrête à l'indemnité. Les âges
+# et la durée requise sont ceux des députés : la durée est aussi celle que les autres
+# régimes opposent, et n'entre pas dans le montant servi ici.
+# Le renvoi `annuites_au_taux_de_leur_annee` ne cite aucun texte, faute de règlement
+# publié : c'est le seul du régime, compté dans tests/cliquets_du_droit_date/par_regime.yaml.
 liquidation:
   - du: 1930-01-01
     au: 2009-01-01
     age_ouverture: 60
     age_taux_plein: 60
     duree_requise_trimestres: 160
-    taux_plein: 0.8440
+    taux_plein: 1.0000
     salaire_reference: carriere_entiere
+    annuites_au_taux_de_leur_annee: senateurs_pension_des_anciens_senateurs
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [majoration_enfants, reversion]
@@ -69,8 +72,9 @@ liquidation:
     age_table: assemblee_nationale
     duree_requise_trimestres: 161
     duree_requise_calendrier: assemblee_nationale
-    taux_plein: 0.8440
+    taux_plein: 1.0000
     salaire_reference: carriere_entiere
+    annuites_au_taux_de_leur_annee: senateurs_pension_des_anciens_senateurs
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [majoration_enfants, reversion]
@@ -81,8 +85,9 @@ liquidation:
     age_table: assemblee_nationale
     duree_requise_trimestres: 166
     duree_requise_calendrier: assemblee_nationale
-    taux_plein: 0.8440
+    taux_plein: 1.0000
     salaire_reference: carriere_entiere
+    annuites_au_taux_de_leur_annee: senateurs_pension_des_anciens_senateurs
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [majoration_enfants, reversion]
@@ -93,8 +98,9 @@ liquidation:
     age_table: assemblee_nationale
     duree_requise_trimestres: 166
     duree_requise_calendrier: assemblee_nationale
-    taux_plein: 0.8440
+    taux_plein: 1.0000
     salaire_reference: carriere_entiere
+    annuites_au_taux_de_leur_annee: senateurs_pension_des_anciens_senateurs
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [majoration_enfants, reversion]
@@ -105,8 +111,9 @@ liquidation:
     age_table: assemblee_nationale
     duree_requise_trimestres: 167
     duree_requise_calendrier: assemblee_nationale
-    taux_plein: 0.8440
+    taux_plein: 1.0000
     salaire_reference: carriere_entiere
+    annuites_au_taux_de_leur_annee: senateurs_pension_des_anciens_senateurs
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [majoration_enfants, reversion]
@@ -116,54 +123,62 @@ liquidation:
     age_table: assemblee_nationale
     duree_requise_trimestres: 172
     duree_requise_calendrier: assemblee_nationale
-    taux_plein: 0.8440
+    taux_plein: 1.0000
     salaire_reference: carriere_entiere
+    annuites_au_taux_de_leur_annee: senateurs_pension_des_anciens_senateurs
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [majoration_enfants, reversion]
+# `duree_requise_des_annuites` : les trimestres qui mènent à l'indemnité entière,
+# 4 / 5,3833 % = 74,30 et 4 / 4,4046 % = 90,81.
 cotisation:
   - du: 1930-01-01
-    au: 2009-01-01
+    au: 2010-01-01
+    duree_requise_des_annuites: 74.30
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0785
+    taux_cotisation_retraite: 0.1358
     part_salariale: 1.00
-  - du: 2009-01-01
-    au: 2015-01-01
+    notes: >-
+      Double cotisation du sénateur, que presque tous versaient (Sauvegarde
+      retraites, étude n° 55), au taux d'avant la hausse de 8,25 % du 1er janvier
+      2010 : 2 × 9,46 % / 1,0825 de l'indemnité de base, 77,67 % de l'indemnité
+      entière (5 547,77 € sur 7 142,75 €). La part du
+      Sénat, lue pour 2008 seulement (7,7 millions d'euros, accessoires compris,
+      pour 3,4 des sénateurs), n'est pas portée.
+  - du: 2010-01-01
+    au: 2012-01-01
+    duree_requise_des_annuites: 74.30
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0785
+    taux_cotisation_retraite: 0.1470
     part_salariale: 1.00
-  - du: 2015-01-01
-    au: 2016-01-01
+    notes: >-
+      La même, à 9,46 % (communiqué du Sénat du 15 décembre 2010) : 2 × 9,46 % ×
+      77,67 %. Le régime par points la remplace le 1er octobre 2011, compté ici
+      de 2012.
+  - du: 2012-01-01
+    au: 2027-01-01
+    duree_requise_des_annuites: 74.30
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0934
-    part_salariale: 1.00
-  - du: 2016-01-01
-    au: 2017-01-01
+    taux_cotisation_retraite: 0.4183
+    part_salariale: 0.3623
+    notes: >-
+      Base et complémentaire, aux comptes du Sénat de 2025 (rapport n° 628) :
+      4 830 148 € des sénateurs et 8 502 050 € du Sénat, pour
+      24 753 039 € d'indemnité de base, 77,67 % de l'indemnité entière ; supposés
+      constants depuis 2012 (15,3 % pour le sénateur en 2016, étude n° 55 ;
+      15,2 % ici).
+  - du: 2027-01-01
+    duree_requise_des_annuites: 90.81
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0969
-    part_salariale: 1.00
-  - du: 2017-01-01
-    au: 2018-01-01
-    assiette: deplafonnee
-    taux_cotisation_retraite: 0.1004
-    part_salariale: 1.00
-  - du: 2018-01-01
-    au: 2019-01-01
-    assiette: deplafonnee
-    taux_cotisation_retraite: 0.3093
-    part_salariale: 0.333333
-  - du: 2019-01-01
-    au: 2020-01-01
-    assiette: deplafonnee
-    taux_cotisation_retraite: 0.3174
-    part_salariale: 0.333333
-  - du: 2020-01-01
-    assiette: deplafonnee
-    taux_cotisation_retraite: 0.3255
-    part_salariale: 0.333333
+    taux_cotisation_retraite: 0.4183
+    part_salariale: 0.3623
+    notes: >-
+      La baisse de 20 % des pensions, « en 2026, soit après le renouvellement
+      sénatorial suivant » pour les sénateurs en poste (Public Sénat, 12 juillet
+      2023), sans toucher les droits acquis.
 
 caisse:
-  relue: {le: 2026-12-23, regle: "ed0ace4bfb2e"}
+  relue: {le: 2026-12-23, regle: "9c4f5ce8a6fa"}
   ident: senateurs
   rang: 378
   famille: elus
@@ -192,7 +207,7 @@ caisse:
     {retraites} pensionnés fin {annee} pour 348 sièges ; ses placements paient
     plus des deux tiers des pensions.
   simulateur: >-
-    Le règlement du Sénat n'est pas publié : il applique celui des députés. Le
-    résultat est trop bas, car les annuités du Sénat valent davantage et la
-    retraite complémentaire par points manque.
+    Le règlement du Sénat n'est pas publié : la pension est estimée d'après les
+    montants connus, environ 2 200 euros nets par mois pour un mandat de six ans,
+    1 800 pour un mandat commencé après 2026.
   chiffres: {suivi: caisse}

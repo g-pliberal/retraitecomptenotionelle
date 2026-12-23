@@ -3,9 +3,9 @@ id: senateurs_pension_des_anciens_senateurs
 intitule: >-
   L'ancien sénateur reçoit de la caisse des retraites des anciens sénateurs une pension
   de base en annuités et, depuis le 1er octobre 2011, une pension complémentaire en
-  points. Le règlement n'est pas publié : le modèle lui applique, par défaut, les règles
-  de la caisse des députés — l'âge et la durée de la génération, la valeur de l'annuité,
-  la retenue et le double qu'y ajoute l'assemblée —, et ne porte pas les points.
+  points. Le règlement n'est pas publié : le modèle estime les deux ensemble, 5,38 % de
+  l'indemnité par annuité et 4,40 % à partir de 2027, d'après les montants connus, sans
+  dépasser l'indemnité, aux âges des députés.
 domaine: duree
 regimes: [senateurs]
 etape: liquider_chaque_regime
@@ -20,13 +20,14 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 versions:
-- id: regles_des_deputes
+- id: estimee_d_apres_les_montants_publies
   statut: supposee
   hypothese: >-
-    les règles de la caisse des députés (fiche deputes_pension_des_anciens_deputes)
-    valent pour les sénateurs : le Sénat dit son régime « régi par des règles analogues à
-    celles qui sont appliquées en matière de retraite aux fonctionnaires de l'État », et
-    son Bureau a transposé le 12 juillet 2023 les mêmes 64 ans et 43 annuités
+    chaque annuité vaut le même pourcentage de l'indemnité, base et complémentaire
+    ensemble, que l'on tire des deux montants donnés par Public Sénat le 12 juillet
+    2023 ; les âges sont ceux des députés, le Sénat disant son régime « régi par des
+    règles analogues à celles qui sont appliquées en matière de retraite aux
+    fonctionnaires de l'État »
   fiabilite: estimee
   textes:
   - id: JORFARTI000047782526
@@ -43,8 +44,18 @@ versions:
     liquidation.date_effet: [null, null]
   contenu:
     calcul: >-
-      celui des députés : 84,4 % de l'indemnité pour la durée maximale de la génération,
-      40 à 43 annuités, sans décote ni surcote
+      « un mandat de 6 ans donne droit à une retraite de 2.200 euros net. Après la réforme,
+      la pension sera environ de 1.800 euros », pour une indemnité de 7 493 € bruts. Brut :
+      2 200 / 0,909 = 2 420 €, soit 32,3 % de l'indemnité et 5,38 % par annuité ; 1 800 /
+      0,909 = 1 980 €, soit 26,4 % et 4,40 % (CSG, CRDS et CASA : 9,1 %)
+    controle: >-
+      la pension moyenne de 4 467 € nets au 1er juin 2016 pour 12 ans et 9 mois de mandat
+      (étude n° 55) donne 5,30 % par annuité, pour une indemnité de 7 142,75 € et 7,4 % de
+      prélèvements : 1,6 % d'écart
+    baisse: >-
+      « La baisse va s'appliquer tout de suite pour les nouveaux élus de septembre 2023.
+      Pour ceux en poste, ce sera en 2026, soit après le renouvellement sénatorial suivant
+      […] cette baisse ne sera pas rétroactive » : les annuités de 2027 et après
     publie_par_le_senat: >-
       réforme de 2010 : ouverture portée de 60 à 62 ans, 41 annuités puis 41,5 au 1er
       juillet 2013, retenue de 9,46 % au 1er janvier 2010, double cotisation remplacée au
@@ -54,35 +65,36 @@ versions:
   exemples: aucun trouvé
 approximations:
 - ecart: >-
-    la valeur de l'annuité et son assiette sont celles des députés, 2,11 à 1,96 % des
-    sommes soumises à retenue ; au Sénat, 2,94 % de la seule indemnité de base, d'après le
-    relevé d'un sénateur parti en 2008, que ses services disaient encore juste en décembre
-    2016 (Sauvegarde retraites, étude n° 55), et un régime complémentaire par points s'y ajoute, cotisé
-    presque autant que la base (2,19 millions d'euros contre 2,38 en 2025), que le modèle
-    ne porte pas
+    la part de base (2,94 % de l'indemnité de base par annuité, d'après le relevé d'un
+    sénateur parti en 2008, étude n° 55) et les points du complémentaire ne sont pas
+    séparés, la valeur du point étant inconnue ; un seul pourcentage vaut pour tous les
+    mandats d'avant 2027, ceux où la double cotisation ajoutait des annuités compris
   effet: >-
-    la pension simulée est trop basse : un mandat de six ans donnait environ 2 200 euros
-    nets par mois, 1 800 pour les élus de septembre 2023 et après (Public Sénat, 12
-    juillet 2023) ; le modèle sert environ la moitié de ces 1 800 euros
+    sur la pension moyenne de 2016, 1,6 % d'écart ; plus pour qui a siégé au-delà des
+    quinze ans que la double cotisation couvrait
 - ecart: >-
-    la retenue est celle des députés, 7,85 % jusqu'en 2015 ; celle du Sénat était de 9,46
-    % au 1er janvier 2010 (son communiqué du 15 décembre 2010), puis de 9,83 % de
-    l'indemnité de base (étude n° 55)
+    les sénateurs élus pour la première fois en septembre 2023 ont le barème réduit dès
+    leur élection ; le modèle le prend en 2027 pour tous
+  effet: leur annuité de 2023 à 2026 est comptée 5,38 % au lieu de 4,40 %
+- ecart: >-
+    la baisse tirée des deux montants arrondis est de 18 %, quand le Bureau du Sénat dit
+    20 % : 1 760 euros au lieu de 1 800
+  effet: 2 % de trop sur les annuités de 2027 et après, au plus
+- ecart: >-
+    la pension ne dépasse jamais l'indemnité, règle de 2023 ; avant elle, aucun plafond
+    n'est connu
+  effet: sur les seuls mandats de plus de dix-huit ans et demi
+- ecart: >-
+    la cotisation de 2025 (41,8 % de l'indemnité, dont 36,2 % payés par le sénateur) est
+    supposée constante depuis 2012 ; avant, la part du Sénat, lue pour
+    2008 seulement (7,7 millions d'euros pour 3,4 des sénateurs, étude n° 55), manque
   effet: sur le compte notionnel des sénateurs, non sur leur pension
 - ecart: >-
     la suspension de 2026, que l'Assemblée a transposée par l'arrêté du Bureau n° 49/XVII du
     13 mai 2026, est appliquée aux sénateurs sans qu'aucun texte lu ne le dise
   effet: un ou deux trimestres d'âge de moins, pour les générations 1964 à 1968
-- ecart: >-
-    la part du Sénat est tenue pour le double de la retenue depuis 2018, et absente
-    avant, comme à l'Assemblée ; l'iFRAP donne bien le double pour la part de base, et une fois
-    et demie pour les points, ce que les comptes de 2025 confirment (8,50 millions
-    d'euros du Sénat pour 4,83 des sénateurs) ; avant 2018, elle manque
-  effet: sur le compte notionnel des sénateurs, non sur leur pension
-- ecart: >-
-    ni le plafond de la pension à l'indemnité, ni la baisse de 20 % des droits acquis
-    depuis la réforme de 2023, ni la réversion de 60 % ne sont portés
-  effet: non mesuré ; aucune réversion n'est servie, comme pour les députés
+- ecart: la réversion, 60 % de la pension depuis 2014, n'est pas portée
+  effet: aucune réversion n'est servie, comme pour les députés
 sources:
   lu_le: 2026-12-23
   prochaine_relecture: 2027-12-23
@@ -107,23 +119,34 @@ sources:
     url: https://www.senat.fr/rap/r25-628/r25-6281.pdf
     date: 2026-12-23
   - type: autre
+    reference: "Public Sénat, « Les sénateurs vont baisser de 20 % leurs pensions de retraite », 12 juillet 2023"
+    date: 2026-12-23
+  - type: autre
     reference: "Sauvegarde retraites, étude n° 55, janvier 2017, sur la retraite des sénateurs"
     url: https://www.sauvegarde-retraites.org/docs/Etude%2055%20senateurs.pdf
     date: 2026-12-23
 code:
+  interrupteurs:
+    annuites_au_taux_de_leur_annee: true
   moteur: >-
-    une fiche de régime en annuités, copie des paramètres des députés (`age_table` et
-    `duree_requise_calendrier: assemblee_nationale`)
+    `annuites_au_taux_de_leur_annee` : les trimestres de chaque ligne de cotisation pèsent
+    la durée de la liquidation (celle des députés, 100 % de l'indemnité) sur la durée requise
+    de leurs annuités, 74,30 jusqu'en 2026 et 90,81 depuis ; le taux plein borne la somme.
+    L'âge se lit à la génération (`age_table: assemblee_nationale`)
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee
   parametres: >-
-    regimes/senateurs.yaml : taux_plein, duree_requise_trimestres,
-    taux_cotisation_retraite, part_salariale
+    regimes/senateurs.yaml : taux_plein, duree_requise_trimestres, duree_requise_calendrier,
+    duree_requise_des_annuites, taux_cotisation_retraite, part_salariale
   tests: tests/test_regimes_des_elus.py
 historique:
 - >-
   2026-12-23 — les sénateurs ont leur régime : ils étaient assimilés dans la fiche des
   députés. La pension simulée ne change pas.
+- >-
+  2026-12-23 — le propriétaire choisit d'estimer la pension d'après les montants publiés,
+  au lieu des règles des députés, qui en servaient environ un tiers.
 effet: >-
-  Les anciens sénateurs, dont la pension simulée est celle d'un député au même mandat.
+  Les anciens sénateurs : un mandat de six ans donne environ 2 200 euros nets par mois,
+  1 800 à partir de 2027, au lieu d'environ 800 aux règles des députés.

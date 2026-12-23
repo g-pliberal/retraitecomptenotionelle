@@ -490,8 +490,8 @@ affiliations:
       - {debut: 1930, fin: null, regimes: [senateurs]}
     note: >-
       Le revenu saisi est l'indemnité parlementaire. Le règlement de la caisse
-      du Sénat n'est pas publié : la fiche suit celui des députés, dont elle est
-      séparée depuis le 23 décembre 2026.
+      du Sénat n'est pas publié : la pension est estimée d'après les montants
+      que Public Sénat a donnés en 2023.
 
   membre_cese:
     libelle: Membre du Conseil économique, social et environnemental

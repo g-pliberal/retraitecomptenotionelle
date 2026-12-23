@@ -1572,11 +1572,12 @@ def test_chaque_assemblee_a_deux_regimes_l_un_pour_ses_elus_l_autre_pour_son_per
     assert lignes["senateurs"].statuts == ("senateur",)
 
 
-def test_la_fiche_des_senateurs_dit_que_leur_reglement_n_est_pas_publie():
-    # Le Sénat n'en publie que des extraits : la fiche applique les règles des
-    # députés, le dit, et donne ce que le Sénat a dit payer.
+def test_la_fiche_des_senateurs_dit_que_leur_pension_est_estimee():
+    # Le règlement du Sénat n'est pas publié : la fiche estime la pension d'après
+    # les montants que le Sénat a rendus publics, et le dit.
     simulateur = bulles(DONNEES)["senateurs"]["simulateur"]
-    assert "n'est pas publié" in simulateur and "députés" in simulateur
+    assert "n'est pas publié" in simulateur and "estim" in simulateur
+    assert "1 800" in simulateur
 
 
 #: Les fiches qui réunissent plusieurs petits régimes, faute de comptes à part

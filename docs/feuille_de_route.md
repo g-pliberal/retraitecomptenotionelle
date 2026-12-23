@@ -8476,7 +8476,8 @@ dernier effectif observé, avec son année et ses sources. Lire
 `docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
 l'ordre : compléter les séries des fiches à une seule année ; ajouter la
 pension moyenne ; obtenir le règlement de la caisse des sénateurs, dont la
-pension simulée est environ la moitié de la vraie. Notes :
+pension est estimée d'après les montants publiés. Notes :
+`193/2026-12-23-la-pension-des-senateurs-estimee.md`,
 `193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
 `193/2026-12-22-le-nom-le-compte-et-les-familles.md`,
 `193/2026-12-22-les-chiffres-observes-en-tete.md`,

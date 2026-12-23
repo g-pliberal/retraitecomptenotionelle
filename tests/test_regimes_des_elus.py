@@ -48,35 +48,102 @@ def test_la_subvention_de_l_assemblee_double_la_retenue_du_depute_au_compte(simu
     assert totale == pytest.approx(3 * retenue, rel=1e-3)
 
 
-def _pension_d_un_elu(s, statut):
-    """Douze années de mandat, l'élu né en janvier 1970, cadre avant et après."""
+def _pension_d_un_elu(s, statut, debut=45.0, fin=57.0, naissance=1970):
+    """L'élu né en janvier, cadre avant et après son mandat : ses pensions."""
     c = Carriere.depuis_parcours(
-        annee_naissance=1970, sexe="H", mois_naissance=1, age_liquidation=64.0, macro=s.macro,
-        metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier(statut, 45.0, 2.5),
-                 Metier("salarie_prive_cadre", 57.0, 2.0)])
-    return {p.regime: p.montant for p in s.scenario_actuel.calculer(c).pensions_par_regime}
+        annee_naissance=naissance, sexe="H", mois_naissance=1, age_liquidation=64.0, macro=s.macro,
+        metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier(statut, debut, 2.5),
+                 Metier("salarie_prive_cadre", fin, 2.0)])
+    return {p.regime: p for p in s.scenario_actuel.calculer(c).pensions_par_regime}
 
 
 def test_le_senateur_releve_de_la_caisse_du_senat_et_non_de_celle_des_deputes(simulateur):
     # Deux caisses, deux résolutions : celle du 23 décembre 1904 pour les députés
-    # (règlement, article 1er), celle du 28 janvier 1905 pour les sénateurs. Le
-    # règlement du Sénat n'est pas publié : ses pensions suivent celui des députés,
-    # soit par annuité 84,4 % / 43 des sommes soumises à retenue, comme eux.
-    depute = _pension_d_un_elu(simulateur, "parlementaire")
-    senateur = _pension_d_un_elu(simulateur, "senateur")
-    assert "senateurs" not in depute and "assemblees_parlementaires" not in senateur
-    assert senateur["senateurs"] == pytest.approx(depute["assemblees_parlementaires"])
+    # (règlement, article 1er), celle du 28 janvier 1905 pour les sénateurs.
+    assert "senateurs" not in _pension_d_un_elu(simulateur, "parlementaire")
+    assert "assemblees_parlementaires" not in _pension_d_un_elu(simulateur, "senateur")
 
 
-def test_les_senateurs_gardent_les_parametres_des_deputes_tant_que_leur_reglement_manque():
-    # Deux fichiers pour deux régimes, mais une seule source lue : qui corrige
-    # l'un corrige l'autre, jusqu'au règlement du Sénat.
-    def parametres(code):
-        fiche = charger_yaml(DONNEES / "reference" / "regimes" / f"{code}.yaml")
-        return [[{k: v for k, v in ligne.items() if k != "notes"} for ligne in fiche[bloc]]
-                for bloc in ("liquidation", "cotisation")]
+# LA PENSION DES SÉNATEURS, ESTIMÉE (décision du propriétaire, 23 décembre 2026) : le
+# règlement du Sénat n'est pas publié. Public Sénat, 12 juillet 2023 : « un mandat de
+# 6 ans donne droit à une retraite de 2.200 euros net. Après la réforme, la pension sera
+# environ de 1.800 euros » ; « le montant brut mensuel de l'indemnité parlementaire
+# s'élève à 7.493 euros ». La CSG au taux normal, la CRDS et la CASA retiennent 9,1 % d'une
+# pension (8,3 + 0,5 + 0,3).
+INDEMNITE = 7_493.0
+NET = 1 - 0.091
 
-    assert parametres("senateurs") == parametres("assemblees_parlementaires")
+
+def _net_par_mois(s, debut, fin):
+    pension = _pension_d_un_elu(s, "senateur", debut, fin)["senateurs"]
+    moyenne = float(re.search(r"SR ([\d,.]+) €", pension.detail).group(1).replace(",", ""))
+    return pension.montant / moyenne * INDEMNITE * NET
+
+
+def test_un_mandat_de_six_ans_d_avant_la_reforme_donne_au_senateur_2200_euros_nets(simulateur):
+    assert _net_par_mois(simulateur, 47.0, 53.0) == pytest.approx(2_200, rel=0.005)
+
+
+def test_un_mandat_de_six_ans_d_apres_la_reforme_donne_au_senateur_1800_euros_nets(simulateur):
+    # « Pour ceux en poste, ce sera en 2026, soit après le renouvellement sénatorial » :
+    # un mandat de 2027 à 2032.
+    assert _net_par_mois(simulateur, 57.0, 63.0) == pytest.approx(1_800, rel=0.005)
+
+
+def test_un_mandat_a_cheval_sur_la_reforme_compte_chaque_annuite_a_son_taux(simulateur):
+    # « Cette baisse ne sera pas rétroactive » : 2024 à 2029, trois années de chaque
+    # côté, soit la moyenne de 2 200 et de 1 800 euros.
+    assert _net_par_mois(simulateur, 54.0, 60.0) == pytest.approx(2_000, rel=0.005)
+
+
+def test_le_mandat_de_senateur_ne_change_pas_la_pension_des_autres_regimes(simulateur):
+    # La durée du taux plein est de 172 trimestres à la génération 1970 (L. 161-17-3) :
+    # 43 annuités, que le Bureau du Sénat a reprises. La façon dont le Sénat compte ses
+    # annuités n'ôte rien à la décote d'un libéral devenu sénateur, celle qu'aurait le
+    # même devenu député.
+    def autres(statut):
+        c = Carriere.depuis_parcours(
+            annee_naissance=1970, sexe="H", mois_naissance=1, age_liquidation=64.0,
+            macro=simulateur.macro,
+            metiers=[Metier("profession_liberale", 30.0, 2.0), Metier(statut, 47.0, 2.5),
+                     Metier("profession_liberale", 53.0, 2.0)])
+        return {p.regime: p.montant for p in simulateur.scenario_actuel.calculer(c)
+                .pensions_par_regime if p.regime not in ("senateurs", "assemblees_parlementaires")}
+
+    senateur = autres("senateur")
+    assert "cnavpl" in senateur
+    assert senateur == pytest.approx(autres("parlementaire"))
+
+
+def test_la_pension_moyenne_que_le_senat_donnait_en_2016_confirme_l_estimation():
+    # Sauvegarde retraites, étude n° 55 : « 4 467 € nets au 1er juin 2016, pour une durée
+    # moyenne d'un mandat de 12 ans et 9 mois », quand l'indemnité brute est de 7 142,75 € ;
+    # la CSG, la CRDS et la CASA retenaient alors 7,4 %. Une source que l'estimation ne lit
+    # pas : l'écart reste sous 3 %.
+    fiche = charger_yaml(DONNEES / "reference" / "regimes" / "senateurs.yaml")
+    ligne, = (li for li in fiche["cotisation"] if str(li["du"]) <= "2016-01-01" < str(li["au"]))
+    par_annuite = 4 / ligne["duree_requise_des_annuites"]
+    assert par_annuite == pytest.approx(4_467 / 0.926 / 7_142.75 / 12.75, rel=0.03)
+
+
+def test_la_pension_du_senateur_ne_depasse_pas_l_indemnite(simulateur):
+    # Bureau du Sénat, 12 juillet 2023 : « plafonner ce montant afin qu'il ne puisse
+    # excéder celui de l'indemnité parlementaire ». Trente ans de mandat y mèneraient.
+    pension = _pension_d_un_elu(simulateur, "senateur", 33.0, 63.0)["senateurs"]
+    moyenne = float(re.search(r"SR ([\d,.]+) €", pension.detail).group(1).replace(",", ""))
+    assert pension.montant == pytest.approx(moyenne, rel=1e-3)
+
+
+def test_le_senat_et_le_senateur_cotisent_ce_que_disent_ses_comptes(simulateur):
+    # Rapport du Sénat n° 628 sur ses comptes de 2025 : 24 753 039 € d'indemnité de
+    # base, 77,67 % de l'indemnité entière (5 547,77 € sur 7 142,75 €, étude n° 55) ;
+    # cotisations salariales 2 378 060 + 2 191 609 + 260 479 €, patronales 8 502 050 €.
+    fiche = charger_yaml(DONNEES / "reference" / "regimes" / "senateurs.yaml")
+    ligne = fiche["cotisation"][-1]
+    salariale, patronale = 2_378_060 + 2_191_609 + 260_479, 8_502_050
+    assert ligne["taux_cotisation_retraite"] == pytest.approx(
+        (salariale + patronale) / (24_753_039 / (5_547.77 / 7_142.75)), abs=1e-4)
+    assert ligne["part_salariale"] == pytest.approx(salariale / (salariale + patronale), abs=1e-4)
 
 
 def _resultat_du_cese(s, debut, fin, enfants=0):

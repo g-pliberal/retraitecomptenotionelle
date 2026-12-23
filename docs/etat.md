@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **73 sur 364** (242 exemples : 233 reproduits, 9 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **194 sur 364**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **73 sur 364**, par 1 143 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **74 sur 364**, par 1 149 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **271 sur 364**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **303 sur 364**, soit 1544 versions, dont 220 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
@@ -503,7 +503,7 @@ Et 46 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `sam_parents_24_23` | approchee | Mères (par défaut dans le modèle) liquidant depuis septembre 2026 : +1 à +2 % de salaire de référence. |
 | `seconde_pension` | approchee | Les retraités en cumul intégral depuis 2023 : leurs cotisations, jusque-là à fonds perdus, leur ouvrent une seconde pension, au plus 5 % du… |
 | `sections_liberales_majoration_enfants` | approchee | Aucune des trois fiches ne la portait avant le 23 septembre 2026 : 10 % de complémentaire en moins pour tout parent de trois enfants. |
-| `senateurs_pension_des_anciens_senateurs` | approchee | Les anciens sénateurs, dont la pension simulée est celle d'un député au même mandat. |
+| `senateurs_pension_des_anciens_senateurs` | approchee | Les anciens sénateurs : un mandat de six ans donne environ 2 200 euros nets par mois, 1 800 à partir de 2027, au lieu d'environ 800 aux règ… |
 | `services_passes_cadres_1974` | approchee | Le cadre ne cotise plus à l'Arrco de 1961 à 1973 : sa pension du scénario 1 prise depuis 1974 ne change pas, son compte notionnel perd ces… |
 | `services_passes_generalisation_1973` | approchee | Le non-cadre d'un secteur sans complémentaire avant 1973, statut neuf : sa pension du scénario 1 est celle du salarié couvert, son compte n… |
 | `services_passes_outre_mer` | approchee | Les salariés de Nouvelle-Calédonie, et d'un an ceux de Saint-Pierre-et-Miquelon. |
