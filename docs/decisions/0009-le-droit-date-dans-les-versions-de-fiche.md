@@ -625,7 +625,7 @@ rédaction ; une rédaction qui ne change rien se dit donc telle. La réponse
 d'une fiche ne vaut que pour elle. Une rédaction que l'index apporte après la
 pose du cliquet n'a pas de dette admise : quatorze jours après son
 inscription, la suite échoue tant qu'une fiche qui cite son article n'a pas
-répondu (depuis le 23 décembre 2026, elle avertit sans bloquer) ; d'ici là, la veille et le tableau de bord la montrent. Le délai
+répondu ; d'ici là, la veille et le tableau de bord la montrent. Le délai
 tient à ce que l'inscription du lundi est commitée par GitHub : sans lui,
 `main` rougirait sans qu'aucune session y soit pour rien, et la première
 venue aurait à lire une loi avant son travail. Les rédactions d'avant la pose
@@ -635,6 +635,10 @@ la fiche cite la rédaction sans l'avoir coupée en version, dont 269 dans les
 rien, à lire d'abord. Un compte seul ne suffirait pas : une rédaction neuve
 remplace celle qu'elle abroge, et le nombre ne bouge pas. L'alarme tient donc
 à la date d'inscription, non au compte.
+
+*Depuis le 23 décembre 2026*, par décision du propriétaire, le délai de
+quatorze jours passé, la suite avertit et ne bloque plus ; la dette admise,
+elle, bloque toujours (action 135).
 
 **Chaque réforme déclarée a sa version.** Une fiche qui déclare une réforme
 (`reformes`) a une version dont une borne commence à la date de cette
