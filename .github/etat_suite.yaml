@@ -1,21 +1,23 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 8e90045deaf3f37ad80951292d71953e98cc6876
-date: 2026-12-23T19:54:52Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51421638422
+etat: rouge
+sources: bfd6a5f420f8bb8dc1e10743cb7618ba37534dc4
+date: 2026-12-23T20:21:22Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51425284353
+echecs:
+  - "FAILED tests/test_ecrans.py::test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque - AssertionError: ('régimes à 320', 92)"
 presomptions: vert
 durees:
-  fabrique: 736
-  suite: 366
-  tranche_1: 282
-  tranche_2: 156
-  tranche_3: 285
-  tranche_4: 366
-  tranche_5: 264
-  tranche_6: 231
-  tranche_7: 300
-  tranche_8: 345
-  garde: 306
+  fabrique: 760
+  suite: 329
+  tranche_1: 261
+  tranche_2: 329
+  tranche_3: 299
+  tranche_4: 156
+  tranche_5: 293
+  tranche_6: 252
+  tranche_7: 193
+  tranche_8: 200
+  garde: 411
 bouge:
-  temoins: 0 sur 1012
+  temoins: 1012 sur 1019
