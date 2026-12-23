@@ -4001,26 +4001,32 @@ function regimesDeRetraite(contexte) {
   const familles = Object.keys(FAMILLES_STATUT);
   const idents = familles.flatMap((famille) => Object.keys(TEXTE)
     .filter((ident) => ident in donnees && TEXTE[ident].famille === famille));
-  // Un régime sans effectif publié a sa bulle, à la plus petite taille.
   const plusGrande = Math.max(...idents.map((ident) => donnees[ident].retraites || 0));
   const carte = familles.map((famille) => {
     const bulles = idents.filter((ident) => TEXTE[ident].famille === famille)
       .map((ident) => {
         const c = donnees[ident];
-        const diametre = Math.max(5.2, Math.sqrt((c.retraites || 0) / plusGrande) * 9.5);
+        // L'aire du disque suit les retraités ; sous 6 rem, le nom n'y tient
+        // pas et s'écrit à côté (22 décembre 2026). Un compte inconnu se
+        // dessine vide, d'une taille qui ne dit rien.
+        const diametre = c.retraites === null ? 0.9
+          : Math.max(0.4, Math.sqrt(c.retraites / plusGrande) * 9.5);
+        const grande = diametre > 6;
         // Sous mille, le compte exact : « 0 k » effaçait la Comédie-Française.
         const effectif = c.retraites === null ? null : c.retraites >= 1e6 ? `${g.nombre(c.retraites / 1e6, 1)} M`
           : c.retraites >= 1e3 ? `${g.nombre(c.retraites / 1e3, 0)} k`
             : g.nombre(c.retraites, 0);
-        return `<li><a class="bulle-caisse${diametre > 6 ? " grande" : ""}" `
+        return `<li${grande ? ' class="grande"' : ""}>`
+          + `<a class="bulle-caisse${grande ? " grande" : ""}" `
           + `style="--diametre:${g.nombreBrut(diametre, 2)}rem" `
           + `href="${g.lien("/regimes", `caisse-${ident}`)}" data-vers="caisse-${ident}" `
           + `data-regime="${TEXTE[ident].regime}">`
-          + `${TEXTE[ident].court}<small>${effectif === null ? "effectifs ?"
+          + (grande ? "" : `<i class="disque${c.retraites === null ? " vide" : ""}"></i>`)
+          + `<span><b>${TEXTE[ident].court}</b><small>${effectif === null ? "effectifs ?"
             : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
           + `<small class="gere-par">géré par ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
-              gestionnaires))}</small></a></li>`;
+              gestionnaires))}</small></span></a></li>`;
       }).join("");
     return bulles && `<div class="famille-de-caisses"><h2>${FAMILLES_STATUT[famille]}</h2>`
       + `<ul class="bulles">${bulles}</ul></div>`;
@@ -4065,7 +4071,7 @@ function regimesDeRetraite(contexte) {
     `${idents.length} fiches : <span class="cle-texte">${idents.length - fermes - annexes} `
     + `régimes</span>, ${fermes} régimes fermés qui versent leurs dernières pensions et `
     + `${annexes} fiches annexes.`,
-    "Chaque bulle a la taille de ses retraités : touchez-en une. "
+    "Chaque disque a la taille de ses retraités : touchez-en un. "
     + "Une fiche annexe décrit une part, un renvoi ou une prestation. "
     + (autres.length ? `Les ${autres.length} régimes sans fiche, en pastille, `
       + "mènent à l'inventaire. " : "")

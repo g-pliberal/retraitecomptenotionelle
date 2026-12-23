@@ -777,7 +777,7 @@ def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
         assert f"géré par {caisse}" in html.unescape(bulle), (ident, bulle)
     # Gilles, 7 décembre : la bulle de la Cnav est un régime, le régime général.
     bulle = carte[carte.index('data-vers="caisse-cnav"'):]
-    assert bulle[bulle.index(">") + 1:].startswith("Régime général<small>")
+    assert bulle[bulle.index(">") + 1:].startswith("<span><b>Régime général</b><small>")
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1383,10 +1383,11 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
         assert "ne sont pas publiés à part" in fiche, ident
         assert "Source cherchée" in fiche, ident
         assert "NaN" not in fiche and "null" not in fiche and "Infinity" not in fiche, ident
-        # Sa bulle est sur la carte, à la plus petite taille, sans compte.
+        # Sa bulle est sur la carte, au disque vide, sans compte.
         bulle = re.search(rf'<a class="bulle-caisse[^"]*"[^>]*data-vers="caisse-{ident}"'
                           r'[^>]*>(.*?)</a>', corps, re.S)
         assert bulle and "effectifs ?" in bulle.group(1), ident
+        assert 'class="disque vide"' in bulle.group(1), ident
     # Les buralistes : 25 078 cotisants pour 37 696 pensionnés, un pour 1,5.
     tabac = _texte(_fiche(corps, "gerants_debits_tabac")).replace(" ", " ") \
         .replace(" ", " ")

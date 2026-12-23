@@ -1576,3 +1576,50 @@ def test_une_bulle_du_glossaire_est_tenue_par_le_navigateur():
         assert notes["echap"] == [], (ou, notes["echap"])
         assert notes["focus"], f"{ou} : Échap n'a pas laissé le focus au mot"
         assert not notes["appel"][0]["champ"], f"{ou} : l'appel a donné le focus au champ"
+
+
+#: Le texte de chaque bulle de la page des régimes, rapporté à son disque : ce
+#: qui en sort, en points. Une bulle qui est elle-même le disque (`grande`)
+#: tient son texte dedans ; une autre le porte à côté du sien, dans sa case.
+NOMS_DES_REGIMES = """(() => [...document.querySelectorAll(".bulle-caisse")].map((lien) => {
+  const petit = lien.querySelector(".disque");
+  const rond = (petit || lien).getBoundingClientRect();
+  const rayon = rond.width / 2, cx = rond.left + rayon, cy = rond.top + rayon;
+  const hote = lien.closest("li").getBoundingClientRect();
+  let sort = 0;
+  const textes = document.createTreeWalker(lien, NodeFilter.SHOW_TEXT);
+  while (textes.nextNode()) {
+    const plage = document.createRange();
+    plage.selectNodeContents(textes.currentNode);
+    for (const r of plage.getClientRects()) {
+      if (petit) {
+        sort = Math.max(sort, rond.right - r.left, r.right - hote.right, r.bottom - hote.bottom,
+                        hote.top - r.top);
+      } else {
+        for (const x of [r.left, r.right]) for (const y of [r.top, r.bottom])
+          sort = Math.max(sort, Math.hypot(x - cx, y - cy) - rayon);
+      }
+    }
+  }
+  return { nom: lien.dataset.vers, sort, disque: rond.width };
+}))()"""
+
+
+def test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque():
+    """Le 22 décembre 2026, le nom de 59 des 89 bulles de la page des régimes
+    mordait sur le bord de leur disque, et six perdaient une ligne entière,
+    blanche sur le fond clair de la page. Un nom tient dans son disque ou
+    s'écrit à côté, jamais à cheval ; et le disque des petits régimes,
+    qu'un plancher faisait tous pareils, suit de nouveau leurs retraités."""
+    resultat = jouer({"ecrans": [], "routes": [], "chargements": [], "courses": [{
+        "nom": f"régimes à {l}", "depart": "regimes/",
+        "ecran": {"largeur": l, "hauteur": h},
+        "etapes": [{"jusqua": PRETE}, {"noter": "noms", "valeur": NOMS_DES_REGIMES}],
+    } for l, h in ((320, 640), (390, 800), (1280, 900))]})
+    for course in resultat["courses"]:
+        noms = course["notes"]["noms"]
+        assert len(noms) == 89, (course["nom"], len(noms))
+        fautes = [f"{n['nom']} : {n['sort']:.0f} points" for n in noms if n["sort"] > 1]
+        assert not fautes, f"{course['nom']} : {len(fautes)} noms à cheval\n" + "\n".join(fautes)
+        disques = {n["nom"]: n["disque"] for n in noms}
+        assert disques["caisse-cnav"] > disques["caisse-fpe"] > disques["caisse-sncf"]

@@ -2604,14 +2604,26 @@ body.calcul-en-cours::after {
 .pastilles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .pastille-regime { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.74rem; line-height: 1.3; border: 1px solid var(--petrole); color: var(--petrole); text-decoration: none; }
 .pastille-regime:hover, .pastille-regime:focus-visible { background: var(--safran); }
+.bulles > li:not(.grande) { flex: 1 1 10rem; max-width: 17rem; align-self: stretch; }
 .bulle-caisse {
-  width: var(--diametre); height: var(--diametre); border-radius: 50%;
-  display: grid; place-content: center; text-align: center; padding: 0.3rem;
-  background: var(--petrole); color: var(--bandeau-texte); text-decoration: none;
-  font-weight: 700; font-size: 0.74rem; line-height: 1.1; overflow-wrap: anywhere;
+  display: flex; align-items: center; gap: 0.5rem; height: 100%; padding: 0.25rem;
+  color: var(--texte); text-decoration: none; font-size: 0.85rem; line-height: 1.2;
+  border-radius: var(--rayon-petit); overflow-wrap: break-word;
 }
-.bulle-caisse.grande { font-size: 1rem; }
-.bulle-caisse small { display: block; font-weight: 400; font-size: 0.68rem; color: var(--bandeau-doux); margin-top: 0.15rem; }
+.bulle-caisse > span { min-width: 0; }
+.bulle-caisse b { display: block; }
+.bulle-caisse small { display: block; font-size: 0.75rem; color: var(--texte-doux); margin-top: 0.1rem; }
+.bulle-caisse .disque {
+  flex: none; width: var(--diametre); height: var(--diametre); border-radius: 50%;
+  background: var(--petrole);
+}
+.bulle-caisse .disque.vide { background: none; border: 1px dashed var(--texte-tres-doux); }
+.bulle-caisse.grande {
+  width: var(--diametre); height: var(--diametre); border-radius: 50%;
+  justify-content: center; text-align: center; padding: 0.3rem;
+  background: var(--petrole); color: var(--bandeau-texte); font-size: 1rem;
+}
+.bulle-caisse.grande small { color: var(--bandeau-doux); }
 .bulle-caisse:hover, .bulle-caisse:focus-visible { background: var(--safran); color: var(--petrole); }
 .bulle-caisse:hover small, .bulle-caisse:focus-visible small { color: var(--petrole); }
 .caisse-pour { color: var(--texte-doux); }
