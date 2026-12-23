@@ -19635,3 +19635,32 @@ parallèle, aucune ne touchant un fichier d'une autre.
    déclaré.
 6. **La clôture** : les étapes 2 à 5 faites, l'action passe, telle quelle,
    à la fin de l'archive, avec le dossier de ses notes.
+
+### 196. Une fiche par régime : la bulle de « Les caisses » dans le fichier de son régime — `fait`
+
+**Reprise, au 23 décembre 2026.** Close : les quatre étapes sont faites, et
+l'action archivée. Chaque régime a un seul fichier, qui porte sa règle, sa
+ligne d'inventaire et sa fiche du site. Ses textes, la population qu'il couvre
+et l'endroit où lire ses effectifs ne s'y écrivent qu'une fois. Un nombre que
+la règle porte se lit dans la règle ; un montant que le dépôt ne porte dans
+aucun champ reste dans la phrase, avec son année. Note :
+`196/2026-12-23-une-seule-liste-de-textes.md`.
+
+**D'où elle vient.** Le 7 décembre 2026, le propriétaire demande s'il ne
+serait pas logique de tout regrouper, pour chaque régime, dans la même fiche
+pour le simulateur et pour la page des caisses. L'étude du même jour
+(document « Une fiche unique par régime : étude ») mesure les copies qui
+divergent déjà, et propose quatre étapes. Le propriétaire choisit de
+fusionner.
+
+**Les étapes**, une session chacune :
+
+A. le bloc `caisse`, son schéma, le chargeur qui le contrôle, le paquet qui le
+   porte, la page qui le lit, et la RATP en pilote — fait ;
+B. les autres bulles déplacées par un script, page identique, et les codes de
+   leurs chiffres dans le bloc — fait ;
+C. une seule liste de textes par régime, une seule population, et les erreurs
+   de classement des caisses relevées le 7 décembre (CANSSM, Urssaf, CFE, SRE,
+   CPRPF, Pacifique, ASV des médecins) — fait ;
+D. les montants de la prose renvoyés aux champs de la fiche, sous un test —
+   fait.

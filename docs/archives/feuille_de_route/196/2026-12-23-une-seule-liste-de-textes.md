@@ -1,6 +1,6 @@
 # Une seule liste de textes, une seule population, les codes dans la fiche
 
-*Action 196, fin des étapes B et C, 23 décembre 2026.*
+*Action 196, fin des étapes B et C, étape D et clôture, 23 décembre 2026.*
 
 **Les textes.** Un régime les écrit une fois, dans `inventaire.textes` ; ceux
 que sa fiche cite y portent `fiche` : `true`, ou la phrase où elle dit ce qu'on
@@ -30,7 +30,14 @@ aides familiaux), les mines (des cotisants y restent).
 organismes. Les six listes de `caisses_du_site.py` et ses deux tables sont
 parties, et le paquet porte les mêmes chiffres.
 
-**Vérifié.** Dix tests nouveaux ou changés, vus rouges ; hors ces textes et ces
+**Les nombres.** Un seul restait tapé quand la règle le porte : les 40 ans du
+ballet de l'Opéra. Le test compare aussi, désormais, l'âge d'ouverture et le taux
+plein, et la phrase `fait`. La valeur du point de la RCO, que porte
+`valeurs_point.csv`, est tenue par un test. Les autres montants — le prix d'achat
+des points de l'Ircec, une subvention — ne sont dans aucun champ : la phrase les
+donne avec leur année.
+
+**Vérifié.** Onze tests nouveaux ou changés, vus rouges ; hors ces textes et ces
 phrases, le paquet est identique, et aucune simulation témoin ne bouge.
 
 **Reste.** `scripts/tableau_de_bord.py` garde sa propre table des codes de la

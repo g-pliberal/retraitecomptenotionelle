@@ -268,5 +268,5 @@ caisse:
     Pension = salaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (trimestres ÷ trimestres
     exigés).
   decide: Le gouvernement, par décret.
-  fait: Les artistes du ballet peuvent partir dès 40 ans.
+  fait: Les artistes du ballet peuvent partir dès {regle.liquidation.1.age_ouverture} ans.
   chiffres: {suivi: ccss}

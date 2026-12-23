@@ -8540,34 +8540,3 @@ E. la preuve régime par régime : pour chaque caisse, la lecture tracée et une
    grille indépendante, dans l'ordre de la relecture en cours ;
 F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
    une fois par an.
-
-### 196. Une fiche par régime : la bulle de « Les caisses » dans le fichier de son régime — `en cours`
-
-**Reprise, au 23 décembre 2026.** Les fiches relient le simulateur à la
-page des régimes : le résultat nomme chaque régime et mène à sa fiche, la fiche
-dit ce que le simulateur calcule et ouvre une situation à simuler. Ses nombres
-se lisent dans la règle ; une règle qui change demande de relire la fiche
-(`python scripts/relire_fiche.py`). Chaque régime écrit une seule fois ses
-textes, dans sa ligne d'inventaire, la population qu'il couvre, et où lire ses
-effectifs (`caisse.chiffres`). Il ne reste que l'étape D : les montants encore
-tapés dans la prose des fiches, à lire dans leurs champs, sous un test ; ceux
-que la règle porte s'y lisent déjà. Commencer par relever ce qui reste tapé.
-Note : `196/2026-12-23-une-seule-liste-de-textes.md`.
-
-**D'où elle vient.** Le 7 décembre 2026, le propriétaire demande s'il ne
-serait pas logique de tout regrouper, pour chaque régime, dans la même fiche
-pour le simulateur et pour la page des caisses. L'étude du même jour
-(document « Une fiche unique par régime : étude ») mesure les copies qui
-divergent déjà, et propose quatre étapes. Le propriétaire choisit de
-fusionner.
-
-**Les étapes**, une session chacune :
-
-A. le bloc `caisse`, son schéma, le chargeur qui le contrôle, le paquet qui le
-   porte, la page qui le lit, et la RATP en pilote — fait ;
-B. les autres bulles déplacées par un script, page identique, et les codes de
-   leurs chiffres dans le bloc — fait ;
-C. une seule liste de textes par régime, une seule population, et les erreurs
-   de classement des caisses relevées le 7 décembre (CANSSM, Urssaf, CFE, SRE,
-   CPRPF, Pacifique, ASV des médecins) — fait ;
-D. les montants de la prose renvoyés aux champs de la fiche, sous un test.

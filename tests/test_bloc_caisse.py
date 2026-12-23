@@ -174,16 +174,30 @@ def test_aucun_nombre_de_la_regle_n_est_retape_dans_une_phrase():
         caisse = fiche.get("caisse", {})
         for bloc, champ, unite in (("cotisation", "taux_cotisation_retraite", " %"),
                                    ("cotisation", "cotisation_forfaitaire_euros", " €"),
-                                   ("servi", "valeur_point_euros", " €")):
+                                   ("servi", "valeur_point_euros", " €"),
+                                   ("liquidation", "taux_plein", " %"),
+                                   ("liquidation", "age_ouverture", " ans")):
             for tranche in {l.get("tranche", 1) for l in fiche.get(bloc) or []}:
                 valeur = ligne_en_vigueur(fiche, bloc, tranche).get(champ)
                 if not valeur:
                     continue
                 ecrit = nombre_ecrit(valeur, unite) + unite
-                for cle in ("droits", "calcul", "argent"):
-                    if re.search(rf"(?<![\d,]){re.escape(ecrit)}", caisse.get(cle, "")):
+                for cle in ("droits", "calcul", "argent", "fait"):
+                    if re.search(rf"(?<![\d,]){re.escape(ecrit)}", str(caisse.get(cle, ""))):
                         fautes.append(f"{chemin.name}, {cle} : {ecrit}")
     assert not fautes
+
+
+def test_la_valeur_du_point_de_la_rco_est_la_derniere_publiee():
+    """La seule valeur de point que `valeurs_point.csv` porte et qu'une phrase tape."""
+    import csv
+
+    with (DONNEES / "reference" / "regimes" / "valeurs_point.csv").open(encoding="utf-8") as lu:
+        lignes = [l for l in csv.DictReader(x for x in lu if not x.startswith("#"))
+                  if (l["regime"], l["mesure"]) == ("msa_rco", "valeur_service")]
+    derniere = max(lignes, key=lambda l: int(l["annee"]))
+    valeur = f"{float(derniere['valeur']):.4f}".replace(".", ",")
+    assert f"{valeur} € en {derniere['annee']}" in bulles(DONNEES)["msa_rco"]["calcul"]
 
 
 # « Quand une règle change, sa phrase doit avoir été relue depuis » : la fiche
