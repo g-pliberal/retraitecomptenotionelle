@@ -617,7 +617,10 @@ def _cas() -> list[dict]:
     # retiré du portage la règle que quatre-vingts ans de liquidations
     # antérieures à la bascule continuent d'utiliser.
     for mode in ("cliquet_legal", "cliquet_puis_esperance_vie", "legal_sans_cliquet"):
-        cas.append((f"age_reference_{mode}", {"age_reference": mode}))
+        # Parti en 2005 sous une bascule de 2000, où les trois règles diffèrent
+        # (60, 65 et au-delà) ; né en 1975, l'assuré avait 67 ans sous chacune.
+        cas.append((f"age_reference_{mode}", {
+            "age_reference": mode, "naissance": "1941", "bascule": "2000"}))
     cas.append(("table_par_sexe", {"table": "par_sexe"}))
     # Conversion des droits acquis : à l'âge de référence (défaut) ou à l'âge de
     # départ effectif, seul endroit du modèle où le passage aux comptes

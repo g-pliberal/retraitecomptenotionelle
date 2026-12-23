@@ -5917,7 +5917,7 @@ machines, chaque envoi se vérifie sans attendre le précédent, et la suite par
 même temps que la fabrication des fichiers ; elle ne rejoue que si celle-ci en
 refait un. Par quoi commencer : comparer la durée des courses, puis raccourcir la
 fabrication, dont presque tout le temps va aux valeurs de référence des tests.
-Dernière note : `2026-12-23-la-mise-en-ligne-plus-rapide.md`.
+Dernière note : `2026-12-23-trois-temoins-de-l-age-de-reference.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus

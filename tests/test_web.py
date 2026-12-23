@@ -3957,6 +3957,24 @@ def test_aucun_temoin_ne_repete_la_requete_d_un_autre():
     assert doublons == []
 
 
+def test_les_temoins_de_l_age_de_reference_distinguent_leurs_regles():
+    """Trois règles, trois âges : pour l'assuré né en 1975, les trois témoins
+    rendaient 67 ans au bit près, et confondre deux règles passait inaperçu.
+    Parti en 2005, sous une bascule de 2000 : sans cliquet, les 60 ans du taux
+    plein depuis l'ordonnance n° 82-270 du 26 mars 1982 ; au cliquet, les 65
+    ans d'avant elle, qui ne redescendent pas ; prolongé par l'espérance de
+    vie depuis la bascule, au-delà de 65 ans."""
+    import json
+
+    chemin = Path(__file__).resolve().parent / "temoins" / "simulations.json"
+    temoins = json.loads(chemin.read_text(encoding="utf-8"))
+    ages = {mode: temoins[f"age_reference_{mode}"]["resultat"]["age_reference"]["age"]
+            for mode in ("legal_sans_cliquet", "cliquet_legal", "cliquet_puis_esperance_vie")}
+    assert ages["legal_sans_cliquet"] == 60
+    assert ages["cliquet_legal"] == 65
+    assert 65 < ages["cliquet_puis_esperance_vie"] < 67
+
+
 # -- le ruban entre deux courbes ----------------------------------------------
 
 
