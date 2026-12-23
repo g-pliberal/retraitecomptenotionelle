@@ -1,22 +1,11 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: a3fd9ba24cc63b243ac331dc0bd9b7218738b2a4
-date: 2026-12-23T15:20:51Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51364486699
-presomptions: vert
+etat: rouge
+sources: 21354b17e735b5a50d703e77067efd8f796a4260
+date: 2026-12-23T19:39:08Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51418253489
+echecs:
+  - "scripts/regenerer.py a échoué"
+presomptions: non_jouee
 durees:
-  fabrique: 281
-  suite: 293
-  tranche_1: 129
-  tranche_2: 266
-  tranche_3: 233
-  tranche_4: 293
-  tranche_5: 201
-  tranche_6: 284
-  tranche_7: 248
-  tranche_8: 143
-  garde: 414
-bouge:
-  temoins: 3 sur 1012
-  plus_grand_ecart: "age_reference_legal_sans_cliquet, scénario 2 : 7 170 € → 2 281 € par an (−68,18 %)"
+  fabrique: 807
