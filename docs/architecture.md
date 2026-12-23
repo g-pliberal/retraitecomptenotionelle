@@ -1061,7 +1061,7 @@ La carte part des textes, pas de la mémoire.
   cite est comptée parmi les textes d'une de ses versions, ou déclarée par
   elle sans effet. La réponse d'une fiche ne vaut que pour elle. Une
   rédaction que l'index apporte après la pose de ce contrôle n'a pas de dette
-  admise : quatorze jours après son inscription, la suite échoue tant qu'une
+  admise : quatorze jours après son inscription, la suite avertit, sans bloquer, tant qu'une
   fiche qui cite son article n'a pas répondu, et d'ici là la veille la
   montre. Celles d'avant la pose font une dette, qui ne peut que baisser. De
   même, une fiche qui déclare une réforme a une version qui commence à sa

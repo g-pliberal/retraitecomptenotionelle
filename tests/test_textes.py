@@ -532,7 +532,7 @@ def test_nommer_la_redaction_sans_la_trancher_n_est_pas_repondre(loi_modifiee, c
 
 def test_l_alarme_sonne_quatorze_jours_apres_l_inscription(loi_modifiee):
     """Inscrite depuis treize jours, la rédaction se montre et la suite passe ;
-    depuis quinze, la suite échoue, et le message dit la fiche, l'article, la
+    depuis quinze, la suite avertit, et le message dit la fiche, l'article, la
     rédaction et les deux réponses possibles."""
     assert textes.alarme(loi_modifiee, CITE_L_ANCIENNE, date(2026, 12, 6)) == []
     assert _sans_reponse(loi_modifiee, CITE_L_ANCIENNE, date(2026, 12, 6)) == {"regle": [(P, None)]}
@@ -563,15 +563,23 @@ def test_les_redactions_d_avant_la_pose_font_une_dette_qui_ne_peut_que_baisser(l
 
 def test_aucune_loi_modifiee_n_attend_sa_reponse_au_dela_de_quatorze_jours():
     """Sur le dépôt : aucune rédaction inscrite après la pose n'attend la
-    réponse d'une fiche au-delà de quatorze jours, et la dette d'avant la
-    pose est celle que le cliquet admet."""
-    assert textes.alarme(jour=date.today()) == []
+    réponse d'une fiche au-delà de quatorze jours. Son échec avertit sans
+    bloquer (``AVERTISSENT``, `tests/conftest.py`) : il vient du calendrier,
+    non d'un envoi."""
+    retards = textes.retards(jour=date.today())
+    assert retards == [], " ; ".join(retards)
+
+
+def test_la_dette_des_lois_modifiees_est_celle_du_cliquet():
+    """Sur le dépôt : la dette d'avant la pose est celle que le cliquet admet.
+    Elle ne bouge que par un envoi, et bloque."""
+    assert textes.dette() == []
 
 
 def test_le_script_montre_les_reponses_qu_une_fiche_doit(loi_modifiee):
     """``python scripts/textes.py --sans-reponse <fiche>``, que la veille
     nomme : chaque rédaction sans réponse de la fiche, le jour où la suite
-    échouera pour une rédaction inscrite après la pose, et ce que la fiche en
+    avertira pour une rédaction inscrite après la pose, et ce que la fiche en
     dit."""
     fiches = {"regle": {**CITE_L_ANCIENNE["regle"], "textes_a_rattacher": [{"id": Q}]}}
     vue = textes.sans_reponse(loi_modifiee, fiches, date(2026, 11, 24))["regle"]
@@ -580,7 +588,7 @@ def test_le_script_montre_les_reponses_qu_une_fiche_doit(loi_modifiee):
         "dont 1 inscrite après la pose du cliquet.",
         "",
         f"  css L351-1  2026-12-01 → en vigueur  {P}  "
-        "[inscrite le 2026-11-23, la suite échoue après le 2026-12-07 ; la fiche n'en dit rien]",
+        "[inscrite le 2026-11-23, la suite avertit après le 2026-12-07 ; la fiche n'en dit rien]",
         f"  css L351-2  2004-01-01 → en vigueur  {Q}  [d'avant la pose ; a_rattacher]",
         "",
         "Deux réponses possibles : une version qui la compte parmi ses textes, ou une "

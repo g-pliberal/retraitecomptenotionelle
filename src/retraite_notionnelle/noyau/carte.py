@@ -188,7 +188,7 @@ def a_relire(aujourd_hui: date, jours: int = 120, dossier: Path = REGLES,
     vigueur ou à venir qu'elle n'a pas lue, quand ``non_lues`` les donne
     (``textes.non_lues``, action 184) ; une fiche qui doit sa réponse à une
     rédaction inscrite après la pose du sixième cliquet, avec le jour où la
-    suite échouera, ou ne dit rien d'une rédaction en vigueur ou à venir d'un
+    suite avertira, ou ne dit rien d'une rédaction en vigueur ou à venir d'un
     article qu'elle cite, quand ``sans_reponse`` les donne
     (``textes.sans_reponse``, note de décision 0009). Dans l'ordre des états,
     puis des noms.
@@ -220,7 +220,7 @@ def a_relire(aujourd_hui: date, jours: int = 120, dossier: Path = REGLES,
             echeances = [r["echeance"] for r in dues if r["echeance"] is not None]
             raisons.append(f"{len(dues)} rédaction{'s' * (len(dues) > 1)} en vigueur ou à "
                            f"venir sans réponse"
-                           + (f", la suite échoue après le {min(echeances)}" if echeances else "")
+                           + (f", la suite avertit après le {min(echeances)}" if echeances else "")
                            + f" (python scripts/textes.py --sans-reponse {fiche['id']})")
         if raisons:
             sortie.append((fiche, raisons))

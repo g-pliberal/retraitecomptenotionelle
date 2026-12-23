@@ -122,7 +122,7 @@ cliquet:
   # (src/retraite_notionnelle/noyau/textes.py, `alarme`). Toute rédaction en
   # vigueur ou à venir d'un article qu'une fiche cite a sa réponse dans cette
   # fiche : une version qui la compte, ou une déclaration « sans effet ». Une
-  # rédaction inscrite après la pose fait échouer la suite quatorze jours
+  # rédaction inscrite après la pose fait avertir la suite quatorze jours
   # après son inscription si une fiche qui cite son article n'a pas répondu.
   pose_le: 2026-11-19
   # Les couples d'une fiche et d'une rédaction d'avant la pose, sans réponse,

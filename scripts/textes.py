@@ -339,7 +339,7 @@ def reponses_dues(fiche: str, vue: list[dict], titres: dict[str, str], db=None) 
               "pose du cliquet.", ""]
     rien = "la fiche n'en dit rien"
     for r in vue:
-        quand = (f"inscrite le {r['inscrite_le']}, la suite échoue après le {r['echeance']}"
+        quand = (f"inscrite le {r['inscrite_le']}, la suite avertit après le {r['echeance']}"
                  if r["echeance"] is not None else "d'avant la pose")
         lignes.append(f"  {r['texte']} {r['article']}  {r['debut']} → {r['fin'] or 'en vigueur'}  "
                       f"{r['id']}  [{quand} ; {r['dit'] or rien}]")

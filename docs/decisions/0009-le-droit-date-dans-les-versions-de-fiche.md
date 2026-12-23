@@ -625,7 +625,7 @@ rédaction ; une rédaction qui ne change rien se dit donc telle. La réponse
 d'une fiche ne vaut que pour elle. Une rédaction que l'index apporte après la
 pose du cliquet n'a pas de dette admise : quatorze jours après son
 inscription, la suite échoue tant qu'une fiche qui cite son article n'a pas
-répondu ; d'ici là, la veille et le tableau de bord la montrent. Le délai
+répondu (depuis le 23 décembre 2026, elle avertit sans bloquer) ; d'ici là, la veille et le tableau de bord la montrent. Le délai
 tient à ce que l'inscription du lundi est commitée par GitHub : sans lui,
 `main` rougirait sans qu'aucune session y soit pour rien, et la première
 venue aurait à lire une loi avant son travail. Les rédactions d'avant la pose

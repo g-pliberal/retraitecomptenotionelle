@@ -242,7 +242,7 @@ def loi_modifiee(sans_reponse: dict[str, list[dict]], cliquet: dict) -> str:
     if nouvelles:
         tete = (f"{len(nouvelles)} rédaction{'s' * (len(nouvelles) > 1)} inscrite"
                 f"{'s' * (len(nouvelles) > 1)} depuis la pose attend"
-                f"{'ent' if len(nouvelles) > 1 else ''} la réponse d'une fiche, la suite échoue "
+                f"{'ent' if len(nouvelles) > 1 else ''} la réponse d'une fiche, la suite avertit "
                 f"après le {min(r['echeance'] for r in nouvelles)}")
     else:
         tete = "aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche"

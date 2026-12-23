@@ -454,7 +454,7 @@ def test_la_veille_compte_les_redactions_en_vigueur_qu_une_fiche_n_a_pas_lues(tm
 def test_la_veille_montre_des_l_inscription_la_fiche_qui_doit_une_reponse(tmp_path):
     """Sixième cliquet de la note 0009 : une fiche fraîche est à relire dès
     qu'une rédaction inscrite après la pose attend sa réponse, avec le jour où
-    la suite échouera, et quand elle ne dit rien d'une rédaction d'avant la
+    la suite avertira, et quand elle ne dit rien d'une rédaction d'avant la
     pose (``textes.sans_reponse``). Celle qu'elle cite sans l'avoir coupée en
     version est la dette de la migration : elle n'en fait pas une fiche à
     relire."""
@@ -473,7 +473,7 @@ def test_la_veille_montre_des_l_inscription_la_fiche_qui_doit_une_reponse(tmp_pa
     vue = carte.a_relire(date(2026, 11, 24), jours=120, dossier=tmp_path,
                          sans_reponse=sans_reponse)
     assert [(f["id"], r) for f, r in vue] == [
-        ("fraiche", ["2 rédactions en vigueur ou à venir sans réponse, la suite échoue "
+        ("fraiche", ["2 rédactions en vigueur ou à venir sans réponse, la suite avertit "
                      "après le 2026-12-07 (python scripts/textes.py --sans-reponse fraiche)"]),
         ("muette", ["1 rédaction en vigueur ou à venir sans réponse "
                     "(python scripts/textes.py --sans-reponse muette)"])]
@@ -524,7 +524,7 @@ def test_la_veille_du_droit_montre_les_reponses_dues(tmp_path):
     assert _veille_du_droit().a_relire(date(2026, 11, 24), 120, {}, tmp_path,
                                        sans_reponse=sans_reponse) == [
         ["  - fraiche [conforme] : 1 rédaction en vigueur ou à venir sans réponse, la suite "
-         "échoue après le 2026-12-07 (python scripts/textes.py --sans-reponse fraiche)"]]
+         "avertit après le 2026-12-07 (python scripts/textes.py --sans-reponse fraiche)"]]
 
 
 def test_une_fiche_ne_lit_que_des_presomptions_nommees(tmp_path):

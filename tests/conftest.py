@@ -593,6 +593,54 @@ def pytest_runtest_logreport(report):
         pass
 
 
+# -- ce qui avertit sans bloquer --------------------------------------------------
+
+#: Les tests dont l'échec avertit et n'arrête aucun envoi (décision du
+#: propriétaire du 23 décembre 2026) : la longueur et la tournure d'un texte,
+#: et la loi modifiée restée sans réponse, qui rougissait ``main`` un matin
+#: sans que personne ait rien envoyé.
+AVERTISSENT = {
+    ("test_web.py", "test_le_simulateur_tient_en_peu_de_mots"),
+    ("test_web.py", "test_aucune_page_ne_depasse_son_budget_de_lecture"),
+    ("test_web.py", "test_une_page_depliee_tient_son_budget"),
+    ("test_web_revues.py", "test_les_incises_en_tiret_restent_rares"),
+    ("test_web_revues.py", "test_le_procede_ce_n_est_pas_x_c_est_y_a_disparu"),
+    ("test_consignes.py", "test_une_consigne_tient_sous_deux_cents_lignes"),
+    ("test_textes.py", "test_aucune_loi_modifiee_n_attend_sa_reponse_au_dela_de_quatorze_jours"),
+}
+AVERTISSEMENT = "avertissement : "
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """L'assertion d'un test de :data:`AVERTISSENT` qui ne tient pas devient un
+    échec attendu, que le résumé répète. Une autre exception bloque toujours :
+    un test qui ne tourne plus ne vérifie plus rien."""
+    rapport = (yield).get_result()
+    nom = getattr(item, "originalname", None) or item.name
+    if (rapport.when == "call" and rapport.failed
+            and (item.path.name, nom) in AVERTISSENT
+            and call.excinfo.errisinstance(AssertionError)):
+        rapport.outcome = "skipped"
+        rapport.wasxfail = AVERTISSEMENT + str(call.excinfo.value).split("\nassert ")[0]
+
+
+def pytest_terminal_summary(terminalreporter):
+    """Les avertissements, à la fin de la séance ; sur GitHub, en annotation de
+    la course."""
+    lignes = [(rapport.nodeid, " ".join(rapport.wasxfail.removeprefix(AVERTISSEMENT).split()))
+              for rapport in terminalreporter.stats.get("xfailed", ())
+              if getattr(rapport, "wasxfail", "").startswith(AVERTISSEMENT)]
+    if not lignes:
+        return
+    terminalreporter.section("avertissements, qui ne bloquent pas l'envoi")
+    for test, message in lignes:
+        terminalreporter.write_line(f"{test} : {message}")
+        if os.environ.get("GITHUB_ACTIONS"):
+            terminalreporter.write_line(
+                f"::warning title=À revoir, sans bloquer::{message.replace('%', '%25')}")
+
+
 # -- le rouge du test d'abord ----------------------------------------------------
 
 

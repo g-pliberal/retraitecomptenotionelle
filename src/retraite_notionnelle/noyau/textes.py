@@ -214,7 +214,7 @@ def sans_reponse(dossier: Path = TEXTES, fiches: dict[str, dict] | None = None,
     rattacher », « à examiner », ou ``None`` si elle n'en dit rien), et
     ``echeance``, pour une rédaction inscrite après la pose du cliquet
     (``cliquet.pose_le`` de ``perimetre.yaml``), le dernier jour avant que la
-    suite échoue ; ``None`` pour une rédaction d'avant la pose, qui est de la
+    suite avertisse ; ``None`` pour une rédaction d'avant la pose, qui est de la
     dette."""
     if fiches is None:
         fiches = carte.fiches()
@@ -248,18 +248,21 @@ def sans_reponse(dossier: Path = TEXTES, fiches: dict[str, dict] | None = None,
 
 def alarme(dossier: Path = TEXTES, fiches: dict[str, dict] | None = None,
            jour: date | None = None) -> list[str]:
-    """L'alarme « loi modifiée » : ce qui fait échouer la suite. Une rédaction
-    inscrite après la pose qu'une fiche qui cite son article laisse sans
-    réponse plus de ``DELAI_DE_REPONSE`` jours ; et la dette d'avant la pose,
-    comptée au jour de la pose, en deux nombres qui ne peuvent que baisser :
-    les rédactions que la fiche cite sans y répondre (``citees_sans_reponse``)
-    et celles dont elle ne dit rien (``sans_un_mot``)."""
+    """L'alarme « loi modifiée » : les :func:`retards`, dont la suite avertit,
+    et la :func:`dette`, qui la fait échouer."""
+    if fiches is None:
+        fiches = carte.fiches()
+    return retards(dossier, fiches, jour) + dette(dossier, fiches)
+
+
+def retards(dossier: Path = TEXTES, fiches: dict[str, dict] | None = None,
+            jour: date | None = None) -> list[str]:
+    """Les rédactions inscrites après la pose qu'une fiche qui cite leur
+    article laisse sans réponse plus de ``DELAI_DE_REPONSE`` jours. La suite
+    en avertit sans échouer (décision du propriétaire du 23 décembre 2026)."""
     if fiches is None:
         fiches = carte.fiches()
     jour = jour or date.today()
-    cliquet = perimetre(dossier).get("cliquet") or {}
-    if not cliquet.get("pose_le"):
-        return ["perimetre.yaml : le sixième cliquet n'est pas posé (cliquet.pose_le)"]
     erreurs = []
     titre = titres(dossier)
     for nom, vue in sans_reponse(dossier, fiches, jour).items():
@@ -273,15 +276,29 @@ def alarme(dossier: Path = TEXTES, fiches: dict[str, dict] | None = None,
                     "versions de la fiche la compte parmi ses textes (versions[].textes), "
                     "ou la fiche la déclare sans effet sur elle, avec le mot à mot qui le "
                     "montre (textes_sans_effet).")
-    dette = [r for vue in sans_reponse(dossier, fiches, date.fromisoformat(
+    return erreurs
+
+
+def dette(dossier: Path = TEXTES, fiches: dict[str, dict] | None = None) -> list[str]:
+    """La dette d'avant la pose, comptée au jour de la pose, en deux nombres qui
+    ne peuvent que baisser : les rédactions que la fiche cite sans y répondre
+    (``citees_sans_reponse``) et celles dont elle ne dit rien
+    (``sans_un_mot``). Elle fait échouer la suite."""
+    if fiches is None:
+        fiches = carte.fiches()
+    cliquet = perimetre(dossier).get("cliquet") or {}
+    if not cliquet.get("pose_le"):
+        return ["perimetre.yaml : le sixième cliquet n'est pas posé (cliquet.pose_le)"]
+    erreurs = []
+    dues = [r for vue in sans_reponse(dossier, fiches, date.fromisoformat(
         str(cliquet["pose_le"]))).values() for r in vue if r["echeance"] is None]
     for cle, quoi, reel in (
             ("citees_sans_reponse", ("rédaction citée sans réponse",
                                      "rédactions citées sans réponse"),
-             len([r for r in dette if r["dit"] is not None])),
+             len([r for r in dues if r["dit"] is not None])),
             ("sans_un_mot", ("rédaction dont la fiche ne dit rien",
                              "rédactions dont la fiche ne dit rien"),
-             len([r for r in dette if r["dit"] is None]))):
+             len([r for r in dues if r["dit"] is None]))):
         quoi = quoi[reel > 1]
         inscrit = cliquet.get(cle)
         if inscrit is None:

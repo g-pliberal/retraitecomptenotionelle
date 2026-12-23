@@ -128,11 +128,11 @@ avec.
    le compte par fiche. Une rédaction « (texte inchangé) » s'y déclare sans
    effet. Une rédaction que l'inscription du lundi apporte après la pose du
    cliquet (`cliquet.pose_le` de `data/reference/textes/perimetre.yaml`)
-   fait échouer la suite quatorze jours après son inscription, tant qu'une
+   fait avertir la suite, sans la bloquer, quatorze jours après, tant qu'une
    fiche qui cite son article n'a pas répondu
    (`test_aucune_loi_modifiee_n_attend_sa_reponse_au_dela_de_quatorze_jours`) ;
    d'ici là, la veille la montre dès l'inscription, avec le jour de
-   l'échec, et le tableau de bord la compte. Les rédactions d'avant la pose
+   l'avertissement, et le tableau de bord la compte. Les rédactions d'avant la pose
    font une dette, en deux nombres du même fichier qui ne peuvent que
    baisser, et qu'on abaisse quand ils baissent : celles que la fiche cite
    sans y répondre (`citees_sans_reponse`), celles dont elle ne dit rien

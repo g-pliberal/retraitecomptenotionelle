@@ -2470,7 +2470,7 @@ def test_le_tableau_de_bord_compte_les_reponses_dues_aux_lois_modifiees():
     cliquet = {"citees_sans_reponse": 435, "sans_un_mot": 83}
     assert tableau_de_bord.loi_modifiee(sans_reponse, cliquet) == (
         "- **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions "
-        "inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après "
+        "inscrites depuis la pose attendent la réponse d'une fiche, la suite avertit après "
         "le 2026-12-07 ; et, d'avant la pose, 1 dont la fiche ne dit rien et 2 qu'elle "
         "cite sans y répondre, que le cliquet tient à 83 et 435 au plus "
         "(`python scripts/textes.py --sans-reponse`).")
