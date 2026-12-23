@@ -19,7 +19,7 @@ import functools
 
 import pytest
 
-from test_ecrans import REQUETE, jouer
+from test_ecrans import REQUETE, jouer_ensemble
 
 #: Ce que dit la page Coût quand ses réglages ne sont pas ceux par défaut.
 REGLAGES_PAR_DEFAUT = "Ces chiffres sont ceux des réglages par défaut, pas des vôtres."
@@ -123,8 +123,9 @@ SCENARIOS = [
 @functools.lru_cache(maxsize=None)
 def _etats() -> dict:
     """Chaque scénario joué, dans un navigateur : ce qu'il a vu à l'arrivée."""
-    resultat = jouer({"ecrans": [], "chargements": [], "routes": [], "adresses": SCENARIOS})
-    return {etat["nom"]: etat for etat in resultat["adresses"]}
+    rendus = jouer_ensemble(*({"adresses": SCENARIOS[debut:debut + 5]}
+                              for debut in range(0, len(SCENARIOS), 5)))
+    return {etat["nom"]: etat for rendu in rendus for etat in rendu["adresses"]}
 
 
 def _ou(etat: dict) -> str:

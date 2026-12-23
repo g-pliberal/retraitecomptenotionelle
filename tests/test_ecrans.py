@@ -21,15 +21,21 @@ en a un. ``NAVIGATEUR`` désigne celui qu'on veut.
 from __future__ import annotations
 
 import functools
+import hashlib
 import http.server
 import json
 import os
 import shutil
 import subprocess
+import tempfile
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
+
+from retraite_notionnelle import memoire
 
 RACINE = Path(__file__).resolve().parents[1]
 PILOTE = RACINE / "tests" / "js" / "ecrans.mjs"
@@ -146,15 +152,115 @@ def jouer(plan_du_pilote: dict) -> dict:
     return json.loads(execution.stdout)
 
 
+def partager(plans: list[dict], dossier: Path | None, jouer_un=jouer) -> list[dict]:
+    """Ce que le pilote rend de chaque plan, dans leur ordre, chacun joué une
+    fois pour tous les processus de la suite.
+
+    Ils jouaient chacun la même visite, côte à côte : quatre fois le même
+    travail, dix minutes de la course de GitHub le 23 décembre 2026. Chacun
+    prend maintenant un plan que personne ne joue, laisse ce qu'il en mesure
+    dans ``dossier``, puis relit les autres. Un plan qui échoue le dit à tous,
+    sans se rejouer. Sans dossier commun, tout se joue ici."""
+    if dossier is None:
+        return [jouer_un(plan) for plan in plans]
+    dossier.mkdir(parents=True, exist_ok=True)
+    rendus: dict[int, dict] = {}
+    while len(rendus) < len(plans):
+        avance = False
+        for rang, plan in enumerate(plans):
+            if rang in rendus:
+                continue
+            nom = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()[:20]
+            rendu = dossier / f"{nom}.json"
+            if not rendu.exists():
+                descripteur = os.open(dossier / f"{nom}.verrou", os.O_RDWR | os.O_CREAT)
+                try:
+                    if not memoire._verrouiller(descripteur):
+                        continue
+                    try:
+                        if not rendu.exists():
+                            _garder(rendu, plan, jouer_un)
+                    finally:
+                        memoire._deverrouiller(descripteur)
+                finally:
+                    os.close(descripteur)
+            rendus[rang] = json.loads(rendu.read_text(encoding="utf-8"))
+            avance = True
+        if not avance:
+            time.sleep(0.1)
+    echecs = [rendu["echec"] for rendu in rendus.values() if "echec" in rendu]
+    assert not echecs, "\n".join(echecs)
+    return [rendus[rang]["mesure"] for rang in range(len(plans))]
+
+
+def _garder(rendu: Path, plan: dict, jouer_un) -> None:
+    """Joue le plan et pose ce qu'il rend, ou son échec, d'un seul geste : un
+    autre processus ne lit jamais un fichier à moitié écrit. Un saut
+    (``pytest.skip``) n'est pas une ``Exception`` : il passe, sans rien laisser."""
+    try:
+        contenu = {"mesure": jouer_un(plan)}
+    except Exception as erreur:  # noqa: BLE001 — l'échec est rendu à chacun
+        contenu = {"echec": f"{type(erreur).__name__} : {erreur}"}
+    provisoire = rendu.with_suffix(".provisoire")
+    provisoire.write_text(json.dumps(contenu), encoding="utf-8")
+    os.replace(provisoire, rendu)
+
+
+def _dossier_de_la_suite() -> Path | None:
+    """Le dossier que partagent les processus d'une même suite, et elle seule ;
+    aucun quand elle tourne en série."""
+    suite = os.environ.get("PYTEST_XDIST_TESTRUNUID")
+    return Path(tempfile.gettempdir()) / f"ecrans-{suite}" if suite else None
+
+
+def jouer_ensemble(*plans: dict) -> list[dict]:
+    """Chaque plan joué dans un vrai navigateur, une fois pour toute la suite."""
+    return partager([{"ecrans": [], "routes": [], "chargements": [], **plan} for plan in plans],
+                    _dossier_de_la_suite())
+
+
 @functools.lru_cache(maxsize=None)
 def _pilote() -> dict:
-    """Le pilote du navigateur sur les écrans, joué une fois par processus."""
-    return jouer({
-        "ecrans": [{"largeur": l, "hauteur": h} for l, h in ECRANS],
-        "routes": ROUTES,
-        "retrecir": RETRECIR,
-        "chargements": [{"largeur": l, "hauteur": h} for l, h in CHARGEMENTS],
-    })
+    """Le pilote du navigateur sur les écrans : un plan par écran, et un par
+    écran de chargement, que les processus de la suite se partagent."""
+    rendus = jouer_ensemble(
+        *({"ecrans": [{"largeur": l, "hauteur": h}], "routes": ROUTES, "retrecir": RETRECIR}
+          for l, h in ECRANS),
+        *({"chargements": [{"largeur": l, "hauteur": h}], "routes": ROUTES}
+          for l, h in CHARGEMENTS))
+    return {quoi: [mesure for rendu in rendus for mesure in rendu[quoi]]
+            for quoi in ("visites", "chargements")}
+
+
+def test_les_processus_de_la_suite_se_partagent_les_visites(tmp_path):
+    """Quatre processus qui veulent les six mêmes visites en jouent six à eux
+    tous, non vingt-quatre, et chacun les reçoit toutes, dans leur ordre."""
+    joues = []
+
+    def jouer_un(plan):
+        joues.append(plan["rang"])
+        time.sleep(0.05)
+        return {"rang": plan["rang"]}
+
+    plans = [{"rang": rang} for rang in range(6)]
+    with ThreadPoolExecutor(4) as processus:
+        rendus = list(processus.map(lambda _: partager(plans, tmp_path / "suite", jouer_un),
+                                    range(4)))
+    assert sorted(joues) == [0, 1, 2, 3, 4, 5]
+    assert rendus == [plans] * 4
+
+
+def test_une_visite_qui_echoue_echoue_pour_tous_sans_se_rejouer(tmp_path):
+    joues = []
+
+    def jouer_un(plan):
+        joues.append(plan)
+        raise AssertionError("la page ne s'est pas rendue à temps")
+
+    for _ in range(2):
+        with pytest.raises(AssertionError, match="rendue à temps"):
+            partager([{"rang": 0}], tmp_path, jouer_un)
+    assert len(joues) == 1
 
 
 def _ou(visite: dict, etat: str) -> str:
@@ -739,8 +845,9 @@ STYLES = [{"route": route, "largeur": largeur, "hauteur": hauteur}
 def _styles() -> list[dict]:
     """Chaque page ouverte deux fois : avec la feuille entière, puis la feuille
     refusée au navigateur, la page n'ayant que le style de son en-tête."""
-    return jouer({"ecrans": [], "routes": [], "chargements": [], "adresses": [],
-                  "styles": STYLES})["styles"]
+    rendus = jouer_ensemble(*({"styles": STYLES[debut:debut + 4]}
+                               for debut in range(0, len(STYLES), 4)))
+    return [cas for rendu in rendus for cas in rendu["styles"]]
 
 
 def test_chaque_page_se_peint_avec_son_seul_style():
@@ -1056,8 +1163,8 @@ COURSES = [
 @functools.lru_cache(maxsize=None)
 def _courses() -> dict:
     """Chaque course jouée, par son nom."""
-    resultat = jouer({"ecrans": [], "routes": [], "chargements": [], "courses": COURSES})
-    return {course["nom"]: course for course in resultat["courses"]}
+    rendus = jouer_ensemble(*({"courses": [course]} for course in COURSES))
+    return {course["nom"]: course for rendu in rendus for course in rendu["courses"]}
 
 
 def test_un_moteur_qui_ne_se_charge_pas_ne_le_dit_qu_une_fois():
@@ -1246,9 +1353,8 @@ def _course_de_l_affichage(largeur: int, hauteur: int) -> dict:
 @functools.lru_cache(maxsize=None)
 def _affichages() -> tuple:
     """Le panneau joué sur un téléphone puis au bureau."""
-    resultat = jouer({"ecrans": [], "routes": [], "chargements": [],
-                      "courses": [_course_de_l_affichage(l, h) for l, h in CHARGEMENTS]})
-    return tuple(resultat["courses"])
+    rendus = jouer_ensemble(*({"courses": [_course_de_l_affichage(l, h)]} for l, h in CHARGEMENTS))
+    return tuple(course for rendu in rendus for course in rendu["courses"])
 
 
 def test_les_onglets_tiennent_sur_une_rangee_au_bureau():
@@ -1544,9 +1650,8 @@ def _course_des_bulles(largeur: int, hauteur: int) -> dict:
 
 @functools.lru_cache(maxsize=None)
 def _bulles() -> tuple:
-    resultat = jouer({"ecrans": [], "routes": [], "chargements": [],
-                      "courses": [_course_des_bulles(l, h) for l, h in CHARGEMENTS]})
-    return tuple(resultat["courses"])
+    rendus = jouer_ensemble(*({"courses": [_course_des_bulles(l, h)]} for l, h in CHARGEMENTS))
+    return tuple(course for rendu in rendus for course in rendu["courses"])
 
 
 def test_une_bulle_du_glossaire_est_tenue_par_le_navigateur():

@@ -5909,17 +5909,16 @@ de statuts et les `manque` de la page Méthode.
 
 ### 135. Aller plus vite sans rien céder : l'outillage d'un changement de résultats — `en cours`
 
-**Reprise, au 3 décembre 2026.** L'action réduit ce que coûte un changement
-du modèle, en temps et en jetons, sans céder sur les vérifications. La suite
-complète tourne chez GitHub après chaque envoi, et la fabrique abaisse
-elle-même les cliquets du droit daté. Depuis le 3 décembre au soir, deux
-intégrations de régimes différents ne se heurtent plus sur les fichiers
-communs : les comptes de régimes et de statuts se lisent à la source, les
-carrières tirées au hasard sont stables, les cliquets se bornent régime par
-régime, les articles pivots sont rangés. Par quoi commencer : relever, sur une
-semaine, combien d'envois sont encore refusés et combien de fois main rougit ;
-la règle d'un seul chantier à la fois devient une règle par régime. Dernière
-note : `2026-12-03-trois-fiches-de-front.md`.
+**Reprise, au 23 décembre 2026.** L'action réduit ce que coûte un changement
+du modèle, en temps et en jetons, sans céder sur les vérifications. Le
+propriétaire trouve la mise en ligne trop lente : un envoi met de quinze à
+vingt-sept minutes à paraître sur le site, et davantage quand un autre le suit.
+Les tests qui visitent le site dans un vrai navigateur se jouaient quatre fois
+en même temps ; ils se jouent une fois. Restent deux changements du circuit de
+GitHub, proposés au propriétaire : jouer la suite sur huit machines au lieu de
+quatre, et mettre en ligne une version vérifiée même quand un autre envoi l'a
+suivie. Par quoi commencer : lire sa réponse, puis comparer la durée des
+courses. Dernière note : `2026-12-23-la-mise-en-ligne-plus-rapide.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus
