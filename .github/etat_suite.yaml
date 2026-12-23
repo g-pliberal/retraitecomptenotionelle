@@ -1,21 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 629d32e4abd8c4fcb6399635831534e33da70292
-date: 2026-12-23T09:02:57Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51291075872
+sources: 91112bd36139819e40ee891846aff8b421fb3cfc
+date: 2026-12-23T09:04:48Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51288625992
 presomptions: vert
 durees:
-  fabrique: 235
-  suite: 309
-  tranche_1: 152
-  tranche_2: 309
-  tranche_3: 93
-  tranche_4: 241
-  tranche_5: 226
-  tranche_6: 251
-  tranche_7: 269
-  tranche_8: 255
-  garde: 267
+  fabrique: 565
+  suite: 649
+  tranche_1: 159
+  tranche_2: 278
+  tranche_3: 198
+  tranche_4: 290
+  tranche_5: 209
+  tranche_6: 242
+  tranche_7: 649
+  tranche_8: 216
+  garde: 432
 bouge:
   temoins: 0 sur 1012
