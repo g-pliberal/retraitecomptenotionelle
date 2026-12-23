@@ -494,45 +494,6 @@ class DonneesMacro:
         """Les relèvements du SMIC en cours d'année (``smic_horaire_releves.csv``)."""
         return lire_smic_releves(self.racine)
 
-    def smic_horaire_des_mois(self, annee: int) -> float:
-        """La moyenne du SMIC horaire EN VIGUEUR chaque mois de l'année : celui
-        du 1er janvier, puis chaque relèvement en cours d'année à compter de son
-        mois. Douze fois elle, fois les heures du mois, fait la base forfaitaire
-        des cultes de l'année entière, « égale, par mois, à la valeur horaire du
-        salaire minimum de croissance en vigueur » (R. 382-89, R. 382-90). Sans
-        relèvement en cours d'année, le SMIC de janvier, au bit près. Jumeau de
-        ``smicHoraireDesMois``."""
-        releves = [(int(date_effet[5:7]), valeur)
-                   for date_effet, valeur in self.smic_horaire_releves
-                   if int(date_effet[:4]) == annee]
-        if not releves:
-            return self.smic_horaire(annee)
-        courant = self.smic_horaire(annee)
-        somme = 0.0
-        for mois in range(1, 13):
-            for debut, valeur in releves:
-                if debut == mois:
-                    courant = valeur
-            somme += courant
-        return somme / 12
-
-    def smic_horaire_en_vigueur(self, annee: int, mois: int) -> float:
-        """Le SMIC horaire en vigueur le 1er du mois ``mois`` de ``annee`` : celui
-        du 1er janvier, ou le dernier relèvement de l'année qui l'a remplacé
-        avant ce jour (``smic_horaire_releves.csv``). Jumeau de
-        ``smicHoraireEnVigueur``."""
-        courant = self.smic_horaire(annee)
-        for date_effet, valeur in self.smic_horaire_releves:
-            if int(date_effet[:4]) == annee and int(date_effet[5:7]) <= mois:
-                courant = valeur
-        return courant
-
-    def smic_horaire_du_forfait(self, annee: int, du_mois: bool) -> float:
-        """Le SMIC horaire d'un repère d'assiette en heures de SMIC : celui des
-        mois (``du_mois``, le drapeau ``smic_du_mois`` de la période), sinon
-        celui du 1er janvier. Jumeau de ``smicHoraireDuForfait``."""
-        return self.smic_horaire_des_mois(annee) if du_mois else self.smic_horaire(annee)
-
     def smic_horaire_au_1er_juillet(self, annee: int) -> float:
         """Le SMIC horaire en vigueur le 1er juillet de cette année.
 
@@ -700,14 +661,6 @@ class DonneesMacro:
             return True
         return revenu <= plafond(annee) * fraction + 1e-6
 
-    def salaire_au_compte(self, revenu: float, annee: int, fraction: float = 1.0) -> bool:
-        """Le salaire de l'année est porté au compte de l'assuré social : ni
-        avant le 1er juillet 1930, ni au-delà du plafond d'assujettissement
-        jusqu'en 1946, où aucune retenue n'était subie et où R. 351-9 ne
-        connaît que « le salaire annuel correspondant aux retenues »."""
-        return annee >= DEBUT_DES_ASSURANCES_SOCIALES and self._assujetti(
-            revenu, annee, fraction)
-
     def _trimestres_de_la_retenue(self, revenu: float, annee: int,
                                   fraction: float) -> int:
         """Les trimestres d'un assuré social avant 1946, que R. 351-9 lit sur la
@@ -779,18 +732,6 @@ class DonneesMacro:
                 return (self._trimestres_de_la_retenue(revenu, annee, fraction)
                         if assure_social else 4)
         return _trimestres_au_seuil(revenu, self.seuil_d_un_trimestre(annee))
-
-    def smic_horaire_de(self, annee: int, mayotte: bool = False) -> float:
-        """Le Smic horaire du 1er janvier que lit une règle de l'année : celui
-        de Mayotte pour un statut que le routage porte à sa caisse
-        (``mayotte``, :attr:`statuts_de_mayotte`), depuis la première année de
-        sa série ; celui de la métropole sinon. Il fait l'assiette minimale de
-        l'indépendant de Mayotte, « 450 fois le salaire horaire minimum
-        interprofessionnel de croissance applicable à Mayotte » (décret
-        n° 2011-2085, article 4-2 ; action 177, étape 8)."""
-        if mayotte and annee >= self.smig_mayotte.premiere_annee:
-            return self.smig_mayotte(annee)
-        return self.smic_horaire(annee)
 
     def seuil_d_un_trimestre(self, annee: int, outre_mer: str = "",
                              mayotte: bool = False) -> float | None:
@@ -892,10 +833,6 @@ class DonneesMacro:
         return self.plafond_securite_sociale(annee)
 
     # -- grandeurs dérivées --------------------------------------------------
-
-    def productivite_nominale(self, annee: int) -> float:
-        """Productivité réelle ramenée en nominal : (1+ρ)(1+π) - 1."""
-        return (1 + self.productivite(annee)) * (1 + self.inflation(annee)) - 1
 
     def coefficient_prix(self, annee_depart: int, annee_arrivee: int) -> float:
         """Coefficient de passage d'euros de ``annee_depart`` en euros de ``annee_arrivee``.
@@ -1299,11 +1236,3 @@ class DonneesMacro:
             else:
                 coefficient *= 1 + self.salaire_moyen(annee)
         return coefficient
-
-    def fiabilite_sur(self, debut: int, fin: int) -> Fiabilite:
-        """Fiabilité du maillon le plus faible des séries macro sur la plage."""
-        return min(
-            self.inflation.fiabilite_minimale_sur(debut, fin),
-            self.salaire_moyen.fiabilite_minimale_sur(debut, fin),
-            self.productivite.fiabilite_minimale_sur(debut, fin),
-        )

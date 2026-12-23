@@ -7468,14 +7468,14 @@ de `contribution_etat`.
 
 ### 161. Un seul exemplaire du code : les doublons entre le Python et le JavaScript retirés une paire à la fois, chaque retrait relu — `en cours`
 
-**Reprise, au 17 novembre 2026.** Les 40 fichiers de règles Python sont
-supprimés, et les consignes de `src/` à jour. Les 121 fonctions `au_moteur`
-de `scripts/jumeaux_gardees.yaml` ne sont pas toutes mortes : huit n'ont aucun
-lecteur, une quarantaine ne sont lues que par des tests, d'autres le sont
-encore par du code vivant (`remuneration.py`, `chronologie.py`…). Par quoi
-commencer : supprimer les huit, puis relire les tests de la quarantaine ;
-ensuite `moteur/CLAUDE.md` et l'architecture. Le relevé :
-`2026-11-17-les-fonctions-au-moteur-pas-toutes-mortes.md`.
+**Reprise, au 23 décembre 2026.** Les 40 fichiers de règles Python sont
+supprimés, et les fonctions `au_moteur` de `scripts/jumeaux_gardees.yaml` que
+seuls des tests lisaient le sont aussi ; ces tests interrogent maintenant le
+code du site. Celles qui restent dans la liste ont encore un lecteur vivant
+(`remuneration.py`, `chronologie.py`, des scripts). Par quoi commencer : relire
+ces lecteurs un par un, et passer au portage ceux qui peuvent l'être ; ensuite
+`moteur/CLAUDE.md` et l'architecture. Dernière note :
+`2026-12-23-les-fonctions-mortes-retirees.md`.
 
 **D'où elle vient.** La demande du propriétaire, le 14 octobre 2026 : « Je
 veux enlever les doublons entre JavaScript et python. […] Il faut le meilleur

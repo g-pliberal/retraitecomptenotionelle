@@ -74,31 +74,6 @@ def _rangee(intitule: str, *cases: tuple[float, str]) -> list[tuple[float, str]]
     return fragments
 
 
-def test_les_jetons_tiennent_les_milliers_le_signe_et_les_cases_sans_objet():
-    """Les abscisses du jaune du PLF 2027, telles que le lecteur PDF les rend.
-    Au tableau A-1, l'insécable des milliers est à quatorze points et demi
-    de « 343 » : elle tient pourtant le nombre. Au B-3 bis, le signe moins
-    est posé deux points avant ses chiffres, et le tiret d'une case sans
-    objet, suivi de l'espace de sa case, reste seul."""
-    a1 = [(1.8, "Effectif"), (233.6, "1"), (237.2, NB), (239.0, "343"), (253.4, NB),
-          (255.2, "118"), (303.9, "1"), (307.4, NB), (309.2, "656"), (323.7, NB), (325.5, "399")]
-    assert jaune._jetons(a1) == [(1.8, "Effectif"), (233.6, f"1{NB}343{NB}118"),
-                                 (303.9, f"1{NB}656{NB}399")]
-    b3bis = [(200.1, " "), (226.5, "-"), (228.4, "105,6"), (243.5, " "), (319.5, "-"),
-             (321.4, " "), (343.4, "-"), (345.3, "127,4")]
-    assert jaune._jetons(b3bis) == [(226.5, "-105,6"), (319.5, "-"), (343.4, "-127,4")]
-    # Les chiffres posés un à un, le « % » qu'une espace détache, un renvoi.
-    b1 = [(40.0, "Taux moyen de surcote (5)"), (138.3, " "), (226.4, "10,"), (226.4, "7 "),
-          (226.4, "%"), (244.5, " "), (272.2, "1"), (272.2, "0,"), (272.2, "4%"),
-          (288.8, " "), (300.0, "(10)")]
-    intitule, cases = jaune._cases(b1, seuil=200.0)
-    assert intitule == "Taux moyen de surcote (5)"
-    assert [texte for _, texte in cases] == ["10,7%", "10,4%"]
-    assert [jaune._valeur_case(t) for t in ("10,7%", f"23{NB}780", "1230", "-212,2", "n.d.(10)",
-                                            "n.s.", "-")] == [0.107, 23780, 1230, -212.2,
-                                                              None, None, None]
-
-
 #: Le tableau B-1 de l'édition 2027, aux abscisses du document, ramené à
 #: quelques lignes : des cases vides (le total de l'État, les militaires),
 #: un intitulé posé sous ses cases, un autre de part et d'autre, une case

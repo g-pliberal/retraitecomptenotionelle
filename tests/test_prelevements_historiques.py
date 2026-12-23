@@ -19,8 +19,10 @@ aux pensions de chaque année.
 from __future__ import annotations
 
 import datetime as dt
+import json
 import shutil
 import sqlite3
+import subprocess
 import sys
 
 import pytest
@@ -33,6 +35,8 @@ from retraite_notionnelle.donnees.prelevements_historiques import (
 )
 from retraite_notionnelle.remuneration import charger_prelevements, fiche_depuis_brut
 from retraite_notionnelle.web.site import module, site
+
+from outils_pont import HistoireDuPortage
 
 from facade import Simulateur
 
@@ -52,6 +56,14 @@ def courants():
 @pytest.fixture(scope="module")
 def simulateur() -> Simulateur:
     return Simulateur(Parametres())
+
+
+@pytest.fixture(scope="module")
+def prelevements() -> HistoireDuPortage:
+    """Ce que l'histoire prélève, que le portage seul calcule."""
+    if shutil.which("node") is None:
+        pytest.skip("node absent : les prélèvements ne se calculent pas ici")
+    return HistoireDuPortage()
 
 
 @pytest.fixture(scope="module")
@@ -176,13 +188,26 @@ def test_la_maladie_d_avant_1967_tient_les_taux_de_1967(historique):
     assert historique.salaires["csg"].en_vigueur(dt.date(1960, 1, 1)) == {}
 
 
-def test_une_annee_qui_change_de_taux_preleve_la_moyenne_de_ses_mois(historique):
+def test_une_annee_qui_change_de_taux_preleve_la_moyenne_de_ses_mois():
     """La maladie des pensions naît le 1er juillet 1980 : 1 % sur le régime
     général, 2 % sur les complémentaires, la moitié de l'année."""
-    parts = {"maladie_regime_general": 0.6, "maladie_complementaires": 0.4}
-    assert historique.taux_pension_annuel(1980, parts) == pytest.approx(
-        0.5 * (0.01 * 0.6 + 0.02 * 0.4))
-    assert historique.taux_pension_annuel(1979, parts) == 0.0
+    if shutil.which("node") is None:
+        pytest.skip("node absent : les prélèvements ne se calculent pas ici")
+    # Les parts sont une ``Map``, que le pont du site ne sait pas recevoir.
+    script = """
+      import { readFileSync } from "node:fs";
+      import { chargerPrelevementsHistoriques } from "./moteur/js/prelevements-historiques.js";
+      const histoire = chargerPrelevementsHistoriques(
+        JSON.parse(readFileSync("moteur/donnees.json", "utf8")));
+      const parts = new Map([["maladie_regime_general", 0.6], ["maladie_complementaires", 0.4]]);
+      console.log(JSON.stringify([1980, 1979].map((a) => histoire.tauxPensionAnnuel(a, parts))));
+    """
+    execution = subprocess.run(["node", "--input-type=module", "-e", script],
+                               cwd=RACINE_PROJET, capture_output=True, text=True,
+                               encoding="utf-8", check=False)
+    assert execution.returncode == 0, execution.stderr
+    assert json.loads(execution.stdout) == [
+        pytest.approx(0.5 * (0.01 * 0.6 + 0.02 * 0.4)), 0.0]
 
 
 def test_la_maladie_des_pensions_des_autres_regimes_de_base(historique, courants):
@@ -522,13 +547,13 @@ def test_la_maladie_lue_aux_textes_se_relit_dans_l_index():
     assert relues
 
 
-def test_le_prive_de_1995_paie_maladie_veuvage_chomage_et_csg(historique, simulateur):
+def test_le_prive_de_1995_paie_maladie_veuvage_chomage_et_csg(prelevements, simulateur):
     """Sous le plafond, en 1995 : la CSG de 2,4 % sur tout le brut, que l'IPP
     n'abat pas avant 1998, la maladie de 6,8 %, le veuvage de 0,1 %, le
     chômage de 2,42 %."""
     plafond = simulateur.macro.plafond_securite_sociale(1995)
     brut = 0.8 * plafond
-    assert historique.hors_retraite_annuel("prive", 1995, brut, plafond) == pytest.approx(
+    assert prelevements.hors_retraite_annuel("prive", 1995, brut, plafond) == pytest.approx(
         brut * (0.024 + 0.068 + 0.001 + 0.0242))
 
 
@@ -558,7 +583,7 @@ def test_le_salaire_net_de_l_annee_courante_est_celui_de_la_fiche(
 REFAITS = ("maladie_maternite", "indemnites_journalieres", "famille", "csg_crds")
 
 
-def test_l_annee_courante_d_un_independant_est_la_fiche_du_site(historique, courants,
+def test_l_annee_courante_d_un_independant_est_la_fiche_du_site(prelevements, courants,
                                                                  simulateur):
     """L'année courante, la maladie et l'indemnité journalière des artisans et
     commerçants, les allocations familiales, la CSG et la CRDS de l'histoire
@@ -572,11 +597,11 @@ def test_l_annee_courante_d_un_independant_est_la_fiche_du_site(historique, cour
                                   simulateur.affiliations, "commercant", annee, revenu)
         refaits = sum(l.salarie for l in fiche.lignes if l.code in REFAITS)
         autres = sum(l.salarie for l in fiche.lignes if l.code not in REFAITS)
-        assert historique.hors_retraite_annuel("commercant", annee, revenu, plafond, autres) == (
+        assert prelevements.hors_retraite_annuel("commercant", annee, revenu, plafond, autres) == (
             pytest.approx(refaits, rel=1e-9)), niveau
 
 
-def test_les_marches_des_independants_y_sont(historique):
+def test_les_marches_des_independants_y_sont(prelevements):
     """Les tranches de l'IPP qui s'ajoutent, ses marches corrigées par les
     décrets, et les barèmes des textes depuis 2013 ; l'indemnité journalière des
     seuls artisans de 1995 à 2000, des libéraux depuis 2021, que l'avocat ne
@@ -585,7 +610,7 @@ def test_les_marches_des_independants_y_sont(historique):
 
     def taux(famille, jour, niveau):
         revenu = niveau * plafond
-        return historique.maladie_independant(famille, jour, revenu, plafond) / revenu
+        return prelevements.maladie_independant(famille, jour, revenu, plafond) / revenu
 
     assert taux("commercant", dt.date(1985, 6, 1), 0.8) == pytest.approx(0.031 + 0.0845)
     assert taux("commercant", dt.date(1985, 6, 1), 2.0) == pytest.approx(
@@ -612,14 +637,14 @@ def test_les_marches_des_independants_y_sont(historique):
     # Décret n° 2026-1179, articles 1er et 14 : 0,40 % depuis le 1er janvier
     # 2027, sous trois plafonds ; l'avocat, qui paie la même maladie, n'en paie pas.
     for jour, attendu in ((dt.date(2026, 12, 1), 180.0), (dt.date(2027, 1, 1), 240.0)):
-        assert (historique.maladie_independant("liberal", jour, 60_000.0, 48_060.0)
-                - historique.maladie_independant("avocat", jour, 60_000.0, 48_060.0)
+        assert (prelevements.maladie_independant("liberal", jour, 60_000.0, 48_060.0)
+                - prelevements.maladie_independant("avocat", jour, 60_000.0, 48_060.0)
                 ) == pytest.approx(attendu)
     assert taux("commercant", dt.date(1969, 6, 1), 0.8) == 0.0
 
     def famille(jour, niveau):
         revenu = niveau * plafond
-        return historique.famille_independant(jour, revenu, plafond) / revenu
+        return prelevements.famille_independant(jour, revenu, plafond) / revenu
 
     assert famille(dt.date(1990, 6, 1), 0.8) == pytest.approx(0.021 + 0.049)
     assert famille(dt.date(2010, 6, 1), 0.8) == pytest.approx(0.054)
@@ -630,18 +655,18 @@ def test_les_marches_des_independants_y_sont(historique):
     assert famille(dt.date(1970, 6, 1), 0.8) == famille(dt.date(1975, 6, 1), 0.8)
 
 
-def test_la_csg_d_un_independant_porte_sur_ses_cotisations_jusqu_en_2024(historique):
+def test_la_csg_d_un_independant_porte_sur_ses_cotisations_jusqu_en_2024(historique, prelevements):
     """Jusqu'en 2024, la CSG et la CRDS d'un indépendant portent sur son revenu
     augmenté de ses cotisations personnelles (L. 136-3) ; depuis l'assiette
     unique, sur son revenu."""
     plafond, revenu, autres = 46_000.0, 40_000.0, 9_000.0
     for annee, ajoutees in ((1995, True), (2024, True), (2025, False)):
         jour = dt.date(annee, 6, 1)
-        cotisations = (historique.maladie_independant("commercant", jour, revenu, plafond)
-                       + historique.famille_independant(jour, revenu, plafond))
+        cotisations = (prelevements.maladie_independant("commercant", jour, revenu, plafond)
+                       + prelevements.famille_independant(jour, revenu, plafond))
         taux = historique.salaires["csg"].valeur(jour) + historique.salaires["crds"].valeur(jour)
         assiette = revenu + (autres + cotisations if ajoutees else 0.0)
-        assert historique.hors_retraite("commercant", jour, revenu, plafond, autres) == (
+        assert prelevements.hors_retraite("commercant", jour, revenu, plafond, autres) == (
             pytest.approx(cotisations + taux * assiette)), annee
 
 
@@ -1043,7 +1068,7 @@ def test_le_salaire_imposable_de_l_annee_courante_est_celui_de_la_fiche(
     assert set(imposables) == set(portage.revenus_nets(simulateur_du_portage, carriere))
 
 
-def test_ce_qu_un_salaire_paie_sans_le_deduire_suit_les_textes(historique, simulateur):
+def test_ce_qu_un_salaire_paie_sans_le_deduire_suit_les_textes(prelevements, simulateur):
     """Sous le plafond, ce que la paie retire sans que le revenu imposable le
     déduise : toute la CSG jusqu'en 1996, la CRDS depuis 1996 ; 2,4 points de
     CSG depuis 1997, sur le brut abattu de 5 % en 1998, de 3 % en 2005, de
@@ -1054,12 +1079,12 @@ def test_ce_qu_un_salaire_paie_sans_le_deduire_suit_les_textes(historique, simul
                         (2005, 0.029 * 0.97), (2012, 0.029 * 0.9825), (2020, 0.029 * 0.9825)):
         plafond = simulateur.macro.plafond_securite_sociale(annee)
         for famille in ("prive", "contractuel", "agent"):
-            assert historique.non_deductibles_annuel(famille, annee, 0.8 * plafond, plafond) == (
+            assert prelevements.non_deductibles_annuel(famille, annee, 0.8 * plafond, plafond) == (
                 pytest.approx(part * 0.8 * plafond)), (famille, annee)
     jour, plafond, revenu, autres = dt.date(2020, 6, 1), 41_136.0, 40_000.0, 9_000.0
-    cotisations = (historique.maladie_independant("commercant", jour, revenu, plafond)
-                   + historique.famille_independant(jour, revenu, plafond))
-    assert historique.non_deductibles("commercant", jour, revenu, plafond, autres) == (
+    cotisations = (prelevements.maladie_independant("commercant", jour, revenu, plafond)
+                   + prelevements.famille_independant(jour, revenu, plafond))
+    assert prelevements.non_deductibles("commercant", jour, revenu, plafond, autres) == (
         pytest.approx(0.029 * (revenu + autres + cotisations)))
 
 

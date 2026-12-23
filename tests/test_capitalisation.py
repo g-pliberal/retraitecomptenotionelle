@@ -9,6 +9,7 @@ ensuite des ordres de grandeur.
 
 from __future__ import annotations
 
+import functools
 import math
 import shutil
 
@@ -24,8 +25,10 @@ from retraite_notionnelle.config import (
 from retraite_notionnelle.donnees.chargement import Fiabilite
 from retraite_notionnelle.donnees.frais import FraisEpargneRetraite
 from retraite_notionnelle.donnees.taux import CourbeTauxSansRisque
+from retraite_notionnelle.web.site import ErreurSite, module
 
 from facade import Simulateur
+from outils_pont import sous_le_reglage
 
 
 @pytest.fixture(scope="module")
@@ -44,6 +47,17 @@ FRAIS_FIGES = dict(
     frais_versement_paliers=(), frais_gestion_paliers=(),
     frais_arrerages_paliers=(), frais_encours_rente_paliers=(),
 )
+
+
+def _frais(parametres: Parametres, poste: str, annee: int) -> float:
+    """Le taux d'un poste de frais du pilier l'année ``annee``, par le site."""
+    return module("config").frais_capitalisation(
+        pont.parametres_en_donnees(parametres), poste, annee)
+
+
+def _capitalise(parametres: Parametres) -> float:
+    """Le taux que le pilier reçoit, obligatoire et volontaire, par le site."""
+    return module("config").taux_capitalisation_applique(pont.parametres_en_donnees(parametres))
 
 
 # -- la courbe et ses forwards ------------------------------------------------
@@ -232,11 +246,10 @@ def test_la_rente_est_le_capital_divise_puis_ampute_des_frais_d_arrerages(simula
     assert pilier.rente_annuelle == pytest.approx(attendu)
     assert pilier.rente_mensuelle == pytest.approx(pilier.rente_annuelle / 12)
     # Les deux tarifs sont ceux de l'année de la liquidation, pas ceux du départ.
-    parametres = simulateur.parametres
-    assert pilier.frais_arrerages == parametres.frais_capitalisation(
-        "arrerages", pilier.annee_liquidation)
-    assert pilier.frais_encours_rente == parametres.frais_capitalisation(
-        "encours_rente", pilier.annee_liquidation)
+    assert pilier.frais_arrerages == _frais(
+        simulateur.parametres, "arrerages", pilier.annee_liquidation)
+    assert pilier.frais_encours_rente == _frais(
+        simulateur.parametres, "encours_rente", pilier.annee_liquidation)
     assert 0.8 < pilier.facteur_encours_rente < 1.0
 
 
@@ -248,23 +261,23 @@ def test_un_palier_vaut_de_son_annee_au_suivant():
         frais_gestion_capitalisation=0.0076,
         frais_gestion_paliers=((2046, 0.0039), (2036, 0.0054)),
     )
-    assert parametres.frais_capitalisation("gestion", 2026) == 0.0076
-    assert parametres.frais_capitalisation("gestion", 2035) == 0.0076
-    assert parametres.frais_capitalisation("gestion", 2036) == 0.0054
-    assert parametres.frais_capitalisation("gestion", 2045) == 0.0054
-    assert parametres.frais_capitalisation("gestion", 2100) == 0.0039
-    assert Parametres(**FRAIS_FIGES).frais_capitalisation("gestion", 2100) == 0.0076
+    assert _frais(parametres, "gestion", 2026) == 0.0076
+    assert _frais(parametres, "gestion", 2035) == 0.0076
+    assert _frais(parametres, "gestion", 2036) == 0.0054
+    assert _frais(parametres, "gestion", 2045) == 0.0054
+    assert _frais(parametres, "gestion", 2100) == 0.0039
+    assert _frais(Parametres(**FRAIS_FIGES), "gestion", 2100) == 0.0076
 
 
 def test_les_frais_par_defaut_baissent_et_ne_remontent_jamais():
     parametres = Parametres()
     for poste in ("versement", "gestion", "arrerages", "encours_rente"):
-        taux = [parametres.frais_capitalisation(poste, annee) for annee in range(2026, 2080)]
+        taux = [_frais(parametres, poste, annee) for annee in range(2026, 2080)]
         assert taux == sorted(taux, reverse=True), poste
         assert taux[-1] < taux[0], poste
-    assert parametres.frais_capitalisation("versement", 2079) == 0.0
-    assert parametres.frais_capitalisation("arrerages", 2079) == 0.0
-    assert parametres.frais_capitalisation("gestion", 2079) == pytest.approx(0.0020)
+    assert _frais(parametres, "versement", 2079) == 0.0
+    assert _frais(parametres, "arrerages", 2079) == 0.0
+    assert _frais(parametres, "gestion", 2079) == pytest.approx(0.0020)
 
 
 def test_au_taux_technique_nul_les_deux_diviseurs_sont_le_meme(simulateur):
@@ -457,7 +470,7 @@ def test_la_cotisation_capitalisee_s_ajoute_a_la_meme_assiette(simulateur):
         attendue = assiettes.get(annee.annee, 0.0)
         assert annee.assiette == pytest.approx(attendue)
         assert annee.versement_brut == pytest.approx(
-            attendue * simulateur.parametres.taux_capitalisation_applique
+            attendue * _capitalise(simulateur.parametres)
         )
 
 
@@ -592,7 +605,7 @@ def test_le_pilier_se_partage_au_prorata_exact_des_deux_taux(simulateur):
     ))
     pilier = comparaison.notionnel_liberal.capitalisation
     attendue = (simulateur.parametres.taux_capitalisation_volontaire
-                / simulateur.parametres.taux_capitalisation_applique)
+                / _capitalise(simulateur.parametres))
     assert pilier.part_volontaire == pytest.approx(attendue)
     assert pilier.rente_volontaire + pilier.rente_obligatoire == pytest.approx(
         pilier.rente_annuelle)
@@ -735,7 +748,7 @@ def test_sans_aucune_des_deux_cotisations_le_pilier_disparait():
     """Les deux interrupteurs se composent, et l'un n'efface pas l'autre."""
     parametres = Parametres(capitalisation_obligatoire=False,
                             capitalisation_volontaire=False)
-    assert parametres.taux_capitalisation_applique == 0.0
+    assert _capitalise(parametres) == 0.0
     simulateur = Simulateur(parametres)
     resultat = simulateur.simuler(simulateur.carriere_simple(
         annee_naissance=1995, sexe="F", affiliation="salarie_prive_non_cadre",
@@ -764,47 +777,45 @@ def test_seuls_les_cinq_points_volontaires_alimentent_un_pilier_sans_obligatoire
 def test_le_per_vendu_est_la_valeur_publiee_du_fichier_de_frais():
     """Le régime « detail » redit la moyenne des seuls facturants, telle que
     l'OPEF la publie et que le fichier de frais la porte."""
-    from retraite_notionnelle.config import FRAIS_ARRERAGES_VENDU
     frais = FraisEpargneRetraite(RACINE_DONNEES)
-    assert FRAIS_ARRERAGES_VENDU == frais.valeur("arrerages")
+    assert module("config").FRAIS_ARRERAGES_VENDU == frais.valeur("arrerages")
 
 
 def test_chaque_regime_de_frais_dit_ce_qu_il_fait():
-    from retraite_notionnelle.config import REGIMES_FRAIS
     base = Parametres()
-    assert base.sous_regime_frais("paliers") == base
-    assert base.sous_regime_frais("plafond").convergence_frais_stock == 1.0
-    assert base.sous_regime_frais("contrats").convergence_frais_stock == 0.0
-    figes = base.sous_regime_frais("figes")
+    sous = functools.partial(sous_le_reglage, "sous_regime_frais")
+    assert sous("paliers") == base
+    assert sous("plafond").convergence_frais_stock == 1.0
+    assert sous("contrats").convergence_frais_stock == 0.0
+    figes = sous("figes")
     assert figes.frais_gestion_paliers == () and figes.frais_gestion_capitalisation == 0.0076
-    detail = base.sous_regime_frais("detail")
+    detail = sous("detail")
     assert detail.frais_arrerages_capitalisation == 0.0220
     assert detail.frais_encours_rente_capitalisation == 0.0
     assert detail.frais_versement_paliers == ()
-    aucun = base.sous_regime_frais("aucun")
-    assert all(aucun.frais_capitalisation(poste, 2070) == 0.0
+    aucun = sous("aucun")
+    assert all(_frais(aucun, poste, 2070) == 0.0
                for poste in ("versement", "gestion", "arrerages", "encours_rente"))
-    assert REGIMES_FRAIS[0] == "paliers"
-    with pytest.raises(ValueError):
-        base.sous_regime_frais("gratuit")
+    assert module("config").REGIMES_FRAIS[0] == "paliers"
+    with pytest.raises(ErreurSite, match="inconnu"):
+        sous("gratuit")
 
 
 def test_chaque_regime_de_taux_dit_ce_qu_il_fait():
-    from retraite_notionnelle.config import (
-        PRIME_TERME_HAUTE, PRIME_TERME_MILIEU, REGIMES_TAUX,
-    )
+    from retraite_notionnelle.config import PRIME_TERME_HAUTE, PRIME_TERME_MILIEU
     base = Parametres()
-    assert base.sous_regime_taux("forwards") == base
+    sous = functools.partial(sous_le_reglage, "sous_regime_taux")
+    assert sous("forwards") == base
     assert base.prime_terme_trente_ans == 0.0, "le site publie sous les forwards"
-    assert base.sous_regime_taux("prime").prime_terme_trente_ans == PRIME_TERME_MILIEU
-    assert (base.sous_regime_taux("prime_haute").prime_terme_trente_ans
+    assert sous("prime").prime_terme_trente_ans == PRIME_TERME_MILIEU
+    assert (sous("prime_haute").prime_terme_trente_ans
             == PRIME_TERME_HAUTE)
-    assert REGIMES_TAUX[0] == "forwards"
+    assert module("config").REGIMES_TAUX[0] == "forwards"
     assert 0.003 <= PRIME_TERME_MILIEU <= PRIME_TERME_HAUTE <= 0.010, (
         "les deux primes restent dans la fourchette que docs/limites.md cite"
     )
-    with pytest.raises(ValueError):
-        base.sous_regime_taux("gratuit")
+    with pytest.raises(ErreurSite, match="inconnu"):
+        sous("gratuit")
 
 
 def test_les_regimes_de_taux_s_ordonnent_sur_la_rente():
@@ -818,7 +829,7 @@ def test_les_regimes_de_taux_s_ordonnent_sur_la_rente():
                     affiliation="salarie_prive_non_cadre", age_debut=22, age_liquidation=64)
     rentes = {}
     for regime in ("forwards", "prime", "prime_haute"):
-        simulateur = Simulateur(Parametres().sous_regime_taux(regime))
+        simulateur = Simulateur(sous_le_reglage("sous_regime_taux", regime))
         comparaison = simulateur.simuler(simulateur.carriere_simple(**carriere))
         rentes[regime] = comparaison.notionnel_liberal.capitalisation.rente_annuelle
     assert rentes["forwards"] > rentes["prime"] > rentes["prime_haute"] > 0
@@ -832,7 +843,7 @@ def test_les_regimes_de_frais_s_ordonnent_sur_la_rente():
                     affiliation="salarie_prive_non_cadre", age_debut=22, age_liquidation=64)
     rentes = {}
     for regime in ("paliers", "plafond", "contrats", "figes", "detail", "aucun"):
-        simulateur = Simulateur(Parametres().sous_regime_frais(regime))
+        simulateur = Simulateur(sous_le_reglage("sous_regime_frais", regime))
         comparaison = simulateur.simuler(simulateur.carriere_simple(**carriere))
         rentes[regime] = comparaison.notionnel_liberal.capitalisation.rente_annuelle
     assert rentes["aucun"] > rentes["plafond"] > rentes["paliers"] > rentes["contrats"]

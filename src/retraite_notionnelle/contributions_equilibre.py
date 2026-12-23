@@ -16,7 +16,8 @@ notionnel ne les porte pas, par la décision du 2 octobre 2026 — ce sont des
 contributions, et non des cotisations —, ni le scénario 1, qu'elles
 n'ouvrent à aucun droit.
 
-Ce que verse une carrière se lit ligne à ligne, comme le compte le lit
+Ce que verse une carrière, le portage seul le calcule
+(``contributionsDUneCarriere``) : il se lit ligne à ligne, comme le compte le lit
 (``ConstructeurCompte`` de ``moteur/js/compte.js``) : sur le
 revenu d'une année travaillée, tronqué l'année du départ, sous un plafond
 proratisé sur les mois de l'activité, pour les régimes que le statut de la
@@ -207,92 +208,3 @@ def charger_contributions_equilibre(racine: Path) -> ContributionsEquilibre:
     )
     _REGLES[cle] = regles
     return regles
-
-
-def _forfait(catalogue, regimes: frozenset[str], annee: int, macro, part: float) -> float | None:
-    """Le forfait sur lequel l'un de ``regimes`` prélève, l'année ``annee`` —
-    le SMIC des cultes —, proratisé sur ``part`` ; ``None`` sans forfait."""
-    for code in sorted(regimes):
-        tranches = catalogue[code].de_l_annee(annee) if code in catalogue else ()
-        periode = tranches[0] if tranches else None
-        if periode is not None and periode.assiette_forfaitaire:
-            return periode.repere_assiette(
-                macro.plafond_securite_sociale(annee),
-                macro.smic_horaire_du_forfait(annee, periode.smic_du_mois)) * part
-    return None
-
-
-def _dues(regles, simulateur, carriere, ligne):
-    """Les contributions que la paie de ``ligne`` doit, et si elle est celle
-    d'un cadre : ``None`` quand elle n'en doit aucune."""
-    affiliations = simulateur.affiliations
-    annee = ligne.annee
-    entree = affiliations.date_entree(carriere, ligne.affiliation, annee)
-    plafond_annuel = simulateur.macro.plafond_securite_sociale(annee)
-    codes = frozenset(affiliations.regimes(ligne.affiliation, annee, entree,
-                                           revenu=ligne.revenu, plafond=plafond_annuel))
-    services, _ = affiliations.services_passes(ligne.affiliation, annee, entree)
-    codes -= services
-    if not codes & regles.regimes:
-        return None
-    dues = [contribution for contribution in regles.contributions
-            if contribution.due_pour(ligne.affiliation, codes)]
-    return codes, dues, bool(codes & regles.regimes_cadres)
-
-
-def contributions_d_une_carriere(simulateur, carriere) -> dict[int, float]:
-    """Les contributions d'équilibre que la paie de ``carriere`` a supportées,
-    année par année, en euros courants, la part du salarié et celle de
-    l'employeur réunies. Une année qui n'en verse aucune n'y est pas."""
-    regles = charger_contributions_equilibre(simulateur.parametres.racine_donnees)
-    if not regles.contributions:
-        return {}
-    macro = simulateur.macro
-    catalogue = simulateur.catalogue
-    sommes: dict[int, float] = {}
-    for ligne in carriere.lignes:
-        if not ligne.cotise:
-            continue
-        part = carriere.part_retenue_ligne(ligne)
-        if part <= 0 or ligne.fraction_annee <= 0:
-            continue
-        dues = _dues(regles, simulateur, carriere, ligne)
-        if dues is None:
-            continue
-        codes, contributions, cadre = dues
-        annee = ligne.annee
-        # Comme au compte : l'année du départ ne porte que les mois qui le
-        # précèdent, et le plafond se proratise sur les mêmes mois.
-        assiette = ligne.revenu * min(1.0, part / ligne.fraction_annee)
-        plafond = macro.plafond_securite_sociale(annee) * part
-        montants = []
-        for contribution in contributions:
-            forfait = _forfait(catalogue, codes & contribution.regimes, annee, macro, part)
-            base = assiette if forfait is None else forfait
-            montants.append(contribution.montant(annee, base, plafond, cadre))
-        montant = somme_ordonnee(montants)
-        if montant > 0.0:
-            sommes[annee] = sommes.get(annee, 0.0) + montant
-    return sommes
-
-
-def part_salariale_annualisee(simulateur, carriere, ligne) -> float:
-    """Ce que le salarié supporte des contributions d'équilibre sur le revenu
-    annualisé de ``ligne``, sous le plafond de l'année entière : la part que
-    sa fiche de paie retient, comme la fiche du site lit l'année pleine."""
-    regles = charger_contributions_equilibre(simulateur.parametres.racine_donnees)
-    if not regles.contributions or not ligne.cotise:
-        return 0.0
-    dues = _dues(regles, simulateur, carriere, ligne)
-    if dues is None:
-        return 0.0
-    codes, contributions, cadre = dues
-    annee = ligne.annee
-    macro = simulateur.macro
-    plafond = macro.plafond_securite_sociale(annee)
-    montants = []
-    for contribution in contributions:
-        forfait = _forfait(simulateur.catalogue, codes & contribution.regimes, annee, macro, 1.0)
-        base = ligne.revenu_annualise if forfait is None else forfait
-        montants.append(contribution.montant(annee, base, plafond, cadre, salarie=True))
-    return somme_ordonnee(montants)

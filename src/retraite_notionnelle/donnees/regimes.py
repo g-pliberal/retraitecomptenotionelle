@@ -6,11 +6,10 @@ import csv
 import math
 import re
 from collections.abc import Callable
-from dataclasses import dataclass, field, fields, replace
+from dataclasses import dataclass, field, replace
 from functools import cached_property
 from pathlib import Path
 
-from ..somme import somme_ordonnee
 from .affiliations import FAMILLES_STATUT
 from .axes import en_vigueur_au_jour, famille, tranches_de_l_annee, verifier_les_blocs
 from .chargement import Fiabilite, au_mois, charger_yaml, une_fois_par_instantane
@@ -906,7 +905,7 @@ class PeriodeRegime:
     #: par mois, à la valeur horaire du salaire minimum de croissance en
     #: vigueur » (R. 382-89, R. 382-90 ; R. 721-29 et R. 721-30 depuis 1998) :
     #: un relèvement en cours d'année la relève au mois qu'il prend effet
-    #: (:meth:`DonneesMacro.smic_horaire_des_mois`).
+    #: (``smicHoraireDesMois``, ``moteur/js/macro.js``).
     smic_du_mois: bool
     #: ASSIETTE MINIMALE, en plafonds annuels de la Sécurité sociale : la
     #: cotisation est due sur au moins cette assiette, quel que soit le
@@ -1243,14 +1242,6 @@ class PeriodeRegime:
         return (forfait * _complement(self.part_assurance_maladie_forfait)
                 + proportionnelle * _complement(self.part_assurance_maladie_taux))
 
-    def ajustement_total(self, forfait: float, proportionnelle: float) -> float:
-        """Le rapport de la cotisation d'ajustement TOTALE au forfait total,
-        qui fait les points d'ajustement, tirés des parts du professionnel."""
-        if forfait <= 0:
-            return 0.0
-        return ((proportionnelle / (1.0 - self.part_assurance_maladie_taux))
-                / (forfait / (1.0 - self.part_assurance_maladie_forfait)))
-
     def taux_du_cotisant(self, sans_employeur: bool) -> tuple[float, float]:
         """Les taux plafonné et déplafonné que verse le cotisant : les taux
         propres d'un non-salarié quand la période en porte, ceux de la période
@@ -1267,21 +1258,6 @@ class PeriodeRegime:
     def taux_cotisation_salarie(self) -> float:
         """Part du taux que l'assuré supporte lui-même."""
         return self.taux_cotisation_retraite * self.part_salariale
-
-    def repere_assiette(self, pass_annuel: float, smic_horaire: float) -> float:
-        """Assiette qui ouvre droit à ``points_maximum`` points."""
-        if self.assiette_repere_smic is not None:
-            return self.assiette_repere_smic * smic_horaire
-        borne_basse, borne_haute = self.bornes_assiette_en_pass()
-        if borne_haute is None:
-            return 0.0
-        return (borne_haute - borne_basse) * pass_annuel
-
-    def assiette_minimale(self, pass_annuel: float) -> float:
-        """Assiette en deçà de laquelle la cotisation n'est pas appelée."""
-        if self.assiette_minimale_pass is None:
-            return 0.0
-        return self.assiette_minimale_pass * pass_annuel
 
     def points_garantis(self, part: float, quotite: float) -> float | None:
         """Les points que la garantie minimale assure à une ligne de l'année,
@@ -1330,36 +1306,6 @@ class PeriodeRegime:
     def bornes_assiette_en_pass(self) -> tuple[float, float | None]:
         return BORNES_ASSIETTE.get(self.assiette, (0.0, None))
 
-    def bornes_assiette_en_euros(
-        self, pass_annuel: float, annee: int | None = None
-    ) -> tuple[float, float | None]:
-        """Bornes de l'assiette en euros de l'année, quelle que soit leur forme.
-
-        Les bornes en euros priment quand la fiche en porte : un régime qui fixe
-        ses tranches en euros et ne les indexe pas ne peut pas être décrit en
-        multiples d'un plafond qui, lui, suit les salaires. Une borne fixée
-        ANNÉE PAR ANNÉE remplace, l'année qu'elle nomme, celle de l'assiette :
-        la période qui en porte exige donc ``annee``, faute de quoi elle
-        retomberait sans bruit sur le plafond de la Sécurité sociale.
-        """
-        if (self.borne_basse_euros is not None
-                or self.borne_haute_euros is not None):
-            return self.borne_basse_euros or 0.0, self.borne_haute_euros
-        borne_basse, borne_haute = self.bornes_assiette_en_pass()
-        basse = borne_basse * pass_annuel
-        haute = None if borne_haute is None else borne_haute * pass_annuel
-        if self.borne_basse_par_annee or self.borne_haute_par_annee:
-            if annee is None:
-                raise ValueError(
-                    f"{self.regime} {self.debut} : les bornes de l'assiette se "
-                    "fixent année par année, et l'année n'est pas donnée")
-            basse_de_l_annee, haute_de_l_annee = self.bornes_de_l_annee(annee)
-            if basse_de_l_annee is not None:
-                basse = basse_de_l_annee
-            if haute_de_l_annee is not None:
-                haute = haute_de_l_annee
-        return basse, haute
-
     def bornes_de_l_annee(self, annee: int) -> tuple[float | None, float | None]:
         """Les bornes en euros que la fiche fixe pour ``annee`` seule, ou
         ``None`` : celles de ``borne_basse_par_annee`` et
@@ -1373,8 +1319,8 @@ class PeriodeRegime:
         que la caisse fixe en euros et n'indexe pas (``borne_basse_euros``,
         ``borne_haute_euros`` : la CNBF, la CARPIMKO), sinon celles de
         l'année seule (:meth:`bornes_de_l_annee` : le plafond propre du RCI).
-        Ce sont celles de :meth:`bornes_assiette_en_euros`, que la fiche de
-        paie donne à ses segments : une tranche fixée en euros sans borne
+        Ce sont celles de ``bornesAssietteEnEuros`` (``moteur/js/regimes.js``),
+        que la fiche de paie donne à ses segments : une tranche fixée en euros sans borne
         haute est sans limite, quoi que dise son assiette en plafonds."""
         if (self.borne_basse_euros is not None
                 or self.borne_haute_euros is not None):
@@ -1906,37 +1852,6 @@ class ClassesCotisation:
                                             or annee <= regle["fin"]):
                 return regle
         return None
-
-    def revenu_retenu(self, regime: str, annee: int, revenu: float,
-                      carriere, affiliation: str) -> tuple[float, int | None]:
-        """Le revenu sur lequel l'exercice range l'assuré, et la classe que le
-        début d'activité impose, ``None`` sinon.
-
-        Le régime d'une ligne se reconnaît à son affiliation : le revenu d'une
-        autre année est celui des lignes cotisées de la même affiliation, nul
-        s'il n'y en a pas, et l'activité commence à la première de ces
-        lignes. L'année de revenu est celle que le texte désigne, l'année
-        même hors de ses bornes (`classes_cotisation_epoques.yaml`).
-        """
-        regles = self._regles.get(regime)
-        if not regles:
-            return revenu, None
-        premiere = min((l.annee for l in carriere.lignes
-                        if l.affiliation == affiliation and l.cotise),
-                       default=annee)
-        debut = self._regle(self._selon_le_debut(
-            regles.get("classe_de_debut") or [], premiere), annee)
-        if debut is not None:
-            # ``annees`` nul : la classe vaut toute l'époque, la classe
-            # d'office du notaire qui n'opte pas.
-            if debut.get("annees") is None or annee < premiere + int(debut["annees"]):
-                return revenu, int(debut["rang"])
-        decalage = self._regle(regles.get("annee_de_revenu") or [], annee)
-        if decalage is None:
-            return revenu, None
-        return somme_ordonnee(l.revenu for l in carriere.lignes_de(
-            annee - int(decalage["decalage"]))
-            if l.affiliation == affiliation and l.cotise), None
 
     @staticmethod
     def _selon_le_debut(regles: list[dict], premiere: int) -> list[dict]:

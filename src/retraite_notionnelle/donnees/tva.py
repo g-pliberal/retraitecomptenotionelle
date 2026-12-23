@@ -132,14 +132,9 @@ class AssietteTva:
             return 0.0
         return (taux_unique - self.taux_moyen(nette)) * self.part_pib(nette)
 
-    def variation_prix(self, taux_unique: float, taux_actuel: float) -> float:
-        """Ce que le passage au taux unique fait au prix TTC, répercussion intégrale."""
-        return (1.0 + taux_unique) / (1.0 + taux_actuel) - 1.0
-
     @property
     def fiabilite(self) -> Fiabilite:
         return min(self._fiabilite, self.pib.fiabilite(self.annee)) if self else Fiabilite.ESTIMEE
-
 
 
 class TvaGardee:

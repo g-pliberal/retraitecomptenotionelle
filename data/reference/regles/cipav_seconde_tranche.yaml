@@ -434,7 +434,7 @@ code:
     cotise 9 %, 11 % depuis 2025, jusqu'au plafond (`plafonnee`) ; la seconde 22 %, 21 %
     depuis 2025, d'un plafond à trois en 2023 (`tranche_1_3_pass`), à trois et demi en
     2024 (`tranche_1_3_5_pass`) et à quatre depuis 2025 (`tranche_1_4_pass`).
-    `BORNES_ASSIETTE` en donne les bornes en plafonds, que `bornes_assiette_en_euros`
+    `BORNES_ASSIETTE` en donne les bornes en plafonds, que `bornesAssietteEnEuros`
     porte en euros de l'année. `acquerir` en cumule les cotisations, revalorisées par
     les prix jusqu'à la liquidation, que `liquider_chaque_regime` sert au rendement de
     la Cipav (`Rendements.rendement`), faute de prix d'achat au dépôt ; le compte

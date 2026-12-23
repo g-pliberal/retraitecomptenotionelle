@@ -22,6 +22,7 @@ Ce module n'est pas un fichier de tests, et pytest ne le collecte pas.
 from __future__ import annotations
 
 import dataclasses
+import datetime as dt
 import functools
 import hashlib
 import json
@@ -448,3 +449,45 @@ def base_au_depart_declare(actuel: dict) -> dict:
             and any(lire(depart, "motif") == "ouverture" for depart in departs[1:])):
         return {"motif_ouverture": "non_ouverte", "liquidation_ouverte": False}
     return {cle: lire(actuel, cle) for cle in ("motif_ouverture", "liquidation_ouverte")}
+
+
+# -- les règles du portage, appelées une à une ---------------------------------
+
+
+def catalogue_du_portage():
+    """Le catalogue des régimes tel que le site le lit : ``.obtenir(code)``,
+    puis ``.a_la_date(jour)`` ou ``.de_l_annee(annee)``. Ce que ses périodes
+    calculent — les bornes d'une assiette, l'ajustement d'un forfait — n'est
+    écrit que là."""
+    return site().contexte.simulateur().catalogue
+
+
+def macro_du_portage():
+    """Les séries macroéconomiques telles que le site les lit, avec ce qu'il
+    en calcule : ``.smic_horaire_des_mois(annee)``."""
+    return site().contexte.simulateur().macro
+
+
+class HistoireDuPortage:
+    """L'histoire des prélèvements telle que le site la calcule
+    (``moteur/js/prelevements-historiques.js``), une date Python partant sous
+    la forme ISO que le portage range."""
+
+    def __init__(self) -> None:
+        self._objet = module("prelevements-historiques").charger_prelevements_historiques(
+            site().contexte.paquet)
+
+    def __getattr__(self, nom: str):
+        methode = getattr(self._objet, nom)
+
+        def appeler(*arguments):
+            return methode(*(a.isoformat() if isinstance(a, dt.date) else a for a in arguments))
+
+        return appeler
+
+
+def sous_le_reglage(regle: str, regime: str, parametres: Parametres | None = None) -> Parametres:
+    """Les paramètres sous un réglage du site, ``sous_regime_frais`` ou
+    ``sous_regime_taux`` (``moteur/js/config.js``), rendus au Python."""
+    donnees = pont.parametres_en_donnees(parametres or Parametres())
+    return pont.parametres_des_donnees(dict(getattr(module("config"), regle)(donnees, regime)))

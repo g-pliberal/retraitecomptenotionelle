@@ -200,10 +200,6 @@ class SerieAnnuelle:
             valeurs[annee] = ValeurAnnuelle(annee, valeur, fiabilite)
         return SerieAnnuelle(valeurs, self.nom, self.interpolation)
 
-    def fiabilite_minimale_sur(self, debut: int, fin: int) -> Fiabilite:
-        """Maillon le plus faible sur une plage — c'est lui qui qualifie un résultat."""
-        return min((self.brut(a).fiabilite for a in range(debut, fin + 1)), default=Fiabilite.ESTIMEE)
-
     def __repr__(self) -> str:  # pragma: no cover
         return (
             f"SerieAnnuelle({self.nom!r}, {self.premiere_annee}-{self.derniere_annee}, "
@@ -1071,6 +1067,7 @@ def charger_periodes_non_travaillees(racine: Path) -> dict[str, PeriodeNonTravai
                 fiabilite=Fiabilite.depuis_texte(ligne["fiabilite"]),
             )
     return table
+
 
 @dataclass(frozen=True)
 class ChomageComplementaires:

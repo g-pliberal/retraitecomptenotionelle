@@ -1767,7 +1767,7 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     La classe se lit sur le revenu de la fiche, et non sur celui de l'année
     que le texte désigne, la précédente ou l'avant-dernière ; la classe des
     premières années n'y joue pas : la fiche n'a pas de carrière
-    (``ClassesCotisation.revenu_retenu``). La classe d'office du notaire et
+    (``ClassesCotisation.revenuRetenu`` du portage). La classe d'office du notaire et
     ses 115 % depuis 2014 s'y lisent sur l'entrée dans le statut, comme le
     compte les lit sur le premier serment (``_classes_de_l_annee``). Le médecin de secteur 2 paie seul
     ses prestations complémentaires de vieillesse depuis 1980, la part de

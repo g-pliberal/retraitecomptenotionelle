@@ -29,6 +29,7 @@ import pytest
 from retraite_notionnelle.config import RACINE_DONNEES
 
 from facade import Simulateur, ligne_de, liquider
+from outils_pont import macro_du_portage
 
 FRANC = 6.55957
 
@@ -106,11 +107,11 @@ def test_le_fichier_porte_chaque_relevement_en_cours_d_annee_depuis_1998():
 def test_le_smic_horaire_des_mois_est_la_moyenne_des_smic_en_vigueur(simulateur):
     macro = simulateur.macro
     for annee, moyenne in MOYENNES.items():
-        assert macro.smic_horaire_des_mois(annee) == pytest.approx(moyenne, abs=1e-12), annee
+        assert macro_du_portage().smic_horaire_des_mois(annee) == pytest.approx(moyenne, abs=1e-12), annee
     # Une année sans relèvement en cours d'année, même projetée : son SMIC de
     # janvier, au bit près.
     for annee in (2016, 2017, 2040):
-        assert macro.smic_horaire_des_mois(annee) == macro.smic_horaire(annee), annee
+        assert macro_du_portage().smic_horaire_des_mois(annee) == macro.smic_horaire(annee), annee
 
 
 def test_la_base_forfaitaire_des_cultes_suit_le_smic_de_chaque_mois(simulateur):

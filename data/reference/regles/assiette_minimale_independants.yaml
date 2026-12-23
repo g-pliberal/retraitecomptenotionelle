@@ -221,7 +221,7 @@ code:
     plafond, 4 758 € en 2022 (la colonne `euros`), 450 SMIC horaires depuis 2023, rien
     sous quatre-vingt-dix jours d'affiliation depuis 2012 (`AssietteMinimale.montant`,
     `montantAssietteMinimale`) ; pour l'indépendant de Mayotte, 450 heures du Smic de
-    Mayotte depuis 2019, que `smic_horaire_de` donne au statut que le routage porte à
+    Mayotte depuis 2019, que `smicHoraireDe` donne au statut que le routage porte à
     sa caisse, rien sous quatre-vingt-dix jours depuis 2026. Ses trimestres se valident
     sur le plus grand des deux, et la ligne porte le minimum (`assiette_minimale_base`),
     que `acquerir.assiette_minimale` n'oppose qu'aux régimes de base que la table

@@ -3920,7 +3920,7 @@ export class ClassesCotisation {
 
   /**
    * Le revenu sur lequel l'exercice range l'assuré, et la classe que le début
-   * d'activité impose : jumeau de `ClassesCotisation.revenu_retenu`.
+   * d'activité impose.
    * @returns {[number, number|null]}
    */
   revenuRetenu(regime, annee, revenu, carriere, affiliation) {

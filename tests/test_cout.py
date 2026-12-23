@@ -99,12 +99,12 @@ from retraite_notionnelle.donnees.equilibre import (
     REGIMES_HORS_GROUPES,
     VARIANTE_REFERENCE,
     ComptesRetraite,
-    depense_maximale_toutes_variantes,
     variante_du_scenario,
     variantes_disponibles,
 )
 from retraite_notionnelle.donnees.population import Population
 from retraite_notionnelle.revalorisation_servie import RevalorisationServie
+from retraite_notionnelle.web.site import module, site
 from facade import Simulateur, ouvrir
 from outils_pont import base_au_depart_declare
 from outils_garantie import cout_garantie, cout_garantie_par_sexe
@@ -178,7 +178,7 @@ def test_la_ventilation_commence_en_1990(depenses: DepensesRetraite):
 def test_la_ventilation_rend_le_total(depenses: DepensesRetraite):
     """Le seul contrôle qui vaille sur un regroupement : rien d'oublié, rien de
     compté deux fois."""
-    for annee in depenses.annees_ventilees():
+    for annee in site().contexte.depenses().annees_ventilees():
         somme = sum(depenses.depense_systeme(s.code, annee) for s in SYSTEMES)
         # Un dixième de million d'euros par système : l'arrondi d'écriture, et
         # rien de plus.
@@ -3496,11 +3496,12 @@ def test_les_quatre_groupes_repartissent_les_six_postes_sans_reste(
     assert sorted(dans_un_groupe) == sorted(CODES_POSTES), (
         "un poste manque à l'appel, ou compte deux fois"
     )
+    portage = site().contexte.comptes()
     for annee in (comptes.premiere_annee_ventilee, comptes.derniere_annee_ventilee):
-        parts = sum(comptes.part_groupe(groupe.code, annee) for groupe in GROUPES)
+        parts = sum(portage.part_groupe(groupe.code, annee) for groupe in GROUPES)
         assert parts == pytest.approx(1.0, abs=1e-5 * len(POSTES)), annee
         # Et la même chose une fois rapportée au PIB, ce que le graphique empile.
-        pib = sum(comptes.ressource_groupe(groupe.code, annee) for groupe in GROUPES)
+        pib = sum(portage.ressource_groupe(groupe.code, annee) for groupe in GROUPES)
         assert pib == pytest.approx(comptes.ressource(annee), rel=1e-4), annee
 
 
@@ -3514,8 +3515,9 @@ def test_la_ventilation_couvre_moins_d_annees_que_le_total(comptes: ComptesRetra
     """
     assert comptes.premiere_annee_ventilee >= comptes.premiere_annee
     assert comptes.derniere_annee_ventilee <= comptes.derniere_annee
-    assert comptes.annees_ventilees()[0] == comptes.premiere_annee_ventilee
-    assert comptes.annees_ventilees()[-1] == comptes.derniere_annee_ventilee
+    ventilees = site().contexte.comptes().annees_ventilees()
+    assert (ventilees[0], ventilees[-1]) == (comptes.premiere_annee_ventilee,
+                                             comptes.derniere_annee_ventilee)
     # La ventilation est observée, jamais projetée : le COR ne publie pas la
     # structure de ressources qu'il projette.
     assert comptes.derniere_annee_ventilee <= comptes.derniere_annee_observee
@@ -3583,14 +3585,14 @@ def test_les_deux_caisses_n_expliquent_pas_tout_le_poste_transferts(
     for annee in comptes.annees_transferts():
         if annee > comptes.derniere_annee_ventilee:
             continue
-        ventilee = sum(comptes.transfert_part_ressources(code, annee)
+        ventilee = sum(site().contexte.comptes().transfert_part_ressources(code, annee)
                        for code in par_transfert)
         poste = comptes.part("transferts", annee)
         assert 0.5 * poste < ventilee < poste, annee
     # Et le fonds, lui, pèse une bonne part du poste des impôts et taxes : 38 %
     # en 2024, ce que la page doit pouvoir dire.
     annee = comptes.derniere_annee_transferts
-    part = (comptes.transfert_part_ressources("solidarite", annee)
+    part = (site().contexte.comptes().transfert_part_ressources("solidarite", annee)
             / comptes.part("impots_et_taxes", annee))
     assert 0.25 < part < 0.55, part
 
@@ -4489,8 +4491,8 @@ def test_les_deux_producteurs_trouvent_la_meme_part_de_reversion(
     communes = range(2020, 2025)
     pire = 0.0
     for annee in communes:
-        direct = depenses.pensions_droit("direct", annee)
-        derive = depenses.pensions_droit("derive", annee)
+        direct = depenses.pensions_droits["direct"](annee)
+        derive = depenses.pensions_droits["derive"](annee)
         assert direct > 0.0 and derive > 0.0, annee
         part_drees = derive / (direct + derive)
         pire = max(pire, abs(part_drees - depenses.part_droits_derives(annee)))
@@ -4498,8 +4500,8 @@ def test_les_deux_producteurs_trouvent_la_meme_part_de_reversion(
 
     # Et la somme des deux n'est pas le risque entier : il porte aussi le
     # minimum vieillesse, la dépendance et la retraite supplémentaire.
-    pensions = (depenses.pensions_droit("direct", 2024)
-                + depenses.pensions_droit("derive", 2024))
+    pensions = (depenses.pensions_droits["direct"](2024)
+                + depenses.pensions_droits["derive"](2024))
     assert pensions < depenses.depense(2024)
     assert pensions > 0.9 * depenses.depense(2024)
 
@@ -5098,7 +5100,8 @@ def test_le_plafond_de_l_axe_est_lu_sur_les_variantes():
     du COR, puis mentirait en silence. Le plafond doit couvrir la variante la
     plus dépensière, et c'est elle qui le fixe."""
     macro = RACINE_DONNEES / "reference" / "macro"
-    plafond = depense_maximale_toutes_variantes(RACINE_DONNEES)
+    plafond = module("equilibre").depense_maximale_toutes_variantes(
+        site().contexte.paquet)
     comptes = ComptesRetraite(RACINE_DONNEES)
     sommets = [comptes.depense(a) for a in comptes.annees()]
     for nom in variantes_disponibles(macro):

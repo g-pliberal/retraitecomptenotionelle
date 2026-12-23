@@ -23,7 +23,7 @@ from facade import Carriere, Simulateur
 from retraite_notionnelle.types_du_pont.carriere import Metier
 from retraite_notionnelle.config import PartCotisation
 
-from outils_pont import simulations_du_portage
+from outils_pont import catalogue_du_portage, simulations_du_portage
 from outils_valeurs import valeur_figee
 
 
@@ -113,10 +113,11 @@ def test_les_points_du_medecin_ne_changent_pas(simulateur):
     """Les deux tiers du forfait et de l'ajustement : le rapport des
     cotisations totales est celui des parts du médecin, et ses points
     d'ajustement restent ce qu'ils étaient."""
-    periode = simulateur.catalogue["asv_conventionnes"].de_l_annee(2020)[0]
+    periode = catalogue_du_portage().obtenir("asv_conventionnes").de_l_annee(2020)[0]
     assert periode.ajustement_total(1616.67, 600.0) == pytest.approx(600.0 / 1616.67,
                                                                      rel=1e-5)
-    auxiliaire = simulateur.catalogue["asv_auxiliaires_medicaux"].de_l_annee(2011)[0]
+    auxiliaire = catalogue_du_portage().obtenir(
+        "asv_auxiliaires_medicaux").de_l_annee(2011)[0]
     # 0,16 % payés sur 0,40 %, 180 € sur 540 € : le rapport total est 0,40 %
     # du revenu sur 540 €.
     assert auxiliaire.ajustement_total(180.0, 0.0016 * 40000) == pytest.approx(

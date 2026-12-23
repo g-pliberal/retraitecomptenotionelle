@@ -1833,8 +1833,8 @@ def test_la_proposition_se_compare_a_taux_egal_cotise(contexte):
     C'est la raison d'être des cinq points volontaires : sans eux, le site
     opposerait deux systèmes qui ne coûtent pas le même prix.
     """
-    base = contexte.base
-    assert base.taux_retraite_propose == pytest.approx(
+    config = module("config")
+    assert config.taux_retraite_propose(config.PARAMETRES_DEFAUT) == pytest.approx(
         round(pages.TAUX_ACTUEL_TOTAL, 2))
     programme = _prose(rendre("/", {})[1])
     assert "que personne ne vous impose" in programme

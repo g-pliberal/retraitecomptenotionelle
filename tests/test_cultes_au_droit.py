@@ -38,6 +38,7 @@ from retraite_notionnelle.noyau import carte
 from retraite_notionnelle.donnees.regimes import lire_fiche_de_regime
 from facade import Simulateur
 from outils_fiches import periodes_ecrites
+from outils_pont import macro_du_portage
 
 SALAIRE, COMPLEMENTAIRE = "cultes_salaire_annuel_moyen", "cultes_retraite_complementaire"
 LOT = (SALAIRE, COMPLEMENTAIRE)
@@ -270,7 +271,7 @@ def test_le_smic_des_mois_releve_la_base_d_au_plus_2_9_pour_cent_en_2004(simulat
     la fiche dit du changement du 3 novembre 2026. Aucune approximation ne
     déclare plus le SMIC de janvier."""
     macro = simulateur.macro
-    hausses = {annee: macro.smic_horaire_des_mois(annee) / macro.smic_horaire(annee) - 1
+    hausses = {annee: macro_du_portage().smic_horaire_des_mois(annee) / macro.smic_horaire(annee) - 1
                for annee in range(1998, 2027)}
     pire = max(hausses, key=hausses.get)
     assert (pire, round(hausses[pire], 3)) == (2004, 0.029)

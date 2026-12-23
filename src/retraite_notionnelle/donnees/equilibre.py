@@ -393,38 +393,6 @@ def variante_du_scenario(scenario: str | None, macro: Path) -> str:
     return VARIANTE_REFERENCE
 
 
-def depense_maximale_toutes_variantes(racine: Path) -> float:
-    """La dépense la plus haute qu'un scénario du COR atteigne, en part de PIB.
-
-    À QUOI CELA SERT : À FIGER L'AXE DE LA CARTE DU SOLDE. Le graphique du
-    bilan est redessiné quand le lecteur change de scénario, et son axe suivait
-    ses données : 20 % du PIB sous la référence, 15 % sous la variante haute de
-    productivité. L'écart de 2070 perdait alors 29 % de sa valeur et 5 % de sa
-    hauteur à l'écran — le dessin démentait le chiffre. Donner à tous les
-    scénarios le sommet du plus dépensier rend les tracés superposables.
-
-    ELLE EST LUE, ET NON ÉCRITE. Un 20 % en dur tiendrait jusqu'au prochain
-    rapport du COR, puis mentirait en silence. Ici le plafond suit ses
-    variantes : il vaut aujourd'hui la dépense de 2070 sous la productivité à
-    0,4 %, et il suivra celle qui la remplacera.
-
-    Les séries sont mémorisées sur la signature de leur fichier : appeler
-    ceci ne relit rien qu'une page n'ait déjà lu.
-    """
-    macro = racine / "reference" / "macro"
-    series = [charger_serie_annuelle(
-        macro / "comptes_retraite.csv", "part_pib",
-        nom="comptes_retraite_depenses", filtre={"poste": "depenses"})]
-    series += [
-        charger_serie_annuelle(
-            macro / "comptes_retraite_variantes.csv", "part_pib",
-            nom=f"comptes_variante_{nom}_depenses",
-            filtre={"poste": "depenses", "variante": nom})
-        for nom in variantes_disponibles(macro)
-    ]
-    return max(serie(annee) for serie in series for annee in serie.annees())
-
-
 #: Les grandeurs de la décomposition, et les groupes sous lesquels le COR les
 #: publie. ``ensemble`` porte la pension relative et les cotisants par retraité
 #: de tous les régimes, observés puis projetés ; les quatre régimes, les mêmes
@@ -744,14 +712,6 @@ class ComptesRetraite:
         """
         return self.ressource(annee) - self.depense(annee)
 
-    @property
-    def premiere_annee_eec(self) -> int:
-        return self.ressources_eec.premiere_annee
-
-    @property
-    def derniere_annee_eec(self) -> int:
-        return self.ressources_eec.derniere_annee
-
     def ressource_eec(self, annee: int) -> float:
         """Les ressources sous la convention EEC, en part de PIB.
 
@@ -777,15 +737,6 @@ class ComptesRetraite:
         déficit dans le temps.
         """
         return self.ressources_eec(annee)
-
-    def solde_eec(self, annee: int) -> float:
-        """Le solde sous la convention EEC : les mêmes dépenses, l'autre recette.
-
-        La convention ne touche qu'aux ressources — ce que l'État verse —, et
-        jamais aux pensions servies. Retrancher les dépenses du compte
-        principal est donc exact, et non un mélange de deux périmètres.
-        """
-        return self.ressources_eec(annee) - self.depenses(annee)
 
     def annees_engagements(self) -> list[int]:
         """Les années transmises, et elles seules : une tous les trois ans.
@@ -848,21 +799,6 @@ class ComptesRetraite:
         return somme_ordonnee(self.part(poste.code, annee)
                    for poste in POSTES if poste.contributive)
 
-    def part_groupe(self, code: str, annee: int) -> float:
-        """Part d'un groupe de postes dans les ressources de l'année."""
-        groupe = next(g for g in GROUPES if g.code == code)
-        return somme_ordonnee(self.part(poste, annee) for poste in groupe.postes)
-
-    def ressource_groupe(self, code: str, annee: int) -> float:
-        """Ce qu'un groupe rapporte, en part du PIB.
-
-        C'est la grandeur que le graphique empile : les parts d'un même total
-        ne se lisent qu'en pourcentages les unes des autres, alors que les
-        parts de PIB se lisent aussi dans le temps — et c'est le temps qui dit
-        que l'impôt a doublé pendant que les cotisations ne bougeaient pas.
-        """
-        return self.part_groupe(code, annee) * self.ressource(annee)
-
     # -- fenêtre de la ventilation -------------------------------------------
     #
     # Le total des ressources remonte à 2002 et va jusqu'à l'horizon du COR ; sa
@@ -878,10 +814,6 @@ class ComptesRetraite:
     def derniere_annee_ventilee(self) -> int:
         return min(serie.derniere_annee for serie in self.structure.values())
 
-    def annees_ventilees(self) -> list[int]:
-        return list(range(self.premiere_annee_ventilee,
-                          self.derniere_annee_ventilee + 1))
-
     # -- ce que d'autres caisses versent ----------------------------------------
 
     def transfert(self, code: str, annee: int) -> float:
@@ -896,14 +828,6 @@ class ComptesRetraite:
     def transfert_part_pib(self, organisme: str, annee: int) -> float:
         """Le même versement, en part du PIB — l'unité du reste du compte."""
         return self.transfert_organisme(organisme, annee) / self.pib(annee)
-
-    def transfert_part_ressources(self, organisme: str, annee: int) -> float:
-        """Le même versement, en part des ressources de l'année.
-
-        C'est l'unité de la structure des ressources, et ce qui permet de dire
-        quelle fraction du poste « transferts » un organisme explique.
-        """
-        return self.transfert_part_pib(organisme, annee) / self.ressource(annee)
 
     def transfert_supprime_part_pib(self, annee: int,
                                     *, par_impot: bool | None = None,

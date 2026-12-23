@@ -153,18 +153,6 @@ def fraction_annee(annee: int, debut: DateMois, fin: DateMois) -> float:
     return mois_travailles(annee, debut, fin) / MOIS_PAR_AN
 
 
-def trimestres_civils(mois: int) -> int:
-    """Trimestres civils entiers contenus dans un nombre de mois.
-
-    Le droit ne retient, l'année du point de départ, que les trimestres civils
-    ÉCOULÉS : un départ au 1er août laisse deux trimestres derrière lui, quel
-    que soit le montant cotisé pendant ces sept mois. C'est un plafond, pas un
-    décompte — le nombre de trimestres réellement validés reste commandé par le
-    montant, comme le veut l'article R. 351-9.
-    """
-    return mois // 3
-
-
 def date_d_effet(carriere) -> str | None:
     """La date d'effet d'une demande (AAAA-MM-JJ) : le premier jour du mois de
     la liquidation, ou ``None`` pour une carrière sans départ."""

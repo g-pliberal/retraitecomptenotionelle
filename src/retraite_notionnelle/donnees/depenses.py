@@ -235,9 +235,6 @@ class DepensesRetraite:
     def annees(self) -> list[int]:
         return list(range(self.premiere_annee, self.derniere_annee + 1))
 
-    def annees_ventilees(self) -> list[int]:
-        return list(range(self.premiere_annee_ventilee, self.derniere_annee + 1))
-
     # -- lectures ------------------------------------------------------------
 
     def depense(self, annee: int) -> float:
@@ -295,16 +292,6 @@ class DepensesRetraite:
         l'ait décidé.
         """
         return self.part_derives(annee)
-
-    def pensions_droit(self, categorie: str, annee: int) -> float:
-        """Pensions de droit direct ou de droit dérivé, en millions d'euros.
-
-        La ventilation de la DREES, 2020-2024. Courte par construction, elle ne
-        fait pas série : elle CONTRÔLE ``part_droits_derives``, qui vient du COR
-        et couvre 2010-2070. Sur les cinq années communes, les deux parts
-        s'écartent de six centièmes de point au plus.
-        """
-        return self.pensions_droits[categorie](annee)
 
     def annee_du_taux_effectif(self, annee: int) -> int:
         """L'année publiée dont le taux effectif vaut pour ``annee`` : elle-même

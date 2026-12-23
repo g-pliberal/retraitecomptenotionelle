@@ -34,10 +34,12 @@ from retraite_notionnelle import Parametres
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.config import PartCotisation
 from retraite_notionnelle.donnees.prelevements_historiques import (
-    charger_prelevements_historiques, famille_de_la_fiche)
+    famille_de_la_fiche)
 from retraite_notionnelle.remuneration import (
     charger_prelevements, fiche_depuis_brut, profil_de_la_fiche, salaire_brut_depuis_net)
 from retraite_notionnelle.web.site import module, site
+
+from outils_pont import HistoireDuPortage
 
 from facade import Carriere, ConstructeurCompte, Simulateur
 
@@ -256,7 +258,7 @@ def test_la_fiche_de_l_annee_courante_preleve_ce_que_l_histoire_refait(
     refaits_par_l_histoire = module("cycle-de-vie").POSTES_REFAITS_INDEPENDANT
     racine = PARAMETRES.racine_donnees
     courante = charger_prelevements(racine).annee
-    historique = charger_prelevements_historiques(racine)
+    historique = HistoireDuPortage()
     plafond = simulateur.macro.plafond_securite_sociale(courante)
     famille = famille_de_la_fiche(
         profil_de_la_fiche(simulateur.affiliations, simulateur.catalogue, statut, courante),

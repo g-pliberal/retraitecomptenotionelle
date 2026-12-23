@@ -444,27 +444,12 @@ class Neutralisations:
         return [nom for nom, valeur in self.__dict__.items() if valeur]
 
 
-#: Le frais sur arrérages du PER TEL QU'IL EST VENDU en 2025 : la moyenne
-#: publiée par l'OPEF, qui ne porte que sur les neuf assureurs sur vingt qui
-#: facturent. Le calcul retient la moyenne sur les vingt (0,99 %) ; celle-ci
-#: ne sert qu'au régime de frais ``detail``, qui redit l'ancien réglage. Un
-#: test la tient égale à la valeur publiée du fichier de frais.
-FRAIS_ARRERAGES_VENDU = 0.0220
-
-#: Les régimes de frais que le site propose, dans l'ordre du menu. Le premier
-#: est le défaut ; ``Parametres.sous_regime_frais`` dit ce que chacun fait.
-REGIMES_FRAIS: tuple[str, ...] = ("paliers", "plafond", "contrats", "figes", "detail", "aucun")
-
 #: La prime de terme à trente ans sous les deux régimes qui la retirent : le
 #: milieu et le haut de la fourchette que la littérature retient pour les
 #: maturités longues quand la courbe est ascendante (0,3 à 1 point), et que
 #: ``docs/limites.md`` porte en réserve n° 1 du pilier capitalisé.
 PRIME_TERME_MILIEU = 0.005
 PRIME_TERME_HAUTE = 0.010
-
-#: Les régimes de taux que le site propose, dans l'ordre du menu. Le premier
-#: est le défaut ; ``Parametres.sous_regime_taux`` dit ce que chacun fait.
-REGIMES_TAUX: tuple[str, ...] = ("forwards", "prime", "prime_haute")
 
 
 def taux_au(niveau: float, paliers: tuple[tuple[int, float], ...], annee: int) -> float:
@@ -1240,71 +1225,6 @@ class Parametres:
     #: aligne tout le stock sur le tarif du jour.
     convergence_frais_stock: float = 0.10
 
-    def sous_regime_frais(self, regime: str) -> "Parametres":
-        """Les mêmes paramètres, sous l'un des régimes de frais du site.
-
-        C'est le réglage « Frais du pilier capitalisé » du simulateur et des
-        pages qui agrègent, et il n'existe qu'ici : les deux portages
-        l'appliquent, aucun ne le redéfinit. ``paliers`` est le réglage par
-        défaut, tel quel. ``plafond`` et ``contrats`` gardent les paliers et
-        déplacent la convergence du stock aux deux bornes : tout le stock suit
-        d'un coup, ou chaque cohorte garde son tarif. ``figes`` fige les
-        moyennes de 2025 sans aucune baisse. ``detail`` est le PER tel qu'il
-        est vendu, sans baisse ni frais sur la réserve, et 2,20 % d'arrérages,
-        la moyenne des seuls assureurs qui facturent : l'ancien réglage du
-        modèle, gardé pour dire ce qu'il valait. ``aucun`` retire tout.
-        """
-        figes = dict(frais_versement_paliers=(), frais_gestion_paliers=(),
-                     frais_arrerages_paliers=(), frais_encours_rente_paliers=())
-        regimes = {
-            "paliers": {},
-            "plafond": dict(convergence_frais_stock=1.0),
-            "contrats": dict(convergence_frais_stock=0.0),
-            "figes": figes,
-            "detail": dict(frais_arrerages_capitalisation=FRAIS_ARRERAGES_VENDU,
-                           frais_encours_rente_capitalisation=0.0, **figes),
-            "aucun": dict(frais_versement_capitalisation=0.0,
-                          frais_gestion_capitalisation=0.0,
-                          frais_arrerages_capitalisation=0.0,
-                          frais_encours_rente_capitalisation=0.0, **figes),
-        }
-        if regime not in regimes:
-            raise ValueError(f"régime de frais inconnu : {regime!r} "
-                             f"(attendu : {tuple(regimes)})")
-        return self.avec(**regimes[regime])
-
-    def sous_regime_taux(self, regime: str) -> "Parametres":
-        """Les mêmes paramètres, sous l'un des régimes de taux du site.
-
-        C'est le réglage « Taux futurs du pilier capitalisé », et il n'existe
-        qu'ici : les deux portages l'appliquent, aucun ne le redéfinit. Il ne
-        touche qu'une chose, ``prime_terme_trente_ans``, mais cette chose
-        gouverne à elle seule ce que l'ALLOCATION des maturités peut valoir.
-
-        ``forwards`` est le défaut et vaut zéro : les versements futurs se
-        placent aux taux à terme que la courbe du jour implique, hypothèse des
-        anticipations pures. Elle est explicite, arbitrée, et elle flatte le
-        pilier. Elle a surtout un effet que ce menu est fait pour montrer :
-        sous elle, **aucune allocation de maturités n'en vaut une autre**, et
-        le titre adossé à la date du départ rapporte exactement ce que
-        rapporterait un roulement à un an.
-
-        ``prime`` et ``prime_haute`` la retirent, au milieu puis au haut de la
-        fourchette de la littérature. Le pilier baisse — c'est le prix de
-        l'hypothèse — et l'adossement se met à rapporter, parce qu'il capte la
-        prime une fois pour toutes là où un roulement la rachète à chaque
-        échéance.
-        """
-        regimes = {
-            "forwards": 0.0,
-            "prime": PRIME_TERME_MILIEU,
-            "prime_haute": PRIME_TERME_HAUTE,
-        }
-        if regime not in regimes:
-            raise ValueError(f"régime de taux inconnu : {regime!r} "
-                             f"(attendu : {tuple(regimes)})")
-        return self.avec(prime_terme_trente_ans=regimes[regime])
-
     # --- Capitalisation volontaire : les cinq points rendus ------------------
     #: Le quatrième terme, et le seul que personne n'impose. Le système actuel
     #: prélève près de 28 % du salaire pour la retraite ; la proposition en
@@ -1389,46 +1309,11 @@ class Parametres:
     # --- Chemins ------------------------------------------------------------
     racine_donnees: Path = RACINE_DONNEES
 
-    def frais_capitalisation(self, poste: str, annee: int) -> float:
-        """Le taux d'un poste de frais du pilier l'année ``annee``.
-
-        ``poste`` est ``versement``, ``gestion``, ``arrerages`` ou
-        ``encours_rente``. Le niveau de départ vaut avant le premier palier ;
-        ensuite, le dernier palier dont l'année est atteinte.
-        """
-        niveau = getattr(self, f"frais_{poste}_capitalisation")
-        paliers = getattr(self, f"frais_{poste}_paliers")
-        return taux_au(niveau, paliers, annee)
-
     @property
     def taux_capitalisation_volontaire_applique(self) -> float:
         """Les cinq points volontaires, ou zéro quand on les a retirés."""
         return (self.taux_capitalisation_volontaire
                 if self.capitalisation_volontaire else 0.0)
-
-    @property
-    def taux_capitalisation_applique(self) -> float:
-        """Ce que le pilier capitalisé encaisse en tout, obligatoire et volontaire.
-
-        Un seul taux en sort, parce que le placement, les frais et la rente ne
-        distinguent pas les deux origines : ce qui les distingue est sur la
-        fiche de paie, où l'une est partagée avec l'employeur et l'autre pas,
-        et dans ce que la page en dit. Le compartiment, lui, garde la
-        proportion (``Capitalisation.part_volontaire``).
-        """
-        obligatoire = (self.taux_capitalisation_obligatoire
-                       if self.capitalisation_obligatoire else 0.0)
-        return obligatoire + self.taux_capitalisation_volontaire_applique
-
-    @property
-    def taux_retraite_propose(self) -> float:
-        """Tout ce que la proposition prélève sur la rémunération, en un taux.
-
-        C'est le nombre qui se compare aux quelque 28 % d'aujourd'hui, et la
-        raison d'être des cinq points volontaires : 18 et 5 en font 23, les
-        cinq derniers ramènent à 28.
-        """
-        return self.taux_cotisation_liberal + self.taux_capitalisation_applique
 
     def avec(self, **modifications) -> "Parametres":
         """Retourne une copie modifiée (les paramètres sont immuables)."""

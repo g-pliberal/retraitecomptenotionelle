@@ -65,7 +65,7 @@ code:
     proportionnelle sur le revenu entier, sans la limite que le barème écrit
     (`taux_cotisation_retraite`, `deplafonnee`). Au complémentaire, chaque année porte
     les cinq tranches de la classe C1 en euros (`borne_basse_euros`,
-    `borne_haute_euros`), que `bornes_assiette_en_euros`, et pour la fiche de paie
+    `borne_haute_euros`), que `bornesAssietteEnEuros`, et pour la fiche de paie
     `bornes_en_euros`, font primer sur le plafond, et leurs taux : `acquerir` en achète
     les points, le compte et la fiche de paie en reçoivent les cotisations ; avant 2016,
     8 % sans plafond.

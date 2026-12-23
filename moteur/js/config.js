@@ -560,11 +560,14 @@ export const PRIME_TERME_HAUTE = 0.010;
 export const REGIMES_TAUX = Object.freeze(["forwards", "prime", "prime_haute"]);
 
 /**
- * Les mêmes paramètres, sous l'un des régimes de taux du site. Portage de
- * `Parametres.sous_regime_taux`. Il ne touche que `prime_terme_trente_ans`,
- * mais cette chose gouverne à elle seule ce que l'allocation des maturités
- * peut valoir : sous `forwards`, qui est le défaut et vaut zéro, aucune
- * allocation n'en vaut une autre.
+ * Les mêmes paramètres, sous l'un des régimes de taux du site. Il ne touche
+ * que `prime_terme_trente_ans`, mais cette chose gouverne à elle seule ce que
+ * l'allocation des maturités peut valoir : sous `forwards`, qui est le défaut
+ * et vaut zéro, les versements futurs se placent aux taux à terme que la
+ * courbe du jour implique, et aucune allocation n'en vaut une autre. `prime`
+ * et `prime_haute` retirent cette hypothèse, au milieu puis au haut de la
+ * fourchette de la littérature : le pilier baisse, et l'adossement se met à
+ * rapporter, la prime captée une fois pour toutes.
  */
 export function sousRegimeTaux(parametres, regime) {
   const regimes = {
@@ -580,8 +583,12 @@ export function sousRegimeTaux(parametres, regime) {
 }
 
 /**
- * Les mêmes paramètres, sous l'un des régimes de frais du site. Portage de
- * `Parametres.sous_regime_frais`, qui dit ce que chacun fait.
+ * Les mêmes paramètres, sous l'un des régimes de frais du site. `paliers` est
+ * le défaut, tel quel. `plafond` et `contrats` gardent les paliers et déplacent
+ * la convergence du stock aux deux bornes : tout le stock suit d'un coup, ou
+ * chaque cohorte garde son tarif. `figes` fige les moyennes de 2025, sans
+ * baisse. `detail` est le PER tel qu'il est vendu, sans baisse ni frais sur la
+ * réserve, à 2,20 % d'arrérages. `aucun` retire tout.
  */
 export function sousRegimeFrais(parametres, regime) {
   const figes = {

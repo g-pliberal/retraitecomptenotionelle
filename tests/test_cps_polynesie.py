@@ -14,6 +14,7 @@ from __future__ import annotations
 import pytest
 
 from facade import Simulateur, liquider
+from outils_pont import catalogue_du_portage
 
 TRANCHE_A = "cps_polynesie"
 TRANCHE_B = "cps_polynesie_tranche_b"
@@ -27,6 +28,12 @@ def simulateur() -> Simulateur:
 
 def _periode(simulateur, code, jour):
     return simulateur.catalogue[code].a_la_date(jour)
+
+
+def _bornes(code, annee, pss):
+    """Les bornes de l'assiette, en euros, telles que le site les lit au 1er juillet."""
+    periode = catalogue_du_portage().obtenir(code).a_la_date(f"{annee}-07-01")
+    return tuple(periode.bornes_assiette_en_euros(pss, annee))
 
 
 def _en_euros(francs_par_mois, mois=12):
@@ -167,11 +174,9 @@ def test_avant_2019_l_abattement_se_compte_jusqu_a_60_ans(simulateur):
 ])
 def test_le_plafond_du_territoire_borne_les_cotisations(simulateur, annee, haute_a, b):
     pss = simulateur.macro.plafond_securite_sociale(annee)
-    periode = _periode(simulateur, TRANCHE_A, f"{annee}-07-01")
-    assert periode.bornes_assiette_en_euros(pss, annee) == pytest.approx((0.0, haute_a))
+    assert _bornes(TRANCHE_A, annee, pss) == pytest.approx((0.0, haute_a))
     if b is not None:
-        periode = _periode(simulateur, TRANCHE_B, f"{annee}-07-01")
-        assert periode.bornes_assiette_en_euros(pss, annee) == pytest.approx(b)
+        assert _bornes(TRANCHE_B, annee, pss) == pytest.approx(b)
 
 
 @pytest.mark.parametrize("annee, taux, part", [
@@ -195,10 +200,10 @@ def test_un_salaire_de_4000_euros_par_mois_en_2026(simulateur):
     euros par an."""
     pss = simulateur.macro.plafond_securite_sociale(2026)
     a = _periode(simulateur, TRANCHE_A, "2026-07-01")
-    _, plafond = a.bornes_assiette_en_euros(pss, 2026)
+    _, plafond = _bornes(TRANCHE_A, 2026, pss)
     assert round(min(48_000, plafond) * a.taux_cotisation_retraite, 2) == pytest.approx(6365.02)
     b = _periode(simulateur, TRANCHE_B, "2026-07-01")
-    basse, haute = b.bornes_assiette_en_euros(pss, 2026)
+    basse, haute = _bornes(TRANCHE_B, 2026, pss)
     tranche = min(48_000, haute) - basse
     assert tranche == pytest.approx(20_949.36)
     assert round(tranche * b.taux_cotisation_retraite, 2) == pytest.approx(3651.47)
@@ -275,7 +280,6 @@ def test_apres_2026_le_plafond_du_salaire_de_reference_reste_le_plancher_de_la_t
     de référence de la tranche A s'arrête au même plafond gelé, sans quoi la
     bande au-dessus compterait deux fois."""
     pss = simulateur.macro.plafond_securite_sociale(annee)
-    b = _periode(simulateur, TRANCHE_B, f"{annee}-07-01")
-    plancher_b, _ = b.bornes_assiette_en_euros(pss, annee)
+    plancher_b, _ = _bornes(TRANCHE_B, annee, pss)
     assert plancher_b == pytest.approx(_en_euros(269_000))
     assert simulateur.macro.plafond_de_cotisations(annee, polynesie=True) == pytest.approx(plancher_b)

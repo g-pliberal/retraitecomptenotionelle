@@ -349,7 +349,7 @@ code:
     validé, 27 pour l'année entière (`points_par_trimestre_valide`), et `acquerir` y
     ajoute les points d'ajustement : 18 fois le rapport de la cotisation d'ajustement au
     forfait (`points_ajustement_par_forfait`), toutes deux comptées entières, la part de
-    l'assurance maladie comprise (`PeriodeRegime.ajustement_total`), neuf points au plus
+    l'assurance maladie comprise (`PeriodeRegime.ajustementTotal`), neuf points au plus
     pour une année entière, 9,5 depuis 2026, à proportion de ses mois sinon
     (`points_ajustement_maximum`). Le forfait est celui que la période date
     (`cotisation_forfaitaire_euros`, `cotisation_forfaitaire_annee`), porté par les prix

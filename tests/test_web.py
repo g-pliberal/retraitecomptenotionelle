@@ -5161,14 +5161,14 @@ def test_les_parts_de_l_impot_et_la_depense_du_cor_se_calculent(contexte):
     def plat(texte):
         return " ".join(html.unescape(texte).split())
 
-    comptes = contexte.comptes()
+    comptes, portage = contexte.comptes(), site().contexte.comptes()
     texte = plat(re.sub(r"<[^>]+>", " ", rendre("/cout", {})[1]))
 
-    ventilee = comptes.annees_ventilees()[-1]
+    ventilee = comptes.derniere_annee_ventilee
     fin = min([ventilee] + [comptes.transferts[poste.code].derniere_annee
                             for poste in POSTES_TRANSFERTS
                             if poste.organisme == "solidarite"])
-    part = (comptes.transfert_part_ressources("solidarite", fin)
+    part = (portage.transfert_part_ressources("solidarite", fin)
             / comptes.part("impots_et_taxes", fin))
     phrase = plat(f"En {fin}, ce que ce fonds verse aux régimes en vaut "
                   f"{g.pourcentage(part, decimales=0)}.")
@@ -5614,7 +5614,7 @@ def test_la_masse_nette_des_sources_est_au_taux_de_l_annee(contexte):
     depenses = contexte.depenses()
     annee = min(depenses.pensions_droits["direct"].derniere_annee, depenses.derniere_annee)
     assert annee == 2024, "le témoin suppose la masse de l'année du dernier taux publié"
-    masse = sum(depenses.pensions_droit(c, annee) for c in ("direct", "derive"))
+    masse = sum(depenses.pensions_droits[c](annee) for c in ("direct", "derive"))
     part = masse / depenses.pib(annee)
     corps = rendre("/cout", {})[1]
     paragraphe = re.search(r"Et en BRUT, des deux côtés\..*?</p>", corps, re.S).group(0)

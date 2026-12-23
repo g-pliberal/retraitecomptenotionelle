@@ -52,9 +52,11 @@ from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.remuneration import (
     ConstructeurFiche, bloc_droit_en_vigueur, charger_prelevements, smic_annuel)
 
+from retraite_notionnelle.web.site import ErreurSite
+
 import facade
 from facade import Carriere, ConstructeurCompte, Simulateur, acquerir, compter, coordonner
-from outils_pont import simulations_du_portage
+from outils_pont import catalogue_du_portage, simulations_du_portage
 from outils_valeurs import valeur_figee
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -80,16 +82,20 @@ def _tranches(catalogue, annee: int):
     return premiere, seconde
 
 
+def _bornes_du_rci(annee: int, pss: float, date: bool = True) -> list[tuple]:
+    """Les bornes en euros des deux tranches du RCI, telles que le site les lit."""
+    arguments = (pss, annee) if date else (pss,)
+    return sorted(tuple(periode.bornes_assiette_en_euros(*arguments))
+                  for periode in catalogue_du_portage().obtenir("rci").de_l_annee(annee))
+
+
 def test_le_plafond_du_rci_est_celui_que_la_caisse_publie(simulateur):
     """Chaque année de 2013 à 2024, la première tranche s'arrête au plafond
     publié et la seconde part de lui, jusqu'à quatre plafonds de la sécurité
     sociale de l'année ; en 2013, il vaut le plafond de la sécurité sociale."""
-    catalogue = CatalogueRegimes(RACINE_DONNEES)
     for annee, plafond_rci in PLAFOND_RCI.items():
         pss = simulateur.macro.plafond_securite_sociale(annee)
-        premiere, seconde = _tranches(catalogue, annee)
-        assert premiere.bornes_assiette_en_euros(pss, annee) == (0.0, plafond_rci)
-        assert seconde.bornes_assiette_en_euros(pss, annee) == (plafond_rci, 4 * pss)
+        assert _bornes_du_rci(annee, pss) == [(0.0, plafond_rci), (plafond_rci, 4 * pss)]
     assert PLAFOND_RCI[2013] == simulateur.macro.plafond_securite_sociale(2013)
 
 
@@ -116,16 +122,14 @@ def test_depuis_2025_la_premiere_tranche_s_arrete_au_plafond_de_la_securite_soci
         premiere, seconde = _tranches(catalogue, annee)
         assert (premiere.taux_cotisation_retraite, seconde.taux_cotisation_retraite) == (
             pytest.approx(0.081), pytest.approx(0.091))
-        assert premiere.bornes_assiette_en_euros(pss, annee) == (0.0, pss)
-        assert seconde.bornes_assiette_en_euros(pss, annee) == (pss, 4 * pss)
+        assert _bornes_du_rci(annee, pss) == [(0.0, pss), (pss, 4 * pss)]
 
 
 def test_une_borne_annuelle_exige_l_annee():
     """Sans l'année, la borne propre ne peut pas se lire : le moteur refuse
     plutôt que de couper au plafond de la sécurité sociale."""
-    premiere, _ = _tranches(CatalogueRegimes(RACINE_DONNEES), 2019)
-    with pytest.raises(ValueError, match="année par année"):
-        premiere.bornes_assiette_en_euros(40_524)
+    with pytest.raises(ErreurSite, match="année par année"):
+        _bornes_du_rci(2019, 40_524, date=False)
 
 
 def _fiche(simulateur, annee: int, revenu: float, statut: str = "artisan") -> dict:
@@ -394,8 +398,8 @@ def test_le_portage_javascript_rend_les_memes_plafond_bareme_et_assiette(simulat
              "smic": smic_annuel(simulateur.macro, 2019), "bruts": bruts}
     profil = _profil_independant()
     attendu = {
-        "bornes": [[list(p.bornes_assiette_en_euros(plafond, annee))
-                    for p in catalogue["rci"].de_l_annee(annee)]
+        "bornes": [[[0.0, PLAFOND_RCI.get(annee, plafond)],
+                    [PLAFOND_RCI.get(annee, plafond), 4 * plafond]]
                    for annee, plafond in zip(annees, pss)],
         "retraite": _fiche(simulateur, 2019, 60_000.0),
         "abattues": [

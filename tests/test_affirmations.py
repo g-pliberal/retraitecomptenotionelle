@@ -70,7 +70,7 @@ from retraite_notionnelle.web.site import ErreurSite, disponible, module, site
 from outils_garantie import cout_garantie, cout_garantie_par_sexe
 from outils_grille import grille_a_la_facade
 from facade import Simulateur, fait, liquider
-from outils_pont import Saisies, refus_de_la_saisie, saisie_du_portage
+from outils_pont import Saisies, refus_de_la_saisie, saisie_du_portage, sous_le_reglage
 
 #: Le texte du site n'est écrit qu'une fois, en JavaScript : ses constantes et
 #: ses fonctions se lisent dans le portage, par node (``web/site.py``). Sans
@@ -1031,11 +1031,11 @@ def _(m: Modele):
                           repartitions, parametres=parametres)["capital"]
 
     assert m.base.prime_terme_trente_ans == 0.0, "le site publie sous les forwards"
-    defaut = m.base.sous_regime_taux("forwards")
+    defaut = sous_le_reglage("sous_regime_taux", "forwards", m.base)
     assert defaut == m.base
     assert _proche(capital(defaut), capital(defaut, roulement), relatif=1e-9)
 
-    avec_prime = m.base.sous_regime_taux("prime")
+    avec_prime = sous_le_reglage("sous_regime_taux", "prime", m.base)
     assert avec_prime.prime_terme_trente_ans > 0
     assert capital(avec_prime) > capital(avec_prime, roulement)
 
@@ -1044,9 +1044,10 @@ def _(m: Modele):
 def _(m: Modele):
     assert m.base.taux_capitalisation_obligatoire == 0.05
     assert m.base.taux_capitalisation_volontaire_applique == 0.05
-    assert _proche(m.base.taux_capitalisation_applique, 0.10)
+    assert _proche(module("config").taux_capitalisation_applique(
+        pont.parametres_en_donnees(m.base)), 0.10)
     pilier = m.defaut.notionnel_liberal.capitalisation
-    assert _proche(pilier.taux_cotisation, m.base.taux_capitalisation_applique)
+    assert _proche(pilier.taux_cotisation, 0.10)
     assert pilier.rente_volontaire > 0
     assert _proche(pilier.rente_obligatoire + pilier.rente_volontaire, pilier.rente_annuelle)
 
@@ -1060,9 +1061,10 @@ def _(m: Modele):
 
 @controle("effort_inchange")
 def _(m: Modele):
-    assert round(m.base.taux_retraite_propose * 100) == round(pages.TAUX_ACTUEL_TOTAL * 100)
-    assert _proche(m.base.taux_retraite_propose,
-                   m.base.taux_cotisation_liberal + m.base.taux_capitalisation_applique)
+    propose = module("config").taux_retraite_propose(pont.parametres_en_donnees(m.base))
+    assert round(propose * 100) == round(pages.TAUX_ACTUEL_TOTAL * 100)
+    assert _proche(propose,
+                   m.base.taux_cotisation_liberal + 0.10)
 
 
 @controle("capital_capitalise_transmissible")
@@ -1913,8 +1915,9 @@ def _(m: Modele):
     conventions se rejoignent. Et qu'elle nomme l'année du croisement, qui est
     ce qui empêche de lire l'écart comme un biais constant.
     """
-    comptes = m.contexte.comptes()
-    debut, fin = comptes.premiere_annee_eec, comptes.derniere_annee_eec
+    comptes = site().contexte.comptes()
+    eec = m.contexte.comptes().ressources_eec
+    debut, fin = eec.premiere_annee, eec.derniere_annee
     ecarts = {annee: comptes.solde_eec(annee) - comptes.solde(annee)
               for annee in range(debut, fin + 1)}
     assert min(ecarts.values()) < 0 < max(ecarts.values()), "l'écart ne change pas de signe"
@@ -1957,7 +1960,7 @@ def _(m: Modele):
     pensions = charger_prelevements(m.base.racine_donnees).pensions
     annee = min(depenses.pensions_droits["direct"].derniere_annee,
                 depenses.derniere_annee)
-    masse = sum(depenses.pensions_droit(c, annee) for c in ("direct", "derive"))
+    masse = sum(depenses.pensions_droits[c](annee) for c in ("direct", "derive"))
     pib = depenses.pib(annee)
     brute, nette = masse / pib, masse / pib * (1.0 - depenses.taux_effectif(annee))
     assert brute * (1.0 - pensions.taux_total) < nette < brute, (nette, brute)
@@ -2110,7 +2113,8 @@ def _(m: Modele):
     comptes = m.contexte.comptes()
     debut, fin = comptes.premiere_annee_ventilee, comptes.derniere_annee_ventilee
     assert fin - debut >= 18
-    rapport = comptes.part_groupe("impots", fin) / comptes.part_groupe("impots", debut)
+    portage = site().contexte.comptes()
+    rapport = portage.part_groupe("impots", fin) / portage.part_groupe("impots", debut)
     assert 1.7 <= rapport <= 2.5
 
 
@@ -3039,7 +3043,10 @@ def _(m: Modele):
 
 @controle("series_macro_certifiees")
 def _(m: Modele):
-    assert m.sim.macro.fiabilite_sur(1950, 2025) is Fiabilite.CERTIFIEE
+    macro = m.sim.macro
+    for serie in (macro.inflation, macro.salaire_moyen, macro.productivite):
+        assert all(serie.brut(annee).fiabilite is Fiabilite.CERTIFIEE
+                   for annee in range(1950, 2026)), serie.nom
 
 
 # .. le relevé de carrière déposé .............................................

@@ -33,7 +33,7 @@ from retraite_notionnelle.donnees.simulateur import SCENARIOS_NOTIONNELS
 # deux derniers, ceux du solveur de l'inversion, sont à ``tests/js/inversion.test.js``.
 import facade
 from facade import Carriere, Simulateur, completer, liquider, ouvrir, releve
-from outils_pont import base_au_depart_declare
+from outils_pont import base_au_depart_declare, catalogue_du_portage
 
 #: Témoins versionnés : ce que des sources extérieures ont réellement publié.
 RACINE_TEMOINS = Path(__file__).resolve().parent / "temoins"
@@ -7470,14 +7470,16 @@ def test_les_tranches_des_avocats_sont_en_euros_non_en_plafonds(simulateur):
         pytest.approx(t) for t in (0.07, 0.104, 0.122, 0.14, 0.158)]
 
     # Et les bornes restent en euros quel que soit le plafond de l'année.
-    premiere = tranches[0]
-    assert premiere.bornes_assiette_en_euros(48_060) == (0.0, 42507)
-    assert premiere.bornes_assiette_en_euros(30_000) == (0.0, 42507)
+    catalogue = catalogue_du_portage()
+    premiere = next(p for p in catalogue.obtenir("cnbf_complementaire").de_l_annee(2026)
+                    if p.borne_haute_euros == 42507)
+    assert premiere.bornes_assiette_en_euros(48_060) == [0.0, 42507]
+    assert premiere.bornes_assiette_en_euros(30_000) == [0.0, 42507]
 
     # Un régime ordinaire, lui, garde des bornes en plafonds.
-    tranche_2 = next(p for p in simulateur.catalogue["agirc_arrco"]
-                     .de_l_annee(2026) if p.assiette == "tranche_2")
-    assert tranche_2.bornes_assiette_en_euros(48_060) == (48_060.0, 8 * 48_060.0)
+    tranche_2 = next(p for p in catalogue.obtenir("agirc_arrco").de_l_annee(2026)
+                     if p.assiette == "tranche_2")
+    assert tranche_2.bornes_assiette_en_euros(48_060) == [48_060.0, 8 * 48_060.0]
 
 
 def test_la_pension_ne_fait_plus_de_marche_au_milieu_de_l_annee(simulateur):
