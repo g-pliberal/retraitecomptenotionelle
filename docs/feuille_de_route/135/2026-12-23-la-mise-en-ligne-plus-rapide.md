@@ -17,6 +17,14 @@ puis relit les autres (`partager`) ; un morceau qui échoue échoue pour tous. D
 même pour les styles, les gestes et `test_adresses_navigateur.py`. Sur quatre
 cœurs, `test_ecrans.py` passe de 166 à 71 secondes, sans un contrôle de moins.
 
+**Mesuré sur GitHub.** La course de `7559890` : la tranche la plus longue passe
+de 630 à 362 secondes, mais l'envoi met encore seize minutes à paraître. Une
+tranche a perdu deux minutes et quart à attendre le miroir du panorama de la
+DREES (`retraites.unsa.org`), muet pour certaines machines ; ses tests s'y
+sautent alors. `source_locale.py --recuperer` ne l'attend plus que trente
+secondes. La garde des présomptions, sept minutes, devient le travail le plus
+long.
+
 **Ce qui reste au propriétaire.** Toucher au circuit de publication demande son
 accord : huit machines au lieu de quatre pour la suite, et une version vérifiée
 mise en ligne même quand un autre envoi l'a suivie.

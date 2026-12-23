@@ -182,11 +182,18 @@ def chemin_local(url: str, nom_local: str | None = None) -> Path:
     return BRUT / nom
 
 
-def telecharger(url: str) -> bytes:
-    """Le téléchargement le plus simple, sous l'identité du dépôt."""
+def telecharger(url: str, attente: int = 300) -> bytes:
+    """Le téléchargement le plus simple, sous l'identité du dépôt ; ``attente``
+    borne, en secondes, chaque silence du site, non la durée totale."""
     requete = urllib.request.Request(url, headers=ENTETES)
-    with urllib.request.urlopen(requete, timeout=300) as reponse:
+    with urllib.request.urlopen(requete, timeout=attente) as reponse:
         return reponse.read()
+
+
+def telecharger_du_miroir(url: str) -> bytes:
+    """Un miroir qui se tait trente secondes ne répondra pas : la course de
+    GitHub en attendait un deux minutes et quart (action 135)."""
+    return telecharger(url, attente=30)
 
 
 def empreinte(octets: bytes) -> str:
@@ -612,7 +619,7 @@ def mentionner(jeux: list[dict], *, jeton: str | None = None,
     return etats
 
 
-def recuperer(jeux: list[dict], telecharger: Callable[[str], bytes] = telecharger,
+def recuperer(jeux: list[dict], telecharger: Callable[[str], bytes] = telecharger_du_miroir,
               *, sortie=sys.stdout) -> list[Path]:
     """Télécharge dans ``data/brut/`` chaque jeu bloqué qui a un miroir.
 

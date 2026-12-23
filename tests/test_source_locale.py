@@ -762,3 +762,22 @@ def test_la_cour_des_comptes_se_republie_source_citee():
         assert "web.archive.org" in rediffusion["lu_dans"], ident
         assert "www.ccomptes.fr" in rediffusion["mention"], ident
         assert "22 septembre 2026" in rediffusion["mention"], ident
+
+
+def test_un_miroir_muet_ne_retient_pas_la_recuperation(tmp_path, monkeypatch):
+    """Le 23 décembre 2026, le miroir du panorama de la DREES ne répondait pas
+    à certaines machines de GitHub : deux minutes et quart d'attente à chaque
+    fois, dans la tranche que toute la mise en ligne attendait (action 135).
+    La récupération n'attend une réponse que trente secondes."""
+    module = _module()
+    delais = []
+
+    def muet(requete, timeout):
+        delais.append(timeout)
+        raise TimeoutError("sans réponse")
+
+    monkeypatch.setattr(module.urllib.request, "urlopen", muet)
+    monkeypatch.setattr(module, "ou_deposer", lambda jeu: tmp_path / "rapport.pdf")
+    jeu = {"id": "essai", "miroir": "https://exemple.invalid/rapport.pdf"}
+    assert module.recuperer([jeu]) == []
+    assert delais == [30]
