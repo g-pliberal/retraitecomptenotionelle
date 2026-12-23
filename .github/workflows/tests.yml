@@ -24,8 +24,9 @@
 #    seul, sur la nouvelle tête : la course que cet envoi a lancée refait les
 #    fichiers. Une poussée du jeton du workflow ne relance pas de course ;
 # 4. une suite verte sur main, son verdict poussé, met le site en ligne
-#    (action 163) : l'arbre de ce commit, déployé sur GitHub Pages par le job
-#    `en_ligne`. Un envoi de session n'a pas passé la suite, et une poussée du
+#    (action 163) : l'arbre que la suite a joué, déployé sur GitHub Pages par
+#    le job `en_ligne`, même si une session a envoyé pendant la course (action
+#    135) ; les courses se suivant, une plus ancienne n'en couvre pas une neuve. Un envoi de session n'a pas passé la suite, et une poussée du
 #    jeton du workflow ne déclenche pas de construction de Pages. Pages doit
 #    publier par « GitHub Actions » (Settings → Pages) ; sinon rien ne part.
 #
@@ -66,7 +67,7 @@ concurrency:
 # Le nombre de tranches de la suite : celui des machines qui la jouent
 # (`matrix.tranche`, plus bas ; `tests/test_outillage.py` tient les deux).
 env:
-  TRANCHES: 4
+  TRANCHES: 8
 
 jobs:
   fabrique:
@@ -186,7 +187,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tranche: [1, 2, 3, 4]
+        tranche: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -237,15 +238,17 @@ jobs:
       # chasseraient la mémoire des calculs. `tests/test_outillage.py` le tient.
       - name: Les textes officiels et les fichiers de la DREES
         run: |
+          # Les quatre à la fois : ils n'attendent que le réseau.
           { sudo apt-get update -q \
               && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends poppler-utils; } \
-            || echo "::warning::pdftotext n'est pas installé : les tests des PDF se sautent"
+            || echo "::warning::pdftotext n'est pas installé : les tests des PDF se sautent" &
           python scripts/fetch/dila_index.py legi --recuperer \
-            || echo "::warning::l'index LEGI n'est pas récupéré : ses tests se sautent"
+            || echo "::warning::l'index LEGI n'est pas récupéré : ses tests se sautent" &
           python scripts/fetch/dila_index.py jorf --recuperer \
-            || echo "::warning::l'index JORF n'est pas récupéré : ses tests se sautent"
+            || echo "::warning::l'index JORF n'est pas récupéré : ses tests se sautent" &
           python scripts/fetch/source_locale.py --recuperer \
-            || echo "::warning::des fichiers de data/brut manquent : leurs tests se sautent"
+            || echo "::warning::des fichiers de data/brut manquent : leurs tests se sautent" &
+          wait
 
       # `shell: bash` lance l'étape sous `bash -eo pipefail` : sans lui, GitHub
       # prend `bash -e`, l'issue du tube est celle de `tee`, toujours réussie,
@@ -476,13 +479,15 @@ jobs:
             echo "::notice::Pages publie depuis une branche : rien déployé d'ici. Réglage : Settings → Pages → Source « GitHub Actions »."
           fi
 
-      # L'arbre du commit publié, et lui seul : le répertoire de la course porte
-      # aussi ses caches.
+      # L'arbre que la suite a joué, et lui seul : le répertoire de la course
+      # porte aussi ses caches.
       - name: Le site, tel que publié
         if: steps.pages.outputs.actions == 'oui'
+        env:
+          ARBRE: ${{ steps.publier.outputs.arbre }}
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+          git archive "$ARBRE" | tar -x -C "$RUNNER_TEMP/site"
 
       - uses: actions/upload-pages-artifact@v5
         if: steps.pages.outputs.actions == 'oui'
