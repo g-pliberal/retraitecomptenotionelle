@@ -704,6 +704,57 @@ def test_un_conflit_sur_un_fichier_fabrique_garde_la_version_de_main(atelier, tm
     assert git(session, "status", "--porcelain") == ""
 
 
+def test_un_fichier_fabrique_que_la_session_supprime_ne_revient_pas(atelier, tmp_path):
+    """Le 22 décembre 2026, une session supprimait ``caisses/index.html``
+    pendant que GitHub la refaisait (c5c678f) : le rebasage gardait la version
+    de main, et rendait la page au site. La suppression l'emporte."""
+    distant, session, autre = _preparer(atelier, tmp_path)
+    (session / "source.py").write_text("ma règle\n", encoding="utf-8")
+    git(session, "rm", "--quiet", "fabrique.json")
+    git(session, "add", "-A")
+    git(session, "commit", "--quiet", "-m", "la page quitte le site")
+    commiter(autre, "fabrique.json", '{"autre": 1}\n')
+    git(autre, "push", "--quiet", "origin", "main")
+
+    acheve = pousser(session)
+    assert acheve.returncode == 0, acheve.stderr
+    tete = tete_distante(distant, "main")
+    assert git(session, "ls-tree", "--name-only", tete).split() == \
+        [".gitattributes", "depart.txt", "source.py"]
+    assert not (session / "fabrique.json").exists()
+    assert git(session, "status", "--porcelain") == ""
+
+
+def test_supprimer_une_page_que_main_a_deplacee_garde_la_nouvelle(atelier, tmp_path):
+    """Main a déplacé la page que la session supprime : git pose le conflit sur
+    la nouvelle adresse, que la session n'a jamais connue. Elle reste."""
+    distant, session = atelier
+    autre = _marquer_fabrique(distant, tmp_path)
+    page = "".join(f"ligne {n}\n" for n in range(30))
+    ecrire(autre, ".gitattributes", "index.html -merge\n")
+    ecrire(autre, "caisses/index.html", page)
+    git(autre, "add", "-A")
+    git(autre, "commit", "--quiet", "-m", "la page")
+    git(autre, "push", "--quiet", "origin", "main")
+    git(session, "pull", "--quiet", "--rebase", "origin", "main")
+
+    (session / "source.py").write_text("ma règle\n", encoding="utf-8")
+    git(session, "rm", "--quiet", "caisses/index.html")
+    git(session, "add", "-A")
+    git(session, "commit", "--quiet", "-m", "la page quitte le site")
+    (autre / "regimes").mkdir()
+    git(autre, "mv", "caisses/index.html", "regimes/index.html")
+    git(autre, "commit", "--quiet", "-m", "la page change d'adresse")
+    git(autre, "push", "--quiet", "origin", "main")
+
+    acheve = pousser(session)
+    assert acheve.returncode == 0, acheve.stderr
+    tete = tete_distante(distant, "main")
+    assert git(session, "show", f"{tete}:regimes/index.html") == page.strip()
+    assert git(session, "ls-tree", tete, "caisses/") == ""
+    assert git(session, "show", f"{tete}:source.py") == "ma règle"
+
+
 #: Le script du paquet, dans l'atelier : il réunit les règles en un paquet,
 #: comme ``construire_donnees.py`` réunit les données ; ``PAQUET_EN_PANNE``
 #: le fait échouer, comme un hook interrompu ou une donnée illisible.

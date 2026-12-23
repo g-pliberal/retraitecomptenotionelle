@@ -172,7 +172,8 @@ avec_fusions() {
 # Rebaser sur origin/main. Un conflit qui ne porte QUE sur des fichiers
 # fabriqués (ceux que .gitattributes marque `-merge`) se règle seul : on garde
 # la version de main, sans régénérer, puisque GitHub refait tout après chaque
-# envoi (tests.yml, action 148). Un commit qui ne portait que des fichiers
+# envoi (tests.yml, action 148), sauf d'un fichier que la session supprime, qui
+# reste supprimé. Un commit qui ne portait que des fichiers
 # fabriqués devient vide : on le saute. Un conflit sur une source refuse —
 # sauf ce que les deux pilotes ci-dessus ont déjà réglé pendant la fusion.
 # Le fichier fabriqué que .gitattributes marque `refaire=<script>`, le paquet,
@@ -188,6 +189,15 @@ le_refait="" temoins_en_conflit=""
 marque_du_paquet=$(git rev-parse --git-path paquet-a-refaire)
 script_qui_refait() {
     git check-attr refaire -- "$1" | sed -n 's/^.*: refaire: \(scripts\/.*\)$/\1/p'
+}
+# Le commit rejoué supprime-t-il ce fichier ? Alors la suppression l'emporte :
+# garder la version de main rendrait au site une page qui le quitte, comme
+# `caisses/index.html` le 22 décembre 2026. On compare le commit à son parent,
+# et non les étages du conflit : quand main a déplacé la page, git pose le
+# conflit sur la nouvelle adresse, que la session n'a jamais supprimée.
+le_commit_supprime() {
+    git cat-file -e "REBASE_HEAD^:$1" 2>/dev/null \
+        && ! git cat-file -e "REBASE_HEAD:$1" 2>/dev/null
 }
 rebase_en_cours() {
     [ -d "$(git rev-parse --git-path rebase-merge)" ] \
@@ -210,12 +220,14 @@ rebaser() {
         [ -z "$temoins_en_conflit" ] || return 1
         while IFS= read -r fichier; do
             fabrique "$fichier" || return 1
+            le_commit_supprime "$fichier" && continue
             script=$(script_qui_refait "$fichier")
             [ -z "$script" ] || le_refait="$script"
         done <<< "$conflits"
         while IFS= read -r fichier; do
             # « ours », au rebasage, est main (et nos commits déjà rejoués).
-            if git checkout --ours -- "$fichier" 2>/dev/null; then
+            if ! le_commit_supprime "$fichier" \
+                && git checkout --ours -- "$fichier" 2>/dev/null; then
                 git add -- "$fichier"
             else
                 git rm --quiet --cached -- "$fichier" >/dev/null 2>&1
