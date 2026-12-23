@@ -641,6 +641,7 @@ caisse:
   simulateur: >-
     Les services d'avant 1941, la pension d'invalidité et le départ anticipé pour
     l'amiante manquent.
+  exemple: {age: 55}
   textes:
     - {reference: "code des transports, L. 5551-1 : les marins affiliés", id: LEGIARTI000042175295}
     - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie", id: JORFTEXT000000512335}

@@ -554,6 +554,9 @@ caisse:
   fait: >-
     Depuis 2025, elle paie aussi les déficits des régimes spéciaux fermés
     (SNCF, RATP, mines…), et l'État la rembourse.
+  simulateur: >-
+    Les rachats de trimestres, l'assurance volontaire et les départs avancés pour
+    incapacité professionnelle ou pour l'amiante n'y sont pas.
   textes:
     - {reference: "code de la sécurité sociale, L. 351-1 : le taux et la durée", id: LEGIARTI000023035688}
     - {reference: "code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic", id: LEGIARTI000053335598}

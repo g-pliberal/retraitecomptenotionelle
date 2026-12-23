@@ -9,6 +9,12 @@ Quand la règle d'un régime change, ce que sa fiche en raconte doit être relu
 (lot 8 de l'évaluation du dossier GPT, 23 décembre 2026) : la fiche des
 agriculteurs disait encore, fin 2026, le calcul d'avant leur réforme.
 ``--relue`` ne s'écrit qu'après avoir lu les deux, et corrigé la phrase au besoin.
+
+Deux limites. L'empreinte ne porte que sur le fichier du régime : une règle
+commune (``data/reference/regles``) ou une table annuelle (``valeurs_point.csv``)
+qui change ne la périme pas. Et une ligne écrite d'avance n'y change rien le jour
+où elle entre en vigueur : sans argument, le script nomme les fiches dont un
+nombre a changé ainsi, sans que la suite rougisse.
 """
 
 from __future__ import annotations
@@ -40,6 +46,14 @@ def a_jour(fiche: dict) -> bool:
     return relue.get("regle") == empreinte_de_la_regle(fiche, str(relue.get("le", "")))
 
 
+def nombres_depasses(fiche: dict, le: str) -> list[str]:
+    """Les phrases dont un nombre, lu au jour ``le``, n'est plus celui de la page."""
+    ce_jour = {**fiche, "caisse": {**fiche["caisse"], "relue": {"le": le}}}
+    return [cle for cle in PHRASES if cle in fiche["caisse"]
+            and phrase_ecrite(fiche["caisse"][cle], fiche)
+            != phrase_ecrite(fiche["caisse"][cle], ce_jour)]
+
+
 def montrer(fiche: dict, le: str) -> str:
     regle = yaml.safe_dump(regle_en_vigueur(fiche, le), allow_unicode=True, sort_keys=False)
     phrases = "\n".join(f"  {cle} : {phrase_ecrite(fiche['caisse'][cle], fiche)}"
@@ -69,6 +83,9 @@ def main() -> None:
     if not options.regimes:
         restent = [code for code, (_, fiche) in fiches.items() if not a_jour(fiche)]
         print("\n".join(restent) or "Toutes les fiches ont été relues depuis leur règle.")
+        for code, (_, fiche) in fiches.items():
+            if cles := nombres_depasses(fiche, options.le):
+                print(f"{code} : un nombre a changé depuis la relecture ({', '.join(cles)})")
         return
     for demande in options.regimes:
         if demande in fiches:

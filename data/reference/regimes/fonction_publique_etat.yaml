@@ -418,6 +418,7 @@ caisse:
     Les bonifications pour campagne, dépaysement ou services aériens n'y sont pas,
     ni le rachat d'années d'études. Le temps partiel y compte comme un temps
     plein.
+  exemple: {primes: 0.2}
   textes:
     - {reference: "code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", id: LEGIARTI000053280906}
     - {reference: "code des pensions civiles et militaires de retraite, L. 14 : la décote", id: LEGIARTI000048844775}

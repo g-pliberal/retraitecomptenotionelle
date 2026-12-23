@@ -34,7 +34,7 @@ def test_la_ratp_porte_sa_bulle_dans_sa_fiche():
     assert caisse["famille"] == "special"
     assert caisse["pour"] == "Les agents embauchés avant septembre 2023."
     assert [t["id"] for t in caisse["textes"]] == [
-        "LEGIARTI000048031379", "JORFTEXT000047445077"]
+        "LEGIARTI000048031379", "JORFTEXT000047445077", "JORFTEXT000019103570"]
 
 
 def test_la_bulle_de_la_ratp_n_est_plus_recopiee_dans_le_portage():
@@ -237,3 +237,33 @@ def test_relire_une_fiche_y_inscrit_la_relecture(tmp_path):
     fiche = yaml.safe_load(copie.read_text(encoding="utf-8"))
     assert str(fiche["caisse"]["relue"]["le"]) == "2027-01-05"
     assert fiche["caisse"]["relue"]["regle"] == empreinte_de_la_regle(fiche, "2027-01-05")
+
+
+def test_une_fiche_cite_un_des_textes_de_sa_ligne_d_inventaire():
+    """Huit fiches n'en citaient aucun (lot 8) : la RATP taisait son règlement."""
+    fautes = []
+    for _, fiche in fichiers_de_regimes(DONNEES):
+        # Les vétérinaires citent leurs décrets un par un ; le Cese, son règlement.
+        if "caisse" not in fiche or fiche["code"] in ("carpv_complementaire", "cese_membres"):
+            continue
+        cites, inventories = (
+            {cle for t in textes for cle in (t.get("id"), t["reference"][:22]) if cle}
+            for textes in (fiche["caisse"]["textes"], fiche["inventaire"]["textes"]))
+        if not cites & inventories:
+            fautes.append(fiche["code"])
+    assert not fautes
+
+
+def test_une_ligne_ecrite_d_avance_qui_entre_en_vigueur_se_signale():
+    import importlib.util
+
+    chemin = RACINE / "scripts" / "relire_fiche.py"
+    spec = importlib.util.spec_from_file_location("relire_fiche", chemin)
+    relire = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(relire)
+    fiche = {"cotisation": [{"du": "2020-01-01", "au": "2027-01-01", "taux": 0.08},
+                            {"du": "2027-01-01", "taux": 0.09}],
+             "caisse": {"relue": {"le": "2026-12-23"}, "calcul": "Rien.",
+                        "droits": "Une cotisation de {regle.cotisation.1.taux} %."}}
+    assert relire.nombres_depasses(fiche, "2026-12-31") == []
+    assert relire.nombres_depasses(fiche, "2027-01-01") == ["droits"]

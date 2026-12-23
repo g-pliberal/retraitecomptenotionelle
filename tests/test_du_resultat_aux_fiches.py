@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 
 import pytest
+import yaml
 
 from retraite_notionnelle.donnees.caisses_du_site import bulles
 from retraite_notionnelle.donnees.regimes import fichiers_de_regimes
@@ -134,7 +135,7 @@ def test_tout_regime_calcule_mene_a_une_fiche():
 
 #: Ce que la fiche dit, selon la couverture du régime dans l'inventaire.
 DIT = {
-    "modelise": "Le simulateur calcule ce régime en entier.",
+    "modelise": "Le simulateur calcule la pension de ce régime, à toutes les époques.",
     "partiel": "Le simulateur calcule ce régime en partie.",
     "routage": "Le simulateur le calcule par un autre régime.",
     "a_modeliser": "Le simulateur ne le calcule pas encore.",
@@ -148,9 +149,16 @@ def _fiches_du_site() -> dict[str, tuple[str, dict]]:
 
 
 def test_un_regime_que_le_simulateur_ne_calcule_pas_en_entier_dit_ce_qui_manque():
+    """Sa couverture le dit, ou une règle à lui seul que le dépôt a lue et ne
+    calcule pas encore : l'assurance volontaire du régime général."""
+    siennes = set()
+    for chemin in sorted((DONNEES / "reference" / "regles").glob("*.yaml")):
+        regle = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        if regle.get("etat") in ("pas_encore_modelisee", "manquante") and len(regle.get("regimes") or []) == 1:
+            siennes.update(regle["regimes"])
     fautes = [code for code, fiche in _fiches_du_site().values()
-              if ("simulateur" in fiche["caisse"])
-              != (fiche["inventaire"]["couverture"] != "modelise")]
+              if "simulateur" not in fiche["caisse"]
+              and (code in siennes or fiche["inventaire"]["couverture"] != "modelise")]
     assert not fautes
 
 
@@ -162,7 +170,7 @@ def test_chaque_fiche_dit_ce_que_le_simulateur_calcule():
         bloc = _texte(corps[debut:corps.index('class="caisse-textes"', debut)])
         couverture = fiche["inventaire"]["couverture"]
         assert DIT[couverture] in bloc, code
-        if couverture != "modelise":
+        if "simulateur" in fiche["caisse"]:
             assert _texte(fiche["caisse"]["simulateur"]) in bloc, code
 
 
@@ -222,13 +230,13 @@ def test_un_repreneur_ou_l_on_n_a_pas_cotise_dit_qui_il_a_repris():
 @sans_node
 def test_la_caisse_s_ecrit_apres_un_deux_points_et_ne_repete_pas_le_nom():
     _, regimes = rendre("/regimes")
-    assert not re.findall(r"géré par (?!:)", _texte(regimes[:regimes.index('id="caisse-')]))
+    assert "gestion : CPSTI" in _texte(regimes[:regimes.index('id="caisse-')])
     situation = {"naissance": "1960", "sexe": "F", "debut": "25", "liquidation": "66",
                  "unite_revenu": "moyen", "salaire": "1"}
     artisan, liberal = (
         _texte(_tableau(rendre("/simuler", {**situation, "statut": statut})[1],
                         "de quoi votre pension actuelle est faite"))
         for statut in ("artisan", "profession_liberale"))
-    assert "indépendants géré par : CPSTI" in artisan
+    assert "indépendants gestion : CPSTI" in artisan
     # « (CIPAV) » dit déjà « Cipav ».
-    assert "(CIPAV)" in liberal and "géré par" not in liberal
+    assert "(CIPAV)" in liberal and "gestion :" not in liberal

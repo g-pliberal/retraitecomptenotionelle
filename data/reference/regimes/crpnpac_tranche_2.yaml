@@ -422,6 +422,6 @@ caisse:
     Mêmes limites que pour la première tranche : les conditions de départ de 2012
     à 2021 n'y sont pas, et le salaire est celui de toute la carrière, non des
     vingt-cinq meilleures années.
-  exemple: {salaire: 18000}
+  exemple: {debut: 25, age: 60, salaire: 18000}
   textes:
     - {reference: "code de l'aviation civile, R. 426-16-1-1 : la seconde tranche", id: null}

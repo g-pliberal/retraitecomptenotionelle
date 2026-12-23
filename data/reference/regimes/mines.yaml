@@ -1101,5 +1101,6 @@ caisse:
   simulateur: >-
     L'allocation versée par l'employeur entre le départ et 60 ans manque, et les
     employés et agents de maîtrise y ont la complémentaire des ouvriers.
+  exemple: {age: 55}
   textes:
     - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981}

@@ -811,3 +811,4 @@ caisse:
   textes:
     - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814}
     - {reference: "délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)", id: null}
+    - {reference: "délibération n° 67-110 du 24 août 1967 : la création du régime de retraite des salariés", id: null}

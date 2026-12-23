@@ -417,6 +417,9 @@ caisse:
   fait: >-
     {part.autres_caisses} € sur 100 venaient des autres caisses en
     {annee_financement}, par la compensation entre régimes.
+  simulateur: >-
+    Les rachats de trimestres et les départs avancés pour incapacité
+    professionnelle ou pour l'amiante n'y sont pas.
   textes:
     - {reference: "code rural et de la pêche maritime, L. 742-3 : les règles du régime général", id: LEGIARTI000047453569}
     - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}

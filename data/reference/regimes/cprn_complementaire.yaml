@@ -421,7 +421,7 @@ caisse:
     approuve par arrêté.
   fait: La section B a sa propre ligne dans la liste des régimes.
   simulateur: >-
-    La cotisation se compte sur le revenu de l'année, et non sur la moyenne de
-    trois années passées. Les règles d'avant 1983 ne sont pas lues.
+    La cotisation se compte sur le revenu de l'année, quand le texte prend la
+    moyenne de trois années passées. Les règles d'avant 1983 ne sont pas lues.
   textes:
     - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013", id: JORFTEXT000028387437}

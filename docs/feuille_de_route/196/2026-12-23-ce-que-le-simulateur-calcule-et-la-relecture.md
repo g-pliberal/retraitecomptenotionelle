@@ -5,7 +5,9 @@
 **Ce que le simulateur calcule.** Chaque fiche le dit, selon la couverture de
 son régime à l'inventaire. Quand il n'est pas calculé en entier, la phrase
 `caisse.simulateur` dit ce qui manque, version courte de `manque` ou de
-`raison_hors_champ` ; elle est exigée de ces fiches, et d'elles seules.
+`raison_hors_champ`. « Modélisé » veut dire « à toutes les époques », non « sans
+rien oublier » : le régime général, les salariés agricoles, les IEG et la RAFP
+nomment aussi leurs règles non calculées (rachats, amiante, minimum…).
 
 **Une situation à simuler.** Chaque fiche d'un régime calculé ouvre le
 simulateur sur une carrière où ce régime sert une pension, ce qu'un test
@@ -21,7 +23,8 @@ cotisation ou une valeur de point soient retapés.
 l'empreinte de la règle de ce jour. Une règle qui change rougit la suite ;
 `python scripts/relire_fiche.py <régime>` montre la règle et les phrases,
 `--relue` inscrit la relecture. Une règle écrite d'avance qui entre en vigueur
-sans changer ne la redemande pas.
+sans changer ne la redemande pas, mais le script la nomme ; les règles communes
+à plusieurs régimes et les tables annuelles restent hors de l'empreinte.
 
 **Relu.** Un second Opus 5.6 a lu les 89 fiches contre leur règle : onze
 phrases corrigées dans dix fiches. Mayotte et l'ASV des médecins redisaient un
@@ -30,6 +33,11 @@ phrases corrigées dans dix fiches. Mayotte et l'ASV des médecins redisaient un
 chemins de fer secondaires disaient l'État payeur, quand L. 715-1 et L. 134-3
 nomment la complémentaire des transports et la Cnav.
 
-**Reste.** Les codes de données de chaque caisse dans le bloc (étape B) ; dix-huit
-fiches ne citent aucun texte de leur ligne d'inventaire ; la population se dit
-encore en trois endroits.
+**Les textes.** Huit fiches, et non dix-huit, ne citaient aucun texte de leur
+ligne d'inventaire ; six en citent un de plus (RATP, IEG, navigants,
+indépendants, avocats, Polynésie). Les vétérinaires et le Cese citaient déjà
+les leurs, sous un autre nom.
+
+**Reste.** Les codes de données de chaque caisse dans le bloc (étape B) ; la
+population, dite en trois endroits, chacun pour un lecteur : le modèle, le
+tableau des régimes, la fiche.

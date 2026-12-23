@@ -426,5 +426,7 @@ caisse:
     Les conditions de départ plus dures, montées par étapes de 2012 à 2021, n'y
     sont pas ; le salaire est celui de toute la carrière, non des vingt-cinq
     meilleures années, et une partie des taux de cotisation est supposée.
+  exemple: {debut: 25, age: 60}
   textes:
     - {reference: "code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote", id: LEGIARTI000048325102}
+    - {reference: "décret n° 2011-1500 du 10 novembre 2011, article 26 : les conditions de départ, durcies par étapes", id: LEGIARTI000044496248}

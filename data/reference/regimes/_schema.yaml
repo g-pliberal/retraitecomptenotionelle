@@ -165,18 +165,21 @@ champs_regime:
         ce qui manque au calcul du régime, ou pourquoi il n'est pas calculé, dit
         au lecteur en une ou deux phrases : la version courte de `manque` ou de
         `raison_hors_champ`. Exigé de toute fiche dont la couverture n'est pas
-        `modelise`, et d'elles seules
+        `modelise` ; les autres y disent les règles à elles que
+        data/reference/regles donne pour « pas encore modélisées »
       exemple: >-
         ce qui distingue la situation que la fiche propose de simuler de celle
         que la page prend d'office (né en 1970, au travail à 22 ans, le premier
         statut du régime ; `EXEMPLE_D_OFFICE`, moteur/js/pages.js) : `naissance`,
-        `age` du départ, `salaire`, `primes` ; `false` quand aucun métier du
+        `debut` (l'âge d'embauche), `age` du départ, `salaire`, `primes` ; `false` quand aucun métier du
         menu n'y mène ; facultatif
       textes: "les textes que la fiche cite, chacun `{reference, id}` (identifiant DILA, ou null)"
       relue: >-
         la dernière relecture des phrases contre la règle, `{le, regle}` : son
         jour, et l'empreinte de la règle en vigueur ce jour-là et depuis. Une
-        règle qui change la périme, et la suite rougit ; ne s'écrit que par
+        règle qui change la périme, et la suite rougit. Ni les règles communes
+        à plusieurs régimes (`regles/`) ni les tables annuelles
+        (`valeurs_point.csv`) n'y entrent. Ne s'écrit que par
         `scripts/relire_fiche.py <régime> --relue`
   inventaire:
     description: >-

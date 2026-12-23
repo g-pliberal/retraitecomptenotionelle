@@ -354,6 +354,9 @@ caisse:
   fait: >-
     Une taxe sur vos factures d'électricité et de gaz, la contribution
     tarifaire d'acheminement, paie une part de ces pensions.
+  simulateur: >-
+    Le minimum de pension n'y est pas.
   textes:
     - {reference: "loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement", id: JORFTEXT000000787077}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}
+    - {reference: "décret n° 46-1541 du 22 juin 1946, annexe 3 : le statut national, ses pensions", id: LEGIARTI000006632496}

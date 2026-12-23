@@ -159,6 +159,9 @@ caisse:
     Pas de rapport ici : qui a reçu son capital en une fois ne compte plus parmi
     les rentes. Observés en 2025 : 4,4 millions d'agents
     qui ont cotisé, et 659 774 rentes en paiement (rapport 2025 de l'ERAFP).
+  simulateur: >-
+    Les jours du compte épargne-temps, l'indemnité de garantie du pouvoir d'achat
+    et les règles propres à l'outre-mer n'y sont pas.
   exemple: {primes: 0.2}
   textes:
     - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points", id: JORFTEXT000000803653}

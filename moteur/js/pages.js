@@ -3930,7 +3930,7 @@ function organismesEnClair(codes, gestionnaires) {
 
 /** Ce que le simulateur fait d'un régime, selon sa couverture à l'inventaire. */
 const CE_QUE_LE_SIMULATEUR_CALCULE = {
-  modelise: "Le simulateur calcule ce régime en entier.",
+  modelise: "Le simulateur calcule la pension de ce régime, à toutes les époques.",
   partiel: "Le simulateur calcule ce régime en partie.",
   routage: "Le simulateur le calcule par un autre régime.",
   a_modeliser: "Le simulateur ne le calcule pas encore.",
@@ -3943,7 +3943,7 @@ const CE_QUE_LE_SIMULATEUR_CALCULE = {
  * du régime. `tests/test_du_resultat_aux_fiches.py` vérifie que son régime y
  * sert une pension.
  */
-const EXEMPLE_D_OFFICE = { naissance: 1970, age: 64, salaire: 2800, primes: 0 };
+const EXEMPLE_D_OFFICE = { naissance: 1970, debut: 22, age: 64, salaire: 2800, primes: 0 };
 
 /** Ce que le simulateur calcule du régime, et un lien vers une situation. */
 function simulateurDeLaFiche(t, ligne, statuts) {
@@ -3956,7 +3956,7 @@ function simulateurDeLaFiche(t, ligne, statuts) {
   // Le mois qui suit l'anniversaire : né un 1er janvier, on part le 1er février.
   const requete = new URLSearchParams({
     unite_revenu: "euros_mois", naissance: `${e.naissance}-01-01`,
-    debut: `${e.naissance + 22}-01-01`, liquidation: `${e.naissance + e.age}-02-01`,
+    debut: `${e.naissance + e.debut}-01-01`, liquidation: `${e.naissance + e.age}-02-01`,
     statut, salaire: e.salaire, ...(e.primes ? { primes: e.primes } : {}),
   }).toString();
   return `<p>${phrase}</p><p><a class="caisse-exemple" `
@@ -4067,7 +4067,7 @@ function fichesDesRegimes(contexte) {
     const suite = chef !== code ? `repris par : ${echapper(texte.court)}`
       : !parts.includes(code) ? `a repris : ${parts.map(nom).join(", ")}`
         : nom(code).toLowerCase().includes(sansArticle.toLowerCase()) ? ""
-          : `géré par : ${echapper(caisse)}`;
+          : `gestion : ${echapper(caisse)}`;
     return `<a href="${g.lien("/regimes", `caisse-${ident}`)}">${nom(code)}</a>`
       + (suite && ` <small class="discret">${suite}</small>`);
   };
@@ -4129,7 +4129,7 @@ function regimesDeRetraite(contexte) {
           + (grande ? "" : `<i class="disque${c.retraites === null ? " vide" : ""}"></i>`)
           + `<span><b>${TEXTE[ident].court}</b><small>${effectif === null ? "effectifs ?"
             : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
-          + `<small class="gere-par">géré par : ${echapper(TEXTE[ident].gerePar
+          + `<small class="gere-par">gestion : ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
               gestionnaires))}</small></span></a></li>`;
       }).join("");
@@ -4154,7 +4154,7 @@ function regimesDeRetraite(contexte) {
       const caisse = caisseDuRegime(l.code, inventaire, contexte.paquet.gestionnaires || {});
       return `<li><a class="pastille-regime" href="${g.lien("/regimes", "les-regimes")}" `
         + `data-vers="les-regimes" data-regime="${l.code}">${echapper(nom)}`
-        + (caisse ? `<small class="gere-par">géré par : ${echapper(caisse)}</small>` : "")
+        + (caisse ? `<small class="gere-par">gestion : ${echapper(caisse)}</small>` : "")
         + "</a></li>";
     }).join("");
     return `<div class="famille-de-caisses"><h3>${echapper(libelle)}</h3>`

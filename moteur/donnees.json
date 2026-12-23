@@ -17454,7 +17454,7 @@ true
 "court":"Chemins de fer secondaires",
 "decide":"Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.",
 "droits":"Des années de service, jusqu'au départ des agents embauchés avant octobre 1954.",
-"effectifsManquent":"Source cherchée : ses pensionnés, que le projet annuel de performances de ce programme ne compte pas.",
+"effectifsManquent":"Source cherchée : ses pensionnés, que le projet annuel de performances du programme « Régimes sociaux et de retraite » ne compte pas.",
 "exemple":{"age":60,"naissance":1920},
 "fait":"Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.",
 "famille":"special",
@@ -17500,6 +17500,7 @@ true
 "pour":"Salariés du privé, contractuels du public, artisans et commerçants : la retraite de base de presque tout le monde.",
 "rang":10,
 "regime":"regime_general",
+"simulateur":"Les rachats de trimestres, l'assurance volontaire et les départs avancés pour incapacité professionnelle ou pour l'amiante n'y sont pas.",
 "textes":[
 ["code de la sécurité sociale, L. 351-1 : le taux et la durée","LEGIARTI000023035688"],
 ["code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic","LEGIARTI000053335598"],
@@ -17552,7 +17553,7 @@ true
 "rang":110,
 "regime":"cnbf_complementaire",
 "reserves":"Ses réserves sont comptées avec celles du régime de base, dans la fiche de la caisse des avocats.",
-"textes":[["code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats","LEGIARTI000037057630"]]
+"textes":[["code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats","LEGIARTI000037057630"],["décret n° 79-316 du 19 avril 1979 : le régime complémentaire des avocats",null]]
 },
 "cnieg":{
 "calcul":"Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).",
@@ -17566,13 +17567,19 @@ true
 "pour":"Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.",
 "rang":260,
 "regime":"ieg",
-"textes":[["loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement","JORFTEXT000000787077"],["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"]]
+"simulateur":"Le minimum de pension n'y est pas.",
+"textes":[
+["loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement","JORFTEXT000000787077"],
+["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"],
+["décret n° 46-1541 du 22 juin 1946, annexe 3 : le statut national, ses pensions","LEGIARTI000006632496"]
+]
 },
 "cnracl":{
 "calcul":"Pension = traitement des 6 derniers mois × 75 % × (vos trimestres ÷ les trimestres exigés).",
 "court":"CNRACL",
 "decide":"Le Parlement et le gouvernement. Elle est gérée par la Caisse des dépôts.",
 "droits":"Les mêmes règles que les fonctionnaires de l'État : des trimestres de service.",
+"exemple":{"primes":0.2},
 "fait":"Elle n'a plus de réserves et l'État ne la renfloue pas : {part.non_finance} € sur 100 de ses dépenses n'avaient pas de financement en {annee_financement}.",
 "famille":"public",
 "mode":"trimestres",
@@ -17608,7 +17615,7 @@ true
 "pour":"Les notaires libéraux, titulaires d'office ou associés.",
 "rang":190,
 "regime":"cprn_complementaire",
-"simulateur":"La cotisation se compte sur le revenu de l'année, et non sur la moyenne de trois années passées. Les règles d'avant 1983 ne sont pas lues.",
+"simulateur":"La cotisation se compte sur le revenu de l'année, quand le texte prend la moyenne de trois années passées. Les règles d'avant 1983 ne sont pas lues.",
 "textes":[["statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013","JORFTEXT000028387437"]]
 },
 "cprn_section_b":{
@@ -17646,7 +17653,8 @@ true
 "simulateur":"Il prend le salaire des dix meilleures années, au lieu des 180 meilleurs mois. Le départ anticipé dès 57 ans n'y est pas.",
 "textes":[
 ["loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays","JORFARTI000001668814"],
-["délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)",null]
+["délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)",null],
+["délibération n° 67-110 du 24 août 1967 : la création du régime de retraite des salariés",null]
 ]
 },
 "cps_polynesie_tranche_b":{
@@ -17764,6 +17772,7 @@ true
 "court":"Navigants de l'aviation",
 "decide":"Le gouvernement, par décret ; un conseil de la profession fixe le taux d'appel.",
 "droits":"Des annuités de vol.",
+"exemple":{"age":60,"debut":25},
 "fait":"{reserves_md} milliards de réserves : {ans_de_reserves} ans de pensions.",
 "famille":"special",
 "mode":"trimestres",
@@ -17772,7 +17781,7 @@ true
 "rang":310,
 "regime":"crpnpac",
 "simulateur":"Les conditions de départ plus dures, montées par étapes de 2012 à 2021, n'y sont pas ; le salaire est celui de toute la carrière, non des vingt-cinq meilleures années, et une partie des taux de cotisation est supposée.",
-"textes":[["code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote","LEGIARTI000048325102"]]
+"textes":[["code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote","LEGIARTI000048325102"],["décret n° 2011-1500 du 10 novembre 2011, article 26 : les conditions de départ, durcies par étapes","LEGIARTI000044496248"]]
 },
 "crpnpac_tranche_2":{
 "argent":"Les cotisations des navigants et des compagnies, versées à la CRPN avec celles de la première tranche.",
@@ -17781,7 +17790,7 @@ true
 "decide":"Le gouvernement, par décret au code de l'aviation civile.",
 "droits":"Des annuités, comme en première tranche, sur la part haute du salaire.",
 "effectifsManquent":"Source cherchée : les navigants qui cotisent en seconde tranche, et leurs pensionnés, que la CRPN compte avec ceux de la première.",
-"exemple":{"salaire":18000},
+"exemple":{"age":60,"debut":25,"salaire":18000},
 "fait":"Une seconde tranche du même régime, pour les plus hauts salaires.",
 "famille":"special",
 "gerePar":"CRPN",
@@ -17890,6 +17899,7 @@ true
 "court":"Marins",
 "decide":"Le gouvernement.",
 "droits":"Des trimestres de navigation.",
+"exemple":{"age":55},
 "fait":"L'État a payé {part.etat} € sur 100 en {annee_financement}.",
 "famille":"special",
 "mode":"trimestres",
@@ -17975,6 +17985,7 @@ true
 "court":"État",
 "decide":"Le Parlement, par la loi. Les pensions sont payées par le budget de l'État.",
 "droits":"Chaque trimestre de service compte. Les primes n'ouvrent presque pas de droits ici : elles vont à la RAFP.",
+"exemple":{"primes":0.2},
 "fait":"Il n'y a pas de caisse : l'État paie les pensions de ses anciens agents, et verse pour cela une contribution sur le traitement de ses agents actifs, fixée pour équilibrer le compte.",
 "famille":"public",
 "gerePar":"le SRE (DGFiP)",
@@ -18126,6 +18137,7 @@ true
 "court":"Mines",
 "decide":"Le gouvernement.",
 "droits":"Des trimestres de travail à la mine.",
+"exemple":{"age":55},
 "fait":"{cotisants} cotisants pour {retraites} retraités en {annee} : les mines ont fermé, et d'autres paient ces pensions.",
 "famille":"special",
 "mode":"trimestres",
@@ -18182,6 +18194,7 @@ true
 "pour":"Ouvriers agricoles, salariés des coopératives et du Crédit agricole.",
 "rang":240,
 "regime":"msa_salaries",
+"simulateur":"Les rachats de trimestres et les départs avancés pour incapacité professionnelle ou pour l'amiante n'y sont pas.",
 "textes":[["code rural et de la pêche maritime, L. 742-3 : les règles du régime général","LEGIARTI000047453569"],["code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026","LEGIARTI000054589934"]]
 },
 "opera_de_paris":{
@@ -18303,6 +18316,7 @@ true
 "rang":60,
 "regime":"rafp",
 "sansRapport":"Pas de rapport ici : qui a reçu son capital en une fois ne compte plus parmi les rentes. Observés en 2025 : 4,4 millions d'agents qui ont cotisé, et 659 774 rentes en paiement (rapport 2025 de l'ERAFP).",
+"simulateur":"Les jours du compte épargne-temps, l'indemnité de garantie du pouvoir d'achat et les règles propres à l'outre-mer n'y sont pas.",
 "textes":[["décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points","JORFTEXT000000803653"]]
 },
 "ratp":{
@@ -18318,7 +18332,11 @@ true
 "pour":"Les agents embauchés avant septembre 2023.",
 "rang":255,
 "regime":"ratp",
-"textes":[["code de la sécurité sociale, R. 711-1 : les régimes spéciaux","LEGIARTI000048031379"],["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"]]
+"textes":[
+["code de la sécurité sociale, R. 711-1 : les régimes spéciaux","LEGIARTI000048031379"],
+["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"],
+["décret n° 2008-637 du 30 juin 2008 : le règlement des retraites du personnel","JORFTEXT000019103570"]
+]
 },
 "rci":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
@@ -18332,7 +18350,11 @@ true
 "pour":"Artisans et commerçants : leur deuxième étage. Leur base est l'Assurance retraite.",
 "rang":80,
 "regime":"rci",
-"textes":[["code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants","LEGIARTI000037062054"],["code de la sécurité sociale, L. 612-1 : le rôle du CPSTI","LEGIARTI000036391010"]]
+"textes":[
+["code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants","LEGIARTI000037062054"],
+["code de la sécurité sociale, L. 612-1 : le rôle du CPSTI","LEGIARTI000036391010"],
+["arrêté du 9 février 2012 : le règlement du régime complémentaire des indépendants","LEGIARTI000025397326"]
+]
 },
 "regies_ferroviaires_outre_mer":{
 "argent":"Plus aucune cotisation. La loi charge la Cnav d'équilibrer ses comptes depuis 2025, mais les Comptes de la Sécurité sociale y inscrivent encore 1 million d'euros de l'État en 2025 et en 2026.",

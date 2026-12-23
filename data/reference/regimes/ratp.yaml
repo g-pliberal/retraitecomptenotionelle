@@ -50,6 +50,7 @@ caisse:
   textes:
     - {reference: "code de la sécurité sociale, R. 711-1 : les régimes spéciaux", id: LEGIARTI000048031379}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}
+    - {reference: "décret n° 2008-637 du 30 juin 2008 : le règlement des retraites du personnel", id: JORFTEXT000019103570}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2008-637, article 25 (LEGIARTI000047910443) : 10 % pour
 # les trois premiers enfants et 5 % par enfant au-delà. Le règlement
