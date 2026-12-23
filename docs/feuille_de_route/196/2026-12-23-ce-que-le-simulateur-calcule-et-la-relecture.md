@@ -41,3 +41,14 @@ les leurs, sous un autre nom.
 **Reste.** Les codes de données de chaque caisse dans le bloc (étape B) ; la
 population, dite en trois endroits, chacun pour un lecteur : le modèle, le
 tableau des régimes, la fiche.
+
+**Pour l'étape C : un test trop faible.**
+`test_une_fiche_cite_un_des_textes_de_sa_ligne_d_inventaire` compare aussi les
+22 premiers signes des références. « code de la sécurité sociale » suffit donc
+à le satisfaire : la CNAVPL, la CNBF, la MSA des salariés et celle des
+exploitants passent sans citer un seul texte de leur ligne. À durcir avec la
+liste unique.
+
+**Les rachats.** Le simulateur ne compte ni les trimestres rachetés ni les
+versements pour la retraite (`rachats_et_versements`, pas encore modélisée) :
+la saisie et la méthode le disent, et un test lie la phrase à la règle.

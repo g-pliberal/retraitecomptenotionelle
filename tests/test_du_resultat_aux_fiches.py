@@ -240,3 +240,19 @@ def test_la_caisse_s_ecrit_apres_un_deux_points_et_ne_repete_pas_le_nom():
     assert "indépendants gestion : CPSTI" in artisan
     # « (CIPAV) » dit déjà « Cipav ».
     assert "(CIPAV)" in liberal and "gestion :" not in liberal
+
+
+@sans_node
+def test_la_saisie_et_la_methode_disent_que_les_rachats_ne_comptent_pas():
+    """La règle `rachats_et_versements` n'est pas modélisée : qui a racheté des
+    trimestres le lit avant de calculer. Le jour où elle le sera, la phrase part."""
+    regle = yaml.safe_load((DONNEES / "reference" / "regles" / "rachats_et_versements.yaml")
+                           .read_text(encoding="utf-8"))
+    assert regle["etat"] == "pas_encore_modelisee"
+    formulaire = rendre("/simuler")[1]
+    formulaire = formulaire[formulaire.index('id="simulateur"'):]
+    lisible = _texte(re.sub(r'<span class="bulle"[^>]*popover>.*?</span>', " ",
+                            formulaire[:formulaire.index("</form>")], flags=re.S))
+    assert "Rachats de trimestres non comptés" in lisible
+    assert "versements pour la retraite" in _texte(formulaire)
+    assert "rachats de trimestres" in _texte(rendre("/methode")[1])

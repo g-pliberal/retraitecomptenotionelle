@@ -8549,7 +8549,7 @@ dit ce que le simulateur calcule et ouvre une situation à simuler. Ses nombres
 se lisent dans la règle ; une règle qui change demande de relire la fiche
 (`python scripts/relire_fiche.py`). Reste : les codes de données de chaque
 caisse dans le bloc (étape B) ; une seule liste de textes par régime et une
-seule population (étape C) ; puis D. Note :
+seule population (étape C, avec le piège du test des textes) ; puis D. Note :
 `196/2026-12-23-ce-que-le-simulateur-calcule-et-la-relecture.md`.
 
 **D'où elle vient.** Le 7 décembre 2026, le propriétaire demande s'il ne

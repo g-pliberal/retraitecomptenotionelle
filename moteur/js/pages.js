@@ -680,6 +680,15 @@ function bulleDuTitre(saisie) {
  * que la dernière dit alors quand l'activité s'arrête — est la seule chose qui
  * méritait d'être écrite, et elle est ici.
  */
+function bulleDesRachats() {
+  return g.bulle(
+    "Les rachats de trimestres",
+    "Le calcul ignore les trimestres rachetés (années d'études, années "
+    + "incomplètes) et les versements pour la retraite. Si vous en avez, votre "
+    + "pension du système actuel peut être plus élevée que celle affichée ici.",
+  );
+}
+
 function bulleDesPeriodes() {
   return g.bulle(
     "Ce qu'une période peut être",
@@ -1126,6 +1135,7 @@ export function formulaire(saisie, contexte, comparaison = null) {
   ${desaccordDeSituation(saisie, contexte)}
   <div class="grille">${identite}</div>
   <h3>La carrière, période par période${bulleDesPeriodes()}</h3>
+  <p class="discret">Rachats de trimestres non comptés${bulleDesRachats()}</p>
   ${metiersFormulaire(saisie, affiliations, echelle)}${microFormulaire(saisie, contexte.paquet)}${indiceFormulaire(saisie, echelle)}${banqueFormulaire(saisie)}${collaborateurFormulaire(saisie)}${reversionAgricoleFormulaire(saisie)}
   ${blocPension(saisie)}
   ${lienAutreSaisie(saisie)}
@@ -1780,8 +1790,7 @@ function releveFormulaire(saisie, affiliations) {
   <p class="discret">Une ligne par année : <strong>année:régime:revenu</strong>,
   et <strong>:trimestres</strong> si le relevé les porte.${bulle}</p>
   ${g.zone("releve", "Relevé de carrière", saisie.releve,
-    `au plus ${RELEVE_MAXIMUM} lignes ; vide, la carrière est celle des `
-    + "périodes, plus bas", 10,
+    `${RELEVE_MAXIMUM} lignes maximum ; vide, voir les périodes ci-dessous`, 10,
     { placeholder: EXEMPLE_RELEVE, spellcheck: "false" })}${entreesFormulaire(saisie, affiliations)}
 </details>
 `;
@@ -16766,7 +16775,9 @@ déplafonnée.</p>
 <p>Une carrière se décrit comme une <strong>suite de métiers</strong> : chacun
 porte un statut d'affiliation, un âge de début et un niveau de revenu, et court
 jusqu'au début du suivant. Chaque changement fait passer d'un régime à un
-autre, donc d'un taux, d'une assiette et d'un barème à un autre.</p>
+autre, donc d'un taux, d'une assiette et d'un barème à un autre. Les
+rachats de trimestres et les versements pour la retraite ne se saisissent pas,
+et le calcul les ignore.</p>
 <p>Deux conventions le bornent, imposées par la maille des données. Le
 <strong>profil de carrière</strong> vaut pour la vie active entière : c'est une
 progression de carrière, quel que soit l'emploi, et le niveau propre à chaque métier s'y
