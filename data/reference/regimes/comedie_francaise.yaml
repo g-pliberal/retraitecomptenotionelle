@@ -14,20 +14,19 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Personnels de la Comédie-Française.
+population: Les comédiens et les personnels de la Comédie-Française.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 90
   gestionnaire: comedie_francaise
-  population: Personnels de la Comédie-Française
   couverture: modelise
   statuts: [personnel_comedie_francaise]
   textes:
     - {reference: "décret n° 68-960 du 11 octobre 1968 relatif à la caisse de retraites des personnels de la Comédie-Française", id: null}
     - {reference: "code de la sécurité sociale, R. 711-1 10°", id: LEGIARTI000048031379}
-    - {reference: "décret n° 68-960, article 51, I, A (âge d'ouverture par génération, rédaction du décret n° 2011-1134)", id: LEGIARTI000029134323}
-    - {reference: "décret n° 68-960, article 12, V et VI (durée : calendrier de 2008, puis table par génération à compter du 1er juillet 2019)", id: LEGIARTI000029134341}
+    - {reference: "décret n° 68-960, article 51, I, A (âge d'ouverture par génération, rédaction du décret n° 2011-1134)", id: LEGIARTI000029134323, fiche: "décret n° 68-960 du 11 octobre 1968, article 51 : l'âge d'ouverture du droit"}
+    - {reference: "décret n° 68-960, article 12, V et VI (durée : calendrier de 2008, puis table par génération à compter du 1er juillet 2019)", id: LEGIARTI000029134341, fiche: "décret n° 68-960 du 11 octobre 1968, article 12 : la durée exigée"}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 68-960, article 16 VI (LEGIARTI000006765450) : 10 % pour
 # les trois premiers enfants et 5 % par enfant au-delà. La fiche ne la
@@ -200,7 +199,6 @@ caisse:
   rang: 340
   famille: special
   court: Comédie-Française
-  pour: Les comédiens et les personnels de la Comédie-Française.
   mode: trimestres
   droits: Des trimestres de service.
   calcul: >-
@@ -210,6 +208,4 @@ caisse:
   fait: >-
     Machinistes, électriciens, régisseurs et pompiers ouvrent leur droit à 57
     ans, cinq ans avant les autres.
-  textes:
-    - {reference: "décret n° 68-960 du 11 octobre 1968, article 51 : l'âge d'ouverture du droit", id: LEGIARTI000029134323}
-    - {reference: "décret n° 68-960 du 11 octobre 1968, article 12 : la durée exigée", id: LEGIARTI000029134341}
+  chiffres: {suivi: ccss}

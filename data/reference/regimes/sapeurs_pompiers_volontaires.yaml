@@ -1,7 +1,9 @@
 code: sapeurs_pompiers_volontaires
 nom: Prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires
 famille: special
-population: Sapeurs-pompiers volontaires
+population: >-
+  Les sapeurs-pompiers volontaires qui cessent le service après au moins
+  quinze ans.
 creation: 2005
 fermeture: null
 extinction: null
@@ -14,7 +16,7 @@ inventaire:
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "loi n° 96-370 du 3 mai 1996, article 15-1 (rédaction de 2004)", id: LEGIARTI000006367738}
+    - {reference: "loi n° 96-370 du 3 mai 1996, article 15-1", id: LEGIARTI000044375676, fiche: "loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation"}
   raison_hors_champ: >-
     Une prestation financée par les collectivités, sans cotisation du
     bénéficiaire : ce n'est pas un régime de retraite au sens du modèle.
@@ -26,9 +28,6 @@ caisse:
   role: prestation
   court: Sapeurs-pompiers volontaires
   nom: La prestation de fidélisation des sapeurs-pompiers volontaires
-  pour: >-
-    Les sapeurs-pompiers volontaires qui cessent le service après au moins
-    quinze ans.
   mode: forfait
   droits: Des années de service, par tranches de cinq ans.
   calcul: Une allocation annuelle, qui monte avec chaque tranche de service.
@@ -43,5 +42,3 @@ caisse:
   simulateur: >-
     C'est une prestation payée par les collectivités, non une retraite où l'on
     cotise.
-  textes:
-    - {reference: "loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation", id: LEGIARTI000006367738}

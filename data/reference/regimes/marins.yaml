@@ -33,17 +33,18 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Marins du commerce, de la pêche et de la plaisance professionnelle.
+population: >-
+  Les marins du commerce, de la pêche et de la plaisance professionnelle.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 40
   gestionnaire: enim
-  population: Marins du commerce, de la pêche et de la plaisance professionnelle
   couverture: partiel
   statuts: [marin]
   textes:
-    - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins français de commerce, de pêche ou de plaisance et des agents du service général à bord des navires, articles 4, 12 à 16, 54 à 56, 62 et 63 (JO de l'État français du 6 mai 1941, p. 1911-1917)", id: JORFTEXT000000512335}
+    - {reference: "code des transports, L. 5551-1 : les marins affiliés", id: LEGIARTI000042175295, fiche: true}
+    - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins français de commerce, de pêche ou de plaisance et des agents du service général à bord des navires, articles 4, 12 à 16, 54 à 56, 62 et 63 (JO de l'État français du 6 mai 1941, p. 1911-1917)", id: JORFTEXT000000512335, fiche: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie"}
     - {reference: "ordonnance n° 45-2050 du 8 septembre 1945, article 12 : tableau des salaires forfaitaires de l'article 55 (fac-similé du JO du 9 septembre 1945)", id: JORFTEXT000000513977}
     - {reference: "loi n° 46-2240 du 16 octobre 1946, article 4 : nouvel article 55, gains effectifs et salaire taxé minimum par catégorie (fac-similé du JO du 17 octobre 1946)", id: JORFTEXT000000868431}
     - {reference: "loi n° 47-1683 du 3 septembre 1947, article 2 : majoration des taux de l'article 56 pour le second semestre 1947, et article 3 : salaires minima taxables (fac-similé du JO du 4 septembre 1947)", id: JORFTEXT000000316036}
@@ -77,7 +78,6 @@ inventaire:
     - {reference: "code des transports, L. 5552-4 à L. 5552-12, depuis le 1er décembre 2010", id: LEGIARTI000023079263}
     - {reference: "code de la sécurité sociale, R. 711-1 4°", id: LEGIARTI000048031379}
     - {reference: "décrets puis arrêtés annuels portant majoration des salaires forfaitaires des marins : décrets n° 48-1709 du 5 novembre 1948 à n° 71-704 du 27 août 1971, et arrêtés du 10 août 1973 au 2 janvier 2004, lus sur les fac-similés du Journal officiel imprimé et transcrits ; 29 décembre 2004, 2 janvier 2006 (et son rectificatif), 26 décembre 2006, transcrits ; 2008 à 2026 lus dans l'index (grille des vingt catégories)", id: JORFARTI000017964781}
-    - {reference: "loi n° 53-306 du 10 avril 1953, article 1er : majoration de 23 % des salaires forfaitaires au 1er janvier 1953", id: LEGIARTI000006759087}
     - {reference: "loi n° 51-238 du 28 février 1951, article 3 : taux de la contribution patronale (7,25 au commerce, 6,75 à la pêche) et de la cotisation du marin (6,50) au 1er janvier 1951 (fac-similé du JO du 1er mars 1951, p. 2084)", id: null}
     - {reference: "loi n° 53-306 du 10 avril 1953, article 2 : taux de la contribution patronale (7,50) et de la cotisation du marin (6,75) au 1er janvier 1953 (fac-similé du JO du 11 avril 1953, p. 3404)", id: null}
     - {reference: "décret-loi du 17 juin 1938 relatif à la réorganisation et à l'unification du régime d'assurance des marins : la caisse générale de prévoyance ; la loi de 1941 en applique les articles 73 à 76 à la caisse de retraites (article 60)", id: null}
@@ -629,7 +629,6 @@ caisse:
   rang: 270
   famille: special
   court: Marins
-  pour: Les marins de commerce et de pêche.
   mode: trimestres
   droits: Des trimestres de navigation.
   calcul: >-
@@ -642,6 +641,4 @@ caisse:
     Les services d'avant 1941, la pension d'invalidité et le départ anticipé pour
     l'amiante manquent.
   exemple: {age: 55}
-  textes:
-    - {reference: "code des transports, L. 5551-1 : les marins affiliés", id: LEGIARTI000042175295}
-    - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie", id: JORFTEXT000000512335}
+  chiffres: {suivi: cor, code: enim, tete: [CCSS, DREES]}

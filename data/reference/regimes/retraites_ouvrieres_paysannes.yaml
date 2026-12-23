@@ -1,7 +1,8 @@
 code: retraites_ouvrieres_paysannes
 nom: Retraites ouvrières et paysannes
 famille: base_prive
-population: Salariés de l'industrie, du commerce et de l'agriculture, à bas revenus
+population: >-
+  Salariés de l'industrie, du commerce et de l'agriculture, à bas revenus
 creation: 1911
 fermeture: 1930
 extinction: 1930

@@ -10,16 +10,16 @@ fermeture: 2012
 extinction: 2013
 succede_a: []
 integre_dans: rci
-population: >-
-  Artisans. Étage complémentaire obligatoire créé en 1979, au-dessus du
-  régime de base aligné sur le régime général depuis 1973 ; fondu dans le
-  RCI au 1er janvier 2013.
+population: Artisans
+notes: >-
+  Artisans. Étage complémentaire obligatoire créé en 1979, au-dessus du régime
+  de base aligné sur le régime général depuis 1973 ; fondu dans le RCI au 1er
+  janvier 2013.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 40
   gestionnaire: rsi
-  population: Artisans
   couverture: modelise
   statuts: [artisan, conjoint_collaborateur_artisan]
   textes:

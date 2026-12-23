@@ -12,27 +12,26 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les salariés et les indépendants de Mayotte, qui ont leur régime propre
+  depuis 1987, sans complémentaire obligatoire.
+notes: >-
   Salariés du secteur privé et agents de droit privé à Mayotte, depuis le
-  décret n° 87-175 du 16 mars 1987 ; refondu par l'ordonnance n° 2002-411
-  et le décret n° 2003-589, qui font converger l'âge, la durée et le
-  coefficient de minoration vers ceux du régime général à l'horizon des
-  générations 1969-1973. Aucune complémentaire obligatoire : l'Agirc-Arrco
-  n'y est pas applicable.
+  décret n° 87-175 du 16 mars 1987 ; refondu par l'ordonnance n° 2002-411 et
+  le décret n° 2003-589, qui font converger l'âge, la durée et le coefficient
+  de minoration vers ceux du régime général à l'horizon des générations
+  1969-1973. Aucune complémentaire obligatoire : l'Agirc-Arrco n'y est pas
+  applicable.
 hors_repartition: false
 inventaire:
   section: prive_base
   rang: 70
   gestionnaire: cssm
-  population: >-
-    Salariés du secteur privé et agents de droit privé à Mayotte ; depuis
-    2012, travailleurs non salariés artisans, commerçants, libéraux et
-    agricoles de Mayotte (assurance de base des non-salariés, même caisse)
   couverture: partiel
   statuts: [salarie_mayotte, independant_mayotte]
   textes:
     - {reference: "loi n° 85-10 du 3 janvier 1985, article 98", id: LEGIARTI000006756839}
-    - {reference: "décret n° 87-175 du 16 mars 1987 portant création d'un régime de retraite au profit des salariés de Mayotte, articles 2 et 3", id: LEGIARTI000006770150}
-    - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 du 1er juillet 2003, articles 2, 9, 10 et 11 (âge, durée, taux plein, coefficient de minoration)", id: LEGIARTI000033155436}
+    - {reference: "décret n° 87-175 du 16 mars 1987 portant création d'un régime de retraite au profit des salariés de Mayotte, articles 2 et 3", id: LEGIARTI000006770150, fiche: "décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte"}
+    - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 du 1er juillet 2003, articles 2, 9, 10 et 11 (âge, durée, taux plein, coefficient de minoration)", id: LEGIARTI000033155436, fiche: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein"}
     - {reference: "décret n° 2024-766 du 8 juillet 2024 et décret n° 2026-345 du 7 mai 2026 (relèvement de l'âge, générations 1962 à 1969)", id: LEGIARTI000054059636}
     - {reference: "décret n° 2003-589 du 1er juillet 2003, articles 7, 8 et 21 (salaire annuel moyen au plafond de la caisse, trimestres au Smig mahorais, montant du plafond)", id: LEGIARTI000048241292}
     - {reference: "ordonnance n° 2002-411, article 14, et décret n° 2003-589, article 15 (minimum de pension, ses paliers depuis 2019)", id: LEGIARTI000051228498}
@@ -1184,9 +1183,6 @@ caisse:
   famille: outre_mer
   court: Salariés de Mayotte
   nom: La retraite des salariés de Mayotte (CSSM)
-  pour: >-
-    Les salariés et les indépendants de Mayotte, qui ont leur régime propre
-    depuis 1987, sans complémentaire obligatoire.
   mode: trimestres
   droits: >-
     Des trimestres, à des cotisations qui rejoignent peu à peu celles de
@@ -1207,6 +1203,4 @@ caisse:
   simulateur: >-
     De 1987 à 2001, les trimestres se valident au Smic national, faute de l'ancien
     salaire minimum de Mayotte. La fusion de 2028 avec le droit commun n'y est pas.
-  textes:
-    - {reference: "décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", id: LEGIARTI000006770150}
-    - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", id: LEGIARTI000033155436}
+  chiffres: {suivi: caisse}

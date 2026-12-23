@@ -11,31 +11,31 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
+population: Pharmaciens et biologistes libéraux.
+notes: >-
   Pharmaciens et biologistes libéraux, et leurs conjoints collaborateurs. Le
   complémentaire de la CAVP a DEUX VOLETS : celui-ci, en répartition, et un
   volet en CAPITALISATION par classes, que décrit sa fiche
   `cavp_capitalisation` et qu'un compte notionnel ne porte pas — il ne porte
-  que la répartition. La part capitalisée vaut (classe − 1) fois la
-  cotisation de référence, 1 453 € en 2026, sur un revenu de référence qui
-  commence à 85 369 € et monte par paliers de 17 662 €. Ce qui manque est la
-  CONVERSION du capital en rente, « actuariellement neutre », dont ni les
-  coefficients ni le tarif ne sont publiés.
+  que la répartition. La part capitalisée vaut (classe − 1) fois la cotisation
+  de référence, 1 453 € en 2026, sur un revenu de référence qui commence à 85
+  369 € et monte par paliers de 17 662 €. Ce qui manque est la CONVERSION du
+  capital en rente, « actuariellement neutre », dont ni les coefficients ni le
+  tarif ne sont publiés.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 120
   gestionnaire: cavp
   nom: Complémentaire des pharmaciens (CAVP)
-  population: Pharmaciens libéraux
   couverture: partiel
   statuts: [pharmacien, biologiste_liberal]
   textes:
-    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 (la part répartie, cinq fois la cotisation de référence)", id: LEGIARTI000054168167}
+    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 (la part répartie, cinq fois la cotisation de référence)", id: LEGIARTI000054168167, fiche: "décret n° 49-580 du 22 avril 1949, article 2 : la part répartie"}
     - {reference: "décret n° 49-580 du 22 avril 1949, rédaction originelle (cotisation assise sur le prix de vente des spécialités et le salaire du pharmacien assistant ; prestations aux statuts), transcrite dans textes/apportes", id: JORFTEXT000000483996}
     - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 11 mai 2009", id: JORFARTI000020694605}
     - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 23 juin 2011", id: JORFARTI000024270214}
-    - {reference: "règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", id: JORFARTI000054436087}
+    - {reference: "règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", id: JORFARTI000054436087, fiche: true}
   manque: >-
     La cotisation de référence est lue au décret de chaque année de 2009 à
     2025, et à la caisse pour 2008 et 2026 ; avant 2008, le conseil
@@ -490,7 +490,6 @@ caisse:
   famille: independant
   court: Pharmaciens
   nom: La complémentaire des pharmaciens (CAVP)
-  pour: Pharmaciens et biologistes libéraux.
   mode: points
   droits: >-
     Une cotisation fixe, {regle.cotisation.1.cotisation_forfaitaire_euros} € en 2026, achète des points. Un second volet,
@@ -508,6 +507,4 @@ caisse:
   simulateur: >-
     La cotisation d'avant 2008 est estimée. La part que les pharmaciens placent en
     capitalisation n'est pas chiffrée.
-  textes:
-    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 : la part répartie", id: LEGIARTI000054168167}
-    - {reference: "règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", id: JORFARTI000054436087}
+  chiffres: {suivi: cnavpl, code: cavp}

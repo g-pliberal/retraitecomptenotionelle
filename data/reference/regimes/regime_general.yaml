@@ -17,6 +17,9 @@ extinction: null
 succede_a: [assurances_sociales, avts]
 integre_dans: null
 population: >-
+  Salariés du privé, contractuels du public, artisans et commerçants : la
+  retraite de base de presque tout le monde.
+notes: >-
   Salariés du secteur privé, et depuis 2018 les travailleurs indépendants
   (ex-RSI) pour leur retraite de base.
 hors_repartition: false
@@ -24,7 +27,6 @@ inventaire:
   section: prive_base
   rang: 50
   gestionnaire: cnav
-  population: Salariés du secteur privé, et depuis 2018 les artisans et commerçants
   couverture: modelise
   statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre, artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
             artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
@@ -40,7 +42,12 @@ inventaire:
   textes:
     - {reference: "ordonnance n° 45-2250 du 4 octobre 1945 portant organisation de la sécurité sociale", id: null}
     - {reference: "ordonnance n° 45-2454 du 19 octobre 1945 fixant le régime des assurances sociales", id: null}
-    - {reference: "code de la sécurité sociale, L. 351-1 et suivants", id: null}
+    - {reference: "code de la sécurité sociale, L. 351-1 et suivants", id: LEGIARTI000023035688, fiche: "code de la sécurité sociale, L. 351-1 : le taux et la durée"}
+    - {reference: "code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic", id: LEGIARTI000053335598, fiche: true}
+    - {reference: "code de la sécurité sociale, R. 351-29 : les meilleures années, sous le plafond", id: LEGIARTI000053335651, fiche: true}
+    - {reference: "code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote", id: LEGIARTI000051289852, fiche: true}
+    - {reference: "code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés", id: LEGIARTI000051289018, fiche: true}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934, fiche: true}
 structure:
   type_calcul: annuites
 liquidation:
@@ -533,9 +540,6 @@ caisse:
   famille: prive
   court: Régime général
   gere_par: la Cnav
-  pour: >-
-    Salariés du privé, contractuels du public, artisans et commerçants : la
-    retraite de base de presque tout le monde.
   mode: trimestres
   droits: >-
     Vous validez un trimestre chaque fois que vous gagnez l'équivalent de 150
@@ -557,10 +561,4 @@ caisse:
   simulateur: >-
     Les rachats de trimestres, l'assurance volontaire et les départs avancés pour
     incapacité professionnelle ou pour l'amiante n'y sont pas.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 351-1 : le taux et la durée", id: LEGIARTI000023035688}
-    - {reference: "code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic", id: LEGIARTI000053335598}
-    - {reference: "code de la sécurité sociale, R. 351-29 : les meilleures années, sous le plafond", id: LEGIARTI000053335651}
-    - {reference: "code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote", id: LEGIARTI000051289852}
-    - {reference: "code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés", id: LEGIARTI000051289018}
-    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
+  chiffres: {suivi: cor, code: cnav, tete: [CAISSE, CAISSE]}

@@ -27,7 +27,7 @@ faire est à l'action 193 de `docs/feuille_de_route.md`.
 | Statut | la situation professionnelle d'une personne à une date ; elle mène à un ou plusieurs régimes | `data/reference/legislation/affiliations.yaml` |
 | Régime | un ensemble de règles de cotisation et de pension pour une population | un fichier de `data/reference/regimes/` |
 | Organisme | la personne morale qui gère le régime ; dans la langue courante, la caisse | `data/reference/regimes/_gestionnaires.yaml` |
-| Ligne statistique | le découpage d'une publication : un code de la DREES, une ligne des Comptes de la Sécurité sociale | les tableaux d'effectifs, et `src/retraite_notionnelle/donnees/caisses_du_site.py`, qui les relie aux fiches |
+| Ligne statistique | le découpage d'une publication : un code de la DREES, une ligne des Comptes de la Sécurité sociale | les tableaux d'effectifs ; le bloc `caisse.chiffres` d'un régime, et `drees` dans `_gestionnaires.yaml`, disent lesquelles sont les siennes |
 
 « Régime » désigne toujours les règles, jamais la caisse. Un policier et un
 contrôleur aérien ont deux statuts et un même régime de base ; un salarié du

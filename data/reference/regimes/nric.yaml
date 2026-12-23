@@ -10,16 +10,15 @@ fermeture: 2012
 extinction: 2013
 succede_a: []
 integre_dans: rci
-population: >-
-  Commerçants et industriels. Complémentaire rendue obligatoire au
-  1er janvier 2004 par la loi du 21 août 2003 ; fondue dans le RCI au
-  1er janvier 2013.
+population: Industriels et commerçants
+notes: >-
+  Commerçants et industriels. Complémentaire rendue obligatoire au 1er janvier
+  2004 par la loi du 21 août 2003 ; fondue dans le RCI au 1er janvier 2013.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 50
   gestionnaire: rsi
-  population: Industriels et commerçants
   couverture: modelise
   statuts: [commercant, conjoint_collaborateur_commercant,
             gerant_debit_tabac, micro_entrepreneur]

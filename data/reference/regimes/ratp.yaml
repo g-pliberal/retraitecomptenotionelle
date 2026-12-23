@@ -14,20 +14,22 @@ fermeture: 2023
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Agents statutaires de la RATP. Fermé aux agents recrutés à compter du
-  1er septembre 2023 (loi du 14 avril 2023).
+population: Les agents embauchés avant septembre 2023.
+notes: >-
+  Agents statutaires de la RATP. Fermé aux agents recrutés à compter du 1er
+  septembre 2023 (loi du 14 avril 2023).
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 20
   gestionnaire: crp_ratp
-  population: Agents statutaires recrutés avant septembre 2023
   couverture: modelise
   statuts: [agent_ratp]
   textes:
     - {reference: "loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)", id: null}
-    - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570}
+    - {reference: "code de la sécurité sociale, R. 711-1 : les régimes spéciaux", id: LEGIARTI000048031379, fiche: true}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077, fiche: true}
+    - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570, fiche: "décret n° 2008-637 du 30 juin 2008 : le règlement des retraites du personnel"}
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
 caisse:
@@ -36,7 +38,6 @@ caisse:
   rang: 255
   famille: special
   court: RATP
-  pour: Les agents embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres de service.
   calcul: Pension = salaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (trimestres ÷ trimestres exigés).
@@ -47,10 +48,7 @@ caisse:
   fait: >-
     Fermée aux embauchés depuis septembre 2023 : ils cotisent au régime général
     et à l'Agirc-Arrco.
-  textes:
-    - {reference: "code de la sécurité sociale, R. 711-1 : les régimes spéciaux", id: LEGIARTI000048031379}
-    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}
-    - {reference: "décret n° 2008-637 du 30 juin 2008 : le règlement des retraites du personnel", id: JORFTEXT000019103570}
+  chiffres: {suivi: cor, tete: [CCSS, DREES]}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2008-637, article 25 (LEGIARTI000047910443) : 10 % pour
 # les trois premiers enfants et 5 % par enfant au-delà. Le règlement

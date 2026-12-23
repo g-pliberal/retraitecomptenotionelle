@@ -12,21 +12,24 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues,
-  orthophonistes et orthoptistes libéraux. C'est la plus nombreuse des dix
-  sections professionnelles de la CNAVPL — plus de treize mille
-  immatriculations par an.
+  Infirmiers, kinés, pédicures-podologues, orthophonistes et orthoptistes
+  libéraux.
+notes: >-
+  Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes
+  et orthoptistes libéraux. C'est la plus nombreuse des dix sections
+  professionnelles de la CNAVPL — plus de treize mille immatriculations par
+  an.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 130
   gestionnaire: carpimko
   nom: Complémentaire des auxiliaires médicaux (CARPIMKO)
-  population: Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes, orthoptistes
   couverture: modelise
   statuts: [auxiliaire_medical]
   textes:
-    - {reference: "décret n° 84-143 du 22 février 1984", id: null}
+    - {reference: "décret n° 84-143 du 22 février 1984 relatif au régime d'assurance vieillesse complémentaire des infirmiers, masseurs-kinésithérapeutes, pédicures, orthophonistes et orthoptistes, article 1er", id: LEGIARTI000006766330, fiche: "décret n° 84-143 du 22 février 1984, article 1er : le régime complémentaire des auxiliaires médicaux"}
+    - {reference: "décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143 récrit", id: JORFARTI000054153756, fiche: true}
 structure:
   type_calcul: points
 liquidation:
@@ -646,9 +649,6 @@ caisse:
   famille: independant
   court: Auxiliaires médicaux
   nom: La complémentaire des auxiliaires médicaux (CARPIMKO)
-  pour: >-
-    Infirmiers, kinés, pédicures-podologues, orthophonistes et orthoptistes
-    libéraux.
   mode: points
   droits: >-
     Depuis 2026, une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu, jusqu'à trois plafonds de
@@ -660,6 +660,4 @@ caisse:
   fait: >-
     La plus nombreuse des dix caisses de libéraux, hors micro-entrepreneurs ; avec
     eux, la Cipav passe devant.
-  textes:
-    - {reference: "décret n° 84-143 du 22 février 1984, article 2 : le régime complémentaire des auxiliaires médicaux", id: LEGIARTI000006766332}
-    - {reference: "décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143 récrit", id: JORFARTI000054153756}
+  chiffres: {suivi: cnavpl, code: carpimko}

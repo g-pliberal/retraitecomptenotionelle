@@ -10,13 +10,12 @@ fermeture: 2018
 extinction: 2018
 succede_a: []
 integre_dans: agirc_arrco
-population: Cadres et assimilés, sur la part de rémunération au-dessus du plafond.
+population: Cadres du secteur privé, tranches B et C
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 10
   gestionnaire: agirc
-  population: Cadres du secteur privé, tranches B et C
   couverture: modelise
   statuts: [salarie_prive_cadre, personnel_navigant, salarie_prive_cadre_entreprise_recente]
   textes:

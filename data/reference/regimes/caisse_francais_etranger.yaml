@@ -1,7 +1,9 @@
 code: caisse_francais_etranger
 nom: Assurance volontaire vieillesse des Français de l'étranger
 famille: base_prive
-population: Français expatriés, sur adhésion
+population: >-
+  Les Français qui travaillent hors de France, salariés ou non, et choisissent
+  de continuer leur retraite française.
 creation: 1984
 fermeture: null
 extinction: null
@@ -16,8 +18,8 @@ inventaire:
   couverture: routage
   statuts: [assure_volontaire_expatrie]
   textes:
-    - {reference: "loi n° 84-604 du 13 juillet 1984 et décret n° 84-780 du 9 août 1984", id: LEGITEXT000006064599}
-    - {reference: "code de la sécurité sociale, L. 742-1 (assurance volontaire vieillesse des salariés hors de France)", id: LEGIARTI000047453412}
+    - {reference: "loi n° 84-604 du 13 juillet 1984 et décret n° 84-780 du 9 août 1984", id: LEGITEXT000006064599, fiche: "loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger"}
+    - {reference: "code de la sécurité sociale, L. 742-1 (assurance volontaire vieillesse des salariés hors de France)", id: LEGIARTI000047453412, fiche: "code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France"}
     - {reference: "loi n° 65-555 du 10 juillet 1965 (salariés et non-salariés hors de France, adhésion et rachat depuis 1930)", id: LEGITEXT000006068255}
     - {reference: "code de la sécurité sociale, L. 742-2 (rachat des périodes salariées hors de France)", id: LEGIARTI000021539134}
     - {reference: "code de la sécurité sociale, L. 742-6 (non-salariés hors de France)", id: LEGIARTI000037063958}
@@ -74,9 +76,6 @@ caisse:
   role: renvoi
   court: Français de l'étranger
   gere_par: CFE et Cnav
-  pour: >-
-    Les Français qui travaillent hors de France, salariés ou non, et
-    choisissent de continuer leur retraite française.
   mode: trimestres
   droits: >-
     Des trimestres du régime général, achetés par une cotisation volontaire
@@ -99,6 +98,3 @@ caisse:
     salaire forfaitaire choisi. Les rachats et l'assurance volontaire des
     non-salariés manquent.
   exemple: false
-  textes:
-    - {reference: "code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France", id: LEGIARTI000047453412}
-    - {reference: "loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger", id: LEGITEXT000006064599}

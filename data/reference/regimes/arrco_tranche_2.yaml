@@ -10,19 +10,19 @@ fermeture: 2018
 extinction: 2018
 succede_a: []
 integre_dans: agirc_arrco
-population: >-
+population: Non-cadres, entre un et trois plafonds
+notes: >-
   Salariés NON CADRES du privé, sur la part de salaire comprise entre un et
-  trois plafonds de la Sécurité sociale. Les cadres cotisent l'Agirc sur
-  cette même part, et n'ont donc pas de tranche 2 Arrco : c'est pourquoi
-  cette tranche forme une fiche à part, que l'affiliation donne aux uns et
-  pas aux autres.
+  trois plafonds de la Sécurité sociale. Les cadres cotisent l'Agirc sur cette
+  même part, et n'ont donc pas de tranche 2 Arrco : c'est pourquoi cette
+  tranche forme une fiche à part, que l'affiliation donne aux uns et pas aux
+  autres.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 40
   gestionnaire: arrco
   nom: Arrco, tranche 2 des non-cadres
-  population: Non-cadres, entre un et trois plafonds
   couverture: modelise
   statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita,
             agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif,

@@ -38,8 +38,8 @@ ENTETE = """\
 # mais le fichier du régime, puis relancer le script. Chaque régime, calculé ou
 # non, a son fichier dans ce dossier, et ce fichier porte sa ligne : le bloc
 # `inventaire`, que `_schema.yaml` décrit champ par champ. Les champs d'identité
-# (nom, famille, population, dates, lignée) sont ceux du régime, sauf le nom et
-# la population que le bloc raccourcit.
+# (nom, famille, population, dates, lignée) sont ceux du régime, sauf le nom
+# que le bloc raccourcit.
 #
 # Le catalogue ne contient que les régimes que le modèle CALCULE. Ce fichier-ci
 # les énumère TOUS — ceux qui existent, ceux qui ont existé, ceux qu'on ne

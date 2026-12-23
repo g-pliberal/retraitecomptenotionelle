@@ -20,20 +20,22 @@ etage: base
 source_id: legifrance_textes
 fiabilite: moyenne
 population: >-
+  Agents du cadre titulaire de la Compagnie générale des eaux, jusqu'en 1990
+notes: >-
   Agents du cadre titulaire de la Compagnie générale des eaux qui relevaient,
   avant 1991, de son régime spécial d'assurance maladie, maternité,
-  invalidité, vieillesse et décès — un régime antérieur à la sécurité
-  sociale, maintenu par l'article 61 du décret n° 46-1378 puis par le 9° de
-  R. 711-1 du code de la sécurité sociale, et servi par la caisse de retraites
-  de la compagnie selon son règlement des retraites ; le personnel de la région
+  invalidité, vieillesse et décès — un régime antérieur à la sécurité sociale,
+  maintenu par l'article 61 du décret n° 46-1378 puis par le 9° de R. 711-1 du
+  code de la sécurité sociale, et servi par la caisse de retraites de la
+  compagnie selon son règlement des retraites ; le personnel de la région
   lyonnaise en est sorti pour le régime général au 1er janvier 1971. Le régime
   prend fin au 1er janvier 1991 (loi n° 91-73, article 17) : les pensions en
   cours et les droits non liquidés deviennent des rentes du régime général,
   forfaitaires — 64 650 F par an pour cent cinquante trimestres validés depuis
-  le 1er juillet 1930, en cent-cinquantièmes au-dessous — et revalorisées comme
-  ses pensions ; la compagnie pourvoit au-delà par sa caisse de retraites et un
-  accord d'entreprise, et verse au régime général une contribution de 40
-  millions de francs.
+  le 1er juillet 1930, en cent-cinquantièmes au-dessous — et revalorisées
+  comme ses pensions ; la compagnie pourvoit au-delà par sa caisse de
+  retraites et un accord d'entreprise, et verse au régime général une
+  contribution de 40 millions de francs.
 # [HYPOTHÈSE] La date de création du régime n'est pas publiée : 1930, d'où
 # comptent les périodes de la rente (décret n° 91-408, art. 10, 1er juillet 1930).
 creation: 1930
@@ -47,7 +49,6 @@ inventaire:
   rang: 210
   gestionnaire: caisse_compagnie_generale_eaux
   nom: Régime spécial de sécurité sociale de la Compagnie générale des eaux
-  population: Agents du cadre titulaire de la Compagnie générale des eaux, jusqu'en 1990
   couverture: partiel
   statuts: [agent_compagnie_generale_eaux]
   textes:

@@ -13,27 +13,31 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et
+  les quelques autres métiers que la loi nomme.
+notes: >-
   Professions libérales non rattachées à une section spécialisée :
   architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes,
   guides, et une longue liste de métiers non réglementés — la plus grosse
-  population libérale après les auxiliaires médicaux. C'est la section
-  « par défaut » du régime de base des libéraux, et le statut
-  `profession_liberale` y route pour cette raison.
+  population libérale après les auxiliaires médicaux. C'est la section « par
+  défaut » du régime de base des libéraux, et le statut `profession_liberale`
+  y route pour cette raison.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 180
   gestionnaire: cipav
   nom: Complémentaire de la Cipav
-  population: Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et professions non réglementées
   couverture: modelise
   statuts: [profession_liberale,
             liberal_non_reglemente]
   textes:
     - {reference: "décret n° 79-262 du 21 mars 1979 instituant le complémentaire des architectes", id: null}
-    - {reference: "arrêté du 9 mars 1987 portant approbation des régimes complémentaires (architectes, ingénieurs, techniciens, experts et conseils)", id: LEGIARTI000006784842}
+    - {reference: "arrêté du 9 mars 1987 portant approbation des régimes complémentaires (architectes, ingénieurs, techniciens, experts et conseils)", id: LEGIARTI000006784842, fiche: "arrêté du 9 mars 1987 portant approbation des régimes complémentaires des architectes, ingénieurs, techniciens, experts et conseils"}
     - {reference: "décret n° 99-913 du 21 octobre 1999, article 6 (bonification pour enfants des géomètres intégrés au 1er janvier 2000)", id: JORFTEXT000000561136}
-    - {reference: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majoration pour trois enfants, report)", id: JORFARTI000054153655}
+    - {reference: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majoration pour trois enfants, report)", id: JORFARTI000054153655, fiche: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)"}
+    - {reference: "code de la sécurité sociale, L. 640-1 : les métiers affiliés", id: LEGIARTI000048684761, fiche: true}
+    - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 : les autres au régime général", id: JORFARTI000036339157, fiche: true}
 structure:
   type_calcul: points
 liquidation:
@@ -498,9 +502,6 @@ caisse:
   famille: independant
   court: Cipav
   nom: La complémentaire de la Cipav
-  pour: >-
-    Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et les
-    quelques autres métiers que la loi nomme.
   mode: points
   droits: >-
     Une cotisation proportionnelle au revenu achète des points : {regle.cotisation.1.taux_cotisation_retraite} % jusqu'au
@@ -513,8 +514,4 @@ caisse:
     Un nouveau libéral dont le métier n'est pas dans la liste de la loi n'y entre
     plus, depuis 2018 en micro-entreprise et 2019 sinon : il relève du régime
     général.
-  textes:
-    - {reference: "arrêté du 9 mars 1987 portant approbation des régimes complémentaires des architectes, ingénieurs, techniciens, experts et conseils", id: LEGIARTI000006784842}
-    - {reference: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6 du décret n° 79-262 (âges, minoration, majorations)", id: JORFARTI000054153655}
-    - {reference: "code de la sécurité sociale, L. 640-1 : les métiers affiliés", id: LEGIARTI000036391511}
-    - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 : les autres au régime général", id: JORFARTI000036339157}
+  chiffres: {suivi: cnavpl, code: cipav, point: cipav_complementaire}

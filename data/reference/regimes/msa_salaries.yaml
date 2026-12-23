@@ -10,18 +10,19 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Salariés de l'agriculture.
+population: Ouvriers agricoles, salariés des coopératives et du Crédit agricole.
 hors_repartition: false
 inventaire:
   section: prive_base
   rang: 60
   gestionnaire: msa
-  population: Salariés agricoles
   couverture: modelise
   statuts: [salarie_agricole]
   textes:
     - {reference: "loi du 30 avril 1930, titre II (assurances sociales agricoles)", id: null}
-    - {reference: "code rural et de la pêche maritime, L. 722-20 et suivants", id: null}
+    - {reference: "code rural et de la pêche maritime, L. 722-20 et suivants", id: LEGIARTI000053546996, fiche: "code rural et de la pêche maritime, L. 722-20 : les salariés affiliés"}
+    - {reference: "code rural et de la pêche maritime, L. 742-3 : les règles du régime général", id: LEGIARTI000047453569, fiche: true}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934, fiche: true}
 structure:
   type_calcul: 'annuites'
 liquidation:
@@ -405,7 +406,6 @@ caisse:
   rang: 240
   famille: agricole
   court: Salariés agricoles
-  pour: Ouvriers agricoles, salariés des coopératives et du Crédit agricole.
   mode: trimestres
   droits: Les mêmes règles que le régime général, et l'Agirc-Arrco en complémentaire.
   calcul: >-
@@ -420,6 +420,4 @@ caisse:
   simulateur: >-
     Les rachats de trimestres et les départs avancés pour incapacité
     professionnelle ou pour l'amiante n'y sont pas.
-  textes:
-    - {reference: "code rural et de la pêche maritime, L. 742-3 : les règles du régime général", id: LEGIARTI000047453569}
-    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
+  chiffres: {suivi: cor, tete: [CCSS, DREES]}

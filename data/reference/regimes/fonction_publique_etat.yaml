@@ -13,14 +13,15 @@ fermeture: null
 extinction: null
 succede_a: [pensions_civiles_1853]
 integre_dans: null
-population: Fonctionnaires titulaires de l'État, magistrats, militaires.
+population: >-
+  Enseignants, policiers, militaires, agents des ministères : une seule
+  pension, base et complémentaire réunies.
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 20
   gestionnaire: etat
   nom: Pensions civiles et militaires de retraite (Service des retraites de l'État)
-  population: Fonctionnaires civils de l'État, magistrats, militaires
   couverture: partiel
   statuts: [fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, policier, icna,
             militaire, militaire_officier]
@@ -33,6 +34,10 @@ inventaire:
     - {reference: "code des pensions civiles et militaires de retraite, L. 25 (jouissance différée de la pension militaire)", id: LEGIARTI000047452796}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 10, XXIV (montée en charge des âges classés et militaires)", id: LEGIARTI000047447812}
     - {reference: "décret n° 2011-2103 du 30 décembre 2011, articles 2, 4 et 6 (relèvement des âges classés, des limites de durée de services des militaires et des durées de services qui ouvrent leur pension)", id: LEGIARTI000025100416}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", id: LEGIARTI000053280906, fiche: true}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 14 : la décote", id: LEGIARTI000048844775, fiche: true}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 15 : le traitement des six derniers mois", id: LEGIARTI000006362708, fiche: true}
+    - {reference: "décret n° 2009-1052 du 26 août 2009, article 1 : le service des retraites de l'État, rattaché au directeur général des finances publiques", id: LEGIARTI000040486366, fiche: true}
   manque: >-
     Les bonifications de SERVICE — dépaysement, campagne, services aériens —
     ne sont pas servies, faute de connaître le corps et le détail des
@@ -398,9 +403,6 @@ caisse:
   court: État
   nom: Les fonctionnaires de l'État
   gere_par: le SRE (DGFiP)
-  pour: >-
-    Enseignants, policiers, militaires, agents des ministères : une seule
-    pension, base et complémentaire réunies.
   mode: trimestres
   droits: >-
     Chaque trimestre de service compte. Les primes n'ouvrent presque pas de
@@ -419,8 +421,4 @@ caisse:
     ni le rachat d'années d'études. Le temps partiel y compte comme un temps
     plein.
   exemple: {primes: 0.2}
-  textes:
-    - {reference: "code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", id: LEGIARTI000053280906}
-    - {reference: "code des pensions civiles et militaires de retraite, L. 14 : la décote", id: LEGIARTI000048844775}
-    - {reference: "code des pensions civiles et militaires de retraite, L. 15 : le traitement des six derniers mois", id: LEGIARTI000006362708}
-    - {reference: "décret n° 2009-1052 du 26 août 2009, article 1 : le service des retraites de l'État, rattaché au directeur général des finances publiques", id: LEGIARTI000040486366}
+  chiffres: {suivi: cor, tete: [CCSS, DREES]}

@@ -1,7 +1,9 @@
 code: crea
 nom: Caisse de retraite de l'enseignement, des arts appliqués, du sport et du tourisme (CREA)
 famille: liberal
-population: Enseignants libéraux, professeurs de musique et musiciens, artistes hors AGESSA, professions du sport et du tourisme, vendeurs-colporteurs de presse
+population: >-
+  Enseignants libéraux, professeurs de musique et musiciens, artistes hors
+  AGESSA, professions du sport et du tourisme, vendeurs-colporteurs de presse
 creation: 1949
 fermeture: 2004
 extinction: 2004

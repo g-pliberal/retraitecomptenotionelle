@@ -24,6 +24,11 @@
 #              `federation` (d'institutions : l'Agirc, l'Arrco), `employeur`
 #              (qui sert lui-même les pensions de son personnel) ; un
 #              `collectif` est un ensemble (constat du 7 décembre 2026) ;
+#   drees      ses codes dans `effectifs_retraites.csv`, l'enquête annuelle de
+#              la DREES auprès des caisses, quand elle le publie ;
+#   section_cnavpl  vrai pour une section de la CNAVPL, et la CREA, que la DREES
+#              ne compte pas une à une et que le recueil de la CNAVPL dénombre
+#              sous le même code (`effectifs_sections_cnavpl.csv`) ;
 #   dates_de_ses_regimes  sinon, pourquoi l'organisme garde les dates de ses
 #              régimes : un ensemble de caisses, une caisse d'employeur, un
 #              texte fondateur que le dépôt n'a pas (7 décembre 2026).
@@ -40,6 +45,7 @@ gestionnaires:
   # Salariés du privé, et l'outre-mer
   # ---------------------------------------------------------------------------
   cnav:
+    drees: [cnav]
     creation: {annee: 1967, texte: "Ordonnance n° 67-706 du 21 août 1967, qui crée la Caisse nationale d'assurance vieillesse des travailleurs salariés"}
     nom: Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite
     note: >-
@@ -48,6 +54,7 @@ gestionnaires:
       de sécurité sociale outre-mer. Depuis 2020, elle sert aussi la retraite
       de base des artisans et des commerçants.
   msa:
+    drees: [msa_salaries, msa_exploitants]
     dates_de_ses_regimes: "Un réseau de caisses mutuelles, la caisse centrale et les caisses locales, qu'aucun texte unique ne crée : ce sont les dates de ses régimes"
     nom: Mutualité sociale agricole (MSA)
     note: La caisse centrale (CCMSA) et ses caisses locales, pour les salariés et les exploitants.
@@ -92,6 +99,7 @@ gestionnaires:
   # Complémentaires des salariés
   # ---------------------------------------------------------------------------
   agirc_arrco:
+    drees: [agirc_arrco]
     nature: federation
     creation: {annee: 2019, texte: "Accord national interprofessionnel du 17 novembre 2017, au 1er janvier 2019"}
     nom: Fédération Agirc-Arrco
@@ -128,6 +136,7 @@ gestionnaires:
     fin: {annee: 1971, texte: "Décret n° 70-1277 du 23 décembre 1970 : l'Ircantec la remplace au 1er janvier 1971"}
     nom: Institution générale de retraite des agents non titulaires de l'État (IGRANTE)
   ircantec:
+    drees: [ircantec]
     creation: {annee: 1971, texte: "Décret n° 70-1277 du 23 décembre 1970, au 1er janvier 1971"}
     nom: >-
       Institution de retraite complémentaire des agents non titulaires de
@@ -146,6 +155,7 @@ gestionnaires:
   # Fonction publique
   # ---------------------------------------------------------------------------
   etat:
+    drees: [fonction_publique_etat_civile, fonction_publique_etat_militaire]
     nature: etat
     dates_de_ses_regimes: "L'État n'est pas une caisse : ses pensions sont une dépense de son budget"
     nom: L'État
@@ -165,16 +175,19 @@ gestionnaires:
       Elle gère des régimes en propre et, par mandat, pour d'autres
       organismes, par sa direction des politiques sociales.
   cnracl:
+    drees: [cnracl]
     creation: {annee: 1945, texte: "Ordonnance n° 45-993 du 17 mai 1945"}
     nom: Caisse nationale de retraites des agents des collectivités locales (CNRACL)
     operateur: caisse_des_depots
   fspoeie:
+    drees: [fspoeie]
     creation: {annee: 1928, texte: "Loi du 21 mars 1928, qui institue le fonds et en confie la gestion à la Caisse des dépôts"}
     nom: >-
       Fonds spécial des pensions des ouvriers des établissements industriels
       de l'État (FSPOEIE)
     operateur: caisse_des_depots
   erafp:
+    drees: [erafp]
     creation: {annee: 2004, texte: "Décret n° 2004-569 du 18 juin 2004"}
     nom: Établissement de retraite additionnelle de la fonction publique (ERAFP)
     operateur: caisse_des_depots
@@ -238,6 +251,7 @@ gestionnaires:
   # Régimes spéciaux
   # ---------------------------------------------------------------------------
   cprp_sncf:
+    drees: [sncf]
     creation: {annee: 2007, texte: "Décret n° 2007-730 du 7 mai 2007"}
     nom: Caisse de prévoyance et de retraite du personnel ferroviaire (CPRPF)
     note: >-
@@ -254,18 +268,23 @@ gestionnaires:
       des mines » ; réponse ministérielle à la question écrite AN n° 60014,
       13e législature). La DREES la compte comme caisse (EACR, code 0080).
   crp_ratp:
+    drees: [ratp]
     creation: {annee: 2006, texte: "Décret n° 2005-1635 du 26 décembre 2005, au 1er janvier 2006"}
     nom: Caisse de retraites du personnel de la RATP (CRP RATP)
   cnieg:
+    drees: [cnieg]
     creation: {annee: 2005, texte: "Loi n° 2004-803 du 9 août 2004, article 16, au 1er janvier 2005"}
     nom: Caisse nationale des industries électriques et gazières (CNIEG)
   enim:
+    drees: [enim]
     dates_de_ses_regimes: "Héritier de la caisse des invalides de la marine de Colbert ; le dépôt n'a lu que son organisation de 1953 (décret n° 53-953 du 30 septembre 1953)"
     nom: Établissement national des invalides de la marine (ENIM)
   crpcen:
+    drees: [crpcen]
     creation: {annee: 1937, texte: "Loi du 12 juillet 1937"}
     nom: Caisse de retraite et de prévoyance des clercs et employés de notaires (CRPCEN)
   banque_de_france:
+    drees: [banque_de_france]
     dates_de_ses_regimes: "Sa caisse de réserve date des premières années de la Banque ; le texte qui la crée n'est pas au dépôt"
     nom: Caisse de réserve des employés de la Banque de France
   opera_de_paris:
@@ -284,6 +303,7 @@ gestionnaires:
       Caisse autonome mutuelle de retraites des agents des chemins de fer
       secondaires et des tramways (CAMR)
   cavimac:
+    drees: [cavimac]
     creation: {annee: 1979, texte: "Loi n° 78-4 du 2 janvier 1978 relative aux régimes d'assurance maladie, maternité, invalidité, vieillesse applicables aux ministres des cultes, et décret n° 79-607 du 3 juillet 1979 : la caisse mutuelle d'assurance vieillesse des cultes (CAMAVIC), devenue la CAVIMAC"}
     nom: Caisse d'assurance vieillesse, invalidité et maladie des cultes (CAVIMAC)
     note: La CAMAVIC jusqu'en 1998.
@@ -353,6 +373,7 @@ gestionnaires:
     fin: {annee: 2020, texte: "Loi n° 2017-1836 du 30 décembre 2017, article 15 : supprimé au 1er janvier 2020, après deux ans de transition"}
     nom: Caisse nationale du régime social des indépendants (RSI)
   cpsti:
+    drees: [rci_complementaire]
     creation: {annee: 2018, texte: "Loi n° 2017-1836 du 30 décembre 2017, article 15"}
     nom: Conseil de la protection sociale des travailleurs indépendants (CPSTI)
     operateur: cnav
@@ -365,54 +386,67 @@ gestionnaires:
   # Professions libérales
   # ---------------------------------------------------------------------------
   cnavpl:
+    drees: [cnavpl]
     creation: {annee: 1948, texte: "Loi n° 48-101 du 17 janvier 1948"}
     nom: Caisse nationale d'assurance vieillesse des professions libérales (CNAVPL)
     note: Ses dix sections professionnelles gèrent pour elle le régime de base.
   carmf:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des médecins"}
     nom: Caisse autonome de retraite des médecins de France (CARMF)
   carcdsf:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des chirurgiens-dentistes ; celle des sages-femmes s'y fond au 1er janvier 2009 (décret n° 2008-1421 du 19 décembre 2008)"}
     nom: Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)
   cavp:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des pharmaciens"}
     nom: Caisse d'assurance vieillesse des pharmaciens (CAVP)
   carpimko:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des auxiliaires médicaux"}
     nom: >-
       Caisse autonome de retraite et de prévoyance des infirmiers,
       masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et
       orthoptistes (CARPIMKO)
   carpv:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des vétérinaires"}
     nom: Caisse autonome de retraite et de prévoyance des vétérinaires (CARPV)
   cavamac:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des agents généraux d'assurance"}
     nom: >-
       Caisse d'allocation vieillesse des agents généraux et des mandataires
       non salariés de l'assurance et de la capitalisation (CAVAMAC)
   cavec:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des experts-comptables"}
     nom: >-
       Caisse d'assurance vieillesse des experts-comptables et des
       commissaires aux comptes (CAVEC)
   cavom:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des officiers ministériels, officiers publics et compagnies judiciaires"}
     nom: >-
       Caisse d'assurance vieillesse des officiers ministériels, officiers
       publics et des compagnies judiciaires (CAVOM)
   cipav:
+    section_cnavpl: true
     creation: {annee: 1978, texte: "Décret n° 77-1324 du 22 novembre 1977 portant fusion de sections professionnelles : la Cipav, née de la fusion des sections des architectes et des ingénieurs et techniciens, instituées par l'article 3 du décret n° 48-1179 du 19 juillet 1948, commence ses opérations le 1er janvier 1978 (CNAVPL, recueil statistique 2025)"}
     nom: Caisse interprofessionnelle de prévoyance et d'assurance vieillesse (Cipav)
   cprn:
+    section_cnavpl: true
     creation: {annee: 1948, texte: "Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des notaires"}
     nom: Caisse de prévoyance et de retraite des notaires (CPRN)
   crea:
+    section_cnavpl: true
     creation: {annee: 1977, texte: "Arrêté du 4 juillet 1977 approuvant les statuts de la section des artistes et des musiciens, nommée Caisse de retraite de l'enseignement et des arts appliqués : née de la fusion des sections des artistes (CAVAR) et des musiciens (CAVMU), elle commence ses opérations le 1er janvier 1977 (CNAVPL, recueil statistique 2025)"}
     fin: {annee: 2004, texte: "Décret n° 2004-461 du 27 mai 2004, article 13, VIII : ses affiliés passent à la Cipav au 1er janvier 2004"}
     nom: >-
       Caisse de retraite de l'enseignement, des arts appliqués, du sport et
       du tourisme (CREA)
   cnbf:
+    drees: [cnbf]
     creation: {annee: 1948, texte: "Loi n° 48-50 du 12 janvier 1948"}
     nom: Caisse nationale des barreaux français (CNBF)

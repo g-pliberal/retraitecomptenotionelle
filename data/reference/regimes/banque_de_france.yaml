@@ -14,22 +14,22 @@ fermeture: 2023
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
+population: Les agents de la Banque de France embauchés avant septembre 2023.
+notes: >-
   Agents titulaires de la Banque de France recrutés avant le 1er septembre
-  2023 (loi n° 2023-270, art. 1er II, JORFARTI000047445082 ; décret
-  n° 2007-262, art. 1er, LEGIARTI000047909408) ; 2007 est l'année de la
-  réforme du règlement, non d'une fermeture.
+  2023 (loi n° 2023-270, art. 1er II, JORFARTI000047445082 ; décret n°
+  2007-262, art. 1er, LEGIARTI000047909408) ; 2007 est l'année de la réforme
+  du règlement, non d'une fermeture.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 70
   gestionnaire: banque_de_france
-  population: Agents titulaires recrutés avant le 1er septembre 2023
   couverture: modelise
   statuts: [agent_banque_de_france]
   textes:
-    - {reference: "décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France, article 1er (« s'applique aux agents titulaires recrutés avant le 1er septembre 2023 »)", id: LEGIARTI000047909408}
-    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er II (fermeture aux agents recrutés à compter du 1er septembre 2023)", id: JORFARTI000047445082}
+    - {reference: "décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France, article 1er (« s'applique aux agents titulaires recrutés avant le 1er septembre 2023 »)", id: LEGIARTI000047909408, fiche: "décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France"}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er II (fermeture aux agents recrutés à compter du 1er septembre 2023)", id: JORFARTI000047445082, fiche: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023"}
     - {reference: "code de la sécurité sociale, R. 711-1 9°", id: LEGIARTI000048031379}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2007-262, annexe, article 35 IV (LEGIARTI000047909725) :
@@ -525,7 +525,6 @@ caisse:
   famille: special
   court: Banque de France
   gere_par: sa caisse
-  pour: Les agents de la Banque de France embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres de service.
   calcul: >-
@@ -534,6 +533,4 @@ caisse:
   decide: La Banque de France et le gouvernement.
   fait: >-
     {reserves_md} milliards de réserves : {ans_de_reserves} ans de pensions.
-  textes:
-    - {reference: "décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France", id: JORFTEXT000000244150}
-    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}
+  chiffres: {suivi: cor, tete: [CCSS, DREES], reserves: [banque_de_france]}

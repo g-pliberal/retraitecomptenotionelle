@@ -13,32 +13,34 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Sages-femmes libérales conventionnées, affiliées à la CARCDSF depuis 2009
-  (à la CARSAF avant). Facultatif depuis le décret n° 62-793 du 13 juillet
-  1962, obligatoire depuis le 1er janvier 1984 (décret n° 84-254), réformé
-  par le décret n° 2011-2002 du 28 décembre 2011 : un forfait, sans
-  ajustement sur le revenu, qui ouvre dix-huit points par an, dont
-  l'assurance maladie paie les deux tiers ; la fiche porte la part de la
-  sage-femme, et `part_assurance_maladie_forfait` celle des caisses, que
-  le compte notionnel reçoit comme une part patronale. ÂGES : le taux plein
-  à 67 ans, ou à l'âge légal avec la durée ; avant, une minoration de 1,25 %
-  par trimestre « dans la limite de douze trimestres » ; 10 % de plus pour
-  trois enfants (guide de l'assurance vieillesse des professions libérales,
-  CNAVPL, 2025, p. 90-91). La fiche suit, pour les âges, celle des
-  chirurgiens-dentistes, et les présume à toutes les années. Le règlement
-  de la section approuvé par l'arrêté du 10 juillet 2026 n'est pas lu.
+  Les sages-femmes libérales conventionnées, en plus de leur base et de leur
+  complémentaire.
+notes: >-
+  Sages-femmes libérales conventionnées, affiliées à la CARCDSF depuis 2009 (à
+  la CARSAF avant). Facultatif depuis le décret n° 62-793 du 13 juillet 1962,
+  obligatoire depuis le 1er janvier 1984 (décret n° 84-254), réformé par le
+  décret n° 2011-2002 du 28 décembre 2011 : un forfait, sans ajustement sur le
+  revenu, qui ouvre dix-huit points par an, dont l'assurance maladie paie les
+  deux tiers ; la fiche porte la part de la sage-femme, et
+  `part_assurance_maladie_forfait` celle des caisses, que le compte notionnel
+  reçoit comme une part patronale. ÂGES : le taux plein à 67 ans, ou à l'âge
+  légal avec la durée ; avant, une minoration de 1,25 % par trimestre « dans
+  la limite de douze trimestres » ; 10 % de plus pour trois enfants (guide de
+  l'assurance vieillesse des professions libérales, CNAVPL, 2025, p. 90-91).
+  La fiche suit, pour les âges, celle des chirurgiens-dentistes, et les
+  présume à toutes les années. Le règlement de la section approuvé par
+  l'arrêté du 10 juillet 2026 n'est pas lu.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 215
   gestionnaire: carcdsf
   nom: Prestations complémentaires de vieillesse des sages-femmes conventionnées (PCV, ex-ASV)
-  population: Sages-femmes conventionnées
   couverture: partiel
   statuts: [sage_femme]
   textes:
-    - {reference: "décret n° 84-254 du 5 avril 1984 rendant obligatoire le régime de prestations supplémentaires de vieillesse des sages-femmes conventionnées, article 3 (dix-huit points par année de cotisations)", id: LEGIARTI000025077318}
-    - {reference: "décret n° 2011-2002 du 28 décembre 2011, articles 1er et 2 (forfait, valeur de service)", id: LEGIARTI000052567982}
+    - {reference: "décret n° 84-254 du 5 avril 1984 rendant obligatoire le régime de prestations supplémentaires de vieillesse des sages-femmes conventionnées, article 3 (dix-huit points par année de cotisations)", id: LEGIARTI000025077318, fiche: "décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année"}
+    - {reference: "décret n° 2011-2002 du 28 décembre 2011, articles 1er et 2 (forfait, valeur de service)", id: LEGIARTI000055271410, fiche: "décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service"}
   manque: >-
     Le forfait d'avant 2008, une fois et demie le forfait d'accouchement
     simple (D. 645-2), que le dépôt ne chiffre pas : la fiche présume les
@@ -238,9 +240,6 @@ caisse:
   court: PCV des sages-femmes
   nom: Le troisième étage des sages-femmes conventionnées (PCV, CARCDSF)
   gere_par: CARCDSF
-  pour: >-
-    Les sages-femmes libérales conventionnées, en plus de leur base et de
-    leur complémentaire.
   mode: points
   droits: >-
     Dix-huit points par an pour un forfait de 780 €, dont {regle.cotisation.1.cotisation_forfaitaire_euros} € à la charge
@@ -265,6 +264,3 @@ caisse:
     Avant 2008, la cotisation et la valeur du point sont estimées ; le partage de
     la cotisation avec l'assurance maladie est celui de 2025, supposé le même
     chaque année.
-  textes:
-    - {reference: "décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année", id: LEGIARTI000025077318}
-    - {reference: "décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service", id: LEGIARTI000052567982}

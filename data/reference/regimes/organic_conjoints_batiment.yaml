@@ -14,6 +14,9 @@ extinction: 2004
 succede_a: []
 integre_dans: nric
 population: >-
+  Industriels et commerçants affiliés de 1973 à 2003, et leurs conjoints
+  coexistants ou survivants
+notes: >-
   Les industriels et commerçants affiliés à l'Organic de 1973 à 2003, mariés
   ou non : une cotisation additionnelle à leur cotisation de base, sur deux
   tranches jusqu'au plafond, finance une majoration de LEUR pension de base
@@ -27,16 +30,13 @@ inventaire:
   rang: 60
   gestionnaire: organic
   nom: Régime complémentaire des conjoints des industriels et commerçants (Organic, 1973-2003)
-  population: >-
-    Industriels et commerçants affiliés de 1973 à 2003, et leurs conjoints
-    coexistants ou survivants
   couverture: partiel
   statuts: [commercant, gerant_debit_tabac, micro_entrepreneur]
   textes:
     - {reference: "décret n° 75-455 du 5 juin 1975 (régime transitoire, à compter du 1er janvier 1973 ; forfait de 50 F en 1973 et 1974, 0,50 % et 1,82 % ensuite), annulé par le Conseil d'État le 22 juillet 1977", id: JORFTEXT000000513294}
     - {reference: "arrêté du 12 janvier 1976 approuvant le règlement du régime (majoration de 50 %, réversion à 75 %)", id: JORFTEXT000000835726}
     - {reference: "décret n° 76-1230 du 21 décembre 1976 (exonération du pensionné seul au 1er janvier 1977)", id: JORFTEXT000000307558}
-    - {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, p. 1782-1783 (régime transitoire prolongé à 1977)"}
+    - {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, p. 1782-1783 (régime transitoire prolongé à 1977)", id: null}
     - {reference: "décret n° 78-206 du 21 février 1978, art. 1er à 8 (régime définitif au 1er janvier 1978 ; 0,50 % et 1,82 %)", id: LEGIARTI000006766006}
     - {reference: "code de la sécurité sociale, D. 635-32 à D. 635-38 (codification de 1985) ; D. 635-36 : 0,50 % et 1,82 % (1985-1997), 1,5 % et 3,5 % (1998), 2,5 % et 3,95 % (1999-2003)", id: LEGIARTI000006738054}
     - {reference: "arrêté du 29 décembre 1998 portant approbation du règlement du régime (majoration de 25 à 50 %, réversion à 75 %)", id: LEGIARTI000006791563}

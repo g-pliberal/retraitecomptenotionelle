@@ -2,14 +2,17 @@ code: crcgmf
 nom: Régime de retraite du personnel sédentaire de la Compagnie générale maritime et financière (CRCGMF)
 famille: special
 population: >-
+  Le personnel à terre de la Transat et des Messageries maritimes ; les
+  navigants relèvent de l'ENIM.
+notes: >-
   Personnel sédentaire — à terre — des sociétés du groupe de la Compagnie
-  générale maritime et financière qui relevait des statuts du personnel de
-  la Compagnie générale transatlantique et de la Compagnie des messageries
+  générale maritime et financière qui relevait des statuts du personnel de la
+  Compagnie générale transatlantique et de la Compagnie des messageries
   maritimes, les navigants relevant de l'ENIM : caisse autorisée comme
-  institution du titre III du livre VII du code de la sécurité sociale
-  (arrêté du 30 novembre 1990), puis comme institution de retraite
-  supplémentaire du titre IV du livre IX (arrêté du 10 avril 1995), gérée
-  par la Caisse des dépôts.
+  institution du titre III du livre VII du code de la sécurité sociale (arrêté
+  du 30 novembre 1990), puis comme institution de retraite supplémentaire du
+  titre IV du livre IX (arrêté du 10 avril 1995), gérée par la Caisse des
+  dépôts.
 creation: null
 fermeture: null
 extinction: null
@@ -19,12 +22,11 @@ inventaire:
   section: speciaux
   rang: 260
   gestionnaire: crcgmf
-  population: Personnel à terre de la Transat et des Messageries maritimes
   couverture: hors_champ
   statuts: []
   textes:
     - {reference: "arrêté du 30 novembre 1990 approuvant la modification des statuts de la caisse de retraites du personnel sédentaire des sociétés du groupe de la CGMF (institution du titre III du livre VII du code de la sécurité sociale)", id: JORFTEXT000000526848}
-    - {reference: "arrêté du 10 avril 1995 approuvant les modifications des statuts et du règlement de la caisse, institution de retraite supplémentaire du titre IV du livre IX", id: JORFARTI000002170505}
+    - {reference: "arrêté du 10 avril 1995 approuvant les modifications des statuts et du règlement de la caisse, institution de retraite supplémentaire du titre IV du livre IX", id: JORFARTI000002170505, fiche: "arrêté du 10 avril 1995 : les statuts et le règlement de la caisse"}
     - {reference: "Caisse des dépôts, page « CRCGMF » (institution de retraite supplémentaire instituée par l'arrêté du 10 avril 1995), hors JORF", id: null}
   raison_hors_champ: >-
     Une retraite d'entreprise, devenue supplémentaire : la caisse est une
@@ -40,9 +42,6 @@ caisse:
   famille: special
   role: ferme
   court: Transat et Messageries, à terre
-  pour: >-
-    Le personnel à terre de la Transat et des Messageries maritimes ; les
-    navigants relèvent de l'ENIM.
   mode: rentes
   droits: Des années de service dans les compagnies, sous leurs anciens statuts.
   calcul: >-
@@ -59,5 +58,3 @@ caisse:
   simulateur: >-
     C'est une retraite d'entreprise, et il ne calcule que les régimes
     obligatoires.
-  textes:
-    - {reference: "arrêté du 10 avril 1995 : les statuts et le règlement de la caisse", id: JORFARTI000002170505}

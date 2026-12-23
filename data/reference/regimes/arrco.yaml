@@ -10,15 +10,15 @@ fermeture: 2018
 extinction: 2018
 succede_a: [unirs]
 integre_dans: agirc_arrco
-population: >-
-  Tous les salariés du privé (non-cadres pour la totalité du salaire,
-  cadres pour la tranche sous plafond).
+population: Salariés du secteur privé, tranche 1
+notes: >-
+  Tous les salariés du privé (non-cadres pour la totalité du salaire, cadres
+  pour la tranche sous plafond).
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 30
   gestionnaire: arrco
-  population: Salariés du secteur privé, tranche 1
   couverture: partiel
   statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole, personnel_navigant,
             mineur, agent_seita, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif,

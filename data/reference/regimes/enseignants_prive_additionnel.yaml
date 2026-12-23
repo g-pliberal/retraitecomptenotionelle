@@ -12,23 +12,25 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les maîtres de l'enseignement privé sous contrat, payés par l'État, en plus
+  du régime général et de l'Agirc-Arrco, depuis 2005.
+notes: >-
   Maîtres et documentalistes des établissements d'enseignement privés sous
-  contrat, rémunérés par l'État (L. 914-1 du code de l'éducation, L. 813-8
-  du code rural) : salariés de droit privé affiliés au régime général et à
-  l'Agirc-Arrco, la loi n° 2005-5 du 5 janvier 2005 leur ajoute cet étage
-  pour rapprocher leur pension de celle des enseignants publics.
+  contrat, rémunérés par l'État (L. 914-1 du code de l'éducation, L. 813-8 du
+  code rural) : salariés de droit privé affiliés au régime général et à
+  l'Agirc-Arrco, la loi n° 2005-5 du 5 janvier 2005 leur ajoute cet étage pour
+  rapprocher leur pension de celle des enseignants publics.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 200
   gestionnaire: apc
   nom: Régime additionnel de retraite des enseignants du privé sous contrat
-  population: Maîtres de l'enseignement privé sous contrat
   couverture: modelise
   statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
   textes:
     - {reference: "loi n° 2005-5 du 5 janvier 2005 relative à la situation des maîtres des établissements d'enseignement privés sous contrat", id: null}
-    - {reference: "décret n° 2005-1233 du 30 septembre 2005 relatif au régime additionnel de retraite des personnels enseignants", id: LEGITEXT000006052499}
+    - {reference: "décret n° 2005-1233 du 30 septembre 2005 relatif au régime additionnel de retraite des personnels enseignants", id: LEGITEXT000006052499, fiche: "décret n° 2005-1233 du 30 septembre 2005 : le régime additionnel"}
     - {reference: "décret n° 2005-1233, article 2 (assiette) et article 7 (fraction des pensions de base et complémentaire)", id: LEGIARTI000027090124}
     - {reference: "arrêté du 28 juillet 2006 pris pour l'application du décret n° 2005-1233, article 1 (taux de 0,75 %, 1 %, puis 1,5 % patronal et salarial)", id: LEGIARTI000049688551}
 structure:
@@ -219,9 +221,6 @@ caisse:
   famille: prive
   court: Maîtres du privé, additionnel
   nom: Le régime additionnel des maîtres du privé sous contrat
-  pour: >-
-    Les maîtres de l'enseignement privé sous contrat, payés par l'État, en
-    plus du régime général et de l'Agirc-Arrco, depuis 2005.
   mode: points
   droits: >-
     Des points, achetés par une cotisation que l'État et le maître paient à
@@ -235,5 +234,3 @@ caisse:
     régime ni le ministère ne publient.
   decide: Le gouvernement, par décret et arrêté, sous la loi de 2005.
   fait: Un étage de plus, propre aux maîtres du privé, depuis la loi de 2005.
-  textes:
-    - {reference: "décret n° 2005-1233 du 30 septembre 2005 : le régime additionnel", id: LEGITEXT000006052499}

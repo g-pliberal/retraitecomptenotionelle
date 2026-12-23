@@ -12,23 +12,28 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les salariés de Polynésie française, sur leur salaire sous le plafond de la
+  tranche A, 269 000 F CFP par mois en 2026 : la Polynésie a son propre
+  régime, à la place du régime général.
+notes: >-
   Salariés de Polynésie française, affiliés à la Caisse de prévoyance sociale
   depuis 1968 (régime général des salariés) : de 1968 à 1986, une pension en
   points, 1,7 % par année du salaire plafonné ; depuis 1987, en annuités, 70 %
-  d'un salaire de référence pour 35 années, 38 depuis 2023, au prorata en deçà.
-  La tranche B, en points, est une fiche à part. Taux et plafond de chaque
-  année, lus aux arrêtés.
+  d'un salaire de référence pour 35 années, 38 depuis 2023, au prorata en
+  deçà. La tranche B, en points, est une fiche à part. Taux et plafond de
+  chaque année, lus aux arrêtés.
 hors_repartition: false
 inventaire:
   section: prive_base
   rang: 90
   gestionnaire: cps_polynesie
   nom: Régime de retraite des travailleurs salariés de Polynésie française (CPS)
-  population: Salariés de Polynésie française
   couverture: partiel
   statuts: [salarie_polynesie]
   textes:
-    - {reference: "délibération n° 67-110 du 24 août 1967 instituant un régime de retraite des travailleurs salariés (JOPF n° 26 N du 30 septembre 1967, p. 598) ; délibération n° 87-11 AT du 29 janvier 1987 portant institution d'un régime de retraite des travailleurs salariés de la Polynésie française, et ses rédactions jusqu'à la loi du pays n° 2019-6 du 1er février 2019 ; arrêté n° 993 CM du 20 juin 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
+    - {reference: "délibération n° 67-110 du 24 août 1967 instituant un régime de retraite des travailleurs salariés (JOPF n° 26 N du 30 septembre 1967, p. 598) — lue sur LexPol le 24 novembre 2026 (hors JORF)", id: null, fiche: "délibération n° 67-110 du 24 août 1967 : la création du régime de retraite des salariés"}
+    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814, fiche: true}
+    - {reference: "délibération n° 87-11 AT du 29 janvier 1987 portant institution d'un régime de retraite des travailleurs salariés de la Polynésie française, et ses rédactions jusqu'à la loi du pays n° 2019-6 du 1er février 2019 ; arrêté n° 993 CM du 20 juin 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null, fiche: "délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)"}
     - {reference: "lois du pays n° 2012-22 du 16 novembre 2012 et n° 2013-26 du 9 décembre 2013 ; arrêtés n° 1434 CM du 24 septembre 2012, n° 558 CM et n° 559 CM du 2 avril 2014 ; arrêtés annuels des taux et plafonds de 1961 à 2025 (cps_polynesie_cotisations.csv) — lus sur LexPol le 24 novembre 2026", id: null}
     - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française » et fiche de cotisations 2026, lues le 16 octobre 2026", id: null}
   manque: >-
@@ -783,10 +788,6 @@ caisse:
   court: Salariés de Polynésie
   nom: La retraite des salariés de Polynésie française, tranche A (CPS)
   gere_par: CPS
-  pour: >-
-    Les salariés de Polynésie française, sur leur salaire sous le plafond de
-    la tranche A, 269 000 F CFP par mois en 2026 : la Polynésie a son propre
-    régime, à la place du régime général.
   mode: annuités
   droits: >-
     Des années d'assurance : trente-huit années pleines donnent le taux entier
@@ -808,7 +809,4 @@ caisse:
   simulateur: >-
     Il prend le salaire des dix meilleures années, au lieu des 180 meilleurs mois.
     Le départ anticipé dès 57 ans n'y est pas.
-  textes:
-    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814}
-    - {reference: "délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)", id: null}
-    - {reference: "délibération n° 67-110 du 24 août 1967 : la création du régime de retraite des salariés", id: null}
+  chiffres: {suivi: caisse}

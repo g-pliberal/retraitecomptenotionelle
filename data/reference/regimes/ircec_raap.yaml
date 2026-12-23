@@ -12,23 +12,26 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Artistes-auteurs : écrivains, illustrateurs, photographes, auteurs de
-  bande dessinée, traducteurs. Complémentaire obligatoire au-dessus du
-  RÉGIME GÉNÉRAL, auquel les artistes-auteurs sont affiliés pour leur
-  retraite de base — ce n'est donc pas un régime de base.
+  Écrivains, illustrateurs, graphistes, photographes, compositeurs,
+  traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques
+  en 2025.
+notes: >-
+  Artistes-auteurs : écrivains, illustrateurs, photographes, auteurs de bande
+  dessinée, traducteurs. Complémentaire obligatoire au-dessus du RÉGIME
+  GÉNÉRAL, auquel les artistes-auteurs sont affiliés pour leur retraite de
+  base — ce n'est donc pas un régime de base.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 150
   gestionnaire: ircec
   nom: Régime des artistes-auteurs professionnels (IRCEC)
-  population: Artistes-auteurs
   couverture: partiel
   statuts: [artiste_auteur,
             auteur_dramatique, auteur_lyrique]
   textes:
-    - {reference: "décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse complémentaire commun aux artistes", id: LEGIARTI000006781618}
-    - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", id: LEGIARTI000028255012}
+    - {reference: "décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse complémentaire commun aux artistes", id: LEGIARTI000025102749, fiche: "décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs"}
+    - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", id: LEGIARTI000028255012, fiche: true}
     - {reference: "décret n° 62-420, article 2, rédaction du 1er janvier 1981 : cinq classes, classe spéciale d'office à défaut d'option", id: LEGIARTI000006781619}
   manque: >-
     De 1981 à 2015 la cotisation est la classe spéciale d'office, six points
@@ -289,10 +292,6 @@ caisse:
     au privé parce que leur retraite de base est au régime général
   court: Artistes-auteurs
   nom: La complémentaire des artistes-auteurs (RAAP, IRCEC)
-  pour: >-
-    Écrivains, illustrateurs, graphistes, photographes, compositeurs,
-    traducteurs : en plus du régime général, dès 10 692 € de revenus
-    artistiques en 2025.
   mode: points
   droits: Des points, achetés par une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % des revenus artistiques.
   calcul: >-
@@ -311,6 +310,4 @@ caisse:
   simulateur: >-
     Avant 2016, il compte la cotisation la plus basse, six points par an. La
     baisse pour départ avant l'âge est supposée avant 2014.
-  textes:
-    - {reference: "décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs", id: LEGIARTI000006781618}
-    - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", id: LEGIARTI000028255012}
+  chiffres: {suivi: caisse}

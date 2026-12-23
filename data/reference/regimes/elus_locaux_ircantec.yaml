@@ -1,7 +1,9 @@
 code: elus_locaux_ircantec
 nom: Affiliation des élus locaux à l'Ircantec
 famille: complementaire_prive
-population: Maires, adjoints et élus indemnisés
+population: >-
+  Les maires, adjoints et autres élus locaux qui touchent une indemnité de
+  fonction.
 creation: 1973
 fermeture: null
 extinction: null
@@ -15,9 +17,9 @@ inventaire:
   statuts: [elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite]
   textes:
     - {reference: "loi n° 72-1201 du 23 décembre 1972 portant affiliation des maires et adjoints au régime de retraite complémentaire des agents non titulaires, article 1", id: LEGIARTI000006338235}
-    - {reference: "code général des collectivités territoriales, L. 2123-28 (affiliation des élus indemnisés à l'Ircantec)", id: LEGIARTI000006390053}
+    - {reference: "code général des collectivités territoriales, L. 2123-28 (affiliation des élus indemnisés à l'Ircantec)", id: LEGIARTI000006390053, fiche: "code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec"}
     - {reference: "loi n° 92-108 du 3 février 1992 relative aux conditions d'exercice des mandats locaux, titre IV, appliqué depuis le 30 mars 1992 (article 41)", id: JORFTEXT000000357195}
-    - {reference: "code de la sécurité sociale, L. 382-31 (affiliation des élus au régime général, au-dessus de la moitié du plafond ou sur demande)", id: LEGIARTI000048697317}
+    - {reference: "code de la sécurité sociale, L. 382-31 (affiliation des élus au régime général, au-dessus de la moitié du plafond ou sur demande)", id: LEGIARTI000048697317, fiche: "code de la sécurité sociale, L. 382-31 : le régime général des élus"}
     - {reference: "code de la sécurité sociale, D. 382-34 (la moitié du plafond)", id: LEGIARTI000027364746}
   manque: >-
     Trois statuts suivent la fiche `elus_locaux_affiliation` : `elu_local`,
@@ -42,9 +44,6 @@ caisse:
   court: Élus locaux
   nom: La retraite des élus locaux à l'Ircantec
   gere_par: Ircantec
-  pour: >-
-    Les maires, adjoints et autres élus locaux qui touchent une indemnité de
-    fonction.
   mode: points
   droits: >-
     Des points de l'Ircantec, sur l'indemnité ; au-dessus de la moitié du
@@ -69,6 +68,3 @@ caisse:
   simulateur: >-
     La pension de l'élu est calculée à l'Ircantec et, selon son indemnité, au
     régime général. L'affiliation sur demande, ouverte en 2023, n'y est pas.
-  textes:
-    - {reference: "code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec", id: LEGIARTI000006390053}
-    - {reference: "code de la sécurité sociale, L. 382-31 : le régime général des élus", id: LEGIARTI000048697317}

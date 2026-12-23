@@ -2340,18 +2340,20 @@ FICHIERS_HORS_REGIMES = ("inventaire.yaml", "pivots.yaml",
 
 
 #: Les champs du bloc ``inventaire`` d'un fichier de régime (``_schema.yaml``).
-CHAMPS_DE_L_INVENTAIRE = ("section", "rang", "nom", "population", "gestionnaire",
+CHAMPS_DE_L_INVENTAIRE = ("section", "rang", "nom", "gestionnaire",
                           "couverture", "statuts", "textes", "manque", "raison_hors_champ")
 
 #: Les champs du bloc ``caisse`` d'un fichier de régime : la bulle de la page
 #: « Les régimes de retraite », que le calcul ne lit pas (action 196, décision du
 #: propriétaire du 7 décembre 2026). ``ident`` est l'adresse de la fiche sur la
-#: page, ``rang`` sa place, de dix en dix ; ``textes``, ceux qu'elle cite.
+#: page, ``rang`` sa place, de dix en dix ; ``chiffres``, où lire ses effectifs.
+#: Qui elle couvre est la ``population`` du régime ; ses textes, ceux de la ligne
+#: d'inventaire qui portent ``fiche``.
 CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "raison_de_la_famille",
-                       "role", "court", "nom", "gere_par", "pour",
+                       "role", "court", "nom", "gere_par",
                        "mode", "droits", "calcul", "argent", "reserves",
                        "cotisants_manquent", "effectifs_manquent", "decide", "fait",
-                       "sans_rapport", "simulateur", "exemple", "textes", "relue")
+                       "sans_rapport", "simulateur", "exemple", "chiffres", "relue")
 
 #: Ce qu'est une fiche du site qui ne compte pas comme un régime en cours
 #: (``caisse.role``, décrit dans ``_schema.yaml``) ; sans ce champ, un régime.
@@ -3235,7 +3237,7 @@ class CatalogueRegimes:
             extinction=None if fiche.get("extinction") is None else int(fiche["extinction"]),
             succede_a=tuple(fiche.get("succede_a") or ()),
             integre_dans=fiche.get("integre_dans"),
-            population=(fiche.get("population") or "").strip(),
+            population=" ".join((fiche.get("population") or "").split()),
             hors_repartition=bool(fiche.get("hors_repartition", False)),
             **blocs,
             duree_reprise_par=tuple(fiche.get("duree_reprise_par") or ()),
@@ -3383,6 +3385,13 @@ class Gestionnaire:
     #: pour d'autres (la Caisse des dépôts), une fédération d'institutions
     #: (l'Agirc, l'Arrco), un employeur qui sert lui-même les pensions.
     nature: str = "caisse"
+    #: Ses codes dans ``effectifs_retraites.csv``, l'enquête annuelle de la
+    #: DREES auprès des caisses ; vide, elle ne le publie pas.
+    drees: tuple[str, ...] = ()
+    #: Vrai pour une section de la CNAVPL (et la CREA), que la DREES ne compte
+    #: pas à part et que son recueil statistique dénombre, sous le même code
+    #: (``effectifs_sections_cnavpl.csv``).
+    section_cnavpl: bool = False
 
 
 #: Les natures d'organisme ; la page des caisses les nomme (`pages.js`).
@@ -3415,7 +3424,7 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
     organismes: dict[str, Gestionnaire] = {}
     for code, champs in (charger_yaml(chemin).get("gestionnaires") or {}).items():
         inconnus = set(champs) - {"nom", "operateur", "collectif", "note", "creation", "fin",
-                                  "dates_de_ses_regimes", "nature"}
+                                  "dates_de_ses_regimes", "nature", "drees", "section_cnavpl"}
         if inconnus:
             raise ValueError(f"{chemin.name} / {code} : champs inconnus {sorted(inconnus)}")
         organismes[str(code)] = Gestionnaire(
@@ -3428,6 +3437,8 @@ def charger_gestionnaires(racine: Path) -> dict[str, Gestionnaire]:
             fin=_date_d_organisme(chemin, code, champs.get("fin")),
             dates_de_ses_regimes=" ".join(str(champs.get("dates_de_ses_regimes") or "").split()),
             nature=_nature(chemin, code, champs),
+            drees=tuple(champs.get("drees") or ()),
+            section_cnavpl=bool(champs.get("section_cnavpl", False)),
         )
     return organismes
 
@@ -3509,9 +3520,9 @@ def lignes_d_inventaire(racine: Path) -> list[tuple[str, dict]]:
 
     C'est la vue que ``scripts/construire_inventaire.py`` écrit dans
     ``inventaire.yaml`` : section par section, dans l'ordre des rangs. Le nom
-    et la population sont ceux de la ligne quand elle les raccourcit, ceux du
-    régime sinon ; la famille, les dates et la lignée sont toujours ceux du
-    régime, qui ne les écrit qu'une fois.
+    est celui de la ligne quand elle le raccourcit, celui du régime sinon ; la
+    population, la famille, les dates et la lignée sont toujours ceux du régime,
+    qui ne les écrit qu'une fois.
     """
     sections = list(sections_d_inventaire(racine))
     places: dict[tuple[int, int], str] = {}
@@ -3533,7 +3544,7 @@ def lignes_d_inventaire(racine: Path) -> list[tuple[str, dict]]:
             "code": fiche["code"],
             "nom": bloc.get("nom", fiche.get("nom")),
             "famille": fiche.get("famille"),
-            "population": bloc.get("population", fiche.get("population")),
+            "population": fiche.get("population"),
         }
         for champ in ("creation", "fermeture", "extinction", "succede_a", "integre_dans"):
             ligne[champ] = fiche.get(champ)
@@ -3541,6 +3552,10 @@ def lignes_d_inventaire(racine: Path) -> list[tuple[str, dict]]:
                       "raison_hors_champ"):
             if champ in bloc:
                 ligne[champ] = bloc[champ]
+        if "textes" in ligne:
+            # `fiche` ne regarde que la page du site.
+            ligne["textes"] = [{cle: texte[cle] for cle in ("reference", "id") if cle in texte}
+                               for texte in ligne["textes"]]
         lignes.append((place, bloc["section"], ligne))
     return [(section, ligne) for _, section, ligne in sorted(lignes, key=lambda l: l[0])]
 

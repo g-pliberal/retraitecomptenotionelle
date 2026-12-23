@@ -11,21 +11,25 @@ extinction: null
 succede_a: [rco_artisans, nric]
 integre_dans: null
 population: >-
-  Artisans, commerçants et industriels. Fusion au 1er janvier 2013 du
-  régime complémentaire obligatoire des artisans et du nouveau régime
-  complémentaire des industriels et commerçants.
+  Artisans et commerçants : leur deuxième étage. Leur base est l'Assurance
+  retraite.
+notes: >-
+  Artisans, commerçants et industriels. Fusion au 1er janvier 2013 du régime
+  complémentaire obligatoire des artisans et du nouveau régime complémentaire
+  des industriels et commerçants.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 70
   gestionnaire: cpsti
-  population: Artisans, industriels et commerçants
   couverture: modelise
   statuts: [artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
             gerant_debit_tabac, micro_entrepreneur,
             liberal_non_reglemente]
   textes:
-    - {reference: "arrêté du 9 février 2012 portant approbation du règlement du régime complémentaire obligatoire d'assurance vieillesse des indépendants", id: LEGIARTI000025397326}
+    - {reference: "code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants", id: LEGIARTI000037062054, fiche: true}
+    - {reference: "code de la sécurité sociale, L. 612-1 : le rôle du CPSTI", id: LEGIARTI000036391010, fiche: true}
+    - {reference: "arrêté du 9 février 2012 portant approbation du règlement du régime complémentaire obligatoire d'assurance vieillesse des indépendants", id: LEGIARTI000049779679, fiche: "arrêté du 9 février 2012 : le règlement du régime complémentaire des indépendants"}
 structure:
   type_calcul: points
 liquidation:
@@ -134,9 +138,6 @@ caisse:
   famille: independant
   court: RCI
   nom: La complémentaire des indépendants (RCI)
-  pour: >-
-    Artisans et commerçants : leur deuxième étage. Leur base est l'Assurance
-    retraite.
   mode: points
   droits: Les cotisations, prélevées par l'Urssaf, achètent des points.
   calcul: Pension annuelle = vos points × la valeur du point.
@@ -146,7 +147,7 @@ caisse:
   fait: >-
     {ans_de_reserves} ans de pensions en réserve : l'une des caisses les mieux
     dotées.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants", id: LEGIARTI000037062054}
-    - {reference: "code de la sécurité sociale, L. 612-1 : le rôle du CPSTI", id: LEGIARTI000036391010}
-    - {reference: "arrêté du 9 février 2012 : le règlement du régime complémentaire des indépendants", id: LEGIARTI000025397326}
+  # Le COR donne des cotisants pour 2023, mais sa fiche écrit qu'ils
+  # « s'élèveraient » à 1,7 million, et leur hausse, 2,2 %, est celle de ses
+  # projections de 2024 et 2025 : son observé s'arrête à 2022.
+  chiffres: {suivi: cor, code: rci_complementaire, tete: [CCSS, DREES], reserves: [rci_complementaire], observe_par_le_cor: 2022}

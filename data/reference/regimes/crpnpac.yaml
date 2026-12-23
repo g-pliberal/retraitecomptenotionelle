@@ -12,20 +12,23 @@ succede_a: []
 integre_dans: null
 hors_repartition: false
 population: >-
-  Pilotes, mécaniciens et personnel de cabine de l'aéronautique civile.
-  Régime spécial LÉGALEMENT OBLIGATOIRE qui s'ajoute au régime général et à
+  Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général et
+  de l'Agirc-Arrco, pas à leur place.
+notes: >-
+  Pilotes, mécaniciens et personnel de cabine de l'aéronautique civile. Régime
+  spécial LÉGALEMENT OBLIGATOIRE qui s'ajoute au régime général et à
   l'Agirc-Arrco, et non un régime de base : un navigant cotise aux trois.
 inventaire:
   section: prive_complementaires
   rang: 130
   gestionnaire: crpn
-  population: Personnel navigant technique et commercial
   couverture: partiel
   statuts: [personnel_navigant]
   textes:
     - {reference: "code de l'aviation civile, R. 426-1 et suivants (abrogés au 1er novembre 2023)", id: null}
     - {reference: "code des transports, partie réglementaire, depuis le 1er novembre 2023", id: null}
-    - {reference: "décret n° 2011-1500 du 10 novembre 2011, article 26 (conditions de 2012 à 2020 à l'année d'effet, dispositif transitoire des nés avant 1971 depuis 2022)", id: LEGIARTI000044496248}
+    - {reference: "code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote", id: LEGIARTI000048325102, fiche: true}
+    - {reference: "décret n° 2011-1500 du 10 novembre 2011, article 26 (conditions de 2012 à 2020 à l'année d'effet, dispositif transitoire des nés avant 1971 depuis 2022)", id: LEGIARTI000044496248, fiche: "décret n° 2011-1500 du 10 novembre 2011, article 26 : les conditions de départ, durcies par étapes"}
   manque: >-
     Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2021,
     que le conseil a fixés, ne sont pas publiés, et les périodes portent les
@@ -409,9 +412,6 @@ caisse:
   rang: 310
   famille: special
   court: Navigants de l'aviation
-  pour: >-
-    Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général
-    et de l'Agirc-Arrco, pas à leur place.
   mode: trimestres
   droits: Des annuités de vol.
   calcul: >-
@@ -427,6 +427,4 @@ caisse:
     sont pas ; le salaire est celui de toute la carrière, non des vingt-cinq
     meilleures années, et une partie des taux de cotisation est supposée.
   exemple: {debut: 25, age: 60}
-  textes:
-    - {reference: "code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote", id: LEGIARTI000048325102}
-    - {reference: "décret n° 2011-1500 du 10 novembre 2011, article 26 : les conditions de départ, durcies par étapes", id: LEGIARTI000044496248}
+  chiffres: {suivi: cor, tete: [CAISSE, CAISSE], reserves: [crpnpac]}

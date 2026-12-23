@@ -11,6 +11,8 @@ extinction: 2018
 succede_a: []
 integre_dans: agirc_arrco
 population: >-
+  Cadres des entreprises créées à compter du 1er janvier 1981, tranches B et C
+notes: >-
   Cadres des entreprises créées à compter du 1er janvier 1981, sur la part de
   rémunération au-dessus du plafond ; barème imposé aux nouvelles adhérentes,
   plus élevé que celui des entreprises déjà adhérentes jusqu'en 1995.
@@ -19,7 +21,6 @@ inventaire:
   section: prive_complementaires
   rang: 60
   gestionnaire: agirc
-  population: Cadres des entreprises créées à compter du 1er janvier 1981, tranches B et C
   couverture: modelise
   statuts: [salarie_prive_cadre_entreprise_recente]
   textes:

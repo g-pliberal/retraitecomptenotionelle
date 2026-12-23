@@ -10,20 +10,21 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Avocats. Régime en points, obligatoire, à trois classes de cotisation —
-  C1, C2 et C2+ — dont seule la première s'impose sans option.
+population: Tous les avocats, en plus de leur retraite de base, à la même caisse.
+notes: >-
+  Avocats. Régime en points, obligatoire, à trois classes de cotisation — C1,
+  C2 et C2+ — dont seule la première s'impose sans option.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 230
   gestionnaire: cnbf
   nom: Complémentaire des avocats (CNBF)
-  population: Avocats
   couverture: modelise
   statuts: [avocat]
   textes:
-    - {reference: "décret n° 79-316 du 19 avril 1979 (régime complémentaire des avocats)", id: null}
+    - {reference: "code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats", id: LEGIARTI000037057630, fiche: true}
+    - {reference: "décret n° 79-316 du 19 avril 1979 (régime complémentaire des avocats)", id: null, fiche: "décret n° 79-316 du 19 avril 1979 : le régime complémentaire des avocats"}
 structure:
   type_calcul: points
 liquidation:
@@ -527,7 +528,6 @@ caisse:
   famille: independant
   court: Avocats, complémentaire
   nom: La complémentaire des avocats (CNBF)
-  pour: Tous les avocats, en plus de leur retraite de base, à la même caisse.
   mode: points
   droits: >-
     Des points, achetés par une cotisation proportionnelle au revenu
@@ -543,6 +543,6 @@ caisse:
   fait: >-
     {cotisants_par_retraite} avocats en activité pour un retraité de la
     complémentaire en {annee}.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 654-1 : le régime complémentaire obligatoire des avocats", id: LEGIARTI000037057630}
-    - {reference: "décret n° 79-316 du 19 avril 1979 : le régime complémentaire des avocats", id: null}
+  # Le code de la sécurité sociale, L. 654-1, l'institue pour tous les avocats :
+  # les cotisants de la base.
+  chiffres: {suivi: drees, code: cnbf, tete: [CAISSE, DREES], drees: cnbf_complementaire, point: cnbf_complementaire}

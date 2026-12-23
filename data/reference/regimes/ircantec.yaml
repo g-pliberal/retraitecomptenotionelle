@@ -11,25 +11,24 @@ extinction: null
 succede_a: [ipacte, igrante]
 integre_dans: null
 population: >-
-  Agents non titulaires des trois fonctions publiques, élus locaux, membres
-  du CESE entrés en fonction depuis le 1er septembre 2023.
+  Les contractuels de l'État, des collectivités et des hôpitaux, et les élus
+  locaux : leur complémentaire.
+notes: >-
+  Agents non titulaires des trois fonctions publiques, élus locaux, membres du
+  CESE entrés en fonction depuis le 1er septembre 2023, praticiens
+  hospitaliers (le « régime des médecins » de l'échantillon interrégimes : une
+  assiette aux deux tiers des émoluments, non un régime distinct).
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 110
   gestionnaire: ircantec
-  population: >-
-    Agents non titulaires des trois fonctions publiques, élus locaux,
-    membres du CESE entrés en fonction depuis le 1er septembre 2023,
-    praticiens hospitaliers (le « régime des médecins » de l'échantillon
-    interrégimes : une assiette aux deux tiers des émoluments, non un
-    régime distinct)
   couverture: modelise
   statuts: [contractuel_public, contractuel_public_non_cadre,
             elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite,
             membre_cese, agent_statutaire_canssm]
   textes:
-    - {reference: "décret n° 70-1277 du 23 décembre 1970", id: null}
+    - {reference: "décret n° 70-1277 du 23 décembre 1970", id: JORFTEXT000000306984, fiche: "décret n° 70-1277 du 23 décembre 1970 portant création du régime"}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement du régime", id: LEGITEXT000024251295}
     - {reference: "arrêté du 18 juillet 1983 et arrêté du 7 mars 1986 relatifs à l'assiette de cotisations à l'Ircantec de certains membres du corps médical des établissements hospitaliers publics (deux tiers des émoluments hospitaliers, hors gardes et astreintes)", id: LEGITEXT000006073794}
 structure:
@@ -518,9 +517,6 @@ caisse:
   rang: 50
   famille: public
   court: Ircantec
-  pour: >-
-    Les contractuels de l'État, des collectivités et des hôpitaux, et les élus
-    locaux : leur complémentaire.
   mode: points
   droits: >-
     Comme à l'Agirc-Arrco, les cotisations achètent des points, avec un taux
@@ -529,5 +525,4 @@ caisse:
   decide: Son conseil d'administration propose, l'État décide par décret.
   fait: >-
     {ans_de_reserves} ans de pensions en réserve.
-  textes:
-    - {reference: "décret n° 70-1277 du 23 décembre 1970 portant création du régime", id: JORFTEXT000000306984}
+  chiffres: {suivi: cor, tete: [CCSS, DREES], reserves: [ircantec], point: ircantec}

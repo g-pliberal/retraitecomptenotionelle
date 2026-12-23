@@ -14,22 +14,23 @@ fermeture: 2020
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Agents du cadre permanent de la SNCF. Régime fermé aux agents recrutés
-  à compter du 1er janvier 2020 (loi du 27 juin 2018) : les nouveaux
-  entrants relèvent du régime général et de l'Agirc-Arrco.
+population: Les cheminots embauchés au statut avant 2020.
+notes: >-
+  Agents du cadre permanent de la SNCF. Régime fermé aux agents recrutés à
+  compter du 1er janvier 2020 (loi du 27 juin 2018) : les nouveaux entrants
+  relèvent du régime général et de l'Agirc-Arrco.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 10
   gestionnaire: cprp_sncf
-  population: Agents du cadre permanent recrutés avant 2020
   couverture: modelise
   statuts: [agent_sncf]
   textes:
     - {reference: "loi du 21 juillet 1909 relative aux conditions de retraite du personnel des grands réseaux de chemins de fer", id: null}
     - {reference: "code de la sécurité sociale, R. 711-1 6°", id: LEGIARTI000048031379}
-    - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", id: null}
+    - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", id: JORFTEXT000019107455, fiche: true}
+    - {reference: "loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", id: null, fiche: true}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2008-639, article 16 (LEGIARTI000048240189) : « une
 # majoration de 10 % » pour trois enfants, « 5 % de la pension […]
@@ -305,7 +306,6 @@ caisse:
   rang: 250
   famille: special
   court: SNCF
-  pour: Les cheminots embauchés au statut avant 2020.
   mode: trimestres
   droits: Des trimestres de service, comme les fonctionnaires.
   calcul: >-
@@ -318,6 +318,4 @@ caisse:
   fait: >-
     Fermée aux embauchés depuis 2020. Sur 100 € reçus en {annee_financement},
     {part.etat} € venaient de l'État.
-  textes:
-    - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", id: JORFTEXT000019107455}
-    - {reference: "loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", id: null}
+  chiffres: {suivi: cor, tete: [CCSS, DREES]}

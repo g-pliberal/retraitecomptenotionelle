@@ -13,30 +13,31 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Chirurgiens-dentistes et sages-femmes libéraux, ces dernières depuis 2009.
+notes: >-
   Chirurgiens-dentistes et sages-femmes libéraux. Étage complémentaire
-  au-dessus du régime de base des professions libérales, et l'essentiel de
-  la pension d'un dentiste — la caisse écrit qu'il en représente environ la
-  moitié, et le quart de celle d'une sage-femme. Les sages-femmes n'y
-  entrent qu'en 2009, quand la CARSAF, qui n'avait pas de régime
-  complémentaire, rejoint la CARCDSF ; elles reçoivent alors 1,5 point par
-  année civile complète d'exercice libéral antérieure, 45 au plus (décret
-  n° 2008-1423, article 3).
+  au-dessus du régime de base des professions libérales, et l'essentiel de la
+  pension d'un dentiste — la caisse écrit qu'il en représente environ la
+  moitié, et le quart de celle d'une sage-femme. Les sages-femmes n'y entrent
+  qu'en 2009, quand la CARSAF, qui n'avait pas de régime complémentaire,
+  rejoint la CARCDSF ; elles reçoivent alors 1,5 point par année civile
+  complète d'exercice libéral antérieure, 45 au plus (décret n° 2008-1423,
+  article 3).
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 110
   gestionnaire: carcdsf
   nom: Complémentaire des chirurgiens-dentistes et des sages-femmes (CARCDSF)
-  population: Chirurgiens-dentistes et sages-femmes libéraux
   couverture: partiel
   statuts: [chirurgien_dentiste_ou_sage_femme, sage_femme]
   textes:
     - {reference: "décret n° 55-16 du 3 janvier 1955 (cotisations : mise en route du régime au 1er janvier 1955)", id: JORFTEXT000000672941}
-    - {reference: "décret n° 2008-1421 du 19 décembre 2008 relatif à la fusion de deux sections professionnelles (CARCD et CARSAF)", id: JORFTEXT000019994840}
+    - {reference: "décret n° 2008-1421 du 19 décembre 2008 relatif à la fusion de deux sections professionnelles (CARCD et CARSAF)", id: JORFTEXT000019994840, fiche: "décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes"}
     - {reference: "décret n° 2008-1423 du 19 décembre 2008 fixant les modalités d'intégration des sages-femmes (articles 1er à 3)", id: JORFTEXT000019994860}
     - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 1er octobre 2007", id: JORFTEXT000000252172}
     - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 13 avril 2011", id: JORFTEXT000023909782}
-    - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", id: JORFTEXT000054435736}
+    - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", id: JORFTEXT000054435736, fiche: true}
   manque: >-
     Les statuts d'avant 2007, publiés au Bulletin officiel, ne
     sont pas lus : avant le 11 octobre 2007 la fiche garde la règle d'âge
@@ -893,7 +894,6 @@ caisse:
   famille: independant
   court: Dentistes, sages-femmes
   nom: La complémentaire des dentistes et des sages-femmes (CARCDSF)
-  pour: Chirurgiens-dentistes et sages-femmes libéraux, ces dernières depuis 2009.
   mode: points
   droits: >-
     Une part fixe, {regle.cotisation.1.cotisation_forfaitaire_euros} € en 2026, et une part proportionnelle au revenu
@@ -908,6 +908,4 @@ caisse:
   simulateur: >-
     L'âge de départ d'avant 2007 est celui du régime de base, et une partie des
     prix et des valeurs du point est estimée, surtout avant 1999.
-  textes:
-    - {reference: "décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes", id: JORFTEXT000019994840}
-    - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", id: JORFTEXT000054435736}
+  chiffres: {suivi: cnavpl, code: carcdsf, point: carcdsf_complementaire}

@@ -17,18 +17,18 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Agents du Port autonome de Strasbourg.
+population: >-
+  Les agents du Port autonome de Strasbourg, sous son règlement de retraite.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 100
   gestionnaire: port_strasbourg
   nom: Régime de retraite du personnel du port autonome de Strasbourg
-  population: Agents du port autonome de Strasbourg
   couverture: partiel
   statuts: [agent_port_strasbourg]
   textes:
-    - {reference: "règlement de retraite du port autonome de Strasbourg (acte de l'établissement, hors JORF)", id: null}
+    - {reference: "règlement de retraite du port autonome de Strasbourg (acte de l'établissement, hors JORF)", id: null, fiche: "règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)"}
   manque: >-
     Le règlement de retraite est un acte de l'établissement, absent de LEGI
     et du JORF, qui ne portent que le décret constitutif de 1925
@@ -65,7 +65,6 @@ caisse:
   famille: special
   court: Port de Strasbourg
   nom: La retraite du personnel du Port autonome de Strasbourg
-  pour: Les agents du Port autonome de Strasbourg, sous son règlement de retraite.
   mode: annuités
   droits: Des années de service au port.
   calcul: Pension = traitement × un taux par annuité, au règlement du port.
@@ -78,5 +77,3 @@ caisse:
   simulateur: >-
     Son règlement n'est pas publié : le résultat est une estimation, avec les
     mêmes règles de 1930 à aujourd'hui.
-  textes:
-    - {reference: "règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)", id: null}

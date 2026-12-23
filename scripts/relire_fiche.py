@@ -38,7 +38,7 @@ from retraite_notionnelle.donnees.caisses_du_site import (  # noqa: E402
 from retraite_notionnelle.donnees.regimes import fichiers_de_regimes  # noqa: E402
 
 #: Ce que la fiche raconte de la règle, dans l'ordre de la page.
-PHRASES = ("pour", "droits", "calcul", "argent", "simulateur")
+PHRASES = ("droits", "calcul", "argent", "simulateur")
 
 
 def a_jour(fiche: dict) -> bool:
@@ -56,7 +56,8 @@ def nombres_depasses(fiche: dict, le: str) -> list[str]:
 
 def montrer(fiche: dict, le: str) -> str:
     regle = yaml.safe_dump(regle_en_vigueur(fiche, le), allow_unicode=True, sort_keys=False)
-    phrases = "\n".join(f"  {cle} : {phrase_ecrite(fiche['caisse'][cle], fiche)}"
+    phrases = f"  pour : {' '.join(str(fiche.get('population', '')).split())}\n"
+    phrases += "\n".join(f"  {cle} : {phrase_ecrite(fiche['caisse'][cle], fiche)}"
                         for cle in PHRASES if cle in fiche["caisse"])
     etat = "à jour" if a_jour(fiche) else "À RELIRE"
     return f"{fiche['code']} — {etat}\n\nLa règle :\n{regle}\nLes phrases :\n{phrases}"

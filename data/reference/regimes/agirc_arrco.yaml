@@ -10,13 +10,14 @@ fermeture: null
 extinction: null
 succede_a: [agirc, arrco]
 integre_dans: null
-population: Ensemble des salariés du secteur privé.
+population: >-
+  Tous les salariés du privé : c'est leur retraite complémentaire, le deuxième
+  étage.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 80
   gestionnaire: agirc_arrco
-  population: Salariés du secteur privé
   couverture: modelise
   statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole, personnel_navigant,
             agent_sncf, agent_ratp, agent_ieg, mineur, clerc_de_notaire,
@@ -29,8 +30,10 @@ inventaire:
             salarie_regime_professionnel_integre]
   textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)", id: null}
-    - {reference: "arrêté du 24 avril 2018 portant extension et élargissement de l'accord", id: JORFTEXT000036847920}
+    - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire", id: LEGIARTI000047452643, fiche: true}
+    - {reference: "arrêté du 24 avril 2018 portant extension et élargissement de l'accord", id: JORFTEXT000036847920, fiche: "arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié"}
     - {reference: "avenant n° 17 du 22 novembre 2023, arrêté d'extension du 15 avril 2024", id: JORFTEXT000049424935}
+    - {reference: "accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans", id: null, fiche: true}
 structure:
   type_calcul: points
 liquidation:
@@ -144,9 +147,6 @@ caisse:
   famille: prive
   court: Agirc-Arrco
   nom: L'Agirc-Arrco
-  pour: >-
-    Tous les salariés du privé : c'est leur retraite complémentaire, le
-    deuxième étage.
   mode: points
   droits: >-
     Une partie seulement de ce qu'on verse achète des points. Le reste, le
@@ -161,7 +161,4 @@ caisse:
   fait: >-
     Ses règles l'obligent à garder au moins six mois de pensions en réserve.
     Elle n'a aucune dette.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire", id: LEGIARTI000047452643}
-    - {reference: "arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié", id: JORFTEXT000036847920}
-    - {reference: "accord national interprofessionnel du 10 mai 2019 : six mois de réserves au moins, à quinze ans", id: null}
+  chiffres: {suivi: cor, tete: [CAISSE, DREES], reserves: [agirc_arrco], point: agirc_arrco}

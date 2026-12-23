@@ -13,25 +13,27 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les ministres des cultes et les membres des congrégations religieuses, qui
+  n'ont pas de salaire.
+notes: >-
   Ministres des cultes et membres des congrégations et collectivités
-  religieuses. Régime créé par la loi du 2 janvier 1978, géré par la
-  CAMAVIC puis, depuis 1998, par la CAVIMAC. Un assuré n'y a pas de
-  salaire : la cotisation porte sur un forfait égal au SMIC mensuel,
-  supporté pour partie par lui et pour partie par sa congrégation —
-  c'est pourquoi le régime est rangé en `special` et non en
-  `non_salarie` : il a bel et bien un payeur employeur.
+  religieuses. Régime créé par la loi du 2 janvier 1978, géré par la CAMAVIC
+  puis, depuis 1998, par la CAVIMAC. Un assuré n'y a pas de salaire : la
+  cotisation porte sur un forfait égal au SMIC mensuel, supporté pour partie
+  par lui et pour partie par sa congrégation — c'est pourquoi le régime est
+  rangé en `special` et non en `non_salarie` : il a bel et bien un payeur
+  employeur.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 130
   gestionnaire: cavimac
   nom: Régime des cultes (CAVIMAC)
-  population: Ministres des cultes et membres des congrégations religieuses
   couverture: modelise
   statuts: [ministre_du_culte, membre_congregation]
   textes:
     - {reference: "loi n° 78-4 du 2 janvier 1978 relative aux régimes d'assurance maladie, maternité, invalidité, vieillesse applicables aux ministres des cultes", id: null}
-    - {reference: "code de la sécurité sociale, L. 382-15 et suivants", id: LEGIARTI000031686004}
+    - {reference: "code de la sécurité sociale, L. 382-15 et suivants", id: LEGIARTI000031686004, fiche: "code de la sécurité sociale, L. 382-15 : le régime des ministres des cultes et des membres des congrégations"}
 structure:
   type_calcul: annuites
 liquidation:
@@ -417,9 +419,6 @@ caisse:
   famille: special
   court: Cultes
   nom: Le régime des cultes (Cavimac)
-  pour: >-
-    Les ministres des cultes et les membres des congrégations religieuses, qui
-    n'ont pas de salaire.
   mode: trimestres
   droits: >-
     Des trimestres, sur un revenu forfaitaire égal au Smic ; l'assuré et sa
@@ -431,5 +430,4 @@ caisse:
   fait: >-
     Ses pensionnés diminuent : {retraites_premiere_annee} en {premiere_annee},
     {retraites} en {annee}.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 382-15 : le régime des ministres des cultes et des membres des congrégations", id: LEGIARTI000031686004}
+  chiffres: {suivi: ccss, tete: [CCSS, DREES]}

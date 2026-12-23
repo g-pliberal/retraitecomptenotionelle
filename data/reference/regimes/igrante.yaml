@@ -10,7 +10,8 @@ fermeture: 1970
 extinction: 1971
 succede_a: []
 integre_dans: ircantec
-population: >-
+population: Non-titulaires de l'État, sous le plafond, avant l'Ircantec
+notes: >-
   Agents non titulaires de l'État, sur la rémunération jusqu'au plafond des
   assurances sociales — et jusqu'à trois plafonds pour ceux qui ne relèvent
   pas de l'IPACTE.
@@ -19,7 +20,6 @@ inventaire:
   section: prive_complementaires
   rang: 100
   gestionnaire: igrante
-  population: Non-titulaires de l'État, sous le plafond, avant l'Ircantec
   couverture: partiel
   statuts: [contractuel_public, contractuel_public_non_cadre]
   textes:

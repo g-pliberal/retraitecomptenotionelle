@@ -11,6 +11,9 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les industriels et commerçants, pour leurs années d'activité de 1949 à 1972,
+  avant l'alignement sur le régime général.
+notes: >-
   Industriels et commerçants, pour leurs années d'activité de 1949 à 1972 :
   des points de retraite, liquidés à part de la pension alignée (L. 634-3).
 hors_repartition: false
@@ -18,12 +21,11 @@ inventaire:
   section: non_salaries
   rang: 22
   gestionnaire: cnav
-  population: Industriels et commerçants, années de 1949 à 1972
   couverture: modelise
   statuts: [commercant, gerant_debit_tabac, micro_entrepreneur]
   textes:
-    - {reference: "article L. 634-3 du code de la sécurité sociale", id: LEGIARTI000036391704}
-    - {reference: "décret n° 66-248 du 31 mars 1966, articles 3, 17 et 19", id: LEGIARTI000006763964}
+    - {reference: "article L. 634-3 du code de la sécurité sociale", id: LEGIARTI000036391704, fiche: "code de la sécurité sociale, L. 634-3 : les droits d'avant 1973"}
+    - {reference: "décret n° 66-248 du 31 mars 1966, articles 3, 17 et 19", id: LEGIARTI000006763964, fiche: "décret n° 66-248 du 31 mars 1966 : les points"}
     - {reference: "décret n° 73-937 du 2 octobre 1973, article 3", id: LEGIARTI000047634732}
     - {reference: "article D. 634-8 du code de la sécurité sociale", id: LEGIARTI000041966593}
 # LES DROITS D'AVANT 1973 NE SONT PAS LA PENSION ALIGNÉE (action 138, étape 18 ;
@@ -239,9 +241,6 @@ caisse:
   role: part
   court: Commerçants, avant 1973
   nom: Les points des commerçants d'avant 1973
-  pour: >-
-    Les industriels et commerçants, pour leurs années d'activité de 1949 à 1972, avant l'alignement
-    sur le régime général.
   mode: points
   droits: Des points, acquis de 1949 à 1972.
   calcul: >-
@@ -254,6 +253,3 @@ caisse:
   decide: Le gouvernement, par décret ; la Cnav sert depuis 2020.
   fait: Des droits d'avant l'alignement de 1973, servis à côté de la pension.
   exemple: {naissance: 1950, age: 60}
-  textes:
-    - {reference: "code de la sécurité sociale, L. 634-3 : les droits d'avant 1973", id: LEGIARTI000036391704}
-    - {reference: "décret n° 66-248 du 31 mars 1966 : les points", id: LEGIARTI000006763964}

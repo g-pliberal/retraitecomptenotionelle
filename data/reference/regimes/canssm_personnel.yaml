@@ -35,27 +35,29 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les agents statutaires de la caisse de sécurité sociale des mines, recrutés
+  jusqu'au 30 avril 2005.
+notes: >-
   Agents statutaires de la Caisse autonome nationale de la sécurité sociale
-  dans les mines, recrutés sous le statut de l'article 79 du décret
-  n° 46-2769 jusqu'au 30 avril 2005, transférés le 1er mai 2005 à la Caisse
-  des dépôts, qui gère leur régime depuis le 1er janvier 2009 sous le nom de
-  « retraite des statutaires » : 101 cotisants au 31 décembre 2019, 90 en
-  2020, 72 en 2021 ; 567 pensions en paiement fin 2019 (7,58 millions
-  d'euros versés dans l'année), 598 fin 2020, 568 fin 2021 (rapports
-  d'activité de la Caisse des dépôts).
+  dans les mines, recrutés sous le statut de l'article 79 du décret n° 46-2769
+  jusqu'au 30 avril 2005, transférés le 1er mai 2005 à la Caisse des dépôts,
+  qui gère leur régime depuis le 1er janvier 2009 sous le nom de « retraite
+  des statutaires » : 101 cotisants au 31 décembre 2019, 90 en 2020, 72 en
+  2021 ; 567 pensions en paiement fin 2019 (7,58 millions d'euros versés dans
+  l'année), 598 fin 2020, 568 fin 2021 (rapports d'activité de la Caisse des
+  dépôts).
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 230
   gestionnaire: caisse_des_depots
   nom: Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires »)
-  population: Agents statutaires de la Caisse autonome nationale de la sécurité sociale dans les mines
   couverture: partiel
   statuts: [agent_statutaire_canssm]
   textes:
     - {reference: "statut de la Caisse autonome nationale de la sécurité sociale dans les mines, titre II, approuvé par lettre du ministre du 21 septembre 1993, annexé à l'arrêté du 13 novembre 2009 portant transposition à la Caisse des dépôts et consignations du titre II du statut (JO du 26 novembre 2009) : articles 21 (statut par référence directe à celui des fonctionnaires de l'État), 34 (indices et traitements des fonctionnaires des administrations centrales), 35 (primes), 36 (indemnités non soumises à retenue), 40 (régime de retraite) et 42 (contractuels)", id: JORFARTI000021334678}
-    - {reference: "arrêté du 13 novembre 2009, articles 1er à 3 : le personnel transféré qui n'a pas opté pour la convention collective « continue d'être régi par le statut annexé »", id: JORFTEXT000021334669}
-    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 (« Les conditions de travail du personnel de la caisse autonome nationale [...] sont fixées par le statut de l'organisme »), rédaction du 1er janvier 1993", id: LEGIARTI000006764858}
+    - {reference: "arrêté du 13 novembre 2009, articles 1er à 3 : le personnel transféré qui n'a pas opté pour la convention collective « continue d'être régi par le statut annexé »", id: JORFTEXT000021334669, fiche: "arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés"}
+    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 (« Les conditions de travail du personnel de la caisse autonome nationale [...] sont fixées par le statut de l'organisme »), rédaction du 1er janvier 1993", id: LEGIARTI000006764858, fiche: "décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel"}
     - {reference: "décret n° 91-613 du 28 juin 1991, article 14, II, rédaction d'origine : cotisation vieillesse de l'agent fixée à 7,85 p. 100", id: LEGIARTI000006775986}
     - {reference: "même décret, article 14, rédaction en vigueur depuis le 1er juin 1996, où ne reste que le II : 7,85 %", id: LEGIARTI000006775989}
     - {reference: "même décret, article 19 : effet au 1er juillet 1991", id: LEGIARTI000006776007}
@@ -357,9 +359,6 @@ caisse:
   court: Personnel de la caisse des mines
   nom: La retraite des statutaires de la caisse des mines (CANSSM)
   gere_par: Caisse des dépôts
-  pour: >-
-    Les agents statutaires de la caisse de sécurité sociale des mines,
-    recrutés jusqu'au 30 avril 2005.
   mode: annuités
   droits: Des années de service, au statut de la caisse.
   calcul: >-
@@ -377,6 +376,4 @@ caisse:
   simulateur: >-
     Les règles d'avant 1993 et la cotisation d'avant 1991 ne sont pas lues : il
     prend celles des fonctionnaires de l'État.
-  textes:
-    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel", id: LEGIARTI000006764858}
-    - {reference: "arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés", id: JORFTEXT000021334669}
+  chiffres: {suivi: caisse}

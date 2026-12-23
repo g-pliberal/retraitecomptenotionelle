@@ -26,6 +26,9 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses
+  communes : ils ont leur propre caisse, à la place de la CNRACL.
+notes: >-
   Fonctionnaires de la Nouvelle-Calédonie, des provinces et des communes,
   affiliés à la caisse locale de retraites, créée en 1954 : pension
   d'ancienneté à 60 ans et 30 ans de services, l'âge réduit par les services
@@ -40,12 +43,11 @@ inventaire:
   # La fiche ne décrit que la caisse locale de retraites de la
   # Nouvelle-Calédonie ; le versant polynésien n'a ni règle ni caisse au
   # dépôt (constat du 7 décembre 2026).
-  population: Fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
   couverture: partiel
   statuts: [fonctionnaire_pacifique]
   textes:
-    - {reference: "code des pensions de retraites des fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie, partie législative (loi du pays n° 2013-1 du 30 mai 2013, modifiée en 2014, 2016, 2019, 2022 et 2024) et réglementaire (délibération n° 101/CP du 31 mai 2013, modifiée de 2014 à 2025), lus sur Juridoc et au JONC le 24 novembre 2026", id: null}
-    - {reference: "décret n° 54-48 du 4 janvier 1954 portant création et organisation de la caisse locale de retraites de la Nouvelle-Calédonie et dépendances (JORF du 16 janvier 1954, p. 639 à 646), lu en entier au fac-similé du Journal officiel ; modifié par le décret du 30 mars 1955 (JORF du 6 avril 1955)", id: JORFTEXT000000486473}
+    - {reference: "code des pensions de retraites des fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie, partie législative (loi du pays n° 2013-1 du 30 mai 2013, modifiée en 2014, 2016, 2019, 2022 et 2024) et réglementaire (délibération n° 101/CP du 31 mai 2013, modifiée de 2014 à 2025), lus sur Juridoc et au JONC le 24 novembre 2026", id: null, fiche: "code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)"}
+    - {reference: "décret n° 54-48 du 4 janvier 1954 portant création et organisation de la caisse locale de retraites de la Nouvelle-Calédonie et dépendances (JORF du 16 janvier 1954, p. 639 à 646), lu en entier au fac-similé du Journal officiel ; modifié par le décret du 30 mars 1955 (JORF du 6 avril 1955)", id: JORFTEXT000000486473, fiche: "décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites"}
   manque: >-
     Le décret n° 54-48 est lu dans sa rédaction de 1954 : 2 % par annuité, les
     services civils aux cinq sixièmes, 37,5 annuités au plus ; ses rédactions
@@ -1021,9 +1023,6 @@ caisse:
     autres statuts de leur territoire
   court: Fonctionnaires de Nouvelle-Calédonie
   gere_par: CLR
-  pour: >-
-    Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses
-    communes : ils ont leur propre caisse, à la place de la CNRACL.
   mode: annuités
   droits: >-
     Des années de services ; la pension d'ancienneté en demandait trente,
@@ -1044,6 +1043,4 @@ caisse:
     Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées.
     L'indemnité de résidence, les bonifications locales et la baisse de 5 à 9 %
     des pensions versées manquent.
-  textes:
-    - {reference: "décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites", id: JORFTEXT000000486473}
-    - {reference: "code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)", id: null}
+  chiffres: {suivi: caisse}

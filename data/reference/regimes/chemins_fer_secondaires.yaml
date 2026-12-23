@@ -37,9 +37,13 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Agents du cadre permanent des chemins de fer secondaires d'intérêt général, des
-  chemins de fer d'intérêt local et des tramways embauchés avant le 1er octobre 1954 ;
-  régime géré par la CNAV depuis le 1er octobre 1992, en comptes distincts.
+  Les agents des chemins de fer secondaires, d'intérêt local et des tramways
+  embauchés avant le 1er octobre 1954.
+notes: >-
+  Agents du cadre permanent des chemins de fer secondaires d'intérêt général,
+  des chemins de fer d'intérêt local et des tramways embauchés avant le 1er
+  octobre 1954 ; régime géré par la CNAV depuis le 1er octobre 1992, en
+  comptes distincts.
 hors_repartition: false
 inventaire:
   section: speciaux
@@ -49,27 +53,24 @@ inventaire:
     Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires
     d'intérêt général, des chemins de fer d'intérêt local et des tramways (CAMR), puis
     la CNAV depuis le 1er octobre 1992
-  population: >-
-    Agents des chemins de fer secondaires, des chemins de fer d'intérêt local et des
-    tramways, embauchés avant le 1er octobre 1954
   couverture: partiel
   statuts: [agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif]
   textes:
-    - {reference: "loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways", id: LEGITEXT000006073319}
+    - {reference: "loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways", id: LEGITEXT000006073319, fiche: "loi du 22 juillet 1922 : les retraites des chemins de fer secondaires"}
     - {reference: "décret du 9 décembre 1933, extension aux entreprises de transports sur route (JO du 16 décembre 1933 ; l'index le date du 9 novembre), transcrit dans data/reference/textes/apportes/", id: JORFTEXT000000484880}
     - {reference: "décret du 17 juin 1938 étendant la loi aux services publics automobiles de voyageurs et de marchandises (JO du 29 juin 1938), transcrit dans data/reference/textes/apportes/", id: JORFTEXT000000844924}
     - {reference: "ordonnance du 2 décembre 1944 (plafond de 24 000 F supprimé ; calcul en deux parts)", id: JORFTEXT000000321427}
     - {reference: "loi n° 46-1073 du 17 mai 1946 (écrêtement de la pension ; JO du 18 mai 1946)", id: JORFTEXT000000877850}
     - {reference: "loi n° 46-2239 du 16 octobre 1946 (liquidation sur toute la carrière)", id: JORFTEXT000000868430}
     - {reference: "décrets n° 48-1578, 49-1387, 50-658, 51-427, 51-1406 et 52-1130, indemnités de cherté de vie (le n° 51-427, absent des index, au JO du 17 avril 1951, p. 3815)", id: JORFTEXT000000686708}
-    - {reference: "décret n° 54-25 du 9 janvier 1954, limite d'âge (JO du 10 janvier 1954, p. 421 ; absent des index de la DILA)"}
+    - {reference: "décret n° 54-25 du 9 janvier 1954, limite d'âge (JO du 10 janvier 1954, p. 421 ; absent des index de la DILA)", id: null}
     - {reference: "loi n° 50-1010 du 19 août 1950 étendant la loi aux agents des services publics réguliers de voyageurs et de marchandises (jamais appliquée ; abrogée par le décret n° 54-953, article 6)", id: JORFTEXT000000500839}
     - {reference: "décret n° 54-953 du 14 septembre 1954, articles 1er, 2, 4 et 6", id: JORFTEXT000000673682}
-    - {reference: "loi n° 55-359 du 3 avril 1955, article 49, taux des cotisations (JO du 4 avril 1955, p. 3371 ; absente des index de la DILA), transcrit dans data/reference/textes/apportes/"}
+    - {reference: "loi n° 55-359 du 3 avril 1955, article 49, taux des cotisations (JO du 4 avril 1955, p. 3371 ; absente des index de la DILA), transcrit dans data/reference/textes/apportes/", id: null}
     - {reference: "décret n° 55-1513 du 23 novembre 1955, article 5", id: JORFTEXT000000491792}
     - {reference: "arrêté du 11 avril 1957, révision des pensions", id: JORFTEXT000000841677}
     - {reference: "loi n° 57-354 du 22 mars 1957 (majorations pour enfants des pensions de réforme)", id: JORFTEXT000000692692}
-    - {reference: "arrêtés annuels de révision des pensions de 1957 à 1987 et du 29 décembre 1988, transcrits dans data/reference/textes/apportes/"}
+    - {reference: "arrêtés annuels de révision des pensions de 1957 à 1987 et du 29 décembre 1988, transcrits dans data/reference/textes/apportes/", id: null}
     - {reference: "décret n° 61-1141 du 16 octobre 1961 (article 13, 2° à 5°)", id: JORFTEXT000000685300}
     - {reference: "décret n° 70-126 du 6 février 1970 (article 12, 4°, article 17 bis)", id: JORFTEXT000000306981}
     - {reference: "décret n° 74-171 du 26 février 1974, financement de la caisse", id: LEGITEXT000006062168}
@@ -430,9 +431,6 @@ caisse:
   court: Chemins de fer secondaires
   nom: Le régime des chemins de fer secondaires et des tramways (loi de 1922)
   gere_par: la Cnav
-  pour: >-
-    Les agents des chemins de fer secondaires, d'intérêt local et des
-    tramways embauchés avant le 1er octobre 1954.
   mode: annuités
   droits: >-
     Des années de service, jusqu'au départ des agents embauchés avant octobre
@@ -451,5 +449,3 @@ caisse:
     en 1954 et 1955. Quelques textes, comme la liste des métiers pénibles, restent
     à trouver.
   exemple: {naissance: 1920, age: 60}
-  textes:
-    - {reference: "loi du 22 juillet 1922 : les retraites des chemins de fer secondaires", id: LEGITEXT000006073319}

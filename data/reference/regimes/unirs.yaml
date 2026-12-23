@@ -10,31 +10,24 @@ fermeture: 1961
 extinction: 1962
 succede_a: []
 integre_dans: arrco
-population: >-
-  Salariés non cadres d'une entreprise adhérente à une institution de l'UNIRS, de 1958 à
-  1961, et leurs services antérieurs, validés sans cotisation.
+population: Non-cadres du secteur privé, avant l'Arrco
+notes: >-
+  Salariés non cadres d'une entreprise adhérente à une institution de l'UNIRS,
+  de 1958 à 1961, et leurs services antérieurs, validés sans cotisation.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 20
   gestionnaire: unirs
-  population: Non-cadres du secteur privé, avant l'Arrco
   couverture: partiel
   statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             maitre_enseignement_prive, maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif,
             salarie_nouvelle_caledonie]
   textes:
-    - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet le
-        1er janvier 1958 (hors JORF, non lu)", id: null}
-    - {reference: "règlement de l'UNIRS, articles 3, 10 et 17, cités par l'étude de la
-        Commission des Communautés européennes de 1967, p. 48 à 50 ; sa rédaction
-        d'avril 1982 sur les services passés, reproduite par GERESO, fiche B60.1
-        (hors JORF)", id: null}
-    - {reference: "accord du 18 novembre 1965, taux uniforme de 4 % au 1er janvier 1966
-        (hors JORF ; CEE 1967, p. 49)", id: null}
-    - {reference: "accord national interprofessionnel du 8 décembre 1961, art. 1er,
-        agréé par arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)",
-       id: JORFTEXT000000435809}
+    - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet le 1er janvier 1958 (hors JORF, non lu)", id: null}
+    - {reference: "règlement de l'UNIRS, articles 3, 10 et 17, cités par l'étude de la Commission des Communautés européennes de 1967, p. 48 à 50 ; sa rédaction d'avril 1982 sur les services passés, reproduite par GERESO, fiche B60.1 (hors JORF)", id: null}
+    - {reference: "accord du 18 novembre 1965, taux uniforme de 4 % au 1er janvier 1966 (hors JORF ; CEE 1967, p. 49)", id: null}
+    - {reference: "accord national interprofessionnel du 8 décembre 1961, art. 1er, agréé par arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: JORFTEXT000000435809}
   manque: >-
     Le règlement de l'UNIRS n'est pas lu : la fiche en tient ce que l'étude de la CEE
     de 1967 en cite (articles 3, 10 et 17) ou en décrit d'après les bulletins de

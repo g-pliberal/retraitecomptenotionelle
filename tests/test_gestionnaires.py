@@ -187,7 +187,7 @@ def test_les_erreurs_de_classement_du_7_decembre_sont_corrigees():
     pacifique = par_code["fonctionnaires_pacifique"]
     assert "Nouvelle-Calédonie" in pacifique.nom and "Polynésie" not in pacifique.nom
     assert "Nouvelle-Calédonie" in pacifique.population
-    assert par_code["asv_conventionnes"].population == "Médecins conventionnés"
+    assert par_code["asv_conventionnes"].population.startswith("Les médecins libéraux conventionnés")
     assert "médecins" in par_code["asv_conventionnes"].nom
 
 

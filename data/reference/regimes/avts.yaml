@@ -10,14 +10,13 @@ fermeture: 1945
 extinction: 1945
 succede_a: [assurances_sociales]
 integre_dans: regime_general
-population: Salariés âgés sans ressources suffisantes.
+population: Salariés âgés démunis
 hors_repartition: false
 inventaire:
   section: prive_base
   rang: 40
   gestionnaire: etat
   nom: Allocation aux vieux travailleurs salariés
-  population: Salariés âgés démunis
   couverture: modelise
   statuts: []
   textes:

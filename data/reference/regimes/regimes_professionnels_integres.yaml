@@ -12,30 +12,25 @@ extinction: null
 succede_a: []
 integre_dans: agirc_arrco
 population: >-
+  Les anciens des banques, de la sécurité sociale, des caisses d'épargne, des
+  CCI, les VRP et les cadres agricoles.
+notes: >-
   Personnels des banques AFB (régime professionnel intégré en 1994), des
-  organismes de sécurité sociale (CPPOSS, 1994), des caisses d'épargne
-  (CGRCE, 2000), du Crédit agricole, des CCI, VRP (IRREP) et cadres
-  agricoles (CAMARCA, 1973) : des régimes CHAPEAU à prestations définies,
-  servis à la place de l'Arrco et de l'Agirc jusqu'à leur intégration. La
-  fiche porte le barème bancaire, le seul lisible, pour tous.
+  organismes de sécurité sociale (CPPOSS, 1994), des caisses d'épargne (CGRCE,
+  2000), du Crédit agricole, des CCI, VRP (IRREP) et cadres agricoles
+  (CAMARCA, 1973) : des régimes CHAPEAU à prestations définies, servis à la
+  place de l'Arrco et de l'Agirc jusqu'à leur intégration. La fiche porte le
+  barème bancaire, le seul lisible, pour tous.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 190
   gestionnaire: institutions_professionnelles
   nom: Régimes professionnels de salariés intégrés à l'Agirc-Arrco
-  population: >-
-    Personnels des banques (régime professionnel AFB, intégré en 1994), des
-    organismes de sécurité sociale (CPPOSS, 1994), des caisses d'épargne
-    (CGRCE, 2000), du Crédit agricole, des chambres de commerce et
-    d'industrie (régime annexé au statut de 1973), VRP (IRREP), cadres et
-    salariés agricoles (CAMARCA, 1973), personnel au sol statutaire
-    d'Air France (règlement de retraite approuvé par arrêté, 1956, devenu
-    régime différentiel au-dessus de l'Agirc-Arrco en 1993)
   couverture: partiel
   statuts: [salarie_regime_professionnel_integre]
   textes:
-    - {reference: "loi n° 99-532 du 25 juin 1999, article 32 (caisses d'épargne)", id: LEGIARTI000006711574}
+    - {reference: "loi n° 99-532 du 25 juin 1999, article 32 (caisses d'épargne)", id: LEGIARTI000006711574, fiche: "loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne"}
     - {reference: "arrêté du 13 novembre 1973 portant homologation du statut du personnel administratif des CCI, régime de retraite annexé", id: LEGIARTI000006610583}
     - {reference: "décret n° 2002-1012 du 19 juillet 2002, article 21 (affiliation à la CAMARCA)", id: LEGIARTI000006602079}
     - {reference: "Fondation IFRAP, « La réforme des retraites des banques » (72 à 75 % du dernier salaire en 42 ans, cotisation de 12 à 20 %)", id: null}
@@ -102,9 +97,6 @@ caisse:
   court: Régimes intégrés
   nom: Les régimes professionnels intégrés à l'Agirc-Arrco
   gere_par: Institutions professionnelles
-  pour: >-
-    Les anciens des banques, de la sécurité sociale, des caisses d'épargne,
-    des CCI, les VRP et les cadres agricoles.
   mode: points
   droits: >-
     Ceux d'avant l'intégration, figés à leur date ; ceux d'après, des points
@@ -127,5 +119,3 @@ caisse:
   simulateur: >-
     Il applique à tous les règles de la banque ; celles des organismes de Sécurité
     sociale, des caisses d'épargne ou d'Air France n'y sont pas.
-  textes:
-    - {reference: "loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne", id: LEGIARTI000006711574}

@@ -10,13 +10,12 @@ fermeture: 2006
 extinction: 2006
 succede_a: []
 integre_dans: rsi
-population: Commerçants et industriels.
+population: Industriels et commerçants
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 20
   gestionnaire: organic
-  population: Industriels et commerçants
   couverture: modelise
   statuts: [commercant, conjoint_collaborateur_commercant,
             gerant_debit_tabac, micro_entrepreneur]

@@ -62,261 +62,71 @@ POSTES = {
 }
 
 
+#: Qui suit une caisse : la publication où sa fiche lit ses effectifs.
+SUIVIS = ("cor", "cnavpl", "ccss", "caisse", "drees")
+
+
 @dataclass(frozen=True)
 class Caisse:
-    """Une caisse de la page, et ses codes dans chacun des fichiers."""
+    """Une caisse de la page, et où lire ses chiffres : le champ ``chiffres``
+    du bloc ``caisse`` de son régime (``_schema.yaml``, action 196)."""
 
     ident: str
-    #: Ses codes dans ``cotisants.csv`` et ``retraites_projetes.csv``.
-    effectifs: tuple[str, ...]
-    #: Son code dans ``structure_financement.csv``.
-    financement: str
+    #: Le code de son régime, qui est le sien dans ``effectifs_caisses_propres.csv``.
+    regime: str
+    #: La publication qui la compte (:data:`SUIVIS`) ; ``None`` quand personne
+    #: ne publie ses effectifs à part, ce que dit alors ``effectifs_manquent``.
+    suivi: str | None = None
+    #: Son code dans les tableaux de cette publication, celui de son régime
+    #: à défaut.
+    code: str = ""
+    #: D'où viennent ses cotisants et ses retraités de tête : « CCSS »,
+    #: « DREES » ou « CAISSE » ; vide, ceux de la publication qui la suit.
+    tete: tuple[str, ...] = ()
+    #: Son code dans ``effectifs_retraites.csv``, quand il n'est pas ``code``.
+    drees: str | None = None
     #: Ses codes dans ``reserves_regimes.csv`` ; vide, elle n'y est pas.
     reserves: tuple[str, ...] = ()
-    #: Son code dans ``valeurs_point.csv``, pour une caisse dont le site
-    #: chiffre le point.
+    #: Son code dans ``valeurs_point.csv``, quand le prix et la valeur du point
+    #: y sont publiés tous deux.
     point: str | None = None
-    #: D'où viennent ses cotisants et ses retraités de tête : « CCSS »,
-    #: « DREES », « CAISSE » (``effectifs_caisses_propres.csv``) ou « COR ».
-    tete: tuple[str, str] = ("CCSS", "DREES")
-    #: Son code dans ``effectifs_caisses_propres.csv``, s'il y est.
-    propre: str | None = None
-    #: La dernière année que le COR a observée, quand il donne la tête.
+    #: La dernière année que le COR a observée, quand elle n'est pas
+    #: ``ANNEE_OBSERVEE_DU_COR``.
     observe_par_le_cor: int | None = None
     #: Faux, la courbe ne montre que l'observé, faute de comprendre celle du COR.
     courbe_du_cor: bool = True
+    #: Vrai quand la fiche ne divise pas ses cotisants par ses retraités
+    #: (``caisse.sans_rapport``).
+    sans_rapport: bool = False
 
 
-#: Les caisses, dans l'ordre de la page : par famille, la plus grande d'abord.
-CAISSES: tuple[Caisse, ...] = (
-    Caisse("cnav", ("cnav",), "cnav", tete=("CAISSE", "CAISSE"), propre="regime_general"),
-    Caisse("agirc_arrco", ("agirc_arrco",), "agirc_arrco", ("agirc_arrco",), "agirc_arrco",
-           tete=("CAISSE", "DREES"), propre="agirc_arrco"),
-    Caisse("fpe", ("fonction_publique_etat",), "fonction_publique_etat"),
-    Caisse("cnracl", ("cnracl",), "cnracl", ("cnracl",)),
-    Caisse("ircantec", ("ircantec",), "ircantec", ("ircantec",), "ircantec"),
-    Caisse("rafp", ("erafp",), "erafp", ("erafp",), "rafp",
-           tete=("CAISSE", "CAISSE"), propre="rafp"),
-    Caisse("rci", ("rci_complementaire",), "rci_complementaire", ("rci_complementaire",),
-           # Le COR donne des cotisants pour 2023, mais sa fiche écrit qu'ils
-           # « s'élèveraient » à 1,7 million, et leur hausse, 2,2 %, est celle
-           # de ses projections de 2024 et 2025.
-           observe_par_le_cor=2022),
-    Caisse("cnavpl", ("cnavpl",), "cnavpl", ("cnavpl", "cnavpl_complementaire"),
-           tete=("CCSS", "CCSS")),
-    Caisse("cnbf", ("cnbf",), "cnbf", ("cnbf", "cnbf_complementaire"),
-           tete=("CAISSE", "CAISSE"), propre="cnbf"),
-    Caisse("msa_exploitants", ("msa_exploitants",), "msa_exploitants"),
-    Caisse("msa_salaries", ("msa_salaries",), "msa_salaries"),
-    Caisse("sncf", ("sncf",), "sncf"),
-    Caisse("ratp", ("ratp",), "ratp"),
-    Caisse("cnieg", ("cnieg",), "cnieg"),
-    Caisse("enim", ("enim",), "enim"),
-    Caisse("mines", ("canssm",), "canssm"),
-    Caisse("banque_de_france", ("banque_de_france",), "banque_de_france", ("banque_de_france",)),
-    Caisse("crpcen", ("crpcen",), "crpcen", ("crpcen",),
-           # 60 378 cotisants en 2023, 71 544 en 2024, dans un régime fermé.
-           courbe_du_cor=False),
-    # Deux régimes que le COR suit aussi, et qui ont leur fiche depuis le
-    # 7 décembre 2026 (Gilles : « tous les régimes traités de la même façon »).
-    Caisse("fspoeie", ("fspoeie",), "fspoeie"),
-    Caisse("crpn", ("crpnpac",), "crpnpac", ("crpnpac",),
-           tete=("CAISSE", "CAISSE"), propre="crpnpac"),
-)
+#: Ce que ``caisse.chiffres`` peut dire.
+CHAMPS_DES_CHIFFRES = ("suivi", "code", "tete", "drees", "reserves", "point",
+                       "observe_par_le_cor", "courbe_du_cor")
 
 
-@dataclass(frozen=True)
-class Section:
-    """Une complémentaire de profession libérale, que le COR ne suit pas : sa
-    fiche prend les cotisants et les allocataires de droit direct de sa
-    section, au recueil statistique de la CNAVPL (Gilles, 7 décembre 2026 :
-    « tous les régimes traités de la même façon »)."""
-
-    ident: str
-    #: Son code dans ``effectifs_sections_cnavpl.csv``.
-    section: str
-    #: Son code dans ``valeurs_point.csv``, quand le prix et la valeur du
-    #: point y sont publiés tous deux.
-    point: str | None = None
-    #: Son code dans ``effectifs_caisses_propres.csv``, quand sa caisse compte
-    #: les cotisants et les retraités de la complémentaire elle-même : ils
-    #: passent en tête, et la courbe reste celle du régime de base.
-    propre: str | None = None
+def _caisse(fiche: dict) -> Caisse:
+    """La caisse d'un fichier de régime qui en porte une."""
+    bloc = fiche["caisse"]
+    chiffres = dict(bloc.get("chiffres") or {})
+    inconnus = set(chiffres) - set(CHAMPS_DES_CHIFFRES)
+    if inconnus or (chiffres and chiffres.get("suivi") not in SUIVIS):
+        raise ValueError(f"{fiche['code']} : `caisse.chiffres` dit `suivi`, un de {SUIVIS}, et "
+                         f"des champs de {CHAMPS_DES_CHIFFRES}, pas {chiffres!r}")
+    if chiffres:
+        chiffres.setdefault("code", fiche["code"])
+    for champ in ("tete", "reserves"):
+        chiffres[champ] = tuple(chiffres.get(champ, ()))
+    return Caisse(ident=bloc["ident"], regime=fiche["code"],
+                  sans_rapport="sans_rapport" in bloc, **chiffres)
 
 
-#: Les complémentaires des dix sections, la plus grande d'abord.
-SECTIONS: tuple[Section, ...] = (
-    Section("cipav", "cipav", "cipav_complementaire"),
-    Section("carmf", "carmf", "carmf_complementaire", "carmf_complementaire"),
-    Section("carpimko", "carpimko"),
-    Section("cavp", "cavp"),
-    Section("carcdsf", "carcdsf", "carcdsf_complementaire"),
-    Section("cavamac", "cavamac"),
-    Section("cavec", "cavec"),
-    Section("cprn", "cprn"),
-    Section("carpv", "carpv", "carpv_complementaire"),
-    Section("cavom", "cavom"),
-)
+def caisses_de_la_page(racine: Path) -> tuple[Caisse, ...]:
+    """Les caisses de la page, dans son ordre, celui des rangs."""
+    from .regimes import fichiers_de_regimes
 
-
-@dataclass(frozen=True)
-class RegimeCcss:
-    """Un petit régime de base que le COR ne suit pas : sa fiche prend ses
-    cotisants et ses bénéficiaires d'une pension de vieillesse au rapport à
-    la Commission des comptes de la Sécurité sociale (``effectifs_ccss.csv``,
-    7 décembre 2026)."""
-
-    ident: str
-    #: Son code dans ``effectifs_ccss.csv``, celui de sa fiche de règles.
-    regime: str
-    #: Son code dans ``effectifs_retraites.csv``, quand la DREES compte à part
-    #: ses retraités de droit direct.
-    drees: str | None = None
-
-
-#: Les régimes spéciaux qui cotisent encore, la plus grande caisse d'abord,
-#: puis les régimes fermés, qui n'ont plus de cotisant (7 décembre 2026).
-CCSS: tuple[RegimeCcss, ...] = (
-    RegimeCcss("cavimac", "cavimac", "cavimac"),
-    RegimeCcss("opera_de_paris", "opera_de_paris"),
-    RegimeCcss("comedie_francaise", "comedie_francaise"),
-    RegimeCcss("seita", "seita"),
-    RegimeCcss("regies_ferroviaires_outre_mer", "regies_ferroviaires_outre_mer"),
-    RegimeCcss("chemin_fer_franco_ethiopien", "chemin_fer_franco_ethiopien"),
-)
-
-
-@dataclass(frozen=True)
-class RegimePropre:
-    """Un régime que ni le COR ni la Commission des comptes ne comptent : sa
-    fiche prend ses cotisants, ses retraités et ses réserves au rapport de sa
-    caisse (``effectifs_caisses_propres.csv``, 7 décembre 2026)."""
-
-    ident: str
-    #: Son code dans ``effectifs_caisses_propres.csv``, celui de sa fiche.
-    regime: str
-
-
-#: Les complémentaires des artistes-auteurs, les caisses d'outre-mer, puis
-#: l'ASV des médecins, que la CARMF compte au 1er juillet, et les deux tranches
-#: de la CPS de Polynésie, que compte le COSR de Polynésie française ; les
-#: gérants de débits de tabac, que compte le projet annuel de performances de
-#: la mission « Régimes sociaux et de retraite » ; les fonctionnaires de
-#: Nouvelle-Calédonie, que compte leur gouvernement ; les salariés de
-#: Wallis-et-Futuna, que compte l'IEOM ; le personnel statutaire de la CANSSM,
-#: que compte la Caisse des dépôts, et les parlementaires, dont l'Assemblée
-#: et le Sénat comptent les pensionnés (8 décembre 2026).
-PROPRES: tuple[RegimePropre, ...] = (
-    RegimePropre("ircec_raap", "ircec_raap"),
-    RegimePropre("ircec_racd", "ircec_racd"),
-    RegimePropre("ircec_racl", "ircec_racl"),
-    RegimePropre("cafat_nouvelle_caledonie", "cafat_nouvelle_caledonie"),
-    RegimePropre("cssm_mayotte", "cssm_mayotte"),
-    RegimePropre("asv_conventionnes", "asv_conventionnes"),
-    RegimePropre("cps_polynesie", "cps_polynesie"),
-    RegimePropre("cps_polynesie_tranche_b", "cps_polynesie_tranche_b"),
-    RegimePropre("gerants_debits_tabac", "gerants_debits_tabac"),
-    RegimePropre("fonctionnaires_pacifique", "fonctionnaires_pacifique"),
-    RegimePropre("wallis_et_futuna", "wallis_et_futuna"),
-    RegimePropre("canssm_personnel", "canssm_personnel"),
-    RegimePropre("assemblees_parlementaires", "assemblees_parlementaires"),
-)
-
-
-@dataclass(frozen=True)
-class RegimeSansChiffre:
-    """Un régime dont aucun rapport ne publie à part les cotisants ni les
-    retraités : sa fiche le dit, et le bloc ``caisse`` de son régime nomme la
-    source cherchée (``effectifs_manquent``), plutôt que de le laisser sans
-    fiche (Gilles, 7 décembre 2026)."""
-
-    ident: str
-
-
-#: Les quatre autres troisièmes étages des professions de santé, que leurs
-#: caisses ne comptent que tous régimes confondus ; la section B des notaires
-#: et le RAAP au taux aménagé, comptés avec la CPRN et le RAAP ; puis huit
-#: régimes de la fonction publique, fermés, payés par l'État ou gérés en
-#: fonds, dont personne ne publie les effectifs à part (8 décembre 2026) ;
-#: enfin sept régimes de base et complémentaires du privé, que leur caisse
-#: compte avec ceux d'un plus grand régime, ou ne compte pas ; enfin treize
-#: régimes spéciaux et quatre de non-salariés, fermés, gérés en fonds, ou
-#: comptés avec un plus grand (8 décembre 2026).
-SANS_CHIFFRES: tuple[RegimeSansChiffre, ...] = (
-    RegimeSansChiffre("asv_auxiliaires_medicaux"),
-    RegimeSansChiffre("asv_chirurgiens_dentistes"),
-    RegimeSansChiffre("asv_sages_femmes"),
-    RegimeSansChiffre("asv_directeurs_laboratoire"),
-    RegimeSansChiffre("cprn_section_b"),
-    RegimeSansChiffre("ircec_raap_taux_amenage"),
-    RegimeSansChiffre("crfom"),
-    RegimeSansChiffre("fonctionnaires_algerie_maroc_tunisie"),
-    RegimeSansChiffre("crfm_mayotte"),
-    RegimeSansChiffre("caisses_locales_alsace_moselle"),
-    RegimeSansChiffre("cultes_alsace_moselle"),
-    RegimeSansChiffre("retrep"),
-    RegimeSansChiffre("atc_icna"),
-    RegimeSansChiffre("cantonniers_etat"),
-    RegimeSansChiffre("cps_saint_pierre_et_miquelon"),
-    RegimeSansChiffre("caisse_francais_etranger"),
-    RegimeSansChiffre("arrco_cultes"),
-    RegimeSansChiffre("carcom"),
-    RegimeSansChiffre("elus_locaux_ircantec"),
-    RegimeSansChiffre("regimes_professionnels_integres"),
-    RegimeSansChiffre("parlement_europeen"),
-    RegimeSansChiffre("crpnpac_tranche_2"),
-    RegimeSansChiffre("enseignants_prive_additionnel"),
-    RegimeSansChiffre("port_strasbourg"),
-    RegimeSansChiffre("ports_autonomes_titulaires"),
-    RegimeSansChiffre("chemins_fer_secondaires"),
-    RegimeSansChiffre("ortf"),
-    RegimeSansChiffre("crcgmf"),
-    RegimeSansChiffre("sudac"),
-    RegimeSansChiffre("cese_membres"),
-    RegimeSansChiffre("elus_locaux_avant_1992"),
-    RegimeSansChiffre("elus_pacifique"),
-    RegimeSansChiffre("assemblee_union_francaise"),
-    RegimeSansChiffre("sapeurs_pompiers_volontaires"),
-    RegimeSansChiffre("micro_entrepreneurs"),
-    RegimeSansChiffre("cancava_avant_1973"),
-    RegimeSansChiffre("organic_avant_1973"),
-    RegimeSansChiffre("entrepreneurs_batiment"),
-)
-
-
-@dataclass(frozen=True)
-class Complementaire:
-    """Une complémentaire dont la DREES compte les retraités de droit direct
-    (``effectifs_retraites.csv``) et dont la loi affilie les cotisants du
-    régime de base : sa fiche prend les uns et les autres, aux années où les
-    deux sont publiés (7 décembre 2026). Les cotisants sont l'observé le plus
-    récent (22 décembre 2026) : ceux de la caisse ou des Comptes de la
-    Sécurité sociale, et, avant eux, ceux que le COR a observés."""
-
-    ident: str
-    #: Son code dans ``effectifs_retraites.csv``.
-    drees: str
-    #: Le code de son régime de base dans les tableaux de cotisants.
-    base: str
-    #: Le tableau qui compte ses cotisants, « CCSS » ou « CAISSE ».
-    cotisants: str
-    #: La dernière année des cotisants du COR qui précèdent, ``None`` sans eux.
-    cor_jusqu_en: int | None = None
-    #: Son code dans ``valeurs_point.csv``, quand le prix et la valeur du
-    #: point y sont publiés tous deux.
-    point: str | None = None
-
-
-#: La complémentaire des exploitants agricoles, dont le code rural, L. 732-56,
-#: affilie le chef d'exploitation (I), et depuis 2011 le collaborateur et
-#: l'aide familial (IV) ; celle des avocats, que le code de la sécurité
-#: sociale, L. 654-1, institue pour tous.
-COMPLEMENTAIRES: tuple[Complementaire, ...] = (
-    Complementaire("msa_rco", "msa_exploitants_complementaire", "msa_exploitants",
-                   "CCSS", cor_jusqu_en=2022),
-    Complementaire("cnbf_complementaire", "cnbf_complementaire", "cnbf", "CAISSE",
-                   point="cnbf_complementaire"),
-)
+    fiches = [fiche for _, fiche in fichiers_de_regimes(racine) if "caisse" in fiche]
+    return tuple(_caisse(fiche) for fiche in sorted(fiches, key=lambda f: f["caisse"]["rang"]))
 
 
 def _lignes(chemin: Path):
@@ -442,8 +252,8 @@ def _ecart_du_cor(cor: dict[str, dict[int, int]], observe: dict[str, dict[int, i
 
 def _codes_de_tete(caisse: Caisse) -> tuple[str, str]:
     """Ses codes dans les tableaux de cotisants et de retraités observés."""
-    return tuple(caisse.propre if source == "CAISSE" else caisse.effectifs[0]
-                 for source in caisse.tete)
+    codes = {"CAISSE": caisse.regime, "CCSS": caisse.code, "DREES": caisse.drees or caisse.code}
+    return tuple(codes[source] for source in caisse.tete)
 
 
 #: Les codes que le COR a fusionnés depuis : l'Agirc et l'Arrco, séparées
@@ -561,77 +371,93 @@ def lire(racine: Path) -> dict[str, dict]:
     comptes = _comptes(regimes / "comptes_regimes.csv")
 
     caisses: dict[str, dict] = {}
-    for caisse in CAISSES:
-        lues = [reserves[code] for code in caisse.reserves if code in reserves]
-        p = points.get(caisse.point) if caisse.point else None
-        code = caisse.effectifs[0]
-        codes = _codes_de_tete(caisse)
-        tete = _tete(observes, caisse.tete, codes)
-        cor = {"cotisants": series_cotisants[code], "retraites": series_retraites[code]}
-        observe = {"cotisants": observes.cotisants[caisse.tete[0]][codes[0]],
-                   "retraites": observes.retraites[caisse.tete[1]][codes[1]]}
-        # La RAFP n'a pas de rapport : le COR y compte des rentes et des
-        # capitaux, l'ERAFP des rentes (``sans_rapport``, sa fiche).
-        ecart = None if caisse.ident == "rafp" else _ecart_du_cor(cor, observe, tete["annee"])
-        caisses[caisse.ident] = {
-            **tete,
-            **({"ecart_du_cor": ecart} if ecart else {}),
-            "demographie": _demographie((code,), series_cotisants, series_retraites)
-            if caisse.courbe_du_cor else _demographie(
-                ("",), {"": observe["cotisants"]}, {"": observe["retraites"]}),
-            # Où l'observé du COR s'arrête et où sa projection commence ;
-            # ``None``, la courbe n'a que de l'observé.
-            "observe_jusqu_en": (caisse.observe_par_le_cor or ANNEE_OBSERVEE_DU_COR)
-            if caisse.courbe_du_cor else None,
-            "comptes": _compte(caisse.effectifs, comptes),
-            "financement": {poste: part for poste, part in financement[caisse.financement].items()
-                            if part > 0},
-            "annee_financement": ANNEE_FINANCEMENT,
-            "reserves": None if not lues else {
-                "montant_md": round(somme_ordonnee(m for m, _ in lues), 1),
-                "mois": lues[0][1] if len(lues) == 1 else None,
-            },
-            "historique_reserves": _historique_reserves(caisse.reserves, reserves_par_annee),
-            "point": None if p is None else {
-                "prix": p["salaire_reference"],
-                "valeur": p["valeur_service"],
-                "appel": p.get("taux_appel", 1.0),
-                **({"sous_plafond": _sous_plafond(racine)}
-                   if caisse.ident == "agirc_arrco" else {}),
-            },
-            "source": "COR",
-        }
-    for section in SECTIONS:
-        caisses[section.ident] = _fiche_de_section(section, regimes, points, observes)
-    for regime in CCSS:
-        caisses[regime.ident] = _fiche_de_la_ccss(regime, regimes, observes)
-    for propre in PROPRES:
-        caisses[propre.ident] = _fiche_de_sa_caisse(propre, regimes)
-    for sans in SANS_CHIFFRES:
-        caisses[sans.ident] = _fiche_sans_chiffre()
-    for complementaire in COMPLEMENTAIRES:
-        caisses[complementaire.ident] = _fiche_de_la_complementaire(
-            complementaire, series_cotisants, observes, points)
+    for caisse in caisses_de_la_page(racine):
+        point = _point_de_la_caisse(caisse, points)
+        if caisse.suivi is None:
+            fiche = _fiche_sans_chiffre()
+        elif caisse.suivi == "cnavpl":
+            fiche = _fiche_de_section(caisse, regimes, point, observes)
+        elif caisse.suivi == "ccss":
+            fiche = _fiche_de_la_ccss(caisse, regimes, observes)
+        elif caisse.suivi == "caisse":
+            fiche = _fiche_de_sa_caisse(caisse, regimes)
+        elif caisse.suivi == "drees":
+            fiche = _fiche_de_la_complementaire(caisse, series_cotisants, observes, point)
+        else:
+            if point and caisse.ident == "agirc_arrco":
+                point["sous_plafond"] = _sous_plafond(racine)
+            lues = [reserves[code] for code in caisse.reserves if code in reserves]
+            fiche = {
+                **_effectifs_du_cor(caisse, series_cotisants, series_retraites, observes),
+                "comptes": _compte((caisse.code,), comptes),
+                "financement": {poste: part for poste, part in financement[caisse.code].items()
+                                if part > 0},
+                "annee_financement": ANNEE_FINANCEMENT,
+                "reserves": None if not lues else {
+                    "montant_md": round(somme_ordonnee(m for m, _ in lues), 1),
+                    "mois": lues[0][1] if len(lues) == 1 else None,
+                },
+                "historique_reserves": _historique_reserves(caisse.reserves, reserves_par_annee),
+                "point": point,
+                "source": "COR",
+            }
+        caisses[caisse.ident] = fiche
     return caisses
 
 
-def _fiche_de_la_complementaire(regime: Complementaire, cotisants_du_cor, observes: Observes,
-                                points) -> dict:
-    """La fiche d'une complémentaire : ses retraités selon la DREES, les
-    cotisants observés de sa base, sans trou jusqu'à la dernière année que
-    les deux ont en commun ; ce que le dépôt n'a pas encore pour elle reste
-    vide."""
-    tete = _tete(observes, (regime.cotisants, "DREES"), (regime.base, regime.drees))
-    retraites = observes.retraites["DREES"][regime.drees]
-    base = {**({a: n for a, n in cotisants_du_cor[regime.base].items()
-                if a <= regime.cor_jusqu_en} if regime.cor_jusqu_en else {}),
-            **observes.cotisants[regime.cotisants][regime.base]}
+def _point_de_la_caisse(caisse: Caisse, points) -> dict | None:
+    """Le prix, la valeur et le taux d'appel de son point, si le site le chiffre."""
+    p = points.get(caisse.point) if caisse.point else None
+    return None if p is None else {
+        "prix": p["salaire_reference"],
+        "valeur": p["valeur_service"],
+        "appel": p.get("taux_appel", 1.0),
+    }
+
+
+def _effectifs_du_cor(caisse: Caisse, cotisants, retraites, observes: Observes) -> dict:
+    """Les effectifs d'une caisse que le COR suit : sa tête, observée, sa
+    courbe, et l'écart entre les deux quand il demande une explication."""
+    code = caisse.code
+    codes = _codes_de_tete(caisse)
+    tete = _tete(observes, caisse.tete, codes)
+    observe = {"cotisants": observes.cotisants[caisse.tete[0]][codes[0]],
+               "retraites": observes.retraites[caisse.tete[1]][codes[1]]}
+    # Une caisse sans rapport ne compte pas la même chose que le COR : des
+    # rentes pour l'ERAFP, des rentes et des capitaux pour lui.
+    ecart = None if caisse.sans_rapport else _ecart_du_cor(
+        {"cotisants": cotisants[code], "retraites": retraites[code]}, observe, tete["annee"])
+    return {
+        **tete,
+        **({"ecart_du_cor": ecart} if ecart else {}),
+        "demographie": _demographie((code,), cotisants, retraites)
+        if caisse.courbe_du_cor else _demographie(
+            ("",), {"": observe["cotisants"]}, {"": observe["retraites"]}),
+        # Où l'observé du COR s'arrête et où sa projection commence ;
+        # ``None``, la courbe n'a que de l'observé.
+        "observe_jusqu_en": (caisse.observe_par_le_cor or ANNEE_OBSERVEE_DU_COR)
+        if caisse.courbe_du_cor else None,
+    }
+
+
+def _fiche_de_la_complementaire(caisse: Caisse, cotisants_du_cor, observes: Observes,
+                                point: dict | None) -> dict:
+    """La fiche d'une complémentaire dont la DREES compte les retraités et dont
+    la loi affilie les cotisants du régime de base (``code``), les observés :
+    ceux de la caisse ou des Comptes de la Sécurité sociale et, avant eux, ceux
+    que le COR a observés (``observe_par_le_cor``). Sans trou jusqu'à la
+    dernière année que les deux ont en commun ; ce que le dépôt n'a pas encore
+    pour elle reste vide."""
+    tete = _tete(observes, caisse.tete, (caisse.code, caisse.drees))
+    retraites = observes.retraites["DREES"][caisse.drees]
+    base = {**({a: n for a, n in cotisants_du_cor[caisse.code].items()
+                if a <= caisse.observe_par_le_cor} if caisse.observe_par_le_cor else {}),
+            **observes.cotisants[caisse.tete[0]][caisse.code]}
     derniere = tete["annee"]
     premiere = derniere
     while premiere - 1 in retraites and premiere - 1 in base:
         premiere -= 1
     annees = list(range(premiere, derniere + 1))
-    p = points.get(regime.point) if regime.point else None
     return {
         **tete,
         "demographie": {
@@ -643,22 +469,18 @@ def _fiche_de_la_complementaire(regime: Complementaire, cotisants_du_cor, observ
         "financement": None,
         "reserves": None,
         "historique_reserves": None,
-        "point": None if p is None else {
-            "prix": p["salaire_reference"],
-            "valeur": p["valeur_service"],
-            "appel": p.get("taux_appel", 1.0),
-        },
+        "point": point,
         "source": "DREES",
     }
 
 
-def _fiche_de_sa_caisse(regime: RegimePropre, regimes: Path) -> dict:
+def _fiche_de_sa_caisse(caisse: Caisse, regimes: Path) -> dict:
     """La fiche d'un régime que compte sa caisse : cotisants (``None`` quand
     elle ne les publie pas) et retraités d'année en année, sans trou jusqu'à
     la dernière, les réserves que publie le rapport de la dernière, et les
     conjoints survivants quand il les compte à part (``reversions``)."""
     lignes = {int(l["annee"]): l for l in _lignes(regimes / "effectifs_caisses_propres.csv")
-              if l["regime"] == regime.regime}
+              if l["regime"] == caisse.code}
     derniere = max(lignes)
     premiere = derniere
     while premiere - 1 in lignes:
@@ -703,7 +525,7 @@ def _fiche_sans_chiffre() -> dict:
     }
 
 
-def _fiche_de_la_ccss(regime: RegimeCcss, regimes: Path, observes: Observes) -> dict:
+def _fiche_de_la_ccss(caisse: Caisse, regimes: Path, observes: Observes) -> dict:
     """La fiche d'un régime que suit la Commission des comptes : ses
     cotisants et ses bénéficiaires d'année en année, sans trou jusqu'à la
     dernière ; ses retraités de droit direct à la place des bénéficiaires,
@@ -711,12 +533,12 @@ def _fiche_de_la_ccss(regime: RegimeCcss, regimes: Path, observes: Observes) -> 
     vide."""
     serie: dict[int, tuple[int, int]] = {}
     for ligne in _lignes(regimes / "effectifs_ccss.csv"):
-        if ligne["regime"] == regime.regime:
+        if ligne["regime"] == caisse.code:
             serie[int(ligne["annee"])] = (int(ligne["cotisants"]), int(ligne["beneficiaires"]))
     tete: dict = {}
-    if regime.drees:
-        tete = _tete(observes, ("CCSS", "DREES"), (regime.regime, regime.drees))
-        retraites = observes.retraites["DREES"][regime.drees]
+    if caisse.tete:
+        tete = _tete(observes, caisse.tete, _codes_de_tete(caisse))
+        retraites = observes.retraites["DREES"][caisse.drees or caisse.code]
         serie = {a: (n, retraites[a]) for a, (n, _) in serie.items() if a in retraites}
     derniere = max(serie)
     premiere = derniere
@@ -742,23 +564,22 @@ def _fiche_de_la_ccss(regime: RegimeCcss, regimes: Path, observes: Observes) -> 
     }
 
 
-def _fiche_de_section(section: Section, regimes: Path, points,
+def _fiche_de_section(caisse: Caisse, regimes: Path, point: dict | None,
                       observes: Observes) -> dict:
     """La fiche d'une complémentaire libérale : les effectifs de sa section,
     la dernière année du recueil, et leur suite sans trou jusqu'à elle ; ce
     que le COR ne publie pas pour elle (financement, comptes, réserves) reste
     vide plutôt qu'inventé. La caisse qui compte sa complémentaire à part la
-    met en tête (``propre``)."""
+    met en tête (``tete``)."""
     serie: dict[int, tuple[int, int]] = {}
     for ligne in _lignes(regimes / "effectifs_sections_cnavpl.csv"):
-        if ligne["section"] == section.section:
+        if ligne["section"] == caisse.code:
             serie[int(ligne["annee"])] = (int(ligne["cotisants"]), int(ligne["allocataires"]))
     derniere = max(serie)
     premiere = derniere
     while premiere - 1 in serie:
         premiere -= 1
     annees = list(range(premiere, derniere + 1))
-    p = points.get(section.point) if section.point else None
     return {
         "cotisants": serie[derniere][0],
         "retraites": serie[derniere][1],
@@ -771,65 +592,27 @@ def _fiche_de_section(section: Section, regimes: Path, points,
         "financement": None,
         "reserves": None,
         "historique_reserves": None,
-        "point": None if p is None else {
-            "prix": p["salaire_reference"],
-            "valeur": p["valeur_service"],
-            "appel": p.get("taux_appel", 1.0),
-        },
+        "point": point,
         "source": "CNAVPL",
         "annee": derniere,
-        **(_tete(observes, ("CAISSE", "CAISSE"), (section.propre, section.propre))
-           if section.propre else {}),
+        **(_tete(observes, caisse.tete, _codes_de_tete(caisse)) if caisse.tete else {}),
     }
-
-
-#: Les organismes du référentiel (``_gestionnaires.yaml``) et leurs codes dans
-#: ``effectifs_retraites.csv``, l'enquête annuelle de la DREES auprès des
-#: caisses : la démographie des caisses que le COR ne suit pas, la Cavimac ou
-#: le FSPOEIE, et de toutes les autres qu'elle dénombre (action 193,
-#: 6 décembre 2026). Une caisse que la DREES ne publie pas, une section de la
-#: CNAVPL par exemple, n'est pas ici.
-RETRAITES_DREES: dict[str, tuple[str, ...]] = {
-    "cnav": ("cnav",),
-    "msa": ("msa_salaries", "msa_exploitants"),
-    "agirc_arrco": ("agirc_arrco",),
-    "ircantec": ("ircantec",),
-    "etat": ("fonction_publique_etat_civile", "fonction_publique_etat_militaire"),
-    "cnracl": ("cnracl",),
-    "fspoeie": ("fspoeie",),
-    "erafp": ("erafp",),
-    "cprp_sncf": ("sncf",),
-    "crp_ratp": ("ratp",),
-    "cnieg": ("cnieg",),
-    "enim": ("enim",),
-    "crpcen": ("crpcen",),
-    "banque_de_france": ("banque_de_france",),
-    "cavimac": ("cavimac",),
-    "cpsti": ("rci_complementaire",),
-    "cnavpl": ("cnavpl",),
-    "cnbf": ("cnbf",),
-}
-
-
-#: Les sections de la CNAVPL, et la CREA, que la DREES ne compte pas une à
-#: une : leurs cotisants et allocataires de droit direct, du recueil
-#: statistique 2025 de la CNAVPL (``effectifs_sections_cnavpl.csv``,
-#: 7 décembre 2026).
-SECTIONS_CNAVPL = ("cprn", "cavom", "carmf", "carcdsf", "cavp", "carpimko", "carpv",
-                   "cavamac", "cavec", "cipav", "crea")
 
 
 def retraites_des_organismes(racine: Path) -> dict[str, dict]:
     """Les retraités de droit direct de chaque organisme, aux années où la
-    DREES publie tous ses codes : la somme compte une fois par régime le
+    DREES publie tous ses codes (``drees``, ``_gestionnaires.yaml``) : la somme compte une fois par régime le
     polypensionné, comme l'enquête. Les sections de la CNAVPL, que la DREES
-    ne dénombre pas, viennent du recueil de la CNAVPL, avec leurs cotisants ;
+    ne dénombre pas (``section_cnavpl``), viennent du recueil de la CNAVPL, avec leurs cotisants ;
     ``source`` dit d'où vient chaque série."""
+    from .regimes import charger_gestionnaires
+
+    organismes = charger_gestionnaires(racine)
     series: dict[str, dict[int, int]] = {}
     for ligne in _lignes(racine / "reference" / "regimes" / "effectifs_retraites.csv"):
         series.setdefault(ligne["caisse"], {})[int(ligne["annee"])] = int(float(ligne["effectifs"]))
     lus: dict[str, dict] = {}
-    for organisme, codes in RETRAITES_DREES.items():
+    for organisme, codes in ((o.code, o.drees) for o in organismes.values() if o.drees):
         annees = sorted(set.intersection(*(set(series.get(code, {})) for code in codes)))
         if annees:
             lus[organisme] = {
@@ -841,7 +624,7 @@ def retraites_des_organismes(racine: Path) -> dict[str, dict]:
     for ligne in _lignes(racine / "reference" / "regimes" / "effectifs_sections_cnavpl.csv"):
         sections.setdefault(ligne["section"], {})[int(ligne["annee"])] = (
             int(ligne["cotisants"]), int(ligne["allocataires"]))
-    for section in SECTIONS_CNAVPL:
+    for section in (o.code for o in organismes.values() if o.section_cnavpl):
         annees = sorted(sections[section])
         lus[section] = {
             "annees": annees,
@@ -922,8 +705,9 @@ def bulles(racine: Path) -> dict[str, dict]:
     fichier de son régime (action 196), rangé par ``rang``.
 
     Chaque bulle nomme son régime, le fichier qui la porte, et prend son nom
-    pour titre quand elle n'en écrit pas un à elle ; ses textes sont
-    rendus en paires « référence, identifiant », comme le portage les cite.
+    pour titre quand elle n'en écrit pas un à elle. Qui elle couvre est la
+    population du régime ; ses textes, ceux de la ligne d'inventaire qui
+    portent ``fiche``, en paires « référence, identifiant ».
     """
     from .regimes import fichiers_de_regimes
 
@@ -932,13 +716,14 @@ def bulles(racine: Path) -> dict[str, dict]:
         caisse = fiche.get("caisse")
         if not caisse:
             continue
-        bulle = {"regime": fiche["code"], "nom": fiche.get("nom")}
+        bulle = {"regime": fiche["code"], "nom": fiche.get("nom"),
+                 "pour": " ".join(fiche["population"].split()),
+                 "textes": [[t["reference"] if t["fiche"] is True else t["fiche"], t.get("id")]
+                            for t in fiche["inventaire"]["textes"] if t.get("fiche")]}
         for champ, valeur in caisse.items():
-            if champ in ("ident", "raison_de_la_famille", "relue"):
+            if champ in ("ident", "raison_de_la_famille", "relue", "chiffres"):
                 continue
-            if champ == "textes":
-                valeur = [[t["reference"], t.get("id")] for t in valeur]
-            elif isinstance(valeur, str):
+            if isinstance(valeur, str):
                 valeur = phrase_ecrite(valeur, fiche)
             bulle[NOMS_DU_PORTAGE.get(champ, champ)] = valeur
         lues.append((caisse["rang"], caisse["ident"], bulle))

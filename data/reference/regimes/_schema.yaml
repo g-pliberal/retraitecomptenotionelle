@@ -111,7 +111,10 @@ champs_regime:
   extinction:  "année de disparition totale du régime (null si vivant)"
   succede_a:   "liste de codes de régimes auxquels celui-ci succède"
   integre_dans: "code du régime absorbant, le cas échéant"
-  population:  "description de la population couverte"
+  population:  >-
+    qui le régime couvre, en une phrase de deux cents signes au plus : le modèle,
+    l'inventaire et la fiche du site la lisent, et elle ne s'écrit qu'ici
+  notes:       "ce qu'il faut savoir de plus du régime, que ni le calcul ni le site ne lisent ; facultatif"
   hors_repartition: "true si le régime est en capitalisation (exclu des comptes notionnels)"
   structure:   "le mode de calcul du régime : type_calcul, points_de ; un régime que le modèle ne calcule pas n'a aucun des quatre blocs"
   liquidation: "lignes datées au jour, cf. champs_periode : ce qui liquide une pension selon sa date d'effet"
@@ -145,7 +148,6 @@ champs_regime:
       court: "le nom de la bulle"
       nom: "le titre de la fiche, quand il diffère du nom du régime ; facultatif"
       gere_par: "la caisse que nomme la bulle, quand l'inventaire n'en donne pas un nom assez court ; facultatif"
-      pour: "qui elle couvre"
       mode: "trimestres ou points"
       droits: "comment on y gagne des droits"
       calcul: "comment la pension se calcule"
@@ -173,7 +175,27 @@ champs_regime:
         statut du régime ; `EXEMPLE_D_OFFICE`, moteur/js/pages.js) : `naissance`,
         `debut` (l'âge d'embauche), `age` du départ, `salaire`, `primes` ; `false` quand aucun métier du
         menu n'y mène ; facultatif
-      textes: "les textes que la fiche cite, chacun `{reference, id}` (identifiant DILA, ou null)"
+      chiffres:
+        description: >-
+          où lire ses effectifs et ses comptes, que `caisses_de_la_page`
+          (donnees/caisses_du_site.py) lit ; absent quand personne ne les publie
+          à part, ce que dit alors `effectifs_manquent`
+        champs:
+          suivi:
+            description: "la publication qui compte la caisse"
+            valeurs:
+              cor: "le Conseil d'orientation des retraites, ses compléments par caisse"
+              cnavpl: "le recueil statistique de la CNAVPL, section par section"
+              ccss: "la Commission des comptes de la Sécurité sociale"
+              caisse: "le rapport de la caisse elle-même (`effectifs_caisses_propres.csv`)"
+              drees: "la DREES pour les retraités ; les cotisants sont ceux du régime de base que `code` nomme"
+          code: "son code dans les tableaux de cette publication ; à défaut, celui du régime"
+          tete: "d'où viennent les cotisants, puis les retraités de tête : CCSS, DREES ou CAISSE"
+          drees: "son code dans `effectifs_retraites.csv`, quand il diffère de `code`"
+          reserves: "ses codes dans `reserves_regimes.csv`"
+          point: "son code dans `valeurs_point.csv`, quand le site chiffre le point"
+          observe_par_le_cor: "la dernière année que le COR a observée, quand elle n'est pas celle des autres caisses"
+          courbe_du_cor: "false quand la courbe du COR ne se comprend pas : la fiche ne montre que l'observé"
       relue: >-
         la dernière relecture des phrases contre la règle, `{le, regle}` : son
         jour, et l'empreinte de la règle en vigueur ce jour-là et depuis. Une
@@ -187,8 +209,8 @@ champs_regime:
       non, que scripts/construire_inventaire.py fabrique depuis ces blocs
       (`inventaire.yaml`). Tout régime en porte une. La famille, les dates
       (création, fermeture aux nouveaux entrants, extinction) et la lignée
-      (`succede_a`, `integre_dans`) de la ligne sont celles du régime ; son
-      nom et sa population aussi, à moins que le bloc ne les raccourcisse.
+      (`succede_a`, `integre_dans`) de la ligne sont celles du régime ; sa
+      population aussi, et son nom, à moins que le bloc ne le raccourcisse.
       `code` est celui du catalogue si le régime est calculé, sinon un code
       libre.
     champs:
@@ -203,7 +225,6 @@ champs_regime:
           agricoles: "Non-salariés agricoles"
       rang: "le rang de la ligne dans sa section, un entier que nulle autre n'y porte, de dix en dix"
       nom: "le nom de la ligne, quand il diffère du nom du régime"
-      population: "qui cotise, quand la ligne le dit plus court que la population du régime"
       gestionnaire: >-
         l'organisme qui gère le régime — la caisse, le service ou le fonds qui en
         tient les comptes et en sert les pensions —, un code de
@@ -229,7 +250,9 @@ champs_regime:
       textes: >-
         textes fondateurs ou de référence ; `id` est l'identifiant DILA
         (LEGITEXT/LEGIARTI/JORFTEXT) lu dans l'index du dépôt, `null` si le
-        texte n'y est pas (antérieur à 1947, hors JORF)
+        texte n'y est pas (antérieur à 1947, hors JORF). C'est la seule liste
+        de textes du régime, et aucun n'y est deux fois. `fiche` marque ceux que
+        la fiche du site cite : `true`, ou la phrase où elle dit ce qu'on y lit
       manque: "ce qui manque au régime, ou ce qui bloque"
       raison_hors_champ: "pourquoi le régime ne sera pas modélisé"
 

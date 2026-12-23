@@ -17,19 +17,22 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Ouvriers d'État (arsenaux, ateliers industriels de l'État).
+population: >-
+  Les ouvriers des établissements industriels de l'État : arsenaux, ateliers
+  de la Défense, Imprimerie nationale.
+notes: Ouvriers d'État (arsenaux, ateliers industriels de l'État).
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 50
   gestionnaire: fspoeie
-  population: Ouvriers de l'État
   couverture: modelise
   statuts: [ouvrier_etat, ouvrier_etat_actif]
   textes:
     - {reference: "loi du 21 mars 1928", id: null}
-    - {reference: "décret n° 67-711 du 18 août 1967 fixant les conditions d'application du régime des pensions des ouvriers des établissements industriels de l'État", id: LEGIARTI000006767403}
+    - {reference: "décret n° 67-711 du 18 août 1967 fixant les conditions d'application du régime des pensions des ouvriers des établissements industriels de l'État", id: LEGIARTI000006767403, fiche: "décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État"}
     - {reference: "décret n° 2004-1056 du 5 octobre 2004", id: null}
+    - {reference: "décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec", id: LEGIARTI000006781477, fiche: true}
 structure:
   type_calcul: annuites
 liquidation:
@@ -377,9 +380,6 @@ caisse:
   famille: public
   court: Ouvriers de l'État
   gere_par: la Caisse des dépôts
-  pour: >-
-    Les ouvriers des établissements industriels de l'État : arsenaux, ateliers
-    de la Défense, Imprimerie nationale.
   mode: trimestres
   droits: Chaque trimestre de service compte, comme pour les fonctionnaires.
   calcul: >-
@@ -389,6 +389,4 @@ caisse:
   fait: >-
     {retraites_par_cotisant} retraités pour un ouvrier en activité en {annee} :
     sur 100 € reçus par le fonds en {annee_financement}, {part.etat} € venaient de l'État.
-  textes:
-    - {reference: "décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État", id: LEGIARTI000006767403}
-    - {reference: "décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec", id: LEGIARTI000006781477}
+  chiffres: {suivi: cor, tete: [CCSS, DREES]}

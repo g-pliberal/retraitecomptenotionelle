@@ -14,16 +14,16 @@ fermeture: 2023
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Clercs et employés de notaires recrutés avant le 1er septembre 2023
-  (loi n° 2023-270, art. 1er III, JORFARTI000047445082) ; les recrutés
-  depuis relèvent du régime général et de l'Agirc-Arrco pour la vieillesse.
+population: Les salariés des études de notaire embauchés avant septembre 2023.
+notes: >-
+  Clercs et employés de notaires recrutés avant le 1er septembre 2023 (loi n°
+  2023-270, art. 1er III, JORFARTI000047445082) ; les recrutés depuis relèvent
+  du régime général et de l'Agirc-Arrco pour la vieillesse.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 60
   gestionnaire: crpcen
-  population: Clercs et employés de notaires recrutés avant le 1er septembre 2023
   couverture: partiel
   statuts: [clerc_de_notaire]
   textes:
@@ -32,7 +32,8 @@ inventaire:
     - {reference: "décret n° 90-1215 du 20 décembre 1990, article 84 (âge d'ouverture, neuf versions)", id: LEGIARTI000006775247}
     - {reference: "décret n° 90-1215 du 20 décembre 1990, article 89 (salaire des dix meilleures années, écrêté de trois à sept plafonds)", id: LEGIARTI000019375465}
     - {reference: "décret n° 90-1215 du 20 décembre 1990, article 96 (coefficients de revalorisation du régime général)", id: LEGIARTI000006775261}
-    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er III (fermeture aux clercs et employés recrutés à compter du 1er septembre 2023)", id: JORFARTI000047445082}
+    - {reference: "loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", id: JORFTEXT000000717193, fiche: true}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er III (fermeture aux clercs et employés recrutés à compter du 1er septembre 2023)", id: JORFARTI000047445082, fiche: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023"}
   manque: >-
     Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée
     justifiant de vingt-cinq années de cotisations — et le moteur n'en porte
@@ -1210,7 +1211,6 @@ caisse:
   rang: 300
   famille: special
   court: Notaires
-  pour: Les salariés des études de notaire embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres.
   calcul: Pension selon le salaire et la durée, avec ses règles propres.
@@ -1221,6 +1221,6 @@ caisse:
   simulateur: >-
     Avant 2008, tout le monde y part dès 55 ans, quand le texte le réservait aux
     femmes ayant cotisé vingt-cinq ans. La cotisation d'avant 1984 est estimée.
-  textes:
-    - {reference: "loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", id: JORFTEXT000000717193}
-    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077}
+  # 60 378 cotisants en 2023, 71 544 en 2024, dans un régime fermé : la courbe
+  # du COR ne se comprend pas, la fiche n'en montre pas.
+  chiffres: {suivi: cor, tete: [CCSS, DREES], reserves: [crpcen], courbe_du_cor: false}

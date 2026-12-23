@@ -17,20 +17,22 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Membres du Conseil économique et social puis du CESE désignés avant le
-  1er septembre 2023 (loi n° 57-761 du 10 juillet 1957, décret n° 59-601
-  du 5 mai 1959) : pension en annuités sur l'indemnité de membre, financée
-  par une retenue égale à 3,42 fois celle de la fonction publique.
+  Les membres du Conseil économique, social et environnemental désignés avant
+  le 1er septembre 2023 ; les suivants vont au régime général et à l'Ircantec.
+notes: >-
+  Membres du Conseil économique et social puis du CESE désignés avant le 1er
+  septembre 2023 (loi n° 57-761 du 10 juillet 1957, décret n° 59-601 du 5 mai
+  1959) : pension en annuités sur l'indemnité de membre, financée par une
+  retenue égale à 3,42 fois celle de la fonction publique.
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 80
   gestionnaire: caisse_cese
-  population: Membres du CESE
   couverture: partiel
   statuts: [membre_cese]
   textes:
-    - {reference: "règlement de la Caisse de retraites des membres du Conseil économique, social et environnemental au 1er janvier 2025, articles 4, 7, 8, 17 et 20 (lecese.fr, hors JORF)", id: null}
+    - {reference: "règlement de la Caisse de retraites des membres du Conseil économique, social et environnemental au 1er janvier 2025, articles 4, 7, 8, 17 et 20 (lecese.fr, hors JORF)", id: null, fiche: "règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)"}
     - {reference: "loi n° 57-761 du 10 juillet 1957 et décret n° 59-601 du 5 mai 1959 (institution de la caisse)", id: null}
   manque: >-
     La retenue de 3,42 fois celle de la fonction publique est lue ; le
@@ -565,10 +567,6 @@ caisse:
   rang: 488
   famille: elus
   court: Membres du CESE
-  pour: >-
-    Les membres du Conseil économique, social et environnemental désignés
-    avant le 1er septembre 2023 ; les suivants vont au régime général et à
-    l'Ircantec.
   mode: annuités
   droits: >-
     Des années de mandat, par une retenue égale à 3,42 fois celle d'un
@@ -583,5 +581,3 @@ caisse:
   simulateur: >-
     La subvention que verse le Conseil n'est pas comptée ; la pension, elle, suit
     le règlement.
-  textes:
-    - {reference: "règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)", id: null}

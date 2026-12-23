@@ -12,22 +12,24 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Salariés de Wallis-et-Futuna, affiliés à la Caisse des prestations
-  sociales, héritière de la caisse locale de retraites : pension en
-  annuités sur les quinze meilleures années, 2,6 % par an pour quinze ans
-  puis 1,3 %, à 60 ans.
+  Les salariés du privé et les agents publics déclarés sur le territoire ; les
+  fonctionnaires de l'État n'y cotisent pas.
+notes: >-
+  Salariés de Wallis-et-Futuna, affiliés à la Caisse des prestations sociales,
+  héritière de la caisse locale de retraites : pension en annuités sur les
+  quinze meilleures années, 2,6 % par an pour quinze ans puis 1,3 %, à 60 ans.
 hors_repartition: false
 inventaire:
   section: prive_base
   rang: 120
   gestionnaire: cps_wallis_et_futuna
   nom: Retraite des salariés de Wallis-et-Futuna
-  population: Salariés de Wallis-et-Futuna
   couverture: partiel
   statuts: [salarie_wallis_et_futuna]
   textes:
-    - {reference: "Caisse des prestations sociales des îles Wallis et Futuna, pages « Retraites » et « Les taux de cotisation » (délibérations de l'assemblée territoriale, hors JORF)", id: null}
+    - {reference: "Caisse des prestations sociales des îles Wallis et Futuna, pages « Retraites » et « Les taux de cotisation » (délibérations de l'assemblée territoriale, hors JORF)", id: null, fiche: "Caisse des prestations sociales de Wallis et Futuna : les délibérations de l'assemblée territoriale, hors JORF"}
     - {reference: "Cour des comptes, observations définitives S2022-2223, « Le territoire des îles Wallis et Futuna, exercices 2016-2021 », délibéré le 14 décembre 2022, p. 33 : la retraite à 21 % des salaires, deux tiers à l'employeur, et les prestations familiales à 6 % de l'employeur ; IEOM, rapports annuels économiques de Wallis-et-Futuna, 2004 à 2022 : le taux de chaque année, et la caisse locale de retraites d'avant 2009", id: null}
+    - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396, fiche: true}
 
   manque: >-
     Le régime existe bel et bien, contrairement à ce que l'inventaire
@@ -394,9 +396,6 @@ caisse:
   court: Salariés de Wallis-et-Futuna
   nom: La retraite des salariés de Wallis-et-Futuna (CPSWF)
   gere_par: CPSWF
-  pour: >-
-    Les salariés du privé et les agents publics déclarés sur le territoire ;
-    les fonctionnaires de l'État n'y cotisent pas.
   mode: annuités
   droits: >-
     Des années de cotisation, quinze au moins, à {regle.cotisation.1.taux_cotisation_retraite} % du salaire, deux tiers
@@ -416,6 +415,4 @@ caisse:
   simulateur: >-
     Il prend le salaire des dix meilleures années, au lieu de quinze. Le départ
     dès 55 ans et les règles d'avant 2009 n'y sont pas.
-  textes:
-    - {reference: "Caisse des prestations sociales de Wallis et Futuna : les délibérations de l'assemblée territoriale, hors JORF", id: null}
-    - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396}
+  chiffres: {suivi: caisse}

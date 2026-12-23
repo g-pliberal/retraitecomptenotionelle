@@ -12,19 +12,21 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les auteurs dramatiques et les compositeurs de musique, qui cotisent déjà au
+  RACD ou au RACL.
+notes: >-
   Auteurs et compositeurs dramatiques (SACD) et auteurs et compositeurs de
-  musique (SACEM) : ils cotisent au RAAP comme tout artiste-auteur, mais à
-  la MOITIÉ du taux, parce qu'ils cotisent déjà au RACD ou au RACL.
+  musique (SACEM) : ils cotisent au RAAP comme tout artiste-auteur, mais à la
+  MOITIÉ du taux, parce qu'ils cotisent déjà au RACD ou au RACL.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 160
   gestionnaire: ircec
-  population: Auteurs dramatiques (SACD) et compositeurs (SACEM), qui cotisent au RAAP à la moitié du taux
   couverture: partiel
   statuts: [auteur_dramatique, auteur_lyrique]
   textes:
-    - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II (« le taux de la cotisation […] est égal à la moitié de celui prévu au I »), rédaction du décret n° 2015-1877", id: LEGIARTI000041766050}
+    - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II (« le taux de la cotisation […] est égal à la moitié de celui prévu au I »), rédaction du décret n° 2015-1877", id: LEGIARTI000041766050, fiche: "décret n° 62-420 du 11 avril 1962, article 2 II : la moitié du taux"}
   manque: >-
     Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au
     RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage le
@@ -137,9 +139,6 @@ caisse:
   court: RAAP au taux aménagé
   nom: Le RAAP à demi-taux des auteurs du RACD et du RACL (IRCEC)
   gere_par: IRCEC
-  pour: >-
-    Les auteurs dramatiques et les compositeurs de musique, qui cotisent déjà
-    au RACD ou au RACL.
   mode: points
   droits: >-
     Des points du RAAP, au prix de tous : la cotisation est réduite de moitié,
@@ -159,5 +158,3 @@ caisse:
   simulateur: >-
     Ce n'est qu'un demi-tarif du RAAP, dont il a les limites : le minimum de
     trente points par an n'est pas appliqué.
-  textes:
-    - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II : la moitié du taux", id: LEGIARTI000041766050}

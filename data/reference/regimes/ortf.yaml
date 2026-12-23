@@ -1,7 +1,9 @@
 code: ortf
 nom: Régime de retraite des personnels de l'ORTF
 famille: special
-population: Personnels de l'Office de radiodiffusion-télévision française
+population: >-
+  Les agents de l'Office de radiodiffusion-télévision française, dissous en
+  1974.
 creation: 1964
 fermeture: 1975
 extinction: null
@@ -14,8 +16,8 @@ inventaire:
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "loi n° 74-696 du 7 août 1974, article 30 (position spéciale des agents de cinquante-cinq ans et plus au 31 décembre 1974)", id: LEGIARTI000006420141}
-    - {reference: "code de la sécurité sociale, L. 134-3, k (solde du régime, au titre des allocations supplémentaires de retraite, porté par la Cnav)", id: LEGIARTI000051288904}
+    - {reference: "loi n° 74-696 du 7 août 1974, article 30 (position spéciale des agents de cinquante-cinq ans et plus au 31 décembre 1974)", id: LEGIARTI000006420141, fiche: "loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans"}
+    - {reference: "code de la sécurité sociale, L. 134-3, k (solde du régime, au titre des allocations supplémentaires de retraite, porté par la Cnav)", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav"}
     - {reference: "arrêté du 14 avril 1980, validation pour la retraite des services accomplis à l'ORTF", id: JORFTEXT000000855476}
     - {reference: "lois de finances, programme 195, action « versements liés à la liquidation de l'ORTF »", id: JORFARTI000023316030}
   raison_hors_champ: >-
@@ -35,7 +37,6 @@ caisse:
   court: ORTF
   nom: Les retraites des personnels de l'ORTF
   gere_par: l'État et la Cnav
-  pour: Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.
   mode: forfait
   droits: Des services à l'Office, jusqu'à sa dissolution.
   calcul: >-
@@ -52,6 +53,3 @@ caisse:
   simulateur: >-
     Il n'a plus de cotisant depuis 1975. Ses agents se calculent au régime général
     et à l'Ircantec.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav", id: LEGIARTI000051288904}
-    - {reference: "loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans", id: LEGIARTI000006420141}

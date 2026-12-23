@@ -10,20 +10,24 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Chefs d'exploitation, conjoints collaborateurs, aides familiaux.
+population: >-
+  Les exploitants agricoles, en plus de leur retraite de base : le chef
+  d'exploitation depuis 2003, le conjoint collaborateur et l'aide familial
+  depuis 2011.
 hors_repartition: false
 inventaire:
   section: agricoles
   rang: 20
   gestionnaire: msa
   nom: Retraite complémentaire obligatoire des non-salariés agricoles
-  population: Chefs d'exploitation, et depuis 2011 conjoints et aides familiaux
   couverture: partiel
   statuts: [exploitant_agricole, collaborateur_agricole]
   textes:
     - {reference: "loi n° 2002-308 du 4 mars 2002 tendant à la création d'un régime de retraite complémentaire obligatoire pour les non-salariés agricoles", id: null}
     - {reference: "code rural et de la pêche maritime, D. 732-166", id: null}
     - {reference: "code rural et de la pêche maritime, L. 732-56, D. 732-151 et D. 732-154 : points gratuits des chefs d'exploitation", id: null}
+    - {reference: "code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", id: LEGIARTI000051289591, fiche: true}
+    - {reference: "code rural et de la pêche maritime, D. 732-165 : la cotisation", id: LEGIARTI000049904700, fiche: true}
   manque: >-
     Les points gratuits des chefs d'exploitation pour leurs années d'avant
     2003 sont servis ; ceux du V et du VI de L. 732-56 ne le sont pas — 66
@@ -235,10 +239,6 @@ caisse:
   famille: agricole
   court: Exploitants, complémentaire
   nom: La complémentaire des exploitants agricoles (RCO, MSA)
-  pour: >-
-    Les exploitants agricoles, en plus de leur retraite de base : le chef
-    d'exploitation depuis 2003, le conjoint collaborateur et l'aide familial
-    depuis 2011.
   mode: points
   droits: >-
     Des points, achetés par une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu professionnel, sur
@@ -255,6 +255,6 @@ caisse:
   simulateur: >-
     Les points gratuits des conjoints, des aides familiaux et de certains chefs
     d'exploitation n'y sont pas.
-  textes:
-    - {reference: "code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", id: LEGIARTI000051289591}
-    - {reference: "code rural et de la pêche maritime, D. 732-165 : la cotisation", id: LEGIARTI000049904700}
+  # Le code rural, L. 732-56, y affilie le chef d'exploitation (I) et, depuis
+  # 2011, le collaborateur et l'aide familial (IV) : les cotisants de la base.
+  chiffres: {suivi: drees, code: msa_exploitants, tete: [CCSS, DREES], drees: msa_exploitants_complementaire, observe_par_le_cor: 2022}

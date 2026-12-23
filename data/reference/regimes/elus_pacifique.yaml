@@ -1,7 +1,13 @@
 code: elus_pacifique
 nom: Régimes de retraite des élus des assemblées de Polynésie française et de Nouvelle-Calédonie
 famille: special
-population: Représentants à l'assemblée et membres du gouvernement de la Polynésie française ; membres du congrès, des assemblées de province et du gouvernement de la Nouvelle-Calédonie
+population: >-
+  Les élus et les membres du gouvernement de la Polynésie française et de la
+  Nouvelle-Calédonie, provinces comprises.
+notes: >-
+  Représentants à l'assemblée et membres du gouvernement de la Polynésie
+  française ; membres du congrès, des assemblées de province et du
+  gouvernement de la Nouvelle-Calédonie
 creation: null
 fermeture: null
 extinction: null
@@ -14,7 +20,7 @@ inventaire:
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 78 (le congrès fixe le régime de sécurité sociale et de retraite de ses membres)", id: LEGIARTI000028213954}
+    - {reference: "loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 78 (le congrès fixe le régime de sécurité sociale et de retraite de ses membres)", id: LEGIARTI000028213954, fiche: "loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres"}
     - {reference: "loi organique n° 99-209, article 163 (même compétence de l'assemblée de province pour ses membres)", id: LEGIARTI000028213949}
     - {reference: "cour administrative d'appel de Paris, 1er février 2006, n° 02PA01530 (Juridoc) : la délibération n° 431 du 22 juillet 1977 affilie à la CAFAT les membres du conseil de gouvernement et de l'assemblée territoriale pendant la perception de leur indemnité, et ouvre le rachat des mandats antérieurs, pris en charge par le territoire depuis la délibération n° 124 du 25 février 1981 (hors JORF)", id: null}
     - {reference: "Radio 1 Tahiti, « Les détails du texte qui doit faire cotiser les élus à la CPS » : proposition de loi du pays affiliant les représentants au régime de base des salariés, le régime par capitalisation existant étant maintenu à titre complémentaire (hors JORF)", id: null}
@@ -40,9 +46,6 @@ caisse:
   court: Élus du Pacifique
   nom: Les retraites des élus de Polynésie française et de Nouvelle-Calédonie
   gere_par: les assemblées polynésienne et calédonienne, et leurs assureurs
-  pour: >-
-    Les élus et les membres du gouvernement de la Polynésie française et de
-    la Nouvelle-Calédonie, provinces comprises.
   mode: annuités
   droits: Ceux que chaque assemblée fixe pour ses membres, par délibération.
   calcul: >-
@@ -59,5 +62,3 @@ caisse:
   simulateur: >-
     Les assemblées locales fixent elles-mêmes ces régimes, dont les règles n'ont
     pas pu être lues.
-  textes:
-    - {reference: "loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres", id: LEGIARTI000028213954}

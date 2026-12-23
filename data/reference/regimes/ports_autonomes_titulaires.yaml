@@ -3,19 +3,21 @@ nom: >-
   Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille et de leurs chambres de commerce concessionnaires
 famille: special
 population: >-
-  Personnel titulaire de trois établissements portuaires, dont la
-  retraite relevait d'un règlement propre antérieur à la sécurité
-  sociale : le port autonome de Bordeaux (règlement de retraite approuvé
-  par arrêté du 4 juin 1946, avenants de 1948 et 1950 ; caisse de
-  prévoyance du personnel titulaire, régime spécial pour la maladie
-  jusqu'au 1er janvier 2018), la chambre de commerce et le port autonome
-  du Havre (caisse de retraites dont les statuts sont modifiés en 1943,
-  régime de sécurité sociale des agents titulaires en 1958, règlement de
-  retraites de 1962, caisse de retraites complémentaires qui contribue au
-  fonds spécial jusqu'en 1990), la chambre de commerce de Marseille
-  (règlement annexé au décret n° 59-809). Le code des transports maintient
-  les décrets de Marseille et du Havre pour le personnel intégré dans le
-  port autonome (R. 5313-28).
+  Le personnel titulaire de trois ports et de leurs chambres de commerce, sous
+  des règlements antérieurs à la sécurité sociale.
+notes: >-
+  Personnel titulaire de trois établissements portuaires, dont la retraite
+  relevait d'un règlement propre antérieur à la sécurité sociale : le port
+  autonome de Bordeaux (règlement de retraite approuvé par arrêté du 4 juin
+  1946, avenants de 1948 et 1950 ; caisse de prévoyance du personnel
+  titulaire, régime spécial pour la maladie jusqu'au 1er janvier 2018), la
+  chambre de commerce et le port autonome du Havre (caisse de retraites dont
+  les statuts sont modifiés en 1943, régime de sécurité sociale des agents
+  titulaires en 1958, règlement de retraites de 1962, caisse de retraites
+  complémentaires qui contribue au fonds spécial jusqu'en 1990), la chambre de
+  commerce de Marseille (règlement annexé au décret n° 59-809). Le code des
+  transports maintient les décrets de Marseille et du Havre pour le personnel
+  intégré dans le port autonome (R. 5313-28).
 creation: null
 fermeture: null
 extinction: null
@@ -26,11 +28,10 @@ inventaire:
   rang: 240
   gestionnaire: caisses_ports_autonomes
   nom: Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille
-  population: Personnel titulaire des ports autonomes et des chambres de commerce concessionnaires
   couverture: a_modeliser
   statuts: []
   textes:
-    - {reference: "arrêté du 4 juin 1946 de retraite du personnel titulaire du port autonome de Bordeaux (règlement annexé, notice JORF seule)", id: JORFTEXT000000426789}
+    - {reference: "arrêté du 4 juin 1946 de retraite du personnel titulaire du port autonome de Bordeaux (règlement annexé, notice JORF seule)", id: JORFTEXT000000426789, fiche: "arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux"}
     - {reference: "arrêté du 11 décembre 1948 approuvant l'avenant n° 2 au règlement de retraite du personnel titulaire du port autonome de Bordeaux", id: JORFTEXT000000253001}
     - {reference: "arrêté du 26 novembre 1943 approuvant les modifications des statuts de la caisse de retraites de la chambre de commerce et du port autonome du Havre", id: JORFTEXT000000830053}
     - {reference: "décret n° 58-437 du 15 avril 1958 relatif au régime de sécurité sociale des agents titulaires du port autonome et de la chambre de commerce du Havre", id: JORFTEXT000000684822}
@@ -55,9 +56,6 @@ caisse:
   famille: special
   court: Ports autonomes, titulaires
   nom: Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille
-  pour: >-
-    Le personnel titulaire de trois ports et de leurs chambres de commerce,
-    sous des règlements antérieurs à la sécurité sociale.
   mode: annuités
   droits: Des années de service, au règlement de chaque port.
   calcul: Pension = traitement × un taux par annuité, au règlement de chaque port.
@@ -70,5 +68,3 @@ caisse:
   simulateur: >-
     Leurs règlements ne sont pas publiés : on ne sait pas s'ils servent une
     pension entière ou un complément.
-  textes:
-    - {reference: "arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux", id: JORFTEXT000000426789}

@@ -12,24 +12,26 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Vétérinaires non salariés inscrits à l'Ordre national des vétérinaires,
-  « exerçant à titre principal, exclusif ou accessoire » : la caisse écrit
-  que le régime complémentaire leur est obligatoire à tous. C'est la plus
-  petite des dix sections professionnelles de la CNAVPL, et le
-  complémentaire y pèse plus lourd que la base : un vétérinaire à 76 000 €
-  de revenus verse 10 234 € au premier en 2026 et 5 377 € au second.
+population: Les vétérinaires non salariés inscrits à l'Ordre.
+notes: >-
+  Vétérinaires non salariés inscrits à l'Ordre national des vétérinaires, «
+  exerçant à titre principal, exclusif ou accessoire » : la caisse écrit que
+  le régime complémentaire leur est obligatoire à tous. C'est la plus petite
+  des dix sections professionnelles de la CNAVPL, et le complémentaire y pèse
+  plus lourd que la base : un vétérinaire à 76 000 € de revenus verse 10 234 €
+  au premier en 2026 et 5 377 € au second.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 140
   gestionnaire: carpv
   nom: Complémentaire des vétérinaires (CARPV)
-  population: Vétérinaires libéraux
   couverture: partiel
   statuts: [veterinaire]
   textes:
     - {reference: "décrets annuels fixant les cotisations du régime complémentaire des vétérinaires (depuis 2016)", id: null}
+    - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021", id: JORFTEXT000044220734, fiche: true}
+    - {reference: "décret n° 50-1318 du 21 octobre 1950, article 2 : les cotisations du régime complémentaire", id: LEGIARTI000054168212, fiche: true}
   manque: >-
     Dix périodes suivent les onze versions de l'article 2 du décret n°
     50-1318 (actes médicaux par âge de 1950 à 1997, classes de revenu en
@@ -377,7 +379,6 @@ caisse:
   famille: independant
   court: Vétérinaires
   nom: La complémentaire des vétérinaires (CARPV)
-  pour: Les vétérinaires non salariés inscrits à l'Ordre.
   mode: points
   droits: Une cotisation par classe, selon le revenu, achète un nombre fixe de points.
   calcul: Pension annuelle = vos points × la valeur du point.
@@ -389,6 +390,4 @@ caisse:
   simulateur: >-
     Les montants de cotisation d'avant 2016 sont estimés, et les règles d'âge lues
     en 2021 sont supposées les mêmes avant.
-  textes:
-    - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021", id: JORFTEXT000044220734}
-    - {reference: "décret n° 2021-1358 : les cotisations du régime complémentaire", id: LEGIARTI000044223137}
+  chiffres: {suivi: cnavpl, code: carpv, point: carpv_complementaire}

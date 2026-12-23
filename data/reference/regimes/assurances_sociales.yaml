@@ -15,18 +15,17 @@ integre_dans: regime_general
 # article 71 du décret n° 45-0179) ; pour les salariés agricoles, article 58
 # du décret n° 50-1225. Entre les deux, celui où l'assuré est entré le premier.
 duree_reprise_par: [regime_general, msa_salaries]
-population: >-
-  Salariés de l'industrie et du commerce sous plafond de salaire.
-  Régime en CAPITALISATION individuelle, ruiné par l'inflation des
-  années 1940 : c'est précisément son échec qui motive le passage à la
-  répartition.
+population: Salariés de l'industrie et du commerce sous plafond de rémunération
+notes: >-
+  Salariés de l'industrie et du commerce sous plafond de salaire. Régime en
+  CAPITALISATION individuelle, ruiné par l'inflation des années 1940 : c'est
+  précisément son échec qui motive le passage à la répartition.
 hors_repartition: true
 inventaire:
   section: prive_base
   rang: 20
   gestionnaire: caisses_assurances_sociales
   nom: Assurances sociales (assurance vieillesse)
-  population: Salariés de l'industrie et du commerce sous plafond de rémunération
   couverture: modelise
   statuts: [salarie_prive_non_cadre, agent_cci_paris, salarie_prive_cadre, salarie_agricole,
             salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,

@@ -12,23 +12,24 @@ succede_a: []
 integre_dans: null
 hors_repartition: false
 population: >-
+  Le personnel navigant de l'aviation civile, sur la part du salaire de quatre
+  à huit plafonds de la Sécurité sociale.
+notes: >-
   Même caisse et mêmes affiliés que `crpnpac` : c'est la SECONDE TRANCHE de
   salaire du même régime, de quatre à huit plafonds de la Sécurité sociale,
-  dont le taux de pension par annuité est plus faible. Pourquoi deux fiches
-  et non deux périodes d'une seule : le calcul de pension ne retient qu'UNE
+  dont le taux de pension par annuité est plus faible. Pourquoi deux fiches et
+  non deux périodes d'une seule : le calcul de pension ne retient qu'UNE
   période active par régime, si bien que deux tranches simultanées dans la
-  même fiche verraient la seconde ignorée en silence. Le dépôt sépare déjà
-  de la même façon la CNBF de sa complémentaire et le régime agricole de sa
-  RCO.
+  même fiche verraient la seconde ignorée en silence. Le dépôt sépare déjà de
+  la même façon la CNBF de sa complémentaire et le régime agricole de sa RCO.
 inventaire:
   section: prive_complementaires
   rang: 140
   gestionnaire: crpn
-  population: Personnel navigant, entre quatre et huit plafonds
   couverture: partiel
   statuts: [personnel_navigant]
   textes:
-    - {reference: "code de l'aviation civile, R. 426-16-1-1", id: null}
+    - {reference: "code de l'aviation civile, R. 426-16-1-1", id: null, fiche: "code de l'aviation civile, R. 426-16-1-1 : la seconde tranche"}
   manque: >-
     Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2021 non publiés, portés à leur minimum, conditions de 2012 à 2021, à l'année d'effet, non portées, salaire moyen sur la carrière entière et non les vingt-cinq meilleures annuités (fiche crpn_pension_des_navigants).
 structure:
@@ -401,9 +402,6 @@ caisse:
   role: part
   court: Navigants, tranche 2
   gere_par: CRPN
-  pour: >-
-    Le personnel navigant de l'aviation civile, sur la part du salaire de
-    quatre à huit plafonds de la Sécurité sociale.
   mode: annuités
   droits: Des annuités, comme en première tranche, sur la part haute du salaire.
   calcul: >-
@@ -423,5 +421,3 @@ caisse:
     à 2021 n'y sont pas, et le salaire est celui de toute la carrière, non des
     vingt-cinq meilleures années.
   exemple: {debut: 25, age: 60, salaire: 18000}
-  textes:
-    - {reference: "code de l'aviation civile, R. 426-16-1-1 : la seconde tranche", id: null}

@@ -12,8 +12,11 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Auteurs et compositeurs de musique dont les droits d'exécution publique
-  et de reproduction mécanique sont perçus par la SACEM : second étage
+  Les auteurs et compositeurs de musique et les dialoguistes de doublage dont
+  les droits Sacem passent le seuil d'affiliation.
+notes: >-
+  Auteurs et compositeurs de musique dont les droits d'exécution publique et
+  de reproduction mécanique sont perçus par la SACEM : second étage
   obligatoire, en plus du RAAP, depuis le décret n° 61-1304 du 4 décembre
   1961.
 hors_repartition: false
@@ -22,12 +25,11 @@ inventaire:
   rang: 180
   gestionnaire: ircec
   nom: Régime des auteurs et compositeurs lyriques (IRCEC)
-  population: Auteurs et compositeurs lyriques
   couverture: partiel
   statuts: [auteur_lyrique]
   textes:
-    - {reference: "décret n° 61-1304 du 4 décembre 1961 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs de musique, article 1", id: LEGIARTI000006781613}
-    - {reference: "décret n° 61-1304, article 3 : 5 % des droits de l'année précédente, 6,5 % depuis le 1er janvier 2012", id: LEGIARTI000025102783}
+    - {reference: "décret n° 61-1304 du 4 décembre 1961 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs de musique, article 1", id: LEGIARTI000018123908, fiche: "décret n° 61-1304 du 4 décembre 1961, article 1er : le régime"}
+    - {reference: "décret n° 61-1304, article 3 : 5 % des droits de l'année précédente, 6,5 % depuis le 1er janvier 2012", id: LEGIARTI000025102783, fiche: "décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012"}
     - {reference: "arrêté du 9 mars 1987 portant approbation des modifications apportées aux régimes complémentaires de retraite", id: LEGIARTI000006784842}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (6,5 % des droits, prix d'achat 10,304 €, valeur de service 0,618 €)", id: null}
   manque: >-
@@ -226,9 +228,6 @@ caisse:
     au privé parce que leur retraite de base est au régime général
   court: Auteurs lyriques
   nom: La complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)
-  pour: >-
-    Les auteurs et compositeurs de musique et les dialoguistes de doublage
-    dont les droits Sacem passent le seuil d'affiliation.
   mode: points
   droits: Des points, achetés par {regle.cotisation.1.taux_cotisation_retraite} % des droits d'auteur de l'année précédente.
   calcul: >-
@@ -244,6 +243,4 @@ caisse:
   simulateur: >-
     Ce que rapporte un point en 2026 est appliqué à toute la carrière, et le
     revenu minimum pour être affilié est ignoré.
-  textes:
-    - {reference: "décret n° 61-1304 du 4 décembre 1961, article 1er : le régime", id: LEGIARTI000006781613}
-    - {reference: "décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012", id: LEGIARTI000025102783}
+  chiffres: {suivi: caisse}

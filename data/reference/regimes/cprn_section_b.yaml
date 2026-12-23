@@ -12,22 +12,24 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les notaires en exercice, titulaires d'office ou associés, à côté de la
+  section C, proportionnelle au revenu.
+notes: >-
   Notaires libéraux, titulaires d'office ou associés. La section B du
   complémentaire, à côté de la section C proportionnelle (fiche
-  cprn_complementaire) : chaque notaire en exercice cotise dans une classe
-  qui lui ouvre chaque année un nombre fixe de points, quel que soit son
-  revenu (fiche de règle `cprn_section_b_classes`).
+  cprn_complementaire) : chaque notaire en exercice cotise dans une classe qui
+  lui ouvre chaque année un nombre fixe de points, quel que soit son revenu
+  (fiche de règle `cprn_section_b_classes`).
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 195
   gestionnaire: cprn
   nom: Complémentaire des notaires (CPRN), section B
-  population: Notaires
   couverture: partiel
   statuts: [notaire]
   textes:
-    - {reference: "décret n° 49-578 du 22 avril 1949, article 2 (classes de la section B)", id: LEGIARTI000054168089}
+    - {reference: "décret n° 49-578 du 22 avril 1949, article 2 (classes de la section B)", id: LEGIARTI000054168089, fiche: "décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B"}
   manque: >-
     Depuis 2014, la classe suit les produits de l'office, rangés par des bornes
     que le conseil d'administration fixe sans les publier : le modèle s'en
@@ -112,9 +114,6 @@ caisse:
   court: Notaires, section B
   nom: La section B de la complémentaire des notaires (CPRN)
   gere_par: CPRN
-  pour: >-
-    Les notaires en exercice, titulaires d'office ou associés, à côté de la
-    section C, proportionnelle au revenu.
   mode: points
   droits: >-
     Chaque année, un nombre fixe de points, celui de la classe où le notaire
@@ -136,5 +135,3 @@ caisse:
   simulateur: >-
     Il compte la classe de cotisation la plus basse, parce que les bornes des
     autres ne sont pas publiées : la pension affichée est un minimum.
-  textes:
-    - {reference: "décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B", id: LEGIARTI000054168089}

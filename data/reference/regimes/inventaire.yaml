@@ -4,8 +4,8 @@
 # mais le fichier du régime, puis relancer le script. Chaque régime, calculé ou
 # non, a son fichier dans ce dossier, et ce fichier porte sa ligne : le bloc
 # `inventaire`, que `_schema.yaml` décrit champ par champ. Les champs d'identité
-# (nom, famille, population, dates, lignée) sont ceux du régime, sauf le nom et
-# la population que le bloc raccourcit.
+# (nom, famille, population, dates, lignée) sont ceux du régime, sauf le nom
+# que le bloc raccourcit.
 #
 # Le catalogue ne contient que les régimes que le modèle CALCULE. Ce fichier-ci
 # les énumère TOUS — ceux qui existent, ceux qui ont existé, ceux qu'on ne
@@ -148,7 +148,8 @@ inventaire:
     nom: Régime général de la Sécurité sociale (Cnav)
     famille: base_prive
     population: >-
-      Salariés du secteur privé, et depuis 2018 les artisans et commerçants
+      Salariés du privé, contractuels du public, artisans et commerçants : la retraite
+      de base de presque tout le monde.
     creation: 1945
     fermeture: null
     extinction: null
@@ -171,12 +172,23 @@ inventaire:
         \ sécurité sociale", id: null}
     - {reference: "ordonnance n° 45-2454 du 19 octobre 1945 fixant le régime des assurances\
         \ sociales", id: null}
-    - {reference: 'code de la sécurité sociale, L. 351-1 et suivants', id: null}
+    - {reference: 'code de la sécurité sociale, L. 351-1 et suivants', id: LEGIARTI000023035688}
+    - {reference: "code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures\
+        \ au Smic", id: LEGIARTI000053335598}
+    - {reference: "code de la sécurité sociale, R. 351-29 : les meilleures années, sous\
+        \ le plafond", id: LEGIARTI000053335651}
+    - {reference: "code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation\
+        \ de la décote", id: LEGIARTI000051289852}
+    - {reference: "code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour\
+        \ l'équilibre des régimes fermés", id: LEGIARTI000051289018}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour\
+        \ un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
 
   - code: msa_salaries
     nom: Régime des salariés agricoles (MSA)
     famille: agricole
-    population: Salariés agricoles
+    population: >-
+      Ouvriers agricoles, salariés des coopératives et du Crédit agricole.
     creation: 1930
     fermeture: null
     extinction: null
@@ -188,16 +200,19 @@ inventaire:
     textes:
     - {reference: 'loi du 30 avril 1930, titre II (assurances sociales agricoles)',
       id: null}
-    - {reference: 'code rural et de la pêche maritime, L. 722-20 et suivants', id: null}
+    - {reference: 'code rural et de la pêche maritime, L. 722-20 et suivants', id: LEGIARTI000053546996}
+    - {reference: "code rural et de la pêche maritime, L. 742-3 : les règles du régime\
+        \ général", id: LEGIARTI000047453569}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour\
+        \ un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
 
   - code: cssm_mayotte
     nom: >-
       Régime de retraite des salariés de Mayotte (Caisse de sécurité sociale de Mayotte)
     famille: base_prive
     population: >-
-      Salariés du secteur privé et agents de droit privé à Mayotte ; depuis 2012, travailleurs
-      non salariés artisans, commerçants, libéraux et agricoles de Mayotte (assurance
-      de base des non-salariés, même caisse)
+      Les salariés et les indépendants de Mayotte, qui ont leur régime propre depuis
+      1987, sans complémentaire obligatoire.
     creation: 1987
     fermeture: null
     extinction: null
@@ -277,7 +292,9 @@ inventaire:
     nom: >-
       Régime de retraite de la Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon
     famille: base_prive
-    population: Salariés et non-salariés de Saint-Pierre-et-Miquelon
+    population: >-
+      Les salariés et les indépendants de l'archipel, 97 % de sa population ; les marins
+      relèvent de l'ENIM.
     creation: 1987
     fermeture: null
     extinction: null
@@ -293,7 +310,7 @@ inventaire:
     - {reference: "décret n° 89-110 du 20 février 1989, article 9 (durée transitoire\
         \ de 108 trimestres en 1987, plus 4 par an)", id: LEGIARTI000006774247}
     - {reference: "décret n° 2017-1000 du 10 mai 2017 relatif à l'assurance vieillesse-veuvage\
-        \ applicable à Saint-Pierre-et-Miquelon, article 3", id: LEGIARTI000034740766}
+        \ applicable à Saint-Pierre-et-Miquelon, article 3", id: LEGIARTI000054978205}
     manque: >-
       Taux de cotisation : ceux de l'archipel, datés dans legislation/taux_cotisation_saint_pierre_et_miquelon.csv
       — 9,5 % en 1987 (arrêté du 20 mars 1984), 10,5 % au 1er septembre 1989, 11 % au
@@ -316,7 +333,10 @@ inventaire:
     nom: >-
       Régime de retraite des travailleurs salariés de Polynésie française (CPS)
     famille: base_prive
-    population: Salariés de Polynésie française
+    population: >-
+      Les salariés de Polynésie française, sur leur salaire sous le plafond de la tranche
+      A, 269 000 F CFP par mois en 2026 : la Polynésie a son propre régime, à la place
+      du régime général.
     creation: 1968
     fermeture: null
     extinction: null
@@ -327,11 +347,16 @@ inventaire:
     statuts: [salarie_polynesie]
     textes:
     - {reference: "délibération n° 67-110 du 24 août 1967 instituant un régime de retraite\
-        \ des travailleurs salariés (JOPF n° 26 N du 30 septembre 1967, p. 598) ; délibération\
-        \ n° 87-11 AT du 29 janvier 1987 portant institution d'un régime de retraite\
-        \ des travailleurs salariés de la Polynésie française, et ses rédactions jusqu'à\
-        \ la loi du pays n° 2019-6 du 1er février 2019 ; arrêté n° 993 CM du 20 juin\
-        \ 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
+        \ des travailleurs salariés (JOPF n° 26 N du 30 septembre 1967, p. 598) — lue\
+        \ sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
+    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie\
+        \ de la Polynésie française, article 140, 4° : la sécurité sociale, par loi\
+        \ du pays", id: JORFARTI000001668814}
+    - {reference: "délibération n° 87-11 AT du 29 janvier 1987 portant institution d'un\
+        \ régime de retraite des travailleurs salariés de la Polynésie française, et\
+        \ ses rédactions jusqu'à la loi du pays n° 2019-6 du 1er février 2019 ; arrêté\
+        \ n° 993 CM du 20 juin 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)",
+      id: null}
     - {reference: "lois du pays n° 2012-22 du 16 novembre 2012 et n° 2013-26 du 9 décembre\
         \ 2013 ; arrêtés n° 1434 CM du 24 septembre 2012, n° 558 CM et n° 559 CM du\
         \ 2 avril 2014 ; arrêtés annuels des taux et plafonds de 1961 à 2025 (cps_polynesie_cotisations.csv)\
@@ -350,7 +375,9 @@ inventaire:
       (CPS)
     famille: base_prive
     population: >-
-      Salariés de Polynésie française au-dessus du plafond de la tranche A
+      Les salariés de Polynésie française payés au-dessus du plafond de la tranche A,
+      sur leur salaire jusqu'à 525 000 F CFP par mois en 2026 : une complémentaire obligatoire,
+      depuis 1996.
     creation: 1996
     fermeture: null
     extinction: null
@@ -360,6 +387,9 @@ inventaire:
     couverture: partiel
     statuts: [salarie_polynesie]
     textes:
+    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie\
+        \ de la Polynésie française, article 140, 4° : la sécurité sociale, par loi\
+        \ du pays", id: JORFARTI000001668814}
     - {reference: "délibération n° 95-180 AT du 26 octobre 1995 portant institution\
         \ d'un régime de retraite tranche B (JOPF du 9 novembre 1995), et ses rédactions\
         \ jusqu'à la loi du pays n° 2019-6 ; délibérations n° 96-37, 97-68 et 99-192\
@@ -378,7 +408,9 @@ inventaire:
     nom: >-
       Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT)
     famille: base_prive
-    population: Salariés de Nouvelle-Calédonie
+    population: >-
+      Les salariés de Nouvelle-Calédonie, du privé et contractuels publics : la Nouvelle-Calédonie
+      a son propre régime, à la place du régime général.
     creation: 1958
     fermeture: null
     extinction: null
@@ -391,6 +423,8 @@ inventaire:
     - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Nouvelle-Calédonie\
         \ » et fiche de cotisations 2026 ; page « Le montant de ma retraite » de la\
         \ CAFAT (délibérations du congrès, compétence locale, hors JORF)", id: null}
+    - {reference: "loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie,\
+        \ article 22 : la protection sociale est de sa compétence", id: JORFTEXT000000393606}
     - {reference: "délibération n° 458 du 8 janvier 2009 portant réforme de la branche\
         \ d'assurance vieillesse et veuvage du régime général de la sécurité sociale\
         \ en Nouvelle-Calédonie, articles 1er à 4 dans la rédaction de la délibération\
@@ -439,7 +473,9 @@ inventaire:
   - code: wallis_et_futuna
     nom: Retraite des salariés de Wallis-et-Futuna
     famille: base_prive
-    population: Salariés de Wallis-et-Futuna
+    population: >-
+      Les salariés du privé et les agents publics déclarés sur le territoire ; les fonctionnaires
+      de l'État n'y cotisent pas.
     creation: 1975
     fermeture: null
     extinction: null
@@ -458,6 +494,8 @@ inventaire:
         \ les prestations familiales à 6 % de l'employeur ; IEOM, rapports annuels économiques\
         \ de Wallis-et-Futuna, 2004 à 2022 : le taux de chaque année, et la caisse locale\
         \ de retraites d'avant 2009", id: null}
+    - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité\
+        \ sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396}
     manque: >-
       Le régime existe bel et bien, contrairement à ce que l'inventaire disait : 60
       ans, quinze ans de cotisation, 2,6 % puis 1,3 % par an sur les quinze meilleures
@@ -608,7 +646,7 @@ inventaire:
       Retraite complémentaire obligatoire des cultes (Arrco, puis Agirc-Arrco)
     famille: complementaire_prive
     population: >-
-      Ministres des cultes et religieux percevant une rémunération individuelle
+      Les ministres des cultes et les religieux payés individuellement, depuis 2006.
     creation: 2006
     fermeture: null
     extinction: null
@@ -632,7 +670,8 @@ inventaire:
   - code: carcom
     nom: Caisse de retraite complémentaire des ouvriers mineurs (CARCOM)
     famille: complementaire_prive
-    population: Ouvriers mineurs des Charbonnages de France
+    population: >-
+      Les ouvriers des Charbonnages de France et des houillères, depuis 1961.
     creation: 1961
     fermeture: null
     extinction: null
@@ -707,7 +746,8 @@ inventaire:
   - code: agirc_arrco
     nom: Retraite complémentaire Agirc-Arrco
     famille: complementaire_prive
-    population: Salariés du secteur privé
+    population: >-
+      Tous les salariés du privé : c'est leur retraite complémentaire, le deuxième étage.
     creation: 2019
     fermeture: null
     extinction: null
@@ -724,10 +764,14 @@ inventaire:
     textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)",
       id: null}
+    - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire",
+      id: LEGIARTI000047452643}
     - {reference: "arrêté du 24 avril 2018 portant extension et élargissement de l'accord",
       id: JORFTEXT000036847920}
     - {reference: "avenant n° 17 du 22 novembre 2023, arrêté d'extension du 15 avril\
         \ 2024", id: JORFTEXT000049424935}
+    - {reference: "accord national interprofessionnel du 10 mai 2019 : six mois de réserves\
+        \ au moins, à quinze ans", id: null}
 
   - code: ipacte
     nom: >-
@@ -834,10 +878,8 @@ inventaire:
       publiques (Ircantec)
     famille: complementaire_prive
     population: >-
-      Agents non titulaires des trois fonctions publiques, élus locaux, membres du CESE
-      entrés en fonction depuis le 1er septembre 2023, praticiens hospitaliers (le «
-      régime des médecins » de l'échantillon interrégimes : une assiette aux deux tiers
-      des émoluments, non un régime distinct)
+      Les contractuels de l'État, des collectivités et des hôpitaux, et les élus locaux
+      : leur complémentaire.
     creation: 1971
     fermeture: null
     extinction: null
@@ -848,7 +890,7 @@ inventaire:
     statuts: [contractuel_public, contractuel_public_non_cadre, elu_local, elu_local_affilie_en_1992,
       elu_local_ayant_cesse_son_activite, membre_cese, agent_statutaire_canssm]
     textes:
-    - {reference: décret n° 70-1277 du 23 décembre 1970, id: null}
+    - {reference: décret n° 70-1277 du 23 décembre 1970, id: JORFTEXT000000306984}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement\
         \ du régime", id: LEGITEXT000024251295}
     - {reference: "arrêté du 18 juillet 1983 et arrêté du 7 mars 1986 relatifs à l'assiette\
@@ -859,7 +901,8 @@ inventaire:
   - code: elus_locaux_ircantec
     nom: Affiliation des élus locaux à l'Ircantec
     famille: complementaire_prive
-    population: Maires, adjoints et élus indemnisés
+    population: >-
+      Les maires, adjoints et autres élus locaux qui touchent une indemnité de fonction.
     creation: 1973
     fermeture: null
     extinction: null
@@ -898,7 +941,9 @@ inventaire:
       Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première
       tranche de salaire
     famille: special
-    population: Personnel navigant technique et commercial
+    population: >-
+      Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général et de
+      l'Agirc-Arrco, pas à leur place.
     creation: 1963
     fermeture: null
     extinction: null
@@ -912,6 +957,8 @@ inventaire:
         \ 2023)", id: null}
     - {reference: "code des transports, partie réglementaire, depuis le 1er novembre\
         \ 2023", id: null}
+    - {reference: "code des transports, R. 6527-22 : le taux plein à trente annuités,\
+        \ et la décote", id: LEGIARTI000048325102}
     - {reference: "décret n° 2011-1500 du 10 novembre 2011, article 26 (conditions de\
         \ 2012 à 2020 à l'année d'effet, dispositif transitoire des nés avant 1971 depuis\
         \ 2022)", id: LEGIARTI000044496248}
@@ -931,7 +978,9 @@ inventaire:
       Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), seconde
       tranche de salaire
     famille: special
-    population: Personnel navigant, entre quatre et huit plafonds
+    population: >-
+      Le personnel navigant de l'aviation civile, sur la part du salaire de quatre à
+      huit plafonds de la Sécurité sociale.
     creation: 1963
     fermeture: null
     extinction: null
@@ -951,7 +1000,9 @@ inventaire:
   - code: ircec_raap
     nom: Régime des artistes-auteurs professionnels (IRCEC)
     famille: liberal
-    population: Artistes-auteurs
+    population: >-
+      Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs
+      : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.
     creation: 1962
     fermeture: null
     extinction: null
@@ -962,7 +1013,7 @@ inventaire:
     statuts: [artiste_auteur, auteur_dramatique, auteur_lyrique]
     textes:
     - {reference: "décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse\
-        \ complémentaire commun aux artistes", id: LEGIARTI000006781618}
+        \ complémentaire commun aux artistes", id: LEGIARTI000025102749}
     - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC",
       id: LEGIARTI000028255012}
     - {reference: "décret n° 62-420, article 2, rédaction du 1er janvier 1981 : cinq\
@@ -980,8 +1031,8 @@ inventaire:
       RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC)
     famille: liberal
     population: >-
-      Auteurs dramatiques (SACD) et compositeurs (SACEM), qui cotisent au RAAP à la
-      moitié du taux
+      Les auteurs dramatiques et les compositeurs de musique, qui cotisent déjà au RACD
+      ou au RACL.
     creation: 2016
     fermeture: null
     extinction: null
@@ -1003,7 +1054,9 @@ inventaire:
   - code: ircec_racd
     nom: Régime des auteurs et compositeurs dramatiques (IRCEC)
     famille: liberal
-    population: Auteurs et compositeurs dramatiques, auteurs de l'audiovisuel
+    population: >-
+      Les auteurs de théâtre, de cinéma et de télévision, dès le premier euro de droits
+      d'auteur.
     creation: 1964
     fermeture: null
     extinction: null
@@ -1015,7 +1068,7 @@ inventaire:
     textes:
     - {reference: "décret n° 64-226 du 11 mars 1964 relatif au régime d'assurance vieillesse\
         \ complémentaire des auteurs et compositeurs dramatiques, article 2 (8 % des\
-        \ droits)", id: LEGIARTI000006761271}
+        \ droits)", id: LEGIARTI000025102797}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (prix d'achat 4,78 €, valeur de\
         \ service 0,421 €)", id: null}
     manque: >-
@@ -1028,7 +1081,9 @@ inventaire:
   - code: ircec_racl
     nom: Régime des auteurs et compositeurs lyriques (IRCEC)
     famille: liberal
-    population: Auteurs et compositeurs lyriques
+    population: >-
+      Les auteurs et compositeurs de musique et les dialoguistes de doublage dont les
+      droits Sacem passent le seuil d'affiliation.
     creation: 1962
     fermeture: null
     extinction: null
@@ -1040,7 +1095,7 @@ inventaire:
     textes:
     - {reference: "décret n° 61-1304 du 4 décembre 1961 relatif au régime d'assurance\
         \ vieillesse complémentaire des auteurs et compositeurs de musique, article\
-        \ 1", id: LEGIARTI000006781613}
+        \ 1", id: LEGIARTI000018123908}
     - {reference: "décret n° 61-1304, article 3 : 5 % des droits de l'année précédente,\
         \ 6,5 % depuis le 1er janvier 2012", id: LEGIARTI000025102783}
     - {reference: "arrêté du 9 mars 1987 portant approbation des modifications apportées\
@@ -1058,12 +1113,8 @@ inventaire:
     nom: Régimes professionnels de salariés intégrés à l'Agirc-Arrco
     famille: complementaire_prive
     population: >-
-      Personnels des banques (régime professionnel AFB, intégré en 1994), des organismes
-      de sécurité sociale (CPPOSS, 1994), des caisses d'épargne (CGRCE, 2000), du Crédit
-      agricole, des chambres de commerce et d'industrie (régime annexé au statut de
-      1973), VRP (IRREP), cadres et salariés agricoles (CAMARCA, 1973), personnel au
-      sol statutaire d'Air France (règlement de retraite approuvé par arrêté, 1956,
-      devenu régime différentiel au-dessus de l'Agirc-Arrco en 1993)
+      Les anciens des banques, de la sécurité sociale, des caisses d'épargne, des CCI,
+      les VRP et les cadres agricoles.
     creation: 1947
     fermeture: 1993
     extinction: null
@@ -1107,7 +1158,9 @@ inventaire:
     nom: >-
       Régime additionnel de retraite des enseignants du privé sous contrat
     famille: special
-    population: Maîtres de l'enseignement privé sous contrat
+    population: >-
+      Les maîtres de l'enseignement privé sous contrat, payés par l'État, en plus du
+      régime général et de l'Agirc-Arrco, depuis 2005.
     creation: 2005
     fermeture: null
     extinction: null
@@ -1131,7 +1184,9 @@ inventaire:
       Affiliation des représentants français au Parlement européen au régime général
       et à l'Ircantec
     famille: complementaire_prive
-    population: Représentants au Parlement européen ni députés ni sénateurs
+    population: >-
+      Les représentants de la France au Parlement européen, qui ne sont ni députés ni
+      sénateurs, sur l'indemnité de l'État.
     creation: 1979
     fermeture: null
     extinction: null
@@ -1186,7 +1241,9 @@ inventaire:
     nom: >-
       Pensions civiles et militaires de retraite (Service des retraites de l'État)
     famille: fonction_publique
-    population: Fonctionnaires civils de l'État, magistrats, militaires
+    population: >-
+      Enseignants, policiers, militaires, agents des ministères : une seule pension,
+      base et complémentaire réunies.
     creation: 1948
     fermeture: null
     extinction: null
@@ -1215,6 +1272,14 @@ inventaire:
     - {reference: "décret n° 2011-2103 du 30 décembre 2011, articles 2, 4 et 6 (relèvement\
         \ des âges classés, des limites de durée de services des militaires et des durées\
         \ de services qui ouvrent leur pension)", id: LEGIARTI000025100416}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 13 : 75 %\
+        \ pour une durée complète", id: LEGIARTI000053280906}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 14 : la décote",
+      id: LEGIARTI000048844775}
+    - {reference: "code des pensions civiles et militaires de retraite, L. 15 : le traitement\
+        \ des six derniers mois", id: LEGIARTI000006362708}
+    - {reference: "décret n° 2009-1052 du 26 août 2009, article 1 : le service des retraites\
+        \ de l'État, rattaché au directeur général des finances publiques", id: LEGIARTI000040486366}
     manque: >-
       Les bonifications de SERVICE — dépaysement, campagne, services aériens — ne sont
       pas servies, faute de connaître le corps et le détail des services ; celle du
@@ -1231,7 +1296,8 @@ inventaire:
   - code: cnracl
     nom: Régime des fonctionnaires territoriaux et hospitaliers (CNRACL)
     famille: fonction_publique
-    population: Fonctionnaires territoriaux et hospitaliers
+    population: >-
+      Fonctionnaires des mairies, des départements, des régions et des hôpitaux.
     creation: 1945
     fermeture: null
     extinction: null
@@ -1246,7 +1312,7 @@ inventaire:
     - {reference: ordonnance n° 45-993 du 17 mai 1945, id: null}
     - {reference: décret n° 47-1846 du 19 septembre 1947, id: null}
     - {reference: "décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite\
-        \ des fonctionnaires affiliés à la CNRACL", id: null}
+        \ des fonctionnaires affiliés à la CNRACL", id: JORFTEXT000000611945}
 
   - code: caisses_communales_avant_1945
     nom: >-
@@ -1272,7 +1338,9 @@ inventaire:
   - code: fspoeie
     nom: Régime de retraite des ouvriers de l'État (FSPOEIE)
     famille: fonction_publique
-    population: Ouvriers de l'État
+    population: >-
+      Les ouvriers des établissements industriels de l'État : arsenaux, ateliers de
+      la Défense, Imprimerie nationale.
     creation: 1928
     fermeture: null
     extinction: null
@@ -1287,11 +1355,14 @@ inventaire:
         \ du régime des pensions des ouvriers des établissements industriels de l'État",
       id: LEGIARTI000006767403}
     - {reference: décret n° 2004-1056 du 5 octobre 2004, id: null}
+    - {reference: "décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient\
+        \ lieu du régime général et de l'Ircantec", id: LEGIARTI000006781477}
 
   - code: rafp
     nom: Retraite additionnelle de la fonction publique
     famille: additionnel_capitalise
-    population: Fonctionnaires des trois fonctions publiques, sur leurs primes
+    population: >-
+      Tous les fonctionnaires : une petite retraite en plus, sur leurs primes.
     creation: 2005
     fermeture: null
     extinction: null
@@ -1306,13 +1377,13 @@ inventaire:
     textes:
     - {reference: 'loi n° 2003-775 du 21 août 2003, article 76', id: null}
     - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle\
-        \ de la fonction publique", id: null}
+        \ de la fonction publique", id: JORFTEXT000000803653}
 
   - code: assemblees_parlementaires
     nom: Pensions des anciens députés et des anciens sénateurs
     famille: special
     population: >-
-      Députés, sénateurs, fonctionnaires de l'Assemblée nationale et du Sénat
+      Les députés et les sénateurs, chacun à la caisse de son assemblée.
     creation: 1904
     fermeture: null
     extinction: null
@@ -1355,7 +1426,9 @@ inventaire:
     nom: >-
       Régime de retraite des anciens membres du Conseil économique, social et environnemental
     famille: special
-    population: Membres du CESE
+    population: >-
+      Les membres du Conseil économique, social et environnemental désignés avant le
+      1er septembre 2023 ; les suivants vont au régime général et à l'Ircantec.
     creation: 1957
     fermeture: 2023
     extinction: null
@@ -1381,8 +1454,8 @@ inventaire:
       Régime de retraite des fonctionnaires de la France d'outre-mer (CRFOM)
     famille: fonction_publique
     population: >-
-      Fonctionnaires et agents des cadres locaux des colonies, protectorats et territoires
-      d'outre-mer
+      Les fonctionnaires des cadres coloniaux ; fermée en 1976, elle ne fait plus que
+      payer des pensions.
     creation: 1924
     fermeture: 1976
     extinction: null
@@ -1416,8 +1489,8 @@ inventaire:
       garanties)
     famille: fonction_publique
     population: >-
-      Fonctionnaires français des cadres d'Algérie, du Maroc et de Tunisie, agents des
-      communes d'Algérie
+      Les anciens fonctionnaires français d'Algérie, du Maroc et de Tunisie, dont l'État
+      garantit les pensions depuis l'indépendance.
     creation: 1903
     fermeture: 1962
     extinction: null
@@ -1473,8 +1546,8 @@ inventaire:
       Mayotte (CRFM)
     famille: fonction_publique
     population: >-
-      Agents titulaires de la collectivité, des communes et des établissements publics
-      de Mayotte, avant leur intégration dans les fonctions publiques
+      Les agents des collectivités publiques de Mayotte d'avant leur intégration dans
+      les fonctions publiques, achevée fin 2010.
     creation: 1977
     fermeture: 2010
     extinction: null
@@ -1518,8 +1591,8 @@ inventaire:
       Régimes de retraite des élus des assemblées de Polynésie française et de Nouvelle-Calédonie
     famille: special
     population: >-
-      Représentants à l'assemblée et membres du gouvernement de la Polynésie française
-      ; membres du congrès, des assemblées de province et du gouvernement de la Nouvelle-Calédonie
+      Les élus et les membres du gouvernement de la Polynésie française et de la Nouvelle-Calédonie,
+      provinces comprises.
     creation: null
     fermeture: null
     extinction: null
@@ -1568,7 +1641,8 @@ inventaire:
       Régime de retraite des fonctionnaires de Nouvelle-Calédonie (CLR)
     famille: fonction_publique
     population: >-
-      Fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
+      Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
+      : ils ont leur propre caisse, à la place de la CNRACL.
     creation: 1954
     fermeture: null
     extinction: null
@@ -1604,7 +1678,9 @@ inventaire:
       Régime temporaire de retraite des maîtres de l'enseignement privé sous contrat
       (RETREP)
     famille: fonction_publique
-    population: Maîtres et documentalistes de l'enseignement privé sous contrat
+    population: >-
+      Les maîtres et documentalistes de l'enseignement privé sous contrat, qui partent
+      au même âge que leurs collègues titulaires du public.
     creation: 1980
     fermeture: null
     extinction: null
@@ -1647,7 +1723,8 @@ inventaire:
       Régimes locaux de retraite des collectivités et établissements publics d'Alsace-Moselle
     famille: fonction_publique
     population: >-
-      Agents titulaires des collectivités d'Alsace-Moselle non affiliés à la CNRACL
+      Les titulaires des collectivités d'Alsace-Moselle qui ne sont pas à la CNRACL
+      : des dizaines de régimes, un par collectivité.
     creation: null
     fermeture: null
     extinction: null
@@ -1683,7 +1760,8 @@ inventaire:
       Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle
     famille: fonction_publique
     population: >-
-      Ministres des cultes reconnus d'Alsace-Moselle et employés des autorités religieuses
+      Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, que l'État
+      rémunère, et leurs veuves et orphelins.
     creation: 1909
     fermeture: null
     extinction: null
@@ -1731,7 +1809,8 @@ inventaire:
       aérienne (ATC-ICNA)
     famille: fonction_publique
     population: >-
-      Ingénieurs du contrôle de la navigation aérienne radiés des cadres
+      Les ingénieurs du contrôle de la navigation aérienne radiés des cadres, en plus
+      de leur pension de fonctionnaire de l'État.
     creation: 1997
     fermeture: null
     extinction: null
@@ -1775,8 +1854,8 @@ inventaire:
       Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux
     famille: fonction_publique
     population: >-
-      Anciens cantonniers et agents des Ponts et Chaussées, du chemin de fer de l'Hérault
-      et des cantonniers de l'Isère
+      Les anciens cantonniers et agents des Ponts et Chaussées, du chemin de fer de
+      l'Hérault et des cantonniers de l'Isère.
     creation: 1896
     fermeture: null
     extinction: null
@@ -1810,8 +1889,8 @@ inventaire:
       Régimes de retraite par rente des élus locaux constitués avant 1992
     famille: special
     population: >-
-      Anciens conseillers généraux de cinq départements et autres élus locaux d'avant
-      1992
+      Les anciens conseillers généraux, régionaux et municipaux affiliés aux caisses
+      que leurs collectivités avaient créées avant 1992.
     creation: null
     fermeture: 1992
     extinction: null
@@ -1842,7 +1921,8 @@ inventaire:
       Régime de retraite des anciens membres de l'Assemblée de l'Union française
     famille: special
     population: >-
-      Anciens membres de l'Assemblée de l'Union française (IVe République)
+      Les anciens conseillers de l'Assemblée de l'Union française, disparue en 1958,
+      et leurs ayants droit.
     creation: null
     fermeture: 1958
     extinction: null
@@ -1868,7 +1948,7 @@ inventaire:
   - code: sncf
     nom: Régime spécial de retraite du personnel de la SNCF (CPRPF)
     famille: special
-    population: Agents du cadre permanent recrutés avant 2020
+    population: Les cheminots embauchés au statut avant 2020.
     creation: 1909
     fermeture: 2020
     extinction: null
@@ -1882,12 +1962,14 @@ inventaire:
         \ des grands réseaux de chemins de fer", id: null}
     - {reference: 'code de la sécurité sociale, R. 711-1 6°', id: LEGIARTI000048031379}
     - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite\
-        \ du personnel de la SNCF", id: null}
+        \ du personnel de la SNCF", id: JORFTEXT000019107455}
+    - {reference: "loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire\
+        \ : plus d'embauche au statut à compter du 1er janvier 2020", id: null}
 
   - code: ratp
     nom: Régime spécial de retraite du personnel de la RATP (CRP RATP)
     famille: special
-    population: Agents statutaires recrutés avant septembre 2023
+    population: Les agents embauchés avant septembre 2023.
     creation: 1900
     fermeture: 2023
     extinction: null
@@ -1899,13 +1981,17 @@ inventaire:
     textes:
     - {reference: "loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)",
       id: null}
+    - {reference: 'code de la sécurité sociale, R. 711-1 : les régimes spéciaux', id: LEGIARTI000048031379}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés\
+        \ du 1er septembre 2023", id: JORFTEXT000047445077}
     - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites\
         \ du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570}
 
   - code: ieg
     nom: Régime des industries électriques et gazières (CNIEG)
     famille: special
-    population: Personnels statutaires des IEG recrutés avant septembre 2023
+    population: >-
+      Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.
     creation: 1946
     fermeture: 2023
     extinction: null
@@ -1915,15 +2001,19 @@ inventaire:
     couverture: modelise
     statuts: [agent_ieg]
     textes:
+    - {reference: "loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la\
+        \ contribution tarifaire d'acheminement", id: JORFTEXT000000787077}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés\
+        \ du 1er septembre 2023", id: JORFTEXT000047445077}
     - {reference: "loi n° 46-628 du 8 avril 1946, article 47, et décret n° 46-1541 du\
-        \ 22 juin 1946 (statut national), annexe 3", id: LEGIARTI000006632496}
+        \ 22 juin 1946 (statut national), annexe 3", id: LEGIARTI000052046924}
     - {reference: 'code de la sécurité sociale, R. 711-1 8°', id: LEGIARTI000048031379}
 
   - code: marins
     nom: Régime des marins (ENIM)
     famille: special
     population: >-
-      Marins du commerce, de la pêche et de la plaisance professionnelle
+      Les marins du commerce, de la pêche et de la plaisance professionnelle.
     creation: 1673
     fermeture: null
     extinction: null
@@ -1933,6 +2023,7 @@ inventaire:
     couverture: partiel
     statuts: [marin]
     textes:
+    - {reference: 'code des transports, L. 5551-1 : les marins affiliés', id: LEGIARTI000042175295}
     - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite\
         \ des marins français de commerce, de pêche ou de plaisance et des agents du\
         \ service général à bord des navires, articles 4, 12 à 16, 54 à 56, 62 et 63\
@@ -2018,8 +2109,6 @@ inventaire:
         \ du Journal officiel imprimé et transcrits ; 29 décembre 2004, 2 janvier 2006\
         \ (et son rectificatif), 26 décembre 2006, transcrits ; 2008 à 2026 lus dans\
         \ l'index (grille des vingt catégories)", id: JORFARTI000017964781}
-    - {reference: "loi n° 53-306 du 10 avril 1953, article 1er : majoration de 23 %\
-        \ des salaires forfaitaires au 1er janvier 1953", id: LEGIARTI000006759087}
     - {reference: "loi n° 51-238 du 28 février 1951, article 3 : taux de la contribution\
         \ patronale (7,25 au commerce, 6,75 à la pêche) et de la cotisation du marin\
         \ (6,50) au 1er janvier 1951 (fac-similé du JO du 1er mars 1951, p. 2084)",
@@ -2053,7 +2142,9 @@ inventaire:
   - code: mines
     nom: Régime spécial des mines (CANSSM)
     famille: special
-    population: Ouvriers et employés des mines, recrutés avant septembre 2010
+    population: >-
+      Les mineurs et les employés des mines recrutés avant septembre 2010, et leurs
+      veuves.
     creation: 1894
     fermeture: 2010
     extinction: null
@@ -2066,7 +2157,7 @@ inventaire:
     - {reference: "loi du 29 juin 1894 sur les caisses de secours et de retraites des\
         \ ouvriers mineurs", id: null}
     - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la\
-        \ sécurité sociale dans les mines", id: null}
+        \ sécurité sociale dans les mines", id: JORFTEXT000000867981}
     - {reference: 'code de la sécurité sociale, R. 711-1 5°', id: LEGIARTI000048031379}
     manque: >-
       La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la CARCOM,
@@ -2090,7 +2181,7 @@ inventaire:
     nom: Régime des clercs et employés de notaires (CRPCEN)
     famille: special
     population: >-
-      Clercs et employés de notaires recrutés avant le 1er septembre 2023
+      Les salariés des études de notaire embauchés avant septembre 2023.
     creation: 1937
     fermeture: 2023
     extinction: null
@@ -2110,6 +2201,8 @@ inventaire:
         \ meilleures années, écrêté de trois à sept plafonds)", id: LEGIARTI000019375465}
     - {reference: "décret n° 90-1215 du 20 décembre 1990, article 96 (coefficients de\
         \ revalorisation du régime général)", id: LEGIARTI000006775261}
+    - {reference: "loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215\
+        \ du 20 décembre 1990 portant son application", id: JORFTEXT000000717193}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er III (fermeture aux\
         \ clercs et employés recrutés à compter du 1er septembre 2023)", id: JORFARTI000047445082}
     manque: >-
@@ -2139,7 +2232,8 @@ inventaire:
   - code: banque_de_france
     nom: Régime spécial de retraite de la Banque de France
     famille: special
-    population: Agents titulaires recrutés avant le 1er septembre 2023
+    population: >-
+      Les agents de la Banque de France embauchés avant septembre 2023.
     creation: 1806
     fermeture: 2023
     extinction: null
@@ -2160,7 +2254,7 @@ inventaire:
     nom: Régime de retraite du personnel de l'Opéra national de Paris
     famille: special
     population: >-
-      Personnels de l'Opéra, artistes du ballet et de l'orchestre compris
+      Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
     creation: 1698
     fermeture: null
     extinction: null
@@ -2171,13 +2265,13 @@ inventaire:
     statuts: [personnel_opera]
     textes:
     - {reference: "décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites\
-        \ des personnels de l'Opéra", id: null}
+        \ des personnels de l'Opéra, article 6", id: LEGIARTI000029135150}
     - {reference: 'code de la sécurité sociale, R. 711-1 10°', id: LEGIARTI000048031379}
 
   - code: comedie_francaise
     nom: Régime de retraite du personnel de la Comédie-Française
     famille: special
-    population: Personnels de la Comédie-Française
+    population: Les comédiens et les personnels de la Comédie-Française.
     creation: 1812
     fermeture: null
     extinction: null
@@ -2198,7 +2292,8 @@ inventaire:
   - code: port_strasbourg
     nom: Régime de retraite du personnel du port autonome de Strasbourg
     famille: special
-    population: Agents du port autonome de Strasbourg
+    population: >-
+      Les agents du Port autonome de Strasbourg, sous son règlement de retraite.
     creation: 1926
     fermeture: null
     extinction: null
@@ -2220,7 +2315,9 @@ inventaire:
   - code: seita
     nom: Régime de retraite du personnel de la SEITA
     famille: special
-    population: Personnels recrutés avant 1981
+    population: >-
+      Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis, il ne
+      fait plus que payer des pensions.
     creation: 1935
     fermeture: 1981
     extinction: null
@@ -2231,6 +2328,8 @@ inventaire:
     statuts: [agent_seita]
     textes:
     - {reference: 'ordonnance n° 59-80 du 7 janvier 1959, article 3', id: null}
+    - {reference: "décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité,\
+        \ 75 % au plus", id: LEGIARTI000006324645}
     - {reference: 'loi n° 84-603 du 13 juillet 1984, article 6', id: LEGIARTI000006302124}
     - {reference: "décret n° 85-844 du 8 août 1985 portant statut du personnel de la\
         \ SEITA, article 63", id: LEGIARTI000006325837}
@@ -2247,8 +2346,8 @@ inventaire:
       puis la CNAV depuis le 1er octobre 1992
     famille: special
     population: >-
-      Agents des chemins de fer secondaires, des chemins de fer d'intérêt local et des
-      tramways, embauchés avant le 1er octobre 1954
+      Les agents des chemins de fer secondaires, d'intérêt local et des tramways embauchés
+      avant le 1er octobre 1954.
     creation: 1922
     fermeture: 1954
     extinction: null
@@ -2277,20 +2376,21 @@ inventaire:
         \ indemnités de cherté de vie (le n° 51-427, absent des index, au JO du 17 avril\
         \ 1951, p. 3815)", id: JORFTEXT000000686708}
     - {reference: "décret n° 54-25 du 9 janvier 1954, limite d'âge (JO du 10 janvier\
-        \ 1954, p. 421 ; absent des index de la DILA)"}
+        \ 1954, p. 421 ; absent des index de la DILA)", id: null}
     - {reference: "loi n° 50-1010 du 19 août 1950 étendant la loi aux agents des services\
         \ publics réguliers de voyageurs et de marchandises (jamais appliquée ; abrogée\
         \ par le décret n° 54-953, article 6)", id: JORFTEXT000000500839}
     - {reference: 'décret n° 54-953 du 14 septembre 1954, articles 1er, 2, 4 et 6',
       id: JORFTEXT000000673682}
     - {reference: "loi n° 55-359 du 3 avril 1955, article 49, taux des cotisations (JO\
-        \ du 4 avril 1955, p. 3371 ; absente des index de la DILA), transcrit dans data/reference/textes/apportes/"}
+        \ du 4 avril 1955, p. 3371 ; absente des index de la DILA), transcrit dans data/reference/textes/apportes/",
+      id: null}
     - {reference: 'décret n° 55-1513 du 23 novembre 1955, article 5', id: JORFTEXT000000491792}
     - {reference: 'arrêté du 11 avril 1957, révision des pensions', id: JORFTEXT000000841677}
     - {reference: "loi n° 57-354 du 22 mars 1957 (majorations pour enfants des pensions\
         \ de réforme)", id: JORFTEXT000000692692}
     - {reference: "arrêtés annuels de révision des pensions de 1957 à 1987 et du 29\
-        \ décembre 1988, transcrits dans data/reference/textes/apportes/"}
+        \ décembre 1988, transcrits dans data/reference/textes/apportes/", id: null}
     - {reference: 'décret n° 61-1141 du 16 octobre 1961 (article 13, 2° à 5°)', id: JORFTEXT000000685300}
     - {reference: "décret n° 70-126 du 6 février 1970 (article 12, 4°, article 17 bis)",
       id: JORFTEXT000000306981}
@@ -2346,7 +2446,9 @@ inventaire:
   - code: cavimac
     nom: Régime des cultes (CAVIMAC)
     famille: special
-    population: Ministres des cultes et membres des congrégations religieuses
+    population: >-
+      Les ministres des cultes et les membres des congrégations religieuses, qui n'ont
+      pas de salaire.
     creation: 1979
     fermeture: null
     extinction: null
@@ -2364,7 +2466,9 @@ inventaire:
     nom: >-
       Régime d'allocation viagère des gérants de débits de tabac (RAVGDT)
     famille: special
-    population: Gérants de débits de tabac
+    population: >-
+      Les gérants de débits de tabac, sur les remises que leur vaut la vente des tabacs,
+      en plus du régime des commerçants.
     creation: 1963
     fermeture: null
     extinction: null
@@ -2440,7 +2544,8 @@ inventaire:
   - code: ortf
     nom: Régime de retraite des personnels de l'ORTF
     famille: special
-    population: Personnels de l'Office de radiodiffusion-télévision française
+    population: >-
+      Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.
     creation: 1964
     fermeture: 1975
     extinction: null
@@ -2471,7 +2576,9 @@ inventaire:
       Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer
       d'Afrique du Nord
     famille: special
-    population: Anciens agents des chemins de fer coloniaux et d'Afrique du Nord
+    population: >-
+      Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord, fermée aux
+      indépendances.
     creation: 1930
     fermeture: 1962
     extinction: null
@@ -2495,7 +2602,7 @@ inventaire:
         \ (texte tenu à la Caisse des dépôts)", id: JORFTEXT000000742477}
     - {reference: "code de la sécurité sociale, L. 134-3, 3°, i et j (la Cnav assure\
         \ l'équilibre des régimes des chemins de fer d'Afrique du Nord et d'outre-mer\
-        \ et des régies ferroviaires), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000048701250}
+        \ et des régies ferroviaires), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000051288904}
     raison_hors_champ: >-
       Régimes de rapatriés en extinction, gérés par l'État depuis 1993, dont la Cnav
       assure l'équilibre depuis 2025 (L. 134-3, 3°, i et j) ; les services d'Algérie
@@ -2506,7 +2613,9 @@ inventaire:
     nom: >-
       Prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires
     famille: special
-    population: Sapeurs-pompiers volontaires
+    population: >-
+      Les sapeurs-pompiers volontaires qui cessent le service après au moins quinze
+      ans.
     creation: 2005
     fermeture: null
     extinction: null
@@ -2516,7 +2625,7 @@ inventaire:
     couverture: hors_champ
     statuts: []
     textes:
-    - {reference: 'loi n° 96-370 du 3 mai 1996, article 15-1 (rédaction de 2004)', id: LEGIARTI000006367738}
+    - {reference: 'loi n° 96-370 du 3 mai 1996, article 15-1', id: LEGIARTI000044375676}
     raison_hors_champ: >-
       Une prestation financée par les collectivités, sans cotisation du bénéficiaire
       : ce n'est pas un régime de retraite au sens du modèle.
@@ -2693,8 +2802,8 @@ inventaire:
       »)
     famille: special
     population: >-
-      Agents statutaires de la Caisse autonome nationale de la sécurité sociale dans
-      les mines
+      Les agents statutaires de la caisse de sécurité sociale des mines, recrutés jusqu'au
+      30 avril 2005.
     creation: 1947
     fermeture: 2005
     extinction: null
@@ -2785,7 +2894,8 @@ inventaire:
       Havre et de Marseille
     famille: special
     population: >-
-      Personnel titulaire des ports autonomes et des chambres de commerce concessionnaires
+      Le personnel titulaire de trois ports et de leurs chambres de commerce, sous des
+      règlements antérieurs à la sécurité sociale.
     creation: null
     fermeture: null
     extinction: null
@@ -2831,7 +2941,9 @@ inventaire:
     nom: >-
       Pension statutaire et complément de pension des anciens agents de la SUDAC
     famille: special
-    population: Anciens agents de la SUDAC, concessionnaire de la Ville de Paris
+    population: >-
+      Les anciens agents de la Société urbaine de distribution d'air comprimé, concessionnaire
+      de la Ville de Paris.
     creation: null
     fermeture: null
     extinction: null
@@ -2860,7 +2972,9 @@ inventaire:
       Régime de retraite du personnel sédentaire de la Compagnie générale maritime et
       financière (CRCGMF)
     famille: special
-    population: Personnel à terre de la Transat et des Messageries maritimes
+    population: >-
+      Le personnel à terre de la Transat et des Messageries maritimes ; les navigants
+      relèvent de l'ENIM.
     creation: null
     fermeture: null
     extinction: null
@@ -2889,7 +3003,8 @@ inventaire:
   - code: chemin_fer_franco_ethiopien
     nom: Régime de retraite du chemin de fer franco-éthiopien (CRCFE)
     famille: special
-    population: Anciens agents français du chemin de fer franco-éthiopien
+    population: >-
+      Les anciens agents français de la ligne Djibouti - Addis-Abeba, et leurs veuves.
     creation: null
     fermeture: null
     extinction: null
@@ -2938,7 +3053,9 @@ inventaire:
   - code: cancava_avant_1973
     nom: Droits en points d'avant 1973 du régime de base des artisans
     famille: non_salarie
-    population: Artisans, années de 1949 à 1972
+    population: >-
+      Les artisans, pour leurs années d'activité de 1949 à 1972, avant l'alignement
+      sur le régime général.
     creation: 1949
     fermeture: 1972
     extinction: null
@@ -2972,7 +3089,9 @@ inventaire:
     nom: >-
       Droits en points d'avant 1973 du régime de base des industriels et commerçants
     famille: non_salarie
-    population: Industriels et commerçants, années de 1949 à 1972
+    population: >-
+      Les industriels et commerçants, pour leurs années d'activité de 1949 à 1972, avant
+      l'alignement sur le régime général.
     creation: 1949
     fermeture: 1972
     extinction: null
@@ -3062,7 +3181,7 @@ inventaire:
     - {reference: "décret n° 76-1230 du 21 décembre 1976 (exonération du pensionné seul\
         \ au 1er janvier 1977)", id: JORFTEXT000000307558}
     - {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, p. 1782-1783\
-        \ (régime transitoire prolongé à 1977)"}
+        \ (régime transitoire prolongé à 1977)", id: null}
     - {reference: "décret n° 78-206 du 21 février 1978, art. 1er à 8 (régime définitif\
         \ au 1er janvier 1978 ; 0,50 % et 1,82 %)", id: LEGIARTI000006766006}
     - {reference: "code de la sécurité sociale, D. 635-32 à D. 635-38 (codification\
@@ -3090,8 +3209,8 @@ inventaire:
       Régime complémentaire des entrepreneurs du bâtiment et des travaux publics (1950-1998)
     famille: non_salarie
     population: >-
-      Entrepreneurs du bâtiment et des travaux publics employeurs de personnel, affiliés
-      avant 1998
+      Les entrepreneurs du bâtiment et des travaux publics employeurs de personnel,
+      affiliés avant sa fermeture en 1998.
     creation: 1950
     fermeture: 1998
     extinction: null
@@ -3141,7 +3260,8 @@ inventaire:
   - code: rci
     nom: Régime complémentaire des indépendants
     famille: non_salarie
-    population: Artisans, industriels et commerçants
+    population: >-
+      Artisans et commerçants : leur deuxième étage. Leur base est l'Assurance retraite.
     creation: 2013
     fermeture: null
     extinction: null
@@ -3152,14 +3272,18 @@ inventaire:
     statuts: [artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
       gerant_debit_tabac, micro_entrepreneur, liberal_non_reglemente]
     textes:
+    - {reference: "code de la sécurité sociale, L. 635-1 : la retraite complémentaire\
+        \ des indépendants", id: LEGIARTI000037062054}
+    - {reference: 'code de la sécurité sociale, L. 612-1 : le rôle du CPSTI', id: LEGIARTI000036391010}
     - {reference: "arrêté du 9 février 2012 portant approbation du règlement du régime\
-        \ complémentaire obligatoire d'assurance vieillesse des indépendants", id: LEGIARTI000025397326}
+        \ complémentaire obligatoire d'assurance vieillesse des indépendants", id: LEGIARTI000049779679}
 
   - code: micro_entrepreneurs
     nom: Régime micro-social des micro-entrepreneurs
     famille: non_salarie
     population: >-
-      Micro-entrepreneurs (artisans, commerçants, libéraux non réglementés)
+      Les artisans, commerçants et libéraux non réglementés qui cotisent sur leur chiffre
+      d'affaires.
     creation: 2009
     fermeture: null
     extinction: null
@@ -3173,8 +3297,8 @@ inventaire:
         \ 1er (L. 133-6-8)", id: LEGIARTI000019284945}
     - {reference: "décret n° 2018-1120 du 10 décembre 2018 relatif aux modalités d'application\
         \ du régime micro-social aux professionnels libéraux", id: LEGITEXT000037798308}
-    - {reference: "code de la sécurité sociale, L. 133-6-8 (prestations calculées sur\
-        \ le chiffre d'affaires après abattement de 71 %, 50 % ou 34 %)", id: LEGIARTI000033712872}
+    - {reference: "code de la sécurité sociale, L. 613-7 (prestations calculées sur\
+        \ le chiffre d'affaires après abattement de 71 %, 50 % ou 34 %)", id: LEGIARTI000048683570}
     - {reference: "code de la sécurité sociale, D. 131-6-3 (fraction du taux pendant\
         \ l'exonération de début d'activité)", id: LEGIARTI000034163578}
     manque: >-
@@ -3205,7 +3329,8 @@ inventaire:
     nom: Régime de base des professions libérales (CNAVPL)
     famille: liberal
     population: >-
-      Professions libérales réglementées et, jusqu'en 2018, non réglementées
+      Médecins, kinés, pharmaciens, architectes, experts-comptables… Une base commune,
+      puis une complémentaire par métier (CARMF, CARPIMKO, CIPAV…).
     creation: 1949
     fermeture: null
     extinction: null
@@ -3219,14 +3344,18 @@ inventaire:
       sage_femme, biologiste_liberal]
     textes:
     - {reference: loi n° 48-101 du 17 janvier 1948, id: null}
-    - {reference: "code de la sécurité sociale, L. 640-1 (professions affiliées, rédaction\
-        \ de la LFSS 2018)", id: LEGIARTI000036391511}
+    - {reference: "code de la sécurité sociale, L. 640-1 (professions affiliées ; liste\
+        \ resserrée par la LFSS 2018)", id: LEGIARTI000048684761}
     - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 (les libéraux hors\
         \ L. 640-1 affiliés avant le 1er janvier 2019 restent à la CNAVPL et à la Cipav)",
       id: JORFARTI000036339157}
     - {reference: 'code de la sécurité sociale, D. 643-1', id: LEGIARTI000029825121}
     - {reference: "code de la sécurité sociale, L. 643-1-1 (majoration de durée d'assurance\
         \ pour enfants, pensions prenant effet depuis le 1er avril 2010)", id: LEGIARTI000021537910}
+    - {reference: "code de la sécurité sociale, L. 641-1 : une caisse nationale et des\
+        \ sections professionnelles", id: LEGIARTI000036391505}
+    - {reference: "code de la sécurité sociale, L. 643-1 : la retraite de base en points",
+      id: LEGIARTI000021537907}
     manque: >-
       Le libéral non réglementé installé depuis 2019 relève du régime général et du
       RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemente`
@@ -3239,7 +3368,8 @@ inventaire:
   - code: carmf_complementaire
     nom: Complémentaire des médecins (CARMF)
     famille: liberal
-    population: Médecins libéraux
+    population: >-
+      Les médecins libéraux, au-dessus de la base commune des libéraux.
     creation: 1949
     fermeture: null
     extinction: null
@@ -3261,7 +3391,8 @@ inventaire:
     nom: >-
       Complémentaire des chirurgiens-dentistes et des sages-femmes (CARCDSF)
     famille: liberal
-    population: Chirurgiens-dentistes et sages-femmes libéraux
+    population: >-
+      Chirurgiens-dentistes et sages-femmes libéraux, ces dernières depuis 2009.
     creation: 1949
     fermeture: null
     extinction: null
@@ -3296,7 +3427,7 @@ inventaire:
   - code: cavp_complementaire
     nom: Complémentaire des pharmaciens (CAVP)
     famille: liberal
-    population: Pharmaciens libéraux
+    population: Pharmaciens et biologistes libéraux.
     creation: 1949
     fermeture: null
     extinction: null
@@ -3333,8 +3464,7 @@ inventaire:
     nom: Complémentaire des auxiliaires médicaux (CARPIMKO)
     famille: liberal
     population: >-
-      Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes,
-      orthoptistes
+      Infirmiers, kinés, pédicures-podologues, orthophonistes et orthoptistes libéraux.
     creation: 1984
     fermeture: null
     extinction: null
@@ -3344,12 +3474,16 @@ inventaire:
     couverture: modelise
     statuts: [auxiliaire_medical]
     textes:
-    - {reference: décret n° 84-143 du 22 février 1984, id: null}
+    - {reference: "décret n° 84-143 du 22 février 1984 relatif au régime d'assurance\
+        \ vieillesse complémentaire des infirmiers, masseurs-kinésithérapeutes, pédicures,\
+        \ orthophonistes et orthoptistes, article 1er", id: LEGIARTI000006766330}
+    - {reference: "décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143\
+        \ récrit", id: JORFARTI000054153756}
 
   - code: carpv_complementaire
     nom: Complémentaire des vétérinaires (CARPV)
     famille: liberal
-    population: Vétérinaires libéraux
+    population: Les vétérinaires non salariés inscrits à l'Ordre.
     creation: 1950
     fermeture: null
     extinction: null
@@ -3361,6 +3495,10 @@ inventaire:
     textes:
     - {reference: "décrets annuels fixant les cotisations du régime complémentaire des\
         \ vétérinaires (depuis 2016)", id: null}
+    - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre\
+        \ 2021", id: JORFTEXT000044220734}
+    - {reference: "décret n° 50-1318 du 21 octobre 1950, article 2 : les cotisations\
+        \ du régime complémentaire", id: LEGIARTI000054168212}
     manque: >-
       Dix périodes suivent les onze versions de l'article 2 du décret n° 50-1318 (actes
       médicaux par âge de 1950 à 1997, classes de revenu en AMV de 1998 à 2014, points
@@ -3377,7 +3515,8 @@ inventaire:
   - code: cavamac_complementaire
     nom: Complémentaire des agents généraux d'assurance (CAVAMAC)
     famille: liberal
-    population: Agents généraux d'assurance
+    population: >-
+      Les agents généraux et les mandataires non salariés de l'assurance.
     creation: 1968
     fermeture: null
     extinction: null
@@ -3426,7 +3565,7 @@ inventaire:
     nom: >-
       Complémentaire des experts-comptables et commissaires aux comptes (CAVEC)
     famille: liberal
-    population: Experts-comptables et commissaires aux comptes libéraux
+    population: Experts-comptables et commissaires aux comptes.
     creation: 1953
     fermeture: null
     extinction: null
@@ -3448,7 +3587,8 @@ inventaire:
     nom: Complémentaire des officiers ministériels (CAVOM)
     famille: liberal
     population: >-
-      Huissiers, commissaires-priseurs, greffiers des tribunaux de commerce
+      Commissaires de justice, greffiers des tribunaux de commerce, administrateurs
+      et mandataires judiciaires, avocats aux Conseils.
     creation: 1979
     fermeture: null
     extinction: null
@@ -3482,8 +3622,8 @@ inventaire:
     nom: Complémentaire de la Cipav
     famille: liberal
     population: >-
-      Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et professions
-      non réglementées
+      Architectes, ingénieurs-conseils, géomètres, psychologues, ostéopathes et les
+      quelques autres métiers que la loi nomme.
     creation: 1979
     fermeture: null
     extinction: null
@@ -3502,11 +3642,14 @@ inventaire:
     - {reference: "décret n° 2026-418 du 29 mai 2026, article 20 : articles 5-1 à 5-6\
         \ du décret n° 79-262 (âges, minoration, majoration pour trois enfants, report)",
       id: JORFARTI000054153655}
+    - {reference: 'code de la sécurité sociale, L. 640-1 : les métiers affiliés', id: LEGIARTI000048684761}
+    - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 : les autres au\
+        \ régime général", id: JORFARTI000036339157}
 
   - code: cprn_complementaire
     nom: Complémentaire des notaires (CPRN), section C
     famille: liberal
-    population: Notaires
+    population: Les notaires libéraux, titulaires d'office ou associés.
     creation: 1949
     fermeture: null
     extinction: null
@@ -3517,7 +3660,7 @@ inventaire:
     statuts: [notaire]
     textes:
     - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)",
-      id: null}
+      id: JORFTEXT000028387437}
     manque: >-
       La section B, par classes, est la fiche cprn_section_b, servie au plancher. La
       section C est assise sur le revenu de l'année même, plutôt que sur la moyenne
@@ -3529,7 +3672,9 @@ inventaire:
   - code: cprn_section_b
     nom: Complémentaire des notaires (CPRN), section B
     famille: liberal
-    population: Notaires
+    population: >-
+      Les notaires en exercice, titulaires d'office ou associés, à côté de la section
+      C, proportionnelle au revenu.
     creation: 1962
     fermeture: null
     extinction: null
@@ -3596,7 +3741,9 @@ inventaire:
     nom: >-
       Prestation complémentaire de vieillesse des médecins conventionnés (ASV)
     famille: liberal
-    population: Médecins conventionnés
+    population: >-
+      Les médecins libéraux conventionnés, en secteur 1 et en secteur 2, en plus de
+      leur base et de leur complémentaire.
     creation: 1972
     fermeture: null
     extinction: null
@@ -3607,7 +3754,7 @@ inventaire:
     statuts: [medecin_liberal, medecin_liberal_secteur_2]
     textes:
     - {reference: "décret n° 72-968 du 27 octobre 1972, article 2 (points par année\
-        \ cotisée)", id: LEGIARTI000024871109}
+        \ cotisée)", id: LEGIARTI000054168410}
     - {reference: "code de la sécurité sociale, D. 645-2 (cotisation en multiples du\
         \ tarif de la consultation) et D. 645-3 (part des caisses d'assurance maladie)",
       id: LEGIARTI000006738166}
@@ -3637,8 +3784,8 @@ inventaire:
       (PCV, ex-ASV)
     famille: liberal
     population: >-
-      Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et
-      orthoptistes conventionnés
+      Les infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes
+      libéraux conventionnés, en plus de leur base et de leur complémentaire.
     creation: 1975
     fermeture: null
     extinction: null
@@ -3665,7 +3812,9 @@ inventaire:
       Prestations complémentaires de vieillesse des chirurgiens-dentistes conventionnés
       (PCV, ex-ASV)
     famille: liberal
-    population: Chirurgiens-dentistes conventionnés
+    population: >-
+      Les chirurgiens-dentistes libéraux conventionnés, en plus de leur base et de leur
+      complémentaire.
     creation: 1978
     fermeture: null
     extinction: null
@@ -3692,7 +3841,8 @@ inventaire:
       Prestations complémentaires de vieillesse des sages-femmes conventionnées (PCV,
       ex-ASV)
     famille: liberal
-    population: Sages-femmes conventionnées
+    population: >-
+      Les sages-femmes libérales conventionnées, en plus de leur base et de leur complémentaire.
     creation: 1984
     fermeture: null
     extinction: null
@@ -3706,7 +3856,7 @@ inventaire:
         \ prestations supplémentaires de vieillesse des sages-femmes conventionnées,\
         \ article 3 (dix-huit points par année de cotisations)", id: LEGIARTI000025077318}
     - {reference: "décret n° 2011-2002 du 28 décembre 2011, articles 1er et 2 (forfait,\
-        \ valeur de service)", id: LEGIARTI000052567982}
+        \ valeur de service)", id: LEGIARTI000055271410}
     manque: >-
       Le forfait d'avant 2008, une fois et demie le forfait d'accouchement simple (D.
       645-2), que le dépôt ne chiffre pas : la fiche présume les 229 € de 2008 projetés
@@ -3721,7 +3871,9 @@ inventaire:
       Prestations complémentaires de vieillesse des directeurs de laboratoire non médecins
       conventionnés (PCV, ex-ASV)
     famille: liberal
-    population: Pharmaciens biologistes directeurs de laboratoire conventionnés
+    population: >-
+      Les pharmaciens biologistes libéraux qui dirigent un laboratoire d'analyses conventionné,
+      en plus de leur base et de leur complémentaire.
     creation: 1981
     fermeture: null
     extinction: null
@@ -3748,7 +3900,7 @@ inventaire:
   - code: cnbf
     nom: Régime de base des avocats (CNBF)
     famille: liberal
-    population: Avocats
+    population: Les avocats, base et complémentaire.
     creation: 1948
     fermeture: null
     extinction: null
@@ -3765,6 +3917,11 @@ inventaire:
         \ % depuis le 1er juillet 2010)", id: LEGIARTI000047985846}
     - {reference: "code de la sécurité sociale, L. 653-3 (majoration pour trois enfants\
         \ depuis 2023)", id: LEGIARTI000047453367}
+    - {reference: "code de la sécurité sociale, L. 651-1 : l'affiliation de tous les\
+        \ avocats", id: LEGIARTI000037062765}
+    - {reference: "code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux\
+        \ français", id: LEGIARTI000037063247}
+    - {reference: 'code de la sécurité sociale, L. 653-2 : la pension de base', id: LEGIARTI000053280412}
     manque: >-
       La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème
       depuis 2016 ; avant, celles de 2016 ramenées par les prix.
@@ -3772,7 +3929,8 @@ inventaire:
   - code: cnbf_complementaire
     nom: Complémentaire des avocats (CNBF)
     famille: liberal
-    population: Avocats
+    population: >-
+      Tous les avocats, en plus de leur retraite de base, à la même caisse.
     creation: 1979
     fermeture: null
     extinction: null
@@ -3782,13 +3940,17 @@ inventaire:
     couverture: modelise
     statuts: [avocat]
     textes:
+    - {reference: "code de la sécurité sociale, L. 654-1 : le régime complémentaire\
+        \ obligatoire des avocats", id: LEGIARTI000037057630}
     - {reference: "décret n° 79-316 du 19 avril 1979 (régime complémentaire des avocats)",
       id: null}
 
   - code: caisse_francais_etranger
     nom: Assurance volontaire vieillesse des Français de l'étranger
     famille: base_prive
-    population: Français expatriés, sur adhésion
+    population: >-
+      Les Français qui travaillent hors de France, salariés ou non, et choisissent de
+      continuer leur retraite française.
     creation: 1984
     fermeture: null
     extinction: null
@@ -3871,7 +4033,9 @@ inventaire:
   - code: msa_non_salaries
     nom: Régime des non-salariés agricoles (MSA)
     famille: agricole
-    population: Chefs d'exploitation, conjoints collaborateurs, aides familiaux
+    population: >-
+      Agriculteurs, viticulteurs, éleveurs à leur compte, leurs conjoints collaborateurs
+      et leurs aides familiaux.
     creation: 1952
     fermeture: null
     extinction: null
@@ -3884,7 +4048,13 @@ inventaire:
     - {reference: "loi n° 52-799 du 10 juillet 1952 assurant la mise en œuvre du régime\
         \ de l'allocation de vieillesse des personnes non salariées", id: null}
     - {reference: "code rural et de la pêche maritime, L. 732-18 et suivants, R. 732-70\
-        \ et R. 732-71", id: null}
+        \ et R. 732-71", id: LEGIARTI000051289367}
+    - {reference: "code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire\
+        \ et la pension proportionnelle", id: LEGIARTI000053280317}
+    - {reference: "code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à\
+        \ 85 % du Smic net agricole", id: LEGIARTI000053280353}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour\
+        \ un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
     manque: >-
       Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle
       n'a pas, et déduit du revenu par convention ; celui d'avant 1981 n'est pas appliqué
@@ -3896,7 +4066,8 @@ inventaire:
     nom: Retraite complémentaire obligatoire des non-salariés agricoles
     famille: agricole
     population: >-
-      Chefs d'exploitation, et depuis 2011 conjoints et aides familiaux
+      Les exploitants agricoles, en plus de leur retraite de base : le chef d'exploitation
+      depuis 2003, le conjoint collaborateur et l'aide familial depuis 2011.
     creation: 2003
     fermeture: null
     extinction: null
@@ -3911,6 +4082,10 @@ inventaire:
     - {reference: 'code rural et de la pêche maritime, D. 732-166', id: null}
     - {reference: "code rural et de la pêche maritime, L. 732-56, D. 732-151 et D. 732-154\
         \ : points gratuits des chefs d'exploitation", id: null}
+    - {reference: "code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation,\
+        \ puis le collaborateur et l'aide familial depuis 2011", id: LEGIARTI000051289591}
+    - {reference: 'code rural et de la pêche maritime, D. 732-165 : la cotisation',
+      id: LEGIARTI000049904700}
     manque: >-
       Les points gratuits des chefs d'exploitation pour leurs années d'avant 2003 sont
       servis ; ceux du V et du VI de L. 732-56 ne le sont pas — 66 par an, dix-sept

@@ -32,8 +32,9 @@ def test_la_ratp_porte_sa_bulle_dans_sa_fiche():
     # Son titre est le nom du régime (lot 8, 23 décembre 2026).
     assert "nom" not in caisse
     assert caisse["famille"] == "special"
-    assert caisse["pour"] == "Les agents embauchés avant septembre 2023."
-    assert [t["id"] for t in caisse["textes"]] == [
+    ratp = fiche_de_regime(DONNEES, "ratp")
+    assert ratp["population"] == "Les agents embauchés avant septembre 2023."
+    assert [t["id"] for t in ratp["inventaire"]["textes"] if t.get("fiche")] == [
         "LEGIARTI000048031379", "JORFTEXT000047445077", "JORFTEXT000019103570"]
 
 
@@ -111,7 +112,7 @@ def test_les_89_bulles_sont_dans_les_fiches_de_leur_regime():
     cnav = fiche_de_regime(DONNEES, "regime_general")["caisse"]
     assert cnav["ident"] == "cnav"
     assert cnav["gere_par"] == "la Cnav"
-    assert cnav["textes"][0]["id"] == "LEGIARTI000023035688"
+    assert lues["cnav"]["textes"][0][1] == "LEGIARTI000023035688"
     assert lues["fpe"]["gerePar"] == "le SRE (DGFiP)"
     assert fiche_de_regime(DONNEES, "ieg")["caisse"]["ident"] == "cnieg"
 
@@ -239,19 +240,105 @@ def test_relire_une_fiche_y_inscrit_la_relecture(tmp_path):
     assert fiche["caisse"]["relue"]["regle"] == empreinte_de_la_regle(fiche, "2027-01-05")
 
 
-def test_une_fiche_cite_un_des_textes_de_sa_ligne_d_inventaire():
-    """Huit fiches n'en citaient aucun (lot 8) : la RATP taisait son règlement."""
+# Étape C (23 décembre 2026) : un régime écrit ses textes une fois, dans sa
+# ligne d'inventaire ; ceux que sa fiche cite y portent `fiche`. Jusque-là, un
+# test comparait les deux listes à leurs 22 premiers signes, et « code de la
+# sécurité sociale » lui suffisait.
+
+
+def test_chaque_fiche_cite_des_textes_de_sa_ligne_d_inventaire():
+    lues = {bulle["regime"]: bulle for bulle in bulles(DONNEES).values()}
+    for _, fiche in fichiers_de_regimes(DONNEES):
+        textes = fiche["inventaire"]["textes"]
+        cites = [t for t in textes if "fiche" in t]
+        assert all(set(t) <= {"reference", "id", "fiche"} for t in textes), fiche["code"]
+        if "caisse" not in fiche:
+            assert not cites, fiche["code"]
+            continue
+        assert cites, fiche["code"]
+        # `fiche: true` cite la référence telle quelle ; une phrase la dit autrement.
+        assert all(t["fiche"] is True or len(t["fiche"]) > 10 for t in cites), fiche["code"]
+        assert lues[fiche["code"]]["textes"] == [
+            [t["reference"] if t["fiche"] is True else t["fiche"], t.get("id")] for t in cites]
+
+
+def test_aucun_regime_n_ecrit_deux_fois_le_meme_texte():
+    """Le même identifiant, ou le même numéro, deux fois pour le même article :
+    un décret entier et l'un de ses articles sont deux textes, deux rédactions
+    d'un article aussi, chacune sous son identifiant."""
+    ouvre = re.compile(r"(?:loi|décret|ordonnance|délibération)(?: organique)? n° ([\d-]+)")
+    vise = re.compile(r"(?:\barticles? |\b[LRD]\. ?)([\w-]+)")
     fautes = []
     for _, fiche in fichiers_de_regimes(DONNEES):
-        # Les vétérinaires citent leurs décrets un par un ; le Cese, son règlement.
-        if "caisse" not in fiche or fiche["code"] in ("carpv_complementaire", "cese_membres"):
-            continue
-        cites, inventories = (
-            {cle for t in textes for cle in (t.get("id"), t["reference"][:22]) if cle}
-            for textes in (fiche["caisse"]["textes"], fiche["inventaire"]["textes"]))
-        if not cites & inventories:
-            fautes.append(fiche["code"])
+        vus = []
+        for texte in fiche["inventaire"]["textes"]:
+            numero, article = ouvre.match(texte["reference"]), vise.search(texte["reference"])
+            lu = (texte.get("id"), numero and numero[1], article and article[1])
+            for autre in vus:
+                meme_id = lu[0] and lu[0] == autre[0]
+                meme_numero = lu[1] and lu[1] == autre[1] and not (lu[0] and autre[0])
+                if (meme_id or meme_numero) and lu[2] == autre[2]:
+                    fautes.append((fiche["code"], texte["reference"]))
+            vus.append(lu)
     assert not fautes
+
+
+@pytest.mark.parametrize("bloc, champ", [("caisse", "textes"), ("caisse", "pour"),
+                                         ("inventaire", "population")])
+def test_un_second_exemplaire_est_refuse(tmp_path, bloc, champ):
+    racine = _depot(tmp_path, {"ident": "essai", "rang": 10})
+    chemin = racine / "reference" / "regimes" / "essai.yaml"
+    fiche = json.loads(chemin.read_text(encoding="utf-8"))
+    fiche[bloc][champ] = "redit"
+    chemin.write_text(json.dumps(fiche), encoding="utf-8")
+    with pytest.raises(ValueError, match=f"champs inconnus dans `{bloc}`"):
+        fichiers_de_regimes(racine)
+
+
+def test_la_population_d_un_regime_ne_s_ecrit_qu_une_fois():
+    """Le modèle, l'inventaire et la fiche du site lisent la même phrase ; ce
+    qu'il faut savoir de plus est aux `notes` du régime."""
+    from retraite_notionnelle.donnees.regimes import CatalogueRegimes, charger_inventaire
+
+    dites = {fiche["code"]: " ".join(fiche["population"].split())
+             for _, fiche in fichiers_de_regimes(DONNEES)}
+    assert all(0 < len(dite) <= 200 for dite in dites.values()), [
+        code for code, dite in dites.items() if not 0 < len(dite) <= 200]
+    assert {l.code: l.population for l in charger_inventaire(DONNEES)} == dites
+    for bulle in bulles(DONNEES).values():
+        assert bulle["pour"] == dites[bulle["regime"]]
+    for regime in CatalogueRegimes(DONNEES):
+        assert regime.population == dites[regime.code]
+
+
+# Étape B, fin (23 décembre 2026) : où lire les effectifs d'une caisse se dit
+# dans sa fiche (`caisse.chiffres`), et non plus dans le code.
+
+
+def test_chaque_fiche_dit_ou_lire_ses_effectifs_ou_pourquoi_ils_manquent():
+    for _, fiche in fichiers_de_regimes(DONNEES):
+        if "caisse" in fiche:
+            assert ("chiffres" in fiche["caisse"]) != ("effectifs_manquent" in fiche["caisse"]), (
+                fiche["code"])
+    from retraite_notionnelle.donnees.caisses_du_site import caisses_de_la_page
+
+    lues = {c.ident: c for c in caisses_de_la_page(DONNEES)}
+    assert list(lues) == list(bulles(DONNEES))
+    assert (lues["mines"].suivi, lues["mines"].code) == ("cor", "canssm")
+    assert lues["cnav"].tete == ("CAISSE", "CAISSE")
+    assert lues["rci"].observe_par_le_cor == 2022
+    assert not lues["crpcen"].courbe_du_cor
+    # Sans code à elle, une caisse prend celui de son régime.
+    assert (lues["seita"].suivi, lues["seita"].code) == ("ccss", "seita")
+    assert lues["ortf"].suivi is None
+
+
+@pytest.mark.parametrize("chiffres", [{"suivi": "insee"}, {"suivi": "cor", "cotisant": "x"}])
+def test_un_chiffre_que_le_chargeur_ne_connait_pas_est_refuse(tmp_path, chiffres):
+    from retraite_notionnelle.donnees.caisses_du_site import caisses_de_la_page
+
+    with pytest.raises(ValueError, match="caisse.chiffres"):
+        caisses_de_la_page(_depot(tmp_path, {"ident": "essai", "rang": 10, "chiffres": chiffres}))
 
 
 def test_une_ligne_ecrite_d_avance_qui_entre_en_vigueur_se_signale():

@@ -12,21 +12,23 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les gérants de débits de tabac, sur les remises que leur vaut la vente des
+  tabacs, en plus du régime des commerçants.
+notes: >-
   Gérants de débits de tabac : un étage obligatoire en points, géré par la
-  Caisse des dépôts, qui s'ajoute au régime des commerçants du gérant et
-  que le fonds des redevances finance aux deux tiers (décret n° 63-1104 du
-  30 octobre 1963).
+  Caisse des dépôts, qui s'ajoute au régime des commerçants du gérant et que
+  le fonds des redevances finance aux deux tiers (décret n° 63-1104 du 30
+  octobre 1963).
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 140
   gestionnaire: caisse_des_depots
-  population: Gérants de débits de tabac
   couverture: partiel
   statuts: [gerant_debit_tabac]
   textes:
-    - {reference: "décret n° 63-1104 du 30 octobre 1963 relatif au régime d'allocation viagère des gérants de débits de tabac, modifié par le décret n° 90-424 du 16 mai 1990", id: LEGIARTI000006774753}
-    - {reference: "arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842}
+    - {reference: "décret n° 63-1104 du 30 octobre 1963 relatif au régime d'allocation viagère des gérants de débits de tabac, modifié par le décret n° 90-424 du 16 mai 1990", id: LEGIARTI000006774753, fiche: "décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère"}
+    - {reference: "arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842, fiche: "arrêté du 13 novembre 1963 : les remises, les points, leur valeur"}
   manque: >-
     Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation
     ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points
@@ -284,9 +286,6 @@ caisse:
   famille: independant
   court: Buralistes
   nom: L'allocation viagère des gérants de débits de tabac (RAVGDT)
-  pour: >-
-    Les gérants de débits de tabac, sur les remises que leur vaut la vente
-    des tabacs, en plus du régime des commerçants.
   mode: points
   droits: >-
     Des points, comptés sur les remises et non sur la cotisation : les
@@ -312,6 +311,4 @@ caisse:
     Le revenu que vous saisissez tient lieu de remises sur le tabac. Avant 2005,
     la valeur du point et le nombre de points sont en partie estimés par le prix
     du tabac.
-  textes:
-    - {reference: "décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère", id: LEGIARTI000006774753}
-    - {reference: "arrêté du 13 novembre 1963 : les remises, les points, leur valeur", id: LEGIARTI000006787842}
+  chiffres: {suivi: caisse}

@@ -1,7 +1,9 @@
 code: crfom
 nom: Régime de retraite des fonctionnaires de la France d'outre-mer (CRFOM)
 famille: fonction_publique
-population: Fonctionnaires et agents des cadres locaux des colonies, protectorats et territoires d'outre-mer
+population: >-
+  Les fonctionnaires des cadres coloniaux ; fermée en 1976, elle ne fait plus
+  que payer des pensions.
 creation: 1924
 fermeture: 1976
 extinction: null
@@ -14,9 +16,9 @@ inventaire:
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "loi du 14 avril 1924 portant réforme du régime des pensions civiles et militaires, article 71 (création de la caisse intercoloniale de retraites)", id: LEGIARTI000020851163}
-    - {reference: "décret n° 50-1348 du 27 octobre 1950, articles 43 et 46 (retenue de 6 % des tributaires de la caisse de retraites de la France d'outre-mer, régime du décret du 21 avril 1950)", id: LEGIARTI000006504747}
-    - {reference: "loi n° 75-1278 du 30 décembre 1975 de finances pour 1976, article 73 (les fonctionnaires en activité du régime du décret du 21 avril 1950 sont affiliés d'office, au 1er janvier 1976, au régime des pensions civiles et militaires)", id: LEGIARTI000006272976}
+    - {reference: "loi du 14 avril 1924 portant réforme du régime des pensions civiles et militaires, article 71 (création de la caisse intercoloniale de retraites)", id: LEGIARTI000020851163, fiche: "loi du 14 avril 1924, article 71 : la caisse intercoloniale"}
+    - {reference: "décret n° 50-1348 du 27 octobre 1950, articles 43 et 46 (retenue de 6 % des tributaires de la caisse de retraites de la France d'outre-mer, régime du décret du 21 avril 1950)", id: LEGIARTI000006504747, fiche: "décret n° 50-1348 du 27 octobre 1950, article 43 : la retenue de 6 %"}
+    - {reference: "loi n° 75-1278 du 30 décembre 1975 de finances pour 1976, article 73 (les fonctionnaires en activité du régime du décret du 21 avril 1950 sont affiliés d'office, au 1er janvier 1976, au régime des pensions civiles et militaires)", id: LEGIARTI000006272976, fiche: "loi n° 75-1278 du 30 décembre 1975, article 73 : la fermeture"}
   raison_hors_champ: >-
     Régime des cadres coloniaux fermé par la loi de finances pour 1976 :
     ses derniers actifs ont été affiliés d'office aux pensions civiles et
@@ -33,9 +35,6 @@ caisse:
   role: ferme
   court: Fonctionnaires coloniaux
   gere_par: L'État
-  pour: >-
-    Les fonctionnaires des cadres coloniaux ; fermée en 1976, elle ne fait
-    plus que payer des pensions.
   mode: annuités
   droits: >-
     Des années de services, jusqu'en 1975 ; les suivantes comptent aux
@@ -55,7 +54,3 @@ caisse:
   simulateur: >-
     Il est fermé depuis 1976, et ses derniers actifs sont passés au régime de
     l'État : leur carrière se calcule là.
-  textes:
-    - {reference: "loi du 14 avril 1924, article 71 : la caisse intercoloniale", id: LEGIARTI000020851163}
-    - {reference: "décret n° 50-1348 du 27 octobre 1950, article 43 : la retenue de 6 %", id: LEGIARTI000006504747}
-    - {reference: "loi n° 75-1278 du 30 décembre 1975, article 73 : la fermeture", id: LEGIARTI000006272976}

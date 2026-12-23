@@ -13,11 +13,14 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Commissaires de justice, greffiers des tribunaux de commerce,
+  administrateurs et mandataires judiciaires, avocats aux Conseils.
+notes: >-
   Commissaires de justice — huissiers et commissaires-priseurs judiciaires
   réunis depuis 2022 —, greffiers des tribunaux de commerce, administrateurs
   et mandataires judiciaires, avocats au Conseil d'État et à la Cour de
-  cassation. Une des plus petites sections de la CNAVPL, et la seule dont
-  les affiliés salariés cotisent au même régime que les libéraux, à un taux
+  cassation. Une des plus petites sections de la CNAVPL, et la seule dont les
+  affiliés salariés cotisent au même régime que les libéraux, à un taux
   moindre et pour 60 % à la charge de l'employeur.
 hors_repartition: false
 inventaire:
@@ -25,12 +28,11 @@ inventaire:
   rang: 170
   gestionnaire: cavom
   nom: Complémentaire des officiers ministériels (CAVOM)
-  population: Huissiers, commissaires-priseurs, greffiers des tribunaux de commerce
   couverture: partiel
   statuts: [officier_ministeriel]
   textes:
-    - {reference: "décret n° 79-265 du 27 mars 1979, article 2 (classes jusqu'en 2015, cotisation proportionnelle depuis 2016)", id: LEGIARTI000054168585}
-    - {reference: "décret n° 2015-1875 du 30 décembre 2015 (passage à la cotisation proportionnelle, plafond de quatre à huit PASS)", id: JORFTEXT000031740732}
+    - {reference: "décret n° 79-265 du 27 mars 1979, article 2 (classes jusqu'en 2015, cotisation proportionnelle depuis 2016)", id: LEGIARTI000054168585, fiche: "décret n° 79-265 du 27 mars 1979, article 2 : la cotisation"}
+    - {reference: "décret n° 2015-1875 du 30 décembre 2015 (passage à la cotisation proportionnelle, plafond de quatre à huit PASS)", id: JORFTEXT000031740732, fiche: "décret n° 2015-1875 du 30 décembre 2015 : la cotisation proportionnelle"}
     - {reference: "arrêté du 12 décembre 2024 portant approbation des modifications des statuts (âges et coefficient d'anticipation)", id: JORFTEXT000050823047}
     - {reference: "arrêté du 10 juillet 2026 portant approbation du règlement du régime complémentaire", id: JORFTEXT000054435960}
   manque: >-
@@ -301,9 +303,6 @@ caisse:
   famille: independant
   court: Officiers ministériels
   nom: La complémentaire des officiers ministériels (CAVOM)
-  pour: >-
-    Commissaires de justice, greffiers des tribunaux de commerce,
-    administrateurs et mandataires judiciaires, avocats aux Conseils.
   mode: points
   droits: >-
     Une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu, jusqu'à huit plafonds de la Sécurité
@@ -317,6 +316,4 @@ caisse:
     Les bornes des classes de cotisation ne sont connues que pour 2014, et la
     valeur du point que depuis 2012 : le reste est estimé. Les régimes d'avant
     1979 manquent.
-  textes:
-    - {reference: "décret n° 79-265 du 27 mars 1979, article 2 : la cotisation", id: LEGIARTI000054168585}
-    - {reference: "décret n° 2015-1875 du 30 décembre 2015 : la cotisation proportionnelle", id: JORFTEXT000031740732}
+  chiffres: {suivi: cnavpl, code: cavom}

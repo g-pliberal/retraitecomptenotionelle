@@ -12,22 +12,22 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
+population: Les notaires libéraux, titulaires d'office ou associés.
+notes: >-
   Notaires libéraux, titulaires d'office ou associés — 12 444 cotisants en
   2025. LA FICHE NE PORTE QU'UNE PARTIE DU RÉGIME : le complémentaire des
-  notaires a deux sections, et seule la SECTION C, proportionnelle, entre
-  ici. La section B, forfaitaire par classes, est la fiche cprn_section_b.
+  notaires a deux sections, et seule la SECTION C, proportionnelle, entre ici.
+  La section B, forfaitaire par classes, est la fiche cprn_section_b.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 190
   gestionnaire: cprn
   nom: Complémentaire des notaires (CPRN), section C
-  population: Notaires
   couverture: partiel
   statuts: [notaire]
   textes:
-    - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)", id: null}
+    - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)", id: JORFTEXT000028387437, fiche: "statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013"}
   manque: >-
     La section B, par classes, est la fiche cprn_section_b, servie au
     plancher. La section C est assise sur le revenu de l'année même,
@@ -408,7 +408,6 @@ caisse:
   famille: independant
   court: Notaires
   nom: La complémentaire des notaires (CPRN)
-  pour: Les notaires libéraux, titulaires d'office ou associés.
   mode: points
   droits: >-
     Deux sections en points : la B, une cotisation par classe ; la C, une
@@ -423,5 +422,4 @@ caisse:
   simulateur: >-
     La cotisation se compte sur le revenu de l'année, quand le texte prend la
     moyenne de trois années passées. Les règles d'avant 1983 ne sont pas lues.
-  textes:
-    - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013", id: JORFTEXT000028387437}
+  chiffres: {suivi: cnavpl, code: cprn}

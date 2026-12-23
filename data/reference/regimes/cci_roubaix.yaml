@@ -17,21 +17,23 @@ etage: base
 source_id: legifrance_textes
 fiabilite: moyenne
 population: >-
+  Employés de l'ancienne CCI de Roubaix recrutés avant 1967, jusqu'en 1997
+notes: >-
   Employés de l'ancienne chambre de commerce et d'industrie de Roubaix
   recrutés avant le 1er janvier 1967 : régime spécial d'invalidité et de
   vieillesse « créé en 1911 » et resté applicable faute du décret
-  d'immatriculation que prévoyait le décret du 8 juin 1946 (Conseil d'État,
-  6 avril 2001, n° 193922), servi par la « caisse de retraites des employés
-  de la chambre de commerce et d'industrie de Roubaix » (décret n° 84-104,
-  article 2) et administré par la chambre de Lille-Roubaix-Tourcoing, qui
-  l'a « mis en extinction à compter du 1er janvier 1967 » après la fusion
-  des trois chambres (circulaire Cnav n° 34/98). Cotisation vieillesse de
-  25,75 %, dont 7,35 % à la charge de l'agent, du 19 septembre 1992 au
-  29 décembre 1997 (décret n° 91-613, article 16-1). Le régime prend fin au
-  1er janvier 1998 (loi n° 97-1164, article 20) : pensions en cours et
-  droits non liquidés deviennent des rentes garanties du régime général, la
-  chambre verse 28,6 millions de francs au régime général et fait servir le
-  reste par l'Arrco et l'Agirc.
+  d'immatriculation que prévoyait le décret du 8 juin 1946 (Conseil d'État, 6
+  avril 2001, n° 193922), servi par la « caisse de retraites des employés de
+  la chambre de commerce et d'industrie de Roubaix » (décret n° 84-104,
+  article 2) et administré par la chambre de Lille-Roubaix-Tourcoing, qui l'a
+  « mis en extinction à compter du 1er janvier 1967 » après la fusion des
+  trois chambres (circulaire Cnav n° 34/98). Cotisation vieillesse de 25,75 %,
+  dont 7,35 % à la charge de l'agent, du 19 septembre 1992 au 29 décembre 1997
+  (décret n° 91-613, article 16-1). Le régime prend fin au 1er janvier 1998
+  (loi n° 97-1164, article 20) : pensions en cours et droits non liquidés
+  deviennent des rentes garanties du régime général, la chambre verse 28,6
+  millions de francs au régime général et fait servir le reste par l'Arrco et
+  l'Agirc.
 # Créé en 1911 selon le Conseil d'État, « institué en 1912 » selon le
 # rapport n° 73 (1997-1998) du Sénat ; fermé aux recrutés du 1er janvier
 # 1967 ; éteint au 31 décembre 1997, ses droits repris par le régime
@@ -47,7 +49,6 @@ inventaire:
   rang: 220
   gestionnaire: caisse_cci_roubaix
   nom: Régime spécial de retraite de l'ancienne chambre de commerce et d'industrie de Roubaix
-  population: Employés de l'ancienne CCI de Roubaix recrutés avant 1967, jusqu'en 1997
   couverture: partiel
   statuts: [agent_cci_roubaix]
   textes:

@@ -10,15 +10,16 @@ famille: special
 etage: base
 source_id: legifrance_textes
 fiabilite: moyenne
-population: >-
+population: Agents de la CCI de Paris, jusqu'au 31 décembre 2005
+notes: >-
   Personnel titulaire, stagiaire et contractuel de la chambre de commerce et
   d'industrie de Paris engagé pour un an au moins, à mi-temps au moins
   (règlement de 1997, titre A, art. 1er B) : pension du régime spécial
   jusqu'au 31 décembre 2005, au titre A après quinze à vingt ans de service,
   au titre B sinon ; cotisation de 24,68 % depuis le 1er février 1991 portée à
   29,43 % en 1999 (décret n° 91-613, articles 16 et 19). Règlement adopté par
-  la commission paritaire locale le 7 octobre 1997, approuvé par le décret
-  n° 97-1325 et publié au Bulletin officiel du ministère de l'emploi et de la
+  la commission paritaire locale le 7 octobre 1997, approuvé par le décret n°
+  97-1325 et publié au Bulletin officiel du ministère de l'emploi et de la
   solidarité (n° 98/01, p. 28), modifié en 1999 et 2001 ; le Journal officiel
   ne porte que les décrets. Fermé au 1er janvier 2006 par l'article 70 de la
   loi n° 2005-882 : vieillesse et invalidité au régime général, tout le
@@ -36,7 +37,6 @@ inventaire:
   rang: 200
   gestionnaire: cci_paris
   nom: Régime spécial d'assurance vieillesse du personnel de la chambre de commerce et d'industrie de Paris
-  population: Agents de la CCI de Paris, jusqu'au 31 décembre 2005
   couverture: partiel
   statuts: [agent_cci_paris]
   textes:

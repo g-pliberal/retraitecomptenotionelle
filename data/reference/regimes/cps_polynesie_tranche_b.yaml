@@ -12,6 +12,10 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les salariés de Polynésie française payés au-dessus du plafond de la tranche
+  A, sur leur salaire jusqu'à 525 000 F CFP par mois en 2026 : une
+  complémentaire obligatoire, depuis 1996.
+notes: >-
   Salariés de Polynésie française dont le salaire dépasse le plafond de la
   tranche A : depuis le 1er janvier 1996, des points sur la fraction comprise
   entre les plafonds des tranches A et B (269 000 et 525 000 F CFP par mois en
@@ -21,11 +25,11 @@ inventaire:
   section: prive_base
   rang: 100
   gestionnaire: cps_polynesie
-  population: Salariés de Polynésie française au-dessus du plafond de la tranche A
   couverture: partiel
   statuts: [salarie_polynesie]
   textes:
-    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 portant institution d'un régime de retraite tranche B (JOPF du 9 novembre 1995), et ses rédactions jusqu'à la loi du pays n° 2019-6 ; délibérations n° 96-37, 97-68 et 99-192 ; arrêtés n° 2048 CM du 24 décembre 2014 et n° 993 CM du 20 juin 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
+    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814, fiche: true}
+    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 portant institution d'un régime de retraite tranche B (JOPF du 9 novembre 1995), et ses rédactions jusqu'à la loi du pays n° 2019-6 ; délibérations n° 96-37, 97-68 et 99-192 ; arrêtés n° 2048 CM du 24 décembre 2014 et n° 993 CM du 20 juin 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null, fiche: "délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)"}
     - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française » (salaire horaire de référence 1 024,74 F CFP depuis le 1er mai 2024, point à 20,49 F CFP)", id: null}
   manque: >-
     Le salaire horaire de référence de 1996 à 2023, qui fait le prix et la
@@ -543,10 +547,6 @@ caisse:
   court: Tranche B de Polynésie
   nom: La retraite des salariés de Polynésie française, tranche B (CPS)
   gere_par: CPS
-  pour: >-
-    Les salariés de Polynésie française payés au-dessus du plafond de la
-    tranche A, sur leur salaire jusqu'à 525 000 F CFP par mois en 2026 : une
-    complémentaire obligatoire, depuis 1996.
   mode: points
   droits: >-
     Des points : chaque année, le salaire de la tranche divisé par le salaire
@@ -566,6 +566,4 @@ caisse:
   simulateur: >-
     Le prix du point n'est pas publié avant 2024 : il applique à toute la carrière
     ce qu'un point rapporte en 2026. Le départ anticipé n'y est pas.
-  textes:
-    - {reference: "loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays", id: JORFARTI000001668814}
-    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)", id: null}
+  chiffres: {suivi: caisse}

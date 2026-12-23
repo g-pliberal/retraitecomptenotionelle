@@ -14,17 +14,17 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Personnels de l'Opéra national de Paris.
+population: >-
+  Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 80
   gestionnaire: opera_de_paris
-  population: Personnels de l'Opéra, artistes du ballet et de l'orchestre compris
   couverture: modelise
   statuts: [personnel_opera]
   textes:
-    - {reference: "décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra", id: null}
+    - {reference: "décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra, article 6", id: LEGIARTI000029135150, fiche: "décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit"}
     - {reference: "code de la sécurité sociale, R. 711-1 10°", id: LEGIARTI000048031379}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 68-382, article 18 (LEGIARTI000019138600) : 10 % pour
@@ -262,8 +262,6 @@ caisse:
   rang: 330
   famille: special
   court: Opéra de Paris
-  pour: >-
-    Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
   mode: trimestres
   droits: Des trimestres de service.
   calcul: >-
@@ -271,5 +269,4 @@ caisse:
     exigés).
   decide: Le gouvernement, par décret.
   fait: Les artistes du ballet peuvent partir dès 40 ans.
-  textes:
-    - {reference: "décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit", id: LEGIARTI000006765539}
+  chiffres: {suivi: ccss}

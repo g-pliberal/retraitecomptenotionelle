@@ -11,14 +11,13 @@ extinction: 1971
 succede_a: []
 integre_dans: ircantec
 population: >-
-  Agents contractuels et temporaires de l'État, sur la part de rémunération
-  au-dessus du plafond des assurances sociales.
+  Agents contractuels et temporaires de l'État, au-dessus du plafond, avant
+  l'Ircantec
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 90
   gestionnaire: ipacte
-  population: Agents contractuels et temporaires de l'État, au-dessus du plafond, avant l'Ircantec
   couverture: partiel
   statuts: [contractuel_public]
   textes:

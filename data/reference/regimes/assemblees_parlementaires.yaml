@@ -15,22 +15,22 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Députés et, faute d'un règlement publié, sénateurs : pension en annuités
-  sur l'indemnité parlementaire, servie par la caisse de chaque assemblée,
-  réformée en 2010, 2014, 2018 et 2023 sur le modèle de la fonction
-  publique. Les fonctionnaires des assemblées, dont le règlement n'est pas
-  publié, restent hors fiche.
+population: Les députés et les sénateurs, chacun à la caisse de son assemblée.
+notes: >-
+  Députés et, faute d'un règlement publié, sénateurs : pension en annuités sur
+  l'indemnité parlementaire, servie par la caisse de chaque assemblée,
+  réformée en 2010, 2014, 2018 et 2023 sur le modèle de la fonction publique.
+  Les fonctionnaires des assemblées, dont le règlement n'est pas publié,
+  restent hors fiche.
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 70
   gestionnaire: caisses_des_assemblees
-  population: Députés, sénateurs, fonctionnaires de l'Assemblée nationale et du Sénat
   couverture: partiel
   statuts: [parlementaire]
   textes:
-    - {reference: "règlement de la Caisse de pensions des députés et des anciens députés, consolidé au 1er janvier 2018, publié au Journal officiel du 4 janvier 2018 (informations parlementaires) et par l'Assemblée nationale", id: JORFARTI000036376107}
+    - {reference: "règlement de la Caisse de pensions des députés et des anciens députés, consolidé au 1er janvier 2018, publié au Journal officiel du 4 janvier 2018 (informations parlementaires) et par l'Assemblée nationale", id: JORFARTI000036376107, fiche: "règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018"}
     - {reference: "arrêtés du Bureau de l'Assemblée nationale n° 34/XVI du 19 juillet 2023 et n° 49/XVII du 13 mai 2026, modifiant les articles 8, 21 et 21 ter du règlement", id: JORFARTI000054113947}
     - {reference: "arrêté des Questeurs n° 15-043 du 14 avril 2015 relatif au taux de cotisation à la Caisse de pensions (9,34 % en 2015, 10,85 % en 2020)", id: null}
     - {reference: "Bureau du Sénat du 12 juillet 2023, transposition de la loi du 14 avril 2023 à la caisse des retraites des anciens sénateurs (62 à 64 ans, 43 annuités)", id: null}
@@ -510,7 +510,6 @@ caisse:
   famille: elus
   court: Parlementaires
   gere_par: leurs assemblées
-  pour: Les députés et les sénateurs, chacun à la caisse de son assemblée.
   mode: annuités
   droits: Des années de mandat, par une cotisation sur l'indemnité parlementaire.
   calcul: >-
@@ -531,5 +530,4 @@ caisse:
     Il suit le règlement des députés, et l'applique aux sénateurs, dont le
     règlement n'est pas publié. Leurs retraites complémentaires et la cotisation
     de l'Assemblée d'avant 2018 manquent.
-  textes:
-    - {reference: "règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018", id: JORFARTI000036376107}
+  chiffres: {suivi: caisse}

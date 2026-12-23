@@ -23,8 +23,10 @@ extinction: null
 succede_a: []
 integre_dans: null # ses points passent à l'Agirc-Arrco au 1er janvier 2019 (points_de), la fiche reste pour ses règles de liquidation
 population: >-
-  Ouvriers des Charbonnages de France et des houillères de bassin, affiliés
-  au régime spécial de la sécurité sociale dans les mines ; depuis 1995 la
+  Les ouvriers des Charbonnages de France et des houillères, depuis 1961.
+notes: >-
+  Ouvriers des Charbonnages de France et des houillères de bassin, affiliés au
+  régime spécial de la sécurité sociale dans les mines ; depuis 1995 la
   caisse, devenue interprofessionnelle, affilie aussi d'autres salariés, que
   le modèle range ailleurs. Ce sont ses points de l'Arrco, puis de
   l'Agirc-Arrco, servis sous une règle propre aux mineurs de fond.
@@ -34,7 +36,6 @@ inventaire:
   rang: 55
   gestionnaire: agirc_arrco
   nom: Caisse de retraite complémentaire des ouvriers mineurs (CARCOM)
-  population: Ouvriers mineurs des Charbonnages de France
   couverture: partiel
   statuts: [mineur]
   textes:
@@ -43,7 +44,7 @@ inventaire:
     - {reference: "arrêté du 10 juillet 1992 approuvant la modification des statuts de la Caisse de retraite complémentaire des ouvriers mineurs", id: JORFTEXT000000359644}
     - {reference: "arrêté du 31 janvier 1995 : la caisse « prend la dénomination de Caisse interprofessionnelle de retraites complémentaires (Carcom) »", id: JORFARTI000001551380}
     - {reference: "accord national interprofessionnel du 17 novembre 2017 relatif au régime Agirc-Arrco, article 85, 1, « Mineurs de fond » (KALIARTI000054087466, hors JORF)", id: null}
-    - {reference: "décret n° 2004-1466 du 23 décembre 2004 relatif à l'ANGDM, article 2, 3° (allocations de raccordement, allocations anticipées de retraite complémentaire)", id: LEGIARTI000036405021}
+    - {reference: "décret n° 2004-1466 du 23 décembre 2004 relatif à l'ANGDM, article 2, 3° (allocations de raccordement, allocations anticipées de retraite complémentaire)", id: LEGIARTI000036405021, fiche: "décret n° 2004-1466 du 23 décembre 2004, article 2 : les allocations de l'ANGDM"}
   manque: >-
     Le protocole de 1960 n'est pas publié au Journal officiel, qui n'imprime
     en 1968 que l'avis d'approbation de son avenant du 30 juin 1967 : le taux
@@ -296,8 +297,6 @@ caisse:
   court: Mineurs, complémentaire
   nom: La retraite complémentaire des ouvriers mineurs (CARCOM)
   gere_par: Agirc-Arrco
-  pour: >-
-    Les ouvriers des Charbonnages de France et des houillères, depuis 1961.
   mode: points
   droits: >-
     Des points, ceux de l'Agirc-Arrco depuis 2019 ; le mineur de fond les
@@ -320,5 +319,3 @@ caisse:
   simulateur: >-
     Son règlement de 1960 n'est pas publié : il applique les règles de l'Arrco.
     L'allocation versée par l'employeur avant 60 ans manque.
-  textes:
-    - {reference: "décret n° 2004-1466 du 23 décembre 2004, article 2 : les allocations de l'ANGDM", id: LEGIARTI000036405021}

@@ -13,26 +13,25 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Les personnes du régime des cultes (L. 382-15) « qui bénéficient d'un
-  revenu d'activité perçu individuellement » : ministres des cultes
-  rémunérés par leur diocèse, leur association ou leur communauté, et
-  membres de congrégations dans le même cas. L. 921-1 les affilie à une
-  institution de retraite complémentaire depuis le 1er janvier 2006 ; la
-  CAVIMAC recouvre les cotisations, une institution de l'Arrco calcule et
-  sert les points. Fiche à part de l'Arrco parce que son ASSIETTE n'est
-  pas un salaire mais un forfait.
+  Les ministres des cultes et les religieux payés individuellement, depuis
+  2006.
+notes: >-
+  Les personnes du régime des cultes (L. 382-15) « qui bénéficient d'un revenu
+  d'activité perçu individuellement » : ministres des cultes rémunérés par
+  leur diocèse, leur association ou leur communauté, et membres de
+  congrégations dans le même cas. L. 921-1 les affilie à une institution de
+  retraite complémentaire depuis le 1er janvier 2006 ; la CAVIMAC recouvre les
+  cotisations, une institution de l'Arrco calcule et sert les points. Fiche à
+  part de l'Arrco parce que son ASSIETTE n'est pas un salaire mais un forfait.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 50
   gestionnaire: agirc_arrco
-  population: >-
-    Ministres des cultes et religieux percevant une rémunération
-    individuelle
   couverture: partiel
   statuts: [ministre_du_culte]
   textes:
-    - {reference: "code de la sécurité sociale, L. 921-1, complété par la loi n° 2005-1579 du 19 décembre 2005, article 75, VII", id: LEGIARTI000047452643}
+    - {reference: "code de la sécurité sociale, L. 921-1, complété par la loi n° 2005-1579 du 19 décembre 2005, article 75, VII", id: LEGIARTI000047452643, fiche: "code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006"}
     - {reference: "circulaires de la CAVIMAC sur le recouvrement des cotisations de retraite complémentaire des cultes, n° 2020/01 à 2026/03", id: null}
   manque: >-
     Le taux de base seul : les huit taux spécifiques de la CAVIMAC, de
@@ -216,9 +215,6 @@ caisse:
   court: Cultes, complémentaire
   nom: La retraite complémentaire des cultes (Agirc-Arrco)
   gere_par: Agirc-Arrco
-  pour: >-
-    Les ministres des cultes et les religieux payés individuellement, depuis
-    2006.
   mode: points
   droits: >-
     Des points de l'Agirc-Arrco, achetés sur un forfait, non sur un salaire ;
@@ -241,5 +237,3 @@ caisse:
   simulateur: >-
     Il applique à tous le taux de base ; les huit taux plus élevés que certaines
     collectivités ont choisis n'y sont pas.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006", id: LEGIARTI000047452643}

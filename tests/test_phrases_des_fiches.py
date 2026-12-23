@@ -15,10 +15,11 @@ from pathlib import Path
 
 import pytest
 
-from retraite_notionnelle.donnees.caisses_du_site import SECTIONS, bulles, lire
+from retraite_notionnelle.donnees.caisses_du_site import bulles, caisses_de_la_page, lire
 from retraite_notionnelle.web.site import disponible, rendre
 
 DONNEES = Path(__file__).resolve().parents[1] / "data"
+SECTIONS = [c for c in caisses_de_la_page(DONNEES) if c.suivi == "cnavpl"]
 pytestmark = pytest.mark.skipif(not disponible(), reason="node absent")
 
 

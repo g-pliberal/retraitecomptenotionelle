@@ -1,7 +1,9 @@
 code: regies_ferroviaires_outre_mer
 nom: Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer d'Afrique du Nord
 famille: special
-population: Anciens agents des chemins de fer coloniaux et d'Afrique du Nord
+population: >-
+  Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord, fermée
+  aux indépendances.
 creation: 1930
 fermeture: 1962
 extinction: null
@@ -17,9 +19,9 @@ inventaire:
     - {reference: "décret n° 58-1090 du 6 novembre 1958 portant affiliation au régime général des retraités de la caisse des retraites des régies ferroviaires", id: JORFTEXT000000669975}
     - {reference: "ordonnance n° 58-1036 du 29 octobre 1958, articles 1er et 7 (reclassement à la SNCF des agents sous statut des régies)", id: LEGIARTI000006452074}
     - {reference: "loi n° 64-1330 du 26 décembre 1964, article 1er (validation des services d'Algérie)", id: LEGIARTI000006758772}
-    - {reference: "décret n° 93-1150 du 29 septembre 1993, transfert à l'État de la gestion du régime des anciennes régies ferroviaires d'outre-mer", id: JORFTEXT000000332371}
+    - {reference: "décret n° 93-1150 du 29 septembre 1993, transfert à l'État de la gestion du régime des anciennes régies ferroviaires d'outre-mer", id: JORFTEXT000000332371, fiche: "décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État"}
     - {reference: "arrêté du 13 mai 1996 portant fixation du règlement administratif et financier de la caisse des retraites des régies ferroviaires d'outre-mer (texte tenu à la Caisse des dépôts)", id: JORFTEXT000000742477}
-    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i et j (la Cnav assure l'équilibre des régimes des chemins de fer d'Afrique du Nord et d'outre-mer et des régies ferroviaires), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000048701250}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i et j (la Cnav assure l'équilibre des régimes des chemins de fer d'Afrique du Nord et d'outre-mer et des régies ferroviaires), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime"}
   raison_hors_champ: >-
     Régimes de rapatriés en extinction, gérés par l'État depuis 1993, dont
     la Cnav assure l'équilibre depuis 2025 (L. 134-3, 3°, i et j) ; les
@@ -38,9 +40,6 @@ caisse:
   role: ferme
   court: Chemins de fer d'outre-mer
   gere_par: l'État
-  pour: >-
-    Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord,
-    fermée aux indépendances.
   mode: annuités
   droits: Des années de service, avant 1962.
   calcul: Selon le règlement de la caisse, que le Journal officiel ne publie pas.
@@ -54,6 +53,4 @@ caisse:
     {premiere_annee}, {retraites} en {annee}.
   simulateur: >-
     Il s'éteint, et son règlement n'est pas publié : plus de carrière à simuler.
-  textes:
-    - {reference: "décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État", id: JORFTEXT000000332371}
-    - {reference: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime", id: LEGIARTI000048701250}
+  chiffres: {suivi: ccss}

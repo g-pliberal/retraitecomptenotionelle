@@ -10,13 +10,12 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Avocats.
+population: Les avocats, base et complémentaire.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 220
   gestionnaire: cnbf
-  population: Avocats
   couverture: partiel
   statuts: [avocat]
   textes:
@@ -24,6 +23,9 @@ inventaire:
     - {reference: "code de la sécurité sociale, L. 723-1 (rédaction de 1985)", id: LEGIARTI000006744085}
     - {reference: "code de la sécurité sociale, R. 653-3 (surcote à 0,75 % puis 1,25 % depuis le 1er juillet 2010)", id: LEGIARTI000047985846}
     - {reference: "code de la sécurité sociale, L. 653-3 (majoration pour trois enfants depuis 2023)", id: LEGIARTI000047453367}
+    - {reference: "code de la sécurité sociale, L. 651-1 : l'affiliation de tous les avocats", id: LEGIARTI000037062765, fiche: true}
+    - {reference: "code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", id: LEGIARTI000037063247, fiche: true}
+    - {reference: "code de la sécurité sociale, L. 653-2 : la pension de base", id: LEGIARTI000053280412, fiche: true}
   manque: >-
     La retraite forfaitaire et la cotisation de croisière sont celles de
     chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix.
@@ -776,7 +778,6 @@ caisse:
   rang: 100
   famille: independant
   court: Avocats
-  pour: Les avocats, base et complémentaire.
   mode: forfait
   droits: >-
     Une base forfaitaire selon la durée d'exercice, et une complémentaire en
@@ -791,6 +792,4 @@ caisse:
   simulateur: >-
     La pension forfaitaire et la cotisation d'avant 2016 sont celles de 2016,
     ramenées aux prix de l'année.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", id: LEGIARTI000037063247}
-    - {reference: "code de la sécurité sociale, L. 653-2 : la pension de base", id: LEGIARTI000053280412}
+  chiffres: {suivi: cor, tete: [CAISSE, CAISSE], reserves: [cnbf, cnbf_complementaire]}

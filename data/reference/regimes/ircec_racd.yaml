@@ -12,20 +12,22 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les auteurs de théâtre, de cinéma et de télévision, dès le premier euro de
+  droits d'auteur.
+notes: >-
   Auteurs et compositeurs dramatiques et auteurs de films, dont les droits
-  sont perçus par la SACD : second étage obligatoire, en plus du RAAP,
-  depuis le décret n° 64-226 du 11 mars 1964.
+  sont perçus par la SACD : second étage obligatoire, en plus du RAAP, depuis
+  le décret n° 64-226 du 11 mars 1964.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
   rang: 170
   gestionnaire: ircec
   nom: Régime des auteurs et compositeurs dramatiques (IRCEC)
-  population: Auteurs et compositeurs dramatiques, auteurs de l'audiovisuel
   couverture: partiel
   statuts: [auteur_dramatique]
   textes:
-    - {reference: "décret n° 64-226 du 11 mars 1964 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs dramatiques, article 2 (8 % des droits)", id: LEGIARTI000006761271}
+    - {reference: "décret n° 64-226 du 11 mars 1964 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs dramatiques, article 2 (8 % des droits)", id: LEGIARTI000025102797, fiche: "décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits"}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (prix d'achat 4,78 €, valeur de service 0,421 €)", id: null}
   manque: >-
     Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en
@@ -188,9 +190,6 @@ caisse:
     au privé parce que leur retraite de base est au régime général
   court: Auteurs dramatiques
   nom: La complémentaire des auteurs et compositeurs dramatiques (RACD, IRCEC)
-  pour: >-
-    Les auteurs de théâtre, de cinéma et de télévision, dès le premier euro de
-    droits d'auteur.
   mode: points
   droits: >-
     Des points, achetés par {regle.cotisation.1.taux_cotisation_retraite} % des droits d'auteur, que les sociétés
@@ -207,5 +206,4 @@ caisse:
     {premiere_annee}.
   simulateur: >-
     Ce que rapporte un point en 2026 est appliqué à toute la carrière.
-  textes:
-    - {reference: "décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits", id: LEGIARTI000006761271}
+  chiffres: {suivi: caisse}

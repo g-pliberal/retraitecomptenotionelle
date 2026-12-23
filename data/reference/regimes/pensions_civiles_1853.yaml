@@ -12,14 +12,13 @@ fermeture: 1948
 extinction: 1948
 succede_a: []
 integre_dans: fonction_publique_etat
-population: Fonctionnaires civils et militaires de l'État.
+population: Fonctionnaires de l'État et militaires, avant 1948
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 10
   gestionnaire: etat
   nom: Pensions civiles et militaires, loi de 1853
-  population: Fonctionnaires de l'État et militaires, avant 1948
   couverture: modelise
   statuts: [fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, policier,
             militaire, militaire_officier]

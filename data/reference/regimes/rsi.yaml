@@ -10,13 +10,12 @@ fermeture: 2018
 extinction: 2020
 succede_a: [cancava, organic]
 integre_dans: regime_general
-population: Artisans, commerçants et industriels.
+population: Artisans, industriels et commerçants
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 30
   gestionnaire: rsi
-  population: Artisans, industriels et commerçants
   couverture: modelise
   statuts: [artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
             gerant_debit_tabac, micro_entrepreneur]

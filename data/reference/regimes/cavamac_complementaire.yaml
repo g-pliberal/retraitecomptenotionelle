@@ -11,27 +11,27 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Agents généraux d'assurance et mandataires non salariés d'assurance —
-  12 452 cotisants en 2025. Le régime est « propre aux agents généraux,
-  piloté par eux à travers les conseils d'administration », et il a une
-  particularité qu'aucune autre section libérale ne partage : les
-  COMPAGNIES MANDANTES en paient une part.
+population: Les agents généraux et les mandataires non salariés de l'assurance.
+notes: >-
+  Agents généraux d'assurance et mandataires non salariés d'assurance — 12 452
+  cotisants en 2025. Le régime est « propre aux agents généraux, piloté par
+  eux à travers les conseils d'administration », et il a une particularité
+  qu'aucune autre section libérale ne partage : les COMPAGNIES MANDANTES en
+  paient une part.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 150
   gestionnaire: cavamac
   nom: Complémentaire des agents généraux d'assurance (CAVAMAC)
-  population: Agents généraux d'assurance
   couverture: partiel
   statuts: [agent_general_assurance]
   textes:
-    - {reference: "décret n° 67-1169 du 22 décembre 1967 relatif au régime d'assurance vieillesse complémentaire des agents généraux d'assurances, articles 1er et 2 (institution, assiette, taux, taux d'appel)", id: JORFTEXT000000852184}
+    - {reference: "décret n° 67-1169 du 22 décembre 1967 relatif au régime d'assurance vieillesse complémentaire des agents généraux d'assurances, articles 1er et 2 (institution, assiette, taux, taux d'appel)", id: JORFTEXT000000852184, fiche: "décret n° 67-1169 du 22 décembre 1967 relatif au régime complémentaire des agents généraux d'assurances"}
     - {reference: "statuts du régime approuvés par l'arrêté du 22 décembre 1967, modifiés par les arrêtés du 30 mars 1972, du 7 juillet 1975, du 2 novembre 1983, du 12 janvier 1990, du 11 août 1998 et du 17 décembre 2007", id: JORFTEXT000000660274}
     - {reference: "statuts du régime approuvés par l'arrêté du 23 juin 2011, articles 6 et 9 (année de cessation), 13 à 21 (ouverture, cumul, âges, minoration, majorations, capital unique)", id: JORFARTI000024270173}
     - {reference: "arrêté du 4 août 2023 portant approbation des modifications des statuts (cumul, taux plein à 67 ans, minoration trimestrielle et longue carrière au 1er janvier 2024)", id: JORFARTI000047977908}
-    - {reference: "règlement du régime approuvé par l'arrêté du 10 juillet 2026, articles 1er à 10", id: JORFARTI000054436046}
+    - {reference: "règlement du régime approuvé par l'arrêté du 10 juillet 2026, articles 1er à 10", id: JORFARTI000054436046, fiche: "règlement du régime approuvé par l'arrêté du 10 juillet 2026"}
   manque: >-
     L'assiette est reconstituée par un facteur moyen de commissions, qui ne
     décrit aucun assuré en particulier, et plafonnée à treize plafonds de la
@@ -595,7 +595,6 @@ caisse:
   famille: independant
   court: Agents d'assurance
   nom: La complémentaire des agents généraux d'assurance (CAVAMAC)
-  pour: Les agents généraux et les mandataires non salariés de l'assurance.
   mode: points
   droits: >-
     Une cotisation proportionnelle aux commissions achète des points ; les
@@ -608,6 +607,4 @@ caisse:
   simulateur: >-
     Les commissions sont estimées par une moyenne de la profession, et ce que
     rapportait un point avant 2023 est supposé le même qu'aujourd'hui.
-  textes:
-    - {reference: "décret n° 67-1169 du 22 décembre 1967 relatif au régime complémentaire des agents généraux d'assurances", id: JORFTEXT000000852184}
-    - {reference: "règlement du régime approuvé par l'arrêté du 10 juillet 2026", id: JORFARTI000054436046}
+  chiffres: {suivi: cnavpl, code: cavamac}

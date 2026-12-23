@@ -1,7 +1,10 @@
 code: micro_entrepreneurs
 nom: Régime micro-social des micro-entrepreneurs
 famille: non_salarie
-population: Micro-entrepreneurs (artisans, commerçants, libéraux non réglementés)
+population: >-
+  Les artisans, commerçants et libéraux non réglementés qui cotisent sur leur
+  chiffre d'affaires.
+notes: Micro-entrepreneurs (artisans, commerçants, libéraux non réglementés)
 creation: 2009
 fermeture: null
 extinction: null
@@ -19,7 +22,7 @@ inventaire:
   textes:
     - {reference: "loi n° 2008-776 du 4 août 2008 de modernisation de l'économie, article 1er (L. 133-6-8)", id: LEGIARTI000019284945}
     - {reference: "décret n° 2018-1120 du 10 décembre 2018 relatif aux modalités d'application du régime micro-social aux professionnels libéraux", id: LEGITEXT000037798308}
-    - {reference: "code de la sécurité sociale, L. 133-6-8 (prestations calculées sur le chiffre d'affaires après abattement de 71 %, 50 % ou 34 %)", id: LEGIARTI000033712872}
+    - {reference: "code de la sécurité sociale, L. 613-7 (prestations calculées sur le chiffre d'affaires après abattement de 71 %, 50 % ou 34 %)", id: LEGIARTI000048683570, fiche: "code de la sécurité sociale, L. 613-7 : le régime micro-social"}
     - {reference: "code de la sécurité sociale, D. 131-6-3 (fraction du taux pendant l'exonération de début d'activité)", id: LEGIARTI000034163578}
   manque: >-
     Le statut `micro_entrepreneur` route les régimes du commerçant sur le
@@ -56,9 +59,6 @@ caisse:
   role: renvoi
   court: Micro-entrepreneurs
   nom: Le régime micro-social des micro-entrepreneurs
-  pour: >-
-    Les artisans, commerçants et libéraux non réglementés qui cotisent sur
-    leur chiffre d'affaires.
   mode: trimestres
   droits: >-
     Des trimestres, validés sur le chiffre d'affaires après un abattement de
@@ -77,5 +77,3 @@ caisse:
     Il calcule la retraite d'un commerçant, d'un artisan ou d'un libéral sur votre
     chiffre d'affaires, après abattement. Les meublés de tourisme et quelques
     règles de 2016 à 2019 manquent.
-  textes:
-    - {reference: "code de la sécurité sociale, L. 133-6-8 : le régime micro-social", id: LEGIARTI000033712872}

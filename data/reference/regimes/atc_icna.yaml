@@ -3,16 +3,19 @@ nom: >-
   Allocation temporaire complémentaire et complément individuel temporaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA)
 famille: fonction_publique
 population: >-
-  Ingénieurs du contrôle de la navigation aérienne (ICNA), fonctionnaires
-  de l'État pensionnés au code des pensions civiles et militaires, radiés
-  des cadres par limite d'âge, sur leur demande dès cinquante ans
-  (cinquante-deux depuis 2017) ou pour invalidité : l'allocation, servie
-  huit ans puis treize ans depuis 2004 en sus de la pension, vaut une
-  fraction de l'indemnité spéciale de qualification d'un premier
-  contrôleur (loi n° 89-1007, article 6-1, créé par la loi n° 97-1239) ;
-  depuis 2012, un complément individuel temporaire compense la pension
-  incomplète des radiés par limite d'âge ou pour invalidité. Le fonds de gestion est confié à
-  la Caisse des dépôts (décret n° 98-1096 du 4 décembre 1998).
+  Les ingénieurs du contrôle de la navigation aérienne radiés des cadres, en
+  plus de leur pension de fonctionnaire de l'État.
+notes: >-
+  Ingénieurs du contrôle de la navigation aérienne (ICNA), fonctionnaires de
+  l'État pensionnés au code des pensions civiles et militaires, radiés des
+  cadres par limite d'âge, sur leur demande dès cinquante ans (cinquante-deux
+  depuis 2017) ou pour invalidité : l'allocation, servie huit ans puis treize
+  ans depuis 2004 en sus de la pension, vaut une fraction de l'indemnité
+  spéciale de qualification d'un premier contrôleur (loi n° 89-1007, article
+  6-1, créé par la loi n° 97-1239) ; depuis 2012, un complément individuel
+  temporaire compense la pension incomplète des radiés par limite d'âge ou
+  pour invalidité. Le fonds de gestion est confié à la Caisse des dépôts
+  (décret n° 98-1096 du 4 décembre 1998).
 creation: 1997
 fermeture: null
 extinction: null
@@ -23,14 +26,13 @@ inventaire:
   rang: 170
   gestionnaire: caisse_des_depots
   nom: Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA)
-  population: Ingénieurs du contrôle de la navigation aérienne radiés des cadres
   couverture: a_modeliser
   statuts: []
   textes:
     - {reference: "loi n° 89-1007 du 31 décembre 1989 relative au corps des ingénieurs du contrôle de la navigation aérienne, article 6-1, dans sa rédaction du 30 décembre 1997 (huit ans, 75 % de l'indemnité spéciale de qualification)", id: LEGIARTI000006450772}
-    - {reference: "même article 6-1, dans sa rédaction du 31 décembre 2025 (treize ans ; 150 %, 118 % puis 64 % pour les radiés depuis 2017 ; II : complément individuel temporaire)", id: LEGIARTI000053279787}
-    - {reference: "décret n° 2016-1892 du 27 décembre 2016 relatif au versement et à la gestion du complément individuel temporaire (formule du complément, sur le traitement indiciaire, la durée d'assurance et la durée moyenne de retraite)", id: LEGITEXT000033737524}
-    - {reference: "décret n° 98-1096 du 4 décembre 1998 portant création du fonds de gestion de l'allocation temporaire complémentaire (visé par le décret n° 2016-1892 ; titre lu, articles non lus)", id: JORFTEXT000000574356}
+    - {reference: "même article 6-1, dans sa rédaction du 31 décembre 2025 (treize ans ; 150 %, 118 % puis 64 % pour les radiés depuis 2017 ; II : complément individuel temporaire)", id: LEGIARTI000053279787, fiche: "loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation"}
+    - {reference: "décret n° 2016-1892 du 27 décembre 2016 relatif au versement et à la gestion du complément individuel temporaire (formule du complément, sur le traitement indiciaire, la durée d'assurance et la durée moyenne de retraite)", id: LEGITEXT000033737524, fiche: "décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire"}
+    - {reference: "décret n° 98-1096 du 4 décembre 1998 portant création du fonds de gestion de l'allocation temporaire complémentaire (visé par le décret n° 2016-1892 ; titre lu, articles non lus)", id: JORFTEXT000000574356, fiche: "décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion"}
     - {reference: "Caisse des dépôts, carte des régimes, fonds et mandats gérés par la direction des politiques sociales, février 2026 (« ATC ICNA », rubrique Retraite)", id: null}
   manque: >-
     Aucun statut ne distingue l'ICNA du fonctionnaire civil de l'État (il
@@ -54,9 +56,6 @@ caisse:
   court: Contrôleurs aériens, allocation
   nom: L'allocation temporaire complémentaire des contrôleurs aériens (ATC-ICNA)
   gere_par: Caisse des dépôts
-  pour: >-
-    Les ingénieurs du contrôle de la navigation aérienne radiés des cadres,
-    en plus de leur pension de fonctionnaire de l'État.
   mode: forfait
   droits: >-
     Une part de l'indemnité spéciale de qualification, que la pension de
@@ -76,7 +75,3 @@ caisse:
     Il ne sait pas encore servir une prestation qui s'arrête après quelques
     années. La pension du contrôleur, elle, est celle d'un fonctionnaire de
     l'État.
-  textes:
-    - {reference: "loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation", id: LEGIARTI000053279787}
-    - {reference: "décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire", id: LEGITEXT000033737524}
-    - {reference: "décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion", id: JORFTEXT000000574356}

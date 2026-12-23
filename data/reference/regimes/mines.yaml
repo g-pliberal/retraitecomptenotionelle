@@ -13,6 +13,9 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
+  Les mineurs et les employés des mines recrutés avant septembre 2010, et
+  leurs veuves.
+notes: >-
   Mineurs et assimilés. Fermé aux nouveaux entrants au 1er septembre 2010 ;
   régime en extinction, gestion transférée à la CDC puis à la CNAV.
 hors_repartition: false
@@ -20,12 +23,11 @@ inventaire:
   section: speciaux
   rang: 50
   gestionnaire: canssm
-  population: Ouvriers et employés des mines, recrutés avant septembre 2010
   couverture: partiel
   statuts: [mineur]
   textes:
     - {reference: "loi du 29 juin 1894 sur les caisses de secours et de retraites des ouvriers mineurs", id: null}
-    - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: null}
+    - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981, fiche: true}
     - {reference: "code de la sécurité sociale, R. 711-1 5°", id: LEGIARTI000048031379}
   manque: >-
     La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la
@@ -1087,7 +1089,6 @@ caisse:
   rang: 280
   famille: special
   court: Mines
-  pour: Les anciens mineurs et leurs veuves.
   mode: trimestres
   droits: Des trimestres de travail à la mine.
   calcul: Pension selon la durée de service et des barèmes propres à la profession.
@@ -1102,5 +1103,4 @@ caisse:
     L'allocation versée par l'employeur entre le départ et 60 ans manque, et les
     employés et agents de maîtrise y ont la complémentaire des ouvriers.
   exemple: {age: 55}
-  textes:
-    - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981}
+  chiffres: {suivi: cor, code: canssm, tete: [CCSS, DREES]}

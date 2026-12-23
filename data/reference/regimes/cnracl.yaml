@@ -14,13 +14,13 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Fonctionnaires territoriaux et hospitaliers.
+population: >-
+  Fonctionnaires des mairies, des départements, des régions et des hôpitaux.
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 30
   gestionnaire: cnracl
-  population: Fonctionnaires territoriaux et hospitaliers
   couverture: modelise
   statuts: [fonctionnaire_territorial_hospitalier,
             fonctionnaire_territorial_hospitalier_actif,
@@ -30,7 +30,7 @@ inventaire:
   textes:
     - {reference: "ordonnance n° 45-993 du 17 mai 1945", id: null}
     - {reference: "décret n° 47-1846 du 19 septembre 1947", id: null}
-    - {reference: "décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite des fonctionnaires affiliés à la CNRACL", id: null}
+    - {reference: "décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite des fonctionnaires affiliés à la CNRACL", id: JORFTEXT000000611945, fiche: true}
 structure:
   type_calcul: annuites
 liquidation:
@@ -355,7 +355,6 @@ caisse:
   rang: 40
   famille: public
   court: CNRACL
-  pour: Fonctionnaires des mairies, des départements, des régions et des hôpitaux.
   mode: trimestres
   droits: >-
     Les mêmes règles que les fonctionnaires de l'État : des trimestres de
@@ -368,5 +367,4 @@ caisse:
     Elle n'a plus de réserves et l'État ne la renfloue pas : {part.non_finance} €
     sur 100 de ses dépenses n'avaient pas de financement en {annee_financement}.
   exemple: {primes: 0.2}
-  textes:
-    - {reference: "décret n° 2003-1306 du 26 décembre 2003 relatif au régime de retraite des fonctionnaires affiliés à la CNRACL", id: JORFTEXT000000611945}
+  chiffres: {suivi: cor, tete: [CCSS, DREES], reserves: [cnracl]}

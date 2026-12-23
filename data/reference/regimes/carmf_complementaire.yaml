@@ -11,22 +11,22 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: >-
-  Médecins libéraux. Étage complémentaire obligatoire au-dessus du régime
-  de base des professions libérales, et le plus lourd des deux : sa
-  cotisation maximale dépasse 19 000 € par an en 2026 quand celle de la
-  base plafonne bien plus bas.
+population: Les médecins libéraux, au-dessus de la base commune des libéraux.
+notes: >-
+  Médecins libéraux. Étage complémentaire obligatoire au-dessus du régime de
+  base des professions libérales, et le plus lourd des deux : sa cotisation
+  maximale dépasse 19 000 € par an en 2026 quand celle de la base plafonne
+  bien plus bas.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 100
   gestionnaire: carmf
   nom: Complémentaire des médecins (CARMF)
-  population: Médecins libéraux
   couverture: modelise
   statuts: [medecin_liberal, medecin_liberal_secteur_2]
   textes:
-    - {reference: "décret n° 49-579 du 22 avril 1949 (cotisation égale à la valeur d'un nombre d'actes, la même pour tous ; prestations aux statuts), transcrit dans textes/apportes, et statuts du régime complémentaire (arrêtés d'approbation)", id: JORFTEXT000000300433}
+    - {reference: "décret n° 49-579 du 22 avril 1949 (cotisation égale à la valeur d'un nombre d'actes, la même pour tous ; prestations aux statuts), transcrit dans textes/apportes, et statuts du régime complémentaire (arrêtés d'approbation)", id: JORFTEXT000000300433, fiche: "décret n° 49-579 du 22 avril 1949 : le régime complémentaire des médecins"}
     - {reference: "chronologie de la CARMF (tables « Cotisations forfaitaires », « Cotisations proportionnelles », valeurs du point) : soixante-deux périodes de 1949 à 2026, et le coefficient de 1,33 des points d'avant 1991", id: null}
 structure:
   type_calcul: points
@@ -890,7 +890,6 @@ caisse:
   famille: independant
   court: Médecins
   nom: La complémentaire des médecins (CARMF)
-  pour: Les médecins libéraux, au-dessus de la base commune des libéraux.
   mode: points
   droits: >-
     Une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu, jusqu'à 3,5 plafonds de la Sécurité
@@ -902,5 +901,4 @@ caisse:
   fait: >-
     Sa cotisation maximale dépasse 19 000 € par an en 2026 : c'est le plus
     lourd des deux étages.
-  textes:
-    - {reference: "décret n° 49-579 du 22 avril 1949 : le régime complémentaire des médecins", id: JORFTEXT000000300433}
+  chiffres: {suivi: cnavpl, code: carmf, tete: [CAISSE, CAISSE], point: carmf_complementaire}

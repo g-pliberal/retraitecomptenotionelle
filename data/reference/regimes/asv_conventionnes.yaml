@@ -12,14 +12,16 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Médecins libéraux conventionnés (secteur 1 et, à leurs frais, secteur
-  2). Troisième étage obligatoire depuis le décret n° 72-968 du 27 octobre
-  1972, financé aux deux tiers par les caisses d'assurance maladie ; il
-  pèse près du tiers de la pension d'un médecin de secteur 1. Les
-  chirurgiens-dentistes, sages-femmes, auxiliaires médicaux et directeurs
-  de laboratoire ont chacun leur décret et leur barème (2007-458,
-  2017-1812, 2007-597) : la fiche ne porte que les médecins, voir
-  l'inventaire.
+  Les médecins libéraux conventionnés, en secteur 1 et en secteur 2, en plus
+  de leur base et de leur complémentaire.
+notes: >-
+  Médecins libéraux conventionnés (secteur 1 et, à leurs frais, secteur 2).
+  Troisième étage obligatoire depuis le décret n° 72-968 du 27 octobre 1972,
+  financé aux deux tiers par les caisses d'assurance maladie ; il pèse près du
+  tiers de la pension d'un médecin de secteur 1. Les chirurgiens-dentistes,
+  sages-femmes, auxiliaires médicaux et directeurs de laboratoire ont chacun
+  leur décret et leur barème (2007-458, 2017-1812, 2007-597) : la fiche ne
+  porte que les médecins, voir l'inventaire.
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -28,11 +30,10 @@ inventaire:
   # Les autres professions de santé ont chacune leur ligne ASV (constat du
   # 7 décembre 2026).
   nom: Prestation complémentaire de vieillesse des médecins conventionnés (ASV)
-  population: Médecins conventionnés
   couverture: partiel
   statuts: [medecin_liberal, medecin_liberal_secteur_2]
   textes:
-    - {reference: "décret n° 72-968 du 27 octobre 1972, article 2 (points par année cotisée)", id: LEGIARTI000024871109}
+    - {reference: "décret n° 72-968 du 27 octobre 1972, article 2 (points par année cotisée)", id: LEGIARTI000054168410, fiche: "décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation"}
     - {reference: "code de la sécurité sociale, D. 645-2 (cotisation en multiples du tarif de la consultation) et D. 645-3 (part des caisses d'assurance maladie)", id: LEGIARTI000006738166}
     - {reference: "décret n° 2011-1644 du 25 novembre 2011 (forfait en euros, cotisation d'ajustement, valeur de service)", id: LEGIARTI000033090911}
     - {reference: "décret n° 2007-458 du 25 mars 2007 (chirurgiens-dentistes : forfait de 3 150 à 3 900 €, dix points, ajustement 1,45 %)", id: LEGIARTI000034762381}
@@ -1105,9 +1106,6 @@ caisse:
   court: ASV des médecins
   nom: Le troisième étage des médecins conventionnés (ASV, CARMF)
   gere_par: CARMF
-  pour: >-
-    Les médecins libéraux conventionnés, en secteur 1 et en secteur 2, en plus
-    de leur base et de leur complémentaire.
   mode: points
   droits: >-
     Des points : 27 par an pour la part forfaitaire de la cotisation, jusqu'à
@@ -1126,5 +1124,4 @@ caisse:
     {premiere_annee}, {retraites} en {annee}, à cotisants presque égaux.
   simulateur: >-
     Une partie des cotisations d'avant 2012 et de 2017 à 2024 est estimée.
-  textes:
-    - {reference: "décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation", id: LEGIARTI000054168410}
+  chiffres: {suivi: caisse}

@@ -36,14 +36,19 @@ import yaml
 
 from retraite_notionnelle.avantages import charger_avantages
 from retraite_notionnelle.donnees.caisses_du_site import (
-    CAISSES, CCSS, COMPLEMENTAIRES, PROPRES, SANS_CHIFFRES, SECTIONS, bulles, lire,
-    regimes_des_fiches, retraites_des_organismes)
+    bulles, caisses_de_la_page, lire, regimes_des_fiches, retraites_des_organismes)
 from retraite_notionnelle.donnees.affiliations import FAMILLES_STATUT, Affiliations
 from retraite_notionnelle.donnees.regimes import (
     CatalogueRegimes, charger_inventaire, fichiers_de_regimes)
 from retraite_notionnelle.web.site import disponible, module, rendre
 
 DONNEES = Path(__file__).resolve().parents[1] / "data"
+
+#: Les caisses de la page, par la publication qui les compte (`caisse.chiffres`).
+TOUTES = caisses_de_la_page(DONNEES)
+CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
+    [c for c in TOUTES if c.suivi == suivi]
+    for suivi in ("cor", "cnavpl", "ccss", "caisse", "drees", None))
 
 
 #: Les régimes fermés, sans cotisant (7 décembre 2026).
@@ -107,10 +112,7 @@ def test_le_point_de_2026_est_celui_des_baremes(caisses):
 
 
 def test_chaque_caisse_a_toutes_ses_donnees(caisses):
-    assert list(caisses) == ([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
-                             + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
-                             + [r.ident for r in SANS_CHIFFRES]
-                             + [r.ident for r in COMPLEMENTAIRES])
+    assert list(caisses) == [c.ident for c in TOUTES]
     for ident, caisse in caisses.items():
         if ident in {r.ident for r in SANS_CHIFFRES}:
             continue
@@ -193,10 +195,7 @@ def test_les_caisses_viennent_dans_l_ordre_des_familles():
     # Des chiffres dans l'adresse depuis le 8 décembre 2026 (avant_1973).
     ordre = re.findall(r'id="caisse-([a-z0-9_]+)"', corps)
     assert ordre[:2] == ["cnav", "agirc_arrco"]
-    assert sorted(ordre) == sorted([c.ident for c in CAISSES] + [s.ident for s in SECTIONS]
-                                   + [r.ident for r in CCSS] + [r.ident for r in PROPRES]
-                                   + [r.ident for r in SANS_CHIFFRES]
-                                   + [r.ident for r in COMPLEMENTAIRES])
+    assert sorted(ordre) == sorted(c.ident for c in TOUTES)
     # Les caisses de libéraux suivent la CNAVPL et la CNBF, dans leur famille.
     assert ordre.index("cnbf") < ordre.index("cipav") < ordre.index("msa_exploitants")
 
@@ -667,9 +666,10 @@ TEXTES_DES_FICHES = {
     "ircantec": ("70-1277",),
     "rafp": ("2004-569",),
     "rci": ("L. 635-1", "L. 612-1"),
-    "cnavpl": ("L. 641-1", "L. 643-1"),
-    "msa_exploitants": ("L. 732-24", "L. 732-63"),
-    "msa_salaries": ("L. 742-3",),
+    "cnavpl": ("L. 640-1", "L. 641-1", "L. 643-1"),
+    "cnbf": ("L. 651-1", "L. 653-2"),
+    "msa_exploitants": ("L. 732-18", "L. 732-24", "L. 732-63"),
+    "msa_salaries": ("L. 722-20", "L. 742-3"),
     "sncf": ("2008-639", "2018-515"),
     "ratp": ("2023-270",),
     "cnieg": ("2004-803", "2023-270"),
@@ -715,8 +715,7 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/regimes")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
-    fiches = (len(CAISSES) + len(SECTIONS) + len(CCSS) + len(PROPRES) + len(SANS_CHIFFRES)
-              + len(COMPLEMENTAIRES))
+    fiches = len(TOUTES)
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
     # plus de pastille.
     assert fiches == 89
@@ -1164,7 +1163,7 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # ne sont publiés ni par l'une ni par l'autre.
         "assemblees_parlementaires": ("ASSEMBLEES", {2025: (None, 1_926 + 746)}),
     }
-    assert [r.ident for r in PROPRES] == list(attendus)
+    assert {r.ident for r in PROPRES} == set(attendus)
     for ident, (source, annees) in attendus.items():
         c = caisses[ident]
         derniere = max(annees)
@@ -1266,7 +1265,7 @@ def test_les_complementaires_que_compte_la_drees_ont_leur_fiche(caisses):
         "msa_rco": {2014: (506_018, 706_515), 2024: (420_847, 616_621)},
         "cnbf_complementaire": {2023: (76_731, 15_004), 2024: (78_047, 15_731)},
     }
-    assert [r.ident for r in COMPLEMENTAIRES] == list(attendus)
+    assert {r.ident for r in COMPLEMENTAIRES} == set(attendus)
     for ident, annees in attendus.items():
         c = caisses[ident]
         assert (c["cotisants"], c["retraites"], c["annee"]) == (*annees[2024], 2024), ident

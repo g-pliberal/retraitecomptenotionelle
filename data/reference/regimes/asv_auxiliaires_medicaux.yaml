@@ -13,37 +13,39 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues,
-  orthophonistes et orthoptistes libéraux conventionnés, affiliés à la
-  CARPIMKO. Facultatif depuis le décret n° 71-544 du 2 juillet 1971,
-  obligatoire depuis le 1er juillet 1975 (décret n° 75-891), refondu par
-  le décret n° 2008-1044 du 10 octobre 2008 : un forfait qui ouvre un
-  nombre fixe de points, et depuis 2010 une cotisation d'ajustement de
-  0,40 % du revenu qui en ouvre au prorata. L'assurance maladie paie les
-  deux tiers du forfait et 60 % de l'ajustement ; la fiche porte la part
-  de l'auxiliaire, que le statut, sans employeur, paie, et les fractions
-  `part_assurance_maladie_*` celle des caisses, que le compte notionnel
-  reçoit comme une part patronale. ÂGES : le taux plein « à 65 ans révolus
-  ou de 60 ans en cas d'inaptitude au travail », et dès 60 ans des
-  « coefficients d'anticipation » par année d'âge, de 0,75 à 60 ans à
-  0,95 à 64 ans, que la durée d'assurance n'annule pas (règlement de la
-  section approuvé par l'arrêté du 10 juillet 2026, II, articles 3 et 4,
-  JORFARTI000054435915 ; mêmes coefficients au guide de la CNAVPL de
-  2025, p. 95-96) ; présumés à toutes les années d'avant : la fiche
-  `asv_auxiliaires_medicaux_coefficients_d_age`. `decote_par_trimestre`
-  ne sert plus au coefficient, que la fiche compte par année.
+  Les infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et
+  orthoptistes libéraux conventionnés, en plus de leur base et de leur
+  complémentaire.
+notes: >-
+  Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes
+  et orthoptistes libéraux conventionnés, affiliés à la CARPIMKO. Facultatif
+  depuis le décret n° 71-544 du 2 juillet 1971, obligatoire depuis le 1er
+  juillet 1975 (décret n° 75-891), refondu par le décret n° 2008-1044 du 10
+  octobre 2008 : un forfait qui ouvre un nombre fixe de points, et depuis 2010
+  une cotisation d'ajustement de 0,40 % du revenu qui en ouvre au prorata.
+  L'assurance maladie paie les deux tiers du forfait et 60 % de l'ajustement ;
+  la fiche porte la part de l'auxiliaire, que le statut, sans employeur, paie,
+  et les fractions `part_assurance_maladie_*` celle des caisses, que le compte
+  notionnel reçoit comme une part patronale. ÂGES : le taux plein « à 65 ans
+  révolus ou de 60 ans en cas d'inaptitude au travail », et dès 60 ans des «
+  coefficients d'anticipation » par année d'âge, de 0,75 à 60 ans à 0,95 à 64
+  ans, que la durée d'assurance n'annule pas (règlement de la section approuvé
+  par l'arrêté du 10 juillet 2026, II, articles 3 et 4, JORFARTI000054435915 ;
+  mêmes coefficients au guide de la CNAVPL de 2025, p. 95-96) ; présumés à
+  toutes les années d'avant : la fiche
+  `asv_auxiliaires_medicaux_coefficients_d_age`. `decote_par_trimestre` ne
+  sert plus au coefficient, que la fiche compte par année.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 212
   gestionnaire: carpimko
   nom: Prestations complémentaires de vieillesse des auxiliaires médicaux conventionnés (PCV, ex-ASV)
-  population: Infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes conventionnés
   couverture: partiel
   statuts: [auxiliaire_medical]
   textes:
-    - {reference: "décret n° 75-891 du 23 septembre 1975 rendant obligatoire le régime de prestations supplémentaires de vieillesse des auxiliaires médicaux conventionnés", id: LEGITEXT000006062390}
-    - {reference: "décret n° 2008-1044 du 10 octobre 2008, articles 1er à 5 (forfait, ajustement, points, valeur de service)", id: LEGIARTI000019600602}
+    - {reference: "décret n° 75-891 du 23 septembre 1975 rendant obligatoire le régime de prestations supplémentaires de vieillesse des auxiliaires médicaux conventionnés", id: LEGITEXT000006062390, fiche: "décret n° 75-891 du 23 septembre 1975 : le régime rendu obligatoire"}
+    - {reference: "décret n° 2008-1044 du 10 octobre 2008, articles 1er à 5 (forfait, ajustement, points, valeur de service)", id: LEGIARTI000019600602, fiche: "décret n° 2008-1044 du 10 octobre 2008 : forfait, ajustement, points"}
   manque: >-
     La série de l'index AMV d'avant 2008, qui fait la cotisation et la
     valeur du point avant le décret de 2008 (présumées sur 2007 et 2008).
@@ -328,10 +330,6 @@ caisse:
   court: PCV des auxiliaires médicaux
   nom: Le troisième étage des auxiliaires médicaux conventionnés (PCV, CARPIMKO)
   gere_par: CARPIMKO
-  pour: >-
-    Les infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes
-    et orthoptistes libéraux conventionnés, en plus de leur base et de leur
-    complémentaire.
   mode: points
   droits: >-
     Des points : 24,5 par an pour le forfait, 222 € à la charge de
@@ -356,6 +354,3 @@ caisse:
     Avant 2008, la cotisation et la valeur du point sont estimées ; le partage de
     la cotisation avec l'assurance maladie est celui de 2025, supposé le même
     chaque année.
-  textes:
-    - {reference: "décret n° 75-891 du 23 septembre 1975 : le régime rendu obligatoire", id: LEGITEXT000006062390}
-    - {reference: "décret n° 2008-1044 du 10 octobre 2008 : forfait, ajustement, points", id: LEGIARTI000019600602}

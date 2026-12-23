@@ -2,10 +2,13 @@ code: assemblee_union_francaise
 nom: Régime de retraite des anciens membres de l'Assemblée de l'Union française
 famille: special
 population: >-
+  Les anciens conseillers de l'Assemblée de l'Union française, disparue en
+  1958, et leurs ayants droit.
+notes: >-
   Anciens conseillers de l'Assemblée de l'Union française, assemblée
-  consultative de la Constitution de 1946, disparue avec la IVe République : la loi
-  n° 62-698 du 27 juin 1962 organise leur caisse de retraite, les pensions
-  étant « calculées dans les conditions auxquelles sont soumises les
+  consultative de la Constitution de 1946, disparue avec la IVe République :
+  la loi n° 62-698 du 27 juin 1962 organise leur caisse de retraite, les
+  pensions étant « calculées dans les conditions auxquelles sont soumises les
   pensions des députés » (notice du Journal officiel).
 creation: null
 fermeture: 1958
@@ -16,11 +19,10 @@ inventaire:
   section: fonction_publique
   rang: 200
   gestionnaire: caisse_union_francaise
-  population: Anciens membres de l'Assemblée de l'Union française (IVe République)
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des membres de l'ancienne Assemblée de l'Union française (notice JORF : pensions calculées comme celles des députés)", id: JORFTEXT000000313963}
+    - {reference: "loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des membres de l'ancienne Assemblée de l'Union française (notice JORF : pensions calculées comme celles des députés)", id: JORFTEXT000000313963, fiche: "loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée"}
   raison_hors_champ: >-
     Assemblée disparue avec la IVe République, en 1958 : aucun membre
     n'a pu y acquérir de droit depuis, et les survivants éventuels,
@@ -33,9 +35,6 @@ caisse:
   famille: elus
   role: ferme
   court: Union française
-  pour: >-
-    Les anciens conseillers de l'Assemblée de l'Union française, disparue en
-    1958, et leurs ayants droit.
   mode: annuités
   droits: Des années de mandat, jusqu'en 1958.
   calcul: Calculée comme celle des députés (loi du 27 juin 1962).
@@ -47,5 +46,3 @@ caisse:
   fait: Une assemblée disparue, dont la caisse ne sert plus que des pensions résiduelles.
   simulateur: >-
     L'assemblée a disparu en 1958 : plus personne n'y a acquis de droits depuis.
-  textes:
-    - {reference: "loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée", id: JORFTEXT000000313963}

@@ -10,18 +10,22 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Chefs d'exploitation, conjoints collaborateurs, aides familiaux.
+population: >-
+  Agriculteurs, viticulteurs, éleveurs à leur compte, leurs conjoints
+  collaborateurs et leurs aides familiaux.
 hors_repartition: false
 inventaire:
   section: agricoles
   rang: 10
   gestionnaire: msa
-  population: Chefs d'exploitation, conjoints collaborateurs, aides familiaux
   couverture: partiel
   statuts: [exploitant_agricole, collaborateur_agricole]
   textes:
     - {reference: "loi n° 52-799 du 10 juillet 1952 assurant la mise en œuvre du régime de l'allocation de vieillesse des personnes non salariées", id: null}
-    - {reference: "code rural et de la pêche maritime, L. 732-18 et suivants, R. 732-70 et R. 732-71", id: null}
+    - {reference: "code rural et de la pêche maritime, L. 732-18 et suivants, R. 732-70 et R. 732-71", id: LEGIARTI000051289367, fiche: "code rural et de la pêche maritime, L. 732-18 : les règles du régime général, adaptées"}
+    - {reference: "code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", id: LEGIARTI000053280317, fiche: true}
+    - {reference: "code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", id: LEGIARTI000053280353, fiche: true}
+    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934, fiche: true}
   manque: >-
     Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le
     modèle n'a pas, et déduit du revenu par convention ; celui d'avant 1981
@@ -1024,7 +1028,6 @@ caisse:
   rang: 220
   famille: agricole
   court: Exploitants
-  pour: Agriculteurs, viticulteurs, éleveurs à leur compte.
   mode: trimestres
   droits: >-
     Des trimestres et, depuis 2016, un revenu inscrit chaque année au compte ;
@@ -1045,7 +1048,4 @@ caisse:
   simulateur: >-
     Le revenu cadastral d'avant 1990 est déduit de votre revenu. Les pensions des
     conjoints et des aides familiaux sont sous-estimées.
-  textes:
-    - {reference: "code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", id: LEGIARTI000053280317}
-    - {reference: "code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", id: LEGIARTI000053280353}
-    - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
+  chiffres: {suivi: cor, code: msa_exploitants, tete: [CCSS, DREES]}
