@@ -25,6 +25,14 @@ sautent alors. `source_locale.py --recuperer` ne l'attend plus que trente
 secondes. La garde des présomptions, sept minutes, devient le travail le plus
 long.
 
-**Ce qui reste au propriétaire.** Toucher au circuit de publication demande son
-accord : huit machines au lieu de quatre pour la suite, et une version vérifiée
-mise en ligne même quand un autre envoi l'a suivie.
+**Le circuit, avec l'accord du propriétaire, le même jour.** Il choisit « Oui,
+plus de machines et sans blocage ». La suite se joue sur huit machines au lieu
+de quatre ; les textes officiels s'y récupèrent tous à la fois. Une course verte
+qu'un envoi a dépassée met en ligne l'arbre qu'elle a joué, fichiers refaits
+compris, sans rien de l'envoi suivant, que nul n'a vérifié (`arbre=`, écrit par
+`publier_fabrique.sh`). Les courses se suivant une à une, une ancienne ne
+recouvre jamais une plus neuve. Le site ne part toujours que d'une suite verte.
+
+**Ce qui reste.** La garde des présomptions tient sept minutes sur une machine :
+c'est le travail que la publication attend le plus. La partager demanderait des
+durées à elle, celles de la suite ne pesant pas les seuls tests rapides.

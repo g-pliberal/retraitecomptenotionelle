@@ -5914,11 +5914,12 @@ du modèle, en temps et en jetons, sans céder sur les vérifications. Le
 propriétaire trouve la mise en ligne trop lente : un envoi met de quinze à
 vingt-sept minutes à paraître sur le site, et davantage quand un autre le suit.
 Les tests qui visitent le site dans un vrai navigateur se jouaient quatre fois
-en même temps ; ils se jouent une fois. Restent deux changements du circuit de
-GitHub, proposés au propriétaire : jouer la suite sur huit machines au lieu de
-quatre, et mettre en ligne une version vérifiée même quand un autre envoi l'a
-suivie. Par quoi commencer : lire sa réponse, puis comparer la durée des
-courses. Dernière note : `2026-12-23-la-mise-en-ligne-plus-rapide.md`.
+en même temps ; ils se jouent une fois. La suite se joue
+sur huit machines, et une version vérifiée part en ligne même quand un autre
+envoi l'a suivie. Le travail le plus long est désormais la garde des
+présomptions, les tests rapides rejoués sous d'autres hypothèses : sept minutes.
+Par quoi commencer : comparer la durée des courses, puis partager cette garde
+entre deux machines. Dernière note : `2026-12-23-la-mise-en-ligne-plus-rapide.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus

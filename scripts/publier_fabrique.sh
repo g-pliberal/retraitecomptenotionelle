@@ -28,8 +28,11 @@
 # grande pension (`resumer_temoins.py --verdict`), que le verdict et le
 # message du commit reprennent.
 #
-# Sortie : `en_ligne=oui` dans GITHUB_OUTPUT quand une suite verte sur main est
-# poussée avec ses fichiers, et alors seulement : `tests.yml` met le site en ligne (action 163).
+# Sortie : `en_ligne=oui` dans GITHUB_OUTPUT quand le verdict d'une suite verte
+# sur main est poussé, et alors seulement : `tests.yml` met le site en ligne
+# (action 163) ; `arbre=`, ce qu'il met en ligne : le commit publié, ou, si main
+# a dépassé la course, l'arbre qu'elle a joué, fichiers refaits compris, sans
+# rien de l'envoi qui la dépasse, que nul n'a vérifié (action 135).
 # Chaque verdict s'inscrit aussi au journal, `.github/verdicts.tsv`, une ligne
 # par course publiée, où `tableau_de_bord.py --cout` compte les rouges.
 
@@ -59,6 +62,10 @@ if [ "${FABRICATION:-}" != success ] || [ "${SUITE:-}" != success ]; then
     git checkout -- .
     git clean -fdq
 fi
+
+# L'arbre de la course, avant que la tête de la branche ne le remplace.
+git add -A
+arbre=$(git write-tree)
 
 fichier=.github/etat_suite.yaml
 journal=.github/verdicts.tsv
@@ -185,9 +192,11 @@ if [ "$pousse" != oui ]; then
     exit 1
 fi
 if [ "$depassee" = oui ]; then
-    echo "::notice::$branche a été dépassée pendant la course : le verdict seul est publié, la course suivante refait les fichiers."
+    echo "::notice::$branche a été dépassée pendant la course : le verdict seul est publié sur la branche, et la course suivante refait les fichiers ; le site part de l'arbre vérifié."
 fi
 echo "$branche ← $(git rev-parse --short HEAD) ($etat, $fabriques fichier(s) fabriqué(s))"
-if [ "$etat" = vert ] && [ "$branche" = main ] && [ "$depassee" = non ]; then
+if [ "$etat" = vert ] && [ "$branche" = main ]; then
+    [ "$depassee" = non ] && arbre=$(git rev-parse HEAD)
+    echo "arbre=$arbre" >> "${GITHUB_OUTPUT:-/dev/null}"
     echo "en_ligne=oui" >> "${GITHUB_OUTPUT:-/dev/null}"
 fi

@@ -958,17 +958,36 @@ def test_la_reecriture_de_l_accueil_ne_change_que_les_valeurs():
     ("success", "main", False, True),
     ("failure", "main", False, False),
     ("success", "essai", False, False),
-    ("success", "main", True, False),
+    ("success", "main", True, True),
+    ("failure", "main", True, False),
 ])
 def test_le_site_ne_part_en_ligne_que_d_une_suite_verte_sur_main(
         tmp_path, suite, branche, bouge, en_ligne):
     """``tests.yml`` ne déploie le site que quand ce script le dit : une suite
-    verte sur main, son verdict poussé. Ni une suite rouge, ni une course
-    lancée à la main sur une autre branche, ni une course que main a dépassée
-    ne le mettent en ligne."""
+    verte sur main, son verdict poussé, même quand main l'a dépassée. Ni une
+    suite rouge, ni une course lancée à la main sur une autre branche ne le
+    mettent en ligne."""
     _publier(tmp_path, "success", "1 passed\n", suite=suite, branche=branche, bouge=bouge)
     lignes = (tmp_path / "sortie_github").read_text(encoding="utf-8").splitlines()
     assert ("en_ligne=oui" in lignes) == en_ligne
+
+
+@pytest.mark.parametrize("bouge", [False, True])
+def test_le_site_porte_ce_que_la_suite_a_joue(tmp_path, bouge):
+    """Le 23 décembre 2026, l'envoi de 6 h 32, vérifié à 6 h 58, n'a paru
+    qu'à 7 h 22 : un autre l'avait suivi (action 135). Dépassée, la course met
+    en ligne l'arbre qu'elle a joué, ses fichiers refaits (``a``) compris, et
+    rien de ce que l'envoi suivant (``b``) apporte, que nul n'a vérifié."""
+    _publier(tmp_path, "success", "1 passed\n", bouge=bouge, refait=True)
+    sorties = dict(ligne.split("=", 1) for ligne in
+                   (tmp_path / "sortie_github").read_text(encoding="utf-8").splitlines())
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=tmp_path / "depot", check=True,
+                              capture_output=True, text=True).stdout
+
+    assert git("show", f"{sorties['arbre']}:a") == "refait"
+    assert "b" not in git("ls-tree", "--name-only", sorties["arbre"]).split()
 
 
 def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
@@ -976,8 +995,8 @@ def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
     workflow ne déclenche pas de construction de Pages (la documentation de
     GitHub). Le site se déploie donc de ``tests.yml``, par GitHub Actions,
     quand ``publier_fabrique.sh`` dit ``en_ligne=oui`` et que Pages publie
-    par Actions ; ce qui part est l'arbre du commit publié (``git archive
-    HEAD``), non le répertoire de travail de la course et ses caches."""
+    par Actions ; ce qui part est l'arbre que la suite a joué (``git
+    archive``), non le répertoire de travail de la course et ses caches."""
     import yaml
 
     flux = yaml.safe_load((RACINE / ".github" / "workflows" / "tests.yml")
@@ -985,7 +1004,8 @@ def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
     etapes = flux["jobs"]["publier"]["steps"]
     publier = next(e for e in etapes if "publier_fabrique.sh" in e.get("run", ""))
     source = next(e for e in etapes if e.get("id") == "pages")
-    archive = next(e for e in etapes if "git archive HEAD" in e.get("run", ""))
+    archive = next(e for e in etapes if 'git archive "$ARBRE"' in e.get("run", ""))
+    assert archive["env"] == {"ARBRE": f"${{{{ steps.{publier['id']}.outputs.arbre }}}}"}
     televerser = next(e for e in etapes
                       if str(e.get("uses", "")).startswith("actions/upload-pages-artifact@"))
     assert source["if"] == f"steps.{publier['id']}.outputs.en_ligne == 'oui'"
