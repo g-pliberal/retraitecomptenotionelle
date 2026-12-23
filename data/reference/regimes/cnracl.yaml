@@ -1,6 +1,6 @@
 code: cnracl
 rang: 250
-nom: Caisse nationale de retraites des agents des collectivités locales
+nom: Régime des fonctionnaires territoriaux et hospitaliers (CNRACL)
 famille: fonction_publique
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -354,7 +354,6 @@ caisse:
   rang: 40
   famille: public
   court: CNRACL
-  nom: La CNRACL
   pour: Fonctionnaires des mairies, des départements, des régions et des hôpitaux.
   mode: trimestres
   droits: >-

@@ -22,7 +22,6 @@ inventaire:
   section: speciaux
   rang: 30
   gestionnaire: cnieg
-  nom: Régime spécial des industries électriques et gazières (CNIEG)
   population: Personnels statutaires des IEG recrutés avant septembre 2023
   couverture: modelise
   statuts: [agent_ieg]
@@ -344,7 +343,6 @@ caisse:
   rang: 260
   famille: special
   court: Énergie
-  nom: La caisse des industries électriques et gazières (CNIEG)
   pour: Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres de service.

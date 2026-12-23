@@ -5,8 +5,7 @@
 # pas encore faire est écrit en commentaire « PROPOSÉ », ligne par ligne.
 code: fonctionnaires_pacifique
 rang: 280
-nom: >-
-  Caisse locale de retraites de Nouvelle-Calédonie (fonctionnaires territoriaux et communaux)
+nom: Régime de retraite des fonctionnaires de Nouvelle-Calédonie (CLR)
 famille: fonction_publique
 # Intégré, lu le 28 septembre 2026 : « Les fonctionnaires locaux percoivent
 # [sic] une pension de la Caisse locale de retraites. Les agents non
@@ -41,7 +40,6 @@ inventaire:
   # La fiche ne décrit que la caisse locale de retraites de la
   # Nouvelle-Calédonie ; le versant polynésien n'a ni règle ni caisse au
   # dépôt (constat du 7 décembre 2026).
-  nom: Caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie
   population: Fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
   couverture: partiel
   statuts: [fonctionnaire_pacifique]
@@ -1021,7 +1019,6 @@ caisse:
     ce sont des fonctionnaires ; le simulateur les range outre-mer, avec les
     autres statuts de leur territoire
   court: Fonctionnaires de Nouvelle-Calédonie
-  nom: La caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie (CLR)
   gere_par: CLR
   pour: >-
     Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses

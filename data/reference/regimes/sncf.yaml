@@ -1,6 +1,6 @@
 code: sncf
 rang: 570
-nom: Régime spécial de retraite du personnel de la SNCF (CPRPSNCF)
+nom: Régime spécial de retraite du personnel de la SNCF (CPRPF)
 famille: special
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -23,7 +23,6 @@ inventaire:
   section: speciaux
   rang: 10
   gestionnaire: cprp_sncf
-  nom: Régime spécial des agents du cadre permanent de la SNCF
   population: Agents du cadre permanent recrutés avant 2020
   couverture: modelise
   statuts: [agent_sncf]
@@ -305,7 +304,6 @@ caisse:
   rang: 250
   famille: special
   court: SNCF
-  nom: La caisse de la SNCF
   pour: Les cheminots embauchés au statut avant 2020.
   mode: trimestres
   droits: Des trimestres de service, comme les fonctionnaires.

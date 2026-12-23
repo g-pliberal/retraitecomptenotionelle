@@ -1,5 +1,5 @@
 code: regies_ferroviaires_outre_mer
-nom: Caisse des retraites des régies ferroviaires d'outre-mer et caisses des chemins de fer d'Afrique du Nord
+nom: Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer d'Afrique du Nord
 famille: special
 population: Anciens agents des chemins de fer coloniaux et d'Afrique du Nord
 creation: 1930
@@ -36,7 +36,6 @@ caisse:
   famille: special
   role: ferme
   court: Chemins de fer d'outre-mer
-  nom: La caisse des régies ferroviaires d'outre-mer
   gere_par: l'État
   pour: >-
     Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord,

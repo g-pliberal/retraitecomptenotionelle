@@ -16,7 +16,6 @@ inventaire:
   section: prive_base
   rang: 60
   gestionnaire: msa
-  nom: Assurances sociales agricoles, salariés (MSA)
   population: Salariés agricoles
   couverture: modelise
   statuts: [salarie_agricole]
@@ -405,7 +404,6 @@ caisse:
   rang: 240
   famille: agricole
   court: Salariés agricoles
-  nom: La MSA, salariés agricoles
   pour: Ouvriers agricoles, salariés des coopératives et du Crédit agricole.
   mode: trimestres
   droits: Les mêmes règles que le régime général, et l'Agirc-Arrco en complémentaire.

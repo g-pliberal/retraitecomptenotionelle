@@ -1,8 +1,6 @@
 code: crpnpac
 rang: 630
-nom: >-
-  Caisse de retraite du personnel navigant professionnel de l'aéronautique
-  civile — première tranche de salaire
+nom: Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première tranche de salaire
 famille: special
 etage: complementaire
 source_id: dila_legi_crpn
@@ -21,7 +19,6 @@ inventaire:
   section: prive_complementaires
   rang: 130
   gestionnaire: crpn
-  nom: Caisse de retraite du personnel navigant professionnel de l'aéronautique civile, tranche 1
   population: Personnel navigant technique et commercial
   couverture: partiel
   statuts: [personnel_navigant]
@@ -411,7 +408,6 @@ caisse:
   rang: 310
   famille: special
   court: Navigants de l'aviation
-  nom: La caisse du personnel navigant de l'aviation civile (CRPN)
   pour: >-
     Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général
     et de l'Agirc-Arrco, pas à leur place.

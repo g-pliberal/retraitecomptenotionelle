@@ -858,7 +858,8 @@ def bulles(racine: Path) -> dict[str, dict]:
     """Le texte de chaque bulle de la page, lu dans le bloc ``caisse`` du
     fichier de son régime (action 196), rangé par ``rang``.
 
-    Chaque bulle nomme son régime, le fichier qui la porte ; ses textes sont
+    Chaque bulle nomme son régime, le fichier qui la porte, et prend son nom
+    pour titre quand elle n'en écrit pas un à elle ; ses textes sont
     rendus en paires « référence, identifiant », comme le portage les cite.
     """
     from .regimes import fichiers_de_regimes
@@ -868,7 +869,7 @@ def bulles(racine: Path) -> dict[str, dict]:
         caisse = fiche.get("caisse")
         if not caisse:
             continue
-        bulle = {"regime": fiche["code"]}
+        bulle = {"regime": fiche["code"], "nom": fiche.get("nom")}
         for champ, valeur in caisse.items():
             if champ in ("ident", "raison_de_la_famille"):
                 continue

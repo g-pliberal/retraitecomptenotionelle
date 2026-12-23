@@ -1,6 +1,5 @@
 code: chemin_fer_franco_ethiopien
-nom: >-
-  Caisse de retraite du chemin de fer franco-éthiopien (CRCFE)
+nom: Régime de retraite du chemin de fer franco-éthiopien (CRCFE)
 famille: special
 population: >-
   Anciens agents de nationalité française de la Compagnie du chemin de fer
@@ -43,7 +42,6 @@ caisse:
   famille: special
   role: ferme
   court: Chemin de fer franco-éthiopien
-  nom: La caisse du chemin de fer franco-éthiopien (CRCFE)
   pour: Les anciens agents français de la ligne Djibouti - Addis-Abeba, et leurs veuves.
   mode: annuités
   droits: Des années de service à la compagnie, avant 1977.

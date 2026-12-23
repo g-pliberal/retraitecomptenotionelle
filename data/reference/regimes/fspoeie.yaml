@@ -1,6 +1,6 @@
 code: fspoeie
 rang: 260
-nom: Fonds spécial des pensions des ouvriers des établissements industriels de l'État
+nom: Régime de retraite des ouvriers de l'État (FSPOEIE)
 famille: fonction_publique
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -375,7 +375,6 @@ caisse:
   rang: 70
   famille: public
   court: Ouvriers de l'État
-  nom: Les ouvriers de l'État (FSPOEIE)
   gere_par: la Caisse des dépôts
   pour: >-
     Les ouvriers des établissements industriels de l'État : arsenaux, ateliers

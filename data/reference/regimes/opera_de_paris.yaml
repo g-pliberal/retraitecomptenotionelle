@@ -1,6 +1,6 @@
 code: opera_de_paris
 rang: 670
-nom: Caisse de retraites des personnels de l'Opéra national de Paris
+nom: Régime de retraite du personnel de l'Opéra national de Paris
 famille: special
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -20,7 +20,6 @@ inventaire:
   section: speciaux
   rang: 80
   gestionnaire: opera_de_paris
-  nom: Régime de retraite du personnel de l'Opéra national de Paris
   population: Personnels de l'Opéra, artistes du ballet et de l'orchestre compris
   couverture: modelise
   statuts: [personnel_opera]
@@ -262,7 +261,6 @@ caisse:
   rang: 330
   famille: special
   court: Opéra de Paris
-  nom: La caisse de l'Opéra national de Paris
   pour: >-
     Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
   mode: trimestres

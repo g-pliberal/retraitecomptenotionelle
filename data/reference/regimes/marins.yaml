@@ -14,7 +14,7 @@
 #   dit ce qu'il sert à la place.
 code: marins
 rang: 600
-nom: Établissement national des invalides de la marine (ENIM)
+nom: Régime des marins (ENIM)
 famille: special
 # Intégré, lu le 27 septembre 2026 : la pension de l'ENIM, 2 % du salaire
 # forfaitaire par annuité, est la seule des services en mer. Ni la page du
@@ -39,7 +39,6 @@ inventaire:
   section: speciaux
   rang: 40
   gestionnaire: enim
-  nom: Régime des marins (ENIM)
   population: Marins du commerce, de la pêche et de la plaisance professionnelle
   couverture: partiel
   statuts: [marin]
@@ -629,7 +628,6 @@ caisse:
   rang: 270
   famille: special
   court: Marins
-  nom: La caisse des marins (ENIM)
   pour: Les marins de commerce et de pêche.
   mode: trimestres
   droits: Des trimestres de navigation.

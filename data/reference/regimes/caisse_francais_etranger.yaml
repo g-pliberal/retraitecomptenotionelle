@@ -1,5 +1,5 @@
 code: caisse_francais_etranger
-nom: Caisse des Français de l'étranger et assurance volontaire vieillesse
+nom: Assurance volontaire vieillesse des Français de l'étranger
 famille: base_prive
 population: Français expatriés, sur adhésion
 creation: 1984
@@ -72,7 +72,6 @@ caisse:
   famille: hors_emploi
   role: renvoi
   court: Français de l'étranger
-  nom: L'assurance volontaire vieillesse des Français de l'étranger (CFE)
   gere_par: CFE et Cnav
   pour: >-
     Les Français qui travaillent hors de France, salariés ou non, et

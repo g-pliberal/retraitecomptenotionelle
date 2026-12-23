@@ -1,6 +1,6 @@
 code: comedie_francaise
 rang: 680
-nom: Caisse de retraites des personnels de la Comédie-Française
+nom: Régime de retraite du personnel de la Comédie-Française
 famille: special
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -20,7 +20,6 @@ inventaire:
   section: speciaux
   rang: 90
   gestionnaire: comedie_francaise
-  nom: Régime de retraite du personnel de la Comédie-Française
   population: Personnels de la Comédie-Française
   couverture: modelise
   statuts: [personnel_comedie_francaise]
@@ -200,7 +199,6 @@ caisse:
   rang: 340
   famille: special
   court: Comédie-Française
-  nom: La caisse de la Comédie-Française
   pour: Les comédiens et les personnels de la Comédie-Française.
   mode: trimestres
   droits: Des trimestres de service.

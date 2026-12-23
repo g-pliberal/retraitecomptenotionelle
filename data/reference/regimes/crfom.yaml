@@ -1,5 +1,5 @@
 code: crfom
-nom: Caisse intercoloniale de retraites, puis Caisse de retraites de la France d'outre-mer (CRFOM)
+nom: Régime de retraite des fonctionnaires de la France d'outre-mer (CRFOM)
 famille: fonction_publique
 population: Fonctionnaires et agents des cadres locaux des colonies, protectorats et territoires d'outre-mer
 creation: 1924
@@ -31,7 +31,6 @@ caisse:
   famille: public
   role: ferme
   court: Fonctionnaires coloniaux
-  nom: La caisse de retraites de la France d'outre-mer (CRFOM)
   gere_par: L'État
   pour: >-
     Les fonctionnaires des cadres coloniaux ; fermée en 1976, elle ne fait

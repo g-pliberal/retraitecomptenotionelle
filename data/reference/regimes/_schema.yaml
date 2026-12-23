@@ -49,7 +49,7 @@ champs_regime:
     le premier rencontré, et une moyenne s'y additionne dans cet ordre. Le
     paquet du portage les range de même. De dix en dix, pour qu'un régime
     nouveau prenne place sans renuméroter les autres.
-  nom:         "libellé complet"
+  nom:         "le nom du RÉGIME, tel que le résultat du simulateur, sa fiche et l'inventaire le montrent ; son organisme, `_gestionnaires.yaml` le nomme, et le nom du régime ne le cite qu'entre parenthèses"
   famille:
     description: "la famille du régime"
     valeurs:
@@ -143,7 +143,7 @@ champs_regime:
           part: "une part d'un autre régime : un étage, une section, un barème, des droits d'avant"
           prestation: "une prestation voisine de la retraite, qui n'est pas un régime"
       court: "le nom de la bulle"
-      nom: "le titre de la fiche"
+      nom: "le titre de la fiche, quand il diffère du nom du régime ; facultatif"
       gere_par: "la caisse que nomme la bulle, quand l'inventaire n'en donne pas un nom assez court ; facultatif"
       pour: "qui elle couvre"
       mode: "trimestres ou points"

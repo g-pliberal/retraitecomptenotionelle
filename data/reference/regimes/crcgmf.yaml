@@ -1,6 +1,5 @@
 code: crcgmf
-nom: >-
-  Caisse de retraites du personnel sédentaire des sociétés du groupe de la Compagnie générale maritime et financière (CRCGMF)
+nom: Régime de retraite du personnel sédentaire de la Compagnie générale maritime et financière (CRCGMF)
 famille: special
 population: >-
   Personnel sédentaire — à terre — des sociétés du groupe de la Compagnie
@@ -20,7 +19,6 @@ inventaire:
   section: speciaux
   rang: 260
   gestionnaire: crcgmf
-  nom: Caisse de retraites du personnel sédentaire du groupe de la Compagnie générale maritime et financière
   population: Personnel à terre de la Transat et des Messageries maritimes
   couverture: hors_champ
   statuts: []
@@ -41,7 +39,6 @@ caisse:
   famille: special
   role: ferme
   court: Transat et Messageries, à terre
-  nom: La caisse de retraites du personnel sédentaire de la CGMF (CRCGMF)
   pour: >-
     Le personnel à terre de la Transat et des Messageries maritimes ; les
     navigants relèvent de l'ENIM.

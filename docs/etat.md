@@ -222,13 +222,13 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Régime | Retraités | Ce qui manque |
 |---|---|---|
 | Pensions civiles et militaires de retraite (Service des retraites de l'État) | 2 018 190 | Les bonifications de SERVICE — dépaysement, campagne, services aériens — ne sont pas servies, faute de connaître le corps et le détail des services |
-| Assurance vieillesse des non-salariés agricoles (MSA) | 1 023 064 | Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle n'a pas, et déduit du revenu par convention |
+| Régime des non-salariés agricoles (MSA) | 1 023 064 | Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle n'a pas, et déduit du revenu par convention |
 | Retraite complémentaire obligatoire des non-salariés agricoles | 616 621 | Les points gratuits des chefs d'exploitation pour leurs années d'avant 2003 sont servis |
-| Caisse nationale d'assurance vieillesse des professions libérales, régime de base | 460 991 | Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemen… |
-| Régime spécial de sécurité sociale dans les mines (CANSSM) | 86 133 | La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la CARCOM, « caisse de retraites complémentaires des ouvriers mineurs » (protocole du 25 avril 1960… |
-| Caisse de retraite et de prévoyance des clercs et employés de notaires | 70 377 | Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée justifiant de vingt-cinq années de cotisations — et le moteur n'en porte qu'un : la fiche garde le… |
+| Régime de base des professions libérales (CNAVPL) | 460 991 | Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemen… |
+| Régime spécial des mines (CANSSM) | 86 133 | La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la CARCOM, « caisse de retraites complémentaires des ouvriers mineurs » (protocole du 25 avril 1960… |
+| Régime des clercs et employés de notaires (CRPCEN) | 70 377 | Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée justifiant de vingt-cinq années de cotisations — et le moteur n'en porte qu'un : la fiche garde le… |
 | Régime des marins (ENIM) | 62 598 | La grille de 1951, estimée de la plus proche lue par le salaire moyen : le décret de 1951 n'a pas de texte indexé. |
-| Caisse nationale des barreaux français, régime de base | 16 590 | La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 |
+| Régime de base des avocats (CNBF) | 16 590 | La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 |
 
 Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libérales, régimes fermés…).
 

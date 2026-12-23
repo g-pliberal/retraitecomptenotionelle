@@ -1520,13 +1520,13 @@ def test_le_detail_range_la_base_avant_les_complementaires():
                                 "debut": "22", "liquidation": "64",
                                 "unite_revenu": "moyen", "salaire": "1.6"})[1]
     tableau = _bloc(corps, "de quoi votre pension actuelle est faite", "</table>")
-    ordre = ["Retraite de base", "Régime général", "Retraite complémentaire",
-             "Association générale des institutions de retraite des cadres",
-             "Association pour le régime de retraite complémentaire des salariés",
-             "Régime unifié Agirc-Arrco", "<strong>Pension du système actuel"]
+    ordre = ["Retraite de base", "Régime général", "Retraite complémentaire<br>",
+             "Retraite complémentaire des cadres (Agirc)",
+             "Retraite complémentaire des salariés (Arrco)",
+             "<li>Retraite complémentaire Agirc-Arrco", "<strong>Pension du système actuel"]
     rangs = [tableau.index(texte) for texte in ordre]
     assert rangs == sorted(rangs)
-    complementaires = _nombres(_bloc(tableau, "Retraite complémentaire",
+    complementaires = _nombres(_bloc(tableau, "Retraite complémentaire<br>",
                                      "Pension du système actuel"))
     somme, *lignes = complementaires
     assert len(lignes) == 3 and round(sum(lignes), 2) == somme
@@ -3099,11 +3099,16 @@ def _mots_visibles(corps: str) -> int:
     def replie(trouve: re.Match) -> str:
         bloc = trouve.group(0)
         if re.match(r"<details[^>]*\bopen", bloc):
-            return bloc
+            return bloc.replace("<details", "<div", 1)
         resume = re.search(r"<summary>.*?</summary>", bloc, re.S)
         return resume.group(0) if resume else " "
 
-    texte = re.sub(r"<details\b.*?</details>", replie, texte, flags=re.S)
+    # Du dedans vers le dehors : un dépliant peut en tenir un autre (les
+    # anciens régimes d'une ligne, dans le détail du calcul).
+    restants = 1
+    while restants:
+        texte, restants = re.subn(r"<details\b(?:(?!<details\b).)*?</details>", replie,
+                                  texte, flags=re.S)
     return len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", texte)).split())
 
 
@@ -4633,7 +4638,9 @@ BUDGETS_DEPLIES: dict[str, int] = {
     # ne sont pas prélevés, ce que le haut de la section a dit ; l'estimation
     # officielle, que ce qu'on y recopie reste dans le navigateur, ce que le
     # chapeau dit pour toute la saisie.
-    "/simuler?" + urlencode(SIMULATION_TEMOIN): 7362,
+    # Le 23 décembre 2026, 7 378 mots pour 7 362 : les anciens régimes, un par
+    # un, sous le tableau des quatre systèmes, que leur repreneur réunit.
+    "/simuler?" + urlencode(SIMULATION_TEMOIN): 7378,
     # Coût tout déplié : 33 549 mots le 24 octobre 2026 (action 173, étape 5),
     # dont près de dix-sept mille dans les tableaux des graphiques, que
     # l'étape laisse tels quels. Ses dépliants redisaient ce que la légende

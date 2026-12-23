@@ -174,7 +174,7 @@ inventaire:
     - {reference: 'code de la sécurité sociale, L. 351-1 et suivants', id: null}
 
   - code: msa_salaries
-    nom: Assurances sociales agricoles, salariés (MSA)
+    nom: Régime des salariés agricoles (MSA)
     famille: agricole
     population: Salariés agricoles
     creation: 1930
@@ -476,7 +476,7 @@ inventaire:
   # ---------------------------------------------------------------------
 
   - code: agirc
-    nom: Association générale des institutions de retraite des cadres
+    nom: Retraite complémentaire des cadres (Agirc)
     famille: complementaire_prive
     population: Cadres du secteur privé, tranches B et C
     creation: 1947
@@ -493,7 +493,7 @@ inventaire:
     - {reference: 'code de la sécurité sociale, L. 921-1 et L. 921-4', id: LEGIARTI000006745499}
 
   - code: unirs
-    nom: Union nationale des institutions de retraite des salariés
+    nom: Retraite complémentaire des salariés non cadres (UNIRS)
     famille: complementaire_prive
     population: Non-cadres du secteur privé, avant l'Arrco
     creation: 1958
@@ -546,7 +546,7 @@ inventaire:
       valide sans cotisation depuis 1995.
 
   - code: arrco
-    nom: Association des régimes de retraite complémentaire des salariés
+    nom: Retraite complémentaire des salariés (Arrco)
     famille: complementaire_prive
     population: Salariés du secteur privé, tranche 1
     creation: 1961
@@ -705,7 +705,7 @@ inventaire:
     - {reference: 'accord du 25 avril 1996, article 26 (hors JORF)', id: null}
 
   - code: agirc_arrco
-    nom: Régime unifié Agirc-Arrco
+    nom: Retraite complémentaire Agirc-Arrco
     famille: complementaire_prive
     population: Salariés du secteur privé
     creation: 2019
@@ -731,7 +731,7 @@ inventaire:
 
   - code: ipacte
     nom: >-
-      Institution de prévoyance des agents contractuels et temporaires de l'État
+      Retraite complémentaire des agents contractuels et temporaires de l'État (Ipacte)
     famille: complementaire_prive
     population: >-
       Agents contractuels et temporaires de l'État, au-dessus du plafond, avant l'Ircantec
@@ -777,7 +777,7 @@ inventaire:
 
   - code: igrante
     nom: >-
-      Institution générale de retraite des agents non titulaires de l'État
+      Retraite complémentaire des agents non titulaires de l'État (Igrante)
     famille: complementaire_prive
     population: Non-titulaires de l'État, sous le plafond, avant l'Ircantec
     creation: 1960
@@ -804,7 +804,9 @@ inventaire:
       plafonds du non-titulaire hors IPACTE est la fiche igrante_tranche_2.
 
   - code: igrante_tranche_2
-    nom: IGRANTE, tranche 2 des non-titulaires hors IPACTE
+    nom: >-
+      Retraite complémentaire des agents non titulaires de l'État (Igrante), tranche
+      2, hors Ipacte
     famille: complementaire_prive
     population: >-
       Non-titulaires de l'État ni ingénieurs ni cadres A, d'un à trois plafonds, avant
@@ -828,8 +830,8 @@ inventaire:
 
   - code: ircantec
     nom: >-
-      Institution de retraite complémentaire des agents non titulaires de l'État et
-      des collectivités publiques
+      Retraite complémentaire des agents non titulaires de l'État et des collectivités
+      publiques (Ircantec)
     famille: complementaire_prive
     population: >-
       Agents non titulaires des trois fonctions publiques, élus locaux, membres du CESE
@@ -893,8 +895,8 @@ inventaire:
 
   - code: crpnpac
     nom: >-
-      Caisse de retraite du personnel navigant professionnel de l'aéronautique civile,
-      tranche 1
+      Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première
+      tranche de salaire
     famille: special
     population: Personnel navigant technique et commercial
     creation: 1963
@@ -925,7 +927,9 @@ inventaire:
       crpn_bonification_enfants, depuis la même date.
 
   - code: crpnpac_tranche_2
-    nom: Caisse de retraite du personnel navigant, tranche 2
+    nom: >-
+      Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), seconde
+      tranche de salaire
     famille: special
     population: Personnel navigant, entre quatre et huit plafonds
     creation: 1963
@@ -1225,8 +1229,7 @@ inventaire:
       l'écrêtement du minimum garanti par le total des pensions ne sont pas appliqués.
 
   - code: cnracl
-    nom: >-
-      Caisse nationale de retraites des agents des collectivités locales
+    nom: Régime des fonctionnaires territoriaux et hospitaliers (CNRACL)
     famille: fonction_publique
     population: Fonctionnaires territoriaux et hospitaliers
     creation: 1945
@@ -1267,8 +1270,7 @@ inventaire:
       communale.
 
   - code: fspoeie
-    nom: >-
-      Fonds spécial des pensions des ouvriers des établissements industriels de l'État
+    nom: Régime de retraite des ouvriers de l'État (FSPOEIE)
     famille: fonction_publique
     population: Ouvriers de l'État
     creation: 1928
@@ -1307,9 +1309,7 @@ inventaire:
         \ de la fonction publique", id: null}
 
   - code: assemblees_parlementaires
-    nom: >-
-      Caisses de retraite des anciens députés, des anciens sénateurs et des personnels
-      des assemblées
+    nom: Pensions des anciens députés et des anciens sénateurs
     famille: special
     population: >-
       Députés, sénateurs, fonctionnaires de l'Assemblée nationale et du Sénat
@@ -1353,7 +1353,7 @@ inventaire:
 
   - code: cese_membres
     nom: >-
-      Caisse de retraite des anciens membres du Conseil économique, social et environnemental
+      Régime de retraite des anciens membres du Conseil économique, social et environnemental
     famille: special
     population: Membres du CESE
     creation: 1957
@@ -1378,8 +1378,7 @@ inventaire:
 
   - code: crfom
     nom: >-
-      Caisse intercoloniale de retraites, puis Caisse de retraites de la France d'outre-mer
-      (CRFOM)
+      Régime de retraite des fonctionnaires de la France d'outre-mer (CRFOM)
     famille: fonction_publique
     population: >-
       Fonctionnaires et agents des cadres locaux des colonies, protectorats et territoires
@@ -1413,8 +1412,8 @@ inventaire:
 
   - code: fonctionnaires_algerie_maroc_tunisie
     nom: >-
-      Caisse générale des retraites de l'Algérie, Caisse marocaine des retraites et
-      Société de prévoyance des fonctionnaires tunisiens (pensions garanties)
+      Régimes de retraite des fonctionnaires d'Algérie, du Maroc et de Tunisie (pensions
+      garanties)
     famille: fonction_publique
     population: >-
       Fonctionnaires français des cadres d'Algérie, du Maroc et de Tunisie, agents des
@@ -1470,7 +1469,7 @@ inventaire:
 
   - code: crfm_mayotte
     nom: >-
-      Caisse de retraite des fonctionnaires et agents des collectivités publiques de
+      Régime de retraite des fonctionnaires et agents des collectivités publiques de
       Mayotte (CRFM)
     famille: fonction_publique
     population: >-
@@ -1566,7 +1565,7 @@ inventaire:
 
   - code: fonctionnaires_pacifique
     nom: >-
-      Caisse locale de retraites des fonctionnaires de Nouvelle-Calédonie
+      Régime de retraite des fonctionnaires de Nouvelle-Calédonie (CLR)
     famille: fonction_publique
     population: >-
       Fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes
@@ -1840,7 +1839,7 @@ inventaire:
 
   - code: assemblee_union_francaise
     nom: >-
-      Caisse de retraite des membres de l'ancienne Assemblée de l'Union française
+      Régime de retraite des anciens membres de l'Assemblée de l'Union française
     famille: special
     population: >-
       Anciens membres de l'Assemblée de l'Union française (IVe République)
@@ -1867,7 +1866,7 @@ inventaire:
   # ---------------------------------------------------------------------
 
   - code: sncf
-    nom: Régime spécial des agents du cadre permanent de la SNCF
+    nom: Régime spécial de retraite du personnel de la SNCF (CPRPF)
     famille: special
     population: Agents du cadre permanent recrutés avant 2020
     creation: 1909
@@ -1886,7 +1885,7 @@ inventaire:
         \ du personnel de la SNCF", id: null}
 
   - code: ratp
-    nom: Régime spécial de retraite du personnel de la RATP
+    nom: Régime spécial de retraite du personnel de la RATP (CRP RATP)
     famille: special
     population: Agents statutaires recrutés avant septembre 2023
     creation: 1900
@@ -1904,7 +1903,7 @@ inventaire:
         \ du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570}
 
   - code: ieg
-    nom: Régime spécial des industries électriques et gazières (CNIEG)
+    nom: Régime des industries électriques et gazières (CNIEG)
     famille: special
     population: Personnels statutaires des IEG recrutés avant septembre 2023
     creation: 1946
@@ -2052,7 +2051,7 @@ inventaire:
       la cessation anticipée amiante.
 
   - code: mines
-    nom: Régime spécial de sécurité sociale dans les mines (CANSSM)
+    nom: Régime spécial des mines (CANSSM)
     famille: special
     population: Ouvriers et employés des mines, recrutés avant septembre 2010
     creation: 1894
@@ -2088,8 +2087,7 @@ inventaire:
       validait peut-être.
 
   - code: crpcen
-    nom: >-
-      Caisse de retraite et de prévoyance des clercs et employés de notaires
+    nom: Régime des clercs et employés de notaires (CRPCEN)
     famille: special
     population: >-
       Clercs et employés de notaires recrutés avant le 1er septembre 2023
@@ -2465,8 +2463,8 @@ inventaire:
 
   - code: regies_ferroviaires_outre_mer
     nom: >-
-      Caisse des retraites des régies ferroviaires d'outre-mer et caisses des chemins
-      de fer d'Afrique du Nord
+      Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer
+      d'Afrique du Nord
     famille: special
     population: Anciens agents des chemins de fer coloniaux et d'Afrique du Nord
     creation: 1930
@@ -2854,8 +2852,8 @@ inventaire:
 
   - code: crcgmf
     nom: >-
-      Caisse de retraites du personnel sédentaire du groupe de la Compagnie générale
-      maritime et financière
+      Régime de retraite du personnel sédentaire de la Compagnie générale maritime et
+      financière (CRCGMF)
     famille: special
     population: Personnel à terre de la Transat et des Messageries maritimes
     creation: null
@@ -2884,7 +2882,7 @@ inventaire:
       ce personnel avant 1990.
 
   - code: chemin_fer_franco_ethiopien
-    nom: Caisse de retraite du chemin de fer franco-éthiopien (CRCFE)
+    nom: Régime de retraite du chemin de fer franco-éthiopien (CRCFE)
     famille: special
     population: Anciens agents français du chemin de fer franco-éthiopien
     creation: null
@@ -2917,8 +2915,7 @@ inventaire:
   # ---------------------------------------------------------------------
 
   - code: cancava
-    nom: >-
-      Caisse autonome nationale de compensation de l'assurance vieillesse artisanale
+    nom: Régime de base des artisans (Cancava)
     famille: non_salarie
     population: Artisans
     creation: 1949
@@ -2952,7 +2949,7 @@ inventaire:
     - {reference: article D. 634-8 du code de la sécurité sociale, id: LEGIARTI000041966593}
 
   - code: organic
-    nom: Organisation autonome nationale de l'industrie et du commerce
+    nom: Régime de base des industriels et commerçants (Organic)
     famille: non_salarie
     population: Industriels et commerçants
     creation: 1949
@@ -3200,8 +3197,7 @@ inventaire:
       n'offre pas.
 
   - code: cnavpl
-    nom: >-
-      Caisse nationale d'assurance vieillesse des professions libérales, régime de base
+    nom: Régime de base des professions libérales (CNAVPL)
     famille: liberal
     population: >-
       Professions libérales réglementées et, jusqu'en 2018, non réglementées
@@ -3746,7 +3742,7 @@ inventaire:
       partage avec l'assurance maladie, lu pour 2025, est présumé à toutes les années.
 
   - code: cnbf
-    nom: Caisse nationale des barreaux français, régime de base
+    nom: Régime de base des avocats (CNBF)
     famille: liberal
     population: Avocats
     creation: 1948
@@ -3786,8 +3782,7 @@ inventaire:
       id: null}
 
   - code: caisse_francais_etranger
-    nom: >-
-      Caisse des Français de l'étranger et assurance volontaire vieillesse
+    nom: Assurance volontaire vieillesse des Français de l'étranger
     famille: base_prive
     population: Français expatriés, sur adhésion
     creation: 1984
@@ -3870,7 +3865,7 @@ inventaire:
   # ---------------------------------------------------------------------
 
   - code: msa_non_salaries
-    nom: Assurance vieillesse des non-salariés agricoles (MSA)
+    nom: Régime des non-salariés agricoles (MSA)
     famille: agricole
     population: Chefs d'exploitation, conjoints collaborateurs, aides familiaux
     creation: 1952

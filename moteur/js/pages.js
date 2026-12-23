@@ -3992,6 +3992,68 @@ function caisseDuRegime(code, inventaire, gestionnaires) {
   return noms.join(" et ");
 }
 
+/**
+ * Le régime d'aujourd'hui qui répond d'un régime du résultat, et sa fiche
+ * (action 196, 23 décembre 2026) : lui-même quand il a une fiche, sinon le
+ * premier de sa chaîne de repreneurs (`integre_dans`) qui en a une — la
+ * Cancava mène au régime général par le RSI. Le résultat du simulateur nomme
+ * chaque régime par là, et y range les anciens sous celui qui les a repris.
+ */
+function fichesDesRegimes(contexte) {
+  const { inventaire = [], gestionnaires = {}, bulles_des_caisses: textes = {} } = contexte.paquet;
+  const lignes = new Map(inventaire.map((l) => [l.code, l]));
+  const idents = new Map(Object.entries(textes).map(([ident, t]) => [t.regime, ident]));
+  const catalogue = contexte.simulateur().catalogue;
+  const rangs = new Map([...catalogue].map((regime, rang) => [regime.code, rang]));
+  const dAujourdhui = (code) => {
+    let courant = code;
+    for (let garde = 0; garde <= lignes.size && courant; garde += 1) {
+      if (idents.has(courant)) return courant;
+      courant = lignes.get(courant)?.integre_dans;
+    }
+    return code;
+  };
+  const nom = (code) => echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  /** Le nom du régime, lié à sa fiche, et sa caisse, ou qui l'a repris. */
+  const lie = (code) => {
+    const chef = dAujourdhui(code);
+    const ident = idents.get(chef);
+    if (!ident) return nom(code);
+    const texte = textes[ident];
+    const caisse = texte.gerePar || caisseDuRegime(chef, inventaire, gestionnaires);
+    // Le nom porte souvent le sigle de sa caisse : on ne le dit pas deux fois.
+    const suite = chef !== code ? `repris par : ${echapper(texte.court)}`
+      : nom(code).includes(echapper(caisse.replace(/^(la|le|les|fédération) /i, ""))) ? ""
+        : `géré par ${echapper(caisse)}`;
+    return `<a href="${g.lien("/regimes", `caisse-${ident}`)}">${nom(code)}</a>`
+      + (suite && ` <small class="discret">${suite}</small>`);
+  };
+  /**
+   * Des codes, rangés sous le régime d'aujourd'hui : `[chef, codes]`. Une
+   * part nulle (`vaut`) ne se montre pas à côté d'une autre — la tranche 2
+   * de l'Arrco d'un salaire qui ne l'a jamais atteinte.
+   */
+  const ranger = (codes, vaut = () => true) => {
+    const groupes = new Map();
+    for (const code of [...codes].sort((a, b) => rangs.get(a) - rangs.get(b))) {
+      const chef = dAujourdhui(code);
+      groupes.set(chef, [...(groupes.get(chef) ?? []), code]);
+    }
+    // Un ancien régime seul garde son nom : c'est lui qui a calculé la pension.
+    return [...groupes].map(([chef, tous]) => {
+      const pleins = tous.filter(vaut);
+      const siens = pleins.length > 0 ? pleins : tous.slice(0, 1);
+      return [siens.length === 1 ? siens[0] : chef, siens];
+    });
+  };
+  return { nom, lie, ranger };
+}
+
+/** La somme de montants tels qu'ils S'AFFICHENT, chacun au centime. */
+function sommeAffichee(montants) {
+  return montants.reduce((total, montant) => total + Number(formatFixe(montant, 2)), 0.0);
+}
+
 function regimesDeRetraite(contexte) {
   const donnees = contexte.paquet.caisses;
   const TEXTE = textesDesCaisses(contexte.paquet);
@@ -5559,8 +5621,10 @@ const REGIMES_DU_CUMUL = {
 
 /** « au régime général », ou le nom du régime au catalogue. */
 function aupresDe(catalogue, code) {
-  return REGIMES_DU_CUMUL[code]
-    ?? `au régime ${echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code)}`;
+  if (REGIMES_DU_CUMUL[code]) return REGIMES_DU_CUMUL[code];
+  const nom = echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  if (nom.startsWith("Régime ")) return `au r${nom.slice(1)}`;
+  return nom.startsWith("Retraite ") ? `à la r${nom.slice(1)}` : `au régime « ${nom} »`;
 }
 
 /**
@@ -5682,7 +5746,7 @@ function droitsDuCumul(contexte, droits) {
   if (droits.non_calcules.length > 0) {
     const noms = droits.non_calcules.map((code) => echapper(
       catalogue.contient(code) ? catalogue.obtenir(code).nom : code));
-    phrases.push(`La nouvelle pension de ${noms.join(", ")} n'est pas encore calculée.`);
+    phrases.push(`Une nouvelle pension n'est pas encore calculée : ${noms.join(", ")}.`);
   }
   return phrases.join(" ");
 }
@@ -7291,7 +7355,7 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   const courante = aujourdhui.annee;
   const departDate = echapper(String(carriere.dateLiquidation));
 
-  const nomRegime = (code) => (catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  const nomRegime = fichesDesRegimes(contexte).lie;
 
   const regleEnClair = (regime) => {
     if (regime.regle === REGLE_FONCTION_PUBLIQUE && annee < ANNEE_FIN_PEREQUATION) {
@@ -7330,10 +7394,10 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   const nomDate = (code) => {
     const effet = comparaison.actuel.pensions_par_regime
       .find((p) => p.regime === code)?.date_effet;
-    if (effet == null) return echapper(nomRegime(code));
+    if (effet == null) return nomRegime(code);
     const date = new DateMois(...effet.split("-").slice(0, 2).map(Number));
-    if (date.rang === carriere.dateLiquidation.rang) return echapper(nomRegime(code));
-    return `${echapper(nomRegime(code))} <span class="discret">(commencée en `
+    if (date.rang === carriere.dateLiquidation.rang) return nomRegime(code);
+    return `${nomRegime(code)} <span class="discret">(commencée en `
       + `${echapper(String(date))} : montant de cette date, en euros de ${date.annee}, que `
       + `le total ramène à ceux de ${annee})</span>`;
   };
@@ -7566,7 +7630,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
   const pourEnfants = (annuel, ligne) => reverse(annuel, ligne, annuel);
   const totalMensuel = reversion.regimes.reduce(
     (somme, ligne) => somme + reverse(ligne.montant, ligne), 0);
-  const nomRegime = (code) => (catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  const nomRegime = fichesDesRegimes(contexte).lie;
   const mois = (date) => echapper(String(new DateMois(
     Number(date.slice(0, 4)), Number(date.slice(5, 7)))));
   const aPartirDe = (date) => `à partir ${deMois(mois(date))}`;
@@ -7733,7 +7797,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     return noms.length > 0 ? [...new Set(noms)].join(" et ") : "de minimum contributif";
   };
   const lignes = reversion.regimes.map((ligne) => [
-    echapper(nomRegime(ligne.regime)),
+    nomRegime(ligne.regime),
     g.euros(mensuel(ligne.base, ligne.regime)) + (ligne.minimum_contributif > 0
       ? ` <span class="discret">(dont ${g.euros(mensuel(ligne.minimum_contributif,
         ligne.regime))} ${echapper(minimum(ligne.regime))}, que la réversion ne compte `
@@ -9352,7 +9416,9 @@ const COMPTES_PAR_ORIGINE = [
  * quand une colonne ne fait pas son total : la page n'écrit pas une somme
  * fausse.
  */
-function parOrigine(comparaison, catalogue) {
+function parOrigine(contexte, comparaison) {
+  const catalogue = contexte.simulateur().catalogue;
+  const fiches = fichesDesRegimes(contexte);
   const actuel = comparaison.actuel;
   const parametres = comparaison.parametres;
   const colonnes = 1 + COMPTES_PAR_ORIGINE.length;
@@ -9411,27 +9477,30 @@ function parOrigine(comparaison, catalogue) {
 
   const cases = (ligne) => ligne.map((montant) => (
     montant === null ? '<span class="discret">—</span>' : g.eurosCentimes(montant)));
-  const rangs = new Map([...catalogue].map((regime, rang) => [regime.code, rang]));
   const lignes = [];
+  // Les régimes que le tableau réunit sous celui qui les a repris, un par un.
+  const anciens = [];
   for (const [etage, titre] of ETAGES_ACTUEL) {
-    const groupe = [...valeurs.keys()]
-      .filter((cle) => catalogue.contient(cle) && catalogue.obtenir(cle).etage === etage)
-      .sort((a, b) => rangs.get(a) - rangs.get(b));
-    const nom = (code) => echapper(catalogue.obtenir(code).nom);
-    if (groupe.length === 1) {
-      lignes.push([`${titre}<br><span class="dont">${nom(groupe[0])}</span>`,
-        ...cases(valeurs.get(groupe[0]))]);
-    } else if (groupe.length > 1) {
-      // La somme des lignes AFFICHÉES, comme dans le tableau du système 1.
-      const sousTotal = vide().map((_, colonne) => {
-        const presents = groupe.map((code) => valeurs.get(code)[colonne])
-          .filter((montant) => montant !== null);
-        return presents.length === 0 ? null
-          : presents.reduce((total, montant) => total + Number(formatFixe(montant, 2)), 0.0);
-      });
-      lignes.push([titre, ...cases(sousTotal)]);
-      for (const code of groupe) {
-        lignes.push([`<span class="dont">${nom(code)}</span>`, ...cases(valeurs.get(code))]);
+    const groupes = fiches.ranger([...valeurs.keys()]
+      .filter((cle) => catalogue.contient(cle) && catalogue.obtenir(cle).etage === etage));
+    // La somme des lignes AFFICHÉES, comme dans le tableau du système 1.
+    const somme = (codes) => vide().map((_, colonne) => {
+      const presents = codes.map((code) => valeurs.get(code)[colonne])
+        .filter((montant) => montant !== null);
+      return presents.length === 0 ? null : sommeAffichee(presents);
+    });
+    for (const [chef, codes] of groupes) {
+      if (codes.length < 2) continue;
+      anciens.push(...codes.map((code) => [fiches.nom(code), ...cases(valeurs.get(code))]));
+    }
+    if (groupes.length === 1) {
+      const [[chef, codes]] = groupes;
+      lignes.push([`${titre}<br><span class="dont">${fiches.lie(chef)}</span>`,
+        ...cases(somme(codes))]);
+    } else if (groupes.length > 1) {
+      lignes.push([titre, ...cases(somme(groupes.flatMap(([, codes]) => codes)))]);
+      for (const [chef, codes] of groupes) {
+        lignes.push([`<span class="dont">${fiches.lie(chef)}</span>`, ...cases(somme(codes))]);
       }
     }
   }
@@ -9448,15 +9517,21 @@ function parOrigine(comparaison, catalogue) {
     ...totaux.map((total) => `<strong>${g.eurosCentimes(total)}</strong>`)]);
 
   const annee = comparaison.carriere.anneeLiquidation;
-  const tableau = g.tableau(
+  const tableauDe = (rangees, legende) => g.tableau(
     // Une espace insécable : « Système » et son numéro ne se séparent pas
     // sur un écran étroit.
     ["Origine", "Système\u00a01", "Système\u00a02", "Système\u00a03", "Système\u00a04"],
-    lignes,
+    rangees,
     ["", "nombre", "nombre", "nombre", "nombre"],
-    `Les quatre systèmes, régime par régime, en euros de ${annee}`,
+    legende,
     true,
   );
+  const tableau = tableauDe(lignes,
+    `Les quatre systèmes, régime par régime, en euros de ${annee}`)
+    + (anciens.length === 0 ? ""
+      : `\n<details class="anciens">${g.sommaire("Les anciens régimes, un par un")}`
+        + `${tableauDe(anciens, `En euros de ${annee}`)}`
+        + "</details>");
 
   const notes = [];
   const provisionnes = actuel.pensions_par_regime
@@ -9496,8 +9571,7 @@ function parOrigine(comparaison, catalogue) {
     + "majoration pour enfants et le minimum vieillesse, qui s'ajoutent aux "
     + "pensions des régimes, ont leur ligne. Dans un compte, la pension ne "
     + "vient que des cotisations — et, au système 4, de la garantie "
-    + "vieillesse. Chaque case est arrondie au centime ; un étage de plusieurs "
-    + "régimes additionne les lignes qui le suivent.",
+    + "vieillesse. Chaque case est arrondie au centime.",
   )}</h3>
 <p>Au système 1, chaque régime calcule sa pension selon ses propres règles. Dans
 les trois comptes, la ligne d'un régime est ce que valent les cotisations qu'il
@@ -9513,7 +9587,7 @@ function detail(contexte, comparaison) {
   const catalogue = contexte.simulateur().catalogue;
   const pensions = comparaison.actuel.pensions_par_regime;
 
-  const nomRegime = (code) => (catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  const fiches = fichesDesRegimes(contexte);
 
   const actuel = comparaison.actuel;
   // Tout ce tableau est en euros de l'année de liquidation : c'est la seule
@@ -9535,7 +9609,7 @@ function detail(contexte, comparaison) {
   // valait 33 176,69 à l'écran, sous une phrase affirmant le contraire. Elle est
   // reportée sous le total, où son exclusion se lit.
   const ligne = (pension) => [
-    echapper(nomRegime(pension.regime)),
+    fiches.lie(pension.regime),
     g.eurosCentimes(pension.montant),
     g.franciser(echapper(pension.detail)),
   ];
@@ -9545,27 +9619,40 @@ function detail(contexte, comparaison) {
   // un étage selon l'ordre du catalogue — le moteur les rend dans l'ordre
   // alphabétique de leurs codes, qui mettait l'Agirc avant le régime général.
   // Un étage d'un seul régime tient sur une ligne ; celui de plusieurs a la
-  // sienne, qui les additionne, et chacun se lit dessous, en retrait.
-  const rangs = new Map([...catalogue].map((regime, rang) => [regime.code, rang]));
+  // sienne, qui les additionne, et chacun se lit dessous, en retrait. Les
+  // régimes disparus sont réunis à celui qui les a repris, comme au simulateur
+  // officiel : l'Arrco, sa tranche 2 et l'Agirc-Arrco font une ligne, et leur
+  // calcul s'ouvre d'un clic.
+  const pensionDe = new Map(repartis.map((p) => [p.regime, p]));
+  // La somme des lignes AFFICHÉES, chacune au centime : celle des montants
+  // exacts écrivait 17 617,97 € au-dessus de trois lignes qui font 17 617,98 €.
+  const somme = (codes) => sommeAffichee(codes.map((code) => pensionDe.get(code).montant));
+  const ligneDuGroupe = ([chef, codes]) => {
+    if (codes.length === 1) return ligne(pensionDe.get(codes[0]));
+    const parts = codes.map((code) => {
+      const pension = pensionDe.get(code);
+      return `<li>${fiches.nom(code)} : ${g.eurosCentimes(pension.montant)} — `
+        + `${g.franciser(echapper(pension.detail))}</li>`;
+    });
+    return [fiches.lie(chef), g.eurosCentimes(somme(codes)),
+      `<details class="anciens">${g.sommaire(`Le calcul de ses ${codes.length} parts`)}`
+      + `<ul>${parts.join("")}</ul></details>`];
+  };
   const lignesActuel = [];
   for (const [etage, titre] of ETAGES_ACTUEL) {
-    const groupe = repartis
-      .filter((p) => catalogue.obtenir(p.regime).etage === etage)
-      .sort((a, b) => rangs.get(a.regime) - rangs.get(b.regime));
-    if (groupe.length === 1) {
-      const [nom, montant, calcul] = ligne(groupe[0]);
+    const groupes = fiches.ranger(repartis.map((p) => p.regime)
+      .filter((code) => catalogue.obtenir(code).etage === etage),
+    (code) => Math.abs(pensionDe.get(code).montant) >= 0.005);
+    if (groupes.length === 1) {
+      const [nom, montant, calcul] = ligneDuGroupe(groupes[0]);
       lignesActuel.push([`${titre}<br><span class="dont">${nom}</span>`,
         `<strong>${montant}</strong>`, calcul]);
-    } else if (groupe.length > 1) {
-      // La somme des lignes AFFICHÉES, chacune au centime : celle des
-      // montants exacts écrivait 17 617,97 € au-dessus de trois lignes qui
-      // font 17 617,98 €.
-      const somme = groupe.reduce(
-        (total, p) => total + Number(formatFixe(p.montant, 2)), 0.0);
-      lignesActuel.push([titre, `<strong>${g.eurosCentimes(somme)}</strong>`,
+    } else if (groupes.length > 1) {
+      lignesActuel.push([titre,
+        `<strong>${g.eurosCentimes(somme(groupes.flatMap(([, codes]) => codes)))}</strong>`,
         '<span class="discret">la somme des lignes qui suivent</span>']);
-      for (const pension of groupe) {
-        const [nom, montant, calcul] = ligne(pension);
+      for (const groupe of groupes) {
+        const [nom, montant, calcul] = ligneDuGroupe(groupe);
         lignesActuel.push([`<span class="dont">${nom}</span>`, montant, calcul]);
       }
     }
@@ -9670,10 +9757,8 @@ l'année du départ.${g.bulle(
   )}</p>
 <h3 class="intertitre">Système 1 — de quoi votre pension actuelle est faite${g.bulle(
     "Comment lire ce tableau",
-    "La retraite de base d'abord, puis les complémentaires ; un étage de "
-    + "plusieurs régimes les additionne, et chacun se lit dessous, en retrait. "
-    + "Viennent ensuite les avantages que le droit en vigueur ajoute "
-    + "par-dessus ; le total est la pension du système 1. Un minimum est déjà "
+    "La retraite de base d'abord, puis les complémentaires, et les avantages "
+    + "que le droit en vigueur ajoute par-dessus ; le total est la pension du système 1. Un minimum est déjà "
     + "compris dans la ligne du régime qui le sert : le sous-total contributif "
     + "l'en retire, et la ligne suivante le rend visible — c'est la même "
     + "somme, comptée une fois.",
@@ -9683,7 +9768,7 @@ ${part}
 <h3 class="intertitre">Système 2 — construction du compte notionnel rétroactif</h3>
 <div class="fiches">${reperes}</div>
 ${compte}
-${parOrigine(comparaison, catalogue)}
+${parOrigine(contexte, comparaison)}
 <details>
   ${g.sommaire("Les résultats complets en JSON")}
   <pre class="json">${echapper(JSON.stringify(comparaison.dictionnaire(), null, 2))}</pre>

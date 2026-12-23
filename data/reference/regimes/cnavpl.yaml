@@ -18,7 +18,6 @@ inventaire:
   section: non_salaries
   rang: 90
   gestionnaire: cnavpl
-  nom: Caisse nationale d'assurance vieillesse des professions libérales, régime de base
   population: Professions libérales réglementées et, jusqu'en 2018, non réglementées
   couverture: partiel
   statuts: [profession_liberale, liberal_non_reglemente, auxiliaire_medical, pharmacien,
@@ -628,7 +627,6 @@ caisse:
   rang: 90
   famille: independant
   court: Libéraux
-  nom: Les caisses des professions libérales (CNAVPL)
   pour: >-
     Médecins, kinés, pharmaciens, architectes, experts-comptables… Une base
     commune, puis une complémentaire par métier (CARMF, CARPIMKO, CIPAV…).

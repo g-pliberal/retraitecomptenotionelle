@@ -20,7 +20,6 @@ inventaire:
   section: speciaux
   rang: 50
   gestionnaire: canssm
-  nom: Régime spécial de sécurité sociale dans les mines (CANSSM)
   population: Ouvriers et employés des mines, recrutés avant septembre 2010
   couverture: partiel
   statuts: [mineur]
@@ -1087,7 +1086,6 @@ caisse:
   rang: 280
   famille: special
   court: Mines
-  nom: La caisse des mines (CANSSM)
   pour: Les anciens mineurs et leurs veuves.
   mode: trimestres
   droits: Des trimestres de travail à la mine.

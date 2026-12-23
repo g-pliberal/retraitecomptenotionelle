@@ -1,6 +1,6 @@
 code: arrco
 rang: 110
-nom: Association pour le régime de retraite complémentaire des salariés
+nom: Retraite complémentaire des salariés (Arrco)
 famille: complementaire_prive
 etage: complementaire
 source_id: agirc_arrco_points
@@ -18,7 +18,6 @@ inventaire:
   section: prive_complementaires
   rang: 30
   gestionnaire: arrco
-  nom: Association des régimes de retraite complémentaire des salariés
   population: Salariés du secteur privé, tranche 1
   couverture: partiel
   statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole, personnel_navigant,

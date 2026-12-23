@@ -1,6 +1,6 @@
 code: banque_de_france
 rang: 660
-nom: Caisse de réserve des employés de la Banque de France
+nom: Régime spécial de retraite de la Banque de France
 famille: special
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -24,7 +24,6 @@ inventaire:
   section: speciaux
   rang: 70
   gestionnaire: banque_de_france
-  nom: Régime spécial de retraite de la Banque de France
   population: Agents titulaires recrutés avant le 1er septembre 2023
   couverture: modelise
   statuts: [agent_banque_de_france]
@@ -524,7 +523,6 @@ caisse:
   rang: 290
   famille: special
   court: Banque de France
-  nom: La caisse de la Banque de France
   gere_par: sa caisse
   pour: Les agents de la Banque de France embauchés avant septembre 2023.
   mode: trimestres

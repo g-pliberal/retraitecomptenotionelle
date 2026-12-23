@@ -1,6 +1,6 @@
 code: crpcen
 rang: 650
-nom: Caisse de retraite et de prévoyance des clercs et employés de notaires
+nom: Régime des clercs et employés de notaires (CRPCEN)
 famille: special
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -1209,7 +1209,6 @@ caisse:
   rang: 300
   famille: special
   court: Notaires
-  nom: La caisse des clercs et employés de notaire (CRPCEN)
   pour: Les salariés des études de notaire embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres.

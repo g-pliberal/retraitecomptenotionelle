@@ -1,7 +1,6 @@
 code: assemblees_parlementaires
 rang: 730
-nom: >-
-  Caisse de pensions des députés et des anciens députés (et, par assimilation, des sénateurs)
+nom: Pensions des anciens députés et des anciens sénateurs
 famille: special
 # Intégré, lu le 28 septembre 2026, pour les députés : le règlement de leur
 # caisse (consolidé au 1er janvier 2018, article 5, 2) les engage à « ne pas
@@ -27,7 +26,6 @@ inventaire:
   section: fonction_publique
   rang: 70
   gestionnaire: caisses_des_assemblees
-  nom: Caisses de retraite des anciens députés, des anciens sénateurs et des personnels des assemblées
   population: Députés, sénateurs, fonctionnaires de l'Assemblée nationale et du Sénat
   couverture: partiel
   statuts: [parlementaire]
@@ -510,7 +508,6 @@ caisse:
   rang: 377
   famille: elus
   court: Parlementaires
-  nom: Les caisses de pensions des députés et des sénateurs
   gere_par: leurs assemblées
   pour: Les députés et les sénateurs, chacun à la caisse de son assemblée.
   mode: annuités

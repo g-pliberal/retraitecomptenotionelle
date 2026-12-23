@@ -1221,7 +1221,7 @@ def test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent
     assert "19,69 € ×13,8886 258,01 € " + retire.format("15,48 €") in a_l_avts
     a_l_invalidite = chemin({**ex_invalide, "salaire": "0.3"})
     assert "33,01 € ×13,8886 458,42 € coefficients de l'article L. 161-23-1, date après " \
-        "date Union nationale" in a_l_invalidite
+        "date Retraite complémentaire des salariés non cadres" in a_l_invalidite
     assert "(moins " not in a_l_invalidite
 
 

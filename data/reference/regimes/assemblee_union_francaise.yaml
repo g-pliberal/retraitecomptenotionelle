@@ -1,6 +1,5 @@
 code: assemblee_union_francaise
-nom: >-
-  Caisse de retraite des membres de l'ancienne Assemblée de l'Union française
+nom: Régime de retraite des anciens membres de l'Assemblée de l'Union française
 famille: special
 population: >-
   Anciens conseillers de l'Assemblée de l'Union française, assemblée
@@ -33,7 +32,6 @@ caisse:
   famille: elus
   role: ferme
   court: Union française
-  nom: La caisse de retraite des anciens membres de l'Assemblée de l'Union française
   pour: >-
     Les anciens conseillers de l'Assemblée de l'Union française, disparue en
     1958, et leurs ayants droit.

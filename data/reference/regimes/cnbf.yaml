@@ -1,6 +1,6 @@
 code: cnbf
 rang: 480
-nom: Caisse nationale des barreaux français
+nom: Régime de base des avocats (CNBF)
 famille: liberal
 etage: base
 source_id: cnbf_parametres
@@ -16,7 +16,6 @@ inventaire:
   section: non_salaries
   rang: 220
   gestionnaire: cnbf
-  nom: Caisse nationale des barreaux français, régime de base
   population: Avocats
   couverture: partiel
   statuts: [avocat]
@@ -776,7 +775,6 @@ caisse:
   rang: 100
   famille: independant
   court: Avocats
-  nom: La caisse des avocats (CNBF)
   pour: Les avocats, base et complémentaire.
   mode: forfait
   droits: >-

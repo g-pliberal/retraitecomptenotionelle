@@ -1,5 +1,5 @@
 code: crfm_mayotte
-nom: Caisse de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM)
+nom: Régime de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM)
 famille: fonction_publique
 population: Agents titulaires de la collectivité, des communes et des établissements publics de Mayotte, avant leur intégration dans les fonctions publiques
 creation: 1977
@@ -38,7 +38,6 @@ caisse:
   famille: public
   role: ferme
   court: Fonctionnaires de Mayotte, avant 2011
-  nom: La caisse de retraite des fonctionnaires de Mayotte (CRFM)
   gere_par: CRFM
   pour: >-
     Les agents des collectivités publiques de Mayotte d'avant leur

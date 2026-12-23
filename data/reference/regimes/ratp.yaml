@@ -1,6 +1,6 @@
 code: ratp
 rang: 580
-nom: Caisse de retraites du personnel de la RATP (CRPRATP)
+nom: Régime spécial de retraite du personnel de la RATP (CRP RATP)
 famille: special
 # Intégré, lu le 28 septembre 2026 : le schéma de l'Union Retraite, « Les
 # régimes de retraite en France » (PDF du 27 mars 2025, info-retraite.fr),
@@ -22,7 +22,6 @@ inventaire:
   section: speciaux
   rang: 20
   gestionnaire: crp_ratp
-  nom: Régime spécial de retraite du personnel de la RATP
   population: Agents statutaires recrutés avant septembre 2023
   couverture: modelise
   statuts: [agent_ratp]
@@ -36,7 +35,6 @@ caisse:
   rang: 255
   famille: special
   court: RATP
-  nom: La caisse de la RATP
   pour: Les agents embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres de service.

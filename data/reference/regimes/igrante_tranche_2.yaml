@@ -1,6 +1,6 @@
 code: igrante_tranche_2
 rang: 191
-nom: Institution générale de retraite des agents non titulaires de l'État, tranche 2 (hors IPACTE)
+nom: Retraite complémentaire des agents non titulaires de l'État (Igrante), tranche 2, hors Ipacte
 famille: complementaire_prive
 etage: complementaire
 source_id: ircantec_points
@@ -22,7 +22,6 @@ inventaire:
   section: prive_complementaires
   rang: 101
   gestionnaire: igrante
-  nom: IGRANTE, tranche 2 des non-titulaires hors IPACTE
   population: Non-titulaires de l'État ni ingénieurs ni cadres A, d'un à trois plafonds, avant l'Ircantec
   couverture: partiel
   statuts: [contractuel_public_non_cadre]

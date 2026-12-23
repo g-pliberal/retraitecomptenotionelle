@@ -1,6 +1,6 @@
 code: msa_non_salaries
 rang: 510
-nom: Régime des non-salariés agricoles (MSA — exploitants)
+nom: Régime des non-salariés agricoles (MSA)
 famille: agricole
 etage: base
 source_id: msa_parametres
@@ -16,7 +16,6 @@ inventaire:
   section: agricoles
   rang: 10
   gestionnaire: msa
-  nom: Assurance vieillesse des non-salariés agricoles (MSA)
   population: Chefs d'exploitation, conjoints collaborateurs, aides familiaux
   couverture: partiel
   statuts: [exploitant_agricole, collaborateur_agricole]
@@ -1024,7 +1023,6 @@ caisse:
   rang: 220
   famille: agricole
   court: Exploitants
-  nom: La MSA, exploitants agricoles
   pour: Agriculteurs, viticulteurs, éleveurs à leur compte.
   mode: trimestres
   droits: >-

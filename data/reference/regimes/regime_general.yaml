@@ -1,6 +1,6 @@
 code: regime_general
 rang: 30
-nom: Régime général d'assurance vieillesse (CNAV)
+nom: Régime général de la Sécurité sociale (Cnav)
 famille: base_prive
 etage: base
 # Taux de cotisation des périodes postérieures à 1971 : moyenne des taux
@@ -24,7 +24,6 @@ inventaire:
   section: prive_base
   rang: 50
   gestionnaire: cnav
-  nom: Régime général de la Sécurité sociale (Cnav)
   population: Salariés du secteur privé, et depuis 2018 les artisans et commerçants
   couverture: modelise
   statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre, artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
@@ -532,7 +531,6 @@ caisse:
   rang: 10
   famille: prive
   court: Régime général
-  nom: L'Assurance retraite (Cnav)
   gere_par: la Cnav
   pour: >-
     Salariés du privé, contractuels du public, artisans et commerçants : la

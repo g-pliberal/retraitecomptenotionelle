@@ -1,5 +1,5 @@
 code: fonctionnaires_algerie_maroc_tunisie
-nom: Caisse générale des retraites de l'Algérie, Caisse marocaine des retraites et Société de prévoyance des fonctionnaires tunisiens (pensions garanties)
+nom: Régimes de retraite des fonctionnaires d'Algérie, du Maroc et de Tunisie (pensions garanties)
 famille: fonction_publique
 population: Fonctionnaires français des cadres d'Algérie, du Maroc et de Tunisie, agents des communes d'Algérie
 creation: 1903
@@ -40,7 +40,6 @@ caisse:
   famille: public
   role: ferme
   court: Fonctionnaires d'Afrique du Nord
-  nom: Les caisses des fonctionnaires d'Algérie, du Maroc et de Tunisie
   gere_par: L'État
   pour: >-
     Les anciens fonctionnaires français d'Algérie, du Maroc et de Tunisie,

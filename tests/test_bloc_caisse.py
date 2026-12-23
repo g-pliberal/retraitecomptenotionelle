@@ -28,7 +28,8 @@ def test_la_ratp_porte_sa_bulle_dans_sa_fiche():
     caisse = fiche_de_regime(DONNEES, "ratp")["caisse"]
     assert caisse["ident"] == "ratp"
     assert caisse["court"] == "RATP"
-    assert caisse["nom"] == "La caisse de la RATP"
+    # Son titre est le nom du régime (lot 8, 23 décembre 2026).
+    assert "nom" not in caisse
     assert caisse["famille"] == "special"
     assert caisse["pour"] == "Les agents embauchés avant septembre 2023."
     assert [t["id"] for t in caisse["textes"]] == [
@@ -64,7 +65,7 @@ def test_une_famille_ou_un_role_inconnu_est_refuse(tmp_path, champ, valeur):
 def test_les_bulles_se_lisent_dans_les_fiches_rangees_par_rang():
     lues = bulles(DONNEES)
     assert lues["ratp"]["regime"] == "ratp"
-    assert lues["ratp"]["nom"] == "La caisse de la RATP"
+    assert lues["ratp"]["nom"] == "Régime spécial de retraite du personnel de la RATP (CRP RATP)"
     assert lues["ratp"]["textes"][1] == [
         "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés "
         "du 1er septembre 2023", "JORFTEXT000047445077"]
@@ -84,7 +85,7 @@ def test_la_ratp_garde_sa_place_et_son_texte_sur_la_page():
     assert ordre.index("sncf") + 1 == ordre.index("ratp") == ordre.index("cnieg") - 1
     ratp = corps[corps.index('id="caisse-ratp"'):corps.index('id="caisse-cnieg"')]
     ratp = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", ratp))
-    assert "La caisse de la RATP" in ratp
+    assert "Régime spécial de retraite du personnel de la RATP (CRP RATP)" in ratp
     assert "Les agents embauchés avant septembre 2023." in ratp
     assert "Fermée aux embauchés depuis septembre 2023" in ratp
     assert "R. 711-1" in ratp
