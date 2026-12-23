@@ -30,9 +30,20 @@ plus de machines et sans blocage ». La suite se joue sur huit machines au lieu
 de quatre ; les textes officiels s'y récupèrent tous à la fois. Une course verte
 qu'un envoi a dépassée met en ligne l'arbre qu'elle a joué, fichiers refaits
 compris, sans rien de l'envoi suivant, que nul n'a vérifié (`arbre=`, écrit par
-`publier_fabrique.sh`). Les courses se suivant une à une, une ancienne ne
-recouvre jamais une plus neuve. Le site ne part toujours que d'une suite verte.
+`publier_fabrique.sh`). Le site ne part toujours que d'une suite verte.
 
-**Ce qui reste.** La garde des présomptions tient sept minutes sur une machine :
-c'est le travail que la publication attend le plus. La partager demanderait des
-durées à elle, celles de la suite ne pesant pas les seuls tests rapides.
+La première course, `dd1482c`, tient 13 minutes, et met le
+site en ligne bien qu'un envoi l'ait dépassée.
+
+**Les courses de front, le même jour.** Cette course en avait d'abord attendu
+treize autres minutes : chaque envoi attendait la fin du précédent. Le
+propriétaire : « Appliquons ta recommandation en réduisant la file d'attente ».
+Chaque envoi se vérifie maintenant aussitôt. Trois gardes tiennent l'ordre. Les
+déploiements passent un à un (`queue: max`, que GitHub offre depuis mai 2026) ;
+`scripts/site_depasse.sh` retient une version quand une plus récente a déjà passé
+la suite ; un verdict ancien ne remplace pas le plus neuf, et ne s'inscrit qu'au
+journal. Quand les machines manquent, une course qui part après l'envoi suivant
+lui laisse la place, sans verdict.
+
+**Ce qui reste.** La fabrique, de quatre à treize minutes selon ce qu'elle
+reprend de la mémoire des calculs : deux courses de front ne se la passent pas.

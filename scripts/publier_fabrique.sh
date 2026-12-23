@@ -13,6 +13,8 @@
 # et la suivante, qu'a lancée cet envoi, les refera ; le verdict, lui, tient à
 # ses sources, que le hook compare à la tête. Le verdict d'une autre course,
 # publié de même, n'est pas un envoi : il ne retient ni les fichiers ni le site.
+# Les courses vont de front : si une version plus récente a déjà son verdict,
+# celui-ci ne le remplace pas, et ne s'inscrit qu'au journal.
 #
 # Entrées : FABRICATION et SUITE, l'issue des deux étapes (success ou autre) ;
 # SORTIE_SUITE, le fichier où la suite a écrit ; COURSE, l'adresse de la course ;
@@ -79,8 +81,16 @@ for paire in ${DUREES:-}; do
     esac
 done
 
+# Le verdict que porte la tête vient-il d'une version plus récente ?
+verdict_plus_recent() {
+    local autre
+    autre=$(git show "$tete:$fichier" 2>/dev/null | sed -n 's/^sources: //p')
+    [ -n "$autre" ] && [ "$autre" != "$source" ] \
+        && git merge-base --is-ancestor "$source" "$autre" 2>/dev/null
+}
+
 ecrire_le_verdict() {
-    {
+    verdict_plus_recent || {
         echo "# Le verdict de la dernière course de tests.yml : écrit par GitHub"
         echo "# (scripts/publier_fabrique.sh), jamais à la main. Action 148."
         echo "etat: $etat"

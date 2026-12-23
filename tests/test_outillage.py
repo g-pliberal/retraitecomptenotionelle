@@ -672,7 +672,8 @@ def test_une_course_lancee_a_la_main_part_sans_memoire():
                           .read_text(encoding="utf-8"))
     # PyYAML lit la clé `on` comme le booléen vrai.
     assert flux[True]["push"] == {"branches": ["main"]}
-    assert _memoire_de_la_course()["if"] == "github.event_name == 'push'"
+    assert _memoire_de_la_course()["if"] == (
+        "github.event_name == 'push' && steps.sources.outputs.relevee != 'oui'")
     # Et seule une course verte la garde, garde des présomptions comprise.
     (garder,) = [e for e in _etapes_de_la_course("publier")
                  if e.get("uses", "").startswith("actions/cache")]
@@ -721,7 +722,9 @@ def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
         assert depart(nom) == {"ref": "${{ needs.fabrique.outputs.sources }}"}
     # Le travail qui publie tourne même après un échec : il en écrit le verdict.
     assert travaux["publier"]["needs"] == ["fabrique", "suite", "garde"]
-    assert travaux["publier"]["if"] == "${{ !cancelled() }}"
+    # Sauf si la course a laissé la place à celle d'un envoi plus récent.
+    assert travaux["publier"]["if"] == (
+        "${{ !cancelled() && needs.fabrique.outputs.relevee != 'oui' }}")
     assert depart("publier") == {
         "ref": "${{ needs.fabrique.outputs.sources || github.ref_name }}"}
     tranches = int(flux["env"]["TRANCHES"])
@@ -990,6 +993,130 @@ def test_le_site_porte_ce_que_la_suite_a_joue(tmp_path, bouge):
     assert "b" not in git("ls-tree", "--name-only", sorties["arbre"]).split()
 
 
+# -- les courses de front (action 135) --------------------------------------------
+
+
+@pytest.fixture
+def courses_de_front(tmp_path):
+    """Un ``main`` nu, deux envois de session, et le clone d'une course partie
+    du premier, sans l'histoire d'avant, comme ``actions/checkout`` le fait."""
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+
+    class Depot:
+        nu, session, course = (tmp_path / nom for nom in ("nu.git", "session", "course"))
+
+        @staticmethod
+        def git(*arguments, cwd):
+            return subprocess.run(["git", *arguments], cwd=cwd, env=env, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+
+        def envoyer(self, auteur="t", **fichiers):
+            for nom, contenu in fichiers.items():
+                chemin = self.session / {"verdict": ".github/etat_suite.yaml",
+                                         "journal": ".github/verdicts.tsv"}.get(nom, nom)
+                chemin.parent.mkdir(exist_ok=True)
+                chemin.write_text(contenu, encoding="utf-8")
+            self.git("add", "-A", cwd=self.session)
+            self.git("commit", "-q", "-m", "x", f"--author={auteur} <t@example.invalid>",
+                     cwd=self.session)
+            self.git("push", "-q", "origin", "HEAD:main", cwd=self.session)
+            return self.git("rev-parse", "HEAD", cwd=self.session)
+
+        def partir(self, depth=1):
+            self.git("clone", "-q", f"--depth={depth}", f"file://{self.nu}", str(self.course),
+                     cwd=tmp_path)
+
+        def jouer(self, *commande, **variables):
+            sortie = tmp_path / "sortie"
+            sortie.write_text("", encoding="utf-8")
+            subprocess.run(commande, cwd=self.course, check=True, capture_output=True,
+                           env={**env, "GITHUB_OUTPUT": str(sortie),
+                                "GITHUB_REF_NAME": "main", **variables})
+            return sortie.read_text(encoding="utf-8").splitlines()
+
+    depot = Depot()
+    depot.git("init", "-q", "--bare", "-b", "main", str(depot.nu), cwd=tmp_path)
+    depot.git("clone", "-q", str(depot.nu), str(depot.session), cwd=tmp_path)
+    depot.envoyer(avant="avant")
+    return depot
+
+
+def test_deux_envois_se_verifient_de_front():
+    """Le 23 décembre 2026, une course de 13 minutes en a d'abord attendu 13
+    autres : chaque envoi attendait la fin du précédent. Chacun part aussitôt."""
+    flux = _flux_des_tests()
+    assert "concurrency" not in flux
+    assert all("concurrency" not in travail for nom, travail in flux["jobs"].items()
+               if nom != "en_ligne")
+
+
+@pytest.mark.parametrize("etat, depasse", [("vert", True), ("rouge", False)])
+def test_une_version_ancienne_ne_recouvre_pas_une_plus_neuve(courses_de_front, etat, depasse):
+    """Deux courses de front, la plus ancienne finit la dernière : elle ne
+    remet pas en ligne sa version si la suivante est verte, et la met si la
+    suivante est rouge."""
+    depot = courses_de_front
+    ancienne = depot.envoyer(a="1")
+    depot.partir()
+    neuve = depot.envoyer(b="2")
+    depot.envoyer(journal=f"2026-01-01T00:00:00Z\t{ancienne[:7]}\tvert\tvert\n"
+                          f"2026-01-01T00:01:00Z\t{neuve[:7]}\t{etat}\tvert\n")
+    lignes = depot.jouer("bash", str(RACINE / "scripts" / "site_depasse.sh"))
+    assert ("depasse=oui" in lignes) == depasse
+
+
+def test_la_version_la_plus_neuve_part_en_ligne(courses_de_front):
+    """Les courses d'avant, au journal, ne la retiennent pas ; ni sa propre ligne."""
+    depot = courses_de_front
+    ancienne = depot.envoyer(a="1")
+    neuve = depot.envoyer(b="2")
+    depot.partir()
+    depot.envoyer(journal=f"2026-01-01T00:00:00Z\t{neuve[:7]}\tvert\tvert\n"
+                          f"2026-01-01T00:01:00Z\t{ancienne[:7]}\tvert\tvert\n")
+    assert depot.jouer("bash", str(RACINE / "scripts" / "site_depasse.sh")) == []
+
+
+def test_un_verdict_ancien_ne_recouvre_pas_le_plus_neuf(courses_de_front):
+    """Le hook de démarrage lit le verdict de la version la plus neuve ; celui
+    d'une course plus ancienne, finie après, ne s'inscrit qu'au journal."""
+    depot = courses_de_front
+    ancienne = depot.envoyer(a="1")
+    depot.partir()
+    neuve = depot.envoyer(b="2")
+    verdict = f"etat: rouge\nsources: {neuve}\n"
+    depot.envoyer(verdict=verdict, journal=f"2026-01-01T00:01:00Z\t{neuve[:7]}\trouge\tvert\n")
+    lignes = depot.jouer("bash", str(RACINE / "scripts" / "publier_fabrique.sh"),
+                         FABRICATION="success", SUITE="success")
+    assert "en_ligne=oui" in lignes
+    def publie(chemin):
+        return depot.git("show", f"main:{chemin}", cwd=depot.nu)
+    assert publie(".github/etat_suite.yaml") == verdict.strip()
+    assert [l.split("\t")[1] for l in publie(".github/verdicts.tsv").splitlines()] == [
+        neuve[:7], ancienne[:7]]
+
+
+@pytest.mark.parametrize("auteur, relevee", [("t", True), ("github-actions[bot]", False)])
+def test_une_course_partie_en_retard_laisse_la_place(courses_de_front, auteur, relevee):
+    """Faute de machine libre, une course peut partir après l'envoi suivant,
+    dont la course vérifiera tout : elle s'arrête là, sans verdict. Un commit
+    du robot, lui, n'a pas de course à lui, et ne l'arrête pas."""
+    depot = courses_de_front
+    envoi = depot.envoyer(a="1")
+    depot.envoyer(auteur, b="2")
+    depot.partir(depth=200)
+    fabrique = _flux_des_tests()["jobs"]["fabrique"]
+    etape = next(e for e in fabrique["steps"] if e.get("id") == "sources")
+    lignes = depot.jouer(*_shell(etape), etape["run"], ENVOI=envoi, EVENEMENT="push")
+    assert ("relevee=oui" in lignes) == relevee
+    assert "relevee=oui" not in depot.jouer(*_shell(etape), etape["run"], ENVOI=envoi,
+                                            EVENEMENT="schedule")
+    assert fabrique["outputs"]["relevee"] == "${{ steps.sources.outputs.relevee }}"
+    apres = fabrique["steps"][fabrique["steps"].index(etape) + 1:]
+    assert all("steps.sources.outputs.relevee != 'oui'" in e.get("if", "")
+               or "steps.fabriquer.outcome == 'success'" in e.get("if", "") for e in apres)
+
+
 def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
     """Un envoi de session n'a pas passé la suite, et une poussée du jeton du
     workflow ne déclenche pas de construction de Pages (la documentation de
@@ -1016,9 +1143,17 @@ def test_le_site_se_deploie_de_l_arbre_publie_et_de_lui_seul():
             < etapes.index(televerser))
     assert flux["jobs"]["publier"]["outputs"]["en_ligne"] == "${{ steps.pages.outputs.actions }}"
     deploiement = flux["jobs"]["en_ligne"]
-    assert deploiement["needs"] == "publier"
+    # Un déploiement à la fois, chacun à son tour, aucun perdu.
+    assert deploiement["concurrency"] == {
+        "group": "site-en-ligne", "queue": "max", "cancel-in-progress": False}
+    ordre, deployer = (next(e for e in deploiement["steps"] if e.get("id") == quoi)
+                       for quoi in ("ordre", "deploiement"))
+    assert "scripts/site_depasse.sh" in ordre["run"]
+    assert deployer["if"] == "steps.ordre.outputs.depasse != 'oui'"
+    assert deploiement["needs"] == ["fabrique", "publier"]
     assert "needs.publier.outputs.en_ligne == 'oui'" in deploiement["if"]
-    assert deploiement["permissions"] == {"pages": "write", "id-token": "write"}
+    assert deploiement["permissions"] == {
+        "contents": "read", "pages": "write", "id-token": "write"}
     assert deploiement["environment"]["name"] == "github-pages"
     assert any(str(e.get("uses", "")).startswith("actions/deploy-pages@")
                for e in deploiement["steps"])

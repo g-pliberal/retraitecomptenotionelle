@@ -26,12 +26,15 @@
 # 4. une suite verte sur main, son verdict poussé, met le site en ligne
 #    (action 163) : l'arbre que la suite a joué, déployé sur GitHub Pages par
 #    le job `en_ligne`, même si une session a envoyé pendant la course (action
-#    135) ; les courses se suivant, une plus ancienne n'en couvre pas une neuve. Un envoi de session n'a pas passé la suite, et une poussée du
+#    135), mais jamais par-dessus une version plus récente déjà verte
+#    (`scripts/site_depasse.sh`). Un envoi de session n'a pas passé la suite, et une poussée du
 #    jeton du workflow ne déclenche pas de construction de Pages. Pages doit
 #    publier par « GitHub Actions » (Settings → Pages) ; sinon rien ne part.
 #
-# Les courses se suivent une à une (`concurrency`) : celle qui attend est
-# remplacée par la plus récente, qui part de toute façon du dernier main.
+# Les courses vont de front (action 135) : chaque envoi se vérifie aussitôt,
+# sans attendre la fin du précédent. Seuls les déploiements passent un à un.
+# Quand les machines manquent, une course qui part après l'envoi suivant laisse
+# la place à la sienne, qui vérifie tout (`relevee`).
 #
 # Une course lancée par un envoi reprend la mémoire des calculs
 # (`.cache/calculs`) de la dernière course verte faite sur le même modèle
@@ -60,10 +63,6 @@ permissions:
   contents: write
   pages: read
 
-concurrency:
-  group: tests-${{ github.ref_name }}
-  cancel-in-progress: false
-
 # Le nombre de tranches de la suite : celui des machines qui la jouent
 # (`matrix.tranche`, plus bas ; `tests/test_outillage.py` tient les deux).
 env:
@@ -75,6 +74,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       sources: ${{ steps.sources.outputs.sha }}
+      relevee: ${{ steps.sources.outputs.relevee }}
       issue: ${{ steps.fabriquer.outcome }}
       duree: ${{ steps.fabriquer.outputs.duree }}
       modele: ${{ steps.empreinte.outputs.modele }}
@@ -87,22 +87,36 @@ jobs:
           # a bougé », plus bas).
           fetch-depth: 200
 
-      # Le commit de la course : celui que chaque travail reprend.
+      # Le commit de la course : celui que chaque travail reprend. Si une session
+      # a envoyé depuis, sa course à elle vérifie tout, et celle-ci s'arrête ; un
+      # commit du robot n'en lance pas, et ne l'arrête pas.
       - name: Les sources de la course
         id: sources
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        env:
+          ENVOI: ${{ github.sha }}
+          EVENEMENT: ${{ github.event_name }}
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          depuis=$(git log --format=%an "$ENVOI..HEAD" 2>/dev/null | grep -vxF 'github-actions[bot]' || true)
+          if [ "$EVENEMENT" = push ] && [ -n "$depuis" ]; then
+            echo "::notice::Un envoi plus récent a sa course : celle-ci lui laisse la place."
+            echo "relevee=oui" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v7
+        if: steps.sources.outputs.relevee != 'oui'
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: pyproject.toml
 
       - uses: actions/setup-node@v7
+        if: steps.sources.outputs.relevee != 'oui'
         with:
           node-version: "22"
 
       - name: Installer le paquet et ses outils de test
+        if: steps.sources.outputs.relevee != 'oui'
         run: pip install -e '.[dev]'
 
       # La mémoire des calculs, d'une course à l'autre (action 135). Sa clé est
@@ -113,6 +127,7 @@ jobs:
       # rendre une clé vide. `tests/test_outillage.py` le tient.
       - name: L'empreinte du modèle
         id: empreinte
+        if: steps.sources.outputs.relevee != 'oui'
         run: |
           modele=$(python -c 'import yaml; from retraite_notionnelle import memoire; print(memoire.empreinte(), yaml.__version__, sep="-yaml")')
           echo "modele=$modele" >> "$GITHUB_OUTPUT"
@@ -124,7 +139,7 @@ jobs:
       # qui publie : lancée à la main, la course ne reprend ni ne garde rien.
       - name: La mémoire des calculs
         id: memoire
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.sources.outputs.relevee != 'oui'
         uses: actions/cache/restore@v6
         with:
           path: .cache/calculs
@@ -134,6 +149,7 @@ jobs:
       # Le piège écrit la durée de l'étape, qu'elle réussisse ou non.
       - name: Fabriquer
         id: fabriquer
+        if: steps.sources.outputs.relevee != 'oui'
         continue-on-error: true
         shell: bash
         run: |
@@ -375,7 +391,7 @@ jobs:
   # travail tourne aussi après un échec, dont il écrit le verdict.
   publier:
     needs: [fabrique, suite, garde]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.fabrique.outputs.relevee != 'oui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -502,16 +518,31 @@ jobs:
 
   # Une garde des présomptions rouge rend la course rouge, mais ne retient ni les
   # fichiers fabriqués ni le site : la suite est verte. D'où `!cancelled()`.
+  # Un déploiement à la fois, chacun à son tour, et jamais d'une version plus
+  # ancienne que celle qui a déjà passé la suite.
   en_ligne:
-    needs: publier
+    needs: [fabrique, publier]
     if: ${{ !cancelled() && needs.publier.outputs.en_ligne == 'oui' }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: site-en-ligne
+      queue: max
+      cancel-in-progress: false
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.fabrique.outputs.sources }}
+
+      - id: ordre
+        run: bash scripts/site_depasse.sh
+
       - id: deploiement
+        if: steps.ordre.outputs.depasse != 'oui'
         uses: actions/deploy-pages@v5
