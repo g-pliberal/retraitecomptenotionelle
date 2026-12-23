@@ -56,6 +56,8 @@ caisse:
   famille: special
   court: Ports autonomes, titulaires
   nom: Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille
+  reunit: >-
+    ceux de Bordeaux, du Havre et de Marseille, un règlement par port
   mode: annuités
   droits: Des années de service, au règlement de chaque port.
   calcul: Pension = traitement × un taux par annuité, au règlement de chaque port.

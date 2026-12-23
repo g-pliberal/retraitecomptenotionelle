@@ -409,7 +409,7 @@ def test_les_familles_qu_on_ne_sait_pas_decrire_n_affichent_rien(pieces):
     """
     affiliations = pieces["affiliations"]
     for statut in ("salarie_agricole", "exploitant_agricole", "elu_local",
-                   "parlementaire", "salarie_mayotte", "sans_activite",
+                   "parlementaire", "senateur", "salarie_mayotte", "sans_activite",
                    "statut_inexistant"):
         assert not fiche_de_paie_possible(affiliations, statut), statut
         assert profil_de_la_fiche(

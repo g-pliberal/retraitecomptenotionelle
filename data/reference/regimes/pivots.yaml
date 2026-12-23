@@ -388,6 +388,10 @@ pivots:
     - {texte: "Décret n°62-766", num: "108", parametres: [taux_cotisation_retraite]}
     - {texte: "Décret n°62-766", num: "110", parametres: [age_ouverture]}
     - {texte: "Décret n°62-766", num: "118", parametres: [avantages_non_contributifs]}
+  senateurs:
+    hors_legi: >-
+      Règlement de la Caisse des retraites des anciens sénateurs, pris par le Bureau
+      et les Questeurs du Sénat, qui ne le publient pas.
   sncf:
     # L'article 13 porte la décote et son âge de référence, l'article 37-1 le
     # calendrier des âges par génération et celui de la surcote, l'article 35

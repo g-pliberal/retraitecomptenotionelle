@@ -40,6 +40,8 @@ caisse:
   role: ferme
   court: Chemins de fer d'outre-mer
   gere_par: l'État
+  reunit: >-
+    ceux des régies d'outre-mer et des chemins de fer d'Afrique du Nord
   mode: annuités
   droits: Des années de service, avant 1962.
   calcul: Selon le règlement de la caisse, que le Journal officiel ne publie pas.

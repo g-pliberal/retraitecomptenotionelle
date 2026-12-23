@@ -44,6 +44,8 @@ caisse:
   role: ferme
   court: Fonctionnaires d'Afrique du Nord
   gere_par: L'État
+  reunit: >-
+    ceux d'Algérie, du Maroc et de Tunisie
   mode: annuités
   droits: >-
     Des années de services, jusqu'en 1962 au plus tard ; celles d'Algérie de

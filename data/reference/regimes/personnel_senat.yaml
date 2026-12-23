@@ -1,0 +1,54 @@
+code: personnel_senat
+nom: Régime de retraite du personnel du Sénat
+famille: special
+population: Les fonctionnaires du Sénat, à la caisse de son personnel.
+notes: >-
+  Une caisse à part de celle des sénateurs, constituée elle aussi en 1905, en
+  répartition provisionnée : ses placements paient ce que les cotisations ne
+  couvrent pas, sans subvention de l'État (rapport du Sénat sur ses comptes de
+  2025, n° 628, p. 99 et 100).
+creation: 1905
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: fonction_publique
+  rang: 73
+  gestionnaire: caisse_personnel_senat
+  couverture: a_modeliser
+  statuts: []
+  textes:
+    - {reference: "Bureau du Sénat du 12 juillet 2023, réforme des retraites du personnel et des sénateurs (ordre du jour au Journal officiel du 4 juillet 2023)", id: JORFARTI000047782526, fiche: "Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel"}
+    - {reference: "rapport du Sénat n° 628 (2025-2026) sur ses comptes de 2025, p. 99 à 105 : compte de résultat et bilan de la Caisse des retraites du personnel", id: null}
+  manque: >-
+    Aucun règlement n'est publié : le Journal officiel ne porte que l'ordre du
+    jour du Bureau du Sénat, et le rapport annuel sur les comptes que les
+    montants encaissés et versés. Ni les âges propres au personnel, ni la valeur
+    de l'annuité, ni la retenue ne sont lus, et aucun statut du simulateur n'y
+    mène. Il faudrait le règlement de la caisse, à demander au Sénat.
+caisse:
+  relue: {le: 2026-12-23, regle: "3223ccf44dcb"}
+  ident: personnel_senat
+  rang: 494
+  famille: public
+  court: Personnel du Sénat
+  gere_par: le Sénat
+  mode: annuités
+  droits: Des années de service comme fonctionnaire du Sénat.
+  calcul: Celui du règlement de la caisse, que le Sénat ne publie pas.
+  argent: >-
+    En 2025 : 4,93 millions d'euros de cotisations du personnel et 13,58 du
+    Sénat, pour 63,99 de pensions ; les placements de la caisse paient le reste.
+  reserves: >-
+    726 millions d'euros de placements fin 2025, face à 1 676 d'engagements de
+    retraite, au rapport du Sénat sur ses comptes.
+  cotisants_manquent: >-
+    Source cherchée : le nombre de fonctionnaires qui cotisent, que le Sénat ne
+    publie pas ; il compte 1 096 personnels en 2025.
+  decide: Le Bureau du Sénat et ses Questeurs.
+  fait: >-
+    {retraites} pensionnés fin {annee} ; ses placements paient plus des deux
+    tiers de leurs pensions.
+  simulateur: Aucun métier du simulateur n'y mène, et son règlement n'est pas publié.
+  chiffres: {suivi: caisse}

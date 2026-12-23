@@ -129,7 +129,7 @@ STATUTS = (
     "elu_local_ayant_cesse_son_activite",
     "salarie_saint_pierre_et_miquelon", "salarie_mayotte", "independant_mayotte",
     "auteur_dramatique",
-    "auteur_lyrique", "gerant_debit_tabac", "micro_entrepreneur", "parlementaire",
+    "auteur_lyrique", "gerant_debit_tabac", "micro_entrepreneur", "parlementaire", "senateur",
     "membre_cese", "salarie_polynesie", "salarie_nouvelle_caledonie",
     "salarie_wallis_et_futuna", "fonctionnaire_pacifique",
     "salarie_regime_professionnel_integre", "chirurgien_dentiste_ou_sage_femme", "expert_comptable",

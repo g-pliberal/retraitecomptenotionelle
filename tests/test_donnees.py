@@ -3645,7 +3645,8 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
                  "carpimko_complementaire", "carpv_complementaire", "cavamac_complementaire",
                  "cavec_complementaire", "cavom_complementaire", "cipav_complementaire",
                  "cprn_complementaire", "cnbf", "micro_entrepreneurs", "asv_conventionnes",
-                 "gerants_debits_tabac", "cssm_mayotte", "assemblees_parlementaires"):
+                 "gerants_debits_tabac", "cssm_mayotte", "assemblees_parlementaires",
+                 "senateurs", "personnel_assemblee_nationale", "personnel_senat"):
         assert code in codes, f"{code} manque à l'inventaire"
     # Le 4 octobre 2026 (action 145), les listes des contributeurs au fonds
     # spécial d'allocation vieillesse et les mandats de la Caisse des dépôts ont

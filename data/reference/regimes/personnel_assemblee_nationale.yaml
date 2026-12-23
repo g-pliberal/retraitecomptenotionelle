@@ -1,0 +1,57 @@
+code: personnel_assemblee_nationale
+nom: Régime de retraite du personnel de l'Assemblée nationale
+famille: special
+population: Les fonctionnaires de l'Assemblée nationale, à la caisse de son personnel.
+notes: >-
+  Un règlement à part de celui des députés et de celui des fonctionnaires de
+  l'État, que le Bureau modifie : soixante-quatre ans depuis la génération 1969,
+  et une valeur de l'annuité par période, comme pour les députés. Les
+  contractuels de l'Assemblée n'y cotisent pas (rapport sur les comptes de 2025,
+  p. 17). L'année où la caisse est née n'est pas lue.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: fonction_publique
+  rang: 72
+  gestionnaire: caisse_personnel_assemblee_nationale
+  couverture: a_modeliser
+  statuts: []
+  textes:
+    - {reference: "règlement de la Caisse des retraites et de sécurité sociale du personnel de l'Assemblée nationale, connu par les arrêtés du Bureau qui le modifient ; n° 35/XVI du 19 juillet 2023 (articles 10, 11, 28 et 31 : âges et valeur de l'annuité)", id: JORFARTI000047879565, fiche: "arrêté du Bureau n° 35/XVI du 19 juillet 2023, qui modifie le règlement de la caisse du personnel"}
+    - {reference: "arrêté du Bureau de l'Assemblée nationale n° 50/XVII du 13 mai 2026 (articles 11, 28 et 31 : suspension de la réforme de 2023)", id: JORFARTI000054113947, fiche: "arrêté du Bureau n° 50/XVII du 13 mai 2026, qui suspend la réforme de 2023"}
+    - {reference: "arrêté du Bureau de l'Assemblée nationale n° 119/XIV, Journal officiel du 7 juillet 2016", id: JORFARTI000032852026}
+  manque: >-
+    Le règlement n'est publié que par ses modifications : les âges et les
+    périodes de l'annuité sont lus, mais ni la valeur de l'annuité, ni la
+    retenue, ni la base de calcul, ni les bonifications ne le sont. Aucun statut
+    du simulateur n'y mène, et celui de fonctionnaire de l'État le remplace mal.
+    Il faudrait le règlement consolidé de la caisse, qui n'a pas été trouvé.
+caisse:
+  relue: {le: 2026-12-23, regle: "dc0e763448c9"}
+  ident: personnel_assemblee_nationale
+  rang: 493
+  famille: public
+  court: Personnel de l'Assemblée nationale
+  gere_par: l'Assemblée nationale
+  mode: annuités
+  droits: Des années de service comme fonctionnaire de l'Assemblée.
+  calcul: >-
+    Pension = traitement × un taux par annuité ; 64 ans à partir de la
+    génération 1969, comme dans la fonction publique.
+  argent: >-
+    Des cotisations et, pour près des trois quarts, une subvention de
+    l'Assemblée : 48,57 millions d'euros en 2025.
+  cotisants_manquent: >-
+    Source cherchée : le nombre de fonctionnaires qui cotisent ; le rapport de
+    l'Assemblée dit seulement qu'il baisse, les contractuels n'y cotisant pas.
+  decide: Le Bureau de l'Assemblée nationale, après avis des syndicats du personnel.
+  fait: >-
+    {retraites} pensionnés fin {annee} : 1 145 anciens fonctionnaires et 300
+    ayants droit.
+  simulateur: >-
+    Aucun métier du simulateur n'y mène : son règlement n'est publié que par
+    morceaux, sans la valeur de l'annuité.
+  chiffres: {suivi: caisse}

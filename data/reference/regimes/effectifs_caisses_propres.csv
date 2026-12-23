@@ -8,7 +8,7 @@
 #            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie),
 #            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
-#            comptes_assemblees_2025 (députés et sénateurs),
+#            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
 #            grandes_caisses_effectifs (régime général, Agirc-Arrco, CNBF, CRPN, RAFP, complémentaire des médecins)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
@@ -81,11 +81,13 @@
 #    cotisaient au 31 décembre 2021, contre 90 au 31 décembre 2020 » ; « 568
 #    pensions étaient mises en paiement, contre 598 » ; 2018 lu dans le
 #    rapport de 2019 (106 actifs, 588 pensions). Aucun rapport après 2021.
-#    LES PARLEMENTAIRES, fin 2025 : 1 926 pensionnés de la Caisse de pensions
+#    LES ASSEMBLÉES, fin 2025 : 1 926 pensionnés de la Caisse de pensions
 #    des députés (rapport de la commission des comptes de l'Assemblée, exercice
 #    2025, p. 17) et 746 sénateurs pensionnés au 31 décembre (rapport du Sénat
-#    sur ses comptes de 2025) : 2 672. Les cotisants ne sont publiés par
-#    aucune des deux ; 577 députés et 348 sénateurs siègent.
+#    sur ses comptes de 2025). Pour le personnel, 1 445 à l'Assemblée (1 145
+#    fonctionnaires et 300 ayants droit, même rapport) et 1 258 au Sénat (même
+#    rapport, tableau des effectifs). Les cotisants ne sont publiés par aucune
+#    des quatre ; 577 députés et 348 sénateurs siègent.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -202,7 +204,10 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2019,canssm_personnel,101,567,CDC,,,,pensions,31_decembre
 2020,canssm_personnel,90,598,CDC,,,,pensions,31_decembre
 2021,canssm_personnel,72,568,CDC,,,,pensions,31_decembre
-2025,assemblees_parlementaires,,2672,ASSEMBLEES,,,,pensionnes,31_decembre
+2025,assemblees_parlementaires,,1926,ASSEMBLEE_NATIONALE,,,,pensionnes,31_decembre
+2025,senateurs,,746,SENAT,,,,pensionnes,31_decembre
+2025,personnel_assemblee_nationale,,1445,ASSEMBLEE_NATIONALE,,,,pensionnes,31_decembre
+2025,personnel_senat,,1258,SENAT,,,,pensionnes,31_decembre
 2025,regime_general,21901057,14894844,CNAV,,,672606,droit_direct,31_decembre
 2024,agirc_arrco,20059735,,AGIRC_ARRCO,,,,cotisants_seuls,31_decembre
 2023,cnbf,76731,16056,CNBF,,,3708,droit_direct,31_decembre

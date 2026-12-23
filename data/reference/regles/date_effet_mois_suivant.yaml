@@ -20,7 +20,7 @@ regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_cultes,
   ircec_raap_taux_amenage, ircec_racd, ircec_racl, marins, mines, msa_non_salaries,
   msa_rco, msa_salaries, nric, opera_de_paris, organic, organic_avant_1973,
   organic_conjoints_batiment, pensions_civiles_1853, port_strasbourg, rafp, ratp, rci,
-  rco_artisans, regime_general, regimes_professionnels_integres, rsi, seita, sncf,
+  rco_artisans, regime_general, regimes_professionnels_integres, senateurs, rsi, seita, sncf,
   unirs, wallis_et_futuna]
 etat: conforme
 effet: >-

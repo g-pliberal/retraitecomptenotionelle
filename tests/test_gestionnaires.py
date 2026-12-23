@@ -72,7 +72,12 @@ LUS_AUX_SOURCES = {
     # liquidation des allocations » — lue sur une reproduction, le Journal
     # officiel de 1941 n'étant dans l'index que par son résumé.
     "avts": "etat",
-    "assemblees_parlementaires": "caisses_des_assemblees",  # « servie par la caisse de chaque assemblée »
+    # Chaque assemblée a deux caisses, chacune à son règlement et à ses comptes
+    # (rapports sur les comptes de 2025 : Assemblée, p. 16 à 18 ; Sénat, p. 99).
+    "assemblees_parlementaires": "caisse_deputes",
+    "senateurs": "caisse_senateurs",
+    "personnel_assemblee_nationale": "caisse_personnel_assemblee_nationale",
+    "personnel_senat": "caisse_personnel_senat",
     "fonctionnaires_pacifique": "clr_nouvelle_caledonie",  # « la fiche est celle de la Caisse locale de retraites »
     "wallis_et_futuna": "cps_wallis_et_futuna",  # « affiliés à la Caisse des prestations sociales »
     "cci_roubaix": "caisse_cci_roubaix",  # « servi par la caisse de retraites des employés de la chambre »

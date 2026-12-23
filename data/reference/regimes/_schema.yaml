@@ -148,6 +148,10 @@ champs_regime:
       court: "le nom de la bulle"
       nom: "le titre de la fiche, quand il diffère du nom du régime ; facultatif"
       gere_par: "la caisse que nomme la bulle, quand l'inventaire n'en donne pas un nom assez court ; facultatif"
+      reunit: >-
+        les régimes que la fiche réunit, quand elle en réunit plusieurs que
+        personne ne compte à part (note de décision 0010) : la page les dit sous
+        le gestionnaire, et compte ces fiches en tête ; facultatif
       mode: "trimestres ou points"
       droits: "comment on y gagne des droits"
       calcul: "comment la pension se calcule"

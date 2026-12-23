@@ -3530,7 +3530,8 @@ const MOTS_DES_EFFECTIFS = {
   CSSM: BENEFICIAIRES,
   CAFAT: PENSIONNES,
   PAP: PENSIONNES,
-  ASSEMBLEES: PENSIONNES,
+  ASSEMBLEE_NATIONALE: PENSIONNES,
+  SENAT: PENSIONNES,
   CDC: { retraite: "pension", retraites: "pensions", un: "une" },
   IEOM: { cotisant: "emploi déclaré", cotisants: "emplois déclarés" },
   rafp: { cotisants: "agents ayant déjà cotisé", retraites: "rentes et capitaux" },
@@ -3806,9 +3807,9 @@ const SOURCE_DES_EFFECTIFS = {
     + "rapport d'activité annuel de la Caisse des dépôts sur le fonds, de 2018 "
     + "à 2021. "
     + "Source cherchée pour la suite : un rapport d'après 2021.",
-  ASSEMBLEES: "Pensionnés fin 2025 : 1 926 anciens députés, au rapport de la "
-    + "commission des comptes de l'Assemblée nationale, et 746 anciens "
-    + "sénateurs, au rapport du Sénat sur ses comptes.",
+  ASSEMBLEE_NATIONALE: "Pensionnés au 31 décembre 2025, au rapport de la "
+    + "commission des comptes de l'Assemblée nationale.",
+  SENAT: "Pensionnés au 31 décembre 2025, au rapport du Sénat sur ses comptes.",
 };
 
 function demographieDeLaCaisse(ident, c) {
@@ -3990,7 +3991,8 @@ function ficheDeLaCaisse(ident, c, t, gerePar, simulateur) {
     + `<h3><span>${rang}</span>${titre}</h3>${corps}</div>`;
   return g.depliant(t.nom, `<p class="caisse-pour">${t.pour}</p>`
     + `<p class="caisse-note">Géré par : ${echapper(gerePar)}.`
-    + `${t.role ? ` ${ROLES_DES_FICHES[t.role]}` : ""}</p>`
+    + `${t.role ? ` ${ROLES_DES_FICHES[t.role]}` : ""}`
+    + `${t.reunit ? ` Réunit plusieurs régimes : ${t.reunit}.` : ""}</p>`
     + question(1, "Qui paie pour qui ?", personnagesDeLaCaisse(ident, c, t))
     + question(2, "Comment on gagne des droits",
       `<p class="caisse-mode">Compte en <b>${t.mode}</b></p><p>${t.droits}</p>`)
@@ -4180,6 +4182,7 @@ function regimesDeRetraite(contexte) {
   // 2026) : toutes ne décrivent pas un régime en cours.
   const fermes = idents.filter((ident) => TEXTE[ident].role === "ferme").length;
   const annexes = idents.filter((ident) => TEXTE[ident].role).length - fermes;
+  const reunissent = idents.filter((ident) => TEXTE[ident].reunit).length;
   const tete = g.affiche(
     "Les régimes de retraite",
     `${idents.length} fiches : <span class="cle-texte">${idents.length - fermes - annexes} `
@@ -4187,6 +4190,8 @@ function regimesDeRetraite(contexte) {
     + `${annexes} fiches annexes.`,
     "Chaque disque a la taille de ses retraités : touchez-en un. "
     + "Une fiche annexe décrit une part, un renvoi ou une prestation. "
+    + (reunissent ? `${reunissent} fiches réunissent plusieurs petits régimes, sans `
+      + "comptes à part. " : "")
     + (autres.length ? `Les ${autres.length} régimes sans fiche, en pastille, `
       + "mènent à l'inventaire. " : "")
     + `<a href="${g.lien("/regimes", "toutes-les-caisses-depliant")}" `

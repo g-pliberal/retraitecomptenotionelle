@@ -161,6 +161,10 @@ cent, la fiche l'explique, ou dit qu'il reste inexpliqué.
   « déficit ».
 - **Un régime sans compte publié à part** porte la mention « inclus dans … »,
   jamais une part estimée sans le dire.
+- **Une fiche par règlement qui a ses comptes** : les députés, les sénateurs et
+  le personnel de chaque assemblée font quatre régimes. Quand personne ne
+  publie à part les comptes de petits régimes voisins, une fiche les réunit et
+  dit lesquels (`caisse.reunit`).
 - **Les totaux.** Ceux que le dépôt additionne lui-même comptent les cinq
   départements d'outre-mer, et laissent à part les autres collectivités
   d'outre-mer et l'international. Un total publié garde le territoire de sa

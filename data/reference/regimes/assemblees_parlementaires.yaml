@@ -1,12 +1,14 @@
+# LE CODE EST CELUI D'AVANT. Jusqu'au 23 décembre 2026, ce fichier réunissait les
+# députés et les sénateurs ; il ne porte plus que les députés, et `senateurs.yaml`
+# les sénateurs. Le code reste, pour les témoins et les liens déjà partagés.
 code: assemblees_parlementaires
 rang: 730
-nom: Pensions des anciens députés et des anciens sénateurs
+nom: Pensions des anciens députés
 famille: special
-# Intégré, lu le 28 septembre 2026, pour les députés : le règlement de leur
+# Intégré, lu le 28 septembre 2026 : le règlement de leur
 # caisse (consolidé au 1er janvier 2018, article 5, 2) les engage à « ne pas
 # cotiser simultanément à un autre régime de retraite s'ils n'exercent pas
-# d'activité professionnelle relevant de ce régime ». Les sénateurs y sont
-# assimilés : voir `manque`.
+# d'activité professionnelle relevant de ce régime ».
 etage: integre
 source_id: sites_institutionnels
 fiabilite: estimee
@@ -15,44 +17,36 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Les députés et les sénateurs, chacun à la caisse de son assemblée.
+population: Les anciens députés, à la caisse de l'Assemblée nationale.
 notes: >-
-  Députés et, faute d'un règlement publié, sénateurs : pension en annuités sur
-  l'indemnité parlementaire, servie par la caisse de chaque assemblée,
-  réformée en 2010, 2014, 2018 et 2023 sur le modèle de la fonction publique.
-  Les fonctionnaires des assemblées, dont le règlement n'est pas publié,
-  restent hors fiche.
+  Pension en annuités sur l'indemnité parlementaire, servie par la caisse de
+  pensions des députés, que crée la résolution du 23 décembre 1904, réformée en
+  2010, 2014, 2018 et 2023 sur le modèle de la fonction publique. Les sénateurs
+  (`senateurs`) et le personnel de l'Assemblée
+  (`personnel_assemblee_nationale`) ont chacun leur caisse et leur règlement.
 hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 70
-  gestionnaire: caisses_des_assemblees
+  gestionnaire: caisse_deputes
   couverture: partiel
   statuts: [parlementaire]
   textes:
     - {reference: "règlement de la Caisse de pensions des députés et des anciens députés, consolidé au 1er janvier 2018, publié au Journal officiel du 4 janvier 2018 (informations parlementaires) et par l'Assemblée nationale", id: JORFARTI000036376107, fiche: "règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018"}
     - {reference: "arrêtés du Bureau de l'Assemblée nationale n° 34/XVI du 19 juillet 2023 et n° 49/XVII du 13 mai 2026, modifiant les articles 8, 21 et 21 ter du règlement", id: JORFARTI000054113947}
     - {reference: "arrêté des Questeurs n° 15-043 du 14 avril 2015 relatif au taux de cotisation à la Caisse de pensions (9,34 % en 2015, 10,85 % en 2020)", id: null}
-    - {reference: "Bureau du Sénat du 12 juillet 2023, transposition de la loi du 14 avril 2023 à la caisse des retraites des anciens sénateurs (62 à 64 ans, 43 annuités)", id: null}
   manque: >-
-    La fiche est celle des députés, lue dans le règlement de 2018 ; les
-    sénateurs y sont assimilés faute d'un règlement publié, et les
-    fonctionnaires des assemblées restent hors fiche. La part versée par
-    l'Assemblée, « la subvention inscrite dans la Dotation égale au double
-    des retenues » (article 2, 4°), est portée depuis 2018 : le taux est
-    trois fois la retenue ; avant 2018, son montant n'est pas lu.
+    La part versée par l'Assemblée, « la subvention inscrite dans la Dotation
+    égale au double des retenues » (article 2, 4°), est portée depuis 2018 : le
+    taux est trois fois la retenue ; avant 2018, son montant n'est pas lu.
     La retenue d'avant 2015 est estimée. Les âges des générations nées
     avant 1969 sont fixés par un arrêté des Questeurs non publié : la fiche
-    prend ceux de L. 161-17-2, que le règlement décrit. Deux compléments
-    internes ne sont pas portés. Les députés avaient, jusqu'au 1er janvier 2018, un « système
-    de retraite complémentaire facultatif », que l'alignement sur la
-    fonction publique a supprimé (Assemblée nationale, « Alignement sur le
-    droit commun du régime de retraite des députés », page archivée le 31
-    décembre 2019). Et une page de la-retraite-en-clair.fr (« La retraite
-    des parlementaires », publiée le 1er janvier 2010) écrit que les
-    sénateurs ont « un régime de retraite complémentaire par points »,
-    dont « la cotisation est égale à celle du régime de base » : le
-    règlement du Sénat n'étant pas publié, rien ne le vérifie.
+    prend ceux de L. 161-17-2, que le règlement décrit. Le « système de
+    retraite complémentaire facultatif » que les députés avaient jusqu'au
+    1er janvier 2018, et que l'alignement sur la fonction publique a supprimé
+    (Assemblée nationale, « Alignement sur le droit commun du régime de
+    retraite des députés », page archivée le 31 décembre 2019), n'est pas
+    porté.
 structure:
   type_calcul: annuites
 liquidation:
@@ -83,8 +77,7 @@ liquidation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. Avant
+      porte que la retenue. Avant
       2009 : « jusqu'en 2008 : 2,1100 % — 40 annuités » (tableau de
       l'art. 21), soit un taux plein de 84,4 % de l'indemnité, à 60 ans
       (« anciens députés ayant atteint leur soixantième anniversaire
@@ -122,8 +115,7 @@ liquidation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -179,8 +171,7 @@ liquidation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -234,8 +225,7 @@ liquidation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -288,8 +278,7 @@ liquidation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -341,8 +330,7 @@ liquidation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -422,8 +410,7 @@ cotisation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -475,8 +462,7 @@ cotisation:
       date du règlement lu, le taux de cotisation est le total, trois fois
       la retenue, dont le député paie le tiers (part salariale 1/3) ;
       avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
-      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
-      annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
+      porte que la retenue. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
       compter du 1er janvier 1969 et âgé de soixante-quatre ans révolus
@@ -504,30 +490,28 @@ cotisation:
     taux_cotisation_retraite: 0.3255
     part_salariale: 0.333333
 caisse:
-  relue: {le: 2026-12-23, regle: "f278366facdd"}
-  ident: assemblees_parlementaires
+  relue: {le: 2026-12-23, regle: "a9692c4db490"}
+  ident: deputes
   rang: 377
   famille: elus
-  court: Parlementaires
-  gere_par: leurs assemblées
+  court: Députés
+  gere_par: l'Assemblée nationale
   mode: annuités
   droits: Des années de mandat, par une cotisation sur l'indemnité parlementaire.
   calcul: >-
     Pension = indemnité × un taux par annuité ; réformée en 2010, 2018 et 2023
     sur le modèle de la fonction publique.
   argent: >-
-    Pour les députés en 2025 : 5,95 millions d'euros de cotisations, 11,69 de
+    En 2025 : 5,95 millions d'euros de cotisations des députés, 11,69 de
     l'Assemblée et 59,17 de subvention d'équilibre, pour 76,83 de pensions.
   cotisants_manquent: >-
-    Source cherchée : le nombre de parlementaires qui cotisent, que ni
-    l'Assemblée ni le Sénat ne publient ; 577 députés et 348 sénateurs
-    siègent.
-  decide: Le Bureau de chaque assemblée, qui fixe seul le règlement de sa caisse.
+    Source cherchée : le nombre de députés qui cotisent, que l'Assemblée ne
+    publie pas ; 577 députés siègent.
+  decide: Le Bureau de l'Assemblée nationale, qui fixe seul le règlement de sa caisse.
   fait: >-
-    {retraites} pensionnés fin {annee} pour 925 sièges ; l'Assemblée paie
+    {retraites} pensionnés fin {annee} pour 577 sièges ; l'Assemblée paie
     plus des trois quarts des pensions de ses anciens députés.
   simulateur: >-
-    Il suit le règlement des députés, et l'applique aux sénateurs, dont le
-    règlement n'est pas publié. Leurs retraites complémentaires et la cotisation
-    de l'Assemblée d'avant 2018 manquent.
+    Il suit le règlement de la caisse. La retraite complémentaire facultative,
+    supprimée en 2018, et la cotisation de l'Assemblée d'avant 2018 manquent.
   chiffres: {suivi: caisse}

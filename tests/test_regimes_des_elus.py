@@ -5,12 +5,16 @@ Préparé le 23 novembre 2026 (fichiers du projet, ``regimes-des-elus/``),
 adopté correction par correction.
 """
 import re
+from pathlib import Path
 
 import pytest
 
 from facade import Carriere, ConstructeurCompte, Simulateur
 from retraite_notionnelle.config import PartCotisation
+from retraite_notionnelle.donnees.chargement import charger_yaml
 from retraite_notionnelle.types_du_pont.carriere import Metier
+
+DONNEES = Path(__file__).resolve().parents[1] / "data"
 
 
 @pytest.fixture(scope="module")
@@ -42,6 +46,37 @@ def test_la_subvention_de_l_assemblee_double_la_retenue_du_depute_au_compte(simu
     totale = _cotisation_de_l_assemblee(s, c, 2021, PartCotisation.TOTALE)
     assert retenue > 0
     assert totale == pytest.approx(3 * retenue, rel=1e-3)
+
+
+def _pension_d_un_elu(s, statut):
+    """Douze années de mandat, l'élu né en janvier 1970, cadre avant et après."""
+    c = Carriere.depuis_parcours(
+        annee_naissance=1970, sexe="H", mois_naissance=1, age_liquidation=64.0, macro=s.macro,
+        metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier(statut, 45.0, 2.5),
+                 Metier("salarie_prive_cadre", 57.0, 2.0)])
+    return {p.regime: p.montant for p in s.scenario_actuel.calculer(c).pensions_par_regime}
+
+
+def test_le_senateur_releve_de_la_caisse_du_senat_et_non_de_celle_des_deputes(simulateur):
+    # Deux caisses, deux résolutions : celle du 23 décembre 1904 pour les députés
+    # (règlement, article 1er), celle du 28 janvier 1905 pour les sénateurs. Le
+    # règlement du Sénat n'est pas publié : ses pensions suivent celui des députés,
+    # soit par annuité 84,4 % / 43 des sommes soumises à retenue, comme eux.
+    depute = _pension_d_un_elu(simulateur, "parlementaire")
+    senateur = _pension_d_un_elu(simulateur, "senateur")
+    assert "senateurs" not in depute and "assemblees_parlementaires" not in senateur
+    assert senateur["senateurs"] == pytest.approx(depute["assemblees_parlementaires"])
+
+
+def test_les_senateurs_gardent_les_parametres_des_deputes_tant_que_leur_reglement_manque():
+    # Deux fichiers pour deux régimes, mais une seule source lue : qui corrige
+    # l'un corrige l'autre, jusqu'au règlement du Sénat.
+    def parametres(code):
+        fiche = charger_yaml(DONNEES / "reference" / "regimes" / f"{code}.yaml")
+        return [[{k: v for k, v in ligne.items() if k != "notes"} for ligne in fiche[bloc]]
+                for bloc in ("liquidation", "cotisation")]
+
+    assert parametres("senateurs") == parametres("assemblees_parlementaires")
 
 
 def _resultat_du_cese(s, debut, fin, enfants=0):

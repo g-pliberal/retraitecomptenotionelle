@@ -54,6 +54,8 @@ caisse:
   court: Collectivités d'Alsace-Moselle
   nom: Les régimes locaux des collectivités d'Alsace-Moselle
   gere_par: Les collectivités et la Caisse des dépôts
+  reunit: >-
+    des dizaines, un par collectivité
   mode: annuités
   droits: Des années de services, au règlement local de chaque caisse.
   calcul: >-

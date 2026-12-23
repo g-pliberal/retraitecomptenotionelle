@@ -47,6 +47,9 @@ caisse:
   court: Cantonniers de l'État
   nom: Les retraites des cantonniers de l'État et les fonds spéciaux
   gere_par: Caisse des dépôts
+  reunit: >-
+    ceux des cantonniers de l'État, du chemin de fer de l'Hérault et des
+    cantonniers de l'Isère
   mode: rentes
   droits: Des rentes viagères, constituées avant la sécurité sociale.
   calcul: >-

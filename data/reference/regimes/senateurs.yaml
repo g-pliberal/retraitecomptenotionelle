@@ -1,0 +1,198 @@
+code: senateurs
+rang: 735
+nom: Pensions des anciens sénateurs
+famille: special
+# Intégré, par assimilation aux députés : le règlement de la caisse n'est pas
+# publié, et le Sénat dit que sa pension joint une part de base, en annuités, et
+# une part complémentaire, en points, l'une et l'autre dans la même caisse.
+etage: integre
+source_id: sites_institutionnels
+fiabilite: estimee
+creation: 1905
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+population: Les anciens sénateurs, à la caisse du Sénat.
+notes: >-
+  Pension servie par la Caisse des retraites des anciens sénateurs, que crée la
+  résolution du 28 janvier 1905 : des annuités et, depuis le 1er octobre 2011,
+  un régime complémentaire par points. Répartition provisionnée : ce que les
+  cotisations ne couvrent pas, ses placements le paient, sans subvention de
+  l'État (rapport du Sénat sur ses comptes de 2025, n° 628, p. 99). Le
+  personnel du Sénat a sa propre caisse (`personnel_senat`).
+hors_repartition: false
+inventaire:
+  section: fonction_publique
+  rang: 71
+  gestionnaire: caisse_senateurs
+  couverture: partiel
+  statuts: [senateur]
+  textes:
+    - {reference: "résolution du Sénat du 28 janvier 1905, qui crée la caisse de retraites des anciens sénateurs (visée par la proposition de résolution n° 372 (2022-2023) du Sénat)", id: null}
+    - {reference: "arrêté de Questure du Sénat n° 2010-1329 du 15 décembre 2010, règlement du régime complémentaire par points, que le Sénat n'a pas communiqué (Sauvegarde retraites, étude n° 55, janvier 2017)", id: null}
+    - {reference: "Bureau du Sénat du 12 juillet 2023, transposition de la loi du 14 avril 2023 (ordre du jour au Journal officiel du 4 juillet 2023 ; compte rendu sur senat.fr : 62 à 64 ans, 43 annuités)", id: JORFARTI000047782526, fiche: "Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel"}
+  manque: >-
+    Le règlement de la caisse n'est pas publié : le Journal officiel ne porte que
+    l'ordre du jour du Bureau du Sénat, qui a refusé de communiquer celui de son
+    régime par points (Sauvegarde retraites, étude n° 55). La fiche applique aux
+    sénateurs les règles des députés : âges, durées, taux par annuité, retenue.
+    Ce qu'on sait du Sénat s'en écarte. La pension y est bien plus haute : un
+    mandat de six ans donnait environ 2 200 euros nets par mois, 1 800 après la
+    réforme de 2023 (Public Sénat, 12 juillet 2023), quand cinq ans de mandat
+    de député en donnent 684. L'annuité y valait 2,94 % de la seule indemnité
+    de base, d'après le relevé d'un sénateur parti en 2008 (même étude), et un régime complémentaire par points, cotisé presque
+    autant (2,19 millions d'euros en 2025, contre 2,38 pour la base), s'y
+    ajoute : il n'est pas porté. La retenue du Sénat, 9,46 % en 2010, est
+    remplacée par celle des députés. La suspension de 2026, que l'Assemblée a
+    transposée, est appliquée sans texte du Sénat.
+structure:
+  type_calcul: annuites
+# LES PARAMÈTRES SONT CEUX DES DÉPUTÉS (`assemblees_parlementaires.yaml`, où chaque
+# période cite le règlement), faute d'un règlement publié : voir `manque`. Qui les
+# change là les change ici (`tests/test_regimes_des_elus.py` compare les deux).
+liquidation:
+  - du: 1930-01-01
+    au: 2009-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 160
+    taux_plein: 0.8440
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+  - du: 2009-01-01
+    au: 2015-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    age_table: assemblee_nationale
+    duree_requise_trimestres: 161
+    duree_requise_calendrier: assemblee_nationale
+    taux_plein: 0.8440
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+  - du: 2015-01-01
+    au: 2016-01-01
+    age_ouverture: 61.58
+    age_taux_plein: 61.58
+    age_table: assemblee_nationale
+    duree_requise_trimestres: 166
+    duree_requise_calendrier: assemblee_nationale
+    taux_plein: 0.8440
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+  - du: 2016-01-01
+    au: 2018-01-01
+    age_ouverture: 62
+    age_taux_plein: 62
+    age_table: assemblee_nationale
+    duree_requise_trimestres: 166
+    duree_requise_calendrier: assemblee_nationale
+    taux_plein: 0.8440
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+  - du: 2018-01-01
+    au: 2020-01-01
+    age_ouverture: 62
+    age_taux_plein: 62
+    age_table: assemblee_nationale
+    duree_requise_trimestres: 167
+    duree_requise_calendrier: assemblee_nationale
+    taux_plein: 0.8440
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+  - du: 2020-01-01
+    age_ouverture: 64
+    age_taux_plein: 64
+    age_table: assemblee_nationale
+    duree_requise_trimestres: 172
+    duree_requise_calendrier: assemblee_nationale
+    taux_plein: 0.8440
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+cotisation:
+  - du: 1930-01-01
+    au: 2009-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0785
+    part_salariale: 1.00
+  - du: 2009-01-01
+    au: 2015-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0785
+    part_salariale: 1.00
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0934
+    part_salariale: 1.00
+  - du: 2016-01-01
+    au: 2017-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0969
+    part_salariale: 1.00
+  - du: 2017-01-01
+    au: 2018-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1004
+    part_salariale: 1.00
+  - du: 2018-01-01
+    au: 2019-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.3093
+    part_salariale: 0.333333
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.3174
+    part_salariale: 0.333333
+  - du: 2020-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.3255
+    part_salariale: 0.333333
+
+caisse:
+  relue: {le: 2026-12-23, regle: "ed0ace4bfb2e"}
+  ident: senateurs
+  rang: 378
+  famille: elus
+  court: Sénateurs
+  gere_par: le Sénat
+  mode: annuités
+  droits: >-
+    Des années de mandat, par une cotisation sur l'indemnité, et des points de
+    retraite complémentaire depuis octobre 2011.
+  calcul: >-
+    Une part de base en annuités et une part complémentaire en points. Un mandat
+    de six ans donne environ 1 800 euros nets par mois depuis la réforme de 2023,
+    selon Public Sénat ; 2 200 avant.
+  argent: >-
+    En 2025 : 4,83 millions d'euros de cotisations des sénateurs et 8,50 du
+    Sénat, pour 41,98 de pensions ; les placements de la caisse paient le reste,
+    sans subvention d'équilibre.
+  reserves: >-
+    643 millions d'euros de placements fin 2025, face à 771 d'engagements de
+    retraite, au rapport du Sénat sur ses comptes.
+  cotisants_manquent: >-
+    Source cherchée : le nombre de sénateurs qui cotisent, que le Sénat ne
+    publie pas ; 348 sénateurs siègent.
+  decide: Le Bureau du Sénat et ses Questeurs, dont le règlement n'est pas publié.
+  fait: >-
+    {retraites} pensionnés fin {annee} pour 348 sièges ; ses placements paient
+    plus des deux tiers des pensions.
+  simulateur: >-
+    Le règlement du Sénat n'est pas publié : il applique celui des députés. Le
+    résultat est trop bas, car les annuités du Sénat valent davantage et la
+    retraite complémentaire par points manque.
+  chiffres: {suivi: caisse}

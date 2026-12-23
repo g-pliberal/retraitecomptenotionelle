@@ -472,16 +472,26 @@ affiliations:
       en 2016 et 2017, le compte porte le barème, la clef n'étant pas lue.
 
   parlementaire:
-    libelle: Député ou sénateur (indemnité parlementaire)
+    libelle: Député (indemnité parlementaire)
     famille: elus
     periodes:
       - {debut: 1930, fin: null, regimes: [assemblees_parlementaires]}
     note: >-
-      Le revenu saisi est l'indemnité parlementaire. La caisse de chaque
-      assemblée sert la pension ; la fiche est celle des députés, les
-      sénateurs y sont assimilés. L'Assemblée verse le double de la
-      retenue (règlement de la caisse, article 2, 4°), que la fiche porte
-      depuis 2018 : le statut n'est pas sans employeur.
+      Le revenu saisi est l'indemnité parlementaire. L'Assemblée verse le
+      double de la retenue (règlement de la caisse, article 2, 4°), que la
+      fiche porte depuis 2018 : le statut n'est pas sans employeur. Le code
+      date du temps où le statut servait aussi aux sénateurs ; il reste, pour
+      les liens déjà partagés.
+
+  senateur:
+    libelle: Sénateur (indemnité parlementaire)
+    famille: elus
+    periodes:
+      - {debut: 1930, fin: null, regimes: [senateurs]}
+    note: >-
+      Le revenu saisi est l'indemnité parlementaire. Le règlement de la caisse
+      du Sénat n'est pas publié : la fiche suit celui des députés, dont elle est
+      séparée depuis le 23 décembre 2026.
 
   membre_cese:
     libelle: Membre du Conseil économique, social et environnemental

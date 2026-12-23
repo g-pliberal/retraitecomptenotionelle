@@ -55,10 +55,11 @@ CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien")
 
 #: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
-SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "assemblees_parlementaires")
+DES_ASSEMBLEES = ("deputes", "senateurs", "personnel_assemblee_nationale", "personnel_senat")
+SANS_COTISANTS_PUBLIES = ("cssm_mayotte", *DES_ASSEMBLEES)
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
-UNE_SEULE_ANNEE = ("gerants_debits_tabac", "assemblees_parlementaires")
+UNE_SEULE_ANNEE = ("gerants_debits_tabac", *DES_ASSEMBLEES)
 
 
 @pytest.fixture(scope="module")
@@ -711,18 +712,20 @@ def test_chaque_fiche_cite_les_textes_de_ce_qu_elle_affirme():
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # Gilles, 7 décembre 2026 : « Pourquoi je ne vois que 18 points ? » La
-    # carte ne montre que les caisses qui ont une fiche ; les 77 organismes
+    # carte ne montre que les caisses qui ont une fiche ; les organismes
     # sont dans la liste plus bas, et la carte doit le dire, avec un lien.
     _, corps = rendre("/regimes")
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     fiches = len(TOUTES)
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
     # plus de pastille.
-    assert fiches == 89
+    assert fiches == 92
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
-    # qui ne servent aucune pension, sortent.
-    assert "76 organismes" in texte
+    # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
+    # chaque assemblée a deux caisses, celle de ses élus et celle de son
+    # personnel, au lieu d'un organisme pour toutes.
+    assert "79 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
 
@@ -762,6 +765,9 @@ CAISSE_DE_CHAQUE_BULLE = {
     "cps_polynesie": "CPS", "cps_polynesie_tranche_b": "CPS",
     # Les complémentaires que compte la DREES (7 décembre 2026).
     "msa_rco": "MSA", "cnbf_complementaire": "CNBF",
+    # Les caisses des deux assemblées, une par règlement (23 décembre 2026).
+    "deputes": "l'Assemblée nationale", "senateurs": "le Sénat",
+    "personnel_assemblee_nationale": "l'Assemblée nationale", "personnel_senat": "le Sénat",
 }
 
 
@@ -845,7 +851,7 @@ def test_chaque_fiche_qui_n_est_pas_un_regime_en_cours_dit_ce_qu_elle_est():
         lus.setdefault(bulle.get("role"), set()).add(bulle["regime"])
     en_cours = lus.pop(None)
     assert lus == ROLES
-    assert len(en_cours) == 58
+    assert len(en_cours) == 61
 
 
 def test_un_regime_ferme_n_a_plus_de_cotisant(caisses):
@@ -862,7 +868,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("89 fiches : 58 régimes, 15 régimes fermés qui versent leurs "
+    assert titre == ("92 fiches : 61 régimes, 15 régimes fermés qui versent leurs "
                      "dernières pensions et 16 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -1156,12 +1162,16 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # étaient mises en paiement, contre 598 au 31 décembre 2020 ».
         "canssm_personnel": ("CDC", {2018: (106, 588), 2019: (101, 567),
                                      2020: (90, 598), 2021: (72, 568)}),
-        # Les parlementaires, fin 2025 : 1 926 pensionnés de la Caisse de
-        # pensions des députés (rapport de la commission des comptes de
-        # l'Assemblée sur l'exercice 2025, p. 17) et 746 sénateurs pensionnés
-        # (rapport du Sénat sur ses comptes de 2025, r25-628). Les cotisants
-        # ne sont publiés ni par l'une ni par l'autre.
-        "assemblees_parlementaires": ("ASSEMBLEES", {2025: (None, 1_926 + 746)}),
+        # Les caisses des assemblées, fin 2025. L'Assemblée (rapport de la
+        # commission des comptes sur l'exercice 2025, p. 17) : « 1 926
+        # pensionnés » anciens députés, et « 1 445 matricules (dont 1 145
+        # fonctionnaires et 300 ayants droit) » pour son personnel. Le Sénat
+        # (rapport sur ses comptes de 2025, r25-628) : 746 sénateurs
+        # pensionnés, 1 258 personnels retraités. Aucun ne dit ses cotisants.
+        "deputes": ("ASSEMBLEE_NATIONALE", {2025: (None, 1_926)}),
+        "senateurs": ("SENAT", {2025: (None, 746)}),
+        "personnel_assemblee_nationale": ("ASSEMBLEE_NATIONALE", {2025: (None, 1_145 + 300)}),
+        "personnel_senat": ("SENAT", {2025: (None, 1_258)}),
     }
     assert {r.ident for r in PROPRES} == set(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1194,7 +1204,8 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
         fiche = _texte(_fiche(corps, r.ident)).replace("\u00a0", " ").replace("\u202f", " ")
         for rang in range(1, 8):
             assert f'<span>{rang}</span>' in _fiche(corps, r.ident), (r.ident, rang)
-        assert ("rapport d'activité" in fiche or "Sénat" in fiche or "COSR" in fiche
+        assert ("rapport d'activité" in fiche or "Sénat" in fiche
+                or "comptes de l'Assemblée nationale" in fiche or "COSR" in fiche
                 or "projet annuel de performances" in fiche
                 or "gouvernement de la Nouvelle-Calédonie" in fiche
                 or "IEOM" in fiche), r.ident
@@ -1544,10 +1555,48 @@ def test_le_personnel_de_la_canssm_est_compte_par_la_caisse_des_depots(caisses):
     assert c["demographie"]["annees"] == [2018, 2019, 2020, 2021]
 
 
-def test_les_parlementaires_sont_comptes_par_leurs_assemblees(caisses):
-    c = caisses["assemblees_parlementaires"]
-    assert (c["cotisants"], c["retraites"], c["annee"]) == (None, 2_672, 2025)
-    assert c["source"] == "ASSEMBLEES"
+def test_chaque_assemblee_a_deux_regimes_l_un_pour_ses_elus_l_autre_pour_son_personnel():
+    # Gilles, 23 décembre 2026 : « Il y avait un problème entre les députés et
+    # sénateurs ». Un régime est un ensemble de règles pour une population
+    # (docs/definitions.md) : chaque caisse a son règlement et ses comptes, et
+    # l'annexe 1 du PLFSS 2024 les nomme (p. 16, note 1) « les régimes des membres
+    # et des fonctionnaires des assemblées parlementaires ».
+    lignes = {ligne.code: ligne for ligne in charger_inventaire(DONNEES)}
+    regimes = {b["regime"]: b for b in bulles(DONNEES).values()}
+    codes = ("assemblees_parlementaires", "senateurs", "personnel_assemblee_nationale",
+             "personnel_senat")
+    assert [regimes[code].get("role") for code in codes] == [None] * 4
+    assert len({lignes[code].gestionnaires for code in codes}) == 4
+    assert "sénateur" not in lignes["assemblees_parlementaires"].nom
+    assert lignes["assemblees_parlementaires"].statuts == ("parlementaire",)
+    assert lignes["senateurs"].statuts == ("senateur",)
+
+
+def test_la_fiche_des_senateurs_dit_que_leur_reglement_n_est_pas_publie():
+    # Le Sénat n'en publie que des extraits : la fiche applique les règles des
+    # députés, le dit, et donne ce que le Sénat a dit payer.
+    simulateur = bulles(DONNEES)["senateurs"]["simulateur"]
+    assert "n'est pas publié" in simulateur and "députés" in simulateur
+
+
+#: Les fiches qui réunissent plusieurs petits régimes, faute de comptes à part
+#: (note de décision 0010, 3) : chacune dit lesquels.
+REUNISSENT = {
+    "ports_autonomes_titulaires", "elus_pacifique", "caisses_locales_alsace_moselle",
+    "fonctionnaires_algerie_maroc_tunisie", "regies_ferroviaires_outre_mer",
+    "cantonniers_etat", "elus_locaux_avant_1992"}
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_une_fiche_qui_reunit_plusieurs_regimes_dit_lesquels():
+    lues = bulles(DONNEES)
+    assert {b["regime"] for b in lues.values() if b.get("reunit")} == REUNISSENT
+    _, corps = rendre("/regimes")
+    for ident, bulle in lues.items():
+        fiche = _une_ligne(_fiche(corps, ident).split("Qui paie pour qui")[0])
+        assert ("Réunit plusieurs régimes" in fiche) == bool(bulle.get("reunit")), ident
+    tete = _une_ligne(corps[:corps.index('class="carte-des-caisses"')])
+    assert "7 fiches réunissent plusieurs petits régimes" in tete
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1555,8 +1604,8 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     _, corps = rendre("/regimes")
     net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     tous = (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE, "canssm_personnel",
-            "assemblees_parlementaires")
-    assert len(tous) == 19
+            *DES_ASSEMBLEES)
+    assert len(tous) == 22
     for ident in tous:
         brut = _fiche(corps, ident)
         fiche = net(brut)
@@ -1570,10 +1619,15 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     canssm = net(_fiche(corps, "canssm_personnel"))
     assert "72 cotisants, 568 pensions observées en 2021" in canssm
     assert "cotisant pour 7,9 pensions" in canssm and "Caisse des dépôts" in canssm
-    # Les parlementaires, fin 2025 : 2 672 pensionnés, pour 925 sièges.
-    elus = net(_fiche(corps, "assemblees_parlementaires"))
-    assert "2 672 pensionnés observés en 2025" in elus
-    assert "1 926" in elus and "746" in elus and "577 députés" in elus
+    # Les caisses des assemblées, fin 2025, chacune pour elle.
+    for ident, attendus in {
+            "deputes": ("1 926 pensionnés observés en 2025", "577 députés"),
+            "senateurs": ("746 pensionnés observés en 2025", "348 sénateurs"),
+            "personnel_assemblee_nationale": ("1 445 pensionnés observés en 2025", "300"),
+            "personnel_senat": ("1 258 pensionnés observés en 2025", "1 096")}.items():
+        fiche = net(_fiche(corps, ident))
+        for attendu in attendus:
+            assert attendu in fiche, (ident, attendu)
     # Les micro-entrepreneurs : 2,914 millions inscrits fin 2024 (Urssaf).
     assert "2,9 millions" in net(_fiche(corps, "micro_entrepreneurs"))
     assert _autres(corps) == ""

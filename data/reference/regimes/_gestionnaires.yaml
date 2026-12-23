@@ -224,10 +224,21 @@ gestionnaires:
   # ---------------------------------------------------------------------------
   # Assemblées et élus
   # ---------------------------------------------------------------------------
-  caisses_des_assemblees:
-    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
-    nom: Les caisses de pensions de l'Assemblée nationale et du Sénat
-    collectif: true
+  # Quatre caisses, chacune à son règlement et à ses comptes (rapports sur les
+  # comptes de 2025 : Assemblée, p. 16 à 18 ; Sénat, n° 628, p. 99) ; un seul
+  # organisme les réunissait jusqu'au 23 décembre 2026.
+  caisse_deputes:
+    creation: {annee: 1904, texte: "Résolution du 23 décembre 1904, que cite l'article 1er du règlement de la caisse"}
+    nom: Caisse de pensions des députés et des anciens députés
+  caisse_senateurs:
+    creation: {annee: 1905, texte: "Résolution du Sénat du 28 janvier 1905, que vise la proposition de résolution n° 372 (2022-2023)"}
+    nom: Caisse des retraites des anciens sénateurs
+  caisse_personnel_assemblee_nationale:
+    dates_de_ses_regimes: "Le texte qui la crée n'est pas au dépôt : le Journal officiel ne porte que les arrêtés qui modifient son règlement"
+    nom: Caisse des retraites et de sécurité sociale du personnel de l'Assemblée nationale
+  caisse_personnel_senat:
+    creation: {annee: 1905, texte: "Rapport du Sénat n° 628 (2025-2026) sur ses comptes de 2025, p. 99 : ses caisses de retraites constituées en 1905"}
+    nom: Caisse des retraites du personnel du Sénat
   caisse_cese:
     creation: {annee: 1957, texte: "Loi n° 57-761 du 10 juillet 1957, qui habilite le Conseil économique à instituer sa caisse de retraite, et décret n° 59-601 du 5 mai 1959"}
     nom: Caisse de retraite des anciens membres du Conseil économique, social et environnemental

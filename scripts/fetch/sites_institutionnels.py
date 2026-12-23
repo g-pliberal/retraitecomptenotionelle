@@ -35,7 +35,7 @@ DOCUMENTS = [
      "21, 21 ter et arrêté des Questeurs n° 15-043 (fiche assemblees_parlementaires)"),
     ("senat_protection_sociale.html",
      "https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/la-protection-sociale-des-senateurs.html",
-     "62 à 64 ans et 43 annuités, Bureau du 12 juillet 2023 (note de la même fiche)"),
+     "62 à 64 ans et 43 annuités, Bureau du 12 juillet 2023 (fiche senateurs)"),
     ("cese_reglement_2025.pdf",
      "https://www.lecese.fr/sites/default/files/documents/REGLEMENT-Caisse-de-retraites-1erjanvier2025.pdf",
      "règlement de la caisse de retraites des membres du CESE : art. 4, 7, 17 (fiche cese_membres)"),

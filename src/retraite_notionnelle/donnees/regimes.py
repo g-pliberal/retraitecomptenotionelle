@@ -2265,7 +2265,7 @@ CHAMPS_DE_L_INVENTAIRE = ("section", "rang", "nom", "gestionnaire",
 #: Qui elle couvre est la ``population`` du régime ; ses textes, ceux de la ligne
 #: d'inventaire qui portent ``fiche``.
 CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "raison_de_la_famille",
-                       "role", "court", "nom", "gere_par",
+                       "role", "court", "nom", "gere_par", "reunit",
                        "mode", "droits", "calcul", "argent", "reserves",
                        "cotisants_manquent", "effectifs_manquent", "decide", "fait",
                        "sans_rapport", "simulateur", "exemple", "chiffres", "relue")

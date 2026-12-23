@@ -5854,7 +5854,7 @@ routages corrigés, deux complémentaires lues.**
   schéma des régimes le dit. Le `manque` des assemblées nomme deux compléments internes
   qu'il ne porte pas : le « système de retraite complémentaire facultatif »
   des députés, supprimé au 1er janvier 2018, et le régime par points des
-  sénateurs, que seule une page de la-retraite-en-clair.fr décrit.
+  sénateurs, qui ont leur propre fiche depuis le 23 décembre 2026.
 - **Deux routages du scénario 1 corrigés, chacun avec sa fiche.** Le RAFP
   n'est ouvert qu'aux fonctionnaires civils, aux magistrats et aux militaires
   (loi n° 2003-775, article 76, II ; page « Actif » de l'ERAFP) : le routage le
@@ -8468,14 +8468,16 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 23 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 89 fiches, écrites dans le bloc `caisse` de chaque régime :
-58 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role`. Chacune
-nomme l'organisme qui la gère, et suit la famille de son statut, sauf raison
-écrite. En tête, le dernier effectif observé, avec son année et ses sources ;
-le COR ne dessine que les courbes. Lire `docs/definitions.md` avant d'ajouter
-une fiche ou un chiffre : la mise à jour de fin novembre y est. Le nom de
-chaque régime se lit à côté de son disque. Reste, dans l'ordre : compléter les
-séries des fiches à une seule année ; ajouter la pension moyenne. Notes :
+(`regimes/`) a 92 fiches, écrites dans le bloc `caisse` de chaque régime :
+61 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role`. Députés,
+sénateurs et personnel de chaque assemblée ont chacun la leur ; sept fiches
+réunissent plusieurs petits régimes et le disent (`reunit`). En tête, le
+dernier effectif observé, avec son année et ses sources. Lire
+`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
+l'ordre : compléter les séries des fiches à une seule année ; ajouter la
+pension moyenne ; obtenir le règlement de la caisse des sénateurs, dont la
+pension simulée est environ la moitié de la vraie. Notes :
+`193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
 `193/2026-12-22-le-nom-le-compte-et-les-familles.md`,
 `193/2026-12-22-les-chiffres-observes-en-tete.md`,
 `193/2026-12-22-les-bulles-lisibles.md`.

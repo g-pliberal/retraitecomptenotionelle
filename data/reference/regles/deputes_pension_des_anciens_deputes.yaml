@@ -185,8 +185,7 @@ approximations:
     députée, ni la majoration d'annuités pour un enfant invalide, ni l'arrondi au
     trimestre supérieur de toute fraction de trimestre, ni le plafond de la pension
     majorée à l'indemnité, ni la retenue sur l'allocation de retour à l'emploi depuis
-    2022 ne sont portés ; les sénateurs suivent la même fiche faute d'un règlement
-    publié.
+    2022 ne sont portés.
   effet: non mesuré ; quelques trimestres pour les députées mères pendant leur mandat
 sources:
   lu_le: 2026-10-14
@@ -201,8 +200,7 @@ sources:
     Lire le règlement de la Caisse des retraites et de sécurité sociale du personnel de
     l'Assemblée nationale (articles 10, 11, 28, 31 et 38 cités par les arrêtés du Bureau
     n° 35/XVI et 50/XVII, JORFARTI000047879565 et JORFARTI000054113947), que le dépôt ne
-    tient pas, et chercher ceux du Sénat, dont le Journal officiel ne publie que l'ordre
-    du jour du Bureau (4 juillet 2023, 15 octobre 2024).
+    tient pas : un régime à part, `regimes/personnel_assemblee_nationale.yaml`.
   lectures:
   - type: autre
     reference: >-
@@ -245,7 +243,11 @@ historique:
   4°), portée depuis 2018 : le taux de la fiche de régime est trois fois la retenue,
   part salariale 1/3. La pension ne change pas ; le compte notionnel d'un député reçoit
   32 406 € au lieu de 10 802 € pour 2021. Avant 2018, le montant n'est pas lu.
+- >-
+  2026-12-23 — les sénateurs quittent la fiche : ils ont leur caisse, leur règlement, et
+  désormais leur régime (`senateurs`) et leur fiche
+  (`senateurs_pension_des_anciens_senateurs`). Aucun chiffre ne change.
 effet: >-
-  Les anciens députés et, par assimilation, les anciens sénateurs : leur pension est
+  Les anciens députés : leur pension est
   simulée au droit lu ; leur cotisation porte, depuis 2018, la part de l'Assemblée,
   le double de leur retenue.

@@ -1,0 +1,129 @@
+schema_version: 1
+id: senateurs_pension_des_anciens_senateurs
+intitule: >-
+  L'ancien sénateur reçoit de la caisse des retraites des anciens sénateurs une pension
+  de base en annuités et, depuis le 1er octobre 2011, une pension complémentaire en
+  points. Le règlement n'est pas publié : le modèle lui applique, par défaut, les règles
+  de la caisse des députés — l'âge et la durée de la génération, la valeur de l'annuité,
+  la retenue et le double qu'y ajoute l'assemblée —, et ne porte pas les points.
+domaine: duree
+regimes: [senateurs]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- les mandats de sénateur, au trimestre
+- l'indemnité parlementaire de chaque période
+- la date de naissance, qui fait l'âge et l'année de la valeur de l'annuité
+ecrit:
+- la pension de l'ancien sénateur et sa majoration pour enfants
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: regles_des_deputes
+  statut: supposee
+  hypothese: >-
+    les règles de la caisse des députés (fiche deputes_pension_des_anciens_deputes)
+    valent pour les sénateurs : le Sénat dit son régime « régi par des règles analogues à
+    celles qui sont appliquées en matière de retraite aux fonctionnaires de l'État », et
+    son Bureau a transposé le 12 juillet 2023 les mêmes 64 ans et 43 annuités
+  fiabilite: estimee
+  textes:
+  - id: JORFARTI000047782526
+    reference: ordre du jour du Bureau du Sénat du 12 juillet 2023, le seul que publie le Journal officiel
+    publie_le: 2023-07-04
+  textes_cherches: >-
+    Cherché le 23 décembre 2026 : l'index du Journal officiel n'a que l'ordre du jour du
+    Bureau du Sénat (JORFARTI000047782526, JORFARTI000050343536, JORFARTI000050363882) ;
+    senat.fr publie des comptes rendus du Bureau, une page de présentation et le rapport
+    annuel sur les comptes, jamais le règlement ; celui du régime par points,
+    l'arrêté de Questure n° 2010-1329 du 15 décembre 2010, a été refusé à Sauvegarde
+    retraites (étude n° 55, janvier 2017).
+  bornes:
+    liquidation.date_effet: [null, null]
+  contenu:
+    calcul: >-
+      celui des députés : 84,4 % de l'indemnité pour la durée maximale de la génération,
+      40 à 43 annuités, sans décote ni surcote
+    publie_par_le_senat: >-
+      réforme de 2010 : ouverture portée de 60 à 62 ans, 41 annuités puis 41,5 au 1er
+      juillet 2013, retenue de 9,46 % au 1er janvier 2010, double cotisation remplacée au
+      1er octobre 2011 par un régime complémentaire par points, réversion ramenée de 66 à
+      60 % à partir de 2014 (communiqué du 15 décembre 2010) ; réforme de 2023 : 64 ans et
+      43 annuités (Bureau du 12 juillet 2023)
+  exemples: aucun trouvé
+approximations:
+- ecart: >-
+    la valeur de l'annuité et son assiette sont celles des députés, 2,11 à 1,96 % des
+    sommes soumises à retenue ; au Sénat, 2,94 % de la seule indemnité de base, d'après le
+    relevé d'un sénateur parti en 2008, que ses services disaient encore juste en décembre
+    2016 (Sauvegarde retraites, étude n° 55), et un régime complémentaire par points s'y ajoute, cotisé
+    presque autant que la base (2,19 millions d'euros contre 2,38 en 2025), que le modèle
+    ne porte pas
+  effet: >-
+    la pension simulée est trop basse : un mandat de six ans donnait environ 2 200 euros
+    nets par mois, 1 800 pour les élus de septembre 2023 et après (Public Sénat, 12
+    juillet 2023) ; le modèle sert environ la moitié de ces 1 800 euros
+- ecart: >-
+    la retenue est celle des députés, 7,85 % jusqu'en 2015 ; celle du Sénat était de 9,46
+    % au 1er janvier 2010 (son communiqué du 15 décembre 2010), puis de 9,83 % de
+    l'indemnité de base (étude n° 55)
+  effet: sur le compte notionnel des sénateurs, non sur leur pension
+- ecart: >-
+    la suspension de 2026, que l'Assemblée a transposée par l'arrêté du Bureau n° 49/XVII du
+    13 mai 2026, est appliquée aux sénateurs sans qu'aucun texte lu ne le dise
+  effet: un ou deux trimestres d'âge de moins, pour les générations 1964 à 1968
+- ecart: >-
+    la part du Sénat est tenue pour le double de la retenue depuis 2018, et absente
+    avant, comme à l'Assemblée ; l'iFRAP donne bien le double pour la part de base, et une fois
+    et demie pour les points, ce que les comptes de 2025 confirment (8,50 millions
+    d'euros du Sénat pour 4,83 des sénateurs) ; avant 2018, elle manque
+  effet: sur le compte notionnel des sénateurs, non sur leur pension
+- ecart: >-
+    ni le plafond de la pension à l'indemnité, ni la baisse de 20 % des droits acquis
+    depuis la réforme de 2023, ni la réversion de 60 % ne sont portés
+  effet: non mesuré ; aucune réversion n'est servie, comme pour les députés
+sources:
+  lu_le: 2026-12-23
+  prochaine_relecture: 2027-12-23
+  a_relire:
+  - >-
+    Le règlement de la caisse, à demander aux Questeurs du Sénat : la valeur de
+    l'annuité, l'assiette, la valeur du point et son prix d'achat.
+  lectures:
+  - type: autre
+    reference: "Sénat, « La protection sociale des sénateurs », page du site, à jour au 30 mars 2026"
+    date: 2026-12-23
+  - type: autre
+    reference: "Sénat, communiqué du 15 décembre 2010 sur la réforme de son régime de retraite"
+    url: https://www.senat.fr/presse/cp20101215b.html
+    date: 2026-12-23
+  - type: autre
+    reference: "Sénat, compte rendu de la réunion du Bureau du 12 juillet 2023"
+    url: https://www.senat.fr/fileadmin/cru-1746021083/Organisation_interne/Bureau/Comptes_rendus/2023/04_CR_Bureau_120723.pdf
+    date: 2026-12-23
+  - type: autre
+    reference: "Sénat, rapport n° 628 (2025-2026) sur ses comptes de 2025, p. 99 à 104"
+    url: https://www.senat.fr/rap/r25-628/r25-6281.pdf
+    date: 2026-12-23
+  - type: autre
+    reference: "Sauvegarde retraites, étude n° 55, janvier 2017, sur la retraite des sénateurs"
+    url: https://www.sauvegarde-retraites.org/docs/Etude%2055%20senateurs.pdf
+    date: 2026-12-23
+code:
+  moteur: >-
+    une fiche de régime en annuités, copie des paramètres des députés (`age_table` et
+    `duree_requise_calendrier: assemblee_nationale`)
+  javascript: >-
+    moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime
+  parametres: >-
+    regimes/senateurs.yaml : taux_plein, duree_requise_trimestres,
+    taux_cotisation_retraite, part_salariale
+  tests: tests/test_regimes_des_elus.py
+historique:
+- >-
+  2026-12-23 — les sénateurs ont leur régime : ils étaient assimilés dans la fiche des
+  députés. La pension simulée ne change pas.
+effet: >-
+  Les anciens sénateurs, dont la pension simulée est celle d'un député au même mandat.

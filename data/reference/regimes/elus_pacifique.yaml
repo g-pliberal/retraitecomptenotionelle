@@ -46,6 +46,9 @@ caisse:
   court: Élus du Pacifique
   nom: Les retraites des élus de Polynésie française et de Nouvelle-Calédonie
   gere_par: les assemblées polynésienne et calédonienne, et leurs assureurs
+  reunit: >-
+    ceux de l'assemblée de la Polynésie française, du congrès et des provinces
+    de la Nouvelle-Calédonie
   mode: annuités
   droits: Ceux que chaque assemblée fixe pour ses membres, par délibération.
   calcul: >-

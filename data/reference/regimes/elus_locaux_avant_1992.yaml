@@ -46,6 +46,8 @@ caisse:
   role: ferme
   court: Élus locaux, avant 1992
   nom: Les régimes par rente des élus locaux d'avant 1992
+  reunit: >-
+    un par collectivité qui en avait créé un pour ses élus
   mode: rentes
   droits: Des rentes acquises jusqu'en 1992, figées depuis.
   calcul: >-
