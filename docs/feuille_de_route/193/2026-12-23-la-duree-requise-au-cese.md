@@ -22,6 +22,11 @@ pension du CESE ne s'ouvrant qu'en novembre 2026.
 La fiche `cese_membres` lit désormais la durée de la génération ; les 142 à 165
 trimestres ne restent que dans `duree_requise_des_annuites`.
 
+Le renvoi ne commence qu'au 1er avril 1983, jour depuis lequel vaut le texte qu'il cite :
+le premier envoi le posait dès 1957, et la propriété Z3
+`renvoi.cese_membres.duree_requise_par_generation` l'a refusé. Avant, 150 trimestres,
+sans changement de montant.
+
 **À voir ailleurs.** Le moteur oppose à la CNAVPL, à la CIPAV, à la CNBF et à la MSA la
 plus longue durée des régimes en annuités de la carrière, non la leur (`references`,
 `moteur/js/droit/ouvrir.js`) : un libéral passé par un régime spécial dont la durée est

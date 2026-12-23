@@ -50,15 +50,15 @@ structure:
 # général, qui ne vise pas la caisse ; il n'en est aucun qui dise sa durée.
 liquidation:
   - du: 1957-01-01
-    au: 2005-01-01
+    au: 1983-04-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
-    duree_requise_par_generation: duree_requise_par_generation
-    textes:
-      duree_requise_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
+    # Les 150 trimestres du régime général : avant le 1er avril 1983, aucun texte ne lit
+    # la durée à la génération, et sans valeur le moteur en opposerait 160.
+    duree_requise_trimestres: 150
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -89,6 +89,25 @@ liquidation:
       31/8/2004 » (art. 17), soit 4,35 % de la rémunération par annuité,
       35,5 annuités pour le maximum ; retenue 3,42 × 7,85 % / 2,06 = 26,85
       %.
+  - du: 1983-04-01
+    au: 2005-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 62
+    age_taux_plein_par_generation: age_annulation_decote
+    annuites_au_taux_de_leur_annee: cese_pension_des_membres
+    duree_requise_par_generation: duree_requise_par_generation
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
+    taux_plein: 0.7500
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      Mêmes règles qu'à la période précédente, la durée requise se lisant à la
+      génération depuis le 1er avril 1983. La période de 1957 à 2005, coupée à cette
+      date, répète ses deux âges de repli : le régime en compte quatorze, non douze.
   - du: 2005-01-01
     au: 2011-01-01
     age_ouverture: 62

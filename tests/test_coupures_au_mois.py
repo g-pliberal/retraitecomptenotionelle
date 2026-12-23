@@ -190,6 +190,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # 1947 : sa table au 1er juillet 1955, la fin de
                        # l'ajournement au 1er juillet 1956
                        "agirc",
+                       # durée requise lue à la génération, au 1er avril 1983 :
+                       # le jour du texte cité (ordonnance n° 82-270)
+                       "cese_membres",
                        # délibération n° 300 du 17 juin 1961, service des
                        # prestations au 1er septembre 1961 (article 48) ;
                        # délibération n° 74 du 22 mai 1985, en vigueur le
