@@ -27,10 +27,7 @@ moteur ne change pas : le mécanisme est celui de la caisse du CESE
 Restent hors du calcul la réversion de 60 % et la part du Sénat d'avant 2012,
 lue pour 2008 seulement.
 
-**À voir ailleurs.** La durée requise de la période sert aussi de durée du taux
-plein aux autres régimes d'une carrière sans régime aligné. Au CESE, ses 142 à
-165 trimestres, qui ne font que compter les annuités, la remplacent donc
-peut-être à tort pour un libéral : la relecture l'a trouvé pour les sénateurs,
-ce n'est pas vérifié pour le CESE.
+La caisse du CESE avait le même défaut de durée requise que la relecture a trouvé ici :
+`2026-12-23-la-duree-requise-au-cese.md`.
 
 Tests : `tests/test_regimes_des_elus.py`.

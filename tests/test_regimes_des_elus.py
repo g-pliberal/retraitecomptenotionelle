@@ -216,6 +216,47 @@ def _majoration_du_cese(s, debut, fin):
     return pension, majoration
 
 
+def test_le_mandat_au_cese_ne_change_pas_la_duree_du_taux_plein_des_autres_regimes(simulateur):
+    # Né en 1970 : 172 trimestres (L. 161-17-3 CSS). Le règlement du CESE ne fixe aucune
+    # durée du taux plein : ses 142 à 165 trimestres ne font que mesurer l'annuité (75 %
+    # à 1,82 % l'une, article 17). Un libéral de 24 à 64 ans a 160 trimestres : il lui en
+    # manque 12, soit 15 % d'abattement à 1,25 % l'un (R. 643-7), et non 5.
+    def resultat(statut):
+        c = Carriere.depuis_parcours(
+            annee_naissance=1970, sexe="H", mois_naissance=1, age_liquidation=64.0,
+            macro=simulateur.macro,
+            metiers=[Metier("profession_liberale", 24.0, 2.0), Metier(statut, 47.0, 2.5),
+                     Metier("profession_liberale", 53.0, 2.0)])
+        return simulateur.scenario_actuel.calculer(c)
+
+    def autres(r):
+        return {p.regime: p.montant for p in r.pensions_par_regime
+                if p.regime not in ("cese_membres", "assemblees_parlementaires")}
+
+    cese, depute = resultat("membre_cese"), resultat("parlementaire")
+    assert cese.trimestres_requis == 172
+    assert "cnavpl" in autres(cese)
+    assert autres(cese) == pytest.approx(autres(depute))
+
+
+def test_le_mandat_au_cese_n_ouvre_pas_une_carriere_longue_que_la_generation_refuse(simulateur):
+    # Né en 1964, entré à dix-neuf ans, parti à soixante ans et demi avec 166 trimestres :
+    # sa génération en doit davantage (L. 161-17-3). Les 165 du CESE lui ouvraient un
+    # départ en carrière longue, et l'Agirc-Arrco servie sans abattement.
+    def complementaires(statut):
+        c = Carriere.depuis_parcours(
+            annee_naissance=1964, sexe="H", mois_naissance=1, age_liquidation=60.5,
+            macro=simulateur.macro,
+            metiers=[Metier("salarie_prive_non_cadre", 19.0, 2.0), Metier(statut, 45.0, 2.5),
+                     Metier("salarie_prive_non_cadre", 51.0, 2.0)])
+        return {p.regime: p.montant for p in simulateur.scenario_actuel.calculer(c)
+                .pensions_par_regime if p.regime.startswith(("agirc", "arrco"))}
+
+    cese = complementaires("membre_cese")
+    assert "agirc_arrco" in cese
+    assert cese == pytest.approx(complementaires("parlementaire"))
+
+
 def test_la_pension_normale_du_cese_est_majoree_de_dix_pour_cent_pour_trois_enfants(simulateur):
     # Règlement de la caisse du CESE au 1er janvier 2025, article 18 : « Les pensions
     # normales et les pensions de réversion sont majorées de 10 % pour trois enfants,

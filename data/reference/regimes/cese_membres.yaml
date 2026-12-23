@@ -42,6 +42,12 @@ inventaire:
     un taux plein de 154,5 % de l'indemnité.
 structure:
   type_calcul: annuites
+# LA DURÉE REQUISE EST CELLE DE LA GÉNÉRATION : le règlement n'en fixe aucune, et les 142
+# à 165 trimestres où ses pourcentages atteignent les trois quarts (article 17) ne font
+# que peser l'annuité, dans `duree_requise_des_annuites`. Écrits ici jusqu'au 23 décembre
+# 2026, ils devenaient la durée du taux plein des autres régimes de la carrière : 165
+# trimestres au lieu de 172 pour un libéral né en 1970. Le texte cité est celui du régime
+# général, qui ne vise pas la caisse ; il n'en est aucun qui dise sa durée.
 liquidation:
   - du: 1957-01-01
     au: 2005-01-01
@@ -50,7 +56,9 @@ liquidation:
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
-    duree_requise_trimestres: 142
+    duree_requise_par_generation: duree_requise_par_generation
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -88,7 +96,7 @@ liquidation:
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
-    duree_requise_trimestres: 149
+    duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -125,7 +133,7 @@ liquidation:
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
-    duree_requise_trimestres: 154
+    duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -162,7 +170,7 @@ liquidation:
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
-    duree_requise_trimestres: 158
+    duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -198,7 +206,7 @@ liquidation:
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
-    duree_requise_trimestres: 162
+    duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -244,7 +252,7 @@ liquidation:
       en_deca_de_trimestres: 20
       reduite_des_l_annee: 2016
       coefficient: 0.5
-    duree_requise_trimestres: 165
+    duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
@@ -562,7 +570,7 @@ cotisation:
       2023, portés au régime général et à
       l'Ircantec par le routage.
 caisse:
-  relue: {le: 2026-12-23, regle: "9d2d9536d23d"}
+  relue: {le: 2026-12-23, regle: "56d39899ddbf"}
   ident: cese_membres
   rang: 488
   famille: elus

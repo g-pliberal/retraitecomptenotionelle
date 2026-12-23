@@ -8477,6 +8477,7 @@ dernier effectif observé, avec son année et ses sources. Lire
 l'ordre : compléter les séries des fiches à une seule année ; ajouter la
 pension moyenne ; obtenir le règlement de la caisse des sénateurs, dont la
 pension est estimée d'après les montants publiés. Notes :
+`193/2026-12-23-la-duree-requise-au-cese.md`,
 `193/2026-12-23-la-pension-des-senateurs-estimee.md`,
 `193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
 `193/2026-12-22-le-nom-le-compte-et-les-familles.md`,

@@ -322,14 +322,14 @@ approximations:
     un_quatre_vingt_quinze_pour_cent, un_quatre_vingt_dix_pour_cent,
     un_quatre_vingt_cinq_pour_cent]
   ecart: >-
-    Chaque annuité se liquide au pourcentage de la période de la fiche de régime qui
-    couvre son année (`annuites_au_taux_de_leur_annee`), mais ces périodes sont des
+    Chaque annuité se liquide au pourcentage de la ligne de cotisation du régime qui
+    couvre son année (`annuites_au_taux_de_leur_annee`), mais ces lignes sont des
     années civiles — 1957-2004, 2005-2010, 2011, 2012, 2013, puis 2014 et suivantes —,
     quand le règlement coupe au 1er septembre 2004 et au 28 octobre de 2010 à 2013 :
     septembre à décembre 2004 se comptent à 2,11 % au lieu de 2,02 %, les deux
     derniers mois de 2010 à 2,02 % au lieu de 1,95 %, et ceux de 2011 à 2013 au
     pourcentage de l'année au lieu du suivant. Le pourcentage se lit par la durée
-    requise de la période, en trimestres entiers, 75 % sur 142, 149, 154, 158, 162 et
+    requise des annuités de la ligne, en trimestres entiers, 75 % sur 142, 149, 154, 158, 162 et
     165 trimestres : 2,113 % au lieu de 2,11 %, 2,013 au lieu de 2,02, 1,948 au lieu
     de 1,95, 1,899 au lieu de 1,90, 1,852 au lieu de 1,85, 1,818 au lieu de 1,82.
   effet: >-
@@ -403,10 +403,11 @@ code:
     `annuites_au_taux_de_leur_annee` : à la caisse du CESE, les trimestres de chaque
     ligne de cotisation pèsent la durée de la liquidation sur la durée requise de leurs
     annuités, un paramètre de cotisation (`duree_requise_des_annuites`, dans
-    droit/liquider.js) : une annuité de 2000 liquidée en 2030 vaut 165/142 trimestres,
-    soit 2,11 % de l'assiette au lieu de 1,82 %, et le maximum de trois quarts borne la
-    somme. Ses données : des périodes en annuités par année civile, au taux plein de 75
-    % atteint en 142 à 165 trimestres, la retenue de 3,42 fois L. 61 divisée par 2,06 ;
+    droit/liquider.js) : une annuité de 2000 pèse la durée de la liquidation sur
+    142 trimestres, soit 2,11 % de l'assiette, une de 2020 la même sur 165, soit 1,82 %,
+    et le maximum de trois quarts borne la somme. Ses données : des périodes en annuités par année civile, au taux plein de 75
+    %, dont la durée requise est celle de la génération (`duree_requise_par_generation`),
+    le règlement n'en fixant aucune, la retenue de 3,42 fois L. 61 divisée par 2,06 ;
     liquider_chaque_regime prend la période de l'année de liquidation,
     annuites_au_taux_de_leur_annee compte chaque année au taux de la sienne ; le statut
     membre_cese route les membres entrés depuis le 1er septembre 2023 au régime général
@@ -419,7 +420,7 @@ code:
     moteur/js/droit/completer.js : completer ; moteur/js/droit/reversion.js :
     reversionDuCese
   parametres: >-
-    regimes/cese_membres.yaml : taux_plein, duree_requise_trimestres,
+    regimes/cese_membres.yaml : taux_plein, duree_requise_par_generation,
     duree_requise_des_annuites, allocation_viagere, taux_cotisation_retraite ; legislation/affiliations.yaml : affiliations.membre_cese
   tests: >-
     tests/temoins/simulations.json, les carrières du statut membre_cese, que le portage
@@ -455,6 +456,11 @@ historique:
   Pour les dates d'effet depuis 2014, seules à porter l'allocation. Membre de 2016 à
   2018, trois enfants : 1 408 € par an deviennent 1 280 €. La réversion, que le moteur
   ne sert pas, inscrite aux écarts. Relu sur Fable 5.2.
+- >-
+  2026-12-23 — la durée requise du régime est celle de la génération : les 142 à 165
+  trimestres qui mesurent l'annuité devenaient la durée du taux plein des autres
+  régimes de la carrière. Né en 1970, libéral de 24 à 64 ans : 172 trimestres au lieu
+  de 165, la CNAVPL sert 10 619 € par an au lieu de 11 712. Relu sur Opus 5.6.
 effet: >-
   Les anciens membres du CESE désignés avant le 1er septembre 2023 : leurs annuités
   d'avant 2014 se liquident désormais à leur pourcentage, aux coupures de l'année
