@@ -339,6 +339,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "5c77747c8f8e"}
   ident: cnieg
   rang: 260
   famille: special
@@ -347,7 +348,7 @@ caisse:
   mode: trimestres
   droits: Des trimestres de service.
   calcul: >-
-    Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
+    Pension = salaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (trimestres ÷ trimestres
     exigés).
   decide: Le gouvernement, par décret.
   fait: >-

@@ -1082,6 +1082,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "ace632f186b0"}
   ident: mines
   rang: 280
   famille: special
@@ -1097,5 +1098,8 @@ caisse:
   fait: >-
     {cotisants} cotisants pour {retraites} retraités en {annee} : les mines ont
     fermé, et d'autres paient ces pensions.
+  simulateur: >-
+    L'allocation versée par l'employeur entre le départ et 60 ans manque, et les
+    employés et agents de maîtrise y ont la complémentaire des ouvriers.
   textes:
     - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981}

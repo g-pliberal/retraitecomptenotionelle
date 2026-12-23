@@ -231,6 +231,7 @@ servi:
       arrière sur les prix. La pension liquidée depuis 2012 n'est pas
       revalorisée ; le modèle la revalorise sur les prix.
 caisse:
+  relue: {le: 2026-12-23, regle: "814b083c7591"}
   ident: asv_sages_femmes
   rang: 433
   famille: independant
@@ -242,11 +243,11 @@ caisse:
     leur complémentaire.
   mode: points
   droits: >-
-    Dix-huit points par an pour un forfait de 780 €, dont 260 € à la charge
+    Dix-huit points par an pour un forfait de 780 €, dont {regle.cotisation.1.cotisation_forfaitaire_euros} € à la charge
     de la sage-femme en 2025, sans part sur le revenu.
   calcul: >-
-    Pension = points × valeur de service, 6,10 € en 2025 pour les points
-    acquis depuis 2006 ; moins 1,25 % par trimestre manquant avant 67 ans.
+    Pension = points × valeur de service, {regle.servi.1.valeur_point_euros} € en 2025 pour les points
+    acquis depuis 2006 ; moins {regle.liquidation.1.decote_par_trimestre} % par trimestre manquant avant {regle.liquidation.1.age_taux_plein} ans.
   argent: >-
     Les cotisations des sages-femmes ; l'assurance maladie paie les deux
     tiers du forfait (guide de la CNAVPL, 2025).
@@ -260,6 +261,10 @@ caisse:
   fait: >-
     Le conventionnement oblige à cotiser, et l'assurance maladie paie les deux
     tiers du forfait.
+  simulateur: >-
+    Avant 2008, la cotisation et la valeur du point sont estimées ; le partage de
+    la cotisation avec l'assurance maladie est celui de 2025, supposé le même
+    chaque année.
   textes:
     - {reference: "décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année", id: LEGIARTI000025077318}
     - {reference: "décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service", id: LEGIARTI000052567982}

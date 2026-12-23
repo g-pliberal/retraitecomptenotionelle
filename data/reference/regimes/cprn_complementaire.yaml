@@ -402,6 +402,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "c8d4159df385"}
   ident: cprn
   rang: 190
   famille: independant
@@ -419,5 +420,8 @@ caisse:
     Son conseil, élu par les notaires, propose les règles ; l'État les
     approuve par arrêté.
   fait: La section B a sa propre ligne dans la liste des régimes.
+  simulateur: >-
+    La cotisation se compte sur le revenu de l'année, et non sur la moyenne de
+    trois années passées. Les règles d'avant 1983 ne sont pas lues.
   textes:
     - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013", id: JORFTEXT000028387437}

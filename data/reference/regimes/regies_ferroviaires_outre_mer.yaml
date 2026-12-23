@@ -31,6 +31,7 @@ inventaire:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "f4c522a66f60"}
   ident: regies_ferroviaires_outre_mer
   rang: 360
   famille: special
@@ -51,6 +52,8 @@ caisse:
   fait: >-
     Ses pensionnés s'éteignent : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}.
+  simulateur: >-
+    Il s'éteint, et son règlement n'est pas publié : plus de carrière à simuler.
   textes:
     - {reference: "décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État", id: JORFTEXT000000332371}
     - {reference: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime", id: LEGIARTI000048701250}

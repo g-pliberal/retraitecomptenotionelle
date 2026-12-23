@@ -217,6 +217,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "5e72c39a26e1"}
   ident: ircec_racl
   rang: 400
   famille: independant
@@ -229,7 +230,7 @@ caisse:
     Les auteurs et compositeurs de musique et les dialoguistes de doublage
     dont les droits Sacem passent le seuil d'affiliation.
   mode: points
-  droits: Des points, achetés par 6,5 % des droits d'auteur de l'année précédente.
+  droits: Des points, achetés par {regle.cotisation.1.taux_cotisation_retraite} % des droits d'auteur de l'année précédente.
   calcul: >-
     Pension = points × valeur du point. En 2026, un point coûte 10,304 € et
     rapporte 0,618 € de pension par an.
@@ -240,6 +241,9 @@ caisse:
   fait: >-
     {cotisants} cotisants en {annee}, {cotisants_premiere_annee} un an plus
     tôt.
+  simulateur: >-
+    Ce que rapporte un point en 2026 est appliqué à toute la carrière, et le
+    revenu minimum pour être affilié est ignoré.
   textes:
     - {reference: "décret n° 61-1304 du 4 décembre 1961, article 1er : le régime", id: LEGIARTI000006781613}
     - {reference: "décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012", id: LEGIARTI000025102783}

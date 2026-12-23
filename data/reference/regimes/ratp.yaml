@@ -31,6 +31,7 @@ inventaire:
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
 caisse:
+  relue: {le: 2026-12-23, regle: "fd07e28a22ae"}
   ident: ratp
   rang: 255
   famille: special
@@ -38,7 +39,7 @@ caisse:
   pour: Les agents embauchés avant septembre 2023.
   mode: trimestres
   droits: Des trimestres de service.
-  calcul: Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres exigés).
+  calcul: Pension = salaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (trimestres ÷ trimestres exigés).
   argent: >-
     Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses
     comptes, et l'État la rembourse.

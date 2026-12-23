@@ -887,6 +887,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "61c3be0d5f80"}
   ident: carcdsf
   rang: 160
   famille: independant
@@ -895,7 +896,7 @@ caisse:
   pour: Chirurgiens-dentistes et sages-femmes libéraux, ces dernières depuis 2009.
   mode: points
   droits: >-
-    Une part fixe, 3 210,60 € en 2026, et une part proportionnelle au revenu
+    Une part fixe, {regle.cotisation.1.cotisation_forfaitaire_euros} € en 2026, et une part proportionnelle au revenu
     achètent des points.
   calcul: Pension annuelle = vos points × la valeur du point.
   decide: >-
@@ -904,6 +905,9 @@ caisse:
   fait: >-
     Selon la caisse, environ la moitié de la pension d'un dentiste, et le
     quart de celle d'une sage-femme.
+  simulateur: >-
+    L'âge de départ d'avant 2007 est celui du régime de base, et une partie des
+    prix et des valeurs du point est estimée, surtout avant 1999.
   textes:
     - {reference: "décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes", id: JORFTEXT000019994840}
     - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", id: JORFTEXT000054435736}

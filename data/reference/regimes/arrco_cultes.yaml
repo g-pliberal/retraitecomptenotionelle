@@ -208,6 +208,7 @@ servi:
     plafond_majoration_enfants: 2367.48
     plafond_majoration_annee: 2025
 caisse:
+  relue: {le: 2026-12-23, regle: "043ae757a635"}
   ident: arrco_cultes
   rang: 22
   famille: special
@@ -237,5 +238,8 @@ caisse:
     pour le reste.
   fait: >-
     Les points sont ceux de tous les salariés ; seule l'assiette est propre.
+  simulateur: >-
+    Il applique à tous le taux de base ; les huit taux plus élevés que certaines
+    collectivités ont choisis n'y sont pas.
   textes:
     - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006", id: LEGIARTI000047452643}

@@ -16991,6 +16991,7 @@ true
 "regime":"arrco_cultes",
 "reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
 "role":"part",
+"simulateur":"Il applique à tous le taux de base ; les huit taux plus élevés que certaines collectivités ont choisis n'y sont pas.",
 "textes":[["code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006","LEGIARTI000047452643"]]
 },
 "assemblee_union_francaise":{
@@ -17008,6 +17009,7 @@ true
 "rang":491,
 "regime":"assemblee_union_francaise",
 "role":"ferme",
+"simulateur":"L'assemblée a disparu en 1958 : plus personne n'y a acquis de droits depuis.",
 "textes":[["loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée","JORFTEXT000000313963"]]
 },
 "assemblees_parlementaires":{
@@ -17025,6 +17027,7 @@ true
 "pour":"Les députés et les sénateurs, chacun à la caisse de son assemblée.",
 "rang":377,
 "regime":"assemblees_parlementaires",
+"simulateur":"Il suit le règlement des députés, et l'applique aux sénateurs, dont le règlement n'est pas publié. Leurs retraites complémentaires et la cotisation de l'Assemblée d'avant 2018 manquent.",
 "textes":[["règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018","JORFARTI000036376107"]]
 },
 "asv_auxiliaires_medicaux":{
@@ -17042,6 +17045,7 @@ true
 "pour":"Les infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux conventionnés, en plus de leur base et de leur complémentaire.",
 "rang":431,
 "regime":"asv_auxiliaires_medicaux",
+"simulateur":"Avant 2008, la cotisation et la valeur du point sont estimées ; le partage de la cotisation avec l'assurance maladie est celui de 2025, supposé le même chaque année.",
 "textes":[["décret n° 75-891 du 23 septembre 1975 : le régime rendu obligatoire","LEGITEXT000006062390"],["décret n° 2008-1044 du 10 octobre 2008 : forfait, ajustement, points","LEGIARTI000019600602"]]
 },
 "asv_chirurgiens_dentistes":{
@@ -17059,6 +17063,7 @@ true
 "pour":"Les chirurgiens-dentistes libéraux conventionnés, en plus de leur base et de leur complémentaire.",
 "rang":432,
 "regime":"asv_chirurgiens_dentistes",
+"simulateur":"La cotisation d'avant 2007 et la valeur du point d'avant 1995 sont estimées ; le partage de la cotisation avec l'assurance maladie est celui de 2025, supposé le même chaque année.",
 "textes":[["décret n° 78-283 du 28 février 1978 : le régime rendu obligatoire","LEGITEXT000006062837"],["décret n° 2007-458 du 25 mars 2007 : forfait, ajustement, valeur de service","LEGIARTI000006261863"]]
 },
 "asv_conventionnes":{
@@ -17075,6 +17080,7 @@ true
 "pour":"Les médecins libéraux conventionnés, en secteur 1 et en secteur 2, en plus de leur base et de leur complémentaire.",
 "rang":430,
 "regime":"asv_conventionnes",
+"simulateur":"Une partie des cotisations d'avant 2012 et de 2017 à 2024 est estimée.",
 "textes":[["décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation","LEGIARTI000054168410"]]
 },
 "asv_directeurs_laboratoire":{
@@ -17092,6 +17098,7 @@ true
 "pour":"Les pharmaciens biologistes libéraux qui dirigent un laboratoire d'analyses conventionné, en plus de leur base et de leur complémentaire.",
 "rang":434,
 "regime":"asv_directeurs_laboratoire",
+"simulateur":"Avant 2007, la cotisation et la valeur du point sont estimées ; le partage de la cotisation avec l'assurance maladie est celui de 2025, supposé le même chaque année.",
 "textes":[["décret n° 81-1046 du 24 novembre 1981 : le régime des directeurs de laboratoire","LEGITEXT000006063390"],["décret n° 2007-597 du 24 avril 2007 : forfait, ajustement, valeur de service","LEGIARTI000046813870"]]
 },
 "asv_sages_femmes":{
@@ -17109,6 +17116,7 @@ true
 "pour":"Les sages-femmes libérales conventionnées, en plus de leur base et de leur complémentaire.",
 "rang":433,
 "regime":"asv_sages_femmes",
+"simulateur":"Avant 2008, la cotisation et la valeur du point sont estimées ; le partage de la cotisation avec l'assurance maladie est celui de 2025, supposé le même chaque année.",
 "textes":[["décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année","LEGIARTI000025077318"],["décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service","LEGIARTI000052567982"]]
 },
 "atc_icna":{
@@ -17127,6 +17135,7 @@ true
 "rang":74,
 "regime":"atc_icna",
 "role":"prestation",
+"simulateur":"Il ne sait pas encore servir une prestation qui s'arrête après quelques années. La pension du contrôleur, elle, est celle d'un fonctionnaire de l'État.",
 "textes":[["loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation","LEGIARTI000053279787"],["décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire","LEGITEXT000033737524"],["décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion","JORFTEXT000000574356"]]
 },
 "banque_de_france":{
@@ -17158,6 +17167,7 @@ true
 "pour":"Les salariés de Nouvelle-Calédonie, du privé et contractuels publics : la Nouvelle-Calédonie a son propre régime, à la place du régime général.",
 "rang":410,
 "regime":"cafat_nouvelle_caledonie",
+"simulateur":"Le plafond est celui de la métropole, le taux de cotisation celui de 2026 pour toute la carrière, et ce que rapportait un point avant 2001 est estimé.",
 "textes":[["loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 22 : la protection sociale est de sa compétence","JORFTEXT000000393606"],["délibération n° 458 du 8 janvier 2009 portant réforme de l'assurance vieillesse, rédaction du 24 février 2022 (congrès, hors JORF)",null]]
 },
 "caisse_francais_etranger":{
@@ -17167,6 +17177,7 @@ true
 "decide":"Le Parlement et le gouvernement, au code de la sécurité sociale.",
 "droits":"Des trimestres du régime général, achetés par une cotisation volontaire que la CFE encaisse.",
 "effectifsManquent":"Source cherchée : les rapports d'activité de la CFE, qui ne comptent plus à part ses adhérents à la vieillesse ; 57 000 en 2014 (IGAS et IGF).",
+"exemple":false,
 "fait":"Une porte d'entrée au régime général, sans pension à part.",
 "famille":"hors_emploi",
 "gerePar":"CFE et Cnav",
@@ -17176,6 +17187,7 @@ true
 "rang":21,
 "regime":"caisse_francais_etranger",
 "role":"renvoi",
+"simulateur":"Les années cotisées depuis l'étranger comptent au régime général, sur le salaire forfaitaire choisi. Les rachats et l'assurance volontaire des non-salariés manquent.",
 "textes":[["code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France","LEGIARTI000047453412"],["loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger","LEGITEXT000006064599"]]
 },
 "caisses_locales_alsace_moselle":{
@@ -17194,6 +17206,7 @@ true
 "rang":76,
 "regime":"caisses_locales_alsace_moselle",
 "role":"ferme",
+"simulateur":"Chaque collectivité avait son règlement, qui n'est pas publié. Celles qui ont rejoint la CNRACL se calculent là.",
 "textes":[["décret n° 2003-1306 du 26 décembre 2003, article 66 : l'affiliation à la CNRACL","LEGIARTI000023414174"],["décret n° 84-104 du 9 février 1984, article 2 : la liste des caisses","LEGIARTI000006766410"]]
 },
 "cancava_avant_1973":{
@@ -17203,6 +17216,7 @@ true
 "decide":"Le gouvernement, par décret ; la Cnav sert depuis 2020.",
 "droits":"Des points, acquis de 1949 à 1972.",
 "effectifsManquent":"Source cherchée : les retraités qui ont des points d'avant 1973, que la Cnav compte avec tous les anciens indépendants.",
+"exemple":{"age":60,"naissance":1950},
 "fait":"Des droits d'avant l'alignement de 1973, servis à côté de la pension.",
 "famille":"independant",
 "mode":"points",
@@ -17227,6 +17241,7 @@ true
 "pour":"Les agents statutaires de la caisse de sécurité sociale des mines, recrutés jusqu'au 30 avril 2005.",
 "rang":376,
 "regime":"canssm_personnel",
+"simulateur":"Les règles d'avant 1993 et la cotisation d'avant 1991 ne sont pas lues : il prend celles des fonctionnaires de l'État.",
 "textes":[["décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel","LEGIARTI000006764858"],["arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés","JORFTEXT000021334669"]]
 },
 "cantonniers_etat":{
@@ -17245,6 +17260,7 @@ true
 "rang":79,
 "regime":"cantonniers_etat",
 "role":"ferme",
+"simulateur":"Il n'en reste que quelques rentes d'avant la Sécurité sociale : plus de carrière à simuler.",
 "textes":[["décret du 22 février 1896 : la retraite des cantonniers de l'État","JORFTEXT000000848515"],["décret n° 93-426 du 18 mars 1993, article 2 : les fonds spéciaux","LEGIARTI000006928885"]]
 },
 "carcdsf":{
@@ -17259,6 +17275,7 @@ true
 "pour":"Chirurgiens-dentistes et sages-femmes libéraux, ces dernières depuis 2009.",
 "rang":160,
 "regime":"carcdsf_complementaire",
+"simulateur":"L'âge de départ d'avant 2007 est celui du régime de base, et une partie des prix et des valeurs du point est estimée, surtout avant 1999.",
 "textes":[["décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes","JORFTEXT000019994840"],["règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026","JORFTEXT000054435736"]]
 },
 "carcom":{
@@ -17278,6 +17295,7 @@ true
 "regime":"carcom",
 "reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
 "role":"part",
+"simulateur":"Son règlement de 1960 n'est pas publié : il applique les règles de l'Arrco. L'allocation versée par l'employeur avant 60 ans manque.",
 "textes":[["décret n° 2004-1466 du 23 décembre 2004, article 2 : les allocations de l'ANGDM","LEGIARTI000036405021"]]
 },
 "carmf":{
@@ -17320,6 +17338,7 @@ true
 "pour":"Les vétérinaires non salariés inscrits à l'Ordre.",
 "rang":200,
 "regime":"carpv_complementaire",
+"simulateur":"Les montants de cotisation d'avant 2016 sont estimés, et les règles d'âge lues en 2021 sont supposées les mêmes avant.",
 "textes":[["statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021","JORFTEXT000044220734"],["décret n° 2021-1358 : les cotisations du régime complémentaire","LEGIARTI000044223137"]]
 },
 "cavamac":{
@@ -17334,6 +17353,7 @@ true
 "pour":"Les agents généraux et les mandataires non salariés de l'assurance.",
 "rang":170,
 "regime":"cavamac_complementaire",
+"simulateur":"Les commissions sont estimées par une moyenne de la profession, et ce que rapportait un point avant 2023 est supposé le même qu'aujourd'hui.",
 "textes":[["décret n° 67-1169 du 22 décembre 1967 relatif au régime complémentaire des agents généraux d'assurances","JORFTEXT000000852184"],["règlement du régime approuvé par l'arrêté du 10 juillet 2026","JORFARTI000054436046"]]
 },
 "cavec":{
@@ -17376,6 +17396,7 @@ true
 "pour":"Commissaires de justice, greffiers des tribunaux de commerce, administrateurs et mandataires judiciaires, avocats aux Conseils.",
 "rang":210,
 "regime":"cavom_complementaire",
+"simulateur":"Les bornes des classes de cotisation ne sont connues que pour 2014, et la valeur du point que depuis 2012 : le reste est estimé. Les régimes d'avant 1979 manquent.",
 "textes":[["décret n° 79-265 du 27 mars 1979, article 2 : la cotisation","LEGIARTI000054168585"],["décret n° 2015-1875 du 30 décembre 2015 : la cotisation proportionnelle","JORFTEXT000031740732"]]
 },
 "cavp":{
@@ -17390,6 +17411,7 @@ true
 "pour":"Pharmaciens et biologistes libéraux.",
 "rang":150,
 "regime":"cavp_complementaire",
+"simulateur":"La cotisation d'avant 2008 est estimée. La part que les pharmaciens placent en capitalisation n'est pas chiffrée.",
 "textes":[["décret n° 49-580 du 22 avril 1949, article 2 : la part répartie","LEGIARTI000054168167"],["règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026","JORFARTI000054436087"]]
 },
 "cese_membres":{
@@ -17406,6 +17428,7 @@ true
 "pour":"Les membres du Conseil économique, social et environnemental désignés avant le 1er septembre 2023 ; les suivants vont au régime général et à l'Ircantec.",
 "rang":488,
 "regime":"cese_membres",
+"simulateur":"La subvention que verse le Conseil n'est pas comptée ; la pension, elle, suit le règlement.",
 "textes":[["règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)",null]]
 },
 "chemin_fer_franco_ethiopien":{
@@ -17422,15 +17445,17 @@ true
 "rang":370,
 "regime":"chemin_fer_franco_ethiopien",
 "role":"ferme",
+"simulateur":"Il ne restait que huit pensionnés en 2019 : plus de carrière à simuler.",
 "textes":[["loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français","JORFTEXT000000704674"]]
 },
 "chemins_fer_secondaires":{
-"argent":"Fermé aux embauches en 1954 : l'État paie, au programme « Régimes sociaux et de retraite ».",
+"argent":"Plus aucune cotisation : la caisse de retraite complémentaire des transports verse une contribution, et la Cnav équilibre les comptes.",
 "calcul":"Pension = salaire × un taux par annuité, en deux parts depuis 1944.",
 "court":"Chemins de fer secondaires",
 "decide":"Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.",
-"droits":"Des années de service, jusqu'à la fermeture de 1954.",
+"droits":"Des années de service, jusqu'au départ des agents embauchés avant octobre 1954.",
 "effectifsManquent":"Source cherchée : ses pensionnés, que le projet annuel de performances de ce programme ne compte pas.",
+"exemple":{"age":60,"naissance":1920},
 "fait":"Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.",
 "famille":"special",
 "gerePar":"la Cnav",
@@ -17440,6 +17465,7 @@ true
 "rang":484,
 "regime":"chemins_fer_secondaires",
 "role":"ferme",
+"simulateur":"Il prend la revalorisation du régime général avant 1954 et n'en compte aucune en 1954 et 1955. Quelques textes, comme la liste des métiers pénibles, restent à trouver.",
 "textes":[["loi du 22 juillet 1922 : les retraites des chemins de fer secondaires","LEGITEXT000006073319"]]
 },
 "cipav":{
@@ -17495,6 +17521,7 @@ true
 "pour":"Médecins, kinés, pharmaciens, architectes, experts-comptables… Une base commune, puis une complémentaire par métier (CARMF, CARPIMKO, CIPAV…).",
 "rang":90,
 "regime":"cnavpl",
+"simulateur":"Le choix ouvert de 2019 à 2023, de passer à la Sécurité sociale des indépendants, n'y est pas.",
 "textes":[["code de la sécurité sociale, L. 641-1 : une caisse nationale et des sections professionnelles","LEGIARTI000036391505"],["code de la sécurité sociale, L. 643-1 : la retraite de base en points","LEGIARTI000021537907"]]
 },
 "cnbf":{
@@ -17509,6 +17536,7 @@ true
 "pour":"Les avocats, base et complémentaire.",
 "rang":100,
 "regime":"cnbf",
+"simulateur":"La pension forfaitaire et la cotisation d'avant 2016 sont celles de 2016, ramenées aux prix de l'année.",
 "textes":[["code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français","LEGIARTI000037063247"],["code de la sécurité sociale, L. 653-2 : la pension de base","LEGIARTI000053280412"]]
 },
 "cnbf_complementaire":{
@@ -17580,6 +17608,7 @@ true
 "pour":"Les notaires libéraux, titulaires d'office ou associés.",
 "rang":190,
 "regime":"cprn_complementaire",
+"simulateur":"La cotisation se compte sur le revenu de l'année, et non sur la moyenne de trois années passées. Les règles d'avant 1983 ne sont pas lues.",
 "textes":[["statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013","JORFTEXT000028387437"]]
 },
 "cprn_section_b":{
@@ -17597,11 +17626,12 @@ true
 "rang":435,
 "regime":"cprn_section_b",
 "role":"part",
+"simulateur":"Il compte la classe de cotisation la plus basse, parce que les bornes des autres ne sont pas publiées : la pension affichée est un minimum.",
 "textes":[["décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B","LEGIARTI000054168089"]]
 },
 "cps_polynesie":{
 "argent":"Les cotisations, deux tiers pour l'employeur et un tiers pour le salarié : 23,53 % du salaire sous le plafond depuis 2023.",
-"calcul":"Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par trimestre manquant, jusqu'à 65 ans. Par approximation, le simulateur prend les dix meilleures années.",
+"calcul":"Pension = 70 % du salaire de référence, la moyenne des 180 meilleurs mois des 240 derniers, × années ÷ 38, dès 62 ans ; abattue de 0,5 % par trimestre manquant, jusqu'à 65 ans.",
 "court":"Salariés de Polynésie",
 "decide":"L'assemblée de la Polynésie française, par loi du pays ; le conseil des ministres fixe chaque année le taux et le plafond.",
 "droits":"Des années d'assurance : trente-huit années pleines donnent le taux entier depuis 2023, au prorata en deçà.",
@@ -17613,6 +17643,7 @@ true
 "pour":"Les salariés de Polynésie française, sur leur salaire sous le plafond de la tranche A, 269 000 F CFP par mois en 2026 : la Polynésie a son propre régime, à la place du régime général.",
 "rang":440,
 "regime":"cps_polynesie",
+"simulateur":"Il prend le salaire des dix meilleures années, au lieu des 180 meilleurs mois. Le départ anticipé dès 57 ans n'y est pas.",
 "textes":[
 ["loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays","JORFARTI000001668814"],
 ["délibération n° 87-11 AT du 29 janvier 1987 instituant le régime de retraite des salariés, rédaction de la loi du pays n° 2019-6 du 1er février 2019 (JOPF, hors JORF)",null]
@@ -17633,6 +17664,7 @@ true
 "rang":450,
 "regime":"cps_polynesie_tranche_b",
 "role":"part",
+"simulateur":"Le prix du point n'est pas publié avant 2024 : il applique à toute la carrière ce qu'un point rapporte en 2026. Le départ anticipé n'y est pas.",
 "textes":[
 ["loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française, article 140, 4° : la sécurité sociale, par loi du pays","JORFARTI000001668814"],
 ["délibération n° 95-180 AT du 26 octobre 1995 instituant la retraite tranche B, rédaction de la loi du pays n° 2019-6 (JOPF, hors JORF)",null]
@@ -17653,6 +17685,7 @@ true
 "pour":"Les salariés et les indépendants de l'archipel, 97 % de sa population ; les marins relèvent de l'ENIM.",
 "rang":470,
 "regime":"cps_saint_pierre_et_miquelon",
+"simulateur":"Il prend le salaire des dix, puis des vingt-cinq meilleures années, quand le texte en compte davantage. Le régime d'avant août 1987 et la surcote manquent, et le plafond est celui de la métropole.",
 "textes":[["loi n° 87-563 du 17 juillet 1987, article 5 : durée et âges par génération","LEGIARTI000054477924"],["décret n° 2017-1000 du 10 mai 2017 : l'assurance vieillesse-veuvage de l'archipel","LEGIARTI000034740766"]]
 },
 "crcgmf":{
@@ -17670,6 +17703,7 @@ true
 "rang":486,
 "regime":"crcgmf",
 "role":"ferme",
+"simulateur":"C'est une retraite d'entreprise, et il ne calcule que les régimes obligatoires.",
 "textes":[["arrêté du 10 avril 1995 : les statuts et le règlement de la caisse","JORFARTI000002170505"]]
 },
 "crfm_mayotte":{
@@ -17688,6 +17722,7 @@ true
 "rang":75,
 "regime":"crfm_mayotte",
 "role":"ferme",
+"simulateur":"Ses affiliés sont passés dans la fonction publique : leur carrière se calcule là, sans la part que leur ancien règlement leur garde.",
 "textes":[["loi n° 2001-616 du 11 juillet 2001, article 64-1 : intégration et dissolution","LEGIARTI000025950147"],["décret n° 2013-255 du 26 mars 2013, article 2 : la CNRACL ou l'État paient","LEGIARTI000027239454"]]
 },
 "crfom":{
@@ -17706,6 +17741,7 @@ true
 "rang":77,
 "regime":"crfom",
 "role":"ferme",
+"simulateur":"Il est fermé depuis 1976, et ses derniers actifs sont passés au régime de l'État : leur carrière se calcule là.",
 "textes":[["loi du 14 avril 1924, article 71 : la caisse intercoloniale","LEGIARTI000020851163"],["décret n° 50-1348 du 27 octobre 1950, article 43 : la retenue de 6 %","LEGIARTI000006504747"],["loi n° 75-1278 du 30 décembre 1975, article 73 : la fermeture","LEGIARTI000006272976"]]
 },
 "crpcen":{
@@ -17720,6 +17756,7 @@ true
 "pour":"Les salariés des études de notaire embauchés avant septembre 2023.",
 "rang":300,
 "regime":"crpcen",
+"simulateur":"Avant 2008, tout le monde y part dès 55 ans, quand le texte le réservait aux femmes ayant cotisé vingt-cinq ans. La cotisation d'avant 1984 est estimée.",
 "textes":[["loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application","JORFTEXT000000717193"],["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"]]
 },
 "crpn":{
@@ -17734,6 +17771,7 @@ true
 "pour":"Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général et de l'Agirc-Arrco, pas à leur place.",
 "rang":310,
 "regime":"crpnpac",
+"simulateur":"Les conditions de départ plus dures, montées par étapes de 2012 à 2021, n'y sont pas ; le salaire est celui de toute la carrière, non des vingt-cinq meilleures années, et une partie des taux de cotisation est supposée.",
 "textes":[["code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote","LEGIARTI000048325102"]]
 },
 "crpnpac_tranche_2":{
@@ -17743,6 +17781,7 @@ true
 "decide":"Le gouvernement, par décret au code de l'aviation civile.",
 "droits":"Des annuités, comme en première tranche, sur la part haute du salaire.",
 "effectifsManquent":"Source cherchée : les navigants qui cotisent en seconde tranche, et leurs pensionnés, que la CRPN compte avec ceux de la première.",
+"exemple":{"salaire":18000},
 "fait":"Une seconde tranche du même régime, pour les plus hauts salaires.",
 "famille":"special",
 "gerePar":"CRPN",
@@ -17753,6 +17792,7 @@ true
 "regime":"crpnpac_tranche_2",
 "reserves":"Les réserves de la CRPN, communes aux deux tranches.",
 "role":"part",
+"simulateur":"Mêmes limites que pour la première tranche : les conditions de départ de 2012 à 2021 n'y sont pas, et le salaire est celui de toute la carrière, non des vingt-cinq meilleures années.",
 "textes":[["code de l'aviation civile, R. 426-16-1-1 : la seconde tranche",null]]
 },
 "cssm_mayotte":{
@@ -17768,6 +17808,7 @@ true
 "pour":"Les salariés et les indépendants de Mayotte, qui ont leur régime propre depuis 1987, sans complémentaire obligatoire.",
 "rang":420,
 "regime":"cssm_mayotte",
+"simulateur":"De 1987 à 2001, les trimestres se valident au Smic national, faute de l'ancien salaire minimum de Mayotte. La fusion de 2028 avec le droit commun n'y est pas.",
 "textes":[["décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte","LEGIARTI000006770150"],["ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein","LEGIARTI000033155436"]]
 },
 "cultes_alsace_moselle":{
@@ -17785,6 +17826,7 @@ true
 "pour":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, que l'État rémunère, et leurs veuves et orphelins.",
 "rang":72,
 "regime":"cultes_alsace_moselle",
+"simulateur":"Le départ pour incapacité avant l'âge et la réversion des veuves et des orphelins manquent.",
 "textes":[["loi locale du 15 novembre 1909 : traitements et pensions des ministres des cultes","JORFTEXT000000315082"],["arrêté du 29 mai 2001 : 60 ans au lieu de 65","JORFTEXT000000590423"],["décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État","JORFTEXT000000279682"]]
 },
 "elus_locaux_avant_1992":{
@@ -17802,6 +17844,7 @@ true
 "rang":489,
 "regime":"elus_locaux_avant_1992",
 "role":"ferme",
+"simulateur":"Chaque collectivité avait son contrat, qui n'est pas publié. L'Ircantec des élus, elle, se calcule.",
 "textes":[["loi n° 92-108 du 3 février 1992, article 32 : les droits acquis honorés","LEGIARTI000006367557"]]
 },
 "elus_locaux_ircantec":{
@@ -17821,6 +17864,7 @@ true
 "regime":"elus_locaux_ircantec",
 "reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
 "role":"renvoi",
+"simulateur":"La pension de l'élu est calculée à l'Ircantec et, selon son indemnité, au régime général. L'affiliation sur demande, ouverte en 2023, n'y est pas.",
 "textes":[["code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec","LEGIARTI000006390053"],["code de la sécurité sociale, L. 382-31 : le régime général des élus","LEGIARTI000048697317"]]
 },
 "elus_pacifique":{
@@ -17838,6 +17882,7 @@ true
 "pour":"Les élus et les membres du gouvernement de la Polynésie française et de la Nouvelle-Calédonie, provinces comprises.",
 "rang":490,
 "regime":"elus_pacifique",
+"simulateur":"Les assemblées locales fixent elles-mêmes ces régimes, dont les règles n'ont pas pu être lues.",
 "textes":[["loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres","LEGIARTI000028213954"]]
 },
 "enim":{
@@ -17852,6 +17897,7 @@ true
 "pour":"Les marins de commerce et de pêche.",
 "rang":270,
 "regime":"marins",
+"simulateur":"Les services d'avant 1941, la pension d'invalidité et le départ anticipé pour l'amiante manquent.",
 "textes":[["code des transports, L. 5551-1 : les marins affiliés","LEGIARTI000042175295"],["loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie","JORFTEXT000000512335"]]
 },
 "enseignants_prive_additionnel":{
@@ -17885,6 +17931,7 @@ true
 "rang":503,
 "regime":"entrepreneurs_batiment",
 "role":"ferme",
+"simulateur":"La cotisation dépendait des salaires versés par l'entrepreneur, que le simulateur ne demande pas.",
 "textes":[["loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950","JORFTEXT000000669397"]]
 },
 "fonctionnaires_algerie_maroc_tunisie":{
@@ -17903,11 +17950,12 @@ true
 "rang":78,
 "regime":"fonctionnaires_algerie_maroc_tunisie",
 "role":"ferme",
+"simulateur":"Ces caisses n'ont plus de cotisant depuis 1962 : plus de carrière à simuler.",
 "textes":[["décret du 16 juillet 1907 : la caisse des retraites de l'Algérie","JORFTEXT000000664903"],["décret n° 68-326 du 5 avril 1968 : les services d'Algérie validés","JORFTEXT000000514424"],["loi n° 81-734 du 3 août 1981, article 26 : la garantie de l'État","LEGIARTI000006273652"]]
 },
 "fonctionnaires_pacifique":{
 "argent":"Les cotisations des fonctionnaires et de leurs employeurs, relevées à plusieurs reprises ; déficitaire, la caisse a reçu des mesures d'urgence en 2023 et 2024 (avis n° 06/2024 du CESE de Nouvelle-Calédonie).",
-"calcul":"Pension = traitement × 2 % par annuité dans le décret de 1954 ; depuis les réformes, une minoration de 5 % à 9 % de toutes les pensions servies.",
+"calcul":"Pension = traitement × 2 % par annuité, quarante au plus ; depuis les réformes, une minoration de 5 % à 9 % de toutes les pensions servies.",
 "court":"Fonctionnaires de Nouvelle-Calédonie",
 "decide":"Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.",
 "droits":"Des années de services ; la pension d'ancienneté en demandait trente, six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.",
@@ -17919,6 +17967,7 @@ true
 "pour":"Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes : ils ont leur propre caisse, à la place de la CNRACL.",
 "rang":71,
 "regime":"fonctionnaires_pacifique",
+"simulateur":"Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées. L'indemnité de résidence, les bonifications locales et la baisse de 5 à 9 % des pensions versées manquent.",
 "textes":[["décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites","JORFTEXT000000486473"],["code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)",null]]
 },
 "fpe":{
@@ -17934,6 +17983,7 @@ true
 "pour":"Enseignants, policiers, militaires, agents des ministères : une seule pension, base et complémentaire réunies.",
 "rang":30,
 "regime":"fonction_publique_etat",
+"simulateur":"Les bonifications pour campagne, dépaysement ou services aériens n'y sont pas, ni le rachat d'années d'études. Le temps partiel y compte comme un temps plein.",
 "textes":[
 ["code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète","LEGIARTI000053280906"],
 ["code des pensions civiles et militaires de retraite, L. 14 : la décote","LEGIARTI000048844775"],
@@ -17969,6 +18019,7 @@ true
 "pour":"Les gérants de débits de tabac, sur les remises que leur vaut la vente des tabacs, en plus du régime des commerçants.",
 "rang":375,
 "regime":"gerants_debits_tabac",
+"simulateur":"Le revenu que vous saisissez tient lieu de remises sur le tabac. Avant 2005, la valeur du point et le nombre de points sont en partie estimés par le prix du tabac.",
 "textes":[["décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère","LEGIARTI000006774753"],["arrêté du 13 novembre 1963 : les remises, les points, leur valeur","LEGIARTI000006787842"]]
 },
 "ircantec":{
@@ -17995,9 +18046,10 @@ true
 "famille":"independant",
 "mode":"points",
 "nom":"La complémentaire des artistes-auteurs (RAAP, IRCEC)",
-"pour":"Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs : en plus du régime général, dès 10 143 € de revenus artistiques (2024).",
+"pour":"Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
 "rang":380,
 "regime":"ircec_raap",
+"simulateur":"Avant 2016, il compte la cotisation la plus basse, six points par an. La baisse pour départ avant l'âge est supposée avant 2014.",
 "textes":[["décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs","LEGIARTI000006781618"],["arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC","LEGIARTI000028255012"]]
 },
 "ircec_raap_taux_amenage":{
@@ -18015,6 +18067,7 @@ true
 "rang":436,
 "regime":"ircec_raap_taux_amenage",
 "role":"part",
+"simulateur":"Ce n'est qu'un demi-tarif du RAAP, dont il a les limites : le minimum de trente points par an n'est pas appliqué.",
 "textes":[["décret n° 62-420 du 11 avril 1962, article 2 II : la moitié du taux","LEGIARTI000041766050"]]
 },
 "ircec_racd":{
@@ -18030,6 +18083,7 @@ true
 "pour":"Les auteurs de théâtre, de cinéma et de télévision, dès le premier euro de droits d'auteur.",
 "rang":390,
 "regime":"ircec_racd",
+"simulateur":"Ce que rapporte un point en 2026 est appliqué à toute la carrière.",
 "textes":[["décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits","LEGIARTI000006761271"]]
 },
 "ircec_racl":{
@@ -18045,6 +18099,7 @@ true
 "pour":"Les auteurs et compositeurs de musique et les dialoguistes de doublage dont les droits Sacem passent le seuil d'affiliation.",
 "rang":400,
 "regime":"ircec_racl",
+"simulateur":"Ce que rapporte un point en 2026 est appliqué à toute la carrière, et le revenu minimum pour être affilié est ignoré.",
 "textes":[["décret n° 61-1304 du 4 décembre 1961, article 1er : le régime","LEGIARTI000006781613"],["décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012","LEGIARTI000025102783"]]
 },
 "micro_entrepreneurs":{
@@ -18062,6 +18117,7 @@ true
 "rang":500,
 "regime":"micro_entrepreneurs",
 "role":"renvoi",
+"simulateur":"Il calcule la retraite d'un commerçant, d'un artisan ou d'un libéral sur votre chiffre d'affaires, après abattement. Les meublés de tourisme et quelques règles de 2016 à 2019 manquent.",
 "textes":[["code de la sécurité sociale, L. 133-6-8 : le régime micro-social","LEGIARTI000033712872"]]
 },
 "mines":{
@@ -18077,6 +18133,7 @@ true
 "pour":"Les anciens mineurs et leurs veuves.",
 "rang":280,
 "regime":"mines",
+"simulateur":"L'allocation versée par l'employeur entre le départ et 60 ans manque, et les employés et agents de maîtrise y ont la complémentaire des ouvriers.",
 "textes":[["décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines","JORFTEXT000000867981"]]
 },
 "msa_exploitants":{
@@ -18091,6 +18148,7 @@ true
 "pour":"Agriculteurs, viticulteurs, éleveurs à leur compte.",
 "rang":220,
 "regime":"msa_non_salaries",
+"simulateur":"Le revenu cadastral d'avant 1990 est déduit de votre revenu. Les pensions des conjoints et des aides familiaux sont sous-estimées.",
 "textes":[
 ["code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle","LEGIARTI000053280317"],
 ["code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole","LEGIARTI000053280353"],
@@ -18101,7 +18159,7 @@ true
 "calcul":"Pension = points × valeur du point, 0,3954 € en 2026. Le chef d'exploitation reçoit des points gratuits pour ses années d'avant 2003.",
 "court":"Exploitants, complémentaire",
 "decide":"Le gouvernement fixe la cotisation et la valeur du point ; la MSA gère.",
-"droits":"Des points, achetés par une cotisation de 4 % du revenu professionnel, sur 1 820 Smic horaires au moins, que le minimum paie 133 par an ; depuis 2026, jusqu'à 3 % de plus selon le revenu.",
+"droits":"Des points, achetés par une cotisation de 4 % du revenu professionnel, sur 1 820 Smic horaires au moins pour le chef d'exploitation, que ce minimum paie 133 par an ; depuis 2026, jusqu'à 3 % de plus selon le revenu.",
 "fait":"Ses cotisants baissent : {cotisants_premiere_annee} en {premiere_annee}, {cotisants} en {annee}.",
 "famille":"agricole",
 "mode":"points",
@@ -18109,6 +18167,7 @@ true
 "pour":"Les exploitants agricoles, en plus de leur retraite de base : le chef d'exploitation depuis 2003, le conjoint collaborateur et l'aide familial depuis 2011.",
 "rang":230,
 "regime":"msa_rco",
+"simulateur":"Les points gratuits des conjoints, des aides familiaux et de certains chefs d'exploitation n'y sont pas.",
 "textes":[["code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011","LEGIARTI000051289591"],["code rural et de la pêche maritime, D. 732-165 : la cotisation","LEGIARTI000049904700"]]
 },
 "msa_salaries":{
@@ -18146,6 +18205,7 @@ true
 "decide":"Le gouvernement, par décret ; la Cnav sert depuis 2020.",
 "droits":"Des points, acquis de 1949 à 1972.",
 "effectifsManquent":"Source cherchée : les retraités qui ont des points d'avant 1973, que la Cnav compte avec tous les anciens indépendants.",
+"exemple":{"age":60,"naissance":1950},
 "fait":"Des droits d'avant l'alignement de 1973, servis à côté de la pension.",
 "famille":"independant",
 "mode":"points",
@@ -18157,7 +18217,7 @@ true
 "textes":[["code de la sécurité sociale, L. 634-3 : les droits d'avant 1973","LEGIARTI000036391704"],["décret n° 66-248 du 31 mars 1966 : les points","LEGIARTI000006763964"]]
 },
 "ortf":{
-"argent":"La Cnav porte le solde du régime (code de la sécurité sociale, L. 134-3).",
+"argent":"La Cnav porte le solde du régime (code de la sécurité sociale, L. 134-3) ; l'État inscrit encore 58 000 € à son budget en 2026.",
 "calcul":"Des allocations supplémentaires de retraite, ajoutées aux pensions de droit commun des anciens agents.",
 "court":"ORTF",
 "decide":"Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.",
@@ -18172,6 +18232,7 @@ true
 "rang":485,
 "regime":"ortf",
 "role":"ferme",
+"simulateur":"Il n'a plus de cotisant depuis 1975. Ses agents se calculent au régime général et à l'Ircantec.",
 "textes":[["code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav","LEGIARTI000051288904"],["loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans","LEGIARTI000006420141"]]
 },
 "parlement_europeen":{
@@ -18191,6 +18252,7 @@ true
 "regime":"parlement_europeen",
 "reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
 "role":"renvoi",
+"simulateur":"Aucun métier du simulateur n'y correspond.",
 "textes":[["loi n° 79-563 du 6 juillet 1979, article 6 : l'affiliation au régime général et à l'Ircantec","LEGIARTI000022405517"]]
 },
 "port_strasbourg":{
@@ -18207,6 +18269,7 @@ true
 "pour":"Les agents du Port autonome de Strasbourg, sous son règlement de retraite.",
 "rang":482,
 "regime":"port_strasbourg",
+"simulateur":"Son règlement n'est pas publié : le résultat est une estimation, avec les mêmes règles de 1930 à aujourd'hui.",
 "textes":[["règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)",null]]
 },
 "ports_autonomes_titulaires":{
@@ -18223,6 +18286,7 @@ true
 "pour":"Le personnel titulaire de trois ports et de leurs chambres de commerce, sous des règlements antérieurs à la sécurité sociale.",
 "rang":483,
 "regime":"ports_autonomes_titulaires",
+"simulateur":"Leurs règlements ne sont pas publiés : on ne sait pas s'ils servent une pension entière ou un complément.",
 "textes":[["arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux","JORFTEXT000000426789"]]
 },
 "rafp":{
@@ -18230,6 +18294,7 @@ true
 "court":"RAFP",
 "decide":"Un établissement public, l'ERAFP, sous la tutelle de l'État.",
 "droits":"10 % des primes (5 % payés par l'agent, 5 % par l'employeur, sur des primes allant jusqu'à 20 % du traitement) achètent des points. L'argent est placé.",
+"exemple":{"primes":0.2},
 "fait":"Le seul régime public obligatoire qui place l'argent de ses cotisants : {part.placements_et_divers} € sur 100 de ses recettes venaient des placements en {annee_financement}.",
 "famille":"public",
 "mode":"points",
@@ -18284,6 +18349,7 @@ true
 "rang":360,
 "regime":"regies_ferroviaires_outre_mer",
 "role":"ferme",
+"simulateur":"Il s'éteint, et son règlement n'est pas publié : plus de carrière à simuler.",
 "textes":[["décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État","JORFTEXT000000332371"],["code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime","LEGIARTI000048701250"]]
 },
 "regimes_professionnels_integres":{
@@ -18303,6 +18369,7 @@ true
 "regime":"regimes_professionnels_integres",
 "reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
 "role":"part",
+"simulateur":"Il applique à tous les règles de la banque ; celles des organismes de Sécurité sociale, des caisses d'épargne ou d'Air France n'y sont pas.",
 "textes":[["loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne","LEGIARTI000006711574"]]
 },
 "retrep":{
@@ -18321,6 +18388,7 @@ true
 "rang":73,
 "regime":"retrep",
 "role":"prestation",
+"simulateur":"Le départ anticipé des maîtres du privé manque : leur retraite se calcule à l'âge de droit commun.",
 "textes":[["décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres","LEGITEXT000006063310"],["code de l'éducation, L. 914-1-1 : le régime temporaire de retraite","LEGIARTI000025058639"],["code de l'éducation, R. 914-120 : les conditions du départ","LEGIARTI000020055876"]]
 },
 "sapeurs_pompiers_volontaires":{
@@ -18338,6 +18406,7 @@ true
 "rang":492,
 "regime":"sapeurs_pompiers_volontaires",
 "role":"prestation",
+"simulateur":"C'est une prestation payée par les collectivités, non une retraite où l'on cotise.",
 "textes":[["loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation","LEGIARTI000006367738"]]
 },
 "seita":{
@@ -18345,7 +18414,8 @@ true
 "calcul":"Pension = traitement de base × 2 % par année de service, 75 % au plus ; 10 % de plus pour trois enfants élevés.",
 "court":"Ex-SEITA",
 "decide":"Le gouvernement, par décret ; l'APC liquide et paie pour l'État.",
-"droits":"Des années de service, jusqu'en 1981 pour les derniers entrés.",
+"droits":"Des années de service, jusqu'au départ des agents recrutés avant 1981.",
+"exemple":{"age":62,"naissance":1955},
 "fait":"Fermé aux recrutements en 1981 : aucun cotisant, {retraites} bénéficiaires en {annee}.",
 "famille":"special",
 "mode":"annuités",
@@ -18354,6 +18424,7 @@ true
 "rang":350,
 "regime":"seita",
 "role":"ferme",
+"simulateur":"Le départ à 55 ans des ouvrières n'y est pas. Il prend le salaire des six derniers mois, quand le texte retient le plus élevé de trois années de suite.",
 "textes":[["décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus","LEGIARTI000006324645"],["loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste","LEGIARTI000006302124"]]
 },
 "sncf":{
@@ -18387,11 +18458,12 @@ true
 "rang":487,
 "regime":"sudac",
 "role":"ferme",
+"simulateur":"C'est un avantage d'entreprise, et il ne calcule que les régimes obligatoires.",
 "textes":[["arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension","JORFARTI000001092999"]]
 },
 "wallis_et_futuna":{
 "argent":"Les cotisations seules : 2,2 milliards de F CFP en 2025 pour 1,7 de prestations (IEOM).",
-"calcul":"Pension = salaire des quinze meilleures années × 2,6 % par an pour quinze ans, puis 1,3 % ; à 60 ans, dès 57 ans avec trente-cinq ans. Par approximation, le simulateur prend les dix meilleures années.",
+"calcul":"Pension = salaire des quinze meilleures années × 2,6 % par an pour quinze ans, puis 1,3 % ; à 60 ans, dès 57 ans avec trente-cinq ans.",
 "court":"Salariés de Wallis-et-Futuna",
 "decide":"L'assemblée territoriale, par délibération, et l'administrateur supérieur, par arrêté.",
 "droits":"Des années de cotisation, quinze au moins, à 21 % du salaire, deux tiers à l'employeur.",
@@ -18403,6 +18475,7 @@ true
 "pour":"Les salariés du privé et les agents publics déclarés sur le territoire ; les fonctionnaires de l'État n'y cotisent pas.",
 "rang":460,
 "regime":"wallis_et_futuna",
+"simulateur":"Il prend le salaire des dix meilleures années, au lieu de quinze. Le départ dès 55 ans et les règles d'avant 2009 n'y sont pas.",
 "textes":[["Caisse des prestations sociales de Wallis et Futuna : les délibérations de l'assemblée territoriale, hors JORF",null],["décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité sociale, délibérée par l'assemblée territoriale","LEGIARTI000006387396"]]
 }
 },
@@ -45822,7 +45895,7 @@ null
 "fermeture":null,
 "gestionnaires":["cssm"],
 "integre_dans":null,
-"manque":"Le Smig mahorais, qui valide les trimestres (200 puis 150 heures par trimestre), n'est une série du dépôt que depuis 2002 : de 1987 à 2001, la validation se fait au SMIC national. Le plafond de la caisse de sécurité sociale de Mayotte, qui borne le salaire annuel moyen, l'est depuis 1987 : 825 € par mois en 2003 (décret n° 2003-589, article 21), de 1988 à 2002 des paliers lus sur un tracé de la caisse, quand des arrêtés préfectoraux, non lus, le fixaient (décret n° 87-175, articles 9 et 21). Les cotisations du salarié sont aux taux de la caisse depuis le 4 décembre 2026 (10 % et 4 % jusqu'en 2011, puis l'article 4 du décret n° 2011-2085), sous son plafond. Les salaires portés au compte reçoivent de 2004 à 2012 les coefficients des arrêtés de Mayotte (ordonnance n° 2002-411, article 13 ; `legislation/mayotte_revalorisation.csv`). Salaire de référence sur cinq ans de 1987 à 2005 (décret n° 87-175, article 9 ; décret n° 2003-589, article 7, II), puis sur vingt-cinq, quand le décret n° 2003-589 en compte six à quinze de 2006 à 2017 et seize à vingt-quatre pour les générations 1956 à 1964 liquidant de 2018 à 2027. De 1987 à 2002, la formule du décret n° 87-175 depuis le 4 décembre 2026 (1,5 % par année, 120 trimestres au plus, sans minoration), la pension liquidée à nouveau au 1er janvier 2003 ; ses conditions d'ouverture depuis le 4 décembre 2026 : soixante ans, les 120 trimestres de cinquante-cinq ans n'étant pas à portée avant 2003, et, de 1992 à 2002, aucune pension sous 20 trimestres (articles 2, 26 et 27) ; son minimum (22,5 % du Smig annuel avec soixante trimestres) n'est pas porté. Depuis 2003, le minimum de la caisse depuis le 4 décembre 2026 (ordonnance, article 14 ; décret n° 2003-589, article 15 ; `mayotte_minimum.csv`), la pension liquidée à nouveau en 2003 comprise, sans le plafond des retraites que la Cnav lui oppose depuis 2024 ni la durée des autres régimes du polypensionné. Au 1er janvier 2028, l'ordonnance n° 2026-647 fond le régime dans le code de la sécurité sociale (L. 759-22), ce que la fiche ne porte pas (fiche mayotte_pension_de_base). Les non-salariés de Mayotte, affiliés à la même caisse depuis le 1er juillet 2012 avec une pension calculée selon les mêmes règles (ordonnance n° 2002-411, article 23-4), y vont par le statut `independant_mayotte`, 2012 comptée entière ; leurs trimestres se valident au revenu cotisé, comme ceux du salarié (décret n° 2003-589, article 8). Le barème de la caisse « Revenu validant un trimestre - Travailleurs indépendants » le redonne en 2025 (135 € de cotisations, 10,05 % de 1 347 €), pas en 2026 (250 €, 17,87 % de 1 399,50 € : le taux de la métropole, quand le décret n° 2011-2085 donne 10,75 % à Mayotte). Leur cotisation est, depuis 2019, au taux que leur donne l'article 4-2 du décret n° 2011-2085, de 5,85 % en 2019 à 10,75 % en 2026, sous le plafond de la caisse seulement (fiche cotisation_vieillesse_independants_mayotte) ; de 2012 à 2018, à la somme présumée des parts salariale et patronale de l'article 4 du même décret, 13,90 % à 14,56 %, aucun texte lu ne disant le leur ; la neutralisation des années d'assimilées (décret n° 2003-589, article 32) n'est pas portée, ni leur cumul emploi-retraite au plafond de la caisse (article 34) : action 177, étape 8.",
+"manque":"Le Smig mahorais, qui valide les trimestres (200 puis 150 heures par trimestre), n'est une série du dépôt que depuis 2002 : de 1987 à 2001, la validation se fait au SMIC national. Le plafond de la caisse de sécurité sociale de Mayotte, qui borne le salaire annuel moyen, l'est depuis 1987 : 825 € par mois en 2003 (décret n° 2003-589, article 21), de 1988 à 2002 des paliers lus sur un tracé de la caisse, quand des arrêtés préfectoraux, non lus, le fixaient (décret n° 87-175, articles 9 et 21). Les cotisations du salarié sont aux taux de la caisse depuis le 4 décembre 2026 (10 % et 4 % jusqu'en 2011, puis l'article 4 du décret n° 2011-2085), sous son plafond. Les salaires portés au compte reçoivent de 2004 à 2012 les coefficients des arrêtés de Mayotte (ordonnance n° 2002-411, article 13 ; `legislation/mayotte_revalorisation.csv`). Salaire de référence sur cinq ans de 1987 à 2005 (décret n° 87-175, article 9 ; décret n° 2003-589, article 7, II), puis sur six à quinze de 2006 à 2017 et seize à vingt-quatre pour les générations 1956 à 1964 liquidant de 2018 à 2027, comme le décret n° 2003-589 les compte. De 1987 à 2002, la formule du décret n° 87-175 depuis le 4 décembre 2026 (1,5 % par année, 120 trimestres au plus, sans minoration), la pension liquidée à nouveau au 1er janvier 2003 ; ses conditions d'ouverture depuis le 4 décembre 2026 : soixante ans, les 120 trimestres de cinquante-cinq ans n'étant pas à portée avant 2003, et, de 1992 à 2002, aucune pension sous 20 trimestres (articles 2, 26 et 27) ; son minimum (22,5 % du Smig annuel avec soixante trimestres) n'est pas porté. Depuis 2003, le minimum de la caisse depuis le 4 décembre 2026 (ordonnance, article 14 ; décret n° 2003-589, article 15 ; `mayotte_minimum.csv`), la pension liquidée à nouveau en 2003 comprise, sans le plafond des retraites que la Cnav lui oppose depuis 2024 ni la durée des autres régimes du polypensionné. Au 1er janvier 2028, l'ordonnance n° 2026-647 fond le régime dans le code de la sécurité sociale (L. 759-22), ce que la fiche ne porte pas (fiche mayotte_pension_de_base). Les non-salariés de Mayotte, affiliés à la même caisse depuis le 1er juillet 2012 avec une pension calculée selon les mêmes règles (ordonnance n° 2002-411, article 23-4), y vont par le statut `independant_mayotte`, 2012 comptée entière ; leurs trimestres se valident au revenu cotisé, comme ceux du salarié (décret n° 2003-589, article 8). Le barème de la caisse « Revenu validant un trimestre - Travailleurs indépendants » le redonne en 2025 (135 € de cotisations, 10,05 % de 1 347 €), pas en 2026 (250 €, 17,87 % de 1 399,50 € : le taux de la métropole, quand le décret n° 2011-2085 donne 10,75 % à Mayotte). Leur cotisation est, depuis 2019, au taux que leur donne l'article 4-2 du décret n° 2011-2085, de 5,85 % en 2019 à 10,75 % en 2026, sous le plafond de la caisse seulement (fiche cotisation_vieillesse_independants_mayotte) ; de 2012 à 2018, à la somme présumée des parts salariale et patronale de l'article 4 du même décret, 13,90 % à 14,56 %, aucun texte lu ne disant le leur ; la neutralisation des années d'assimilées (décret n° 2003-589, article 32) n'est pas portée, ni leur cumul emploi-retraite au plafond de la caisse (article 34) : action 177, étape 8.",
 "nom":"Régime de retraite des salariés de Mayotte (Caisse de sécurité sociale de Mayotte)",
 "population":"Salariés du secteur privé et agents de droit privé à Mayotte ; depuis 2012, travailleurs non salariés artisans, commerçants, libéraux et agricoles de Mayotte (assurance de base des non-salariés, même caisse)",
 "raison_hors_champ":"",
@@ -47208,14 +47281,14 @@ null
 },
 {
 "code":"seita",
-"couverture":"modelise",
+"couverture":"partiel",
 "creation":1935,
 "extinction":null,
 "famille":"special",
 "fermeture":1981,
 "gestionnaires":["apc"],
 "integre_dans":null,
-"manque":"",
+"manque":"Le départ à cinquante-cinq ans des ouvrières qui ont trente ans de services (décret n° 62-766, article 110) n'est pas porté ; les émoluments de base, le traitement le plus élevé de trois années consécutives (article 117), sont ceux des six derniers mois, comme dans la fonction publique.",
 "nom":"Régime de retraite du personnel de la SEITA",
 "population":"Personnels recrutés avant 1981",
 "raison_hors_champ":"",
@@ -48137,7 +48210,7 @@ null
 "fermeture":null,
 "gestionnaires":["carmf"],
 "integre_dans":null,
-"manque":"La fiche porte les médecins ; les auxiliaires médicaux et les chirurgiens-dentistes ont la leur depuis le 14 octobre 2026 (asv_auxiliaires_medicaux, asv_chirurgiens_dentistes, action 138, étape 18), et les sages-femmes et les directeurs de laboratoire depuis le même jour (asv_sages_femmes, asv_directeurs_laboratoire). En secteur 1, les caisses paient les deux tiers, que le compte notionnel reçoit comme une part patronale ; en secteur 2, statut à part depuis le même jour, le médecin paie tout, et le compte le porte comme sa cotisation. Les points d'ajustement sont pris au plafond de neuf par an, atteint dès 68 000 € de revenu. Le forfait de 2017 à 2024, revalorisé sur le revenu moyen des médecins, est projeté sur les prix depuis 2016. Le tarif de la consultation, base du forfait jusqu'en 2011, n'est pas une série du dépôt : la fiche le prend à 75 F en 1985, 100 F en 1993, 1994 et 1995, 110 F en 1999 et 20 € en 2004, et le porte par les prix entre ces années.",
+"manque":"La fiche porte les médecins ; les auxiliaires médicaux et les chirurgiens-dentistes ont la leur depuis le 14 octobre 2026 (asv_auxiliaires_medicaux, asv_chirurgiens_dentistes, action 138, étape 18), et les sages-femmes et les directeurs de laboratoire depuis le même jour (asv_sages_femmes, asv_directeurs_laboratoire). En secteur 1, les caisses paient les deux tiers, que le compte notionnel reçoit comme une part patronale ; en secteur 2, statut à part depuis le même jour, le médecin paie tout, et le compte le porte comme sa cotisation. Le forfait de 2017 à 2024, revalorisé sur le revenu moyen des médecins, est projeté sur les prix depuis 2016. Le tarif de la consultation, base du forfait jusqu'en 2011, n'est pas une série du dépôt : la fiche le prend à 75 F en 1985, 100 F en 1993, 1994 et 1995, 110 F en 1999 et 20 € en 2004, et le porte par les prix entre ces années.",
 "nom":"Prestation complémentaire de vieillesse des médecins conventionnés (ASV)",
 "population":"Médecins conventionnés",
 "raison_hors_champ":"",

@@ -280,6 +280,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "921332a25ff8"}
   ident: ircec_raap
   rang: 380
   famille: independant
@@ -290,13 +291,13 @@ caisse:
   nom: La complémentaire des artistes-auteurs (RAAP, IRCEC)
   pour: >-
     Écrivains, illustrateurs, graphistes, photographes, compositeurs,
-    traducteurs : en plus du régime général, dès 10 143 € de revenus
-    artistiques (2024).
+    traducteurs : en plus du régime général, dès 10 692 € de revenus
+    artistiques en 2025.
   mode: points
-  droits: Des points, achetés par une cotisation de 8 % des revenus artistiques.
+  droits: Des points, achetés par une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % des revenus artistiques.
   calcul: >-
     Pension = points × valeur du point. En 2026, un point coûte 90,30 € et
-    rapporte 9,75 € de pension par an.
+    rapporte {regle.servi.1.valeur_point_euros} € de pension par an.
   argent: >-
     Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour 5
     530 auteurs du livre, au titre du prêt en bibliothèque (6 millions d'euros
@@ -307,6 +308,9 @@ caisse:
   fait: >-
     Ses bénéficiaires montent vite : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}.
+  simulateur: >-
+    Avant 2016, il compte la cotisation la plus basse, six points par an. La
+    baisse pour départ avant l'âge est supposée avant 2014.
   textes:
     - {reference: "décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs", id: LEGIARTI000006781618}
     - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", id: LEGIARTI000028255012}

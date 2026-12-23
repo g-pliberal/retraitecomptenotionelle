@@ -53,10 +53,9 @@ inventaire:
     de 2004 à 2012 les coefficients des arrêtés de Mayotte (ordonnance
     n° 2002-411, article 13 ; `legislation/mayotte_revalorisation.csv`).
     Salaire de référence sur cinq ans de 1987 à 2005 (décret n° 87-175,
-    article 9 ; décret n° 2003-589, article 7, II), puis sur vingt-cinq,
-    quand le décret n° 2003-589 en compte six à quinze de 2006 à 2017 et
-    seize à vingt-quatre pour les générations 1956 à 1964 liquidant de 2018
-    à 2027. De 1987 à 2002, la formule du décret n° 87-175 depuis le
+    article 9 ; décret n° 2003-589, article 7, II), puis sur six à quinze de
+    2006 à 2017 et seize à vingt-quatre pour les générations 1956 à 1964
+    liquidant de 2018 à 2027, comme le décret n° 2003-589 les compte. De 1987 à 2002, la formule du décret n° 87-175 depuis le
     4 décembre 2026 (1,5 % par année, 120 trimestres au plus, sans
     minoration), la pension liquidée à nouveau au 1er janvier 2003 ; ses
     conditions d'ouverture depuis le 4 décembre 2026 : soixante ans, les
@@ -1179,6 +1178,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "05c11f772ca0"}
   ident: cssm_mayotte
   rang: 420
   famille: outre_mer
@@ -1192,7 +1192,7 @@ caisse:
     Des trimestres, à des cotisations qui rejoignent peu à peu celles de
     l'Hexagone.
   calcul: >-
-    Pension = salaire annuel moyen, sous le plafond de la caisse × 50 % ×
+    Pension = salaire annuel moyen, sous le plafond de la caisse × {regle.liquidation.1.taux_plein} % ×
     (trimestres ÷ trimestres exigés), comme au régime général.
   cotisants_manquent: >-
     Source cherchée : le rapport d'activité de la CSSM, qui ne les donne qu'en
@@ -1204,6 +1204,9 @@ caisse:
   fait: >-
     {retraites} bénéficiaires d'une pension en {annee}, parmi les 6 894
     bénéficiaires de prestations vieillesse de la CSSM.
+  simulateur: >-
+    De 1987 à 2001, les trimestres se valident au Smic national, faute de l'ancien
+    salaire minimum de Mayotte. La fusion de 2028 avec le droit commun n'y est pas.
   textes:
     - {reference: "décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte", id: LEGIARTI000006770150}
     - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein", id: LEGIARTI000033155436}

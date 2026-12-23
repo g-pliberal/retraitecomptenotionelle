@@ -27,6 +27,7 @@ inventaire:
     majeurs en 1958, ont plus de quatre-vingt-cinq ans. Le régime suivait celui des députés, que la ligne des assemblées
     parlementaires décrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "24ccc268de7b"}
   ident: assemblee_union_francaise
   rang: 491
   famille: elus
@@ -44,5 +45,7 @@ caisse:
     compte.
   decide: Le Parlement, par la loi de 1962.
   fait: Une assemblée disparue, dont la caisse ne sert plus que des pensions résiduelles.
+  simulateur: >-
+    L'assemblée a disparu en 1958 : plus personne n'y a acquis de droits depuis.
   textes:
     - {reference: "loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée", id: JORFTEXT000000313963}

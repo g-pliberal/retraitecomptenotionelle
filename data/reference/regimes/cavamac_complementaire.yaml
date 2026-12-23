@@ -589,6 +589,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "63bd087aea00"}
   ident: cavamac
   rang: 170
   famille: independant
@@ -604,6 +605,9 @@ caisse:
     Son conseil, élu par les agents, propose les règles ; l'État les approuve
     par arrêté.
   fait: La seule caisse de libéraux où des entreprises cotisent pour leurs mandataires.
+  simulateur: >-
+    Les commissions sont estimées par une moyenne de la profession, et ce que
+    rapportait un point avant 2023 est supposé le même qu'aujourd'hui.
   textes:
     - {reference: "décret n° 67-1169 du 22 décembre 1967 relatif au régime complémentaire des agents généraux d'assurances", id: JORFTEXT000000852184}
     - {reference: "règlement du régime approuvé par l'arrêté du 10 juillet 2026", id: JORFARTI000054436046}

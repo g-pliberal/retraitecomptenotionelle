@@ -34,6 +34,7 @@ inventaire:
     facultatives (CGCT, L. 2123-27), et le versement pour la retraite des
     périodes de mandat (CSS, L. 351-14-1), qui relève des rachats.
 caisse:
+  relue: {le: 2026-12-23, regle: "316b4d69ef37"}
   ident: elus_locaux_ircantec
   rang: 25
   famille: elus
@@ -65,6 +66,9 @@ caisse:
     l'Ircantec.
   fait: >-
     À peu près un élu cotisant pour un élu retraité.
+  simulateur: >-
+    La pension de l'élu est calculée à l'Ircantec et, selon son indemnité, au
+    régime général. L'affiliation sur demande, ouverte en 2023, n'y est pas.
   textes:
     - {reference: "code général des collectivités territoriales, L. 2123-28 : l'affiliation à l'Ircantec", id: LEGIARTI000006390053}
     - {reference: "code de la sécurité sociale, L. 382-31 : le régime général des élus", id: LEGIARTI000048697317}

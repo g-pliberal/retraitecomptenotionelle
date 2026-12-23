@@ -29,7 +29,11 @@ financement). Les parts sont rendues telles que publiées, sans les ramener à u
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
+import re
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from ..somme import somme_ordonnee
@@ -854,6 +858,65 @@ NOMS_DU_PORTAGE = {"gere_par": "gerePar", "cotisants_manquent": "cotisantsManque
                    "sans_rapport": "sansRapport"}
 
 
+#: Un nombre qu'une phrase lit dans la règle de son régime, et l'unité qui suit.
+_NOMBRE_DE_LA_REGLE = re.compile(r"\{regle\.(\w+)\.(\d+)\.(\w+)\}(\s[%€])?")
+
+
+def ligne_en_vigueur(fiche: dict, bloc: str, tranche: int) -> dict:
+    """La ligne d'une tranche en vigueur au jour où la fiche a été relue
+    (``caisse.relue``), dans un bloc daté d'une fiche de régime : une ligne
+    écrite d'avance attend son tour. Sans relecture, la dernière."""
+    le = str(((fiche.get("caisse") or {}).get("relue") or {}).get("le", "9999"))
+    siennes = [ligne for ligne in fiche.get(bloc) or []
+               if ligne.get("tranche", 1) == tranche and str(ligne["du"]) <= le]
+    return siennes[-1] if siennes else {}
+
+
+def nombre_ecrit(valeur: float, unite: str) -> str:
+    """Un nombre de la règle, à la française : une part en pour cent, et un
+    montant au centime avec ses deux décimales (« 6,10 € »)."""
+    lu = Decimal(str(valeur)) * (100 if unite.strip() == "%" else 1)
+    lu = lu.quantize(Decimal(1)) if lu == lu.to_integral_value() else lu.normalize()
+    if unite.strip() == "€" and lu.as_tuple().exponent == -1:
+        lu = lu.quantize(Decimal("0.01"))
+    return f"{lu:,f}".replace(",", " ").replace(".", ",")
+
+
+def phrase_ecrite(texte: str, fiche: dict) -> str:
+    """Une phrase de la fiche, les nombres de sa règle écrits : le code
+    ``{regle.<bloc>.<tranche>.<champ>}`` lit la ligne en vigueur (:func:`ligne_en_vigueur`)."""
+    def lire_la_regle(trouve: re.Match) -> str:
+        bloc, tranche, champ, unite = trouve.groups(default="")
+        valeur = ligne_en_vigueur(fiche, bloc, int(tranche)).get(champ)
+        if valeur is None:
+            raise ValueError(f"la phrase lit {bloc}.{tranche}.{champ}, que la règle n'a pas")
+        return nombre_ecrit(valeur, unite) + unite
+
+    return _NOMBRE_DE_LA_REGLE.sub(lire_la_regle, texte)
+
+
+def regle_en_vigueur(fiche: dict, le: str) -> dict:
+    """Ce qu'une fiche de régime dit de sa règle à une date et depuis : les
+    lignes de ses blocs datés que cette date n'a pas closes, sans leurs notes, et
+    ce que le modèle en couvre. Ce que les phrases de la fiche racontent."""
+    regle = {bloc: [{cle: valeur for cle, valeur in ligne.items() if cle != "notes"}
+                    for ligne in fiche.get(bloc) or []
+                    if not ligne.get("au") or str(ligne["au"]) > le]
+             for bloc in ("liquidation", "cotisation", "servi")}
+    inventaire = fiche.get("inventaire") or {}
+    regle["inventaire"] = {cle: inventaire[cle] for cle in
+                           ("couverture", "manque", "raison_hors_champ") if cle in inventaire}
+    return regle
+
+
+def empreinte_de_la_regle(fiche: dict, le: str) -> str:
+    """L'empreinte de :func:`regle_en_vigueur`, que ``caisse.relue`` garde
+    depuis la dernière relecture des phrases (``scripts/relire_fiche.py``)."""
+    ecrite = json.dumps(regle_en_vigueur(fiche, le), sort_keys=True, default=str,
+                        ensure_ascii=False)
+    return hashlib.sha256(ecrite.encode()).hexdigest()[:12]
+
+
 def bulles(racine: Path) -> dict[str, dict]:
     """Le texte de chaque bulle de la page, lu dans le bloc ``caisse`` du
     fichier de son régime (action 196), rangé par ``rang``.
@@ -871,10 +934,12 @@ def bulles(racine: Path) -> dict[str, dict]:
             continue
         bulle = {"regime": fiche["code"], "nom": fiche.get("nom")}
         for champ, valeur in caisse.items():
-            if champ in ("ident", "raison_de_la_famille"):
+            if champ in ("ident", "raison_de_la_famille", "relue"):
                 continue
             if champ == "textes":
                 valeur = [[t["reference"], t.get("id")] for t in valeur]
+            elif isinstance(valeur, str):
+                valeur = phrase_ecrite(valeur, fiche)
             bulle[NOMS_DU_PORTAGE.get(champ, champ)] = valeur
         lues.append((caisse["rang"], caisse["ident"], bulle))
     return {ident: bulle for _, ident, bulle in sorted(lues, key=lambda l: l[0])}

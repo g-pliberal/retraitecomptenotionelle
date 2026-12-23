@@ -34,6 +34,7 @@ inventaire:
     et l'index ne dit pas quel régime de base couvrait ce personnel avant
     1990.
 caisse:
+  relue: {le: 2026-12-23, regle: "bf56e55a73ce"}
   ident: crcgmf
   rang: 486
   famille: special
@@ -55,5 +56,8 @@ caisse:
     dans son rapport annuel.
   decide: Ses statuts, approuvés par arrêté en 1990 et 1995.
   fait: Une caisse d'entreprise, devenue institution de retraite supplémentaire.
+  simulateur: >-
+    C'est une retraite d'entreprise, et il ne calcule que les régimes
+    obligatoires.
   textes:
     - {reference: "arrêté du 10 avril 1995 : les statuts et le règlement de la caisse", id: JORFARTI000002170505}

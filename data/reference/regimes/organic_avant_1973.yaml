@@ -232,6 +232,7 @@ cotisation:
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
 caisse:
+  relue: {le: 2026-12-23, regle: "5674d3b64b7c"}
   ident: organic_avant_1973
   rang: 502
   famille: independant
@@ -252,6 +253,7 @@ caisse:
     Cnav compte avec tous les anciens indépendants.
   decide: Le gouvernement, par décret ; la Cnav sert depuis 2020.
   fait: Des droits d'avant l'alignement de 1973, servis à côté de la pension.
+  exemple: {naissance: 1950, age: 60}
   textes:
     - {reference: "code de la sécurité sociale, L. 634-3 : les droits d'avant 1973", id: LEGIARTI000036391704}
     - {reference: "décret n° 66-248 du 31 mars 1966 : les points", id: LEGIARTI000006763964}

@@ -411,6 +411,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "8bfea32c1ff7"}
   ident: cavimac
   rang: 320
   famille: special
@@ -424,7 +425,7 @@ caisse:
     Des trimestres, sur un revenu forfaitaire égal au Smic ; l'assuré et sa
     collectivité religieuse se partagent la cotisation.
   calcul: >-
-    Depuis 2009, celui du régime général : revenu moyen × 50 % × (vos
+    Depuis 2009, celui du régime général : revenu moyen × {regle.liquidation.1.taux_plein} % × (vos
     trimestres ÷ les trimestres exigés).
   decide: Le gouvernement, par décret ; le régime général équilibre ses comptes.
   fait: >-

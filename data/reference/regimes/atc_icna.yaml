@@ -46,6 +46,7 @@ inventaire:
     dépôt (dossier du projet `architecture/atc-icna/`, versions-proposees.yaml,
     § 2), à verser avec la prestation temporaire.
 caisse:
+  relue: {le: 2026-12-23, regle: "e57fa1abcf5e"}
   ident: atc_icna
   rang: 74
   famille: public
@@ -71,6 +72,10 @@ caisse:
   decide: Le Parlement, par la loi de 1989 sur le corps, et le gouvernement, par décret.
   fait: >-
     Une prestation temporaire, qui s'ajoute à la pension sans en être une.
+  simulateur: >-
+    Il ne sait pas encore servir une prestation qui s'arrête après quelques
+    années. La pension du contrôleur, elle, est celle d'un fonctionnaire de
+    l'État.
   textes:
     - {reference: "loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation", id: LEGIARTI000053279787}
     - {reference: "décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire", id: LEGITEXT000033737524}

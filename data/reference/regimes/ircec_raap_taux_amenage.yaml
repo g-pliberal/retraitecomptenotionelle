@@ -126,6 +126,7 @@ cotisation:
       seuil d'affiliation et plafond de trois plafonds de la Sécurité
       sociale : ceux du RAAP, que la fiche `ircec_raap` décrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "abc6f7a32b2e"}
   ident: ircec_raap_taux_amenage
   rang: 436
   famille: independant
@@ -155,5 +156,8 @@ caisse:
   fait: >-
     Un barème du RAAP plus qu'un régime : moitié moins de cotisation, moitié moins
     de points.
+  simulateur: >-
+    Ce n'est qu'un demi-tarif du RAAP, dont il a les limites : le minimum de
+    trente points par an n'est pas appliqué.
   textes:
     - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II : la moitié du taux", id: LEGIARTI000041766050}

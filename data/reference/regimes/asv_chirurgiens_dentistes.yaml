@@ -326,6 +326,7 @@ servi:
       `asv_chirurgiens_dentistes_valeur_de_service`, que la liquidation
       nomme par `valeur_par_tranche`).
 caisse:
+  relue: {le: 2026-12-23, regle: "b63a2800a5da"}
   ident: asv_chirurgiens_dentistes
   rang: 432
   famille: independant
@@ -337,12 +338,12 @@ caisse:
     de leur complémentaire.
   mode: points
   droits: >-
-    Des points : dix par an pour le forfait, 1 648,76 € à la charge du
+    Des points : dix par an pour le forfait, {regle.cotisation.1.cotisation_forfaitaire_euros} € à la charge du
     dentiste en 2025, et jusqu'à 1,93 de plus pour l'ajustement sur le
     revenu.
   calcul: >-
-    Pension = points × valeur de service, 28,5747 € en 2025 pour les points
-    acquis depuis 2006 ; moins 1,25 % par trimestre manquant avant 67 ans.
+    Pension = points × valeur de service, {regle.servi.1.valeur_point_euros} € en 2025 pour les points
+    acquis depuis 2006 ; moins {regle.liquidation.1.decote_par_trimestre} % par trimestre manquant avant {regle.liquidation.1.age_taux_plein} ans.
   argent: >-
     Les cotisations des dentistes ; l'assurance maladie paie les deux tiers
     du forfait et la moitié de l'ajustement (guide de la CNAVPL, 2025).
@@ -356,6 +357,10 @@ caisse:
   fait: >-
     Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus
     grande part de la cotisation.
+  simulateur: >-
+    La cotisation d'avant 2007 et la valeur du point d'avant 1995 sont estimées ;
+    le partage de la cotisation avec l'assurance maladie est celui de 2025,
+    supposé le même chaque année.
   textes:
     - {reference: "décret n° 78-283 du 28 février 1978 : le régime rendu obligatoire", id: LEGITEXT000006062837}
     - {reference: "décret n° 2007-458 du 25 mars 2007 : forfait, ajustement, valeur de service", id: LEGIARTI000006261863}

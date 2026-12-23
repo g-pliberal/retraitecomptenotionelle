@@ -38,6 +38,7 @@ inventaire:
     et à la retraite par rente que la loi de 1992 a ouverte (FONPEL,
     CAREL), facultative. Aucun règlement n'est publié.
 caisse:
+  relue: {le: 2026-12-23, regle: "b39e2370708a"}
   ident: elus_locaux_avant_1992
   rang: 489
   famille: elus
@@ -60,5 +61,8 @@ caisse:
     ni la Caisse des dépôts ne comptent.
   decide: La loi de 1992, qui fait honorer les droits acquis.
   fait: Des droits d'avant 1992, que les collectivités paient jusqu'au bout.
+  simulateur: >-
+    Chaque collectivité avait son contrat, qui n'est pas publié. L'Ircantec des
+    élus, elle, se calcule.
   textes:
     - {reference: "loi n° 92-108 du 3 février 1992, article 32 : les droits acquis honorés", id: LEGIARTI000006367557}

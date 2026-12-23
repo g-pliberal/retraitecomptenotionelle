@@ -94,6 +94,7 @@ cotisation:
     taux_cotisation_retraite: 0.1600
     part_salariale: 0.30
 caisse:
+  relue: {le: 2026-12-23, regle: "ecb6d442f7b1"}
   ident: regimes_professionnels_integres
   rang: 24
   famille: prive
@@ -123,5 +124,8 @@ caisse:
     Les accords de chaque profession, puis ceux de l'Agirc-Arrco.
   fait: >-
     Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments.
+  simulateur: >-
+    Il applique à tous les règles de la banque ; celles des organismes de Sécurité
+    sociale, des caisses d'épargne ou d'Air France n'y sont pas.
   textes:
     - {reference: "loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne", id: LEGIARTI000006711574}

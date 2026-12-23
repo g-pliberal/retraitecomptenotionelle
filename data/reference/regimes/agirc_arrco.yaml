@@ -138,6 +138,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "56b8a5b1b1ac"}
   ident: agirc_arrco
   rang: 20
   famille: prive

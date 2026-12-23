@@ -19,6 +19,7 @@ inventaire:
     Une prestation financée par les collectivités, sans cotisation du
     bénéficiaire : ce n'est pas un régime de retraite au sens du modèle.
 caisse:
+  relue: {le: 2026-12-23, regle: "418d16b7946f"}
   ident: sapeurs_pompiers_volontaires
   rang: 492
   famille: special
@@ -39,5 +40,8 @@ caisse:
     ne publie pas.
   decide: Le Parlement, par la loi de 1996 ; l'APFR gère et contrôle.
   fait: Une reconnaissance du volontariat plus qu'une retraite.
+  simulateur: >-
+    C'est une prestation payée par les collectivités, non une retraite où l'on
+    cotise.
   textes:
     - {reference: "loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation", id: LEGIARTI000006367738}

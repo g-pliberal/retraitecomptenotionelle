@@ -45,8 +45,7 @@ inventaire:
     le même jour (asv_sages_femmes, asv_directeurs_laboratoire). En secteur
     1, les caisses paient les deux tiers, que le compte notionnel reçoit
     comme une part patronale ; en secteur 2, statut à part depuis le même
-    jour, le médecin paie tout, et le compte le porte comme sa cotisation. Les points d'ajustement sont pris au
-    plafond de neuf par an, atteint dès 68 000 € de revenu. Le forfait de
+    jour, le médecin paie tout, et le compte le porte comme sa cotisation. Le forfait de
     2017 à 2024, revalorisé sur le revenu moyen des médecins, est projeté
     sur les prix depuis 2016. Le tarif de la consultation, base du forfait
     jusqu'en 2011, n'est pas une série du dépôt : la fiche le prend à 75 F
@@ -1099,6 +1098,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "5c1b7de6e1cf"}
   ident: asv_conventionnes
   rang: 430
   famille: independant
@@ -1113,7 +1113,7 @@ caisse:
     Des points : 27 par an pour la part forfaitaire de la cotisation, jusqu'à
     9,5 de plus pour sa part proportionnelle, neuf avant 2026.
   calcul: >-
-    Pension = points × valeur du point, 11,82 € depuis 2025 pour un départ
+    Pension = points × valeur du point, {regle.servi.1.valeur_point_euros} € depuis 2025 pour un départ
     depuis 2017, fixée par décret.
   argent: >-
     Les cotisations des médecins ; l'assurance maladie paie les deux tiers de
@@ -1124,5 +1124,7 @@ caisse:
   fait: >-
     Ses médecins retraités montent vite : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}, à cotisants presque égaux.
+  simulateur: >-
+    Une partie des cotisations d'avant 2012 et de 2017 à 2024 est estimée.
   textes:
     - {reference: "décret n° 72-968 du 27 octobre 1972, article 2 : les points et la cotisation", id: LEGIARTI000054168410}

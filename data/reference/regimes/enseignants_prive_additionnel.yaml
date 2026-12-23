@@ -213,6 +213,7 @@ cotisation:
       et 1,5 % salarial, le droit commun de l'arrêté une fois la
       dérogation épuisée (art. 1, LEGIARTI000049688551).
 caisse:
+  relue: {le: 2026-12-23, regle: "4ae22051729c"}
   ident: enseignants_prive_additionnel
   rang: 481
   famille: prive

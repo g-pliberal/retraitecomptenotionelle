@@ -25,7 +25,7 @@ ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
 régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->118<!--/--> lignes d'inventaire,
-<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->52<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
+<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->53<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
 `limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->5<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
@@ -8469,16 +8469,18 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 22 décembre 2026.** La page « Les régimes de retraite »
+**Reprise, au 23 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 89 fiches, écrites dans le bloc `caisse` de chaque régime :
 58 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role`. Chacune
 nomme l'organisme qui la gère, et suit la famille de son statut, sauf raison
 écrite. En tête, le dernier effectif observé, avec son année et ses sources ;
 le COR ne dessine que les courbes. Lire `docs/definitions.md` avant d'ajouter
-une fiche ou un chiffre : la mise à jour de fin novembre y est. Reste, dans
-l'ordre : compléter les séries des fiches à une seule année ; ajouter la pension
-moyenne. Notes : `193/2026-12-22-le-nom-le-compte-et-les-familles.md` et
-`193/2026-12-22-les-chiffres-observes-en-tete.md`.
+une fiche ou un chiffre : la mise à jour de fin novembre y est. Le nom de
+chaque régime se lit à côté de son disque. Reste, dans l'ordre : compléter les
+séries des fiches à une seule année ; ajouter la pension moyenne. Notes :
+`193/2026-12-22-le-nom-le-compte-et-les-familles.md`,
+`193/2026-12-22-les-chiffres-observes-en-tete.md`,
+`193/2026-12-22-les-bulles-lisibles.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur
@@ -8541,14 +8543,14 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 196. Une fiche par régime : la bulle de « Les caisses » dans le fichier de son régime — `en cours`
 
-**Reprise, au 7 décembre 2026.** Les 46 bulles de la page des régimes
-sont dans les fiches de leur régime, bloc `caisse`. Les erreurs de
-classement du constat du 7 décembre sont corrigées : Urssaf et CFE
-retirées, CANSSM ajoutée, CPRPF, Pacifique, ASV des médecins, la `nature` de chaque
-organisme (76, dont 57 caisses). Reste : les codes de données de chaque
-caisse dans le bloc (étape B) ; une seule liste de textes par régime, le nom
-du SRE, la Polynésie (étape C) ; puis D. Note :
-`196/2026-12-07-erreurs-de-classement.md`.
+**Reprise, au 23 décembre 2026.** Les fiches relient le simulateur à la
+page des régimes : le résultat nomme chaque régime et mène à sa fiche, la fiche
+dit ce que le simulateur calcule et ouvre une situation à simuler. Ses nombres
+se lisent dans la règle ; une règle qui change demande de relire la fiche
+(`python scripts/relire_fiche.py`). Reste : les codes de données de chaque
+caisse dans le bloc (étape B) ; une seule liste de textes par régime et une
+seule population (étape C) ; puis D. Note :
+`196/2026-12-23-ce-que-le-simulateur-calcule-et-la-relecture.md`.
 
 **D'où elle vient.** Le 7 décembre 2026, le propriétaire demande s'il ne
 serait pas logique de tout regrouper, pour chaque régime, dans la même fiche

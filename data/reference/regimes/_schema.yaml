@@ -161,7 +161,23 @@ champs_regime:
         branches, `si_plus_de_retraites_que_de_cotisants` et `sinon`, quand la
         phrase dépend de ce rapport
       sans_rapport: "pourquoi la fiche ne divise pas les cotisants par les retraités, quand les deux ne comptent pas la même chose ; facultatif"
+      simulateur: >-
+        ce qui manque au calcul du régime, ou pourquoi il n'est pas calculé, dit
+        au lecteur en une ou deux phrases : la version courte de `manque` ou de
+        `raison_hors_champ`. Exigé de toute fiche dont la couverture n'est pas
+        `modelise`, et d'elles seules
+      exemple: >-
+        ce qui distingue la situation que la fiche propose de simuler de celle
+        que la page prend d'office (né en 1970, au travail à 22 ans, le premier
+        statut du régime ; `EXEMPLE_D_OFFICE`, moteur/js/pages.js) : `naissance`,
+        `age` du départ, `salaire`, `primes` ; `false` quand aucun métier du
+        menu n'y mène ; facultatif
       textes: "les textes que la fiche cite, chacun `{reference, id}` (identifiant DILA, ou null)"
+      relue: >-
+        la dernière relecture des phrases contre la règle, `{le, regle}` : son
+        jour, et l'empreinte de la règle en vigueur ce jour-là et depuis. Une
+        règle qui change la périme, et la suite rougit ; ne s'écrit que par
+        `scripts/relire_fiche.py <régime> --relue`
   inventaire:
     description: >-
       la ligne du régime dans l'inventaire de tous les régimes, calculés ou

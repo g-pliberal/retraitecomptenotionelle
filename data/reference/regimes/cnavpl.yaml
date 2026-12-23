@@ -623,6 +623,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "1dd144cf38be"}
   ident: cnavpl
   rang: 90
   famille: independant
@@ -643,6 +644,9 @@ caisse:
   fait: >-
     {reserves_md} milliards d'euros de réserves, presque tous dans les caisses
     de métier.
+  simulateur: >-
+    Le choix ouvert de 2019 à 2023, de passer à la Sécurité sociale des
+    indépendants, n'y est pas.
   textes:
     - {reference: "code de la sécurité sociale, L. 641-1 : une caisse nationale et des sections professionnelles", id: LEGIARTI000036391505}
     - {reference: "code de la sécurité sociale, L. 643-1 : la retraite de base en points", id: LEGIARTI000021537907}

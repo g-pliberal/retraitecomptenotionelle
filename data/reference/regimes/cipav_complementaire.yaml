@@ -492,6 +492,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "9f9cbc906749"}
   ident: cipav
   rang: 120
   famille: independant
@@ -502,8 +503,8 @@ caisse:
     quelques autres métiers que la loi nomme.
   mode: points
   droits: >-
-    Une cotisation proportionnelle au revenu achète des points : 11 % jusqu'au
-    plafond de la Sécurité sociale, 21 % de un à quatre plafonds, depuis 2025.
+    Une cotisation proportionnelle au revenu achète des points : {regle.cotisation.1.taux_cotisation_retraite} % jusqu'au
+    plafond de la Sécurité sociale, {regle.cotisation.2.taux_cotisation_retraite} % de un à quatre plafonds, depuis 2025.
   calcul: Pension annuelle = vos points × la valeur du point.
   decide: >-
     Son conseil, élu par les affiliés, propose ; l'État fixe les règles par

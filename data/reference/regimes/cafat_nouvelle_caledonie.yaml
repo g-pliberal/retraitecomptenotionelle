@@ -415,6 +415,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "4437b047624f"}
   ident: cafat_nouvelle_caledonie
   rang: 410
   famille: outre_mer
@@ -427,7 +428,7 @@ caisse:
   mode: points
   droits: Des points, achetés par les cotisations sur le salaire.
   calcul: >-
-    Pension = points × valeur du point ; le taux plein demande 62 ans et
+    Pension = points × valeur du point ; le taux plein demande {regle.liquidation.1.age_taux_plein} ans et
     trente-sept années d'activité en 2026.
   argent: >-
     Les cotisations des salariés et des employeurs ; le régime est en déficit
@@ -440,6 +441,9 @@ caisse:
   fait: >-
     Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee},
     {cotisants} fin {annee}, quand ses pensionnés montent.
+  simulateur: >-
+    Le plafond est celui de la métropole, le taux de cotisation celui de 2026 pour
+    toute la carrière, et ce que rapportait un point avant 2001 est estimé.
   textes:
     - {reference: "loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie, article 22 : la protection sociale est de sa compétence", id: JORFTEXT000000393606}
     - {reference: "délibération n° 458 du 8 janvier 2009 portant réforme de l'assurance vieillesse, rédaction du 24 février 2022 (congrès, hors JORF)", id: null}

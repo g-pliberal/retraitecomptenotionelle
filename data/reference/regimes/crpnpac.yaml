@@ -404,6 +404,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "8c71c12498ae"}
   ident: crpn
   rang: 310
   famille: special
@@ -415,11 +416,15 @@ caisse:
   droits: Des annuités de vol.
   calcul: >-
     Pension = 1,85 % du salaire de la carrière par annuité ; le taux plein,
-    55,5 %, demande trente annuités.
+    {regle.liquidation.1.taux_plein} %, demande trente annuités.
   decide: >-
     Le gouvernement, par décret ; un conseil de la profession fixe le taux
     d'appel.
   fait: >-
     {reserves_md} milliards de réserves : {ans_de_reserves} ans de pensions.
+  simulateur: >-
+    Les conditions de départ plus dures, montées par étapes de 2012 à 2021, n'y
+    sont pas ; le salaire est celui de toute la carrière, non des vingt-cinq
+    meilleures années, et une partie des taux de cotisation est supposée.
   textes:
     - {reference: "code des transports, R. 6527-22 : le taux plein à trente annuités, et la décote", id: LEGIARTI000048325102}

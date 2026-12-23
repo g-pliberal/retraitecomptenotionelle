@@ -394,6 +394,7 @@ cotisation:
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
 caisse:
+  relue: {le: 2026-12-23, regle: "5a3db4c303b4"}
   ident: crpnpac_tranche_2
   rang: 480
   famille: special
@@ -417,5 +418,10 @@ caisse:
     pensionnés, que la CRPN compte avec ceux de la première.
   decide: Le gouvernement, par décret au code de l'aviation civile.
   fait: Une seconde tranche du même régime, pour les plus hauts salaires.
+  simulateur: >-
+    Mêmes limites que pour la première tranche : les conditions de départ de 2012
+    à 2021 n'y sont pas, et le salaire est celui de toute la carrière, non des
+    vingt-cinq meilleures années.
+  exemple: {salaire: 18000}
   textes:
     - {reference: "code de l'aviation civile, R. 426-16-1-1 : la seconde tranche", id: null}

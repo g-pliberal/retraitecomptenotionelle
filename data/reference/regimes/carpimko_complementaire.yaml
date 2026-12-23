@@ -640,6 +640,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "67d85e974b0b"}
   ident: carpimko
   rang: 140
   famille: independant
@@ -650,7 +651,7 @@ caisse:
     libéraux.
   mode: points
   droits: >-
-    Depuis 2026, une cotisation de 8,7 % du revenu, jusqu'à trois plafonds de
+    Depuis 2026, une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu, jusqu'à trois plafonds de
     la Sécurité sociale, achète des points.
   calcul: Pension annuelle = vos points × la valeur du point.
   decide: >-

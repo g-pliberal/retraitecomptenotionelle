@@ -33,6 +33,7 @@ inventaire:
     obligatoire (fiche `elus_nouvelle_caledonie_cafat`). Aucun texte
     polynésien lu : LexPol refuse la connexion.
 caisse:
+  relue: {le: 2026-12-23, regle: "791740548f65"}
   ident: elus_pacifique
   rang: 490
   famille: elus
@@ -55,5 +56,8 @@ caisse:
     Le congrès et les provinces de la Nouvelle-Calédonie, l'assemblée de la
     Polynésie française.
   fait: Des régimes d'assemblée, fixés sur place.
+  simulateur: >-
+    Les assemblées locales fixent elles-mêmes ces régimes, dont les règles n'ont
+    pas pu être lues.
   textes:
     - {reference: "loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres", id: LEGIARTI000028213954}

@@ -44,6 +44,7 @@ inventaire:
     général, puis éteintes. La fiche `retrep_avantages_temporaires` le
     décrit en dix versions, du 1er janvier 1980 à aujourd'hui.
 caisse:
+  relue: {le: 2026-12-23, regle: "61cd9136b22d"}
   ident: retrep
   rang: 73
   famille: public
@@ -74,6 +75,9 @@ caisse:
   fait: >-
     Un avantage temporaire : il s'éteint quand le régime général prend le
     relais.
+  simulateur: >-
+    Le départ anticipé des maîtres du privé manque : leur retraite se calcule à
+    l'âge de droit commun.
   textes:
     - {reference: "décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres", id: LEGITEXT000006063310}
     - {reference: "code de l'éducation, L. 914-1-1 : le régime temporaire de retraite", id: LEGIARTI000025058639}

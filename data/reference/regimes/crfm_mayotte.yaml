@@ -33,6 +33,7 @@ inventaire:
     règlement, adopté localement, n'est pas dans l'index (fiche
     `crfm_mayotte_pension_unique`).
 caisse:
+  relue: {le: 2026-12-23, regle: "501680cf7d91"}
   ident: crfm_mayotte
   rang: 75
   famille: public
@@ -59,6 +60,9 @@ caisse:
   fait: >-
     Une caisse en liquidation, dont les retraités sont payés par la CNRACL
     ou par l'État.
+  simulateur: >-
+    Ses affiliés sont passés dans la fonction publique : leur carrière se calcule
+    là, sans la part que leur ancien règlement leur garde.
   textes:
     - {reference: "loi n° 2001-616 du 11 juillet 2001, article 64-1 : intégration et dissolution", id: LEGIARTI000025950147}
     - {reference: "décret n° 2013-255 du 26 mars 2013, article 2 : la CNRACL ou l'État paient", id: LEGIARTI000027239454}

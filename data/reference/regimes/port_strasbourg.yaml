@@ -59,6 +59,7 @@ cotisation:
     taux_cotisation_retraite: 0.1085
     perimetre_taux: agent_seul
 caisse:
+  relue: {le: 2026-12-23, regle: "54b47930bc44"}
   ident: port_strasbourg
   rang: 482
   famille: special
@@ -74,5 +75,8 @@ caisse:
     ni ses pensionnés.
   decide: Le port, par son règlement de retraite.
   fait: Un régime propre à un seul établissement, réglé par lui.
+  simulateur: >-
+    Son règlement n'est pas publié : le résultat est une estimation, avec les
+    mêmes règles de 1930 à aujourd'hui.
   textes:
     - {reference: "règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)", id: null}

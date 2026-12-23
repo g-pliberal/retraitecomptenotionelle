@@ -400,6 +400,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "34aceed62be7"}
   ident: msa_salaries
   rang: 240
   famille: agricole
@@ -408,7 +409,7 @@ caisse:
   mode: trimestres
   droits: Les mêmes règles que le régime général, et l'Agirc-Arrco en complémentaire.
   calcul: >-
-    Pension = salaire moyen des 25 meilleures années × 50 % × (trimestres ÷
+    Pension = salaire moyen des 25 meilleures années × {regle.liquidation.1.taux_plein} % × (trimestres ÷
     trimestres exigés). Depuis septembre 2026, on en retient 24 pour le parent
     d'un enfant et 23 à partir de deux, si des trimestres lui sont comptés pour
     eux.

@@ -1019,6 +1019,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "ec037ef02a7c"}
   ident: msa_exploitants
   rang: 220
   famille: agricole
@@ -1041,6 +1042,9 @@ caisse:
   fait: >-
     Sur 100 € reçus par le régime en {annee_financement}, {part.cotisations} €
     seulement venaient des cotisations des agriculteurs.
+  simulateur: >-
+    Le revenu cadastral d'avant 1990 est déduit de votre revenu. Les pensions des
+    conjoints et des aides familiaux sont sous-estimées.
   textes:
     - {reference: "code rural et de la pêche maritime, L. 732-24 : la pension forfaitaire et la pension proportionnelle", id: LEGIARTI000053280317}
     - {reference: "code rural et de la pêche maritime, L. 732-63 : le complément jusqu'à 85 % du Smic net agricole", id: LEGIARTI000053280353}

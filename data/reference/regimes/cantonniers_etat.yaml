@@ -38,6 +38,7 @@ inventaire:
     la Caisse des dépôts : plus de carrière à simuler. L'index n'a des
     textes de 1896 et 1950 que les titres.
 caisse:
+  relue: {le: 2026-12-23, regle: "29afeace3a18"}
   ident: cantonniers_etat
   rang: 79
   famille: public
@@ -61,6 +62,9 @@ caisse:
     gère sans les compter dans son rapport annuel.
   decide: Le gouvernement, par décret ; la Caisse des dépôts liquide et paie.
   fait: Un régime d'avant 1945, qui ne sert plus que des pensions résiduelles.
+  simulateur: >-
+    Il n'en reste que quelques rentes d'avant la Sécurité sociale : plus de
+    carrière à simuler.
   textes:
     - {reference: "décret du 22 février 1896 : la retraite des cantonniers de l'État", id: JORFTEXT000000848515}
     - {reference: "décret n° 93-426 du 18 mars 1993, article 2 : les fonds spéciaux", id: LEGIARTI000006928885}

@@ -350,6 +350,7 @@ cotisation:
 # dépôts : « Les retraites de base ont été revalorisées de 0,3 % au 1er janvier
 # 2019 »), ce que le moteur fait déjà.
 caisse:
+  relue: {le: 2026-12-23, regle: "41dfa1c9411a"}
   ident: canssm_personnel
   rang: 376
   famille: special
@@ -373,6 +374,9 @@ caisse:
   fait: >-
     Fermé en 2005 : {cotisants} agents cotisent encore pour {retraites}
     pensions fin {annee}.
+  simulateur: >-
+    Les règles d'avant 1993 et la cotisation d'avant 1991 ne sont pas lues : il
+    prend celles des fonctionnaires de l'État.
   textes:
     - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel", id: LEGIARTI000006764858}
     - {reference: "arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés", id: JORFTEXT000021334669}

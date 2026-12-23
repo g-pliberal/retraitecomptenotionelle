@@ -624,6 +624,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "626020e98e5b"}
   ident: enim
   rang: 270
   famille: special
@@ -637,6 +638,9 @@ caisse:
   decide: Le gouvernement.
   fait: >-
     L'État a payé {part.etat} € sur 100 en {annee_financement}.
+  simulateur: >-
+    Les services d'avant 1941, la pension d'invalidité et le départ anticipé pour
+    l'amiante manquent.
   textes:
     - {reference: "code des transports, L. 5551-1 : les marins affiliés", id: LEGIARTI000042175295}
     - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins : le salaire forfaitaire par catégorie", id: JORFTEXT000000512335}

@@ -288,6 +288,7 @@ servi:
     plafond_majoration_enfants: 2367.48  # celui de la fiche `agirc_arrco`
     plafond_majoration_annee: 2025
 caisse:
+  relue: {le: 2026-12-23, regle: "3e2914b35629"}
   ident: carcom
   rang: 23
   famille: special
@@ -316,5 +317,8 @@ caisse:
     Les partenaires sociaux de l'Agirc-Arrco, depuis l'accord de 2017.
   fait: >-
     Une caisse dont les mines ont fermé : ses droits vivent dans l'Agirc-Arrco.
+  simulateur: >-
+    Son règlement de 1960 n'est pas publié : il applique les règles de l'Arrco.
+    L'allocation versée par l'employeur avant 60 ans manque.
   textes:
     - {reference: "décret n° 2004-1466 du 23 décembre 2004, article 2 : les allocations de l'ANGDM", id: LEGIARTI000036405021}

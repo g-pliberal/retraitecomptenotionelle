@@ -3928,7 +3928,43 @@ function organismesEnClair(codes, gestionnaires) {
   }).join(" ; ");
 }
 
-function ficheDeLaCaisse(ident, c, t, gerePar) {
+/** Ce que le simulateur fait d'un régime, selon sa couverture à l'inventaire. */
+const CE_QUE_LE_SIMULATEUR_CALCULE = {
+  modelise: "Le simulateur calcule ce régime en entier.",
+  partiel: "Le simulateur calcule ce régime en partie.",
+  routage: "Le simulateur le calcule par un autre régime.",
+  a_modeliser: "Le simulateur ne le calcule pas encore.",
+  hors_champ: "Le simulateur ne le calcule pas.",
+};
+
+/**
+ * La situation qu'une fiche propose de simuler, quand elle n'en dit rien
+ * (`exemple`, au bloc `caisse`) : une carrière entière sous le premier métier
+ * du régime. `tests/test_du_resultat_aux_fiches.py` vérifie que son régime y
+ * sert une pension.
+ */
+const EXEMPLE_D_OFFICE = { naissance: 1970, age: 64, salaire: 2800, primes: 0 };
+
+/** Ce que le simulateur calcule du régime, et un lien vers une situation. */
+function simulateurDeLaFiche(t, ligne, statuts) {
+  const phrase = CE_QUE_LE_SIMULATEUR_CALCULE[ligne.couverture]
+    + (t.simulateur ? ` ${echapper(t.simulateur)}` : "");
+  const statut = ligne.statuts[0];
+  const calcule = ["modelise", "partiel", "routage"].includes(ligne.couverture);
+  if (!calcule || !statut || t.exemple === false) return `<p>${phrase}</p>`;
+  const e = { ...EXEMPLE_D_OFFICE, ...t.exemple };
+  // Le mois qui suit l'anniversaire : né un 1er janvier, on part le 1er février.
+  const requete = new URLSearchParams({
+    unite_revenu: "euros_mois", naissance: `${e.naissance}-01-01`,
+    debut: `${e.naissance + 22}-01-01`, liquidation: `${e.naissance + e.age}-02-01`,
+    statut, salaire: e.salaire, ...(e.primes ? { primes: e.primes } : {}),
+  }).toString();
+  return `<p>${phrase}</p><p><a class="caisse-exemple" `
+    + `href="${echapper(g.lienAvecRequete("/simuler", requete))}">Simuler une carrière : `
+    + `${echapper(statuts[statut].libelle)}, naissance en ${e.naissance}, départ à ${e.age} ans</a></p>`;
+}
+
+function ficheDeLaCaisse(ident, c, t, gerePar, simulateur) {
   // Une réserve absente des données n'est pas une réserve nulle (22 décembre
   // 2026) : « Aucune » ne se dit que d'un montant publié à zéro. Un régime qui
   // verse au pot d'un plus grand dit les réserves de celui-ci.
@@ -3962,6 +3998,7 @@ function ficheDeLaCaisse(ident, c, t, gerePar) {
         : demographieDeLaCaisse(ident, c))
     + question(7, "Combien elle encaisse et dépense, d'année en année",
       c.comptes ? comptesDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.comptes}</p>`)
+    + question(8, "Ce que le simulateur en calcule", simulateur)
     + textesDeLaCaisse(t), `caisse-${ident}`);
 }
 
@@ -4014,17 +4051,23 @@ function fichesDesRegimes(contexte) {
     return code;
   };
   const nom = (code) => echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
-  /** Le nom du régime, lié à sa fiche, et sa caisse, ou qui l'a repris. */
-  const lie = (code) => {
+  /**
+   * Le nom du régime, lié à sa fiche, et sa caisse, ou qui l'a repris. Quand
+   * la ligne réunit d'anciens régimes (`parts`) sans le sien, elle dit lesquels
+   * il a repris : on n'y a jamais cotisé à lui-même.
+   */
+  const lie = (code, parts = [code]) => {
     const chef = dAujourdhui(code);
     const ident = idents.get(chef);
     if (!ident) return nom(code);
     const texte = textes[ident];
     const caisse = texte.gerePar || caisseDuRegime(chef, inventaire, gestionnaires);
     // Le nom porte souvent le sigle de sa caisse : on ne le dit pas deux fois.
+    const sansArticle = echapper(caisse.replace(/^(la|le|les|fédération) /i, ""));
     const suite = chef !== code ? `repris par : ${echapper(texte.court)}`
-      : nom(code).includes(echapper(caisse.replace(/^(la|le|les|fédération) /i, ""))) ? ""
-        : `géré par ${echapper(caisse)}`;
+      : !parts.includes(code) ? `a repris : ${parts.map(nom).join(", ")}`
+        : nom(code).toLowerCase().includes(sansArticle.toLowerCase()) ? ""
+          : `géré par : ${echapper(caisse)}`;
     return `<a href="${g.lien("/regimes", `caisse-${ident}`)}">${nom(code)}</a>`
       + (suite && ` <small class="discret">${suite}</small>`);
   };
@@ -4086,7 +4129,7 @@ function regimesDeRetraite(contexte) {
           + (grande ? "" : `<i class="disque${c.retraites === null ? " vide" : ""}"></i>`)
           + `<span><b>${TEXTE[ident].court}</b><small>${effectif === null ? "effectifs ?"
             : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
-          + `<small class="gere-par">géré par ${echapper(TEXTE[ident].gerePar
+          + `<small class="gere-par">géré par : ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
               gestionnaires))}</small></span></a></li>`;
       }).join("");
@@ -4111,7 +4154,7 @@ function regimesDeRetraite(contexte) {
       const caisse = caisseDuRegime(l.code, inventaire, contexte.paquet.gestionnaires || {});
       return `<li><a class="pastille-regime" href="${g.lien("/regimes", "les-regimes")}" `
         + `data-vers="les-regimes" data-regime="${l.code}">${echapper(nom)}`
-        + (caisse ? `<small class="gere-par">géré par ${echapper(caisse)}</small>` : "")
+        + (caisse ? `<small class="gere-par">géré par : ${echapper(caisse)}</small>` : "")
         + "</a></li>";
     }).join("");
     return `<div class="famille-de-caisses"><h3>${echapper(libelle)}</h3>`
@@ -4141,10 +4184,13 @@ function regimesDeRetraite(contexte) {
     + 'data-vers="toutes-les-caisses-depliant">Les '
     + `${Object.keys(gestionnaires).length} organismes</a>, plus bas.`,
   );
-  const fiches = idents.map((ident) => ficheDeLaCaisse(ident, donnees[ident],
-    TEXTE[ident], TEXTE[ident].gerePar || organismesEnClair(
-      (inventaire.find((l) => l.code === TEXTE[ident].regime) || {}).gestionnaires,
-      gestionnaires))).join("\n");
+  const fiches = idents.map((ident) => {
+    const t = TEXTE[ident];
+    const ligne = inventaire.find((l) => l.code === t.regime);
+    return ficheDeLaCaisse(ident, donnees[ident], t,
+      t.gerePar || organismesEnClair(ligne.gestionnaires, gestionnaires),
+      simulateurDeLaFiche(t, ligne, contexte.paquet.affiliations));
+  }).join("\n");
   // Tous les régimes que les fiches recensent, et ce que le modèle en calcule :
   // la liste est fabriquée depuis l'inventaire du paquet, jamais recopiée.
   const regimes = inventaireSection(contexte.paquet.inventaire,
@@ -9495,12 +9541,12 @@ function parOrigine(contexte, comparaison) {
     }
     if (groupes.length === 1) {
       const [[chef, codes]] = groupes;
-      lignes.push([`${titre}<br><span class="dont">${fiches.lie(chef)}</span>`,
+      lignes.push([`${titre}<br><span class="dont">${fiches.lie(chef, codes)}</span>`,
         ...cases(somme(codes))]);
     } else if (groupes.length > 1) {
       lignes.push([titre, ...cases(somme(groupes.flatMap(([, codes]) => codes)))]);
       for (const [chef, codes] of groupes) {
-        lignes.push([`<span class="dont">${fiches.lie(chef)}</span>`, ...cases(somme(codes))]);
+        lignes.push([`<span class="dont">${fiches.lie(chef, codes)}</span>`, ...cases(somme(codes))]);
       }
     }
   }
@@ -9634,7 +9680,7 @@ function detail(contexte, comparaison) {
       return `<li>${fiches.nom(code)} : ${g.eurosCentimes(pension.montant)} — `
         + `${g.franciser(echapper(pension.detail))}</li>`;
     });
-    return [fiches.lie(chef), g.eurosCentimes(somme(codes)),
+    return [fiches.lie(chef, codes), g.eurosCentimes(somme(codes)),
       `<details class="anciens">${g.sommaire(`Le calcul de ses ${codes.length} parts`)}`
       + `<ul>${parts.join("")}</ul></details>`];
   };

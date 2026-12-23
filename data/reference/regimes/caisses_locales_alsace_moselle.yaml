@@ -44,6 +44,7 @@ inventaire:
     statut territorial route vers la CNRACL, ce qui est juste pour les
     collectivités affiliées.
 caisse:
+  relue: {le: 2026-12-23, regle: "32f267a24f5e"}
   ident: caisses_locales_alsace_moselle
   rang: 76
   famille: public
@@ -69,6 +70,9 @@ caisse:
   decide: Chaque collectivité, par son règlement.
   fait: >-
     Des régimes qui s'éteignent : les collectivités rejoignent la CNRACL.
+  simulateur: >-
+    Chaque collectivité avait son règlement, qui n'est pas publié. Celles qui ont
+    rejoint la CNRACL se calculent là.
   textes:
     - {reference: "décret n° 2003-1306 du 26 décembre 2003, article 66 : l'affiliation à la CNRACL", id: LEGIARTI000023414174}
     - {reference: "décret n° 84-104 du 9 février 1984, article 2 : la liste des caisses", id: LEGIARTI000006766410}

@@ -774,7 +774,7 @@ def test_chaque_bulle_est_un_regime_et_nomme_sa_caisse():
     for ident, caisse in CAISSE_DE_CHAQUE_BULLE.items():
         bulle = carte[carte.index(f'data-vers="caisse-{ident}"'):]
         bulle = bulle[:bulle.index("</a>")]
-        assert f"géré par {caisse}" in html.unescape(bulle), (ident, bulle)
+        assert f"géré par : {caisse}" in html.unescape(bulle), (ident, bulle)
     # Gilles, 7 décembre : la bulle de la Cnav est un régime, le régime général.
     bulle = carte[carte.index('data-vers="caisse-cnav"'):]
     assert bulle[bulle.index(">") + 1:].startswith("<span><b>Régime général</b><small>")

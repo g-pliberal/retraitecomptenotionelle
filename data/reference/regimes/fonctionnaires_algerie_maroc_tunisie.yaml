@@ -35,6 +35,7 @@ inventaire:
     et les règles de coordination (services du 1er avril 1938 au 1er
     juillet 1962). Aucun cotisant depuis 1962.
 caisse:
+  relue: {le: 2026-12-23, regle: "957155343956"}
   ident: fonctionnaires_algerie_maroc_tunisie
   rang: 78
   famille: public
@@ -59,6 +60,8 @@ caisse:
   decide: Le Parlement, par les lois de garantie ; le gouvernement, par décret.
   fait: >-
     Fermées en 1962 : aucun cotisant, des pensions que l'État garantit.
+  simulateur: >-
+    Ces caisses n'ont plus de cotisant depuis 1962 : plus de carrière à simuler.
   textes:
     - {reference: "décret du 16 juillet 1907 : la caisse des retraites de l'Algérie", id: JORFTEXT000000664903}
     - {reference: "décret n° 68-326 du 5 avril 1968 : les services d'Algérie validés", id: JORFTEXT000000514424}

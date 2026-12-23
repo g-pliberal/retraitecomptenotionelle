@@ -371,6 +371,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "40cf15983ccc"}
   ident: carpv
   rang: 200
   famille: independant
@@ -385,6 +386,9 @@ caisse:
     cotisations chaque année.
   fait: >-
     Chez les vétérinaires, la complémentaire pèse plus lourd que la base.
+  simulateur: >-
+    Les montants de cotisation d'avant 2016 sont estimés, et les règles d'âge lues
+    en 2021 sont supposées les mêmes avant.
   textes:
     - {reference: "statuts du régime complémentaire, rédaction de l'arrêté du 18 octobre 2021", id: JORFTEXT000044220734}
     - {reference: "décret n° 2021-1358 : les cotisations du régime complémentaire", id: LEGIARTI000044223137}

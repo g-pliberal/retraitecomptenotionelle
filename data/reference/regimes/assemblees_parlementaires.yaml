@@ -504,6 +504,7 @@ cotisation:
     taux_cotisation_retraite: 0.3255
     part_salariale: 0.333333
 caisse:
+  relue: {le: 2026-12-23, regle: "f278366facdd"}
   ident: assemblees_parlementaires
   rang: 377
   famille: elus
@@ -526,5 +527,9 @@ caisse:
   fait: >-
     {retraites} pensionnés fin {annee} pour 925 sièges ; l'Assemblée paie
     plus des trois quarts des pensions de ses anciens députés.
+  simulateur: >-
+    Il suit le règlement des députés, et l'applique aux sénateurs, dont le
+    règlement n'est pas publié. Leurs retraites complémentaires et la cotisation
+    de l'Assemblée d'avant 2018 manquent.
   textes:
     - {reference: "règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018", id: JORFARTI000036376107}

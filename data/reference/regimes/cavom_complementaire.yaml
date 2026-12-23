@@ -295,6 +295,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "97826ff01648"}
   ident: cavom
   rang: 210
   famille: independant
@@ -305,13 +306,17 @@ caisse:
     administrateurs et mandataires judiciaires, avocats aux Conseils.
   mode: points
   droits: >-
-    Une cotisation de 12,5 % du revenu, jusqu'à huit plafonds de la Sécurité
+    Une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu, jusqu'à huit plafonds de la Sécurité
     sociale, achète des points.
   calcul: Pension annuelle = vos points × la valeur du point.
   decide: >-
     Son conseil, élu par les affiliés, propose les règles ; l'État les
     approuve par arrêté.
   fait: Ses salariés cotisent au même régime que les libéraux, à un taux moindre.
+  simulateur: >-
+    Les bornes des classes de cotisation ne sont connues que pour 2014, et la
+    valeur du point que depuis 2012 : le reste est estimé. Les régimes d'avant
+    1979 manquent.
   textes:
     - {reference: "décret n° 79-265 du 27 mars 1979, article 2 : la cotisation", id: LEGIARTI000054168585}
     - {reference: "décret n° 2015-1875 du 30 décembre 2015 : la cotisation proportionnelle", id: JORFTEXT000031740732}

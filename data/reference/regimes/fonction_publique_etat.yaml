@@ -391,6 +391,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "1a8bedacbe44"}
   ident: fpe
   rang: 30
   famille: public
@@ -405,7 +406,7 @@ caisse:
     Chaque trimestre de service compte. Les primes n'ouvrent presque pas de
     droits ici : elles vont à la RAFP.
   calcul: >-
-    Pension = traitement indiciaire des 6 derniers mois × 75 % × (vos
+    Pension = traitement indiciaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (vos
     trimestres ÷ les trimestres exigés). Pas de moyenne sur 25 ans : c'est la
     fin de carrière qui compte.
   decide: Le Parlement, par la loi. Les pensions sont payées par le budget de l'État.
@@ -413,6 +414,10 @@ caisse:
     Il n'y a pas de caisse : l'État paie les pensions de ses anciens agents,
     et verse pour cela une contribution sur le traitement de ses agents
     actifs, fixée pour équilibrer le compte.
+  simulateur: >-
+    Les bonifications pour campagne, dépaysement ou services aériens n'y sont pas,
+    ni le rachat d'années d'études. Le temps partiel y compte comme un temps
+    plein.
   textes:
     - {reference: "code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète", id: LEGIARTI000053280906}
     - {reference: "code des pensions civiles et militaires de retraite, L. 14 : la décote", id: LEGIARTI000048844775}

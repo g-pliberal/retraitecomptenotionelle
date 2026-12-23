@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from retraite_notionnelle.donnees.caisses_du_site import bulles
 from retraite_notionnelle.donnees.regimes import fiche_de_regime, fichiers_de_regimes
@@ -129,3 +130,110 @@ def test_la_page_remplit_les_codes_des_chiffres():
     assert not re.search(r"\{[a-z_.]+\}", fiches)
     cnracl = corps[corps.index('id="caisse-cnracl"'):corps.index('id="caisse-ircantec"')]
     assert re.search(r"\d+ € sur 100 de ses dépenses", re.sub(r"<[^>]+>", " ", cnracl))
+
+
+# Lot 8 de l'évaluation du dossier GPT (23 décembre 2026) : un taux, un âge ou
+# un montant que la règle porte ne se tape pas dans la phrase, qui le lit.
+
+
+def test_une_phrase_lit_dans_la_regle_le_nombre_qu_elle_cite():
+    brut = fiche_de_regime(DONNEES, "cipav_complementaire")["caisse"]["droits"]
+    assert "{regle.cotisation.1.taux_cotisation_retraite} %" in brut
+    lue = bulles(DONNEES)["cipav"]["droits"]
+    # 11 % sous le plafond, 21 % au-delà : décret n° 2025-1076 du 10 novembre 2025.
+    assert "11 %" in lue and "21 %" in lue
+    assert "{" not in lue
+    # Un montant au centime garde ses deux décimales (Pcv des dentistes, 2026).
+    assert "1 648,76 €" in bulles(DONNEES)["asv_chirurgiens_dentistes"]["droits"]
+    assert "6,10 €" in bulles(DONNEES)["asv_sages_femmes"]["calcul"]
+
+
+def test_une_phrase_suit_la_ligne_en_vigueur_de_sa_regle():
+    from retraite_notionnelle.donnees.caisses_du_site import phrase_ecrite
+
+    fiche = {"cotisation": [{"du": "2020-01-01", "tranche": 1, "taux": 0.08},
+                            {"du": "2026-01-01", "tranche": 1, "taux": 0.0875},
+                            {"du": "2026-01-01", "tranche": 2, "taux": 0.2}]}
+    assert phrase_ecrite("{regle.cotisation.1.taux} % puis {regle.cotisation.2.taux} %",
+                         fiche) == "8,75 % puis 20 %"
+    # Une ligne écrite d'avance attend son tour.
+    d_avance = {**fiche, "caisse": {"relue": {"le": "2025-12-23"}}}
+    assert phrase_ecrite("{regle.cotisation.1.taux} %", d_avance) == "8 %"
+    with pytest.raises(ValueError, match="cotisation.3.taux"):
+        phrase_ecrite("{regle.cotisation.3.taux} %", fiche)
+
+
+def test_aucun_nombre_de_la_regle_n_est_retape_dans_une_phrase():
+    """Un taux de cotisation ou une valeur du point retapé se périme le jour où
+    la règle change : la phrase le lit."""
+    from retraite_notionnelle.donnees.caisses_du_site import ligne_en_vigueur, nombre_ecrit
+
+    fautes = []
+    for chemin, fiche in fichiers_de_regimes(DONNEES):
+        caisse = fiche.get("caisse", {})
+        for bloc, champ, unite in (("cotisation", "taux_cotisation_retraite", " %"),
+                                   ("cotisation", "cotisation_forfaitaire_euros", " €"),
+                                   ("servi", "valeur_point_euros", " €")):
+            for tranche in {l.get("tranche", 1) for l in fiche.get(bloc) or []}:
+                valeur = ligne_en_vigueur(fiche, bloc, tranche).get(champ)
+                if not valeur:
+                    continue
+                ecrit = nombre_ecrit(valeur, unite) + unite
+                for cle in ("droits", "calcul", "argent"):
+                    if re.search(rf"(?<![\d,]){re.escape(ecrit)}", caisse.get(cle, "")):
+                        fautes.append(f"{chemin.name}, {cle} : {ecrit}")
+    assert not fautes
+
+
+# « Quand une règle change, sa phrase doit avoir été relue depuis » : la fiche
+# des agriculteurs disait encore, en décembre 2026, le calcul d'avant 2026.
+
+
+def test_une_regle_qui_change_demande_de_relire_sa_phrase():
+    from retraite_notionnelle.donnees.caisses_du_site import empreinte_de_la_regle
+
+    ligne = {"du": "2020-01-01", "taux_plein": 0.5, "notes": "lue"}
+    fiche = {"liquidation": [{"du": "1990-01-01", "au": "2020-01-01", "taux_plein": 0.4}, ligne]}
+    lue = empreinte_de_la_regle(fiche, "2026-12-23")
+    # Un taux corrigé, une période nouvelle, une couverture qui change : à relire.
+    for change in ({"liquidation": [{**ligne, "taux_plein": 0.75}]},
+                   {"liquidation": [ligne, {"du": "2027-01-01", "taux_plein": 0.5}]},
+                   {**fiche, "inventaire": {"couverture": "partiel", "manque": "le minimum"}}):
+        assert empreinte_de_la_regle(change, "2026-12-23") != lue
+    # Une note, une période close avant la relecture : la phrase n'en dit rien.
+    assert empreinte_de_la_regle({"liquidation": [{**ligne, "notes": "relue"}]}, "2026-12-23") == lue
+
+
+def test_chaque_fiche_a_ete_relue_depuis_que_sa_regle_a_change():
+    from retraite_notionnelle.donnees.caisses_du_site import empreinte_de_la_regle
+
+    fautes = []
+    for _, fiche in fichiers_de_regimes(DONNEES):
+        if "caisse" not in fiche:
+            continue
+        relue = fiche["caisse"].get("relue") or {}
+        if relue.get("regle") != empreinte_de_la_regle(fiche, str(relue.get("le", ""))):
+            fautes.append(fiche["code"])
+    assert not fautes, (
+        "la règle de ces régimes a changé depuis la relecture de leur fiche : "
+        "python scripts/relire_fiche.py <régime> montre la règle et les phrases ; "
+        f"les corriger au besoin, puis relancer avec --relue. {fautes}")
+
+
+def test_relire_une_fiche_y_inscrit_la_relecture(tmp_path):
+    import subprocess
+    import sys
+
+    from retraite_notionnelle.donnees.caisses_du_site import empreinte_de_la_regle
+
+    source = next(c for c, f in fichiers_de_regimes(DONNEES) if f["code"] == "ratp")
+    copie = tmp_path / source.name
+    copie.write_text(source.read_text(encoding="utf-8").replace(
+        "taux_plein: 0.75", "taux_plein: 0.7"), encoding="utf-8")
+    script = [sys.executable, str(DONNEES.parent / "scripts" / "relire_fiche.py"), str(copie)]
+    montre = subprocess.run(script, capture_output=True, text=True, check=True).stdout
+    assert "À RELIRE" in montre and "taux_plein: 0.7" in montre and "calcul" in montre
+    subprocess.run([*script, "--relue", "--le", "2027-01-05"], capture_output=True, check=True)
+    fiche = yaml.safe_load(copie.read_text(encoding="utf-8"))
+    assert str(fiche["caisse"]["relue"]["le"]) == "2027-01-05"
+    assert fiche["caisse"]["relue"]["regle"] == empreinte_de_la_regle(fiche, "2027-01-05")

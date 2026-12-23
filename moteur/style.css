@@ -2594,7 +2594,7 @@ body.calcul-en-cours::after {
 
 /* -- Les caisses (action 193) ------------------------------------------------
    La carte des bulles, une par caisse, de la taille de ses retraités ; puis
-   la fiche de chaque caisse, en cinq questions. */
+   la fiche de chaque caisse, en huit questions. */
 .carte-des-caisses { display: grid; gap: 1.25rem; }
 .famille-de-caisses h2 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--texte-doux); letter-spacing: 0.04em; }
 .bulles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }

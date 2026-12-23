@@ -33,6 +33,7 @@ inventaire:
     publie ni le nombre de bénéficiaires ni le financement. Les droits de
     base sont ceux du régime général.
 caisse:
+  relue: {le: 2026-12-23, regle: "6c6cd1db5922"}
   ident: sudac
   rang: 487
   famille: special
@@ -54,5 +55,7 @@ caisse:
     les compter dans son rapport annuel.
   decide: Le statut de la société ; la Caisse des dépôts paie par délégation.
   fait: Une pension d'entreprise qui s'efface devant celles de droit commun.
+  simulateur: >-
+    C'est un avantage d'entreprise, et il ne calcule que les régimes obligatoires.
   textes:
     - {reference: "arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension", id: JORFARTI000001092999}

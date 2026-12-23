@@ -49,6 +49,7 @@ inventaire:
     maladie des actifs et des retraités. Il faudrait les règlements, aux
     archives des ports ou au Bulletin officiel des ministères.
 caisse:
+  relue: {le: 2026-12-23, regle: "09683cac0f2b"}
   ident: ports_autonomes_titulaires
   rang: 483
   famille: special
@@ -66,5 +67,8 @@ caisse:
     cotisants ni leurs pensionnés.
   decide: Chaque port, par son règlement, approuvé par arrêté.
   fait: Trois règlements anciens, que chaque port garde pour ses titulaires.
+  simulateur: >-
+    Leurs règlements ne sont pas publiés : on ne sait pas s'ils servent une
+    pension entière ou un complément.
   textes:
     - {reference: "arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux", id: JORFTEXT000000426789}

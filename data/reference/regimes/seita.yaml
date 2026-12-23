@@ -25,7 +25,12 @@ inventaire:
   rang: 110
   gestionnaire: apc
   population: Personnels recrutés avant 1981
-  couverture: modelise
+  couverture: partiel
+  manque: >-
+    Le départ à cinquante-cinq ans des ouvrières qui ont trente ans de services
+    (décret n° 62-766, article 110) n'est pas porté ; les émoluments de base, le
+    traitement le plus élevé de trois années consécutives (article 117), sont
+    ceux des six derniers mois, comme dans la fonction publique.
   statuts: [agent_seita]
   textes:
     - {reference: "ordonnance n° 59-80 du 7 janvier 1959, article 3", id: null}
@@ -405,6 +410,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "56a153ba60d8"}
   ident: seita
   rang: 350
   famille: special
@@ -415,9 +421,9 @@ caisse:
     Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis,
     il ne fait plus que payer des pensions.
   mode: annuités
-  droits: Des années de service, jusqu'en 1981 pour les derniers entrés.
+  droits: Des années de service, jusqu'au départ des agents recrutés avant 1981.
   calcul: >-
-    Pension = traitement de base × 2 % par année de service, 75 % au plus ; 10
+    Pension = traitement de base × 2 % par année de service, {regle.liquidation.1.taux_plein} % au plus ; 10
     % de plus pour trois enfants élevés.
   argent: >-
     Plus aucune cotisation. L'État payait les pensions sur son budget, au
@@ -427,6 +433,10 @@ caisse:
   fait: >-
     Fermé aux recrutements en 1981 : aucun cotisant, {retraites} bénéficiaires en
     {annee}.
+  simulateur: >-
+    Le départ à 55 ans des ouvrières n'y est pas. Il prend le salaire des six
+    derniers mois, quand le texte retient le plus élevé de trois années de suite.
+  exemple: {naissance: 1955, age: 62}
   textes:
     - {reference: "décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus", id: LEGIARTI000006324645}
     - {reference: "loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste", id: LEGIARTI000006302124}

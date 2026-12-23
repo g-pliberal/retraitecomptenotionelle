@@ -2351,7 +2351,7 @@ CHAMPS_DE_LA_CAISSE = ("ident", "rang", "famille", "raison_de_la_famille",
                        "role", "court", "nom", "gere_par", "pour",
                        "mode", "droits", "calcul", "argent", "reserves",
                        "cotisants_manquent", "effectifs_manquent", "decide", "fait",
-                       "sans_rapport", "textes")
+                       "sans_rapport", "simulateur", "exemple", "textes", "relue")
 
 #: Ce qu'est une fiche du site qui ne compte pas comme un régime en cours
 #: (``caisse.role``, décrit dans ``_schema.yaml``) ; sans ce champ, un régime.

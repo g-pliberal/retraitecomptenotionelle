@@ -560,6 +560,7 @@ cotisation:
       2023, portés au régime général et à
       l'Ircantec par le routage.
 caisse:
+  relue: {le: 2026-12-23, regle: "9d2d9536d23d"}
   ident: cese_membres
   rang: 488
   famille: elus
@@ -579,5 +580,8 @@ caisse:
     le CESE ne publie pas.
   decide: Le bureau du CESE, par son règlement, sous la loi de 1957.
   fait: Fermée en 2023, elle ne garde que les membres désignés avant.
+  simulateur: >-
+    La subvention que verse le Conseil n'est pas comptée ; la pension, elle, suit
+    le règlement.
   textes:
     - {reference: "règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)", id: null}

@@ -37,6 +37,7 @@ inventaire:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "4e7b63ee1388"}
   ident: chemin_fer_franco_ethiopien
   rang: 370
   famille: special
@@ -55,5 +56,7 @@ caisse:
   fait: >-
     {retraites} pensionnés en {annee} : seules des réversions se liquident
     encore.
+  simulateur: >-
+    Il ne restait que huit pensionnés en 2019 : plus de carrière à simuler.
   textes:
     - {reference: "loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français", id: JORFTEXT000000704674}

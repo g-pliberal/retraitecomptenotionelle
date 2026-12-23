@@ -229,6 +229,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "9543026ccae8"}
   ident: msa_rco
   rang: 230
   famille: agricole
@@ -240,8 +241,9 @@ caisse:
     depuis 2011.
   mode: points
   droits: >-
-    Des points, achetés par une cotisation de 4 % du revenu professionnel, sur
-    1 820 Smic horaires au moins, que le minimum paie 133 par an ; depuis
+    Des points, achetés par une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % du revenu professionnel, sur
+    1 820 Smic horaires au moins pour le chef d'exploitation, que ce minimum
+    paie 133 par an ; depuis
     2026, jusqu'à 3 % de plus selon le revenu.
   calcul: >-
     Pension = points × valeur du point, 0,3954 € en 2026. Le chef
@@ -250,6 +252,9 @@ caisse:
   fait: >-
     Ses cotisants baissent : {cotisants_premiere_annee} en {premiere_annee},
     {cotisants} en {annee}.
+  simulateur: >-
+    Les points gratuits des conjoints, des aides familiaux et de certains chefs
+    d'exploitation n'y sont pas.
   textes:
     - {reference: "code rural et de la pêche maritime, L. 732-56 : le chef d'exploitation, puis le collaborateur et l'aide familial depuis 2011", id: LEGIARTI000051289591}
     - {reference: "code rural et de la pêche maritime, D. 732-165 : la cotisation", id: LEGIARTI000049904700}

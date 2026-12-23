@@ -278,6 +278,7 @@ servi:
       les prix au-delà de 2026 (hypothèse). Elle sert tous les points, ceux d'avant 2005
       compris (fiche ravgdt_allocation_viagere).
 caisse:
+  relue: {le: 2026-12-23, regle: "70db6b7939f8"}
   ident: gerants_debits_tabac
   rang: 375
   famille: independant
@@ -292,8 +293,8 @@ caisse:
     remises de l'année, réduites par tranches, divisées par cent fois la
     valeur d'achat du point, 4,94 € au 1er janvier 2026.
   calcul: >-
-    Allocation = points × valeur de service, 2,44 € au 1er juillet 2026, à
-    taux plein à 65 ans, ou dès 60 ans avec une réduction définitive ; avant
+    Allocation = points × valeur de service, {regle.servi.1.valeur_point_euros} € au 1er juillet 2026, à
+    taux plein à {regle.liquidation.1.age_taux_plein} ans, ou dès {regle.liquidation.1.age_ouverture} ans avec une réduction définitive ; avant
     quinze ans de gestion, une part de cette rente, ou un capital versé
     une fois. Les points d'avant 2005 sont estimés : leur prix d'achat n'est pas publié.
   argent: >-
@@ -307,6 +308,10 @@ caisse:
   fait: >-
     Un buraliste qui cotise pour un et demi qui touchent : {cotisants}
     cotisants pour {retraites} pensionnés en {annee}.
+  simulateur: >-
+    Le revenu que vous saisissez tient lieu de remises sur le tabac. Avant 2005,
+    la valeur du point et le nombre de points sont en partie estimés par le prix
+    du tabac.
   textes:
     - {reference: "décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère", id: LEGIARTI000006774753}
     - {reference: "arrêté du 13 novembre 1963 : les remises, les points, leur valeur", id: LEGIARTI000006787842}

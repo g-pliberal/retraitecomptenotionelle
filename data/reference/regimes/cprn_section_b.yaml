@@ -104,6 +104,7 @@ cotisation:
       d'option. Les classes, leurs points et la classe d'office de chaque
       rédaction, jusqu'au décret n° 2026-418 : fiche `cprn_section_b_classes`.
 caisse:
+  relue: {le: 2026-12-23, regle: "3be79e3964f6"}
   ident: cprn_section_b
   rang: 435
   famille: independant
@@ -132,5 +133,8 @@ caisse:
   fait: >-
     Les mêmes notaires que la complémentaire de la CPRN, comptés avec elle :
     la section B n'a pas d'effectif à elle.
+  simulateur: >-
+    Il compte la classe de cotisation la plus basse, parce que les bornes des
+    autres ne sont pas publiées : la pension affichée est un minimum.
   textes:
     - {reference: "décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B", id: LEGIARTI000054168089}

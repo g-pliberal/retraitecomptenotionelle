@@ -371,6 +371,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "b8bed3d786bb"}
   ident: fspoeie
   rang: 70
   famille: public
@@ -382,7 +383,7 @@ caisse:
   mode: trimestres
   droits: Chaque trimestre de service compte, comme pour les fonctionnaires.
   calcul: >-
-    Pension = salaire des 6 derniers mois × 75 % × (vos trimestres ÷ les
+    Pension = salaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (vos trimestres ÷ les
     trimestres exigés).
   decide: Le gouvernement, par décret ; la Caisse des dépôts gère le fonds pour l'État.
   fait: >-

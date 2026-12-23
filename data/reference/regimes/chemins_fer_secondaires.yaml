@@ -422,6 +422,7 @@ cotisation:
       régime (LEGIARTI000026801979) ; la ligne reste ouverte, aucun agent embauché
       avant le 1er octobre 1954 n'étant plus en service.
 caisse:
+  relue: {le: 2026-12-23, regle: "dd49bd1f493e"}
   ident: chemins_fer_secondaires
   rang: 484
   famille: special
@@ -433,15 +434,22 @@ caisse:
     Les agents des chemins de fer secondaires, d'intérêt local et des
     tramways embauchés avant le 1er octobre 1954.
   mode: annuités
-  droits: Des années de service, jusqu'à la fermeture de 1954.
+  droits: >-
+    Des années de service, jusqu'au départ des agents embauchés avant octobre
+    1954.
   calcul: Pension = salaire × un taux par annuité, en deux parts depuis 1944.
   argent: >-
-    Fermé aux embauches en 1954 : l'État paie, au programme « Régimes sociaux
-    et de retraite ».
+    Plus aucune cotisation : la caisse de retraite complémentaire des
+    transports verse une contribution, et la Cnav équilibre les comptes.
   effectifs_manquent: >-
     Source cherchée : ses pensionnés, que le projet annuel de performances de
     ce programme ne compte pas.
   decide: Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.
   fait: Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.
+  simulateur: >-
+    Il prend la revalorisation du régime général avant 1954 et n'en compte aucune
+    en 1954 et 1955. Quelques textes, comme la liste des métiers pénibles, restent
+    à trouver.
+  exemple: {naissance: 1920, age: 60}
   textes:
     - {reference: "loi du 22 juillet 1922 : les retraites des chemins de fer secondaires", id: LEGITEXT000006073319}

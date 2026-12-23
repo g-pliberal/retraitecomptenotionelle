@@ -67,6 +67,7 @@ inventaire:
     de 2023 à 2025 (loi n° 2023-270, non lue), et le public des apprentis en mobilité hors
     de l'Union européenne.
 caisse:
+  relue: {le: 2026-12-23, regle: "db5a74ced4b5"}
   ident: caisse_francais_etranger
   rang: 21
   famille: hors_emploi
@@ -93,6 +94,11 @@ caisse:
     Le Parlement et le gouvernement, au code de la sécurité sociale.
   fait: >-
     Une porte d'entrée au régime général, sans pension à part.
+  simulateur: >-
+    Les années cotisées depuis l'étranger comptent au régime général, sur le
+    salaire forfaitaire choisi. Les rachats et l'assurance volontaire des
+    non-salariés manquent.
+  exemple: false
   textes:
     - {reference: "code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France", id: LEGIARTI000047453412}
     - {reference: "loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger", id: LEGITEXT000006064599}

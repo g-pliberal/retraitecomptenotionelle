@@ -11,6 +11,7 @@ from __future__ import annotations
 import html
 import re
 from pathlib import Path
+from urllib.parse import parse_qsl
 
 import pytest
 
@@ -127,3 +128,107 @@ def test_tout_regime_calcule_mene_a_une_fiche():
         while courant not in avec:
             courant = fiches[courant].get("integre_dans")
             assert courant, f"{code} ne mène à aucune fiche"
+
+
+# Ce que le simulateur calcule de chaque régime, et une situation à simuler.
+
+#: Ce que la fiche dit, selon la couverture du régime dans l'inventaire.
+DIT = {
+    "modelise": "Le simulateur calcule ce régime en entier.",
+    "partiel": "Le simulateur calcule ce régime en partie.",
+    "routage": "Le simulateur le calcule par un autre régime.",
+    "a_modeliser": "Le simulateur ne le calcule pas encore.",
+    "hors_champ": "Le simulateur ne le calcule pas.",
+}
+
+
+def _fiches_du_site() -> dict[str, tuple[str, dict]]:
+    """L'ancre de chaque fiche, le code de son régime et ce qu'il porte."""
+    return {f["caisse"]["ident"]: (code, f) for code, f in _fiches().items() if "caisse" in f}
+
+
+def test_un_regime_que_le_simulateur_ne_calcule_pas_en_entier_dit_ce_qui_manque():
+    fautes = [code for code, fiche in _fiches_du_site().values()
+              if ("simulateur" in fiche["caisse"])
+              != (fiche["inventaire"]["couverture"] != "modelise")]
+    assert not fautes
+
+
+@sans_node
+def test_chaque_fiche_dit_ce_que_le_simulateur_calcule():
+    _, corps = rendre("/regimes")
+    for ident, (code, fiche) in _fiches_du_site().items():
+        debut = corps.index(f'id="caisse-{ident}"')
+        bloc = _texte(corps[debut:corps.index('class="caisse-textes"', debut)])
+        couverture = fiche["inventaire"]["couverture"]
+        assert DIT[couverture] in bloc, code
+        if couverture != "modelise":
+            assert _texte(fiche["caisse"]["simulateur"]) in bloc, code
+
+
+def _exemples() -> dict[str, str]:
+    """Le lien « à simuler » de chaque fiche qui en a un."""
+    _, corps = rendre("/regimes")
+    exemples = {}
+    for ident in _fiches_du_site():
+        debut = corps.index(f'id="caisse-{ident}"')
+        bloc = corps[debut:corps.index('class="caisse-textes"', debut)]
+        lien = re.search(r'<a class="caisse-exemple" href="([^"]+)"', bloc)
+        if lien:
+            exemples[ident] = html.unescape(lien.group(1))
+    return exemples
+
+
+@sans_node
+def test_chaque_fiche_calculee_mene_a_une_situation_ou_son_regime_sert_une_pension():
+    """Le lien d'une fiche ouvre une carrière qui y a droit : le simulateur la
+    calcule, et son régime y paie. Qui n'est pas calculé n'a pas de lien."""
+    exemples = _exemples()
+    fiches = _fiches_du_site()
+    calculees = {ident for ident, (_, f) in fiches.items() if "liquidation" in f}
+    routees = {"micro_entrepreneurs", "elus_locaux_ircantec"}
+    assert set(exemples) == calculees | routees
+    for ident, adresse in exemples.items():
+        chemin, requete = adresse.split("#")
+        assert chemin.endswith("simuler/"), ident
+        _, corps = rendre("/simuler", dict(parse_qsl(requete)))
+        code = fiches[ident][0]
+        if ident in routees:
+            assert "de quoi votre pension actuelle est faite" in corps, ident
+            continue
+        resultats = html.unescape(corps[corps.index("Les résultats complets en JSON"):])
+        servi = re.search(rf'"regime": "{code}",\s*"montant": ([\d.e+]+)', resultats)
+        assert servi and float(servi.group(1)) > 1, (ident, adresse)
+
+
+# Quatre détails relus le 23 décembre 2026.
+
+
+@sans_node
+def test_un_repreneur_ou_l_on_n_a_pas_cotise_dit_qui_il_a_repris():
+    """Salarié agricole né en 1951, artisan à 52 ans, parti à 63 ans : ses parts
+    de la Cancava et du RSI se rangent au régime général, où il n'a pas cotisé."""
+    corps = rendre("/simuler", {
+        "naissance": "1951", "sexe": "H", "debut": "20", "liquidation": "63",
+        "statut": "salarie_agricole", "metier2_debut": "52", "metier2_statut": "artisan",
+        "metier2_salaire": "1", "unite_revenu": "moyen", "salaire": "1"})[1]
+    debut = corps.index("Les quatre systèmes, régime par régime")
+    tableau = corps[debut:corps.index("</table>", debut)]
+    ligne = re.search(r'#caisse-cnav[^"]*">[^<]+</a>(.*?)</small>', tableau, re.S)
+    assert ligne and "a repris : " in _texte(ligne.group(1))
+    assert "indépendants" in _texte(ligne.group(1))
+
+
+@sans_node
+def test_la_caisse_s_ecrit_apres_un_deux_points_et_ne_repete_pas_le_nom():
+    _, regimes = rendre("/regimes")
+    assert not re.findall(r"géré par (?!:)", _texte(regimes[:regimes.index('id="caisse-')]))
+    situation = {"naissance": "1960", "sexe": "F", "debut": "25", "liquidation": "66",
+                 "unite_revenu": "moyen", "salaire": "1"}
+    artisan, liberal = (
+        _texte(_tableau(rendre("/simuler", {**situation, "statut": statut})[1],
+                        "de quoi votre pension actuelle est faite"))
+        for statut in ("artisan", "profession_liberale"))
+    assert "indépendants géré par : CPSTI" in artisan
+    # « (CIPAV) » dit déjà « Cipav ».
+    assert "(CIPAV)" in liberal and "géré par" not in liberal

@@ -300,6 +300,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "8d9936e1b589"}
   ident: sncf
   rang: 250
   famille: special
@@ -308,7 +309,7 @@ caisse:
   mode: trimestres
   droits: Des trimestres de service, comme les fonctionnaires.
   calcul: >-
-    Pension = salaire des 6 derniers mois × 75 % × (trimestres ÷ trimestres
+    Pension = salaire des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (trimestres ÷ trimestres
     exigés).
   argent: >-
     Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses

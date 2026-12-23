@@ -369,6 +369,7 @@ servi:
       `asv_directeurs_laboratoire_valeur_de_service`, que la liquidation
       nomme par `valeur_par_tranche`).
 caisse:
+  relue: {le: 2026-12-23, regle: "ecc02511f044"}
   ident: asv_directeurs_laboratoire
   rang: 434
   famille: independant
@@ -380,10 +381,10 @@ caisse:
     d'analyses conventionné, en plus de leur base et de leur complémentaire.
   mode: points
   droits: >-
-    Des points : 262 par an pour le forfait, 713 € à la charge du biologiste
+    Des points : 262 par an pour le forfait, {regle.cotisation.1.cotisation_forfaitaire_euros} € à la charge du biologiste
     en 2025, et jusqu'à 50 de plus pour l'ajustement sur le revenu.
   calcul: >-
-    Pension = points × valeur de service, 0,3927 € en 2025 pour les points
+    Pension = points × valeur de service, {regle.servi.1.valeur_point_euros} € en 2025 pour les points
     acquis depuis 2006.
   argent: >-
     Les cotisations des biologistes ; l'assurance maladie paie les deux tiers
@@ -398,6 +399,10 @@ caisse:
   fait: >-
     Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus
     grande part de la cotisation.
+  simulateur: >-
+    Avant 2007, la cotisation et la valeur du point sont estimées ; le partage de
+    la cotisation avec l'assurance maladie est celui de 2025, supposé le même
+    chaque année.
   textes:
     - {reference: "décret n° 81-1046 du 24 novembre 1981 : le régime des directeurs de laboratoire", id: LEGITEXT000006063390}
     - {reference: "décret n° 2007-597 du 24 avril 2007 : forfait, ajustement, valeur de service", id: LEGIARTI000046813870}

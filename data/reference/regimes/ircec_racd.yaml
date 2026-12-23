@@ -179,6 +179,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "7515e19fe976"}
   ident: ircec_racd
   rang: 390
   famille: independant
@@ -192,7 +193,7 @@ caisse:
     droits d'auteur.
   mode: points
   droits: >-
-    Des points, achetés par 8 % des droits d'auteur, que les sociétés
+    Des points, achetés par {regle.cotisation.1.taux_cotisation_retraite} % des droits d'auteur, que les sociétés
     d'auteurs prélèvent.
   calcul: >-
     Pension = points × valeur du point. En 2026, un point coûte 4,78 € et
@@ -204,5 +205,7 @@ caisse:
   fait: >-
     {cotisants} auteurs cotisent en {annee}, {cotisants_premiere_annee} en
     {premiere_annee}.
+  simulateur: >-
+    Ce que rapporte un point en 2026 est appliqué à toute la carrière.
   textes:
     - {reference: "décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits", id: LEGIARTI000006761271}

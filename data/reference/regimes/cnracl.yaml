@@ -350,6 +350,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "b8bed3d786bb"}
   ident: cnracl
   rang: 40
   famille: public
@@ -360,7 +361,7 @@ caisse:
     Les mêmes règles que les fonctionnaires de l'État : des trimestres de
     service.
   calcul: >-
-    Pension = traitement des 6 derniers mois × 75 % × (vos trimestres ÷ les
+    Pension = traitement des 6 derniers mois × {regle.liquidation.1.taux_plein} % × (vos trimestres ÷ les
     trimestres exigés).
   decide: Le Parlement et le gouvernement. Elle est gérée par la Caisse des dépôts.
   fait: >-

@@ -134,6 +134,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "4234892587db"}
   ident: rafp
   rang: 60
   famille: public
@@ -143,8 +144,8 @@ caisse:
     Tous les fonctionnaires : une petite retraite en plus, sur leurs primes.
   mode: points
   droits: >-
-    10 % des primes (5 % payés par l'agent, 5 % par l'employeur, sur des
-    primes allant jusqu'à 20 % du traitement) achètent des points. L'argent
+    {regle.cotisation.1.taux_cotisation_retraite} % des primes (5 % payés par l'agent, 5 % par l'employeur, sur des
+    primes allant jusqu'à {regle.cotisation.1.plafond_primes_traitement} % du traitement) achètent des points. L'argent
     est placé.
   calcul: >-
     Pension annuelle = vos points × la valeur du point. Sous 5 125 points,
@@ -158,5 +159,6 @@ caisse:
     Pas de rapport ici : qui a reçu son capital en une fois ne compte plus parmi
     les rentes. Observés en 2025 : 4,4 millions d'agents
     qui ont cotisé, et 659 774 rentes en paiement (rapport 2025 de l'ERAFP).
+  exemple: {primes: 0.2}
   textes:
     - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points", id: JORFTEXT000000803653}

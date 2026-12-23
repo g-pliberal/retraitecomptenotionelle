@@ -49,6 +49,7 @@ inventaire:
     de tourisme (D. 613-4, c : 6 % des recettes ; D. 613-6 : 50,20 % à la
     base et 18,60 % au RCI en 2026), que la saisie n'offre pas.
 caisse:
+  relue: {le: 2026-12-23, regle: "52f3025006bd"}
   ident: micro_entrepreneurs
   rang: 500
   famille: independant
@@ -72,5 +73,9 @@ caisse:
     fin 2024, dont tous ne déclarent pas de chiffre d'affaires.
   decide: Le Parlement et le gouvernement, au code de la sécurité sociale.
   fait: Une façon de cotiser plus qu'un régime ; les droits vont au régime général.
+  simulateur: >-
+    Il calcule la retraite d'un commerçant, d'un artisan ou d'un libéral sur votre
+    chiffre d'affaires, après abattement. Les meublés de tourisme et quelques
+    règles de 2016 à 2019 manquent.
   textes:
     - {reference: "code de la sécurité sociale, L. 133-6-8 : le régime micro-social", id: LEGIARTI000033712872}

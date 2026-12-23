@@ -27,6 +27,7 @@ inventaire:
     30 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget
     général en 2026.
 caisse:
+  relue: {le: 2026-12-23, regle: "f014271311b2"}
   ident: ortf
   rang: 485
   famille: special
@@ -42,12 +43,15 @@ caisse:
     droit commun des anciens agents.
   argent: >-
     La Cnav porte le solde du régime (code de la sécurité sociale,
-    L. 134-3).
+    L. 134-3) ; l'État inscrit encore 58 000 € à son budget en 2026.
   effectifs_manquent: >-
     Source cherchée : les allocataires, que ni le projet annuel de
     performances ni la Cnav ne comptent à part.
   decide: Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.
   fait: Un régime fermé avec l'Office, qui ne sert plus que des allocations.
+  simulateur: >-
+    Il n'a plus de cotisant depuis 1975. Ses agents se calculent au régime général
+    et à l'Ircantec.
   textes:
     - {reference: "code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav", id: LEGIARTI000051288904}
     - {reference: "loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans", id: LEGIARTI000006420141}

@@ -326,6 +326,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
+  relue: {le: 2026-12-23, regle: "62a2ea43f0ce"}
   ident: cavec
   rang: 180
   famille: independant

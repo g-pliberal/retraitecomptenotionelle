@@ -26,6 +26,7 @@ inventaire:
     que la loi leur garde ; le dépôt n'a pas le règlement du décret
     n° 50-461 du 21 avril 1950 (fiche `crfom_regime_du_decret_1950`).
 caisse:
+  relue: {le: 2026-12-23, regle: "4a99a1b3c632"}
   ident: crfom
   rang: 77
   famille: public
@@ -51,6 +52,9 @@ caisse:
     Le Parlement : la loi de finances pour 1976 a fermé la caisse.
   fait: >-
     Fermée en 1976 : aucun cotisant, des pensions que l'État paie.
+  simulateur: >-
+    Il est fermé depuis 1976, et ses derniers actifs sont passés au régime de
+    l'État : leur carrière se calcule là.
   textes:
     - {reference: "loi du 14 avril 1924, article 71 : la caisse intercoloniale", id: LEGIARTI000020851163}
     - {reference: "décret n° 50-1348 du 27 octobre 1950, article 43 : la retenue de 6 %", id: LEGIARTI000006504747}

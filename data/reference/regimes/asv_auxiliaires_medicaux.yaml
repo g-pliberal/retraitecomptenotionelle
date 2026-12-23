@@ -321,6 +321,7 @@ servi:
       `asv_auxiliaires_medicaux_valeur_de_service`, que la liquidation
       nomme par `valeur_par_tranche`).
 caisse:
+  relue: {le: 2026-12-23, regle: "4cee3110dd38"}
   ident: asv_auxiliaires_medicaux
   rang: 431
   famille: independant
@@ -340,7 +341,7 @@ caisse:
     2010.
   argent: >-
     Les cotisations des auxiliaires ; l'assurance maladie paie les deux tiers
-    du forfait et 60 % de l'ajustement (guide de la CNAVPL, 2025).
+    du forfait et {regle.cotisation.1.part_assurance_maladie_taux} % de l'ajustement (guide de la CNAVPL, 2025).
   effectifs_manquent: >-
     Source cherchée : un rapport d'activité de la CARPIMKO plus récent que
     celui de 2021, qui ne compte que les retraités de la caisse, tous régimes
@@ -351,6 +352,10 @@ caisse:
   fait: >-
     Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus
     grande part de la cotisation.
+  simulateur: >-
+    Avant 2008, la cotisation et la valeur du point sont estimées ; le partage de
+    la cotisation avec l'assurance maladie est celui de 2025, supposé le même
+    chaque année.
   textes:
     - {reference: "décret n° 75-891 du 23 septembre 1975 : le régime rendu obligatoire", id: LEGITEXT000006062390}
     - {reference: "décret n° 2008-1044 du 10 octobre 2008 : forfait, ajustement, points", id: LEGIARTI000019600602}
