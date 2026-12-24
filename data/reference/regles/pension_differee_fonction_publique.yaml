@@ -15,7 +15,10 @@ effet: >-
   2026, le modèle portait leur dernier traitement au point d'indice des actifs jusqu'à
   la liquidation : pour un fonctionnaire de l'État parti à cinquante ans fin 2011
   et liquidant en janvier 2026, un traitement de référence de 34 739 € au lieu de
-  39 913, 14,9 % de moins — le point est resté gelé de 2010 à 2016. tests/test_cnracl.py,
+  39 913, 14,9 % de moins — le point est resté gelé de 2010 à 2016. Jusqu'au 24 décembre
+  2026, il ne suivait plus rien après le coefficient de janvier 2026 : le fonctionnaire de
+  l'État né en 1980, passé au privé à trente-cinq ans, avait à soixante-quatre ans, en
+  2044, 393 € par mois de l'État au lieu de 537, en euros de 2026. tests/test_cnracl.py,
   et deux témoins de parcours rejouent la règle dans les deux moteurs.
 presomptions:
   radiation_au_1er_janvier_suivant: >-
@@ -26,7 +29,7 @@ sources:
   a_relire:
   - >-
     Aucun exemple chiffré publié n'a été trouvé. Le modèle date la radiation au
-    1er janvier qui suit la dernière année de service, faute du mois. L'annexe du
+    1er janvier qui suit la dernière année de service, à l'année près. L'annexe du
     décret n° 2007-262 de la Banque de France n'écrit pas la règle, et son agent
     parti avant l'âge garde la revalorisation des salaires ; la lire en entier.
   lectures:
@@ -76,8 +79,9 @@ code:
     paiement, les revalorisations des pensions civiles (`coefficient_traitement_differe`,
     `RevalorisationsPensions`) — la péréquation, qui suit le point d'indice, jusqu'en
     2003 (`FIN_PEREQUATION`, `MinimumGaranti.ratio_point_indice`), les décrets de 2004 à
-    2008, L. 161-23-1 ensuite —, celle du jour de la mise en paiement comprise, celle du
-    jour de la radiation non. Une mise en paiement d'avant 2004 garde le point.
+    2008, L. 161-23-1 ensuite, sur les prix projetés après la dernière parue —, celle du
+    jour de la mise en paiement comprise, celle du jour de la radiation non. Une mise en
+    paiement d'avant 2004 garde le point.
   javascript: >-
     moteur/js/droit/liquider.js : salaireDeReference ; moteur/js/droit/coordonner.js :
     REGIMES_CODE_DES_PENSIONS ; moteur/js/revalorisation.js :

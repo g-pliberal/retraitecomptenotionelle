@@ -1975,7 +1975,8 @@ MajorationsPourEnfants.BENEFICIAIRES = Object.freeze(["mere"]);
  * `Reversions` du Python.
  */
 export class Reversions {
-  constructor(paquet) {
+  constructor(paquet, revalorisations) {
+    this.revalorisations = revalorisations;
     const fiches = paquet.versions_des_fiches ?? {};
     this._fiches = new Map();
     this._parRegime = new Map();
@@ -2007,35 +2008,41 @@ export class Reversions {
   }
 
   /**
-   * L'ancre de l'année, ou la dernière qui la précède ; `null` avant la
-   * première : voir `_en_vigueur` du Python.
+   * Le montant en vigueur au 31 décembre de l'année ; `null` avant le premier.
+   * Après le dernier paru, il suit les pensions, comme leurs textes le veulent
+   * (L. 161-23-1) : la réversion d'un départ à venir se compte aux euros de ce
+   * départ.
    */
-  static _enVigueur(table, annee) {
+  _enVigueur(table, annee) {
     const anterieures = Object.keys(table).map(Number).filter((a) => a <= annee);
     if (anterieures.length === 0) {
       return null;
     }
-    return table[String(Math.max(...anterieures))];
+    const ancre = Math.max(...anterieures);
+    const [montant, fiabilite] = table[String(ancre)];
+    const [coefficient, fiabiliteDuCoefficient] = this.revalorisations.generale(
+      `${ancre}-12-31`, `${annee}-12-31`, false, null);
+    return [montant * coefficient, Math.min(fiabilite, fiabiliteDuCoefficient)];
   }
 
   /** Le minimum annuel de la réversion du régime général, en euros de `annee`. */
   minimum(annee) {
-    return Reversions._enVigueur(this._minimum, annee);
+    return this._enVigueur(this._minimum, annee);
   }
 
   /** Le plafond TRIMESTRIEL de la majoration de 11,1 %, en euros de `annee`. */
   plafondMajoration(annee) {
-    return Reversions._enVigueur(this._plafondMajoration, annee);
+    return this._enVigueur(this._plafondMajoration, annee);
   }
 
   /** La limite forfaitaire ANNUELLE de cumul de D. 355-1, en euros de `annee`. */
   limiteCumul(annee) {
-    return Reversions._enVigueur(this._limiteCumul, annee);
+    return this._enVigueur(this._limiteCumul, annee);
   }
 
   /** La majoration forfaitaire ANNUELLE par enfant à charge, en euros de `annee`. */
   majorationEnfant(annee) {
-    return Reversions._enVigueur(this._majorationEnfant, annee);
+    return this._enVigueur(this._majorationEnfant, annee);
   }
 
   /**

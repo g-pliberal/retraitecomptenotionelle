@@ -615,7 +615,7 @@ export class Simulateur {
     this.indexation = new Indexation(this.macro, parametres);
     // Ce que le droit a servi aux pensions liquidées, date d'effet par date
     // d'effet : la pension d'aujourd'hui d'un retraité en dépend.
-    this.revalorisations = new RevalorisationsPensions(paquet);
+    this.revalorisations = new RevalorisationsPensions(paquet, this.macro);
     this._revalorisationServie = null;
     this.convertisseur = new Convertisseur(
       this.mortalite, parametres, this.macro, this.distribution,

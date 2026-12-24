@@ -628,3 +628,33 @@ def test_la_pension_de_points_servie_apres_le_dernier_bareme_ne_baisse_pas(simul
     agirc_arrco = SimpleNamespace(regime="agirc_arrco", type_calcul="points")
     assert servie.coefficient(agirc_arrco, 2027, date(2027, 12, 1), date(2028, 6, 1),
                               None)[0] == pytest.approx(1.0, rel=1e-12)
+
+
+@pytest.mark.parametrize("regime, type_calcul", [
+    ("regime_general", "annuites"), ("cssm_mayotte", "annuites"),
+    ("fonction_publique_etat", "annuites"), ("cnracl", "annuites"), ("sncf", "annuites"),
+    ("chemins_fer_secondaires", "annuites"), ("cnavpl", "points"), ("ircantec", "points"),
+])
+def test_une_pension_servie_suit_les_prix_apres_la_derniere_revalorisation_parue(
+        simulateur, regime, type_calcul):
+    """« Les pensions de vieillesse [...] sont revalorisées, au 1er janvier de
+    chaque année, par application du coefficient mentionné à l'article
+    L. 161-25 » (L. 161-23-1), l'évolution des prix de l'année écoulée, que
+    L. 16 du code des pensions reprend. Après la dernière parue, celle du
+    1er janvier 2026 (+0,9 %), les prix projetés la donnent, comme ils
+    projettent la valeur d'un point : une pension servie en juin 2030 a reçu
+    dix revalorisations en juin 2040, aucune en décembre 2030 ; servie en juin
+    2025, elle a reçu en juin 2028 celle de 2026, puis les prix de 2026 et de
+    2027. Le modèle s'arrêtait à 2026 : une pension militaire servie dès 2020
+    perdait 27 % en euros constants avant un départ en 2044."""
+    servie = PensionServie(simulateur)
+    pension = SimpleNamespace(regime=regime, type_calcul=type_calcul)
+    prix = simulateur.macro.coefficient_prix
+
+    def mene(debut: date, fin: date) -> float:
+        return servie.coefficient(pension, debut.year, debut, fin, None)[0]
+
+    assert mene(date(2030, 6, 1), date(2030, 12, 1)) == pytest.approx(1.0, rel=1e-12)
+    assert mene(date(2030, 6, 1), date(2040, 6, 1)) == pytest.approx(prix(2029, 2039), rel=1e-12)
+    assert mene(date(2025, 6, 1), date(2028, 6, 1)) == pytest.approx(
+        1.009 * prix(2025, 2027), rel=1e-3)

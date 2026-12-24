@@ -314,6 +314,36 @@ def test_la_pension_differee_est_celle_du_depart_revalorisee(simulateur):
 
 
 @pytest.mark.parametrize("affiliation, code", [
+    ("fonctionnaire_etat", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl"),
+    ("ouvrier_etat", "fspoeie"),
+])
+def test_le_traitement_differe_suit_les_prix_apres_la_derniere_revalorisation(
+        simulateur, affiliation, code):
+    """Le traitement est « revalorisé pendant la période comprise entre la date
+    de la radiation des cadres et celle de la mise en paiement de la pension »
+    comme les pensions (L. 25 du code des pensions, article 26 du décret
+    n° 2003-1306, article 22 du décret n° 2004-1056) : né en 1980, parti au
+    privé à trente-cinq ans, l'agent qui liquide en 2044 le voit suivre, après
+    la revalorisation du 1er janvier 2026, dix-huit années de prix. Le modèle
+    l'arrêtait à 2026 : 27 % de pension en moins."""
+    actuel = simulateur.scenario_actuel
+
+    def traitement(age: float) -> float:
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1980, sexe="H", age_liquidation=age, macro=simulateur.macro,
+            jour_naissance=1,
+            metiers=[Metier(affiliation=affiliation, age_debut=22),
+                     Metier(affiliation="salarie_prive_non_cadre", age_debut=35)])
+        return liquider.salaire_de_reference(
+            actuel, code, carriere, simulateur.catalogue[code].a_la_date(date_d_effet(carriere)),
+            1980 + age, False)
+
+    assert traitement(64) == pytest.approx(
+        traitement(46) * simulateur.macro.coefficient_prix(2025, 2043), rel=1e-12)
+
+
+@pytest.mark.parametrize("affiliation, code", [
     ("fonctionnaire_territorial_hospitalier", "cnracl"),
     ("ouvrier_etat", "fspoeie"),
 ])

@@ -113,21 +113,13 @@ export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiqu
 /**
  * Le coefficient de L. 161-23-1, au taux général, d'un montant fixé au
  * 1er janvier de `millesime`, jusqu'au mois `mois` de `annee`, et sa
- * fiabilité ; au-delà de la dernière revalorisation parue, les prix, comme
- * le modèle projette les pensions (voir aussi `MinimumGaranti`, `regimes.js`).
+ * fiabilité ; après la dernière revalorisation parue, les prix projetés.
  * `mensuel2019`, la pension mensuelle que lit la revalorisation de 2020 par
  * tranche ; infinie par défaut, la tranche haute.
  */
 export function commeLesPensions(moteur, millesime, annee, mois = 1, mensuel2019 = Infinity) {
-  let [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
+  return moteur.revalorisationsPensions.generale(
     dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, mensuel2019);
-  const generales = moteur.revalorisationsPensions.generales;
-  const derniere = generales.length
-    ? Number(generales[generales.length - 1].date_effet.slice(0, 4)) : millesime;
-  if (annee > Math.max(derniere, millesime)) {
-    coefficient *= moteur.macro.coefficientPrix(Math.max(derniere, millesime), annee);
-  }
-  return [coefficient, fiabilite];
 }
 
 /**

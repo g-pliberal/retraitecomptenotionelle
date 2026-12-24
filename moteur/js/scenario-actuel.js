@@ -122,7 +122,7 @@ export class ScenarioActuel {
     this.prelevementsHistoriques = chargerPrelevementsHistoriques(paquet);
     // Les revalorisations des pensions servies, qui portent aussi le
     // traitement d'une pension différée : voir `coefficientTraitementDiffere`.
-    this.revalorisationsPensions = new RevalorisationsPensions(paquet);
+    this.revalorisationsPensions = new RevalorisationsPensions(paquet, macro);
     // Le maximum de la pension des cultes, que la fraction d'avant 1998
     // proratise : voir `cultes.js`.
     this.maximumDesCultes = new MaximumDesCultes(paquet, macro, this.revalorisationsPensions);
@@ -136,7 +136,7 @@ export class ScenarioActuel {
     this.parentsMeilleuresAnneesDepuis = PARENTS_MEILLEURES_ANNEES_DEPUIS;
     this.surcoteBaremes = new SurcoteBaremes(paquet);
     this.majorationsEnfants = new MajorationsPourEnfants(paquet);
-    this.reversions = new Reversions(paquet);
+    this.reversions = new Reversions(paquet, this.revalorisationsPensions);
     this.invalidites = new Invalidites(paquet);
     this.carrieresHorsDeFrance = new CarrieresHorsDeFrance(paquet);
     this.servicesOuvrantPension = new ServicesOuvrantPension(paquet);

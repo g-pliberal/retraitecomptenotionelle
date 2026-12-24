@@ -181,6 +181,11 @@ historique:
 - >-
   2026-10-08 — servie, à l'étape 138.17 : la règle que TRAJECTOiRE portait et que le
   dépôt ignorait (registre des autres modèles, chantier 138.17).
+- >-
+  2026-12-24 — la pension versée en une fois n'est pas majorée (circulaire Cnav
+  n° 2023-21) : le moteur cherchait à la majorer, et la page du retraité d'avant septembre
+  2023 qui avait reçu un versement forfaitaire unique du régime général s'arrêtait en
+  erreur (action 193).
 reformes: [reforme_2023]
 exemples: []
 effet: >-

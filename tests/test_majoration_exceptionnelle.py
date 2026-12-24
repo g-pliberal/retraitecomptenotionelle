@@ -26,6 +26,7 @@ import pytest
 
 from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.donnees.chargement import Fiabilite
+from retraite_notionnelle.types_du_pont.carriere import Metier
 from retraite_notionnelle.types_du_pont.droit import PensionRegime
 from retraite_notionnelle.types_du_pont.droit import PetitePension
 from retraite_notionnelle import pont
@@ -224,6 +225,21 @@ def test_ni_la_pension_d_apres_ni_la_decotee_ni_la_courte_ne_le_sont(simulateur)
     assert cas["apres"][0].date_liquidation.rang >= DateMois(2023, 9).rang
     assert all(not p.taux_plein for p in cas["decotee"][1].petites_pensions)
     assert all(p.cotises_tous_regimes < 120 for p in cas["courte"][1].petites_pensions)
+
+
+def test_la_pension_versee_en_une_fois_n_est_pas_majoree(simulateur):
+    """Les retraites visées ne comprennent pas le versement forfaitaire unique
+    (circulaire) : le libéral parti en juin 2013, salarié en 1968 à un tiers du
+    salaire moyen, l'a reçu du régime général. La page s'arrêtait en erreur."""
+    carriere = facade.Carriere.depuis_parcours(
+        annee_naissance=1948, mois_naissance=5, jour_naissance=15, sexe="H",
+        age_liquidation=65.0, macro=simulateur.macro,
+        metiers=[Metier("salarie_prive_non_cadre", 19 + 8 / 12, 0.3),
+                 Metier("profession_liberale", 20 + 8 / 12)])
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    (generale,) = [p for p in resultat.pensions_par_regime if p.regime == "regime_general"]
+    assert generale.capital > 0
+    assert faire_vivre(simulateur, carriere, resultat, 2026).majorations == ()
 
 
 def _sans_la_majoration(request) -> Simulateur:

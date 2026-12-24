@@ -3741,8 +3741,9 @@ code:
     surcote et son coefficient (PensionRegime.ecretement_du_maximum, surcote,
     coefficient_du_maximum). Le plafond de ressources compte le SMIC horaire du 1er
     janvier ; le minimum, le plafond de la majoration et la limite forfaitaire de cumul
-    ont chacun sa série ; l'âge du taux plein du survivant est celui de l'annulation de
-    la décote ; le maximum des pensions se lit dans les versions de la fiche
+    ont chacun sa série, que la revalorisation des pensions mène après la dernière
+    année parue (Reversions._enVigueur) ; l'âge du taux plein du survivant est celui de
+    l'annulation de la décote ; le maximum des pensions se lit dans les versions de la fiche
     pension_maximale_regime_general et le plafond de la Sécurité sociale.
 referents:
   destinie_2: >-
@@ -3894,6 +3895,13 @@ historique:
   celui du ménage (plafond_du_menage) : le survivant en couple au jour qu'il mesure,
   au régime général sous 1,6 fois le plafond, à la complémentaire des indépendants
   sous le même. Aucune règle ne change ; la page les lira sans les recalculer.
+- >-
+  2026-12-24 — le minimum, le plafond de la majoration de 11,1 %, la majoration
+  forfaitaire par enfant et la limite de cumul suivent les pensions jusqu'à l'année d'un
+  départ à venir, comme leurs textes le veulent (L. 161-23-1) : ils restaient à leur
+  montant de 2026. L'assuré né en 1980, salarié du privé jusqu'à quarante ans puis
+  fonctionnaire de l'État, parti à soixante-quatre ans, laisse 335 € par mois du régime
+  général au lieu de 245, en euros de 2026.
 effet: >-
   Tout conjoint, ou ex-conjoint, d'un assuré du régime général ou d'un régime aligné
   qui décède : 4,41 millions de bénéficiaires d'un droit dérivé tous régimes fin 2024

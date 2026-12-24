@@ -53,6 +53,8 @@ MINIMUM_FEVRIER_2017 = MINIMUM_2014 * 1.001
 MINIMUM_FEVRIER_2019 = MINIMUM_FEVRIER_2017 * 1.008 * 1.003
 MINIMUM_FEVRIER_2023 = MINIMUM_FEVRIER_2019 * 1.01 * 1.004 * 1.011 * 1.04 * 1.008
 MINIMUM_FEVRIER_2024 = MINIMUM_FEVRIER_2023 * 1.053
+#: Le dernier paru : 2,2 % en 2025, 0,9 % en 2026.
+MINIMUM_2026 = MINIMUM_FEVRIER_2024 * 1.022 * 1.009
 
 
 @pytest.fixture(scope="module")
@@ -89,6 +91,15 @@ def test_la_pension_d_anciennete_est_portee_au_minimum(simulateur):
     assert 0 < minimum.montant < MINIMUM_FEVRIER_2010
     assert pension.detail.endswith(f", porté au minimum de pension par + "
                                    f"{minimum.montant:,.2f} €")
+
+
+def test_le_minimum_d_un_depart_a_venir_suit_les_prix(simulateur):
+    """L'article 30 ne s'arrête pas en 2026 : né en 1978, l'agent à 30 % du salaire moyen
+    part en février 2040 au minimum de 2026, mené par les prix des années 2026 à 2039,
+    comme les pensions de l'État. Il était resté à son montant de 2026."""
+    _, _, pensions, _ = _liquider(simulateur, 1978, 62.0, _agent(20.0))
+    assert pensions["sncf"].montant == pytest.approx(
+        MINIMUM_2026 * simulateur.macro.coefficient_prix(2025, 2039), rel=1e-6)
 
 
 def test_la_pension_proportionnelle_n_a_pas_de_minimum(simulateur):

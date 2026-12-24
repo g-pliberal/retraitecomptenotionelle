@@ -154,6 +154,19 @@ def test_le_cumul_integral_sert_la_pension_entiere(simulateur):
     assert resultat.non_servi == 0
 
 
+def test_la_retraite_agirc_arrco_d_un_depart_a_venir_est_relevee_une_fois_l_an(simulateur):
+    """L'Agirc-Arrco relève son point au 1er novembre. Partie en mai 2030, l'assurée
+    travaille en février 2031 : sa retraite a reçu le relèvement de novembre 2030, comme
+    sa pension du régime général la revalorisation du 1er janvier, et rien de plus."""
+    resultat, echeancier = _cumul(simulateur, 1966, 64.25, _emploi(65, 67))
+    au_depart = {p.regime: p.montant for p in echeancier.au_depart.pensions_par_regime}
+    tranche = resultat.tranches[0]
+    assert tranche.debut.annee == 2031
+    for regime in ("regime_general", "agirc_arrco"):
+        assert 12 * _pension(tranche, regime).montant == pytest.approx(
+            au_depart[regime] * simulateur.macro.coefficient_prix(2030, 2031), rel=1e-3), regime
+
+
 def test_le_retraite_anticipe_d_avant_juillet_2011_cumule_entierement_a_60_ans(simulateur):
     """Les âges de la loi n° 2010-1330 ne valent que pour les pensions prenant
     effet à compter du 1er juillet 2011 (article 118, II, LEGIARTI000023024205) :

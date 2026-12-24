@@ -120,10 +120,33 @@ export function produit(revalorisations) {
 
 /** Les coefficients qui ont revalorisé les pensions servies, date par date. */
 export class RevalorisationsPensions {
-  constructor(paquet) {
+  constructor(paquet, macro = null) {
     const contenu = paquet.revalorisation_pensions ?? {};
     this.generales = trier(contenu.generales ?? []);
     this.fonction_publique = trier(contenu.fonction_publique ?? []);
+    this.macro = macro;
+    this._projetees = [];
+  }
+
+  /**
+   * Les revalorisations générales parues et, après la dernière, celles que les
+   * prix projetés donnent jusqu'à l'année de `jusqua` : chaque 1er janvier, les
+   * prix de l'année écoulée (L. 161-25), comme `valeurDuPoint` projette un
+   * point. Sans macroéconomie, les seules parues.
+   */
+  generalesJusqua(jusqua) {
+    const annee = Number(jusqua.slice(0, 4));
+    const derniere = this.generales.length > 0
+      ? Number(this.generales.at(-1).date_effet.slice(0, 4)) : annee;
+    if (this.macro === null || annee <= derniere) {
+      return this.generales;
+    }
+    for (let a = derniere + this._projetees.length + 1; a <= annee; a += 1) {
+      this._projetees.push(ligneDuPaquet(
+        [dateIso(a, 1, 1), this.macro.coefficientPrix(a - 2, a - 1), null, null,
+          Fiabilite.MOYENNE]));
+    }
+    return [...this.generales, ...this._projetees];
   }
 
   /**
@@ -154,7 +177,7 @@ export class RevalorisationsPensions {
   /** Le coefficient de l'article L. 161-23-1 entre deux dates. */
   generale(depuis, jusqua, inclureDepuis, mensuel2019) {
     return produit(RevalorisationsPensions.retenues(
-      this.generales, depuis, jusqua, inclureDepuis, mensuel2019,
+      this.generalesJusqua(jusqua), depuis, jusqua, inclureDepuis, mensuel2019,
     ));
   }
 }
@@ -350,35 +373,16 @@ export class PensionServie {
       const periode = regime.aLaDate(
         premierJanvier(Math.min(anneeLiquidation, derniereAnnee(regime))));
       const bareme = (periode !== null ? periode.points_de : null) || code;
+      // La pension servie vaut ses points à la valeur du jour, à la date d'effet
+      // comme à l'échéance : la valeur publiée ou, après le dernier barème, celle
+      // que `valeurDuPoint` projette, la même que pour une pension liquidée alors.
       const auDepart = liquider.valeurDuPoint(this.actuel, bareme, depart);
-      const publiee = derniereValeurPubliee(this.actuel, bareme);
-      if (auDepart !== null && auDepart[0] > 0 && publiee !== null) {
-        const anneeFin = Number(jusqua.slice(0, 4));
-        if (Number(depart.slice(0, 4)) > publiee) {
-          // Départ après la dernière valeur publiée : au-delà, la pension ne
-          // suit que la revalorisation générale publiée, comme au bout de la
-          // règle ci-dessous ; jamais une valeur du point antérieure au départ.
-          const [suite, fiabiliteSuite] = this.revalorisations.generale(
-            depart, jusqua, false, mensuel2019,
-          );
-          return [suite, REGLE_POINT,
-            Math.min(auDepart[1], fiabiliteSuite, Fiabilite.MOYENNE)];
-        }
-        const ancre = Math.min(anneeFin, publiee);
-        // La valeur du jour aux deux bouts : à la date d'effet et à l'échéance.
-        const aLAncre = liquider.valeurDuPoint(
-          this.actuel, bareme, anneeFin <= publiee ? jusqua : ancre);
+      const aLEcheance = liquider.valeurDuPoint(this.actuel, bareme, jusqua);
+      if (auDepart !== null && auDepart[0] > 0 && aLEcheance !== null) {
         const [echelle, fiabiliteEchelle] = this.actuel.conversionsPoints.echelle(
-          bareme, anneeLiquidation, ancre,
-        );
-        const [suite, fiabiliteSuite] = this.revalorisations.generale(
-          dateIso(ancre, 12, 31), jusqua, false, mensuel2019,
-        );
-        let fiabilite = Math.min(auDepart[1], aLAncre[1], fiabiliteEchelle);
-        if (ancre < anneeFin) {
-          fiabilite = Math.min(fiabilite, fiabiliteSuite, Fiabilite.MOYENNE);
-        }
-        return [echelle * aLAncre[0] / auDepart[0] * suite, REGLE_POINT, fiabilite];
+          bareme, anneeLiquidation, Number(jusqua.slice(0, 4)));
+        return [echelle * aLEcheance[0] / auDepart[0], REGLE_POINT,
+          Math.min(auDepart[1], aLEcheance[1], fiabiliteEchelle)];
       }
     }
     if (REGIMES_FONCTION_PUBLIQUE.has(code)) {
@@ -469,7 +473,7 @@ export class PensionServie {
     }
     const premiere = arretes[0][0];
     const derniere = arretes[arretes.length - 1][0];
-    const horsArretes = this.revalorisations.generales
+    const horsArretes = this.revalorisations.generalesJusqua(jusqua)
       .filter((ligne) => ligne.date_effet < premiere || ligne.date_effet > derniere);
     let [coefficient, fiabilite] = produit(RevalorisationsPensions.retenues(
       horsArretes, debutAnnee, jusqua, false, mensuel2019,
@@ -509,7 +513,7 @@ export class PensionServie {
     const propreDepuis = debut(nouvelleLiquidation);
     const propreJusqua = debut(cnav);
     const generales = RevalorisationsPensions.retenues(
-      this.revalorisations.generales, depart, jusqua, true, mensuel2019,
+      this.revalorisations.generalesJusqua(jusqua), depart, jusqua, true, mensuel2019,
     ).filter((ligne) => ligne.date_effet < propreDepuis
       // Reprise par la Cnav « dans les mêmes conditions » que le régime
       // général : la revalorisation du jour d'effet n'est pas servie.
@@ -776,7 +780,6 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
   const servie = new PensionServie(simulateur);
   const liquidation = carriere.anneeLiquidation;
   const depart = dateIso(liquidation, carriere.dateLiquidation.mois, 1);
-  const fin = dateIso(an, 12, 31);
   const isoler = parametres.isoler_capitalisation;
   // Chaque pension, son année de liquidation, sa date d'effet et son montant
   // à cette date : ceux du départ, sauf pour une pension datée.
@@ -784,9 +787,17 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
     ? [p, liquidation, depart, p.montant]
     : [p, Number(p.date_effet.slice(0, 4)), p.date_effet, p.montant_a_l_effet]);
   const toutes = resultat.pensions_par_regime.map(datee);
-  const aVenir = new Set(toutes.filter(([p, , debut]) => p.date_effet != null && debut > fin)
+  const finDAnnee = dateIso(an, 12, 31);
+  const aVenir = new Set(toutes
+    .filter(([p, , debut]) => p.date_effet != null && debut > finDAnnee)
     .map(([p]) => p.regime));
   const datees = toutes.filter(([p]) => !aVenir.has(p.regime));
+  // L'année d'un départ à venir se lit le jour où la dernière de ces pensions
+  // prend effet, et non au 31 décembre : ce que la réversion et le cumul en
+  // tirent est la pension du départ, avant le relèvement d'un 1er novembre.
+  const fin = an === liquidation && an > parametres.annee_courante
+    ? datees.reduce((dernier, [, , debut]) => (debut > dernier ? debut : dernier), depart)
+    : finDAnnee;
   const pensions = datees.map(([p]) => p);
   // Ce qui ramène le montant d'une pension datée, en euros du départ, à son
   // montant à sa date d'effet : la part de la majoration qu'elle porte se
@@ -881,9 +892,12 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
   const coefficients = [];
   let fiabilite = Fiabilite.CERTIFIEE;
   for (const [pension, a, debut, montant] of datees) {
-    const [coefficient, regle, fiabiliteRegime] = servie.coefficient(
+    const [mene, regle, fiabiliteRegime] = servie.coefficient(
       pension, a, debut, fin, mensuel2019,
     );
+    // Le jour de son effet, la pension est celle du départ : la revalorisation
+    // d'un 1er janvier ne s'y ajoute pas encore, comme pour `menerAuMois`.
+    const coefficient = debut === fin ? 1.0 : mene;
     const [nonMajore, auMaximum, servi] = auPlancher(pension, a, debut, montant, coefficient,
       fin);
     coefficients.push(servi);
@@ -1018,6 +1032,7 @@ export function auCentime(montant) {
  * dans le régime ; retenue sous le plafond du régime, au prorata de sa durée
  * validée ; servie sous le plafond tous régimes de L. 173-2 ; révisée quand une
  * pension française commence après ; revalorisée ensuite par L. 161-23-1.
+ * Le versement forfaitaire unique n'en a pas (circulaire).
  * Modifie `regimes` en place, la majoration de chacun en euros de l'échéance,
  * et rend le calcul de la caisse, régime par régime. Voir
  * `majorer_les_petites_pensions` du Python.
@@ -1028,7 +1043,8 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
   const ouvertes = [];
   for (const [pension, , debut] of datees) {
     const petite = petites.get(pension.regime);
-    if (petite === undefined || !petite.taux_plein || petite.maximum <= 0) continue;
+    if (petite === undefined || !petite.taux_plein || petite.maximum <= 0
+        || (pension.capital !== null && pension.capital !== undefined)) continue;
     const regle = moteur.fichesDatees.regle(FICHE_DE_LA_MAJORATION, debut);
     if (regle === null || !regle.existe) continue;
     const due = String(regle.due_le);

@@ -230,6 +230,52 @@ def test_les_series_du_minimum_et_du_plafond_de_la_majoration(simulateur):
     assert table.plafond_majoration(2009) is None
 
 
+@pytest.mark.parametrize("montant, publie", [
+    ("minimum", 4019.13), ("plafond_majoration", 3020.07), ("limite_cumul", 17541.9),
+    ("majoration_enfant", 1363.08)])
+def test_les_montants_de_la_reversion_suivent_les_pensions_apres_le_dernier_paru(
+        simulateur, montant, publie):
+    """« Ce montant est revalorisé à la date et dans les conditions prévues à
+    l'article L. 161-23-1 » (D. 353-1, D. 353-4, R. 353-11) : chaque 1er janvier,
+    des prix de l'année écoulée. Le dernier paru, de 2026, restait le même
+    jusqu'en 2070."""
+    serie = getattr(simulateur.scenario_actuel.reversions, montant)
+    prix = simulateur.macro.coefficient_prix
+    assert serie(2026)[0] == publie
+    assert serie(2027)[0] == pytest.approx(publie * prix(2025, 2026))
+    assert serie(2044)[0] == pytest.approx(publie * prix(2025, 2043))
+
+
+def test_la_reversion_d_un_depart_a_venir_est_portee_au_minimum_de_son_annee(simulateur):
+    """D. 353-1 : né en 1980, parti à soixante-quatre ans et mort en 2044, il laisse
+    une pension de 8 500 € du régime général, vingt ans de cotisations. Le minimum de
+    2026, 4 019,13 €, laissait sa réversion à 54 %, 4 590 € ; celui de 2044 la porte
+    plus haut."""
+    minimum = 4019.13 * simulateur.macro.coefficient_prix(2025, 2043)
+    carriere = _carriere(simulateur, 1980, 64.0, "1975", "2044-05-10")
+    ligne = _servies(simulateur, carriere, [("regime_general", 8500.0)], 2044,
+                     {"regime_general": 80})["regime_general"]
+    assert 0.54 * 8500.0 < minimum
+    assert (ligne.motif, ligne.minimum) == ("minimum", pytest.approx(minimum))
+
+
+@pytest.mark.parametrize("champs", [
+    {"naissance": "1975", "conjoint": "1977"},
+    {"naissance": "1980-12-15", "conjoint": "1982", "statut": "fonctionnaire_etat",
+     "debut": "22", "liquidation": "2045-01"}])
+def test_la_reversion_d_un_depart_a_venir_se_prend_sur_la_pension_du_depart(saisies, champs):
+    """La réversion est un pourcentage de la pension « dont bénéficiait »
+    l'assuré (L. 353-1 ; 60 % à l'Agirc-Arrco). Sans décès déclaré, il est supposé juste
+    après le départ : le point de l'Agirc-Arrco n'a pas encore reçu le relèvement du
+    1er novembre 2039, ni la pension du fonctionnaire parti un 1er janvier celui de
+    ce jour, que la page ne lui compte pas davantage."""
+    sortie = saisies.simuler(champs).dictionnaire()
+    au_depart = {p["regime"]: p["montant"]
+                 for p in sortie["scenarios"]["actuel"]["par_regime"]}
+    for ligne in sortie["reversion"]["regimes"]:
+        assert ligne["base"] == pytest.approx(au_depart[ligne["regime"]]), ligne["regime"]
+
+
 def test_la_reversion_est_portee_au_minimum_entier_a_soixante_trimestres(simulateur):
     """D. 353-1 : la réversion ne peut être inférieure au minimum quand le défunt
     a quinze ans d'assurance au régime général — 54 % d'une petite pension, 540 €,

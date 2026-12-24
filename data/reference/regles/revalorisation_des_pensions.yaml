@@ -24,7 +24,11 @@ effet: >-
   de départ ramenée par les prix. Le COR, figure 3.14, est retrouvé à moins de trois
   centièmes de point pour le non-cadre en 2026, à 0,35 point pour le cadre (limites.md).
   Entre aussi dans les trajectoires de la page Coût, qui revalorisent les pensions
-  servies sur la règle d'indexation du scénario — les PRIX par défaut. La LFSS 2026
+  servies sur la règle d'indexation du scénario — les PRIX par défaut. Entre enfin
+  dans toute pension servie avant le départ déclaré, à venir compris : jusqu'au
+  24 décembre 2026, elle s'arrêtait au coefficient de janvier 2026, et la pension d'un
+  militaire né en 1980, servie dès quarante ans, valait à son départ du privé, à
+  soixante-quatre ans, 973 € par mois au lieu de 1 330, en euros de 2026. La LFSS 2026
   n'a pas dérogé à L. 161-25 pour 2026 : la recherche dans l'index LEGI ne trouve
   aucune version dérogatoire, et la circulaire Cnav applique la règle ordinaire.
 sources:
@@ -131,11 +135,13 @@ code:
     `RevalorisationsPensions` lit les coefficients des pensions servies, date par date,
     et `generale` en fait le produit entre deux dates, celui de L. 161-23-1, les
     dérogations de 2019 et de 2020 lues sur la retraite totale de décembre 2019
-    (`mensuel_superieur_a`, `mensuel_au_plus`). `PensionServie.coefficient` revalorise
+    (`mensuel_superieur_a`, `mensuel_au_plus`) ; après la dernière parue, chaque 1er
+    janvier porte les prix projetés de l'année écoulée
+    (`RevalorisationsPensions.generalesJusqua`). `PensionServie.coefficient` revalorise
     chaque pension, de son départ à l'échéance, par la règle de son régime : la valeur
-    de son point pour un régime en points qui en publie une, la règle générale au-delà
-    de la dernière ; pour la fonction publique, la péréquation par le point d'indice
-    jusqu'en 2003, les décrets de 2004 à 2008, puis L. 161-23-1
+    de son point, publiée puis projetée, pour un régime en points qui en publie une ;
+    pour la fonction publique, la péréquation par le point d'indice jusqu'en 2003, les
+    décrets de 2004 à 2008, puis L. 161-23-1
     (`PensionServie._fonction_publique`) ; L. 161-23-1 depuis le départ pour un régime
     spécial ; depuis le 1er janvier de l'année du départ, majorations forfaitaires de
     1972 à 1982 comprises, pour les autres, que le texte rattache à L. 161-23-1
@@ -144,7 +150,8 @@ code:
     d'aujourd'hui.
   javascript: >-
     moteur/js/revalorisation.js : RevalorisationsPensions,
-    RevalorisationsPensions.generale, PensionServie, PensionServie.coefficient,
+    RevalorisationsPensions.generale, RevalorisationsPensions.generalesJusqua,
+    PensionServie, PensionServie.coefficient,
     PensionServie._fonctionPublique, REGIMES_REGLE_GENERALE, REGIMES_FONCTION_PUBLIQUE,
     faireVivre, pensionAujourdhui
   parametres: >-
