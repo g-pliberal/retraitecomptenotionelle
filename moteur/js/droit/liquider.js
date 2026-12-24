@@ -425,6 +425,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const pensions = [];
   let fiabiliteGlobale = Fiabilite.CERTIFIEE;
   let trimestresRequis = 0;
+  // La durée que les régimes de base en points opposent (CNAVPL, MSA).
+  let requisDesPoints = 0;
   let tauxRetenu = 0.0;
   // Régimes de base qui portent le minimum contributif : indice dans
   // `pensions`, prorata de durée d'assurance, prorata de durée COTISÉE,
@@ -503,11 +505,16 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     }
 
     if (periode.type_calcul === "points" || periode.type_calcul === "mixte") {
+      const requisDuRegime = dureeDuRegimeEnPoints(
+        moteur, periode, carriere, requisReference, droits.codes.includes("mines"));
+      if (periode.duree_requise_par_generation && regime.etage === "base") {
+        requisDesPoints = Math.max(requisDesPoints, requisDuRegime);
+      }
       if (periode.meilleures_annees_non_salaries) {
         // LA PENSION AGRICOLE DEPUIS 2026 n'est plus une somme de points :
         // voir `pensionDesNonSalariesAgricoles`.
         const pension = pensionDesNonSalariesAgricoles(
-          moteur, periode, carriere, releve, code, trimestres, requisReference,
+          moteur, periode, carriere, releve, code, trimestres,
           ageLiquidation, anneeLiquidation, ignorerPenaliteAge,
         );
         fiabiliteGlobale = Math.min(fiabiliteGlobale, pension.fiabilite);
@@ -516,7 +523,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
             moteur, periode, carriere, releve, membres, trimestres, ageLiquidation,
             pensions.length,
             ignorerPenaliteAge ? 1.0 : abattementPoints(
-              moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
+              moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
               anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0),
             regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
               moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
@@ -796,7 +803,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       let majorees = null;
       if (!ignorerPenaliteAge) {
         abattement = abattementPoints(
-          moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
+          moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
           anneeLiquidation, trimestresParRegime.get(code) ?? 0,
           parLeHandicap || (ouverture.parLArticle84?.has(code) ?? false),
           parCategorie, durees, parLaCarriereLongue, code, provisoire,
@@ -1789,7 +1796,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     regimes: pensions,
     minimum: eligiblesMinimum,
     garanti: eligiblesGaranti,
-    requis: trimestresRequis,
+    // Zéro quand aucun régime en annuités ne liquide : `cumul.js` et les
+    // autres lecteurs prennent alors la durée de L. 351-1.
+    requis: trimestresRequis > 0 ? Math.max(trimestresRequis, requisDesPoints) : 0,
     taux: tauxRetenu,
     fiabilite: fiabiliteGlobale,
     agricole,
@@ -2682,7 +2691,7 @@ export function majorationDesPointsDe1952A1972DAvant2026(cotisations, chef, rend
  * calcul provisoire. Voir le Python.
  */
 export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve, code,
-  trimestres, requisReference, ageLiquidation, anneeLiquidation, ignorerPenaliteAge) {
+  trimestres, ageLiquidation, anneeLiquidation, ignorerPenaliteAge) {
   const { durees, droits } = releve;
   const regime = moteur.catalogue.obtenir(code);
   let fiabilite = regime.fiabilite;
@@ -2775,7 +2784,8 @@ export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve
   let coefficient = 1.0;
   if (!ignorerPenaliteAge) {
     coefficient = abattementPoints(
-      moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
+      moteur, periode, carriere, trimestres,
+      dureeDuRegimeEnPoints(moteur, periode, carriere, requis), ageLiquidation,
       anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0,
     );
   }
@@ -5947,6 +5957,44 @@ export function renteOuCapitalTabac(moteur, carriere, code, points) {
         : `${formatFixe(points, 2, true)} points, ${regle.seuil_de_la_rente_points} au plus`)
       + ` : versée en capital, ${regle.annuites_du_capital} annuités en une fois `
       + "(arrêté du 13 novembre 1963, article 16)" };
+}
+
+/**
+ * La durée d'assurance que le coefficient d'un régime en points oppose : CELLE
+ * QUE SON TEXTE NOMME, et non la plus longue des régimes en annuités de la
+ * carrière. La CNAVPL lit « la durée d'assurance fixée en application du
+ * deuxième alinéa de l'article L. 351-1 » (L. 643-3, I), l'exploitant agricole
+ * la même (L. 732-25 du code rural, puis L. 732-24, II) : celle de la
+ * génération, qu'une carrière commencée à la SNCF, à la RATP ou dans la marine
+ * n'abrège ni n'allonge. `reference`, celle du départ, reste à :
+ *
+ * - la période qui ne renvoie pas à la durée de la génération ;
+ * - la famille libérale avant 2004 : L. 643-3 n'oppose la durée que depuis le
+ *   1er janvier 2004, où la période de la CNAVPL commence à la lire, et aucun texte lu ne dit
+ *   ce que les complémentaires, la CNBF et l'IRCEC opposaient avant ;
+ * - l'Agirc-Arrco et l'Ircantec, qui suivent le taux plein de la base, celui de
+ *   la Nouvelle-Calédonie et de Saint-Pierre-et-Miquelon compris (circulaire
+ *   Agirc-Arrco 2020-02-DRJ, fiche 3) ; sauf pour le mineur (`mineur`), dont la
+ *   base ne sert pas ce taux plein : la CARCOM oppose la durée du régime
+ *   général, non les cent vingt trimestres des mines (voir `ouvrir`).
+ */
+export function dureeDuRegimeEnPoints(moteur, periode, carriere, reference, mineur = false) {
+  const suitSaBase = periode.abattement_points === "ircantec"
+    || (periode.abattement_points === "agirc_arrco" && !mineur);
+  const liberalDAvant2004 = moteur.catalogue.obtenir(periode.regime).famille === "liberal"
+    && !periodeDeLiquidation(moteur.catalogue.obtenir("cnavpl"), carriere.dateLiquidation)
+      ?.duree_requise_par_generation;
+  if (!periode.duree_requise_par_generation || suitSaBase || liberalDAvant2004) {
+    return reference;
+  }
+  // La table de R. 732-39 du code rural, cent cinquante à cent soixante
+  // trimestres, ne vaut pour la minoration que « pour les pensions prenant
+  // effet avant le 1er janvier 2009 » ; après, « la limite mentionnée au
+  // deuxième alinéa de l'article L. 351-1 », celle du taux plein. Le forfait
+  // et la valeur du point, eux, la gardent (R. 732-61).
+  const duTauxPlein = periode.minoration_a_la_duree_du_taux_plein
+    ? Object.create(periode, { duree_requise_table: { value: [] } }) : periode;
+  return ouvrir.dureeRequise(moteur, duTauxPlein, carriere)[0];
 }
 
 export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,

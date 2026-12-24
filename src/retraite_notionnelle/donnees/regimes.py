@@ -1010,6 +1010,10 @@ class PeriodeRegime:
     #: des travailleurs salariés est liquidée » (règlements de l'IRCEC depuis
     #: l'arrêté du 17 avril 2024).
     sans_coefficient_du_handicape: bool = False
+    #: LA MINORATION LIT LA DURÉE DU TAUX PLEIN de la table commune, et non
+    #: `duree_requise_table`, que le forfait et la valeur du point gardent : les
+    #: non-salariés agricoles depuis 2009 (R. 732-39 du code rural).
+    minoration_a_la_duree_du_taux_plein: bool = False
     #: LES CATÉGORIES SERVIES SANS COEFFICIENT, dans un régime en points, pour
     #: une pension que la période liquide, chacune aux conditions que sa fiche
     #: écrit à la date d'effet : l'ancien déporté ou interné, l'ancien
@@ -2871,6 +2875,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
             None, "age_legal_par_generation")
         else float(p["age_sans_coefficient_de_l_inapte"])
     ),
+    "minoration_a_la_duree_du_taux_plein": lambda p, lieu: bool(
+        p.get("minoration_a_la_duree_du_taux_plein", False)),
     "sans_coefficient_du_handicape": lambda p, lieu: bool(
         p.get("sans_coefficient_du_handicape", False)
     ),

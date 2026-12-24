@@ -413,8 +413,8 @@ liquidation:
       14 octobre 2026) — 150 trimestres pour l'assuré né avant 1944, 152
       pour 1944, deux de plus par génération jusqu'à 160 pour 1948, puis,
       pour les pensions de 2009 et après, « la limite mentionnée au
-      deuxième alinéa de l'article L. 351-1 », la durée de proratisation,
-      qui porte les mêmes nombres. La fiche opposait aux nés de 1934 à 1943
+      deuxième alinéa de l'article L. 351-1 », celle du taux plein, que la
+      minoration lit seule depuis 2009. La fiche opposait aux nés de 1934 à 1943
       les 151 à 160 trimestres du décret du 27 août 1993 à compter de 2004,
       et 150 avant : la durée de chacun changeait avec l'année de son
       départ (`duree_requise_table: [msa_non_salaries_2005]`, qui s'arrête
@@ -476,6 +476,7 @@ liquidation:
     duree_requise_trimestres: 160
     duree_requise_par_generation: duree_requise_par_generation
     duree_requise_table: [msa_non_salaries_2005]
+    minoration_a_la_duree_du_taux_plein: true
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
@@ -550,6 +551,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     duree_requise_table: [msa_non_salaries_2005]
+    minoration_a_la_duree_du_taux_plein: true
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
@@ -634,6 +636,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     duree_requise_table: [msa_non_salaries_2005]
+    minoration_a_la_duree_du_taux_plein: true
     taux_plein: 1.0
     salaire_reference: 25_meilleures_annees
     salaire_reference_par_generation: salaire_annuel_moyen
@@ -718,6 +721,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     duree_requise_table: [msa_non_salaries_2005]
+    minoration_a_la_duree_du_taux_plein: true
     taux_plein: 1.0
     salaire_reference: 25_meilleures_annees
     salaire_reference_par_generation: salaire_annuel_moyen
@@ -1023,7 +1027,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "ec037ef02a7c"}
+  relue: {le: 2026-12-24, regle: "bd99da6a8bd8"}
   ident: msa_exploitants
   rang: 220
   famille: agricole

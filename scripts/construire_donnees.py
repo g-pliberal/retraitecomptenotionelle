@@ -1110,6 +1110,7 @@ def _regles_des_sections(p) -> dict:
         # L'inapte de la CAVOM de 2016 à 2024, sans coefficient dès 62 ans.
         "age_sans_coefficient_de_l_inapte": p.age_sans_coefficient_de_l_inapte,
         "sans_coefficient_du_handicape": p.sans_coefficient_du_handicape,
+        "minoration_a_la_duree_du_taux_plein": p.minoration_a_la_duree_du_taux_plein,
         # L'ancien déporté et l'ancien combattant de la CARCDSF, sans coefficient.
         "categories_sans_coefficient": (
             None if p.categories_sans_coefficient is None

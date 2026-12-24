@@ -16,8 +16,14 @@ effet: >-
   partait à soixante-quatre ans avec cent quarante-huit trimestres sur cent soixante-six
   requis. Les deux articles ci-dessus disent que la durée s'oppose, et la règle
   les suit depuis le 21 septembre 2026.
+  Depuis le 24 décembre 2026, chaque régime en points oppose la durée que SON texte
+  nomme, et non la plus longue des régimes en annuités de la carrière : le libéral né en
+  1960, à la RATP de 24 à 40 ans, parti à 62 ans avec 152 trimestres, en doit 167 et non
+  154 (coefficient 0,8125 et non 0,975). La minoration et la surcote agricoles lisent depuis
+  2009 la durée du taux plein, 160 trimestres aux nés avant 1949, et non 150 à 158. Avant 2004, la
+  durée opposée aux libéraux n'est pas lue.
 sources:
-  lu_le: 2026-09-21
+  lu_le: 2026-12-24
   prochaine_relecture: 2027-03-31
   lectures:
   - type: legifrance
@@ -43,6 +49,13 @@ sources:
       sociale, un coefficient de minoration est appliqué aux montants prévus au
       2° du I. »
     date: 2026-09-21
+  - type: legifrance
+    reference: >-
+      R. 732-39 du code rural, LEGIARTI000006597424 : 150 à 160 trimestres « pour les
+      pensions prenant effet avant le 1er janvier 2009 » ; « Pour les pensions prenant
+      effet après le 31 décembre 2008, cette durée est déterminée par la limite mentionnée
+      au deuxième alinéa de l'article L. 351-1 du code de la sécurité sociale. »
+    date: 2026-12-24
 textes_a_rattacher:
 - reference: >-
     L. 643-3 I CSS (professions libérales), version du 31 décembre 2025 issue de
@@ -63,15 +76,17 @@ code:
     (`ouvertureDe`) celle de la carrière longue. `abattement_points` minore, par
     `abattement_regime_de_base`, la pension d'un régime de base en points de la décote
     par trimestre manquant que sa fiche écrit, à qui part sans la durée et avant l'âge
-    d'annulation.
+    d'annulation, sur la durée que `dureeDuRegimeEnPoints` lit : celle du texte du
+    régime ; l'Agirc-Arrco et l'Ircantec suivent la base, sauf pour le mineur.
   javascript: >-
     moteur/js/droit/ouvrir.js : periodesOpposantUneDuree, ageTauxPleinDroit, ouvrir ;
     moteur/js/droit/departs.js : ouvertureDe ; moteur/js/droit/liquider.js :
-    abattementPoints, abattementRegimeDeBase
+    abattementPoints, abattementRegimeDeBase, dureeDuRegimeEnPoints
   parametres: >-
     regimes/cnavpl.yaml, regimes/msa_non_salaries.yaml : type_calcul,
     decote_par_trimestre, decote_par_generation
   tests:
+  - tests/test_duree_opposee_aux_regimes_en_points.py
   - >-
     tests/test_emploi_retraite.py, où la première pension de 2027 réduit les
     complémentaires après les bases

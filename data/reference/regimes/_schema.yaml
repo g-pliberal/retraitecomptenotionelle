@@ -899,6 +899,15 @@ champs_periode:
       l'inapte reçoit le coefficient de son âge.
     defaut: null
 
+  minoration_a_la_duree_du_taux_plein:
+    description: >-
+      Régimes en points : `true` quand la minoration et la majoration lisent la
+      durée du taux plein de la table commune, et non celle de
+      `duree_requise_table`, que le forfait et la valeur du point gardent — les
+      non-salariés agricoles, « pour les pensions prenant effet après le
+      31 décembre 2008 » (R. 732-39 du code rural).
+    defaut: false
+
   sans_coefficient_du_handicape:
     description: >-
       Régimes en points : `true` quand la période sert sans coefficient

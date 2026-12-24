@@ -324,9 +324,10 @@
 #       minorée est de 150 trimestres pour l'assuré né avant 1944, 152 pour
 #       1944, deux de plus par génération jusqu'à 160 pour 1948, « pour les
 #       pensions prenant effet avant le 1er janvier 2009 » ; après, « la limite
-#       mentionnée au deuxième alinéa de l'article L. 351-1 », la durée de
-#       proratisation du régime général, qui porte les mêmes nombres
-#       (`duree_proratisation.csv`). La fiche lisait la durée du taux plein du
+#       mentionnée au deuxième alinéa de l'article L. 351-1 », celle du taux
+#       plein, 160 trimestres aux nés avant 1949 : la minoration la lit depuis
+#       2009 (`dureeDuRegimeEnPoints`, liquider.js), le forfait et la valeur du
+#       point gardent la table (R. 732-61). La fiche lisait la durée du taux plein du
 #       régime général, 151 à 160 trimestres pour les nés de 1934 à 1943 (décret
 #       du 27 août 1993), que le code rural ne leur oppose pas. La ligne de 1949,
 #       sans trimestres, arrête la table : la durée de L. 161-17-3, la table

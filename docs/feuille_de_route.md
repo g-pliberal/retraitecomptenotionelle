@@ -8467,7 +8467,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 23 décembre 2026.** La page « Les régimes de retraite »
+**Reprise, au 24 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 92 fiches, écrites dans le bloc `caisse` de chaque régime :
 61 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role`. Députés,
 sénateurs et personnel de chaque assemblée ont chacun la leur ; sept fiches
@@ -8477,11 +8477,11 @@ dernier effectif observé, avec son année et ses sources. Lire
 l'ordre : compléter les séries des fiches à une seule année ; ajouter la
 pension moyenne ; obtenir le règlement de la caisse des sénateurs, dont la
 pension est estimée d'après les montants publiés. Notes :
+`193/2026-12-24-la-duree-des-regimes-en-points.md`,
 `193/2026-12-23-la-duree-requise-au-cese.md`,
 `193/2026-12-23-la-pension-des-senateurs-estimee.md`,
 `193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
 `193/2026-12-22-le-nom-le-compte-et-les-familles.md`,
-`193/2026-12-22-les-chiffres-observes-en-tete.md`,
 `193/2026-12-22-les-bulles-lisibles.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
