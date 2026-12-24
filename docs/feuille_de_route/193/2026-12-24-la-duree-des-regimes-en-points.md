@@ -30,8 +30,7 @@ opposaient.
 
 **Reste.** L'âge du taux plein proposé (`ageTauxPleinDroit`) ne lit que les régimes en
 annuités : à un ancien de la SNCF devenu libéral, il peut proposer un âge où la CNAVPL est
-encore minorée. Quand les pensions partent à deux dates, la durée affichée est celle du
-seul départ principal : 154 pour l'ancien de la SNCF devenu avocat, dont la CNBF en demande
-167 ; `cumul.js` lit ce nombre. Ni l'un ni l'autre n'est mesuré.
+encore minorée. La durée affichée et `cumul.js`
+sont repris dans `2026-12-24-la-duree-du-cumul-integral.md`.
 Le mineur devenu salarié à Saint-Pierre-et-Miquelon, cas rarissime, devrait suivre cette
 base à l'Arrco, et non la durée du régime général.

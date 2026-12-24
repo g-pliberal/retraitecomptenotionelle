@@ -20,10 +20,12 @@ import { menerAuMois } from "../revalorisation.js";
 import { assietteMinimale } from "./acquerir.js";
 import * as lesDeparts from "./departs.js";
 import * as liquidation from "./liquidation.js";
-import { valeurDuPoint } from "./liquider.js";
-import { dateDEffet } from "./commun.js";
+import { dureeProratisation, valeurDuPoint } from "./liquider.js";
+import { dateDEffet, periodeDeLiquidation } from "./commun.js";
 import { FICHE_DU_VERSEMENT_RCI, salaireDeReferencePoints } from "./completer.js";
-import { FONCTION_PUBLIQUE, fonctionPubliqueQuittee, jour } from "./cumul.js";
+import {
+  FONCTION_PUBLIQUE, dureeDuTauxPlein, fonctionPubliqueQuittee, jour,
+} from "./cumul.js";
 
 /** Ce que le droit fait d'un mois d'activité après le départ. */
 export const NOUVELLE_PENSION = "nouvelle_pension";
@@ -313,7 +315,7 @@ export function droits(moteur, carriere, resultat, cumul) {
         continue;
       }
       const pension = nouvellePension(moteur, code, salaires(code), periode, dateEffet,
-        resultat.trimestres_requis, regle, cumul.groupe === INDEPENDANTS);
+        dureeDeLaNouvellePension(moteur, code, carriere.liquideeAu(dateEffet)), regle, cumul.groupe === INDEPENDANTS);
       if (pension !== null) pensions.push(pension);
     }
     if (regimes.has(AGIRC_ARRCO)) {
@@ -357,6 +359,16 @@ function revenus(moteur, lignes, code = null) {
     parAnnee.set(ligne.annee, (parAnnee.get(ligne.annee) ?? 0.0) + revenu);
   }
   return parAnnee;
+}
+
+/**
+ * La durée maximale que `code` oppose à la nouvelle pension, au départ de
+ * `vue`, la carrière liquidée à l'effet de cette pension : celle de R. 351-6,
+ * plus courte que la durée du taux plein pour les générations d'avant 1948.
+ */
+function dureeDeLaNouvellePension(moteur, code, vue) {
+  const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code), vue.dateLiquidation);
+  return dureeProratisation(moteur, periode, vue, dureeDuTauxPlein(moteur, vue, code))[0];
 }
 
 /**

@@ -24,6 +24,7 @@
 
 import { DateMois } from "../calendrier.js";
 import { ageDuTauxPleinDeLAssure, periodeDeLiquidation } from "./commun.js";
+import { REGIMES_ALIGNES } from "./coordonner.js";
 import * as lesDeparts from "./departs.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteDAge from "./limite_age.js";
@@ -164,6 +165,12 @@ export const FONCTION_PUBLIQUE = new Set(["fonction_publique_etat", "cnracl", "f
 export const OUTRE_MER = new Set(["cafat_nouvelle_caledonie", "cps_polynesie",
   "cps_polynesie_tranche_b", "cps_saint_pierre_et_miquelon", "cssm_mayotte",
   "wallis_et_futuna", "fonctionnaires_pacifique", "crfm_mayotte", "elus_pacifique"]);
+/**
+ * Les régimes dont le texte met leur durée à la place de celle de L. 351-1 :
+ * loi n° 87-563, article 5, 1°, e, et 3°, b ; ordonnance n° 2002-411,
+ * article 14-1, 1°, c.
+ */
+export const LIMITE_PROPRE = new Set(["cps_saint_pierre_et_miquelon", "cssm_mayotte"]);
 export const AGIRC_ARRCO = new Set(["agirc", "agirc_arrco", "agirc_entreprises_nouvelles",
   "arrco", "arrco_cultes", "arrco_tranche_2", "carcom", "arrco_tranche_2_entreprises_nouvelles",
   "igrante", "igrante_tranche_2", "ipacte", "regimes_professionnels_integres", "unirs"]);
@@ -248,13 +255,34 @@ function moisDe(texte) {
 const indexDuStatut = (statut) => PRIORITE.indexOf(statut);
 
 /**
- * La durée que L. 351-1 exige pour le taux plein, condition du cumul intégral
- * à l'âge légal : celle du régime général, pour la génération et le départ.
+ * La durée que `regime` exige pour le taux plein d'une pension prenant effet
+ * au départ de `carriere` : au régime général, celle de L. 351-1.
  */
-export function dureeDuTauxPlein(moteur, carriere) {
-  const periode = periodeDeLiquidation(moteur.catalogue.obtenir("regime_general"),
+export function dureeDuTauxPlein(moteur, carriere, regime = "regime_general") {
+  const periode = periodeDeLiquidation(moteur.catalogue.obtenir(regime),
     carriere.dateLiquidation);
   return dureeRequise(moteur, periode, carriere)[0];
+}
+
+/**
+ * La durée du cumul intégral à l'âge légal : la limite de L. 351-1, à laquelle
+ * renvoient L. 161-22 et L. 84, même au retraité d'un régime spécial qui
+ * demande moins. Elle se lit au mois où le régime général, ou un régime
+ * aligné, sert sa pension, sinon à celui de la dernière pension de base. Seul
+ * le retraité de Saint-Pierre-et-Miquelon ou de Mayotte qui n'a pas d'autre
+ * pension de base garde la limite de son régime (`LIMITE_PROPRE`).
+ */
+export function dureeDuCumulIntegral(moteur, carriere, pensions) {
+  const bases = pensions.filter((pension) =>
+    lesDeparts.ETAGES_DES_UNITES.has(moteur.catalogue.obtenir(pension.regime).etage));
+  const alignees = bases.filter((pension) => REGIMES_ALIGNES.has(pension.regime));
+  const effets = (alignees.length > 0 ? alignees : bases)
+    .filter((pension) => pension.date_effet).map((pension) => moisDe(pension.date_effet));
+  const vue = effets.length > 0
+    ? carriere.liquideeAu(effets.reduce((a, b) => (b.rang > a.rang ? b : a))) : carriere;
+  const propre = bases.length > 0
+    && bases.every((pension) => LIMITE_PROPRE.has(pension.regime));
+  return dureeDuTauxPlein(moteur, vue, propre ? bases[0].regime : "regime_general");
 }
 
 /**
@@ -429,10 +457,8 @@ class Calcul {
       this.ageLegal = Math.min(this.ageLegal, 60.0);
       this.ageAutomatique = Math.min(this.ageAutomatique, 65.0);
     }
-    // La durée du cumul intégral : celle des régimes en annuités, ou, à une
-    // carrière tout en points, celle de L. 351-1.
-    const requis = resultat.trimestres_requis || dureeDuTauxPlein(moteur, carriere);
-    this.duree = resultat.trimestres_valides >= requis;
+    this.duree = resultat.trimestres_valides
+      >= dureeDuCumulIntegral(moteur, carriere, resultat.pensions_par_regime);
     [this.militaire, this.limiteDAge] = fonctionPubliqueQuittee(moteur, carriere);
     // La pension militaire de la première pension de 2027 (L. 86 de 2025).
     this.pensionMilitaire = this.militaire && this.premiere >= PREMIERE_2027

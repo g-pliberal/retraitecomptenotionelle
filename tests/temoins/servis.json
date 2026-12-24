@@ -6427,7 +6427,7 @@
      }
     ],
     "taux_liquidation": 0.0,
-    "trimestres_requis": 0,
+    "trimestres_requis": 150,
     "trimestres_valides": 156
    },
    "annee_liquidation": 1985,
@@ -6491,7 +6491,7 @@
      }
     ],
     "taux_liquidation": 0.0,
-    "trimestres_requis": 0,
+    "trimestres_requis": 150,
     "trimestres_valides": 156
    },
    "annee_liquidation": 1985,
@@ -8301,7 +8301,7 @@
      }
     ],
     "taux_liquidation": 0.0,
-    "trimestres_requis": 0,
+    "trimestres_requis": 150,
     "trimestres_valides": 136
    },
    "annee_liquidation": 1985,
@@ -18005,7 +18005,7 @@
      }
     ],
     "taux_liquidation": 0.0,
-    "trimestres_requis": 0,
+    "trimestres_requis": 150,
     "trimestres_valides": 136
    },
    "annee_liquidation": 1985,

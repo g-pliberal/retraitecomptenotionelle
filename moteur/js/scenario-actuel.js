@@ -617,7 +617,8 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
     trimestres_valides: principale.releve.durees.trimestresAnnonces
       + principale.releve.durees.trimestresEtrangers,
     trimestres_etrangers: principale.releve.durees.trimestresEtrangers,
-    trimestres_requis: principale.pensions.requis,
+    // La plus longue que les pensions opposent. Le taux reste celui du départ principal.
+    trimestres_requis: Math.max(...liquidations.map((l) => l.pensions.requis)),
     taux_liquidation: principale.pensions.taux,
     minimum_applique: liquidations.some((l) => l.complements.minimumApplique),
     age_ouverture_opposable: principale.ouverture.age,
