@@ -1,21 +1,25 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 48aee97f6da77c076e9922a2313cb01477429c1a
-date: 2026-12-23T23:29:07Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51462512815
-presomptions: vert
+sources: 9180b402373ed5fff7a4f0954338cd8f802b2502
+date: 2026-12-24T07:58:37Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51537518993
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_duree_opposee_aux_regimes_en_points.py::test_le_regime_special_ne_change_pas_la_duree_opposee_a_l_exploitant_agricole - AssertionError: assert 152 == 156"
+  - "FAILED tests/test_duree_opposee_aux_regimes_en_points.py::test_depuis_2009_l_exploitant_ne_en_1947_doit_la_duree_du_taux_plein - AssertionError: assert 152 == 156"
 durees:
-  fabrique: 344
-  suite: 367
-  tranche_1: 154
-  tranche_2: 367
-  tranche_3: 90
-  tranche_4: 191
-  tranche_5: 265
-  tranche_6: 189
-  tranche_7: 259
-  tranche_8: 163
-  garde: 255
+  fabrique: 772
+  suite: 324
+  tranche_1: 273
+  tranche_2: 324
+  tranche_3: 192
+  tranche_4: 216
+  tranche_5: 190
+  tranche_6: 285
+  tranche_7: 296
+  tranche_8: 213
+  garde: 421
 bouge:
-  temoins: 0 sur 1019
+  temoins: 2 sur 1019
+  plus_grand_ecart: "statut_collaborateur_agricole_1945, scénario 1 : 7 501 € → 7 304 € par an (−2,63 %)"
