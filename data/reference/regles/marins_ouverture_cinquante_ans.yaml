@@ -417,6 +417,11 @@ historique:
   7 novembre 1985. La version présumée de 1941 se coupe en trois (avant 1941, 1941, 1948),
   la fiche de régime en lignes datées au jour : la levée n'est plus servie avant le
   7 novembre 1985. Conforme, d'approchée.
+- >-
+  2026-12-24 — les droits acquis d'un marin de moins de cinquante-cinq ans, que les
+  scénarios en comptes notionnels convertissent en capital sans pénalité d'âge, étaient
+  plafonnés à vingt-cinq annuités : à cinquante-quatre ans, 100/150 au lieu de 136/150.
+  La pension servie avant cinquante-cinq ans garde le plafond.
 code:
   moteur: >-
     `ouverture_par_services` ouvre la pension d'ancienneté à `age_ouverture_services`,
@@ -427,7 +432,9 @@ code:
     `liquider_chaque_regime` borne avant `duree_maximum_avant_age`, cinquante-cinq
     ans, les trimestres liquidés à `duree_maximum_avant_age_trimestres`, cent, sauf
     pour le marin de `duree_maximum_levee_age`, cinquante-deux ans et demi, qui en
-    réunit `duree_maximum_levee_trimestres`, cent cinquante. Les lignes de liquidation
+    réunit `duree_maximum_levee_trimestres`, cent cinquante. Il tient à l'âge, comme une
+    décote : les droits acquis valorisés avant cet âge pour un compte notionnel l'ignorent
+    (`ignorerPenaliteAge`). Les lignes de liquidation
     des marins les portent au jour : sans plafond avant 1948, sans levée avant le
     7 novembre 1985.
   javascript: >-

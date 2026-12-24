@@ -1169,7 +1169,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     const rapportMaximum = limiteNavigants !== null
       ? Math.max(1.0, limiteNavigants / proratisation)
       : (bonifications ? periode.taux_maximum_bonifie / periode.taux_plein : 1.0);
-    if (periode.duree_maximum_avant_age !== null
+    if (!ignorerPenaliteAge && periode.duree_maximum_avant_age !== null
         && periode.duree_maximum_avant_age !== undefined
         && periode.duree_maximum_avant_age_trimestres !== null
         && periode.duree_maximum_avant_age_trimestres !== undefined
@@ -1177,7 +1177,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // DURÉE LIQUIDABLE PLAFONNÉE PAR L'ÂGE. L'article R. 13 du code des
       // pensions de retraite des marins : « le maximum des annuités
       // liquidables dans les pensions d'ancienneté dont la liquidation est
-      // demandée avant cinquante-cinq ans est fixé à vingt-cinq annuités ».
+      // demandée avant cinquante-cinq ans est fixé à vingt-cinq annuités » :
+      // une pénalité d'âge, comme la décote, que des droits acquis ignorent.
       // Levé « au profit d'un marin âgé d'au moins cinquante-deux ans et
       // demi, réunissant trente-sept annuités et demie de services » : le
       // même alinéa, b).

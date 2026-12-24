@@ -4371,6 +4371,23 @@ def test_le_marin_parti_avant_cinquante_cinq_ans_plafonne_a_vingt_cinq_annuites(
     assert apres.pension_annuelle > avant.pension_annuelle * 1.35
 
 
+def test_les_droits_acquis_du_marin_comptent_toutes_ses_annuites(simulateur):
+    """Le plafond de vingt-cinq annuités ne frappe que la pension « dont la
+    liquidation est demandée avant cinquante-cinq ans » (R. 13) : c'est l'âge qu'il
+    pénalise. Des droits valorisés à une date, sans pénalité d'âge, comptent les
+    trente-quatre ans de mer, à cinquante-quatre ans : 136 trimestres, 68 % du
+    salaire forfaitaire et non 50 %. Les comptes notionnels qui reprennent les
+    droits acquis lui en retiraient un quart."""
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1960, sexe="H", affiliation="marin",
+        age_debut=20, age_liquidation=54, niveau_salaire=1.0)
+    scenario = simulateur.scenario_actuel
+    demandee = scenario.calculer(carriere).pensions_par_regime[0]
+    acquise = scenario.calculer(carriere, ignorer_penalite_age=True).pensions_par_regime[0]
+    assert "100/150" in demandee.detail and "136/150" in acquise.detail
+    assert acquise.montant == pytest.approx(demandee.montant * 136 / 100)
+
+
 def test_le_marin_cotise_et_liquide_sur_le_forfait_de_sa_categorie(simulateur):
     """R. 11 : la pension est calculée sur « le salaire forfaitaire de la
     catégorie dans laquelle le marin a été classé », non sur sa paie.
