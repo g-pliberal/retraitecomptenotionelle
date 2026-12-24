@@ -627,8 +627,15 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     const comptesAuJour = decompte === null ? [] : coordination.regimes[i]
       .filter((code) => moteur.catalogue.contient(code)
         && moteur.catalogue.obtenir(code).famille === "fonction_publique");
-    const comptesSpeciaux = decompteSpecial === null ? [] : coordination.regimes[i]
-      .filter((code) => decompteSpecial.parametres.regimes.includes(code));
+    // « La durée de service à prendre en compte […] est la durée de
+    // l'affiliation » (SNCF, article 7, I) : l'année sans activité, qui ne
+    // valide aucun trimestre, n'en est pas. Le chômage et les congés, qui en
+    // valident, y entrent encore (`docs/limites/ecarts-au-droit-positif.md`,
+    // « Ce qui compte en services dans les régimes spéciaux »).
+    const sansActivite = ligne.type_periode === "sans_activite" && retenusLigne <= 0;
+    const comptesSpeciaux = decompteSpecial === null || sansActivite ? []
+      : coordination.regimes[i]
+        .filter((code) => decompteSpecial.parametres.regimes.includes(code));
     if (comptesSpeciaux.length > 0) {
       const dureeJours = joursDeLaLigne(carriere, ligne);
       if (dureeJours > 0) {

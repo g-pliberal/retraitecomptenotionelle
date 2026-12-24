@@ -67,35 +67,69 @@ CAS = {
                       150, 150, 89.0625),
 }
 
+#: Les dix années civiles entières que les mêmes agents passent sans aucune
+#: activité : cent vingt mois, quarante trimestres, qu'aucun règlement ne compte
+#: parmi les services et qu'aucun régime ne valide.
+SANS_ACTIVITE = {annee: "sans_activite" for annee in range(2006, 2016)}
+
+#: Les trimestres liquidés et le taux des mêmes cas quand ces dix années sont
+#: vides. L'agent de la SNCF n'a plus que 274 mois de services sur 394 :
+#: quatre-vingt-onze trimestres et un mois, liquidés à 91. Le clerc de notaire en
+#: a 370 : cent vingt-trois trimestres et un mois ; sa décote reste celle des
+#: dix-sept trimestres qui le séparent de l'âge de référence, moins nombreux que
+#: ceux qui manquent à sa durée : 75 % × (1 − 0,2125), soit 59,0625 %. L'artiste
+#: de l'Opéra a 429 mois, cent quarante-trois trimestres.
+APRES_DIX_ANNEES_VIDES = {
+    "sncf_fevrier": (91, 75.0),
+    "ratp_fevrier": (91, 75.0),
+    "ieg_fevrier": (91, 75.0),
+    "crpcen_fevrier": (123, 59.0625),
+    "comedie_francaise_fevrier": (123, 59.0625),
+    "banque_de_france_fevrier": (91, None),
+    "opera_fevrier": (143, None),
+}
+
 #: Le taux plein des régimes : 75 % du traitement.
 #: Le détail de la pension : « × taux 66.562% × 163/172 ».
 DETAIL = re.compile(r"× taux ([0-9]+[.,][0-9]+) ?% × ([0-9]+)/([0-9]+)")
 
 
-@pytest.fixture(scope="module")
-def details() -> dict[str, tuple[float, int, int]]:
+def _details(cas, **options) -> dict[str, tuple[float, int, int]]:
     """Le taux, les trimestres liquidés et la durée requise que le portage
-    écrit au détail de la pension de chaque cas."""
+    écrit au détail de la pension de chacun de ces cas."""
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage ne se fait pas tourner ici")
     from outils_pont import droit_et_fige
 
-    appels = {
-        cle: ("scenario_actuel.calculer", pont.MOTEUR, pont.CarriereSimple({
+    appels = {}
+    for cle in cas:
+        statut, _, annee, mois, debut, depart, *_ = CAS[cle]
+        appels[cle] = ("scenario_actuel.calculer", pont.MOTEUR, pont.CarriereSimple({
             "annee_naissance": annee, "mois_naissance": mois, "jour_naissance": 1,
             "sexe": "H", "affiliation": statut, "age_debut": debut,
-            "age_liquidation": depart, "niveau_salaire": 1.0}))
-        for cle, (statut, _, annee, mois, debut, depart, *_) in CAS.items()
-    }
+            "age_liquidation": depart, "niveau_salaire": 1.0, **options}))
     lus, refus = droit_et_fige(appels)
     assert refus == {}
     resultat = {}
-    for cle, (_, regime, *_) in CAS.items():
+    for cle in cas:
+        regime = CAS[cle][1]
         pension = next(p for p in lus[cle]["pensions_par_regime"] if p["regime"] == regime)
         lu = DETAIL.search(pension["detail"])
         resultat[cle] = (float(lu.group(1).replace(",", ".")), int(lu.group(2)),
                          int(lu.group(3)))
     return resultat
+
+
+@pytest.fixture(scope="module")
+def details() -> dict[str, tuple[float, int, int]]:
+    """Les cas, sans interruption."""
+    return _details(CAS)
+
+
+@pytest.fixture(scope="module")
+def details_apres_des_annees_vides() -> dict[str, tuple[float, int, int]]:
+    """Les mêmes, dix années passées sans activité."""
+    return _details(APRES_DIX_ANNEES_VIDES, interruptions=SANS_ACTIVITE)
 
 
 @pytest.mark.parametrize("cle", CAS)
@@ -110,3 +144,17 @@ def test_la_duree_des_services_s_additionne_puis_s_arrondit_une_fois(details, cl
 def test_la_decote_lit_la_duree_des_services_et_non_les_annees_civiles(details, cle):
     """Le taux, décote comprise, que la durée totale des services laisse."""
     assert details[cle][0] == pytest.approx(CAS[cle][-1], abs=5e-4 + 1e-9)
+
+
+@pytest.mark.parametrize("cle", APRES_DIX_ANNEES_VIDES)
+def test_une_annee_sans_activite_n_est_pas_un_service(details_apres_des_annees_vides, cle):
+    """« La durée de service à prendre en compte [...] est la durée de
+    l'affiliation » (SNCF, décret n° 2008-639, article 7, I, LEGIARTI000045021349) :
+    l'année où l'agent n'a rien fait ni rien touché n'en est pas, et ne valide
+    aucun trimestre. Le décompte au jour, depuis le 21 novembre 2026, comptait
+    ses douze mois parmi les services."""
+    liquides, taux = APRES_DIX_ANNEES_VIDES[cle]
+    lu = details_apres_des_annees_vides[cle]
+    assert lu[1:] == (liquides, CAS[cle][7])
+    if taux is not None:
+        assert lu[0] == pytest.approx(taux, abs=5e-4 + 1e-9)
