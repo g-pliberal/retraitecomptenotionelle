@@ -16,7 +16,7 @@ def simulateur():
 
 def _liquider(s, naissance, age, *metiers):
     c = Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe="H", mois_naissance=1, age_liquidation=age,
+        annee_naissance=naissance, sexe="H", mois_naissance=1, jour_naissance=15, age_liquidation=age,
         macro=s.macro, metiers=[Metier(*metier) for metier in metiers])
     resultat = s.scenario_actuel.calculer(c)
     return resultat, {p.regime: p.detail for p in resultat.pensions_par_regime}
