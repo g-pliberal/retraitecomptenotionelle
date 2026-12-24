@@ -100,8 +100,11 @@ export const SANS_DATE_D_EFFET = "9999-12-01";
 export class Ouverture {
   constructor({ carriere, requis, age, motif, trimestresCotises, fiabilite,
     sansLaBase = new Set(), parLArticle84 = new Set(), sansLaTable = new Set(),
-    sansLaDuree = new Set() }) {
+    sansLaDuree = new Set(), motifsDesRegimes = new Map() }) {
     this.carriere = carriere;
+    // Ce qui ouvre les régimes que le plus précoce de la demande devance
+    // (`motifsDesRegimesDevances`) ; `motif` ouvre les autres.
+    this.motifsDesRegimes = motifsDesRegimes;
     // Les complémentaires que la demande liquide avant leur base, que leur
     // texte n'ouvre alors qu'au coefficient de l'âge (`ageAuPlusTotSansLaBase`).
     this.sansLaBase = sansLaBase;
@@ -124,6 +127,11 @@ export class Ouverture {
     return this.motif !== "non_ouverte";
   }
 
+  /** Ce qui ouvre la pension du régime `code`. */
+  motifDe(code) {
+    return this.motifsDesRegimes.get(code) ?? this.motif;
+  }
+
   /** L'ouverture, telle que le schéma de l'étape la décrit. */
   donnees() {
     return {
@@ -133,6 +141,9 @@ export class Ouverture {
       requis: this.requis,
       age: this.age,
       motif: this.motif,
+      ...(this.motifsDesRegimes.size === 0 ? {} : {
+        motifs_des_regimes: [...this.motifsDesRegimes].map(([regime, motif]) => ({ regime, motif })),
+      }),
       trimestres_cotises: this.trimestresCotises,
       fiabilite: nomFiabilite(this.fiabilite),
     };
@@ -143,8 +154,8 @@ export class Ouverture {
  * Ce que les régimes `codes` opposent ensemble à une demande : la durée
  * requise de référence, la plus longue des leurs ; les régimes qui l'opposent ;
  * l'âge d'ouverture le plus précoce, et le même sans l'invalidité ni
- * l'inaptitude — `null` quand aucun n'oppose d'âge. Voir `_references` dans le
- * Python.
+ * l'inaptitude — `null` quand aucun n'oppose d'âge ; `propres`, ce dernier
+ * régime par régime.
  *
  * DEUX PASSES, ET LA SECONDE NE SERT QU'À QUI N'A QUE DES POINTS. Les régimes
  * en annuités commandent ; mais une carrière entière en points n'en a aucun,
@@ -165,6 +176,7 @@ function references(moteur, releve, codes) {
   const opposants = [];
   let age = null;
   let sansInvalidite = null;
+  const propres = new Map();
   for (const calculs of [["annuites"], ["points", "mixte"]]) {
     const candidates = [];
     for (const code of codes) {
@@ -198,13 +210,40 @@ function references(moteur, releve, codes) {
       const ageRegime = ageOuverture(moteur, periode, carriere);
       age = age === null ? ageRegime : Math.min(age, ageRegime);
       const sans = ageOuverture(moteur, periode, carriere, false);
+      propres.set(code, sans);
       sansInvalidite = sansInvalidite === null ? sans : Math.min(sansInvalidite, sans);
     }
     if (age !== null) {
       break;
     }
   }
-  return { requis, opposants, age, sansInvalidite };
+  return { requis, opposants, age, sansInvalidite, propres };
+}
+
+/**
+ * Ce qui ouvre, un par un, les régimes que la demande sert avant leur âge
+ * propre, celui que `reference` a lu, parce qu'un autre s'y ouvre déjà : le
+ * régime général, à cinquante-cinq ans, de l'ancien cheminot handicapé, que la
+ * SNCF sert depuis ses cinquante-quatre ans (L. 351-1-3). La demande ne dit
+ * que le motif du plus précoce ; ceux-là s'interrogent à part, et leurs
+ * complémentaires suivent leur réponse, celle qui part sans eux comprise : la
+ * CAVP, servie au trimestre civil qui suit la CNAVPL. `examines`, les régimes
+ * qui datent la demande de `codes`. Vide quand tous s'ouvrent au même titre.
+ */
+function motifsDesRegimesDevances(moteur, releve, codes, examines, reference) {
+  const { carriere } = releve;
+  // Les bases en points, que les régimes en annuités taisent.
+  const propres = new Map([...reference.propres, ...references(moteur, releve,
+    examines.filter((code) => !reference.propres.has(code))).propres]);
+  const devances = new Set([...propres].filter(([code, age]) => (
+    enMois(carriere.age_liquidation || 0.0) < enMois(age)
+      && invalidite.radiationDuRegime(moteur, code, carriere) === null)).map(([code]) => code));
+  if (devances.size === 0) {
+    return new Map();
+  }
+  const { motif } = ouvrir(moteur, releve, devances);
+  return new Map(codes.filter((code) => devances.has(code) || !propres.has(code))
+    .map((code) => [code, motif]));
 }
 
 /**
@@ -232,6 +271,9 @@ export function ouvrir(moteur, releve, regimes = null) {
   // plus précoce qui ouvre ce départ. Le même, sans l'invalidité ni
   // l'inaptitude : l'âge qu'elles devancent.
   let reference = references(moteur, releve, codes);
+  // Les régimes dont l'ouverture s'examine : ceux de la demande, ou, pour la
+  // complémentaire qui suit sa base sans elle, ceux de la carrière.
+  let examines = codes;
   let sansLaBase = new Set();
   if (regimes !== null && reference.age === null) {
     // UNE COMPLÉMENTAIRE LIQUIDÉE SANS SA BASE, à sa date (`departs.js`) : la
@@ -267,6 +309,7 @@ export function ouvrir(moteur, releve, regimes = null) {
     const requis = siennes.length === 0 ? bases.requis
       : Math.max(...siennes.map((periode) => dureeRequise(moteur, periode, carriere)[0]));
     reference = suitSaBase ? { ...bases, requis } : { ...reference, requis };
+    examines = suitSaBase ? droits.codes : codes;
   }
   // UNE COMPLÉMENTAIRE QUI DEVANCE LE RÉGIME GÉNÉRAL, partie seule ou avec une
   // autre base — la pension de la CNRACL d'une infirmière de catégorie
@@ -428,6 +471,8 @@ export function ouvrir(moteur, releve, regimes = null) {
     requis: requisReference,
     age: ageOuvertureReference,
     motif: motifOuverture,
+    motifsDesRegimes: motifOuverture === "age_legal" || motifOuverture === "invalidite"
+      ? motifsDesRegimesDevances(moteur, releve, codes, examines, reference) : undefined,
     trimestresCotises,
     fiabilite,
     sansLaBase,
@@ -562,19 +607,19 @@ export function dureeRequiseAvantSoixanteAns(moteur, periode, carriere, derogati
   }
   const militaire = droitMilitaire(moteur, periode, carriere);
   let age;
-  let carriereLongue = false;
+  let duC = false;
   if (militaire !== null) {
     age = militaire.ageOuverture;
   } else if (derogation !== null) {
     age = derogation.ageOuverture;
   } else if (REGIMES_CODE_DES_PENSIONS.has(periode.regime)) {
-    // Le fonctionnaire sédentaire dont la carrière longue ouvre le droit
-    // avant soixante ans relève du même C du XXIV : voir le Python.
-    age = ouvertureCarriereLongue(moteur, periode, carriere);
-    if (age === null) {
-      return null;
-    }
-    carriereLongue = true;
+    // Le fonctionnaire dont la carrière longue ou la limite d'âge ouvre le
+    // droit avant soixante ans, sans l'âge anticipé ni minoré de la catégorie
+    // active, relève du même C du XXIV : « autres que ceux mentionnés aux A
+    // et B ».
+    age = Math.min(ouvertureCarriereLongue(moteur, periode, carriere) ?? Infinity,
+      ageDeLaLimite(moteur, periode, carriere) ?? Infinity);
+    duC = true;
   } else {
     return null;
   }
@@ -588,7 +633,7 @@ export function dureeRequiseAvantSoixanteAns(moteur, periode, carriere, derogati
     ouverture = DateMois.depuisRang(Math.min(
       ouverture.rang, carriere.dateLiquidation.rang));
   }
-  if ((militaire !== null || carriereLongue) && ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang) {
+  if ((militaire !== null || duC) && ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang) {
     return moteur.dureesRequisesAvantSoixanteAns.depuis2023(ouverture);
   }
   return dureeDeLAnnee(moteur, periode, ouverture.annee);
@@ -784,6 +829,25 @@ function icnaALaRadiation(moteur, periode, carriere, statuts, borne) {
 }
 
 /**
+ * Ce régime pensionne-t-il l'ancien militaire au titre d'un emploi civil, repris
+ * après l'armée ? La « pension unique rémunérant la totalité de la carrière »
+ * est acquise « au titre dudit emploi » (L. 77 du code des pensions) : elle
+ * s'ouvre, se décote et se surcote comme celle d'un civil. Qui garde sa pension
+ * militaire en a deux, que le modèle ne scinde pas (fiche
+ * `interpenetration_fonction_publique`) ; il la laisse à qui n'a tenu l'emploi
+ * civil que quelques mois, dont la pension ne liquide aucune année.
+ */
+function pensionneAuTitreCivil(moteur, periode, carriere) {
+  const militaires = Object.keys(moteur.affiliations.categoriesMilitaires);
+  const civils = moteur.affiliations.codes.filter((code) => !militaires.includes(code)
+    && coordonner.regimesRoutes(moteur, [code]).has(periode.regime));
+  const borne = borneCarriere(carriere);
+  const civiles = carriere.bornesDeService(civils, borne);
+  return civiles !== null
+    && civiles[1] > (carriere.bornesDeService(militaires, borne)?.[1] ?? -Infinity);
+}
+
+/**
  * Ce que la pension militaire oppose à cet assuré, ou null.
  *
  * Elle ne s'ouvre pas à un âge mais à une DURÉE — dix-sept ans de services
@@ -805,7 +869,8 @@ export function droitMilitaire(moteur, periode, carriere) {
   }
   const statuts = Object.keys(categories)
     .filter((code) => categories[code] === categorie);
-  if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)) {
+  if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)
+      || pensionneAuTitreCivil(moteur, periode, carriere)) {
     return null;
   }
   const base = moteur.dureesServicesMilitaires.dureeDeBase(categorie);
@@ -862,7 +927,7 @@ export function droitMilitaire(moteur, periode, carriere) {
     categorie,
     radiation,
     ageOuverture,
-    trimestresServis: Math.round(servies * 4),
+    trimestresServis: servies * 4,
     trimestresCible: Math.round(anneesRequises * 4) + TRIMESTRES_DECOTE_MILITAIRE,
     jouissanceDifferee: differee,
     fiabilite,
@@ -876,19 +941,17 @@ export function droitMilitaire(moteur, periode, carriere) {
  * de l'officier radié par limite d'âge). La limite est celle de la fiche
  * `limite_age_militaires` au dernier emploi militaire, officier ou non, au
  * grade présumé quand la saisie ne le porte pas. Trois cas : la radiation que
- * `limite_age.radiation` impose, quand le départ déclaré la dépasse ; les
+ * `limite_age.radiationDuMilitaire` impose, quand le départ déclaré la dépasse ; les
  * services militaires qui s'achèvent à la limite ou après (la radiation, le
- * mois qui suit le dernier mois servi) ; ceux qu'un autre métier suit la
- * même année que la limite, l'année du changement allant entière au métier
- * suivant : la radiation est alors présumée à la limite. Le droit à pension
- * (L. 6) reste à part : sans lui, la carrière n'est pas routée à l'État
+ * mois qui suit le dernier mois servi) ; ceux qu'un autre métier suit à la
+ * limite (`limite_age.suiviALaLimite`). Le droit à pension (L. 6) reste à
+ * part : sans lui, la carrière n'est pas routée à l'État
  * (`coordonner.droitAPension`).
  */
 function radieParLimiteDAge(moteur, carriere) {
   const militaires = new Set(Object.keys(moteur.affiliations.categoriesMilitaires));
-  const imposee = limiteAge.radiation(moteur, carriere);
-  if (imposee !== null && imposee.fiche === limiteAge.FICHE_DES_MILITAIRES
-      && militaires.has(imposee.affiliation)) {
+  const imposee = limiteAge.radiationDuMilitaire(moteur, carriere);
+  if (imposee !== null && militaires.has(imposee.affiliation)) {
     return imposee.age;
   }
   const statuts = [...militaires];
@@ -907,10 +970,7 @@ function radieParLimiteDAge(moteur, carriere) {
   if (Math.round(age * 12) >= Math.round(limite * 12)) {
     return age;
   }
-  const atteinte = carriere.dateDeLAge(limite);
-  const suivie = carriere.lignes.some((ligne) => ligne.cotise
-    && ligne.annee === radiation.annee && !militaires.has(ligne.affiliation));
-  return suivie && radiation.mois === 1 && atteinte.annee === radiation.annee ? limite : null;
+  return limiteAge.suiviALaLimite(carriere, radiation, limite) ? limite : null;
 }
 
 /** La fiche de l'ouverture de la pension militaire, lue à la date d'effet. */
@@ -1556,12 +1616,37 @@ function invaliditeDeLaChambre(carriere, statuts, parametres) {
     ? carriere.ageAu(pension.debut) : null;
 }
 
-/** `ageOuverture`, sans l'invalidité ni l'inaptitude. */
+/**
+ * `ageOuverture`, sans l'invalidité ni l'inaptitude. L'agent public que sa
+ * limite d'âge atteint avant l'âge de ses services l'ouvre à cette limite.
+ */
 function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   const militaire = droitMilitaire(moteur, periode, carriere);
   if (militaire !== null) {
     return militaire.ageOuverture;
   }
+  return Math.min(ageOuvertureDesServices(moteur, periode, carriere),
+    ageDeLaLimite(moteur, periode, carriere) ?? Infinity);
+}
+
+/** La fiche de la pension à la limite d'âge, lue à la date d'effet. */
+export const FICHE_DE_LA_PENSION_A_LA_LIMITE = "pension_a_la_limite_d_age";
+
+/**
+ * L'âge où la limite d'âge de son emploi ouvre à l'agent public sa pension de
+ * ce régime du code des pensions (`limite_age.ouvertureALaLimite`) ; null
+ * ailleurs. Cette limite tient au classement de l'emploi : retiré des fiches,
+ * comme le fait le coût des avantages (`avantages.NEUTRALISATIONS`), l'agent
+ * n'a plus que l'âge légal.
+ */
+function ageDeLaLimite(moteur, periode, carriere) {
+  return REGIMES_CODE_DES_PENSIONS.has(periode.regime)
+    && periode.avantages_non_contributifs.includes("categorie_active")
+    ? limiteAge.ouvertureALaLimite(moteur, carriere, periode.regime) : null;
+}
+
+/** L'âge d'ouverture que donnent la génération, la catégorie et les services. */
+function ageOuvertureDesServices(moteur, periode, carriere) {
   const derogation = derogationActive(moteur, periode, carriere);
   const code1948 = ageDuCodeDe1948(moteur, periode, carriere, derogation);
   if (code1948 !== null) {
@@ -1911,11 +1996,11 @@ export function ageOuvertureCommun(moteur, periode, carriere) {
  * et l'ouverture du droit ; le second recueille les autres. C'est la même
  * énumération que celle de `calculer`, mais tirée de la seule carrière : elle
  * répond donc AVANT que la pension ne soit calculée, ce qu'il faut pour dater
- * un départ.
+ * un départ. `regimes`, un ensemble de codes, ne garde que les siens.
  *
  * @returns {{annuites: Array, autres: Array}}
  */
-export function periodesParcourues(moteur, carriere) {
+export function periodesParcourues(moteur, carriere, regimes = null) {
   const anneeLiquidation = carriere.anneeLiquidation;
   const codes = new Set();
   for (const ligne of carriere.lignes) {
@@ -1933,7 +2018,7 @@ export function periodesParcourues(moteur, carriere) {
   const annuites = [];
   const autres = [];
   for (const code of [...codes].sort()) {
-    if (!moteur.catalogue.contient(code)) {
+    if (!moteur.catalogue.contient(code) || (regimes !== null && !regimes.has(code))) {
       continue;
     }
     const regime = moteur.catalogue.obtenir(code);
@@ -1944,6 +2029,21 @@ export function periodesParcourues(moteur, carriere) {
     (periode.type_calcul === "annuites" ? annuites : autres).push([code, periode]);
   }
   return { annuites, autres };
+}
+
+/**
+ * Les périodes qui commandent le départ de la carrière, ou celui des seuls
+ * `regimes` : `retenues`, dont on lit les âges — les régimes en ANNUITÉS, ou,
+ * quand il n'y en a aucun, les autres, moins les complémentaires qui ont leurs
+ * âges (`sansAgesPropres`) —, et `opposent`, dont on lit la durée requise.
+ */
+function periodesDuDepart(moteur, carriere, regimes = null) {
+  const { annuites, autres } = periodesParcourues(moteur, carriere, regimes);
+  if (annuites.length > 0) {
+    return { retenues: annuites, opposent: annuites };
+  }
+  const retenues = sansAgesPropres(moteur, autres);
+  return { retenues, opposent: periodesOpposantUneDuree(retenues) };
 }
 
 /**
@@ -1959,12 +2059,16 @@ export function periodesParcourues(moteur, carriere) {
  * Ce sont les régimes en ANNUITÉS qui commandent. Quand la carrière n'en a
  * aucun — le libéral, dont le régime de base est en points —, les autres
  * répondent. `null` quand aucun régime connu n'est parcouru.
+ *
+ * Le plus précoce date ainsi toute la carrière d'un cas type. `regimes`,
+ * l'ensemble des codes d'une unité (`departs.unitesDeLaCarriere`), demande
+ * l'âge de ceux-là seuls, sur la durée de toute la carrière : chaque régime a
+ * le sien, et l'estimation les donne « selon les régimes » (code de la
+ * sécurité sociale, D. 161-2-1-7).
  */
-export function ageOuvertureDroit(moteur, carriereSaisie) {
+export function ageOuvertureDroit(moteur, carriereSaisie, regimes = null) {
   const carriere = coordonner.retablir(moteur, carriereSaisie);
-  const { annuites, autres: enPoints } = periodesParcourues(moteur, carriere);
-  const autres = sansAgesPropres(moteur, enPoints);
-  const retenues = annuites.length > 0 ? annuites : autres;
+  const { retenues, opposent } = periodesDuDepart(moteur, carriere, regimes);
   if (retenues.length === 0) {
     return null;
   }
@@ -1977,7 +2081,6 @@ export function ageOuvertureDroit(moteur, carriereSaisie) {
   // par renvoi à L. 351-1-1. Les deux règles d'âge la lisent sur la même
   // liste, sans quoi elles se contrediraient. Le départ des assurés
   // handicapés devance aussi l'âge légal, quand il ouvre plus tôt.
-  const opposent = annuites.length > 0 ? annuites : periodesOpposantUneDuree(autres);
   for (const anticipe of [ageCarriereLongue(moteur, carriere, opposent),
     ageHandicapPropose(moteur, carriere, opposent)]) {
     if (anticipe !== null && anticipe < ouverture) {
@@ -2239,11 +2342,50 @@ export function basesDAbord(moteur, periodes) {
   return bases.length > 0 ? bases : periodes;
 }
 
+/**
+ * La durée que la carrière, ou ses seuls `regimes`, oppose au taux plein, en
+ * trimestres : la plus longue des leurs ; zéro quand aucun n'en oppose.
+ */
+export function dureeOpposee(moteur, carriereSaisie, regimes = null) {
+  const carriere = coordonner.retablir(moteur, carriereSaisie);
+  return plusLongueDuree(moteur, carriere,
+    periodesDuDepart(moteur, carriere, regimes).opposent);
+}
+
+/** La plus longue des durées que ces périodes requièrent, zéro sans période. */
+function plusLongueDuree(moteur, carriere, periodes) {
+  return Math.max(0, ...periodes.map(
+    ([, periode]) => dureeRequise(moteur, periode, carriere)[0]));
+}
+
+/**
+ * Les trimestres que la décote de ces régimes lit à la date de la carrière,
+ * tels que la liquidation les compte (`compter.js`, `decote` de
+ * `liquider.js`) : tous régimes, avec ceux des enfants, les bonifications, les
+ * périodes hors de France que leur famille retient, ce que leurs emplois
+ * classés y ajoutent, et leurs services au jour, la fraction négligée : un
+ * trimestre entamé manque encore (L. 14, I, du code des pensions). Les
+ * trimestres bruts de la carrière, lus ici jusqu'au 24 décembre 2026,
+ * dataient le taux plein du fonctionnaire un trimestre après lui, celui du
+ * militaire devenu libéral jusqu'à trois ans et demi.
+ */
+function trimestresDuTauxPlein(moteur, carriereSaisie, codes) {
+  const durees = compter.compter(moteur, coordonner.coordonner(moteur,
+    indemnisationBornee(moteur, carriereSaisie)));
+  return Math.floor(durees.pourLeTaux(etranger.familleDesRegimes(moteur, codes))
+    + durees.majorationsDesEmplois(codes)
+    + (durees.dureeAuJour(codes) ? durees.ecartAuJourDe(codes) : 0.0) + 1e-9);
+}
+
+/**
+ * L'âge auquel la pension de cette carrière est ENTIÈRE, sans décote : la durée
+ * requise atteinte, ou l'âge où la décote s'annule, au plus tôt à l'ouverture.
+ * C'est l'âge des cas types ; celui de l'estimation se lit sur la pension même
+ * (`agesDeLEstimation`, pilote.js).
+ */
 export function ageTauxPleinDroit(moteur, carriereSaisie) {
   const carriere = coordonner.retablir(moteur, carriereSaisie);
-  const { annuites, autres: enPoints } = periodesParcourues(moteur, carriere);
-  const autres = sansAgesPropres(moteur, enPoints);
-  const retenues = annuites.length > 0 ? annuites : autres;
+  const { retenues, opposent } = periodesDuDepart(moteur, carriere);
   if (retenues.length === 0) {
     return null;
   }
@@ -2258,35 +2400,15 @@ export function ageTauxPleinDroit(moteur, carriereSaisie) {
   // rural pour les non-salariés agricoles. L'Agirc-Arrco et l'Ircantec sont
   // écartées : elles ont leurs propres coefficients d'anticipation, et ne
   // sont jamais seules sur une carrière.
-  const opposent = annuites.length > 0
-    ? annuites
-    : periodesOpposantUneDuree(autres);
-  if (opposent.length === 0) {
-    return ouverture;
-  }
   const annulation = Math.min(
     ...retenues.map(([, periode]) => ageTauxPlein(moteur, periode, carriere)),
   );
-  const requis = Math.max(
-    ...opposent.map(([, periode]) => dureeRequise(moteur, periode, carriere)[0]),
-  );
+  const requis = plusLongueDuree(moteur, carriere, opposent);
   if (!requis) {
     return ouverture;
   }
-  const anneeLiquidation = carriere.anneeLiquidation;
-  let acquis = carriere.trimestresCumules(carriere.lignes.filter(
-    (ligne) => ligne.annee <= anneeLiquidation,
-  ));
-  // Les trimestres accordés au titre des enfants comptent dans la durée,
-  // lus au régime qui les porte comme `calculer` le fait : sans eux, une
-  // mère de deux enfants était datée trois ans après l'âge où sa pension
-  // est entière.
-  const majoration = compter.majorationPourEnfants(moteur, 
-    carriere, new Map(opposent.map(([code]) => [code, acquis])), anneeLiquidation,
-  );
-  if (majoration !== null) {
-    acquis += majoration.trimestres;
-  }
+  const acquis = trimestresDuTauxPlein(moteur, carriereSaisie,
+    opposent.map(([code]) => code));
   const duree = carriere.age_liquidation + (requis - acquis) / 4.0;
   let tauxPlein = Math.min(annulation, Math.max(ouverture, duree));
   // L'inapte a le taux plein dès son âge, quelle que soit sa durée
@@ -2314,12 +2436,12 @@ export function ageTauxPleinDroit(moteur, carriereSaisie) {
  * d'annulation de la décote, le plus précoce des régimes retenus. Le troisième
  * terme de `ageTauxPleinDroit`, posé seul : l'âge du « taux plein
  * automatique », le dernier que « Mon estimation retraite » chiffre
- * (`agesDeLEstimation`, pilote.js). Voir `age_annulation_droit` (ouvrir.py).
+ * (`agesDeLEstimation`, pilote.js). `regimes` : ceux-là seuls, comme
+ * `ageOuvertureDroit`. Voir `age_annulation_droit` (ouvrir.py).
  */
-export function ageAnnulationDroit(moteur, carriereSaisie) {
+export function ageAnnulationDroit(moteur, carriereSaisie, regimes = null) {
   const carriere = coordonner.retablir(moteur, carriereSaisie);
-  const { annuites, autres } = periodesParcourues(moteur, carriere);
-  const retenues = annuites.length > 0 ? annuites : sansAgesPropres(moteur, autres);
+  const { retenues } = periodesDuDepart(moteur, carriere, regimes);
   if (retenues.length === 0) {
     return null;
   }
@@ -2356,9 +2478,7 @@ function ageDuChomage(moteur, periode, carriere) {
 export function finIndemnisation(moteur, carriereSaisie) {
   const chomage = chomageComplementaires(moteur.macro.paquet);
   const carriere = coordonner.retablir(moteur, carriereSaisie);
-  const { annuites, autres: enPoints } = periodesParcourues(moteur, carriere);
-  const autres = sansAgesPropres(moteur, enPoints);
-  const retenues = annuites.length > 0 ? annuites : autres;
+  const { retenues, opposent } = periodesDuDepart(moteur, carriere);
   if (retenues.length === 0) {
     return null;
   }
@@ -2372,11 +2492,7 @@ export function finIndemnisation(moteur, carriereSaisie) {
   const ouverture = carriere.dateDeLAge(Math.min(
     ...retenues.map(([, periode]) => ageOuverture(moteur, periode, carriere)),
   ));
-  const opposent = annuites.length > 0 ? annuites : periodesOpposantUneDuree(autres);
-  let requis = 0;
-  for (const [, periode] of opposent) {
-    requis = Math.max(requis, dureeRequise(moteur, periode, carriere)[0]);
-  }
+  const requis = plusLongueDuree(moteur, carriere, opposent);
   let atteinte = new DateMois(1, 1);
   if (requis) {
     const anneeLiquidation = carriere.anneeLiquidation;
@@ -2480,8 +2596,32 @@ export function indemnisationBornee(moteur, carriere) {
  * À la Banque de France, c'est l'âge du règlement, non celui de L. 351-8 :
  * « l'âge auquel s'annule le coefficient de minoration » (articles 32 et 70,
  * `ageAnnulationBanqueDeFrance`).
+ *
+ * L'agent public radié des cadres par limite d'âge a celui de cette limite,
+ * même sans les services actifs qui abaissent l'autre, là où sa fiche le dit
+ * (`laLimiteAnnuleLaDecote` ; L. 14 bis, 4°).
  */
 export function ageTauxPlein(moteur, periodeLiquidation, carriere) {
+  const annulation = ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere);
+  return laLimiteAnnuleLaDecote(moteur, periodeLiquidation.regime, carriere)
+    ? Math.min(annulation, ageDeLaLimite(moteur, periodeLiquidation, carriere) ?? Infinity)
+    : annulation;
+}
+
+/** Ce régime annule-t-il la décote à la limite d'âge, à la date d'effet de la pension ? */
+function laLimiteAnnuleLaDecote(moteur, regime, carriere) {
+  const version = moteur.fichesDatees.version(
+    FICHE_DE_LA_PENSION_A_LA_LIMITE, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  if (version === null) {
+    return false;
+  }
+  const { decote_annulee: regimes, nes_avant: aines } = version.parametres;
+  return (aines !== undefined && carriere.generation < aines.generation
+    ? aines.decote_annulee : regimes).includes(regime);
+}
+
+/** `ageTauxPlein`, sans la limite d'âge qui radie l'agent public avant lui. */
+function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere) {
   let periode = periodeLiquidation;
   if (periode.age_taux_plein_a_l_ouverture) {
     const ouverture = DateMois.depuisRang(moisOuvertureDesDroits(moteur, periode, carriere));

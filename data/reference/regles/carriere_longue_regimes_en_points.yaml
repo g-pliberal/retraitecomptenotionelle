@@ -45,11 +45,12 @@ code:
     mixte. `ouverture_de` (le départ d'une unité, `_ouverture` en Python) la lit de même
     sur la durée acquise au départ déclaré (`_carriere_longue_acquise`) ; `ouvrir` ne
     lit les régimes en points et mixtes, dans sa seconde passe, que si la première n'a
-    trouvé aucun régime en annuités.
+    trouvé aucun régime en annuités ; quand l'un de ceux-ci ouvre à son âge,
+    `motifsDesRegimesDevances` relit à part la carrière longue des régimes qu'il devance.
   javascript: >-
     moteur/js/droit/ouvrir.js : ageOuvertureDroit, ageTauxPleinDroit, ageCarriereLongue,
-    periodesOpposantUneDuree, sansAgesPropres, ouvrir ; moteur/js/droit/departs.js :
-    ouvertureDe, carriereLongueAcquise
+    periodesOpposantUneDuree, sansAgesPropres, ouvrir, motifsDesRegimesDevances ;
+    moteur/js/droit/departs.js : ouvertureDe, carriereLongueAcquise
   parametres: >-
     regimes/cnavpl.yaml, regimes/msa_non_salaries.yaml : type_calcul
   tests:

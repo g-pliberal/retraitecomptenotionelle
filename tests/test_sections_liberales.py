@@ -389,6 +389,33 @@ def test_la_cavamac_minore_la_longue_carriere_de_quinze_pour_cent_depuis_2024():
     assert _ecarts_de_la_cavamac(CAVAMAC_LONGUE_CARRIERE) == {}
 
 
+@pytest.mark.parametrize("affiliation, regime, coefficient", [
+    # « avec, dans les deux cas, l'application d'un coefficient de minoration de
+    # 15 % » (règlement de 2026, article 5).
+    ("agent_general_assurance", "cavamac_complementaire", 0.85),
+    # « un coefficient de minoration égal à - 1,25 % par trimestre manquant
+    # jusqu'à l'âge de 65 ans » (règlement de 2026, article 12) : servie au
+    # trimestre civil qui suit, le 1er octobre 2028, à 62 ans et 4 mois, onze
+    # trimestres avant 65 ans, 1 - 11 x 0,0125.
+    ("pharmacien", "cavp_complementaire", 0.8625),
+])
+def test_la_longue_carriere_d_un_liberal_se_lit_sous_une_pension_deja_ouverte(
+        simulateur, affiliation, regime, coefficient):
+    """Né le 15 mai 1966, à la SNCF de dix-huit à trente ans, libéral ensuite,
+    parti en septembre 2028 à 62 ans et 3 mois : sa pension de cheminot est
+    ouverte depuis longtemps, et c'est la longue carrière qui ouvre celle de la
+    CNAVPL avant son âge légal (L. 643-3, II). Sa complémentaire est minorée
+    comme celle du libéral de toute une vie, et non comme celle de qui part à
+    l'âge légal : 0,7625 et 0,8225 jusqu'au 24 décembre 2026."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1966, mois_naissance=5, jour_naissance=15, sexe="H",
+        metiers=[Metier("agent_sncf", 18.0, 1.0), Metier(affiliation, 30.0, 1.0)],
+        age_liquidation=62.25, macro=simulateur.macro)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    detail = {p.regime: p.detail for p in resultat.pensions_par_regime}[regime]
+    assert _coefficient(detail) == pytest.approx(coefficient), detail
+
+
 # -- la CAVEC -------------------------------------------------------------------
 
 

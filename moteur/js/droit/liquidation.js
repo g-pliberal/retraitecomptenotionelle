@@ -242,6 +242,27 @@ export class Liquidation {
   }
 }
 
+/**
+ * Les pensions de ces `regimes`, liquidées à la date de la carrière, sont-elles
+ * servies « au taux plein ou sans coefficient d'abattement » (code de la
+ * sécurité sociale, D. 161-2-1-7, 1°, b) ? Chacune se compare à elle-même, la
+ * décote et la surcote neutralisées : c'est la seule réponse qui vaille pour
+ * tous, car chaque régime compte sa décote à sa façon — sur la durée de tous
+ * les régimes, sur ses seules annuités, sur les services du militaire. Une
+ * carrière courte la proratise encore, sans la minorer.
+ */
+export function sansMinoration(moteur, carriere, regimes) {
+  const releve = construire(moteur, carriere);
+  const ouverture = ouvrir(moteur, releve, regimes);
+  const contexte = new Contexte(moteur);
+  const montants = (sous) => new Map(
+    liquiderChaqueRegime(moteur, releve, ouverture, sous, regimes).regimes
+      .map(({ regime, montant }) => [regime, montant]));
+  const servis = montants(contexte);
+  return [...montants(contexte.neutralisant("decote_surcote"))].every(
+    ([code, entier]) => (servis.get(code) ?? 0.0) > entier - 0.005);
+}
+
 let nombreDAppels = 0;
 
 /** Combien de liquidations ont été calculées : le budget de calcul les compte. */

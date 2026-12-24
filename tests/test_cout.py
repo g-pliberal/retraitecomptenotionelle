@@ -1275,12 +1275,18 @@ DECOMPOSITION_GROUPES_SUIVIS = {
 #: reculer sa caisse de 0,65 à 0,16 %. La dépense de la FPE passe de +26,5 à
 #: +17,6 %, sa pension relative de +6,1 à +4,9 %, la dépense de la CNRACL de
 #: +10,3 à +8,4 %, celle des régimes spéciaux de -32,5 à -4,5 %, et leurs
-#: cliquets descendent.
+#: cliquets descendent. L'action 193, le 24 décembre, ouvre la pension du
+#: fonctionnaire à sa limite d'âge (L. 24 du code des pensions) : le policier
+#: entré après trente ans, celui de la grille depuis la génération 1977, reçoit à
+#: cinquante-sept ans, sans décote et avec la bonification du cinquième, la
+#: pension que la grille différait à soixante-quatre ans. La pension relative de
+#: la FPE passe de +4,9 à +7,5 %, sa dépense de +17,5 à +20,4 %, et leurs cliquets
+#: remontent : la règle est le droit.
 DECOMPOSITION_GROUPES_CLIQUETS = {
-    ("pension_relative", "fpe"): 0.05,
+    ("pension_relative", "fpe"): 0.08,
     ("pension_relative", "cnracl"): 0.04,
     ("pension_relative", "agirc_arrco"): 0.25,
-    ("depense_part_pib", "fpe"): 0.18,
+    ("depense_part_pib", "fpe"): 0.21,
     ("depense_part_pib", "cnracl"): 0.09,
     ("depense_part_pib", "regimes_speciaux"): 0.05,
 }
@@ -2186,6 +2192,23 @@ def test_les_civils_de_l_etat_se_partagent_entre_leurs_trois_departs():
     ages = [_age(projection, cas, 1963)
             for cas in (FONCTIONNAIRE_SUPER_ACTIF_ETAT, FONCTIONNAIRE_ACTIF_ETAT, sedentaire)]
     assert ages == sorted(ages) and ages[0] < ages[1] < ages[2]
+
+
+def test_le_policier_de_la_grille_part_quand_sa_pension_s_ouvre():
+    """Un cas type part quand sa pension s'ouvre : son départ se lit sur la
+    carrière que la limite d'âge arrête, celle que le scénario 1 calcule. Le
+    policier né en 1890 l'atteint à cinquante-cinq ans, en 1945 : le code du
+    20 septembre 1948, qui ouvre la pension à la limite d'âge (L. 24), n'est
+    pas le sien, et le régime d'avant lui oppose soixante ans. Né en 1894, il
+    l'atteint sous ce code."""
+    projection = Simulateur(Parametres()).pour_la_projection()
+    ages = {generation: _age(projection, FONCTIONNAIRE_SUPER_ACTIF_ETAT, generation)
+            for generation in range(1888, 1896)}
+    assert {generation: age for generation, age in ages.items() if generation in (1890, 1894)} \
+        == {1890: 60, 1894: 55}
+    for generation, age in ages.items():
+        carriere = FONCTIONNAIRE_SUPER_ACTIF_ETAT.carriere_a(projection, generation, age)
+        assert projection.scenario_actuel.calculer(carriere).liquidation_ouverte, generation
 
 
 def test_un_partage_a_demi_declare_leve():

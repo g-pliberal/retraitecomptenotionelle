@@ -3483,6 +3483,8 @@ export class Affiliations {
     this.codes = Object.keys(this._profils).sort();
     // `maintien`, statut par statut : chaque routage le demande.
     this._maintiens = new Map();
+    this._classementsActifs = null;
+    this._categoriesMilitaires = null;
   }
 
   contient(code) {
@@ -3692,26 +3694,20 @@ export class Affiliations {
 
   /** Statuts classés en catégorie active, et leur classement. */
   get classementsActifs() {
-    const table = {};
-    for (const code of this.codes) {
-      const classement = this.categorieActive(code);
-      if (classement !== null) {
-        table[code] = classement;
-      }
-    }
-    return table;
+    this._classementsActifs ??= this._tableDes((code) => this.categorieActive(code));
+    return this._classementsActifs;
   }
 
   /** Statuts militaires, et leur catégorie. */
   get categoriesMilitaires() {
-    const table = {};
-    for (const code of this.codes) {
-      const categorie = this.pensionMilitaire(code);
-      if (categorie !== null) {
-        table[code] = categorie;
-      }
-    }
-    return table;
+    this._categoriesMilitaires ??= this._tableDes((code) => this.pensionMilitaire(code));
+    return this._categoriesMilitaires;
+  }
+
+  /** Les statuts où `lue` rend quelque chose, et ce qu'elle y rend : lus une fois. */
+  _tableDes(lue) {
+    return Object.freeze(Object.fromEntries(
+      this.codes.map((code) => [code, lue(code)]).filter(([, valeur]) => valeur !== null)));
   }
 
   /** Régimes applicables à ce statut cette année-là.

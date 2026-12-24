@@ -80,6 +80,63 @@ def test_sans_la_duree_de_l_age_minore_pas_de_bonification(simulateur):
     assert durees.emplois == ()
 
 
+@pytest.mark.parametrize("naissance, entree, limite, trimestres", [
+    # Cinquante-cinq ans, vingt ans de services ; cinquante-sept ans pour les
+    # policiers nés depuis 1965, vingt-quatre ans : un cinquième, 4 ans et 4,8.
+    (1960, 35.0, 55.0, 16),
+    (1985, 33.0, 57.0, 19),
+])
+def test_la_limite_d_age_l_ouvre_sans_la_duree(simulateur, naissance, entree, limite, trimestres):
+    """« s'ils ont droit à une pension d'ancienneté ou à une pension
+    proportionnelle pour invalidité ou par limite d'âge » (loi n° 57-444,
+    article 1er, jusqu'en 2023) ; « Cette condition n'est pas opposable aux
+    fonctionnaires radiés des cadres pour invalidité ou par limite d'âge »
+    (depuis). Un mois avant sa limite, le même agent n'a rien."""
+    metiers = [Metier(POLICIER, entree, 1.0)]
+    durees, _, _ = _calculer(simulateur, metiers, naissance, limite)
+    assert [e.services for e in durees.emplois] == [trimestres]
+    durees, _, _ = _calculer(simulateur, metiers, naissance, limite - 1 / 12)
+    assert durees.emplois == ()
+
+
+@pytest.mark.parametrize("naissance, trimestres", [(1950, []), (1970, [16])])
+@pytest.mark.parametrize("dernier", [
+    "fonctionnaire_etat", "fonctionnaire_territorial_hospitalier", "ouvrier_etat"])
+def test_l_ancien_policier_l_a_a_la_limite_de_son_dernier_emploi_depuis_2023(
+        simulateur, dernier, naissance, trimestres):
+    """Vingt ans de police, puis un emploi sédentaire tenu jusqu'à sa limite
+    d'âge. La loi de 1957 ne nommait que « les agents des services actifs de
+    police » ; elle nomme « les agents et les anciens agents » depuis le
+    1er septembre 2023, et la durée n'est opposable à aucun fonctionnaire radié
+    par limite d'âge. La CNRACL et le régime des ouvriers de l'État reprennent
+    ces bonifications (décret n° 2003-1306, article 15, I, 8° ; décret
+    n° 2004-1056, article 12, I, 7°)."""
+    metiers = [Metier(POLICIER, 25.0, 1.0), Metier(dernier, 45.0, 1.0)]
+    durees, _, _ = _calculer(simulateur, metiers, naissance, 67.0)
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+def test_un_contrat_pris_a_la_limite_ne_la_retire_pas(simulateur):
+    """Policier de trente-trois à cinquante-sept ans, sa limite d'âge, puis agent
+    contractuel : radié par elle, il a le cinquième de ses vingt-quatre ans, quatre
+    ans et neuf mois et demi, dix-neuf trimestres, quoi qu'il fasse ensuite."""
+    metiers = [Metier(POLICIER, 33.0, 1.0), Metier("contractuel_public", 57.0, 1.0)]
+    durees, _, _ = _calculer(simulateur, metiers, naissance=1985, liquidation=64.0)
+    assert [e.services for e in durees.emplois] == [19]
+
+
+@pytest.mark.parametrize("statut, entree, limite", [(POLICIER, 45.0, 55.0), ("icna", 45.0, 57.0)])
+def test_sans_droit_a_pension_pas_de_bonification(simulateur, statut, entree, limite):
+    """« s'ils ont droit à une pension » : né en 1950, l'agent radié à sa limite
+    d'âge avant 2011 sans quinze ans de services n'en a pas (L. 4, 1°). Rétabli
+    au régime général, il n'y porte aucun trimestre de bonification."""
+    durees, resultat, pensions = _calculer(
+        simulateur, [Metier(statut, entree, 1.0)], naissance=1950, liquidation=limite)
+    assert "fonction_publique_etat" not in pensions
+    assert durees.emplois == ()
+    assert resultat.trimestres_valides == 4 * (limite - entree)
+
+
 def test_les_services_au_dela_de_cinquante_sept_ans_la_reduisent_jusqu_en_2023(simulateur):
     """Né en janvier 1953, policier de vingt à soixante ans, départ en janvier
     2013 : les trois années servies depuis ses cinquante-sept ans, de janvier
@@ -346,10 +403,24 @@ def test_trois_annuites_de_1972_a_1975_et_rien_avant(simulateur):
 
 def test_avec_celle_du_policier_dans_la_limite_de_vingt_trimestres(simulateur):
     """Militaire dix-sept ans, puis policier vingt-neuf : depuis septembre 2023,
-    la bonification du policier, vingt trimestres, et celle du militaire « peuvent
-    se cumuler, dans la limite de vingt trimestres » (L. 12) ; la seconde ne
-    s'ajoute pas."""
+    la bonification du militaire, un cinquième de dix-sept ans, et celle du
+    policier « peuvent se cumuler, dans la limite de vingt trimestres » (L. 12).
+    L'ancien militaire garde la sienne, acquise la première, et la seule qui
+    porte sa pension au-delà de 75 % ; celle du policier complète."""
     metiers = [Metier(MILITAIRE, 18.0, 1.0), Metier(POLICIER, 35.0, 1.0)]
     durees, _, _ = _calculer(simulateur, metiers, naissance=1965, liquidation=64.0)
     assert [(e.fiche, e.services) for e in durees.emplois] == [
-        ("bonification_cinquieme_police_penitentiaire", 20)]
+        ("bonification_cinquieme_militaires", 14),
+        ("bonification_cinquieme_police_penitentiaire", 6)]
+
+
+def test_la_pension_militaire_ne_prend_rien_a_celle_du_sapeur_pompier(simulateur):
+    """Militaire dix-huit ans, puis sapeur-pompier professionnel vingt-sept : il a
+    deux pensions, la militaire, qu'il garde (L. 77), et celle de la CNRACL. La
+    limite de vingt trimestres est celle des bonifications d'une même pension
+    (décret n° 2003-1306, article 15, IV) : la sienne au militaire, quatorze
+    trimestres, et son plein au sapeur-pompier, vingt."""
+    metiers = [Metier(MILITAIRE, 19.0, 1.0), Metier("sapeur_pompier_professionnel", 37.0, 1.0)]
+    durees, _, _ = _calculer(simulateur, metiers, naissance=1978, liquidation=64.0)
+    assert [(e.regime, e.services) for e in durees.emplois] == [
+        ("fonction_publique_etat", 14), ("cnracl", 20)]

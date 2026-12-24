@@ -122,6 +122,26 @@ def test_un_fonctionnaire_civil_de_l_etat_est_reuni_meme_ancien_militaire(simula
     assert pensions["cnracl"].detail.endswith("puis cnracl)")
 
 
+def test_l_ancien_militaire_fonctionnaire_de_l_etat_a_la_pension_d_un_civil(simulateur):
+    """Dix-huit ans d'armée, puis l'État : la pension unique est acquise « au
+    titre dudit emploi » (L. 77), qui est civil. Elle s'ouvre donc à l'âge de
+    L. 24, I, soixante-quatre ans pour qui est né en 1980, et non au bout de dix-sept
+    ans de services militaires (L. 24, II). La surcote des civils la majore à
+    soixante-sept ans : quarante-cinq ans de services font 180 trimestres, huit
+    « en sus » des 172 requis, la bonification du cinquième « pas prise en
+    compte » (L. 14, III), et 75 % × (1 + 8 × 1,25 %) = 82,5 %. Le modèle
+    l'ouvrait avant quarante ans, et sans surcote."""
+    metiers = [("militaire", 22), ("fonctionnaire_etat", 40)]
+    actuel = simulateur.scenario_actuel
+    a_57_ans, a_64_ans, a_67_ans = (
+        actuel.calculer(_carriere(simulateur, metiers, 1980, age)) for age in (57, 64, 67))
+    assert not a_57_ans.liquidation_ouverte
+    assert a_57_ans.age_ouverture_opposable == 64.0
+    assert a_64_ans.liquidation_ouverte
+    pension, = (p for p in a_67_ans.pensions_par_regime if p.regime == "fonction_publique_etat")
+    assert "taux 82.500%" in pension.detail
+
+
 def test_un_regime_special_qui_n_est_pas_interpenetre_reste_a_part(simulateur):
     """La SNCF n'est pas interpénétrée avec la CNRACL : deux pensions."""
     pensions = _pensions(simulateur, _carriere(simulateur, [

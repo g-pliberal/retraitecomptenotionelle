@@ -12,6 +12,13 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - Chercher un exemple publié (SRE ou CNRACL).
+  - >-
+    À corriger : les dix-sept ans se comptent « au total […] indifféremment dans de tels
+    emplois », et « Les services super-actifs peuvent être comptabilisés comme services
+    actifs » (L. 24, I, 1° CPCMR, LEGIARTI000047452804). `derogation_active` ne lit que le
+    classement le plus longtemps exercé, sous sa seule durée : le policier né en 1980 qui
+    quitte la police à quarante-quatre ans, après vingt-deux ans, attend l'âge légal, et
+    non les cinquante-neuf ans de la catégorie active.
   lectures:
   - type: legifrance
     reference: >-
@@ -85,7 +92,10 @@ code:
     services classés que `services_actifs_requis` exige : la durée de base
     (`services_requis_annees`), quinze ou vingt-cinq ans, relevée à dix-sept ou
     vingt-sept selon l'année où elle est atteinte
-    (`legislation/duree_services_actifs.csv`) ; sans eux, l'agent reste au droit commun.
+    (`legislation/duree_services_actifs.csv`), et les compte au mois, aux deux bouts de
+    chaque métier (`dateDeService`, moteur/js/carriere.js ; fiche
+    `decompte_des_services_fonction_publique`) ; sans eux, l'agent reste au droit commun,
+    ou part à la limite d'âge de son emploi (fiche `pension_a_la_limite_d_age`).
   javascript: >-
     moteur/js/regimes.js : Affiliations.classementsActifs, AgesCategorieActive,
     AgesCategorieActive.derogation, DureesServicesActifs ; moteur/js/droit/ouvrir.js :
@@ -101,4 +111,5 @@ code:
     tests/test_bonifications_emplois.py, tests/test_limite_age.py, tests/test_pont.py,
     tests/test_cycle_de_vie_script.py, tests/test_versements_uniques.py,
     tests/test_oracle_categorie_active.py, tests/test_flux_fonction_publique.py,
-    tests/test_trajectoire.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+    tests/test_services_au_mois.py, tests/test_trajectoire.py, tests/js/moteur.test.js,
+    tests/temoins/simulations.json]

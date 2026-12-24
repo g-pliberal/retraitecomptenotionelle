@@ -401,7 +401,8 @@ export function tauxPleinParCategorie(moteur, regime, carriere, durees, ageLiqui
     }
   }
   return tauxPleinDeLaCarriereLongue(
-    moteur, regime, carriere, ouverture !== null && ouverture.motif === "carriere_longue")
+    moteur, regime, carriere,
+    ouverture !== null && ouverture.motifDe(regime) === "carriere_longue")
     ? FICHE_DE_LA_CARRIERE_LONGUE : null;
 }
 

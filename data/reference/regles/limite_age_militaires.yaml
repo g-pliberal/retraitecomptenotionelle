@@ -777,8 +777,9 @@ sources:
     date: 2026-12-02
 code:
   javascript: >-
-    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, classeDe, limiteDe,
-    morceaux, ageDeLaVersion ; moteur/js/droit/departs.js : departsEtDemandes ;
+    moteur/js/droit/limite_age.js : radiation, radiationDuMilitaire, radier, emploiDe,
+    classeDe, limiteDe, morceaux, ageDeLaVersion ; moteur/js/droit/departs.js :
+    departsEtDemandes ;
     moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
   moteur: >-
@@ -818,6 +819,18 @@ historique:
   cinquante-sept pour l'officier (le colonel des armes, loi n° 75-1000), et non plus les
   plus hautes, soixante et soixante-quatre ans ; la rupture du 1er juillet 2005 que la
   « plus haute » produisait tombe avec elle.
+- >-
+  2026-12-24 — la limite d'âge n'ouvre que la pension de son emploi, la militaire et la
+  civile étant deux pensions (L. 77 du code des pensions, fiche
+  interpenetration_fonction_publique). La radiation d'un militaire à cinquante-huit ans
+  datait aussi sa pension de territorial, décotée à soixante-quatre ans sans qu'il
+  puisse la demander à soixante-sept ; la radiation d'un territorial à soixante-dix ans,
+  elle, datait de ce jour la pension militaire servie depuis sa sortie de l'armée.
+- >-
+  2026-12-24 — la carrière de l'ancien officier devenu policier, père de trois enfants, ne
+  s'affichait pas : sa durée requise demandait sa radiation, que ses enfants reculent, et
+  qui demandait sa durée requise. Seule la radiation du militaire, qui n'en lit aucune, y
+  entre désormais (`radiationDuMilitaire`).
 effet: >-
   Tout militaire dont le départ saisi passe la limite présumée — cinquante-huit ans pour le
   non-officier, cinquante-neuf pour l'officier depuis 2015, deux de moins de 2005 à la loi

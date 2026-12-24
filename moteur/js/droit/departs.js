@@ -212,6 +212,47 @@ function unitesDe(moteur, carriere, bases, routes) {
 }
 
 /**
+ * Les régimes où la carrière acquiert un droit que sa date liquide, dans
+ * l'ordre de leurs codes, lus dans son `routage`.
+ */
+function regimesAcquis(moteur, carriere, routes) {
+  return [...new Set(routes.flatMap(([, regimes]) => regimes))].sort().filter((code) =>
+    liquidationDe(moteur, code, carriere) !== null && acquiert(moteur, code, routes));
+}
+
+/** Parmi `codes`, les régimes de base et intégrés, qui forment les unités. */
+function basesDe(moteur, codes) {
+  return codes.filter(
+    (code) => ETAGES_DES_UNITES.has(moteur.catalogue.obtenir(code).etage));
+}
+
+/**
+ * Les unités dont l'estimation donne les âges, « selon les régimes » (code de
+ * la sécurité sociale, D. 161-2-1-7) : celles que `departsEtDemandes` date,
+ * les régimes de base et intégrés de la carrière, ceux que le droit fait
+ * liquider ensemble réunis, puis la caisse des navigants, complémentaire en
+ * annuités, ses deux tranches ensemble. Les complémentaires en points qui se
+ * demandent à leur âge (`SANS_LEUR_BASE`) n'y sont pas : l'estimation ne donne
+ * encore que les âges de leur base.
+ *
+ * `regimes`, les codes de l'unité ; `sortie`, le mois où l'assuré a quitté
+ * l'armée, quand l'unité lui sert une pension militaire depuis cette sortie ou
+ * son ouverture (`sortieDeLArmee`) : elle n'attend aucun taux plein.
+ *
+ * @returns {{regimes: Set<string>, sortie: DateMois|null}[]}
+ */
+export function unitesDeLaCarriere(moteur, carriereSaisie) {
+  const carriere = coordonner.retablir(moteur, carriereSaisie);
+  const routes = routage(moteur, carriere);
+  const codes = regimesAcquis(moteur, carriere, routes);
+  const navigants = codes.filter((code) => SANS_LEUR_BASE.has(code)
+    && liquidationDe(moteur, code, carriere).type_calcul === "annuites");
+  return [...unitesDe(moteur, carriere, basesDe(moteur, codes), routes),
+    ...(navigants.length > 0 ? [new Set(navigants)] : [])]
+    .map((regimes) => ({ regimes, sortie: sortieDeLArmee(moteur, carriere, regimes) }));
+}
+
+/**
  * Les régimes de l'unité et la période de chacun qui liquide une pension
  * prenant effet le 1er du mois `date`. Voir `_periodes_de_l_unite`.
  */
@@ -442,28 +483,28 @@ function carriereLongueAcquise(moteur, carriere, periodes) {
 }
 
 /**
- * Le mois où l'assuré quitte l'unité : le 1er janvier qui suit sa dernière
- * année d'activité dans ses régimes, ou le départ déclaré s'il y travaille
- * encore cette année-là.
- */
-function sortieDe(carriere, unite, routes) {
-  const declare = carriere.dateLiquidation;
-  const annees = routes
-    .filter(([ligne, regimes]) => ligne.cotise && regimes.some((code) => unite.has(code)))
-    .map(([ligne]) => ligne.annee);
-  if (annees.length === 0 || Math.max(...annees) >= declare.annee) {
-    return declare;
-  }
-  return new DateMois(Math.max(...annees) + 1, 1);
-}
-
-/**
  * L'unité sert-elle une pension militaire ? Celle de l'État, quand l'assuré
  * n'y a servi que sous l'uniforme. Voir `_pension_militaire` dans le Python.
  */
 function pensionMilitaire(moteur, carriere, unite) {
   return unite.has("fonction_publique_etat")
     && !coordonner.regimesInterpenetres(moteur, carriere).has("fonction_publique_etat");
+}
+
+/**
+ * Le mois où l'assuré a quitté l'armée, quand l'unité lui sert une pension
+ * militaire et qu'il l'a quittée avant le départ de la carrière ; `null` sinon.
+ * Cette pension ne se choisit pas : elle est servie à la sortie, ou dès qu'elle
+ * s'ouvre après elle.
+ */
+function sortieDeLArmee(moteur, carriere, unite) {
+  if (!pensionMilitaire(moteur, carriere, unite)) {
+    return null;
+  }
+  const militaires = moteur.affiliations.categoriesMilitaires;
+  const sortie = carriere.finDeService((statut) => Object.hasOwn(militaires, statut),
+    carriere.anneeLiquidation);
+  return sortie !== null && sortie.rang < carriere.dateLiquidation.rang ? sortie : null;
 }
 
 /**
@@ -477,12 +518,8 @@ function pensionMilitaire(moteur, carriere, unite) {
 export function regimesDeLaCarriere(moteur, carriereSaisie) {
   const carriere = coordonner.retablir(moteur, carriereSaisie);
   const routes = routage(moteur, carriere);
-  const routesVers = new Set(routes.flatMap(([, regimes]) => regimes));
-  const codes = [...routesVers].sort().filter((code) =>
-    liquidationDe(moteur, code, carriere) !== null
-    && acquiert(moteur, code, routes));
-  const bases = codes.filter(
-    (code) => ETAGES_DES_UNITES.has(moteur.catalogue.obtenir(code).etage));
+  const codes = regimesAcquis(moteur, carriere, routes);
+  const bases = basesDe(moteur, codes);
   const deBase = new Set(bases);
   const retenus = new Set(codes);
   const suivies = new Map();
@@ -561,12 +598,8 @@ export function departsEtDemandes(moteur, carriereSaisie) {
   const demandees = carriereSaisie.demandesDePension;
   const carriere = coordonner.retablir(moteur, carriereSaisie);
   const routes = routage(moteur, carriere);
-  const routesVers = new Set(routes.flatMap(([, regimes]) => regimes));
-  const codes = [...routesVers].sort().filter((code) =>
-    liquidationDe(moteur, code, carriere) !== null
-    && acquiert(moteur, code, routes));
-  const bases = codes.filter(
-    (code) => ETAGES_DES_UNITES.has(moteur.catalogue.obtenir(code).etage));
+  const codes = regimesAcquis(moteur, carriere, routes);
+  const bases = basesDe(moteur, codes);
   if (bases.length === 0) {
     return [unique, examiner(demandees, new Map(), new Set(), null)];
   }
@@ -610,17 +643,15 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     substituee = null;
   }
   const substitues = moteur.invalidites.regimes("substitution");
-  // La radiation par limite d'âge, quand elle tombe avant la fin des services
-  // déclarés : la pension du code des pensions en part, à l'ouverture du droit
-  // si elle vient après.
-  let limite = limiteAge.radiation(moteur, carriere);
-  if (limite !== null && !limite.forcee) {
-    limite = null;
-  }
+  // Les radiations par limite d'âge qui tombent avant la fin des services
+  // déclarés : la pension de l'emploi en part, à l'ouverture du droit si elle
+  // vient après.
+  const limites = limiteAge.radiations(moteur, carriere).filter(({ forcee }) => forcee);
   // L'avantage temporaire du maître de l'enseignement privé (`retrep.js`).
   const avantage = retrep.examiner(moteur, carriereSaisie);
   const dates = unites.map((unite, i) => {
-    const voulueDe = () => {
+    // La demande, quand elle vient après la date présumée.
+    const demandeeApres = (presumee) => {
       let voulue = null;
       for (const code of unite) {
         const demandee = demandees.get(code);
@@ -628,23 +659,27 @@ export function departsEtDemandes(moteur, carriereSaisie) {
           voulue = demandee;
         }
       }
-      return voulue;
+      return voulue !== null && voulue.rang > presumee[0].rang ? [voulue, MOTIF_DEMANDE]
+        : presumee;
     };
     // Le fonctionnaire radié des cadres pour invalidité liquide sa pension à la
     // radiation, à tout âge (L. 24, I, 2°).
     if ([...unite].some((code) => invalidite.radiationDuRegime(moteur, code, carriere) !== null)) {
       return [carriere.radiationPourInvalidite.date, MOTIF_RADIATION];
     }
-    if (limite !== null && [...unite].some((code) => limite.regimes.has(code))) {
-      return ouvertures[i].rang <= limite.date.rang
+    const limite = limites.find(({ regimes }) => [...unite].some((code) => regimes.has(code)));
+    if (limite !== undefined) {
+      const presumee = ouvertures[i].rang <= limite.date.rang
         ? [limite.date, MOTIF_LIMITE] : [ouvertures[i], MOTIF_OUVERTURE];
+      // La pension du contractuel attend la date qu'il demande (R. 351-37 du code
+      // de la sécurité sociale) ; celle de l'agent que la limite radie ou met à la
+      // retraite n'attend pas.
+      return limite.fiche === limiteAge.FICHE_DES_CONTRACTUELS ? demandeeApres(presumee)
+        : presumee;
     }
     if (substituee !== null && [...unite].some((code) => substitues.has(code))) {
       const presumee = [substituee.date, MOTIF_INVALIDITE];
-      const voulue = voulueDe();
-      return substituee.maintien === invalidite.ACTIVITE
-        && voulue !== null && voulue.rang > presumee[0].rang
-        ? [voulue, MOTIF_DEMANDE] : presumee;
+      return substituee.maintien === invalidite.ACTIVITE ? demandeeApres(presumee) : presumee;
     }
     let presumee;
     if (avantage !== null && unite.has(REGIME_GENERAL)
@@ -655,14 +690,12 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     } else if (ouvertures[i].rang > declare.rang) {
       presumee = [ouvertures[i], MOTIF_OUVERTURE];
     } else {
-      const sortie = sortieDe(carriere, unite, routes);
-      const plusTot = sortie.rang > ouvertures[i].rang ? sortie : ouvertures[i];
-      presumee = plusTot.rang < declare.rang && pensionMilitaire(moteur, carriere, unite)
+      const sortie = sortieDeLArmee(moteur, carriere, unite);
+      const plusTot = sortie !== null && sortie.rang > ouvertures[i].rang ? sortie : ouvertures[i];
+      presumee = sortie !== null && plusTot.rang < declare.rang
         ? [plusTot, MOTIF_SORTIE] : [declare, MOTIF_DEPART];
     }
-    const voulue = voulueDe();
-    return voulue !== null && voulue.rang > presumee[0].rang
-      ? [voulue, MOTIF_DEMANDE] : presumee;
+    return demandeeApres(presumee);
   });
   // LE TAUX PLEIN ANTICIPÉ DU RÉGIME GÉNÉRAL OU AGRICOLE avance la
   // complémentaire de l'Agirc-Arrco qui se demande à son âge, la CARCOM :

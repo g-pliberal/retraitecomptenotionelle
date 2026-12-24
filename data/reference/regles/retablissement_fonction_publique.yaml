@@ -30,7 +30,7 @@ effet: >-
   et six témoins de parcours rejouent la règle dans les deux moteurs.
 presomptions:
   radiation_au_1er_janvier_suivant: >-
-    la date à laquelle se lit la durée de services qui ouvre une pension
+    la date à laquelle se lit la durée de services qui ouvre une pension, sur un relevé
   validation_ircantec_demandee: >-
     la validation des services à l'Ircantec, faite sur demande pour qui a été radié avant 1990
 sources:
@@ -44,10 +44,10 @@ sources:
     le traitement de chaque année, hors primes, sans la NBI qu'elle retient. La
     validation de l'Ircantec, faite sur demande pour qui a été radié avant 1990,
     est présumée demandée. Les services d'avant le 1er juillet 1930, que D. 173-16
-    exclut, sont rétablis comme les autres. Radiation et premier engagement sont
-    datés au 1er janvier, faute du mois. Et un agent parti avant le 29 janvier 1950
-    garde la pension au prorata que le modèle lui servait, le droit d'alors n'ayant
-    pas été lu. Hors du modèle : les pensions de coordination des autres régimes
+    exclut, sont rétablis comme les autres. Sur un relevé, radiation et premier
+    engagement sont datés au 1er janvier, faute du mois. Et un agent parti avant le
+    29 janvier 1950 garde la pension au prorata que le modèle lui servait, le droit
+    d'alors n'ayant pas été lu. Hors du modèle : les pensions de coordination des autres régimes
     spéciaux (SNCF, RATP, IEG), et la Banque de France, que l'article 9 du décret
     n° 70-1277 nomme ; l'Imprimerie nationale, que D. 173-15 nomme aussi, est un
     régime éteint que le modèle ne calcule pas. La pension sans durée de qui atteint
@@ -55,11 +55,9 @@ sources:
     n° 48-1450, art. 6, III, 3°, et n° 64-1339, art. 6) est lue à soixante ans
     seulement, sans la limite d'âge plus basse de certains emplois actifs, et pour
     les seuls fonctionnaires civils de l'État : l'article 6 de 1964 nomme aussi les
-    militaires, dont la limite d'âge n'est pas lue ; l'âge se lit à la radiation,
-    datée au 1er janvier qui suit la dernière année ; l'agent est présumé en
-    fonctions le 1er décembre 1964 s'il a servi à l'État en 1964 et en 1965, ou
-    s'il en est parti en 1964 ; la durée exigée est celle du régime que l'agent
-    quitte, les trois régimes interpénétrés comptant leurs années ensemble.
+    militaires, dont la limite d'âge n'est pas lue ; la durée exigée est celle du
+    régime que l'agent quitte, les trois régimes interpénétrés comptant leurs années
+    ensemble.
   lectures:
   - type: legifrance
     reference: >-
@@ -128,10 +126,10 @@ code:
     `retablir` lit, pour chaque régime rétabli (`REGIMES_RETABLIS` : l'État, pensions
     civiles d'avant 1948 comprises, la CNRACL, le FSPOEIE et la SEITA), le droit de
     l'agent (`droit_a_pension`) : les années que le régime a reçues, les trois régimes
-    interpénétrés comptés ensemble, la radiation au 1er janvier qui suit la dernière,
-    ou le départ, et la durée qu'elle exige, quinze ans pour qui est radié avant 2011,
-    deux depuis, le militaire à son premier engagement
-    (`ServicesOuvrantPension.annees`). Sans elle, et radié après le 28 janvier 1950
+    interpénétrés comptés ensemble, au mois (`Carriere.tranchesDeService`), la radiation,
+    le mois qui suit le dernier mois servi, ou le départ, et la durée qu'elle exige,
+    quinze ans pour qui est radié avant 2011, deux depuis, le militaire à son premier
+    engagement (`ServicesOuvrantPension.annees`). Sans elle, et radié après le 28 janvier 1950
     (`RETABLISSEMENT_DEPUIS`), chacune de ses années reçoit son dernier traitement,
     hors primes (`revenu_retabli`) : `regimes_de` la route où va le contractuel du
     public, le régime général et l'Ircantec ou ses devancières, les assurances

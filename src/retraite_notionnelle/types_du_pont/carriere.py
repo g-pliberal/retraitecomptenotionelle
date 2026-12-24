@@ -316,6 +316,12 @@ class AnneeCarriere:
     #: sur sa propre copie de la carrière
     #: (``ecarterLesAccessoires`` de ``moteur/js/droit/coordonner.js``).
     accessoire_d_un_regime_special: bool = False
+    #: LES MOIS DE CHAQUE STATUT l'année où un métier succède à un autre, et
+    #: celle où la limite d'âge radie l'agent : (statut, premier mois, nombre
+    #: de mois), dans l'ordre ; vide ailleurs. La ligne va entière à celui qui
+    #: en occupe le plus ; les durées de services que le droit oppose se
+    #: comptent au mois (``tranchesDeService`` de ``moteur/js/carriere.js``).
+    mois_des_statuts: tuple[tuple[str, int, int], ...] = ()
     #: L'année maintenue à son régime fermé, que la liquidation fictive des
     #: droits acquis avant sa fin garde à lui (``prestationDuRegimeFerme`` de
     #: ``moteur/js/droit/liquidation.js``). Seul le scénario 1 la marque.

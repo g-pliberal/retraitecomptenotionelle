@@ -473,9 +473,14 @@ function enseignantDuPublic(carriere, echelle) {
     [STATUT_DU_MAITRE]: ENSEIGNANT_DU_PUBLIC,
     [STATUT_DE_L_INSTITUTEUR]: echelle ? INSTITUTEUR_DU_PUBLIC : ENSEIGNANT_DU_PUBLIC,
   };
+  const emploi = (statut) => emplois[statut] ?? statut;
   return carriere.avecLignes(carriere.lignes.map((ligne) => (
-    ligne.affiliation in emplois
-      ? new AnneeCarriere({ ...ligne, affiliation: emplois[ligne.affiliation] }) : ligne)));
+    ligne.affiliation in emplois || ligne.mois_des_statuts.length > 0
+      ? new AnneeCarriere({
+        ...ligne, affiliation: emploi(ligne.affiliation),
+        mois_des_statuts: ligne.mois_des_statuts
+          .map(([statut, ...mois]) => [emploi(statut), ...mois]),
+      }) : ligne)));
 }
 
 /** La période du régime des fonctionnaires de l'État au départ ; null sans elle. */

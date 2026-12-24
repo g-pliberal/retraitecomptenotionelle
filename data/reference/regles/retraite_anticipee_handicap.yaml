@@ -725,8 +725,8 @@ code:
     trimestresEnSituationDeHandicap, exigencesDuHandicap, ageDuHandicap,
     ageProposeDuHandicap, sansDecoteDuFonctionnaire, coefficientDeMajoration,
     anneeEnSituationDeHandicap ; moteur/js/droit/ouvrir.js : ouvrir, ageOuvertureDroit,
-    ageTauxPleinDroit, ageHandicapPropose ; moteur/js/droit/departs.js : handicapAcquis
-    ; moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
+    ageTauxPleinDroit, ageHandicapPropose, motifsDesRegimesDevances, Ouverture.motifDe ;
+    moteur/js/droit/departs.js : handicapAcquis ; moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
     abattementRegimeDeBase ; moteur/js/regimes.js : Invalidites
   parametres: >-
     contenu.parametres de chaque version : existe, taux_incapacite, ages,
@@ -854,6 +854,13 @@ historique:
   fonctionnaire handicapé sans coefficient de minoration ; l'Agirc-Arrco et l'Ircantec
   le servent sans coefficient. Le fonctionnaire né en 1961 n'est plus un écart : parti à
   59 ans, il partait en 2020, sous la double condition de la version de 2015.
+- >-
+  2026-12-24 — le droit se lit régime par régime. Quand un autre régime ouvrait plus tôt,
+  son motif valait pour tous : l'ancien cheminot handicapé né en 1980, au privé depuis ses
+  trente-cinq ans et parti à cinquante-cinq, recevait un régime général décoté et sans
+  majoration, 678 € par mois en euros de 2026, au lieu de 1 202 € (L. 351-1-3, D.
+  351-1-5). Le fonctionnaire parti à l'âge de son emploi, lui, n'a pas la majoration,
+  réservée à qui part par le 5° du I de L. 24.
 effet: >-
   Les assurés qui ont cotisé en situation de handicap, depuis 2015 : le modèle leur
   ouvre ce départ à leur âge, au taux plein, leur pension majorée, et sert le

@@ -719,6 +719,11 @@ historique:
   par an au cas posé au lieu de 19 198,69 € ; né le 1er janvier 1968, entré à 20 ans,
   parti à 63 ans, 0,85 au lieu de 0,80. Celui qui remplit ces conditions et part après
   son âge légal, avant 64 ans, reste aux approximations.
+- >-
+  2026-12-24 — la longue carrière se lit aussi sous une pension déjà ouverte : le
+  cheminot de dix-huit à trente ans né en mai 1966, agent général ensuite, parti à 62 ans
+  et 3 mois, a 0,85 et non 0,7625, soit 947 € par mois au lieu de 849 €, en euros de 2026.
+  Le motif du régime le plus précoce valait pour tous (`Ouverture.motifDe`).
 code:
   interrupteurs:
     abattement_points: cavom
@@ -744,7 +749,7 @@ code:
     moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
     abattementRegimeDeBase, decoteOpposable, trimestresDeDecote, inapteSansCoefficient,
     categorieSansCoefficient, surcotePoints ;
-    moteur/js/droit/ouvrir.js : ageTauxPlein
+    moteur/js/droit/ouvrir.js : ageTauxPlein, motifsDesRegimesDevances, Ouverture.motifDe
   parametres: >-
     contenu.parametres de chaque version : abattement_points, age_ouverture_par_generation,
     age_taux_plein, age_taux_plein_par_generation, decote_par_trimestre,

@@ -156,6 +156,7 @@ sources:
 code:
   javascript: >-
     moteur/js/droit/categories.js : tauxPleinDeLaCarriereLongue, tauxPleinParCategorie ;
+    moteur/js/droit/ouvrir.js : motifsDesRegimesDevances, Ouverture.motifDe ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
     abattementRegimeDeBase, eligibleAgricole
   parametres: >-
@@ -167,6 +168,10 @@ historique:
 - >-
   2026-11-20 — écrite avec la clause de sauvegarde de 2023 (fiche
   carriere_longue_sauvegarde_de_2023), dont elle sert le taux.
+- >-
+  2026-12-24 — la carrière longue se lit régime par régime : une pension déjà ouverte à
+  son âge, celle d'un régime spécial, donnait son motif à toutes les autres
+  (`Ouverture.motifDe`).
 effet: >-
   La pension que la clause de sauvegarde de 2023 ouvre sans la durée de la génération
   est servie au taux plein : 50 % au lieu de 49,375 % pour un trimestre manquant, et sa

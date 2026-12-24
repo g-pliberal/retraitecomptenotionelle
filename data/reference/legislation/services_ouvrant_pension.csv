@@ -55,8 +55,8 @@
 #       engagement a été conclu à compter du 1er janvier 2014 » (loi
 #       n° 2014-40, article 42, II, JORFARTI000028493863). Le militaire
 #       engagé avant garde ses quinze ans, quelle que soit sa radiation : pour
-#       cette clé, `radiation_depuis` se lit donc au PREMIER ENGAGEMENT — au
-#       1er janvier de la première année de services, faute du mois.
+#       cette clé, `radiation_depuis` se lit donc au PREMIER ENGAGEMENT, au
+#       premier mois servi sous un statut militaire (le 1er janvier d'un relevé).
 #   cnracl  Quinze années (décret n° 65-773, article 6, LEGIARTI000006368184 ;
 #       décret n° 2003-1306, article 7, LEGIARTI000006400865), deux depuis le
 #       1er janvier 2011 (article 7, LEGIARTI000023414028).

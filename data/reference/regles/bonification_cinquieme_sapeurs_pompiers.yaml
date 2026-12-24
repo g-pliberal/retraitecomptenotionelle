@@ -223,7 +223,8 @@ versions:
       la même bonification, aux sapeurs-pompiers « et anciens sapeurs-pompiers
       professionnels » ; cumulée avec les bonifications des militaires et des
       emplois classés de l'État « dans la limite de vingt trimestres » (article 15,
-      IV)
+      IV), quand la même pension les porte : la bonification de l'ancien militaire que
+      l'État pensionne à part (L. 77) n'y compte pas
     conditions: >-
       « sous réserve d'avoir accompli dix-sept années en cette qualité et vingt-sept
       années de service en tant que fonctionnaire », sans condition d'âge ; sans
@@ -328,6 +329,9 @@ historique:
   sapeur_pompier_professionnel : le sapeur-pompier était rangé au statut super-actif
   de la CNRACL, qui lui ouvrait l'âge minoré au lieu de l'âge anticipé, et ne recevait
   aucune bonification.
+- >-
+  2026-12-24 — les vingt trimestres du cumul se comptent pension par pension (action 193),
+  et la bonification des militaires avant celle-ci.
 effet: >-
   Le sapeur-pompier professionnel qui réunit ses durées : vingt trimestres à qui a servi
   vingt-cinq ans en cette qualité, sous le maximum de 75 %.

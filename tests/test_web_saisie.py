@@ -389,7 +389,8 @@ def test_la_page_dit_la_limite_d_age_et_ses_exceptions_presumees(page):
     assert "Nous présumons que vous avez demandé et obtenu le maintien en fonctions " \
         "jusqu'à 70 ans" in texte
     assert "Ainsi la loi vous radie des cadres à 70 ans" in texte
-    assert "déclarez-les comme un métier de plus" in texte
+    assert "Si vous avez travaillé ensuite dans un métier qui n'est pas déclaré ici, " \
+        "ajoutez-le." in texte
     texte = lire(statut="policier", liquidation=70)
     assert "la prolongation pour carrière incomplète jusqu'à 59 ans et 6 mois, puis la " \
         "prolongation de l'actif jusqu'à la limite des sédentaires, 67 ans" in texte
@@ -402,6 +403,60 @@ def test_la_page_dit_la_limite_d_age_et_ses_exceptions_presumees(page):
     # Parti avant sa limite, rien n'en est dit.
     assert "La limite d'âge de votre emploi" not in lire(
         statut="fonctionnaire_etat", liquidation=64)
+
+
+def test_la_page_dit_la_fin_du_contrat_de_qui_travaille_encore(page):
+    """Cadre et contractuel d'un employeur public, il déclare les deux jusqu'à
+    soixante-douze ans : ses pensions partent toutes à cette date (R. 351-37 du
+    code de la sécurité sociale), et la page dit encore que le contrat a pris
+    fin à soixante-dix, sa limite d'âge, d'où le calcul ne le compte plus."""
+    texte = re.sub(r"\s+", " ", page(
+        "/simuler", naissance=1960, debut=22, statut="salarie_prive_cadre", liquidation=72,
+        metier2_statut="contractuel_public", metier2_debut=60, metier2_cumul="oui"))
+    assert "ne commence pas à votre départ" not in texte
+    assert "ne commencent pas toutes à la même date" not in texte
+    nom = site().contexte.simulateur().affiliations.libelle("contractuel_public")
+    assert f"La limite d'âge de votre emploi « {nom} » est de 67 ans." in texte
+    assert "Ainsi votre contrat prend fin à 70 ans : ce qui suit" in texte
+
+
+def test_la_page_nomme_chaque_emploi_que_sa_limite_arrete(page):
+    """Policier et contractuel, il déclare les deux jusqu'à soixante-douze ans : la
+    loi le radie de la police à soixante-sept ans et son contrat prend fin à
+    soixante-dix. La page dit les deux, et de quel emploi elle parle."""
+    texte = re.sub(r"\s+", " ", page(
+        "/simuler", naissance=1960, debut=30, statut="policier", liquidation=72,
+        metier2_statut="contractuel_public", metier2_debut=45, metier2_cumul="oui"))
+    for emploi, fin in (("policier", "la loi vous radie des cadres à 67 ans"),
+                        ("contractuel_public", "votre contrat prend fin à 70 ans")):
+        nom = site().contexte.simulateur().affiliations.libelle(emploi)
+        dit = texte.split(f"La limite d'âge de votre emploi « {nom} » est de ")
+        assert len(dit) == 2, emploi
+        assert f"Ainsi {fin}" in dit[1].split("La limite d'âge de votre emploi")[0]
+    assert texte.count("Si vous avez travaillé ensuite") == 1
+
+
+@pytest.mark.parametrize("metiers, dit", [
+    # Pris à soixante et onze ans, quand aucun contrat ne dure au-delà de
+    # soixante-dix (L. 556-11 du code général de la fonction publique) : après un
+    # métier du privé, après un emploi de l'État, après un premier contrat.
+    ({"statut": "salarie_prive_cadre"}, True),
+    ({"statut": "fonctionnaire_etat"}, True),
+    ({"statut": "contractuel_public", "metier2_statut": "salarie_prive_cadre",
+      "metier2_debut": 50, "metier3_statut": "contractuel_public", "metier3_debut": 71}, True),
+    # Quitté avant sa limite : rien n'en est dit.
+    ({"statut": "contractuel_public", "metier2_statut": "salarie_prive_cadre",
+      "metier2_debut": 50}, False),
+])
+def test_la_page_dit_les_annees_de_contrat_que_le_calcul_ne_compte_pas(page, metiers, dit):
+    texte = re.sub(r"\s+", " ", page("/simuler", **{
+        "naissance": 1960, "debut": 30, "liquidation": 72,
+        "metier2_statut": "contractuel_public", "metier2_debut": 71, **metiers}))
+    nom = site().contexte.simulateur().affiliations.libelle("contractuel_public")
+    assert (f"Les années déclarées « {nom} » après la limite d'âge ne sont pas comptées."
+            in texte) == dit
+    assert ("Si vous avez travaillé ensuite" in texte) == (
+        metiers["statut"] == "fonctionnaire_etat")
 
 
 def test_la_page_dit_la_fin_de_l_emploi_dans_les_mots_de_chaque_statut(page):

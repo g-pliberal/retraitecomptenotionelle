@@ -868,7 +868,9 @@ class FichesDatees:
     l'attente de l'officier radié avant 1967 (loi n° 64-1339, art. 9), que
     ``ouvrir.droitMilitaire`` lit à la même date (``ouverture_pension_militaire``),
     et les deux âges qui choisissent la décote du militaire (L. 14, II), que
-    ``liquider.trimestresDeDecote`` lit à la même date (``decote_des_militaires``).
+    ``liquider.trimestresDeDecote`` lit à la même date (``decote_des_militaires``),
+    et les régimes où la limite d'âge annule la décote de l'agent public, que
+    ``ouvrir.ageTauxPlein`` lit à la même date (``pension_a_la_limite_d_age``).
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -903,7 +905,8 @@ class FichesDatees:
             "prolongation_activite_categorie_active",
             "maintien_en_fonctions_jusqu_a_70_ans",
             "plafond_limite_age_fonction_publique", "limite_age_contractuels",
-            "limite_age_ouvriers_etat", "limite_age_sncf_ratp", "limite_age_ieg",
+            "limite_age_ouvriers_etat", "pension_a_la_limite_d_age",
+            "limite_age_sncf_ratp", "limite_age_ieg",
             "limite_age_opera", "limite_age_seita", "limite_age_banque_de_france",
             "limite_age_mines", "limite_age_chemins_fer_secondaires", "apprentissage", "stages_formation_professionnelle",
             "sportifs_haut_niveau", "conge_supplementaire_naissance",
@@ -1242,8 +1245,8 @@ class Reversions:
     def _en_vigueur(table: dict[int, tuple[float, Fiabilite]],
                     annee: int) -> tuple[float, Fiabilite] | None:
         """L'ancre de l'année, ou la dernière qui la précède ; ``None`` avant la
-        première. Les montants d'une réversion sont ceux d'une année passée ou
-        de l'année courante : la série n'a pas à se projeter."""
+        première. Le moteur, lui, mène la dernière parue à l'année d'un départ à
+        venir, comme les pensions (``Reversions._enVigueur``, `regimes.js`)."""
         anterieures = [a for a in table if a <= annee]
         return table[max(anterieures)] if anterieures else None
 

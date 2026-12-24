@@ -48,7 +48,9 @@ import {
   COMPLEMENTAIRES_DES_LIBERAUX, PRIORITE as PRIORITE_DU_CUMUL,
 } from "./droit/cumul.js";
 import { partsDeLaMajoration } from "./droit/commun.js";
-import { radiation as radiationALaLimite } from "./droit/limite_age.js";
+import {
+  radiations as radiationsALaLimite, radier as radierALaLimite,
+} from "./droit/limite_age.js";
 import { financer } from "./bilan.js";
 import { COMPOSANTE_GARANTIE } from "./agregats.js";
 import { CaracteristiquesRetraites } from "./caracteristiques.js";
@@ -4062,6 +4064,11 @@ function fichesDesRegimes(contexte) {
     return code;
   };
   const nom = (code) => echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  /** Le nom de sa bulle, le plus court : « SNCF », « Libéraux ». */
+  const court = (code) => {
+    const texte = textes[idents.get(dAujourdhui(code))];
+    return texte ? echapper(texte.court) : nom(code);
+  };
   /**
    * Le nom du régime, lié à sa fiche, et sa caisse, ou qui l'a repris. Quand
    * la ligne réunit d'anciens régimes (`parts`) sans le sien, elle dit lesquels
@@ -4100,7 +4107,7 @@ function fichesDesRegimes(contexte) {
       return [siens.length === 1 ? siens[0] : chef, siens];
     });
   };
-  return { nom, lie, ranger };
+  return { nom, court, lie, ranger };
 }
 
 /** La somme de montants tels qu'ils S'AFFICHENT, chacun au centime. */
@@ -5093,38 +5100,58 @@ const EXCEPTIONS_A_LA_LIMITE = {
 };
 
 /**
- * La limite d'âge que le départ saisi passe (`droit/limite_age.js`, action
- * 151) : à quel âge l'emploi prend fin, la limite, les reculs de droit et les
- * exceptions présumées demandées et accordées autant que le départ le
- * demande, et ce que deviennent les années qui suivent. Rend `""` quand
- * aucune pension ne part de la limite.
+ * Les limites d'âge que le départ saisi passe (`droit/limite_age.js`, action
+ * 151) : à quel âge chaque emploi prend fin, sa limite, les reculs de droit et
+ * les exceptions présumées demandées et accordées autant que le départ le
+ * demande, et ce que deviennent les années qui suivent, que le calcul ne
+ * compte plus, même quand les pensions partent à une autre date ; puis les
+ * autres années qu'il ne compte pas, celles d'un contrat pris après elle.
+ * Chaque emploi est nommé quand la carrière en a plusieurs. Rend `""` quand
+ * chacun finit avant sa limite.
  */
-function limiteDAgePassee(contexte, comparaison) {
-  const departs = comparaison.actuel.departs ?? [];
-  if (!departs.some((depart) => depart.motif === "limite_d_age")) return "";
-  const radiee = radiationALaLimite(contexte.simulateur().scenarioActuel, comparaison.carriere);
-  if (radiee === null || !radiee.forcee) return "";
+function limitesDAgePassees(contexte, { carriere }) {
+  const { scenarioActuel, affiliations } = contexte.simulateur();
+  const arretee = radierALaLimite(scenarioActuel, carriere);
+  const emplois = [...new Set(carriere.lignes.filter(({ cotise }) => cotise)
+    .flatMap((ligne) => carriere.tranchesDeLaLigne(ligne)).map(({ statut }) => statut))];
+  const nom = (statut) => (emplois.length > 1
+    ? ` « ${echapper(affiliations.libelle(statut))} »` : "");
   // Les exceptions se suivent, chacune reculant la limite où la précédente l'a
   // menée.
   const joindre = (morceaux) => morceaux.join(", puis ");
   const nommer = (recul) => (EXCEPTIONS_A_LA_LIMITE[recul.nom]
     ?? ((quand) => `${echapper(recul.nom)}, jusqu'à ${quand}`))(age(recul.jusqu_a));
-  const fin = (FIN_A_LA_LIMITE[radiee.fiche]
-    ?? ((quand) => `votre emploi prend fin à ${quand}`))(age(radiee.age), radiee.version);
-  const militaire = radiee.fiche === "limite_age_militaires";
-  let texte = `La limite d'âge de votre emploi est de ${age(radiee.limite)}`
-    + (militaire ? ", la plus haute de votre catégorie : votre grade n'est pas saisi." : ".");
-  const deDroit = radiee.reculs.filter((recul) => !recul.presumee);
-  if (deDroit.length > 0) {
-    texte += ` La loi la recule de droit : ${joindre(deDroit.map(nommer))}.`;
+  const passees = radiationsALaLimite(scenarioActuel, carriere).filter(({ forcee }) => forcee);
+  const phrases = passees.map((radiee) => {
+    const fin = (FIN_A_LA_LIMITE[radiee.fiche]
+      ?? ((quand) => `votre emploi prend fin à ${quand}`))(age(radiee.age), radiee.version);
+    const militaire = radiee.fiche === "limite_age_militaires";
+    let texte = `La limite d'âge de votre emploi${nom(radiee.affiliation)} est de `
+      + age(radiee.limite)
+      + (militaire ? ", la plus haute de votre catégorie : votre grade n'est pas saisi." : ".");
+    const deDroit = radiee.reculs.filter((recul) => !recul.presumee);
+    if (deDroit.length > 0) {
+      texte += ` La loi la recule de droit : ${joindre(deDroit.map(nommer))}.`;
+    }
+    if (radiee.presumees.length > 0) {
+      texte += " Nous présumons que vous avez demandé et obtenu "
+        + `${joindre(radiee.presumees.map(nommer))}, autant que votre départ le demande.`;
+    }
+    return `${texte} Ainsi ${fin} : ce qui suit, jusqu'à votre départ, n'est plus de cet emploi.`;
+  });
+  const finDe = (saCarriere, statut) => saCarriere.finDeService((autre) => autre === statut);
+  for (const statut of emplois) {
+    if (finDe(arretee, statut)?.rang !== finDe(carriere, statut).rang
+        && !passees.some(({ affiliation }) => affiliation === statut)) {
+      phrases.push(`Les années déclarées${nom(statut)} après la limite d'âge ne sont pas `
+        + "comptées.");
+    }
   }
-  if (radiee.presumees.length > 0) {
-    texte += " Nous présumons que vous avez demandé et obtenu "
-      + `${joindre(radiee.presumees.map(nommer))}, autant que votre départ le demande.`;
+  if (passees.length > 0) {
+    phrases.push("Si vous avez travaillé ensuite dans un métier qui n'est pas déclaré ici, "
+      + "ajoutez-le.");
   }
-  texte += ` Ainsi ${fin} : ce qui suit, jusqu'à votre départ, n'est plus de cet emploi. `
-    + "Si vous avez travaillé ces années-là, déclarez-les comme un métier de plus.";
-  return `<p>${texte}</p>\n`;
+  return phrases.map((phrase) => `<p>${phrase}</p>\n`).join("");
 }
 
 /**
@@ -5133,11 +5160,15 @@ function limiteDAgePassee(contexte, comparaison) {
  * cette date. Le droit ne connaît pas de départ « tous régimes » : chaque
  * régime sert sa pension quand l'assuré en remplit les conditions. Le montant
  * du système 1 les compte toutes, sauf, pour qui est déjà parti, celles qui
- * ne sont pas encore servies aujourd'hui. Rend `""` pour un départ unique.
+ * ne sont pas encore servies aujourd'hui. Un départ unique n'en dit que
+ * l'emploi arrêté à sa limite d'âge (`limitesDAgePassees`), s'il y en a un.
  */
 function departsEchelonnes(contexte, comparaison) {
   const departs = comparaison.actuel.departs ?? [];
-  if (departs.length === 0) return "";
+  if (departs.length === 0) {
+    const fin = limitesDAgePassees(contexte, comparaison);
+    return fin === "" ? "" : `<div class="note">${fin}</div>`;
+  }
   const catalogue = contexte.simulateur().catalogue;
   const carriere = comparaison.carriere;
   const nom = (code) => echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
@@ -5210,7 +5241,7 @@ remplissez les conditions.`;
 <ul>
 ${lignes.join("\n")}
 </ul>
-${limiteDAgePassee(contexte, comparaison)}${montant}</div>`;
+${limitesDAgePassees(contexte, comparaison)}${montant}</div>`;
 }
 
 /** Ce qui ferme une retraite progressive, dit au lecteur. */
@@ -5395,7 +5426,7 @@ votre pension française supporte sa part.`;
  * France (`Montants.tauxPensionEtrangere`). Rend `""` à qui ne déclare ni
  * période ni résidence hors de France.
  */
-function carriereHorsDeFrance(comparaison, montants = null) {
+function carriereHorsDeFrance(contexte, comparaison, montants = null) {
   const carriere = comparaison.carriere;
   const actuel = comparaison.actuel;
   const notes = [];
@@ -5415,7 +5446,7 @@ le détail du calcul, plus bas, dit les deux montants.`;
       ? `<strong>Vos périodes hors de France comptent pour votre taux.</strong> Elles
 vous valent ${trimestres} trimestre${trimestres > 1 ? "s" : ""}, qui s'ajoutent aux
 vôtres dans la durée qui fixe votre taux et ouvre vos droits —
-${actuel.trimestres_valides} trimestres en tout, pour ${actuel.trimestres_requis}
+${actuel.trimestres_valides} trimestres en tout, pour ${contexte.dureeRequise(comparaison)}
 requis —, et jamais dans celle qui proratise : chaque régime français ne vous sert
 que la part de votre carrière passée en France, chaque État ou organisation la
 sienne.${comparaisonDite}`
@@ -6360,13 +6391,32 @@ const OUVERTURES_EN_CLAIR = {
   handicap: "handicap",
 };
 
-/** Ce qu'est un départ de l'estimation, dit en quelques mots. */
-function departEnClair(depart) {
-  if (depart.quoi.includes("legal")) {
-    const tot = OUVERTURES_EN_CLAIR[depart.motif_ouverture] ?? "âge légal";
-    return depart.quoi.includes("taux_plein") ? `${tot}, taux plein` : `${tot}, avec décote`;
+/**
+ * Ce qu'est un départ de l'estimation, ou ce qu'un régime y atteint, dit en
+ * quelques mots.
+ */
+function departEnClair({ quoi, motif_ouverture: motif }) {
+  if (quoi.includes("legal")) {
+    const tot = OUVERTURES_EN_CLAIR[motif] ?? "âge légal";
+    return quoi.includes("taux_plein") ? `${tot}, taux plein` : `${tot}, avec décote`;
   }
-  return depart.quoi.includes("automatique") ? "taux plein automatique" : "taux plein";
+  return quoi.includes("automatique") ? "taux plein automatique" : "taux plein";
+}
+
+/**
+ * Ce qu'est un départ de l'estimation, et ses trimestres pour ceux qu'il
+ * requiert. Quand les régimes de la carrière n'ont pas les mêmes âges
+ * (`par_regime`), chacun de ceux qui y atteignent le leur est nommé, de son nom
+ * `court`, et la durée est celle qu'ils opposent, la plus longue.
+ */
+function departDecrit(depart, court) {
+  const { par_regime: regimes } = depart;
+  const quoi = regimes === null ? departEnClair(depart)
+    : regimes.map((un) => `${[...new Set(un.regimes.map(court))].join(" et ")} : `
+      + departEnClair(un)).join(" ; ");
+  const requis = regimes === null ? depart.trimestres_requis
+    : Math.max(...regimes.map((un) => un.trimestres_requis));
+  return `${quoi}, ${depart.trimestres}${"\u202f"}trimestres pour ${requis}${"\u202f"}requis`;
 }
 
 /**
@@ -6376,7 +6426,10 @@ function departEnClair(depart) {
  * ceux que la génération requiert, le brut mensuel de chaque étage, en euros
  * de l'année de référence, le total, puis le net. La dernière colonne reçoit
  * le total brut que l'estimation officielle affiche au même âge, et l'écart
- * s'écrit à côté.
+ * s'écrit à côté. Une carrière qui mêle des régimes aux âges différents a ceux
+ * de chacun, et la ligne le nomme (`departDecrit`) ; l'estimation ne s'y
+ * recopie qu'aux trois âges qui valent pour toute la carrière (`recopie`,
+ * contexte.js).
  *
  * LES CHAMPS APPARTIENNENT AU FORMULAIRE DU HAUT (`form="simulateur"`) : ils
  * partent avec le reste de la saisie, dans l'adresse, et restent dans le
@@ -6395,17 +6448,21 @@ function estimationOfficielle(contexte, saisie, montants) {
   const mensuel = (depart, etage) => (depart.etages[etage] ?? 0.0) / 12;
   const etages = ETAGES_ESTIMATION.filter(([etage]) =>
     departs.some((depart) => mensuel(depart, etage) >= 0.5));
-  const recopies = departs.map((depart) => saisie[`estimation_${depart.quoi[0]}`]);
+  const recopies = departs.map(({ recopie }) =>
+    (recopie === null ? null : saisie[`estimation_${recopie}`]));
   const compare = recopies.some((valeur) => valeur !== null);
+  const parRegime = departs.some((depart) => depart.par_regime !== null);
+  const { court } = fichesDesRegimes(contexte);
   const lignes = departs.map((depart, rang) => {
     const [annee, mois] = depart.date.split("-").map(Number);
     const total = depart.total / 12;
     const recopie = recopies[rang];
-    const nom = `estimation_${depart.quoi[0]}`;
-    const champ = `<input type="number" class="recopie" id="${nom}" name="${nom}" `
-      + 'form="simulateur" min="1" step="1" inputmode="numeric" '
-      + `value="${recopie === null ? "" : echapper(nombreBrut(recopie))}" `
-      + `aria-label="Votre estimation officielle à ${echapper(age(depart.age))}, total brut">`;
+    const nom = `estimation_${depart.recopie}`;
+    const champ = depart.recopie === null ? "—"
+      : `<input type="number" class="recopie" id="${nom}" name="${nom}" `
+        + 'form="simulateur" min="1" step="1" inputmode="numeric" '
+        + `value="${recopie === null ? "" : echapper(nombreBrut(recopie))}" `
+        + `aria-label="Votre estimation officielle à ${echapper(age(depart.age))}, total brut">`;
     const ecart = recopie === null ? "—"
       : `${eurosSigne(total - recopie, false)} `
         + `<span class="discret">(${g.pourcentage(total / recopie - 1, true)})</span>`;
@@ -6414,8 +6471,7 @@ function estimationOfficielle(contexte, saisie, montants) {
       etages.map(([etage]) => mensuel(depart, etage)), total);
     return [
       `${age(depart.age)}<span class="aide">${echapper(String(new DateMois(annee, mois)))}, `
-        + `${departEnClair(depart)}, ${depart.trimestres}${" "}trimestres pour `
-        + `${depart.trimestres_requis}${" "}requis</span>`,
+        + `${departDecrit(depart, court)}</span>`,
       ...parts.map((part) => g.euros(part)),
       g.euros(total),
       g.euros(montants.netDUnDepart(depart.total, depart.assiette_maladie,
@@ -6454,7 +6510,10 @@ function estimationOfficielle(contexte, saisie, montants) {
 <h2 id="estimation-officielle">Comme votre estimation officielle</h2>
 <p class="chapeau">Le système 1 au format de « Mon estimation retraite », sur
 <a href="https://www.info-retraite.fr/">info-retraite.fr</a>. Recopiez le total brut
-de la vôtre dans la colonne « Votre estimation » : l'écart s'affiche à côté.</p>
+de la vôtre dans la colonne « Votre estimation » : l'écart s'affiche à côté.</p>${parRegime ? `
+<p>Vos régimes n'ont pas tous les mêmes âges : chaque ligne nomme celui qui
+atteint le sien. Le total compte toutes vos pensions, même celles qui ne
+commencent que plus tard.</p>` : ""}
 <div class="carte estimation-officielle">
   ${tableau}
   <p class="comparer"><button type="submit" form="simulateur" id="comparer-estimation">Comparer</button></p>
@@ -6739,7 +6798,7 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
   const progressive = retraiteProgressive(comparaison);
   const temporaires = prestationsTemporaires(comparaison);
   const cumulApresDepart = cumulEmploiRetraite(contexte, comparaison);
-  const horsDeFrance = carriereHorsDeFrance(comparaison, montants);
+  const horsDeFrance = carriereHorsDeFrance(contexte, comparaison, montants);
 
   const fiabilite = '<p class="discret" style="margin-top:1.5rem">Fiabilité du '
     + 'résultat : <span class="etiquette-fiabilite">'
@@ -7090,9 +7149,10 @@ function ecartDAge(ecart) {
  * La carrière saisie sous trois états du droit (action 138, étape 10) : celui
  * qui s'applique, la loi du 14 avril 2023 sans la suspension que la loi du
  * 30 décembre 2025 y a mise, et le droit en vigueur au 31 août 2023, avant
- * elle (`droit_contrefactuel`). Pour chacun, les deux premiers départs de
- * l'estimation officielle (`departsDeLEstimation`) — au plus tôt, au taux
- * plein —, leur mois et l'écart au droit qui s'applique, le net du premier
+ * elle (`droit_contrefactuel`). Pour chacun, deux départs de l'estimation
+ * officielle (`departsDeLEstimation`) — au plus tôt, et au taux plein, celui
+ * de toutes les pensions quand les régimes de la carrière n'ont pas les mêmes
+ * âges —, leur mois et l'écart au droit qui s'applique, le net du premier
  * mois, puis la durée requise. Un départ d'une année déjà passée s'écrit
  * « — », comme l'estimation l'omet. Rien quand elle ne se chiffre pas.
  */
@@ -7101,8 +7161,9 @@ function avecOuSansLaReforme(contexte, saisie, montants) {
     const sous = droit === null ? contexte
       : contexte.pour({ ...contexte.base, droit_contrefactuel: droit });
     const departs = sous.departsDeLEstimation(saisie);
-    const premier = (quoi) => departs.find((depart) => depart.quoi.includes(quoi)) ?? null;
-    return { libelle, departs, tot: premier("legal"), plein: premier("taux_plein") };
+    const parmi = (quoi) => departs.filter((depart) => depart.quoi.includes(quoi));
+    return { libelle, departs, tot: parmi("legal")[0] ?? null,
+      plein: parmi("taux_plein").at(-1) ?? null };
   });
   const [enVigueur] = etats;
   if (enVigueur.departs.length === 0) return "";
@@ -7132,8 +7193,10 @@ function avecOuSansLaReforme(contexte, saisie, montants) {
     }),
     ["", "", "nombre", "", "nombre", "nombre"],
     `Le système 1, par mois, en euros de ${saisie.euros}`, true);
+  const parRegime = enVigueur.departs.some((depart) => depart.par_regime !== null);
   return g.depliant("Avec ou sans la réforme de 2023", `
-<p>Les départs de votre estimation officielle, au plus tôt et au taux plein,
+<p>Les départs de votre estimation officielle, au plus tôt et au taux plein${
+  parRegime ? " de toutes vos pensions" : ""},
 sous trois états du droit : celui qui s'applique ; la loi du 14 avril 2023 sans
 la suspension que la loi du 30 décembre 2025 y a mise ; le droit en vigueur au
 31 août 2023, avant la réforme. Seuls changent l'âge légal, la durée requise et

@@ -29,6 +29,15 @@ sources:
     que la chaîne des successions désigne. Il ne scinde pas la pension de l'État
     entre services civils et militaires : un militaire devenu fonctionnaire civil
     reçoit une pension unique, comme s'il avait renoncé à sa pension militaire.
+    Acquise « au titre dudit emploi » (L. 77, fiche `ouverture_pension_militaire`), elle
+    s'ouvre, se décote et se surcote comme celle d'un civil. Qui ne renonce pas a deux
+    pensions, la militaire dès sa radiation et la civile à l'âge de son emploi : les
+    servir demande de scinder le régime de l'État. Un emploi civil de quelques mois, si
+    bref qu'aucune année de la carrière ne lui revient, laisse sa pension militaire, sa
+    date et son montant, à qui n'a servi l'État que sous l'uniforme ; le militaire parti
+    sans pension y perd le droit que L. 4 ouvre au fonctionnaire après deux ans de
+    services, armée comprise. Qui a servi l'État comme civil avant l'armée touche sa
+    pension militaire à son départ déclaré, et non à sa sortie de l'armée.
     Le rétablissement de qui n'a pas la durée minimale est fait depuis le 24 septembre
     2026 (`retablissement_fonction_publique`), et c'est la même lecture des trois
     régimes ensemble qui l'annule au retour dans l'un d'eux.
@@ -91,7 +100,8 @@ code:
   javascript: >-
     moteur/js/droit/coordonner.js : regimesInterpenetres, groupesDeSuccession,
     droitAPension, REGIMES_CODE_DES_PENSIONS, REGIMES_INTERPENETRES_TETE ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/liquider.js : liquiderChaqueRegime ;
+    moteur/js/droit/ouvrir.js : pensionneAuTitreCivil, droitMilitaire
   parametres: >-
     aucun : les trois régimes sont nommés dans le code (`REGIMES_CODE_DES_PENSIONS`),
     et le traitement comme la durée sont ceux de leurs fiches
@@ -109,3 +119,11 @@ code:
     metiers_etat_prive_hospitalier, metiers_ouvrier_etat_puis_etat et
     enfants_etat_et_territorial_un_an_chacun ; metiers_militaire_puis_territorial,
     que L. 77 laisse hors de la réunion, ne bouge pas
+historique:
+- >-
+  2026-12-24 — la pension unique de l'ancien militaire de l'État s'ouvre à l'âge du civil
+  (action 193). Le modèle l'ouvrait au bout de dix-sept ans de services militaires, et lui
+  refusait la surcote : né en 1980, engagé à vingt ans et fonctionnaire de l'État à
+  trente-huit, son droit s'ouvrait à trente-six ans et onze mois au lieu de soixante-trois
+  ans et un mois, sa carrière longue, et l'estimation lui disait un taux plein à
+  cinquante-huit ans. À soixante-sept ans, sa pension passe de 69 243 € à 79 630 € par an.

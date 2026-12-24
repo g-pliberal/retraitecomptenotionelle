@@ -530,6 +530,10 @@ historique:
 - >-
   2026-12-05 — le moteur sert les deux décotes (lot du 4 décembre, Q137, règle 1) : il
   appliquait celle du II à tout militaire.
+- >-
+  2026-12-24 — les services militaires qui manquent se comptent « à l'entier supérieur »,
+  comme la durée d'assurance (action 193) : le moteur les arrondissait au trimestre le plus
+  proche.
 effet: >-
   Au scénario 1, l'officier parti entre cinquante-deux ans et sa limite sans la durée a
   jusqu'à vingt trimestres de décote au lieu de dix au plus : né en janvier 1969, entré à

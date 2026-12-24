@@ -388,6 +388,15 @@ approximations:
     (droit/compter.py, `trimestres_d_un_emploi`), avant d'être ajoutées au décompte
     final, quand le texte additionne services et bonifications au jour avant d'arrondir.
   effet: au plus un trimestre liquidable aux seuls agents des emplois classés ; non mesuré
+- version: [loi_du_20_septembre_1948, code_de_1964_regime_transitoire, code_de_1964,
+    loi_du_21_aout_2003]
+  ecart: >-
+    L'année où un métier succède à un autre se liquide entière dans celui qui en occupe le
+    plus de mois : ses services, sa paie, ses trimestres. Les durées que le droit oppose —
+    à la pension, à l'âge minoré, à une bonification — se comptent, elles, au mois de
+    chaque métier, à ses deux bouts.
+  effet: >-
+    six mois de services au plus, en plus ou en moins, à chaque changement ; non mesuré
 - version: [loi_du_21_aout_2003]
   ecart: >-
     La durée tous régimes que lisent les autres régimes, le régime général d'abord,
@@ -514,12 +523,14 @@ code:
     servicesDuCodeDe1948 ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime, trimestresDeDecote,
     liquidationParQuarts ; moteur/js/revalorisation.js : liquideeANouveauALEcheance ;
-    moteur/js/carriere.js : AnneeCarriere ; moteur/js/saisie.js : releveAnalyse
+    moteur/js/carriere.js : AnneeCarriere, Carriere.tranchesDeService, dureeDeService ;
+    moteur/js/saisie.js : releveAnalyse
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, unite_jours, seuil_jours,
     duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle,
     age_reduit_des_meres, liquidation_par_quarts, nouvelle_liquidation_par_quarts
-  tests: [tests/test_decompte_des_services.py, tests/test_trajectoire.py,
+  tests: [tests/test_decompte_des_services.py, tests/test_services_au_mois.py,
+    tests/test_trajectoire.py,
     tests/test_pensions_de_l_etat_de_1948.py, tests/test_code_des_pensions_de_1964.py]
   moteur: >-
     Durees en porte le décompte (jours, decompte, ecart_au_jour, services_liquidables,
@@ -538,6 +549,12 @@ historique:
   2026-10-08 — écrite à l'étape 17 de l'action 138, sur l'écart que la confrontation à
   TRAJECTOiRE laissait ouvert : le modèle arrondissait les services année par année ;
   le texte n'arrondit qu'au décompte final, et pas la durée d'assurance.
+- >-
+  2026-12-24 — les durées de services que le droit oppose se comptent au mois aux deux bouts
+  de chaque métier (action 193) : l'année d'un changement allait entière au métier qui en
+  occupe le plus. Aide-soignante de trente et un à quarante-huit ans, dix-sept ans tout
+  juste, puis salariée, l'assurée née en mai 1970 n'en avait que seize ans et sept mois :
+  elle attendait soixante-quatre ans, et part à cinquante-huit.
 reformes:
 - fillon_2003
 effet: >-

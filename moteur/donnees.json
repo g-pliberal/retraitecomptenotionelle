@@ -35756,6 +35756,7 @@ null
 "existe":true,
 "fiabilite":"moyenne",
 "fraction":0.2,
+"limite_d_age":"de_l_emploi",
 "nature":"bonification",
 "plafond_trimestres":20,
 "regime":"fonction_publique_etat",
@@ -35776,6 +35777,7 @@ null
 "existe":true,
 "fiabilite":"moyenne",
 "fraction":0.2,
+"limite_d_age":"de_l_emploi",
 "nature":"bonification",
 "plafond_trimestres":20,
 "regime":"fonction_publique_etat",
@@ -35792,10 +35794,11 @@ null
 "au_dela_du_maximum":false,
 "classement":"super_active",
 "condition":"duree_de_l_age_minore",
-"cumul_maximum_trimestres":null,
+"cumul_maximum_trimestres":20,
 "existe":true,
 "fiabilite":"moyenne",
 "fraction":0.2,
+"limite_d_age":"de_tout_emploi",
 "nature":"bonification",
 "plafond_trimestres":20,
 "regime":"fonction_publique_etat",
@@ -39308,6 +39311,16 @@ null
 "parametres":{"age_des_officiers_generaux_en_deuxieme_section":67,"services_de_la_pension_differee":15,"services_du_droit_a_pension":{"depuis_2014":2,"premier_engagement_avant_2014":15}},
 "texte":"JORFARTI000053227007"
 }
+]
+},
+"pension_a_la_limite_d_age":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"pension_a_la_limite_d_age",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"2023-09-01"]},"exception_de":null,"id":"limite_d_age_du_grade","parametres":{"decote_annulee":["fonction_publique_etat","cnracl"]},"texte":"LEGIARTI000006362704"},
+{"bornes":{"liquidation.date_effet":["2023-09-01","2023-12-31"]},"exception_de":null,"id":"loi_du_14_avril_2023","parametres":{"decote_annulee":[],"nes_avant":{"decote_annulee":["fonction_publique_etat","cnracl"],"generation":1958}},"texte":"LEGIARTI000047449763"},
+{"bornes":{"liquidation.date_effet":["2023-12-31","2025-01-02"]},"exception_de":null,"id":"loi_de_finances_pour_2024","parametres":{"decote_annulee":["fonction_publique_etat"],"nes_avant":{"decote_annulee":["fonction_publique_etat","cnracl"],"generation":1958}},"texte":"LEGIARTI000048834931"},
+{"bornes":{"liquidation.date_effet":["2025-01-02",null]},"exception_de":null,"id":"decret_du_31_decembre_2024","parametres":{"decote_annulee":["fonction_publique_etat","cnracl"]},"texte":"LEGIARTI000050941675"}
 ]
 },
 "pension_chemins_fer_secondaires":{
@@ -57527,7 +57540,7 @@ null
 "pas_de_reversion_agricole":{"dit":"l'assuré qui ne déclare pas de réversion du régime des non-salariés agricoles n'en reçoit aucune et ne peut y prétendre","valeur":"aucune"},
 "paye_dans_l_etat_de_residence":{"dit":"le défunt était payé par l'Agirc-Arrco dans l'État où il résidait après son départ, et payé au trimestre hors de France et des États que l'accord nomme, sans avoir demandé à l'être au mois","valeur":"la résidence que la saisie dit, la France sinon"},
 "pension_d_invalidite_de_la_periode":{"dit":"l'assuré dont la carrière finit par une période d'invalidité touche une pension d'invalidité depuis le début de cette période, qui court jusqu'à l'âge où la pension de vieillesse la remplace","valeur":"depuis le 1er janvier de la première année de la période d'invalidité finale"},
-"radiation_au_1er_janvier_suivant":{"dit":"l'agent public est radié des cadres le 1er janvier qui suit sa dernière année de services","valeur":"le 1er janvier qui suit la dernière année de services, ou le départ s'il part en fonctions"},
+"radiation_au_1er_janvier_suivant":{"dit":"l'agent public dont la carrière ne dit que des années est radié des cadres le 1er janvier qui suit la dernière de ses services","valeur":"le 1er janvier qui suit la dernière année de services, ou le départ s'il part en fonctions"},
 "residence_en_france":{"dit":"l'assuré qui ne déclare pas de résidence hors de France réside en France après son départ, toute l'année quand il ne dit pas les mois qu'il y passe","valeur":"en France"},
 "ressources_du_conjoint":{"dit":"le conjoint qui ne déclare pas ses ressources n'en a aucune","valeur":0},
 "ressources_du_survivant":{"dit":"le conjoint survivant n'a d'autres ressources que les réversions qu'il reçoit, ni son nouveau conjoint quand il vit en couple","valeur":0},

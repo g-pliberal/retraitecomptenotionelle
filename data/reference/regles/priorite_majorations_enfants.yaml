@@ -298,7 +298,7 @@ presomptions:
   naissance_des_enfants: >-
     la naissance de l'enfant, avant ou après 2004, le recrutement et la radiation, qui ouvre le droit dans le régime spécial
   radiation_au_1er_janvier_suivant: >-
-    la date à laquelle se lit la durée de services qui ouvre une pension
+    la date à laquelle se lit la durée de services qui ouvre une pension, sur un relevé
 sources:
   lu_le: 2026-09-24
   prochaine_relecture: 2027-03-31
@@ -310,14 +310,14 @@ sources:
     dans l'index LEGI le même jour.
   - >-
     Aucun exemple chiffré publié n'a été trouvé. Quatre approximations sont assumées.
-    Le modèle date la radiation au 1er janvier qui suit la dernière année de services
-    et fait naître les enfants aux trente ans de leur mère. Il applique à tous les
+    Le modèle date la radiation d'un relevé au 1er janvier qui suit la dernière année de
+    services et fait naître les enfants aux trente ans de leur mère. Il applique à tous les
     régimes spéciaux les conditions de la fonction publique (L. 12 bis, R. 13),
     comme il leur applique déjà sa table. Il ne lit la règle des militaires — quinze
     ans pour qui s'est engagé avant le 1er janvier 2014 (L. 6 ; loi n° 2014-40,
     article 42, II) — que pour une carrière d'État seulement militaire, depuis le
-    24 septembre 2026, et date le premier engagement au 1er janvier de sa première
-    année. Hors du modèle : l'exception de la CRPCEN, dont la fiche ne déclare pas
+    24 septembre 2026, et date le premier engagement d'un relevé au 1er janvier de sa
+    première année. Hors du modèle : l'exception de la CRPCEN, dont la fiche ne déclare pas
     de bonification ; la pension statutaire liquidée avant la naissance ; l'enfant
     handicapé, qui va au dernier régime spécial. Avant 1985, R. 173-15 n'est pas
     dans l'index, et le modèle applique la même règle. Le rétablissement au régime

@@ -40,6 +40,8 @@ const sortie = requetes.map((requete) => {
       motif_ouverture: depart.motif_ouverture,
       assiette_maladie: depart.assiette_maladie,
       assiette_regime_general: depart.assiette_regime_general,
+      par_regime: depart.par_regime ?? null,
+      recopie: depart.recopie ?? null,
     }));
   } catch (erreur) {
     return { erreur: String(erreur.message ?? erreur) };

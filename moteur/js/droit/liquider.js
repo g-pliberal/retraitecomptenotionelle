@@ -14,7 +14,9 @@
 
 import { premierDuMois } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, moisTravailles } from "../calendrier.js";
-import { abattementOutreMer, revenuCotise, salaireMoyenAnnuel } from "../carriere.js";
+import {
+  abattementOutreMer, dureeServie, revenuCotise, salaireMoyenAnnuel,
+} from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
 import { REGIME_DE_MAYOTTE, REGIME_DE_POLYNESIE } from "../macro.js";
@@ -398,15 +400,17 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   // avantages non contributifs mesure avec le minimum contributif.
   const majorationsDesCultes = contexte === null
     || !contexte.neutralise("avantages_non_contributifs");
-  // Le départ anticipé des assurés handicapés ouvre-t-il cette liquidation ?
-  // Ses régimes la servent alors au taux plein, majorée, et les
-  // complémentaires qui les suivent sans coefficient.
-  const parLeHandicap = ouverture.motif === "handicap";
-  const versionDuHandicap = parLeHandicap ? invalidite.versionDuHandicap(moteur, carriere) : null;
-  const regimesDuHandicap = parLeHandicap ? moteur.invalidites.regimes("handicap") : new Set();
+  // Le départ anticipé des assurés handicapés ouvre-t-il ce régime ? Les siens
+  // servent alors leur pension au taux plein, majorée, et les complémentaires
+  // qui les suivent sans coefficient.
+  const parLeHandicap = (code) => ouverture.motifDe(code) === "handicap";
+  const regimesDuHandicap = new Set(
+    [...moteur.invalidites.regimes("handicap")].filter(parLeHandicap));
+  const versionDuHandicap = regimesDuHandicap.size > 0
+    ? invalidite.versionDuHandicap(moteur, carriere) : null;
   // La liquidation anticipée pour carrière longue (II de L. 643-3), que la
   // CAVP minore à part depuis le 10 janvier 2024.
-  const parLaCarriereLongue = ouverture.motif === "carriere_longue";
+  const parLaCarriereLongue = (code) => ouverture.motifDe(code) === "carriere_longue";
   // La catégorie de L. 351-8 qui donne au salarié le taux plein du régime
   // général, que ses complémentaires suivent ; `null` sans elle.
   const parCategorie = categories.tauxPleinParCategorie(
@@ -518,7 +522,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
               moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
               anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0),
             regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
-              moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
+              moteur, code, carriere, parLaCarriereLongue(code)), conjointHorsForfait(code));
         }
         pensions.push(pension);
         continue;
@@ -797,8 +801,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         abattement = abattementPoints(
           moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
           anneeLiquidation, trimestresParRegime.get(code) ?? 0,
-          parLeHandicap || (ouverture.parLArticle84?.has(code) ?? false),
-          parCategorie, durees, parLaCarriereLongue, code, provisoire,
+          parLeHandicap(code) || (ouverture.parLArticle84?.has(code) ?? false),
+          parCategorie, durees, parLaCarriereLongue(code), code, provisoire,
           ouverture.sansLaBase?.has(code) ?? false,
           ouverture.sansLaTable?.has(code) ?? false,
           ouverture.sansLaDuree?.has(code) ?? false,
@@ -909,7 +913,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           moteur, periode, carriere, releve, membres, trimestres, ageLiquidation,
           pensions.length, abattement,
           regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
-            moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
+            moteur, code, carriere, parLaCarriereLongue(code)), conjointHorsForfait(code));
       }
       if (periode.rente_ou_capital === "ravgdt" && montantBrut > 0) {
         // LA RENTE OU LE CAPITAL DU GÉRANT DE DÉBIT DE TABAC : les points que
@@ -5329,9 +5333,8 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
         (desCivils.ageAnnulation - ageLiquidation) * 4);
       return Math.max(0, Math.min(manquantsAge, manquantsDuree, desCivils.plafond));
     }
-    const manquantsServices = Math.max(
-      0, militaire.trimestresCible - militaire.trimestresServis,
-    );
+    const manquantsServices = auTrimestreSuperieur(
+      militaire.trimestresCible - militaire.trimestresServis);
     return Math.min(manquantsServices, manquantsDuree, TRIMESTRES_DECOTE_MILITAIRE);
   }
   // Arrondi à l'entier supérieur, comme le veut l'article R. 351-27 : les
@@ -5823,14 +5826,11 @@ export function mineurDeFond(moteur, regle, carriere, ageLiquidation) {
     return false;
   }
   const regime = regle.regime_des_services;
-  const { statuts } = ouvrir.servicesDansLeRegime(moteur, { regime }, carriere);
-  const borne = coordonner.borneCarriere(carriere);
-  const servies = carriere._lignesDeService(statuts, borne)
-    .filter((ligne) => moteur.affiliations.regimes(
-      ligne.affiliation, ligne.annee,
-      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-    ).includes(regime))
-    .reduce((total, ligne) => total + ligne.fraction_annee, 0);
+  const statuts = new Set(ouvrir.servicesDansLeRegime(moteur, { regime }, carriere).statuts);
+  const servies = dureeServie(carriere.tranchesDeService((statut, annee) => statuts.has(statut)
+    && moteur.affiliations.regimes(statut, annee,
+      moteur.affiliations.dateEntree(carriere, statut, annee)).includes(regime),
+  coordonner.borneCarriere(carriere)));
   return servies + 1e-9 >= regle.services_annees;
 }
 

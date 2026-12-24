@@ -586,6 +586,10 @@ effet: >-
   jour-là ou après, et la pension s'y liquide seule, après la base, aux conditions
   d'ouverture de celle-ci — la carrière longue y garde sa minoration de 1,25 % jusqu'à
   65 ans : né le 10 janvier 1962, entré à 18 ans, servi le 1er avril 2024, 0,85.
+  Corrigée le 24 décembre 2026 : la carrière longue se lit aussi sous une pension déjà
+  ouverte, dont le motif valait pour tous les régimes — né en mai 1966, cheminot de
+  dix-huit à trente ans, puis pharmacien, servi le 1er octobre 2028 : 0,8625 et non
+  0,8225, 768 € par mois au lieu de 732 €, en euros de 2026.
 sources:
   lu_le: 2026-11-14
   prochaine_relecture: 2027-03-31
@@ -677,7 +681,8 @@ code:
     decoteOpposable, trimestresDeDecote ; moteur/js/droit/ouvrir.js : ageTauxPlein ;
     moteur/js/regimes.js : AgesRegimes ; moteur/js/droit/completer.js : completer,
     tauxMajorationEnfants ; moteur/js/droit/departs.js : auTrimestreCivil,
-    departsEtDemandes ; moteur/js/droit/ouvrir.js : ouvrir, references
+    departsEtDemandes ; moteur/js/droit/ouvrir.js : ouvrir, references,
+    motifsDesRegimesDevances, Ouverture.motifDe
   parametres: >-
     contenu.parametres de chaque version : age_table, decote_par_trimestre,
     decote_annulee_par_la_duree, decote_palier_age, decote_par_trimestre_apres_palier,

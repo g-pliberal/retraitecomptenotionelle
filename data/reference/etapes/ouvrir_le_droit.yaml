@@ -25,5 +25,11 @@ objets:
       requis: {porte: "la durée d'assurance requise que les régimes de base opposent, en trimestres : celle qui commande le taux plein, et l'abattement des complémentaires", type: entier, obligatoire: true}
       age: {porte: "l'âge le plus précoce auquel le droit ouvre cette liquidation, tous dispositifs compris, carrière longue comprise", type: nombre, defaut: null}
       motif: {porte: "ce qui ouvre la liquidation, ou qu'elle n'est pas ouverte : le montant reste alors calculé, en contrefactuel", type: valeur, valeurs: ouvertures, obligatoire: true}
+      motifs_des_regimes: {porte: "ce qui ouvre, un par un, les régimes que la demande sert avant leur âge propre parce qu'un autre s'y ouvre déjà, et leurs complémentaires", type: liste, de: {objet: motif_du_regime}, defaut: []}
       trimestres_cotises: {porte: "les trimestres cotisés tous régimes, qui commandent la carrière longue et la majoration du minimum contributif", type: entier, obligatoire: true}
       fiabilite: {porte: "le niveau des tables lues, celle de la carrière longue comprise", type: texte, obligatoire: true}
+
+  motif_du_regime:
+    champs:
+      regime: {porte: "le régime", type: identifiant, obligatoire: true}
+      motif: {porte: "ce qui l'ouvre, ou qu'il n'est pas ouvert", type: valeur, valeurs: ouvertures, obligatoire: true}

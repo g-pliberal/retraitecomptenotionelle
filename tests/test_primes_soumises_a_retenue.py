@@ -46,6 +46,7 @@ POMPIER = "sapeur_pompier_professionnel"
 #: exemples de la CNRACL, l'agent hospitalier de catégorie active.
 SEDENTAIRE = "fonctionnaire_territorial_hospitalier"
 HOSPITALIER_ACTIF = "fonctionnaire_hospitalier_actif"
+PRIVE = "salarie_prive_non_cadre"
 #: Le traitement de l'indice brut 486 des exemples de la CNRACL, par an.
 TRAITEMENT_486 = 2092.18 * 12
 SR = re.compile(r"SR ([\d,]+\.\d\d) € \(([\d,]+\.\d\d) €")
@@ -401,6 +402,19 @@ def test_entree_dans_le_corps_depuis_2004_au_prorata(simulateur):
     _, pension = _pension(simulateur, _parcours(simulateur, metiers, 1975, 62.0, "F"),
                           "cnracl")
     assert _supplement(pension.detail)[0] == f" × {(27 + 1 / 12) / (42 + 1 / 12):.4f}"
+
+
+def test_qui_n_a_ete_qu_aide_soignant_garde_son_supplement_entier(simulateur):
+    """« Calculé à due proportion des années de services accomplis dans le
+    corps des aides-soignants » : quand tous les services de la pension le
+    sont, le supplément est entier, quels que soient les mois où l'on y entre et
+    en sort. Née le 15 janvier 1975, salariée, aide-soignante d'avril 2005 à
+    août 2030, salariée encore jusqu'à son départ."""
+    metiers = [Metier(PRIVE, 20.0, 1.0), Metier(AIDE_SOIGNANT, 30 + 3 / 12, 1.0),
+               Metier(PRIVE, 55 + 8 / 12, 1.0)]
+    _, pension = _pension(simulateur, _parcours(simulateur, metiers, 1975, 67.0, "F"),
+                          "cnracl")
+    assert _supplement(pension.detail)[0] == ""
 
 
 def test_le_supplement_veut_dix_sept_ans_de_services_hospitaliers(simulateur):

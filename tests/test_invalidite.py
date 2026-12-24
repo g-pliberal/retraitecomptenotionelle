@@ -998,6 +998,47 @@ def test_le_handicap_ouvre_le_depart_des_cinquante_cinq_ans_au_taux_plein(saisie
     assert sans.motif_ouverture == "non_ouverte"
 
 
+#: Né le 15 mai 1980, handicapé depuis mai 2005, parti à cinquante-cinq ans en
+#: juin 2035, salarié du privé depuis ses trente-cinq ans : 2005 à 2034 et un
+#: trimestre de 2035 cotisés en situation de handicap, 121 des 112 qu'il faut
+#: (172 moins 60, D. 351-1-5), dont 81 au régime général.
+DEVENU_SALARIE = {"naissance": "1980-05-15", "debut": "22", "metier2_debut": "35",
+                  "metier2_statut": "salarie_prive_non_cadre", "liquidation": "55"}
+
+
+def test_le_handicap_ouvre_le_regime_general_que_la_sncf_devance(saisies):
+    """La pension de la SNCF s'ouvre à cinquante-quatre ans, l'âge de son
+    règlement ; celle du régime général, par la seule durée cotisée en situation
+    de handicap (L. 351-1-3) : au taux plein (L. 351-8, 4° bis), majorée de
+    81/81/3 = 0,33 (D. 351-1-5, II), l'Agirc-Arrco sans coefficient (accord du 17
+    novembre 2017, article 84, 3). Celle de la SNCF garde sa décote : son
+    règlement ne lit pas cette incapacité-là."""
+    actuel = _actuel(saisies, **DEVENU_SALARIE, statut="agent_sncf", handicap="25")
+    detail = _pension(actuel, "regime_general").detail
+    assert "taux 50.000% × 81/172, majoration des assurés handicapés 0.33" in detail
+    for complementaire in ("arrco", "agirc_arrco"):
+        assert "coefficient" not in _pension(actuel, complementaire).detail
+    valide = _actuel(saisies, **DEVENU_SALARIE, statut="agent_sncf")
+    assert _pension(actuel, "sncf").montant == pytest.approx(_pension(valide, "sncf").montant)
+
+
+def test_le_policier_parti_a_son_age_n_a_pas_la_majoration_du_handicap(saisies):
+    """« Une majoration de pension est accordée aux fonctionnaires handicapés
+    visés à l'alinéa précédent », ceux dont le 5° abaisse l'âge (L. 24, I, du
+    code des pensions) : le policier né en 1975, vingt-huit ans de services,
+    part à cinquante-cinq ans à l'âge de sa catégorie, le 1°, sans décote
+    (L. 14, I) ni majoration. Le régime général, où il a fini, ne lui ouvre que
+    par le handicap : au taux plein, majoré."""
+    actuel = _actuel(saisies, naissance="1975-05-15", statut="fonctionnaire_etat_super_actif",
+                     debut="22", metier2_debut="50", metier2_statut="salarie_prive_non_cadre",
+                     handicap="25", liquidation="55")
+    police = _pension(actuel, "fonction_publique_etat").detail
+    assert "taux 75.000%" in police and "majoration des assurés handicapés" not in police
+    general = _pension(actuel, "regime_general").detail
+    assert "taux 50.000% × 21/172, majoration des assurés handicapés 0.33" in general
+    assert "coefficient" not in _pension(actuel, "agirc_arrco").detail
+
+
 def test_la_majoration_est_ecretee_a_la_pension_entiere(saisies):
     """Cent soixante et un trimestres, tous cotisés en situation de handicap :
     le coefficient vaut 0,33, mais la pension majorée ne dépasse pas celle

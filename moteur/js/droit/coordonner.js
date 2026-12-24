@@ -9,8 +9,10 @@
  * `data/reference/etapes/coordonner_les_affiliations.yaml`.
  */
 
-import { premierJanvier } from "../axes.js";
-import { AnneeCarriere } from "../carriere.js";
+import { premierDuMois, premierJanvier } from "../axes.js";
+import { DateMois, MOIS_PAR_AN } from "../calendrier.js";
+import { AnneeCarriere, dureeServie } from "../carriere.js";
+import { moisDe } from "../chronologie.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { derniereAnnee } from "./commun.js";
 import { coordonnerLesPeriodes, donneesDeLaPeriode } from "./etranger.js";
@@ -245,15 +247,14 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     regimes.add("pensions_civiles_1853");
   }
   const borne = borneCarriere(carriere);
+  const regimesDuStatut = (statut, annee) => moteur.affiliations.regimes(
+    statut, annee, moteur.affiliations.dateEntree(carriere, statut, annee),
+  );
+  const sert = (statut, annee) => regimesDuStatut(statut, annee).some((c) => regimes.has(c));
   const parAnnee = new Map();
   for (const ligne of carriere.lignes) {
-    if (!ligne.cotise || (borne !== null && ligne.annee > borne)) {
-      continue;
-    }
-    if (!moteur.affiliations.regimes(
-      ligne.affiliation, ligne.annee,
-      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-    ).some((c) => regimes.has(c))) {
+    if (!ligne.cotise || (borne !== null && ligne.annee > borne)
+        || !sert(ligne.affiliation, ligne.annee)) {
       continue;
     }
     const retenue = parAnnee.get(ligne.annee);
@@ -261,52 +262,46 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
       parAnnee.set(ligne.annee, ligne);
     }
   }
-  if (parAnnee.size === 0) {
+  const services = carriere.tranchesDeService(sert, borne);
+  if (parAnnee.size === 0 || services.length === 0) {
     return null;
   }
   const lignes = [...parAnnee.keys()].sort((a, b) => a - b).map((a) => parAnnee.get(a));
+  const dernier = services.at(-1);
   if (cle !== "militaires") {
     // Les régimes interpénétrés comptent leurs années ensemble, mais la durée
     // exigée est celle du régime que l'agent quitte : la loi n° 64-1339
     // (art. 6) ne la remet qu'aux fonctionnaires de l'État.
-    const derniere = lignes[lignes.length - 1];
-    const quitte = moteur.affiliations.regimes(
-      derniere.affiliation, derniere.annee,
-      moteur.affiliations.dateEntree(carriere, derniere.affiliation, derniere.annee),
-    ).map((c) => (c === "pensions_civiles_1853" ? "fonction_publique_etat" : c))
+    const quitte = regimesDuStatut(dernier.statut, dernier.annee)
+      .map((c) => (c === "pensions_civiles_1853" ? "fonction_publique_etat" : c))
       .find((c) => regimes.has(c));
     cle = quitte ?? cle;
   }
-  const mois = carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
-    ? carriere.dateLiquidation.mois : 1;
-  const depart = `${String(anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
-  let radiation = `${String(lignes[lignes.length - 1].annee + 1).padStart(4, "0")}-01-01`;
-  const enFonctions = radiation >= depart;
+  const depart = new DateMois(anneeLiquidation,
+    carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
+      ? carriere.dateLiquidation.mois : 1);
+  let radiation = new DateMois(dernier.annee, dernier.debut).plusMois(dernier.mois);
+  const enFonctions = radiation.rang >= depart.rang;
   if (enFonctions) {
     radiation = depart;
   }
-  const lueLe = cle === "militaires"
-    ? `${String(lignes[0].annee).padStart(4, "0")}-01-01` : radiation;
-  // L'âge à la radiation, et les années servies à l'État, pour les conditions
-  // de l'État (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339, art. 6) :
-  // l'agent servait à une date s'il a servi à l'État cette année-là et la
-  // suivante, ou s'il en est parti cette année-là, en fonctions.
-  const naissance = carriere.dateNaissance;
-  const etat = new Set(lignes.filter((ligne) => moteur.affiliations.regimes(
-    ligne.affiliation, ligne.annee,
-    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-  ).some((c) => c === "fonction_publique_etat" || c === "pensions_civiles_1853"))
-    .map((ligne) => ligne.annee));
+  const engagement = services.find(({ statut }) => (
+    Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut)));
+  const lueLe = cle === "militaires" && engagement !== undefined
+    ? new DateMois(engagement.annee, engagement.debut) : radiation;
+  // L'âge à la radiation, et le service de l'État à une date, pour les
+  // conditions de l'État (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339,
+  // art. 6).
   const agent = {
-    age: Number(radiation.slice(0, 4)) + (Number(radiation.slice(5, 7)) - 1) / 12
-      - (naissance.annee + (naissance.mois - 1) / 12),
-    servaitLe: (date) => {
-      const annee = Number(date.slice(0, 4));
-      return etat.has(annee)
-        && (etat.has(annee + 1) || annee === lignes[lignes.length - 1].annee);
-    },
+    age: (radiation.rang - carriere.dateNaissance.rang) / MOIS_PAR_AN,
+    servaitLe: (date) => services.some(({ statut, annee, debut, mois }) => {
+      const servis = moisDe(date).rang - new DateMois(annee, debut).rang;
+      return servis >= 0 && servis < mois && regimesDuStatut(statut, annee)
+        .some((c) => c === "fonction_publique_etat" || c === "pensions_civiles_1853");
+    }),
   };
-  const regle = moteur.servicesOuvrantPension.annees(cle, lueLe, enFonctions, agent);
+  const regle = moteur.servicesOuvrantPension.annees(cle, premierDuMois(lueLe), enFonctions,
+    agent);
   let [exigees, fiabilite] = regle ?? [0, Fiabilite.ESTIMEE];
   if (cle !== "militaires" && carriere.radiationPourInvalidite !== null
       && [...regimes].some((code) => moteur.invalidites.regimes("fonction_publique").has(code))) {
@@ -314,7 +309,7 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     // fonctionnaires radiés des cadres pour invalidité » (L. 4, 2°).
     exigees = 0.0;
   }
-  const servies = lignes.reduce((total, ligne) => total + ligne.fraction_annee, 0);
+  const servies = dureeServie(services);
   return {
     regimes,
     cleRegimes: [...regimes].sort().join(","),
@@ -322,8 +317,9 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     servies,
     exigees,
     fiabilite,
-    radiation,
+    radiation: premierDuMois(radiation),
     pension: servies + 1e-9 >= exigees,
+    // Les règles des enfants les opposent à l'année près (`bonificationOuverte`).
     recrutement: lignes[0].annee,
     derniere: lignes[lignes.length - 1].annee,
   };

@@ -2236,6 +2236,27 @@ export class Saisie {
   }
 
   /**
+   * La saisie de qui part à `age` : les métiers et les périodes sans emploi qui
+   * commencent après n'en sont pas encore, et une activité ajoutée s'arrête au
+   * départ. Le reste ne bouge pas, et `verifier` refuse ce que l'âge y rend
+   * incohérent.
+   */
+  partantA(age) {
+    const autre = new Saisie({ ...this, liquidation: age });
+    const depart = autre.dateLiquidation.rang;
+    const lignes = this.lignesCarriere;
+    const gardees = lignes.filter(
+      ({ debut }, rang) => rang === 0 || autre.dateDe(debut).rang < depart);
+    autre.metiers = gardees.slice(1).map((metier) => (
+      metier.fin !== null && autre.dateDe(metier.fin).rang > depart
+        ? { ...metier, fin: null } : metier));
+    if (this.apprentissage !== null) {
+      autre.apprentissage = gardees.indexOf(lignes[this.apprentissage - 1]) + 1 || null;
+    }
+    return autre;
+  }
+
+  /**
    * « 2005:salarie_prive_non_cadre:24000:4, … » -> lignes de relevé.
    *
    * Le format est celui du relevé lui-même, dans l'ordre où il l'imprime :

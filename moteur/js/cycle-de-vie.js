@@ -2308,17 +2308,18 @@ export function depart(simulateur, comparaison, cor = false, age = null, impot =
 /**
  * Les âges de départ de la carrière que `batir(age)` rend liquidée à `age`, de
  * `pas` en `pas` : de l'âge d'ouverture, carrière longue comprise, à l'âge
- * d'annulation de la décote, les âges « au plus tôt » et « au taux plein
- * automatique » de `agesDeLEstimation` (`pilote.js`), partis de `ageDemande`,
- * chacun un point fixe sur la carrière que l'âge déplace. Le dernier est
+ * d'annulation de la décote, le premier et le dernier âge de
+ * `agesDeLEstimation` (`pilote.js`), partis de `ageDemande`, chacun un point
+ * fixe sur la carrière que l'âge déplace ; quand elle mêle des régimes qui
+ * n'ont pas les mêmes âges, du plus précoce au plus tardif. Le dernier est
  * toujours l'âge d'annulation, même s'il n'est pas à un pas du précédent. Vide
  * quand le droit n'oppose aucun âge à la carrière.
  */
 export function agesBalayes(simulateur, batir, ageDemande, pas = PAS_DES_AGES) {
   const ages = agesDeLEstimation(simulateur.scenarioActuel, batir, ageDemande);
   if (ages === null) return [];
-  const debut = Number(ages.legal);
-  const fin = Number(ages.automatique);
+  const debut = Number(ages.premier);
+  const fin = Number(ages.dernier);
   const nombre = Math.floor((fin - debut) / pas + 1e-9);
   const balayes = [];
   for (let rang = 0; rang <= nombre; rang += 1) {

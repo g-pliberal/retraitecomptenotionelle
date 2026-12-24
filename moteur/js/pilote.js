@@ -1,14 +1,14 @@
 /**
  * Le pilote (docs/architecture.md, § 7.7) : ce que le droit ne décide pas.
  *
- * Le moteur ne
- * devine rien : il liquide la demande qu'on lui fait. Hors de lui, un pilote
- * fixe le reste — LES COMPORTEMENTS : partir au taux plein, à l'âge où le
- * droit s'ouvre. Il interroge le moteur, au besoin plusieurs fois, jusqu'à un
- * point fixe ; il ne lui faut qu'un âge, et il n'interroge donc que l'étape
- * « ouvrir le droit » (`droit/ouvrir.js`), sans rien liquider. Ces points
- * fixes datent les trois départs que « Mon estimation retraite » chiffre, pour
- * la carrière d'une saisie (`agesDeLEstimation`).
+ * Le moteur ne devine rien : il liquide la demande qu'on lui fait. Hors de
+ * lui, un pilote fixe le reste — LES COMPORTEMENTS : partir au taux plein, à
+ * l'âge où le droit s'ouvre. Il interroge le moteur, au besoin plusieurs fois,
+ * jusqu'à un point fixe ; il ne lui faut qu'un âge, et l'étape « ouvrir le
+ * droit » (`droit/ouvrir.js`) le lui donne sans rien liquider. Il date aussi
+ * les départs que « Mon estimation retraite » chiffre, pour la carrière d'une
+ * saisie, régime par régime (`agesDeLEstimation`) : là, l'âge du taux plein se
+ * lit sur la pension elle-même, liquidée (`sansMinoration`).
  *
  * Le départ des cas types (`ageDeDepart`) date la grille du coût, que la
  * fabrique fait dater ici par le pont (`pont.mjs` ; action 161, étape 6) : il
@@ -22,6 +22,10 @@
  * confronter les deux moteurs, est retirée.
  */
 
+import { enMois, MOIS_PAR_AN } from "./calendrier.js";
+import { unitesDeLaCarriere } from "./droit/departs.js";
+import * as limiteAge from "./droit/limite_age.js";
+import { sansMinoration } from "./droit/liquidation.js";
 import * as ouvrir from "./droit/ouvrir.js";
 
 /**
@@ -56,7 +60,9 @@ export const VARIANTES_LIQUIDATION = Object.freeze(["droit", "absolu"]);
  * taux plein s'arrête sur un âge où la carrière ne l'a pas — une carrière qui
  * ne valide plus —, la recherche reprend de l'âge d'annulation de la décote ;
  * puis elle descend d'un an en un an tant que le départ s'y ouvre
- * (`descendre`). Voir `age_de_depart` (pilote.py), qui dit pourquoi.
+ * (`descendre`). Voir `age_de_depart` (pilote.py), qui dit pourquoi. Le droit se
+ * lit sur la carrière que `ScenarioActuel.calculer` chiffre, celle dont la limite
+ * d'âge arrête les services.
  */
 export function ageDeDepart(actuel, batir, cas, variante = "droit") {
   if (!VARIANTES_LIQUIDATION.includes(variante)) {
@@ -76,10 +82,11 @@ export function ageDeDepart(actuel, batir, cas, variante = "droit") {
   // Ce que la règle oppose à la carrière liquidée à `age`, décalé : la seule
   // question posée au moteur, à l'étape « ouvrir le droit », sans rien liquider.
   const decale = (reference) => (reference === null ? null : reference + cas.ecart_liquidation);
+  const servie = (age) => limiteAge.radier(actuel, batir(age));
   const proposes = new Map();
   const proposer = (age) => {
     if (!proposes.has(age)) {
-      const carriere = batir(age);
+      const carriere = servie(age);
       proposes.set(age, decale(tauxPlein ? ouvrir.ageTauxPleinDroit(actuel, carriere)
         : ouvrir.ageOuvertureDroit(actuel, carriere)));
     }
@@ -89,7 +96,7 @@ export function ageDeDepart(actuel, batir, cas, variante = "droit") {
   if (tauxPlein) {
     const propose = proposer(age);
     if (propose !== null && propose > age + 1e-9) {
-      const annulation = decale(ouvrir.ageAnnulationDroit(actuel, batir(age)));
+      const annulation = decale(ouvrir.ageAnnulationDroit(actuel, servie(age)));
       if (annulation !== null) {
         age = pointFixe(annulation, proposer);
       }
@@ -189,57 +196,173 @@ function premierAgeOuvert(essai, plafond, proposer) {
 export const DEPARTS_DE_L_ESTIMATION = Object.freeze(["legal", "taux_plein", "automatique"]);
 
 /**
- * Les trois âges de « Mon estimation retraite », pour la carrière que
- * `batir(age)` rend liquidée à `age` : au plus tôt (`ageOuvertureDroit`), au
- * taux plein (`ageTauxPleinDroit`), au taux plein automatique
- * (`ageAnnulationDroit`).
+ * Les âges de « Mon estimation retraite », pour la carrière que `batir(age)`
+ * rend liquidée à `age` : ceux de chaque unité de régimes que la carrière
+ * traverse (`departs.unitesDeLaCarriere`), et leurs bornes.
  *
- * Chacun est un point fixe, comme le départ d'un cas type : la carrière dépend
- * de l'âge, et ce que le droit lui oppose dépend de la carrière. Le premier
- * part de `depart`, l'âge que la saisie demande ; chacun des suivants part du
- * précédent, et ne le précède jamais. Le droit date la durée requise comme si
- * la carrière validait encore quatre trimestres par an (`ageTauxPleinDroit`) :
- * sans activité, à deux trimestres de sa durée, elle montait d'un semestre à
- * chaque passe sans en gagner aucun, et le taux plein s'arrêtait au bout des
- * passes, décoté. Quand la montée s'arrête sans lui, la recherche reprend donc
- * de l'âge d'annulation de la décote, comme `age_de_depart` (pilote.py ;
- * action 138, étape 14). La carrière longue date de même la durée cotisée
- * (`ageOuvertureDroit`) : sans activité depuis qu'elle l'a réunie, la carrière
- * la réunissait à chaque passe à l'âge même du départ, et la descente
- * s'arrêtait au-dessus de l'âge où la carrière longue ouvre le départ. Tant
- * qu'un départ un an plus tôt s'ouvre encore, la recherche du premier âge en
- * reprend donc (`descendre`) ; un départ que la saisie refuse n'ouvre rien
- * (`sansRefus`).
- * Deux âges peuvent se confondre : la page les réunit (`departsDeLEstimation`,
- * contexte.js). `null` quand le droit n'oppose aucun âge à cette carrière.
+ * LE DROIT N'A PAS UN ÂGE DU TAUX PLEIN PAR CARRIÈRE, MAIS UN PAR RÉGIME :
+ * l'estimation indicative globale donne « le montant total et le montant de
+ * chacune des pensions » à l'âge légal, « à l'âge atteint à la date prévisible
+ * à laquelle la pension pourrait être liquidée, selon les régimes, au taux
+ * plein ou sans coefficient d'abattement », puis à l'âge du 1° de L. 351-8 ;
+ * à l'âge d'ouverture et à la limite d'âge des régimes spéciaux (code de la
+ * sécurité sociale, D. 161-2-1-7). Jusqu'au 24 décembre 2026, le plus précoce
+ * des régimes en annuités donnait les siens à toute la carrière : celle d'un
+ * agent de conduite de la SNCF devenu libéral s'arrêtait à cinquante-sept ans,
+ * sept ans avant que sa pension de libéral ne s'ouvre.
+ *
+ * `unites`, une par unité : `regimes`, ses codes, et `ages`, les siens
+ * (`agesDesRegimes`), chacun `null` quand la saisie refuse la carrière à cet
+ * âge — un départ avant quarante ans, une période à l'étranger qui finit après
+ * lui — : les autres restent. `premier` et `dernier` : du plus précoce de ces
+ * âges au plus tardif. `null` quand il n'en reste aucun.
  */
 export function agesDeLEstimation(actuel, batir, depart) {
-  // Les trois règles répondent `null` dans le même cas : aucun régime retenu.
-  // Une question suffit donc à le savoir.
-  if (ouvrir.ageOuvertureDroit(actuel, batir(depart)) === null) {
-    return null;
+  const baties = new Map();
+  // La carrière que `ScenarioActuel.calculer` chiffre : la limite d'âge arrête
+  // les services qui la passent.
+  const carriere = (age) => {
+    if (!baties.has(age)) {
+      baties.set(age, limiteAge.radier(actuel, batir(age)));
+    }
+    return baties.get(age);
+  };
+  // Les unités, elles, se lisent sur la carrière telle qu'elle est dite : qui
+  // sert jusqu'à sa limite d'âge n'a pas quitté l'armée avant de partir.
+  const unites = unitesDeLaCarriere(actuel, batir(depart)).map((unite) => ({
+    regimes: [...unite.regimes],
+    ages: agesDesRegimes(actuel, carriere, depart, unite),
+  }));
+  const ages = unites.flatMap((unite) => Object.values(unite.ages))
+    .filter((age) => age !== null);
+  return ages.length === 0 ? null
+    : { unites, premier: Math.min(...ages), dernier: Math.max(...ages) };
+}
+
+/**
+ * Les trois âges d'une unité de régimes. `carriere(age)` est la carrière
+ * liquidée à `age`.
+ *
+ * AU PLUS TÔT (`ageOuvertureDroit`) est un point fixe, comme le départ d'un cas
+ * type, parti de `depart`, l'âge que la saisie demande : la carrière dépend de
+ * l'âge, et ce que le droit lui oppose dépend de la carrière. La carrière longue
+ * date la durée cotisée comme si la carrière validait encore quatre trimestres
+ * par an : sans activité depuis qu'elle l'a réunie, la carrière la réunissait à
+ * chaque passe à l'âge même du départ, et la recherche s'arrêtait au-dessus de
+ * l'âge où elle ouvre le départ (action 138, étape 14). Tant qu'un départ un an
+ * plus tôt s'ouvre encore, elle en reprend donc (`descendre`), puis finit au
+ * mois près (`premierMois`) : vingt-sept ans de services se réunissent en cours
+ * d'année.
+ *
+ * AU PLUS TARD, L'ÂGE DU TAUX PLEIN AUTOMATIQUE (`ageAnnulationDroit`), ou la
+ * limite d'âge quand elle arrête les services avant lui (`auPlusTard`).
+ *
+ * ENTRE LES DEUX, LE TAUX PLEIN EST CELUI DE LA PENSION : de trimestre en
+ * trimestre depuis l'ouverture, puis au mois près, le premier départ que le
+ * régime sert sans minoration (`liquidation.sansMinoration`). Chaque régime
+ * compte sa décote à sa façon, et aucune durée tous régimes ne le dit pour
+ * tous : l'âge que `ageTauxPleinDroit` propose aux cas types donnait le taux
+ * plein au navigant dont la pension était de moitié, et l'ôtait pendant huit
+ * ans à l'officier.
+ *
+ * Deux âges peuvent se confondre : la page les réunit (`departsDeLEstimation`,
+ * contexte.js). Un âge est `null` quand le droit n'en oppose aucun à ces
+ * régimes, ou quand la saisie le refuse (`refuse`). La pension militaire de qui
+ * a quitté l'armée est servie dès cette `sortie`, ou dès qu'elle s'ouvre après
+ * elle : elle n'a que cet âge, entière ou minorée.
+ */
+function agesDesRegimes(actuel, carriere, depart, { regimes, sortie }) {
+  const ages = Object.fromEntries(DEPARTS_DE_L_ESTIMATION.map((quoi) => [quoi, null]));
+  const ouverture = sansRefus((age) => ouvrir.ageOuvertureDroit(actuel, carriere(age), regimes));
+  if (ouverture(depart) === null) {
+    return ages;
   }
-  const regles = [ouvrir.ageOuvertureDroit, ouvrir.ageTauxPleinDroit,
-    ouvrir.ageAnnulationDroit];
-  const ages = {};
-  let age = depart;
-  DEPARTS_DE_L_ESTIMATION.forEach((quoi, rang) => {
-    const proposer = (a) => regles[rang](actuel, batir(a));
-    let trouve = pointFixe(age, proposer);
-    const propose = quoi === "taux_plein" ? proposer(trouve) : null;
-    if (propose !== null && propose > trouve + 1e-9) {
-      const annulation = ouvrir.ageAnnulationDroit(actuel, batir(trouve));
-      if (annulation !== null) {
-        trouve = pointFixe(annulation, proposer);
-      }
+  const entiere = sansRefus((age) => sansMinoration(actuel, carriere(age), regimes));
+  if (sortie !== null) {
+    const servie = auPlusTard(actuel, carriere, regimes,
+      Math.max(ouverture(depart), carriere(depart).ageAu(sortie)));
+    if (ouverture(servie) !== null) {
+      ages.legal = servie;
+      ages.taux_plein = entiere(servie) ? servie : null;
     }
-    if (quoi === "legal") {
-      trouve = descendre(trouve, sansRefus(proposer));
-    }
-    age = rang > 0 ? Math.max(age, trouve) : trouve;
-    ages[quoi] = age;
+    return ages;
+  }
+  const ouvert = descendre(pointFixe(depart, ouverture), ouverture);
+  const premier = premierMois(ouvert, ouvert - 1, (age) => {
+    const propose = ouverture(age);
+    return propose !== null && propose <= age + 1e-9;
   });
+  if (!refuse(premier, ouverture)) {
+    ages.legal = premier;
+  }
+  const annulation = sansRefus((age) => ouvrir.ageAnnulationDroit(actuel, carriere(age), regimes));
+  const dernier = Math.max(premier,
+    auPlusTard(actuel, carriere, regimes, pointFixe(premier, annulation)));
+  if (!refuse(dernier, annulation)) {
+    ages.automatique = dernier;
+  }
+  for (let age = premier; ages.taux_plein === null; age += TRIMESTRE) {
+    const essai = Math.min(age, dernier);
+    if (entiere(essai)) {
+      // Entière dès le premier départ que la saisie accepte, après une ouverture
+      // qu'elle refuse : le taux plein est passé, lui aussi.
+      if (essai > premier || ages.legal !== null) {
+        ages.taux_plein = premierMois(essai, Math.max(premier, age - TRIMESTRE), entiere);
+      }
+      break;
+    }
+    if (essai === dernier) {
+      break;
+    }
+  }
   return ages;
+}
+
+/** La décote se compte par trimestre, et l'âge s'affiche en mois. */
+const TRIMESTRE = 1 / 4;
+const MOIS = 1 / MOIS_PAR_AN;
+
+/**
+ * Le premier des mois qui suivent `avant` d'où `accepte` ne refuse plus aucun
+ * départ jusqu'à `age`, qu'il accepte.
+ */
+function premierMois(age, avant, accepte) {
+  let premier = sansDerive(age);
+  for (let essai = sansDerive(premier - MOIS); essai > avant + 1e-9 && accepte(essai);
+    essai = sansDerive(essai - MOIS)) {
+    premier = essai;
+  }
+  return premier;
+}
+
+/**
+ * `age`, sans ce que les additions de mois y laissent : 61,99999999999998, que
+ * l'ouverture du droit refuse, est soixante-deux ans.
+ */
+function sansDerive(age) {
+  const entier = enMois(age) / MOIS_PAR_AN;
+  return Math.abs(entier - age) < 1e-9 ? entier : age;
+}
+
+/**
+ * `age`, ou celui de la radiation quand la limite d'âge met fin avant lui aux
+ * services de ces régimes (`limite_age.js`) : leur pension est servie depuis
+ * elle, et la limite est le dernier âge de l'estimation (D. 161-2-1-7, 2°).
+ */
+function auPlusTard(actuel, carriere, regimes, age) {
+  const radiee = (sansRefus((a) => limiteAge.radiations(actuel, carriere(a)))(age) ?? [])
+    .find(({ forcee, regimes: siens }) => forcee && [...siens].some((code) => regimes.has(code)));
+  return radiee === undefined ? age : Math.min(age, radiee.age);
+}
+
+/**
+ * La saisie refuse-t-elle le départ que `proposer` date à `age` ? La carrière à
+ * cet âge, ou, quand la règle en oppose un plus précoce, la carrière à
+ * celui-là, que `pointFixe` n'a pas pu suivre.
+ */
+function refuse(age, proposer) {
+  const oppose = proposer(age);
+  return oppose === null || (oppose < age - 1e-9 && proposer(oppose) === null);
 }
 
 /**

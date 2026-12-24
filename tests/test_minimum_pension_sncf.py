@@ -167,8 +167,8 @@ def test_vingt_cinq_ans_atteints_en_2019_demandent_vingt_six_ans(simulateur, pri
     vingt-six ans pour les agents qui atteignent la durée de services de
     vingt-cinq ans [...] en 2019 » (article 37-1, I, 3°). Il quitte la SNCF
     pour le privé, et liquide à cinquante-six ans, en février 2023, au-delà de
-    l'âge d'annulation de la décote : vingt-six ans et six mois de services
-    ouvrent le minimum, vingt-cinq ans et six mois non."""
+    l'âge d'annulation de la décote : vingt-six ans et un mois de services
+    ouvrent le minimum, vingt-cinq ans et onze mois non."""
     metiers = [Metier(affiliation="agent_sncf", age_debut=27.5, niveau_salaire=0.3),
                Metier(affiliation="salarie_prive_non_cadre", age_debut=prive_depuis,
                       niveau_salaire=0.3)]
@@ -176,7 +176,7 @@ def test_vingt_cinq_ans_atteints_en_2019_demandent_vingt_six_ans(simulateur, pri
     assert commun.date_d_effet(carriere) == "2023-02-01"
     assert facade.date_de_service(carriere, ["agent_sncf"], 25.0) == DateMois(2019, 6)
     assert facade.duree_de_service(carriere, ["agent_sncf"]) == pytest.approx(
-        26.5 if porte else 25.5)
+        26 + 1 / 12 if porte else 25 + 11 / 12)
     assert (minimum is not None) == porte
     if porte:
         assert pensions["sncf"].montant == pytest.approx(MINIMUM_FEVRIER_2023, abs=0.01)

@@ -322,8 +322,9 @@ versions:
     droit: >-
       la même bonification, « à tous les militaires et anciens militaires », sans
       réduction avec l'âge ; elle et les bonifications des emplois classés « peuvent se
-      cumuler, dans la limite de vingt trimestres » ; le pourcentage maximum, augmenté
-      de cinq points « du chef des bonifications prévues aux a à i »
+      cumuler, dans la limite de vingt trimestres », où le modèle compte celle-ci la
+      première (fiche bonification_cinquieme_police_penitentiaire) ; le pourcentage
+      maximum, augmenté de cinq points « du chef des bonifications prévues aux a à i »
     conditions: >-
       dix-sept ans de services militaires effectifs, ou la radiation pour invalidité ;
       pour les pensions qui prennent effet depuis le 1er septembre 2023 (loi n° 2023-270,
@@ -529,6 +530,10 @@ historique:
   bonification de service aux militaires, quand le jaune budgétaire en compte une à
   98,4 % des militaires liquidants ; l'inventaire des avantages la rangeait en
   « absent ».
+- >-
+  2026-12-24 — elle se compte avant celle du policier (action 193) : l'ancien militaire
+  radié policier à sa limite d'âge y perdait la sienne, et les points qui portent sa
+  pension au-delà de 75 %.
 effet: >-
   Le militaire qui réunit dix-sept ans de services, quinze avant juillet 2011 : vingt
   trimestres à qui en a servi vingt-cinq, soit un cinquième de pension en plus au

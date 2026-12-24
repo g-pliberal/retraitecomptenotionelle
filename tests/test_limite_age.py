@@ -21,10 +21,13 @@ from __future__ import annotations
 import pytest
 
 from retraite_notionnelle.calendrier import DateMois
-from retraite_notionnelle.types_du_pont.carriere import Metier
+from retraite_notionnelle.types_du_pont.carriere import LigneRelevee, Metier
 from retraite_notionnelle.noyau import carte
 
+import facade
 from facade import Carriere, Simulateur, departs, limite_age
+
+PRIVE = "salarie_prive_non_cadre"
 
 
 @pytest.fixture(scope="module")
@@ -288,6 +291,436 @@ def test_le_metier_d_apres_la_radiation_part_au_depart_saisi(simulateur):
     fonctionnaire = [l.annee for l in radiee.lignes if l.affiliation == "fonctionnaire_etat"]
     assert max(fonctionnaire) == radiation.date.annee
     assert any(l.affiliation == "salarie_prive_non_cadre" for l in radiee.lignes)
+
+
+@pytest.mark.parametrize("naissance, metiers, depart, attendues", [
+    (1980, (("fonctionnaire_territorial_hospitalier", 22.0), ("militaire", 35.0)), 67.0,
+     [("fonction_publique_etat", DateMois(2038, 2), departs.MOTIF_LIMITE),
+      ("cnracl", DateMois(2047, 2), departs.MOTIF_DEPART)]),
+    (1960, (("militaire", 20.0), ("fonctionnaire_territorial_hospitalier", 40.0)), 72.0,
+     [("fonction_publique_etat", DateMois(2000, 1), departs.MOTIF_SORTIE),
+      ("cnracl", DateMois(2030, 2), departs.MOTIF_LIMITE)]),
+], ids=["territorial_puis_militaire", "militaire_puis_territorial"])
+def test_la_limite_d_age_n_ouvre_que_la_pension_de_son_emploi(
+        simulateur, naissance, metiers, depart, attendues):
+    """Pension civile et pension militaire sont deux pensions (L. 77 du code des
+    pensions, fiche interpenetration_fonction_publique). Né le 15 janvier 1980,
+    territorial puis militaire, radié de l'armée à cinquante-huit ans (L.
+    4139-16) : cette limite n'ouvre pas la pension de la CNRACL, qu'il demande
+    quand il part, à soixante-sept ans (décret n° 2003-1306, article 25). Né le
+    15 janvier 1960, militaire vingt ans puis territorial, radié à soixante-dix
+    ans : sa pension militaire est servie depuis qu'il a quitté l'armée (L. 24,
+    II), non depuis sa limite d'âge de territorial."""
+    moteur = simulateur.scenario_actuel
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
+        age_liquidation=depart, macro=simulateur.macro,
+        metiers=[Metier(statut, debut) for statut, debut in metiers])
+    assert [(regime, d.date, d.motif) for d in departs.departs(moteur, carriere)
+            for regime in sorted(d.regimes)] == attendues
+
+
+@pytest.mark.parametrize("sexe", ["F", "H"])
+def test_l_officier_devenu_policier_est_prolonge_comme_un_policier(simulateur, sexe):
+    """Né le 15 septembre 1966, officier de vingt-cinq à quarante ans, policier
+    ensuite, trois enfants, parti à soixante-quatre ans : cinquante-sept ans (L.
+    556-8), un an de droit pour ses trois enfants (L. 556-3), dix trimestres pour
+    carrière incomplète (L. 556-5), puis la limite des sédentaires (L. 556-7). La
+    durée qui manque à sa carrière se lisait sur son droit de militaire, qui
+    relisait sa limite d'âge, sans fin : la page ne s'affichait pas."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1966, mois_naissance=9, jour_naissance=15, sexe=sexe,
+        age_liquidation=64, macro=simulateur.macro, nombre_enfants=3,
+        metiers=[Metier("militaire_officier", 25.0), Metier("policier", 40.0)])
+    radiation = limite_age.radiation(simulateur.scenario_actuel, carriere)
+    assert not radiation.forcee and radiation.age == 64.0
+    assert _reculs(radiation) == [
+        (limite_age.RECUL_PARENT_DE_TROIS, 57.0, 58.0, False),
+        (limite_age.CARRIERE_INCOMPLETE, 58.0, 60.5, True),
+        (limite_age.PROLONGATION_ACTIVE, 60.5, 64.0, True)]
+
+
+def _embauche_tard(simulateur, statut: str, embauche: float, depart: float, *suite) -> Carriere:
+    """Un salarié du privé né le 15 mai 1981, qui prend ce statut à cet âge."""
+    return Carriere.depuis_parcours(
+        annee_naissance=1981, mois_naissance=5, jour_naissance=15, sexe="H",
+        age_liquidation=depart, macro=simulateur.macro,
+        metiers=[Metier("salarie_prive_non_cadre", 22.0), Metier(statut, embauche), *suite])
+
+
+def _effets(simulateur, carriere) -> dict[str, str]:
+    """Le jour où chaque pension commence, « AAAA-MM-JJ »."""
+    return {pension.regime: str(pension.date_effet) for pension
+            in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime}
+
+
+def _la_pension(simulateur, carriere, regime: str) -> tuple[DateMois, str]:
+    """Le mois où la pension de ce régime commence, et le détail de son calcul."""
+    moteur = simulateur.scenario_actuel
+    (debut,) = [d.date for d in departs.departs(moteur, carriere)
+                if d.unique or regime in d.regimes]
+    (pension,) = [p for p in moteur.calculer(carriere).pensions_par_regime if p.regime == regime]
+    return debut, pension.detail
+
+
+@pytest.mark.parametrize("de_plus", [0, 1], ids=["a_la_limite", "un_an_apres"])
+@pytest.mark.parametrize("statut, embauche, regime, limite", [
+    ("icna", 50.0, "fonction_publique_etat", 59.0),
+    ("policier", 45.0, "fonction_publique_etat", 57.0),
+    ("fonctionnaire_territorial_hospitalier_actif", 50.0, "cnracl", 62.0),
+])
+def test_la_limite_d_age_ouvre_la_pension_sans_les_services_actifs(
+        simulateur, statut, embauche, regime, limite, de_plus):
+    """La pension se liquide « Par atteinte de la limite d'âge » (L. 24, I, 6°,
+    du code des pensions ; décret n° 2003-1306, article 25, I, 5°), sans les
+    dix-sept ans de services actifs que demande le 1° : embauché tard, l'agent
+    n'attend pas soixante-quatre ans. Et sa décote s'annule « à la limite d'âge
+    de [son] emploi » (L. 14 bis, 4° ; décret n° 2003-1306, article 20-1, 5°).
+    Prolongé un an, il part de même, « à la demande de l'agent » (décret n°
+    2009-1744, article 6, 2°) ; l'ingénieur du contrôle, que rien ne prolonge
+    (L. 556-10), garde la pension de sa limite."""
+    carriere = _embauche_tard(simulateur, statut, embauche, limite + de_plus)
+    debut, detail = _la_pension(simulateur, carriere, regime)
+    assert debut == carriere.date_de_l_age(limite if statut == "icna" else limite + de_plus)
+    assert "taux 75.000%" in detail
+
+
+@pytest.mark.parametrize("statut, regime, annee, mois, taux", [
+    # « la limite d'âge du grade détenu par le pensionné » (L. 14, I, 1°).
+    ("fonctionnaire_etat_actif", "fonction_publique_etat", 1961, 5, "75.000%"),
+    # L. 14 bis, du 1er septembre au 30 décembre 2023 : l'âge légal augmenté de
+    # trois ans, pour tout fonctionnaire civil.
+    ("fonctionnaire_etat_actif", "fonction_publique_etat", 1961, 10, "56.250%"),
+    # Le 4° que la loi n° 2023-1322, article 261, y récrit.
+    ("fonctionnaire_etat_actif", "fonction_publique_etat", 1962, 5, "75.000%"),
+    # Décret n° 2003-1306, article 20, puis 20-1, sans son 5° jusqu'en 2025.
+    ("fonctionnaire_territorial_hospitalier_actif", "cnracl", 1961, 5, "75.000%"),
+    ("fonctionnaire_territorial_hospitalier_actif", "cnracl", 1962, 5, "56.250%"),
+    ("fonctionnaire_territorial_hospitalier_actif", "cnracl", 1963, 5, "75.000%"),
+    # Décret n° 2004-1056, article 16, II, puis 16-1 : jamais.
+    ("ouvrier_etat_actif", "fspoeie", 1961, 5, "56.250%"),
+    ("ouvrier_etat_actif", "fspoeie", 1963, 5, "56.250%"),
+])
+def test_la_limite_d_age_n_annule_la_decote_que_la_ou_le_texte_le_dit(
+        simulateur, statut, regime, annee, mois, taux):
+    """Embauché à cinquante ans, radié à soixante-deux, l'agent n'a que douze ans
+    de services : où la limite d'âge n'annule pas sa décote, elle compte jusqu'à
+    soixante-sept ans, vingt trimestres : 75 % × (1 − 20 × 1,25 %) = 56,25 %."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=annee, mois_naissance=mois, jour_naissance=15, sexe="H",
+        age_liquidation=62.0, macro=simulateur.macro, metiers=[Metier(statut, 50.0)])
+    debut, detail = _la_pension(simulateur, carriere, regime)
+    assert debut == carriere.date_de_l_age(62)
+    assert f"taux {taux}" in detail
+
+
+@pytest.mark.parametrize("statut, regime", [
+    ("fonctionnaire_etat_actif", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier_actif", "cnracl"),
+])
+def test_la_decote_des_agents_nes_avant_1958_s_annule_comme_avant_la_reforme(
+        simulateur, statut, regime):
+    """« Par dérogation, pour ceux nés avant le 1er janvier 1958, l'âge
+    d'annulation de la décote est celui applicable avant » la réforme (loi n°
+    2023-270, article 10, XXIV, E, 1 ; décret n° 2023-435, article 13, II, E) :
+    la limite d'âge du grade, que l'agent prolongé jusqu'en novembre 2023 a
+    passée. Deux trimestres manquent à sa durée, et la décote lui en comptait la
+    minoration : 75 % × (1 − 2 × 1,25 %) = 73,125 %."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1957, mois_naissance=10, jour_naissance=15, sexe="H",
+        age_liquidation=66.0, macro=simulateur.macro,
+        metiers=[Metier("salarie_prive_non_cadre", 38.0), Metier(statut, 53.0)])
+    _, detail = _la_pension(simulateur, carriere, regime)
+    assert "taux 75.000%" in detail
+
+
+def test_qui_part_avant_sa_limite_d_age_attend_l_age_legal(simulateur):
+    """La limite d'âge n'ouvre la pension qu'à l'agent qui l'atteint : parti un
+    an plus tôt, l'aide-soignant embauché à cinquante ans, qui n'a pas ses
+    dix-sept ans de services actifs, attend l'âge de L. 161-17-2, soixante-quatre
+    ans, et sa décote compte douze trimestres jusqu'à soixante-sept : 75 % ×
+    (1 − 12 × 1,25 %) = 63,75 %."""
+    carriere = _embauche_tard(
+        simulateur, "fonctionnaire_territorial_hospitalier_actif", 50.0, 61.0)
+    debut, detail = _la_pension(simulateur, carriere, "cnracl")
+    assert debut == carriere.date_de_l_age(64)
+    assert "taux 63.750%" in detail
+
+
+@pytest.mark.parametrize("reprise", [59.0, 59.0 + 1 / 12], ids=["le_mois_meme", "le_suivant"])
+def test_un_metier_pris_a_la_limite_n_ote_pas_la_pension(simulateur, reprise):
+    """L'ingénieur du contrôle embauché à quarante-cinq ans, qui prend un emploi
+    privé à sa limite, cinquante-neuf ans, est radié par elle : sa pension de
+    l'État, entière, est due dès cette cessation d'activité (L. 90 du code des
+    pensions), sans attendre qu'il quitte l'autre emploi, à soixante ans."""
+    carriere = _embauche_tard(simulateur, "icna", 45.0, 60.0,
+                              Metier("salarie_prive_non_cadre", reprise))
+    debut, detail = _la_pension(simulateur, carriere, "fonction_publique_etat")
+    assert debut == carriere.date_de_l_age(59)
+    assert "taux 75.000%" in detail
+
+
+@pytest.mark.parametrize("statut, embauche, limite, regime", [
+    ("policier", 33.0, 57.0, "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier_actif", 50.0, 62.0, "cnracl"),
+    ("ouvrier_etat_actif", 50.0, 62.0, "fspoeie"),
+])
+@pytest.mark.parametrize("contrat", [3 / 12, 3.0], ids=["trois_mois", "trois_ans"])
+def test_un_contrat_pris_a_la_limite_n_ote_pas_la_pension(
+        simulateur, statut, embauche, limite, regime, contrat):
+    """L'agent que sa limite d'âge atteint en service devient contractuel : son
+    contrat a la sienne, soixante-sept ans, qui n'est pas celle de l'emploi que
+    sa pension rémunère. Elle s'ouvre « Par atteinte de la limite d'âge » (L. 24,
+    I, 6°, du code des pensions ; décrets n° 2003-1306, article 25, I, 5°, et
+    n° 2004-1056, article 21, I, 5°), et part au départ déclaré, sans attendre
+    soixante-quatre ans."""
+    carriere = _embauche_tard(simulateur, statut, embauche, limite + contrat,
+                              Metier("contractuel_public", limite))
+    debut, _ = _la_pension(simulateur, carriere, regime)
+    assert debut == carriere.date_liquidation
+
+
+def test_chaque_emploi_est_radie_a_sa_limite(simulateur):
+    """Ingénieur du contrôle jusqu'à soixante et un ans, puis contractuel jusqu'à
+    soixante-douze : l'État le radie à cinquante-neuf ans, « sans possibilité de
+    report » (L. 556-10 du code général de la fonction publique), et son contrat
+    prend fin à soixante-dix (L. 556-11, L. 556-1)."""
+    carriere = _embauche_tard(simulateur, "icna", 45.0, 72.0,
+                              Metier("contractuel_public", 61.0))
+    debuts = {regime: depart.date for depart in departs.departs(
+        simulateur.scenario_actuel, carriere) for regime in depart.regimes}
+    assert debuts["fonction_publique_etat"] == carriere.date_de_l_age(59)
+    assert debuts["regime_general"] == carriere.date_de_l_age(70)
+
+
+def test_la_seconde_radiation_lit_les_services_que_la_premiere_a_laisses(simulateur):
+    """Né le 15 avril 1947, salarié en juin 1974, fonctionnaire territorial de la
+    catégorie active en décembre 1986, contractuel en décembre 2011. Sa collectivité
+    le radie en novembre 2009, à soixante ans prolongés de dix trimestres (loi
+    n° 84-834, article 1-1) ; il ne sert plus jusqu'au contrat. À ses soixante-cinq
+    ans, il lui manque plus de dix trimestres sur cent soixante : le contrat se
+    prolonge de dix, le plus que permette l'article 6-1, et le régime général part de
+    sa fin, le 1er novembre 2014. Comptés avec les vingt-cinq mois d'après la
+    radiation, ses services l'auraient arrêté en juin."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1947, mois_naissance=4, jour_naissance=15, sexe="H",
+        age_liquidation=68.0, macro=simulateur.macro,
+        metiers=[Metier(PRIVE, 27 + 2 / 12),
+                 Metier("fonctionnaire_territorial_hospitalier_actif", 39 + 8 / 12),
+                 Metier("contractuel_public", 64 + 8 / 12)])
+    effets = _effets(simulateur, carriere)
+    assert effets["cnracl"] == "2009-11-01"
+    assert effets["regime_general"] == "2014-11-01"
+
+
+def test_deux_emplois_tenus_ensemble_ont_chacun_leur_limite(simulateur):
+    """Né le 15 juin 1960, fonctionnaire de l'État, et contractuel en même temps
+    depuis ses quarante ans, départ déclaré à soixante et onze ans : les deux
+    s'arrêtent à soixante-dix ans, l'un par les articles L. 556-1 et suivants du code
+    général de la fonction publique, l'autre par l'article L. 556-11, et les trois
+    pensions partent le 1er juillet 2030."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=71.0, macro=simulateur.macro,
+        metiers=[Metier("fonctionnaire_etat", 24 + 3 / 12),
+                 Metier("contractuel_public", 40 + 3 / 12, cumul=True)])
+    effets = _effets(simulateur, carriere)
+    assert {effets[regime] for regime in (
+        "fonction_publique_etat", "regime_general", "ircantec")} == {"2030-07-01"}
+
+
+@pytest.mark.parametrize("metiers", [
+    [Metier("salarie_prive_cadre", 22 + 7 / 12), Metier("contractuel_public", 60.0, cumul=True)],
+    [Metier("contractuel_public", 30.0), Metier(PRIVE, 70 + 1 / 12)],
+    [Metier("contractuel_public", 30.0), Metier("profession_liberale", 70 + 1 / 12)],
+], ids=["prive_en_meme_temps", "prive_ensuite", "liberal_ensuite"])
+def test_la_fin_du_contrat_ne_date_pas_la_pension_de_qui_travaille_encore(simulateur, metiers):
+    """« Chaque assuré indique la date à compter de laquelle il désire entrer en
+    jouissance de sa pension » (R. 351-37 du code de la sécurité sociale). Né le 15
+    février 1960, le contractuel part à soixante-dix ans, sa limite, mais garde ou prend
+    un autre métier, et déclare son départ à soixante-douze : ses pensions partent à
+    cette date, le 1er mars 2032."""
+    moteur = simulateur.scenario_actuel
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=2, jour_naissance=15, sexe="H",
+        age_liquidation=72.0, macro=simulateur.macro, metiers=metiers)
+    assert limite_age.radiation(moteur, carriere).date == carriere.date_de_l_age(70)
+    assert [(d.date, d.motif) for d in departs.departs(moteur, carriere)] \
+        == [(DateMois(2032, 3), departs.MOTIF_DEPART)]
+
+
+@pytest.mark.parametrize("statut, base, demandee, attendue", [
+    ("contractuel_public", "regime_general", 71, (DateMois(2031, 7), departs.MOTIF_DEMANDE)),
+    ("fonctionnaire_etat", "fonction_publique_etat", 71,
+     (DateMois(2030, 7), departs.MOTIF_LIMITE)),
+])
+def test_la_date_demandee_apres_la_limite_vaut_pour_le_contractuel(
+        simulateur, statut, base, demandee, attendue):
+    """Né le 15 juin 1960 et entré à trente ans, l'agent public qui se déclare en
+    service jusqu'à soixante-douze ans s'arrête à soixante-dix, sa limite, et demande sa
+    pension pour ses soixante et onze ans. Celle du contractuel attend la date « à
+    compter de laquelle il désire entrer en jouissance » (R. 351-37 du code de la
+    sécurité sociale), l'Ircantec avec elle ; celle du fonctionnaire se liquide quand il
+    « est radié des cadres par limite d'âge » (L. 24 du code des pensions)."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=72.0, macro=simulateur.macro, metiers=[Metier(statut, 30.0)],
+        demandes_de_pension={base: demandee})
+    parti = next(d for d in departs.departs(simulateur.scenario_actuel, carriere)
+                 if base in d.regimes)
+    assert (parti.date, parti.motif) == attendue
+    assert ("ircantec" in parti.regimes) == (statut == "contractuel_public")
+
+
+@pytest.mark.parametrize("premier, second", [
+    ("contractuel_public", "policier"), ("policier", "contractuel_public")])
+def test_la_fin_du_contrat_se_lit_dans_quelque_ordre_que_les_metiers_se_declarent(
+        simulateur, premier, second):
+    """Né le 15 février 1960, contractuel et policier en même temps, qui se déclare en
+    service jusqu'à soixante-douze ans : sa limite d'âge arrête la police avant le
+    contrat, qui finit donc le dernier, à soixante-dix ans, et date la pension du régime
+    général, dans quelque ordre que les deux métiers se déclarent."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=2, jour_naissance=15, sexe="H",
+        age_liquidation=72.0, macro=simulateur.macro,
+        metiers=[Metier(premier, 30.0), Metier(second, 31.0, cumul=True)])
+    parti = next(depart for depart in departs.departs(simulateur.scenario_actuel, carriere)
+                 if "regime_general" in depart.regimes)
+    assert (parti.date, parti.motif) == (DateMois(2030, 3), departs.MOTIF_LIMITE)
+
+
+def test_un_contrat_pris_apres_sa_limite_ne_compte_pas(simulateur):
+    """Né le 15 février 1960, cadre du privé qui prend en même temps un contrat
+    public en septembre 2030, à soixante-dix ans et demi, l'âge d'où aucun report ne
+    mène plus loin (L. 556-11 du code général de la fonction publique) : le contrat
+    ne lui vaut aucun service, et le calcul finit."""
+    metiers = [Metier("salarie_prive_cadre", 20.0)]
+    seul, avec = (Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=2, jour_naissance=15, sexe="H",
+        age_liquidation=72.0, macro=simulateur.macro, metiers=liste) for liste in (
+            metiers, [*metiers, Metier("contractuel_public", 70 + 7 / 12, cumul=True)]))
+    montants = [{pension.regime: round(pension.montant) for pension
+                 in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime}
+                for carriere in (seul, avec)]
+    assert "ircantec" not in montants[1]
+    assert montants[1] == montants[0]
+
+
+def test_l_emploi_d_avant_garde_sa_limite_quand_le_dernier_passe_la_sienne(simulateur):
+    """Né le 15 mars 1945, policier depuis août 1972, que sa carrière déclare ensuite
+    fonctionnaire de l'État en janvier 2011, passé soixante-cinq ans, la limite de cet
+    emploi : il ne compte pour rien, et la police l'a radié à la sienne, cinquante-cinq
+    ans. Sa pension part le 1er avril 2000, au montant qu'elle a sans l'autre emploi."""
+    police = [Metier("policier", 27 + 5 / 12)]
+    seul, suivi = (simulateur.scenario_actuel.calculer(Carriere.depuis_parcours(
+        annee_naissance=1945, mois_naissance=3, jour_naissance=15, sexe="H",
+        age_liquidation=67.0, macro=simulateur.macro, metiers=metiers)).pensions_par_regime
+        for metiers in (police, [*police, Metier("fonctionnaire_etat", 65 + 10 / 12)]))
+    assert [(p.regime, str(p.date_effet)) for p in suivi] \
+        == [("fonction_publique_etat", "2000-04-01")]
+    assert [p.montant for p in suivi] == [p.montant for p in seul]
+
+
+def test_de_deux_emplois_publics_tenus_ensemble_le_second_a_encore_sa_limite(simulateur):
+    """Né le 15 juin 1960, ouvrier de l'État depuis septembre 1984, policier en même
+    temps depuis septembre 2000, départ déclaré à soixante et onze ans : la police le
+    radie à soixante-sept ans, l'atelier à soixante-dix. Leurs services font une seule
+    pension, qui part de la fin des derniers, le 1er juillet 2030."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=71.0, macro=simulateur.macro,
+        metiers=[Metier("ouvrier_etat", 24 + 3 / 12),
+                 Metier("policier", 40 + 3 / 12, cumul=True)])
+    assert _effets(simulateur, carriere)["fspoeie"] == "2030-07-01"
+
+
+def test_qui_change_de_metier_peu_avant_sa_limite_n_est_pas_radie_par_elle(simulateur):
+    """Né en mai 1981, le même ingénieur prend l'emploi privé en janvier 2040,
+    quatre mois avant sa limite : il a quitté l'État de lui-même, et attend
+    l'âge de L. 161-17-2, soixante-quatre ans."""
+    carriere = _embauche_tard(simulateur, "icna", 45.0, 60.0,
+                              Metier("salarie_prive_non_cadre", 58.0 + 8 / 12))
+    debut, _ = _la_pension(simulateur, carriere, "fonction_publique_etat")
+    assert debut == carriere.date_de_l_age(64)
+
+
+def test_la_limite_d_age_est_celle_du_dernier_emploi(simulateur):
+    """Le militaire né en octobre 1981, engagé à trente ans, quitte l'armée à la
+    fin de juillet 2039, avant sa limite de cinquante-huit ans : agent contractuel
+    jusqu'en décembre, dont la limite est de soixante-sept ans, il n'est radié par
+    aucune des deux. Sa pension militaire, ouverte par ses vingt-sept ans de
+    services, part de sa sortie de l'armée (L. 24, II, et L. 90)."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1981, mois_naissance=10, jour_naissance=15, sexe="H",
+        age_liquidation=64.0, macro=simulateur.macro,
+        metiers=[Metier("militaire", 30.0), Metier("contractuel_public", 57.0 + 10 / 12),
+                 Metier(PRIVE, 58.0 + 3 / 12)])
+    assert limite_age.radiation(simulateur.scenario_actuel, carriere) is None
+    debut, _ = _la_pension(simulateur, carriere, "fonction_publique_etat")
+    assert debut == DateMois(2039, 8)
+
+
+def test_un_retour_l_annee_de_la_limite_garde_la_pension_de_la_limite(simulateur):
+    """Policier depuis juin 2030, parti trois mois dans le privé, il revient en
+    juin 2037 et atteint en fonctions, en octobre, sa limite de cinquante-sept
+    ans : elle ouvre sa pension, entière."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1980, mois_naissance=10, jour_naissance=15, sexe="H",
+        age_liquidation=57.0 + 1 / 12, macro=simulateur.macro,
+        metiers=[Metier(PRIVE, 21.0 + 8 / 12), Metier("policier", 49.0 + 8 / 12),
+                 Metier(PRIVE, 56.0 + 5 / 12), Metier("policier", 56.0 + 8 / 12)])
+    debut, detail = _la_pension(simulateur, carriere, "fonction_publique_etat")
+    assert debut == carriere.date_liquidation == DateMois(2037, 12)
+    assert "taux 75.000%" in detail
+
+
+@pytest.mark.parametrize("statut, limite", [("militaire_officier", 59.0), ("militaire", 58.0)])
+def test_l_age_ou_s_ouvre_la_pension_du_militaire_radie_est_sa_limite(simulateur, statut, limite):
+    """Resté au-delà, le militaire engagé à quarante-cinq ans est radié à sa
+    limite : sa pension s'ouvre à cet âge (L. 24, II), et non à la fin de l'année
+    où il l'atteint."""
+    carriere = _embauche_tard(simulateur, statut, 45.0, 62.0)
+    radiee = limite_age.radier(simulateur.scenario_actuel, carriere)
+    ouverture = simulateur.scenario_actuel.calculer(
+        facade.liquidee_au(radiee, radiee.date_de_l_age(limite)))
+    assert ouverture.liquidation_ouverte
+    assert ouverture.age_ouverture_opposable == limite
+
+
+@pytest.mark.parametrize("premier, attendu", [
+    ("fonctionnaire_etat", DateMois(1983, 11)), ("militaire", DateMois(1974, 10))])
+def test_quelques_mois_du_dernier_emploi_suffisent_a_sa_limite(simulateur, premier, attendu):
+    """Né le 15 octobre 1928, fonctionnaire seize ans, salarié, puis policier deux
+    mois avant ses cinquante-cinq ans : sa pension s'ouvre à la limite de ce
+    dernier emploi (L. 24, I, 1°), le 1er novembre 1983, bien que l'année aille
+    au métier de salarié. Le militaire touche la sienne depuis sa sortie de
+    l'armée, en octobre 1974, où commence le métier de salarié : ces deux mois de
+    police n'en changent pas la date (L. 77)."""
+    metiers = [Metier(premier, 30.0), Metier(PRIVE, 46.0),
+               Metier("policier", 54 + 10 / 12)]
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1928, mois_naissance=10, jour_naissance=15, sexe="H", metiers=metiers,
+        age_liquidation=72.0, macro=simulateur.macro)
+    radiee = limite_age.radier(simulateur.scenario_actuel, carriere)
+    debut, _ = _la_pension(simulateur, radiee, "fonction_publique_etat")
+    assert debut == attendu
+
+
+@pytest.mark.parametrize("mois", [5, 12])
+def test_le_releve_presume_radie_qui_change_de_metier_l_annee_de_sa_limite(simulateur, mois):
+    """Un relevé ne dit que des années : de l'ingénieur du contrôle qu'il montre
+    salarié du privé l'année de ses cinquante-neuf ans, il ne dit pas le mois du
+    changement, et le modèle le présume radié par sa limite, qu'il soit né en mai
+    ou en décembre."""
+    metiers = [(PRIVE, 2003, 2026), ("icna", 2026, 2040), (PRIVE, 2040, 2041)]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1981, mois_naissance=mois, jour_naissance=15, sexe="H",
+        age_liquidation=60.0, macro=simulateur.macro,
+        releve=[LigneRelevee(annee=annee, affiliation=statut, revenu=40000.0, trimestres=4)
+                for statut, debut, fin in metiers for annee in range(debut, fin)])
+    debut, detail = _la_pension(simulateur, carriere, "fonction_publique_etat")
+    assert debut == carriere.date_de_l_age(59)
+    assert "taux 75.000%" in detail
 
 
 def test_radier_est_idempotent(simulateur):

@@ -422,6 +422,15 @@ approximations:
     l'année où l'âge est atteint, et non au mois ; la condition d'activité des six mois
     qui précèdent l'âge (D. 341-1) n'est pas contrôlée
   effet: non mesuré
+- ecart: >-
+    l'ex-invalide qui reprend un contrat public et y atteint sa limite d'âge ne reçoit sa
+    pension qu'à cette limite, et non à l'âge légal, où elle remplace d'office la sienne
+    (L. 341-15) : la limite se lit avant la substitution, qui ne voit ni le second métier
+    de l'année, ni l'emploi repris pendant les six mois du chômeur (L. 341-17)
+  effet: >-
+    né en février 1960, contractuel dès trente ans, invalide de 2015 à 2024, puis de
+    nouveau sous contrat jusqu'à soixante-dix ans : 2 350 € nets par mois à partir de mars
+    2030, en euros de 2026, au lieu de 1 702 € dès mars 2022
 - version: [invalide_qui_travaille_2010, age_legal_2011, demandeurs_d_emploi_2017,
     soixante_deux_ans_2023]
   ecart: >-

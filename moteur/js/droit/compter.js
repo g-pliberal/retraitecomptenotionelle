@@ -19,6 +19,7 @@ import { fiabiliteDepuisTexte, nomFiabilite, Fiabilite } from "../serie.js";
 import { ageLegalDeLAssure, ligneCotisee, periodeDeLiquidation } from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import { compterLesPeriodes, familleDesRegimes } from "./etranger.js";
+import * as limiteAge from "./limite_age.js";
 
 /**
  * La version du schéma de l'étape : la deuxième compte les trimestres des
@@ -95,11 +96,14 @@ export const FICHE_DES_MILITAIRES = "bonification_cinquieme_militaires";
  * Les fiches des bonifications et des majorations que l'emploi CLASSÉ, ou le
  * service militaire, ouvre dans le régime qui le pensionne, lues par
  * `FichesDatees` à la date d'effet, dans l'ordre du cumul que les versions de
- * septembre 2023 bornent. Voir `FICHES_DES_EMPLOIS` du Python.
+ * septembre 2023 bornent : celle des militaires d'abord, acquise la première, et
+ * la seule qui porte la pension au-delà du maximum. Voir `FICHES_DES_EMPLOIS` du
+ * Python.
  */
 export const FICHES_DES_EMPLOIS = Object.freeze([
-  "bonification_cinquieme_police_penitentiaire", "bonification_cinquieme_icna",
-  "bonification_cinquieme_sapeurs_pompiers", FICHE_DES_MILITAIRES, "majoration_duree_hospitaliers_actifs",
+  FICHE_DES_MILITAIRES, "bonification_cinquieme_police_penitentiaire",
+  "bonification_cinquieme_icna", "bonification_cinquieme_sapeurs_pompiers",
+  "majoration_duree_hospitaliers_actifs",
 ]);
 
 /**
@@ -123,6 +127,9 @@ export const CONDITIONS_DES_EMPLOIS = Object.freeze([
   "duree_de_l_age_minore", "categorie_active_en_fonction", "duree_de_la_categorie_active",
   "durees_et_age_de_l_emploi", "duree_dans_l_emploi",
 ]);
+
+/** La limite d'âge qui dispense de la durée de services (`limite_d_age`). */
+export const LIMITES_D_AGE_DES_EMPLOIS = Object.freeze(["de_l_emploi", "de_tout_emploi"]);
 
 /**
  * L'âge au-delà duquel une version supprime la bonification, quand elle ne
@@ -1383,6 +1390,9 @@ export function servicesDuCodeDe1948(moteur, durees, membres, categorieB,
 export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
   const mois = carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1;
   const dateEffet = `${String(anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
+  // La limite du cumul est celle d'une pension : l'ancien militaire que pensionne
+  // la CNRACL a la sienne à part (L. 77 ; décret n° 2003-1306, article 15, IV).
+  const reunis = coordonner.regimesInterpenetres(moteur, carriere);
   const emplois = [];
   for (const nom of FICHES_DES_EMPLOIS) {
     const version = moteur.fichesDatees.version(nom, dateEffet);
@@ -1397,8 +1407,10 @@ export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
     if (cumul !== null && cumul !== undefined) {
       // Une bonification y porte ses services et sa durée, une majoration sa
       // seule majoration : l'un ou l'autre se borne.
-      const reste = Math.max(0, Math.trunc(cumul)
-        - emplois.reduce((somme, e) => somme + e.duree + e.majoration, 0));
+      const { regime } = emploi;
+      const reste = Math.max(0, Math.trunc(cumul) - emplois
+        .filter((e) => e.regime === regime || (reunis.has(e.regime) && reunis.has(regime)))
+        .reduce((somme, e) => somme + e.duree + e.majoration, 0));
       emploi = new TrimestresEmploi({
         ...emploi,
         services: Math.min(emploi.services, reste),
@@ -1442,7 +1454,9 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
   }
   const borne = coordonner.borneCarriere(carriere);
   const servies = carriere.dureeDeService(statuts, borne);
-  if (servies <= 0) {
+  // Sans droit à pension, rien à bonifier : l'agent est rétabli au régime général.
+  if (servies <= 0 || coordonner.droitAPension(moteur, regime, carriere,
+    carriere.anneeLiquidation)?.pension === false) {
     return null;
   }
   const ouverte = conditionDUnEmploi(moteur, carriere, condition, parametres, servies);
@@ -1529,6 +1543,21 @@ export function servicesActifsRequis(moteur, carriere, classement, statuts, base
 }
 
 /**
+ * L'agent est-il radié des cadres par une limite d'âge que la version dispense
+ * de la durée de services (`limite_d_age`) : celle de l'emploi de la fiche, ou
+ * celle de tout emploi public civil, dont la pension reprend ces services ?
+ */
+function dispenseALaLimiteDAge(moteur, carriere, parametres) {
+  const dispense = parametres.limite_d_age;
+  if (!LIMITES_D_AGE_DES_EMPLOIS.includes(dispense)) {
+    throw new Error(`limite d'âge inconnue, ${JSON.stringify(dispense)}`);
+  }
+  const emploi = limiteAge.emploiALaLimite(moteur, carriere);
+  return emploi !== null
+    && (dispense === "de_tout_emploi" || parametres.statuts.includes(emploi.derniere.affiliation));
+}
+
+/**
  * La condition remplie, et la fiabilité de ce qu'elle a lu ; null sinon. Les
  * services actifs sont ceux de tous les statuts classés, super-actifs compris.
  * Voir `condition_d_un_emploi` du Python.
@@ -1574,7 +1603,8 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
     return derogation.fiabilite;
   }
   if (condition === "duree_de_l_age_minore") {
-    if (carriere.radiationPourInvalidite !== null) {
+    if (carriere.radiationPourInvalidite !== null
+        || dispenseALaLimiteDAge(moteur, carriere, parametres)) {
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
     if (derogation === null || servies + 1e-9 < servicesActifsRequis(

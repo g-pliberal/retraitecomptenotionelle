@@ -454,7 +454,8 @@ sources:
 code:
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, radier, emploiDe, classeDe, limiteDe,
-    morceaux, ageDeLaVersion ; moteur/js/droit/departs.js : departsEtDemandes ;
+    morceaux, ageDeLaVersion, dernierEmploi ; moteur/js/droit/departs.js :
+    departsEtDemandes ;
     moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
   parametres: >-
@@ -474,6 +475,10 @@ historique:
   que le départ saisi demande ; la pension du code des pensions en part, et les services
   s'arrêtent là (`droit/limite_age.py`). Ses versions portent désormais les limites de
   chaque classe d'emploi dans leurs paramètres.
+- >-
+  2026-12-24 — la limite d'âge ouvre la pension, sans les services actifs, et en annule la
+  décote : la règle a sa fiche, `pension_a_la_limite_d_age`. Elle n'ouvre pas la pension
+  militaire (L. 77 du code des pensions, fiche `limite_age_militaires`).
 effet: >-
   Tout fonctionnaire civil dont le départ saisi passe sa limite d'âge est radié des cadres
   à la limite reculée et prolongée par les exceptions que ce départ demande, et sa pension

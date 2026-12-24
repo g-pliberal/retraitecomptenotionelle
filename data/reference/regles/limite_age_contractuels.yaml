@@ -22,7 +22,8 @@ lit:
 - la durée d'assurance tous régimes, que le modèle compte par les années cotisées
 ecrit:
 - la date de la fin du contrat par limite d'âge, d'où partent les pensions du régime
-  général et de l'Ircantec (`droit/limite_age.py`)
+  général et de l'Ircantec (`droit/limite_age.py`), sauf pour qui garde ou prend un autre
+  métier, ou les demande plus tard
 dates_qui_decident:
 - age_atteint
 versions:
@@ -211,6 +212,20 @@ versions:
       refus d'autorisation est motivé. « Le bénéfice cumulé de ce maintien en fonctions et
       des reculs de limite d'âge prévus à l'article L. 556-12 ne peut conduire l'agent
       contractuel à être maintenu en fonctions au delà de soixante-dix ans. » ; »
+  - id: LEGIARTI000054060160
+    article: R. 351-37 du code de la sécurité sociale
+    en_vigueur: 2026-11-01
+    citation: >-
+      « Chaque assuré indique la date à compter de laquelle il désire entrer en jouissance
+      de sa pension, cette date étant nécessairement le premier jour d'un mois et ne
+      pouvant être antérieure au dépôt de la demande. »
+  - id: LEGIARTI000019511986
+    article: arrêté du 30 décembre 1970, article 17
+    en_vigueur: 2011-01-01
+    citation: >-
+      « La liquidation ne peut être opérée que sur demande de l'intéressé, accompagnée :
+      a) D'une justification attestant qu'il n'est plus assujetti au présent régime de
+      retraite »
   nee_de: JORFARTI000047445097
   bornes:
     age_atteint: [2023-06-14, null]
@@ -235,6 +250,9 @@ versions:
       soixante-dix ans » (L. 556-11, complété par la loi n° 2023-270, article 10, VIII, 5°)
   exemples: aucun trouvé
 presomptions:
+  depart_de_chaque_regime: >-
+    qui cesse tout métier à la fin de son contrat demande ses pensions ce jour-là, s'il ne
+    dit pas une date plus tardive
   exceptions_a_la_limite_d_age: >-
     le maintien jusqu'à soixante-cinq ans de la loi de 1947, la prolongation pour durée
     d'assurance incomplète et le maintien jusqu'à soixante-dix ans, présumés demandés et
@@ -243,13 +261,24 @@ approximations:
 - version: [loi_de_2012, code_general_2022, reforme_2023]
   ecart: >-
     la durée d'assurance tous régimes, qui ouvre la prolongation pour carrière incomplète,
-    se compte par les années cotisées de toute la carrière, sans les périodes assimilées
-  effet: non mesuré
+    se compte par les services cotisés de toute la carrière, au mois, sans les périodes
+    assimilées, les bonifications ni les trimestres qu'un salaire valide au-delà des mois
+    travaillés
+  effet: >-
+    non mesuré ; né en février 1949, salarié en 1973, policier de 1986 à 2006, contractuel
+    depuis 2008 : prolongé de treize mois au modèle, quand sa bonification de quatorze
+    trimestres lui donne ses 161 trimestres à soixante-cinq ans
 - version: [loi_de_1947]
   ecart: >-
     avant 2011, la limite de chaque administration est présumée la plus haute que la loi
     permette, soixante-cinq ans
   effet: non mesuré
+- version: [loi_de_1947, loi_de_2010, loi_de_2012, code_general_2022, reforme_2023]
+  ecart: >-
+    un métier pris après la fin du contrat et quitté la même année n'est pas vu quand un
+    autre métier, tenu en même temps que le contrat, a pris fin cette année-là : ses
+    pensions partent de la fin du contrat
+  effet: non mesuré ; il faut trois métiers dans l'année de la limite
 sources:
   lu_le: 2026-10-16
   prochaine_relecture: 2027-10-16
@@ -279,10 +308,23 @@ sources:
       (JORFARTI000025490328) ; loi n° 2023-270, article 10 (JORFARTI000047445097). Lus dans
       l'index JORF du dépôt
     date: 2026-10-16
+  - type: legifrance
+    reference: >-
+      R. 351-37 CSS : « Chaque assuré indique la date à compter de laquelle il désire
+      entrer en jouissance de sa pension », mot pour mot dans ses cinq rédactions depuis
+      1985 (LEGIARTI000006749382, LEGIARTI000006749383, LEGIARTI000023796396,
+      LEGIARTI000047633235, LEGIARTI000054060160), et déjà aux articles 70-6 et 70-8 du
+      décret n° 45-0179 depuis 1973 (LEGIARTI000006760667, LEGIARTI000006760671) ; arrêté
+      du 30 décembre 1970, article 17, cinq rédactions, la dernière du 1er janvier 2011
+      (LEGIARTI000019511986) : la liquidation de l'Ircantec « ne peut être opérée que sur
+      demande de l'intéressé ». Lus dans l'index LEGI du dépôt
+    date: 2026-12-24
 code:
   javascript: >-
-    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, limiteDe, morceaux,
-    ageDeLaVersion, exceptions ; moteur/js/droit/departs.js : departsEtDemandes ;
+    moteur/js/droit/limite_age.js : radiations, radiation, radier, radierEnChaine,
+    dernierEmploi, emploiDe, limiteDe, morceaux, ageDeLaVersion, exceptions,
+    travailleEncore ;
+    moteur/js/droit/departs.js : departsEtDemandes ;
     moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
   parametres: >-
@@ -295,10 +337,23 @@ historique:
   départ saisi passe sa limite quitte le service à la limite, reculée et prolongée par
   les exceptions qui s'appliquent, et ses pensions du régime général et de l'Ircantec en
   partent, comme la décision du propriétaire du 14 octobre 2026 le dit du fonctionnaire.
+- >-
+  2026-12-24 — le contrat pris après une radiation par limite d'âge a sa propre limite,
+  que prolongent les trimestres qui manquent une fois retirés les services d'après cette
+  radiation, et celle de l'emploi public d'avant ouvre toujours sa pension (action 193) :
+  le moteur ne lisait que le dernier emploi de la carrière.
+- >-
+  2026-12-24 — la fin du contrat ne date plus la pension de qui garde ou prend un autre
+  métier : elle part au départ déclaré, « la date à compter de laquelle il désire entrer
+  en jouissance de sa pension » (R. 351-37 du code de la sécurité sociale, action 193). La
+  date plus tardive que l'agent dit pour l'un de ces régimes est de même suivie. Né en
+  février 1960, cadre du privé depuis 1982, contractuel en même temps depuis 2020, parti à
+  soixante-douze ans : 3 312 → 3 752 € nets par mois, en euros de 2026.
 effet: >-
   Tout agent contractuel dont le départ saisi passe soixante-sept ans (soixante-cinq avant
   le 1er juillet 2011, relevés de quatre mois à deux ans pour les générations 1951 à 1955)
   quitte le service à la limite, prolongée jusqu'à soixante-dix ans depuis le 14 juin
-  2023, et ses pensions en partent. Approchée : la durée d'assurance tous régimes se
-  compte par les années cotisées, et la limite de chaque administration, avant 2011, est
-  présumée la plus haute que la loi permette.
+  2023, et ses pensions en partent, sauf s'il garde ou prend un autre métier, ou les
+  demande plus tard. Approchée :
+  la durée d'assurance tous régimes se compte par les années cotisées, et la limite de
+  chaque administration, avant 2011, est présumée la plus haute que la loi permette.

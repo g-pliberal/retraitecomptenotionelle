@@ -249,9 +249,12 @@ formulaire l'affiche plutôt que de le taire.
 chiffres que chacun connaît déjà, reste à un clic. Sous les quatre montants,
 dans les deux modes, la page montre le système 1 comme cette estimation le
 chiffre — le brut de chaque étage aux âges
-de sa synthèse, au plus tôt, au taux plein et au taux plein automatique, le net
-en second — et l'écart au total que le lecteur recopie de la sienne. Trois
-réserves. Le net y est celui de la bascule, avec les réserves 1 et 2 : le net
+de sa synthèse, au plus tôt, au taux plein et au taux plein automatique, ceux de
+chaque régime quand la carrière en mêle plusieurs (article D. 161-2-1-7 du code
+de la sécurité sociale), le net en second — et l'écart au total que le lecteur
+recopie de la sienne. Quatre réserves. Un âge déjà passé n'y est pas, ni un
+départ avant quarante ans. Le net y est celui de la
+bascule, avec les réserves 1 et 2 : le net
 aux prélèvements officiels est l'étape 2 de l'action 138. Les revenus à venir
 suivent le salaire moyen du modèle, quand l'estimation officielle leur prête
 « une évolution régulière », un peu plus rapide (action 142, étape 2) : à

@@ -106,6 +106,17 @@ versions:
       « 2° Pour les officiers ne réunissant pas vingt-cinq ans de services effectifs autres
       que ceux visés à l'article L. 24, jusqu'à l'âge de cinquante ans »
     lu_le: 2026-11-24
+  - id: LEGIARTI000006362835
+    article: L. 77 du code des pensions civiles et militaires, inchangé depuis 1964
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les militaires retraités [...] ont la possibilité, lorsqu'ils sont nommés à un
+      nouvel emploi de l'Etat [...], de renoncer à la faculté de cumuler leur pension [...]
+      avec leur traitement, en vue d'acquérir au titre dudit emploi des droits à une
+      pension unique rémunérant la totalité de la carrière. [...] Les militaires retraités
+      qui n'exercent pas la faculté de renonciation ci-dessus acquièrent des droits à
+      pension civile au titre de leur nouvel emploi »
+    lu_le: 2026-12-24
   nee_de: JORFTEXT000000875638
   bornes:
     liquidation.date_effet: [1964-12-01, 1982-04-02]
@@ -796,6 +807,19 @@ approximations:
     la saisie ne porte ni ces faits ni le lien au service, et le militaire est écarté du
     départ des parents (fiche depart_anticipe_parents_trois_enfants)
   effet: non mesuré
+- version: [code_de_1964, redaction_de_1982, loi_de_2003, statut_general_de_2005,
+    loi_de_2010, decret_de_decembre_2011, loi_de_2014, reforme_2023, suspension_de_2026]
+  ecart: >-
+    l'ancien militaire devenu fonctionnaire de l'État est tenu pour avoir renoncé à sa
+    pension militaire (L. 77) : une pension unique, ouverte, décotée et surcotée comme
+    celle d'un civil ; qui ne renonce pas dans les trois mois en a deux. Et la première
+    pension n'est pas « définitivement rétablie » quand la pension unique lui est
+    inférieure
+  effet: >-
+    non mesuré ; né en 1980, engagé à vingt ans et fonctionnaire à trente-huit, qui garde sa
+    pension militaire la touche dès trente-huit ans, quand la pension unique attend sa
+    carrière longue, à soixante-trois ans et un mois ; l'officier de trente-cinq ans de
+    services devenu fonctionnaire en octobre 2025, à cinquante-cinq ans, soixante-trois ans
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -879,13 +903,15 @@ code:
     l'âge de L. 25 par génération ; sous quinze ans de services, pas de pension
     militaire, d'où l'âge légal du 5° de L. 25 ; droitAPension lit L. 6 par la date du
     premier engagement ; radieParLimiteDAge liquide dès la radiation à la limite d'âge du
-    grade (fiche limite_age_militaires), sans la durée. Il lit aujourd'hui
+    grade (fiche limite_age_militaires), sans la durée. Le régime qui pensionne l'ancien
+    militaire au titre d'un emploi civil repris après l'armée ne lui oppose rien de tout
+    cela (L. 77, pensionneAuTitreCivil). Il lit aujourd'hui
     duree_services_militaires.csv, age_jouissance_militaire.csv et
     services_ouvrant_pension.csv ; à l'intégration, les tables des versions
     (contenu.table)
   javascript: >-
-    moteur/js/droit/ouvrir.js : droitMilitaire ; moteur/js/droit/coordonner.js :
-    droitAPension
+    moteur/js/droit/ouvrir.js : droitMilitaire, pensionneAuTitreCivil ;
+    moteur/js/droit/coordonner.js : droitAPension
   parametres: >-
     contenu.parametres de chaque version : age,
     age_des_officiers_generaux_en_deuxieme_section, services_de_la_pension_differee,
@@ -907,6 +933,17 @@ historique:
 - >-
   2026-12-06 — radié par limite d'âge après l'âge de L. 25, le militaire lit sa durée
   requise à l'année de la radiation (loi n° 2003-775, article 66, II).
+- >-
+  2026-12-24 — la pension unique de l'ancien militaire devenu fonctionnaire de l'État
+  s'ouvre comme celle d'un civil (L. 77, action 193, fiche
+  `interpenetration_fonction_publique`) : le moteur l'ouvrait à ses dix-sept ans de
+  services militaires.
+- >-
+  2026-12-24 — les services de l'armée se comptent au mois à leurs deux bouts, et la pension
+  part du mois qui suit le dernier mois servi (L. 90) : engagé le jour de ses vingt ans et
+  parti dix-sept ans plus tard pour un emploi privé, le non-officier attendait
+  cinquante-quatre ans, l'année de son départ allant entière à cet emploi ; il touche sa
+  pension à trente-sept ans.
 effet: >-
   Au scénario 1, le militaire radié à la limite d'âge de son grade sans la durée de L. 24,
   II, liquide dès sa radiation : le non-officier né le 15 janvier 1968, engagé en 2014 à

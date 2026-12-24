@@ -89,18 +89,14 @@ REQUETES = {
                   "radiation_invalidite": "2010-06", "invalidite_imputable": "oui",
                   "taux_invalidite": "60", "metier2_debut": "2010-06",
                   "metier2_statut": "salarie_prive_non_cadre"},
-    # Un métier qui commence après l'âge légal : la saisie refuse la carrière à
-    # cet âge, avec ses mots, et le modèle n'est pas même interrogé.
-    "metier_tardif": {"naissance": "1975-01-01", "debut": "1996-01", "liquidation": "2042-01",
-                      "metier2_debut": "2039-06", "metier2_statut": "salarie_prive_cadre"},
 }
 
 
 #: Les départs que la synthèse de « Mon estimation retraite » chiffre, dans son
 #: ordre — au plus tôt, l'âge légal ou la carrière longue qui le devance ; au
 #: taux plein ; au taux plein automatique —, et la règle de l'étape « ouvrir le
-#: droit » qui date chacun.
-REGLES = {"legal": ouvrir.age_ouverture_droit, "taux_plein": ouvrir.age_taux_plein_droit,
+#: droit » qui en date un ; le taux plein se lit sur la pension (`_minorees`).
+REGLES = {"legal": ouvrir.age_ouverture_droit, "taux_plein": None,
           "automatique": ouvrir.age_annulation_droit}
 
 #: Le droit qui s'applique, puis les deux droits contrefactuels du scénario 1
@@ -139,6 +135,11 @@ class Depart:
     motif_ouverture: str
     assiette_maladie: float
     assiette_regime_general: float
+    #: Ce que chaque régime atteint à cet âge, quand ils n'ont pas tous les
+    #: mêmes : ses codes, le ou les âges, la durée qu'il oppose, ce qui l'ouvre.
+    par_regime: list[dict] | None
+    #: Le champ où le lecteur recopie son estimation, ``None`` sans champ.
+    recopie: str | None
 
 
 def _departs_du_portage(requetes: list[dict], droit: str | None = None,
@@ -148,7 +149,7 @@ def _departs_du_portage(requetes: list[dict], droit: str | None = None,
     contrefactuel ``droit`` s'il en nomme un (``tests/js/comparer-estimation.mjs``).
     Vides où le bloc se tait : une saisie par la pension, des pensions que la
     saisie date elle-même, un départ d'une année passée, une carrière que la
-    saisie ou le modèle refusent à l'un des âges."""
+    saisie ou le modèle refusent au départ déclaré."""
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
     with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8",
@@ -251,23 +252,49 @@ def _ecarts(obtenu, attendu, chemin: str, ecarts: list[str]) -> None:
         ecarts.append(f"{chemin} : echeancier={attendu} pilote={obtenu}")
 
 
+def _coefficient(detail: str, taux_plein: float) -> float:
+    """La part du taux plein que le détail d'une pension dit : son taux, en
+    annuités ; son coefficient d'anticipation, en points."""
+    taux = re.search(r"× taux ([\d.]+)%", detail)
+    if taux is not None:
+        return float(taux.group(1)) / taux_plein
+    anticipation = re.search(r"coefficient d'anticipation ([\d.]+)", detail)
+    return 1.0 if anticipation is None else float(anticipation.group(1))
+
+
+def _minorees(saisies, requete: dict, age: float, droit: str | None = None) -> set[str]:
+    """Les régimes qui servent leur pension avec une décote, ou un coefficient
+    d'anticipation, à qui part à `age`."""
+    simulateur = saisies.simulateur(_parametres(saisies, requete, droit))
+    pensions = simulateur.echeancier(
+        saisies.carriere(_au_depart(requete, age))).au_depart.pensions_par_regime
+    return {pension.regime for pension in pensions if _coefficient(
+        pension.detail, 75.0 if pension.regime == "fonction_publique_etat" else 50.0) < 1.0}
+
+
 @pytest.mark.parametrize("droit", DROITS)
 def test_chaque_depart_est_a_l_age_que_le_droit_oppose_a_sa_carriere(saisies, droit):
-    """Le pilote du portage date chaque départ au point fixe de sa règle : l'âge
-    que l'étape « ouvrir le droit » oppose à la carrière que le
-    portage bâtit à cet âge — au plus tôt, au taux plein, au taux plein
-    automatique — est l'âge du départ, et les âges que le départ réunit, la
-    page les confondant, y sont déjà atteints. Sous le droit qui s'applique et
-    sous les deux droits contrefactuels."""
+    """Le pilote du portage date l'ouverture et le taux plein automatique au
+    point fixe de leur règle : l'âge que l'étape « ouvrir le droit » oppose à la
+    carrière que le portage bâtit à cet âge est l'âge du départ. Le taux plein
+    est le premier mois dont aucune pension n'est minorée. Les âges que le
+    départ réunit, la page les confondant, y sont déjà atteints. Sous le droit
+    qui s'applique et sous les deux droits contrefactuels."""
     for nom, requete in REQUETES.items():
         actuel = saisies.simulateur(_parametres(saisies, requete, droit)).scenario_actuel
         for depart in _departs(nom, droit):
             carriere = saisies.carriere(_au_depart(requete, depart.age))
             premier, *reunis = depart.quoi
-            assert REGLES[premier](actuel, carriere) == pytest.approx(
-                depart.age, abs=1e-9), (nom, premier)
+            if "taux_plein" in depart.quoi:
+                assert not _minorees(saisies, requete, depart.age, droit), nom
+            if premier == "taux_plein":
+                assert _minorees(saisies, requete, depart.age - 1 / 12, droit), nom
+            else:
+                assert REGLES[premier](actuel, carriere) == pytest.approx(
+                    depart.age, abs=1e-9), (nom, premier)
             for quoi in reunis:
-                assert REGLES[quoi](actuel, carriere) <= depart.age + 1e-9, (nom, quoi)
+                assert quoi == "taux_plein" or REGLES[quoi](
+                    actuel, carriere) <= depart.age + 1e-9, (nom, quoi)
 
 
 @pytest.mark.parametrize("droit", DROITS)
@@ -285,7 +312,8 @@ def test_chaque_depart_est_la_liquidation_que_l_echeancier_simule_de_sa_carriere
     ecarts: list[str] = []
     for nom, requete in REQUETES.items():
         for rang, depart in enumerate(_departs(nom, droit)):
-            obtenu = {cle: valeur for cle, valeur in asdict(depart).items() if cle != "quoi"}
+            obtenu = {cle: valeur for cle, valeur in asdict(depart).items()
+                      if cle not in ("quoi", "par_regime", "recopie")}
             _ecarts(obtenu, _liquidation_de_l_echeancier(saisies, requete, depart, droit),
                     f"{nom}[{rang}]", ecarts)
     assert not ecarts, f"{len(ecarts)} écarts :\n" + "\n".join(ecarts[:20])
@@ -408,18 +436,22 @@ def test_une_carriere_longue_arretee_avec_un_trimestre_de_trop_y_descend_aussi()
     assert 58.0 < age < 59.0
 
 
-def test_un_depart_que_la_saisie_refuse_ne_tait_pas_l_estimation():
-    """La saisie refuse un départ qui précède l'un de ses métiers. Chercher un
-    départ plus précoce que l'âge légal ne fait pas taire le bloc d'une
-    carrière qui n'en a pas : celle des trois âges, salariée cadre à compter de
-    septembre 2031, six mois avant son âge légal, garde ses trois départs, aux
-    mêmes âges et avec les mêmes trimestres — passer cadre ne change ni le
-    régime de base ni la durée validée."""
-    cadre = {**REQUETES["trois_ages"], "metier2_debut": "2031-09",
+@pytest.mark.parametrize("passage", ["2031-09", "2032-09"], ids=["avant", "apres"])
+def test_un_metier_pris_apres_un_depart_n_en_est_pas(passage):
+    """Partir à un âge, c'est ne pas avoir pris les métiers d'après. Salariée
+    cadre à compter de septembre 2031, ou de 2032, avant ou après son âge légal,
+    celle des trois âges garde ses trois départs, aux mêmes âges et avec les
+    mêmes trimestres — passer cadre ne change ni le régime de base ni la durée
+    validée —, et, à l'âge légal que le métier suit, la même pension. La saisie
+    refusant un départ avant un métier, la recherche d'un départ plus précoce,
+    puis l'âge légal lui-même, faisaient taire le bloc."""
+    cadre = {**REQUETES["trois_ages"], "liquidation": "2035-05", "metier2_debut": passage,
              "metier2_statut": "salarie_prive_cadre"}
-    dits, attendus = _departs_dits([cadre, REQUETES["trois_ages"]])
-    assert len(attendus) == 3
-    assert dits == attendus
+    departs, reference = _departs_du_portage([cadre, REQUETES["trois_ages"]])
+    assert len(reference) == 3
+    assert [(d.quoi, d.age, d.trimestres, d.trimestres_requis) for d in departs] == [
+        (d.quoi, d.age, d.trimestres, d.trimestres_requis) for d in reference]
+    assert (departs[0].total == pytest.approx(reference[0].total)) == (passage == "2032-09")
 
 
 def test_la_carriere_longue_part_au_taux_plein_avant_l_age_legal():
@@ -443,11 +475,11 @@ def test_un_depart_anticipe_se_dit_par_ce_qui_l_ouvre(page):
         assert f"{mot}, taux plein" in _bloc(page("/simuler", **REQUETES[nom])), nom
 
 
-@pytest.mark.parametrize("nom", ["parti", "par_pension", "radiation", "metier_tardif"])
+@pytest.mark.parametrize("nom", ["parti", "par_pension", "radiation"])
 def test_sans_depart_a_choisir_le_bloc_se_tait(page, nom):
-    """Qui est parti, qui saisit sa pension, dont la saisie date elle-même un
-    départ, ou dont la carrière ne se bâtit pas à l'un des âges : rien à
-    chiffrer, et la page calcule comme avant, sans le bloc ni un refus."""
+    """Qui est parti, qui saisit sa pension, ou dont la saisie date elle-même un
+    départ : rien à chiffrer, et la page calcule comme avant, sans le bloc ni un
+    refus."""
     assert _departs(nom) == ()
     corps = page("/simuler", **REQUETES[nom])
     assert '<h2 id="estimation-officielle"' not in corps
@@ -663,3 +695,433 @@ def test_les_departs_sous_trois_etats_du_droit(page):
         "Le droit qui s'applique", "La loi de 2023, sans la suspension",
         "Le droit du 31 août 2023"]
     assert "Avec ou sans la réforme de 2023" not in page("/simuler", **REQUETES["parti"])
+
+
+#: Des carrières qui mêlent des régimes dont les âges diffèrent : un agent de
+#: conduite de la SNCF, entré à vingt-deux ans, devenu libéral à trente-cinq, né
+#: en 1975, puis né en 1968 ; un militaire du rang devenu libéral à quarante ans.
+CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf", "debut": "1997-06",
+              "metier2_debut": "2010-06", "metier2_statut": "profession_liberale",
+              "liquidation": "2039-06"}
+CONDUCTEUR_DE_1968 = {**CONDUCTEUR, "naissance": "1968-05-15", "debut": "1990-06",
+                      "metier2_debut": "2003-06", "liquidation": "2032-06"}
+MILITAIRE = {**CONDUCTEUR, "naissance": "1980-05-15", "statut": "militaire",
+             "debut": "2002-06", "metier2_debut": "2020-06", "liquidation": "2044-06"}
+
+
+def _par_regime(requete: dict) -> list[tuple]:
+    """Chaque départ d'une carrière mixte : son âge, son mois, et ce que chaque
+    régime y atteint."""
+    departs, = _departs_du_portage([requete])
+    return [(pytest.approx(depart.age), depart.date,
+             [("+".join(un["regimes"]), *un["quoi"]) for un in depart.par_regime])
+            for depart in departs]
+
+
+def test_chaque_regime_d_une_carriere_mixte_a_ses_ages():
+    """L'estimation donne « le montant de chacune des pensions » à l'âge légal,
+    « à l'âge atteint à la date prévisible à laquelle la pension pourrait être
+    liquidée, selon les régimes, au taux plein », puis à l'âge du 1° de
+    L. 351-8 ; pour les régimes spéciaux, à leur âge d'ouverture, à l'âge
+    « selon les régimes » sans coefficient d'abattement (code de la sécurité
+    sociale, D. 161-2-1-7, 1° et 2°). Né en mai 1975, l'agent de conduite de la
+    SNCF ouvre son droit à 52 ans et 9 mois, et sa décote s'annule à 57 ans
+    (décrets n° 2008-639 et n° 2023-967, table ``sncf_conduite_2023``) ; la
+    CNAVPL ouvre le sien à 64 ans (L. 643-3, I, et D. 161-2-1-9), donne le taux
+    plein aux 172 trimestres de L. 161-17-3, et sans eux à 67 ans (L. 351-8,
+    1°). Entré en juin 1997, il en a deux et un tiers cette année-là, puis quatre
+    par an : à la fin de 2039, 170 et un tiers, et les deux premiers de 2040 au
+    1er juillet, à 65 ans et 1 mois. Le plus précoce des deux régimes tenait lieu
+    de tous :
+    l'estimation s'arrêtait à 57 ans, avant que la pension de libéral ne
+    s'ouvre."""
+    assert _par_regime(CONDUCTEUR) == [
+        (52.75, "2028-03", [("sncf", "legal")]),
+        (57.0, "2032-06", [("sncf", "taux_plein", "automatique")]),
+        (64.0, "2039-06", [("cnavpl", "legal")]),
+        (65 + 1 / 12, "2040-07", [("cnavpl", "taux_plein")]),
+        (67.0, "2042-06", [("cnavpl", "automatique")])]
+    departs, = _departs_du_portage([CONDUCTEUR])
+    assert [depart.par_regime[0]["trimestres_requis"] for depart in departs] == [
+        170, 170, 172, 172, 172]
+    assert [depart.trimestres for depart in departs] == [122, 139, 167, 172, 179]
+
+
+def test_la_carriere_longue_ouvre_un_regime_sans_ouvrir_l_autre():
+    """Le même agent de conduite, entré à vingt ans : ses six trimestres d'avant
+    la fin de ses vingt et un ans en demandent cinq, et la carrière longue ouvre
+    le droit à 63 ans à qui réunit la durée requise en trimestres cotisés
+    (L. 351-1-1, D. 351-1-1, L. 643-3, II). Deux et un tiers en 1995, quatre par
+    an ensuite : 170 et un tiers à la fin de 2037, 172 et un tiers au 1er juillet
+    2038, à 63 ans et 1 mois. La SNCF, elle, ouvre à ses âges."""
+    assert _par_regime({**CONDUCTEUR, "debut": "1995-06"}) == [
+        (52.75, "2028-03", [("sncf", "legal")]),
+        (57.0, "2032-06", [("sncf", "taux_plein", "automatique")]),
+        (63 + 1 / 12, "2038-07", [("cnavpl", "legal", "taux_plein")]),
+        (67.0, "2042-06", [("cnavpl", "automatique")])]
+    departs, = _departs_du_portage([{**CONDUCTEUR, "debut": "1995-06"}])
+    assert [depart.par_regime[0]["motif_ouverture"] for depart in departs] == [
+        "age_legal", "age_legal", "carriere_longue", "age_legal"]
+
+
+def test_un_regime_dont_les_ages_sont_passes_ne_tait_pas_les_autres():
+    """L'agent de conduite né en mai 1968 a passé ses deux âges, 50 ans et
+    8 mois et 55 ans et 8 mois (même table) ; le militaire du rang touche sa
+    pension depuis qu'il a quitté l'armée à quarante ans, après dix-sept ans de
+    services (L. 24, II, du code des pensions). Il leur reste ceux de la CNAVPL :
+    63 ans et 9 mois pour le premier, 64 ans pour le second (L. 161-17-2 du code
+    de la sécurité sociale, après la suspension de la loi n° 2025-1403), et
+    67 ans. Le premier, entré en juin 1990, a 170 trimestres et un tiers à la fin
+    de 2032, et les 172 requis au 1er juillet 2033 ; le second les a déjà, avec
+    la bonification du cinquième (L. 12, i). Le bloc restait vide."""
+    assert _par_regime(CONDUCTEUR_DE_1968) == [
+        (63.75, "2032-03", [("cnavpl", "legal")]),
+        (65 + 1 / 12, "2033-07", [("cnavpl", "taux_plein")]),
+        (67.0, "2035-06", [("cnavpl", "automatique")])]
+    assert _par_regime(MILITAIRE) == [
+        (64.0, "2044-06", [("cnavpl", "legal", "taux_plein")]),
+        (67.0, "2047-06", [("cnavpl", "automatique")])]
+
+
+def test_des_regimes_qui_ont_les_memes_ages_font_les_memes_departs():
+    """Salarié du privé puis libéral : l'âge légal, la durée requise et l'âge
+    du 1° de L. 351-8 sont les mêmes au régime général et à la CNAVPL
+    (L. 643-3, I). Les départs sont ceux d'une carrière d'un seul régime, et
+    aucun n'est à nommer."""
+    departs, = _departs_du_portage([{
+        **REQUETES["trois_ages"], "metier2_debut": "2010-01",
+        "metier2_statut": "profession_liberale"}])
+    assert [(depart.quoi, depart.age, depart.par_regime) for depart in departs] == [
+        (depart.quoi, depart.age, None) for depart in _departs("trois_ages")]
+
+
+def test_un_metier_repris_apres_l_age_d_un_regime_ne_le_cache_pas():
+    """Le même agent de conduite, sans activité de 2010 à 2030, s'installe en
+    janvier 2031, à 55 ans et 7 mois : à 52 ans et 9 mois, il n'a que sa pension
+    de la SNCF, celle de qui ne s'installerait jamais. La saisie refusant un
+    départ avant un métier, l'âge et la pension manquaient. Il a trop peu de
+    trimestres pour avoir le taux plein de la CNAVPL avant 67 ans."""
+    arrete = {**CONDUCTEUR, "interruptions": "2010:2030:sans_activite"}
+    installe = {**arrete, "metier2_debut": "2031-01"}
+    assert _par_regime(installe) == [
+        (52.75, "2028-03", [("sncf", "legal")]),
+        (57.0, "2032-06", [("sncf", "taux_plein", "automatique")]),
+        (64.0, "2039-06", [("cnavpl", "legal")]),
+        (67.0, "2042-06", [("cnavpl", "taux_plein", "automatique")])]
+    seul = {nom: valeur for nom, valeur in arrete.items() if not nom.startswith("metier2")}
+    (premier, *_), (attendu, *_) = _departs_du_portage([installe, seul])
+    assert premier.total == pytest.approx(attendu.total)
+
+
+@pytest.mark.parametrize("sortie, attendu", [
+    # Vingt ans de services : les dix trimestres de plus y sont.
+    ("2032-06", (42.0, "2032-06", [("fonction_publique_etat", "legal", "taux_plein")])),
+    # Dix-neuf ans : il en manque deux.
+    ("2031-06", (41.0, "2031-06", [("fonction_publique_etat", "legal")])),
+])
+def test_la_pension_militaire_a_venir_se_dit_a_la_sortie_de_l_armee(sortie, attendu):
+    """La pension militaire de qui a dix-sept ans de services est servie dès
+    qu'il quitte l'armée (L. 24, II, 2°, du code des pensions), entière dix
+    trimestres plus tard (L. 14, II). Né en mai 1990, engagé en juin 2012, il
+    s'installe en juin. L'estimation taisait cet âge, que la saisie refusait."""
+    requete = {**MILITAIRE, "naissance": "1990-05-15", "debut": "2012-06",
+               "metier2_debut": sortie, "liquidation": "2054-06"}
+    assert _par_regime(requete) == [
+        attendu,
+        (64.0, "2054-06", [("cnavpl", "legal", "taux_plein")]),
+        (67.0, "2057-06", [("cnavpl", "automatique")])]
+
+
+def test_un_age_que_la_saisie_refuse_n_ote_que_lui():
+    """Né en mai 1980, engagé à vingt ans et jamais parti, le militaire du rang
+    a ses dix-sept ans de services à trente-sept ans (L. 24, II, 2°, du code des
+    pensions) et sa pension entière dix trimestres plus tard (L. 14, II), l'un
+    et l'autre avant quarante ans, le premier départ que la saisie accepte.
+    Reste sa limite d'âge, cinquante-huit ans. L'âge refusé vidait tout le
+    bloc."""
+    militaire = {"naissance": "1980-05-15", "statut": "militaire", "debut": "2000-06"}
+    assert [(depart.age, depart.date, depart.quoi) for depart in _departs_du_portage(
+        [{**militaire, "liquidation": "2044-06"}])[0]] == [
+            (58.0, "2038-06", ("automatique",))]
+
+
+def test_la_pension_militaire_part_au_plus_tard_de_la_limite_d_age():
+    """Le même déclare l'armée jusqu'à soixante ans, puis un emploi salarié :
+    il en est radié à cinquante-huit ans, et sa pension part de là, entière, non
+    de la fin déclarée de ses services (L. 4139-16 du code de la défense ;
+    L. 24, II, 2°, et L. 14 bis, 4°, du code des pensions)."""
+    assert _par_regime({
+        "naissance": "1980-05-15", "statut": "militaire", "debut": "2000-06",
+        "metier2_debut": "2040-06", "metier2_statut": "salarie_prive_non_cadre",
+        "liquidation": "2047-06"}) == [
+        (58.0, "2038-06", [("fonction_publique_etat", "legal", "taux_plein")]),
+        (64.0, "2044-06", [("regime_general", "legal", "taux_plein")]),
+        (67.0, "2047-06", [("regime_general", "automatique")])]
+
+
+def test_le_militaire_n_a_pas_d_age_apres_sa_limite_d_age():
+    """La limite d'âge met le militaire à la retraite, à cinquante-huit ans pour
+    celui du rang (L. 4139-16 du code de la défense, au grade que présume la
+    fiche ``limite_age_militaires``) : c'est le dernier des âges que l'estimation
+    donne à un régime spécial (D. 161-2-1-7, 2°, du code de la sécurité
+    sociale), et celui où sa décote s'annule (L. 14 bis, 4°, du code des
+    pensions). Libéral, puis engagé en janvier 2015, il a dix-sept ans de
+    services à la fin de 2031 (L. 24, II). Parti après cinquante-deux ans, il a
+    la décote des civils (L. 14, II), que seules la limite d'âge ou la durée
+    requise annulent. Ses services s'arrêtent là : deux trimestres en 2002, 48
+    de 2003 à 2014, 92 de 2015 à 2037, quatre en 2038, que la carrière compte
+    entière, et dix-neuf pour le cinquième de ses vingt-trois ans et demi
+    d'armée (L. 12, i) n'en font que 165, et la CNAVPL attend 67 ans.
+    L'estimation comptait des services jusqu'à 64 ans, et l'y disait au taux plein."""
+    assert _par_regime({
+        "naissance": "1980-05-15", "statut": "profession_liberale", "debut": "2002-06",
+        "metier2_debut": "2015-01", "metier2_statut": "militaire",
+        "liquidation": "2044-06"}) == [
+        (51 + 7 / 12, "2032-01", [("fonction_publique_etat", "legal")]),
+        (58.0, "2038-06", [("fonction_publique_etat", "taux_plein", "automatique")]),
+        (64.0, "2044-06", [("cnavpl", "legal")]),
+        (67.0, "2047-06", [("cnavpl", "taux_plein", "automatique")])]
+
+
+def test_un_navigant_n_a_le_taux_plein_qu_a_ses_trente_annuites_ou_a_soixante_ans():
+    """« La pension est dite à taux plein si l'affilié justifie […] d'au moins
+    trente annuités », celles de la caisse seule, et chacune qui manque en
+    retire 5 % (R. 6527-22 du code des transports) ; à soixante ans, « il n'est
+    pas appliqué de décote » (R. 6527-23, L. 6521-4). Le salarié devenu navigant
+    en janvier 2015 a ses vingt annuités, qui ouvrent le droit après cinquante
+    ans (R. 6527-21), en janvier 2035, et n'en aura trente qu'en 2045 : à 54 ans
+    et 7 mois, sa pension est de moitié, et l'estimation la disait au taux
+    plein, sur les trimestres de tous ses régimes. Au régime général, 169 de ses
+    172 trimestres à 64 ans, et les trois derniers à la fin de 2044."""
+    navigant = "crpnpac+crpnpac_tranche_2"
+    assert _par_regime({
+        "naissance": "1980-05-15", "statut": "salarie_prive_non_cadre", "debut": "2002-06",
+        "metier2_debut": "2015-01", "metier2_statut": "personnel_navigant",
+        "liquidation": "2044-06"}) == [
+        (54 + 7 / 12, "2035-01", [(navigant, "legal")]),
+        (60.0, "2040-06", [(navigant, "taux_plein", "automatique")]),
+        (64.0, "2044-06", [("regime_general", "legal")]),
+        (64 + 7 / 12, "2045-01", [("regime_general", "taux_plein")]),
+        (67.0, "2047-06", [("regime_general", "automatique")])]
+
+
+def test_une_duree_de_services_ouvre_le_droit_le_mois_ou_elle_est_reunie():
+    """L'agent hospitalier de la catégorie active part dès dix-sept ans de
+    services actifs, après 59 ans (décret n° 2003-1306, article 25, I, 1°).
+    Entré en janvier 2023, à 42 ans, il les a à la fin de 2039, et sa pension
+    s'ouvre au 1er janvier 2040, à 59 ans et 7 mois ; sa décote s'annule à 62 ans
+    (L. 14 bis, 2°, du code des pensions). Deux trimestres en 2002, quatre par
+    an ensuite : les 172 de la CNAVPL sont réunis au 1er juillet 2045, à 65 ans
+    et 1 mois. La recherche descendait d'un an en un an, et s'arrêtait à 60 ans."""
+    assert _par_regime({
+        "naissance": "1980-05-15", "statut": "profession_liberale", "debut": "2002-06",
+        "metier2_debut": "2023-01",
+        "metier2_statut": "fonctionnaire_territorial_hospitalier_actif",
+        "liquidation": "2044-06"}) == [
+        (59 + 7 / 12, "2040-01", [("cnracl", "legal")]),
+        (62.0, "2042-06", [("cnracl", "taux_plein", "automatique")]),
+        (64.0, "2044-06", [("cnavpl", "legal")]),
+        (65 + 1 / 12, "2045-07", [("cnavpl", "taux_plein")]),
+        (67.0, "2047-06", [("cnavpl", "automatique")])]
+
+
+def test_l_age_cherche_mois_par_mois_ouvre_le_depart_qu_il_date():
+    """Aide-soignant depuis ses quarante-six ans, l'ancien salarié né en mai 1964
+    part à sa limite d'âge, soixante-deux ans (L. 24, I, 6°, du code des pensions).
+    La recherche descend de mois en mois : au bout de douze soustractions elle
+    datait 61,99999999999998, et le moteur disait non ouvert le départ qu'elle
+    annonçait."""
+    departs, = _departs_du_portage([{
+        "naissance": "1964-05-15", "statut": "salarie_prive_non_cadre", "debut": "30",
+        "metier2_debut": "46", "metier2_statut": "aide_soignant", "liquidation": "64"}])
+    assert (departs[0].age, departs[0].date, departs[0].motif_ouverture) == (
+        62.0, "2026-06", "age_legal")
+
+
+def test_les_services_d_un_metier_pris_en_cours_d_annee_courent_de_son_mois():
+    """Aide-soignant depuis juin 2018, l'ancien salarié né en mai 1975 a ses
+    dix-sept ans de services actifs à la fin de mai 2035, et part à soixante ans
+    (décret n° 2003-1306, article 25, I, 1°). L'année du changement va entière
+    au métier qui en occupe le plus de mois : les services s'y comptaient depuis
+    janvier 2018, et l'estimation, au mois près, le disait parti à 59 ans et
+    7 mois."""
+    premier, *_ = _par_regime({
+        "naissance": "1975-05-15", "statut": "salarie_prive_non_cadre", "debut": "1997-06",
+        "metier2_debut": "2018-06", "metier2_statut": "aide_soignant",
+        "liquidation": "2039-06"})
+    assert premier == (60.0, "2035-06", [("cnracl", "legal")])
+
+
+def test_l_ancien_militaire_fonctionnaire_de_l_etat_part_comme_un_civil():
+    """Dix-huit ans d'armée, puis l'État : une pension unique, acquise au
+    titre de l'emploi civil (L. 77 du code des pensions), à 64 ans (L. 24, I, 1°).
+    Quarante-deux ans de services, 168 trimestres, et la bonification du
+    cinquième (L. 12, i) passent les 172 requis. L'estimation la disait au taux
+    plein à 58 ans, sur les services militaires."""
+    departs, = _departs_du_portage([{**MILITAIRE, "metier2_statut": "fonctionnaire_etat"}])
+    assert [(depart.age, depart.date, *depart.quoi) for depart in departs] == [
+        (64.0, "2044-06", "legal", "taux_plein"), (67.0, "2047-06", "automatique")]
+
+
+@pytest.mark.parametrize("statut, age, mois", [
+    ("policier", 57.0, "2037-06"), ("icna", 59.0, "2039-06"),
+    ("fonctionnaire_territorial_hospitalier_actif", 62.0, "2042-06")])
+def test_la_limite_d_age_ouvre_un_age_au_taux_plein(statut, age, mois):
+    """Embauché à cinquante ans, l'agent d'un emploi classé atteint sa limite
+    d'âge avant ses dix-sept ans de services actifs : elle ouvre sa pension
+    (L. 24, I, 6°, du code des pensions) et annule sa décote (L. 14 bis, 4° et
+    6°). L'estimation lui disait 64 ans, puis 67."""
+    premier, *suivants = _par_regime({
+        "naissance": "1980-05-15", "statut": "salarie_prive_non_cadre", "debut": "2002-06",
+        "metier2_debut": "2030-06", "metier2_statut": statut, "liquidation": "2044-06"})
+    regime = "cnracl" if statut.startswith("fonctionnaire") else "fonction_publique_etat"
+    assert premier == (age, mois, [(regime, "legal", "taux_plein", "automatique")])
+    assert {code for _, _, regimes in suivants for code, *_ in regimes} == {"regime_general"}
+
+
+@pytest.mark.parametrize("requete, attendus", [
+    # L'officier part dès vingt-sept ans de services, et avant cinquante-deux
+    # ans sa décote ne lui compte que les trimestres qui manquent à cette durée
+    # augmentée de dix (L. 24, II, et L. 14, II, du code des pensions). Entré en
+    # janvier 2002, il a les uns à la fin de 2028, les autres à celle de juin
+    # 2031. La limite de son grade est présumée à cinquante-neuf ans.
+    ({"naissance": "1980-05-15", "statut": "militaire_officier", "debut": "2002-01",
+      "liquidation": "2039-06"},
+     [(48 + 7 / 12, "2029-01", "legal"), (51 + 1 / 12, "2031-07", "taux_plein"),
+      (59.0, "2039-06", "automatique")]),
+    # L'exploitant cotise par année civile, selon sa situation au premier jour,
+    # et pour l'année entière où il cesse (L. 731-10-1 du code rural) : installé
+    # en juin 2002, il commence en 2003, et sa quarante-troisième année lui donne
+    # les 172 trimestres requis dès qu'il l'entame : en exercice au 1er janvier
+    # 2045, il part le 1er février.
+    ({"naissance": "1980-05-15", "statut": "exploitant_agricole", "debut": "2002-06",
+      "liquidation": "2044-06"},
+     [(64.0, "2044-06", "legal"), (64 + 8 / 12, "2045-02", "taux_plein"),
+      (67.0, "2047-06", "automatique")]),
+    # Le marin part dès cinquante ans et vingt-cinq ans de services, mais « le
+    # maximum des annuités liquidables » est de vingt-cinq avant cinquante-cinq
+    # ans (R. 2 et R. 13 de son code) : ce n'est qu'à cet âge que toutes les
+    # siennes comptent.
+    ({"naissance": "1980-05-15", "statut": "marin", "debut": "2002-06",
+      "liquidation": "2035-06"},
+     [(50.0, "2030-06", "legal"), (55.0, "2035-06", "taux_plein", "automatique")]),
+    # Le salarié d'une banque dont le régime est intégré au régime général : la
+    # pension du régime général ne s'ouvre qu'à l'âge légal de sa génération,
+    # 63 ans et 9 mois, non aux soixante ans de l'ancien régime. Quatre
+    # trimestres en 1990, 168 à la fin de 2031, 172 un an plus tard.
+    ({"naissance": "1968-05-15", "statut": "salarie_regime_professionnel_integre",
+      "debut": "1990-06", "liquidation": "2032-06"},
+     [(63.75, "2032-03", "legal"), (64 + 7 / 12, "2033-01", "taux_plein"),
+      (67.0, "2035-06", "automatique")])],
+    ids=["officier", "exploitant", "marin", "banque_integree"])
+def test_le_taux_plein_est_la_premiere_pension_entiere(requete, attendus):
+    """L'âge « au taux plein ou sans coefficient d'abattement » (D. 161-2-1-7,
+    1°, b) se lit sur la pension qu'il donne, régime par régime et à ses propres
+    règles de décote, non sur une durée tous régimes qui les ignore."""
+    departs, = _departs_du_portage([requete])
+    assert [(depart.age, depart.date, *depart.quoi) for depart in departs] == [
+        (pytest.approx(age), date, *quoi) for age, date, *quoi in attendus]
+
+
+def test_un_liberal_a_une_duree_requise(page):
+    """La CNAVPL oppose « la durée d'assurance fixée en application du deuxième
+    alinéa de l'article L. 351-1 » (L. 643-3, I), 172 trimestres pour la
+    génération 1980 (L. 161-17-3) : une carrière sans régime en annuités
+    disait « pour 0 requis », dans l'estimation comme dans la note des périodes
+    hors de France."""
+    liberal = {"naissance": "1980-05-15", "statut": "profession_liberale", "debut": "2005-01"}
+    departs, = _departs_du_portage([liberal])
+    assert {depart.trimestres_requis for depart in departs} == {172}
+    corps = page("/simuler", **liberal, etranger1_pays="ES", etranger1_debut="2002-01",
+                 etranger1_fin="2005-01")
+    note = " ".join(corps[corps.index("Vos périodes hors de France comptent"):][:700].split())
+    assert "trimestres en tout, pour 172 requis" in note
+
+
+@pytest.mark.parametrize("regime, taux_plein, metiers", [
+    # Un fonctionnaire de l'État, d'un seul régime : ses services au jour.
+    ("fonction_publique_etat", 75.0, {"statut": "fonctionnaire_etat", "debut": "2002-06"}),
+    # Un militaire devenu libéral, arrêté trois ans : sa bonification.
+    ("cnavpl", None, {
+        "statut": "militaire", "debut": "2002-06", "metier2_debut": "2020-06",
+        "metier2_statut": "profession_liberale", "interruptions": "2021:2023:sans_activite"}),
+    # Un agent de la SNCF devenu salarié : son régime est plein depuis longtemps.
+    ("regime_general", 50.0, {
+        "statut": "agent_sncf", "debut": "2002-12", "metier2_debut": "2020-06",
+        "metier2_statut": "salarie_prive_non_cadre"})])
+def test_le_taux_plein_d_un_regime_est_l_age_ou_sa_pension_est_entiere(
+        saisies, regime, taux_plein, metiers):
+    """À l'âge du taux plein d'un régime, la pension qu'il sert n'a pas de
+    coefficient, et un mois plus tôt elle en a un, d'un seul trimestre
+    manquant : 1,25 %. Le pilote lisait les trimestres bruts de la carrière,
+    sans la bonification du militaire (L. 12, i, du code des pensions) ni les
+    services comptés au jour (L. 14, I), et datait le taux plein après lui."""
+    requete = {"naissance": "1980-05-15", "liquidation": "2044-06", **metiers}
+    departs, = _departs_du_portage([requete])
+    plein, = (depart for depart in departs if any(
+        "taux_plein" in un["quoi"] and regime in un["regimes"]
+        for un in depart.par_regime or [{"quoi": depart.quoi, "regimes": [regime]}]))
+    assert 64.0 < plein.age < 67.0
+    simulateur = saisies.simulateur(requete)
+
+    def coefficient(age: float) -> float:
+        pensions = simulateur.echeancier(
+            saisies.carriere(_au_depart(requete, age))).au_depart.pensions_par_regime
+        detail, = (pension.detail for pension in pensions if pension.regime == regime)
+        return _coefficient(detail, taux_plein)
+
+    # Le détail arrondit le taux au millième : 74,063 % pour 74,0625 %.
+    assert coefficient(plein.age) == 1.0
+    assert coefficient(plein.age - 1 / 12) == pytest.approx(0.9875, abs=1e-5)
+
+
+def _textes(cellules: list[str]) -> list[str]:
+    return [re.sub(r"[ \xa0\s]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cellule))).strip()
+            for cellule in cellules]
+
+
+def test_la_page_nomme_le_regime_de_chaque_age(page):
+    """Chaque rangée d'une carrière mixte dit quel régime y atteint quoi, et la
+    durée qu'il oppose ; la page prévient que le total compte aussi les
+    pensions qui ne commencent que plus tard. Une estimation recopiée ne va
+    qu'à une rangée : la première ouverture, le départ où toutes les pensions
+    sont entières, le dernier âge. Rien n'est nommé quand les régimes ont les
+    mêmes âges."""
+    corps = page("/simuler", **CONDUCTEUR)
+    bloc = _bloc(corps)
+    rangees = re.findall(r'<tr><th[^>]*scope="row">(.*?)</th>(.*?)</tr>', bloc)
+    tetes = _textes([tete for tete, _ in rangees])
+    assert [tete.split(", ", 1)[1] for tete in tetes] == [
+        "SNCF : âge légal, avec décote, 122 trimestres pour 170 requis",
+        "SNCF : taux plein automatique, 139 trimestres pour 170 requis",
+        "Libéraux : âge légal, avec décote, 167 trimestres pour 172 requis",
+        "Libéraux : taux plein, 172 trimestres pour 172 requis",
+        "Libéraux : taux plein automatique, 179 trimestres pour 172 requis"]
+    champs = re.findall(r'<input[^>]*name="(estimation_[^"]*)"', bloc)
+    assert champs == ["estimation_legal", "estimation_taux_plein", "estimation_automatique"]
+    assert ["<input" in cellules for _, cellules in rangees] == [True, False, False, True, True]
+    assert "Vos régimes n'ont pas tous les mêmes âges" in _textes([corps])[0]
+    seul = page("/simuler", **REQUETES["trois_ages"])
+    assert "Vos régimes n'ont pas tous les mêmes âges" not in _textes([seul])[0]
+    assert "SNCF" not in _bloc(seul)
+
+
+def test_les_autres_tableaux_vont_jusqu_au_taux_plein_de_tous_les_regimes(page):
+    """« Partir plus tôt ou plus tard » va de la première ouverture, 52 ans et
+    9 mois, au dernier taux plein automatique, 67 ans ; « Avec ou sans la
+    réforme de 2023 » lit au taux plein l'âge où toutes les pensions sont
+    entières, comme le texte qui n'en demande qu'un : « la date à laquelle
+    elles peuvent faire liquider au taux plein l'ensemble des pensions
+    auxquelles elles peuvent prétendre » (décret n° 98-1024, article 3)."""
+    corps = page("/simuler", **CONDUCTEUR)
+    premier = _ages_de_depart(corps)
+    rangees = _textes(re.findall(r'<tr><th[^>]*scope="row">(.*?)</th>',
+                                 premier[:premier.index("</table>")]))
+    assert rangees[0].startswith("52 ans et 9 mois") and rangees[-1].startswith("67 ans")
+    reforme = _avec_ou_sans(corps)
+    cellules = _textes(re.findall(r"<td[^>]*>(.*?)</td>", reforme))
+    assert cellules[0].startswith("52 ans et 9 mois")
+    assert cellules[2].startswith("65 ans et 1 mois") and cellules[4] == "172 trimestres"
+    assert "au taux plein de toutes vos pensions" in " ".join(reforme.split())
+    assert "de toutes vos pensions" not in _avec_ou_sans(page(
+        "/simuler", **REQUETES["trois_ages"]))

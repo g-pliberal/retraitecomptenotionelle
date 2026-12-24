@@ -259,6 +259,13 @@ export class AnneeCarriere {
     //: 21 décembre 1985). Seul le scénario 1 la marque, sur sa propre copie de
     //: la carrière (`coordonner.retablir`). Voir carriere.py.
     accessoire_d_un_regime_special = false,
+    //: LES MOIS DE CHAQUE STATUT l'année où un métier succède à un autre, et
+    //: celle où une limite d'âge arrête les services (`limite_age.radier`) :
+    //: `[statut, premier mois, nombre de mois]`, dans l'ordre ; vide ailleurs.
+    //: La ligne va entière à celui qui en occupe le plus (`lignesDuParcours`) ;
+    //: les services que le droit oppose se comptent au mois
+    //: (`Carriere.tranchesDeService`).
+    mois_des_statuts = [],
     //: L'ANNÉE MAINTENUE À SON RÉGIME FERMÉ : la liquidation fictive qui chiffre
     //: les droits acquis au régime avant sa fin la garde à lui, au lieu de la
     //: rétablir au droit commun (`liquidation.prestationDuRegimeFerme`). Seul le
@@ -274,7 +281,7 @@ export class AnneeCarriere {
       reputes_cotises_nature,
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, jours_de_services, micro, forfait_conjoint,
-      cumulee, accessoire_d_un_regime_special, au_regime_ferme,
+      cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
     });
   }
 
@@ -300,6 +307,18 @@ export class AnneeCarriere {
   get revenuAnnualise() {
     return this.fraction_annee <= 0 ? 0.0 : this.revenu / this.fraction_annee;
   }
+}
+
+/** La durée, en années, que font ces tranches de service (`Carriere.tranchesDeService`). */
+export function dureeServie(tranches) {
+  return tranches.reduce((total, { mois }) => total + mois / MOIS_PAR_AN, 0);
+}
+
+/** Les mois de chaque statut (`mois_des_statuts`), arrêtés au mois `dernier` compris. */
+export function moisDesStatutsJusqua(ligne, dernier) {
+  return ligne.mois_des_statuts
+    .map(([statut, debut, mois]) => [statut, debut, Math.min(mois, dernier - debut + 1)])
+    .filter(([, , mois]) => mois > 0);
 }
 
 /**
@@ -854,6 +873,7 @@ function ligneAnnuelle({
   lodeom = "",
   outreMer = "",
   cumulee = false,
+  moisDesStatuts = [],
   sexe = "",
 }) {
   if (outreMer && !Object.hasOwn(DEPARTEMENTS_D_OUTRE_MER, outreMer)) {
@@ -997,6 +1017,7 @@ function ligneAnnuelle({
     jours_de_services: trimestresDeclares === null
       ? null : Math.floor(trimestresDeclares * 90 + 0.5),
     cumulee,
+    mois_des_statuts: moisDesStatuts,
   });
 }
 
@@ -1051,6 +1072,8 @@ export function retoursAuStatut(lignes, affiliation) {
   }
   return retours;
 }
+
+const TRANCHES_PAR_CARRIERE = new WeakMap();
 
 /**
  * Carrière complète d'un assuré.
@@ -1788,6 +1811,7 @@ export class Carriere {
           const part = mois / avant;
           return new AnneeCarriere({
             ...ligne, fraction_annee: mois / MOIS_PAR_AN, revenu: ligne.revenu * part,
+            mois_des_statuts: moisDesStatutsJusqua(ligne, mois),
             revenu_reference: ligne.revenu_reference * part,
             revenu_avpf: ligne.revenu_avpf * part, revenu_retabli: ligne.revenu_retabli * part,
             trimestres_valides: Math.min(ligne.trimestres_valides, trimestresCivils(mois)),
@@ -1856,6 +1880,11 @@ export class Carriere {
       const base = source.fraction_annee > 0 ? percu / source.fraction_annee : 0.0;
       const facteur = reference > 0
         ? salaireMoyenAnnuel(macro, annee) / reference : 1.0;
+      // Les mois ajoutés à l'année du départ initial vont à son dernier métier.
+      const ajoutes = mois - Math.round(source.fraction_annee * MOIS_PAR_AN);
+      const moisDesStatuts = annee > source.annee ? [] : source.mois_des_statuts.map(
+        ([statut, debut, siens], i, tous) => [statut, debut,
+          siens + (i === tous.length - 1 ? ajoutes : 0)]);
       return ligneAnnuelle({
         annee,
         revenu: base * facteur * mois / MOIS_PAR_AN,
@@ -1868,6 +1897,7 @@ export class Carriere {
         micro: source.micro,
         lodeom: source.lodeom,
         outreMer: source.outre_mer,
+        moisDesStatuts,
         sexe: this.sexe,
       });
     };
@@ -1990,10 +2020,82 @@ export class Carriere {
    * ouvrir la pension militaire (L. 24, II).
    */
   dureeDeService(affiliations, jusquA = null) {
-    return this._lignesDeService(affiliations, jusquA).reduce(
-      (total, ligne) => total + ligne.fraction_annee,
-      0,
-    );
+    return dureeServie(this._tranchesDe(affiliations, jusquA));
+  }
+
+  _tranchesDe(affiliations, jusquA = null) {
+    const codes = new Set(affiliations);
+    return this.tranchesDeService((statut) => codes.has(statut), jusquA);
+  }
+
+  /**
+   * Les services dans les statuts que `sert(statut, annee)` accepte, tranche
+   * par tranche, dans l'ordre : le `statut`, l'`annee`, le premier de ses mois,
+   * `debut`, et leur nombre, `mois`. Une année ne sert qu'une fois, quand deux
+   * activités s'y cumulent : on garde celle qui en couvre le plus.
+   */
+  tranchesDeService(sert, jusquA = null) {
+    const parAnnee = new Map();
+    for (const tranches of this._tranchesServies()) {
+      const siennes = tranches.filter(({ statut, annee }) => (jusquA === null || annee <= jusquA)
+        && sert(statut, annee));
+      if (siennes.length === 0) {
+        continue;
+      }
+      const [{ annee }] = siennes;
+      if (dureeServie(siennes) > dureeServie(parAnnee.get(annee) ?? [])) {
+        parAnnee.set(annee, siennes);
+      }
+    }
+    return [...parAnnee.keys()].sort((a, b) => a - b).flatMap((annee) => parAnnee.get(annee));
+  }
+
+  /**
+   * Les tranches de chaque ligne qui sert (`tranchesDeLaLigne`), lues une fois :
+   * une carrière ne change plus, et chaque règle de durée les redemande.
+   */
+  _tranchesServies() {
+    let lues = TRANCHES_PAR_CARRIERE.get(this);
+    if (lues === undefined) {
+      lues = this.lignes.filter((ligne) => ligne.cotise)
+        .map((ligne) => this.tranchesDeLaLigne(ligne));
+      TRANCHES_PAR_CARRIERE.set(this, lues);
+    }
+    return lues;
+  }
+
+  /**
+   * Les tranches d'une année : les mois de chaque statut, quand un métier y
+   * succède à un autre (`mois_des_statuts`), à quelque statut qu'aille sa
+   * ligne ; sinon une seule. CONVENTION DE PLACEMENT : elle part du mois
+   * d'entrée dans le statut, l'année de cette entrée, et de janvier les autres
+   * — l'année de liquidation étant tronquée par la fin.
+   */
+  tranchesDeLaLigne(ligne) {
+    const { annee, affiliation } = ligne;
+    if (ligne.mois_des_statuts.length > 0) {
+      return ligne.mois_des_statuts.map(([statut, debut, mois]) => ({ statut, annee, debut, mois }));
+    }
+    const entree = this.dateEntree(affiliation);
+    const debut = entree !== null && entree.annee === annee ? entree.mois : 1;
+    const mois = Math.min(Math.round(ligne.fraction_annee * MOIS_PAR_AN), MOIS_PAR_AN - debut + 1);
+    return mois > 0 ? [{ statut: affiliation, annee, debut, mois }] : [];
+  }
+
+  /**
+   * Le mois où cessent les services dans les statuts que `sert(statut, annee)`
+   * accepte, celui qui suit le dernier mois servi ; `null` sans aucun service.
+   */
+  finDeService(sert, jusquA = null) {
+    const derniere = this.tranchesDeService(sert, jusquA).at(-1);
+    return derniere === undefined ? null
+      : new DateMois(derniere.annee, derniere.debut).plusMois(derniere.mois);
+  }
+
+  /** Cette carrière est-elle lue d'un relevé, qui ne dit que des années ? */
+  get auReleve() {
+    return chrono.periodes(this.chronologie, this.personne)
+      .some(({ attributs }) => "revenu" in attributs);
   }
 
   /**
@@ -2015,79 +2117,39 @@ export class Carriere {
   }
 
   /**
-   * Mois où la durée de service demandée est atteinte, null sinon.
-   *
-   * CONVENTION DE PLACEMENT DANS L'ANNÉE : une année pleine sert de janvier à
-   * décembre ; une année tronquée sert à partir de son mois d'entrée quand elle
-   * ouvre le statut, et à partir de janvier sinon — l'année de liquidation
-   * étant tronquée par la fin.
+   * Les années de services que la pension liquide dans ces statuts : celles de
+   * leurs lignes, l'année de deux métiers allant entière à celui qui en occupe
+   * le plus. C'est d'elles qu'une pension fait la part d'un corps.
    */
+  servicesLiquides(affiliations, jusquA = null) {
+    return this._lignesDeService(affiliations, jusquA)
+      .reduce((total, ligne) => total + ligne.fraction_annee, 0);
+  }
+
+  /** Mois où la durée de service demandée est atteinte, null sinon. */
   dateDeService(affiliations, annees) {
     if (annees <= 0) {
       return null;
     }
-    const lignes = this._lignesDeService(affiliations);
-    if (lignes.length === 0) {
-      return null;
-    }
-    const premiere = lignes[0].annee;
-    let cumul = 0;
-    for (const ligne of lignes) {
-      const moisServis = Math.round(ligne.fraction_annee * MOIS_PAR_AN);
-      if (moisServis <= 0) {
-        continue;
+    let manque = Math.max(1, enMois(annees));
+    for (const { annee, debut, mois } of this._tranchesDe(affiliations)) {
+      if (mois >= manque) {
+        return new DateMois(annee, debut).plusMois(manque - 1);
       }
-      let debut = 1;
-      if (ligne.annee === premiere && moisServis < MOIS_PAR_AN) {
-        const entree = this.dateEntree(ligne.affiliation);
-        debut = entree !== null && entree.annee === ligne.annee
-          ? entree.mois
-          : MOIS_PAR_AN - moisServis + 1;
-      }
-      if (cumul + ligne.fraction_annee >= annees - 1e-9) {
-        const manque = Math.max(1, enMois(annees - cumul));
-        return new DateMois(ligne.annee, 1).plusMois(debut - 1 + manque - 1);
-      }
-      cumul += ligne.fraction_annee;
+      manque -= mois;
     }
     return null;
   }
 
   /**
    * Années de service accomplies dans ces statuts avant ce mois, au mois près,
-   * bornes comprises : les mois de chaque année placés comme `dateDeService`
-   * les place. Voir `duree_de_service_avant` du Python.
+   * bornes comprises. Voir `duree_de_service_avant` du Python.
    */
   dureeDeServiceAvant(affiliations, date, jusquA = null) {
-    const lignes = this._lignesDeService(affiliations, jusquA);
-    if (lignes.length === 0) {
-      return 0;
-    }
-    const premiere = lignes[0].annee;
-    let avant = 0;
-    for (const ligne of lignes) {
-      if (ligne.annee < date.annee) {
-        avant += ligne.fraction_annee;
-        continue;
-      }
-      if (ligne.annee > date.annee) {
-        break;
-      }
-      const moisServis = Math.round(ligne.fraction_annee * MOIS_PAR_AN);
-      if (moisServis <= 0) {
-        continue;
-      }
-      let debut = 1;
-      if (ligne.annee === premiere && moisServis < MOIS_PAR_AN) {
-        const entree = this.dateEntree(ligne.affiliation);
-        debut = entree !== null && entree.annee === ligne.annee
-          ? entree.mois
-          : MOIS_PAR_AN - moisServis + 1;
-      }
-      const servisAvant = Math.max(0, Math.min(debut + moisServis, date.mois) - debut);
-      avant += ligne.fraction_annee * servisAvant / moisServis;
-    }
-    return avant;
+    return dureeServie(this._tranchesDe(affiliations, jusquA).map((tranche) => ({
+      mois: Math.max(0, Math.min(tranche.mois,
+        date.rang - new DateMois(tranche.annee, tranche.debut).rang)),
+    })));
   }
 
   /**
@@ -2932,6 +2994,11 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
       }
     });
     revenu *= quotite;
+    const moisDesStatuts = periodes.map(({ metier, ouverture }, i) => [metier.affiliation,
+      ouverture.annee === annee ? ouverture.mois : 1, moisParMetier[i]])
+      .filter(([, , mois]) => mois > 0);
+    const partagee = !plages.has(annee)
+      && new Set(moisDesStatuts.map(([statut]) => statut)).size > 1;
 
     lignes.push(ligneAnnuelle({
       annee,
@@ -2953,6 +3020,7 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
       lodeom: principal.lodeom ?? "",
       outreMer: departementDeLAnnee(annee, principal,
         periodes.filter((_, i) => moisParMetier[i] > 0).map(({ metier }) => metier)),
+      moisDesStatuts: partagee ? moisDesStatuts : [],
       sexe,
     }));
   }

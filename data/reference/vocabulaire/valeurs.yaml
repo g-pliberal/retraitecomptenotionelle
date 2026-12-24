@@ -276,15 +276,16 @@ listes:
           recrutement, la radiation —, et les lignes qui en dépendent sont au
           niveau « moyenne »
       radiation_au_1er_janvier_suivant:
-        dit: l'agent public est radié des cadres le 1er janvier qui suit sa dernière année de services
+        dit: l'agent public dont la carrière ne dit que des années est radié des cadres le 1er janvier qui suit la dernière de ses services
         valeur: le 1er janvier qui suit la dernière année de services, ou le départ s'il part en fonctions
-        appliquee_par: droit_a_pension (droit/coordonner.py), et la revalorisation de la pension différée (droit/liquider.py) ; leurs jumeaux JavaScript
+        appliquee_par: droitAPension, sur un relevé (droit/coordonner.js), et la revalorisation de la pension différée (droit/liquider.js)
         entrera_a: coordonner_les_affiliations
         raison: >-
-          la carrière ne connaît que des années, et le formulaire ne demande
-          pas la date de radiation ; elle décide pourtant de la durée qui
+          un relevé ne connaît que des années, et le montant d'une pension se
+          compte à l'année ; la radiation décide pourtant de la durée qui
           ouvre une pension, du rétablissement au régime général et de la
-          revalorisation d'une pension différée. Elle se date régime par
+          revalorisation d'une pension différée. Un parcours saisi en donne le
+          mois, celui du métier suivant. Elle se date régime par
           régime, les trois régimes interpénétrés ensemble : c'est la
           coordination des affiliations qui saura la poser
       agent_en_activite:

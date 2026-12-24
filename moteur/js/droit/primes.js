@@ -110,8 +110,8 @@ export function primeDeLaPension(moteur, code, carriere, anneeLiquidation, duree
   }
   const comptee = prime.partComptee(anneeLiquidation);
   if (taux <= 0.0 || comptee <= 0.0) return null;
-  const prorata = proratiser(moteur, carriere, code, parametres, servies, durees,
-    proratisation, borne);
+  const prorata = proratiser(moteur, carriere, code, parametres, durees, proratisation,
+    borne);
   if (prorata <= 0.0) return null;
   return new PrimeDeLaPension({
     fiche: prime.fiche, version: version.id, texte: version.texte, nature, taux,
@@ -120,8 +120,8 @@ export function primeDeLaPension(moteur, code, carriere, anneeLiquidation, duree
 }
 
 /** Le coefficient de proratisation que la version nomme. Voir le Python. */
-export function proratiser(moteur, carriere, code, parametres, servies, durees,
-  proratisation, borne) {
+export function proratiser(moteur, carriere, code, parametres, durees, proratisation,
+  borne) {
   const regle = parametres.prorata;
   if (!PRORATAS_DES_PRIMES.includes(regle)) {
     throw new Error(`prorata inconnu : ${regle}`);
@@ -132,6 +132,7 @@ export function proratiser(moteur, carriere, code, parametres, servies, durees,
     const premiere = carriere.bornesDeService(statuts, borne);
     if (premiere !== null && premiere[0] < 2004) return 1.0;
   }
+  const servies = carriere.servicesLiquides(statuts, borne);
   if (regle === "services_du_statut_hors_maximum") {
     let bonification = 0;
     for (const e of durees.emplois) {

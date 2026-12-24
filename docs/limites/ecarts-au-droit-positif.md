@@ -348,7 +348,9 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   demandées et accordées : la prolongation pour carrière incomplète, celle de
   l'actif jusqu'à la limite des sédentaires et, depuis le 14 juin 2023, le
   maintien jusqu'à soixante-dix ans, qui borne le tout ; sa pension part de la
-  radiation, et ses services s'arrêtent là. Le militaire prend la limite la plus
+  radiation, et ses services s'arrêtent là. La limite de son emploi l'ouvre même
+  sans la durée de services actifs que l'âge anticipé demande (fiche
+  `pension_a_la_limite_d_age`). Le militaire prend la limite la plus
   haute de sa catégorie, soixante-six ans pour l'officier et cinquante-neuf pour
   le non-officier depuis la loi de 2010. Restent approchés ou dehors : le corps,
   que la saisie ne porte pas — le sédentaire d'avant 1985 prend la limite du
@@ -409,7 +411,10 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   façon. Conséquence : un officier supérieur radié par limite d'âge peut être
   déclaré non ouvert quand le droit l'ouvre, et un sergent parti à <!--chiffre:illustration()-->52<!--/--> ans
   ou plus, dont la limite est sous le seuil, a la décote des civils au lieu de
-  celle des militaires.
+  celle des militaires. L'ancien militaire devenu fonctionnaire de l'État reçoit
+  une pension unique, ouverte et décotée comme celle d'un civil, comme s'il
+  avait renoncé à la sienne ; s'il la garde, le droit lui en sert deux (L. 77 du
+  code des pensions).
 - **Les minima des exploitants agricoles, en partie.** La pension majorée de
   référence est servie depuis le 7 octobre 2026 aux pensions de non-salarié
   agricole qui prennent effet depuis 2009, au taux plein, au prorata de la

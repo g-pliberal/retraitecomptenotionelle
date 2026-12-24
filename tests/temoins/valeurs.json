@@ -6,10 +6,10 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "572a8088fc56ddda"
+  "valeur": "c497c1e1fb9c9383"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "714dbe405e7e16a9"
+  "valeur": "27231cde3c1b4111"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "3b309933e401aff5"
@@ -87,22 +87,22 @@
   "valeur": "b67b5ce4d4ef4a91"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/25": {
-  "valeur": "78c831fc1c31e486"
+  "valeur": "07b9cb8fb57e4692"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/26": {
   "valeur": "9e98ba07abf87fd4"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/27": {
-  "valeur": "a2e5b231eec2a954"
+  "valeur": "8078103143b19a79"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/28": {
   "valeur": "d7fa5c5df6362cd0"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/29": {
-  "valeur": "4c63018b2984b115"
+  "valeur": "b6c98e24f71bda06"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
-  "valeur": "d3fa6c4eb7e4b30a"
+  "valeur": "3709ebcddd84574d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
   "valeur": "fa7b2223484030e1"
@@ -114,10 +114,10 @@
   "valeur": "0cc25142a274edc4"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/34": {
-  "valeur": "ca3cabe9cb7d5c4c"
+  "valeur": "1cca4222759bb065"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/35": {
-  "valeur": "8441fb6841e7c25b"
+  "valeur": "9f31d56463e5c04d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/36": {
   "valeur": "e1fd4d5b7db96347"
@@ -207,7 +207,7 @@
   "valeur": "7e51ed63f14e9c4c"
  },
  "test_grille_large.py::échantillon daté, bâti et simulé": {
-  "valeur": "19296c9221beef76"
+  "valeur": "a3020c29e47859bd"
  },
  "test_independants.py::droits au conjoint": {
   "valeur": "8cf5afe685269ede"
@@ -243,7 +243,7 @@
   "valeur": "90ec258f7b849f9a"
  },
  "test_pont.py::carrières de la grille": {
-  "valeur": "3c0f33181449e015"
+  "valeur": "30adcb6618eb19e6"
  },
  "test_pont.py::cases": {
   "valeur": "c22e10db54491480"
@@ -279,13 +279,13 @@
   "valeur": "2d78dc8a08d2992a"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "866a9fdb95c31bd4"
+  "valeur": "e22cd776f8c17153"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "5dcb6a2aea41ced0"
+  "valeur": "3c28e6f352e43344"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "32a0213d3c00f092"
@@ -324,10 +324,10 @@
   "valeur": "06e1ecff2ba1420a"
  },
  "test_pont.py::âges des cas types sous les paramètres de projection": {
-  "valeur": "0357835c8b794874"
+  "valeur": "b4c757b07cb642db"
  },
  "test_pont.py::âges des cas types sous les paramètres de référence": {
-  "valeur": "0357835c8b794874"
+  "valeur": "b4c757b07cb642db"
  },
  "test_saisie_assimilees.py::périodes assimilées saisies": {
   "valeur": "aa85868c645119af"

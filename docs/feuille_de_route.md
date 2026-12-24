@@ -8469,18 +8469,18 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 24 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 92 fiches, écrites dans le bloc `caisse` de chaque régime :
-61 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role`. Députés,
-sénateurs et personnel de chaque assemblée ont chacun la leur ; sept fiches
-réunissent plusieurs petits régimes et le disent (`reunit`). En tête, le
-dernier effectif observé, avec son année et ses sources. Lire
+61 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role` ; sept
+réunissent plusieurs petits régimes et le disent (`reunit`). L'estimation du
+simulateur donne ses âges à chaque régime d'une carrière mixte. Lire
 `docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
-l'ordre : compléter les séries des fiches à une seule année ; ajouter la
-pension moyenne ; obtenir le règlement de la caisse des sénateurs, dont la
-pension est estimée d'après les montants publiés. Notes :
+l'ordre : compter les services super-actifs comme services actifs (L. 24, I, 1°
+du code des pensions) ; compléter les séries des fiches à une seule année ;
+ajouter la pension moyenne ; obtenir le règlement de la caisse des sénateurs,
+dont la pension est estimée. Notes :
+`193/2026-12-24-les-ages-de-chaque-regime.md`,
+`193/2026-12-24-le-droit-de-chaque-regime.md`,
+`193/2026-12-24-les-montants-d-apres-2026.md`,
 `193/2026-12-24-la-duree-du-cumul-integral.md`,
-`193/2026-12-24-la-duree-des-regimes-en-points.md`,
-`193/2026-12-23-la-duree-requise-au-cese.md`,
-`193/2026-12-23-la-pension-des-senateurs-estimee.md`,
 `193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
 `193/2026-12-22-le-nom-le-compte-et-les-familles.md`.
 

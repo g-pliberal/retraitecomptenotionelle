@@ -26,8 +26,10 @@ import { assietteMaladie, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./r
 import { Simulateur, niveauPourPension } from "./simulateur.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./droit/coordonner.js";
 import { pensionsEtrangeresServies } from "./droit/etranger.js";
+import { dureeOpposee, ouvrir } from "./droit/ouvrir.js";
+import { construire } from "./droit/releve.js";
 import { euros } from "./format.js";
-import { agesDeLEstimation } from "./pilote.js";
+import { DEPARTS_DE_L_ESTIMATION, agesDeLEstimation } from "./pilote.js";
 import { agesBalayes, depart as departDuCycle } from "./cycle-de-vie.js";
 import {
   AUTRE_ETAT, Echelle, ErreurSaisie, HEURES_SMIC_PAR_MOIS, NIVEAU_MAXIMAL, NIVEAU_MINIMAL,
@@ -361,12 +363,14 @@ export class Contexte {
    * refait la carrière à sa date, comme la saisie la ferait si on y écrivait
    * cette date, et la liquide : le brut de chaque étage, annuel, en euros
    * constants de l'année de référence, la convention de l'estimation
-   * indicative globale. Deux âges confondus font un départ.
+   * indicative globale. Une carrière qui mêle des régimes a les âges de chacun,
+   * et le départ dit lesquels il atteint (`par_regime`). Deux âges confondus
+   * font un départ.
    * Vide pour une saisie par la pension, pour qui est déjà parti, pour une
    * carrière dont la saisie date elle-même des pensions — demandées régime par
    * régime, ouvertes par l'invalidité ou par la radiation —, quand le droit
-   * n'oppose aucun âge, ou quand la saisie ou le modèle refusent la carrière à
-   * l'un des âges ; un départ d'une année déjà passée est omis.
+   * n'oppose aucun âge, ou quand la saisie ou le modèle refusent la carrière au
+   * départ déclaré ; un âge qu'ils refusent, ou une année déjà passée, est omis.
    */
   departsDeLEstimation(saisie) {
     const estimation = this._estimation(saisie);
@@ -375,38 +379,38 @@ export class Contexte {
     }
     const { parametres, simulateur, batir } = estimation;
     const annee = parametres.annee_courante;
-    const departs = [];
+    let departs = [];
     try {
-      const ages = agesDeLEstimation(simulateur.scenarioActuel, batir, saisie.liquidation);
-      for (const [quoi, age] of Object.entries(ages ?? {})) {
-        const dernier = departs[departs.length - 1];
-        if (dernier !== undefined && Math.abs(dernier.age - age) < 1e-9) {
-          dernier.quoi.push(quoi);
-          continue;
-        }
-        const carriere = batir(age);
-        if (carriere.anneeLiquidation >= annee) {
-          departs.push(departEstime(simulateur, parametres, carriere, quoi));
-        }
-      }
+      const unites = agesDeLEstimation(simulateur.scenarioActuel, batir, saisie.liquidation)
+        ?.unites ?? [];
+      departs = rangeesDeLEstimation(unites)
+        .map((rangee) => ({ rangee, carriere: batir(rangee.age) }))
+        .filter(({ carriere }) => carriere.anneeLiquidation >= annee)
+        .map(({ rangee, carriere }) =>
+          departEstime(simulateur, parametres, carriere, rangee, unites));
     } catch (erreur) {
-      // Une carrière que la saisie ou le modèle refusent à l'un des âges : le
-      // bloc se tait plutôt que de chiffrer une autre carrière. Une faute de
-      // programme, elle, remonte.
+      // Une carrière que la saisie ou le modèle refusent : le bloc se tait
+      // plutôt que d'en chiffrer une autre. Une faute de programme, elle, remonte.
       if (erreur instanceof TypeError || erreur instanceof ReferenceError
           || erreur instanceof RangeError || erreur instanceof SyntaxError) {
         throw erreur;
       }
       return [];
     }
-    return departs;
+    return recopier(departs);
+  }
+
+  /** La durée requise à écrire à côté des trimestres d'une comparaison. */
+  dureeRequise({ parametres, carriere, actuel }) {
+    return dureeRequiseAffichee(this.simulateur(parametres).scenarioActuel, carriere, actuel);
   }
 
   /**
    * La carrière de la saisie à plusieurs âges de départ, et ce qu'en donne,
    * en net et après impôt, chacun des six systèmes : à chaque âge de
    * `agesBalayes` (cycle-de-vie.js), de `pas` en `pas`, de l'âge d'ouverture
-   * à l'âge d'annulation de la décote, `depart`, le `Depart` de
+   * à l'âge d'annulation de la décote, du plus précoce des régimes au plus
+   * tardif, `depart`, le `Depart` de
    * `balayageDUneCarriere` sous la convention de l'OCDE, ou du COR avec
    * `cor`, et `comparaison`, qui en passe les montants aux euros de la page
    * (`enEurosConstants`). Vide dans les cas où `departsDeLEstimation` l'est ;
@@ -421,13 +425,14 @@ export class Contexte {
     const { parametres, simulateur, batir } = estimation;
     try {
       return agesBalayes(simulateur, batir, saisie.liquidation, pas)
-        .map((age) => {
-          const comparaison = simulateur.simuler(batir(age));
+        .map((age) => ({ age, carriere: batir(age) }))
+        .filter(({ carriere }) => carriere.anneeLiquidation >= parametres.annee_courante)
+        .map(({ age, carriere }) => {
+          const comparaison = simulateur.simuler(carriere);
           return {
             depart: departDuCycle(simulateur, comparaison, cor, age, "prix"), comparaison,
           };
-        })
-        .filter(({ depart: lui }) => lui.annee >= parametres.annee_courante);
+        });
     } catch (erreur) {
       // Comme `departsDeLEstimation` : une carrière refusée à l'un des âges
       // tait le bloc ; une faute de programme remonte.
@@ -454,10 +459,10 @@ export class Contexte {
     if (saisie.dateLiquidation.annee < parametres.annee_courante) {
       return null;
     }
-    // La saisie refuse ce que sa date rend incohérent — un métier commencé
-    // après le départ —, avec ses mots, avant le modèle.
+    // La saisie refuse ce que l'âge y rend incohérent — une période à
+    // l'étranger qui finit après le départ —, avec ses mots, avant le modèle.
     const batir = (age) => {
-      const autre = new Saisie({ ...saisie, liquidation: age });
+      const autre = saisie.partantA(age);
       autre.verifier();
       return this.carriere(autre);
     };
@@ -870,21 +875,90 @@ function carriereParcourue(simulateur, parcours, batir) {
 }
 
 /**
- * Le départ `quoi` de « Mon estimation retraite », tel que le scénario 1 le
- * sert : la carrière liquidée à l'âge que `agesDeLEstimation` (pilote.js) a
- * trouvé, chiffrée étage par étage. Les montants sont bruts, annuels, en euros
+ * Les départs que font les âges des unités de `agesDeLEstimation` (pilote.js),
+ * du plus proche au plus tardif : `age`, `quoi`, ceux de
+ * `DEPARTS_DE_L_ESTIMATION` que l'une ou l'autre y atteint, dans leur ordre, et
+ * `atteints`, unité par unité, ses `regimes` et ce qu'elle y atteint. `atteints`
+ * est `null` quand toutes les unités ont les mêmes âges : rien ne les distingue.
+ */
+function rangeesDeLEstimation(unites) {
+  const rangees = [];
+  for (const unite of unites) {
+    for (const quoi of DEPARTS_DE_L_ESTIMATION) {
+      const age = unite.ages[quoi];
+      if (age === null) continue;
+      let rangee = rangees.find((r) => Math.abs(r.age - age) < 1e-9);
+      if (rangee === undefined) {
+        rangee = { age, atteints: [] };
+        rangees.push(rangee);
+      }
+      const atteint = rangee.atteints.find(({ regimes }) => regimes === unite.regimes);
+      if (atteint === undefined) {
+        rangee.atteints.push({ regimes: unite.regimes, quoi: [quoi] });
+      } else {
+        atteint.quoi.push(quoi);
+      }
+    }
+  }
+  const memesAges = rangees.every(({ atteints }) => atteints.length === unites.length
+    && atteints.every(({ quoi }) => String(quoi) === String(atteints[0].quoi)));
+  return rangees.sort((a, b) => a.age - b.age).map(({ age, atteints }) => ({
+    age,
+    quoi: DEPARTS_DE_L_ESTIMATION.filter(
+      (un) => atteints.some(({ quoi }) => quoi.includes(un))),
+    atteints: memesAges ? null : atteints,
+  }));
+}
+
+/**
+ * Les départs de l'estimation, chacun avec le champ où la page fait recopier
+ * l'estimation officielle (`recopie`, saisie.js, `CHAMPS_ESTIMATION`), `null`
+ * sans champ : trois champs pour les départs que tout le monde a — le premier
+ * qu'un régime ouvre ; celui où le dernier régime atteint le taux plein, donc
+ * où toutes les pensions sont entières ; le dernier taux plein automatique.
+ */
+function recopier(departs) {
+  const [ouverture, plein, automatique] = DEPARTS_DE_L_ESTIMATION.map((quoi) =>
+    departs.filter((depart) => depart.quoi.includes(quoi)));
+  for (const [quoi, depart] of [["legal", ouverture[0]], ["taux_plein", plein.at(-1)],
+    ["automatique", automatique.at(-1)]]) {
+    if (depart !== undefined && depart.recopie === null) {
+      depart.recopie = quoi;
+    }
+  }
+  return departs;
+}
+
+/**
+ * La durée requise qui s'affiche à côté des trimestres d'un `resultat` du
+ * scénario 1 : la sienne, ou, quand aucun régime en annuités n'y liquide et
+ * qu'il rend zéro (`Pensions.requis`), celle que sa base en points oppose — les
+ * 172 trimestres de la CNAVPL à la génération 1980 (L. 643-3, I).
+ */
+function dureeRequiseAffichee(actuel, carriere, resultat) {
+  return resultat.trimestres_requis || dureeOpposee(actuel, carriere);
+}
+
+/**
+ * Un départ de « Mon estimation retraite », tel que le scénario 1 le sert : la
+ * carrière liquidée à l'âge que `agesDeLEstimation` (pilote.js) a trouvé,
+ * chiffrée étage par étage. Les montants sont bruts, annuels, en euros
  * constants de l'année de référence : la page les divise par douze. `etages`
  * additionne, étage par étage (base, complémentaire, intégré, additionnel), la
  * pension de chaque régime, minima compris, et la part qu'il sert de la
- * majoration pour enfants ; le minimum vieillesse, qu'aucun régime ne sert et
- * que l'estimation ignore, reste à part. Le `quoi` rendu porte les âges de
- * `DEPARTS_DE_L_ESTIMATION` (pilote.js) que le départ réunit : le sien, puis
- * ceux que `departsDeLEstimation` y ajoute, qui se confondent avec lui ;
- * `date`, son mois, « AAAA-MM ».
+ * majoration pour enfants — celle aussi du régime qui ne s'ouvre qu'après ce
+ * départ, à son âge ; le minimum vieillesse, qu'aucun régime ne sert et
+ * que l'estimation ignore, reste à part. `quoi` porte les âges de
+ * `DEPARTS_DE_L_ESTIMATION` (pilote.js) que le départ réunit ;
+ * `par_regime`, quand les régimes de la carrière n'ont pas tous les mêmes, ce
+ * que chacun y atteint (`regimes`, `quoi`), la durée qu'il oppose et ce qui
+ * l'ouvre, que l'étape « ouvrir le droit » dit de lui seul ;
+ * `trimestres_requis`, la durée du droit, la plus longue de ses `unites` quand
+ * leurs âges diffèrent ; `date`, son mois, « AAAA-MM ».
  * Le seul exemplaire depuis l'action 161, étape 6 : son jumeau Python, qui ne
  * servait plus qu'à confronter les deux moteurs, est retiré.
  */
-function departEstime(simulateur, parametres, carriere, quoi) {
+function departEstime(simulateur, parametres, carriere, { quoi, atteints }, unites) {
   const resultat = simulateur.echeancier(carriere).auDepart;
   const passage = simulateur.macro.coefficientPrix(
     carriere.anneeLiquidation, parametres.annee_euros_constants);
@@ -911,14 +985,24 @@ function departEstime(simulateur, parametres, carriere, quoi) {
     }
   }
   const date = carriere.dateLiquidation;
+  const actuel = simulateur.scenarioActuel;
+  const releve = atteints === null ? null : construire(actuel, carriere);
+  const requis = ({ regimes }) => dureeOpposee(actuel, carriere, new Set(regimes));
   return {
-    quoi: [quoi],
+    quoi,
+    par_regime: atteints === null ? null : atteints.map((atteint) => ({
+      ...atteint,
+      trimestres_requis: requis(atteint),
+      motif_ouverture: ouvrir(actuel, releve, new Set(atteint.regimes)).motif,
+    })),
+    recopie: null,
     age: carriere.age_liquidation,
     date: `${String(date.annee).padStart(4, "0")}-${String(date.mois).padStart(2, "0")}`,
     etages,
     minimum_vieillesse: minimum * passage,
     trimestres: resultat.trimestres_valides,
-    trimestres_requis: resultat.trimestres_requis,
+    trimestres_requis: atteints === null
+      ? dureeRequiseAffichee(actuel, carriere, resultat) : Math.max(...unites.map(requis)),
     motif_ouverture: resultat.motif_ouverture,
     // Ce que la cotisation maladie de 1 % frappe dans `etages` : les lignes des
     // complémentaires qui la prélèvent, sans leur majoration pour enfants

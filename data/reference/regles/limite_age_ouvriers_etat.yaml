@@ -348,6 +348,9 @@ historique:
   2026-11-12 — la question de l'article 7 lue au texte (action 192, étape 7) : avant le
   2 janvier 2025, il ne comptait pas les services du maintien jusqu'à soixante-dix ans,
   que le modèle compte ; la pratique de la caisse reste à demander, et rien n'est changé.
+- >-
+  2026-12-24 — la limite d'âge ouvre la pension, sans les dix-sept ans de services de la
+  catégorie active, mais n'en annule pas la décote : fiche `pension_a_la_limite_d_age`.
 effet: >-
   Tout ouvrier de l'État dont le départ saisi passe sa limite — soixante-sept ans pour
   les générations nées depuis 1955, soixante-deux pour l'insalubre, et moins avant — est

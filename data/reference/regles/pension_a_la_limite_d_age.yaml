@@ -1,0 +1,324 @@
+schema_version: 1
+id: pension_a_la_limite_d_age
+intitule: >-
+  La pension du fonctionnaire civil et de l'ouvrier de l'État que la limite d'âge de leur
+  emploi atteint en service : elle s'ouvre à cet âge, sans les dix-sept ans de services
+  actifs ; sa décote s'y annule à l'État et à la CNRACL, sauf, pour qui est né depuis 1958,
+  de septembre 2023 à décembre 2023 à l'un et à la fin de 2024 à l'autre, et jamais au
+  régime des ouvriers de l'État.
+domaine: age
+regimes: [fonction_publique_etat, cnracl, fspoeie]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- le dernier emploi public de la carrière, fonctionnaire ou ouvrier de l'État, sa limite
+  d'âge et le mois où il finit (fiches `limite_age_fonction_publique` et
+  `limite_age_ouvriers_etat`), quoi que l'agent ait fait ensuite
+- liquidation.date_effet
+- la date de naissance (`nes_avant`)
+ecrit:
+- l'âge d'ouverture de la pension du régime de cet emploi, au plus tard sa limite d'âge
+- l'âge où la décote s'annule, au plus tard cette limite dans les régimes de `decote_annulee`
+dates_qui_decident:
+- liquidation.date_effet
+# `decote_annulee` : les régimes où la limite d'âge annule la décote de qui n'a pas les
+# services actifs ; `nes_avant`, ceux où elle l'annule encore aux générations d'avant
+# `generation`. L'ouverture vaut pour les trois à toute date.
+versions:
+- id: limite_d_age_du_grade
+  statut: lue
+  textes:
+  - id: LEGIARTI000028498845
+    article: L. 24 CPCMR
+    en_vigueur: 2014-01-22
+    lu_le: 2026-12-24
+    citation: >-
+      « La liquidation de la pension intervient : 1° Lorsque le fonctionnaire civil est
+      radié des cadres par limite d'âge, ou s'il a atteint, à la date de l'admission à la
+      retraite, l'âge mentionné à l'article L. 161-17-2 »
+  - id: LEGIARTI000006362704
+    article: L. 14 CPCMR
+    en_vigueur: 2004-01-01
+    lu_le: 2026-12-24
+    citation: >-
+      « Soit au nombre de trimestres correspondant à la durée qui sépare l'âge auquel la
+      pension est liquidée de la limite d'âge du grade détenu par le pensionné »
+  - id: LEGIARTI000037200740
+    article: L. 14 CPCMR
+    en_vigueur: 2018-07-15
+    lu_le: 2026-12-24
+    citation: >-
+      « la durée qui sépare l'âge auquel la pension est liquidée de la limite d'âge du
+      grade détenu par le pensionné » : à cette limite, aucun trimestre
+  - id: LEGIARTI000045350818
+    article: décret n° 2003-1306 (CNRACL), article 20
+    en_vigueur: 2022-03-14
+    lu_le: 2026-12-24
+    citation: >-
+      « la durée qui sépare l'âge auquel la pension est liquidée de la limite d'âge du
+      grade détenu par le pensionné »
+  - id: LEGIARTI000030059003
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2015-01-01
+    lu_le: 2026-12-24
+    citation: >-
+      « Les dispositions du I de l'article L. 24 et celles de l'article R. 37 du code des
+      pensions civiles et militaires de retraite s'appliquent aux fonctionnaires »
+  - id: LEGIARTI000023414149
+    article: décret n° 2004-1056 (ouvriers de l'État), article 21
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-24
+    citation: >-
+      « 1° Lorsque l'intéressé est radié des contrôles par limite d'âge, ou s'il a
+      atteint, à la date d'admission à la retraite, l'âge »
+  - id: LEGIARTI000030059015
+    article: décret n° 2004-1056 (ouvriers de l'État), article 16
+    en_vigueur: 2015-01-01
+    lu_le: 2026-12-24
+    citation: >-
+      « de soixante-sept ans ou de soixante-deux ans pour les intéressés ayant
+      effectivement accompli dix-sept ans au moins dans un emploi présentant des risques
+      particuliers d'insalubrité » : la limite d'âge n'y est pas
+  nee_de: LEGIARTI000006362704
+  bornes:
+    liquidation.date_effet: [null, 2023-09-01]
+  contenu:
+    droit: >-
+      la limite d'âge ouvre la pension aux trois régimes ; la décote se compte jusqu'à la
+      limite d'âge du grade à l'État et à la CNRACL, et n'a donc aucun trimestre à cette
+      limite ; à soixante-cinq, puis soixante-sept ans pour l'ouvrier de l'État qui n'a pas
+      ses années d'emploi insalubre
+    parametres:
+      decote_annulee: [fonction_publique_etat, cnracl]
+  exemples: aucun trouvé
+  exemples_cherches: aucun simulateur ni barème publié ne le chiffre, au 24 décembre 2026
+- id: loi_du_14_avril_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000047452804
+    article: L. 24 CPCMR
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: « 6° Par atteinte de la limite d'âge. »
+  - id: LEGIARTI000047633346
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: « 5° Par atteinte de la limite d'âge. »
+  - id: LEGIARTI000047633373
+    article: décret n° 2004-1056 (ouvriers de l'État), article 21
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: « 5° Lorsque l'intéressé est radié des contrôles par limite d'âge. »
+  - id: LEGIARTI000047449763
+    article: L. 14 bis CPCMR
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: >-
+      « L'âge d'annulation de la décote est égal : 1° Pour le fonctionnaire civil, à l'âge
+      mentionné à l'article L. 161-17-2 du code de la sécurité sociale augmenté de trois
+      années » ; la limite d'âge n'y vaut que pour le militaire et les officiers et
+      commissaires de police (4°)
+  - id: LEGIARTI000047627895
+    article: décret n° 2003-1306 (CNRACL), article 20-1
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: les quatre premiers cas de L. 14 bis, sans la limite d'âge
+  - id: LEGIARTI000047628373
+    article: décret n° 2004-1056 (ouvriers de l'État), article 16-1
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: >-
+      « 1° Pour l'ouvrier de l'Etat, à l'âge mentionné à l'article L. 161-17-2 du code de
+      la sécurité sociale augmenté de trois années »
+  - id: LEGIARTI000047447812
+    article: loi n° 2023-270, article 10, XXIV, E
+    en_vigueur: 2023-04-16
+    lu_le: 2026-12-24
+    citation: >-
+      « Par dérogation, pour ceux nés avant le 1er janvier 1958, l'âge d'annulation de la
+      décote est celui applicable avant l'entrée en vigueur du présent XXIV » (1)
+  - id: LEGIARTI000047627260
+    article: décret n° 2023-435, article 13, II, E
+    en_vigueur: 2023-06-05
+    lu_le: 2026-12-24
+    citation: la même dérogation, à la CNRACL et au régime des ouvriers de l'État
+  nee_de: LEGIARTI000047449763
+  bornes:
+    liquidation.date_effet: [2023-09-01, 2023-12-31]
+  contenu:
+    droit: >-
+      la limite d'âge ouvre toujours la pension ; sans les dix-sept ans de services actifs,
+      la décote s'annule à soixante-sept ans dans les trois régimes, et à la limite d'âge du
+      grade, comme avant, pour qui est né avant 1958 à l'État et à la CNRACL
+    parametres:
+      decote_annulee: []
+      nes_avant: {generation: 1958, decote_annulee: [fonction_publique_etat, cnracl]}
+  exemples: aucun trouvé
+  exemples_cherches: aucun simulateur ni barème publié ne le chiffre, au 24 décembre 2026
+- id: loi_de_finances_pour_2024
+  statut: lue
+  textes:
+  - id: LEGIARTI000048834931
+    article: L. 14 bis CPCMR
+    en_vigueur: 2023-12-31
+    lu_le: 2026-12-24
+    citation: >-
+      « 4° Pour le fonctionnaire occupant un emploi classé en catégorie active et radié des
+      cadres par limite d'âge […], à la limite d'âge de leur emploi ou de leur grade », mots
+      insérés par la loi n° 2023-1322, article 261 (JORFARTI000048727636)
+  nee_de: LEGIARTI000048834931
+  bornes:
+    liquidation.date_effet: [2023-12-31, 2025-01-02]
+  contenu:
+    droit: >-
+      la décote du fonctionnaire de l'État radié par limite d'âge s'annule de nouveau à
+      cette limite ; le décret de la CNRACL ne le dit pas encore, hors l'agent né avant 1958
+    parametres:
+      decote_annulee: [fonction_publique_etat]
+      nes_avant: {generation: 1958, decote_annulee: [fonction_publique_etat, cnracl]}
+  exemples: aucun trouvé
+  exemples_cherches: aucun simulateur ni barème publié ne le chiffre, au 24 décembre 2026
+- id: decret_du_31_decembre_2024
+  statut: lue
+  textes:
+  - id: LEGIARTI000050941675
+    article: décret n° 2003-1306 (CNRACL), article 20-1
+    en_vigueur: 2025-01-02
+    lu_le: 2026-12-24
+    citation: >-
+      « 5° Pour le fonctionnaire occupant un emploi classé en catégorie active et radié des
+      cadres par limite d'âge, à cette limite d'âge », ajouté par le décret n° 2024-1281,
+      article 3 (JORFARTI000050935382)
+  - id: LEGIARTI000050941689
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2025-01-02
+    lu_le: 2026-12-24
+    citation: « 5° Par atteinte de la limite d'âge. »
+  - id: LEGIARTI000050941725
+    article: décret n° 2004-1056 (ouvriers de l'État), article 21
+    en_vigueur: 2025-01-02
+    lu_le: 2026-12-24
+    citation: « 5° Lorsque l'intéressé est radié des contrôles par limite d'âge. »
+  - id: LEGIARTI000053280913
+    article: L. 14 bis CPCMR
+    en_vigueur: 2025-12-31
+    lu_le: 2026-12-24
+    citation: le 4°, inchangé
+  - id: LEGIARTI000054059118
+    article: décret n° 2003-1306 (CNRACL), article 20-1
+    en_vigueur: 2026-05-09
+    lu_le: 2026-12-24
+    citation: le 5°, inchangé
+  - id: LEGIARTI000054059130
+    article: décret n° 2004-1056 (ouvriers de l'État), article 16-1
+    en_vigueur: 2026-05-09
+    lu_le: 2026-12-24
+    citation: >-
+      les quatre mêmes cas qu'en 2023, sans la limite d'âge de l'ouvrier radié
+  nee_de: LEGIARTI000050941675
+  bornes:
+    liquidation.date_effet: [2025-01-02, null]
+  contenu:
+    droit: >-
+      la décote s'annule à la limite d'âge à l'État et à la CNRACL ; l'ouvrier de l'État
+      garde la sienne jusqu'à soixante-sept ans
+    parametres:
+      decote_annulee: [fonction_publique_etat, cnracl]
+  exemples: aucun trouvé
+  exemples_cherches: aucun simulateur ni barème publié ne le chiffre, au 24 décembre 2026
+approximations:
+- version:
+  - limite_d_age_du_grade
+  ecart: >-
+    L. 14 compte la décote jusqu'à la limite d'âge « du grade détenu par le pensionné »,
+    sans demander qu'il l'ait atteinte en service ; le modèle ne l'y annule que pour l'agent
+    resté jusqu'à elle
+  effet: >-
+    aide-soignant né en mai 1960, hospitalier de quarante à cinquante-deux ans puis salarié
+    du privé, parti à soixante-deux ans et demi à la fin de 2022 : sa pension de la CNRACL
+    est servie au taux de 58,125 %, et de 75 % à la lettre du texte ; aucune doctrine de la
+    caisse trouvée
+- version:
+  - limite_d_age_du_grade
+  - loi_du_14_avril_2023
+  - loi_de_finances_pour_2024
+  - decret_du_31_decembre_2024
+  ecart: >-
+    l'agent qui prend un autre métier le mois où tombe sa limite d'âge est présumé radié par
+    elle, civil ou militaire, même quand son droit était déjà ouvert ; sur un relevé, qui ne
+    dit que des années, celui qui en change l'année de sa limite l'est aussi
+  effet: >-
+    un mois de retard au plus : le militaire né le 15 mai 1966, dix-sept ans et huit mois de
+    services, salarié le 1er mai 2024, touche sa pension en juin et non en mai
+- version: [loi_du_14_avril_2023, loi_de_finances_pour_2024]
+  ecart: >-
+    sans ses dix-sept ans de services actifs, l'agent né depuis 1958 voit sa décote
+    s'annuler à soixante-sept ans (L. 14 bis, 1°) ; le modèle la lit à l'année où son droit
+    s'est ouvert, et la limite d'âge de l'agent né en janvier 1958, soixante et un ans et
+    deux mois, tombe en 2019, quand cet âge était encore d'un trimestre plus bas
+  effet: >-
+    l'agent actif de la CNRACL né le 15 janvier 1958, entré à cinquante-trois ans et parti à
+    soixante-cinq ans et neuf mois : un taux de 71,25 % au lieu de 70,3125 %
+sources:
+  lu_le: 2026-12-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      L. 14, L. 14 bis et L. 24 CPCMR, articles 20, 20-1 et 25 du décret n° 2003-1306,
+      articles 16, 16-1 et 21 du décret n° 2004-1056, article 6 du décret n° 2009-1744
+      (LEGIARTI000047633386 : l'agent prolongé qui part à sa demande est admis à la
+      retraite « par limite d'âge »), dans toutes leurs rédactions depuis 2004, dans
+      l'index LEGI du dépôt à jour au 20 décembre 2026
+    date: 2026-12-24
+textes_sans_effet:
+- id: LEGIARTI000048844775
+  article: L. 14 CPCMR
+  en_vigueur: 2023-12-31
+  motif: ne récrit que les majorations de durée et la surcote (III à V)
+- id: LEGIARTI000053280920
+  article: loi n° 2023-270, article 10
+  en_vigueur: 2025-12-31
+  motif: >-
+    récrit au XXIV les durées requises et les âges anticipés et minorés ; le E, l'âge
+    d'annulation de la décote, est inchangé
+- id: LEGIARTI000054059137
+  article: décret n° 2023-435, article 13
+  en_vigueur: 2026-05-09
+  motif: la même récriture, au II ; le E est inchangé
+- id: LEGIARTI000054590030
+  article: décret n° 2003-1306 (CNRACL), article 20
+  en_vigueur: 2026-08-01
+  motif: n'ajoute au I que les majorations de l'article 15
+- id: LEGIARTI000054590056
+  article: décret n° 2004-1056 (ouvriers de l'État), article 16
+  en_vigueur: 2026-08-01
+  motif: n'ajoute au I que les majorations de l'article 12
+code:
+  javascript: >-
+    moteur/js/droit/limite_age.js : ouvertureALaLimite, emploiALaLimite,
+    dernierEmploi, suiviALaLimite ;
+    moteur/js/droit/ouvrir.js : ageDeLaLimite, ageOuvertureDeDroitCommun, ageTauxPlein,
+    dureeRequiseAvantSoixanteAns ; moteur/js/regimes.js : FichesDatees
+  parametres: >-
+    contenu.parametres de chaque version : decote_annulee, nes_avant
+  tests: [tests/test_limite_age.py, tests/test_services_au_mois.py]
+  moteur: >-
+    Le paquet du site porte ses versions. L'ouverture tient au classement de l'emploi, que
+    chaque période des trois régimes déclare (`categorie_active`) : le coût des avantages,
+    qui le retire, oppose à l'agent l'âge légal.
+historique:
+- >-
+  2026-12-24 — née avec l'action 193 : le moteur datait la pension à la limite d'âge sans
+  l'ouvrir. L'agent actif radié sans ses dix-sept ans de services attendait l'âge légal.
+  L'ingénieur du contrôle aérien né en 1981 et embauché à cinquante ans la reçoit à
+  cinquante-neuf ans, au taux de 75 %, et non à soixante-quatre, à 63,75 % ; l'agent
+  hospitalier de la catégorie active, à soixante-deux ans, 935 € par mois de la CNRACL, et
+  non à soixante-quatre, 779 €. Les services s'arrêtent au mois de la radiation, et non à
+  la fin de son année, et un contrat pris ensuite n'y change rien.
+effet: >-
+  L'agent d'un emploi classé, entré trop tard pour avoir ses dix-sept ans de services
+  actifs et resté jusqu'à sa limite d'âge : sa pension s'ouvre à cette limite, sans décote à
+  l'État et à la CNRACL.

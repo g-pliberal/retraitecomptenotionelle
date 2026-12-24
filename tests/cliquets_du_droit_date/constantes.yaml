@@ -297,7 +297,9 @@ sans_date:
   "moteur/js/patrimoine.js : ACKLAM_D": {classe: hors, raison: technique}
   "moteur/js/patrimoine.js : RANGS": {classe: hors, raison: technique}
   "moteur/js/patrimoine.js : RANGS_GRILLE": {classe: hors, raison: technique}
+  "moteur/js/pilote.js : MOIS": {classe: hors, raison: technique}
   "moteur/js/pilote.js : PASSES_LIQUIDATION": {classe: hors, raison: technique}
+  "moteur/js/pilote.js : TRIMESTRE": {classe: hors, raison: technique}
   "moteur/js/prelevements-historiques.js : INDEMNITES": {classe: hors, raison: prelevements}
   "moteur/js/prelevements-historiques.js : TRANCHES": {classe: hors, raison: prelevements}
   "moteur/js/regimes.js : BORNES_ASSIETTE": {classe: droit, fiches: [carpimko_assiette_2026, cavom_assiette_2016, cipav_seconde_tranche]}
