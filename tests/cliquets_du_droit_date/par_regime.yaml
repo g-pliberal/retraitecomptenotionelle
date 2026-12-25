@@ -38,6 +38,7 @@ valeurs_de_repli:
   cnracl: 12
   comedie_francaise: 2
   compagnie_generale_eaux: 2
+  cprn_colmar_metz: 6
   cprn_complementaire: 6
   cprn_section_b: 6
   crpcen: 16
@@ -100,6 +101,7 @@ renvois_sans_texte:
   cnbf_complementaire: 3
   cnracl: 2
   compagnie_generale_eaux: 1
+  cprn_colmar_metz: 3
   cprn_complementaire: 3
   cprn_section_b: 4
   cps_saint_pierre_et_miquelon: 1

@@ -227,6 +227,10 @@ pivots:
     - {texte: "Code de la sécurité sociale", num: L723-1, parametres: [affiliation]}
   cnbf_complementaire:
     - {texte: "Décret n°79-316", num: "1", parametres: [creation, taux_cotisation_retraite]}
+  cprn_colmar_metz:
+    # Les droits d'avant 2026 sont dans le règlement du régime (arrêté du 31 mai
+    # 2017, partie 3 des statuts), que LEGI ne consolide pas.
+    - {texte: "Décret n°51-310", num: "2", parametres: [taux_cotisation_retraite, assiette_facteur_revenu]}
   cprn_complementaire:
     - {texte: "Décret n°49-578", num: "2", parametres: [taux_cotisation_retraite, assiette_facteur_revenu]}
   cprn_section_b:

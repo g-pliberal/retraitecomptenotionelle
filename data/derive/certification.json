@@ -1,5 +1,5 @@
 {
- "dernier_passage_le": "2026-12-22",
+ "dernier_passage_le": "2026-12-25",
  "series": {
   "age_annulation_decote": {
    "ajoutees": 0,
@@ -10,7 +10,7 @@
    "niveau": "haute",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote",
    "valeurs": 77,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "age_conjoncturel_depart": {
    "ajoutees": 0,
@@ -65,7 +65,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation",
    "valeurs": 79,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "allocation_supplementaire_cnav": {
    "ajoutees": 0,
@@ -791,7 +791,7 @@
    "niveau": "certifiee",
    "source": "fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et n° 91-227, n° 91-613, article 12",
    "valeurs": 38,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "employeur_public_chemins_fer_secondaires_avant_1955": {
    "ajoutees": 0,
@@ -802,7 +802,7 @@
    "niveau": "haute",
    "source": "fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, article 7, loi du 18 novembre 1942, article 6, ordonnance du 29 novembre 1944, article 8 (l'État « au moins » 1 %)",
    "valeurs": 32,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "employeur_public_cnracl_gestionnaire": {
    "ajoutees": 0,
@@ -989,7 +989,7 @@
    "niveau": "haute",
    "source": "dérivée des quotients INED de Vallin et Meslé",
    "valeurs": 28,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "esperances_projetees": {
    "ajoutees": 0,
@@ -2320,7 +2320,7 @@
    "niveau": "haute",
    "source": "la série du régime général du dépôt, que les cultes portent faute d'un barème propre",
    "valeurs": 192,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "taux_cotisation_annuels": {
    "ajoutees": 0,
@@ -2375,7 +2375,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21",
    "valeurs": 36,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "taux_cotisation_mayotte_montee": {
    "ajoutees": 0,
@@ -2386,7 +2386,7 @@
    "niveau": "estimee",
    "source": "présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)",
    "valeurs": 60,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "taux_cotisation_mayotte_notice": {
    "ajoutees": 0,
@@ -2397,7 +2397,7 @@
    "niveau": "moyenne",
    "source": "DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)",
    "valeurs": 4,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "taux_cotisation_mayotte_presume": {
    "ajoutees": 0,
@@ -2441,7 +2441,7 @@
    "niveau": "certifiee",
    "source": "DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
    "valeurs": 132,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "taux_cotisation_saint_pierre_et_miquelon_analyse": {
    "ajoutees": 0,
@@ -2452,7 +2452,7 @@
    "niveau": "haute",
    "source": "DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
    "valeurs": 28,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "taux_moyens_agirc_arrco": {
    "ajoutees": 90,
@@ -2700,34 +2700,67 @@
    "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "fd9b163a3f973791",
-   "identiques": 9,
+   "empreinte": "7992195ef187d2ae",
+   "identiques": 10,
    "niveau": "certifiee",
-   "source": "CPRN, rapports d'activité 2016 à 2025 (valeur de service du point B)",
-   "valeurs": 9,
-   "verifiee_le": "2026-12-05"
+   "source": "CPRN, rapports d'activité 2016 à 2025 et Fil d'info n° 10 (valeur de service du point B)",
+   "valeurs": 10,
+   "verifiee_le": "2026-12-25"
   },
   "valeurs_point_cprn_section_b_estimee": {
    "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "53c6e434b52117cb",
-   "identiques": 1,
+   "empreinte": "cc9362f702364947",
+   "identiques": 2,
    "niveau": "estimee",
-   "source": "valeur de 2021 déduite de celle de 2022 et de sa hausse publiée (CPRN, rapport d'activité 2021)",
-   "valeurs": 1,
-   "verifiee_le": "2026-12-05"
+   "source": "CPRN : 2013 et 2014 lues sur la courbe du rapport d'activité 2023, p. 17",
+   "valeurs": 2,
+   "verifiee_le": "2026-12-25"
   },
   "valeurs_point_cprn_section_b_haute": {
    "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "a640ce1bd59eaf40",
-   "identiques": 10,
+   "empreinte": "3390e17d677d2a00",
+   "identiques": 11,
    "niveau": "haute",
-   "source": "IGAS, rapport n° 2012-110P, tableau 4 (valeur de service du point B, 2004 à 2012), et la valeur de 2024 déduite de deux hausses publiées",
-   "valeurs": 10,
-   "verifiee_le": "2026-12-05"
+   "source": "IGAS, rapport n° 2012-110P, tableau 4 (valeur de service du point B, 2004 à 2012), et les valeurs de 2020 et de 2024 déduites de deux hausses publiées",
+   "valeurs": 11,
+   "verifiee_le": "2026-12-25"
+  },
+  "valeurs_point_cprn_section_c_certifiee": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "59ef0bc0e7a07d07",
+   "identiques": 23,
+   "niveau": "certifiee",
+   "source": "CPRN, rapports d'activité 2016 à 2025, guide du nouvel affilié 2024 et Fil d'info n° 10 (coût d'acquisition et valeur de service du point C)",
+   "valeurs": 23,
+   "verifiee_le": "2026-12-25"
+  },
+  "valeurs_point_cprn_section_c_estimee": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "3dc40fc671aebc99",
+   "identiques": 3,
+   "niveau": "estimee",
+   "source": "CPRN : valeur de service de 2013 et 2014 lue sur la courbe du rapport d'activité 2023, p. 17 ; coût de 2013 interpolé",
+   "valeurs": 3,
+   "verifiee_le": "2026-12-25"
+  },
+  "valeurs_point_cprn_section_c_haute": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "96b77c753461fcb1",
+   "identiques": 20,
+   "niveau": "haute",
+   "source": "IGAS, rapport n° 2012-110P, tableau 4 (coût d'acquisition et valeur de service du point C, 2004 à 2012) ; CPRN, Fil d'info n° 9 (coût de 2014) et n° 8 et 10 (valeur de 2020, déduite de deux hausses publiées)",
+   "valeurs": 20,
+   "verifiee_le": "2026-12-25"
   },
   "valeurs_point_estimees": {
    "ajoutees": 0,
@@ -2749,7 +2782,7 @@
    "niveau": "haute",
    "source": "OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026",
    "valeurs": 29,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "valeurs_point_independants": {
    "ajoutees": 0,
@@ -2782,7 +2815,7 @@
    "niveau": "haute",
    "source": "Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026",
    "valeurs": 23,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-25"
   },
   "valeurs_point_msa": {
    "ajoutees": 1,

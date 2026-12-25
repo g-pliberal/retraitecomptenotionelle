@@ -16,7 +16,7 @@ import {
 } from "../carriere.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { primesSoumises } from "../primes.js";
-import { dateDEffet, periodeDeLiquidation } from "./commun.js";
+import { SANS_DATE_D_EFFET, dateDEffet, periodeDeLiquidation } from "./commun.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
@@ -1680,8 +1680,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             ? chomage.tauxSolidarite(code, ligne.annee, true, debut) : null;
           // Le taux de calcul des points, quand le régime le fixe à part de son
           // taux de cotisation (l'Agirc-Arrco : 6,20 % et 17 %, appelés à 127 %
-          // arrondis) : voir acquerir.py.
-          const tauxCalcul = periode.taux_calcul_points ?? null;
+          // arrondis) : voir acquerir.py. Il peut ne valoir que pour les
+          // pensions qui prennent effet avant un jour : le régime des notaires
+          // d'Alsace-Moselle, dont le règlement de 2026 sert les points de la
+          // cotisation (`taux_calcul_points_jusqu_au`).
+          const tauxCalcul = periode.taux_calcul_points_jusqu_au
+            && (dateDEffet(carriere) ?? SANS_DATE_D_EFFET) >= periode.taux_calcul_points_jusqu_au
+            ? null : periode.taux_calcul_points ?? null;
           let pointsAnnee;
           if (tauxSolidarite !== null) {
             pointsAnnee = assiette * tauxSolidarite / reference;

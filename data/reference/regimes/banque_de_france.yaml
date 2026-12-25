@@ -530,7 +530,7 @@ caisse:
   rang: 290
   famille: special
   court: Banque de France
-  gere_par: sa caisse
+  gere_par: la Caisse des dépôts
   mode: trimestres
   droits: Des trimestres de service.
   calcul: >-

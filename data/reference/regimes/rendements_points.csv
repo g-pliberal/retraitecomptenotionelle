@@ -188,9 +188,13 @@ cavom_complementaire,2016,2100,0.0612,haute
 cavamac_complementaire,1968,2022,0.0504,estimee
 cavamac_complementaire,2023,2100,0.0504,haute
 # CPRN, section C : le rapport de la valeur de service au coût d'acquisition du
-# point, tous deux publiés. Pour 2004 à 2012, c'est le rapport de l'IGAS sur la
-# caisse (n° 2012-110P) qui donne les deux séries, année par année — coût
-# d'acquisition de 12,95 € à 16,64 €, valeur de service de 0,5816 € à 0,6848 €.
+# point, tous deux dans `valeurs_point.csv` depuis le 25 décembre 2026 : le
+# moteur y achète les points de 2004 à 2026 au prix de l'année, et ne passe
+# plus par ce rendement que pour les cotisations d'avant 2004, dont le prix
+# n'est pas publié, et d'après 2026. Pour 2004 à 2012, c'est le rapport de
+# l'IGAS sur la caisse (n° 2012-110P) qui donne les deux séries, année par
+# année — coût d'acquisition de 12,95 € à 16,64 €, valeur de service de
+# 0,5816 € à 0,6848 €.
 # Leur rapport se recoupe avec le texte du rapport, qui écrit que « le taux de
 # rendement instantané du régime passe de 3,47 % en 2009 à 4,12 % en 2012 » :
 # la table donne 3,473 % et 4,115 %.
@@ -202,9 +206,12 @@ cavamac_complementaire,2023,2100,0.0504,haute
 # « procyclique » — le rendement s'élève au moment où les ressources se
 # réduisent. Aucune reconduction ne sait imiter cela : avant 2004 c'est le plus
 # ancien chiffre connu qui vaut, et il est marqué `estimee` pour cette raison.
-# Entre 2013 et 2023 rien n'est publié non plus ; la série reprend en 2024 avec
-# les valeurs de la caisse — 0,9083 / 17,69 —, puis 0,9283 / 17,69 en 2025 (la
-# caisse annonce 5,25 %, le calcul en donne 5,247) et 0,9422 / 17,69 en 2026.
+# Depuis 2015, les rapports d'activité de la caisse et sa lettre donnent les
+# deux valeurs : le prix est gelé à 17,69 € depuis 2014, et le rendement ne fait
+# plus que monter, avec la valeur de service, jusqu'à 5,33 % (la caisse annonce
+# 5,13 % en 2024 et 5,25 % en 2025). 2013 et 2014 reposent sur une valeur lue
+# sur une courbe (`scripts/fetch/cprn_points.py`) : `estimee`. Cette série
+# s'arrêtait à 2012 et tenait 4,12 % jusqu'en 2023.
 cprn_complementaire,1949,2003,0.0449,estimee
 cprn_complementaire,2004,2004,0.0449,haute
 cprn_complementaire,2005,2005,0.0427,haute
@@ -214,7 +221,18 @@ cprn_complementaire,2008,2008,0.0357,haute
 cprn_complementaire,2009,2009,0.0347,haute
 cprn_complementaire,2010,2010,0.0358,haute
 cprn_complementaire,2011,2011,0.0390,haute
-cprn_complementaire,2012,2023,0.0412,moyenne
+cprn_complementaire,2012,2012,0.0412,haute
+cprn_complementaire,2013,2013,0.0413,estimee
+cprn_complementaire,2014,2014,0.0410,estimee
+cprn_complementaire,2015,2015,0.0419,haute
+cprn_complementaire,2016,2016,0.0423,haute
+cprn_complementaire,2017,2017,0.0426,haute
+cprn_complementaire,2018,2018,0.0431,haute
+cprn_complementaire,2019,2019,0.0444,haute
+cprn_complementaire,2020,2020,0.0452,haute
+cprn_complementaire,2021,2021,0.0458,haute
+cprn_complementaire,2022,2022,0.0464,haute
+cprn_complementaire,2023,2023,0.0488,haute
 cprn_complementaire,2024,2024,0.0513,haute
 cprn_complementaire,2025,2025,0.0525,haute
 cprn_complementaire,2026,2100,0.0533,haute

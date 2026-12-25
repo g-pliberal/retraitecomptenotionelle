@@ -968,6 +968,10 @@ def _champs_du_paquet(p) -> dict:
                 # ouvre des droits.
                 **({"droits_au_taux_de_calcul": True}
                    if p.droits_au_taux_de_calcul else {}),
+                # Le régime des notaires d'Alsace-Moselle : absent, le taux de
+                # calcul vaut pour toutes les pensions.
+                **({"taux_calcul_points_jusqu_au": p.taux_calcul_points_jusqu_au}
+                   if p.taux_calcul_points_jusqu_au else {}),
                 **({"reduction_du_forfait_a_l_accouchement":
                        p.reduction_du_forfait_a_l_accouchement}
                    if p.reduction_du_forfait_a_l_accouchement else {}),

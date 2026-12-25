@@ -1,0 +1,265 @@
+code: cprn_colmar_metz
+rang: 472
+nom: >-
+  Régime complémentaire spécial des notaires d'Alsace-Moselle (CPRN)
+famille: liberal
+etage: complementaire
+source_id: cprn_rapports_activite
+fiabilite: estimee
+creation: 1951
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+population: >-
+  Les notaires libéraux du ressort des cours d'appel de Colmar et de Metz :
+  l'Alsace et la Moselle.
+notes: >-
+  Un régime obligatoire, « en sus » de la base et des deux sections de la
+  complémentaire de tous les notaires, que la même caisse gère dans des comptes
+  distincts (décret n° 51-310, articles 1er et 5). Il compense l'absence du
+  droit de présentation : ailleurs en France, un notaire présente son
+  successeur, qui lui paie sa charge ; en Alsace-Moselle, non (IGAS, rapport
+  n° 2012-110P, § 69 et 95). 250 cotisants à la fin de 2011, et 155
+  pensionnés, dont 87 notaires retraités (§ 100) ; « plus de 320 notaires
+  libéraux » en juillet 2026 (Fil d'info n° 21, p. 7). En 2025, ses notaires
+  cotisent en moyenne 57 339 € par an et touchent 98 764 €, tous régimes de la
+  caisse confondus (rapport d'activité 2025, p. 7), contre 32 864 € de
+  cotisation pour l'ensemble des notaires.
+hors_repartition: false
+inventaire:
+  section: non_salaries
+  rang: 197
+  gestionnaire: cprn
+  couverture: partiel
+  statuts: [notaire_alsace_moselle]
+  textes:
+    - {reference: "décret n° 51-310 du 3 mars 1951, article 1er (institution du régime)", id: LEGIARTI000006781257, fiche: "décret n° 51-310 du 3 mars 1951, article 1er : un régime obligatoire, en sus de la complémentaire de tous les notaires"}
+    - {reference: "décret n° 51-310 du 3 mars 1951, article 2, rédaction du décret n° 2026-418 (assiette de la section C ; taux et valeur d'achat du point fixés par décret)", id: LEGIARTI000054168223, fiche: "le même décret, article 2 : l'assiette de la section C, un taux et un prix du point à lui"}
+    - {reference: "règlement du régime, partie 3 des statuts de la caisse (arrêté du 31 mai 2017), article 6", id: JORFARTI000034975971, fiche: "règlement du régime jusqu'au 17 juillet 2026, article 6 : une allocation « en principe égale » à celle de la complémentaire"}
+    - {reference: "règlement du régime (arrêté du 10 juillet 2026, annexe, II, article 1er)", id: LEGIARTI000054437637, fiche: "règlement du régime depuis le 18 juillet 2026 : les règles de prestations de la complémentaire de tous les notaires, sans promesse d'égalité"}
+    - {reference: "décret n° 51-310 du 3 mars 1951, article 5, rédaction du décret n° 2026-418 (comptes distincts ; comité de quatre notaires du ressort)", id: LEGIARTI000054168227, fiche: "le même décret, article 5 : des comptes à part, et quatre notaires du ressort adjoints au conseil"}
+    - {reference: "arrêté du 4 mars 1951 approuvant le règlement du régime (Journal officiel du 20 mars 1951)", id: JORFTEXT000000797847}
+    - {reference: "décret n° 63-106 du 8 février 1963 (assiette et taux de la cotisation)", id: JORFTEXT000000338305}
+  manque: >-
+    Le taux n'est publié que depuis 2022 : 3,60 %, que la fiche reconduit
+    jusqu'en 1951 ; les cotisations encaissées le confirment depuis 2016. LES
+    PENSIONS D'APRÈS JUILLET 2026 SONT UNE LECTURE : le règlement ne dit plus
+    l'allocation « en principe égale » à celle de la section C, mais aucun texte
+    lu ne le relève, et le représentant de ces notaires dit encore, ce mois-là,
+    que leur supplément « est égal à l'allocation de la Section C » (Fil d'info
+    n° 21, p. 8). Si l'égalité demeure, ces pensions sont sous-estimées de 2 à
+    8 % selon l'année du départ. Leurs points d'avant 2020, où la caisse ne
+    donne pas de prix du point à ce régime, sont pris égaux à ceux de la section
+    C ; un relevé de points trancherait. Comme à la
+    section C, le revenu de l'année tient lieu de la moyenne des produits des
+    exercices N-4 à N-2, et le minimum de points, qui ne joue que pour les
+    pensions d'avant, n'est pas servi. L'allocation supposait d'avoir fini sa
+    carrière en Alsace-Moselle : le modèle ne le vérifie pas, et ne compte à qui
+    a changé de ressort que ses années d'Alsace-Moselle. Le décret de décembre
+    2026 sur les paramètres de l'année ne dit rien de ce régime : le taux de
+    2026 vient de la caisse, et son prix du point est celui de la section C,
+    comme de 2020 à 2025.
+structure:
+  # Le prix, la valeur de service et le rendement du point C : la caisse publie
+  # « Section C et Régime de Colmar et Metz » sur une même ligne.
+  type_calcul: points
+  points_de: cprn_complementaire
+liquidation:
+  # « Les règles applicables aux prestations de retraite et de réversion du
+  # présent régime sont celles prévues aux titres II et III du règlement prévu
+  # pour le régime institué par le décret n° 49-578 […], appliquées mutatis
+  # mutandis » (règlement de 2026, annexe, II, article 1er, en vigueur le 18
+  # juillet 2026) ; avant, une allocation « en principe égale » à la sienne. La
+  # différence tient aux points, au bloc `cotisation`. Les périodes sont celles de
+  # cprn_complementaire, dont les notes disent les textes ; ses âges de repli et
+  # ses renvois sans texte cité sont donc aussi ceux d'ici, au même nombre
+  # (tests/cliquets_du_droit_date/par_regime.yaml).
+  - du: 1951-01-01
+    au: 2014-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+  - du: 2014-01-01
+    au: 2024-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    age_table: cprn_2014
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: cprn_ages_decote_enfants
+    surcote_par_trimestre: 0.005
+    surcote_points: surcote_par_age_seul
+    surcote_trimestres_cotises: surcote_par_age_seul
+    surcote_age_maximum: 70
+    avantages_non_contributifs: [reversion]
+    textes:
+      surcote_points: {id: JORFARTI000028387445, depuis: "2014-01-01"}
+      surcote_trimestres_cotises: {id: JORFARTI000028387445, depuis: "2014-01-01"}
+  - du: 2024-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: cprn_ages_decote_enfants
+    surcote_par_trimestre: 0.01
+    surcote_points: surcote_par_age_seul
+    surcote_trimestres_cotises: surcote_par_age_seul
+    avantages_non_contributifs: [reversion, majoration_enfants]
+cotisation:
+  # L'assiette est celle de la section C : les produits de l'office, 2,553 fois
+  # le revenu (notes de cprn_complementaire). `taux_calcul_points` porte le taux
+  # de la SECTION C, année par année, parce que l'allocation lui était « en
+  # principe égale » alors que la cotisation est plus basse.
+  # `droits_au_taux_de_calcul` le dit aussi des années d'avant 2004, dont le prix
+  # du point n'est pas publié, et que le moteur sert au rendement. DEUX PENSIONS
+  # SELON LE JOUR DU DÉPART : à partir de 2020, quand la caisse donne à ce régime
+  # un prix du point à lui, ce taux ne vaut que pour les pensions qui prennent
+  # effet avant le règlement du 18 juillet 2026 (`taux_calcul_points_jusqu_au`) ;
+  # pour les suivantes, les points sont ceux de la cotisation.
+  - du: 1951-01-01
+    au: 1962-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.10
+    droits_au_taux_de_calcul: true
+    notes: >-
+      3,60 % RECONDUITS EN ARRIÈRE : aucun taux lu avant 2022. Le décret
+      n° 51-310, article 2, l'assied « sur le produit des études au cours des
+      derniers exercices écoulés » ; de 1955 à 2026 (LEGIARTI000006781258), le
+      produit moyen « subira divers abattements et sera fractionné, le cas
+      échéant, en un certain nombre de tranches », qu'aucun texte lu ne donne.
+  - du: 1962-01-01
+    au: 2017-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.045
+    droits_au_taux_de_calcul: true
+    notes: >-
+      « Les niveaux de cotisation du régime de Colmar et Metz sont relativement
+      proches de ceux de la section C […] et suivent la même tendance » (IGAS,
+      § 101, de 2004 à 2011) : c'est ce que donnent 3,60 % des produits de ces
+      études, d'un tiers plus élevés que la moyenne en 2023 (18 594 € de
+      cotisation de section C contre 14 034 €, rapport d'activité 2023, p. 12),
+      contre 4,50 % pour tous. La pension, elle, est la même : 34,26 % de la
+      pension moyenne en 2023 vient de la section C, et 34,26 % de ce régime
+      (même rapport, p. 13).
+  - du: 2017-01-01
+    au: 2018-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.0414
+    notes: >-
+      La section C passe de 4,50 à 4,14 %, ce régime ne bouge pas : sa
+      cotisation baisse de 1,9 % en 2017, comme son assiette, de 2 % (rapport
+      d'activité 2017) ; de même jusqu'en 2021, année après année. Déduit de ces
+      deux chiffres, et non écrit par la caisse.
+  - du: 2018-01-01
+    au: 2019-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.041
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.04
+  - du: 2020-01-01
+    au: 2022-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.04
+    taux_calcul_points_jusqu_au: 2026-07-18
+    notes: >-
+      LE RÉGIME A SON PRIX DU POINT : « Régime de Colmar et Metz 17,69 €
+      (stable) » pour 2021, donc aussi en 2020 (Fil d'info n° 10, octobre 2020,
+      p. 2). Les rapports d'activité de 2016 à 2018 ne donnaient de prix qu'à la
+      section C, et une valeur de service commune aux deux.
+  - du: 2022-01-01
+    au: 2026-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.041
+    taux_calcul_points_jusqu_au: 2026-07-18
+    notes: >-
+      3,60 % publiés : rapports d'activité 2021 (p. 29) et 2022 (p. 25), guides
+      du nouvel affilié de 2023, 2024 et 2025. La caisse compte les points à la
+      cotisation du régime : « le taux appliqué sur l'assiette est
+      respectivement de 4,10 % et 3,60 %. […] le montant de cette cotisation est
+      divisé par la valeur d'acquisition du point soit 17,69 € » (notice « Votre
+      décompte de cotisation », 2025). Jusqu'au 17 juillet 2026, le règlement
+      promettait pourtant une allocation « en principe égale » à celle de la
+      section C : la pension qui prend effet avant se compte à 4,10 %. Le
+      règlement en vigueur le 18 (LEGIARTI000054437637) ne le promet plus :
+      celle qui prend effet après se compte à 3,60 %.
+  - du: 2026-01-01
+    assiette: deplafonnee
+    assiette_facteur_revenu: 2.553
+    taux_cotisation_retraite: 0.038
+    taux_calcul_points: 0.041
+    taux_calcul_points_jusqu_au: 2026-07-18
+    notes: >-
+      3,80 % : guide du nouvel affilié 2026 (p. 15) et page « mes cotisations »
+      de la caisse. Le décret n° 2026-418 (article 7), en vigueur le 1er juillet
+      2026, donne au régime un taux et une « valeur d'achat de son point », et la
+      plaquette du congrès de 2026 écrit que « le nombre de points est calculé
+      proportionnellement au montant des cotisations ». Même partage qu'à la
+      ligne précédente : 4,10 % pour la pension qui prend effet avant le 18
+      juillet 2026, 3,80 % ensuite.
+caisse:
+  relue: {le: 2026-12-25, regle: "8456f28e19f1"}
+  ident: cprn_colmar_metz
+  rang: 191
+  famille: independant
+  court: Notaires d'Alsace-Moselle
+  nom: Le régime complémentaire des notaires d'Alsace-Moselle
+  gere_par: CPRN
+  mode: points
+  droits: >-
+    La cotisation, 3,80 % des produits de l'office en 2026, achète des points.
+    Jusqu'en juillet 2026, le règlement promettait une pension en principe égale
+    à celle de la section C, qui coûte 4,10 %.
+  calcul: >-
+    Pension = points × valeur du point, la même que celle de la section C, aux
+    mêmes âges. Elle s'ajoute à la retraite de tous les notaires.
+  reserves: >-
+    Près de onze années de cotisations fin 2025, au rapport d'activité de la
+    CPRN.
+  effectifs_manquent: >-
+    Source cherchée : un rapport de la CPRN qui compte à part ses pensionnés.
+    Elle dit plus de 320 notaires en activité en juillet 2026 ; le dernier compte
+    complet est de la fin de 2011 : 250 cotisants et 155 pensionnés.
+  decide: >-
+    Le conseil de la CPRN, après avis de quatre notaires d'Alsace-Moselle,
+    propose le taux et le prix du point ; un décret les fixe chaque année.
+  fait: >-
+    Ailleurs, un notaire présente son successeur, qui lui paie sa charge. En
+    Alsace-Moselle, il n'en a pas le droit : ce régime a été créé en 1951 pour
+    le compenser.
+  simulateur: >-
+    Il reconduit jusqu'en 1951 le taux de 3,60 %, publié seulement depuis 2022,
+    et suppose que le notaire a fini sa carrière en Alsace-Moselle. Pour un départ
+    depuis juillet 2026, il compte les points d'avant 2020 comme ceux de la
+    section C, et les suivants à la cotisation versée.

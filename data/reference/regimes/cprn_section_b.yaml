@@ -27,7 +27,7 @@ inventaire:
   gestionnaire: cprn
   nom: Complémentaire des notaires (CPRN), section B
   couverture: partiel
-  statuts: [notaire]
+  statuts: [notaire, notaire_alsace_moselle]
   textes:
     - {reference: "décret n° 49-578 du 22 avril 1949, article 2 (classes de la section B)", id: LEGIARTI000054168089, fiche: "décret n° 49-578 du 22 avril 1949, article 2 : les classes de la section B"}
   manque: >-

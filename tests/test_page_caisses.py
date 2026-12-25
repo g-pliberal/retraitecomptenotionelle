@@ -721,10 +721,10 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     fiches = len(TOUTES)
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
-    # plus de pastille. 104 depuis le 25 décembre 2026 : trois régimes que nous
+    # plus de pastille. 105 depuis le 25 décembre 2026 : quatre régimes que nous
     # n'avions pas, trois que deux fiches réunissaient à tort, et les caisses de
     # retraite supplémentaire, quatre de métier et deux fermées.
-    assert fiches == 104
+    assert fiches == 105
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
@@ -746,8 +746,9 @@ CAISSE_DE_CHAQUE_BULLE = {
     "cnavpl": "CNAVPL", "cnbf": "CNBF", "msa_exploitants": "MSA",
     "msa_salaries": "MSA", "sncf": "CPRPF", "ratp": "CRP RATP",
     "cnieg": "CNIEG", "enim": "ENIM", "crpcen": "CRPCEN",
-    # Deux noms sans sigle, trop longs pour une bulle : la bulle les abrège.
-    "banque_de_france": "sa caisse",
+    # La Caisse des dépôts liquide et paie pour la Banque (décret n° 2007-262,
+    # article 1er, depuis 2016).
+    "banque_de_france": "la Caisse des dépôts",
     # La caisse des mines est la CANSSM (constat du 7 décembre 2026).
     "mines": "CANSSM",
     # Les complémentaires des libéraux (Gilles, 7 décembre 2026 : tous les
@@ -881,7 +882,9 @@ def test_chaque_fiche_qui_n_est_pas_un_regime_en_cours_dit_ce_qu_elle_est():
     # Et les quatre caisses de métier où l'employeur doit cotiser.
     assert {"kerialis", "carco", "cpcea_retraite_supplementaire",
             "ccpma_retraite_supplementaire"} <= en_cours
-    assert len(en_cours) == 67
+    # Et le régime des notaires d'Alsace-Moselle, que la CPRN gère à part.
+    assert "cprn_colmar_metz" in en_cours
+    assert len(en_cours) == 68
 
 
 def test_un_regime_ferme_n_a_plus_de_cotisant(caisses):
@@ -898,7 +901,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("104 fiches : 67 régimes, 21 régimes fermés qui versent leurs "
+    assert titre == ("105 fiches : 68 régimes, 21 régimes fermés qui versent leurs "
                      "dernières pensions et 16 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -914,20 +917,20 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
                 if not bulle.get("role")}
     calcules = {ligne.code for ligne in charger_inventaire(DONNEES)
                 if ligne.couverture in ("modelise", "partiel")}
-    assert (len(en_cours), len(en_cours & calcules)) == (67, 57)
+    assert (len(en_cours), len(en_cours & calcules)) == (68, 58)
     pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
-    assert ("Ce site en recense 67 et en calcule 57 ; 21 autres, fermés, versent leurs "
+    assert ("Ce site en recense 68 et en calcule 58 ; 21 autres, fermés, versent leurs "
             "dernières pensions.") in pages["/"]
-    assert "et les règles de 67 régimes" in pages["/"]
-    assert ("67 Régimes recensés dont 57 calculés, un par un ; 21 autres, fermés, versent "
+    assert "et les règles de 68 régimes" in pages["/"]
+    assert ("68 Régimes recensés dont 58 calculés, un par un ; 21 autres, fermés, versent "
             "leurs dernières pensions") in pages["/methode"]
     # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
-    assert ("Le simulateur calcule 57 des 67 régimes en cours. Il garde aussi les règles de "
+    assert ("Le simulateur calcule 58 des 68 régimes en cours. Il garde aussi les règles de "
             "23 régimes fermés ou disparus et de 9 parts de régime") in pages["/methode"]
     # Aucune page n'en compte d'autres : « 89 barèmes », « 86 régimes sur 89 ».
     for chemin, texte in pages.items():
         comptes = set(re.findall(r"(\d+) (?:régimes|barèmes)\b", texte, re.I))
-        assert comptes <= {"67", "57", "21", "23"}, (chemin, comptes)
+        assert comptes <= {"68", "58", "21", "23"}, (chemin, comptes)
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1448,7 +1451,8 @@ def test_la_liste_des_organismes_dit_lesquels_sont_des_caisses():
 
 LIBERAUX_SANS_CHIFFRE = (
     "asv_auxiliaires_medicaux", "asv_chirurgiens_dentistes", "asv_sages_femmes",
-    "asv_directeurs_laboratoire", "cprn_section_b", "ircec_raap_taux_amenage")
+    "asv_directeurs_laboratoire", "cprn_section_b", "cprn_colmar_metz",
+    "ircec_raap_taux_amenage")
 
 
 def test_les_gerants_de_debits_de_tabac_sont_comptes_au_pap(caisses):

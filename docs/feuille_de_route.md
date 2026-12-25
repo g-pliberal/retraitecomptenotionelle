@@ -24,8 +24,8 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->134<!--/--> lignes d'inventaire,
-<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->54<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->135<!--/--> lignes d'inventaire,
+<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->55<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
 `limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->9<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
@@ -2592,7 +2592,8 @@ les barèmes, à porter comme une série par année — le modèle la ramène de
 par les prix, 5 % de moins pour une liquidation de 2017 —, avec celle de la
 cotisation forfaitaire par ancienneté. *Le rendement de la section C de la
 CPRN* de 2016 à 2023, que les rapports d'activité donnent année par année et
-que `rendements_points.csv` tient à 4,12 % sur douze ans. *La valeur de
+que `rendements_points.csv` tient à 4,12 % sur douze ans — fait le 25 décembre
+2026, action 193 : les points s'achètent au prix de leur année. *La valeur de
 service 2026 de la CNAVPL*, 0,6599 €, écrite par la CAVOM et la CPRN, à
 reprendre du recueil statistique à sa parution. *La majoration de durée
 d'assurance pour enfants* et la surcote parentale des libéraux et des avocats.
@@ -8476,16 +8477,17 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 25 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 104 fiches, écrites au bloc `caisse` de chaque régime :
-67 régimes en cours, 21 fermés et 16 fiches annexes, selon leur `role`. Toutes
-les pages donnent ce compte de 67. Le propriétaire confronte cette liste à d'autres
-IA : c'est fait pour Mistral et une analyse de Gemini, une seconde doit suivre. Lire
-`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans l'ordre :
-porter la réforme calédonienne, une fois promulguée ; compléter les séries des fiches
-à une seule année ; ajouter la pension moyenne ; obtenir les règlements du port de
-Strasbourg et de la caisse des sénateurs, aux pensions estimées ; relire, aux sites de
-la Caisse des dépôts et de la CNRACL, la fiche des cantonniers et deux doctrines (note
-des emplois classés). Notes :
+(`regimes/`) a 105 fiches, écrites au bloc `caisse` de chaque régime :
+68 régimes en cours, 21 fermés et 16 fiches annexes, selon leur `role`. Toutes
+les pages donnent ce compte de 68. La liste a été confrontée à Mistral et à deux
+analyses de Gemini. Lire `docs/definitions.md` avant d'ajouter une fiche ou un chiffre.
+Reste, dans l'ordre : porter la réforme calédonienne, une fois promulguée ;
+compléter les séries des fiches à une seule année ; ajouter la pension moyenne ;
+obtenir les règlements du port de Strasbourg et de la caisse des sénateurs, aux
+pensions estimées, et un relevé de points d'un notaire d'Alsace-Moselle ; relire, aux
+sites de la Caisse des dépôts et de la CNRACL, la fiche des cantonniers et deux
+doctrines (note des emplois classés). Notes :
+`193/2026-12-25-la-seconde-analyse-de-gemini.md`,
 `193/2026-12-25-les-recherches-de-gemini.md`,
 `193/2026-12-25-les-recherches-d-une-autre-ia.md`,
 `193/2026-12-25-les-caisses-de-retraite-supplementaire.md`,
@@ -8496,8 +8498,7 @@ des emplois classés). Notes :
 `193/2026-12-25-les-services-des-emplois-classes.md`,
 `193/2026-12-24-les-ages-de-chaque-regime.md`,
 `193/2026-12-24-le-droit-de-chaque-regime.md`,
-`193/2026-12-24-les-montants-d-apres-2026.md`,
-`193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`.
+`193/2026-12-24-les-montants-d-apres-2026.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

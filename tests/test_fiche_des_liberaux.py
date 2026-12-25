@@ -121,7 +121,8 @@ def test_la_cipav_d_avant_2023_appelle_la_classe_ou_tombe_le_revenu(
 #: Les statuts d'indépendants dont un régime porte une des quatre formes.
 STATUTS = ("avocat", "profession_liberale", "auxiliaire_medical", "pharmacien",
            "biologiste_liberal", "expert_comptable", "agent_general_assurance",
-           "notaire", "veterinaire", "chirurgien_dentiste_ou_sage_femme",
+           "notaire", "notaire_alsace_moselle", "veterinaire",
+           "chirurgien_dentiste_ou_sage_femme",
            "sage_femme", "medecin_liberal", "medecin_liberal_secteur_2")
 
 
@@ -281,7 +282,8 @@ CAS = (("avocat", 2026, 60_000.0), ("avocat", 2026, 250_000.0), ("avocat", 2010,
        ("profession_liberale", 2022, 60_000.0), ("profession_liberale", 1990, 40_000.0),
        ("profession_liberale", 2026, 60_000.0), ("profession_liberale", 2027, 60_000.0),
        ("agent_general_assurance", 2026, 60_000.0),
-       ("notaire", 2026, 60_000.0), ("medecin_liberal", 2026, 90_000.0),
+       ("notaire", 2026, 60_000.0), ("notaire_alsace_moselle", 2026, 60_000.0),
+       ("medecin_liberal", 2026, 90_000.0),
        ("medecin_liberal", 1990, 50_000.0), ("pharmacien", 1980, 40_000.0),
        ("expert_comptable", 2026, 50_000.0), ("veterinaire", 2026, 50_000.0),
        ("auxiliaire_medical", 2026, 40_000.0),

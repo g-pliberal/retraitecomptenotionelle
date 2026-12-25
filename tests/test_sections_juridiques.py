@@ -665,6 +665,10 @@ def test_un_avocat_qui_prolonge_au_dela_de_2010_surcote_aux_deux_taux(simulateur
     # La CPRN depuis 2024, et la base avec elle.
     # La section B est de la même pension que la C (article 23 des statuts).
     ("notaire", ("cnavpl", "cprn_complementaire", "cprn_section_b")),
+    # Le régime spécial d'Alsace-Moselle suit le même article (règlement de
+    # 2026, annexe II, article 1er).
+    ("notaire_alsace_moselle",
+     ("cnavpl", "cprn_complementaire", "cprn_section_b", "cprn_colmar_metz")),
 ])
 def test_trois_enfants_majorent_la_base_des_liberaux_et_des_avocats(
         simulateur, statut, majorees):

@@ -45,6 +45,10 @@ LUS_AUX_SOURCES = {
     "cnrv": "caisse_des_depots",  # « gérée par la Caisse des dépôts »
     "fspoeie": "caisse_des_depots",  # « un fonds distinct géré par la Caisse des dépôts »
     "cantonniers_etat": "caisse_des_depots",  # « fonds spéciaux que la Caisse des dépôts gère »
+    # Décret n° 2007-262, article 1er, depuis le décret n° 2016-1207 : « Ce régime
+    # est géré, pour le compte de la Banque de France, par la Caisse des dépôts et
+    # consignations » (LEGIARTI000047909408).
+    "banque_de_france": "caisse_des_depots",
     "msa_salaries": "msa",  # « une gestion distincte confiée à la Mutualité sociale agricole »
     "cavimac": "cavimac",  # « géré par la CAMAVIC puis, depuis 1998, par la CAVIMAC »
     "cafat_nouvelle_caledonie": "cafat",  # « régime d'assurance vieillesse de base géré par la CAFAT »

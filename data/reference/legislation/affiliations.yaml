@@ -1111,8 +1111,27 @@ affiliations:
       2014 est donc encore sous-estimé, d'environ trente-cinq points B par an
       pour le notaire moyen.
       L'assiette elle-même n'est pas son revenu mais les PRODUITS DE SON
-      OFFICE : la fiche les reconstitue par un facteur de 2,04, qui est une
+      OFFICE : la fiche les reconstitue par un facteur de 2,553, qui est une
       convention — son arithmétique entière est dans les notes du régime.
+      Le notaire d'Alsace-Moselle a son propre statut,
+      `notaire_alsace_moselle` : un régime de plus.
+
+  notaire_alsace_moselle:
+    libelle: Notaire libéral d'Alsace-Moselle
+    famille: independant
+    sans_employeur: true
+    periodes:
+      - {debut: 1949, fin: 1950, regimes: [cnavpl, cprn_complementaire]}
+      - {debut: 1951, fin: 1961, regimes: [cnavpl, cprn_complementaire, cprn_colmar_metz]}
+      - {debut: 1962, fin: null, regimes: [cnavpl, cprn_complementaire, cprn_section_b, cprn_colmar_metz]}
+    note: >-
+      Le notaire du ressort des cours d'appel de Colmar et de Metz a tout ce
+      qu'a son confrère du reste de la France (statut `notaire`), et, en sus,
+      un régime complémentaire spécial (cprn_colmar_metz), obligatoire depuis
+      le décret n° 51-310 du 3 mars 1951, en vigueur le 10. Le statut ne dit
+      que le lieu d'exercice : le notaire qui n'a exercé là qu'une partie de sa
+      carrière change de statut, et il fallait, jusqu'au règlement de juillet
+      2026, y avoir fini sa carrière.
 
   veterinaire:
     libelle: Vétérinaire libéral

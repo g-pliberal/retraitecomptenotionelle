@@ -240,6 +240,13 @@ A_L_ANNEE_D_EFFET = {
     ("cprn_section_b", "age"): (2014, 2024, (
         "article 18 des statuts, rédactions de l'arrêté du 16 décembre 2013 et "
         "de celui du 29 novembre 2023, comme la section C (table `cprn_2014`)")),
+    # Le régime d'Alsace-Moselle sert une allocation « en principe égale » à
+    # celle de la section C, aux mêmes âges (cprn_colmar_metz.yaml).
+    ("cprn_colmar_metz", "age"): (2014, 2024, (
+        "article 6 du règlement du régime (arrêté du 31 mai 2017, "
+        "JORFARTI000034975971), qui renvoie à la complémentaire de tous les "
+        "notaires : article 18 de ses statuts, comme la section C (table "
+        "`cprn_2014`)")),
     ("comedie_francaise", "age"): (1993, 1997, (
         "décret n° 93-430 du 22 mars 1993 (JORFTEXT000000345623), article 6 du "
         "décret n° 68-960 (LEGIARTI000006765430) : soixante ans pour les "

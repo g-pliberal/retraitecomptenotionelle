@@ -407,6 +407,10 @@ RENVOIS_RANGES = {
     ("cprn_complementaire", "surcote_points", 2014): ("JORFARTI000028387445", "2014-01-01"),
     ("cprn_complementaire", "surcote_trimestres_cotises", 2014):
         ("JORFARTI000028387445", "2014-01-01"),
+    # Le régime d'Alsace-Moselle suit la complémentaire de tous les notaires.
+    ("cprn_colmar_metz", "surcote_points", 2014): ("JORFARTI000028387445", "2014-01-01"),
+    ("cprn_colmar_metz", "surcote_trimestres_cotises", 2014):
+        ("JORFARTI000028387445", "2014-01-01"),
     # Cavamac : l'arrêté du 4 août 2023, annexe, 7°, a, en vigueur le 1er janvier
     # 2024 (article 2) : à l'article 16 des statuts, qui majore la pension par
     # année au-delà de l'âge du taux plein, « le mot : « différée » est remplacée

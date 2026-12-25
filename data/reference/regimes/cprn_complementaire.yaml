@@ -25,7 +25,7 @@ inventaire:
   gestionnaire: cprn
   nom: Complémentaire des notaires (CPRN), section C
   couverture: partiel
-  statuts: [notaire]
+  statuts: [notaire, notaire_alsace_moselle]
   textes:
     - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)", id: JORFTEXT000028387437, fiche: "statuts du régime complémentaire, rédaction de l'arrêté du 16 décembre 2013"}
   manque: >-
@@ -93,7 +93,7 @@ liquidation:
       l'étude — le notariat compte 55 556 collaborateurs pour 17 305
       notaires.
       CE QUE LA CHAÎNE SUPPOSE ENCORE : que la règle des 900 points vaille
-      toujours. Le prix du point C est gelé à 17,69 € depuis 2019, ce qui
+      toujours. Le prix du point C est gelé à 17,69 € depuis 2014, ce qui
       suggère qu'elle ne pilote plus rien ; un second calcul la recoupe
       néanmoins. La caisse publie une cotisation moyenne de 32 864 €, tous
       régimes confondus ; le recueil donne la part du régime de base,

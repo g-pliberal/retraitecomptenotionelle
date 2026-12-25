@@ -1510,8 +1510,22 @@ champs_periode:
       17 % sur la tranche 2, appelés à 127 % — 7,87 % et 21,59 % arrondis, qui
       divisés par 1,27 donnent 6,197 % (accord du 17 novembre 2017 ;
       circulaire 2025-16-SG-DRJ ; livret n° 3 de la fédération : « 1 831,36 /
-      18,7669 = 97,58 points » pour 29 538 €). `null` : la cotisation divisée
-      par le taux d'appel, sans écart.
+      18,7669 = 97,58 points » pour 29 538 €). C'est aussi, à l'inverse, un taux
+      PLUS HAUT que la cotisation : le régime spécial des notaires
+      d'Alsace-Moselle a servi, pour 3,60 %, la pension que la section C donne
+      pour 4,10 % (`cprn_colmar_metz`). `null` : la cotisation divisée par le
+      taux d'appel, sans écart.
+    defaut: null
+
+  taux_calcul_points_jusqu_au:
+    description: >-
+      Le jour (AAAA-MM-JJ) à partir duquel une pension qui prend effet ne compte
+      plus l'année à `taux_calcul_points`, mais à la cotisation versée, divisée
+      par la valeur d'achat. Le régime spécial des notaires d'Alsace-Moselle :
+      une allocation « en principe égale » à celle de la section C, puis,
+      depuis le règlement en vigueur le 18 juillet 2026, les points de sa
+      propre cotisation (`cprn_colmar_metz`). `null` : le taux de calcul vaut
+      pour toutes les pensions.
     defaut: null
 
   points_par_trimestre_valide:
@@ -2044,7 +2058,10 @@ champs_periode:
       dit génératrice, et non de toute la cotisation versée, la fraction du
       taux d'appel au-delà de 100 % n'ouvrant « pas de droit supplémentaire »
       (décret n° 92-1372, article 1er : la CAVAMAC). Le rendement de la ligne
-      est alors celui de cette part. `null` : toute la cotisation versée.
+      est alors celui de cette part. Au régime spécial des notaires
+      d'Alsace-Moselle, le taux de calcul dépasse au contraire celui de la
+      cotisation : ses droits sont ceux de la section C, qui coûte davantage
+      (`cprn_colmar_metz`). `null` : toute la cotisation versée.
     defaut: null
 
   reduction_du_forfait_a_l_accouchement:

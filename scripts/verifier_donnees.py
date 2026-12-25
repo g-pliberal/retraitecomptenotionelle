@@ -4144,6 +4144,19 @@ def source_valeurs_point_carcdsf_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
+def source_valeurs_point_cprn(section: str, niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Le point d'une section de la complémentaire des notaires, à un niveau de
+    fiabilité (action 193) : la valeur de service du point B, le prix d'achat et
+    la valeur de service du point C, lus chez la caisse (``certifiee``), dans le
+    rapport de l'IGAS (``haute``), déduits ou lus sur une courbe
+    (``estimee``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("cprn_points.json", "scripts/fetch/cprn_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[section][niveau].items())}
+    return source
+
+
 def source_valeurs_point_cnavpl() -> dict[tuple, float]:
     """Taux des deux tranches des professions libérales, dans les recueils CNAVPL.
 
@@ -10878,6 +10891,38 @@ CERTIFICATIONS = (
         tolerance=5e-7,
         niveau="estimee",
     ),
+    # Les deux points de la complémentaire des notaires, à trois niveaux
+    # chacun (action 191 pour la section B, 193 pour la section C).
+    *(Certification(
+        nom=f"valeurs_point_cprn_{lettre}_{niveau}",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cprn(section, niveau),
+        origine=origine,
+        decimales=6,
+        tolerance=5e-7,
+        niveau=niveau,
+    ) for lettre, section, niveau, origine in (
+        ("section_b", "cprn_section_b", "certifiee",
+         "CPRN, rapports d'activité 2016 à 2025 et Fil d'info n° 10 (valeur de "
+         "service du point B)"),
+        ("section_b", "cprn_section_b", "haute",
+         "IGAS, rapport n° 2012-110P, tableau 4 (valeur de service du point B, 2004 à "
+         "2012), et les valeurs de 2020 et de 2024 déduites de deux hausses publiées"),
+        ("section_b", "cprn_section_b", "estimee",
+         "CPRN : 2013 et 2014 lues sur la courbe du rapport d'activité 2023, p. 17"),
+        ("section_c", "cprn_complementaire", "certifiee",
+         "CPRN, rapports d'activité 2016 à 2025, guide du nouvel affilié 2024 et Fil "
+         "d'info n° 10 (coût d'acquisition et valeur de service du point C)"),
+        ("section_c", "cprn_complementaire", "haute",
+         "IGAS, rapport n° 2012-110P, tableau 4 (coût d'acquisition et valeur de "
+         "service du point C, 2004 à 2012) ; CPRN, Fil d'info n° 9 (coût de 2014) et "
+         "n° 8 et 10 (valeur de 2020, déduite de deux hausses publiées)"),
+        ("section_c", "cprn_complementaire", "estimee",
+         "CPRN : valeur de service de 2013 et 2014 lue sur la courbe du rapport "
+         "d'activité 2023, p. 17 ; coût de 2013 interpolé"),
+    )),
     Certification(
         nom="valeurs_point_cnavpl",
         chemin=REFERENCE / "regimes" / "valeurs_point.csv",

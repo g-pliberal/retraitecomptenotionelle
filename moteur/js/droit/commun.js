@@ -22,7 +22,7 @@ import { DateMois, MOIS_PAR_AN, origineDesAges } from "../calendrier.js";
  */
 export const SANS_LEUR_BASE = new Set(["carpv_complementaire", "cavec_complementaire",
   "cavom_complementaire", "carpimko_complementaire", "cprn_complementaire", "cprn_section_b",
-  "crpnpac", "crpnpac_tranche_2", "carcom"]);
+  "cprn_colmar_metz", "crpnpac", "crpnpac_tranche_2", "carcom"]);
 
 /** La fiche des coefficients d'anticipation de l'Ircantec (article 16). */
 export const FICHE_DES_COEFFICIENTS_IRCANTEC = "coefficient_anticipation_ircantec";

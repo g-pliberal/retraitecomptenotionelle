@@ -4251,8 +4251,10 @@ sources:
       Le conseil d'administration fixe chaque année, en novembre, les valeurs de
       service des points B et C ; la page annonce pour 2026 une revalorisation
       « très supérieure à l'inflation » mais la donne dans une image. Les
-      rendements de la section C sont dans data/reference/regimes/rendements_points.csv
-      jusqu'en 2026 ; rien de nouveau à transcrire.
+      valeurs du point C sont dans data/reference/regimes/valeurs_point.csv
+      depuis le 25 décembre 2026, tirées des rapports d'activité et de la lettre
+      de la caisse (`cprn_rapports_activite` et `cprn_fil_d_info`,
+      data/sources.yaml).
   - id: cprn_reversion
     url: https://cprn.fr/je-suis-affilie/je-suis-beneficiaire/tout-savoir-sur-la-reversion/
     nature: regle
@@ -4300,8 +4302,11 @@ sources:
       Index : statuts, plaquettes, guides. La plaquette du congrès 2025 donne la
       grille de la section B pour 2025 (classe 1 à 2 758 €, 10 points ; classe 8
       à 22 065 €, 80 points) et un coefficient d'âge de 1,15 pour un nouveau
-      notaire ; les rapports d'activité ne donnent pas les bornes. Rien d'autre à
-      transcrire.
+      notaire ; les rapports d'activité ne donnent pas les bornes.
+      Relu le 25 décembre 2026 (action 193) : la note disait « rien d'autre à
+      transcrire », à tort. Les rapports de 2016 à 2025 et la lettre « Fil
+      d'info » donnent le point C et le régime des notaires d'Alsace-Moselle
+      (`cprn_rapports_activite` et `cprn_fil_d_info`, data/sources.yaml).
   - id: cnav_annees_civiles_retenues
     url: https://www.lassuranceretraite.fr/portail-info/hors-menu/annexe/salaries/montant-retraite/nombre-annees-civiles-retenues.html
     nature: bareme

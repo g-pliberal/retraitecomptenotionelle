@@ -4173,8 +4173,64 @@ institutions:
           statuts disent qui les fixe et comment — « déterminées par le conseil
           d'administration chaque année par référence à la moyenne des produits
           de base du notariat au titre des trois années précédentes » — mais
-          personne ne les publie. C'est près de quatre dixièmes du
-          complémentaire d'un notaire.
+          personne ne les publie. La fiche `cprn_section_b_classes` dit comment
+          le modèle s'en passe depuis le 5 décembre 2026.
+
+      - id: cprn_rapports_activite
+        titre: >-
+          Rapports d'activité de la CPRN, de 2016 à 2025, et plaquette de son
+          congrès de 2026
+        url: https://cprn.fr/wp-content/uploads/RAPPORT_ACTIVITE_2025.pdf
+        acces: fichier
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        recuperation: scripts/fetch/cprn_points.py
+        note: >-
+          LE POINT DE LA SECTION C était dans ces rapports, que le dépôt croyait
+          muets jusqu'au 25 décembre 2026 : 17,69 € le point depuis 2015, et sa
+          valeur de service de 2015 à 2019, puis en 2022, 2023, 2025 et 2026.
+          2024 vient du guide du nouvel affilié, 2020 et 2021 de la lettre de la
+          caisse (`cprn_fil_d_info`). La courbe du rapport 2023 (p. 17) donne
+          2013 et 2014, pour les deux sections.
+          UN RÉGIME ENTIER, LE COMPLÉMENTAIRE SPÉCIAL DES NOTAIRES
+          D'ALSACE-MOSELLE, y a sa ligne : « Section C et Régime de Colmar et
+          Metz », un même point ; un taux de 3,60 % aux rapports de 2021 (p. 29)
+          et de 2022 (p. 25) ; ses cotisations, de 4 267 K€ en 2015 à 4 827 K€ en
+          2022 ; et, en 2023, une pension moyenne dont ce régime fait 34,26 %, et
+          la section C autant (p. 13).
+          CE QUI MANQUE : le prix du point C en 2013, le taux du régime
+          d'Alsace-Moselle avant 2022, le nombre de ses pensionnés depuis 2011,
+          et les rapports d'avant 2016, que le site ne garde pas.
+      - id: cprn_fil_d_info
+        titre: >-
+          Lettre « Fil d'info » de la CPRN, de 2017 à 2026, et sa notice « Votre
+          décompte de cotisation »
+        url: https://cprn.fr/wp-content/uploads/Fil-Info-N%C2%B021_pap.pdf
+        acces: fichier
+        statut_integration: saisi
+        cible: data/reference/regimes/cprn_colmar_metz.yaml
+        recuperation: scripts/fetch/cprn_points.py
+        note: >-
+          CE QUE LES RAPPORTS NE DISENT PAS. Pour les deux points : le prix du
+          point C est « figé depuis 2014 » (n° 9, mars 2020, p. 3) ; en 2020, le
+          point C monte de 1,78 % et le point B de 1,35 % (n° 8, janvier 2020,
+          p. 4) ; en 2021, ils valent 0,8104 et 16,281 € (n° 10, octobre 2020,
+          p. 2, fichiers fildinfo_8.pdf à fildinfo_10.pdf du même dossier).
+          Pour le régime des notaires d'Alsace-Moselle, DEUX PHRASES QUI NE VONT
+          PAS ENSEMBLE. La notice de mars 2025 (Votre-decompte-de-cotisation.pdf)
+          compte ses points à sa cotisation, 3,60 % des produits divisés par
+          17,69 €, quand la section C en compte 4,10 %. Au n° 21 (juillet 2026,
+          p. 8), le représentant de ces notaires au conseil répond : « Le
+          supplément de retraite est égal à l'allocation de la Section C. En
+          fait, ce régime spécial correspond tout simplement à une copie conforme
+          de la Section C (sous réserve du taux de cotisation qui peut être
+          légèrement différent). » Le règlement les
+          accorde jusqu'au 17 juillet 2026 : l'allocation y est « en principe
+          égale » ; celui du 18 ne le dit plus. Le régime a un prix du point à
+          lui, 17,69 €, depuis 2020 (n° 10). Le n° 21 compte aussi plus de 320
+          notaires en activité en Alsace-Moselle (p. 7).
+          CE QUI MANQUE : un relevé de points d'un de ces notaires, qui dirait
+          combien la caisse en a inscrit, et si elle les complète au départ.
 
       - id: igas_crn
         titre: >-
@@ -4203,9 +4259,9 @@ institutions:
           avec « une gestion individualisée proche de la capitalisation ».
           L'inscription était obligatoire, mais « LE CHOIX DE LA CLASSE
           ELLE-MÊME ÉTANT LAISSÉ À L'APPRÉCIATION DU NOTAIRE » — et « en
-          l'absence d'indication, le cotisant est affilié en classe 1 ». Un
-          régime dont la classe se choisissait n'entre pas dans ce dépôt ; sa
-          fiche ne porte donc que la section proportionnelle.
+          l'absence d'indication, le cotisant est affilié en classe 1 ». Le
+          modèle la sert depuis le 5 décembre 2026, à la classe d'office
+          (`cprn_section_b_classes`).
           ET CE QUE CE CHOIX DONNAIT : le rapport publie la répartition des
           8 356 cotisants de 2011 entre les sept classes — 1 587 en classe 0,
           2 593 en classe 1 —, soit 23,8 points par an en moyenne, la classe
@@ -4214,7 +4270,11 @@ institutions:
           d'acquisition du point de 12,95 € à 16,64 €, valeur de service de
           0,5816 € à 0,6848 €. Leur rapport recoupe le texte du rapport au
           millième près, et il montre un CREUX — 4,49 % en 2004, 3,47 % en
-          2009, 4,12 % en 2012 — que la règle des 900 points explique.
+          2009, 4,12 % en 2012 — que la règle des 900 points explique. Elles sont
+          dans `valeurs_point.csv` depuis le 25 décembre 2026.
+          LE RÉGIME DES NOTAIRES D'ALSACE-MOSELLE, § 69, 94 à 96, 100 et 101 :
+          créé en 1951 pour compenser l'absence du droit de présentation, 250
+          cotisants et 155 pensionnés à la fin de 2011.
           LE FICHIER EST CHIFFRÉ (AES-128, mot de passe vide) : il se lit avec
           pypdf, pas avec `scripts/fetch/lecture_pdf.py`.
 

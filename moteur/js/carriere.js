@@ -3157,6 +3157,7 @@ export const PROFIL_PAR_AFFILIATION = {
   liberal_non_reglemente: "cadre",
   avocat: "cadre",
   notaire: "cadre",
+  notaire_alsace_moselle: "cadre",
   medecin_liberal: "cadre",
   chirurgien_dentiste_ou_sage_femme: "cadre",
   pharmacien: "cadre",

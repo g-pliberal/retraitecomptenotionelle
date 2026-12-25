@@ -340,6 +340,13 @@ gestionnaires:
     drees: [banque_de_france]
     dates_de_ses_regimes: "Sa caisse de réserve date des premières années de la Banque ; le texte qui la crée n'est pas au dépôt"
     nom: Caisse de réserve des employés de la Banque de France
+    operateur: caisse_des_depots
+    note: >-
+      La Caisse des dépôts liquide et paie les pensions pour le compte de la
+      Banque depuis la convention que prévoit le décret n° 2016-1207 (décret
+      n° 2007-262, article 1er, LEGIARTI000047909408) ; la Banque garde la
+      gestion financière de la caisse de réserve, qui n'a pas de personnalité
+      juridique à elle (fiche du COR, juillet 2024).
   opera_de_paris:
     dates_de_ses_regimes: "Sa caisse vient de l'Académie royale de musique ; le dépôt n'a lu que son statut de 1968 (décret n° 68-382 du 5 avril 1968)"
     nom: Caisse de retraites des personnels de l'Opéra national de Paris (CROPERA)

@@ -1205,9 +1205,17 @@ class PeriodeRegime:
     #: LES DROITS AU SEUL TAUX DE CALCUL, sur le chemin des cotisations portées
     #: au rendement : la part de la cotisation versée que ``taux_calcul_points``
     #: dit génératrice, la fraction du taux d'appel au-delà de 100 % n'ouvrant
-    #: « pas de droit supplémentaire » — la CAVAMAC (décret n° 92-1372). Faux :
-    #: toute la cotisation versée. Voir ``acquerir``.
+    #: « pas de droit supplémentaire » — la CAVAMAC (décret n° 92-1372) — ; ou
+    #: les droits d'un taux plus haut que le sien, ceux de la section C pour le
+    #: régime des notaires d'Alsace-Moselle. Faux : toute la cotisation versée.
+    #: Voir ``acquerir``.
     droits_au_taux_de_calcul: bool = False
+    #: LE JOUR, « AAAA-MM-JJ », à partir duquel une pension qui prend effet
+    #: compte l'année à la cotisation versée, et non plus à
+    #: ``taux_calcul_points`` : le régime des notaires d'Alsace-Moselle, qui
+    #: servait la pension de la section C jusqu'au règlement en vigueur le 18
+    #: juillet 2026. ``None`` : le taux de calcul vaut toujours.
+    taux_calcul_points_jusqu_au: str | None = None
     #: LA DISPENSE DE DROIT DU DÉBUT D'EXERCICE, sans points : le nombre
     #: d'années dispensées, l'âge que l'affilié ne doit pas avoir atteint
     #: quand l'exercice débute, la première année de cotisation que la fiche
@@ -2804,6 +2812,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         p.get("forfait_entier_l_annee_partielle") or False),
     "droits_au_taux_de_calcul": lambda p, lieu: bool(
         p.get("droits_au_taux_de_calcul") or False),
+    "taux_calcul_points_jusqu_au": lambda p, lieu: _jour_iso(
+        p.get("taux_calcul_points_jusqu_au")),
     "cotisation_entiere_l_annee_de_cessation": lambda p, lieu: tuple(sorted(
         (str(statut), str(depuis)) for statut, depuis
         in (p.get("cotisation_entiere_l_annee_de_cessation") or {}).items())),

@@ -906,8 +906,8 @@ inventaire:
       publiques (Ircantec)
     famille: complementaire_prive
     population: >-
-      Les contractuels de l'État, des collectivités et des hôpitaux, et les élus locaux
-      : leur complémentaire.
+      Les contractuels de l'État, des collectivités et des hôpitaux, les élus locaux,
+      les praticiens hospitaliers et les médecins titulaires des CHU : leur complémentaire.
     creation: 1971
     fermeture: null
     extinction: null
@@ -925,6 +925,9 @@ inventaire:
         \ de cotisations à l'Ircantec de certains membres du corps médical des établissements\
         \ hospitaliers publics (deux tiers des émoluments hospitaliers, hors gardes\
         \ et astreintes)", id: LEGITEXT000006073794}
+    - {reference: "décret n° 2024-767 du 8 juillet 2024, article 1er (décret n° 2010-1142,\
+        \ article 5 bis : les personnels enseignants et hospitaliers titulaires des\
+        \ CHU, 4,168 % et 7,60 %)", id: JORFARTI000049908403}
 
   - code: elus_locaux_ircantec
     nom: Affiliation des élus locaux à l'Ircantec
@@ -4012,8 +4015,8 @@ inventaire:
     gestionnaire: cnavpl
     couverture: partiel
     statuts: [profession_liberale, liberal_non_reglemente, auxiliaire_medical, pharmacien,
-      expert_comptable, agent_general_assurance, notaire, veterinaire, officier_ministeriel,
-      chirurgien_dentiste_ou_sage_femme, medecin_liberal, medecin_liberal_secteur_2,
+      expert_comptable, agent_general_assurance, notaire, notaire_alsace_moselle, veterinaire,
+      officier_ministeriel, chirurgien_dentiste_ou_sage_femme, medecin_liberal, medecin_liberal_secteur_2,
       sage_femme, biologiste_liberal]
     textes:
     - {reference: loi n° 48-101 du 17 janvier 1948, id: null}
@@ -4330,7 +4333,7 @@ inventaire:
     integre_dans: null
     gestionnaire: cprn
     couverture: partiel
-    statuts: [notaire]
+    statuts: [notaire, notaire_alsace_moselle]
     textes:
     - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)",
       id: JORFTEXT000028387437}
@@ -4355,7 +4358,7 @@ inventaire:
     integre_dans: null
     gestionnaire: cprn
     couverture: partiel
-    statuts: [notaire]
+    statuts: [notaire, notaire_alsace_moselle]
     textes:
     - {reference: "décret n° 49-578 du 22 avril 1949, article 2 (classes de la section\
         \ B)", id: LEGIARTI000054168089}
@@ -4366,6 +4369,55 @@ inventaire:
       est un choix, que le modèle ne prête pas : il sert la classe d'office. Les montants
       d'avant 2002, les valeurs de service d'avant 2004 et les coefficients d'âge de
       la cotisation du notaire assermenté avant 2014 ne sont pas lus.
+
+  - code: cprn_colmar_metz
+    nom: >-
+      Régime complémentaire spécial des notaires d'Alsace-Moselle (CPRN)
+    famille: liberal
+    population: >-
+      Les notaires libéraux du ressort des cours d'appel de Colmar et de Metz : l'Alsace
+      et la Moselle.
+    creation: 1951
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cprn
+    couverture: partiel
+    statuts: [notaire_alsace_moselle]
+    textes:
+    - {reference: "décret n° 51-310 du 3 mars 1951, article 1er (institution du régime)",
+      id: LEGIARTI000006781257}
+    - {reference: "décret n° 51-310 du 3 mars 1951, article 2, rédaction du décret n°\
+        \ 2026-418 (assiette de la section C ; taux et valeur d'achat du point fixés\
+        \ par décret)", id: LEGIARTI000054168223}
+    - {reference: "règlement du régime, partie 3 des statuts de la caisse (arrêté du\
+        \ 31 mai 2017), article 6", id: JORFARTI000034975971}
+    - {reference: "règlement du régime (arrêté du 10 juillet 2026, annexe, II, article\
+        \ 1er)", id: LEGIARTI000054437637}
+    - {reference: "décret n° 51-310 du 3 mars 1951, article 5, rédaction du décret n°\
+        \ 2026-418 (comptes distincts ; comité de quatre notaires du ressort)", id: LEGIARTI000054168227}
+    - {reference: "arrêté du 4 mars 1951 approuvant le règlement du régime (Journal\
+        \ officiel du 20 mars 1951)", id: JORFTEXT000000797847}
+    - {reference: "décret n° 63-106 du 8 février 1963 (assiette et taux de la cotisation)",
+      id: JORFTEXT000000338305}
+    manque: >-
+      Le taux n'est publié que depuis 2022 : 3,60 %, que la fiche reconduit jusqu'en
+      1951 ; les cotisations encaissées le confirment depuis 2016. LES PENSIONS D'APRÈS
+      JUILLET 2026 SONT UNE LECTURE : le règlement ne dit plus l'allocation « en principe
+      égale » à celle de la section C, mais aucun texte lu ne le relève, et le représentant
+      de ces notaires dit encore, ce mois-là, que leur supplément « est égal à l'allocation
+      de la Section C » (Fil d'info n° 21, p. 8). Si l'égalité demeure, ces pensions
+      sont sous-estimées de 2 à 8 % selon l'année du départ. Leurs points d'avant 2020,
+      où la caisse ne donne pas de prix du point à ce régime, sont pris égaux à ceux
+      de la section C ; un relevé de points trancherait. Comme à la section C, le revenu
+      de l'année tient lieu de la moyenne des produits des exercices N-4 à N-2, et le
+      minimum de points, qui ne joue que pour les pensions d'avant, n'est pas servi.
+      L'allocation supposait d'avoir fini sa carrière en Alsace-Moselle : le modèle
+      ne le vérifie pas, et ne compte à qui a changé de ressort que ses années d'Alsace-Moselle.
+      Le décret de décembre 2026 sur les paramètres de l'année ne dit rien de ce régime
+      : le taux de 2026 vient de la caisse, et son prix du point est celui de la section
+      C, comme de 2020 à 2025.
 
   - code: crea
     nom: >-

@@ -45,7 +45,7 @@ volontaires comme en cours.
   aucun statut du simulateur ne les porte.
 - L'Ircantec à Mayotte : la loi n° 2025-797, article 26, l'y étend, par un décret qui
   n'était pas paru au 20 décembre 2026.
-- La seconde analyse de Gemini.
+- La seconde analyse de Gemini : faite le même jour, `2026-12-25-la-seconde-analyse-de-gemini.md`.
 
 Le détail et les sources : `docs/regimes.md`, « Ce qu'une huitième passe a trouvé ».
 Tests : `tests/test_donnees.py`, `tests/test_fiche_date_d_entree.py`,

@@ -185,8 +185,32 @@ def test_la_valeur_de_service_suit_les_hausses_que_la_caisse_publie(parametres):
     assert valeur[2024] == au_dix_millieme(Decimal("16.88") * Decimal("1.03"))
     assert valeur[2024] == au_dix_millieme(Decimal("17.5950") / Decimal("1.012"))
     assert valeur[2026] == au_dix_millieme(valeur[2025] * Decimal("1.010"))
-    # Les années introuvables restent vides : rien n'y est deviné.
-    assert {2013, 2014, 2020} & set(valeur) == set()
+
+
+def test_les_annees_sans_valeur_ecrite_se_lisent_sur_la_courbe_de_la_caisse(parametres):
+    """2013 et 2014 ne sont écrites nulle part, mais la courbe « Évolution
+    relative des valeurs de point par rapport à l'inflation » du rapport 2023
+    (p. 17) les trace, en hausse depuis 2006 : + 9,4 et + 10,5 %, à un dixième
+    de point près. Elles n'ont que le niveau `estimee`. Aucune hausse n'est
+    négative : la caisse n'a jamais baissé le point B."""
+    valeur = {a: float(l["valeur_service_b"]) for a, l in parametres.items()
+              if l["valeur_service_b"]}
+    assert sorted(valeur) == list(range(2004, 2027))
+    for annee, hausse in ((2013, 9.4), (2014, 10.5)):
+        assert 100 * (valeur[annee] / valeur[2006] - 1) == pytest.approx(hausse, abs=0.1), annee
+        assert parametres[annee]["fiabilite_valeur"] == "estimee"
+    assert all(valeur[a] <= valeur[a + 1] for a in range(2004, 2026))
+
+
+def test_la_lettre_de_la_caisse_donne_2020_et_2021(parametres):
+    """« Section B : 16,281 € (+ 0,40 %) » pour 2021 (Fil d'info n° 10, octobre
+    2020, p. 2), et « + 1,35 % » pour 2020 (n° 8, janvier 2020, p. 4), sur les
+    16,00 € de 2019 : 16,216 € des deux côtés."""
+    valeur = {a: float(l["valeur_service_b"]) for a, l in parametres.items()
+              if l["valeur_service_b"]}
+    assert valeur[2021] == 16.281
+    assert round(16.00 * 1.0135, 3) == round(16.281 / 1.0040, 3) == valeur[2020]
+    assert [parametres[a]["fiabilite_valeur"] for a in (2020, 2021)] == ["haute", "certifiee"]
 
 
 def test_une_annee_en_classe_1_vaut_dix_points_de_pension(parametres):

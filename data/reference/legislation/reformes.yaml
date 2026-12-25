@@ -449,6 +449,7 @@ reformes:
               msa_non_salaries, msa_rco, crpcen, banque_de_france, comedie_francaise,
               opera_de_paris, carmf_complementaire, carcdsf_complementaire, carpimko_complementaire,
               cavp_complementaire, cavec_complementaire, cipav_complementaire, cprn_complementaire,
+              cprn_section_b, cprn_colmar_metz,
               cavamac_complementaire, carpv_complementaire, ircec_raap, rco_artisans, nric,
               agirc_entreprises_nouvelles, arrco_tranche_2_entreprises_nouvelles, canssm_personnel]
     absorbee_par: [age_ouverture_par_generation, age_taux_plein_par_generation]
@@ -689,7 +690,8 @@ reformes:
               comedie_francaise, port_strasbourg, marins, mines, seita,
               carmf_complementaire, carcdsf_complementaire, carpimko_complementaire,
               cavp_complementaire, cavec_complementaire, cipav_complementaire,
-              cprn_complementaire, cavamac_complementaire, cavom_complementaire,
+              cprn_complementaire, cprn_section_b, cprn_colmar_metz, cavamac_complementaire,
+              cavom_complementaire,
               carpv_complementaire, ircec_raap, ircec_raap_taux_amenage, crpnpac, crpnpac_tranche_2, canssm_personnel]
     absorbee_par: [age_ouverture_par_generation, duree_requise_par_generation]
     non_appliquee:
@@ -736,6 +738,10 @@ reformes:
       cprn_complementaire: >-
         Même situation : âge lu à la génération, pas de durée requise, la
         section C liquide sur l'âge.
+      cprn_section_b: >-
+        Comme la section C : mêmes âges, pas de durée requise.
+      cprn_colmar_metz: >-
+        Comme la section C, dont le régime sert les prestations.
       crpnpac: >-
         Le code des transports garde l'âge de cinquante ans et la durée de
         cent vingt trimestres propres au régime des navigants ; la loi de
@@ -1254,7 +1260,8 @@ reformes:
     regimes: [agirc_arrco, banque_de_france, carcdsf_complementaire, carpimko_complementaire,
               cavamac_complementaire, cavec_complementaire, cavimac, cavom_complementaire,
               cavp_complementaire, cese_membres, cipav_complementaire, cnavpl, cnbf,
-              cnbf_complementaire, cnracl, comedie_francaise, cprn_complementaire, crpcen,
+              cnbf_complementaire, cnracl, comedie_francaise, cprn_complementaire,
+              cprn_section_b, cprn_colmar_metz, crpcen,
               enseignants_prive_additionnel, fonction_publique_etat, fspoeie, ieg, ircantec,
               ircec_raap, ircec_raap_taux_amenage, ircec_racd, ircec_racl, msa_non_salaries, msa_rco, msa_salaries,
               opera_de_paris, rafp, ratp, rci, regime_general, sncf, canssm_personnel]

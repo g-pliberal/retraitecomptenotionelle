@@ -7,7 +7,7 @@ regimes: [asv_auxiliaires_medicaux, asv_chirurgiens_dentistes, asv_conventionnes
   asv_directeurs_laboratoire, asv_sages_femmes, carcdsf_complementaire,
   carmf_complementaire, carpimko_complementaire, carpv_complementaire,
   cavamac_complementaire, cavec_complementaire, cavom_complementaire,
-  cavp_complementaire, cipav_complementaire, cprn_complementaire]
+  cavp_complementaire, cipav_complementaire, cprn_complementaire, cprn_colmar_metz]
 etat: transcrite
 effet: >-
   Un texte, non un dispositif (architecture, § 6.1 : « Une règle est un dispositif : ce
@@ -16,9 +16,9 @@ effet: >-
   décret n° 2026-418, et à la fiche de sa règle, qui en coupe les versions (§ 6.6 :
   « Chaque rédaction d'un article est rattachée à une version de fiche ») ; ses
   `sources.lectures` du 31 mai 2026 le font article par article (action 130, E10). Les
-  articles 2 à 6, 8, 13, 16, 18 à 20, 22 et 24 à 26 touchent quinze régimes que le
-  modèle calcule ; 7, 9 à 12, 14, 15, 17, 21, 23, 27 et 28 des régimes qu'il ne calcule
-  pas (notaires de Colmar, invalidité-décès) ; 1, 29, 30 et 31 n'écrivent aucune règle
+  articles 2 à 8, 13, 16, 18 à 20, 22 et 24 à 26 touchent seize régimes que le
+  modèle calcule ; 9 à 12, 14, 15, 17, 21, 23, 27 et 28 des régimes qu'il ne calcule
+  pas (invalidité-décès) ; 1, 29, 30 et 31 n'écrivent aucune règle
   de calcul. Ce que le modèle ne sert pas, et ce qu'il sert à tort, `sources.a_relire`
   le dit : à la Cipav, une erreur (E9), qui vaut depuis le 1er janvier 2023 (E11) ; à la
   CARMF, deux ; à la CARCDSF, une (E10).
@@ -382,7 +382,11 @@ sources:
       « relatif au régime d'assurance vieillesse complémentaire spécial aux notaires du
       ressort de la cour d'appel de Colmar » (visa) ; « La durée d'exercice du notaire
       relevant du présent régime a pour point de départ la date de sa prestation de
-      serment. » Un régime que le modèle ne calcule pas : aucune fiche.
+      serment. » « La cotisation […] est établie sur la même assiette que la cotisation de
+      la section C » ; « Le taux de cotisation […] ainsi que la valeur d'achat de son point
+      sont fixés annuellement par décret ». Le modèle le calcule depuis le 25 décembre 2026
+      (`cprn_colmar_metz.yaml`, action 193) : 3,80 % en 2026, au prix du point C ; aucune
+      fiche de règle.
     date: 2026-05-31
   - type: jorf
     reference: >-
@@ -618,7 +622,8 @@ code:
     regimes/carpimko_complementaire.yaml, regimes/carpv_complementaire.yaml,
     regimes/cavamac_complementaire.yaml, regimes/cavec_complementaire.yaml,
     regimes/cavom_complementaire.yaml, regimes/cavp_complementaire.yaml,
-    regimes/cipav_complementaire.yaml, regimes/cprn_complementaire.yaml : assiette,
+    regimes/cipav_complementaire.yaml, regimes/cprn_complementaire.yaml,
+    regimes/cprn_colmar_metz.yaml : assiette,
     taux_cotisation_retraite, avantages_non_contributifs, dispense_de_debut,
     exemption_passe_l_age
   tests:

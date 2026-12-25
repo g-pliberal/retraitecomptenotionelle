@@ -24,7 +24,8 @@ inventaire:
   gestionnaire: cnavpl
   couverture: partiel
   statuts: [profession_liberale, liberal_non_reglemente, auxiliaire_medical, pharmacien,
-            expert_comptable, agent_general_assurance, notaire, veterinaire,
+            expert_comptable, agent_general_assurance, notaire, notaire_alsace_moselle,
+            veterinaire,
             officier_ministeriel, chirurgien_dentiste_ou_sage_femme, medecin_liberal,
             medecin_liberal_secteur_2, sage_femme, biologiste_liberal]
   textes:

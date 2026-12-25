@@ -20,8 +20,8 @@ appliquées à travers son histoire. Ce document fait la première moitié ; la
 seconde est l'étape suivante, esquissée en fin de page.
 
 <!-- compte:debut -->
-L'inventaire compte **134 lignes** : 35 régimes modélisés,
-54 calculés mais incomplets, 3 affiliations portées par un statut,
+L'inventaire compte **135 lignes** : 35 régimes modélisés,
+55 calculés mais incomplets, 3 affiliations portées par un statut,
 33 hors champ — 9 à modéliser.
 <!-- compte:fin -->
 
@@ -190,7 +190,7 @@ entreprise ou d'un métier.
 | Régime complémentaire des entrepreneurs du bâtiment et des travaux publics (1950-1998) | non-salariés | 1950-2023 | ✚ à modéliser | `commercant` | Rien n'est porté. La cotisation est assise sur les salaires que l'entrepreneur déclarait aux caisses de congés payés pour son personnel : 1 % en 1950, cotisation générale comprise ; 1 % de cotisation complémentaire en 1958, de 135 à 1 800 points par an ; six classes en 1963 ; une cotisation de valorisation en 1967 ; 1,2 % au 1er juillet 1969 (décrets lus au fac-similé du JO). La carrière individuelle du modèle ne connaît pas ces salaires, et le prix du point (article 9 du règlement statutaire), le taux de la cotisation de valorisation et la valeur de service du point ne sont pas au JO : règlements statutaires de la caisse, celui de 1999 au Bulletin officiel. |
 | Régime complémentaire des indépendants (`rci`) | non-salariés | depuis 2013 | ✅ modélisé | `artisan`, `commercant`, `conjoint_collaborateur_artisan`, `conjoint_collaborateur_commercant`, `gerant_debit_tabac`, `micro_entrepreneur`, `liberal_non_reglemente` |  |
 | Régime micro-social des micro-entrepreneurs | non-salariés | depuis 2009 | ↪ portée par un statut | `micro_entrepreneur` | Le statut `micro_entrepreneur` route les régimes du commerçant sur le revenu reconstitué (chiffre d'affaires après abattement). Depuis 2023, les trimestres se valident sur le revenu que la cotisation achète, taux global, part de base et taux de base, et le compte notionnel porte la part de base et la part complémentaire du forfait (`legislation/micro_social.yaml`, D. 613-4, D. 613-6, circulaire Cnav n° 2024-23) ; le barème sur le revenu abattu s'en écartait de +39 % pour le libéral de 2023, de +13 à +15 % pour la Cipav de 2023 à 2025. Ce revenu cotisé est aussi celui du revenu annuel moyen (R. 351-29, I, B, et D. 634-3 ; R. 634-1 jusqu'en 2025), et ses parts achètent ses points de RCI, de CNAVPL et de Cipav (règlement du RCI, articles 3 et 47 ; D. 643-1). La saisie prend le chiffre d'affaires et l'activité (champ « micro »), l'abat de 71, 50 ou 34 % (L. 613-7, II) et route la Cipav vers les régimes du libéral. Depuis 2018, la table porte les clefs de la Cnav (circulaire n° 2025-20), depuis 2019 la répartition de la Cipav (D. 131-5-3), de 2017 à 2019 les seuils que la caisse publie, le forfait allant d'abord à la CSG, à la CRDS et à la maladie (L. 613-9, D. 133-4), et de 2009 à 2015 la compensation de l'État (L. 133-6-8-2, D. 131-6-4). Non portés : en 2016, ni seuil ni clef, où le revenu abattu valide ; en 2016 et 2017, les clefs, où le barème approche le forfait ; de 2017 à 2019, la part de base de cet ordre dans le revenu annuel moyen et le compte ; la règle de la CNAVPL pour la Cipav avant 2023 ; l'arrondi des points du RCI à l'entier ; la location de meublés de tourisme (D. 613-4, c : 6 % des recettes ; D. 613-6 : 50,20 % à la base et 18,60 % au RCI en 2026), que la saisie n'offre pas. |
-| Régime de base des professions libérales (CNAVPL) (`cnavpl`) | libéral | depuis 1949 | ◐ partiel | `profession_liberale`, `liberal_non_reglemente`, `auxiliaire_medical`, `pharmacien`, `expert_comptable`, `agent_general_assurance`, `notaire`, `veterinaire`, `officier_ministeriel`, `chirurgien_dentiste_ou_sage_femme`, `medecin_liberal`, `medecin_liberal_secteur_2`, `sage_femme`, `biologiste_liberal` | Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemente` le route ainsi, à la date d'installation. Le droit d'option de 2019 à 2023, par lequel un affilié d'avant pouvait rejoindre la sécurité sociale des indépendants, n'est pas porté ; ni la cotisation de la CNAVPL sur les revenus d'avant 1949, qui n'existait pas. Les cent points que D. 643-1 attribue au trimestre d'un accouchement sont servis depuis le 4 décembre 2026 (fiche `cnavpl_points_d_accouchement`). |
+| Régime de base des professions libérales (CNAVPL) (`cnavpl`) | libéral | depuis 1949 | ◐ partiel | `profession_liberale`, `liberal_non_reglemente`, `auxiliaire_medical`, `pharmacien`, `expert_comptable`, `agent_general_assurance`, `notaire`, `notaire_alsace_moselle`, `veterinaire`, `officier_ministeriel`, `chirurgien_dentiste_ou_sage_femme`, `medecin_liberal`, `medecin_liberal_secteur_2`, `sage_femme`, `biologiste_liberal` | Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemente` le route ainsi, à la date d'installation. Le droit d'option de 2019 à 2023, par lequel un affilié d'avant pouvait rejoindre la sécurité sociale des indépendants, n'est pas porté ; ni la cotisation de la CNAVPL sur les revenus d'avant 1949, qui n'existait pas. Les cent points que D. 643-1 attribue au trimestre d'un accouchement sont servis depuis le 4 décembre 2026 (fiche `cnavpl_points_d_accouchement`). |
 | Complémentaire des médecins (CARMF) (`carmf_complementaire`) | libéral | depuis 1949 | ✅ modélisé | `medecin_liberal`, `medecin_liberal_secteur_2` |  |
 | Complémentaire des chirurgiens-dentistes et des sages-femmes (CARCDSF) (`carcdsf_complementaire`) | libéral | depuis 1949 | ◐ partiel | `chirurgien_dentiste_ou_sage_femme`, `sage_femme` | Les statuts d'avant 2007, publiés au Bulletin officiel, ne sont pas lus : avant le 11 octobre 2007 la fiche garde la règle d'âge du régime de base. Le tableau de minoration de 2011 et de 2012, publié en image, est transcrit dans la fiche `carcdsf_minoration_age_seul`. Les cotisations achètent des points au prix de l'année (valeurs_point.csv), servis à la valeur que la caisse publie ; le nombre de points d'avant 1981 (douze présumés), le prix des années 1983, 1986 à 1988 et 1991 et la valeur de service d'avant 1999 et de 2006, 2013 à 2016, 2018 et 2019 sont présumés ou interpolés. |
 | Complémentaire des pharmaciens (CAVP) (`cavp_complementaire`) | libéral | depuis 1949 | ◐ partiel | `pharmacien`, `biologiste_liberal` | La cotisation de référence est lue au décret de chaque année de 2009 à 2025, et à la caisse pour 2008 et 2026 ; avant 2008, le conseil d'administration la fixait sans texte publié, et la fiche reconduit le forfait de 2008 par les prix. La valeur du trimestre est lue de 2008 à 2026, sauf 2009 à 2011 et 2014-2015, interpolées ; avant 2018, et en 2019 et 2021, c'est celle des nés jusqu'en 1952, divisée par 0,96. Rien n'est consolidé avant 1978 ; la règle qui valide un trimestre dans l'année d'affiliation ou de cessation n'est pas lue ; le volet en capitalisation n'est pas chiffré (fiches `cavp_capitalisation` et `cavp_capitalisation_rente`). L'assiette originelle de 1949, le prix de vente des spécialités, est lue mais ne se chiffre pas : ni l'arrêté de taux ni le chiffre d'affaires. |
@@ -200,8 +200,9 @@ entreprise ou d'un métier.
 | Complémentaire des experts-comptables et commissaires aux comptes (CAVEC) (`cavec_complementaire`) | libéral | depuis 1953 | ✅ modélisé | `expert_comptable` |  |
 | Complémentaire des officiers ministériels (CAVOM) (`cavom_complementaire`) | libéral | depuis 1979 | ◐ partiel | `officier_ministeriel` | Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est servi classe par classe, mais ses bornes de revenu, fixées par les statuts hors index, ne sont connues que pour 2014 et ramenées au plafond les autres années ; la classe de 1979, la classe B pour tous, ne dépend pas du revenu, et l'option n'est pas servie. Les points de ces classes sont comptés au prix de chaque exercice, mais la valeur de service n'est connue qu'en 2012-2016, 2021, 2023 et 2026, et un départ d'avant 2012 reçoit celle de 2012 ramenée aux prix. Les régimes des huissiers (1953) et des officiers ministériels (1955), que le décret remplace, lus au Journal officiel, ne sont pas portés : en classe I, l'officier ministériel qui n'est pas huissier y acquiert 92 points de 1956 à 1978. |
 | Complémentaire de la Cipav (`cipav_complementaire`) | libéral | depuis 1979 | ✅ modélisé | `profession_liberale`, `liberal_non_reglemente` |  |
-| Complémentaire des notaires (CPRN), section C (`cprn_complementaire`) | libéral | depuis 1949 | ◐ partiel | `notaire` | La section B, par classes, est la fiche cprn_section_b, servie au plancher. La section C est assise sur le revenu de l'année même, plutôt que sur la moyenne des produits des exercices N-4 à N-2 dans la limite de trois fois celle du notariat. Les versions de 1983, 2005 et 2014 de l'article 2 du décret n° 49-578 datent la section C à 4,5 % des produits de l'office, mais rien n'est consolidé avant 1983 ; les statuts d'avant 2014 ne sont pas dans l'index. |
-| Complémentaire des notaires (CPRN), section B (`cprn_section_b`) | libéral | depuis 1962 | ◐ partiel | `notaire` | Depuis 2014, la classe suit les produits de l'office, rangés par des bornes que le conseil d'administration fixe sans les publier : le modèle s'en tient à la classe 1, sûre les six premières années, plancher au-delà. Avant 2014, la classe est un choix, que le modèle ne prête pas : il sert la classe d'office. Les montants d'avant 2002, les valeurs de service d'avant 2004 et les coefficients d'âge de la cotisation du notaire assermenté avant 2014 ne sont pas lus. |
+| Complémentaire des notaires (CPRN), section C (`cprn_complementaire`) | libéral | depuis 1949 | ◐ partiel | `notaire`, `notaire_alsace_moselle` | La section B, par classes, est la fiche cprn_section_b, servie au plancher. La section C est assise sur le revenu de l'année même, plutôt que sur la moyenne des produits des exercices N-4 à N-2 dans la limite de trois fois celle du notariat. Les versions de 1983, 2005 et 2014 de l'article 2 du décret n° 49-578 datent la section C à 4,5 % des produits de l'office, mais rien n'est consolidé avant 1983 ; les statuts d'avant 2014 ne sont pas dans l'index. |
+| Complémentaire des notaires (CPRN), section B (`cprn_section_b`) | libéral | depuis 1962 | ◐ partiel | `notaire`, `notaire_alsace_moselle` | Depuis 2014, la classe suit les produits de l'office, rangés par des bornes que le conseil d'administration fixe sans les publier : le modèle s'en tient à la classe 1, sûre les six premières années, plancher au-delà. Avant 2014, la classe est un choix, que le modèle ne prête pas : il sert la classe d'office. Les montants d'avant 2002, les valeurs de service d'avant 2004 et les coefficients d'âge de la cotisation du notaire assermenté avant 2014 ne sont pas lus. |
+| Régime complémentaire spécial des notaires d'Alsace-Moselle (CPRN) (`cprn_colmar_metz`) | libéral | depuis 1951 | ◐ partiel | `notaire_alsace_moselle` | Le taux n'est publié que depuis 2022 : 3,60 %, que la fiche reconduit jusqu'en 1951 ; les cotisations encaissées le confirment depuis 2016. LES PENSIONS D'APRÈS JUILLET 2026 SONT UNE LECTURE : le règlement ne dit plus l'allocation « en principe égale » à celle de la section C, mais aucun texte lu ne le relève, et le représentant de ces notaires dit encore, ce mois-là, que leur supplément « est égal à l'allocation de la Section C » (Fil d'info n° 21, p. 8). Si l'égalité demeure, ces pensions sont sous-estimées de 2 à 8 % selon l'année du départ. Leurs points d'avant 2020, où la caisse ne donne pas de prix du point à ce régime, sont pris égaux à ceux de la section C ; un relevé de points trancherait. Comme à la section C, le revenu de l'année tient lieu de la moyenne des produits des exercices N-4 à N-2, et le minimum de points, qui ne joue que pour les pensions d'avant, n'est pas servi. L'allocation supposait d'avoir fini sa carrière en Alsace-Moselle : le modèle ne le vérifie pas, et ne compte à qui a changé de ressort que ses années d'Alsace-Moselle. Le décret de décembre 2026 sur les paramètres de l'année ne dit rien de ce régime : le taux de 2026 vient de la caisse, et son prix du point est celui de la section C, comme de 2020 à 2025. |
 | Caisse de retraite de l'enseignement, des arts appliqués, du sport et du tourisme (CREA) | libéral | 1949-2004 | ⊘ hors champ | — | Section de la CNAVPL dès l'organisation de 1949 (professeurs de musique et musiciens, artistes hors L. 631-1), nommée CREA en 1977 et fondue dans la Cipav au 1er janvier 2004, qui a repris ses affiliés et leurs points ; le statut `profession_liberale` route vers la Cipav sur toute la période, et le barème propre de la CREA n'est pas au Journal officiel, qui n'a que l'arrêté de 1952 sur ses taux et les arrêtés d'approbation de ses statuts. |
 | Prestation complémentaire de vieillesse des médecins conventionnés (ASV) (`asv_conventionnes`) | libéral | depuis 1972 | ◐ partiel | `medecin_liberal`, `medecin_liberal_secteur_2` | La fiche porte les médecins ; les auxiliaires médicaux et les chirurgiens-dentistes ont la leur depuis le 14 octobre 2026 (asv_auxiliaires_medicaux, asv_chirurgiens_dentistes, action 138, étape 18), et les sages-femmes et les directeurs de laboratoire depuis le même jour (asv_sages_femmes, asv_directeurs_laboratoire). En secteur 1, les caisses paient les deux tiers, que le compte notionnel reçoit comme une part patronale ; en secteur 2, statut à part depuis le même jour, le médecin paie tout, et le compte le porte comme sa cotisation. Le forfait de 2017 à 2024, revalorisé sur le revenu moyen des médecins, est projeté sur les prix depuis 2016. Le tarif de la consultation, base du forfait jusqu'en 2011, n'est pas une série du dépôt : la fiche le prend à 75 F en 1985, 100 F en 1993, 1994 et 1995, 110 F en 1999 et 20 € en 2004, et le porte par les prix entre ces années. |
 | Prestations complémentaires de vieillesse des auxiliaires médicaux conventionnés (PCV, ex-ASV) (`asv_auxiliaires_medicaux`) | libéral | depuis 1975 | ◐ partiel | `auxiliaire_medical` | La série de l'index AMV d'avant 2008, qui fait la cotisation et la valeur du point avant le décret de 2008 (présumées sur 2007 et 2008). L'arrondi au dixième supérieur des points d'ajustement, et l'assiette de l'avant-dernière année. Le partage du forfait et de l'ajustement avec l'assurance maladie, lu pour 2025, est présumé à toutes les années. |
@@ -228,7 +229,7 @@ entreprise ou d'un métier.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**68 gestionnaires** gèrent les 104 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**68 gestionnaires** gèrent les 105 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
@@ -276,7 +277,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse nationale des industries électriques et gazières (CNIEG) | — | Régime des industries électriques et gazières (CNIEG) ; Régime de retraite des industries électriques et gazières d'Algérie, du Maroc et de Tunisie |
 | Établissement national des invalides de la marine (ENIM) | — | Régime des marins (ENIM) |
 | Caisse de retraite et de prévoyance des clercs et employés de notaires (CRPCEN) | — | Régime des clercs et employés de notaires (CRPCEN) |
-| Caisse de réserve des employés de la Banque de France | — | Régime spécial de retraite de la Banque de France |
+| Caisse de réserve des employés de la Banque de France | Caisse des dépôts et consignations | Régime spécial de retraite de la Banque de France |
 | Caisse de retraites des personnels de l'Opéra national de Paris (CROPERA) | — | Régime de retraite du personnel de l'Opéra national de Paris |
 | Caisse de retraites des personnels de la Comédie-Française (CRPCF) | — | Régime de retraite du personnel de la Comédie-Française |
 | Port autonome de Strasbourg | — | Régime de retraite du personnel du port autonome de Strasbourg |
@@ -300,7 +301,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse d'assurance vieillesse des experts-comptables et des commissaires aux comptes (CAVEC) | — | Complémentaire des experts-comptables et commissaires aux comptes (CAVEC) |
 | Caisse d'assurance vieillesse des officiers ministériels, officiers publics et des compagnies judiciaires (CAVOM) | — | Complémentaire des officiers ministériels (CAVOM) |
 | Caisse interprofessionnelle de prévoyance et d'assurance vieillesse (Cipav) | — | Complémentaire de la Cipav |
-| Caisse de prévoyance et de retraite des notaires (CPRN) | — | Complémentaire des notaires (CPRN), section C ; Complémentaire des notaires (CPRN), section B |
+| Caisse de prévoyance et de retraite des notaires (CPRN) | — | Complémentaire des notaires (CPRN), section C ; Complémentaire des notaires (CPRN), section B ; Régime complémentaire spécial des notaires d'Alsace-Moselle (CPRN) |
 | Caisse nationale des barreaux français (CNBF) | — | Régime de base des avocats (CNBF) ; Complémentaire des avocats (CNBF) |
 
 ### Ceux qui ont disparu, ou laissé leurs régimes à un autre
@@ -740,10 +741,10 @@ de 2028.
 ## Ce qu'une huitième passe a trouvé : les recherches de Gemini
 
 Le 25 décembre 2026 toujours (action 193), le propriétaire pose la même question à
-Gemini, et en donne une première analyse ; une seconde doit suivre. Chaque régime
-obligatoire qu'elle nomme avait déjà sa fiche, ou une raison écrite de ne pas en avoir.
-Mais deux de nos fiches avaient une date de fermeture fausse, et une troisième une
-phrase fausse.
+Gemini, et en donne deux analyses. Chaque régime obligatoire que nomme la première avait
+déjà sa fiche, ou une raison écrite de ne pas en avoir. Mais deux de nos fiches avaient
+une date de fermeture fausse, et une troisième une phrase fausse. La seconde nomme un
+régime obligatoire que nous n'avions pas : elle est plus bas.
 
 **Le port de Strasbourg ne prend plus de nouveaux depuis 2016** (`port_strasbourg`).
 Le port écrit que son régime est « en extinction depuis 2016 »
@@ -779,6 +780,58 @@ retraite mutualiste du combattant est facultative.
 du Sénat recruté depuis 2023 : aucune source officielle ne le dit parmi celles qui ont
 été lues, et la fiche ne change pas. Elle donne aux buralistes leur taux de 2024, et aux
 pompiers volontaires une cotisation qui n'existe plus.
+
+### La seconde analyse : un régime obligatoire manquait
+
+**Les notaires d'Alsace-Moselle ont un régime de plus que leurs confrères**
+(`cprn_colmar_metz`). Depuis 1951, le notaire du ressort des cours d'appel de Colmar et
+de Metz cotise, en plus de la base et des deux sections de la complémentaire, à un régime
+obligatoire que la CPRN tient dans des comptes à part (décret n° 51-310, articles 1er et
+5, `LEGIARTI000006781257` et `LEGIARTI000054168227`). Ailleurs, un notaire présente son
+successeur, qui lui paie sa charge ; en Alsace-Moselle, il ne le peut pas, et ce régime
+le compense. La cotisation est de 3,60 % des produits de l'office, 3,80 % en 2026. La
+pension a été la même que celle de la section C, la complémentaire proportionnelle de
+tous les notaires : chacune fait 34,26 % de leur pension moyenne en 2023
+([rapport d'activité 2023, page 13](https://cprn.fr/wp-content/uploads/cprn-rapport-dactivite-2023.pdf)).
+Ils sont plus de 320 en activité
+([lettre de la caisse, juillet 2026, page 7](https://cprn.fr/wp-content/uploads/Fil-Info-N%C2%B021_pap.pdf)).
+Le dépôt l'avait croisé le 6 novembre 2026, à l'article 7 du décret n° 2026-418, et rangé
+parmi les régimes qu'il ne calcule pas.
+
+**Sa règle a changé le 18 juillet 2026.** Avant, son règlement promettait une allocation
+« en principe égale » à celle de la section C (arrêté du 31 mai 2017,
+`JORFARTI000034975971`, article 6). Le nouveau (arrêté du 10 juillet 2026,
+`LEGIARTI000054437637`) ne le dit plus. Le modèle sert donc deux pensions selon le jour
+du départ : égale à celle de la section C avant cette date, comptée ensuite aux points
+que la cotisation du régime achète depuis 2020. C'est une lecture, que la fiche dit.
+
+**Le prix du point des notaires était publié, et nous ne le lisions pas**
+(`cprn_complementaire`). La caisse donne, année par année, ce que coûte un point de la
+section C et ce qu'il rapporte. Le modèle servait toutes les cotisations au rendement de
+l'année du départ, et tenait ce rendement à 4,12 % de 2012 à 2023, quand il avait monté
+à 4,88 %. Il achète maintenant les points au prix de chaque année depuis 2004
+(`valeurs_point.csv`).
+
+**Les médecins des hôpitaux universitaires cotisent à l'Ircantec depuis septembre 2024**
+(`ircantec`), sur ce que l'hôpital leur paie en plus de leur traitement de professeur ou
+de maître de conférences (décret n° 2024-767, `JORFARTI000049908403`). La fiche ne les
+nommait pas.
+
+**La Caisse des dépôts gère les retraites de la Banque de France** (`banque_de_france`).
+Elle les liquide et les paie pour le compte de la Banque, qui garde les placements de sa
+caisse de réserve (décret n° 2007-262, article 1er, `LEGIARTI000047909408` ;
+[fiche du COR, 2024](https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_BDF_vf.pdf)).
+La fiche disait « gestion : sa caisse ».
+
+**Ce que l'analyse dit de faux, ou de dépassé.** Elle ferme le régime de retraite du port
+de Bordeaux en 2018 : c'est la maladie, la maternité et le décès qui sont passés au
+régime général le 1er janvier 2018 (loi n° 2015-1702, article 30,
+`LEGIARTI000036390401`). Elle donne aux agents de change un régime spécial, qu'ils n'ont
+pas eu : ils étaient à la CAVOM, la caisse des officiers ministériels, et leur retraite de
+base est passée au régime général le 1er janvier 1989 (loi n° 89-18, article 19,
+`LEGIARTI000006756506`). Elle ferme la SEITA en 1985, et le port de Strasbourg en 2015 :
+les textes disent juillet 1980, et le port, 2016. L'Arrco couvre Saint-Pierre-et-Miquelon
+depuis 1988, et non 1995 (arrêté du 21 juin 1988, `JORFTEXT000000498739`).
 
 ## Ce qui a été cherché sans être trouvé
 

@@ -730,6 +730,10 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "valeurs_point_cprn_section_b_certifiee": "regimes/valeurs_point.csv",
         "valeurs_point_cprn_section_b_haute": "regimes/valeurs_point.csv",
         "valeurs_point_cprn_section_b_estimee": "regimes/valeurs_point.csv",
+        # La section C, de même (action 193, 25 décembre 2026).
+        "valeurs_point_cprn_section_c_certifiee": "regimes/valeurs_point.csv",
+        "valeurs_point_cprn_section_c_haute": "regimes/valeurs_point.csv",
+        "valeurs_point_cprn_section_c_estimee": "regimes/valeurs_point.csv",
         "employeur_public_etat":
             "legislation/contribution_employeur_public.csv",
         "employeur_public_etat_implicite":
@@ -3272,7 +3276,8 @@ def test_les_statuts_sans_employeur_sont_marques():
                     "chirurgien_dentiste_ou_sage_femme", "expert_comptable",
                     "sage_femme", "biologiste_liberal", "medecin_liberal_secteur_2",
                     "pharmacien", "auxiliaire_medical", "veterinaire",
-                    "officier_ministeriel", "notaire", "liberal_non_reglemente",
+                    "officier_ministeriel", "notaire", "notaire_alsace_moselle",
+                    "liberal_non_reglemente",
                     "gerant_debit_tabac", "micro_entrepreneur",
                     "conjoint_collaborateur_artisan", "conjoint_collaborateur_commercant",
                     "independant_mayotte",
@@ -3671,6 +3676,8 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
                  "cprn_complementaire", "cnbf", "micro_entrepreneurs", "asv_conventionnes",
                  "gerants_debits_tabac", "cssm_mayotte", "assemblees_parlementaires",
                  "senateurs", "personnel_assemblee_nationale", "personnel_senat",
+                 # Le 25 décembre 2026, trouvé par la seconde analyse de Gemini.
+                 "cprn_colmar_metz",
                  # Le 25 décembre 2026, lus sur les listes officielles
                  # (`_listes_officielles.yaml`).
                  "journaux_officiels", "pilotes_maritimes", "polynesie_milieu_rural",

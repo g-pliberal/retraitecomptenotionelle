@@ -665,7 +665,14 @@ def test_la_complementaire_des_medecins_perd_ce_que_la_base_n_absorbe_pas(simula
                 cumul.PLAFONNEE, "imputee_sur_la_base", 0.0)
 
 
-def test_le_notaire_liberal_n_a_pas_droit_a_sa_complementaire(simulateur):
+@pytest.mark.parametrize("statut, regime", [
+    ("notaire", "cprn_complementaire"), ("notaire", "cprn_section_b"),
+    # Le notaire de Colmar ou de Metz exerce la même profession, et son régime
+    # spécial suit le même règlement, « mutatis mutandis ».
+    ("notaire_alsace_moselle", "cprn_complementaire"),
+    ("notaire_alsace_moselle", "cprn_colmar_metz"),
+])
+def test_le_notaire_liberal_n_a_pas_droit_a_sa_complementaire(simulateur, statut, regime):
     """Statuts de la CPRN, depuis 2017 : « Le droit aux allocations est
     compatible avec l'exercice de la profession de notaire salarié [...] Il est
     incompatible avec l'exercice de la profession de notaire libéral » — sous
@@ -674,9 +681,9 @@ def test_le_notaire_liberal_n_a_pas_droit_a_sa_complementaire(simulateur):
     1960 et partie en 2022, elle ne l'aurait pas au départ, l'âge de 2014 à
     2023 étant celui de L. 161-17-2 « différé de vingt-quatre mois »."""
     resultat, _ = _cumul(simulateur, 1962, 62.5,
-                         _emploi(63, 65, affiliation="notaire", niveau=0.3),
-                         _liberale("notaire"))
-    servies = _servies(resultat, "cprn_complementaire")
+                         _emploi(63, 65, affiliation=statut, niveau=0.3),
+                         _liberale(statut))
+    servies = _servies(resultat, regime)
     assert servies
     for tranche, complementaire in servies:
         assert _pension(tranche, "cnavpl").statut == cumul.PLAFONNEE
