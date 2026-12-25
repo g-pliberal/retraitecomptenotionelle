@@ -4,10 +4,12 @@ Un régime fermé ne l'est qu'aux nouveaux entrants. L'agent de la SNCF recruté
 avant le 1er janvier 2020 (loi du 27 juin 2018), ceux de la RATP, des IEG, de
 la CRPCEN et de la Banque de France recrutés avant le 1er septembre 2023 (loi
 n° 2023-270, art. 1er, JORFARTI000047445082), le mineur recruté avant le
-1er septembre 2010 (décret n° 2010-975), l'agent de la SEITA en fonctions
-avant 1981 (loi n° 84-603, art. 6) gardent leur régime jusqu'à leur retraite ;
-le libéral non réglementé installé avant le 1er janvier 2019 reste affilié à
-la CNAVPL et à la Cipav (loi n° 2017-1836, art. 15, JORFARTI000036339157). Le
+1er septembre 2010 (décret n° 2010-975), l'agent de la SEITA en fonctions le
+2 juillet 1980 (décret n° 62-766, art. 107, LEGIARTI000006324542), celui du
+port de Strasbourg recruté avant 2016 gardent leur régime jusqu'à leur
+retraite ; le libéral non réglementé installé avant le 1er janvier 2019 reste
+affilié à la CNAVPL et à la Cipav (loi n° 2017-1836, art. 15,
+JORFARTI000036339157). Le
 compte et le scénario 1 suivent cette clause du grand-père depuis qu'elle est
 écrite (``Affiliations.regimes``, ``annee_entree``) ; la fiche de paie lisait
 les régimes d'un nouvel entrant, et prélevait à ces assurés, passé la
@@ -80,8 +82,13 @@ FERMES = (
      {"regime_general", "agirc_arrco"}),
     ("mineur", 1985, 2010, 2015, {"mines", "carcom", "arrco_tranche_2"},
      {"regime_general", "arrco", "arrco_tranche_2"}),
-    ("agent_seita", 1970, 1981, 1990, {"seita"},
+    ("agent_seita", DateMois(1980, 6), 1980, 1990, {"seita"},
      {"regime_general", "arrco", "arrco_tranche_2"}),
+    # « En extinction depuis 2016 » (projet stratégique 2024-2028 du port, p. 10) ;
+    # un établissement public administratif, dont les nouveaux agents sont
+    # contractuels de droit public : l'Ircantec (L. 921-2-1).
+    ("agent_port_strasbourg", 2005, 2016, 2026, {"port_strasbourg"},
+     {"regime_general", "ircantec"}),
     ("liberal_non_reglemente", 2005, 2019, 2026, {"cnavpl", "cipav_complementaire"},
      {"regime_general", "rci"}),
 )

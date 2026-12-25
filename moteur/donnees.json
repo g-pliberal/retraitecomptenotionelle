@@ -557,7 +557,16 @@
 "releve_par":"salarie_prive_non_cadre",
 "sans_employeur":false
 },
-"agent_port_strasbourg":{"categorie_active":null,"famille":"special","libelle":"Agent du Port autonome de Strasbourg","part_salariale_seule":false,"pension_militaire":null,"periodes":[{"debut":1930,"fin":null,"regimes":["port_strasbourg"]}],"releve_par":null,"sans_employeur":false},
+"agent_port_strasbourg":{
+"categorie_active":null,
+"famille":"special",
+"libelle":"Agent du Port autonome de Strasbourg",
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[{"debut":1930,"entres_avant":2016,"fin":null,"regimes":["port_strasbourg"]},{"debut":2016,"entres_depuis":2016,"fin":null,"regimes":["regime_general","ircantec"]}],
+"releve_par":"contractuel_public",
+"sans_employeur":false
+},
 "agent_ratp":{
 "categorie_active":null,
 "famille":"special",
@@ -574,7 +583,7 @@
 "libelle":"Agent du personnel de la SEITA",
 "part_salariale_seule":false,
 "pension_militaire":null,
-"periodes":[{"debut":1935,"entres_avant":1981,"fin":null,"regimes":["seita"]},{"debut":1981,"entres_depuis":1981,"fin":2018,"regimes":["regime_general","arrco","arrco_tranche_2"]},{"debut":2019,"entres_depuis":1981,"fin":null,"regimes":["regime_general","agirc_arrco"]}],
+"periodes":[{"debut":1935,"entres_avant":"1980-07","fin":null,"regimes":["seita"]},{"debut":1980,"entres_depuis":"1980-07","fin":2018,"regimes":["regime_general","arrco","arrco_tranche_2"]},{"debut":2019,"entres_depuis":"1980-07","fin":null,"regimes":["regime_general","agirc_arrco"]}],
 "releve_par":"salarie_prive_non_cadre",
 "sans_employeur":false
 },
@@ -18549,21 +18558,21 @@ true
 ]
 },
 "port_strasbourg":{
-"argent":"Les retenues des agents et ce que le port y verse.",
+"argent":"Les retenues des agents et ce que le port y verse, sans subvention de l'État.",
 "calcul":"Pension = traitement × un taux par annuité, au règlement du port.",
 "court":"Port de Strasbourg",
 "decide":"Le port, par son règlement de retraite.",
-"droits":"Des années de service au port.",
+"droits":"Des années de service au port, pour les agents recrutés avant 2016.",
 "effectifsManquent":"Source cherchée : les comptes du port, qui ne publient ni ses cotisants ni ses pensionnés.",
-"fait":"Un régime propre à un seul établissement, réglé par lui.",
+"fait":"Fermé aux nouveaux depuis 2016. Environ 150 cotisants pour 200 retraités, disait-on à l'Assemblée nationale en 2020.",
 "famille":"special",
 "mode":"annuités",
 "nom":"La retraite du personnel du Port autonome de Strasbourg",
-"pour":"Les agents du Port autonome de Strasbourg, sous son règlement de retraite.",
+"pour":"Les agents du Port autonome de Strasbourg recrutés avant 2016, sous son règlement de retraite.",
 "rang":482,
 "regime":"port_strasbourg",
 "simulateur":"Son règlement n'est pas publié : le résultat est une estimation, avec les mêmes règles de 1930 à aujourd'hui.",
-"textes":[["règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)",null]]
+"textes":[["règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)",null],["fiche du régime à l'Union Retraite : créé en 1873",null],["projet stratégique 2024-2028 du port : le régime est « en extinction depuis 2016 »",null]]
 },
 "ports_autonomes_titulaires":{
 "argent":"Les retenues des agents et ce que chaque port verse à sa caisse.",
@@ -18719,7 +18728,7 @@ true
 "textes":[["décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres","LEGITEXT000006063310"],["code de l'éducation, R. 914-120 : les conditions du départ","LEGIARTI000020055876"],["code de l'éducation, L. 914-1-1 : le régime temporaire de retraite","LEGIARTI000025058639"]]
 },
 "sapeurs_pompiers_volontaires":{
-"argent":"Les services d'incendie et l'État, sans cotisation du volontaire ; l'État y a mis 17,65 millions d'euros en 2024.",
+"argent":"Les services d'incendie et l'État ; l'État y a mis 17,65 millions d'euros en 2024. Le volontaire n'y cotise pas : ce qu'il avait versé de 2005 à 2015 lui a été remboursé.",
 "calcul":"Une allocation annuelle, qui monte avec chaque tranche de service.",
 "court":"Sapeurs-pompiers volontaires",
 "decide":"Le Parlement, par la loi de 1996 ; l'APFR gère et contrôle.",
@@ -18741,18 +18750,22 @@ true
 "calcul":"Pension = traitement de base × 2 % par année de service, 75 % au plus ; 10 % de plus pour trois enfants élevés.",
 "court":"Ex-SEITA",
 "decide":"Le gouvernement, par décret ; l'APC liquide et paie pour l'État.",
-"droits":"Des années de service, jusqu'au départ des agents recrutés avant 1981.",
+"droits":"Des années de service, jusqu'au départ des agents recrutés avant juillet 1980.",
 "exemple":{"age":62,"naissance":1955},
-"fait":"Fermé aux recrutements en 1981 : aucun cotisant, {retraites} bénéficiaires en {annee}.",
+"fait":"Fermé aux recrutements en juillet 1980 : aucun cotisant, {retraites} bénéficiaires en {annee}.",
 "famille":"special",
 "mode":"annuités",
 "nom":"Le régime du personnel de l'ex-SEITA",
-"pour":"Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis, il ne fait plus que payer des pensions.",
+"pour":"Le personnel des tabacs et allumettes recruté avant juillet 1980 ; fermé depuis, il ne fait plus que payer des pensions.",
 "rang":350,
 "regime":"seita",
 "role":"ferme",
 "simulateur":"Le départ à 55 ans des ouvrières n'y est pas. Il prend le salaire des six derniers mois, quand le texte retient le plus élevé de trois années de suite.",
-"textes":[["décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus","LEGIARTI000006324645"],["loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste","LEGIARTI000006302124"]]
+"textes":[
+["décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus","LEGIARTI000006324645"],
+["décret n° 62-766, article 107 : les agents en fonctions le 2 juillet 1980","LEGIARTI000006324542"],
+["loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste","LEGIARTI000006302124"]
+]
 },
 "senateurs":{
 "argent":"En 2025 : 4,83 millions d'euros de cotisations des sénateurs et 8,50 du Sénat, pour 41,98 de pensions ; les placements de la caisse paient le reste, sans subvention d'équilibre.",
@@ -46382,6 +46395,7 @@ null
 "clerc_de_notaire",
 "agent_banque_de_france",
 "agent_seita",
+"agent_port_strasbourg",
 "agent_statutaire_canssm",
 "agent_chemins_fer_secondaires",
 "agent_chemins_fer_secondaires_actif",
@@ -46928,7 +46942,7 @@ null
 "nom":"Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec)",
 "population":"Les contractuels de l'État, des collectivités et des hôpitaux, et les élus locaux : leur complémentaire.",
 "raison_hors_champ":"",
-"statuts":["contractuel_public","contractuel_public_non_cadre","elu_local","elu_local_affilie_en_1992","elu_local_ayant_cesse_son_activite","membre_cese","agent_statutaire_canssm"],
+"statuts":["contractuel_public","contractuel_public_non_cadre","elu_local","elu_local_affilie_en_1992","elu_local_ayant_cesse_son_activite","membre_cese","agent_statutaire_canssm","agent_port_strasbourg"],
 "succede_a":["ipacte","igrante"],
 "textes":[
 {"id":"JORFTEXT000000306984","reference":"décret n° 70-1277 du 23 décembre 1970"},
@@ -48100,19 +48114,23 @@ null
 {
 "code":"port_strasbourg",
 "couverture":"partiel",
-"creation":1926,
+"creation":1873,
 "extinction":null,
 "famille":"special",
-"fermeture":null,
+"fermeture":2016,
 "gestionnaires":["port_strasbourg"],
 "integre_dans":null,
-"manque":"Le règlement de retraite est un acte de l'établissement, absent de LEGI et du JORF, qui ne portent que le décret constitutif de 1925 (LEGIARTI000021290664), l'affiliation au régime local d'Alsace-Moselle (L. 325-1, LEGIARTI000006742525), la liste des régimes spéciaux de 2014 (JORFARTI000029964983) et des décrets de compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`.",
+"manque":"Le règlement de retraite est un acte de l'établissement, absent de LEGI et du JORF, qui ne portent que le décret constitutif de 1925 (LEGIARTI000021290664), l'affiliation au régime local d'Alsace-Moselle (L. 325-1, LEGIARTI000006742525), la liste des régimes spéciaux de 2014 (JORFARTI000029964983) et des décrets de compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`. L'acte qui a fermé le régime aux nouveaux recrutés n'est pas lu non plus : le port dit 2016, sans le mois. La durée du taux plein est peut-être passée de 37,5 à 40 ans : c'est ce que donnerait le rapport de 2024 de son commissaire aux comptes, vu seulement dans un extrait de moteur de recherche.",
 "nom":"Régime de retraite du personnel du port autonome de Strasbourg",
-"population":"Les agents du Port autonome de Strasbourg, sous son règlement de retraite.",
+"population":"Les agents du Port autonome de Strasbourg recrutés avant 2016, sous son règlement de retraite.",
 "raison_hors_champ":"",
 "statuts":["agent_port_strasbourg"],
 "succede_a":[],
-"textes":[{"id":null,"reference":"règlement de retraite du port autonome de Strasbourg (acte de l'établissement, hors JORF)"}]
+"textes":[
+{"id":null,"reference":"règlement de retraite du port autonome de Strasbourg (acte de l'établissement, hors JORF)"},
+{"id":null,"reference":"Union Retraite, « La retraite des salariés du port autonome de Strasbourg » : « Date de création : 1873 » (info-retraite.fr, lu le 25 décembre 2026, hors JORF)"},
+{"id":null,"reference":"Port autonome de Strasbourg, projet stratégique 2024-2028, p. 10 : « parmi les régimes spéciaux de retraites (en extinction depuis 2016, mais porté exclusivement par le port sur le plan financier) » (hors JORF)"}
+]
 },
 {
 "code":"seita",
@@ -48120,18 +48138,19 @@ null
 "creation":1935,
 "extinction":null,
 "famille":"special",
-"fermeture":1981,
+"fermeture":1980,
 "gestionnaires":["apc"],
 "integre_dans":null,
 "manque":"Le départ à cinquante-cinq ans des ouvrières qui ont trente ans de services (décret n° 62-766, article 110) n'est pas porté ; les émoluments de base, le traitement le plus élevé de trois années consécutives (article 117), sont ceux des six derniers mois, comme dans la fonction publique.",
 "nom":"Régime de retraite du personnel de la SEITA",
-"population":"Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis, il ne fait plus que payer des pensions.",
+"population":"Le personnel des tabacs et allumettes recruté avant juillet 1980 ; fermé depuis, il ne fait plus que payer des pensions.",
 "raison_hors_champ":"",
 "statuts":["agent_seita"],
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"ordonnance n° 59-80 du 7 janvier 1959, article 3"},
 {"id":"LEGIARTI000006324645","reference":"décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus"},
+{"id":"LEGIARTI000006324542","reference":"décret n° 62-766 du 6 juillet 1962, article 107 (rédaction du décret n° 95-99) : le régime des agents en fonctions à la promulgation de la loi du 2 juillet 1980"},
 {"id":"LEGIARTI000006302124","reference":"loi n° 84-603 du 13 juillet 1984, article 6"},
 {"id":"LEGIARTI000006325837","reference":"décret n° 85-844 du 8 août 1985 portant statut du personnel de la SEITA, article 63"}
 ]
@@ -48457,10 +48476,14 @@ null
 "manque":"",
 "nom":"Prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires",
 "population":"Les sapeurs-pompiers volontaires qui cessent le service après au moins quinze ans.",
-"raison_hors_champ":"Une prestation financée par les collectivités, sans cotisation du bénéficiaire : ce n'est pas un régime de retraite au sens du modèle.",
+"raison_hors_champ":"Une prestation financée par les collectivités, sans cotisation du bénéficiaire : ce n'est pas un régime de retraite au sens du modèle. De 2005 à 2015, le volontaire cotisait, et la loi lui a rendu ce qu'il avait versé.",
 "statuts":[],
 "succede_a":[],
-"textes":[{"id":"LEGIARTI000044375676","reference":"loi n° 96-370 du 3 mai 1996, article 15-1"}]
+"textes":[
+{"id":"LEGIARTI000044375676","reference":"loi n° 96-370 du 3 mai 1996, article 15-1"},
+{"id":"LEGIARTI000044375673","reference":"loi n° 96-370 du 3 mai 1996, article 15-3 : les cotisations versées avant le 1er janvier 2016 sont remboursées au volontaire"},
+{"id":"LEGIARTI000006401983","reference":"décret n° 2005-1150 du 13 septembre 2005, article 3 : la cotisation obligatoire du volontaire, dès la sixième année d'engagement"}
+]
 },
 {
 "code":"cci_paris",
@@ -219478,12 +219501,12 @@ null
 "taux_cotisation_retraite":0.1085
 }
 ],
-"creation":1926,
+"creation":1873,
 "duree_reprise_par":null,
 "etage":"integre",
 "extinction":null,
 "famille":"special",
-"fermeture":null,
+"fermeture":2016,
 "fiabilite":0,
 "hors_repartition":false,
 "integre_dans":null,
@@ -219549,7 +219572,7 @@ null
 }
 ],
 "nom":"Régime de retraite du Port autonome de Strasbourg",
-"population":"Les agents du Port autonome de Strasbourg, sous son règlement de retraite.",
+"population":"Les agents du Port autonome de Strasbourg recrutés avant 2016, sous son règlement de retraite.",
 "servi":[{"au":null,"du":"1930-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"pension_forfaitaire_suit":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":null,"valeur_point_euros":null,"valeur_point_suit":null}],
 "source_id":"cor_panorama_regimes",
 "structure":[{"au":null,"du":"1930-01-01","points_de":null,"type_calcul":"annuites"}],
@@ -219804,7 +219827,7 @@ null
 "etage":"integre",
 "extinction":null,
 "famille":"special",
-"fermeture":1981,
+"fermeture":1980,
 "fiabilite":1,
 "hors_repartition":false,
 "integre_dans":null,
@@ -219871,7 +219894,7 @@ null
 }
 ],
 "nom":"Régime de retraite du personnel de la SEITA",
-"population":"Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis, il ne fait plus que payer des pensions.",
+"population":"Le personnel des tabacs et allumettes recruté avant juillet 1980 ; fermé depuis, il ne fait plus que payer des pensions.",
 "servi":[{"au":null,"du":"1935-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"pension_forfaitaire_suit":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":null,"valeur_point_euros":null,"valeur_point_suit":null}],
 "source_id":"cor_panorama_regimes",
 "structure":[{"au":null,"du":"1935-01-01","points_de":null,"type_calcul":"annuites"}],

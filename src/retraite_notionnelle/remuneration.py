@@ -1712,8 +1712,9 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     fermé ne l'est qu'aux nouveaux entrants, et l'agent de la SNCF recruté
     avant 2020, ceux de la RATP, des IEG, de la CRPCEN et de la Banque de France
     recrutés avant septembre 2023, le mineur recruté avant septembre 2010,
-    l'agent de la SEITA en fonctions avant 1981 et le libéral non réglementé
-    installé avant 2019 paient le leur jusqu'à leur retraite. Sans elle, les
+    l'agent de la SEITA en fonctions avant juillet 1980, celui du port de
+    Strasbourg recruté avant 2016 et le libéral non réglementé installé avant
+    2019 paient le leur jusqu'à leur retraite. Sans elle, les
     régimes d'un nouvel entrant de l'année : la fiche les prenait à tous
     jusqu'au 18 octobre 2026, et prélevait à ces assurés, passé la fermeture,
     le régime général et l'Agirc-Arrco, ou le RCI, que le compte ne reçoit pas

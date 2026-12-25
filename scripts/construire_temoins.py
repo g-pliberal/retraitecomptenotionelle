@@ -152,7 +152,7 @@ def debut_admissible(statut: str, naissance: int,
     """L'âge de début du cas de base, ou le plus tardif que la fermeture admet.
 
     Un statut fermé aux nouveaux entrants — les mines depuis septembre 2010,
-    la SEITA depuis 1981 — ne se déclare qu'à qui y est entré avant, et le
+    la SEITA depuis juillet 1980 — ne se déclare qu'à qui y est entré avant, et le
     formulaire refuse les autres. Le balayage entre donc dans ces statuts
     l'année qui précède la fermeture quand vingt et un ans est trop tard, et
     renonce à la génération qui ne peut plus y entrer à quatorze ans : un

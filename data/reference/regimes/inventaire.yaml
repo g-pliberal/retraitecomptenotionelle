@@ -169,12 +169,13 @@ inventaire:
       salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre,
       artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
-      clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
-      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente,
-      salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, elu_local, elu_local_affilie_en_1992,
-      elu_local_ayant_cesse_son_activite, auteur_dramatique, auteur_lyrique, gerant_debit_tabac,
-      micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre, liberal_non_reglemente]
+      clerc_de_notaire, agent_banque_de_france, agent_seita, agent_port_strasbourg,
+      agent_statutaire_canssm, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif,
+      salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
+      elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite, auteur_dramatique,
+      auteur_lyrique, gerant_debit_tabac, micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre,
+      liberal_non_reglemente]
     textes:
     - {reference: "ordonnance n° 45-2250 du 4 octobre 1945 portant organisation de la\
         \ sécurité sociale", id: null}
@@ -915,7 +916,7 @@ inventaire:
     gestionnaire: ircantec
     couverture: modelise
     statuts: [contractuel_public, contractuel_public_non_cadre, elu_local, elu_local_affilie_en_1992,
-      elu_local_ayant_cesse_son_activite, membre_cese, agent_statutaire_canssm]
+      elu_local_ayant_cesse_son_activite, membre_cese, agent_statutaire_canssm, agent_port_strasbourg]
     textes:
     - {reference: décret n° 70-1277 du 23 décembre 1970, id: JORFTEXT000000306984}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement\
@@ -2709,9 +2710,10 @@ inventaire:
     nom: Régime de retraite du personnel du port autonome de Strasbourg
     famille: special
     population: >-
-      Les agents du Port autonome de Strasbourg, sous son règlement de retraite.
-    creation: 1926
-    fermeture: null
+      Les agents du Port autonome de Strasbourg recrutés avant 2016, sous son règlement
+      de retraite.
+    creation: 1873
+    fermeture: 2016
     extinction: null
     succede_a: []
     integre_dans: null
@@ -2721,21 +2723,31 @@ inventaire:
     textes:
     - {reference: "règlement de retraite du port autonome de Strasbourg (acte de l'établissement,\
         \ hors JORF)", id: null}
+    - {reference: "Union Retraite, « La retraite des salariés du port autonome de Strasbourg\
+        \ » : « Date de création : 1873 » (info-retraite.fr, lu le 25 décembre 2026,\
+        \ hors JORF)", id: null}
+    - {reference: "Port autonome de Strasbourg, projet stratégique 2024-2028, p. 10\
+        \ : « parmi les régimes spéciaux de retraites (en extinction depuis 2016, mais\
+        \ porté exclusivement par le port sur le plan financier) » (hors JORF)", id: null}
     manque: >-
       Le règlement de retraite est un acte de l'établissement, absent de LEGI et du
       JORF, qui ne portent que le décret constitutif de 1925 (LEGIARTI000021290664),
       l'affiliation au régime local d'Alsace-Moselle (L. 325-1, LEGIARTI000006742525),
       la liste des régimes spéciaux de 2014 (JORFARTI000029964983) et des décrets de
-      compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`.
+      compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`. L'acte
+      qui a fermé le régime aux nouveaux recrutés n'est pas lu non plus : le port dit
+      2016, sans le mois. La durée du taux plein est peut-être passée de 37,5 à 40 ans
+      : c'est ce que donnerait le rapport de 2024 de son commissaire aux comptes, vu
+      seulement dans un extrait de moteur de recherche.
 
   - code: seita
     nom: Régime de retraite du personnel de la SEITA
     famille: special
     population: >-
-      Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis, il ne
-      fait plus que payer des pensions.
+      Le personnel des tabacs et allumettes recruté avant juillet 1980 ; fermé depuis,
+      il ne fait plus que payer des pensions.
     creation: 1935
-    fermeture: 1981
+    fermeture: 1980
     extinction: null
     succede_a: []
     integre_dans: null
@@ -2746,6 +2758,9 @@ inventaire:
     - {reference: 'ordonnance n° 59-80 du 7 janvier 1959, article 3', id: null}
     - {reference: "décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité,\
         \ 75 % au plus", id: LEGIARTI000006324645}
+    - {reference: "décret n° 62-766 du 6 juillet 1962, article 107 (rédaction du décret\
+        \ n° 95-99) : le régime des agents en fonctions à la promulgation de la loi\
+        \ du 2 juillet 1980", id: LEGIARTI000006324542}
     - {reference: 'loi n° 84-603 du 13 juillet 1984, article 6', id: LEGIARTI000006302124}
     - {reference: "décret n° 85-844 du 8 août 1985 portant statut du personnel de la\
         \ SEITA, article 63", id: LEGIARTI000006325837}
@@ -3256,9 +3271,14 @@ inventaire:
     statuts: []
     textes:
     - {reference: 'loi n° 96-370 du 3 mai 1996, article 15-1', id: LEGIARTI000044375676}
+    - {reference: "loi n° 96-370 du 3 mai 1996, article 15-3 : les cotisations versées\
+        \ avant le 1er janvier 2016 sont remboursées au volontaire", id: LEGIARTI000044375673}
+    - {reference: "décret n° 2005-1150 du 13 septembre 2005, article 3 : la cotisation\
+        \ obligatoire du volontaire, dès la sixième année d'engagement", id: LEGIARTI000006401983}
     raison_hors_champ: >-
       Une prestation financée par les collectivités, sans cotisation du bénéficiaire
-      : ce n'est pas un régime de retraite au sens du modèle.
+      : ce n'est pas un régime de retraite au sens du modèle. De 2005 à 2015, le volontaire
+      cotisait, et la loi lui a rendu ce qu'il avait versé.
 
   - code: cci_paris
     nom: >-

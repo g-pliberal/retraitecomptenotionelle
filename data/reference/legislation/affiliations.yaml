@@ -1438,32 +1438,48 @@ affiliations:
     famille: special
     releve_par: salarie_prive_non_cadre
     periodes:
-      - {debut: 1935, fin: null, regimes: [seita], entres_avant: 1981}
-      - {debut: 1981, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2],
-         entres_depuis: 1981}
+      - {debut: 1935, fin: null, regimes: [seita], entres_avant: 1980-07}
+      - {debut: 1980, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2],
+         entres_depuis: 1980-07}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco],
-         entres_depuis: 1981}
+         entres_depuis: 1980-07}
     note: >-
-      Le régime est « maintenu pour les personnels titulaires en fonctions à
-      la date d'entrée en vigueur de la loi précitée du 2 juillet 1980 » (loi
-      n° 84-603, art. 6, LEGIARTI000006302124 ; décret n° 85-844, art. 63,
-      LEGIARTI000006325837 ; décret n° 95-99, art. 1er, LEGIARTI000006778213).
-      La loi n° 80-495 n'est pas dans l'index et sa date d'entrée en vigueur
-      n'y est donc pas lue : la fiche retient 1981, l'année de la
-      transformation du service en établissement public, et la borne était
-      écrite « 1982 », un an trop tard. Les agents recrutés depuis relèvent du
-      droit commun des salariés du privé. Avant 1935, la fiche du régime ne
-      porte aucune période : les carrières antérieures ne sont pas simulables
-      sous ce statut.
+      « Les agents titulaires du S.E.I.T.A., en fonctions à la date de
+      promulgation de la loi n° 80-495 du 2 juillet 1980 […] sont
+      obligatoirement affiliés au régime » (décret n° 62-766, art. 107,
+      LEGIARTI000006324542) : la borne est juillet 1980, et le recruté du 1er ou
+      du 2 juillet, que le texte garde, va au régime général. La loi n° 84-603,
+      art. 6 (LEGIARTI000006302124), le décret n° 85-844, art. 63
+      (LEGIARTI000006325837), et le décret n° 95-99, art. 1er
+      (LEGIARTI000006778213), retiennent l'entrée en vigueur de la même loi, qui
+      n'est pas dans l'index : le même mois, le résumé du décret n° 95-480
+      (JORFTEXT000000719160) nommant les agents « en fonctions au 03-07-1980 ».
+      La borne était écrite « 1982 », puis « 1981 ». Les agents recrutés depuis
+      relèvent du droit commun des salariés du privé. Avant 1935, la fiche du
+      régime ne porte aucune période : les carrières antérieures ne sont pas
+      simulables sous ce statut.
 
   agent_port_strasbourg:
     libelle: Agent du Port autonome de Strasbourg
     famille: special
+    releve_par: contractuel_public
     periodes:
-      - {debut: 1930, fin: null, regimes: [port_strasbourg]}
+      - {debut: 1930, fin: null, regimes: [port_strasbourg], entres_avant: 2016}
+      - {debut: 2016, fin: null, regimes: [regime_general, ircantec], entres_depuis: 2016}
     note: >-
-      RÉGIME TOUJOURS OUVERT, pour la même raison que l'Opéra et la
-      Comédie-Française : l'article 1er de la loi n° 2023-270 ne le nomme pas.
+      Régime « en extinction depuis 2016 », écrit le port (projet stratégique
+      2024-2028, p. 10) : il ne prend plus les nouveaux recrutés. Le routage le
+      disait toujours ouvert, parce que la loi n° 2023-270 ne le nomme pas : le
+      port l'avait fermé avant elle, par un acte à lui, hors Journal officiel et
+      non lu. Le mois n'est donc pas connu ; le routage prend le 1er janvier 2016.
+      D'autres disent 2015 (exposés des amendements n° 18814 et 18817 au projet de
+      loi n° 2623, en 2020 : « les salariés recrutés par le Port autonome de
+      Strasbourg cotisent au régime général »), ou 2005 (un député et le rapporteur,
+      en commission, le 10 février 2020). Leur complémentaire est déduite, et non
+      lue : le port est un établissement public administratif (tribunal
+      administratif de Strasbourg, 14 juin 2023, n° 2108952), et l'Ircantec affilie
+      les contractuels de droit public (L. 921-2-1, LEGIARTI000028498187 en 2016,
+      LEGIARTI000048701019 depuis 2024).
 
   agent_chemins_fer_secondaires:
     libelle: Agent sédentaire des chemins de fer secondaires et des tramways (catégorie A)

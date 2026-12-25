@@ -409,8 +409,8 @@ reformes:
         par le programme 195 : les réformes de 2008 à 2023 l'ont laissé où il
         était, et la fiche le dit période par période.
       seita: >-
-        Régime fermé en 1981, jamais réformé depuis : ses articles courent
-        sans modification et sont lus une fois pour toute l'histoire.
+        Régime fermé en juillet 1980, jamais réformé depuis : ses articles
+        courent sans modification et sont lus une fois pour toute l'histoire.
       port_strasbourg: >-
         Le règlement de retraite du port est un acte de l'établissement,
         absent de LEGI ; la fiche n'a qu'une période et la tranche B2 doit
@@ -705,7 +705,8 @@ reformes:
         (LEGIARTI000048031556, …549, …544, …539) : aucun relèvement d'âge,
         l'article 12 reste à sa version de 2017.
       port_strasbourg: >-
-        Pas fermé par l'article 1er, qui ne le nomme pas ; le règlement de
+        Pas fermé par l'article 1er, qui ne le nomme pas : le port l'avait
+        fermé dès 2016, ce que porte `entres_avant` ; le règlement de
         retraite est un acte de l'établissement, absent de LEGI et du JORF,
         une seule période.
       marins: >-
@@ -716,8 +717,8 @@ reformes:
         Régime en extinction laissé où il était par la loi de 2023, comme par
         celles de 2010 et 2014 ; financé par le programme 195.
       seita: >-
-        Régime fermé en 1981 et jamais réformé ; la loi de 2023 ne le touche
-        pas.
+        Régime fermé en juillet 1980 et jamais réformé ; la loi de 2023 ne le
+        touche pas.
       carpv_complementaire: >-
         Le règlement approuvé le 10 juillet 2026 garde le taux plein à
         soixante-cinq ans et l'anticipation dès soixante ans : la loi de 2023

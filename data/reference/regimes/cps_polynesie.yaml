@@ -21,7 +21,9 @@ notes: >-
   points, 1,7 % par année du salaire plafonné ; depuis 1987, en annuités, 70 %
   d'un salaire de référence pour 35 années, 38 depuis 2023, au prorata en
   deçà. La tranche B, en points, est une fiche à part. Taux et plafond de
-  chaque année, lus aux arrêtés.
+  chaque année, lus aux arrêtés. Les non-salariés (RNS) n'y cotisent que s'ils le
+  demandent, à cette seule tranche (CLEISS, cotisations de 2026) : une assurance
+  volontaire à ce régime, et non un régime de plus.
 hors_repartition: false
 inventaire:
   section: prive_base

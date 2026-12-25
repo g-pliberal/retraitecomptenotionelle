@@ -12,12 +12,12 @@ etage: integre
 source_id: cor_panorama_regimes
 fiabilite: moyenne
 creation: 1935
-fermeture: 1981
+fermeture: 1980   # en juillet : décret n° 62-766, article 107
 extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Le personnel des tabacs et allumettes recruté avant 1981 ; fermé depuis, il
+  Le personnel des tabacs et allumettes recruté avant juillet 1980 ; fermé depuis, il
   ne fait plus que payer des pensions.
 notes: >-
   Personnel de la Société d'exploitation industrielle des tabacs et
@@ -37,6 +37,7 @@ inventaire:
   textes:
     - {reference: "ordonnance n° 59-80 du 7 janvier 1959, article 3", id: null}
     - {reference: "décret n° 62-766 du 6 juillet 1962, article 118 : 2 % par annuité, 75 % au plus", id: LEGIARTI000006324645, fiche: true}
+    - {reference: "décret n° 62-766 du 6 juillet 1962, article 107 (rédaction du décret n° 95-99) : le régime des agents en fonctions à la promulgation de la loi du 2 juillet 1980", id: LEGIARTI000006324542, fiche: "décret n° 62-766, article 107 : les agents en fonctions le 2 juillet 1980"}
     - {reference: "loi n° 84-603 du 13 juillet 1984, article 6", id: LEGIARTI000006302124, fiche: "loi n° 84-603 du 13 juillet 1984, article 6 : le régime des agents en poste"}
     - {reference: "décret n° 85-844 du 8 août 1985 portant statut du personnel de la SEITA, article 63", id: LEGIARTI000006325837}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
@@ -60,7 +61,7 @@ liquidation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -110,7 +111,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -154,7 +155,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -198,7 +199,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -242,7 +243,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -286,7 +287,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -330,7 +331,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -373,7 +374,7 @@ cotisation:
       Exemple de régime ÉTEINT dont les pensions restent servies :
       intégré au catalogue pour permettre la simulation rétroactive des
       carrières concernées.
-      FERMÉ AUX RECRUTEMENTS en 1981, et à eux seuls : l'agent déjà en poste
+      FERMÉ AUX RECRUTEMENTS en juillet 1980, et à eux seuls : l'agent en poste
       y est resté jusqu'à sa retraite, aux mêmes règles. Le régime figure
       encore, avec celui des mines, parmi les régimes spéciaux en extinction
       que le programme 195 du budget de l'État finance. La période court
@@ -421,7 +422,7 @@ caisse:
   court: Ex-SEITA
   nom: Le régime du personnel de l'ex-SEITA
   mode: annuités
-  droits: Des années de service, jusqu'au départ des agents recrutés avant 1981.
+  droits: Des années de service, jusqu'au départ des agents recrutés avant juillet 1980.
   calcul: >-
     Pension = traitement de base × 2 % par année de service, {regle.liquidation.1.taux_plein} % au plus ; 10
     % de plus pour trois enfants élevés.
@@ -431,7 +432,7 @@ caisse:
     l'État la rembourse.
   decide: Le gouvernement, par décret ; l'APC liquide et paie pour l'État.
   fait: >-
-    Fermé aux recrutements en 1981 : aucun cotisant, {retraites} bénéficiaires en
+    Fermé aux recrutements en juillet 1980 : aucun cotisant, {retraites} bénéficiaires en
     {annee}.
   simulateur: >-
     Le départ à 55 ans des ouvrières n'y est pas. Il prend le salaire des six

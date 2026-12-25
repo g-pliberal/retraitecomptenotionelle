@@ -17,11 +17,14 @@ inventaire:
   statuts: []
   textes:
     - {reference: "loi n° 96-370 du 3 mai 1996, article 15-1", id: LEGIARTI000044375676, fiche: "loi n° 96-370 du 3 mai 1996, article 15-1 : la prestation de fidélisation"}
+    - {reference: "loi n° 96-370 du 3 mai 1996, article 15-3 : les cotisations versées avant le 1er janvier 2016 sont remboursées au volontaire", id: LEGIARTI000044375673}
+    - {reference: "décret n° 2005-1150 du 13 septembre 2005, article 3 : la cotisation obligatoire du volontaire, dès la sixième année d'engagement", id: LEGIARTI000006401983}
   raison_hors_champ: >-
     Une prestation financée par les collectivités, sans cotisation du
-    bénéficiaire : ce n'est pas un régime de retraite au sens du modèle.
+    bénéficiaire : ce n'est pas un régime de retraite au sens du modèle. De 2005
+    à 2015, le volontaire cotisait, et la loi lui a rendu ce qu'il avait versé.
 caisse:
-  relue: {le: 2026-12-23, regle: "418d16b7946f"}
+  relue: {le: 2026-12-25, regle: "7cb1a47d5a56"}
   ident: sapeurs_pompiers_volontaires
   rang: 492
   famille: special
@@ -32,8 +35,9 @@ caisse:
   droits: Des années de service, par tranches de cinq ans.
   calcul: Une allocation annuelle, qui monte avec chaque tranche de service.
   argent: >-
-    Les services d'incendie et l'État, sans cotisation du volontaire ; l'État
-    y a mis 17,65 millions d'euros en 2024.
+    Les services d'incendie et l'État ; l'État y a mis 17,65 millions d'euros en
+    2024. Le volontaire n'y cotise pas : ce qu'il avait versé de 2005 à 2015 lui
+    a été remboursé.
   effectifs_manquent: >-
     Source cherchée : les bénéficiaires, que l'APFR, qui gère la prestation,
     ne publie pas.

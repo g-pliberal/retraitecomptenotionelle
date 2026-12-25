@@ -284,12 +284,12 @@ def test_le_menu_des_statuts_est_date(page, saisies):
     assert ">Mineur (recrutés avant septembre 2010)<" in texte
     assert ">Artiste-auteur (écrivain, illustrateur, photographe…) (depuis 1977)<" in texte
     assert ">Salarié du secteur privé, non cadre<" in texte
-    # Entré en 1996 : la SEITA (fermée en 1981) est grisée, les mines non.
-    assert '<option value="agent_seita" disabled data-fermeture="1981-01">' in texte
+    # Entré en 1996 : la SEITA (fermée en juillet 1980) est grisée, les mines non.
+    assert '<option value="agent_seita" disabled data-fermeture="1980-07">' in texte
     assert '<option value="mineur" data-fermeture="2010-09">' in texte
     # La sélection reste choisissable, même fermée à cette date.
     texte = page("/simuler", naissance=1975, statut="agent_seita", debut=21, liquidation=64)
-    assert '<option value="agent_seita" selected data-fermeture="1981-01">' in texte
+    assert '<option value="agent_seita" selected data-fermeture="1980-07">' in texte
     assert "Saisie refusée" in texte
 
     # Un statut dont les régimes changent sans qu'il se ferme n'est pas daté,

@@ -1561,6 +1561,24 @@ def test_un_statut_ferme_dit_qui_le_releve_et_ne_route_rien_d_autre():
     assert affiliations.fermeture_entrants("salarie_prive_non_cadre") is None
 
 
+def test_la_seita_ferme_a_la_promulgation_de_la_loi_du_2_juillet_1980():
+    """Le régime garde ceux qui étaient là ce jour-là, et eux seuls.
+
+    « Les agents titulaires du S.E.I.T.A., en fonctions à la date de
+    promulgation de la loi n° 80-495 du 2 juillet 1980 […], sont
+    obligatoirement affiliés au régime de retraite » (décret n° 62-766,
+    article 107, LEGIARTI000006324542). Le routage fermait en janvier 1981, et
+    prêtait le régime aux recrutés du second semestre de 1980.
+    """
+    from retraite_notionnelle.calendrier import DateMois
+    affiliations = _affiliations()
+    assert affiliations.fermeture_entrants("agent_seita") == DateMois(1980, 7)
+    for annee in (1980, 1990, 2005):
+        assert affiliations.regimes("agent_seita", annee, DateMois(1980, 6)) == ("seita",)
+        assert affiliations.regimes("agent_seita", annee, DateMois(1980, 9)) == (
+            "regime_general", "arrco", "arrco_tranche_2"), annee
+
+
 def test_la_cotisation_est_celle_de_chaque_annee_et_non_une_moyenne(catalogue):
     """Le compte notionnel reçoit le taux de l'année, lu dans la table annuelle.
 
