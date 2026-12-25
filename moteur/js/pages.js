@@ -3530,6 +3530,7 @@ const MOTS_DES_EFFECTIFS = {
   CPS: BENEFICIAIRES,
   GNC: BENEFICIAIRES,
   CSSM: BENEFICIAIRES,
+  CTC: BENEFICIAIRES,
   CAFAT: PENSIONNES,
   PAP: PENSIONNES,
   ASSEMBLEE_NATIONALE: PENSIONNES,
@@ -3554,9 +3555,15 @@ function motsDesEffectifs(ident, c) {
     ...(MOTS_DES_EFFECTIFS[ident] || MOTS_DES_EFFECTIFS[c.source]) };
 }
 
+/** Ses retraités comptés : la préfecture du Haut-Rhin n'en a plus qu'un. */
+function retraitesComptes(c, mots) {
+  return `${g.nombre(c.retraites, 0)} ${c.retraites === 1 ? mots.retraite : mots.retraites}`;
+}
+
 /** L'année d'un chiffre de tête, et ce qu'il est : tous sont observés. */
 function observes(c, mots) {
-  return `${mots.un === "une" ? "observées" : "observés"} en ${c.annee}`;
+  const seul = c.retraites === 1 && !c.cotisants;
+  return `observé${mots.un === "une" ? "e" : ""}${seul ? "" : "s"} en ${c.annee}`;
 }
 
 /** Un rapport entre effectifs : passé dix, sa décimale n'apprend rien. */
@@ -3610,7 +3617,7 @@ function personnagesDeLaCaisse(ident, c, t) {
     + `<svg class="caisse-gens" viewBox="0 0 ${largeur} 60" aria-hidden="true">`
     + `${actifs}<text x="${xPour}" y="40">pour</text>${retraites}</svg>`
     + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} ${mots.cotisants}, `
-    + `${g.nombre(c.retraites, 0)} ${mots.retraites} ${observes(c, mots)}${conjoints}${base}.</p>`;
+    + `${retraitesComptes(c, mots)} ${observes(c, mots)}${conjoints}${base}.</p>`;
 }
 
 /**
@@ -3628,7 +3635,7 @@ function personneNePaie(c, mots) {
     + `<svg class="caisse-gens" viewBox="0 0 ${Math.max(20 + n * 30, 200)} 60" `
     + `aria-hidden="true">${dessin}</svg>`
     + `<p class="caisse-note">Le rapport ne lui compte pas de cotisant, et `
-    + `${g.nombre(c.retraites, 0)} ${mots.retraites} ${observes(c, mots)}.</p>`;
+    + `${retraitesComptes(c, mots)} ${observes(c, mots)}.</p>`;
 }
 
 /**
@@ -3638,7 +3645,7 @@ function personneNePaie(c, mots) {
 function cotisantsInconnus(t, c, mots) {
   return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants ne sont pas "
     + "publiés</p>"
-    + `<p class="caisse-note">${g.nombre(c.retraites, 0)} ${mots.retraites} `
+    + `<p class="caisse-note">${retraitesComptes(c, mots)} `
     + `${observes(c, mots)}. ${t.cotisantsManquent || ""}</p>`;
 }
 
@@ -3797,6 +3804,9 @@ const SOURCE_DES_EFFECTIFS = {
     + "annuel 2021 du COSR de Polynésie française, d'après la CPS : le dernier "
     + "en ligne. Source cherchée pour 2021 et après : les rapports annuels de "
     + "la CPS.",
+  CTC: "Bénéficiaires payés dans l'année, au rapport 2022 de la chambre "
+    + "territoriale des comptes de la Polynésie française sur la CPS. Source "
+    + "cherchée pour la suite : les rapports annuels de la CPS.",
   PAP: "Cotisants et pensionnés, au projet annuel de performances de la "
     + "mission « Régimes sociaux et de retraite » du PLF 2026.",
   GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
@@ -3832,8 +3842,12 @@ function demographieDeLaCaisse(ident, c) {
   const mots = motsDesEffectifs(ident, c);
   const tete = sourcesDeLaTete(ident, c);
   const titre = (mot) => mot[0].toUpperCase() + mot.slice(1);
+  // Des cotisants que personne ne publie n'ont pas de courbe : à zéro, elle
+  // dirait qu'il n'y en a aucun (le régime rural de Polynésie).
+  const cotisantsPublies = d.cotisants.some((v) => v !== null);
   const series = [
-    new g.Serie(titre(mots.cotisants), d.cotisants.map((v) => v / echelle), "var(--actuel)"),
+    ...(cotisantsPublies ? [new g.Serie(titre(mots.cotisants),
+      d.cotisants.map((v) => v / echelle), "var(--actuel)")] : []),
     new g.Serie(titre(mots.retraites), d.retraites.map((v) => v / echelle), "var(--liberal)"),
   ];
   const repere = c.observe_jusqu_en && d.annees[0] <= c.observe_jusqu_en
@@ -3853,8 +3867,10 @@ function demographieDeLaCaisse(ident, c) {
         ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "";
   const projetee = c.observe_jusqu_en && !repere
     ? "<p class=\"caisse-note\">Toute cette courbe est une projection du COR.</p>" : "";
+  const courbes = cotisantsPublies ? `${titre(mots.cotisants)} et ${mots.retraites}`
+    : titre(mots.retraites);
   return tete + source + projetee + g.graphique(
-    `${titre(mots.cotisants)} et ${mots.retraites}, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
+    `${courbes}, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : enPersonnes ? "personnes" : "milliers",
     false, decimales, true,
     repere, repere ? "projection du COR" : "",
@@ -4146,7 +4162,8 @@ function regimesDeRetraite(contexte) {
           + `data-regime="${TEXTE[ident].regime}">`
           + (grande ? "" : `<i class="disque${c.retraites === null ? " vide" : ""}"></i>`)
           + `<span><b>${TEXTE[ident].court}</b><small>${effectif === null ? "effectifs ?"
-            : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
+            : c.retraites < 1e3 ? retraitesComptes(c, motsDesEffectifs(ident, c))
+              : `${effectif} ${motsDesEffectifs(ident, c).retraites}`}</small>`
           + `<small class="gere-par">gestion : ${echapper(TEXTE[ident].gerePar
             || caisseDuRegime(TEXTE[ident].regime, contexte.paquet.inventaire,
               gestionnaires))}</small></span></a></li>`;
@@ -4239,12 +4256,13 @@ financement : compléments du rapport du COR de juin 2024.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
 2026 : barèmes des caisses. Complémentaires des libéraux : recueil
-statistique 2025 de la CNAVPL. Cavimac, Opéra et Comédie-Française :
-rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
+statistique 2025 de la CNAVPL. Cavimac, Opéra, Comédie-Française et régimes
+fermés : rapports à la Commission des comptes de la Sécurité sociale, 2024 à 2026.
 RAFP : rapport 2025 de l'ERAFP. IRCEC, CAFAT, CSSM et ASV des médecins :
 rapports d'activité de leur caisse. Fonctionnaires de Nouvelle-Calédonie : communiqué de
 leur gouvernement du 9 mars 2022. Wallis-et-Futuna : rapports annuels de
-l'IEOM, 2021 à 2025.</p>`, "sources-des-caisses")}
+l'IEOM, 2021 à 2025. Milieu rural de Polynésie : rapport 2022 de la chambre
+territoriale des comptes.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;

@@ -1,0 +1,71 @@
+code: pilotes_maritimes
+nom: Régimes de retraite complémentaire des pilotes maritimes, station par station
+famille: special
+population: >-
+  Les pilotes des ports, en plus de leur retraite de marin, et leurs veuves et
+  orphelins.
+notes: >-
+  Les pilotes, marins affiliés à l'Enim, ont en plus une retraite
+  complémentaire de leur station. La loi du 28 mars 1928 (article 24) crée dans
+  chaque station une caisse de retraites et de secours, que des retenues sur
+  les recettes de la station alimentent ; le code des transports la maintient
+  (L. 5341-8). Le préfet de région arrête le règlement de chaque caisse après
+  avoir consulté les pilotes : la retenue, les conditions d'âge et de service,
+  le taux (D. 5341-63). Les règlements locaux de la Loire (21 décembre 2023) et
+  de Lorient (12 février 2021) montrent ces caisses en service. Une trentaine de
+  stations et un peu plus de trois cent vingt pilotes en 2025.
+creation: 1928
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: speciaux
+  rang: 184
+  gestionnaire: caisses_des_pilotes
+  couverture: a_modeliser
+  statuts: []
+  textes:
+    - {reference: "code des transports, L. 5341-8 (dans chaque station, une caisse de retraites complémentaires et de secours aux pilotes, à leurs veuves et orphelins, alimentée par des retenues sur les recettes de la station)", id: LEGIARTI000023080412, fiche: "code des transports, L. 5341-8 : une caisse de retraite complémentaire dans chaque station"}
+    - {reference: "code des transports, L. 5341-10 (le règlement particulier de chaque station : taux et conditions des pensions, régime financier, retenues)", id: LEGIARTI000023080408}
+    - {reference: "code des transports, D. 5341-63 (règlement de la caisse pris par arrêté du préfet de région, après consultation du chef du pilotage et des pilotes)", id: LEGIARTI000030031742, fiche: "code des transports, D. 5341-63 : le règlement de chaque caisse, arrêté par le préfet de région"}
+    - {reference: "code des transports, D. 5341-64 (prélèvement sur les recettes brutes de la station pour payer les pensions et secours)", id: LEGIARTI000053655824}
+    - {reference: "loi du 28 mars 1928 sur le régime du pilotage dans les eaux maritimes, article 24 (« il sera créé dans chaque station une caisse destinée à servir des retraites et des secours »)", id: LEGIARTI000006879125, fiche: "loi du 28 mars 1928, article 24 : la création des caisses"}
+    - {reference: "règlement local de la station de pilotage de la Loire, arrêté du 21 décembre 2023, articles 7 et 9 (recueil des actes administratifs de la région Pays de la Loire, hors JORF)", id: null}
+    - {reference: "règlement local de la station de pilotage de Lorient, arrêté du 12 février 2021, articles 9 et 10 (recueil des actes administratifs de la région Bretagne, hors JORF)", id: null}
+  manque: >-
+    Aucun règlement de caisse n'a été trouvé publié : le préfet de région les
+    arrête, et les règlements locaux lus, ceux de la Loire et de Lorient, y
+    renvoient sans les reproduire. Il faudrait, station par station, les
+    conditions d'âge et de service, le taux de la pension et la part des recettes
+    que la caisse prend, puis la recette partagée entre les pilotes. Aucun statut
+    ne distingue le pilote des autres marins.
+caisse:
+  relue: {le: 2026-12-25, regle: "9c11b7bc2ae0"}
+  ident: pilotes_maritimes
+  rang: 325
+  famille: special
+  court: Pilotes maritimes
+  nom: Les retraites complémentaires des pilotes de port
+  gere_par: les caisses des stations de pilotage
+  reunit: >-
+    un par station de pilotage, sauf exception, pour une trentaine de stations
+  mode: annuités
+  droits: >-
+    L'ancienneté dans la station, en plus de la pension de marin de l'Enim.
+  calcul: >-
+    Au règlement de chaque caisse, qui fixe l'âge, la durée de service et le
+    taux.
+  argent: >-
+    Une retenue sur les recettes de la station, avant leur partage entre les
+    pilotes.
+  effectifs_manquent: >-
+    Source cherchée : les comptes des caisses, une par station, que personne ne
+    réunit. La profession comptait un peu plus de 320 pilotes en 2025.
+  decide: Le préfet de région, qui arrête chaque règlement après avoir consulté les pilotes.
+  fait: >-
+    Chaque station paie à ses anciens pilotes une retraite de plus, sur ses
+    propres recettes.
+  simulateur: >-
+    Les règlements des caisses n'ont pas été trouvés publiés. La pension de marin
+    de l'Enim, elle, se calcule.

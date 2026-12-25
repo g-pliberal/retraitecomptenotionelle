@@ -326,6 +326,19 @@ gestionnaires:
       personnel de la SEITA (arrêté du 9 mai 1995), les avantages temporaires
       des maîtres du privé (arrêté du 24 mars 1987) et le régime additionnel
       des enseignants du privé (arrêté du 9 octobre 2013).
+  caisse_journaux_officiels:
+    creation: {annee: 1905, texte: "Statuts approuvés par l'arrêté du 18 août 2025 : une caisse de retraite « constituée, à dater du 17 mars 1905 »"}
+    nom: Caisse de pensions de retraite de la Société anonyme des Journaux officiels
+    note: >-
+      Son personnel et sa commission tiennent aussi le régime complémentaire des
+      cadres, créé en 1981, que le budget de l'État subventionne avec elle.
+  caisses_des_pilotes:
+    dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
+    nom: Les caisses de pensions et de secours des stations de pilotage
+    collectif: true
+    note: >-
+      Une caisse par station (code des transports, L. 5341-8), que le syndicat
+      professionnel des pilotes de la station peut tenir (D. 5341-64).
   caisse_imprimerie_nationale:
     creation: {annee: 1927, texte: "Loi du 29 juin 1927, qui institue le régime de retraites des personnels de l'Imprimerie nationale"}
     fin: {annee: 2013, texte: "Projets annuels de performances du programme 195 : le régime s'éteint fin 2013, au décès de son dernier pensionné"}

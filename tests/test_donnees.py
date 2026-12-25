@@ -1274,8 +1274,9 @@ def test_un_fichier_par_regime_nomme_de_son_code(catalogue):
     """Un régime, un fichier, qui porte le code qui le nomme (phase 6).
 
     Tout fichier YAML du dossier est un régime, calculé ou non, hors le schéma,
-    le référentiel des gestionnaires (action 188), l'inventaire et les pivots : un fichier d'une autre nature qu'on y poserait
-    serait chargé comme un régime. Le catalogue — les régimes calculés — suit
+    le référentiel des gestionnaires (action 188), les listes officielles
+    (action 193), l'inventaire et les pivots : un fichier d'une autre nature
+    qu'on y poserait serait chargé comme un régime. Le catalogue — les régimes calculés — suit
     l'ordre des rangs, qui départage la fusion ; un rang pris deux fois
     laisserait le chargeur choisir sans le dire.
     """
@@ -1285,7 +1286,8 @@ def test_un_fichier_par_regime_nomme_de_son_code(catalogue):
     dossier = RACINE_DONNEES / "reference" / "regimes"
     tous = fichiers_de_regimes(RACINE_DONNEES)
     autres = {c.name for c in dossier.glob("*.yaml")} - {c.name for c, _ in tous}
-    assert autres == {"_schema.yaml", "_gestionnaires.yaml", *FICHIERS_HORS_REGIMES}
+    assert autres == {"_schema.yaml", "_gestionnaires.yaml", "_listes_officielles.yaml",
+                      *FICHIERS_HORS_REGIMES}
     assert all(chemin.stem == fiche["code"] for chemin, fiche in tous)
     fiches = fiches_de_regimes(RACINE_DONNEES)
     rangs = [fiche["rang"] for _, fiche in fiches]
@@ -3650,7 +3652,12 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
                  "cavec_complementaire", "cavom_complementaire", "cipav_complementaire",
                  "cprn_complementaire", "cnbf", "micro_entrepreneurs", "asv_conventionnes",
                  "gerants_debits_tabac", "cssm_mayotte", "assemblees_parlementaires",
-                 "senateurs", "personnel_assemblee_nationale", "personnel_senat"):
+                 "senateurs", "personnel_assemblee_nationale", "personnel_senat",
+                 # Le 25 décembre 2026, lus sur les listes officielles
+                 # (`_listes_officielles.yaml`).
+                 "journaux_officiels", "pilotes_maritimes", "polynesie_milieu_rural",
+                 "prefecture_haut_rhin", "chemins_fer_afrique_nord",
+                 "transports_urbains_afrique_nord"):
         assert code in codes, f"{code} manque à l'inventaire"
     # Le 4 octobre 2026 (action 145), les listes des contributeurs au fonds
     # spécial d'allocation vieillesse et les mandats de la Caisse des dépôts ont

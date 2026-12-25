@@ -1,0 +1,63 @@
+code: transports_urbains_afrique_nord
+nom: Régime de retraite des transports urbains de Tunisie et du Maroc
+famille: special
+population: >-
+  Les anciens agents français des transports urbains de Tunisie et du Maroc, et
+  leurs veuves et veufs.
+notes: >-
+  Agents français de la branche Transports de la Compagnie tunisienne
+  d'électricité et de transports et des services urbains de voyageurs que l'État
+  chérifien ou les municipalités du Maroc avaient donnés en gérance ou
+  concédés : le décret n° 61-752 du 13 juillet 1961 leur applique l'article 11
+  de la loi n° 56-782 du 4 août 1956, par lequel l'État garantit leurs pensions.
+  La caisse de retraites du personnel de la RATP (CRP RATP) les verse pour
+  l'État, qui les comptait à part dans son budget jusqu'en 2023 ; depuis 2025,
+  la Cnav en assure l'équilibre et l'État la rembourse (code de la sécurité
+  sociale, L. 134-3, 3°, i, et L. 241-3, 8°). Le dépôt les confondait jusqu'au
+  25 décembre 2026 avec le régime des régies ferroviaires d'outre-mer.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: speciaux
+  rang: 188
+  gestionnaire: crp_ratp
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "arrêté du 11 mars 1964, concession de la pension garantie visée à l'article 2 du décret n° 61-752 du 13 juillet 1961 pour les anciens agents de la Compagnie tunisienne d'électricité et transports (branche Transports) et des services publics urbains de transports de voyageurs du Maroc (notice JORF)", id: JORFTEXT000000807134, fiche: "arrêté du 11 mars 1964 : la pension que l'État garantit à ces agents"}
+    - {reference: "loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour 2003, article 80, I, 23° (garantie de l'État aux pensions des anciens agents « des transports urbains tunisiens et marocains »)", id: LEGIARTI000027669382, fiche: "loi n° 2003-1312 du 30 décembre 2003, article 80 : la garantie de l'État"}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i (la Cnav assure l'équilibre des régimes des agents des chemins de fer d'Afrique du Nord et d'outre-mer), rédaction en vigueur depuis le 28 février 2025", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime"}
+    - {reference: "projets annuels de performances 2020 (p. 37) et 2023 (p. 35), programme 198 « Régimes sociaux et de retraite des transports terrestres » : « les pensions des agents des transports urbains tunisiens et marocains sont gérées par la CRPRATP », 69 puis 50 bénéficiaires prévus, 432 253 puis 165 142 € (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Un régime de rapatriés, dont les derniers agents ont été recrutés avant
+    l'indépendance de la Tunisie et du Maroc, en 1956 : une cinquantaine de
+    pensions prévues en 2023, et plus de carrière à simuler. Aucun règlement
+    n'est dans l'index.
+caisse:
+  relue: {le: 2026-12-25, regle: "45f342b44d6c"}
+  ident: transports_urbains_afrique_nord
+  rang: 362
+  famille: special
+  role: ferme
+  court: Transports de Tunisie et du Maroc
+  nom: Les retraites des transports urbains de Tunisie et du Maroc
+  mode: annuités
+  droits: Des années de service dans ces transports, avant l'indépendance.
+  calcul: Au règlement de chaque entreprise, qui n'a pas été trouvé publié.
+  argent: >-
+    Plus aucune cotisation : l'État paie. Depuis 2025, la Cnav équilibre ce
+    régime et le budget de l'État la rembourse.
+  effectifs_manquent: >-
+    Source cherchée : le budget de l'État, qui prévoyait 50 bénéficiaires et
+    165 000 euros en 2023, contre 69 en 2020, et ne les compte plus à part
+    depuis 2024. Aucun effectif observé n'a été trouvé.
+  decide: Le Parlement, par la loi ; la caisse de la RATP verse pour l'État.
+  fait: >-
+    Une cinquantaine de pensions prévues en 2023, pour des services d'avant
+    l'indépendance.
+  simulateur: >-
+    Il ne reste que des retraités et leurs veuves ou veufs : plus de carrière à
+    simuler.

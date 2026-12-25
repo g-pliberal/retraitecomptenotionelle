@@ -17,9 +17,11 @@
 #    la DREES (`effectifs_retraites.csv`) : 32 301 à la Cavimac en 2024, pour
 #    28 968 retraités de droit direct selon la DREES.
 # 2. LES RÉGIMES FERMÉS n'ont plus de cotisant : l'ex-SEITA, les régies
-#    ferroviaires d'outre-mer (CRRFOM) et le chemin de fer franco-éthiopien
-#    (CRCFE). Le rapport d'octobre 2024 l'écrit par un zéro, ceux de 2025 et
-#    de 2026 laissent la case vide ; le fichier porte 0.
+#    ferroviaires d'outre-mer (CRRFOM), le chemin de fer franco-éthiopien
+#    (CRCFE) et, depuis le 25 décembre 2026, la préfecture du Haut-Rhin
+#    (PREF HR ; 2025, édition d'octobre 2026, p. 155). Le rapport d'octobre
+#    2024 l'écrit par un zéro, ceux de 2025 et de 2026 laissent la case vide ;
+#    le fichier porte 0.
 # 3. LES GRANDS RÉGIMES (22 décembre 2026) : les Comptes donnent leurs
 #    COTISANTS de tête sur la page des caisses ; leurs retraités de droit
 #    direct se lisent à la DREES. Les Comptes révisent leurs années passées,
@@ -75,6 +77,9 @@ annee,regime,beneficiaires,cotisants,droit_direct
 2023,chemin_fer_franco_ethiopien,4,0,
 2024,chemin_fer_franco_ethiopien,3,0,
 2025,chemin_fer_franco_ethiopien,2,0,
+2023,prefecture_haut_rhin,2,0,
+2024,prefecture_haut_rhin,1,0,
+2025,prefecture_haut_rhin,1,0,
 2023,msa_salaries,2243317,754895,
 2024,msa_salaries,2199236,766966,
 2025,msa_salaries,2157692,780553,

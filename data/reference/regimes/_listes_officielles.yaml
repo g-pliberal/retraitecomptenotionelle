@@ -1,0 +1,316 @@
+# Les listes officielles des régimes de retraite, ligne à ligne
+# =============================================================
+# Ce que l'État publie de nos régimes, recopié ligne à ligne, avec la fiche qui
+# porte chaque ligne ou la raison pour laquelle ce n'est pas un régime de
+# retraite (action 193, 25 décembre 2026). Le propriétaire : « Est-ce qu'on a
+# les bons régimes de retraite ? On avait déjà des erreurs en fusionnant ou en
+# séparant des régimes. » Les vérifications d'avant partaient de nos fiches :
+# elles ne pouvaient voir ni un régime absent, ni deux régimes que nous seuls
+# réunissions. `tests/test_listes_officielles.py` part de ces listes.
+#
+# Les champs d'une ligne :
+#   nom       ce que la liste écrit ;
+#   regimes   le code des fiches qui la portent ;
+#   hors      sinon, pourquoi ce n'est pas un régime de retraite ;
+#   ensemble  pourquoi la fiche porte aussi une autre ligne de la même liste,
+#             ou en réunit d'autres (`caisse.reunit`). Sans lui, le test refuse :
+#             la source les compte à part, et la fiche les fusionnerait à tort.
+#
+# `nommes_ailleurs`, au bas du fichier : les régimes en cours ou fermés
+# qu'aucune de ces listes ne nomme, et le texte qui dit d'où ils viennent.
+#
+# CHAQUE OCTOBRE, l'annexe 1 du nouveau PLFSS, les Comptes de la Sécurité
+# sociale et le projet de budget se relisent ligne à ligne : une ligne nouvelle
+# entre ici d'abord, et le test dit s'il lui manque une fiche.
+#
+# Ce fichier n'est pas un régime : le chargeur passe les fichiers dont le nom
+# commence par un tiret bas.
+
+listes:
+
+  - code: plfss_2027_annexe_1
+    titre: "Annexe 1 du PLFSS 2027, tableau 2, p. 23 : effectifs de bénéficiaires et de cotisants des régimes de base en 2025"
+    source: https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/PLFSS2027-Annexe1.pdf
+    note: >-
+      Les mêmes lignes, chacune avec ses charges et son solde, sont aux Comptes
+      de la Sécurité sociale d'octobre 2026, p. 155 et 200. Leur page 41 écrit
+      « 32 régimes de base », dont 26 ont une branche vieillesse : ces trente et
+      une lignes et le département de Paris, qui ne verse que des rentes
+      d'accidents du travail.
+    lignes:
+      - {nom: "Régime général salariés et indépendants (CNAV)", regimes: [regime_general]}
+      - {nom: "CCMSA salariés", regimes: [msa_salaries]}
+      - {nom: "CCMSA exploitants", regimes: [msa_non_salaries]}
+      - {nom: "Caisse nationale militaire de sécurité sociale (CNMSS)", hors: "l'assurance maladie des militaires, sans retraite"}
+      - {nom: "Fonctionnaires, CAS pensions du SRE", regimes: [fonction_publique_etat]}
+      - {nom: "FSPOEIE", regimes: [fspoeie]}
+      - {nom: "CNRACL", regimes: [cnracl]}
+      - {nom: "Fonds d'allocation temporaire d'invalidité des agents des collectivités locales (ATIACL)", hors: "une allocation d'invalidité après un accident du travail"}
+      - {nom: "Mines (CANSSM)", regimes: [mines]}
+      - {nom: "Industries électriques et gazières (CNIEG)", regimes: [ieg]}
+      - {nom: "Régime spécial des agents de la SNCF", regimes: [sncf]}
+      - {nom: "Régime spécial des agents de la RATP", regimes: [ratp]}
+      - {nom: "CNAVPL", regimes: [cnavpl]}
+      - {nom: "Établissement national des invalides de la marine (ENIM)", regimes: [marins]}
+      - {nom: "CRPCEN", regimes: [crpcen]}
+      - {nom: "Service de l'allocation de solidarité aux personnes âgées (SASPA)", hors: "le minimum vieillesse, une prestation de solidarité"}
+      - {nom: "Banque de France", regimes: [banque_de_france]}
+      - {nom: "CNBF", regimes: [cnbf]}
+      - {nom: "CAVIMAC", regimes: [cavimac]}
+      - {nom: "Assemblée nationale", regimes: [assemblees_parlementaires, personnel_assemblee_nationale]}
+      - {nom: "Ex-SEITA", regimes: [seita]}
+      - {nom: "Sénat", regimes: [senateurs, personnel_senat]}
+      - {nom: "Rentes accidents du travail des ouvriers civils des établissements militaires (RATOCEM)", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Opéra national de Paris (CROP)", regimes: [opera_de_paris]}
+      - {nom: "Régime d'indemnisation des sapeurs-pompiers volontaires (RISP)", hors: "l'indemnisation de leurs accidents en service, sans retraite"}
+      - {nom: "Comédie-Française (CRPCF)", regimes: [comedie_francaise]}
+      - {nom: "Caisse de retraites des régies ferroviaires d'outre-mer (CRRFOM)", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "Rentes accidents du travail de la mairie de Paris (M-PARIS)", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Rentes accidents du travail de l'assistance publique de Paris (A-PARIS)", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Préfecture du Haut-Rhin (PREF HR)", regimes: [prefecture_haut_rhin]}
+      - {nom: "Caisse de retraite du chemin de fer franco-éthiopien (CRCFE)", regimes: [chemin_fer_franco_ethiopien]}
+
+  - code: css_l_134_3
+    titre: "Code de la sécurité sociale, L. 134-3 : les régimes dont la Cnav assure l'équilibre depuis 2025"
+    source: LEGIARTI000051288904
+    lignes:
+      - {nom: "1° régime spécial de L. 715-1, chemins de fer secondaires et tramways", regimes: [chemins_fer_secondaires]}
+      - {nom: "2° salariés agricoles, vieillesse et veuvage", regimes: [msa_salaries]}
+      - {nom: "3° a) régime de L. 142-9 du code monétaire et financier", regimes: [banque_de_france]}
+      - {nom: "3° b) personnel de la SNCF", regimes: [sncf]}
+      - {nom: "3° c) régime de L. 2142-4-2 du code des transports", regimes: [ratp]}
+      - {nom: "3° d) loi du 12 juillet 1937, clercs de notaires", regimes: [crpcen]}
+      - {nom: "3° e) loi n° 57-761, Conseil économique", regimes: [cese_membres]}
+      - {nom: "3° f) article 16 de la loi n° 2004-803", regimes: [ieg]}
+      - {nom: "3° g) article 171 de la loi n° 46-2154, régime des mines", regimes: [mines]}
+      - {nom: "3° h) article 3 de l'ordonnance n° 59-80", regimes: [seita]}
+      - {nom: "3° i) agents des chemins de fer d'Afrique du Nord et d'outre-mer", regimes: [chemins_fer_afrique_nord, transports_urbains_afrique_nord], ensemble: "la loi écrit « des régimes », au pluriel, et le budget de 2023 les compte un à un"}
+      - {nom: "3° j) régies ferroviaires d'outre-mer", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "3° k) personnels de l'ORTF, allocations supplémentaires de retraite", regimes: [ortf]}
+      - {nom: "3° l) chemins de fer franco-éthiopiens", regimes: [chemin_fer_franco_ethiopien]}
+
+  - code: gip_union_retraite
+    titre: "Convention constitutive du GIP Union Retraite, 3° : ses trente-cinq membres, des organismes et non des régimes"
+    source: JORFARTI000037604246
+    note: "Les arrêtés suivants, jusqu'à celui du 4 mai 2026 (JORFARTI000054113517), ne changent pas la liste."
+    lignes:
+      - {nom: "CNAV", regimes: [regime_general]}
+      - {nom: "CCMSA", regimes: [msa_salaries, msa_non_salaries, msa_rco]}
+      - {nom: "Fédération Agirc-Arrco", regimes: [agirc_arrco]}
+      - {nom: "IRCANTEC", regimes: [ircantec]}
+      - {nom: "CRPNPAC", regimes: [crpnpac]}
+      - {nom: "CNDSSTI, puis CPSTI depuis 2020", regimes: [rci]}
+      - {nom: "État, Service des retraites de l'État", regimes: [fonction_publique_etat]}
+      - {nom: "Établissement de retraite additionnelle de la fonction publique", regimes: [rafp]}
+      - {nom: "FSPOEIE", regimes: [fspoeie]}
+      - {nom: "Caisse des dépôts et consignations", hors: "un opérateur, qui gère pour d'autres des régimes qui ont chacun leur fiche"}
+      - {nom: "CNRACL", regimes: [cnracl]}
+      - {nom: "CANSSM", regimes: [mines]}
+      - {nom: "CRPCEN", regimes: [crpcen]}
+      - {nom: "ENIM", regimes: [marins]}
+      - {nom: "CNIEG", regimes: [ieg]}
+      - {nom: "CRP RATP", regimes: [ratp]}
+      - {nom: "CPRPSNCF", regimes: [sncf]}
+      - {nom: "Banque de France", regimes: [banque_de_france]}
+      - {nom: "Caisse de retraites du personnel de la Comédie-Française", regimes: [comedie_francaise]}
+      - {nom: "CROPERA", regimes: [opera_de_paris]}
+      - {nom: "port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "CAVIMAC", regimes: [cavimac]}
+      - {nom: "CNAVPL", regimes: [cnavpl]}
+      - {nom: "CPRN", regimes: [cprn_complementaire]}
+      - {nom: "CAVOM", regimes: [cavom_complementaire]}
+      - {nom: "CARMF", regimes: [carmf_complementaire, asv_conventionnes]}
+      - {nom: "CAVP", regimes: [cavp_complementaire, asv_directeurs_laboratoire]}
+      - {nom: "CARCDSF", regimes: [carcdsf_complementaire, asv_chirurgiens_dentistes, asv_sages_femmes]}
+      - {nom: "CARPIMKO", regimes: [carpimko_complementaire, asv_auxiliaires_medicaux]}
+      - {nom: "CARPV", regimes: [carpv_complementaire]}
+      - {nom: "CAVAMAC", regimes: [cavamac_complementaire]}
+      - {nom: "CAVEC", regimes: [cavec_complementaire]}
+      - {nom: "CIPAV", regimes: [cipav_complementaire]}
+      - {nom: "CNBF", regimes: [cnbf, cnbf_complementaire]}
+      - {nom: "IRCEC", regimes: [ircec_raap, ircec_racd, ircec_racl]}
+
+  - code: budget_2023_programme_198
+    titre: "Projet annuel de performances 2023, programme 198, p. 35 : les pensions des anciens agents des chemins de fer d'Afrique du Nord et d'outre-mer, la colonne « Régime »"
+    source: https://www.assemblee-nationale.fr/dyn/content/download/494562/file/PAP2023_BG_Regimes_sociaux_retraite.pdf
+    note: "La dernière édition qui les compte un à un : celles de 2024 à 2027 n'en donnent plus le nombre."
+    lignes:
+      - {nom: "Chemins de fer d'Afrique du Nord et du Niger-Méditerranée", regimes: [chemins_fer_afrique_nord], ensemble: "la source elle-même réunit les réseaux algérien, marocain, tunisien et Méditerranée-Niger"}
+      - {nom: "Transports urbains tunisiens et marocains", regimes: [transports_urbains_afrique_nord]}
+      - {nom: "Réseau franco-éthiopien", regimes: [chemin_fer_franco_ethiopien]}
+
+  - code: budget_2027_programme_195
+    titre: "Projet annuel de performances 2027, programme 195 : ses neuf actions"
+    source: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128260/file/PAP%202027%20-%20R%C3%A9gimes%20sociaux%20et%20de%20retraite.pdf
+    lignes:
+      - {nom: "01 Fonds spécial de retraite de la caisse des mines", regimes: [mines]}
+      - {nom: "02 Régime de retraite de la SEITA", regimes: [seita]}
+      - {nom: "04 Caisse des retraites des régies ferroviaires d'outre-mer", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "05 Caisse de retraites du personnel de la Comédie-Française", regimes: [comedie_francaise]}
+      - {nom: "06 Caisse de retraites des personnels de l'Opéra national de Paris", regimes: [opera_de_paris]}
+      - {nom: "07 Versements liés à la liquidation de l'ORTF", regimes: [ortf]}
+      - {nom: "08 Régime d'allocations viagères des gérants de débit de tabac", regimes: [gerants_debits_tabac]}
+      - {nom: "12 Régime de retraite du CESE", regimes: [cese_membres]}
+      - nom: "13 Retraites de certains anciens agents des industries électriques et gazières"
+        hors: >-
+          un remboursement à la CNIEG : elle sert, avec les siennes et pour le
+          compte de l'État, les pensions des agents français des offices
+          d'électricité et de gaz d'Algérie, du Maroc et de Tunisie (décret
+          n° 64-215), qu'aucune liste n'appelle un régime
+
+  - code: css_r_711_1
+    titre: "Code de la sécurité sociale, R. 711-1 : les organisations spéciales de sécurité sociale"
+    source: LEGIARTI000048031379
+    lignes:
+      - {nom: "1° administrations, établissements industriels de l'État, Imprimerie nationale", regimes: [fonction_publique_etat, fspoeie, imprimerie_nationale]}
+      - {nom: "2° régions, départements et communes", regimes: [cnracl], ensemble: "une seule caisse, un seul règlement : la CNRACL"}
+      - {nom: "3° établissements publics départementaux et communaux", regimes: [cnracl], ensemble: "une seule caisse, un seul règlement : la CNRACL"}
+      - {nom: "4° marins", regimes: [marins]}
+      - {nom: "5° mines", regimes: [mines]}
+      - {nom: "6° SNCF", regimes: [sncf]}
+      - {nom: "7° chemins de fer secondaires et tramways", regimes: [chemins_fer_secondaires]}
+      - {nom: "8° électricité et gaz", regimes: [ieg]}
+      - {nom: "9° Banque de France", regimes: [banque_de_france]}
+      - {nom: "10° Opéra de Paris et Comédie-Française", regimes: [opera_de_paris, comedie_francaise]}
+
+  - code: etude_d_impact_2020
+    titre: "Étude d'impact du projet de loi n° 2623 instituant un système universel de retraite, 24 janvier 2020, tableau 2, p. 42 et 43 : les « 42 régimes »"
+    source: https://www.assemblee-nationale.fr/dyn/15/textes/l15b2623_etude-impact.pdf
+    lignes:
+      - {nom: "Cnav (régime général)", regimes: [regime_general], ensemble: "le régime général sert depuis 2020 la base des artisans et des commerçants"}
+      - {nom: "Agirc-Arrco", regimes: [agirc_arrco]}
+      - {nom: "SACIJO, salariés de l'industrie, du commerce et des services", regimes: [journaux_officiels], ensemble: "ni le budget ni les caisses ne publient à part les comptes des deux règlements"}
+      - {nom: "MSA, salariés agricoles", regimes: [msa_salaries]}
+      - {nom: "Ircantec", regimes: [ircantec]}
+      - {nom: "RETREP et RAEP, enseignants du privé", regimes: [retrep, enseignants_prive_additionnel]}
+      - {nom: "CRPN-PAC", regimes: [crpnpac]}
+      - {nom: "IRCEC (RAAP, RACD ou RACL)", regimes: [ircec_raap, ircec_racd, ircec_racl]}
+      - {nom: "CAVIMAC", regimes: [cavimac]}
+      - {nom: "Banque de France", regimes: [banque_de_france]}
+      - {nom: "CNIEG", regimes: [ieg]}
+      - {nom: "CRPCF", regimes: [comedie_francaise]}
+      - {nom: "CRPCEN", regimes: [crpcen]}
+      - {nom: "ENIM", regimes: [marins]}
+      - {nom: "CROPERA", regimes: [opera_de_paris]}
+      - {nom: "CPRP SNCF", regimes: [sncf]}
+      - {nom: "CRP RATP", regimes: [ratp]}
+      - {nom: "Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "CANSSM", regimes: [mines]}
+      - {nom: "Service des retraites de l'État", regimes: [fonction_publique_etat]}
+      - {nom: "CNRACL", regimes: [cnracl]}
+      - {nom: "RAFP", regimes: [rafp]}
+      - {nom: "FSPOEIE", regimes: [fspoeie]}
+      - {nom: "Ministres des cultes d'Alsace-Moselle, régime autonome", regimes: [cultes_alsace_moselle]}
+      - {nom: "Députés, régime autonome", regimes: [assemblees_parlementaires]}
+      - {nom: "Fonctionnaires de l'Assemblée nationale, régime autonome", regimes: [personnel_assemblee_nationale]}
+      - {nom: "Sénateurs, régime autonome de base", regimes: [senateurs], ensemble: "une seule caisse, qui publie un seul compte pour les deux étages"}
+      - {nom: "Sénateurs, régime autonome complémentaire", regimes: [senateurs], ensemble: "une seule caisse, qui publie un seul compte pour les deux étages"}
+      - {nom: "Fonctionnaires du Sénat, régime autonome", regimes: [personnel_senat]}
+      - {nom: "Membres du CESE, régime autonome", regimes: [cese_membres]}
+      - {nom: "MSA, exploitants, base", regimes: [msa_non_salaries]}
+      - {nom: "RCO, exploitants agricoles", regimes: [msa_rco]}
+      - {nom: "SSTI, base des artisans, industriels et commerçants", regimes: [regime_general], ensemble: "le régime général sert depuis 2020 la base des artisans et des commerçants"}
+      - {nom: "RCI", regimes: [rci]}
+      - {nom: "RAVGDT, débitants de tabac", regimes: [gerants_debits_tabac]}
+      - {nom: "CNAVPL, base des libéraux", regimes: [cnavpl]}
+      - {nom: "CRN, notaires", regimes: [cprn_complementaire]}
+      - {nom: "CAVOM", regimes: [cavom_complementaire]}
+      - {nom: "CARMF", regimes: [carmf_complementaire]}
+      - {nom: "PCV des médecins", regimes: [asv_conventionnes]}
+      - {nom: "CARCDSF", regimes: [carcdsf_complementaire]}
+      - {nom: "PCV des chirurgiens-dentistes et sages-femmes", regimes: [asv_chirurgiens_dentistes, asv_sages_femmes]}
+      - {nom: "CAVP", regimes: [cavp_complementaire]}
+      - {nom: "PCV des pharmaciens", regimes: [asv_directeurs_laboratoire]}
+      - {nom: "CARPIMKO", regimes: [carpimko_complementaire]}
+      - {nom: "PCV des auxiliaires médicaux", regimes: [asv_auxiliaires_medicaux]}
+      - {nom: "CARPV", regimes: [carpv_complementaire]}
+      - {nom: "CAVAMAC", regimes: [cavamac_complementaire]}
+      - {nom: "CAVEC", regimes: [cavec_complementaire]}
+      - {nom: "CIPAV", regimes: [cipav_complementaire]}
+      - {nom: "CNBF, base", regimes: [cnbf]}
+      - {nom: "CNBF, complémentaire", regimes: [cnbf_complementaire]}
+
+  - code: caisse_des_depots_2006
+    titre: "Arrêté du 17 novembre 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, articles 29 et 46 : les fonds qu'elle gère"
+    source: JORFARTI000001477449
+    note: >-
+      L'article 46 est JORFARTI000001281391. La carte des mandats de février
+      2026, que la Caisse des dépôts publie, reprend les mêmes régimes ; son
+      site, fermé du 25 au 27 décembre 2026, reste à relire ligne à ligne.
+    lignes:
+      - {nom: "CNRACL", regimes: [cnracl]}
+      - {nom: "FIPHFP", hors: "l'insertion des personnes handicapées, sans retraite"}
+      - {nom: "Pensions des chemins de fer de l'Hérault", regimes: [cantonniers_etat], ensemble: "personne ne publie leurs comptes à part"}
+      - {nom: "Pensions des cantonniers de l'Isère", regimes: [cantonniers_etat], ensemble: "personne ne publie leurs comptes à part"}
+      - {nom: "Rentes de l'Assistance publique de Paris", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Rentes de la mairie de Paris", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Rentes du département de Paris", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Rentes des ouvriers civils des établissements militaires", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Pensions du personnel de l'Imprimerie nationale", regimes: [imprimerie_nationale]}
+      - {nom: "Caisse de retraite du personnel de la préfecture du Haut-Rhin", regimes: [prefecture_haut_rhin]}
+      - {nom: "Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne", regimes: [atc_icna]}
+      - {nom: "Allocation temporaire d'invalidité des agents des collectivités locales", hors: "une allocation d'invalidité, sans retraite"}
+      - {nom: "Complément de pension de la Compagnie générale des eaux", hors: "la compensation, au-dessus de la CNRACL, de bonifications perdues"}
+      - {nom: "Complément de pension de la SEVESC", hors: "la compensation, au-dessus de la CNRACL, de bonifications perdues"}
+      - {nom: "Caisse de retraite des chemins de fer franco-éthiopiens", regimes: [chemin_fer_franco_ethiopien]}
+      - {nom: "Caisse de retraite des régies ferroviaires d'outre-mer", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "Cessation anticipée d'activité des travailleurs de l'amiante", hors: "une allocation d'attente avant la retraite"}
+      - {nom: "Fonds commun des accidents du travail", hors: "des majorations de rentes d'accident du travail"}
+      - {nom: "Fonds commun des accidents du travail agricoles", hors: "des majorations de rentes d'accident du travail"}
+      - {nom: "Fonds de prévoyance de l'aéronautique", hors: "des capitaux en cas de décès ou d'invalidité"}
+      - {nom: "Fonds de prévoyance militaire", hors: "des capitaux en cas de décès ou d'invalidité"}
+      - {nom: "Réinsertion des travailleurs immigrés", hors: "une aide au retour, sans retraite"}
+      - {nom: "Indemnisation des sapeurs-pompiers", hors: "l'indemnisation de leurs accidents en service"}
+      - {nom: "Complément de pension de la SUDAC", regimes: [sudac]}
+      - {nom: "Service de l'allocation spéciale de vieillesse", hors: "le minimum vieillesse, une prestation de solidarité"}
+      - {nom: "Fonds spécial d'invalidité", hors: "un minimum d'invalidité, une prestation de solidarité"}
+      - {nom: "Compensation du supplément familial de traitement", hors: "une compensation entre employeurs, sans pension"}
+      - {nom: "Compensation du congé de fin d'activité", hors: "une compensation entre employeurs, avant la retraite"}
+      - {nom: "Compensation de cessation progressive d'activité", hors: "une compensation entre employeurs, avant la retraite"}
+      - {nom: "Modernisation des établissements de santé", hors: "une aide aux hôpitaux, sans pension"}
+      - {nom: "Fonds pour l'emploi hospitalier", hors: "une aide au temps partiel des hospitaliers"}
+      - {nom: "Remboursement du congé de paternité", hors: "un remboursement aux employeurs, sans pension"}
+      - {nom: "Prestations familiales dans les DOM", hors: "des prestations familiales, sans pension"}
+      - {nom: "Fonds pour la mairie de Fort-de-France", hors: "une incitation au départ, fermée fin 2023"}
+      - {nom: "FSPOEIE", regimes: [fspoeie]}
+      - {nom: "Fondation Louis Lépine", hors: "une fondation de bienfaisance de la police"}
+      - {nom: "Pensions des fonctionnaires de la Caisse des dépôts", regimes: [fonction_publique_etat]}
+      - {nom: "IRCANTEC", regimes: [ircantec]}
+      - {nom: "FONPEL", hors: "une épargne facultative des élus locaux"}
+      - {nom: "Allocation des élus en fin de mandat", hors: "une allocation de fin de mandat, sans pension"}
+      - nom: "Retraite supplémentaire de l'ANPE"
+        hors: >-
+          un contrat d'assurance collective qu'un employeur souscrit pour ses
+          agents (décret n° 99-528, article 1er, aujourd'hui pour France
+          Travail), comme les retraites d'entreprise du privé
+      - {nom: "Agents sédentaires de la Compagnie générale maritime et financière", regimes: [crcgmf]}
+      - {nom: "Retraite supplémentaire du Conseil supérieur de la pêche", hors: "la retraite supplémentaire d'un employeur, au-dessus du régime général et de l'Ircantec"}
+      - {nom: "Conseillers généraux des Bouches-du-Rhône, de Lot-et-Garonne, de la Creuse et du Gard", regimes: [elus_locaux_avant_1992], ensemble: "un régime par collectivité, dont aucune ne publie les comptes"}
+      - {nom: "Allocations viagères des débitants de tabac", regimes: [gerants_debits_tabac]}
+
+  - code: coordination_polynesie
+    titre: "Décret n° 94-1146 du 26 décembre 1994, article 2 : les régimes de Polynésie française que la métropole coordonne avec les siens"
+    source: LEGIARTI000006777962
+    lignes:
+      - {nom: "Régime des salariés", regimes: [cps_polynesie, cps_polynesie_tranche_b]}
+      - {nom: "Régime des non-salariés", hors: "la maladie ; leur retraite est une affiliation volontaire au régime des salariés"}
+      - {nom: "Régime de solidarité", hors: "la maladie et le minimum vieillesse, des prestations de solidarité"}
+      - {nom: "Régime de protection sociale en milieu rural", regimes: [polynesie_milieu_rural]}
+
+# Les régimes en cours ou fermés qu'aucune de ces listes ne nomme.
+nommes_ailleurs:
+  cafat_nouvelle_caledonie: "loi organique n° 99-209, article 22 : la Nouvelle-Calédonie règle sa protection sociale"
+  cssm_mayotte: "décret n° 87-175 du 16 mars 1987, qui crée le régime de retraite des salariés de Mayotte"
+  cps_saint_pierre_et_miquelon: "loi n° 87-563 du 17 juillet 1987, le régime d'assurance vieillesse de l'archipel"
+  wallis_et_futuna: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : l'assemblée territoriale délibère de la sécurité sociale"
+  fonctionnaires_pacifique: "décret n° 54-48 du 4 janvier 1954, qui crée la caisse locale de retraites de Nouvelle-Calédonie"
+  elus_pacifique: "loi organique n° 99-209, articles 78 et 163, et délibération polynésienne n° 90-95 AT du 13 septembre 1990"
+  canssm_personnel: "statut du personnel de la CANSSM, titre II, annexé à l'arrêté du 13 novembre 2009"
+  ports_autonomes_titulaires: "arrêtés du 26 novembre 1943 et du 4 juin 1946 : les règlements des ports du Havre et de Bordeaux"
+  pilotes_maritimes: "code des transports, L. 5341-8 : une caisse de retraites complémentaires dans chaque station de pilotage"
+  assemblee_union_francaise: "loi n° 62-698 du 27 juin 1962, la caisse des membres de l'ancienne Assemblée"
+  caisses_locales_alsace_moselle: "décret n° 84-104 du 9 février 1984, article 2 : la liste de ces caisses"
+  crfm_mayotte: "loi n° 2001-616, article 64-1 : la caisse de retraite des fonctionnaires et agents publics de Mayotte"
+  crfom: "loi du 14 avril 1924, article 71 : la caisse intercoloniale de retraites"
+  entrepreneurs_batiment: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950"
+  fonctionnaires_algerie_maroc_tunisie: "loi du 30 décembre 1903, qui crée la caisse des retraites de l'Algérie, et les textes du Maroc et de Tunisie"

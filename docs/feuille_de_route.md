@@ -24,9 +24,9 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->121<!--/--> lignes d'inventaire,
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->127<!--/--> lignes d'inventaire,
 <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->54<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
-`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/--> lignes « à modéliser » — aucune en
+`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->9<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
 portent sur des populations minuscules ou des barèmes que personne ne publie.
@@ -1811,6 +1811,9 @@ autre correction de ces écarts depuis les notes.
     pays n° 2019-6, sur LexPol, injoignable (`:68-69`) ; le rapport 2021 du
     comité d'orientation et de suivi des retraites en donne les paramètres de
     2011 à 2021 (`R:192-204`). Fiche `cps_polynesie_pension_des_salaries`.
+    En décembre 2026, ces textes sont lus sur LexPol, qui répond désormais, et les
+    abattements portés ; le salaire de référence, le départ dès 57 ans et la
+    majoration restent (`191/2026-12-05-cps-polynesie-integration.md`).
 20. **Wallis-et-Futuna, hors du taux corrigé**
     (`145/2026-10-16-etape-2-pacifique.md:41-47`). La délibération n° 25/AT/2015
     (taux plein à 35 ans, anticipation dès 55 ans) : sa date d'effet n'est pas
@@ -1851,8 +1854,9 @@ autre correction de ces écarts depuis les notes.
     valent des points de la CAFAT depuis 1977 (délibération n° 431 du 22 juillet
     1977, citée par la cour administrative d'appel de Paris, 1er février 2006,
     n° 02PA01530 ; `:30-36`). Non lu : ce que le congrès et les provinces en ont
-    fait depuis 1999 ; la Polynésie n'a pas de fiche, faute d'un texte lu
-    (`:36-38`). Fiche `elus_nouvelle_caledonie_cafat`.
+    fait depuis 1999. En Polynésie, une épargne individuelle, hors du modèle
+    (délibération n° 90-95 AT, lue le 25 décembre 2026). Fiche
+    `elus_nouvelle_caledonie_cafat`.
 24. **Régies ferroviaires d'outre-mer**
     (`145/2026-10-16-etape-2-trois-hors-champ.md:53-54`). Les services
     d'outre-mer des anciens cheminots des régies ne sont pas portés. Manque : le
@@ -1860,9 +1864,10 @@ autre correction de ces écarts depuis les notes.
     la Caisse des dépôts », non publié (`:39-40`). Fiche
     `regies_ferroviaires_pensions_en_extinction`.
 
-**Les sources injoignables.** LexPol, le Journal officiel de Wallis-et-Futuna
+**Les sources injoignables.** Le Journal officiel de Wallis-et-Futuna
 (ses numéros de 2009 et de 2015 ne sont pas en ligne) et le site de la CPSWF
-refusent le conteneur ou n'ont pas le texte ; l'archive du web est bloquée par
+refusent le conteneur ou n'ont pas le texte ; LexPol, qui le refusait, répond
+depuis le 24 novembre 2026 ; l'archive du web est bloquée par
 la politique réseau de l'environnement, à laquelle le propriétaire peut ajouter
 web.archive.org ; Gallica refuse le conteneur (`R:181-213` ;
 `145/2026-10-16-etape-2-trois-hors-champ.md:46-49`).
@@ -8468,16 +8473,17 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 25 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 92 fiches, écrites dans le bloc `caisse` de chaque régime :
-61 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role` ; sept
-réunissent plusieurs petits régimes et le disent (`reunit`). L'estimation du
-simulateur donne ses âges à chaque régime d'une carrière mixte, et compte les
-services de tous les emplois classés ; la limite d'âge des ouvriers de l'État
-suit leurs années insalubres. Lire `docs/definitions.md` avant d'ajouter une
-fiche ou un chiffre. Reste, dans l'ordre : compléter les séries des fiches à une
-seule année ; ajouter la pension moyenne ; obtenir le règlement de la caisse des
-sénateurs, dont la pension est estimée ; relire, sur le site de la CNRACL, les
-deux doctrines que nomme la note des emplois classés. Notes :
+(`regimes/`) a 98 fiches, écrites dans le bloc `caisse` de chaque régime :
+63 régimes, 19 régimes fermés et 16 fiches annexes, selon leur `role` ; neuf
+réunissent plusieurs petits régimes et le disent (`reunit`). Un test compare
+cette liste à neuf listes officielles. L'estimation du simulateur donne ses âges
+à chaque régime d'une carrière mixte. Lire `docs/definitions.md` avant d'ajouter
+une fiche ou un chiffre. Reste, dans l'ordre : compléter les séries des fiches à
+une seule année ; ajouter la pension moyenne ; obtenir le règlement de la caisse
+des sénateurs, dont la pension est estimée ; relire, sur les sites de la Caisse
+des dépôts et de la CNRACL, la fiche des cantonniers et les deux doctrines que
+nomme la note des emplois classés. Notes :
+`193/2026-12-25-neuf-listes-officielles.md`,
 `193/2026-12-25-la-limite-d-age-des-ouvriers-de-l-etat.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`,
 `193/2026-12-24-les-ages-de-chaque-regime.md`,

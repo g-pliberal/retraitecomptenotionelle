@@ -58,6 +58,10 @@ ENTETE = """\
 # annuels de 1984 à 1993), les membres du GIP Info Retraite (arrêté du 23 août
 # 2004) et la carte des régimes et mandats que gère la Caisse des dépôts
 # (février 2026) ; elles ont fait entrer dix-sept lignes.
+# Le 25 décembre 2026, neuf listes officielles recopiées ligne à ligne dans
+# `_listes_officielles.yaml`, que `tests/test_listes_officielles.py` compare à
+# ce fichier : elles ont fait entrer six lignes, trois régimes qui manquaient et
+# trois que d'autres fiches réunissaient à tort.
 
 source_id: legifrance_inventaire_regimes
 

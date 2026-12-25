@@ -143,7 +143,8 @@ def test_chaque_tete_dit_son_annee_et_qu_elle_est_observee(caisses, fiches):
         c = caisses[ident]
         if c["retraites"] is None or ident == "rafp":
             continue
-        assert re.search(rf"observée?s en {c['annee']}\b", _tete(fiche)), ident
+        # « observé », au singulier, quand il ne reste qu'un bénéficiaire.
+        assert re.search(rf"observée?s? en {c['annee']}\b", _tete(fiche)), ident
         assert "projeté" not in _tete(fiche), ident
 
 

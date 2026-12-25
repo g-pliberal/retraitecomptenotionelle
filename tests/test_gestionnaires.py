@@ -50,7 +50,16 @@ LUS_AUX_SOURCES = {
     "cafat_nouvelle_caledonie": "cafat",  # « régime d'assurance vieillesse de base géré par la CAFAT »
     "ircec_raap": "ircec",  # « (RAAP), géré par l'IRCEC »
     "cnavpl": "cnavpl",  # « La caisse gère pour le compte de la CNAVPL le régime de base »
-    "regies_ferroviaires_outre_mer": "etat",  # « gérés par l'État depuis 1993 »
+    "regies_ferroviaires_outre_mer": "etat",  # « gérées par l'État depuis 1993 »
+    # Projet annuel de performances 2023, programme 198, p. 35 : la caisse de la
+    # SNCF sert les pensions des chemins de fer d'Afrique du Nord, celle de la
+    # RATP celles des transports urbains de Tunisie et du Maroc.
+    "chemins_fer_afrique_nord": "cprp_sncf",
+    "transports_urbains_afrique_nord": "crp_ratp",
+    # Arrêté du 17 novembre 2006, article 29 : les fonds que gère la direction
+    # des retraites de la Caisse des dépôts, dont celui de la préfecture.
+    "prefecture_haut_rhin": "caisse_des_depots",
+    "polynesie_milieu_rural": "cps_polynesie",  # « Sa gestion administrative et financière est confiée à la CPS »
     "ortf": "etat",  # « Régime en extinction dont l'État verse les derniers engagements »
     "cultes_alsace_moselle": "etat",  # « leur pension, servie par l'État »
     # L'État paie les avantages du RETREP ; l'arrêté du 24 mars 1987, que la

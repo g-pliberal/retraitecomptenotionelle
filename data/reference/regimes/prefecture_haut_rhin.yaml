@@ -1,0 +1,53 @@
+code: prefecture_haut_rhin
+nom: Régime de retraite du personnel de la préfecture du Haut-Rhin
+famille: fonction_publique
+population: >-
+  Les anciens agents de la préfecture du Haut-Rhin, qui avait sa propre caisse
+  de retraite.
+notes: >-
+  La caisse de retraite du personnel de la préfecture du Haut-Rhin (PREF-HR) a
+  son règlement, approuvé le 11 juillet 1924 par le commissaire général de la
+  République, et ses comptes : la Caisse des dépôts verse ses pensions, et les
+  Comptes de la Sécurité sociale lui donnent une ligne à elle, avec une
+  subvention de l'État. Elle était confondue jusqu'au 25 décembre 2026 avec les
+  caisses locales des collectivités d'Alsace-Moselle (fiche
+  `caisses_locales_alsace_moselle`), dont aucune ne publie ses comptes.
+creation: 1924
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: fonction_publique
+  rang: 155
+  gestionnaire: caisse_des_depots
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "arrêté du 17 novembre 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, article 29 (« la caisse de retraite du personnel de la préfecture du Haut-Rhin (PREF-HR) » parmi les pensions sur fonds spéciaux)", id: JORFARTI000001477449, fiche: "arrêté du 17 novembre 2006 : la Caisse des dépôts gère la caisse"}
+    - {reference: "Caisse des dépôts, page « Régime de la caisse de retraite du personnel départemental du Haut-Rhin » (règlement approuvé par le commissaire général de la République le 11 juillet 1924 ; deux pensionnés au 31 décembre 2022), hors JORF", id: null}
+    - {reference: "Comptes de la Sécurité sociale d'octobre 2024 (p. 149), d'octobre 2025 (p. 143) et d'octobre 2026 (p. 155, 200 et 201) : « Préfecture du Haut-Rhin - PREF HR », deux bénéficiaires en 2023, un en 2024 et en 2025, une subvention de l'État (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Une caisse à son dernier pensionné : il n'y a plus de carrière à simuler, et
+    son règlement de 1924 n'est pas dans l'index.
+caisse:
+  relue: {le: 2026-12-25, regle: "74858881850b"}
+  ident: prefecture_haut_rhin
+  rang: 495
+  famille: public
+  role: ferme
+  court: Préfecture du Haut-Rhin
+  nom: La retraite du personnel de la préfecture du Haut-Rhin
+  gere_par: la Caisse des dépôts
+  mode: annuités
+  droits: Des années de service à la préfecture.
+  calcul: Au règlement de la caisse, approuvé en 1924, qui n'a pas été trouvé publié.
+  argent: >-
+    Plus aucune cotisation : une subvention de l'État, environ 20 000 euros par
+    an.
+  decide: L'État, qui paie ; la Caisse des dépôts verse.
+  fait: >-
+    Une caisse de 1924, à son dernier pensionné en {annee}.
+  simulateur: >-
+    Il ne reste qu'un pensionné : plus de carrière à simuler.
+  chiffres: {suivi: ccss}

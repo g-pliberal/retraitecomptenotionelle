@@ -1,0 +1,72 @@
+code: polynesie_milieu_rural
+nom: >-
+  Régime de retraite des non-salariés du milieu rural de Polynésie française (RPSMR)
+famille: agricole
+population: >-
+  Les agriculteurs, les pêcheurs et les artisans de Polynésie française qui y
+  étaient affiliés avant 1995.
+notes: >-
+  La délibération n° 79-20 du 1er février 1979 crée un régime de protection
+  sociale obligatoire pour les agriculteurs, éleveurs, pêcheurs, aquiculteurs
+  et artisans non salariés de Polynésie française, avec une assurance
+  vieillesse (articles 19 à 28) : 1,5 % du revenu déclaré, des taxes et une
+  dotation du territoire ; une pension en points selon les règles des salariés,
+  à 60 ans et cinq années de cotisation, à 62 ans depuis 2023 (loi du pays
+  n° 2019-6). L'article 18 de la délibération n° 94-6 AT du 3 février 1994, dans
+  sa rédaction du 9 février 1995, réserve ces dispositions aux « actuels
+  ressortissants du régime » et les suspend pour toute nouvelle affiliation. La
+  Caisse de prévoyance sociale verse ses pensions, que le régime de solidarité
+  finance. Il se distinguait du régime des salariés dès l'origine : ses affiliés,
+  ses cotisations et son fonds étaient à lui.
+creation: 1979
+fermeture: 1995
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: agricoles
+  rang: 40
+  gestionnaire: cps_polynesie
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "délibération n° 79-20 du 1er février 1979 portant institution d'un régime de protection sociale en faveur des agriculteurs, éleveurs, pêcheurs, aquiculteurs et artisans, articles 15, 19 à 28, et ses rédactions jusqu'à la loi du pays n° 2019-6 du 1er février 2019 (LexPol, texte 197241, lu le 25 décembre 2026 ; hors JORF)", id: null, fiche: "délibération n° 79-20 du 1er février 1979 : la création du régime (Journal officiel de la Polynésie française)"}
+    - {reference: "délibération n° 94-6 AT du 3 février 1994, article 18, rédaction de la délibération n° 95-41 AT du 9 février 1995 (LexPol, texte 181024, lu le 25 décembre 2026 ; hors JORF)", id: null, fiche: "délibération n° 94-6 AT du 3 février 1994, article 18 : plus de nouvel affilié (Journal officiel de la Polynésie française)"}
+    - {reference: "décret n° 94-1146 du 26 décembre 1994 portant coordination des régimes métropolitains et polynésiens de sécurité sociale, article 2 (le « régime de protection sociale en milieu rural » nommé à côté de celui des salariés)", id: LEGIARTI000006777962, fiche: "décret n° 94-1146 du 26 décembre 1994, article 2 : un régime distinct de celui des salariés"}
+    - {reference: "chambre territoriale des comptes de la Polynésie française, « Caisse de prévoyance sociale : ensemble des prestations apportées », exercices 2016 et suivants, délibéré du 24 mars 2022 (bénéficiaires et pensions de 2016 à 2020 ; hors JORF)", id: null}
+    - {reference: "conseil d'orientation et de suivi des retraites de la Polynésie française, rapport annuel 2020, p. 45 et 46 (« une existence éphémère de 1979 à 1995 » ; pensions financées par le régime de solidarité ; hors JORF)", id: null}
+  raison_hors_champ: >-
+    Fermé à toute nouvelle affiliation depuis février 1995, seize ans après sa
+    création : plus aucune carrière ne s'y ouvre. Ses pensions valaient en
+    moyenne 260 euros par mois en 2020, et l'allocation complémentaire de
+    retraite en relevait plus de quatre mille sur près de sept mille. Leur
+    calcul renvoie aux règles du régime des salariés, que la fiche
+    `cps_polynesie` décrit.
+caisse:
+  relue: {le: 2026-12-25, regle: "f4a7f4293ce2"}
+  ident: polynesie_milieu_rural
+  rang: 455
+  famille: outre_mer
+  role: ferme
+  court: Polynésie, milieu rural
+  nom: La retraite des agriculteurs, pêcheurs et artisans de Polynésie
+  gere_par: CPS
+  mode: points
+  droits: >-
+    Des points sur le revenu déclaré, avec cinq années de cotisation au moins.
+  calcul: >-
+    Pension = points × valeur du point, aux règles du régime des salariés
+    polynésiens, à 62 ans depuis 2023.
+  argent: >-
+    Le régime de solidarité de la Polynésie paie ses pensions : 2,6 milliards de
+    francs Pacifique en 2020, environ 22 millions d'euros.
+  cotisants_manquent: >-
+    Source cherchée : ses derniers affiliés en activité, que ni la Caisse de
+    prévoyance sociale ni la chambre territoriale des comptes ne comptent.
+  decide: L'assemblée de la Polynésie française, par loi du pays.
+  fait: >-
+    Seize ans d'affiliations, de 1979 à 1995, et encore {retraites}
+    bénéficiaires en {annee}.
+  simulateur: >-
+    Il est fermé aux nouveaux affiliés depuis 1995 : plus de carrière à simuler.
+  chiffres: {suivi: caisse}

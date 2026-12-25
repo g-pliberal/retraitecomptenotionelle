@@ -1031,7 +1031,8 @@ institutions:
         note: >-
           La démographie des petits régimes de base que le COR ne suit pas,
           la Cavimac, l'Opéra, la Comédie-Française et les régimes fermés,
-          voulue pour la page des caisses le 7 décembre 2026 (action 193).
+          voulue pour la page des caisses le 7 décembre 2026 (action 193) ; la
+          préfecture du Haut-Rhin, depuis le 25 décembre 2026.
           Depuis le 22 décembre 2026, les cotisants des grands régimes aussi,
           de 2023 à 2025 : ils passent en tête de leurs fiches, avant les
           projections du COR. L'édition d'octobre paraît chaque année ; elle
@@ -1294,6 +1295,23 @@ institutions:
           de la CPS ni du COSR n'a été trouvé en ligne ce jour-là : le site de
           la CPS ne publie pas ses rapports annuels, celui de l'ARASS s'arrête
           à 2021.
+
+      - id: ctc_polynesie_cps_2022
+        titre: >-
+          Chambre territoriale des comptes de la Polynésie française, rapport
+          d'observations définitives « Caisse de prévoyance sociale : ensemble
+          des prestations apportées », exercices 2016 et suivants, délibéré le
+          24 mars 2022 : les bénéficiaires du régime du milieu rural (RPSMR),
+          2016 à 2020
+        url: https://www.ccomptes.fr/system/files/2022-06/PFR2022002.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Tableau « Bénéficiaires et pensions versées », page 164 du PDF,
+          « d'après CPS », lu le 25 décembre 2026 (action 193). Le même
+          rapport dit le régime « distinct et obligatoire », sur un fonds à
+          lui (p. 13).
 
       - id: cor_reserves_regimes_historique
         titre: >-

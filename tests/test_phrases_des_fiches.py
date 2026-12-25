@@ -207,6 +207,9 @@ def test_les_exploitants_ont_leurs_meilleures_annees_depuis_2026(fiches):
     ("agirc_arrco", "n'y décide rien"),             # arrêté du 24 avril 2018
     ("ircec_raap_taux_amenage", "les mêmes points"),  # décret n° 62-420, art. 2
     ("caisses_locales_alsace_moselle", "deux pensionnés"),  # un seul fin 2025
+    ("caisses_locales_alsace_moselle", "du Haut-Rhin, n'avait plus"),  # sa fiche, le 25 décembre 2026
+    ("regies_ferroviaires_outre_mer", "Afrique du Nord"),  # deux autres régimes, L. 134-3, 3°, i
+    ("regies_ferroviaires_outre_mer", "1 million d'euros"),  # 0,6 en 2026, 0,5 en 2027 : PLF 2027
     ("cssm_mayotte", "3 525"),                      # CSSM, rapport 2024, p. 36
 ])
 def test_une_phrase_corrigee_ne_revient_pas(fiches, ident, faux):

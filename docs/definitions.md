@@ -41,7 +41,9 @@ questions.
 
 Ne sont pas des régimes : une prestation (le minimum vieillesse, le minimum
 contributif, la réversion), un secteur conventionnel, une catégorie active, une
-épargne facultative. L'inventaire en garde quelques-unes, pour que rien ne
+épargne facultative, une retraite supplémentaire qu'un employeur achète à un
+assureur pour son personnel (France Travail pour les anciens agents de l'ANPE,
+décret n° 99-528). L'inventaire en garde quelques-unes, pour que rien ne
 manque, et le dit : l'allocation aux vieux travailleurs salariés (`avts`), que
 le modèle calcule, ou la prestation de fidélisation des sapeurs-pompiers
 volontaires, qui n'est pas non plus le régime qui indemnise leurs accidents.
@@ -50,6 +52,13 @@ Il n'y a pas « un » nombre de régimes. La liste officielle des régimes de ba
 (annexe 1 du PLFSS), les membres de l'Union Retraite, les codes de l'enquête
 de la DREES et l'inventaire du dépôt ne comptent pas la même chose : un
 nombre s'écrit avec ce qu'il compte.
+
+**Une liste se vérifie contre les sources, pas contre nos fiches.**
+`data/reference/regimes/_listes_officielles.yaml` recopie neuf listes
+officielles, ligne à ligne, avec le régime qui répond à chacune ou la raison de
+son absence. Deux lignes qui mènent à une même fiche demandent une raison
+écrite : c'est ainsi que se voit une fusion à tort. Un régime qu'aucune ne nomme
+s'y déclare, avec son texte.
 
 ## Ranger un régime
 
@@ -65,6 +74,12 @@ nombre s'écrit avec ce qu'il compte.
   (`extinction`), il n'existe plus ; **absorbé** (`integre_dans`), un autre
   sert ses droits. Le mois exact d'une fermeture est au statut
   (`entres_avant`).
+- **Absorbé, garde-t-il une fiche ?** Oui, comme `part` du régime qui l'a repris,
+  tant que ses droits se calculent encore à part : les points des artisans et
+  des commerçants d'avant 1973 ont leur propre valeur. Non, si la reprise les a
+  changés en droits de l'autre régime, une rente ou des trimestres : le Crédit
+  foncier, la Compagnie générale des eaux, les chambres de commerce de Paris et
+  de Roubaix.
 
 ## Compter les cotisants et les retraités
 
@@ -132,7 +147,7 @@ La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
 | veuves et veufs qui n'ont que la réversion | la même enquête de la DREES | `data/reference/regimes/effectifs_reversions.csv` |
 | ce que ni l'une ni l'autre ne compte | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |
 | projections par régime | COR, compléments au rapport annuel | `data/reference/regimes/cotisants.csv`, `data/reference/regimes/retraites_projetes.csv` |
-| liste officielle des régimes de base | annexe 1 du PLFSS, chaque octobre | |
+| liste officielle des régimes de base | annexe 1 du PLFSS, chaque octobre | `data/reference/regimes/_listes_officielles.yaml` |
 | règles et paramètres | les textes, sur Légifrance | `docs/veille_droit.md` |
 
 Une édition nouvelle révise parfois une année passée : on cite l'édition dont

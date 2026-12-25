@@ -1,0 +1,76 @@
+code: chemins_fer_afrique_nord
+nom: >-
+  Régimes de retraite des chemins de fer d'Algérie, du Maroc, de Tunisie et du Méditerranée-Niger
+famille: special
+population: >-
+  Les anciens agents français des chemins de fer d'Algérie, du Maroc et de
+  Tunisie, et leurs veuves et veufs.
+notes: >-
+  Les retraites des réseaux d'Algérie (un règlement homologué en 1951, modifié
+  jusqu'en 1959), du Maroc, de Tunisie, Gafsa comprise, et du Méditerranée-Niger.
+  Après les indépendances, l'État garantit les pensions des agents français (loi
+  n° 56-782 du 4 août 1956, article 11, et décrets de 1960 pour le Maroc et la
+  Tunisie ; décret du 17 mars 1962 pour l'Algérie), et la loi n° 85-1274
+  (article 9) donne une pension calculée aux règles de la SNCF à ceux qui
+  n'avaient qu'une pension proportionnelle. La caisse du personnel ferroviaire
+  (CPRPF) verse ces pensions pour le compte de l'État (décret n° 2007-730,
+  article 3, III). Le budget de l'État les a comptées à part, sur une ligne,
+  jusqu'en 2023 ; depuis 2025, la Cnav en assure l'équilibre et l'État la
+  rembourse (code de la sécurité sociale, L. 134-3, 3°, i, et L. 241-3, 8°). Le
+  dépôt les confondait jusqu'au 25 décembre 2026 avec le régime des régies
+  ferroviaires d'outre-mer, qui a sa caisse et ses comptes à la Caisse des
+  dépôts.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: speciaux
+  rang: 186
+  gestionnaire: cprp_sncf
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "décret du 17 mars 1959 portant homologation de la décision du 21 janvier 1959 modifiant le règlement des retraites des Chemins de fer algériens, homologué par l'arrêté du gouverneur général du 24 mars 1951 (notice JORF)", id: JORFTEXT000000672730}
+    - {reference: "décret n° 60-25 du 12 janvier 1960 portant application, à l'égard des retraités et agents en activité des chemins de fer marocains, de l'article 11 de la loi n° 56-782 du 4 août 1956", id: JORFTEXT000000876688}
+    - {reference: "arrêté du 10 juillet 1961, concession de la pension garantie visée à l'article 2 du décret n° 60-24 du 12 janvier 1960 pour les anciens agents des Chemins de fer tunisiens et du chemin de fer de la Compagnie des phosphates de Gafsa", id: JORFTEXT000000476333}
+    - {reference: "loi n° 85-1274 du 4 décembre 1985 portant amélioration des retraites des rapatriés, article 9 (pension des agents français des réseaux d'Algérie, de Tunisie et du Maroc, calculée selon les règles de la SNCF, sous la garantie de l'État)", id: LEGIARTI000006757031, fiche: "loi n° 85-1274 du 4 décembre 1985, article 9 : une pension aux règles de la SNCF, sous la garantie de l'État"}
+    - {reference: "décret n° 2007-1056 du 28 juin 2007, article 13 (charges de retraite des anciens agents des réseaux marocain, tunisien, algérien et Méditerranée-Niger)", id: LEGIARTI000006778575, fiche: "décret n° 2007-1056 du 28 juin 2007, article 13 : la liste des réseaux"}
+    - {reference: "décret n° 2007-730 du 7 mai 2007, article 3, III (la caisse du personnel ferroviaire sert ces pensions pour le compte de l'État)", id: LEGIARTI000052041030, fiche: "décret n° 2007-730 du 7 mai 2007, article 3 : la caisse des cheminots les verse pour l'État"}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i (la Cnav assure l'équilibre des régimes des agents des chemins de fer d'Afrique du Nord et d'outre-mer), rédaction en vigueur depuis le 28 février 2025", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime"}
+    - {reference: "projets annuels de performances 2020 (p. 37) et 2023 (p. 35), programme 198 « Régimes sociaux et de retraite des transports terrestres » : 3 534 puis 2 554 bénéficiaires prévus, 23,5 puis 16,2 M€ (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Des régimes de rapatriés, dont les derniers agents ont été recrutés avant
+    les indépendances de 1956 et de 1962 : il n'y a plus de carrière à simuler.
+    Leurs règlements ne sont pas dans l'index, qui n'en porte que les notices,
+    et la loi de 1985 renvoie aux règles de la SNCF, que la fiche `sncf` décrit.
+caisse:
+  relue: {le: 2026-12-25, regle: "43bc128a407b"}
+  ident: chemins_fer_afrique_nord
+  rang: 361
+  famille: special
+  role: ferme
+  court: Chemins de fer d'Afrique du Nord
+  nom: Les retraites des chemins de fer d'Algérie, du Maroc et de Tunisie
+  reunit: >-
+    ceux des réseaux algérien, marocain, tunisien et Méditerranée-Niger
+  mode: annuités
+  droits: Des années de service dans ces réseaux, avant les indépendances.
+  calcul: >-
+    Au règlement de chaque réseau. La loi de 1985 donne une pension aux règles de
+    la SNCF à qui était parti avec une carrière incomplète.
+  argent: >-
+    Plus aucune cotisation : l'État paie. Depuis 2025, la Cnav équilibre ces
+    régimes et le budget de l'État la rembourse.
+  effectifs_manquent: >-
+    Source cherchée : le budget de l'État, qui prévoyait 2 554 bénéficiaires et
+    16,2 millions d'euros en 2023, contre 3 534 en 2020, et ne les compte plus à
+    part depuis 2024. Aucun effectif observé n'a été trouvé.
+  decide: Le Parlement, par la loi ; la caisse des cheminots verse pour l'État.
+  fait: >-
+    Environ 2 500 pensions prévues en 2023, pour des services d'avant les
+    indépendances.
+  simulateur: >-
+    Il ne reste que des retraités et leurs veuves ou veufs : plus de carrière à
+    simuler.

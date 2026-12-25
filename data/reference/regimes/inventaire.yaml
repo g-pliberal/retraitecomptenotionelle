@@ -24,6 +24,10 @@
 # annuels de 1984 à 1993), les membres du GIP Info Retraite (arrêté du 23 août
 # 2004) et la carte des régimes et mandats que gère la Caisse des dépôts
 # (février 2026) ; elles ont fait entrer dix-sept lignes.
+# Le 25 décembre 2026, neuf listes officielles recopiées ligne à ligne dans
+# `_listes_officielles.yaml`, que `tests/test_listes_officielles.py` compare à
+# ce fichier : elles ont fait entrer six lignes, trois régimes qui manquaient et
+# trois que d'autres fiches réunissaient à tort.
 
 source_id: legifrance_inventaire_regimes
 
@@ -1684,6 +1688,11 @@ inventaire:
         \ ses membres)", id: LEGIARTI000028213954}
     - {reference: "loi organique n° 99-209, article 163 (même compétence de l'assemblée\
         \ de province pour ses membres)", id: LEGIARTI000028213949}
+    - {reference: "délibération n° 90-95 AT du 13 septembre 1990 substituant un régime\
+        \ de capitalisation au régime de répartition des membres de l'assemblée territoriale\
+        \ et du gouvernement de la Polynésie française, articles 2 à 6, 9 et 14 à 16,\
+        \ et ses rédactions jusqu'en 2001 (LexPol, texte 180408, lu le 25 décembre 2026\
+        \ ; hors JORF)", id: null}
     - {reference: "cour administrative d'appel de Paris, 1er février 2006, n° 02PA01530\
         \ (Juridoc) : la délibération n° 431 du 22 juillet 1977 affilie à la CAFAT les\
         \ membres du conseil de gouvernement et de l'assemblée territoriale pendant\
@@ -1704,14 +1713,15 @@ inventaire:
         \ (hors JORF)", id: null}
     raison_hors_champ: >-
       Régimes fixés par les assemblées elles-mêmes, hors Journal officiel de la République.
-      En Polynésie, les représentants ont un régime par capitalisation auprès d'un assureur
-      privé, exclu des comptes notionnels comme toute capitalisation, et les membres
-      du gouvernement ne cotisent au régime de base de la CPS que depuis le 1er juin
-      2024 ; en Nouvelle-Calédonie, la loi organique confie au congrès et aux assemblées
-      de province le régime de retraite de leurs membres ; la délibération n° 431 du
-      22 juillet 1977, connue par l'arrêt qui la cite, affilie les élus indemnisés à
-      la CAFAT, sauf ceux qui gardent un régime obligatoire (fiche `elus_nouvelle_caledonie_cafat`).
-      Aucun texte polynésien lu : LexPol refuse la connexion.
+      En Polynésie, les représentants ont depuis 1991 un compte individuel de capitalisation,
+      confié à un organisme gestionnaire et exclu des comptes notionnels comme toute
+      capitalisation ; le régime de répartition de 1980 ne garde que les élus qui avaient
+      huit ans de mandat avant 1991, et le budget du territoire paie ses pensions ;
+      les membres du gouvernement ne cotisent au régime de base de la CPS que depuis
+      le 1er juin 2024 ; en Nouvelle-Calédonie, la loi organique confie au congrès et
+      aux assemblées de province le régime de retraite de leurs membres ; la délibération
+      n° 431 du 22 juillet 1977, connue par l'arrêt qui la cite, affilie les élus indemnisés
+      à la CAFAT, sauf ceux qui gardent un régime obligatoire (fiche `elus_nouvelle_caledonie_cafat`).
 
   - code: fonctionnaires_pacifique
     nom: >-
@@ -1820,17 +1830,43 @@ inventaire:
         \ des communes et des établissements publics des trois départements)", id: LEGIARTI000006766410}
     - {reference: "décret n° 93-426 du 18 mars 1993, article 2 (même liste, la dernière\
         \ que l'index porte)", id: LEGIARTI000006928885}
-    - {reference: "Caisse des dépôts, page « Régime de la caisse de retraite du personnel\
-        \ départemental du Haut-Rhin » (règlement approuvé par le commissaire général\
-        \ de la République le 11 juillet 1924 ; deux pensionnés au 31 décembre 2022),\
-        \ hors JORF", id: null}
     raison_hors_champ: >-
       Des dizaines de régimes, un par collectivité, chacun sur son règlement local,
       que ni le Journal officiel ni l'index ne publient ; les collectivités qui ont
       rejoint la CNRACL y ont affilié tous leurs titulaires, hors ceux qui ont renoncé
-      dans les six mois, et la seule caisse dont l'effectif est publié n'a plus que
-      deux pensionnés. Le statut territorial route vers la CNRACL, ce qui est juste
+      dans les six mois. Le statut territorial route vers la CNRACL, ce qui est juste
       pour les collectivités affiliées.
+
+  - code: prefecture_haut_rhin
+    nom: Régime de retraite du personnel de la préfecture du Haut-Rhin
+    famille: fonction_publique
+    population: >-
+      Les anciens agents de la préfecture du Haut-Rhin, qui avait sa propre caisse de
+      retraite.
+    creation: 1924
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: caisse_des_depots
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "arrêté du 17 novembre 2006 portant délégation de signature pour la\
+        \ direction des retraites de la Caisse des dépôts, article 29 (« la caisse de\
+        \ retraite du personnel de la préfecture du Haut-Rhin (PREF-HR) » parmi les\
+        \ pensions sur fonds spéciaux)", id: JORFARTI000001477449}
+    - {reference: "Caisse des dépôts, page « Régime de la caisse de retraite du personnel\
+        \ départemental du Haut-Rhin » (règlement approuvé par le commissaire général\
+        \ de la République le 11 juillet 1924 ; deux pensionnés au 31 décembre 2022),\
+        \ hors JORF", id: null}
+    - {reference: "Comptes de la Sécurité sociale d'octobre 2024 (p. 149), d'octobre\
+        \ 2025 (p. 143) et d'octobre 2026 (p. 155, 200 et 201) : « Préfecture du Haut-Rhin\
+        \ - PREF HR », deux bénéficiaires en 2023, un en 2024 et en 2025, une subvention\
+        \ de l'État (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Une caisse à son dernier pensionné : il n'y a plus de carrière à simuler, et son
+      règlement de 1924 n'est pas dans l'index.
 
   - code: cultes_alsace_moselle
     nom: >-
@@ -2649,15 +2685,13 @@ inventaire:
       budget général en 2026.
 
   - code: regies_ferroviaires_outre_mer
-    nom: >-
-      Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer
-      d'Afrique du Nord
+    nom: Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM)
     famille: special
     population: >-
-      Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord, fermée aux
-      indépendances.
-    creation: 1930
-    fermeture: 1962
+      Les anciens agents permanents des chemins de fer français d'outre-mer et de la
+      coopération ferroviaire, et leurs veuves et veufs.
+    creation: null
+    fermeture: null
     extinction: null
     succede_a: []
     integre_dans: null
@@ -2670,21 +2704,190 @@ inventaire:
       id: JORFTEXT000000669975}
     - {reference: "ordonnance n° 58-1036 du 29 octobre 1958, articles 1er et 7 (reclassement\
         \ à la SNCF des agents sous statut des régies)", id: LEGIARTI000006452074}
-    - {reference: "loi n° 64-1330 du 26 décembre 1964, article 1er (validation des services\
-        \ d'Algérie)", id: LEGIARTI000006758772}
     - {reference: "décret n° 93-1150 du 29 septembre 1993, transfert à l'État de la\
         \ gestion du régime des anciennes régies ferroviaires d'outre-mer", id: JORFTEXT000000332371}
     - {reference: "arrêté du 13 mai 1996 portant fixation du règlement administratif\
         \ et financier de la caisse des retraites des régies ferroviaires d'outre-mer\
         \ (texte tenu à la Caisse des dépôts)", id: JORFTEXT000000742477}
-    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i et j (la Cnav assure\
-        \ l'équilibre des régimes des chemins de fer d'Afrique du Nord et d'outre-mer\
-        \ et des régies ferroviaires), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000051288904}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, j (la Cnav assure l'équilibre\
+        \ du régime des régies ferroviaires d'outre-mer), issu de la loi n° 2023-1250,\
+        \ article 15", id: LEGIARTI000051288904}
+    - {reference: "projets annuels de performances 2025 (p. 57 et 58) et 2027 (p. 69),\
+        \ programme 195, action 04 « Caisse des retraites des régies ferroviaires d'outre-mer\
+        \ » (bénéficiaires, gestion par la Caisse des dépôts, pensions aux règles de\
+        \ la SNCF ; hors JORF)", id: null}
     raison_hors_champ: >-
-      Régimes de rapatriés en extinction, gérés par l'État depuis 1993, dont la Cnav
-      assure l'équilibre depuis 2025 (L. 134-3, 3°, i et j) ; les services d'Algérie
-      sont validés par la loi de 1964 sur les rapatriés ; le règlement de la caisse,
+      Un régime en extinction, géré par l'État depuis 1993, dont la Cnav assure l'équilibre
+      depuis 2025 (L. 134-3, 3°, j) : il n'y a plus de carrière à simuler. Son règlement,
       approuvé en 1996, n'est pas publié (fiche `regies_ferroviaires_pensions_en_extinction`).
+
+  - code: journaux_officiels
+    nom: >-
+      Régimes de retraite complémentaire du personnel des Journaux officiels
+    famille: special
+    population: >-
+      Les salariés de la société des Journaux officiels et les agents que l'administration
+      du Journal officiel a engagés sur un contrat de droit privé, avant 2025.
+    creation: 1905
+    fermeture: 2025
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: caisse_journaux_officiels
+    couverture: a_modeliser
+    statuts: []
+    textes:
+    - {reference: "arrêté du 18 août 2025 portant approbation des statuts de la Caisse\
+        \ de pensions de retraite de la Société anonyme des Journaux officiels, annexe,\
+        \ rédaction du 9 septembre 2026 (constitution le 17 mars 1905 ; articles 1er,\
+        \ 7 à 9, 12, 13, 22 et 23)", id: LEGIARTI000054806698}
+    - {reference: "arrêté du 18 août 2025 portant approbation du règlement intérieur\
+        \ du régime complémentaire de retraite des cadres des Journaux officiels, annexe,\
+        \ rédaction du 9 septembre 2026 (création le 1er janvier 1981 ; articles 1er,\
+        \ 7 à 9, 12 et 18)", id: LEGIARTI000054806249}
+    - {reference: "loi n° 2025-127 du 14 février 2025 de finances pour 2025, article\
+        \ 195 (affiliation réservée aux personnes recrutées avant le 1er janvier 2025\
+        \ ; statuts réputés approuvés à défaut d'opposition des ministres sous deux\
+        \ mois)", id: JORFARTI000051169595}
+    - {reference: "amendement n° II-1898 au projet de loi de finances pour 2025, exposé\
+        \ sommaire (en 2024, environ 13,8 M€ de bonifications et 10 M€ de subvention\
+        \ d'équilibre à la charge de l'État, 0,9 M€ de cotisations ; Assemblée nationale,\
+        \ hors JORF)", id: null}
+    - {reference: "projets annuels de performances 2026 et 2027 du budget annexe « Publications\
+        \ officielles et information administrative » (subvention d'équilibre de 24,5\
+        \ M€ en 2026 et de 24,9 M€ en 2027 ; hors JORF)", id: null}
+    manque: >-
+      Rien n'est porté. Il faudrait le service journalier de référence de la presse
+      quotidienne nationale, année par année, que la convention collective fixe et que
+      le Journal officiel ne publie pas ; les statuts d'avant 2025, que l'index ne porte
+      pas ; et un statut pour ce personnel, que le menu range aujourd'hui avec les salariés
+      du privé. Le texte ne dit pas que les services comptés par année de présence font
+      une pension annuelle : la dépense de 2024 le laisse déduire.
+
+  - code: pilotes_maritimes
+    nom: >-
+      Régimes de retraite complémentaire des pilotes maritimes, station par station
+    famille: special
+    population: >-
+      Les pilotes des ports, en plus de leur retraite de marin, et leurs veuves et orphelins.
+    creation: 1928
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: caisses_des_pilotes
+    couverture: a_modeliser
+    statuts: []
+    textes:
+    - {reference: "code des transports, L. 5341-8 (dans chaque station, une caisse de\
+        \ retraites complémentaires et de secours aux pilotes, à leurs veuves et orphelins,\
+        \ alimentée par des retenues sur les recettes de la station)", id: LEGIARTI000023080412}
+    - {reference: "code des transports, L. 5341-10 (le règlement particulier de chaque\
+        \ station : taux et conditions des pensions, régime financier, retenues)", id: LEGIARTI000023080408}
+    - {reference: "code des transports, D. 5341-63 (règlement de la caisse pris par\
+        \ arrêté du préfet de région, après consultation du chef du pilotage et des\
+        \ pilotes)", id: LEGIARTI000030031742}
+    - {reference: "code des transports, D. 5341-64 (prélèvement sur les recettes brutes\
+        \ de la station pour payer les pensions et secours)", id: LEGIARTI000053655824}
+    - {reference: "loi du 28 mars 1928 sur le régime du pilotage dans les eaux maritimes,\
+        \ article 24 (« il sera créé dans chaque station une caisse destinée à servir\
+        \ des retraites et des secours »)", id: LEGIARTI000006879125}
+    - {reference: "règlement local de la station de pilotage de la Loire, arrêté du\
+        \ 21 décembre 2023, articles 7 et 9 (recueil des actes administratifs de la\
+        \ région Pays de la Loire, hors JORF)", id: null}
+    - {reference: "règlement local de la station de pilotage de Lorient, arrêté du 12\
+        \ février 2021, articles 9 et 10 (recueil des actes administratifs de la région\
+        \ Bretagne, hors JORF)", id: null}
+    manque: >-
+      Aucun règlement de caisse n'a été trouvé publié : le préfet de région les arrête,
+      et les règlements locaux lus, ceux de la Loire et de Lorient, y renvoient sans
+      les reproduire. Il faudrait, station par station, les conditions d'âge et de service,
+      le taux de la pension et la part des recettes que la caisse prend, puis la recette
+      partagée entre les pilotes. Aucun statut ne distingue le pilote des autres marins.
+
+  - code: chemins_fer_afrique_nord
+    nom: >-
+      Régimes de retraite des chemins de fer d'Algérie, du Maroc, de Tunisie et du Méditerranée-Niger
+    famille: special
+    population: >-
+      Les anciens agents français des chemins de fer d'Algérie, du Maroc et de Tunisie,
+      et leurs veuves et veufs.
+    creation: null
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cprp_sncf
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "décret du 17 mars 1959 portant homologation de la décision du 21\
+        \ janvier 1959 modifiant le règlement des retraites des Chemins de fer algériens,\
+        \ homologué par l'arrêté du gouverneur général du 24 mars 1951 (notice JORF)",
+      id: JORFTEXT000000672730}
+    - {reference: "décret n° 60-25 du 12 janvier 1960 portant application, à l'égard\
+        \ des retraités et agents en activité des chemins de fer marocains, de l'article\
+        \ 11 de la loi n° 56-782 du 4 août 1956", id: JORFTEXT000000876688}
+    - {reference: "arrêté du 10 juillet 1961, concession de la pension garantie visée\
+        \ à l'article 2 du décret n° 60-24 du 12 janvier 1960 pour les anciens agents\
+        \ des Chemins de fer tunisiens et du chemin de fer de la Compagnie des phosphates\
+        \ de Gafsa", id: JORFTEXT000000476333}
+    - {reference: "loi n° 85-1274 du 4 décembre 1985 portant amélioration des retraites\
+        \ des rapatriés, article 9 (pension des agents français des réseaux d'Algérie,\
+        \ de Tunisie et du Maroc, calculée selon les règles de la SNCF, sous la garantie\
+        \ de l'État)", id: LEGIARTI000006757031}
+    - {reference: "décret n° 2007-1056 du 28 juin 2007, article 13 (charges de retraite\
+        \ des anciens agents des réseaux marocain, tunisien, algérien et Méditerranée-Niger)",
+      id: LEGIARTI000006778575}
+    - {reference: "décret n° 2007-730 du 7 mai 2007, article 3, III (la caisse du personnel\
+        \ ferroviaire sert ces pensions pour le compte de l'État)", id: LEGIARTI000052041030}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i (la Cnav assure l'équilibre\
+        \ des régimes des agents des chemins de fer d'Afrique du Nord et d'outre-mer),\
+        \ rédaction en vigueur depuis le 28 février 2025", id: LEGIARTI000051288904}
+    - {reference: "projets annuels de performances 2020 (p. 37) et 2023 (p. 35), programme\
+        \ 198 « Régimes sociaux et de retraite des transports terrestres » : 3 534 puis\
+        \ 2 554 bénéficiaires prévus, 23,5 puis 16,2 M€ (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Des régimes de rapatriés, dont les derniers agents ont été recrutés avant les
+      indépendances de 1956 et de 1962 : il n'y a plus de carrière à simuler. Leurs
+      règlements ne sont pas dans l'index, qui n'en porte que les notices, et la loi
+      de 1985 renvoie aux règles de la SNCF, que la fiche `sncf` décrit.
+
+  - code: transports_urbains_afrique_nord
+    nom: Régime de retraite des transports urbains de Tunisie et du Maroc
+    famille: special
+    population: >-
+      Les anciens agents français des transports urbains de Tunisie et du Maroc, et
+      leurs veuves et veufs.
+    creation: null
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: crp_ratp
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "arrêté du 11 mars 1964, concession de la pension garantie visée à\
+        \ l'article 2 du décret n° 61-752 du 13 juillet 1961 pour les anciens agents\
+        \ de la Compagnie tunisienne d'électricité et transports (branche Transports)\
+        \ et des services publics urbains de transports de voyageurs du Maroc (notice\
+        \ JORF)", id: JORFTEXT000000807134}
+    - {reference: "loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour\
+        \ 2003, article 80, I, 23° (garantie de l'État aux pensions des anciens agents\
+        \ « des transports urbains tunisiens et marocains »)", id: LEGIARTI000027669382}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i (la Cnav assure l'équilibre\
+        \ des régimes des agents des chemins de fer d'Afrique du Nord et d'outre-mer),\
+        \ rédaction en vigueur depuis le 28 février 2025", id: LEGIARTI000051288904}
+    - {reference: "projets annuels de performances 2020 (p. 37) et 2023 (p. 35), programme\
+        \ 198 « Régimes sociaux et de retraite des transports terrestres » : « les pensions\
+        \ des agents des transports urbains tunisiens et marocains sont gérées par la\
+        \ CRPRATP », 69 puis 50 bénéficiaires prévus, 432 253 puis 165 142 € (hors JORF)",
+      id: null}
+    raison_hors_champ: >-
+      Un régime de rapatriés, dont les derniers agents ont été recrutés avant l'indépendance
+      de la Tunisie et du Maroc, en 1956 : une cinquantaine de pensions prévues en 2023,
+      et plus de carrière à simuler. Aucun règlement n'est dans l'index.
 
   - code: sapeurs_pompiers_volontaires
     nom: >-
@@ -4187,3 +4390,45 @@ inventaire:
     raison_hors_champ: >-
       La cotisation de solidarité n'ouvre aucun droit à retraite : il n'y a rien à porter
       au compte.
+
+  - code: polynesie_milieu_rural
+    nom: >-
+      Régime de retraite des non-salariés du milieu rural de Polynésie française (RPSMR)
+    famille: agricole
+    population: >-
+      Les agriculteurs, les pêcheurs et les artisans de Polynésie française qui y étaient
+      affiliés avant 1995.
+    creation: 1979
+    fermeture: 1995
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cps_polynesie
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "délibération n° 79-20 du 1er février 1979 portant institution d'un\
+        \ régime de protection sociale en faveur des agriculteurs, éleveurs, pêcheurs,\
+        \ aquiculteurs et artisans, articles 15, 19 à 28, et ses rédactions jusqu'à\
+        \ la loi du pays n° 2019-6 du 1er février 2019 (LexPol, texte 197241, lu le\
+        \ 25 décembre 2026 ; hors JORF)", id: null}
+    - {reference: "délibération n° 94-6 AT du 3 février 1994, article 18, rédaction\
+        \ de la délibération n° 95-41 AT du 9 février 1995 (LexPol, texte 181024, lu\
+        \ le 25 décembre 2026 ; hors JORF)", id: null}
+    - {reference: "décret n° 94-1146 du 26 décembre 1994 portant coordination des régimes\
+        \ métropolitains et polynésiens de sécurité sociale, article 2 (le « régime\
+        \ de protection sociale en milieu rural » nommé à côté de celui des salariés)",
+      id: LEGIARTI000006777962}
+    - {reference: "chambre territoriale des comptes de la Polynésie française, « Caisse\
+        \ de prévoyance sociale : ensemble des prestations apportées », exercices 2016\
+        \ et suivants, délibéré du 24 mars 2022 (bénéficiaires et pensions de 2016 à\
+        \ 2020 ; hors JORF)", id: null}
+    - {reference: "conseil d'orientation et de suivi des retraites de la Polynésie française,\
+        \ rapport annuel 2020, p. 45 et 46 (« une existence éphémère de 1979 à 1995\
+        \ » ; pensions financées par le régime de solidarité ; hors JORF)", id: null}
+    raison_hors_champ: >-
+      Fermé à toute nouvelle affiliation depuis février 1995, seize ans après sa création
+      : plus aucune carrière ne s'y ouvre. Ses pensions valaient en moyenne 260 euros
+      par mois en 2020, et l'allocation complémentaire de retraite en relevait plus
+      de quatre mille sur près de sept mille. Leur calcul renvoie aux règles du régime
+      des salariés, que la fiche `cps_polynesie` décrit.

@@ -20,9 +20,9 @@ appliquées à travers son histoire. Ce document fait la première moitié ; la
 seconde est l'étape suivante, esquissée en fin de page.
 
 <!-- compte:debut -->
-L'inventaire compte **121 lignes** : 35 régimes modélisés,
+L'inventaire compte **127 lignes** : 35 régimes modélisés,
 54 calculés mais incomplets, 3 affiliations portées par un statut,
-22 hors champ — 7 à modéliser.
+26 hors champ — 9 à modéliser.
 <!-- compte:fin -->
 
 | Couverture | Ce que cela veut dire |
@@ -120,10 +120,11 @@ repris par un autre.
 | Régime de retraite des fonctionnaires de la France d'outre-mer (CRFOM) | fonction publique | depuis 1924, fermé en 1976 | ⊘ hors champ | — | Régime des cadres coloniaux fermé par la loi de finances pour 1976 : ses derniers actifs ont été affiliés d'office aux pensions civiles et militaires au 1er janvier 1976, et ses pensions sont servies par l'État. Le statut `fonctionnaire_etat` porte la carrière, sans la limite d'âge du cadre ni les bonifications de services hors d'Europe que la loi leur garde ; le dépôt n'a pas le règlement du décret n° 50-461 du 21 avril 1950 (fiche `crfom_regime_du_decret_1950`). |
 | Régimes de retraite des fonctionnaires d'Algérie, du Maroc et de Tunisie (pensions garanties) | fonction publique | depuis 1903, fermé en 1962 | ⊘ hors champ | — | Régimes des anciens cadres d'Algérie, du Maroc et de Tunisie, fermés aux Français avec l'indépendance et dont l'État garantit les pensions depuis. La caisse des retraites de l'Algérie, créée par la loi de finances du 30 décembre 1903 et organisée par le décret du 16 juillet 1907, a ses décrets de 1907 à 1937 dans l'index ; ses règles d'après 1947, décisions de l'assemblée algérienne homologuées par décret, et les dahirs marocains et tunisiens n'y sont que par leurs homologations et les règles de coordination (services du 1er avril 1938 au 1er juillet 1962). Aucun cotisant depuis 1962. |
 | Régime de retraite des fonctionnaires et agents des collectivités publiques de Mayotte (CRFM) | fonction publique | depuis 1977, fermé en 2010 | ⊘ hors champ | — | Caisse locale créée en mars 1977 par délibération hors Journal officiel, fermée par l'intégration de ses affiliés dans les fonctions publiques d'État, territoriale et hospitalière au plus tard fin 2010, en liquidation depuis : ses pensions sont versées par la CNRACL ou par l'État, la caisse ne préliquidant plus que la part antérieure. Les statuts de fonctionnaire portent la carrière, aux règles du régime d'accueil sur toute sa durée, quand la loi garde à l'agent intégré une part de pension calculée au règlement de la caisse au 1er janvier 2006, sur ses derniers émoluments, et l'âge de 55 ans, sauf option ; ce règlement, adopté localement, n'est pas dans l'index (fiche `crfm_mayotte_pension_unique`). |
-| Régimes de retraite des élus des assemblées de Polynésie française et de Nouvelle-Calédonie | spécial | — | ⊘ hors champ | — | Régimes fixés par les assemblées elles-mêmes, hors Journal officiel de la République. En Polynésie, les représentants ont un régime par capitalisation auprès d'un assureur privé, exclu des comptes notionnels comme toute capitalisation, et les membres du gouvernement ne cotisent au régime de base de la CPS que depuis le 1er juin 2024 ; en Nouvelle-Calédonie, la loi organique confie au congrès et aux assemblées de province le régime de retraite de leurs membres ; la délibération n° 431 du 22 juillet 1977, connue par l'arrêt qui la cite, affilie les élus indemnisés à la CAFAT, sauf ceux qui gardent un régime obligatoire (fiche `elus_nouvelle_caledonie_cafat`). Aucun texte polynésien lu : LexPol refuse la connexion. |
+| Régimes de retraite des élus des assemblées de Polynésie française et de Nouvelle-Calédonie | spécial | — | ⊘ hors champ | — | Régimes fixés par les assemblées elles-mêmes, hors Journal officiel de la République. En Polynésie, les représentants ont depuis 1991 un compte individuel de capitalisation, confié à un organisme gestionnaire et exclu des comptes notionnels comme toute capitalisation ; le régime de répartition de 1980 ne garde que les élus qui avaient huit ans de mandat avant 1991, et le budget du territoire paie ses pensions ; les membres du gouvernement ne cotisent au régime de base de la CPS que depuis le 1er juin 2024 ; en Nouvelle-Calédonie, la loi organique confie au congrès et aux assemblées de province le régime de retraite de leurs membres ; la délibération n° 431 du 22 juillet 1977, connue par l'arrêt qui la cite, affilie les élus indemnisés à la CAFAT, sauf ceux qui gardent un régime obligatoire (fiche `elus_nouvelle_caledonie_cafat`). |
 | Régime de retraite des fonctionnaires de Nouvelle-Calédonie (CLR) (`fonctionnaires_pacifique`) | fonction publique | depuis 1954 | ◐ partiel | `fonctionnaire_pacifique` | Le décret n° 54-48 est lu dans sa rédaction de 1954 : 2 % par annuité, les services civils aux cinq sixièmes, 37,5 annuités au plus ; ses rédactions suivantes, jusqu'en 2003, et les délibérations de la réforme de 2003 ne sont pas lues : supposées. Le moteur ne porte pas encore la durée de services qui ouvre la pension d'ancienneté (30 ans, puis 30,5 en 2023 et six mois de plus par an jusqu'à 35), les réductions d'âge et les bonifications pour services calédoniens, le barème de minoration par l'âge (R. 232-6), approché par une décote au trimestre, l'indemnité de résidence de 73 %, le minimum vital, l'écrêtement au-delà de six minimums, la majoration au-delà de 40 ans ni la minoration de toutes les pensions servies (5 % à 9 %) : champs proposés en commentaire, ligne par ligne, et deux fiches de règles. |
 | Régime temporaire de retraite des maîtres de l'enseignement privé sous contrat (RETREP) | fonction publique | depuis 1980 | ✚ à modéliser | — | Aucun statut ne porte le maître du privé jusqu'au départ anticipé : le statut `maitre_enseignement_prive` route le régime général, l'Agirc-Arrco et le régime additionnel, et liquide au droit commun. Manquent l'âge du maître titulaire public (cinquante-cinq ans pour quinze ans d'échelle d'instituteur, soixante sinon, puis les âges de la fonction publique), la condition de quinze ans de services, et l'avantage lui-même : une pension du régime général et de la complémentaire liquidées comme à l'âge du taux plein, sur les seuls services d'enseignement, servies jusqu'à la pension réelle du régime général, puis éteintes. La fiche `retrep_avantages_temporaires` le décrit en dix versions, du 1er janvier 1980 à aujourd'hui. |
-| Régimes locaux de retraite des collectivités et établissements publics d'Alsace-Moselle | fonction publique | — | ⊘ hors champ | — | Des dizaines de régimes, un par collectivité, chacun sur son règlement local, que ni le Journal officiel ni l'index ne publient ; les collectivités qui ont rejoint la CNRACL y ont affilié tous leurs titulaires, hors ceux qui ont renoncé dans les six mois, et la seule caisse dont l'effectif est publié n'a plus que deux pensionnés. Le statut territorial route vers la CNRACL, ce qui est juste pour les collectivités affiliées. |
+| Régimes locaux de retraite des collectivités et établissements publics d'Alsace-Moselle | fonction publique | — | ⊘ hors champ | — | Des dizaines de régimes, un par collectivité, chacun sur son règlement local, que ni le Journal officiel ni l'index ne publient ; les collectivités qui ont rejoint la CNRACL y ont affilié tous leurs titulaires, hors ceux qui ont renoncé dans les six mois. Le statut territorial route vers la CNRACL, ce qui est juste pour les collectivités affiliées. |
+| Régime de retraite du personnel de la préfecture du Haut-Rhin | fonction publique | depuis 1924 | ⊘ hors champ | — | Une caisse à son dernier pensionné : il n'y a plus de carrière à simuler, et son règlement de 1924 n'est pas dans l'index. |
 | Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle (`cultes_alsace_moselle`) | fonction publique | depuis 1909 | ◐ partiel | `ministre_culte_concordataire` | Le statut `ministre_culte_concordataire` route le ministre du culte concordataire au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`) : dix années de services, puis 20/60 du traitement, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont le traitement saisi tient lieu, et la réversion aux veuves et orphelins des ministres protestants et israélites (fiche `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit. |
 | Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) | fonction publique | depuis 1997 | ✚ à modéliser | — | Aucun statut ne distingue l'ICNA du fonctionnaire civil de l'État (il se saisit sous le statut super-actif, qui lui oppose 25 puis 27 ans de services et refuse sa bonification du cinquième), et le moteur ne sait pas servir une prestation temporaire : ni l'allocation ni le complément ne sont servis. Les deux fiches sont lues au texte depuis le 24 novembre 2026 (action 191) : `atc_icna_allocation`, version par version à la date de radiation et ligne par ligne au mois de perception, et `atc_icna_complement_individuel`, sa formule de 2016 lue au fac-similé. L'indemnité spéciale de qualification d'un premier contrôleur, mois par mois de 1998 à 2026, chaque montant à son arrêté, est préparée hors du dépôt (dossier du projet `architecture/atc-icna/`, versions-proposees.yaml, § 2), à verser avec la prestation temporaire. |
 | Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux | fonction publique | depuis 1896 | ⊘ hors champ | — | Des rentes viagères constituées avant la sécurité sociale pour des agents des Ponts et Chaussées et de services départementaux, dont il ne reste que des pensions résiduelles, gérées en fonds spéciaux par la Caisse des dépôts : plus de carrière à simuler. L'index n'a des textes de 1896 et 1950 que les titres. |
@@ -151,7 +152,11 @@ repris par un autre.
 | Caisse des retraites de l'Imprimerie nationale | spécial | 1927-2013 | ⊘ hors champ | — | Régime éteint : les documents budgétaires du programme 195 comptent dix affiliés en 2007 et constatent l'extinction fin 2013 « avec le décès du dernier pensionné » ; aucun assuré vivant n'y a de droit, il n'y a rien à simuler. |
 | Régime spécial de retraite du Crédit foncier de France | spécial | 1930-1988 | ⊘ hors champ | — | Transféré au régime général au 1er janvier 1989, pensions et cotisants compris : les droits acquis avant 1989 deviennent une rente forfaitaire du régime général, la moitié du plafond de 1988 pour cent cinquante trimestres (décret n° 89-157, fiche `credit_foncier_transfert_1989`), et le reste est une retraite d'entreprise, servie par assureurs depuis 2009. Le dépôt n'a pas le barème du régime spécial d'avant 1989 (décret du 6 août 1931). |
 | Régime de retraite des personnels de l'ORTF | spécial | depuis 1964, fermé en 1975 | ⊘ hors champ | — | Régime en extinction dont l'État verse les derniers engagements ; aucun cotisant depuis 1975. Ses agents relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget général en 2026. |
-| Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer d'Afrique du Nord | spécial | depuis 1930, fermé en 1962 | ⊘ hors champ | — | Régimes de rapatriés en extinction, gérés par l'État depuis 1993, dont la Cnav assure l'équilibre depuis 2025 (L. 134-3, 3°, i et j) ; les services d'Algérie sont validés par la loi de 1964 sur les rapatriés ; le règlement de la caisse, approuvé en 1996, n'est pas publié (fiche `regies_ferroviaires_pensions_en_extinction`). |
+| Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM) | spécial | — | ⊘ hors champ | — | Un régime en extinction, géré par l'État depuis 1993, dont la Cnav assure l'équilibre depuis 2025 (L. 134-3, 3°, j) : il n'y a plus de carrière à simuler. Son règlement, approuvé en 1996, n'est pas publié (fiche `regies_ferroviaires_pensions_en_extinction`). |
+| Régimes de retraite complémentaire du personnel des Journaux officiels | spécial | depuis 1905, fermé en 2025 | ✚ à modéliser | — | Rien n'est porté. Il faudrait le service journalier de référence de la presse quotidienne nationale, année par année, que la convention collective fixe et que le Journal officiel ne publie pas ; les statuts d'avant 2025, que l'index ne porte pas ; et un statut pour ce personnel, que le menu range aujourd'hui avec les salariés du privé. Le texte ne dit pas que les services comptés par année de présence font une pension annuelle : la dépense de 2024 le laisse déduire. |
+| Régimes de retraite complémentaire des pilotes maritimes, station par station | spécial | depuis 1928 | ✚ à modéliser | — | Aucun règlement de caisse n'a été trouvé publié : le préfet de région les arrête, et les règlements locaux lus, ceux de la Loire et de Lorient, y renvoient sans les reproduire. Il faudrait, station par station, les conditions d'âge et de service, le taux de la pension et la part des recettes que la caisse prend, puis la recette partagée entre les pilotes. Aucun statut ne distingue le pilote des autres marins. |
+| Régimes de retraite des chemins de fer d'Algérie, du Maroc, de Tunisie et du Méditerranée-Niger | spécial | — | ⊘ hors champ | — | Des régimes de rapatriés, dont les derniers agents ont été recrutés avant les indépendances de 1956 et de 1962 : il n'y a plus de carrière à simuler. Leurs règlements ne sont pas dans l'index, qui n'en porte que les notices, et la loi de 1985 renvoie aux règles de la SNCF, que la fiche `sncf` décrit. |
+| Régime de retraite des transports urbains de Tunisie et du Maroc | spécial | — | ⊘ hors champ | — | Un régime de rapatriés, dont les derniers agents ont été recrutés avant l'indépendance de la Tunisie et du Maroc, en 1956 : une cinquantaine de pensions prévues en 2023, et plus de carrière à simuler. Aucun règlement n'est dans l'index. |
 | Prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires | spécial | depuis 2005 | ⊘ hors champ | — | Une prestation financée par les collectivités, sans cotisation du bénéficiaire : ce n'est pas un régime de retraite au sens du modèle. |
 | Régime spécial d'assurance vieillesse du personnel de la chambre de commerce et d'industrie de Paris (`cci_paris`) | spécial | 1949-2006 | ◐ partiel | `agent_cci_paris` | L'agent de la chambre (statut `agent_cci_paris`) a sa pension du régime spécial pour une date d'effet d'avant 2006 : 2 % par annuité d'avant 1998, 1,8 % depuis, sur l'indice des 1,5 à 5 meilleures années, au titre A à soixante ans après la durée de service de sa génération, au titre B à soixante-cinq ans, à soixante avec quinze ans et 150 trimestres jusqu'en 2002 ou sans le taux plein du régime général avec un abattement, ou depuis novembre 1999 avec le taux plein sans abattement (lecture retenue) ; dès cinquante-sept ans depuis le 1er juillet 1998, et la mère de trois enfants à tout âge depuis 1998 ; depuis 2006, ses années sont rétablies au régime général et aux complémentaires. Manquent : le plancher de l'indice 373 et le plafond de l'indice 1 098, faute de la série du point parisien ; le plafond de 80 % de la dernière rémunération ; la majoration pour enfants, servie à tort au titre B (« Aucune bonification ni majoration », titre B, art. 3) ; les départs anticipés de l'inapte et de l'invalide, et ceux d'avant le 1er juillet 1998 ; les bonifications pour enfants ; depuis 2006, les années de la chambre sans salaire (invalidité, service national), qui restent au régime spécial au lieu d'être rétablies (décret n° 2006-1748, art. 4) ; la revalorisation par le point des actifs ; la rente de 2006 des pensionnés et la part de la chambre ; le règlement d'avant 1998 et les taux d'avant le 1er février 1991, supposés. |
 | Régime spécial de sécurité sociale de la Compagnie générale des eaux (`compagnie_generale_eaux`) | spécial | 1930-1990 | ◐ partiel | `agent_compagnie_generale_eaux` | La rente du régime général de l'agent non liquidé en 1991 est servie : 64 650 F par an au 1er janvier 1991 pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun des années d'après 1990, ses trimestres comptant pour le taux. Manquent : la pension du règlement des retraites jusqu'en 1990 (âge, durée, taux), dont les quatre arrêtés de 1984 à 1988 ne publient que la retenue du salarié, supposée ici égale à la rente ; l'allocation de la compagnie au compte des retraites (article 53), qu'il faudrait aux comptes notionnels ; l'accord d'entreprise substitué à la convention collective du 22 mai 1969 et la caisse de retraites « dite caisse chapeau » qui servent le complément de la compagnie depuis 1991 (IV de l'article 17), non servi ; l'avenant du 24 septembre 1991 qui étend aux cadres la convention de 1947 ; la durée de date à date de la rente et le décompte du temps partiel (49/91, § 12), comptés ici par trimestres civils ; la région lyonnaise, sortie du régime au 1er janvier 1971, qui se saisit en salarié du privé. La fiche `compagnie_generale_eaux_transfert_1991` décrit la rente au jour, version par version, et ses sept exemples. |
@@ -206,6 +211,7 @@ repris par un autre.
 | Régime des non-salariés agricoles (MSA) (`msa_non_salaries`) | agricole | depuis 1952 | ◐ partiel | `exploitant_agricole`, `collaborateur_agricole` | Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle n'a pas, et déduit du revenu par convention ; celui d'avant 1981 n'est pas appliqué : R. 732-69 renvoie pour ces années à quatre décrets que l'index n'a pas en texte, et elles entrent dans la moyenne de la réforme de 2026 par les points que vaut leur rendement ; conjoints et aides familiaux sont sous-estimés. |
 | Retraite complémentaire obligatoire des non-salariés agricoles (`msa_rco`) | agricole | depuis 2003 | ◐ partiel | `exploitant_agricole`, `collaborateur_agricole` | Les points gratuits des chefs d'exploitation pour leurs années d'avant 2003 sont servis ; ceux du V et du VI de L. 732-56 ne le sont pas — 66 par an, dix-sept annuités au plus, pour les années de conjoint, d'aide familial ou de collaborateur d'avant 2011 et pour celles du chef qui n'a pas dix-sept ans et demi comme chef —, le modèle ne connaissant que le statut de chef. |
 | Cotisants de solidarité agricoles | agricole | depuis 1980 | ⊘ hors champ | — | La cotisation de solidarité n'ouvre aucun droit à retraite : il n'y a rien à porter au compte. |
+| Régime de retraite des non-salariés du milieu rural de Polynésie française (RPSMR) | agricole | depuis 1979, fermé en 1995 | ⊘ hors champ | — | Fermé à toute nouvelle affiliation depuis février 1995, seize ans après sa création : plus aucune carrière ne s'y ouvre. Ses pensions valaient en moyenne 260 euros par mois en 2020, et l'allocation complémentaire de retraite en relevait plus de quatre mille sur près de sept mille. Leur calcul renvoie aux règles du régime des salariés, que la fiche `cps_polynesie` décrit. |
 
 <!-- tableaux:fin -->
 
@@ -214,7 +220,7 @@ repris par un autre.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**60 gestionnaires** gèrent les 92 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**62 gestionnaires** gèrent les 98 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
@@ -224,7 +230,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Mutualité sociale agricole (MSA) | — | Régime des salariés agricoles (MSA) ; Régime des non-salariés agricoles (MSA) ; Retraite complémentaire obligatoire des non-salariés agricoles |
 | Caisse de sécurité sociale de Mayotte (CSSM) | — | Régime de retraite des salariés de Mayotte (Caisse de sécurité sociale de Mayotte) |
 | Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon | — | Régime de retraite de la Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon |
-| Caisse de prévoyance sociale de la Polynésie française (CPS) | — | Régime de retraite des travailleurs salariés de Polynésie française (CPS) ; Régime de retraite des travailleurs salariés de Polynésie française, tranche B (CPS) |
+| Caisse de prévoyance sociale de la Polynésie française (CPS) | — | Régime de retraite des travailleurs salariés de Polynésie française (CPS) ; Régime de retraite des travailleurs salariés de Polynésie française, tranche B (CPS) ; Régime de retraite des non-salariés du milieu rural de Polynésie française (RPSMR) |
 | CAFAT, la caisse de sécurité sociale de la Nouvelle-Calédonie | — | Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT) |
 | Caisse des prestations sociales de Wallis-et-Futuna | — | Retraite des salariés de Wallis-et-Futuna |
 | Fédération Agirc-Arrco | — | Retraite complémentaire obligatoire des cultes (Arrco, puis Agirc-Arrco) ; Caisse de retraite complémentaire des ouvriers mineurs (CARCOM) ; Retraite complémentaire Agirc-Arrco |
@@ -232,8 +238,8 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | Caisse des dépôts et consignations | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) ; Affiliation des élus locaux à l'Ircantec ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec |
 | Caisse de retraite du personnel navigant professionnel de l'aéronautique civile (CRPN) | — | Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première tranche de salaire ; Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), seconde tranche de salaire |
 | Institution de retraite complémentaire de l'enseignement et de la création (IRCEC) | — | Régime des artistes-auteurs professionnels (IRCEC) ; RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) ; Régime des auteurs et compositeurs dramatiques (IRCEC) ; Régime des auteurs et compositeurs lyriques (IRCEC) |
-| L'État | — | Pensions civiles et militaires de retraite (Service des retraites de l'État) ; Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle ; Régime de retraite des personnels de l'ORTF ; Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer d'Afrique du Nord |
-| Caisse des dépôts et consignations | — | Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) ; Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux ; Régimes de retraite par rente des élus locaux constitués avant 1992 ; Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) ; Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») ; Pension statutaire et complément de pension des anciens agents de la SUDAC |
+| L'État | — | Pensions civiles et militaires de retraite (Service des retraites de l'État) ; Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle ; Régime de retraite des personnels de l'ORTF ; Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM) |
+| Caisse des dépôts et consignations | — | Régime de retraite du personnel de la préfecture du Haut-Rhin ; Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) ; Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux ; Régimes de retraite par rente des élus locaux constitués avant 1992 ; Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) ; Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») ; Pension statutaire et complément de pension des anciens agents de la SUDAC |
 | Caisse nationale de retraites des agents des collectivités locales (CNRACL) | Caisse des dépôts et consignations | Régime des fonctionnaires territoriaux et hospitaliers (CNRACL) |
 | Fonds spécial des pensions des ouvriers des établissements industriels de l'État (FSPOEIE) | Caisse des dépôts et consignations | Régime de retraite des ouvriers de l'État (FSPOEIE) |
 | Établissement de retraite additionnelle de la fonction publique (ERAFP) | Caisse des dépôts et consignations | Retraite additionnelle de la fonction publique |
@@ -250,9 +256,9 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse de retraite des membres de l'ancienne Assemblée de l'Union française | — | Régime de retraite des anciens membres de l'Assemblée de l'Union française |
 | Les assemblées de la Polynésie française et de la Nouvelle-Calédonie, et l'assureur auprès duquel chacune a placé son régime | — | Régimes de retraite des élus des assemblées de Polynésie française et de Nouvelle-Calédonie |
 | Les organismes auprès desquels les collectivités ont constitué les régimes de leurs élus avant 1992 | — | Régimes de retraite par rente des élus locaux constitués avant 1992 |
-| Caisse de prévoyance et de retraite du personnel ferroviaire (CPRPF) | — | Régime spécial de retraite du personnel de la SNCF (CPRPF) |
+| Caisse de prévoyance et de retraite du personnel ferroviaire (CPRPF) | — | Régime spécial de retraite du personnel de la SNCF (CPRPF) ; Régimes de retraite des chemins de fer d'Algérie, du Maroc, de Tunisie et du Méditerranée-Niger |
 | Caisse autonome nationale de la sécurité sociale dans les mines (CANSSM) | Caisse des dépôts et consignations | Régime spécial des mines (CANSSM) |
-| Caisse de retraites du personnel de la RATP (CRP RATP) | — | Régime spécial de retraite du personnel de la RATP (CRP RATP) |
+| Caisse de retraites du personnel de la RATP (CRP RATP) | — | Régime spécial de retraite du personnel de la RATP (CRP RATP) ; Régime de retraite des transports urbains de Tunisie et du Maroc |
 | Caisse nationale des industries électriques et gazières (CNIEG) | — | Régime des industries électriques et gazières (CNIEG) |
 | Établissement national des invalides de la marine (ENIM) | — | Régime des marins (ENIM) |
 | Caisse de retraite et de prévoyance des clercs et employés de notaires (CRPCEN) | — | Régime des clercs et employés de notaires (CRPCEN) |
@@ -263,6 +269,8 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires et des tramways (CAMR) | — | Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways (CAMR), puis la CNAV depuis le 1er octobre 1992 |
 | Caisse d'assurance vieillesse, invalidité et maladie des cultes (CAVIMAC) | — | Régime des cultes (CAVIMAC) |
 | Association pour la prévoyance collective (APC) | — | Régime additionnel de retraite des enseignants du privé sous contrat ; Régime temporaire de retraite des maîtres de l'enseignement privé sous contrat (RETREP) ; Régime de retraite du personnel de la SEITA |
+| Caisse de pensions de retraite de la Société anonyme des Journaux officiels | — | Régimes de retraite complémentaire du personnel des Journaux officiels |
+| Les caisses de pensions et de secours des stations de pilotage | — | Régimes de retraite complémentaire des pilotes maritimes, station par station |
 | L'association nationale chargée de la prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires (APFR) | — | Prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires |
 | Les caisses de retraites des ports autonomes de Bordeaux, du Havre et de Marseille | — | Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille |
 | Caisse de retraites du personnel sédentaire du groupe de la Compagnie générale maritime et financière (CRCGMF) | Caisse des dépôts et consignations | Régime de retraite du personnel sédentaire de la Compagnie générale maritime et financière (CRCGMF) |
@@ -404,10 +412,10 @@ passés, publié par la direction du travail de Nouvelle-Calédonie. Pour les
 et que la cotisation des ministres à la CPS est d'environ 3 % de leurs
 indemnités. Reste hors d'atteinte : les délibérations calédoniennes sur la
 retraite des membres du congrès (la seule proposition récente, n° 211 de
-2026, organise leur protection juridique, non leur retraite), le texte
-polynésien fondateur du régime des représentants (Lexpol et le rapport de
-l'assemblée sont inaccessibles ou scannés sans texte), et la page de la Cour
-des comptes sur la CRFM, qui répond indisponible.
+2026, organise leur protection juridique, non leur retraite), et la page de la
+Cour des comptes sur la CRFM, qui répond indisponible. Le texte polynésien a été
+lu depuis, sur LexPol, le 25 décembre 2026 : la délibération n° 90-95 AT du
+13 septembre 1990 donne à chaque élu un compte de capitalisation.
 
 ## Ce qu'une quatrième passe a trouvé : les débiteurs de pensions et les mandats de la Caisse des dépôts
 
@@ -481,6 +489,66 @@ de l'Institut de France (décret n° 49-1372), le régime des praticiens-conseil
 du contrôle médical (1963), ceux de l'ONIVIT (1979), du Crédit municipal de
 Paris (1926), de l'entrepôt réel des douanes du Havre (1938), de la Condition
 des soies de Lyon (fermée en 1958).
+
+## Ce qu'une cinquième passe a trouvé : neuf listes officielles, ligne à ligne
+
+Le 25 décembre 2026 (action 193), le propriétaire demande : « Est-ce qu'on a les
+bons régimes de retraite ? On avait déjà des erreurs en fusionnant ou en séparant
+des régimes. » Les passes d'avant partaient de l'inventaire et y ajoutaient ce
+qui manquait. Celle-ci part des sources : neuf listes officielles, recopiées
+ligne à ligne dans `data/reference/regimes/_listes_officielles.yaml` avec le
+régime du dépôt qui répond à chacune, et les 942 titres du Journal officiel qui
+parlent d'une caisse de retraite, de 1894 à 2026. Les listes :
+
+- l'annexe 1 du PLFSS 2027, dont les lignes sont aussi celles des Comptes de la
+  Sécurité sociale ;
+- les régimes que la Cnav équilibre (`L. 134-3`) et les régimes spéciaux
+  (`R. 711-1`) du code de la sécurité sociale ;
+- les membres du GIP Union Retraite ;
+- les programmes 195 (budget de 2027) et 198 (budget de 2023) ;
+- les « 42 régimes » de l'étude d'impact du système universel, en janvier 2020 ;
+- les fonds que gérait la Caisse des dépôts en 2006 ;
+- les régimes de Polynésie que la métropole coordonne avec les siens (décret
+  n° 94-1146).
+
+**Trois régimes manquaient** : les deux complémentaires du personnel des
+Journaux officiels (`journaux_officiels`), les caisses de pensions des stations
+de pilotage (`pilotes_maritimes`), le régime du milieu rural de Polynésie, fermé
+en 1995 (`polynesie_milieu_rural`).
+
+**Deux fiches en mêlaient plusieurs.** Celle des régies ferroviaires
+d'outre-mer portait aussi les chemins de fer d'Afrique du Nord et les transports
+urbains de Tunisie et du Maroc, que la loi et le budget nomment à part et que
+versent deux autres caisses, celles des cheminots et de la RATP :
+`chemins_fer_afrique_nord` et `transports_urbains_afrique_nord` ont leur fiche.
+Celle des caisses locales d'Alsace-Moselle portait la caisse de la préfecture du
+Haut-Rhin, qui a sa ligne aux Comptes de la Sécurité sociale :
+`prefecture_haut_rhin` a la sienne.
+
+**Confirmés** : une seule fiche pour les pensions civiles et militaires de
+l'État, comme le PLFSS et les Comptes ; chaque membre du GIP répond à un régime
+de l'inventaire ; ni la Polynésie ni la Nouvelle-Calédonie n'ont de retraite
+obligatoire pour leurs indépendants (fiches du CLEISS).
+
+**Pas des régimes** : les retraites supplémentaires qu'un employeur achète à un
+assureur, celle des anciens agents de l'ANPE à France Travail (décret n° 99-528,
+article 1er, `LEGIARTI000049820701`) ou de l'ancien Conseil supérieur de la pêche.
+
+**Éteints, sans fiche**, leur règlement n'étant pas dans l'index : le régime de
+la Banque de l'Algérie (décret n° 90-280), celui des Forts des Halles (décret
+n° 58-1239), les caisses locales de Madagascar, de l'AEF, de l'AOF, du Cameroun,
+du Togo et de la Côte des Somalis (décrets de 1951 à 1955), le chemin de fer de
+La Réunion (décret n° 55-1302), et en Algérie les notaires, avoués et huissiers
+(décret n° 56-549), les avocats (ordonnance n° 62-731), les ingénieurs et
+employés des mines (CARCIEMA, décret n° 62-715, supprimée par le décret
+n° 68-121).
+
+**Un doute** : la fiche `cantonniers_etat` tient ces fonds pour en service. La
+page de la Caisse des dépôts qui le dirait était fermée ce jour-là.
+
+`tests/test_listes_officielles.py` tient désormais ce contrôle : une ligne qui
+n'a ni régime ni raison, deux lignes qui partagent une fiche sans raison écrite,
+ou un régime qu'aucune liste ne nomme et que rien ne déclare le font rougir.
 
 ## Ce qui a été cherché sans être trouvé
 

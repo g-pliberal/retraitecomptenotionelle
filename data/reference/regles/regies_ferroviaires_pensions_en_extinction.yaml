@@ -2,14 +2,14 @@ schema_version: 1
 id: regies_ferroviaires_pensions_en_extinction
 intitule: >-
   Les agents sous statut des chemins de fer d'outre-mer cotisaient à la caisse des
-  retraites des régies ferroviaires de la France d'outre-mer, et ceux d'Afrique du Nord
-  aux caisses des réseaux algériens, marocains et tunisiens ; aux indépendances, leurs
-  pensions restent servies par la caisse, gérée par l'État depuis le 30 septembre 1993,
-  dont la Caisse nationale d'assurance vieillesse assure l'équilibre depuis 2025, et
-  leurs services d'Algérie sont validés au régime général par la loi du 26 décembre
-  1964.
+  retraites des régies ferroviaires de la France d'outre-mer, que l'État gère depuis le
+  30 septembre 1993, et ceux d'Afrique du Nord aux régimes des réseaux algériens,
+  marocains et tunisiens, dont la caisse de la SNCF et celle de la RATP versent les
+  pensions pour l'État ; la Caisse nationale d'assurance vieillesse assure l'équilibre des
+  uns et des autres depuis 2025, et les services d'Algérie sont validés au régime général
+  par la loi du 26 décembre 1964.
 domaine: coordination
-regimes: [regies_ferroviaires_outre_mer, regime_general]
+regimes: [regies_ferroviaires_outre_mer, chemins_fer_afrique_nord, transports_urbains_afrique_nord, regime_general]
 etape: coordonner_les_affiliations
 face: droit
 etat: pas_encore_modelisee
@@ -17,7 +17,7 @@ lit:
 - les services accomplis dans les régies ferroviaires d'outre-mer ou les réseaux d'Afrique du Nord, et leur territoire
 - le reclassement à la SNCF ou dans un service public métropolitain après 1958
 ecrit:
-- une pension de la caisse des régies, servie par l'État, ou la validation des services au régime général
+- une pension de la caisse des régies ou des régimes d'Afrique du Nord, à la charge de l'État, ou la validation des services au régime général
 dates_qui_decident:
 - liquidation.date_effet
 # Le régime est hors champ (inventaire) : aucune version n'est lue par un moteur. Les
@@ -76,8 +76,8 @@ versions:
     liquidation.date_effet: [null, 1993-09-30]
   contenu:
     droit: >-
-      une pension de la caisse des régies, ou d'une caisse des chemins de fer d'Afrique
-      du Nord, dont le calcul n'est pas lu
+      une pension de la caisse des régies, ou du régime d'un réseau de chemins de fer ou
+      de transports urbains d'Afrique du Nord, dont le calcul n'est pas lu
     reclassement: >-
       le Gouvernement passe avec la SNCF une convention de reclassement des agents sous
       statut des régies qui cessent de servir outre-mer autrement que par démission ou
@@ -130,13 +130,26 @@ versions:
       Croix-Rousse, les pensions des anciens agents des chemins de fer d'Afrique du Nord
       et du Niger-Méditerranée, des transports urbains tunisiens et marocains et du chemin
       de fer franco-éthopien ; »
+  - id: LEGIARTI000006778575
+    article: décret n° 2007-1056 du 28 juin 2007, article 13
+    en_vigueur: 2007-06-29
+    citation: >-
+      « Les prestations servies aux anciens agents des anciens réseaux d'Afrique du Nord,
+      ainsi que leurs charges de gestion administrative sont assurées par la caisse
+      conformément au III de l'article 3 du décret du 7 mai 2007 susvisé, et aux
+      dispositions réglementaires et conventionnelles relatives aux : 1° Charges de
+      retraite des anciens agents des réseaux marocain, tunisien, algérien et
+      Méditerranée-Niger ; »
   bornes:
     liquidation.date_effet: [1993-09-30, 2025-01-01]
   contenu:
     droit: >-
-      les pensions de la caisse, servies par l'État, la Caisse des dépôts gérant le
-      régime ; aucune pension nouvelle n'est connue, la population étant celle des
-      agents en fonction avant les indépendances
+      les pensions de la caisse des régies, servies par l'État, la Caisse des dépôts
+      gérant le régime ; celles des chemins de fer d'Afrique du Nord, versées pour l'État
+      par la caisse du personnel de la SNCF (décret n° 2007-730, article 3, III), et celles
+      des transports urbains de Tunisie et du Maroc, par la caisse de la RATP (projets
+      annuels de performances 2020 et 2023, programme 198) ; aucune pension nouvelle n'est
+      connue, la population étant celle des agents en fonction avant les indépendances
     garantie: >-
       la garantie de l'État couvre les pensions des anciens agents des chemins de fer
       d'Afrique du Nord et du Niger-Méditerranée, des transports urbains tunisiens et
@@ -195,6 +208,13 @@ sources:
   lectures:
   - type: legifrance
     reference: >-
+      les régimes d'Afrique du Nord séparés de la caisse des régies : décret n° 2007-730,
+      article 3 (LEGIARTI000052041030), décret n° 2007-1056, article 13
+      (LEGIARTI000006778575), loi n° 85-1274, article 9 (LEGIARTI000006757031), par l'index
+      LEGI du dépôt ; projets annuels de performances 2020 et 2023 du programme 198
+    date: 2026-12-25
+  - type: legifrance
+    reference: >-
       action 184, étape 6, les rédactions en vigueur ou à venir que la fiche n'avait pas
       lues : loi n° 2003-1312, article 80, rédaction du 1er janvier 2014, dans l'index
       LEGI du dépôt à jour au 11 novembre 2026 ; le statut de chacune est aux textes de la
@@ -229,6 +249,11 @@ historique:
   régimes gérés par l'État depuis 1993 ; la loi de financement pour 2024 en fait passer
   le solde à la Cnav, et l'ordonnance de 1958 dit ce que devenaient les agents
   reclassés.
+- >-
+  2026-12-25 — les régimes d'Afrique du Nord ont leurs fiches à eux,
+  `chemins_fer_afrique_nord` et `transports_urbains_afrique_nord` (action 193) : la fiche
+  disait leurs pensions servies par la caisse des régies, alors que les caisses de la SNCF
+  et de la RATP les versent, pour l'État.
 effet: >-
   Les anciens agents des chemins de fer d'outre-mer et d'Afrique du Nord, nés pour la
   plupart avant 1940 : le modèle ne simule pas leurs services d'outre-mer ; ceux qui ont

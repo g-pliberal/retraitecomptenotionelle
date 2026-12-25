@@ -1,0 +1,84 @@
+code: journaux_officiels
+nom: >-
+  Régimes de retraite complémentaire du personnel des Journaux officiels
+famille: special
+population: >-
+  Les salariés de la société des Journaux officiels et les agents que
+  l'administration du Journal officiel a engagés sur un contrat de droit privé,
+  avant 2025.
+notes: >-
+  Les salariés de la Société anonyme de composition et d'impression des
+  Journaux officiels (SACIJO) et les agents que la direction des Journaux
+  officiels, devenue en 2010 la Direction de l'information légale et
+  administrative (DILA), a recrutés sur un contrat de droit privé ont leur
+  pension de base au régime général et, à la place de l'Agirc-Arrco ou de
+  l'Ircantec, deux complémentaires à eux : la Caisse de pensions de retraite,
+  constituée le 17 mars 1905, qui affilie tout ce personnel, et le régime des
+  cadres, créé le 1er janvier 1981. La loi de finances pour 2025 (article 195)
+  les réserve aux personnes recrutées avant le 1er janvier 2025. Cotisation :
+  5,5 % de vingt-six « services de nuit » par mois à chacun des deux. Pension :
+  trois services de nuit par année de présence, que la caisse paie, plus trois
+  services de jour et une « bonification spéciale » de deux autres, que l'État
+  paie, majorés de 10 % après vingt-cinq années ; pour un cadre, cinq services
+  de jour de plus par année validée. Le service est le salaire journalier de
+  référence du syndicat de la presse quotidienne nationale, majoré de 15 % la
+  nuit.
+creation: 1905
+fermeture: 2025
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: speciaux
+  rang: 182
+  gestionnaire: caisse_journaux_officiels
+  couverture: a_modeliser
+  statuts: []
+  textes:
+    - {reference: "arrêté du 18 août 2025 portant approbation des statuts de la Caisse de pensions de retraite de la Société anonyme des Journaux officiels, annexe, rédaction du 9 septembre 2026 (constitution le 17 mars 1905 ; articles 1er, 7 à 9, 12, 13, 22 et 23)", id: LEGIARTI000054806698, fiche: "statuts de la caisse de tout le personnel, approuvés par l'arrêté du 18 août 2025"}
+    - {reference: "arrêté du 18 août 2025 portant approbation du règlement intérieur du régime complémentaire de retraite des cadres des Journaux officiels, annexe, rédaction du 9 septembre 2026 (création le 1er janvier 1981 ; articles 1er, 7 à 9, 12 et 18)", id: LEGIARTI000054806249, fiche: "règlement du régime des cadres, approuvé par l'arrêté du 18 août 2025"}
+    - {reference: "loi n° 2025-127 du 14 février 2025 de finances pour 2025, article 195 (affiliation réservée aux personnes recrutées avant le 1er janvier 2025 ; statuts réputés approuvés à défaut d'opposition des ministres sous deux mois)", id: JORFARTI000051169595, fiche: "loi de finances pour 2025, article 195 : les deux régimes fermés aux recrutés depuis 2025"}
+    - {reference: "amendement n° II-1898 au projet de loi de finances pour 2025, exposé sommaire (en 2024, environ 13,8 M€ de bonifications et 10 M€ de subvention d'équilibre à la charge de l'État, 0,9 M€ de cotisations ; Assemblée nationale, hors JORF)", id: null}
+    - {reference: "projets annuels de performances 2026 et 2027 du budget annexe « Publications officielles et information administrative » (subvention d'équilibre de 24,5 M€ en 2026 et de 24,9 M€ en 2027 ; hors JORF)", id: null}
+  manque: >-
+    Rien n'est porté. Il faudrait le service journalier de référence de la
+    presse quotidienne nationale, année par année, que la convention collective
+    fixe et que le Journal officiel ne publie pas ; les statuts d'avant 2025, que
+    l'index ne porte pas ; et un statut pour ce personnel, que le menu range
+    aujourd'hui avec les salariés du privé. Le texte ne dit pas que les services
+    comptés par année de présence font une pension annuelle : la dépense de 2024
+    le laisse déduire.
+caisse:
+  relue: {le: 2026-12-25, regle: "0c1ab32acd79"}
+  ident: journaux_officiels
+  rang: 315
+  famille: special
+  court: Journaux officiels
+  nom: Les retraites complémentaires du personnel des Journaux officiels
+  gere_par: la caisse des Journaux officiels
+  reunit: >-
+    celui de tout le personnel, créé en 1905, et celui des cadres, créé en 1981
+  mode: annuités
+  droits: >-
+    Des années de présence aux Journaux officiels. Les recrutés d'avant 2025 y
+    cotisent encore ; les suivants vont à l'Agirc-Arrco ou à l'Ircantec.
+  calcul: >-
+    Pension = années de présence × quelques journées de salaire de la presse
+    quotidienne : trois nuits payées par la caisse, et trois à cinq jours payés
+    par l'État. Un cadre reçoit cinq jours de plus par année.
+  argent: >-
+    L'État paie presque tout : environ 24 millions d'euros en 2024, pour
+    0,9 million de cotisations. Le budget de 2027 prévoit 24,9 millions.
+  effectifs_manquent: >-
+    Source cherchée : les comptes des deux régimes, que leurs assemblées
+    approuvent sans les publier. Le budget de l'État dit seulement que les
+    cotisants diminuent et que les pensionnés augmentent.
+  decide: >-
+    Les commissions que le personnel élit, où l'administration siège ; les
+    ministres peuvent s'opposer à un changement des règles.
+  fait: >-
+    Une caisse de 1905, dont les pensions suivent encore les salaires de la
+    presse.
+  simulateur: >-
+    Il ne connaît pas le salaire journalier de la presse, année par année, qui
+    fait la pension. La retraite de base, elle, est celle du régime général.

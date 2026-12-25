@@ -46,7 +46,7 @@ document saisi à la main, et les portails officiels ne servent pas de liste
 exploitable —, si bien qu'un régime pouvait manquer à la liste des manquants.
 [`data/reference/regimes/inventaire.yaml`](../data/reference/regimes/inventaire.yaml)
 énumère maintenant TOUS les régimes obligatoires, vivants, disparus ou hors
-champ — <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->121<!--/--> lignes, ancrées sur `R. 711-1`, `D. 643-1`, `L. 921-1` et le
+champ — <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->127<!--/--> lignes, ancrées sur `R. 711-1`, `D. 643-1`, `L. 921-1` et le
 programme 195 des lois de finances, chacune avec son texte fondateur et, quand
 l'index DILA du dépôt le porte, son identifiant —, et dit pour chacun s'il est
 modélisé, partiel, à modéliser ou hors champ. `tests/test_donnees.py` impose
@@ -201,9 +201,11 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
   et des ports autonomes ne sont publiés nulle part où le dépôt lit (celui du
   personnel de la CANSSM l'est, en annexe de l'arrêté du 13 novembre 2009, et
   le modèle le calcule depuis le 2 décembre 2026) ; les élus de Nouvelle-Calédonie sont affiliés à la CAFAT
-  depuis une délibération connue par l'arrêt qui la cite ; ceux de Polynésie
-  relèvent d'actes du pays que LexPol, injoignable depuis le conteneur, n'a pas
-  laissé lire, non plus que le Journal officiel de Wallis-et-Futuna.
+  depuis une délibération connue par l'arrêt qui la cite. Le Journal officiel
+  de Wallis-et-Futuna ne s'ouvre pas depuis le conteneur. Les règlements des
+  caisses de pilotes et des régimes d'Afrique du Nord n'ont pas été trouvés ;
+  ceux des Journaux officiels se lisent, mais comptent en journées de salaire de
+  la presse, dont le montant n'est pas publié.
 
 ## Les régimes dont la réversion n'est pas calculée
 

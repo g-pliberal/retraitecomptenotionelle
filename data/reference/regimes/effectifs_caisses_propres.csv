@@ -4,6 +4,7 @@
 #            cssm_rapport_activite_2024 (CSSM),
 #            carmf_rapports_asv (ASV des médecins),
 #            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B),
+#            ctc_polynesie_cps_2022 (régime du milieu rural de Polynésie),
 #            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac),
 #            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie),
 #            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
@@ -58,6 +59,14 @@
 #    rapport plus récent n'a été trouvé en ligne le 7 décembre 2026 : ni sur
 #    cps.pf, ni sur le site de l'ARASS (action 193). Ses réserves ne sont
 #    pas ici.
+#    LE RÉGIME DU MILIEU RURAL DE POLYNÉSIE (RPSMR), fermé en 1995, est
+#    compté par la chambre territoriale des comptes, d'après la CPS, au
+#    tableau « Bénéficiaires et pensions versées » de son rapport de 2022
+#    (page 164 du PDF) : le « nombre de bénéficiaires différents » de l'année,
+#    de 2016 à 2020. Le COSR en compte 6 369 en 2018 (rapport 2020, p. 46) :
+#    autre définition, non reprise. Ses derniers cotisants ne sont publiés
+#    nulle part, et aucun compte d'après 2020 n'a été trouvé le 25 décembre
+#    2026 (action 193).
 # 3 quater. LES GÉRANTS DE DÉBITS DE TABAC (RAVGDT) sont comptés au projet
 #    annuel de performances de la mission « Régimes sociaux et de retraite »
 #    du PLF 2026, action 08 du programme 195 (p. 61) : « En 2022, le régime
@@ -131,6 +140,7 @@
 #       https://www.carmf.fr/doc/documents/rapport/rapport-activite-2024.pdf
 #       https://www.carmf.fr/doc/documents/rapport/rapport-activite-2025.pdf
 #       https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
+#       https://www.ccomptes.fr/system/files/2022-06/PFR2022002.pdf
 #       https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
 #       https://www.senat.fr/rap/r25-628/r25-6281.pdf
@@ -216,3 +226,8 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2024,crpnpac,36000,20400,CRPN,,,5100,droit_direct,annee
 2025,rafp,4400000,659774,ERAFP,,,,rentes,31_decembre
 2025,carmf_complementaire,127260,93692,CARMF_COMPLEMENTAIRE,,,,droit_direct,1er_juillet
+2016,polynesie_milieu_rural,,6517,CTC,,,,pensionnes,annee
+2017,polynesie_milieu_rural,,6699,CTC,,,,pensionnes,annee
+2018,polynesie_milieu_rural,,6809,CTC,,,,pensionnes,annee
+2019,polynesie_milieu_rural,,6970,CTC,,,,pensionnes,annee
+2020,polynesie_milieu_rural,,6968,CTC,,,,pensionnes,annee

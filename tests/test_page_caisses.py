@@ -52,11 +52,12 @@ CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
 
 
 #: Les régimes fermés, sans cotisant (7 décembre 2026).
-FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien")
+FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien",
+          "prefecture_haut_rhin")
 
 #: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
 DES_ASSEMBLEES = ("deputes", "senateurs", "personnel_assemblee_nationale", "personnel_senat")
-SANS_COTISANTS_PUBLIES = ("cssm_mayotte", *DES_ASSEMBLEES)
+SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "polynesie_milieu_rural", *DES_ASSEMBLEES)
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
 UNE_SEULE_ANNEE = ("gerants_debits_tabac", *DES_ASSEMBLEES)
@@ -683,6 +684,8 @@ TEXTES_DES_FICHES = {
     "comedie_francaise": ("68-960",),
     "seita": ("62-766", "84-603"),
     "regies_ferroviaires_outre_mer": ("93-1150", "L. 134-3"),
+    "prefecture_haut_rhin": ("17 novembre 2006",),
+    "polynesie_milieu_rural": ("79-20", "94-6", "94-1146"),
     "chemin_fer_franco_ethiopien": ("77-770",),
     "ircec_raap": ("62-420",),
     "ircec_racd": ("64-226",),
@@ -718,14 +721,16 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     fiches = len(TOUTES)
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
-    # plus de pastille.
-    assert fiches == 92
+    # plus de pastille. 98 depuis le 25 décembre 2026 : trois régimes que nous
+    # n'avions pas, et trois que deux fiches réunissaient à tort.
+    assert fiches == 98
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
     # chaque assemblée a deux caisses, celle de ses élus et celle de son
-    # personnel, au lieu d'un organisme pour toutes.
-    assert "79 organismes" in texte
+    # personnel, au lieu d'un organisme pour toutes. 81 le 25 : la caisse des
+    # Journaux officiels et celles des pilotes maritimes.
+    assert "81 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
 
@@ -763,6 +768,12 @@ CAISSE_DE_CHAQUE_BULLE = {
     "asv_conventionnes": "CARMF",
     # La Caisse de prévoyance sociale de Polynésie française (7 décembre 2026).
     "cps_polynesie": "CPS", "cps_polynesie_tranche_b": "CPS",
+    # Les régimes que la liste n'avait pas, ou réunissait à tort (25 décembre
+    # 2026). La caisse de la SNCF sert les pensions des chemins de fer
+    # d'Afrique du Nord, celle de la RATP celles des transports urbains de
+    # Tunisie et du Maroc (projet annuel de performances 2023, p. 35).
+    "polynesie_milieu_rural": "CPS", "prefecture_haut_rhin": "la Caisse des dépôts",
+    "chemins_fer_afrique_nord": "CPRPF", "transports_urbains_afrique_nord": "CRP RATP",
     # Les complémentaires que compte la DREES (7 décembre 2026).
     "msa_rco": "MSA", "cnbf_complementaire": "CNBF",
     # Les caisses des deux assemblées, une par règlement (23 décembre 2026).
@@ -822,7 +833,11 @@ ROLES = {
         "assemblee_union_francaise", "seita", "chemins_fer_secondaires", "crfm_mayotte", "crfom",
         "fonctionnaires_algerie_maroc_tunisie", "ortf", "regies_ferroviaires_outre_mer",
         "chemin_fer_franco_ethiopien", "crcgmf", "sudac", "cantonniers_etat",
-        "caisses_locales_alsace_moselle", "elus_locaux_avant_1992", "entrepreneurs_batiment"},
+        "caisses_locales_alsace_moselle", "elus_locaux_avant_1992", "entrepreneurs_batiment",
+        # Le 25 décembre 2026 : trois que deux fiches réunissaient, et le régime
+        # rural de Polynésie, fermé en 1995.
+        "chemins_fer_afrique_nord", "transports_urbains_afrique_nord", "prefecture_haut_rhin",
+        "polynesie_milieu_rural"},
     # Une affiliation : la pension vient d'un autre régime.
     "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
                "parlement_europeen"},
@@ -851,7 +866,9 @@ def test_chaque_fiche_qui_n_est_pas_un_regime_en_cours_dit_ce_qu_elle_est():
         lus.setdefault(bulle.get("role"), set()).add(bulle["regime"])
     en_cours = lus.pop(None)
     assert lus == ROLES
-    assert len(en_cours) == 61
+    # Les Journaux officiels et les pilotes maritimes, le 25 décembre 2026.
+    assert {"journaux_officiels", "pilotes_maritimes"} <= en_cours
+    assert len(en_cours) == 63
 
 
 def test_un_regime_ferme_n_a_plus_de_cotisant(caisses):
@@ -868,7 +885,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("92 fiches : 61 régimes, 15 régimes fermés qui versent leurs "
+    assert titre == ("98 fiches : 63 régimes, 19 régimes fermés qui versent leurs "
                      "dernières pensions et 16 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -1019,6 +1036,9 @@ def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
         "seita": ((6_955, 0), (6_102, 0), (6_131, 0)),
         "regies_ferroviaires_outre_mer": ((46, 0), (40, 0), (34, 0)),
         "chemin_fer_franco_ethiopien": ((4, 0), (3, 0), (2, 0)),
+        # La préfecture du Haut-Rhin, « PREF HR », aux mêmes tableaux : octobre
+        # 2024, p. 149 ; octobre 2025, p. 143 ; octobre 2026, p. 155.
+        "prefecture_haut_rhin": ((2, 0), (1, 0), (1, 0)),
     }
     assert {r.ident for r in CCSS} == {*attendus, "cavimac"}
     for ident, annees in attendus.items():
@@ -1044,7 +1064,8 @@ def test_la_fiche_d_un_regime_de_la_commission_des_comptes_dit_sa_source():
         if r.ident == "cavimac":
             assert "observés en 2024" in fiche and "Comptes de la Sécurité sociale" in fiche
         else:
-            assert "observés en 2025" in fiche, r.ident
+            # « observé », au singulier, quand il ne reste qu'un bénéficiaire.
+            assert re.search(r"observés? en 2025", fiche), r.ident
             assert "Commission des comptes de la Sécurité sociale" in fiche, r.ident
         assert "pas encore relevé" in fiche, r.ident
         # Ce qui ne vaut que pour les libéraux ne se lit pas ailleurs.
@@ -1099,6 +1120,31 @@ def test_le_graphique_d_un_petit_regime_compte_en_personnes():
     fiche = _texte(_fiche(corps, "chemin_fer_franco_ethiopien"))
     assert "Bénéficiaires (personnes)" in fiche
     assert "2023 0 4 2024 0 3 2025 0 2" in fiche
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_un_seul_pensionne_s_ecrit_au_singulier():
+    # La préfecture du Haut-Rhin n'a plus qu'un bénéficiaire en 2025 (Comptes de
+    # la Sécurité sociale, octobre 2026, p. 155) : la fiche écrivait
+    # « 1 bénéficiaires observés ».
+    _, corps = rendre("/regimes")
+    fiche = _une_ligne(_fiche(corps, "prefecture_haut_rhin"))
+    assert "et 1 bénéficiaire observé en 2025" in fiche
+    bulle = corps[corps.index('data-vers="caisse-prefecture_haut_rhin"'):]
+    assert "1 bénéficiaire gestion" in _une_ligne(bulle[:bulle.index("</a>")])
+    assert not re.search(r"(?<!,)\b1 (bénéficiaires|pensionnés|retraités|pensions)\b", _une_ligne(corps))
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_des_cotisants_inconnus_ne_font_pas_une_courbe_a_zero():
+    # Le régime rural de Polynésie : ses bénéficiaires sont publiés de 2016 à
+    # 2020, ses cotisants jamais. Une courbe à zéro dirait qu'il n'en a aucun.
+    _, corps = rendre("/regimes")
+    brut = _fiche(corps, "polynesie_milieu_rural")
+    fiche = _une_ligne(brut)
+    assert "Bénéficiaires, de 2016 à 2020" in fiche
+    assert "Cotisants et bénéficiaires, de" not in fiche
+    assert "2016 6,5 2017 6,7 2018 6,8 2019 7,0 2020 7,0" in fiche
 
 
 # -- Les régimes que comptent leurs caisses (7 décembre 2026) -----------------
@@ -1172,6 +1218,12 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         "senateurs": ("SENAT", {2025: (None, 746)}),
         "personnel_assemblee_nationale": ("ASSEMBLEE_NATIONALE", {2025: (None, 1_145 + 300)}),
         "personnel_senat": ("SENAT", {2025: (None, 1_258)}),
+        # Le régime rural de Polynésie, au rapport de la chambre territoriale
+        # des comptes de 2022 (« Bénéficiaires et pensions versées », ligne
+        # RPSMR, « d'après CPS ») ; personne n'en publie les cotisants.
+        "polynesie_milieu_rural": ("CTC", {2016: (None, 6_517), 2017: (None, 6_699),
+                                           2018: (None, 6_809), 2019: (None, 6_970),
+                                           2020: (None, 6_968)}),
     }
     assert {r.ident for r in PROPRES} == set(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1208,6 +1260,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
                 or "comptes de l'Assemblée nationale" in fiche or "COSR" in fiche
                 or "projet annuel de performances" in fiche
                 or "gouvernement de la Nouvelle-Calédonie" in fiche
+                or "chambre territoriale des comptes" in fiche
                 or "IEOM" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
@@ -1542,7 +1595,11 @@ SPECIAUX_SANS_CHIFFRE = (
     "crpnpac_tranche_2", "enseignants_prive_additionnel", "port_strasbourg",
     "ports_autonomes_titulaires", "chemins_fer_secondaires", "ortf", "crcgmf",
     "sudac", "cese_membres", "elus_locaux_avant_1992", "elus_pacifique",
-    "assemblee_union_francaise", "sapeurs_pompiers_volontaires")
+    "assemblee_union_francaise", "sapeurs_pompiers_volontaires",
+    # Le 25 décembre 2026. Des deux derniers, le budget de l'État ne publie que
+    # des prévisions, 2 554 et 50 pensionnés pour 2023 ; la fiche les dit telles.
+    "journaux_officiels", "pilotes_maritimes", "chemins_fer_afrique_nord",
+    "transports_urbains_afrique_nord")
 
 NON_SALARIES_SANS_CHIFFRE = (
     "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973",
@@ -1581,11 +1638,16 @@ def test_la_fiche_des_senateurs_dit_que_leur_pension_est_estimee():
 
 
 #: Les fiches qui réunissent plusieurs petits régimes, faute de comptes à part
-#: (note de décision 0010, 3) : chacune dit lesquels.
+#: (note de décision 0010, 3) : chacune dit lesquels. Celle des régies
+#: ferroviaires n'en est plus depuis le 25 décembre 2026 : l'État compte à part
+#: les régies d'outre-mer, les chemins de fer d'Afrique du Nord — dont il réunit
+#: lui-même les quatre réseaux — et les transports urbains tunisiens et marocains.
 REUNISSENT = {
     "ports_autonomes_titulaires", "elus_pacifique", "caisses_locales_alsace_moselle",
-    "fonctionnaires_algerie_maroc_tunisie", "regies_ferroviaires_outre_mer",
-    "cantonniers_etat", "elus_locaux_avant_1992"}
+    "fonctionnaires_algerie_maroc_tunisie", "chemins_fer_afrique_nord",
+    "cantonniers_etat", "elus_locaux_avant_1992",
+    # Deux règlements aux Journaux officiels, une caisse par station de pilotage.
+    "journaux_officiels", "pilotes_maritimes"}
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1597,7 +1659,7 @@ def test_une_fiche_qui_reunit_plusieurs_regimes_dit_lesquels():
         fiche = _une_ligne(_fiche(corps, ident).split("Qui paie pour qui")[0])
         assert ("Réunit plusieurs régimes" in fiche) == bool(bulle.get("reunit")), ident
     tete = _une_ligne(corps[:corps.index('class="carte-des-caisses"')])
-    assert "7 fiches réunissent plusieurs petits régimes" in tete
+    assert "9 fiches réunissent plusieurs petits régimes" in tete
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1606,7 +1668,7 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     tous = (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE, "canssm_personnel",
             *DES_ASSEMBLEES)
-    assert len(tous) == 22
+    assert len(tous) == 26
     for ident in tous:
         brut = _fiche(corps, ident)
         fiche = net(brut)

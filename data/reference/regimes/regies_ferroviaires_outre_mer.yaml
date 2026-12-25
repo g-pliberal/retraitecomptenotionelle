@@ -1,11 +1,22 @@
 code: regies_ferroviaires_outre_mer
-nom: Régimes de retraite des régies ferroviaires d'outre-mer et des chemins de fer d'Afrique du Nord
+nom: Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM)
 famille: special
 population: >-
-  Les anciens agents des chemins de fer coloniaux et d'Afrique du Nord, fermée
-  aux indépendances.
-creation: 1930
-fermeture: 1962
+  Les anciens agents permanents des chemins de fer français d'outre-mer et de la
+  coopération ferroviaire, et leurs veuves et veufs.
+notes: >-
+  La caisse sert les agents permanents qui ont relevé du statut du personnel des
+  régies ferroviaires d'outre-mer ou du statut du personnel de coopération
+  technique ferroviaire entré en vigueur le 1er juillet 1963, et certains anciens
+  agents de la SNCF. L'Office français de coopération pour les chemins de fer
+  (OFERMAT) l'a gérée jusqu'à ce que l'État la reprenne, le 30 septembre 1993
+  (décret n° 93-1150) ; la Caisse des dépôts la gère pour lui, par une convention
+  du 29 septembre 1993 renégociée le 31 juillet 2006. La plupart de ses pensions
+  suivent les règles et les barèmes de la SNCF. La loi la nomme à part des
+  régimes des chemins de fer d'Afrique du Nord (code de la sécurité sociale,
+  L. 134-3, 3°, i et j), que verse la caisse des cheminots.
+creation: null
+fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
@@ -18,38 +29,38 @@ inventaire:
   textes:
     - {reference: "décret n° 58-1090 du 6 novembre 1958 portant affiliation au régime général des retraités de la caisse des retraites des régies ferroviaires", id: JORFTEXT000000669975}
     - {reference: "ordonnance n° 58-1036 du 29 octobre 1958, articles 1er et 7 (reclassement à la SNCF des agents sous statut des régies)", id: LEGIARTI000006452074}
-    - {reference: "loi n° 64-1330 du 26 décembre 1964, article 1er (validation des services d'Algérie)", id: LEGIARTI000006758772}
     - {reference: "décret n° 93-1150 du 29 septembre 1993, transfert à l'État de la gestion du régime des anciennes régies ferroviaires d'outre-mer", id: JORFTEXT000000332371, fiche: "décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État"}
     - {reference: "arrêté du 13 mai 1996 portant fixation du règlement administratif et financier de la caisse des retraites des régies ferroviaires d'outre-mer (texte tenu à la Caisse des dépôts)", id: JORFTEXT000000742477}
-    - {reference: "code de la sécurité sociale, L. 134-3, 3°, i et j (la Cnav assure l'équilibre des régimes des chemins de fer d'Afrique du Nord et d'outre-mer et des régies ferroviaires), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime"}
+    - {reference: "code de la sécurité sociale, L. 134-3, 3°, j (la Cnav assure l'équilibre du régime des régies ferroviaires d'outre-mer), issu de la loi n° 2023-1250, article 15", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime"}
+    - {reference: "projets annuels de performances 2025 (p. 57 et 58) et 2027 (p. 69), programme 195, action 04 « Caisse des retraites des régies ferroviaires d'outre-mer » (bénéficiaires, gestion par la Caisse des dépôts, pensions aux règles de la SNCF ; hors JORF)", id: null}
   raison_hors_champ: >-
-    Régimes de rapatriés en extinction, gérés par l'État depuis 1993, dont
-    la Cnav assure l'équilibre depuis 2025 (L. 134-3, 3°, i et j) ; les
-    services d'Algérie sont validés par la loi de 1964 sur les rapatriés ;
-    le règlement de la caisse, approuvé en 1996, n'est pas publié (fiche
+    Un régime en extinction, géré par l'État depuis 1993, dont la Cnav assure
+    l'équilibre depuis 2025 (L. 134-3, 3°, j) : il n'y a plus de carrière à
+    simuler. Son règlement, approuvé en 1996, n'est pas publié (fiche
     `regies_ferroviaires_pensions_en_extinction`).
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "f4c522a66f60"}
+  relue: {le: 2026-12-25, regle: "c306a186d68f"}
   ident: regies_ferroviaires_outre_mer
   rang: 360
   famille: special
   role: ferme
   court: Chemins de fer d'outre-mer
   gere_par: l'État
-  reunit: >-
-    ceux des régies d'outre-mer et des chemins de fer d'Afrique du Nord
   mode: annuités
-  droits: Des années de service, avant 1962.
-  calcul: Selon le règlement de la caisse, que le Journal officiel ne publie pas.
+  droits: >-
+    Des années de service dans les chemins de fer d'outre-mer, puis dans la
+    coopération ferroviaire.
+  calcul: >-
+    Aux règles et aux barèmes de la SNCF, pour la plupart des pensions.
   argent: >-
-    Plus aucune cotisation. La loi charge la Cnav d'équilibrer ses comptes depuis
-    2025, mais les Comptes de la Sécurité sociale y inscrivent encore 1 million
-    d'euros de l'État en 2025 et en 2026.
-  decide: L'État, qui gère la caisse depuis 1993.
+    Plus aucune cotisation. Depuis 2025, la Cnav équilibre la caisse et le budget
+    de l'État la rembourse : 0,6 million d'euros prévu en 2026, 0,5 en 2027. La
+    SNCF verse une contribution.
+  decide: L'État, qui a repris la caisse en 1993 ; la Caisse des dépôts la gère pour lui.
   fait: >-
     Ses pensionnés s'éteignent : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}.
