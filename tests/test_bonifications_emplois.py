@@ -80,6 +80,42 @@ def test_sans_la_duree_de_l_age_minore_pas_de_bonification(simulateur):
     assert durees.emplois == ()
 
 
+@pytest.mark.parametrize("interruptions, trimestres", [
+    ({1995: "service_militaire"}, [20]), ({1995: "chomage_non_indemnise"}, [])],
+    ids=["appele_un_an", "sans_service_militaire"])
+def test_le_service_militaire_obligatoire_complete_la_duree(
+        simulateur, interruptions, trimestres):
+    """Vingt-six ans de police, de 1996 à 2021, et un an sous les drapeaux. La
+    bonification est « accordée sous réserve de la condition de durée de services
+    mentionnée au onzième alinéa du 1° du I de l'article L. 24 » (loi n° 57-444,
+    article 1er), vingt-sept ans, « déduction faite, le cas échéant, de la durée
+    des services militaires obligatoires » : un cinquième de vingt-six ans, borné à
+    cinq annuités."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1975, sexe="H", mois_naissance=1, age_liquidation=64.0,
+        metiers=[Metier(POLICIER, 20.0, 1.0), Metier("salarie_prive_non_cadre", 47.0, 1.0)],
+        interruptions=interruptions, macro=simulateur.macro)
+    durees = releve.construire(simulateur.scenario_actuel, carriere).durees
+    assert [emploi.services for emploi in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("naissance, fin_des_egouts, liquidation, trimestres", [
+    (1980, 49.0, 64.0, [16]), (1980, 48.0, 64.0, []), (1960, 49.0, 62.0, []),
+], ids=["vingt_sept_ans", "vingt_six_ans", "parti_en_2022"])
+def test_depuis_2023_les_egouts_comptent_aux_vingt_sept_ans_de_la_police(
+        simulateur, naissance, fin_des_egouts, liquidation, trimestres):
+    """Vingt ans de police, puis sept aux égouts : « vingt-sept années de services
+    super-actifs », au « onzième alinéa du 1° du I de l'article L. 24 », les
+    comptent « indifféremment », et la bonification est le cinquième des seules
+    années de police, quatre ans. Avant septembre 2023, la durée se faisait « dans
+    ces corps »."""
+    metiers = [Metier(POLICIER, 22.0, 1.0),
+               Metier("fonctionnaire_territorial_hospitalier_super_actif", 42.0, 1.0),
+               Metier("salarie_prive_non_cadre", fin_des_egouts, 1.0)]
+    durees, _, _ = _calculer(simulateur, metiers, naissance, liquidation)
+    assert [e.services for e in durees.emplois] == trimestres
+
+
 @pytest.mark.parametrize("naissance, entree, limite, trimestres", [
     # Cinquante-cinq ans, vingt ans de services ; cinquante-sept ans pour les
     # policiers nés depuis 1965, vingt-quatre ans : un cinquième, 4 ans et 4,8.
@@ -248,6 +284,21 @@ def test_jusqu_en_2023_il_faut_etre_dans_l_emploi_a_la_radiation(simulateur):
     durees, _ = _durees_de(simulateur, metiers, naissance=1962, liquidation=63.0)
     assert [(e.version, e.majoration) for e in durees.emplois] == [
         ("loi_du_14_avril_2023", 16)]
+
+
+@pytest.mark.parametrize("premier, trimestres", [
+    ("fonctionnaire_etat_actif", [16]), ("ouvrier_etat_actif", [])])
+def test_les_travaux_insalubres_ne_sont_pas_des_services_actifs(simulateur, premier, trimestres):
+    """La majoration demande les dix-sept ans de services « accomplis
+    indifféremment dans de tels emplois, dits services actifs » (L. 24, I, 1°).
+    Onze ans d'hôpital les font avec sept ans d'un emploi actif de l'État : un
+    dixième de quarante et un ans de services. Avec sept ans de travaux insalubres,
+    que le code des ouvriers de l'État compte seul, ils ne les font pas."""
+    durees, _ = _durees_de(simulateur, [
+        Metier(premier, 22.0, 1.0), Metier(HOSPITALIER, 29.0, 1.0),
+        Metier("fonctionnaire_territorial_hospitalier", 40.0, 1.0)],
+        naissance=1962, liquidation=63.0)
+    assert [emploi.majoration for emploi in durees.emplois] == trimestres
 
 
 def test_bonification_et_majoration_dans_la_limite_de_vingt_trimestres(simulateur):

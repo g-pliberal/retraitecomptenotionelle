@@ -11,7 +11,7 @@
 
 import { premierDuMois, premierJanvier } from "../axes.js";
 import { DateMois, MOIS_PAR_AN } from "../calendrier.js";
-import { AnneeCarriere, dureeServie } from "../carriere.js";
+import { AnneeCarriere, dureeServie, finDeLaTranche } from "../carriere.js";
 import { moisDe } from "../chronologie.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { derniereAnnee } from "./commun.js";
@@ -193,6 +193,14 @@ export function regimesRoutes(moteur, statuts) {
   return codes;
 }
 
+/** Les statuts qui atteignent l'un de ces régimes (`regimesRoutes`), parmi `statuts`. */
+export function statutsRoutesVers(moteur, regimes, statuts = moteur.affiliations.codes) {
+  return statuts.filter((statut) => {
+    const routes = regimesRoutes(moteur, [statut]);
+    return regimes.some((code) => routes.has(code));
+  });
+}
+
 /**
  * Les régimes du code des pensions que cette carrière réunit en une pension
  * unique : les trois, sauf l'État quand l'assuré n'y a servi que sous
@@ -218,16 +226,13 @@ export function regimesInterpenetres(moteur, carriere) {
 }
 
 /**
- * Ce régime peut-il pensionner cet agent ? `null` s'il n'y a pas servi. La
- * durée exigée se compte sur les années que le régime a effectivement
- * reçues — celles des trois régimes interpénétrés ensemble —, et se lit à la
- * radiation ; une carrière d'État seulement militaire se lit à la règle des
- * militaires (L. 6), et à son premier engagement : les deux ans de R. 4-1
- * ne valent que pour le militaire engagé depuis le 1er janvier 2014
- * (article 42, II, de la loi n° 2014-40). Voir `droit_a_pension` dans le
- * Python.
+ * Les services que la pension de ce régime réunit — ceux des trois régimes
+ * interpénétrés ensemble —, tranche par tranche (`Carriere.tranchesDeService`),
+ * et ce qu'en lit sa règle : les `regimes` qui les ont reçus ; la `cle` de la
+ * règle, le régime que l'agent quitte, ou `militaires` à la carrière d'État servie
+ * sous le seul uniforme ; `regimesDuStatut(statut, annee)`, ceux d'une tranche.
  */
-export function droitAPension(moteur, code, carriere, anneeLiquidation) {
+export function servicesDeLaPension(moteur, code, carriere) {
   // Les pensions civiles d'avant 1948 sont celles de l'État.
   const regime = code === "pensions_civiles_1853" ? "fonction_publique_etat" : code;
   const interpenetres = regimesInterpenetres(moteur, carriere);
@@ -246,15 +251,42 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
   if (regimes.has("fonction_publique_etat")) {
     regimes.add("pensions_civiles_1853");
   }
-  const borne = borneCarriere(carriere);
   const regimesDuStatut = (statut, annee) => moteur.affiliations.regimes(
     statut, annee, moteur.affiliations.dateEntree(carriere, statut, annee),
   );
-  const sert = (statut, annee) => regimesDuStatut(statut, annee).some((c) => regimes.has(c));
+  const services = carriere.tranchesDeService(
+    (statut, annee) => regimesDuStatut(statut, annee).some((c) => regimes.has(c)),
+    borneCarriere(carriere));
+  const dernier = services.at(-1);
+  if (cle !== "militaires" && dernier !== undefined) {
+    // Les régimes interpénétrés comptent leurs années ensemble, mais la durée
+    // exigée est celle du régime que l'agent quitte : la loi n° 64-1339
+    // (art. 6) ne la remet qu'aux fonctionnaires de l'État.
+    cle = regimesDuStatut(dernier.statut, dernier.annee)
+      .map((c) => (c === "pensions_civiles_1853" ? "fonction_publique_etat" : c))
+      .find((c) => regimes.has(c)) ?? cle;
+  }
+  return { regimes, cle, services, regimesDuStatut };
+}
+
+/**
+ * Ce régime peut-il pensionner cet agent ? `null` s'il n'y a pas servi. La
+ * durée exigée se compte sur les années que le régime a effectivement
+ * reçues — celles des trois régimes interpénétrés ensemble —, et se lit à la
+ * radiation ; une carrière d'État seulement militaire se lit à la règle des
+ * militaires (L. 6), et à son premier engagement : les deux ans de R. 4-1
+ * ne valent que pour le militaire engagé depuis le 1er janvier 2014
+ * (article 42, II, de la loi n° 2014-40). Voir `droit_a_pension` dans le
+ * Python.
+ */
+export function droitAPension(moteur, code, carriere, anneeLiquidation) {
+  const { regimes, cle, services, regimesDuStatut } = servicesDeLaPension(
+    moteur, code, carriere);
+  const borne = borneCarriere(carriere);
   const parAnnee = new Map();
   for (const ligne of carriere.lignes) {
     if (!ligne.cotise || (borne !== null && ligne.annee > borne)
-        || !sert(ligne.affiliation, ligne.annee)) {
+        || !regimesDuStatut(ligne.affiliation, ligne.annee).some((c) => regimes.has(c))) {
       continue;
     }
     const retenue = parAnnee.get(ligne.annee);
@@ -262,25 +294,15 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
       parAnnee.set(ligne.annee, ligne);
     }
   }
-  const services = carriere.tranchesDeService(sert, borne);
   if (parAnnee.size === 0 || services.length === 0) {
     return null;
   }
   const lignes = [...parAnnee.keys()].sort((a, b) => a - b).map((a) => parAnnee.get(a));
   const dernier = services.at(-1);
-  if (cle !== "militaires") {
-    // Les régimes interpénétrés comptent leurs années ensemble, mais la durée
-    // exigée est celle du régime que l'agent quitte : la loi n° 64-1339
-    // (art. 6) ne la remet qu'aux fonctionnaires de l'État.
-    const quitte = regimesDuStatut(dernier.statut, dernier.annee)
-      .map((c) => (c === "pensions_civiles_1853" ? "fonction_publique_etat" : c))
-      .find((c) => regimes.has(c));
-    cle = quitte ?? cle;
-  }
   const depart = new DateMois(anneeLiquidation,
     carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
       ? carriere.dateLiquidation.mois : 1);
-  let radiation = new DateMois(dernier.annee, dernier.debut).plusMois(dernier.mois);
+  let radiation = finDeLaTranche(dernier);
   const enFonctions = radiation.rang >= depart.rang;
   if (enFonctions) {
     radiation = depart;

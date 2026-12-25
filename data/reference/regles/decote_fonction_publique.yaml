@@ -60,8 +60,8 @@ code:
     moteur/js/droit/liquider.js : liquiderChaqueRegime, decoteOpposable,
     millesimeDuBareme, trimestresDeDecote, auTrimestreSuperieur,
     BAREMES_DECOTE_EN_TABLE ; moteur/js/droit/ouvrir.js : ageTauxPlein,
-    anneeOuvertureDesDroits, derogationActive ; moteur/js/regimes.js :
-    DecoteFonctionPublique
+    titresDeLaDecote, ageAnnulationDeLaDecote, anneeOuvertureDesDroits, derogationActive,
+    moisDeLaDerogation ; moteur/js/regimes.js : DecoteFonctionPublique
   parametres: >-
     regimes/cnracl.yaml,
     regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml : age_taux_plein,

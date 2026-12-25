@@ -128,8 +128,6 @@ export class ScenarioActuel {
     this.maximumDesCultes = new MaximumDesCultes(paquet, macro, this.revalorisationsPensions);
     this.minimumVieillesse = new MinimumVieillesse(paquet, macro);
     this.carriereLongue = new CarriereLongue(paquet);
-    // Vrai pendant que `ouvertureCarriereLongue` date le droit : voir le Python.
-    this.ouvertureCarriereLongueEnCours = false;
     // Propriété d'instance, comme l'attribut de classe du Python : la mesure
     // des avantages non contributifs la repousse hors de portée pour lire ce
     // que la règle des parents ajoute à une pension.

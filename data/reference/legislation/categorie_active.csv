@@ -20,10 +20,13 @@
 #                       l'âge anticipé ou minoré majoré de trois années.
 #   `services_requis_annees` — la durée de BASE des services CLASSÉS qui ouvre
 #                       le droit à cet âge, quinze ans, vingt-cinq en
-#                       super-active : celle d'avant la loi du 9 novembre 2010,
-#                       que son article 35 relève selon l'année où elle est
-#                       atteinte (`duree_services_actifs.csv`). Sans la durée
-#                       relevée, l'assuré reste au droit commun.
+#                       super-active, dix aux égouts : celle d'avant la loi du
+#                       9 novembre 2010, que son article 35 relève selon l'année
+#                       où elle est atteinte (`duree_services_actifs.csv`). Quels
+#                       services comptent, la fiche `services_des_emplois_classes`
+#                       le dit : sans l'âge minoré, les services super-actifs
+#                       ouvrent l'âge anticipé ; sans dix-sept ans, l'assuré reste
+#                       au droit commun.
 #
 # LES DEUX MONTÉES EN CHARGE
 #   - loi du 9 novembre 2010 : 55 -> 57 ans (active) et 50 -> 52 ans
@@ -126,10 +129,18 @@
 # propre de L. 24 : lu comme le droit commun (XXIV, C), elle donnerait un
 # trimestre de plus aux nés d'avril à décembre 1974 et 1975.
 #
-# CE QUE LA TABLE NE PORTE PAS. Les trente-deux années des égoutiers et des
-# identificateurs de l'institut médico-légal : le modèle ne connaît pas leur
-# corps, et retient la durée de la population la plus nombreuse — police et
-# surveillance pénitentiaire. Voir `docs/limites.md`.
+# L'ÉGOUTIER ET L'IDENTIFICATEUR DE L'INSTITUT MÉDICO-LÉGAL ont leur classement,
+# `egoutier`, depuis le 24 décembre 2026 : ils avaient jusque-là les vingt-cinq ans
+# de la police. Leur âge est l'âge minoré (décret n° 2003-1306, article 25 : cinquante
+# ans, cinquante-deux depuis la loi du 9 novembre 2010) ; leur durée, dix ans dans
+# l'emploi, relevés à douze, dont la moitié de suite, et trente ans de services en
+# tout, relevés à trente-deux (`duree_services_actifs.csv`, fiche
+# `services_des_emplois_classes`). Leur âge d'annulation est la limite d'âge de la
+# catégorie active, soixante ans puis soixante-deux, jusqu'à ce que la loi du 14 avril
+# 2023 y mette l'âge minoré majoré de trois années, cinquante-sept ans : son article
+# 10, XXIV, E ne garde la limite d'âge qu'aux « super-actifs » nés avant 1968. D'où la
+# fiabilité `moyenne` de la ligne 1968 : né de 1968 à août 1971 et parti avant
+# septembre 2023, l'égoutier avait encore soixante-deux ans.
 #
 # LA CATÉGORIE B DES CHEMINS DE FER SECONDAIRES a son classement,
 # `chemins_fer_secondaires_actif`, depuis le 5 décembre 2026 (statut
@@ -172,6 +183,27 @@ super_active,1976,53.25,57.00,25,172,haute
 super_active,1977,53.50,57.00,25,172,haute
 super_active,1978,53.75,57.00,25,172,haute
 super_active,1979,54.00,57.00,25,172,haute
+egoutier,1900,50.00,60.00,10,,haute
+egoutier,1956.5,50.00,60.33,10,,haute
+egoutier,1957,50.00,60.75,10,,haute
+egoutier,1958,50.00,61.17,10,,haute
+egoutier,1959,50.00,61.58,10,,haute
+egoutier,1960,50.00,62.00,10,,haute
+egoutier,1961.5,50.33,62.00,10,,haute
+egoutier,1962,50.75,62.00,10,,haute
+egoutier,1963,51.17,62.00,10,,haute
+egoutier,1964,51.58,62.00,10,,haute
+egoutier,1965,52.00,62.00,10,,haute
+egoutier,1968,52.00,57.00,10,,moyenne
+egoutier,1971.667,52.25,57.00,10,169,haute
+egoutier,1972,52.50,57.00,10,169,haute
+egoutier,1973,52.75,57.00,10,170,haute
+egoutier,1974,52.75,57.00,10,170,haute
+egoutier,1975.25,53.00,57.00,10,171,haute
+egoutier,1976,53.25,57.00,10,172,haute
+egoutier,1977,53.50,57.00,10,172,haute
+egoutier,1978,53.75,57.00,10,172,haute
+egoutier,1979,54.00,57.00,10,172,haute
 icna,1900,50.00,57.00,15,,moyenne
 icna,1959.5,50.00,57.33,15,,haute
 icna,1960,50.00,57.75,15,,haute

@@ -241,11 +241,13 @@ export class DureesProratisation extends TableParGeneration {
 
 /** La fiche de l'âge légal, et la date qui choisit sa version. */
 /**
- * Les classements de l'emploi : la catégorie active, la super-active, et
- * l'ingénieur du contrôle de la navigation aérienne, qui a les âges de la
- * seconde et la durée de services de la première (loi n° 89-1007, article 4).
+ * Les classements de l'emploi : la catégorie active ; la super-active de la
+ * police et de la surveillance pénitentiaire ; l'égoutier, qui en a l'âge minoré à
+ * sa propre durée ; l'ingénieur du contrôle de la navigation aérienne, qui l'a à la
+ * durée de la première (loi n° 89-1007, article 4) ; la catégorie B des chemins de
+ * fer secondaires.
  */
-export const CLASSEMENTS_ACTIFS = Object.freeze(["active", "super_active", "icna",
+export const CLASSEMENTS_ACTIFS = Object.freeze(["active", "super_active", "egoutier", "icna",
   "chemins_fer_secondaires_actif"]);
 
 export const FICHE_DE_L_AGE_LEGAL = "age_legal_par_generation";
@@ -860,9 +862,9 @@ export class AgesCategorieActive {
   }
 
   /**
-   * @returns {{ageOuverture: number, ageAnnulation: number,
+   * @returns {{classement: string, ageOuverture: number, ageAnnulation: number,
    *            servicesRequis: number, fiabilite: number,
-   *            dureeRequise: number|null} | null}
+   *            dureeRequise: number|null, acquise: DateMois|null} | null}
    */
   derogation(classement, generation) {
     const generations = this._generations[classement];
@@ -879,6 +881,7 @@ export class AgesCategorieActive {
     }
     const ligne = this._table[classement][String(applicable)];
     return {
+      classement,
       ageOuverture: ligne[0],
       ageAnnulation: ligne[1],
       servicesRequis: ligne[2],
@@ -888,6 +891,8 @@ export class AgesCategorieActive {
       // (septembre 1966, septembre 1971) : la durée est alors celle de
       // l'année d'ouverture du droit (DureesRequisesAvantSoixanteAns).
       dureeRequise: ligne[4] ?? null,
+      // Le mois où sont faits les services, que la carrière dit (`ageDuClassement`, ouvrir.js).
+      acquise: null,
     };
   }
 }
@@ -2492,6 +2497,19 @@ export class CarriereLongue {
     });
   }
 
+  /**
+   * Le rang du mois depuis lequel les fonctionnaires ont les `portes` que cette carrière
+   * trouve à son départ : le premier de leur version, ou celui de la dernière ouverte.
+   */
+  portesDepuis(carriere) {
+    const date = carriere.dateLiquidation;
+    const [debut] = this.version(`${String(date.annee).padStart(4, "0")}-`
+      + `${String(date.mois).padStart(2, "0")}-01`).bornes[DATE_D_EFFET];
+    return Math.max(debut === null ? -Infinity : premierMoisDepuis(debut).rang,
+      ...[...CarriereLongue.PORTES_FONCTION_PUBLIQUE_DEPUIS.values()]
+        .filter((rang) => rang <= date.rang));
+  }
+
   /** Les régimes qui opposent la durée sont-ils tous ceux des fonctionnaires ? */
   deLaFonctionPublique(codes) {
     const liste = [...codes];
@@ -3650,9 +3668,7 @@ export class Affiliations {
   }
 
   /**
-   * Classement de l'emploi : "active", "super_active", "icna" ou null. Le
-   * troisième est celui de l'ingénieur du contrôle de la navigation aérienne,
-   * qui a l'âge de la super-active, mais la durée de services de l'active.
+   * Classement de l'emploi, l'un des `CLASSEMENTS_ACTIFS`, ou null.
    *
    * Le classement tient à l'EMPLOI, pas à la personne ni au régime : un
    * aide-soignant et un rédacteur territorial cotisent à la même CNRACL, et
@@ -3667,7 +3683,7 @@ export class Affiliations {
     if (!CLASSEMENTS_ACTIFS.includes(classement)) {
       throw new Error(
         `${affiliation} : classement inconnu ${classement} `
-        + "(attendu 'active', 'super_active' ou 'icna')",
+        + `(attendu ${CLASSEMENTS_ACTIFS.join(", ")})`,
       );
     }
     return classement;

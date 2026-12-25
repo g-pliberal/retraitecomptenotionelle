@@ -46,7 +46,7 @@ RACINE = Path(__file__).resolve().parents[1]
 #: champ ``code`` d'une fiche nomme ses fichiers.
 DEFINITIONS = {
     "javascript": (RACINE,
-                   r"^[ \t]*(?:export[ \t]+)?(?:(?:async[ \t]+)?function|class)[ \t]+{0}\b"
+                   r"^[ \t]*(?:export[ \t]+)?(?:(?:async[ \t]+)?function\*?|class)[ \t]+{0}\b"
                    r"|^[ \t]*(?:static[ \t]+)?(?:(?:get|set)[ \t]+)?{0}[ \t]*\([^)]*\)[ \t]*\{{"
                    r"|^(?:export[ \t]+)?(?:const|let|var)[ \t]+{0}\b"),
 }

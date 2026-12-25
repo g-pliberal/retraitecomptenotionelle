@@ -904,8 +904,8 @@ compter de 2006, son coefficient monte d'un huitième de point par an jusqu'à
 jusqu'à s'annuler en 2020. Et ces deux paramètres se lisent à l'année où le
 droit s'ouvre, non à celle du départ — « année au cours de laquelle sont réunies
 les conditions mentionnées au I et au II de l'article L. 24 », titre le tableau
-de la loi de 2003. Un sédentaire né en 1952, dont le droit s'ouvre en 2012, voit
-sa décote s'annuler à <!--chiffre:tenu(test_la_decote_de_la_fonction_publique_est_celle_de_l_article_l14)-->63<!--/--> ans et neuf mois, pas à 67, et la garde s'il part plus
+de la loi de 2003 : pour l'emploi classé, l'âge atteint et les services faits. Un
+sédentaire né en 1952, dont le droit s'ouvre en 2012, voit sa décote s'annuler à <!--chiffre:tenu(test_la_decote_de_la_fonction_publique_est_celle_de_l_article_l14)-->63<!--/--> ans et neuf mois, pas à 67, et la garde s'il part plus
 tard. La même loi fait monter la durée de services du pourcentage maximum de
 150 à <!--chiffre:maximum(data/reference/legislation/duree_requise_fonction_publique.csv:trimestres)-->160<!--/--> trimestres,
 deux par an, pour les droits ouverts de 2004 à 2008
@@ -924,9 +924,10 @@ catégorie active tient à l'EMPLOI, non à la personne ni au régime : un
 aide-soignant et un rédacteur territorial cotisent à la même CNRACL, et l'un
 liquide cinq ans avant l'autre. Aucune donnée de carrière — revenu, régime,
 âge — ne permet de le deviner. C'est donc le STATUT qui le porte, comme il
-porte déjà l'absence d'employeur : `legislation/affiliations.yaml` compte cinq
-statuts classés — catégorie active et super-active de l'État et de la CNRACL,
-ouvriers de l'État — et deux statuts militaires.
+porte déjà l'absence d'employeur : `legislation/affiliations.yaml` classe la
+catégorie active de l'État, de la CNRACL et des ouvriers de l'État, la police, la
+surveillance pénitentiaire, le contrôle aérien et les égouts, et compte deux
+statuts militaires.
 
 **Ce que le classement déplace**, et qui est lu dans
 `legislation/categorie_active.csv` :
@@ -942,15 +943,23 @@ ouvriers de l'État — et deux statuts militaires.
   1<sup>er</sup> septembre 1971 ;
 * l'**âge d'annulation de la décote** — <!--chiffre:maximum(data/reference/legislation/categorie_active.csv:age_annulation?classement=active)-->62<!--/--> et <!--chiffre:maximum(data/reference/legislation/categorie_active.csv:age_annulation?classement=super_active)-->57<!--/--> ans, la limite d'âge du grade,
   que l'article L. 14 bis a reprise depuis 2023 sous la forme « âge anticipé
-  majoré de trois années ». C'est là que le classement pèse le plus : le barème
-  de l'article L. 14 retranche ses trimestres de cette limite-là et non de
+  majoré de trois années ». Jusqu'en août 2023, c'est celle du grade détenu en
+  quittant le service public, que l'agent l'ait atteinte ou non, et elle le reste
+  pour les plus âgés : nés avant 1963 à l'âge anticipé, avant 1968 à l'âge
+  minoré, avant 1958 à l'âge légal. C'est là que le classement pèse le plus : le
+  barème de l'article L. 14 retranche ses trimestres de cette limite-là et non de
   <!--chiffre:maximum(data/reference/legislation/age_annulation_decote.csv:age)-->67<!--/--> ans, si bien qu'un agent classé parti à <!--chiffre:illustration()-->60<!--/--> ans subit huit trimestres de
   décote quand un sédentaire du même âge en subit vingt ;
-* la **condition de durée** — dix-sept ans de services actifs, vingt-sept de
-  services super-actifs. Sans elle, l'assuré reste au droit commun : le texte
-  écrit que la faculté « est ouverte à la condition que le fonctionnaire puisse
-  se prévaloir, au total, d'au moins dix-sept ans de services accomplis […] dits
-  services actifs », et le modèle compte ces années sur la carrière elle-même.
+* la **condition de durée** — dix-sept ans de services actifs pour l'âge
+  anticipé ; vingt-sept ans de police ou de surveillance pénitentiaire, ou douze
+  ans d'égouts et trente-deux de services en tout, pour l'âge minoré. « Les
+  services super-actifs peuvent être comptabilisés comme services actifs » : le
+  policier parti trop tôt pour l'âge minoré a l'âge anticipé. Sans les dix-sept
+  ans, l'assuré reste au droit commun : le texte écrit que la faculté « est
+  ouverte à la condition que le fonctionnaire puisse se prévaloir, au total, d'au
+  moins dix-sept ans de services accomplis […] dits services actifs », et le
+  modèle compte ces années sur la carrière elle-même, tous emplois classés
+  ajoutés (fiche `services_des_emplois_classes`).
 
 La **surcote** se compte depuis l'âge légal de droit commun pour le
 sédentaire : le III de l'article L. 14 ne la donne qu'« au-delà de l'âge

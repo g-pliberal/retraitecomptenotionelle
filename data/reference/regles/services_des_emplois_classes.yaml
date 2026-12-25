@@ -1,0 +1,396 @@
+schema_version: 1
+id: services_des_emplois_classes
+intitule: >-
+  Les services qui ouvrent l'âge anticipé et l'âge minoré des emplois classés, et à qui :
+  dix-sept ans de services actifs, super-actifs compris, à l'âge anticipé ; vingt-sept ans
+  de police ou de surveillance pénitentiaire, douze ans d'égouts et trente-deux de services,
+  dix-sept ans de services actifs à l'ingénieur du contrôle aérien, à l'âge minoré, que
+  l'agent n'a jusqu'en août 2023 que s'il l'atteint dans son corps.
+domaine: age
+regimes: [fonction_publique_etat, cnracl, fspoeie]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- les années servies dans chaque emploi classé, au mois, et le dernier service public
+- les années de service militaire obligatoire
+- liquidation.date_effet
+ecrit:
+- le classement dont la pension prend l'âge d'ouverture, l'âge d'annulation de la décote, la
+  durée requise et l'âge de la surcote (legislation/categorie_active.csv), ou aucun
+- le mois où ce droit s'ouvre, l'âge atteint et les services faits, dont l'année donne le
+  barème de la décote ; et le premier où la pension peut être liquidée, celui qui suit ces
+  services, dont l'année donne la durée requise des générations d'avant les marches de 2023
+dates_qui_decident:
+- liquidation.date_effet
+# `en_fonction` : l'âge minoré ne va qu'à l'agent dont le corps est le dernier service
+# public, et qui l'a atteint en le quittant. `services_actifs` : pour la pension que sert
+# chaque régime, ceux dont les emplois classés comptent aux dix-sept ans. `age_minore` : par
+# classement, les `services` qui font sa durée — `du_corps` ; `super_actifs`, ceux de
+# l'emploi seul, puis, à la durée du plus long, de tous les emplois super-actifs ; `actifs`,
+# tous —, la part à en faire de suite, et la durée de tous les services publics
+# (`services_effectifs`). `services_militaires_obligatoires` : les durées qui les comptent.
+# Les âges et les durées sont dans `categorie_active.csv` et `duree_services_actifs.csv`.
+versions:
+- id: dans_le_corps_a_la_radiation
+  statut: lue
+  textes:
+  - id: LEGIARTI000028498845
+    article: L. 24 CPCMR
+    en_vigueur: 2014-01-22
+    lu_le: 2026-12-24
+    citation: >-
+      « de cinquante-sept ans s'il a accompli au moins dix-sept ans de services dans des
+      emplois classés dans la catégorie active »
+  - id: LEGIARTI000006362725
+    article: L. 24 CPCMR
+    en_vigueur: 1982-04-02
+    lu_le: 2026-12-24
+    citation: >-
+      « s'ils ont accompli au moins quinze ans de services actifs ou de la catégorie B, l'âge
+      de cinquante-cinq ans »
+  - id: LEGIARTI000006451369
+    article: loi du 18 août 1936, article 1er
+    en_vigueur: 1954-06-12
+    lu_le: 2026-12-24
+    citation: >-
+      « Catégorie B 1er échelon, soixante-sept ans ; Police soixante ans […] 4ème échelon,
+      soixante ans ; Police cinquante-cinq ans » : la police est de la catégorie B
+  - id: LEGIARTI000023033650
+    article: loi n° 57-444, article 2
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-24
+    citation: >-
+      « les personnels des services actifs de police […] peuvent être admis à la retraite, sur
+      leur demande, à la double condition de justifier de vingt-sept années de services
+      effectifs ouvrant droit à la bonification précitée ou de services militaires
+      obligatoires et de se trouver à cinq ans au plus de la limite d'âge de leur grade »
+  - id: LEGIARTI000006451454
+    article: loi n° 57-444, article 2
+    en_vigueur: 1957-04-09
+    lu_le: 2026-12-24
+    citation: >-
+      vingt-cinq années, « Dans la limite maximum d'une proportion de 20 p. 100 de
+      l'effectif »
+  - id: LEGIARTI000006451455
+    article: loi n° 57-444, article 2
+    en_vigueur: 2004-12-31
+    lu_le: 2026-12-24
+    citation: vingt-cinq années, sans cette limite
+  - id: LEGIARTI000044460297
+    article: loi n° 96-452, article 24
+    en_vigueur: 2022-03-01
+    lu_le: 2026-12-24
+    citation: >-
+      « la liquidation de la pension civile intervient pour les fonctionnaires de ces corps
+      qui sont admis à la retraite sur leur demande s'ils justifient de vingt-sept années de
+      services effectifs en position d'activité dans ces corps ou de services militaires
+      obligatoires »
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2026-12-24
+    citation: vingt-cinq années, « à moins de cinq ans de la limite d'âge de leur corps »
+  - id: LEGIARTI000030059003
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2015-01-01
+    lu_le: 2026-12-24
+    citation: >-
+      « pour les fonctionnaires des réseaux souterrains des égouts et du corps des
+      identificateurs de l'institut médico-légal […], lorsqu'ils sont admis à la retraite
+      après avoir atteint, à la date de radiation des cadres, l'âge de cinquante-deux ans et
+      ont accompli trente-deux ans de services et à condition qu'ils aient effectué au moins
+      douze années de services […] dans les réseaux souterrains ou dans le corps précité, dont
+      la moitié de cette durée accomplie de manière consécutive lors de leur admission à la
+      retraite »
+  - id: LEGIARTI000006400890
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2004-01-01
+    lu_le: 2026-12-24
+    citation: >-
+      « l'âge de cinquante ans et ont accompli trente ans de services et à condition qu'ils
+      aient effectué au moins dix années de services […] dont cinq années consécutives »
+  - id: LEGIARTI000006368228
+    article: décret n° 65-773 (CNRACL), article 21
+    en_vigueur: 1965-09-12
+    lu_le: 2026-12-24
+    citation: les mêmes durées et le même âge, aux « agents des réseaux souterrains des égouts »
+  - id: LEGIARTI000023033655
+    article: loi n° 89-1007, article 4
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-03
+    citation: >-
+      « la jouissance de la pension civile est immédiate pour les ingénieurs du contrôle de la
+      navigation aérienne qui ont atteint, à la date de radiation des cadres, l'âge de
+      cinquante-deux ans et qui ont accompli dix-sept ans, au moins, de services effectifs
+      dans des emplois classés dans la catégorie active »
+  - id: LEGIARTI000006450768
+    article: loi n° 89-1007, article 4
+    en_vigueur: 1990-01-02
+    lu_le: 2026-11-24
+    citation: >-
+      cinquante ans, et quinze années de services actifs « ou de la catégorie B » (dossier du
+      projet architecture/atc-icna/, section corps_icna_a_la_saisie)
+  - id: LEGIARTI000023414149
+    article: décret n° 2004-1056 (ouvriers de l'État), article 21
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-24
+    citation: >-
+      « dix-sept ans de services dans des emplois comportant des risques particuliers
+      d'insalubrité » ; les services de fonctionnaire « sont toujours considérés comme
+      effectués dans un emploi ne comportant pas un risque particulier d'insalubrité »
+  - id: LEGIARTI000006758610
+    article: loi n° 2003-775, article 66
+    en_vigueur: 2004-01-01
+    lu_le: 2026-12-25
+    citation: >-
+      au II et au III, qui font dépendre la durée requise et la décote de l'« Année au cours de
+      laquelle sont réunies les conditions mentionnées au I et au II de l'article L. 24 » :
+      l'âge et les services
+  - id: LEGIARTI000025100424
+    article: décret n° 2011-2103, article 6
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-24
+    citation: >-
+      les quatre tableaux, de dix à douze ans, de quinze à dix-sept, de vingt-cinq à
+      vingt-sept, de trente à trente-deux, selon l'« Année au cours de laquelle est atteinte
+      la durée de services […] applicable antérieurement »
+  nee_de: LEGIARTI000006451454
+  bornes:
+    liquidation.date_effet: [null, 2023-09-01]
+  contenu:
+    droit: >-
+      l'âge minoré est celui d'un corps : à l'agent qui l'a atteint en le quittant, sur les
+      services de ce corps, vingt-sept ans dans la police ou la surveillance pénitentiaire,
+      services militaires obligatoires compris, douze ans aux égouts, dont six de suite à la
+      radiation, et trente-deux ans de services en tout ; à l'ingénieur du contrôle aérien,
+      sur dix-sept ans de services actifs. Qui a quitté le corps plus tôt garde ses services
+      actifs et leur âge anticipé, à dix-sept ans. L'ouvrier de l'État n'a que ses travaux
+      insalubres. Dix, quinze, vingt-cinq et trente ans avant la loi du 9 novembre 2010
+    parametres:
+      en_fonction: true
+      services_actifs:
+        fonction_publique_etat: [fonction_publique_etat, cnracl]
+        cnracl: [fonction_publique_etat, cnracl]
+        fspoeie: [fspoeie]
+      services_militaires_obligatoires: [super_active, egoutier_tous_services]
+      age_minore:
+        super_active: {services: du_corps}
+        egoutier:
+          services: du_corps
+          part_de_suite: 0.5
+          services_effectifs: egoutier_tous_services
+        icna: {services: actifs}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, le 24 novembre
+    2026 : aucune pension d'ICNA chiffrée ; le service des retraites de l'État, le 24 décembre
+- id: loi_du_14_avril_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000047452804
+    article: L. 24 CPCMR
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: >-
+      « d'au moins dix-sept ans de services accomplis indifféremment dans de tels emplois, dits
+      services actifs » ; « Les services super-actifs peuvent être comptabilisés comme
+      services actifs » ; « pour le fonctionnaire ou l'ancien fonctionnaire des réseaux
+      souterrains […], douze années de services super-actifs, dont la moitié de manière
+      consécutive, et d'avoir accompli trente-deux années de services effectifs » ; « pour le
+      fonctionnaire ou l'ancien fonctionnaire des services actifs de police […] ainsi que pour
+      le surveillant ou l'ancien surveillant pénitentiaire, vingt-sept années de services
+      super-actifs, déduction faite, le cas échéant, de la durée des services militaires
+      obligatoires » ; en cas de cumul, « la condition de durée […] est celle associée à
+      l'emploi que le fonctionnaire a occupé le plus longtemps » ; « l'ingénieur ou l'ancien
+      ingénieur du contrôle de la navigation aérienne ayant effectué dix-sept années de
+      service dans les services actifs »
+  - id: LEGIARTI000050941689
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2025-01-02
+    lu_le: 2026-12-24
+    citation: les mêmes emplois, les mêmes durées et la même règle de cumul que L. 24
+  - id: LEGIARTI000050941725
+    article: décret n° 2004-1056 (ouvriers de l'État), article 21
+    en_vigueur: 2025-01-02
+    lu_le: 2026-12-24
+    citation: >-
+      « pour les ouvriers des établissements industriels de l'Etat ayant accompli des services
+      dans des emplois comportant des risques particuliers d'insalubrité ou dans des emplois
+      classés en catégorie active » ; l'âge minoré, à « l'ancien fonctionnaire »
+  - id: LEGIARTI000047633346
+    article: décret n° 2003-1306 (CNRACL), article 25
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: les mêmes règles
+  - id: LEGIARTI000047633373
+    article: décret n° 2004-1056 (ouvriers de l'État), article 21
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-24
+    citation: les mêmes règles
+  nee_de: LEGIARTI000047452804
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      l'âge anticipé à dix-sept ans de services actifs, de l'État ou de la CNRACL, super-actifs
+      compris ; l'âge minoré au fonctionnaire et à l'ancien fonctionnaire, sur les services
+      d'un seul emploi super-actif, à sa durée, ou cumulés de tous, à la durée de l'emploi
+      occupé le plus longtemps ; l'ouvrier de l'État compte ses travaux insalubres et ses
+      services de fonctionnaire, quand le fonctionnaire n'a que ses emplois classés
+    parametres:
+      en_fonction: false
+      services_actifs:
+        fonction_publique_etat: [fonction_publique_etat, cnracl]
+        cnracl: [fonction_publique_etat, cnracl]
+        fspoeie: [fonction_publique_etat, cnracl, fspoeie]
+      services_militaires_obligatoires: [super_active, egoutier_tous_services]
+      age_minore:
+        super_active: {services: super_actifs}
+        egoutier:
+          services: super_actifs
+          part_de_suite: 0.5
+          services_effectifs: egoutier_tous_services
+        icna: {services: actifs}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le service des retraites de l'État, le 24 décembre 2026 : la règle, sans pension chiffrée
+approximations:
+- version: [dans_le_corps_a_la_radiation]
+  ecart: >-
+    les surveillants pénitentiaires n'ont l'âge minoré que depuis le 29 mai 1996, à cinq ans
+    d'une limite d'âge abaissée de soixante à cinquante-cinq ans de 1996 à 2000 (loi n°
+    96-452, article 24, III), les policiers que depuis 1957, et, jusqu'en 2004, pour un
+    cinquième au plus de ceux qui en remplissent chaque année les conditions (loi n° 57-444,
+    article 2) : le modèle l'ouvre à toute date et à tous
+  effet: >-
+    non mesuré ; les pensions de surveillants d'avant 2000 s'ouvrent jusqu'à cinq ans trop tôt
+- version: [dans_le_corps_a_la_radiation]
+  ecart: >-
+    de 1977 à août 2023, le code des communes admet aussi à la retraite, à cinquante puis
+    cinquante-deux ans, « les agents des services insalubres », sans durée, et l'égoutier sans
+    ses trente-deux ans de services (L. 416-1, 3°, LEGIARTI000006347168, puis
+    LEGIARTI000023096760) ; le modèle suit les décrets de la CNRACL, qui liquide la pension
+    et n'ouvre l'âge minoré qu'aux seconds, à cette durée
+  effet: non mesuré ; l'agent des services insalubres reste à l'âge de la catégorie active
+- version: [loi_du_14_avril_2023]
+  ecart: >-
+    pour l'ancien égoutier devenu ouvrier de l'État, le décret n° 2004-1056 nomme les réseaux
+    souterrains parmi les emplois super-actifs, mais n'écrit leur durée que pour les
+    identificateurs : le modèle lui oppose la leur, celle de la CNRACL
+  effet: non mesuré
+- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
+  ecart: >-
+    le statut du policier est tenu pour celui des corps dont la limite d'âge est de
+    cinquante-sept ans ; le commissaire et le directeur, dont la limite est plus haute, n'ont
+    l'âge minoré ni avant 2023, « à cinq ans au plus de la limite d'âge de leur grade » (loi
+    n° 57-444, article 2), ni depuis, faute d'appartenir au « corps mentionné au 1° de
+    l'article L. 556-8 » : le modèle le leur ouvre
+  effet: non mesuré ; la saisie ne distingue pas les corps de la police
+- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
+  ecart: >-
+    l'ouvrier de l'État qui a fait dix-sept ans de travaux insalubres et devient fonctionnaire
+    n'en garde pas l'âge anticipé : L. 24 et l'article 25 de la CNRACL ne comptent que « de
+    tels emplois », ceux de la nomenclature de la catégorie active ; aucune doctrine trouvée
+  effet: >-
+    ouvrier de l'État né en 1960, vingt-trois ans de travaux insalubres puis fonctionnaire de
+    l'État à quarante-huit ans : sa pension s'ouvre à soixante-deux ans, et non à
+    cinquante-sept ; elle y est de 23 683 € par an, sa décote comptée jusqu'à soixante-sept
+    ans, et serait de 31 247 € si ces travaux comptaient
+- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
+  ecart: >-
+    les années d'un soldat engagé n'entrent pas aux trente-deux ans de services de l'égoutier,
+    faute d'entrer à sa pension de la CNRACL, où L. 5, 2°, les compte quand aucune pension
+    militaire ne les rémunère
+  effet: >-
+    né en 1980, soldat cinq ans, égoutier treize, puis territorial quinze : soixante-quatre ans,
+    et non cinquante-quatre
+- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
+  ecart: >-
+    le service militaire obligatoire se compte par années civiles déclarées, comme toute
+    interruption de la saisie, et non du jour de l'appel à celui de la libération
+  effet: quelques mois au plus
+- version: [loi_du_14_avril_2023]
+  ecart: >-
+    de qui change d'emploi classé de septembre à décembre 2023, le droit que la règle d'avant
+    ouvrait déjà en août se lit sur les services de l'année entière
+  effet: un trimestre de durée requise au plus
+sources:
+  lu_le: 2026-12-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      L. 24 CPCMR ; décret n° 2003-1306, article 25 ; décret n° 2004-1056, article 21 ; décret
+      n° 65-773, article 21, 4° ; loi n° 57-444, article 2 ; loi n° 96-452, article 24 ; loi
+      n° 89-1007, article 4 ; code des communes, L. 416-1 ; loi n° 2010-1330, articles 22, 31
+      et 35 ; décret n° 2011-2103, articles 2 et 6 ; loi n° 2023-270, article 10, XXIV : toutes
+      leurs rédactions dans l'index LEGI du dépôt, à jour au 20 décembre 2026
+    date: 2026-12-24
+  - type: legifrance
+    reference: >-
+      le mois du droit : loi n° 2003-775, article 66, II et III, et L. 13, III, CPCMR (fiche
+      `categorie_active_duree_requise`), « l'année à compter de laquelle la liquidation peut
+      intervenir », que le XXIV, B, garde aux générations d'avant ses marches
+    date: 2026-12-25
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « L'âge légal de la retraite » : « Les services d'un
+      agent super-actif qui sont d'une durée inférieure à celle requise pour un départ en
+      emploi super-actif, peuvent être pris en compte comme service actif pour bénéficier d'un
+      départ anticipé » ; « Le bénéfice d'un départ à un âge anticipé ou minoré est conservé
+      même si vous terminez votre carrière en catégorie sédentaire » ; « Les services actifs et
+      super-actifs peuvent être cumulés s'ils ont été effectués dans les trois fonctions
+      publiques »
+    url: https://retraitesdeletat.gouv.fr/actif/lage-de-depart/lage-legal-retraite
+    date: 2026-12-24
+textes_sans_effet:
+- id: LEGIARTI000049428815
+  article: décret n° 2003-1306 (CNRACL), article 25
+  en_vigueur: 2024-04-18
+  motif: ne récrit que le 4° du I, l'infirmité du fonctionnaire ou de son conjoint
+- id: LEGIARTI000048697310
+  article: loi n° 96-452, article 24
+  en_vigueur: 2023-12-28
+  motif: ne porte plus que la bonification du cinquième ; l'âge minoré est à L. 24
+code:
+  javascript: >-
+    moteur/js/droit/ouvrir.js : derogationActive, derogationDuJour, derogations,
+    ageDuClassement, agesMinores, acquisitionDeLAgeMinore, moisDeLaDerogation,
+    dureeDeLEmploiClasse ;
+    moteur/js/droit/compter.js : reglesDesServicesClasses, debutDesServicesClasses,
+    statutsActifs, servicesActifsRequis, conditionDUnEmploi ;
+    moteur/js/droit/coordonner.js : servicesDeLaPension, statutsRoutesVers ;
+    moteur/js/carriere.js : dateDeService, suitesDeService, moisDeLaDuree, finDeLaTranche ;
+    moteur/js/regimes.js : FichesDatees
+  parametres: >-
+    contenu.parametres de chaque version : en_fonction, services_actifs,
+    services_militaires_obligatoires, age_minore ; legislation/categorie_active.csv ;
+    legislation/duree_services_actifs.csv
+  tests: [tests/test_services_des_emplois_classes.py, tests/test_icna.py,
+    tests/js/emplois-classes.test.js]
+  moteur: >-
+    Le paquet du site porte ses versions. Le classement qu'elle désigne choisit la ligne de
+    `categorie_active.csv` ; la règle appliquée est celle du régime qui sert la pension unique,
+    celui du dernier service public (fiche `interpenetration_fonction_publique`). La version de
+    2023 n'ouvre aucun droit avant septembre 2023, mais l'agent peut en tenir un, plus ancien,
+    de celle d'avant (`moisDeLaDerogation`) : l'âge anticipé de l'ancien policier qui a depuis
+    l'âge minoré.
+historique:
+- >-
+  2026-12-25 — née avec l'action 193 : le moteur ne lisait que le classement exercé le plus
+  longtemps, sous sa seule durée. Le policier né en 1980 et parti au privé après vingt-deux ans
+  attendait soixante-quatre ans ; il a cinquante-neuf ans. L'égoutier, à qui il opposait les
+  vingt-sept ans de la police, a ses douze ans d'égouts et ses trente-deux ans de services.
+- >-
+  2026-12-25 — reprend à la fiche `age_minore_icna`, née le 3 décembre 2026 avec le statut icna
+  (action 191), la condition d'atteindre l'âge minoré en fonction : le moteur l'ouvrait à
+  l'ancien ICNA avant septembre 2023.
+- >-
+  2026-12-25 — la durée requise et le barème de la décote se lisent à l'année où l'âge et les
+  services sont réunis, et non à celle de l'âge seul (action 193). Le policier né en 1970 et
+  entré à vingt-huit ans et demi n'a ses vingt-sept ans de services qu'en 2025 : 169
+  trimestres, et non 168, et 30 510 € par an à cinquante-sept ans, et non 30 692 €.
+effet: >-
+  L'agent d'un emploi classé qui quitte son corps, ou en change, avant la durée de l'âge minoré
+  de ce corps ; l'égoutier ; l'ouvrier de l'État qui fut fonctionnaire.

@@ -583,6 +583,7 @@ class AgesCategorieActive:
                 self._table.setdefault(ligne["classement"], {})[
                     float(ligne["generation"])
                 ] = DerogationActive(
+                    classement=ligne["classement"],
                     age_ouverture=au_mois(float(ligne["age_ouverture"])),
                     age_annulation=au_mois(float(ligne["age_annulation"])),
                     services_requis=au_mois(float(ligne["services_requis_annees"])),
@@ -675,12 +676,13 @@ class DureesServicesActifs(DureesServicesMilitaires):
     """Durée de services classés qui ouvre l'âge anticipé ou minoré, par année
     d'atteinte.
 
-    Quinze ans de services actifs, vingt-cinq de services super-actifs avant la
-    loi du 9 novembre 2010 ; dix-sept et vingt-sept depuis 2015. L'article 6 du
-    décret n° 2011-2103 indexe le relèvement, comme l'article 4 celui des
-    militaires, sur « l'année au cours de laquelle est atteinte la durée de
-    services » antérieure, et non sur la génération : la clé est le classement
-    (``active``, ``super_active``).
+    Quinze ans de services actifs, vingt-cinq de police ou de surveillance
+    pénitentiaire, dix d'égouts et trente de services en tout avant la loi du
+    9 novembre 2010 ; dix-sept, vingt-sept, douze et trente-deux depuis 2015.
+    L'article 6 du décret n° 2011-2103 indexe le relèvement, comme l'article 4
+    celui des militaires, sur « l'année au cours de laquelle est atteinte la durée
+    de services » antérieure, et non sur la génération : la clé est le classement
+    (``active``, ``super_active``, ``egoutier``), ou ``egoutier_tous_services``.
     """
 
     FICHIER = "duree_services_actifs.csv"
@@ -870,13 +872,16 @@ class FichesDatees:
     et les deux âges qui choisissent la décote du militaire (L. 14, II), que
     ``liquider.trimestresDeDecote`` lit à la même date (``decote_des_militaires``),
     et les régimes où la limite d'âge annule la décote de l'agent public, que
-    ``ouvrir.ageTauxPlein`` lit à la même date (``pension_a_la_limite_d_age``).
+    ``ouvrir.ageTauxPlein`` lit à la même date (``pension_a_la_limite_d_age``),
+    et les services qui ouvrent l'âge anticipé et l'âge minoré des emplois
+    classés, que ``ouvrir.derogationActive`` lit à la même date
+    (``services_des_emplois_classes``).
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
             "revenu_annuel_moyen_independants",
             "bonification_cinquieme_police_penitentiaire",
-            "bonification_cinquieme_icna", "age_minore_icna",
+            "bonification_cinquieme_icna", "services_des_emplois_classes",
             "atc_icna_allocation", "indemnite_speciale_qualification_icna",
             "bonification_cinquieme_sapeurs_pompiers",
             "bonification_cinquieme_militaires",

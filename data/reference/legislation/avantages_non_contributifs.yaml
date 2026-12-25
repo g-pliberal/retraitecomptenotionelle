@@ -1085,7 +1085,8 @@ avantages:
       exactement mesurable : c'est la différence entre le coefficient de
       conversion de l'âge réel et celui de l'âge légal.
     base_legale: [L. 24 I 1° CPCMR, L. 14 bis CPCMR, décret n° 2026-344 du 7 mai 2026 article 3 D]
-    fiches: [categorie_active_super_active, categorie_active_duree_requise]
+    fiches: [categorie_active_super_active, categorie_active_duree_requise,
+             services_des_emplois_classes]
     creation: 1853
     fin: null
     regimes: fonction publique, ouvriers de l'État, régimes spéciaux

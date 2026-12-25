@@ -3,7 +3,8 @@ id: age_minore_icna
 intitule: >-
   L'âge minoré de l'ingénieur du contrôle de la navigation aérienne : à l'ingénieur qui
   l'a atteint à sa radiation des cadres, après quinze, puis dix-sept années de services
-  actifs ; depuis septembre 2023, à l'ancien ingénieur aussi.
+  actifs ; depuis septembre 2023, à l'ancien ingénieur aussi. Quels services le font :
+  fiche `services_des_emplois_classes`.
 domaine: age
 regimes:
 - fonction_publique_etat
@@ -19,9 +20,10 @@ ecrit:
   ouvert ou non
 dates_qui_decident:
 - liquidation.date_effet
-# `en_fonction` : la dernière année des services du régime doit être servie dans le
-# statut icna. L'âge, la durée de services et l'âge d'annulation de la décote sont au
-# classement `icna` de `categorie_active.csv` et de `duree_services_actifs.csv`.
+# L'âge, la durée de services et l'âge d'annulation de la décote sont au classement `icna`
+# de `categorie_active.csv` et de `duree_services_actifs.csv` ; les services qui font cette
+# durée, et la condition d'avoir atteint l'âge dans le corps, à la fiche
+# `services_des_emplois_classes`, avec ceux des autres emplois classés.
 versions:
 - id: loi_de_1989
   statut: lue
@@ -51,8 +53,6 @@ versions:
       l'ingénieur en fonction à sa radiation, qui justifie des services
       effectifs dans des emplois classés en catégorie active : quinze ans, puis dix-sept
       (loi n° 2010-1330, article 35)
-    parametres:
-      en_fonction: true
   exemples: aucun trouvé
   exemples_cherches: >-
     les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, le 24 novembre
@@ -74,8 +74,6 @@ versions:
     droit: >-
       l'âge minoré à l'ingénieur et à l'ancien ingénieur qui ont dix-sept années de
       services actifs (L. 24, I, 1°)
-    parametres:
-      en_fonction: false
   exemples: aucun trouvé
   exemples_cherches: >-
     les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, le 24 novembre
@@ -99,17 +97,17 @@ sources:
     date: 2026-12-03
 code:
   javascript: >-
-    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/ouvrir.js : derogationActive,
-    icnaALaRadiation
+    moteur/js/droit/ouvrir.js : agesMinores, acquisitionDeLAgeMinore
   parametres: >-
-    contenu.parametres de chaque version : en_fonction
-  tests: [tests/test_icna.py]
-  moteur: >-
-    Le paquet du site porte ses versions.
+    legislation/categorie_active.csv ; legislation/duree_services_actifs.csv
+  tests: [tests/test_icna.py, tests/test_services_des_emplois_classes.py]
 historique:
 - >-
   2026-12-03 — née avec le statut icna (action 191), sur la relecture de Fable 5.2 : le
   moteur ouvrait l'âge minoré à l'ancien ICNA avant septembre 2023.
+- >-
+  2026-12-25 — la condition d'être en fonction passe à la fiche `services_des_emplois_classes`,
+  qui la porte pour tous les corps à l'âge minoré (action 193).
 effet: >-
   L'ancien ICNA, sédentaire à sa radiation avant septembre 2023, n'a pas l'âge minoré ;
   depuis, il l'a.

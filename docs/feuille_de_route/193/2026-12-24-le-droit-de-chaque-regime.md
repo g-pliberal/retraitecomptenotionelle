@@ -56,16 +56,13 @@ s'écarte ainsi de celle du COR de 7,5 % en 2070, au lieu de 4,9 % (les cliquets
 `tests/test_cout.py`). La grille date aussi ses départs sur la carrière que la limite d'âge
 arrête (`pilote.ageDeDepart`).
 
-**Reste.** Le policier et le surveillant pénitentiaire partis avant leur limite avec
-dix-sept à vingt-sept ans de services attendent l'âge légal au modèle : L. 24, I, 1° les
-compte comme services actifs, et leur ouvre 59 ans. De même, les services actifs de deux
-emplois ne s'additionnent pas (`derogationActive`). Le handicap des régimes que la fiche
+**Reste.** Les services de deux emplois classés, le policier parti avant vingt-sept ans et la
+décote de qui a quitté son grade avant septembre 2023 : faits le lendemain,
+`2026-12-25-les-services-des-emplois-classes.md`. Le handicap des régimes que la fiche
 ne nomme pas (L. 732-18-2 du code rural, L. 643-3, III, et L. 653-2 du code de la sécurité
 sociale). La pension de l'État ne se scinde pas : l'ancien militaire qui garde la sienne
 en a deux ; et celui qui n'en a pas perd au modèle, après quelques mois d'emploi civil, le
-droit que L. 4 lui ouvre au bout de deux ans. Avant septembre 2023, L. 14 comptait la
-décote jusqu'à la limite du « grade détenu », même quitté tôt ; le modèle n'y annule que
-celle de l'agent resté jusqu'au bout. Le montant d'une pension et les règles des enfants
+droit que L. 4 lui ouvre au bout de deux ans. Le montant d'une pension et les règles des enfants
 comptent encore l'année d'un changement entière. L'ex-invalide qui reprend un contrat
 public attend sa limite d'âge pour la pension que L. 341-15 du code de la sécurité sociale
 lui donne d'office à 62 ans.

@@ -135,14 +135,14 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   et la somme n'a jamais lieu.
 - **Bonifications de service.** Bonifications de dépaysement, de campagne
   militaire, pour services aériens ou sous-marins, des douaniers de la branche
-  surveillance et des contrôleurs aériens, de la moitié du temps des égoutiers,
+  surveillance, de la moitié du temps des égoutiers,
   et le temps de guerre à la mer que le régime des marins compte double (loi
   n° 50-1028 du 22 août 1950, article 2 : de 1914 à 1918, et du 3 septembre
   1939 au 1er juin 1946 selon la mer et le navire).
   La bonification POUR ENFANTS, elle, est servie : elle demande le nombre
   d'enfants et, à qui la connaît, la naissance de chacun. Celles des policiers,
-  des surveillants pénitentiaires, des sapeurs-pompiers professionnels et le
-  cinquième des militaires le sont aussi, et la majoration de durée des
+  des surveillants pénitentiaires, des contrôleurs aériens, des sapeurs-pompiers
+  professionnels et le cinquième des militaires le sont aussi, et la majoration de durée des
   hospitaliers actifs, parce qu'un statut porte chacun de ces emplois ; la
   bonification des militaires ne compte que les années servies sous les deux
   statuts militaires, sans le service national. Les autres supposent de connaître le
@@ -328,18 +328,23 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   de l'article L. 24 — <!--chiffre:cellule(data/reference/legislation/categorie_active.csv:age_ouverture?classement=active&generation=1960)-->57<!--/--> ans, <!--chiffre:cellule(data/reference/legislation/categorie_active.csv:age_ouverture?classement=super_active&generation=1965)-->52<!--/--> pour la super-active, <!--chiffre:maximum(data/reference/legislation/categorie_active.csv:age_ouverture?classement=active)-->59<!--/--> et <!--chiffre:maximum(data/reference/legislation/categorie_active.csv:age_ouverture?classement=super_active)-->54<!--/--> après la
   réforme de 2023 — est désormais opposé, ainsi que l'âge d'annulation de décote
   propre au classement (<!--chiffre:maximum(data/reference/legislation/categorie_active.csv:age_annulation?classement=active)-->62<!--/--> et <!--chiffre:maximum(data/reference/legislation/categorie_active.csv:age_annulation?classement=super_active)-->57<!--/--> ans), la condition de durée de services
-  classés (<!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=active)-->17<!--/--> et <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=super_active)-->27<!--/--> ans, relevés depuis 2011 de quinze et vingt-cinq selon l'année
-  où ceux-ci sont atteints, et non selon la génération depuis le 14 octobre
-  2026) et, depuis le 22 septembre 2026, la DURÉE REQUISE
+  classés, relevée depuis 2011 selon l'année où l'ancienne durée est atteinte,
+  et non selon la génération depuis le 14 octobre
+  2026, et, depuis le 22 septembre 2026, la DURÉE REQUISE
   propre aux emplois classés, dont le calendrier est donné plus bas (« La durée
   requise des emplois classés »). Ce qui reste hors
   du modèle est le CLASSEMENT lui-même : il tient à l'emploi occupé, qu'aucune donnée de carrière ne révèle,
-  et c'est donc l'assuré qui le déclare en choisissant l'un des cinq statuts
-  classés. Qui se trompe de statut se trompe d'âge. La table ne porte par
-  ailleurs qu'une durée par classement — <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=active)-->17<!--/--> ans en active, <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=super_active)-->27<!--/--> en super-active :
-  les <!--chiffre:illustration()-->17<!--/--> années des ingénieurs du contrôle de la navigation aérienne et les <!--chiffre:illustration()-->32<!--/-->
-  des égoutiers et des identificateurs de l'institut médico-légal ne sont pas
-  distinguées, faute d'un corps déclaré.
+  et c'est donc l'assuré qui le déclare en choisissant un statut classé. Qui se
+  trompe de statut se trompe d'âge. Depuis le 25 décembre 2026, les services de
+  tous les emplois classés s'ajoutent, super-actifs compris : <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=active)-->17<!--/--> ans ouvrent l'âge
+  anticipé au policier parti avant ses <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=super_active)-->27<!--/--> ans de services, qui attendait l'âge légal,
+  et l'égoutier a l'âge minoré à <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=egoutier)-->12<!--/--> ans d'égouts et <!--chiffre:maximum(data/reference/legislation/duree_services_actifs.csv:annees_requises?classement=egoutier_tous_services)-->32<!--/--> ans de services en tout
+  (fiche `services_des_emplois_classes`). L'agent passé d'un emploi actif à un
+  emploi sédentaire du même régime est présumé n'avoir pas changé de corps, et
+  sa décote, avant septembre 2023 ou s'il est né avant 1963, se compte jusqu'à la
+  limite d'âge de l'emploi actif (fiche `pension_a_la_limite_d_age`). Avant
+  septembre 2023, où l'âge minoré était celui d'un corps, le modèle l'ouvre aux
+  surveillants pénitentiaires à toute date, quand ils ne l'ont que depuis 1996.
 - **La limite d'âge des fonctionnaires : appliquée, ses exceptions présumées.**
   Le fonctionnaire civil dont le départ saisi passe la limite d'âge de son
   emploi est radié des cadres à la limite, reculée de droit d'un an par enfant à

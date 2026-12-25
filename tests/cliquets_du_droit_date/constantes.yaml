@@ -34,6 +34,7 @@ constantes:
   "moteur/js/droit/acquerir.js : 2004": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/acquerir.js : 2011": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/acquerir.js : 2026": {classe: droit, fiches: [], lignes: 1}
+  "moteur/js/droit/commun.js : SANS_DATE_D_EFFET": {classe: hors, raison: technique}
   "moteur/js/droit/completer.js : 1952": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/completer.js : 1973": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/completer.js : 1998": {classe: droit, fiches: [], lignes: 1}
@@ -102,7 +103,6 @@ constantes:
   "moteur/js/droit/liquider.js : SURCOTE_REGIMES_SPECIAUX_DEPUIS": {classe: droit, fiches: [surcote_regimes_speciaux]}
   "moteur/js/droit/ouvrir.js : 2011": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/ouvrir.js : DUREE_XXIV_C_DEPUIS": {classe: droit, fiches: []}
-  "moteur/js/droit/ouvrir.js : SANS_DATE_D_EFFET": {classe: hors, raison: technique}
   "moteur/js/droit/ouvrir.js : SURCOTE_EMPLOIS_CLASSES": {classe: droit, fiches: [surcote_fonction_publique]}
   "moteur/js/droit/primes.js : 2004": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/reversion.js : DEBUT_DE_LA_MAJORATION": {classe: droit, fiches: []}

@@ -28,6 +28,7 @@ chacun des deux modèles doit rendre exactement ce que SA règle commande.
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -272,34 +273,35 @@ def test_la_proratisation_des_actifs_est_l_ecart_d_openfisca(temoin, nous):
 # -- la super-active --------------------------------------------------------------
 
 def test_la_super_active_ne_s_ouvre_pas_chez_openfisca(temoin, nous, ages_categorie_active):
-    """L. 24, I, 1° : l'emploi super-actif ouvre l'âge minoré, 50 ans et neuf
-    mois pour la génération 1962, à qui a vingt-sept ans de services
-    super-actifs — vingt-cinq s'il les avait atteints avant juillet 2011
-    (décret n° 2011-2103, article 6). Le dépôt l'ouvre aux deux profils, et
+    """L'emploi super-actif ouvre l'âge minoré, 50 ans et neuf mois pour la
+    génération 1962, à qui a vingt-sept ans de services super-actifs —
+    vingt-cinq s'il les avait atteints avant juillet 2011 (décret n° 2011-2103,
+    article 6) — et finit dans son corps : jusqu'en août 2023, il ne va qu'aux
+    « fonctionnaires de ces corps » (loi n° 96-452, article 24). Le surveillant
+    devenu sédentaire en 2010 garde ses services actifs et leur âge anticipé,
+    cinquante-sept ans : parti à cinquante-quatre ans, il ne l'a pas. Le dépôt
     leur sert la bonification du cinquième des personnels de surveillance de
-    l'administration pénitentiaire (loi n° 96-452, article 24), cinq ans au
-    plus. OpenFisca ne compte pas les années super-actives : il leur oppose
+    l'administration pénitentiaire (même article), cinq ans au plus. OpenFisca
+    ne compte pas les années super-actives, ni comme actives : il leur oppose
     l'âge du sédentaire, n'écrit la bonification que pour la neutraliser
     (``super_actif = False``), et les décote comme des sédentaires partis à
     52 et 54 ans."""
-    for code, entree in _de_la_regle(temoin, SUPER_ACTIVE):
-        profil, eux, moi = entree["profil"], entree["openfisca"], nous[code]
-        derogation = moi["derogation_active"]
-        assert derogation is not None, code
-        assert derogation.age_ouverture == ages_categorie_active.derogation(
-            "super_active", 1962).age_ouverture
-        assert _annees_classees(profil) >= DUREE_SUPER_ACTIVE_AVANT_2011, code
-        assert moi["liquidation_ouverte"], code
+    profils = _de_la_regle(temoin, SUPER_ACTIVE)
+    dans_le_corps = [entree["profil"]["actif"][1] + 1 == entree["profil"]["liquidation"]
+                     for _, entree in profils]
+    assert dans_le_corps == [True, False]
+    for (code, entree), en_fonction in zip(profils, dans_le_corps, strict=True):
+        eux, moi = entree["openfisca"], nous[code]
+        assert replace(moi["derogation_active"], acquise=None) == ages_categorie_active.derogation(
+            "super_active" if en_fonction else "active", 1962), code
+        assert _annees_classees(entree["profil"]) >= DUREE_SUPER_ACTIVE_AVANT_2011, code
+        assert moi["liquidation_ouverte"] is en_fonction, code
         assert moi["duree_assurance"] - moi["services"] == BONIFICATION_DU_CINQUIEME_PLAFOND
         assert not eux["actif_a_la_liquidation"] and eux["annees_actives"] == 0, code
-        assert eux["ouverture_des_droits_le"] > f"{profil['liquidation']}-01-01", code
+        assert eux["ouverture_des_droits_le"] > f"{entree['profil']['liquidation']}-01-01", code
         assert eux["bonification"] == 0 and eux["duree_assurance"] == eux["services"], code
         assert eux["services"] == moi["services"], code
         assert eux["pension_avant_minimum"] < moi["pension_avant_minimum"], code
-    # Vingt-six ans, achevant les vingt-cinq en 2008 : sous la lecture par
-    # génération, l'âge minoré lui était fermé.
-    vingt_six = temoin["profils"]["etat_super_actif_vingt_six_ans_avant_2011"]["profil"]
-    assert _annees_classees(vingt_six) < 27
 
 
 # -- le portage -------------------------------------------------------------------

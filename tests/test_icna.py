@@ -148,7 +148,7 @@ def test_l_age_d_annulation_de_la_decote_est_de_cinquante_neuf_ans(simulateur):
 
 
 @pytest.mark.parametrize(("naissance", "depart", "ouverture"), [
-    (1966, 52.0, None),
+    (1966, 52.0, 57.0),
     (1975, 53.0, 52.75),
 ])
 def test_l_ancien_icna_n_a_l_age_minore_que_depuis_septembre_2023(
@@ -156,8 +156,8 @@ def test_l_ancien_icna_n_a_l_age_minore_que_depuis_septembre_2023(
     """L'âge minoré va aux ICNA qui l'ont atteint « à la date de radiation des
     cadres » (loi n° 89-1007, article 4) : l'ingénieur en fonction. Né en
     1966, ICNA de vingt-cinq à quarante-cinq ans puis sédentaire, parti en
-    2018 : l'âge de droit commun de sa génération, et non cinquante-deux ans
-    (la valeur de cet âge est l'affaire de sa propre fiche). Depuis
+    2018 : vingt ans de services actifs lui ouvrent l'âge de la catégorie
+    active, cinquante-sept ans, et non cinquante-deux. Depuis
     le 1er septembre 2023, L. 24 l'ouvre aussi à « l'ancien ingénieur » : né
     en janvier 1975, parti en 2028, il a l'âge minoré de sa génération,
     cinquante-deux ans et neuf mois."""
@@ -166,17 +166,14 @@ def test_l_ancien_icna_n_a_l_age_minore_que_depuis_septembre_2023(
         metiers=[Metier(ICNA, 25.0, 1.0), Metier("fonctionnaire_etat", 45.0, 1.0)],
         age_liquidation=depart, macro=simulateur.macro)
     resultat = simulateur.scenario_actuel.calculer(carriere)
-    if ouverture is None:
-        assert resultat.age_ouverture_opposable >= 62.0
-    else:
-        assert resultat.age_ouverture_opposable == pytest.approx(ouverture)
+    assert resultat.age_ouverture_opposable == pytest.approx(ouverture)
 
 
 def test_les_services_actifs_d_un_autre_emploi_comptent_pour_les_quinze_ans(simulateur):
     """« Quinze années de services actifs » (loi n° 89-1007, article 4) :
     né en 1960, fonctionnaire de l'État actif de trente à trente-huit ans,
     puis ICNA de trente-huit à cinquante ans, en 2010 : douze ans d'ICNA,
-    vingt de services actifs, et l'ICNA, son emploi le plus long, lui ouvre
+    vingt de services actifs, et l'ICNA, le corps qu'il quitte, lui ouvre
     cinquante ans."""
     carriere = Carriere.depuis_parcours(
         annee_naissance=1960, sexe="H",

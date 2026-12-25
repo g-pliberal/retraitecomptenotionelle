@@ -22,7 +22,8 @@ déclarées échoue, et une déclaration qui ne sert plus se retire.
 
 Le balayage construit une carrière par statut et par génération, partie à
 soixante-dix ans, puis la décline à chaque âge de départ : l'âge d'ouverture
-et la durée requise ne dépendent pas des lignes au-delà du départ.
+et la durée requise ne dépendent pas des lignes au-delà du départ. Une seule
+en dépend, dont la carrière se bâtit à chaque départ (``SERVICES_APRES_L_AGE``).
 """
 
 from __future__ import annotations
@@ -38,6 +39,12 @@ from retraite_notionnelle import pont
 GENERATIONS = range(1920, 2006)
 #: Les âges de départ balayés, en années pleines.
 AGES_DE_DEPART = range(50, 71)
+#: Le statut dont les services s'achèvent après l'âge qu'ils ouvrent, trente,
+#: puis trente-deux ans pour l'égoutier. La durée requise est celle du mois où
+#: ils sont faits (fiche ``services_des_emplois_classes``), et la carrière
+#: portée à un départ garde entière l'année de ce départ, qui les achèverait
+#: trop tôt.
+SERVICES_APRES_L_AGE = {"fonctionnaire_territorial_hospitalier_super_actif"}
 
 #: (régime, paramètre) : premières et dernières années de départ où la règle
 #: d'une génération peut basculer, et le texte qui le veut ; plusieurs plages
@@ -319,7 +326,7 @@ def releve():
     un régime ouvert. Le portage lit chaque règle, en une demande
     (``pont.droit``) : la carrière partie à soixante-dix ans, qu'il bâtit
     une fois, portée à chaque âge de départ (``pont.CarriereSimple``,
-    ``depart``)."""
+    ``depart``), hors de ``SERVICES_APRES_L_AGE``."""
     simulateur = Simulateur()
     affiliations = simulateur.affiliations
     # (régime, statut, génération) -> [(âge de départ, année, âge, durée)]
@@ -331,7 +338,10 @@ def releve():
             options = {"annee_naissance": generation, "sexe": "H", "affiliation": statut,
                        "age_debut": 22, "age_liquidation": 70}
             for age_depart in AGES_DE_DEPART:
-                carriere = pont.CarriereSimple(options, depart=age_depart)
+                carriere = (
+                    pont.CarriereSimple({**options, "age_liquidation": age_depart})
+                    if statut in SERVICES_APRES_L_AGE
+                    else pont.CarriereSimple(options, depart=age_depart))
                 # Né en janvier, parti au mois qui suit son anniversaire.
                 annee = generation + age_depart
                 jour = f"{annee:04d}-02-01"

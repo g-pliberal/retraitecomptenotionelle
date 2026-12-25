@@ -485,6 +485,13 @@ naissance. Pour le reste :
 - **les bonifications de services ne sont pas servies du tout**, si bien que le
   plafond de vingt trimestres de 2023 n'a rien à plafonner.
 
+*Au 25 décembre 2026*, ces deux dernières lignes ne valent plus. Les dix-sept ans
+de services actifs sont opposés, avec la durée d'avant pour qui l'a atteinte plus
+tôt, et les services super-actifs y comptent (fiche `services_des_emplois_classes`).
+Et le cinquième des militaires, des policiers, des surveillants et des contrôleurs
+aériens est servi, dans la limite de vingt trimestres ; la moitié du temps des
+égoutiers ne l'est pas.
+
 ### Une bascule qui n'en est pas une, et qu'il faut dire quand même
 
 La réforme de 2023 a réécrit le départ de la catégorie active en termes

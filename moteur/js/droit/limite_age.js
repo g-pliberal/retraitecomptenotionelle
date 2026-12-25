@@ -29,7 +29,7 @@
  */
 
 import { DateMois } from "../calendrier.js";
-import { AnneeCarriere, dureeServie } from "../carriere.js";
+import { AnneeCarriere, dureeServie, finDeLaTranche } from "../carriere.js";
 import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import { regimesInterpenetres } from "./coordonner.js";
@@ -513,9 +513,6 @@ function jusquALaLimite(moteur, carriere, depuis, classe, nomDeLaLimite, jour, l
   return recul(nom, ficheDuRecul, version.id, depuis / MOIS_PAR_AN, cible / MOIS_PAR_AN, true);
 }
 
-/** Le mois qui suit cette tranche de services. */
-const finDe = ({ annee, debut, mois: servis }) => new DateMois(annee, debut).plusMois(servis);
-
 /**
  * Les groupes d'emplois à limite d'âge de la carrière (`groupeDe`), dans l'ordre
  * où finissent leurs services ; aucun d'une carrière sans départ.
@@ -534,7 +531,7 @@ function groupesALimite(moteur, carriere) {
         { affiliation: tranche.statut, annee: tranche.annee });
       if (emploi !== null) {
         const groupe = groupeDe(emploi[0]);
-        fins.set(groupe, Math.max(fins.get(groupe) ?? 0, finDe(tranche).rang));
+        fins.set(groupe, Math.max(fins.get(groupe) ?? 0, finDeLaTranche(tranche).rang));
       }
     }
   }
@@ -584,7 +581,7 @@ function dernierEmploi(moteur, carriere, groupe) {
   }
   const [limite, version, jourLimite] = lue;
   const atteinte = carriere.dateDeLAge(limite / MOIS_PAR_AN);
-  const cessation = finDe(derniere);
+  const cessation = finDeLaTranche(derniere);
   return {
     services,
     derniere,
@@ -659,6 +656,37 @@ export function ouvertureALaLimite(moteur, carriere, regime) {
   const emploi = emploiALaLimite(moteur, carriere);
   return emploi !== null && regimesDeLEmploi(moteur, carriere, emploi).has(regime)
     ? emploi.limite / MOIS_PAR_AN : null;
+}
+
+/**
+ * Le grade que l'agent détient en quittant ce régime : sa limite d'âge en années,
+ * qu'il l'atteigne en service ou non, et `corps` : « classe » quand l'emploi est de
+ * la catégorie active, « quitte » quand un emploi sédentaire a suivi l'emploi classé
+ * d'un autre corps, « garde » quand rien ne dit qu'il en ait changé. Le même corps se
+ * présume dans la même caisse, l'État ou la CNRACL, hors la police, la surveillance
+ * pénitentiaire et le contrôle aérien, qui n'ont pas d'emploi sédentaire. `null` au
+ * militaire et à qui n'a pas servi dans ce régime.
+ */
+export function gradeDetenu(moteur, carriere, regime) {
+  const emploi = dernierEmploi(moteur, carriere, FICHE_DE_LA_LIMITE);
+  if (emploi === null || militaire(emploi.classe)
+      || !regimesDeLEmploi(moteur, carriere, emploi).has(regime)) {
+    return null;
+  }
+  const limite = emploi.limite / MOIS_PAR_AN;
+  if (emploi.classe !== SEDENTAIRE) {
+    return { limite, corps: "classe" };
+  }
+  const classe = emploi.services.findLast((tranche) => {
+    const [, sienne] = emploiDeLaLigne(moteur, carriere, tranche);
+    return sienne !== SEDENTAIRE && !militaire(sienne);
+  });
+  const caisse = (ligne) => regimesDeLaLigne(moteur, carriere, ligne)
+    .find((code) => REGIMES_RADIES.has(code));
+  const quitte = classe !== undefined
+    && (emploiDeLaLigne(moteur, carriere, classe)[1] !== ACTIVE
+      || caisse(classe) !== caisse(emploi.derniere));
+  return { limite, corps: quitte ? "quitte" : "garde" };
 }
 
 /**

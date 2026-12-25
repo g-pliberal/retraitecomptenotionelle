@@ -14,14 +14,18 @@
  */
 
 import { premierJanvier } from "../axes.js";
-import { DateMois, MOIS_PAR_AN, enMois, trimestresCivils } from "../calendrier.js";
-import { AnneeCarriere, chomageComplementaires } from "../carriere.js";
+import {
+  DateMois, MOIS_PAR_AN, enMois, premierMoisDepuis, trimestresCivils,
+} from "../calendrier.js";
+import {
+  AnneeCarriere, chomageComplementaires, finDeLaTranche, moisDeLaDuree, suitesDeService,
+} from "../carriere.js";
 import { DUREES_AVANT_LE_DECRET } from "../regimes.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_LEUR_BASE, ageDuTauxPleinDeLaPension,
-  ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
+  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_DATE_D_EFFET, SANS_LEUR_BASE,
+  ageDuTauxPleinDeLaPension, ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
 } from "./commun.js";
 import * as compter from "./compter.js";
 import * as coordonner from "./coordonner.js";
@@ -29,6 +33,8 @@ import { borneCarriere, REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as etranger from "./etranger.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
+
+export { SANS_DATE_D_EFFET };
 
 /** La version du schéma de l'étape. */
 export const SCHEMA_VERSION = 1;
@@ -63,6 +69,7 @@ export const TRIMESTRES_DECOTE_MILITAIRE = 10;
 const SURCOTE_EMPLOIS_CLASSES = {
   active: [1966 + 8 / 12, 5.0],
   super_active: [1971 + 8 / 12, 10.0],
+  egoutier: [1971 + 8 / 12, 10.0],
   icna: [1971 + 8 / 12, 10.0],
 };
 
@@ -90,11 +97,7 @@ export const MOTIF_ENFANT_INVALIDE = "enfant_invalide";
  * Les régimes dont les années comptent aux quinze ans de services du parent :
  * les trois du code des pensions, et les pensions civiles d'avant 1948.
  */
-const REGIMES_DES_SERVICES_DES_PARENTS = new Set(
-  [...REGIMES_CODE_DES_PENSIONS, "pensions_civiles_1853"]);
-
-/** La date d'effet à laquelle se lit la fiche d'une carrière sans départ. */
-export const SANS_DATE_D_EFFET = "9999-12-01";
+const REGIMES_DES_SERVICES_DES_PARENTS = [...REGIMES_CODE_DES_PENSIONS, "pensions_civiles_1853"];
 
 /** Ce que l'étape « ouvrir le droit » dit d'une demande. */
 export class Ouverture {
@@ -611,7 +614,7 @@ export function dureeRequiseAvantSoixanteAns(moteur, periode, carriere, derogati
   if (militaire !== null) {
     age = militaire.ageOuverture;
   } else if (derogation !== null) {
-    age = derogation.ageOuverture;
+    return dureeDeLEmploiClasse(moteur, periode, carriere);
   } else if (REGIMES_CODE_DES_PENSIONS.has(periode.regime)) {
     // Le fonctionnaire dont la carrière longue ou la limite d'âge ouvre le
     // droit avant soixante ans, sans l'âge anticipé ni minoré de la catégorie
@@ -628,15 +631,39 @@ export function dureeRequiseAvantSoixanteAns(moteur, periode, carriere, derogati
   }
   // Le mois où l'âge est atteint, que la loi compare à ses dates (voir
   // `ouvrir.py`).
-  let ouverture = carriere.moisDeLAnniversaire(age);
-  if (carriere.age_liquidation !== null && carriere.age_liquidation !== undefined) {
-    ouverture = DateMois.depuisRang(Math.min(
-      ouverture.rang, carriere.dateLiquidation.rang));
-  }
+  const ouverture = DateMois.depuisRang(Math.min(
+    carriere.moisDeLAnniversaire(age).rang, rangDuDepart(carriere)));
   if ((militaire !== null || duC) && ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang) {
     return moteur.dureesRequisesAvantSoixanteAns.depuis2023(ouverture);
   }
   return dureeDeLAnnee(moteur, periode, ouverture.annee);
+}
+
+/** Le rang du mois du départ, infini pour une carrière sans départ. */
+function rangDuDepart(carriere) {
+  return carriere.age_liquidation === null || carriere.age_liquidation === undefined
+    ? Infinity : carriere.dateLiquidation.rang;
+}
+
+/**
+ * La durée de l'emploi classé né avant les marches de 2023, « celle applicable avant »
+ * elles (loi n° 2023-270, article 10, XXIV, B) : la durée de « l'année à compter de
+ * laquelle la liquidation peut intervenir » (L. 13, III), au titre de cet emploi
+ * (`moisDeLaDerogation`) ou de la carrière longue, ou, à soixante ans ou plus, celle de
+ * sa génération.
+ *
+ * @returns {[number, number|null] | null}
+ */
+function dureeDeLEmploiClasse(moteur, periode, carriere) {
+  const ouverture = DateMois.depuisRang(Math.min(
+    moisDeLaDerogation(moteur, periode, carriere, 1).rang,
+    rangDeLaCarriereLongue(moteur, periode, carriere)));
+  if (ouverture.rang < carriere.moisDeLAnniversaire(AGE_DUREE_A_L_OUVERTURE).rang) {
+    return dureeDeLAnnee(moteur, periode, ouverture.annee);
+  }
+  const reforme = compter.debutDesServicesClasses(moteur, dateDEffet(carriere));
+  return moteur.dureesRequises.deLaPension(dateDEffet(
+    reforme === null ? carriere : carriere.liquideeAu(reforme.plusMois(-1))), carriere.generation);
 }
 
 /**
@@ -694,138 +721,212 @@ export function dureeDeLAnnee(moteur, periode, annee) {
 
 /**
  * L'âge où la carrière longue ouvre le droit de ce fonctionnaire, s'il l'ouvre
- * au plus tard à la liquidation ; `null` sinon. La condition de durée est
- * celle de la génération (D. 16-1 du code des pensions) : pendant qu'on la
- * lit, `dureeRequise` ne rend pas la durée que ce droit fait opposer ensuite.
+ * au plus tard à la liquidation ; `null` sinon.
  */
 export function ouvertureCarriereLongue(moteur, periode, carriere) {
-  if (moteur.ouvertureCarriereLongueEnCours
-      || carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
+  if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
     return null;
   }
-  moteur.ouvertureCarriereLongueEnCours = true;
-  let age;
-  try {
-    age = ageCarriereLongue(moteur, carriere, [[periode.regime, periode]]);
-  } finally {
-    moteur.ouvertureCarriereLongueEnCours = false;
-  }
-  if (age === null || age === undefined || age > carriere.age_liquidation + 1e-9) {
-    return null;
-  }
-  return age;
+  const age = ageCarriereLongue(moteur, carriere, [[periode.regime, periode]]);
+  return age === null || age > carriere.age_liquidation + 1e-9 ? null : age;
 }
 
 /**
- * Le classement que la carrière a exercé le plus longtemps.
- *
- * La règle est celle du code : quand plusieurs emplois classés se succèdent,
- * « la catégorie applicable pour bénéficier de l'âge de départ minoré est
- * celle associée à l'emploi que le fonctionnaire a occupé le plus longtemps »
- * (L. 24, I, 1°). À égalité, le classement le plus favorable l'emporte,
- * parce que la durée qu'il exige est la plus longue.
+ * La durée que la carrière longue demande dans ces régimes, la plus longue : au
+ * fonctionnaire, celle de sa génération, « applicable l'année où l'assuré atteint l'âge de
+ * soixante ans » (D. 16-1 du code des pensions, puis L. 161-17-3 du code de la sécurité
+ * sociale), quand même son emploi classé ou ses enfants lui en font opposer une autre.
  */
-export function statutDominant(moteur, carriere, classements) {
-  const durees = new Map();
-  const borne = borneCarriere(carriere);
-  for (const [statut, classement] of Object.entries(classements)) {
-    const duree = carriere.dureeDeService([statut], borne);
-    if (duree > 0) {
-      durees.set(classement, (durees.get(classement) ?? 0) + duree);
-    }
-  }
-  if (durees.size === 0) {
-    return null;
-  }
-  let meilleur = null;
-  let reference = [-1, 0];
-  for (const cle of [...durees.keys()].sort()) {
-    const rang = [durees.get(cle),
-      (cle === "super_active" || cle === "officier") ? 1 : 0];
-    if (rang[0] > reference[0] || (rang[0] === reference[0] && rang[1] > reference[1])) {
-      meilleur = cle;
-      reference = rang;
-    }
-  }
-  return meilleur;
+function dureeDeLaCarriereLongue(moteur, carriere, periodes) {
+  return Math.max(...periodes.map(([, periode]) => (
+    REGIMES_CODE_DES_PENSIONS.has(periode.regime)
+      ? moteur.dureesRequises.deLaPension(dateDEffet(carriere), carriere.generation)
+      : dureeRequise(moteur, periode, carriere))[0])) || 160;
 }
 
 /**
- * L'âge anticipé que le classement de l'emploi ouvre, ou null.
- *
- * Quatre conditions, et la fiche en porte une : le régime doit servir la
- * catégorie active — l'avoir dans ses `avantages_non_contributifs` —, le
- * statut déclaré doit être classé, le régime doit être l'un de ceux que ce
- * statut route (cf. `regimesRoutes`), et la carrière doit porter la durée de
- * services classés que l'article L. 24 exige. Sans elle, l'assuré reste au
- * droit commun : la faculté « est ouverte à la condition que le fonctionnaire
- * puisse se prévaloir, au total, d'au moins dix-sept ans de services […] dits
- * services actifs ».
+ * Le rang du mois où la carrière longue a ouvert le droit de ce fonctionnaire, infini si elle
+ * ne l'ouvre pas à son départ. Les portes qui valent alors n'ont rien ouvert avant leur
+ * premier mois ; celles d'avant l'ont pu, lues à sa veille.
+ */
+function rangDeLaCarriereLongue(moteur, periode, carriere) {
+  const age = ouvertureCarriereLongue(moteur, periode, carriere);
+  if (age === null) {
+    return Infinity;
+  }
+  const lu = carriere.moisDeLAnniversaire(age).rang;
+  const depuis = moteur.carriereLongue.portesDepuis(carriere);
+  return lu >= depuis ? lu : Math.min(depuis, rangDeLaCarriereLongue(
+    moteur, periode, carriere.liquideeAu(DateMois.depuisRang(depuis - 1))));
+}
+
+/** La catégorie militaire que la carrière a servie le plus longtemps, l'officier à égalité. */
+function categorieMilitaire(moteur, carriere) {
+  let categorie = null;
+  let laPlusLongue = 0;
+  for (const [statut, sienne] of Object.entries(moteur.affiliations.categoriesMilitaires)) {
+    const duree = carriere.dureeDeService([statut], borneCarriere(carriere));
+    if (duree > laPlusLongue || (duree > 0 && duree === laPlusLongue && sienne === "officier")) {
+      categorie = sienne;
+      laPlusLongue = duree;
+    }
+  }
+  return categorie;
+}
+
+/**
+ * L'âge que les emplois classés ouvrent à la pension de ce régime, et ce que leur
+ * classement déplace avec lui ; null sans la durée de services qu'il demande.
  */
 export function derogationActive(moteur, periode, carriere) {
-  if (!periode.avantages_non_contributifs.includes("categorie_active")) {
-    return null;
-  }
-  const classements = moteur.affiliations.classementsActifs;
-  const classement = statutDominant(moteur, carriere, classements);
-  if (classement === null) {
-    return null;
-  }
-  const derogation = moteur.agesCategorieActive.derogation(
-    classement, carriere.generation,
-  );
-  if (derogation === null) {
-    return null;
-  }
-  const statuts = Object.keys(classements)
-    .filter((code) => classements[code] === classement);
-  if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)) {
-    return null;
-  }
-  const borne = borneCarriere(carriere);
-  let comptes = statuts;
-  if (classement === CLASSEMENT_ICNA) {
-    if (!icnaALaRadiation(moteur, periode, carriere, statuts, borne)) {
-      return null;
-    }
-    comptes = Object.keys(classements);
-  }
-  const servies = carriere.dureeDeService(comptes, borne);
-  if (servies + 1e-9 < compter.servicesActifsRequis(
-    moteur, carriere, classement, comptes, derogation.servicesRequis)) {
-    return null;
-  }
+  return derogationDuJour(moteur, periode, carriere, dateDEffet(carriere));
+}
+
+/** La même, la fiche `services_des_emplois_classes` lue à ce jour. */
+function derogationDuJour(moteur, periode, carriere, effet) {
+  const [derogation = null] = derogations(moteur, periode, carriere, effet);
   return derogation;
 }
 
 /**
- * Le classement de l'ingénieur du contrôle de la navigation aérienne, dont
- * l'âge minoré demande « quinze années de services actifs » (loi n° 89-1007,
- * article 4), de tout emploi classé, et non les seules années du corps.
+ * Les âges que ces emplois ouvrent, chacun avec le mois où en sont faits les services,
+ * `acquise` : l'âge minoré d'abord (`agesMinores`), puis l'âge anticipé, à dix-sept ans de
+ * services « accomplis indifféremment » dans tout emploi que la pension compte pour
+ * actif, les super-actifs compris (L. 24, I, 1° du code des pensions) : le policier parti
+ * après vingt-deux ans l'a.
+ *
+ * Le régime doit servir la catégorie active — l'avoir dans ses
+ * `avantages_non_contributifs` —, et la carrière tenir des emplois qu'il classe
+ * (`compter.statutsActifs`) : la SNCF a ses agents de conduite, à qui la catégorie
+ * active de la fonction publique ne dit rien.
+ *
+ * `durees` : l'année dont valent les durées de services, au plus tard, et non celle où l'agent
+ * les atteint ; `ages` : l'âge jusqu'où rester dans son corps, par classement, quand ce n'est
+ * pas l'âge minoré de sa génération.
  */
-const CLASSEMENT_ICNA = "icna";
-
-/** La fiche de l'âge minoré de l'ICNA, lue à la date d'effet de la pension. */
-export const FICHE_DE_L_AGE_MINORE_ICNA = "age_minore_icna";
+function* derogations(moteur, periode, carriere, effet, { durees = Infinity, ages = {} } = {}) {
+  const classements = moteur.affiliations.classementsActifs;
+  if (!periode.avantages_non_contributifs.includes("categorie_active")
+      || !carriere.lignes.some((ligne) => ligne.affiliation in classements)) {
+    return;
+  }
+  const regles = { ...compter.reglesDesServicesClasses(moteur, effet), durees, ages };
+  // La règle est celle de la pension unique, que sert le régime quitté.
+  const pension = coordonner.servicesDeLaPension(moteur, periode.regime, carriere);
+  const actifs = compter.statutsActifs(moteur, regles, pension.cle);
+  yield* agesMinores(moteur, carriere, actifs, pension, regles);
+  const anticipe = ageDuClassement(moteur, carriere, actifs.map((statut) => classements[statut])
+    .find((classement) => !(classement in regles.age_minore)), actifs, regles);
+  if (anticipe !== null) {
+    yield anticipe;
+  }
+}
 
 /**
- * Jusqu'au 31 août 2023, l'âge minoré ne va qu'aux ICNA qui l'ont atteint « à
- * la date de radiation des cadres » (loi n° 89-1007, article 4) : la dernière
- * année des services du régime est servie dans le corps. Depuis le 1er
- * septembre, L. 24, I, 1° l'ouvre aussi à « l'ancien ingénieur ». La version
- * de la fiche le dit (`en_fonction`).
+ * Le mois où le droit de l'emploi classé s'est ouvert, l'âge atteint et les services faits
+ * pour l'un des âges qu'il lui ouvre, ou, s'ils viennent d'abord, l'âge légal, la limite
+ * d'âge et le départ. `apres` compte les mois qui suivent le dernier mois de services : 0,
+ * ses conditions sont réunies ; 1, il peut être radié des cadres, et sa pension liquidée.
+ * La version en vigueur de la fiche des services classés n'ouvre aucun droit avant son
+ * premier mois ; celle d'avant a pu en ouvrir un, l'âge anticipé de l'ancien policier.
  */
-function icnaALaRadiation(moteur, periode, carriere, statuts, borne) {
-  const version = moteur.fichesDatees.version(
-    FICHE_DE_L_AGE_MINORE_ICNA, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
-  if (version === null || !version.parametres.en_fonction) {
-    return true;
+function moisDeLaDerogation(moteur, periode, carriere, apres = 0) {
+  const ouvertures = (liquidee) => [
+    ...derogations(moteur, periode, liquidee, dateDEffet(liquidee)),
+  ].map(({ ageOuverture: age, acquise }) => Math.max(
+    carriere.moisDeLAnniversaire(age).rang, acquise.rang + apres));
+  const commun = carriere.moisDeLAnniversaire(Math.min(
+    ageOuvertureCommun(moteur, periode, carriere),
+    ageDeLaLimite(moteur, periode, carriere) ?? Infinity)).rang;
+  const depart = rangDuDepart(carriere);
+  const reforme = compter.debutDesServicesClasses(moteur, dateDEffet(carriere))?.rang ?? -Infinity;
+  const lue = Math.min(...ouvertures(carriere));
+  return DateMois.depuisRang(lue >= reforme ? Math.min(lue, commun, depart)
+    : Math.min(reforme, commun, depart, ...ouvertures(
+      carriere.liquideeAu(DateMois.depuisRang(reforme - 1)))));
+}
+
+/** L'âge de ce classement, si `statuts` font la durée de services qu'il exige ; sinon null. */
+function ageDuClassement(moteur, carriere, classement, statuts, { durees }) {
+  const derogation = moteur.agesCategorieActive.derogation(classement, carriere.generation);
+  const acquise = derogation === null ? null : carriere.dateDeService(statuts,
+    compter.servicesActifsRequis(moteur, carriere, classement, statuts,
+      derogation.servicesRequis, durees), borneCarriere(carriere));
+  return acquise === null ? null : { ...derogation, acquise };
+}
+
+/**
+ * L'âge minoré du policier, du surveillant pénitentiaire, de l'égoutier et de l'ingénieur
+ * du contrôle aérien, pour chacun de leurs emplois qui y a droit.
+ *
+ * Jusqu'en août 2023, c'est l'âge d'un corps (`en_fonction`) : il ne va qu'à
+ * l'agent dont ce corps est le dernier service public, sur les services qu'il y a
+ * faits. Depuis, il va aussi à « l'ancien fonctionnaire », sur les années d'un seul
+ * de ses emplois ou, « cumulées », sur celles de tous, la durée étant alors « celle
+ * associée à l'emploi que le fonctionnaire a occupé le plus longtemps ».
+ * L'ingénieur du contrôle aérien y compte tous ses services actifs.
+ */
+function* agesMinores(moteur, carriere, actifs, pension, regles) {
+  const classements = moteur.affiliations.classementsActifs;
+  const { en_fonction: enFonction, age_minore: minores } = regles;
+  const exerces = new Set(carriere.lignes.flatMap((ligne) => [
+    ligne.affiliation, ...ligne.mois_des_statuts.map(([statut]) => statut)]));
+  const durees = new Map(actifs
+    .filter((statut) => exerces.has(statut) && classements[statut] in minores)
+    .map((statut) => [statut, carriere.dureeDeService([statut], borneCarriere(carriere))]));
+  const servis = [...durees.keys()].filter((statut) => durees.get(statut) > 0);
+  const cumules = servis.filter(
+    (statut) => minores[classements[statut]].services === "super_actifs");
+  const laPlusLongue = Math.max(...cumules.map((statut) => durees.get(statut)));
+  // Les services sur lesquels se juge la durée de chaque emploi.
+  const comptes = (statut) => ({
+    du_corps: [statut],
+    super_actifs: durees.get(statut) === laPlusLongue ? cumules : [statut],
+    actifs,
+  })[minores[classements[statut]].services];
+  // Le contrôleur aérien en dernier : sa décote s'annule deux ans plus tard (L. 14 bis, 6°).
+  const emplois = enFonction
+    ? servis.filter((statut) => statut === pension.services.at(-1)?.statut)
+    : [...cumules, ...servis.filter((statut) => !cumules.includes(statut))];
+  for (const emploi of emplois) {
+    const derogation = ageDuClassement(
+      moteur, carriere, classements[emploi], comptes(emploi), regles);
+    const acquise = derogation === null ? null
+      : acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes(emploi), pension, regles);
+    if (acquise !== null) {
+      yield { ...derogation, acquise };
+    }
   }
-  const duRegime = moteur.affiliations.codes.filter(
-    (code) => coordonner.regimesRoutes(moteur, [code]).has(periode.regime));
-  const publiques = carriere.bornesDeService(duRegime, borne);
-  const dansLeCorps = carriere.bornesDeService(statuts, borne);
-  return publiques !== null && dansLeCorps !== null && dansLeCorps[1] >= publiques[1];
+}
+
+/**
+ * Le mois où l'âge minoré a tous ses services, ou null, de ce qu'il demande de plus que sa
+ * durée : tant qu'il est celui d'un corps, de l'avoir en le quittant, ou d'y servir jusqu'à
+ * son départ ; et, de l'égoutier, une part de sa durée faite de suite, la dernière alors, et
+ * une durée de tous ses services publics (`part_de_suite` et `services_effectifs`).
+ */
+function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension, regles) {
+  const { en_fonction: enFonction, age_minore: minores, durees, ages } = regles;
+  const { services, regimes } = pension;
+  const { classement, servicesRequis, acquise } = derogation;
+  if (enFonction && finDeLaTranche(services.at(-1)).rang < Math.min(carriere.dateDeLAge(
+    ages[classement] ?? derogation.ageOuverture).rang, rangDuDepart(carriere))) {
+    return null;
+  }
+  const { part_de_suite: part, services_effectifs: enTout } = minores[classement];
+  if (part === undefined) {
+    return acquise;
+  }
+  const suites = suitesDeService(services.filter(({ statut }) => comptes.includes(statut)));
+  const requis = compter.servicesActifsRequis(
+    moteur, carriere, classement, comptes, servicesRequis, durees);
+  const deSuite = (enFonction ? suites.slice(-1) : suites)
+    .map((suite) => moisDeLaDuree(suite, part * requis)).find((mois) => mois !== null);
+  const deTous = moisDeLaDuree(services, compter.servicesActifsRequis(
+    moteur, carriere, enTout, coordonner.statutsRoutesVers(moteur, [...regimes]),
+    moteur.dureesServicesActifs.dureeDeBase(enTout), durees));
+  return deSuite === undefined || deTous === null ? null
+    : DateMois.depuisRang(Math.max(acquise.rang, deSuite.rang, deTous.rang));
 }
 
 /**
@@ -863,7 +964,7 @@ export function droitMilitaire(moteur, periode, carriere) {
     return null;
   }
   const categories = moteur.affiliations.categoriesMilitaires;
-  const categorie = statutDominant(moteur, carriere, categories);
+  const categorie = categorieMilitaire(moteur, carriere);
   if (categorie === null) {
     return null;
   }
@@ -1069,8 +1170,7 @@ export function departParentTroisEnfants(moteur, periode, carriere) {
   if (droitMilitaire(moteur, periode, carriere) !== null) {
     return null;
   }
-  const statuts = moteur.affiliations.codes.filter((code) => [...coordonner.regimesRoutes(
-    moteur, [code])].some((regime) => REGIMES_DES_SERVICES_DES_PARENTS.has(regime)));
+  const statuts = coordonner.statutsRoutesVers(moteur, REGIMES_DES_SERVICES_DES_PARENTS);
   const services = carriere.dateDeService(statuts, Number(parametres.services_requis_annees));
   if (services === null) {
     return null;
@@ -1106,15 +1206,11 @@ export function departParentTroisEnfants(moteur, periode, carriere) {
       motif: MOTIF_TROIS_ENFANTS, version: version.id, fiabilite,
     };
   }
-  const ages = parametres.ages_de_l_annee_retenue;
-  const classement = classementDesParents(moteur, periode, carriere);
-  if (!(classement in ages)) {
-    throw new Error(`${FICHE_PARENTS_DE_TROIS_ENFANTS}.${version.id} : `
-      + `aucun âge pour le classement ${JSON.stringify(classement)}`);
-  }
   return {
     ageOuverture: age,
-    anneeDesParametres: carriere.annee_naissance + Number(ages[classement]),
+    anneeDesParametres: carriere.annee_naissance + ageDesParents(
+      parametres.ages_de_l_annee_retenue,
+      derogationDuJour(moteur, periode, carriere, String(parametres.ancien_calcul_au))),
     ancienCalcul: false,
     motif: MOTIF_TROIS_ENFANTS,
     version: version.id,
@@ -1171,34 +1267,46 @@ function enfantInvalideReuni(carriere, parametres, services, dateEffet) {
  * L'ancien calcul que le IV de l'article 44 de la loi du 9 novembre 2010 garde :
  * à la pension qui prend effet au plus tard à `ancien_calcul_jusqu_a`, demandée
  * avant 2011 par présomption (1°) ; à qui était, à `ancien_calcul_au`, à moins de
- * `ancien_calcul_a_moins_de` années de son âge d'ouverture d'avant la loi (2°).
+ * `ancien_calcul_a_moins_de` années de son âge d'ouverture d'avant la loi (2°) : celui
+ * que lui ouvraient ses services faits ce jour-là, ou celui que l'emploi classé qu'il tenait
+ * lui ouvre à sa liquidation, la règle des services classés, leurs durées et leurs âges
+ * restant ceux de ce jour, et l'âge minoré à qui tient l'emploi.
  */
 function ancienCalculDesParents(moteur, periode, carriere, parametres, dateEffet) {
   const jusquA = parametres.ancien_calcul_jusqu_a ?? null;
   if (jusquA !== null && dateEffet !== null && dateEffet <= jusquA) {
     return true;
   }
-  const ages = parametres.ages_avant_la_loi;
-  const classement = classementDesParents(moteur, periode, carriere);
-  if (!(classement in ages)) {
-    throw new Error(`${FICHE_PARENTS_DE_TROIS_ENFANTS} : aucun âge d'avant la loi `
-      + `pour le classement ${JSON.stringify(classement)}`);
-  }
-  const au = Number(String(parametres.ancien_calcul_au).slice(0, 4));
-  return carriere.annee_naissance + Number(ages[classement])
-    - Number(parametres.ancien_calcul_a_moins_de) < au;
+  const jour = String(parametres.ancien_calcul_au);
+  const annee = Number(jour.slice(0, 4));
+  const mois = premierMoisDepuis(jour);
+  const veille = mois.plusMois(-1);
+  const { services } = coordonner.servicesDeLaPension(moteur, periode.regime, carriere);
+  const { age_minore: minores } = compter.reglesDesServicesClasses(moteur, jour);
+  const emploiTenu = ({ rang }) => moteur.affiliations.classementsActifs[services.find(
+    (tranche) => new DateMois(tranche.annee, tranche.debut).rang <= rang
+      && finDeLaTranche(tranche).rang > rang)?.statut];
+  const alors = { durees: annee, ages: parametres.ages_avant_la_loi };
+  const ouverts = (vue, tenu) => [...derogations(moteur, periode, vue, jour, alors)]
+    .filter(({ classement }) => classement === tenu || !(classement in minores));
+  const tenu = emploiTenu(mois);
+  const avantLaLoi = Math.min(...[
+    null,
+    ...ouverts(carriere.liquideeAu(veille), emploiTenu(veille)),
+    ...(tenu === undefined ? [] : ouverts(carriere, tenu)),
+  ].map((derogation) => ageDesParents(parametres.ages_avant_la_loi, derogation)));
+  return carriere.annee_naissance + avantLaLoi - Number(parametres.ancien_calcul_a_moins_de)
+    < annee;
 }
 
-/**
- * Le classement dont la fiche des parents lit les âges : `sedentaire`, ou celui
- * de la catégorie active que l'agent remplit à sa liquidation.
- */
-export function classementDesParents(moteur, periode, carriere) {
-  if (derogationActive(moteur, periode, carriere) === null) {
-    return "sedentaire";
+/** L'âge que la fiche des parents donne au classement de cet emploi, `sedentaire` sans lui. */
+function ageDesParents(ages, derogation) {
+  const classement = derogation?.classement ?? "sedentaire";
+  if (!(classement in ages)) {
+    throw new Error(`${FICHE_PARENTS_DE_TROIS_ENFANTS} : `
+      + `aucun âge pour le classement ${JSON.stringify(classement)}`);
   }
-  return statutDominant(moteur, carriere, moteur.affiliations.classementsActifs)
-    ?? "sedentaire";
+  return Number(ages[classement]);
 }
 
 /**
@@ -1750,20 +1858,18 @@ function ageDesMeresDe1964(moteur, periode, carriere, derogation) {
  * pas (loi n° 48-1450, art. 8, I, 1° et 5°, et 11, I) ; l'article 8 ne nomme pas
  * les ouvriers de l'État.
  */
-const REGIMES_DES_SERVICES_DE_1948 = new Set(
-  ["fonction_publique_etat", "cnracl", "pensions_civiles_1853"]);
+const REGIMES_DES_SERVICES_DE_1948 = [
+  "fonction_publique_etat", "cnracl", "pensions_civiles_1853"];
 
 /** Les années de services de {@link REGIMES_DES_SERVICES_DE_1948}. */
 export function servicesDuDroitDe1948(moteur, carriere) {
-  const statuts = moteur.affiliations.codes.filter((code) => [...coordonner.regimesRoutes(
-    moteur, [code])].some((regime) => REGIMES_DES_SERVICES_DE_1948.has(regime)));
+  const statuts = coordonner.statutsRoutesVers(moteur, REGIMES_DES_SERVICES_DE_1948);
   return carriere.dureeDeService(statuts, borneCarriere(carriere));
 }
 
 /** Les statuts que le régime route, et les années servies dans ceux-ci. */
 export function servicesDansLeRegime(moteur, periode, carriere) {
-  const statuts = moteur.affiliations.codes
-    .filter((code) => coordonner.regimesRoutes(moteur, [code]).has(periode.regime));
+  const statuts = coordonner.statutsRoutesVers(moteur, [periode.regime]);
   return { statuts, servies: carriere.dureeDeService(statuts, borneCarriere(carriere)) };
 }
 
@@ -1941,8 +2047,7 @@ export function ageSurcote(moteur, periode, carriere) {
   if (derogation === null) {
     return commun;
   }
-  const classement = statutDominant(moteur, carriere, moteur.affiliations.classementsActifs);
-  const marche = SURCOTE_EMPLOIS_CLASSES[classement ?? ""];
+  const marche = SURCOTE_EMPLOIS_CLASSES[derogation.classement];
   if (marche === undefined) {
     return commun;
   }
@@ -2104,9 +2209,7 @@ export function ageCarriereLongue(moteur, carriere, annuites) {
   if (annuites.length === 0) {
     return null;
   }
-  const requis = Math.max(
-    ...annuites.map(([, periode]) => dureeRequise(moteur, periode, carriere)[0]),
-  ) || 160;
+  const requis = dureeDeLaCarriereLongue(moteur, carriere, annuites);
   const anneeLiquidation = carriere.anneeLiquidation;
   let cotises = carriere.trimestresCumules(carriere.lignes.filter(
     (ligne) => ligneCotisee(moteur, carriere, ligne) && ligne.annee <= anneeLiquidation,
@@ -2140,8 +2243,7 @@ export function carriereLongueAcquise(moteur, carriere, periodes) {
   if (periodes.length === 0) {
     return null;
   }
-  const requis = Math.max(...periodes.map(
-    ([, periode]) => dureeRequise(moteur, periode, carriere)[0])) || 160;
+  const requis = dureeDeLaCarriereLongue(moteur, carriere, periodes);
   const anneeLiquidation = carriere.anneeLiquidation;
   let cotises = carriere.trimestresCumules(carriere.lignes.filter(
     (ligne) => ligneCotisee(moteur, carriere, ligne) && ligne.annee <= anneeLiquidation));
@@ -2599,29 +2701,52 @@ export function indemnisationBornee(moteur, carriere) {
  *
  * L'agent public radié des cadres par limite d'âge a celui de cette limite,
  * même sans les services actifs qui abaissent l'autre, là où sa fiche le dit
- * (`laLimiteAnnuleLaDecote` ; L. 14 bis, 4°).
+ * (`titresDeLaDecote` ; L. 14 bis, 4°). Jusqu'en août 2023, et depuis pour les plus âgés,
+ * c'est à la limite du grade détenu que la décote s'annule, atteinte ou non
+ * (`limite_du_grade`).
  */
 export function ageTauxPlein(moteur, periodeLiquidation, carriere) {
-  const annulation = ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere);
-  return laLimiteAnnuleLaDecote(moteur, periodeLiquidation.regime, carriere)
-    ? Math.min(annulation, ageDeLaLimite(moteur, periodeLiquidation, carriere) ?? Infinity)
-    : annulation;
+  return Math.min(...titresDeLaDecote(moteur, periodeLiquidation, carriere).map((titre) => {
+    const annulation = ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere, titre);
+    return titre.decote_annulee.includes(periodeLiquidation.regime)
+      ? Math.min(annulation, ageDeLaLimite(moteur, periodeLiquidation, carriere) ?? Infinity)
+      : annulation;
+  }));
 }
 
-/** Ce régime annule-t-il la décote à la limite d'âge, à la date d'effet de la pension ? */
-function laLimiteAnnuleLaDecote(moteur, regime, carriere) {
-  const version = moteur.fichesDatees.version(
-    FICHE_DE_LA_PENSION_A_LA_LIMITE, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
-  if (version === null) {
-    return false;
+/**
+ * Les titres auxquels la décote de cet agent se compte : la `derogation` de son emploi
+ * classé, null à l'âge légal, et ce que la fiche de la pension à la limite d'âge en dit.
+ * Qui a l'âge minoré a aussi l'âge anticipé, une fois atteint, ses services super-actifs
+ * comptant comme services actifs. Né avant la génération que la fiche donne à cet âge
+ * (`nes_avant`), l'agent garde la règle de la veille de la réforme de 2023.
+ */
+function titresDeLaDecote(moteur, periode, carriere) {
+  const lire = (effet) => ({
+    decote_annulee: [],
+    ...moteur.fichesDatees.version(FICHE_DE_LA_PENSION_A_LA_LIMITE, effet)?.parametres,
+  });
+  const effet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
+  const regles = lire(effet);
+  if (regles.nes_avant === undefined) {
+    return [{ ...regles, derogation: derogationActive(moteur, periode, carriere) }];
   }
-  const { decote_annulee: regimes, nes_avant: aines } = version.parametres;
-  return (aines !== undefined && carriere.generation < aines.generation
-    ? aines.decote_annulee : regimes).includes(regime);
+  const { regle_du: veille, generations } = regles.nes_avant;
+  const { age_minore: minores } = compter.reglesDesServicesClasses(moteur, effet);
+  const [premiere = null, ...autres] = derogations(moteur, periode, carriere, effet);
+  return [
+    premiere, ...autres.filter(({ ageOuverture: age }) => age <= carriere.age_liquidation + 1e-9),
+  ].map((derogation) => {
+    const age = derogation === null ? "age_legal"
+      : derogation.classement in minores ? "age_minore" : "age_anticipe";
+    return carriere.generation < generations[age]
+      ? { ...lire(veille), derogation: derogationDuJour(moteur, periode, carriere, veille) }
+      : { ...regles, derogation };
+  });
 }
 
 /** `ageTauxPlein`, sans la limite d'âge qui radie l'agent public avant lui. */
-function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere) {
+function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere, titre) {
   let periode = periodeLiquidation;
   if (periode.age_taux_plein_a_l_ouverture) {
     const ouverture = DateMois.depuisRang(moisOuvertureDesDroits(moteur, periode, carriere));
@@ -2630,9 +2755,14 @@ function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere) {
       periode = enVigueur;
     }
   }
-  const derogation = derogationActive(moteur, periode, carriere);
-  if (derogation !== null) {
-    return derogation.ageAnnulation;
+  const grade = titre.limite_du_grade && titre.decote_annulee.includes(periode.regime)
+    && periode.avantages_non_contributifs.includes("categorie_active")
+    ? limiteAge.gradeDetenu(moteur, carriere, periode.regime) : null;
+  if (grade?.corps === "classe") {
+    return grade.limite;
+  }
+  if (titre.derogation !== null && grade?.corps !== "quitte") {
+    return titre.derogation.ageAnnulation;
   }
   if (periode.bareme_decote === BAREME_BANQUE_DE_FRANCE) {
     return ageAnnulationBanqueDeFrance(moteur, periode, carriere);
@@ -2782,16 +2912,21 @@ export function anneeOuvertureDesDroits(moteur, periode, carriere, anneeLiquidat
   const reunies = militaire !== null && !militaire.jouissanceDifferee
     && Math.abs(age - militaire.ageOuverture) < 1e-9
     ? carriere.dateDeLAge(age).plusMois(-1)
-    : carriere.moisDeLAnniversaire(age);
+    : moisDeLAge(moteur, periode, carriere, age);
   return Math.min(anneeLiquidation, reunies.annee);
 }
 
+/** Le mois où cet âge d'ouverture a ouvert le droit (`moisDeLaDerogation`, pour l'emploi classé). */
+function moisDeLAge(moteur, periode, carriere, age) {
+  const derogation = derogationActive(moteur, periode, carriere);
+  return derogation !== null && Math.abs(age - derogation.ageOuverture) < 1e-9
+    ? moisDeLaDerogation(moteur, periode, carriere)
+    : carriere.moisDeLAnniversaire(age);
+}
+
 export function moisOuvertureDesDroits(moteur, periode, carriere) {
-  let rang = carriere.moisDeLAnniversaire(ageOuverture(moteur, periode, carriere)).rang;
-  if (carriere.age_liquidation !== null && carriere.age_liquidation !== undefined) {
-    rang = Math.min(rang, carriere.dateLiquidation.rang);
-  }
-  return rang;
+  const age = ageOuverture(moteur, periode, carriere);
+  return Math.min(moisDeLAge(moteur, periode, carriere, age).rang, rangDuDepart(carriere));
 }
 
 /** Durée requise propre au régime : [trimestres, retranchés, fiabilité] ou null. */

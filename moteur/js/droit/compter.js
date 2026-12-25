@@ -13,10 +13,12 @@
  * `Durees`, suit son schéma, `data/reference/etapes/compter_les_durees.yaml`.
  */
 
-import { DateMois, trimestresCivils } from "../calendrier.js";
+import { DateMois, premierMoisDepuis, trimestresCivils } from "../calendrier.js";
 import * as chrono from "../chronologie.js";
 import { fiabiliteDepuisTexte, nomFiabilite, Fiabilite } from "../serie.js";
-import { ageLegalDeLAssure, ligneCotisee, periodeDeLiquidation } from "./commun.js";
+import {
+  SANS_DATE_D_EFFET, ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
+} from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import { compterLesPeriodes, familleDesRegimes } from "./etranger.js";
 import * as limiteAge from "./limite_age.js";
@@ -938,12 +940,6 @@ export function titreDeLaCciParis(moteur, periode, carriere, effet) {
   };
 }
 
-/** La date d'effet de la pension (AAAA-MM-JJ). Voir `date_d_effet` du Python. */
-export function dateDEffet(carriere) {
-  const mois = carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1;
-  return `${String(carriere.anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
-}
-
 /**
  * Les trimestres civils d'une année que la durée d'assurance peut compter ;
  * l'année où l'exploitant agricole cesse, quatre, sauf dans les régimes
@@ -1530,16 +1526,58 @@ export function ageDeSuppression(moteur, carriere, fiche, version) {
   return [age, fiabiliteDepuisTexte(parametres.fiabilite)];
 }
 
+/** La fiche des services que l'âge anticipé et l'âge minoré demandent, et de qui. */
+export const FICHE_DES_SERVICES_CLASSES = "services_des_emplois_classes";
+
+/** Ses paramètres, pour une pension prenant effet à cette date. */
+export function reglesDesServicesClasses(moteur, effet) {
+  return versionDesServicesClasses(moteur, effet).parametres;
+}
+
+/** Le premier mois de la version qui vaut à cette date ; null sans borne. */
+export function debutDesServicesClasses(moteur, effet) {
+  const [debut] = versionDesServicesClasses(moteur, effet).bornes["liquidation.date_effet"];
+  return debut === null ? null : premierMoisDepuis(debut);
+}
+
+function versionDesServicesClasses(moteur, effet) {
+  return moteur.fichesDatees.version(FICHE_DES_SERVICES_CLASSES, effet ?? SANS_DATE_D_EFFET);
+}
+
+/**
+ * Les emplois dont la pension de ce régime compte les services pour actifs, sous ces
+ * règles de la fiche, super-actifs compris : les classés des régimes qu'elle lui nomme,
+ * et ses seuls siens au régime qu'elle ne nomme pas, celui des chemins de fer secondaires.
+ */
+export function statutsActifs(moteur, { services_actifs: actifs }, regime) {
+  return coordonner.statutsRoutesVers(moteur, actifs[regime] ?? [regime],
+    Object.keys(moteur.affiliations.classementsActifs));
+}
+
 /**
  * Les années de services classés qu'exige l'âge anticipé ou minoré : `base`,
  * la durée d'avant la loi du 9 novembre 2010, relevée selon l'année où
- * `statuts` l'ont atteinte (décret n° 2011-2103, article 6).
+ * `statuts` l'ont atteinte (décret n° 2011-2103, article 6), ou au plus tard
+ * l'année `au`, « déduction faite […] de la durée des services militaires
+ * obligatoires » là où la fiche le dit.
  */
-export function servicesActifsRequis(moteur, carriere, classement, statuts, base) {
-  const atteinte = carriere.dateDeService(statuts, base);
+export function servicesActifsRequis(moteur, carriere, classement, statuts, base, au = Infinity) {
+  const { services_militaires_obligatoires: avecLAppel } = reglesDesServicesClasses(
+    moteur, dateDEffet(carriere));
+  const appel = avecLAppel.includes(classement) ? anneesDeServiceMilitaire(carriere) : 0;
+  const atteinte = carriere.dateDeService(statuts, base - appel);
   const annee = atteinte === null ? 9999.0 : atteinte.annee + (atteinte.mois - 1) / 12;
-  const requises = moteur.dureesServicesActifs.anneesRequises(classement, annee);
-  return requises === null || requises === undefined ? base : requises[0];
+  return (moteur.dureesServicesActifs.anneesRequises(classement, Math.min(annee, au))?.[0]
+    ?? base) - appel;
+}
+
+/** Les années de service militaire obligatoire que la carrière déclare. */
+function anneesDeServiceMilitaire(carriere) {
+  const borne = coordonner.borneCarriere(carriere);
+  return carriere.lignes
+    .filter((ligne) => ligne.type_periode === "service_militaire"
+      && (borne === null || ligne.annee <= borne))
+    .reduce((annees, ligne) => annees + ligne.fraction_annee, 0);
 }
 
 /**
@@ -1559,8 +1597,7 @@ function dispenseALaLimiteDAge(moteur, carriere, parametres) {
 
 /**
  * La condition remplie, et la fiabilité de ce qu'elle a lu ; null sinon. Les
- * services actifs sont ceux de tous les statuts classés, super-actifs compris.
- * Voir `condition_d_un_emploi` du Python.
+ * services actifs sont ceux que le régime compte (`statutsActifs`).
  */
 export function conditionDUnEmploi(moteur, carriere, condition, parametres, servies) {
   if (condition === "duree_dans_l_emploi") {
@@ -1607,15 +1644,18 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
         || dispenseALaLimiteDAge(moteur, carriere, parametres)) {
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
-    if (derogation === null || servies + 1e-9 < servicesActifsRequis(
-      moteur, carriere, parametres.classement, [...parametres.statuts],
-      derogation.servicesRequis)) {
+    // Depuis septembre 2023, tous les services super-actifs font la durée.
+    const comptes = [...(parametres.services_comptes ?? parametres.statuts)];
+    const superActives = carriere.dureeDeService(comptes, coordonner.borneCarriere(carriere));
+    if (derogation === null || superActives + 1e-9 < servicesActifsRequis(
+      moteur, carriere, parametres.classement, comptes, derogation.servicesRequis)) {
       return null;
     }
     return derogation.fiabilite;
   }
   const borne = coordonner.borneCarriere(carriere);
-  const classes = Object.keys(moteur.affiliations.classementsActifs);
+  const classes = statutsActifs(
+    moteur, reglesDesServicesClasses(moteur, dateDEffet(carriere)), parametres.regime);
   const actifs = carriere.dureeDeService(classes, borne);
   if (derogation === null || actifs + 1e-9 < servicesActifsRequis(
     moteur, carriere, parametres.classement, classes, derogation.servicesRequis)) {

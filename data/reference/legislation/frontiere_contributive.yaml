@@ -938,10 +938,10 @@ bascules:
     lu_le: 2026-09-21
     portee_modele: applique
     effet_modele: >-
-      Le moteur sert la catégorie active par la fiche du régime et une table
-      d'âges, non par une durée de services actifs : la condition de dix-sept
-      ans n'est pas opposée. `veille.yaml` porte déjà cette lacune sous
-      `categorie_active_duree_requise`, à l'état `manque`.
+      Le moteur oppose cette durée, dix-sept ans, ou celle de l'année où les
+      quinze ans d'avant ont été atteints (`duree_services_actifs.csv`), et
+      compte les services super-actifs comme services actifs (fiche
+      `services_des_emplois_classes`).
 
   - code: cumul_bonifications_plafonne
     date: 2023-09-01

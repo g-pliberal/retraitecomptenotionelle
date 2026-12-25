@@ -1306,6 +1306,8 @@ class RevenuDesPoints:
 class DerogationActive:
     """Ce que le classement d'un emploi déplace, pour une génération."""
 
+    #: Le classement dont l'âge s'ouvre (``CLASSEMENTS_ACTIFS``).
+    classement: str
     #: Âge anticipé (catégorie active) ou minoré (super-active) : L. 24, I, 1°.
     age_ouverture: float
     #: Âge d'annulation de la décote : limite d'âge du grade jusqu'en 2023,
@@ -1322,6 +1324,8 @@ class DerogationActive:
     #: ``DureesRequisesAvantSoixanteAns`` porte.
     duree_requise: int | None
     fiabilite: Fiabilite
+    #: Le mois où sont faits les services que l'âge demande ; ``None`` sans carrière.
+    acquise: DateMois | None = None
 
 
 @dataclass(frozen=True)

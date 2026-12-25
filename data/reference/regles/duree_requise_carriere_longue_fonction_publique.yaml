@@ -182,8 +182,9 @@ code:
   moteur: >-
     `duree_requise_avant_soixante_ans` oppose au fonctionnaire de l'un des trois régimes
     du code des pensions (`REGIMES_CODE_DES_PENSIONS`) dont la carrière longue ouvre le
-    droit avant soixante ans (`ouverture_carriere_longue`, qui lit `age_carriere_longue`
-    sur la durée de sa génération) la durée de l'année d'ouverture (`duree_de_l_annee`),
+    droit avant soixante ans (`ouvertureCarriereLongue`, qui lit `ageCarriereLongue` sur la
+    durée de sa génération, son emploi serait-il classé : `dureeDeLaCarriereLongue`) la durée
+    de l'année d'ouverture (`dureeDeLAnnee`),
     et, ouvert à compter du 1er septembre 2023, celle du C du XXIV
     (`DureesRequisesAvantSoixanteAns.depuis_2023`, lignes `xxiv_c` de
     `legislation/duree_requise_avant_soixante_ans.csv`). La condition de la carrière
@@ -195,7 +196,7 @@ code:
     `legislation/carriere_longue.csv` (`age_propose`).
   javascript: >-
     moteur/js/droit/ouvrir.js : dureeRequise, dureeRequiseAvantSoixanteAns,
-    ouvertureCarriereLongue, ageCarriereLongue, dureeDeLAnnee ;
+    ouvertureCarriereLongue, ageCarriereLongue, dureeDeLaCarriereLongue, dureeDeLAnnee ;
     moteur/js/droit/coordonner.js : REGIMES_CODE_DES_PENSIONS ; moteur/js/regimes.js :
     DureesRequisesAvantSoixanteAns, DureesRequisesAvantSoixanteAns.depuis2023,
     CarriereLongue, CarriereLongue.portes, CarriereLongue.deLaFonctionPublique,

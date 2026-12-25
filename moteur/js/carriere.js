@@ -314,6 +314,39 @@ export function dureeServie(tranches) {
   return tranches.reduce((total, { mois }) => total + mois / MOIS_PAR_AN, 0);
 }
 
+/** Le mois qui suit cette tranche de service. */
+export const finDeLaTranche = ({ annee, debut, mois }) => (
+  new DateMois(annee, debut).plusMois(mois));
+
+/** Ces tranches de service, groupées par suites que rien n'interrompt, dans l'ordre. */
+export function suitesDeService(tranches) {
+  const suites = [];
+  let fin = null;
+  for (const tranche of tranches) {
+    if (new DateMois(tranche.annee, tranche.debut).rang !== fin) {
+      suites.push([]);
+    }
+    suites.at(-1).push(tranche);
+    fin = finDeLaTranche(tranche).rang;
+  }
+  return suites;
+}
+
+/** Le mois où ces tranches de service font tant d'années, `null` si elles n'y arrivent pas. */
+export function moisDeLaDuree(tranches, annees) {
+  if (annees <= 0) {
+    return null;
+  }
+  let manque = Math.max(1, enMois(annees));
+  for (const { annee, debut, mois } of tranches) {
+    if (mois >= manque) {
+      return new DateMois(annee, debut).plusMois(manque - 1);
+    }
+    manque -= mois;
+  }
+  return null;
+}
+
 /** Les mois de chaque statut (`mois_des_statuts`), arrêtés au mois `dernier` compris. */
 export function moisDesStatutsJusqua(ligne, dernier) {
   return ligne.mois_des_statuts
@@ -2088,8 +2121,7 @@ export class Carriere {
    */
   finDeService(sert, jusquA = null) {
     const derniere = this.tranchesDeService(sert, jusquA).at(-1);
-    return derniere === undefined ? null
-      : new DateMois(derniere.annee, derniere.debut).plusMois(derniere.mois);
+    return derniere === undefined ? null : finDeLaTranche(derniere);
   }
 
   /** Cette carrière est-elle lue d'un relevé, qui ne dit que des années ? */
@@ -2127,18 +2159,8 @@ export class Carriere {
   }
 
   /** Mois où la durée de service demandée est atteinte, null sinon. */
-  dateDeService(affiliations, annees) {
-    if (annees <= 0) {
-      return null;
-    }
-    let manque = Math.max(1, enMois(annees));
-    for (const { annee, debut, mois } of this._tranchesDe(affiliations)) {
-      if (mois >= manque) {
-        return new DateMois(annee, debut).plusMois(manque - 1);
-      }
-      manque -= mois;
-    }
-    return null;
+  dateDeService(affiliations, annees, jusquA = null) {
+    return moisDeLaDuree(this._tranchesDe(affiliations, jusquA), annees);
   }
 
   /**

@@ -3307,7 +3307,7 @@ def test_les_statuts_classes_et_militaires_sont_ceux_qu_on_attend():
         "fonctionnaire_territorial_hospitalier_actif": "active",
         "fonctionnaire_hospitalier_actif": "active",
         "aide_soignant": "active",
-        "fonctionnaire_territorial_hospitalier_super_actif": "super_active",
+        "fonctionnaire_territorial_hospitalier_super_actif": "egoutier",
         "sapeur_pompier_professionnel": "active",
         "ouvrier_etat_actif": "active",
         "agent_chemins_fer_secondaires_actif": "chemins_fer_secondaires_actif",
@@ -3412,7 +3412,7 @@ def test_l_age_differe_des_militaires_passe_a_52_ans_sans_palier():
 
 
 def test_les_tables_de_la_categorie_active_et_des_militaires_sont_completes():
-    """Deux classements, deux catégories militaires, et rien de plus.
+    """Chaque classement déclaré a sa ligne, chaque catégorie militaire aussi.
 
     Une table qui ne répondrait pas pour un classement déclaré rendrait le
     statut inerte — l'assuré choisirait « catégorie active » et se verrait
@@ -3450,12 +3450,16 @@ def test_les_tables_de_la_categorie_active_et_des_militaires_sont_completes():
     assert durees.annees_requises("officier", 2020)[0] == pytest.approx(27.0)
     assert durees.duree_de_base("non_officier") == pytest.approx(15.0)
     assert durees.duree_de_base("officier") == pytest.approx(25.0)
-    # Les mêmes marches pour les emplois classés (article 6 du même décret).
-    assert _cles_de_la_legislation("duree_services_actifs.csv", "classement") == classements
+    # Les mêmes marches pour les emplois classés (article 6 du même décret), et
+    # pour tous les services publics de l'égoutier.
+    assert _cles_de_la_legislation("duree_services_actifs.csv", "classement") == (
+        classements | {"egoutier_tous_services"})
     assert actifs.annees_requises("active", 2011.0)[0] == pytest.approx(15.0)
     assert actifs.annees_requises("active", 2012.5)[0] == pytest.approx(15.75)
     assert actifs.annees_requises("active", 2020)[0] == pytest.approx(17.0)
     assert actifs.annees_requises("super_active", 2020)[0] == pytest.approx(27.0)
+    assert actifs.annees_requises("egoutier", 2020)[0] == pytest.approx(12.0)
+    assert actifs.annees_requises("egoutier_tous_services", 2020)[0] == pytest.approx(32.0)
     # La jouissance différée de l'article L. 25 : l'âge légal moins dix ans.
     assert jouissance.age(1950)[0] == pytest.approx(50.0)
     assert jouissance.age(1965)[0] == pytest.approx(52.0)

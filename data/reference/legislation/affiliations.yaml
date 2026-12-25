@@ -73,17 +73,18 @@
 # les scénarios 4 et 5 lui prêteraient la part patronale d'un salarié, et la
 # fiche de paie le coût du travail d'un employeur.
 #
-# `categorie_active: active` ou `super_active` marque les statuts de la fonction
-# publique dont l'emploi est CLASSÉ, et qui liquident donc avant l'âge légal :
-# cinquante-sept ans — cinquante-deux pour la super-active — avant la réforme de
-# 2023, cinquante-neuf et cinquante-quatre après elle. Le classement tient à
-# l'emploi, pas à la personne : le modèle ne peut pas le deviner d'un revenu et
-# d'un régime, c'est donc l'assuré qui le déclare en choisissant son statut.
-# L'âge opposé, l'âge d'annulation de la décote et la durée de services actifs
-# exigée sont lus dans `legislation/categorie_active.csv` ; la condition de
-# durée — dix-sept ans de services actifs, vingt-sept de services super-actifs
-# (article L. 24, I, 1° du code des pensions) — est vérifiée sur la carrière
-# elle-même, années passées dans un statut classé.
+# `categorie_active` marque les statuts de la fonction publique dont l'emploi est
+# CLASSÉ, et qui liquident donc avant l'âge légal : cinquante-sept ans —
+# cinquante-deux pour les super-actifs, `super_active`, `egoutier` et `icna` —
+# avant la réforme de 2023, cinquante-neuf et cinquante-quatre après elle. Le
+# classement tient à l'emploi, pas à la personne : le modèle ne peut pas le
+# deviner d'un revenu et d'un régime, c'est donc l'assuré qui le déclare en
+# choisissant son statut. L'âge opposé et l'âge d'annulation de la décote sont lus
+# dans `legislation/categorie_active.csv` ; la durée de services — dix-sept ans de
+# services actifs, vingt-sept de police ou de surveillance pénitentiaire, douze aux
+# égouts (article L. 24, I, 1° du code des pensions) — est vérifiée sur la carrière
+# elle-même, années passées dans un statut classé (fiche
+# `services_des_emplois_classes`).
 #
 # `pension_militaire: non_officier` ou `officier` marque les deux statuts
 # militaires. Leur pension ne s'ouvre pas à un âge mais à une DURÉE : dix-sept
@@ -661,15 +662,10 @@ affiliations:
     note: >-
       « L'occupation de certains de ces emplois permet de porter l'âge anticipé
       à un âge minoré », l'âge légal diminué de dix années (L. 24, I, 1°) :
-      surveillance de l'administration pénitentiaire, ingénieurs du contrôle de
-      la navigation aérienne, identificateurs de l'institut médico-légal,
-      égoutiers. La durée exigée est de vingt-sept années de services
-      super-actifs pour les surveillants pénitentiaires, et c'est elle que
-      porte la table : les dix-sept années des contrôleurs aériens et les
-      trente-deux des égoutiers ne sont pas distinguées, faute d'un corps
-      déclaré. Le policier a son statut depuis le 10 octobre 2026, qui porte
-      son indemnité de sujétions spéciales ; la prime de sujétions spéciales
-      des surveillants pénitentiaires, que la loi n° 85-1403 (article 76) fait
+      le statut est celui de la surveillance de l'administration pénitentiaire, à
+      vingt-sept années de services super-actifs. Le policier, le contrôleur
+      aérien et l'égoutier ont le leur. La prime de sujétions spéciales des
+      surveillants pénitentiaires, que la loi n° 85-1403 (article 76) fait
       entrer à leur pension de 1986 à 2000, n'est pas servie.
 
   policier:
@@ -763,18 +759,17 @@ affiliations:
   fonctionnaire_territorial_hospitalier_super_actif:
     libelle: Fonctionnaire territorial ou hospitalier, emploi de catégorie super-active (égoutier)
     famille: public
-    categorie_active: super_active
+    categorie_active: egoutier
     periodes:
       - {debut: 1945, fin: 2004, regimes: [cnracl]}
       - {debut: 2005, fin: null, regimes: [cnracl, rafp]}
     note: >-
       Agent des réseaux souterrains des égouts, identificateur de l'institut
       médico-légal de la préfecture de police : les emplois super-actifs de la
-      CNRACL (décret n° 2003-1306, article 25, I, 1°). Le statut portait jusqu'au
-      7 octobre 2026 le sapeur-pompier professionnel, qui n'en est pas : son
-      emploi est de catégorie active, et il a son statut. Leur bonification de la
-      moitié du temps passé dans ces services, dix ans au plus (article 15, II,
-      1°), n'est pas servie, ni leur durée propre de douze ans.
+      CNRACL (décret n° 2003-1306, article 25, I, 1°), dont l'âge minoré demande
+      douze ans de ces services, la moitié de suite, et trente-deux ans de
+      services en tout. Leur bonification de la moitié du temps passé dans ces
+      services, dix ans au plus (article 15, II, 1°), n'est pas servie.
 
   sapeur_pompier_professionnel:
     libelle: Sapeur-pompier professionnel (emploi de catégorie active)

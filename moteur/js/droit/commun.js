@@ -144,6 +144,9 @@ export function dateDEffet(carriere) {
   return `${String(date.annee).padStart(4, "0")}-${String(date.mois).padStart(2, "0")}-01`;
 }
 
+/** La date d'effet à laquelle se lit la fiche d'une carrière sans départ. */
+export const SANS_DATE_D_EFFET = "9999-12-01";
+
 /**
  * L'âge de l'assuré, en mois révolus, à ce jour (AAAA-MM-JJ) : le mois de
  * l'anniversaire compte dès son quantième, le vingt-huit au plus tard.

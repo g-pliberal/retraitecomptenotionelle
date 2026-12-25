@@ -35,16 +35,15 @@ def rang_borne(borne: int | str) -> int:
     return DateMois(int(annee), int(mois)).rang
 
 
+#: Les classements de l'emploi : voir ``CLASSEMENTS_ACTIFS`` de
+#: ``moteur/js/regimes.js``.
+CLASSEMENTS_ACTIFS: tuple[str, ...] = ("active", "super_active", "egoutier", "icna",
+                                       "chemins_fer_secondaires_actif")
+
 #: Les familles de statuts, dans l'ordre où le menu du simulateur les range :
 #: code du YAML -> libellé du groupe. Sept groupes de deux à seize statuts se
 #: parcourent ; soixante-deux à la file ne se parcouraient pas. L'ordre va du
 #: plus commun au plus rare, et « hors emploi » ferme la marche.
-#: Les classements de l'emploi ; ``icna``, l'ingénieur du contrôle de la
-#: navigation aérienne, a les âges de la super-active et la durée de services
-#: de l'active. Voir ``CLASSEMENTS_ACTIFS`` de ``moteur/js/regimes.js``.
-CLASSEMENTS_ACTIFS: tuple[str, ...] = ("active", "super_active", "icna",
-                                       "chemins_fer_secondaires_actif")
-
 FAMILLES_STATUT: dict[str, str] = {
     "prive": "Salariés du privé",
     "public": "Fonction publique et militaires",
@@ -256,7 +255,7 @@ class Affiliations:
         return None if depuis is None else int(depuis)
 
     def categorie_active(self, affiliation: str) -> str | None:
-        """Classement de l'emploi : ``active``, ``super_active``, ``icna`` ou rien.
+        """Classement de l'emploi, l'un des ``CLASSEMENTS_ACTIFS``, ou rien.
 
         Le classement tient à l'EMPLOI, pas à la personne ni au régime : un
         aide-soignant et un rédacteur territorial cotisent à la même CNRACL, et
@@ -270,7 +269,7 @@ class Affiliations:
         if classement not in CLASSEMENTS_ACTIFS:
             raise ValueError(
                 f"{affiliation} : classement inconnu {classement!r} "
-                "(attendu 'active', 'super_active' ou 'icna')"
+                f"(attendu {', '.join(CLASSEMENTS_ACTIFS)})"
             )
         return classement
 

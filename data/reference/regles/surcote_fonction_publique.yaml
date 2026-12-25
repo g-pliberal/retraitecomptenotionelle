@@ -108,7 +108,7 @@ code:
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteDatee ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun, derogationActive,
-    statutDominant, droitMilitaire, SURCOTE_EMPLOIS_CLASSES, AGE_SURCOTE_AVANT_2023 ;
+    droitMilitaire, SURCOTE_EMPLOIS_CLASSES, AGE_SURCOTE_AVANT_2023 ;
     moteur/js/droit/coordonner.js : REGIMES_CODE_DES_PENSIONS ; moteur/js/regimes.js :
     SurcoteBaremes
   parametres: >-

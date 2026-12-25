@@ -23,7 +23,7 @@ lit:
 - les années servies dans les statuts que les trois régimes du code des pensions
   pensionnent, jusqu'à la liquidation (Carriere.date_de_service)
 - le classement de l'emploi, sédentaire, actif ou super-actif, et la pension militaire
-  (droit/ouvrir.py, derogation_active, droit_militaire)
+  (moteur/js/droit/ouvrir.js, derogationActive, droitMilitaire)
 - l'année de naissance
 - liquidation.date_effet
 ecrit:
@@ -474,8 +474,9 @@ versions:
       ancien_calcul_jusqu_a: 2011-07-01
       ancien_calcul_a_moins_de: 5
       ancien_calcul_au: 2011-01-01
-      ages_avant_la_loi: {sedentaire: 60, active: 55, super_active: 50, icna: 50}
-      ages_de_l_annee_retenue: {sedentaire: 60, active: 57, super_active: 52, icna: 52}
+      ages_avant_la_loi: {sedentaire: 60, active: 55, super_active: 50, egoutier: 50, icna: 50}
+      ages_de_l_annee_retenue:
+        {sedentaire: 60, active: 57, super_active: 52, egoutier: 52, icna: 52}
       fiabilite: moyenne
   exemples: aucun trouvé
 approximations:
@@ -500,12 +501,22 @@ approximations:
   effet: non mesuré ; les officiers partis avant vingt-cinq, puis vingt-sept ans de services
 - version: [loi_du_9_novembre_2010]
   ecart: >-
-    Le classement qui décide de l'âge — soixante ans, cinquante-cinq ou cinquante — est
-    celui que l'agent remplit à sa liquidation (dix-sept ans de services actifs, vingt-sept
-    en super-active), non celui qu'il remplissait au 1er janvier 2011 ; et la date de la
-    demande n'est pas saisie : la pension qui prend effet au plus tard le 1er juillet 2011
-    la présume faite avant 2011.
-  effet: non mesuré
+    La loi ne dit pas de quels services se tire, au 1er janvier 2011, l'âge d'avant elle :
+    soixante ans, cinquante-cinq ou cinquante. Le modèle retient celui des services faits ce
+    jour-là, ou, à qui tient alors un emploi classé, celui que cet emploi lui ouvre à sa
+    liquidation, aux durées d'avant la loi, que son article 35 relève : quinze et vingt-cinq
+    ans, ou dix ans d'égouts et trente de services (fiche `services_des_emplois_classes`, dans
+    sa version d'avant la loi du 14 avril 2023). Qui n'avait pas encore les services de l'âge
+    minoré dans la police, la surveillance pénitentiaire, le contrôle aérien ou les égouts, et
+    quitte cet emploi avant cinquante ans ou pour un autre emploi public, est lu à
+    cinquante-cinq ans. L'âge dont l'année est retenue, hors de l'ancien calcul, garde les
+    durées de services de la liquidation, et n'est cinquante-deux ans qu'à qui a servi jusqu'à
+    l'âge minoré de sa génération. La date de la demande n'est pas saisie : la pension qui
+    prend effet au plus tard le 1er juillet 2011 la présume faite avant 2011.
+  effet: >-
+    un trimestre de durée requise : la policière née en janvier 1966, entrée à vingt-deux ans,
+    partie au privé à cinquante ans et trois mois, a sa pension à cinquante-deux ans à 168
+    trimestres, et l'aurait à 167 si l'âge retenu était cinquante-deux ans
 - ecart: >-
     Les quinze ans se comptent à l'année, sur les années servies dans les statuts des
     trois régimes du code des pensions, comme la coordination les compte.
@@ -694,15 +705,16 @@ textes_sans_effet:
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/ouvrir.js :
-    departParentTroisEnfants, ageOuverture, anneeOuvertureDesDroits, dureeRequise,
-    dureeDeLAnnee ; moteur/js/droit/liquider.js : liquiderChaqueRegime
+    departParentTroisEnfants, ancienCalculDesParents, ageDesParents, ageOuverture,
+    anneeOuvertureDesDroits, dureeRequise, dureeDeLAnnee ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, beneficiaire, enfants,
     services_requis_annees, enfant_invalide_depuis, conditions_reunies_avant, calcul, fiabilite,
     ancien_calcul_jusqu_a, ancien_calcul_a_moins_de, ancien_calcul_au,
     ages_avant_la_loi, ages_de_l_annee_retenue
   tests: [tests/test_parents_trois_enfants.py, tests/test_oracle_familles.py,
-          tests/test_retrep_moteur.py]
+          tests/test_retrep_moteur.py, tests/test_services_des_emplois_classes.py]
   moteur: >-
     liquider_chaque_regime sert le minimum garanti d'avant la loi. Le paquet du site
     porte ses versions.
@@ -739,6 +751,13 @@ historique:
   2026-10-08 — née de l'étape 17 de l'action 138, sur le point de Destinie 2 au registre
   (chantier 138.17) : le modèle ne servait ce départ à personne, et opposait à la mère
   de trois enfants partie avant soixante ans un droit « non ouvert ».
+- >-
+  2026-12-25 — l'âge d'avant la loi est celui des services faits au 1er janvier 2011, ou de
+  l'emploi classé tenu ce jour-là, sous la règle d'alors (action 193). L'ancienne policière née
+  en 1965, qui a quitté la police en 2010 après vingt-sept ans, n'avait plus que l'âge de la
+  catégorie active : 168 trimestres et 22 670 € par an à cinquante-huit ans, et non 150 et
+  25 390 €. La mère née en 1960, aide-soignante quinze ans jusqu'à la fin de 2011, garde
+  l'ancien calcul : 26 504 € par an de la CNRACL à cinquante-huit ans, et non 17 854 €.
 reformes:
 - fillon_2003
 - woerth_2010

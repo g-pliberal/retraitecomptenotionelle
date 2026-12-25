@@ -249,7 +249,8 @@ versions:
       la CNRACL et le régime des ouvriers de l'État la reprennent
     conditions: >-
       « la condition de durée de services mentionnée au onzième alinéa du 1° du I de
-      l'article L. 24 » : vingt-sept années de services super-actifs, sauf radiation
+      l'article L. 24 » : vingt-sept années de services super-actifs, ceux des égouts et de
+      l'institut médico-légal compris (`services_comptes`), sauf radiation
       pour invalidité ou par limite d'âge — pour les surveillants dès le 1er septembre
       2023, pour les policiers depuis le 28 décembre 2023 (loi n° 2023-1250, article 97),
       la loi d'avril ayant gardé jusque-là la pension d'ancienneté de 1957
@@ -262,6 +263,8 @@ versions:
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_de_l_age_minore
+      services_comptes: [fonctionnaire_etat_super_actif, policier,
+        fonctionnaire_territorial_hospitalier_super_actif]
       limite_d_age: de_tout_emploi
       age_de_reduction: null
       au_dela_du_maximum: false
@@ -276,9 +279,8 @@ approximations:
     prenant effet depuis le 29 mai 1996, d'une annuité au plus en 1996, deux en 1997,
     trois en 1998 et quatre en 1999 (loi n° 96-452, article 24, IV) ; les services
     accomplis au-delà de leur limite d'âge n'y comptent pas, quand ceux des policiers la
-    réduisent. Les autres emplois que le statut couvre — ingénieurs du contrôle de la
-    navigation aérienne, identificateurs de l'institut médico-légal, égoutiers — ont des
-    règles propres, que le modèle ne distingue pas.
+    réduisent. L'identificateur de l'institut médico-légal, qui n'a pas de statut à lui et
+    se déclare égoutier, compte comme lui aux vingt-sept ans depuis septembre 2023.
   effet: non mesuré ; les liquidations de surveillants d'avant 2000 reçoivent trop
 - version: [loi_de_1957, loi_du_9_novembre_2010, loi_du_14_avril_2023]
   ecart: >-
@@ -388,8 +390,8 @@ code:
     dispenseALaLimiteDAge ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime, classement,
-    fraction, plafond_trimestres, condition, limite_d_age, age_de_reduction,
-    au_dela_du_maximum, cumul_maximum_trimestres, fiabilite
+    fraction, plafond_trimestres, condition, services_comptes, limite_d_age,
+    age_de_reduction, au_dela_du_maximum, cumul_maximum_trimestres, fiabilite
   tests: [tests/test_bonifications_emplois.py, tests/test_trajectoire.py]
   moteur: >-
     FichesDatees lit les versions de cette fiche ; liquider_chaque_regime ajoute la

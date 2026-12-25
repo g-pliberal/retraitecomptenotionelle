@@ -952,6 +952,24 @@ def test_les_services_d_un_metier_pris_en_cours_d_annee_courent_de_son_mois():
     assert premier == (60.0, "2035-06", [("cnracl", "legal")])
 
 
+def test_l_ancien_policier_a_l_age_anticipe_de_la_categorie_active():
+    """Vingt-deux ans de police, puis le privé. « Les services super-actifs peuvent
+    être comptabilisés comme services actifs » (L. 24, I, 1°, du code des
+    pensions) : l'État ouvre sa pension à 59 ans, et annule sa décote à 62 (L. 14
+    bis, 2°). Le régime général ouvre la sienne à 64 ans, et les 172 trimestres
+    y sont le 1er juillet 2045 : deux en 2002, quatre par an ensuite, et les deux
+    premiers de 2045. L'estimation lui disait 64 ans pour l'une et pour l'autre."""
+    assert _par_regime({
+        "naissance": "1980-05-15", "statut": "policier", "debut": "2002-06",
+        "metier2_debut": "2024-06", "metier2_statut": "salarie_prive_non_cadre",
+        "liquidation": "2044-06"}) == [
+            (59.0, "2039-06", [("fonction_publique_etat", "legal")]),
+            (62.0, "2042-06", [("fonction_publique_etat", "taux_plein", "automatique")]),
+            (64.0, "2044-06", [("regime_general", "legal")]),
+            (65 + 1 / 12, "2045-07", [("regime_general", "taux_plein")]),
+            (67.0, "2047-06", [("regime_general", "automatique")])]
+
+
 def test_l_ancien_militaire_fonctionnaire_de_l_etat_part_comme_un_civil():
     """Dix-huit ans d'armée, puis l'État : une pension unique, acquise au
     titre de l'emploi civil (L. 77 du code des pensions), à 64 ans (L. 24, I, 1°).

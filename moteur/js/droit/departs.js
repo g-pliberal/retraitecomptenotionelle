@@ -385,13 +385,16 @@ function premiereOuvertureSous(moteur, carriere, periodes) {
 
 /**
  * Ce que les textes d'une date d'effet opposent à l'anticipation, pour ces
- * périodes : les portes de la carrière longue et la durée requise, lues sur
- * la carrière vue à cette date. Deux dates qui rendent la même chaîne ouvrent
- * le droit de la même façon.
+ * périodes : les portes de la carrière longue, la durée requise et l'âge des
+ * emplois classés, lus sur la carrière vue à cette date. Deux dates qui rendent
+ * la même chaîne ouvrent le droit de la même façon.
  */
 function droitDeLaDate(moteur, vue, periodes) {
   return JSON.stringify([moteur.carriereLongue.portes(vue),
     periodes.map(([, periode]) => ouvrirLeDroit.dureeRequise(moteur, periode, vue)[0]),
+    // L'âge minoré d'avant septembre 2023 se perd à la radiation.
+    periodes.map(([, periode]) => ouvrirLeDroit.derogationActive(
+      moteur, periode, vue)?.ageOuverture ?? null),
     // L'âge que la fiche de l'anticipation ouvre, dont les seuils changent
     // dans une même période (la limite de la CAFAT, chaque 1er juillet de
     // 2009 à 2013).
