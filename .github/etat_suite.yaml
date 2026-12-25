@@ -1,23 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 36b4298390cf083081e08d3550a4430dc9de3461
-date: 2026-12-25T21:21:13Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51848357577
-echecs:
-  - "FAILED tests/test_web_saisie.py::test_seuls_les_neuf_statuts_fermes_en_cours_d_annee_demandent_le_mois - AssertionError: assert {'agent_banqu...2023, 9), ...} == {'agent_ratp'...2023, 9), ...}"
+etat: vert
+sources: 8d27fb7194f5fa123c7b07648039f0fa1266d5b4
+date: 2026-12-25T21:42:27Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51850971223
 presomptions: vert
 durees:
-  fabrique: 548
-  suite: 487
-  tranche_1: 227
-  tranche_2: 324
-  tranche_3: 272
-  tranche_4: 288
-  tranche_5: 420
-  tranche_6: 346
-  tranche_7: 482
-  tranche_8: 487
-  garde: 296
+  fabrique: 534
+  suite: 561
+  tranche_1: 267
+  tranche_2: 265
+  tranche_3: 371
+  tranche_4: 324
+  tranche_5: 267
+  tranche_6: 239
+  tranche_7: 401
+  tranche_8: 561
+  garde: 293
 bouge:
   temoins: 0 sur 1019
