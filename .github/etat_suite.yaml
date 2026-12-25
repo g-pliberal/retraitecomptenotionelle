@@ -1,21 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 8d27fb7194f5fa123c7b07648039f0fa1266d5b4
-date: 2026-12-25T21:42:27Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51850971223
-presomptions: vert
+sources: b10a8adeb44b3b6f8b7b854564a1cac3c95f3f53
+date: 2026-12-25T23:44:25Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51864680449
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_cprn_colmar_metz.py::test_depuis_le_reglement_de_2026_ses_points_sont_ceux_de_sa_cotisation[67.5-1.02] - assert 0.0 == 322.64421617669365 ± 0.02"
 durees:
-  fabrique: 534
-  suite: 561
-  tranche_1: 267
-  tranche_2: 265
-  tranche_3: 371
-  tranche_4: 324
-  tranche_5: 267
-  tranche_6: 239
-  tranche_7: 401
-  tranche_8: 561
-  garde: 293
+  fabrique: 506
+  suite: 559
+  tranche_1: 347
+  tranche_2: 283
+  tranche_3: 316
+  tranche_4: 559
+  tranche_5: 308
+  tranche_6: 450
+  tranche_7: 292
+  tranche_8: 415
+  garde: 362
 bouge:
-  temoins: 0 sur 1019
+  temoins: 1019 sur 1026
+  plus_grand_ecart: "cumul_notaire_cprn_2022, scénario 1 : 18 105 € → 17 572 € par an (−2,94 %)"
