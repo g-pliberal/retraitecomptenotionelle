@@ -30,9 +30,9 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   elle, ou après toute modification des données, la session refait ce que
   ses tests lisent, et cela seul : le paquet
   (`python scripts/construire_donnees.py`), puis les témoins
-  (`python scripts/construire_temoins.py`) ; si un test de la suite rapide ou
-  de sa zone réclame un autre fichier fabriqué, elle refait celui-là, par son
-  script. `python scripts/regenerer.py`
+  (`python scripts/construire_temoins.py`) ; si un test qu'elle lance réclame
+  un autre fichier fabriqué, elle refait celui-là, par son script.
+  `python scripts/regenerer.py`
   refait tout ce qu'un script fabrique — le paquet, les témoins, le
   chiffrage, les tableaux, le tableau de bord, les chiffres ancrés —, dans
   l'ordre (`--verifier` dit ce qui est périmé sans rien écrire) : GitHub le
@@ -102,14 +102,15 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   paquet et les témoins, une fois chacun (`python scripts/construire_donnees.py`,
   `python scripts/construire_temoins.py`), et
   `python scripts/resumer_temoins.py`,
-  pour voir ce qu'il déplace ; `-m rapide` et les tests de sa zone, puis le
-  commit. Le reste de la fabrique — l'accueil, le chiffrage, les tableaux, les
-  pages, le tableau de bord, les chiffres ancrés — est à GitHub :
+  pour voir ce qu'il déplace ; `-m rapide` et les confrontations légères, puis
+  le commit. Le reste de la fabrique — l'accueil, le chiffrage, les tableaux,
+  les pages, le tableau de bord, les chiffres ancrés — est à GitHub :
   `regenerer.py` ne se lance pas avant l'envoi.
-  Les tests de sa zone comptent les confrontations légères, sept secondes
-  sans mémoire : `python -m pytest tests/test_oracle.py tests/test_destinie.py
-  tests/test_estimation_officielle.py tests/test_verification.py` ; elles ont
-  rougi `main` quatre fois du 6 au 17 octobre 2026 (action 163, garde 4).
+  Les confrontations légères, une demi-minute sans mémoire :
+  `python -m pytest tests/test_oracle*.py tests/test_trajectoire.py
+  tests/test_destinie.py tests/test_estimation_officielle.py
+  tests/test_verification.py` ; elles ont rougi `main` quatre fois du 6 au
+  17 octobre 2026, et encore depuis (action 163, garde 4).
   L'estimation officielle et Destinie 2 y éprouvent le portage
   (`pont.scenario_actuel`), et chaque cas qu'il sert se confronte, au bit
   près, au témoin des servis (`servi_et_fige`, `tests/outils_pont.py`), qu'un

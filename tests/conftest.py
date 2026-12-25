@@ -1,14 +1,14 @@
 """Les trois niveaux de la suite, et la suite rapide.
 
-    python -m pytest -m rapide    # les règles et les étapes, sous deux minutes
-    python -m pytest              # tout : la suite complète, avant d'envoyer sur main
+    python -m pytest -m rapide    # les règles et les étapes, en moins de quatre minutes
+    python -m pytest              # tout : la suite complète, que GitHub joue à chaque envoi
 
 ``docs/architecture.md`` (§ 10) range les tests en trois niveaux :
 
 ``rapide``
     Les règles — exemples officiels et cas de bascule — et les étapes, chacune
-    seule. C'est la suite qu'on relance en travaillant ; son budget est de
-    deux minutes (§ 9.1).
+    seule. C'est la suite qu'on relance en travaillant sur le calcul ; elle
+    vise deux minutes (§ 9.1).
 ``complet``
     Les témoins, joués par les deux moteurs, le site et ses pages, et les
     agrégats de la page Coût, avec les scripts qui les déplacent.
@@ -24,12 +24,13 @@ rapide. Un fichier lent qui naît se range donc ici, dans ``COMPLETS`` ou dans
 ``CONTROLES``, sans quoi il ferait sortir la suite rapide de son budget.
 
 ``python -m pytest``, sans ``-m``, ne choisit rien : il lance les trois
-niveaux, comme avant. C'est la suite complète, que ``CLAUDE.md`` demande avant
-tout envoi sur ``main``, et que GitHub rejoue à chaque envoi.
+niveaux, comme avant. C'est la suite complète, que GitHub joue à chaque envoi
+sur ``main`` ; une session ne lance avant le sien que les tests de ce qui vient
+de changer, dont ``.claude/rules/tests.md`` donne la table.
 
 Une marque de plus ne dit pas un niveau mais un moment : ``site``, le filet
-qu'on rejoue en une minute après une retouche des pages, du formulaire ou d'un
-champ de saisie, avant la suite complète (``python -m pytest -m site``).
+qu'on rejoue en deux minutes après une retouche des pages, du formulaire ou
+d'un champ de saisie (``python -m pytest -m site``).
 
 Un fichier isolé — qui ne lit rien du modèle, seulement ce qu'il déclare dans
 ``ISOLES`` — ne rejoue pas un cas qui a réussi tant que rien de ce qu'il lit
@@ -99,6 +100,9 @@ COMPLETS = {
     # Ce que les pages qui agrègent lisent du modèle, figé sous la référence,
     # confronté au modèle qui le calcule.
     "test_agregats.py",
+    # Le script du cycle de vie, sur les cas types du COR et du dépôt : une
+    # minute et demie de processus, et aucune règle qui ne se lise ailleurs.
+    "test_cycle_de_vie_script.py",
 }
 
 #: Les contrôles : niveau ``controle``.
@@ -204,10 +208,25 @@ EXCEPTIONS = {
     # portage et refaite au moteur Python : sept secondes (action 161, lot B).
     ("test_lectures_decision_29.py",
      "test_les_cas_types_passent_par_le_portage_sans_le_moteur_python"): "complet",
-    # La datation des cases de ``cycle_de_vie.py``, demandée au portage et
-    # refaite au pilote Python : sept secondes (action 161, lot B).
-    ("test_cycle_de_vie_script.py",
-     "test_l_etude_date_ses_cases_au_portage_sans_le_moteur_python"): "complet",
+    # Dix secondes à une minute chacun, sans être une règle du calcul, mesurés
+    # le 25 décembre 2026 (``HORS_DE_LA_SUITE_RAPIDE``, ``test_niveaux.py``) :
+    # chaque fiche du site jusqu'à sa pension, les données d'ailleurs et leur
+    # paquet, une étude, des citations relues dans l'index, une base en panne,
+    # et un filet que ``pousser.sh`` joue à chaque envoi.
+    ("test_du_resultat_aux_fiches.py",
+     "test_chaque_fiche_calculee_mene_a_une_situation_ou_son_regime_sert_une_pension"): "complet",
+    ("test_pont.py",
+     "test_sur_des_donnees_d_ailleurs_le_cout_date_bat_et_simule_sa_grille_par_le_portage"):
+        "complet",
+    ("test_pont.py", "test_des_donnees_d_ailleurs_ont_leur_paquet"): "complet",
+    ("test_mortalite_population.py", "test_l_etude_tourne_sur_le_portage_seul"): "complet",
+    ("test_reclassements.py",
+     "test_chaque_date_lue_a_la_main_est_citee_mot_pour_mot_dans_son_texte"): "controle",
+    ("test_cnav_legislation.py",
+     "test_la_veille_du_droit_se_passe_d_une_base_qui_ne_repond_pas"): "controle",
+    ("test_filets.py",
+     "test_l_echantillon_fixe_du_rapport_n_a_pas_plus_d_anomalies_que_le_rapport_n_en_compte"):
+        "controle",
     # Les exemples officiels sont des règles, et la suite rapide les joue.
     ("test_oracle.py", "test_les_exemples_publies_par_les_caisses_sont_reproduits"): "rapide",
     ("test_oracle.py", "test_le_temoin_des_exemples_officiels_est_source"): "rapide",
@@ -315,12 +334,6 @@ EXCEPTIONS = {
     # Le portage JavaScript, rejoué contre le Python : deux moteurs.
     ("test_cumul_activites.py",
      "test_le_portage_javascript_concorde_sur_des_cumuls_tires_au_hasard"): "complet",
-    # Les étapes de l'acquisition, sur une requête sur cinq des témoins, au
-    # témoin des sorties.
-    ("test_droit.py", "test_chaque_etape_ecrit_ce_que_le_temoin_fige"): "complet",
-    # Les étapes de la liquidation et le journal, sur la même requête sur cinq.
-    ("test_liquidation.py",
-     "test_la_liquidation_et_le_journal_sont_ceux_du_temoin"): "complet",
     # Les deux minima des exploitants agricoles, dans les deux moteurs.
     ("test_minima_agricoles.py",
      "test_les_deux_moteurs_servent_les_memes_minima_agricoles"): "complet",
@@ -334,6 +347,9 @@ EXCEPTIONS = {
     # les tableaux des carrières du parcours, et ses autres chiffres à unité.
     ("test_web.py", "test_le_README_n_ecrit_a_la_main_ni_statuts_ni_regimes"): "rapide",
     ("test_web_revues.py", "test_le_menu_des_statuts_est_groupe_par_famille"): "rapide",
+    # Tombée quatre fois du 1er novembre au 25 décembre 2026 : chaque statut du
+    # menu a son témoin.
+    ("test_web.py", "test_le_balayage_des_temoins_couvre_tous_les_statuts"): "rapide",
     ("test_niveaux.py", "test_chaque_exception_vise_un_test_qui_existe"): "rapide",
     ("test_niveaux.py", "test_un_fichier_isole_n_importe_rien_du_depot"): "rapide",
     ("test_prose.py", "test_chaque_action_en_cours_s_ouvre_sur_son_bloc_reprise"): "rapide",
@@ -349,11 +365,11 @@ EXCEPTIONS = {
 #: opposées hors du navigateur, les pages figées et leur portage, et le
 #: catalogue des affirmations, et les étiquettes des repères et les noms des
 #: onglets que le parcours de présentation cite. Ce sont eux qu'une retouche de
-#: ``moteur/js/pages.js`` fait tomber, et la suite complète ne les montrait
-#: qu'au bout de cinq minutes.
+#: ``moteur/js/pages.js`` fait tomber, et la seule chose qu'une session joue
+#: avant d'envoyer une page : un test des pages qui rougit main deux fois y
+#: entre, tant que le filet tient en deux minutes.
 SITE = {
     ("test_web.py", "test_le_simulateur_tient_en_peu_de_mots"),
-    ("test_web.py", "test_les_temoins_du_portage_sont_a_jour"),
     ("test_web.py", "test_le_portage_javascript_retrouve_les_chiffres_du_modele"),
     ("test_web.py", "test_chaque_page_du_site_est_comparee_au_portage"),
     ("test_web_saisie.py", "test_toute_borne_du_formulaire_est_opposable_hors_du_navigateur"),
@@ -379,6 +395,18 @@ SITE = {
     # Ce qu'une page charge en s'ouvrant : une retouche des imports du routeur
     # le déplace (action 174, étape 5).
     ("test_adresses_navigateur.py", "test_le_moteur_ne_se_charge_que_pour_calculer"),
+    # Les tests des pages qui ont rougi main plus d'une fois du 1er novembre au
+    # 25 décembre 2026 (``GARDES_DU_SITE``, ``test_niveaux.py``).
+    ("test_web.py", "test_une_page_depliee_tient_son_budget"),
+    ("test_web.py", "test_aucune_page_ne_depasse_son_budget_de_lecture"),
+    ("test_web_revues.py", "test_le_procede_ce_n_est_pas_x_c_est_y_a_disparu"),
+    ("test_web_revues.py", "test_la_navigation_met_l_electeur_d_abord"),
+    ("test_web_revues.py", "test_droits_non_cotises_disent_ce_que_le_moteur_sert"),
+    ("test_formulaire.py", "test_la_saisie_n_est_gardee_que_par_le_navigateur"),
+    ("test_solde_fusion.py", "test_l_accueil_cite_les_deux_recettes_hors_du_travail"),
+    ("test_ecrans.py", "test_aucune_page_ne_se_decale_en_se_chargeant"),
+    ("test_ecrans.py", "test_ce_qui_est_peint_garde_sa_place_quand_la_suite_de_la_page_arrive"),
+    ("test_ecrans.py", "test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque"),
 }
 
 

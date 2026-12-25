@@ -1603,7 +1603,7 @@ tableau suit.
   - le nombre de fichiers qu'une modification touche, et combien sont de la
     prose écrite à la main, relevés sur l'historique git.
 
-  Chacun a son budget. La suite rapide tient sous deux minutes. Une règle se
+  Chacun a son budget. La suite rapide vise deux minutes. Une règle se
   change dans sa fiche, ses deux fonctions et ses tests ; les vues se
   régénèrent. Aucune prose ne s'écrit à la main hors de la fiche et du message
   de commit. Une phase qui dégrade un budget s'arrête le temps de le ramener,
@@ -1762,9 +1762,9 @@ donne les lignes et les caractères de chaque fichier et de chaque dossier.
 
 ## 10. Les tests
 
-1. **Rapides**, ceux qu'on relance en travaillant (moins de deux minutes
-   visées) : les règles — exemples officiels et cas de bascule — et les
-   étapes, chacune seule.
+1. **Rapides**, ceux qu'on relance en travaillant sur le calcul (moins de
+   deux minutes visées) : les règles — exemples officiels et cas de bascule —
+   et les étapes, chacune seule.
 2. **Complets** : les témoins, joués par les deux moteurs, et les agrégats de
    la page Coût. Les témoins comprennent des simulations, des pages, et des
    **suites d'événements** : un départ, puis un second ; un décès, puis une
@@ -1792,10 +1792,10 @@ Tout tourne sur GitHub à chaque envoi sur `main`, par
 `.github/workflows/tests.yml`, qui repart du dernier `main`, refait les
 fichiers fabriqués, joue la suite et commite les uns et le verdict
 (`.github/etat_suite.yaml`, que chaque session lit à son ouverture, et une
-ligne au journal des verdicts, `.github/verdicts.tsv`) : depuis
-l'action 148, une session ne passe avant d'envoyer que le premier niveau,
-`python -m pytest -m rapide`, et les tests de sa zone. Une course lancée par
-un envoi reprend la mémoire des calculs (`.cache/calculs`, `memoire.py`) de la
+ligne au journal des verdicts, `.github/verdicts.tsv`) : une session ne passe
+avant d'envoyer que les tests de ce qui vient de changer
+(`.claude/rules/tests.md`), le premier niveau quand c'est le calcul. Une
+course lancée par un envoi reprend la mémoire des calculs (`.cache/calculs`, `memoire.py`) de la
 dernière course verte faite sur le même modèle, et elle seule : sa clé est
 l'empreinte sous laquelle la mémoire garde chaque calcul, et, le modèle
 retouché, la course part sans mémoire, comme toute course lancée à la main

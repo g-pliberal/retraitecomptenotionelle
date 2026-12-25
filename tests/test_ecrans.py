@@ -38,6 +38,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from retraite_notionnelle import memoire
+from retraite_notionnelle.donnees.caisses_du_site import bulles
 
 RACINE = Path(__file__).resolve().parents[1]
 PILOTE = RACINE / "tests" / "js" / "ecrans.mjs"
@@ -1769,7 +1770,7 @@ def test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque():
     } for l, h in ((320, 640), (390, 800), (1280, 900))]})
     for course in resultat["courses"]:
         noms = course["notes"]["noms"]
-        assert len(noms) == 104, (course["nom"], len(noms))
+        assert len(noms) == len(bulles(RACINE / "data")), (course["nom"], len(noms))
         fautes = [f"{n['nom']} : {n['sort']:.0f} points" for n in noms if n["sort"] > 1]
         assert not fautes, f"{course['nom']} : {len(fautes)} noms à cheval\n" + "\n".join(fautes)
         disques = {n["nom"]: n["disque"] for n in noms}

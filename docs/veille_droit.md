@@ -154,7 +154,7 @@ une table certifiée sans date.
 (`2026-10-06-action-148-etape-2.yaml`) : `date`, `session`, ce qui a été
 consulté (`consulte`), ce qui a été trouvé (`trouve`), ce qui reste
 (`reste`). Mettre à jour `sources.lu_le` et `sources.prochaine_relecture` des
-fiches relues. Lancer `python -m pytest -m rapide` et les tests de sa zone,
+fiches relues. Lancer les tests de ce qui a changé (`.claude/rules/tests.md`),
 commiter sur `main` : GitHub refait les témoins et joue la suite complète.
 
 Une fiche `transcrite` attend son exemple. Une fiche `manquante` ou

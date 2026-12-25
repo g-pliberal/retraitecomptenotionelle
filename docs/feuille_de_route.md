@@ -7571,16 +7571,17 @@ d'un commit qui change le code sans test), ou l'alléger.
 
 ### 163. Ce que la revue de code d'Anthropic apprend au dépôt : le site en ligne au vert, les rouges classés, puis un relecteur — `en cours`
 
-**Reprise, au 19 octobre 2026.** Faites, les étapes 1, 2, 4 et 6, et les
+**Reprise, au 25 décembre 2026.** Faites, les étapes 1, 2, 4 et 6, et les
 quatre gardes que la deuxième proposait : le site ne part en ligne que d'une
-suite verte ; les rouges sont classés et comptés ; les chiffres cités du
-README et de l'accueil sont produits ; ceux du parcours, hors des saisies,
-ancrés, en lettres comme en chiffres, années de données comprises ; ses
-étiquettes de repères et ses noms d'onglets, tenus par le filet du site ; dix
-tests d'une seconde sont de la suite rapide ; `pousser.sh` joue les tests de
-la feuille de route, et refuse une garde changée sans `Garde-modifiée:`.
+suite verte ; les rouges sont classés et comptés ; les chiffres du README, de
+l'accueil et du parcours sont produits ou ancrés ; `pousser.sh` joue les tests
+de la feuille de route, et refuse une garde changée sans `Garde-modifiée:`.
+Depuis le 25 décembre, à la demande du propriétaire, une session ne joue avant
+d'envoyer que les tests de ce qui vient de changer (`.claude/rules/tests.md`),
+et GitHub joue toute la suite. À surveiller : si `main` rougit plus souvent
+qu'avant, mettre au filet de sa zone chaque test qui y tombe deux fois.
 Restent les étapes 3 et 5, que le propriétaire tranche. Détail :
-`163/2026-10-19-les-onglets-du-parcours.md`.
+`163/2026-12-25-les-tests-de-ce-qui-change.md`.
 
 **D'où elle vient.** Le 17 octobre 2026, le propriétaire soumet à une
 session l'article « How the Claude Code team does code review » (blog

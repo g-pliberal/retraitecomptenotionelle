@@ -235,7 +235,7 @@ scénario 6 vient s'y ajouter.
 
 ```mermaid
 flowchart LR
-  session["Session Claude<br/>lit son bloc Reprise,<br/>Python d'abord, tests rapides"]
+  session["Session Claude<br/>lit son bloc Reprise,<br/>puis joue les tests<br/>de ce qu'elle change"]
   pousser["scripts/pousser.sh<br/>rattrape main, ne force jamais"]
   branche["Branche main<br/>sur GitHub"]
   tests["tests.yml<br/>regenerer.py, puis la suite complète"]

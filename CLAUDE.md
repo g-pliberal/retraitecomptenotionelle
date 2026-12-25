@@ -72,11 +72,11 @@ journal commun.
 `regenerer.py` puis la suite complète, et commite sous `github-actions[bot]`
 les fichiers refaits, chiffres ancrés et blocs produits de la prose compris,
 et le verdict, `.github/etat_suite.yaml`, que le hook `SessionStart` affiche
-à l'ouverture : une suite rouge se répare avant tout. Une session lance
-`python -m pytest -m rapide` et les fichiers de tests de sa zone avant chaque
-envoi, pas la suite complète ; elle peut régénérer pour voir ce que son
-changement déplace, sans y être tenue, pas plus qu'à récrire les chiffres
-ancrés qu'il déplace. `pousser.sh` règle seul, au rebasage, ce que les scripts
+à l'ouverture : une suite rouge se répare avant tout. Avant un envoi, une
+session ne lance que les tests de ce qui vient de changer (« Les tests », plus
+bas) ; elle peut régénérer pour voir ce que son changement déplace, sans y
+être tenue, pas plus qu'à récrire les chiffres ancrés qu'il déplace.
+`pousser.sh` règle seul, au rebasage, ce que les scripts
 écrivent ; un conflit sur ce qui s'écrit à la main reste à résoudre. Jamais
 `git checkout --theirs` sur un fichier de prose : il reprend le fichier
 entier d'un côté, et efface ce que l'autre session y a écrit.
@@ -156,11 +156,11 @@ qu'elle dure. D'où sept règles.
   bougé, non ce qui devait bouger. Test et code se commitent ensemble, au
   vert : un test rouge sur `main` mettrait toutes les sessions à le réparer.
   Un remaniement garde verts les tests qui sont là, sans en ajouter.
-- **Les tests** : `python -m pytest -m rapide` en travaillant, les règles et
-  les étapes, sous deux minutes ; `python -m pytest -m site` après une
-  retouche du site ou de la saisie, en une minute ; `python -m pytest`, la
-  suite complète, c'est GitHub qui la lance après chaque envoi (voir « Les
-  fichiers fabriqués et la suite complète sont à GitHub »).
+- **Les tests**, avant un envoi : ceux de ce qui vient de changer, et rien de
+  plus « par précaution » (règle du propriétaire, 25 décembre 2026). Pour le
+  calcul, `python -m pytest -m rapide` ; pour une page ou la saisie,
+  `-m site` ; la table du reste ouvre `.claude/rules/tests.md`. La suite
+  complète, GitHub la joue, et le site ne change que si tout y passe.
 - **Les dépendances** : PyYAML seul hors bibliothèque standard ; le portage
   JavaScript n'en a aucune ; pytest et pytest-xdist ne servent qu'aux tests,
   et xlrd qu'aux récupérateurs qui lisent un classeur `.xls` (action 176),
@@ -176,8 +176,8 @@ qu'elle dure. D'où sept règles.
   ce que la feuille de route, ses notes et les fiches lui renvoient, avant
   d'écrire la moindre ligne.
 - **Pour chaque comportement** : le test, vu rouge ; le code, jusqu'au vert ;
-  le remaniement ; `python -m pytest -m rapide` et les tests de sa zone ; le
-  commit, test et code ensemble.
+  le remaniement ; les tests de ce qui a changé (`.claude/rules/tests.md`) ;
+  le commit, test et code ensemble.
 - **Les autres listes** sont aux consignes des dossiers : une retouche de
   `moteur/js/pages.js` et un champ de saisie de plus, dans
   `moteur/CLAUDE.md` ; un changement du modèle, dans `src/CLAUDE.md`.

@@ -46,22 +46,75 @@ GARDES_RAPIDES = (
     ("test_cout.py", "test_les_trimestres_pour_enfants_datent_le_taux_plein"),
     ("test_referents.py", "test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs"),
     ("test_referents.py", "test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises"),
+    # Puis trois autres, tombées chacune quatre fois du 1er novembre au
+    # 25 décembre 2026 : les étapes au témoin, et chaque statut du menu, qui
+    # doit avoir le sien. Une vingtaine de secondes de processus, à elles trois.
+    ("test_droit.py", "test_chaque_etape_ecrit_ce_que_le_temoin_fige"),
+    ("test_liquidation.py", "test_la_liquidation_et_le_journal_sont_ceux_du_temoin"),
+    ("test_web.py", "test_le_balayage_des_temoins_couvre_tous_les_statuts"),
 )
 
 #: Ce qui refait les témoins entiers, une minute, n'est pas une règle : la
-#: suite complète le joue, la suite rapide revient vers ses deux minutes.
+#: suite complète le joue, la suite rapide revient vers ses deux minutes. Ni
+#: les autres, de dix secondes à une minute chacun, mesurés le 25 décembre
+#: 2026, quand elle en prenait près de cinq : une étude, un balayage de toutes
+#: les fiches, des citations relues dans l'index, un filet que ``pousser.sh``
+#: joue à chaque envoi.
 HORS_DE_LA_SUITE_RAPIDE = (
     ("test_sorties_figees.py", "test_le_temoin_refait_revient_a_l_octet"),
+    ("test_du_resultat_aux_fiches.py",
+     "test_chaque_fiche_calculee_mene_a_une_situation_ou_son_regime_sert_une_pension"),
+    ("test_reclassements.py",
+     "test_chaque_date_lue_a_la_main_est_citee_mot_pour_mot_dans_son_texte"),
+    ("test_pont.py",
+     "test_sur_des_donnees_d_ailleurs_le_cout_date_bat_et_simule_sa_grille_par_le_portage"),
+    ("test_pont.py", "test_des_donnees_d_ailleurs_ont_leur_paquet"),
+    ("test_cycle_de_vie_script.py",
+     "test_chaque_cas_type_arrive_au_portage_tel_que_la_facade_le_batit"),
+    ("test_mortalite_population.py", "test_l_etude_tourne_sur_le_portage_seul"),
+    ("test_cnav_legislation.py",
+     "test_la_veille_du_droit_se_passe_d_une_base_qui_ne_repond_pas"),
+    ("test_filets.py",
+     "test_l_echantillon_fixe_du_rapport_n_a_pas_plus_d_anomalies_que_le_rapport_n_en_compte"),
 )
 
 
-def test_ce_qui_refait_les_temoins_n_est_pas_de_la_suite_rapide():
+#: Les tests des pages tombés deux fois ou plus sur main du 1er novembre au
+#: 25 décembre 2026, en quelques secondes chacun, après des envois que la suite
+#: rapide laissait passer : elle ne lit pas les pages. Depuis que chaque envoi
+#: ne joue que les tests de ce qu'il change, le filet du site les porte.
+GARDES_DU_SITE = (
+    ("test_web.py", "test_une_page_depliee_tient_son_budget"),
+    ("test_web.py", "test_aucune_page_ne_depasse_son_budget_de_lecture"),
+    ("test_web_revues.py", "test_le_procede_ce_n_est_pas_x_c_est_y_a_disparu"),
+    ("test_web_revues.py", "test_la_navigation_met_l_electeur_d_abord"),
+    ("test_web_revues.py", "test_droits_non_cotises_disent_ce_que_le_moteur_sert"),
+    ("test_formulaire.py", "test_la_saisie_n_est_gardee_que_par_le_navigateur"),
+    ("test_solde_fusion.py", "test_l_accueil_cite_les_deux_recettes_hors_du_travail"),
+    ("test_ecrans.py", "test_aucune_page_ne_se_decale_en_se_chargeant"),
+    ("test_ecrans.py", "test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque"),
+)
+
+
+def test_ce_qui_est_lent_sans_etre_une_regle_n_est_pas_de_la_suite_rapide():
+    perdus = [(f, t) for (f, t) in HORS_DE_LA_SUITE_RAPIDE if t not in _fonctions(f)]
+    assert not perdus, f"{perdus} : ces tests n'existent plus"
     assert [t for t in HORS_DE_LA_SUITE_RAPIDE if conftest.niveau(*t) == "rapide"] == []
 
 
-def test_les_gardes_d_une_seconde_sont_de_la_suite_rapide():
-    """Ensemble, une seconde et demie : la suite rapide, que chaque session
-    joue avant d'envoyer, les porte désormais."""
+def test_les_tests_des_pages_qui_ont_rougi_main_sont_du_filet_du_site():
+    assert [garde for garde in GARDES_DU_SITE if garde not in conftest.SITE] == []
+
+
+def test_ce_qui_refait_les_temoins_n_est_pas_du_filet_du_site():
+    """Cinq minutes à lui seul, quand le reste du filet en prend une ou deux ;
+    et une session qui retouche une page vient de refaire les témoins."""
+    assert ("test_web.py", "test_les_temoins_du_portage_sont_a_jour") not in conftest.SITE
+
+
+def test_les_gardes_qui_ont_rougi_main_sont_de_la_suite_rapide():
+    """Rapides et souvent rouges : la suite rapide, qu'une session joue avant
+    d'envoyer dès qu'elle touche au calcul, les porte."""
     assert [garde for garde in GARDES_RAPIDES if conftest.niveau(*garde) != "rapide"] == []
 
 
