@@ -8483,6 +8483,7 @@ moyenne ; obtenir le règlement de la caisse des sénateurs, dont la pension est
 estimée ; relire, sur les sites de la Caisse des dépôts et de la CNRACL, la fiche
 des cantonniers et les deux doctrines que nomme la note des emplois classés.
 Notes :
+`193/2026-12-25-les-assurances-et-cinq-listes.md`,
 `193/2026-12-25-un-seul-compte-de-regimes.md`,
 `193/2026-12-25-neuf-listes-officielles.md`,
 `193/2026-12-25-la-limite-d-age-des-ouvriers-de-l-etat.md`,
@@ -8490,8 +8491,7 @@ Notes :
 `193/2026-12-24-les-ages-de-chaque-regime.md`,
 `193/2026-12-24-le-droit-de-chaque-regime.md`,
 `193/2026-12-24-les-montants-d-apres-2026.md`,
-`193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
-`193/2026-12-22-le-nom-le-compte-et-les-familles.md`.
+`193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

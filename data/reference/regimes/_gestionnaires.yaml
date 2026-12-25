@@ -127,7 +127,8 @@ gestionnaires:
     dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-
       Les institutions des régimes professionnels de salariés, des banques,
-      de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP
+      des assurances, de la sécurité sociale, des caisses d'épargne, des CCI
+      ou des VRP
     collectif: true
   ipacte:
     fin: {annee: 1971, texte: "Décret n° 70-1277 du 23 décembre 1970 : l'Ircantec la remplace au 1er janvier 1971"}

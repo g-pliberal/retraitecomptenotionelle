@@ -1117,8 +1117,8 @@ inventaire:
     nom: Régimes professionnels de salariés intégrés à l'Agirc-Arrco
     famille: complementaire_prive
     population: >-
-      Les anciens des banques, de la sécurité sociale, des caisses d'épargne, des CCI,
-      les VRP et les cadres agricoles.
+      Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne,
+      des CCI, les VRP et les cadres agricoles.
     creation: 1947
     fermeture: 1993
     extinction: null
@@ -1140,6 +1140,13 @@ inventaire:
         \ à l'Arrco et à l'Agirc au 1er janvier 1994, droits figés au 31 décembre 1993,\
         \ complément bancaire différentiel), modifié par l'accord du 25 février 2005\
         \ (hors JORF)", id: null}
+    - {reference: "accord du 2 février 1995 relatif aux retraites, avenant du 7 juillet\
+        \ 1995 et protocole du 28 décembre 1995 (conventions collectives des sociétés\
+        \ d'assurances et de l'inspection d'assurance) : le régime de retraite professionnel,\
+        \ fermé au 31 décembre 1995, ses droits non repris par l'Arrco provisionnés\
+        \ (hors JORF)", id: null}
+    - {reference: "avis du 14 février 2009 relatif au transfert par la CREPPSA de ses\
+        \ provisions ou réserves à la SACRA (loi n° 2003-775, article 116)", id: JORFARTI000020252001}
     - {reference: "arrêté du 4 mai 1956 portant approbation d'une refonte du règlement\
         \ de retraites du personnel au sol de la Compagnie nationale Air France (affiliation\
         \ obligatoire du personnel statutaire, modifié jusqu'à l'arrêté du 31 décembre\
@@ -1155,8 +1162,8 @@ inventaire:
       de 35 % du dernier salaire en 42 ans, la Sécurité sociale déduite, et 16 % de
       cotisation ; les barèmes propres de la CPPOSS, de la CGRCE, des CCI, de l'IRREP,
       de la CAMARCA et du personnel au sol d'Air France (règlement de 1956, régime différentiel
-      de 1993), le complément différentiel de 1994 et son rabot, et l'Agirc du cadre
-      bancaire ne le sont pas.
+      de 1993), les points de la CREPPSA, le complément différentiel de 1994 et son
+      rabot, et l'Agirc du cadre bancaire ne le sont pas.
 
   - code: enseignants_prive_additionnel
     nom: >-

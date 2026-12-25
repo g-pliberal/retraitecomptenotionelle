@@ -14,7 +14,11 @@
 #   hors      sinon, pourquoi ce n'est pas un régime de retraite ;
 #   ensemble  pourquoi la fiche porte aussi une autre ligne de la même liste,
 #             ou en réunit d'autres (`caisse.reunit`). Sans lui, le test refuse :
-#             la source les compte à part, et la fiche les fusionnerait à tort.
+#             la source les compte à part, et la fiche les fusionnerait à tort ;
+#   sans_fiche  ce que la ligne nomme et qui n'a pas de fiche, et pourquoi. Le
+#             test énumère ces trous : aucun ne s'ouvre sans qu'on le voie ;
+#   francs    ce que la caisse versait, au décret de 1993, qui la taxait par
+#             pension servie : son montant dit combien elle en servait.
 #
 # `nommes_ailleurs`, au bas du fichier : les régimes en cours ou fermés
 # qu'aucune de ces listes ne nomme, et le texte qui dit d'où ils viennent.
@@ -299,6 +303,206 @@ listes:
       - {nom: "Régime de solidarité", hors: "la maladie et le minimum vieillesse, des prestations de solidarité"}
       - {nom: "Régime de protection sociale en milieu rural", regimes: [polynesie_milieu_rural]}
 
+  - code: assurance_retraite
+    titre: "Site de l'Assurance retraite, « Régimes spéciaux de retraite » : ses dix-neuf puces"
+    source: https://www.lassuranceretraite.fr/portail-info/hors-menu/annexe/salaries/mes-interruptions-de-carriere/regimes-speciaux-retraite.html
+    note: "Page sans date, lue le 25 décembre 2026 : elle nomme encore des régimes repris par un autre."
+    lignes:
+      - {nom: "Banque de France", regimes: [banque_de_france]}
+      - {nom: "Caisses départementales de retraite des départements du Bas-Rhin, du Haut-Rhin et de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Chambres de commerce et d'industrie de Colmar, de Strasbourg, de Toulon, de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes", sans_fiche: "celle de Toulon : aucun texte de retraite à son nom dans l'index"}
+      - {nom: "Chemins de fer secondaires d'intérêt général et des chemins de fer d'intérêt local et de tramways", regimes: [chemins_fer_secondaires]}
+      - {nom: "Clercs et employés de notaires", regimes: [crpcen]}
+      - {nom: "Collectivités locales", regimes: [cnracl]}
+      - {nom: "Comédie française", regimes: [comedie_francaise]}
+      - {nom: "Fonctionnaires civils et militaires de l'Etat", regimes: [fonction_publique_etat]}
+      - {nom: "Imprimerie nationale", regimes: [imprimerie_nationale]}
+      - {nom: "Industries électriques et gazières", regimes: [ieg]}
+      - {nom: "Marins", regimes: [marins]}
+      - {nom: "Mines", regimes: [mines]}
+      - {nom: "Ouvriers des établissements industriels de l'Etat", regimes: [fspoeie]}
+      - {nom: "Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "Régie autonome des transports parisiens (RATP)", regimes: [ratp]}
+      - {nom: "Régimes de retraite de diverses communes et de divers établissements publics des départements du Bas-Rhin, Haut-Rhin et de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Société d'exploitation industrielle des tabacs et allumettes (Seita)", regimes: [seita]}
+      - {nom: "Société nationale des chemins de fer (SNCF)", regimes: [sncf]}
+      - {nom: "Théâtre national de l'Opéra de Paris", regimes: [opera_de_paris]}
+
+  - code: impots_france_italie
+    titre: "Liste des régimes de retraites reconnus à des fins fiscales, échange de lettres du 20 décembre 2000 entre la France et l'Italie (BOI-ANNX-000341-20130909)"
+    source: https://bofip.impots.gouv.fr/export/pdf/5319
+    note: >-
+      Les régimes de 2000 : ceux qu'un autre a repris depuis répondent par lui, ou
+      par leur ligne de l'inventaire. Deux colonnes, la base et la complémentaire :
+      une ligne qui ne nomme que le régime général à la base répond par l'autre.
+    lignes:
+      - {nom: "I. Salariés du privé non agricole : Cnavts ; Agirc et Arrco", regimes: [regime_general, agirc_arrco]}
+      - {nom: "I bis. Mineurs : CANSSM ; Carcom", regimes: [mines, carcom]}
+      - {nom: "I bis. Personnels de l'Opéra de Paris", regimes: [opera_de_paris]}
+      - {nom: "I bis. Personnels de la Comédie Française", regimes: [comedie_francaise]}
+      - {nom: "I bis. Personnels de la Chambre de commerce et d'industrie de Paris", regimes: [cci_paris]}
+      - {nom: "I bis. Personnels hospitaliers et des collectivités locales : CNRACL", regimes: [cnracl]}
+      - {nom: "I bis. Clercs et employés de notaires : CRPCEN", regimes: [crpcen]}
+      - {nom: "I bis. Personnels des industries électriques et gazières", regimes: [ieg]}
+      - {nom: "I bis. Personnels de la RATP", regimes: [ratp]}
+      - {nom: "I bis. Personnels de la Banque de France", regimes: [banque_de_france]}
+      - {nom: "I bis. Personnels de la SNCF", regimes: [sncf]}
+      - {nom: "I bis. Personnels du Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "I bis. Marins : Enim", regimes: [marins]}
+      - {nom: "I bis. Fonctionnaires de l'Etat", regimes: [fonction_publique_etat]}
+      - {nom: "I bis. Ouvriers de l'Etat", regimes: [fspoeie]}
+      - {nom: "I bis. Personnels de la Caisse autonome nationale de sécurité sociale dans les mines", regimes: [canssm_personnel]}
+      - {nom: "I ter. Agents non titulaires de l'Etat et des collectivités publiques : Ircantec", regimes: [ircantec]}
+      - {nom: "I ter. Personnel navigant de l'aviation civile : CRPNPAC", regimes: [crpnpac]}
+      - {nom: "I ter. Personnel des Caisses d'épargne : CGRCE", regimes: [regimes_professionnels_integres]}
+      - {nom: "II. 1. Artisans : Cancava, base et complémentaire", regimes: [cancava, rco_artisans]}
+      - {nom: "II. 2. Industriels et commerçants : Organic", regimes: [organic]}
+      - {nom: "II. 3. Entrepreneurs du bâtiment et des travaux publics : RCE-BTP, en extinction", regimes: [entrepreneurs_batiment]}
+      - {nom: "II. 4. Professions libérales : Cnavpl", regimes: [cnavpl]}
+      - {nom: "II. 4. 1. Notaires : CRN", regimes: [cprn_complementaire]}
+      - {nom: "II. 4. 2. Officiers ministériels : Cavom", regimes: [cavom_complementaire]}
+      - {nom: "II. 4. 3. Médecins : CARMF", regimes: [carmf_complementaire]}
+      - {nom: "II. 4. 4. Dentistes : CARCD", regimes: [carcdsf_complementaire]}
+      - {nom: "II. 4. 5. Pharmaciens : CAVP", regimes: [cavp_complementaire]}
+      - {nom: "II. 4. 6. Sages-femmes : Carsaf", regimes: [asv_sages_femmes, carcdsf_complementaire], ensemble: "la Carsaf n'avait que son ASV ; ses affiliées sont à la complémentaire des dentistes depuis la fusion de 2009"}
+      - {nom: "II. 4. 7. Infirmiers : Carpimko", regimes: [carpimko_complementaire]}
+      - {nom: "II. 4. 8. Vétérinaires : CARPV", regimes: [carpv_complementaire]}
+      - {nom: "II. 4. 9. Agents généraux d'assurance : Cavamac", regimes: [cavamac_complementaire]}
+      - {nom: "II. 4. 10. Experts-comptables : Cavec", regimes: [cavec_complementaire]}
+      - {nom: "II. 4. 11. Géomètres : Carge", regimes: [cipav_complementaire], ensemble: "la Cipav a repris ses affiliés le 1er janvier 2000 (décret n° 99-913)"}
+      - {nom: "II. 4. 12. Artistes non créateurs : Crea", regimes: [crea]}
+      - {nom: "II. 4. 12. Artistes et musiciens : Ircec", regimes: [ircec_raap]}
+      - {nom: "II. 4. 12. Auteurs et compositeurs dramatiques : RACD", regimes: [ircec_racd]}
+      - {nom: "II. 4. 12. Auteurs et compositeurs de musique : RACL", regimes: [ircec_racl]}
+      - {nom: "II. 4. 13. Architectes : Cipav", regimes: [cipav_complementaire]}
+      - {nom: "II. 4. 14. Avocats : CNBF", regimes: [cnbf, cnbf_complementaire]}
+      - {nom: "III. Travailleurs non salariés agricoles : MSA", regimes: [msa_non_salaries]}
+      - {nom: "IV. Divers : UCREPPSA", regimes: [regimes_professionnels_integres], ensemble: "le complément des assurances est servi comme ceux des banques et des caisses d'épargne, après la reprise par l'Arrco"}
+
+  - code: budget_2026_protection_sociale
+    titre: "Annexe « Protection sociale » du projet de budget de 2026, tableau 6 : les subventions de l'État aux régimes de sécurité sociale"
+    source: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089977/file/2-Jaune2026_Protection_Sociale-1.pdf
+    lignes:
+      - {nom: "195. Caisse de retraite de l'Opéra de Paris", regimes: [opera_de_paris]}
+      - {nom: "195. Caisse de retraite de la Comédie française", regimes: [comedie_francaise]}
+      - {nom: "195. Régime d'allocation viagères des gérant de tabacs (RAVGDT)", regimes: [gerants_debits_tabac]}
+      - {nom: "197. Etablissement national des invalides de la marine (ENIM)", regimes: [marins]}
+      - {nom: "174. Caisse nationale des industries électriques et gazières", regimes: [ieg]}
+      - {nom: "204. Agence de santé de Wallis et Futuna", hors: "l'hôpital et les soins de l'archipel, sans retraite"}
+      - {nom: "169. Caisse nationale militaire de sécurité sociale", hors: "l'assurance maladie des militaires, sans retraite"}
+      - {nom: "195. Compensation, régime de retraites de la SEITA", regimes: [seita]}
+      - {nom: "195. Compensation, caisse autonome nationale de sécurité sociale dans les mines (CANSSM)", regimes: [mines]}
+      - {nom: "195. Compensation, allocation supplémentaire de retraite de l'ORTF", regimes: [ortf]}
+      - {nom: "195. Compensation, caisse de retraites des régies ferroviaires d'outre-mer", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "198. Compensation, anciens agents d'Afrique du Nord : SNCF / RATP", regimes: [chemins_fer_afrique_nord, transports_urbains_afrique_nord], ensemble: "la source réunit elle-même ce que versent les deux caisses"}
+      - {nom: "198. Compensation, charges de retraite de la SNCF", regimes: [sncf]}
+      - {nom: "198. Compensation, charges de retraite de la RATP", regimes: [ratp]}
+
+  - code: fonds_special_1993
+    titre: "Décret n° 93-426 du 18 mars 1993, article 2 : les caisses qui contribuent au fonds spécial d'allocation vieillesse"
+    source: LEGIARTI000006928885
+    note: >-
+      Le recensement le plus fin de ceux d'ici : cent quinze caisses de base, jusqu'aux
+      communes qui ne servent plus qu'une pension. Chacune verse 219 F par pension,
+      rente ou allocation de vieillesse servie à qui en a l'âge, ayants droit compris
+      (article 1er ; code de la sécurité sociale, D. 814-23, LEGIARTI000006739781) : le
+      montant dit donc combien elle en sert. L'index a perdu le premier chiffre de deux
+      montants, ceux des chemins de fer secondaires (6 095 208 F) et de la RATP
+      (8 819 349 F) : c'est le seul qui donne un nombre entier de pensions. Les
+      assemblées et les collectivités d'outre-mer, entre autres, n'y sont pas.
+    lignes:
+      - {nom: "Caisse nationale d'assurance vieillesse", francs: 1738756194, regimes: [regime_general]}
+      - {nom: "Caisse centrale de secours mutuels agricoles", francs: 417329247, regimes: [msa_salaries]}
+      - {nom: "Caisse autonome nationale de compensation de l'assurance vieillesse artisanale", francs: 134359347, regimes: [cancava]}
+      - {nom: "Caisse de compensation de l'organisation autonome nationale de l'industrie et du commerce", francs: 189342582, regimes: [organic]}
+      - {nom: "Caisse nationale d'assurance vieillesse des professions libérales", francs: 26119692, regimes: [cnavpl]}
+      - {nom: "Caisse nationale des barreaux français", francs: 1449561, regimes: [cnbf]}
+      - {nom: "Caisse nationale d'assurance vieillesse mutuelle agricole", francs: 456546453, regimes: [msa_non_salaries]}
+      - {nom: "Etat (pour ses fonctionnaires civils et militaires)", francs: 298149447, regimes: [fonction_publique_etat]}
+      - {nom: "Imprimerie nationale (pour son personnel soumis à la loi du 29 juin 1927 modifié)", francs: 22119, regimes: [imprimerie_nationale]}
+      - {nom: "Fonds spécial des pensions des ouvriers des établissements industriels de l'Etat", francs: 23665578, regimes: [fspoeie]}
+      - {nom: "Chemin de fer de l'Hérault, cantonniers de l'Isère", francs: 3942, regimes: [cantonniers_etat], ensemble: "personne ne publie leurs comptes à part"}
+      - {nom: "Caisse nationale de retraites des agents des collectivités locales", francs: 92153229, regimes: [cnracl]}
+      - {nom: "Caisse des chemins de fer éthiopiens", francs: 14673, regimes: [chemin_fer_franco_ethiopien]}
+      - {nom: "Caisse des régies ferroviaires d'outre-mer", francs: 125706, regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "Etablissement national des invalides de la marine (caisse de retraites des marins français)", francs: 19880601, regimes: [marins]}
+      - {nom: "Caisse autonome nationale de la sécurité sociale dans les mines", francs: 89774232, regimes: [mines]}
+      - {nom: "Caisse des retraites de la société nationale des chemins de fer français", francs: 74547600, regimes: [sncf]}
+      - {nom: "Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways", francs: 6095208, regimes: [chemins_fer_secondaires]}
+      - {nom: "Caisse de retraites de la régie autonome des transports parisiens", francs: 8819349, regimes: [ratp]}
+      - {nom: "Electricité de France et Gaz de France (pour les agents soumis au statut national du personnel des industries électriques et gazières)", francs: 28540299, regimes: [ieg]}
+      - {nom: "Caisse de retraites de la Banque de France", francs: 2828823, regimes: [banque_de_france]}
+      - {nom: "Caisse de retraites de l'Opéra et de l'Opéra-Comique", francs: 259953, regimes: [opera_de_paris]}
+      - {nom: "D.D.E. de Maine-et-Loire", francs: 876, regimes: [cantonniers_etat], ensemble: "sans doute des cantonniers : la direction de l'équipement a succédé aux Ponts et Chaussées"}
+      - {nom: "Caisse de retraites et de prévoyance des clercs et employés de notaires", francs: 7596453, regimes: [crpcen]}
+      - {nom: "Caisse de retraites du personnel de la Comédie-Française", francs: 63729, regimes: [comedie_francaise]}
+      - {nom: "Caisse de retraites de la chambre de commerce et d'industrie de Paris", francs: 403179, regimes: [cci_paris]}
+      - {nom: "Caisse de retraites des employés de la chambre de commerce et d'industrie de Lille, Roubaix-Tourcoing", francs: 17739, regimes: [cci_roubaix]}
+      - {nom: "Chambre de commerce et d'industrie de Strasbourg", francs: 1752, regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Caisse de secours et de pensions du personnel de la chambre de commerce et d'industrie de la Moselle", francs: 1971, regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Chambre de commerce et d'industrie de Colmar (pour son personnel)", francs: 876, regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Port autonome de Strasbourg (pour son personnel)", francs: 40077, regimes: [port_strasbourg]}
+      - {nom: "Caisse autonome nationale de la sécurité sociale dans les mines (pour son personnel)", francs: 143664, regimes: [canssm_personnel]}
+      - {nom: "Service d'exploitation industrielle des tabacs et des allumettes", francs: 2462217, regimes: [seita]}
+      - {nom: "Caisse départementale des retraites de la Moselle", francs: 41829, regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Caisse départementale des retraites du Bas-Rhin", francs: 40296, regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Caisse départementale des retraites du Haut-Rhin", francs: 14016, regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Caisse mutuelle d'assurance vieillesse des cultes", francs: 15397233, regimes: [cavimac]}
+      - nom: "Communes de la Moselle"
+        regimes: [caisses_locales_alsace_moselle]
+        ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"
+        francs: {Amnéville: 1095, Creutzwald: 876, Forbach: 10074,
+          Freyming-Merlebach: 2847, Hagondange: 219, Hombourg-Haut: 219,
+          "L'Hôpital": 438, Maizières-lès-Metz: 876, Metz: 95703,
+          Montigny-lès-Metz: 3504, Petite-Rosselle: 1314, Rombas: 438,
+          Saint-Avold: 1971, Sainte-Marie-aux-Chênes: 657, Sarralbe: 1095,
+          Stiring-Wendel: 1314, Talange: 219}
+      - nom: "Communes du Bas-Rhin"
+        regimes: [caisses_locales_alsace_moselle]
+        ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"
+        francs: {Barr: 1314, Benfeld: 438, Bischeim: 4599, Bischwiller: 3285,
+          La Broque: 1314, Brumath: 1752, Erstein: 876, Haguenau: 9198,
+          Illkirch-Graffenstaden: 438, Ingwiller: 657, Lingolsheim: 1533,
+          Obernai: 2628, Saverne: 5475, Schiltigheim: 8322, Sélestat: 6789,
+          Seltz: 219, Soufflenheim: 219, Strasbourg: 202356, Wissenbourg: 657}
+      - nom: "Communes du Haut-Rhin"
+        regimes: [caisses_locales_alsace_moselle]
+        ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"
+        francs: {Altkirch: 2190, Bollwiller: 657, Brunstatt: 1095, Cernay: 1314,
+          Colmar: 31317, Dannemarie: 219, Ensisheim: 438, Guebwiller: 3066,
+          Habsheim: 219, Huningue: 1095, Illzach: 1533, Ingersheim: 657,
+          Kaysersberg: 438, Kembs: 657, Lutterbach: 219, Kingersheim: 1095,
+          Masevaux: 438, Metzeral: 438, Mulhouse: 61977, Munster: 2847,
+          Neuf-Brisach: 657, Pfastatt: 1752, Ribeauvillé: 1971, Riedisheim: 3504,
+          Rouffach: 1752, Saint-Louis: 2847, Sainte-Marie-aux-Mines: 3723,
+          Soultz: 1533, Staffelfelden: 657, Thann: 1533, Vieux-Thann: 219,
+          Village-Neuf: 876, Wittelsheim: 1095, Wittenheim: 1095}
+      - nom: "Établissements publics de la Moselle"
+        regimes: [caisses_locales_alsace_moselle]
+        ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"
+        francs: {Centre hospitalier de Metz: 2628,
+          Centre hospitalier de Thionville: 219}
+      - nom: "Établissements publics du Bas-Rhin"
+        regimes: [caisses_locales_alsace_moselle]
+        ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"
+        francs: {Hospices civils de Strasbourg: 126363,
+          Centre hospitalier général de Haguenau: 2190,
+          Centre hospitalier de Wissembourg: 7446}
+      - nom: "Établissements publics du Haut-Rhin"
+        regimes: [caisses_locales_alsace_moselle]
+        ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"
+        francs: {Hospices civils de Colmar: 49932,
+          Centre hospitalier de Mulhouse: 43362, Hôpital civil de Pfastatt: 3066}
+
+  - code: fonds_special_1984
+    titre: "Décret n° 84-104 du 9 février 1984, article 2 : les caisses de la même liste que celle de 1993 ne nomme plus"
+    source: LEGIARTI000006766410
+    lignes:
+      - {nom: "Caisse de retraites de la Compagnie générale des eaux", regimes: [compagnie_generale_eaux]}
+      - {nom: "Caisse de retraites du Crédit foncier de France", regimes: [credit_foncier]}
+      - {nom: "Caisse de retraites complémentaires du personnel titulaire de la chambre de commerce et d'industrie et du port autonome du Havre", regimes: [ports_autonomes_titulaires], ensemble: "un règlement par port, et aucun ne publie ses comptes"}
+      - {nom: "Morhange, centre hospitalier de Sélestat, syndicat intercommunal d'adduction d'eau potable d'Ensisheim-Bollwiller et environs", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+
 # Les régimes en cours ou fermés qu'aucune de ces listes ne nomme.
 nommes_ailleurs:
   cafat_nouvelle_caledonie: "loi organique n° 99-209, article 22 : la Nouvelle-Calédonie règle sa protection sociale"
@@ -307,12 +511,8 @@ nommes_ailleurs:
   wallis_et_futuna: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : l'assemblée territoriale délibère de la sécurité sociale"
   fonctionnaires_pacifique: "décret n° 54-48 du 4 janvier 1954, qui crée la caisse locale de retraites de Nouvelle-Calédonie"
   elus_pacifique: "loi organique n° 99-209, articles 78 et 163, et délibération polynésienne n° 90-95 AT du 13 septembre 1990"
-  canssm_personnel: "statut du personnel de la CANSSM, titre II, annexé à l'arrêté du 13 novembre 2009"
-  ports_autonomes_titulaires: "arrêtés du 26 novembre 1943 et du 4 juin 1946 : les règlements des ports du Havre et de Bordeaux"
   pilotes_maritimes: "code des transports, L. 5341-8 : une caisse de retraites complémentaires dans chaque station de pilotage"
   assemblee_union_francaise: "loi n° 62-698 du 27 juin 1962, la caisse des membres de l'ancienne Assemblée"
-  caisses_locales_alsace_moselle: "décret n° 84-104 du 9 février 1984, article 2 : la liste de ces caisses"
   crfm_mayotte: "loi n° 2001-616, article 64-1 : la caisse de retraite des fonctionnaires et agents publics de Mayotte"
   crfom: "loi du 14 avril 1924, article 71 : la caisse intercoloniale de retraites"
-  entrepreneurs_batiment: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950"
   fonctionnaires_algerie_maroc_tunisie: "loi du 30 décembre 1903, qui crée la caisse des retraites de l'Algérie, et les textes du Maroc et de Tunisie"

@@ -61,11 +61,12 @@ sont aussi des disparus et des parts de régime, ne s'y écrivent jamais comme u
 nombre de régimes sans dire ce qu'ils comptent.
 
 **Une liste se vérifie contre les sources, pas contre nos fiches.**
-`data/reference/regimes/_listes_officielles.yaml` recopie neuf listes
+`data/reference/regimes/_listes_officielles.yaml` recopie les listes
 officielles, ligne à ligne, avec le régime qui répond à chacune ou la raison de
 son absence. Deux lignes qui mènent à une même fiche demandent une raison
 écrite : c'est ainsi que se voit une fusion à tort. Un régime qu'aucune ne nomme
-s'y déclare, avec son texte.
+s'y déclare, avec son texte. Une liste s'y recopie avant qu'on dise ce qu'elle
+apprend : lue à l'œil, un sigle échappe.
 
 **La liste est arrêtée depuis le 25 décembre 2026.** Aucune liste officielle
 n'est complète, et chaque recherche de plus en ouvrait une autre : la liste

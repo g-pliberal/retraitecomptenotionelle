@@ -12,15 +12,20 @@ extinction: null
 succede_a: []
 integre_dans: agirc_arrco
 population: >-
-  Les anciens des banques, de la sécurité sociale, des caisses d'épargne, des
-  CCI, les VRP et les cadres agricoles.
+  Les anciens des banques, des assurances, de la sécurité sociale, des caisses
+  d'épargne, des CCI, les VRP et les cadres agricoles.
 notes: >-
   Personnels des banques AFB (régime professionnel intégré en 1994), des
   organismes de sécurité sociale (CPPOSS, 1994), des caisses d'épargne (CGRCE,
   2000), du Crédit agricole, des CCI, VRP (IRREP) et cadres agricoles
   (CAMARCA, 1973) : des régimes CHAPEAU à prestations définies, servis à la
   place de l'Arrco et de l'Agirc jusqu'à leur intégration. La fiche porte le
-  barème bancaire, le seul lisible, pour tous.
+  barème bancaire, le seul lisible, pour tous. Celui des sociétés d'assurances
+  (CREPPSA, accord du 30 juin 1978) était en points, au-dessus de l'Arrco et de
+  l'Agirc : l'Arrco en a repris une part au 1er janvier 1994, et le reste, fermé
+  au 31 décembre 1995, est servi en complément. Une société commune aux
+  assureurs, la SACRA, en garde les provisions ; la valeur du point était de
+  6,0515 € au 1er novembre 2023.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
@@ -35,6 +40,8 @@ inventaire:
     - {reference: "décret n° 2002-1012 du 19 juillet 2002, article 21 (affiliation à la CAMARCA)", id: LEGIARTI000006602079}
     - {reference: "Fondation IFRAP, « La réforme des retraites des banques » (72 à 75 % du dernier salaire en 42 ans, cotisation de 12 à 20 %)", id: null}
     - {reference: "accord professionnel de la banque du 13 septembre 1993 (intégration à l'Arrco et à l'Agirc au 1er janvier 1994, droits figés au 31 décembre 1993, complément bancaire différentiel), modifié par l'accord du 25 février 2005 (hors JORF)", id: null}
+    - {reference: "accord du 2 février 1995 relatif aux retraites, avenant du 7 juillet 1995 et protocole du 28 décembre 1995 (conventions collectives des sociétés d'assurances et de l'inspection d'assurance) : le régime de retraite professionnel, fermé au 31 décembre 1995, ses droits non repris par l'Arrco provisionnés (hors JORF)", id: null}
+    - {reference: "avis du 14 février 2009 relatif au transfert par la CREPPSA de ses provisions ou réserves à la SACRA (loi n° 2003-775, article 116)", id: JORFARTI000020252001, fiche: "avis du 14 février 2009 : les réserves du régime des assurances, confiées à la SACRA"}
     - {reference: "arrêté du 4 mai 1956 portant approbation d'une refonte du règlement de retraites du personnel au sol de la Compagnie nationale Air France (affiliation obligatoire du personnel statutaire, modifié jusqu'à l'arrêté du 31 décembre 1991)", id: JORFTEXT000000434601}
     - {reference: "arrêté du 1er juin 1993 approuvant le règlement de retraite et le règlement du régime différentiel du personnel au sol d'Air France, qui se substituent au règlement antérieur", id: JORFTEXT000000712110}
     - {reference: "arrêté du 11 janvier 1994 portant extension de l'avenant du 14 décembre 1992 étendant la convention collective nationale du 14 mars 1947 (Agirc) au personnel au sol d'Air France", id: JORFTEXT000000729483}
@@ -43,9 +50,9 @@ inventaire:
     complément de 35 % du dernier salaire en 42 ans, la Sécurité sociale
     déduite, et 16 % de cotisation ; les barèmes propres de la CPPOSS, de
     la CGRCE, des CCI, de l'IRREP, de la CAMARCA et du personnel au sol
-    d'Air France (règlement de 1956, régime différentiel de 1993), le
-    complément différentiel de 1994 et son rabot, et l'Agirc du cadre
-    bancaire ne le sont pas.
+    d'Air France (règlement de 1956, régime différentiel de 1993), les
+    points de la CREPPSA, le complément différentiel de 1994 et son rabot,
+    et l'Agirc du cadre bancaire ne le sont pas.
 structure:
   type_calcul: annuites
 liquidation:
@@ -89,7 +96,7 @@ cotisation:
     taux_cotisation_retraite: 0.1600
     part_salariale: 0.30
 caisse:
-  relue: {le: 2026-12-23, regle: "ecb6d442f7b1"}
+  relue: {le: 2026-12-25, regle: "01da8a88554f"}
   ident: regimes_professionnels_integres
   rang: 24
   famille: prive
@@ -110,12 +117,14 @@ caisse:
   reserves: >-
     Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.
   effectifs_manquent: >-
-    Source cherchée : le nombre de pensionnés de chaque régime intégré, que
-    les institutions ne publient pas.
+    Source cherchée : le nombre de pensionnés de chaque régime intégré. Seul
+    celui des assurances le publie : 56 236 retraités fin 2025, 190 € par mois
+    en moyenne (site de la SACRA, la société qui en garde l'argent).
   decide: >-
     Les accords de chaque profession, puis ceux de l'Agirc-Arrco.
   fait: >-
     Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments.
   simulateur: >-
     Il applique à tous les règles de la banque ; celles des organismes de Sécurité
-    sociale, des caisses d'épargne ou d'Air France n'y sont pas.
+    sociale, des caisses d'épargne ou d'Air France n'y sont pas. Un salarié des
+    assurances s'y simule comme les autres salariés du privé, sans ce complément.

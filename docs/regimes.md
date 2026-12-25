@@ -98,7 +98,7 @@ repris par un autre.
 | RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) (`ircec_raap_taux_amenage`) | libéral | depuis 2016 | ◐ partiel | `auteur_dramatique`, `auteur_lyrique` | Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage le seuil d'affiliation de 900 SMIC horaires, qui tient à la personne, et le manque : le minimum de trente points n'est pas appliqué. |
 | Régime des auteurs et compositeurs dramatiques (IRCEC) (`ircec_racd`) | libéral | depuis 1964 | ◐ partiel | `auteur_dramatique` | Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en rendement à toute la carrière ; le plafond de 597 500 € est arrondi à treize plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`). |
 | Régime des auteurs et compositeurs lyriques (IRCEC) (`ircec_racl`) | libéral | depuis 1962 | ◐ partiel | `auteur_lyrique` | Le barème du point vient du seul mémo 2026 de l'IRCEC, appliqué à toute la carrière ; le seuil d'affiliation (3 170 €) est ignoré et le plafond de 435 938 € arrondi à huit plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`). |
-| Régimes professionnels de salariés intégrés à l'Agirc-Arrco (`regimes_professionnels_integres`) | complémentaire, privé | depuis 1947, fermé en 1993 | ◐ partiel | `salarie_regime_professionnel_integre` | La fiche porte le barème bancaire pour toutes les populations : le complément de 35 % du dernier salaire en 42 ans, la Sécurité sociale déduite, et 16 % de cotisation ; les barèmes propres de la CPPOSS, de la CGRCE, des CCI, de l'IRREP, de la CAMARCA et du personnel au sol d'Air France (règlement de 1956, régime différentiel de 1993), le complément différentiel de 1994 et son rabot, et l'Agirc du cadre bancaire ne le sont pas. |
+| Régimes professionnels de salariés intégrés à l'Agirc-Arrco (`regimes_professionnels_integres`) | complémentaire, privé | depuis 1947, fermé en 1993 | ◐ partiel | `salarie_regime_professionnel_integre` | La fiche porte le barème bancaire pour toutes les populations : le complément de 35 % du dernier salaire en 42 ans, la Sécurité sociale déduite, et 16 % de cotisation ; les barèmes propres de la CPPOSS, de la CGRCE, des CCI, de l'IRREP, de la CAMARCA et du personnel au sol d'Air France (règlement de 1956, régime différentiel de 1993), les points de la CREPPSA, le complément différentiel de 1994 et son rabot, et l'Agirc du cadre bancaire ne le sont pas. |
 | Régime additionnel de retraite des enseignants du privé sous contrat (`enseignants_prive_additionnel`) | spécial | depuis 2005 | ✅ modélisé | `maitre_enseignement_prive`, `maitre_enseignement_prive_instituteur` |  |
 | Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec | complémentaire, privé | depuis 1979 | ✚ à modéliser | — | Aucun statut ne route le représentant au Parlement européen : le statut `elu_local` porte l'Ircantec des élus locaux, pas cette affiliation au régime général et à l'Ircantec sur l'indemnité parlementaire européenne de 1979 à 2009. Il faudrait un statut qui route les deux régimes sur ce revenu, et dire, pour les mandats postérieurs au 14 juillet 2009, que la pension européenne est hors du modèle. La fiche `parlement_europeen_affiliation` lit l'article 6. |
 
@@ -234,7 +234,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | CAFAT, la caisse de sécurité sociale de la Nouvelle-Calédonie | — | Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT) |
 | Caisse des prestations sociales de Wallis-et-Futuna | — | Retraite des salariés de Wallis-et-Futuna |
 | Fédération Agirc-Arrco | — | Retraite complémentaire obligatoire des cultes (Arrco, puis Agirc-Arrco) ; Caisse de retraite complémentaire des ouvriers mineurs (CARCOM) ; Retraite complémentaire Agirc-Arrco |
-| Les institutions des régimes professionnels de salariés, des banques, de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP | — | Régimes professionnels de salariés intégrés à l'Agirc-Arrco |
+| Les institutions des régimes professionnels de salariés, des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP | — | Régimes professionnels de salariés intégrés à l'Agirc-Arrco |
 | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | Caisse des dépôts et consignations | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) ; Affiliation des élus locaux à l'Ircantec ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec |
 | Caisse de retraite du personnel navigant professionnel de l'aéronautique civile (CRPN) | — | Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première tranche de salaire ; Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), seconde tranche de salaire |
 | Institution de retraite complémentaire de l'enseignement et de la création (IRCEC) | — | Régime des artistes-auteurs professionnels (IRCEC) ; RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) ; Régime des auteurs et compositeurs dramatiques (IRCEC) ; Régime des auteurs et compositeurs lyriques (IRCEC) |
@@ -555,15 +555,32 @@ qu'aucune passe n'avait ouvertes : les régimes spéciaux que nomme l'Assurance
 retraite sur son site ; les régimes que les impôts reconnaissent depuis l'échange
 de lettres du 20 décembre 2000 entre la France et l'Italie
 (BOI-ANNX-000341-20130909) ; les régimes que l'État subventionne, au tableau 6 de
-l'annexe « Protection sociale » du budget de 2026. Deux noms seulement n'y
-répondaient à aucune ligne de l'inventaire ; ils restent sans fiche :
+l'annexe « Protection sociale » du budget de 2026. Trois noms seulement n'y
+répondaient à aucune ligne de l'inventaire :
 
+- le **régime professionnel des salariés des assurances**, que les impôts écrivent
+  « UCREPPSA », le sigle de l'union de ses caisses : fermé au 31 décembre 1995, il
+  sert encore un complément au-dessus de l'Agirc-Arrco, provisionné à la SACRA. La
+  fiche des régimes professionnels intégrés, qui réunit ses semblables, le porte
+  désormais ;
 - la **chambre de commerce de Toulon**, que l'Assurance retraite range avec celles
   d'Alsace-Moselle : aucun texte de retraite à son nom dans l'index, et rien ne dit
-  si elle paie encore une pension ;
+  si elle paie encore une pension. Elle reste sans fiche ;
 - le **régime complémentaire des géomètres et des experts agricoles et fonciers**
   (décret n° 62-543, `JORFTEXT000000493885`), dont la Cipav a repris les affiliés
-  le 1er janvier 2000 (décret n° 99-913, article 1er, `JORFARTI000001319277`).
+  le 1er janvier 2000 (décret n° 99-913, article 1er, `JORFARTI000001319277`). La
+  fiche de la Cipav répond pour lui.
+
+La première lecture, faite à l'œil, n'en avait vu que deux : le sigle des
+assurances lui avait échappé. Les trois listes sont donc recopiées à leur tour
+dans `_listes_officielles.yaml`, avec le recensement le plus fin des régimes de
+base, celui des décrets qui fixaient chaque année ce que chaque caisse versait au
+fonds spécial d'allocation vieillesse (n° 84-104 et n° 93-426, déjà dépouillés le
+4 octobre). Celui de 1993 nomme chaque caisse, jusqu'aux communes d'Alsace-Moselle
+qui ne servaient plus qu'une pension, et la taxe par pension servie : le montant
+dit combien elle en servait. Aucune ne manque à l'inventaire. Les assemblées et
+les collectivités d'outre-mer, entre autres, n'y sont pas : elles viennent
+d'autres listes ou de leurs propres textes.
 
 La liste est arrêtée depuis : `docs/definitions.md` dit quand elle se rouvre.
 
