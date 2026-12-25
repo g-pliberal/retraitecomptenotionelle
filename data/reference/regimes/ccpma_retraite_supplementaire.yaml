@@ -1,0 +1,69 @@
+code: ccpma_retraite_supplementaire
+nom: Régime de retraite supplémentaire des organismes professionnels agricoles (CCPMA, Agrica)
+famille: additionnel_capitalise
+population: >-
+  Les salariés du Crédit agricole, des coopératives, de la Mutualité sociale
+  agricole et des autres organismes agricoles.
+notes: >-
+  Une retraite de plus, au-dessus de la MSA et de l'Agirc-Arrco, née le
+  1er janvier 1997, quand l'ancienne caisse de ces salariés, CCPMA Retraite, est
+  entrée à l'Arrco et à l'Agirc. Le protocole du 31 janvier 1996, étendu, crée
+  alors deux cotisations : 1,24 % pour le nouveau régime, « à titre
+  obligatoire », et 0,10 % pour garder les droits d'avant 1997 que l'Arrco et
+  l'Agirc n'ont pas repris. CCPMA Prévoyance a absorbé l'ancienne caisse fin
+  2008, puis confié les deux régimes en 2022 à une société, CCPMA Retraite
+  supplémentaire. Le régime fermé pesait encore 307 millions d'euros de
+  provisions fin 2024.
+creation: 1997
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 250
+  gestionnaire: ccpma_retraite_supplementaire
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "protocole d'accord du 31 janvier 1996 relatif à la retraite complémentaire des salariés des organismes professionnels agricoles, articles 1er et 2 (KALIARTI000042113794 et KALIARTI000042115925, hors JORF)", id: null, fiche: "protocole d'accord du 31 janvier 1996, article 2 : la cotisation obligatoire de 1,24 %"}
+    - {reference: "arrêté du 1er avril 1997, article 1er : ce protocole obligatoire pour la coopération, le crédit et la mutualité agricoles", id: JORFARTI000002482029, fiche: "arrêté du 1er avril 1997 : le protocole étendu au Crédit agricole, aux coopératives et à la Mutualité sociale agricole"}
+    - {reference: "arrêté du 16 décembre 2008 approuvant la fusion de CCPMA Retraite, institution de retraite supplémentaire, avec CCPMA Prévoyance", id: JORFTEXT000019995135}
+    - {reference: "décision n° 2022-C-55 du 21 novembre 2022 de l'Autorité de contrôle prudentiel et de résolution : CCPMA Retraite supplémentaire reçoit les contrats de CCPMA Prévoyance", id: JORFARTI000046738614, fiche: "décision n° 2022-C-55 du 21 novembre 2022 : l'agrément du fonds"}
+    - {reference: "convention collective du conseil et service en élevage, article 43, qui applique en 2025 l'« accord 1,24 % du 31 janvier 1996 » (KALIARTI000049612583, hors JORF)", id: null}
+    - {reference: "CCPMA Retraite supplémentaire, rapport sur la solvabilité et la situation financière, exercice 2024 : 201 millions d'euros de cotisations, 134 de prestations (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Une retraite placée, au-dessus de la MSA et de l'Agirc-Arrco, qu'un accord
+    étendu impose et non la loi : l'épargne de chacun garantit sa propre rente,
+    et les comptes notionnels, qui refont la répartition, n'ont rien à y
+    reprendre.
+caisse:
+  relue: {le: 2026-12-25, regle: "806db5e47cb5"}
+  ident: ccpma_retraite_supplementaire
+  rang: 246
+  famille: agricole
+  court: Organismes agricoles, supplément
+  nom: La retraite supplémentaire des organismes agricoles (CCPMA)
+  gere_par: CCPMA, groupe Agrica
+  mode: rentes
+  droits: >-
+    Une épargne au nom de chaque salarié. Les droits de l'ancienne caisse, d'avant
+    1997, sont gardés à part.
+  calcul: >-
+    L'épargne accumulée, changée en rente au départ, en plus de la retraite de
+    base et de l'Agirc-Arrco.
+  argent: >-
+    Une cotisation placée de 1,24 % du salaire, moitié employeur, moitié
+    salarié. En 2024, la caisse a reçu 201 millions d'euros et versé 134 millions.
+  effectifs_manquent: >-
+    Source cherchée : ses cotisants et ses retraités, que ses rapports ne
+    comptent pas.
+  decide: >-
+    Les fédérations de la coopération, du crédit et de la mutualité agricoles et
+    les syndicats de leurs salariés, par un accord que l'État a étendu en 1997.
+  fait: >-
+    Un étage de plus, créé le jour où l'ancienne caisse est entrée à l'Arrco et à
+    l'Agirc.
+  simulateur: >-
+    Un accord l'impose, et il ne calcule que les régimes que la loi impose. La
+    retraite de base et l'Agirc-Arrco, elles, se calculent.

@@ -60,7 +60,7 @@ DES_ASSEMBLEES = ("deputes", "senateurs", "personnel_assemblee_nationale", "pers
 SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "polynesie_milieu_rural", *DES_ASSEMBLEES)
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
-UNE_SEULE_ANNEE = ("gerants_debits_tabac", *DES_ASSEMBLEES)
+UNE_SEULE_ANNEE = ("gerants_debits_tabac", "carco", *DES_ASSEMBLEES)
 
 
 @pytest.fixture(scope="module")
@@ -721,16 +721,18 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
     fiches = len(TOUTES)
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
-    # plus de pastille. 98 depuis le 25 décembre 2026 : trois régimes que nous
-    # n'avions pas, et trois que deux fiches réunissaient à tort.
-    assert fiches == 98
+    # plus de pastille. 104 depuis le 25 décembre 2026 : trois régimes que nous
+    # n'avions pas, trois que deux fiches réunissaient à tort, et les caisses de
+    # retraite supplémentaire, quatre de métier et deux fermées.
+    assert fiches == 104
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
     # chaque assemblée a deux caisses, celle de ses élus et celle de son
-    # personnel, au lieu d'un organisme pour toutes. 81 le 25 : la caisse des
-    # Journaux officiels et celles des pilotes maritimes.
-    assert "81 organismes" in texte
+    # personnel, au lieu d'un organisme pour toutes. 87 le 25 : la caisse des
+    # Journaux officiels, celles des pilotes maritimes, et les six des retraites
+    # supplémentaires.
+    assert "87 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
 
@@ -779,6 +781,8 @@ CAISSE_DE_CHAQUE_BULLE = {
     # Les caisses des deux assemblées, une par règlement (23 décembre 2026).
     "deputes": "l'Assemblée nationale", "senateurs": "le Sénat",
     "personnel_assemblee_nationale": "l'Assemblée nationale", "personnel_senat": "le Sénat",
+    # Les caisses de retraite supplémentaire (25 décembre 2026).
+    "carco": "CARCO", "orpesc": "ORPESC",
 }
 
 
@@ -837,7 +841,10 @@ ROLES = {
         # Le 25 décembre 2026 : trois que deux fiches réunissaient, et le régime
         # rural de Polynésie, fermé en 1995.
         "chemins_fer_afrique_nord", "transports_urbains_afrique_nord", "prefecture_haut_rhin",
-        "polynesie_milieu_rural"},
+        "polynesie_milieu_rural",
+        # Le même jour, des caisses d'entreprise ou de métier, au-dessus de la
+        # complémentaire : elles ont fermé, et versent encore.
+        "caisses_entreprise_fermees", "orpesc"},
     # Une affiliation : la pension vient d'un autre régime.
     "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
                "parlement_europeen"},
@@ -868,7 +875,10 @@ def test_chaque_fiche_qui_n_est_pas_un_regime_en_cours_dit_ce_qu_elle_est():
     assert lus == ROLES
     # Les Journaux officiels et les pilotes maritimes, le 25 décembre 2026.
     assert {"journaux_officiels", "pilotes_maritimes"} <= en_cours
-    assert len(en_cours) == 63
+    # Et les quatre caisses de métier où l'employeur doit cotiser.
+    assert {"kerialis", "carco", "cpcea_retraite_supplementaire",
+            "ccpma_retraite_supplementaire"} <= en_cours
+    assert len(en_cours) == 67
 
 
 def test_un_regime_ferme_n_a_plus_de_cotisant(caisses):
@@ -885,7 +895,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("98 fiches : 63 régimes, 19 régimes fermés qui versent leurs "
+    assert titre == ("104 fiches : 67 régimes, 21 régimes fermés qui versent leurs "
                      "dernières pensions et 16 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -901,20 +911,20 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
                 if not bulle.get("role")}
     calcules = {ligne.code for ligne in charger_inventaire(DONNEES)
                 if ligne.couverture in ("modelise", "partiel")}
-    assert (len(en_cours), len(en_cours & calcules)) == (63, 57)
+    assert (len(en_cours), len(en_cours & calcules)) == (67, 57)
     pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
-    assert ("Ce site en recense 63 et en calcule 57 ; 19 autres, fermés, versent leurs "
+    assert ("Ce site en recense 67 et en calcule 57 ; 21 autres, fermés, versent leurs "
             "dernières pensions.") in pages["/"]
-    assert "et les règles de 63 régimes" in pages["/"]
-    assert ("63 Régimes recensés dont 57 calculés, un par un ; 19 autres, fermés, versent "
+    assert "et les règles de 67 régimes" in pages["/"]
+    assert ("67 Régimes recensés dont 57 calculés, un par un ; 21 autres, fermés, versent "
             "leurs dernières pensions") in pages["/methode"]
     # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
-    assert ("Le simulateur calcule 57 des 63 régimes en cours. Il garde aussi les règles de "
+    assert ("Le simulateur calcule 57 des 67 régimes en cours. Il garde aussi les règles de "
             "23 régimes fermés ou disparus et de 9 parts de régime") in pages["/methode"]
     # Aucune page n'en compte d'autres : « 89 barèmes », « 86 régimes sur 89 ».
     for chemin, texte in pages.items():
         comptes = set(re.findall(r"(\d+) (?:régimes|barèmes)\b", texte, re.I))
-        assert comptes <= {"63", "57", "19", "23"}, (chemin, comptes)
+        assert comptes <= {"67", "57", "21", "23"}, (chemin, comptes)
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1251,6 +1261,10 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         "polynesie_milieu_rural": ("CTC", {2016: (None, 6_517), 2017: (None, 6_699),
                                            2018: (None, 6_809), 2019: (None, 6_970),
                                            2020: (None, 6_968)}),
+        # Les employés de commissaires de justice, à la notice 2026 de leur
+        # caisse, « Quelques chiffres du régime de retraite (2024) » : « +
+        # 10.000 participants », « près de 8.000 allocataires ».
+        "carco": ("CARCO", {2024: (10_000, 8_000)}),
     }
     assert {r.ident for r in PROPRES} == set(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1288,7 +1302,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
                 or "projet annuel de performances" in fiche
                 or "gouvernement de la Nouvelle-Calédonie" in fiche
                 or "chambre territoriale des comptes" in fiche
-                or "IEOM" in fiche), r.ident
+                or "IEOM" in fiche or "notice 2026 de la CARCO" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
         assert "caisses de libéraux" not in fiche, r.ident
@@ -1452,10 +1466,11 @@ def test_un_regime_sans_effectif_publie_a_sa_fiche_vide_de_chiffres(caisses):
                                                  *FONCTION_PUBLIQUE_SANS_CHIFFRE,
                                                  *PRIVE_SANS_CHIFFRE,
                                                  *SPECIAUX_SANS_CHIFFRE,
-                                                 *NON_SALARIES_SANS_CHIFFRE}
+                                                 *NON_SALARIES_SANS_CHIFFRE,
+                                                 *SUPPLEMENTAIRES_SANS_CHIFFRE}
     for ident in (*LIBERAUX_SANS_CHIFFRE, *FONCTION_PUBLIQUE_SANS_CHIFFRE,
                   *PRIVE_SANS_CHIFFRE, *SPECIAUX_SANS_CHIFFRE,
-                  *NON_SALARIES_SANS_CHIFFRE):
+                  *NON_SALARIES_SANS_CHIFFRE, *SUPPLEMENTAIRES_SANS_CHIFFRE):
         c = caisses[ident]
         # Rien d'inventé : ni cotisants, ni retraités, ni série.
         assert c["cotisants"] is None and c["retraites"] is None, ident
@@ -1674,7 +1689,9 @@ REUNISSENT = {
     "fonctionnaires_algerie_maroc_tunisie", "chemins_fer_afrique_nord",
     "cantonniers_etat", "elus_locaux_avant_1992",
     # Deux règlements aux Journaux officiels, une caisse par station de pilotage.
-    "journaux_officiels", "pilotes_maritimes"}
+    "journaux_officiels", "pilotes_maritimes",
+    # Une caisse par entreprise : personne ne publie les comptes de chacune.
+    "caisses_entreprise_fermees"}
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1686,7 +1703,7 @@ def test_une_fiche_qui_reunit_plusieurs_regimes_dit_lesquels():
         fiche = _une_ligne(_fiche(corps, ident).split("Qui paie pour qui")[0])
         assert ("Réunit plusieurs régimes" in fiche) == bool(bulle.get("reunit")), ident
     tete = _une_ligne(corps[:corps.index('class="carte-des-caisses"')])
-    assert "9 fiches réunissent plusieurs petits régimes" in tete
+    assert "10 fiches réunissent plusieurs petits régimes" in tete
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1721,3 +1738,50 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     # Les micro-entrepreneurs : 2,914 millions inscrits fin 2024 (Urssaf).
     assert "2,9 millions" in net(_fiche(corps, "micro_entrepreneurs"))
     assert _autres(corps) == ""
+
+
+# -- Les caisses de retraite supplémentaire (25 décembre 2026) -----------------
+#
+# Gilles : « Il se peut que nous ayons manqué des caisses qui délivrent encore
+# des retraites. » Il en manquait une famille : les caisses d'entreprise ou de
+# métier qui versent au-dessus de la Sécurité sociale et de l'Agirc-Arrco. Quatre
+# vivent, et l'employeur doit y cotiser ; les autres ont fermé, et paient encore.
+# La CARCO publie ses effectifs ; les cinq autres, rien à part. Kerialis compte
+# ses retraités toutes garanties réunies, santé comprise ; l'Agrica ne donne que
+# des sommes ; l'ORPESC, que des engagements.
+
+SUPPLEMENTAIRES_SANS_CHIFFRE = (
+    "kerialis", "cpcea_retraite_supplementaire", "ccpma_retraite_supplementaire",
+    "caisses_entreprise_fermees", "orpesc")
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_caisse_de_retraite_supplementaire_a_sa_fiche():
+    _, corps = rendre("/regimes")
+    net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
+    for ident in (*SUPPLEMENTAIRES_SANS_CHIFFRE, "carco"):
+        brut = _fiche(corps, ident)
+        fiche = net(brut)
+        for rang in range(1, 8):
+            assert f'<span>{rang}</span>' in brut, (ident, rang)
+        assert not re.search(r"\b(NaN|null|undefined|Infinity)\b", fiche), ident
+        # Au-dessus des régimes obligatoires : le simulateur ne les compte pas.
+        assert "Le simulateur ne le calcule pas." in fiche, ident
+        if ident != "carco":
+            assert "ne sont pas publiés à part" in fiche, ident
+            assert "Source cherchée" in fiche, ident
+    # La CARCO n'écrit que des nombres ronds, et la fiche les dit tels.
+    carco = net(_fiche(corps, "carco"))
+    assert "10 000 cotisants, 8 000 allocataires observés en 2024" in carco
+    assert "nombres arrondis" in carco
+    # Kerialis, rapport annuel 2025, p. 9 : « 21 008 retraités » assurés.
+    assert "21 008" in net(_fiche(corps, "kerialis"))
+    # CPCEA : 101,2 millions d'euros de cotisations et 33,9 de prestations en 2024.
+    # CCPMA : 201 et 134 millions (rapports sur la solvabilité, exercice 2024).
+    for ident, encaisse, verse in (("cpcea_retraite_supplementaire", "101", "34"),
+                                   ("ccpma_retraite_supplementaire", "201", "134")):
+        fiche = net(_fiche(corps, ident))
+        assert f"{encaisse} millions" in fiche and f"{verse} millions" in fiche, ident
+    # Courses de chevaux : 532 millions d'euros dus aux retraités fin 2024, que
+    # France Galop publie dans ses comptes (p. 95 : 531,62 M€).
+    assert "532 millions" in net(_fiche(corps, "orpesc"))

@@ -1313,6 +1313,20 @@ institutions:
           rapport dit le régime « distinct et obligatoire », sur un fonds à
           lui (p. 13).
 
+      - id: carco_notice_retraite_2026
+        titre: >-
+          CARCO, notice d'information « Retraite supplémentaire, employés des
+          commissaires de justice », 2026 : cotisants et allocataires de 2024,
+          nombres arrondis
+        url: https://cdnimg.carcoehj.fr/wp-content/uploads/2026/05/NOTICE-RETRAITE-SUPPLEMENTAIRE-2026.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          « Quelques chiffres du régime de retraite (2024) », page 4 : « + 10.000
+          participants » ont cotisé, « près de 8.000 allocataires » touchent une
+          rente chaque trimestre. Lu le 25 décembre 2026 (action 193).
+
       - id: cor_reserves_regimes_historique
         titre: >-
           Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le

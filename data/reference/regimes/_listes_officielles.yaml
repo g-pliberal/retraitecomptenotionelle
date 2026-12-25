@@ -18,16 +18,20 @@
 #   sans_fiche  ce que la ligne nomme et qui n'a pas de fiche, et pourquoi. Le
 #             test énumère ces trous : aucun ne s'ouvre sans qu'on le voie ;
 #   francs    ce que la caisse versait, au décret de 1993, qui la taxait par
-#             pension servie : son montant dit combien elle en servait.
+#             pension servie : son montant dit combien elle en servait ;
+#   devenir, argent  ce qu'une caisse d'entreprise est devenue en 2009, et à
+#             qui elle a confié son argent (rapport de 2010) : le test les
+#             recompte, et retrouve le tableau de la Sécurité sociale ;
+#   texte     la décision qui agrée le fonds, au Journal officiel.
 #
 # `nommes_ailleurs`, au bas du fichier : les régimes en cours ou fermés
 # qu'aucune de ces listes ne nomme, et le texte qui dit d'où ils viennent.
 #
 # CHAQUE OCTOBRE, l'annexe 1 du nouveau PLFSS, les Comptes de la Sécurité
 # sociale et le projet de budget se relisent ligne à ligne : une ligne nouvelle
-# entre ici d'abord, et le test dit s'il lui manque une fiche. Entre deux
-# octobres, la liste ne se rouvre que si une fiche se révèle fausse
-# (docs/definitions.md).
+# entre ici d'abord, et le test dit s'il lui manque une fiche. Les agréments de
+# l'année, eux, se cherchent au Journal officiel, sous « retraite professionnelle
+# supplémentaire » (docs/definitions.md).
 #
 # Ce fichier n'est pas un régime : le chargeur passe les fichiers dont le nom
 # commence par un tiret bas.
@@ -503,6 +507,132 @@ listes:
       - {nom: "Caisse de retraites complémentaires du personnel titulaire de la chambre de commerce et d'industrie et du port autonome du Havre", regimes: [ports_autonomes_titulaires], ensemble: "un règlement par port, et aucun ne publie ses comptes"}
       - {nom: "Morhange, centre hospitalier de Sélestat, syndicat intercommunal d'adduction d'eau potable d'Ensisheim-Bollwiller et environs", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
 
+  - code: institutions_supplementaires_2010
+    titre: "Rapport du Gouvernement au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 à 36 : ce que sont devenues les institutions de retraite supplémentaire"
+    source: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-2127.pdf
+    note: >-
+      Les caisses qui versaient, dans une entreprise, un groupe ou un métier, une retraite
+      au-dessus de l'Agirc-Arrco. La loi n° 2003-775 du 21 août 2003, article 116
+      (JORFARTI000001449525), leur donnait jusqu'à fin 2009 pour devenir institution de
+      prévoyance ou de gestion, ou disparaître. L'autorité de contrôle en comptait 80 en
+      2007, qui versaient environ un milliard d'euros à 400 000 personnes (ACAM, rapport
+      annuel 2007, p. 46). La note de la direction de la sécurité sociale du 16 juin 2010
+      (Conseil d'orientation des retraites, document 1364) compte les mêmes 78 sans les
+      nommer. L'astérisque est du rapport : des droits « aléatoires », perdus par qui
+      quitte l'entreprise avant la retraite.
+    lignes:
+      - {nom: "Agence française de développement et Institut d'émission des départements d'outre-mer : AFD-IEDOM *", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: &une_par_entreprise "une caisse par entreprise, et personne ne publie les comptes de chacune"}
+      - {nom: "Arcelor Mittal : USINOR *", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Les sociétés d'assurances adhérentes à la FFSA : CREPPSA", devenir: gestion, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: &complement_de_metier "le complément d'un métier dont le régime est entré dans l'Agirc-Arrco"}
+      - {nom: "Total : ELF AQUITAINE", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Pétroles Shell : C.R.P.Shell.", devenir: gestion, argent: assureur et prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Air France : CRAF", devenir: gestion, argent: assureur et prévoyance, regimes: [regimes_professionnels_integres], ensemble: *complement_de_metier}
+      - {nom: "Arcelor Mittal : IRUS *", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Exxon Mobil, Esso : IRPESSO *", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Crédit foncier de France : CRCFF", devenir: gestion, argent: assureur, regimes: [credit_foncier]}
+      - {nom: "Les Banques populaires : BANQUES POPULAIRES", devenir: gestion, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: &complement_bancaire "le même complément dans chaque banque, dû depuis l'accord du 13 septembre 1993"}
+      - {nom: "Société havraise de manutention de produits pétroliers : SHMPP-RETRAITE *", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Port autonome de Marseille : PORT AUTONOME MARSEILLE", devenir: gestion, argent: aucun, regimes: [ports_autonomes_titulaires], ensemble: &un_par_port "un règlement par port, et aucun ne publie ses comptes"}
+      - {nom: "Chambre de commerce de Marseille : CHAMBRE DE COMMERCE DE MARSEILLE", devenir: gestion, argent: aucun, regimes: [ports_autonomes_titulaires], ensemble: *un_par_port}
+      - {nom: "BP France : BP France *", devenir: gestion, argent: assureur et prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Peugeot : PEUGEOT (CADRES) *", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "AXA : CRUAP", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SACEM : SACEM", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Les chambres de commerce et les ports autonomes : CRP CCMPA", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Le port autonome du Havre : CCI PORT AUTONOME DU HAVRE", devenir: gestion, argent: aucun, regimes: [ports_autonomes_titulaires], ensemble: *un_par_port}
+      - {nom: "Les chambres de commerce : CNRCC", devenir: gestion, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: *complement_de_metier}
+      - {nom: "AFB : AFB", devenir: gestion, argent: aucun, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Pas d'employeur (l'État finance les prestations) : COMPAGNIE GENERALE MARITIME", devenir: gestion, argent: aucun, regimes: [crcgmf]}
+      - {nom: "SCOP Topographes géomètres : TOPOGRAPHES GEOMETRES", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Mumm : MUMM (OUVRIERS)", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Saint-Gobain : SAINT GOBAIN", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "HSBC : HSBC", devenir: gestion, argent: prévoyance, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Bayard presse : BAYARD-PRESSE", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "CIC : CREDIT INDUSTRIEL", devenir: gestion, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "AXA : CRECO", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "AXA : CREAS", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Euroclear SA : SICOVAM", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SCOP Union des Forgerons : UNION DES FORGERONS", devenir: gestion, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Exxon Mobil : MOBIL OIL", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Société des Eaux de Marseille : EAUX DE MARSEILLE", devenir: gestion, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Crédit lyonnais : CREDIT LYONNAIS", devenir: dissolution, argent: aucun, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Air liquide : IACAL-AIR LIQUIDE *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "BNP Paribas : PARIBAS", devenir: dissolution, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "AGF : AGF", devenir: dissolution, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "MMA : MGF ACCIDENTS", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "CMA CGM, société Delmas (groupe Bolloré) : DELMAS-VIELJEUX", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SCOP Les Maçons parisiens : MACONS PARISIENS (LES)", devenir: dissolution, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Société Rothschild & Cie Banque : SOGIP", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Marseillaise de crédit : MARSEILLAISE DE CREDIT", devenir: dissolution, argent: aucun, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Grande Paroisse : GRANDE PAROISSE *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Société Lait Mont-Blanc : LAIT MONT BLANC", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SCOP L'Essor : ESSOR (L')", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Crédit du Nord : CREDIT DU NORD", devenir: dissolution, argent: aucun, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Compagnie financière de la Trinité, Simfor, SLPS, Wendel : WENDEL (DE) *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Exxon Mobil : MOBIL-IRCE *", devenir: dissolution, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Syngenta Agro : SOPRA-RIPCS *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SCOP Pierre et marbre : PIERRE ET MARBRE *", devenir: dissolution, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SPIE : CAVIAC *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Mumm : MUMM CADRES", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SCOP Imprimerie nouvelle : IMPRIMERIE NOUVELLE (PARIS)", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Grande Paroisse : APC (PERSONNEL)", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Grande Paroisse : APC (CADRES) *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Total France, La Mure Bianco et SI Finance : LA MURE (GROUPE DE) *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Syndicat français des textiles artificiels et synthétiques : CCTA", devenir: dissolution, argent: prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Schneider : CAVICA", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Galeries Lafayette : GALERIES LAFAYETTE", devenir: dissolution, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Église réformée de France : CARP", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Air Liquide Welding : SOUDURE AUTOGENE FRANCAISE *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "SCOP Le Travail : TRAVAIL (LE)", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Arcelor Mittal : IPRADI", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Calyon : INDOSUEZ", devenir: dissolution, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Société générale : SOCIETE GENERALE", devenir: dissolution, argent: assureur, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "MMA : MGF VIE", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "IMCARVAU : IMCARVAU", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Le Bon Marché : BON MARCHE (OUVRIERS)", devenir: dissolution, argent: prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Le Bon Marché : BON MARCHE (EMPLOYES)", devenir: dissolution, argent: prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Rhodia : IRPRP *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "BNP Paribas : BNP", devenir: dissolution, argent: aucun, regimes: [regimes_professionnels_integres], ensemble: *complement_bancaire}
+      - {nom: "Sanofi Aventis : CAVDI *", devenir: dissolution, argent: aucun, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "CIC : CARMUT", devenir: dissolution, argent: assureur, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Natixis, Oseo Financement : BFCE-CEPME", devenir: agrément, argent: prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+      - {nom: "Les Caisses d'épargne : CGR", devenir: fusion, argent: prévoyance, regimes: [regimes_professionnels_integres], ensemble: *complement_de_metier}
+      - {nom: "Les organismes agricoles : CCPMA-RETRAITE", devenir: fusion, argent: prévoyance, regimes: [ccpma_retraite_supplementaire]}
+      - {nom: "Natixis : CREDIT NATIONAL", devenir: fusion, argent: prévoyance, regimes: [caisses_entreprise_fermees], ensemble: *une_par_entreprise}
+
+  - code: fonds_supplementaires_agrees
+    titre: "Journal officiel, du 30 octobre 2018 au 20 décembre 2026 : les décisions de l'Autorité de contrôle prudentiel et de résolution qui agréent un organisme de retraite professionnelle supplémentaire"
+    source: "une décision par ligne, champ `texte`"
+    note: >-
+      L'ordonnance n° 2017-484 du 6 avril 2017 a créé ces organismes, qui ne font que de la
+      retraite. La plupart sont la filiale d'un assureur. Quatre servent un métier dont
+      l'employeur est obligé d'y cotiser.
+    lignes:
+      - {nom: "AVIVA RETRAITE PROFESSIONNELLE", texte: JORFARTI000037539226, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "MM RETRAITE SUPPLEMENTAIRE", texte: JORFARTI000037866572, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "Société d'assurances de consolidation des retraites de l'assurance (SACRA)", texte: JORFARTI000037866614, regimes: [regimes_professionnels_integres]}
+      - {nom: "RETRAITE SUPPLÉMENTAIRE BANQUE POPULAIRE", texte: JORFARTI000039433835, hors: "la retraite supplémentaire qu'un seul groupe bancaire achète pour son personnel"}
+      - {nom: "Institution de retraite professionnelle supplémentaire Austerlitz", texte: JORFARTI000039702089, regimes: [caisses_entreprise_fermees], ensemble: "elle a repris les caisses de la BFCE, du CEPME et du Crédit national"}
+      - {nom: "ALLIANZ RETRAITE", texte: JORFARTI000042308730, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "Mutuelle des entreprises et des indépendants du commerce, de l'industrie et des services (MEDICIS)", texte: JORFARTI000042546307, hors: "une épargne facultative, que les indépendants souscrivent s'ils le veulent"}
+      - {nom: "AXA RETRAITE ENTREPRISE", texte: JORFARTI000042702691, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "CPCEA RETRAITE SUPPLEMENTAIRE", texte: JORFARTI000044518811, regimes: [cpcea_retraite_supplementaire]}
+      - {nom: "GRESHAM", texte: JORFARTI000044793687, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "LA MONDIALE RETRAITE SUPPLEMENTAIRE", texte: JORFARTI000046368882, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "ARIAL CNP ASSURANCES", texte: JORFARTI000046368888, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "CNP RETRAITE", texte: JORFARTI000046368909, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "CARDIF Retraite", texte: JORFARTI000046431314, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "SwissLife Assurance Retraite", texte: JORFARTI000046738608, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "Generali Retraite", texte: JORFARTI000046556576, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "GARANCE RETRAITE", texte: JORFARTI000046618291, hors: "une épargne facultative, que les indépendants souscrivent s'ils le veulent"}
+      - {nom: "CCPMA RETRAITE SUPPLEMENTAIRE", texte: JORFARTI000046738614, regimes: [ccpma_retraite_supplementaire]}
+      - {nom: "AGEAS RETRAITE", texte: JORFARTI000046618297, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "CREDIT AGRICOLE ASSURANCES RETRAITE", texte: JORFARTI000046664571, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+      - {nom: "UMR", texte: JORFARTI000046761507, hors: "une épargne facultative, née d'un complément mutualiste des enseignants"}
+      - {nom: "KERIALIS RETRAITE", texte: JORFARTI000046838051, regimes: [kerialis]}
+      - {nom: "CARCO", texte: JORFARTI000048595621, regimes: [carco]}
+      - {nom: "MONCEAU RETRAITE SUPPLEMENTAIRE", texte: JORFARTI000055175774, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+
 # Les régimes en cours ou fermés qu'aucune de ces listes ne nomme.
 nommes_ailleurs:
   cafat_nouvelle_caledonie: "loi organique n° 99-209, article 22 : la Nouvelle-Calédonie règle sa protection sociale"
@@ -512,6 +642,7 @@ nommes_ailleurs:
   fonctionnaires_pacifique: "décret n° 54-48 du 4 janvier 1954, qui crée la caisse locale de retraites de Nouvelle-Calédonie"
   elus_pacifique: "loi organique n° 99-209, articles 78 et 163, et délibération polynésienne n° 90-95 AT du 13 septembre 1990"
   pilotes_maritimes: "code des transports, L. 5341-8 : une caisse de retraites complémentaires dans chaque station de pilotage"
+  orpesc: "arrêté du 31 janvier 2017, article 2, 6. (LEGIARTI000034027970) : l'organisme de retraite et de prévoyance des employés des sociétés de courses"
   assemblee_union_francaise: "loi n° 62-698 du 27 juin 1962, la caisse des membres de l'ancienne Assemblée"
   crfm_mayotte: "loi n° 2001-616, article 64-1 : la caisse de retraite des fonctionnaires et agents publics de Mayotte"
   crfom: "loi du 14 avril 1924, article 71 : la caisse intercoloniale de retraites"

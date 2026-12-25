@@ -1,0 +1,84 @@
+code: caisses_entreprise_fermees
+nom: Anciennes caisses de retraite d'entreprise (institutions de retraite supplémentaire)
+famille: complementaire_prive
+population: >-
+  Les anciens salariés de pétroliers, d'aciéries, d'assureurs, de grands
+  magasins, de coopératives et d'autres employeurs qui avaient leur caisse de
+  retraite.
+notes: >-
+  Une institution de retraite supplémentaire versait, dans une entreprise, un
+  groupe ou un métier, une retraite au-dessus de l'Agirc-Arrco, le plus souvent
+  sans avoir mis l'argent de côté. La loi du 21 août 2003 leur a donné jusqu'à
+  fin 2009 pour devenir institution de prévoyance ou simple gestionnaire, ou
+  disparaître. Des 78 que nomme le rapport du Gouvernement d'octobre 2010,
+  quarante ont été dissoutes, trente-quatre sont devenues des institutions de
+  gestion ; les pensions continuent, payées par l'entreprise ou par un
+  assureur. La fiche réunit les cinquante-sept qu'aucune autre ne porte :
+  `_listes_officielles.yaml` les nomme une à une. Celles des grandes banques, des
+  sociétés d'assurances, des Caisses d'épargne, d'Air France et des chambres de
+  commerce sont à la fiche des régimes intégrés à l'Agirc-Arrco ; celles du
+  Crédit foncier, de la Compagnie générale maritime et des ports du Havre et de
+  Marseille ont la leur. S'y ajoute la caisse des employés statutaires de la
+  Société commerciale des potasses et de l'azote, dont une agence de l'État
+  verse les pensions.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 260
+  gestionnaire: caisses_d_entreprise
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "loi n° 2003-775 du 21 août 2003, article 116 (les institutions de retraite supplémentaire qui ne se transforment pas à temps sont dissoutes)", id: LEGIARTI000006758677, fiche: "loi n° 2003-775 du 21 août 2003, article 116 : la fin des caisses de retraite d'entreprise"}
+    - {reference: "code de la sécurité sociale, L. 941-1 (avant le 31 décembre 2009, devenir institution de prévoyance ou de gestion)", id: LEGIARTI000034387819, fiche: "code de la sécurité sociale, L. 941-1 : ce qu'elles pouvaient devenir avant fin 2009"}
+    - {reference: "décret n° 2007-1903 du 26 décembre 2007 (l'institution de gestion transfère ses réserves à un assureur)", id: JORFTEXT000017765895}
+    - {reference: "décret n° 2004-1466 du 23 décembre 2004, article 2, 4° (l'Agence nationale pour la garantie des droits des mineurs verse les « pensions spécifiques » de la caisse des employés statutaires de la Société commerciale des potasses et de l'azote)", id: LEGIARTI000036405021, fiche: "décret n° 2004-1466 du 23 décembre 2004, article 2 : une agence de l'État verse les pensions des potasses d'Alsace"}
+    - {reference: "ordonnance n° 2019-697 du 3 juillet 2019, article 2 (à partir de 2020, ni affilié ni droit nouveau dans les régimes dont la pension se perdait en quittant l'entreprise)", id: JORFARTI000038720911}
+    - {reference: "Gouvernement, rapport au Parlement d'octobre 2010, annexe 2, p. 34 à 36 : les 78 caisses, nommées, et ce qu'elles sont devenues (hors JORF)", id: null, fiche: "rapport du Gouvernement au Parlement, octobre 2010 : les 78 caisses, une à une"}
+    - {reference: "direction de la sécurité sociale, note du 16 juin 2010, Conseil d'orientation des retraites, document 1364 : le compte des mêmes 78 (hors JORF)", id: null}
+    - {reference: "Autorité de contrôle des assurances et des mutuelles, rapport annuel 2007, p. 46 et 47 : 80 caisses, environ un milliard d'euros versé à 400 000 personnes, 20 milliards d'engagements (hors JORF)", id: null}
+    - {reference: "accord du 15 janvier 2009, personnels des ports autonomes et des chambres de commerce maritimes : la caisse commune CRPCCMPA ferme et devient institution de gestion (KALIARTI000021284762, hors JORF)", id: null}
+    - {reference: "North Atlantic Energies, autrefois Esso, rapport financier annuel 2025, p. 161 et 162 : régimes fermés en 2019, 52,1 millions d'euros de prestations en 2025, 731 millions d'engagements (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Des retraites d'entreprise, au-dessus du régime général et de
+    l'Agirc-Arrco : le modèle ne décrit que les régimes que la loi rend
+    obligatoires. Chaque caisse avait son règlement, et personne ne les réunit.
+caisse:
+  relue: {le: 2026-12-25, regle: "0a0a539790a9"}
+  ident: caisses_entreprise_fermees
+  rang: 498
+  famille: prive
+  role: ferme
+  court: Caisses d'entreprise
+  nom: Les anciennes caisses de retraite d'entreprise
+  gere_par: les entreprises et leurs assureurs
+  reunit: >-
+    une soixantaine, dont ceux d'Esso, de Total, de Shell, de Saint-Gobain, de
+    Peugeot, d'Arcelor, des Galeries Lafayette, de la Sacem et des potasses
+    d'Alsace
+  mode: rentes
+  droits: >-
+    Des années de service dans l'entreprise, jusqu'à la fermeture de sa caisse.
+  calcul: >-
+    Un supplément au régime général et à l'Agirc-Arrco, au règlement de chaque
+    caisse.
+  argent: >-
+    L'entreprise elle-même, ou un assureur à qui elle a confié l'argent.
+  effectifs_manquent: >-
+    Source cherchée : leurs pensionnés d'aujourd'hui, que personne n'additionne.
+    En 2007, 80 caisses, avec celles des banques, des assurances et des Caisses
+    d'épargne, versaient environ un milliard d'euros à 400 000 personnes, selon
+    l'autorité qui les contrôlait.
+  decide: >-
+    Chaque entreprise, par accord avec ses syndicats. La loi du 21 août 2003
+    leur a donné jusqu'à fin 2009 pour changer de forme ou disparaître.
+  fait: >-
+    Les caisses ont fermé, pas les pensions : les régimes d'Esso ont versé
+    52 millions d'euros en 2025, indemnités de départ comprises.
+  simulateur: >-
+    Ce sont des retraites d'entreprise, et il ne calcule que les régimes que la
+    loi impose.

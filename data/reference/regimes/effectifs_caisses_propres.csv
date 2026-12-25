@@ -10,6 +10,7 @@
 #            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
 #            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
+#            carco_notice_retraite_2026 (employés de commissaires de justice),
 #            grandes_caisses_effectifs (régime général, Agirc-Arrco, CNBF, CRPN, RAFP, complémentaire des médecins)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
@@ -97,6 +98,13 @@
 #    fonctionnaires et 300 ayants droit, même rapport) et 1 258 au Sénat (même
 #    rapport, tableau des effectifs). Les cotisants ne sont publiés par aucune
 #    des quatre ; 577 députés et 348 sénateurs siègent.
+# 3 septies. LES EMPLOYÉS DE COMMISSAIRES DE JUSTICE (CARCO) sont comptés par
+#    la notice 2026 que leur caisse remet à chaque affilié, « Quelques chiffres
+#    du régime de retraite (2024) », p. 4 : « + 10.000 participants » qui ont
+#    cotisé dans l'année, « près de 8.000 allocataires » d'une rente versée au
+#    trimestre. Des nombres arrondis, que la page dit arrondis. Les trois autres
+#    caisses de métier (Kerialis, CPCEA et CCPMA) ne comptent pas à part leurs
+#    retraités : pas de ligne (action 193, 25 décembre 2026).
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -231,3 +239,4 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2018,polynesie_milieu_rural,,6809,CTC,,,,pensionnes,annee
 2019,polynesie_milieu_rural,,6970,CTC,,,,pensionnes,annee
 2020,polynesie_milieu_rural,,6968,CTC,,,,pensionnes,annee
+2024,carco,10000,8000,CARCO,,,,rentes,annee

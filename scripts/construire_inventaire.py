@@ -62,6 +62,10 @@ ENTETE = """\
 # `_listes_officielles.yaml`, que `tests/test_listes_officielles.py` compare à
 # ce fichier : elles ont fait entrer six lignes, trois régimes qui manquaient et
 # trois que d'autres fiches réunissaient à tort.
+# Le même jour, à la demande du propriétaire, les caisses de retraite
+# supplémentaire, d'une entreprise ou d'un métier : le rapport du Gouvernement
+# d'octobre 2010 et les agréments parus au Journal officiel ont fait entrer six
+# lignes, toutes hors champ, quatre caisses en vie et deux familles fermées.
 
 source_id: legifrance_inventaire_regimes
 

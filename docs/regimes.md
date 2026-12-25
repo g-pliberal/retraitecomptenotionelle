@@ -20,9 +20,9 @@ appliquées à travers son histoire. Ce document fait la première moitié ; la
 seconde est l'étape suivante, esquissée en fin de page.
 
 <!-- compte:debut -->
-L'inventaire compte **127 lignes** : 35 régimes modélisés,
+L'inventaire compte **133 lignes** : 35 régimes modélisés,
 54 calculés mais incomplets, 3 affiliations portées par un statut,
-26 hors champ — 9 à modéliser.
+32 hors champ — 9 à modéliser.
 <!-- compte:fin -->
 
 | Couverture | Ce que cela veut dire |
@@ -51,8 +51,9 @@ Wallis-et-Futuna — et ceux des assemblées — députés, sénateurs, personne
 assemblées, membres du CESE — sont marqués « à modéliser », non « hors champ »,
 même là où leurs textes échappent au Journal officiel. Restent hors champ les
 régimes antérieurs à 1930 sans assuré vivant, les adhésions facultatives, les
-prestations sans cotisation, et les régimes éteints dont les droits ont été
-repris par un autre.
+prestations sans cotisation, les régimes éteints dont les droits ont été
+repris par un autre, et les caisses de retraite supplémentaire, d'une
+entreprise ou d'un métier.
 
 
 <!-- tableaux:debut -->
@@ -101,6 +102,12 @@ repris par un autre.
 | Régimes professionnels de salariés intégrés à l'Agirc-Arrco (`regimes_professionnels_integres`) | complémentaire, privé | depuis 1947, fermé en 1993 | ◐ partiel | `salarie_regime_professionnel_integre` | La fiche porte le barème bancaire pour toutes les populations : le complément de 35 % du dernier salaire en 42 ans, la Sécurité sociale déduite, et 16 % de cotisation ; les barèmes propres de la CPPOSS, de la CGRCE, des CCI, de l'IRREP, de la CAMARCA et du personnel au sol d'Air France (règlement de 1956, régime différentiel de 1993), les points de la CREPPSA, le complément différentiel de 1994 et son rabot, et l'Agirc du cadre bancaire ne le sont pas. |
 | Régime additionnel de retraite des enseignants du privé sous contrat (`enseignants_prive_additionnel`) | spécial | depuis 2005 | ✅ modélisé | `maitre_enseignement_prive`, `maitre_enseignement_prive_instituteur` |  |
 | Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec | complémentaire, privé | depuis 1979 | ✚ à modéliser | — | Aucun statut ne route le représentant au Parlement européen : le statut `elu_local` porte l'Ircantec des élus locaux, pas cette affiliation au régime général et à l'Ircantec sur l'indemnité parlementaire européenne de 1979 à 2009. Il faudrait un statut qui route les deux régimes sur ce revenu, et dire, pour les mandats postérieurs au 14 juillet 2009, que la pension européenne est hors du modèle. La fiche `parlement_europeen_affiliation` lit l'article 6. |
+| Régime de retraite supplémentaire du personnel des cabinets d'avocats (Kerialis, ex-CREPA) | additionnel, capitalisé | depuis 1960 | ⊘ hors champ | — | Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco : les cotisations de chacun garantissent ses propres points, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. La loi l'impose pourtant à tout le personnel des cabinets : la valeur de ses points et ses taux, année par année, restent à relever pour l'ajouter au droit applicable. |
+| Régime de retraite supplémentaire des employés des commissaires de justice (CARCO) | additionnel, capitalisé | depuis 1961 | ⊘ hors champ | — | Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco, que la convention collective impose et non la loi : les cotisations de chacun garantissent ses propres points, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. |
+| Régime de retraite supplémentaire des salariés agricoles (CPCEA, Agrica) | additionnel, capitalisé | — | ⊘ hors champ | — | Une retraite placée, au-dessus de la MSA et de l'Agirc-Arrco, que des accords étendus imposent et non la loi, chez l'assureur que l'entreprise choisit : les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. Le taux des cadres des exploitations n'a pas été trouvé. |
+| Régime de retraite supplémentaire des organismes professionnels agricoles (CCPMA, Agrica) | additionnel, capitalisé | depuis 1997 | ⊘ hors champ | — | Une retraite placée, au-dessus de la MSA et de l'Agirc-Arrco, qu'un accord étendu impose et non la loi : l'épargne de chacun garantit sa propre rente, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. |
+| Anciennes caisses de retraite d'entreprise (institutions de retraite supplémentaire) | complémentaire, privé | — | ⊘ hors champ | — | Des retraites d'entreprise, au-dessus du régime général et de l'Agirc-Arrco : le modèle ne décrit que les régimes que la loi rend obligatoires. Chaque caisse avait son règlement, et personne ne les réunit. |
+| Allocations de retraite supplémentaire des employés des sociétés de courses (ORPESC) | complémentaire, privé | — | ⊘ hors champ | — | Une retraite propre aux entreprises de courses, au-dessus du régime général et de l'Agirc-Arrco, sans aucune cotisation : les gains non réclamés la paient. Le modèle ne décrit que les régimes que la loi rend obligatoires. |
 
 ## Fonction publique et assimilés
 
@@ -162,7 +169,7 @@ repris par un autre.
 | Régime spécial de sécurité sociale de la Compagnie générale des eaux (`compagnie_generale_eaux`) | spécial | 1930-1990 | ◐ partiel | `agent_compagnie_generale_eaux` | La rente du régime général de l'agent non liquidé en 1991 est servie : 64 650 F par an au 1er janvier 1991 pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun des années d'après 1990, ses trimestres comptant pour le taux. Manquent : la pension du règlement des retraites jusqu'en 1990 (âge, durée, taux), dont les quatre arrêtés de 1984 à 1988 ne publient que la retenue du salarié, supposée ici égale à la rente ; l'allocation de la compagnie au compte des retraites (article 53), qu'il faudrait aux comptes notionnels ; l'accord d'entreprise substitué à la convention collective du 22 mai 1969 et la caisse de retraites « dite caisse chapeau » qui servent le complément de la compagnie depuis 1991 (IV de l'article 17), non servi ; l'avenant du 24 septembre 1991 qui étend aux cadres la convention de 1947 ; la durée de date à date de la rente et le décompte du temps partiel (49/91, § 12), comptés ici par trimestres civils ; la région lyonnaise, sortie du régime au 1er janvier 1971, qui se saisit en salarié du privé. La fiche `compagnie_generale_eaux_transfert_1991` décrit la rente au jour, version par version, et ses sept exemples. |
 | Régime spécial de retraite de l'ancienne chambre de commerce et d'industrie de Roubaix (`cci_roubaix`) | spécial | 1911-1997 | ◐ partiel | `agent_cci_roubaix` | La rente garantie de l'affilié non liquidé en 1998 est servie : 62 150 F pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun. Manquent : le règlement du régime spécial, d'où se tirent la pension d'avant 1998 (supposée égale à la rente) et le complément de l'Arrco et de l'Agirc qui la refait depuis (non servi) ; la durée de date à date de la rente (décret n° 98-183, art. 5, 1°), comptée ici par trimestres civils. La fiche `cci_roubaix_transfert_1998` décrit les rentes, version par version. |
 | Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») (`canssm_personnel`) | spécial | depuis 1947, fermé en 2005 | ◐ partiel | `agent_statutaire_canssm` | Le statut n'est publié que dans la rédaction que l'arrêté du 13 novembre 2009 transpose à la Caisse des dépôts : ses rédactions d'avant le 21 septembre 1993 ne sont pas lues, ni le taux de la retenue de l'agent d'avant le 1er juillet 1991, que la fiche suppose égal à celui de l'État. Le statut renvoie au code des pensions sans date : la fiche lit ce renvoi au jour de la pension, comme la Caisse des dépôts écrit appliquer « la législation » du code et revalorise comme l'État, sans que la caisse publie l'âge et la durée qu'elle oppose. Le modèle ne saisit ni l'option pour la convention collective de la Caisse des dépôts, ni le statut de l'agent contractuel de la caisse ; la complémentaire « du type IRCANTEC » est servie par l'Ircantec, faute de son règlement. La contribution de l'employeur n'a pas de taux avant 2007 : la caisse inscrivait les pensions à son budget de gestion administrative. |
-| Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille | spécial | — | ✚ à modéliser | — | Aucun des trois règlements n'est dans l'index, qui ne porte que les titres et notices : on ne sait ni s'ils servent une pension de base ou un complément au-dessus du régime général — le décret n° 58-437 range les titulaires du Havre au régime de sécurité sociale, et la convention collective des ports donne son propre règlement de retraite —, ni s'ils sont fermés ; le décret n° 96-1151 range encore le port de Bordeaux parmi les régimes spéciaux dont il modifie la cotisation maladie des actifs et des retraités. Il faudrait les règlements, aux archives des ports ou au Bulletin officiel des ministères. |
+| Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille | spécial | — | ✚ à modéliser | — | Aucun des trois règlements n'est dans l'index, qui ne porte que les titres et notices. Au Havre et à Marseille, ils servent un complément au-dessus du régime général : le rapport du Gouvernement d'octobre 2010 range la caisse du port du Havre, celle du port de Marseille et celle de sa chambre de commerce parmi les institutions de retraite supplémentaire, ce que le décret n° 58-437 laissait voir pour Le Havre. Pour Bordeaux, on ne le sait pas : le décret n° 96-1151 range encore ce port parmi les régimes spéciaux dont il modifie la cotisation maladie des actifs et des retraités. On ne sait d'aucun s'il est fermé. Il faudrait les règlements, aux archives des ports ou au Bulletin officiel des ministères. |
 | Pension statutaire et complément de pension des anciens agents de la SUDAC | spécial | — | ⊘ hors champ | — | Un avantage d'entreprise, non un régime légal : la pension statutaire d'un concessionnaire de la Ville de Paris, réduite à un complément différentiel au-dessus du régime général et des complémentaires, que la Caisse des dépôts verse aux anciens agents ; la page du fonds ne publie ni le nombre de bénéficiaires ni le financement. Les droits de base sont ceux du régime général. |
 | Régime de retraite du personnel sédentaire de la Compagnie générale maritime et financière (CRCGMF) | spécial | — | ⊘ hors champ | — | Une retraite d'entreprise, devenue supplémentaire : la caisse est une institution de retraite supplémentaire depuis 1995, au-dessus des régimes obligatoires du personnel à terre, et le modèle ne décrit que les régimes légalement obligatoires. Son règlement n'est pas publié, et l'index ne dit pas quel régime de base couvrait ce personnel avant 1990. |
 | Régime de retraite du chemin de fer franco-éthiopien (CRCFE) | spécial | — | ⊘ hors champ | — | Caisse d'une compagnie concessionnaire en Éthiopie, dont l'État paie les pensions des retraités français depuis la loi du 12 juillet 1977 : huit pensionnés en 2019, âgés de 82 à 101 ans, et seules des réversions se liquident encore, sur le règlement de la compagnie figé au 12 juillet 1977. Il n'y a plus de carrière à simuler. |
@@ -220,7 +227,7 @@ repris par un autre.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**62 gestionnaires** gèrent les 98 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**68 gestionnaires** gèrent les 104 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 8 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
@@ -238,6 +245,12 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | Caisse des dépôts et consignations | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) ; Affiliation des élus locaux à l'Ircantec ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec |
 | Caisse de retraite du personnel navigant professionnel de l'aéronautique civile (CRPN) | — | Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première tranche de salaire ; Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), seconde tranche de salaire |
 | Institution de retraite complémentaire de l'enseignement et de la création (IRCEC) | — | Régime des artistes-auteurs professionnels (IRCEC) ; RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) ; Régime des auteurs et compositeurs dramatiques (IRCEC) ; Régime des auteurs et compositeurs lyriques (IRCEC) |
+| Kerialis Retraite, l'ancienne caisse de retraite du personnel des avocats (CREPA) | — | Régime de retraite supplémentaire du personnel des cabinets d'avocats (Kerialis, ex-CREPA) |
+| Caisse de retraite des employés des commissaires de justice, autrefois des huissiers (CARCO) | — | Régime de retraite supplémentaire des employés des commissaires de justice (CARCO) |
+| CPCEA Retraite supplémentaire, groupe Agrica | — | Régime de retraite supplémentaire des salariés agricoles (CPCEA, Agrica) |
+| CCPMA Retraite supplémentaire, groupe Agrica | — | Régime de retraite supplémentaire des organismes professionnels agricoles (CCPMA, Agrica) |
+| Organisme de retraite et de prévoyance des employés des sociétés de courses (ORPESC) | — | Allocations de retraite supplémentaire des employés des sociétés de courses (ORPESC) |
+| Les caisses de retraite des entreprises, et les assureurs qui paient pour elles | — | Anciennes caisses de retraite d'entreprise (institutions de retraite supplémentaire) |
 | L'État | — | Pensions civiles et militaires de retraite (Service des retraites de l'État) ; Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle ; Régime de retraite des personnels de l'ORTF ; Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM) |
 | Caisse des dépôts et consignations | — | Régime de retraite du personnel de la préfecture du Haut-Rhin ; Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) ; Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux ; Régimes de retraite par rente des élus locaux constitués avant 1992 ; Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) ; Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») ; Pension statutaire et complément de pension des anciens agents de la SUDAC |
 | Caisse nationale de retraites des agents des collectivités locales (CNRACL) | Caisse des dépôts et consignations | Régime des fonctionnaires territoriaux et hospitaliers (CNRACL) |
@@ -582,7 +595,94 @@ dit combien elle en servait. Aucune ne manque à l'inventaire. Les assemblées e
 les collectivités d'outre-mer, entre autres, n'y sont pas : elles viennent
 d'autres listes ou de leurs propres textes.
 
-La liste est arrêtée depuis : `docs/definitions.md` dit quand elle se rouvre.
+La liste a été rouverte le même jour : c'est la section suivante.
+
+## Ce qu'une sixième passe a trouvé : les caisses de retraite supplémentaire
+
+Le 25 décembre 2026 toujours (action 193), le propriétaire demande de tout
+creuser : « Il se peut que nous ayons manqué des caisses qui délivrent encore des
+retraites. » Il en manquait une famille. Les listes d'avant nomment les régimes de
+base et les complémentaires ; aucune ne dit l'étage du dessus, les caisses qui
+versent, dans une entreprise ou un métier, une retraite de plus que
+l'Agirc-Arrco. Deux sources les nomment, recopiées dans
+`_listes_officielles.yaml` :
+
+- le rapport du Gouvernement au Parlement d'octobre 2010 (annexe 2, p. 34 à 36),
+  qui donne une à une les 78 « institutions de retraite supplémentaire » que la loi
+  n° 2003-775 du 21 août 2003, article 116, obligeait à changer de forme ou à
+  disparaître avant 2010 ;
+- les 24 décisions de l'Autorité de contrôle prudentiel et de résolution parues au
+  Journal officiel depuis 2018, qui agréent un organisme de retraite
+  professionnelle supplémentaire.
+
+**Quatre caisses de métier vivent, et l'employeur est obligé de cotiser** : celle
+du personnel des avocats (`kerialis`), que la loi impose elle-même (n° 71-1130,
+article 46-1, `LEGIARTI000023480334`) ; celle des employés de commissaires de
+justice (`carco`) ; celles des salariés des exploitations agricoles
+(`cpcea_retraite_supplementaire`, accord étendu le 2 décembre 2020,
+`JORFTEXT000042953314`, où l'entreprise peut prendre un autre assureur) et des
+organismes agricoles (`ccpma_retraite_supplementaire`, accord étendu le
+1er avril 1997, `JORFARTI000002482029`).
+
+**Deux fiches pour des caisses fermées qui paient encore** : celle des courses de
+chevaux (`orpesc`), et celle des entreprises (`caisses_entreprise_fermees`), qui
+réunit 57 des 78 et la caisse de la Société commerciale des potasses et de
+l'azote, dont une agence de l'État verse les pensions (décret n° 2004-1466,
+article 2, `LEGIARTI000036405021`). Les 21 autres étaient déjà sur une fiche, ou
+sont à celle de la CCPMA : onze caisses de banques, celles des Caisses d'épargne,
+des sociétés d'assurances, d'Air France et des chambres de commerce aux régimes
+professionnels intégrés ; celles des ports, du Crédit foncier et de la Compagnie
+générale maritime.
+
+**Elles comptent.** En 2007, l'autorité de contrôle en recensait 80 actives, qui
+versaient environ un milliard d'euros par an à environ 400 000 personnes (ACAM,
+rapport annuel 2007, p. 46). Aucun compte d'ensemble n'a été trouvé depuis. Ceux
+de 2025 disent que plusieurs paient encore : 52,1 millions d'euros dans l'année
+chez Esso, devenu North Atlantic Energies ; 1,2 milliard à verser de 2026 à 2030
+aux anciens des Caisses d'épargne et des Banques populaires ; 56 236 retraités des
+assurances. Pour chacune des autres, la preuve reste à chercher dans les comptes de
+l'entreprise.
+
+**Quatre fiches corrigées** : l'État, et non la caisse, paie les anciens de la
+Compagnie générale maritime (`crcgmf`) ; Le Havre et Marseille servent un
+supplément, non une pension entière (`ports_autonomes_titulaires`) ; les caisses
+des banques, des Caisses d'épargne et d'Air France sont nommées à la fiche des
+régimes intégrés ; la Banque de France verse à ses agents contractuels un
+complément à part (`banque_de_france`).
+
+**Des retraites de branche, sans fiche.** L'accord oblige l'employeur, mais un
+assureur tient les comptes, et rien n'y est publié à part : les industries
+électriques et gazières (accord du 21 février 2008, `KALIARTI000019152511`, et
+celui du 17 décembre 2004 pour l'outre-mer, `KALIARTI000022230735`), les ports et la
+manutention (convention 3017, accord du 15 janvier 2009), l'édition
+(`KALIARTI000030369978`), le tourisme social (`KALIARTI000005862808`), les cadres
+des coopératives de consommateurs (`KALIARTI000049107673`), les fédérations de
+chasseurs (convention 2697), les équipages des bacs (convention 3228, depuis le
+1er juillet 2026), les sociétés d'assurances, en plus de leur régime fermé
+(`KALIARTI000050828927`). De même dans une seule maison : les Banques populaires
+(`KALIARTI000047557473`), les cadres dirigeants de France Travail
+(`KALIARTI000029148899`).
+
+**Pas des régimes** : la dotation des anciens présidents de la République, sans
+cotisation (loi n° 55-366, article 19, `LEGIARTI000006272630`) ; les dix-huit
+autres fonds agréés depuis 2018 : quatorze assureurs qui vendent à toute
+entreprise, trois épargnes facultatives et le fonds d'un seul groupe bancaire.
+
+**Restent en doute**, sans fiche : la chambre de commerce de Toulon, que
+l'Assurance retraite nomme seule ; l'Institut de France et l'entrepôt des douanes
+du Havre, dont l'index n'a que le titre du décret (section suivante) ; trois
+caisses que seul le répertoire des entreprises nomme, celle des écuries de
+courses, à Chantilly, celle du lamanage, au Havre, et celle de gérants, à Troyes ;
+la caisse de retraite des prêtres âgés ou infirmes du diocèse de Metz, fondée en
+1844 et qu'un décret de 2001 cite encore (`JORFTEXT000000754516`) ; et des caisses
+d'entreprise que l'État autorisait dans les années 1990 et que le rapport de 2010
+ne nomme pas, comme celles de la Mutuelle de Poitiers (`JORFTEXT000000159694`), de
+L'Avenir à Lyon (`JORFTEXT000000722949`) ou de la Lyonnaise de banque
+(`JORFARTI000001196398`).
+
+**Ce qu'aucune liste ne donnera** : les contrats de retraite supplémentaire que
+chaque entreprise achète à un assureur pour son personnel. Ce ne sont pas des
+caisses, et leur liste n'est pas publiée.
 
 ## Ce qui a été cherché sans être trouvé
 

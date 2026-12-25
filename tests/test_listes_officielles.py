@@ -14,9 +14,17 @@ en réunit d'autres, c'est une fusion que la source ne fait pas ; un régime
 qu'aucune liste ne nomme et dont rien ne dit d'où il vient, c'est peut-être une
 séparation de trop.
 
-Les cinq dernières listes ont d'abord été comparées à l'œil : un sigle, au bas de
-celle des impôts, a échappé à la lecture (UCREPPSA, les salariés des assurances).
-Une liste se recopie donc ici avant qu'on dise ce qu'elle apprend.
+Cinq listes ont d'abord été comparées à l'œil : un sigle, au bas de celle des
+impôts, a échappé à la lecture (UCREPPSA, les salariés des assurances). Une liste
+se recopie donc ici avant qu'on dise ce qu'elle apprend.
+
+Les deux dernières viennent du propriétaire, le même jour : « il ne faut pas
+négliger les caisses qu'on aurait manquées ou les anciennes caisses. Il se peut
+que nous ayons manqué des caisses qui délivrent encore des retraites. » Aucune des
+listes d'avant ne dit les caisses de retraite supplémentaire, d'entreprise ou de
+métier : le rapport du Gouvernement de 2010 nomme les soixante-dix-huit qui
+devaient se transformer ou fermer, et le Journal officiel, un à un, les fonds agréés
+depuis 2018.
 """
 
 from __future__ import annotations
@@ -55,6 +63,13 @@ LISTES = {
     "fonds_special_1993": 43,
     # Décret n° 84-104, article 2 : ce que la liste de 1993 ne nomme plus.
     "fonds_special_1984": 4,
+    # Rapport du Gouvernement au Parlement d'octobre 2010, annexe 2, p. 34 à 36.
+    # La direction de la sécurité sociale en compte autant, à part : `DEVENIR`.
+    "institutions_supplementaires_2010": 78,
+    # Journal officiel, de 2018 au 20 décembre 2026 : les décisions de l'Autorité
+    # de contrôle prudentiel « portant agrément » d'un fonds de retraite
+    # professionnelle supplémentaire.
+    "fonds_supplementaires_agrees": 24,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
@@ -63,6 +78,14 @@ SANS_FICHE = {
     "assurance_retraite": ["Chambres de commerce et d'industrie de Colmar, de Strasbourg, "
                            "de Toulon, de la Moselle"],
 }
+
+#: Ce qu'étaient devenues, au 31 décembre 2009, les caisses de retraite
+#: d'entreprise ou de métier : combien ont confié leur argent à un assureur, et
+#: combien n'en avaient pas à confier. Tableau de la direction de la sécurité
+#: sociale, note du 16 juin 2010, partie II (Conseil d'orientation des retraites,
+#: document 1364) : 40 dissolutions, 34 institutions de gestion, un agrément et
+#: trois fusions, soit 78.
+DEVENIR = {"dissolution": (12, 28), "gestion": (21, 13), "agrément": (1, 0), "fusion": (3, 0)}
 
 #: Ce que chaque caisse versait en 1993 au fonds spécial d'allocation vieillesse,
 #: en francs, « pour chacun des avantages de vieillesse » qu'elle servait (décret
@@ -154,6 +177,64 @@ def test_le_decret_de_1993_compte_les_pensions_de_chaque_caisse(listes, fiches):
     for regime in ("caisses_locales_alsace_moselle", "cantonniers_etat"):
         compte = f"{pensions[regime]:,}".replace(",", " ")
         assert f"{compte} pensions" in fiches[regime]["effectifsManquent"], (regime, compte)
+
+
+def test_les_caisses_d_entreprise_se_comptent_comme_l_etat_les_a_comptees(listes):
+    """Le rapport de 2010 les nomme, la note de la direction de la sécurité sociale
+    les compte : le tableau de l'une prouve la recopie de l'autre."""
+    lus = {}
+    for ligne in listes["institutions_supplementaires_2010"]["lignes"]:
+        avec, sans = lus.get(ligne["devenir"], (0, 0))
+        confie = ligne["argent"] != "aucun"
+        lus[ligne["devenir"]] = (avec + confie, sans + (not confie))
+    assert lus == DEVENIR
+
+
+def test_une_caisse_d_entreprise_fermee_paie_encore_et_la_fiche_le_prouve(fiches):
+    """« Des caisses qui délivrent encore des retraites » : la famille entière
+    manquait. L'autorité de contrôle en comptait 80 en 2007 ; Esso et le groupe BPCE
+    écrivent, dans leurs comptes de 2025, ce que leurs régimes fermés versent
+    encore, et ce qu'il leur reste à verser."""
+    fiche = fiches["caisses_entreprise_fermees"]
+    # ACAM, rapport annuel 2007, p. 46 : « 80 IRS sont recensées comme actives »,
+    # « des prestations de l'ordre d'un milliard d'euros à environ 400.000 bénéficiaires ».
+    assert "80 caisses" in fiche["effectifsManquent"]
+    assert "un milliard d'euros à 400 000 personnes" in fiche["effectifsManquent"]
+    # North Atlantic Energies (Esso), rapport financier annuel 2025, note 5.1.3,
+    # p. 162 : « Prestations versées (52,1) », en millions d'euros, indemnités de
+    # départ comprises ; régimes « fermés aux nouveaux embauchés en 2019 ».
+    assert "52 millions d'euros en 2025" in fiche["fait"]
+    # Groupe BPCE, document d'enregistrement universel 2025, note 8.2.4, p. 690 :
+    # « N+1 to N+5 », la caisse des Caisses d'épargne 1 015, celle des Banques
+    # populaires 185, soit 1 200 millions d'euros.
+    assert 1_015 + 185 == 1_200
+    assert "1,2 milliard d'euros de 2026 à 2030" in \
+        fiches["regimes_professionnels_integres"]["fait"]
+
+
+def test_les_quatre_caisses_de_metier_disent_ce_qu_on_y_cotise(fiches):
+    """Elles vivent, et l'employeur doit y cotiser : aucune des listes d'avant ne
+    les nommait. Les taux viennent des accords, non de nos fiches."""
+    # Convention collective des commissaires de justice, règlement de la CARCO :
+    # 4,30 % du salaire brut sous le plafond, 2,27 % au salarié et 2,03 % à l'employeur.
+    assert 2.27 + 2.03 == pytest.approx(4.30)
+    for part in ("4,30 %", "2,27 %"):
+        assert part in fiches["carco"]["argent"], part
+    # Accord du 15 septembre 2020, article 5 : 1 % du salaire, moitié-moitié.
+    assert "1 %" in fiches["cpcea_retraite_supplementaire"]["argent"]
+    # Accord du 31 janvier 1996, article 2 : 1,24 % depuis 1997, moitié-moitié.
+    assert "1,24 %" in fiches["ccpma_retraite_supplementaire"]["argent"]
+    for code in ("carco", "kerialis", "cpcea_retraite_supplementaire",
+                 "ccpma_retraite_supplementaire"):
+        assert fiches[code].get("role") is None, code
+
+
+def test_la_caisse_des_courses_est_payee_par_les_paris(fiches):
+    """Décret n° 97-456, article 31, et arrêté du 25 mars 2015 : « 100 % » des
+    gains que personne ne réclame vont à cette retraite et à la prévoyance."""
+    fiche = fiches["orpesc"]
+    assert fiche["role"] == "ferme"
+    assert "gains" in fiche["argent"] and "2014" in fiche["droits"]
 
 
 def test_les_assurances_sont_a_la_fiche_des_regimes_integres(fiches):

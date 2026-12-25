@@ -3556,6 +3556,7 @@ const MOTS_DES_EFFECTIFS = {
   GNC: BENEFICIAIRES,
   CSSM: BENEFICIAIRES,
   CTC: BENEFICIAIRES,
+  CARCO: { retraite: "allocataire", retraites: "allocataires" },
   CAFAT: PENSIONNES,
   PAP: PENSIONNES,
   ASSEMBLEE_NATIONALE: PENSIONNES,
@@ -3832,6 +3833,8 @@ const SOURCE_DES_EFFECTIFS = {
   CTC: "Bénéficiaires payés dans l'année, au rapport 2022 de la chambre "
     + "territoriale des comptes de la Polynésie française sur la CPS. Source "
     + "cherchée pour la suite : les rapports annuels de la CPS.",
+  CARCO: "Cotisants et allocataires de 2024, nombres arrondis, à la notice 2026 "
+    + "de la CARCO.",
   PAP: "Cotisants et pensionnés, au projet annuel de performances de la "
     + "mission « Régimes sociaux et de retraite » du PLF 2026.",
   GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
@@ -4286,7 +4289,8 @@ RAFP : rapport 2025 de l'ERAFP. IRCEC, CAFAT, CSSM et ASV des médecins :
 rapports d'activité de leur caisse. Fonctionnaires de Nouvelle-Calédonie : communiqué de
 leur gouvernement du 9 mars 2022. Wallis-et-Futuna : rapports annuels de
 l'IEOM, 2021 à 2025. Milieu rural de Polynésie : rapport 2022 de la chambre
-territoriale des comptes.</p>`, "sources-des-caisses")}
+territoriale des comptes. Employés de commissaires de justice : notice 2026 de
+la CARCO.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;

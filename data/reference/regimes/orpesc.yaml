@@ -1,0 +1,69 @@
+code: orpesc
+nom: Allocations de retraite supplémentaire des employés des sociétés de courses (ORPESC)
+famille: complementaire_prive
+population: >-
+  Le personnel des courses de chevaux embauché avant octobre 2014 : France
+  Galop, Le Trot, le PMU, les hippodromes et leurs organismes communs.
+notes: >-
+  Une retraite de plus, au-dessus du régime général et de l'Agirc-Arrco, pour
+  qui a quinze ans au moins dans les courses. Un accord du 22 avril 2014 l'a
+  fermée : qui est embauché depuis le 1er octobre 2014 n'y a pas droit ; qui
+  était là la garde, sauf s'il y a renoncé contre une somme, et ses années
+  d'après comptent pour les trois quarts. Personne n'y cotise : elle est payée
+  par les gains que les parieurs n'ont pas réclamés, et les deux sociétés mères
+  des courses complètent. L'ORPESC, dont l'État approuve les comptes, la
+  surveille ; Malakoff Humanis la verse. Son prédécesseur est la fédération des
+  organismes de retraites des sociétés de courses, autorisée en 1984.
+creation: null
+fermeture: 2014
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 270
+  gestionnaire: orpesc
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "décret n° 97-456 du 5 mai 1997 relatif aux sociétés de courses de chevaux et au pari mutuel, article 31, II (les gains non réclamés affectés à l'allocation de retraite supplémentaire et à la prévoyance)", id: LEGIARTI000041716538, fiche: "décret n° 97-456 du 5 mai 1997, article 31 : les gains non réclamés paient cette retraite"}
+    - {reference: "arrêté du 25 mars 2015, article 1er (la part affectée est de 100 %)", id: LEGIARTI000030403089, fiche: "arrêté du 25 mars 2015 : la totalité des gains non réclamés"}
+    - {reference: "arrêté du 31 janvier 2017, article 2, 6. (les ministres de l'agriculture et du budget approuvent les comptes et le budget de l'ORPESC)", id: LEGIARTI000034027970}
+    - {reference: "arrêté du 29 juillet 1988 portant approbation des statuts de l'ORPESC", id: JORFTEXT000000870858}
+    - {reference: "arrêté du 31 janvier 1984 autorisant la fédération des organismes de retraites des sociétés de courses (FORSC) et approuvant ses statuts", id: JORFTEXT000000676423}
+    - {reference: "accord collectif du 22 avril 2014 portant réforme du régime des ARS, articles 2.1 à 2.6 (fermeture, formule, plafonds, réversion à 54 %, garantie des sociétés mères), hors JORF", id: null, fiche: "accord du 22 avril 2014 : la fermeture et la formule (association des entreprises de courses et de paris)"}
+    - {reference: "France Galop, comptes annuels 2024, p. 94 et 95 : 601,45 millions d'euros d'engagements, dont 531,62 millions pour les retraites déjà versées (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Une retraite propre aux entreprises de courses, au-dessus du régime général
+    et de l'Agirc-Arrco, sans aucune cotisation : les gains non réclamés la
+    paient. Le modèle ne décrit que les régimes que la loi rend obligatoires.
+caisse:
+  relue: {le: 2026-12-25, regle: "e2d5bb35e9a9"}
+  ident: orpesc
+  rang: 499
+  famille: prive
+  role: ferme
+  court: Courses de chevaux
+  nom: La retraite supplémentaire des courses de chevaux
+  mode: annuités
+  droits: >-
+    Des années de service dans les courses, quinze au moins, pour qui était là
+    avant octobre 2014. Celles d'après comptent pour les trois quarts.
+  calcul: >-
+    Années de service × un coefficient, de 20 pour un ouvrier à 29 pour un cadre
+    × une valeur fixée chaque année. Avec les autres pensions, elle ne dépasse
+    pas 80 à 100 % du meilleur salaire.
+  argent: >-
+    Les gains que les parieurs n'ont pas réclamés, en totalité depuis 2015.
+    France Galop et Le Trot paient ce qui manque.
+  effectifs_manquent: >-
+    Source cherchée : ses retraités, que l'ORPESC ne publie pas. Fin 2024, il
+    restait à leur verser environ 532 millions d'euros (comptes de France Galop).
+  decide: >-
+    Les entreprises de courses et leurs syndicats, par accord ; les ministres de
+    l'agriculture et du budget approuvent les comptes.
+  fait: >-
+    Une retraite payée par les paris gagnants que personne n'est venu toucher.
+  simulateur: >-
+    Elle est propre aux entreprises de courses, et il ne calcule que les régimes
+    que la loi impose.

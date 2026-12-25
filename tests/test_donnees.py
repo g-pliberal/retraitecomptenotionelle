@@ -3657,7 +3657,11 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
                  # (`_listes_officielles.yaml`).
                  "journaux_officiels", "pilotes_maritimes", "polynesie_milieu_rural",
                  "prefecture_haut_rhin", "chemins_fer_afrique_nord",
-                 "transports_urbains_afrique_nord"):
+                 "transports_urbains_afrique_nord",
+                 # Le même jour, les caisses de retraite supplémentaire.
+                 "kerialis", "carco", "cpcea_retraite_supplementaire",
+                 "ccpma_retraite_supplementaire", "caisses_entreprise_fermees",
+                 "orpesc"):
         assert code in codes, f"{code} manque à l'inventaire"
     # Le 4 octobre 2026 (action 145), les listes des contributeurs au fonds
     # spécial d'allocation vieillesse et les mandats de la Caisse des dépôts ont

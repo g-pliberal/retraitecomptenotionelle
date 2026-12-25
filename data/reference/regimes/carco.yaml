@@ -1,0 +1,65 @@
+code: carco
+nom: Régime de retraite supplémentaire des employés des commissaires de justice (CARCO)
+famille: additionnel_capitalise
+population: >-
+  Les employés des offices de commissaires de justice, autrefois d'huissiers
+  de justice.
+notes: >-
+  Une retraite de plus, au-dessus du régime général et de l'Agirc-Arrco, créée
+  en 1961 par les syndicats d'employeurs et de salariés de la profession. La
+  convention collective étendue y affilie « obligatoirement » tous les salariés
+  des offices ; l'État a étendu ses avenants successifs. Une institution de
+  prévoyance l'a gérée jusqu'en 2023, une société agréée comme fonds de
+  retraite professionnelle supplémentaire depuis. Les points sont garantis par
+  des placements ; la valeur du point peut monter ou baisser.
+creation: 1961
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 230
+  gestionnaire: carco
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "convention collective des commissaires de justice et sociétés de ventes volontaires du 16 novembre 2022, article 3.4.1 : un régime « auquel sont obligatoirement affiliés les salariés des offices » (KALIARTI000047212373, hors JORF)", id: null, fiche: "convention collective des commissaires de justice, article 3.4.1 : l'affiliation obligatoire"}
+    - {reference: "règlement de la caisse, annexé à la même convention, articles 2 et 9 : l'affiliation dès l'embauche, et la pension, un nombre de points multiplié par leur valeur (KALIARTI000047212573 et KALIARTI000047212582, hors JORF)", id: null}
+    - {reference: "décision n° 2023-C-52 du 8 décembre 2023 de l'Autorité de contrôle prudentiel et de résolution : la CARCO, fonds de retraite professionnelle supplémentaire, reçoit les contrats de l'ancienne caisse des clercs et employés d'huissiers", id: JORFARTI000048595621, fiche: "décision n° 2023-C-52 du 8 décembre 2023 : l'agrément du fonds"}
+    - {reference: "arrêté du 6 avril 2005 portant extension d'un avenant à la convention collective du personnel des huissiers de justice", id: JORFTEXT000000626928}
+    - {reference: "arrêté du 17 juillet 2007 portant extension d'un avenant à la même convention", id: JORFTEXT000000791633}
+    - {reference: "CARCO, notice d'information « Retraite supplémentaire » 2026, p. 4, 8 et 14 : chiffres de 2024, cotisation, prix et valeur du point (hors JORF)", id: null, fiche: "notice d'information 2026 de la CARCO : la cotisation, le point et les effectifs"}
+  raison_hors_champ: >-
+    Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco, que
+    la convention collective impose et non la loi : les cotisations de chacun
+    garantissent ses propres points, et les comptes notionnels, qui refont la
+    répartition, n'ont rien à y reprendre.
+caisse:
+  relue: {le: 2026-12-25, regle: "d6494c8c2412"}
+  ident: carco
+  rang: 497
+  famille: prive
+  court: Employés d'huissiers
+  nom: La retraite supplémentaire des employés de commissaires de justice (CARCO)
+  mode: points
+  droits: >-
+    Des points : la cotisation, moins les frais, divisée par le prix du point,
+    4,078 € en 2025.
+  calcul: >-
+    Pension annuelle = points × valeur du point, 0,1631 € depuis 2025. Sous
+    1 200 points, elle est versée en une fois.
+  argent: >-
+    Une cotisation de 4,30 % du salaire brut, sous le plafond de la Sécurité
+    sociale : 2,27 % pour l'employé, 2,03 % pour l'employeur. Elle est placée.
+  reserves: >-
+    Ses placements couvraient 132 % de ses engagements en 2024.
+  decide: >-
+    Les syndicats d'employeurs et de salariés de la profession, par une
+    convention collective que l'État étend à tous les offices.
+  fait: >-
+    Une petite retraite de plus : environ 1 000 € par an et par retraité en 2024.
+  simulateur: >-
+    C'est la convention collective qui l'impose, et il ne calcule que les régimes
+    que la loi impose.
+  chiffres: {suivi: caisse}

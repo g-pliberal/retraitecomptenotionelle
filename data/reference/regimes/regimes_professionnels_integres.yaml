@@ -13,7 +13,7 @@ succede_a: []
 integre_dans: agirc_arrco
 population: >-
   Les anciens des banques, des assurances, de la sécurité sociale, des caisses
-  d'épargne, des CCI, les VRP et les cadres agricoles.
+  d'épargne, des CCI, d'Air France au sol, les VRP et les cadres agricoles.
 notes: >-
   Personnels des banques AFB (régime professionnel intégré en 1994), des
   organismes de sécurité sociale (CPPOSS, 1994), des caisses d'épargne (CGRCE,
@@ -25,7 +25,12 @@ notes: >-
   l'Agirc : l'Arrco en a repris une part au 1er janvier 1994, et le reste, fermé
   au 31 décembre 1995, est servi en complément. Une société commune aux
   assureurs, la SACRA, en garde les provisions ; la valeur du point était de
-  6,0515 € au 1er novembre 2023.
+  6,0515 € au 1er novembre 2023. Le complément des banques, dû depuis l'accord
+  du 13 septembre 1993, a sa caisse dans chaque grande banque, et une caisse
+  commune, la CRPB, pour les autres. Le rapport du Gouvernement d'octobre 2010
+  les nomme, avec celles des Caisses d'épargne, des sociétés d'assurances, du
+  personnel au sol d'Air France et des chambres de commerce : la plupart ont
+  confié leur argent à un assureur ou à une institution de prévoyance.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
@@ -42,6 +47,11 @@ inventaire:
     - {reference: "accord professionnel de la banque du 13 septembre 1993 (intégration à l'Arrco et à l'Agirc au 1er janvier 1994, droits figés au 31 décembre 1993, complément bancaire différentiel), modifié par l'accord du 25 février 2005 (hors JORF)", id: null}
     - {reference: "accord du 2 février 1995 relatif aux retraites, avenant du 7 juillet 1995 et protocole du 28 décembre 1995 (conventions collectives des sociétés d'assurances et de l'inspection d'assurance) : le régime de retraite professionnel, fermé au 31 décembre 1995, ses droits non repris par l'Arrco provisionnés (hors JORF)", id: null}
     - {reference: "avis du 14 février 2009 relatif au transfert par la CREPPSA de ses provisions ou réserves à la SACRA (loi n° 2003-775, article 116)", id: JORFARTI000020252001, fiche: "avis du 14 février 2009 : les réserves du régime des assurances, confiées à la SACRA"}
+    - {reference: "décision n° 2018-C-93 du 18 décembre 2018 de l'Autorité de contrôle prudentiel et de résolution : la SACRA, fonds de retraite professionnelle supplémentaire", id: JORFARTI000037866614}
+    - {reference: "avenant du 17 juillet 2026 au règlement du régime de retraite professionnel des assurances (« RRP fermé ») : les petites rentes peuvent être rachetées depuis le 1er septembre 2026 (KALIARTI000055101230, hors JORF)", id: null}
+    - {reference: "accord du 25 février 2005 relatif aux retraites professionnelles des banques, article 9 : la caisse de retraite du personnel des banques (CRPB) et celle d'outre-mer deviennent institutions de gestion au 1er janvier 2006 (KALIARTI000005860168, hors JORF)", id: null}
+    - {reference: "Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 à 36 : les caisses de chaque banque, des Caisses d'épargne (CGR), des assurances (CREPPSA), d'Air France (CRAF) et des chambres de commerce (CNRCC), hors JORF", id: null, fiche: "rapport du Gouvernement au Parlement, octobre 2010 : la caisse de chaque banque et celles des autres métiers"}
+    - {reference: "Groupe BPCE, document d'enregistrement universel 2025, note 8.2.4, p. 690 : à verser de 2026 à 2030, 1 015 millions d'euros aux anciens des Caisses d'épargne et 185 millions à ceux des Banques populaires (hors JORF)", id: null, fiche: "comptes 2025 du groupe BPCE : ce que deux régimes fermés ont encore à verser"}
     - {reference: "arrêté du 4 mai 1956 portant approbation d'une refonte du règlement de retraites du personnel au sol de la Compagnie nationale Air France (affiliation obligatoire du personnel statutaire, modifié jusqu'à l'arrêté du 31 décembre 1991)", id: JORFTEXT000000434601}
     - {reference: "arrêté du 1er juin 1993 approuvant le règlement de retraite et le règlement du régime différentiel du personnel au sol d'Air France, qui se substituent au règlement antérieur", id: JORFTEXT000000712110}
     - {reference: "arrêté du 11 janvier 1994 portant extension de l'avenant du 14 décembre 1992 étendant la convention collective nationale du 14 mars 1947 (Agirc) au personnel au sol d'Air France", id: JORFTEXT000000729483}
@@ -123,7 +133,9 @@ caisse:
   decide: >-
     Les accords de chaque profession, puis ceux de l'Agirc-Arrco.
   fait: >-
-    Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments.
+    Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments : ceux des
+    Caisses d'épargne et des Banques populaires verseront encore 1,2 milliard
+    d'euros de 2026 à 2030.
   simulateur: >-
     Il applique à tous les règles de la banque ; celles des organismes de Sécurité
     sociale, des caisses d'épargne ou d'Air France n'y sont pas. Un salarié des

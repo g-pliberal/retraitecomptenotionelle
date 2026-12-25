@@ -65,7 +65,10 @@ champs_regime:
       non_salarie: "travailleurs non salariés : artisans, commerçants"
       liberal: "travailleurs non salariés : libéraux, avocats"
       agricole: "exploitants et salariés agricoles"
-      additionnel_capitalise: "régime additionnel de la fonction publique, en capitalisation (`hors_repartition`)"
+      additionnel_capitalise: >-
+        retraite supplémentaire obligatoire, au-dessus des autres et en
+        capitalisation : le régime additionnel de la fonction publique
+        (`hors_repartition`) et les quatre caisses de métier
   etage:
     description: >-
       la place de sa pension dans la retraite de l'assuré. La famille dit à

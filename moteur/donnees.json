@@ -17173,6 +17173,31 @@ true
 "simulateur":"Les années cotisées depuis l'étranger comptent au régime général, sur le salaire forfaitaire choisi. Les rachats et l'assurance volontaire des non-salariés manquent.",
 "textes":[["loi n° 84-604 du 13 juillet 1984 : la Caisse des Français de l'étranger","LEGITEXT000006064599"],["code de la sécurité sociale, L. 742-1 : l'assurance volontaire hors de France","LEGIARTI000047453412"]]
 },
+"caisses_entreprise_fermees":{
+"argent":"L'entreprise elle-même, ou un assureur à qui elle a confié l'argent.",
+"calcul":"Un supplément au régime général et à l'Agirc-Arrco, au règlement de chaque caisse.",
+"court":"Caisses d'entreprise",
+"decide":"Chaque entreprise, par accord avec ses syndicats. La loi du 21 août 2003 leur a donné jusqu'à fin 2009 pour changer de forme ou disparaître.",
+"droits":"Des années de service dans l'entreprise, jusqu'à la fermeture de sa caisse.",
+"effectifsManquent":"Source cherchée : leurs pensionnés d'aujourd'hui, que personne n'additionne. En 2007, 80 caisses, avec celles des banques, des assurances et des Caisses d'épargne, versaient environ un milliard d'euros à 400 000 personnes, selon l'autorité qui les contrôlait.",
+"fait":"Les caisses ont fermé, pas les pensions : les régimes d'Esso ont versé 52 millions d'euros en 2025, indemnités de départ comprises.",
+"famille":"prive",
+"gerePar":"les entreprises et leurs assureurs",
+"mode":"rentes",
+"nom":"Les anciennes caisses de retraite d'entreprise",
+"pour":"Les anciens salariés de pétroliers, d'aciéries, d'assureurs, de grands magasins, de coopératives et d'autres employeurs qui avaient leur caisse de retraite.",
+"rang":498,
+"regime":"caisses_entreprise_fermees",
+"reunit":"une soixantaine, dont ceux d'Esso, de Total, de Shell, de Saint-Gobain, de Peugeot, d'Arcelor, des Galeries Lafayette, de la Sacem et des potasses d'Alsace",
+"role":"ferme",
+"simulateur":"Ce sont des retraites d'entreprise, et il ne calcule que les régimes que la loi impose.",
+"textes":[
+["loi n° 2003-775 du 21 août 2003, article 116 : la fin des caisses de retraite d'entreprise","LEGIARTI000006758677"],
+["code de la sécurité sociale, L. 941-1 : ce qu'elles pouvaient devenir avant fin 2009","LEGIARTI000034387819"],
+["décret n° 2004-1466 du 23 décembre 2004, article 2 : une agence de l'État verse les pensions des potasses d'Alsace","LEGIARTI000036405021"],
+["rapport du Gouvernement au Parlement, octobre 2010 : les 78 caisses, une à une",null]
+]
+},
 "caisses_locales_alsace_moselle":{
 "argent":"Les collectivités ; celles qui ont rejoint la CNRACL y ont affilié leurs titulaires.",
 "calcul":"Celui du règlement de chaque caisse, qu'aucun journal officiel ne publie.",
@@ -17262,6 +17287,23 @@ true
 "regime":"carcdsf_complementaire",
 "simulateur":"L'âge de départ d'avant 2007 est celui du régime de base, et une partie des prix et des valeurs du point est estimée, surtout avant 1999.",
 "textes":[["décret n° 2008-1421 du 19 décembre 2008 : la fusion des sections des chirurgiens-dentistes et des sages-femmes","JORFTEXT000019994840"],["règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026","JORFTEXT000054435736"]]
+},
+"carco":{
+"argent":"Une cotisation de 4,30 % du salaire brut, sous le plafond de la Sécurité sociale : 2,27 % pour l'employé, 2,03 % pour l'employeur. Elle est placée.",
+"calcul":"Pension annuelle = points × valeur du point, 0,1631 € depuis 2025. Sous 1 200 points, elle est versée en une fois.",
+"court":"Employés d'huissiers",
+"decide":"Les syndicats d'employeurs et de salariés de la profession, par une convention collective que l'État étend à tous les offices.",
+"droits":"Des points : la cotisation, moins les frais, divisée par le prix du point, 4,078 € en 2025.",
+"fait":"Une petite retraite de plus : environ 1 000 € par an et par retraité en 2024.",
+"famille":"prive",
+"mode":"points",
+"nom":"La retraite supplémentaire des employés de commissaires de justice (CARCO)",
+"pour":"Les employés des offices de commissaires de justice, autrefois d'huissiers de justice.",
+"rang":497,
+"regime":"carco",
+"reserves":"Ses placements couvraient 132 % de ses engagements en 2024.",
+"simulateur":"C'est la convention collective qui l'impose, et il ne calcule que les régimes que la loi impose.",
+"textes":[["convention collective des commissaires de justice, article 3.4.1 : l'affiliation obligatoire",null],["décision n° 2023-C-52 du 8 décembre 2023 : l'agrément du fonds","JORFARTI000048595621"],["notice d'information 2026 de la CARCO : la cotisation, le point et les effectifs",null]]
 },
 "carcom":{
 "argent":"Les cotisations, au pot commun de l'Agirc-Arrco, qui sert aussi les points d'avant.",
@@ -17398,6 +17440,28 @@ true
 "regime":"cavp_complementaire",
 "simulateur":"La cotisation d'avant 2008 est estimée. La part que les pharmaciens placent en capitalisation n'est pas chiffrée.",
 "textes":[["décret n° 49-580 du 22 avril 1949, article 2 : la part répartie","LEGIARTI000054168167"],["règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026","JORFARTI000054436087"]]
+},
+"ccpma_retraite_supplementaire":{
+"argent":"Une cotisation placée de 1,24 % du salaire, moitié employeur, moitié salarié. En 2024, la caisse a reçu 201 millions d'euros et versé 134 millions.",
+"calcul":"L'épargne accumulée, changée en rente au départ, en plus de la retraite de base et de l'Agirc-Arrco.",
+"court":"Organismes agricoles, supplément",
+"decide":"Les fédérations de la coopération, du crédit et de la mutualité agricoles et les syndicats de leurs salariés, par un accord que l'État a étendu en 1997.",
+"droits":"Une épargne au nom de chaque salarié. Les droits de l'ancienne caisse, d'avant 1997, sont gardés à part.",
+"effectifsManquent":"Source cherchée : ses cotisants et ses retraités, que ses rapports ne comptent pas.",
+"fait":"Un étage de plus, créé le jour où l'ancienne caisse est entrée à l'Arrco et à l'Agirc.",
+"famille":"agricole",
+"gerePar":"CCPMA, groupe Agrica",
+"mode":"rentes",
+"nom":"La retraite supplémentaire des organismes agricoles (CCPMA)",
+"pour":"Les salariés du Crédit agricole, des coopératives, de la Mutualité sociale agricole et des autres organismes agricoles.",
+"rang":246,
+"regime":"ccpma_retraite_supplementaire",
+"simulateur":"Un accord l'impose, et il ne calcule que les régimes que la loi impose. La retraite de base et l'Agirc-Arrco, elles, se calculent.",
+"textes":[
+["protocole d'accord du 31 janvier 1996, article 2 : la cotisation obligatoire de 1,24 %",null],
+["arrêté du 1er avril 1997 : le protocole étendu au Crédit agricole, aux coopératives et à la Mutualité sociale agricole","JORFARTI000002482029"],
+["décision n° 2022-C-55 du 21 novembre 2022 : l'agrément du fonds","JORFARTI000046738614"]
+]
 },
 "cese_membres":{
 "argent":"Les retenues des membres et une subvention d'équilibre du Conseil.",
@@ -17616,6 +17680,24 @@ true
 "regime":"comedie_francaise",
 "textes":[["décret n° 68-960 du 11 octobre 1968, article 51 : l'âge d'ouverture du droit","LEGIARTI000029134323"],["décret n° 68-960 du 11 octobre 1968, article 12 : la durée exigée","LEGIARTI000029134341"]]
 },
+"cpcea_retraite_supplementaire":{
+"argent":"Une cotisation placée : 1 % du salaire pour un non-cadre des exploitations, moitié employeur, moitié salarié, chez l'assureur que l'entreprise choisit. En 2024, la CPCEA a reçu 101 millions d'euros et versé 34 millions.",
+"calcul":"Pension annuelle = points × valeur du point, 0,3643 € au 1er janvier 2025. Elle peut aussi être versée en capital.",
+"court":"Salariés agricoles, supplément",
+"decide":"Les syndicats d'employeurs et de salariés agricoles, par des accords que l'État étend à toute la branche.",
+"droits":"Des points, achetés par la cotisation après un an dans l'entreprise.",
+"effectifsManquent":"Source cherchée : ses retraités, que ses rapports ne comptent pas. Plus de 265 000 salariés non cadres y cotisaient en 2025.",
+"fait":"Un régime de cadres, ouvert en 2021 à tous les salariés agricoles.",
+"famille":"agricole",
+"gerePar":"CPCEA, groupe Agrica",
+"mode":"points",
+"nom":"La retraite supplémentaire des salariés agricoles (CPCEA)",
+"pour":"Les salariés des exploitations agricoles et des entreprises du paysage : les cadres d'abord, tous les autres depuis juillet 2021, après un an d'ancienneté.",
+"rang":245,
+"regime":"cpcea_retraite_supplementaire",
+"simulateur":"Des accords l'imposent, et il ne calcule que les régimes que la loi impose. La MSA et l'Agirc-Arrco, elles, se calculent.",
+"textes":[["accord national du 15 septembre 2020 : la retraite supplémentaire des salariés agricoles non cadres",null],["arrêté du 2 décembre 2020 : l'accord étendu à toute la branche","JORFTEXT000042953314"],["décision n° 2021-C-64 du 16 décembre 2021 : l'agrément du fonds","JORFARTI000044518811"]]
+},
 "cprn":{
 "calcul":"Pension annuelle = vos points de chaque section × la valeur du point de cette section.",
 "court":"Notaires",
@@ -17710,13 +17792,13 @@ true
 "textes":[["loi n° 87-563 du 17 juillet 1987, article 5 : durée et âges par génération","LEGIARTI000054477924"],["décret n° 2017-1000 du 10 mai 2017 : l'assurance vieillesse-veuvage de l'archipel","LEGIARTI000054978205"]]
 },
 "crcgmf":{
-"argent":"Les fonds de la caisse, devenue en 1995 une institution de retraite supplémentaire, gérée par la Caisse des dépôts.",
+"argent":"L'État, faute d'employeur : le Gouvernement l'écrivait au Parlement en 2010. La Caisse des dépôts verse les pensions.",
 "calcul":"Un supplément aux pensions du régime général et des complémentaires, au règlement de la caisse.",
 "court":"Transat et Messageries, à terre",
 "decide":"Ses statuts, approuvés par arrêté en 1990 et 1995.",
 "droits":"Des années de service dans les compagnies, sous leurs anciens statuts.",
 "effectifsManquent":"Source cherchée : ses pensionnés, que la Caisse des dépôts ne compte pas dans son rapport annuel.",
-"fait":"Une caisse d'entreprise, devenue institution de retraite supplémentaire.",
+"fait":"Une caisse d'entreprise dont les entreprises ont disparu, et que l'État paie.",
 "famille":"special",
 "mode":"rentes",
 "nom":"Régime de retraite du personnel sédentaire de la Compagnie générale maritime et financière (CRCGMF)",
@@ -17725,7 +17807,7 @@ true
 "regime":"crcgmf",
 "role":"ferme",
 "simulateur":"C'est une retraite d'entreprise, et il ne calcule que les régimes obligatoires.",
-"textes":[["arrêté du 10 avril 1995 : les statuts et le règlement de la caisse","JORFARTI000002170505"]]
+"textes":[["arrêté du 10 avril 1995 : les statuts et le règlement de la caisse","JORFARTI000002170505"],["rapport du Gouvernement au Parlement, octobre 2010 : plus d'employeur, l'État paie",null]]
 },
 "crfm_mayotte":{
 "argent":"Plus de cotisation à la caisse depuis 2007 : la CNRACL ou l'État versent les pensions, la caisse ne préliquidant que la part antérieure.",
@@ -18170,6 +18252,28 @@ true
 ["loi de finances pour 2025, article 195 : les deux régimes fermés aux recrutés depuis 2025","JORFARTI000051169595"]
 ]
 },
+"kerialis":{
+"argent":"Des cotisations placées. L'accord du 26 juin 2026 demande au moins 3,65 % du salaire brut, dont la moitié à l'employeur, dans les cabinets de moins de 50 salariés.",
+"calcul":"Pension = points × valeur du point, en plus de la retraite de base et de l'Agirc-Arrco.",
+"court":"Salariés d'avocats",
+"decide":"Les syndicats d'employeurs et de salariés des cabinets, par accord ; la loi y affilie tout le personnel.",
+"droits":"Des points, achetés par les cotisations. Ceux de fin 2024 sont gardés ; depuis, un plan d'épargne retraite obligatoire en donne d'autres.",
+"effectifsManquent":"Source cherchée : ses seuls cotisants et retraités. Kerialis assure 32 039 salariés et 21 008 retraités en 2025, santé et prévoyance comprises. En 2006, la caisse comptait 55 000 cotisants et moins de 12 000 retraités.",
+"fait":"Une caisse que la loi impose à toute une profession, et que les listes de régimes oublient.",
+"famille":"prive",
+"gerePar":"Kerialis",
+"mode":"points",
+"nom":"La retraite supplémentaire des salariés d'avocats (Kerialis)",
+"pour":"Les salariés des cabinets d'avocats qui ne sont pas avocats eux-mêmes ; les avocats relèvent de la CNBF.",
+"rang":496,
+"regime":"kerialis",
+"simulateur":"La valeur de ses points, année par année, reste à relever. La retraite de base et l'Agirc-Arrco, elles, se calculent.",
+"textes":[
+["loi n° 71-1130 du 31 décembre 1971, article 46-1 : le personnel des cabinets relève de cette caisse","LEGIARTI000023480334"],
+["décision n° 2022-C-69 du 14 décembre 2022 : l'agrément du fonds","JORFARTI000046838051"],
+["avenant du 26 juin 2026 à l'accord du 2 juillet 2025 : la cotisation d'aujourd'hui (convention collective des cabinets d'avocats)",null]
+]
+},
 "micro_entrepreneurs":{
 "argent":"Une cotisation unique, en pourcentage du chiffre d'affaires, que l'Urssaf répartit.",
 "calcul":"Le calcul du régime général ou de la CNAVPL, qui servent la pension.",
@@ -18290,6 +18394,28 @@ true
 "regime":"organic_avant_1973",
 "role":"part",
 "textes":[["code de la sécurité sociale, L. 634-3 : les droits d'avant 1973","LEGIARTI000036391704"],["décret n° 66-248 du 31 mars 1966 : les points","LEGIARTI000006763964"]]
+},
+"orpesc":{
+"argent":"Les gains que les parieurs n'ont pas réclamés, en totalité depuis 2015. France Galop et Le Trot paient ce qui manque.",
+"calcul":"Années de service × un coefficient, de 20 pour un ouvrier à 29 pour un cadre × une valeur fixée chaque année. Avec les autres pensions, elle ne dépasse pas 80 à 100 % du meilleur salaire.",
+"court":"Courses de chevaux",
+"decide":"Les entreprises de courses et leurs syndicats, par accord ; les ministres de l'agriculture et du budget approuvent les comptes.",
+"droits":"Des années de service dans les courses, quinze au moins, pour qui était là avant octobre 2014. Celles d'après comptent pour les trois quarts.",
+"effectifsManquent":"Source cherchée : ses retraités, que l'ORPESC ne publie pas. Fin 2024, il restait à leur verser environ 532 millions d'euros (comptes de France Galop).",
+"fait":"Une retraite payée par les paris gagnants que personne n'est venu toucher.",
+"famille":"prive",
+"mode":"annuités",
+"nom":"La retraite supplémentaire des courses de chevaux",
+"pour":"Le personnel des courses de chevaux embauché avant octobre 2014 : France Galop, Le Trot, le PMU, les hippodromes et leurs organismes communs.",
+"rang":499,
+"regime":"orpesc",
+"role":"ferme",
+"simulateur":"Elle est propre aux entreprises de courses, et il ne calcule que les régimes que la loi impose.",
+"textes":[
+["décret n° 97-456 du 5 mai 1997, article 31 : les gains non réclamés paient cette retraite","LEGIARTI000041716538"],
+["arrêté du 25 mars 2015 : la totalité des gains non réclamés","LEGIARTI000030403089"],
+["accord du 22 avril 2014 : la fermeture et la formule (association des entreprises de courses et de paris)",null]
+]
 },
 "ortf":{
 "argent":"La Cnav porte le solde du régime (code de la sécurité sociale, L. 134-3) ; l'État inscrit encore 58 000 € à son budget en 2026.",
@@ -18432,7 +18558,7 @@ true
 },
 "ports_autonomes_titulaires":{
 "argent":"Les retenues des agents et ce que chaque port verse à sa caisse.",
-"calcul":"Pension = traitement × un taux par annuité, au règlement de chaque port.",
+"calcul":"Pension = traitement × un taux par annuité, au règlement de chaque port. Au Havre et à Marseille, elle s'ajoute au régime général.",
 "court":"Ports autonomes, titulaires",
 "decide":"Chaque port, par son règlement, approuvé par arrêté.",
 "droits":"Des années de service, au règlement de chaque port.",
@@ -18445,8 +18571,8 @@ true
 "rang":483,
 "regime":"ports_autonomes_titulaires",
 "reunit":"ceux de Bordeaux, du Havre et de Marseille, un règlement par port",
-"simulateur":"Leurs règlements ne sont pas publiés : on ne sait pas s'ils servent une pension entière ou un complément.",
-"textes":[["arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux","JORFTEXT000000426789"]]
+"simulateur":"Leurs règlements ne sont pas publiés. Au Havre et à Marseille, c'est un supplément au régime général ; à Bordeaux, on ne sait pas si la pension est entière.",
+"textes":[["arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux","JORFTEXT000000426789"],["rapport du Gouvernement au Parlement, octobre 2010 : les caisses du Havre et de Marseille servent un supplément",null]]
 },
 "prefecture_haut_rhin":{
 "argent":"Plus aucune cotisation : une subvention de l'État, environ 20 000 euros par an.",
@@ -18545,18 +18671,23 @@ true
 "decide":"Les accords de chaque profession, puis ceux de l'Agirc-Arrco.",
 "droits":"Ceux d'avant l'intégration, figés à leur date ; ceux d'après, des points de l'Agirc-Arrco.",
 "effectifsManquent":"Source cherchée : le nombre de pensionnés de chaque régime intégré. Seul celui des assurances le publie : 56 236 retraités fin 2025, 190 € par mois en moyenne (site de la SACRA, la société qui en garde l'argent).",
-"fait":"Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments.",
+"fait":"Des régimes éteints dans l'Agirc-Arrco, dont restent les compléments : ceux des Caisses d'épargne et des Banques populaires verseront encore 1,2 milliard d'euros de 2026 à 2030.",
 "famille":"prive",
 "gerePar":"Institutions professionnelles",
 "mode":"points",
 "nom":"Les régimes professionnels intégrés à l'Agirc-Arrco",
-"pour":"Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI, les VRP et les cadres agricoles.",
+"pour":"Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI, d'Air France au sol, les VRP et les cadres agricoles.",
 "rang":24,
 "regime":"regimes_professionnels_integres",
 "reserves":"Les réserves de l'Agirc-Arrco, communes à tous ses affiliés.",
 "role":"part",
 "simulateur":"Il applique à tous les règles de la banque ; celles des organismes de Sécurité sociale, des caisses d'épargne ou d'Air France n'y sont pas. Un salarié des assurances s'y simule comme les autres salariés du privé, sans ce complément.",
-"textes":[["loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne","LEGIARTI000006711574"],["avis du 14 février 2009 : les réserves du régime des assurances, confiées à la SACRA","JORFARTI000020252001"]]
+"textes":[
+["loi n° 99-532 du 25 juin 1999, article 32 : les caisses d'épargne","LEGIARTI000006711574"],
+["avis du 14 février 2009 : les réserves du régime des assurances, confiées à la SACRA","JORFARTI000020252001"],
+["rapport du Gouvernement au Parlement, octobre 2010 : la caisse de chaque banque et celles des autres métiers",null],
+["comptes 2025 du groupe BPCE : ce que deux régimes fermés ont encore à verser",null]
+]
 },
 "retrep":{
 "argent":"L'État, en entier, sur le programme 139 ; 877 080 € de frais de gestion versés à l'APC en 2024 (rapport annuel de performances).",
@@ -19390,6 +19521,7 @@ true
 "source":"CAFAT"
 },
 "caisse_francais_etranger":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"caisses_entreprise_fermees":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "caisses_locales_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cancava_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "canssm_personnel":{"annee":2021,"comptes":null,"cotisants":72,"demographie":{"annees":[2018,2019,2020,2021],"cotisants":[106,101,90,72],"retraites":[588,567,598,568]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":568,"source":"CDC"},
@@ -19410,6 +19542,7 @@ true
 "retraites":26749,
 "source":"CNAVPL"
 },
+"carco":{"annee":2024,"comptes":null,"cotisants":10000,"demographie":{"annees":[2024],"cotisants":[10000],"retraites":[8000]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":8000,"source":"CARCO"},
 "carcom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "carmf":{
 "annee":2025,
@@ -19538,6 +19671,7 @@ true
 "retraites":29829,
 "source":"CNAVPL"
 },
+"ccpma_retraite_supplementaire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cese_membres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemin_fer_franco_ethiopien":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[4,3,2]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2,"source":"CCSS"},
 "chemins_fer_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -21281,6 +21415,7 @@ true
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
 "comedie_francaise":{"annee":2025,"comptes":null,"cotisants":352,"demographie":{"annees":[2023,2024,2025],"cotisants":[347,352,352],"retraites":[445,443,448]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":448,"source":"CCSS"},
+"cpcea_retraite_supplementaire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cprn":{
 "annee":2025,
 "comptes":null,
@@ -23280,6 +23415,7 @@ true
 "ircec_racd":{"annee":2024,"comptes":null,"cotisants":29438,"demographie":{"annees":[2023,2024],"cotisants":[27313,29438],"retraites":[7574,8433]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":228,"montant_md":0.269},"retraites":8433,"source":"IRCEC"},
 "ircec_racl":{"annee":2024,"comptes":null,"cotisants":8210,"demographie":{"annees":[2023,2024],"cotisants":[7255,8210],"retraites":[3312,3586]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3586,"source":"IRCEC"},
 "journaux_officiels":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"kerialis":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "micro_entrepreneurs":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "mines":{
 "annee":2024,
@@ -24285,6 +24421,7 @@ true
 },
 "opera_de_paris":{"annee":2025,"comptes":null,"cotisants":1787,"demographie":{"annees":[2023,2024,2025],"cotisants":[1817,1769,1787],"retraites":[1909,1930,1959]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1959,"source":"CCSS"},
 "organic_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"orpesc":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "ortf":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "parlement_europeen":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "personnel_assemblee_nationale":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1445]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1445,"source":"ASSEMBLEE_NATIONALE"},
@@ -44862,6 +44999,15 @@ null
 "retraites":null
 },
 "caisses_communales":{"creation":null,"dates_de_ses_regimes":"Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes","fin":null,"nature":"ensemble","nom":"Les caisses communales de retraite et la Caisse intercommunale de retraites","operateur":null,"retraites":null},
+"caisses_d_entreprise":{
+"creation":null,
+"dates_de_ses_regimes":"Un ensemble de caisses, une par entreprise, nées et fermées chacune à sa date : ce sont les dates de ses régimes",
+"fin":null,
+"nature":"ensemble",
+"nom":"Les caisses de retraite des entreprises, et les assureurs qui paient pour elles",
+"operateur":null,
+"retraites":null
+},
 "caisses_des_pilotes":{"creation":null,"dates_de_ses_regimes":"Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes","fin":null,"nature":"ensemble","nom":"Les caisses de pensions et de secours des stations de pilotage","operateur":null,"retraites":null},
 "caisses_ports_autonomes":{"creation":null,"dates_de_ses_regimes":"Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes","fin":null,"nature":"ensemble","nom":"Les caisses de retraites des ports autonomes de Bordeaux, du Havre et de Marseille","operateur":null,"retraites":null},
 "caisses_retraites_ouvrieres":{
@@ -44916,6 +45062,15 @@ null
 "retraites":[810,4619,4930,5339,5939,6165,6669,7122,7517,7883,8213,8439,8658,8955,9170,9489,9785,10029,10282,10037,11240,11001,11216,11656,12086,14544,15042,15747,16819,17654,18415,19188,19831,20324,20887,21672,22450,23333,24126,25035,25928,26749],
 "source":"CNAVPL"
 }
+},
+"carco":{
+"creation":{"annee":1961,"texte":"CARCO, notice d'information « Retraite supplémentaire » 2026, p. 4 : « organisme assureur à but non lucratif créé en 1961 par vos partenaires sociaux »"},
+"dates_de_ses_regimes":null,
+"fin":null,
+"nature":"caisse",
+"nom":"Caisse de retraite des employés des commissaires de justice, autrefois des huissiers (CARCO)",
+"operateur":null,
+"retraites":null
 },
 "carmf":{
 "creation":{"annee":1948,"texte":"Décret n° 48-1179 du 19 juillet 1948, article 3, qui institue les sections professionnelles de l'organisation autonome des professions libérales, dont celle des médecins"},
@@ -45025,6 +45180,15 @@ null
 }
 },
 "cci_paris":{"creation":null,"dates_de_ses_regimes":"Une caisse d'employeur, sans texte qui la crée : ce sont les dates de son régime","fin":null,"nature":"employeur","nom":"Chambre de commerce et d'industrie de Paris","operateur":null,"retraites":null},
+"ccpma_retraite_supplementaire":{
+"creation":{"annee":2022,"texte":"Décision n° 2022-C-55 du 21 novembre 2022 de l'Autorité de contrôle prudentiel et de résolution, qui agrée la société et y transfère les contrats de CCPMA Prévoyance (JORFARTI000046738614)"},
+"dates_de_ses_regimes":null,
+"fin":null,
+"nature":"caisse",
+"nom":"CCPMA Retraite supplémentaire, groupe Agrica",
+"operateur":null,
+"retraites":null
+},
 "cipav":{
 "creation":{
 "annee":1978,
@@ -45115,6 +45279,15 @@ null
 "fin":null,
 "nature":"caisse",
 "nom":"Caisse de retraites des personnels de la Comédie-Française (CRPCF)",
+"operateur":null,
+"retraites":null
+},
+"cpcea_retraite_supplementaire":{
+"creation":{"annee":2021,"texte":"Décision n° 2021-C-64 du 16 décembre 2021 de l'Autorité de contrôle prudentiel et de résolution, qui agrée la société et y transfère les contrats de la CPCEA (JORFARTI000044518811)"},
+"dates_de_ses_regimes":null,
+"fin":null,
+"nature":"caisse",
+"nom":"CPCEA Retraite supplémentaire, groupe Agrica",
 "operateur":null,
 "retraites":null
 },
@@ -45353,6 +45526,15 @@ null
 "operateur":null,
 "retraites":null
 },
+"kerialis":{
+"creation":{"annee":1960,"texte":"Arrêté du 3 novembre 1960, qui autorise la Caisse de retraite du personnel des avocats et des avoués près les cours d'appel (CREPA) à fonctionner, cité par l'arrêté du 30 décembre 1999 (JORFTEXT000000762969)"},
+"dates_de_ses_regimes":null,
+"fin":null,
+"nature":"caisse",
+"nom":"Kerialis Retraite, l'ancienne caisse de retraite du personnel des avocats (CREPA)",
+"operateur":null,
+"retraites":null
+},
 "msa":{
 "creation":null,
 "dates_de_ses_regimes":"Un réseau de caisses mutuelles, la caisse centrale et les caisses locales, qu'aucun texte unique ne crée : ce sont les dates de ses régimes",
@@ -45390,6 +45572,15 @@ null
 "fin":null,
 "nature":"ensemble",
 "nom":"Les organismes auprès desquels les collectivités ont constitué les régimes de leurs élus avant 1992",
+"operateur":null,
+"retraites":null
+},
+"orpesc":{
+"creation":{"annee":1988,"texte":"Arrêté du 29 juillet 1988 portant approbation des statuts de l'organisme de retraite et de prévoyance des employés des sociétés de courses (JORFTEXT000000870858)"},
+"dates_de_ses_regimes":null,
+"fin":null,
+"nature":"caisse",
+"nom":"Organisme de retraite et de prévoyance des employés des sociétés de courses (ORPESC)",
 "operateur":null,
 "retraites":null
 },
@@ -46875,7 +47066,7 @@ null
 "integre_dans":"agirc_arrco",
 "manque":"La fiche porte le barème bancaire pour toutes les populations : le complément de 35 % du dernier salaire en 42 ans, la Sécurité sociale déduite, et 16 % de cotisation ; les barèmes propres de la CPPOSS, de la CGRCE, des CCI, de l'IRREP, de la CAMARCA et du personnel au sol d'Air France (règlement de 1956, régime différentiel de 1993), les points de la CREPPSA, le complément différentiel de 1994 et son rabot, et l'Agirc du cadre bancaire ne le sont pas.",
 "nom":"Régimes professionnels de salariés intégrés à l'Agirc-Arrco",
-"population":"Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI, les VRP et les cadres agricoles.",
+"population":"Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI, d'Air France au sol, les VRP et les cadres agricoles.",
 "raison_hors_champ":"",
 "statuts":["salarie_regime_professionnel_integre"],
 "succede_a":[],
@@ -46890,6 +47081,11 @@ null
 "reference":"accord du 2 février 1995 relatif aux retraites, avenant du 7 juillet 1995 et protocole du 28 décembre 1995 (conventions collectives des sociétés d'assurances et de l'inspection d'assurance) : le régime de retraite professionnel, fermé au 31 décembre 1995, ses droits non repris par l'Arrco provisionnés (hors JORF)"
 },
 {"id":"JORFARTI000020252001","reference":"avis du 14 février 2009 relatif au transfert par la CREPPSA de ses provisions ou réserves à la SACRA (loi n° 2003-775, article 116)"},
+{"id":"JORFARTI000037866614","reference":"décision n° 2018-C-93 du 18 décembre 2018 de l'Autorité de contrôle prudentiel et de résolution : la SACRA, fonds de retraite professionnelle supplémentaire"},
+{"id":null,"reference":"avenant du 17 juillet 2026 au règlement du régime de retraite professionnel des assurances (« RRP fermé ») : les petites rentes peuvent être rachetées depuis le 1er septembre 2026 (KALIARTI000055101230, hors JORF)"},
+{"id":null,"reference":"accord du 25 février 2005 relatif aux retraites professionnelles des banques, article 9 : la caisse de retraite du personnel des banques (CRPB) et celle d'outre-mer deviennent institutions de gestion au 1er janvier 2006 (KALIARTI000005860168, hors JORF)"},
+{"id":null,"reference":"Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 à 36 : les caisses de chaque banque, des Caisses d'épargne (CGR), des assurances (CREPPSA), d'Air France (CRAF) et des chambres de commerce (CNRCC), hors JORF"},
+{"id":null,"reference":"Groupe BPCE, document d'enregistrement universel 2025, note 8.2.4, p. 690 : à verser de 2026 à 2030, 1 015 millions d'euros aux anciens des Caisses d'épargne et 185 millions à ceux des Banques populaires (hors JORF)"},
 {"id":"JORFTEXT000000434601","reference":"arrêté du 4 mai 1956 portant approbation d'une refonte du règlement de retraites du personnel au sol de la Compagnie nationale Air France (affiliation obligatoire du personnel statutaire, modifié jusqu'à l'arrêté du 31 décembre 1991)"},
 {"id":"JORFTEXT000000712110","reference":"arrêté du 1er juin 1993 approuvant le règlement de retraite et le règlement du régime différentiel du personnel au sol d'Air France, qui se substituent au règlement antérieur"},
 {"id":"JORFTEXT000000729483","reference":"arrêté du 11 janvier 1994 portant extension de l'avenant du 14 décembre 1992 étendant la convention collective nationale du 14 mars 1947 (Agirc) au personnel au sol d'Air France"}
@@ -46939,6 +47135,157 @@ null
 "id":null,
 "reference":"décision 2005/684/CE, Euratom du Parlement européen du 28 septembre 2005 portant adoption du statut des députés au Parlement européen, en vigueur le 14 juillet 2009, article 14 (pension d'ancienneté à soixante-trois ans, 3,5 % du traitement par année de mandat, 70 % au plus ; EUR-Lex, hors JORF)"
 }
+]
+},
+{
+"code":"kerialis",
+"couverture":"hors_champ",
+"creation":1960,
+"extinction":null,
+"famille":"additionnel_capitalise",
+"fermeture":null,
+"gestionnaires":["kerialis"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite supplémentaire du personnel des cabinets d'avocats (Kerialis, ex-CREPA)",
+"population":"Les salariés des cabinets d'avocats qui ne sont pas avocats eux-mêmes ; les avocats relèvent de la CNBF.",
+"raison_hors_champ":"Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco : les cotisations de chacun garantissent ses propres points, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. La loi l'impose pourtant à tout le personnel des cabinets : la valeur de ses points et ses taux, année par année, restent à relever pour l'ajouter au droit applicable.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":"LEGIARTI000023480334","reference":"loi n° 71-1130 du 31 décembre 1971, article 46-1 (« Le personnel salarié non avocat de la nouvelle profession d'avocat relève de la caisse de retraite du personnel des avocats »)"},
+{"id":"LEGIARTI000006903259","reference":"même article 46-1, rédaction en vigueur de 1992 à 2011, née de la loi n° 90-1259 du 31 décembre 1990"},
+{"id":"JORFTEXT000000762969","reference":"arrêté du 30 décembre 1999 portant extension de l'agrément de la CREPA (il cite l'arrêté du 3 novembre 1960 qui l'autorise à fonctionner)"},
+{"id":"JORFARTI000046838051","reference":"décision n° 2022-C-69 du 14 décembre 2022 de l'Autorité de contrôle prudentiel et de résolution : Kerialis Retraite, fonds de retraite professionnelle supplémentaire, reçoit les contrats de Kerialis Prévoyance"},
+{"id":null,"reference":"avenant n° 87 du 22 juin 2007 à la convention collective du personnel des cabinets d'avocats, étendu : l'histoire du régime, ses 55 000 participants et moins de 12 000 retraités de 2006 (KALIARTI000018084917, hors JORF)"},
+{"id":null,"reference":"avenant n° 1 du 26 juin 2026 à l'accord du 2 juillet 2025, articles 2, 3 et 5 : plan d'épargne retraite obligatoire dans les cabinets de moins de 50 salariés, 3,65 % du salaire brut sous trois plafonds, moitié à l'employeur (KALIARTI000055101207, hors JORF)"},
+{"id":"JORFARTI000054683861","reference":"avis du 15 août 2026 relatif à l'extension de l'accord du 2 juillet 2025 et de son avenant"},
+{"id":null,"reference":"Kerialis, rapport annuel 2025, p. 8 et 9 : 32 039 salariés et 21 008 retraités assurés, 88 millions d'euros de cotisations et 69,2 millions de prestations, toutes garanties réunies (hors JORF)"}
+]
+},
+{
+"code":"carco",
+"couverture":"hors_champ",
+"creation":1961,
+"extinction":null,
+"famille":"additionnel_capitalise",
+"fermeture":null,
+"gestionnaires":["carco"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite supplémentaire des employés des commissaires de justice (CARCO)",
+"population":"Les employés des offices de commissaires de justice, autrefois d'huissiers de justice.",
+"raison_hors_champ":"Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco, que la convention collective impose et non la loi : les cotisations de chacun garantissent ses propres points, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":null,"reference":"convention collective des commissaires de justice et sociétés de ventes volontaires du 16 novembre 2022, article 3.4.1 : un régime « auquel sont obligatoirement affiliés les salariés des offices » (KALIARTI000047212373, hors JORF)"},
+{"id":null,"reference":"règlement de la caisse, annexé à la même convention, articles 2 et 9 : l'affiliation dès l'embauche, et la pension, un nombre de points multiplié par leur valeur (KALIARTI000047212573 et KALIARTI000047212582, hors JORF)"},
+{"id":"JORFARTI000048595621","reference":"décision n° 2023-C-52 du 8 décembre 2023 de l'Autorité de contrôle prudentiel et de résolution : la CARCO, fonds de retraite professionnelle supplémentaire, reçoit les contrats de l'ancienne caisse des clercs et employés d'huissiers"},
+{"id":"JORFTEXT000000626928","reference":"arrêté du 6 avril 2005 portant extension d'un avenant à la convention collective du personnel des huissiers de justice"},
+{"id":"JORFTEXT000000791633","reference":"arrêté du 17 juillet 2007 portant extension d'un avenant à la même convention"},
+{"id":null,"reference":"CARCO, notice d'information « Retraite supplémentaire » 2026, p. 4, 8 et 14 : chiffres de 2024, cotisation, prix et valeur du point (hors JORF)"}
+]
+},
+{
+"code":"cpcea_retraite_supplementaire",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"additionnel_capitalise",
+"fermeture":null,
+"gestionnaires":["cpcea_retraite_supplementaire"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite supplémentaire des salariés agricoles (CPCEA, Agrica)",
+"population":"Les salariés des exploitations agricoles et des entreprises du paysage : les cadres d'abord, tous les autres depuis juillet 2021, après un an d'ancienneté.",
+"raison_hors_champ":"Une retraite placée, au-dessus de la MSA et de l'Agirc-Arrco, que des accords étendus imposent et non la loi, chez l'assureur que l'entreprise choisit : les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. Le taux des cadres des exploitations n'a pas été trouvé.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":null,"reference":"accord du 15 septembre 2020 relatif à la mise en place d'un régime de retraite supplémentaire en points pour les salariés non cadres, articles 3, 4, 5 et 6 (KALIARTI000042949782 à KALIARTI000042949787, hors JORF)"},
+{"id":"JORFTEXT000042953314","reference":"arrêté du 2 décembre 2020 portant extension de cet accord"},
+{"id":"JORFARTI000044518811","reference":"décision n° 2021-C-64 du 16 décembre 2021 de l'Autorité de contrôle prudentiel et de résolution : CPCEA Retraite supplémentaire reçoit les contrats de la CPCEA"},
+{"id":null,"reference":"accord du 8 octobre 2020, entrepreneurs de travaux agricoles (KALIARTI000043075412), et convention collective des entreprises du paysage (KALIARTI000047400953 et KALIARTI000047376891) : 1 % pour les ouvriers et employés, 2 % pour les techniciens et cadres (hors JORF)"},
+{"id":null,"reference":"CPCEA Retraite supplémentaire, rapport sur la solvabilité et la situation financière, exercice 2024 : 101,2 millions d'euros de cotisations, 33,9 de prestations (hors JORF)"},
+{"id":null,"reference":"groupe Agrica, rapport unique sur la solvabilité, exercice 2025 : « plus de 265 000 salariés cotisants » non cadres (hors JORF)"}
+]
+},
+{
+"code":"ccpma_retraite_supplementaire",
+"couverture":"hors_champ",
+"creation":1997,
+"extinction":null,
+"famille":"additionnel_capitalise",
+"fermeture":null,
+"gestionnaires":["ccpma_retraite_supplementaire"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite supplémentaire des organismes professionnels agricoles (CCPMA, Agrica)",
+"population":"Les salariés du Crédit agricole, des coopératives, de la Mutualité sociale agricole et des autres organismes agricoles.",
+"raison_hors_champ":"Une retraite placée, au-dessus de la MSA et de l'Agirc-Arrco, qu'un accord étendu impose et non la loi : l'épargne de chacun garantit sa propre rente, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":null,"reference":"protocole d'accord du 31 janvier 1996 relatif à la retraite complémentaire des salariés des organismes professionnels agricoles, articles 1er et 2 (KALIARTI000042113794 et KALIARTI000042115925, hors JORF)"},
+{"id":"JORFARTI000002482029","reference":"arrêté du 1er avril 1997, article 1er : ce protocole obligatoire pour la coopération, le crédit et la mutualité agricoles"},
+{"id":"JORFTEXT000019995135","reference":"arrêté du 16 décembre 2008 approuvant la fusion de CCPMA Retraite, institution de retraite supplémentaire, avec CCPMA Prévoyance"},
+{"id":"JORFARTI000046738614","reference":"décision n° 2022-C-55 du 21 novembre 2022 de l'Autorité de contrôle prudentiel et de résolution : CCPMA Retraite supplémentaire reçoit les contrats de CCPMA Prévoyance"},
+{"id":null,"reference":"convention collective du conseil et service en élevage, article 43, qui applique en 2025 l'« accord 1,24 % du 31 janvier 1996 » (KALIARTI000049612583, hors JORF)"},
+{"id":null,"reference":"CCPMA Retraite supplémentaire, rapport sur la solvabilité et la situation financière, exercice 2024 : 201 millions d'euros de cotisations, 134 de prestations (hors JORF)"}
+]
+},
+{
+"code":"caisses_entreprise_fermees",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"complementaire_prive",
+"fermeture":null,
+"gestionnaires":["caisses_d_entreprise"],
+"integre_dans":null,
+"manque":"",
+"nom":"Anciennes caisses de retraite d'entreprise (institutions de retraite supplémentaire)",
+"population":"Les anciens salariés de pétroliers, d'aciéries, d'assureurs, de grands magasins, de coopératives et d'autres employeurs qui avaient leur caisse de retraite.",
+"raison_hors_champ":"Des retraites d'entreprise, au-dessus du régime général et de l'Agirc-Arrco : le modèle ne décrit que les régimes que la loi rend obligatoires. Chaque caisse avait son règlement, et personne ne les réunit.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":"LEGIARTI000006758677","reference":"loi n° 2003-775 du 21 août 2003, article 116 (les institutions de retraite supplémentaire qui ne se transforment pas à temps sont dissoutes)"},
+{"id":"LEGIARTI000034387819","reference":"code de la sécurité sociale, L. 941-1 (avant le 31 décembre 2009, devenir institution de prévoyance ou de gestion)"},
+{"id":"JORFTEXT000017765895","reference":"décret n° 2007-1903 du 26 décembre 2007 (l'institution de gestion transfère ses réserves à un assureur)"},
+{"id":"LEGIARTI000036405021","reference":"décret n° 2004-1466 du 23 décembre 2004, article 2, 4° (l'Agence nationale pour la garantie des droits des mineurs verse les « pensions spécifiques » de la caisse des employés statutaires de la Société commerciale des potasses et de l'azote)"},
+{"id":"JORFARTI000038720911","reference":"ordonnance n° 2019-697 du 3 juillet 2019, article 2 (à partir de 2020, ni affilié ni droit nouveau dans les régimes dont la pension se perdait en quittant l'entreprise)"},
+{"id":null,"reference":"Gouvernement, rapport au Parlement d'octobre 2010, annexe 2, p. 34 à 36 : les 78 caisses, nommées, et ce qu'elles sont devenues (hors JORF)"},
+{"id":null,"reference":"direction de la sécurité sociale, note du 16 juin 2010, Conseil d'orientation des retraites, document 1364 : le compte des mêmes 78 (hors JORF)"},
+{"id":null,"reference":"Autorité de contrôle des assurances et des mutuelles, rapport annuel 2007, p. 46 et 47 : 80 caisses, environ un milliard d'euros versé à 400 000 personnes, 20 milliards d'engagements (hors JORF)"},
+{"id":null,"reference":"accord du 15 janvier 2009, personnels des ports autonomes et des chambres de commerce maritimes : la caisse commune CRPCCMPA ferme et devient institution de gestion (KALIARTI000021284762, hors JORF)"},
+{"id":null,"reference":"North Atlantic Energies, autrefois Esso, rapport financier annuel 2025, p. 161 et 162 : régimes fermés en 2019, 52,1 millions d'euros de prestations en 2025, 731 millions d'engagements (hors JORF)"}
+]
+},
+{
+"code":"orpesc",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"complementaire_prive",
+"fermeture":2014,
+"gestionnaires":["orpesc"],
+"integre_dans":null,
+"manque":"",
+"nom":"Allocations de retraite supplémentaire des employés des sociétés de courses (ORPESC)",
+"population":"Le personnel des courses de chevaux embauché avant octobre 2014 : France Galop, Le Trot, le PMU, les hippodromes et leurs organismes communs.",
+"raison_hors_champ":"Une retraite propre aux entreprises de courses, au-dessus du régime général et de l'Agirc-Arrco, sans aucune cotisation : les gains non réclamés la paient. Le modèle ne décrit que les régimes que la loi rend obligatoires.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":"LEGIARTI000041716538","reference":"décret n° 97-456 du 5 mai 1997 relatif aux sociétés de courses de chevaux et au pari mutuel, article 31, II (les gains non réclamés affectés à l'allocation de retraite supplémentaire et à la prévoyance)"},
+{"id":"LEGIARTI000030403089","reference":"arrêté du 25 mars 2015, article 1er (la part affectée est de 100 %)"},
+{"id":"LEGIARTI000034027970","reference":"arrêté du 31 janvier 2017, article 2, 6. (les ministres de l'agriculture et du budget approuvent les comptes et le budget de l'ORPESC)"},
+{"id":"JORFTEXT000000870858","reference":"arrêté du 29 juillet 1988 portant approbation des statuts de l'ORPESC"},
+{"id":"JORFTEXT000000676423","reference":"arrêté du 31 janvier 1984 autorisant la fédération des organismes de retraites des sociétés de courses (FORSC) et approuvant ses statuts"},
+{"id":null,"reference":"accord collectif du 22 avril 2014 portant réforme du régime des ARS, articles 2.1 à 2.6 (fermeture, formule, plafonds, réversion à 54 %, garantie des sociétés mères), hors JORF"},
+{"id":null,"reference":"France Galop, comptes annuels 2024, p. 94 et 95 : 601,45 millions d'euros d'engagements, dont 531,62 millions pour les retraites déjà versées (hors JORF)"}
 ]
 },
 {
@@ -47683,7 +48030,9 @@ null
 "textes":[
 {"id":"LEGIARTI000047909408","reference":"décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents titulaires de la Banque de France, article 1er (« s'applique aux agents titulaires recrutés avant le 1er septembre 2023 »)"},
 {"id":"JORFARTI000047445082","reference":"loi n° 2023-270 du 14 avril 2023, article 1er II (fermeture aux agents recrutés à compter du 1er septembre 2023)"},
-{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 9°"}
+{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 9°"},
+{"id":null,"reference":"Banque de France, décision réglementaire n° 2010-13 du 1er juillet 2010 : le complément de pension des agents contractuels, égal à la pension de ce régime moins celles de la Cnav et de l'Ircantec (hors JORF)"},
+{"id":null,"reference":"Banque de France, décision réglementaire n° 2026-16 du 20 août 2026, qui remplace la précédente et ferme ce complément au 1er janvier 2027 (hors JORF)"}
 ]
 },
 {
@@ -48189,7 +48538,7 @@ null
 "fermeture":null,
 "gestionnaires":["caisses_ports_autonomes"],
 "integre_dans":null,
-"manque":"Aucun des trois règlements n'est dans l'index, qui ne porte que les titres et notices : on ne sait ni s'ils servent une pension de base ou un complément au-dessus du régime général — le décret n° 58-437 range les titulaires du Havre au régime de sécurité sociale, et la convention collective des ports donne son propre règlement de retraite —, ni s'ils sont fermés ; le décret n° 96-1151 range encore le port de Bordeaux parmi les régimes spéciaux dont il modifie la cotisation maladie des actifs et des retraités. Il faudrait les règlements, aux archives des ports ou au Bulletin officiel des ministères.",
+"manque":"Aucun des trois règlements n'est dans l'index, qui ne porte que les titres et notices. Au Havre et à Marseille, ils servent un complément au-dessus du régime général : le rapport du Gouvernement d'octobre 2010 range la caisse du port du Havre, celle du port de Marseille et celle de sa chambre de commerce parmi les institutions de retraite supplémentaire, ce que le décret n° 58-437 laissait voir pour Le Havre. Pour Bordeaux, on ne le sait pas : le décret n° 96-1151 range encore ce port parmi les régimes spéciaux dont il modifie la cotisation maladie des actifs et des retraités. On ne sait d'aucun s'il est fermé. Il faudrait les règlements, aux archives des ports ou au Bulletin officiel des ministères.",
 "nom":"Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille",
 "population":"Le personnel titulaire de trois ports et de leurs chambres de commerce, sous des règlements antérieurs à la sécurité sociale.",
 "raison_hors_champ":"",
@@ -48203,6 +48552,10 @@ null
 {"id":"JORFTEXT000000299349","reference":"décret n° 62-152 du 18 janvier 1962 relatif au régime de retraites du personnel titulaire de la chambre de commerce et du port autonome du Havre (règlement annexé)"},
 {"id":"JORFTEXT000000299092","reference":"décret n° 59-809 du 4 juillet 1959 relatif au régime de retraites du personnel titulaire de la chambre de commerce de Marseille (règlement annexé)"},
 {"id":"LEGIARTI000030030816","reference":"code des transports, R. 5313-28 (décrets n° 59-809 et n° 62-152 applicables au personnel des ports de Marseille et du Havre ; convention collective des ports, dont l'annexe n° 2 forme règlement de retraite)"},
+{
+"id":null,
+"reference":"Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 : les caisses du port du Havre, du port de Marseille et de la chambre de commerce de Marseille, institutions de retraite supplémentaire devenues institutions de gestion (hors JORF)"
+},
 {"id":"JORFTEXT000036127031","reference":"décret n° 2017-1644 du 30 novembre 2017 relatif à l'intégration au régime général du régime spécial d'assurance maladie, maternité et décès du grand port maritime de Bordeaux"}
 ]
 },
@@ -48244,6 +48597,7 @@ null
 "textes":[
 {"id":"JORFTEXT000000526848","reference":"arrêté du 30 novembre 1990 approuvant la modification des statuts de la caisse de retraites du personnel sédentaire des sociétés du groupe de la CGMF (institution du titre III du livre VII du code de la sécurité sociale)"},
 {"id":"JORFARTI000002170505","reference":"arrêté du 10 avril 1995 approuvant les modifications des statuts et du règlement de la caisse, institution de retraite supplémentaire du titre IV du livre IX"},
+{"id":null,"reference":"Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 35 : « Pas d'employeur (l'État finance les prestations) », institution de gestion sans argent à transférer (hors JORF)"},
 {"id":null,"reference":"Caisse des dépôts, page « CRCGMF » (institution de retraite supplémentaire instituée par l'arrêté du 10 avril 1995), hors JORF"}
 ]
 },
@@ -177197,7 +177551,7 @@ null
 }
 ],
 "nom":"Régimes professionnels de salariés intégrés à l'Agirc-Arrco (banques AFB, organismes de sécurité sociale, caisses d'épargne)",
-"population":"Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI, les VRP et les cadres agricoles.",
+"population":"Les anciens des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI, d'Air France au sol, les VRP et les cadres agricoles.",
 "servi":[{"au":"1994-01-01","du":"1947-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"pension_forfaitaire_suit":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":null,"valeur_point_euros":null,"valeur_point_suit":null}],
 "source_id":"sites_institutionnels",
 "structure":[{"au":"1994-01-01","du":"1947-01-01","points_de":null,"type_calcul":"annuites"}],

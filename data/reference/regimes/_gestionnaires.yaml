@@ -153,6 +153,47 @@ gestionnaires:
     nom: Institution de retraite complémentaire de l'enseignement et de la création (IRCEC)
 
   # ---------------------------------------------------------------------------
+  # Caisses de retraite supplémentaire, d'un métier ou d'une entreprise
+  # ---------------------------------------------------------------------------
+  # Au-dessus de l'Agirc-Arrco (action 193, 25 décembre 2026) : quatre métiers
+  # où l'employeur doit cotiser, les courses de chevaux, et les caisses
+  # d'entreprise que la loi du 21 août 2003 a fermées.
+  kerialis:
+    creation: {annee: 1960, texte: "Arrêté du 3 novembre 1960, qui autorise la Caisse de retraite du personnel des avocats et des avoués près les cours d'appel (CREPA) à fonctionner, cité par l'arrêté du 30 décembre 1999 (JORFTEXT000000762969)"}
+    nom: Kerialis Retraite, l'ancienne caisse de retraite du personnel des avocats (CREPA)
+    note: >-
+      Un fonds de retraite professionnelle supplémentaire depuis la décision
+      n° 2022-C-69 du 14 décembre 2022. Son groupe prépare depuis le
+      19 décembre 2025 un rapprochement avec Malakoff Humanis.
+  carco:
+    creation: {annee: 1961, texte: "CARCO, notice d'information « Retraite supplémentaire » 2026, p. 4 : « organisme assureur à but non lucratif créé en 1961 par vos partenaires sociaux »"}
+    nom: Caisse de retraite des employés des commissaires de justice, autrefois des huissiers (CARCO)
+    note: >-
+      Un fonds de retraite professionnelle supplémentaire depuis la décision
+      n° 2023-C-52 du 8 décembre 2023.
+  cpcea_retraite_supplementaire:
+    creation: {annee: 2021, texte: "Décision n° 2021-C-64 du 16 décembre 2021 de l'Autorité de contrôle prudentiel et de résolution, qui agrée la société et y transfère les contrats de la CPCEA (JORFARTI000044518811)"}
+    nom: CPCEA Retraite supplémentaire, groupe Agrica
+    note: >-
+      La CPCEA, l'institution de prévoyance des cadres des exploitations
+      agricoles, tenait elle-même ce régime avant 2021.
+  ccpma_retraite_supplementaire:
+    creation: {annee: 2022, texte: "Décision n° 2022-C-55 du 21 novembre 2022 de l'Autorité de contrôle prudentiel et de résolution, qui agrée la société et y transfère les contrats de CCPMA Prévoyance (JORFARTI000046738614)"}
+    nom: CCPMA Retraite supplémentaire, groupe Agrica
+    note: >-
+      CCPMA Prévoyance tenait elle-même ce régime avant 2022, et avait absorbé
+      fin 2008 l'ancienne caisse CCPMA Retraite.
+  orpesc:
+    creation: {annee: 1988, texte: "Arrêté du 29 juillet 1988 portant approbation des statuts de l'organisme de retraite et de prévoyance des employés des sociétés de courses (JORFTEXT000000870858)"}
+    nom: Organisme de retraite et de prévoyance des employés des sociétés de courses (ORPESC)
+  caisses_d_entreprise:
+    dates_de_ses_regimes: "Un ensemble de caisses, une par entreprise, nées et fermées chacune à sa date : ce sont les dates de ses régimes"
+    nom: >-
+      Les caisses de retraite des entreprises, et les assureurs qui paient
+      pour elles
+    collectif: true
+
+  # ---------------------------------------------------------------------------
   # Fonction publique
   # ---------------------------------------------------------------------------
   etat:

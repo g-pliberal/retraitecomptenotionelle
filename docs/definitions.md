@@ -41,12 +41,21 @@ questions.
 
 Ne sont pas des régimes : une prestation (le minimum vieillesse, le minimum
 contributif, la réversion), un secteur conventionnel, une catégorie active, une
-épargne facultative, une retraite supplémentaire qu'un employeur achète à un
-assureur pour son personnel (France Travail pour les anciens agents de l'ANPE,
-décret n° 99-528). L'inventaire en garde quelques-unes, pour que rien ne
+épargne facultative, une retraite supplémentaire qu'un employeur ou une branche
+achète à un assureur pour son personnel (France Travail pour les anciens agents
+de l'ANPE, décret n° 99-528). L'inventaire en garde quelques-unes, pour que rien ne
 manque, et le dit : l'allocation aux vieux travailleurs salariés (`avts`), que
 le modèle calcule, ou la prestation de fidélisation des sapeurs-pompiers
 volontaires, qui n'est pas non plus le régime qui indemnise leurs accidents.
+
+**Une caisse de retraite supplémentaire**, au-dessus de la Sécurité sociale et
+de l'Agirc-Arrco, a sa fiche quand la loi ou un accord l'impose, ou l'a imposée, à
+tout un métier, et qu'elle a ses propres comptes : les employés d'avocats
+(`kerialis`) ou de commissaires de justice (`carco`), les salariés agricoles, les
+courses de chevaux. Celles d'une seule entreprise partagent une fiche
+(`caisses_entreprise_fermees`) : elles ont fermé, et plusieurs paient encore. Les
+retraites de branche que tient un assureur n'ont pas de fiche ; `docs/regimes.md`
+les nomme.
 
 Il n'y a pas « un » nombre de régimes. La liste officielle des régimes de base
 (annexe 1 du PLFSS), les membres de l'Union Retraite, les codes de l'enquête
@@ -68,14 +77,14 @@ son absence. Deux lignes qui mènent à une même fiche demandent une raison
 s'y déclare, avec son texte. Une liste s'y recopie avant qu'on dise ce qu'elle
 apprend : lue à l'œil, un sigle échappe.
 
-**La liste est arrêtée depuis le 25 décembre 2026.** Aucune liste officielle
-n'est complète, et chaque recherche de plus en ouvrait une autre : la liste
-changeait à chaque passage, pour des régimes qui réunissent moins d'un retraité
-sur mille. Elle ne se rouvre plus que dans deux cas : en octobre, quand paraissent
-l'annexe 1 du PLFSS, les Comptes de la Sécurité sociale et le projet de budget,
-qui se relisent ligne à ligne ; ou quand une fiche se révèle fausse. Un nom croisé
-entre-temps se note dans `docs/regimes.md`, sans rouvrir la liste. Le propriétaire
-la rouvre quand il veut.
+**Aucune liste officielle n'est complète**, et le nombre du site ne change pas à
+chaque recherche. Chaque octobre, l'annexe 1 du PLFSS, les Comptes de la Sécurité
+sociale et le projet de budget se relisent ligne à ligne. Aucun des trois ne dit
+les caisses de retraite supplémentaire : le Journal officiel de l'année se relit
+aussi, sous « retraite professionnelle supplémentaire ». Ce que cette relecture
+ajoute entre en une seule fois, fiches et compte ensemble. Entre deux mois
+d'octobre, un nom croisé se cherche : s'il verse encore des retraites, il entre
+aussitôt ; sinon, ou dans le doute, il se note dans `docs/regimes.md`.
 
 ## Ranger un régime
 

@@ -1,0 +1,69 @@
+code: cpcea_retraite_supplementaire
+nom: Régime de retraite supplémentaire des salariés agricoles (CPCEA, Agrica)
+famille: additionnel_capitalise
+population: >-
+  Les salariés des exploitations agricoles et des entreprises du paysage :
+  les cadres d'abord, tous les autres depuis juillet 2021, après un an
+  d'ancienneté.
+notes: >-
+  Une retraite de plus, au-dessus de la MSA et de l'Agirc-Arrco. Les cadres des
+  exploitations ont eu leur régime en points dès la convention du 2 avril 1952 ;
+  ses droits que l'Agirc et l'Arrco n'ont pas repris ont fait place à un régime
+  supplémentaire, placé, en points lui aussi. L'accord du 15 septembre 2020,
+  étendu, en ouvre un aux autres salariés au 1er juillet 2021 ; les
+  entrepreneurs de travaux agricoles et le paysage ont le leur. L'employeur doit y
+  cotiser, chez l'assureur de son choix. La CPCEA, institution de prévoyance du
+  groupe Agrica, en a confié la gestion en 2021 à une société, CPCEA Retraite
+  supplémentaire.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 240
+  gestionnaire: cpcea_retraite_supplementaire
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "accord du 15 septembre 2020 relatif à la mise en place d'un régime de retraite supplémentaire en points pour les salariés non cadres, articles 3, 4, 5 et 6 (KALIARTI000042949782 à KALIARTI000042949787, hors JORF)", id: null, fiche: "accord national du 15 septembre 2020 : la retraite supplémentaire des salariés agricoles non cadres"}
+    - {reference: "arrêté du 2 décembre 2020 portant extension de cet accord", id: JORFTEXT000042953314, fiche: "arrêté du 2 décembre 2020 : l'accord étendu à toute la branche"}
+    - {reference: "décision n° 2021-C-64 du 16 décembre 2021 de l'Autorité de contrôle prudentiel et de résolution : CPCEA Retraite supplémentaire reçoit les contrats de la CPCEA", id: JORFARTI000044518811, fiche: "décision n° 2021-C-64 du 16 décembre 2021 : l'agrément du fonds"}
+    - {reference: "accord du 8 octobre 2020, entrepreneurs de travaux agricoles (KALIARTI000043075412), et convention collective des entreprises du paysage (KALIARTI000047400953 et KALIARTI000047376891) : 1 % pour les ouvriers et employés, 2 % pour les techniciens et cadres (hors JORF)", id: null}
+    - {reference: "CPCEA Retraite supplémentaire, rapport sur la solvabilité et la situation financière, exercice 2024 : 101,2 millions d'euros de cotisations, 33,9 de prestations (hors JORF)", id: null}
+    - {reference: "groupe Agrica, rapport unique sur la solvabilité, exercice 2025 : « plus de 265 000 salariés cotisants » non cadres (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Une retraite placée, au-dessus de la MSA et de l'Agirc-Arrco, que des
+    accords étendus imposent et non la loi, chez l'assureur que l'entreprise
+    choisit : les comptes notionnels, qui refont la répartition, n'ont rien à y
+    reprendre. Le taux des cadres des exploitations n'a pas été trouvé.
+caisse:
+  relue: {le: 2026-12-25, regle: "35ee10c04121"}
+  ident: cpcea_retraite_supplementaire
+  rang: 245
+  famille: agricole
+  court: Salariés agricoles, supplément
+  nom: La retraite supplémentaire des salariés agricoles (CPCEA)
+  gere_par: CPCEA, groupe Agrica
+  mode: points
+  droits: >-
+    Des points, achetés par la cotisation après un an dans l'entreprise.
+  calcul: >-
+    Pension annuelle = points × valeur du point, 0,3643 € au 1er janvier 2025. Elle
+    peut aussi être versée en capital.
+  argent: >-
+    Une cotisation placée : 1 % du salaire pour un non-cadre des exploitations,
+    moitié employeur, moitié salarié, chez l'assureur que l'entreprise choisit. En
+    2024, la CPCEA a reçu 101 millions d'euros et versé 34 millions.
+  effectifs_manquent: >-
+    Source cherchée : ses retraités, que ses rapports ne comptent pas. Plus de
+    265 000 salariés non cadres y cotisaient en 2025.
+  decide: >-
+    Les syndicats d'employeurs et de salariés agricoles, par des accords que
+    l'État étend à toute la branche.
+  fait: >-
+    Un régime de cadres, ouvert en 2021 à tous les salariés agricoles.
+  simulateur: >-
+    Des accords l'imposent, et il ne calcule que les régimes que la loi impose. La
+    MSA et l'Agirc-Arrco, elles, se calculent.

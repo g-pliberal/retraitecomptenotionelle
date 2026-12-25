@@ -1,0 +1,78 @@
+code: kerialis
+nom: Régime de retraite supplémentaire du personnel des cabinets d'avocats (Kerialis, ex-CREPA)
+famille: additionnel_capitalise
+population: >-
+  Les salariés des cabinets d'avocats qui ne sont pas avocats eux-mêmes ; les
+  avocats relèvent de la CNBF.
+notes: >-
+  Une retraite de plus, au-dessus du régime général et de l'Agirc-Arrco. La
+  Chambre nationale des avoués crée la caisse pour le personnel des études ;
+  son règlement est du 22 septembre 1959, un arrêté du 3 novembre 1960
+  l'autorise à fonctionner. Les cabinets d'avocats la rejoignent en 1971, ceux
+  des anciens conseils juridiques en 1992, quand la loi y affilie tout le
+  personnel de la nouvelle profession (loi du 31 décembre 1971,
+  article 46-1). En répartition jusqu'en 1995, le régime donne depuis des
+  points garantis par des placements (avenant n° 87 du 22 juin 2007). Les
+  droits de fin 2024 sont gardés ; un plan d'épargne retraite obligatoire, en
+  points lui aussi, a pris la suite (accord du 2 juillet 2025 et son avenant
+  du 26 juin 2026, dont l'extension est demandée). Ce plan peut être souscrit
+  auprès d'un autre assureur.
+creation: 1960
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 220
+  gestionnaire: kerialis
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "loi n° 71-1130 du 31 décembre 1971, article 46-1 (« Le personnel salarié non avocat de la nouvelle profession d'avocat relève de la caisse de retraite du personnel des avocats »)", id: LEGIARTI000023480334, fiche: "loi n° 71-1130 du 31 décembre 1971, article 46-1 : le personnel des cabinets relève de cette caisse"}
+    - {reference: "même article 46-1, rédaction en vigueur de 1992 à 2011, née de la loi n° 90-1259 du 31 décembre 1990", id: LEGIARTI000006903259}
+    - {reference: "arrêté du 30 décembre 1999 portant extension de l'agrément de la CREPA (il cite l'arrêté du 3 novembre 1960 qui l'autorise à fonctionner)", id: JORFTEXT000000762969}
+    - {reference: "décision n° 2022-C-69 du 14 décembre 2022 de l'Autorité de contrôle prudentiel et de résolution : Kerialis Retraite, fonds de retraite professionnelle supplémentaire, reçoit les contrats de Kerialis Prévoyance", id: JORFARTI000046838051, fiche: "décision n° 2022-C-69 du 14 décembre 2022 : l'agrément du fonds"}
+    - {reference: "avenant n° 87 du 22 juin 2007 à la convention collective du personnel des cabinets d'avocats, étendu : l'histoire du régime, ses 55 000 participants et moins de 12 000 retraités de 2006 (KALIARTI000018084917, hors JORF)", id: null}
+    - {reference: "avenant n° 1 du 26 juin 2026 à l'accord du 2 juillet 2025, articles 2, 3 et 5 : plan d'épargne retraite obligatoire dans les cabinets de moins de 50 salariés, 3,65 % du salaire brut sous trois plafonds, moitié à l'employeur (KALIARTI000055101207, hors JORF)", id: null, fiche: "avenant du 26 juin 2026 à l'accord du 2 juillet 2025 : la cotisation d'aujourd'hui (convention collective des cabinets d'avocats)"}
+    - {reference: "avis du 15 août 2026 relatif à l'extension de l'accord du 2 juillet 2025 et de son avenant", id: JORFARTI000054683861}
+    - {reference: "Kerialis, rapport annuel 2025, p. 8 et 9 : 32 039 salariés et 21 008 retraités assurés, 88 millions d'euros de cotisations et 69,2 millions de prestations, toutes garanties réunies (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco :
+    les cotisations de chacun garantissent ses propres points, et les comptes
+    notionnels, qui refont la répartition, n'ont rien à y reprendre. La loi
+    l'impose pourtant à tout le personnel des cabinets : la valeur de ses
+    points et ses taux, année par année, restent à relever pour l'ajouter au
+    droit applicable.
+caisse:
+  relue: {le: 2026-12-25, regle: "6ae22783bfdc"}
+  ident: kerialis
+  rang: 496
+  famille: prive
+  court: Salariés d'avocats
+  nom: La retraite supplémentaire des salariés d'avocats (Kerialis)
+  gere_par: Kerialis
+  mode: points
+  droits: >-
+    Des points, achetés par les cotisations. Ceux de fin 2024 sont gardés ;
+    depuis, un plan d'épargne retraite obligatoire en donne d'autres.
+  calcul: >-
+    Pension = points × valeur du point, en plus de la retraite de base et de
+    l'Agirc-Arrco.
+  argent: >-
+    Des cotisations placées. L'accord du 26 juin 2026 demande au moins 3,65 % du
+    salaire brut, dont la moitié à l'employeur, dans les cabinets de moins de
+    50 salariés.
+  effectifs_manquent: >-
+    Source cherchée : ses seuls cotisants et retraités. Kerialis assure
+    32 039 salariés et 21 008 retraités en 2025, santé et prévoyance comprises.
+    En 2006, la caisse comptait 55 000 cotisants et moins de 12 000 retraités.
+  decide: >-
+    Les syndicats d'employeurs et de salariés des cabinets, par accord ; la loi
+    y affilie tout le personnel.
+  fait: >-
+    Une caisse que la loi impose à toute une profession, et que les listes de
+    régimes oublient.
+  simulateur: >-
+    La valeur de ses points, année par année, reste à relever. La retraite de
+    base et l'Agirc-Arrco, elles, se calculent.

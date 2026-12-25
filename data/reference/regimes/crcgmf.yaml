@@ -11,8 +11,9 @@ notes: >-
   maritimes, les navigants relevant de l'ENIM : caisse autorisée comme
   institution du titre III du livre VII du code de la sécurité sociale (arrêté
   du 30 novembre 1990), puis comme institution de retraite supplémentaire du
-  titre IV du livre IX (arrêté du 10 avril 1995), gérée par la Caisse des
-  dépôts.
+  titre IV du livre IX (arrêté du 10 avril 1995), et comme institution de
+  gestion en 2009, gérée par la Caisse des dépôts. Il n'y a plus d'employeur :
+  « l'État finance les prestations » (rapport du Gouvernement, octobre 2010).
 creation: null
 fermeture: null
 extinction: null
@@ -27,6 +28,7 @@ inventaire:
   textes:
     - {reference: "arrêté du 30 novembre 1990 approuvant la modification des statuts de la caisse de retraites du personnel sédentaire des sociétés du groupe de la CGMF (institution du titre III du livre VII du code de la sécurité sociale)", id: JORFTEXT000000526848}
     - {reference: "arrêté du 10 avril 1995 approuvant les modifications des statuts et du règlement de la caisse, institution de retraite supplémentaire du titre IV du livre IX", id: JORFARTI000002170505, fiche: "arrêté du 10 avril 1995 : les statuts et le règlement de la caisse"}
+    - {reference: "Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 35 : « Pas d'employeur (l'État finance les prestations) », institution de gestion sans argent à transférer (hors JORF)", id: null, fiche: "rapport du Gouvernement au Parlement, octobre 2010 : plus d'employeur, l'État paie"}
     - {reference: "Caisse des dépôts, page « CRCGMF » (institution de retraite supplémentaire instituée par l'arrêté du 10 avril 1995), hors JORF", id: null}
   raison_hors_champ: >-
     Une retraite d'entreprise, devenue supplémentaire : la caisse est une
@@ -48,13 +50,14 @@ caisse:
     Un supplément aux pensions du régime général et des complémentaires, au
     règlement de la caisse.
   argent: >-
-    Les fonds de la caisse, devenue en 1995 une institution de retraite
-    supplémentaire, gérée par la Caisse des dépôts.
+    L'État, faute d'employeur : le Gouvernement l'écrivait au Parlement en 2010.
+    La Caisse des dépôts verse les pensions.
   effectifs_manquent: >-
     Source cherchée : ses pensionnés, que la Caisse des dépôts ne compte pas
     dans son rapport annuel.
   decide: Ses statuts, approuvés par arrêté en 1990 et 1995.
-  fait: Une caisse d'entreprise, devenue institution de retraite supplémentaire.
+  fait: >-
+    Une caisse d'entreprise dont les entreprises ont disparu, et que l'État paie.
   simulateur: >-
     C'est une retraite d'entreprise, et il ne calcule que les régimes
     obligatoires.
