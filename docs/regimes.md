@@ -690,7 +690,8 @@ caisses, et leur liste n'est pas publiée.
 Le 25 décembre 2026 encore (action 193), le propriétaire fait chercher la liste des
 régimes par Mistral, une fois simplement, une fois en recherche approfondie, et
 demande de la confronter aux fiches. Ces recherches sont des pistes : une fiche n'a
-changé que lorsqu'une source officielle le disait.
+changé que lorsqu'une source officielle le disait. Seule la recherche approfondie en a
+fait changer.
 
 **Le bâtiment n'a plus de régime à part** (`entrepreneurs_batiment`). La
 complémentaire des entrepreneurs du bâtiment avait fermé en 1998. Le 1er janvier

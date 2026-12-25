@@ -5,7 +5,8 @@ fois en recherche approfondie, et veut savoir ce qu'elle apprend. D'autres IA
 suivront. Une recherche est une piste, pas une source : chaque nom a été cherché
 dans les fiches, et chaque écart dans un texte ou un document officiel.
 
-**Ce que Mistral avait, et nous non.**
+**Ce que Mistral avait, et nous non.** Tout vient de sa recherche approfondie ; la
+simple n'a fait changer aucune fiche.
 
 - *Le bâtiment.* La complémentaire des entrepreneurs du bâtiment n'existe plus depuis
   le 1er janvier 2023 : ses points sont devenus des points du RCI (Assurance retraite,
@@ -14,13 +15,15 @@ dans les fiches, et chaque écart dans un texte ou un document officiel.
 - *L'électricité et le gaz d'Algérie, du Maroc et de Tunisie.* L'État paie encore ces
   retraites, et le Sénat les compte comme un régime. Une fiche de plus, parmi les
   régimes fermés (`electricite_gaz_afrique_nord`).
+- *La Nouvelle-Calédonie.* Les réserves de la caisse sont épuisées depuis mai 2026, et
+  une réforme a été votée le 22 décembre, sans être promulguée. Notre fiche disait que
+  la caisse y puisait encore.
 - *Wallis-et-Futuna.* La caisse existe depuis 1978 ; le simulateur la faisait cotiser
   dès 1975, en sachant l'écart.
 
-**Trouvé en vérifiant.** Les réserves de la caisse calédonienne sont épuisées depuis
-mai 2026, et une réforme a été votée le 22 décembre, sans être promulguée. Le tableau
-des quarante-deux situations, au budget de 2027, nomme quarante-cinq régimes : tous
-avaient leur fiche, et un test le relit désormais.
+**Une liste de plus, que Mistral cite.** Le tableau des quarante-deux situations, au
+budget de 2027, nomme quarante-cinq régimes : tous avaient leur fiche, et un test le
+relit désormais.
 
 **Le compte ne change pas** : une fiche fermée part, une autre arrive. Toujours 104
 fiches, 67 régimes en cours et 21 fermés.
