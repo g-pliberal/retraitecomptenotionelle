@@ -1,11 +1,9 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
+etat: vert
 sources: 335a5ed26bfb9233c7655f484b6fc85bbe6b0c17
-date: 2026-12-25T14:46:29Z
+date: 2026-12-25T15:00:58Z
 course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51800107305
-echecs:
-  - "FAILED tests/test_ecrans.py::test_aucune_page_ne_se_decale_en_se_chargeant - AssertionError: 1 chargements décalent :"
 presomptions: vert
 durees:
   fabrique: 833
@@ -14,7 +12,7 @@ durees:
   tranche_2: 200
   tranche_3: 332
   tranche_4: 515
-  tranche_5: 452
+  tranche_5: 277
   tranche_6: 363
   tranche_7: 290
   tranche_8: 264
