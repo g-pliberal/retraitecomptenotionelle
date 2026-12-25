@@ -1361,11 +1361,13 @@ def test_un_statut_ferme_est_refuse_aussi_sur_un_releve():
         site().contexte.simuler(saisie)
 
 
-#: Les neuf statuts fermés aux recrutés EN COURS D'ANNÉE, et le mois où chacun
+#: Les dix statuts fermés aux recrutés EN COURS D'ANNÉE, et le mois où chacun
 #: ferme : loi n° 2023-270, art. 1er, et décrets de 2023 pour les cinq du
 #: 1er septembre 2023 ; décret n° 2010-975 (mines) ; 1er mai 2005 (CANSSM) ;
-#: 1er octobre 1954 (chemins de fer secondaires). Le statut de droit commun de
-#: qui entre ensuite, et ses régimes de l'année d'après.
+#: juillet 1980, à la promulgation de la loi n° 80-495 (SEITA, décret
+#: n° 62-766, art. 107, LEGIARTI000006324542) ; 1er octobre 1954 (chemins de fer
+#: secondaires). Le statut de droit commun de qui entre ensuite, et ses régimes
+#: de l'année d'après.
 _PRIVE = ("salarie_prive_non_cadre", {"regime_general", "agirc_arrco"})
 _PUBLIC = ("contractuel_public", {"regime_general", "ircantec"})
 FERMES_EN_COURS_D_ANNEE = {
@@ -1376,6 +1378,7 @@ FERMES_EN_COURS_D_ANNEE = {
     "membre_cese": (2023, 9, "cese_membres", _PUBLIC),
     "mineur": (2010, 9, "mines", ("salarie_prive_non_cadre", {"regime_general", "arrco"})),
     "agent_statutaire_canssm": (2005, 5, "canssm_personnel", _PUBLIC),
+    "agent_seita": (1980, 7, "seita", ("salarie_prive_non_cadre", {"regime_general", "arrco"})),
     "agent_chemins_fer_secondaires":
         (1954, 10, "chemins_fer_secondaires", ("salarie_prive_non_cadre", {"regime_general"})),
     "agent_chemins_fer_secondaires_actif":
@@ -1430,7 +1433,7 @@ def test_le_mois_d_entree_tranche_l_annee_de_la_fermeture(statut, saisies):
     assert regimes <= _regimes(saisies.simuler(_entre_en(commun, annee)))
 
 
-def test_seuls_les_neuf_statuts_fermes_en_cours_d_annee_demandent_le_mois(page):
+def test_seuls_les_dix_statuts_fermes_en_cours_d_annee_demandent_le_mois(page):
     """Le champ n'apparaît que si la première année d'emploi sous le statut est
     celle de sa fermeture, et que celle-ci tombe en cours d'année."""
     affiliations = site().contexte.simulateur().affiliations

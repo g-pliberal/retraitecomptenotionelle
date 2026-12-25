@@ -22,7 +22,9 @@ fermeture, et disent lequel choisir. À 2 800 € nets par mois, dans les deux c
 - l'agent du port né en 1994, recruté en 2018 et parti à 64 ans, touchera 2 309 € nets
   par mois comme contractuel public, et non 3 378 €.
 
-Les agents recrutés avant la fermeture ne perdent rien.
+Les agents recrutés avant la fermeture ne perdent rien. La SEITA fermant maintenant en
+cours d'année, un relevé de carrière qui commence en 1980 sous ce statut fait demander
+le mois d'entrée, comme à la RATP pour 2023.
 
 **Le compte ne change pas** : 67 régimes en cours, dont le port, où l'on cotise encore,
 et 21 fermés.
@@ -46,4 +48,5 @@ volontaires comme en cours.
 - La seconde analyse de Gemini.
 
 Le détail et les sources : `docs/regimes.md`, « Ce qu'une huitième passe a trouvé ».
-Tests : `tests/test_donnees.py`, `tests/test_fiche_date_d_entree.py`.
+Tests : `tests/test_donnees.py`, `tests/test_fiche_date_d_entree.py`,
+`tests/test_web_saisie.py`.
