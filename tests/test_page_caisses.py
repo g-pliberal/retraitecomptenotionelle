@@ -891,6 +891,33 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_page_du_site_compte_les_memes_regimes():
+    # 25 décembre 2026 : l'accueil annonçait 127 régimes, dont 89 calculés,
+    # quand la page des régimes en comptait 63. Les 127 sont les lignes de
+    # l'inventaire, régimes disparus compris ; les 89, celles que le simulateur
+    # calcule, disparus et parts de régime compris. Le site n'en donne plus
+    # qu'un compte, celui des régimes en cours.
+    en_cours = {bulle["regime"] for bulle in bulles(DONNEES).values()
+                if not bulle.get("role")}
+    calcules = {ligne.code for ligne in charger_inventaire(DONNEES)
+                if ligne.couverture in ("modelise", "partiel")}
+    assert (len(en_cours), len(en_cours & calcules)) == (63, 57)
+    pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
+    assert ("Ce site en recense 63 et en calcule 57 ; 19 autres, fermés, versent leurs "
+            "dernières pensions.") in pages["/"]
+    assert "et les règles de 63 régimes" in pages["/"]
+    assert ("63 Régimes recensés dont 57 calculés, un par un ; 19 autres, fermés, versent "
+            "leurs dernières pensions") in pages["/methode"]
+    # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
+    assert ("Le simulateur calcule 57 des 63 régimes en cours. Il garde aussi les règles de "
+            "23 régimes fermés ou disparus et de 9 parts de régime") in pages["/methode"]
+    # Aucune page n'en compte d'autres : « 89 barèmes », « 86 régimes sur 89 ».
+    for chemin, texte in pages.items():
+        comptes = set(re.findall(r"(\d+) (?:régimes|barèmes)\b", texte, re.I))
+        assert comptes <= {"63", "57", "19", "23"}, (chemin, comptes)
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_fiche_nomme_son_gestionnaire_et_son_role():
     _, corps = rendre("/regimes")
     phrases = {"ferme": "Régime fermé", "renvoi": "Fiche annexe", "part": "Fiche annexe",

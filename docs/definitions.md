@@ -53,12 +53,28 @@ Il n'y a pas « un » nombre de régimes. La liste officielle des régimes de ba
 de la DREES et l'inventaire du dépôt ne comptent pas la même chose : un
 nombre s'écrit avec ce qu'il compte.
 
+**Le site n'en donne qu'un, partout le même** : celui des régimes en cours, une
+fiche sans `role` chacun, avec, à côté, celui des régimes fermés
+(`comptesDesRegimes`, dans `moteur/js/pages.js`). Les lignes de l'inventaire, où
+sont aussi les régimes disparus, et les régimes que le simulateur calcule, où
+sont aussi des disparus et des parts de régime, ne s'y écrivent jamais comme un
+nombre de régimes sans dire ce qu'ils comptent.
+
 **Une liste se vérifie contre les sources, pas contre nos fiches.**
 `data/reference/regimes/_listes_officielles.yaml` recopie neuf listes
 officielles, ligne à ligne, avec le régime qui répond à chacune ou la raison de
 son absence. Deux lignes qui mènent à une même fiche demandent une raison
 écrite : c'est ainsi que se voit une fusion à tort. Un régime qu'aucune ne nomme
 s'y déclare, avec son texte.
+
+**La liste est arrêtée depuis le 25 décembre 2026.** Aucune liste officielle
+n'est complète, et chaque recherche de plus en ouvrait une autre : la liste
+changeait à chaque passage, pour des régimes qui réunissent moins d'un retraité
+sur mille. Elle ne se rouvre plus que dans deux cas : en octobre, quand paraissent
+l'annexe 1 du PLFSS, les Comptes de la Sécurité sociale et le projet de budget,
+qui se relisent ligne à ligne ; ou quand une fiche se révèle fausse. Un nom croisé
+entre-temps se note dans `docs/regimes.md`, sans rouvrir la liste. Le propriétaire
+la rouvre quand il veut.
 
 ## Ranger un régime
 

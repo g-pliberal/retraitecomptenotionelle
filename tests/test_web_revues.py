@@ -328,7 +328,7 @@ def test_l_inventaire_est_une_table_qui_se_filtre_et_se_trie(contexte):
     assert 'data-cible="inventaire"' in corps
     assert 'id="inventaire-recherche"' in corps and 'data-filtre="texte"' in corps
     assert 'id="inventaire-famille"' in corps and 'id="inventaire-couverture"' in corps
-    assert (f'data-compte-de="inventaire" data-unite="régimes">{len(lignes)} régimes</p>'
+    assert (f'data-compte-de="inventaire" data-unite="lignes">{len(lignes)} lignes</p>'
             in corps)
     # Une couverture qu'aucune ligne ne porte n'est pas proposée au filtre, et
     # chacune de celles que l'inventaire porte l'est.
@@ -2739,17 +2739,25 @@ def test_droits_non_cotises_comptent_ce_que_leurs_phrases_disent(page, contexte)
     réversion, que « 756 périodes du catalogue » annonçaient, l'est par 945,
     que la page comptait sans écrire son compte ; depuis que le paquet porte les
     blocs d'un régime et non plus ses périodes, elle compte des régimes (« 78
-    régimes sur 80 », décision du propriétaire du 23 novembre 2026). La courbe des dispositifs « ne
+    régimes sur 80 », décision du propriétaire du 23 novembre 2026). Depuis le 25
+    décembre 2026, elle ne compte que les régimes en cours, comme le reste du
+    site : « 86 régimes sur 89 » y mêlait les disparus. La courbe des dispositifs « ne
     redescend que trois fois », quand elle baisse deux fois : trois dispositifs
     se sont éteints, l'un l'année où un autre naissait (action 173, étape 9)."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.caisses_du_site import bulles
+
     texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page("/avantages"))))
-    catalogue = contexte.simulateur().catalogue
+    en_cours = {bulle["regime"] for bulle in bulles(RACINE_DONNEES).values()
+                if not bulle.get("role")}
+    catalogue = [regime for regime in contexte.simulateur().catalogue
+                 if regime.code in en_cours]
     regimes = sum(
         1 for regime in catalogue
         if any("reversion" in (ligne.get("avantages_non_contributifs") or ())
                for ligne in regime.liquidation))
-    assert (f"La réversion est de ceux-là : {regimes} régimes sur {len(catalogue)} "
-            "l'annoncent") in texte
+    assert (f"La réversion est de ceux-là : {regimes} des {len(catalogue)} régimes en cours "
+            "que le simulateur calcule l'annoncent") in texte
 
     eteints = [avantage for avantage in contexte.inventaire_avantages().avantages
                if avantage.famille != "ecarts_structurels" and avantage.fin is not None]

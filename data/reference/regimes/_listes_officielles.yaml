@@ -21,7 +21,9 @@
 #
 # CHAQUE OCTOBRE, l'annexe 1 du nouveau PLFSS, les Comptes de la Sécurité
 # sociale et le projet de budget se relisent ligne à ligne : une ligne nouvelle
-# entre ici d'abord, et le test dit s'il lui manque une fiche.
+# entre ici d'abord, et le test dit s'il lui manque une fiche. Entre deux
+# octobres, la liste ne se rouvre que si une fiche se révèle fausse
+# (docs/definitions.md).
 #
 # Ce fichier n'est pas un régime : le chargeur passe les fichiers dont le nom
 # commence par un tiret bas.

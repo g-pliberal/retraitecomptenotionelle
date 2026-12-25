@@ -3504,6 +3504,31 @@ function textesDesCaisses(paquet) {
       [ident, { ...b, textes: b.textes || [], fait: (c) => faitDeLaCaisse(b.fait, c) }]));
 }
 
+/**
+ * Combien de régimes : le site n'en donne qu'un compte, celui des régimes en
+ * cours, une fiche sans `role` chacun (`docs/definitions.md`). L'accueil et
+ * Méthode comptaient les lignes de l'inventaire, disparus compris (127), et la
+ * page des régimes ses fiches (63) : deux nombres pour une question
+ * (25 décembre 2026). `calcules` compte les régimes en cours que le simulateur
+ * calcule ; il calcule aussi des régimes `anciens`, fermés ou disparus, et des
+ * `parts` de régime, que des carrières passées ont connus.
+ */
+function comptesDesRegimes(paquet) {
+  const roles = new Map(Object.values(paquet.bulles_des_caisses || {})
+    .map((fiche) => [fiche.regime, fiche.role || "en_cours"]));
+  const calcules = (paquet.inventaire || [])
+    .filter((ligne) => ["modelise", "partiel"].includes(ligne.couverture))
+    .map((ligne) => roles.get(ligne.code) || "disparu");
+  const compter = (suite, ...voulus) => suite.filter((role) => voulus.includes(role)).length;
+  const enCours = compter([...roles.values()], "en_cours");
+  const fermes = compter([...roles.values()], "ferme");
+  return {
+    fiches: roles.size, enCours, fermes, annexes: roles.size - enCours - fermes,
+    calcules: compter(calcules, "en_cours"), anciens: compter(calcules, "ferme", "disparu"),
+    parts: compter(calcules, "part"),
+  };
+}
+
 /** Les textes d'une fiche, chacun lié à Légifrance quand il y est. */
 function textesDeLaCaisse(t) {
   const textes = t.textes.map(([reference, id]) => ({ reference, id }));
@@ -4204,14 +4229,13 @@ function regimesDeRetraite(contexte) {
 
   // Le titre compte des fiches et dit ce qu'elles sont (Gilles, 22 décembre
   // 2026) : toutes ne décrivent pas un régime en cours.
-  const fermes = idents.filter((ident) => TEXTE[ident].role === "ferme").length;
-  const annexes = idents.filter((ident) => TEXTE[ident].role).length - fermes;
+  const compte = comptesDesRegimes(contexte.paquet);
   const reunissent = idents.filter((ident) => TEXTE[ident].reunit).length;
   const tete = g.affiche(
     "Les régimes de retraite",
-    `${idents.length} fiches : <span class="cle-texte">${idents.length - fermes - annexes} `
-    + `régimes</span>, ${fermes} régimes fermés qui versent leurs dernières pensions et `
-    + `${annexes} fiches annexes.`,
+    `${compte.fiches} fiches : <span class="cle-texte">${compte.enCours} `
+    + `régimes</span>, ${compte.fermes} régimes fermés qui versent leurs dernières pensions et `
+    + `${compte.annexes} fiches annexes.`,
     "Chaque disque a la taille de ses retraités : touchez-en un. "
     + "Une fiche annexe décrit une part, un renvoi ou une prestation. "
     + (reunissent ? `${reunissent} fiches réunissent plusieurs petits régimes, sans `
@@ -11553,11 +11577,15 @@ function avantagesDetailEtats(contexte) {
       + "dans les comptes de la protection sociale : "
       + integreesLues.map((a) => echapper(a.libelle.charAt(0).toLowerCase()
         + a.libelle.slice(1))).join(", ") + ". ";
-  // Combien de régimes du catalogue déclarent la réversion, dans l'une au
-  // moins de leurs lignes de liquidation : le chiffre est COMPTÉ et non écrit,
-  // pour qu'une fiche ajoutée le déplace. Il comptait des périodes, que le
-  // paquet ne porte plus (action 191, séparation des axes, étape 4).
-  const catalogue = [...contexte.simulateur().catalogue];
+  // Combien de régimes déclarent la réversion, dans l'une au moins de leurs
+  // lignes de liquidation : le chiffre est COMPTÉ et non écrit, pour qu'une
+  // fiche ajoutée le déplace. Il comptait des périodes, que le paquet ne porte
+  // plus (action 191, séparation des axes, étape 4), puis tout le catalogue,
+  // disparus compris ; seuls les régimes en cours, depuis le 25 décembre 2026.
+  const enCours = new Set(Object.values(contexte.paquet.bulles_des_caisses || {})
+    .filter((fiche) => !fiche.role).map((fiche) => fiche.regime));
+  const catalogue = [...contexte.simulateur().catalogue]
+    .filter((regime) => enCours.has(regime.code));
   const declarations = catalogue.filter((regime) => regime.liquidation.some(
     (ligne) => (ligne.avantages_non_contributifs || []).includes("reversion"))).length;
   const lignes = [
@@ -11573,8 +11601,8 @@ function avantagesDetailEtats(contexte) {
       + "derniers ne sont pas des dispositifs, et se lisent ailleurs."],
     [LIBELLES_ETATS.declare, String(inventaire.compte("declare")),
       "Une fiche de régime les déclare, et le scénario 1 ne les sert pas à "
-      + `tous. La réversion est de ceux-là : ${declarations} régimes sur ${catalogue.length} `
-      + "l'annoncent, et le modèle ne la liquide que pour le conjoint qu'on lui "
+      + `tous. La réversion est de ceux-là : ${declarations} des ${catalogue.length} régimes `
+      + "en cours que le simulateur calcule l'annoncent, et le modèle ne la liquide que pour le conjoint qu'on lui "
       + "déclare, pas pour tous les ménages. Son coût est donc LU dans "
       + "l'enquête de la DREES auprès des caisses, et c'est le chiffre le plus "
       + "sûr de cette page."],
@@ -16848,10 +16876,9 @@ et la page Coût compte cette part à part.</p>`);
 /** La fusion des régimes, et comment une carrière se décrit. */
 function methodeCarriere(contexte) {
   const fusionne = contexte.simulateur().regimeFusionne;
-  const nombreRegimes = contexte.simulateur().catalogue.taille;
   return g.depliant("Comment une carrière est décrite", `
 <h3 class="intertitre">La fusion des régimes</h3>
-<p>À compter de l'année de bascule, les ${nombreRegimes} régimes du catalogue
+<p>À compter de l'année de bascule, les régimes par répartition en vigueur
 sont remplacés par un régime unique dont chaque paramètre est le plus
 défavorable de l'ensemble : ouverture à ${age(fusionne.age_ouverture)}, taux
 plein à ${age(fusionne.age_taux_plein)},
@@ -17121,13 +17148,13 @@ function inventaireSection(lignes, catalogue, gestionnaires, enFiche) {
       "", { data_filtre: "fiabilite" })
     + "</div>"
     + '<p class="compte discret" aria-live="polite" data-compte-de="inventaire" '
-    + `data-unite="régimes">${lignes.length} régimes</p>`;
+    + `data-unite="lignes">${lignes.length} lignes</p>`;
   const table = g.tableau(
     ["Régime", "Géré par", "Famille", "Dans le modèle", "Fiabilité", "Période", "Textes",
       "Ce qui manque, ou pourquoi"],
     corps,
     ["", "texte", "texte", "texte", "texte", "texte", "texte", "texte long"],
-    `Les ${lignes.length} régimes de l'inventaire`,
+    `Les ${lignes.length} lignes de l'inventaire`,
     true,
     attributs,
     true,
@@ -17136,7 +17163,9 @@ function inventaireSection(lignes, catalogue, gestionnaires, enFiche) {
   const titre = `L'inventaire complet, disparus compris : ${lignes.length} lignes, dont `
     + `${comptes.modelise} calculées en entier et ${comptes.partiel} en partie`;
   return g.depliant(titre, `
-<p>Tous les régimes de retraite obligatoires, actuels et disparus : ${phrase}.
+<p>Tous les régimes de retraite obligatoires, actuels et disparus, une ligne
+chacun : les ${vivantes.length} fiches de cette page, et ${lignes.length - vivantes.length} autres,
+presque tous disparus. Dans le modèle, ${phrase}.
 Cette liste est fabriquée depuis les fiches du modèle
 (<a href="${g.DEPOT}/tree/main/data/reference/regimes">une par régime</a>), et
 un régime qu'on y ajoute paraît ici de lui-même. « Calculé en partie » : le
@@ -17351,7 +17380,13 @@ function methodeSources(contexte) {
     : "";
   const valeursCertifiees = Object.values(series)
     .reduce((somme, trace) => somme + Number(trace.valeurs), 0);
-  const inventaire = (contexte.paquet.inventaire || []).length;
+  const compte = comptesDesRegimes(contexte.paquet);
+  const regimesRecenses = g.fiche(
+    "Régimes recensés", String(compte.enCours),
+    `dont ${compte.calcules} calculés, `
+    + `<a href="${g.lien("/regimes", "les-regimes")}">un par un</a> ; ${compte.fermes} autres, `
+    + "fermés, versent leurs dernières pensions",
+  );
   // Ce que les fiches SOUTIENNENT : la plus ancienne relecture, la plus récente.
   const datesVerification = Object.values(series).map((trace) => trace.verifiee_le).sort();
 
@@ -17364,11 +17399,7 @@ function methodeSources(contexte) {
       `sur ${certifications.length} séries, vérifiées entre le `
       + `${dateEnClair(datesVerification[0])} et le `
       + `${dateEnClair(datesVerification[datesVerification.length - 1])}`,
-    ) + g.fiche(
-      "Régimes recensés", String(inventaire),
-      `dont ${simulateur.catalogue.taille} calculés, `
-      + `<a href="${g.lien("/regimes", "les-regimes")}">un par un</a>`,
-    ) + g.fiche(
+    ) + regimesRecenses + g.fiche(
       "Institutions citées", institutions,
       "INSEE, COR, DREES, Cnav, Légifrance…",
     );
@@ -17384,11 +17415,7 @@ robustes encore.</div>`;
     reperes = g.fiche(
       "Valeurs recontrôlées contre leur source", "0",
       "la certification n'a pas encore été lancée",
-    ) + g.fiche(
-      "Régimes recensés", String(inventaire),
-      `dont ${simulateur.catalogue.taille} calculés, `
-      + `<a href="${g.lien("/regimes", "les-regimes")}">un par un</a>`,
-    ) + g.fiche(
+    ) + regimesRecenses + g.fiche(
       "Institutions citées", institutions,
       "INSEE, COR, DREES, Cnav, Légifrance…",
     );
@@ -17425,7 +17452,10 @@ ${g.tableau(
 <p class="discret">Une projection ne se fait jamais passer pour une observation :
 au-delà de la dernière année observée, la fiabilité retombe à « estimée ».</p>
 
-<h3 class="intertitre">Les ${simulateur.catalogue.taille} régimes calculés</h3>
+<h3 class="intertitre">Les régimes calculés, par fiabilité</h3>
+<p>Le simulateur calcule ${compte.calcules} des ${compte.enCours} régimes en cours. Il
+garde aussi les règles de ${compte.anciens} régimes fermés ou disparus et de
+${compte.parts} parts de régime, où des carrières passées ont ouvert des droits.</p>
 ${g.tableau(["Niveau", "Nombre", "Régimes"], regimes, ["", "nombre", "texte"],
     "Nombre de régimes par niveau de fiabilité", true)}`, "donnees-fiabilite");
 
@@ -17533,13 +17563,13 @@ ${detail}
  */
 function programme(contexte) {
   const base = contexte.base;
-  const regimes = contexte.simulateur().catalogue.taille;
+  const regimes = comptesDesRegimes(contexte.paquet).enCours;
 
   const differences = g.tableau(
     ["", "Aujourd'hui", "Avec notre programme"],
     [
       ["Ce qui ouvre un droit",
-        `des ${g.terme("trimestres")}, et ${regimes} barèmes différents`,
+        `des ${g.terme("trimestres")}, et les règles de ${regimes} régimes`,
         "une cotisation versée, et elle seule"],
       ["Ce qui fait le montant",
         `vos ${g.terme("23 à 25 meilleures années", "salaire de référence")}, `
@@ -17687,13 +17717,13 @@ et qui paie</a></p>
  * sous elle, suivi de ce qui la prolonge : en quoi le compte serait plus juste.
  */
 function programmePourquoi(contexte) {
-  const regimes = contexte.simulateur().catalogue.taille;
-  const inventaire = (contexte.paquet.inventaire || []).length;
+  const compte = comptesDesRegimes(contexte.paquet);
   return `
 <p>La retraite française ? Un empilement de régimes, plus qu'un système.
-Ce site en <a href="${g.lien("/regimes", "les-regimes")}">recense ${inventaire}</a>, actuels et
-disparus, et en calcule ${regimes}. Chacun a son âge de départ, son assiette, son
-taux, sa durée exigée et son minimum.</p>
+Ce site en <a href="${g.lien("/regimes")}">recense ${compte.enCours}</a> et en calcule
+${compte.calcules} ; ${compte.fermes} autres, fermés, versent leurs dernières pensions.
+Chacun a ses règles : l'âge de départ, l'assiette, le taux, la durée exigée ou le
+minimum.</p>
 <ul class="serree">
   <li><strong>Illisible, d'abord.</strong> Le montant dépend de sept règles qui ne
   se lisent sur aucune fiche de paie. Personne, pas même les caisses, ne sait
@@ -17828,7 +17858,6 @@ function ligneDuMontant(ecarts) {
  */
 function programmeQuestions(contexte) {
   const base = contexte.base;
-  const regimes = contexte.simulateur().catalogue.taille;
   const taux = g.pourcentage(base.taux_cotisation_liberal, false, 0);
   const capitalise = g.pourcentage(base.taux_capitalisation_obligatoire, false, 0);
   const tva = pourcentageTva(base.taux_tva_liberal);
@@ -17942,7 +17971,7 @@ ans, jusqu'à ${seul} par mois pour qui vit seul et ${garantie} chacun en couple
 c'est une avance, reprise sur la succession.${combienRetraite} Pour votre cas,
 choisissez « à la retraite » dans ${simulateur}.</p>`, ""],
     ["Pourquoi changer de système ?",
-      programmePourquoi(contexte) + programmeJustice(contexte),
+      programmePourquoi(contexte) + programmeJustice(),
       "pourquoi-changer"],
     ["Que deviennent mes trimestres et mes points ?", `
 <p><strong>Toute votre carrière est recalculée depuis la première
@@ -17993,7 +18022,7 @@ ${programmeCapitalisation(contexte)}`, "la-part-capitalisee"],
     ["Et les fonctionnaires, les régimes spéciaux ?", `
 <p>Ils rejoignent le même compte, au même taux que tout le monde :
 <strong>à cotisation égale, pension égale</strong>, quel que soit le statut, et
-les ${regimes} barèmes d'aujourd'hui disparaissent.
+les barèmes propres à chaque régime disparaissent.
 <strong>Les employeurs publics suivent la même règle.</strong> L'État verse
 aujourd'hui pour ses fonctionnaires un taux qui n'est pas un prix du travail,
 mais le solde qui équilibre leur régime ; il cotisera ${taux} comme tout
@@ -18029,16 +18058,15 @@ ${programmeSignature()}`, "tout-verifier"],
  * système ? », parce qu'elles se répondent : l'une regarde deux carrières de
  * la même génération, l'autre deux générations de la même carrière.
  */
-function programmeJustice(contexte) {
-  const regimes = contexte.simulateur().catalogue.taille;
+function programmeJustice() {
   return `
 <h3>En quoi ce serait plus juste</h3>
 <h4>Entre deux personnes</h4>
 <ul class="serree">
   <li><strong>À cotisation égale, pension égale.</strong> Un fonctionnaire, un
   artisan et un salarié qui versent la même somme acquièrent le même droit. Les
-  ${regimes} barèmes disparaissent, et avec eux les comparaisons que personne ne
-  sait trancher.</li>
+  barèmes propres à chaque régime disparaissent, et avec eux les comparaisons que
+  personne ne sait trancher.</li>
   <li><strong>Une carrière hachée n'est plus punie deux fois.</strong>
   Aujourd'hui, une interruption fait perdre des trimestres, donc le taux plein,
   donc une décote qui s'applique à toute la pension. Avec un compte,

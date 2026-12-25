@@ -550,6 +550,23 @@ page de la Caisse des dépôts qui le dirait était fermée ce jour-là.
 n'a ni régime ni raison, deux lignes qui partagent une fiche sans raison écrite,
 ou un régime qu'aucune liste ne nomme et que rien ne déclare le font rougir.
 
+**L'épreuve.** Le même jour, la liste a été comparée à trois listes officielles
+qu'aucune passe n'avait ouvertes : les régimes spéciaux que nomme l'Assurance
+retraite sur son site ; les régimes que les impôts reconnaissent depuis l'échange
+de lettres du 20 décembre 2000 entre la France et l'Italie
+(BOI-ANNX-000341-20130909) ; les régimes que l'État subventionne, au tableau 6 de
+l'annexe « Protection sociale » du budget de 2026. Deux noms seulement n'y
+répondaient à aucune ligne de l'inventaire ; ils restent sans fiche :
+
+- la **chambre de commerce de Toulon**, que l'Assurance retraite range avec celles
+  d'Alsace-Moselle : aucun texte de retraite à son nom dans l'index, et rien ne dit
+  si elle paie encore une pension ;
+- le **régime complémentaire des géomètres et des experts agricoles et fonciers**
+  (décret n° 62-543, `JORFTEXT000000493885`), dont la Cipav a repris les affiliés
+  le 1er janvier 2000 (décret n° 99-913, article 1er, `JORFARTI000001319277`).
+
+La liste est arrêtée depuis : `docs/definitions.md` dit quand elle se rouvre.
+
 ## Ce qui a été cherché sans être trouvé
 
 Pour que personne ne refasse le trajet : ces régimes ont été cherchés dans

@@ -8474,15 +8474,16 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 25 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 98 fiches, écrites dans le bloc `caisse` de chaque régime :
-63 régimes, 19 régimes fermés et 16 fiches annexes, selon leur `role` ; neuf
-réunissent plusieurs petits régimes et le disent (`reunit`). Un test compare
-cette liste à neuf listes officielles. L'estimation du simulateur donne ses âges
-à chaque régime d'une carrière mixte. Lire `docs/definitions.md` avant d'ajouter
-une fiche ou un chiffre. Reste, dans l'ordre : compléter les séries des fiches à
-une seule année ; ajouter la pension moyenne ; obtenir le règlement de la caisse
-des sénateurs, dont la pension est estimée ; relire, sur les sites de la Caisse
-des dépôts et de la CNRACL, la fiche des cantonniers et les deux doctrines que
-nomme la note des emplois classés. Notes :
+63 régimes en cours, 19 fermés et 16 fiches annexes, selon leur `role`. Toutes
+les pages du site donnent ce même compte de 63. La liste est arrêtée : on ne
+cherche plus de régime avant octobre, sauf si une fiche se révèle fausse. Lire
+`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
+l'ordre : compléter les séries des fiches à une seule année ; ajouter la pension
+moyenne ; obtenir le règlement de la caisse des sénateurs, dont la pension est
+estimée ; relire, sur les sites de la Caisse des dépôts et de la CNRACL, la fiche
+des cantonniers et les deux doctrines que nomme la note des emplois classés.
+Notes :
+`193/2026-12-25-un-seul-compte-de-regimes.md`,
 `193/2026-12-25-neuf-listes-officielles.md`,
 `193/2026-12-25-la-limite-d-age-des-ouvriers-de-l-etat.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`,
