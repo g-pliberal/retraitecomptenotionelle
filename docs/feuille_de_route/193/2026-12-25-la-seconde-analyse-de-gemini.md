@@ -23,7 +23,8 @@ de l'année du départ. Il achète maintenant les points de 2004 à 2026 au prix
 année. La feuille de route signalait ces rapports depuis le 23 septembre.
 
 **Ce qui bouge dans le simulateur.** Tous ces notaires ont prêté serment à 30 ans et
-gagnent trois fois et demie le salaire moyen, 196 000 € en 2025. Pensions brutes par an :
+gagnent autour de trois fois et demie le salaire moyen, moins au début de la carrière et
+plus à la fin : en 2025, 196 000 € pour celui né en 1959. Pensions brutes par an :
 
 | Né en, parti à | Notaire, avant | Notaire, après | En Alsace-Moselle |
 |---|---|---|---|

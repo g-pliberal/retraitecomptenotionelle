@@ -60,11 +60,13 @@ def simulateur():
 
 
 def _carriere(simulateur, statut: str, naissance: int, debut: float, depart: float):
+    """Un notaire né le 15 janvier : le jour décide du mois où sa pension prend
+    effet, donc du règlement qu'on lui applique."""
     from facade import Carriere
     from retraite_notionnelle.types_du_pont.carriere import Metier
 
     return Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe="H",
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
         metiers=[Metier(affiliation=statut, age_debut=debut, niveau_salaire=1.5)],
         age_liquidation=depart, macro=simulateur.macro)
 
