@@ -396,6 +396,11 @@ def test_la_page_dit_la_limite_d_age_et_ses_exceptions_presumees(page):
         "prolongation de l'actif jusqu'à la limite des sédentaires, 67 ans" in texte
     texte = lire(statut="militaire_officier", liquidation=70)
     assert "la plus haute de votre catégorie : votre grade n'est pas saisi" in texte
+    # L'ouvrier resté à l'atelier garde la limite que lui ont donnée ses années de
+    # travaux insalubres (décret n° 2004-1057, article 1er).
+    texte = lire(statut="ouvrier_etat_actif", metier2_statut="ouvrier_etat", metier2_debut=42,
+                 liquidation=70)
+    assert "est de 62 ans, après vos années de travaux insalubres." in texte
     for statut, naissance, fin in (
             ("contractuel_public", 1975, "votre contrat prend fin à 70 ans"),
             ("agent_sncf", 1960, "vous êtes mis à la retraite à 70 ans")):

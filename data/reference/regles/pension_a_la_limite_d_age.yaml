@@ -1,8 +1,8 @@
 schema_version: 1
 id: pension_a_la_limite_d_age
 intitule: >-
-  La pension du fonctionnaire civil et de l'ouvrier de l'État que la limite d'âge de leur
-  emploi atteint en service : elle s'ouvre à cet âge, sans les dix-sept ans de services
+  La pension du fonctionnaire civil et de l'ouvrier de l'État que leur limite d'âge atteint
+  en service : elle s'ouvre à cet âge, au fonctionnaire même sans ses dix-sept ans de services
   actifs ; sa décote s'y annule à l'État et à la CNRACL, sauf, pour qui est né depuis 1958,
   de septembre 2023 à décembre 2023 à l'un et à la fin de 2024 à l'autre, et jamais au
   régime des ouvriers de l'État. Jusqu'en août 2023, la décote du fonctionnaire se compte
@@ -428,10 +428,15 @@ historique:
   8 769 €. Celui né en janvier 1966, fonctionnaire sédentaire après vingt-sept ans de police,
   parti en février 2024 à cinquante-huit ans, en a une, jusqu'à soixante-deux ans, l'âge
   qu'ouvrent ses services actifs : 25 713 €, et non 32 334 €.
+- >-
+  2026-12-25 — la limite de soixante-deux ans de l'ouvrier de l'État demande dix-sept ans de
+  travaux insalubres (fiche `limite_age_ouvriers_etat`) : elle n'ouvre plus la pension de celui
+  qui ne les a pas, et n'ajoute rien à celle de l'autre, que l'âge anticipé lui ouvre déjà.
 effet: >-
   L'agent d'un emploi classé, entré trop tard pour avoir ses dix-sept ans de services
   actifs et resté jusqu'à sa limite d'âge : sa pension s'ouvre à cette limite, sans décote à
   l'État et à la CNRACL. L'agent qui a quitté son emploi classé et liquide avant septembre
   2023, ou est né avant les générations de la réforme : sa décote se compte jusqu'à la limite
   d'âge du dernier grade, plus tôt pour l'ancien policier, plus tard pour le policier devenu
-  sédentaire.
+  sédentaire. L'ouvrier de l'État n'y gagne rien : sa limite la plus basse demande les années de
+  travaux insalubres qui lui ouvrent l'âge anticipé.

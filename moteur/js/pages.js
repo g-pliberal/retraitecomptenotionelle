@@ -5126,9 +5126,11 @@ function limitesDAgePassees(contexte, { carriere }) {
     const fin = (FIN_A_LA_LIMITE[radiee.fiche]
       ?? ((quand) => `votre emploi prend fin à ${quand}`))(age(radiee.age), radiee.version);
     const militaire = radiee.fiche === "limite_age_militaires";
+    const insalubre = radiee.fiche === "limite_age_ouvriers_etat" && radiee.classe === "active";
     let texte = `La limite d'âge de votre emploi${nom(radiee.affiliation)} est de `
       + age(radiee.limite)
-      + (militaire ? ", la plus haute de votre catégorie : votre grade n'est pas saisi." : ".");
+      + (militaire ? ", la plus haute de votre catégorie : votre grade n'est pas saisi" : "")
+      + (insalubre ? ", après vos années de travaux insalubres" : "") + ".";
     const deDroit = radiee.reculs.filter((recul) => !recul.presumee);
     if (deDroit.length > 0) {
       texte += ` La loi la recule de droit : ${joindre(deDroit.map(nommer))}.`;

@@ -397,9 +397,6 @@ def test_la_limite_d_age_ouvre_la_pension_sans_les_services_actifs(
     ("fonctionnaire_territorial_hospitalier_actif", "cnracl", 1961, 5, "75.000%"),
     ("fonctionnaire_territorial_hospitalier_actif", "cnracl", 1962, 5, "56.250%"),
     ("fonctionnaire_territorial_hospitalier_actif", "cnracl", 1963, 5, "75.000%"),
-    # Décret n° 2004-1056, article 16, II, puis 16-1 : jamais.
-    ("ouvrier_etat_actif", "fspoeie", 1961, 5, "56.250%"),
-    ("ouvrier_etat_actif", "fspoeie", 1963, 5, "56.250%"),
 ])
 def test_la_limite_d_age_n_annule_la_decote_que_la_ou_le_texte_le_dit(
         simulateur, statut, regime, annee, mois, taux):
@@ -409,6 +406,7 @@ def test_la_limite_d_age_n_annule_la_decote_que_la_ou_le_texte_le_dit(
     carriere = Carriere.depuis_parcours(
         annee_naissance=annee, mois_naissance=mois, jour_naissance=15, sexe="H",
         age_liquidation=62.0, macro=simulateur.macro, metiers=[Metier(statut, 50.0)])
+    assert simulateur.scenario_actuel.calculer(carriere).liquidation_ouverte
     debut, detail = _la_pension(simulateur, carriere, regime)
     assert debut == carriere.date_de_l_age(62)
     assert f"taux {taux}" in detail
@@ -463,7 +461,6 @@ def test_un_metier_pris_a_la_limite_n_ote_pas_la_pension(simulateur, reprise):
 @pytest.mark.parametrize("statut, embauche, limite, regime", [
     ("policier", 33.0, 57.0, "fonction_publique_etat"),
     ("fonctionnaire_territorial_hospitalier_actif", 50.0, 62.0, "cnracl"),
-    ("ouvrier_etat_actif", 50.0, 62.0, "fspoeie"),
 ])
 @pytest.mark.parametrize("contrat", [3 / 12, 3.0], ids=["trois_mois", "trois_ans"])
 def test_un_contrat_pris_a_la_limite_n_ote_pas_la_pension(
@@ -471,9 +468,8 @@ def test_un_contrat_pris_a_la_limite_n_ote_pas_la_pension(
     """L'agent que sa limite d'âge atteint en service devient contractuel : son
     contrat a la sienne, soixante-sept ans, qui n'est pas celle de l'emploi que
     sa pension rémunère. Elle s'ouvre « Par atteinte de la limite d'âge » (L. 24,
-    I, 6°, du code des pensions ; décrets n° 2003-1306, article 25, I, 5°, et
-    n° 2004-1056, article 21, I, 5°), et part au départ déclaré, sans attendre
-    soixante-quatre ans."""
+    I, 6°, du code des pensions ; décret n° 2003-1306, article 25, I, 5°), et part
+    au départ déclaré, sans attendre soixante-quatre ans."""
     carriere = _embauche_tard(simulateur, statut, embauche, limite + contrat,
                               Metier("contractuel_public", limite))
     debut, _ = _la_pension(simulateur, carriere, regime)
@@ -864,6 +860,127 @@ def test_depuis_2023_l_ouvrier_insalubre_est_prolonge_jusqu_a_la_limite_des_autr
                                             limite_age.PROLONGATION_ACTIVE]
     sedentaire = limite_age.radiation(moteur, _simple(simulateur, "ouvrier_etat", 1990, 75))
     assert (sedentaire.limite, sedentaire.age) == (67.0, 70.0)
+
+
+def _ouvrier(simulateur, annee: int, mois: int, depart: float, *metiers, **options) -> Carriere:
+    """Un ouvrier de l'État né le 15 de ce mois : ses statuts, et l'âge où il les prend."""
+    return Carriere.depuis_parcours(
+        annee_naissance=annee, mois_naissance=mois, jour_naissance=15, sexe="H",
+        age_liquidation=depart, macro=simulateur.macro,
+        metiers=[metier if isinstance(metier, Metier) else Metier(*metier) for metier in metiers],
+        **options)
+
+
+@pytest.mark.parametrize("annee, mois, metiers, limite", [
+    # « ayant effectivement accompli dix-sept ans de services dans des emplois
+    # comportant des risques particuliers d'insalubrité » : embauché à quarante-cinq
+    # ans, il les a à soixante-deux ; à cinquante et un, à soixante-huit.
+    (1960, 3, [(PRIVE, 22), ("ouvrier_etat_actif", 45)], 62),
+    (1960, 3, [(PRIVE, 22), ("ouvrier_etat_actif", 51)], 67),
+    # Il les achève à soixante-trois ans, et passe alors sa limite.
+    (1960, 3, [(PRIVE, 22), ("ouvrier_etat_actif", 46 + 1 / 12)], 63),
+    # Un emploi du privé tenu en même temps n'y change rien.
+    (1960, 3, [(PRIVE, 22), Metier("ouvrier_etat_actif", 45.0, cumul=True)], 62),
+    # Revenu aux travaux insalubres, il ajoute sept ans aux dix d'avant, à soixante-cinq ans.
+    (1960, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 32),
+               ("ouvrier_etat_actif", 58 + 1 / 12)], 65),
+    # Quel que soit son dernier emploi. Ses quinze ans finissent en février 1997 :
+    # la durée « reste fixée à quinze ans » (article 3-1).
+    (1960, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 37)], 62),
+    (1960, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 36 + 11 / 12)], 67),
+    # Quinze ans atteints en 2012, quinze ans et neuf mois exigés (décret n° 2011-2103,
+    # article 6) ; atteints en 2015, dix-sept ans.
+    (1975, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 37 + 9 / 12)], 62),
+    (1975, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 37 + 8 / 12)], 67),
+    (1978, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 39)], 62),
+    (1978, 3, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 38 + 11 / 12)], 67),
+    # Jusqu'en 2012, soixante et un ans et demi en 2006, et soixante en 2005 après
+    # quinze ans de travaux insalubres (articles 2 et 3).
+    (1945, 6, [(PRIVE, 22), ("ouvrier_etat_actif", 40)], 60),
+    (1945, 6, [(PRIVE, 22), ("ouvrier_etat_actif", 50)], 61.5),
+    (1945, 6, [("ouvrier_etat_actif", 22), ("ouvrier_etat", 40)], 60),
+    # Cinquante-huit ans en 2008 ; il a ses quinze ans à soixante.
+    (1948, 3, [(PRIVE, 22), ("ouvrier_etat_actif", 45 + 1 / 12)], 60),
+])
+def test_la_limite_de_l_ouvrier_tient_a_ses_annees_de_travaux_insalubres(
+        simulateur, annee, mois, metiers, limite):
+    """« Toutefois, pour le personnel ayant effectivement accompli dix-sept ans de
+    services dans des emplois comportant des risques particuliers d'insalubrité, la
+    limite d'âge est fixée à soixante-deux ans » (décret n° 2004-1057, article 1er) :
+    soixante-sept ans pour qui ne les a pas, fût-il dans un tel emploi, et
+    soixante-deux pour qui les a, l'eût-il quitté."""
+    radiation = limite_age.radiation(
+        simulateur.scenario_actuel, _ouvrier(simulateur, annee, mois, 72, *metiers))
+    assert radiation.fiche == limite_age.FICHE_DES_OUVRIERS
+    assert radiation.limite == pytest.approx(limite)
+
+
+@pytest.mark.parametrize("derniere, limite", [(2011, 67.0), (2012, 62.0)])
+def test_le_releve_dit_les_annees_de_travaux_insalubres_de_l_ouvrier(
+        simulateur, derniere, limite):
+    """Un relevé ne dit que des années. Né en 1975, l'ouvrier d'un emploi insalubre depuis
+    1997 a ses quinze ans à la fin de 2011, où il en faut quinze et quatre mois (décret
+    n° 2011-2103, article 6) : à l'atelier dès 2012, il ne les a pas ; dès 2013, il les a."""
+    metiers = [("ouvrier_etat_actif", 1997, derniere + 1), ("ouvrier_etat", derniere + 1, 2045)]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1975, mois_naissance=3, jour_naissance=15, sexe="H",
+        age_liquidation=70.0, macro=simulateur.macro,
+        releve=[LigneRelevee(annee=annee, affiliation=statut, revenu=30000.0, trimestres=4)
+                for statut, debut, fin in metiers for annee in range(debut, fin)])
+    assert limite_age.radiation(simulateur.scenario_actuel, carriere).limite == limite
+
+
+def test_la_limite_que_l_ouvrier_atteint_en_achevant_ses_travaux_insalubres_a_ses_reculs(
+        simulateur):
+    """Né en mars 1970, père de trois enfants, il a ses dix-sept ans de travaux insalubres à
+    soixante-trois ans. Sa limite recule d'un an de droit, puis de dix trimestres pour
+    carrière incomplète, puis va, à sa demande, jusqu'à soixante-sept ans (L. 556-3,
+    L. 556-5 et L. 556-7 du code général de la fonction publique)."""
+    carriere = _ouvrier(simulateur, 1970, 3, 72, (PRIVE, 22), ("ouvrier_etat_actif", 46 + 1 / 12),
+                        nombre_enfants=3)
+    radiation = limite_age.radiation(simulateur.scenario_actuel, carriere)
+    assert _reculs(radiation) == [
+        (limite_age.RECUL_PARENT_DE_TROIS, 63.0, 64.0, False),
+        (limite_age.CARRIERE_INCOMPLETE, 64.0, 66.5, True),
+        (limite_age.PROLONGATION_ACTIVE, 66.5, 67.0, True)]
+
+
+@pytest.mark.parametrize("metiers, limite, radie", [
+    ([("ouvrier_etat_actif", 22), ("ouvrier_etat", 42)], 62.0, 67.0),
+    ([(PRIVE, 22), ("ouvrier_etat_actif", 55)], 67.0, 70.0),
+])
+def test_le_maintien_jusqu_a_soixante_dix_ans_suit_la_limite_de_l_ouvrier(
+        simulateur, metiers, limite, radie):
+    """Depuis le 1er septembre 2023, l'ouvrier dont la limite est de soixante-deux ans
+    est prolongé, à sa demande, jusqu'à soixante-sept (L. 556-7 du code général de la
+    fonction publique) ; celui dont elle est de soixante-sept ans peut être maintenu
+    jusqu'à soixante-dix (L. 556-1). Nés en 1990."""
+    radiation = limite_age.radiation(
+        simulateur.scenario_actuel, _ouvrier(simulateur, 1990, 3, 75, *metiers))
+    assert (radiation.limite, radiation.age) == (limite, radie)
+
+
+def test_l_ouvrier_reste_a_l_atelier_apres_ses_travaux_insalubres_part_a_leur_limite(simulateur):
+    """Né le 15 mars 1955, vingt ans de travaux insalubres, puis l'atelier jusqu'à
+    soixante-six ans : sa limite est de soixante ans, ses cinquante-cinq ans tombant avant
+    juillet 2011. Il a trente-huit ans et un mois de services, et son droit, ouvert en 2010,
+    en demande cent soixante-deux trimestres : il est prolongé des vingt-neuf mois qui
+    manquent (loi n° 84-834, article 1-1). Sa pension part le 1er septembre 2017."""
+    carriere = _ouvrier(simulateur, 1955, 3, 66, ("ouvrier_etat_actif", 22), ("ouvrier_etat", 42))
+    assert _effets(simulateur, carriere) == {"fspoeie": "2017-09-01"}
+
+
+def test_l_ouvrier_sans_ses_dix_sept_ans_insalubres_attend_l_age_legal(simulateur):
+    """Né en mai 1981, salarié à trente ans, embauché à cinquante et parti à soixante-deux,
+    douze ans de travaux insalubres : ni l'âge anticipé, ni la limite de soixante-deux ans,
+    qui demandent chacun dix-sept ans (décrets n° 2004-1056, article 21, I, 1°, et
+    n° 2004-1057, article 1er). Sa pension s'ouvre à soixante-quatre ans, et sa décote
+    compte douze trimestres jusqu'à soixante-sept, moins qu'il n'en manque à sa durée :
+    75 % × (1 − 12 × 1,25 %) = 63,75 %."""
+    carriere = _ouvrier(simulateur, 1981, 5, 62, (PRIVE, 30), ("ouvrier_etat_actif", 50))
+    debut, detail = _la_pension(simulateur, carriere, "fspoeie")
+    assert debut == carriere.date_de_l_age(64)
+    assert "taux 63.750%" in detail
 
 
 def test_le_cheminot_recrute_avant_2020_a_la_limite_de_sa_generation(simulateur):

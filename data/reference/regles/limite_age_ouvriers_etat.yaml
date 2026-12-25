@@ -3,8 +3,9 @@ id: limite_age_ouvriers_etat
 intitule: >-
   L'ouvrier des établissements industriels de l'État est mis à la retraite à sa limite
   d'âge : soixante-cinq ans depuis le décret du 5 octobre 2004, atteints par paliers de
-  six mois jusqu'en 2012, et soixante ans pour qui a quinze ans de travaux insalubres ;
-  soixante-sept et soixante-deux ans depuis la loi de 2010, relevés comme ceux des
+  six mois jusqu'en 2012, et soixante ans pour qui a accompli quinze ans de travaux
+  insalubres, quel que soit son dernier emploi ; soixante-sept ans depuis la loi de 2010, et
+  soixante-deux après dix-sept ans de ces travaux, relevés comme ceux des
   fonctionnaires ; reculée pour enfants, prolongée pour carrière incomplète, et, depuis le
   1er septembre 2023, prolongée pour l'insalubre jusqu'à la limite des autres, ou
   maintenue sur autorisation jusqu'à soixante-dix ans, comme pour les fonctionnaires.
@@ -16,6 +17,7 @@ etat: approchee
 lit:
 - le statut d'ouvrier de l'État, sédentaire (`ouvrier_etat`) ou d'un emploi insalubre
   (`ouvrier_etat_actif`)
+- les années de services dans l'emploi insalubre, et le mois où il en a quinze
 - les naissances des enfants, pour le recul de droit
 - la durée des services au FSPOEIE, pour la prolongation pour carrière incomplète
 ecrit:
@@ -23,6 +25,10 @@ ecrit:
   FSPOEIE (`droit/limite_age.py`)
 dates_qui_decident:
 - age_atteint
+# `services_insalubres` : la limite `active` ne va qu'à l'ouvrier qui a fait ses années de
+# travaux insalubres, `sedentaire` allant aux autres. Le paramètre nomme les lignes de
+# `duree_services_actifs.csv` qui disent combien : quinze ans, ou jusqu'à dix-sept pour qui en
+# a atteint quinze depuis juillet 2011.
 versions:
 - id: avant_2004
   statut: supposee
@@ -83,6 +89,7 @@ versions:
   contenu:
     parametres:
       limites: {sedentaire: 60.5, active: 60}
+      services_insalubres: active
       paliers:
       - {depuis: "2005-01-01", sedentaire: 61, active: 60}
       - {depuis: "2006-01-01", sedentaire: 61.5, active: 59}
@@ -106,7 +113,10 @@ versions:
       en 2007, de quatre ans et demi en 2008, de cinq ans de 2009 à 2012 (article 3) ; « Les
       services accomplis postérieurement à la limite d'âge sont pris en compte dans les
       conditions prévues par l'article 1er-1 de la loi du 13 septembre 1984 » (décret n°
-      2004-1056, article 7), la prolongation pour carrière incomplète
+      2004-1056, article 7), la prolongation pour carrière incomplète. La limite tient aux
+      années de services, et non au dernier emploi : l'ouvrier d'un emploi insalubre qui n'a
+      pas ses quinze ans a celle des autres, celui qui les a la garde s'il change d'emploi, et
+      celui qui les achève après elle l'atteint ce jour-là
     transition: >-
       les paliers de l'article 2, que le modèle oppose à tout ouvrier, la saisie ne disant
       pas sa limite d'avant 2004
@@ -144,19 +154,36 @@ versions:
       quatre ans et demi jusqu'au 31 décembre 2008 ; 6° De cinq ans jusqu'au 31 décembre
       2009 ; 7° De cinq ans jusqu'au 31 décembre 2010 ; 8° De cinq ans jusqu'au 31 décembre
       2011 ; 9° De cinq ans jusqu'au 31 décembre 2012. »
+  - id: LEGIARTI000023394391
+    article: décret n° 2004-1057, article 3-1
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-25
+    citation: >-
+      « La durée de service mentionnée à l'article 1er du présent décret évolue conformément
+      aux valeurs fixées par le décret prévu au II de l'article 35 de cette même loi. »
+  - id: LEGIARTI000025100424
+    article: décret n° 2011-2103, article 6
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-25
+    citation: >-
+      « Avant le 1er juillet 2011 15 ans Du 1er juillet 2011 au 31 décembre 2011 15 ans et 4
+      mois 2012 15 ans et 9 mois »
   nee_de: LEGIARTI000023414132
   bornes:
     age_atteint: [2011-07-01, 2013-01-01]
   contenu:
     parametres:
       limites: {sedentaire: 64, active: 59}
+      services_insalubres: active
       paliers:
       - {depuis: "2012-01-01", sedentaire: 64.5, active: 59.5}
       exceptions: [enfants, carriere_incomplete]
     droit: >-
       les paliers transitoires des articles 2 et 3, en vigueur jusqu'au 31 décembre 2012,
       sous la limite de soixante-sept et soixante-deux ans que l'article 1er porte depuis
-      le 1er juillet 2011 (décret n° 2010-1740, article 16)
+      le 1er juillet 2011 (décret n° 2010-1740, article 16) ; les années de travaux insalubres
+      passent de quinze à dix-sept (article 3-1), par les marches du décret n° 2011-2103,
+      article 6
   exemples: aucun trouvé
 - id: loi_de_2010
   statut: lue
@@ -175,10 +202,26 @@ versions:
   - id: LEGIARTI000023394391
     article: décret n° 2004-1057, article 3-1
     en_vigueur: 2011-07-01
+    lu_le: 2026-12-25
     citation: >-
       « Les limites d'âge mentionnées à l'article 1er du présent décret évoluent
       conformément aux valeurs respectivement fixées par le décret prévu au II de l'article
-      28 et au II de l'article 31 de la loi n° 2010-1330 »
+      28 et au II de l'article 31 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme
+      des retraites. La durée de service mentionnée à l'article 1er du présent décret évolue
+      conformément aux valeurs fixées par le décret prévu au II de l'article 35 de cette même
+      loi. Par dérogation, cette durée reste fixée à quinze ans pour les agents qui, après
+      avoir effectué cette durée de services au 1er janvier 2011, ont été soit affectés dans
+      un emploi ne comportant pas des risques particuliers d'insalubrité, soit radiés des
+      contrôles. »
+  - id: LEGIARTI000025100424
+    article: décret n° 2011-2103, article 6
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-25
+    citation: >-
+      « FONCTIONNAIRES ET OUVRIERS D'ÉTAT DONT LA DURÉE DE SERVICES était antérieurement fixée
+      à quinze ans », selon l'année où ils les ont : « Avant le 1er juillet 2011 15 ans Du 1er
+      juillet 2011 au 31 décembre 2011 15 ans et 4 mois 2012 15 ans et 9 mois 2013 16 ans et 2
+      mois 2014 16 ans et 7 mois A compter de 2015 17 ans »
   nee_de: LEGIARTI000023394391
   bornes:
     age_atteint: [2013-01-01, 2023-09-01]
@@ -186,6 +229,7 @@ versions:
     parametres:
       limites_avant: {sedentaire: 65, active: 60}
       ecart_de_reference: 5
+      services_insalubres: active
       marche:
       - {depuis: "2011-07-01", mois: 4}
       - {depuis: "2012-01-01", mois: 9}
@@ -199,7 +243,9 @@ versions:
       l'article 1er du présent décret évoluent conformément aux valeurs respectivement
       fixées par le décret prévu au II de l'article 28 et au II de l'article 31 de la loi
       n° 2010-1330 » (article 3-1) : la marche des fonctionnaires, comptée depuis l'année
-      où l'ancien âge d'ouverture est atteint
+      où l'ancien âge d'ouverture est atteint. Les années de travaux insalubres sont celles de
+      l'année où l'ouvrier en a quinze (même article, et décret n° 2011-2103, article 6) ;
+      l'article 3-1 dit lui-même que l'ouvrier passé dans un autre emploi garde sa limite
   exemples: aucun trouvé
 - id: reforme_2023
   statut: lue
@@ -219,7 +265,9 @@ versions:
       « Les limites d'âge mentionnées à l'article 1er du présent décret évoluent
       conformément aux valeurs respectivement fixées par le décret prévu au II de l'article
       28 et au II de l'article 31 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme
-      des retraites. »
+      des retraites. La durée de service mentionnée à l'article 1er du présent décret évolue
+      conformément aux valeurs fixées par le décret prévu au II de l'article 35 de cette même
+      loi. »
   - id: LEGIARTI000050941751
     article: décret n° 2004-1056, article 7
     en_vigueur: 2025-01-02
@@ -234,6 +282,7 @@ versions:
     parametres:
       limites_avant: {sedentaire: 65, active: 60}
       ecart_de_reference: 5
+      services_insalubres: active
       marche:
       - {depuis: "2011-07-01", mois: 4}
       - {depuis: "2012-01-01", mois: 9}
@@ -247,7 +296,9 @@ versions:
       556-7 du code général de la fonction publique sont applicables aux ouvriers de
       l'Etat » (article 1er, rédaction du 1er septembre 2023, décret n° 2023-435) : les
       reculs pour enfants, la prolongation pour carrière incomplète, celle de l'insalubre
-      jusqu'à la limite des autres, le maintien jusqu'à soixante-dix ans et son plafond ;
+      jusqu'à la limite des autres, le maintien jusqu'à soixante-dix ans et son plafond, que
+      l'article L. 556-1 réserve à qui a la limite de soixante-sept ans, et donc pas à qui a
+      ses dix-sept ans de travaux insalubres, eût-il changé d'emploi ;
       « Les services accomplis postérieurement à la limite d'âge sont pris en compte dans
       les conditions prévues aux articles L. 556-1, L. 556-5 et L. 556-7 du code général
       de la fonction publique » (décret n° 2004-1056, article 7, rédaction du 2 janvier
@@ -268,8 +319,46 @@ approximations:
     l'ouvrier dont la limite était déjà de soixante-cinq ans en 2004 n'est pas distingué :
     il prend, jusqu'en 2012, la limite plus basse des autres
   effet: non mesuré
+- version: [decret_de_2004, transition_jusqu_en_2012, loi_de_2010, reforme_2023]
+  ecart: >-
+    l'ouvrier qui achève ses années de travaux insalubres après la limite basse de sa génération
+    l'atteint le jour où il les achève, « le personnel ayant effectivement accompli » ces années
+    ayant cette limite ; aucune doctrine ne le dit ni ne le contredit
+  effet: >-
+    né en 1990 et resté dans l'emploi insalubre où il est entré à quarante-neuf ans, il a sa
+    limite à soixante-cinq ans et onze mois, et part au plus tard à soixante-huit ans et cinq
+    mois, sa carrière étant incomplète ; entré à quarante-six ans, à soixante-deux ans et onze
+    mois, et à soixante-sept ans (L. 556-7) ; si la limite restait celle des autres, il
+    pourrait être maintenu jusqu'à soixante-dix ans
+- version: [reforme_2023]
+  ecart: >-
+    le maintien jusqu'à soixante-dix ans, présumé accordé à l'ouvrier d'un emploi insalubre qui
+    n'a pas ses dix-sept ans : l'article L. 556-1 le réserve à qui occupe « un emploi qui ne
+    relève pas de la catégorie active et auquel s'applique la limite d'âge » de soixante-sept
+    ans, et le décret n° 2004-1056 (article 21) nomme l'emploi insalubre à côté des « emplois
+    classés en catégorie active », sans l'y ranger ; aucune doctrine ne le dit
+  effet: >-
+    rangé dans la catégorie active, il ne serait plus prolongé que pour sa carrière incomplète :
+    embauché à cinquante-cinq ans, il partirait à soixante-neuf ans et demi, et non à
+    soixante-dix
+- version: [decret_de_2004, transition_jusqu_en_2012, loi_de_2010]
+  ecart: >-
+    l'ouvrier resté dans son emploi insalubre après sa limite, jusqu'au 30 juin 2014 au plus
+    tard : le ministère de la défense l'a toléré, et la Caisse des dépôts a compté ces
+    trimestres « à titre dérogatoire », « dans la limite du taux plein » et sans surcote ; le
+    modèle les arrête à la limite, reculée et prolongée
+  effet: >-
+    non mesuré ; 250 à 300 pensions en attente en janvier 2013 (réponse à la question écrite
+    n° 9224)
+- version: [decret_de_2004, transition_jusqu_en_2012, loi_de_2010, reforme_2023]
+  ecart: >-
+    pour l'âge anticipé, une année ne compte qu'avec trois cents heures de travaux insalubres,
+    ou deux cents jours dans l'emploi, cent quatre-vingts depuis 2002 (décret n° 2004-1056,
+    article 21, II), et le décret de la limite d'âge ne dit pas s'il l'entend ainsi ; la saisie
+    ne dit que l'emploi, dont le modèle compte chaque mois
+  effet: non mesuré
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-25
   prochaine_relecture: 2027-10-16
   a_relire:
   - >-
@@ -302,7 +391,45 @@ sources:
   - >-
     La prolongation pour carrière incomplète compte les seuls services au FSPOEIE, comme
     celle des fonctionnaires compte les seuls services.
+  - >-
+    L'ouvrier que sa limite, reculée et prolongée, atteint en août 2023, et dont la pension
+    part le 1er septembre : le décret n° 2023-435 (article 13, I) s'applique « aux pensions
+    prenant effet à compter du 1er septembre 2023 », et le modèle, qui lit la version du jour
+    où la limite est atteinte, ne lui ouvre pas la prolongation de L. 556-7. Un mois de
+    naissances est en jeu.
   lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2004-1057, articles 1er, 2, 3 et 3-1, et décret n° 2004-1056, articles 7, 16,
+      16-1 et 21, dans toutes leurs rédactions ; décret n° 2011-2103, article 6 ; décret
+      n° 2023-435, article 13 ; code général de la fonction publique, articles L. 556-1 à
+      L. 556-5 et L. 556-7. Lus dans l'index LEGI du dépôt, à jour au 20 décembre 2026
+    date: 2026-12-25
+  - type: autre
+    reference: >-
+      Assemblée nationale, 14e législature, question écrite n° 17570, réponse du ministre de la
+      défense, JO du 16 juillet 2013, p. 7518 : les dossiers « seraient régularisés en prenant en
+      compte, à titre dérogatoire, les trimestres effectués au-delà de la limite d'âge fixée pour
+      les travaux insalubres […] dans la limite du taux plein » ; « jusqu'au 30 juin 2014 au plus
+      tard » ; la même réponse aux questions n° 15662, 19733, 23695, 24343 et 29840. Et question
+      n° 9224, réponse du 15 janvier 2013 : la limite de cinquante-neuf ans et demi, en 2012, est
+      celle de qui justifie « d'une durée minimale de services dans des emplois comportant des
+      risques particuliers d'insalubrité », et la Caisse des dépôts « s'oppose à la
+      comptabilisation des périodes accomplies postérieurement »
+    url: https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE17570.pdf
+    date: 2026-12-25
+  - type: autre
+    reference: >-
+      Assemblée nationale, 12e législature, question écrite n° 70596, réponse du ministre de
+      l'économie, JO du 18 octobre 2005, p. 9726 : avant 2004, « la réglementation sur les limites
+      d'âge des ouvriers de l'Etat se caractérisait par son hétérogénéité » ; à la Monnaie, le
+      décret n° 54-1181 la fixait à soixante ans, sans qu'elle soit « susceptible en aucun cas
+      d'être dépassée », l'âge d'ouverture étant le même pour « les ouvriers qui n'avaient pas
+      exercé durant au minimum quinze ans dans un emploi classé en catégorie insalubre ». Et
+      question n° 40514, réponse du 8 mars 2005, p. 2396, qui lit de même les quinze ans de
+      l'article 1er
+    url: https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE70596.pdf
+    date: 2026-12-25
   - type: jorf
     reference: >-
       action 192, étape 7 : décret n° 2024-1281 du 31 décembre 2024 relatif aux pensions
@@ -330,14 +457,17 @@ sources:
     date: 2026-10-16
 code:
   javascript: >-
-    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, limiteDe, morceaux,
-    ageDeLaVersion, exceptions ; moteur/js/droit/departs.js : departsEtDemandes ;
-    moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
-    ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
+    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, classeEtLimite,
+    ageDesTravauxInsalubres, limiteDe, morceaux, ageDeLaVersion, exceptions ;
+    moteur/js/droit/compter.js : servicesActifsRequis ; moteur/js/droit/departs.js :
+    departsEtDemandes ; moteur/js/regimes.js : FichesDatees, DureesServicesActifs ;
+    moteur/js/scenario-actuel.js : ScenarioActuel.calculer ; moteur/js/echeancier.js :
+    Echeancier.parcourir
   parametres: >-
     contenu.parametres de chaque version : limites, exceptions, paliers, limites_avant,
-    ecart_de_reference, marche
-  tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+    ecart_de_reference, marche, services_insalubres ; legislation/duree_services_actifs.csv
+  tests: [tests/test_limite_age.py, tests/test_web_saisie.py, tests/js/moteur.test.js,
+    tests/temoins/simulations.json]
 historique:
 - >-
   2026-10-16 — née et appliquée, action 151, étape 4 : l'ouvrier de l'État dont le départ
@@ -351,10 +481,18 @@ historique:
 - >-
   2026-12-24 — la limite d'âge ouvre la pension, sans les dix-sept ans de services de la
   catégorie active, mais n'en annule pas la décote : fiche `pension_a_la_limite_d_age`.
+- >-
+  2026-12-25 — la limite de soixante-deux ans, soixante avant la loi de 2010, demande dix-sept
+  ans de travaux insalubres, quinze avant elle (action 193) ; le modèle la donnait à tout
+  ouvrier dont le dernier emploi l'est, et à lui seul. Né en 1981 et embauché à cinquante ans
+  dans un tel emploi, l'ouvrier attend soixante-quatre ans, et non plus soixante-deux ; né en
+  1955, resté à l'atelier après vingt ans de travaux insalubres, il est mis à la retraite à
+  soixante-deux ans et cinq mois, et non à soixante-sept ans.
 effet: >-
   Tout ouvrier de l'État dont le départ saisi passe sa limite — soixante-sept ans pour
-  les générations nées depuis 1955, soixante-deux pour l'insalubre, et moins avant — est
-  radié à la limite, prolongée jusqu'à soixante-dix ans depuis le 1er septembre 2023 pour
-  qui n'est pas insalubre, et sa pension du FSPOEIE en part. Approchée : la limite d'avant
-  2004 est supposée, et l'ouvrier dont la limite était déjà de soixante-cinq ans en 2004
-  n'est pas distingué.
+  les générations nées depuis 1955, soixante-deux après dix-sept ans de travaux insalubres
+  pour celles nées depuis 1960, et moins avant — est radié à la limite, prolongée depuis le
+  1er septembre 2023 jusqu'à soixante-sept ans pour celui-ci, soixante-dix pour les autres, et
+  sa pension du FSPOEIE en part. Approchée : la limite d'avant 2004 est supposée, l'ouvrier
+  dont la limite était déjà de soixante-cinq ans en 2004 n'est pas distingué, et la tolérance
+  qui a laissé travailler des ouvriers après leur limite jusqu'en juin 2014 n'est pas servie.

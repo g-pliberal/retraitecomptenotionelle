@@ -15,14 +15,15 @@
  * titulaire de la Banque de France, dont la prorogation pour enfants est celle
  * de son statut et ne se cumule pas avec la prolongation pour carrière
  * incomplète, ont chacun leur fiche, dont chaque version nomme les exceptions
- * qui jouent pour eux. Depuis l'étape 9, une version peut prêter à l'agent la
- * classe que le modèle lui présume et ne s'atteindre qu'avec des années de
- * services : l'admission d'office de l'agent des IEG avant 2008 (décret
- * n° 54-50). Depuis l'étape 10, le mineur a la sienne, l'âge d'ouverture de sa
- * pension (décret n° 54-51), et reste dans l'intérêt du service, sans borne,
- * présumé maintenu jusqu'au départ saisi ; et les exceptions se lisent au jour
- * où l'agent atteint sa limite, le premier de la version qui la crée quand il
- * l'avait déjà passée.
+ * qui jouent pour eux ; la limite basse de l'ouvrier tient à ses années de
+ * travaux insalubres, et non à son dernier emploi (`classeEtLimite`). Depuis
+ * l'étape 9, une version peut prêter à l'agent la classe que le modèle lui
+ * présume et ne s'atteindre qu'avec des années de services : l'admission
+ * d'office de l'agent des IEG avant 2008 (décret n° 54-50). Depuis l'étape 10,
+ * le mineur a la sienne, l'âge d'ouverture de sa pension (décret n° 54-51), et
+ * reste dans l'intérêt du service, sans borne, présumé maintenu jusqu'au départ
+ * saisi ; et les exceptions se lisent au jour où l'agent atteint sa limite, le
+ * premier de la version qui la crée quand il l'avait déjà passée.
  *
  * Jumeau de `src/retraite_notionnelle/droit/limite_age.py`, qui le suit et
  * dit le droit (note de décision 0005).
@@ -32,7 +33,8 @@ import { DateMois } from "../calendrier.js";
 import { AnneeCarriere, dureeServie, finDeLaTranche } from "../carriere.js";
 import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
-import { regimesInterpenetres } from "./coordonner.js";
+import { servicesActifsRequis } from "./compter.js";
+import { regimesInterpenetres, statutsRoutesVers } from "./coordonner.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 
 export const FICHE_DE_LA_LIMITE = "limite_age_fonction_publique";
@@ -295,10 +297,24 @@ function auTermeDesServices(moteur, carriere, nom, enMois, parametres) {
 }
 
 /**
+ * L'âge, en mois, où l'ouvrier de l'État a ses années de travaux insalubres, `null` sans
+ * elles. Leur nombre est celui de l'année où il en a quinze (décret n° 2004-1057,
+ * article 3-1), dans les lignes `classement` de `duree_services_actifs.csv`.
+ */
+function ageDesTravauxInsalubres(moteur, carriere, classement) {
+  const insalubres = statutsRoutesVers(moteur, ["fspoeie"],
+    Object.keys(moteur.affiliations.classementsActifs));
+  const reunis = carriere.dateDeService(insalubres, servicesActifsRequis(moteur, carriere,
+    classement, insalubres, moteur.dureesServicesActifs.dureeDeBase(classement)));
+  return reunis === null ? null : mois(carriere.ageAu(reunis.plusMois(1)));
+}
+
+/**
  * La limite d'âge de cette classe, en mois, la version qui la donne, et le jour
  * où l'agent l'atteint, son anniversaire ou le premier jour de la version qui
  * la crée ; une version peut prêter à l'agent la classe que le modèle lui
  * présume (`classe_presumee`), et ne s'atteindre qu'avec des années de services.
+ * `null` à qui n'a jamais celles de la classe active (`services_insalubres`).
  */
 function limiteDe(moteur, carriere, nom, classe) {
   const lue = fiche(moteur, nom);
@@ -312,7 +328,13 @@ function limiteDe(moteur, carriere, nom, classe) {
   });
   for (const version of ordre) {
     const parametres = version.parametres;
+    const reunis = classe === ACTIVE && parametres.services_insalubres !== undefined
+      ? ageDesTravauxInsalubres(moteur, carriere, parametres.services_insalubres) : 0;
+    if (reunis === null) {
+      continue;
+    }
     for (let [debut, fin, m] of morceaux(carriere, version, parametres.classe_presumee ?? classe)) {
+      m = Math.max(m, reunis);
       if (parametres.services_requis !== undefined) {
         m = auTermeDesServices(moteur, carriere, nom, m, parametres);
       }
@@ -354,6 +376,23 @@ function classeDesCheminsDeFerSecondaires(moteur, carriere) {
 }
 
 /**
+ * La classe de l'agent et sa limite (`limiteDe`). Celle de l'ouvrier de l'État tient à ses
+ * années, et non à son dernier emploi : la plus basse va au « personnel ayant effectivement
+ * accompli dix-sept ans de services dans des emplois comportant des risques particuliers
+ * d'insalubrité » (décret n° 2004-1057, article 1er), le jour où il les achève s'il a
+ * alors passé cet âge, et l'autre à qui ne les a pas avant elle.
+ */
+function classeEtLimite(moteur, carriere, [nom, classeDuStatut]) {
+  const de = (classe) => [classe, limiteDe(moteur, carriere, nom, classe)];
+  if (nom === FICHE_DES_OUVRIERS) {
+    const [autres, insalubre] = [de(SEDENTAIRE), de(ACTIVE)];
+    return insalubre[1] !== null && insalubre[1][0] < autres[1][0] ? insalubre : autres;
+  }
+  return de(nom === FICHE_CHEMINS_FER_SECONDAIRES
+    ? classeDesCheminsDeFerSecondaires(moteur, carriere) : classeDuStatut);
+}
+
+/**
  * La limite d'âge, en années, de l'emploi de cette ligne de la carrière, ou
  * `null` pour un statut sans limite d'âge au modèle : ce que le cumul d'une
  * pension militaire oppose (`droit/cumul.js`). Voir `limite_de_la_ligne` du
@@ -364,7 +403,7 @@ export function limiteDeLaLigne(moteur, carriere, ligne) {
   if (emploi === null) {
     return null;
   }
-  const lue = limiteDe(moteur, carriere, emploi[0], emploi[1]);
+  const [, lue] = classeEtLimite(moteur, carriere, emploi);
   return lue === null ? null : lue[0] / MOIS_PAR_AN;
 }
 
@@ -572,10 +611,9 @@ function dernierEmploi(moteur, carriere, groupe) {
   if (derniere === undefined) {
     return null;
   }
-  const [nom, classeDuStatut] = emploiDeLaLigne(moteur, carriere, derniere);
-  const classe = nom === FICHE_CHEMINS_FER_SECONDAIRES
-    ? classeDesCheminsDeFerSecondaires(moteur, carriere) : classeDuStatut;
-  const lue = limiteDe(moteur, carriere, nom, classe);
+  const emploi = emploiDeLaLigne(moteur, carriere, derniere);
+  const [nom] = emploi;
+  const [classe, lue] = classeEtLimite(moteur, carriere, emploi);
   if (lue === null) {
     return null;
   }

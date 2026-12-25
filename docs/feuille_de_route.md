@@ -8472,16 +8472,17 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 61 régimes, 15 régimes fermés et 16 fiches annexes, selon leur `role` ; sept
 réunissent plusieurs petits régimes et le disent (`reunit`). L'estimation du
 simulateur donne ses âges à chaque régime d'une carrière mixte, et compte les
-services de tous les emplois classés. Lire `docs/definitions.md` avant
-d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : compléter les séries
-des fiches à une seule année ; ajouter la pension moyenne ; obtenir le règlement
-de la caisse des sénateurs, dont la pension est estimée ; relire, sur le site de
-la CNRACL, les deux doctrines que nomme la note du 25 décembre. Notes :
+services de tous les emplois classés ; la limite d'âge des ouvriers de l'État
+suit leurs années insalubres. Lire `docs/definitions.md` avant d'ajouter une
+fiche ou un chiffre. Reste, dans l'ordre : compléter les séries des fiches à une
+seule année ; ajouter la pension moyenne ; obtenir le règlement de la caisse des
+sénateurs, dont la pension est estimée ; relire, sur le site de la CNRACL, les
+deux doctrines que nomme la note des emplois classés. Notes :
+`193/2026-12-25-la-limite-d-age-des-ouvriers-de-l-etat.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`,
 `193/2026-12-24-les-ages-de-chaque-regime.md`,
 `193/2026-12-24-le-droit-de-chaque-regime.md`,
 `193/2026-12-24-les-montants-d-apres-2026.md`,
-`193/2026-12-24-la-duree-du-cumul-integral.md`,
 `193/2026-12-23-quatre-regimes-pour-deux-assemblees.md`,
 `193/2026-12-22-le-nom-le-compte-et-les-familles.md`.
 

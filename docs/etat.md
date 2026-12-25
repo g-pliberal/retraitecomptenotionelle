@@ -36,20 +36,20 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1611**, dont 10 avec témoin et 12 au texte seul. 29 fausses (section 2), 1040 approchées, 400 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1611**, dont 10 avec témoin et 12 au texte seul. 29 fausses (section 2), 1042 approchées, 398 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
 | salariés du privé, régimes de base | 441 | 22 | 6 | 241 | 93 | 79 | 319 | 49 |
 | salariés du privé, complémentaires | 206 | 13 | 1 | 135 | 52 | 5 | 129 | 24 |
-| fonction publique | 334 | 13 | 17 | 193 | 93 | 18 | 241 | 37 |
+| fonction publique | 334 | 13 | 17 | 195 | 91 | 18 | 241 | 37 |
 | artisans, commerçants et autres non-salariés | 262 | 20 | 4 | 160 | 58 | 20 | 185 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 205 | 49 |
 | libéraux et avocats | 352 | 13 | 0 | 246 | 70 | 23 | 245 | 33 |
 | régimes spéciaux | 553 | 22 | 2 | 354 | 159 | 16 | 439 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1611 | 22 | 29 | 1040 | 400 | 120 | 1200 | 98 |
+| toute la carte | 1611 | 22 | 29 | 1042 | 398 | 120 | 1200 | 98 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1611 parties, 220 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
@@ -413,7 +413,7 @@ Et 46 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `limite_age_militaires` | approchee | Tout militaire dont le départ saisi passe la limite présumée — cinquante-huit ans pour le non-officier, cinquante-neuf pour l'officier depu… |
 | `limite_age_mines` | approchee | Tout mineur affilié au régime spécial dont le départ saisi passe cinquante-cinq ans, depuis le 18 janvier 1954, a passé sa limite d'âge, et… |
 | `limite_age_opera` | approchee | Tout agent de l'Opéra national de Paris, affilié au régime spécial, dont le départ saisi passe soixante-cinq ans depuis le 1er juillet 2008… |
-| `limite_age_ouvriers_etat` | approchee | Tout ouvrier de l'État dont le départ saisi passe sa limite — soixante-sept ans pour les générations nées depuis 1955, soixante-deux pour l… |
+| `limite_age_ouvriers_etat` | approchee | Tout ouvrier de l'État dont le départ saisi passe sa limite — soixante-sept ans pour les générations nées depuis 1955, soixante-deux après… |
 | `limite_age_seita` | approchee | Tout agent de la SEITA, affilié au régime spécial, dont le départ saisi passe soixante-cinq ans est mis à la retraite à cette limite, et sa… |
 | `limite_age_sncf_ratp` | approchee | Tout agent de la SNCF ou de la RATP, affilié au régime spécial, dont le départ saisi passe soixante-cinq ans depuis 2010 — soixante-sept po… |
 | `liquidation_regime_par_regime` | approchee | Tout polypensionné dont les régimes n'ouvrent pas au même âge : le fonctionnaire de catégorie active ou le militaire qui a aussi travaillé… |
