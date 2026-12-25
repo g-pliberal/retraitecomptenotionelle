@@ -1,21 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 37a4284e1aafbecedc2d6cade37770b4f175064c
-date: 2026-12-25T17:00:24Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51817560538
+sources: f8667f1b69dc23631bdb89c824d57afd7f1a4ede
+date: 2026-12-25T18:59:42Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51831857202
 presomptions: vert
 durees:
-  fabrique: 392
-  suite: 338
-  tranche_1: 273
-  tranche_2: 137
-  tranche_3: 338
-  tranche_4: 294
-  tranche_5: 169
-  tranche_6: 184
-  tranche_7: 214
-  tranche_8: 216
-  garde: 331
+  fabrique: 529
+  suite: 505
+  tranche_1: 208
+  tranche_2: 287
+  tranche_3: 347
+  tranche_4: 414
+  tranche_5: 414
+  tranche_6: 505
+  tranche_7: 398
+  tranche_8: 360
+  garde: 392
 bouge:
-  temoins: 0 sur 1019
+  temoins: 4 sur 1019
+  plus_grand_ecart: "statut_salarie_wallis_et_futuna_1925, scénario 1 : 4 946 € → 3 878 € par an (−21,58 %)"
