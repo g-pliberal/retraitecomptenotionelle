@@ -562,7 +562,7 @@ affiliations:
     libelle: Salarié de Wallis-et-Futuna
     famille: outre_mer
     periodes:
-      - {debut: 1975, fin: null, regimes: [wallis_et_futuna]}
+      - {debut: 1978, fin: null, regimes: [wallis_et_futuna]}
     note: >-
       Caisse des prestations sociales des îles Wallis et Futuna, seule ; pas
       de complémentaire.

@@ -18,13 +18,18 @@ Cinq listes ont d'abord été comparées à l'œil : un sigle, au bas de celle d
 impôts, a échappé à la lecture (UCREPPSA, les salariés des assurances). Une liste
 se recopie donc ici avant qu'on dise ce qu'elle apprend.
 
-Les deux dernières viennent du propriétaire, le même jour : « il ne faut pas
+Deux autres viennent du propriétaire, le même jour : « il ne faut pas
 négliger les caisses qu'on aurait manquées ou les anciennes caisses. Il se peut
 que nous ayons manqué des caisses qui délivrent encore des retraites. » Aucune des
 listes d'avant ne dit les caisses de retraite supplémentaire, d'entreprise ou de
 métier : le rapport du Gouvernement de 2010 nomme les soixante-dix-huit qui
 devaient se transformer ou fermer, et le Journal officiel, un à un, les fonds agréés
 depuis 2018.
+
+La toute dernière, le tableau des quarante-deux situations de l'annexe « Pensions »
+au budget de 2027, vient de deux recherches que le propriétaire a demandées à une
+autre intelligence artificielle, le même jour. Trois corrections en sont nées, qui
+ont ici leur test, écrit sur la source officielle, non sur la recherche.
 """
 
 from __future__ import annotations
@@ -70,6 +75,10 @@ LISTES = {
     # de contrôle prudentiel « portant agrément » d'un fonds de retraite
     # professionnelle supplémentaire.
     "fonds_supplementaires_agrees": 24,
+    # Annexe « Pensions de retraite de la fonction publique » du projet de budget de
+    # 2027, p. 25 : « 26 régimes de retraite de base », « 16 régimes de retraite
+    # complémentaire et 3 régimes de retraite additionnels ». Son tableau 4 les nomme.
+    "budget_2027_pensions": 26 + 16 + 3,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
@@ -247,6 +256,44 @@ def test_les_assurances_sont_a_la_fiche_des_regimes_integres(fiches):
     # une rente mensuelle moyenne de 190 €.
     assert "56 236 retraités" in fiche["effectifsManquent"]
     assert "190 € par mois" in fiche["effectifsManquent"]
+
+
+def test_une_complementaire_changee_en_points_d_une_autre_n_a_plus_de_fiche(fiches):
+    """Le bâtiment : « Ces points RCE sont convertis automatiquement en points RCI »
+    « au 1er janvier 2023 » (Assurance retraite, page du 1er décembre 2022) ; ses droits « ont
+    été migrés et convertis en points RCI », et ses retraités étaient 3 355 fin 2022
+    (Conseil d'orientation des retraites, fiche du RCI, juillet 2024). La fiche le
+    disait vivant « jusqu'à extinction »."""
+    lignes = {ligne.code: ligne for ligne in charger_inventaire(RACINE_DONNEES)}
+    batiment = lignes["entrepreneurs_batiment"]
+    assert (batiment.fermeture, batiment.extinction, batiment.integre_dans) == \
+        (1998, 2023, "rci")
+    assert "entrepreneurs_batiment" not in fiches
+    assert "bâtiment" in fiches["rci"]["droits"] and "2023" in fiches["rci"]["droits"]
+
+
+def test_l_electricite_et_le_gaz_d_afrique_du_nord_sont_un_regime_ferme(listes, fiches):
+    """Le Sénat les compte parmi les régimes (rapport spécial sur le budget de 2027,
+    « l'intégration de deux nouveaux régimes »), et la même garantie de l'État a fait
+    deux fiches, les chemins de fer et les transports urbains."""
+    lignes = {ligne["nom"]: ligne for ligne in listes["budget_2027_programme_195"]["lignes"]}
+    electricite, = (ligne for nom, ligne in lignes.items() if nom.startswith("13 "))
+    assert electricite["regimes"] == ["electricite_gaz_afrique_nord"]
+    fiche = fiches["electricite_gaz_afrique_nord"]
+    assert fiche["role"] == "ferme"
+    # Rapport annuel de performances 2019, programme 174 : 7 618 380,33 € remboursés à
+    # la CNIEG. Projet annuel de performances 2027, programme 195, action 13 : 2 900 000 €.
+    assert "7,6 millions d'euros en 2019" in fiche["fait"]
+    assert "2,9 millions prévus en 2027" in fiche["fait"]
+
+
+def test_la_caisse_de_nouvelle_caledonie_a_vide_ses_reserves(fiches):
+    """« Les réserves financières du régime ont été épuisées en mai 2026. Le versement
+    des pensions est depuis assuré grâce au soutien financier de l'État »
+    (gouv.nc/retraite). La fiche écrivait qu'il y puisait encore."""
+    argent = fiches["cafat_nouvelle_caledonie"]["argent"]
+    assert "mai 2026" in argent and "l'État" in argent
+    assert "puise dans ses réserves" not in argent
 
 
 def test_chaque_regime_est_nomme_par_une_liste_ou_dit_d_ou_il_vient(listes, fiches):

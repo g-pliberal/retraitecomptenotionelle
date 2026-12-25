@@ -16,7 +16,8 @@ population: >-
 notes: >-
   Artisans, commerçants et industriels. Fusion au 1er janvier 2013 du régime
   complémentaire obligatoire des artisans et du nouveau régime complémentaire
-  des industriels et commerçants.
+  des industriels et commerçants. Les points des entrepreneurs du bâtiment, dont
+  le régime avait fermé en 1998, y sont entrés le 1er janvier 2023.
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -30,6 +31,7 @@ inventaire:
     - {reference: "code de la sécurité sociale, L. 635-1 : la retraite complémentaire des indépendants", id: LEGIARTI000037062054, fiche: true}
     - {reference: "code de la sécurité sociale, L. 612-1 : le rôle du CPSTI", id: LEGIARTI000036391010, fiche: true}
     - {reference: "arrêté du 9 février 2012 portant approbation du règlement du régime complémentaire obligatoire d'assurance vieillesse des indépendants", id: LEGIARTI000049779679, fiche: "arrêté du 9 février 2012 : le règlement du régime complémentaire des indépendants"}
+    - {reference: "Assurance retraite, 1er décembre 2022 : les points des entrepreneurs du bâtiment et des travaux publics « convertis automatiquement en points RCI » au 1er janvier 2023 (hors JORF)", id: null, fiche: "Assurance retraite, 1er décembre 2022 : les points des entrepreneurs du bâtiment deviennent ceux du RCI"}
 structure:
   type_calcul: points
 liquidation:
@@ -132,14 +134,17 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "9ee59931452e"}
+  relue: {le: 2026-12-25, regle: "9ee59931452e"}
   ident: rci
   rang: 80
   famille: independant
   court: RCI
   nom: La complémentaire des indépendants (RCI)
   mode: points
-  droits: Les cotisations, prélevées par l'Urssaf, achètent des points.
+  droits: >-
+    Les cotisations, prélevées par l'Urssaf, achètent des points. En 2023, ceux
+    des entrepreneurs du bâtiment, dont le régime avait fermé en 1998, sont
+    devenus des points du RCI.
   calcul: Pension annuelle = vos points × la valeur du point.
   decide: >-
     Le Conseil de la protection sociale des travailleurs indépendants (CPSTI),

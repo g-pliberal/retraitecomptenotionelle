@@ -8,11 +8,12 @@ intitule: >-
   cotisation générale comprise ; 1 % de cotisation complémentaire seule en 1958 ;
   1,2 % au 1er juillet 1969), comptée en points depuis 1958, six classes depuis 1963,
   une cotisation de valorisation depuis 1967 ; une pension en points à soixante-cinq
-  ans, réversible à 60 % à soixante ans. Fermé le 25 mars 1998, il sert ses pensions
-  à une valeur du point fixée chaque année dans la limite des prix ; le RCI les
-  finance depuis le 25 décembre 2016.
+  ans, réversible à 60 % à soixante ans. Fermé le 25 mars 1998, il a servi ses
+  pensions à une valeur du point fixée chaque année dans la limite des prix ; le RCI
+  les finance depuis le 25 décembre 2016, et ses points sont devenus des points du RCI
+  le 1er janvier 2023.
 domaine: points
-regimes: [entrepreneurs_batiment]   # le régime proposé ; organic_conjoints_batiment si l'inventaire garde une seule ligne
+regimes: [entrepreneurs_batiment]
 etape: liquider_chaque_regime
 face: droit
 etat: pas_encore_modelisee
@@ -459,6 +460,15 @@ versions:
       « Le régime complémentaire obligatoire d'assurance vieillesse du régime social
       des indépendants assure le financement des pensions versées aux bénéficiaires du
       régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment. »
+  - reference: >-
+      Assurance retraite, « Votre retraite complémentaire des entrepreneurs des bâtiments
+      et travaux publics (RCE-BTP) », page du 1er décembre 2022 (hors JORF)
+    publie_le: 2022-12-01
+    lu_le: 2026-12-25
+    citation: >-
+      « Au 1er janvier 2023, vous relevez désormais du Régime Complémentaire des
+      Indépendants (RCI) » ; « Ces points RCE sont convertis automatiquement en points
+      RCI, sans incidence sur le montant de votre future retraite complémentaire. »
   nee_de: LEGIARTI000006781229
   bornes:
     revenu.annee: [1998-03-25, null]
@@ -483,6 +493,15 @@ versions:
       des cotisations, un dixième des prestations en 1998, et la contribution sociale
       de solidarité pour le reste (prélèvements de 1972 à 2005) ; depuis le 25
       décembre 2016, le RCI (L. 635-1)
+    conversion_en_points_du_rci: >-
+      au 1er janvier 2023, les droits acquis au régime « ont été migrés et convertis en
+      points RCI » (Conseil d'orientation des retraites, fiche du RCI, juillet 2024),
+      « sans incidence sur le montant de votre future retraite complémentaire »
+      (Assurance retraite) ; 3 355 retraités de droit propre au 31 décembre 2022. Aucun
+      texte ne le dit au Journal officiel : les articles 1er, 6 et 6 bis du décret
+      n° 50-60 et la phrase de L. 635-1 sont encore en vigueur, et le règlement du RCI
+      (arrêté du 9 février 2012) ne nomme pas le régime. Le coefficient de la conversion
+      n'est pas trouvé
   exemples: aucun trouvé
   exemples_cherches: >-
     index JORF et LEGI du dépôt, à jour au 23 novembre 2026 ; les avis des arrêtés de
@@ -492,7 +511,7 @@ textes_a_relire:
 - {id: JORFTEXT000000733546, article: "arrêté du 18 décembre 1996, statuts de la caisse, articles 1er, 3 et 4 (JO du 26 décembre 1996 ; l'index en porte le texte)", publie_le: 1996-12-26, question: "le rattachement des ressortissants du régime de base à l'Organic au 1er janvier 1997 : sans effet sur le régime complémentaire ?"}
 - {id: LEGIARTI000026885834, article: "décret n° 50-60, article 6 bis, rédaction de 2013", question: "le coefficient de 0,75 de 2013 réduit-il la valeur du point ou sa revalorisation ? Lu comme un prorata de neuf mois, du 1er juillet 2012 au 1er avril 2013, sans certitude"}
 sources:
-  lu_le: 2026-11-29
+  lu_le: 2026-12-25
   prochaine_relecture: 2027-10-13
   a_relire:
   - >-
@@ -505,8 +524,10 @@ sources:
     affaires sociales ; sans le prix et la valeur du point, le régime ne se chiffre
     pas.
   - >-
-    Décider si le régime reçoit son propre fichier (regimes/entrepreneurs_batiment
-    proposé) ou reste sur la ligne des conjoints de commerçants.
+    Chercher la circulaire de la Cnav et la décision du conseil de la protection sociale
+    des travailleurs indépendants qui ont converti les points au 1er janvier 2023, et le
+    coefficient de conversion : le site des circulaires (legislation.lassuranceretraite.fr)
+    ne répondait pas le 25 décembre 2026.
   lectures:
   - type: jorf
     reference: >-
@@ -541,6 +562,22 @@ sources:
       1952 à 2013 ; L. 635-1 CSS, rédactions de 2015 à 2018 : index LEGI du dépôt, à
       jour au 23 novembre 2026
     date: 2026-11-24
+  - type: autre
+    reference: >-
+      Assurance retraite, « Votre retraite complémentaire des entrepreneurs des bâtiments
+      et travaux publics (RCE-BTP) », mise à jour du 1er décembre 2022
+      (https://www.lassuranceretraite.fr/portail-info/hors-menu/actualites-nationales/actif/2022/votre-retraite-rce-btp.html) ;
+      Conseil d'orientation des retraites, fiche du régime complémentaire des indépendants,
+      juillet 2024
+      (https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_RCI_0.pdf)
+    date: 2026-12-25
+  - type: legifrance
+    reference: >-
+      décret n° 50-60, articles 1er, 6 et 6 bis, L. 635-1 CSS et règlement du RCI (arrêté
+      du 9 février 2012), rédactions en vigueur : index LEGI du dépôt, à jour au 20
+      décembre 2026 ; Journal officiel de juin 2022 à décembre 2023, index JORF à la même
+      date : rien sur la conversion
+    date: 2026-12-25
 reformes: []
 # Les dates de 1952 à 1998 et de 2013 n'entrent pas à reformes.yaml : une
 # réforme n'y touche qu'un régime du catalogue, que le modèle liquide
@@ -561,7 +598,12 @@ historique:
   le 1 % de 1950 comprenait la cotisation générale, celui de 1958 est la seule
   cotisation complémentaire, comptée en points ; le prix du point reste au
   règlement statutaire, non lu.
+- >-
+  2026-12-25 — la conversion des points en points du RCI, au 1er janvier 2023, trouvée
+  sur une piste du propriétaire : l'inventaire disait le régime encore servi à part ;
+  il s'éteint en 2023, absorbé par le RCI, et n'a plus de fiche sur le site.
 effet: >-
   Les entrepreneurs du bâtiment affiliés avant 1998 et leurs conjoints survivants :
-  une pension complémentaire en points, que le modèle ne sert pas, faute du prix et
-  de la valeur du point et de la masse salariale qui assied la cotisation.
+  une pension complémentaire en points, versée depuis 2023 avec celle du RCI, que le
+  modèle ne sert pas, faute du prix et de la valeur du point et de la masse salariale
+  qui assied la cotisation.

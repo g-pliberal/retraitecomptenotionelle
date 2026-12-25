@@ -56,6 +56,9 @@ LUS_AUX_SOURCES = {
     # RATP celles des transports urbains de Tunisie et du Maroc.
     "chemins_fer_afrique_nord": "cprp_sncf",
     "transports_urbains_afrique_nord": "crp_ratp",
+    # Projet annuel de performances 2027, programme 195, p. 75 : la caisse des
+    # industries électriques et gazières sert celles de l'électricité et du gaz.
+    "electricite_gaz_afrique_nord": "cnieg",
     # Arrêté du 17 novembre 2006, article 29 : les fonds que gère la direction
     # des retraites de la Caisse des dépôts, dont celui de la préfecture.
     "prefecture_haut_rhin": "caisse_des_depots",

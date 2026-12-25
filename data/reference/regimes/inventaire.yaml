@@ -454,6 +454,20 @@ inventaire:
         \ étendu par arrêté n° 1745-T du 25 avril 1995 (JONC n° 7063 du 2 mai 1995),\
         \ avenants des 24 août et 12 décembre 1995 (direction du travail de Nouvelle-Calédonie,\
         \ hors JORF)", id: null}
+    - {reference: "CAFAT, rapport d'activité 2025 : le régime de retraite est en déficit\
+        \ chaque année depuis 2018 (hors JORF)", id: null}
+    - {reference: "gouvernement de la Nouvelle-Calédonie, page « Retraite » (gouv.nc/retraite,\
+        \ lue le 25 décembre 2026) : 2,9 milliards de francs de cotisations par mois\
+        \ en 2025, 3,8 milliards de pensions ; « Les réserves financières du régime\
+        \ ont été épuisées en mai 2026. Le versement des pensions est depuis assuré\
+        \ grâce au soutien financier de l'État » (hors JORF)", id: null}
+    - {reference: "loi du pays portant diverses mesures structurelles en faveur du redressement\
+        \ de la branche assurance vieillesse et veuvage, adoptée par le congrès le 22\
+        \ décembre 2026, non promulguée au 25 décembre (hors JORF) : deux tranches de\
+        \ cotisation, la seconde sans plafond ; une retraite par capitalisation en plus,\
+        \ obligatoire, sauf pour qui a plus de quarante-cinq ans quand sa délibération\
+        \ entre en vigueur, qui n'y a pas droit ; une contribution provisoire sur les\
+        \ pensions ; en vigueur le 1er juillet 2027 (article 5)", id: null}
     manque: >-
       Le rendement est celui que la caisse fixe chaque année, de 12,45 % en 2001 à 10,35
       % de 2008 à 2015, puis 9 % en 2026 (2 845,44 FCFP de valeur de référence pour
@@ -484,7 +498,7 @@ inventaire:
     population: >-
       Les salariés du privé et les agents publics déclarés sur le territoire ; les fonctionnaires
       de l'État n'y cotisent pas.
-    creation: 1975
+    creation: 1978
     fermeture: null
     extinction: null
     succede_a: []
@@ -502,6 +516,11 @@ inventaire:
         \ les prestations familiales à 6 % de l'employeur ; IEOM, rapports annuels économiques\
         \ de Wallis-et-Futuna, 2004 à 2022 : le taux de chaque année, et la caisse locale\
         \ de retraites d'avant 2009", id: null}
+    - {reference: "IEOM, rapport annuel économique 2022, p. 108 : « Caisse Locale de\
+        \ Retraite (C.L.R.) depuis le 1er janvier 1978, créée par arrêté du 21 décembre\
+        \ 1977 » ; CPSWF, page « Informations » : « La Caisse Locale de Retraites existe\
+        \ depuis 1er janvier 1978 » (lus le 25 décembre 2026 aux extraits d'un moteur\
+        \ de recherche, les deux sites ne répondant pas)", id: null}
     - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité\
         \ sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396}
     manque: >-
@@ -512,10 +531,10 @@ inventaire:
       est celui de la retraite seule, 11,1 % en 2009 montant à 21 % en 2020, un tiers
       au salarié, et 9 % avant 2009 ; la caisse publie le total de ses cotisations,
       prestations familiales comprises, 17,10 % puis 27 % (Cour des comptes, 2022 ;
-      IEOM). Lus, non portés : le barème de la caisse locale d'avant 2009, à 55 ans
-      sur les quatre dernières années, et sa création en 1977 (IEOM, rapport 2004).
-      Non lus : le plafond, la date d'effet de la réforme de 2015, la réforme en préparation
-      (65 ans).
+      IEOM). Lu, non porté : le barème de la caisse locale d'avant 2009, à 55 ans sur
+      les quatre dernières années (IEOM, rapport 2004). Non lus : le plafond, ce que
+      la caisse locale reconnaissait des services d'avant 1978, la date d'effet de la
+      réforme de 2015, la réforme en préparation (65 ans).
 
   # ---------------------------------------------------------------------
   # Salariés du privé — complémentaires
@@ -3173,6 +3192,53 @@ inventaire:
       de la Tunisie et du Maroc, en 1956 : une cinquantaine de pensions prévues en 2023,
       et plus de carrière à simuler. Aucun règlement n'est dans l'index.
 
+  - code: electricite_gaz_afrique_nord
+    nom: >-
+      Régime de retraite des industries électriques et gazières d'Algérie, du Maroc
+      et de Tunisie
+    famille: special
+    population: >-
+      Les anciens agents français des entreprises d'électricité et de gaz d'Algérie,
+      du Maroc et de Tunisie, et leurs veuves et veufs.
+    creation: null
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cnieg
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "arrêté du 6 mars 1964, modalités de concession de la pension garantie\
+        \ visée à l'article 2 du décret n° 64-215 du 6 mars 1964, pour les anciens agents\
+        \ français des sociétés concessionnaires de production, de transport et de distribution\
+        \ de gaz et d'électricité en Tunisie (notice JORF)", id: JORFTEXT000000482323}
+    - {reference: "loi n° 85-1274 du 4 décembre 1985 portant amélioration des retraites\
+        \ des rapatriés, article 8 (les anciens agents français des sociétés concessionnaires,\
+        \ offices et établissements publics d'Algérie, de Tunisie et du Maroc admis,\
+        \ sur leur demande, aux régimes des établissements métropolitains correspondants)",
+      id: LEGIARTI000006757030}
+    - {reference: "rapport annuel de performances 2019, programme 174 « Énergie, climat\
+        \ et après-mines », p. 29 et 30 : 7 618 380,33 € remboursés à la CNIEG, une\
+        \ dépense qui « évolue à la baisse, en rapport avec l'évolution démographique\
+        \ de la population concernée (anciens agents et conjoints survivants) » (hors\
+        \ JORF)", id: null}
+    - {reference: "projet annuel de performances 2027, programme 195, action 13, p.\
+        \ 65 et 75 : 2 900 000 € ; « Chaque année, la CNIEG règle pour le compte de\
+        \ l'État les pensions fondées sur les services accomplis par les agents français\
+        \ des établissements publics, offices d'électricité et du gaz, d'Algérie, du\
+        \ Maroc et de Tunisie » (hors JORF)", id: null}
+    - {reference: "Sénat, rapport spécial sur les pensions et les régimes sociaux au\
+        \ projet de budget de 2027 : « deux nouveaux régimes », celui du CESE et « celui\
+        \ des agents des industries électriques et gazières d'Afrique du Nord » ; 9,3\
+        \ M€ au budget de 2017, 8 M€ à celui de 2018 (avis de la commission des affaires\
+        \ sociales, hors JORF)", id: null}
+    raison_hors_champ: >-
+      Un régime de rapatriés : la garantie de l'État couvre des services faits en Algérie,
+      au Maroc et en Tunisie, et il n'y a plus de carrière à simuler. Aucun règlement
+      de ces entreprises n'est dans l'index, et la loi de 1985 renvoie aux règles des
+      électriciens et gaziers, que la fiche `ieg` décrit.
+
   - code: sapeurs_pompiers_volontaires
     nom: >-
       Prestation de fidélisation et de reconnaissance des sapeurs-pompiers volontaires
@@ -3787,9 +3853,9 @@ inventaire:
       affiliés avant sa fermeture en 1998.
     creation: 1950
     fermeture: 1998
-    extinction: null
+    extinction: 2023
     succede_a: []
-    integre_dans: null
+    integre_dans: rci
     gestionnaire: cpsti
     couverture: a_modeliser
     statuts: [commercant]
@@ -3820,6 +3886,16 @@ inventaire:
       id: JORFTEXT000000561630}
     - {reference: "code de la sécurité sociale, L. 635-1 (loi n° 2016-1827, article\
         \ 34) : le RCI finance les pensions depuis le 25 décembre 2016", id: LEGIARTI000033728448}
+    - {reference: "Assurance retraite, « Votre retraite complémentaire des entrepreneurs\
+        \ des bâtiments et travaux publics (RCE-BTP) », 1er décembre 2022 : « Au 1er\
+        \ janvier 2023, vous relevez désormais du Régime Complémentaire des Indépendants\
+        \ (RCI) » ; « Ces points RCE sont convertis automatiquement en points RCI, sans\
+        \ incidence sur le montant de votre future retraite complémentaire » (hors JORF)",
+      id: null}
+    - {reference: "Conseil d'orientation des retraites, fiche du régime complémentaire\
+        \ des indépendants, juillet 2024 : droits « migrés et convertis en points RCI\
+        \ » depuis le 1er janvier 2023 ; 3 355 retraités de droit propre au 31 décembre\
+        \ 2022 (hors JORF)", id: null}
     manque: >-
       Rien n'est porté. La cotisation est assise sur les salaires que l'entrepreneur
       déclarait aux caisses de congés payés pour son personnel : 1 % en 1950, cotisation
@@ -3851,6 +3927,9 @@ inventaire:
     - {reference: 'code de la sécurité sociale, L. 612-1 : le rôle du CPSTI', id: LEGIARTI000036391010}
     - {reference: "arrêté du 9 février 2012 portant approbation du règlement du régime\
         \ complémentaire obligatoire d'assurance vieillesse des indépendants", id: LEGIARTI000049779679}
+    - {reference: "Assurance retraite, 1er décembre 2022 : les points des entrepreneurs\
+        \ du bâtiment et des travaux publics « convertis automatiquement en points RCI\
+        \ » au 1er janvier 2023 (hors JORF)", id: null}
 
   - code: micro_entrepreneurs
     nom: Régime micro-social des micro-entrepreneurs

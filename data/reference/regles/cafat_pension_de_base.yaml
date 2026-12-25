@@ -530,16 +530,24 @@ approximations:
   effet: non mesuré ; les carrières d'avant 2009
 sources:
   lu_le: 2026-11-02
-  prochaine_relecture: 2027-05-02
+  prochaine_relecture: 2027-02-01
   a_relire:
   - >-
     Relever le taux de cotisation d'avant avril 2009 (onze paliers lus par la
     préparation du 24 novembre 2026, qui attendent l'action 182) et la « valeur du
     point gratuit » (85 % de la valeur du point).
   - >-
-    Suivre le projet de 2026 qui déplafonne la cotisation vieillesse et crée une seconde
-    tranche (avis n° 5 et n° 20 de 2026 du CESE de Nouvelle-Calédonie) : la version
-    consolidée trouvée est celle du 13 décembre 2022.
+    Porter la réforme que le congrès a adoptée le 22 décembre 2026, dès qu'elle est
+    promulguée : la loi du pays « portant diverses mesures structurelles en faveur du
+    redressement de la branche assurance vieillesse et veuvage », en vigueur le 1er juillet
+    2027 (article 5). Elle fait deux tranches de cotisation, la seconde sans plafond
+    (article 1er) ; une assurance vieillesse par capitalisation, obligatoire, sauf pour
+    les assurés de plus de quarante-cinq ans à la date où sa délibération d'application
+    entre en vigueur, qui restent à la seule répartition (article 2) ; une contribution
+    provisoire sur les pensions, tant qu'il y a moins de 1,87 cotisant par pensionné
+    (article 4). Les taux et les tranches seront dans des délibérations du congrès, à lire
+    au Journal officiel de la Nouvelle-Calédonie avec ce qu'elles changent à la durée
+    d'activité et à l'âge, dont la loi ne dit rien.
   lectures:
   - type: autre
     reference: >-
@@ -556,6 +564,14 @@ sources:
       avis n° 12/2008 du 17 octobre 2008, p. 4 (relus, hors du dépôt, pour la décision
       du propriétaire du 2 novembre 2026)
     date: 2026-11-02
+  - type: autre
+    reference: >-
+      congrès de la Nouvelle-Calédonie, « Les 4 lois du pays adoptées le 22 décembre 2026 »
+      (https://www.congres.nc/les-4-lois-du-pays-adoptees-le-22-decembre-2026/) et texte
+      adopté de la loi sur le redressement de la branche assurance vieillesse et veuvage,
+      articles 1er à 5 ; gouvernement de la Nouvelle-Calédonie, page « Retraite »
+      (https://gouv.nc/retraite)
+    date: 2026-12-25
 reformes: []
 code:
   interrupteurs:

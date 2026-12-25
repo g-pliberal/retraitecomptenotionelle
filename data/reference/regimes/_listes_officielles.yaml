@@ -161,12 +161,62 @@ listes:
       - {nom: "07 Versements liés à la liquidation de l'ORTF", regimes: [ortf]}
       - {nom: "08 Régime d'allocations viagères des gérants de débit de tabac", regimes: [gerants_debits_tabac]}
       - {nom: "12 Régime de retraite du CESE", regimes: [cese_membres]}
-      - nom: "13 Retraites de certains anciens agents des industries électriques et gazières"
-        hors: >-
-          un remboursement à la CNIEG : elle sert, avec les siennes et pour le
-          compte de l'État, les pensions des agents français des offices
-          d'électricité et de gaz d'Algérie, du Maroc et de Tunisie (décret
-          n° 64-215), qu'aucune liste n'appelle un régime
+      - {nom: "13 Retraites de certains anciens agents des industries électriques et gazières", regimes: [electricite_gaz_afrique_nord]}
+
+  - code: budget_2027_pensions
+    titre: "Annexe « Pensions de retraite de la fonction publique » du projet de budget de 2027, tableau 4, p. 26 et 27 : les régimes de base, complémentaires et additionnels des quarante-deux situations"
+    source: https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF_2027/12-Jaune-2027-Pensions-de-retraite-fonction-publique.pdf
+    note: >-
+      Le tableau va d'une profession à ses régimes ; il est recopié ici par régime,
+      chacun une fois, au nom qu'il lui donne. La page 25 les compte : 26 de base, 16
+      complémentaires, « les 10 régimes complémentaires des dix sections de la CNAVPL »
+      un à un, et 3 additionnels. Les régimes d'outre-mer n'y sont pas.
+    lignes:
+      - {nom: "Base : Régime du CPCMR", regimes: [fonction_publique_etat]}
+      - {nom: "Base : Régime de la CNRACL", regimes: [cnracl]}
+      - {nom: "Base : Régime du FSPOEIE", regimes: [fspoeie]}
+      - {nom: "Base : Régime des cultes d'Alsace-Lorraine", regimes: [cultes_alsace_moselle]}
+      - {nom: "Base : Régime général - Cnav", regimes: [regime_general]}
+      - {nom: "Base : Régime de la caisse de la Banque de France (CRE)", regimes: [banque_de_france]}
+      - {nom: "Base : Régime des députés", regimes: [assemblees_parlementaires]}
+      - {nom: "Base : Régime des sénateurs", regimes: [senateurs]}
+      - {nom: "Base : Régime des agents du Sénat", regimes: [personnel_senat]}
+      - {nom: "Base : Régime des agents de l'Assemblée nationale", regimes: [personnel_assemblee_nationale]}
+      - {nom: "Base : Régime des élus du CESE", regimes: [cese_membres]}
+      - {nom: "Base : Régime de la CRP-RATP", regimes: [ratp]}
+      - {nom: "Base : Régime de la CPR-SNCF", regimes: [sncf]}
+      - {nom: "Base : Régime de la CNIEG", regimes: [ieg]}
+      - {nom: "Base : Régime de la CROPERA", regimes: [opera_de_paris]}
+      - {nom: "Base : Régime de la CR-CF", regimes: [comedie_francaise]}
+      - {nom: "Base : Régime de la CANSSM", regimes: [mines]}
+      - {nom: "Base : Régime de l'ENIM", regimes: [marins]}
+      - {nom: "Base : Régime du Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "Base : Régime de la Cavimac", regimes: [cavimac]}
+      - {nom: "Base : Régime de la MSA - exploitants", regimes: [msa_non_salaries]}
+      - {nom: "Base : Régime de SSI (ex-RSI)", regimes: [regime_general], ensemble: "les artisans et les commerçants sont au régime général depuis 2018 (loi n° 2017-1836, article 15)"}
+      - {nom: "Base : Régime de la CRPCEN", regimes: [crpcen]}
+      - {nom: "Base : Régime de la CNBF", regimes: [cnbf, cnbf_complementaire]}
+      - {nom: "Base : Régime de la CNAVPL", regimes: [cnavpl]}
+      - {nom: "Base : Régime de la MSA - salariés", regimes: [msa_salaries]}
+      - {nom: "Complémentaire : Régime de l'Ircantec", regimes: [ircantec]}
+      - {nom: "Complémentaire : Régime de l'Ircec", regimes: [ircec_raap, ircec_racd, ircec_racl]}
+      - {nom: "Complémentaire : Régime de la CPRNAC", regimes: [crpnpac]}
+      - {nom: "Complémentaire : Régime de la RCO", regimes: [msa_rco]}
+      - {nom: "Complémentaire : Régime de la RCI", regimes: [rci]}
+      - {nom: "Complémentaire : CPRN (notaires)", regimes: [cprn_complementaire]}
+      - {nom: "Complémentaire : CAVOM (officiers ministériels)", regimes: [cavom_complementaire]}
+      - {nom: "Complémentaire : CARMF (médecins)", regimes: [carmf_complementaire]}
+      - {nom: "Complémentaire : CARCDSF (dentistes et sages-femmes)", regimes: [carcdsf_complementaire]}
+      - {nom: "Complémentaire : CAVP (pharmaciens)", regimes: [cavp_complementaire]}
+      - {nom: "Complémentaire : CARPIMKO (infirmiers, kinésithérapeutes...)", regimes: [carpimko_complementaire]}
+      - {nom: "Complémentaire : CARPV (vétérinaires)", regimes: [carpv_complementaire]}
+      - {nom: "Complémentaire : CAVAMAC (agents d'assurance)", regimes: [cavamac_complementaire]}
+      - {nom: "Complémentaire : CAVEC (experts-comptables)", regimes: [cavec_complementaire]}
+      - {nom: "Complémentaire : CIPAV (architectes et professions libérales diverses)", regimes: [cipav_complementaire]}
+      - {nom: "Complémentaire : Régime de l'Agirc-Arrco", regimes: [agirc_arrco]}
+      - {nom: "Additionnel : RAFP", regimes: [rafp]}
+      - {nom: "Additionnel : RAVGDT (gérants des débits de tabac)", regimes: [gerants_debits_tabac]}
+      - {nom: "Additionnel : Régime du RAR (enseignants du privé)", regimes: [enseignants_prive_additionnel]}
 
   - code: css_r_711_1
     titre: "Code de la sécurité sociale, R. 711-1 : les organisations spéciales de sécurité sociale"

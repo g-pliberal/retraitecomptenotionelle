@@ -837,14 +837,17 @@ ROLES = {
         "assemblee_union_francaise", "seita", "chemins_fer_secondaires", "crfm_mayotte", "crfom",
         "fonctionnaires_algerie_maroc_tunisie", "ortf", "regies_ferroviaires_outre_mer",
         "chemin_fer_franco_ethiopien", "crcgmf", "sudac", "cantonniers_etat",
-        "caisses_locales_alsace_moselle", "elus_locaux_avant_1992", "entrepreneurs_batiment",
+        "caisses_locales_alsace_moselle", "elus_locaux_avant_1992",
         # Le 25 décembre 2026 : trois que deux fiches réunissaient, et le régime
         # rural de Polynésie, fermé en 1995.
         "chemins_fer_afrique_nord", "transports_urbains_afrique_nord", "prefecture_haut_rhin",
         "polynesie_milieu_rural",
         # Le même jour, des caisses d'entreprise ou de métier, au-dessus de la
         # complémentaire : elles ont fermé, et versent encore.
-        "caisses_entreprise_fermees", "orpesc"},
+        "caisses_entreprise_fermees", "orpesc",
+        # Le même jour encore : l'électricité et le gaz d'Afrique du Nord entrent,
+        # les entrepreneurs du bâtiment sortent, leurs points devenus ceux du RCI.
+        "electricite_gaz_afrique_nord"},
     # Une affiliation : la pension vient d'un autre régime.
     "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
                "parlement_europeen"},
@@ -1638,14 +1641,14 @@ SPECIAUX_SANS_CHIFFRE = (
     "ports_autonomes_titulaires", "chemins_fer_secondaires", "ortf", "crcgmf",
     "sudac", "cese_membres", "elus_locaux_avant_1992", "elus_pacifique",
     "assemblee_union_francaise", "sapeurs_pompiers_volontaires",
-    # Le 25 décembre 2026. Des deux derniers, le budget de l'État ne publie que
-    # des prévisions, 2 554 et 50 pensionnés pour 2023 ; la fiche les dit telles.
+    # Le 25 décembre 2026. Des chemins de fer et des transports d'Afrique du Nord,
+    # le budget de l'État ne publie que des prévisions, 2 554 et 50 pensionnés pour
+    # 2023, que la fiche dit telles ; de l'électricité et du gaz, que des euros.
     "journaux_officiels", "pilotes_maritimes", "chemins_fer_afrique_nord",
-    "transports_urbains_afrique_nord")
+    "transports_urbains_afrique_nord", "electricite_gaz_afrique_nord")
 
 NON_SALARIES_SANS_CHIFFRE = (
-    "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973",
-    "entrepreneurs_batiment")
+    "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973")
 
 
 def test_le_personnel_de_la_canssm_est_compte_par_la_caisse_des_depots(caisses):

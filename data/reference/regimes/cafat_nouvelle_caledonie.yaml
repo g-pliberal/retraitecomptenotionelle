@@ -33,6 +33,9 @@ inventaire:
     - {reference: "Chambre territoriale des comptes de Nouvelle-Calédonie, rapport d'observations définitives « CAFAT, exercices 2020 et suivants », délibéré le 30 juin 2022, p. 62 et 63 et annexe 7 (p. 102) : la valeur du point, la valeur de référence et le taux de rendement de 2015 à 2021 ; CAFAT, fiches « Les paramètres », janvier 2017 à octobre 2026 ; conseil économique et social de Nouvelle-Calédonie, avis n° 12/2008 du 17 octobre 2008, p. 4 : le rendement de 2001, 2007 et 2008", id: null}
     - {reference: "fiche du CLEISS, retraite complémentaire : « tous les salariés [...] soumis à titre obligatoire au régime d'assurance vieillesse de base géré par la CAFAT relèvent obligatoirement des régimes Agirc-Arrco » (accord collectif, hors JORF)", id: null}
     - {reference: "accord interprofessionnel territorial du 29 août 1994 pour la généralisation des régimes de retraite complémentaire ARRCO et AGIRC en Nouvelle-Calédonie, étendu par arrêté n° 1745-T du 25 avril 1995 (JONC n° 7063 du 2 mai 1995), avenants des 24 août et 12 décembre 1995 (direction du travail de Nouvelle-Calédonie, hors JORF)", id: null}
+    - {reference: "CAFAT, rapport d'activité 2025 : le régime de retraite est en déficit chaque année depuis 2018 (hors JORF)", id: null}
+    - {reference: "gouvernement de la Nouvelle-Calédonie, page « Retraite » (gouv.nc/retraite, lue le 25 décembre 2026) : 2,9 milliards de francs de cotisations par mois en 2025, 3,8 milliards de pensions ; « Les réserves financières du régime ont été épuisées en mai 2026. Le versement des pensions est depuis assuré grâce au soutien financier de l'État » (hors JORF)", id: null, fiche: "gouvernement de la Nouvelle-Calédonie, page « Retraite » : les réserves épuisées, l'aide de l'État"}
+    - {reference: "loi du pays portant diverses mesures structurelles en faveur du redressement de la branche assurance vieillesse et veuvage, adoptée par le congrès le 22 décembre 2026, non promulguée au 25 décembre (hors JORF) : deux tranches de cotisation, la seconde sans plafond ; une retraite par capitalisation en plus, obligatoire, sauf pour qui a plus de quarante-cinq ans quand sa délibération entre en vigueur, qui n'y a pas droit ; une contribution provisoire sur les pensions ; en vigueur le 1er juillet 2027 (article 5)", id: null}
   manque: >-
     Le rendement est celui que la caisse fixe chaque année, de 12,45 % en
     2001 à 10,35 % de 2008 à 2015, puis 9 % en 2026 (2 845,44 FCFP de
@@ -418,7 +421,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "4437b047624f"}
+  relue: {le: 2026-12-25, regle: "4437b047624f"}
   ident: cafat_nouvelle_caledonie
   rang: 410
   famille: outre_mer
@@ -431,13 +434,15 @@ caisse:
     Pension = points × valeur du point ; le taux plein demande {regle.liquidation.1.age_taux_plein} ans et
     trente-sept années d'activité en 2026.
   argent: >-
-    Les cotisations des salariés et des employeurs ; le régime est en déficit
-    chaque année depuis 2018 et puise dans ses réserves (rapport d'activité
-    2025 de la CAFAT).
+    Les cotisations des salariés et des employeurs, qui ne suffisent plus depuis
+    2018. En 2025, il en rentrait 2,9 milliards de francs Pacifique par mois, pour
+    3,8 milliards de pensions. Les réserves sont épuisées depuis mai 2026 : l'État
+    aide la caisse à payer.
   decide: >-
     Le congrès de la Nouvelle-Calédonie, par délibération ; le conseil
     d'administration de la CAFAT fixe chaque année la valeur du point, son
-    prix et le rendement.
+    prix et le rendement. Le congrès a voté le 22 décembre 2026 une réforme pour
+    juillet 2027, qui n'est pas encore promulguée.
   fait: >-
     Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee},
     {cotisants} fin {annee}, quand ses pensionnés montent.

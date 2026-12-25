@@ -47,9 +47,11 @@ versions:
     liquidation.date_effet: [null, 2009-03-01]
   contenu:
     droit: >-
-      non lu ; la borne basse ouverte ne sert qu'à couvrir toutes les dates, le régime
-      couvrant les salariés depuis 1975 à l'inventaire, quand la caisse locale « a été
-      créée le 4 août 1977 » (IEOM, rapport annuel 2004, p. 64)
+      non lu ; la borne basse ouverte ne sert qu'à couvrir toutes les dates : la caisse
+      locale existe « depuis le 1er janvier 1978 » (IEOM, rapport annuel économique 2022,
+      p. 108, et CPSWF, page « Informations », lus en extrait). Sa création est du
+      « 4 août 1977 » pour le rapport de 2004 (p. 64), d'un « arrêté du 21 décembre
+      1977 » pour celui de 2022 : l'écart n'est pas expliqué, et ne touche pas 1978
     cotisations: >-
       « les cotisations patronales et salariales, qui s'élèvent respectivement à 6% et
       3% des salaires bruts » (IEOM, rapport annuel 2004, p. 64 ; redit pour 2008 au
@@ -131,12 +133,11 @@ approximations:
   ecart: >-
     La fiche de régime prête à la caisse locale le barème et l'âge de 2009, quand elle
     servait 3,2 % par année du salaire moyen des quatre dernières années, 2 % par année
-    au-delà de quinze et 65 % au plus, dès 55 ans avec quinze annuités ; elle la fait
-    naître en 1975, non en 1977, et prolonge jusque-là le taux de 9 % lu en 2004 et en
-    2008.
+    au-delà de quinze et 65 % au plus, dès 55 ans avec quinze annuités ; elle prolonge
+    jusqu'en 1978 le taux de 9 % lu en 2004 et en 2008.
   effet: >-
-    non mesuré ; les pensions liquidées avant mars 2009, et les années 1975 et 1976,
-    comptées à une caisse qui n'existait pas encore
+    non mesuré ; les pensions liquidées avant mars 2009, et les services d'avant 1978,
+    si la caisse locale en reconnaissait
 - version: [deliberation_de_2009, deliberation_de_2015]
   ecart: >-
     La fiche de régime écrit 58,5 % pour trente années, proratisé, et les dix
@@ -147,9 +148,12 @@ approximations:
     non mesuré ; les carrières de plus de trente ans, dont la pension simulée est trop
     basse, et les départs avant 60 ans
 sources:
-  lu_le: 2026-11-02
+  lu_le: 2026-12-25
   prochaine_relecture: 2027-05-02
   a_relire:
+  - >-
+    Relire à la source, quand les sites de l'IEOM et de la CPSWF répondent, la naissance
+    de la caisse locale au 1er janvier 1978, et ce qu'elle a reconnu des services d'avant.
   - >-
     Lire au Journal officiel de Wallis-et-Futuna, quand le site de l'administration
     supérieure sera joignable, le statut de la CPSWF, les délibérations n° 20 bis/AT/2009
@@ -171,6 +175,13 @@ sources:
       2010 à 2022 et le rapport d'information n° 2667 de l'Assemblée nationale, lus
       pour la note du 2 novembre 2026 de l'action 145
     date: 2026-11-02
+  - type: autre
+    reference: >-
+      IEOM, rapport annuel économique 2022, p. 108, et CPSWF, page « Informations »
+      (https://www.cpswf.wf/portail/index.php/informations/) : la naissance de la caisse
+      locale au 1er janvier 1978, lue aux extraits d'un moteur de recherche, les deux
+      sites coupant la connexion
+    date: 2026-12-25
 reformes: []
 code:
   moteur: >-
@@ -200,6 +211,10 @@ historique:
   bouge pas. Le compte notionnel, qui ne reçoit par défaut que la part du salarié,
   ne change pas depuis 2009 et reçoit 3 % au lieu de 3,70 % avant ; sous la part
   totale, il reçoit de 22 % (depuis 2020) à 47 % (avant 2009) de moins.
+- >-
+  2026-12-25 — le régime et le statut commencent en 1978, non en 1975 : trois années
+  cotisées à une caisse qui n'existait pas disparaissent des carrières les plus
+  anciennes (action 193).
 effet: >-
   Les salariés de Wallis-et-Futuna : leur pension est simulée à 60 ans au barème jusqu'à
   trente ans, et leur cotisation au taux de la retraite ; avant 2009, au barème de 2009

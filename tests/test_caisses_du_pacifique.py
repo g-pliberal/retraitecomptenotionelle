@@ -33,6 +33,7 @@ import csv
 import pytest
 
 from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.donnees.affiliations import Affiliations
 from retraite_notionnelle.donnees.chargement import Fiabilite
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 
@@ -223,6 +224,19 @@ def test_les_taux_que_lisent_l_ieom_et_la_cour_des_comptes_sont_ceux_de_la_fiche
         assert periode.taux_cotisation_retraite == pytest.approx(taux, abs=1e-9), annee
         if salarie is not None:
             assert periode.taux_cotisation_salarie == pytest.approx(salarie, abs=1e-5), annee
+
+
+def test_la_caisse_de_wallis_et_futuna_nait_en_1978(catalogue):
+    """« Caisse Locale de Retraite (C.L.R.) depuis le 1er janvier 1978, créée par
+    arrêté du 21 décembre 1977 » (IEOM, rapport annuel économique 2022, p. 108) ; « La
+    Caisse Locale de Retraites existe depuis 1er janvier 1978 » (CPSWF, page
+    « Informations »). La fiche et le statut y faisaient cotiser dès 1975."""
+    regime = catalogue[WALLIS]
+    assert regime.creation == 1978
+    affiliations = Affiliations(RACINE_DONNEES)
+    assert affiliations.ouverture("salarie_wallis_et_futuna") == 1978
+    for annee, regimes in ((1977, ()), (1978, (WALLIS,))):
+        assert affiliations.regimes("salarie_wallis_et_futuna", annee) == regimes, annee
 
 
 def test_avant_2009_la_caisse_locale_cotisait_neuf_pour_cent(catalogue):

@@ -6,7 +6,7 @@ famille: base_prive
 etage: base
 source_id: sites_institutionnels
 fiabilite: estimee
-creation: 1975
+creation: 1978
 fermeture: null
 extinction: null
 succede_a: []
@@ -29,6 +29,7 @@ inventaire:
   textes:
     - {reference: "Caisse des prestations sociales des îles Wallis et Futuna, pages « Retraites » et « Les taux de cotisation » (délibérations de l'assemblée territoriale, hors JORF)", id: null, fiche: "Caisse des prestations sociales de Wallis et Futuna : les délibérations de l'assemblée territoriale, hors JORF"}
     - {reference: "Cour des comptes, observations définitives S2022-2223, « Le territoire des îles Wallis et Futuna, exercices 2016-2021 », délibéré le 14 décembre 2022, p. 33 : la retraite à 21 % des salaires, deux tiers à l'employeur, et les prestations familiales à 6 % de l'employeur ; IEOM, rapports annuels économiques de Wallis-et-Futuna, 2004 à 2022 : le taux de chaque année, et la caisse locale de retraites d'avant 2009", id: null}
+    - {reference: "IEOM, rapport annuel économique 2022, p. 108 : « Caisse Locale de Retraite (C.L.R.) depuis le 1er janvier 1978, créée par arrêté du 21 décembre 1977 » ; CPSWF, page « Informations » : « La Caisse Locale de Retraites existe depuis 1er janvier 1978 » (lus le 25 décembre 2026 aux extraits d'un moteur de recherche, les deux sites ne répondant pas)", id: null}
     - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396, fiche: true}
 
   manque: >-
@@ -40,15 +41,15 @@ inventaire:
     retraite seule, 11,1 % en 2009 montant à 21 % en 2020, un tiers au
     salarié, et 9 % avant 2009 ; la caisse publie le total de ses
     cotisations, prestations familiales comprises, 17,10 % puis 27 %
-    (Cour des comptes, 2022 ; IEOM). Lus, non portés : le barème de la
+    (Cour des comptes, 2022 ; IEOM). Lu, non porté : le barème de la
     caisse locale d'avant 2009, à 55 ans sur les quatre dernières
-    années, et sa création en 1977 (IEOM, rapport 2004). Non lus : le
-    plafond, la date d'effet de la réforme de 2015, la réforme en
-    préparation (65 ans).
+    années (IEOM, rapport 2004). Non lus : le plafond, ce que la caisse
+    locale reconnaissait des services d'avant 1978, la date d'effet de la
+    réforme de 2015, la réforme en préparation (65 ans).
 structure:
   type_calcul: annuites
 liquidation:
-  - du: 1975-01-01
+  - du: 1978-01-01
     age_ouverture: 60
     age_taux_plein: 60
     duree_requise_trimestres: 120
@@ -72,17 +73,20 @@ liquidation:
       aucune décote lue. Les quinze meilleures années sont écrites comme
       les dix du catalogue. Pas de plafond publié : assiette déplafonnée.
       AVANT 2009 : la caisse locale de retraites, « créée le 4 août 1977 »
-      et absorbée par la CPSWF en 2012 : « les cotisations patronales et
+      (IEOM, rapport annuel 2004, p. 64) ou « par arrêté du 21 décembre
+      1977 » (IEOM, rapport 2022, p. 108, lu en extrait), et qui existe
+      « depuis le 1er janvier 1978 » (même extrait) ; absorbée par la CPSWF
+      en 2012 : « les cotisations patronales et
       salariales, qui s'élèvent respectivement à 6% et 3% des salaires
       bruts » (IEOM, rapport annuel 2004, p. 64 ; rapport 2008, p. 85),
       soit 9 %, un tiers au salarié, lus en 2004 et en 2008 et prolongés
-      jusqu'en 1975. Son barème, lu au même rapport — 3,2 % par année du
+      jusqu'en 1978. Son barème, lu au même rapport — 3,2 % par année du
       salaire moyen des quatre dernières années, 2 % par année au-delà de
       quinze, 65 % au plus, à 55 ans avec quinze annuités (p. 64 et 65)
       —, n'est pas porté : celui de 2009 est projeté en arrière, niveau
-      `estimee`, et la création reste à 1975.
+      `estimee`.
 cotisation:
-  - du: 1975-01-01
+  - du: 1978-01-01
     au: 2009-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.0900
@@ -389,7 +393,7 @@ cotisation:
       cotisations employeurs de 6 % » (Cour des comptes, même page).
       Dernier taux, reconduit.
 caisse:
-  relue: {le: 2026-12-23, regle: "e787934feff7"}
+  relue: {le: 2026-12-25, regle: "d7ec69b82f12"}
   ident: wallis_et_futuna
   rang: 460
   famille: outre_mer

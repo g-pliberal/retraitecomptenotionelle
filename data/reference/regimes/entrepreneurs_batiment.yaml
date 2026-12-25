@@ -1,16 +1,16 @@
 code: entrepreneurs_batiment
 nom: >-
   Régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment et
-  des travaux publics (CNRE-BTP, puis Organic, RSI et RCI)
+  des travaux publics (CNRE-BTP, puis Organic et RSI)
 famille: non_salarie
 etage: complementaire
 source_id: legifrance_textes
 fiabilite: estimee
 creation: 1950
 fermeture: 1998
-extinction: null        # des pensions servies, financées par le RCI depuis le 25 décembre 2016 (L. 635-1)
+extinction: 2023        # le 1er janvier, ses points sont devenus ceux du RCI (Assurance retraite, 1er décembre 2022)
 succede_a: []
-integre_dans: null
+integre_dans: rci
 population: >-
   Les entrepreneurs du bâtiment et des travaux publics employeurs de
   personnel, affiliés avant sa fermeture en 1998.
@@ -19,17 +19,22 @@ notes: >-
   l'organisation autonome de l'industrie et du commerce, employeurs de
   personnel : une cotisation de base sur les salaires qu'ils versaient, des
   classes facultatives, une pension en points à 65 ans, réversible à 60 % à 60
-  ans. Fermé le 25 mars 1998 ; ses pensions sont servies jusqu'à extinction.
+  ans. Fermé le 25 mars 1998, payé par la complémentaire des indépendants (RCI)
+  depuis le 25 décembre 2016. Le 1er janvier 2023, ses points sont devenus ceux
+  du RCI, sans incidence, écrit l'Assurance retraite, sur le montant des retraites
+  à venir : il n'a donc plus de fiche. Il avait encore 3 355 retraités de droit
+  propre fin 2022 (Conseil d'orientation des retraites). Aucun texte ne dit cette
+  conversion au Journal officiel, où le décret de 1950 reste en vigueur.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 62              # libre, entre les conjoints (60) et le RCI (70)
-  gestionnaire: cpsti   # celui du RCI, qui finance les pensions depuis le 25 décembre 2016 (L. 635-1) ; l'Organic les a servies de 1998 à 2005 — une lecture, à confirmer
+  gestionnaire: cpsti   # le dernier, celui du RCI ; l'Organic a servi les pensions de 1998 à 2005, l'Assurance retraite depuis 2020
   nom: Régime complémentaire des entrepreneurs du bâtiment et des travaux publics (1950-1998)
   couverture: a_modeliser
   statuts: [commercant]
   textes:
-    - {reference: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950 (JO du 15 janvier 1950)", id: JORFTEXT000000669397, fiche: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950"}
+    - {reference: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60 du 11 janvier 1950 (JO du 15 janvier 1950)", id: JORFTEXT000000669397}
     - {reference: "décret n° 52-1026 du 1er septembre 1952 (JO du 6 septembre 1952) : la cotisation minimum, les assujettis réunis, la caisse des travaux publics", id: JORFTEXT000000686702}
     - {reference: "décret n° 58-1046 du 30 octobre 1958 (JO du 5 novembre 1958) : 1 % de cotisation complémentaire, de 135 à 1 800 points par an", id: JORFTEXT000000669731}
     - {reference: "décret n° 63-144 du 18 février 1963 (JO du 22 février 1963) : six classes, la cotisation de base", id: JORFTEXT000000704377}
@@ -40,6 +45,8 @@ inventaire:
     - {reference: "décret n° 98-208, analyse du JORF : cotisation de base de 1,2 % des salaires versés au personnel, cinq classes facultatives, pension à 65 ans, réversible à 60 ans au taux de 60 %, déficit couvert par la contribution sociale de solidarité", id: JORFTEXT000000388116}
     - {reference: "règlement de la caisse approuvé par l'arrêté du 15 janvier 1999 (Bulletin officiel), modifié en 2001, 2006 et 2013 (article 15 : valeur du point)", id: JORFTEXT000000561630}
     - {reference: "code de la sécurité sociale, L. 635-1 (loi n° 2016-1827, article 34) : le RCI finance les pensions depuis le 25 décembre 2016", id: LEGIARTI000033728448}
+    - {reference: "Assurance retraite, « Votre retraite complémentaire des entrepreneurs des bâtiments et travaux publics (RCE-BTP) », 1er décembre 2022 : « Au 1er janvier 2023, vous relevez désormais du Régime Complémentaire des Indépendants (RCI) » ; « Ces points RCE sont convertis automatiquement en points RCI, sans incidence sur le montant de votre future retraite complémentaire » (hors JORF)", id: null}
+    - {reference: "Conseil d'orientation des retraites, fiche du régime complémentaire des indépendants, juillet 2024 : droits « migrés et convertis en points RCI » depuis le 1er janvier 2023 ; 3 355 retraités de droit propre au 31 décembre 2022 (hors JORF)", id: null}
   manque: >-
     Rien n'est porté. La cotisation est assise sur les salaires que
     l'entrepreneur déclarait aux caisses de congés payés pour son personnel :
@@ -51,27 +58,3 @@ inventaire:
     statutaire), le taux de la cotisation de valorisation et la valeur de
     service du point ne sont pas au JO : règlements statutaires de la caisse,
     celui de 1999 au Bulletin officiel.
-caisse:
-  relue: {le: 2026-12-23, regle: "bdcab32ec214"}
-  ident: entrepreneurs_batiment
-  rang: 503
-  famille: independant
-  role: ferme
-  court: Entrepreneurs du bâtiment
-  nom: La complémentaire des entrepreneurs du bâtiment et des travaux publics
-  mode: points
-  droits: >-
-    Des points, sur une cotisation assise sur les salaires qu'ils versaient,
-    et des classes facultatives.
-  calcul: Pension = points × valeur du point, à 65 ans ; réversion à 60 %.
-  argent: Fermé en 1998, il sert ses pensions jusqu'à extinction.
-  effectifs_manquent: >-
-    Source cherchée : ses pensionnés, que le CPSTI compte avec ceux de la
-    complémentaire des indépendants.
-  decide: >-
-    Le conseil de la protection sociale des travailleurs indépendants
-    (CPSTI).
-  fait: Fermé le 25 mars 1998, il ne sert plus que des pensions acquises.
-  simulateur: >-
-    La cotisation dépendait des salaires versés par l'entrepreneur, que le
-    simulateur ne demande pas.

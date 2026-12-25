@@ -4,7 +4,7 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 133 : 35 modélisés, 54 partiels, 32 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 134 : 35 modélisés, 54 partiels, 33 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 
@@ -253,7 +253,7 @@ Et 46 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `crfom_regime_du_decret_1950` | pas_encore_modelisee | Les fonctionnaires des anciens cadres de la France d'outre-mer encore en activité en 1976, nés pour la plupart de 1915 à 1945 : le modèle s… |
 | `cultes_alsace_moselle_services` | pas_encore_modelisee | Le taux de la pension de chaque ministre des cultes d'Alsace-Moselle : chaque année entière de service en plus ajoute 1/60 de ses émolument… |
 | `elus_nouvelle_caledonie_cafat` | pas_encore_modelisee | Les élus calédoniens qui n'ont pas d'autre activité : le modèle ne simule pas leurs mandats, quand ils valent des points de la CAFAT depuis… |
-| `entrepreneurs_du_batiment_complementaire` | pas_encore_modelisee | Les entrepreneurs du bâtiment affiliés avant 1998 et leurs conjoints survivants : une pension complémentaire en points, que le modèle ne se… |
+| `entrepreneurs_du_batiment_complementaire` | pas_encore_modelisee | Les entrepreneurs du bâtiment affiliés avant 1998 et leurs conjoints survivants : une pension complémentaire en points, versée depuis 2023… |
 | `inaptitude_invalidite_penibilite_amiante` | pas_encore_modelisee | Assurés concernés déclarés non ouverts ou décotés à tort. |
 | `maintiens_en_fonctions_de_certains_corps` | pas_encore_modelisee | Les membres de ces corps, que le simulateur ne distingue pas : il les simule comme tout fonctionnaire de l'État, sans limite d'âge. |
 | `majoration_duree_elus_locaux` | pas_encore_modelisee | Les anciens et actuels élus exécutifs locaux — maires, adjoints, présidents et vice-présidents de départements, de régions et d'intercommun… |
@@ -623,7 +623,7 @@ Et 46 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 - **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 395 à examiner, et 9 020 sans statut, que le cliquet tient à 9 020 au plus. Les textes qui en ont le plus : `css` 4 623, `decret_46_2769` 938, `rural` 830, `cpcmr` 543, `decret_90_1215` 313 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
-- **Les régimes hors champ** : 32, chacun avec sa raison dans l'inventaire.
+- **Les régimes hors champ** : 33, chacun avec sa raison dans l'inventaire.
 
 ## 4. Ce que ce tableau ne sait pas encore dire
 

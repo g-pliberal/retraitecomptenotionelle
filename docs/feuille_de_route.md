@@ -24,7 +24,7 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->133<!--/--> lignes d'inventaire,
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->134<!--/--> lignes d'inventaire,
 <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->54<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
 `limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->9<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
@@ -8478,14 +8478,15 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 **Reprise, au 25 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 104 fiches, écrites dans le bloc `caisse` de chaque régime :
 67 régimes en cours, 21 fermés et 16 fiches annexes, selon leur `role`. Toutes
-les pages du site donnent ce même compte de 67. Les caisses de retraite
-supplémentaire, d'un métier ou d'une entreprise, viennent d'y entrer ; les noms
-encore en doute sont dans `docs/regimes.md`. Lire `docs/definitions.md` avant
-d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : compléter les séries des
-fiches à une seule année ; ajouter la pension moyenne ; obtenir le règlement de la
-caisse des sénateurs, dont la pension est estimée ; relire, sur les sites de la
-Caisse des dépôts et de la CNRACL, la fiche des cantonniers et les deux doctrines
-que nomme la note des emplois classés. Notes :
+les pages donnent ce compte de 67. Le propriétaire fait chercher la même liste par
+d'autres IA : celle de Mistral est confrontée, d'autres suivront. Lire
+`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans l'ordre :
+porter la réforme calédonienne votée le 22 décembre, une fois promulguée ; compléter
+les séries des fiches à une seule année ; ajouter la pension moyenne ; obtenir le
+règlement de la caisse des sénateurs, dont la pension est estimée ; relire, sur les
+sites de la Caisse des dépôts et de la CNRACL, la fiche des cantonniers et les deux
+doctrines que nomme la note des emplois classés. Notes :
+`193/2026-12-25-les-recherches-d-une-autre-ia.md`,
 `193/2026-12-25-les-caisses-de-retraite-supplementaire.md`,
 `193/2026-12-25-les-assurances-et-cinq-listes.md`,
 `193/2026-12-25-un-seul-compte-de-regimes.md`,

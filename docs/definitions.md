@@ -223,6 +223,7 @@ démographique ou financier.
 | 1er juillet 2017 | une seule pension pour les régimes alignés, pour les assurés nés depuis 1953 | moins de nouvelles pensions à compter |
 | 1er janvier 2019 | l'Agirc et l'Arrco fusionnent | un cadre comptait dans les deux |
 | 1er janvier 2020 | les indépendants entrent au régime général ; la SNCF ferme aux nouveaux | la Cnav change de code à la DREES |
+| 1er janvier 2023 | les points des entrepreneurs du bâtiment, régime fermé en 1998, deviennent des points du RCI | quelques milliers de retraités de plus au RCI |
 | 1er septembre 2023 | ferment aux nouveaux : RATP, industries électriques et gazières, clercs de notaires, Banque de France, CESE | les nouveaux cotisent au régime général et à une complémentaire |
 | 1er janvier 2025 | la Cnav équilibre les régimes de la SNCF, de la RATP, des mines et de l'ex-SEITA, et l'État la rembourse | la subvention de l'État à ces régimes tombe à zéro |
 | 1er janvier 2026 | le Fonds de solidarité vieillesse passe à la branche vieillesse | les comptes de la Cnav changent de contenu |
