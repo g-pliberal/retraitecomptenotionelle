@@ -4,7 +4,7 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 121 : 35 modélisés, 54 partiels, 22 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 127 : 35 modélisés, 54 partiels, 26 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 
@@ -135,10 +135,10 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 767 |
+| rattachées à une version | 2 768 |
 | sans effet | 217 |
 | à rattacher | 621 |
-| à examiner | 6 396 |
+| à examiner | 6 395 |
 | sans statut | 9 020 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 33 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
@@ -620,10 +620,10 @@ Et 46 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 396 à examiner, et 9 020 sans statut, que le cliquet tient à 9 020 au plus. Les textes qui en ont le plus : `css` 4 623, `decret_46_2769` 938, `rural` 830, `cpcmr` 543, `decret_90_1215` 313 (`python scripts/textes.py`).
+- **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 395 à examiner, et 9 020 sans statut, que le cliquet tient à 9 020 au plus. Les textes qui en ont le plus : `css` 4 623, `decret_46_2769` 938, `rural` 830, `cpcmr` 543, `decret_90_1215` 313 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
-- **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.
+- **Les régimes hors champ** : 26, chacun avec sa raison dans l'inventaire.
 
 ## 4. Ce que ce tableau ne sait pas encore dire
 
