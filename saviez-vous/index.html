@@ -779,7 +779,7 @@ table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
                  font-weight: 700; }
 .fiche .etiquette { font-size: 0.85rem; color: var(--texte-doux); }
 .points { display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
           gap: 1.5rem; margin: 2rem 0; }
 .points .point {
   background: var(--fond-carte); border: 1px solid var(--trait);
@@ -980,9 +980,10 @@ section.cle > .partage { max-width: none; border-top: 1px solid var(--trait); }
 .carte-partage {
   aspect-ratio: 1200 / 675; box-sizing: border-box;
   background: var(--fond); color: var(--texte); padding: 4.667cqw;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column;
   font-family: "Public Sans", system-ui, sans-serif;
 }
+.carte-partage > div:not(.pied) { margin: auto 0; }
 .carte-partage.claire { background: var(--creme); color: var(--sur-creme); }
 .carte-partage .surtitre {
   margin: 0; font-family: inherit; font-size: 13px; font-size: 2.167cqw; font-weight: 700;
@@ -1019,18 +1020,21 @@ section.cle > .partage { max-width: none; border-top: 1px solid var(--trait); }
 }
 .carte-partage.claire .pied .adresse { color: var(--sur-creme-doux); }
 .cartes { display: grid; gap: 2.25rem; margin-top: 1.75rem;
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr)); }
 .cartes > figure { margin: 0; min-width: 0; }
 .cartes > figure > figcaption {
   margin: 0 0 0.6rem; font-size: 0.875rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--texte-tres-doux);
 }
-.theme { margin-top: 0; }
+.theme { margin-top: 0; container-type: inline-size; }
 .theme > .cartes { margin-top: 0; }
 .theme .intro { align-self: center; max-width: 30rem; }
 .theme .intro > h2 { margin: 0 0 1rem; }
 .theme .intro > .chapeau { margin: 0; }
+@container (min-width: 58.25rem) {
+  .theme > .cartes { grid-auto-rows: minmax(30.5rem, auto); }
+}
 .carte-partage.claire .chiffre { color: var(--sur-creme-accent); }
 .carte-partage.long .chiffre { font-size: 56px; font-size: 9.333cqw; }
 .cartes > figure > details.source { margin-top: 0.25rem; }

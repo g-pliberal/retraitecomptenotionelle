@@ -820,7 +820,7 @@ table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
 .fiche .precision { font-size: 0.85rem; color: var(--texte-doux); margin-top: 0.3rem; }
 .fiches.reperes {
   gap: 1rem; margin: 2rem 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(max(13.75rem, 30%), 100%), 1fr));
 }
 .fiches.reperes .fiche {
   background: var(--fond-carte); border: 1px solid var(--trait);
@@ -850,7 +850,7 @@ table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
 }
 .fiches.reperes .fiche .precision { margin-top: 0.25rem; }
 .points { display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
           gap: 1.5rem; margin: 2rem 0; }
 .points .point {
   background: var(--fond-carte); border: 1px solid var(--trait);
@@ -1059,9 +1059,10 @@ ul.serree li { margin: 0.25rem 0; }
 .carte-partage {
   aspect-ratio: 1200 / 675; box-sizing: border-box;
   background: var(--fond); color: var(--texte); padding: 4.667cqw;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column;
   font-family: "Public Sans", system-ui, sans-serif;
 }
+.carte-partage > div:not(.pied) { margin: auto 0; }
 .carte-partage .surtitre {
   margin: 0; font-family: inherit; font-size: 13px; font-size: 2.167cqw; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--or-texte);

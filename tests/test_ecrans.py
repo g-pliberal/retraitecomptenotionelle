@@ -25,6 +25,7 @@ import hashlib
 import http.server
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -32,6 +33,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -107,6 +109,16 @@ def navigateur() -> str | None:
 class _Silencieux(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+    def copyfile(self, source, outputfile):
+        """Le fichier d'un trait, ou en deux temps quand l'adresse porte
+        ``?coupe=<octets>`` : le navigateur peint le début avant que la suite
+        n'arrive, comme sur une ligne lente ou une machine chargée."""
+        coupe = parse_qs(urlsplit(self.path).query).get("coupe")
+        if coupe:
+            outputfile.write(source.read(int(coupe[0])))
+            time.sleep(0.4)
+        super().copyfile(source, outputfile)
 
 
 def mesures() -> tuple:
@@ -327,6 +339,40 @@ def test_aucune_page_ne_se_decale_en_se_chargeant():
                            for d in c["decalages"])
               for c in chargements() if c["cls"] > CLS_MAXIMAL]
     assert not fautes, f"{len(fautes)} chargements décalent :\n" + "\n".join(fautes)
+
+
+#: Où couper chaque page qui s'ouvre sur une grille : avant la case qui achève
+#: sa première rangée au large, la deuxième ou la troisième — la première carte
+#: sur « Le saviez-vous ? », où le titre du thème commence la rangée —, puis au
+#: milieu de cette carte-là.
+COUPES = [
+    ("cout/", '<div class="fiche">', 3), ("risque/", '<div class="fiche">', 3),
+    ("cas-types/", '<div class="fiche">', 3), ("avantages/", '<div class="fiche">', 3),
+    ("methode/", '<div class="point">', 3), ("partager/", '<figure class="carte">', 2),
+    ("saviez-vous/", '<figure class="carte">', 1), ("saviez-vous/", '<div class="phrase">', 1),
+]
+
+
+def test_ce_qui_est_peint_garde_sa_place_quand_la_suite_de_la_page_arrive():
+    """Une case prend sa place d'emblée, que les suivantes soient là ou non.
+
+    Le 25 décembre 2026, la suite de GitHub comptait à la page Partager un CLS
+    de 0,090, une fois sur des dizaines, et la mise en ligne attendait : la
+    première carte se peignait seule, sur toute la largeur, puis se réduisait
+    de moitié à l'arrivée de la deuxième. Chaque page arrive ici en deux temps,
+    comme sur une ligne lente ou une machine chargée.
+    """
+    routes = []
+    for page, marque, rang in COUPES:
+        html = (RACINE / page / "index.html").read_bytes()
+        coupe = [trouve.start() for trouve in re.finditer(marque.encode(), html)][rang - 1]
+        routes.append(f"{page}?coupe={coupe}")
+    [rendu] = jouer_ensemble(
+        {"chargements": [{"largeur": 1440, "hauteur": 900}], "routes": routes})
+    fautes = [f"{c['route']} : CLS {c['cls']:.3f} — "
+              + " ; ".join(", ".join(d["sources"]) for d in c["decalages"])
+              for c in rendu["chargements"] if c["cls"] > CLS_MAXIMAL]
+    assert not fautes, f"{len(fautes)} pages bougent :\n" + "\n".join(fautes)
 
 
 #: La charte du Parti Libéral Français, celle de son site « Fonction publique :

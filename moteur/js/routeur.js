@@ -2988,8 +2988,8 @@ function dessinerCarteAPublier(affiche) {
   const adresse = blocDeCarte(dessin, affiche, ".pied .adresse", echelle, largeurTexte);
 
   // Le pied, d'abord : c'est lui qui borne la place du milieu. La carte est une
-  // boîte flexible en `space-between` — sur-titre en haut, pied en bas, le reste
-  // centré dans ce qui reste —, et l'image la reproduit telle quelle.
+  // colonne — sur-titre en haut, pied en bas, le reste centré dans ce qui
+  // reste —, et l'image la reproduit telle quelle.
   const stylePied = getComputedStyle(affiche.querySelector(".pied"));
   const hautPied = hauteur - marge
     - (parseFloat(stylePied.paddingTop) * echelle

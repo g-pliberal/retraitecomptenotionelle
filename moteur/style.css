@@ -1703,10 +1703,11 @@ table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
 
    Comme les engagements, la frise porte ses filets sur les cartes et coupe ce
    qui dépasse : un fond servant de trait laissait un rectangle vide dès que la
-   dernière rangée était incomplète. */
+   dernière rangée était incomplète. Trois par rangée au plus, d'où les 30 % :
+   chacune prend son tiers dès qu'elle arrive (voir `.cartes`). */
 .fiches.reperes {
   gap: 1rem; margin: 2rem 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(max(13.75rem, 30%), 100%), 1fr));
 }
 .fiches.reperes .fiche {
   background: var(--fond-carte); border: 1px solid var(--trait);
@@ -1742,7 +1743,7 @@ table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
 /* Quelques idées, une par bloc. Elles se lisent côte à côte, de même poids :
    c'est ce qui les distingue d'une liste, où la première l'emporte. */
 .points { display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
           gap: 1.5rem; margin: 2rem 0; }
 .points .point {
   background: var(--fond-carte); border: 1px solid var(--trait);
@@ -2243,9 +2244,12 @@ ul.serree li { margin: 0.25rem 0; }
 .carte-partage {
   aspect-ratio: 1200 / 675; box-sizing: border-box;
   background: var(--fond); color: var(--texte); padding: 4.667cqw;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column;
   font-family: "Public Sans", system-ui, sans-serif;
 }
+/* Le chiffre et sa phrase, à mi-hauteur entre le surtitre et le pied. Un
+   `space-between` les posait tout en bas tant que le pied n'était pas arrivé. */
+.carte-partage > div:not(.pied) { margin: auto 0; }
 .carte-partage.claire { background: var(--creme); color: var(--sur-creme); }
 .carte-partage .surtitre {
   margin: 0; font-family: inherit; font-size: 13px; font-size: 2.167cqw; font-weight: 700;
@@ -2306,9 +2310,12 @@ ul.serree li { margin: 0.25rem 0; }
    La place commence à 28 rem par carte, deux de front dès la tablette en
    largeur ; à 32 rem, elles allaient une par une à 1 024 points, sur toute la
    largeur. `min(100%, …)` borne la piste sur les écrans étroits, où une
-   largeur minimale plus large que la page déborderait. */
+   largeur minimale plus large que la page déborderait. `auto-fill`, et non
+   `auto-fit`, qui replie les colonnes vides : la première carte arrivée se
+   peignait sur toute la largeur, puis se réduisait de moitié à l'arrivée de la
+   deuxième. Il en va de même des autres grilles du haut d'une page. */
 .cartes { display: grid; gap: 2.25rem; margin-top: 1.75rem;
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr)); }
 .cartes > figure { margin: 0; min-width: 0; }
 /* La légende NOMME la carte, et se lit avant elle : c'est ce qui permet de
    choisir laquelle publier sans les regarder toutes. */
@@ -2324,13 +2331,20 @@ ul.serree li { margin: 0.25rem 0; }
    « 54, 60 ou 50 % » — prend la taille de celui du déficit. Sous la barre de
    partage, hors de l'image et replié, ce que dit le texte et le lien qui y
    mène : c'est lui qui répond à « d'où sortez-vous ça ? ». */
-.theme { margin-top: 0; }
+.theme { margin-top: 0; container-type: inline-size; }
 .theme > .cartes { margin-top: 0; }
 /* Le titre du thème occupe la première case de la grille, à côté de la
    première carte : sans lui, trois cartes deux par deux laissaient un trou. */
 .theme .intro { align-self: center; max-width: 30rem; }
 .theme .intro > h2 { margin: 0 0 1rem; }
 .theme .intro > .chapeau { margin: 0; }
+/* Deux cartes de front — 28 rem chacune, et leur écart —, une rangée prend
+   d'emblée la hauteur d'une carte, 31 rem au moins : le titre, centré dans une
+   rangée que la première carte n'avait pas encore ouverte, descendait de deux
+   cents points quand elle arrivait. */
+@container (min-width: 58.25rem) {
+  .theme > .cartes { grid-auto-rows: minmax(30.5rem, auto); }
+}
 .carte-partage.claire .chiffre { color: var(--sur-creme-accent); }
 .carte-partage.long .chiffre { font-size: 56px; font-size: 9.333cqw; }
 .cartes > figure > details.source { margin-top: 0.25rem; }
