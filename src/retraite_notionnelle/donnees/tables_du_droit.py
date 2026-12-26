@@ -875,7 +875,9 @@ class FichesDatees:
     ``ouvrir.ageTauxPlein`` lit à la même date (``pension_a_la_limite_d_age``),
     et les services qui ouvrent l'âge anticipé et l'âge minoré des emplois
     classés, que ``ouvrir.derogationActive`` lit à la même date
-    (``services_des_emplois_classes``).
+    (``services_des_emplois_classes``),
+    et les taux de complémentaire des maîtres du privé, que
+    ``Affiliations.tranches`` du portage lit à l'année de la ligne.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -940,7 +942,7 @@ class FichesDatees:
             "enfants_chemins_fer_secondaires", "revalorisation_chemins_fer_secondaires",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
             "carcdsf_minoration_age_seul", "ravgdt_rente_ou_capital",
-            "organic_conjoints_prestations")
+            "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

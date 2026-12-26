@@ -153,6 +153,12 @@ class Affiliations:
         de l'éducation). ``None`` pour tous les autres."""
         return self._profils[affiliation].get("meme_contrat_que")
 
+    def taux_propres(self, affiliation: str) -> str | None:
+        """La fiche des taux de cotisation propres à ce statut, que le portage
+        lit (``Affiliations.tranches``) ; ``None`` pour qui cotise à ceux des
+        fiches de ses régimes."""
+        return self._profils[affiliation].get("taux_propres")
+
     def statuts_du_contrat(self, affiliation: str) -> tuple[str, ...]:
         """Ce statut, et celui du même contrat (:meth:`meme_contrat_que`)."""
         autre = self.meme_contrat_que(affiliation)

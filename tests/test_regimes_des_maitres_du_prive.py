@@ -206,15 +206,18 @@ def test_la_pension_du_maitre_recrute_en_2017_est_celle_d_un_contractuel_public(
     assert additionnel == pytest.approx(0.08 * sum(public.values()), rel=1e-6)
 
 
-def test_la_pension_du_maitre_d_avant_2017_est_celle_d_un_cadre(s):
-    """Né en 1963, maître depuis ses vingt-quatre ans : les pensions du cadre du
-    privé au même salaire, garantie minimale de points comprise, et le régime
-    additionnel par-dessus."""
+def test_la_pension_du_maitre_d_avant_2017_vient_des_regimes_d_un_cadre(s):
+    """Né en 1963, maître depuis ses vingt-quatre ans : la pension du régime général du
+    cadre du privé au même salaire ; aux mêmes régimes complémentaires, plus de points, à
+    des taux plus hauts que les minimums de l'accord (décret n° 80-6, chiffrés dans
+    `test_taux_des_maitres_du_prive.py`) ; et le régime additionnel par-dessus."""
     maitre = _pensions(s, _carriere(s, [Metier(MAITRE, 24.0, 1.0)], 1963, 67.0))
     cadre = _pensions(s, _carriere(s, [Metier("salarie_prive_cadre", 24.0, 1.0)], 1963, 67.0))
     assert set(cadre) == {"regime_general", "arrco", "agirc", "agirc_arrco"}
     assert maitre.pop(ADDITIONNEL) > 0
-    assert maitre == pytest.approx(cadre)
+    assert set(maitre) == set(cadre)
+    assert maitre.pop("regime_general") == pytest.approx(cadre.pop("regime_general"))
+    assert all(maitre[code] > 1.1 * cadre[code] for code in cadre)
 
 
 def test_le_maitre_cadre_a_la_garantie_minimale_de_points(s):

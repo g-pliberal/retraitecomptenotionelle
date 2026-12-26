@@ -1298,7 +1298,12 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         forfaitairesSeuls.add(code);
         continue;
       }
-      for (const [tranche, periode] of regime.deLAnnee(ligne.annee).entries()) {
+      // Le taux propre du statut ne vaut que pour ce qu'il cotise : le chômage
+      // se valide aux taux obligatoires. Voir `Affiliations.tranches`.
+      const tranches = nature === null
+        ? moteur.affiliations.tranches(regime, ligne.annee, ligne.affiliation)
+        : regime.deLAnnee(ligne.annee);
+      for (const [tranche, periode] of tranches.entries()) {
         // L'ANNÉE DE CESSATION DUE ENTIÈRE : voir `partDeLExercice`.
         const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
         // LA DISPENSE DE DÉBUT D'EXERCICE : ni cotisation ni points, ou la

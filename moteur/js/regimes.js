@@ -3031,6 +3031,21 @@ export class PeriodeRegime {
   }
 
   /**
+   * Cette tranche au taux `contractuel`, appelé à `appel` : la cotisation et
+   * les points changent ensemble, le reste demeure.
+   */
+  auTaux(contractuel, appel, partSalariale) {
+    const propre = new PeriodeRegime({
+      ...this,
+      taux_cotisation_retraite: contractuel * appel,
+      part_salariale: partSalariale,
+      ...(this.taux_calcul_points ? { taux_calcul_points: contractuel } : {}),
+    });
+    Object.defineProperty(propre, "lignes", { value: this.lignes });
+    return propre;
+  }
+
+  /**
    * Les taux plafonné et déplafonné que verse le cotisant : les taux propres
    * d'un non-salarié quand la période en porte — l'artisan et le commerçant
    * au régime général depuis 2018, D. 633-3 —, ceux de la période sinon.
@@ -3282,6 +3297,13 @@ export class Regime {
   }
 }
 
+/** La dernière valeur d'une table du paquet `{année: [valeur, fiabilité]}` écrite à
+ * `annee` ou avant. */
+function enVigueurAnnuelle(table, annee) {
+  return enVigueur(Object.fromEntries(
+    Object.entries(table).map(([cle, [valeur]]) => [cle, valeur])), annee);
+}
+
 /** La dernière valeur d'un barème `{année: valeur}` écrite à `annee` ou avant. */
 function enVigueur(bareme, annee) {
   let retenue = null;
@@ -3503,6 +3525,10 @@ export class Affiliations {
     this._maintiens = new Map();
     this._classementsActifs = null;
     this._categoriesMilitaires = null;
+    // Les taux propres d'un statut, `tranches` : la fiche, et les taux d'appel.
+    this._fiches = new FichesDatees(paquet);
+    this._valeursPoint = paquet.valeurs_point ?? {};
+    this._tranchesPropres = new Map();
   }
 
   contient(code) {
@@ -3619,6 +3645,37 @@ export class Affiliations {
   statutsDuContrat(affiliation) {
     const autre = this._profil(affiliation).meme_contrat_que ?? null;
     return autre === null ? [affiliation] : [affiliation, autre];
+  }
+
+  /**
+   * Les tranches que ce statut cotise à `regime` cette année-là : celles de la
+   * fiche du régime (`Regime.deLAnnee`), au taux propre du statut quand il en a
+   * un. Le maître du privé sous contrat cotise au-dessus du minimum de l'Arrco
+   * et de l'Agirc (décret n° 80-6) : sa fiche, `taux_propres`, porte le taux
+   * CONTRACTUEL, qui achète les points, et le taux d'appel de l'année s'y
+   * ajoute, réparti comme lui (article 2).
+   */
+  tranches(regime, annee, affiliation) {
+    const tranches = regime.deLAnnee(annee);
+    const fiche = this.contient(affiliation)
+      ? this._profils[affiliation].taux_propres ?? null : null;
+    if (fiche === null) return tranches;
+    const version = this._fiches.versionAuxDates(fiche, { "revenu.annee": `${annee}-01-01` });
+    const taux = version?.parametres.taux[affiliation]?.[regime.code] ?? null;
+    if (taux === null) return tranches;
+    const cle = `${affiliation}|${annee}`;
+    if (!this._tranchesPropres.has(cle)) this._tranchesPropres.set(cle, new WeakMap());
+    const gardees = this._tranchesPropres.get(cle);
+    return tranches.map((tranche) => {
+      const contractuel = taux[tranche.assiette] ?? null;
+      if (contractuel === null) return tranche;
+      if (!gardees.has(tranche)) {
+        const appels = this._valeursPoint[`${tranche.points_de ?? regime.code}|taux_appel`];
+        gardees.set(tranche, tranche.auTaux(
+          contractuel, enVigueurAnnuelle(appels, annee), taux.part_salariale));
+      }
+      return gardees.get(tranche);
+    });
   }
 
   /**

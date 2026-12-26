@@ -39,10 +39,13 @@ maîtresse née le 15 du mois, que le test déclare plutôt que de la présumer 
 Hors de l'échelle des instituteurs, le maître est cadre (décret n° 80-6,
 article 3 ; `test_regimes_des_maitres_du_prive.py`) : au-dessus du plafond, ses
 droits complémentaires sont des points de l'Agirc, et non, comme le modèle le
-crut jusqu'au 26 décembre 2026, de la tranche 2 de l'Arrco. Ils sont posés à la
-main comme les autres : la tranche B de chaque année au taux contractuel, 8 %
-jusqu'en 1993, sur le salaire de référence publié, et au moins les points de la
-garantie minimale depuis 1989.
+crut jusqu'au 26 décembre 2026, de la tranche 2 de l'Arrco. Ses points sont posés
+à la main, année par année, sur le salaire de référence publié : à l'Arrco, au taux
+contractuel du décret n° 80-6 et des réponses ministérielles
+(`test_taux_des_maitres_du_prive.py`), 4 % jusqu'en 1979, 5,909 % en 1980, 6,1 % de
+1981 à 1992, 6,8 %, 7,4 %, puis 8 % depuis 1995, un point d'avant 1999 en valant
+0,387464 pour qui part après ; à l'Agirc, 16 % de 1981 à 2005, et au moins les points
+de la garantie minimale à ce taux depuis 1989.
 """
 
 from __future__ import annotations
@@ -275,29 +278,29 @@ def test_cas_a_l_avantage_au_taux_plein_de_60_a_65_ans(s):
     # La liquidation « pour les assurés âgés de soixante-cinq ans » : le
     # salaire de référence du départ, 21 459,17 €, × 50 % × 128/150 (la
     # proratisation de 1994 à 2003, L. 351-1 et R. 351-6) ; les
-    # points de l'Arrco, 7 815,30 × 0,36978 €, et ceux de l'Agirc, 851,93
-    # (750,36 de tranche B, 101,57 de la garantie minimale) × 0,35109 €, sans
+    # points de l'Arrco, 10 103,93 × 0,36978 €, et ceux de l'Agirc, 1 477,18
+    # (1 275,45 de tranche B, 201,73 de la garantie minimale) × 0,35109 €, sans
     # coefficient d'anticipation (cas A du dossier, qui la disait non cadre).
     resultat = s.scenario_actuel.calculer(_maitresse(s, 1935, 28.0, 60.0))
     avantage = _avantage(resultat)
     assert (avantage.debut, avantage.fin, avantage.mois) == (
         DateMois(1995, 2), DateMois(2000, 2), 60)
-    attendu = 21459.17 * 0.5 * 128 / 150 + 7815.30 * 0.36978 + 851.93 * 0.35109
+    attendu = 21459.17 * 0.5 * 128 / 150 + 10103.93 * 0.36978 + 1477.18 * 0.35109
     assert avantage.paliers[0].mensualite * 12 == pytest.approx(attendu, rel=1e-4)
     assert avantage.paliers[0].taux == pytest.approx(1.0)
 
 
 def test_cas_b_l_avantage_minore_de_4_5_pour_cent(s):
     # Salaire de référence 28 054,06 € × 50 % × 128/161, points de l'Arrco
-    # 3 621,52 × 1,1648 €, points de l'Agirc 2 110,87 (574,56 de tranche B,
-    # 1 536,31 de la garantie minimale) × 0,4132 € : 16 242 € ; minorés de
-    # 4,5 %, 15 512 €, de février 2009 à avril 2013 (cas B du dossier, qui la
+    # 5 230,90 × 1,1648 €, points de l'Agirc 2 611,20 (574,56 de tranche B,
+    # 2 036,64 de la garantie minimale) × 0,4132 € : 18 324 € ; minorés de
+    # 4,5 %, 17 499 €, de février 2009 à avril 2013 (cas B du dossier, qui la
     # disait non cadre).
     resultat = s.scenario_actuel.calculer(_maitresse(s, 1949, 28.0, 60.0))
     avantage = _avantage(resultat)
     assert (avantage.debut, avantage.fin, avantage.mois) == (
         DateMois(2009, 2), DateMois(2013, 5), 51)
-    brut = 28054.06 * 0.5 * 128 / 161 + 3621.52 * 1.1648 + 2110.87 * 0.4132
+    brut = 28054.06 * 0.5 * 128 / 161 + 5230.90 * 1.1648 + 2611.20 * 0.4132
     assert avantage.paliers[0].taux == pytest.approx(0.955)
     assert avantage.paliers[0].mensualite * 12 == pytest.approx(brut * 0.955, rel=1e-4)
 
@@ -313,7 +316,7 @@ def test_cas_b_l_avantage_revalorise_comme_les_pensions(s):
     # 0,4352 €. Six paliers de février 2009 à avril 2013, la minoration gardée.
     avantage = _avantage(s.scenario_actuel.calculer(_maitresse(s, 1949, 28.0, 60.0)))
     general = 28054.06 * 0.5 * 128 / 161
-    arrco, agirc = 3621.52, 2110.87
+    arrco, agirc = 5230.90, 2611.20
     reval = [1.0, 1.01, 1.009, 1.021, 1.021, 1.013]
     valeurs = [(1.1648, 0.4132), (1.1799, 0.4186), (1.1884, 0.4216),
                (1.2135, 0.4233), (1.2414, 0.4330), (1.2513, 0.4352)]
@@ -325,8 +328,8 @@ def test_cas_b_l_avantage_revalorise_comme_les_pensions(s):
         attendu = (general * coefficient + arrco * point_arrco + agirc * point_agirc) * 0.955
         assert palier.mensualite * 12 == pytest.approx(attendu, rel=2e-4)
         assert palier.taux == pytest.approx(0.955)
-    # Avril 2012 : 16 480 € par an, contre 15 512 € au départ.
-    assert avantage.paliers[4].mensualite * 12 == pytest.approx(16480, abs=2)
+    # Avril 2012 : 18 595 € par an, contre 17 499 € au départ.
+    assert avantage.paliers[4].mensualite * 12 == pytest.approx(18595, abs=2)
     assert avantage.total == pytest.approx(
         sum(p.mensualite * (p.au.rang - p.du.rang + 1) for p in avantage.paliers))
 
@@ -376,16 +379,16 @@ def test_cas_c_l_institutrice_part_a_59_ans_minoree_de_15_pour_cent(s):
     # 15 %. La décote du régime général de 1967, 1,25 % par trimestre,
     # vaut 15 % à 64 ans (douze trimestres avant 67 ans) : l'avantage cesse
     # en février 2031. Son montant : salaire de référence 41 670,11 € × 50 %
-    # × 152/172, et les points de l'Arrco et de l'Agirc-Arrco, 3 511,39 et
-    # 1 129,47 × 1,4386 €, sans coefficient d'anticipation, minorés de 15 %
-    # (cas C du dossier : 21 325 € par an).
+    # × 152/172, et les points de l'Arrco et de l'Agirc-Arrco, 4 922,49 et
+    # 1 428,05 × 1,4386 €, sans coefficient d'anticipation, minorés de 15 %
+    # (cas C du dossier : 23 416 € par an).
     carriere = _institutrice(s, 1967, 21.0, 59.0)
     resultat = s.scenario_actuel.calculer(carriere)
     avantage = _avantage(resultat)
     assert (avantage.debut, avantage.fin, avantage.mois) == (
         DateMois(2026, 2), DateMois(2031, 2), 60)
     assert avantage.paliers[0].taux == pytest.approx(0.85)
-    brut = 41670.11 * 0.5 * 152 / 172 + (3511.39 + 1129.47) * 1.4386
+    brut = 41670.11 * 0.5 * 152 / 172 + (4922.49 + 1428.05) * 1.4386
     assert avantage.paliers[0].mensualite * 12 == pytest.approx(brut * 0.85, rel=2e-3)
     assert _depart_de(s, carriere, "regime_general") == (DateMois(2031, 2), MOTIF)
 
@@ -715,8 +718,9 @@ def test_le_maitre_handicape_part_au_taux_plein_du_regime_general(s):
     # légal (R. 914-138, 1°). Elle est alors la fraction « des sommes perçues au
     # titre des pensions de vieillesse » (R. 914-140) : celles de 2015, menées à
     # février 2022 — les coefficients de L. 161-23-1 (0,1 % en octobre 2015,
-    # 0,8 % en octobre 2017, 0,3 % en 2019, 1 % en 2020, 0,4 % en 2021, 1,1 % en
-    # 2022) et la valeur du point, 1,2841 € depuis novembre 2021, le point de
+    # 0,8 % en octobre 2017, 0,3 % en 2019, 0,8 % en 2020 pour qui touche 2 006 €
+    # par mois, entre 2 000 et 2 008 € (loi n° 2019-1446, article 81), 0,4 % en
+    # 2021, 1,1 % en 2022) et la valeur du point, 1,2841 € depuis novembre 2021, le point de
     # l'Agirc en valant 0,347791548 —, et non une pension refaite à 62 ans, sans
     # la majoration des assurés handicapés. Services : 9 ans et 5 mois depuis le
     # 1er septembre 2005, 25 ans et 8 mois avant.
@@ -734,7 +738,7 @@ def test_le_maitre_handicape_part_au_taux_plein_du_regime_general(s):
     prises = {p.regime: p for p in resultat.pensions_par_regime}
     points = {code: float(re.match(r"([\d,.]+) points", prises[code].detail)[1].replace(",", ""))
               for code in ("arrco", "agirc")}
-    servies = (prises["regime_general"].montant * 1.001 * 1.008 * 1.003 * 1.01 * 1.004 * 1.011
+    servies = (prises["regime_general"].montant * 1.001 * 1.008 * 1.003 * 1.008 * 1.004 * 1.011
                + (points["arrco"] + points["agirc"] * 0.347791548) * 1.2841)
     recents, anciens = 9 + 5 / 12, 25 + 8 / 12
     fraction = (0.08 * recents + 0.02 * anciens) / (recents + anciens)
@@ -944,47 +948,48 @@ def _annuel(avantage):
 
 
 def test_invalide_a_70_pour_cent_l_avantage_porte_a_la_moitie_du_traitement(s):
-    # Née en janvier 1960, radiée à 50 ans en février 2010, invalide à 70 % :
-    # son avantage, 17 014,26 € par an, reste sous la moitié de son
+    # Née en janvier 1960, maîtresse depuis 32 ans, radiée à 50 ans en février
+    # 2010, invalide à 70 % : son avantage, 11 678,61 € du régime général,
+    # 3 094,95 points de l'Arrco × 1,1799 € et 2 286,01 de l'Agirc × 0,4186 €,
+    # 16 287,25 € par an, reste sous la moitié de son
     # traitement de janvier 2010, 2 864,99 € × 12 = 34 379,88 € : il est
     # porté à 17 189,94 €.
-    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1960, 50.0)))
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1960, 50.0, entree=32.0)))
     assert _annuel(avantage) == pytest.approx(34379.88 / 2, abs=0.05)
     assert "50 % du traitement" in avantage.detail
 
 
 def test_invalide_a_50_pour_cent_rien_ne_le_releve(s):
     # La même, invalide à 50 % : le minimum ne joue pas. Le régime général,
-    # 12 881,04 € sur la durée complète, et l'Arrco, 3 204,36 €, que l'Agirc
-    # ne déplace pas (16 085,40 € quand le maître était compté non cadre) ;
-    # s'y ajoute l'Agirc, 2 218,98 points, tous de la garantie minimale (son
-    # salaire reste sous le plafond) × 0,4186 € : 928,87 €.
+    # 11 678,61 € sur la durée complète, 3 094,95 points de l'Arrco × 1,1799 € et
+    # 2 286,01 de l'Agirc, tous de la garantie minimale (son salaire reste sous le
+    # plafond) × 0,4186 €.
     carriere = Carriere.depuis_parcours(
-        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 32.0, 1.0)],
         age_liquidation=50.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
         invalidite={"pension": None, "inaptitude": False,
                     "radiation": {"age": 50.0, "imputable": False, "taux": 50}})
     avantage = _avantage(s.scenario_actuel.calculer(carriere))
     assert _annuel(avantage) == pytest.approx(
-        12881.04 + 3204.36 + 2218.98 * 0.4186, abs=0.05)
+        11678.61 + 3094.95 * 1.1799 + 2286.01 * 0.4186, abs=0.05)
     assert "traitement" not in avantage.detail
 
 
 def test_avant_septembre_2005_aucun_minimum(s):
     # Relecture sur Fable 5.2. Née en janvier 1950, maîtresse depuis ses
-    # 30 ans, radiée à 55 ans et demi en août 2005, invalide à 70 % : le fait
+    # 34 ans, radiée à 55 ans et demi en août 2005, invalide à 70 % : le fait
     # générateur précède le 1er septembre 2005, rien ne relève son avantage ;
     # radiée en novembre 2005, sous la même version, il est porté à la moitié
     # du traitement.
     assert "traitement" not in _avantage(
-        s.scenario_actuel.calculer(_radiee(s, 1950, 55.5, entree=30.0))).detail
+        s.scenario_actuel.calculer(_radiee(s, 1950, 55.5, entree=34.0))).detail
     assert "50 % du traitement" in _avantage(
-        s.scenario_actuel.calculer(_radiee(s, 1950, 55.75, entree=30.0))).detail
+        s.scenario_actuel.calculer(_radiee(s, 1950, 55.75, entree=34.0))).detail
 
 
 def test_invalide_a_60_pour_cent_tout_juste_le_minimum_joue(s):
     carriere = Carriere.depuis_parcours(
-        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 32.0, 1.0)],
         age_liquidation=50.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
         invalidite={"pension": None, "inaptitude": False,
                     "radiation": {"age": 50.0, "imputable": False, "taux": 60}})
@@ -995,8 +1000,8 @@ def test_invalide_a_60_pour_cent_tout_juste_le_minimum_joue(s):
 def test_l_avantage_ne_depasse_pas_le_traitement(s):
     # Née en janvier 1950, maîtresse à trois fois le salaire de référence de 22
     # à 40 ans, puis à mi-salaire jusqu'à sa radiation à 56 ans, en février
-    # 2006 : 17 660,54 points de l'Agirc × 0,3940 € = 6 958,25 €, 3 123,98 €
-    # de l'Arrco et 10 083,39 € du régime général lui feraient 20 165,62 € par
+    # 2006 : 26 547,16 points de l'Agirc × 0,3940 € = 10 459,58 €, 4 268,75 €
+    # de l'Arrco et 10 083,39 € du régime général lui feraient 24 811,72 € par
     # an, au-delà de son traitement de janvier 2006, 1 409,84 € × 12 =
     # 16 918,11 € : l'avantage y est ramené.
     carriere = Carriere.depuis_parcours(
@@ -1033,17 +1038,17 @@ def _rente(resultat):
     return servies[0] if servies else None
 
 
-def _imputable(s, naissance: int, age: float, taux: float = 70):
+def _imputable(s, naissance: int, age: float, taux: float = 70, entree: float = 32.0):
     return Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, entree, 1.0)],
         age_liquidation=age, macro=s.macro, mois_naissance=1, jour_naissance=15,
         invalidite={"pension": None, "inaptitude": False,
                     "radiation": {"age": age, "imputable": True, "taux": taux}})
 
 
 def test_la_rente_comble_l_avantage_jusqu_au_traitement(s):
-    # Née en janvier 1960, radiée à 50 ans en février 2010 pour une invalidité
-    # de service de 70 % : son traitement, 2 864,99 € × 12 = 34 379,88 €, sous
+    # Née en janvier 1960, maîtresse depuis 32 ans, radiée à 50 ans en février
+    # 2010 pour une invalidité de service de 70 % : son traitement, 2 864,99 € × 12 = 34 379,88 €, sous
     # l'indice 681 revalorisé, compte entier ; la rente, 70 % de lui, soit
     # 24 065,92 €, ne peut porter l'avantage, 17 189,94 € (la moitié du
     # traitement), au-delà du traitement : 17 189,94 € pendant l'avantage.
@@ -1062,11 +1067,12 @@ def test_sans_imputabilite_au_service_aucune_rente(s):
 
 def test_a_50_pour_cent_la_rente_entiere_sous_le_traitement(s):
     # Relecture sur Fable 5.2. La même, invalide de service à 50 % : son
-    # avantage n'est pas relevé, 17 014,26 € ; sa rente, 50 % de 34 379,88 €,
-    # soit 17 189,94 €, laisse le total, 34 204,20 €, sous le traitement :
+    # avantage n'est pas relevé, 16 287,25 € ; sa rente, 50 % de 34 379,88 €,
+    # soit 17 189,94 €, laisse le total, 33 477,19 €, sous le traitement :
     # servie entière.
     resultat = s.scenario_actuel.calculer(_imputable(s, 1960, 50.0, taux=50))
-    assert _annuel(_avantage(resultat)) == pytest.approx(17014.26, abs=0.05)
+    assert _annuel(_avantage(resultat)) == pytest.approx(
+        11678.61 + 3094.95 * 1.1799 + 2286.01 * 0.4186, abs=0.05)
     assert _annuel(_rente(resultat)) == pytest.approx(34379.88 / 2, abs=0.05)
     assert "ramenée" not in _rente(resultat).detail
 
@@ -1100,10 +1106,10 @@ def test_l_attentat_ne_releve_rien_que_la_rente_ne_comble_deja(s):
     # du 29 avril 2013), elle a le taux plein à 62 ans ; ses 80 trimestres et
     # 8 à échoir, sur 166, laissent sa base à 8 354,34 € × 88 / 80 ; sur la
     # durée complète, 8 354,34 € × 166 / 80 = 17 335,26 €, et l'avantage d'une
-    # durée complète, avec 72 310,69 points de l'Agirc × 0,4352 € =
-    # 31 469,61 € et 3 510,98 € de l'Arrco, 52 315,85 €. L'avantage et la rente
-    # ramenée sous le traitement font déjà ce traitement, 55 398,95 € : rien à
-    # relever.
+    # durée complète, avec 76 982,14 points de l'Agirc × 0,4352 € =
+    # 33 502,63 € et 3 912,53 de l'Arrco × 1,2513 € = 4 895,75 €, 55 733,64 €,
+    # au-delà du traitement, 55 398,95 €, que rien ne passe. L'avantage et la rente
+    # ramenée sous le traitement font déjà ce traitement : rien à relever.
     carriere = Carriere.depuis_parcours(
         annee_naissance=1955, sexe="F",
         metiers=[Metier(MAITRE, 40.0, 8.0), Metier(MAITRE, 50.0, 1.3)],
@@ -1117,9 +1123,9 @@ def test_l_attentat_ne_releve_rien_que_la_rente_ne_comble_deja(s):
     complementaires = sum(float(m) for m in re.findall(
         r"(?:agirc|arrco) ([0-9.]+) €", avantage.detail))
     complete = complementaires + acquise * sur / trimestres
-    assert complete == pytest.approx(52315.85, abs=0.05)
+    assert complete == pytest.approx(55733.64, abs=0.05)
     assert _annuel(avantage) + _annuel(rente) == pytest.approx(55398.95, abs=0.05)
-    assert _annuel(avantage) + _annuel(rente) > complete
+    assert _annuel(avantage) + _annuel(rente) >= min(complete, 55398.95) - 0.05
 
 
 # « En outre, si le maître est dans l'obligation d'avoir recours d'une manière
@@ -1151,7 +1157,7 @@ def _aidee(s, naissance: int, age: float, imputable: bool = False, aidee: bool =
     if aidee:
         radiation["tierce_personne"] = True
     return Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, 32.0, 1.0)],
         age_liquidation=age, macro=s.macro, mois_naissance=1, jour_naissance=15,
         invalidite={"pension": None, "inaptitude": False, "radiation": radiation})
 
@@ -1163,8 +1169,8 @@ MAJORATION_DE_2010 = 13029.41
 
 
 def test_la_majoration_pour_tierce_personne_s_ajoute_a_l_avantage(s):
-    # Née en janvier 1960, radiée à 50 ans en février 2010, invalide à 70 %
-    # hors service, aidée d'une tierce personne : son avantage, porté à la
+    # Née en janvier 1960, maîtresse depuis 32 ans, radiée à 50 ans en février
+    # 2010, invalide à 70 % hors service, aidée d'une tierce personne : son avantage, porté à la
     # moitié du traitement, 17 189,94 €, reçoit 13 029,41 € par an, du début à
     # la fin de l'avantage.
     resultat = s.scenario_actuel.calculer(_aidee(s, 1960, 50.0))
@@ -1276,7 +1282,7 @@ def test_la_majoration_pour_enfant_a_charge_servie_jusqu_a_ses_dix_huit_ans(s):
     # l'Arrco majore de 5 % par enfant à charge, jusqu'à ses 18 ans (accord du
     # 25 avril 1996 ; fiche majoration_enfants_a_charge_agirc_arrco). La mère
     # née en 1949, partie à 60 ans en février 2009, d'un enfant né en juin
-    # 1992 : 5 % de ses points de l'Arrco (cas B, 3 621,52) de février 2009 à
+    # 1992 : 5 % de ses points de l'Arrco (cas B, 5 230,90) de février 2009 à
     # juin 2010, minorés de 4,5 % et menés comme le point (1,1648 €, puis
     # 1,1799 € en avril 2009 et 1,1884 € en avril 2010) ; rien de l'Agirc, qui
     # ne la sert qu'aux allocations d'effet du 1er janvier 2012 (accord du
@@ -1287,7 +1293,7 @@ def test_la_majoration_pour_enfant_a_charge_servie_jusqu_a_ses_dix_huit_ans(s):
     # les mêmes trimestres de L. 351-4.
     sans = _avantage(s.scenario_actuel.calculer(_mere(s, 1949, 28.0, 60.0, ["1985-06"])))
     avec = _avantage(s.scenario_actuel.calculer(_mere(s, 1949, 28.0, 60.0, ["1992-06"])))
-    part = 0.05 * 3621.52 * 1.1648 * 0.955
+    part = 0.05 * 5230.90 * 1.1648 * 0.955
     mois = [(DateMois(2009, 2), 1.0), (DateMois(2009, 4), 1.1799 / 1.1648),
             (DateMois(2010, 4), 1.1884 / 1.1648), (DateMois(2010, 6), 1.1884 / 1.1648),
             (DateMois(2010, 7), 0.0), (DateMois(2013, 4), 0.0)]
@@ -1300,7 +1306,7 @@ def test_la_majoration_pour_enfant_a_charge_servie_jusqu_a_ses_dix_huit_ans(s):
         assert annuel(avec, quand) == pytest.approx(annuel(sans, quand) + part * point,
                                                     abs=0.05), quand
     assert DateMois(2010, 7) in [p.du for p in avec.paliers]
-    # Dix-sept mois servis avec elle : 2 × 201,43 + 12 × 204,04 + 3 × 205,51,
+    # Dix-sept mois servis avec elle : 2 × 290,94 + 12 × 294,71 + 3 × 296,83,
     # par an, en douzièmes.
     ajout = (2 * part + 12 * part * 1.1799 / 1.1648 + 3 * part * 1.1884 / 1.1648) / 12
     assert avec.total - sans.total == pytest.approx(ajout, abs=0.05)
@@ -1308,7 +1314,7 @@ def test_la_majoration_pour_enfant_a_charge_servie_jusqu_a_ses_dix_huit_ans(s):
 
 
 def test_la_rente_comble_ce_que_l_enfant_a_charge_cesse_d_apporter(s):
-    # Née en janvier 1960, maîtresse depuis ses 26 ans, radiée à 55 ans en
+    # Née en janvier 1960, maîtresse depuis ses 30 ans, radiée à 55 ans en
     # février 2015 pour une invalidité de service de 70 %, mère d'un enfant né
     # en juin 2000 : la rente, ramenée sous le traitement (R. 914-134), en
     # comble l'avantage du départ, servi jusqu'à ses 62 ans, en février 2022
@@ -1319,7 +1325,7 @@ def test_la_rente_comble_ce_que_l_enfant_a_charge_cesse_d_apporter(s):
     # 60 % le retient (R. 914-136) ; la rente regagne ce que l'avantage perd,
     # jusqu'à cette moitié.
     carriere = Carriere.depuis_parcours(
-        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 26.0, 1.0)],
+        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 30.0, 1.0)],
         age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
         nombre_enfants=1, naissances_enfants=["2000-06"],
         invalidite={"pension": None, "inaptitude": False,
@@ -1563,11 +1569,11 @@ def _additionnel(resultat):
 
 def test_cas_b_l_additionnel_vaut_7_pour_cent_de_l_avantage(s):
     # Admise à l'avantage en février 2009 : 7 % de l'avantage servi, le
-    # brut du cas B minoré de 4,5 % (15 512 €), soit 1 086 € par an, au
+    # brut du cas B minoré de 4,5 % (17 499 €), soit 1 225 € par an, au
     # lieu des 188 € que les points de ses trois ans et demi de cotisations
     # donnaient.
     resultat = s.scenario_actuel.calculer(_maitresse(s, 1949, 28.0, 60.0))
-    brut = 28054.06 * 0.5 * 128 / 161 + 3621.52 * 1.1648 + 2110.87 * 0.4132
+    brut = 28054.06 * 0.5 * 128 / 161 + 5230.90 * 1.1648 + 2611.20 * 0.4132
     assert _additionnel(resultat).montant == pytest.approx(0.07 * brut * 0.955, rel=1e-4)
 
 

@@ -341,7 +341,9 @@ approximations:
   effet: non mesuré
 - version: assurance_et_solidarite_jusqu_en_2018
   ecart: >-
-    Le modèle prête à toute entreprise le taux minimal, quand l'Arrco suit le taux d'une
+    Le modèle prête à toute entreprise le taux minimal, et au maître du privé sous contrat
+    aussi, dont le chômage n'était pas validé en 1994 (fiche
+    `taux_complementaires_des_maitres_du_prive`), quand l'Arrco suit le taux d'une
     entreprise qui cotisait au-dessus, dans la limite de 6 % sur T1 et 16 % sur T2 pour une
     rupture postérieure au 30 juin 1996, et l'Agirc « le système contractuel de
     cotisations en vigueur dans l'entreprise » ; avant 1997, le guide renvoie aux « règles

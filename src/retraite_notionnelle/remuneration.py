@@ -1778,6 +1778,11 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     Ce bloc vaut pour les systèmes 1, 2 et 3 du site : ils ne changent PAS ce
     qui est prélevé, seulement ce qui est porté au compte. C'est la raison pour
     laquelle la fiche de paie de ces trois systèmes est la même, au centime.
+
+    Les taux propres d'un statut (``Affiliations.taux_propres`` : le maître du
+    privé, à l'Arrco et à l'Agirc) ne sont lus que par le portage, qui sert le
+    site : cette copie, que seuls les tests appellent, lui prête encore ceux du
+    salarié du privé.
     """
     sans_employeur = affiliations.sans_employeur(statut)
     # Le médecin de secteur 2 paie seul, depuis 1980, ses prestations

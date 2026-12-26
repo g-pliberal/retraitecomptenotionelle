@@ -1155,7 +1155,7 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
     let forfaitEmployeur = 0;
     let classes = [];
     let partDesClasses = 1;
-    for (const periode of regime.deLAnnee(annee)) {
+    for (const periode of affiliations.tranches(regime, annee, statut)) {
       const affiliee = partAffiliee === null ? 1 : partAffiliee(code, periode);
       if (affiliee === 0) {
         continue;

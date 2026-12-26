@@ -43,6 +43,11 @@
 # d'entrée et les retours se lisent alors sur les deux statuts ensemble
 # (`Affiliations.statuts_du_contrat`).
 #
+# `taux_propres: <fiche>` nomme la fiche de `regles/` qui porte les taux
+# contractuels du statut, année par année, là où un texte lui en fixe d'autres
+# que le minimum des fiches de ses régimes (`Affiliations.tranches` du portage) :
+# le maître du privé, à l'Arrco, à l'Agirc et à l'Agirc-Arrco (décret n° 80-6).
+#
 # Une période peut porter `services_passes: {regimes: [...], pension_depuis:
 # AAAA}` : ceux de ses régimes qui VALIDENT l'année sans cotisation, parce
 # qu'elle précède la généralisation de la retraite complémentaire au statut.
@@ -225,6 +230,7 @@ affiliations:
     libelle: Maître de l'enseignement privé sous contrat
     famille: prive
     meme_contrat_que: maitre_enseignement_prive_instituteur
+    taux_propres: taux_complementaires_des_maitres_du_prive
     periodes:
       - {debut: 1945, fin: 1946, regimes: [regime_general]}
       - {debut: 1947, fin: 1960, regimes: [regime_general, agirc]}
@@ -271,12 +277,10 @@ affiliations:
       l'Agirc-Arrco (`meme_contrat_que`). Restent hors du
       statut le maître agréé d'une école sous contrat simple, salarié de droit
       privé qui garde l'Agirc-Arrco quel que soit son recrutement (même
-      réponse), et l'enseignement agricole privé, à la MSA. SES TAUX NE SONT
-      PAS SERVIS : de 1981 à 2007, le décret n° 80-6 (articles 2 et 3) lui en
-      fixe de plus hauts que les minimums de l'Arrco et de l'Agirc, que le
-      modèle lui prête — 6,1 % à l'Arrco en 1981 et 8 % en 1995, au lieu de
-      4 % —, et ses points de ces années sont sous-estimés, à l'Arrco d'un
-      quart à la moitié. LE RÉGIME ADDITIONNEL de la loi n° 2005-5 (décret
+      réponse), et l'enseignement agricole privé, à la MSA. SES TAUX
+      sont plus hauts que les minimums de l'Arrco et de l'Agirc : 6,1 % sous
+      le plafond en 1981, 8 % depuis 1995, 16 % à l'Agirc (décret n° 80-6,
+      articles 2 et 3 ; `taux_propres`). LE RÉGIME ADDITIONNEL de la loi n° 2005-5 (décret
       n° 2005-1233), depuis le 1er septembre 2005, est assis sur la
       rémunération versée par l'État. Le maître entré avant 2005 y a des
       droits pour ses années antérieures — la fraction de 2 % de l'article
@@ -287,6 +291,7 @@ affiliations:
     libelle: Maître de l'enseignement privé sous contrat, sur l'échelle des instituteurs
     famille: prive
     meme_contrat_que: maitre_enseignement_prive
+    taux_propres: taux_complementaires_des_maitres_du_prive
     periodes:
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
       - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}

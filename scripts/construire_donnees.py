@@ -1365,6 +1365,8 @@ def _affiliations() -> dict:
             "periodes": list(affiliations.periodes(code)),
             **({} if (autre := affiliations.meme_contrat_que(code)) is None
                else {"meme_contrat_que": autre}),
+            **({} if (fiche := affiliations.taux_propres(code)) is None
+               else {"taux_propres": fiche}),
             **_sans_prise_en_charge(affiliations, code),
             **({} if affiliations.au_menu(code) else {"menu": False}),
             **({} if (bareme := affiliations.assurance_volontaire(code)) is None

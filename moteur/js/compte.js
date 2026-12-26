@@ -695,7 +695,11 @@ export class ConstructeurCompte {
       const enRepartition = !(
         regime.hors_repartition && this.parametres.isoler_capitalisation
       );
-      for (const periode of regime.deLAnnee(annee)) {
+      // Le chômage se valide aux taux obligatoires, comme au scénario 1.
+      const tranches = nature === null
+        ? this.affiliations.tranches(regime, annee, ligne.affiliation)
+        : regime.deLAnnee(annee);
+      for (const periode of tranches) {
         // L'ANNÉE DE CESSATION DUE ENTIÈRE : voir `partDeLExercice`.
         const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
         // LA DISPENSE DE DÉBUT D'EXERCICE : le compte porte ce qui a été

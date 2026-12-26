@@ -1,0 +1,500 @@
+schema_version: 1
+id: taux_complementaires_des_maitres_du_prive
+intitule: >-
+  Le maître de l'enseignement privé sous contrat cotise à l'Arrco et à l'Agirc à des taux
+  contractuels que l'État et lui se partagent, plus hauts que les minimums de ces régimes :
+  de 6,1 % en 1981 à 8 % depuis 1995 sous le plafond, 16 % au-dessus pour le professeur
+  cadre ; le taux d'appel s'y ajoute, et les points suivent. Le chômage n'en suit rien.
+domaine: cotisations
+regimes: [arrco, arrco_tranche_2, agirc, agirc_arrco]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le statut de l'année, maître du privé ou maître sur l'échelle des instituteurs
+- la nature de l'année, un salaire et non un chômage indemnisé
+- la tranche que le régime cotise, sous le plafond ou au-dessus, et le taux d'appel de l'année
+ecrit:
+- au scénario 1, les points de l'année, au taux contractuel du maître, et la garantie
+  minimale de points de l'Agirc à ce taux
+- au compte notionnel et sur la fiche de paie, la cotisation, ce taux multiplié par l'appel
+dates_qui_decident:
+- revenu.annee
+versions:
+- id: avant_1980
+  statut: supposee
+  hypothese: >-
+    aucun texte lu ne fixe les taux d'avant le décret n° 80-6 : le minimum de chaque régime
+  textes:
+  - id: LEGIARTI000006455605
+    article: décret n° 61-544 du 31 mai 1961, article 1er, 2°
+    lu_le: 2026-12-26
+    citation: >-
+      « Les cotisations patronales à une institution de retraite [...] dont l'établissement
+      d'enseignement a fait choix. »
+  bornes:
+    revenu.annee: [null, 1980-01-01]
+  contenu:
+    droit: >-
+      l'État prend en charge la part patronale ; aucun texte lu ne dit à quel taux, et le
+      modèle garde le minimum de chaque régime
+    parametres:
+      taux: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_1980
+  statut: lue
+  textes:
+  - id: LEGIARTI000006455610
+    article: décret n° 80-6 du 2 janvier 1980, article 2
+    lu_le: 2026-12-26
+    citation: >-
+      « L'Etat supporte les charges incombant à l'employeur dans la limite de 6 p. 100 pour
+      les cotisations acquittées au profit des institutions gestionnaires du régime de
+      retraite complémentaire des cadres et de 3,9 p. 100 pour les cotisations acquittées au
+      profit des institutions gestionnaires d'autres régimes. »
+  - id: LEGIARTI000006455615
+    article: décret n° 80-6, article 3
+    lu_le: 2026-12-26
+    citation: >-
+      « Les cotisations incombant aux maîtres [...] ne peuvent être inférieures à 2 p. 100
+      pour les cotisations acquittées au profit des institutions gestionnaires du régime de
+      retraite complémentaire des cadres et à 2,6 p. 100 pour les cotisations acquittées au
+      profit des institutions gestionnaires d'autres régimes. »
+  bornes:
+    revenu.annee: [1980-01-01, 1981-01-01]
+  contenu:
+    droit: >-
+      6,5 % versés à l'Arrco, l'appel de 110 % compris, soit 5,909 % contractuels ; à
+      l'Agirc, 8 %, le plancher contractuel de la convention, que l'appel majore
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.0590909090909, part_salariale: 0.4}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.0590909090909, part_salariale: 0.4}
+          arrco_tranche_2: {tranche_2_arrco: 0.0590909090909, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_1981
+  statut: lue
+  textes:
+  - id: LEGIARTI000006455611
+    article: décret n° 80-6, article 2, dans sa rédaction du décret n° 81-233 du 9 mars 1981
+    lu_le: 2026-12-26
+    citation: >-
+      « l'Etat supporte les charges incombant à l'employeur dans la limite d'un taux de 3.66
+      p. 100. Les cotisations correspondantes incombant aux maîtres ne peuvent être
+      inférieures au taux de 2,44 p. 100. [...] A ces taux contractuels doit s'ajouter la
+      majoration résultant de l'application des décisions prises par l'Association des
+      régimes de retraites complémentaires (A.R.R.C.O.) au titre de la fixation du taux
+      d'appel des cotisations. Cette majoration est répartie entre l'Etat et les maîtres
+      proportionnellement aux taux visés à l'alinéa précédent. »
+  - id: LEGIARTI000006455616
+    article: décret n° 80-6, article 3, dans la même rédaction
+    lu_le: 2026-12-26
+    citation: >-
+      « I - Professeur de chaires supérieures 10 6 Professeur agrégé et professeur agrégé
+      hors classe. Professeur certifié et professeur certifié bi-admissible à l'agrégation.
+      Professeur d'éducation physique et sportive. II - Professeur et professeur chef de
+      travaux de collège d'enseignement technique. 9 5 [...] III - Autres échelles de
+      rémunération. 6 2 »
+  bornes:
+    revenu.annee: [1981-01-01, 1993-01-01]
+  contenu:
+    droit: 6,1 % à l'Arrco, sur toute son assiette ; 16 % à l'Agirc
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.061, part_salariale: 0.4}
+          agirc: {tranche_b: 0.16, tranche_c: 0.16, part_salariale: 0.375}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.061, part_salariale: 0.4}
+          arrco_tranche_2: {tranche_2_arrco: 0.061, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_1993_annee_1993
+  statut: lue
+  textes:
+  - &article_2_de_1993
+    id: LEGIARTI000006455612
+    article: décret n° 80-6, article 2, dans sa rédaction du décret n° 93-839 du 10 juin 1993
+    lu_le: 2026-12-26
+    citation: >-
+      « dans la limite d'un taux de 4,08 p. 100 à compter du 1er janvier 1993, d'un taux de
+      4,44 p. 100 à compter du 1er janvier 1994 et d'un taux de 4,8 p. 100 à compter du 1er
+      janvier 1995. Les cotisations correspondantes incombant aux maîtres et
+      documentalistes ne peuvent être inférieures aux mêmes dates, respectivement, au taux
+      de 2,72 p. 100, au taux de 2,96 p. 100 et au taux de 3,2 p. 100. »
+  - &article_3_de_1993
+    id: LEGIARTI000006455617
+    article: décret n° 80-6, article 3, dans la même rédaction
+    lu_le: 2026-12-26
+    citation: >-
+      « I. - Professeur de chaires supérieures 10 6 Professeur agrégé. Professeur certifié
+      et professeur certifié bi-admissible à l'agrégation. Professeur d'éducation physique
+      et sportive. Professeur de lycée professionnel du 2e grade. Professeur des écoles. »
+  bornes:
+    revenu.annee: [1993-01-01, 1994-01-01]
+  contenu:
+    droit: 6,8 % à l'Arrco, 16 % à l'Agirc
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.068, part_salariale: 0.4}
+          agirc: {tranche_b: 0.16, tranche_c: 0.16, part_salariale: 0.375}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.068, part_salariale: 0.4}
+          arrco_tranche_2: {tranche_2_arrco: 0.068, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_1993_annee_1994
+  statut: lue
+  textes: [*article_2_de_1993, *article_3_de_1993]
+  bornes:
+    revenu.annee: [1994-01-01, 1995-01-01]
+  contenu:
+    droit: 7,4 % à l'Arrco, 16 % à l'Agirc
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.074, part_salariale: 0.4}
+          agirc: {tranche_b: 0.16, tranche_c: 0.16, part_salariale: 0.375}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.074, part_salariale: 0.4}
+          arrco_tranche_2: {tranche_2_arrco: 0.074, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_1993_depuis_1995
+  statut: lue
+  textes:
+  - *article_2_de_1993
+  - id: LEGIARTI000006455618
+    article: décret n° 80-6, article 3, dans sa rédaction du décret n° 95-788 du 14 juin 1995
+    lu_le: 2026-12-26
+    citation: >-
+      « I. - Professeur de chaires supérieures 10 6 Professeur agrégé. Professeur certifié
+      [...] Professeur des écoles. II. - Professeur de lycée professionnel du 1er grade. 9 5
+      [...] III. - Maîtres auxiliaires A compter du 1er janvier 1994 7 3 A compter du 1er
+      janvier 1995 8 4 A compter du 1er janvier 1996 8,5 4,5 A compter du 1er janvier 1997 9
+      5 »
+  bornes:
+    revenu.annee: [1995-01-01, 2002-01-01]
+  contenu:
+    droit: 8 % à l'Arrco, sur toute son assiette ; 16 % à l'Agirc
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          agirc: {tranche_b: 0.16, tranche_c: 0.16, part_salariale: 0.375}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          arrco_tranche_2: {tranche_2_arrco: 0.08, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_2004_annee_2002
+  statut: lue
+  textes:
+  - &article_2_de_2004
+    id: LEGIARTI000006455613
+    article: décret n° 80-6, article 2, dans sa rédaction du décret n° 2004-116 du 6 février 2004
+    lu_le: 2026-12-26
+    citation: >-
+      « dans la limite d'un taux de 4,8 %, pour ce qui est des cotisations portant sur les
+      fractions des salaires inférieures ou égales au plafond de la sécurité sociale. Les
+      cotisations correspondantes incombant aux maîtres et documentalistes ne peuvent être
+      inférieures à 3,2 % ; [...] dans la limite d'un taux de 7,2 % à compter du 15
+      septembre 2002, d'un taux de 8,4 % à compter du 1er janvier 2004 et d'un taux de 9,6 %
+      à compter du 1er janvier 2005, pour ce qui est des cotisations portant sur les
+      fractions des salaires dépassant le plafond de la sécurité sociale. Les cotisations
+      correspondantes incombant aux maîtres et documentalistes ne peuvent être inférieures
+      aux mêmes dates, respectivement au taux de 4,8 %, au taux de 5,6 % et au taux de 6,4
+      %. »
+  - &article_3_de_2004
+    id: LEGIARTI000006455619
+    article: décret n° 80-6, article 3, dans la même rédaction
+    lu_le: 2026-12-26
+    citation: >-
+      « à compter du 15 septembre 2002, l'Etat supporte les charges incombant à l'employeur
+      dans la limite d'un taux de 10 %. Les cotisations correspondantes incombant aux
+      maîtres et documentalistes ne peuvent être inférieures au taux de 6 %. »
+  bornes:
+    revenu.annee: [2002-01-01, 2003-01-01]
+  contenu:
+    droit: >-
+      8 % à l'Arrco sous le plafond ; au-dessus, pour l'instituteur, 8 % jusqu'au 14
+      septembre et 12 % ensuite, soit 9,1836 % en moyenne des 365 jours ; 16 % à l'Agirc
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          agirc: {tranche_b: 0.16, tranche_c: 0.16, part_salariale: 0.375}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          arrco_tranche_2: {tranche_2_arrco: 0.0918356164384, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: decret_de_2004_depuis_2003
+  statut: lue
+  textes: [*article_2_de_2004, *article_3_de_2004]
+  bornes:
+    revenu.annee: [2003-01-01, 2006-01-01]
+  contenu:
+    droit: >-
+      8 % à l'Arrco sous le plafond ; au-dessus, 12 %, 14 % en 2004 et 16 % en 2005 pour
+      l'instituteur, 16 % à l'Agirc pour les autres : les taux de l'accord
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          agirc: {tranche_b: 0.16, tranche_c: 0.16, part_salariale: 0.375}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+- id: huit_pour_cent_sous_le_plafond
+  statut: lue
+  textes:
+  - *article_2_de_2004
+  - id: LEGIARTI000006455614
+    article: décret n° 80-6, article 2, dans sa rédaction du décret n° 2007-155 du 5 février 2007
+    lu_le: 2026-12-26
+    citation: >-
+      « Les taux des cotisations acquittées au profit des institutions affiliées au régime
+      régi par l'accord national interprofessionnel de retraite du 8 décembre 1961 sont ceux
+      qui résultent de cet accord et de ses avenants »
+  - id: LEGIARTI000006455620
+    article: décret n° 80-6, article 3, dans la même rédaction
+    lu_le: 2026-12-26
+    citation: >-
+      « seront ceux qui résultent de cette convention et de ses avenants à compter de la date
+      d'effet de leur extension et de leur élargissement »
+  - id: LEGIARTI000020053529
+    article: décret n° 2008-1429 du 19 décembre 2008, article 3, 11°
+    lu_le: 2026-12-26
+    citation: >-
+      « Sont abrogés, [...] 11° Le décret n° 80-6 du 2 janvier 1980 »
+  - id: LEGIARTI000020056005
+    article: code de l'éducation, R. 914-93, depuis le 29 décembre 2008
+    lu_le: 2026-12-26
+    citation: >-
+      « Les taux des cotisations acquittées au profit des institutions affiliées au régime
+      régi par l'accord national interprofessionnel de retraite du 8 décembre 1961 sont ceux
+      qui résultent de cet accord et de ses avenants à compter de la date d'effet de leur
+      extension et de leur élargissement »
+  - id: LEGIARTI000020055999
+    article: code de l'éducation, R. 914-94, de même pour la convention des cadres
+    lu_le: 2026-12-26
+    citation: >-
+      « sont ceux qui résultent de cette convention et de ses avenants »
+  - id: LEGIARTI000020055997
+    article: code de l'éducation, R. 914-95
+    lu_le: 2026-12-26
+    citation: >-
+      « Les établissements d'enseignement privés sous contrat demeurent tenus par les
+      contrats souscrits auprès des institutions gestionnaires des régimes de retraite
+      complémentaires »
+  - reference: >-
+      réponse du ministre de l'éducation nationale à la question écrite n° 69741, Assemblée
+      nationale, XIIIe législature
+    lu_le: 2026-12-26
+    citation: >-
+      « les maîtres bénéficient depuis 1991 d'un taux de cotisation dérogatoire de 10 % au
+      lieu de 7,5 % sur la tranche A (partie du salaire comprise entre le premier euro et le
+      plafond de la sécurité sociale). Ce taux dérogatoire, qui induit un effort de
+      cotisation supporté par les maîtres à hauteur de 1 % et par l'État à hauteur de
+      1,5 % »
+  - reference: >-
+      réponse du ministre de l'éducation nationale à la question écrite n° 56287, Assemblée
+      nationale, XIIIe législature
+    lu_le: 2026-12-26
+    citation: >-
+      « dérogatoire tant pour la part salariale (4 % au lieu de 3 %) que pour la part
+      patronale (6 % au lieu de 4,5 %) »
+  - reference: >-
+      SNEP-UNSA, « Comprendre son bulletin de salaire »
+      (https://www.snep-unsa.fr/comprendre-son-bulletin-de-salaire)
+    lu_le: 2026-12-26
+    citation: >-
+      « 504061 COT SAL RUAA TRANCHE 1 Cotisation retraite complémentaire : 4,06 % de tout ce
+      que vous avez gagné limité au plafond de la SS »
+  bornes:
+    revenu.annee: [2006-01-01, null]
+  contenu:
+    droit: >-
+      8 % sous le plafond, appelés à 125 % puis à 127 % depuis 2019, pour le maître resté à
+      l'Agirc-Arrco ; au-dessus, les taux de l'accord et de la convention, 16,24 % à l'Agirc
+      depuis 2006. Le texte renvoie aux taux de l'accord, 6 % au minimum : les 8 % sont ceux
+      des contrats déjà souscrits, que R. 914-95 maintient et que les deux réponses
+      ministérielles et la paie de 2026 constatent
+    parametres:
+      taux:
+        maitre_enseignement_prive:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          agirc_arrco: {tranche_1: 0.08, part_salariale: 0.4}
+        maitre_enseignement_prive_instituteur:
+          arrco: {tranche_1: 0.08, part_salariale: 0.4}
+          agirc_arrco: {tranche_1: 0.08, part_salariale: 0.4}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche sur le web du 26 décembre 2026 — réponses ministérielles à l'Assemblée
+    nationale, pages du SNEP-UNSA et de CFDT Retraités, tableaux d'Isidoor : des taux,
+    aucun relevé de points ni aucun calcul chiffré d'un maître
+approximations:
+- version: [decret_de_1981, decret_de_1993_annee_1993, decret_de_1993_annee_1994, decret_de_1993_depuis_1995]
+  ecart: >-
+    Le modèle ne connaît pas l'échelle du maître, dont dépend son taux à l'Agirc jusqu'en
+    septembre 2002 : il lui prête celui du certifié, de l'agrégé et du professeur des écoles,
+    16 %. Le professeur de collège et l'adjoint d'enseignement en avaient 14 % ; le maître
+    auxiliaire 8 %, puis 10 % en 1994, 12, 13 et 14 % de 1995 à 1997.
+  effet: >-
+    surestime, pour ces échelles, les points de l'Agirc de ces années : d'un septième pour
+    qui était à 14 %, du simple au double pour qui était à 8 %
+- version: decret_de_1981
+  ecart: >-
+    Le professeur des écoles n'entre au groupe I qu'à la rédaction de 1993 ; d'ici là, il
+    relève des « autres échelles », à 8 %, et le modèle lui prête 16 % dès sa création, en
+    1990.
+  effet: du simple au double pour les points de l'Agirc de trois années au plus
+- version: [decret_de_1981, decret_de_1993_annee_1993, decret_de_1993_annee_1994, decret_de_1993_depuis_1995]
+  ecart: >-
+    À l'Agirc, l'article 3 ne parle de taux contractuels et d'appel que depuis la rédaction
+    de 2004 : le modèle les y lit dès 1980, comme l'article 2 le dit pour l'Arrco. Le barème
+    des maîtres auxiliaires, 10, 12, 13 et 14 % de 1994 à 1997, est exactement celui des
+    minimums contractuels de la convention, hors appel.
+  effet: >-
+    lu appel compris, le taux de 16 % ferait de 3 à 20 % de points de moins, selon l'appel de
+    l'année
+- version: [decret_de_1981]
+  ecart: >-
+    La notice du décret n° 81-233 au JORF (JORFTEXT000000310813) le dit « annulé par décision
+    du Conseil d'État ». La décision n'est pas trouvée ; le modèle garde les taux du décret,
+    que LEGI tient en vigueur jusqu'en 1993 et dont le décret n° 93-839 modifie l'article.
+  effet: >-
+    si la rédaction de 1980 avait revécu, l'Agirc de 1981 à 1992 serait à 8 % et non à 16 %,
+    la moitié des points, et l'Arrco à 6,5 % versés et non 6,71 % et plus
+- version: [decret_de_1981, decret_de_1993_annee_1993, decret_de_1993_annee_1994]
+  ecart: >-
+    La réponse n° 69741 dit le taux de 10 % acquis « depuis 1991 » ; le décret n'y mène qu'en
+    1995 (8 % appelés à 125 %). Le modèle suit le décret.
+  effet: sous-estime les points de l'Arrco de 1991 à 1994, si la réponse dit vrai, d'un tiers au plus
+- version: decret_de_1993_depuis_1995
+  ecart: >-
+    Au-dessus du plafond, l'instituteur garde 8 % en 2000 et 2001 quand l'accord en demande
+    10 : l'accord du 25 avril 1996 n'est étendu et élargi que par l'arrêté du 30 août 2002, au
+    Journal officiel du 14 septembre (JORFTEXT000000414626), d'où le 15 septembre 2002 du
+    décret. L'institution a pu appeler le minimum plus tôt.
+  effet: au plus un quart de points en plus, sur la part du salaire au-dessus du plafond
+- version: decret_de_2004_annee_2002
+  ecart: >-
+    La moyenne de 2002 vaut aussi pour l'instituteur parti en cours d'année, qui n'a cotisé
+    qu'à 8 % avant le 15 septembre.
+  effet: 15 % de trop sur les points de la tranche 2 des mois de 2002
+- version: huit_pour_cent_sous_le_plafond
+  ecart: >-
+    En 2006, le décret dit encore 10 % au plus pour l'État et 6 % au moins pour le maître à
+    l'Agirc, quand la convention en demande 16,24 : le modèle retient ce minimum, que
+    l'institution appelle et que le plancher de 6 % n'exclut pas.
+  effet: 1,5 % des points de la tranche B de 2006 ; sur la fiche de paie, moins de 0,2 point du partage
+- version: [decret_de_1980, decret_de_1981, decret_de_1993_annee_1993, decret_de_1993_annee_1994, decret_de_1993_depuis_1995, decret_de_2004_annee_2002, decret_de_2004_depuis_2003, huit_pour_cent_sous_le_plafond]
+  ecart: >-
+    Le chômage indemnisé du maître garde les points d'un salarié du privé, aux taux
+    obligatoires. L'État l'indemnise lui-même, et « ne relevant pas du régime géré par
+    l'UNEDIC, ils ne bénéficient pas de la validation de leurs périodes de chômage indemnisé
+    pour leurs retraites complémentaires » (réponse à la question écrite n° 10569, Assemblée
+    nationale, Xe législature, 28 février 1994) ; une convention se négociait depuis 1990,
+    et sa suite n'est pas trouvée.
+  effet: surestime les points des années chômées, tous ceux d'avant 1994 au moins
+- version: [decret_de_1981, decret_de_1993_annee_1993, decret_de_1993_annee_1994, decret_de_1993_depuis_1995]
+  ecart: >-
+    L'instituteur est tenu pour non cadre dès l'origine, quand l'article 3 couvrait de 1981 à
+    1993 les « autres échelles de rémunération », à 8 % à l'Agirc.
+  effet: non mesuré
+- version: [avant_1980]
+  ecart: >-
+    Les taux d'avant 1980 ne sont pas lus : le modèle garde le minimum de l'Arrco, 4 % depuis
+    1967, quand l'État en finançait peut-être davantage.
+  effet: non mesuré
+- version: [decret_de_1980]
+  ecart: >-
+    Le décret, daté du 2 janvier et paru le 10, vaut ici pour toute l'année 1980 ; il fixe une
+    limite à la part de l'État et un plancher à celle du maître, et le modèle y lit le taux
+    qu'ils font ensemble.
+  effet: une année de points à l'Arrco, au plus de moitié en plus
+- version: [decret_de_1980, decret_de_1981, decret_de_1993_annee_1993, decret_de_1993_annee_1994, decret_de_1993_depuis_1995]
+  ecart: >-
+    La part du maître est un minimum : l'établissement engagé à un taux plus haut le gardait
+    (« demeurent tenus par les contrats souscrits », article 3 bis, LEGIARTI000006455621).
+  effet: sous-estime les points de ces maîtres-là
+- version: [huit_pour_cent_sous_le_plafond]
+  ecart: >-
+    Entre la réponse de 2010 et la paie de 2026, aucun document lu ne donne le taux des
+    années 2011 à 2018 ; le même taux de 8 % aux deux bouts (10 % puis 10,16 %) le fait tenir
+    pour constant, sans les 0,1 point de 2014 et de 2015 que l'accord a mis au minimum.
+  effet: au plus 2,5 % des points de 2015 à 2018
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
+  lectures:
+  - type: legifrance
+    reference: décret n° 80-6 du 2 janvier 1980, articles 1er à 4, toutes leurs rédactions (index LEGI)
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      Isidoor, tableau des cotisations sociales 2026 : tranche 1, 10,16 %, dont 6,096 % et
+      4,064 %, pour les salariés de droit privé des mêmes établissements
+    date: 2026-12-26
+  a_relire:
+  - >-
+    La décision du Conseil d'État qui aurait annulé le décret n° 81-233.
+  - >-
+    La convention entre l'État, l'Agirc et l'Arrco sur le chômage des maîtres, si elle a été
+    signée après 1994.
+  - >-
+    Le taux sous le plafond des années 2011 à 2018 : un bulletin de paie d'un maître.
+code:
+  javascript: >-
+    moteur/js/regimes.js : Affiliations.tranches, PeriodeRegime.auTaux ;
+    moteur/js/droit/acquerir.js : acquerir ; moteur/js/compte.js :
+    ConstructeurCompte._cotisationLigne ; moteur/js/remuneration.js : blocDroitEnVigueur
+  parametres: >-
+    contenu.parametres de chaque version : taux ; legislation/affiliations.yaml :
+    affiliations.maitre_enseignement_prive.taux_propres,
+    affiliations.maitre_enseignement_prive_instituteur.taux_propres ;
+    regimes/valeurs_point.csv : taux_appel
+  tests:
+  - tests/test_taux_des_maitres_du_prive.py
+  moteur: >-
+    chaque tranche que le statut cotise prend le taux contractuel de la version de l'année,
+    multiplié par le taux d'appel du régime ; depuis 2019, c'est aussi le taux de calcul des
+    points.
+effet: >-
+  au 26 décembre 2026, à législation constante, brut par an l'année du départ, au salaire
+  moyen : la maîtresse née en 1963, de 24 à 64 ans, 30 811 € au lieu de 27 989 € ; née en 1950, de 24 à 62 ans, 24 807 € au lieu de 22 286 € ;
+  l'institutrice née en 1963, 32 854 € au lieu de 29 985 € ; née en 1975, de 24 à 65 ans, 42 544 € au lieu de 39 592 € ; rien pour qui est
+  recruté depuis 2017, à l'Ircantec. 14 des 1 026 cas témoins bougent, tous de maîtres, de
+  3,7 à 10,4 % au scénario 1
