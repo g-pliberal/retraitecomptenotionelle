@@ -29,6 +29,7 @@ ans, sauf mention : la durée est acquise à soixante ans.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -36,8 +37,9 @@ import yaml
 from retraite_notionnelle.donnees.regimes import lire_fiche_de_regime
 
 from retraite_notionnelle.config import RACINE_PROJET
+from retraite_notionnelle.types_du_pont.carriere import Metier
 
-from facade import Simulateur
+from facade import Carriere, Simulateur
 
 REGLES = Path(RACINE_PROJET) / "data" / "reference" / "regles"
 
@@ -97,6 +99,20 @@ def test_les_trimestres_comptes_sont_ceux_en_sus_de_la_duree(simulateur):
     Deux trimestres « en sus », les derniers, accomplis en 2009 : 1,25 %
     chacun, et non les onze effectués depuis le 1er avril 2007."""
     assert _majoration(simulateur, 1947, 63, debut=25) == pytest.approx(2 * 0.0125)
+
+
+def test_un_second_metier_ne_compte_pas_deux_fois(simulateur):
+    """Né en janvier 1950, pension de février 2012 : huit trimestres depuis ses soixante ans, qu'il
+    tienne ou non un commerce en même temps. Le modèle comptait deux fois les mêmes mois : seize."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1950, mois_naissance=1, jour_naissance=15, sexe="H", age_liquidation=62.0,
+        macro=simulateur.macro,
+        metiers=[Metier(affiliation="agent_banque_de_france", age_debut=20.0),
+                 Metier(affiliation="commercant", age_debut=55.0, cumul=True)])
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "banque_de_france")
+    taux = re.search(r"× taux ([0-9]+[.,][0-9]+) ?%", pension.detail).group(1)
+    assert float(taux.replace(",", ".")) == pytest.approx(75.0 * (1 + 8 * 0.0125), abs=5e-4)
 
 
 def test_vingt_trimestres_au_plus_avant_2016(simulateur):

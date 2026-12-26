@@ -324,6 +324,12 @@ sources:
     Le règlement d'avant le 1er avril 2007, que l'index LEGI ne porte pas : la version
     `avant_le_reglement_de_2007` suppose qu'il n'avait pas de surcote.
   - >-
+    Les trimestres que la carrière valide sans cotiser une fois la durée atteinte : le moteur les
+    remplace par des trimestres cotisés d'avant. Né en janvier 1950, entré en janvier 1972, au chômage
+    en 2012 et parti en janvier 2013, l'agent a sept trimestres de surcote ; ceux « en sus » des 157
+    requis et cotisés sont au nombre de trois. Corrigé aux régimes spéciaux réformés en 2008 le
+    26 décembre 2026 (`cotisesParmiLesDerniers`), à corriger ici.
+  - >-
     La surcote des parents de la rédaction du 1er janvier 2025 : à servir. Les
     bonifications de services, que la surcote ne lit plus depuis 2016 : fiche
     `surcote_sans_bonifications`.
@@ -348,6 +354,10 @@ historique:
   2026-11-19 — née de la correction des quatre dates de régime (action 191) : le régime
   servait le taux plat de chaque période ; trois versions sur la date d'effet, les taux
   par date de trimestre.
+- >-
+  2026-12-26 — deux métiers tenus la même année ne comptent plus deux fois les mêmes mois : né en
+  janvier 1950, entré à vingt ans, commerçant aussi depuis 2005 et parti à soixante-deux, l'agent a
+  huit trimestres de surcote, et non seize.
 reformes: []
 code:
   interrupteurs:

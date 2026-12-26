@@ -277,6 +277,8 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « sans être inférieure à cent soixante trimestres » (décret n° 90-1215, article 85-1, II ; fiche `surcote_regimes_speciaux`)
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -347,6 +349,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -397,6 +400,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -447,6 +451,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -497,6 +502,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -547,6 +553,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -597,6 +604,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -647,6 +655,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « dans la limite de vingt trimestres » (article 85-1, II), jusqu'au 31 décembre 2016 (décret n° 2011-1112, article 13)
     surcote_trimestres_maximum: 20
     majoration_apres_age: majoration_apres_age_crpcen
@@ -697,6 +706,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -754,6 +764,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -811,6 +822,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -868,6 +880,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -925,6 +938,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -982,6 +996,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -1040,6 +1055,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -1240,7 +1256,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "357c353f2a7a"}
+  relue: {le: 2026-12-26, regle: "dcf0e46c5bab"}
   ident: crpcen
   rang: 300
   famille: special

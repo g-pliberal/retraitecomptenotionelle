@@ -29,7 +29,8 @@ import {
   derniereAnnee, moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge,
 } from "./commun.js";
 import {
-  FICHE_DU_DECOMPTE, arrondirLesServices, servicesDuCodeDe1948, trimestresDeLaLigneEntre,
+  FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne,
+  servicesDuCodeDe1948, trimestresDeLaLigneEntre,
 } from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
@@ -1337,16 +1338,24 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // régime que nomme leur fiche (`bonificationsHorsSurcote`).
       // Le régime spécial et le code des pensions comptés au jour lisent leurs
       // « trimestres entiers » d'une durée d'assurance comptée au jour (L. 14,
-      // I et III ; SNCF, décret n° 2008-639, article 13, II et III).
+      // I et III ; SNCF, décret n° 2008-639, article 13, II et III). Les régimes
+      // spéciaux réformés en 2008 l'arrondissent selon la date des services
+      // (`trimestresDeSurcoteRegimesSpeciaux`).
       const ageOuverture = ouvrir.ageSurcote(moteur, periode, carriere);
       // Le seuil au-delà duquel elle se compte : la durée requise, et cent
-      // soixante trimestres au moins aux IEG.
+      // soixante trimestres au moins aux régimes spéciaux réformés en 2008.
       const seuil = Math.max(requis, periode.surcote_seuil_minimal ?? 0);
       const horsSurcote = bonificationsHorsSurcote(moteur, periode, code, carriere, durees,
         membres, trimestres, seuil, ageOuverture);
-      const dureeDeLaSurcote = auJour && ["special", "fonction_publique"].includes(
-        moteur.catalogue.obtenir(code).famille)
-        ? Math.floor(trimestres + ecartAuJour - horsSurcote + 1e-9) : trimestres - horsSurcote;
+      const reformeDe2008 = BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote);
+      let dureeDeLaSurcote = trimestres - horsSurcote;
+      if (auJour && ["special", "fonction_publique"].includes(
+        moteur.catalogue.obtenir(code).famille)) {
+        dureeDeLaSurcote += ecartAuJour;
+        if (!reformeDe2008) {
+          dureeDeLaSurcote = Math.floor(dureeDeLaSurcote + 1e-9);
+        }
+      }
       let supplementaires = Math.max(0, dureeDeLaSurcote - seuil);
       if (periode.surcote_par_trimestre && supplementaires > 0
           && ageLiquidation >= ageOuverture
@@ -1372,11 +1381,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           if (fiabiliteSurcote !== null) {
             fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteSurcote);
           }
-        } else if (BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote)) {
+        } else if (reformeDe2008) {
           // « les trimestres entiers » d'une durée qui « totalise la durée
           // des services » (SNCF, décret n° 2008-639, article 13, II et III).
           coefficientSurcote = coefficientSurcoteRegimesSpeciaux(
-            moteur, periode, carriere, dureeDeLaSurcote, seuil, ageOuverture);
+            moteur, periode, carriere, dureeDeLaSurcote, seuil, ageOuverture,
+            lignesSansCotisationAuJour(releve));
         } else {
           supplementaires = Math.min(
             supplementaires,
@@ -4752,9 +4762,13 @@ function bonificationsHorsSurcote(moteur, periode, code, carriere, durees, membr
  * comptent « pour leur durée » (le III de chaque article), au mois, et seuls
  * les « trimestres entiers » du total comptent (`trimestresCotisesAuMois`) :
  * l'année du départ n'est pas réduite à ses trimestres civils entiers.
+ * `trimestres` est la durée d'assurance, sa fraction de trimestre comprise ;
+ * `auJour`, les lignes non cotisées qu'elle compte au jour
+ * (`lignesSansCotisationAuJour`).
  */
-export function trimestresDeSurcoteRegimesSpeciaux(carriere, trimestres, requis, ageSurcote) {
-  if (trimestres < 160) {
+export function trimestresDeSurcoteRegimesSpeciaux(carriere, trimestres, requis, ageSurcote,
+  auJour = null) {
+  if (trimestres + 1e-9 < 160) {
     return 0;
   }
   let debut = carriere.dateDeLAge(ageSurcote);
@@ -4762,14 +4776,72 @@ export function trimestresDeSurcoteRegimesSpeciaux(carriere, trimestres, requis,
     debut = SURCOTE_REGIMES_SPECIAUX_DEPUIS;
   }
   const fin = carriere.dateLiquidation;
-  const apres = debut.rang < fin.rang ? trimestresCotisesAuMois(carriere, debut, fin) : 0.0;
-  // De juillet à décembre 2008, « Le nombre de trimestres correspondant est
-  // arrondi à l'entier supérieur » ; depuis 2009, « les trimestres entiers
-  // cotisés » (SNCF, décret n° 2008-639, article 13, II, LEGIARTI000019108313
-  // puis LEGIARTI000020085562 ; les autres règlements de même).
-  const effectues = fin.rang < SURCOTE_AU_TAUX_DE_2009_DEPUIS.rang
-    ? Math.ceil(apres - 1e-9) : Math.floor(apres + 1e-9);
-  return Math.min(Math.max(0, trimestres - requis), effectues);
+  const enSus = Math.max(0, trimestres - requis);
+  const cotises = cotisesParmiLesDerniers(carriere, enSus, debut, fin, auJour);
+  // Dans les rédactions de 2008, « Le nombre de trimestres correspondant est
+  // arrondi à l'entier supérieur » ; dans celles de 2009, « les trimestres
+  // entiers cotisés », mais des seuls trimestres « cotisés et effectués à
+  // compter du 1er janvier 2009 » (SNCF, décret n° 2008-639, article 13, II,
+  // LEGIARTI000019108313 puis LEGIARTI000020085562, et décret n° 2008-1514,
+  // article 2, II, 2°, LEGIARTI000020076280 ; les autres règlements de même) :
+  // la pension du 1er janvier 2009, dont le dernier mois de services est
+  // décembre 2008, arrondit encore, comme au code des pensions
+  // (`coefficientSurcoteDatee`).
+  const arrondir = fin.rang - 1 < SURCOTE_AU_TAUX_DE_2009_DEPUIS.rang
+    ? (nombre) => Math.ceil(nombre - 1e-9) : (nombre) => Math.floor(nombre + 1e-9);
+  return Math.max(0, Math.min(arrondir(enSus), arrondir(cotises)));
+}
+
+/**
+ * Les trimestres cotisés parmi les `enSus` derniers de la durée d'assurance,
+ * depuis `debut` au plus tôt. Un trimestre est en sus de la durée requise s'il
+ * est fait « postérieurement au jour où l'intéressé a totalisé » cette durée
+ * (SNCF, réponse à la question écrite n° 05594, Journal officiel du Sénat du
+ * 4 février 2010) : les années se remontent depuis la date d'effet, et les
+ * mois que la carrière valide sans cotiser — le chômage, par exemple —
+ * tiennent leur place dans la durée sans donner de surcote. Un mois qui porte
+ * un métier cotisé et une période sans cotisation est cotisé. L'année où la
+ * durée requise est atteinte donne ses trimestres au prorata : la carrière ne
+ * dit pas lesquels de ses mois sont cotisés.
+ */
+function cotisesParmiLesDerniers(carriere, enSus, debut, fin, auJour) {
+  let reste = enSus;
+  let cotises = 0.0;
+  for (let haut = fin; haut.rang > debut.rang && reste > 1e-9;) {
+    const { annee } = haut.plusMois(-1);
+    const janvier = new DateMois(annee, 1);
+    const bas = janvier.rang > debut.rang ? janvier : debut;
+    const siens = trimestresCotisesAuMois(carriere, bas, haut);
+    const [mois, couverts] = moisDeLAnneeEntre(carriere, annee, bas, haut);
+    let sansCotiser = 0.0;
+    for (const ligne of carriere.lignesDe(annee)) {
+      if (auJour?.has(ligne) && couverts > 0) {
+        sansCotiser += joursDeLaLigne(carriere, ligne) / JOURS_PAR_TRIMESTRE * couverts / mois;
+      } else if (!ligne.cotise) {
+        sansCotiser += trimestresDeLaLigneEntre(carriere, ligne, bas, haut);
+      }
+    }
+    const valides = Math.min((haut.rang - bas.rang) / 3.0, siens + sansCotiser);
+    if (valides > 0) {
+      const part = Math.min(1.0, reste / valides);
+      cotises += part * siens;
+      reste -= part * valides;
+    }
+    haut = bas;
+  }
+  return cotises;
+}
+
+/**
+ * Les lignes sans cotisation que la durée d'assurance des régimes spéciaux
+ * compte au jour, comme `compter` : le chômage et les congés de leurs agents,
+ * même au-delà des trimestres qu'ils valident ; pas l'année sans activité.
+ */
+function lignesSansCotisationAuJour({ carriere, coordination, durees }) {
+  const codes = durees.decompteSpecial === null ? [] : durees.decompteSpecial.parametres.regimes;
+  return new Set(carriere.lignes.filter((ligne, i) => !ligne.cotise
+    && !(ligne.type_periode === "sans_activite" && carriere.trimestresRetenus(ligne) <= 0)
+    && coordination.regimes[i].some((code) => codes.includes(code))));
 }
 
 /** Le premier mois des trimestres que la surcote des fonctionnaires majore de 1,25 %. */
@@ -4784,8 +4856,9 @@ const SURCOTE_AU_TAUX_DE_2009_DEPUIS = new DateMois(2009, 1);
  * d'abord.
  */
 export function coefficientSurcoteRegimesSpeciaux(moteur, periode, carriere, trimestres, requis,
-  ageSurcote) {
-  const comptes = trimestresDeSurcoteRegimesSpeciaux(carriere, trimestres, requis, ageSurcote);
+  ageSurcote, auJour = null) {
+  const comptes = trimestresDeSurcoteRegimesSpeciaux(carriere, trimestres, requis, ageSurcote,
+    auJour);
   if (comptes <= 0) {
     return 1.0;
   }
@@ -4793,8 +4866,8 @@ export function coefficientSurcoteRegimesSpeciaux(moteur, periode, carriere, tri
   if (debut.rang < SURCOTE_AU_TAUX_DE_2009_DEPUIS.rang) {
     debut = SURCOTE_AU_TAUX_DE_2009_DEPUIS;
   }
-  const fin = carriere.dateLiquidation;
-  const apres = debut.rang < fin.rang ? trimestresCotisesAuMois(carriere, debut, fin) : 0.0;
+  const apres = cotisesParmiLesDerniers(
+    carriere, Math.max(0, trimestres - requis), debut, carriere.dateLiquidation, auJour);
   const maximum = periode.surcote_trimestres_maximum ?? null;
   const depuis2009 = Math.min(comptes, Math.floor(apres + 1e-9));
   const auTauxDe2009 = maximum === null ? depuis2009 : Math.min(depuis2009, maximum);
@@ -4850,31 +4923,42 @@ export function decoteBanqueDeFrance(moteur, periode, carriere, anneeLiquidation
  * mois, reliquat compris — le mois isolé d'une dernière année, qui ne valide
  * rien à lui seul, achève le trimestre commencé l'année d'avant ; une année
  * qui en valide moins les répartit sur ses mois (`trimestresDeLaLigneEntre`).
+ * Deux activités de la même année ne comptent pas deux fois les mêmes mois :
+ * « Une année civile ne peut compter pour plus de quatre trimestres » (RATP,
+ * décret n° 2008-637, article 24, III, 2° ; les autres règlements de même),
+ * et une part de l'année, pour plus de trimestres qu'elle n'a de mois.
  */
 function trimestresCotisesAuMois(carriere, debut, fin, retenue = null) {
-  let total = 0.0;
+  const parAnnee = new Map();
   for (const ligne of carriere.lignes) {
-    if (retenue !== null && !retenue(ligne)) {
+    if (!ligne.cotise || (retenue !== null && !retenue(ligne))) {
       continue;
     }
-    const moisLigne = Math.round(carriere.partRetenue(ligne.annee) * 12);
-    if (!ligne.cotise || moisLigne <= 0) {
+    const [mois, couverts] = moisDeLAnneeEntre(carriere, ligne.annee, debut, fin);
+    if (couverts <= 0) {
       continue;
     }
     const retenus = carriere.trimestresEcoules(ligne);
-    if (retenus < Math.floor(moisLigne / 3)) {
-      total += trimestresDeLaLigneEntre(carriere, ligne, debut, fin);
-      continue;
-    }
-    const premier = (moisLigne === 12 || ligne.annee === carriere.anneeLiquidation)
-      ? new DateMois(ligne.annee, 1)
-      : new DateMois(ligne.annee, 13 - moisLigne);
-    const recouvrement = Math.min(fin.rang, premier.rang + moisLigne) - Math.max(debut.rang, premier.rang);
-    if (recouvrement > 0) {
-      total += recouvrement / 3.0;
-    }
+    const tous = couverts / 3.0;
+    const siens = retenus < Math.floor(mois / 3)
+      ? trimestresDeLaLigneEntre(carriere, ligne, debut, fin) : tous;
+    parAnnee.set(ligne.annee, Math.min(tous, (parAnnee.get(ligne.annee) ?? 0.0) + siens));
+  }
+  let total = 0.0;
+  for (const trimestres of parAnnee.values()) {
+    total += trimestres;
   }
   return total;
+}
+
+/**
+ * Le nombre de mois de l'année que la carrière couvre (`moisDeLAnnee`), et de
+ * ceux d'entre eux qui tombent entre deux dates, `fin` exclue.
+ */
+function moisDeLAnneeEntre(carriere, annee, debut, fin) {
+  const [premier, nombre] = moisDeLAnnee(carriere, annee) ?? [debut, 0];
+  return [nombre, Math.max(
+    0, Math.min(fin.rang, premier.rang + nombre) - Math.max(debut.rang, premier.rang))];
 }
 
 /**
@@ -6471,10 +6555,6 @@ export function ageDeLaDureeAtteinte(moteur, periode, carriere, trimestres, requ
  * `null` quand elle n'en couvre aucun.
  */
 function moisDeLAnnee(carriere, annee) {
-  const lignes = carriere.lignes.filter((ligne) => ligne.annee === annee);
-  if (lignes.length === 0) {
-    return null;
-  }
   const nombre = Math.round(carriere.partRetenue(annee) * 12);
   if (nombre <= 0) {
     return null;

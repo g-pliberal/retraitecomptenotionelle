@@ -21,6 +21,9 @@ import shutil
 import pytest
 
 from retraite_notionnelle import pont
+from retraite_notionnelle.types_du_pont.carriere import Metier
+
+from facade import Carriere, Simulateur
 
 pytestmark = pytest.mark.rapide
 
@@ -72,3 +75,23 @@ def test_la_borne_retranche_les_trimestres_cotises_depuis_l_ouverture_au_mois(de
     taux, liquides, requis = details[cle]
     assert (liquides, requis) == (149, 168)
     assert taux == pytest.approx(CAS[cle][-1], abs=5e-4 + 1e-9)
+
+
+@pytest.mark.parametrize("cle", CAS)
+def test_un_second_metier_ne_la_reduit_pas_une_seconde_fois(cle):
+    """Le même agent, qui tient aussi un commerce depuis 2010 : « Une année civile ne peut compter
+    pour plus de quatre trimestres » (CRPCEN, article 85-1 ; les autres règlements de même). Ses
+    quatre mois d'après l'ouverture du droit restent quatre mois, et la borne, 17 trimestres ; le
+    modèle les comptait deux fois : 16 trimestres, 60 %."""
+    statut, regime, attendu = CAS[cle]
+    simulateur = Simulateur()
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1962, mois_naissance=2, jour_naissance=1, sexe="H",
+        age_liquidation=62 + 4 / 12, macro=simulateur.macro,
+        metiers=[Metier(affiliation=statut, age_debut=25.0),
+                 Metier(affiliation="commercant", age_debut=48.0, cumul=True)])
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == regime)
+    lu = TAUX.search(pension.detail)
+    assert (int(lu.group(2)), int(lu.group(3))) == (149, 168)
+    assert float(lu.group(1).replace(",", ".")) == pytest.approx(attendu, abs=5e-4 + 1e-9)

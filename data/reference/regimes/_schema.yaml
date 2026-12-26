@@ -1114,11 +1114,11 @@ champs_periode:
     description: >-
       Régimes spéciaux réformés en 2008 : nombre de trimestres au-dessous
       duquel ne descend pas le seuil au-delà duquel la surcote se compte,
-      quand la durée requise est moindre. Les IEG : 160, « sans être inférieure
-      à cent soixante trimestres » (annexe 3, article 10, II), que la CNIEG lit
-      ainsi (circulaire n° 2024-04, § 2). `null` : la surcote se compte au-delà
-      de la durée requise, et cent soixante trimestres n'en sont que la
-      condition.
+      quand la durée requise est moindre. SNCF, RATP, IEG, CRPCEN, Opéra et
+      Comédie-Française : 160, « sans être inférieure à cent soixante
+      trimestres » (fiche `surcote_regimes_speciaux`, qui dit de quels régimes
+      une source l'écrit et desquels le modèle le déduit). `null` : la surcote
+      se compte au-delà de la durée requise.
     defaut: null
 
   abattement_points:

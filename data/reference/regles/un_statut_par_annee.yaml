@@ -641,7 +641,9 @@ code:
     civils des mois que la ligne couvre avant le départ. `Carriere.trimestres_par_annee`
     borne la durée tous régimes à quatre trimestres par année civile, l'année du départ
     à ceux de l'activité qui en couvre le plus (`Carriere._plafonds_trimestres`), et
-    `Carriere.trimestres_cumules` en fait la somme.
+    `Carriere.trimestres_cumules` en fait la somme. La durée que la fonction publique et
+    les régimes spéciaux comptent au jour a la même borne, au jour
+    (`compter.js`, `ecartDesAnneesAuJour`).
   javascript: >-
     moteur/js/carriere.js : lignesDuParcours, plafondDeLAnneeDEmploi,
     FICHE_DES_TRIMESTRES_AU_REVENU, Carriere.trimestresParAnnee,

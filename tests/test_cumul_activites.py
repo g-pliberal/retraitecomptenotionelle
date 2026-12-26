@@ -82,6 +82,21 @@ def test_la_duree_tous_regimes_ne_depasse_pas_quatre_trimestres(simulateur):
         simulateur.scenario_actuel.calculer(seule).trimestres_valides)
 
 
+@pytest.mark.parametrize("mois, trimestres", [(5, 165), (7, 166), (10, 167), (12, 167)])
+@pytest.mark.parametrize("statut", ["fonctionnaire_etat", "agent_sncf"])
+def test_l_annee_du_depart_ne_compte_que_les_mois_ecoules(simulateur, statut, mois, trimestres):
+    """Entré en janvier 1971, parti en 2012 : cent soixante trimestres fin 2010, quatre en 2011, et
+    ceux que font les mois de 2012 avant la pension, un tiers de trimestre chacun. Un commerce tenu
+    en plus depuis 2005 n'y ajoute aucun mois."""
+    carrieres = [simulateur.carriere_parcours(
+        annee_naissance=1950, mois_naissance=1, jour_naissance=1, sexe="H",
+        metiers=[Metier(affiliation=statut, age_debut=21.0), *commerce],
+        age_liquidation=62.0 + (mois - 1) / 12)
+        for commerce in ([], [Metier(affiliation="commercant", age_debut=55.0, cumul=True)])]
+    assert [simulateur.scenario_actuel.calculer(carriere).trimestres_valides
+            for carriere in carrieres] == [trimestres, trimestres]
+
+
 def test_la_liquidation_unique_somme_puis_ecrete(simulateur):
     """Salarié au-dessus du plafond, plus une activité d'artisan : la retraite
     unique des régimes alignés ne bouge pas. Le revenu de l'année est écrêté

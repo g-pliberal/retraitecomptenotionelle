@@ -760,25 +760,9 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
       }
     }
   });
-  // Ce que la durée au jour change à la durée tous régimes, année par année.
-  let ecartAuJour = 0.0;
-  if (decompte !== null && decompte.parametres.duree_au_jour) {
-    for (const annee of [...joursParAnnee.keys()].sort((a, b) => a - b)) {
-      const entiers = carriere.trimestresParAnnee(carriere.lignesDe(annee)).get(annee) ?? 0;
-      const auJourAnnee = Math.min(4.0, (autresParAnnee.get(annee) ?? 0)
-        + joursParAnnee.get(annee) / JOURS_PAR_TRIMESTRE);
-      ecartAuJour += auJourAnnee - entiers;
-    }
-  }
-  let ecartAuJourSpecial = 0.0;
-  if (decompteSpecial !== null && decompteSpecial.parametres.duree_au_jour) {
-    for (const annee of [...joursParAnneeSpecial.keys()].sort((a, b) => a - b)) {
-      const entiers = carriere.trimestresParAnnee(carriere.lignesDe(annee)).get(annee) ?? 0;
-      const auJourAnnee = Math.min(4.0, (autresParAnneeSpecial.get(annee) ?? 0)
-        + joursParAnneeSpecial.get(annee) / JOURS_PAR_TRIMESTRE);
-      ecartAuJourSpecial += auJourAnnee - entiers;
-    }
-  }
+  const ecartAuJour = ecartDesAnneesAuJour(carriere, decompte, joursParAnnee, autresParAnnee);
+  let ecartAuJourSpecial = ecartDesAnneesAuJour(
+    carriere, decompteSpecial, joursParAnneeSpecial, autresParAnneeSpecial);
   // Les périodes assimilées : à l'assurance de leur régime, année par année,
   // et à la durée tous régimes, dans les trimestres civils que leur année
   // laisse libres.
@@ -1371,6 +1355,29 @@ export function decompteDesServices(moteur, carriere, anneeLiquidation,
       + `${JSON.stringify(reduits)}`);
   }
   return { id: version.id, parametres };
+}
+
+/**
+ * Ce que la durée au jour change à la durée tous régimes, année par année ;
+ * rien si ce décompte ne tient pas la durée au jour. Une année en vaut quatre
+ * trimestres au plus, et celle du départ les mois, au jour eux aussi, de
+ * l'activité qui en couvre le plus : la règle des trimestres entiers
+ * (`Carriere.plafondTrimestres`), que deux métiers à la fois n'allongent pas.
+ */
+function ecartDesAnneesAuJour(carriere, decompte, jours, autres) {
+  if (decompte === null || !decompte.parametres.duree_au_jour) {
+    return 0.0;
+  }
+  let ecart = 0.0;
+  for (const annee of [...jours.keys()].sort((a, b) => a - b)) {
+    const lignes = carriere.lignesDe(annee);
+    const plafond = Math.max(carriere.plafondTrimestres(annee),
+      ...lignes.map((ligne) => Math.round(carriere.partRetenueLigne(ligne) * 12) / 3.0));
+    const entiers = carriere.trimestresParAnnee(lignes).get(annee) ?? 0;
+    ecart += Math.min(plafond,
+      (autres.get(annee) ?? 0) + jours.get(annee) / JOURS_PAR_TRIMESTRE) - entiers;
+  }
+  return ecart;
 }
 
 /**

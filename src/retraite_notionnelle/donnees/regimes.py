@@ -581,8 +581,8 @@ class PeriodeRegime:
     #: n° 2006-1611). ``None`` : le rang.
     surcote_seuil_de_duree: int | None
     #: Nombre de trimestres au-dessous duquel ne descend pas le seuil de la
-    #: surcote d'un régime spécial réformé en 2008 : 160 aux IEG (circulaire
-    #: de la CNIEG n° 2024-04, § 2). ``None`` : la durée requise.
+    #: surcote d'un régime spécial réformé en 2008 : 160 (fiche
+    #: ``surcote_regimes_speciaux``). ``None`` : la durée requise.
     surcote_seuil_minimal: int | None
     #: Barème d'abattement des régimes en points. ``decote_du_regime_de_base``
     #: applique le coefficient de minoration ci-dessus ; ``agirc_arrco``

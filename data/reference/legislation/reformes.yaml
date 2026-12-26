@@ -400,7 +400,7 @@ reformes:
   - code: regimes_speciaux_2008
     date: 2008-07-01
     texte: {reference: "décrets n° 2008-639 (SNCF), 2008-637 (RATP), 2008-658 (Comédie-Française), 2008-147 (clercs de notaires) et décret n° 2008-1514 du 30 décembre 2008", id: LEGITEXT000020076262}
-    parametres: [duree_requise_trimestres, bareme_decote, surcote_par_trimestre]
+    parametres: [duree_requise_trimestres, bareme_decote, surcote_par_trimestre, surcote_seuil_minimal]
     regimes: [sncf, ratp, ieg, crpcen, opera_de_paris, comedie_francaise, mines, seita, port_strasbourg]
     absorbee_par: []
     non_appliquee:

@@ -5394,7 +5394,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 33480.6569267055,
+    "pension_annuelle": 32670.4389159692,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5410,13 +5410,13 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 43,211.63 € × taux 76.875% × 154/154",
-      "montant": 33218.938440188394,
+      "detail": "SR 43,211.63 € × taux 75.000% × 154/154",
+      "montant": 32408.720429452093,
       "regime": "sncf",
       "type_calcul": "annuites"
      }
     ],
-    "taux_liquidation": 0.7687499999999999,
+    "taux_liquidation": 0.75,
     "trimestres_requis": 154,
     "trimestres_valides": 160
    },
@@ -8937,17 +8937,17 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 33218.938440188394,
+    "pension_annuelle": 32408.720429452093,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 43,211.63 € × taux 76.875% × 154/154",
-      "montant": 33218.938440188394,
+      "detail": "SR 43,211.63 € × taux 75.000% × 154/154",
+      "montant": 32408.720429452093,
       "regime": "sncf",
       "type_calcul": "annuites"
      }
     ],
-    "taux_liquidation": 0.7687499999999999,
+    "taux_liquidation": 0.75,
     "trimestres_requis": 154,
     "trimestres_valides": 160
    },
@@ -12467,7 +12467,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34149.5965441028,
+    "pension_annuelle": 33339.3785333665,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12495,13 +12495,13 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 43,211.63 € × taux 76.875% × 154/154",
-      "montant": 33218.938440188394,
+      "detail": "SR 43,211.63 € × taux 75.000% × 154/154",
+      "montant": 32408.720429452093,
       "regime": "sncf",
       "type_calcul": "annuites"
      }
     ],
-    "taux_liquidation": 0.7687499999999999,
+    "taux_liquidation": 0.75,
     "trimestres_requis": 167,
     "trimestres_valides": 160
    },

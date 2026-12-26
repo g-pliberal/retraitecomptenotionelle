@@ -3,10 +3,9 @@ id: surcote_regimes_speciaux
 intitule: >-
   Surcote des régimes spéciaux réformés en 2008, SNCF, RATP, IEG, CRPCEN, Comédie-Française
   et Opéra : un coefficient par trimestre d'assurance cotisé et effectué après le 1er juillet
-  2008, au-delà de l'âge que fixe chaque décret et en sus de la durée requise, pour qui
-  totalise au moins cent soixante trimestres, en sus desquels les IEG comptent toujours ; au
-  taux du fonctionnaire, 0,75 % pour un trimestre de 2008 et 1,25 % depuis 2009, dans la limite
-  de vingt trimestres tant que le décret l'écrit.
+  2008, au-delà de l'âge que fixe chaque décret et en sus de la durée requise, comptée pour
+  cent soixante trimestres au moins ; au taux du fonctionnaire, 0,75 % pour un trimestre de 2008
+  et 1,25 % depuis 2009, dans la limite de vingt trimestres tant que le décret l'écrit.
 regimes: [comedie_francaise, crpcen, ieg, opera_de_paris, ratp, sncf]
 etat: transcrite
 etape: liquider_chaque_regime
@@ -29,9 +28,9 @@ effet: >-
   selon son mois de naissance. Né le 1er février 1954 aux IEG, parti à soixante-trois ans et
   neuf mois : quarante-cinq mois de services depuis ses soixante ans, quinze trimestres, et
   non quatorze. Huit témoins sur 937 montent, de 0,33 % à 1,19 %, 1,05 % en médiane. Cinq
-  régimes sur six sont réparés ; pas l'Opéra, dont la surcote reste bornée par la durée
-  d'assurance totale, encore comptée par trimestres civils : il garde un trimestre d'écart
-  selon le mois de naissance. Le 1er décembre 2026, l'âge de la surcote de l'Opéra : le
+  régimes sur six sont réparés ; l'Opéra l'est depuis que la durée d'assurance totale, qui
+  borne sa surcote, se compte elle aussi au jour. Le 1er décembre 2026, l'âge de la surcote de
+  l'Opéra : le
   moteur la comptait depuis l'âge d'ouverture, quarante ans pour le ballet, quand l'article
   14, III, ne compte que les trimestres au-delà de soixante ans, puis, depuis le 13 août
   2011, de l'âge du 5° du I de l'article 6, de soixante à soixante-deux ans selon la
@@ -45,16 +44,22 @@ effet: >-
   bonifications de services (fiche `surcote_sans_bonifications`). Le même jour, le seuil des
   IEG : la CNIEG compte la surcote au-delà de cent soixante trimestres quand la durée requise
   est moindre ; l'agent né en 1954, entré à vingt-quatre ans et parti à soixante-cinq, en a
-  quatre, et non douze, 78,75 % de son salaire au lieu de 86,25 %.
+  quatre, et non douze, 78,75 % de son salaire au lieu de 86,25 %. Puis les cinq autres
+  régimes, de même : l'agent de la SNCF né en janvier 1950, entré à vingt-deux ans et parti à
+  soixante-trois, 164 trimestres pour 150 requis, passe lui aussi de douze à quatre. Le cent
+  soixantième trimestre n'ouvre plus d'un coup dix trimestres de surcote : elle part du suivant.
+  Trois comptes sont corrigés en même temps, dans les six régimes. Les mois que la carrière valide
+  sans cotiser, une fois la durée atteinte, ne sont plus remplacés par des mois cotisés d'avant : né
+  en janvier 1950, entré en janvier 1971, au chômage en 2012 et parti en janvier 2013, l'agent de la
+  SNCF a quatre trimestres de surcote, ceux de 2011, et non huit. Deux métiers tenus la même année
+  n'y comptent plus deux fois, celle du départ comprise : entré en janvier 1968, commerçant aussi
+  depuis 2005 et parti en janvier 2012, il en a huit, et non seize. Et la pension du 1er janvier 2009,
+  dont les services s'achèvent en décembre 2008, arrondit comme eux « à l'entier supérieur » : né en
+  août 1948 et entré à vingt ans, il en a deux, et non un.
 sources:
-  lu_le: 2026-12-01
+  lu_le: 2026-12-26
   prochaine_relecture: 2027-03-31
   a_relire:
-  - >-
-    La durée d'assurance totale des six régimes se compte encore par trimestres civils de
-    l'année d'entrée et de l'année du départ, et non pour la durée des services : à l'Opéra,
-    elle borne la surcote, qui varie d'un trimestre selon le mois de naissance. La compter
-    au mois, avec la proratisation qu'elle touche aussi.
   - >-
     Le temps partiel : les six articles réduisent le nombre de trimestres de surcote d'un
     agent à temps partiel ; le moteur ne le fait pas.
@@ -73,13 +78,33 @@ sources:
     période, qui est l'âge du 1° de son article 6 que l'article 12, III, nomme. L'Opéra
     lit sa table depuis le 1er décembre 2026 (`age_surcote_table`).
   - >-
-    Savoir si la SNCF, la RATP, la CRPCEN, l'Opéra et la Comédie-Française comptent, comme les
-    IEG, la surcote au-delà de cent soixante trimestres quand la durée requise est moindre :
-    leurs décrets ont la même phrase, « en sus du nombre de trimestres mentionné à l'alinéa
-    précédent », qui en nomme deux, la durée requise et cent soixante. La page de la CPR (SNCF)
-    ne parle que de « la durée nécessaire pour obtenir une pension au taux plein » ; le site de
-    la RATP refuse la lecture (403). Le modèle compte depuis la durée requise ; la question est
-    posée au propriétaire le 26 décembre 2026. La fiche reste `transcrite` jusque-là.
+    D'où partent les trimestres comptés, du seuil de cent soixante ou de la durée requise ? La
+    CNIEG l'écrit pour elle, et le ministre du travail pour la SNCF (question n° 05594) : du seuil.
+    Pour les quatre autres régimes, le modèle le déduit de leur décret, qui a la même phrase, et
+    d'un article sur les six (Franck Le Morvan, 2008). La RATP et l'Opéra n'en publient que la
+    condition, et la Comédie-Française rien. La page de la CRPCEN « Le montant de votre pension »
+    n'est connue que par l'extrait d'un moteur de recherche, son site étant fermé du 25 au
+    27 décembre 2026 : « du nombre de trimestres nécessaire pour obtenir le taux maximum de la
+    pension CRPCEN (ou de 160 trimestres si ce nombre de trimestres est inférieur) ». La relire, et y
+    lire la page « La surcote ». Trois documents taisent les cent soixante trimestres : la page
+    « Simuler ma retraite » de la CPR (SNCF) et sa note au COR du 25 mai 2016, « au-delà de la durée
+    nécessaire pour obtenir une pension au taux plein », et le tableau de la direction de la Sécurité
+    sociale, « idem FP ». Aucun exemple chiffré publié par ces cinq caisses : la fiche reste
+    `transcrite`.
+  - >-
+    La maladie d'un agent en activité : le moteur tient toute année de maladie pour validée sans
+    cotisation, et ne la compte pas dans la surcote. Lire ce que chaque règlement en dit.
+  - >-
+    À la RATP, l'article 24, II, compte des « trimestres de services effectués », et non « d'assurance
+    […] cotisés et effectués » comme les cinq autres règlements. Le modèle y compte aussi ceux d'un
+    autre métier, tenu après la régie ou en même temps.
+  - >-
+    Les trimestres de 2008 dans une pension prise après le 1er janvier 2009. Le modèle n'y garde que
+    les trimestres entiers de toute la période, comme pour les fonctionnaires (fiche
+    `surcote_fonction_publique`). À la lettre des décrets de décembre 2008, ceux de 2008 garderaient
+    leur arrondi « à l'entier supérieur » : l'agent de la SNCF né en janvier 1947 et entré en septembre
+    1968 a deux trimestres de surcote au 1er janvier 2009, et un seul au 1er février. L'écart est d'un
+    trimestre à 0,75 % au plus.
   - >-
     Aux IEG, borner la pension surcotée, majoration pour enfants comprise, au salaire de
     référence : « Ce taux sera donc ramené à 100 % » (circulaire de la CNIEG n° 2024-04, § 4). Le
@@ -130,6 +155,19 @@ sources:
     date: 2026-11-03
   - type: legifrance
     reference: >-
+      l'arrondi, dans l'index LEGI à jour au 25 décembre 2026 : « Le nombre de trimestres
+      correspondant est arrondi à l'entier supérieur », dans les six rédactions de 2008 (SNCF,
+      LEGIARTI000019108313 ; RATP, LEGIARTI000019104847 ; IEG, LEGIARTI000019226006 ; Opéra,
+      LEGIARTI000019138608 ; Comédie-Française, LEGIARTI000019122583 ; CRPCEN,
+      LEGIARTI000019375547) ; « Sont pris en compte pour ce calcul les trimestres entiers cotisés »
+      dans celles du 1er janvier 2009 (SNCF, LEGIARTI000020085562), que les décrets n° 2008-1497,
+      articles 4 à 6, II, 2° (LEGIARTI000020053681, LEGIARTI000020053683, LEGIARTI000020053685), et
+      n° 2008-1514, articles 2, 4 et 6, II, 2° (LEGIARTI000020076280, LEGIARTI000020076284,
+      LEGIARTI000020076288), rendent « applicables aux trimestres d'assurance cotisés et effectués à
+      compter du 1er janvier 2009 »
+    date: 2026-12-26
+  - type: legifrance
+    reference: >-
       décret n° 68-382 (Opéra), article 14, III : « au-delà de l'âge de 60 ans » du
       1er juillet 2008 au 12 août 2011 (LEGIARTI000018253858, LEGIARTI000019138608,
       LEGIARTI000020056984), puis « au-delà de l'âge mentionné au 5° du I de l'article 6 »
@@ -173,6 +211,63 @@ sources:
     url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/surcote.html
   - type: autre
     reference: >-
+      Franck Le Morvan, « ancien sous-directeur des retraites à la Direction de la Sécurité
+      sociale », « La réforme des régimes spéciaux de retraite », Regards sur l'actualité n° 344,
+      octobre 2008, note 24, sur les six régimes : « La surcote est de 3 % par annuité
+      supplémentaire cotisée au-delà de 60 ans et 160 trimestres (ou au-delà) ». Remis au COR,
+      séance du 11 février 2009, document n° 7
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1085.pdf
+  - type: autre
+    reference: >-
+      direction de la Sécurité sociale, « Les règles dans les différents régimes spéciaux », même
+      séance, document n° 9 : la durée, la décote et la surcote de la RATP, des IEG, de la CRPCEN,
+      de l'Opéra et de la Comédie-Française y sont « Idem CPRP SNCF (sauf décote : règles
+      transitoires spécifiques) », et celles de la SNCF, « Décote et surcote : idem FP (sauf décote
+      […]) » : les cent soixante trimestres n'y sont pas
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1087.pdf
+  - type: autre
+    reference: >-
+      réponse du ministre du travail à la question écrite n° 05594 de M. Charasse, Journal
+      officiel (Sénat) du 4 février 2010, page 265 : à la SNCF, chaque trimestre effectué «
+      postérieurement au jour où l'intéressé a totalisé une durée d'assurance tous régimes
+      supérieure à la durée requise pour obtenir une pension au taux maximal sans que cette durée
+      soit inférieure à 160 trimestres » ; les colonnes du fonctionnaire et du régime général n'ont
+      pas ces derniers mots
+    date: 2026-12-26
+    url: https://www.senat.fr/questions/base/2008/qSEQ080905594.html
+  - type: autre
+    reference: >-
+      RATP, note au COR, même séance, document n° 11, quand cent cinquante-deux trimestres étaient
+      requis : « Un dispositif de surcote permet de majorer la pension des salariés en activité et
+      justifiant de plus de 60 ans d'âge et 40 années d'assurance »
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1089.pdf
+  - type: autre
+    reference: >-
+      La retraite en clair, site privé de conseil, sans valeur officielle, sur la RATP, et de même sur
+      la SNCF et les IEG : « Si vous continuez à travailler au-delà de la durée d'assurance requise
+      (mais au moins 160 trimestres), […] chaque trimestre supplémentaire augmente votre pension de
+      1,25 % »
+    date: 2026-12-26
+    url: https://www.la-retraite-en-clair.fr/parcours-professionnel-regimes-retraite/regimes-speciaux-retraite/retraite-agents-ratp
+  - type: autre
+    reference: >-
+      caisse de retraites de l'Opéra, page « Principes de la décote / surcote » : aux « assurés qui
+      justifient de la durée requise pour obtenir le taux plein (sans être inférieure à 160
+      trimestres) tous régimes de sécurité sociale confondus »
+    date: 2026-12-26
+    url: http://www.cropera.fr/index.php/36-actif-ve/16-principe-de-la-decote-surcote
+  - type: autre
+    reference: >-
+      CRPCEN, note au COR, séance du 25 mai 2016, document n° 9.3 : « un dispositif de surcote qui
+      bénéficie aux salariés justifiant d'au moins 160 trimestres de durée d'assurance et qui
+      poursuivent leur activité au-delà de 60 ans »
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3394.pdf
+  - type: autre
+    reference: >-
       CPR (SNCF), « Simuler ma retraite » : « 0,75% par trimestre, pour les trimestres
       supplémentaires cotisés et effectués entre le 1er juillet 2008 et le 31 décembre 2008,
       1,25% par trimestre, pour les trimestres supplémentaires cotisés et effectués depuis le
@@ -192,6 +287,12 @@ textes_a_rattacher:
     code des pensions civiles et militaires de retraite, L. 14, III (LEGIARTI000006362704,
     LEGIARTI000019959691)
 - reference: loi n° 2008-1330 du 17 décembre 2008, article 89, III (JORFARTI000019943457)
+- reference: >-
+    décret n° 2008-1497, articles 4 à 6, II, 2° (LEGIARTI000020053681, LEGIARTI000020053683,
+    LEGIARTI000020053685)
+- reference: >-
+    décret n° 2008-1514, articles 2, 4 et 6, II, 2° (LEGIARTI000020076280, LEGIARTI000020076284,
+    LEGIARTI000020076288)
 textes_sans_effet:
 - id: LEGIARTI000048844775
   article: code des pensions civiles et militaires de retraite, L. 14
@@ -212,13 +313,16 @@ code:
   moteur: >-
     `liquider.trimestres_de_surcote_regimes_speciaux`, pour toute période dont le barème de
     décote est celui des régimes spéciaux (`bareme_decote`, fiche `decote_regimes_speciaux`) :
-    rien sous cent soixante trimestres ; sinon le plus petit des trimestres au-delà de la
-    durée requise et des trimestres cotisés depuis l'âge de la surcote (`ouvrir.age_surcote`)
-    et depuis le 1er juillet 2008 jusqu'à la date d'effet de la pension, les services comptés
-    « pour leur durée », au mois, l'année du départ comprise, et les seuls « trimestres
-    entiers » du total retenus (`trimestresCotisesAuMois`, comme à la Banque de France).
-    `surcote_seuil_minimal`, que posent les périodes des IEG depuis 2008 : la durée requise n'y
-    est pas comptée sous cent soixante trimestres.
+    rien sous cent soixante trimestres ; sinon, des derniers trimestres de la durée, ceux qui
+    dépassent la durée requise, les seuls cotisés (`cotisesParmiLesDerniers`), depuis l'âge de la
+    surcote (`ouvrir.age_surcote`) et depuis le 1er juillet 2008 jusqu'à la date d'effet de la
+    pension, les services comptés « pour leur durée », au mois, l'année du départ comprise, et le
+    même mois une fois quand deux métiers s'y cumulent (`trimestresCotisesAuMois`, que lisent aussi la
+    Banque de France et la borne de la décote, `borneDeLaDuree`). Les mois sans cotisation se mesurent
+    comme la durée d'assurance les compte (`lignesSansCotisationAuJour`). Du total, les seuls
+    « trimestres entiers », ou l'entier supérieur quand les services s'achèvent avant 2009.
+    `surcote_seuil_minimal`, que posent les périodes des six régimes depuis 2008 : la durée
+    requise n'y est pas comptée sous cent soixante trimestres.
     `liquider.coefficient_surcote_regimes_speciaux` : ceux de 2009 et après au taux de la
     période (`surcote_par_trimestre`), ceux de 2008 au taux que le barème `fonction_publique`
     de `legislation/surcote_baremes.csv` donne à leur date, 0,75 % ; au plus
@@ -232,7 +336,8 @@ code:
     soixante ans avant 1957, soixante-deux à compter de 1962.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime,
-    trimestresDeSurcoteRegimesSpeciaux, coefficientSurcoteRegimesSpeciaux,
+    trimestresDeSurcoteRegimesSpeciaux, cotisesParmiLesDerniers, lignesSansCotisationAuJour,
+    coefficientSurcoteRegimesSpeciaux,
     SURCOTE_REGIMES_SPECIAUX_DEPUIS, SURCOTE_AU_TAUX_DE_2009_DEPUIS,
     BAREMES_REGIMES_SPECIAUX, trimestresCotisesAuMois ; moteur/js/droit/compter.js :
     trimestresDeLaLigneEntre ;

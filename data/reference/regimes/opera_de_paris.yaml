@@ -107,6 +107,8 @@ liquidation:
     bareme_decote: decote_opera_de_paris
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « sans être inférieure à cent soixante trimestres » (décret n° 68-382, article 14, III ; fiche `surcote_regimes_speciaux`)
+    surcote_seuil_minimal: 160
     # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
     age_surcote_table: opera_de_paris
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
@@ -166,6 +168,7 @@ liquidation:
     bareme_decote: decote_opera_de_paris
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
     age_surcote_table: opera_de_paris
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
@@ -221,6 +224,7 @@ liquidation:
     bareme_decote: decote_opera_de_paris
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    surcote_seuil_minimal: 160
     # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
     age_surcote_table: opera_de_paris
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -357,7 +361,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "26284d17e02d"}
+  relue: {le: 2026-12-26, regle: "66a47fe83c87"}
   ident: opera_de_paris
   rang: 330
   famille: special

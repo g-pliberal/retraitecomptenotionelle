@@ -8480,24 +8480,21 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 107 fiches : 67 régimes en cours, 23 fermés et 17 annexes. Liste
-confrontée à six IA et à l'Union Retraite. Lire `docs/definitions.md` avant
-d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les effectifs de la
-Caisse des dépôts, sites rouverts le 28 décembre ; la décote des artisans
+(`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Liste confrontée
+à six IA, à l'Union Retraite. Lire `docs/definitions.md` avant d'ajouter fiche
+ou chiffre. Reste : les effectifs de la Caisse des dépôts et la surcote des
+clercs de notaire, sites rouverts le 28 décembre ; la décote des artisans
 d'avant juin 2009, leur réversion ; l'âge, la décote et la surcote des IEG ;
-les taux de cotisation de 2027, dès parution ; le chômage des maîtres du privé
-aux complémentaires, après 1994 ; la réforme calédonienne ; les fiches à une
-seule année ; les pensions moyennes que la DREES n'a pas ; les règlements du
-port de Strasbourg et des sénateurs, les points d'un notaire d'Alsace-Moselle ;
-l'appel des artisans d'avant 1973 ; deux règles de la CNRACL ; relire à leur
-source les listes de la Cnav.
+celle de trois autres régimes (première note) ; les taux de cotisation de 2027 ;
+le chômage des maîtres du privé aux complémentaires, après 1994 ; la réforme
+calédonienne ; les fiches à une seule année ; les pensions moyennes que la DREES
+n'a pas ; les règlements du port de Strasbourg et des sénateurs, les points d'un
+notaire d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux règles de la
+CNRACL ; les listes de la Cnav, à leur source.
 Notes récentes :
+`193/2026-12-26-la-surcote-des-cinq-autres-regimes.md`,
 `193/2026-12-26-les-pensions-moyennes.md`,
-`193/2026-12-26-les-services-actifs-des-electriciens.md`,
-`193/2026-12-26-les-noms-en-doute.md`,
-`193/2026-12-26-les-listes-de-la-cnav.md`,
-`193/2026-12-26-les-effectifs-du-second-classeur.md`,
-`193/2026-12-26-les-deux-analyses-de-claude.md`.
+`193/2026-12-26-les-services-actifs-des-electriciens.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

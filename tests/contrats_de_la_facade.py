@@ -429,6 +429,7 @@ class _Regles_liquider:
             trimestres,
             requis,
             age_surcote,
+            au_jour=None,
     ) -> int: ...
     @staticmethod
     def valeur_du_point(moteur, code, quand) -> tuple[float, Fiabilite] | None: ...

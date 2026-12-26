@@ -17,7 +17,13 @@ et militaires de retraite ». Lu dans l'index LEGI le 3 novembre 2026 :
   1er janvier 2017, à la SNCF, à la RATP, aux IEG et à l'Opéra, et aussi à la
   CRPCEN et à la Comédie-Française, dont les décrets de septembre 2011 la
   suppriment à cette date (n° 2011-1112, articles 4 et 13 ; n° 2011-1134,
-  articles 7 et 13), lus le 26 décembre 2026.
+  articles 7 et 13), lus le 26 décembre 2026 ;
+- les trimestres de surcote sont ceux « en sus » de la durée requise, « sans être
+  inférieure à cent soixante trimestres » : du cent soixante et unième au plus
+  tôt, lu le 26 décembre 2026 avec ce que publient la CNIEG, et le ministre du
+  travail pour la SNCF ; déduit de la même phrase pour les quatre autres ;
+- leur nombre est « arrondi à l'entier supérieur » dans les rédactions de 2008,
+  et ne compte que « les trimestres entiers cotisés » pour ceux de 2009 et après.
 
 Le modèle servait 0,75 % à tout trimestre de la SNCF de 2009 à 2017, 1,25 %
 à ceux de 2008 des cinq autres, et aucune limite. Chaque cas est posé à la
@@ -59,8 +65,8 @@ CAS = {
     # depuis ses soixante ans, au taux de 2009, comme le modèle le servait.
     "ratp_1951": ("agent_ratp", "ratp", 1951, 1, 20, 65.0, 0, 20),
     # Né en janvier 1950, l'agent de l'Opéra part en janvier 2016 :
-    # vingt-six trimestres au-delà de la durée requise, tous de 2009 et
-    # après ; la limite de vingt les arrête. Le modèle : 1,325.
+    # vingt-quatre trimestres depuis ses soixante ans, autant en sus de cent
+    # soixante ; la limite de vingt les arrête. Le modèle : 1,325.
     "opera_1950": ("personnel_opera", "opera_de_paris", 1950, 1, 20, 66.0, 0, 20),
     # L'âge d'où court la surcote de l'Opéra n'est pas l'âge d'ouverture du
     # ballet, quarante ans : le III de l'article 14 ne compte que les
@@ -164,13 +170,14 @@ def test_chaque_trimestre_de_surcote_a_le_taux_de_sa_date_dans_la_limite_du_decr
 
 
 @pytest.mark.parametrize("statut, regime, naissance, trimestres", [
-    # Partis en janvier 2016 : 150 requis à la SNCF, 161 à la Banque de France, où la règle vaut
-    # dès cette année-là.
+    # Partis en janvier 2016 : cent soixante au moins à la SNCF, 161 à la Banque de France, où la
+    # règle vaut dès cette année-là.
     ("agent_sncf", "sncf", 1952, 16), ("agent_banque_de_france", "banque_de_france", 1952, 3),
-    # Partis en janvier 2019 : 150 requis, 158 à la CRPCEN, 162 à la Comédie-Française.
-    ("agent_sncf", "sncf", 1955, 14), ("agent_ratp", "ratp", 1955, 14),
-    ("personnel_opera", "opera_de_paris", 1955, 14),
-    ("clerc_de_notaire", "crpcen", 1955, 6),
+    # Partis en janvier 2019 : 150 requis, 158 à la CRPCEN, et la surcote ne part que de cent
+    # soixante ; 162 requis à la Comédie-Française.
+    ("agent_sncf", "sncf", 1955, 4), ("agent_ratp", "ratp", 1955, 4),
+    ("personnel_opera", "opera_de_paris", 1955, 4),
+    ("clerc_de_notaire", "crpcen", 1955, 4),
     ("personnel_comedie_francaise", "comedie_francaise", 1955, 2),
     # La caisse des IEG les garde « si le début de la période de surcote intervient avant le
     # 1er janvier 2017 » (circulaire de la CNIEG n° 2024-04, § 2) : cent soixante trimestres à
@@ -255,3 +262,137 @@ def test_la_surcote_des_ieg_se_compte_au_dela_de_cent_soixante_trimestres(simula
                    if p.regime == "ieg")
     lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
     assert lu == pytest.approx(TAUX_PLEIN * (1.0 + 0.0125 * trimestres), abs=5e-4 + 1e-9)
+
+
+#: Les cinq autres règlements : leur statut, leur régime.
+LES_CINQ_AUTRES = [("agent_sncf", "sncf"), ("agent_ratp", "ratp"),
+                   ("clerc_de_notaire", "crpcen"), ("personnel_opera", "opera_de_paris"),
+                   ("personnel_comedie_francaise", "comedie_francaise")]
+
+#: Une carrière dans le régime : l'année de naissance, l'année et le mois de l'entrée, les années de
+#: chômage non indemnisé, la date d'effet, puis les trimestres de surcote à 0,75 % et à 1,25 %. La
+#: durée requise y est de 150 trimestres, 154 à la Comédie-Française pour les nés de 1950.
+CAS_DES_CINQ_AUTRES = {
+    # 164 trimestres, douze depuis les soixante ans : quatre en sus de cent soixante.
+    "quatre_en_sus": (1950, (1972, 1), (), (2013, 1), 0, 4),
+    # Cent soixante trimestres, pas un de plus.
+    "pas_un_en_sus": (1950, (1973, 1), (), (2013, 1), 0, 0),
+    # 164 trimestres, six depuis juillet 2008 : le 160e est fait le 31 décembre 2008, et les deux de
+    # 2008 ne sont plus « en sus ».
+    "atteints_fin_2008": (1947, (1969, 1), (), (2010, 1), 0, 4),
+    # Un trimestre de plus : celui d'octobre 2008, à 0,75 %, puis les quatre de 2009.
+    "atteints_en_septembre_2008": (1947, (1968, 10), (), (2010, 1), 1, 4),
+    # Cent soixante trimestres au 30 juin 2008, puis deux mois et cinq mois : « Le nombre de
+    # trimestres correspondant est arrondi à l'entier supérieur », dans les rédactions de 2008.
+    "deux_mois_de_2008": (1947, (1968, 7), (), (2008, 9), 1, 0),
+    "cinq_mois_de_2008": (1947, (1968, 7), (), (2008, 12), 2, 0),
+    # Cent soixante au 31 août 2008, puis quatre mois, les derniers de décembre : les « trimestres
+    # entiers cotisés » ne valent que pour ceux « effectués à compter du 1er janvier 2009 » (décret
+    # n° 2008-1514, articles 2 et 4, II ; décret n° 2008-1497, articles 4 à 6, II).
+    "quatre_mois_de_2008": (1947, (1968, 9), (), (2009, 1), 2, 0),
+    # Cinq mois encore, mais de 2009 : un seul trimestre entier.
+    "cinq_mois_de_2009": (1947, (1969, 1), (), (2009, 6), 0, 1),
+    # Cent soixante au 31 décembre 2010. Le chômage de 2012 compte dans la durée, mais n'est pas
+    # cotisé : restent les quatre trimestres de 2011.
+    "au_chomage_en_2012": (1950, (1971, 1), (2012,), (2013, 1), 0, 4),
+    # Au chômage dès 2011 : les seuls trimestres cotisés après soixante ans, ceux de 2010, sont du
+    # nombre des cent soixante.
+    "au_chomage_en_2011": (1950, (1971, 1), (2011,), (2012, 1), 0, 0),
+}
+
+
+@pytest.mark.parametrize("cle", CAS_DES_CINQ_AUTRES)
+@pytest.mark.parametrize("statut, regime", LES_CINQ_AUTRES)
+def test_la_surcote_des_cinq_autres_part_aussi_de_cent_soixante_trimestres(
+        simulateur, statut, regime, cle):
+    """« Lorsque la durée d'assurance […] est supérieure au nombre de trimestres nécessaires pour
+    obtenir le pourcentage maximum de la pension […], sans être inférieure à cent soixante
+    trimestres », les trimestres comptés sont ceux « en sus du nombre de trimestres mentionné à
+    l'alinéa précédent » (décret n° 2008-637, article 24, II, et les quatre autres). Le ministre du
+    travail l'écrit de la SNCF : chaque trimestre effectué « postérieurement au jour où l'intéressé a
+    totalisé une durée d'assurance tous régimes supérieure à la durée requise […] sans que cette durée
+    soit inférieure à 160 trimestres » (réponse à la question écrite n° 05594, Journal officiel du
+    Sénat du 4 février 2010). Les quatre autres décrets ont la même phrase ; leurs caisses n'en
+    publient que la condition, ou rien (fiche ``surcote_regimes_speciaux``)."""
+    annee, entree, chomage, effet, a_0_75, a_1_25 = CAS_DES_CINQ_AUTRES[cle]
+
+    def age(date) -> float:
+        return date[0] - annee + (date[1] - 1) / 12
+
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=annee, mois_naissance=1, jour_naissance=1, sexe="H",
+        age_liquidation=age(effet), macro=simulateur.macro,
+        metiers=[Metier(affiliation=statut, age_debut=age(entree))],
+        interruptions={an: "chomage_non_indemnise" for an in chomage} or None)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == effet
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == regime)
+    lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
+    assert lu == pytest.approx(
+        TAUX_PLEIN * (1.0 + 0.0075 * a_0_75 + 0.0125 * a_1_25), abs=5e-4 + 1e-9)
+
+
+#: Un commerce tenu en même temps que le métier, ou une fin de carrière sans cotiser : l'année de
+#: naissance, l'année et le mois de l'entrée, l'année où s'ouvre le commerce, les années de chômage non
+#: indemnisé dans le régime, la date d'effet, puis les trimestres de surcote à 0,75 % et à 1,25 %.
+CAS_DES_ANNEES_PARTAGEES = {
+    # Huit trimestres depuis soixante ans, en 2010 et en 2011, le commerce ou non : « Une année
+    # civile ne peut compter pour plus de quatre trimestres » (décret n° 2008-637, article 24, III,
+    # 2°, et les quatre autres).
+    "commerce": (1950, (1968, 1), 2005, (), (2012, 1), 0, 8),
+    # Deux trimestres de 2008 à 0,75 %, quatre de 2009 à 1,25 %.
+    "commerce_en_2008": (1948, (1968, 1), 2005, (), (2010, 1), 2, 4),
+    # Parti en cours d'année : seize mois après les cent soixante trimestres du 31 décembre 2008, puis
+    # dix-huit après ceux du 31 décembre 2010, et les seuls trimestres entiers.
+    "commerce_parti_en_mai": (1948, (1969, 1), 2005, (), (2010, 5), 0, 5),
+    "commerce_parti_en_juillet": (1950, (1971, 1), 2005, (), (2012, 7), 0, 6),
+    # Cent soixante trimestres au 31 décembre 2010. L'année 2011 est cotisée au régime, et 2012, qu'il
+    # passe au chômage, à son commerce.
+    "commerce_et_chomage": (1950, (1971, 1), 2005, (2012,), (2013, 1), 0, 8),
+    # Cent soixante trimestres au 31 janvier 2010, puis vingt-trois mois cotisés, sept trimestres
+    # entiers. Les mois de chômage de 2012, l'année du départ, sont dans la durée sans être cotisés.
+    "chomage_deux_mois": (1949, (1970, 2), None, (2012,), (2012, 3), 0, 7),
+    "chomage_sept_mois": (1949, (1970, 2), None, (2012,), (2012, 8), 0, 7),
+    # Cent soixante trimestres au 31 décembre 2010, et plus rien de cotisé.
+    "chomage_deux_ans": (1950, (1971, 1), None, (2011, 2012), (2013, 1), 0, 0),
+}
+
+
+@pytest.mark.parametrize("statut, regime, cle", [
+    (statut, regime, cle) for statut, regime in LES_CINQ_AUTRES for cle in CAS_DES_ANNEES_PARTAGEES
+    # La RATP compte des « trimestres de services » : ceux d'un autre métier y sont à lire.
+    if (regime, cle) != ("ratp", "commerce_et_chomage")])
+def test_un_mois_ne_compte_qu_une_fois_dans_la_surcote(simulateur, statut, regime, cle):
+    """Seuls surcotent les « trimestres d'assurance […] cotisés et effectués […] en sus » : un mois en
+    est un tiers de trimestre, qu'il porte deux métiers ou un seul, et le mois sans cotisation tient
+    sa place dans la durée sans en donner."""
+    annee, entree, commerce, chomage, effet, a_0_75, a_1_25 = CAS_DES_ANNEES_PARTAGEES[cle]
+
+    def age(date) -> float:
+        return date[0] - annee + (date[1] - 1) / 12
+
+    metiers = [Metier(affiliation=statut, age_debut=age(entree))]
+    if commerce:
+        metiers.append(Metier(affiliation="commercant", age_debut=age((commerce, 1)), cumul=True))
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=annee, mois_naissance=1, jour_naissance=1, sexe="H",
+        age_liquidation=age(effet), macro=simulateur.macro, metiers=metiers,
+        interruptions={an: "chomage_non_indemnise" for an in chomage} or None)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == effet
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == regime)
+    lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
+    assert lu == pytest.approx(
+        TAUX_PLEIN * (1.0 + 0.0075 * a_0_75 + 0.0125 * a_1_25), abs=5e-4 + 1e-9)
+
+
+def test_cent_soixante_trimestres_aux_six_reglements_et_a_eux_seuls(simulateur):
+    """« Sans être inférieure à cent soixante trimestres » : l'index LEGI, interrogé le 26 décembre
+    2026, n'a cette phrase qu'aux six règlements, dans chacune de leurs rédactions depuis le
+    1er juillet 2008. Chaque période qui y sert une surcote en porte le seuil, et aucune autre : à
+    la fonction publique et à la Banque de France, la surcote part de la durée requise."""
+    seuils = {regime.code: {ligne["surcote_seuil_minimal"] for ligne in regime.liquidation
+                            if ligne["surcote_par_trimestre"]}
+              for regime in simulateur.catalogue}
+    assert {code: seuil for code, seuil in seuils.items() if seuil - {None}} == {
+        code: {160} for code in ("ieg", *(regime for _, regime in LES_CINQ_AUTRES))}

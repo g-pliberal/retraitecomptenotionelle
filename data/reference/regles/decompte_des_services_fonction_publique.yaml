@@ -519,8 +519,8 @@ textes_a_rattacher:
   change: la date à laquelle la CNRACL compte ses annuités au semestre
 code:
   javascript: >-
-    moteur/js/droit/compter.js : compter, joursDeLaLigne, arrondirLesServices, Durees,
-    servicesDuCodeDe1948 ;
+    moteur/js/droit/compter.js : compter, joursDeLaLigne, ecartDesAnneesAuJour,
+    arrondirLesServices, Durees, servicesDuCodeDe1948 ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime, trimestresDeDecote,
     liquidationParQuarts ; moteur/js/revalorisation.js : liquideeANouveauALEcheance ;
     moteur/js/carriere.js : AnneeCarriere, Carriere.tranchesDeService, dureeDeService ;
@@ -530,7 +530,7 @@ code:
     duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle,
     age_reduit_des_meres, liquidation_par_quarts, nouvelle_liquidation_par_quarts
   tests: [tests/test_decompte_des_services.py, tests/test_services_au_mois.py,
-    tests/test_trajectoire.py,
+    tests/test_trajectoire.py, tests/test_cumul_activites.py,
     tests/test_pensions_de_l_etat_de_1948.py, tests/test_code_des_pensions_de_1964.py]
   moteur: >-
     Durees en porte le décompte (jours, decompte, ecart_au_jour, services_liquidables,
@@ -555,6 +555,12 @@ historique:
   occupe le plus. Aide-soignante de trente et un à quarante-huit ans, dix-sept ans tout
   juste, puis salariée, l'assurée née en mai 1970 n'en avait que seize ans et sept mois :
   elle attendait soixante-quatre ans, et part à cinquante-huit.
+- >-
+  2026-12-26 — l'année du départ ne compte plus que les mois écoulés, même avec deux
+  métiers (fiche `un_statut_par_annee`) : né en janvier 1955, entré en janvier 1980,
+  commerçant aussi depuis 2005 et parti en juillet 2018, le fonctionnaire de l'État a 154
+  trimestres, et non 156, et la décote qu'il aurait sans son commerce : 26 784,74 € par an
+  de l'État, au lieu de 27 172,92 €.
 reformes:
 - fillon_2003
 effet: >-
