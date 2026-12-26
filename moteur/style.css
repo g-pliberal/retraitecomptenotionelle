@@ -53,6 +53,37 @@
   font-family: "Jost"; font-style: normal; font-weight: 400 800;
   font-display: swap; src: url(polices/jost-latin.woff2) format("woff2");
 }
+/* LEUR REPLI, le temps qu'elles arrivent : l'Arial du système, étirée à leur
+   chasse et posée sur leur ligne. Une page se peint avant ses polices sur une
+   ligne lente ; dans la police du système, plus large, le bandeau y prenait
+   une rangée de plus et les titres une ligne, puis tout remontait sous les
+   yeux du lecteur (`test_une_police_en_retard_ne_deplace_rien`). La chasse
+   (`size-adjust`) est le rapport des longueurs d'une même phrase française
+   dans les deux polices, resserré d'un point au gras de Jost, où l'accueil
+   d'un téléphone coupe son titre au même mot ; la montée et la descente, les
+   leurs, divisées par elle. */
+@font-face {
+  font-family: "Jost repli"; font-weight: 400 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 95.5%; ascent-override: 112%; descent-override: 39.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Jost repli"; font-weight: 600 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 96.4%; ascent-override: 111%; descent-override: 39.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 100 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 102.8%; ascent-override: 92.4%; descent-override: 22.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 98.2%; ascent-override: 96.8%; descent-override: 23.4%; line-gap-override: 0%;
+}
 /* Atkinson Hyperlegible, la police « très lisible » du panneau « Affichage »
    (action 189, étape 7), celle du site du parti : dessinée par le Braille
    Institute pour que les lettres qui se ressemblent se distinguent. Une page
@@ -207,12 +238,13 @@
   --t-titre: clamp(2.25rem, 5vw, 3.5rem);
   /* La police des titres. Le nom `--serif` est resté : c'est celui que les
      règles et les hôtes connaissent. */
-  --jost: "Jost", "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --jost: "Jost", "Jost repli", "Futura", "Century Gothic", "Avenir Next", system-ui,
+    sans-serif;
   --titres: var(--jost);
   --serif: var(--titres);
   /* La police du texte, que le panneau « Affichage » peut changer. */
-  --police: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --police: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 /* LES RÉGLAGES D'AFFICHAGE DU LECTEUR (action 189, étape 7), ceux du panneau
    du site du parti, sans son thème sombre. Le script d'en-tête de la page les

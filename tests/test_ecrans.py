@@ -121,6 +121,21 @@ class _Silencieux(http.server.SimpleHTTPRequestHandler):
             time.sleep(0.4)
         super().copyfile(source, outputfile)
 
+    def do_GET(self):
+        """Le fichier d'emblée, sauf une police que demande une page ouverte
+        avec ``?polices=<millisecondes>`` : elle attend d'autant, comme sur une
+        ligne lente ou une machine chargée, et la page suivante la redemande."""
+        retard = parse_qs(urlsplit(self.headers.get("Referer", "")).query).get("polices")
+        self.police_en_retard = bool(retard) and self.path.endswith(".woff2")
+        if self.police_en_retard:
+            time.sleep(int(retard[0]) / 1000)
+        super().do_GET()
+
+    def end_headers(self):
+        if getattr(self, "police_en_retard", False):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
 
 def mesures() -> tuple:
     """Ce que le navigateur a mesuré : chaque route à chaque largeur,
@@ -374,6 +389,34 @@ def test_ce_qui_est_peint_garde_sa_place_quand_la_suite_de_la_page_arrive():
               + " ; ".join(", ".join(d["sources"]) for d in c["decalages"])
               for c in rendu["chargements"] if c["cls"] > CLS_MAXIMAL]
     assert not fautes, f"{len(fautes)} pages bougent :\n" + "\n".join(fautes)
+
+
+#: Ce qu'attendent les polices dans le test qui suit, en millisecondes : la page
+#: est peinte quand elles arrivent, et la demi-seconde où Chromium ne compte
+#: aucun décalage, après le passage à l'écran d'un téléphone, est finie.
+RETARD_DES_POLICES = 800
+
+
+def test_une_police_en_retard_ne_deplace_rien():
+    """Un texte prend d'emblée sa place, que sa police soit là ou non.
+
+    Le 26 décembre 2026, la suite de GitHub comptait à l'accueil un CLS de
+    0,252, une fois sur des dizaines, et la mise en ligne attendait : la page se
+    peignait dans la police du système, plus large, puis remontait d'une ligne
+    à l'arrivée de la sienne. Un lecteur dont la ligne est lente le voyait sur
+    les dix pages, de 0,3 à 0,5 au bureau. La police de repli a maintenant la
+    chasse et la hauteur de celle qu'elle attend (``moteur/style.css``).
+    """
+    routes = []
+    for route in ROUTES:
+        page, diese, saisie = route.partition("#")
+        routes.append(f"{page}?polices={RETARD_DES_POLICES}{diese}{saisie}")
+    rendus = jouer_ensemble(*({"chargements": [{"largeur": l, "hauteur": h}], "routes": routes}
+                              for l, h in CHARGEMENTS))
+    fautes = [f"{c['route'][:40]} à {c['largeur']} points : CLS {c['cls']:.3f} — "
+              + " ; ".join(", ".join(d["sources"]) for d in c["decalages"])
+              for rendu in rendus for c in rendu["chargements"] if c["cls"] > CLS_MAXIMAL]
+    assert not fautes, f"{len(fautes)} chargements décalent :\n" + "\n".join(fautes)
 
 
 #: La charte du Parti Libéral Français, celle de son site « Fonction publique :
