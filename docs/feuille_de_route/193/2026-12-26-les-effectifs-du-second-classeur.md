@@ -54,14 +54,17 @@ pensions et 859 réversions selon le classeur), dont le site ne répond pas ; 25
 CARPIMKO ; 12 989 bénéficiaires du RETREP en 2013.
 
 **Le soir même, ce que publie la Caisse des dépôts, cherché ailleurs** : le budget de l'aviation
-civile, la Cour des comptes, le Sénat, le COR, le budget de l'enseignement scolaire, le site
-principal de la Caisse, resté ouvert. Aucun ne compte les allocataires de ses petits fonds, et les
-archives du web ne répondent pas. Quatre fiches y gagnent pourtant :
+civile et celui de l'enseignement scolaire, la Cour des comptes, le Sénat, le COR, le site principal
+de la Caisse, resté ouvert. Seul le COR y compte des retraités, ceux du personnel des mines.
+L'enquête annuelle de la Drees ne couvre que les régimes obligatoires, et le rapport de 2023 de la
+Cour sur la Caisse n'en étudie que trois. Les archives du web ne répondent pas. Quatre fiches y
+gagnent pourtant :
 
 - *Contrôleurs aériens* : la fiche dit d'où vient l'argent de leur allocation. En 2025, une retenue
   de 24,6 % sur l'indemnité des 4 100 contrôleurs en activité a rapporté 17,7 millions d'euros,
-  l'aviation civile n'a rien versé, et le fonds a payé 25,9 millions. La Cour des comptes le juge
-  « financièrement insoutenable » : 41,2 millions de réserves fin 2024, épuisées en 2032.
+  l'aviation civile n'a rien versé, et le fonds a payé environ 25,9 millions. La Cour des comptes le
+  juge « financièrement insoutenable » : ses réserves, 41,2 millions fin 2024, seraient épuisées en
+  2032 si l'aviation civile ne versait plus rien.
 - *Air comprimé de Paris* : la fiche disait que la société payait ses anciens agents. C'est la Ville
   de Paris, depuis un avenant de 1985 à la concession.
 - *Personnel des mines* : 580 retraités fin 2023, et 8 millions d'euros de pensions, selon le COR.
@@ -72,8 +75,9 @@ contrôleurs aériens (1 166 fin 2024 selon le classeur), la Sudac (70, et qui l
 générale des eaux (9), la Sevesc (3), les ouvriers de l'Imprimerie nationale (1 471),
 Fort-de-France (75) et le personnel statutaire des mines depuis 2022. Le COR lui compte 72 cotisants
 fin 2022, autant que la Caisse fin 2021 : une des deux années est sans doute fausse. Prendre les
-rapports de 2025, que la Caisse a commencé à publier. Le rapport 2025 de l'IEOM sur la Nouvelle-Calédonie, qui
-compte peut-être ses fonctionnaires, ne répondait pas non plus.
+rapports de 2025, que la Caisse a commencé à publier : le premier, `SUDAC_2025.pdf`, est au même
+endroit que les précédents. Le rapport 2025 de l'IEOM sur la Nouvelle-Calédonie, qui compte
+peut-être ses fonctionnaires, ne répondait pas non plus.
 
 Tests : `tests/test_page_caisses.py`, `tests/test_chiffres_observes.py`,
 `tests/test_phrases_des_fiches.py`.

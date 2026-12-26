@@ -1181,7 +1181,7 @@ allocataires, mais ses sites étaient fermés du 25 au 27 décembre. D'autres so
 leur argent. L'allocation des contrôleurs aériens vit d'une retenue de 24,6 % sur leur indemnité :
 17,7 millions d'euros en 2025, pour environ 25,9 millions versés. L'aviation civile n'a rien ajouté cette
 année-là, et les réserves, 41,2 millions fin 2024, seraient épuisées en 2032
-([Cour des comptes, avril 2026, page 44](https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Controle-exploitation-aeriens.pdf)).
+([Cour des comptes, avril 2026, pages 44 à 46](https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Controle-exploitation-aeriens.pdf)).
 Les pensions de l'air comprimé de Paris sont à la charge de la Ville depuis un avenant de 1985, et non
 de la société, comme la fiche l'écrivait
 ([histoire de la société, page 149](http://tristandelabroise.free.fr/IMG/pdf/histoire-de-la-sudac.pdf)).
