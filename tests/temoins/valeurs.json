@@ -6,7 +6,7 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "91cae87582fa5c3b"
+  "valeur": "8e953f19d5e39fcc"
  },
  "test_cout.py::grille du coût bâtie": {
   "valeur": "cafc565c8252b403"
@@ -102,13 +102,13 @@
   "valeur": "20dcb89e8c6f5dd8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
-  "valeur": "e7a46acb9fecbb7a"
+  "valeur": "7edadfa0c3f821c1"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
   "valeur": "672011fef5ba16e8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
-  "valeur": "f695a4ee63f3cb61"
+  "valeur": "76e2ef017d1d0842"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/33": {
   "valeur": "44f1f030993715ea"
@@ -279,13 +279,13 @@
   "valeur": "2d78dc8a08d2992a"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "e22cd776f8c17153"
+  "valeur": "665c7660e6b6428c"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "3c28e6f352e43344"
+  "valeur": "dcdb60b0c8b7abc4"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "32a0213d3c00f092"

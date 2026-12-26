@@ -157,8 +157,9 @@ sources:
       nécessaires pour atteindre le seuil de déclenchement de la surcote » est de 160 jusqu'aux
       nés de juin 1953 et aux droits ouverts avant le 1er juillet 2013 ; la période de surcote
       commence « le lendemain (jour inclus) du jour de l'atteinte de la condition liée à la durée
-      d'assurance tous régimes ». De ses exemples, tous d'agents sédentaires, que le statut
-      `agent_ieg` ne porte pas, celui de Monsieur A, qui ne tient qu'à l'âge, se rejoue
+      d'assurance tous régimes ». De ses exemples, tous d'agents sédentaires, dont le statut
+      `agent_ieg` ne porte pas la durée requise, celui de Monsieur A, qui ne tient qu'à l'âge,
+      se rejoue
     date: 2026-12-26
     url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
   - type: autre

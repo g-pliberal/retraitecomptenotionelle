@@ -1,0 +1,229 @@
+"""Le sixième des services actifs de l'électricien et du gazier.
+
+« Pour les personnes dont le recrutement en qualité d'agent statutaire a été effectué avant le
+1er janvier 2009 : - Les services classés actifs sont bonifiés d'un sixième de la durée des
+services effectifs dans ladite catégorie » (statut national, annexe 3, article 2, 1°, c), « deux
+mois pour un an de services actifs à 100%, proratisé en fonction du temps de travail et du taux
+de services actifs » (CNIEG, « Bonifications au titre des services »). Le statut de 1946 les
+majorait déjà « de deux mois par année » (article 1er, paragraphe 2).
+
+L'agent dit ses années de services actifs, « l'équivalent 100 % » que sa caisse compte (CNIEG,
+« Service actif ») ; zéro pour des services sédentaires. S'il ne dit rien, le modèle lui en
+prête dix-sept, ce que demande l'âge de départ qu'il lui prête déjà.
+
+Les durées se posent à la main, en mois.
+"""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+
+from retraite_notionnelle.types_du_pont.carriere import Metier
+from retraite_notionnelle.web.site import rendre
+
+from facade import Carriere, Simulateur
+from outils_pont import saisie_du_portage
+
+PRIVE = "salarie_prive_non_cadre"
+IEG = "agent_ieg"
+APPEL = "service_militaire"
+
+
+@pytest.fixture(scope="module")
+def simulateur() -> Simulateur:
+    return Simulateur()
+
+
+def _pension(simulateur, metiers, actifs=None, naissance=1960, depart=62.0, insalubres=None,
+             **options):
+    """La pension des IEG : les métiers datés de leur année d'entrée, au mois."""
+    dites = {"services_actifs_ieg": actifs, "services_insalubres_ieg": insalubres}
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", age_liquidation=depart, macro=simulateur.macro,
+        metiers=[Metier(affiliation=statut, age_debut=annee - naissance)
+                 for statut, annee in metiers],
+        invalidite={titre: annees for titre, annees in dites.items() if annees is not None}
+        or None, **options)
+    return next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                if p.regime == "ieg")
+
+
+def _trimestres(pension) -> float:
+    return float(re.search(r"× ([\d,.]+)/\d", pension.detail).group(1).replace(",", ""))
+
+
+@pytest.mark.parametrize("annees, actifs, trimestres", [
+    # « Un affilié totalise 25 ans de services dont 12 ans dit actifs. Cet affilié bénéficie
+    # d'une bonification de deux ans » : vingt-sept ans.
+    (25, 12, 108),
+    (25, 0, 100),
+    # Un an et demi, trois mois : vingt-cinq ans et trois mois.
+    (25, 1.5, 101),
+    # Trente ans, tous actifs : trente-cinq. On n'en compte pas plus que l'agent n'en a.
+    (30, 30, 140), (30, 45, 140),
+    # Sans réponse, dix-sept ans : trente-quatre mois, onze trimestres et un mois.
+    (30, None, 131),
+])
+def test_les_services_actifs_sont_bonifies_d_un_sixieme(simulateur, annees, actifs, trimestres):
+    metiers = [(IEG, 1984), (PRIVE, 1984 + annees)]
+    assert _trimestres(_pension(simulateur, metiers, actifs)) == trimestres
+
+
+def test_l_agent_qui_ne_dit_rien_n_a_pas_plus_de_services_actifs_que_de_services(simulateur):
+    """Agent de 2000 à 2011, douze ans et le sixième : quatorze ans."""
+    metiers = [(PRIVE, 1980), (IEG, 2000), (PRIVE, 2012)]
+    assert _trimestres(_pension(simulateur, metiers)) == 56
+
+
+@pytest.mark.parametrize("actifs, insalubres, trimestres", [
+    # « Quatre mois pour un an de services insalubres à 100% » (CNIEG, même page) : trois ans
+    # pour neuf ; avec douze ans actifs, cinq ans.
+    (0, 9, 112), (12, 9, 120),
+    # Un service n'a qu'un classement : vingt-cinq ans en tout, dont neuf insalubres et seize
+    # actifs, trois ans et trente-deux mois.
+    (25, 9, 123),
+    # Neuf ans insalubres et rien d'autre dit : huit ans actifs, pour dix-sept classés, seize
+    # mois et trois ans.
+    (None, 9, 117),
+])
+def test_les_services_insalubres_sont_bonifies_d_un_tiers(simulateur, actifs, insalubres,
+                                                          trimestres):
+    metiers = [(IEG, 1984), (PRIVE, 2009)]
+    pension = _pension(simulateur, metiers, actifs, insalubres=insalubres)
+    assert _trimestres(pension) == trimestres
+
+
+def test_les_annees_de_maladie_ne_retirent_rien_aux_annees_dites(simulateur):
+    """Trente ans de services, dont cinq de maladie, que la pension compte : l'agent qui en dit
+    trente actifs, au total de sa caisse, a cinq ans de plus."""
+    pension = _pension(simulateur, [(IEG, 1984), (PRIVE, 2014)], 30,
+                       interruptions=dict.fromkeys(range(2000, 2005), "maladie"))
+    assert _trimestres(pension) == 140
+
+
+def test_le_conge_parental_n_est_pas_bonifie(simulateur):
+    """Il ne comporte pas « l'accomplissement de services effectifs » (annexe 3, article 5, I) :
+    agent de 2000 à 2011, dont cinq ans de congé parental, douze ans liquidés, sept bonifiés de
+    quatorze mois, avec ou sans réponse."""
+    for actifs in (None, 12):
+        pension = _pension(simulateur, [(PRIVE, 1985), (IEG, 2000), (PRIVE, 2012)], actifs,
+                           naissance=1965, depart=64.0, nombre_enfants=1,
+                           interruptions=dict.fromkeys(range(2002, 2007), "education_enfant"))
+        assert _trimestres(pension) == 53
+
+
+def test_le_temps_partiel_compte_a_sa_quotite(simulateur):
+    """« Proratisé en fonction du temps de travail » : vingt ans à mi-temps en valent dix, que
+    l'agent ne dise rien ou se dise actif vingt ans, et le sixième y ajoute vingt mois."""
+    for actifs in (None, 20):
+        pension = _pension(simulateur, [(IEG, 1990), (PRIVE, 2010)], actifs,
+                           temps_partiel=dict.fromkeys(range(1990, 2010), 0.5))
+        assert _trimestres(pension) == 47
+
+
+def test_l_exemple_de_la_caisse(simulateur):
+    """CNIEG, « Durée d'assurance », Monsieur B, né le 4 janvier 1956, parti le 1er février 2016 :
+    un an de service militaire, « services civils (SC) : 31 ans, 2 mois et 15 jours dont 1 an et
+    6 mois de services actifs 100 % », « 2 mois (service militaire) + 3 mois (services actifs) »,
+    « (32 ans 7 mois 15 jours) […] = 131 trimestres ». Le test l'appelle en 1985, à son
+    quinzième mois : la page ne dit pas quand il a servi."""
+    pension = _pension(simulateur, [(IEG, 1983 + 10 / 12)], 1.5, naissance=1956,
+                       depart=60 + 1 / 12, interruptions={1985: APPEL})
+    assert _trimestres(pension) == 131
+
+
+@pytest.mark.parametrize("entree, trimestres", [(2008 + 11 / 12, 61), (2009, 52)])
+def test_l_agent_recrute_depuis_2009_n_a_pas_ce_sixieme(simulateur, entree, trimestres):
+    """Treize ans de services, de 2009 à 2021, tous actifs : le sixième en fait quinze ans et deux
+    mois pour l'agent entré en décembre 2008, et ne va pas à celui de janvier 2009."""
+    pension = _pension(simulateur, [(PRIVE, 1980), (IEG, entree)], 17)
+    assert _trimestres(pension) == trimestres
+
+
+def test_des_1946_les_services_actifs_sont_majores_de_deux_mois_par_an(simulateur):
+    """Vingt-cinq ans, dont douze actifs, et deux ans : vingt-sept annuités, que ce statut
+    n'arrondit pas ; janvier 1995, que le modèle ne compte pas avant 2008, en ferait un mois."""
+    pension = _pension(simulateur, [(IEG, 1970)], 12, naissance=1940, depart=55.0)
+    assert _trimestres(pension) == pytest.approx(108, abs=0.01)
+
+
+def test_ce_sixieme_ne_porte_pas_la_pension_au_dela_de_75_pour_cent(simulateur):
+    """« Le pourcentage maximum de la pension est fixé à 75 % » (article 9) : trente-huit ans de
+    services, tous actifs, en feraient 177 trimestres, pour 162 requis."""
+    pension = _pension(simulateur, [(IEG, 1984)], 38)
+    assert "taux 75.000% × 162/162" in pension.detail
+
+
+@pytest.mark.parametrize("sortie, trimestres", [(1984, 56), (1985, 70)])
+def test_avant_2008_ce_sixieme_n_ouvre_pas_le_droit(simulateur, sortie, trimestres):
+    """La pension demande quinze ans de services « non majorés » (annexe 3 de 1946, article 1er,
+    paragraphe 5) : l'agent de 1970 à 1983, quatorze ans, n'a pas le sixième, qui l'aurait
+    porté à seize ; celui de 1970 à 1984 l'a, deux ans et demi. Pension de janvier 2006."""
+    pension = _pension(simulateur, [(IEG, 1970), (PRIVE, sortie)], 17, naissance=1945, depart=61.0)
+    assert _trimestres(pension) == pytest.approx(trimestres, abs=0.01)
+
+
+@pytest.mark.parametrize("entree, sortie, trimestres", [(1984, 1998, 65), (1987, 1992, 23)])
+def test_depuis_2008_un_an_suffit_meme_a_qui_est_parti_avant(simulateur, entree, sortie, trimestres):
+    """« Le droit […] est subordonné à une durée minimale d'affiliation d'un an. […] Lorsque la
+    cessation d'affiliation est antérieure au 1er juillet 2008, [il] est subordonné au
+    remboursement […] du reliquat de cotisations éventuellement perçu » (annexe 3, article 1er) :
+    quatorze ans et leur sixième, 196 mois ; cinq ans et le leur, soixante-dix. Pension de
+    2026."""
+    pension = _pension(simulateur, [(PRIVE, 1982), (IEG, entree), (PRIVE, sortie)], 17,
+                       naissance=1962, depart=64.0)
+    assert _trimestres(pension) == trimestres
+
+
+# -- la saisie et le formulaire -------------------------------------------------
+
+_AGENT = {"naissance": "1965", "debut": "22", "liquidation": "60", "statut": IEG}
+
+
+@pytest.mark.parametrize("dites, annees", [("12", 12), ("1,5", 1.5), ("0", 0)])
+def test_la_saisie_porte_les_annees_de_services_actifs(dites, annees):
+    saisie = saisie_du_portage({**_AGENT, "services_actifs_ieg": dites})
+    assert saisie.services_actifs_ieg == annees
+    assert saisie.invalidite_declaree()["services_actifs_ieg"] == annees
+    relue = saisie_du_portage(dict(c.split("=", 1) for c in saisie.requete().split("&")))
+    assert relue.services_actifs_ieg == annees
+
+
+def test_sans_reponse_la_saisie_n_en_dit_rien():
+    saisie = saisie_du_portage(_AGENT)
+    assert saisie.services_actifs_ieg is None
+    assert "services_actifs_ieg" not in saisie.requete()
+
+
+def test_la_question_ne_parait_qu_a_l_agent_des_ieg():
+    champs = ('name="services_actifs_ieg"', 'name="services_insalubres_ieg"')
+    corps = rendre("/simuler", _AGENT)[1]
+    assert all(champ in corps for champ in champs)
+    assert "0 pour un emploi de bureau ; vide, le calcul en compte 17 au plus" in corps
+    salarie = {**_AGENT, "statut": PRIVE, "liquidation": "64"}
+    corps = rendre("/simuler", salarie)[1]
+    assert not any(champ in corps for champ in champs)
+    corps = rendre("/simuler", {**salarie, "services_actifs_ieg": "12"})[1]
+    assert all(champ in corps for champ in champs)
+
+
+@pytest.mark.parametrize("dites, annonce", [
+    ({}, "le calcul vous prête des services actifs"),
+    ({"services_insalubres_ieg": "10"}, "le calcul vous prête des services actifs"),
+    ({"services_insalubres_ieg": "17"}, None),
+    ({"services_actifs_ieg": "0"}, "votre pension peut être surestimée"),
+    ({"services_actifs_ieg": "10", "services_insalubres_ieg": "7"}, None)])
+def test_les_resultats_disent_ce_que_le_calcul_suppose(dites, annonce):
+    """À l'agent qui ne dit rien, les services actifs qu'on lui prête ; à celui qui en dit
+    moins de dix-sept ans, que l'âge et la durée restent ceux de dix-sept."""
+    corps = rendre("/simuler", {**_AGENT, **dites})[1]
+    annonces = re.findall(r"<strong>Électricité et gaz : (.*?)\.</strong>", corps)
+    assert annonces == ([annonce] if annonce else [])
+
+
+@pytest.mark.parametrize("dites", ["-1", "61"])
+def test_un_nombre_d_annees_impossible_se_refuse(dites):
+    corps = rendre("/simuler", {**_AGENT, "services_actifs_ieg": dites})[1]
+    assert "Saisie refusée" in corps

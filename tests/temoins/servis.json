@@ -4339,18 +4339,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34780.277865827265,
+    "pension_annuelle": 35287.20965438413,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "86.32 points × valeur de service 1.2841 € × coefficient d'anticipation 0.9300",
-      "montant": 103.08330385431294,
+      "detail": "86.32 points × valeur de service 1.2841 €",
+      "montant": 110.84226220893866,
       "regime": "agirc_arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "134.16 points × valeur de service 1.2841 € × coefficient d'anticipation 0.9300",
-      "montant": 160.2157688673946,
+      "detail": "134.16 points × valeur de service 1.2841 €",
+      "montant": 172.27502028752107,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -4361,21 +4361,21 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 45,696.99 € × taux 75.000% × 160/162",
-      "montant": 33849.61976191285,
+      "detail": "SR 45,696.99 € × taux 75.000% × 162/162",
+      "montant": 34272.740008936766,
       "regime": "ieg",
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 12,213.58 € × taux 45.625% × 20/167",
-      "montant": 667.3590311927026,
+      "detail": "SR 12,213.58 € × taux 50.000% × 20/167",
+      "montant": 731.352362950907,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
     "trimestres_requis": 167,
-    "trimestres_valides": 160
+    "trimestres_valides": 171
    },
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,
@@ -8257,18 +8257,18 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11581.226827470997,
+    "pension_annuelle": 12580.11140327301,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
-      "montant": 11487.961751547318,
+      "detail": "SR 10,827.14 € × taux 75.000% × 143.3333/150 ; servie depuis le 1er février 1980, 7,759.45 € à cette date, 12,474.30 € au départ",
+      "montant": 12474.301901932695,
       "regime": "ieg",
       "type_calcul": "annuites"
      },
      {
-      "detail": "390.57 points × valeur de service 0.279287 € × coefficient d'anticipation 0.8550",
-      "montant": 93.26507592367876,
+      "detail": "390.57 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9700",
+      "montant": 105.80950134031393,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -8281,7 +8281,7 @@
     ],
     "taux_liquidation": 0.0,
     "trimestres_requis": 150,
-    "trimestres_valides": 136
+    "trimestres_valides": 147
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -8368,12 +8368,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34106.103878699614,
+    "pension_annuelle": 34534.45849545387,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "203.81 points × valeur de service 1.2841 € × coefficient d'anticipation 0.9800",
-      "montant": 256.4841167867647,
+      "detail": "203.81 points × valeur de service 1.2841 €",
+      "montant": 261.71848651710684,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -8384,15 +8384,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 45,696.99 € × taux 75.000% × 160/162",
-      "montant": 33849.61976191285,
+      "detail": "SR 45,696.99 € × taux 75.000% × 162/162",
+      "montant": 34272.740008936766,
       "regime": "ieg",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
     "trimestres_requis": 162,
-    "trimestres_valides": 160
+    "trimestres_valides": 171
    },
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,
@@ -10849,19 +10849,19 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11487.961751547318,
+    "pension_annuelle": 12474.301901932695,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
-      "montant": 11487.961751547318,
+      "detail": "SR 10,827.14 € × taux 75.000% × 143.3333/150 ; servie depuis le 1er février 1980, 7,759.45 € à cette date, 12,474.30 € au départ",
+      "montant": 12474.301901932695,
       "regime": "ieg",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
     "trimestres_requis": 150,
-    "trimestres_valides": 132
+    "trimestres_valides": 143
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -17110,31 +17110,31 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11542.233813305676,
+    "pension_annuelle": 12547.61419632556,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
-      "montant": 11487.961751547318,
+      "detail": "SR 10,827.14 € × taux 75.000% × 143.3333/150 ; servie depuis le 1er février 1980, 7,759.45 € à cette date, 12,474.30 € au départ",
+      "montant": 12474.301901932695,
       "regime": "ieg",
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 4,694.36 € × taux 32.500% × 4/150 ; 40.68 € par an, sous le seuil de 89.64 € : remplacée par un versement forfaitaire unique de 610.27 €, 15 fois la pension annuelle",
-      "montant": 40.68447495052086,
+      "detail": "SR 4,694.36 € × taux 46.250% × 4/150 ; 57.90 € par an, sous le seuil de 89.64 € : remplacée par un versement forfaitaire unique de 868.46 €, 15 fois la pension annuelle",
+      "montant": 57.89713742958739,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
      {
-      "detail": "56.90 points × valeur de service 0.279287 € × coefficient d'anticipation 0.8550",
-      "montant": 13.587586807837146,
+      "detail": "56.90 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9700",
+      "montant": 15.41515696327723,
       "regime": "unirs",
       "type_calcul": "points"
      }
     ],
-    "taux_liquidation": 0.32499999999999996,
+    "taux_liquidation": 0.4625,
     "trimestres_requis": 150,
-    "trimestres_valides": 136
+    "trimestres_valides": 147
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -17953,25 +17953,25 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11501.589755295669,
+    "pension_annuelle": 12489.762912033162,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
-      "montant": 11487.961751547318,
+      "detail": "SR 10,827.14 € × taux 75.000% × 143.3333/150 ; servie depuis le 1er février 1980, 7,759.45 € à cette date, 12,474.30 € au départ",
+      "montant": 12474.301901932695,
       "regime": "ieg",
       "type_calcul": "annuites"
      },
      {
-      "detail": "57.07 points × valeur de service 0.279287 € × coefficient d'anticipation 0.8550",
-      "montant": 13.628003748350764,
+      "detail": "57.07 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9700",
+      "montant": 15.461010100468117,
       "regime": "unirs",
       "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.0,
     "trimestres_requis": 150,
-    "trimestres_valides": 136
+    "trimestres_valides": 147
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -25283,19 +25283,19 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 33849.61976191285,
+    "pension_annuelle": 34272.740008936766,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 45,696.99 € × taux 75.000% × 160/162",
-      "montant": 33849.61976191285,
+      "detail": "SR 45,696.99 € × taux 75.000% × 162/162",
+      "montant": 34272.740008936766,
       "regime": "ieg",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
     "trimestres_requis": 162,
-    "trimestres_valides": 160
+    "trimestres_valides": 171
    },
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,

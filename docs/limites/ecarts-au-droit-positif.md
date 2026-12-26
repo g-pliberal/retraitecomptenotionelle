@@ -168,17 +168,29 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   d'avant 2007 et celui du port de Strasbourg ne sont pas lus. L'année sans
   effet sur la pension du régime spécial revient au premier régime d'après le
   service ; le modèle ne le voit qu'au maximum de durée, pas au minimum garanti.
-  Aux industries électriques et gazières, l'année de service est bonifiée d'un
-  sixième, mais ni les services actifs, du même sixième, ni les services
-  insalubres, d'un tiers : la saisie ne dit pas ce classement, et le modèle
-  présume pourtant l'agent en services actifs pour l'âge de sa pension. La même
-  année peut ouvrir le droit à deux pensions de la fonction publique, l'une
-  d'elles seule la liquidant : L. 5 et L. 6 ne l'excluent pas. Une année d'appel
+  La même année peut ouvrir le droit à deux pensions de la fonction publique,
+  l'une d'elles seule la liquidant : L. 5 et L. 6 ne l'excluent pas. Une année d'appel
   et une année d'emploi sous le même statut ne se saisissent pas ensemble sur un
   relevé, et la prolongation du fonctionnaire au-delà de la limite d'âge ne
   compte pas le service national. L'artisan et le commerçant appelés avant 1973
   n'ont aucun point pour cette année, leurs textes n'étant pas lus là-dessus.
   L'année d'invalidité de l'agent rétabli au régime général n'y passe pas.
+- **Les services actifs des industries électriques et gazières.** L'employeur
+  classe les emplois, et le statut saisi ne le dit pas. Le formulaire demande à
+  l'agent ses années de services actifs et insalubres, que sa pension bonifie
+  d'un sixième et d'un tiers s'il est recruté avant 2009 ; à qui ne répond pas,
+  le modèle prête dix-sept ans de services actifs, trop pour l'agent sédentaire
+  (fiche `bonification_services_classes_ieg`). La réponse ne change pas encore
+  l'âge du départ, la durée requise, l'âge où la décote s'annule ni la limite
+  d'âge d'avant 2008 : ce sont ceux de dix-sept ans de services actifs, jusqu'à
+  cinq ans avant ceux du sédentaire. L'agent sorti avant juillet 2008 est
+  supposé avoir rendu à la caisse le reliquat de cotisations qu'elle lui aurait
+  versé, sans quoi il n'a pas de pension.
+- **La durée minimale de trois régimes spéciaux.** La SNCF, la RATP et les
+  industries électriques et gazières ne servent de pension qu'après quinze ans
+  de services, un an depuis juillet 2008. Le modèle en sert encore une à qui ne
+  les a pas, sans ses bonifications, au lieu de rétablir ses années au régime
+  général comme il le fait pour la fonction publique.
 - **Le temps partiel.** Il compte à temps plein dans la durée d'assurance, et
   seulement à sa quotité dans les services qui liquident une pension de la
   fonction publique — sauf le temps partiel thérapeutique, le temps partiel de

@@ -334,7 +334,8 @@ function servicesSansEmploi(carriere, { regimes, services, regimesDuStatut }) {
  * Ce régime peut-il pensionner cet agent ? `null` s'il n'y a pas servi. La
  * durée exigée se compte sur les années que le régime a effectivement
  * reçues — celles des trois régimes interpénétrés ensemble —, et se lit à la
- * radiation ; une carrière d'État seulement militaire se lit à la règle des
+ * radiation, sauf aux IEG, où elle se lit aussi à la date d'effet de la
+ * pension ; une carrière d'État seulement militaire se lit à la règle des
  * militaires (L. 6), et à son premier engagement : les deux ans de R. 4-1
  * ne valent que pour le militaire engagé depuis le 1er janvier 2014
  * (article 42, II, de la loi n° 2014-40). Voir `droit_a_pension` dans le
@@ -374,8 +375,9 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     ? new DateMois(engagement.annee, engagement.debut) : radiation;
   // L'âge à la radiation, et le service de l'État à une date, pour les
   // conditions de l'État (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339,
-  // art. 6).
+  // art. 6) ; la date d'effet, pour celle des IEG.
   const agent = {
+    effet: premierDuMois(depart),
     age: (radiation.rang - carriere.dateNaissance.rang) / MOIS_PAR_AN,
     servaitLe: (date) => services.some(({ statut, annee, debut, mois }) => {
       const servis = moisDe(date).rang - new DateMois(annee, debut).rang;

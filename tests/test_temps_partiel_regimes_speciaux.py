@@ -62,7 +62,9 @@ def details() -> dict[str, tuple[float, int, int]]:
         cle: ("scenario_actuel.calculer", pont.MOTEUR, pont.CarriereSimple({
             "annee_naissance": 1975, "mois_naissance": 1, "jour_naissance": 1,
             "sexe": "H", "affiliation": statut, "age_debut": 22, "age_liquidation": 64,
-            "niveau_salaire": 1.0, "temps_partiel": {annee: 0.5 for annee in range(2005, 2015)}}))
+            "niveau_salaire": 1.0, "temps_partiel": {annee: 0.5 for annee in range(2005, 2015)},
+            # Aux IEG, sédentaire : le sixième des services actifs a ses propres tests.
+            **({"invalidite": {"services_actifs_ieg": 0}} if statut == "agent_ieg" else {})}))
         for cle, (statut, *_) in CAS.items()
     }
     lus, refus = droit_et_fige(appels)

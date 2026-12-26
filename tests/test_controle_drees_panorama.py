@@ -1841,8 +1841,11 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
     assert en_courants == pytest.approx(
         ligne.cout_constants(module_cout.COMPOSANTE_GARANTIE)
         * macro.coefficient_prix(parametres.annee_euros_constants, 2024))
-    assert 11.0 < garantie.beneficiaires / allocataires < 11.7
-    assert 9.3 < garantie.beneficiaires / personnes < 9.8
+    # 9,80 le 26 décembre 2026, et 9,78 avant : le sixième des services actifs
+    # (fiche bonification_services_classes_ieg) relève les pensions des
+    # électriciens et des gaziers dans le système actuel ; facteur, 0,7157.
+    assert 11.0 < garantie.beneficiaires / allocataires < 11.8
+    assert 9.3 < garantie.beneficiaires / personnes < 9.9
     # 8,15 le 4 décembre 2026 : le cadre affilié à l'Arrco en 1974 seulement
     # (fiche services_passes_cadres_1974) a un compte notionnel plus maigre,
     # que la garantie complète davantage.
@@ -1927,8 +1930,12 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # absorbe tombe à zéro sur la grille ; avant : 6 749,11 et 30 769,05
         # au 15, 6 769,1 et 30 697,4 au 1er, ce jeu-là décalé du même écart,
         # non remesuré.
-        15: ((6_590, 6_690), (30_861, 30_921)),   # mesuré : 6 640,45 et 30 890,60
-        1: ((6_610, 6_710), (30_789, 30_849)),    # déduit : 6 660,4 et 30 819,0
+        # Remesuré le 26 décembre 2026, le sixième des services actifs des
+        # électriciens et des gaziers (action 193) : leurs pensions du système
+        # actuel montent, et la garantie de 37 521 à 37 614 ; avant : 6 640,45 et
+        # 30 890,60 au 15, 6 660,4 et 30 819,0 au 1er, ce jeu-là déduit.
+        15: ((6_590, 6_690), (30_945, 31_005)),   # mesuré : 6 639,14 et 30 974,75
+        1: ((6_595, 6_695), (30_892, 30_952)),    # mesuré : 6 645,40 et 30 922,00
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

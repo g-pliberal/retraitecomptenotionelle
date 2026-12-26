@@ -1362,6 +1362,40 @@ avantages:
         PAS ENCORE MESURÉ. Le retrait se ferait en vidant la fiche, comme pour
         les bonifications du cinquième.
 
+  - code: bonification_services_classes_ieg
+    libelle: Bonification des services actifs des électriciens et gaziers
+    famille: age_et_bonifications
+    quoi: >-
+      Deux mois gratuits par année de services actifs, quatre par année de
+      services insalubres, à l'agent des industries électriques et gazières ;
+      depuis juillet 2008, au seul agent recruté avant le 1er janvier 2009.
+      L'employeur classe les emplois.
+    base_legale: ["Décret n° 46-1541 du 22 juin 1946, annexe 3, art. 1er (1946) et art. 2 (depuis 2008)"]
+    fiches: [bonification_services_classes_ieg]
+    creation: 1946
+    fin: null
+    regimes: industries électriques et gazières
+    etat_modele: integre
+    ligne_cascade: null
+    pourquoi_pas_chiffre: >-
+      L'avantage est une DURÉE, aux services liquidés sous le maximum de 75 % et
+      à la durée d'assurance de la décote. Le scénario 1 le sert depuis le 26
+      décembre 2026, sur les années que l'agent déclare, ou sur dix-sept ans de
+      services actifs, que la fiche lui présume.
+    chiffre_par: scripts/cout_avantages.py
+    sans_chiffre: >-
+      les comptes de la CNIEG ne l'isolent pas ; son annuaire statistique en
+      donne la durée
+    cout:
+      mesurable_par: modele
+      note: >-
+        Mesurée par retrait de la fiche (scripts/cout_avantages.py), sur le cas
+        type de l'agent des industries électriques et gazières, à qui elle donne
+        onze trimestres et un tiers. L'annuaire statistique 2025 de la CNIEG en
+        donne moins : 7,6 trimestres de bonification des services actifs et 2,4
+        des services insalubres, en moyenne des pensions de droit direct
+        liquidées en 2025 ; 72 % ont la première, 17 % la seconde.
+
   - code: bonifications_regimes_speciaux
     libelle: Bonifications de services de la SNCF et de la RATP
     famille: age_et_bonifications

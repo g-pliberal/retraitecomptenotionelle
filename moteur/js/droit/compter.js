@@ -13,7 +13,7 @@
  * `Durees`, suit son schéma, `data/reference/etapes/compter_les_durees.yaml`.
  */
 
-import { DateMois, premierMoisDepuis, trimestresCivils } from "../calendrier.js";
+import { DateMois, MOIS_PAR_AN, premierMoisDepuis, trimestresCivils } from "../calendrier.js";
 import * as chrono from "../chronologie.js";
 import { fiabiliteDepuisTexte, nomFiabilite, Fiabilite } from "../serie.js";
 import {
@@ -102,6 +102,12 @@ export const FICHE_DES_MILITAIRES = "bonification_cinquieme_militaires";
 export const FICHE_DU_SERVICE_NATIONAL = "bonification_service_national_ieg";
 
 /**
+ * La fiche du sixième et du tiers que l'électricien et le gazier reçoivent de
+ * leurs services actifs et insalubres, que l'inventaire mesure à part.
+ */
+export const FICHE_DES_SERVICES_DES_IEG = "bonification_services_classes_ieg";
+
+/**
  * Les fiches des bonifications et des majorations que l'emploi CLASSÉ, le
  * service militaire ou le service national ouvre dans le régime qui le
  * pensionne, lues par `FichesDatees` à la date d'effet, dans l'ordre du cumul que
@@ -113,6 +119,7 @@ export const FICHES_DES_EMPLOIS = Object.freeze([
   FICHE_DES_MILITAIRES, "bonification_cinquieme_police_penitentiaire",
   "bonification_cinquieme_icna", "bonification_cinquieme_sapeurs_pompiers",
   "majoration_duree_hospitaliers_actifs", FICHE_DU_SERVICE_NATIONAL,
+  FICHE_DES_SERVICES_DES_IEG,
 ]);
 
 /**
@@ -1541,9 +1548,10 @@ export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
  * l'âge qui la supprime, aux services et à la durée ; ou une MAJORATION,
  * fraction des services effectifs de la fonction publique civile, à la seule
  * durée de la décote. `motif` ne retient, des services, que les périodes de ce
- * motif : le service national. En trimestres, un demi-trimestre et plus comptant
- * pour un, sauf `au_decompte_final`, qui garde la fraction : l'arrondi du
- * règlement la joint aux services (`servicesDesEmplois`). Voir
+ * motif : le service national ; `services_classes`, que ceux que leur classement
+ * bonifie (`bonificationDesServicesClasses`). En trimestres, un demi-trimestre
+ * et plus comptant pour un, sauf `au_decompte_final`, qui garde la fraction :
+ * l'arrondi du règlement la joint aux services (`servicesDesEmplois`). Voir
  * `trimestres_d_un_emploi` du Python.
  */
 export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
@@ -1575,10 +1583,15 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
   }
   const fiabilite = Math.min(fiabiliteDepuisTexte(parametres.fiabilite), ouverte);
   const bonification = nature === "bonification";
-  const base = carriere.dureeDeService(
-    bonification ? statuts : [...parametres.services_comptes], borne, parametres.motif ?? null);
-  const [numerateur, denominateur = 1] = [parametres.fraction].flat();
-  let annees = base * numerateur / denominateur;
+  let annees;
+  if (parametres.services_classes) {
+    annees = bonificationDesServicesClasses(carriere, statuts, borne, parametres.services_classes);
+  } else {
+    const base = carriere.dureeDeService(
+      bonification ? statuts : [...parametres.services_comptes], borne, parametres.motif ?? null);
+    const [numerateur, denominateur = 1] = [parametres.fraction].flat();
+    annees = base * numerateur / denominateur;
+  }
   if (parametres.plafond_trimestres !== null && parametres.plafond_trimestres !== undefined) {
     annees = Math.min(annees, Math.trunc(parametres.plafond_trimestres) / 4);
   }
@@ -1608,6 +1621,36 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
     majoration: bonification ? 0 : trimestres,
     auDelaDuMaximum: Boolean(parametres.au_dela_du_maximum), fiabilite: fiabiliteLue,
   });
+}
+
+/**
+ * Les années que des services CLASSÉS ajoutent aux services civils, classement
+ * après classement, chacun pour sa `fraction` : celles que l'agent déclare au
+ * `titre` du classement, ou, s'il n'en dit rien, celles que la fiche lui
+ * présume, `presumees`, moins celles déjà comptées. Un service n'a qu'un
+ * classement : l'agent n'en a jamais plus de classés que de travaillés, à leur
+ * quotité, ses congés de maladie, de maternité et d'accident compris, non le
+ * congé parental, sans « services effectifs » (annexe 3, article 5, I). Son
+ * service national a sa propre fiche.
+ */
+function bonificationDesServicesClasses(carriere, statuts, borne, classements) {
+  const travailles = carriere.tranchesDeService((statut) => statuts.includes(statut), borne)
+    .filter(({ motif }) => !motif)
+    .reduce((somme, { mois, quotite }) => somme + mois * quotite / MOIS_PAR_AN, 0);
+  const enConge = carriere.lignes.filter((ligne) => !ligne.cotise
+    && coordonner.CONGES_EN_ACTIVITE.has(ligne.type_periode)
+    && statuts.includes(ligne.affiliation) && (borne === null || ligne.annee <= borne))
+    .reduce((somme, { partDeServices }) => somme + partDeServices, 0);
+  const servis = travailles + enConge;
+  let comptes = 0;
+  let annees = 0;
+  for (const { titre, fraction: [numerateur, denominateur], presumees } of classements) {
+    const siens = carriere.anneesAuTitre(titre) ?? Math.max(0, presumees - comptes);
+    const retenus = Math.min(siens, servis - comptes);
+    comptes += retenus;
+    annees += retenus * numerateur / denominateur;
+  }
+  return annees;
 }
 
 /**

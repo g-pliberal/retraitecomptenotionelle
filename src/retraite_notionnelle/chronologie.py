@@ -729,6 +729,18 @@ def _invalidite(assure: dict, age_liquidation: float | None, invalidite: dict) -
         faits.append(fait(f"emploi_de_la_banque_{ASSURE}", ASSURE, "titre", _jour(depart),
                           attributs={"titre": "emploi_de_la_banque_de_france",
                                      "categorie": invalidite["banque"]}))
+    # Les années de services classés de l'agent des industries électriques et
+    # gazières, « l'équivalent 100 % » que sa caisse totalise à la demande de la
+    # pension ; zéro, des services sédentaires (statut national, annexe 3,
+    # article 2, 1°).
+    for titre in SERVICES_CLASSES_DES_IEG:
+        annees = invalidite.get(titre)
+        if annees is not None:
+            if not annees >= 0:
+                raise ValueError(
+                    f"les services actifs ou insalubres : en années, reçu {annees}")
+            faits.append(fait(f"{titre}_{ASSURE}", ASSURE, "titre", _jour(depart),
+                              attributs={"titre": titre, "annees": annees}))
     return faits
 
 
@@ -742,6 +754,9 @@ TAUX_D_INCAPACITE_DECLARE = 50
 #: (L. 341-4).
 CATEGORIES_D_INVALIDITE = (1, 2, 3)
 
+
+#: Les titres des services classés que l'agent des IEG déclare, en années.
+SERVICES_CLASSES_DES_IEG = ("services_actifs_ieg", "services_insalubres_ieg")
 
 #: La nature d'une activité exercée hors de France : salariée, ou non.
 ACTIVITES_A_L_ETRANGER = ("salariee", "non_salariee")

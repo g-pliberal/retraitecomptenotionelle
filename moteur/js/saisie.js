@@ -373,6 +373,11 @@ export const EMPLOIS_BANQUE = [
 ];
 export const STATUT_BANQUE = "agent_banque_de_france";
 
+/** L'agent des industries électriques et gazières, qui dit ses services classés. */
+export const STATUT_IEG = "agent_ieg";
+/** Les années de services classés que la saisie accepte au plus, comme le formulaire. */
+export const SERVICES_CLASSES_MAXIMUM = 60;
+
 export const CATEGORIES_INVALIDITE = [
   ["", "présumée selon votre activité"],
   ["1", "première : capable d'une activité rémunérée"],
@@ -889,6 +894,12 @@ export const DEFAUTS = Object.freeze({
   //: L'emploi de l'agent de la Banque de France (`EMPLOIS_BANQUE`) : `active`,
   //: celui qui ouvre le droit cinq ans plus tôt ; vide, le droit commun.
   banque: "",
+  //: Les années de services actifs et de services insalubres de l'agent des
+  //: industries électriques et gazières, à temps plein et sans son service
+  //: national (fiche `bonification_services_classes_ieg`) ; zéro dit un emploi
+  //: sédentaire, `null` laisse la présomption `services_actifs_des_ieg`.
+  services_actifs_ieg: null,
+  services_insalubres_ieg: null,
   //: L'activité du micro-entrepreneur, qui fait lire le revenu de ses lignes
   //: comme un chiffre d'affaires (`ACTIVITES_MICRO`) ; vide, comme un revenu
   //: déjà abattu.
@@ -1164,6 +1175,8 @@ export class Saisie {
         : entier(parametres, "guerre", 0),
       travail_manuel: parmi(parametres, "travail_manuel", TRAVAUX_MANUELS, ""),
       banque: parmi(parametres, "banque", EMPLOIS_BANQUE, ""),
+      services_actifs_ieg: reel(parametres, "services_actifs_ieg", null),
+      services_insalubres_ieg: reel(parametres, "services_insalubres_ieg", null),
       micro: parmi(parametres, "micro", ACTIVITES_MICRO, ""),
       maladie: parmi(parametres, "maladie", MALADIE_MICRO, ""),
       indice: parmi(parametres, "indice", INDICES, ""),
@@ -2911,14 +2924,16 @@ export class Saisie {
    * invalidité d'un fonctionnaire — son
    * âge, son imputabilité, son taux en pour cent —, et l'âge depuis lequel
    * l'incapacité permanente atteint 50 % (`handicap`) ; et les autres titres au
-   * taux plein de L. 351-8 (`deporte`, `mois_de_guerre`, `travail_manuel`), et
-   * l'emploi de l'agent de la Banque de France (`banque`).
+   * taux plein de L. 351-8 (`deporte`, `mois_de_guerre`, `travail_manuel`),
+   * l'emploi de l'agent de la Banque de France (`banque`), et les services
+   * classés de celui des industries électriques et gazières.
    * `null` quand rien n'est dit.
    */
   invaliditeDeclaree() {
     if (this.invalidite === null && !this.inaptitude && this.radiation_invalidite === null
         && this.handicap === null && !this.deporte && this.mois_de_guerre === null
-        && !this.travail_manuel && !this.banque) {
+        && !this.travail_manuel && !this.banque
+        && this.services_actifs_ieg === null && this.services_insalubres_ieg === null) {
       return null;
     }
     const radiation = this.radiation_invalidite === null ? null : {
@@ -2940,7 +2955,8 @@ export class Saisie {
     // Les autres titres, seulement quand ils sont dits.
     for (const [nom, valeur] of [["deporte", this.deporte || null],
       ["mois_de_guerre", this.mois_de_guerre], ["travail_manuel", this.travail_manuel || null],
-      ["banque", this.banque || null]]) {
+      ["banque", this.banque || null], ["services_actifs_ieg", this.services_actifs_ieg],
+      ["services_insalubres_ieg", this.services_insalubres_ieg]]) {
       if (valeur !== null) {
         declaree[nom] = valeur;
       }
@@ -2992,6 +3008,13 @@ export class Saisie {
         && !(this.mois_de_guerre >= 1 && this.mois_de_guerre <= MOIS_DE_GUERRE_MAXIMUM)) {
       throw new ErreurSaisie("Captivité et services de guerre : en mois, entre 1 et "
         + `${MOIS_DE_GUERRE_MAXIMUM}.`);
+    }
+    for (const [libelle, annees] of [["Services actifs", this.services_actifs_ieg],
+      ["Services insalubres", this.services_insalubres_ieg]]) {
+      if (annees !== null && !(annees >= 0 && annees <= SERVICES_CLASSES_MAXIMUM)) {
+        throw new ErreurSaisie(`${libelle} : en années, entre 0 et `
+          + `${SERVICES_CLASSES_MAXIMUM} (reçu : ${annees}).`);
+      }
     }
     const debut = this.dateDe(this.debut);
     const depart = this.dateDe(this.liquidation, true);
@@ -3782,6 +3805,8 @@ export class Saisie {
         ["guerre", this.mois_de_guerre],
         ["travail_manuel", this.travail_manuel || null],
         ["banque", this.banque || null],
+        ["services_actifs_ieg", this.services_actifs_ieg],
+        ["services_insalubres_ieg", this.services_insalubres_ieg],
       ].filter(([, valeur]) => valeur !== null)),
       ...(this.micro ? { micro: this.micro } : {}),
       ...(this.maladie ? { maladie: this.maladie } : {}),

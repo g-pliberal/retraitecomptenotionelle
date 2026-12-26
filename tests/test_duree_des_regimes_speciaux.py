@@ -104,10 +104,12 @@ def _details(cas, **options) -> dict[str, tuple[float, int, int]]:
     appels = {}
     for cle in cas:
         statut, _, annee, mois, debut, depart, *_ = CAS[cle]
+        # Aux IEG, sédentaire : le sixième des services actifs a ses propres tests.
+        siennes = {"invalidite": {"services_actifs_ieg": 0}} if statut == "agent_ieg" else {}
         appels[cle] = ("scenario_actuel.calculer", pont.MOTEUR, pont.CarriereSimple({
             "annee_naissance": annee, "mois_naissance": mois, "jour_naissance": 1,
             "sexe": "H", "affiliation": statut, "age_debut": debut,
-            "age_liquidation": depart, "niveau_salaire": 1.0, **options}))
+            "age_liquidation": depart, "niveau_salaire": 1.0, **siennes, **options}))
     lus, refus = droit_et_fige(appels)
     assert refus == {}
     resultat = {}

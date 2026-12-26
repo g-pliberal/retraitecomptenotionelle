@@ -1486,6 +1486,18 @@ export class Carriere {
     return fait === null ? null : fait.attributs.categorie;
   }
 
+  /**
+   * Les années que l'agent des industries électriques et gazières déclare à ce
+   * titre de `SERVICES_CLASSES_DES_IEG`, ses services actifs ou insalubres, en
+   * équivalent à cent pour cent et sans son service national ; zéro s'il n'en a
+   * pas, `null` sans déclaration.
+   */
+  anneesAuTitre(titre) {
+    const fait = this.chronologie
+      ? chrono.titre(this.chronologie, this.personne, titre) : null;
+    return fait === null ? null : fait.attributs.annees;
+  }
+
   /** La personne déclare-t-elle un titre au taux plein de L. 351-8 ? */
   get titresAuTauxPlein() {
     return this.deporteOuInterne || this.moisDeGuerre > 0 || this.travailManuel !== null;
@@ -2112,8 +2124,9 @@ export class Carriere {
   /**
    * Les services dans les statuts que `sert(statut, annee)` accepte, tranche
    * par tranche, dans l'ordre : le `statut`, l'`annee`, le premier de ses mois,
-   * `debut`, et leur nombre, `mois`. Une année ne sert qu'une fois, quand deux
-   * activités s'y cumulent : on garde celle qui en couvre le plus.
+   * `debut`, leur nombre, `mois`, et la `quotite` de travail. Une année ne sert
+   * qu'une fois, quand deux activités s'y cumulent : on garde celle qui en
+   * couvre le plus.
    */
   tranchesDeService(sert, jusquA = null) {
     const parAnnee = new Map();
@@ -2153,7 +2166,7 @@ export class Carriere {
    * — l'année de liquidation étant tronquée par la fin.
    */
   tranchesDeLaLigne(ligne) {
-    const { annee, affiliation } = ligne;
+    const { annee, affiliation, quotite } = ligne;
     if (ligne.service_au_regime) {
       const mois = Math.round(ligne.partDeServices * MOIS_PAR_AN);
       return mois > 0 ? [{
@@ -2162,12 +2175,13 @@ export class Carriere {
       }] : [];
     }
     if (ligne.mois_des_statuts.length > 0) {
-      return ligne.mois_des_statuts.map(([statut, debut, mois]) => ({ statut, annee, debut, mois }));
+      return ligne.mois_des_statuts.map(
+        ([statut, debut, mois]) => ({ statut, annee, debut, mois, quotite }));
     }
     const entree = this.dateEntree(affiliation);
     const debut = entree !== null && entree.annee === annee ? entree.mois : 1;
     const mois = Math.min(Math.round(ligne.fraction_annee * MOIS_PAR_AN), MOIS_PAR_AN - debut + 1);
-    return mois > 0 ? [{ statut: affiliation, annee, debut, mois }] : [];
+    return mois > 0 ? [{ statut: affiliation, annee, debut, mois, quotite }] : [];
   }
 
   /**

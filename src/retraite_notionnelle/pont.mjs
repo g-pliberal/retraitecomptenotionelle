@@ -154,8 +154,8 @@ import { Entree, Journal } from "../../moteur/js/journal.js";
 import * as garantie from "../../moteur/js/garantie.js";
 import * as impotRevenu from "../../moteur/js/impot-revenu.js";
 import {
-  FICHE_DE_L_APPRENTISSAGE, FICHE_DES_MILITAIRES, FICHE_DU_SERVICE_NATIONAL,
-  FICHES_DES_EMPLOIS, contrats,
+  FICHE_DE_L_APPRENTISSAGE, FICHE_DES_MILITAIRES, FICHE_DES_SERVICES_DES_IEG,
+  FICHE_DU_SERVICE_NATIONAL, FICHES_DES_EMPLOIS, contrats,
 } from "../../moteur/js/droit/compter.js";
 import * as acquerirEtape from "../../moteur/js/droit/acquerir.js";
 import * as compterEtape from "../../moteur/js/droit/compter.js";
@@ -1323,13 +1323,15 @@ function moteurAuBaremeDeLAspa(moteur, bareme) {
 
 /**
  * Les fiches que retire chacune des neutralisations des bonifications de
- * service : celles des emplois classés, puis celle des militaires. Celle du
- * service national tombe avec lui, que l'inventaire retire de la carrière.
+ * service : celles des emplois classés de la fonction publique, celle des
+ * militaires, celle des électriciens et gaziers. Celle du service national tombe
+ * avec lui, que l'inventaire retire de la carrière.
  */
 const FICHES_RETIREES = {
-  bonification_cinquieme_services_actifs: FICHES_DES_EMPLOIS
-    .filter((nom) => nom !== FICHE_DES_MILITAIRES && nom !== FICHE_DU_SERVICE_NATIONAL),
+  bonification_cinquieme_services_actifs: FICHES_DES_EMPLOIS.filter((nom) => ![
+    FICHE_DES_MILITAIRES, FICHE_DU_SERVICE_NATIONAL, FICHE_DES_SERVICES_DES_IEG].includes(nom)),
   bonification_cinquieme_militaires: [FICHE_DES_MILITAIRES],
+  bonification_services_classes_ieg: [FICHE_DES_SERVICES_DES_IEG],
 };
 
 /** Les scénarios neutralisés de chaque simulateur, bâtis une fois. */
@@ -1342,8 +1344,8 @@ const NEUTRALISES = new WeakMap();
  * partage ; la règle du salaire de référence des parents repoussée hors de
  * portée ; un barème de carrière longue lu sur un paquet qui n'en porte pas,
  * vide comme le Python le lit d'un fichier absent ; la fiche du départ
- * anticipé des assurés handicapés retirée ; celles des bonifications des
- * emplois classés, puis celle des militaires ; celle de l'apprentissage.
+ * anticipé des assurés handicapés retirée ; celles des bonifications de
+ * service (`FICHES_RETIREES`) ; celle de l'apprentissage.
  */
 function scenariosNeutralises(simulateur) {
   if (NEUTRALISES.has(simulateur)) {

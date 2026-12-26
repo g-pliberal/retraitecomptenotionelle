@@ -325,8 +325,10 @@ def test_la_crpcen_coupe_au_1er_juillet_2006(simulateur):
     # services effectifs », par enfant né avant 2004 (L. 12, b).
     ("fonctionnaire_etat", 1948, 30, 62, ("1979-03-01", "1982-06-01"), "136/160"),
     # IEG, départ en 2009 : « un an pour chacun des enfants », « doublée pour le
-    # second enfant » d'une fratrie de deux (annexe 3, article 12).
-    ("agent_ieg", 1954, 30, 55, ("1985-03-01", "1988-06-01"), "112/152"),
+    # second enfant » d'une fratrie de deux (annexe 3, article 12) ; et le sixième
+    # de dix-sept ans de services actifs (article 2), trente-quatre mois : avec les
+    # 301 mois servis et les 36 des enfants, 371, soit 124 trimestres.
+    ("agent_ieg", 1954, 30, 55, ("1985-03-01", "1988-06-01"), "124/152"),
     # RATP, départ en 2007 : « une bonification d'une année » (décret
     # n° 2008-637, article 20, 3°), que la fiche présume servie avant lui.
     ("agent_ratp", 1947, 30, 60, ("1978-03-01", "1981-06-01"), "128/150"),

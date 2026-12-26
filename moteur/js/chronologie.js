@@ -686,8 +686,26 @@ function invaliditeDeclaree(assure, ageLiquidation, invalidite) {
     faits.push(fait(`emploi_de_la_banque_${ASSURE}`, ASSURE, "titre", jour(depart), null,
       { titre: "emploi_de_la_banque_de_france", categorie: invalidite.banque }));
   }
+  // Les années de services classés de l'agent des industries électriques et
+  // gazières, « l'équivalent 100 % » que sa caisse totalise à la demande de la
+  // pension ; zéro, des services sédentaires (statut national, annexe 3,
+  // article 2, 1°).
+  for (const titre of SERVICES_CLASSES_DES_IEG) {
+    const annees = invalidite[titre] ?? null;
+    if (annees !== null) {
+      if (!(annees >= 0)) {
+        throw new Error(`les services actifs ou insalubres : en années, reçu ${annees}`);
+      }
+      faits.push(fait(`${titre}_${ASSURE}`, ASSURE, "titre", jour(depart), null,
+        { titre, annees }));
+    }
+  }
   return faits;
 }
+
+/** Les titres des services classés que l'agent des IEG déclare, en années. */
+export const SERVICES_CLASSES_DES_IEG = Object.freeze(
+  ["services_actifs_ieg", "services_insalubres_ieg"]);
 
 /** La nature d'une activité exercée hors de France : salariée, ou non. */
 export const ACTIVITES_A_L_ETRANGER = Object.freeze(["salariee", "non_salariee"]);

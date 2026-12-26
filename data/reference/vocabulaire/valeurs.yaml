@@ -754,6 +754,24 @@ listes:
           14 octobre 2026). Une période ignorée ne coûte, au plus, que des
           trimestres de durée : aucune n'est cotisée, aucune n'ouvre la
           carrière longue
+      services_actifs_des_ieg:
+        dit: >-
+          l'agent des industries électriques et gazières qui ne dit pas ses
+          années de services actifs en a dix-sept, ou toutes les siennes s'il
+          en a moins, et aucune de services insalubres
+        valeur: 17
+        unite: ans
+        appliquee_par: >-
+          bonificationDesServicesClasses (moteur/js/droit/compter.js), qui en lit
+          le nombre dans la fiche bonification_services_classes_ieg
+        entrera_a: preparer_la_chronologie
+        raison: >-
+          dix-sept ans sont la durée que demande l'âge de départ que le modèle
+          prête à tous ces agents (fiche age_ouverture_ieg_actifs). C'est près
+          de la moyenne de ceux qui en ont : seize ans, sur les pensions de
+          2025. Mais 57 % des agents en poste n'en ont aucune dans leur emploi
+          (CNIEG, annuaire statistique 2025) : le formulaire la demande, et
+          une réponse, zéro compris, prend la place de la présomption
       residence_en_france:
         dit: >-
           l'assuré qui ne déclare pas de résidence hors de France réside en

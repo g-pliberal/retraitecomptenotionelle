@@ -247,7 +247,9 @@ def test_la_surcote_des_ieg_se_compte_au_dela_de_cent_soixante_trimestres(simula
     carriere = Carriere.depuis_parcours(
         annee_naissance=annee, mois_naissance=mois, jour_naissance=jour, sexe="H",
         age_liquidation=age(effet) - (jour > 1) / 12, macro=simulateur.macro,
-        metiers=metiers, interruptions={an: "sans_activite" for an in trous} or None)
+        metiers=metiers, interruptions={an: "sans_activite" for an in trous} or None,
+        # Sédentaire aux IEG : le sixième des services actifs a ses propres tests.
+        invalidite={"services_actifs_ieg": 0})
     assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == effet
     pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
                    if p.regime == "ieg")

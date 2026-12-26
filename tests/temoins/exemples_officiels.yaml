@@ -83,6 +83,9 @@
 #   taux_des_regimes — pour chaque régime en annuités nommé, le taux qu'écrit
 #     sa formule affichée (« SR … × taux 44.400% × … »), décote faite : ce que
 #     la caisse des navigants publie de sa décote ;
+#   trimestres_des_regimes — pour chaque régime en annuités nommé, les
+#     trimestres que sa formule affichée liquide (« … × 131/156 »),
+#     bonifications comprises : ce que la CNIEG publie de sa durée liquidée ;
 #   pensions_annuelles_des_regimes — pour chaque régime nommé, la pension
 #     annuelle brute que le scénario 1 lui fait servir, à cinquante centimes
 #     près. C'est ce que publie un régime dont la pension ne tient ni à un
@@ -1589,8 +1592,8 @@ exemples:
 
   # ---- CNIEG (industries électriques et gazières) ------------------------
   # La page « Décote » de la CNIEG, lue le 27 septembre 2026. Son second
-  # exemple, Monsieur E, est sédentaire, quand le statut `agent_ieg` ne porte
-  # que l'agent actif : il n'est pas rejoué. De la circulaire n° 2024/15, seul
+  # exemple, Monsieur E, est sédentaire, quand le modèle prête à tout agent
+  # l'âge de l'agent actif : il n'est pas rejoué. De la circulaire n° 2024/15, seul
   # l'exemple 1 l'est. La durée qu'il oppose, 167 trimestres — celle des
   # agents qui ont soixante ans l'année où le droit s'ouvre, article 9-1 de
   # l'annexe 3 —, le modèle la lisait jusqu'au 27 septembre 2026 dans la table
@@ -1609,8 +1612,10 @@ exemples:
       « 55 ans et 4 mois + 13 trimestres = 58 ans et 7 mois » : 9 trimestres
       par l'âge, 18 par la durée, que la borne de 150 ramène à 11 ; « 1,0% x
       9 trimestres = 9,0% ». Taux : 75 % × (1 − 9 %).
-    carriere: {naissance: "1962-09-14", sexe: F, affiliation: agent_ieg, liquidation: "2019-02", trimestres_valides: 147}
-    attendu: {trimestres_requis: 165, date_age_legal: "2018-01", taux_liquidation: 0.6825}
+      Le témoin la fait entrer en août 1987 : 126 trimestres de services, tous
+      actifs, et leur sixième, ses 147 trimestres.
+    carriere: {naissance: "1962-09-14", sexe: F, affiliation: agent_ieg, liquidation: "2019-02", debut: "1987-08", services_actifs_ieg: 31.5}
+    attendu: {trimestres_valides: 147, trimestres_requis: 165, date_age_legal: "2018-01", taux_liquidation: 0.6825}
   - id: cnieg_2024_15_monsieur_a
     source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/15 du 30 octobre 2024, « La décote », § 5, exemple 1, et § 6", verifie_le: "2026-09-27"}
     enonce: >-
@@ -1624,9 +1629,10 @@ exemples:
       retenir est donc égal à 8 trimestres ». Le § 6, « reprenant l'exemple
       de Monsieur A », écrit « N = 4 trimestres de décote » : le témoin
       retient le décompte du § 5. Taux : 75 % × (1 − 8 × 1,25 %).
-      Le témoin le fait entrer en mars 1982 : 477 mois jusqu'à fin
-      novembre 2021, ses 159 trimestres au jour.
-    carriere: {naissance: "1964-12-01", sexe: H, affiliation: agent_ieg, liquidation: "2021-12", debut: "1982-03"}
+      Le témoin le fait entrer en septembre 1984 : 447 mois jusqu'à fin
+      novembre 2021, et les trente mois que quinze ans actifs y ajoutent, ses
+      159 trimestres au jour.
+    carriere: {naissance: "1964-12-01", sexe: H, affiliation: agent_ieg, liquidation: "2021-12", debut: "1984-09", services_actifs_ieg: 15}
     attendu: {trimestres_valides: 159, trimestres_requis: 167, date_age_legal: "2020-12", taux_liquidation: 0.675}
   # De la circulaire n° 2024-04, « La surcote », seul Monsieur A se rejoue : comme
   # Madame H et Madame B, il est sédentaire, et la caisse lui oppose une durée qui
@@ -1643,7 +1649,7 @@ exemples:
       mois et 7 jours, soit 2 trimestres 2 mois et 7 jours arrondis à 2
       trimestres. » Taux : 75 % × (1 + 2 × 1,25 %). Le témoin le fait entrer en mai
       1975 : ses 166 trimestres au début de novembre 2016.
-    carriere: {naissance: "1957-05-23", sexe: H, affiliation: agent_ieg, liquidation: "2018-06", debut: "1975-05"}
+    carriere: {naissance: "1957-05-23", sexe: H, affiliation: agent_ieg, liquidation: "2018-06", debut: "1975-05", services_actifs_ieg: 0}
     attendu: {taux_liquidation: 0.76875}
   # Monsieur E, l'autre exemple de cette page, a « 152 trimestres mais qui ne peut
   # être inférieure à 160 trimestres » : le seuil que le modèle suit. Né en 1949, il
@@ -1659,8 +1665,23 @@ exemples:
       « neuf mois de plus au-delà de 61 ans » : « trois trimestres de surcote »,
       3,75 %. Le témoin la fait entrer en avril 1978 : ses 168 trimestres au
       1er avril 2020. Taux : 75 % × (1 + 3 × 1,25 %).
-    carriere: {naissance: "1959-03-31", sexe: F, affiliation: agent_ieg, liquidation: "2021-01", debut: "1978-04"}
+    carriere: {naissance: "1959-03-31", sexe: F, affiliation: agent_ieg, liquidation: "2021-01", debut: "1978-04", services_actifs_ieg: 0}
     attendu: {taux_liquidation: 0.778125}
+  # De la page « Durée d'assurance », le décompte des seuls services : le modèle ne
+  # porte ni les années d'études rachetées ni la majoration pour enfant handicapé de
+  # Monsieur B, et l'exemple tait les dates de ses deux ans au régime général.
+  - id: cnieg_duree_monsieur_b
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Durée d'assurance », exemple de Monsieur B", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Monsieur B est né le 4 janvier 1956 » et liquide sa pension le 1er février
+      2016. « Périodes validées au régime des IEG : service militaire (SM) : 1 an,
+      services civils (SC) : 31 ans, 2 mois et 15 jours dont 1 an et 6 mois de
+      services actifs 100 %, bonifications pour services actifs, dont militaires : 2
+      mois (service militaire) + 3 mois (services actifs) » ; « (32 ans 7 mois 15
+      jours) […] = 131 trimestres ». Le témoin le fait entrer en novembre 1983 et
+      l'appelle en 1985 : la page ne dit pas quand il a servi.
+    carriere: {naissance: "1956-01-04", sexe: H, affiliation: agent_ieg, liquidation: "2016-02", debut: "1983-11", interruptions: {1985: service_militaire}, services_actifs_ieg: 1.5}
+    attendu: {trimestres_des_regimes: {ieg: 131}}
 
   # ---- CRPCEN (clercs et employés de notaires) ---------------------------
   # La page « La décote » de la CRPCEN, mise à jour le 16 janvier 2026, lue

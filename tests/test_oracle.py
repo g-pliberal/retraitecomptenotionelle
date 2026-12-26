@@ -2057,6 +2057,10 @@ def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool 
                 "taux": c.get("taux_invalidite")},
             "handicap": age_du_mois(c["handicap"]) if "handicap" in c else None,
         }
+    if "services_actifs_ieg" in c:
+        # Les années de services actifs de l'agent des IEG, comme la saisie les
+        # déclare : zéro, un agent sédentaire.
+        communs["invalidite"] = {"services_actifs_ieg": float(c["services_actifs_ieg"])}
     if "releve_entier" in c:
         # Le relevé de carrière, année par année, comme le simulateur le lit :
         # chaque ligne est une année civile et son salaire brut, au régime de
@@ -2309,6 +2313,13 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
                            p["detail"])
             coefficients[p["regime"]] = float(lu.group(1)) if lu else 1.0
         return coefficients
+    if cle == "trimestres_des_regimes":
+        # Les trimestres qu'un régime en annuités liquide, bonifications
+        # comprises, tels que la formule affichée les écrit (« × 131/156 »).
+        return {p["regime"]: float(re.search(r"× ([0-9.,]+)/[0-9]", p["detail"])[1]
+                                   .replace(",", ""))
+                for p in resultat["pensions_par_regime"]
+                if p["regime"] in exemple["attendu"][cle]}
     if cle == "taux_des_regimes":
         # Le taux qu'écrit la formule affichée d'un régime en annuités
         # (« SR … × taux 44.400 % × … »), décote faite : ce que la caisse des

@@ -110,22 +110,9 @@ versions:
       au_dela_du_maximum: false
       cumul_maximum_trimestres: null
       fiabilite: haute
-  exemples: aucun trouvé
-  exemples_cherches: >-
-    le 26 décembre 2026, la page « Durée d'assurance » de la CNIEG : Monsieur B, parti le
-    1er février 2016, a « 2 mois (service militaire) » pour un an de service, et son décompte
-    n'arrondit qu'une fois, « (32 ans 7 mois 15 jours) » en « 131 trimestres ». Il y entre
-    trois mois pour des services actifs, que le modèle ne bonifie pas : l'exemple ne se rejoue
-    pas entier, les tests en refont la part du service national
+  exemples:
+  - cnieg_duree_monsieur_b
 approximations:
-- version: [statut_de_1946, reforme_de_2008]
-  ecart: >-
-    Les services actifs et insalubres sont bonifiés eux aussi, d'un sixième et d'un tiers
-    (article 1er de 1946, article 2 depuis 2008), pour l'agent recruté avant 2009 : le
-    modèle ne le fait pas. La saisie ne dit pas ce classement, que l'employeur décide, et le
-    modèle présume pourtant l'agent en services actifs pour l'âge de sa pension.
-  effet: >-
-    non mesuré ; un trimestre par année et demie de services actifs, sous le maximum de 75 %
 - version: [statut_de_1946, reforme_de_2008]
   ecart: >-
     Les autres régimes lisent la bonification dans la durée tous régimes pour un trimestre
@@ -154,7 +141,8 @@ sources:
     url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/bonifications/services.html
   - type: autre
     reference: >-
-      CNIEG, « Durée d'assurance », exemple de Monsieur B
+      CNIEG, « Durée d'assurance », exemple de Monsieur B, dont le décompte n'arrondit qu'une
+      fois, « (32 ans 7 mois 15 jours) » en « 131 trimestres »
     date: 2026-12-26
     url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/duree-assurance.html
   - type: autre

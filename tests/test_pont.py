@@ -483,7 +483,8 @@ def test_le_cout_des_avantages_liquide_sa_grille_au_portage_sans_les_jumeaux(mem
     mesurees = {ligne for p in pensionnes for ligne in p.parts}
     assert mesurees >= {"periodes_assimilees", "categorie_active", "salaire_de_reference_des_parents",
                         "bonification_cinquieme_militaires",
-                        "bonification_cinquieme_services_actifs"}
+                        "bonification_cinquieme_services_actifs",
+                        "bonification_services_classes_ieg"}
     assert set(refus) == {"age_jouissance_militaire"} and "age_jouissance_militaire" not in mesurees
     assert {p.motif for p in pensionnes} >= {"carriere_longue", "classement", "regime_special"}
 
@@ -493,7 +494,7 @@ def test_le_cout_des_avantages_liquide_sa_grille_au_portage_sans_les_jumeaux(mem
 #: ``carriere_simple`` : l'agent classé et le militaire partis avant l'âge
 #: légal, la mère de deux enfants partie après le 1er septembre 2026, le
 #: salarié entré à seize ans parti à soixante, l'assuré handicapé depuis ses
-#: vingt et un ans parti à cinquante-six, le policier.
+#: vingt et un ans parti à cinquante-six, le policier, l'électricien.
 CARRIERES_DES_LEVIERS = {
     code: {"sexe": "H", "niveau_salaire": 1.0, "profil_carriere": "plat",
            "part_primes": 0.0, **options}
@@ -515,6 +516,9 @@ CARRIERES_DES_LEVIERS = {
         "bonification_cinquieme_services_actifs": {
             "annee_naissance": 1975, "affiliation": "policier", "age_debut": 22,
             "age_liquidation": 57, "part_primes": 0.25},
+        "bonification_services_classes_ieg": {
+            "annee_naissance": 1965, "affiliation": "agent_ieg", "age_debut": 22,
+            "age_liquidation": 58},
     }.items()
 }
 

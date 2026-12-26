@@ -1,0 +1,227 @@
+schema_version: 1
+id: bonification_services_classes_ieg
+intitule: >-
+  Les services actifs de l'agent des industries électriques et gazières sont bonifiés d'un
+  sixième, deux mois par an, et ses services insalubres d'un tiers, quatre mois par an ;
+  depuis le 1er juillet 2008, pour le seul agent recruté avant le 1er janvier 2009 (statut
+  national, annexe 3, article 1er dans la rédaction de 1946, article 2 depuis 2008).
+domaine: duree
+regimes: [ieg]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- les années de services actifs et de services insalubres que l'agent déclare
+- ses services civils dans le statut, mois par mois, à leur quotité de travail
+- la date d'entrée dans le statut
+- liquidation.date_effet
+ecrit:
+- les bonifications des services actifs et insalubres, aux services liquidés des IEG, sous
+  le pourcentage maximum, et à la durée d'assurance (Durees.emplois)
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux de la bonification du service national des mêmes agents
+# (`bonification_service_national_ieg`), sauf `motif` et `fraction`, que remplace
+# `services_classes` : pour chaque classement, le `titre` sous lequel l'agent en déclare
+# les années (moteur/js/chronologie.js, SERVICES_CLASSES_DES_IEG), la `fraction` qui les
+# bonifie, en numérateur et dénominateur, et les années `presumees` à qui n'en dit rien,
+# moins celles des classements qui précèdent.
+versions:
+- id: avant_1946
+  statut: supposee
+  hypothese: >-
+    les règlements d'avant le statut national des industries électriques et gazières ne sont
+    pas lus ; aucune bonification
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 26 décembre 2026 dans l'index LEGI : le statut y commence le 1er juin 1946.
+  bornes:
+    liquidation.date_effet: [null, 1946-06-01]
+  contenu:
+    droit: aucune règle appliquée
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et les pages de la CNIEG :
+    aucun exemple d'avant le statut
+- id: statut_de_1946
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006632496, article: "annexe 3, article 1er, paragraphes 2, 5 et 6", en_vigueur: 1946-06-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006632496
+  bornes:
+    liquidation.date_effet: [1946-06-01, 2008-07-01]
+  contenu:
+    droit: >-
+      « Les services dits "sédentaires" sont comptés pour leur durée. Les services dits
+      "actifs" sont majorés de deux mois par année de services effectifs dans ladite
+      catégorie. Les services dits "insalubres" sont majorés de quatre mois par année de
+      services effectifs dans ladite catégorie » (paragraphe 2). Le droit s'ouvre sur les
+      services « non majorés » (paragraphe 5) ; ces services, « complétés par les
+      majorations », « constituent les annuités sur lesquelles sont décomptées les
+      prestations » (paragraphe 6), sans arrondi.
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ieg]
+      regime: ieg
+      services_classes:
+      - {titre: services_insalubres_ieg, fraction: [1, 3], presumees: 0}
+      - {titre: services_actifs_ieg, fraction: [1, 6], presumees: 17}
+      au_decompte_final: true
+      plafond_trimestres: null
+      condition: date_de_recrutement
+      recrute_avant: null
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et les pages de la CNIEG :
+    aucun exemple d'avant 2008
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3, articles 1er, 2, 9 et 10", en_vigueur: 2008-06-30, lu_le: 2026-12-26}
+  - {id: LEGIARTI000052046924, article: "annexe 3, articles 1er, 2, 9 et 10", en_vigueur: 2025-08-06, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      « Pour les personnes dont le recrutement en qualité d'agent statutaire a été effectué
+      avant le 1er janvier 2009 : - Les services classés actifs sont bonifiés d'un sixième de
+      la durée des services effectifs dans ladite catégorie ; - Les services classés
+      insalubres sont bonifiés d'un tiers de la durée des services effectifs dans ladite
+      catégorie » (article 2, 1°, c), dans les seize rédactions de l'annexe depuis 2008.
+      « Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou
+      supérieure à quarante-cinq jours est comptée pour un trimestre » (article 9), 75 % au
+      plus ; le temps partiel y compte pour sa fraction. « La durée d'assurance totalise la
+      durée des services et des bonifications » (article 10, III). Le droit demande un an
+      d'affiliation, même à l'agent parti avant le 1er juillet 2008, et la durée minimale de
+      services ne compte pas les bonifications (article 1er). Le congé parental, « ne comportant
+      pas l'accomplissement de services effectifs » (article 5, I), n'est pas bonifié.
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ieg]
+      regime: ieg
+      services_classes:
+      - {titre: services_insalubres_ieg, fraction: [1, 3], presumees: 0}
+      - {titre: services_actifs_ieg, fraction: [1, 6], presumees: 17}
+      au_decompte_final: true
+      plafond_trimestres: null
+      condition: date_de_recrutement
+      recrute_avant: "2009-01-01"
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples:
+  - cnieg_duree_monsieur_b
+  - cnieg_decote_madame_d
+  - cnieg_2024_15_monsieur_a
+approximations:
+- version: reforme_de_2008
+  ecart: >-
+    L'agent qui a quitté les IEG avant le 1er juillet 2008 n'a droit à sa pension qu'en rendant
+    à la CNIEG « le reliquat de cotisations éventuellement perçu » (article 1er, phrase
+    ajoutée par le décret n° 2011-290, article 15) : le modèle le suppose rendu.
+  effet: la pension et sa bonification seraient nulles pour qui ne l'a pas rendu
+- version: [statut_de_1946, reforme_de_2008]
+  ecart: >-
+    L'agent qui n'a pas la durée minimale, quinze ans de services avant le 1er juillet 2008, un
+    an d'affiliation depuis, n'a pas de pension des IEG. Le modèle ne lui compte aucune
+    bonification, mais lui sert encore la pension de ses services.
+  effet: une petite pension des IEG au lieu de ces années au régime général
+- version: [statut_de_1946, reforme_de_2008]
+  ecart: >-
+    Les années que l'agent déclare ne changent ni l'âge qui ouvre sa pension, ni la durée
+    qu'elle demande, ni l'âge où sa décote s'annule : le modèle garde ceux de dix-sept ans de
+    services actifs (`age_ouverture_ieg_actifs`, `duree_requise_ieg`,
+    `age_reference_decote_ieg`). L'agent sédentaire, ou qui a moins de dix-sept ans de
+    services actifs, part plus tard, jusqu'à cinq ans.
+  effet: >-
+    la pension du sédentaire qui part avant son âge légal est servie, et sa décote est trop
+    faible
+- version: [statut_de_1946, reforme_de_2008]
+  ecart: >-
+    Les autres régimes lisent ces bonifications dans la durée tous régimes en trimestres
+    entiers, comme celles de la fonction publique ; aucun texte lu ne dit ce que la CNIEG leur
+    en déclare.
+  effet: un trimestre au plus de leur décote ou de leur surcote
+presomptions:
+  services_actifs_des_ieg: >-
+    les services actifs de l'agent qui n'en dit rien, dix-sept ans, ou tous ses services s'il
+    en a moins ; aucun service insalubre
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
+  lectures:
+  - type: legifrance
+    reference: >-
+      statut national du personnel des industries électriques et gazières, annexe 3 : la
+      rédaction de 1946 et les seize en vigueur depuis le 30 juin 2008, de
+      LEGIARTI000019226006 à LEGIARTI000052046924, dans l'index LEGI à jour au 20 décembre
+      2026
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, « Bonifications au titre des services » : « deux mois pour un an de services
+      actifs à 100%, proratisé en fonction du temps de travail et du taux de services actifs »,
+      « quatre mois pour un an de services insalubres à 100% », et « La qualification de
+      services en services actifs ou insalubres relève de l'employeur. » ; l'exemple d'« un
+      affilié » de « 25 ans de services dont 12 ans dit actifs », bonifié de deux ans
+    date: 2026-12-26
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/bonifications/services.html
+  - type: autre
+    reference: >-
+      CNIEG, « Durée d'assurance », exemple de Monsieur B
+    date: 2026-12-26
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/duree-assurance.html
+  - type: autre
+    reference: >-
+      CNIEG, « Service actif » : l'âge anticipé se compte sur « l'équivalent 100 % » des
+      services actifs, insalubres et militaires
+    date: 2026-12-26
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/age-legal/service-actif.html
+  - type: autre
+    reference: >-
+      CNIEG, annuaire statistique 2025 : au 31 décembre 2025, 57 % des cotisants occupent un
+      emploi sans services actifs, et 94,1 % n'ont jamais eu de services insalubres ; 72 % des
+      pensions de droit direct liquidées en 2025 ont la bonification des services actifs,
+      17 % celle des services insalubres ; sur toutes, 46,2 trimestres de services actifs en
+      moyenne et 7,6 de bonification
+    date: 2026-12-26
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-annuaire-statistique-2025.pdf
+  - type: autre
+    reference: >-
+      CNIEG, note au Conseil d'orientation des retraites, séance du 25 mai 2016, document 9.2 :
+      « une année sur un emploi avec un taux de service actif de 50% permet de valider 6 mois
+      de services actifs » ; sans anticipation d'aucune sorte, « 10% pour la génération 1955
+      puis 50% pour la génération 1975 » ouvrent leur droit à l'âge légal
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3393.pdf
+code:
+  javascript: >-
+    moteur/js/droit/compter.js : trimestresDUnEmploi, bonificationDesServicesClasses,
+    conditionDUnEmploi, servicesDesEmplois, fractionsDesEmplois ; moteur/js/carriere.js :
+    anneesAuTitre, tranchesDeService ; moteur/js/chronologie.js : SERVICES_CLASSES_DES_IEG,
+    invaliditeDeclaree ; moteur/js/saisie.js : SERVICES_CLASSES_MAXIMUM ;
+    moteur/js/pages.js : iegFormulaire, servicesActifsDesIeg
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, regime,
+    services_classes, au_decompte_final, plafond_trimestres, condition, recrute_avant,
+    au_dela_du_maximum, cumul_maximum_trimestres, fiabilite
+  tests: [tests/test_services_actifs_des_ieg.py, tests/test_oracle.py]
+  moteur: >-
+    deux mois par année de services actifs et quatre par année de services insalubres, que
+    l'agent déclare ou que la fiche lui présume, ajoutés aux services avant l'arrondi du
+    décompte final, et à la durée d'assurance au jour
+historique:
+- >-
+  2026-12-26 — écrite : le modèle ne bonifiait que l'année de service national des
+  électriciens et gaziers, et leur prêtait pourtant l'âge de départ des services actifs.
+effet: >-
+  L'agent recruté avant 2009 qui n'a pas la durée maximale : onze trimestres de plus à sa
+  pension sans déclaration, un par année et demie de services actifs qu'il déclare.

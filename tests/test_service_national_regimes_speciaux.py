@@ -41,7 +41,9 @@ def _carriere(simulateur, metiers, interruptions, naissance=1962, liquidation=64
         metiers=[Metier(affiliation=statut, age_debut=float(annee - naissance))
                  for statut, annee in metiers],
         age_liquidation=liquidation, macro=simulateur.macro, interruptions=interruptions,
-        nombre_enfants=enfants)
+        nombre_enfants=enfants,
+        # Aux IEG, sédentaire : le sixième des services actifs a ses propres tests.
+        invalidite={"services_actifs_ieg": 0})
 
 
 def _pensions(simulateur, metiers, interruptions, **options):
@@ -126,12 +128,25 @@ def test_la_surcote_de_l_electricien_lit_cette_bonification_jusqu_en_2016(
     assert f"taux {taux:.3f}%" in pensions["ieg"]
 
 
-def test_ces_deux_mois_n_ouvrent_pas_le_droit(simulateur):
+def test_avant_2008_ces_deux_mois_n_ouvrent_pas_le_droit(simulateur):
     """Les quinze ans se comptent sur les services « non majorés » (annexe 3 de 1946, article
-    1er, paragraphe 5) : appelé en 1983, agent de 1984 à octobre 1997, quatorze ans et dix
-    mois, quinze ans avec la majoration. L'année reste au régime général : trente ans."""
-    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", 1984),
-                                      (PRIVE, 1997 + 10 / 12)], {1983: APPEL})
+    1er, paragraphe 5) : appelé en 1965, agent de 1966 à octobre 1979, quatorze ans et dix
+    mois, quinze ans avec la majoration. Parti en février 2006, l'année reste au régime
+    général : vingt-neuf ans."""
+    pensions = _pensions(simulateur, [(PRIVE, 1963), ("agent_ieg", 1966),
+                                      (PRIVE, 1979 + 10 / 12)], {1965: APPEL},
+                         naissance=1945, liquidation=61.0)
+    assert "× 116/154" in pensions["regime_general"]
+
+
+def test_depuis_2008_un_an_aux_ieg_suffit_meme_a_qui_est_parti_avant(simulateur):
+    """« Une durée minimale d'affiliation d'un an », « lorsque la cessation d'affiliation est
+    antérieure au 1er juillet 2008 » aussi, le reliquat de cotisations rendu (annexe 3, article
+    1er) : appelé en 1983, agent de 1984 à 1996, quatorze ans et les deux mois de l'appel ;
+    trente ans au régime général."""
+    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", 1984), (PRIVE, 1997)],
+                         {1983: APPEL})
+    assert "× 57/164" in pensions["ieg"]
     assert "× 120/169" in pensions["regime_general"]
 
 

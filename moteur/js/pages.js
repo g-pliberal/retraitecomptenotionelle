@@ -98,7 +98,7 @@ import {
   ABATTEMENTS_MICRO, ACTIVITES_MICRO, MALADIE_MICRO, STATUT_MICRO, BAREMES_LODEOM,
   DEPARTEMENTS_OUTRE_MER,
   ASSIETTES_COLLABORATEUR, PARTS_COLLABORATEUR, INDICES, STATUTS_A_L_INDICE,
-  EMPLOIS_BANQUE, STATUT_BANQUE,
+  EMPLOIS_BANQUE, STATUT_BANQUE, STATUT_IEG, SERVICES_CLASSES_MAXIMUM,
   nombreBrut, parmi, reel, refus,
 } from "./saisie.js";
 import {
@@ -1138,7 +1138,7 @@ export function formulaire(saisie, contexte, comparaison = null) {
   <div class="grille">${identite}</div>
   <h3>La carrière, période par période${bulleDesPeriodes()}</h3>
   <p class="discret">Rachats de trimestres non comptés${bulleDesRachats()}</p>
-  ${metiersFormulaire(saisie, affiliations, echelle)}${microFormulaire(saisie, contexte.paquet)}${indiceFormulaire(saisie, echelle)}${banqueFormulaire(saisie)}${collaborateurFormulaire(saisie)}${reversionAgricoleFormulaire(saisie)}
+  ${metiersFormulaire(saisie, affiliations, echelle)}${microFormulaire(saisie, contexte.paquet)}${indiceFormulaire(saisie, echelle)}${banqueFormulaire(saisie)}${iegFormulaire(saisie, contexte.paquet)}${collaborateurFormulaire(saisie)}${reversionAgricoleFormulaire(saisie)}
   ${blocPension(saisie)}
   ${lienAutreSaisie(saisie)}
   ${saisie.parPension ? "" : basculeUnite(saisie, echelle)}
@@ -2463,6 +2463,13 @@ function indiceFormulaire(saisie, echelle) {
     + "sans elle, le modèle n'en compte aucune.")}</div>`;
 }
 
+/** La carrière saisie a-t-elle une période de ce statut, ou une année de son relevé ? */
+function porteLeStatut(saisie, statut) {
+  return saisie.lignesCarriere.some((ligne) => ligne.statut === statut)
+    || (saisie.releveActif && saisie.releve.split(/[\n,;]/)
+      .some((morceau) => (morceau.split(":")[1] ?? "").trim() === statut));
+}
+
 /**
  * L'emploi de l'agent titulaire de la Banque de France (action 191) : celui des
  * catégories que le conseil général nomme ouvre le droit cinq ans plus tôt. Le
@@ -2470,10 +2477,7 @@ function indiceFormulaire(saisie, echelle) {
  * dite.
  */
 function banqueFormulaire(saisie) {
-  const agent = saisie.lignesCarriere.some((ligne) => ligne.statut === STATUT_BANQUE)
-    || (saisie.releveActif && saisie.releve.split(/[\n,;]/)
-      .some((morceau) => (morceau.split(":")[1] ?? "").trim() === STATUT_BANQUE));
-  if (!agent && !saisie.banque) {
+  if (!porteLeStatut(saisie, STATUT_BANQUE) && !saisie.banque) {
     return "";
   }
   return `<div class="grille">${g.liste("banque", "Agent de la Banque de France, votre emploi",
@@ -2487,6 +2491,38 @@ function banqueFormulaire(saisie) {
     + "personnel de direction du 4e au 7e degré né avant 1956 a une limite d'âge "
     + "plus haute que les autres agents, jusqu'à 65 ans, sans que sa décote change "
     + "(statut du personnel, article 241 ; niveaux 5 et 6, puis 7 et 8, depuis 2019).")}</div>`;
+}
+
+/**
+ * Les années de services actifs et insalubres de l'agent des industries
+ * électriques et gazières (action 193) : son employeur classe les emplois, et la
+ * saisie ne connaît que son statut. Les deux champs ne paraissent qu'avec une
+ * période de ce statut, ou une réponse déjà dite.
+ */
+function iegFormulaire(saisie, paquet) {
+  const { services_actifs_ieg: actifs, services_insalubres_ieg: insalubres } = saisie;
+  if (!porteLeStatut(saisie, STATUT_IEG) && actifs === null && insalubres === null) {
+    return "";
+  }
+  const { valeur: presumes } = paquet.presomptions.services_actifs_des_ieg;
+  const annees = (nom, libelle, valeur, aide, bulle) => g.champ(nom, libelle,
+    valeur === null ? "" : String(valeur), aide, "number",
+    { min: "0", max: String(SERVICES_CLASSES_MAXIMUM), step: "any" }, bulle);
+  return `<div class="grille">${annees("services_actifs_ieg",
+    "Électricien ou gazier, vos années de services actifs, à 100 %", actifs,
+    `0 pour un emploi de bureau ; vide, le calcul en compte ${presumes} au plus`,
+    "Votre employeur classe les emplois, chacun à un taux : deux ans dans un emploi actif "
+    + "à 50 % en font un. Votre caisse, la CNIEG, en fait le total. Embauché avant 2009, "
+    + "chaque année ajoute deux mois à votre durée. N'y mettez pas votre service militaire, "
+    + "que le calcul compte déjà. Votre réponse ne change encore ni l'âge du départ ni la "
+    + `durée demandée : le simulateur garde ceux de ${presumes} ans de services actifs, `
+    + "jusqu'à cinq ans plus tôt que pour un emploi de bureau (statut national, annexe 3, "
+    + "articles 2, 3 et 16).")}${annees(
+    "services_insalubres_ieg",
+    "Électricien ou gazier, vos années de services insalubres, à 100 %", insalubres,
+    "vide, aucune",
+    "Embauché avant 2009, chacune ajoute quatre mois à votre durée. Ne les comptez pas "
+    + "aussi parmi vos services actifs.")}</div>`;
 }
 
 /**
@@ -5254,6 +5290,34 @@ function limitesDAgePassees(contexte, { carriere }) {
 }
 
 /**
+ * Ce que le calcul suppose des services actifs de l'agent des industries
+ * électriques et gazières (action 193) : ceux qu'il lui prête quand il n'en dit
+ * rien ; et, quand il en dit moins, l'âge du départ et la durée requise qui en
+ * restent. Muet sans pension de ce régime.
+ */
+function servicesActifsDesIeg(contexte, saisie, comparaison) {
+  const { valeur: presumes } = contexte.paquet.presomptions.services_actifs_des_ieg;
+  const actifs = saisie.services_actifs_ieg;
+  const insalubres = saisie.services_insalubres_ieg ?? 0;
+  if ((actifs ?? 0) + insalubres >= presumes || !comparaison.actuel.pensions_par_regime.some(
+    ({ regime, montant }) => regime === "ieg" && montant > 0)) {
+    return "";
+  }
+  if (actifs === null) {
+    return "<div class=\"note\"><strong>Électricité et gaz : le calcul vous prête des services "
+      + `actifs.</strong> Sans réponse, il en compte de quoi faire ${presumes} ans, ou tous vos `
+      + "services si vous en avez moins. Ils peuvent avancer votre départ, alléger votre "
+      + "décote et, si vous êtes embauché avant 2009, allonger votre durée de deux mois par "
+      + "an. Un emploi de bureau n'en compte pas : dites 0 au formulaire, votre pension peut "
+      + "être plus basse.</div>";
+  }
+  return "<div class=\"note\"><strong>Électricité et gaz : votre pension peut être "
+    + `surestimée.</strong> L'âge du départ et la durée demandée restent ceux de ${presumes} `
+    + "ans de services actifs. Avec moins, votre caisse ouvre en général la pension plus tard, "
+    + "jusqu'à cinq ans pour un emploi de bureau, et peut demander plus de trimestres.</div>";
+}
+
+/**
  * Quand les régimes du système 1 ne liquident pas tous à la même date
  * (`droit/departs.js`) : ce qui commence, quand, à quel âge, et pourquoi à
  * cette date. Le droit ne connaît pas de départ « tous régimes » : chaque
@@ -6950,7 +7014,7 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${fiabilite}
   ${capitalisation}
   ${minimum}
-  ${ouverture}${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
+  ${ouverture}${servicesActifsDesIeg(contexte, saisie, comparaison)}${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   ${report}
 </div>
 <div class="carte">

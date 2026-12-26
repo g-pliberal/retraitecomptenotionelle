@@ -2282,13 +2282,18 @@ export class ServicesOuvrantPension {
    * 1964 aux agents en fonctions le 1er décembre 1964 (loi n° 64-1339,
    * art. 6).
    *
+   * Une ligne peut aussi valoir pour l'agent radié avant sa date, si sa pension
+   * prend effet depuis celle qu'elle donne (`pension_depuis`) : `agent.effet`,
+   * date ISO. Ce sont les IEG, à qui l'année d'affiliation de 2008 suffit
+   * quelle que soit la cessation (statut national, annexe 3, article 1er).
+   *
    * @returns {[number, number]|null} années exigées, fiabilité.
    */
   annees(regime, radiation, enFonctions, agent = null) {
     let retenue = null;
-    for (const [depuis, annees, anneesEnFonctions, fiabilite, age = null, enServiceAu = null]
-      of this._table[regime] ?? []) {
-      if (depuis > radiation) {
+    for (const [depuis, annees, anneesEnFonctions, fiabilite, age = null, enServiceAu = null,
+      pensionDepuis = null] of this._table[regime] ?? []) {
+      if (depuis > radiation && !(pensionDepuis !== null && agent?.effet >= pensionDepuis)) {
         break;
       }
       const enFonctionsALAge = age === null

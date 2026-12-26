@@ -4504,10 +4504,11 @@ def test_la_decote_des_regimes_speciaux_se_lit_au_mois_et_borne_la_duree(simulat
     entre ledit nombre de trimestres […] et 150, ce maximum étant réduit […]
     du nombre de trimestres d'assurance […] cotisés et effectués au-delà de
     l'âge auquel le droit à pension est ouvert ». Un agent des IEG né en
-    juillet 1967 qui part à l'ouverture de son droit, en juillet 2024, avec
-    140 trimestres pour 169 requis, en perd dix-neuf et non vingt ; un an
-    plus tard, quatre trimestres cotisés depuis l'ouverture ramènent la
-    borne à quinze.
+    juillet 1967, entré à vingt-cinq ans, qui part à l'ouverture de son droit,
+    en juillet 2024, avec 139 trimestres pour 169 requis — 128 de services, et
+    onze que lui ajoutent dix-sept ans de services actifs —, en perd dix-neuf
+    et non vingt ; un an plus tard, quatre trimestres cotisés depuis
+    l'ouverture ramènent la borne à quinze.
     """
     scenario = simulateur.scenario_actuel
 
@@ -4527,7 +4528,7 @@ def test_la_decote_des_regimes_speciaux_se_lit_au_mois_et_borne_la_duree(simulat
     assert age_annulation == pytest.approx(55 + 4 / 12 - 7 / 4, abs=1e-12)
 
     for age, borne in ((57.0, 19), (58.0, 15)):
-        carriere = agent("agent_ieg", 1967, 7, 22, age)
+        carriere = agent("agent_ieg", 1967, 7, 25, age)
         periode = simulateur.catalogue["ieg"].a_la_date(date_d_effet(carriere))
         requis = ouvrir.duree_requise(scenario, periode, carriere)[0]
         assert requis == 169
@@ -4535,6 +4536,7 @@ def test_la_decote_des_regimes_speciaux_se_lit_au_mois_et_borne_la_duree(simulat
         _, age_annulation, _ = liquider.decote_opposable(
             scenario, periode, carriere, carriere.annee_liquidation)
         trimestres = scenario.calculer(carriere).trimestres_valides
+        assert trimestres == 4 * (age - 25) + 11
         assert liquider.trimestres_de_decote(
             scenario, periode, carriere, trimestres, requis, age, age_annulation) == borne
 

@@ -472,6 +472,13 @@ NEUTRALISATIONS: tuple[Neutralisation, ...] = (
         par="table",
     ),
     Neutralisation(
+        code="bonification_services_classes_ieg",
+        quoi="la fiche des services actifs et insalubres des industries "
+             "électriques et gazières est retirée : l'agent liquide ses seuls "
+             "services, sans le sixième ni le tiers qu'ils y ajoutent",
+        par="table",
+    ),
+    Neutralisation(
         code="apprentissage",
         quoi="la fiche de l'apprentissage est retirée : le contrat ne valide "
              "plus que ce que ses salaires portent, sans les trimestres que le "

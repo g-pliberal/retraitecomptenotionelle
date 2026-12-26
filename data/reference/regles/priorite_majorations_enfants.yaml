@@ -351,9 +351,9 @@ sources:
     reference: >-
       durées de services de chaque régime spécial, lues dans l'index LEGI : quinze
       ans, puis deux pour les fonctionnaires radiés depuis 2011 et un an pour les
-      agents de la SNCF, de la RATP, des IEG et de l'Opéra partis depuis le 1er
-      juillet 2008 ; aucune à la Banque de France depuis le 9 mai 2012 ; voir l'en-tête
-      de services_ouvrant_pension.csv
+      agents de la SNCF, de la RATP et de l'Opéra partis depuis le 1er juillet 2008, et
+      pour ceux des IEG à toute pension prenant effet depuis ce jour ; aucune à la Banque
+      de France depuis le 9 mai 2012 ; voir l'en-tête de services_ouvrant_pension.csv
     date: 2026-09-24
   - type: autre
     reference: >-

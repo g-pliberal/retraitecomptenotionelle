@@ -792,8 +792,9 @@ class FichesDatees:
     comme les coefficients des cotisations des assurances sociales
     (``sam_annees_d_avant_1947``).
     Et les bonifications des emplois classés de la fonction publique, celle des
-    militaires et celle du service national des électriciens et gaziers, que
-    ``compter.trimestres_des_emplois`` lit (``compter.FICHES_DES_EMPLOIS``), et
+    militaires et celles des services classés et du service national des
+    électriciens et gaziers, que ``compter.trimestres_des_emplois`` lit
+    (``compter.FICHES_DES_EMPLOIS``), et
     les régimes dont la surcote écarte ces bonifications, que
     ``bonificationsHorsSurcote`` du portage lit à la date d'effet de la pension,
     et le départ anticipé des parents de trois enfants, que
@@ -897,6 +898,7 @@ class FichesDatees:
             "bonification_cinquieme_militaires",
             "majoration_duree_hospitaliers_actifs",
             "bonification_service_national_ieg",
+            "bonification_services_classes_ieg",
             "surcote_sans_bonifications",
             "depart_anticipe_parents_trois_enfants",
             "majoration_enfants_plafond_fonction_publique",
@@ -1451,7 +1453,7 @@ class ServicesOuvrantPension:
 
     def __init__(self, racine: Path) -> None:
         self._table: dict[str, list[tuple[str, float, float | None, Fiabilite,
-                                          float | None, str | None]]] = {}
+                                          float | None, str | None, str | None]]] = {}
         chemin = racine / "reference" / "legislation" / "services_ouvrant_pension.csv"
         if not chemin.exists():
             return
@@ -1461,6 +1463,7 @@ class ServicesOuvrantPension:
                 en_fonctions = (ligne["annees_en_fonctions"] or "").strip()
                 age = (ligne.get("age_en_fonctions") or "").strip()
                 en_service_au = (ligne.get("en_service_au") or "").strip()
+                pension_depuis = (ligne.get("pension_depuis") or "").strip()
                 self._table.setdefault(ligne["regime"], []).append((
                     ligne["radiation_depuis"],
                     float(ligne["annees"]),
@@ -1468,6 +1471,7 @@ class ServicesOuvrantPension:
                     Fiabilite.depuis_texte(ligne["fiabilite"]),
                     float(age) if age else None,
                     en_service_au or None,
+                    pension_depuis or None,
                 ))
         for regles in self._table.values():
             regles.sort(key=lambda regle: regle[0])

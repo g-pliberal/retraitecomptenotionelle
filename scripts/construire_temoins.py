@@ -1216,6 +1216,16 @@ def _cas() -> list[dict]:
         "statut": "agent_banque_de_france", "naissance": "1950-01-15",
         "debut": "1972-02", "liquidation": "2014-07", "banque": "direction_6",
     }))
+    # L'ÉLECTRICIEN QUI DIT SES SERVICES ACTIFS ET INSALUBRES (action 193 ; fiche
+    # ``bonification_services_classes_ieg``) : né en 1960, entré en 1984, parti à
+    # soixante ans, dix ans et demi actifs et six insalubres, trois ans et neuf
+    # mois de bonification ; et l'agent sédentaire de la même carrière.
+    for services, annees in (("classes", ("10.5", "6")), ("sedentaires", ("0", ""))):
+        cas.append((f"ieg_services_{services}", {
+            "statut": "agent_ieg", "naissance": "1960-01-15", "debut": "1984-01",
+            "liquidation": "2020-02", "services_actifs_ieg": annees[0],
+            "services_insalubres_ieg": annees[1],
+        }))
     # LE MICRO-ENTREPRENEUR SAISI PAR SON CHIFFRE D'AFFAIRES (action 138,
     # étape 12) : abattu de 71, 50 ou 34 % selon l'activité (L. 613-7, II), en
     # euros, en net, où il passe tel quel, et en multiples ; la Cipav routée

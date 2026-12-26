@@ -8484,20 +8484,20 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 confrontée à six IA et à l'Union Retraite. Lire `docs/definitions.md` avant
 d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les effectifs de la
 Caisse des dépôts, sites rouverts le 28 décembre ; la décote des artisans
-d'avant juin 2009, leur réversion ; le plafond de la surcote des IEG ; les taux
-de cotisation de 2027, dès parution ; le chômage des maîtres du privé aux
-complémentaires, après 1994 ; la réforme calédonienne ; les séries des fiches à
-une seule année ; la pension moyenne ; les règlements du port de Strasbourg et
-des sénateurs, un relevé de points d'un notaire d'Alsace-Moselle ; l'appel des
-artisans d'avant 1973 ; deux règles de la CNRACL ; relire à leur source les
-listes de la Cnav.
+d'avant juin 2009, leur réversion ; l'âge, la décote et la surcote des IEG ;
+les taux de cotisation de 2027, dès parution ; le chômage des maîtres du privé
+aux complémentaires, après 1994 ; la réforme calédonienne ; les séries des
+fiches à une seule année ; la pension moyenne ; les règlements du port de
+Strasbourg et des sénateurs, un relevé de points d'un notaire
+d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux règles de la
+CNRACL ; relire à leur source les listes de la Cnav.
 Notes récentes :
+`193/2026-12-26-les-services-actifs-des-electriciens.md`,
 `193/2026-12-26-les-noms-en-doute.md`,
 `193/2026-12-26-les-listes-de-la-cnav.md`,
 `193/2026-12-26-les-effectifs-du-second-classeur.md`,
 `193/2026-12-26-les-deux-analyses-de-claude.md`,
-`193/2026-12-26-l-allocation-des-liberaux.md`,
-`193/2026-12-26-la-retenue-des-regimes-speciaux.md`.
+`193/2026-12-26-l-allocation-des-liberaux.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur
