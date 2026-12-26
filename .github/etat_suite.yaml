@@ -1,26 +1,26 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 6812b900746e61a7030533b446451b2d566dae30
-date: 2026-12-26T16:46:10Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51974570801
+sources: 2b46e66faca9f5a82bbfe19dee5ce7a1c745972c
+date: 2026-12-26T16:55:33Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51975856510
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_ircec_auteurs.py::test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points[artiste_auteur] - AssertionError: 270.00 points × valeur de service 7.503411 €"
   - "FAILED tests/test_ircec_auteurs.py::test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points[auteur_dramatique] - AssertionError: 270.00 points × valeur de service 7.503411 €"
   - "FAILED tests/test_ircec_auteurs.py::test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points[auteur_lyrique] - AssertionError: 270.00 points × valeur de service 7.503411 €"
 durees:
-  fabrique: 873
-  suite: 349
-  tranche_1: 301
-  tranche_2: 339
-  tranche_3: 349
-  tranche_4: 294
-  tranche_5: 336
-  tranche_6: 323
-  tranche_7: 264
-  tranche_8: 326
-  garde: 315
+  fabrique: 664
+  suite: 412
+  tranche_1: 412
+  tranche_2: 243
+  tranche_3: 380
+  tranche_4: 334
+  tranche_5: 260
+  tranche_6: 268
+  tranche_7: 290
+  tranche_8: 204
+  garde: 252
 bouge:
   temoins: 18 sur 1033
   plus_grand_ecart: "statut_artiste_auteur_1925, scénario 1 : 3 534 € → 7 383 € par an (+108,91 %)"
