@@ -15,7 +15,8 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
+  Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens, et ceux
+  de l'Opéra-Comique entrés jusqu'en mars 1990.
 hors_repartition: false
 inventaire:
   section: speciaux
@@ -25,6 +26,12 @@ inventaire:
   statuts: [personnel_opera]
   textes:
     - {reference: "décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra, article 6", id: LEGIARTI000029135150, fiche: "décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit"}
+    # Les anciens de l'Opéra-Comique, lus le 26 décembre 2026 : leur caisse est supprimée, celle
+    # de l'Opéra en assume « les droits et obligations » (la fusion est du décret n° 80-822 du
+    # 16 octobre 1980, JORFTEXT000000681335), et ceux qui servaient salle Favart le 26 mars 1990
+    # « continuent de relever du régime ».
+    - {reference: "décret n° 68-382 du 5 avril 1968, article 1er : la caisse de l'Opéra-Comique est supprimée, ses droits et obligations assumés par celle de l'Opéra", id: LEGIARTI000006765520, fiche: "décret n° 68-382 du 5 avril 1968, article 1er : la caisse de l'Opéra-Comique, reprise par celle de l'Opéra"}
+    - {reference: "décret n° 68-382 du 5 avril 1968, article 59 : les personnels en fonctions à la salle Favart le 26 mars 1990 restent au régime", id: LEGIARTI000006765664, fiche: "décret n° 68-382 du 5 avril 1968, article 59 : le personnel de la salle Favart au 26 mars 1990 garde ce régime"}
     - {reference: "code de la sécurité sociale, R. 711-1 10°", id: LEGIARTI000048031379}
     - {reference: "décret n° 91-613 du 28 juin 1991, article 6 : la retenue des agents, année par année", id: LEGIARTI000053302488}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI

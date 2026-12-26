@@ -2798,7 +2798,8 @@ inventaire:
     nom: Régime de retraite du personnel de l'Opéra national de Paris
     famille: special
     population: >-
-      Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.
+      Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens, et ceux de
+      l'Opéra-Comique entrés jusqu'en mars 1990.
     creation: 1698
     fermeture: null
     extinction: null
@@ -2810,6 +2811,10 @@ inventaire:
     textes:
     - {reference: "décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites\
         \ des personnels de l'Opéra, article 6", id: LEGIARTI000029135150}
+    - {reference: "décret n° 68-382 du 5 avril 1968, article 1er : la caisse de l'Opéra-Comique\
+        \ est supprimée, ses droits et obligations assumés par celle de l'Opéra", id: LEGIARTI000006765520}
+    - {reference: "décret n° 68-382 du 5 avril 1968, article 59 : les personnels en\
+        \ fonctions à la salle Favart le 26 mars 1990 restent au régime", id: LEGIARTI000006765664}
     - {reference: 'code de la sécurité sociale, R. 711-1 10°', id: LEGIARTI000048031379}
     - {reference: "décret n° 91-613 du 28 juin 1991, article 6 : la retenue des agents,\
         \ année par année", id: LEGIARTI000053302488}

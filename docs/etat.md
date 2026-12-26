@@ -136,8 +136,8 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Statut | Rédactions |
 |---|---|
 | rattachées à une version | 2 816 |
-| sans effet | 217 |
-| à rattacher | 620 |
+| sans effet | 216 |
+| à rattacher | 621 |
 | à examiner | 6 386 |
 | sans statut | 8 982 |
 
@@ -633,7 +633,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 620 rédactions à rattacher à une version de la fiche qui les cite, 6 386 à examiner, et 8 982 sans statut, que le cliquet tient à 8 982 au plus. Les textes qui en ont le plus : `css` 4 614, `decret_46_2769` 933, `rural` 828, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
+- **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 386 à examiner, et 8 982 sans statut, que le cliquet tient à 8 982 au plus. Les textes qui en ont le plus : `css` 4 614, `decret_46_2769` 933, `rural` 828, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 35, chacun avec sa raison dans l'inventaire.

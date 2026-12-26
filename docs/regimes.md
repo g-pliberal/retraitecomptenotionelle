@@ -1194,13 +1194,19 @@ Le 26 décembre 2026, le site où la Cnav publie ses textes était en maintenanc
 recherche en a rendu les pages par extraits : la liste des régimes de base obligatoires, celle
 des régimes spéciaux, celle des régimes spéciaux supprimés, et deux circulaires. Chaque nom a
 été cherché dans les fiches, et chaque décret au Journal officiel. Aucun régime en cours ne
-manquait. Une fiche oubliait une partie de ses retraités.
+manquait. Deux fiches oubliaient une partie de ceux que leur caisse paie.
 
 **La Banque de France paie aussi les anciens de la Banque de l'Algérie.** Un décret de 1974 a
 mis fin à leur régime, et la Banque de France sert depuis leurs pensions, revalorisées comme
 celles de ses agents (loi n° 73-1128, article 10, `LEGIARTI000006272872`). Qui travaillait à
 Alger à vingt ans, en 1962, en a quatre-vingt-quatre en 2026. La fiche `banque_de_france` ne le
 disait pas.
+
+**L'Opéra de Paris paie aussi les anciens de l'Opéra-Comique.** Leur caisse est supprimée, et celle
+de l'Opéra en assume « les droits et obligations » (décret n° 68-382, article 1er,
+`LEGIARTI000006765520`). Ceux qui travaillaient salle Favart le 26 mars 1990 y sont restés (article
+59, `LEGIARTI000006765664`) : qui y entrait à vingt ans cette année-là en a cinquante-six. La fiche
+`opera_de_paris` ne nommait que l'Opéra.
 
 **Vingt régimes spéciaux supprimés**, chacun avec sa date et son décret, sont à la
 [liste de la Cnav](https://www.legislation.cnav.fr/Pages/expose.aspx?Nom=cotisation_reversement_cotisation_regime_special_supprime_ex).
@@ -1228,11 +1234,12 @@ Marseille, qu'une [circulaire de 1956](https://www.legislation.cnav.fr/Pages/tex
 nomme. Ils sont passés en 1968 à la caisse des collectivités locales (décret n° 68-315,
 `JORFTEXT000000335190`), comme les Forts des Halles dix ans plus tôt.
 
-**Un doute.** Une [circulaire de 2007](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=CR_CN_2007008_19012007)
+**Un nom sans texte.** Une [circulaire de 2007](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=CR_CN_2007008_19012007)
 range parmi les régimes « en voie d'extinction » ceux « des organismes de sécurité sociale du
 Haut-Rhin, du Bas-Rhin et de la Moselle ». L'index du Journal officiel n'en porte aucun texte.
-En 1993, l'État taxait chaque caisse par pension servie, jusqu'à celles qui n'en servaient
-qu'une : aucune n'est de ce nom.
+Ils ne payaient sans doute plus rien dès 1984 : les décrets qui taxaient chaque caisse par
+pension servie, en 1984 et de 1990 à 1993, ne les nomment jamais (« Les noms en doute », plus
+haut).
 
 **La déclaration des employeurs** entre aux listes officielles : les codes de régime que chaque
 employeur écrit chaque mois, vingt-deux pour la base et huit pour la complémentaire

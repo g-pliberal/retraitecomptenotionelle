@@ -18696,10 +18696,14 @@ true
 "famille":"special",
 "mode":"trimestres",
 "nom":"Régime de retraite du personnel de l'Opéra national de Paris",
-"pour":"Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.",
+"pour":"Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens, et ceux de l'Opéra-Comique entrés jusqu'en mars 1990.",
 "rang":330,
 "regime":"opera_de_paris",
-"textes":[["décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit","LEGIARTI000029135150"]]
+"textes":[
+["décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit","LEGIARTI000029135150"],
+["décret n° 68-382 du 5 avril 1968, article 1er : la caisse de l'Opéra-Comique, reprise par celle de l'Opéra","LEGIARTI000006765520"],
+["décret n° 68-382 du 5 avril 1968, article 59 : le personnel de la salle Favart au 26 mars 1990 garde ce régime","LEGIARTI000006765664"]
+]
 },
 "organic_avant_1973":{
 "argent":"Celui du régime général, qui sert ces points depuis 2020.",
@@ -49450,12 +49454,14 @@ null
 "integre_dans":null,
 "manque":"",
 "nom":"Régime de retraite du personnel de l'Opéra national de Paris",
-"population":"Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.",
+"population":"Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens, et ceux de l'Opéra-Comique entrés jusqu'en mars 1990.",
 "raison_hors_champ":"",
 "statuts":["personnel_opera"],
 "succede_a":[],
 "textes":[
 {"id":"LEGIARTI000029135150","reference":"décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra, article 6"},
+{"id":"LEGIARTI000006765520","reference":"décret n° 68-382 du 5 avril 1968, article 1er : la caisse de l'Opéra-Comique est supprimée, ses droits et obligations assumés par celle de l'Opéra"},
+{"id":"LEGIARTI000006765664","reference":"décret n° 68-382 du 5 avril 1968, article 59 : les personnels en fonctions à la salle Favart le 26 mars 1990 restent au régime"},
 {"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 10°"},
 {"id":"LEGIARTI000053302488","reference":"décret n° 91-613 du 28 juin 1991, article 6 : la retenue des agents, année par année"}
 ]
@@ -222928,7 +222934,7 @@ null
 }
 ],
 "nom":"Régime de retraite du personnel de l'Opéra national de Paris",
-"population":"Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens.",
+"population":"Les personnels de l'Opéra : ballet, chœurs, orchestre, techniciens, et ceux de l'Opéra-Comique entrés jusqu'en mars 1990.",
 "servi":[{"au":null,"du":"1930-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"pension_forfaitaire_suit":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":null,"valeur_point_euros":null,"valeur_point_suit":null}],
 "source_id":"cor_panorama_regimes",
 "structure":[{"au":null,"du":"1930-01-01","points_de":null,"type_calcul":"annuites"}],

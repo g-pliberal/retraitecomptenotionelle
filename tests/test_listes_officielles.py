@@ -542,6 +542,19 @@ def test_la_banque_de_france_paie_les_anciens_de_la_banque_de_l_algerie(fiches):
     assert "LEGIARTI000006272872" in {ident for _, ident in fiche["textes"]}
 
 
+def test_l_opera_paie_les_anciens_de_l_opera_comique(fiches):
+    """Décret n° 68-382 du 5 avril 1968, article 1er (LEGIARTI000006765520, en vigueur) :
+    « La caisse de retraites du personnel de l'Opéra-Comique est supprimée. Ses droits et
+    obligations sont assumés par la caisse de retraites des personnels de l'Opéra national
+    de Paris. » Et article 59 (LEGIARTI000006765664) : ceux « en fonctions à la salle Favart
+    le 26 mars 1990 continuent de relever du régime ». Qui y entrait à vingt ans cette
+    année-là en a cinquante-six en 2026. La fiche ne nommait que l'Opéra."""
+    fiche = fiches["opera_de_paris"]
+    assert "Opéra-Comique" in fiche["pour"]
+    assert "mars 1990" in fiche["pour"]
+    assert {"LEGIARTI000006765520", "LEGIARTI000006765664"} <= {i for _, i in fiche["textes"]}
+
+
 def test_l_allocation_du_combattant_porte_son_nom_de_2023():
     """Code des pensions militaires d'invalidité, L. 321-2 (LEGIARTI000047770383), en
     vigueur le 1er juillet 2023 : « L'allocation de reconnaissance du combattant »."""
