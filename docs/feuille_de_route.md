@@ -26,7 +26,7 @@ ici, pas dans un commentaire de code.
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
 régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->135<!--/--> lignes d'inventaire,
 <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->55<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
-`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->9<!--/--> lignes « à modéliser » — aucune en
+`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
 portent sur des populations minuscules ou des barèmes que personne ne publie.
@@ -8476,17 +8476,19 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 25 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 105 fiches, écrites au bloc `caisse` de chaque régime :
-68 régimes en cours, 21 fermés et 16 fiches annexes, selon leur `role`. Toutes
-les pages donnent ce compte de 68. La liste a été confrontée à Mistral et à deux
-analyses de Gemini. Lire `docs/definitions.md` avant d'ajouter une fiche ou un chiffre.
-Reste, dans l'ordre : porter la réforme calédonienne, une fois promulguée ;
-compléter les séries des fiches à une seule année ; ajouter la pension moyenne ;
-obtenir les règlements du port de Strasbourg et de la caisse des sénateurs, aux
-pensions estimées, et un relevé de points d'un notaire d'Alsace-Moselle ; relire, aux
-sites de la Caisse des dépôts et de la CNRACL, la fiche des cantonniers et deux
-doctrines (note des emplois classés). Notes :
+**Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
+(`regimes/`) a 105 fiches : 68 régimes en cours, 21 fermés et 16 fiches
+annexes. La liste a été confrontée à Mistral, à Gemini et à Grok, et chaque
+statut au tableau « qui cotise où » de l'Union Retraite. Lire
+`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
+l'ordre : les taux de complémentaire des maîtres du privé, de 1981 à 2007 ; le
+service national du fonctionnaire ; porter la réforme calédonienne, une fois
+promulguée ; compléter les séries des fiches à une seule année ; ajouter la
+pension moyenne ; obtenir les règlements du port de Strasbourg et de la caisse des
+sénateurs, et un relevé de points d'un notaire d'Alsace-Moselle ; relire, à la
+Caisse des dépôts et à la CNRACL, la fiche des cantonniers et deux doctrines (note
+des emplois classés). Notes :
+`193/2026-12-26-la-liste-de-grok.md`,
 `193/2026-12-25-la-seconde-analyse-de-gemini.md`,
 `193/2026-12-25-les-recherches-de-gemini.md`,
 `193/2026-12-25-les-recherches-d-une-autre-ia.md`,
@@ -8495,10 +8497,7 @@ doctrines (note des emplois classés). Notes :
 `193/2026-12-25-un-seul-compte-de-regimes.md`,
 `193/2026-12-25-neuf-listes-officielles.md`,
 `193/2026-12-25-la-limite-d-age-des-ouvriers-de-l-etat.md`,
-`193/2026-12-25-les-services-des-emplois-classes.md`,
-`193/2026-12-24-les-ages-de-chaque-regime.md`,
-`193/2026-12-24-le-droit-de-chaque-regime.md`,
-`193/2026-12-24-les-montants-d-apres-2026.md`.
+`193/2026-12-25-les-services-des-emplois-classes.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

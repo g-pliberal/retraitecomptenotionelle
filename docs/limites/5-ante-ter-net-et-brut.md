@@ -160,12 +160,14 @@ art. 15) : <!--chiffre:valeur(data/reference/legislation/affiliations.yaml:affil
 quelle qu'en soit la cause ; un mois ou un an après une rupture postérieure,
 selon qu'elle vient du salarié ou de l'employeur, ou jusqu'à la reprise d'une
 activité affiliée ailleurs, si elle vient avant ; pendant les congés que deux décrets énumèrent
-(n° 2025-799 et 2025-761). Le modèle ne connaît la carrière qu'à l'année, et ne
-voit ni le contrat ni le congé : la fiche `maintien_affiliation_crpcen_ieg` en
-déclare les présomptions. Le départ se date de la fin de sa dernière année
-d'emploi sous le statut, le retour de janvier : un départ et un retour qui ne
-laissent entre eux aucune année civile entière ne rompent rien, et une année
-entière dépasse le mois comme l'an. Une année d'interruption déclarée sous le
+(n° 2025-799 et 2025-761). Le modèle ne voit ni le contrat ni le congé : la
+fiche `maintien_affiliation_crpcen_ieg` en déclare les présomptions. Il voit
+les mois d'un autre métier, qui rompent l'affiliation si peu qu'ils soient,
+mais non quelques mois sans emploi, une interruption se déclarant à l'année :
+un départ et un retour qu'ils séparent seuls ne rompent rien, et une année
+entière dépasse le mois comme l'an. Sur un relevé, qui ne dit que l'année, le
+départ se date de la fin de sa dernière année d'emploi sous le statut, le
+retour de janvier. Une année d'interruption déclarée sous le
 statut le suspend, sauf le chômage et la préretraite, qui supposent le contrat
 rompu : l'inactivité, les études et le service sont présumés l'un des congés
 des listes, quand un congé hors liste romprait l'affiliation. Une année passée

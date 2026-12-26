@@ -150,6 +150,14 @@ son employeur est plus étroit de la CEG et plus large de l'Ircantec ; ce qui
 borne la réduction est alors la règle générale, qui interdit d'effacer plus que
 ce qui est dû.
 
+Deux statuts portent le profil du salarié du privé, qui n'est pas tout à fait le
+leur. Le ministre du culte : ses cotisations de retraite sont assises sur le
+salaire déclaré, quand la Cavimac les assoit sur un forfait, le SMIC, et la
+fiche lui prélève le chômage, la garantie des salaires et l'aide au logement,
+qu'aucun employeur ne doit pour lui. Le maître du privé sous contrat : agent
+public que l'État paie, il garde les cotisations de chômage et la mutuelle d'un
+salarié du privé.
+
 Pour le salarié de Guadeloupe, de Guyane, de Martinique ou de La Réunion dont
 l'employeur relève de la Lodeom — moins de onze salariés, ou l'un des secteurs
 que L. 752-3-2 énumère —, la fiche met l'exonération de son barème à la place

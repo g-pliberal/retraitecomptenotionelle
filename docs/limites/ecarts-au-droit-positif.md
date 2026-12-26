@@ -159,6 +159,14 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   l'ancien sapeur-pompier n'a pas sa majoration. Ne sont pas portées la prime de
   sujétions spéciales des surveillants pénitentiaires, l'indemnité des gendarmes,
   ni la nouvelle bonification indiciaire, faute de statut ou de saisie.
+- **Le service national du fonctionnaire.** Le code des pensions compte « les
+  services militaires » dans la pension (L. 5, 2°, `LEGIARTI000006362669`), même
+  faits avant d'entrer dans la fonction publique. Le modèle ne les y compte que
+  si l'agent était déjà en fonctions : l'année du service porte le métier
+  d'alors, et ne vaut des trimestres qu'à son régime. Celui du fonctionnaire
+  parti sans droit à pension se perd aussi quand ses années passent au régime
+  général : l'année du service y compte dans la durée tous régimes, non dans la
+  durée au régime, sur laquelle la pension se calcule.
 - **Le temps partiel.** Il compte à temps plein dans la durée d'assurance, et
   seulement à sa quotité dans les services qui liquident une pension de la
   fonction publique — sauf le temps partiel thérapeutique, le temps partiel de

@@ -462,10 +462,12 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   condition d'âge depuis le 1er septembre 1982, l'incapacité permanente, la
   mère de trois enfants ou d'un enfant invalide (L. 24, I, 3°) et le conjoint
   infirme ; jusqu'au taux plein de l'inapte et de l'ex-invalide, et, de 1981
-  à 2006, sous déduction de la pension d'invalidité. Ni l'inaptitude de
-  plein droit de qui le touche pour invalidité, ni la majoration pour
-  enfants, ni la réversion de 1981 à 2006, ni la durée réduite aux seuls
-  services d'une carrière mêlée. Il lit la fin
+  à 2006, sous déduction de la pension d'invalidité. Il ne compte que les
+  services de maître et les années que le texte leur ajoute : le service
+  national, les congés de maladie et de maternité. Manquent, de 1980 à 2006,
+  l'enseignement public que l'État ne pensionne pas et le métier d'avant qui
+  a ouvert le contrat (décret n° 80-7, articles 4, 2°, et 5, 2°), et la
+  réversion. Le modèle lit la fin
   de l'indemnisation du chômage, qui borne les trimestres assimilés (fiche
   `fin_indemnisation_chomage`) ; la date d'effet est celle que la saisie
   déclare : il n'oblige pas l'allocataire du revenu de solidarité active à
