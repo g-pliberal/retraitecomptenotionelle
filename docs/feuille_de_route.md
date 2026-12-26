@@ -8338,7 +8338,9 @@ c'est lui qu'on vise ! »
 3. au mainteneur de la copie du parti : recopier le dépôt entier — au
    26 décembre 2026, la copie n'a ni les pages ni les polices, et le simulateur
    n'y répond pas —, puis retirer `plf-theme.css`, qui imposerait un thème
-   sombre à la page claire (`docs/integration-partiliberalfrancais.md`).
+   sombre à la page claire (`docs/integration-partiliberalfrancais.md`). Le
+   propriétaire, prévenu le jour même : « C'est pas grave ça. » Ne pas l'en
+   relancer.
 
 **La suite, le 9 novembre 2026.** Le propriétaire : « J'aimerais que le site
 reprenne encore plus l'aspect de mon autre site. » La charte en avait pris
