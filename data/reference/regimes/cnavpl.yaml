@@ -161,7 +161,6 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 1.0
-    decote_par_generation: bareme_minoration_regimes_en_points
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0075
@@ -171,6 +170,13 @@ liquidation:
     textes:
       surcote_bareme: {id: LEGIARTI000006751834, depuis: "2004-01-01"}
     notes: >-
+      LA MINORATION EST DE 1,25 % PAR TRIMESTRE MANQUANT À TOUTES LES
+      GÉNÉRATIONS : R. 643-7 l'écrit depuis le 1er janvier 2004 sans barème
+      (LEGIARTI000006751831, puis 000024113055, 000047265897 et
+      000047633290), quand R. 351-27 en donnait un au régime général, de
+      2004 à 2025 : 2,5 % aux nés avant 1944, 1,25 % aux nés depuis 1953.
+      Jusqu'au 26 décembre 2026 la fiche prenait ce barème-là : fiche
+      `bareme_minoration_regimes_en_points`.
       Réforme du 21 août 2003 : régime de base unique en points,
       proportionnel au revenu, sur DEUX TRANCHES — d'où deux fiches par
       période, qui se cumulent comme le fait la cotisation elle-même.
@@ -214,7 +220,6 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 1.0
-    decote_par_generation: bareme_minoration_regimes_en_points
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0075
@@ -283,7 +288,6 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 1.0
-    decote_par_generation: bareme_minoration_regimes_en_points
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0075
@@ -315,7 +319,6 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 1.0
-    decote_par_generation: bareme_minoration_regimes_en_points
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
@@ -635,7 +638,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "1dd144cf38be"}
+  relue: {le: 2026-12-26, regle: "18e42ff8e0e4"}
   ident: cnavpl
   rang: 90
   famille: independant

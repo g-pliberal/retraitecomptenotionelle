@@ -83,3 +83,19 @@ def test_l_agirc_arrco_suit_la_base_de_nouvelle_caledonie(simulateur):
     _, details = _liquider(simulateur, 1964, 61.0, ("salarie_nouvelle_caledonie", 24.0, 1.5))
     [complementaire] = [d for r, d in details.items() if r.startswith("agirc_arrco")]
     assert "anticipation" not in complementaire
+
+
+@pytest.mark.parametrize("naissance, manquants, coefficient", [
+    (1943, 8, "0.9000"), (1950, 10, "0.8750"), (1952, 12, "0.8500")])
+def test_un_trimestre_manquant_coute_autant_a_tous_les_liberaux(
+        simulateur, naissance, manquants, coefficient):
+    # R. 643-7, depuis 2004 : « Le coefficient de minoration est égal à 1,25 % par
+    # trimestre manquant », sans le barème par génération du régime général (2,5 % au né en
+    # 1943, 1,625 % en 1950, 1,375 % en 1952). De 24 à 62 ans, 152 trimestres ; il en faut
+    # 160 au né en 1943, 162 en 1950, 164 en 1952 (loi n° 2003-775, article 5) : il en
+    # manque moins que de 62 à 65 ans, l'âge du taux plein, ou 65 ans et neuf mois en 1952.
+    resultat, details = _liquider(
+        simulateur, naissance, 62.0,
+        ("salarie_prive_non_cadre", 24.0, 1.5), ("profession_liberale", 40.0, 2.0))
+    assert resultat.trimestres_requis - resultat.trimestres_valides == manquants
+    assert f"coefficient d'anticipation {coefficient}" in details["cnavpl"]

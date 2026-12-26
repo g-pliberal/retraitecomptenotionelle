@@ -1,23 +1,27 @@
 schema_version: 1
 id: bareme_minoration_regimes_en_points
 intitule: >-
-  Le coefficient de minoration des professions libérales est celui du régime général
-  : le plus petit des deux décomptes — trimestres jusqu'à l'âge d'annulation, trimestres
-  manquants pour la durée requise —, arrondi au chiffre supérieur, à 1,25 % par
-  trimestre, dans la limite de vingt trimestres.
+  La minoration de la retraite de base des professions libérales compte les trimestres
+  comme le régime général — le plus petit des deux décomptes, jusqu'à l'âge
+  d'annulation ou jusqu'à la durée requise, arrondi au chiffre supérieur, vingt au
+  plus —, mais à 1,25 % l'un pour toutes les générations ; celle des non-salariés
+  agricoles suit le barème par génération, de 2,5 % à 1,25 %.
 regimes: [cnavpl, msa_non_salaries]
 etat: conforme
 effet: >-
-  Le barème de la fiche `cnavpl` — 1,25 % par trimestre — est confirmé par le texte,
-  et `_trimestres_de_decote` appliquait déjà les trois règles de l'article : plus
-  petit des deux décomptes, arrondi de R. 351-27, plafond de vingt trimestres. Le
-  barème AGRICOLE l'est aussi, et il est générationnel : R. 732-61 donne les onze
-  mêmes valeurs que le II de R. 351-27, de 2,5 % avant 1944 à 1,25 % après 1952,
-  et la fiche `msa_non_salaries` porte déjà `decote_par_generation: true`, qui les
-  lit dans `coefficient_minoration.csv`. Son `decote_par_trimestre: 0.0125` n'est
-  que le repli. Aucune valeur n'a bougé, des deux côtés.
+  Depuis le 26 décembre 2026, la fiche `cnavpl` sert 1,25 % par trimestre à toutes les
+  générations, comme R. 643-7 l'écrit depuis 2004 : elle portait aussi
+  `decote_par_generation`, qui lui faisait lire le barème du régime général, jusqu'à
+  2,5 % par trimestre aux nés avant 1944, quand cette fiche-ci disait déjà 1,25 %. Rien ne
+  bouge pour les nés depuis 1953, dont le barème général est aussi à 1,25 %. Le
+  libéral né en 1950 parti à 62 ans à qui il manque dix trimestres garde 87,5 % de sa
+  retraite de base, et non 83,75 %. Le barème AGRICOLE, lui, est générationnel :
+  R. 732-61 donnait jusqu'en 2025 les onze mêmes valeurs que le II de R. 351-27, de
+  2,5 % avant 1944 à 1,25 % après 1952, R. 732-68 y renvoie depuis, et la fiche
+  `msa_non_salaries` les lit par le même champ dans `coefficient_minoration.csv` ; son
+  `decote_par_trimestre: 0.0125` n'est que le repli.
 sources:
-  lu_le: 2026-09-21
+  lu_le: 2026-12-26
   prochaine_relecture: 2027-03-31
   lectures:
   - type: legifrance
@@ -34,6 +38,16 @@ sources:
       coefficient de minoration est égal à 1,25 % par trimestre manquant dans la
       limite de vingt trimestres. »
     date: 2026-09-21
+  - type: legifrance
+    reference: >-
+      R. 643-7 CSS, les trois rédactions d'avant, LEGIARTI000006751831 (du 1er janvier
+      2004), LEGIARTI000024113055 (du 3 juin 2011) et LEGIARTI000047265897 (du 5 mars
+      2023) : la même phrase, « 1,25 % par trimestre manquant dans la limite de vingt
+      trimestres », sans barème par génération. Ni la loi n° 2003-775, article 96
+      (JORFARTI000001644168), qui fait entrer en vigueur la réforme des libéraux le
+      1er janvier 2004, ni le décret n° 2004-460, qui récrit l'article (article 5,
+      JORFARTI000002456498), n'ont de disposition transitoire pour ce coefficient.
+    date: 2026-12-26
   - type: legifrance
     reference: >-
       R. 732-39 du code rural, LEGIARTI000024113166 : pose la CONDITION du coefficient
@@ -80,8 +94,9 @@ code:
   moteur: >-
     `decote_par_generation` : le coefficient de minoration est lu dans la table du régime
     général, `legislation/coefficient_minoration.csv`, à l'ANNÉE DE NAISSANCE, comme la
-    fiche `decote_regime_general` le décrit ; R. 732-61 en donne les onze mêmes valeurs
-    aux non-salariés agricoles.
+    fiche `decote_regime_general` le décrit ; R. 732-61 en donnait les onze mêmes valeurs
+    aux non-salariés agricoles. Des deux régimes de cette fiche, `msa_non_salaries` est
+    le seul à porter ce champ : `cnavpl` n'a que `decote_par_trimestre`.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
     abattementRegimeDeBase, decoteOpposable, trimestresDeDecote ;
@@ -90,5 +105,6 @@ code:
   parametres: >-
     regimes/cnavpl.yaml, regimes/msa_non_salaries.yaml : decote_par_trimestre,
     age_taux_plein ; legislation/coefficient_minoration.csv : generation, coefficient
-  tests: [tests/test_simulateur.py, tests/test_sections_liberales.py,
-    tests/js/moteur.test.js, tests/temoins/simulations.json]
+  tests: [tests/test_duree_opposee_aux_regimes_en_points.py, tests/test_simulateur.py,
+    tests/test_sections_liberales.py, tests/js/moteur.test.js,
+    tests/temoins/simulations.json]

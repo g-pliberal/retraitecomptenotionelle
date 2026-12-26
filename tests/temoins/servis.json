@@ -3265,7 +3265,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18530.825705796364,
+    "pension_annuelle": 18725.679454736714,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3275,8 +3275,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,942.87 points × valeur de service 0.5432 € × coefficient d'anticipation 0.8650",
-      "montant": 7491.044125929076,
+      "detail": "15,942.87 points × valeur de service 0.5432 € × coefficient d'anticipation 0.8875",
+      "montant": 7685.897874869427,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4413,7 +4413,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15823.137742048553,
+    "pension_annuelle": 16891.788050312196,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4429,8 +4429,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,450.98 points × valeur de service 0.493 € × coefficient d'anticipation 0.7000",
-      "montant": 4987.034771897002,
+      "detail": "14,450.98 points × valeur de service 0.493 € × coefficient d'anticipation 0.8500",
+      "montant": 6055.685080160646,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7216,7 +7216,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27274.48840473777,
+    "pension_annuelle": 27297.2252212867,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7232,8 +7232,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,742.87 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9850",
-      "montant": 8958.305720277618,
+      "detail": "16,742.87 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9875",
+      "montant": 8981.042536826546,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7738,7 +7738,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19248.69277929177,
+    "pension_annuelle": 19624.629548712986,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7754,8 +7754,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,250.98 points × valeur de service 0.493 € × coefficient d'anticipation 0.9000",
-      "montant": 6766.861849581861,
+      "detail": "15,250.98 points × valeur de service 0.493 € × coefficient d'anticipation 0.9500",
+      "montant": 7142.798619003074,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -8108,7 +8108,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19082.585519405402,
+    "pension_annuelle": 19203.132955053297,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8118,8 +8118,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,583.16 points × valeur de service 0.5626 € × coefficient d'anticipation 0.8488",
-      "montant": 7441.064436810781,
+      "detail": "15,583.16 points × valeur de service 0.5626 € × coefficient d'anticipation 0.8625",
+      "montant": 7561.611872458674,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -12009,7 +12009,7 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 14029.820734151986,
+    "pension_annuelle": 14418.21706926858,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12025,8 +12025,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,300.31 points × valeur de service 0.5432 € × coefficient d'anticipation 0.7000",
-      "montant": 5437.5486916323025,
+      "detail": "14,300.31 points × valeur de service 0.5432 € × coefficient d'anticipation 0.7500",
+      "montant": 5825.9450267488955,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -13058,7 +13058,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15219.192486081307,
+    "pension_annuelle": 15420.431943845697,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13068,8 +13068,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,511.59 points × valeur de service 0.5547 € × coefficient d'anticipation 0.7250",
-      "montant": 5835.944275167321,
+      "detail": "14,511.59 points × valeur de service 0.5547 € × coefficient d'anticipation 0.7500",
+      "montant": 6037.183732931712,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -13562,7 +13562,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27116.870508049375,
+    "pension_annuelle": 27150.85873256241,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13578,8 +13578,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,685.43 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9838",
-      "montant": 8916.24423058734,
+      "detail": "16,685.43 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9875",
+      "montant": 8950.232455100379,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -13825,7 +13825,7 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 15016.133081735465,
+    "pension_annuelle": 15216.827215018802,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13841,8 +13841,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,472.26 points × valeur de service 0.5547 € × coefficient d'anticipation 0.7250",
-      "montant": 5820.129865216784,
+      "detail": "14,472.26 points × valeur de service 0.5547 € × coefficient d'anticipation 0.7500",
+      "montant": 6020.823998500122,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -15584,7 +15584,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27012.813586758115,
+    "pension_annuelle": 27046.641461115978,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15600,8 +15600,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,606.71 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9838",
-      "montant": 8874.179039879433,
+      "detail": "16,606.71 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9875",
+      "montant": 8908.006914237296,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -16766,7 +16766,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14277.21777029153,
+    "pension_annuelle": 15081.243297646899,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16782,8 +16782,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,669.32 points × valeur de service 0.522 € × coefficient d'anticipation 0.7450",
-      "montant": 5704.752551235722,
+      "detail": "14,669.32 points × valeur de service 0.522 € × coefficient d'anticipation 0.8500",
+      "montant": 6508.778078591092,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -19940,7 +19940,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14248.444562850413,
+    "pension_annuelle": 14637.909899001515,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -19950,8 +19950,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,339.67 points × valeur de service 0.5432 € × coefficient d'anticipation 0.7000",
-      "montant": 5452.51470611542,
+      "detail": "14,339.67 points × valeur de service 0.5432 € × coefficient d'anticipation 0.7500",
+      "montant": 5841.980042266522,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -21775,7 +21775,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10020.68851426441,
+    "pension_annuelle": 10594.668405670298,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21791,8 +21791,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,385.46 points × valeur de service 0.532 € × coefficient d'anticipation 0.6750",
-      "montant": 5165.8190226530005,
+      "detail": "14,385.46 points × valeur de service 0.532 € × coefficient d'anticipation 0.7500",
+      "montant": 5739.798914058889,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -24496,7 +24496,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17069.35906243751,
+    "pension_annuelle": 17442.725029820354,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24506,8 +24506,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,957.67 points × valeur de service 0.5547 € × coefficient d'anticipation 0.8050",
-      "montant": 6679.102305404208,
+      "detail": "14,957.67 points × valeur de service 0.5547 € × coefficient d'anticipation 0.8500",
+      "montant": 7052.468272787052,
       "regime": "cnavpl",
       "type_calcul": "points"
      },

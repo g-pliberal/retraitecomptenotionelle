@@ -8481,17 +8481,17 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 107 fiches : 67 régimes en cours, 24 fermés et 16 fiches
-annexes. Liste confrontée à cinq IA, chaque statut au tableau « qui cotise
-où » de l'Union Retraite. Lire
-`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
-l'ordre : la minoration des libéraux nés avant 1953, puis leur base prise avant
-1985 (seconde analyse de ChatGPT) ; les taux de cotisation de 2027, dès
-parution ; le chômage des maîtres du privé aux complémentaires, après 1994 ; la
-réforme calédonienne, une fois promulguée ; les séries des fiches à une seule
-année ; la pension moyenne ; les règlements du port de Strasbourg et des
-sénateurs, un relevé de points d'un notaire d'Alsace-Moselle ; l'année d'appel
-des artisans d'avant 1973 (service national) ; la fiche des cantonniers et deux
-doctrines (emplois classés) ; les listes de la Cnav. Notes récentes :
+annexes. Liste confrontée à cinq IA, chaque statut au tableau « qui cotise où »
+de l'Union Retraite. Lire `docs/definitions.md` avant d'ajouter une fiche ou un
+chiffre. Reste, dans l'ordre : la base des libéraux prise avant 1985 et la
+décote des commerçants de 2005 à 2012 (note ChatGPT) ; les taux de cotisation
+de 2027, dès parution ; le chômage des maîtres du privé aux complémentaires,
+après 1994 ; la réforme calédonienne, une fois promulguée ; les séries des
+fiches à une seule année ; la pension moyenne ; les règlements du port de
+Strasbourg et des sénateurs, un relevé de points d'un notaire
+d'Alsace-Moselle ; l'année d'appel des artisans d'avant 1973 (service
+national) ; la fiche des cantonniers et deux doctrines (emplois classés) ; les
+listes de la Cnav. Notes récentes :
 `193/2026-12-26-l-analyse-de-perplexity.md`,
 `193/2026-12-26-la-seconde-analyse-de-chatgpt.md`,
 `193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
