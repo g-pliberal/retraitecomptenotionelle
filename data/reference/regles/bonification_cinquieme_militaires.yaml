@@ -361,13 +361,13 @@ approximations:
 - version: [loi_de_finances_pour_1972, loi_du_30_octobre_1975, redaction_du_14_juillet_1982,
             loi_du_21_aout_2003, loi_du_9_novembre_2010, loi_du_14_avril_2023]
   ecart: >-
-    Les services militaires sont les années servies dans les deux statuts militaires :
-    le service national accompli avant l'engagement, les congés de longue durée et de
+    Les services militaires sont les années servies dans les deux statuts militaires, et
+    le service national que la pension compte : les congés de longue durée et de
     longue maladie, assimilés depuis 2015, et les services de réserve, comptés depuis
     2018, n'y entrent pas. La bonification se compte en trimestres, un demi-trimestre
     et plus comptant pour un, et non en jours ajoutés aux services avant le décompte
     final (R. 26).
-  effet: non mesuré ; un trimestre au plus, sauf au militaire venu du service national
+  effet: non mesuré ; un trimestre au plus
 - version: [loi_de_finances_pour_1972, loi_du_30_octobre_1975, redaction_du_14_juillet_1982,
             loi_du_21_aout_2003, loi_du_9_novembre_2010]
   ecart: >-

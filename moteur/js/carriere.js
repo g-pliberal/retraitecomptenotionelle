@@ -271,6 +271,13 @@ export class AnneeCarriere {
     //: rétablir au droit commun (`liquidation.prestationDuRegimeFerme`). Seul le
     //: scénario 1 la marque, sur sa propre copie de la carrière.
     au_regime_ferme = false,
+    //: LE STATUT SOUS LEQUEL UNE PENSION COMPTE CETTE ANNÉE DE SERVICE NATIONAL, quand
+    //: ce n'est pas celui que la saisie lui donne ; vide ailleurs. Seul le scénario 1
+    //: le renseigne, sur sa propre copie (`coordonner.rangerLeServiceNational`).
+    service_compte_sous = "",
+    //: Cette année de service national s'ajoute-t-elle aux services militaires de
+    //: l'engagé (`tranchesDeService`) ? Renseigné de même.
+    service_d_un_militaire = false,
   }) {
     Object.assign(this, {
       annee, revenu, affiliation, type_periode, quotite,
@@ -282,6 +289,7 @@ export class AnneeCarriere {
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, jours_de_services, micro, forfait_conjoint,
       cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
+      service_compte_sous, service_d_un_militaire,
     });
   }
 
@@ -298,6 +306,12 @@ export class AnneeCarriere {
    */
   get remuneree() {
     return this.cotise && this.affiliation !== ASSURANCE_VOLONTAIRE;
+  }
+
+  /** La part de l'année que ses services couvrent, celle des jours d'un relevé qui les dit. */
+  get partDeServices() {
+    return this.jours_de_services === null ? this.fraction_annee
+      : Math.min(this.fraction_annee, this.jours_de_services / 360);
   }
 
   /**
@@ -2118,7 +2132,7 @@ export class Carriere {
   _tranchesServies() {
     let lues = TRANCHES_PAR_CARRIERE.get(this);
     if (lues === undefined) {
-      lues = this.lignes.filter((ligne) => ligne.cotise)
+      lues = this.lignes.filter((ligne) => ligne.cotise || ligne.service_d_un_militaire)
         .map((ligne) => this.tranchesDeLaLigne(ligne));
       TRANCHES_PAR_CARRIERE.set(this, lues);
     }
@@ -2134,6 +2148,12 @@ export class Carriere {
    */
   tranchesDeLaLigne(ligne) {
     const { annee, affiliation } = ligne;
+    if (ligne.service_d_un_militaire) {
+      const mois = Math.round(ligne.partDeServices * MOIS_PAR_AN);
+      return mois > 0 ? [{
+        statut: ligne.service_compte_sous || affiliation, annee, debut: 1, mois, appel: true,
+      }] : [];
+    }
     if (ligne.mois_des_statuts.length > 0) {
       return ligne.mois_des_statuts.map(([statut, debut, mois]) => ({ statut, annee, debut, mois }));
     }

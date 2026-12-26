@@ -97,7 +97,7 @@ export const MOTIF_ENFANT_INVALIDE = "enfant_invalide";
  * Les régimes dont les années comptent aux quinze ans de services du parent :
  * les trois du code des pensions, et les pensions civiles d'avant 1948.
  */
-const REGIMES_DES_SERVICES_DES_PARENTS = [...REGIMES_CODE_DES_PENSIONS, "pensions_civiles_1853"];
+const regimesDesServicesDesParents = () => [...REGIMES_CODE_DES_PENSIONS, "pensions_civiles_1853"];
 
 /** Ce que l'étape « ouvrir le droit » dit d'une demande. */
 export class Ouverture {
@@ -922,7 +922,8 @@ function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension,
     moteur, carriere, classement, comptes, servicesRequis, durees);
   const deSuite = (enFonction ? suites.slice(-1) : suites)
     .map((suite) => moisDeLaDuree(suite, part * requis)).find((mois) => mois !== null);
-  const deTous = moisDeLaDuree(services, compter.servicesActifsRequis(
+  // Le service national se déduit de la durée requise : il n'y entre pas une seconde fois.
+  const deTous = moisDeLaDuree(services.filter(({ appel }) => !appel), compter.servicesActifsRequis(
     moteur, carriere, enTout, coordonner.statutsRoutesVers(moteur, [...regimes]),
     moteur.dureesServicesActifs.dureeDeBase(enTout), durees));
   return deSuite === undefined || deTous === null ? null
@@ -1170,7 +1171,7 @@ export function departParentTroisEnfants(moteur, periode, carriere) {
   if (droitMilitaire(moteur, periode, carriere) !== null) {
     return null;
   }
-  const statuts = coordonner.statutsRoutesVers(moteur, REGIMES_DES_SERVICES_DES_PARENTS);
+  const statuts = coordonner.statutsRoutesVers(moteur, regimesDesServicesDesParents());
   const services = carriere.dateDeService(statuts, Number(parametres.services_requis_annees));
   if (services === null) {
     return null;

@@ -316,6 +316,10 @@ class AnneeCarriere:
     #: sur sa propre copie de la carrière
     #: (``ecarterLesAccessoires`` de ``moteur/js/droit/coordonner.js``).
     accessoire_d_un_regime_special: bool = False
+    #: Le statut sous lequel une pension compte cette année de service national, et si
+    #: elle s'ajoute aux services de l'engagé : voir carriere.js.
+    service_compte_sous: str = ""
+    service_d_un_militaire: bool = False
     #: LES MOIS DE CHAQUE STATUT l'année où un métier succède à un autre, et
     #: celle où la limite d'âge radie l'agent : (statut, premier mois, nombre
     #: de mois), dans l'ordre ; vide ailleurs. La ligne va entière à celui qui

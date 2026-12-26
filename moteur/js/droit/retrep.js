@@ -165,17 +165,14 @@ function periodesComptees(moteur, carriere, comment) {
 }
 
 /**
- * L'État compte-t-il cette année dans une pension à laquelle l'assuré a droit ? Le
- * fonctionnaire passé d'une collectivité à l'État, ou l'inverse, a une seule pension pour
- * tous ses services, du régime qu'il quitte (`coordonner.servicesDeLaPension`).
+ * L'État compte-t-il cette année de service national dans une pension à laquelle
+ * l'assuré a droit ? Le fonctionnaire passé d'une collectivité à l'État, ou l'inverse, a
+ * une seule pension pour tous ses services, du régime qu'il quitte
+ * (`coordonner.pensionDuServiceNational`).
  */
-function pensionneeParLEtat(moteur, carriere, { affiliation, annee }) {
-  const { regimes, cle, regimesDuStatut } = coordonner.servicesDeLaPension(
-    moteur, FONCTION_PUBLIQUE, carriere);
-  return [FONCTION_PUBLIQUE, "militaires"].includes(cle)
-    && regimesDuStatut(affiliation, annee).some((code) => regimes.has(code))
-    && coordonner.droitAPension(moteur, FONCTION_PUBLIQUE, carriere,
-      carriere.anneeLiquidation)?.pension === true;
+function pensionneeParLEtat(moteur, carriere, ligne) {
+  const pension = coordonner.pensionDuServiceNational(moteur, carriere, ligne);
+  return pension !== null && [FONCTION_PUBLIQUE, "militaires"].includes(pension.droit.cle);
 }
 
 /**

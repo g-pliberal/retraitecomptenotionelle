@@ -16,6 +16,8 @@ import { moisDe } from "../chronologie.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { derniereAnnee } from "./commun.js";
 import { coordonnerLesPeriodes, donneesDeLaPeriode } from "./etranger.js";
+import * as compter from "./compter.js";
+import * as ouvrir from "./ouvrir.js";
 
 /**
  * La version du schéma de l'étape : la deuxième dit ce que la coordination fait
@@ -113,6 +115,13 @@ export const RETABLISSEMENT_DEPUIS = "1950-01-29";
  * avant 1945, aux assurances sociales du salarié.
  */
 export const STATUTS_DU_RETABLISSEMENT = ["contractuel_public", "salarie_prive_non_cadre"];
+/**
+ * Les congés que L. 9 excepte pour « les fonctionnaires en activité » : des années
+ * soumises au régime, que le rétablissement reporte avec celles d'emploi (D. 173-16).
+ */
+export const CONGES_EN_ACTIVITE = new Set(["maladie", "maternite", "accident_travail"]);
+/** Le motif d'une année sous les drapeaux, dans la saisie. */
+const SERVICE_NATIONAL = "service_militaire";
 /**
  * L'ACTIVITÉ ACCESSOIRE DE L'AGENT D'UN RÉGIME SPÉCIAL : les régimes dont
  * R. 711-1 nomme la branche (rédaction du 17 mai 1991, LEGIARTI000006752040) —
@@ -270,6 +279,48 @@ export function servicesDeLaPension(moteur, code, carriere) {
 }
 
 /**
+ * Les services sans emploi que L. 5 et L. 9 comptent « dans la constitution du droit à
+ * pension » (`services_fonction_publique`), en années : les congés du fonctionnaire en
+ * activité, le congé parental dans sa limite par enfant, et le service national,
+ * qu'il ait été déjà en fonctions ou non (L. 5, 2°), jusqu'à sa dernière année de
+ * services. L'invalidité n'est pas dans la liste de L. 9 : elle ouvre le droit par
+ * elle-même (L. 4, 2°). Une année n'en fait jamais plus d'une, l'emploi compris.
+ */
+function servicesSansEmploi(carriere, { regimes, services, regimesDuStatut }) {
+  if (services.length === 0
+      || ![...regimes].some((code) => REGIMES_CODE_DES_PENSIONS.has(code))) {
+    return 0.0;
+  }
+  const borne = borneCarriere(carriere);
+  const parAnnee = new Map();
+  for (const { annee, mois } of services) {
+    parAnnee.set(annee, (parAnnee.get(annee) ?? 0.0) + mois / MOIS_PAR_AN);
+  }
+  const budget = new Map();
+  let total = 0.0;
+  for (const ligne of carriere.lignes) {
+    const { annee } = ligne;
+    if (ligne.cotise || !ligne.services_fonction_publique || (borne !== null && annee > borne)
+        || ligne.type_periode === "invalidite"
+        || !((ligne.type_periode === SERVICE_NATIONAL && annee <= services.at(-1).annee)
+          || regimesDuStatut(ligne.affiliation, annee).some((code) => regimes.has(code)))) {
+      continue;
+    }
+    const deja = parAnnee.get(annee) ?? 0.0;
+    let comptee = Math.min(ligne.partDeServices, Math.max(0.0, 1.0 - deja));
+    const plafond = ligne.services_plafond_trimestres_par_enfant;
+    if (plafond > 0) {
+      const restant = budget.get(plafond) ?? plafond * carriere.nombre_enfants / 4;
+      comptee = Math.min(comptee, restant);
+      budget.set(plafond, restant - comptee);
+    }
+    parAnnee.set(annee, deja + comptee);
+    total += comptee;
+  }
+  return total;
+}
+
+/**
  * Ce régime peut-il pensionner cet agent ? `null` s'il n'y a pas servi. La
  * durée exigée se compte sur les années que le régime a effectivement
  * reçues — celles des trois régimes interpénétrés ensemble —, et se lit à la
@@ -307,8 +358,8 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
   if (enFonctions) {
     radiation = depart;
   }
-  const engagement = services.find(({ statut }) => (
-    Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut)));
+  const engagement = services.find(({ statut, appel }) => (
+    !appel && Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut)));
   const lueLe = cle === "militaires" && engagement !== undefined
     ? new DateMois(engagement.annee, engagement.debut) : radiation;
   // L'âge à la radiation, et le service de l'État à une date, pour les
@@ -331,9 +382,13 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     // fonctionnaires radiés des cadres pour invalidité » (L. 4, 2°).
     exigees = 0.0;
   }
-  const servies = dureeServie(services);
+  const servies = dureeServie(services)
+    + servicesSansEmploi(carriere, { regimes, services, regimesDuStatut });
   return {
     regimes,
+    cle,
+    services,
+    regimesDuStatut,
     cleRegimes: [...regimes].sort().join(","),
     lignes,
     servies,
@@ -345,6 +400,147 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     recrutement: lignes[0].annee,
     derniere: lignes[lignes.length - 1].annee,
   };
+}
+
+/**
+ * LA PENSION QUI COMPTE UNE ANNÉE DE SERVICE NATIONAL, parmi celles du code des
+ * pensions, de la CNRACL et des ouvriers de l'État (L. 5, 2° et L. 11 ; décrets
+ * n° 2003-1306, articles 8 et 13, et n° 2004-1056, article 4) : « en cas d'affiliation
+ * ultérieure à un régime spécial, dès lors qu'une pension peut être liquidée au titre
+ * dudit régime, c'est à ce dernier qu'il incombe » de la compter, avant tout autre
+ * (lettre ministérielle du 3 mai 2002) — sauf le fonds des ouvriers de l'État, que la
+ * lettre ne met pas devant un autre régime spécial. L'agent appelé en fonctions garde
+ * l'année à sa pension ; de deux autres, la militaire et la collectivité, celle des
+ * premiers services qui suivent. Fiche
+ * `services_et_duree_fonction_publique`.
+ *
+ * @returns {{droit: object, statut: string}|null} le droit, et le statut de ces services
+ */
+export function pensionDuServiceNational(moteur, carriere, { annee, affiliation }) {
+  let retenue = null;
+  const siens = moteur.affiliations.regimes(affiliation, annee,
+    moteur.affiliations.dateEntree(carriere, affiliation, annee));
+  const autreRegimeSpecial = siens.some((code) => (
+    moteur.catalogue.contient(code) && moteur.catalogue.obtenir(code).famille === "special"));
+  for (const code of [...REGIMES_CODE_DES_PENSIONS].sort()) {
+    const droit = droitAPension(moteur, code, carriere, carriere.anneeLiquidation);
+    if (droit?.pension && siens.some((sien) => droit.regimes.has(sien))) {
+      return { droit, statut: affiliation };
+    }
+    if (droit?.cle === "fspoeie" && autreRegimeSpecial) {
+      continue;
+    }
+    const suivante = droit?.pension ? droit.services.find((s) => s.annee >= annee) : undefined;
+    if (suivante !== undefined && (retenue === null || suivante.annee < retenue.annee)) {
+      retenue = { droit, statut: suivante.statut, annee: suivante.annee };
+    }
+  }
+  return retenue === null ? null : { droit: retenue.droit, statut: retenue.statut };
+}
+
+/**
+ * Cette pension est-elle déjà au maximum sans le service national ? L'année y
+ * « n'a pas d'incidence sur le montant », et son premier régime la garde (Cnav, lettre
+ * du 16 mars 2004 ; circulaire 2017-1, fiche 3.16). Ses services et ses bonifications se
+ * comptent comme la liquidation les compte, sous le pourcentage maximum et celui que
+ * les bonifications seules atteignent (L. 12 et L. 13), avec les années de service
+ * national déjà rangées. Au code de 1948, dont les services se réduisent,
+ * la question ne se pose pas : l'année compte.
+ */
+function auMaximumSansLeServiceNational(moteur, carriere, { regimes, services, regimesDuStatut }) {
+  const durees = compter.compter(moteur,
+    routerLesLignes(moteur, retablirRangee(moteur, carriere)));
+  const membres = [...durees.trimestresParRegime.keys()].filter((code) => regimes.has(code));
+  if (durees.decompteDe(membres)?.parametres.services_reduits) {
+    return false;
+  }
+  const { statut, annee } = services.at(-1);
+  const regime = moteur.catalogue.obtenir(
+    regimesDuStatut(statut, annee).find((code) => regimes.has(code)));
+  const periode = regime.aLaDate(
+    premierJanvier(Math.min(carriere.anneeLiquidation, derniereAnnee(regime))));
+  if (periode === null) {
+    return false;
+  }
+  const requise = ouvrir.dureeRequise(moteur, periode, carriere)[0];
+  const bonifications = periode.taux_maximum_bonifie && periode.taux_plein
+    ? membres.reduce((somme, m) => somme + (durees.bonificationsParRegime.get(m) ?? 0), 0)
+      + durees.bonificationsDesEmplois(membres) : 0;
+  const maximum = bonifications > 0
+    ? Math.min(requise + bonifications, requise * periode.taux_maximum_bonifie / periode.taux_plein)
+    : requise;
+  const liquidables = (durees.auJour(membres) ? durees.servicesLiquidables(membres)
+    : durees.cumulPlafonne("services", membres)) + durees.servicesDesEmplois(membres);
+  return liquidables + 1e-9 >= maximum;
+}
+
+/**
+ * La carrière, chaque année de service national rangée au régime qui la compte
+ * (`service_compte_sous`) : sous le statut des services dont la pension la reprend
+ * (`pensionDuServiceNational`), ou, pour l'agent qui l'a faite en fonctions et part sans
+ * droit à pension, là où le rétablissement porte ses autres années. Sinon, où la saisie
+ * l'a mise. Celle que compte une pension au titre de l'armée s'ajoute aux « services
+ * militaires effectifs » de l'engagé (L. 12, i ; L. 24, II). Les années se rangent l'une
+ * après l'autre : celle qui suit le maximum reste à son régime.
+ */
+export function rangerLeServiceNational(moteur, saisie) {
+  if (saisie.age_liquidation === null || saisie.age_liquidation === undefined) {
+    return saisie;
+  }
+  const militaires = moteur.affiliations.categoriesMilitaires;
+  let carriere = saisie;
+  saisie.lignes.forEach((ligne, rang) => {
+    if (ligne.type_periode !== SERVICE_NATIONAL || ligne.annee > saisie.anneeLiquidation) {
+      return;
+    }
+    const regimesDuStatut = (statut) => moteur.affiliations.regimes(statut, ligne.annee,
+      moteur.affiliations.dateEntree(saisie, statut, ligne.annee));
+    const siens = regimesDuStatut(ligne.affiliation);
+    const ranger = (statut, militaire = false) => {
+      carriere = carriere.avecLignes(carriere.lignes.map((autre, i) => (i !== rang ? autre
+        : new AnneeCarriere({
+          ...autre, service_compte_sous: statut, service_d_un_militaire: militaire,
+        }))));
+    };
+    const pension = pensionDuServiceNational(moteur, saisie, ligne);
+    if (pension !== null) {
+      const { droit } = pension;
+      const sien = siens.some((code) => droit.regimes.has(code));
+      // L'engagé compte son appel parmi ses services militaires, quand bien même un
+      // emploi civil l'en sépare.
+      const uniforme = droit.services.find((s) => Object.hasOwn(militaires, s.statut));
+      const statut = uniforme?.statut ?? pension.statut;
+      const pleine = saisie.lignes.filter((autre) => autre.cotise && autre.annee === ligne.annee
+        && regimesDuStatut(autre.affiliation).some((code) => droit.regimes.has(code)))
+        .reduce((part, autre) => part + autre.partDeServices, 0.0) >= 1.0 - 1e-9;
+      if (sien ? uniforme !== undefined : !pleine
+          && regimesDuStatut(statut).some((code) => droit.regimes.has(code))
+          && !auMaximumSansLeServiceNational(moteur, carriere, droit)) {
+        ranger(statut, uniforme !== undefined);
+      }
+      return;
+    }
+    const quitte = siens.find((code) => REGIMES_RETABLIS.has(code));
+    const droit = quitte === undefined ? null
+      : droitAPension(moteur, quitte, saisie, saisie.anneeLiquidation);
+    if (quitte !== undefined && (droit === null
+        || (!droit.pension && droit.radiation >= RETABLISSEMENT_DEPUIS))) {
+      // Sous un statut public qu'il n'a jamais exercé, l'appelé n'est rétabli de rien :
+      // le premier régime d'après son service compte l'année.
+      const suivant = droit !== null ? undefined : saisie.lignes
+        .filter((l) => l.cotise && l.annee >= ligne.annee)
+        .sort((a, b) => a.annee - b.annee)
+        .map((l) => l.affiliation)
+        .find((s) => regimesDuStatut(s).length > 0
+          && !regimesDuStatut(s).some((code) => REGIMES_RETABLIS.has(code)));
+      const statut = suivant
+        ?? STATUTS_DU_RETABLISSEMENT.find((s) => regimesDuStatut(s).length > 0);
+      if (statut !== undefined) {
+        ranger(statut);
+      }
+    }
+  });
+  return carriere;
 }
 
 /**
@@ -366,6 +562,11 @@ export function retablir(moteur, carriere) {
  * compte de ses années. Voir `_retablir` dans le Python.
  */
 function retablirEnDetail(moteur, carriere) {
+  return retablirRangee(moteur, rangerLeServiceNational(moteur, carriere));
+}
+
+/** Les mêmes, sur la carrière dont le service national est où il doit être. */
+function retablirRangee(moteur, carriere) {
   const { carriere: retablie, retablissements } = retablirSeul(moteur, carriere);
   return { carriere: ecarterLesAccessoires(moteur, retablie), retablissements };
 }
@@ -440,7 +641,9 @@ function retablirSeul(moteur, carriere) {
     const auSalaireDeLAnnee = REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE.has(code);
     faits.push([droit, traitement]);
     for (const ligne of carriere.lignes) {
-      if (ligne.cotise && ligne.annee <= anneeLiquidation && moteur.affiliations.regimes(
+      const soumise = ligne.cotise
+        || (!auSalaireDeLAnnee && CONGES_EN_ACTIVITE.has(ligne.type_periode));
+      if (soumise && ligne.annee <= anneeLiquidation && moteur.affiliations.regimes(
         ligne.affiliation, ligne.annee,
         moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
       ).some((c) => droit.regimes.has(c))) {
@@ -487,7 +690,7 @@ function retablirSeul(moteur, carriere) {
  */
 export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = null, plafond = null) {
   const regimes = moteur.affiliations.regimes(
-    ligne.affiliation, annee, anneeEntree, revenu, plafond,
+    ligne.service_compte_sous || ligne.affiliation, annee, anneeEntree, revenu, plafond,
   );
   if (ligne.accessoire_d_un_regime_special) {
     return regimes.filter((code) => code !== "regime_general");
@@ -557,10 +760,15 @@ export class Coordination {
  * Python.
  */
 export function coordonner(moteur, carriereSaisie) {
-  const { carriere, retablissements } = retablirEnDetail(moteur, carriereSaisie);
+  return routerLesLignes(moteur, retablirEnDetail(moteur, carriereSaisie));
+}
+
+/** Chaque ligne à ses régimes, le rétablissement fait. */
+function routerLesLignes(moteur, { carriere, retablissements }) {
   const regimes = carriere.lignes.map((ligne) => regimesDe(
     moteur, ligne, ligne.annee,
-    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+    moteur.affiliations.dateEntree(
+      carriere, ligne.service_compte_sous || ligne.affiliation, ligne.annee),
     ligne.cotise ? ligne.revenu : ligne.revenu_reference,
     moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
   ));

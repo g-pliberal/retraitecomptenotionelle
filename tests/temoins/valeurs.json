@@ -6,10 +6,10 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "c497c1e1fb9c9383"
+  "valeur": "fa28ad7fe4ca0a3b"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "27231cde3c1b4111"
+  "valeur": "a2860394284894cf"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "5e9d3c824ea58c96"
@@ -207,7 +207,7 @@
   "valeur": "7e51ed63f14e9c4c"
  },
  "test_grille_large.py::échantillon daté, bâti et simulé": {
-  "valeur": "a3020c29e47859bd"
+  "valeur": "203c32841105c8ca"
  },
  "test_independants.py::droits au conjoint": {
   "valeur": "a6399618689ac475"
@@ -243,7 +243,7 @@
   "valeur": "fed70d8d04095bb9"
  },
  "test_pont.py::carrières de la grille": {
-  "valeur": "30adcb6618eb19e6"
+  "valeur": "cf1b29041d986edf"
  },
  "test_pont.py::cases": {
   "valeur": "c22e10db54491480"

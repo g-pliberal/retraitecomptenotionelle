@@ -159,14 +159,19 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   l'ancien sapeur-pompier n'a pas sa majoration. Ne sont pas portées la prime de
   sujétions spéciales des surveillants pénitentiaires, l'indemnité des gendarmes,
   ni la nouvelle bonification indiciaire, faute de statut ou de saisie.
-- **Le service national du fonctionnaire.** Le code des pensions compte « les
-  services militaires » dans la pension (L. 5, 2°, `LEGIARTI000006362669`), même
-  faits avant d'entrer dans la fonction publique. Le modèle ne les y compte que
-  si l'agent était déjà en fonctions : l'année du service porte le métier
-  d'alors, et ne vaut des trimestres qu'à son régime. Celui du fonctionnaire
-  parti sans droit à pension se perd aussi quand ses années passent au régime
-  général : l'année du service y compte dans la durée tous régimes, non dans la
-  durée au régime, sur laquelle la pension se calcule.
+- **Le service national.** La pension de l'État, de la CNRACL ou des ouvriers de
+  l'État le compte, fait avant ou pendant les fonctions (L. 5, 2°, du code des
+  pensions), et le régime général celui de l'agent parti sans droit à pension.
+  Restent des écarts. Les autres régimes spéciaux ne reçoivent pas l'année de
+  service faite avant d'y entrer, que la lettre ministérielle du 3 mai 2002 leur
+  donne : elle reste au régime où la saisie la met. L'année sans effet sur la
+  pension publique revient au premier régime d'après le service ; le modèle ne le
+  voit qu'au maximum de durée, pas au minimum garanti. La même année peut ouvrir le
+  droit à deux pensions, l'une d'elles seule la liquidant : L. 5 et L. 6 ne
+  l'excluent pas. Une année d'appel et une année d'emploi sous le même statut ne se
+  saisissent pas ensemble sur un relevé, et la prolongation au-delà de la limite
+  d'âge ne compte pas le service national. L'année d'invalidité de l'agent
+  rétabli au régime général n'y passe pas.
 - **Le temps partiel.** Il compte à temps plein dans la durée d'assurance, et
   seulement à sa quotité dans les services qui liquident une pension de la
   fonction publique — sauf le temps partiel thérapeutique, le temps partiel de

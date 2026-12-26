@@ -31,6 +31,15 @@ sources:
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
+    La lettre de la Cnav du 16 mars 2004 et la fiche 3.16 de la circulaire 2017-1 : le
+    service national revient au premier régime d'après lui quand le régime spécial ne sert
+    pas de pension, ou que l'année ne change rien à son montant. Connues le 26 décembre 2026
+    par les extraits d'un moteur de recherche, la base de la Cnav répondant 503 : à relire
+    en entier. Le modèle n'éprouve que le maximum de durée, non le minimum garanti. Que le
+    service national soit un « service militaire effectif » pour les seuils et le cinquième
+    de l'engagé est la lecture de L. 5, 2° et de L. 11, 2° : aucune instruction du Service
+    des retraites de l'État n'a été trouvée.
+  - >-
     DEUX APPROXIMATIONS ASSUMÉES, toutes deux du côté généreux. La première : la
     condition « né ou adopté à partir du 1er janvier 2004 » du 1° n'est pas appliquée,
     le modèle ne collectant pas l'année de naissance des enfants — il la déduit
@@ -55,6 +64,17 @@ sources:
   - type: legifrance
     reference: L. 5 CPCMR, LEGIARTI000047453644, liste des services retenus
     date: 2026-09-22
+  - type: autre
+    reference: >-
+      Assemblée nationale, 12e législature, réponse à la question écrite n° 4376, qui cite
+      la lettre ministérielle du 3 mai 2002 : la période de service national est validée par
+      le premier régime de base d'après le service ; « par dérogation à ces dispositions, en
+      cas d'affiliation ultérieure à un régime spécial, dès lors qu'une pension peut être
+      liquidée au titre dudit régime, c'est à ce dernier qu'il incombe de prendre en compte
+      les périodes de service national », celui du code des pensions ou de la CNRACL avant
+      un autre régime spécial
+    date: 2026-12-26
+    url: https://questions.assemblee-nationale.fr/q12/12-4376QE.htm
 textes_a_rattacher:
 - reference: L. 5 CPCMR
 - reference: L. 9 CPCMR
@@ -71,14 +91,19 @@ code:
     l'inactivité. `compter` ne crédite qu'à ces lignes les services de chaque régime, et
     les régimes de la famille `fonction_publique` se proratisent sur eux
     (`liquider_chaque_regime`) ; la durée d'assurance, que la décote lit, garde toute la
-    période.
+    période. Le service national se compte à la pension que `rangerLeServiceNational` lui
+    trouve, même fait avant l'entrée (L. 5, 2°), et, avec les congés, dans la durée qui
+    ouvre le droit (`servicesSansEmploi`) ; à la pension d'un engagé, il s'ajoute à ses
+    services militaires.
   javascript: >-
     moteur/js/carriere.js : ligneAnnuelle ; moteur/js/droit/compter.js : compter ;
+    moteur/js/droit/coordonner.js : rangerLeServiceNational, pensionDuServiceNational ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     legislation/periodes_non_travaillees.csv : motif, services_fonction_publique,
     services_plafond_annees_par_enfant
   tests: >-
+    tests/test_service_national_fonction_publique.py ;
     tests/test_services_fonction_publique.py, dont
     test_le_chomage_n_ouvre_aucun_service_a_l_etat ; les carrières hors de France dans
     les deux moteurs, tests/test_etranger.py ; cinq des 193 témoins des fonctionnaires,

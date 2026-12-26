@@ -8481,13 +8481,14 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 annexes. La liste a été confrontée à Mistral, à Gemini et à Grok, et chaque
 statut au tableau « qui cotise où » de l'Union Retraite. Lire
 `docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
-l'ordre : les taux de complémentaire des maîtres du privé, de 1981 à 2007 ; le
-service national du fonctionnaire ; porter la réforme calédonienne, une fois
-promulguée ; compléter les séries des fiches à une seule année ; ajouter la
+l'ordre : les taux de complémentaire des maîtres du privé, de 1981 à 2007 ;
+porter la réforme calédonienne, une fois promulguée ;
+compléter les séries des fiches à une seule année ; ajouter la
 pension moyenne ; obtenir les règlements du port de Strasbourg et de la caisse des
 sénateurs, et un relevé de points d'un notaire d'Alsace-Moselle ; relire, à la
 Caisse des dépôts et à la CNRACL, la fiche des cantonniers et deux doctrines (note
 des emplois classés). Notes :
+`193/2026-12-26-le-service-national.md`,
 `193/2026-12-26-la-liste-de-grok.md`,
 `193/2026-12-25-la-seconde-analyse-de-gemini.md`,
 `193/2026-12-25-les-recherches-de-gemini.md`,
