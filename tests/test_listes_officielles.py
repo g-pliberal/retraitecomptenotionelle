@@ -45,6 +45,10 @@ Sa seconde analyse, le même jour, en nomme deux que nous n'avions pas : les tra
 en commun lyonnais et le chemin de fer de La Mure. La page 36 du budget de 2023 les
 disait déjà, et nous n'avions recopié que la page 35 ; les comptes de la Cnav les
 nomment parmi les régimes fermés qu'elle équilibre, une liste qui manquait ici.
+
+Celle de Perplexity, une cinquième, n'en nomme aucun que nous n'ayons pas. Elle donnait
+pour la liste légale des régimes spéciaux celle d'un décret de 2014 sur la pénibilité, qui
+entre ici pour ce qu'elle est ; la liste légale, R. 711-1, y était déjà.
 """
 
 from __future__ import annotations
@@ -78,6 +82,8 @@ LISTES = {
     "budget_2027_programme_195": 9,
     # R. 711-1 : du 1° au 10°.
     "css_r_711_1": 10,
+    # Décret n° 2014-1617, article 1er : du 1° au 10°.
+    "compte_penibilite_2014": 10,
     # Site de l'Assurance retraite, « Régimes spéciaux de retraite » : ses puces.
     "assurance_retraite": 19,
     # BOI-ANNX-000341 : du « I » au « IV - Divers », une ligne par catégorie.

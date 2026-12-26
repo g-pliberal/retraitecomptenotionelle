@@ -8480,9 +8480,9 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 107 fiches : 68 régimes en cours, 23 fermés et 16 fiches
-annexes. Liste confrontée à Mistral, Gemini, Grok et deux fois à ChatGPT, chaque
-statut au tableau « qui cotise où » de l'Union Retraite. Lire
+(`regimes/`) a 107 fiches : 67 régimes en cours, 24 fermés et 16 fiches
+annexes. Liste confrontée à cinq IA, chaque statut au tableau « qui cotise
+où » de l'Union Retraite. Lire
 `docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
 l'ordre : la minoration des libéraux nés avant 1953, puis leur base prise avant
 1985 (seconde analyse de ChatGPT) ; les taux de cotisation de 2027, dès
@@ -8491,11 +8491,11 @@ réforme calédonienne, une fois promulguée ; les séries des fiches à une seu
 année ; la pension moyenne ; les règlements du port de Strasbourg et des
 sénateurs, un relevé de points d'un notaire d'Alsace-Moselle ; l'année d'appel
 des artisans d'avant 1973 (service national) ; la fiche des cantonniers et deux
-doctrines (emplois classés). Notes récentes :
+doctrines (emplois classés) ; les listes de la Cnav. Notes récentes :
+`193/2026-12-26-l-analyse-de-perplexity.md`,
 `193/2026-12-26-la-seconde-analyse-de-chatgpt.md`,
 `193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
 `193/2026-12-26-le-service-national-des-regimes-speciaux.md`,
-`193/2026-12-26-les-taux-des-maitres-du-prive.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que

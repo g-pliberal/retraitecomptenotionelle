@@ -289,6 +289,24 @@ listes:
       - {nom: "9° Banque de France", regimes: [banque_de_france]}
       - {nom: "10° Opéra de Paris et Comédie-Française", regimes: [opera_de_paris, comedie_francaise]}
 
+  - code: compte_penibilite_2014
+    titre: "Décret n° 2014-1617 du 24 décembre 2014, article 1er : les régimes spéciaux que le compte pénibilité écarte"
+    source: LEGIARTI000029967719
+    note: >-
+      Ce n'est pas la liste légale des régimes spéciaux, qui est à l'article R. 711-1 : ce
+      décret nomme ceux qui compensaient déjà la pénibilité (L. 4162-1 du code du travail, 2015).
+    lignes:
+      - {nom: "1° agents titulaires de la Banque de France", regimes: [banque_de_france]}
+      - {nom: "2° industries électriques et gazières", regimes: [ieg]}
+      - {nom: "3° personnels de l'Opéra national de Paris", regimes: [opera_de_paris]}
+      - {nom: "4° personnels de la Comédie-Française", regimes: [comedie_francaise]}
+      - {nom: "5° clercs et employés de notaire", regimes: [crpcen]}
+      - {nom: "6° personnel de la Régie autonome des transports parisiens", regimes: [ratp]}
+      - {nom: "7° personnel de la Société nationale des chemins de fer français", regimes: [sncf]}
+      - {nom: "8° marins", regimes: [marins]}
+      - {nom: "9° personnel titulaire du Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "10° personnels des mines et des entreprises assimilées", regimes: [mines]}
+
   - code: etude_d_impact_2020
     titre: "Étude d'impact du projet de loi n° 2623 instituant un système universel de retraite, 24 janvier 2020, tableau 2, p. 42 et 43 : les « 42 régimes »"
     source: https://www.assemblee-nationale.fr/dyn/15/textes/l15b2623_etude-impact.pdf

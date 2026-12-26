@@ -854,7 +854,10 @@ ROLES = {
         "electricite_gaz_afrique_nord",
         # Le 26 décembre 2026 : deux réseaux que la loi de 1922 avait laissés à
         # leurs caisses, une cinquantaine de pensions en 2023.
-        "transports_lyonnais", "chemin_fer_la_mure"},
+        "transports_lyonnais", "chemin_fer_la_mure",
+        # Le même jour : les titulaires des ports de Bordeaux, du Havre et de
+        # Marseille, au régime général depuis 1952, 1962 et 1959.
+        "ports_autonomes_titulaires"},
     # Une affiliation : la pension vient d'un autre régime.
     "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
                "parlement_europeen"},
@@ -890,7 +893,7 @@ def test_chaque_fiche_qui_n_est_pas_un_regime_en_cours_dit_ce_qu_elle_est():
             "ccpma_retraite_supplementaire"} <= en_cours
     # Et le régime des notaires d'Alsace-Moselle, que la CPRN gère à part.
     assert "cprn_colmar_metz" in en_cours
-    assert len(en_cours) == 68
+    assert len(en_cours) == 67
 
 
 def test_un_regime_ferme_n_a_plus_de_cotisant(caisses):
@@ -907,7 +910,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("107 fiches : 68 régimes, 23 régimes fermés qui versent leurs "
+    assert titre == ("107 fiches : 67 régimes, 24 régimes fermés qui versent leurs "
                      "dernières pensions et 16 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -923,20 +926,20 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
                 if not bulle.get("role")}
     calcules = {ligne.code for ligne in charger_inventaire(DONNEES)
                 if ligne.couverture in ("modelise", "partiel")}
-    assert (len(en_cours), len(en_cours & calcules)) == (68, 58)
+    assert (len(en_cours), len(en_cours & calcules)) == (67, 58)
     pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
-    assert ("Ce site en recense 68 et en calcule 58 ; 23 autres, fermés, versent leurs "
+    assert ("Ce site en recense 67 et en calcule 58 ; 24 autres, fermés, versent leurs "
             "dernières pensions.") in pages["/"]
-    assert "et les règles de 68 régimes" in pages["/"]
-    assert ("68 Régimes recensés dont 58 calculés, un par un ; 23 autres, fermés, versent "
+    assert "et les règles de 67 régimes" in pages["/"]
+    assert ("67 Régimes recensés dont 58 calculés, un par un ; 24 autres, fermés, versent "
             "leurs dernières pensions") in pages["/methode"]
     # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
-    assert ("Le simulateur calcule 58 des 68 régimes en cours. Il garde aussi les règles de "
+    assert ("Le simulateur calcule 58 des 67 régimes en cours. Il garde aussi les règles de "
             "23 régimes fermés ou disparus et de 9 parts de régime") in pages["/methode"]
     # Aucune page n'en compte d'autres : « 89 barèmes », « 86 régimes sur 89 ».
     for chemin, texte in pages.items():
         comptes = set(re.findall(r"(\d+) (?:régimes|barèmes)\b", texte, re.I))
-        assert comptes <= {"68", "58", "23"}, (chemin, comptes)
+        assert comptes <= {"67", "58", "24", "23"}, (chemin, comptes)
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")

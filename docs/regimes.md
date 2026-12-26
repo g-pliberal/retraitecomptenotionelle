@@ -172,7 +172,7 @@ entreprise ou d'un métier.
 | Régime spécial de sécurité sociale de la Compagnie générale des eaux (`compagnie_generale_eaux`) | spécial | 1930-1990 | ◐ partiel | `agent_compagnie_generale_eaux` | La rente du régime général de l'agent non liquidé en 1991 est servie : 64 650 F par an au 1er janvier 1991 pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun des années d'après 1990, ses trimestres comptant pour le taux. Manquent : la pension du règlement des retraites jusqu'en 1990 (âge, durée, taux), dont les quatre arrêtés de 1984 à 1988 ne publient que la retenue du salarié, supposée ici égale à la rente ; l'allocation de la compagnie au compte des retraites (article 53), qu'il faudrait aux comptes notionnels ; l'accord d'entreprise substitué à la convention collective du 22 mai 1969 et la caisse de retraites « dite caisse chapeau » qui servent le complément de la compagnie depuis 1991 (IV de l'article 17), non servi ; l'avenant du 24 septembre 1991 qui étend aux cadres la convention de 1947 ; la durée de date à date de la rente et le décompte du temps partiel (49/91, § 12), comptés ici par trimestres civils ; la région lyonnaise, sortie du régime au 1er janvier 1971, qui se saisit en salarié du privé. La fiche `compagnie_generale_eaux_transfert_1991` décrit la rente au jour, version par version, et ses sept exemples. |
 | Régime spécial de retraite de l'ancienne chambre de commerce et d'industrie de Roubaix (`cci_roubaix`) | spécial | 1911-1997 | ◐ partiel | `agent_cci_roubaix` | La rente garantie de l'affilié non liquidé en 1998 est servie : 62 150 F pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun. Manquent : le règlement du régime spécial, d'où se tirent la pension d'avant 1998 (supposée égale à la rente) et le complément de l'Arrco et de l'Agirc qui la refait depuis (non servi) ; la durée de date à date de la rente (décret n° 98-183, art. 5, 1°), comptée ici par trimestres civils. La fiche `cci_roubaix_transfert_1998` décrit les rentes, version par version. |
 | Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») (`canssm_personnel`) | spécial | depuis 1947, fermé en 2005 | ◐ partiel | `agent_statutaire_canssm` | Le statut n'est publié que dans la rédaction que l'arrêté du 13 novembre 2009 transpose à la Caisse des dépôts : ses rédactions d'avant le 21 septembre 1993 ne sont pas lues, ni le taux de la retenue de l'agent d'avant le 1er juillet 1991, que la fiche suppose égal à celui de l'État. Le statut renvoie au code des pensions sans date : la fiche lit ce renvoi au jour de la pension, comme la Caisse des dépôts écrit appliquer « la législation » du code et revalorise comme l'État, sans que la caisse publie l'âge et la durée qu'elle oppose. Le modèle ne saisit ni l'option pour la convention collective de la Caisse des dépôts, ni le statut de l'agent contractuel de la caisse ; la complémentaire « du type IRCANTEC » est servie par l'Ircantec, faute de son règlement. La contribution de l'employeur n'a pas de taux avant 2007 : la caisse inscrivait les pensions à son budget de gestion administrative. |
-| Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille | spécial | — | ✚ à modéliser | — | Aucun des trois règlements n'est dans l'index, qui ne porte que les titres et notices. Au Havre et à Marseille, ils servent un complément au-dessus du régime général : le rapport du Gouvernement d'octobre 2010 range la caisse du port du Havre, celle du port de Marseille et celle de sa chambre de commerce parmi les institutions de retraite supplémentaire, ce que le décret n° 58-437 laissait voir pour Le Havre. Pour Bordeaux, on ne le sait pas : le décret n° 96-1151 range encore ce port parmi les régimes spéciaux dont il modifie la cotisation maladie des actifs et des retraités. On ne sait d'aucun s'il est fermé. Il faudrait les règlements, aux archives des ports ou au Bulletin officiel des ministères. |
+| Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille | spécial | — | ✚ à modéliser | — | La garantie de Marseille et du Havre se lit, et ne se calcule pas : la caisse paie la différence entre la pension du règlement et ce que servent, pour les mêmes années, le régime général et la complémentaire, un mécanisme que le moteur n'a pas. Les agents qui y ont droit étaient en poste avant juillet 1959 ou avant 1962 : ils ont plus de quatre-vingts ans. Restent inconnus les règlements d'avant (Marseille, 26 décembre 1945, et docks, 13 août 1938 ; Le Havre, 31 octobre 1957) et ce que le décret n° 52-286 a laissé de celui de Bordeaux. |
 | Pension statutaire et complément de pension des anciens agents de la SUDAC | spécial | — | ⊘ hors champ | — | Un avantage d'entreprise, non un régime légal : la pension statutaire d'un concessionnaire de la Ville de Paris, réduite à un complément différentiel au-dessus du régime général et des complémentaires, que la Caisse des dépôts verse aux anciens agents ; la page du fonds ne publie ni le nombre de bénéficiaires ni le financement. Les droits de base sont ceux du régime général. |
 | Régime de retraite du personnel sédentaire de la Compagnie générale maritime et financière (CRCGMF) | spécial | — | ⊘ hors champ | — | Une retraite d'entreprise, devenue supplémentaire : la caisse est une institution de retraite supplémentaire depuis 1995, au-dessus des régimes obligatoires du personnel à terre, et le modèle ne décrit que les régimes légalement obligatoires. Son règlement n'est pas publié, et l'index ne dit pas quel régime de base couvrait ce personnel avant 1990. |
 | Régime de retraite du chemin de fer franco-éthiopien (CRCFE) | spécial | — | ⊘ hors champ | — | Caisse d'une compagnie concessionnaire en Éthiopie, dont l'État paie les pensions des retraités français depuis la loi du 12 juillet 1977 : huit pensionnés en 2019, âgés de 82 à 101 ans, et seules des réversions se liquident encore, sur le règlement de la compagnie figé au 12 juillet 1977. Il n'y a plus de carrière à simuler. |
@@ -466,7 +466,8 @@ régimes qui touchent des assurés vivants et dont les textes se lisent :
   en 2005 et dont la Caisse des dépôts gère la « retraite des statutaires » ;
 - le **personnel titulaire des ports autonomes** de Bordeaux, du Havre et de
   Marseille et de leurs chambres de commerce, dont les règlements de 1946,
-  1959 et 1962 ne sont connus que par leur titre ;
+  1959 et 1962 n'étaient connus que par leur titre (ils ont été lus depuis, et
+  ferment ces trois régimes : voir plus bas l'analyse de Perplexity) ;
 - le **RETREP**, les avantages temporaires de retraite que l'État sert aux
   maîtres du privé sous contrat qui partent aux âges des enseignants publics,
   depuis le décret n° 80-7 du 2 janvier 1980 ;
@@ -651,7 +652,8 @@ l'entreprise.
 
 **Quatre fiches corrigées** : l'État, et non la caisse, paie les anciens de la
 Compagnie générale maritime (`crcgmf`) ; Le Havre et Marseille servent un
-supplément, non une pension entière (`ports_autonomes_titulaires`) ; les caisses
+supplément, non une pension entière (`ports_autonomes_titulaires` ; plus
+exactement un minimum garanti, l'analyse de Perplexity le dit plus bas) ; les caisses
 des banques, des Caisses d'épargne et d'Air France sont nommées à la fiche des
 régimes intégrés ; la Banque de France verse à ses agents contractuels un
 complément à part (`banque_de_france`).
@@ -1030,6 +1032,58 @@ supplémentaires obligatoires de l'agriculture (`cpcea_retraite_supplementaire`,
 sont qu'en annexe : les salariés des cabinets d'avocats (`kerialis`) et les titulaires des
 ports de Bordeaux, du Havre et de Marseille. Elle compte aussi comme un régime
 « l'ancienne base des artistes » : c'est la retraite de base des libéraux, que l'IRCEC sert.
+
+## Ce qu'une douzième passe a trouvé : l'analyse de Perplexity
+
+Le propriétaire a donné, le 26 décembre 2026, la liste des régimes faite par une cinquième
+IA, Perplexity. Chaque nom y a été cherché dans les fiches : tous y étaient. Mais elle renvoie
+aux régimes spéciaux de l'Assurance retraite, et ceux que la Cnav dit supprimés
+contredisaient une de nos fiches.
+
+**Les ports de Bordeaux, du Havre et de Marseille ont fermé leurs trois régimes**
+(`ports_autonomes_titulaires`). La fiche les comptait parmi les régimes en cours, disait leurs
+règlements inédits, et leur pension versée en plus du régime général. Le Journal officiel
+porte pourtant les deux décrets qui rattachent leurs agents au régime général, Marseille le
+1er juillet 1959 (n° 59-809, `JORFTEXT000000299092`) et Le Havre le 1er janvier 1962
+(n° 62-152, `JORFTEXT000000299349`), chacun avec son règlement. Les agents d'alors gardent la
+garantie de leur ancienne pension : à Marseille, 1/50 du traitement par année de service, à
+60 ans ; au Havre, 1/60, à 62 ans. La caisse n'en paie que ce que le régime général et la
+complémentaire ne couvrent pas. Marseille le faisait encore pour 220 personnes en 2016
+([Cour des comptes, pages 91 et 92](https://www.ccomptes.fr/fr/documents/34195)). Bordeaux est
+au régime général depuis 1952
+([Sénat, rapport n° 134 (2015-2016), article 18](https://www.senat.fr/rap/l15-134-7/l15-134-75.html) ;
+décret n° 52-286, `JORFTEXT000000886388`).
+
+**D'autres régimes spéciaux supprimés, sans fiche.** L'index du Journal officiel n'en porte
+que les titres, et aucun ne verse plus rien à notre connaissance : les chambres de commerce de
+Nantes (décret n° 52-1183, `JORFTEXT000000319584`), avec les portefaix de ses entrepôts (décret
+du 16 novembre 1954, `JORFTEXT000000328310`), et de La Rochelle (décret du 2 septembre 1954,
+`JORFTEXT000000508597`) ; les caisses d'épargne du Bas-Rhin, du Haut-Rhin et de la Moselle
+(décret n° 56-538, `JORFTEXT000000876430`) ; la Banque de l'Algérie, déjà nommée plus haut, dont
+la Banque de France a repris les pensionnés (décret n° 74-689, `JORFTEXT000000498205`). La
+liste de la Cnav, dont le site était en maintenance ce jour-là, en nomme d'autres : seul un
+extrait de moteur de recherche en a été lu, et elle reste à confronter ligne à ligne.
+
+**Une liste officielle de plus** est confrontée aux fiches : les dix régimes spéciaux que le
+décret n° 2014-1617 écarte du compte pénibilité (article 1er, `LEGIARTI000029967719`).
+Perplexity la donne pour la liste légale des régimes spéciaux, qui est à l'article R. 711-1 du
+code de la sécurité sociale. Tous avaient leur fiche.
+
+**Ce que l'analyse dit de faux, ou de dépassé.** Elle reprend au Sénat « 26 régimes de base,
+dont 19 encore ouverts »
+([rapport général n° 139 (2025-2026), annexe 24](https://www.senat.fr/rap/l25-139-324/l25-139-3241.html)) :
+deux de ces lignes ne sont pas des régimes de retraite, le minimum vieillesse et l'indemnisation
+des pompiers volontaires, et la Seita, la préfecture du Haut-Rhin et les chemins de fer
+d'Éthiopie et d'outre-mer sont fermés depuis longtemps ; il reste, selon nos fiches, 24 lignes,
+dont 14 prennent encore de nouveaux affiliés. Elle met les salariés agricoles à la
+complémentaire de la MSA, quand ils sont à l'Agirc-Arrco. Elle fait gérer la complémentaire des
+indépendants par une Sécurité sociale des indépendants dont les caisses ont disparu en 2020, et
+la RAFP par la Caisse des dépôts, qui n'est que l'opérateur de l'ERAFP. Elle dit facultatif tout
+le troisième étage, que quatre régimes imposent.
+
+**Ce qu'elle oublie.** Vingt-neuf de nos soixante-sept régimes en cours, dont ceux d'outre-mer,
+les cinq des soignants conventionnés, et les complémentaires des artistes-auteurs, des avocats
+et du personnel navigant.
 
 ## Ce qui a été cherché sans être trouvé
 

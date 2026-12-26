@@ -197,16 +197,18 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
   modèle simule toute sa carrière aux règles du régime d'accueil. De même,
   l'ancien agent du Crédit foncier, de la CRFOM ou d'un régime transféré au
   régime général garde des droits que son statut ne porte pas.
-* **Des régimes que rien de lisible ne décrit.** Les règlements de la CRFM, de
+* **Des régimes que rien de lisible ne décrit.** Les règlements de la CRFM et de
   la caisse des régies ferroviaires d'outre-mer (tenu à la Caisse des dépôts)
-  et des ports autonomes ne sont publiés nulle part où le dépôt lit (celui du
+  ne sont publiés nulle part où le dépôt lit (celui du
   personnel de la CANSSM l'est, en annexe de l'arrêté du 13 novembre 2009, et
   le modèle le calcule depuis le 2 décembre 2026) ; les élus de Nouvelle-Calédonie sont affiliés à la CAFAT
   depuis une délibération connue par l'arrêt qui la cite. Le Journal officiel
   de Wallis-et-Futuna ne s'ouvre pas depuis le conteneur. Les règlements des
   caisses de pilotes et des régimes d'Afrique du Nord n'ont pas été trouvés ;
   ceux des Journaux officiels se lisent, mais comptent en journées de salaire de
-  la presse, dont le montant n'est pas publié.
+  la presse, dont le montant n'est pas publié. Ceux des ports de Marseille et du
+  Havre se lisent aussi : ils garantissent leur ancienne pension aux agents
+  d'avant la fermeture, tous retraités, et le modèle ne la calcule pas.
 
 ## Les régimes dont la réversion n'est pas calculée
 

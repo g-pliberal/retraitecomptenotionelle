@@ -3,23 +3,26 @@ nom: >-
   Régimes de retraite du personnel titulaire des ports autonomes de Bordeaux, du Havre et de Marseille et de leurs chambres de commerce concessionnaires
 famille: special
 population: >-
-  Le personnel titulaire de trois ports et de leurs chambres de commerce, sous
-  des règlements antérieurs à la sécurité sociale.
+  Le personnel titulaire du port de Bordeaux en poste avant 1952, de la chambre
+  de commerce de Marseille avant juillet 1959, de celle du Havre et de son port
+  avant 1962.
 notes: >-
-  Personnel titulaire de trois établissements portuaires, dont la retraite
-  relevait d'un règlement propre antérieur à la sécurité sociale : le port
-  autonome de Bordeaux (règlement de retraite approuvé par arrêté du 4 juin
-  1946, avenants de 1948 et 1950 ; caisse de prévoyance du personnel
-  titulaire, régime spécial pour la maladie jusqu'au 1er janvier 2018), la
-  chambre de commerce et le port autonome du Havre (caisse de retraites dont
-  les statuts sont modifiés en 1943, régime de sécurité sociale des agents
-  titulaires en 1958, règlement de retraites de 1962, caisse de retraites
-  complémentaires qui contribue au fonds spécial jusqu'en 1990), la chambre de
-  commerce de Marseille (règlement annexé au décret n° 59-809). Le code des
-  transports maintient les décrets de Marseille et du Havre pour le personnel
-  intégré dans le port autonome (R. 5313-28).
+  Trois établissements portuaires avaient un règlement de retraite à eux, qui
+  tenait lieu des assurances sociales. L'un après l'autre, leurs agents sont
+  passés au régime général : ceux de Bordeaux en 1952, ceux de la chambre de
+  commerce de Marseille et de ses docks le 1er juillet 1959, ceux de la chambre
+  et du port du Havre le 1er janvier 1962. À Marseille et au Havre, le décret
+  garantit aux agents alors en place, et aux retraités, la pension de l'ancien
+  règlement, qu'il récrit : la caisse la calcule sur toute la carrière, depuis
+  la titularisation, et n'en paie que ce que ne couvrent ni le régime général,
+  rétabli depuis juillet 1930, ni la complémentaire. Le code des transports
+  maintient les deux décrets (R. 5313-28). Bordeaux a gardé jusqu'au 1er janvier
+  2018 un régime spécial pour la maladie, qui n'est pas une retraite. La caisse
+  commune des chambres de commerce maritimes et des ports autonomes, qui servait
+  de complémentaire aux agents non cadres, est à la fiche des anciennes caisses
+  d'entreprise (`caisses_entreprise_fermees`).
 creation: null
-fermeture: null
+fermeture: 1962
 extinction: null
 succede_a: []
 integre_dans: null
@@ -31,48 +34,58 @@ inventaire:
   couverture: a_modeliser
   statuts: []
   textes:
-    - {reference: "arrêté du 4 juin 1946 de retraite du personnel titulaire du port autonome de Bordeaux (règlement annexé, notice JORF seule)", id: JORFTEXT000000426789, fiche: "arrêté du 4 juin 1946 : la retraite du personnel titulaire du port autonome de Bordeaux"}
-    - {reference: "arrêté du 11 décembre 1948 approuvant l'avenant n° 2 au règlement de retraite du personnel titulaire du port autonome de Bordeaux", id: JORFTEXT000000253001}
+    - {reference: "arrêté du 4 juin 1946 approuvant l'aménagement du règlement de retraite du personnel titulaire du port autonome de Bordeaux, règlement annexé applicable « à dater du 1er février 1945 » (JO du 3 juillet 1946, p. 5952 à 5955, fac-similé)", id: JORFTEXT000000426789, fiche: "arrêté du 4 juin 1946 : le règlement de retraite du port de Bordeaux"}
+    - {reference: "arrêté du 11 décembre 1948 approuvant l'avenant n° 2 au règlement de retraite du personnel titulaire du port autonome de Bordeaux (JO du 17 décembre 1948, p. 12285 et 12286, fac-similé) ; il vise l'avenant n° 1, annexé à l'arrêté du 19 novembre 1947", id: JORFTEXT000000253001}
+    - {reference: "décret n° 52-286 du 27 février 1952 fixant la date d'immatriculation au régime général des assurances sociales du personnel titulaire du port (JO du 8 mars 1952 ; l'index n'en porte que ce titre, sans la ville)", id: JORFTEXT000000886388}
+    - {reference: "Sénat, rapport n° 134 (2015-2016), tome VII, article 18 et sa note 21 : le régime du port de Bordeaux « ne gère plus, depuis 1952, les risques vieillesse et invalidité (pour le volet « pensions ») », décret n° 52-286 (hors JORF)", id: null, fiche: "rapport du Sénat sur le budget 2016 de la Sécurité sociale, article 18 : Bordeaux au régime général depuis 1952"}
+    - {reference: "décret n° 59-809 du 4 juillet 1959 relatif au régime de retraites du personnel titulaire de la chambre de commerce de Marseille, articles 1er, 2, 4 et 9, et règlement annexé, articles 1er et 5 à 7 (JO du 8 juillet 1959, p. 6803 à 6805, fac-similé)", id: JORFTEXT000000299092, fiche: "décret n° 59-809 du 4 juillet 1959 : Marseille passe au régime général, et garantit l'ancienne pension"}
+    - {reference: "décret n° 62-85 du 18 janvier 1962, article 5 : à Marseille, la caisse paie les pensions « sous déduction » du régime général et des complémentaires (article 16 du règlement ; JO du 27 janvier 1962, p. 947 et 948, fac-similé)", id: JORFTEXT000000869027}
     - {reference: "arrêté du 26 novembre 1943 approuvant les modifications des statuts de la caisse de retraites de la chambre de commerce et du port autonome du Havre", id: JORFTEXT000000830053}
-    - {reference: "décret n° 58-437 du 15 avril 1958 relatif au régime de sécurité sociale des agents titulaires du port autonome et de la chambre de commerce du Havre", id: JORFTEXT000000684822}
-    - {reference: "décret n° 62-152 du 18 janvier 1962 relatif au régime de retraites du personnel titulaire de la chambre de commerce et du port autonome du Havre (règlement annexé)", id: JORFTEXT000000299349}
-    - {reference: "décret n° 59-809 du 4 juillet 1959 relatif au régime de retraites du personnel titulaire de la chambre de commerce de Marseille (règlement annexé)", id: JORFTEXT000000299092}
+    - {reference: "décret n° 58-437 du 15 avril 1958 relatif au régime de sécurité sociale des agents titulaires du port autonome et de la chambre de commerce du Havre (maladie, maternité, décès et soins des invalides)", id: JORFTEXT000000684822}
+    - {reference: "décret n° 62-152 du 18 janvier 1962 relatif au régime de retraites du personnel titulaire de la chambre de commerce et du port autonome du Havre, articles 1er, 2, 4 et 8, et règlement annexé, articles 1er, 5 à 7 et 11 (JO du 10 février 1962, p. 1470 à 1472, fac-similé)", id: JORFTEXT000000299349, fiche: "décret n° 62-152 du 18 janvier 1962 : de même au Havre"}
     - {reference: "code des transports, R. 5313-28 (décrets n° 59-809 et n° 62-152 applicables au personnel des ports de Marseille et du Havre ; convention collective des ports, dont l'annexe n° 2 forme règlement de retraite)", id: LEGIARTI000030030816}
-    - {reference: "Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 : les caisses du port du Havre, du port de Marseille et de la chambre de commerce de Marseille, institutions de retraite supplémentaire devenues institutions de gestion (hors JORF)", id: null, fiche: "rapport du Gouvernement au Parlement, octobre 2010 : les caisses du Havre et de Marseille servent un supplément"}
+    - {reference: "Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 : les caisses du port du Havre, du port de Marseille et de la chambre de commerce de Marseille, institutions de retraite supplémentaire devenues institutions de gestion (hors JORF)", id: null, fiche: "rapport du Gouvernement au Parlement, octobre 2010 : ce que sont devenues les caisses du Havre et de Marseille"}
+    - {reference: "Cour des comptes, rapport particulier sur le Grand Port maritime de Marseille, exercices 2009 à 2014, délibéré le 18 juillet 2016, p. 91 et 92 : « Le régime est fermé depuis 1959 et l'effectif des personnes concernées, 220 aujourd'hui, décroit annuellement » (hors JORF)", id: null, fiche: "Cour des comptes, juillet 2016 : la caisse du port de Marseille paie encore 220 personnes"}
+    - {reference: "Insee, avis de situation au répertoire Sirene, 26 décembre 2026 : l'institution de gestion de retraite supplémentaire du personnel titulaire de la chambre de commerce et du port du Havre (454 035 585) est active (hors JORF)", id: null}
     - {reference: "décret n° 2017-1644 du 30 novembre 2017 relatif à l'intégration au régime général du régime spécial d'assurance maladie, maternité et décès du grand port maritime de Bordeaux", id: JORFTEXT000036127031}
   manque: >-
-    Aucun des trois règlements n'est dans l'index, qui ne porte que les
-    titres et notices. Au Havre et à Marseille, ils servent un complément
-    au-dessus du régime général : le rapport du Gouvernement d'octobre 2010
-    range la caisse du port du Havre, celle du port de Marseille et celle de
-    sa chambre de commerce parmi les institutions de retraite
-    supplémentaire, ce que le décret n° 58-437 laissait voir pour Le Havre.
-    Pour Bordeaux, on ne le sait pas : le décret n° 96-1151 range encore ce
-    port parmi les régimes spéciaux dont il modifie la cotisation maladie
-    des actifs et des retraités. On ne sait d'aucun s'il est fermé. Il
-    faudrait les règlements, aux archives des ports ou au Bulletin officiel
-    des ministères.
+    La garantie de Marseille et du Havre se lit, et ne se calcule pas : la caisse
+    paie la différence entre la pension du règlement et ce que servent, pour les
+    mêmes années, le régime général et la complémentaire, un mécanisme que le
+    moteur n'a pas. Les agents qui y ont droit étaient en poste avant juillet
+    1959 ou avant 1962 : ils ont plus de quatre-vingts ans. Restent inconnus les
+    règlements d'avant (Marseille, 26 décembre 1945, et docks, 13 août 1938 ; Le
+    Havre, 31 octobre 1957) et ce que le décret n° 52-286 a laissé de celui de
+    Bordeaux.
 caisse:
-  relue: {le: 2026-12-25, regle: "e95353d8f818"}
+  relue: {le: 2026-12-26, regle: "67305885c864"}
   ident: ports_autonomes_titulaires
   rang: 483
   famille: special
+  role: ferme
   court: Ports autonomes, titulaires
   nom: Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille
   reunit: >-
     ceux de Bordeaux, du Havre et de Marseille, un règlement par port
   mode: annuités
-  droits: Des années de service, au règlement de chaque port.
+  droits: >-
+    Des années de service, pour les agents titulaires avant la fermeture.
   calcul: >-
-    Pension = traitement × un taux par annuité, au règlement de chaque port. Au
-    Havre et à Marseille, elle s'ajoute au régime général.
-  argent: Les retenues des agents et ce que chaque port verse à sa caisse.
+    Au Havre, 1/60 du traitement par année de service, à 62 ans ; à Marseille,
+    1/50, à 60 ans. C'est un minimum garanti : la caisse ne paie que ce qui
+    manque, après le régime général et la complémentaire.
+  argent: >-
+    Le port et la chambre de commerce, sur leur budget : plus personne n'y cotise.
   effectifs_manquent: >-
-    Source cherchée : les comptes des trois caisses, qui ne publient ni leurs
-    cotisants ni leurs pensionnés.
-  decide: Chaque port, par son règlement, approuvé par arrêté.
-  fait: Trois règlements anciens, que chaque port garde pour ses titulaires.
+    Source cherchée : les comptes des caisses de Marseille et du Havre, qui ne
+    disent pas au public combien de personnes elles paient.
+  decide: >-
+    L'État : les règlements de Marseille et du Havre sont annexés à ses décrets
+    de 1959 et de 1962.
+  fait: >-
+    Le régime général a repris Bordeaux en 1952, Marseille en 1959 et Le Havre en
+    1962. À Marseille et au Havre, les agents d'alors gardent la garantie de leur
+    ancien règlement : 220 personnes à Marseille en 2016, selon la Cour des
+    comptes.
   simulateur: >-
-    Leurs règlements ne sont pas publiés. Au Havre et à Marseille, c'est un
-    supplément au régime général ; à Bordeaux, on ne sait pas si la pension est
-    entière.
+    Les derniers agents concernés ont plus de 80 ans : plus de carrière à simuler.
