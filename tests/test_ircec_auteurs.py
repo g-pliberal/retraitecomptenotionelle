@@ -46,9 +46,12 @@ def simulateur() -> Simulateur:
 
 
 def _calculer(simulateur: Simulateur, affiliation: str, naissance: int,
-              debut: float, liquidation: float, enfants: int = 0):
+              debut: float, liquidation: float, enfants: int = 0,
+              jour_de_janvier: int | None = None):
+    ne_le = {} if jour_de_janvier is None else {
+        "mois_naissance": 1, "jour_naissance": jour_de_janvier}
     carriere = Carriere.depuis_parcours(
-        annee_naissance=naissance,
+        annee_naissance=naissance, **ne_le,
         sexe="H",
         metiers=[Metier(affiliation=affiliation, age_debut=debut,
                         niveau_salaire=1.0)],
@@ -241,11 +244,12 @@ def test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points(simulateur, sta
     """« L'assujetti qui […] n'a pas expressément opté pour une des classes de
     cotisations prévues ci-dessus est inscrit d'office dans la classe I »,
     « 6 points » (décret n° 62-420, article 2, JO du 13 avril 1962, p. 3829).
-    Né en 1945, entré en 1965, parti en 2010 : quarante-six années à six
-    points, et plus rien à 8 % du revenu avant 1981."""
-    _, pensions = _calculer(simulateur, statut, 1945, 20.0, 65.0)
+    Né le 1er janvier 1945, entré en 1965, parti le 1er janvier 2010 :
+    quarante-cinq années pleines à six points, et plus rien à 8 % du revenu
+    avant 1981."""
+    _, pensions = _calculer(simulateur, statut, 1945, 20.0, 65.0, jour_de_janvier=1)
     detail = pensions["ircec_raap"].detail
-    assert "276.00 points" in detail, detail
+    assert "270.00 points" in detail, detail
     assert "rendement" not in detail, detail
 
 
