@@ -48392,7 +48392,8 @@ null
 {"id":null,"reference":"loi du 21 juillet 1909 relative aux conditions de retraite du personnel des grands réseaux de chemins de fer"},
 {"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 6°"},
 {"id":"JORFTEXT000019107455","reference":"décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF"},
-{"id":null,"reference":"loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020"}
+{"id":null,"reference":"loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020"},
+{"id":"LEGIARTI000048896711","reference":"décret n° 2007-1056 du 28 juin 2007 relatif aux ressources de la caisse de prévoyance et de retraite du personnel de la SNCF, article 2, VI : la retenue des agents, année par année"}
 ]
 },
 {
@@ -48414,7 +48415,9 @@ null
 {"id":null,"reference":"loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)"},
 {"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 : les régimes spéciaux"},
 {"id":"JORFTEXT000047445077","reference":"loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023"},
-{"id":"JORFTEXT000019103570","reference":"décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens"}
+{"id":"JORFTEXT000019103570","reference":"décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens"},
+{"id":"LEGIARTI000050710633","reference":"décret n° 2005-1638 du 26 décembre 2005, article 1er : la retenue des agents, année par année, jusqu'en 2025"},
+{"id":"LEGIARTI000052292860","reference":"décret n° 2005-1637 du 26 décembre 2005, article 2 : la retenue des agents depuis 2026"}
 ]
 },
 {
@@ -48436,7 +48439,8 @@ null
 {"id":"JORFTEXT000000787077","reference":"loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement"},
 {"id":"JORFTEXT000047445077","reference":"loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023"},
 {"id":"LEGIARTI000052046924","reference":"loi n° 46-628 du 8 avril 1946, article 47, et décret n° 46-1541 du 22 juin 1946 (statut national), annexe 3"},
-{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 8°"}
+{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 8°"},
+{"id":"LEGIARTI000029924593","reference":"décret n° 2006-110 du 31 janvier 2006, article 1er : la retenue des agents, année par année"}
 ]
 },
 {
@@ -48519,7 +48523,8 @@ null
 "textes":[
 {"id":null,"reference":"loi du 29 juin 1894 sur les caisses de secours et de retraites des ouvriers mineurs"},
 {"id":"JORFTEXT000000867981","reference":"décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines"},
-{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 5°"}
+{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 5°"},
+{"id":"LEGIARTI000037456829","reference":"décret n° 46-2769 du 27 novembre 1946, article 90 : la cotisation d'assurance vieillesse des salariés, 7,85 %"}
 ]
 },
 {
@@ -48589,7 +48594,11 @@ null
 "raison_hors_champ":"",
 "statuts":["personnel_opera"],
 "succede_a":[],
-"textes":[{"id":"LEGIARTI000029135150","reference":"décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra, article 6"},{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 10°"}]
+"textes":[
+{"id":"LEGIARTI000029135150","reference":"décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra, article 6"},
+{"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 10°"},
+{"id":"LEGIARTI000053302488","reference":"décret n° 91-613 du 28 juin 1991, article 6 : la retenue des agents, année par année"}
+]
 },
 {
 "code":"comedie_francaise",
@@ -48610,7 +48619,8 @@ null
 {"id":null,"reference":"décret n° 68-960 du 11 octobre 1968 relatif à la caisse de retraites des personnels de la Comédie-Française"},
 {"id":"LEGIARTI000048031379","reference":"code de la sécurité sociale, R. 711-1 10°"},
 {"id":"LEGIARTI000029134323","reference":"décret n° 68-960, article 51, I, A (âge d'ouverture par génération, rédaction du décret n° 2011-1134)"},
-{"id":"LEGIARTI000029134341","reference":"décret n° 68-960, article 12, V et VI (durée : calendrier de 2008, puis table par génération à compter du 1er juillet 2019)"}
+{"id":"LEGIARTI000029134341","reference":"décret n° 68-960, article 12, V et VI (durée : calendrier de 2008, puis table par génération à compter du 1er juillet 2019)"},
+{"id":"LEGIARTI000053302491","reference":"décret n° 91-613 du 28 juin 1991, article 7 : la retenue des agents, année par année"}
 ]
 },
 {
