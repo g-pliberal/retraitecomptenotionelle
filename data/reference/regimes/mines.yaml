@@ -17,7 +17,9 @@ population: >-
   leurs veuves.
 notes: >-
   Mineurs et assimilés. Fermé aux nouveaux entrants au 1er septembre 2010 ;
-  régime en extinction, gestion transférée à la CDC puis à la CNAV.
+  régime en extinction, dont la Caisse des dépôts gère la vieillesse pour la
+  CANSSM (décret n° 46-2769, article 15, LEGIARTI000041969353), et que la Cnav
+  équilibre depuis le 1er janvier 2025 (L. 134-3, LEGIARTI000051288904).
 hors_repartition: false
 inventaire:
   section: speciaux
@@ -29,6 +31,7 @@ inventaire:
     - {reference: "loi du 29 juin 1894 sur les caisses de secours et de retraites des ouvriers mineurs", id: null}
     - {reference: "décret n° 46-2769 du 27 novembre 1946 portant organisation de la sécurité sociale dans les mines", id: JORFTEXT000000867981, fiche: true}
     - {reference: "code de la sécurité sociale, R. 711-1 5°", id: LEGIARTI000048031379}
+    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 90 : la cotisation d'assurance vieillesse des salariés, 7,85 %", id: LEGIARTI000037456829}
   manque: >-
     La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la
     CARCOM, « caisse de retraites complémentaires des ouvriers mineurs »
@@ -121,13 +124,20 @@ cotisation:
     au: 1974-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
+    notes: >-
+      SIX POUR CENT JUSQU'EN 1983 : « LE TAUX DE LA COTISATION DUE PAR LES MINEURS EN
+      ACTIVITE PASSE DE 6% A 7% » (décret n° 83-1199, JORFTEXT000000690867, notice du
+      Journal officiel ; elle dit modifier un décret du 8 juin 1946, mais c'est l'article 52
+      du décret n° 46-2769 qui porte les 7 % au 1er janvier 1984). Prolongé jusqu'à
+      l'origine : les rédactions d'avant 1984 ne sont pas dans LEGI. La fiche portait
+      8,05 % depuis 1930, sans source.
   - du: 1974-01-01
     au: 1975-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
     notes: >-
       SOIXANTE-QUATORZE FRANCS VINGT-SIX PAR TRIMESTRE. L'article 147, dans
@@ -169,120 +179,135 @@ cotisation:
     au: 1976-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1976-01-01
     au: 1977-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1977-01-01
     au: 1978-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1978-01-01
     au: 1979-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1979-01-01
     au: 1980-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1980-01-01
     au: 1981-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1981-01-01
     au: 1982-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1982-01-01
     au: 1983-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1983-01-01
     au: 1984-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
   - du: 1984-01-01
     au: 1985-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0700
     perimetre_taux: agent_seul
+    notes: >-
+      7 % à compter du 1er janvier 1984 (décret n° 46-2769, article 52,
+      LEGIARTI000006764769). Le taux d'une année est celui du 1er janvier, comme à
+      `fonction_publique_etat`.
   - du: 1985-01-01
     au: 1986-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0700
     perimetre_taux: agent_seul
   - du: 1986-01-01
     au: 1987-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0700
     perimetre_taux: agent_seul
   - du: 1987-01-01
     au: 1988-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0770
     perimetre_taux: agent_seul
+    notes: >-
+      7,7 % à compter du 1er août 1986 (LEGIARTI000006764770).
   - du: 1988-01-01
     au: 1989-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0790
     perimetre_taux: agent_seul
+    notes: >-
+      7,9 % à compter du 1er juillet 1987 (décret n° 87-469, JORFTEXT000000521037, puis
+      n° 88-796, LEGIARTI000006764771).
   - du: 1989-01-01
     au: 1990-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0890
     perimetre_taux: agent_seul
+    notes: >-
+      8,9 % à compter du 1er janvier 1989 (décret n° 88-1233, LEGIARTI000006764772).
   - du: 1990-01-01
     au: 1991-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0890
     perimetre_taux: agent_seul
   - du: 1991-01-01
     au: 1992-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0890
     perimetre_taux: agent_seul
   - du: 1992-01-01
     au: 2001-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
+    notes: >-
+      7,85 % à compter du 1er février 1991 (décret n° 91-159, LEGIARTI000006764773),
+      puis à l'article 90 du même décret (LEGIARTI000006764893, LEGIARTI000037456829), «
+      7,85 % à la charge des salariés ou assimilés », sans marche depuis.
   - du: 2001-01-01
     au: 2013-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
   - du: 2013-01-01
     points_par_trimestre_valide: 1
     assiette: plafonnee
-    taux_cotisation_retraite: 0.0805
+    taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
 servi:
   - du: 1930-01-01
@@ -1084,7 +1109,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "ace632f186b0"}
+  relue: {le: 2026-12-26, regle: "358d658ce0c9"}
   ident: mines
   rang: 280
   famille: special

@@ -30,10 +30,12 @@ inventaire:
     - {reference: "code de la sécurité sociale, R. 711-1 : les régimes spéciaux", id: LEGIARTI000048031379, fiche: true}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077, fiche: true}
     - {reference: "décret n° 2008-637 du 30 juin 2008 portant règlement des retraites du personnel de la Régie autonome des transports parisiens", id: JORFTEXT000019103570, fiche: "décret n° 2008-637 du 30 juin 2008 : le règlement des retraites du personnel"}
+    - {reference: "décret n° 2005-1638 du 26 décembre 2005, article 1er : la retenue des agents, année par année, jusqu'en 2025", id: LEGIARTI000050710633}
+    - {reference: "décret n° 2005-1637 du 26 décembre 2005, article 2 : la retenue des agents depuis 2026", id: LEGIARTI000052292860}
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
 caisse:
-  relue: {le: 2026-12-23, regle: "fd07e28a22ae"}
+  relue: {le: 2026-12-26, regle: "441895557358"}
   ident: ratp
   rang: 255
   famille: special
@@ -252,21 +254,96 @@ liquidation:
       ouvre son droit de 2025 à 2027.
 cotisation:
   - du: 1930-01-01
-    au: 2009-01-01
+    au: 1984-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0600
+    perimetre_taux: agent_seul
+    notes: >-
+      LE TAUX DES AUTRES RÉGIMES, par déduction, jusqu'à la fin de 1991. Le règlement de
+      retraite de la régie n'est ni dans LEGI ni au Journal officiel, et le seul point
+      lu est l'arrivée, « ABAISSEMENT DU TAUX DE COTISATION SALARIALE DES AGENTS DE LA
+      RATP DE 8,9% A 7,85% » (décret n° 91-226, JORFTEXT000000172016). C'est, au
+      centième et au même mois, la marche de la SNCF, de l'énergie, des mines et des
+      théâtres nationaux, dont la fiche reprend toute la suite : 6 %, 7 %, 7,7 %, 7,9 %,
+      8,9 %. Elle portait 7,85 % depuis 1930, sans source.
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0700
+    perimetre_taux: agent_seul
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0770
+    perimetre_taux: agent_seul
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0790
+    perimetre_taux: agent_seul
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0890
+    perimetre_taux: agent_seul
+    notes: >-
+      8,9 % est lu (notice du décret n° 91-226), sa date déduite.
+  - du: 1992-01-01
+    au: 2006-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
-  - du: 2009-01-01
+    notes: >-
+      Décret n° 91-226 du 27 février 1991, article 1er (LEGIARTI000006775746) : « fixé à
+      7,85 p. 100 ». Le taux d'une année est celui du 1er janvier, comme à
+      `fonction_publique_etat`. La remise de 42 F par mois (article 2), née avec la CSG,
+      n'est pas comptée, comme à la fonction publique.
+  - du: 2006-01-01
+    au: 2014-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1200
+    perimetre_taux: agent_seul
+    notes: >-
+      DOUZE POUR CENT DEPUIS 2006, à la création de la caisse autonome : décret n°
+      2005-1638, article 1er (LEGIARTI000006247796), pour les « périodes postérieures au
+      31 décembre 2005 » (article 2, LEGIARTI000006247798). La fiche portait 7,85 %
+      jusqu'en 2008, puis 12,29 % sans marche.
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1220
+    perimetre_taux: agent_seul
+    notes: >-
+      Rédaction du 1er janvier 2014 (LEGIARTI000028435917).
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1230
+    perimetre_taux: agent_seul
+    notes: >-
+      Rédaction du 1er janvier 2015 (LEGIARTI000029924589), jusqu'en 2018.
+  - du: 2016-01-01
     au: 2017-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1229
+    taux_cotisation_retraite: 0.1235
     perimetre_taux: agent_seul
   - du: 2017-01-01
-    au: 2025-01-01
+    au: 2018-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1229
+    taux_cotisation_retraite: 0.1250
     perimetre_taux: agent_seul
-  - du: 2025-01-01
+  - du: 2018-01-01
+    au: 2019-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1229
+    taux_cotisation_retraite: 0.1255
     perimetre_taux: agent_seul
+    notes: >-
+      L'étude d'impact du projet de loi n° 2623 (p. 408) lit le même taux.
+  - du: 2019-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1295
+    perimetre_taux: agent_seul
+    notes: >-
+      « 12,95 % à compter de l'année 2019 » (LEGIARTI000038025946,
+      LEGIARTI000050710633). Depuis 2026, le taux est au décret n° 2005-1637, article 2
+      (LEGIARTI000052292860), inchangé.

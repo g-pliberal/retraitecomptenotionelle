@@ -26,6 +26,7 @@ inventaire:
   textes:
     - {reference: "décret n° 68-382 du 5 avril 1968 portant statut de la caisse de retraites des personnels de l'Opéra, article 6", id: LEGIARTI000029135150, fiche: "décret n° 68-382 du 5 avril 1968, article 6 : les âges d'ouverture du droit"}
     - {reference: "code de la sécurité sociale, R. 711-1 10°", id: LEGIARTI000048031379}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 6 : la retenue des agents, année par année", id: LEGIARTI000053302488}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 68-382, article 18 (LEGIARTI000019138600) : 10 % pour
 # les trois premiers enfants et 5 % par enfant au-delà. La fiche ne la
@@ -229,35 +230,134 @@ liquidation:
       que l'article 14, III, ne porte plus à compter du 1er janvier 2017.
 cotisation:
   - du: 1930-01-01
-    au: 2002-01-01
+    au: 1984-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
-  - du: 2002-01-01
-    au: 2009-01-01
+    notes: >-
+      6 % jusqu'à la fin de 1983 : « LE TAUX DE 6% EST REMPLACE PAR » 7 % (décret n°
+      83-1195, JORFTEXT000000508129, notice du Journal officiel, qui modifie l'article 3
+      du décret n° 68-382). Prolongé avant 1968, que rien de lu ne décrit. La fiche
+      portait 10,85 % depuis 1930, sans source.
+  - du: 1984-01-01
+    au: 1987-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.0700
     perimetre_taux: agent_seul
-  - du: 2009-01-01
+    notes: >-
+      7 % à compter du 1er janvier 1984 (même décret ; décret n° 68-382, article 3,
+      LEGIARTI000006765523). Le taux d'une année est celui du 1er janvier, comme à
+      `fonction_publique_etat`.
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0770
+    perimetre_taux: agent_seul
+    notes: >-
+      7,7 % à compter du 1er août 1986 (décret n° 86-889, JORFTEXT000000332246 ;
+      LEGIARTI000006765524).
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0790
+    perimetre_taux: agent_seul
+    notes: >-
+      7,9 % à compter du 1er juillet 1987 (décret n° 87-471, JORFTEXT000000700925, puis
+      n° 88-790, LEGIARTI000006765525).
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0890
+    perimetre_taux: agent_seul
+    notes: >-
+      8,9 % à compter du 1er janvier 1989 (décret n° 88-1237, JORFTEXT000000512286 ;
+      LEGIARTI000006765526).
+  - du: 1992-01-01
     au: 2014-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
+    notes: >-
+      7,85 % à compter du 1er février 1991 (décret n° 91-159, JORFTEXT000000882246, puis
+      n° 91-613, article 6, LEGIARTI000006775967), jusqu'à la fin de 2013. La remise de
+      42 F par mois, née avec la CSG, n'est pas comptée, comme à la fonction publique.
   - du: 2014-01-01
+    au: 2015-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0800
+    perimetre_taux: agent_seul
+    notes: >-
+      Décret n° 91-613, article 6, rédaction du 1er janvier 2014 (LEGIARTI000028435904).
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0805
+    perimetre_taux: agent_seul
+    notes: >-
+      LES MARCHES DU DÉCRET, de 2015 à 2026 : décret n° 91-613, article 6, rédaction du
+      1er janvier 2015 (LEGIARTI000029924578), que les suivantes gardent
+      (LEGIARTI000053302488) : « l) 11,10 % à compter de l'année 2026 ». L'étude
+      d'impact du projet de loi n° 2623 (p. 408) lit 8,84 % en 2018.
+  - du: 2016-01-01
     au: 2017-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.0810
     perimetre_taux: agent_seul
   - du: 2017-01-01
+    au: 2018-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.0852
+    perimetre_taux: agent_seul
+  - du: 2018-01-01
+    au: 2019-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0884
+    perimetre_taux: agent_seul
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0916
+    perimetre_taux: agent_seul
+  - du: 2020-01-01
+    au: 2021-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0948
+    perimetre_taux: agent_seul
+  - du: 2021-01-01
+    au: 2022-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0975
+    perimetre_taux: agent_seul
+  - du: 2022-01-01
+    au: 2023-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1002
+    perimetre_taux: agent_seul
+  - du: 2023-01-01
+    au: 2024-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1029
+    perimetre_taux: agent_seul
+  - du: 2024-01-01
+    au: 2025-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1056
+    perimetre_taux: agent_seul
+  - du: 2025-01-01
+    au: 2026-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1083
+    perimetre_taux: agent_seul
+  - du: 2026-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1110
     perimetre_taux: agent_seul
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "0bc8524ac6d2"}
+  relue: {le: 2026-12-26, regle: "26284d17e02d"}
   ident: opera_de_paris
   rang: 330
   famille: special

@@ -32,6 +32,7 @@ inventaire:
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023", id: JORFTEXT000047445077, fiche: true}
     - {reference: "loi n° 46-628 du 8 avril 1946, article 47, et décret n° 46-1541 du 22 juin 1946 (statut national), annexe 3", id: LEGIARTI000052046924, fiche: "décret n° 46-1541 du 22 juin 1946, annexe 3 : le statut national, ses pensions"}
     - {reference: "code de la sécurité sociale, R. 711-1 8°", id: LEGIARTI000048031379}
+    - {reference: "décret n° 2006-110 du 31 janvier 2006, article 1er : la retenue des agents, année par année", id: LEGIARTI000029924593}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — statut national, annexe 3, article 21 (LEGIARTI000052046924), et
 # déjà la version de 1946 (LEGIARTI000006632496) : « 10 % pour trois
@@ -271,79 +272,133 @@ cotisation:
   - du: 1946-01-01
     au: 1984-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.06
-    perimetre_taux: agent_seul
-  - du: 1984-01-01
-    au: 1986-01-01
-    assiette: hors_primes
-    taux_cotisation_retraite: 0.07
+    taux_cotisation_retraite: 0.0600
     perimetre_taux: agent_seul
     notes: >-
-      SEPT POUR CENT AU 1ER JANVIER 1984 : le décret n° 84-63 du 27
-      janvier 1984 modifie le paragraphe 2 de l'article 24 du statut, et
-      la notice du Journal officiel en porte le chiffre — « MODIFICATION
-      DE L'ART. 24 PARAG. 2 DU DECRET 461541 DU 22-06-1946 : 7 %.
-      APPLICATION AUX COTISATIONS ASSISES SUR LES REMUNERATIONS VERSEES A
-      COMPTER DU 01-01-1984 » (JORFTEXT000000885345) ; LEGI n'en consolide
-      que la clause d'application (LEGIARTI000006766294). Niveau `moyenne`
-      : une notice, pas un article. Les décrets frères n° 69-265, 70-1015,
-      88-881, 89-33, 90-516 et 90-772 (JORFTEXT000000336368, …850007,
-      …867909, …885248, …159223, …717919) modifient le paragraphe 8 de
-      l'article 23 — la cotisation aux caisses mutuelles complémentaires
-      et d'action sociale, 3,20 à 3,40 % — et non la retraite : rien à
-      couper.
-  - du: 1986-01-01
+      6 % : article 24, paragraphe 2, du statut national du 22 juin 1946, dont LEGI n'a pas
+      la rédaction d'origine ; l'annexe 3 du statut le redit, « soit 6 % des salaires »
+      (LEGIARTI000006632496).
+  - du: 1984-01-01
     au: 1987-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.077
+    taux_cotisation_retraite: 0.0700
     perimetre_taux: agent_seul
     notes: >-
-      Décret n° 86-874 du 29 juillet 1986 (LEGIARTI000006769455) : « le taux défini au paragraphe 2 de l'article 24 du décret du 22 juin 1946 est porté à 7,7 p. 100 » pour les rémunérations versées à compter du 1er août 1986.
-      Âge, durée et taux plein inchangés : statut national de 1946, annexe 3, jusqu'à la réforme de 2008.
+      SEPT POUR CENT AU 1ER JANVIER 1984 : le décret n° 84-63 du 27 janvier 1984 modifie
+      le paragraphe 2 de l'article 24 du statut, et la notice du Journal officiel en
+      porte le chiffre — « MODIFICATION DE L'ART. 24 PARAG. 2 DU DECRET 461541 DU
+      22-06-1946 : 7 %. APPLICATION AUX COTISATIONS ASSISES SUR LES REMUNERATIONS
+      VERSEES A COMPTER DU 01-01-1984 » (JORFTEXT000000885345) ; LEGI n'en consolide que
+      la clause d'application (LEGIARTI000006766294). Niveau `moyenne` : une notice, pas
+      un article. Les décrets frères n° 69-265, 70-1015, 88-881, 89-33, 90-516 et 90-772
+      (JORFTEXT000000336368, …850007, …867909, …885248, …159223, …717919) modifient le
+      paragraphe 8 de l'article 23 — la cotisation aux caisses mutuelles complémentaires
+      et d'action sociale, 3,20 à 3,40 % — et non la retraite : rien à couper. Le taux
+      d'une année est celui du 1er janvier, comme à `fonction_publique_etat`.
   - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0770
+    perimetre_taux: agent_seul
+    notes: >-
+      Décret n° 86-874 du 29 juillet 1986 (LEGIARTI000006769455) : « le taux défini au
+      paragraphe 2 de l'article 24 du décret du 22 juin 1946 est porté à 7,7 p. 100 »
+      pour les rémunérations versées à compter du 1er août 1986. La fiche le comptait
+      dès 1986, comme 7,9 % dès 1987 et 7,85 % dès 1991, un an trop tôt.
+  - du: 1988-01-01
     au: 1989-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.079
+    taux_cotisation_retraite: 0.0790
     perimetre_taux: agent_seul
     notes: >-
-      Décret n° 87-468 du 30 juin 1987 (LEGIARTI000006770396), relèvement temporaire à 7,9 % du 1er juillet 1987 au 30 juin 1988, puis décret n° 88-792 du 22 juin 1988 (LEGIARTI000006773015) : 7,9 % à compter du 1er juillet 1988.
-      Âge, durée et taux plein inchangés : statut national de 1946, annexe 3, jusqu'à la réforme de 2008.
+      Décret n° 87-468 du 30 juin 1987 (LEGIARTI000006770396), relèvement temporaire à
+      7,9 % du 1er juillet 1987 au 30 juin 1988, puis décret n° 88-792 du 22 juin 1988
+      (LEGIARTI000006773015) : 7,9 % à compter du 1er juillet 1988.
   - du: 1989-01-01
-    au: 1991-01-01
+    au: 1992-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.089
+    taux_cotisation_retraite: 0.0890
     perimetre_taux: agent_seul
     notes: >-
-      Décret n° 88-1221 du 30 décembre 1988 (LEGIARTI000006773684) : 8,9 % pour les rémunérations versées à compter du 1er janvier 1989.
-      Âge, durée et taux plein inchangés : statut national de 1946, annexe 3, jusqu'à la réforme de 2008.
-  - du: 1991-01-01
-    au: 2009-01-01
+      Décret n° 88-1221 du 30 décembre 1988 (LEGIARTI000006773684) : 8,9 % pour les
+      rémunérations versées à compter du 1er janvier 1989.
+  - du: 1992-01-01
+    au: 2005-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
     notes: >-
-      Décret n° 91-159 du 12 février 1991, article 6 (LEGIARTI000006775720) : « le taux de la participation du personnel prévue au paragraphe 2 de l'article 24 du statut national […] est fixé à 7,85 p. 100 ». C'est le taux que la fiche portait sur toute la période 1946-2008.
-      Âge, durée et taux plein inchangés : statut national de 1946, annexe 3, jusqu'à la réforme de 2008.
-  - du: 2009-01-01
+      Décret n° 91-159 du 12 février 1991, article 6 (LEGIARTI000006775720) : « le taux
+      de la participation du personnel prévue au paragraphe 2 de l'article 24 du statut
+      national […] est fixé à 7,85 p. 100 », à compter du 1er février 1991.
+  - du: 2005-01-01
+    au: 2007-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1200
+    perimetre_taux: agent_seul
+    notes: >-
+      DOUZE POUR CENT DEPUIS 2005, à la création de la CNIEG :
+      décret n° 2005-278 du 24 mars 2005, article 11, VI (JORFARTI000001870791), « le
+      taux de la cotisation à la charge des salariés est fixé à 12 % », au régime en
+      place depuis le 1er janvier 2005 (loi n° 2004-803, article 16) ; le II du même
+      article 11 régularise « la période comprise entre le 1er janvier 2005 et la date de
+      parution ». La fiche portait
+      7,85 % jusqu'en 2008, puis 12,29 % sans marche.
+  - du: 2007-01-01
+    au: 2014-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1213
+    perimetre_taux: agent_seul
+    notes: >-
+      Décret n° 2006-110 du 31 janvier 2006, article 1er (LEGIARTI000006249133), publié
+      le 5 février 2006.
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1233
+    perimetre_taux: agent_seul
+    notes: >-
+      Rédaction du 1er janvier 2014 (LEGIARTI000028435921).
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1243
+    perimetre_taux: agent_seul
+    notes: >-
+      LES MARCHES DU DÉCRET, de 2015 à 2020 : rédaction du 1er janvier 2015, encore en
+      vigueur (LEGIARTI000029924593).
+  - du: 2016-01-01
     au: 2017-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1229
+    taux_cotisation_retraite: 0.1248
     perimetre_taux: agent_seul
   - du: 2017-01-01
-    au: 2025-01-01
+    au: 2018-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1229
+    taux_cotisation_retraite: 0.1263
     perimetre_taux: agent_seul
-  - du: 2025-01-01
+  - du: 2018-01-01
+    au: 2019-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1229
+    taux_cotisation_retraite: 0.1268
+    perimetre_taux: agent_seul
+    notes: >-
+      L'étude d'impact du projet de loi n° 2623 (p. 408) lit le même taux.
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1273
+    perimetre_taux: agent_seul
+  - du: 2020-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1278
     perimetre_taux: agent_seul
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "5c77747c8f8e"}
+  relue: {le: 2026-12-26, regle: "2f574564de00"}
   ident: cnieg
   rang: 260
   famille: special

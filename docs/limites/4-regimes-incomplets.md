@@ -704,7 +704,7 @@ privé, mais parce qu'on ne le connaît pas.
 **Le repli n'est pas neutre, et il ne l'était pas dans le sens qu'on croyait.**
 Là où la série manquait, le modèle prêtait au régime l'effort d'un salarié du
 privé — de l'ordre de <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total)-->27,98<!--/--> % en 2026. Les taux lus sont tantôt plus élevés (la
-RATP, <!--chiffre:valeur(data/reference/regimes/ratp.yaml:cotisation.du=2025-01-01.taux_cotisation_retraite*100)-->12,29<!--/--> % de retenue et <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?annee=2025&regime=ratp)-->19,13<!--/--> % d'employeur en 2025), tantôt bien
+RATP, <!--chiffre:valeur(data/reference/regimes/ratp.yaml:cotisation.du=2019-01-01.taux_cotisation_retraite*100)-->12,29<!--/--> % de retenue et <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?annee=2025&regime=ratp)-->19,13<!--/--> % d'employeur en 2025), tantôt bien
 plus bas (les mines et leurs <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?annee=2026&regime=mines)-->7,75<!--/--> %, l'Opéra et ses <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?annee=2026&regime=opera_de_paris)-->9,56<!--/--> %). Le repli
 surestimait donc la part patronale des régimes à faible cotisation d'employeur
 et la sous-estimait pour les régimes adossés : ce n'était ni un plancher ni un

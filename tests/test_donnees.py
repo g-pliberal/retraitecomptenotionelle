@@ -3765,6 +3765,20 @@ def test_toute_reforme_est_coupee_absorbee_ou_declaree(catalogue, reformes):
     assert not manques, "\n".join(f"{r} / {c} : {d}" for r, c, d in manques)
 
 
+def test_une_reforme_de_la_cotisation_ne_se_lit_pas_a_la_liquidation(catalogue, reformes):
+    """La SNCF coupe sa liquidation en 2008 et sa cotisation en 1992 puis 2014 :
+    la réforme de 2008 est portée, mais une réforme de la retenue ne le serait pas."""
+    from dataclasses import replace
+
+    from retraite_notionnelle.donnees.regimes import reformes_non_portees
+
+    reforme = replace(next(r for r in reformes if r.code == "regimes_speciaux_2008"),
+                      regimes=("sncf",))
+    assert reformes_non_portees(catalogue, (reforme,)) == []
+    retenue = replace(reforme, parametres=("taux_cotisation_retraite",))
+    assert [code for _, code, _ in reformes_non_portees(catalogue, (retenue,))] == ["sncf"]
+
+
 def test_le_calendrier_des_reformes_est_coherent(catalogue, reformes):
     codes = {r.code for r in catalogue}
     for reforme in reformes:

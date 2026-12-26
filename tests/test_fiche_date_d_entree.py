@@ -19,7 +19,7 @@ indicateurs de cycle de vie comme dans la rémunération de la page (action 138,
 
 Les régimes attendus sont ceux que ces textes gardent ; les montants, ce que le
 compte reçoit, qui suit la clause, et un net posé à la main : la retenue de la
-fiche ``sncf``, 10,85 % du traitement, la CSG, 9,2 % (L. 136-8, I, 1°), et la
+fiche ``sncf``, 10,95 % du traitement en 2026, la CSG, 9,2 % (L. 136-8, I, 1°), et la
 CRDS, 0,5 % (ordonnance n° 96-50, art. 19), sur 98,25 % du salaire
 (L. 136-1-1, III, 1°).
 """
@@ -169,8 +169,10 @@ def test_l_indemnite_journaliere_du_liberal_installe_avant_2019(simulateur):
 
 
 #: Le net de l'agent de la SNCF, à la main : le traitement, moins la retenue
-#: de 10,85 %, la CSG et la CRDS sur 98,25 %.
-NET_SNCF = REVENU * (1.0 - 0.1085 - (0.092 + 0.005) * 0.9825)
+#: de l'année (décret n° 2007-1056, article 2, VI), la CSG et la CRDS sur 98,25 %.
+RETENUE_SNCF = {2019: 0.0906, 2020: 0.0933, 2021: 0.0960, 2022: 0.0987, 2023: 0.1014,
+                2024: 0.1041, 2025: 0.1068, 2026: 0.1095}
+NET_SNCF = REVENU * (1.0 - RETENUE_SNCF[2026] - (0.092 + 0.005) * 0.9825)
 
 
 def test_le_net_de_l_agent_de_la_sncf_entre_avant_2020(simulateur):
@@ -189,8 +191,8 @@ def test_le_net_de_l_agent_de_la_sncf_entre_avant_2020(simulateur):
 
 def test_les_nets_du_cycle_de_vie_gardent_le_regime():
     """L'agent de la SNCF entré en 1996 : de 2020 à 2025, sa paie lui laisse
-    ce qu'elle lui laissait en 2019, aux mêmes taux — sa retenue, la CSG et la
-    CRDS —, et non la paie d'un salarié du privé. Le cycle de vie n'a plus
+    comme en 2019 son traitement moins la retenue de l'année, la CSG et la
+    CRDS, et non la paie d'un salarié du privé. Le cycle de vie n'a plus
     qu'un exemplaire, le portage (``revenusNets``, action 161) : la carrière
     s'y bâtit des mêmes lignes, par le pont du site. Le jour de naissance s'y
     déclare, celui que le vocabulaire présume : une carrière bâtie ligne à
@@ -205,7 +207,8 @@ def test_les_nets_du_cycle_de_vie_gardent_le_regime():
                    for an in range(1996, 2032)]})
     nets = module("cycle-de-vie").revenus_nets(site().contexte.simulateur(), carriere)
     for an in range(2019, 2026):
-        assert nets[an] == pytest.approx(NET_SNCF, abs=0.01), an
+        assert nets[an] == pytest.approx(
+            REVENU * (1.0 - RETENUE_SNCF[an] - (0.092 + 0.005) * 0.9825), abs=0.01), an
 
 
 def test_la_remuneration_de_la_carriere_garde_le_regime(simulateur):

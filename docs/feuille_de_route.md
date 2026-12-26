@@ -8484,14 +8484,14 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 annexes. Liste confrontée à Mistral, Gemini, Grok et ChatGPT, chaque statut au
 tableau « qui cotise où » de l'Union Retraite. Lire `docs/definitions.md` avant
 d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les taux de cotisation
-de 2027, dès parution ; la retenue des agents de cinq régimes
-spéciaux (note de ChatGPT) ; le chômage des maîtres du privé aux
+de 2027, dès parution ; le chômage des maîtres du privé aux
 complémentaires, après 1994 ; la réforme calédonienne, une fois promulguée ; les
 séries des fiches à une seule année ; la pension moyenne ; les règlements du
 port de Strasbourg et des sénateurs, un relevé de points d'un notaire
 d'Alsace-Moselle ; l'année d'appel des artisans d'avant 1973, une fiche de la
 Cnav (note du service national) ; la fiche des cantonniers et deux doctrines
 (note des emplois classés). Notes récentes :
+`193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
 `193/2026-12-26-le-service-national-des-regimes-speciaux.md`,
 `193/2026-12-26-les-taux-de-cotisation-de-2026.md`,
 `193/2026-12-26-l-analyse-de-chatgpt.md`,

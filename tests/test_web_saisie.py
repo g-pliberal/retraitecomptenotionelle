@@ -2207,12 +2207,12 @@ def test_le_revenu_que_la_pension_suppose_se_dit_en_indice():
 # net remonte donc au brut par la fiche de la date d'entrée dans le statut, que
 # la carrière datera : l'ouverture du premier métier qui le porte, ou janvier de
 # la première année du relevé. Celle de l'agent de la SNCF entré avant 2020 (loi
-# du 27 juin 2018) retient 10,85 % du traitement, puis la CSG, 9,2 %
+# du 27 juin 2018) retient 10,95 % du traitement en 2026, puis la CSG, 9,2 %
 # (L. 136-8, I, 1°), et la CRDS, 0,5 % (ordonnance n° 96-50, art. 19), sur
-# 98,25 % (L. 136-1-1, III, 1°) : 2 653,99 € nets par mois font 3 333,33 €
+# 98,25 % (L. 136-1-1, III, 1°) : 2 650,66 € nets par mois font 3 333,33 €
 # bruts, posés à la main. Sans la date, la saisie remontait par la fiche d'un
-# nouvel entrant, celle d'un salarié du privé : 3 352,62 €.
-_PART_NETTE_SNCF = 1.0 - 0.1085 - (0.092 + 0.005) * 0.9825
+# nouvel entrant, celle d'un salarié du privé : 3 376,21 €.
+_PART_NETTE_SNCF = 1.0 - 0.1095 - (0.092 + 0.005) * 0.9825
 _NET_SNCF = f"{40_000.0 * _PART_NETTE_SNCF / 12:.2f}"
 _SNCF = {"naissance": "1975", "statut": "agent_sncf", "debut": "1996-09",
          "unite_revenu": "euros_mois", "montants": "net", "salaire": _NET_SNCF}
@@ -2310,14 +2310,14 @@ def test_un_releve_illisible_se_refuse_aussi_en_net():
 
 def test_la_page_traduit_le_net_par_la_fiche_de_la_date_d_entree():
     """Ce que la page dit du net de l'agent de la SNCF entré en 1996 : le lien
-    vers le brut porte 3 333 € pour 2 654 € nets, celui qui en revient
+    vers le brut porte 3 338 € pour 2 654 € nets, celui qui en revient
     2 654 €, et les repères du champ sont les nets de sa fiche — le SMIC et le
     salaire moyen, moins sa retenue, la CSG et la CRDS."""
     corps = html.unescape(rendre("/simuler", {**_SNCF, "salaire": "2654"})[1])
     lien = re.search(r'<a href="\./#([^"]*)">brut</a>', corps)
     assert lien, "la page ne porte pas de branche « brut »"
     vers_brut = dict(parse_qsl(lien.group(1)))
-    assert vers_brut["salaire"] == "3333"
+    assert vers_brut["salaire"] == "3338"
     retour = html.unescape(rendre("/simuler", vers_brut)[1])
     lien = re.search(r'<a href="\./#([^"]*)">net avant impôt</a>', retour)
     assert lien, "la page ne porte pas de branche « net »"

@@ -31,6 +31,7 @@ inventaire:
     - {reference: "code de la sécurité sociale, R. 711-1 6°", id: LEGIARTI000048031379}
     - {reference: "décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF", id: JORFTEXT000019107455, fiche: true}
     - {reference: "loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020", id: null, fiche: true}
+    - {reference: "décret n° 2007-1056 du 28 juin 2007 relatif aux ressources de la caisse de prévoyance et de retraite du personnel de la SNCF, article 2, VI : la retenue des agents, année par année", id: LEGIARTI000048896711}
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 2008-639, article 16 (LEGIARTI000048240189) : « une
 # majoration de 10 % » pour trois enfants, « 5 % de la pension […]
@@ -273,35 +274,146 @@ liquidation:
       mêmes aux autres (fiche `duree_requise_sncf_ratp`).
 cotisation:
   - du: 1930-01-01
-    au: 2009-01-01
+    au: 1947-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.079
+    taux_cotisation_retraite: 0.0500
     perimetre_taux: agent_seul
-  - du: 2009-01-01
+    notes: >-
+      CINQ POUR CENT jusqu'en 1946 : « une part ouvrière de 5 % » au régime de la loi du
+      21 juillet 1909 (Institut d'histoire sociale des cheminots, cahier n° 42, 2011, p.
+      7), sur un document syndical et non sur la loi. Le même cahier (p. 21) donne 6 %
+      au 1er janvier 1947, son premier point : le jour de la hausse, entre 1911 et 1947,
+      n'est pas lu. La fiche portait 7,9 % de 1930 à 2008, sans source.
+  - du: 1947-01-01
+    au: 1984-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0600
+    perimetre_taux: agent_seul
+    notes: >-
+      6 % du 1er janvier 1947 à la fin de 1983 (même cahier, p. 21, « part ouvrière »).
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0700
+    perimetre_taux: agent_seul
+    notes: >-
+      Décret n° 84-34 du 16 janvier 1984, article 2 (LEGIARTI000006766298) : « 7 p. 100
+      », pour les traitements versés à compter de sa publication, le 17 janvier ; le
+      cahier de l'IHS le date du 1er janvier, que la fiche retient : le texte vise la date
+      du versement, et le traitement de janvier versé en fin de mois y est déjà. Le taux
+      d'une année est sinon celui du 1er janvier, comme à `fonction_publique_etat`.
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0770
+    perimetre_taux: agent_seul
+    notes: >-
+      7,7 % à compter du 1er août 1986 (décret n° 86-872, JORFTEXT000000332013).
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0790
+    perimetre_taux: agent_seul
+    notes: >-
+      7,9 % à compter du 1er juillet 1987 (décret n° 87-461, JORFTEXT000000517045, puis
+      n° 88-768, LEGIARTI000006766299).
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0890
+    perimetre_taux: agent_seul
+    notes: >-
+      8,9 % à compter du 1er janvier 1989 (décret n° 88-1223, JORFTEXT000000867891).
+  - du: 1992-01-01
+    au: 2014-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0785
+    perimetre_taux: agent_seul
+    notes: >-
+      7,85 % à compter du 1er février 1991 (décret n° 91-225, JORFTEXT000000534779, puis
+      n° 91-613, JORFARTI000002339129), encore au décret n° 2007-1056, article 2, VI,
+      jusqu'à la fin de 2013 (LEGIARTI000006778562, LEGIARTI000023733082). La fiche
+      portait 8,92 % de 2009 à 2017. La remise de 42 F par mois, née avec la CSG, n'est
+      pas comptée, comme à la fonction publique.
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0805
+    perimetre_taux: agent_seul
+    notes: >-
+      Décret n° 2007-1056, article 2, VI, rédaction du 1er janvier 2014
+      (LEGIARTI000028435939).
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0815
+    perimetre_taux: agent_seul
+    notes: >-
+      LES MARCHES DU DÉCRET, de 2015 à 2026 : décret n° 2007-1056, article 2, VI,
+      rédaction du 1er janvier 2015 (LEGIARTI000029924620), que toutes les suivantes
+      gardent (LEGIARTI000048896711) : « l) 10,95 % à compter de l'année 2026 ». L'étude
+      d'impact du projet de loi n° 2623 (p. 408) lit 8,79 % en 2018. La fiche portait
+      10,85 % dès 2018.
+  - du: 2016-01-01
     au: 2017-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.0892
+    taux_cotisation_retraite: 0.0820
     perimetre_taux: agent_seul
   - du: 2017-01-01
     au: 2018-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.0892
+    taux_cotisation_retraite: 0.0852
     perimetre_taux: agent_seul
   - du: 2018-01-01
+    au: 2019-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0879
+    perimetre_taux: agent_seul
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0906
+    perimetre_taux: agent_seul
+  - du: 2020-01-01
+    au: 2021-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0933
+    perimetre_taux: agent_seul
+  - du: 2021-01-01
+    au: 2022-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0960
+    perimetre_taux: agent_seul
+  - du: 2022-01-01
+    au: 2023-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0987
+    perimetre_taux: agent_seul
+  - du: 2023-01-01
+    au: 2024-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1014
+    perimetre_taux: agent_seul
+  - du: 2024-01-01
     au: 2025-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.1041
     perimetre_taux: agent_seul
   - du: 2025-01-01
+    au: 2026-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.1068
+    perimetre_taux: agent_seul
+  - du: 2026-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1095
     perimetre_taux: agent_seul
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "8d9936e1b589"}
+  relue: {le: 2026-12-26, regle: "c8c6c8f09256"}
   ident: sncf
   rang: 250
   famille: special

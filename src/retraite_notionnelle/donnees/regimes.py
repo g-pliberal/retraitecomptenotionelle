@@ -3614,7 +3614,8 @@ def reformes_non_portees(catalogue: "CatalogueRegimes",
     """Les couples (réforme, régime) que la fiche ne porte ni ne déclare.
 
     Une réforme est PORTÉE par une fiche si une ligne de cotisation commence
-    l'année d'effet à ``tolerance`` près, ou si une ligne de liquidation en
+    l'année d'effet à ``tolerance`` près — ou une ligne de liquidation, quand
+    la réforme ne touche pas la cotisation —, ou si une ligne de liquidation en
     vigueur cette année-là lève un des drapeaux qui l'absorbent, ou si le
     régime est déclaré dans ``non_appliquee`` avec sa raison. Un régime
     qu'aucune ligne de cotisation ne couvre à la date — pas encore créé, déjà
@@ -3632,7 +3633,10 @@ def reformes_non_portees(catalogue: "CatalogueRegimes",
             actives = tranches_de_l_annee(regime.cotisation, reforme.annee)
             if not actives:
                 continue
-            coupee = any(abs(l["du"] - reforme.annee) <= tolerance for l in regime.cotisation)
+            coupures = [l["du"] for l in regime.cotisation]
+            if "taux_cotisation_retraite" not in reforme.parametres:
+                coupures += [int(l["du"][:4]) for l in regime.liquidation]
+            coupee = any(abs(annee - reforme.annee) <= tolerance for annee in coupures)
             if coupee:
                 continue
             debut, fin = f"{reforme.annee:04d}-01-01", f"{reforme.annee + 1:04d}-01-01"
