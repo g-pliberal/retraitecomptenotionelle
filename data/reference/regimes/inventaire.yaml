@@ -3853,12 +3853,14 @@ inventaire:
         \ SUDAC » et carte des mandats de février 2026 (allocations égales à la différence\
         \ entre la pension statutaire et les pensions du régime général et des complémentaires),\
         \ hors JORF", id: null}
+    - {reference: "Tristan de la Broise, « Histoire de la SUDAC », novembre 1996, p.\
+        \ 148 à 150 (la charge des pensions transférée à la municipalité, avenant voté\
+        \ par le conseil municipal le 18 novembre 1985), hors JORF", id: null}
     raison_hors_champ: >-
       Un avantage d'entreprise, non un régime légal : la pension statutaire d'un concessionnaire
       de la Ville de Paris, réduite à un complément différentiel au-dessus du régime
-      général et des complémentaires, que la Caisse des dépôts verse aux anciens agents
-      ; la page du fonds ne publie ni le nombre de bénéficiaires ni le financement.
-      Les droits de base sont ceux du régime général.
+      général et des complémentaires, que la Caisse des dépôts verse aux anciens agents,
+      à la charge de la Ville. Les droits de base sont ceux du régime général.
 
   - code: crcgmf
     nom: >-

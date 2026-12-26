@@ -60,13 +60,21 @@ caisse:
     Allocation = un pourcentage de l'indemnité, fixé par la loi selon l'année
     de radiation, pour un temps ; depuis 2016, un complément individuel.
   argent: >-
-    Un fonds de gestion créé en 1998, que la Caisse des dépôts tient.
+    Un fonds que tient la Caisse des dépôts : une retenue de 24,6 % sur
+    l'indemnité spéciale de qualification des contrôleurs en activité, et une
+    part du budget de l'aviation civile. En 2025, 17,7 millions d'euros de
+    retenues et rien de ce budget, pour environ 25,9 millions versés.
+  reserves: >-
+    41,2 millions d'euros fin 2024, contre 54,1 fin 2020 ; sans l'aviation
+    civile, elles seraient épuisées en 2032 (Cour des comptes, avril 2026).
   effectifs_manquent: >-
-    Source cherchée : les allocataires du fonds, que la Caisse des dépôts
-    nomme dans sa carte des régimes sans les compter.
+    Source cherchée : le nombre d'allocataires, au rapport annuel de la Caisse
+    des dépôts sur le fonds. En 2024, 3 996 contrôleurs étaient en activité,
+    selon le Sénat.
   decide: Le Parlement, par la loi de 1989 sur le corps, et le gouvernement, par décret.
   fait: >-
-    Une prestation temporaire, qui s'ajoute à la pension sans en être une.
+    Une prestation temporaire, qui s'ajoute à la pension sans en être une ; la
+    Cour des comptes juge son fonds « financièrement insoutenable ».
   simulateur: >-
     Il donne l'allocation période par période, à côté de la pension civile.
     Manque le complément individuel de 2016.

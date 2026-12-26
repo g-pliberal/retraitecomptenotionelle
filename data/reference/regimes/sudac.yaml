@@ -9,9 +9,10 @@ notes: >-
   Anciens agents de la Société urbaine de distribution d'air comprimé,
   concessionnaire de la Ville de Paris pour le réseau d'air comprimé : leur
   pension statutaire est devenue une allocation différentielle, que la Caisse
-  des dépôts verse pour le compte de la société et qui diminue à mesure que
-  l'agent perçoit ses pensions du régime général et des complémentaires («
-  CNP-ARRCO-CRICA », selon la page du fonds).
+  des dépôts verse et qui diminue à mesure que l'agent perçoit ses pensions du
+  régime général et des complémentaires (« CNP-ARRCO-CRICA », selon la page du
+  fonds). La Ville en a la charge depuis l'avenant à la concession que son
+  conseil a voté le 18 novembre 1985 ; la concession a pris fin le 30 juin 1994.
 creation: null
 fermeture: null
 extinction: null
@@ -27,15 +28,15 @@ inventaire:
   textes:
     - {reference: "arrêté du 13 novembre 2003 portant délégation de signature à la Caisse des dépôts (« complément de pension de la Société urbaine de distribution d'air comprimé (SUDAC) » parmi les caisses et fonds gérés)", id: JORFARTI000001092999, fiche: "arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension"}
     - {reference: "Caisse des dépôts, pages « Pension et complément de pension de la SUDAC » et carte des mandats de février 2026 (allocations égales à la différence entre la pension statutaire et les pensions du régime général et des complémentaires), hors JORF", id: null}
+    - {reference: "Tristan de la Broise, « Histoire de la SUDAC », novembre 1996, p. 148 à 150 (la charge des pensions transférée à la municipalité, avenant voté par le conseil municipal le 18 novembre 1985), hors JORF", id: null}
   raison_hors_champ: >-
     Un avantage d'entreprise, non un régime légal : la pension statutaire
     d'un concessionnaire de la Ville de Paris, réduite à un complément
     différentiel au-dessus du régime général et des complémentaires, que
-    la Caisse des dépôts verse aux anciens agents ; la page du fonds ne
-    publie ni le nombre de bénéficiaires ni le financement. Les droits de
-    base sont ceux du régime général.
+    la Caisse des dépôts verse aux anciens agents, à la charge de la Ville.
+    Les droits de base sont ceux du régime général.
 caisse:
-  relue: {le: 2026-12-23, regle: "6c6cd1db5922"}
+  relue: {le: 2026-12-26, regle: "6cdb750c4229"}
   ident: sudac
   rang: 487
   famille: special
@@ -48,10 +49,12 @@ caisse:
   calcul: >-
     Allocation = pension statutaire − pensions du régime général et des
     complémentaires ; elle baisse quand celles-ci montent.
-  argent: La société, pour le compte de laquelle la Caisse des dépôts verse.
+  argent: >-
+    La Ville de Paris, qui avait concédé le réseau à la société : un avenant de
+    1985 a mis ces pensions à sa charge.
   effectifs_manquent: >-
-    Source cherchée : les allocataires, que la Caisse des dépôts gère sans
-    les compter dans son rapport annuel.
+    Source cherchée : le nombre d'allocataires, au rapport annuel de la Caisse
+    des dépôts sur ce fonds.
   decide: Le statut de la société ; la Caisse des dépôts paie par délégation.
   fait: Une pension d'entreprise qui s'efface devant celles de droit commun.
   simulateur: >-

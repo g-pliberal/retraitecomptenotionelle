@@ -1728,7 +1728,21 @@ def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
     assert "aucun cotisant" in cultes and "1 144" in cultes
     # Le RETREP avec l'ATCA : « environ 13 400 retraités » en 2010 (compte
     # général de l'État de 2010, p. 187 du PDF).
-    assert "13 400" in _une_ligne(_fiche(corps, "retrep"))
+    retrep = _une_ligne(_fiche(corps, "retrep"))
+    assert "13 400" in retrep
+    # « Le montant de la cotisation au régime temporaire de retraite […]
+    # s'élève à 114,5 M€ » (projet annuel de performances pour 2027, p. 192).
+    assert "114,5 millions d'euros" in retrep
+    # Le fonds des contrôleurs aériens, à la note de la Cour des comptes sur
+    # l'exécution de 2025 (avril 2026, p. 44 à 46) : prélèvement de 24,6 %,
+    # 17,69 M€ en 2025, sans contribution de l'aviation civile, pour 25,9 M€ de
+    # prestations ; 41,2 M€ de capitaux fin 2024 et 54,1 fin 2020 ; les réserves
+    # épuisées en 2032. Le Sénat compte 3 996 contrôleurs en 2024 (note de
+    # présentation du PLF 2027, transports, p. 77).
+    atc = _une_ligne(_fiche(corps, "atc_icna"))
+    for attendu in ("24,6 %", "17,7 millions", "25,9 millions", "41,2 millions",
+                    "54,1", "2032", "3 996 contrôleurs"):
+        assert attendu in atc, attendu
     autres = _autres(corps)
     for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, *comptes):
         assert f'data-regime="{ident}"' not in autres, ident
@@ -1918,6 +1932,14 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     canssm = net(_fiche(corps, "canssm_personnel"))
     assert "72 cotisants, 568 pensions observées en 2021" in canssm
     assert "cotisant pour 7,9 pensions" in canssm and "Caisse des dépôts" in canssm
+    # Le COR (fiche sur le régime des mines, juillet 2024, p. 1) : « 580
+    # retraités à fin 2023 et versant 8 M€ de prestations en 2023 ».
+    assert "8 millions d'euros" in canssm and "580 retraités" in canssm
+    # Les pensions de la SUDAC sont à la charge de la Ville de Paris, non de la
+    # société : l'avenant voté le 18 novembre 1985 les lui transfère (T. de la
+    # Broise, « Histoire de la SUDAC », 1996, p. 149 et 150).
+    sudac = net(_fiche(corps, "sudac"))
+    assert "La Ville de Paris" in sudac and "1985" in sudac
     # Les caisses des assemblées, fin 2025, chacune pour elle.
     for ident, attendus in {
             "deputes": ("1 926 pensionnés observés en 2025", "577 députés"),

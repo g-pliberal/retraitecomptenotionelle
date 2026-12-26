@@ -1340,6 +1340,79 @@ institutions:
           Aucun rapport en ligne après 2021. Voulu pour la page des caisses le
           8 décembre 2026 (action 193).
 
+      - id: cour_comptes_execution_bacea_2025
+        titre: >-
+          Cour des comptes, analyse de l'exécution budgétaire de 2025, budget
+          annexe « Contrôle et exploitation aériens » (avril 2026) : le fonds de
+          l'allocation temporaire des contrôleurs aériens
+        url: https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Controle-exploitation-aeriens.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/atc_icna.yaml
+        note: >-
+          P. 44 à 46, lues le 26 décembre 2026 (action 193) : prélèvement de
+          24,6 % sur l'indemnité spéciale de qualification ; 17,69 M€ en 2025,
+          sans contribution de l'aviation civile, une première depuis 2011 ;
+          25,9 M€ de prestations, une estimation ; capitaux propres de 54,1 M€
+          fin 2020 et 41,2 fin 2024, épuisés en 2032 sans contribution. Aucun
+          nombre d'allocataires.
+
+      - id: senat_note_transports_plf_2027
+        titre: >-
+          Sénat, commission des finances, note de présentation des crédits des
+          transports, projet de loi de finances pour 2027 : les effectifs des
+          contrôleurs aériens, 2018 à 2027
+        url: https://www.senat.fr/fileadmin/cru-1794931274/Commissions/Finances/2026-2027/PLF_2027/NP/NP_Transports_PLF_2027.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/atc_icna.yaml
+        note: >-
+          P. 77, un graphique lu sur l'image le 26 décembre 2026 (action 193) :
+          3 996 en 2024, 4 100 en 2025, 4 349 prévus en 2027. Tous paient le
+          prélèvement qui alimente le fonds.
+
+      - id: cor_fiche_mines_2024
+        titre: >-
+          COR, « Le régime des Mines », juillet 2024 : le régime des
+          statutaires de la CANSSM en 2022 et 2023
+        url: https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_CANSSM%20%28MINES%29_vf.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/canssm_personnel.yaml
+        note: >-
+          P. 1 : « 72 cotisants à fin 2022, 580 retraités à fin 2023 et versant
+          8 M€ de prestations en 2023 ». Le rapport de la Caisse des dépôts
+          compte déjà 72 cotisants fin 2021 : l'année reste à relire à ses
+          rapports suivants. Lu le 26 décembre 2026 (action 193).
+
+      - id: pap_2027_enseignement_scolaire
+        titre: >-
+          Projet annuel de performances de la mission « Enseignement scolaire »,
+          annexe au projet de loi de finances pour 2027 : le RETREP
+        url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128234/file/PAP%202027%20-%20Enseignement%20scolaire.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/retrep.yaml
+        note: >-
+          P. 192 : cotisation au RETREP, 114,5 M€ ; p. 215 : 670 781 € de frais de
+          gestion à l'APC, avec ceux du régime des maîtres titularisés. Aucun
+          nombre de bénéficiaires, ni aux projets pour 2024 à 2026. Lu le
+          26 décembre 2026 (action 193).
+
+      - id: histoire_sudac_1996
+        titre: >-
+          Tristan de la Broise, « Histoire de la SUDAC », novembre 1996 : qui
+          paie les pensions des anciens agents
+        url: http://tristandelabroise.free.fr/IMG/pdf/histoire-de-la-sudac.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/sudac.yaml
+        note: >-
+          P. 148 à 150 : « la charge des pensions serait transférée à la
+          municipalité », ce que la Ville admet ; avenant voté le 18 novembre
+          1985 ; concession résiliée au 30 juin 1994. Lu le 26 décembre 2026
+          (action 193) ; à confirmer au rapport de la Caisse des dépôts.
+
       - id: comptes_assemblees_2025
         titre: >-
           Rapports sur les comptes de 2025 de l'Assemblée nationale et du
