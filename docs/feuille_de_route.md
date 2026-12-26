@@ -8335,9 +8335,10 @@ c'est lui qu'on vise ! »
    graphiques, image d'aperçu — fait ;
 2. le texte pour l'électeur : ce que chaque page dit d'abord, en phrases
    courtes, le détail replié derrière ;
-3. au mainteneur de la copie du parti : retirer `plf-theme.css`, qui
-   imposerait un thème sombre à la page claire
-   (`docs/integration-partiliberalfrancais.md`, « Le contrat visuel »).
+3. au mainteneur de la copie du parti : recopier le dépôt entier — au
+   26 décembre 2026, la copie n'a ni les pages ni les polices, et le simulateur
+   n'y répond pas —, puis retirer `plf-theme.css`, qui imposerait un thème
+   sombre à la page claire (`docs/integration-partiliberalfrancais.md`).
 
 **La suite, le 9 novembre 2026.** Le propriétaire : « J'aimerais que le site
 reprenne encore plus l'aspect de mon autre site. » La charte en avait pris

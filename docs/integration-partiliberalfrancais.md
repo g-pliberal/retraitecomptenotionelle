@@ -7,6 +7,26 @@ intégration qui suffise. Tout ce qui décrit le site parent y est daté : ce si
 évolue sans que ce dépôt le sache, et rien ici ne doit être lu comme une
 promesse sur son état futur.
 
+## Ce qui a été observé le 26 décembre 2026 : la copie est incomplète
+
+Lu dans le navigateur et par requête directe ; à revérifier avant de s'y fier.
+
+La copie en ligne, que le serveur date du 18 décembre 2026, n'a que
+`index.html`, la feuille, les scripts et les données de `moteur/`. L'accueil
+s'ouvre, mais **toutes les pages où il mène répondent « Page introuvable »**,
+le simulateur compris : aucun de leurs dossiers n'a été copié. Les anciennes
+adresses n'y échappent pas, puisque `/retraite/#/simuler` renvoie à
+`/retraite/simuler/`. Manquent aussi `sitemap.xml`, les polices
+(`moteur/polices/`), le logo (`moteur/logo-plf.svg`) et l'image des partages
+(`moteur/apercu.png`).
+
+Le remède : recopier `index.html`, `sitemap.xml`, les neuf dossiers de pages
+nommés plus bas et tout `moteur/`, ou bien le dépôt entier, sans trier les
+fichiers ; puis dérouler la liste de vérification, à la fin de ce document.
+
+L'onglet « Retraites notionnelles » du site est toujours masqué : on n'arrive
+ici que par un lien direct, un partage ou un moteur de recherche.
+
 ## Ce qui a changé le 26 octobre 2026 : une adresse par page
 
 Chaque page du simulateur a désormais son adresse, un dossier de son nom :
@@ -20,9 +40,10 @@ Pour l'hôte, six choses :
    et remplace l'adresse par `/retraite/simuler/` ; les liens publiés, les
    marque-pages et les partages mènent où ils menaient.
 2. **La copie doit contenir les dossiers des pages** : `simuler/`, `cout/`,
-   `risque/`, `partager/`, `saviez-vous/`, `cas-types/`, `avantages/` et
-   `methode/`, chacun avec son `index.html`, en plus de `index.html`, de
-   `sitemap.xml` et de `moteur/`. « Recopier le dépôt tel quel » les emporte.
+   `risque/`, `partager/`, `saviez-vous/`, `regimes/`, `cas-types/`,
+   `avantages/` et `methode/`, chacun avec son `index.html`, en plus de
+   `index.html`, de `sitemap.xml` et de `moteur/`, ses polices, son logo et son
+   image compris. « Recopier le dépôt tel quel » les emporte.
    Sans eux, `/retraite/cout/` répond 404 — et c'est l'adresse que le
    simulateur écrit dans ses liens.
 3. **Aucune règle de serveur n'est requise** : un dossier qui porte son
@@ -49,7 +70,7 @@ Pour l'hôte, six choses :
    `<link rel="canonical" href="https://partiliberalfrancais.fr/retraite/cout/">`
    (et ainsi de suite pour chacune) : le site sur GitHub Pages, qui porte les
    mêmes fichiers, ne fait pas concurrence à la copie. `sitemap.xml`, à la
-   racine de la copie, liste les neuf adresses. Pour qu'un moteur le lise,
+   racine de la copie, liste toutes les adresses. Pour qu'un moteur le lise,
    l'hôte peut le déclarer dans le `robots.txt` de son site
    (`Sitemap: https://partiliberalfrancais.fr/retraite/sitemap.xml`) ou dans la
    console de ce moteur : cela ne dépend que de lui, et se règle avec lui à la
@@ -110,7 +131,7 @@ serveur.
 | `/retraite/simuler/` | Le formulaire de simulation, vide de tout résultat. |
 | `/retraite/simuler/#…` | Une simulation, tous paramètres derrière le `#` : elle se partage, se cite, se recharge. Exemple : `/retraite/simuler/#naissance=1965-03-01&sexe=H&statut=salarie_prive_non_cadre&debut=1985-09-01&liquidation=2029-03-01`. |
 | `/retraite/cout/`, `risque/`, `partager/`, `saviez-vous/` | Les pages de l'électeur : le coût, pourquoi changer, les chiffres à partager, les règles du système actuel. |
-| `/retraite/cas-types/`, `avantages/`, `methode/` | Les pages qui prouvent : les carrières types, les droits non cotisés, la méthode et les sources. |
+| `/retraite/regimes/`, `cas-types/`, `avantages/`, `methode/` | Les pages qui prouvent : les régimes et leurs caisses, les carrières types, les droits non cotisés, la méthode et les sources. |
 | `/retraite/cout/#indexation=prix` | Une page sous d'autres réglages : les réglages du lecteur sont derrière le `#`, comme sa carrière. |
 | `/retraite/methode/#sources` | Une section d'une page : un mot sans `=` derrière le `#`. |
 
@@ -261,7 +282,7 @@ de copier une version taguée ou un commit précis de `main`, et de noter lequel
 
 **Depuis le 26 octobre 2026, les deux retouches de l'hôte ne tiennent plus
 seules.** `plf-theme.css` et le bandeau `plf-back-link`, insérés dans
-`index.html`, ne couvriraient que l'accueil ; les refaire dans les neuf pages,
+`index.html`, ne couvriraient que l'accueil ; les refaire dans chaque page,
 à chaque copie, serait un coût sans objet puisque ni l'une ni l'autre n'est
 nécessaire (voir ci-dessus). Les abandonner est la suite logique de la
 recommandation du 17 septembre.
@@ -376,9 +397,9 @@ Ce que l'hôte n'a **pas** besoin de connaître, et ne doit pas citer :
    « précédent » du navigateur revient au formulaire.
 4. Chaque dossier de page est dans la copie : `/retraite/cout/`,
    `/retraite/risque/`, `/retraite/partager/`, `/retraite/saviez-vous/`,
-   `/retraite/cas-types/`, `/retraite/avantages/` et `/retraite/methode/`
-   s'ouvrent, chacune avec son titre dans l'onglet ; `/retraite/cout` sans
-   barre redirige vers `/retraite/cout/`.
+   `/retraite/regimes/`, `/retraite/cas-types/`, `/retraite/avantages/` et
+   `/retraite/methode/` s'ouvrent, chacune avec son titre dans l'onglet ;
+   `/retraite/cout` sans barre redirige vers `/retraite/cout/`.
 5. Une ancienne adresse, `/retraite/#/simuler`, mène à
    `/retraite/simuler/` sans que « précédent » ne ramène à elle.
 6. Sur un téléphone (ou une fenêtre de 390 px) : pas de défilement

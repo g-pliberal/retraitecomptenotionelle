@@ -1,6 +1,6 @@
 """Chaque page du site est un fichier tout fait, à son adresse (action 174).
 
-L'accueil est ``index.html``, à la racine ; les huit autres pages ont chacune un
+L'accueil est ``index.html``, à la racine ; les neuf autres pages ont chacune un
 dossier — ``cout/``, ``simuler/``… — qui porte son ``index.html``. Un serveur
 envoie à ``…/cout/`` le fichier de ce dossier : c'est ce qui donne à chaque page
 son adresse, son titre, sa description, et son contenu avant qu'aucun script
@@ -312,6 +312,22 @@ def test_le_plan_du_site_liste_les_neuf_pages_a_l_adresse_canonique():
         f"https://partiliberalfrancais.fr/retraite/{d}/" for d in DOSSIERS]
     assert adresses == attendues
     assert plan.startswith('<?xml version="1.0" encoding="UTF-8"?>')
+
+
+def test_la_remise_a_l_hote_nomme_chaque_dossier_de_page():
+    """La copie du parti se refait à la main, d'après cette remise. Le
+    26 décembre 2026, tous ses dossiers de page manquaient, et la remise elle-même
+    oubliait le dernier venu, ``regimes/`` : ni dans ce qu'il faut copier, ni dans
+    les adresses, ni dans ce qu'il faut ouvrir pour vérifier."""
+    remise = _page("docs/integration-partiliberalfrancais.md")
+    for debut, fin in (
+            ("**La copie doit contenir les dossiers des pages**", "\n3. "),
+            ("## Les adresses stables", "\n### "),
+            ("## Liste de vérification après une mise à jour de la copie", "\n5. ")):
+        assert remise.count(debut) == 1, debut
+        passage = remise.split(debut)[1].split(fin)[0]
+        oublies = [d for d in DOSSIERS if not re.search(rf"[`/]{d}/`", passage)]
+        assert not oublies, f"« {debut} » ne nomme pas {oublies}"
 
 
 def test_les_pages_toutes_faites_se_fabriquent_et_ne_se_fusionnent_pas():

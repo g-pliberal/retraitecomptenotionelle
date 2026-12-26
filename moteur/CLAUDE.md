@@ -28,7 +28,7 @@ comme les types que le pont échange.
   (`#/cout?indexation=prix`) comprise, et écrit la nouvelle ; le gabarit écrit
   chaque lien relatif à la page rendue (`lien`, `route`, `versLaPage`), et le
   routeur redirige les anciennes adresses.
-- **Les neuf pages sont écrites toutes faites, et fabriquées** : aucune ne se
+- **Les dix pages sont écrites toutes faites, et fabriquées** : aucune ne se
   retouche. `scripts/construire_pages.py` met dans la coquille
   `moteur/page.html` le rendu de chaque page pour ses réglages par défaut — le
   titre, la description, l'adresse canonique de la copie du parti, le corps, le
@@ -105,7 +105,7 @@ comme les types que le pont échange.
   le texte — la largeur de la colonne, sa marge, le retrait d'une carte de
   figure — se compte en `--point`. Une carte à publier garde ses polices et
   son espacement, un tracé son espacement. `tests/test_ecrans.py` joue le
-  panneau sur les neuf pages, réglé au plus fort.
+  panneau sur les dix pages, réglé au plus fort.
 - **L'outillage d'audit d'interface** (Impeccable, Web Interface Guidelines,
   Playwright CLI) : `.claude/skills/`, mis en place par
   `scripts/setup_ui_tools.sh` ; les notes Lighthouse des dix routes, par
@@ -121,7 +121,7 @@ comme les types que le pont échange.
   page figée au catalogue `data/reference/site/affirmations.yaml`, avec son
   contrôle ; `python scripts/construire_temoins.py`, puis
   `python scripts/resumer_temoins.py` ; `python scripts/construire_pages.py`,
-  qui refait les neuf pages (`regenerer.py` aussi, `tests/test_pages_en_dossier.py`
+  qui refait les dix pages (`regenerer.py` aussi, `tests/test_pages_en_dossier.py`
   les juge périmées) ; `python -m pytest -m site`, qui joue aussi le site dans
   le navigateur.
 - **Une retouche de `moteur/style.css` ou d'un dessin du gabarit** : d'abord

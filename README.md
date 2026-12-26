@@ -291,7 +291,7 @@ python -m http.server 8000        # puis http://127.0.0.1:8000
 
 ## En Python, hors du site
 
-Le site expose le modèle en neuf pages. Pour l'interroger autrement — un
+Le site expose le modèle en dix pages. Pour l'interroger autrement — un
 calcul par lots, une variante de paramètres, un chiffre à vérifier à la main —
 le modèle s'appelle aussi en Python : le coût s'y calcule, et le moteur d'une
 carrière y garde un jumeau, tenu au bit près sur celui du site, qui fait foi.
@@ -1374,7 +1374,7 @@ src/retraite_notionnelle/
                                 pages et ses modules, pour les tests et la prose
 
 index.html                      l'accueil du site, écrit tout fait par scripts/construire_pages.py
-simuler/ cout/ risque/ ...      les huit autres pages, chacune son index.html, faite de même
+simuler/ cout/ risque/ ...      les neuf autres pages, chacune son index.html, faite de même
 sitemap.xml                     le plan du site, que lisent les moteurs de recherche
 .nojekyll                       servir les fichiers sans transformation
 moteur/                         ce que le navigateur charge, et rien d'autre

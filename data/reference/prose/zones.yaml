@@ -450,8 +450,9 @@ fichiers:
   docs/integration-partiliberalfrancais.md:
     defaut: etat
     sections:
-      # Un relevé daté, pris dans le navigateur et par requête directe, que la
-      # section elle-même donne « à revérifier avant de s'y fier ».
+      # Deux relevés datés, pris dans le navigateur et par requête directe, que
+      # la section elle-même donne « à revérifier avant de s'y fier ».
+      "Ce qui a été observé le 26 décembre 2026 : la copie est incomplète": recit
       Ce qui a été observé le 17 septembre 2026: recit
   # Un parcours de présentation. Ses chiffres ne sont plus ceux d'une matinée
   # : `tests/test_parcours.py` rejoue ses adresses, rend ses pages, et refuse
