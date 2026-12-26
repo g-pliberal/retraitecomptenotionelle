@@ -1,0 +1,192 @@
+schema_version: 1
+id: abattement_nrco
+intitule: >-
+  Décote de la retraite complémentaire des commerçants (NRCO) liquidée avant le taux plein,
+  jusqu'au 31 décembre 2012 : un coefficient par nombre de trimestres manquants, de 0,9905 à
+  un trimestre à 0,8362 à vingt (annexe I du règlement, mise à jour par l'arrêté du 2 avril
+  2009), sur le plus petit des deux décomptes, durée et âge ; depuis la fusion du 1er janvier
+  2013, la table du RCI, 22 % à vingt trimestres.
+domaine: points
+regimes: [nric]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la durée d'assurance de l'assuré, tous régimes de base, et sa durée requise
+- son âge à la date d'effet, et l'âge du taux plein de sa génération
+- liquidation.date_effet, qui choisit la version
+ecrit:
+- le coefficient des points du NRCO, que la formule de la pension affiche
+dates_qui_decident:
+- liquidation.date_effet
+effet: >-
+  Les commerçants partis avant le taux plein de 2004 à 2012. Jusqu'au 26 décembre 2026, le
+  modèle leur servait la table du RCI, qui n'existe que depuis 2013 (et, en 2004, la décote
+  du régime de base) : 0,78 au lieu de 0,8362 à vingt trimestres manquants, 0,88 au lieu de
+  0,8951 à douze, 0,90 au lieu de 0,9112 à dix. De 2009 à 2012, leur complémentaire était
+  trop basse de 7 % à vingt trimestres. En 2004, année supposée, le coefficient passe de
+  0,525 à 0,8362 au né en 1944 parti à soixante ans, et l'inapte n'a plus de décote. Rien ne change pour les départs depuis 2013.
+approximations:
+- ecart: >-
+    avant le 30 mai 2009, la table est SUPPOSÉE : l'arrêté du 2 avril 2009 « met à jour » une
+    annexe I qui existait donc avant lui, dans le règlement approuvé par l'arrêté du 17
+    décembre 2004, « annexé » sans être publié au Journal officiel, et qu'aucune source
+    trouvée ne donne. Le modèle y sert la table de 2009, la seule du régime qui soit lue. Un
+    indice la dit trop douce pour ces années : le régime jumeau des artisans, dont la table a
+    été « mise à jour » le même mois, retenait encore 12,25 % au né en 1949 parti en 2009
+    (circulaire RSI n° 2008/059), soit sept trimestres à 1,75 %, la décote du régime de base
+    pour cette génération. Rien ne dit si les commerçants avaient la même règle
+  effet: >-
+    les seuls commerçants partis avant le taux plein du 1er janvier 2004 au 1er mai 2009, dont la
+    complémentaire est peut-être servie trop haute : à sept trimestres, 0,9362, contre 0,8775
+    si la décote du régime de base s'appliquait au né en 1949
+- ecart: >-
+    deux points sont DÉDUITS, faute du règlement du NRCO, dont l'article 4 n'est pas publié :
+    le plus petit des deux décomptes, durée et âge ; et l'absence de décote pour qui a le
+    taux plein de sa retraite de base (durée, inaptitude, carrière longue, handicap). L'arrêté
+    de 2009 ne parle que de « l'abattement pratiqué en vertu du b du II de l'article 4 ». Le
+    règlement du RCI, qui lui succède, exonère au taux plein de la base, et fait dépendre
+    l'abattement du nombre de trimestres « et de l'âge atteint » (article 12)
+  effet: >-
+    les commerçants que l'ancien règlement aurait comptés autrement ; rien ne le laisse penser
+exemples: []
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    L'annexe I du règlement du NRCO d'avant le 30 mai 2009 (arrêté du 17 décembre 2004,
+    JORFTEXT000000810229). Son article 1er renvoie, par « (1) », à une note que l'index n'a
+    pas : la lire au fac-similé du Journal officiel du 5 janvier 2005, puis chercher le
+    Bulletin officiel du ministère chargé de la sécurité sociale. Une circulaire de l'Organic ou du RSI de 2004 à 2008 la
+    donnerait aussi ; la circulaire RSI n° 2009/035 du 2 juillet 2009, qui commente les deux
+    arrêtés de 2009, dirait peut-être ce qu'ils changent.
+  - >-
+    La circulaire RSI n° 2011/017 du 14 juin 2011 donne deux valeurs de la table, 0,9625 à
+    quatre trimestres manquants et 0,8362 à vingt (relevé de la session du 16 novembre 2026).
+    La relire, pour entrer ses exemples aux exemples officiels : la base de législation de la
+    Cnav répondait « 503 » le 26 décembre 2026.
+  lectures:
+  - type: jorf
+    reference: >-
+      arrêté du 2 avril 2009, articles 1er et 2 et annexe (JORFARTI000020676111,
+      JORFARTI000020676112, JORFARTI000020676114), publié le 29 mai 2009 ; arrêté du 17
+      décembre 2004 (JORFTEXT000000810229, JORFARTI000001676157) ; les trois autres arrêtés
+      qui modifient le règlement, sans toucher à la table : 19 décembre 2008
+      (JORFARTI000019996998), 7 juillet 2009 (JORFARTI000021059824) et 4 mars 2010
+      (JORFARTI000021995121) ; lus dans l'index JORF du dépôt à jour au 20 décembre 2026
+    date: 2026-12-26
+  - type: jorf
+    reference: >-
+      arrêté du 9 février 2012 portant approbation du règlement du RCI, article 12 et annexe 2
+      (JORFARTI000025395326)
+    date: 2026-12-26
+versions:
+- id: annexe_d_avant_mai_2009
+  statut: supposee
+  hypothese: >-
+    la table d'avant le 30 mai 2009 n'est pas trouvée : le modèle sert celle que l'arrêté du
+    2 avril 2009 « met à jour », la seule du régime qui soit lue. Que l'arrêté ait changé
+    des valeurs est probable, desquelles et de combien, inconnu
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 26 décembre 2026 : l'index JORF, à jour au 20 décembre 2026, qui n'a du
+    règlement de 2004 que l'article d'approbation, et tous les arrêtés de 2004 à 2012 qui le
+    modifient ; l'index LEGI, qui n'a pas ce règlement ; les relevés des circulaires de
+    l'Organic et du RSI lues en novembre 2026 ; le web, dont les questions parlementaires de
+    2005 et 2006 sur ce régime. Aucun ne donne la table.
+  textes:
+  - id: JORFARTI000001676157
+    article: arrêté du 17 décembre 2004, article 1er
+    en_vigueur: 2005-01-06
+    publie_le: 2005-01-05
+    citation: >-
+      « Est approuvé, tel qu'il est annexé au présent arrêté (1), le règlement du régime
+      complémentaire obligatoire d'assurance vieillesse des industriels et commerçants. »
+    lu_le: 2026-12-26
+  bornes:
+    liquidation.date_effet: [null, 2009-05-30]
+  contenu:
+    droit: la table de l'arrêté du 2 avril 2009, supposée valoir avant lui
+    parametres:
+      # De zéro à vingt trimestres manquants.
+      coefficient_par_trimestres_manquants: [
+        1.0, 0.9905, 0.9811, 0.9718, 0.9625, 0.9537, 0.9449, 0.9362, 0.9276, 0.9194, 0.9112,
+        0.9031, 0.8951, 0.8874, 0.8797, 0.8722, 0.8647, 0.8575, 0.8503, 0.8432, 0.8362]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, dans les exemples officiels du dépôt, les relevés des circulaires de
+    l'Organic et du RSI de 2004 à 2009 et sur le web : aucun exemple chiffré de cette décote
+- id: arrete_du_2_avril_2009
+  statut: lue
+  nee_de: JORFARTI000020676114
+  textes:
+  - id: JORFARTI000020676114
+    article: arrêté du 2 avril 2009, annexe, annexe I du règlement du NRCO
+    en_vigueur: 2009-05-30
+    publie_le: 2009-05-29
+    citation: >-
+      « Le tableau qui figure en annexe I du règlement du NRCO est mis à jour comme suit :
+      TRIMESTRES MANQUANTS COEFFICIENT DE DÉCOTE 20 0,8362 19 0,8432 18 0,8503 17 0,8575 16
+      0,8647 15 0,8722 14 0,8797 13 0,8874 12 0,8951 11 0,9031 10 0,9112 9 0,9194 8 0,9276 7
+      0,9362 6 0,9449 5 0,9537 4 0,9625 3 0,9718 2 0,9811 1 0,9905 »
+    lu_le: 2026-12-26
+  # L'arrêté ne date pas ses effets : il vaut au lendemain de sa publication.
+  bornes:
+    liquidation.date_effet: [2009-05-30, 2013-01-01]
+  contenu:
+    droit: >-
+      un coefficient par nombre de trimestres manquants, de 0,9905 à un trimestre à 0,8362 à
+      vingt, la dernière ligne de la table
+    parametres:
+      coefficient_par_trimestres_manquants: [
+        1.0, 0.9905, 0.9811, 0.9718, 0.9625, 0.9537, 0.9449, 0.9362, 0.9276, 0.9194, 0.9112,
+        0.9031, 0.8951, 0.8874, 0.8797, 0.8722, 0.8647, 0.8575, 0.8503, 0.8432, 0.8362]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026 : la circulaire RSI n° 2011/017 en donne deux valeurs, 0,9625 et
+    0,8362, que la base de la Cnav ne servait pas ce jour-là
+- id: table_du_rci
+  statut: lue
+  nee_de: JORFARTI000025395326
+  textes:
+  - id: JORFARTI000025395326
+    article: arrêté du 9 février 2012, règlement du RCI, article 12 et annexe 2
+    en_vigueur: 2013-01-01
+    publie_le: 2012-02-23
+    citation: >-
+      « RÉGIME COMPLÉMENTAIRE DES INDÉPENDANTS Coefficients d'abattement TRIMESTRES
+      MANQUANTS COEFFICIENT DE DÉCOTE 20 22,00 % 19 20,75 % 18 19,50 % 17 18,25 % 16 17,00 %
+      15 15,75 % 14 14,50 % 13 13,25 % 12 12,00 % »
+    lu_le: 2026-12-26
+  bornes:
+    liquidation.date_effet: [2013-01-01, null]
+  contenu:
+    droit: >-
+      les points du NRCO sont repris par le RCI et liquidés sous son règlement : la table de
+      la fiche `abattement_rci`
+    parametres:
+      coefficient_par_trimestres_manquants: null
+  exemples: aucun trouvé
+  exemples_cherches: la fiche `abattement_rci` porte celui de la circulaire Cnav n° 2026-07
+historique:
+- >-
+  2026-12-26 — corrigée (action 193, règle 1 du propriétaire) : le modèle servait aux
+  liquidations de 2005 à 2012 la table du RCI, et à celles de 2004 la décote du régime de
+  base. La même table sert désormais depuis 2004, un seul règlement ayant couvert ces années. L'arrêté du 2 avril 2009, que la fiche `abattement_rci` disait non publié, est au
+  Journal officiel. Le commerçant né en janvier 1950 parti à soixante ans en janvier 2010 :
+  0,8362 au lieu de 0,78.
+code:
+  interrupteurs:
+    abattement_points: agirc_arrco
+  moteur: >-
+    `abattement_points: agirc_arrco` garde le mécanisme des complémentaires — le taux plein
+    de la base exonère, le plus petit des deux décomptes sinon — ; jusqu'au 31 décembre 2012,
+    `coefficientDuNrco` y remplace la table des accords par celle de la version de la date
+    d'effet. Au-delà de vingt trimestres aux deux décomptes, la dernière ligne.
+  javascript: >-
+    moteur/js/droit/liquider.js : abattementPoints, coefficientDuNrco, FICHE_DU_NRCO
+  parametres: >-
+    contenu.parametres de chaque version : coefficient_par_trimestres_manquants ;
+    regimes/nric.yaml : abattement_points, age_taux_plein, duree_requise_trimestres
+  tests: [tests/test_abattement_nrco.py]

@@ -8483,8 +8483,8 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 (`regimes/`) a 107 fiches : 67 régimes en cours, 24 fermés et 16 fiches
 annexes. Liste confrontée à cinq IA, chaque statut au tableau « qui cotise où »
 de l'Union Retraite. Lire `docs/definitions.md` avant d'ajouter une fiche ou un
-chiffre. Reste, dans l'ordre : la base des libéraux prise avant 1985 et la
-décote des commerçants de 2005 à 2012 (note ChatGPT) ; les bonifications
+chiffre. Reste, dans l'ordre : la base des libéraux prise avant 1985
+(note ChatGPT) ; la décote des artisans d'avant juin 2009 ; les bonifications
 militaires dans la surcote du privé ; les taux de cotisation de 2027, dès
 parution ; le chômage des maîtres du privé aux complémentaires, après 1994 ; la
 réforme calédonienne ; les séries des fiches à une seule année ; la pension

@@ -946,7 +946,7 @@ class FichesDatees:
             "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
             "enfants_chemins_fer_secondaires", "revalorisation_chemins_fer_secondaires",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
-            "carcdsf_minoration_age_seul", "ravgdt_rente_ou_capital",
+            "carcdsf_minoration_age_seul", "abattement_nrco", "ravgdt_rente_ou_capital",
             "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive")
 
     def __init__(self, racine: Path) -> None:

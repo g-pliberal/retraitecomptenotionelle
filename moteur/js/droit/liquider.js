@@ -5882,6 +5882,30 @@ export function coefficientConvention1947(ageLiquidation) {
   return COEFFICIENTS_CONVENTION_1947.get(Math.max(55, age));
 }
 
+/** La fiche dont les versions portent la table de décote du NRCO. */
+export const FICHE_DU_NRCO = "abattement_nrco";
+
+/**
+ * LA DÉCOTE DU NRCO DES COMMERÇANTS jusqu'à la fusion du 1er janvier 2013 :
+ * l'annexe I de son règlement (arrêté du 2 avril 2009, JORFARTI000020676114),
+ * un coefficient par trimestre manquant, au plus petit des deux décomptes,
+ * durée (`manquants`, `null` si elle ne compte pas) et âge ; vingt est la
+ * dernière ligne. `null` pour un autre régime, ou depuis la fusion, dont la
+ * table est celle du RCI.
+ */
+export function coefficientDuNrco(moteur, periode, carriere, manquants, ageLiquidation) {
+  const date = periode.regime === "nric" ? dateDEffet(carriere) : null;
+  const table = date === null ? null
+    : moteur.fichesDatees.regle(FICHE_DU_NRCO, date)
+      ?.coefficient_par_trimestres_manquants ?? null;
+  if (table === null) {
+    return null;
+  }
+  const parAge = (ouvrir.ageTauxPlein(moteur, periode, carriere) - ageLiquidation) * 4;
+  const retenus = auTrimestreSuperieur(Math.min(parAge, manquants ?? Infinity));
+  return table[Math.max(0, Math.min(retenus, table.length - 1))];
+}
+
 export const FICHE_DE_LA_REDUCTION_TABAC = "ravgdt_age_et_reduction";
 
 /**
@@ -6122,7 +6146,9 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
       const parAge = table ? coefficientParAnneeDAge(bareme, ageLiquidation)
         : coefficientPourAge(moteur, periode, carriere, ageLiquidation);
       const candidats = [parDuree, parAge].filter((c) => c !== null);
-      abattement = candidats.length ? Math.max(...candidats) : 1.0;
+      abattement = coefficientDuNrco(moteur, periode, carriere,
+        parAgeSeul || sansLaTable ? null : manquants, ageLiquidation)
+        ?? (candidats.length ? Math.max(...candidats) : 1.0);
     }
   } else if (periode.abattement_points === "ravgdt") {
     abattement = reductionTabac(moteur, carriere, ageLiquidation);

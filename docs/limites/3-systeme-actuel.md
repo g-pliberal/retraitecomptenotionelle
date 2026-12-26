@@ -572,7 +572,7 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   des deux autres, ceux des artisans au coefficient de l'article 8 de son
   règlement (`conversions_points.csv`) ; les points d'invalidité, l'abattement,
   la réversion, le versement unique et le cumul (fiches
-  `points_invalidite_independants`, `abattement_rci`, `reversion_rci`,
+  `points_invalidite_independants`, `abattement_rci`, `abattement_nrco`, `reversion_rci`,
   `versement_unique_rci`, `cumul_emploi_retraite_complementaire_des_independants`).
   Il ne sert pas les points gratuits de la reconstitution de carrière des
   artisans : seize points par trimestre d'activité artisanale d'avant 1973,

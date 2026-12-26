@@ -5,16 +5,19 @@ intitule: >-
   le taux plein : 1 % par trimestre manquant jusqu'à douze, puis 1,25 %, jusqu'à 22 %
   à vingt trimestres (annexe 2 du règlement du RCI), sur le plus petit des deux
   décomptes, durée et âge, et sur toutes les catégories de points, celles du RCO des
-  artisans et du NRIC des commerçants comprises.
-regimes: [nric, rci, rco_artisans]
+  artisans et du NRIC des commerçants comprises. Le RCO des artisans a la même table
+  depuis le 30 mai 2009 ; le NRIC des commerçants avait la sienne jusqu'à la fusion de
+  2013 (fiche `abattement_nrco`).
+regimes: [rci, rco_artisans]
 etat: approchee
 effet: >-
   Toute retraite du RCI liquidée avant le taux plein du régime de base. Jusqu'au 16
   octobre 2026, le modèle abattait les points de la décote du régime général, 1,25 %
   par trimestre : 0,9125 à sept trimestres manquants quand la caisse sert 0,93, 0,85
   au lieu de 0,88 à douze, 0,75 au lieu de 0,78 à vingt. Les périodes du RCI, et les
-  dernières du RCO des artisans (2008-2012) et du NRIC (2005-2012), qui liquident
-  leurs points après la fusion, renvoient depuis à cette fiche.
+  dernières du RCO des artisans (2008-2012), qui liquident leurs points après la fusion,
+  renvoient depuis à cette fiche ; celles du NRIC, à la fiche `abattement_nrco`, qui y
+  ramène depuis 2013.
 approximations:
 - ecart: >-
     au-delà de vingt trimestres manquants aux deux décomptes, où l'annexe 2 n'a pas de
@@ -29,17 +32,17 @@ approximations:
     363,80 € par an, sous un plafond de 22 %, pour l'artisan de cent cinquante trimestres
     qui la demande à soixante ans en février 2027, à 60 % de son activité
 - ecart: >-
-    les dernières périodes du RCO des artisans (2008-2012) et du NRIC (2005-2012)
-    liquident aussi les pensions de ces années-là, avant la fusion, et leur appliquent
-    le barème de l'annexe 2 du règlement du RCI, que les règlements d'alors ne
-    disent pas : celui du RCO (arrêté du 15 décembre 1978) avait depuis 1985 un «
-    tableau des taux d'abattement » pour la liquidation à soixante ans (arrêté du 30
-    novembre 1984), que le JORF ne publie qu'en analyse ; celui du NRIC (arrêté du
-    17 décembre 2004) est annexé sans être publié. Les périodes plus anciennes gardent
-    la décote du régime de base, aussi peu lue.
+    avant le 30 mai 2009, la dernière période du RCO des artisans (depuis 2008) applique la
+    table que l'arrêté du 23 avril 2009 a mise dans son règlement (annexe I,
+    JORFARTI000020676129, la même que celle du RCI). La table qu'il « met à jour » n'est
+    pas lue, et elle était plus sévère : la circulaire RSI n° 2008/059 du 7 octobre 2008
+    donne 12,25 % au né en 1949 parti en 2009, quand le modèle applique 7 %. C'est sept
+    trimestres à 1,75 %, la décote du régime de base pour cette génération (R. 351-27), que
+    les périodes plus anciennes du modèle appliquent déjà : la dernière devrait sans doute la
+    garder jusqu'au 29 mai 2009. À corriger une fois la circulaire relue.
   effet: >-
-    les seules liquidations de 2005 à 2012 au NRIC, de 2008 à 2012 au RCO, avant le
-    taux plein ; aucune après 2012
+    les seuls artisans partis avant le taux plein jusqu'en mai 2009, dont la complémentaire
+    est servie trop haute : de 5,25 points au cas de la circulaire
 exemples:
 - cnav_2026_07_abattement_rci_1962
 sources:
@@ -73,12 +76,11 @@ sources:
     caisse sert alors n'a pas été trouvé : à lui demander, ou à lire dans une circulaire
     de la retraite progressive des indépendants.
   - >-
-    Avant 2013 : les règlements du RCO des artisans (arrêté du 15 décembre 1978, et
-    son tableau des taux d'abattement de l'arrêté du 30 novembre 1984) et du NRIC
-    (arrêté du 17 décembre 2004) avaient-ils déjà ce barème ? L'index de la DILA ne
-    porte que l'analyse du premier et le seul dispositif du second (lus le 16 octobre
-    2026) : leurs textes sont au Bulletin officiel, que Légifrance ou Gallica
-    rendraient, et que le propriétaire seul peut ouvrir.
+    Avant le 30 mai 2009 : la table du RCO des artisans (arrêté du 15 décembre 1978, et son
+    tableau des taux d'abattement de l'arrêté du 30 novembre 1984), que l'index de la DILA ne
+    porte qu'en analyse. Un seul point en est connu, 12,25 % (circulaire RSI n° 2008/059) :
+    la relire pour le nombre de trimestres et la règle qu'elle énonce, avec la n° 2009/035
+    du 2 juillet 2009 ; la base de la Cnav répondait « 503 » le 26 décembre 2026.
   lectures:
   - type: legifrance
     reference: >-
@@ -118,6 +120,14 @@ sources:
       2026 : l'alinéa du plafond et celui de l'article 28, mot pour mot ceux de LEGI, sans
       rien qui dise la ligne ; l'annexe 2 n'y est pas modifiée
     date: 2026-11-12
+  - type: jorf
+    reference: >-
+      arrêté du 23 avril 2009, annexe, annexe I du règlement du RCO des artisans
+      (JORFARTI000020676129, Journal officiel du 29 mai 2009), lu dans l'index JORF du dépôt
+      à jour au 20 décembre 2026 : « Le tableau qui figure en annexe I du règlement du RCO
+      est mis à jour comme suit : TRIMESTRES MANQUANTS COEFFICIENT DE DÉCOTE 20 22,00 % 19
+      20,75 % […] 12 12,00 % […] 1 1,00 % »
+    date: 2026-12-26
   - type: circulaire_cnav
     reference: >-
       circulaire 2026-07 du 5 mars 2026, point 4.1.2 : un exemple chiffré, et le
@@ -193,7 +203,7 @@ code:
     coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION ;
     moteur/js/droit/ouvrir.js : ageTauxPlein
   parametres: >-
-    regimes/nric.yaml, regimes/rci.yaml, regimes/rco_artisans.yaml : age_taux_plein,
+    regimes/rci.yaml, regimes/rco_artisans.yaml : age_taux_plein,
     duree_requise_trimestres
-  tests: [tests/test_oracle.py, tests/test_simulateur.py, tests/js/moteur.test.js,
+  tests: [tests/test_abattement_nrco.py, tests/test_oracle.py, tests/test_simulateur.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]
