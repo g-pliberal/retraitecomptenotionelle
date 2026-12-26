@@ -15,7 +15,9 @@ face: droit
 etat: approchee
 lit:
 - les lignes de la carrière sous le statut, années d'emploi et interruptions avec leur
-  motif (`Carriere.retours`), et la date d'entrée dans le statut (`Carriere.date_entree`)
+  motif, et les mois de chaque statut l'année où un métier succède à un autre
+  (`AnneeCarriere.mois_des_statuts`), dont `Carriere.retours` tire chaque départ et chaque
+  retour ; la date d'entrée dans le statut (`Carriere.date_entree`)
 - legislation/affiliations.yaml (`entres_avant` et `maintien` des périodes de
   clerc_de_notaire et d'agent_ieg)
 ecrit:
@@ -179,13 +181,16 @@ versions:
 approximations:
 - version: [loi_2023_270, lfss_2024]
   ecart: >-
-    Le modèle ne connaît la carrière qu'à l'année. Un départ et un retour qui ne laissent
-    entre eux aucune année civile entière sans emploi sous le statut ne rompent rien, quand
-    le droit rompt l'affiliation un mois après une démission ou une rupture
-    conventionnelle, un an après un licenciement, ou dès la reprise d'une activité
-    affiliée ailleurs ; une année civile entière dépasse l'un et l'autre maintien. Le
-    départ se date de la fin de sa dernière année d'emploi sous le statut, le retour de
-    janvier : celui de 2023 précède la fermeture, le départ de 2023 la suit.
+    Le modèle voit les mois d'un autre métier, qui rompent l'affiliation dès qu'il
+    s'intercale, mais non quelques mois sans emploi : une interruption se déclare à
+    l'année. Un départ et un retour que ces seuls mois séparent ne rompent rien, quand le
+    droit rompt l'affiliation un mois après une démission ou une rupture conventionnelle,
+    un an après un licenciement ; une année civile entière dépasse l'un et l'autre
+    maintien. Un relevé ne dit que l'année : le départ s'y date de la fin de la dernière
+    année d'emploi sous le statut, le retour de janvier ; celui de 2023 précède la
+    fermeture, le départ de 2023 la suit. L'année du retour va tout entière au régime du
+    nouvel entrant. Une activité ajoutée à la principale compte de janvier à décembre, et
+    l'interruption déclarée une année que deux métiers se partagent en efface les mois.
   effet: non mesuré ; aucune carrière des témoins ne revient au statut
 - version: lfss_2024
   ecart: >-
@@ -257,10 +262,15 @@ historique:
   2026-10-25 — née avec l'action 138, étape 9 : le retour à la CRPCEN et aux IEG après
   le 1er septembre 2023, que le modèle gardait au régime spécial, la carrière datant
   l'entrée du premier recrutement.
+- >-
+  2026-12-26 — le départ et le retour se datent au mois quand la carrière le dit : un
+  emploi de quelques mois ailleurs, que le modèle ne voyait pas, met fin au maintien
+  (action 193).
 code:
   javascript: >-
     moteur/js/regimes.js : Affiliations.maintien, Affiliations.dateEntree ;
-    moteur/js/carriere.js : Carriere.retours, INTERRUPTIONS_DE_RUPTURE ;
+    moteur/js/carriere.js : Carriere.retours, retoursAuStatut, moisDesStatutsDeLAnnee,
+    INTERRUPTIONS_DE_RUPTURE ;
     moteur/js/droit/coordonner.js : coordonner, regimesDe ; moteur/js/compte.js :
     ConstructeurCompte._cotisationLigne ; moteur/js/remuneration.js :
     remunerationDeLaCarriere ; moteur/js/contributions-equilibre.js : dues
@@ -276,6 +286,6 @@ code:
 effet: >-
   Les clercs et les agents des IEG recrutés avant le 1er septembre 2023 qui quittent le
   statut et y reviennent : le retour que rien ne maintient — après une rupture
-  postérieure, une année civile entière ailleurs ou au chômage ; après une rupture ou une
-  suspension antérieure, plus de dix ans — cotise au régime général et à l'Agirc-Arrco,
-  quand le modèle lui gardait le régime spécial.
+  postérieure, un emploi ailleurs, si court qu'il soit, ou une année civile entière au
+  chômage ; après une rupture ou une suspension antérieure, plus de dix ans — cotise au
+  régime général et à l'Agirc-Arrco, quand le modèle lui gardait le régime spécial.

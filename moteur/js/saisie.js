@@ -32,7 +32,9 @@ import {
   CATEGORIES_D_INVALIDITE, FORMES_D_UNION, MOTIFS_DE_PROLONGATION, dateDeclaree,
   naissanceDeclaree, plusAns, valeur as valeurPresumee,
 } from "./chronologie.js";
-import { CONJOINTS_COLLABORATEURS, anneeDEntree, retoursAuStatut } from "./carriere.js";
+import {
+  CONJOINTS_COLLABORATEURS, anneeDEntree, moisDesStatutsDeLAnnee, retoursAuStatut,
+} from "./carriere.js";
 import { euros, nombre } from "./format.js";
 import { DEPARTEMENTS_D_OUTRE_MER } from "./macro.js";
 import { AGE_TERMINAL } from "./mortalite.js";
@@ -1643,16 +1645,16 @@ export class Saisie {
   }
 
   /**
-   * Les retours à cette affiliation, tels que la carrière les comptera
-   * (`Carriere.retours`) : sur les années du relevé, ou sur celles des métiers
-   * (`anneesDesMetiers`) ; vides tant que la carrière ne se lit pas. La loi les
-   * lit (`Affiliations.dateEntree`) : la CRPCEN et les IEG ne gardent que leurs
-   * anciens restés affiliés, et le net d'un retour que rien ne maintient
-   * remonte au brut par la fiche d'un nouvel entrant. La saisie n'y voit pas
-   * un retour que seule la projection d'un relevé ferait, après une
-   * interruption déclarée au-delà de sa dernière année.
+   * Les retours à cette affiliation, ou à ces affiliations prises ensemble, tels
+   * que la carrière les comptera (`Carriere.retours`) : sur les années du
+   * relevé, ou sur celles des métiers (`anneesDesMetiers`) ; vides tant que la
+   * carrière ne se lit pas. La loi les lit (`Affiliations.dateEntree`) : la
+   * CRPCEN et les IEG ne gardent que leurs anciens restés affiliés, et le net
+   * d'un retour que rien ne maintient remonte au brut par la fiche d'un nouvel
+   * entrant. La saisie n'y voit pas un retour que seule la projection d'un
+   * relevé ferait, après une interruption déclarée au-delà de sa dernière année.
    */
-  retours(affiliation) {
+  retours(...affiliations) {
     let lignes;
     try {
       lignes = this.releveActif ? this.releveAnalyse() : this.anneesDesMetiers();
@@ -1660,21 +1662,23 @@ export class Saisie {
       if (!(erreur instanceof ErreurSaisie)) throw erreur;
       return [];
     }
-    return retoursAuStatut(lignes, affiliation);
+    return retoursAuStatut(lignes, affiliations);
   }
 
   /**
-   * Les années des métiers, `{annee, affiliation, type_periode}`, comme la
-   * carrière les portera (`lignesDuParcours`), sans leur revenu : chacune au
-   * métier principal qui en occupe le plus de mois — à égalité, à celui qui
-   * l'ouvre —, de la nature qu'une interruption lui donne
-   * (`interruptionsDeCarriere`) ; puis une de plus, d'emploi, par année qu'une
-   * activité ajoutée touche, sous son affiliation.
+   * Les années des métiers, `{annee, affiliation, type_periode,
+   * mois_des_statuts}`, comme la carrière les portera (`lignesDuParcours`),
+   * sans leur revenu : chacune au métier principal qui en occupe le plus de
+   * mois — à égalité, à celui qui l'ouvre —, de la nature qu'une interruption
+   * lui donne (`interruptionsDeCarriere`), avec les mois de chaque statut quand
+   * un métier y succède à un autre ; puis une de plus, d'emploi, par année
+   * qu'une activité ajoutée touche, sous son affiliation.
    */
   anneesDesMetiers() {
     const fin = this.dateLiquidation;
     const metiers = this.lignesCarriere.filter((ligne) => !ligne.sans_emploi);
     const principaux = metiers.filter((ligne) => !ligne.cumul);
+    const statuts = principaux.map((ligne) => this.affiliationDe(ligne.statut));
     const bornes = principaux.map((ligne, rang) => [
       this.dateDe(ligne.debut),
       rang + 1 < principaux.length ? this.dateDe(principaux[rang + 1].debut) : fin,
@@ -1687,8 +1691,10 @@ export class Saisie {
       const mois = bornes.map(([ouverture, cloture]) => moisTravailles(annee, ouverture, cloture));
       annees.push({
         annee,
-        affiliation: this.affiliationDe(principaux[mois.indexOf(Math.max(...mois))].statut),
+        affiliation: statuts[mois.indexOf(Math.max(...mois))],
         type_periode: interruptions.get(annee) ?? "emploi",
+        mois_des_statuts: interruptions.has(annee) ? [] : moisDesStatutsDeLAnnee(annee,
+          bornes.map(([ouverture], i) => ({ statut: statuts[i], ouverture, mois: mois[i] }))),
       });
     }
     for (const ligne of metiers.filter((metier) => metier.cumul)) {

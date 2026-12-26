@@ -94,7 +94,7 @@ versions:
 - id: avant_le_code_de_1967
   statut: supposee
   hypothese: >-
-    les taux du code de 1967, 6 % et 12 %, que la fiche de régime applique depuis 1963 à
+    les taux du code de 1967, 6 % et 12 %, que la fiche de régime applique depuis 1952 à
     80 % ; le statut de 1951 n'est pas dans l'index LEGI et n'a pas été lu
   fiabilite: faible
   textes:
@@ -572,7 +572,7 @@ versions:
 approximations:
 - version: [avant_le_code_de_1967, six_et_douze_pour_cent, appel_des_quatre_cinquiemes_de_1984]
   ecart: >-
-    La fiche de régime appelle les cotisations à 80 % de 1963 à 1994 (14,4 %), quand le
+    La fiche de régime appelle les cotisations à 80 % de 1952 à 1994 (14,4 %), quand le
     texte n'écrit l'appel aux quatre cinquièmes qu'à compter du 1er juillet 1984, jusqu'à
     une date qu'il ne fixe pas, puis jusqu'à 100 % au choix du conseil d'administration.
   effet: >-

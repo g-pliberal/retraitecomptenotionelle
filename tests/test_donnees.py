@@ -3590,7 +3590,7 @@ def test_l_inventaire_porte_les_dates_et_la_lignee_des_fiches(catalogue, inventa
 def test_l_inventaire_dit_ce_qui_manque_ou_pourquoi_on_s_en_passe(inventaire):
     """Un régime non calculé sans raison écrite est un silence, pas une limite."""
     for ligne in inventaire:
-        if ligne.couverture in ("partiel", "a_modeliser"):
+        if ligne.couverture in ("partiel", "a_modeliser", "prestation"):
             assert len(ligne.manque.split()) >= 10, f"{ligne.code} : `manque` trop court"
             assert not ligne.raison_hors_champ, f"{ligne.code} : hors champ ET à modéliser ?"
         elif ligne.couverture == "routage":
@@ -3698,7 +3698,8 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
 
     decrits = {code for fiche in carte.fiches().values() for code in fiche.get("regimes") or ()}
     for ligne in inventaire:
-        assert ligne.couverture in {"modelise", "partiel", "routage", "hors_champ", "a_modeliser"}
+        assert ligne.couverture in {
+            "modelise", "partiel", "prestation", "routage", "hors_champ", "a_modeliser"}
         if ligne.couverture == "a_modeliser":
             assert ligne.code in decrits or len(ligne.manque.split()) >= 40, (
                 f"{ligne.code} : à modéliser sans fiche de règles qui la décrive, ni "

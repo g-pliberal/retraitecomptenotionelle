@@ -5,7 +5,7 @@ famille: special
 etage: complementaire
 source_id: dila_legi_crpn
 fiabilite: haute
-creation: 1963
+creation: 1952
 fermeture: null
 extinction: null
 succede_a: []
@@ -35,7 +35,7 @@ inventaire:
 structure:
   type_calcul: annuites
 liquidation:
-  - du: 1963-01-01
+  - du: 1952-01-01
     au: 2012-01-01
     age_ouverture: 50
     age_taux_plein: 50
@@ -180,11 +180,16 @@ liquidation:
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
 cotisation:
-  - du: 1963-01-01
+  - du: 1952-01-01
     au: 1995-01-01
     assiette: tranche_c
     taux_cotisation_retraite: 0.14400
     part_salariale: 0.3333
+    notes: >-
+      Supposés avant le code de 1967, comme ceux de la première tranche
+      (`crpnpac`). La tranche, elle, est écrite « pour l'année de base 1962 », de
+      38 400 à 86 400 F (R. 426-5, e, LEGIARTI000006845190) : quatre à neuf plafonds
+      de la Sécurité sociale de cette année-là ; avant, elle est supposée aussi.
   - du: 1995-01-01
     au: 2012-01-01
     assiette: tranche_c

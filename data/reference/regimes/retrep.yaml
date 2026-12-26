@@ -8,10 +8,11 @@ population: >-
 notes: >-
   Maîtres contractuels ou agréés, et documentalistes, des établissements
   d'enseignement privés liés à l'État par contrat (L. 914-1 du code de
-  l'éducation) : salariés affiliés au régime général et à l'Agirc-Arrco, ils
-  peuvent cesser leur activité aux âges des maîtres titulaires de
-  l'enseignement public et toucher, jusqu'à leur pension du régime général à
-  taux plein, des « avantages temporaires de retraite » que l'État paie seul
+  l'éducation) : affiliés au régime général et à l'Agirc-Arrco, ou à l'Ircantec
+  pour qui est recruté depuis le 1er janvier 2017, ils peuvent cesser leur
+  activité aux âges des maîtres titulaires de l'enseignement public et toucher,
+  jusqu'à leur pension du régime général à taux plein, des « avantages
+  temporaires de retraite » que l'État paie seul
   (décret n° 80-7 du 2 janvier 1980, puis R. 914-120 à R. 914-140 du code de
   l'éducation depuis le 29 décembre 2008, L. 914-1-1 depuis le 30 décembre
   2011). Ceux de l'enseignement agricole privé ont le leur, l'allocation
@@ -29,7 +30,7 @@ inventaire:
   rang: 140
   gestionnaire: apc
   nom: Régime temporaire de retraite des maîtres de l'enseignement privé sous contrat (RETREP)
-  couverture: a_modeliser
+  couverture: prestation
   statuts: []
   textes:
     - {reference: "décret n° 80-7 du 2 janvier 1980 relatif aux conditions de cessation d'activité de certains maîtres contractuels ou agréés des établissements d'enseignement privés sous contrat (rédactions de 1980 à 2006 dans l'index LEGI ; ses articles cessent le 29 juillet 2006)", id: LEGITEXT000006063310, fiche: "décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres"}
@@ -38,19 +39,15 @@ inventaire:
     - {reference: "code de l'éducation, L. 914-1-1, créé par l'article 129 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012 (« avantages temporaires de retraite », « régime temporaire de retraite »)", id: LEGIARTI000025058639, fiche: "code de l'éducation, L. 914-1-1 : le régime temporaire de retraite"}
     - {reference: "arrêté du 24 mars 1987 désignant l'Association pour la prévoyance collective pour liquider et payer les avantages du décret n° 80-7, à compter du 1er juin 1987", id: LEGIARTI000006462912}
   manque: >-
-    Aucun statut ne porte le maître du privé jusqu'au départ anticipé : le
-    statut `maitre_enseignement_prive` route le régime général,
-    l'Agirc-Arrco et le régime additionnel, et liquide au droit commun.
-    Manquent l'âge du maître titulaire public (cinquante-cinq ans pour
-    quinze ans d'échelle d'instituteur, soixante sinon, puis les âges de
-    la fonction publique), la condition de quinze ans de services, et
-    l'avantage lui-même : une pension du régime général et de la
-    complémentaire liquidées comme à l'âge du taux plein, sur les seuls
-    services d'enseignement, servies jusqu'à la pension réelle du régime
-    général, puis éteintes. La fiche `retrep_avantages_temporaires` le
-    décrit en dix versions, du 1er janvier 1980 à aujourd'hui.
+    Personne n'y cotise : le régime n'a donc ni barème ni statut à lui.
+    L'avantage est servi depuis le 4 décembre 2026 aux deux statuts du maître
+    (`moteur/js/droit/retrep.js`), d'après les dix versions de la fiche
+    `retrep_avantages_temporaires`, du 1er janvier 1980 à aujourd'hui.
+    Restent sa réversion de 1981 à 2006, la majoration de qui cotise au-delà de
+    l'âge légal et de la durée requise (R. 914-125), et la rente du maître
+    invalide après l'avantage.
 caisse:
-  relue: {le: 2026-12-23, regle: "61cd9136b22d"}
+  relue: {le: 2026-12-26, regle: "610556e15bb1"}
   ident: retrep
   rang: 73
   famille: public
@@ -79,5 +76,6 @@ caisse:
     Un avantage temporaire : il s'éteint quand le régime général prend le
     relais.
   simulateur: >-
-    Le départ anticipé des maîtres du privé manque : leur retraite se calcule à
-    l'âge de droit commun.
+    De votre départ à votre pension du régime général, il en donne le montant.
+    Manquent sa réversion, de 1981 à 2006, et la majoration de qui travaille
+    au-delà de la durée requise.

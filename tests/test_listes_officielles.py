@@ -30,13 +30,21 @@ La toute dernière, le tableau des quarante-deux situations de l'annexe « Pensi
 au budget de 2027, vient de deux recherches que le propriétaire a demandées à une
 autre intelligence artificielle, le même jour. Trois corrections en sont nées, qui
 ont ici leur test, écrit sur la source officielle, non sur la recherche.
+
+Le 26 décembre 2026, l'analyse d'une troisième a conduit à un tableau de l'Union
+Retraite qui dit QUI cotise à quelles caisses, métier par métier. Aucune des listes ne
+le disait, et nos statuts s'en écartaient : le navigant cotisait à l'Agirc-Arrco en
+plus de sa caisse, dont ce tableau fait sa seule complémentaire, et le maître de
+l'enseignement privé recruté depuis 2017 aussi, qui est à l'Ircantec.
 """
 
 from __future__ import annotations
 
 import pytest
 
+from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.donnees.affiliations import Affiliations, rang_borne
 from retraite_notionnelle.donnees.caisses_du_site import bulles
 from retraite_notionnelle.donnees.chargement import charger_yaml
 from retraite_notionnelle.donnees.regimes import charger_inventaire
@@ -108,6 +116,12 @@ def listes() -> dict:
 
 
 @pytest.fixture(scope="module")
+def qui_cotise_ou() -> dict:
+    """Le tableau de l'Union Retraite : les caisses de chaque métier, et nos statuts."""
+    return charger_yaml(FICHIER)["qui_cotise_ou"]
+
+
+@pytest.fixture(scope="module")
 def fiches() -> dict:
     """Le bloc de chaque fiche de la page, par code de régime."""
     return {bulle["regime"]: bulle for bulle in bulles(RACINE_DONNEES).values()}
@@ -155,6 +169,45 @@ def test_une_ligne_ne_tombe_pas_sur_une_fiche_qui_en_reunit_d_autres(listes, fic
             for regime in ligne.get("regimes") or ():
                 if fiches.get(regime, {}).get("reunit"):
                     assert "ensemble" in ligne, (code, ligne["nom"], regime)
+
+
+def test_le_tableau_de_l_union_retraite_range_chaque_statut(qui_cotise_ou):
+    """Onze métiers, les deux recrutements de sa note 1, les dix sections de la
+    CNAVPL et la caisse des avocats, les dix régimes à statut particulier. Un statut
+    qu'aucune ligne ne porte dit ce qui en décide."""
+    lignes = qui_cotise_ou["lignes"]
+    assert len(lignes) == 11 + 2 + (10 + 1) + 10
+    assert len({ligne["nom"] for ligne in lignes}) == len(lignes)
+    ranges = {statut for ligne in lignes for statut in ligne["statuts"]}
+    hors = qui_cotise_ou["hors_du_tableau"]
+    assert not ranges & set(hors)
+    assert ranges | set(hors) == set(Affiliations(RACINE_DONNEES).codes)
+    for statut, raison in hors.items():
+        assert len(raison.split()) >= 4, statut
+
+
+def test_chaque_statut_cotise_aux_caisses_que_l_union_retraite_lui_donne(qui_cotise_ou):
+    """Le navigant : « L'Assurance retraite » et la « CRPN », et rien d'autre
+    (``tests/test_regimes_du_navigant.py``). L'agent non titulaire de l'État et des
+    collectivités publiques : « L'Assurance retraite » et l'« Ircantec », et le
+    maître de l'enseignement privé, agent public contractuel, avec lui
+    (``tests/test_regimes_des_maitres_du_prive.py``)."""
+    affiliations = Affiliations(RACINE_DONNEES)
+    organismes = {ligne.code: ligne.gestionnaires for ligne in charger_inventaire(RACINE_DONNEES)}
+    ecarts = {}
+    for ligne in qui_cotise_ou["lignes"]:
+        entree = DateMois.depuis_rang(rang_borne(ligne.get("entres", "2026-01")))
+        for statut in ligne["statuts"]:
+            attendues = set(ligne["caisses"])
+            if statut in ligne.get("en_plus", {}):
+                caisse, raison = ligne["en_plus"][statut]
+                assert len(raison.split()) >= 4, statut
+                attendues.add(caisse)
+            lues = {caisse for regime in affiliations.regimes(statut, 2026, entree)
+                    for caisse in organismes[regime]}
+            if lues != attendues:
+                ecarts[ligne["nom"], statut] = (sorted(lues), sorted(attendues))
+    assert not ecarts
 
 
 def test_ce_qui_n_a_pas_de_fiche_se_declare(listes):

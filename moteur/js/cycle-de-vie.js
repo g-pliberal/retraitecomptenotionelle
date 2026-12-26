@@ -700,9 +700,11 @@ function netAnnualise(simulateur, carriere, ligne, indemnite = 0.0, imposable = 
     ? Math.max(courante, ligne.annee) : courante;
   const horsRetraite = historique.horsRetraiteAnnuel(famille, prelevee, annualise, plafond, retraite)
     - historique.horsRetraiteAnnuel(famille, ligne.annee, annualise, plafond, retraite);
-  let equilibre = 0.0;
+  // Avant 2019, la fiche n'en porte aucune, la CEG et la CET n'étant dues
+  // qu'avec l'Agirc-Arrco (`due_avec`) : l'ASF, l'AGFF et la CET de l'Agirc se
+  // retirent quand même.
+  let equilibre = -partSalarialeAnnualisee(simulateur, carriere, ligne);
   for (const l of fiche.lignes) if (POSTES_EQUILIBRE.includes(l.code)) equilibre += l.salarie;
-  if (equilibre > 0.0) equilibre -= partSalarialeAnnualisee(simulateur, carriere, ligne);
   // La CSG et la CRDS sur la part patronale de la santé et de la prévoyance :
   // la fiche les prend au taux de l'année courante, l'histoire à celui de
   // l'année, rien avant 1991.

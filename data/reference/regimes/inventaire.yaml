@@ -552,7 +552,7 @@ inventaire:
     integre_dans: agirc_arrco
     gestionnaire: agirc
     couverture: modelise
-    statuts: [salarie_prive_cadre, personnel_navigant, salarie_prive_cadre_entreprise_recente]
+    statuts: [salarie_prive_cadre, salarie_prive_cadre_entreprise_recente, maitre_enseignement_prive]
     textes:
     - {reference: "convention collective nationale du 14 mars 1947 (hors JORF et hors\
         \ KALI)", id: null}
@@ -570,8 +570,8 @@ inventaire:
     gestionnaire: unirs
     couverture: partiel
     statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires,
-      agent_chemins_fer_secondaires_actif, salarie_nouvelle_caledonie]
+      maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif,
+      salarie_nouvelle_caledonie]
     textes:
     - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet\
         \ le 1er janvier 1958 (hors JORF, non lu)", id: null}
@@ -623,11 +623,10 @@ inventaire:
     gestionnaire: arrco
     couverture: partiel
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
-      salarie_prive_cadre, salarie_agricole, personnel_navigant, mineur, agent_seita,
-      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente,
-      salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      salarie_prive_cadre, salarie_agricole, mineur, agent_seita, agent_chemins_fer_secondaires,
+      agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
+      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -661,9 +660,8 @@ inventaire:
     couverture: modelise
     statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, agent_cci_roubaix,
       agent_cci_paris, agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita,
-      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, maitre_enseignement_prive,
-      maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
-      salarie_regime_professionnel_integre]
+      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, maitre_enseignement_prive_instituteur,
+      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -784,8 +782,8 @@ inventaire:
     gestionnaire: agirc_arrco
     couverture: modelise
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
-      salarie_prive_cadre, salarie_agricole, personnel_navigant, agent_sncf, agent_ratp,
-      agent_ieg, mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
+      salarie_prive_cadre, salarie_agricole, agent_sncf, agent_ratp, agent_ieg, mineur,
+      clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
       agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
       salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
       salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
@@ -906,8 +904,9 @@ inventaire:
       publiques (Ircantec)
     famille: complementaire_prive
     population: >-
-      Les contractuels de l'État, des collectivités et des hôpitaux, les élus locaux,
-      les praticiens hospitaliers et les médecins titulaires des CHU : leur complémentaire.
+      Les contractuels de l'État, des collectivités et des hôpitaux, les maîtres du
+      privé recrutés depuis 2017, les élus locaux, les praticiens hospitaliers et les
+      médecins des CHU : leur complémentaire.
     creation: 1971
     fermeture: null
     extinction: null
@@ -916,7 +915,8 @@ inventaire:
     gestionnaire: ircantec
     couverture: modelise
     statuts: [contractuel_public, contractuel_public_non_cadre, elu_local, elu_local_affilie_en_1992,
-      elu_local_ayant_cesse_son_activite, membre_cese, agent_statutaire_canssm, agent_port_strasbourg]
+      elu_local_ayant_cesse_son_activite, membre_cese, agent_statutaire_canssm, agent_port_strasbourg,
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
     textes:
     - {reference: décret n° 70-1277 du 23 décembre 1970, id: JORFTEXT000000306984}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement\
@@ -973,9 +973,9 @@ inventaire:
       tranche de salaire
     famille: special
     population: >-
-      Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général et de
-      l'Agirc-Arrco, pas à leur place.
-    creation: 1963
+      Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général, et à
+      la place de l'Agirc-Arrco, dont ils ne relèvent pas.
+    creation: 1952
     fermeture: null
     extinction: null
     succede_a: []
@@ -1012,7 +1012,7 @@ inventaire:
     population: >-
       Le personnel navigant de l'aviation civile, sur la part du salaire de quatre à
       huit plafonds de la Sécurité sociale.
-    creation: 1963
+    creation: 1952
     fermeture: null
     extinction: null
     succede_a: []
@@ -1214,8 +1214,9 @@ inventaire:
       Régime additionnel de retraite des enseignants du privé sous contrat
     famille: special
     population: >-
-      Les maîtres de l'enseignement privé sous contrat, payés par l'État, en plus du
-      régime général et de l'Agirc-Arrco, depuis 2005.
+      Les maîtres de l'enseignement privé sous contrat, payés par l'État, depuis 2005
+      : en plus du régime général et de leur complémentaire, l'Agirc-Arrco, ou l'Ircantec
+      s'ils sont recrutés depuis 2017.
     creation: 2005
     fermeture: null
     extinction: null
@@ -2075,7 +2076,7 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: apc
-    couverture: a_modeliser
+    couverture: prestation
     statuts: []
     textes:
     - {reference: "décret n° 80-7 du 2 janvier 1980 relatif aux conditions de cessation\
@@ -2096,15 +2097,12 @@ inventaire:
         \ collective pour liquider et payer les avantages du décret n° 80-7, à compter\
         \ du 1er juin 1987", id: LEGIARTI000006462912}
     manque: >-
-      Aucun statut ne porte le maître du privé jusqu'au départ anticipé : le statut
-      `maitre_enseignement_prive` route le régime général, l'Agirc-Arrco et le régime
-      additionnel, et liquide au droit commun. Manquent l'âge du maître titulaire public
-      (cinquante-cinq ans pour quinze ans d'échelle d'instituteur, soixante sinon, puis
-      les âges de la fonction publique), la condition de quinze ans de services, et
-      l'avantage lui-même : une pension du régime général et de la complémentaire liquidées
-      comme à l'âge du taux plein, sur les seuls services d'enseignement, servies jusqu'à
-      la pension réelle du régime général, puis éteintes. La fiche `retrep_avantages_temporaires`
-      le décrit en dix versions, du 1er janvier 1980 à aujourd'hui.
+      Personne n'y cotise : le régime n'a donc ni barème ni statut à lui. L'avantage
+      est servi depuis le 4 décembre 2026 aux deux statuts du maître (`moteur/js/droit/retrep.js`),
+      d'après les dix versions de la fiche `retrep_avantages_temporaires`, du 1er janvier
+      1980 à aujourd'hui. Restent sa réversion de 1981 à 2006, la majoration de qui
+      cotise au-delà de l'âge légal et de la durée requise (R. 914-125), et la rente
+      du maître invalide après l'avantage.
 
   - code: caisses_locales_alsace_moselle
     nom: >-
@@ -2231,7 +2229,7 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: caisse_des_depots
-    couverture: a_modeliser
+    couverture: prestation
     statuts: []
     textes:
     - {reference: "loi n° 89-1007 du 31 décembre 1989 relative au corps des ingénieurs\
@@ -2252,16 +2250,12 @@ inventaire:
         \ la direction des politiques sociales, février 2026 (« ATC ICNA », rubrique\
         \ Retraite)", id: null}
     manque: >-
-      Aucun statut ne distingue l'ICNA du fonctionnaire civil de l'État (il se saisit
-      sous le statut super-actif, qui lui oppose 25 puis 27 ans de services et refuse
-      sa bonification du cinquième), et le moteur ne sait pas servir une prestation
-      temporaire : ni l'allocation ni le complément ne sont servis. Les deux fiches
-      sont lues au texte depuis le 24 novembre 2026 (action 191) : `atc_icna_allocation`,
-      version par version à la date de radiation et ligne par ligne au mois de perception,
-      et `atc_icna_complement_individuel`, sa formule de 2016 lue au fac-similé. L'indemnité
-      spéciale de qualification d'un premier contrôleur, mois par mois de 1998 à 2026,
-      chaque montant à son arrêté, est préparée hors du dépôt (dossier du projet `architecture/atc-icna/`,
-      versions-proposees.yaml, § 2), à verser avec la prestation temporaire.
+      L'allocation est servie depuis le 4 décembre 2026 au statut `icna` (`moteur/js/droit/temporaire.js`),
+      d'après la fiche `atc_icna_allocation`, version par version à la date de radiation
+      et ligne par ligne au mois de perception, sur l'indemnité spéciale de qualification
+      d'un premier contrôleur (`indemnite_speciale_qualification_icna`, mois par mois
+      de 1998 à 2026). Reste le complément individuel temporaire de 2016 (fiche `atc_icna_complement_individuel`,
+      sa formule lue au fac-similé), que le moteur ne sert pas.
 
   - code: cantonniers_etat
     nom: >-

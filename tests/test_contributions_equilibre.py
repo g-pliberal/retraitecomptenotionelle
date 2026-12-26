@@ -14,13 +14,19 @@ TRAJECTOiRE les comptent, est dans ``tests/test_cycle_de_vie_references.py``.
 from __future__ import annotations
 
 import datetime as dt
+import json
+import shutil
+import subprocess
+from pathlib import Path
 
 import pytest
 
 from retraite_notionnelle import contributions_equilibre as ce
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.config import RACINE_DONNEES, Parametres
-from retraite_notionnelle.remuneration import _montant, charger_prelevements
+from retraite_notionnelle.remuneration import (
+    ConstructeurFiche, _montant, bloc_droit_en_vigueur, charger_prelevements,
+    profil_de_la_fiche, smic_annuel)
 
 import facade
 from facade import Carriere, Simulateur
@@ -117,6 +123,118 @@ def test_la_fiche_de_paie_porte_le_dernier_bareme_de_la_ceg_et_de_la_cet(regles)
                 pytest.approx(fiche)), (code, multiple)
 
 
+#: Les codes des deux contributions, dans la règle et sur la fiche de paie.
+POSTES = {"ceg": "equilibre_general", "cet": "equilibre_technique"}
+
+
+def test_la_fiche_de_paie_nomme_les_regimes_qui_les_rendent_dues(regles):
+    """La CEG et la CET financent « les charges d'anticipation du régime » et
+    ne se demandent qu'à ses « participants » (accord du 17 novembre 2017,
+    article 37, KALIARTI000036731900). La fiche de paie nomme les régimes dont
+    l'affiliation les rend dues, les mêmes que la règle de la carrière : elle
+    ne nommait que celui de Mayotte, qui les écartait, et les prélevait à tout
+    autre salarié d'une caisse qui n'est pas l'Agirc-Arrco."""
+    postes = {poste.code: poste
+              for poste in charger_prelevements(RACINE_DONNEES).profils["salarie_prive"].postes}
+    for code, poste in POSTES.items():
+        assert postes[poste].due_avec == regles[code].regimes, code
+
+
+#: L'année de l'entrée, puis les contributions dues au-dessus du plafond. Le
+#: navigant n'a que sa caisse, la CRPN, pour complémentaire ; l'agent du port
+#: de Strasbourg recruté depuis 2016 et celui de la caisse des mines ont
+#: l'Ircantec ; le membre d'une congrégation, la seule Cavimac ; le ministre du
+#: culte paie la CEG, que le « taux de base » de la Cavimac porte, sans la CET.
+#: Le mineur recruté avant septembre 2010, au régime des mines et à
+#: l'Agirc-Arrco par la Carcom, les doit toutes deux, et sa fiche les taisait.
+#: Le salarié de Mayotte est à ``tests/test_mayotte.py`` : la fiche de paie de
+#: la page ne couvre pas l'outre-mer.
+SUR_LA_FICHE = {
+    ("salarie_prive_non_cadre", 2010): ["ceg", "cet"],
+    ("salarie_prive_cadre", 2010): ["ceg", "cet"],
+    ("agent_sncf", 2026): ["ceg", "cet"],
+    ("mineur", 2010): ["ceg", "cet"],
+    ("ministre_du_culte", 2010): ["ceg"],
+    ("personnel_navigant", 2010): [],
+    ("personnel_navigant", 2026): [],
+    ("agent_port_strasbourg", 2026): [],
+    ("agent_statutaire_canssm", 2010): [],
+    ("membre_congregation", 2010): [],
+}
+
+
+def _sur_la_fiche_du_portage(cas: list[tuple[str, int, int, float]]) -> list[list[str]]:
+    """Les contributions d'équilibre de la fiche de paie de chaque cas, par le
+    moteur du site."""
+    script = """
+import { readFileSync } from "node:fs";
+import { Contexte } from "./moteur/js/contexte.js";
+import { ConstructeurFiche, blocDroitEnVigueur, profilDeLaFiche, smicAnnuel }
+  from "./moteur/js/remuneration.js";
+const simulateur = new Contexte(
+  JSON.parse(readFileSync("moteur/donnees.json", "utf8"))).simulateur();
+const { macro, catalogue, affiliations } = simulateur;
+const sortie = JSON.parse(process.argv[1]).map(([statut, entree, annee, brut]) => {
+  const profil = simulateur.baremePrelevements.profil(
+    profilDeLaFiche(affiliations, catalogue, statut, annee, entree));
+  const bloc = blocDroitEnVigueur(
+    catalogue, affiliations, statut, annee, 0.0, macro, entree);
+  return new ConstructeurFiche(profil).fiche(
+    annee, brut, macro.plafond_securite_sociale.valeur(annee), smicAnnuel(macro, annee), bloc)
+    .lignes.map((ligne) => ligne.code).filter((code) => code.startsWith("equilibre_"));
+});
+process.stdout.write(JSON.stringify(sortie));
+"""
+    execution = subprocess.run(
+        ["node", "--input-type=module", "-e", script, json.dumps(cas)],
+        cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
+        encoding="utf-8", check=False)
+    assert execution.returncode == 0, execution.stderr[-2000:]
+    return json.loads(execution.stdout)
+
+
+def test_la_fiche_de_paie_ne_les_preleve_qu_aux_affilies_de_l_agirc_arrco(simulateur, regles):
+    """« Les personnes mentionnées à l'article L. 311-2 [...] qui ne relèvent
+    pas d'un régime complémentaire de retraite géré par une institution de
+    retraite complémentaire autorisée [...] sont affiliés obligatoirement à une
+    de ces institutions » (L. 921-1 du code de la sécurité sociale,
+    LEGIARTI000047452643) : qui a sa propre complémentaire n'est pas à
+    l'Agirc-Arrco, et n'en doit pas les contributions. Chaque statut dont le
+    modèle sait la fiche de paie, entré en 2010 ou en 2026 et payé 1,2 plafond,
+    dans les deux moteurs."""
+    macro, catalogue, affiliations = (
+        simulateur.macro, simulateur.catalogue, simulateur.affiliations)
+    prelevements = charger_prelevements(RACINE_DONNEES)
+    annee = prelevements.annee
+    plafond = macro.plafond_securite_sociale(annee)
+    cas, attendus, obtenus = [], [], []
+    for statut in affiliations.codes:
+        for entree in (2010, 2026):
+            profil = profil_de_la_fiche(affiliations, catalogue, statut, annee, entree)
+            if profil is None:
+                continue
+            regimes = frozenset(affiliations.regimes(statut, annee, entree))
+            dues = [code for code in POSTES if regles[code].due_pour(statut, regimes)]
+            assert dues == SUR_LA_FICHE.get((statut, entree), dues), (statut, entree)
+            bloc = bloc_droit_en_vigueur(catalogue, affiliations, statut, annee,
+                                         macro=macro, annee_entree=entree)
+            fiche = ConstructeurFiche(prelevements.profil(profil)).fiche(
+                annee, 1.2 * plafond, plafond, smic_annuel(macro, annee), bloc)
+            cas.append((statut, entree, annee, 1.2 * plafond))
+            attendus.append([POSTES[code] for code in dues])
+            obtenus.append([ligne.code for ligne in fiche.lignes
+                            if ligne.code.startswith("equilibre_")])
+    vus = {(statut, entree) for statut, entree, *_ in cas}
+    assert set(SUR_LA_FICHE) <= vus
+    ecarts = {(statut, entree): (obtenu, attendu)
+              for (statut, entree, *_), obtenu, attendu in zip(cas, obtenus, attendus)
+              if obtenu != attendu}
+    assert ecarts == {}
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
+    assert _sur_la_fiche_du_portage(cas) == attendus
+
+
 # -- une carrière -----------------------------------------------------------------
 
 
@@ -159,10 +277,12 @@ def test_la_cet_n_est_due_qu_au_dela_du_plafond(simulateur):
                                           + dessus * 0.0035)
 
 
-@pytest.mark.parametrize("affiliation", ["fonctionnaire_etat", "contractuel_public", "artisan"])
+@pytest.mark.parametrize("affiliation", [
+    "fonctionnaire_etat", "contractuel_public", "artisan", "personnel_navigant"])
 def test_qui_n_est_pas_a_l_agirc_arrco_n_en_verse_aucune(simulateur, affiliation):
-    """Le fonctionnaire, le contractuel public, à l'Ircantec, et l'artisan
-    n'en versent aucune."""
+    """Le fonctionnaire, le contractuel public, à l'Ircantec, l'artisan et le
+    navigant, à la caisse de retraite du personnel navigant, n'en versent
+    aucune."""
     revenus = {annee: 30_000.0 for annee in (1990, 2010, 2020)}
     assert facade.contributions_d_une_carriere(simulateur, _carriere(affiliation, revenus)) == {}
 

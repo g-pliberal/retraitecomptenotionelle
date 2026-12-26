@@ -71,16 +71,30 @@
  * cesse à l'âge de l'inapte, et ses trimestres à échoir, comptés au jour où
  * il se liquide, s'arrêtent à cet âge quand ce jour suit la lettre.
  *
- * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
- * public et ceux du premier degré hors échelle qui complètent les quinze ans
- * jusqu'en 2006, la limite d'âge minorée de R. 914-128, la condition des six
- * mois sur l'indice du traitement de l'invalide, sa rente viagère et sa
- * majoration pour tierce personne au-delà de l'avantage, celles du maître qui
- * n'en a pas (R. 914-133, R. 914-134 et R. 914-136), les
- * trimestres à échoir dans les complémentaires, la majoration de D. 351-1-4,
- * la réversion de 1981 à 2006, la durée limitée aux seuls services quand la
- * carrière en compte d'autres, et les lettres ministérielles qui neutralisent
- * la pension du régime général servie ensuite.
+ * L'avantage ne compte que les services de maître et les années sans service que
+ * la version leur assimile, au régime général comme aux complémentaires
+ * (`auTitreDesServices`, `periodes_comptees`) : le service national depuis 1981, hors
+ * celui que compte une pension de l'État jusqu'en 2006 (décret n° 80-7, article 4,
+ * 3°) ; la maladie, la maternité et l'accident du travail ; de 1981 à 2006, ceux-ci et
+ * l'invalidité entre deux périodes de services seulement (article 5, 4°). Les congés
+ * où le maître reste en activité comptent dans les quinze ans exigés depuis 2006, et
+ * dans l'ancienneté du régime additionnel (`servicesDuMaitre`). La minoration et la fin, qui lisent la durée
+ * tous régimes, comptent toute la carrière.
+ *
+ * Ce que ce module ne lit pas encore : dans l'avantage de 1980 à 2006,
+ * l'enseignement public que ne pensionne pas l'État (décret n° 80-7, article 4, 2°)
+ * et l'activité professionnelle qui a ouvert le contrat (article 5, 2°) ; les
+ * services d'instituteur titulaire du public et ceux du premier degré hors échelle
+ * qui complètent les quinze ans jusqu'en 2006 ; la limite d'âge minorée de
+ * R. 914-128, la condition des six mois sur l'indice du traitement de l'invalide, sa
+ * rente viagère et sa majoration pour tierce personne au-delà de l'avantage, celles
+ * du maître qui n'en a pas (R. 914-133, R. 914-134 et R. 914-136), les trimestres à
+ * échoir dans les complémentaires, la majoration de D. 351-1-4, la réversion de 1981
+ * à 2006, les lettres ministérielles qui neutralisent la pension du régime général
+ * servie ensuite ; du régime additionnel, la pension de qui avait l'ancienneté sans
+ * être encore maître au 1er septembre 2005, la réversion (R. 914-142) et, dans les
+ * pensions dont il est une fraction, la complémentaire de l'indépendant et la
+ * majoration de dix pour cent pour trois enfants, sauf dans l'avantage temporaire.
  */
 
 import {
@@ -90,10 +104,13 @@ import {
 import { AnneeCarriere } from "../carriere.js";
 import { DateMois, premierMoisDepuis } from "../calendrier.js";
 import * as liquidation from "./liquidation.js";
+import { construire } from "./releve.js";
 import * as compter from "./compter.js";
+import * as coordonner from "./coordonner.js";
 import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
 import * as invalidite from "./invalidite.js";
+import { cotisationsDeLAgent } from "./anciennete.js";
 import { primesSoumises } from "../primes.js";
 import { menerAuMois } from "../revalorisation.js";
 
@@ -130,15 +147,143 @@ export const CODE_DE_LA_MAJORATION = "retrep_majoration_tierce_personne";
 
 /**
  * Les régimes dont l'avantage reprend la liquidation : le régime général et
- * les complémentaires du salarié ; le régime additionnel, servi à ses
- * conditions, n'en est pas.
+ * les complémentaires du maître, l'Ircantec pour qui est recruté depuis le 1er
+ * janvier 2017 (L. 921-2-1 du code de la sécurité sociale) ; le régime
+ * additionnel, servi à ses conditions, n'en est pas.
  */
 export const REGIMES_DE_L_AVANTAGE = new Set([
-  "regime_general", "arrco", "arrco_tranche_2", "agirc", "agirc_arrco", "unirs",
+  "regime_general", "arrco", "arrco_tranche_2", "agirc", "agirc_arrco", "unirs", "ircantec",
 ]);
+
+/** Cette année est-elle celle d'un maître ? */
+const duMaitre = (ligne) => STATUTS_DU_MAITRE.includes(ligne.affiliation);
+
+/** Les années sans service que la version compte avec les services (`periodes_comptees`). */
+function periodesComptees(moteur, carriere, comment) {
+  const comptees = version(moteur, carriere)?.parametres?.periodes_comptees ?? {};
+  return new Set(comptees[comment] ?? []);
+}
+
+/**
+ * L'État compte-t-il cette année dans une pension à laquelle l'assuré a droit ? Le
+ * fonctionnaire passé d'une collectivité à l'État, ou l'inverse, a une seule pension pour
+ * tous ses services, du régime qu'il quitte (`coordonner.servicesDeLaPension`).
+ */
+function pensionneeParLEtat(moteur, carriere, { affiliation, annee }) {
+  const { regimes, cle, regimesDuStatut } = coordonner.servicesDeLaPension(
+    moteur, FONCTION_PUBLIQUE, carriere);
+  return [FONCTION_PUBLIQUE, "militaires"].includes(cle)
+    && regimesDuStatut(affiliation, annee).some((code) => regimes.has(code))
+    && coordonner.droitAPension(moteur, FONCTION_PUBLIQUE, carriere,
+      carriere.anneeLiquidation)?.pension === true;
+}
+
+/**
+ * La carrière que l'avantage liquide : ses services de maître et les années sans
+ * service que la version compte avec eux (`periodes_comptees`). Il ne prend « en
+ * considération que la durée d'assurance » au régime général et les droits « auprès
+ * de la ou des institutions de retraite complémentaire au titre » de ces services
+ * (R. 914-124 et R. 914-122 ; L. 914-1-1 ; avant le 29 juillet 2006, décret
+ * n° 80-7, articles 4, 5 et 8), avec les majorations pour enfants, que la carrière
+ * porte. `toujours` : depuis 2006, le service national et les congés où le maître
+ * reste en activité ; `hors_pension_de_l_etat` : avant, le service national que ne
+ * pensionne pas l'État (article 4, 3°) ; `entre_deux_services` : les périodes de
+ * l'article 5, 4°, « sous réserve qu'elles soient comprises entre des périodes de
+ * services ». Le chômage, l'éducation d'un enfant n'en sont jamais. Les salaires d'un
+ * autre métier n'entrent pas dans le salaire annuel moyen : l'avantage se calcule « à
+ * partir des années correspondant à la carrière d'enseignant » (circulaire Cnav
+ * n° 2025-9, point 1.1 ; lecture déclarée, `a_relire` de la fiche).
+ */
+function auTitreDesServices(moteur, carriere) {
+  const toujours = periodesComptees(moteur, carriere, "toujours");
+  const horsPension = periodesComptees(moteur, carriere, "hors_pension_de_l_etat");
+  const entre = periodesComptees(moteur, carriere, "entre_deux_services");
+  const services = carriere.lignes
+    .filter((ligne) => duMaitre(ligne) && ligne.type_periode === "emploi")
+    .map((ligne) => ligne.annee);
+  const [premiere, derniere] = [Math.min(...services), Math.max(...services)];
+  const siennes = carriere.lignes.filter((ligne) => {
+    if (ligne.type_periode === "service_militaire") {
+      return toujours.has("service_militaire") || (horsPension.has("service_militaire")
+        && !pensionneeParLEtat(moteur, carriere, ligne));
+    }
+    return duMaitre(ligne) && (ligne.type_periode === "emploi"
+      || toujours.has(ligne.type_periode)
+      || (entre.has(ligne.type_periode) && ligne.annee > premiere && ligne.annee < derniere));
+  });
+  return siennes.length === carriere.lignes.length ? carriere : carriere.avecLignes(siennes);
+}
+
+/**
+ * Les congés où le maître reste en activité, dans les conditions du titulaire du public
+ * (L. 914-1), dont il a l'assurance maladie depuis le 1er septembre 2005 (L. 712-10-1 du
+ * code de la sécurité sociale).
+ */
+const CONGES_EN_ACTIVITE = Object.freeze(["maladie", "maternite", "accident_travail"]);
+
+/**
+ * La carrière où se comptent « les services accomplis au titre des fonctions de
+ * maîtres » (R. 914-122, 1°, et R. 914-138) : l'année de l'un de ces `conges` y est une
+ * année de services, dont seule la durée se lit. Le service national reste à part :
+ * l'avantage le compte, l'ancienneté du régime additionnel non.
+ */
+function servicesDuMaitre(carriere, conges = CONGES_EN_ACTIVITE) {
+  const enConge = (ligne) => duMaitre(ligne) && conges.includes(ligne.type_periode);
+  return !carriere.lignes.some(enConge) ? carriere
+    : carriere.avecLignes(carriere.lignes.map((ligne) => (enConge(ligne)
+      ? new AnneeCarriere({
+        ...ligne, type_periode: "emploi", cotisations_versees: true, revenu: 1.0,
+      }) : ligne)));
+}
+
+/**
+ * La même, dans les durées que l'avantage exige : les congés en sont depuis le décret
+ * n° 2006-933 (`toujours`) ; celui de 1980 tient les périodes de maladie à part des
+ * services, et n'ajoute depuis 1981 celles qu'ils encadrent qu'à la durée liquidée
+ * (article 5, 4° ; `auTitreDesServices`).
+ */
+function servicesDeLAvantage(moteur, carriere) {
+  const toujours = periodesComptees(moteur, carriere, "toujours");
+  return servicesDuMaitre(carriere, CONGES_EN_ACTIVITE.filter((conge) => toujours.has(conge)));
+}
 
 /** Le régime additionnel des maîtres, qui peut partir avec l'avantage. */
 export const REGIME_ADDITIONNEL = "enseignants_prive_additionnel";
+
+/**
+ * L'ancienneté que le régime additionnel demande à ce maître, en années : les
+ * quinze ans de la loi n° 2005-5 (article 3, II), relevés à dix-sept depuis le
+ * 1er juillet 2011 par les paliers d'un emploi de fonctionnaire, selon l'année
+ * où les quinze ans sont atteints (loi n° 2010-1330, article 38, XI et XIX ;
+ * décret n° 2011-2103, article 6 ; `anciennete_relevee_comme` de la version).
+ */
+function ancienneteDeLAdditionnel(moteur, carriere, regle) {
+  const annees = Number(regle.anciennete_ans);
+  return regle.anciennete_relevee_comme === undefined ? annees
+    : compter.servicesActifsRequis(moteur, servicesDuMaitre(carriere),
+      regle.anciennete_relevee_comme, [...STATUTS_DU_MAITRE], annees);
+}
+
+/** Le maître a-t-il, à son départ, l'ancienneté du régime additionnel ? */
+function ancienneteAcquise(moteur, carriere, regle) {
+  const age = servicesDuMaitre(carriere).ageDeService([...STATUTS_DU_MAITRE],
+    ancienneteDeLAdditionnel(moteur, carriere, regle));
+  return age !== null && age <= carriere.age_liquidation + EPSILON;
+}
+
+/**
+ * La pension additionnelle du maître parti sans avantage temporaire n'est-elle
+ * servie qu'à l'âge légal ? Celle de qui a l'ancienneté, « à la condition : 1° Qu'ils
+ * aient atteint l'âge prévu à l'article 3 de la loi n° 2005-5 […] et aient été
+ * admis à la retraite » (R. 914-138) : celui que le régime général sert plus tôt,
+ * la carrière longue ou le handicap, l'attend. Le capital de qui ne l'a pas vient
+ * avec la pension du régime général (R. 914-139).
+ */
+export function additionnelALAgeLegal(moteur, carriere) {
+  const regle = version(moteur, carriere)?.parametres?.regime_additionnel;
+  return regle !== undefined && dateDEffet(carriere) >= String(regle.depuis)
+    && ancienneteAcquise(moteur, carriere, regle);
+}
 
 /**
  * La date où part le régime additionnel du maître qui a l'avantage : celle de
@@ -157,22 +302,54 @@ export function departDeLAdditionnel(moteur, carriere, avantage) {
   if (regle === undefined || premierJour(avantage.debut) < String(regle.depuis)) {
     return null;
   }
-  const age = carriere.ageDeService([...STATUTS_DU_MAITRE], Number(regle.anciennete_ans));
-  return age !== null && age <= carriere.age_liquidation + EPSILON ? avantage.debut : null;
+  return ancienneteAcquise(moteur, carriere, regle) ? avantage.debut : null;
 }
 
 /**
  * Les pensions dont le maître parti sans avantage reçoit la fraction : celles
  * « du régime général de la sécurité sociale, du régime des assurances
  * sociales agricoles ainsi que des régimes de retraite complémentaire
- * obligatoires » (R. 914-140) ; les complémentaires que le modèle sert au
- * salarié.
+ * obligatoires » (R. 914-140), de ses services de maître ou d'un autre métier :
+ * entières, elles sont « proratisées à raison des périodes de services ».
  */
 const REGIMES_DE_LA_FRACTION = new Set([...REGIMES_DE_L_AVANTAGE, "msa_salaries"]);
+
+/**
+ * La durée d'assurance des pensions de base de la fraction, au régime général et aux
+ * assurances sociales agricoles, et aux régimes que l'une d'elles liquide avec eux
+ * (`releve.groupes`).
+ */
+function dureeDesPensions(releve) {
+  const membres = [REGIME_GENERAL, "msa_salaries"]
+    .flatMap((code) => releve.groupes.get(code) ?? [code]);
+  return releve.durees.cumulPlafonne("assurance", [...new Set(membres)]);
+}
 
 /** Vrai pendant le chiffrage de l'additionnel : ses liquidations d'essai le
  * calculent par ses points, sans boucler. */
 let enCalculDeLAdditionnel = false;
+
+/**
+ * Ce que reçoit, sans pension additionnelle, qui n'a pas l'ancienneté `requise`
+ * de R. 914-138 : « un capital égal au montant des cotisations salariales qu'ils
+ * ont acquittées […], revalorisées conformément à l'évolution de l'indice INSEE
+ * des prix à la consommation hors tabac » (décret n° 2005-1233, article 6, puis
+ * R. 914-139, dernier alinéa), que l'indice des prix du modèle, tabac compris,
+ * approche.
+ */
+function capitalDesCotisations(moteur, carriere, requise) {
+  const effet = carriere.anneeLiquidation;
+  const capital = cotisationsDeLAgent(moteur, carriere, REGIME_ADDITIONNEL,
+    (annee) => moteur.macro.coefficientPrix(annee, effet));
+  const services = servicesDuMaitre(carriere).dureeDeService([...STATUTS_DU_MAITRE], effet);
+  return {
+    montant: 0.0,
+    capital,
+    detail: `pension non attribuée : ${services.toFixed(2)} ans de services de maître, `
+      + `il en faut ${requise.toFixed(2)} ; cotisations du maître rendues en un capital, `
+      + `revalorisées sur les prix, ${capital.toFixed(2)} € (R. 914-138 et R. 914-139)`,
+  };
+}
 
 /**
  * La pension du régime additionnel, en euros par an à sa date d'effet : « une
@@ -181,14 +358,17 @@ let enCalculDeLAdditionnel = false;
  * n° 2005-1233, article 7, puis R. 914-140). Au maître admis à l'avantage,
  * la fraction « du montant des avantages temporaires de retraite servis par
  * l'Etat » ; à celui qui part directement au régime général, celle de ses
- * pensions « proratisées à raison des périodes de services » de maître
- * (arrêté du 28 juillet 2006, article 2), sur sa durée d'assurance. La
- * fraction suit la date d'admission (`fraction` de `regime_additionnel`).
- * null quand la version ne la dit pas, avant le 1er septembre 2005, sans
- * l'ancienneté de R. 914-138 (le capital des cotisations, que les points
- * approchent) ou dans la liquidation qui chiffre l'avantage lui-même.
+ * pensions « proratisées à raison des périodes de services qui auraient été
+ * retenues » pour l'avantage (arrêté du 28 juillet 2006, article 2 ;
+ * `auTitreDesServices`), sur leur durée d'assurance. Les pensions qu'un départ
+ * précédent sert déjà, menées à cette date (`servies`, `departs.js`), sont ces
+ * « sommes perçues ». La fraction suit la date d'admission (`fraction` de
+ * `regime_additionnel`). Sans l'ancienneté de R. 914-138, aucune pension, et le
+ * capital des cotisations (`capitalDesCotisations`). null quand la version ne dit
+ * pas la fraction, avant le 1er septembre 2005, ou dans la liquidation qui chiffre
+ * l'avantage lui-même.
  */
-export function pensionAdditionnelle(moteur, carriere) {
+export function pensionAdditionnelle(moteur, carriere, servies = []) {
   if (enCalculDeLAdditionnel || carriere.age_liquidation === null
       || carriere.age_liquidation === undefined) {
     return null;
@@ -198,14 +378,15 @@ export function pensionAdditionnelle(moteur, carriere) {
   if (regle?.fraction === undefined || jour === null || jour < String(regle.depuis)) {
     return null;
   }
-  const age = carriere.ageDeService([...STATUTS_DU_MAITRE], Number(regle.anciennete_ans));
-  if (age === null || age > carriere.age_liquidation + EPSILON) {
-    return null;
+  if (!ancienneteAcquise(moteur, carriere, regle)) {
+    return capitalDesCotisations(moteur, carriere,
+      ancienneteDeLAdditionnel(moteur, carriere, regle));
   }
   enCalculDeLAdditionnel = true;
   try {
     const [taux, libelle] = fractionDeLAdditionnel(moteur, carriere, regle, jour);
-    const avantage = examiner(moteur, carriere);
+    const percues = servies.filter(({ regime }) => REGIMES_DE_LA_FRACTION.has(regime));
+    const avantage = percues.length > 0 ? null : examiner(moteur, carriere);
     if (avantage !== null) {
       const { montant } = chiffrer(moteur, carriere, avantage);
       return {
@@ -217,21 +398,20 @@ export function pensionAdditionnelle(moteur, carriere) {
     const contexte = new liquidation.Contexte(moteur, []);
     const liquidee = liquidation.liquider(liquidation.demandeDeDepart(carriere),
       new liquidation.Etat(carriere), contexte);
-    let pensions = 0.0;
-    for (const pension of liquidee.regimes) {
-      if (REGIMES_DE_LA_FRACTION.has(pension.regime)) {
-        pensions += pension.montant;
-      }
-    }
-    // Quatre trimestres par année de services.
-    const services = 4 * carriere.dureeDeService([...STATUTS_DU_MAITRE], carriere.anneeLiquidation);
-    const trimestres = carriere.trimestresActuels;
-    const prorata = trimestres > 0 ? Math.min(1.0, services / trimestres) : 0.0;
+    const dejaPercus = new Set(percues.map(({ regime }) => regime));
+    const pensions = [...percues, ...liquidee.regimes.filter(({ regime }) => (
+      REGIMES_DE_LA_FRACTION.has(regime) && !dejaPercus.has(regime)))]
+      .reduce((somme, { montant }) => somme + montant, 0.0);
+    const trimestres = dureeDesPensions(liquidee.releve);
+    const siennes = auTitreDesServices(moteur, carriere);
+    const services = siennes === carriere ? trimestres
+      : Math.min(trimestres, dureeDesPensions(construire(moteur, siennes)));
+    const prorata = trimestres > 0 ? services / trimestres : 0.0;
     return {
       montant: taux * pensions * prorata,
       detail: `${libelle} des pensions ${pensions.toFixed(2)} €`
-        + (prorata < 1.0 - EPSILON
-          ? ` × ${services.toFixed(2)} trimestres de services sur ${trimestres}` : "")
+        + (services < trimestres
+          ? ` × ${services} trimestres de services sur ${trimestres}` : "")
         + " (R. 914-140 ; arrêté du 28 juillet 2006, article 2)",
     };
   } finally {
@@ -262,7 +442,9 @@ function fractionDeLAdditionnel(moteur, carriere, regle, jour) {
   const statuts = [...STATUTS_DU_MAITRE];
   const bascule = String(ligne.admis_depuis);
   const legal = ageLegalDeLAssure(moteur, carriere);
-  const desServices = carriere.dateDeService(statuts, Number(regle.anciennete_ans));
+  const services = servicesDuMaitre(carriere);
+  const desServices = services.dateDeService(statuts,
+    ancienneteDeLAdditionnel(moteur, carriere, regle));
   if (legal !== null && desServices !== null) {
     const ouverture = carriere.dateDeLAge(legal[0]);
     const remplies = desServices.plusMois(1).rang > ouverture.rang
@@ -272,9 +454,9 @@ function fractionDeLAdditionnel(moteur, carriere, regle, jour) {
       return [taux, `${(100 * taux).toFixed(0)} % (conditions remplies avant le ${bascule})`];
     }
   }
-  const total = carriere.dureeDeService(statuts, carriere.anneeLiquidation);
+  const total = services.dureeDeService(statuts, carriere.anneeLiquidation);
   const [an, mois] = String(ligne.services_depuis).split("-").map(Number);
-  const avant = carriere.dureeDeServiceAvant(statuts, new DateMois(an, mois),
+  const avant = services.dureeDeServiceAvant(statuts, new DateMois(an, mois),
     carriere.anneeLiquidation);
   const apres = Math.max(0.0, total - avant);
   const taux = total > 0
@@ -323,6 +505,7 @@ function ageParNaissance(carriere, table) {
  */
 export function ageDeLInstituteur(moteur, carriere, parametres) {
   const statuts = [STATUT_DE_L_INSTITUTEUR];
+  const services = servicesDeLAvantage(moteur, carriere);
   const date = dateDEffet(carriere);
   let age = null;
   let annees = Number(parametres.services_requis_ans);
@@ -346,13 +529,13 @@ export function ageDeLInstituteur(moteur, carriere, parametres) {
       return null;
     }
     age = derogation.ageOuverture;
-    annees = compter.servicesActifsRequis(moteur, carriere, CLASSEMENT_DE_L_INSTITUTEUR,
+    annees = compter.servicesActifsRequis(moteur, services, CLASSEMENT_DE_L_INSTITUTEUR,
       statuts, derogation.servicesRequis);
   }
   if (age === null || !(annees > 0)) {
     return null;
   }
-  if (anneesSurLEchelle(carriere, parametres) + EPSILON < annees) {
+  if (anneesSurLEchelle(services, parametres) + EPSILON < annees) {
     return null;
   }
   return age;
@@ -369,7 +552,8 @@ function anneesSurLEchelle(carriere, parametres) {
   const complet = parametres.services_echelle_a_temps_complet === true;
   let total = 0.0;
   for (const ligne of carriere.lignes) {
-    if (ligne.annee > carriere.anneeLiquidation || ligne.affiliation !== STATUT_DE_L_INSTITUTEUR) {
+    if (ligne.annee > carriere.anneeLiquidation || ligne.affiliation !== STATUT_DE_L_INSTITUTEUR
+        || ligne.type_periode !== "emploi") {
       continue;
     }
     const quotite = Number(ligne.quotite ?? 1.0);
@@ -412,8 +596,7 @@ function sousContratAuDepart(carriere) {
     return false;
   }
   const derniere = Math.max(...lignes.map((ligne) => ligne.annee));
-  return lignes.some((ligne) => ligne.annee === derniere
-    && STATUTS_DU_MAITRE.includes(ligne.affiliation));
+  return lignes.some((ligne) => ligne.annee === derniere && duMaitre(ligne));
 }
 
 /**
@@ -672,15 +855,20 @@ const EXAMENS = new WeakMap();
 function examinerSansMemoire(moteur, carriere) {
   const lue = version(moteur, carriere);
   const parametres = lue?.parametres ?? {};
-  if (parametres.services_requis_ans === undefined) {
+  // Qui n'a pas enseigné une année n'a ni salaire ni droit que l'avantage liquide.
+  if (parametres.services_requis_ans === undefined
+      || carriere.dureeDeService([...STATUTS_DU_MAITRE], carriere.anneeLiquidation) === 0) {
     return null;
   }
   // Le maître en incapacité permanente n'a pas de durée à justifier (décret
   // n° 80-7, article 1er, troisième alinéa ; R. 914-121, 2°).
   const sansDuree = incapable(carriere, parametres)
     && parametres.dispenses_d_age.incapacite_sans_duree_de_services === true;
-  const ageDesServices = carriere.ageDeService([...STATUTS_DU_MAITRE],
-    Number(parametres.services_requis_ans));
+  // Le service national y compte depuis 1981 (décret n° 80-7, article 4, 3° ;
+  // R. 914-122, 2°).
+  const appel = compter.anneesDeServiceMilitaire(auTitreDesServices(moteur, carriere));
+  const ageDesServices = servicesDeLAvantage(moteur, carriere).ageDeService(
+    [...STATUTS_DU_MAITRE], Number(parametres.services_requis_ans) - appel);
   if (!sansDuree
       && (ageDesServices === null || ageDesServices > carriere.age_liquidation + EPSILON)) {
     return null;
@@ -698,8 +886,8 @@ function examinerSansMemoire(moteur, carriere) {
   const echelle = instituteur !== null;
   // L'enseignant titulaire du public né la même année : l'instituteur, de
   // catégorie active, pour le maître de l'échelle ; ses services y sont
-  // lus comme ceux de cet emploi.
-  const jumeau = enseignantDuPublic(carriere, echelle);
+  // lus comme ceux de cet emploi, où ses congés en sont.
+  const jumeau = enseignantDuPublic(servicesDuMaitre(carriere), echelle);
   if (!ouvert(commun) && !ouvert(instituteur)
       && dispense(moteur, carriere, parametres, jumeau) === null) {
     return null;
@@ -751,15 +939,17 @@ function anticipe(carriere, parametres) {
 /**
  * Le montant annuel de l'avantage : la liquidation « pour les assurés âgés
  * de soixante-cinq ans », celle du départ sans décote ni coefficient
- * d'anticipation, du régime général et des complémentaires, minorée. De 2005
+ * d'anticipation, du régime général et des complémentaires, au titre des seuls
+ * services de maître (`auTitreDesServices`), minorée. De 2005
  * à juillet 2006, la base se proratise « sur la base de 160 trimestres »
  * (instruction du ministère), lue comme un plafond de la durée de la
  * génération (lot du 4 décembre, Q96).
  */
 export function chiffrer(moteur, carriere, avantage, quand = null) {
   const contexte = new liquidation.Contexte(moteur, ["decote_surcote"]);
-  const pleine = liquidation.liquider(liquidation.demandeDeDepart(carriere),
-    new liquidation.Etat(carriere), contexte);
+  const services = auTitreDesServices(moteur, carriere);
+  const pleine = liquidation.liquider(liquidation.demandeDeDepart(services),
+    new liquidation.Etat(services), contexte);
   const requis = pleine.pensions.requis;
   const proratisation = avantage.proratisation;
   const parametres = version(moteur, carriere)?.parametres;

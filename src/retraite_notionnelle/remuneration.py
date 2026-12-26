@@ -148,11 +148,12 @@ rien aux autres statuts. Il en décrit quatre, et le découpage n'est PAS celui
 des familles de statut : c'est celui de ce que l'on sait de l'employeur.
 
 ``salarie_prive``
-    L'employeur verse les cotisations du régime général et de l'Agirc-Arrco, que
-    la fiche du régime porte en totalité. La famille ``prive``, et les statuts de
-    la famille ``special`` que la fermeture des régimes spéciaux a versés au
-    régime général — l'agent SNCF, l'agent RATP, le mineur, le clerc de notaire,
-    le personnel navigant.
+    L'employeur verse les cotisations du régime général et de la complémentaire,
+    que la fiche du régime porte en totalité. La famille ``prive``, et les
+    statuts de la famille ``special`` que la fermeture des régimes spéciaux a
+    versés au régime général — l'agent SNCF, l'agent RATP, le mineur, le clerc
+    de notaire —, ou qui y sont depuis l'origine : le personnel navigant. La CEG
+    et la CET n'y sont dues qu'aux affiliés de l'Agirc-Arrco (``Poste.due_avec``).
 ``salarie_ircantec``
     Même chose, mais la complémentaire est l'Ircantec : la CEG, la CET et
     l'APEC, qui sont des contributions de l'Agirc-Arrco, ne sont pas dues. C'est
@@ -503,15 +504,15 @@ class Poste:
     #: Sa part patronale entre-t-elle dans l'assiette de la CSG et de la CRDS,
     #: sans abattement (L. 136-1-1) ? La complémentaire santé, la prévoyance.
     dans_l_assiette_csg: bool = False
-    #: Les régimes dont la présence dans le bloc retraite le rend NON dû : la
-    #: CEG et la CET, contributions de l'Agirc-Arrco, que le salarié de
-    #: Mayotte, affilié à la seule caisse de Mayotte, ne doit pas.
-    non_due_avec: frozenset[str] = frozenset()
+    #: Les régimes dont l'un, dans le bloc retraite, le rend dû : la CEG et la
+    #: CET, contributions de l'Agirc-Arrco, que ne doit pas qui a une autre
+    #: complémentaire, ou aucune. Vide = dû quels que soient les régimes.
+    due_avec: frozenset[str] = frozenset()
 
     def ecarte_par(self, bloc) -> bool:
-        """Le bloc retraite porte-t-il un régime qui l'écarte ?"""
-        return bool(self.non_due_avec) and any(
-            composante.code in self.non_due_avec for composante in bloc.composantes)
+        """Le bloc retraite manque-t-il des régimes qui le rendent dû ?"""
+        return bool(self.due_avec) and not any(
+            composante.code in self.due_avec for composante in bloc.composantes)
 
     def du(self, brut: float, plafond_annuel: float, cadre: bool,
            famille: str | None = None, annee: int | None = None) -> bool:
@@ -1018,7 +1019,7 @@ def _poste(contenu) -> Poste:
         forfait_employeur=float(
             (contenu.get("forfait_en_plafonds") or {}).get("employeur", 0.0)),
         reglable_par_la_saisie=bool(contenu.get("reglable_par_la_saisie", False)),
-        non_due_avec=frozenset(contenu.get("non_due_avec") or ()),
+        due_avec=frozenset(contenu.get("due_avec") or ()),
         dans_l_assiette_csg=bool(contenu.get("dans_l_assiette_csg", False)),
     )
 
@@ -2315,7 +2316,8 @@ def profil_de_la_fiche(affiliations, catalogue, statut: str, annee: int,
        ``special`` que la fermeture des régimes spéciaux a versés au régime
        général et à l'Agirc-Arrco, pour qui y entre depuis : leur fiche de paie
        est bel et bien celle d'un salarié du privé. L'agent entré avant garde
-       le profil de son régime.
+       le profil de son régime. Le navigant y est aussi, sans la CEG ni la CET :
+       sa complémentaire est sa caisse.
 
     La distinction (2) se lit dans les fiches de régime plutôt que dans une
     liste de statuts : c'est elle qui suivra toute seule si un régime spécial

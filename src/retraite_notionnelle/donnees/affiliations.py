@@ -132,9 +132,12 @@ class Affiliations:
         """La borne du grand-père que la loi ne tient qu'à une affiliation
         continue, et le nombre d'années que s'y maintient une affiliation
         suspendue ou rompue avant elle : la période qui porte ``entres_avant``
-        et ``maintien``. ``None`` pour un statut qui garde ses anciens sans
-        condition — la RATP garde « les anciens agents […] recrutés avant le
-        1er septembre 2023 » (décret n° 2008-637, art. 1er, 1°)."""
+        et ``maintien``. Zéro quand seule une suspension la maintient, et qu'une
+        rupture l'éteint sans délai : l'Agirc-Arrco des maîtres du privé, gardée
+        « jusqu'à la rupture du contrat de travail » (loi n° 2014-40, art. 51,
+        IV). ``None`` pour un statut qui garde ses anciens sans condition — la
+        RATP garde « les anciens agents […] recrutés avant le 1er septembre
+        2023 » (décret n° 2008-637, art. 1er, 1°)."""
         if affiliation not in self._maintiens:
             self._maintiens[affiliation] = next(
                 ((DateMois.depuis_rang(rang_borne(periode["entres_avant"])),
@@ -144,11 +147,23 @@ class Affiliations:
                  and periode.get("entres_avant") is not None), None)
         return self._maintiens[affiliation]
 
+    def meme_contrat_que(self, affiliation: str) -> str | None:
+        """Le statut où l'assuré passe sans rompre son contrat de travail : le
+        maître du privé qui change d'échelle de rémunération (R. 914-61 du code
+        de l'éducation). ``None`` pour tous les autres."""
+        return self._profils[affiliation].get("meme_contrat_que")
+
+    def statuts_du_contrat(self, affiliation: str) -> tuple[str, ...]:
+        """Ce statut, et celui du même contrat (:meth:`meme_contrat_que`)."""
+        autre = self.meme_contrat_que(affiliation)
+        return (affiliation,) if autre is None else (affiliation, autre)
+
     def date_entree(self, carriere: Carriere, affiliation: str,
                     annee: int) -> DateMois | None:
         """La date d'entrée qui décide des régimes de ce statut cette année-là.
 
-        Celle de la carrière (:meth:`Carriere.date_entree`), sauf sous un régime
+        Celle de la carrière (:meth:`Carriere.date_entree`), la première des
+        statuts du même contrat (:meth:`statuts_du_contrat`), sauf sous un régime
         fermé qui ne garde que ses anciens restés affiliés (:meth:`maintien`) :
         la CRPCEN et les IEG, depuis le 1er septembre 2023, ne servent la
         pension de vieillesse qu'aux recrutés d'avant « qui remplissent, à
@@ -162,29 +177,43 @@ class Affiliations:
         maintient (:meth:`Carriere.retours`) est un recrutement d'après la
         borne : il date l'entrée de cette année et des suivantes.
 
-        Le modèle ne connaît la carrière qu'à l'année : le départ se date de la
-        fin de sa dernière année d'emploi, le retour de janvier. Une année
-        civile entière sans emploi sous le statut, après une rupture
-        postérieure, passe le mois comme l'an ; seules la maintiennent les
-        années d'une interruption qui suspend le statut. Revenu avant la
-        borne, l'assuré est recruté avant elle, et garde son régime.
+        Le départ se date du dernier mois d'emploi, le retour du premier : les
+        mois de chaque statut l'année où un métier succède à un autre
+        (``mois_des_statuts``), décembre et janvier quand la carrière ne se dit
+        qu'à l'année ; dix ans juste entre eux, le maintien couvre jusqu'à la
+        veille du retour. Après une rupture postérieure à la borne, l'emploi qui
+        s'intercale, si court qu'il soit, met fin au maintien (« jusqu'à la
+        reprise d'une activité entraînant une affiliation auprès d'un autre
+        régime »), et une année civile entière sans emploi sous le statut passe
+        le mois comme l'an ; seules le maintiennent les années d'une
+        interruption qui suspend le statut. Revenu avant la borne, l'assuré est
+        recruté avant elle, et garde son régime.
+
+        Les maîtres du privé recrutés avant 2017 gardent l'Agirc-Arrco de même,
+        « jusqu'à la rupture du contrat de travail des salariés concernés » (loi
+        n° 2014-40, art. 51, IV, LEGIARTI000028494668), sans délai après elle :
+        qui revient après le 1er janvier 2017 est à l'Ircantec, qu'il ait rompu
+        avant ou après, et un congé qui suspend le contrat ne l'y fait pas passer.
         """
-        entree = carriere.date_entree(affiliation)
+        statuts = self.statuts_du_contrat(affiliation)
+        entree = min((sienne for sienne in map(carriere.date_entree, statuts)
+                      if sienne is not None), key=lambda sienne: sienne.rang, default=None)
         regle = self.maintien(affiliation)
         if entree is None or regle is None:
             return entree
         borne, annees = regle
-        for retour in carriere.retours(affiliation):
-            if retour.annee > annee:
+        for retour in carriere.retours(*statuts):
+            if retour.reprise.annee > annee:
                 break
-            if DateMois(retour.annee, 1).rang < borne.rang:
+            if retour.reprise.rang < borne.rang:
                 continue
-            if DateMois(retour.depart, MOIS_PAR_AN).rang < borne.rang:
-                maintenu = retour.annee - retour.depart <= annees
+            if annees > 0 and retour.depart.rang < borne.rang:
+                hors_statut = retour.reprise.rang - retour.depart.rang - 1
+                maintenu = hors_statut <= annees * MOIS_PAR_AN
             else:
                 maintenu = retour.suspendu
             if not maintenu:
-                entree = DateMois(retour.annee, 1)
+                entree = retour.reprise
         return entree
 
     @property

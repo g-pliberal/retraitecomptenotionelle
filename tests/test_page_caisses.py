@@ -210,6 +210,7 @@ STATUTS = {
     "modelise": "calculé en entier",
     "partiel": "calculé en partie",
     "a_modeliser": "pas encore calculé",
+    "prestation": "prestation calculée à côté de la pension",
     "routage": "calculé par un autre régime",
     "hors_champ": "hors champ",
 }

@@ -26,7 +26,7 @@ inventaire:
   rang: 170
   gestionnaire: caisse_des_depots
   nom: Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA)
-  couverture: a_modeliser
+  couverture: prestation
   statuts: []
   textes:
     - {reference: "loi n° 89-1007 du 31 décembre 1989 relative au corps des ingénieurs du contrôle de la navigation aérienne, article 6-1, dans sa rédaction du 30 décembre 1997 (huit ans, 75 % de l'indemnité spéciale de qualification)", id: LEGIARTI000006450772}
@@ -35,20 +35,16 @@ inventaire:
     - {reference: "décret n° 98-1096 du 4 décembre 1998 portant création du fonds de gestion de l'allocation temporaire complémentaire (visé par le décret n° 2016-1892 ; titre lu, articles non lus)", id: JORFTEXT000000574356, fiche: "décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion"}
     - {reference: "Caisse des dépôts, carte des régimes, fonds et mandats gérés par la direction des politiques sociales, février 2026 (« ATC ICNA », rubrique Retraite)", id: null}
   manque: >-
-    Aucun statut ne distingue l'ICNA du fonctionnaire civil de l'État (il
-    se saisit sous le statut super-actif, qui lui oppose 25 puis 27 ans de
-    services et refuse sa bonification du cinquième), et le moteur ne sait
-    pas servir une prestation temporaire : ni l'allocation ni le complément
-    ne sont servis. Les deux fiches sont lues au texte depuis le 24 novembre
-    2026 (action 191) : `atc_icna_allocation`, version par version à la
-    date de radiation et ligne par ligne au mois de perception, et
-    `atc_icna_complement_individuel`, sa formule de 2016 lue au fac-similé.
-    L'indemnité spéciale de qualification d'un premier contrôleur, mois par
-    mois de 1998 à 2026, chaque montant à son arrêté, est préparée hors du
-    dépôt (dossier du projet `architecture/atc-icna/`, versions-proposees.yaml,
-    § 2), à verser avec la prestation temporaire.
+    L'allocation est servie depuis le 4 décembre 2026 au statut `icna`
+    (`moteur/js/droit/temporaire.js`), d'après la fiche
+    `atc_icna_allocation`, version par version à la date de radiation et ligne
+    par ligne au mois de perception, sur l'indemnité spéciale de qualification
+    d'un premier contrôleur (`indemnite_speciale_qualification_icna`, mois par
+    mois de 1998 à 2026). Reste le complément individuel temporaire de 2016
+    (fiche `atc_icna_complement_individuel`, sa formule lue au fac-similé),
+    que le moteur ne sert pas.
 caisse:
-  relue: {le: 2026-12-23, regle: "e57fa1abcf5e"}
+  relue: {le: 2026-12-26, regle: "8f58f573d597"}
   ident: atc_icna
   rang: 74
   famille: public
@@ -72,6 +68,5 @@ caisse:
   fait: >-
     Une prestation temporaire, qui s'ajoute à la pension sans en être une.
   simulateur: >-
-    Il ne sait pas encore servir une prestation qui s'arrête après quelques
-    années. La pension du contrôleur, elle, est celle d'un fonctionnaire de
-    l'État.
+    Il donne l'allocation période par période, à côté de la pension civile.
+    Manque le complément individuel de 2016.

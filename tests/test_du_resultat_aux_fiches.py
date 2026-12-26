@@ -16,8 +16,10 @@ from urllib.parse import parse_qsl
 import pytest
 import yaml
 
+from facade import Carriere, Simulateur
 from retraite_notionnelle.donnees.caisses_du_site import bulles
 from retraite_notionnelle.donnees.regimes import fichiers_de_regimes
+from retraite_notionnelle.types_du_pont.carriere import Metier
 from retraite_notionnelle.web.site import disponible, rendre
 
 DONNEES = Path(__file__).resolve().parents[1] / "data"
@@ -139,6 +141,7 @@ DIT = {
     "partiel": "Le simulateur calcule ce régime en partie.",
     "routage": "Le simulateur le calcule par un autre régime.",
     "a_modeliser": "Le simulateur ne le calcule pas encore.",
+    "prestation": "Le simulateur calcule cette prestation, servie à côté de la pension.",
     "hors_champ": "Le simulateur ne le calcule pas.",
 }
 
@@ -172,6 +175,28 @@ def test_chaque_fiche_dit_ce_que_le_simulateur_calcule():
         assert DIT[couverture] in bloc, code
         if "simulateur" in fiche["caisse"]:
             assert _texte(fiche["caisse"]["simulateur"]) in bloc, code
+
+
+@sans_node
+def test_une_prestation_que_le_moteur_sert_ne_passe_pas_pour_non_calculee():
+    """Le 26 décembre 2026, la fiche du RETREP disait encore « Le simulateur ne
+    le calcule pas encore », et celle des contrôleurs aériens qu'il ne savait pas
+    servir une prestation temporaire : il sert les deux depuis le 4 décembre."""
+    s = Simulateur()
+
+    def servies(statut, naissance, entree, depart, **options):
+        return {p.regime for p in s.scenario_actuel.calculer(Carriere.depuis_parcours(
+            annee_naissance=naissance, sexe="F", metiers=[Metier(statut, entree, 1.0)],
+            age_liquidation=depart, macro=s.macro, **options)).prestations_temporaires}
+
+    # Maîtresse née en 1949, partie à 60 ans ; contrôleuse aérienne née en 1966,
+    # radiée à 52 ans.
+    regimes = (servies("maitre_enseignement_prive", 1949, 28.0, 60.0,
+                       mois_naissance=1, jour_naissance=15)
+               | servies("icna", 1966, 30.0, 52.0, mois_naissance=4))
+    assert regimes == {"retrep", "atc_icna"}
+    assert regimes == {code for code, fiche in _fiches().items()
+                       if fiche["inventaire"]["couverture"] == "prestation"}
 
 
 def _exemples() -> dict[str, str]:

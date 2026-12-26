@@ -11,11 +11,13 @@ extinction: null
 succede_a: [ipacte, igrante]
 integre_dans: null
 population: >-
-  Les contractuels de l'État, des collectivités et des hôpitaux, les élus
-  locaux, les praticiens hospitaliers et les médecins titulaires des CHU : leur
-  complémentaire.
+  Les contractuels de l'État, des collectivités et des hôpitaux, les maîtres du
+  privé recrutés depuis 2017, les élus locaux, les praticiens hospitaliers et
+  les médecins des CHU : leur complémentaire.
 notes: >-
-  Agents non titulaires des trois fonctions publiques, élus locaux, membres du
+  Agents non titulaires des trois fonctions publiques, maîtres de
+  l'enseignement privé sous contrat d'association recrutés depuis le 1er
+  janvier 2017 (ceux d'avant restent à l'Agirc-Arrco), élus locaux, membres du
   CESE entrés en fonction depuis le 1er septembre 2023, praticiens
   hospitaliers (le « régime des médecins » de l'échantillon interrégimes : une
   assiette aux deux tiers des émoluments, non un régime distinct). Depuis le
@@ -31,7 +33,8 @@ inventaire:
   couverture: modelise
   statuts: [contractuel_public, contractuel_public_non_cadre,
             elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite,
-            membre_cese, agent_statutaire_canssm, agent_port_strasbourg]
+            membre_cese, agent_statutaire_canssm, agent_port_strasbourg,
+            maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
   textes:
     - {reference: "décret n° 70-1277 du 23 décembre 1970", id: JORFTEXT000000306984, fiche: "décret n° 70-1277 du 23 décembre 1970 portant création du régime"}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement du régime", id: LEGITEXT000024251295}

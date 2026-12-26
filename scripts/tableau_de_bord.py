@@ -572,6 +572,7 @@ def page() -> str:
     w("")
     w("**Les régimes.** L'inventaire en compte "
       f"{len(inventaire)} : {couv['modelise']} modélisés, {couv['partiel']} partiels, "
+      f"{couv['prestation']} prestations servies à côté de la pension, "
       f"{couv['hors_champ']} hors champ, {couv['routage']} routages.")
     w("")
     w(f"Pesés par leurs retraités de droit direct ({annee_eff}, enquête EACR de la DREES, "

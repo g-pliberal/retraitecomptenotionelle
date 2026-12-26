@@ -50,6 +50,9 @@ PARAMETRES = Parametres()
 RACINE = Path(__file__).resolve().parents[1]
 REVENU = 40_000.0
 
+#: Les contributions d'équilibre de l'Agirc-Arrco, prélevées sans points.
+SANS_POINTS = ("equilibre_general", "equilibre_technique")
+
 
 @pytest.fixture(scope="module")
 def simulateur() -> Simulateur:
@@ -112,7 +115,9 @@ def test_la_fiche_de_qui_garde_son_regime_preleve_ce_que_le_compte_recoit(
     """Un revenu constant depuis l'entrée : de deux ans avant la fermeture, ou
     de l'entrée, à 2029, chaque ligne de retraite de la fiche vaut ce que le compte reçoit de
     l'assuré pour ce régime. Le relevé de la fiche et du compte, statut par
-    statut, n'y laissait que les années d'après la fermeture."""
+    statut, n'y laissait que les années d'après la fermeture. Les contributions
+    d'équilibre de l'Agirc-Arrco, que le mineur gardé à la Carcom paie sans
+    acquérir de points, ne vont pas au compte."""
     debut = entree.annee if isinstance(entree, DateMois) else entree
     carriere = Carriere(
         annee_naissance=debut - 22, sexe="H", age_liquidation=95,
@@ -129,7 +134,7 @@ def test_la_fiche_de_qui_garde_son_regime_preleve_ce_que_le_compte_recoit(
         preleve = {ligne.code: ligne.salarie
                    for ligne in _fiche(simulateur, statut, an, REVENU,
                                        facade.date_entree(carriere, statut)).lignes
-                   if ligne.retraite}
+                   if ligne.retraite and ligne.code not in SANS_POINTS}
         for code in sorted(set(recu) | set(preleve)):
             if abs(recu.get(code, 0.0) - preleve.get(code, 0.0)) > 0.01:
                 ecarts.append((an, code, recu.get(code, 0.0), preleve.get(code, 0.0)))

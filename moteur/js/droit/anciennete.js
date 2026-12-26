@@ -106,9 +106,11 @@ export function anneesDeServices(moteur, carriere, droits, membres, autres = [])
 /**
  * Les cotisations que l'agent a versées au régime `code` : sa part du taux
  * versé, sur l'assiette de la tranche, en monnaie de chaque année, sans
- * intérêt ni revalorisation (article 23).
+ * intérêt ni revalorisation (article 23), sauf quand `revalorisation` dit le
+ * coefficient des cotisations d'une année (le régime additionnel des maîtres
+ * du privé, `retrep.js`).
  */
-export function cotisationsDeLAgent(moteur, carriere, code) {
+export function cotisationsDeLAgent(moteur, carriere, code, revalorisation = () => 1.0) {
   const regime = moteur.catalogue.obtenir(code);
   let total = 0.0;
   for (const ligne of carriere.lignes) {
@@ -131,7 +133,8 @@ export function cotisationsDeLAgent(moteur, carriere, code) {
     const base = periode.partDuRevenu(ligne.revenu, ligne.part_primes)
       * (ligne.fraction_annee > 0.0 ? part / ligne.fraction_annee : 0.0);
     const assiette = Math.max(0.0, Math.min(base, haute ?? base) - basse);
-    total += assiette * periode.taux_cotisation_retraite * periode.part_salariale;
+    total += revalorisation(ligne.annee) * assiette * periode.taux_cotisation_retraite
+      * periode.part_salariale;
   }
   return total;
 }

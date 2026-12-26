@@ -772,10 +772,16 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     parRegime.set(code, quand ?? [declare, MOTIF_DEPART]);
   }
   // Le régime additionnel du maître part avec l'avantage temporaire, non avec
-  // le régime général qui le suit (R. 914-139, `retrep.js`).
+  // le régime général qui le suit (R. 914-139, `retrep.js`) ; sans avantage,
+  // pas avant l'âge légal (R. 914-138, 1°).
   const additionnel = retrep.departDeLAdditionnel(moteur, carriereSaisie, avantage);
-  if (additionnel !== null && parRegime.has(retrep.REGIME_ADDITIONNEL)) {
-    parRegime.set(retrep.REGIME_ADDITIONNEL, [additionnel, MOTIF_DEPART]);
+  if (parRegime.has(retrep.REGIME_ADDITIONNEL)) {
+    if (additionnel !== null) {
+      parRegime.set(retrep.REGIME_ADDITIONNEL, [additionnel, MOTIF_DEPART]);
+    } else if (legalDeLAssure.rang > parRegime.get(retrep.REGIME_ADDITIONNEL)[0].rang
+        && retrep.additionnelALAgeLegal(moteur, carriere)) {
+      parRegime.set(retrep.REGIME_ADDITIONNEL, [legalDeLAssure, MOTIF_OUVERTURE]);
+    }
   }
   for (const [code, propre] of propres) {
     const [quand, motif] = parRegime.get(code);

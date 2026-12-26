@@ -385,10 +385,12 @@ export class Pensions {
  * vise, quand ils ne liquident pas tous au même départ (`departs.js`) ;
  * `null` : tous. `provisoire` : la liquidation provisoire de la retraite
  * progressive (`progressive.liquider`), dont l'Agirc-Arrco a sa règle
- * (`abattementPoints`). Voir le Python.
+ * (`abattementPoints`). `servies` : les pensions des départs précédents, menées à
+ * celui-ci (`Etat.servies`), dont la retraite additionnelle des maîtres du privé est
+ * une fraction. Voir le Python.
  */
 export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
-  regimes = null, nationale = false, provisoire = false) {
+  regimes = null, nationale = false, provisoire = false, servies = []) {
   const carriere = releve.carriere;
   const { durees, droits } = releve;
   const anneeLiquidation = carriere.anneeLiquidation;
@@ -476,7 +478,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (conjointSansForfait === null) {
       conjointSansForfait = trimestresDuConjointSansForfait(moteur, carriere, durees, code,
         droits.codes, (autres) => liquiderChaqueRegime(moteur, releve, ouverture, contexte,
-          autres, nationale, provisoire).regimes);
+          autres, nationale, provisoire, servies).regimes);
     }
     return conjointSansForfait;
   };
@@ -528,14 +530,16 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         continue;
       }
       const fraction = code === retrep.REGIME_ADDITIONNEL
-        ? retrep.pensionAdditionnelle(moteur, carriere) : null;
+        ? retrep.pensionAdditionnelle(moteur, carriere, servies) : null;
       if (fraction !== null) {
         // LE RÉGIME ADDITIONNEL DES MAÎTRES n'est pas une somme de points :
-        // une fraction de l'avantage temporaire ou des pensions (R. 914-140,
+        // une fraction de l'avantage temporaire ou des pensions, ou le capital
+        // des cotisations sans l'ancienneté (R. 914-140 et R. 914-139,
         // `retrep.pensionAdditionnelle`).
         pensions.push({
           regime: code, montant: fraction.montant, type_calcul: periode.type_calcul,
           detail: fraction.detail, fiabilite: regime.fiabilite,
+          ...(fraction.capital === undefined ? {} : { capital: fraction.capital }),
         });
         continue;
       }

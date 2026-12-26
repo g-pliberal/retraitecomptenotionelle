@@ -4,7 +4,7 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 135 : 35 modélisés, 55 partiels, 33 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 135 : 35 modélisés, 55 partiels, 2 prestations servies à côté de la pension, 33 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 

@@ -19,7 +19,7 @@ inventaire:
   rang: 80
   gestionnaire: agirc_arrco
   couverture: modelise
-  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole, personnel_navigant,
+  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole,
             agent_sncf, agent_ratp, agent_ieg, mineur, clerc_de_notaire,
             agent_banque_de_france, agent_seita,
             agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente,

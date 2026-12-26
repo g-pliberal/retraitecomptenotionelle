@@ -27,6 +27,21 @@
 # `nommes_ailleurs`, au bas du fichier : les régimes en cours ou fermés
 # qu'aucune de ces listes ne nomme, et le texte qui dit d'où ils viennent.
 #
+# `qui_cotise_ou`, avant lui : ces listes disent quels régimes existent, aucune ne
+# dit QUI y cotise. Le tableau de l'Union Retraite le dit, métier par métier, et le
+# test le confronte à nos statuts (`legislation/affiliations.yaml`) : nous
+# faisions cotiser les navigants à l'Agirc-Arrco, dont ils ne relèvent pas (action
+# 193, 26 décembre 2026). Les champs d'une ligne :
+#   nom       ce que le tableau écrit ;
+#   caisses   les organismes de ses deux colonnes, la retraite de base et la
+#             complémentaire, par leur code (`_gestionnaires.yaml`) ;
+#   entres    le mois d'entrée, quand les notes 1 à 3 du tableau partagent les
+#             agents par leur recrutement ; janvier 2026 sinon ;
+#   statuts   nos statuts qui en sont, les régimes de 2026 ;
+#   en_plus   la caisse qu'un statut ajoute, que le tableau ne dessine pas, et
+#             pourquoi.
+# `hors_du_tableau` : nos statuts qu'il ne nomme pas, et ce qui en décide.
+#
 # CHAQUE OCTOBRE, l'annexe 1 du nouveau PLFSS, les Comptes de la Sécurité
 # sociale et le projet de budget se relisent ligne à ligne : une ligne nouvelle
 # entre ici d'abord, et le test dit s'il lui manque une fiche. Les agréments de
@@ -682,6 +697,84 @@ listes:
       - {nom: "KERIALIS RETRAITE", texte: JORFARTI000046838051, regimes: [kerialis]}
       - {nom: "CARCO", texte: JORFARTI000048595621, regimes: [carco]}
       - {nom: "MONCEAU RETRAITE SUPPLEMENTAIRE", texte: JORFARTI000055175774, hors: "un assureur, qui vend ses contrats à toute entreprise"}
+
+# Qui cotise à quelles caisses, selon l'Union Retraite.
+qui_cotise_ou:
+  titre: "Union Retraite, « Les régimes de retraite en France », tableau du 20 mars 2026"
+  source: https://www.info-retraite.fr/portail-info/files/live/sites/PortailInformationnel/files/pdf/rapport%20d%20activite/union-retraite_regimeenfrance.pdf
+  empreinte: "SHA-256 a4c103ffe5ca57fd7dfaea6e2a2c79b7bb98348d4b7c0c3d90124dc526d20539"
+  note: >-
+    Une ligne par métier, puis une par caisse là où le tableau les énumère dans une
+    seule case : les dix sections de la CNAVPL, et les dix régimes des « salariés
+    relevant d'entreprises ou de professions à statut particulier ». Ses notes :
+    « 1. Y compris les agents RATP, IEG, Banque de France ainsi que les clercs et
+    employés de notaires recrutés depuis le 1er septembre 2023 et les agents SNCF
+    depuis 2020. 2. Agents recrutés jusqu'au 31 août 2023. 3. Agents recrutés
+    jusqu'au 31 décembre 2019. »
+  lignes:
+    - nom: "Salariés de l'industrie, du commerce et des services"
+      caisses: [cnav, agirc_arrco]
+      statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, salarie_prive_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_cadre_entreprise_recente, salarie_regime_professionnel_integre, agent_seita, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif]
+    - {nom: "note 1 : « les agents RATP, IEG, Banque de France ainsi que les clercs et employés de notaires »", entres: "2023-09", caisses: [cnav, agirc_arrco], statuts: [agent_ratp, agent_ieg, agent_banque_de_france, clerc_de_notaire]}
+    - {nom: "note 1 : « et les agents SNCF depuis 2020 »", entres: "2020-01", caisses: [cnav, agirc_arrco], statuts: [agent_sncf]}
+    - nom: "Agents non titulaires de l'État et des collectivités publiques"
+      caisses: [cnav, ircantec]
+      statuts: [contractuel_public, contractuel_public_non_cadre, maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
+      en_plus:
+        maitre_enseignement_prive: [apc, "le régime additionnel des maîtres du privé sous contrat, que l'APC gère pour eux seuls"]
+        maitre_enseignement_prive_instituteur: [apc, "le régime additionnel des maîtres du privé sous contrat, que l'APC gère pour eux seuls"]
+    - {nom: "Personnel navigant de l'aéronautique civile", caisses: [cnav, crpn], statuts: [personnel_navigant]}
+    - {nom: "Artistes-auteurs professionnels", caisses: [cnav, ircec], statuts: [artiste_auteur, auteur_dramatique, auteur_lyrique]}
+    - nom: "Artisans, commerçants, industriels et libéraux non réglementés"
+      caisses: [cnav, cpsti]
+      statuts: [artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant, liberal_non_reglemente, micro_entrepreneur, gerant_debit_tabac]
+      en_plus: {gerant_debit_tabac: [caisse_des_depots, "l'allocation viagère des buralistes, que la Caisse des dépôts gère pour eux seuls"]}
+    - {nom: "Mineurs", entres: "2010-08", caisses: [canssm, agirc_arrco], statuts: [mineur]}
+    - {nom: "Salariés de l'agriculture", caisses: [msa, agirc_arrco], statuts: [salarie_agricole]}
+    - {nom: "Exploitants agricoles", caisses: [msa], statuts: [exploitant_agricole, collaborateur_agricole]}
+    - {nom: "Membres des cultes", caisses: [cavimac, agirc_arrco], statuts: [ministre_du_culte]}
+    - {nom: "Fonctionnaires de l'État, magistrats et militaires", caisses: [etat, erafp], statuts: [fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]}
+    - {nom: "Fonctionnaires territoriaux et hospitaliers", caisses: [cnracl, erafp], statuts: [fonctionnaire_territorial_hospitalier, fonctionnaire_territorial_hospitalier_actif, fonctionnaire_hospitalier_actif, aide_soignant, fonctionnaire_territorial_hospitalier_super_actif, sapeur_pompier_professionnel]}
+    - {nom: "Professions libérales : Cavom", caisses: [cnavpl, cavom], statuts: [officier_ministeriel]}
+    - {nom: "Professions libérales : Carmf", caisses: [cnavpl, carmf], statuts: [medecin_liberal, medecin_liberal_secteur_2]}
+    - {nom: "Professions libérales : CARCDSF", caisses: [cnavpl, carcdsf], statuts: [chirurgien_dentiste_ou_sage_femme, sage_femme]}
+    - {nom: "Professions libérales : CAVP", caisses: [cnavpl, cavp], statuts: [pharmacien, biologiste_liberal]}
+    - {nom: "Professions libérales : Carpimko", caisses: [cnavpl, carpimko], statuts: [auxiliaire_medical]}
+    - {nom: "Professions libérales : CARPV", caisses: [cnavpl, carpv], statuts: [veterinaire]}
+    - {nom: "Professions libérales : Cavamac", caisses: [cnavpl, cavamac], statuts: [agent_general_assurance]}
+    - {nom: "Professions libérales : Cavec", caisses: [cnavpl, cavec], statuts: [expert_comptable]}
+    - {nom: "Professions libérales : Cipav", caisses: [cnavpl, cipav], statuts: [profession_liberale]}
+    - {nom: "Professions libérales : CPRN", caisses: [cnavpl, cprn], statuts: [notaire, notaire_alsace_moselle]}
+    - {nom: "Professions libérales : CNBF", caisses: [cnbf], statuts: [avocat]}
+    - {nom: "Statut particulier : FSPOEIE", caisses: [fspoeie], statuts: [ouvrier_etat, ouvrier_etat_actif]}
+    - {nom: "Statut particulier : CRPCEN, note 2", entres: "2023-08", caisses: [crpcen], statuts: [clerc_de_notaire]}
+    - {nom: "Statut particulier : CNIEG, note 2", entres: "2023-08", caisses: [cnieg], statuts: [agent_ieg]}
+    - {nom: "Statut particulier : CRP RATP, note 2", entres: "2023-08", caisses: [crp_ratp], statuts: [agent_ratp]}
+    - {nom: "Statut particulier : Banque de France, note 2", entres: "2023-08", caisses: [banque_de_france], statuts: [agent_banque_de_france]}
+    - {nom: "Statut particulier : CPR, note 3", entres: "2019-12", caisses: [cprp_sncf], statuts: [agent_sncf]}
+    - {nom: "Statut particulier : CRPCF", caisses: [comedie_francaise], statuts: [personnel_comedie_francaise]}
+    - {nom: "Statut particulier : Cropera", caisses: [opera_de_paris], statuts: [personnel_opera]}
+    - {nom: "Statut particulier : port autonome de Strasbourg", entres: "2010-01", caisses: [port_strasbourg], statuts: [agent_port_strasbourg]}
+    - {nom: "Statut particulier : Enim", caisses: [enim], statuts: [marin]}
+  hors_du_tableau:
+    agent_statutaire_canssm: "le personnel de la caisse des mines, non les mineurs : fiche canssm_personnel"
+    elu_local: "l'indemnité d'un mandat, et non un métier : fiche elus_locaux_affiliation"
+    elu_local_affilie_en_1992: "l'indemnité d'un mandat, et non un métier : fiche elus_locaux_affiliation"
+    elu_local_ayant_cesse_son_activite: "l'indemnité d'un mandat, et non un métier : fiche elus_locaux_affiliation"
+    parlementaire: "la caisse des députés, que le tableau ne nomme pas"
+    senateur: "la caisse des sénateurs, que le tableau ne nomme pas"
+    membre_cese: "la caisse du Conseil économique, social et environnemental, que le tableau ne nomme pas"
+    ministre_culte_concordataire: "l'État paie les ministres des cultes reconnus d'Alsace-Moselle, et leur pension"
+    membre_congregation: "la Cavimac seule : L. 921-1 ne donne la complémentaire qu'à un revenu perçu individuellement"
+    salarie_saint_pierre_et_miquelon: "outre-mer, que le tableau ne dessine pas"
+    salarie_mayotte: "outre-mer, que le tableau ne dessine pas"
+    independant_mayotte: "outre-mer, que le tableau ne dessine pas"
+    salarie_polynesie: "outre-mer, que le tableau ne dessine pas"
+    salarie_nouvelle_caledonie: "outre-mer, que le tableau ne dessine pas"
+    salarie_wallis_et_futuna: "outre-mer, que le tableau ne dessine pas"
+    fonctionnaire_pacifique: "outre-mer, que le tableau ne dessine pas"
+    assure_volontaire_expatrie: "une assurance volontaire, à la retraite de base seule"
+    sans_activite: "aucune cotisation, faute d'activité"
 
 # Les régimes en cours ou fermés qu'aucune de ces listes ne nomme.
 nommes_ailleurs:

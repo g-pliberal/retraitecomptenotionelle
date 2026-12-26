@@ -430,14 +430,14 @@ export class ProfilRemuneration {
 }
 
 /**
- * Le bloc retraite porte-t-il un régime qui écarte ce poste (`non_due_avec`) ?
- * La CEG et la CET, contributions de l'Agirc-Arrco, que le salarié de
- * Mayotte, affilié à la seule caisse de Mayotte, ne doit pas.
+ * Le bloc retraite manque-t-il des régimes qui rendent ce poste dû
+ * (`due_avec`) ? La CEG et la CET, contributions de l'Agirc-Arrco, que ne doit
+ * pas qui a une autre complémentaire, ou aucune.
  */
 function ecarteParLeBloc(poste, bloc) {
-  const regimes = poste.non_due_avec;
+  const regimes = poste.due_avec;
   return Boolean(regimes?.length)
-    && bloc.composantes.some((composante) => regimes.includes(composante.code));
+    && !bloc.composantes.some((composante) => regimes.includes(composante.code));
 }
 
 /**

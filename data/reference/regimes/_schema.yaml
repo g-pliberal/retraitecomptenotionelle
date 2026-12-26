@@ -248,6 +248,10 @@ champs_regime:
           modelise: "fiche complète sur toute son histoire connue"
           partiel: "fiche calculée, mais un étage, un barème ou une période manque — `manque` dit lequel"
           a_modeliser: "aucune fiche — `manque` dit ce qui bloque"
+          prestation: >-
+            une prestation temporaire, que le moteur sert à côté de la pension
+            (`moteur/js/droit/temporaire.js`) sans barème ni cotisation au
+            catalogue — `manque` dit ce qu'il n'en sert pas
           routage: >-
             pas un régime, une affiliation portée par un statut de
             `legislation/affiliations.yaml` — `manque` dit ce que le statut ne

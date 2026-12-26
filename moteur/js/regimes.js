@@ -3597,8 +3597,9 @@ export class Affiliations {
   /**
    * La borne du grand-père que la loi ne tient qu'à une affiliation continue,
    * et les années que s'y maintient une affiliation suspendue ou rompue avant
-   * elle, `[borne, annees]` ; null pour un statut qui garde ses anciens sans
-   * condition. Voir le Python (`Affiliations.maintien`).
+   * elle, zéro quand seule une suspension la maintient, `[borne, annees]` ;
+   * null pour un statut qui garde ses anciens sans condition. Voir le Python
+   * (`Affiliations.maintien`).
    */
   maintien(affiliation) {
     if (!this._maintiens.has(affiliation)) {
@@ -3611,24 +3612,40 @@ export class Affiliations {
   }
 
   /**
+   * Les statuts d'un même contrat de travail : celui-ci, et celui où l'assuré
+   * passe sans le rompre (`meme_contrat_que`), le maître du privé qui change
+   * d'échelle de rémunération. Voir le Python (`Affiliations.statuts_du_contrat`).
+   */
+  statutsDuContrat(affiliation) {
+    const autre = this._profil(affiliation).meme_contrat_que ?? null;
+    return autre === null ? [affiliation] : [affiliation, autre];
+  }
+
+  /**
    * La date d'entrée qui décide des régimes de ce statut cette année-là : celle
-   * de la carrière, sauf sous un régime fermé qui ne garde que ses anciens
-   * restés affiliés — la CRPCEN et les IEG depuis le 1er septembre 2023 —, où
-   * le retour que rien ne maintient la date (`Carriere.retours`). Voir le
-   * Python (`Affiliations.date_entree`), qui porte les sources.
+   * de la carrière, la première des statuts du même contrat, sauf sous un
+   * régime qui ne garde que ses anciens restés affiliés — la CRPCEN et les IEG
+   * depuis le 1er septembre 2023, l'Agirc-Arrco des maîtres du privé depuis
+   * 2017 —, où le retour que rien ne maintient la date (`Carriere.retours`).
+   * Voir le Python (`Affiliations.date_entree`), qui porte les sources.
    */
   dateEntree(carriere, affiliation, annee) {
-    let entree = carriere.dateEntree(affiliation);
+    const statuts = this.statutsDuContrat(affiliation);
+    let entree = null;
+    for (const statut of statuts) {
+      const sienne = carriere.dateEntree(statut);
+      if (sienne !== null && (entree === null || sienne.rang < entree.rang)) entree = sienne;
+    }
     const regle = this.maintien(affiliation);
     if (entree === null || regle === null) return entree;
     const [borne, annees] = regle;
-    for (const retour of carriere.retours(affiliation)) {
-      if (retour.annee > annee) break;
-      if (new DateMois(retour.annee, 1).rang < borne.rang) continue;
-      const maintenu = new DateMois(retour.depart, MOIS_PAR_AN).rang < borne.rang
-        ? retour.annee - retour.depart <= annees
-        : retour.suspendu;
-      if (!maintenu) entree = new DateMois(retour.annee, 1);
+    for (const { reprise, depart, suspendu } of carriere.retours(...statuts)) {
+      if (reprise.annee > annee) break;
+      if (reprise.rang < borne.rang) continue;
+      const horsStatut = reprise.rang - depart.rang - 1;
+      const maintenu = annees > 0 && depart.rang < borne.rang
+        ? horsStatut <= annees * MOIS_PAR_AN : suspendu;
+      if (!maintenu) entree = reprise;
     }
     return entree;
   }

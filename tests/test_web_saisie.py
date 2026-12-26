@@ -2445,9 +2445,13 @@ def test_la_bascule_traduit_le_retour_par_la_fiche_d_un_nouvel_entrant():
     _carriere_de(("agent_ieg", "2005-01"), ("education_enfant", "2024-01"),
                  ("agent_ieg", "2026-01")),
     # L'année du retour revient à ce qui en occupe le plus de mois, à égalité à
-    # celui qui l'ouvre : le clerc revenu en juillet 2025 revient en 2026.
+    # celui qui l'ouvre ; le clerc revenu en juillet 2025 n'en revient pas moins ce
+    # mois-là.
     _carriere_de(("clerc_de_notaire", "2010-01"), ("salarie_prive_non_cadre", "2023-10"),
                  ("clerc_de_notaire", "2025-07")),
+    _carriere_de(("maitre_enseignement_prive", "2000-09"),
+                 ("salarie_prive_non_cadre", "2019-04"),
+                 ("maitre_enseignement_prive", "2019-07")),
     _carriere_de(("clerc_de_notaire", "2010-01"), interruptions="2024:2024:chomage_indemnise"),
     _carriere_de(("salarie_prive_non_cadre", "2010-01"), ("clerc_de_notaire", "2012-01"),
                  ("clerc_de_notaire", "2025-01"), metier2_cumul="oui", metier2_fin="2015-01",
@@ -2456,8 +2460,8 @@ def test_la_bascule_traduit_le_retour_par_la_fiche_d_un_nouvel_entrant():
         *(f"{annee}:clerc_de_notaire:30000:4" for annee in range(2010, 2024)),
         "2024:salarie_prive_non_cadre:30000:4",
         *(f"{annee}:clerc_de_notaire:30000:4" for annee in range(2025, 2027))])),
-], ids=["prive-entre-deux", "chomage", "conge", "a-mi-annee", "interruption", "cumul",
-        "releve"])
+], ids=["prive-entre-deux", "chomage", "conge", "a-mi-annee", "dans-l-annee",
+        "interruption", "cumul", "releve"])
 def test_la_saisie_compte_les_retours_comme_la_carriere(champs):
     """Les retours que la saisie donne à la loi, statut par statut, sont ceux
     que la carrière bâtie de la même saisie comptera (`Carriere.retours`)."""
@@ -2465,9 +2469,14 @@ def test_la_saisie_compte_les_retours_comme_la_carriere(champs):
                                 **{cle: "1" for cle in champs if cle.endswith("_salaire")}})
     carriere = site().contexte.carriere(saisie)
     codes = {ligne.affiliation for ligne in carriere.lignes}
-    assert any(carriere.retours(code) for code in codes), "aucun retour à comparer"
+
+    def retours(source, code):
+        return [(retour["reprise"].rang, retour["depart"].rang, retour["suspendu"])
+                for retour in source.retours(code)]
+
+    assert any(retours(carriere, code) for code in codes), "aucun retour à comparer"
     for code in codes:
-        assert saisie.retours(code) == carriere.retours(code), code
+        assert retours(saisie, code) == retours(carriere, code), code
 
 
 # LES DATES DE PENSION DU FORMULAIRE (action 138, étape 9 ; note « la date
@@ -2497,20 +2506,20 @@ def test_la_saisie_compte_les_retours_comme_la_carriere(champs):
     ({"statut": "liberal_non_reglemente", "debut": "2010-01",
       "metier2_debut": "2020-01", "metier2_statut": "liberal_non_reglemente"},
      []),
-    # Le clerc recruté en 2010, sans emploi de 2015 à 2024, revenu en 2025,
+    # Le clerc recruté en 2010, sans emploi de 2014 à 2024, revenu en 2025,
     # plus de dix ans après une rupture d'avant la fermeture : la CRPCEN, puis
     # le régime général. Le formulaire lisait chaque métier sous le premier
     # recrutement, et ne voyait que la CRPCEN : par les métiers, par une
     # interruption déclarée dans le métier, par un relevé.
     ({"statut": "clerc_de_notaire", "debut": "2010-01",
-      "metier2_debut": "2015-01", "metier2_statut": "sans_activite",
+      "metier2_debut": "2014-01", "metier2_statut": "sans_activite",
       "metier3_debut": "2025-01", "metier3_statut": "clerc_de_notaire"},
      ["crpcen", "regime_general"]),
     ({"statut": "clerc_de_notaire", "debut": "2010-01",
-      "interruptions": "2015:2024:sans_activite"},
+      "interruptions": "2014:2024:sans_activite"},
      ["crpcen", "regime_general"]),
     ({"statut": "clerc_de_notaire", "debut": "2010-01", "releve": ",".join(
-        f"{annee}:clerc_de_notaire:30000:4" for annee in [*range(2010, 2015), 2025, 2026])},
+        f"{annee}:clerc_de_notaire:30000:4" for annee in [*range(2010, 2014), 2025, 2026])},
      ["crpcen", "regime_general"]),
     # L'agent des IEG parti fin 2020, revenu en 2026 : la rupture précède la
     # fermeture de moins de dix ans, et les IEG, sa seule pension, le gardent.

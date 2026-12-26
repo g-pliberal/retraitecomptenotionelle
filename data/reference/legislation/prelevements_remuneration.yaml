@@ -23,11 +23,14 @@
 # l'on sait de l'employeur.
 #
 #   `salarie_prive`     — l'employeur verse les cotisations du régime général
-#                         et de l'Agirc-Arrco, que la fiche du régime porte en
-#                         totalité. Familles `prive`, et les statuts de la
-#                         famille `special` que la fermeture des régimes
+#                         et de la complémentaire, que la fiche du régime
+#                         porte en totalité. Familles `prive`, et les statuts
+#                         de la famille `special` que la fermeture des régimes
 #                         spéciaux a versés au régime général (SNCF, RATP,
-#                         IEG, mineurs, clercs de notaire, Banque de France…).
+#                         IEG, mineurs, clercs de notaire, Banque de France…),
+#                         ou qui y sont depuis l'origine (les navigants). La
+#                         CEG et la CET n'y sont dues qu'aux affiliés de
+#                         l'Agirc-Arrco (`due_avec`).
 #   `salarie_ircantec`  — même chose, mais la complémentaire est l'Ircantec et
 #                         non l'Agirc-Arrco : les contributions d'équilibre
 #                         CEG et CET et la cotisation APEC ne sont pas dues.
@@ -433,7 +436,8 @@ postes_regime_general: &postes_regime_general
     textes:
       - "Article L. 2135-10 du code du travail"
 
-  - code: equilibre_general
+  - &equilibre_general
+    code: equilibre_general
     libelle: "Contribution d'équilibre général (CEG)"
     retraite: true
     dans_la_reduction_generale: true
@@ -451,26 +455,32 @@ postes_regime_general: &postes_regime_general
       avant 67 ans, pensions de réversion. C'est pour cela qu'aucune fiche de
       régime ne la porte, et pour cela qu'elle est ici. Elle est propre à
       l'Agirc-Arrco : un agent affilié à l'Ircantec ne la doit pas.
-    # Ni elle ni la CET ne sont dues à Mayotte, où l'Agirc-Arrco n'est pas en
-    # place : l'article 23-7 de l'ordonnance n° 2002-411 l'y subordonne à un
-    # accord des partenaires sociaux, qu'aucun arrêté d'extension n'a suivi au
-    # Journal officiel (index JORF au 30 novembre 2026), et le salarié de
-    # Mayotte : « ils ne cotisent pas à un régime complémentaire de retraite »
-    # (réponse à la question écrite n° 1063, JO du 27 décembre 2022). Le
-    # régime de base de la caisse de Mayotte, dans le bloc, les écarte, des
-    # lignes de la fiche, du périmètre de la réduction générale et du
-    # coefficient maximal, comme le profil `salarie_ircantec`, qui ne les a
-    # pas. Sans borne de fin : l'article 23-7 tombe au 1er janvier 2028 avec
-    # la fusion du régime de Mayotte (ordonnance n° 2026-647), que le modèle
-    # ne porte pas.
-    non_due_avec: [cssm_mayotte]
+    # LES RÉGIMES QUI LA RENDENT DUE, les mêmes que ceux de la règle de la
+    # carrière (`contributions_equilibre_agirc_arrco.yaml`, `regimes`), et un
+    # test les tient égaux : elle finance « les charges d'anticipation du
+    # régime », et la CET ne se demande qu'à ses « participants » (accord de
+    # 2017, article 37). Sans l'un d'eux dans le bloc retraite, ni ligne sur la
+    # fiche, ni part dans le périmètre de la réduction générale, ni dans son
+    # coefficient maximal. Le profil est celui de tout salarié qui n'est pas de
+    # la fonction publique, et plusieurs n'y sont pas : le navigant, à la CRPN ;
+    # l'agent du port de Strasbourg recruté depuis 2016 et celui de la caisse
+    # des mines, à l'Ircantec ; le membre d'une congrégation, à la seule
+    # Cavimac ; le salarié de Mayotte, où l'article 23-7 de l'ordonnance
+    # n° 2002-411 subordonne l'Agirc-Arrco à un accord des partenaires sociaux
+    # qu'aucun arrêté d'extension n'a suivi au Journal officiel (index JORF au
+    # 30 novembre 2026) : « ils ne cotisent pas à un régime complémentaire de
+    # retraite » (réponse à la question écrite n° 1063, JO du 27 décembre 2022).
+    # Le fichier nommait jusqu'au 26 décembre 2026 les régimes qui
+    # l'ÉCARTAIENT, le seul de Mayotte, et la prélevait aux autres.
+    due_avec: [agirc_arrco, arrco_cultes, carcom]
     textes:
-      - "Accord national interprofessionnel du 17 novembre 2017, articles 37, 1°, et 38"
-      - "Article L. 921-4 du code de la sécurité sociale"
+      - "Accord national interprofessionnel du 17 novembre 2017, articles 37, 1°, et 38 (KALIARTI000036731900)"
+      - "Articles L. 921-1 et L. 921-4 du code de la sécurité sociale"
       - "Ordonnance n° 2002-411 du 27 mars 2002, article 23-7 (LEGIARTI000025021041)"
       - "Réponse ministérielle à la question écrite n° 1063 (XVIe législature), JO AN du 27 décembre 2022, p. 6734"
 
-  - code: equilibre_technique
+  - &equilibre_technique
+    code: equilibre_technique
     libelle: "Contribution d'équilibre technique (CET)"
     retraite: true
     # Le décret qui fixe le coefficient maximal ne l'additionne pas, bien
@@ -489,8 +499,9 @@ postes_regime_general: &postes_regime_general
       Due par les seuls salariés dont la rémunération dépasse le plafond, mais
       assise alors sur la TOTALITÉ du salaire, premier euro compris. N'acquiert
       aucun point.
-    # Pas plus que la CEG, à Mayotte (voir elle).
-    non_due_avec: [cssm_mayotte]
+    # Aux affiliés de l'Agirc-Arrco, comme la CEG (voir elle) ; le « taux de
+    # base » que la Cavimac appelle au ministre du culte ne la porte pas.
+    due_avec: [agirc_arrco, carcom]
     textes:
       - "Accord national interprofessionnel du 17 novembre 2017, articles 37, 2°, et 38"
       - "Ordonnance n° 2002-411 du 27 mars 2002, article 23-7 (LEGIARTI000025021041)"
@@ -852,9 +863,12 @@ profils:
     # en 2018 comme dans le privé —, ni au chômage, dont il n'est pas assuré ;
     # et la contribution exceptionnelle de solidarité de 1 % a été supprimée le
     # 1er janvier 2018, la hausse de CSG étant compensée par une indemnité
-    # (`indemnite_compensatrice_csg.yaml`). Cette liste vide est donc un
-    # résultat, pas un oubli.
-    postes: []
+    # (`indemnite_compensatrice_csg.yaml`). Les deux contributions de
+    # l'Agirc-Arrco, que `due_avec` réserve à ses affiliés, n'y sont dues que
+    # du mineur recruté avant le 1er septembre 2010, dont elle est la
+    # complémentaire (par la Carcom) : la liste, vide jusqu'au 26 décembre
+    # 2026, les lui taisait.
+    postes: [*equilibre_general, *equilibre_technique]
     contributions_sociales: *csg_salariee
     reduction_generale: null
     textes:

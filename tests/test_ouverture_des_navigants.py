@@ -87,19 +87,16 @@ def test_la_crpnpac_se_sert_a_son_age_et_le_regime_general_au_sien(servis, age):
     assert dates_et_motifs(actuel["departs"]) == DEPARTS[age]
 
 
-def test_le_premier_depart_ne_liquide_que_la_crpnpac():
+def test_chaque_depart_ne_liquide_que_ses_regimes():
     """Le portage, par la façade : à cinquante-cinq ans, les deux tranches de la
-    CRPNPAC ; le 1er décembre 2026, le régime général, et l'Agirc-Arrco qui le
-    suit, comme toute complémentaire des salariés que le modèle fait liquider
-    avec sa base."""
+    CRPNPAC ; le 1er décembre 2026, le régime général, seul : la caisse est la
+    seule complémentaire du navigant (``tests/test_regimes_du_navigant.py``)."""
     simulateur = Simulateur()
     carriere = Carriere.depuis_parcours(
         annee_naissance=1964, sexe="H", metiers=[Metier("personnel_navigant", 22.0)],
         age_liquidation=55, macro=simulateur.macro, jour_naissance=10, mois_naissance=2)
     lus = [(depart.date, sorted(depart.regimes), depart.motif)
            for depart in departs.departs(simulateur.scenario_actuel, carriere)]
-    assert lus[0] == (DateMois(2019, 3), ["crpnpac", "crpnpac_tranche_2"],
-                      departs.MOTIF_DEPART)
-    assert lus[1][0] == DateMois(2026, 12) and lus[1][2] == departs.MOTIF_OUVERTURE
-    assert "regime_general" in lus[1][1]
-    assert len(lus) == 2
+    assert lus == [
+        (DateMois(2019, 3), ["crpnpac", "crpnpac_tranche_2"], departs.MOTIF_DEPART),
+        (DateMois(2026, 12), ["regime_general"], departs.MOTIF_OUVERTURE)]

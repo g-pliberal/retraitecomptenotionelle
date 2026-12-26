@@ -5,19 +5,22 @@ famille: special
 etage: complementaire
 source_id: dila_legi_crpn
 fiabilite: haute
-creation: 1963
+creation: 1952
 fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
 hors_repartition: false
 population: >-
-  Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général et
-  de l'Agirc-Arrco, pas à leur place.
+  Pilotes, mécaniciens et hôtesses et stewards : en plus du régime général, et
+  à la place de l'Agirc-Arrco, dont ils ne relèvent pas.
 notes: >-
-  Pilotes, mécaniciens et personnel de cabine de l'aéronautique civile. Régime
-  spécial LÉGALEMENT OBLIGATOIRE qui s'ajoute au régime général et à
-  l'Agirc-Arrco, et non un régime de base : un navigant cotise aux trois.
+  Pilotes, mécaniciens et personnel de cabine de l'aéronautique civile. Leur
+  SEULE complémentaire, légalement obligatoire : un navigant cotise au régime
+  général et à cette caisse, et non à l'Agirc-Arrco (`affiliations.yaml`,
+  statut `personnel_navigant`). La loi n° 51-482 du 27 avril 1951, article 4,
+  institue le régime, le décret n° 52-43 du 7 janvier 1952 l'organise à compter
+  du 1er janvier 1952, et le décret n° 63-8 du 5 janvier 1963 le refond.
 inventaire:
   section: prive_complementaires
   rang: 130
@@ -43,7 +46,7 @@ inventaire:
 structure:
   type_calcul: annuites
 liquidation:
-  - du: 1963-01-01
+  - du: 1952-01-01
     au: 2012-01-01
     age_ouverture: 50
     age_taux_plein: 50
@@ -188,11 +191,16 @@ liquidation:
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
 cotisation:
-  - du: 1963-01-01
+  - du: 1952-01-01
     au: 1995-01-01
     assiette: plafonnee_4_pass
     taux_cotisation_retraite: 0.14400
     part_salariale: 0.3333
+    notes: >-
+      6 % pour l'affilié et 12 % pour l'employeur, les taux du code depuis le 9 avril
+      1967 (R. 426-6, R. 426-7), appelés à 80 %, le taux que R. 426-8 écrit en 1984.
+      AVANT LE CODE DE 1967, ILS SONT SUPPOSÉS : ni le décret n° 52-43 ni le décret
+      n° 63-8 ne sont lus (fiche crpn_cotisation, version avant_le_code_de_1967).
   - du: 1995-01-01
     au: 2012-01-01
     assiette: plafonnee_4_pass

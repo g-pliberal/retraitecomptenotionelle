@@ -151,9 +151,10 @@ versions:
       un avantage de base « liquidé selon les règles suivies par le régime général pour les
       assurés âgés de soixante-cinq ans », la majoration pour trois enfants comprise (lecture
       déclarée, Q75), sur la seule durée d'assurance des services de
-      l'article 4 (article 5) ; un avantage complémentaire selon les règles de l'institution
-      pour un assuré de soixante-cinq ans, sur les seuls droits des rémunérations de ces
-      services (article 8)
+      l'article 4 (article 5), sans les services militaires ni les périodes de maladie, de
+      maternité ou d'accident du travail, que le décret n° 81-234 ajoute ; un avantage
+      complémentaire selon les règles de l'institution pour un assuré de soixante-cinq ans,
+      sur les seuls droits des rémunérations de ces services (article 8)
     fin_du_service: >-
       « aussi longtemps qu'ils ne remplissent pas ces dernières conditions » (articles 5 et
       8) : celles d'une pension de vieillesse du régime général au taux de soixante-cinq ans,
@@ -205,7 +206,7 @@ versions:
       12 mars 1981, p. 761, transcrit dans
       data/reference/textes/apportes/decret_1981_03_09_cessation_d_activite_des_maitres_prives.md)
     publie_le: 1981-03-12
-    citation: "Peuvent seuls être pris en compte, pour l'application du second alinéa de l'article 1er : 1° Les services accomplis dans des établissements d'enseignement privés ou dans des tâches de formation de maîtres de l'enseignement privé, sous réserve qu'ils aient donné lieu à validation au regard du régime général de la sécurité sociale ; 2° Les services accomplis en qualité d'enseignant dans l'enseignement public, sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension de retraite du régime des pensions civiles et militaires de retraite de l'Etat ; 3° Les services militaires, à l'exclusion de ceux effectués en temps de paix avant l'âge de seize ans [...] ; 4° Pour les maîtres ayant exercé dans les classes primaires, la scolarité accomplie à partir de dix-huit ans dans les centres de formation pédagogique privés [...]. Ces services sont décomptés au prorata de leur durée effective lorsqu'ils ont été accomplis à temps partiel. Toutefois, la période pendant laquelle des services d'enseignement ont été accomplis à mi-temps en application du titre III du décret du 15 juillet 1980 susvisé ou de l'article 1er du décret du 8 mars 1978 susvisé est retenue pour la totalité de sa durée."
+    citation: "Peuvent seuls être pris en compte, pour l'application du second alinéa de l'article 1er : 1° Les services accomplis dans des établissements d'enseignement privés ou dans des tâches de formation de maîtres de l'enseignement privé, sous réserve qu'ils aient donné lieu à validation au regard du régime général de la sécurité sociale ; 2° Les services accomplis en qualité d'enseignant dans l'enseignement public, sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension de retraite du régime des pensions civiles et militaires de retraite de l'Etat ; 3° Les services militaires, à l'exclusion de ceux effectués en temps de paix avant l'âge de seize ans, et sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension ou d'une solde de réforme au titre du régime des pensions de l'Etat ; 4° Pour les maîtres ayant exercé dans les classes primaires, la scolarité accomplie à partir de dix-huit ans dans les centres de formation pédagogique privés [...]. Ces services sont décomptés au prorata de leur durée effective lorsqu'ils ont été accomplis à temps partiel. Toutefois, la période pendant laquelle des services d'enseignement ont été accomplis à mi-temps en application du titre III du décret du 15 juillet 1980 susvisé ou de l'article 1er du décret du 8 mars 1978 susvisé est retenue pour la totalité de sa durée."
     lu_le: 2026-11-29
   - id: JORFTEXT000000862697
     article: >-
@@ -322,6 +323,9 @@ versions:
           titre Ier « entrera en application le 1er septembre 1982 » (article 12), que les
           articles 13 et 14 n'écartent que jusque-là
       services_requis_ans: 15
+      periodes_comptees:
+        hors_pension_de_l_etat: [service_militaire]
+        entre_deux_services: [maladie, maternite, invalidite, accident_travail]
       dispenses_d_age:
         depuis: '1982-09-01'
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
@@ -351,8 +355,9 @@ versions:
     services: >-
       ceux de l'article 4 : l'enseignement privé validé au régime général, l'enseignement
       public que le code des pensions ne retient pas, les services militaires hors ceux du
-      temps de paix avant seize ans, la scolarité des centres de formation pédagogique pour
-      les classes primaires ; le temps partiel au prorata, le mi-temps des décrets du
+      temps de paix avant seize ans et ceux que compte une pension de l'État
+      (`periodes_comptees.hors_pension_de_l_etat`), la scolarité des centres de formation
+      pédagogique pour les classes primaires ; le temps partiel au prorata, le mi-temps des décrets du
       15 juillet 1980 et du 8 mars 1978 en entier
     nouvelle_liquidation: >-
       le maître admis en 1980 peut demander que son avantage soit liquidé de nouveau au
@@ -363,7 +368,8 @@ versions:
       déclarée, Q75), sur la seule durée d'assurance des services de
       l'article 4, des années d'activité professionnelle qui ont ouvert le contrat, des
       bonifications de deux ans par enfant des femmes et des périodes de maladie,
-      maternité ou invalidité comprises entre deux services (article 5) ; un avantage
+      maternité, invalidité ou accident du travail comprises entre deux services (article 5 ;
+      `periodes_comptees`) ; un avantage
       complémentaire selon les règles de l'institution pour un assuré de soixante-cinq ans,
       sur les seuls droits acquis au titre de ces services (article 8) ; l'avantage de
       base, au titulaire d'une pension d'invalidité de L. 310, « sous déduction du montant
@@ -454,6 +460,9 @@ versions:
       age_ouverture:
       - {depuis: "1985-06-11", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      periodes_comptees:
+        hors_pension_de_l_etat: [service_militaire]
+        entre_deux_services: [maladie, maternite, invalidite, accident_travail]
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
@@ -535,6 +544,9 @@ versions:
       age_ouverture:
       - {depuis: "1993-10-12", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      periodes_comptees:
+        hors_pension_de_l_etat: [service_militaire]
+        entre_deux_services: [maladie, maternite, invalidite, accident_travail]
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
@@ -648,6 +660,9 @@ versions:
       age_ouverture:
       - {depuis: "2005-01-01", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      periodes_comptees:
+        hors_pension_de_l_etat: [service_militaire]
+        entre_deux_services: [maladie, maternite, invalidite, accident_travail]
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
@@ -915,6 +930,8 @@ versions:
       age_ouverture:
       - {depuis: "2006-07-29", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      periodes_comptees:
+        toujours: [service_militaire, maladie, maternite, accident_travail]
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
@@ -954,7 +971,10 @@ versions:
       les services d'enseignement et de documentation sous contrat ou agrément, le temps
       partiel compté en entier pour l'ouverture du droit ; les services militaires ; la
       scolarité rémunérée des centres de formation pédagogique privés (article 3, puis
-      R. 914-122)
+      R. 914-122) ; les périodes de maladie, de maternité et d'invalidité que l'article 5, 4°,
+      du décret n° 80-7 ajoutait n'y sont plus : le congé où le maître reste en activité est
+      un service, l'année d'une pension d'invalidité n'en est pas un (`periodes_comptees`,
+      voir sources.a_relire)
     calcul: >-
       un avantage de base liquidé selon les règles du régime général pour un assuré qui a
       l'âge du 1° de L. 351-8, la majoration pour trois enfants de L. 351-12 comprise
@@ -1124,14 +1144,32 @@ versions:
     en_vigueur: 2008-12-29
     citation: "Lorsque le maître est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant des avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 ne peut être inférieur à 50 % du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. En outre, si le maître est dans l'obligation d'avoir recours d'une manière constante à l'assistance d'une tierce personne pour accomplir les actes ordinaires de la vie, il a droit à une majoration spéciale dont le montant est égal au traitement brut mentionné au deuxième alinéa de l'article L. 30 du code des pensions civiles et militaires de retraite. […] En aucun cas le montant total des prestations accordées au maître invalide ne peut excéder le montant du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. Exception est faite pour la majoration spéciale au titre de l'assistance d'une tierce personne qui est perçue en toutes circonstances indépendamment de ce plafond."
     lu_le: 2026-12-04
+  - id: LEGIARTI000023096745
+    article: loi n° 2005-5 du 5 janvier 2005, article 3, II, rédaction de la loi n° 2010-1330
+    en_vigueur: 2011-07-01
+    citation: "L'ouverture des droits des bénéficiaires est subordonnée à la condition : - qu'ils justifient de dix-sept années de services en qualité de personnels enseignants et de documentation habilités par agrément ou par contrat à exercer leurs fonctions dans les établissements d'enseignement privés liés par contrat à l'Etat"
+    lu_le: 2026-12-26
+  - id: JORFARTI000023022519
+    article: loi n° 2010-1330 du 9 novembre 2010, article 38, XIX
+    publie_le: 2010-11-10
+    citation: "Les durées de services effectifs mentionnées dans les mêmes I à XVII évoluent dans les conditions fixées par le décret prévu au II de l'article 35."
+    lu_le: 2026-12-26
+  - id: LEGIARTI000025100424
+    article: décret n° 2011-2103 du 30 décembre 2011, article 6
+    en_vigueur: 2012-01-01
+    citation: "Avant le 1er juillet 2011 15 ans Du 1er juillet 2011 au 31 décembre 2011 15 ans et 4 mois 2012 15 ans et 9 mois 2013 16 ans et 2 mois 2014 16 ans et 7 mois A compter de 2015 17 ans"
+    lu_le: 2026-12-26
   bornes:
     liquidation.date_effet: [2011-07-01, 2012-09-07]
   contenu:
     parametres:
       services_requis_ans: 15
+      periodes_comptees:
+        toujours: [service_militaire, maladie, maternite, accident_travail]
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        anciennete_relevee_comme: active
         fraction:
         - {admis_depuis: '2005-09-01', taux: 0.05}
         - {admis_depuis: '2006-01-01', taux: 0.07}
@@ -1248,6 +1286,13 @@ versions:
       de l'article 5 de la loi n° 2003-775 ou l'âge anticipé ; atteint après 2019, le
       coefficient est celui « prévu au I de l'article L. 24 », pour L. 14 ; sans durée
       fixée pour cette année, celle de la dernière génération fixée (R. 914-123, 4°)
+    regime_additionnel: >-
+      les quinze ans de services de la loi n° 2005-5 (`anciennete_ans`) en sont dix-sept
+      depuis le 1er juillet 2011 (article 3, II), atteints par les paliers du décret prévu
+      au II de l'article 35 de la loi n° 2010-1330 (article 38, XIX) : ceux de la catégorie
+      active des fonctionnaires, selon l'année où les quinze ans sont atteints
+      (`anciennete_relevee_comme`, legislation/duree_services_actifs.csv). Les avantages
+      temporaires, eux, en demandent toujours quinze (R. 914-123, 1°)
     fin_du_service: celle de la version decret_de_2006 (R. 914-127)
     reversion: aucune (voir la version decret_de_2006)
     limite_d_age: >-
@@ -1335,6 +1380,21 @@ versions:
     en_vigueur: 2008-12-29
     citation: "Lorsque le maître est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant des avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 ne peut être inférieur à 50 % du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. En outre, si le maître est dans l'obligation d'avoir recours d'une manière constante à l'assistance d'une tierce personne pour accomplir les actes ordinaires de la vie, il a droit à une majoration spéciale dont le montant est égal au traitement brut mentionné au deuxième alinéa de l'article L. 30 du code des pensions civiles et militaires de retraite. […] En aucun cas le montant total des prestations accordées au maître invalide ne peut excéder le montant du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. Exception est faite pour la majoration spéciale au titre de l'assistance d'une tierce personne qui est perçue en toutes circonstances indépendamment de ce plafond."
     lu_le: 2026-12-04
+  - id: LEGIARTI000023096745
+    article: loi n° 2005-5 du 5 janvier 2005, article 3, II, rédaction de la loi n° 2010-1330
+    en_vigueur: 2011-07-01
+    citation: "L'ouverture des droits des bénéficiaires est subordonnée à la condition : - qu'ils justifient de dix-sept années de services en qualité de personnels enseignants et de documentation habilités par agrément ou par contrat à exercer leurs fonctions dans les établissements d'enseignement privés liés par contrat à l'Etat"
+    lu_le: 2026-12-26
+  - id: JORFARTI000023022519
+    article: loi n° 2010-1330 du 9 novembre 2010, article 38, XIX
+    publie_le: 2010-11-10
+    citation: "Les durées de services effectifs mentionnées dans les mêmes I à XVII évoluent dans les conditions fixées par le décret prévu au II de l'article 35."
+    lu_le: 2026-12-26
+  - id: LEGIARTI000025100424
+    article: décret n° 2011-2103 du 30 décembre 2011, article 6
+    en_vigueur: 2012-01-01
+    citation: "Avant le 1er juillet 2011 15 ans Du 1er juillet 2011 au 31 décembre 2011 15 ans et 4 mois 2012 15 ans et 9 mois 2013 16 ans et 2 mois 2014 16 ans et 7 mois A compter de 2015 17 ans"
+    lu_le: 2026-12-26
   bornes:
     liquidation.date_effet: [2012-09-07, 2023-09-01]
   contenu:
@@ -1343,9 +1403,12 @@ versions:
        texte: JORFARTI000026348441}
     parametres:
       services_requis_ans: 15
+      periodes_comptees:
+        toujours: [service_militaire, maladie, maternite, accident_travail]
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        anciennete_relevee_comme: active
         fraction:
         - {admis_depuis: '2005-09-01', taux: 0.05}
         - {admis_depuis: '2006-01-01', taux: 0.07}
@@ -1382,6 +1445,13 @@ versions:
       la version decret_de_2011 (R. 914-123)
     calcul: celui de la version decret_de_2011 (R. 914-124 et L. 914-1-1)
     minoration: celle de la version decret_de_2011 (R. 914-125 et L. 914-1-1)
+    regime_additionnel: >-
+      les quinze ans de services de la loi n° 2005-5 (`anciennete_ans`) en sont dix-sept
+      depuis le 1er juillet 2011 (article 3, II), atteints par les paliers du décret prévu
+      au II de l'article 35 de la loi n° 2010-1330 (article 38, XIX) : ceux de la catégorie
+      active des fonctionnaires, selon l'année où les quinze ans sont atteints
+      (`anciennete_relevee_comme`, legislation/duree_services_actifs.csv). Les avantages
+      temporaires, eux, en demandent toujours quinze (R. 914-123, 1°)
     fin_du_service: celle de la version decret_de_2006 (R. 914-127)
     reversion: aucune (voir la version decret_de_2006)
     limite_d_age: >-
@@ -1461,6 +1531,21 @@ versions:
     en_vigueur: 2018-06-18
     citation: "Lorsque le maître est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant des avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 ne peut être inférieur à 50 % du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. En outre, si le maître est dans l'obligation d'avoir recours d'une manière constante à l'assistance d'une tierce personne pour accomplir les actes ordinaires de la vie, il a droit à une majoration spéciale dont le montant est égal au traitement brut mentionné à l'article L. 30 bis du code des pensions civiles et militaires de retraite. […] En aucun cas le montant total des prestations accordées au maître invalide ne peut excéder le montant du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. Exception est faite pour la majoration spéciale au titre de l'assistance d'une tierce personne qui est perçue en toutes circonstances indépendamment de ce plafond."
     lu_le: 2026-12-04
+  - id: LEGIARTI000047452995
+    article: loi n° 2005-5 du 5 janvier 2005, article 3, II, rédaction de la loi n° 2023-270
+    en_vigueur: 2023-09-01
+    citation: "L'ouverture des droits des bénéficiaires est subordonnée à la condition : - qu'ils justifient de dix-sept années de services en qualité de personnels enseignants et de documentation habilités par agrément ou par contrat à exercer leurs fonctions dans les établissements d'enseignement privés liés par contrat à l'Etat"
+    lu_le: 2026-12-26
+  - id: JORFARTI000023022519
+    article: loi n° 2010-1330 du 9 novembre 2010, article 38, XIX
+    publie_le: 2010-11-10
+    citation: "Les durées de services effectifs mentionnées dans les mêmes I à XVII évoluent dans les conditions fixées par le décret prévu au II de l'article 35."
+    lu_le: 2026-12-26
+  - id: LEGIARTI000025100424
+    article: décret n° 2011-2103 du 30 décembre 2011, article 6
+    en_vigueur: 2012-01-01
+    citation: "Avant le 1er juillet 2011 15 ans Du 1er juillet 2011 au 31 décembre 2011 15 ans et 4 mois 2012 15 ans et 9 mois 2013 16 ans et 2 mois 2014 16 ans et 7 mois A compter de 2015 17 ans"
+    lu_le: 2026-12-26
   bornes:
     liquidation.date_effet: [2023-09-01, null]
   contenu:
@@ -1469,9 +1554,12 @@ versions:
        texte: LEGIARTI000024685069}
     parametres:
       services_requis_ans: 15
+      periodes_comptees:
+        toujours: [service_militaire, maladie, maternite, accident_travail]
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        anciennete_relevee_comme: active
         fraction:
         - {admis_depuis: '2005-09-01', taux: 0.05}
         - {admis_depuis: '2006-01-01', taux: 0.07}
@@ -1550,6 +1638,13 @@ versions:
     minoration: >-
       celle des versions précédentes, avec l'âge d'annulation de la décote de L. 14 bis du
       code des pensions (R. 914-125)
+    regime_additionnel: >-
+      les quinze ans de services de la loi n° 2005-5 (`anciennete_ans`) en sont dix-sept
+      depuis le 1er juillet 2011 (article 3, II), atteints par les paliers du décret prévu
+      au II de l'article 35 de la loi n° 2010-1330 (article 38, XIX) : ceux de la catégorie
+      active des fonctionnaires, selon l'année où les quinze ans sont atteints
+      (`anciennete_relevee_comme`, legislation/duree_services_actifs.csv). Les avantages
+      temporaires, eux, en demandent toujours quinze (R. 914-123, 1°)
     fin_du_service: celle de la version decret_de_2006 (R. 914-127)
     reversion: aucune (voir la version decret_de_2006)
     limite_d_age: >-
@@ -1718,9 +1813,15 @@ sources:
   - >-
     Le salaire de référence de l'avantage : « les règles suivies par le régime général »
     ne disent pas si le salaire annuel moyen se prend sur toute la carrière au régime
-    général ou sur les seules années d'enseignement ; la circulaire Cnav 2025/9 dit le
-    montant calculé « à partir des années correspondant à la carrière d’enseignant ». La
-    pratique de l'Association pour la prévoyance collective reste à confirmer.
+    général ou sur les seules années d'enseignement. Le moteur ne prend que celles-ci
+    depuis le 26 décembre 2026, comme la durée et les points (droit/retrep.js,
+    `auTitreDesServices`) : L. 914-1-1 liquide les avantages « en ne prenant en compte que
+    les services » d'enseignement, la circulaire Cnav 2025/9 en dit le montant calculé « à
+    partir des années correspondant à la carrière d’enseignant », et le guide du Spelc
+    Centre-Poitou-Charentes, que « seules les années d'enseignement sont retenues pour le
+    calcul de la pension », avant que « les droits [soient] recalculés en intégrant les
+    salaires "hors enseignement" ». La pratique de l'Association pour la prévoyance
+    collective reste à confirmer.
   - >-
     Les majorations pour enfants, depuis le 29 juillet 2006 : le c) de R. 914-124 fait
     compter celles des complémentaires, que le moteur ajoute à l'avantage complémentaire
@@ -1752,6 +1853,27 @@ sources:
   - >-
     Les services militaires (article 3 du décret n° 2006-933) et « les périodes accomplies
     au titre du service national actif » (L. 914-1-1) : la même chose, ou non.
+  - >-
+    Les années sans service (`periodes_comptees`, lues depuis le 26 décembre 2026). De 1981
+    au 28 juillet 2006, l'article 5, 4°, du décret n° 80-7 ajoute à la durée de l'avantage
+    les « périodes pour lesquelles les maîtres ont bénéficié, au titre du régime général de
+    la sécurité sociale, des prestations maladie, maternité, invalidité ou des indemnités
+    journalières de la législation des accidents du travail », entre deux périodes de
+    services : le modèle ne les tient donc pour des services ni dans les quinze ans de
+    l'article 4, ni dans la rédaction de 1980, qui ne les cite pas. Depuis le 1er septembre
+    2005, l'assurance maladie du maître est celle du fonctionnaire (L. 712-10-1 du code de
+    la sécurité sociale), et ni le décret n° 2006-933 ni R. 914-122 n'ont plus ce 4° : le
+    congé où il reste en activité, dans les conditions du titulaire du public (L. 914-1),
+    est un service, dans les quinze ans, la durée de l'avantage et l'ancienneté du régime
+    additionnel. L'année d'une pension d'invalidité et celle où l'assurance vieillesse des
+    parents au foyer cotise pour lui, que nulle rédaction ne cite, n'en sont pas. Le congé
+    pris du 1er septembre 2005 au 28 juillet 2006, déjà payé comme celui du fonctionnaire,
+    suit encore la première règle, celle de la date d'effet. La pratique de la caisse décide.
+  - >-
+    Le service national que compte une pension de l'État, hors des quinze ans de 1981 à
+    2006 : le modèle n'y reconnaît que celui de l'agent déjà en fonctions, sa pension de
+    l'État ne comptant pas celui d'avant son entrée (L. 5, 2°, du code des pensions,
+    LEGIARTI000006362669, le prend).
   - >-
     L'échelle des instituteurs depuis le 7 septembre 2012 : son âge et sa durée de services
     suivent ceux de la catégorie active des fonctionnaires (décret n° 2012-1023, articles
@@ -1836,8 +1958,12 @@ textes_a_rattacher:
   change: >-
     lu le 5 décembre 2026 (décret n° 2005-1233, article 7, et arrêté du 28 juillet 2006,
     article 2) : la pension additionnelle est la fraction (`regime_additionnel.fraction`)
-    de l'avantage servi, ou des pensions proratisées par les services ; restent le
-    capital sous 300 euros (arrêté, article 3) et le capital des cotisations
+    de l'avantage servi, ou des pensions proratisées par les services ; lu le 26
+    décembre 2026 : sans l'ancienneté, le capital des cotisations salariales
+    revalorisées sur les prix (R. 914-139, dernier alinéa) ; sans l'avantage, la pension
+    attend l'âge légal, que la carrière longue ou le handicap devance au régime général
+    (R. 914-138, 1°) ; reste le capital sous 300 euros (arrêté, article 3), dont aucun
+    texte ne dit le calcul, et la pension de qui n'était plus maître au 1er septembre 2005
 - reference: >-
     lettre ministérielle du 12 juillet 1994 (diffusion d'instructions ministérielles
     n° 8/94 du 8 août 1994), citée par la diffusion n° 2005/8 du 23 mai 2005
@@ -1920,11 +2046,15 @@ historique:
   maître en incapacité permanente ni à la femme elle-même infirme, que l'exemple de la
   circulaire Cnav 36/87 ne cite pas ; le décret n° 2011-1316 n'a pas d'article d'entrée en
   vigueur, et le 1er juillet 2011 se lit à ses articles 8 et 9.
+- >-
+  2026-12-26 — l'avantage ne compte plus que les services de maître et les années que le
+  texte leur ajoute (`periodes_comptees`) ; le régime additionnel demande dix-sept ans
+  depuis 2015, et non quinze (`anciennete_relevee_comme`), rend un capital à qui ne les a
+  pas et ne prend que la part des pensions qui revient aux services (action 193).
 effet: >-
   Tous les maîtres et documentalistes du privé sous contrat qui partent aux âges des
   enseignants publics : ceux de l'échelle des instituteurs partaient à cinquante-cinq ans
   jusqu'en 2011, puis à l'âge anticipé de la catégorie active, porté à cinquante-sept ans,
-  avec dix-sept années de services depuis 2016, quand le modèle les fait attendre l'âge
-  du régime général. La lettre ministérielle du
-  4 avril 2005 compte 11 500 personnes « en cessation définitive d'activité » dans ces
+  avec dix-sept années de services depuis 2016. La lettre ministérielle du 4 avril 2005
+  compte 11 500 personnes « en cessation définitive d'activité » dans ces
   dispositifs ; ni l'effectif d'aujourd'hui ni la dépense ne sont dans les sources lues.

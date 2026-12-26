@@ -347,6 +347,19 @@ export function moisDeLaDuree(tranches, annees) {
   return null;
 }
 
+/**
+ * Les mois de chaque statut d'une année où un métier succède à un autre sous un autre
+ * statut, `[[statut, debut, mois], …]` (`mois_des_statuts`) ; vide quand un seul statut
+ * l'occupe. `metiers` : le statut, le mois d'ouverture et les mois travaillés cette
+ * année-là de chaque métier principal, dans l'ordre.
+ */
+export function moisDesStatutsDeLAnnee(annee, metiers) {
+  const occupes = metiers.filter(({ mois }) => mois > 0)
+    .map(({ statut, ouverture, mois }) => [
+      statut, ouverture.annee === annee ? ouverture.mois : 1, mois]);
+  return new Set(occupes.map(([statut]) => statut)).size > 1 ? occupes : [];
+}
+
 /** Les mois de chaque statut (`mois_des_statuts`), arrêtés au mois `dernier` compris. */
 export function moisDesStatutsJusqua(ligne, dernier) {
   return ligne.mois_des_statuts
@@ -1077,31 +1090,49 @@ export function anneeDEntree(lignes, affiliation) {
 }
 
 /**
- * Les retours à ce statut parmi ces lignes — d'une carrière, ou de la saisie
- * qui la bâtira —, dans l'ordre : chaque année d'emploi qui en suit au moins
- * une sans emploi sous lui, `{annee, depart, suspendu}` — sa dernière année
- * d'emploi avant, et si chaque année d'entre elles porte une interruption du
- * statut qui le suspend. Voir le Python (`Carriere.retours`).
+ * Les retours à ces statuts, pris ensemble, parmi ces lignes — d'une carrière,
+ * ou de la saisie qui la bâtira —, dans l'ordre : chaque emploi qui y suit un
+ * autre après un mois au moins sans emploi sous eux, `{reprise, depart,
+ * suspendu}` — son premier mois, le dernier mois de l'emploi d'avant, et s'ils
+ * ne sont séparés que d'années entières dont chacune porte une interruption de
+ * l'un d'eux qui le suspend. Une année d'emploi court de janvier à décembre,
+ * sauf celle où un métier succède à un autre, où chaque statut a ses mois
+ * (`mois_des_statuts`), à quelque statut qu'aille sa ligne. Un seul statut,
+ * d'ordinaire ; deux quand on passe de l'un à l'autre sans rompre son contrat
+ * (`Affiliations.statutsDuContrat`).
  */
-export function retoursAuStatut(lignes, affiliation) {
-  const emplois = new Set();
+export function retoursAuStatut(lignes, affiliations) {
+  const emplois = [];
   const suspendues = new Set();
   for (const ligne of lignes) {
-    if (ligne.affiliation !== affiliation) continue;
     const nature = ligne.type_periode ?? "emploi";
-    if (nature === "emploi") emplois.add(ligne.annee);
-    else if (!INTERRUPTIONS_DE_RUPTURE.has(nature)) suspendues.add(ligne.annee);
-  }
-  const ordonnees = [...emplois].sort((a, b) => a - b);
-  const retours = [];
-  for (let i = 1; i < ordonnees.length; i += 1) {
-    const [depart, annee] = [ordonnees[i - 1], ordonnees[i]];
-    if (annee <= depart + 1) continue;
-    let suspendu = true;
-    for (let entre = depart + 1; entre < annee; entre += 1) {
-      if (!suspendues.has(entre)) suspendu = false;
+    if (nature !== "emploi") {
+      if (affiliations.includes(ligne.affiliation) && !INTERRUPTIONS_DE_RUPTURE.has(nature)) {
+        suspendues.add(ligne.annee);
+      }
+      continue;
     }
-    retours.push({ annee, depart, suspendu });
+    const tranches = ligne.mois_des_statuts?.length > 0
+      ? ligne.mois_des_statuts : [[ligne.affiliation, 1, MOIS_PAR_AN]];
+    for (const [statut, debut, mois] of tranches) {
+      if (affiliations.includes(statut)) {
+        const premier = new DateMois(ligne.annee, debut);
+        emplois.push([premier, premier.plusMois(mois - 1)]);
+      }
+    }
+  }
+  emplois.sort(([a], [b]) => a.rang - b.rang);
+  const retours = [];
+  let depart = null;
+  for (const [reprise, dernier] of emplois) {
+    if (depart !== null && reprise.rang > depart.rang + 1) {
+      let suspendu = depart.mois === MOIS_PAR_AN && reprise.mois === 1;
+      for (let annee = depart.annee + 1; annee < reprise.annee; annee += 1) {
+        if (!suspendues.has(annee)) suspendu = false;
+      }
+      retours.push({ reprise, depart, suspendu });
+    }
+    if (depart === null || dernier.rang > depart.rang) depart = dernier;
   }
   return retours;
 }
@@ -2005,12 +2036,9 @@ export class Carriere {
     return annee === null ? null : new DateMois(annee, 1);
   }
 
-  /**
-   * Les retours à ce statut, dans l'ordre (`retoursAuStatut`). Voir le Python
-   * (`Carriere.retours`).
-   */
-  retours(affiliation) {
-    return retoursAuStatut(this.lignes, affiliation);
+  /** Les retours à ce statut, ou à ces statuts pris ensemble, dans l'ordre (`retoursAuStatut`). */
+  retours(...affiliations) {
+    return retoursAuStatut(this.lignes, affiliations);
   }
 
   get anneesCotisees() {
@@ -3016,11 +3044,9 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
       }
     });
     revenu *= quotite;
-    const moisDesStatuts = periodes.map(({ metier, ouverture }, i) => [metier.affiliation,
-      ouverture.annee === annee ? ouverture.mois : 1, moisParMetier[i]])
-      .filter(([, , mois]) => mois > 0);
-    const partagee = !plages.has(annee)
-      && new Set(moisDesStatuts.map(([statut]) => statut)).size > 1;
+    const moisDesStatuts = plages.has(annee) ? [] : moisDesStatutsDeLAnnee(annee,
+      periodes.map(({ metier, ouverture }, i) => (
+        { statut: metier.affiliation, ouverture, mois: moisParMetier[i] })));
 
     lignes.push(ligneAnnuelle({
       annee,
@@ -3042,7 +3068,7 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
       lodeom: principal.lodeom ?? "",
       outreMer: departementDeLAnnee(annee, principal,
         periodes.filter((_, i) => moisParMetier[i] > 0).map(({ metier }) => metier)),
-      moisDesStatuts: partagee ? moisDesStatuts : [],
+      moisDesStatuts,
       sexe,
     }));
   }

@@ -55,12 +55,13 @@ def test_un_service_passe_precede_la_generalisation(simulateur):
     l'année d'où une pension le sert : sans quoi une année serait à la fois
     cotisée et validée sans cotisation. Trois périodes d'outre-mer, les
     deux d'avant 1979 des statuts des cultes (fiche
-    ``cultes_fractions_de_pension``), et les six d'avant 1958 des statuts
-    du non-cadre, les deux des chemins de fer secondaires compris, dont le maître de l'échelle des instituteurs (fiche
-    ``services_passes_unirs``), et les trois d'avant 1973 du non-cadre d'un
-    secteur sans complémentaire (fiche ``services_passes_generalisation_1973``),
-    et les deux d'avant 1974 des statuts du cadre (fiche
-    ``services_passes_cadres_1974``)."""
+    ``cultes_fractions_de_pension``), et les cinq d'avant 1958 des statuts
+    du non-cadre, les deux des chemins de fer secondaires et le maître de
+    l'échelle des instituteurs compris (fiche ``services_passes_unirs``), et
+    les trois d'avant 1973 du non-cadre d'un secteur sans complémentaire (fiche
+    ``services_passes_generalisation_1973``), et les deux d'avant 1974 des
+    statuts du cadre du privé (fiche ``services_passes_cadres_1974``) : le
+    maître du privé, cadre, cotise à l'Arrco dès 1961."""
     affiliations = simulateur.affiliations
     vus = 0
     for statut in affiliations.codes:
@@ -72,7 +73,7 @@ def test_un_service_passe_precede_la_generalisation(simulateur):
             assert set(regle["regimes"]) <= set(periode["regimes"]), (statut, periode)
             assert periode["fin"] is not None, (statut, periode)
             assert periode["fin"] < int(regle["pension_depuis"]), (statut, periode)
-    assert vus == 16
+    assert vus == 15
 
 
 def test_le_compte_ne_porte_pas_les_services_passes(simulateur):

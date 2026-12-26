@@ -1363,6 +1363,8 @@ def _affiliations() -> dict:
             "pension_militaire": affiliations.pension_militaire(code),
             "releve_par": affiliations.releve_par(code),
             "periodes": list(affiliations.periodes(code)),
+            **({} if (autre := affiliations.meme_contrat_que(code)) is None
+               else {"meme_contrat_que": autre}),
             **_sans_prise_en_charge(affiliations, code),
             **({} if affiliations.au_menu(code) else {"menu": False}),
             **({} if (bareme := affiliations.assurance_volontaire(code)) is None
@@ -2542,8 +2544,9 @@ def _prelevements_remuneration() -> dict:
                     "forfait_employeur": poste.forfait_employeur,
                     "reglable_par_la_saisie": poste.reglable_par_la_saisie,
                     "dans_l_assiette_csg": poste.dans_l_assiette_csg,
-                    # Les régimes qui l'écartent : la CEG et la CET à Mayotte.
-                    "non_due_avec": sorted(poste.non_due_avec),
+                    # Les régimes qui la rendent due : la CEG et la CET, à
+                    # l'Agirc-Arrco et à ses voisins.
+                    "due_avec": sorted(poste.due_avec),
                 }
                 for poste in fiche.postes
             ],

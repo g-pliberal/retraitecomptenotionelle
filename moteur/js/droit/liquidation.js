@@ -295,14 +295,15 @@ export function liquider(demande, etat, contexte) {
   const ouverture = ouvrir(moteur, releve, cible);
   const provisoire = demande.nature === "provisoire";
   const liquidees = liquiderChaqueRegime(
-    moteur, releve, ouverture, contexte, cible, false, provisoire);
+    moteur, releve, ouverture, contexte, cible, false, provisoire, etat.servies);
   // LA PENSION NATIONALE, quand un accord la compare à la pension proratisée :
   // la même liquidation, sans les trimestres des périodes qu'il compare.
   // « Compléter tous régimes » sert la plus élevée des deux, chacune portée à
   // son minimum. Voir le Python.
   const etranger = releve.durees.etranger;
   const nationales = etranger !== null && etranger.compare(GENERALE)
-    ? liquiderChaqueRegime(moteur, releve, ouverture, contexte, cible, true, provisoire) : null;
+    ? liquiderChaqueRegime(moteur, releve, ouverture, contexte, cible, true, provisoire,
+      etat.servies) : null;
   const pensions = liquidees.regimes;
 
   const total = pensions.reduce((somme, p) => somme + p.montant, 0.0);
@@ -312,7 +313,7 @@ export function liquider(demande, etat, contexte) {
   const ferme = avecLaPrestationTransitoire(moteur, prestationDuRegimeFerme(moteur, demande,
     etat.carriere, carriere, ouverture, cible, contexte), pensions,
   () => liquiderChaqueRegime(moteur, releve, ouverture, contexte.neutralisant("decote_surcote"),
-    cible, false, provisoire).regimes, etat.carriere, carriere);
+    cible, false, provisoire, etat.servies).regimes, etat.carriere, carriere);
   const partDuFerme = ferme === null ? 0.0 : ferme.montant;
 
   // CE QUI N'EST PAS DE LA RÉPARTITION EST SERVI À PART. Le RAFP et les

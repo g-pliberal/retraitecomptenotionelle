@@ -3224,7 +3224,7 @@ class CatalogueRegimes:
 # ---------------------------------------------------------------------------
 
 #: Ce que le dépôt sait faire d'un régime de l'inventaire.
-COUVERTURES = ("modelise", "partiel", "a_modeliser", "routage", "hors_champ")
+COUVERTURES = ("modelise", "partiel", "a_modeliser", "prestation", "routage", "hors_champ")
 #: Les couvertures d'un régime que le modèle calcule : il est au catalogue.
 COUVERTURES_CALCULEES = ("modelise", "partiel")
 
@@ -3239,7 +3239,9 @@ class RegimeInventaire:
     nomme tous — vivants, disparus, et ceux qu'on ne calculera pas — avec,
     pour chacun, ce qui manque au dépôt. Un régime ``modelise`` ou ``partiel``
     a une fiche au catalogue sous le même code ; ``a_modeliser`` et
-    ``hors_champ`` n'en ont pas, et disent pourquoi. ``routage`` est la ligne
+    ``hors_champ`` n'en ont pas, et disent pourquoi. ``prestation`` est servie
+    pour un temps à côté de la pension (``moteur/js/droit/temporaire.js``), sans
+    barème ni cotisation au catalogue. ``routage`` est la ligne
     qui n'est pas un régime mais une AFFILIATION — l'élu local à l'Ircantec,
     le micro-social — : un statut du catalogue la porte, et ``manque`` dit
     ce que ce statut ne lit pas encore.

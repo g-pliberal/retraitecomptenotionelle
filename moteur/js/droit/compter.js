@@ -1572,7 +1572,7 @@ export function servicesActifsRequis(moteur, carriere, classement, statuts, base
 }
 
 /** Les années de service militaire obligatoire que la carrière déclare. */
-function anneesDeServiceMilitaire(carriere) {
+export function anneesDeServiceMilitaire(carriere) {
   const borne = coordonner.borneCarriere(carriere);
   return carriere.lignes
     .filter((ligne) => ligne.type_periode === "service_militaire"

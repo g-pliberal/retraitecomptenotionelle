@@ -1354,8 +1354,9 @@ function regimesDeBaseSaisis(saisie, affiliations, catalogue) {
     if (!affiliations.contient(statut)) continue;
     const entree = (annee) => affiliations.dateEntree(saisie, statut, annee);
     const annees = saisie.retours(statut)
-      .filter((retour) => entree(retour.depart).rang !== entree(retour.annee).rang)
-      .map((retour) => retour.depart);
+      .map(({ depart, reprise }) => [Math.min(depart.annee, reprise.annee - 1), reprise.annee])
+      .filter(([avant, retour]) => entree(avant).rang !== entree(retour).rang)
+      .map(([avant]) => avant);
     for (const annee of [...annees, derniere]) {
       for (const code of affiliations.regimes(statut, annee, entree(annee))) {
         if (catalogue.contient(code)
@@ -3990,6 +3991,7 @@ const CE_QUE_LE_SIMULATEUR_CALCULE = {
   partiel: "Le simulateur calcule ce régime en partie.",
   routage: "Le simulateur le calcule par un autre régime.",
   a_modeliser: "Le simulateur ne le calcule pas encore.",
+  prestation: "Le simulateur calcule cette prestation, servie à côté de la pension.",
   hors_champ: "Le simulateur ne le calcule pas.",
 };
 
@@ -17011,7 +17013,7 @@ const FAMILLES_INVENTAIRE = {
 };
 
 /**
- * Les cinq couvertures, dans l'ordre du menu de filtre : la clé de
+ * Les couvertures, dans l'ordre du menu de filtre : la clé de
  * l'inventaire, ce qu'on lit dans la cellule, et le pluriel de la phrase de
  * compte. Une couverture qu'aucune ligne ne porte ne s'affiche nulle part.
  */
@@ -17022,6 +17024,8 @@ const COUVERTURES_INVENTAIRE = [
   ["modelise", "calculé en entier", "calculés en entier"],
   ["partiel", "calculé en partie", "calculés en partie"],
   ["a_modeliser", "pas encore calculé", "pas encore calculés"],
+  ["prestation", "prestation calculée à côté de la pension",
+    "prestations calculées à côté de la pension"],
   ["routage", "calculé par un autre régime", "calculés par un autre régime"],
   ["hors_champ", "hors champ", "hors champ"],
 ];

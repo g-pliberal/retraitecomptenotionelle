@@ -27,10 +27,21 @@
 # n° 2004-803, art. 16, I ; rédactions de la loi n° 2023-1250, art. 15, V et
 # VI). Une suspension ou une rupture antérieure à la borne maintient
 # l'affiliation `maintien` ans, « quelle qu'en soit la cause » ; une rupture
-# postérieure, un mois ou un an, et une année civile entière sans emploi sous
-# le statut la rompt — sauf les années d'une interruption qui le suspend
-# (`INTERRUPTIONS_DE_RUPTURE`). Un retour que rien ne maintient date
-# l'entrée (`Carriere.retours`, `Affiliations.date_entree`).
+# postérieure, un mois ou un an, ou moins : jusqu'à l'emploi qui s'intercale.
+# La rompent donc les mois d'un autre métier (`mois_des_statuts`), et une année
+# civile entière sans emploi sous le statut — sauf les années d'une
+# interruption qui le suspend (`INTERRUPTIONS_DE_RUPTURE`). Un retour que rien
+# ne maintient date l'entrée (`Carriere.retours`, `Affiliations.date_entree`).
+# `maintien: 0` : aucune rupture ne laisse de délai, qu'elle précède la borne ou
+# la suive, et seule une suspension maintient. C'est l'Agirc-Arrco des maîtres
+# du privé recrutés avant 2017, gardée « jusqu'à la rupture du contrat de
+# travail des salariés concernés » (loi n° 2014-40, art. 51, IV).
+#
+# `meme_contrat_que: <statut>` nomme celui où l'assuré passe SANS ROMPRE SON
+# CONTRAT : le maître du privé qui accède de l'échelle des instituteurs à celle
+# des professeurs des écoles (R. 914-61 du code de l'éducation). La date
+# d'entrée et les retours se lisent alors sur les deux statuts ensemble
+# (`Affiliations.statuts_du_contrat`).
 #
 # Une période peut porter `services_passes: {regimes: [...], pension_depuis:
 # AAAA}` : ceux de ses régimes qui VALIDENT l'année sans cotisation, parce
@@ -213,39 +224,90 @@ affiliations:
   maitre_enseignement_prive:
     libelle: Maître de l'enseignement privé sous contrat
     famille: prive
+    meme_contrat_que: maitre_enseignement_prive_instituteur
     periodes:
-      - {debut: 1945, fin: 1948, regimes: [regime_general]}
-      - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
-      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
-      - {debut: 1962, fin: 2004, regimes: [regime_general, arrco, arrco_tranche_2]}
-      - {debut: 2005, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2, enseignants_prive_additionnel]}
-      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, enseignants_prive_additionnel]}
+      - {debut: 1945, fin: 1946, regimes: [regime_general]}
+      - {debut: 1947, fin: 1960, regimes: [regime_general, agirc]}
+      - {debut: 1961, fin: 2004, regimes: [regime_general, arrco, agirc]}
+      - {debut: 2005, fin: 2016, regimes: [regime_general, arrco, agirc, enseignants_prive_additionnel]}
+      - {debut: 2017, fin: 2018, regimes: [regime_general, arrco, agirc, enseignants_prive_additionnel], entres_avant: 2017, maintien: 0}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, enseignants_prive_additionnel], entres_avant: 2017, maintien: 0}
+      - {debut: 2017, fin: null, regimes: [regime_general, ircantec, enseignants_prive_additionnel], entres_depuis: 2017}
     note: >-
-      Un salarié de droit privé payé par l'État : régime général et Arrco
-      comme le non-cadre, puis, depuis le 1er septembre 2005, le régime
-      additionnel de la loi n° 2005-5 (décret n° 2005-1233), assis sur la
+      Un agent public que l'État paie par contrat, au régime général (L. 442-5
+      du code de l'éducation, d'après la réponse à la question écrite n° 00946
+      du Sénat, JO du 12 octobre 2017). SA COMPLÉMENTAIRE. Recruté avant 2017,
+      l'Arrco et l'Agirc, puis l'Agirc-Arrco : « les maîtres du privé relèvent
+      du régime général de la sécurité sociale et des régimes de retraite
+      complémentaires ARRCO et AGIRC » (réponse à la question écrite n° 8310,
+      XIIe législature, 2003). Il y est CADRE : le décret n° 80-6 partage entre
+      l'État et lui les cotisations dues aux institutions de la convention des
+      cadres du 14 mars 1947, à 6 % et 2 % en 1980 (article 2,
+      LEGIARTI000006455610, et article 3, LEGIARTI000006455615), puis échelle
+      par échelle, de l'agrégé au maître auxiliaire (article 3,
+      LEGIARTI000006455616 à LEGIARTI000006455619). Seul l'instituteur ne l'est
+      pas (`maitre_enseignement_prive_instituteur`) : l'arrêté de 2003 le dit,
+      mais de 1981 à 1993 l'article 3 couvrait aussi les « autres échelles de
+      rémunération », et le statut le tient pour non cadre dès l'origine, une
+      présomption. DEPUIS 1961, l'État prend en charge ses « cotisations
+      patronales à une institution de retraite » (décret n° 61-544, article
+      1er, 2°, LEGIARTI000006455605), une institution percevant pour toutes
+      « les cotisations patronales et ouvrières » (article 2,
+      LEGIARTI000006455607) : ses années sont cotisées, et non les services
+      passés du cadre du privé. Avant 1980, aucun texte lu ne dit lesquelles
+      sont de l'Agirc — l'établissement choisit l'institution —, et le statut
+      suit alors le cadre du privé, une autre présomption. Recruté depuis le
+      1er janvier 2017, l'Ircantec, qui affilie « les agents contractuels de
+      droit public » (L. 921-2-1 du code de la sécurité sociale,
+      LEGIARTI000048701019), l'adhésion à une autre complémentaire n'étant
+      maintenue que « jusqu'au 31 décembre 2016 » (loi n° 2014-40, article 51,
+      III, LEGIARTI000028494668) : « les personnes recrutées à compter du 1er
+      janvier 2017 sur un contrat de droit public sont affiliées à l'IRCANTEC,
+      les personnes ayant été recrutées avant le 1er janvier 2017 restant
+      affiliées à l'AGIRC-ARRCO » (même réponse n° 00946). Ces affiliations-là
+      durent « jusqu'à la rupture du contrat de travail des salariés
+      concernés » (même article 51, IV) : qui quitte l'enseignement et y revient
+      après 2016 est à l'Ircantec ; qui change d'échelle garde son contrat, et
+      l'Agirc-Arrco (`meme_contrat_que`). Restent hors du
+      statut le maître agréé d'une école sous contrat simple, salarié de droit
+      privé qui garde l'Agirc-Arrco quel que soit son recrutement (même
+      réponse), et l'enseignement agricole privé, à la MSA. SES TAUX NE SONT
+      PAS SERVIS : de 1981 à 2007, le décret n° 80-6 (articles 2 et 3) lui en
+      fixe de plus hauts que les minimums de l'Arrco et de l'Agirc, que le
+      modèle lui prête — 6,1 % à l'Arrco en 1981 et 8 % en 1995, au lieu de
+      4 % —, et ses points de ces années sont sous-estimés, à l'Arrco d'un
+      quart à la moitié. LE RÉGIME ADDITIONNEL de la loi n° 2005-5 (décret
+      n° 2005-1233), depuis le 1er septembre 2005, est assis sur la
       rémunération versée par l'État. Le maître entré avant 2005 y a des
       droits pour ses années antérieures — la fraction de 2 % de l'article
-      7 — sans avoir cotisé : ils ne sont pas dans la fiche.
+      7 — sans avoir cotisé : ils sont dans la fraction de sa pension
+      (`droit/retrep.js`), et non dans une cotisation.
 
   maitre_enseignement_prive_instituteur:
     libelle: Maître de l'enseignement privé sous contrat, sur l'échelle des instituteurs
     famille: prive
+    meme_contrat_que: maitre_enseignement_prive
     periodes:
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
       - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
       - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
       - {debut: 1962, fin: 2004, regimes: [regime_general, arrco, arrco_tranche_2]}
-      - {debut: 2005, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2, enseignants_prive_additionnel]}
-      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, enseignants_prive_additionnel]}
+      - {debut: 2005, fin: 2016, regimes: [regime_general, arrco, arrco_tranche_2, enseignants_prive_additionnel]}
+      - {debut: 2017, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2, enseignants_prive_additionnel], entres_avant: 2017, maintien: 0}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, enseignants_prive_additionnel], entres_avant: 2017, maintien: 0}
+      - {debut: 2017, fin: null, regimes: [regime_general, ircantec, enseignants_prive_additionnel], entres_depuis: 2017}
     note: >-
       Le maître de `maitre_enseignement_prive`, payé sur l'échelle indiciaire
       des instituteurs titulaires de l'enseignement public : mêmes régimes,
-      mais ses quinze années sur cette échelle ouvrent l'avantage temporaire
-      du RETREP à cinquante-cinq ans (décret n° 80-7, article 2), puis aux
-      âges et durées du décret n° 2011-1316 de juillet 2011 à septembre 2012,
-      et depuis à ceux de la catégorie active (R. 914-123, 1°, du code de
-      l'éducation ; `droit/retrep.js`).
+      l'Ircantec compris pour qui est recruté depuis 2017, mais non cadre avant
+      2019 — il est le maître « ne relevant pas de la convention collective
+      nationale de retraite et de prévoyance du 14 mars 1947 » (arrêté du 19
+      septembre 2003, article 1er, JORFARTI000002497604), à l'Arrco jusqu'à
+      trois plafonds. Ses quinze années sur cette échelle ouvrent l'avantage
+      temporaire du RETREP à cinquante-cinq ans (décret n° 80-7, article 2),
+      puis aux âges et durées du décret n° 2011-1316 de juillet 2011 à
+      septembre 2012, et depuis à ceux de la catégorie active (R. 914-123, 1°,
+      du code de l'éducation ; `droit/retrep.js`).
 
   elu_local:
     libelle: Maire ou adjoint indemnisé (et maire délégué, président ou vice-président de communauté urbaine)
@@ -703,9 +765,10 @@ affiliations:
       possibilité de report » (L. 556-10 CGFP) ; l'âge d'annulation de la
       décote, la limite d'âge du grade, puis cinquante-neuf ans (L. 14 bis,
       6°) ; et la bonification du cinquième, sans condition de durée (article
-      5 ; fiche bonification_cinquieme_icna). Ni les officiers contrôleurs
-      d'avant 1990 ni l'allocation temporaire complémentaire du fonds
-      `atc_icna` ne sont servis.
+      5 ; fiche bonification_cinquieme_icna). L'allocation temporaire
+      complémentaire du fonds `atc_icna` lui est servie à côté de sa pension
+      depuis le 4 décembre 2026 ; ni les officiers contrôleurs d'avant 1990 ni
+      le complément individuel de 2016 ne le sont.
 
   fonctionnaire_territorial_hospitalier_actif:
     libelle: Fonctionnaire territorial ou hospitalier, emploi de catégorie active
@@ -1429,8 +1492,12 @@ affiliations:
       l'article 1er II de la loi n° 2023-270 (JORFARTI000047445082) n'affilie
       au régime spécial que « les agents titulaires régis par ce statut et
       recrutés avant le 1er septembre 2023 », et l'article 1er du décret
-      n° 2007-262 le redit depuis (LEGIARTI000047909408). Les recrutés depuis
-      relèvent du régime général et de l'Agirc-Arrco.
+      n° 2007-262 le redit depuis (LEGIARTI000047909408). « Les futurs
+      salariés embauchés à compter du 1er septembre 2023 seront donc affiliés
+      pour la retraite de base au régime général (CNAV) et à l'Agirc-Arrco
+      pour la retraite complémentaire » (net-entreprises.fr, fiche 2965 du 6
+      mars 2025), et non à l'Ircantec, qui sert les agents publics non
+      titulaires.
 
   personnel_opera:
     libelle: Personnel de l'Opéra national de Paris
@@ -1652,15 +1719,30 @@ affiliations:
     libelle: Personnel navigant professionnel de l'aéronautique civile
     famille: special
     periodes:
-      - {debut: 1945, fin: 1946, regimes: [regime_general]}
-      - {debut: 1947, fin: 1962, regimes: [regime_general, agirc]}
-      - {debut: 1963, fin: 2018, regimes: [regime_general, arrco, agirc, crpnpac, crpnpac_tranche_2]}
-      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, crpnpac, crpnpac_tranche_2]}
+      - {debut: 1945, fin: 1951, regimes: [regime_general]}
+      - {debut: 1952, fin: null, regimes: [regime_general, crpnpac, crpnpac_tranche_2]}
     note: >-
-      Le seul statut du catalogue à cotiser à QUATRE régimes simultanément. La
-      CRPN n'est pas un régime de base : c'est un régime spécial légalement
-      obligatoire qui s'ajoute au régime général et à la complémentaire de
-      droit commun. Le navigant est cadre, d'où l'Agirc dès 1947. Ses deux
+      La CRPN est la SEULE complémentaire du navigant : « un régime
+      complémentaire de retraite auquel est affilié obligatoirement le
+      personnel salarié » (L. 426-1 du code de l'aviation civile,
+      LEGIARTI000006844378 ; L. 6527-1 du code des transports,
+      LEGIARTI000042655816). L'Agirc et l'Arrco n'affilient que ceux « qui ne
+      relèvent pas d'un régime complémentaire de retraite géré par une
+      institution de retraite complémentaire autorisée » (L. 921-1 du code de
+      la sécurité sociale, LEGIARTI000047452643), et la caisse le dit aux
+      employeurs : « les navigants professionnels salariés basés en France ne
+      relèvent pas des institutions de l'AGIRC ARRCO », sans « distinction
+      entre salariés cadres et non cadres » (fiches consignes de la CRPNPAC,
+      net-entreprises.fr, février 2022) ; la Cour des comptes, de même :
+      « les seuls à bénéficier d'un régime de retraite complémentaire distinct
+      de celui de l'Agirc-Arrco » (S2025-1632, décembre 2025). Le statut
+      cotisait à l'Agirc depuis 1947, à l'Arrco depuis 1963 et à
+      l'Agirc-Arrco jusqu'au 26 décembre 2026. Le régime naît de la loi
+      n° 51-482 du 27 avril 1951, article 4, et du décret n° 52-43 du 7
+      janvier 1952 (JORFTEXT000000687965), dont l'article 20 porte le 1er
+      janvier 1952 (notice du décret n° 53-9, JORFTEXT000000675288) ; les
+      services d'avant ne comptent que par « le rachat des droits »
+      (R. 426-14, LEGIARTI000006845216), que le modèle ne prête pas. Ses deux
       tranches de salaire sont deux fiches, pour la raison qu'elles portent.
 
   ministre_du_culte:

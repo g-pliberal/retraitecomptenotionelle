@@ -37,6 +37,7 @@ COUVERTURES = {
     "modelise": "✅ modélisé",
     "partiel": "◐ partiel",
     "a_modeliser": "✚ à modéliser",
+    "prestation": "◷ servie à côté de la pension",
     "routage": "↪ portée par un statut",
     "hors_champ": "⊘ hors champ",
 }
@@ -91,6 +92,7 @@ def compte(lignes) -> str:
     return (
         f"L'inventaire compte **{len(lignes)} lignes** : {nombres['modelise']} régimes "
         f"modélisés,\n{nombres['partiel']} calculés mais incomplets, "
+        f"{nombres['prestation']} prestations servies à côté de la pension, "
         f"{nombres['routage']} affiliations portées par un statut,\n"
         f"{nombres['hors_champ']} hors champ — {reste}."
     )

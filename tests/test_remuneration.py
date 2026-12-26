@@ -649,13 +649,17 @@ def test_garder_les_departs_anticipes_revient_a_les_retirer_du_taux(pieces):
 def test_le_net_d_un_fonctionnaire_vaut_environ_79_pour_cent_du_traitement(pieces):
     """11,10 points de retenue et 9,53 de CSG-CRDS après abattement : 79,4 %.
 
-    La liste de postes vide du profil est un RÉSULTAT et non un oubli : la
+    Qu'aucun autre poste n'y figure est un RÉSULTAT et non un oubli : la
     cotisation maladie salariale a disparu en 2018 comme dans le privé, un
     titulaire n'est pas assuré contre le chômage, et la contribution
-    exceptionnelle de solidarité de 1 % a été supprimée la même année.
+    exceptionnelle de solidarité de 1 % a été supprimée la même année. Les
+    deux postes du profil sont ceux de l'Agirc-Arrco, que `due_avec` réserve à
+    ses affiliés : le mineur recruté avant septembre 2010, qui le partage, les
+    doit (`test_contributions_equilibre.py`), le fonctionnaire non.
     """
     profil, avant, _ = _fiches_du_statut(pieces, "fonctionnaire_etat")
-    assert profil.postes == ()
+    assert {poste.code for poste in profil.postes} == {
+        "equilibre_general", "equilibre_technique"}
     assert 0.79 < avant.net / avant.brut < 0.80
     # Une seule ligne de retraite, une de CSG-CRDS, rien d'autre.
     assert sorted(ligne.code for ligne in avant.lignes) == [

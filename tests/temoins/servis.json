@@ -3197,16 +3197,13 @@
       "date_effet": "2026-12-01",
       "motif": "ouverture",
       "regimes": [
-       "agirc",
-       "agirc_arrco",
-       "arrco",
        "regime_general"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 60887.02362368799,
+    "pension_annuelle": 47896.839288659765,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3220,24 +3217,6 @@
       "montant": 0.0,
       "regime": "crpnpac_tranche_2",
       "type_calcul": "annuites"
-     },
-     {
-      "detail": "24,263.72 points × valeur de service 0.507324 € × coefficient d'anticipation 0.8175 ; servie à partir du 1er décembre 2026, 10,063.06 € de 2026, soit 8,522.75 € de 2019",
-      "montant": 8522.74764236589,
-      "regime": "agirc",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "75.38 points × valeur de service 1.4587 € × coefficient d'anticipation 0.8175 ; servie à partir du 1er décembre 2026, 89.89 € de 2026, soit 76.13 € de 2019",
-      "montant": 76.12828446758105,
-      "regime": "agirc_arrco",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "4,348.01 points × valeur de service 1.4587 € × coefficient d'anticipation 0.8175 ; servie à partir du 1er décembre 2026, 5,184.95 € de 2026, soit 4,391.31 € de 2019",
-      "montant": 4391.308408194751,
-      "regime": "arrco",
-      "type_calcul": "points"
      },
      {
       "detail": "SR 41,906.17 € × taux 39.375% × 132/170 ; servie à partir du 1er décembre 2026, 12,812.19 € de 2026, soit 10,851.08 € de 2019",
@@ -15088,15 +15067,13 @@
       "date_effet": "2026-12-01",
       "motif": "ouverture",
       "regimes": [
-       "agirc",
-       "arrco",
        "regime_general"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 48641.65906803509,
+    "pension_annuelle": 38359.419862710274,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15110,18 +15087,6 @@
       "montant": 0.0,
       "regime": "crpnpac_tranche_2",
       "type_calcul": "annuites"
-     },
-     {
-      "detail": "20,120.77 points × valeur de service 0.507324 € × coefficient d'anticipation 0.8175 ; servie à partir du 1er décembre 2026, 8,344.83 € de 2026, soit 6,778.01 € de 2014",
-      "montant": 6778.008822767197,
-      "regime": "agirc",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "3,617.88 points × valeur de service 1.4587 € × coefficient d'anticipation 0.8175 ; servie à partir du 1er décembre 2026, 4,314.27 € de 2026, soit 3,504.23 € de 2014",
-      "montant": 3504.2303825576246,
-      "regime": "arrco",
-      "type_calcul": "points"
      },
      {
       "detail": "SR 39,740.04 € × taux 39.375% × 112/170 ; servie à partir du 1er décembre 2026, 10,309.03 € de 2026, soit 8,373.42 € de 2014",
@@ -24073,27 +24038,9 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 99441.08695461157,
+    "pension_annuelle": 76818.14836843805,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
-     {
-      "detail": "24,263.72 points × valeur de service 0.507324 € × coefficient d'anticipation 0.9400",
-      "montant": 11570.983083092286,
-      "regime": "agirc",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "3,712.18 points × valeur de service 1.4587 € × coefficient d'anticipation 0.9400",
-      "montant": 5090.057129922663,
-      "regime": "agirc_arrco",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "4,348.01 points × valeur de service 1.4587 € × coefficient d'anticipation 0.9400",
-      "montant": 5961.898373158586,
-      "regime": "arrco",
-      "type_calcul": "points"
-     },
      {
       "detail": "SR 74,483.74 € × taux 55.500% × 164/120",
       "montant": 56495.918929860396,

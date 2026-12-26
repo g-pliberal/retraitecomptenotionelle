@@ -17,11 +17,12 @@ avant ; pendant les congés que les décrets n° 2025-799 (CRPCEN) et n° 2025-7
 spécial des IEG » (« L'affiliation au régime spécial de retraite des IEG »,
 cnieg.fr, lu le 25 octobre 2026).
 
-Le modèle ne connaît la carrière qu'à l'année : une année civile entière sans
-emploi sous le statut, après une rupture postérieure à la fermeture, dépasse
-l'un et l'autre maintien. Le départ se date de la fin de la dernière année
-d'emploi, le retour de janvier de l'année qui le rouvre. La carrière se bâtit
-ligne à ligne : la naissance, l'année seule, et le sexe n'y comptent pas.
+Une carrière d'une ligne par année ne connaît que l'année : une année civile
+entière sans emploi sous le statut, après une rupture postérieure à la
+fermeture, dépasse l'un et l'autre maintien. Le départ s'y date de la fin de la
+dernière année d'emploi, le retour de janvier de l'année qui le rouvre ; la
+naissance, l'année seule, et le sexe n'y comptent pas. Une carrière de métiers
+datés dit le mois où l'un succède à l'autre, et c'est lui qui décide.
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ import pytest
 
 from retraite_notionnelle import Parametres
 from retraite_notionnelle.calendrier import DateMois
-from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere, Metier
 from retraite_notionnelle.config import PartCotisation
 from retraite_notionnelle.web.site import module, site
 
@@ -58,12 +59,13 @@ CAS = {
     "ieg-parti-en-2021": ("agent_ieg", [
         (2005, 2020, None, "emploi"), (2021, 2025, PRIVE, "emploi"),
         (2026, 2029, None, "emploi")], 2027, {"ieg"}),
-    # Dix ans au plus : parti fin 2015, revenu en 2025 ; parti fin 2014, non.
+    # « une durée maximale de dix ans à compter […] de la rupture » : rompue fin 2014,
+    # l'affiliation tient jusqu'à fin 2024, veille du retour ; fin 2013, non.
     "clerc-dix-ans": ("clerc_de_notaire", [
-        (2000, 2015, None, "emploi"), (2016, 2024, PRIVE, "emploi"),
+        (2000, 2014, None, "emploi"), (2015, 2024, PRIVE, "emploi"),
         (2025, 2029, None, "emploi")], 2026, {"crpcen"}),
     "clerc-onze-ans": ("clerc_de_notaire", [
-        (2000, 2014, None, "emploi"), (2015, 2024, PRIVE, "emploi"),
+        (2000, 2013, None, "emploi"), (2014, 2024, PRIVE, "emploi"),
         (2025, 2029, None, "emploi")], 2026, NOUVEAUX),
     # Revenu en 2023, il est recruté avant le 1er septembre : il garde le régime.
     "clerc-revenu-en-2023": ("clerc_de_notaire", [
@@ -86,6 +88,30 @@ CAS = {
     "ratp-prive-en-2024": ("agent_ratp", [
         (2010, 2023, None, "emploi"), (2024, 2024, PRIVE, "emploi"),
         (2025, 2029, None, "emploi")], 2026, {"ratp"}),
+}
+
+#: Les retours dont le mois décide : le statut, les mois où s'ouvrent son premier
+#: emploi, celui du privé qui le suit et le retour, et les régimes que le texte
+#: lui donne en 2026.
+AU_MOIS = {
+    # Rompue après le 1er septembre 2023, l'affiliation tient un mois ou un an, et
+    # cesse avant, à « la reprise d'une activité entraînant une affiliation auprès
+    # d'un autre régime de sécurité sociale ».
+    "clerc-prive-dans-l-annee": (
+        "clerc_de_notaire", ("2010-01", "2024-04", "2024-07"), NOUVEAUX),
+    "ieg-prive-d-une-annee-a-l-autre": (
+        "agent_ieg", ("2010-01", "2024-09", "2025-05"), NOUVEAUX),
+    # Rompue fin juin 2023, avant le 1er septembre, elle tient dix ans.
+    "clerc-parti-en-juin-2023": (
+        "clerc_de_notaire", ("2010-01", "2023-07", "2025-01"), {"crpcen"}),
+    # Dix ans, au mois près : partis fin août et fin juillet 2013.
+    "clerc-dix-ans-juste": (
+        "clerc_de_notaire", ("2005-01", "2013-09", "2023-09"), {"crpcen"}),
+    "ieg-dix-ans-et-un-mois": (
+        "agent_ieg", ("2005-01", "2013-08", "2023-09"), NOUVEAUX),
+    # Revenu en juillet 2023, il est recruté avant le 1er septembre.
+    "ieg-revenu-en-juillet-2023": (
+        "agent_ieg", ("2000-01", "2010-01", "2023-07"), {"ieg"}),
 }
 
 #: Les régimes que le statut garde, lus l'année qui précède la fermeture.
@@ -141,6 +167,19 @@ def test_le_retour_garde_le_regime_que_le_maintien_couvre(simulateur, nom):
     assert _routes(simulateur, carriere, annee) == (attendus, attendus)
 
 
+@pytest.mark.parametrize("nom", AU_MOIS)
+def test_le_mois_du_depart_et_celui_du_retour_decident(simulateur, nom):
+    """Né en janvier 1980 : l'âge y dit le mois. L'année où un métier succède à un
+    autre porte les mois de chacun, et c'est d'eux que la rupture se date."""
+    statut, mois, attendus = AU_MOIS[nom]
+    ages = [int(date[:4]) - 1980 + (int(date[5:]) - 1) / 12 for date in mois]
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1980, sexe="H", age_liquidation=64.0, macro=simulateur.macro,
+        mois_naissance=1, jour_naissance=15,
+        metiers=[Metier(code, age, 1.0) for code, age in zip((statut, PRIVE, statut), ages)])
+    assert _routes(simulateur, carriere, 2026) == (attendus, attendus)
+
+
 def test_l_entree_est_celle_du_retour_que_rien_ne_maintient(simulateur):
     """La date d'entrée qui décide du régime : le premier recrutement tant que
     l'affiliation dure, le retour qui la rouvre quand elle s'est rompue. Le
@@ -156,21 +195,25 @@ def test_l_entree_est_celle_du_retour_que_rien_ne_maintient(simulateur):
     assert affiliations.date_entree(carriere, statut, 2027) == DateMois(2005, 1)
 
 
-def test_seules_la_crpcen_et_les_ieg_ne_gardent_que_leurs_anciens_restes_affilies(simulateur):
-    """La condition d'affiliation n'est que dans la loi de 1937 et la loi
-    n° 2004-803 : elle accompagne la borne du grand-père, et le maintien se
-    compte en années. La RATP, la Banque de France et la SNCF ne disent que
-    « recrutés avant »."""
+def test_les_statuts_qui_ne_gardent_que_leurs_anciens_restes_affilies(simulateur):
+    """La condition d'affiliation est dans la loi de 1937 et la loi n° 2004-803,
+    qui maintiennent dix ans, et dans la loi n° 2014-40, qui ne garde aux maîtres
+    du privé leur complémentaire d'avant 2017 que « jusqu'à la rupture du contrat
+    de travail » (article 51, IV, LEGIARTI000028494668), sans délai : elle
+    accompagne la borne du grand-père, et le maintien se compte en années. La
+    RATP, la Banque de France et la SNCF ne disent que « recrutés avant »."""
     affiliations = simulateur.affiliations
     porteurs = {}
     for statut in affiliations.codes:
         for periode in affiliations.periodes(statut):
             if "maintien" in periode:
                 assert periode.get("entres_avant") is not None, statut
-                assert isinstance(periode["maintien"], int) and periode["maintien"] > 0, statut
+                assert isinstance(periode["maintien"], int) and periode["maintien"] >= 0, statut
                 porteurs[statut] = affiliations.maintien(statut)
     assert porteurs == {"clerc_de_notaire": (DateMois(2023, 9), 10),
-                        "agent_ieg": (DateMois(2023, 9), 10)}
+                        "agent_ieg": (DateMois(2023, 9), 10),
+                        "maitre_enseignement_prive": (DateMois(2017, 1), 0),
+                        "maitre_enseignement_prive_instituteur": (DateMois(2017, 1), 0)}
 
 
 @pytest.mark.parametrize("nom", CAS)
