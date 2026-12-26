@@ -1281,14 +1281,18 @@ DECOMPOSITION_GROUPES_SUIVIS = {
 #: cinquante-sept ans, sans décote et avec la bonification du cinquième, la
 #: pension que la grille différait à soixante-quatre ans. La pension relative de
 #: la FPE passe de +4,9 à +7,5 %, sa dépense de +17,5 à +20,4 %, et leurs cliquets
-#: remontent : la règle est le droit.
+#: remontent : la règle est le droit. Le 26 décembre, la même action compte aux
+#: agents des IEG recrutés avant 2009 le sixième de leurs services actifs : il
+#: relève la dépense de 2025, d'où la mesure part, plus que celle de l'horizon,
+#: où les agents recrutés depuis sont en retraite. La dépense des régimes
+#: spéciaux passe de -4,7 à -6,2 %, et son cliquet remonte, pour la même raison.
 DECOMPOSITION_GROUPES_CLIQUETS = {
     ("pension_relative", "fpe"): 0.08,
     ("pension_relative", "cnracl"): 0.04,
     ("pension_relative", "agirc_arrco"): 0.25,
     ("depense_part_pib", "fpe"): 0.21,
     ("depense_part_pib", "cnracl"): 0.09,
-    ("depense_part_pib", "regimes_speciaux"): 0.05,
+    ("depense_part_pib", "regimes_speciaux"): 0.07,
 }
 
 
@@ -3037,6 +3041,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
     de 2,5 à 1,5 fois le salaire moyen, ses pensions baissent et la garantie en
     complète davantage : 0,515 point versé, 0,315 net, 0,60 point et 8,80
     millions d'ayants droit en 2030.
+    REMESURÉ LE 26 DÉCEMBRE 2026 (action 193) : la pension actuelle des agents
+    des IEG compte le sixième de leurs services actifs, que leur compte
+    notionnel n'a pas ; le facteur qui mène de l'une à l'autre passe, en 2030,
+    de 0,788 à 0,786, et les ayants droit de 8,84 à 8,87 millions : 0,518 point
+    versé, 0,316 net, 0,60 point en 2030.
     Le versé et le net sont proportionnels au recours, que la décision 20 du
     programme portera à un : ils se lisent ici au recours de l'étude. Les
     ayants droit n'en dépendent pas.
@@ -3047,11 +3056,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
              for annee in annees}
     reprises = {annee: avenir.annee(annee).part_pib_reprises() * 0.5 / recours
                 for annee in annees}
-    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.515, abs=0.005)
+    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.518, abs=0.005)
     assert 100 * sum(verse[annee] - reprises[annee] for annee in annees) / len(verse) == (
-        pytest.approx(0.315, abs=0.005))
+        pytest.approx(0.316, abs=0.005))
     assert 100 * verse[2030] == pytest.approx(0.60, abs=0.01)
-    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.80, abs=0.05)
+    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.87, abs=0.05)
 
 
 def test_la_garantie_decroit_quand_les_pensions_montent_face_au_plancher(cout, avenir):
