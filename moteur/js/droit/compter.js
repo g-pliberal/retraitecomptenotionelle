@@ -95,17 +95,23 @@ export const CONDITIONS = Object.freeze([
 export const FICHE_DES_MILITAIRES = "bonification_cinquieme_militaires";
 
 /**
- * Les fiches des bonifications et des majorations que l'emploi CLASSÉ, ou le
- * service militaire, ouvre dans le régime qui le pensionne, lues par
- * `FichesDatees` à la date d'effet, dans l'ordre du cumul que les versions de
- * septembre 2023 bornent : celle des militaires d'abord, acquise la première, et
- * la seule qui porte la pension au-delà du maximum. Voir `FICHES_DES_EMPLOIS` du
- * Python.
+ * La fiche du sixième que l'électricien et le gazier reçoivent de leur service
+ * national, que l'inventaire des avantages mesure avec ce service.
+ */
+export const FICHE_DU_SERVICE_NATIONAL = "bonification_service_national_ieg";
+
+/**
+ * Les fiches des bonifications et des majorations que l'emploi CLASSÉ, le
+ * service militaire ou le service national ouvre dans le régime qui le
+ * pensionne, lues par `FichesDatees` à la date d'effet, dans l'ordre du cumul que
+ * les versions de septembre 2023 bornent : celle des militaires d'abord, acquise
+ * la première, et la seule qui porte la pension au-delà du maximum. Voir
+ * `FICHES_DES_EMPLOIS` du Python.
  */
 export const FICHES_DES_EMPLOIS = Object.freeze([
   FICHE_DES_MILITAIRES, "bonification_cinquieme_police_penitentiaire",
   "bonification_cinquieme_icna", "bonification_cinquieme_sapeurs_pompiers",
-  "majoration_duree_hospitaliers_actifs",
+  "majoration_duree_hospitaliers_actifs", FICHE_DU_SERVICE_NATIONAL,
 ]);
 
 /**
@@ -123,11 +129,12 @@ export const NATURES_DES_EMPLOIS = Object.freeze(["bonification", "majoration"])
  * durée de services actifs, ou les années dans l'emploi et dans la fonction
  * publique civile, l'âge anticipé atteint (ou la radiation pour invalidité
  * imputable au service), ou les seules années dans l'emploi, l'agent y étant à
- * la fin de ses services s'il le faut. Voir `CONDITIONS_DES_EMPLOIS` du Python.
+ * la fin de ses services s'il le faut, ou son seul recrutement, avant une date
+ * si la version en écrit une. Voir `CONDITIONS_DES_EMPLOIS` du Python.
  */
 export const CONDITIONS_DES_EMPLOIS = Object.freeze([
   "duree_de_l_age_minore", "categorie_active_en_fonction", "duree_de_la_categorie_active",
-  "durees_et_age_de_l_emploi", "duree_dans_l_emploi",
+  "durees_et_age_de_l_emploi", "duree_dans_l_emploi", "date_de_recrutement",
 ]);
 
 /** La limite d'âge qui dispense de la durée de services (`limite_d_age`). */
@@ -181,9 +188,11 @@ export class TrimestresAssimiles {
 /**
  * Ce que l'emploi classé ajoute dans le régime qui le pensionne : des services
  * liquidés, sous le pourcentage maximum sauf `auDelaDuMaximum` ; de la durée
- * tous régimes, que la surcote du fonctionnaire ne lit pas (L. 14, III) ; une
- * majoration de la seule durée que ce régime oppose à sa décote. Voir
- * `TrimestresEmploi` du Python.
+ * tous régimes, que la surcote du fonctionnaire ne lit pas (L. 14, III), ni,
+ * depuis 2017, celle des régimes spéciaux ; une majoration de la seule durée
+ * que ce régime oppose à sa décote. En trimestres entiers, sauf la bonification
+ * que son règlement n'arrondit qu'au décompte final. Voir `TrimestresEmploi` du
+ * Python.
  */
 export class TrimestresEmploi {
   constructor({ regime, fiche, version, texte, services, duree, majoration,
@@ -198,6 +207,21 @@ export class TrimestresEmploi {
     this.auDelaDuMaximum = auDelaDuMaximum;
     this.fiabilite = fiabilite;
   }
+}
+
+/** Cette durée en trimestres entiers, un demi-trimestre et plus comptant pour un. */
+const enTrimestres = (duree) => Math.trunc(duree + 0.5);
+
+/**
+ * Ce que les fractions de trimestre des emplois classés changent à la durée
+ * d'assurance que ce décompte tient au jour ; rien sans lui.
+ */
+function fractionsDesEmplois(emplois, decompte) {
+  if (decompte === null || !decompte.parametres.duree_au_jour) {
+    return 0.0;
+  }
+  return emplois.filter((e) => decompte.parametres.regimes.includes(e.regime))
+    .reduce((somme, e) => somme + e.duree - enTrimestres(e.duree), 0.0);
 }
 
 /**
@@ -431,11 +455,18 @@ export class Durees {
 
   /**
    * Les trimestres que les emplois classés ajoutent aux services liquidés de
-   * ces régimes, sous le pourcentage maximum.
+   * ces régimes, sous le pourcentage maximum. La fraction de trimestre que leur
+   * règlement garde jusqu'au décompte final s'y arrondit avec les services.
    */
   servicesDesEmplois(membres) {
-    return this.emplois.filter((e) => membres.includes(e.regime))
+    const trimestres = this.emplois.filter((e) => membres.includes(e.regime))
       .reduce((somme, e) => somme + e.services, 0);
+    if (Number.isInteger(trimestres) || !this.auJour(membres)) {
+      return trimestres;
+    }
+    return arrondirLesServices(
+      this.joursDeServices(membres) + trimestres * JOURS_PAR_TRIMESTRE,
+      this.decompteDe(membres).parametres) - this.servicesEffectifs(membres);
   }
 
   /**
@@ -448,11 +479,14 @@ export class Durees {
   }
 
   /**
-   * Ce que `trimestres` doit aux emplois classés, et que la surcote du
-   * fonctionnaire ne lit pas (L. 14, III).
+   * Ce que la durée d'assurance de ces régimes, `trimestres` et leur écart au
+   * jour, doit aux emplois classés : la surcote du fonctionnaire ne le lit pas
+   * (L. 14, III), ni celle que nomme `surcoteSansBonifications` (`liquider.js`).
    */
-  get dureeHorsSurcote() {
-    return this.emplois.reduce((somme, e) => somme + e.duree, 0);
+  dureeHorsSurcote(membres) {
+    return this.emplois.reduce((somme, e) => somme + enTrimestres(e.duree), 0)
+      + (this.decompteDe(membres) === this.decompteSpecial
+        ? fractionsDesEmplois(this.emplois, this.decompteSpecial) : 0.0);
   }
 
   /**
@@ -803,7 +837,8 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   const emplois = avantagesNonContributifs
     ? trimestresDesEmplois(moteur, carriere, anneeLiquidation)
     : [];
-  trimestres += emplois.reduce((somme, emploi) => somme + emploi.duree, 0);
+  trimestres += emplois.reduce((somme, emploi) => somme + enTrimestres(emploi.duree), 0);
+  ecartAuJourSpecial += fractionsDesEmplois(emplois, decompteSpecial);
   return new Durees({
     carriere, parAnnee, horsAnnee, enfants: majorationEnfants, trimestres,
     trimestresParRegime, bonificationsParRegime, etranger, emplois,
@@ -1429,8 +1464,11 @@ export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
  * mois — d'une annuité par année entière pour le militaire —, nulle au-delà de
  * l'âge qui la supprime, aux services et à la durée ; ou une MAJORATION,
  * fraction des services effectifs de la fonction publique civile, à la seule
- * durée de la décote. En trimestres, un demi-trimestre et plus comptant pour
- * un. Voir `trimestres_d_un_emploi` du Python.
+ * durée de la décote. `motif` ne retient, des services, que les périodes de ce
+ * motif : le service national. En trimestres, un demi-trimestre et plus comptant
+ * pour un, sauf `au_decompte_final`, qui garde la fraction : l'arrondi du
+ * règlement la joint aux services (`servicesDesEmplois`). Voir
+ * `trimestres_d_un_emploi` du Python.
  */
 export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
   const parametres = version.parametres;
@@ -1461,9 +1499,10 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
   }
   const fiabilite = Math.min(fiabiliteDepuisTexte(parametres.fiabilite), ouverte);
   const bonification = nature === "bonification";
-  const base = bonification
-    ? servies : carriere.dureeDeService([...parametres.services_comptes], borne);
-  let annees = base * Number(parametres.fraction);
+  const base = carriere.dureeDeService(
+    bonification ? statuts : [...parametres.services_comptes], borne, parametres.motif ?? null);
+  const [numerateur, denominateur = 1] = [parametres.fraction].flat();
+  let annees = base * numerateur / denominateur;
   if (parametres.plafond_trimestres !== null && parametres.plafond_trimestres !== undefined) {
     annees = Math.min(annees, Math.trunc(parametres.plafond_trimestres) / 4);
   }
@@ -1481,7 +1520,8 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
     annees -= parametres.reduction_par_annee_entiere
       ? Math.floor(auDela + EPSILON_ANNEES) : auDela;
   }
-  const trimestres = annees > 0 ? Math.trunc(annees * 4 + 0.5) : 0;
+  const exacts = Math.max(0, annees * 4);
+  const trimestres = parametres.au_decompte_final ? exacts : enTrimestres(exacts);
   if (trimestres <= 0) {
     return null;
   }
@@ -1615,6 +1655,13 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
       }
     }
     return fiabiliteDepuisTexte(parametres.fiabilite);
+  }
+  if (condition === "date_de_recrutement") {
+    const { recrute_avant: avant, statuts } = parametres;
+    return avant === null || statuts.some((statut) => {
+      const entree = carriere.dateEntree(statut);
+      return entree !== null && entree.rang < premierMoisDepuis(avant).rang;
+    }) ? fiabiliteDepuisTexte(parametres.fiabilite) : null;
   }
   const derogation = moteur.agesCategorieActive.derogation(
     parametres.classement, carriere.generation);

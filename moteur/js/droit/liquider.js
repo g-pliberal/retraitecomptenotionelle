@@ -1311,16 +1311,17 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // classé, depuis l'âge anticipé ou minoré majoré de cinq ou dix ans
       // (XXIV, D, de la loi du 14 avril 2023) —, et le militaire n'en a
       // aucune : le III de l'article L. 14 ne la donne qu'au « fonctionnaire
-      // civil », et ne lit pas les bonifications des emplois classés.
+      // civil », et ne lit pas les bonifications des emplois classés, que les
+      // règlements des régimes spéciaux en écartent à leur tour.
       // Le régime spécial et le code des pensions comptés au jour lisent leurs
       // « trimestres entiers » d'une durée d'assurance comptée au jour (L. 14,
       // I et III ; SNCF, décret n° 2008-639, article 13, II et III).
+      const horsSurcote = surcoteSansBonifications(moteur, periode, code, carriere)
+        ? durees.dureeHorsSurcote(membres) : 0;
       const dureeDeLaSurcote = auJour && ["special", "fonction_publique"].includes(
         moteur.catalogue.obtenir(code).famille)
-        ? Math.floor(trimestres + ecartAuJour + 1e-9) : trimestres;
-      let supplementaires = Math.max(0, dureeDeLaSurcote - requis - (
-        moteur.catalogue.obtenir(code).famille === "fonction_publique"
-          ? durees.dureeHorsSurcote : 0));
+        ? Math.floor(trimestres + ecartAuJour - horsSurcote + 1e-9) : trimestres - horsSurcote;
+      let supplementaires = Math.max(0, dureeDeLaSurcote - requis);
       const ageOuverture = ouvrir.ageSurcote(moteur, periode, carriere);
       if (periode.surcote_par_trimestre && supplementaires > 0
           && ageLiquidation >= ageOuverture
@@ -1689,7 +1690,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + `× taux ${formatPourcentage(taux, 3)}`
         + (anneesDe1873 !== null
           ? ` (barème de 1873, ${anneesDe1873} années entières de services)`
-          : ` × ${trimestresRegime}/${proratisation}`)
+          : ` × ${sansZerosInutiles(trimestresRegime, 4)}/${proratisation}`)
         + (anneesDe1873 === null && trimestresRegime / proratisation > rapportMaximum
           ? `, taux maximum ${formatPourcentage(periode.taux_maximum_bonifie, 0)} atteint`
           : "")
@@ -4559,6 +4560,22 @@ export function millesimeDuBareme(moteur, periode, carriere, anneeLiquidation) {
 
 /** La surcote des régimes spéciaux ne compte que les trimestres d'après le 1er juillet 2008. */
 const SURCOTE_REGIMES_SPECIAUX_DEPUIS = new DateMois(2008, 7);
+
+/** La fiche des régimes spéciaux dont la surcote ne lit pas les bonifications de services. */
+export const FICHE_SURCOTE_SANS_BONIFICATIONS = "surcote_sans_bonifications";
+
+/**
+ * La surcote de ce régime écarte-t-elle de la durée d'assurance les bonifications
+ * de services, « quel que soit le régime de retraite de base au titre duquel elles
+ * ont été acquises » ? Celle du code des pensions (L. 14, III), au barème qu'en porte
+ * la période, et celle des régimes spéciaux que la fiche nomme à la date d'effet.
+ */
+function surcoteSansBonifications(moteur, periode, code, carriere) {
+  return periode.surcote_bareme === "fonction_publique" || (
+    moteur.catalogue.obtenir(code).famille === "special" && moteur.fichesDatees.version(
+      FICHE_SURCOTE_SANS_BONIFICATIONS, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET)
+      .parametres.regimes.includes(code));
+}
 
 /**
  * Les trimestres de surcote des régimes spéciaux réformés en 2008 — portage de

@@ -1385,7 +1385,7 @@ LECTURES_DU_DROIT = {
     # fiche et les services de chaque emploi classé ; les services
     # liquidables de régimes nommés.
     "releve.construire.droits.points": tuple[tuple[str, int, float, float | None], ...],
-    "releve.construire.durees.emplois": tuple[tuple[str, int], ...],
+    "releve.construire.durees.emplois": tuple[tuple[str, float], ...],
     "releve.construire.durees.services_liquidables": int,
     # Chaque ligne du relevé (contrat C.5), par ce que le tableau de bord en
     # compte : son identifiant, la fiche qu'elle cite et sa version, ``None``
@@ -2481,12 +2481,14 @@ def des_regimes_des_donnees(lu: dict) -> dict:
     ``services_liquidables`` ; ce que les emplois classés leur ajoutent,
     ``services``, ``majorations``, ``bonifications`` — celles qui portent le
     pourcentage au-delà du maximum — ; et ``hors_surcote``, de tous les
-    régimes."""
+    régimes. Des entiers, sauf ``services`` et ``hors_surcote``, dont le
+    décompte final garde la fraction de trimestre du service national."""
     noms = ("services_effectifs", "services_liquidables", "services", "majorations",
             "bonifications", "hors_surcote")
     if set(lu) != set(noms):
         raise ValueError(f"des_regimes : {sorted(lu)} au lieu de {list(noms)}")
-    return {nom: lu_strictement(int, lu[nom], f"des_regimes.{nom}") for nom in noms}
+    return {nom: lu_strictement(float if nom in ("services", "hors_surcote") else int,
+                                lu[nom], f"des_regimes.{nom}") for nom in noms}
 
 
 def durees_des_donnees(durees: dict) -> dict:

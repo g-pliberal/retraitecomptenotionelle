@@ -1,0 +1,163 @@
+schema_version: 1
+id: surcote_sans_bonifications
+intitule: >-
+  La durée d'assurance qui ouvre la surcote d'un régime spécial ne compte plus les
+  bonifications de services, hors celles des enfants et du handicap, quel que soit le régime
+  qui les a accordées : à la Banque de France depuis le 1er janvier 2016, à la SNCF, à la
+  RATP, aux IEG, à la CRPCEN, à l'Opéra et à la Comédie-Française depuis le 1er janvier 2017.
+domaine: decote_surcote
+regimes: [banque_de_france, comedie_francaise, crpcen, ieg, opera_de_paris, ratp, sncf]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- les bonifications des emplois classés, des militaires et du service national
+  (Durees.emplois)
+- liquidation.date_effet
+ecrit:
+- la durée d'assurance que la surcote compare à la durée requise et aux cent soixante
+  trimestres
+dates_qui_decident:
+- liquidation.date_effet
+# `regimes` : les régimes spéciaux dont la surcote écarte les bonifications à cette date.
+# Le code des pensions les écarte aussi (L. 14, III) : le moteur le lit du barème de surcote
+# de la période, que le personnel statutaire de la CANSSM a « par référence ».
+versions:
+- id: avant_2016
+  statut: lue
+  textes:
+  - {id: LEGIARTI000032935163, article: "décret n° 2008-639, article 13", en_vigueur: 2016-07-24, lu_le: 2026-12-26}
+  - {id: LEGIARTI000023732870, article: "décret n° 2008-637, article 24", en_vigueur: 2011-03-21, lu_le: 2026-12-26}
+  - {id: LEGIARTI000031800065, article: "statut des IEG, annexe 3, article 10", en_vigueur: 2016-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000020057012, article: "décret n° 90-1215, article 85-1", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000030058962, article: "décret n° 68-382, article 14", en_vigueur: 2015-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000020057002, article: "décret n° 68-960, article 12", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000020085558, article: "décret n° 2007-262, annexe, article 33", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000020085558
+  bornes:
+    liquidation.date_effet: [null, 2016-01-01]
+  contenu:
+    droit: >-
+      « La durée d'assurance totalise la durée des services et des bonifications prises en
+      compte pour la liquidation » (IEG, annexe 3, article 10, III), et rien n'en écarte une
+      bonification pour la surcote.
+    parametres:
+      regimes: []
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et la circulaire de la CNIEG
+    n° 2024-04 : aucun de leurs exemples de surcote ne porte de bonification de services
+- id: banque_de_france_de_2016
+  statut: lue
+  textes:
+  - {id: JORFARTI000025824221, article: "décret n° 2012-701, article 26, 3°", publie_le: 2012-05-08, lu_le: 2026-12-26}
+  - {id: JORFARTI000025824269, article: "décret n° 2012-701, article 41, I", publie_le: 2012-05-08, lu_le: 2026-12-26}
+  nee_de: JORFARTI000025824221
+  bornes:
+    liquidation.date_effet: [2016-01-01, 2017-01-01]
+  contenu:
+    droit: >-
+      « Toutefois, les bonifications de durée de services et majorations de durée
+      d'assurance, à l'exclusion de celles accordées au titre des enfants et du handicap,
+      prévues par les dispositions législatives et réglementaires, quel que soit le régime de
+      retraite de base au titre duquel elles ont été acquises, ne sont pas prises en compte
+      pour le calcul de la durée d'assurance » (annexe, article 33), pour les « pensions
+      prenant effet à compter du 1er janvier 2016 ».
+    parametres:
+      regimes: [banque_de_france]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml : aucun exemple de la Banque
+    de France n'y porte de bonification
+- id: reglements_de_2017
+  statut: lue
+  textes:
+  - {id: JORFARTI000023728698, article: "décret n° 2011-290 (IEG), article 25, I", publie_le: 2011-03-20, lu_le: 2026-12-26}
+  - {id: JORFARTI000023728783, article: "décret n° 2011-291 (SNCF), article 18, I", publie_le: 2011-03-20, lu_le: 2026-12-26}
+  - {id: JORFARTI000023728866, article: "décret n° 2011-292 (RATP), article 13, I", publie_le: 2011-03-20, lu_le: 2026-12-26}
+  - {id: JORFARTI000024463268, article: "décret n° 2011-953 (Opéra), article 13, I", publie_le: 2011-08-12, lu_le: 2026-12-26}
+  - {id: JORFARTI000024565427, article: "décret n° 2011-1112 (CRPCEN), article 13", publie_le: 2011-09-18, lu_le: 2026-12-26}
+  - {id: JORFARTI000024577815, article: "décret n° 2011-1134 (Comédie-Française), article 13, I", publie_le: 2011-09-22, lu_le: 2026-12-26}
+  - {id: LEGIARTI000052046924, article: "statut des IEG, annexe 3, article 10, II", en_vigueur: 2025-08-06, lu_le: 2026-12-26}
+  - {id: LEGIARTI000054622824, article: "décret n° 2008-639, article 13, II", en_vigueur: 2026-08-07, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047914227, article: "décret n° 2008-637, article 24, II", en_vigueur: 2025-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000029135161, article: "décret n° 68-382, article 14, III", en_vigueur: 2017-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047909834, article: "décret n° 90-1215, article 85-1, II", en_vigueur: 2025-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000029134341, article: "décret n° 68-960, article 12, III", en_vigueur: 2017-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047909725, article: "décret n° 2007-262, annexe, article 33", en_vigueur: 2025-01-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000029135161
+  bornes:
+    liquidation.date_effet: [2017-01-01, null]
+  contenu:
+    droit: >-
+      La même phrase entre dans les six autres règlements, dont les décrets de 2011 la disent
+      applicable « aux pensions prenant effet à compter du 1er janvier 2017 ».
+    parametres:
+      regimes: [banque_de_france, comedie_francaise, crpcen, ieg, opera_de_paris, ratp, sncf]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et la circulaire de la CNIEG
+    n° 2024-04 : aucun de leurs exemples de surcote ne porte de bonification de services
+approximations:
+- version: reglements_de_2017
+  ecart: >-
+    La CNIEG garde les bonifications dans cette durée « si le début de la période de surcote
+    intervient avant le 1er janvier 2017 » (circulaire n° 2024-04, § 2), ce que le décret
+    n'écrit pas : le modèle les écarte de toute pension prenant effet depuis cette date.
+  effet: >-
+    à l'agent des IEG qui avait l'âge et la durée avant 2017 et n'est parti qu'après, un
+    trimestre de surcote ou deux pour ses années d'appel ; bien plus à l'ancien militaire, si
+    la caisse garde aussi le cinquième de ses années d'armée, ce que sa circulaire ne dit pas
+- version: [avant_2016, banque_de_france_de_2016, reglements_de_2017]
+  ecart: >-
+    La même phrase est dans le code des pensions (L. 14, III) et dans celui de la sécurité
+    sociale (L. 351-1-2) depuis le 11 novembre 2010 (loi n° 2010-1330, article 50) : le
+    modèle l'applique au fonctionnaire dès 2004, et ne l'applique pas au régime général.
+  effet: >-
+    l'ancien militaire ou policier parti du régime général après l'âge légal, sans la durée
+    requise hors bonifications : jusqu'à vingt trimestres de surcote de trop
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
+  a_relire:
+  - >-
+    Lire le décret qui fixe « la liste des bonifications et majorations de durée auxquelles
+    s'applique le présent alinéa » (L. 14, III), que les sept règlements reprennent : les
+    index LEGI et JORF ne l'ont pas rendu le 26 décembre 2026.
+  lectures:
+  - type: legifrance
+    reference: >-
+      loi n° 2010-1330 du 9 novembre 2010, article 50 (JORFARTI000023022199), qui met la phrase
+      aux codes des pensions et de la sécurité sociale
+    date: 2026-12-26
+  - type: legifrance
+    reference: >-
+      chaque rédaction des sept articles depuis 2009, dans l'index LEGI à jour au 20 décembre
+      2026, et la note qui date l'application de la phrase à la CRPCEN
+      (LEGIARTI000024573568), à l'Opéra (LEGIARTI000029135161), à la Comédie-Française
+      (LEGIARTI000024579850) et à la Banque de France (LEGIARTI000025882187)
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024-04, « La surcote », § 2 : « les bonifications pour services
+      actifs, militaires et insalubres sont exclues de la durée d'assurance constituant le
+      seuil de déclenchement de la surcote »
+    date: 2026-12-26
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
+code:
+  javascript: >-
+    moteur/js/droit/liquider.js : surcoteSansBonifications, liquiderChaqueRegime ;
+    moteur/js/droit/compter.js : dureeHorsSurcote
+  parametres: "contenu.parametres de chaque version : regimes"
+  tests: [tests/test_surcote_regimes_speciaux.py, tests/test_service_national_regimes_speciaux.py]
+  moteur: >-
+    la durée d'assurance de la surcote se lit sans les bonifications, au jour quand le régime
+    compte au jour
+historique:
+- >-
+  2026-12-26 — écrite : le modèle lisait dans la surcote des régimes spéciaux, et du
+  personnel statutaire de la CANSSM, les bonifications qu'un autre régime ou le service
+  national y met.
+effet: >-
+  L'ancien militaire ou policier parti d'un régime spécial depuis 2017 : jusqu'à vingt
+  trimestres que sa surcote ne lit plus.

@@ -26,6 +26,7 @@ from facade import Carriere, Simulateur
 
 PRIVE = "salarie_prive_non_cadre"
 ETAT = "fonctionnaire_etat"
+TERRITORIAL = "fonctionnaire_territorial_hospitalier"
 APPEL = "service_militaire"
 
 
@@ -59,7 +60,7 @@ def _details(simulateur, carriere):
 
 
 @pytest.mark.parametrize("statut, regime", [
-    ("agent_sncf", "sncf"), ("agent_ratp", "ratp"), ("agent_ieg", "ieg"),
+    ("agent_sncf", "sncf"), ("agent_ratp", "ratp"),
     ("agent_banque_de_france", "banque_de_france"), ("clerc_de_notaire", "crpcen"),
     ("personnel_opera", "opera_de_paris"),
     ("personnel_comedie_francaise", "comedie_francaise"), ("marin", "marins"),
@@ -70,6 +71,67 @@ def test_le_regime_special_compte_le_service_d_avant_l_entree(simulateur, statut
     pensions = _pensions(simulateur, [(PRIVE, 1982), (statut, 1995)], {1984: APPEL})
     assert "× 128/" in pensions[regime]
     assert "× 48/169" in pensions["regime_general"]
+
+
+@pytest.mark.parametrize("entree, trimestres", [(1995, 129), (2008, 77), (2009, 72), (1986, 164)])
+def test_l_annee_de_l_electricien_est_bonifiee_d_un_sixieme(simulateur, entree, trimestres):
+    """« Pour les agents recrutés avant le 1er janvier 2009, ces périodes sont considérées
+    comme des services actifs et, en tant que tels, bonifiées d'un sixième de leur durée »
+    (annexe 3, article 3) : deux mois, un trimestre au décompte final, qui compte la fraction
+    de quarante-cinq jours (article 9). Entré en 1995, trente et un ans, un an et ce
+    trimestre ; en 1986, le maximum de 164."""
+    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", entree)], {1984: APPEL})
+    assert f"× {trimestres}/164" in pensions["ieg"]
+
+
+@pytest.mark.parametrize("mois, trimestres", [(1, 129), (2, 130)])
+def test_les_deux_mois_s_arrondissent_avec_les_services(simulateur, mois, trimestres):
+    """L'arrondi est celui du « décompte final » (annexe 3, article 9), une seule fois : agent
+    depuis 1995 et parti le 1er mars 2026, trente et un ans et deux mois, l'appel et deux mois,
+    388 mois, 129 trimestres et un mois ; parti le 1er avril, 389 mois, 130 trimestres."""
+    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", 1995)], {1984: APPEL},
+                         liquidation=64 + mois / 12)
+    assert f"× {trimestres}/164" in pensions["ieg"]
+
+
+def test_le_service_fait_en_fonctions_est_bonifie_aussi(simulateur):
+    """Électricien de 1983 à 1999, appelé en 1984 : dix-sept ans et un trimestre."""
+    pensions = _pensions(simulateur, [("agent_ieg", 1983), (PRIVE, 2000)], {1984: APPEL})
+    assert "× 69/164" in pensions["ieg"]
+
+
+def test_des_1946_l_annee_de_l_electricien_est_majoree_de_deux_mois(simulateur):
+    """« Considérés comme services actifs et majorés comme tels […], c'est-à-dire de deux mois
+    par année de service » (annexe 3 de 1946, article 1er, paragraphe 4) : de 1970 à 1994,
+    vingt-cinq ans, un an et deux mois, que ce texte n'arrondit pas ; janvier 1995, que le
+    modèle ne compte pas avant 2008, en ferait un de plus."""
+    pensions = _pensions(simulateur, [(PRIVE, 1958), ("agent_ieg", 1970)], {1960: APPEL},
+                         naissance=1940, liquidation=55.0)
+    assert _trimestres(pensions["ieg"]) == pytest.approx(104.67, abs=0.01)
+
+
+@pytest.mark.parametrize("naissance, taux", [(1952, 85.312), (1955, 80.625)])
+def test_la_surcote_de_l_electricien_lit_cette_bonification_jusqu_en_2016(
+        simulateur, naissance, taux):
+    """« Les bonifications de durée de services […] ne sont pas prises en compte pour le calcul
+    de la durée d'assurance » de la surcote (annexe 3, article 10, II), des pensions prenant
+    effet depuis le 1er janvier 2017 (décret n° 2011-290, article 25). Appelé deux ans, quarante
+    ans d'assurance, 160 trimestres : parti en février 2016, un de plus par ses quatre mois de
+    bonification, onze au-delà des 150 ; en février 2019, six au-delà des 154. À 1,25 % chacun."""
+    sans = dict.fromkeys(range(naissance + 21, naissance + 27), "sans_activite")
+    pensions = _pensions(simulateur, [(PRIVE, naissance + 18), ("agent_ieg", 1992)],
+                         {naissance + 19: APPEL, naissance + 20: APPEL, **sans},
+                         naissance=naissance)
+    assert f"taux {taux:.3f}%" in pensions["ieg"]
+
+
+def test_ces_deux_mois_n_ouvrent_pas_le_droit(simulateur):
+    """Les quinze ans se comptent sur les services « non majorés » (annexe 3 de 1946, article
+    1er, paragraphe 5) : appelé en 1983, agent de 1984 à octobre 1997, quatorze ans et dix
+    mois, quinze ans avec la majoration. L'année reste au régime général : trente ans."""
+    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", 1984),
+                                      (PRIVE, 1997 + 10 / 12)], {1983: APPEL})
+    assert "× 120/169" in pensions["regime_general"]
 
 
 def test_les_mines_le_comptent(simulateur):
@@ -112,6 +174,55 @@ def test_la_pension_de_l_etat_passe_avant(simulateur):
     assert "× 108/169" in pensions["fonction_publique_etat"]
 
 
+@pytest.mark.parametrize("appel, premier, second, trimestres", [
+    # Appelé avant d'entrer aux IEG, ou en fonctions.
+    (1983, "agent_ieg", ETAT, {"ieg": 69, "fonction_publique_etat": 104}),
+    (1987, "agent_ieg", ETAT, {"ieg": 65, "fonction_publique_etat": 104}),
+    (1983, "agent_ieg", TERRITORIAL, {"ieg": 69, "cnracl": 104}),
+    # L'État d'abord.
+    (1983, ETAT, "agent_ieg", {"fonction_publique_etat": 68, "ieg": 104})])
+def test_l_electricien_garde_l_annee_quand_il_passe_a_la_fonction_publique(
+        simulateur, appel, premier, second, trimestres):
+    """« Lorsque l'agent a été affilié successivement ou alternativement à plusieurs régimes
+    spéciaux, la validation des périodes précitées incombe au premier régime spécial
+    d'affiliation qui suit la période en cause » (annexe 3, article 3), « Fonction publique,
+    SNCF, RATP, etc. » (CNIEG, « Service national ») : seize ans, puis vingt-six."""
+    pensions = _pensions(simulateur, [(PRIVE, 1982), (premier, 1984), (second, 2000)],
+                         {appel: APPEL})
+    for regime, attendus in trimestres.items():
+        assert f"× {attendus}/" in pensions[regime]
+
+
+@pytest.mark.parametrize("ailleurs, regime", [
+    (ETAT, "fonction_publique_etat"), (TERRITORIAL, "cnracl"), ("ouvrier_etat", "fspoeie"),
+    ("agent_sncf", "sncf")])
+def test_l_electricien_appele_en_fonctions_laisse_l_annee_au_regime_qui_suit(
+        simulateur, ailleurs, regime):
+    """« Au premier régime spécial d'affiliation qui suit la période en cause » (annexe 3,
+    article 3), et non à celui qui la précède : agent en 1983, appelé en 1984, quinze ans
+    ailleurs, revenu en 2000 ; vingt-sept ans aux IEG, 108 trimestres, et seize ailleurs, 64."""
+    pensions = _pensions(simulateur, [("agent_ieg", 1983), (ailleurs, 1985), ("agent_ieg", 2000)],
+                         {1984: APPEL})
+    assert "× 108/" in pensions["ieg"]
+    assert "× 64/" in pensions[regime]
+
+
+@pytest.mark.parametrize("metiers, appel, premier, second", [
+    ([("agent_ieg", 1983), (ETAT, 1985.5), ("agent_ieg", 2007)], 1984,
+     "ieg", "fonction_publique_etat"),
+    ([("agent_ieg", 1983), ("ouvrier_etat", 1985.5), ("agent_ieg", 2007)], 1984,
+     "ieg", "fspoeie"),
+    ([(PRIVE, 1982), ("agent_sncf", 1984), ("agent_ieg", 1984.5), ("agent_sncf", 2000)], 1983,
+     "sncf", "ieg")])
+def test_le_premier_d_apres_se_lit_au_mois(simulateur, metiers, appel, premier, second):
+    """Entré dans un régime en janvier et dans l'autre en juillet de la même année, « le premier
+    régime spécial d'affiliation qui suit » est celui de janvier."""
+    avec = _pensions(simulateur, metiers, {appel: APPEL})
+    sans = _pensions(simulateur, metiers, {appel: "sans_activite"})
+    assert _trimestres(avec[premier]) >= _trimestres(sans[premier]) + 4
+    assert _trimestres(avec[second]) == _trimestres(sans[second])
+
+
 def test_sans_pension_de_l_etat_le_regime_special_le_prend(simulateur):
     """Appelé en 1985 alors qu'il était à l'État, parti avant quinze ans : rétabli au
     régime général, 1984 et 1986 à 1994, et la SNCF compte l'année du service."""
@@ -126,13 +237,15 @@ def test_sans_pension_de_l_etat_le_regime_special_le_prend(simulateur):
     ("ouvrier_etat", "agent_sncf", "fspoeie"), ("agent_sncf", "ouvrier_etat", "sncf")])
 def test_de_deux_regimes_speciaux_le_premier_d_apres(simulateur, premier, second, gagnant):
     """« La validation […] incombe au premier régime spécial d'affiliation qui suit »
-    (IEG, annexe 3, article 3) : seize ans, puis vingt-six."""
+    (IEG, annexe 3, article 3) : seize ans, puis vingt-six ; quatre trimestres de service, et
+    aux IEG un cinquième, leur bonification d'un sixième."""
     regimes = {"agent_ieg": "ieg", "agent_sncf": "sncf", "ouvrier_etat": "fspoeie"}
     pensions = _pensions(simulateur, [(PRIVE, 1982), (premier, 1984), (second, 2000)],
                          {1983: APPEL})
     trimestres = {premier: 64, second: 104}
     for statut, attendus in trimestres.items():
-        attendus += 4 if regimes[statut] == gagnant else 0
+        if regimes[statut] == gagnant:
+            attendus += 5 if gagnant == "ieg" else 4
         assert f"× {attendus}/" in pensions[regimes[statut]]
 
 
@@ -313,29 +426,32 @@ def test_les_clercs_exigent_trente_ans_jusqu_au_24_aout_2008(
 
 def test_le_statut_de_1946_compte_le_service_des_electriciens(simulateur):
     """Le paragraphe 3 de l'annexe 3 vaut depuis le 1er juin 1946, bien avant la lettre de
-    2002 : né en 1927, appelé en 1947, agent vingt-deux ans, de 1948 à 1969, parti en 1987."""
+    2002 : né en 1927, appelé en 1947, agent vingt-deux ans, de 1948 à 1969, parti en 1987 ;
+    quatre-vingt-douze trimestres, et deux mois."""
     metiers = [(PRIVE, 1945), ("agent_ieg", 1948), (PRIVE, 1970)]
     avec = _pensions(simulateur, metiers, {1947: APPEL}, naissance=1927, liquidation=60.0)
-    assert "× 92/150" in avec["ieg"]
+    assert _trimestres(avec["ieg"]) == pytest.approx(92.67, abs=0.01)
 
 
 # -- l'année qui ouvre le droit ---------------------------------------------------------
 
-@pytest.mark.parametrize("statut, regime, entree", [
-    ("agent_ieg", "ieg", 1984), ("personnel_opera", "opera_de_paris", 1984),
-    ("personnel_comedie_francaise", "comedie_francaise", 1984),
-    ("agent_banque_de_france", "banque_de_france", 1995)])
-def test_l_annee_ouvre_le_droit_quand_le_reglement_le_dit(simulateur, statut, regime, entree):
+@pytest.mark.parametrize("statut, regime, entree, trimestres", [
+    ("agent_ieg", "ieg", 1984, 61), ("personnel_opera", "opera_de_paris", 1984, 60),
+    ("personnel_comedie_francaise", "comedie_francaise", 1984, 60),
+    ("agent_banque_de_france", "banque_de_france", 1995, 60)])
+def test_l_annee_ouvre_le_droit_quand_le_reglement_le_dit(
+        simulateur, statut, regime, entree, trimestres):
     """Appelé en 1983, agent quatorze ans, parti fin 1997, ou fin 2008 de la Banque de France :
     l'année « s'ajoutera à ces derniers pour l'établissement du droit aux prestations » (IEG,
     annexe 3, article 1er, paragraphe 3) ; « sont assimilés aux services effectifs pour le
     calcul de la durée de quinze années […] les services militaires » (Opéra, article 6, III) ;
     « quinze années de services civils effectifs […] et de services militaires »
     (Comédie-Française, article 6) ; « périodes de services effectifs » (Banque de France,
-    article 8). Quinze ans, 60 trimestres, et vingt-neuf ans au régime général, 116."""
+    article 8). Quinze ans, 60 trimestres, un de plus aux IEG par leur bonification, et
+    vingt-neuf ans au régime général, 116."""
     pensions = _pensions(simulateur, [(PRIVE, 1982), (statut, entree), (PRIVE, entree + 14)],
                          {1983: APPEL})
-    assert "× 60/" in pensions[regime]
+    assert f"× {trimestres}/" in pensions[regime]
     assert "× 116/169" in pensions["regime_general"]
 
 
@@ -395,16 +511,17 @@ def test_l_annee_est_un_service_valable_pour_le_minimum_de_la_sncf(simulateur, m
 @pytest.mark.parametrize("metiers, appel, options, attendus", [
     # Onze ans de services à la CANSSM, qui en demande quinze.
     ([("agent_statutaire_canssm", 1972), ("agent_ieg", 1984)], 1974,
-     {"naissance": 1954, "liquidation": 62.0}, {"ieg": 132}),
+     {"naissance": 1954, "liquidation": 62.0}, {"ieg": 133}),
     # Le régime de la CCI de Paris, repris par le régime général en 2006.
     ([("agent_cci_paris", 1980), ("agent_sncf", 1990)], 1983, {}, {"sncf": 148}),
     # Quatre ans à la SEITA.
     ([("agent_seita", 1979), ("agent_sncf", 1996)], 1982, {"naissance": 1960}, {"sncf": 116}),
     # Neuf ans à la SNCF, partis avant 2008.
-    ([("agent_sncf", 1980), ("agent_ieg", 1990)], 1983, {}, {"sncf": 36, "ieg": 148})])
+    ([("agent_sncf", 1980), ("agent_ieg", 1990)], 1983, {}, {"sncf": 36, "ieg": 149})])
 def test_l_annee_faite_dans_un_regime_sans_pension_va_au_suivant(
         simulateur, metiers, appel, options, attendus):
-    """« Dès lors qu'une pension peut être liquidée au titre dudit régime »."""
+    """« Dès lors qu'une pension peut être liquidée au titre dudit régime » : quatre trimestres
+    de plus, cinq aux IEG, qui bonifient l'année."""
     interruptions = {appel: APPEL}
     if metiers[0][0] == "agent_seita":
         interruptions |= dict.fromkeys(range(1984, 1996), "sans_activite")
@@ -612,9 +729,9 @@ def test_la_limite_d_age_des_ieg_compte_le_service(simulateur):
 def test_les_services_s_arretent_a_cette_limite_d_age(simulateur):
     """Né en 1929, salarié de 1950 à 1960, agent des IEG depuis 1961 : vingt-cinq ans, l'appel
     de 1951 compris, au 1er janvier 1985. Il n'a plus de services ensuite : quarante trimestres
-    au régime général et cent aux IEG, dix de moins que les cent cinquante de 1989, à 1,25
-    point chacun."""
+    au régime général, cent un aux IEG avec les deux mois de l'appel, neuf de moins que les cent
+    cinquante de 1989, à 1,25 point chacun."""
     pensions = _pensions(simulateur, [(PRIVE, 1950), ("agent_ieg", 1961)], {1951: APPEL},
                          naissance=1929, liquidation=58.0)
     assert "servie depuis le 1er janvier 1985" in pensions["ieg"]
-    assert "taux 37.500% × 40/150" in pensions["regime_general"]
+    assert "taux 38.750% × 40/150" in pensions["regime_general"]

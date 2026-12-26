@@ -1,0 +1,185 @@
+schema_version: 1
+id: bonification_service_national_ieg
+intitule: >-
+  L'année de service national que compte la pension des industries électriques et gazières est
+  bonifiée d'un sixième, deux mois par an, comme un service actif ; depuis le 1er juillet
+  2008, pour le seul agent recruté avant le 1er janvier 2009 (statut national, annexe 3,
+  article 1er dans la rédaction de 1946, article 3 depuis 2008).
+domaine: duree
+regimes: [ieg]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- l'année de service national que la coordination range parmi les services des IEG
+  (`service_au_regime`)
+- la date d'entrée dans le statut
+- liquidation.date_effet
+ecrit:
+- les deux mois de bonification, aux services liquidés des IEG, sous le pourcentage maximum,
+  et à la durée d'assurance (Durees.emplois)
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux des bonifications des emplois classés (`trimestresDUnEmploi`), et
+# trois de plus. `motif` ne retient, des services dans les statuts de la fiche, que les
+# périodes de ce motif. `recrute_avant` réserve la bonification à l'agent entré avant cette
+# date dans l'un d'eux ; `null`, à tout agent. `au_decompte_final` garde la fraction de
+# trimestre : l'arrondi du règlement la joint aux services, et sans arrondi elle reste.
+# `fraction` s'écrit en numérateur et dénominateur.
+versions:
+- id: avant_1946
+  statut: supposee
+  hypothese: >-
+    les règlements d'avant le statut national des industries électriques et gazières ne sont
+    pas lus ; aucune bonification
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 26 décembre 2026 dans l'index LEGI : le statut y commence le 1er juin 1946.
+  bornes:
+    liquidation.date_effet: [null, 1946-06-01]
+  contenu:
+    droit: aucune règle appliquée
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et les pages de la CNIEG :
+    aucun exemple d'avant le statut
+- id: statut_de_1946
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006632496, article: "annexe 3, article 1er, paragraphes 2 à 6", en_vigueur: 1946-06-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006632496
+  bornes:
+    liquidation.date_effet: [1946-06-01, 2008-07-01]
+  contenu:
+    droit: >-
+      « Ces services (militaire, de guerre, de captivité, de détention et de déportation) sont
+      considérés comme services actifs et majorés comme tels pour le décompte des
+      prestations ci-dessus visées, c'est-à-dire de deux mois par année de service »
+      (paragraphe 4). Le droit s'ouvre sur les services « non majorés » (paragraphe 5) ; ces
+      services, « complétés par les majorations », « constituent les annuités sur lesquelles
+      sont décomptées les prestations » (paragraphe 6), sans arrondi.
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ieg]
+      regime: ieg
+      motif: service_militaire
+      fraction: [1, 6]
+      au_decompte_final: true
+      plafond_trimestres: null
+      condition: date_de_recrutement
+      recrute_avant: null
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et les pages de la CNIEG :
+    aucun exemple d'avant 2008
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3, articles 1er, 3, 9 et 10", en_vigueur: 2008-06-30, lu_le: 2026-12-26}
+  - {id: LEGIARTI000052046924, article: "annexe 3, articles 1er, 3, 9 et 10", en_vigueur: 2025-08-06, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      « Pour les agents recrutés avant le 1er janvier 2009, ces périodes sont considérées
+      comme des services actifs et, en tant que tels, bonifiées d'un sixième de leur durée »
+      (article 3, 1°), dans les seize rédactions de l'annexe depuis 2008. « La durée des
+      services et des bonifications […] s'exprime en trimestres. Dans le décompte final des
+      trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq
+      jours est comptée pour un trimestre » (article 9), 75 % au plus. « La durée d'assurance
+      totalise la durée des services et des bonifications » (article 10, III). La durée
+      minimale de services ne les compte pas (article 1er).
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ieg]
+      regime: ieg
+      motif: service_militaire
+      fraction: [1, 6]
+      au_decompte_final: true
+      plafond_trimestres: null
+      condition: date_de_recrutement
+      recrute_avant: "2009-01-01"
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, la page « Durée d'assurance » de la CNIEG : Monsieur B, parti le
+    1er février 2016, a « 2 mois (service militaire) » pour un an de service, et son décompte
+    n'arrondit qu'une fois, « (32 ans 7 mois 15 jours) » en « 131 trimestres ». Il y entre
+    trois mois pour des services actifs, que le modèle ne bonifie pas : l'exemple ne se rejoue
+    pas entier, les tests en refont la part du service national
+approximations:
+- version: [statut_de_1946, reforme_de_2008]
+  ecart: >-
+    Les services actifs et insalubres sont bonifiés eux aussi, d'un sixième et d'un tiers
+    (article 1er de 1946, article 2 depuis 2008), pour l'agent recruté avant 2009 : le
+    modèle ne le fait pas. La saisie ne dit pas ce classement, que l'employeur décide, et le
+    modèle présume pourtant l'agent en services actifs pour l'âge de sa pension.
+  effet: >-
+    non mesuré ; un trimestre par année et demie de services actifs, sous le maximum de 75 %
+- version: [statut_de_1946, reforme_de_2008]
+  ecart: >-
+    Les autres régimes lisent la bonification dans la durée tous régimes pour un trimestre
+    entier, comme celles de la fonction publique ; aucun texte lu ne dit ce que la CNIEG leur
+    en déclare.
+  effet: un trimestre au plus de leur décote ou de leur surcote
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
+  lectures:
+  - type: legifrance
+    reference: >-
+      statut national du personnel des industries électriques et gazières, annexe 3 : la
+      rédaction de 1946 et les seize en vigueur depuis le 30 juin 2008, de
+      LEGIARTI000019226006 à LEGIARTI000052046924, dans l'index LEGI à jour au 20 décembre
+      2026
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, « Bonifications au titre des services » : « Le temps passé sous les drapeaux au
+      titre du service militaire est considéré comme services actifs », et ceux-ci « sont
+      majorés de 1/6e de leur durée (bonification = deux mois pour un an de services actifs à
+      100%, proratisé en fonction du temps de travail et du taux de services actifs) » pour
+      l'agent recruté avant le 1er janvier 2009
+    date: 2026-12-26
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/bonifications/services.html
+  - type: autre
+    reference: >-
+      CNIEG, « Durée d'assurance », exemple de Monsieur B
+    date: 2026-12-26
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/duree-assurance.html
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/15 du 30 octobre 2024, « La décote », § 4 : la durée
+      d'assurance se compte « sur la base d'un trimestre pour 90 jours », et la durée
+      liquidée « à compter de 45 jours »
+    date: 2026-12-26
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_15_Decote.pdf
+code:
+  javascript: >-
+    moteur/js/droit/compter.js : trimestresDUnEmploi, conditionDUnEmploi, servicesDesEmplois,
+    fractionsDesEmplois ; moteur/js/carriere.js : dureeDeService
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, regime, motif, fraction,
+    au_decompte_final, plafond_trimestres, condition, recrute_avant, au_dela_du_maximum,
+    cumul_maximum_trimestres, fiabilite
+  tests: [tests/test_service_national_regimes_speciaux.py]
+  moteur: >-
+    deux mois par année de service national rangée sous le statut, ajoutés aux services avant
+    l'arrondi du décompte final, et à la durée d'assurance au jour
+historique:
+- >-
+  2026-12-26 — écrite : le modèle comptait l'année de service national des électriciens et
+  gaziers pour quatre trimestres, sans le sixième.
+effet: >-
+  L'agent recruté avant 2009 et appelé, qui n'a pas la durée maximale : un trimestre de plus à
+  sa pension le plus souvent.

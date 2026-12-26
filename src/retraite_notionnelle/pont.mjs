@@ -154,7 +154,8 @@ import { Entree, Journal } from "../../moteur/js/journal.js";
 import * as garantie from "../../moteur/js/garantie.js";
 import * as impotRevenu from "../../moteur/js/impot-revenu.js";
 import {
-  FICHE_DE_L_APPRENTISSAGE, FICHE_DES_MILITAIRES, FICHES_DES_EMPLOIS, contrats,
+  FICHE_DE_L_APPRENTISSAGE, FICHE_DES_MILITAIRES, FICHE_DU_SERVICE_NATIONAL,
+  FICHES_DES_EMPLOIS, contrats,
 } from "../../moteur/js/droit/compter.js";
 import * as acquerirEtape from "../../moteur/js/droit/acquerir.js";
 import * as compterEtape from "../../moteur/js/droit/compter.js";
@@ -1322,11 +1323,12 @@ function moteurAuBaremeDeLAspa(moteur, bareme) {
 
 /**
  * Les fiches que retire chacune des neutralisations des bonifications de
- * service : celles des emplois classés, puis celle des militaires.
+ * service : celles des emplois classés, puis celle des militaires. Celle du
+ * service national tombe avec lui, que l'inventaire retire de la carrière.
  */
 const FICHES_RETIREES = {
   bonification_cinquieme_services_actifs: FICHES_DES_EMPLOIS
-    .filter((nom) => nom !== FICHE_DES_MILITAIRES),
+    .filter((nom) => nom !== FICHE_DES_MILITAIRES && nom !== FICHE_DU_SERVICE_NATIONAL),
   bonification_cinquieme_militaires: [FICHE_DES_MILITAIRES],
 };
 
@@ -2153,7 +2155,7 @@ const ENTREES_DE_LA_FACADE = {
       services: durees.servicesDesEmplois(membres),
       majorations: durees.majorationsDesEmplois(membres),
       bonifications: durees.bonificationsDesEmplois(membres),
-      hors_surcote: durees.dureeHorsSurcote,
+      hors_surcote: durees.dureeHorsSurcote(membres),
     };
   },
 };

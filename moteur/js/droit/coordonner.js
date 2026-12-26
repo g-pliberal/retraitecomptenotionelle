@@ -429,7 +429,8 @@ function estSpecial(moteur, code) {
  * pension (fiche `service_national_regimes_speciaux`), `null` quand il ne le prend pas : ce
  * qu'il demande à qui n'y était pas affilié (`reglementAdmetLeService`) ; si l'année ouvre le
  * droit (`ouvre_le_droit`), ou n'est qu'un service valable pour la retraite
- * (`service_valable`).
+ * (`service_valable`) ; s'il la prend avant la fonction publique qui le suit
+ * (`premier_d_apres`).
  */
 function reglementDuService(moteur, code, carriere) {
   return moteur.fichesDatees.version(FICHE_DU_SERVICE_NATIONAL,
@@ -520,6 +521,9 @@ function reglementAdmetLeService(carriere, { regimes, services, regimesDuStatut 
   return suivantes.some((l) => l.annee === premiere && duRegime(l));
 }
 
+/** Le mois où commencent ces services, en rang. */
+const moisDeDebut = ({ annee, debut }) => new DateMois(annee, debut).rang;
+
 /**
  * La pension du régime spécial qui compte une année de service national : le premier
  * d'après le service (IEG, annexe 3, article 3), parmi ceux dont le règlement la prend à
@@ -532,10 +536,11 @@ function pensionSpecialeDuServiceNational(moteur, carriere, annee, aSaDate) {
     const vue = aSaDate(code, carriere);
     const conditions = reglementDuService(moteur, code, vue);
     const droit = conditions === null ? null : droitAvecLeService(moteur, code, vue);
-    const suivante = droit?.pension ? droit.services.find((s) => s.annee >= annee) : undefined;
-    if (suivante !== undefined && (retenue === null || suivante.annee < retenue.annee)
+    const suivante = droit?.pension ? droit.services.find((s) => s.annee >= annee
+      && s.motif !== SERVICE_NATIONAL) : undefined;
+    if (suivante !== undefined && (retenue === null || moisDeDebut(suivante) < retenue.depuis)
         && reglementAdmetLeService(vue, droit, annee, conditions)) {
-      retenue = { code, droit, statut: suivante.statut, annee: suivante.annee };
+      retenue = { code, droit, statut: suivante.statut, depuis: moisDeDebut(suivante) };
     }
   }
   return retenue;
@@ -548,8 +553,10 @@ function pensionSpecialeDuServiceNational(moteur, carriere, annee, aSaDate) {
  * ultérieure à un régime spécial, dès lors qu'une pension peut être liquidée au titre
  * dudit régime, c'est à ce dernier qu'il incombe » de la compter, avant tout autre
  * (lettre ministérielle du 3 mai 2002) — sauf le fonds des ouvriers de l'État, que la
- * lettre ne met pas devant un autre régime spécial : de lui et de ceux-ci, celui où
- * l'assuré servait déjà, puis le premier d'après (`pensionSpecialeDuServiceNational`).
+ * lettre ne met pas devant un autre régime spécial, et sauf devant les IEG, dont le
+ * règlement la donne au premier d'après, la fonction publique comprise
+ * (`premier_d_apres`) : de ceux-là et des autres, celui où l'assuré servait déjà, hors les
+ * IEG, puis le premier d'après (`pensionSpecialeDuServiceNational`).
  * L'agent appelé en fonctions garde l'année à sa pension ; de deux autres, la militaire et
  * la collectivité, celle des premiers services qui suivent. Un régime qui ne le pensionnera
  * pas ne la retient pas. `aSaDate(code, carriere)` rend la carrière vue au départ de ce
@@ -562,10 +569,13 @@ export function pensionDuServiceNational(moteur, carriere, { annee, affiliation 
   aSaDate = (code, vue) => vue) {
   const siens = moteur.affiliations.regimes(affiliation, annee,
     moteur.affiliations.dateEntree(carriere, affiliation, annee));
+  const auPremierDApres = (code) => Boolean(
+    reglementDuService(moteur, code, aSaDate(code, carriere))?.premier_d_apres);
   const propre = siens.filter((code) => estSpecial(moteur, code))
     .map((code) => ({
       code, droit: droitAvecLeService(moteur, code, aSaDate(code, carriere)), statut: affiliation,
     })).find(({ droit }) => droit?.pension) ?? null;
+  const gardee = propre !== null && !auPremierDApres(propre.code) ? propre : null;
   let retenue = null;
   for (const code of [...REGIMES_CODE_DES_PENSIONS].sort()) {
     const vue = aSaDate(code, carriere);
@@ -573,24 +583,21 @@ export function pensionDuServiceNational(moteur, carriere, { annee, affiliation 
     if (droit?.pension && siens.some((sien) => droit.regimes.has(sien))) {
       return { code, droit, statut: affiliation };
     }
-    if (droit?.cle === "fspoeie" && propre !== null) {
+    if (droit?.cle === "fspoeie" && gardee !== null) {
       continue;
     }
     const suivante = droit?.pension ? droit.services.find((s) => s.annee >= annee) : undefined;
-    if (suivante !== undefined && (retenue === null || suivante.annee < retenue.annee)) {
-      retenue = { code, droit, statut: suivante.statut, annee: suivante.annee };
+    if (suivante !== undefined && (retenue === null || moisDeDebut(suivante) < retenue.depuis)) {
+      retenue = { code, droit, statut: suivante.statut, depuis: moisDeDebut(suivante) };
     }
   }
-  if (retenue === null && propre !== null) {
-    return propre;
+  const speciale = gardee
+    ?? pensionSpecialeDuServiceNational(moteur, carriere, annee, aSaDate) ?? propre;
+  if (speciale === null || retenue === null) {
+    return speciale ?? retenue;
   }
-  if (retenue === null || (retenue.droit.cle === "fspoeie" && propre === null)) {
-    const speciale = pensionSpecialeDuServiceNational(moteur, carriere, annee, aSaDate);
-    if (speciale !== null && (retenue === null || speciale.annee < retenue.annee)) {
-      retenue = speciale;
-    }
-  }
-  return retenue;
+  return (retenue.droit.cle === "fspoeie" || auPremierDApres(speciale.code))
+    && speciale.depuis < retenue.depuis ? speciale : retenue;
 }
 
 /**

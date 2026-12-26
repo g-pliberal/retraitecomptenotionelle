@@ -2094,9 +2094,14 @@ export class Carriere {
    * de services ACTIFS pour ouvrir l'âge anticipé de la catégorie active
    * (L. 24, I, 1°), dix-sept ou vingt-sept ans de services EFFECTIFS pour
    * ouvrir la pension militaire (L. 24, II).
+   *
+   * `motif` ne garde que les périodes de ce motif parmi ces services : le
+   * service national que le règlement y range.
    */
-  dureeDeService(affiliations, jusquA = null) {
-    return dureeServie(this._tranchesDe(affiliations, jusquA));
+  dureeDeService(affiliations, jusquA = null, motif = null) {
+    const tranches = this._tranchesDe(affiliations, jusquA);
+    return dureeServie(motif === null ? tranches
+      : tranches.filter((tranche) => tranche.motif === motif));
   }
 
   _tranchesDe(affiliations, jusquA = null) {

@@ -37,7 +37,11 @@ effet: >-
   génération (article 52, I, 3°, et III). Un artiste né en 1965, entré à vingt et un ans et
   parti à soixante-quatre, passe de 95,6 % à 82,5 % de taux, huit trimestres de surcote au
   lieu de dix-huit : 3 598 € par mois au lieu de 4 170 (−13,7 %). Quatre témoins sur 935
-  baissent, tous à l'Opéra, de 2,2 % à 13,7 %.
+  baissent, tous à l'Opéra, de 2,2 % à 13,7 %. Le 26 décembre 2026, la limite de vingt
+  trimestres de la CRPCEN et de la Comédie-Française, que le moteur levait dès 2011, tient
+  jusqu'aux pensions de 2016 : le clerc parti à soixante-dix ans en janvier 2016 a vingt
+  trimestres de surcote, et non trente. Et depuis 2017 la surcote ne lit plus les
+  bonifications de services (fiche `surcote_sans_bonifications`).
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
@@ -132,6 +136,14 @@ sources:
       table `legislation/ages_surcote_regimes.csv`). Lu dans
       l'index LEGI à jour au 30 novembre 2026
     date: 2026-12-01
+  - type: jorf
+    reference: >-
+      la limite de vingt trimestres de la CRPCEN et de la Comédie-Française : décret
+      n° 2011-1112, article 4, 4° (JORFARTI000024565375), et décret n° 2011-1134, article 7,
+      2°, c (JORFARTI000024577777) : « les mots : « dans la limite de vingt trimestres » sont
+      supprimés », et chacun, à son article 13 (JORFARTI000024565427, JORFARTI000024577815),
+      les dit « applicables aux pensions prenant effet à compter du 1er janvier 2017 »
+    date: 2026-12-26
 textes_a_rattacher:
 - reference: décret n° 2008-639, article 13, II (LEGIARTI000054622824)
 - reference: décret n° 2008-637, article 24, II (LEGIARTI000047914227)
@@ -169,10 +181,8 @@ code:
     `liquider.coefficient_surcote_regimes_speciaux` : ceux de 2009 et après au taux de la
     période (`surcote_par_trimestre`), ceux de 2008 au taux que le barème `fonction_publique`
     de `legislation/surcote_baremes.csv` donne à leur date, 0,75 % ; au plus
-    `surcote_trimestres_maximum`, ceux de 2009 d'abord, que portent les périodes de 2009 à 2016
-    de la SNCF, de la RATP, des IEG et de l'Opéra. La CRPCEN et la Comédie-Française n'en
-    portent pas : leur limite tombe en septembre 2011, quand nul n'a pu compter vingt trimestres
-    depuis juillet 2008.
+    `surcote_trimestres_maximum`, ceux de 2009 d'abord, que portent les périodes des six
+    régimes jusqu'au 31 décembre 2016.
     `age_surcote_regimes_speciaux`, que posent les périodes de la CRPCEN depuis 2008 : l'âge
     de la surcote se lit dans `legislation/age_surcote_regimes_speciaux.csv`, le calendrier
     du b et du c de l'article 84, soixante ans avant 1957, soixante-quatre ans à compter de

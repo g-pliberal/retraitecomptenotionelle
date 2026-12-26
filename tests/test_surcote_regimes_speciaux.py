@@ -13,9 +13,11 @@ et militaires de retraite ». Lu dans l'index LEGI le 3 novembre 2026 :
   1,25 % ; mais la loi n° 2008-1330 (article 89, III) n'applique le 1,25 %
   qu'« aux trimestres d'assurance cotisés et effectués à compter du
   1er janvier 2009 » : ceux du second semestre de 2008 gardent 0,75 % ;
-- la limite de vingt trimestres tombe à la CRPCEN le 19 septembre 2011, à la
-  Comédie-Française le 23 septembre 2011, à la SNCF, à la RATP, aux IEG et
-  à l'Opéra le 1er janvier 2017.
+- la limite de vingt trimestres tombe des pensions prenant effet depuis le
+  1er janvier 2017, à la SNCF, à la RATP, aux IEG et à l'Opéra, et aussi à la
+  CRPCEN et à la Comédie-Française, dont les décrets de septembre 2011 la
+  suppriment à cette date (n° 2011-1112, articles 4 et 13 ; n° 2011-1134,
+  articles 7 et 13), lus le 26 décembre 2026.
 
 Le modèle servait 0,75 % à tout trimestre de la SNCF de 2009 à 2017, 1,25 %
 à ceux de 2008 des cinq autres, et aucune limite. Chaque cas est posé à la
@@ -32,6 +34,9 @@ import shutil
 import pytest
 
 from retraite_notionnelle import pont
+from retraite_notionnelle.types_du_pont.carriere import Metier
+
+from facade import Carriere, Simulateur
 
 #: Le cas : le statut, le régime, l'année et le mois de naissance (le 1er du
 #: mois), l'âge au premier emploi, l'âge du départ demandé ; puis les
@@ -77,11 +82,16 @@ CAS = {
     # trimestres — et non un seul, comme le calendrier de la SNCF et de la
     # RATP, que la réforme de 2023 porte à soixante-quatre ans, le ferait.
     "opera_1965": ("personnel_opera", "opera_de_paris", 1965, 1, 18, 63.0, 0, 4),
-    # Né en janvier 1946, le sociétaire part en janvier 2016 : trente
-    # trimestres depuis juillet 2008, dont deux en 2008, et plus de limite
-    # depuis septembre 2011. Le modèle : 1,375.
+    # Nés en janvier 1946, le sociétaire et le clerc partent en janvier 2016 :
+    # trente trimestres depuis juillet 2008, dont vingt au plus. Nés un an plus
+    # tard, partis en janvier 2017 : trente-quatre, dont deux en 2008, et plus
+    # de limite.
     "comedie_francaise_1946": ("personnel_comedie_francaise", "comedie_francaise",
-                               1946, 1, 18, 70.0, 2, 28),
+                               1946, 1, 18, 70.0, 0, 20),
+    "crpcen_1946": ("clerc_de_notaire", "crpcen", 1946, 1, 18, 70.0, 0, 20),
+    "comedie_francaise_1947": ("personnel_comedie_francaise", "comedie_francaise",
+                               1947, 1, 18, 70.0, 2, 32),
+    "crpcen_1947": ("clerc_de_notaire", "crpcen", 1947, 1, 18, 70.0, 2, 32),
     # Nés le 1er février, mars ou avril 1954, partis à soixante-trois ans et
     # neuf mois : quarante-cinq mois de services depuis leurs soixante ans,
     # comptés « pour leur durée » (le III de chaque article), soit quinze
@@ -100,11 +110,20 @@ CAS = {
                                        1954, 2, 18, 63.75, 0, 15),
 }
 
+#: Les cinq années de cotisation du clerc après ses soixante-cinq ans, que la CRPCEN majore de
+#: 5 % chacune (fiche ``majoration_apres_age_crpcen``), avant sa surcote.
+MAJORATION_APRES_L_AGE = {"crpcen_1946": 1.25, "crpcen_1947": 1.25}
+
 
 #: Le taux plein des six régimes : 75 % du traitement.
 TAUX_PLEIN = 75.0
 #: Le taux de la pension, que son détail écrit au millième.
 TAUX_DU_DETAIL = re.compile(r"× taux ([0-9]+[.,][0-9]+) ?%")
+
+
+@pytest.fixture(scope="module")
+def simulateur() -> Simulateur:
+    return Simulateur()
 
 
 @pytest.fixture(scope="module")
@@ -139,5 +158,38 @@ def test_chaque_trimestre_de_surcote_a_le_taux_de_sa_date_dans_la_limite_du_decr
     après, et vingt trimestres au plus là où le décret en vigueur à la date
     d'effet de la pension l'écrit : le taux plein, majoré du coefficient."""
     *_, a_0_75, a_1_25 = CAS[cle]
-    assert taux[cle] == pytest.approx(TAUX_PLEIN * (1.0 + 0.0075 * a_0_75 + 0.0125 * a_1_25),
-                                      abs=5e-4 + 1e-9)
+    assert taux[cle] == pytest.approx(
+        TAUX_PLEIN * MAJORATION_APRES_L_AGE.get(cle, 1.0)
+        * (1.0 + 0.0075 * a_0_75 + 0.0125 * a_1_25), abs=5e-4 + 1e-9)
+
+
+@pytest.mark.parametrize("statut, regime, naissance, trimestres", [
+    # Partis en janvier 2016 : 150 requis à la SNCF, 161 à la Banque de France, où la règle vaut
+    # dès cette année-là.
+    ("agent_sncf", "sncf", 1952, 16), ("agent_banque_de_france", "banque_de_france", 1952, 3),
+    # Partis en janvier 2019 : 150 requis, 154 aux IEG, 158 à la CRPCEN, 162 à la
+    # Comédie-Française.
+    ("agent_sncf", "sncf", 1955, 14), ("agent_ratp", "ratp", 1955, 14),
+    ("personnel_opera", "opera_de_paris", 1955, 14), ("agent_ieg", "ieg", 1955, 10),
+    ("clerc_de_notaire", "crpcen", 1955, 6),
+    ("personnel_comedie_francaise", "comedie_francaise", 1955, 2),
+    # Parti en janvier 2014, 162 requis : le statut de la caisse des mines applique à son
+    # personnel le code des pensions, dont l'article L. 14, III porte la phrase.
+    ("agent_statutaire_canssm", "canssm_personnel", 1950, 2)])
+def test_la_surcote_ne_lit_plus_les_bonifications_de_services(
+        simulateur, statut, regime, naissance, trimestres):
+    """« Toutefois, les bonifications de durée de services […] quel que soit le régime de
+    retraite de base au titre duquel elles ont été acquises, ne sont pas prises en compte pour
+    le calcul de la durée d'assurance » (décret n° 2008-639, article 13, II, et les autres
+    règlements), des pensions prenant effet depuis le 1er janvier 2017 (décret n° 2011-291,
+    article 18), 2016 à la Banque de France (n° 2012-701, article 41). Militaire dix-sept ans,
+    puis agent vingt-quatre ans, parti à soixante-quatre ans : 164 trimestres, et les quatorze du
+    cinquième du militaire ; seize au plus depuis ses soixante ans."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", age_liquidation=64.0, macro=simulateur.macro,
+        metiers=[Metier(affiliation="militaire", age_debut=23.0),
+                 Metier(affiliation=statut, age_debut=40.0)])
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == regime)
+    lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
+    assert lu == pytest.approx(TAUX_PLEIN * (1.0 + 0.0125 * trimestres), abs=5e-4 + 1e-9)

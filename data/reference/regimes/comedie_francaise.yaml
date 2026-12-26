@@ -91,6 +91,8 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « dans la limite de vingt trimestres » (décret n° 68-960, article 12, III), jusqu'au 31 décembre 2016 (décret n° 2011-1134, article 13)
+    surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
     textes:
@@ -117,6 +119,7 @@ liquidation:
       ensuite, 1,25 % seulement en 2019 —, et non sur celui de la fonction
       publique, qui a quatre ans d'avance.
   - du: 2012-01-01
+    au: 2017-01-01
     age_ouverture: 62
     age_taux_plein: 67
     duree_requise_trimestres: 172
@@ -129,6 +132,8 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « dans la limite de vingt trimestres » (décret n° 68-960, article 12, III), jusqu'au 31 décembre 2016 (décret n° 2011-1134, article 13)
+    surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
     notes: >-
@@ -170,6 +175,28 @@ liquidation:
       ses soixante ans précèdent, doit 164 ou 165 trimestres, et non 165 ou
       166 : `duree_requise_table: [comedie_francaise_2014,
       comedie_francaise_calendrier_a_60]`.
+  - du: 2017-01-01
+    age_ouverture: 62
+    age_taux_plein: 67
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    age_table: comedie_francaise_2011
+    duree_requise_table: [comedie_francaise_2014, comedie_francaise_calendrier_a_60]
+    duree_requise_calendrier: regimes_speciaux_2008
+    taux_plein: 0.75
+    salaire_reference: derniers_6_mois
+    bareme_decote: decote_regimes_speciaux
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0125
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
+    notes: >-
+      La période d'avant, sans la limite de vingt trimestres de surcote, que le
+      décret n° 2011-1134 supprime (article 7, 2°, c) des « pensions prenant
+      effet à compter du 1er janvier 2017 » (article 13, I ; JORFARTI000024577777
+      et JORFARTI000024577815, lus le 26 décembre 2026). Elle en reprend la
+      valeur de repli de la durée requise, 172 : le cliquet des valeurs de repli
+      monte d'une ligne.
 cotisation:
   - du: 1930-01-01
     au: 1984-01-01
@@ -299,7 +326,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "575b4e47e6d4"}
+  relue: {le: 2026-12-26, regle: "12532819257f"}
   ident: comedie_francaise
   rang: 340
   famille: special

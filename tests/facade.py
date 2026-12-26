@@ -1881,7 +1881,7 @@ class Durees(_Lu):
     def services_liquidables(self, membres: tuple[str, ...]) -> int:
         return self._des_regimes(membres)["services_liquidables"]
 
-    def services_des_emplois(self, membres: tuple[str, ...]) -> int:
+    def services_des_emplois(self, membres: tuple[str, ...]) -> float:
         return self._des_regimes(membres)["services"]
 
     def majorations_des_emplois(self, membres: tuple[str, ...]) -> int:
@@ -1891,7 +1891,7 @@ class Durees(_Lu):
         return self._des_regimes(membres)["bonifications"]
 
     @property
-    def duree_hors_surcote(self) -> int:
+    def duree_hors_surcote(self) -> float:
         return self._des_regimes(())["hors_surcote"]
 
     def plafond(self, table: str, annee: int, membres: tuple[str, ...] = ()) -> int:

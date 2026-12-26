@@ -876,6 +876,7 @@ avantages:
     base_legale: [L. 351-3 CSS]
     fiches:
       - service_national_regimes_speciaux
+      - bonification_service_national_ieg
     creation: 1945
     fin: null
     regimes: tous

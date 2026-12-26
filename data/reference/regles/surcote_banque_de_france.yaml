@@ -291,12 +291,10 @@ textes_sans_effet:
 approximations:
 - version: [sans_limite_de_trimestres]
   ecart: >-
-    depuis le 1er janvier 2016, les bonifications de durée de services et les
-    majorations de durée d'assurance, hors celles des enfants et du handicap, ne comptent
-    pas dans la durée que la surcote lit : le modèle les y compte encore. Depuis le 1er
-    janvier 2025, l'article 33 ouvre aux parents une surcote pour les trimestres cotisés
-    l'année qui précède l'âge légal, quand celui-ci atteint soixante-trois ans : le
-    modèle ne la sert pas à la Banque de France (`surcote_parentale`)
+    depuis le 1er janvier 2025, l'article 33 ouvre aux parents une surcote pour les
+    trimestres cotisés l'année qui précède l'âge légal, quand celui-ci atteint
+    soixante-trois ans : le modèle ne la sert pas à la Banque de France
+    (`surcote_parentale`)
   effet: non mesuré
 - version: [vingt_trimestres_au_plus, sans_limite_de_trimestres]
   ecart: >-
@@ -326,8 +324,9 @@ sources:
     Le règlement d'avant le 1er avril 2007, que l'index LEGI ne porte pas : la version
     `avant_le_reglement_de_2007` suppose qu'il n'avait pas de surcote.
   - >-
-    La surcote des parents de la rédaction du 1er janvier 2025, et les bonifications
-    écartées de la durée depuis 2016 : à servir.
+    La surcote des parents de la rédaction du 1er janvier 2025 : à servir. Les
+    bonifications de services, que la surcote ne lit plus depuis 2016 : fiche
+    `surcote_sans_bonifications`.
   lectures:
   - type: legifrance
     reference: >-
