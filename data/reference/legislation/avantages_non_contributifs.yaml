@@ -1744,12 +1744,13 @@ avantages:
         de la protection sociale, droit direct et ayants cause réunis.
 
   - code: retraite_du_combattant
-    libelle: Retraite du combattant
+    libelle: Allocation de reconnaissance du combattant
     famille: autres_avantages
     quoi: >-
       Une allocation servie à partir de soixante-cinq ans au titulaire de la
       carte du combattant, d'un montant fixé en points d'indice et sans rapport
-      avec une carrière. Elle n'est pas une pension et ne suppose aucune
+      avec une carrière. Elle s'appelait retraite du combattant jusqu'au 30 juin
+      2023. Elle n'est pas une pension et ne suppose aucune
       cotisation ; les comptes la rangent pourtant dans le risque
       vieillesse-survie, et donc dans la dépense que cette page décompose.
     base_legale: [L. 321-1 CPMIVG, L. 321-2 CPMIVG, D. 321-1 CPMIVG]

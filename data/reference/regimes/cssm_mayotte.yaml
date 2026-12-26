@@ -12,15 +12,20 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Les salariés et les indépendants de Mayotte, qui ont leur régime propre
-  depuis 1987, sans complémentaire obligatoire.
+  Les salariés de Mayotte depuis 1987, ses artisans et ses commerçants depuis
+  2012, dans un régime à eux. Seules cotisent à la complémentaire Agirc-Arrco les
+  entreprises qui l'ont choisi par un accord.
 notes: >-
   Salariés du secteur privé et agents de droit privé à Mayotte, depuis le
   décret n° 87-175 du 16 mars 1987 ; refondu par l'ordonnance n° 2002-411 et
   le décret n° 2003-589, qui font converger l'âge, la durée et le coefficient
   de minoration vers ceux du régime général à l'horizon des générations
-  1969-1973. Aucune complémentaire obligatoire : l'Agirc-Arrco n'y est pas
-  applicable.
+  1969-1973. Aucune complémentaire obligatoire : l'accord de l'Agirc-Arrco n'y
+  vaut pas de plein droit (article 8), une entreprise peut y adhérer par un
+  accord (article 13) ; l'ordonnance prévoit de l'y étendre par accord
+  (article 23-7), et l'Ircantec par décret, le 11 août 2027 au plus tard
+  (article 23-8). Les professions libérales de L. 640-1 y sont à la CNAVPL,
+  et les avocats à la CNBF (articles 23-5 et 23-6).
 hors_repartition: false
 inventaire:
   section: prive_base
@@ -38,6 +43,11 @@ inventaire:
     - {reference: "ordonnance n° 2011-1923 du 22 décembre 2011, article 20 (chapitre II « Assurance de base des travailleurs non salariés des professions artisanales, industrielles et commerciales, et agricoles », articles 23-1 à 23-4 de l'ordonnance de 2002)", id: LEGIARTI000025017034}
     - {reference: "ordonnance n° 2002-411, article 23-4 (la pension des non-salariés suit les règles du chapitre Ier, revenu annuel moyen adapté par décret)", id: LEGIARTI000025021012}
     - {reference: "décret n° 2012-1168 du 17 octobre 2012 relatif au développement de la sécurité sociale à Mayotte, article 9 (chapitre III : dispositions relatives aux travailleurs non salariés, articles 31 et suivants du décret n° 2003-589)", id: JORFARTI000026511524}
+    - {reference: "ordonnance n° 2002-411, article 23-5 (les professions libérales aux régimes de la CNAVPL)", id: LEGIARTI000054468925}
+    - {reference: "ordonnance n° 2002-411, article 23-6 (les avocats, salariés ou non, à ceux de la CNBF)", id: LEGIARTI000043983133}
+    - {reference: "ordonnance n° 2002-411, article 23-7 (l'Agirc-Arrco, par un accord à venir)", id: LEGIARTI000025021041}
+    - {reference: "ordonnance n° 2002-411, article 23-8 (l'Ircantec par décret, deux ans au plus après la promulgation de la loi n° 2025-797 du 11 août 2025)", id: LEGIARTI000052092208}
+    - {reference: "accord national interprofessionnel du 17 novembre 2017, article 13 (l'Agirc-Arrco « peut être appliqué » aux salariés qui travaillent à Mayotte, par « un accord conclu au niveau de l'entreprise » ; KALIARTI000036731886, hors JORF)", id: null}
   manque: >-
     Le Smig mahorais, qui valide les trimestres (200 puis 150 heures par
     trimestre), n'est une série du dépôt que depuis 2002 : de 1987 à 2001,

@@ -10,7 +10,9 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Les avocats, base et complémentaire.
+population: >-
+  Les avocats, libéraux et salariés, ceux du Conseil d'État et de la Cour de
+  cassation compris : leur base et leur complémentaire.
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -29,6 +31,9 @@ inventaire:
   manque: >-
     La retraite forfaitaire et la cotisation de croisière sont celles de
     chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix.
+    L'avocat salarié n'a pas de statut à lui : son employeur paie 60 % de ses
+    cotisations (D. 652-2, LEGIARTI000038774438), quand le statut d'avocat paie
+    seul, comme un libéral.
 structure:
   type_calcul: forfaitaire
 liquidation:
@@ -773,7 +778,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "cea169aff751"}
+  relue: {le: 2026-12-26, regle: "0978cc2af341"}
   ident: cnbf
   rang: 100
   famille: independant
@@ -791,5 +796,5 @@ caisse:
     la profession est jeune.
   simulateur: >-
     La pension forfaitaire et la cotisation d'avant 2016 sont celles de 2016,
-    ramenées aux prix de l'année.
+    ramenées aux prix de l'année. L'avocat salarié y est compté comme un libéral.
   chiffres: {suivi: cor, tete: [CAISSE, CAISSE], reserves: [cnbf, cnbf_complementaire]}

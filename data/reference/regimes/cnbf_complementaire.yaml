@@ -10,7 +10,9 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Tous les avocats, en plus de leur retraite de base, à la même caisse.
+population: >-
+  Tous les avocats, libéraux et salariés, en plus de leur retraite de base, à la
+  même caisse.
 notes: >-
   Avocats. Régime en points, obligatoire, à trois classes de cotisation — C1,
   C2 et C2+ — dont seule la première s'impose sans option.

@@ -11,8 +11,14 @@ notes: >-
   n° 80-87 du 27 mai 1980 avait créé un régime de répartition ; celle n° 90-95
   AT du 13 septembre 1990 lui substitue, après le renouvellement de
   l'assemblée, en 1991, un compte individuel de capitalisation, et met les
-  pensions déjà acquises à la charge du budget du territoire. Personne ne
-  publie à part les comptes de ces régimes : la fiche les réunit.
+  pensions déjà acquises à la charge du budget du territoire. Depuis le 1er
+  juin 2024, les membres du gouvernement sont d'abord affiliés au régime des
+  salariés de la CPS, « leur régime de base », sur leur indemnité de fonction et
+  dans la limite du plafond ; leur compte de capitalisation reste, « à titre de
+  régime complémentaire obligatoire ». Celui qui relève déjà d'un autre régime
+  obligatoire, hors de la CPS, en est dispensé (arrêté n° 558 CM du 25 avril
+  2024, articles 1er, 2, 6, 12 et 13). Personne ne publie à part les comptes de
+  ces régimes : la fiche les réunit.
 creation: null
 fermeture: null
 extinction: null
@@ -30,8 +36,9 @@ inventaire:
     - {reference: "délibération n° 90-95 AT du 13 septembre 1990 substituant un régime de capitalisation au régime de répartition des membres de l'assemblée territoriale et du gouvernement de la Polynésie française, articles 2 à 6, 9 et 14 à 16, et ses rédactions jusqu'en 2001 (LexPol, texte 180408, lu le 25 décembre 2026 ; hors JORF)", id: null, fiche: "délibération n° 90-95 AT du 13 septembre 1990 : l'épargne retraite des élus polynésiens (Journal officiel de la Polynésie française)"}
     - {reference: "cour administrative d'appel de Paris, 1er février 2006, n° 02PA01530 (Juridoc) : la délibération n° 431 du 22 juillet 1977 affilie à la CAFAT les membres du conseil de gouvernement et de l'assemblée territoriale pendant la perception de leur indemnité, et ouvre le rachat des mandats antérieurs, pris en charge par le territoire depuis la délibération n° 124 du 25 février 1981 (hors JORF)", id: null}
     - {reference: "Radio 1 Tahiti, « Les détails du texte qui doit faire cotiser les élus à la CPS » : proposition de loi du pays affiliant les représentants au régime de base des salariés, le régime par capitalisation existant étant maintenu à titre complémentaire (hors JORF)", id: null}
-    - {reference: "TNTV, « Les membres du gouvernement vont cotiser au régime de retraite », 24 avril 2024 : arrêté du conseil des ministres affiliant les membres du gouvernement au régime de base des salariés de la CPS au 1er juin 2024 (hors JORF)", id: null}
-    - {reference: "Outre-mer La 1ère, « Le gouvernement va cotiser au régime de retraite de la CPS », 30 avril 2024 : « représentants et ministres souscrivent à des régimes de retraite privés », cotisation d'environ 3 % des indemnités ministérielles (hors JORF)", id: null}
+    - {reference: "arrêté n° 558 CM du 25 avril 2024 fixant le régime de retraite de base des membres du gouvernement de la Polynésie française, articles 1er, 2, 6 à 8 et 11 à 13 (LexPol, texte 1001722, lu le 26 décembre 2026 ; hors JORF)", id: null, fiche: "arrêté n° 558 CM du 25 avril 2024 : les membres du gouvernement polynésien à la caisse des salariés (Journal officiel de la Polynésie française)"}
+    - {reference: "Chambre territoriale des comptes de Polynésie française, rapport PFR2022005, 4.3.3, « Le régime de retraite des élus de l'assemblée » : un contrat « souscrit auprès d'un assureur privé », « les deux tiers sont payés par la collectivité et un tiers par leurs propres cotisations », environ 87 millions de F CFP en 2020 (hors JORF)", id: null}
+    - {reference: "assemblée de la Polynésie française, rapport du 7 décembre 2023 sur son budget de 2024, article 653.3 : 64 730 000 F CFP, versés à « AXA Assurances » « au titre de la retraite par capitalisation des élus » (hors JORF ; https://www.assemblee.pf/travaux/downloadTexte/1623124)", id: null}
   raison_hors_champ: >-
     Régimes fixés par les assemblées elles-mêmes, hors Journal officiel de
     la République. En Polynésie, les représentants ont depuis 1991 un compte
@@ -60,14 +67,16 @@ caisse:
   mode: rentes
   droits: >-
     En Polynésie, une épargne retraite au nom de chaque élu depuis 1991, à la
-    place d'un régime de répartition créé en 1980. En Nouvelle-Calédonie, ce que
-    le congrès et chaque province décident.
+    place d'un régime de répartition créé en 1980 ; les ministres cotisent
+    d'abord à la caisse des salariés, depuis juin 2024. En Nouvelle-Calédonie, ce
+    que le congrès et chaque province décident.
   calcul: >-
     En Polynésie, l'épargne du compte, versée en capital ou en rente à partir de
     55 ans. Certains élus sont aussi affiliés à la CAFAT ou à la CPS.
   argent: >-
-    Les cotisations des élus et de leur assemblée. Le budget de la Polynésie paie
-    les pensions du régime de 1980.
+    À l'assemblée de la Polynésie, la collectivité paie les deux tiers de
+    l'épargne et l'élu un tiers : 64,7 millions de francs Pacifique au budget de
+    2024. Le budget de la Polynésie paie les pensions du régime de 1980.
   effectifs_manquent: >-
     Source cherchée : les comptes des assemblées, qui ne publient ni leurs
     élus pensionnés ni leurs cotisants.

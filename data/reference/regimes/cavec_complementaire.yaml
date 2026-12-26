@@ -12,7 +12,9 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
-population: Experts-comptables et commissaires aux comptes.
+population: >-
+  Les experts-comptables et les commissaires aux comptes libéraux, et les
+  experts-comptables salariés inscrits à l'Ordre.
 notes: >-
   Experts-comptables et commissaires aux comptes, libéraux comme salariés. La
   caisse gère pour le compte de la CNAVPL le régime de base des professions
@@ -24,12 +26,22 @@ inventaire:
   rang: 160
   gestionnaire: cavec
   nom: Complémentaire des experts-comptables et commissaires aux comptes (CAVEC)
-  couverture: modelise
+  couverture: partiel
   statuts: [expert_comptable]
   textes:
     - {reference: "statuts du régime complémentaire de la CAVEC (arrêtés d'approbation)", id: null}
     - {reference: "statuts approuvés par l'arrêté du 22 février 2008, article 3.13 (taux plein à 65 ans, abattement de 1,25 % par trimestre manquant dès 60 ans)", id: JORFARTI000018197778, fiche: "statuts approuvés par l'arrêté du 22 février 2008, article 3.13 : le taux plein et l'abattement"}
     - {reference: "arrêté du 4 juillet 2025, article 20 des statuts (majoration de 10 % pour trois enfants)", id: JORFARTI000051849616, fiche: "arrêté du 4 juillet 2025, article 20 des statuts : la majoration pour trois enfants"}
+    - {reference: "code de la sécurité sociale, L. 642-4 : l'expert-comptable inscrit à l'ordre y cotise « même en cas d'affiliation au régime général »", id: LEGIARTI000025013715, fiche: true}
+    - {reference: "décret n° 53-506 du 21 mai 1953, article 2 : « Les experts-comptables salariés inscrits à l'ordre des experts-comptables sont tenus de cotiser en classe C », depuis 2008", id: LEGIARTI000054168240, fiche: "décret n° 53-506 du 21 mai 1953, article 2 : les classes, et celle des salariés"}
+  manque: >-
+    L'expert-comptable salarié inscrit à l'ordre n'a pas de statut. En plus du
+    régime général et de l'Agirc-Arrco, il cotise ici en classe C, ou en classe D
+    s'il le choisit avec son employeur, quel que soit son salaire, depuis 2008.
+    La classe C donne 284 points par an jusqu'en 2025, 334 depuis 2026
+    pour 5 554 €, dont 60 % à la charge de l'employeur. Chaque année y vaut
+    393 €, puis 463 €, de pension par an au point de 2026 (1,3850 €). Ce que les
+    salariés payaient avant 2008 n'a pas été lu.
 structure:
   type_calcul: points
 liquidation:
@@ -326,17 +338,23 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "62a2ea43f0ce"}
+  relue: {le: 2026-12-26, regle: "2e56d65c30c0"}
   ident: cavec
   rang: 180
   famille: independant
   court: Experts-comptables
   nom: La complémentaire des experts-comptables (CAVEC)
   mode: points
-  droits: Une cotisation par classe, selon le revenu, achète un nombre fixe de points.
+  droits: >-
+    Une cotisation par classe, selon le revenu, achète un nombre fixe de points.
+    Celle des salariés ne dépend pas du salaire, et l'employeur en paie 60 %.
   calcul: Pension annuelle = vos points × la valeur du point.
   decide: >-
     Son conseil, élu par les affiliés, propose les règles ; l'État les
     approuve par arrêté.
-  fait: Elle gère aussi, pour la CNAVPL, la base de ses affiliés.
+  fait: Elle gère aussi, pour la CNAVPL, la base de ses affiliés libéraux.
+  simulateur: >-
+    Il ne calcule que les libéraux. Aux experts-comptables salariés, il manque
+    environ 400 € de pension par an pour chaque année cotisée ici depuis 2008, en
+    plus du régime général et de l'Agirc-Arrco.
   chiffres: {suivi: cnavpl, code: cavec}

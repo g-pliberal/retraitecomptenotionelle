@@ -6,7 +6,7 @@ la CRPCEN et de la Banque de France recrutés avant le 1er septembre 2023 (loi
 n° 2023-270, art. 1er, JORFARTI000047445082), le mineur recruté avant le
 1er septembre 2010 (décret n° 2010-975), l'agent de la SEITA en fonctions le
 2 juillet 1980 (décret n° 62-766, art. 107, LEGIARTI000006324542), celui du
-port de Strasbourg recruté avant 2016 gardent leur régime jusqu'à leur
+port de Strasbourg recruté avant 2015 gardent leur régime jusqu'à leur
 retraite ; le libéral non réglementé installé avant le 1er janvier 2019 reste
 affilié à la CNAVPL et à la Cipav (loi n° 2017-1836, art. 15,
 JORFARTI000036339157). Le
@@ -87,10 +87,11 @@ FERMES = (
      {"regime_general", "arrco", "arrco_tranche_2"}),
     ("agent_seita", DateMois(1980, 6), 1980, 1990, {"seita"},
      {"regime_general", "arrco", "arrco_tranche_2"}),
-    # « En extinction depuis 2016 » (projet stratégique 2024-2028 du port, p. 10) ;
+    # Aucun recrutement au statut « depuis le 1er janvier 2015 » (étude d'impact du
+    # projet de loi n° 2623, 24 janvier 2020, p. 881) ;
     # un établissement public administratif, dont les nouveaux agents sont
     # contractuels de droit public : l'Ircantec (L. 921-2-1).
-    ("agent_port_strasbourg", 2005, 2016, 2026, {"port_strasbourg"},
+    ("agent_port_strasbourg", 2005, 2015, 2026, {"port_strasbourg"},
      {"regime_general", "ircantec"}),
     ("liberal_non_reglemente", 2005, 2019, 2026, {"cnavpl", "cipav_complementaire"},
      {"regime_general", "rci"}),

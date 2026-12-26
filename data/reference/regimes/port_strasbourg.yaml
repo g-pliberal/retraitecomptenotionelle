@@ -13,12 +13,12 @@ etage: integre
 source_id: cor_panorama_regimes
 fiabilite: estimee
 creation: 1873   # même page de l'Union Retraite ; 1926, écrit avant, est l'année où le port devient autonome
-fermeture: 2016
+fermeture: 2015
 extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Les agents du Port autonome de Strasbourg recrutés avant 2016, sous son
+  Les agents du Port autonome de Strasbourg recrutés avant 2015, sous son
   règlement de retraite.
 hors_repartition: false
 inventaire:
@@ -31,6 +31,7 @@ inventaire:
   textes:
     - {reference: "règlement de retraite du port autonome de Strasbourg (acte de l'établissement, hors JORF)", id: null, fiche: "règlement de retraite du Port autonome de Strasbourg (hors Journal officiel)"}
     - {reference: "Union Retraite, « La retraite des salariés du port autonome de Strasbourg » : « Date de création : 1873 » (info-retraite.fr, lu le 25 décembre 2026, hors JORF)", id: null, fiche: "fiche du régime à l'Union Retraite : créé en 1873"}
+    - {reference: "étude d'impact du projet de loi n° 2623 instituant un système universel de retraite, 24 janvier 2020, p. 160, 407 à 409, 522, 705, 711 et 881 : le statut ne recrute plus « depuis le 1er janvier 2015 », les taux des agents, l'âge de soixante ans, le minimum de pension, « 138 cotisants » et « 213 pensions » en 2019 (https://www.assemblee-nationale.fr/dyn/15/textes/l15b2623_etude-impact.pdf)", id: null, fiche: "étude d'impact du projet de loi sur le système universel de retraite (24 janvier 2020) : ses règles, ses taux, ses effectifs"}
     - {reference: "Port autonome de Strasbourg, projet stratégique 2024-2028, p. 10 : « parmi les régimes spéciaux de retraites (en extinction depuis 2016, mais porté exclusivement par le port sur le plan financier) » (hors JORF)", id: null, fiche: "projet stratégique 2024-2028 du port : le régime est « en extinction depuis 2016 »"}
   manque: >-
     Le règlement de retraite est un acte de l'établissement, absent de LEGI
@@ -38,8 +39,14 @@ inventaire:
     (LEGIARTI000021290664), l'affiliation au régime local d'Alsace-Moselle
     (L. 325-1, LEGIARTI000006742525), la liste des régimes spéciaux de 2014
     (JORFARTI000029964983) et des décrets de compensation : un seul jeu de
-    règles pour 1930-2026, au niveau `estimee`. L'acte qui a fermé le régime aux
-    nouveaux recrutés n'est pas lu non plus : le port dit 2016, sans le mois.
+    règles pour 1930-2026, au niveau `estimee`. L'étude d'impact de 2020 en cite
+    ce que la fiche ne sert pas : le départ à cinquante-huit ans, avec
+    trente-cinq ans de services effectifs, de l'agent titularisé dans le cadre
+    ouvrier avant le 1er janvier 1995 ; un minimum de pension, 1 013,04 € par
+    mois en 2019 pour une carrière complète (règlement, article 8, VI) ; et la
+    retenue presque nulle des agents embauchés avant 1984 (0,84 % en 2018,
+    2,73 % en 2025), que le modèle compte au taux des autres depuis 1984. Les
+    taux d'avant 2018 sont déduits, non lus.
     La durée du taux plein est peut-être passée de 37,5 à 40 ans : c'est ce que
     donnerait le rapport de 2024 de son commissaire aux comptes, vu seulement
     dans un extrait de moteur de recherche.
@@ -56,37 +63,163 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     notes: >-
-      RÉGIME FERMÉ AUX RECRUTÉS DEPUIS 2016, par le port et non par la loi :
-      l'article 1er de la loi n° 2023-270 (JORFARTI000047445082) ne le nomme
-      pas, et la fiche en concluait à tort qu'il était toujours ouvert. Le
-      port l'écrit « en extinction depuis 2016 » (projet stratégique
-      2024-2028, p. 10). La fermeture est au routage, qui dit la date retenue.
+      RÉGIME FERMÉ AUX RECRUTÉS DEPUIS LE 1ER JANVIER 2015, par le port et non par
+      la loi : l'article 1er de la loi n° 2023-270 (JORFARTI000047445082) ne le
+      nomme pas. « Conformément au statut du personnel du PAS, il n'est plus
+      possible de recruter des agents sous ce statut depuis le 1er janvier 2015 »
+      (étude d'impact du projet de loi n° 2623, p. 881). Le port l'écrit « en
+      extinction depuis 2016 » (projet stratégique 2024-2028, p. 10), sans citer
+      d'acte. La fermeture est au routage, qui dit la date retenue.
       La règle elle-même (75 % des six derniers mois, 37,5 ans, 60 ans) est celle
       que des députés citaient le 10 février 2020 (Assemblée nationale, commission
-      spéciale sur le système universel de retraite).
+      spéciale sur le système universel de retraite) ; l'étude d'impact confirme
+      l'âge (« Article 3 du règlement des pensions du personnel titulaire »,
+      p. 522) et un régime « sur le modèle de la fonction publique » (p. 881).
 cotisation:
   - du: 1930-01-01
+    au: 1984-01-01
     assiette: hors_primes
-    taux_cotisation_retraite: 0.1085
+    taux_cotisation_retraite: 0.0
     perimetre_taux: agent_seul
+    notes: >-
+      RETENUE SUPPOSÉE NULLE AVANT 1984, par déduction. Les agents embauchés avant 1984
+      payaient 0,84 % en 2018, et devaient payer 2,73 % en 2025 (étude d'impact du projet
+      de loi n° 2623, p. 407 et 409). Les hausses des années 2010 y suffisent à elles
+      seules, comme à la SNCF : 0,30 point de 2014 à 2017, puis 0,27 point par an depuis
+      2017, soit 0,30 + 2 × 0,27 = 0,84 et 0,30 + 9 × 0,27 = 2,73. Leur retenue partait
+      donc de rien. Rien n'est lu des années d'avant, ni d'une retenue que le port aurait
+      supprimée en 1984. La fiche leur prêtait 10,85 % depuis 1930, que rien ne sourçait.
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.07
+    perimetre_taux: agent_seul
+    notes: >-
+      LE TAUX DES FONCTIONNAIRES, par déduction. Les agents embauchés depuis 1984 paient
+      7,85 points de plus que leurs aînés, en 2018 comme en 2025 : c'est, au centième, la
+      retenue des fonctionnaires d'avant 2011 (décret n° 2010-1749, article 1er,
+      LEGIARTI000023402453), et le régime est « sur le modèle de la fonction publique »
+      (étude d'impact, p. 881). La fiche en suit les marches depuis 1984, datées à
+      `fonction_publique_etat` : 7 %, 7,7 %, 7,9 %, 8,9 %, puis 7,85 %. Les agents
+      embauchés avant 1984 ne payaient toujours rien, et le modèle leur prête ce taux : le
+      routage ne sait pas distinguer une retenue selon la date d'embauche.
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.077
+    perimetre_taux: agent_seul
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.079
+    perimetre_taux: agent_seul
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.089
+    perimetre_taux: agent_seul
+  - du: 1992-01-01
+    au: 2014-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0785
+    perimetre_taux: agent_seul
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0800
+    perimetre_taux: agent_seul
+    notes: >-
+      LES MARCHES DE LA SNCF, à 0,10 point près, par déduction : 8,15 % en 2015, 8,20 % en
+      2016, 8,52 % en 2017, 8,79 % en 2018, 0,27 point de plus chaque année ensuite, 10,68
+      % en 2025 (décret n° 2007-1056, article 2, VI, LEGIARTI000029924620). Le port en est
+      à 0,10 point exactement aux deux années lues, 8,69 % en 2018 et 10,58 % en 2025.
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0805
+    perimetre_taux: agent_seul
+  - du: 2016-01-01
+    au: 2017-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0810
+    perimetre_taux: agent_seul
+  - du: 2017-01-01
+    au: 2018-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0842
+    perimetre_taux: agent_seul
+  - du: 2018-01-01
+    au: 2019-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0869
+    perimetre_taux: agent_seul
+    notes: >-
+      « 8,69 % (salariés embauchés après 1984) ou 0,84 % (salariés embauchés avant 1984)
+      puis évolution » (étude d'impact, p. 409, taux de 2018). Les années suivantes
+      montent de 0,27 point, jusqu'au taux lu de 2025.
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0896
+    perimetre_taux: agent_seul
+  - du: 2020-01-01
+    au: 2021-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0923
+    perimetre_taux: agent_seul
+  - du: 2021-01-01
+    au: 2022-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0950
+    perimetre_taux: agent_seul
+  - du: 2022-01-01
+    au: 2023-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0977
+    perimetre_taux: agent_seul
+  - du: 2023-01-01
+    au: 2024-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1004
+    perimetre_taux: agent_seul
+  - du: 2024-01-01
+    au: 2025-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1031
+    perimetre_taux: agent_seul
+  - du: 2025-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.1058
+    perimetre_taux: agent_seul
+    notes: >-
+      « Pour les salariés embauchés après 1984, le taux atteindra 10,58 % en 2025 » (étude
+      d'impact, p. 407) ; prolongé depuis.
 caisse:
-  relue: {le: 2026-12-25, regle: "8c94f4969688"}
+  relue: {le: 2026-12-26, regle: "95d1be14dd22"}
   ident: port_strasbourg
   rang: 482
   famille: special
   court: Port de Strasbourg
   nom: La retraite du personnel du Port autonome de Strasbourg
   mode: annuités
-  droits: Des années de service au port, pour les agents recrutés avant 2016.
-  calcul: Pension = traitement × un taux par annuité, au règlement du port.
-  argent: Les retenues des agents et ce que le port y verse, sans subvention de l'État.
+  droits: Des années de service au port, pour les agents recrutés avant 2015.
+  calcul: >-
+    Pension = {regle.liquidation.1.taux_plein} % du traitement des six derniers
+    mois pour une carrière entière, dès {regle.liquidation.1.age_ouverture} ans,
+    sur le modèle de la fonction publique.
+  argent: >-
+    La retenue des agents, {regle.cotisation.1.taux_cotisation_retraite} % du
+    traitement depuis 2025, et une contribution d'équilibre du port, sans
+    subvention de l'État.
   effectifs_manquent: >-
     Source cherchée : les comptes du port, qui ne publient ni ses cotisants
-    ni ses pensionnés.
-  decide: Le port, par son règlement de retraite.
+    ni ses pensionnés. Le dernier compte connu est celui de 2019.
+  decide: >-
+    Le conseil d'administration du port, par le règlement annexé au statut de son
+    personnel ; le ministère de l'écologie peut s'y opposer.
   fait: >-
-    Fermé aux nouveaux depuis 2016. Environ 150 cotisants pour 200 retraités,
-    disait-on à l'Assemblée nationale en 2020.
+    Fermé aux nouveaux depuis 2015. En 2019, 138 agents y cotisaient pour
+    213 pensions, dont 90 de veuves, de veufs ou d'orphelins.
   simulateur: >-
     Son règlement n'est pas publié : le résultat est une estimation, avec les
     mêmes règles de 1930 à aujourd'hui.

@@ -1149,8 +1149,8 @@ def test_periodes_de_regime_sont_ordonnees_et_jointives(catalogue):
             precedente = ligne
 
 
-#: Les régimes que l'État sert sans retenue sur le traitement.
-SANS_RETENUE = frozenset({"cultes_alsace_moselle"})
+#: Les régimes servis sans retenue sur le traitement, et l'année qui y met fin.
+SANS_RETENUE = {"cultes_alsace_moselle": math.inf, "port_strasbourg": 1984}
 
 
 def test_taux_de_cotisation_plausibles(catalogue):
@@ -1174,15 +1174,16 @@ def test_taux_de_cotisation_plausibles(catalogue):
     cotisation — les années d'avant 1958 de l'UNIRS (fiche
     ``services_passes_unirs``).
 
-    Un régime SANS RETENUE, enfin, que l'État paie de son budget : la pension
-    des ministres des cultes d'Alsace-Moselle, qu'aucun texte lu ne finance
-    par une retenue sur le traitement (fiche ``cultes_alsace_moselle_pension``,
-    ``lectures_divergentes``).
+    Un régime SANS RETENUE, enfin, que l'employeur paie de son budget : la
+    pension des ministres des cultes d'Alsace-Moselle, qu'aucun texte lu ne
+    finance par une retenue sur le traitement (fiche
+    ``cultes_alsace_moselle_pension``, ``lectures_divergentes``) ; celle du port
+    de Strasbourg avant 1984, par déduction (``test_port_de_strasbourg.py``).
     """
     for regime in catalogue:
         for ligne in regime.cotisation:
             forfait = ligne["cotisation_forfaitaire_euros"] or 0.0
-            if regime.code in SANS_RETENUE:
+            if ligne["du"] < SANS_RETENUE.get(regime.code, 0):
                 assert ligne["taux_cotisation_retraite"] == 0.0, regime.code
                 continue
             if (ligne["taux_cotisation_retraite"] == 0.0 and regime.fermeture is not None

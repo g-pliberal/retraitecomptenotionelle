@@ -3,8 +3,9 @@ nom: >-
   Régimes de retraite par rente des élus départementaux, régionaux et communaux constitués avant la loi du 3 février 1992
 famille: special
 population: >-
-  Les anciens conseillers généraux, régionaux et municipaux affiliés aux
-  caisses que leurs collectivités avaient créées avant 1992.
+  Les anciens conseillers généraux, régionaux et municipaux, dont ceux de
+  Paris, affiliés aux caisses que leurs collectivités avaient créées avant
+  1992.
 notes: >-
   Anciens conseillers généraux, régionaux et municipaux affiliés aux régimes
   de retraite que des collectivités avaient institués pour leurs élus avant la
@@ -15,7 +16,12 @@ notes: >-
   les régimes des anciens conseillers généraux de cinq départements —
   Bouches-du-Rhône, Creuse, Gard, Haute-Savoie, Lot-et-Garonne —, « régimes de
   retraite supplémentaire par rente fermés depuis 1992 », aux droits figés au
-  30 mars 1992 et financés surtout par une subvention départementale.
+  30 mars 1992 et financés surtout par une subvention départementale. À Paris,
+  deux associations créées en 1959, la « société de retraite des conseillers
+  municipaux de Paris » et la « société de retraites des conseillers de Paris
+  au titre de leur mandat départemental », servent les droits acquis jusqu'à la
+  même date ; la ville leur a attribué 1 270 000 € et 1 400 000 € pour 2025, et
+  proposait 1 130 000 € et 1 290 000 € pour 2026.
 creation: null
 fermeture: 1992
 extinction: null
@@ -31,6 +37,7 @@ inventaire:
   textes:
     - {reference: "loi n° 92-108 du 3 février 1992 relative aux conditions d'exercice des mandats locaux, article 32, rédaction initiale (pensions liquidées et droits acquis honorés par les organismes, subvention d'équilibre des collectivités)", id: LEGIARTI000006367557, fiche: "loi n° 92-108 du 3 février 1992, article 32 : les droits acquis honorés"}
     - {reference: "même article 32, rédaction de 1995 (les élus en fonctions avant la loi peuvent continuer à cotiser à ces organismes)", id: LEGIARTI000006367559}
+    - {reference: "Conseil de Paris, projet de délibération 2025 DDCT 150 : les deux « sociétés de retraite » des anciens conseillers de Paris et leurs subventions (hors JORF ; https://a06-v7.apps.paris.fr/a06/jsp/site/plugins/odjcp/DoDownload.jsp?id_entite=65494&id_type_entite=6)", id: null, fiche: "Conseil de Paris, projet de délibération 2025 DDCT 150 : les deux caisses des anciens conseillers de Paris"}
     - {reference: "Caisse des dépôts, page « Conseils généraux » et carte des mandats de février 2026 (« Conseils départementaux 13, 23, 30, 47, 74 » ; droits figés au 30 mars 1992), hors JORF", id: null}
   raison_hors_champ: >-
     Des régimes supplémentaires par rente, propres à chaque collectivité,
@@ -51,11 +58,13 @@ caisse:
   mode: rentes
   droits: Des rentes acquises jusqu'en 1992, figées depuis.
   calcul: >-
-    Une rente, au règlement de chaque caisse ; la Caisse des dépôts gère
-    celles de cinq départements.
+    Une rente, au règlement de chaque caisse. La Caisse des dépôts gère celles
+    de cinq départements ; à Paris, deux associations de 1959 paient les
+    anciens conseillers.
   argent: >-
     Les collectivités, qui couvrent le déficit (loi du 3 février 1992,
-    article 32).
+    article 32). Paris a attribué 2,67 millions d'euros à ses deux associations
+    pour 2025.
   effectifs_manquent: >-
     Source cherchée : les rentiers de ces caisses, que ni les collectivités
     ni la Caisse des dépôts ne comptent.

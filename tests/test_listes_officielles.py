@@ -36,6 +36,10 @@ Retraite qui dit QUI cotise à quelles caisses, métier par métier. Aucune des 
 le disait, et nos statuts s'en écartaient : le navigant cotisait à l'Agirc-Arrco en
 plus de sa caisse, dont ce tableau fait sa seule complémentaire, et le maître de
 l'enseignement privé recruté depuis 2017 aussi, qui est à l'Ircantec.
+
+Le même jour, l'analyse de ChatGPT, une quatrième, n'a nommé aucun régime qui nous
+manque. Elle a fait trouver, dans les textes qu'elle suit, ce que nos fiches disaient
+mal de ceux qu'elles couvrent : leurs tests sont plus bas, chacun sur son texte.
 """
 
 from __future__ import annotations
@@ -47,7 +51,7 @@ from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.donnees.affiliations import Affiliations, rang_borne
 from retraite_notionnelle.donnees.caisses_du_site import bulles
 from retraite_notionnelle.donnees.chargement import charger_yaml
-from retraite_notionnelle.donnees.regimes import charger_inventaire
+from retraite_notionnelle.donnees.regimes import charger_inventaire, fichiers_de_regimes
 
 FICHIER = RACINE_DONNEES / "reference" / "regimes" / "_listes_officielles.yaml"
 
@@ -87,6 +91,9 @@ LISTES = {
     # 2027, p. 25 : « 26 régimes de retraite de base », « 16 régimes de retraite
     # complémentaire et 3 régimes de retraite additionnels ». Son tableau 4 les nomme.
     "budget_2027_pensions": 26 + 16 + 3,
+    # L'Union Retraite devant le Conseil d'orientation des retraites, le 24 septembre
+    # 2026, p. 3 : cinq « régimes manquants » à son groupement, quatre « autres ».
+    "union_retraite_hors_du_gip": 5 + 4,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
@@ -347,6 +354,99 @@ def test_la_caisse_de_nouvelle_caledonie_a_vide_ses_reserves(fiches):
     argent = fiches["cafat_nouvelle_caledonie"]["argent"]
     assert "mai 2026" in argent and "l'État" in argent
     assert "puise dans ses réserves" not in argent
+
+
+@pytest.fixture(scope="module")
+def notes() -> dict:
+    """Le fichier entier de chaque régime, par code : ce que sa fiche ne montre pas."""
+    return {fiche["code"]: fiche for _, fiche in fichiers_de_regimes(RACINE_DONNEES)}
+
+
+def test_l_agirc_arrco_se_choisit_a_mayotte_en_polynesie_et_a_wallis_et_futuna(fiches, notes):
+    """Accord du 17 novembre 2017, article 13 (KALIARTI000036731886) : « L'accord peut
+    être appliqué : aux salariés […] qui travaillent en Polynésie française, à Wallis et
+    Futuna et à Mayotte ». Nous écrivions qu'il n'est pas applicable à Mayotte."""
+    for lieu in ("Mayotte", "Polynésie", "Wallis-et-Futuna"):
+        assert lieu in fiches["agirc_arrco"]["pour"], lieu
+    assert "Agirc-Arrco" in fiches["cssm_mayotte"]["pour"]
+    assert "n'y est pas applicable" not in " ".join(notes["cssm_mayotte"]["notes"].split())
+
+
+def test_les_elus_de_paris_ont_leurs_caisses_d_avant_1992(fiches):
+    """Conseil de Paris, projet de délibération 2025 DDCT 150 : deux associations de
+    1959 paient les droits acquis avant le 30 mars 1992 ; les subventions de la ville
+    « ont été fixées », pour 2025, à 1 270 000 € et 1 400 000 €."""
+    fiche = fiches["elus_locaux_avant_1992"]
+    assert "Paris" in fiche["pour"] and "deux associations" in fiche["calcul"]
+    assert "2,67 millions" in fiche["argent"]
+
+
+def test_les_ministres_polynesiens_cotisent_a_la_caisse_des_salaries(fiches, notes):
+    """Arrêté n° 558 CM du 25 avril 2024, articles 1er, 12 et 13 : la caisse des salariés
+    « constitue leur régime de base » depuis le 1er juin 2024, leur épargne reste « à titre
+    de régime complémentaire obligatoire ». Chambre territoriale des comptes, rapport
+    PFR2022005, p. 102 : la collectivité paie « les deux tiers » de cette épargne."""
+    fiche = fiches["elus_pacifique"]
+    assert "juin 2024" in fiche["droits"] and "deux tiers" in fiche["argent"]
+    textes = " ".join(t["reference"] for t in notes["elus_pacifique"]["inventaire"]["textes"])
+    assert "n° 558 CM du 25 avril 2024" in textes
+
+
+def test_les_elus_de_wallis_et_futuna_sont_a_la_caisse_des_salaries(fiches):
+    """Délibération n° 73/AT/2017 du 28 novembre 2017, « assujettissement des élus au
+    régime local de retraite et de prestations sociales »."""
+    assert "élus" in fiches["wallis_et_futuna"]["pour"]
+
+
+def test_l_expert_comptable_et_l_avocat_salaries_sont_a_la_caisse_de_leur_metier(fiches, notes):
+    """Décret n° 53-506, article 2 (LEGIARTI000054168240) : « Les experts-comptables
+    salariés inscrits à l'ordre des experts-comptables sont tenus de cotiser en classe C. »
+    Code de la sécurité sociale, D. 652-2 (LEGIARTI000038774438) : l'avocat salarié paie
+    « 40 p. 100 du montant de la cotisation » à la caisse des barreaux, qui affilie « tous
+    les avocats » (L. 651-1). La fiche de la CAVOM se disait la seule dont les salariés
+    cotisent."""
+    for regime in ("cavec_complementaire", "cnbf", "cnbf_complementaire"):
+        assert "salariés" in fiches[regime]["pour"], regime
+    assert "salariés" in fiches["cavec_complementaire"]["simulateur"]
+    assert "la seule dont les affiliés salariés" not in " ".join(
+        notes["cavom_complementaire"]["notes"].split())
+
+
+def test_l_avocat_aux_conseils_est_a_la_caisse_des_avocats(fiches):
+    """Code de la sécurité sociale, L. 651-1 (LEGIARTI000037062765, et L. 723-1 dès le
+    code de 1985) : « Sont affiliés de plein droit à la caisse nationale des barreaux
+    français, les avocats au Conseil d'Etat et à la Cour de cassation et tous les avocats ».
+    R. 641-1, 2° (LEGIARTI000047265836), qui dit qui est à la CAVOM, ne les nomme pas : le
+    menu les y envoyait pourtant."""
+    statuts = Affiliations(RACINE_DONNEES)
+    assert "Conseil" not in statuts.libelle("officier_ministeriel")
+    assert "Conseil d'État" in statuts.libelle("avocat")
+    assert "Conseil" not in fiches["cavom_complementaire"]["pour"]
+    assert "Conseil d'État" in fiches["cnbf"]["pour"]
+
+
+def test_l_ircantec_compte_les_fonctionnaires_a_temps_tres_partiel(fiches):
+    """Annexe « Pensions » du projet de budget de 2027, tableau 4, p. 26 : les titulaires
+    territoriaux et hospitaliers « à temps non complet » de moins de vingt-huit heures par
+    semaine sont au régime général et à l'Ircantec, non à la CNRACL."""
+    assert "vingt-huit heures" in fiches["ircantec"]["pour"]
+
+
+def test_l_independant_caledonien_ne_cotise_que_s_il_le_demande(fiches):
+    """cafat.nc, « Travailleurs indépendants, retraite » : « vous ne cotisez pas à la
+    retraite de manière obligatoire », une assurance volontaire est ouverte à qui a été
+    affilié « pendant 5 années au moins »."""
+    pour = fiches["cafat_nouvelle_caledonie"]["pour"]
+    assert "indépendants" in pour and "cinq ans" in pour
+
+
+def test_l_allocation_du_combattant_porte_son_nom_de_2023():
+    """Code des pensions militaires d'invalidité, L. 321-2 (LEGIARTI000047770383), en
+    vigueur le 1er juillet 2023 : « L'allocation de reconnaissance du combattant »."""
+    inventaire = charger_yaml(RACINE_DONNEES / "reference" / "legislation"
+                              / "avantages_non_contributifs.yaml")
+    libelles = {a["code"]: a["libelle"] for a in inventaire["avantages"]}
+    assert "llocation de reconnaissance du combattant" in libelles["retraite_du_combattant"]
 
 
 def test_chaque_regime_est_nomme_par_une_liste_ou_dit_d_ou_il_vient(listes, fiches):

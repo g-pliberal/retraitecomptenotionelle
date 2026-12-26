@@ -434,8 +434,10 @@ affiliations:
       - {debut: 1987, fin: null, regimes: [cssm_mayotte]}
     note: >-
       Le décret n° 87-175 crée le régime au 1er janvier 1987 ; rien avant.
-      Aucune complémentaire obligatoire : l'Agirc-Arrco n'est pas
-      applicable à Mayotte.
+      Aucune complémentaire obligatoire : l'Agirc-Arrco n'y vaut que dans les
+      entreprises qui y adhèrent par un accord (accord du 17 novembre 2017,
+      articles 8, KALIARTI000050371951, et 13, KALIARTI000036731886), ce que le
+      statut ne suppose pas.
 
   independant_mayotte:
     libelle: Travailleur indépendant de Mayotte (artisan, commerçant)
@@ -1220,7 +1222,7 @@ affiliations:
   officier_ministeriel:
     libelle: >-
       Officier ministériel ou public (commissaire de justice, greffier de
-      tribunal de commerce, avocat aux Conseils)
+      tribunal de commerce, mandataire judiciaire)
     famille: independant
     sans_employeur: true
     periodes:
@@ -1236,7 +1238,7 @@ affiliations:
       pendant trente-sept ans, ce que le dépôt faisait jusqu'à la tranche B4.
 
   avocat:
-    libelle: Avocat
+    libelle: Avocat (au barreau, au Conseil d'État ou à la Cour de cassation)
     famille: independant
     sans_employeur: true
     periodes:
@@ -1555,22 +1557,23 @@ affiliations:
     famille: special
     releve_par: contractuel_public
     periodes:
-      - {debut: 1930, fin: null, regimes: [port_strasbourg], entres_avant: 2016}
-      - {debut: 2016, fin: null, regimes: [regime_general, ircantec], entres_depuis: 2016}
+      - {debut: 1930, fin: null, regimes: [port_strasbourg], entres_avant: 2015}
+      - {debut: 2015, fin: null, regimes: [regime_general, ircantec], entres_depuis: 2015}
     note: >-
-      Régime « en extinction depuis 2016 », écrit le port (projet stratégique
-      2024-2028, p. 10) : il ne prend plus les nouveaux recrutés. Le routage le
-      disait toujours ouvert, parce que la loi n° 2023-270 ne le nomme pas : le
-      port l'avait fermé avant elle, par un acte à lui, hors Journal officiel et
-      non lu. Le mois n'est donc pas connu ; le routage prend le 1er janvier 2016.
-      D'autres disent 2015 (exposés des amendements n° 18814 et 18817 au projet de
-      loi n° 2623, en 2020 : « les salariés recrutés par le Port autonome de
-      Strasbourg cotisent au régime général »), ou 2005 (un député et le rapporteur,
-      en commission, le 10 février 2020). Leur complémentaire est déduite, et non
-      lue : le port est un établissement public administratif (tribunal
-      administratif de Strasbourg, 14 juin 2023, n° 2108952), et l'Ircantec affilie
-      les contractuels de droit public (L. 921-2-1, LEGIARTI000028498187 en 2016,
-      LEGIARTI000048701019 depuis 2024).
+      « Conformément au statut du personnel du PAS, il n'est plus possible de
+      recruter des agents sous ce statut depuis le 1er janvier 2015 » (étude d'impact
+      du projet de loi n° 2623, 24 janvier 2020, p. 881) : le régime ne prend plus les
+      nouveaux recrutés. La loi n° 2023-270 ne le nomme pas : le port l'avait fermé
+      avant elle, par un acte à lui, hors Journal officiel. Les exposés des
+      amendements n° 18814 et 18817 au même projet disent aussi 2015 (« les salariés
+      recrutés par le Port autonome de Strasbourg cotisent au régime général ») ; le
+      port écrit « en extinction depuis 2016 » (projet stratégique 2024-2028, p. 10),
+      sans citer d'acte, et un député et le rapporteur, en commission, le 10 février
+      2020, disaient 2005. Leur complémentaire est déduite, et non
+      lue : le port est un établissement public administratif pour le juge (tribunal
+      administratif de Strasbourg, 14 juin 2023, n° 2108952), « sui generis » pour
+      l'étude d'impact (p. 881), et l'Ircantec affilie les contractuels de droit public
+      (L. 921-2-1, LEGIARTI000028498187 en 2015, LEGIARTI000048701019 depuis 2024).
 
   agent_chemins_fer_secondaires:
     libelle: Agent sédentaire des chemins de fer secondaires et des tramways (catégorie A)

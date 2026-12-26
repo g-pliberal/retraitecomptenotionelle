@@ -155,6 +155,21 @@ listes:
       - {nom: "CNBF", regimes: [cnbf, cnbf_complementaire]}
       - {nom: "IRCEC", regimes: [ircec_raap, ircec_racd, ircec_racl]}
 
+  - code: union_retraite_hors_du_gip
+    titre: "Union Retraite devant le Conseil d'orientation des retraites, 24 septembre 2026, p. 3 : les « régimes manquants » à son groupement, et les « autres régimes »"
+    source: https://www.cor-retraites.fr/sites/default/files/2026-09/2.20260924%20Pr%C3%A9sentation%20Union%20Retraite%20COR.pdf
+    note: "Ce que la convention du groupement ne nomme pas : ceux-ci n'en sont pas membres, et c'est l'Union Retraite qui les énumère."
+    lignes:
+      - {nom: "Régimes manquants : Assemblée nationale (parlementaires + fonctionnaires)", regimes: [assemblees_parlementaires, personnel_assemblee_nationale]}
+      - {nom: "Régimes manquants : Sénat (parlementaires + fonctionnaires)", regimes: [senateurs, personnel_senat]}
+      - {nom: "Régimes manquants : CESE", regimes: [cese_membres]}
+      - {nom: "Régimes manquants : RAVGDT (régime additionnel des débitants de tabac)", regimes: [gerants_debits_tabac]}
+      - {nom: "Régimes manquants : RAEP (régime additionnel des enseignants du privé)", regimes: [enseignants_prive_additionnel]}
+      - {nom: "Autres régimes : St Pierre et Miquelon", regimes: [cps_saint_pierre_et_miquelon]}
+      - {nom: "Autres régimes : CAFAT (Nouvelle-Calédonie)", regimes: [cafat_nouvelle_caledonie]}
+      - {nom: "Autres régimes : Mayotte (via CNAV)", regimes: [cssm_mayotte]}
+      - {nom: "Autres régimes : Polynésie (CPS)", regimes: [cps_polynesie, cps_polynesie_tranche_b, polynesie_milieu_rural]}
+
   - code: budget_2023_programme_198
     titre: "Projet annuel de performances 2023, programme 198, p. 35 : les pensions des anciens agents des chemins de fer d'Afrique du Nord et d'outre-mer, la colonne « Régime »"
     source: https://www.assemblee-nationale.fr/dyn/content/download/494562/file/PAP2023_BG_Regimes_sociaux_retraite.pdf
@@ -778,9 +793,6 @@ qui_cotise_ou:
 
 # Les régimes en cours ou fermés qu'aucune de ces listes ne nomme.
 nommes_ailleurs:
-  cafat_nouvelle_caledonie: "loi organique n° 99-209, article 22 : la Nouvelle-Calédonie règle sa protection sociale"
-  cssm_mayotte: "décret n° 87-175 du 16 mars 1987, qui crée le régime de retraite des salariés de Mayotte"
-  cps_saint_pierre_et_miquelon: "loi n° 87-563 du 17 juillet 1987, le régime d'assurance vieillesse de l'archipel"
   wallis_et_futuna: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : l'assemblée territoriale délibère de la sécurité sociale"
   fonctionnaires_pacifique: "décret n° 54-48 du 4 janvier 1954, qui crée la caisse locale de retraites de Nouvelle-Calédonie"
   elus_pacifique: "loi organique n° 99-209, articles 78 et 163, et délibération polynésienne n° 90-95 AT du 13 septembre 1990"

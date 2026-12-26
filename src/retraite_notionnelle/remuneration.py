@@ -1714,7 +1714,7 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     avant 2020, ceux de la RATP, des IEG, de la CRPCEN et de la Banque de France
     recrutés avant septembre 2023, le mineur recruté avant septembre 2010,
     l'agent de la SEITA en fonctions avant juillet 1980, celui du port de
-    Strasbourg recruté avant 2016 et le libéral non réglementé installé avant
+    Strasbourg recruté avant 2015 et le libéral non réglementé installé avant
     2019 paient le leur jusqu'à leur retraite. Sans elle, les
     régimes d'un nouvel entrant de l'année : la fiche les prenait à tous
     jusqu'au 18 octobre 2026, et prélevait à ces assurés, passé la fermeture,

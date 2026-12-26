@@ -12,8 +12,9 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Les salariés de Nouvelle-Calédonie, du privé et contractuels publics : la
-  Nouvelle-Calédonie a son propre régime, à la place du régime général.
+  Les salariés du privé et les contractuels publics de Nouvelle-Calédonie, à la
+  place du régime général. Les indépendants n'y cotisent que s'ils le demandent,
+  après cinq ans d'affiliation.
 notes: >-
   Salariés de Nouvelle-Calédonie, affiliés à la CAFAT : pension en points,
   servie à taux plein à 62 ans avec trente-sept années d'activité (2026),
@@ -33,6 +34,7 @@ inventaire:
     - {reference: "Chambre territoriale des comptes de Nouvelle-Calédonie, rapport d'observations définitives « CAFAT, exercices 2020 et suivants », délibéré le 30 juin 2022, p. 62 et 63 et annexe 7 (p. 102) : la valeur du point, la valeur de référence et le taux de rendement de 2015 à 2021 ; CAFAT, fiches « Les paramètres », janvier 2017 à octobre 2026 ; conseil économique et social de Nouvelle-Calédonie, avis n° 12/2008 du 17 octobre 2008, p. 4 : le rendement de 2001, 2007 et 2008", id: null}
     - {reference: "fiche du CLEISS, retraite complémentaire : « tous les salariés [...] soumis à titre obligatoire au régime d'assurance vieillesse de base géré par la CAFAT relèvent obligatoirement des régimes Agirc-Arrco » (accord collectif, hors JORF)", id: null}
     - {reference: "accord interprofessionnel territorial du 29 août 1994 pour la généralisation des régimes de retraite complémentaire ARRCO et AGIRC en Nouvelle-Calédonie, étendu par arrêté n° 1745-T du 25 avril 1995 (JONC n° 7063 du 2 mai 1995), avenants des 24 août et 12 décembre 1995 (direction du travail de Nouvelle-Calédonie, hors JORF)", id: null}
+    - {reference: "CAFAT, page « Travailleurs indépendants, retraite » (cafat.nc, lue le 26 décembre 2026) : « vous ne cotisez pas à la retraite de manière obligatoire » ; une assurance volontaire à 14 %, ouverte à qui a été affilié à titre obligatoire « pendant 5 années au moins » (hors JORF)", id: null}
     - {reference: "CAFAT, rapport d'activité 2025 : le régime de retraite est en déficit chaque année depuis 2018 (hors JORF)", id: null}
     - {reference: "gouvernement de la Nouvelle-Calédonie, page « Retraite » (gouv.nc/retraite, lue le 25 décembre 2026) : 2,9 milliards de francs de cotisations par mois en 2025, 3,8 milliards de pensions ; « Les réserves financières du régime ont été épuisées en mai 2026. Le versement des pensions est depuis assuré grâce au soutien financier de l'État » (hors JORF)", id: null, fiche: "gouvernement de la Nouvelle-Calédonie, page « Retraite » : les réserves épuisées, l'aide de l'État"}
     - {reference: "loi du pays portant diverses mesures structurelles en faveur du redressement de la branche assurance vieillesse et veuvage, adoptée par le congrès le 22 décembre 2026, non promulguée au 25 décembre (hors JORF) : deux tranches de cotisation, la seconde sans plafond ; une retraite par capitalisation en plus, obligatoire, sauf pour qui a plus de quarante-cinq ans quand sa délibération entre en vigueur, qui n'y a pas droit ; une contribution provisoire sur les pensions ; en vigueur le 1er juillet 2027 (article 5)", id: null}

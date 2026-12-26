@@ -12,8 +12,9 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Les salariés du privé et les agents publics déclarés sur le territoire ; les
-  fonctionnaires de l'État n'y cotisent pas.
+  Les salariés du privé et les agents publics déclarés sur le territoire, et ses
+  élus depuis une délibération de 2017 ; les fonctionnaires de l'État n'y
+  cotisent pas.
 notes: >-
   Salariés de Wallis-et-Futuna, affiliés à la Caisse des prestations sociales,
   héritière de la caisse locale de retraites : pension en annuités sur les
@@ -30,6 +31,7 @@ inventaire:
     - {reference: "Caisse des prestations sociales des îles Wallis et Futuna, pages « Retraites » et « Les taux de cotisation » (délibérations de l'assemblée territoriale, hors JORF)", id: null, fiche: "Caisse des prestations sociales de Wallis et Futuna : les délibérations de l'assemblée territoriale, hors JORF"}
     - {reference: "Cour des comptes, observations définitives S2022-2223, « Le territoire des îles Wallis et Futuna, exercices 2016-2021 », délibéré le 14 décembre 2022, p. 33 : la retraite à 21 % des salaires, deux tiers à l'employeur, et les prestations familiales à 6 % de l'employeur ; IEOM, rapports annuels économiques de Wallis-et-Futuna, 2004 à 2022 : le taux de chaque année, et la caisse locale de retraites d'avant 2009", id: null}
     - {reference: "IEOM, rapport annuel économique 2022, p. 108 : « Caisse Locale de Retraite (C.L.R.) depuis le 1er janvier 1978, créée par arrêté du 21 décembre 1977 » ; CPSWF, page « Informations » : « La Caisse Locale de Retraites existe depuis 1er janvier 1978 » (lus le 25 décembre 2026 aux extraits d'un moteur de recherche, les deux sites ne répondant pas)", id: null}
+    - {reference: "assemblée territoriale, délibération n° 73/AT/2017 du 28 novembre 2017 portant modification des statuts de la caisse « et assujettissement des élus au régime local de retraite et de prestations sociales », connue par son titre (hors JORF ; https://www.assembleeterritoriale.wf/deliberations/73at2017) ; question écrite n° 4930, JO de l'Assemblée nationale du 24 janvier 2023, p. 578 : « Les élus cotisent à la caisse des prestations sociales du territoire »", id: null}
     - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396, fiche: true}
 
   manque: >-

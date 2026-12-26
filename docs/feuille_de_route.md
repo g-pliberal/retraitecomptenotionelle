@@ -25,7 +25,7 @@ ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
 régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->135<!--/--> lignes d'inventaire,
-<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->55<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
+<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->56<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
 `limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
@@ -8478,27 +8478,20 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 105 fiches : 68 régimes en cours, 21 fermés et 16 fiches
-annexes. La liste a été confrontée à Mistral, à Gemini et à Grok, et chaque
-statut au tableau « qui cotise où » de l'Union Retraite. Lire
+annexes. La liste a été confrontée à Mistral, à Gemini, à Grok et à ChatGPT, et
+chaque statut au tableau « qui cotise où » de l'Union Retraite. Lire
 `docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
-l'ordre : le chômage des maîtres du privé
-aux complémentaires, après 1994 ; porter la réforme calédonienne, une fois
-promulguée ; compléter les séries des fiches à une seule année ; ajouter la
-pension moyenne ; obtenir les règlements du port de Strasbourg et de la caisse des
-sénateurs, et un relevé de points d'un notaire d'Alsace-Moselle ; relire, à la
-Caisse des dépôts et à la CNRACL, la fiche des cantonniers et deux doctrines (note
-des emplois classés). Notes :
+l'ordre : la retenue des agents de cinq régimes spéciaux, à un taux unique quand
+des décrets en donnent les marches (note de ChatGPT) ; le chômage des maîtres du
+privé aux complémentaires, après 1994 ; la réforme calédonienne, une fois
+promulguée ; les séries des fiches à une seule année ; la pension moyenne ; les
+règlements du port de Strasbourg et des sénateurs, et un relevé de points d'un
+notaire d'Alsace-Moselle ; la fiche des cantonniers et deux doctrines à relire
+(note des emplois classés). Notes, les plus récentes :
+`193/2026-12-26-l-analyse-de-chatgpt.md`,
 `193/2026-12-26-les-taux-des-maitres-du-prive.md`,
 `193/2026-12-26-le-service-national.md`,
 `193/2026-12-26-la-liste-de-grok.md`,
-`193/2026-12-25-la-seconde-analyse-de-gemini.md`,
-`193/2026-12-25-les-recherches-de-gemini.md`,
-`193/2026-12-25-les-recherches-d-une-autre-ia.md`,
-`193/2026-12-25-les-caisses-de-retraite-supplementaire.md`,
-`193/2026-12-25-les-assurances-et-cinq-listes.md`,
-`193/2026-12-25-un-seul-compte-de-regimes.md`,
-`193/2026-12-25-neuf-listes-officielles.md`,
-`193/2026-12-25-la-limite-d-age-des-ouvriers-de-l-etat.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que

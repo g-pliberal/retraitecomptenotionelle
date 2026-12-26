@@ -142,7 +142,7 @@ def test_la_fiche_de_paie_nomme_les_regimes_qui_les_rendent_dues(regles):
 
 #: L'année de l'entrée, puis les contributions dues au-dessus du plafond. Le
 #: navigant n'a que sa caisse, la CRPN, pour complémentaire ; l'agent du port
-#: de Strasbourg recruté depuis 2016 et celui de la caisse des mines ont
+#: de Strasbourg recruté depuis 2015 et celui de la caisse des mines ont
 #: l'Ircantec ; le membre d'une congrégation, la seule Cavimac ; le ministre du
 #: culte paie la CEG, que le « taux de base » de la Cavimac porte, sans la CET.
 #: Le mineur recruté avant septembre 2010, au régime des mines et à

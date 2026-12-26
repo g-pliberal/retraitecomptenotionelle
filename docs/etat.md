@@ -4,7 +4,7 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 135 : 35 modélisés, 55 partiels, 2 prestations servies à côté de la pension, 33 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 135 : 34 modélisés, 56 partiels, 2 prestations servies à côté de la pension, 33 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 
@@ -230,7 +230,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Régime des marins (ENIM) | 62 598 | La grille de 1951, estimée de la plus proche lue par le salaire moyen : le décret de 1951 n'a pas de texte indexé. |
 | Régime de base des avocats (CNBF) | 16 590 | La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 |
 
-Et 47 régimes partiels sans effectif dans l'enquête (outre-mer, sections libérales, régimes fermés…).
+Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libérales, régimes fermés…).
 
 **Les règles approchées, absentes ou à vérifier**, avec ce que leur fiche dit de leur effet :
 

@@ -20,8 +20,8 @@ appliquées à travers son histoire. Ce document fait la première moitié ; la
 seconde est l'étape suivante, esquissée en fin de page.
 
 <!-- compte:debut -->
-L'inventaire compte **135 lignes** : 35 régimes modélisés,
-55 calculés mais incomplets, 2 prestations servies à côté de la pension, 3 affiliations portées par un statut,
+L'inventaire compte **135 lignes** : 34 régimes modélisés,
+56 calculés mais incomplets, 2 prestations servies à côté de la pension, 3 affiliations portées par un statut,
 33 hors champ — 7 à modéliser.
 <!-- compte:fin -->
 
@@ -151,7 +151,7 @@ entreprise ou d'un métier.
 | Régime spécial de retraite de la Banque de France (`banque_de_france`) | spécial | depuis 1806, fermé en 2023 | ✅ modélisé | `agent_banque_de_france` |  |
 | Régime de retraite du personnel de l'Opéra national de Paris (`opera_de_paris`) | spécial | depuis 1698 | ✅ modélisé | `personnel_opera` |  |
 | Régime de retraite du personnel de la Comédie-Française (`comedie_francaise`) | spécial | depuis 1812 | ✅ modélisé | `personnel_comedie_francaise` |  |
-| Régime de retraite du personnel du port autonome de Strasbourg (`port_strasbourg`) | spécial | depuis 1873, fermé en 2016 | ◐ partiel | `agent_port_strasbourg` | Le règlement de retraite est un acte de l'établissement, absent de LEGI et du JORF, qui ne portent que le décret constitutif de 1925 (LEGIARTI000021290664), l'affiliation au régime local d'Alsace-Moselle (L. 325-1, LEGIARTI000006742525), la liste des régimes spéciaux de 2014 (JORFARTI000029964983) et des décrets de compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`. L'acte qui a fermé le régime aux nouveaux recrutés n'est pas lu non plus : le port dit 2016, sans le mois. La durée du taux plein est peut-être passée de 37,5 à 40 ans : c'est ce que donnerait le rapport de 2024 de son commissaire aux comptes, vu seulement dans un extrait de moteur de recherche. |
+| Régime de retraite du personnel du port autonome de Strasbourg (`port_strasbourg`) | spécial | depuis 1873, fermé en 2015 | ◐ partiel | `agent_port_strasbourg` | Le règlement de retraite est un acte de l'établissement, absent de LEGI et du JORF, qui ne portent que le décret constitutif de 1925 (LEGIARTI000021290664), l'affiliation au régime local d'Alsace-Moselle (L. 325-1, LEGIARTI000006742525), la liste des régimes spéciaux de 2014 (JORFARTI000029964983) et des décrets de compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`. L'étude d'impact de 2020 en cite ce que la fiche ne sert pas : le départ à cinquante-huit ans, avec trente-cinq ans de services effectifs, de l'agent titularisé dans le cadre ouvrier avant le 1er janvier 1995 ; un minimum de pension, 1 013,04 € par mois en 2019 pour une carrière complète (règlement, article 8, VI) ; et la retenue presque nulle des agents embauchés avant 1984 (0,84 % en 2018, 2,73 % en 2025), que le modèle compte au taux des autres depuis 1984. Les taux d'avant 2018 sont déduits, non lus. La durée du taux plein est peut-être passée de 37,5 à 40 ans : c'est ce que donnerait le rapport de 2024 de son commissaire aux comptes, vu seulement dans un extrait de moteur de recherche. |
 | Régime de retraite du personnel de la SEITA (`seita`) | spécial | depuis 1935, fermé en 1980 | ◐ partiel | `agent_seita` | Le départ à cinquante-cinq ans des ouvrières qui ont trente ans de services (décret n° 62-766, article 110) n'est pas porté ; les émoluments de base, le traitement le plus élevé de trois années consécutives (article 117), sont ceux des six derniers mois, comme dans la fonction publique. |
 | Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways (CAMR), puis la CNAV depuis le 1er octobre 1992 (`chemins_fer_secondaires`) | spécial | depuis 1922, fermé en 1954 | ◐ partiel | `agent_chemins_fer_secondaires`, `agent_chemins_fer_secondaires_actif` | Ce qui reste à lire. La date d'effet des seuils du décret n° 55-1617, imprimée « 1er janvier 1944 », lue 1954. Le minimum des pensions entrées en jouissance au second semestre 1986, qu'aucun texte lu ne fixe : l'arrêté du 16 juin 1986 abroge la somme que celui du 20 février fixait, et celui du 3 octobre ne la récrit pas. Les indemnités de cherté de vie de 1953, présumées celles de 1952 faute de texte trouvé, et celles de 720 et 360 F, servies de juin 1938 au plus tôt à novembre 1941. L'arrêté qui classe les emplois en catégories A et B. L'arrêté du 14 janvier 1954, qui n'est pas aux numéros du 16 au 21 janvier 1954, n'est plus cherché : ses majorations provisoires viennent en déduction du rappel d'arrérages de la nouvelle liquidation (loi n° 53-1327, article 12, I). Tout le reste est lu, au fac-similé du Journal officiel quand l'index n'en a que la notice ou ne le porte pas : les seuils de l'écrêtement de 1949 à 1992 (ceux de 1952 et 1953 au décret n° 52-821), les coefficients de majoration des salaires de 1954 à 1983, le minimum de 1970 à 1992, les coefficients de revalorisation de 1956 à 1992, les indemnités de cherté de vie de décembre 1941 à 1952 (dont les ordonnances du 29 novembre 1944 et du 21 septembre 1945, la loi n° 48-487 et le décret n° 51-427), les taux de cotisation de 1932, 1933, 1942, 1943, 1955 (loi n° 55-359, article 49), 1970, 1974 et 1977, l'article 18 d'origine et sa rédaction du décret n° 60-142, sans date d'effet, en vigueur le 19 février 1960, lendemain de sa publication, la loi n° 51-1081, qui autorise la caisse à majorer les rentes viagères de l'article 17. Le moteur sert aux pensions du régime les arrêtés de révision de la caisse de 1956 au 1er octobre 1992, puis la série du régime général, aucune revalorisation en 1954 ni en 1955 ; avant 1954, au lieu des indemnités de cherté de vie et de la nouvelle liquidation, la série du régime général (fiche revalorisation_chemins_fer_secondaires). Le périmètre, enfin : le décret du 9 décembre 1933 (l'index le date du 9 novembre) étend la loi aux régies et entreprises de transports en commun automobiles sur route qui ont le caractère d'un service public, et aux entreprises qui concourent directement à l'exploitation, sans affiliation antérieure au 1er avril 1932 ; le décret-loi du 17 juin 1938, aux services publics automobiles de voyageurs et de marchandises, l'affiliation attendant un décret (article 2), qui n'a sans doute jamais paru : la loi n° 50-1010 du 19 août 1950 étend de nouveau la loi aux agents des services publics réguliers de voyageurs et de marchandises, par un règlement d'administration publique qu'une question orale au Conseil de la République dit encore à paraître en janvier 1954 (Journal officiel du 21 janvier 1954, p. 810, n° 445), et le décret n° 54-953 l'abroge, « dont les dispositions ne recevront pas application » (article 6). Les statuts du site ne nomment que le rail et le tramway. |
 | Régime des cultes (CAVIMAC) (`cavimac`) | spécial | depuis 1979 | ✅ modélisé | `ministre_du_culte`, `membre_congregation` |  |
@@ -197,7 +197,7 @@ entreprise ou d'un métier.
 | Complémentaire des auxiliaires médicaux (CARPIMKO) (`carpimko_complementaire`) | libéral | depuis 1984 | ✅ modélisé | `auxiliaire_medical` |  |
 | Complémentaire des vétérinaires (CARPV) (`carpv_complementaire`) | libéral | depuis 1950 | ◐ partiel | `veterinaire` | Dix périodes suivent les onze versions de l'article 2 du décret n° 50-1318 (actes médicaux par âge de 1950 à 1997, classes de revenu en AMV de 1998 à 2014, points depuis 2015), mais aucun montant d'époque n'est dans le texte avant 2016 — la valeur de l'acte est fixée par l'ordre, hors du Journal officiel — : de 1998 à 2015, la grille suit le taux d'appel de chaque décret annuel, sur un acte tiré de la valeur d'achat du point de 2016 au rapport des plafonds (classes_cotisation_epoques.yaml, 16 octobre 2026) ; avant 1998, la grille de 1998 ramenée tient lieu. La règle d'âge — taux plein à 65 ans, 1,25 % par trimestre avant, que la durée n'annule pas — et la bonification pour trois enfants ne sont lues que dans les statuts de 2021 : la première est supposée la même avant, la seconde n'est servie que depuis 2022. |
 | Complémentaire des agents généraux d'assurance (CAVAMAC) (`cavamac_complementaire`) | libéral | depuis 1968 | ◐ partiel | `agent_general_assurance` | L'assiette est reconstituée par un facteur moyen de commissions, qui ne décrit aucun assuré en particulier, et plafonnée à treize plafonds de la sécurité sociale, quand le texte la borne d'un plancher et d'un plafond propres. Le rendement technique de 5,04 %, publié depuis 2023, est supposé le même avant : le coefficient de référence et les points annuels d'avant ne sont pas lus. La règle d'âge d'avant le 1er juillet 2011, publiée au Journal officiel en fac-similé et au Bulletin officiel, est supposée celle des statuts de 2011. Le capital unique versé sous 1 500 points (statuts de 2011, article 21 ; règlement de 2026, article 10 ; fiche `capital_unique_cavamac`) est compté au départ, à la valeur de service de la date d'effet, quand le texte le verse au plus tôt à l'âge du taux plein, à la valeur de la date de la demande ; la réversion qu'il exclut n'est pas retirée. La longue carrière n'a ses 15 % que quand la base ouvre le départ avant l'âge légal : ni l'assuré qui part après son âge légal et avant 64 ans, ni le refus de liquider avant 62 ans (avant l'âge légal jusqu'au 31 décembre 2023) ne sont servis. La cotisation de l'année de cessation, « due intégralement jusqu'au 31 décembre » depuis le 1er juillet 2011 (statuts de 2011, article 6), l'est aussi avant au modèle, les statuts d'avant n'étant pas lus. Ni la cotisation facultative de fin de carrière (article 9) ni l'année de radiation du conjoint collaborateur, elle aussi « due intégralement » (article 5), ne sont portées. |
-| Complémentaire des experts-comptables et commissaires aux comptes (CAVEC) (`cavec_complementaire`) | libéral | depuis 1953 | ✅ modélisé | `expert_comptable` |  |
+| Complémentaire des experts-comptables et commissaires aux comptes (CAVEC) (`cavec_complementaire`) | libéral | depuis 1953 | ◐ partiel | `expert_comptable` | L'expert-comptable salarié inscrit à l'ordre n'a pas de statut. En plus du régime général et de l'Agirc-Arrco, il cotise ici en classe C, ou en classe D s'il le choisit avec son employeur, quel que soit son salaire, depuis 2008. La classe C donne 284 points par an jusqu'en 2025, 334 depuis 2026 pour 5 554 €, dont 60 % à la charge de l'employeur. Chaque année y vaut 393 €, puis 463 €, de pension par an au point de 2026 (1,3850 €). Ce que les salariés payaient avant 2008 n'a pas été lu. |
 | Complémentaire des officiers ministériels (CAVOM) (`cavom_complementaire`) | libéral | depuis 1979 | ◐ partiel | `officier_ministeriel` | Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est servi classe par classe, mais ses bornes de revenu, fixées par les statuts hors index, ne sont connues que pour 2014 et ramenées au plafond les autres années ; la classe de 1979, la classe B pour tous, ne dépend pas du revenu, et l'option n'est pas servie. Les points de ces classes sont comptés au prix de chaque exercice, mais la valeur de service n'est connue qu'en 2012-2016, 2021, 2023 et 2026, et un départ d'avant 2012 reçoit celle de 2012 ramenée aux prix. Les régimes des huissiers (1953) et des officiers ministériels (1955), que le décret remplace, lus au Journal officiel, ne sont pas portés : en classe I, l'officier ministériel qui n'est pas huissier y acquiert 92 points de 1956 à 1978. |
 | Complémentaire de la Cipav (`cipav_complementaire`) | libéral | depuis 1979 | ✅ modélisé | `profession_liberale`, `liberal_non_reglemente` |  |
 | Complémentaire des notaires (CPRN), section C (`cprn_complementaire`) | libéral | depuis 1949 | ◐ partiel | `notaire`, `notaire_alsace_moselle` | La section B, par classes, est la fiche cprn_section_b, servie au plancher. La section C est assise sur le revenu de l'année même, plutôt que sur la moyenne des produits des exercices N-4 à N-2 dans la limite de trois fois celle du notariat. Les versions de 1983, 2005 et 2014 de l'article 2 du décret n° 49-578 datent la section C à 4,5 % des produits de l'office, mais rien n'est consolidé avant 1983 ; les statuts d'avant 2014 ne sont pas dans l'index. |
@@ -209,7 +209,7 @@ entreprise ou d'un métier.
 | Prestations complémentaires de vieillesse des chirurgiens-dentistes conventionnés (PCV, ex-ASV) (`asv_chirurgiens_dentistes`) | libéral | depuis 1978 | ◐ partiel | `chirurgien_dentiste_ou_sage_femme` | La série de la lettre clé C, qui fait la cotisation avant 2007 (présumée sur le forfait de 2007) et la valeur du point avant 1995 (sur 200 F de 1995). Le rachat des années de 1946 à 1977, la borne de 420 points jusqu'en 2021, l'arrondi au centième supérieur. Le partage avec l'assurance maladie, lu pour 2025, est présumé à toutes les années. |
 | Prestations complémentaires de vieillesse des sages-femmes conventionnées (PCV, ex-ASV) (`asv_sages_femmes`) | libéral | depuis 1984 | ◐ partiel | `sage_femme` | Le forfait d'avant 2008, une fois et demie le forfait d'accouchement simple (D. 645-2), que le dépôt ne chiffre pas : la fiche présume les 229 € de 2008 projetés en arrière sur les prix. Les forfaits fixes en euros, projetés sur les prix entre deux textes. La valeur de service d'avant le 9 mars 2008, présumée sur 6,10 € de 2008 ; la pension liquidée depuis 2012, que le décret ne revalorise pas. Le rachat des années de 1946 à 1983, six points l'année. Le partage avec l'assurance maladie, lu pour 2025, est présumé à toutes les années. |
 | Prestations complémentaires de vieillesse des directeurs de laboratoire non médecins conventionnés (PCV, ex-ASV) (`asv_directeurs_laboratoire`) | libéral | depuis 1981 | ◐ partiel | `biologiste_liberal` | La série de la lettre-clé KB, qui fait la cotisation et la valeur du point avant 2007 (présumées sur 1,92 € de 2007, interpolée depuis 9,20 F en 1981). La revalorisation du forfait sur le coefficient de L. 161-25 majoré de deux points depuis 2023, et celle de la valeur de service minorée d'un demi-point depuis 2022 : les prix en tiennent lieu. Le coefficient d'anticipation, présumé. L'arrondi au dixième supérieur des points d'ajustement, et l'assiette de l'avant-dernière année. Le partage avec l'assurance maladie, lu pour 2025, est présumé à toutes les années. |
-| Régime de base des avocats (CNBF) (`cnbf`) | libéral | depuis 1948 | ◐ partiel | `avocat` | La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix. |
+| Régime de base des avocats (CNBF) (`cnbf`) | libéral | depuis 1948 | ◐ partiel | `avocat` | La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix. L'avocat salarié n'a pas de statut à lui : son employeur paie 60 % de ses cotisations (D. 652-2, LEGIARTI000038774438), quand le statut d'avocat paie seul, comme un libéral. |
 | Complémentaire des avocats (CNBF) (`cnbf_complementaire`) | libéral | depuis 1979 | ✅ modélisé | `avocat` |  |
 | Assurance volontaire vieillesse des Français de l'étranger | base, privé | depuis 1984 | ↪ portée par un statut | `assure_volontaire_expatrie` | Le statut `assure_volontaire_expatrie`, que la saisie pose sur une période hors de France par sa catégorie (`etranger1_avv` et ses suivants), route le régime général sur le salaire forfaitaire de la catégorie (R. 742-4 : le plafond, ses trois quarts, sa moitié, son quart), par trimestre civil entier, depuis juillet 1966 ; le quart s'applique d'office avant le trimestre des vingt-deux ans depuis 1969 seulement, et le salaire trimestriel s'arrondit à l'euro depuis 2014, comme au barème de la Cnav (fiche assurance_volontaire_categories) ; les trimestres se décomptent comme ceux de l'assurance obligatoire (R. 742-8, R. 351-9). Les fiches posées le 2 décembre 2026 écrivent, versions datées et citées, ce qui reste à porter : le délai et le public des salariés hors de France (assurance_volontaire_salaries_hors_de_france) et des volontaires de solidarité internationale (assurance_volontaire_volontaires_de_solidarite_internationale) ; l'assurance volontaire des non-salariés hors de France (assurance_volontaire_non_salaries_hors_de_france) ; le rachat des périodes salariées et non salariées hors de France (rachat_des_periodes_salariees_hors_de_france, rachat_des_periodes_non_salariees_hors_de_france) ; l'assurance volontaire continuée (assurance_volontaire_continuee) ; celle du parent chargé de famille et son assiette (assurance_volontaire_parent_charge_de_famille, assurance_volontaire_parent_charge_de_famille_assiette) ; celle de la tierce personne et son rachat (assurance_volontaire_tierce_personne, rachat_des_periodes_de_tierce_personne) ; les périodes d'indemnité de soins aux tuberculeux, par l'assurance volontaire, le rachat et la validation gratuite (assurance_volontaire_indemnite_de_soins_aux_tuberculeux, rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux, validation_des_periodes_d_indemnite_de_soins_aux_tuberculeux). Non portés et sans fiche : la superposition aux périodes que la coordination fait compter, la retraite complémentaire individuelle que la CFE propose par contrat, le remboursement du rachat de 2023 à 2025 (loi n° 2023-270, non lue), et le public des apprentis en mobilité hors de l'Union européenne. |
 
@@ -746,18 +746,19 @@ déjà sa fiche, ou une raison écrite de ne pas en avoir. Mais deux de nos fich
 une date de fermeture fausse, et une troisième une phrase fausse. La seconde nomme un
 régime obligatoire que nous n'avions pas : elle est plus bas.
 
-**Le port de Strasbourg ne prend plus de nouveaux depuis 2016** (`port_strasbourg`).
+**Le port de Strasbourg ne prend plus de nouveaux depuis 2015** (`port_strasbourg`).
 Le port écrit que son régime est « en extinction depuis 2016 »
-([projet stratégique 2024-2028, page 10](https://www.strasbourg.port.fr/wp-content/uploads/2018/06/PAS_ProjetStrategique.pdf)).
+([projet stratégique 2024-2028, page 10](https://www.strasbourg.port.fr/wp-content/uploads/2018/06/PAS_ProjetStrategique.pdf)),
+et le dépôt l'avait d'abord daté ainsi ; un document de l'État dit le 1er janvier 2015 (dixième passe, plus bas).
 Le dépôt le disait toujours ouvert, parce que la loi de 2023, qui a fermé cinq régimes,
 ne le nomme pas : le port l'avait fermé avant elle, par une décision à lui, que le
 Journal officiel ne porte pas. L'agent recruté depuis va au régime général et à
 l'Ircantec ; pour l'Ircantec, c'est une déduction, le port étant un établissement public
 administratif. Le régime date de 1873, et non de 1926
 ([Union Retraite](https://www.info-retraite.fr/portail-info/fiches/l-a-retraite-des-salaries-du-port-autonome-de-strasbourg)).
-L'année de la fermeture varie selon qui la donne : 2015 pour
+L'année de la fermeture varie selon qui la donne : 2015 aussi pour
 [un amendement de 2020](https://www.assemblee-nationale.fr/dyn/15/amendements/AMANR5L15PO717460B2623P0D1N018817),
-2005 pour le rapporteur du même projet de loi. La date retenue est celle du port.
+2005 pour le rapporteur du même projet de loi.
 
 **La SEITA a fermé en juillet 1980, et non en 1981** (`seita`). Son régime garde les
 agents « en fonctions à la date de promulgation » de la loi du 2 juillet 1980 (décret
@@ -829,8 +830,9 @@ régime général le 1er janvier 2018 (loi n° 2015-1702, article 30,
 `LEGIARTI000036390401`). Elle donne aux agents de change un régime spécial, qu'ils n'ont
 pas eu : ils étaient à la CAVOM, la caisse des officiers ministériels, et leur retraite de
 base est passée au régime général le 1er janvier 1989 (loi n° 89-18, article 19,
-`LEGIARTI000006756506`). Elle ferme la SEITA en 1985, et le port de Strasbourg en 2015 :
-les textes disent juillet 1980, et le port, 2016. L'Arrco couvre Saint-Pierre-et-Miquelon
+`LEGIARTI000006756506`). Elle ferme la SEITA en 1985 : les textes disent juillet 1980.
+Elle fermait le port de Strasbourg en 2015, et elle avait raison contre nous (dixième
+passe, plus bas). L'Arrco couvre Saint-Pierre-et-Miquelon
 depuis 1988, et non 1995 (arrêté du 21 juin 1988, `JORFTEXT000000498739`).
 
 ## Ce qu'une neuvième passe a trouvé : la liste de Grok
@@ -880,12 +882,73 @@ années d'enseignement (R. 914-138 à R. 914-140 du code de l'éducation,
 reviennent ensuite. Le simulateur ne voyait que les années entières.
 
 **Ce que la liste dit de faux, ou de dépassé.** Elle laisse ouvert le régime du port de
-Strasbourg, fermé depuis 2016. Elle dit facultatif tout le troisième étage, que quatre
+Strasbourg, fermé depuis 2015. Elle dit facultatif tout le troisième étage, que quatre
 régimes imposent (`kerialis`, `carco`, `cpcea_retraite_supplementaire`,
 `ccpma_retraite_supplementaire`). Elle dit « en extinction » les petits régimes
 d'outre-mer, quand la Polynésie et la Nouvelle-Calédonie comptent chacune plus de
 60 000 cotisants. Et elle oublie vingt-quatre régimes en cours, dont les cinq des
 soignants conventionnés, les pilotes maritimes et les notaires d'Alsace-Moselle.
+
+## Ce qu'une dixième passe a trouvé : l'analyse de ChatGPT
+
+Le propriétaire a donné, le 26 décembre 2026, le répertoire des régimes fait par une
+quatrième IA, ChatGPT : quatre-vingt-douze entrées, chacune avec ses sources. Chacune a
+été cherchée dans les fiches : aucune ne nomme un régime que nous n'ayons pas. Mais ses
+sources, que nous n'avions pas toutes lues, contredisaient nos fiches sur plusieurs points.
+Chaque écart a été vérifié dans les textes.
+
+**Le port de Strasbourg a fermé son régime le 1er janvier 2015, et non en 2016**
+(`port_strasbourg`). L'étude d'impact du projet de loi n° 2623
+([24 janvier 2020, page 881](https://www.assemblee-nationale.fr/dyn/15/textes/l15b2623_etude-impact.pdf))
+le dit d'après le statut du personnel : « il n'est plus possible de recruter des agents
+sous ce statut depuis le 1er janvier 2015 ». L'agent recruté en 2015 passe donc au régime
+général et à l'Ircantec.
+
+**La retenue de ses agents était fausse depuis 1930.** La fiche leur prêtait 10,85 %, sans
+source. La même étude (pages 407 et 409) donne 8,69 % en 2018 et 10,58 % en 2025 pour qui
+est entré depuis 1984, et 0,84 % puis 2,73 % pour les autres. Les années d'avant 2018 en
+sont déduites, et la fiche le dit : la retenue des fonctionnaires de 1984 à 2013, celle de
+la SNCF à 0,10 point près de 2014 à 2017, et rien avant 1984.
+
+**L'avocat au Conseil d'État et à la Cour de cassation est à la caisse des avocats**
+(`cnbf`), et non à celle des officiers ministériels (`cavom_complementaire`), où le menu du
+simulateur l'envoyait. La loi le nomme en premier (L. 651-1 du code de la sécurité sociale,
+`LEGIARTI000037062765`), et le décret n° 48-1179 (article 3, `LEGIARTI000006764025`) le
+rangeait déjà avec les avocats des barreaux.
+
+**Deux caisses de libéraux ont aussi des salariés.** L'expert-comptable salarié inscrit à
+l'ordre cotise à la CAVEC, en plus du régime général et de l'Agirc-Arrco (L. 642-4,
+`LEGIARTI000025013715` ; décret n° 53-506, article 2, `LEGIARTI000054168240`). L'avocat
+salarié est à la CNBF, et ne paie que 40 % de ses cotisations (D. 652-2,
+`LEGIARTI000038774438`). Le simulateur ne calcule pas ces deux cas, et les fiches le disent.
+
+**Des élus manquaient aux fiches.** Deux associations de 1959 paient encore les anciens
+conseillers de Paris (`elus_locaux_avant_1992`). Les ministres polynésiens cotisent à la
+caisse des salariés depuis le 1er juin 2024, en plus de leur épargne (`elus_pacifique` ;
+arrêté n° 558 CM du 25 avril 2024). Les élus de Wallis-et-Futuna sont au régime du
+territoire depuis une délibération de 2017 (`wallis_et_futuna`).
+
+**L'Agirc-Arrco peut s'appliquer à Mayotte**, quand la fiche de la caisse mahoraise la
+disait « pas applicable » : une entreprise y adhère par un accord, comme en Polynésie et à
+Wallis-et-Futuna (accord du 17 novembre 2017, article 13, `KALIARTI000036731886`).
+
+**D'autres précisions.** Les fonctionnaires territoriaux et hospitaliers employés moins de
+vingt-huit heures par semaine sont à l'Ircantec. En Nouvelle-Calédonie, les indépendants ne
+cotisent à la CAFAT que s'ils le demandent, après cinq ans d'affiliation. Les Terres
+australes et antarctiques françaises n'ont pas de régime : leur personnel est au régime
+général (L. 311-3, 39°, `LEGIARTI000051284232`). La retraite du combattant s'appelle, depuis
+le 1er juillet 2023, l'allocation de reconnaissance du combattant.
+
+**Une liste officielle de plus** est confrontée aux fiches : les régimes que l'Union
+Retraite dit absents de son groupement
+([24 septembre 2026, page 3](https://www.cor-retraites.fr/sites/default/files/2026-09/2.20260924%20Pr%C3%A9sentation%20Union%20Retraite%20COR.pdf)).
+Tous avaient leur fiche.
+
+**Ce que l'analyse oublie.** Six de nos soixante-huit régimes en cours : les pilotes de port,
+les titulaires des ports de Bordeaux, du Havre et de Marseille, le personnel des Journaux
+officiels, et trois caisses de retraite supplémentaire obligatoire (`kerialis`,
+`cpcea_retraite_supplementaire`, `ccpma_retraite_supplementaire`). Elle en nomme donc
+soixante-deux, quand Grok en nommait quarante-quatre, et nous n'y avons pas trouvé d'erreur.
 
 ## Ce qui a été cherché sans être trouvé
 

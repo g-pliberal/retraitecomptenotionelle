@@ -220,8 +220,9 @@ inventaire:
       Régime de retraite des salariés de Mayotte (Caisse de sécurité sociale de Mayotte)
     famille: base_prive
     population: >-
-      Les salariés et les indépendants de Mayotte, qui ont leur régime propre depuis
-      1987, sans complémentaire obligatoire.
+      Les salariés de Mayotte depuis 1987, ses artisans et ses commerçants depuis 2012,
+      dans un régime à eux. Seules cotisent à la complémentaire Agirc-Arrco les entreprises
+      qui l'ont choisi par un accord.
     creation: 1987
     fermeture: null
     extinction: null
@@ -255,6 +256,19 @@ inventaire:
         \ la sécurité sociale à Mayotte, article 9 (chapitre III : dispositions relatives\
         \ aux travailleurs non salariés, articles 31 et suivants du décret n° 2003-589)",
       id: JORFARTI000026511524}
+    - {reference: "ordonnance n° 2002-411, article 23-5 (les professions libérales aux\
+        \ régimes de la CNAVPL)", id: LEGIARTI000054468925}
+    - {reference: "ordonnance n° 2002-411, article 23-6 (les avocats, salariés ou non,\
+        \ à ceux de la CNBF)", id: LEGIARTI000043983133}
+    - {reference: "ordonnance n° 2002-411, article 23-7 (l'Agirc-Arrco, par un accord\
+        \ à venir)", id: LEGIARTI000025021041}
+    - {reference: "ordonnance n° 2002-411, article 23-8 (l'Ircantec par décret, deux\
+        \ ans au plus après la promulgation de la loi n° 2025-797 du 11 août 2025)",
+      id: LEGIARTI000052092208}
+    - {reference: "accord national interprofessionnel du 17 novembre 2017, article 13\
+        \ (l'Agirc-Arrco « peut être appliqué » aux salariés qui travaillent à Mayotte,\
+        \ par « un accord conclu au niveau de l'entreprise » ; KALIARTI000036731886,\
+        \ hors JORF)", id: null}
     manque: >-
       Le Smig mahorais, qui valide les trimestres (200 puis 150 heures par trimestre),
       n'est une série du dépôt que depuis 2002 : de 1987 à 2001, la validation se fait
@@ -418,8 +432,9 @@ inventaire:
       Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT)
     famille: base_prive
     population: >-
-      Les salariés de Nouvelle-Calédonie, du privé et contractuels publics : la Nouvelle-Calédonie
-      a son propre régime, à la place du régime général.
+      Les salariés du privé et les contractuels publics de Nouvelle-Calédonie, à la
+      place du régime général. Les indépendants n'y cotisent que s'ils le demandent,
+      après cinq ans d'affiliation.
     creation: 1958
     fermeture: null
     extinction: null
@@ -455,6 +470,10 @@ inventaire:
         \ étendu par arrêté n° 1745-T du 25 avril 1995 (JONC n° 7063 du 2 mai 1995),\
         \ avenants des 24 août et 12 décembre 1995 (direction du travail de Nouvelle-Calédonie,\
         \ hors JORF)", id: null}
+    - {reference: "CAFAT, page « Travailleurs indépendants, retraite » (cafat.nc, lue\
+        \ le 26 décembre 2026) : « vous ne cotisez pas à la retraite de manière obligatoire\
+        \ » ; une assurance volontaire à 14 %, ouverte à qui a été affilié à titre obligatoire\
+        \ « pendant 5 années au moins » (hors JORF)", id: null}
     - {reference: "CAFAT, rapport d'activité 2025 : le régime de retraite est en déficit\
         \ chaque année depuis 2018 (hors JORF)", id: null}
     - {reference: "gouvernement de la Nouvelle-Calédonie, page « Retraite » (gouv.nc/retraite,\
@@ -497,8 +516,9 @@ inventaire:
     nom: Retraite des salariés de Wallis-et-Futuna
     famille: base_prive
     population: >-
-      Les salariés du privé et les agents publics déclarés sur le territoire ; les fonctionnaires
-      de l'État n'y cotisent pas.
+      Les salariés du privé et les agents publics déclarés sur le territoire, et ses
+      élus depuis une délibération de 2017 ; les fonctionnaires de l'État n'y cotisent
+      pas.
     creation: 1978
     fermeture: null
     extinction: null
@@ -522,6 +542,13 @@ inventaire:
         \ 1977 » ; CPSWF, page « Informations » : « La Caisse Locale de Retraites existe\
         \ depuis 1er janvier 1978 » (lus le 25 décembre 2026 aux extraits d'un moteur\
         \ de recherche, les deux sites ne répondant pas)", id: null}
+    - {reference: "assemblée territoriale, délibération n° 73/AT/2017 du 28 novembre\
+        \ 2017 portant modification des statuts de la caisse « et assujettissement des\
+        \ élus au régime local de retraite et de prestations sociales », connue par\
+        \ son titre (hors JORF ; https://www.assembleeterritoriale.wf/deliberations/73at2017)\
+        \ ; question écrite n° 4930, JO de l'Assemblée nationale du 24 janvier 2023,\
+        \ p. 578 : « Les élus cotisent à la caisse des prestations sociales du territoire\
+        \ »", id: null}
     - {reference: "décret n° 57-811 du 22 juillet 1957, article 40, 33° : la sécurité\
         \ sociale, délibérée par l'assemblée territoriale", id: LEGIARTI000006387396}
     manque: >-
@@ -774,6 +801,8 @@ inventaire:
     famille: complementaire_prive
     population: >-
       Tous les salariés du privé : c'est leur retraite complémentaire, le deuxième étage.
+      À Mayotte, en Polynésie et à Wallis-et-Futuna, seulement dans les entreprises
+      qui l'ont choisie par un accord.
     creation: 2019
     fermeture: null
     extinction: null
@@ -790,6 +819,14 @@ inventaire:
     textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)",
       id: null}
+    - {reference: "même accord, article 8 (de plein droit en métropole, en Guadeloupe,\
+        \ en Guyane, en Martinique, à La Réunion, à Saint-Martin et à Saint-Barthélemy,\
+        \ et, « selon des conditions particulières », à Saint-Pierre-et-Miquelon et\
+        \ en Nouvelle-Calédonie ; KALIARTI000050371951, hors JORF)", id: null}
+    - {reference: "même accord, article 13 (il « peut être appliqué » en Polynésie française,\
+        \ à Wallis-et-Futuna et à Mayotte, par « un accord conclu au niveau de l'entreprise\
+        \ », sauf accord interprofessionnel ou de branche ; KALIARTI000036731886, hors\
+        \ JORF)", id: null}
     - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire",
       id: LEGIARTI000047452643}
     - {reference: "arrêté du 24 avril 2018 portant extension et élargissement de l'accord",
@@ -904,9 +941,9 @@ inventaire:
       publiques (Ircantec)
     famille: complementaire_prive
     population: >-
-      Les contractuels de l'État, des collectivités et des hôpitaux, les maîtres du
-      privé recrutés depuis 2017, les élus locaux, les praticiens hospitaliers et les
-      médecins des CHU : leur complémentaire.
+      Les contractuels publics, les fonctionnaires locaux et hospitaliers à moins de
+      vingt-huit heures par semaine, les maîtres du privé recrutés depuis 2017, les
+      élus locaux, les médecins des hôpitaux.
     creation: 1971
     fermeture: null
     extinction: null
@@ -2005,14 +2042,19 @@ inventaire:
         \ élus à la CPS » : proposition de loi du pays affiliant les représentants au\
         \ régime de base des salariés, le régime par capitalisation existant étant maintenu\
         \ à titre complémentaire (hors JORF)", id: null}
-    - {reference: "TNTV, « Les membres du gouvernement vont cotiser au régime de retraite\
-        \ », 24 avril 2024 : arrêté du conseil des ministres affiliant les membres du\
-        \ gouvernement au régime de base des salariés de la CPS au 1er juin 2024 (hors\
+    - {reference: "arrêté n° 558 CM du 25 avril 2024 fixant le régime de retraite de\
+        \ base des membres du gouvernement de la Polynésie française, articles 1er,\
+        \ 2, 6 à 8 et 11 à 13 (LexPol, texte 1001722, lu le 26 décembre 2026 ; hors\
         \ JORF)", id: null}
-    - {reference: "Outre-mer La 1ère, « Le gouvernement va cotiser au régime de retraite\
-        \ de la CPS », 30 avril 2024 : « représentants et ministres souscrivent à des\
-        \ régimes de retraite privés », cotisation d'environ 3 % des indemnités ministérielles\
-        \ (hors JORF)", id: null}
+    - {reference: "Chambre territoriale des comptes de Polynésie française, rapport\
+        \ PFR2022005, 4.3.3, « Le régime de retraite des élus de l'assemblée » : un\
+        \ contrat « souscrit auprès d'un assureur privé », « les deux tiers sont payés\
+        \ par la collectivité et un tiers par leurs propres cotisations », environ 87\
+        \ millions de F CFP en 2020 (hors JORF)", id: null}
+    - {reference: "assemblée de la Polynésie française, rapport du 7 décembre 2023 sur\
+        \ son budget de 2024, article 653.3 : 64 730 000 F CFP, versés à « AXA Assurances\
+        \ » « au titre de la retraite par capitalisation des élus » (hors JORF ; https://www.assemblee.pf/travaux/downloadTexte/1623124)",
+      id: null}
     raison_hors_champ: >-
       Régimes fixés par les assemblées elles-mêmes, hors Journal officiel de la République.
       En Polynésie, les représentants ont depuis 1991 un compte individuel de capitalisation,
@@ -2297,8 +2339,8 @@ inventaire:
       Régimes de retraite par rente des élus locaux constitués avant 1992
     famille: special
     population: >-
-      Les anciens conseillers généraux, régionaux et municipaux affiliés aux caisses
-      que leurs collectivités avaient créées avant 1992.
+      Les anciens conseillers généraux, régionaux et municipaux, dont ceux de Paris,
+      affiliés aux caisses que leurs collectivités avaient créées avant 1992.
     creation: null
     fermeture: 1992
     extinction: null
@@ -2314,6 +2356,10 @@ inventaire:
       id: LEGIARTI000006367557}
     - {reference: "même article 32, rédaction de 1995 (les élus en fonctions avant la\
         \ loi peuvent continuer à cotiser à ces organismes)", id: LEGIARTI000006367559}
+    - {reference: "Conseil de Paris, projet de délibération 2025 DDCT 150 : les deux\
+        \ « sociétés de retraite » des anciens conseillers de Paris et leurs subventions\
+        \ (hors JORF ; https://a06-v7.apps.paris.fr/a06/jsp/site/plugins/odjcp/DoDownload.jsp?id_entite=65494&id_type_entite=6)",
+      id: null}
     - {reference: "Caisse des dépôts, page « Conseils généraux » et carte des mandats\
         \ de février 2026 (« Conseils départementaux 13, 23, 30, 47, 74 » ; droits figés\
         \ au 30 mars 1992), hors JORF", id: null}
@@ -2707,10 +2753,10 @@ inventaire:
     nom: Régime de retraite du personnel du port autonome de Strasbourg
     famille: special
     population: >-
-      Les agents du Port autonome de Strasbourg recrutés avant 2016, sous son règlement
+      Les agents du Port autonome de Strasbourg recrutés avant 2015, sous son règlement
       de retraite.
     creation: 1873
-    fermeture: 2016
+    fermeture: 2015
     extinction: null
     succede_a: []
     integre_dans: null
@@ -2723,6 +2769,12 @@ inventaire:
     - {reference: "Union Retraite, « La retraite des salariés du port autonome de Strasbourg\
         \ » : « Date de création : 1873 » (info-retraite.fr, lu le 25 décembre 2026,\
         \ hors JORF)", id: null}
+    - {reference: "étude d'impact du projet de loi n° 2623 instituant un système universel\
+        \ de retraite, 24 janvier 2020, p. 160, 407 à 409, 522, 705, 711 et 881 : le\
+        \ statut ne recrute plus « depuis le 1er janvier 2015 », les taux des agents,\
+        \ l'âge de soixante ans, le minimum de pension, « 138 cotisants » et « 213 pensions\
+        \ » en 2019 (https://www.assemblee-nationale.fr/dyn/15/textes/l15b2623_etude-impact.pdf)",
+      id: null}
     - {reference: "Port autonome de Strasbourg, projet stratégique 2024-2028, p. 10\
         \ : « parmi les régimes spéciaux de retraites (en extinction depuis 2016, mais\
         \ porté exclusivement par le port sur le plan financier) » (hors JORF)", id: null}
@@ -2731,9 +2783,14 @@ inventaire:
       JORF, qui ne portent que le décret constitutif de 1925 (LEGIARTI000021290664),
       l'affiliation au régime local d'Alsace-Moselle (L. 325-1, LEGIARTI000006742525),
       la liste des régimes spéciaux de 2014 (JORFARTI000029964983) et des décrets de
-      compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`. L'acte
-      qui a fermé le régime aux nouveaux recrutés n'est pas lu non plus : le port dit
-      2016, sans le mois. La durée du taux plein est peut-être passée de 37,5 à 40 ans
+      compensation : un seul jeu de règles pour 1930-2026, au niveau `estimee`. L'étude
+      d'impact de 2020 en cite ce que la fiche ne sert pas : le départ à cinquante-huit
+      ans, avec trente-cinq ans de services effectifs, de l'agent titularisé dans le
+      cadre ouvrier avant le 1er janvier 1995 ; un minimum de pension, 1 013,04 € par
+      mois en 2019 pour une carrière complète (règlement, article 8, VI) ; et la retenue
+      presque nulle des agents embauchés avant 1984 (0,84 % en 2018, 2,73 % en 2025),
+      que le modèle compte au taux des autres depuis 1984. Les taux d'avant 2018 sont
+      déduits, non lus. La durée du taux plein est peut-être passée de 37,5 à 40 ans
       : c'est ce que donnerait le rapport de 2024 de son commissaire aux comptes, vu
       seulement dans un extrait de moteur de recherche.
 
@@ -4235,14 +4292,16 @@ inventaire:
     nom: >-
       Complémentaire des experts-comptables et commissaires aux comptes (CAVEC)
     famille: liberal
-    population: Experts-comptables et commissaires aux comptes.
+    population: >-
+      Les experts-comptables et les commissaires aux comptes libéraux, et les experts-comptables
+      salariés inscrits à l'Ordre.
     creation: 1953
     fermeture: null
     extinction: null
     succede_a: []
     integre_dans: null
     gestionnaire: cavec
-    couverture: modelise
+    couverture: partiel
     statuts: [expert_comptable]
     textes:
     - {reference: "statuts du régime complémentaire de la CAVEC (arrêtés d'approbation)",
@@ -4252,13 +4311,26 @@ inventaire:
       id: JORFARTI000018197778}
     - {reference: "arrêté du 4 juillet 2025, article 20 des statuts (majoration de 10\
         \ % pour trois enfants)", id: JORFARTI000051849616}
+    - {reference: "code de la sécurité sociale, L. 642-4 : l'expert-comptable inscrit\
+        \ à l'ordre y cotise « même en cas d'affiliation au régime général »", id: LEGIARTI000025013715}
+    - {reference: "décret n° 53-506 du 21 mai 1953, article 2 : « Les experts-comptables\
+        \ salariés inscrits à l'ordre des experts-comptables sont tenus de cotiser en\
+        \ classe C », depuis 2008", id: LEGIARTI000054168240}
+    manque: >-
+      L'expert-comptable salarié inscrit à l'ordre n'a pas de statut. En plus du régime
+      général et de l'Agirc-Arrco, il cotise ici en classe C, ou en classe D s'il le
+      choisit avec son employeur, quel que soit son salaire, depuis 2008. La classe
+      C donne 284 points par an jusqu'en 2025, 334 depuis 2026 pour 5 554 €, dont 60
+      % à la charge de l'employeur. Chaque année y vaut 393 €, puis 463 €, de pension
+      par an au point de 2026 (1,3850 €). Ce que les salariés payaient avant 2008 n'a
+      pas été lu.
 
   - code: cavom_complementaire
     nom: Complémentaire des officiers ministériels (CAVOM)
     famille: liberal
     population: >-
       Commissaires de justice, greffiers des tribunaux de commerce, administrateurs
-      et mandataires judiciaires, avocats aux Conseils.
+      et mandataires judiciaires, commissaires-priseurs de ventes volontaires.
     creation: 1979
     fermeture: null
     extinction: null
@@ -4619,7 +4691,9 @@ inventaire:
   - code: cnbf
     nom: Régime de base des avocats (CNBF)
     famille: liberal
-    population: Les avocats, base et complémentaire.
+    population: >-
+      Les avocats, libéraux et salariés, ceux du Conseil d'État et de la Cour de cassation
+      compris : leur base et leur complémentaire.
     creation: 1948
     fermeture: null
     extinction: null
@@ -4643,13 +4717,16 @@ inventaire:
     - {reference: 'code de la sécurité sociale, L. 653-2 : la pension de base', id: LEGIARTI000053280412}
     manque: >-
       La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème
-      depuis 2016 ; avant, celles de 2016 ramenées par les prix.
+      depuis 2016 ; avant, celles de 2016 ramenées par les prix. L'avocat salarié n'a
+      pas de statut à lui : son employeur paie 60 % de ses cotisations (D. 652-2, LEGIARTI000038774438),
+      quand le statut d'avocat paie seul, comme un libéral.
 
   - code: cnbf_complementaire
     nom: Complémentaire des avocats (CNBF)
     famille: liberal
     population: >-
-      Tous les avocats, en plus de leur retraite de base, à la même caisse.
+      Tous les avocats, libéraux et salariés, en plus de leur retraite de base, à la
+      même caisse.
     creation: 1979
     fermeture: null
     extinction: null

@@ -12,7 +12,8 @@ succede_a: [agirc, arrco]
 integre_dans: null
 population: >-
   Tous les salariés du privé : c'est leur retraite complémentaire, le deuxième
-  étage.
+  étage. À Mayotte, en Polynésie et à Wallis-et-Futuna, seulement dans les
+  entreprises qui l'ont choisie par un accord.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
@@ -30,6 +31,8 @@ inventaire:
             salarie_regime_professionnel_integre]
   textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)", id: null}
+    - {reference: "même accord, article 8 (de plein droit en métropole, en Guadeloupe, en Guyane, en Martinique, à La Réunion, à Saint-Martin et à Saint-Barthélemy, et, « selon des conditions particulières », à Saint-Pierre-et-Miquelon et en Nouvelle-Calédonie ; KALIARTI000050371951, hors JORF)", id: null}
+    - {reference: "même accord, article 13 (il « peut être appliqué » en Polynésie française, à Wallis-et-Futuna et à Mayotte, par « un accord conclu au niveau de l'entreprise », sauf accord interprofessionnel ou de branche ; KALIARTI000036731886, hors JORF)", id: null}
     - {reference: "code de la sécurité sociale, L. 921-1 : l'affiliation obligatoire", id: LEGIARTI000047452643, fiche: true}
     - {reference: "arrêté du 24 avril 2018 portant extension et élargissement de l'accord", id: JORFTEXT000036847920, fiche: "arrêté du 24 avril 2018 portant extension de l'accord national interprofessionnel du 17 novembre 2017, qui fonde le régime unifié"}
     - {reference: "avenant n° 17 du 22 novembre 2023, arrêté d'extension du 15 avril 2024", id: JORFTEXT000049424935}
