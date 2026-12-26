@@ -1,21 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: f3d43d5958c237c54724bc6afc852da70c7a2428
-date: 2026-12-26T19:08:26Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51992321629
+sources: 766d859d0cd3cada5fdba65e57957ce88abb0a4a
+date: 2026-12-26T19:12:34Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51993025824
 presomptions: vert
 durees:
-  fabrique: 675
-  suite: 395
-  tranche_1: 374
-  tranche_2: 207
-  tranche_3: 180
-  tranche_4: 395
-  tranche_5: 242
-  tranche_6: 219
-  tranche_7: 299
-  tranche_8: 352
-  garde: 326
+  fabrique: 574
+  suite: 405
+  tranche_1: 405
+  tranche_2: 219
+  tranche_3: 243
+  tranche_4: 294
+  tranche_5: 243
+  tranche_6: 248
+  tranche_7: 266
+  tranche_8: 288
+  garde: 390
 bouge:
-  temoins: 1 sur 1033
+  temoins: 3 sur 1033
+  plus_grand_ecart: "statut_agent_ieg_1955, scénario 1 : 38 906 € → 37 285 € par an (−4,17 %)"
