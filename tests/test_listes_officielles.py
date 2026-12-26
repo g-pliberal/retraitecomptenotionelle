@@ -425,6 +425,20 @@ def test_l_avocat_aux_conseils_est_a_la_caisse_des_avocats(fiches):
     assert "Conseil d'État" in fiches["cnbf"]["pour"]
 
 
+def test_le_clerc_d_alsace_moselle_a_sa_base_au_regime_general(fiches, notes):
+    """Décret n° 90-1215, article 124 (LEGIARTI000019375494) : dans le Haut-Rhin, le
+    Bas-Rhin et la Moselle, la caisse des notaires vient « en complément du régime général
+    de sécurité sociale ». Son complément est « la différence » depuis 2008 (article 130),
+    et avait avant cela sa formule, 0,667 % par année sous le plafond. La fiche rangeait
+    ces clercs avec les autres sans le dire."""
+    assert "Alsace-Moselle" in fiches["crpcen"]["pour"]
+    assert "Alsace-Moselle" in fiches["crpcen"]["simulateur"]
+    inventaire = notes["crpcen"]["inventaire"]
+    assert {"LEGIARTI000019375494", "LEGIARTI000019375503", "JORFTEXT000000502181"} <= {
+        texte["id"] for texte in inventaire["textes"]}
+    assert "0,667 %" in " ".join(inventaire["manque"].split())
+
+
 def test_l_ircantec_compte_les_fonctionnaires_a_temps_tres_partiel(fiches):
     """Annexe « Pensions » du projet de budget de 2027, tableau 4, p. 26 : les titulaires
     territoriaux et hospitaliers « à temps non complet » de moins de vingt-huit heures par

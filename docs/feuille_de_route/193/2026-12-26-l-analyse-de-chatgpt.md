@@ -22,6 +22,9 @@ officiels, et trois caisses de retraite supplémentaire obligatoire (Kerialis, C
 - *Les élus* : les deux associations des anciens conseillers de Paris, les ministres polynésiens
   passés à la caisse des salariés en juin 2024, les élus de Wallis-et-Futuna.
 - *L'Agirc-Arrco à Mayotte* : possible par un accord d'entreprise, et non « pas applicable ».
+- *Les clercs de notaire d'Alsace-Moselle* ont aussi le régime général, que la CRPCEN complète
+  (décret n° 90-1215, articles 124 et 130). La fiche et sa ligne « simulateur » le disent. Le
+  total est celui des autres départements depuis juillet 1951, sauf de 1991 à août 2008.
 
 **Ce qui bouge dans le simulateur.** Pensions brutes par an, l'année du départ, à 64 ans :
 
@@ -66,8 +69,11 @@ par ces marches, et préciser six citations.
   la fiche de paie et le scénario 2, si. À faire après le chantier du service national dans les
   régimes spéciaux, qui touche les mêmes fiches.
 - Un statut pour l'expert-comptable salarié, l'avocat salarié et l'officier ministériel salarié.
-- Les clercs de notaire d'Alsace-Moselle : la CRPCEN leur verse une complémentaire, le régime
-  général leur base (décret n° 90-1215, articles 124 à 135).
+- Les clercs d'Alsace-Moselle partis de 1991 à août 2008 : leur complément avait sa formule
+  (décret n° 90-1215, articles 130 à 132, versions de 1990). Il faudrait demander le département.
+- La clerc partie à cinquante-cinq ans entre février 1977 et juillet 1978 a droit à des
+  soixantièmes, et non à des cinquantièmes. Le décret n° 78-780, qui les abroge, est lu (JO du
+  26 juillet 1978), mais le moteur ne porte qu'un âge avant 2008, et ne la distingue pas.
 
 Le détail et les sources : `docs/regimes.md`, « l'analyse de ChatGPT ». Tests :
 `tests/test_port_de_strasbourg.py`, `tests/test_listes_officielles.py`,

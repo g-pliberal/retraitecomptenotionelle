@@ -14,11 +14,16 @@ fermeture: 2023
 extinction: null
 succede_a: []
 integre_dans: null
-population: Les salariés des études de notaire embauchés avant septembre 2023.
+population: >-
+  Les salariés des études de notaire embauchés avant septembre 2023. En
+  Alsace-Moselle, ils ont aussi le régime général, et la caisse ne verse qu'un
+  complément.
 notes: >-
   Clercs et employés de notaires recrutés avant le 1er septembre 2023 (loi n°
   2023-270, art. 1er III, JORFARTI000047445082) ; les recrutés depuis relèvent
-  du régime général et de l'Agirc-Arrco pour la vieillesse.
+  du régime général et de l'Agirc-Arrco pour la vieillesse. Dans le Haut-Rhin, le
+  Bas-Rhin et la Moselle, le régime général les affilie pour tous les risques, et la
+  caisse complète sa pension (décret n° 90-1215, art. 124, LEGIARTI000019375494).
 hors_repartition: false
 inventaire:
   section: speciaux
@@ -33,6 +38,10 @@ inventaire:
     - {reference: "décret n° 90-1215 du 20 décembre 1990, article 89 (salaire des dix meilleures années, écrêté de trois à sept plafonds)", id: LEGIARTI000019375465}
     - {reference: "décret n° 90-1215 du 20 décembre 1990, article 96 (coefficients de revalorisation du régime général)", id: LEGIARTI000006775261}
     - {reference: "loi du 12 juillet 1937 instituant la caisse, et décret n° 90-1215 du 20 décembre 1990 portant son application", id: JORFTEXT000000717193, fiche: true}
+    - {reference: "décret n° 51-722 du 8 juin 1951 (Haut-Rhin, Bas-Rhin et Moselle : la caisse sert le total et touche la pension du régime général ; lu au JO du 9 juin 1951)", id: JORFTEXT000000502181}
+    - {reference: "décret n° 90-1215 du 20 décembre 1990, article 124 (Haut-Rhin, Bas-Rhin et Moselle : la caisse vient en complément du régime général)", id: LEGIARTI000019375494}
+    - {reference: "décret n° 90-1215 du 20 décembre 1990, article 130, version de 1990 (le complément : 0,667 % par année sous le plafond, 2 % au-dessus)", id: LEGIARTI000006775304}
+    - {reference: "décret n° 90-1215 du 20 décembre 1990, article 130, version de 2008 (le complément : la différence avec la pension du régime général)", id: LEGIARTI000019375503}
     - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er III (fermeture aux clercs et employés recrutés à compter du 1er septembre 2023)", id: JORFARTI000047445082, fiche: "loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023"}
   manque: >-
     Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée
@@ -59,8 +68,17 @@ inventaire:
     pensions déjà servies (article 48) ; la liquidation anticipée de 1939,
     réduite au tarif de la rente (article 26). Le décret n° 77-44 garde à
     l'assurée partie à cinquante-cinq ans avec vingt-cinq années les
-    soixantièmes jusqu'à 70 %, jusqu'à ce que le décret n° 78-780 (non lu)
-    l'abroge : le modèle lui sert les cinquantièmes dès 1977.
+    soixantièmes jusqu'à 70 %, jusqu'à ce que le décret n° 78-780 l'abroge
+    (article 1er, JO du 26 juillet 1978) : le modèle lui sert les cinquantièmes
+    dès 1977. En Alsace-Moselle, la pension que le modèle calcule réunit celle
+    du régime général et le complément de la caisse. Le total est celui des
+    autres départements de juillet 1951 à 1990, où la caisse servait tout et
+    touchait la pension du régime général (décret n° 51-722, article 7), et
+    depuis le 24 août 2008, où elle verse la différence (décret n° 90-1215,
+    article 130). Entre les deux, le complément avait sa formule, que le modèle
+    ne sert pas : 0,667 % du salaire moyen par année sous le plafond, 2 %
+    au-dessus. Le modèle compte aussi en entier les services d'avant juillet
+    1951, que le décret n° 51-722 prend à 95 % (article 5).
 # LE SALAIRE DE RÉFÉRENCE, lu le 5 octobre 2026 dans l'index LEGI (action 89)
 # — décret n° 90-1215, article 89, versions de 1990 (LEGIARTI000006775253)
 # et de 2008 (LEGIARTI000019375465) : « le salaire annuel moyen
@@ -1206,7 +1224,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "196384c0dd6d"}
+  relue: {le: 2026-12-26, regle: "357c353f2a7a"}
   ident: crpcen
   rang: 300
   famille: special
@@ -1221,6 +1239,8 @@ caisse:
   simulateur: >-
     Avant 2008, tout le monde y part dès 55 ans, quand le texte le réservait aux
     femmes ayant cotisé vingt-cinq ans. La cotisation d'avant 1984 est estimée.
+    En Alsace-Moselle, la pension affichée réunit celle du régime général et le
+    complément de la caisse.
   # 60 378 cotisants en 2023, 71 544 en 2024, dans un régime fermé : la courbe
   # du COR ne se comprend pas, la fiche n'en montre pas.
   chiffres: {suivi: cor, tete: [CCSS, DREES], reserves: [crpcen], courbe_du_cor: false}
