@@ -1,25 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 006fcfb605ca35f892eb6515a44bbaa3029687a7
-date: 2026-12-26T22:00:23Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52012738119
+sources: e1d9c518651cad5e2d3102d36330940c92227377
+date: 2026-12-26T22:15:25Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52014523554
 echecs:
-  - "FAILED tests/test_cout.py::test_la_garantie_degressive_coute_ce_que_son_etude_en_disait - assert 8.865245355443417 == 8.8 ± 0.05"
-  - "FAILED tests/test_cout.py::test_l_ecart_au_cor_groupe_par_groupe - AssertionError: ('depense_part_pib', 'regimes_speciaux') : -6.2% du COR à l'horizon, cliquet 5%"
+  - "FAILED tests/test_ecrans.py::test_aucune_page_ne_se_decale_en_se_chargeant - AssertionError: 1 chargements décalent :"
 presomptions: vert
 durees:
-  fabrique: 567
-  suite: 449
-  tranche_1: 345
-  tranche_2: 263
-  tranche_3: 284
-  tranche_4: 376
-  tranche_5: 282
-  tranche_6: 449
-  tranche_7: 350
-  tranche_8: 316
-  garde: 304
+  fabrique: 583
+  suite: 376
+  tranche_1: 336
+  tranche_2: 213
+  tranche_3: 223
+  tranche_4: 259
+  tranche_5: 374
+  tranche_6: 265
+  tranche_7: 376
+  tranche_8: 236
+  garde: 319
 bouge:
   temoins: 13 sur 1035
   plus_grand_ecart: "ieg_depart_a_l_ouverture, scénario 1 : 23 533 € → 27 569 € par an (+17,15 %)"

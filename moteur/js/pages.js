@@ -18903,11 +18903,11 @@ export const MESURES_BLOCAGES = {
   // 18 % à 2,2 points.
   solde_moyen_proposition: 0.3,
   solde_moyen_actuel: -1.1,
-  dette_2070_proposition: -12,
+  dette_2070_proposition: -13,
   dette_2070_actuel: 66,
   coefficient_minimum: 0.97,
   decennie_coefficient_minimum: 2020,
-  coefficient_2070: 1.21,
+  coefficient_2070: 1.22,
   // donnees/tva.py : ce que la TVA à taux unique rapporte de plus que les
   // quatre taux d'aujourd'hui, en points de PIB ; zéro, la TVA n'étant pas
   // réformée.
