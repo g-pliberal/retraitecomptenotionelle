@@ -18,6 +18,12 @@ d'elle-même. Le financement est celui de 2023 et les courbes courent jusqu'en
 les ventile par caisse ; les réserves, celles de fin 2025 (rapport du COR de
 juin 2026, tableau 2.3) ; le point, celui de 2026.
 
+LA PENSION MOYENNE a toutes les années que publie l'enquête de la DREES, de
+2004 à 2024 au plus (``pensions_moyennes.csv``, demandé par le propriétaire le
+26 décembre 2026) : en euros de chaque année, et en euros de la dernière, par
+l'indice des prix de décembre, comme la DREES le fait. Quand une série change
+de retraités, ou en compte deux sortes, la fiche en a deux, que rien ne relie.
+
 LES POSTES DU FINANCEMENT, regroupés en six pour un lecteur : les cotisations ;
 les impôts et taxes affectés ; l'État, qu'il verse comme employeur
 (contribution d'équilibre) ou comme garant (subvention) ; les autres caisses,
@@ -61,6 +67,16 @@ POSTES = {
     "besoin_de_financement": "non_finance",
 }
 
+
+#: Les fiches dont la pension moyenne se lit en deux séries, qui ne comptent
+#: pas les mêmes retraités : qui elles comptent, leur caisse à l'enquête de la
+#: DREES, leurs années. Les autres n'ont que la leur.
+PENSIONS_EN_DEUX_SERIES = {
+    "cnav": (("salaries", "cnav", range(0, 2019)),
+             ("avec_independants", "cnav", range(2019, 9999))),
+    "fpe": (("civils", "fonction_publique_etat_civile", range(0, 9999)),
+            ("militaires", "fonction_publique_etat_militaire", range(0, 9999))),
+}
 
 #: Qui suit une caisse : la publication où sa fiche lit ses effectifs.
 SUIVIS = ("cor", "cnavpl", "ccss", "caisse", "drees")
@@ -325,6 +341,45 @@ def _point(chemin: Path) -> dict[str, dict[str, float]]:
     return point
 
 
+def _pensions(racine: Path) -> tuple[dict[str, dict[int, float]], dict[int, float]]:
+    """La pension moyenne de chaque caisse, par année, et les prix de décembre."""
+    pensions: dict[str, dict[int, float]] = {}
+    for ligne in _lignes(racine / "reference" / "regimes" / "pensions_moyennes.csv"):
+        pensions.setdefault(ligne["caisse"], {})[int(ligne["annee"])] = float(ligne["pension"])
+    return pensions, {int(ligne["annee"]): float(ligne["indice"])
+                      for ligne in _lignes(racine / "reference" / "macro" / "ipc_decembre.csv")}
+
+
+def _pension_moyenne(caisse: Caisse, pensions: dict[str, dict[int, float]],
+                     prix: dict[int, float]) -> dict | None:
+    """Ce que la caisse verse en moyenne à un retraité, fin de chaque année, en
+    euros de l'année et de la dernière que la DREES publie ; ``None``, elle ne
+    la publie pas. ``tous_regimes`` est la pension moyenne d'un retraité, tous
+    régimes réunis, cette dernière année."""
+    euros_de = max(pensions["tous_regimes"])
+    series = {
+        qui: {a: v for a, v in pensions.get(code, {}).items() if a in annees}
+        for qui, code, annees in PENSIONS_EN_DEUX_SERIES.get(
+            caisse.ident, (("", caisse.drees or caisse.code, range(0, 9999)),))}
+    lues = sorted({annee for serie in series.values() for annee in serie})
+    if not lues:
+        return None
+    annees = list(range(lues[0], lues[-1] + 1))
+    return {
+        "annees": annees,
+        "euros_de": euros_de,
+        "tous_regimes": pensions["tous_regimes"][euros_de],
+        "series": [{
+            "qui": qui,
+            "courants": [serie.get(a) for a in annees],
+            # Au centime : la page les écrit à l'euro, et un dixième arrondi
+            # deux fois faisait 544 € des 544,54 de l'Agirc-Arrco de 2018.
+            "constants": [None if a not in serie
+                          else round(serie[a] * prix[euros_de] / prix[a], 2) for a in annees],
+        } for qui, serie in series.items()],
+    }
+
+
 def _sous_plafond(racine: Path) -> dict[str, float]:
     """Ce que verse à l'Agirc-Arrco un salaire sous le plafond de la Sécurité
     sociale, salarié et employeur ensemble, et ce qui en achète des points. Le
@@ -345,8 +400,9 @@ def lire(racine: Path) -> dict[str, dict]:
     """Chaque caisse de la page : ses effectifs, son financement regroupé,
     ses effectifs d'année en année (``demographie``), ses dépenses et ses
     ressources d'année en année (``comptes``), ses réserves
-    (``None`` si le COR ne lui en compte pas) et son point
-    (``None`` si le site ne le chiffre pas)."""
+    (``None`` si le COR ne lui en compte pas), son point
+    (``None`` si le site ne le chiffre pas) et sa pension moyenne
+    (``None`` si la DREES ne la publie pas)."""
     regimes = racine / "reference" / "regimes"
 
     financement: dict[str, dict[str, float]] = {}
@@ -369,6 +425,7 @@ def lire(racine: Path) -> dict[str, dict]:
     observes = _observes(regimes, series_cotisants, series_retraites)
     reserves_par_annee = _reserves_par_annee(regimes)
     comptes = _comptes(regimes / "comptes_regimes.csv")
+    pensions, prix = _pensions(racine)
 
     caisses: dict[str, dict] = {}
     for caisse in caisses_de_la_page(racine):
@@ -401,6 +458,7 @@ def lire(racine: Path) -> dict[str, dict]:
                 "point": point,
                 "source": "COR",
             }
+        fiche["pension_moyenne"] = _pension_moyenne(caisse, pensions, prix)
         caisses[caisse.ident] = fiche
     return caisses
 

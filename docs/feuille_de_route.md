@@ -8486,18 +8486,18 @@ d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les effectifs de la
 Caisse des dépôts, sites rouverts le 28 décembre ; la décote des artisans
 d'avant juin 2009, leur réversion ; l'âge, la décote et la surcote des IEG ;
 les taux de cotisation de 2027, dès parution ; le chômage des maîtres du privé
-aux complémentaires, après 1994 ; la réforme calédonienne ; les séries des
-fiches à une seule année ; la pension moyenne ; les règlements du port de
-Strasbourg et des sénateurs, un relevé de points d'un notaire
-d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux règles de la
-CNRACL ; relire à leur source les listes de la Cnav.
+aux complémentaires, après 1994 ; la réforme calédonienne ; les fiches à une
+seule année ; les pensions moyennes que la DREES n'a pas ; les règlements du
+port de Strasbourg et des sénateurs, les points d'un notaire d'Alsace-Moselle ;
+l'appel des artisans d'avant 1973 ; deux règles de la CNRACL ; relire à leur
+source les listes de la Cnav.
 Notes récentes :
+`193/2026-12-26-les-pensions-moyennes.md`,
 `193/2026-12-26-les-services-actifs-des-electriciens.md`,
 `193/2026-12-26-les-noms-en-doute.md`,
 `193/2026-12-26-les-listes-de-la-cnav.md`,
 `193/2026-12-26-les-effectifs-du-second-classeur.md`,
-`193/2026-12-26-les-deux-analyses-de-claude.md`,
-`193/2026-12-26-l-allocation-des-liberaux.md`.
+`193/2026-12-26-les-deux-analyses-de-claude.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur
@@ -8556,3 +8556,30 @@ E. la preuve régime par régime : pour chaque caisse, la lecture tracée et une
    grille indépendante, dans l'ordre de la relecture en cours ;
 F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
    une fois par an.
+
+### 197. Le coût réglé sur chaque année, et non sur une seule — `en cours`
+
+**Reprise, au 26 décembre 2026.** Le calcul du coût donne à chaque groupe de
+régimes le poids que lui donne le COR en 2025, puis garde ce réglage de 1990 à
+2070. Un essai l'a refait chaque année : le passé se retrouve mieux, l'écart de
+la pire année tombant de 9,7 à 5,4 % ; les prévisions de la proposition ne
+bougent presque pas. Rien n'est encore dans le modèle. Reste à l'écrire dans
+`_poids_par_groupe` (`cout.py`), le test d'abord, dès que seront finies les deux
+corrections qui déplacent les mêmes résultats : le service national des
+fonctionnaires et la surcote de cinq régimes spéciaux. Lire
+`197/2026-12-26-l-essai-annee-par-annee.md`, qui donne la méthode, les mesures et
+les séries à employer.
+
+**D'où elle vient.** Le 26 décembre 2026, le propriétaire : « j'ai l'impression
+qu'on s'accroche un peu trop aux données d'une année précise alors qu'il
+faudrait les chiffres pour toutes les années. Ça permettrait d'avoir des
+chiffres beaucoup plus précis concernant les estimations macros et les
+prévisions futures. »
+
+**Les étapes :**
+
+1. la pension moyenne de chaque régime, avec toutes ses années, aux données et
+   sur les fiches (action 193, faite le 26 décembre) ;
+2. le poids de chaque groupe de régimes réglé sur chaque année, de 2010 à 2070,
+   et les garde-fous du passé resserrés ;
+3. les autres chiffres qui ne tiennent qu'à une année, un par un.

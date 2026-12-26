@@ -130,6 +130,27 @@ ont les deux. De même, additionner les régimes compte des pensions, non des
 personnes : un retraité en touche souvent plusieurs. Seule la DREES publie un
 nombre de personnes tous régimes confondus.
 
+## Comparer des pensions moyennes
+
+**La pension moyenne d'un régime** est ce qu'il verse, en moyenne, à chacun de
+ses retraités de droit direct le 31 décembre : brute, minimum de pension
+compris, sans la réversion ni la majoration pour trois enfants. C'est celle que
+la DREES publie sous le nom d'« avantage principal de droit direct », et la
+seule que montre une fiche ; Mayotte fait exception, et sa fiche le dit.
+
+- **Ce n'est pas la retraite d'une personne.** Un retraité touche souvent
+  plusieurs pensions : fin 2024, <!--chiffre:cellule(data/reference/regimes/pensions_moyennes.csv:pension?annee=2024&caisse=cnav)-->777<!--/--> € de la Cnav,
+  mais <!--chiffre:cellule(data/reference/regimes/pensions_moyennes.csv:pension?annee=2024&caisse=tous_regimes)-->1 647<!--/--> € tous
+  régimes réunis. La fiche écrit les deux.
+- **Elle ne dit pas quel régime est généreux.** Une carrière courte dans un
+  régime n'y laisse qu'une petite pension, et un étage n'est qu'une part de la
+  retraite.
+- **Deux années se comparent prix déduits**, par l'indice des prix de décembre,
+  comme le fait la DREES. En euros de chaque année, presque toute pension monte.
+- **Un autre montant du même régime** compte souvent autre chose : la pension
+  avec ses majorations, celle des seuls nouveaux retraités, celle d'une carrière
+  complète. Il ne prolonge pas la série.
+
 ## Trois règles pour diviser
 
 1. **Une seule source par terme, et la même année.** Les cotisants viennent des
@@ -171,6 +192,8 @@ La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
 | cotisants d'un régime de base | Comptes de la Sécurité sociale, chaque octobre | `data/reference/regimes/effectifs_ccss.csv` |
 | retraités d'un régime | DREES, enquête annuelle auprès des caisses, chaque printemps | `data/reference/regimes/effectifs_retraites.csv` |
 | veuves et veufs qui n'ont que la réversion | la même enquête de la DREES | `data/reference/regimes/effectifs_reversions.csv` |
+| pension moyenne d'un régime, chaque année | la même enquête de la DREES, de 2004 à 2024 selon la caisse | `data/reference/regimes/pensions_moyennes.csv` |
+| prix entre deux 31 décembre | INSEE, indice mensuel des prix à la consommation | `data/reference/macro/ipc_decembre.csv` |
 | ce que ni l'une ni l'autre ne compte | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |
 | projections par régime | COR, compléments au rapport annuel | `data/reference/regimes/cotisants.csv`, `data/reference/regimes/retraites_projetes.csv` |
 | liste officielle des régimes de base | annexe 1 du PLFSS, chaque octobre | `data/reference/regimes/_listes_officielles.yaml` |
@@ -181,7 +204,7 @@ vient le chiffre, et on prend la plus récente. Une mise à jour par an suffit,
 fin novembre, quand toutes ont paru : `effectifs_ccss.csv` et
 `effectifs_caisses_propres.csv` se complètent à la main, une ligne par régime
 et par année ; `scripts/fetch/drees_eacr.py`, puis
-`scripts/verifier_donnees.py`, refont les deux fichiers de la DREES. La tête
+`scripts/verifier_donnees.py`, refont les trois fichiers de la DREES. La tête
 des fiches suit d'elle-même la dernière année que les deux sources ont en
 commun. Une année en retard ne bloque rien : les tests en avertissent.
 
@@ -220,9 +243,10 @@ démographique ou financier.
 |---|---|---|
 | 1er janvier 1973 | artisans et commerçants alignés sur le régime général | les périodes d'avant restent en points |
 | 1er janvier 2013 | les deux complémentaires des indépendants fusionnent (RCI) | les séries d'avant s'additionnent |
-| 1er juillet 2017 | une seule pension pour les régimes alignés, pour les assurés nés depuis 1953 | moins de nouvelles pensions à compter |
+| 1er juillet 2017 | une seule pension pour les régimes alignés, pour les assurés nés depuis 1953 | moins de nouvelles pensions à compter, et de plus fortes à la MSA salariés |
 | 1er janvier 2019 | l'Agirc et l'Arrco fusionnent | un cadre comptait dans les deux |
-| 1er janvier 2020 | les indépendants entrent au régime général ; la SNCF ferme aux nouveaux | la Cnav change de code à la DREES |
+| 1er janvier 2020 | les indépendants entrent au régime général ; la SNCF ferme aux nouveaux | la Cnav change de code à la DREES, qui lui compte les indépendants dès 2019 |
+| 1er novembre 2021 | la garantie de pension des chefs d'exploitation agricole est relevée, déjà retraités compris | la pension moyenne de leur complémentaire monte de moitié en un an |
 | 1er janvier 2023 | les points des entrepreneurs du bâtiment, régime fermé en 1998, deviennent des points du RCI | quelques milliers de retraités de plus au RCI |
 | 1er septembre 2023 | ferment aux nouveaux : RATP, industries électriques et gazières, clercs de notaires, Banque de France, CESE | les nouveaux cotisent au régime général et à une complémentaire |
 | 1er janvier 2025 | la Cnav équilibre les régimes de la SNCF, de la RATP, des mines et de l'ex-SEITA, et l'État la rembourse | la subvention de l'État à ces régimes tombe à zéro |

@@ -1,0 +1,55 @@
+# Indice des prix à la consommation du mois de décembre, France
+# source_id: insee_bdm_ipc_mensuel
+# unite: indice, base 100 en 2015, ensemble des ménages, tabac compris
+# fiabilite:
+#   certifiee : mois de décembre de la série mensuelle de l'INSEE,
+#             recontrôlés par scripts/verifier_donnees.py.
+#
+# À QUOI CETTE SÉRIE SERT, ET CE QU'ELLE N'EST PAS
+# -------------------------------------------------
+# À mettre en euros d'une seule année les pensions moyennes du
+# 31 décembre (`regimes/pensions_moyennes.csv`), comme la DREES le
+# fait au panorama des retraités, « en glissement annuel au
+# 31 décembre ». Le modèle, lui, déflate par la moyenne de l'année
+# (`ipc_annuel.csv`) : de 2022 à 2024, les prix montent de 5,1 % d'un
+# décembre à l'autre, et de 7,0 % d'une moyenne annuelle à l'autre.
+#
+# Ne pas modifier ces valeurs à la main : elles seraient écrasées
+# au prochain scripts/verifier_donnees.py --appliquer.
+annee,indice,fiabilite
+1990,68.26,certifiee
+1991,70.32,certifiee
+1992,71.66,certifiee
+1993,73.17,certifiee
+1994,74.33,certifiee
+1995,75.88,certifiee
+1996,77.14,certifiee
+1997,78.02,certifiee
+1998,78.19,certifiee
+1999,79.17,certifiee
+2000,80.47,certifiee
+2001,81.56,certifiee
+2002,83.41,certifiee
+2003,85.23,certifiee
+2004,87.00,certifiee
+2005,88.39,certifiee
+2006,89.71,certifiee
+2007,92.03,certifiee
+2008,92.95,certifiee
+2009,93.80,certifiee
+2010,95.45,certifiee
+2011,97.80,certifiee
+2012,99.10,certifiee
+2013,99.80,certifiee
+2014,99.86,certifiee
+2015,100.04,certifiee
+2016,100.65,certifiee
+2017,101.85,certifiee
+2018,103.47,certifiee
+2019,104.98,certifiee
+2020,104.96,certifiee
+2021,107.85,certifiee
+2022,114.16,certifiee
+2023,118.39,certifiee
+2024,119.95,certifiee
+2025,120.90,certifiee

@@ -243,6 +243,12 @@ def source_inflation() -> dict[tuple, float]:
     return {(str(a),): v for a, v in sorted(chainee.items())}
 
 
+def source_prix_de_decembre() -> dict[tuple, float]:
+    """L'indice des prix de chaque mois de décembre, base 100 en 2015."""
+    return {(mois[:4],): indice for mois, indice in _observations("ipc_mensuel").items()
+            if mois.endswith("-12")}
+
+
 def source_salaire_moyen() -> dict[tuple, float]:
     """Variation nominale du salaire moyen par tête.
 
@@ -2543,6 +2549,7 @@ CAISSES_EACR: tuple[tuple[str, str], ...] = (
     ("0015", "cnav"),
     ("0012", "fonction_publique_etat_civile"),
     ("0013", "fonction_publique_etat_militaire"),
+    ("0019", "cssm_mayotte"),
     ("0021", "msa_salaries"),
     ("0022", "msa_exploitants"),
     ("0023", "msa_exploitants_complementaire"),
@@ -2599,6 +2606,21 @@ def source_effectifs_retraites() -> dict[tuple, float]:
     est une série qu'on ne voit pas.
     """
     return _par_caisse_eacr(_eacr()["effectifs"])
+
+
+def source_pensions_moyennes() -> dict[tuple, float]:
+    """La pension mensuelle moyenne de droit direct, caisse par caisse et année
+    par année : la colonne ``m1`` du tableau des effectifs, des mêmes retraités.
+
+    La page des caisses la montre ; aucun calcul ne la lit.
+    """
+    charge = _eacr()
+    if "pensions" not in charge:
+        raise SourceAbsente(
+            "data/brut/drees_eacr.json ne porte pas la pension moyenne — "
+            "relancer scripts/fetch/drees_eacr.py"
+        )
+    return _par_caisse_eacr(charge["pensions"]["series"])
 
 
 def source_effectifs_reversions() -> dict[tuple, float]:
@@ -6329,6 +6351,36 @@ CERTIFICATIONS = (
         unite="",
     ),
     Certification(
+        nom="ipc_decembre",
+        chemin=REFERENCE / "macro" / "ipc_decembre.csv",
+        cles=("annee",),
+        colonne="indice",
+        source=source_prix_de_decembre,
+        origine="INSEE BDM, idbank 001759970",
+        decimales=2,
+        tolerance=0.005,
+        entete=(
+            "# Indice des prix à la consommation du mois de décembre, France",
+            "# source_id: insee_bdm_ipc_mensuel",
+            "# unite: indice, base 100 en 2015, ensemble des ménages, tabac compris",
+            "# fiabilite:",
+            "#   certifiee : mois de décembre de la série mensuelle de l'INSEE,",
+            "#             recontrôlés par scripts/verifier_donnees.py.",
+            "#",
+            "# À QUOI CETTE SÉRIE SERT, ET CE QU'ELLE N'EST PAS",
+            "# -------------------------------------------------",
+            "# À mettre en euros d'une seule année les pensions moyennes du",
+            "# 31 décembre (`regimes/pensions_moyennes.csv`), comme la DREES le",
+            "# fait au panorama des retraités, « en glissement annuel au",
+            "# 31 décembre ». Le modèle, lui, déflate par la moyenne de l'année",
+            "# (`ipc_annuel.csv`) : de 2022 à 2024, les prix montent de 5,1 % d'un",
+            "# décembre à l'autre, et de 7,0 % d'une moyenne annuelle à l'autre.",
+            "#",
+            "# Ne pas modifier ces valeurs à la main : elles seraient écrasées",
+            "# au prochain scripts/verifier_donnees.py --appliquer.",
+        ),
+    ),
+    Certification(
         nom="salaire_moyen",
         chemin=REFERENCE / "macro" / "salaire_moyen.csv",
         cles=("annee",),
@@ -8661,6 +8713,62 @@ CERTIFICATIONS = (
             "#",
             "# Ne pas modifier les années certifiées à la main : elles seraient écrasées",
             "# au prochain scripts/verifier_donnees.py --appliquer.",
+        ),
+    ),
+    Certification(
+        nom="pensions_moyennes",
+        chemin=REFERENCE / "regimes" / "pensions_moyennes.csv",
+        cles=("annee", "caisse"),
+        colonne="pension",
+        source=source_pensions_moyennes,
+        origine="DREES, enquête annuelle auprès des caisses de retraite (EACR)",
+        decimales=1,
+        tolerance=0.051,
+        unite=" €",
+        entete=(
+            "# Pension mensuelle moyenne de droit direct, par caisse, France",
+            "# source_id: drees_eacr",
+            "# unite: euros bruts par mois, en euros de l'année",
+            "# fiabilite:",
+            "#   certifiee (2004-2024) : enquête annuelle auprès des caisses de",
+            "#             retraite, feuille A-Cadrage, champ `ddir`, colonne `m1`,",
+            "#             recontrôlées par scripts/verifier_donnees.py ; recoupées",
+            "#             au panorama de la DREES de 2026, fiche 5, tableaux 1 et 2",
+            "#             complémentaires, par tests/test_pensions_moyennes.py.",
+            "#",
+            "# QUI, ET QUOI",
+            "# -------------",
+            "# Les retraités de droit direct d'`effectifs_retraites.csv`, vivants au",
+            "# 31 décembre, où qu'ils résident ; dans la fonction publique, les",
+            "# titulaires d'une pension d'invalidité de 62 ans ou plus en sont. Leur",
+            "# pension est celle de leur travail, minimum de pension compris : sans",
+            "# la réversion, ni la majoration pour trois enfants, ni le minimum",
+            "# vieillesse. Un versement forfaitaire unique n'est pas une pension :",
+            "# la RAFP n'a ici que ses rentes, et non ses capitaux.",
+            "# UNE EXCEPTION : `cssm_mayotte`, dont la DREES ne publie que la",
+            "# pension totale de tous les bénéficiaires, réversion comprise.",
+            "#",
+            "# CE N'EST PAS CE QUE TOUCHE UN RETRAITÉ",
+            "# ---------------------------------------",
+            "# Chaque caisse ne compte que ce qu'elle verse ; un retraité touche",
+            "# d'ordinaire plusieurs pensions, et une carrière courte dans une",
+            "# caisse n'y laisse qu'une petite pension. Seule la ligne",
+            "# `tous_regimes` compte des personnes, et leurs pensions réunies.",
+            "#",
+            "# LES RUPTURES",
+            "# -------------",
+            "# `cnav` : le régime général sans les artisans et les commerçants",
+            "# jusqu'en 2018 (code 0010 de la DREES), avec eux depuis 2019 (0015).",
+            "# Sur un même champ, la DREES trouve 2,8 % de hausse de 2014 à 2024,",
+            "# prix déduits ; la série en ferait 8,5. `agirc_arrco` commence en",
+            "# 2018, l'Agirc et l'Arrco réunies.",
+            "# `msa_exploitants` : sans les résidents des départements et régions",
+            "# d'outre-mer avant 2016. Le fichier diffusé n'a aucun montant pour la",
+            "# CNAVPL, ni pour ses complémentaires.",
+            "#",
+            "# Sert à la page des caisses ; aucun calcul ne le lit. Ne pas modifier",
+            "# ces valeurs à la main : elles seraient écrasées au prochain",
+            "# scripts/verifier_donnees.py --appliquer.",
         ),
     ),
     Certification(

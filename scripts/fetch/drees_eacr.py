@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Récupération des effectifs de retraités par caisse, auprès de la DREES.
+"""Récupération des retraités de chaque caisse, et de leur pension, auprès de la DREES.
 
     python scripts/fetch/drees_eacr.py
 
@@ -35,6 +35,18 @@ FSPOEIE pour 2019 (« FSPOEIE_rétro20 » : 66 573, et non 66 616), la seule
 valeur que la règle change. Les désaccords sont minces : nuls pour la moitié
 des couples, et 2,5 % au pire.
 
+LA PENSION MOYENNE DE CHAQUE CAISSE
+-----------------------------------
+Le même tableau la donne, au même champ et par la même campagne, en euros bruts
+par mois au 31 décembre. Deux colonnes la chiffrent, et ce n'est pas la même
+(documentation de l'EACR du 18 mai 2026, p. 8 et 9) : ``m1``, l'avantage
+principal de droit direct, minimum de pension compris ; ``mont``, la pension
+totale, qui y ajoute la réversion, la majoration pour trois enfants et le
+minimum vieillesse. On lit ``m1`` : ce que la caisse verse pour le travail, sur
+les mêmes retraités que l'effectif, et ce que le panorama de la DREES publie
+régime par régime (fiche 5, tableau 2). Le fichier diffusé n'a aucun montant
+pour la CNAVPL ; pour la caisse de Mayotte, que la pension totale.
+
 LE MINIMUM CONTRIBUTIF DES NOUVEAUX RETRAITÉS
 ---------------------------------------------
 Le second classeur porte la feuille ``E-Minima`` : année après année, combien de
@@ -58,8 +70,9 @@ savoir :
 
 Le fichier produit, ``data/brut/drees_eacr.json``, est le document source : il
 n'est pas lu par le modèle, seulement par ``scripts/verifier_donnees.py``, qui
-en écrit ``data/reference/regimes/effectifs_retraites.csv``, les veuves et les
-veufs de ``data/reference/regimes/effectifs_reversions.csv``, la réversion de
+en écrit ``data/reference/regimes/effectifs_retraites.csv``, la pension moyenne
+de ``data/reference/regimes/pensions_moyennes.csv``, les veuves et les veufs de
+``data/reference/regimes/effectifs_reversions.csv``, la réversion de
 ``data/reference/macro/droits_derives.csv``, la part des nouveaux retraités
 au minimum contributif, ``data/reference/regimes/minimum_contributif_liquidants.csv``,
 et le montant moyen qu'il leur sert, ``data/reference/regimes/minimum_contributif_montant.csv``.
@@ -91,6 +104,14 @@ FEUILLE = "A-Cadrage"
 
 #: Champ des bénéficiaires d'un droit DIRECT, et colonne qui porte leur nombre.
 CHAMP = "ddir"
+
+#: Colonne du montant mensuel moyen de ce droit direct : l'avantage principal,
+#: sans la réversion ni la majoration pour enfants que ``mont`` y ajoute.
+COLONNE_PENSION = "m1"
+
+#: Les caisses dont la DREES ne publie que la pension totale de tous leurs
+#: bénéficiaires, réversion comprise : Mayotte.
+CAISSES_AU_TOTAL = ("0019",)
 
 #: Champ des bénéficiaires d'un droit DÉRIVÉ — la réversion —, et colonne qui
 #: porte le montant mensuel moyen de ce droit-là.
@@ -234,6 +255,15 @@ def lire_cadrage(contenu: bytes, champ: str = CHAMP,
     return libelles, effectifs
 
 
+def lire_pensions_moyennes(contenu: bytes) -> dict[str, dict[str, float]]:
+    """La pension mensuelle moyenne de droit direct, par caisse et par année,
+    des retraités mêmes que compte l'effectif ; la totale, faute de mieux, des
+    :data:`CAISSES_AU_TOTAL`."""
+    _, pensions = lire_cadrage(contenu, CHAMP, COLONNE_PENSION)
+    _, totales = lire_cadrage(contenu, "dtot", "mont")
+    return {**pensions, **{code: totales[code] for code in CAISSES_AU_TOTAL if code in totales}}
+
+
 def lire_minima(contenu: bytes) -> dict[str, dict[str, dict[str, list]]]:
     """Les nouveaux retraités portés au minimum contributif, par caisse, sexe et
     année : ``{code: {sexe: {année: [effectif, montant moyen, source, type]}}}``.
@@ -312,6 +342,7 @@ def main() -> int:
         contenu, CHAMP_DERIVE, "effectifs")
     _, derives_montants = lire_cadrage(contenu, CHAMP_DERIVE, COLONNE_DERIVE)
     _, reversions_seules = lire_cadrage(contenu, CHAMP_REVERSION_SEULE)
+    pensions = lire_pensions_moyennes(contenu)
     libelles = {**derives_libelles, **libelles}
     derives = {
         code: {
@@ -328,6 +359,11 @@ def main() -> int:
         "unite": "personnes",
         "caisses": dict(sorted(libelles.items())),
         "effectifs": {code: effectifs[code] for code in sorted(effectifs)},
+        "pensions": {
+            "colonne": COLONNE_PENSION,
+            "unite": "euros par mois",
+            "series": {code: pensions[code] for code in sorted(pensions)},
+        },
         "reversions_seules": {
             code: reversions_seules[code] for code in sorted(reversions_seules)},
         "droits_derives": {

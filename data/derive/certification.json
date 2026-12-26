@@ -1,5 +1,5 @@
 {
- "dernier_passage_le": "2026-12-25",
+ "dernier_passage_le": "2026-12-26",
  "series": {
   "age_annulation_decote": {
    "ajoutees": 0,
@@ -10,7 +10,7 @@
    "niveau": "haute",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote",
    "valeurs": 77,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "age_conjoncturel_depart": {
    "ajoutees": 0,
@@ -65,7 +65,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation",
    "valeurs": 79,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "allocation_supplementaire_cnav": {
    "ajoutees": 0,
@@ -175,7 +175,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbank 011785411 (D11, total des branches)",
    "valeurs": 77,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "avts_cnav": {
    "ajoutees": 0,
@@ -538,7 +538,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbank 010777608 (quatrième trimestre)",
    "valeurs": 31,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "dispersion_salaires": {
    "ajoutees": 0,
@@ -582,7 +582,7 @@
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 305,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-26"
   },
   "duree_assurance_generations": {
    "ajoutees": 0,
@@ -763,24 +763,24 @@
   "effectifs_retraites": {
    "ajoutees": 0,
    "colonne": "effectifs",
-   "corrigees": 1,
+   "corrigees": 0,
    "empreinte": "dc9a3c4062a29d8e",
-   "identiques": 333,
+   "identiques": 334,
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 334,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-26"
   },
   "effectifs_reversions": {
-   "ajoutees": 331,
+   "ajoutees": 0,
    "colonne": "reversions_seules",
    "corrigees": 0,
    "empreinte": "3767e33687c8b6d4",
-   "identiques": 0,
+   "identiques": 331,
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 331,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-26"
   },
   "employeur_public_chemins_fer_secondaires": {
    "ajoutees": 0,
@@ -791,7 +791,7 @@
    "niveau": "certifiee",
    "source": "fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et n° 91-227, n° 91-613, article 12",
    "valeurs": 38,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "employeur_public_chemins_fer_secondaires_avant_1955": {
    "ajoutees": 0,
@@ -802,7 +802,7 @@
    "niveau": "haute",
    "source": "fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, article 7, loi du 18 novembre 1942, article 6, ordonnance du 29 novembre 1944, article 8 (l'État « au moins » 1 %)",
    "valeurs": 32,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "employeur_public_cnracl_gestionnaire": {
    "ajoutees": 0,
@@ -989,7 +989,7 @@
    "niveau": "haute",
    "source": "dérivée des quotients INED de Vallin et Meslé",
    "valeurs": 28,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "esperances_projetees": {
    "ajoutees": 0,
@@ -1286,7 +1286,18 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbanks 000008965 et 001764363",
    "valeurs": 76,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
+  },
+  "ipc_decembre": {
+   "ajoutees": 0,
+   "colonne": "indice",
+   "corrigees": 0,
+   "empreinte": "4d91a8feb1bd8e8e",
+   "identiques": 36,
+   "niveau": "certifiee",
+   "source": "INSEE BDM, idbank 001759970",
+   "valeurs": 36,
+   "verifiee_le": "2026-12-26"
   },
   "limite_cumul_reversion_cnav": {
    "ajoutees": 0,
@@ -1319,7 +1330,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbank 011785411",
    "valeurs": 76,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "masse_salariale_privee": {
    "ajoutees": 29,
@@ -1363,7 +1374,7 @@
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 50,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-26"
   },
   "minimum_contributif_montant": {
    "ajoutees": 0,
@@ -1374,7 +1385,7 @@
    "niveau": "certifiee",
    "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
    "valeurs": 35,
-   "verifiee_le": "2026-12-22"
+   "verifiee_le": "2026-12-26"
   },
   "minimum_garanti_indice": {
    "ajoutees": 0,
@@ -1618,6 +1629,17 @@
    "valeurs": 1086,
    "verifiee_le": "2026-11-03"
   },
+  "pensions_moyennes": {
+   "ajoutees": 330,
+   "colonne": "pension",
+   "corrigees": 0,
+   "empreinte": "fc8375845fe35270",
+   "identiques": 0,
+   "niveau": "certifiee",
+   "source": "DREES, enquête annuelle auprès des caisses de retraite (EACR)",
+   "valeurs": 330,
+   "verifiee_le": "2026-12-26"
+  },
   "pensions_non_salaries": {
    "ajoutees": 75,
    "colonne": "valeur",
@@ -1660,7 +1682,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbank 011779992",
    "valeurs": 77,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "pib_nominal": {
    "ajoutees": 0,
@@ -1671,7 +1693,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbank 011779992",
    "valeurs": 76,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "plafond": {
    "ajoutees": 0,
@@ -1682,7 +1704,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbank 000822494",
    "valeurs": 25,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "plafond_ancien": {
    "ajoutees": 0,
@@ -1880,7 +1902,7 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbanks 011785223 et 011793334",
    "valeurs": 76,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "profil_salaire_age": {
    "ajoutees": 0,
@@ -2166,18 +2188,18 @@
    "niveau": "certifiee",
    "source": "INSEE BDM, idbanks 011785411 et 011793486",
    "valeurs": 76,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "salaire_moyen_niveau": {
-   "ajoutees": 77,
+   "ajoutees": 0,
    "colonne": "salaire_moyen_annuel",
    "corrigees": 0,
    "empreinte": "b369321402459737",
-   "identiques": 0,
+   "identiques": 77,
    "niveau": "certifiee",
    "source": "INSEE BDM, idbanks 011785411 et 011793486",
    "valeurs": 77,
-   "verifiee_le": "2026-10-06"
+   "verifiee_le": "2026-12-26"
   },
   "salaire_validant_outre_mer_antilles_guyane_cnav": {
    "ajoutees": 0,
@@ -2320,7 +2342,7 @@
    "niveau": "haute",
    "source": "la série du régime général du dépôt, que les cultes portent faute d'un barème propre",
    "valeurs": 192,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "taux_cotisation_annuels": {
    "ajoutees": 0,
@@ -2375,7 +2397,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21",
    "valeurs": 36,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "taux_cotisation_mayotte_montee": {
    "ajoutees": 0,
@@ -2386,7 +2408,7 @@
    "niveau": "estimee",
    "source": "présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)",
    "valeurs": 60,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "taux_cotisation_mayotte_notice": {
    "ajoutees": 0,
@@ -2397,7 +2419,7 @@
    "niveau": "moyenne",
    "source": "DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)",
    "valeurs": 4,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "taux_cotisation_mayotte_presume": {
    "ajoutees": 0,
@@ -2441,7 +2463,7 @@
    "niveau": "certifiee",
    "source": "DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
    "valeurs": 132,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "taux_cotisation_saint_pierre_et_miquelon_analyse": {
    "ajoutees": 0,
@@ -2452,7 +2474,7 @@
    "niveau": "haute",
    "source": "DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
    "valeurs": 28,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "taux_moyens_agirc_arrco": {
    "ajoutees": 90,
@@ -2782,7 +2804,7 @@
    "niveau": "haute",
    "source": "OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026",
    "valeurs": 29,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "valeurs_point_independants": {
    "ajoutees": 0,
@@ -2815,7 +2837,7 @@
    "niveau": "haute",
    "source": "Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026",
    "valeurs": 23,
-   "verifiee_le": "2026-12-25"
+   "verifiee_le": "2026-12-26"
   },
   "valeurs_point_msa": {
    "ajoutees": 1,

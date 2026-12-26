@@ -51,6 +51,13 @@ SERIES: dict[str, dict[str, str]] = {
         "role": "Indice annuel des prix, ensemble des ménages, France, base 2015, 1990-2025",
         "note": "prend le relais de la base 1980 ; chaînage sur l'année 1990",
     },
+    "ipc_mensuel": {
+        "idbank": "001759970",
+        "role": "Indice mensuel des prix, ensemble des ménages, France, base 2015, 1990-",
+        "note": "son mois de décembre met en euros d'une seule année une pension "
+                "du 31 décembre, comme la DREES le fait au panorama des "
+                "retraités (« glissement annuel au 31 décembre »)",
+    },
     "coefficient_prix_1901": {
         "idbank": "010605954",
         "role": "Coefficient de transformation du franc et de l'euro, base 2015, 1901-",

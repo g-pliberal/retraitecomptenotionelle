@@ -158,6 +158,22 @@ institutions:
           base 2015 (à partir de 1990), raccordées sur 1990. L'API Melodi
           (DS_IPC_PRINC) ne remonte pas avant les années 1990 ; la BDM, si.
 
+      - id: insee_bdm_ipc_mensuel
+        titre: >-
+          Indice mensuel des prix à la consommation, ensemble des ménages, France, base 2015,
+          1990-2025
+        url: https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/001759970
+        idbank: ["001759970"]
+        acces: api
+        statut_integration: certifie
+        cible: data/reference/macro/ipc_decembre.csv
+        recuperation: scripts/fetch/insee_bdm.py
+        note: >-
+          Son mois de décembre met en euros d'une seule année les pensions moyennes du
+          31 décembre que la page des régimes montre, comme la DREES le fait au panorama des
+          retraités. L'INSEE a arrêté la série en base 2015 à décembre 2025 : la pension de
+          fin 2026, que la DREES ne publiera qu'en 2028, demandera la suivante.
+
       - id: insee_pcs
         titre: >-
           Nomenclature des professions et catégories socioprofessionnelles (PCS)
@@ -2307,6 +2323,7 @@ institutions:
         recuperation: scripts/fetch/drees_eacr.py
         cible: >-
           data/reference/regimes/effectifs_retraites.csv,
+          data/reference/regimes/pensions_moyennes.csv,
           data/reference/regimes/effectifs_reversions.csv,
           data/reference/macro/droits_derives.csv,
           data/reference/regimes/minimum_contributif_liquidants.csv,
@@ -2321,9 +2338,11 @@ institutions:
           carrière et non un ménage. La DREES empile les campagnes — l'effectif
           de 2014 est publié par l'EACR 2014 puis corrigé par l'EACR 2015 —, et
           c'est le millésime le plus récent qui est retenu ; les désaccords sont
-          nuls pour la moitié des couples et de 2,5 % au pire. Cette série ne
-          porte AUCUNE pension : elle pondère les cas types de la page « Coût ».
-          Depuis le 11 octobre 2026 (action 137), le second classeur est lu
+          nuls pour la moitié des couples et de 2,5 % au pire. L'effectif
+          pondère les cas types de la page « Coût ». Depuis le 26 décembre 2026
+          (action 193), la pension moyenne des mêmes retraités est lue aussi
+          (`m1`, l'avantage principal de droit direct), pour la page des
+          régimes. Depuis le 11 octobre 2026 (action 137), le second classeur est lu
           aussi : sa feuille `E-Minima` compte, année de liquidation par année,
           les nouveaux retraités du régime général et de la MSA salariés dont la
           pension est portée au minimum contributif, que le récupérateur

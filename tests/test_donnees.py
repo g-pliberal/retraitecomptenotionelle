@@ -782,6 +782,10 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "employeur_public_etat_militaires":
             "legislation/contribution_employeur_militaires.csv",
         "effectifs_retraites": "regimes/effectifs_retraites.csv",
+        # La pension moyenne que la page des caisses montre d'année en année, et
+        # l'indice des prix du même jour, le 31 décembre (action 193).
+        "pensions_moyennes": "regimes/pensions_moyennes.csv",
+        "ipc_decembre": "macro/ipc_decembre.csv",
         # Les veuves et les veufs que la page des caisses compte à part.
         "effectifs_reversions": "regimes/effectifs_reversions.csv",
         # La part des nouveaux retraités au minimum contributif, et le montant

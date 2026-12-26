@@ -3991,6 +3991,78 @@ function demographieDeLaCaisse(ident, c) {
   );
 }
 
+/** Les retraités que compte une série de pensions, quand sa fiche en a deux. */
+const RETRAITES_DE_LA_SERIE = {
+  civils: "Fonctionnaires civils",
+  militaires: "Militaires",
+  salaries: "Salariés seuls",
+  avec_independants: "Salariés et indépendants",
+};
+
+/** Ce qu'une fiche ajoute à sa pension moyenne. */
+const PRECISIONS_DE_PENSION = {
+  cnav: " Depuis 2019, la DREES y compte aussi les artisans et les commerçants : "
+    + "les deux séries ne se suivent pas.",
+  msa_exploitants: " Avant 2016, les retraités d'outre-mer n'y sont pas.",
+  // Article L. 732-63 du code rural. Une moyenne de 100 € par mois pour 208 000
+  // personnes, disait le Gouvernement, sur 625 000 retraités : 33 € des 41 du bond.
+  msa_rco: " Le bond de 2021 vient surtout de la garantie des chefs "
+    + "d'exploitation, portée de 75 à 85 % du Smic net agricole le "
+    + "1er novembre 2021.",
+  // La liquidation unique des régimes alignés, documentation de l'enquête, p. 34.
+  msa_salaries: " Depuis juillet 2017, qui a cotisé comme salarié agricole et "
+    + "comme salarié du privé ou indépendant reçoit une seule pension de base, "
+    + "d'une seule caisse : la moyenne en monte.",
+  rafp: " Ce sont les rentes seules, sans les capitaux versés en une fois.",
+};
+
+/**
+ * La pension moyenne que verse la caisse, d'année en année (Gilles, 26 décembre
+ * 2026) : l'enquête de la DREES. En trait plein, prix déduits, en euros de la
+ * dernière année ; en tirets, en euros de chaque année.
+ */
+function pensionDeLaCaisse(ident, c) {
+  const p = c.pension_moyenne;
+  if (!p) return `<p>${PAS_ENCORE_RELEVE.pension}</p>`;
+  const series = p.series.map((serie, rang) => {
+    const connus = serie.courants.flatMap((v, i) => (v === null ? [] : [i]));
+    return { ...serie, nom: RETRAITES_DE_LA_SERIE[serie.qui],
+      premier: connus[0], dernier: connus[connus.length - 1],
+      couleur: rang ? "var(--liberal)" : "var(--actuel)" };
+  });
+  const enEuros = (serie, i) => g.euros(serie.courants[i])
+    + (p.annees[i] === p.euros_de ? ""
+      : `, soit ${g.euros(serie.constants[i])} en euros de ${p.euros_de}`);
+  // La série qui court encore d'abord, celle qui s'est arrêtée ensuite.
+  const phrases = [...series].sort((a, b) => b.dernier - a.dernier).map((serie) => {
+    const [montant, ...soit] = enEuros(serie, serie.dernier).split(", ");
+    return `<p>${serie.nom ? `${serie.nom} : ` : ""}${montant} bruts par mois en moyenne `
+      + `fin ${p.annees[serie.dernier]}${soit.length ? `, ${soit}` : ""}. `
+      + `Fin ${p.annees[serie.premier]}, c'était ${enEuros(serie, serie.premier)}.</p>`;
+  }).join("");
+  const champ = ident === "cssm_mayotte"
+    ? "Pension du 31 décembre de tous les bénéficiaires, réversion comprise : la "
+      + "DREES ne publie rien d'autre pour Mayotte"
+    : "Pension du 31 décembre, sans réversion ni majoration pour trois enfants";
+  const plusGrand = Math.max(...series.flatMap((s) => [...s.courants, ...s.constants]));
+  const de = (serie, euros) => (serie.nom ? `${serie.nom}, en ${euros}`
+    : `En ${euros}`);
+  return phrases
+    + "<p>C'est la pension de ce seul régime : un retraité en touche souvent "
+    + `plusieurs. Tous régimes réunis, la moyenne est de ${g.euros(p.tous_regimes)}.</p>`
+    + `<p class="caisse-note">${champ}.${PRECISIONS_DE_PENSION[ident] || ""} `
+    + "Source : l'enquête de la DREES auprès des caisses, et les prix de "
+    + "décembre de l'INSEE.</p>"
+    + g.graphique(
+      `Pension moyenne, de ${p.annees[0]} à ${p.annees[p.annees.length - 1]}`, p.annees,
+      series.flatMap((s) => [
+        new g.Serie(de(s, `euros de ${p.euros_de}`), s.constants, s.couleur),
+        new g.Serie(de(s, "euros de chaque année"), s.courants, s.couleur, true, "en tirets"),
+      ]), "euros bruts par mois", false, 0, true, null, "", [], "Année", null, "",
+      plusGrand < 200 ? 1 : 0,
+    );
+}
+
 /**
  * Les réserves de la caisse, fin d'année, de 2012 à 2025 (6 décembre 2026) :
  * le tableau des réserves de chaque rapport annuel du COR. Fin 2018 n'est
@@ -4044,6 +4116,8 @@ const PAS_ENCORE_RELEVE = {
   // Le COR suit cette caisse, et son tableau n'a pas de ligne pour elle.
   reservesDuCor: "Le COR ne lui compte pas de réserves fin 2025 (rapport de "
     + "juin 2026, tableau 2.3).",
+  pension: "Sa pension moyenne n'est pas encore relevée : la DREES ne la "
+    + "publie pas pour ce régime.",
   comptes: "Ses recettes et ses dépenses ne sont pas encore relevées : le COR "
     + "ne les publie pas pour ce régime.",
 };
@@ -4140,9 +4214,10 @@ function ficheDeLaCaisse(ident, c, t, gerePar, simulateur) {
     + question(6, "Combien de cotisants et de retraités, d'année en année",
       c.retraites === null ? `<p>${t.effectifsManquent || ""}</p>`
         : demographieDeLaCaisse(ident, c))
-    + question(7, "Combien elle encaisse et dépense, d'année en année",
+    + question(7, "Quelle pension elle verse, d'année en année", pensionDeLaCaisse(ident, c))
+    + question(8, "Combien elle encaisse et dépense, d'année en année",
       c.comptes ? comptesDeLaCaisse(c) : `<p>${PAS_ENCORE_RELEVE.comptes}</p>`)
-    + question(8, "Ce que le simulateur en calcule", simulateur)
+    + question(9, "Ce que le simulateur en calcule", simulateur)
     + textesDeLaCaisse(t), `caisse-${ident}`);
 }
 
@@ -4365,7 +4440,8 @@ retraités d'une même année. D'ordinaire, les cotisants, en moyenne de l'anné
 viennent des Comptes de la Sécurité sociale, et les retraités, au 31 décembre,
 de l'enquête de la DREES ; sinon, du rapport de la caisse. Un même retraité
 figure sur plusieurs fiches quand il touche plusieurs pensions : elles ne
-s'additionnent pas. Courbes, projections et
+s'additionnent pas. Pensions moyennes : la même enquête, publiée le 26 mai
+2026, et les prix de décembre de l'INSEE. Courbes, projections et
 financement : compléments du rapport du COR de juin 2024.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de

@@ -79,6 +79,29 @@ def test_la_campagne_retenue_est_celle_que_la_drees_marque():
     assert effectifs == {"0033": {"2019": 66573.0, "2020": 64000.0}}
 
 
+def test_la_pension_moyenne_lue_est_celle_du_travail_et_non_le_total():
+    """Deux colonnes la chiffrent : ``m1``, l'avantage principal de droit
+    direct, et ``mont``, qui y ajoute la réversion et la majoration pour
+    enfants (documentation de l'EACR du 18 mai 2026, p. 8 et 9). Les deux
+    montants de la SNCF sont fabriqués."""
+    contenu = _classeur(drees_eacr.FEUILLE, [(*ENTETE, "m1", "mont"), (
+        "0060", "SNCF", 2024, "EACR 2024", "ddir", "Ensemble", "Ensemble", "Ensemble",
+        "Ensemble", True, 157708.0, 2410.0, 2600.0)])
+    assert drees_eacr.lire_pensions_moyennes(contenu) == {"0060": {"2024": 2410.0}}
+
+
+def test_mayotte_n_a_que_sa_pension_totale():
+    """« La CSSM (Mayotte) […] ne comprend que les effectifs totaux (dtot) et la
+    pension moyenne totale (mont) » (même documentation, p. 10)."""
+    commun = ("Ensemble", "Ensemble", "Ensemble", "Ensemble", True)
+    contenu = _classeur(drees_eacr.FEUILLE, [(*ENTETE, "m1", "mont"),
+        ("0019", "CSSM", 2024, "EACR 2024", "dtot", *commun, 3579.0, "", 340.5),
+        ("0060", "SNCF", 2024, "EACR 2024", "ddir", *commun, 157708.0, 2410.0, 2600.0),
+        ("0060", "SNCF", 2024, "EACR 2024", "dtot", *commun, 221415.0, "", 2300.0)])
+    assert drees_eacr.lire_pensions_moyennes(contenu) == {
+        "0019": {"2024": 340.5}, "0060": {"2024": 2410.0}}
+
+
 def test_l_effectif_du_fspoeie_en_2019_est_la_valeur_revisee():
     chemin = RACINE / "data" / "reference" / "regimes" / "effectifs_retraites.csv"
     with chemin.open(encoding="utf-8") as flux:
