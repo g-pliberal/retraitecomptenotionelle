@@ -1060,20 +1060,105 @@ institutions:
           chaque nombre, et lesquels la source arrondit. Le nombre de
           l'Agirc-Arrco a été relu le 22 décembre 2026.
 
-      - id: ircec_rapports_activite
+      - id: complementaires_liberales_effectifs
         titre: >-
-          Rapports d'activité 2023 et 2024 de l'IRCEC : cotisants,
-          prestataires et réserves du RAAP, du RACD et du RACL
-        url: https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
+          Cotisants et retraités de la complémentaire des experts-comptables
+          (CAVEC), des agents d'assurance (CAVAMAC) et des vétérinaires (CARPV),
+          en 2025, à la publication de chaque caisse
+        url: https://www.cavec.fr/wp-content/uploads/Brochure-institutionnelle-1.pdf
         acces: document
         urls_secondaires:
+          - https://www.cavamac.fr/chiffres-cles/statistiques/
+          - https://www.carpv.fr/wp-content/uploads/2026/10/CARPV_RA2025.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          CAVEC, brochure de janvier 2026, p. 10, au 31 décembre 2025 : 22 399
+          cotisants, dont 30 % de salariés, que la base des libéraux ne compte
+          pas, 12 589 retraités et 2 809 pensions de réversion. CAVAMAC,
+          « Au 31 décembre 2025, le RCO compte 18 814 allocataires de droits
+          propres […] et 9 374 bénéficiaires de pensions de réversion » ; 12 452
+          agents cotisent. CARPV, rapport d'activité 2025, p. 8 : 12 239
+          cotisants, 5 095 allocataires de droit direct et 1 695 de droit dérivé.
+          Lus le 26 décembre 2026 (action 193) : les fiches montraient jusque-là
+          les effectifs de la base.
+
+      - id: cor_document_1139_cnavpl
+        titre: >-
+          Conseil d'orientation des retraites, séance du 8 avril 2009, document
+          n° 11 : « L'assurance vieillesse des professions libérales », par la
+          CNAVPL
+        url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1139.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/asv_auxiliaires_medicaux.yaml
+        note: >-
+          Page 15 du PDF, « Effectifs au 30 juin 2008 », colonne « Avantages
+          sociaux vieillesse » : 36 304 dentistes cotisants, 11 615 retraités et
+          3 335 réversions ; 2 724, 987 et 38 pour les sages-femmes ; 139 475,
+          23 250 et 1 946 pour les auxiliaires médicaux. Le dernier compte
+          publié de ces trois étages, que leurs fiches citent. Lu le 26 décembre
+          2026 (action 193).
+
+      - id: igas_cavp_2013
+        titre: >-
+          Inspection générale des affaires sociales, « Contrôle des placements
+          de la caisse d'assurance vieillesse des pharmaciens (CAVP) », rapport
+          RM2012-063P, mars 2013
+        url: https://www.vie-publique.fr/files/rapport/pdf/134000830.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/asv_directeurs_laboratoire.yaml
+        note: >-
+          Tableau 42 (p. 138), 2011 : 3 725 cotisants à l'ASV des directeurs de
+          laboratoire, 2 141 retraités et 369 conjoints survivants. Lu le
+          26 décembre 2026 (action 193).
+
+      - id: an_rapport_4154_sapeurs_pompiers
+        titre: >-
+          Assemblée nationale, rapport n° 4154 du 12 mai 2021 sur la proposition
+          de loi visant à consolider notre modèle de sécurité civile : les
+          bénéficiaires des prestations des sapeurs-pompiers volontaires
+        url: https://www.assemblee-nationale.fr/dyn/docs/RAPPANR5L15B4154.raw
+        acces: page
+        statut_integration: saisi
+        cible: data/reference/regimes/sapeurs_pompiers_volontaires.yaml
+        note: >-
+          La prestation de fidélisation et de reconnaissance avait 14 284
+          bénéficiaires en 2015, l'allocation de fidélité 6 991 ; l'allocation de
+          vétérance, 92 241 en 2019. Lu le 26 décembre 2026 (action 193).
+
+      - id: igf_igj_professions_du_droit_2026
+        titre: >-
+          Inspections générales des finances et de la justice, « Bilan des
+          mesures de la loi de 2015 pour la croissance, l'activité et l'égalité
+          des chances économiques relatives aux professions du droit », février
+          2026
+        url: https://www.justice.gouv.fr/sites/default/files/2026-03/rapport_bilan_loi_CAECE.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/cprn_colmar_metz.yaml
+        note: >-
+          Page 258 du PDF : 334 notaires libéraux en Moselle, dans le Bas-Rhin et
+          le Haut-Rhin au 30 novembre 2025. Lu le 26 décembre 2026 (action 193).
+
+      - id: ircec_rapports_activite
+        titre: >-
+          Rapports d'activité 2023, 2024 et 2025 de l'IRCEC : cotisants,
+          retraités, réversions et réserves du RAAP, du RACD et du RACL
+        url: https://www.ircec.fr/wp-content/uploads/2026/10/rda-ircec-2025-web_rgaa.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
           - https://www.ircec.fr/wp-content/uploads/2024/09/rapport-activite-ircec2023-rgaa-web.pdf
         statut_integration: saisi
         cible: data/reference/regimes/effectifs_caisses_propres.csv
         note: >-
           La démographie des trois complémentaires des artistes-auteurs, que
           ni le COR ni la Commission des comptes ne comptent, voulue pour la
-          page des caisses le 7 décembre 2026 (action 193).
+          page des caisses le 7 décembre 2026 (action 193). Rapport 2025, p. 18
+          à 23 et 30, lu le 26 décembre 2026 : au RAAP, 47 972 cotisants et
+          29 309 retraités, « dont 2 456 de droits dérivés ».
 
       - id: cafat_rapport_activite_2025
         titre: >-
@@ -1084,9 +1169,11 @@ institutions:
         statut_integration: saisi
         cible: data/reference/regimes/effectifs_caisses_propres.csv
         note: >-
-          Salariés et pensionnés au 31 décembre 2023, 2024 et 2025, et les
-          réserves du régime fin 2025, voulus pour la page des caisses le
-          7 décembre 2026 (action 193). Le jeu « indicateurs-cafat » de
+          Salariés au 31 décembre 2023, 2024 et 2025, et les réserves du
+          régime fin 2025, voulus pour la page des caisses le 7 décembre 2026
+          (action 193). Retraités, et veuves et veufs qui n'ont que la
+          réversion : tableau « La répartition des pensionnés hors VFU », relu
+          le 26 décembre 2026. Le jeu « indicateurs-cafat » de
           data.gouv.nc ne donne que les comptes cotisants, des employeurs.
 
       - id: cssm_rapport_activite_2024
@@ -1137,37 +1224,103 @@ institutions:
           de la CARCDSF (chiffres clés 2025) et de la CAVP (chiffres clés 2025)
           ne comptent pas les allocataires de leur ASV à part.
 
-      - id: pap_2025_regimes_sociaux_retraite
+      - id: pap_compte_pensions
         titre: >-
-          Projet annuel de performances de la mission « Régimes sociaux et de
-          retraite », annexe au projet de loi de finances pour 2025 : les
-          allocataires de la retraite « sur-complémentaire » des anciens agents
-          de l'ORTF
-        url: https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/Regimes_sociaux_retraite.pdf
+          Projets annuels de performances du compte d'affectation spéciale
+          « Pensions », annexes aux projets de loi de finances pour 2023 à 2027 :
+          les allocataires de la retraite « sur-complémentaire » des anciens
+          agents de l'ORTF, au 1er juillet
+        url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128300/file/PAP%202027%20-%20Pensions.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088071/file/PAP2026_CS_CAS_Pensions_YD.pdf
+          - https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/Pensions.pdf
+          - https://www.assemblee-nationale.fr/dyn/content/download/705250/file/Pensions.pdf
+          - https://www.assemblee-nationale.fr/dyn/content/download/494604/file/PAP2023_CS_CAS_Pensions.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Édition 2027, p. 78 du PDF : « Au 1er juillet 2026, 12 allocataires
+          bénéficient de ce dispositif contre 15 en date du 1er juillet 2025. »
+          Les éditions d'avant : 29 en 2022, 24 en 2023, 21 en 2024. Édition
+          2027, p. 75, sur les ministres des cultes d'Alsace-Moselle : « il
+          n'est pas cotisé ». Lus le 26 décembre 2026 (action 193). La mission
+          « Régimes sociaux et de retraite » comptait les anciens de l'ORTF au
+          premier trimestre (34 en 2022, 20 en 2024), et ne les compte plus.
+
+      - id: pap_regimes_sociaux_retraite
+        titre: >-
+          Projets annuels de performances de la mission « Régimes sociaux et de
+          retraite », annexes aux projets de loi de finances pour 2026 et 2027 :
+          les cotisants et les pensionnés des gérants de débits de tabac et des
+          membres du Conseil économique, social et environnemental
+        url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128260/file/PAP%202027%20-%20R%C3%A9gimes%20sociaux%20et%20de%20retraite.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088020/file/PAP2026_BG_Regimes_sociaux_retraite_RB.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Programme 195, action 08 : 25 078 cotisants et 37 696 pensionnés en
+          2022, ratio de 0,67 (édition 2026, p. 61) ; 22 365 et 38 428 en 2025,
+          ratio de 0,58 (édition 2027, p. 73). Action 12, nouvelle en 2027
+          (p. 74) : 153 cotisants et 865 pensionnés au CESE en 2025, ratio de
+          0,18. Lus les 7 et 26 décembre 2026 (action 193). Le rapport annuel de
+          performances de 2018
+          (https://www.budget.gouv.fr/sites/performance_publique/files/farandole/ressources/2018/rap/pdf/RAP2018_BG_Regimes_sociaux_retraite.pdf,
+          p. 30) est le dernier à compter les retraités des chemins de fer
+          (4 137) et des transports (76) d'Afrique du Nord, fin 2018.
+
+      - id: pap_2027_pouvoirs_publics
+        titre: >-
+          Projet annuel de performances de la mission « Pouvoirs publics »,
+          annexe au projet de loi de finances pour 2027 : les fonctionnaires de
+          l'Assemblée nationale
+        url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128255/file/PAP%202027%20-%20Pouvoirs%20publics.pdf
         acces: document
         statut_integration: saisi
         cible: data/reference/regimes/effectifs_caisses_propres.csv
         note: >-
-          Programme 195, action 07 (p. 60) : « Au cours du 1er trimestre 2024,
-          20 allocataires bénéficiaient de ce dispositif » ; l'édition 2023
-          (p. 67) en comptait 34 au premier trimestre 2022
-          (https://www.assemblee-nationale.fr/dyn/content/download/494562/file/PAP2023_BG_Regimes_sociaux_retraite.pdf).
+          P. 25 : 839 fonctionnaires rémunérés au 31 décembre 2025, qui seuls
+          cotisent à la caisse de retraites du personnel ; les contractuels
+          « ne cotisent pas aux régimes autonomes du personnel » (rapport de la
+          commission des comptes, `comptes_assemblees_2025`, p. 17). Lu le
+          26 décembre 2026 (action 193).
+
+      - id: sre_autres_regimes_2026
+        titre: >-
+          Service des retraites de l'État, « Les autres régimes gérés par le
+          SRE », juillet 2026 : les pensions des ministres des cultes
+          d'Alsace-Moselle au 31 décembre, 2021 à 2025
+        url: https://retraitesdeletat.gouv.fr/statistiques/autres-regimes.html
+        acces: page
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Pensions de droit direct en stock : 746, 753, 757, 765 et 777 ; de
+          conjoints survivants : 98, 98, 106, 104 et 106 ; 5 orphelins fin 2025.
           Lu le 26 décembre 2026 (action 193).
 
-      - id: pap_2026_regimes_sociaux_retraite
+      - id: compte_general_etat_2025
         titre: >-
-          Projet annuel de performances de la mission « Régimes sociaux et de
-          retraite », annexe au projet de loi de finances pour 2026 : les
-          cotisants et les pensionnés du régime d'allocation viagère des
-          gérants de débits de tabac
-        url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088020/file/PAP2026_BG_Regimes_sociaux_retraite_RB.pdf
+          Compte général de l'État de 2025 : les affiliés et les allocataires du
+          régime additionnel de retraite des maîtres du privé (RAR), au
+          31 décembre 2023
+        url: https://www.budget.gouv.fr/documentation/file-download/33247
         acces: document
         statut_integration: saisi
         cible: data/reference/regimes/effectifs_caisses_propres.csv
         note: >-
-          Programme 195, action 08, « Caractéristiques du régime » (p. 61) :
-          25 078 cotisants et 37 696 pensionnés en 2022, ratio de 0,67. Voulu
-          pour la page des caisses le 7 décembre 2026 (action 193).
+          Paragraphe 32.3.4.2, p. 200 : « 118 694 actifs étaient affiliés au RAR
+          pour 65 045 allocataires directs et 1 807 allocataires indirects », à
+          la date où la dette du régime a été évaluée « pour la dernière fois ».
+          Page 164 : 17,4 millions d'euros pour les 889 bénéficiaires des cultes
+          d'Alsace-Moselle en 2025, veuves et orphelins compris.
+          Le compte général de 2010
+          (https://www.vie-publique.fr/files/rapport/pdf/114000297.pdf, p. 187
+          du PDF) est le dernier lu qui compte les bénéficiaires du RETREP,
+          « environ 13 400 » avec ceux de l'enseignement agricole. Lus le
+          26 décembre 2026 (action 193).
 
       - id: cdc_rapports_statutaires_canssm
         titre: >-
@@ -1208,8 +1361,10 @@ institutions:
           pensionnés 746 757 » et « Personnels retraités 1 258 1 215 » au
           31 décembre 2025 et 2024 ; l'Assemblée, p. 17, 1 445 matricules à la
           caisse de son personnel, « dont 1 145 fonctionnaires et 300 ayants
-          droit ». Ni l'un ni l'autre ne compte ses cotisants. Le rapport de l'Assemblée sur 2024 ne donne
-          pas le nombre de pensionnés. Voulu pour la page des caisses le
+          droit ». Ni l'un ni l'autre ne compte ses cotisants ; ceux du
+          personnel de l'Assemblée sont au projet annuel de performances
+          (`pap_2027_pouvoirs_publics`). Le rapport de l'Assemblée sur 2024 ne
+          donne pas le nombre de pensionnés. Voulu pour la page des caisses le
           8 décembre 2026 (action 193).
 
       - id: ieom_wallis_et_futuna_2021_2025
@@ -1246,6 +1401,21 @@ institutions:
           équilibrant la caisse (48,8 millions). Ni cotisants ni retraités.
           Lu pour la page des caisses le 8 décembre 2026 (action 193).
 
+      - id: cps_saint_pierre_et_miquelon_rapport_2025
+        titre: >-
+          Rapport d'activités 2025 de la Caisse de prévoyance sociale de
+          Saint-Pierre-et-Miquelon : ses retraités, de 2020 à 2025, et ses
+          pensions de réversion
+        url: https://www.secuspm.com/images/PDF/CPS/lacps/RA2025.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          P. 28 (page 15 du PDF, un graphique), lu sur l'image le 26 décembre
+          2026 (action 193) : 1 955 bénéficiaires d'une retraite personnelle,
+          264 d'une pension de réversion, 112 d'une allocation minimale ;
+          18 405 779 euros de prestations. Ses cotisants n'y sont pas.
+
       - id: ircantec_rapport_activite_2024
         titre: >-
           Ircantec, rapport d'activité 2024 (juin 2025) : annexes
@@ -1277,6 +1447,27 @@ institutions:
           l'assurance volontaire vieillesse ». Lu pour la page des caisses le
           8 décembre 2026 (action 193).
 
+      - id: ctc_nouvelle_caledonie_clr
+        titre: >-
+          Chambre territoriale des comptes de la Nouvelle-Calédonie : les
+          cotisants et les pensionnés de la caisse locale de retraites des
+          fonctionnaires (CLR), 2019 à 2023
+        url: https://www.ccomptes.fr/sites/default/files/2025-12/NCR2025_0018_FIPULO_2024.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.ccomptes.fr/sites/default/files/2023-10/ROD-2-CLR.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Rapport sur les finances publiques locales de 2024, tableau 44 (p. 81
+          et 82), « d'après les comptes de gestion et les rapports d'activité »
+          de la caisse : 10 518 cotisants et 6 051 personnes pensionnées en 2023,
+          un ratio de 1,74 ; « les données 2024 ne sont pas disponibles ». Fin
+          2019, son rapport sur la caisse (p. 4 du PDF) : « 10 333 cotisants et
+          5 184 pensionnés et ayants-droit ». Lus le 26 décembre 2026 (action
+          193). Source cherchée pour la suite : les rapports d'activité de la
+          CLR.
+
       - id: gnc_communique_clr_2022
         titre: >-
           Communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars 2022
@@ -1292,8 +1483,26 @@ institutions:
           d'environ 10 947 agents affiliés (contre 10 699 agents affiliés à
           fin 2019), ainsi que 5 307 pensionnés (contre 5183 à fin 2019),
           dont 4 678 pensions principales. » Voulu pour la page des caisses le
-          8 décembre 2026 (action 193). Source cherchée pour après 2020 : les
-          rapports d'activité de la CLR, que le conteneur n'a pas trouvés.
+          8 décembre 2026 (action 193). Remplacé le 26 décembre 2026 par la
+          chambre territoriale des comptes (`ctc_nouvelle_caledonie_clr`), qui
+          compte ceux qui cotisent ; il ne sert plus qu'à dire la part des
+          « pensions principales ».
+
+      - id: cps_polynesie_rapport_2023
+        titre: >-
+          Rapport annuel 2023 de la Caisse de prévoyance sociale de la Polynésie
+          française (CPS) : les cotisants et les pensionnés des tranches A et B
+          du régime des salariés et du régime du milieu rural, au 31 décembre
+        url: https://wwwapi.cps.pf/medias/67637c29274b7052918083.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          « Effectifs des pensionnés et allocataires vieillesse au 31-12-2023 »
+          (p. 113, page 57 du PDF, un tableau en image), relu à l'œil le
+          26 décembre 2026 (action 193). Il imprime « 300 458 » pensionnés de la
+          tranche A, pour 36 040 « assurés distincts » tous régimes réunis : lu
+          30 458. Aucun rapport plus récent en ligne ce jour-là.
 
       - id: cosr_polynesie_rapport_2021
         titre: >-
@@ -1308,10 +1517,11 @@ institutions:
           Tableaux « des cotisants et des bénéficiaires par types de pensions
           TA » (p. 28) et « Régime tranche B - Les actifs cotisants les
           pensionnés » (p. 30), source CPS 2021, voulus pour la page des
-          caisses le 7 décembre 2026 (action 193). Aucun rapport plus récent
-          de la CPS ni du COSR n'a été trouvé en ligne ce jour-là : le site de
-          la CPS ne publie pas ses rapports annuels, celui de l'ARASS s'arrête
-          à 2021.
+          caisses le 7 décembre 2026 (action 193). Les lignes « Pensions
+          directes » et « Pension de réversion » y sont lues depuis le
+          26 décembre 2026, à la place de « Retraite + Réversion ». Aucun
+          rapport plus récent du COSR n'a été trouvé en ligne : le site de
+          l'ARASS s'arrête à 2021.
 
       - id: ctc_polynesie_cps_2022
         titre: >-

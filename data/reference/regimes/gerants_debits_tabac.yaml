@@ -299,14 +299,17 @@ caisse:
   argent: >-
     Les cotisations des gérants, et pour les deux tiers une part du droit
     d'accise sur les tabacs ; depuis la loi de finances pour 2025, une
-    subvention de l'État qui la remplace, 71,4 millions d'euros en 2026
-    (projet annuel de performances du PLF 2026).
+    subvention de l'État qui la remplace, 72,2 millions d'euros votés pour
+    2026, 52 millions demandés pour 2027 (projet annuel de performances du
+    PLF 2027).
   decide: >-
     Le gouvernement, par décret ; le ministre fixe chaque année le prix et
     la valeur du point.
   fait: >-
-    Un buraliste qui cotise pour un et demi qui touchent : {cotisants}
-    cotisants pour {retraites} pensionnés en {annee}.
+    Un buraliste cotise pour presque deux qui touchent : {cotisants}
+    cotisants pour {retraites} pensionnés en {annee}, contre
+    {cotisants_premiere_annee} pour {retraites_premiere_annee} en
+    {premiere_annee}.
   simulateur: >-
     Le revenu que vous saisissez tient lieu de remises sur le tabac. Avant 2005,
     la valeur du point et le nombre de points sont en partie estimés par le prix

@@ -805,9 +805,8 @@ caisse:
     L'assemblée de la Polynésie française, par loi du pays ; le conseil des
     ministres fixe chaque année le taux et le plafond.
   fait: >-
-    Ses bénéficiaires ont plus que doublé, de {retraites_premiere_annee} en
-    {premiere_annee} à {retraites} en {annee}, pour {cotisants_premiere_annee}
-    puis {cotisants} cotisants.
+    Ses retraités ont plus que doublé en vingt ans, de
+    {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.
   simulateur: >-
     Il prend le salaire des dix meilleures années, au lieu des 180 meilleurs mois.
     Le départ anticipé dès 57 ans n'y est pas.

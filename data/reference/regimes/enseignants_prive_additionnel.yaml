@@ -213,8 +213,6 @@ caisse:
     d'un enseignant du public.
   argent: >-
     Une cotisation que l'État employeur et le maître paient à parts égales.
-  effectifs_manquent: >-
-    Source cherchée : les maîtres qui cotisent et les allocataires, que ni le
-    régime ni le ministère ne publient.
+  chiffres: {suivi: caisse}
   decide: Le gouvernement, par décret et arrêté, sous la loi de 2005.
   fait: Un étage de plus, propre aux maîtres du privé, depuis la loi de 2005.

@@ -447,7 +447,7 @@ caisse:
     juillet 2027, qui n'est pas encore promulguée.
   fait: >-
     Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee},
-    {cotisants} fin {annee}, quand ses pensionnés montent.
+    {cotisants} fin {annee}, quand ses retraités montent.
   simulateur: >-
     Le plafond est celui de la métropole, le taux de cotisation celui de 2026 pour
     toute la carrière, et ce que rapportait un point avant 2001 est estimé.

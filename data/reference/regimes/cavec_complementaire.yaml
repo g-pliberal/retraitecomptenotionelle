@@ -357,4 +357,4 @@ caisse:
     Il ne calcule que les libéraux. Aux experts-comptables salariés, il manque
     environ 400 € de pension par an pour chaque année cotisée ici depuis 2008, en
     plus du régime général et de l'Agirc-Arrco.
-  chiffres: {suivi: cnavpl, code: cavec}
+  chiffres: {suivi: cnavpl, code: cavec, tete: [CAISSE, CAISSE]}

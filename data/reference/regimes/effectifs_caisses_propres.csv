@@ -3,17 +3,23 @@
 #            cafat_rapport_activite_2025 (régime retraite de la CAFAT),
 #            cssm_rapport_activite_2024 (CSSM),
 #            carmf_rapports_asv (ASV des médecins),
-#            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B),
-#            ctc_polynesie_cps_2022 (régime du milieu rural de Polynésie),
-#            pap_2026_regimes_sociaux_retraite (gérants de débits de tabac),
-#            gnc_communique_clr_2022 (fonctionnaires de Nouvelle-Calédonie),
+#            cosr_polynesie_rapport_2021 (CPS de Polynésie, tranches A et B, 2003 à 2020),
+#            ctc_polynesie_cps_2022 (régime du milieu rural de Polynésie, 2016 à 2020),
+#            cps_polynesie_rapport_2023 (les trois régimes de Polynésie, 2023),
+#            pap_regimes_sociaux_retraite (gérants de débits de tabac, membres du CESE),
+#            pap_compte_pensions (anciens agents de l'ORTF),
+#            sre_autres_regimes_2026 (cultes d'Alsace-Moselle),
+#            compte_general_etat_2025 (régime additionnel des maîtres du privé),
+#            ctc_nouvelle_caledonie_clr (fonctionnaires de Nouvelle-Calédonie),
 #            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
+#            cps_saint_pierre_et_miquelon_rapport_2025 (Saint-Pierre-et-Miquelon),
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
 #            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
+#            pap_2027_pouvoirs_publics (fonctionnaires de l'Assemblée nationale),
 #            carco_notice_retraite_2026 (employés de commissaires de justice),
 #            cnav_etats_financiers_2025 (chemins de fer secondaires),
-#            pap_2025_regimes_sociaux_retraite (anciens agents de l'ORTF),
-#            grandes_caisses_effectifs (régime général, Agirc-Arrco, CNBF, CRPN, RAFP, complémentaire des médecins)
+#            grandes_caisses_effectifs (régime général, Agirc-Arrco, CNBF, CRPN, RAFP, complémentaire des médecins),
+#            complementaires_liberales_effectifs (experts-comptables, agents d'assurance, vétérinaires)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
 #   haute : les « baromètres des régimes » des rapports d'activité 2023
@@ -22,16 +28,24 @@
 #           (éléments statistiques, régime Retraite). Recopiés le
 #           7 décembre 2026 (action 193) du texte des PDF. Le rapport
 #           d'activité 2024 de la CSSM, lu sur l'image de sa page 36 le
-#           22 décembre 2026.
+#           22 décembre 2026. Les points marqués du 26 décembre 2026, lus ce
+#           jour-là dans chaque document, à la page dite.
 #
 # CE QU'IL FAUT SAVOIR AVANT DE S'EN SERVIR
 # ------------------------------------------
-# 1. LES RETRAITÉS de l'IRCEC sont ses « prestataires » : droits propres et
-#    réversions (RAAP 2024 : 23 355 + 2 199). Ses cotisants sont ceux du
-#    baromètre, hors taxés d'office (RAAP 2024 : 47 440 ; 49 801 avec eux,
-#    au 31 décembre, en tête du rapport).
-# 2. LA CAFAT compte des salariés et des pensionnés au 31 décembre, hors
-#    versement forfaitaire unique ; ses « comptes cotisants » (45 090 en
+# 1. LES RETRAITÉS de l'IRCEC sont ceux de droits propres ; ses pensions de
+#    réversion sont à part, colonne `reversions` (RAAP 2025 : 29 309 retraités,
+#    « dont 2 456 de droits dérivés »). On comptait les deux ensemble jusqu'au
+#    26 décembre 2026. Ses cotisants sont ceux du baromètre, hors taxés d'office
+#    (RAAP 2024 : 47 440 ; 49 801 avec eux, au 31 décembre, en tête du rapport).
+#    2025 : rapport d'activité 2025, p. 18 à 23.
+# 2. LA CAFAT compte ses salariés au 31 décembre, et répartit les pensionnés
+#    payés dans l'année, hors versement forfaitaire unique : en 2025, 35 028
+#    n'ont que leur retraite, 4 553 qu'une réversion et 3 107 les deux. Les
+#    retraités sont les premiers et les derniers ; `reversions`, les
+#    deuxièmes. Jusqu'au 26 décembre 2026 on suivait son « rapport
+#    démographique », 42 748 pensionnés de toute sorte au 31 décembre. Ses
+#    « comptes cotisants » (45 090 en
 #    2024) sont des employeurs, et ne sont pas ici. Ses réserves, 10,4
 #    milliards de F CFP fin 2025, sont converties à la parité fixe de
 #    1 000 F CFP pour 8,38 € : 0,087 milliard d'euros.
@@ -52,36 +66,54 @@
 #    rapports d'activité 2024 et 2025 de la CARMF. Ses réserves ne sont pas ici. Les quatre
 #    autres ASV (CARPIMKO, CARCDSF, CAVP) n'ont pas de ligne : leurs caisses
 #    ne publient pas leurs allocataires à part (action 193, 7 décembre 2026).
-# 3 ter. LA CPS DE POLYNÉSIE est comptée par le Conseil d'orientation et de
-#    suivi des retraites (COSR) de Polynésie française, dans son rapport
-#    public annuel 2021, « source CPS 2021 » : tranche A, le tableau « des
-#    cotisants et des bénéficiaires par types de pensions TA » (p. 28),
-#    lignes « Cotisants » et « Retraite + Réversion » ; tranche B, le tableau
-#    « Régime tranche B - Les actifs cotisants les pensionnés » (p. 30),
-#    lignes « Cotisants » et « Retraites + réversion », de 2003 à 2020. Aucun
-#    rapport plus récent n'a été trouvé en ligne le 7 décembre 2026 : ni sur
-#    cps.pf, ni sur le site de l'ARASS (action 193). Ses réserves ne sont
-#    pas ici.
+# 3 ter. LA CPS DE POLYNÉSIE est comptée, de 2003 à 2020, par le Conseil
+#    d'orientation et de suivi des retraites (COSR) de Polynésie française, dans
+#    son rapport public annuel 2021, « source CPS 2021 » : tranche A, le tableau
+#    « des cotisants et des bénéficiaires par types de pensions TA » (p. 28) ;
+#    tranche B, le tableau « Régime tranche B - Les actifs cotisants les
+#    pensionnés » (p. 30) ; lignes « Cotisants », « Pensions directes » et
+#    « Pension de réversion ». Un retraité peut toucher les deux pensions : leur
+#    somme dépasse la ligne « Retraite + Réversion » (34 613 en 2020), qu'on
+#    suivait jusqu'au 26 décembre 2026.
+#    2023 : rapport annuel 2023 de la CPS, « Effectifs des pensionnés et
+#    allocataires vieillesse au 31-12-2023 » (p. 113, page 57 du PDF, un tableau
+#    en image). Il imprime « 300 458 » pensionnés de la tranche A, pour 36 040
+#    « assurés distincts » tous régimes réunis : un zéro de trop, lu 30 458.
+#    Ses cotisants ne se comparent pas à ceux du COSR : « en 2021, le nombre de
+#    cotisants avait retrouvé son niveau d'avant-crise avec 65 140 », puis 68 528
+#    en 2022 et 71 142 en 2023, quand le COSR en a 80 360 en 2019. Aucun trait ne
+#    relie les deux. Aucun rapport plus récent n'a été trouvé en ligne le
+#    26 décembre 2026. Ses réserves ne sont pas ici.
 #    LE RÉGIME DU MILIEU RURAL DE POLYNÉSIE (RPSMR), fermé en 1995, est
 #    compté par la chambre territoriale des comptes, d'après la CPS, au
 #    tableau « Bénéficiaires et pensions versées » de son rapport de 2022
 #    (page 164 du PDF) : le « nombre de bénéficiaires différents » de l'année,
 #    de 2016 à 2020. Le COSR en compte 6 369 en 2018 (rapport 2020, p. 46) :
-#    autre définition, non reprise. Ses derniers cotisants ne sont publiés
-#    nulle part, et aucun compte d'après 2020 n'a été trouvé le 25 décembre
-#    2026 (action 193).
-# 3 quater. LES GÉRANTS DE DÉBITS DE TABAC (RAVGDT) sont comptés au projet
-#    annuel de performances de la mission « Régimes sociaux et de retraite »
-#    du PLF 2026, action 08 du programme 195 (p. 61) : « En 2022, le régime
-#    comptait 25 078 cotisants et 37 696 pensionnés, soit un ratio
-#    démographique cotisants/retraités de 0,67. » Une seule année : la Caisse
-#    des dépôts, qui le gère, ne publie pas ses effectifs dans son rapport
-#    annuel 2024 ; les PAP d'avant restent à lire. Ses réserves ne sont pas ici.
+#    autre définition, non reprise. 2023 : le même rapport annuel de la CPS.
+#    Aucun cotisant : « Depuis 1995 […] il n'est plus possible de cotiser à ce
+#    régime » (même rapport, p. 111).
+# 3 quater. LES GÉRANTS DE DÉBITS DE TABAC (RAVGDT) sont comptés aux projets
+#    annuels de performances de la mission « Régimes sociaux et de retraite »,
+#    action 08 du programme 195 : « En 2022, le régime comptait 25 078 cotisants
+#    et 37 696 pensionnés » (PLF 2026, p. 61) ; « En 2025, le régime comptait
+#    22 365 cotisants et 38 428 pensionnés, soit un ratio démographique
+#    cotisants/retraités de 0,58 » (PLF 2027, p. 73). 2023 et 2024 n'y sont pas,
+#    ni au rapport annuel de performances de 2025. Ses réserves ne sont pas ici.
+#    LES MEMBRES DU CESE, au même document, action 12 (PLF 2027, p. 74) : « En
+#    2025, le nombre de cotisants s'élevaient à 153 pour 865 pensionnés, soit un
+#    ratio démographique cotisants / pensionnés de 0,18. » Le régime est fermé
+#    aux membres désignés depuis le 1er septembre 2023.
 # 3 quinquies. LA CAISSE LOCALE DE RETRAITES DES FONCTIONNAIRES DE
-#    NOUVELLE-CALÉDONIE (CLR) est comptée par le communiqué du gouvernement de
-#    la Nouvelle-Calédonie du 9 mars 2022 : agents affiliés et pensionnés,
-#    pensions de réversion comprises (4 678 « pensions principales » sur
-#    5 307 fin 2020), fin 2019 et fin 2020. Ses réserves ne sont pas ici.
+#    NOUVELLE-CALÉDONIE (CLR) est comptée par la chambre territoriale des
+#    comptes : fin 2019, « 10 333 cotisants et 5 184 pensionnés et ayants-droit »
+#    (rapport sur la caisse, 2023, p. 4 du PDF) ; 2020 à 2023, le tableau 44 de
+#    son rapport sur les finances publiques locales de 2024 (p. 81 et 82), « d'après
+#    les comptes de gestion et les rapports d'activité » de la caisse ; « les
+#    données 2024 ne sont pas disponibles ». Pensions de réversion comprises :
+#    4 678 « pensions principales » sur 5 307 fin 2020, au communiqué du
+#    gouvernement de la Nouvelle-Calédonie du 9 mars 2022. Ce communiqué, qu'on
+#    suivait jusqu'au 26 décembre 2026, compte 10 947 « agents affiliés » fin
+#    2020, plus que les 10 421 qui cotisent. Ses réserves ne sont pas ici.
 # 3 sexies. LA RETRAITE DES SALARIÉS DE WALLIS-ET-FUTUNA (CPSWF) est comptée
 #    par les rapports annuels économiques de l'IEOM, 2021 à 2025, d'après
 #    la CPSWF : cotisants, les « emplois déclarés localement » à la caisse au
@@ -95,11 +127,15 @@
 #    rapport de 2019 (106 actifs, 588 pensions). Aucun rapport après 2021.
 #    LES ASSEMBLÉES, fin 2025 : 1 926 pensionnés de la Caisse de pensions
 #    des députés (rapport de la commission des comptes de l'Assemblée, exercice
-#    2025, p. 17) et 746 sénateurs pensionnés au 31 décembre (rapport du Sénat
-#    sur ses comptes de 2025). Pour le personnel, 1 445 à l'Assemblée (1 145
-#    fonctionnaires et 300 ayants droit, même rapport) et 1 258 au Sénat (même
-#    rapport, tableau des effectifs). Les cotisants ne sont publiés par aucune
-#    des quatre ; 577 députés et 348 sénateurs siègent.
+#    2025, p. 17) et 746 sénateurs pensionnés au 31 décembre, 757 un an plus tôt
+#    (rapport du Sénat sur ses comptes de 2025, § 7.2). Pour le personnel, 1 145
+#    fonctionnaires et 300 ayants droit à l'Assemblée (même rapport) et 1 258 au
+#    Sénat, 1 215 un an plus tôt (même tableau). Les cotisants ne sont publiés
+#    que pour le personnel de l'Assemblée : 839 fonctionnaires rémunérés au
+#    31 décembre 2025 (projet annuel de performances 2027 des pouvoirs publics,
+#    p. 25) ; les contractuels « ne cotisent pas aux régimes autonomes du
+#    personnel » (rapport de la commission des comptes, p. 17). 577 députés et
+#    348 sénateurs siègent.
 # 3 septies. LES EMPLOYÉS DE COMMISSAIRES DE JUSTICE (CARCO) sont comptés par
 #    la notice 2026 que leur caisse remet à chaque affilié, « Quelques chiffres
 #    du régime de retraite (2024) », p. 4 : « + 10.000 participants » qui ont
@@ -111,18 +147,36 @@
 #    Cnav, qui sert leurs pensions (états financiers 2025, p. 221) : « ils sont
 #    1 242 retraités en paiement au 31 décembre 2025 soit 18,3 % de moins que
 #    fin 2024 » ; plus aucun cotisant (action 193, 26 décembre 2026).
-#    LES ANCIENS AGENTS DE L'ORTF sont comptés par les projets annuels de
-#    performances de la mission « Régimes sociaux et de retraite » : « Au cours
-#    du 1er trimestre 2024, 20 allocataires bénéficiaient de ce dispositif »
-#    (PLF 2025, p. 60) ; 34 au premier trimestre 2022 (PLF 2023, p. 67, que le
-#    PLF 2024 répète) ; 2023 n'est publié nulle part, et la fiche ne trace donc
-#    que 2024. Le PLF 2026 ne les compte plus (action 193, 26 décembre 2026).
+#    LES ANCIENS AGENTS DE L'ORTF sont comptés au 1er juillet par les projets
+#    annuels de performances du compte d'affectation spéciale « Pensions », PLF
+#    2023 à 2027 : « Au 1er juillet 2026, 12 allocataires bénéficient de ce
+#    dispositif contre 15 en date du 1er juillet 2025 » (PLF 2027, p. 78 du PDF) ;
+#    42 au 31 juillet 2021. La mission « Régimes sociaux et de retraite », qu'on
+#    suivait d'abord, en a 34 au premier trimestre 2022 et 20 au premier
+#    trimestre 2024, et ne les compte plus depuis (26 décembre 2026).
+# 3 octies. LES MINISTRES DES CULTES D'ALSACE-MOSELLE sont comptés par le Service
+#    des retraites de l'État (« Les autres régimes gérés par le SRE », juillet
+#    2026) : pensions de droit direct en stock au 31 décembre, 2021 à 2025 ;
+#    `reversions`, les conjoints survivants (106 fin 2025, et 5 orphelins).
+#    Aucun cotisant : « il n'est pas cotisé, c'est-à-dire qu'il n'existe ni
+#    cotisation salariale, ni contribution employeur » (projet annuel de
+#    performances du compte « Pensions », PLF 2027, p. 75 du PDF).
+#    LE RÉGIME ADDITIONNEL DES MAÎTRES DU PRIVÉ (RAR) est compté par le compte
+#    général de l'État de 2025 (§ 32.3.4.2, p. 200) : au 31 décembre 2023,
+#    « 118 694 actifs étaient affiliés au RAR pour 65 045 allocataires directs et
+#    1 807 allocataires indirects » ; l'évaluation n'a pas été refaite depuis.
+#    SAINT-PIERRE-ET-MIQUELON est compté par sa Caisse de prévoyance sociale
+#    (rapport d'activités 2025, p. 28, lu sur l'image) : « Évolution du nombre
+#    de bénéficiaire d'une retraite personnelle », 1 683 en 2020, 1 955 en 2025 ;
+#    `reversions`, les 264 « bénéficiaires d'une pension de réversion ». Ses
+#    cotisants n'y sont pas.
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
-#    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
-#    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
+#    prestations qu'il en donne (RAAP : « 26 années », 312 mois). Pour l'IRCEC,
+#    fin 2025, le résultat de l'année compris (rapport 2025, p. 18 à 22 et 30) :
+#    905 M€ au RAAP ; 268,7 + 11,6 M€ au RACD ; 80,2 + 4,1 M€ au RACL.
 # 5. LES COLONNES `compte` ET `date_compte` (22 décembre 2026) disent ce que
 #    la source compte sous `beneficiaires` et à quelle date : `droit_direct`,
-#    les retraités par leur propre travail, leurs veuves et veufs à part ;
+#    les retraités par leur propre travail, les réversions à part ;
 #    `droit_direct_et_reversion`, les deux ensemble ; `pensionnes`,
 #    `pensions`, `retraites`, `rentes`, le mot de la source, qui ne précise
 #    pas ; `cotisants_seuls`, des cotisants dont les retraités se lisent à la
@@ -151,9 +205,22 @@
 #    - RAFP, 2025 : rapport de l'ERAFP, p. 15 et 16 : agents ayant cotisé,
 #      arrondi, et rentes en paiement ; les deux ne se divisent pas ;
 #    - complémentaire des médecins (CARMF), 1er juillet 2025 : rapport
-#      d'activité 2025, p. 13 et 18.
+#      d'activité 2025, p. 13 et 18 ;
+#    - complémentaire des experts-comptables (CAVEC), 31 décembre 2025 :
+#      brochure de janvier 2026, p. 10 : 22 399 cotisants (70 % de libéraux, 30 %
+#      de salariés), 12 589 retraités, 2 809 pensions de réversion ;
+#    - complémentaire des agents d'assurance (CAVAMAC), 2025 : page
+#      « Statistiques » de la caisse : 12 452 agents, sans les 89 conjoints
+#      collaborateurs ; au 31 décembre, 18 814 allocataires de droits propres,
+#      9 374 pensions de réversion et 12 orphelins ;
+#    - complémentaire des vétérinaires (CARPV), 2025 : rapport d'activité 2025,
+#      p. 8 : 12 239 cotisants, 5 095 allocataires de droit direct et 1 695 de
+#      droit dérivé ; la caisse, qui divise par les deux, trouve 1,83.
+#      Les six autres caisses de libéraux ne comptent leurs retraités que tous
+#      régimes confondus : leur fiche garde les effectifs de la base.
 #
-# PDF : https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
+# PDF : https://www.ircec.fr/wp-content/uploads/2026/10/rda-ircec-2025-web_rgaa.pdf
+#       https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
 #       https://www.ircec.fr/wp-content/uploads/2024/09/rapport-activite-ircec2023-rgaa-web.pdf
 #       https://www.cafat.nc/wp-content/uploads/RA2025-STAT_modifs-reserves.pdf
 #       https://www.cssm.fr/uploads/accueil/ra%202024%20vf.pdf
@@ -161,6 +228,14 @@
 #       https://www.carmf.fr/doc/documents/rapport/rapport-activite-2025.pdf
 #       https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
 #       https://www.ccomptes.fr/system/files/2022-06/PFR2022002.pdf
+#       https://wwwapi.cps.pf/medias/67637c29274b7052918083.pdf
+#       https://www.ccomptes.fr/sites/default/files/2023-10/ROD-2-CLR.pdf
+#       https://www.ccomptes.fr/sites/default/files/2025-12/NCR2025_0018_FIPULO_2024.pdf
+#       https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128260/file/PAP%202027%20-%20R%C3%A9gimes%20sociaux%20et%20de%20retraite.pdf
+#       https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128300/file/PAP%202027%20-%20Pensions.pdf
+#       https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128255/file/PAP%202027%20-%20Pouvoirs%20publics.pdf
+#       https://retraitesdeletat.gouv.fr/statistiques/autres-regimes.html
+#       https://www.budget.gouv.fr/documentation/file-download/33247
 #       https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
 #       https://www.senat.fr/rap/r25-628/r25-6281.pdf
@@ -170,60 +245,79 @@
 #       https://www.cnbf.fr/wp-content/uploads/2026/11/CNBF-Rapport-2025-V11.06.pdf
 #       https://www.ccomptes.fr/sites/default/files/2025-12/20251210-S2025-1632-Caisse-de-retraite-du-personnel-navigant-de-l-aviation-civile.pdf
 #       https://media.rafp.fr/s3fs-public/2026-06/RAFP-RA2025-V6.pdf
+#       https://www.cavec.fr/wp-content/uploads/Brochure-institutionnelle-1.pdf
+#       https://www.cavamac.fr/chiffres-cles/statistiques/
+#       https://www.carpv.fr/wp-content/uploads/2026/10/CARPV_RA2025.pdf
 annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions,compte,date_compte
-2023,ircec_raap,47198,22217,IRCEC,,,,droit_direct_et_reversion,annee
-2024,ircec_raap,47440,25554,IRCEC,0.824,312,,droit_direct_et_reversion,annee
-2023,ircec_racd,27313,7574,IRCEC,,,,droit_direct_et_reversion,annee
-2024,ircec_racd,29438,8433,IRCEC,0.269,228,,droit_direct_et_reversion,annee
-2023,ircec_racl,7255,3312,IRCEC,,,,droit_direct_et_reversion,annee
-2024,ircec_racl,8210,3586,IRCEC,,,,droit_direct_et_reversion,annee
-2023,cafat_nouvelle_caledonie,76253,40862,CAFAT,,,,pensionnes,31_decembre
-2024,cafat_nouvelle_caledonie,64488,41790,CAFAT,,,,pensionnes,31_decembre
-2025,cafat_nouvelle_caledonie,63574,42748,CAFAT,0.087,,,pensionnes,31_decembre
+2023,ircec_raap,47198,20236,IRCEC,,,1981,droit_direct,annee
+2024,ircec_raap,47440,23355,IRCEC,0.824,312,2199,droit_direct,annee
+2025,ircec_raap,47972,26853,IRCEC,0.905,312,2456,droit_direct,annee
+2023,ircec_racd,27313,6909,IRCEC,,,665,droit_direct,annee
+2024,ircec_racd,29438,7692,IRCEC,0.269,228,741,droit_direct,annee
+2025,ircec_racd,27403,8559,IRCEC,0.280,216,837,droit_direct,annee
+2023,ircec_racl,7255,2839,IRCEC,,,473,droit_direct,annee
+2024,ircec_racl,8210,3075,IRCEC,0.080,84,511,droit_direct,annee
+2025,ircec_racl,8846,3364,IRCEC,0.084,84,564,droit_direct,annee
+2023,cafat_nouvelle_caledonie,76253,36529,CAFAT,,,4483,droit_direct,annee
+2024,cafat_nouvelle_caledonie,64488,37265,CAFAT,,,4510,droit_direct,annee
+2025,cafat_nouvelle_caledonie,63574,38135,CAFAT,0.087,,4553,droit_direct,annee
 2024,cssm_mayotte,,3579,CSSM,,,,droit_direct_et_reversion,31_decembre
 2022,asv_conventionnes,122955,83840,CARMF,,,21478,droit_direct,1er_juillet
 2023,asv_conventionnes,122389,87859,CARMF,,,22004,droit_direct,1er_juillet
 2024,asv_conventionnes,122762,91553,CARMF,,,22551,droit_direct,1er_juillet
 2025,asv_conventionnes,124722,94862,CARMF,,,23015,droit_direct,1er_juillet
-2003,cps_polynesie,76209,15584,CPS,,,,droit_direct_et_reversion,annee
-2004,cps_polynesie,77875,16662,CPS,,,,droit_direct_et_reversion,annee
-2005,cps_polynesie,79124,17658,CPS,,,,droit_direct_et_reversion,annee
-2006,cps_polynesie,81417,18752,CPS,,,,droit_direct_et_reversion,annee
-2007,cps_polynesie,84721,19910,CPS,,,,droit_direct_et_reversion,annee
-2008,cps_polynesie,82765,21293,CPS,,,,droit_direct_et_reversion,annee
-2009,cps_polynesie,80340,22703,CPS,,,,droit_direct_et_reversion,annee
-2010,cps_polynesie,78009,24407,CPS,,,,droit_direct_et_reversion,annee
-2011,cps_polynesie,75932,26199,CPS,,,,droit_direct_et_reversion,annee
-2012,cps_polynesie,74655,27728,CPS,,,,droit_direct_et_reversion,annee
-2013,cps_polynesie,73292,28627,CPS,,,,droit_direct_et_reversion,annee
-2014,cps_polynesie,73009,29177,CPS,,,,droit_direct_et_reversion,annee
-2015,cps_polynesie,73455,29390,CPS,,,,droit_direct_et_reversion,annee
-2016,cps_polynesie,75248,30770,CPS,,,,droit_direct_et_reversion,annee
-2017,cps_polynesie,77807,31602,CPS,,,,droit_direct_et_reversion,annee
-2018,cps_polynesie,78659,32835,CPS,,,,droit_direct_et_reversion,annee
-2019,cps_polynesie,80360,34662,CPS,,,,droit_direct_et_reversion,annee
-2020,cps_polynesie,77178,34613,CPS,,,,droit_direct_et_reversion,annee
-2003,cps_polynesie_tranche_b,30595,4210,CPS,,,,droit_direct_et_reversion,annee
-2004,cps_polynesie_tranche_b,31663,4712,CPS,,,,droit_direct_et_reversion,annee
-2005,cps_polynesie_tranche_b,33168,5108,CPS,,,,droit_direct_et_reversion,annee
-2006,cps_polynesie_tranche_b,35510,5524,CPS,,,,droit_direct_et_reversion,annee
-2007,cps_polynesie_tranche_b,37128,6091,CPS,,,,droit_direct_et_reversion,annee
-2008,cps_polynesie_tranche_b,38948,6721,CPS,,,,droit_direct_et_reversion,annee
-2009,cps_polynesie_tranche_b,38237,7332,CPS,,,,droit_direct_et_reversion,annee
-2010,cps_polynesie_tranche_b,37660,8062,CPS,,,,droit_direct_et_reversion,annee
-2011,cps_polynesie_tranche_b,37056,8981,CPS,,,,droit_direct_et_reversion,annee
-2012,cps_polynesie_tranche_b,36587,9764,CPS,,,,droit_direct_et_reversion,annee
-2013,cps_polynesie_tranche_b,35951,10386,CPS,,,,droit_direct_et_reversion,annee
-2014,cps_polynesie_tranche_b,35008,10758,CPS,,,,droit_direct_et_reversion,annee
-2015,cps_polynesie_tranche_b,35652,11063,CPS,,,,droit_direct_et_reversion,annee
-2016,cps_polynesie_tranche_b,36349,11727,CPS,,,,droit_direct_et_reversion,annee
-2017,cps_polynesie_tranche_b,37099,12196,CPS,,,,droit_direct_et_reversion,annee
-2018,cps_polynesie_tranche_b,38493,12902,CPS,,,,droit_direct_et_reversion,annee
-2019,cps_polynesie_tranche_b,39601,13975,CPS,,,,droit_direct_et_reversion,annee
-2020,cps_polynesie_tranche_b,37024,13954,CPS,,,,droit_direct_et_reversion,annee
+2003,cps_polynesie,76209,13585,COSR,,,2766,droit_direct,annee
+2004,cps_polynesie,77875,14553,COSR,,,2943,droit_direct,annee
+2005,cps_polynesie,79124,15458,COSR,,,3145,droit_direct,annee
+2006,cps_polynesie,81417,16474,COSR,,,3313,droit_direct,annee
+2007,cps_polynesie,84721,17496,COSR,,,3541,droit_direct,annee
+2008,cps_polynesie,82765,18811,COSR,,,3757,droit_direct,annee
+2009,cps_polynesie,80340,20140,COSR,,,3946,droit_direct,annee
+2010,cps_polynesie,78009,21741,COSR,,,4173,droit_direct,annee
+2011,cps_polynesie,75932,23439,COSR,,,4421,droit_direct,annee
+2012,cps_polynesie,74655,24871,COSR,,,4619,droit_direct,annee
+2013,cps_polynesie,73292,25685,COSR,,,4836,droit_direct,annee
+2014,cps_polynesie,73009,26183,COSR,,,5003,droit_direct,annee
+2015,cps_polynesie,73455,26339,COSR,,,5135,droit_direct,annee
+2016,cps_polynesie,75248,27665,COSR,,,5338,droit_direct,annee
+2017,cps_polynesie,77807,28413,COSR,,,5544,droit_direct,annee
+2018,cps_polynesie,78659,29592,COSR,,,5732,droit_direct,annee
+2019,cps_polynesie,80360,31463,COSR,,,5870,droit_direct,annee
+2020,cps_polynesie,77178,31408,COSR,,,5961,droit_direct,annee
+2023,cps_polynesie,71142,30458,CPS,,,6286,droit_direct,31_decembre
+2003,cps_polynesie_tranche_b,30595,3772,COSR,,,491,droit_direct,annee
+2004,cps_polynesie_tranche_b,31663,4210,COSR,,,556,droit_direct,annee
+2005,cps_polynesie_tranche_b,33168,4565,COSR,,,615,droit_direct,annee
+2006,cps_polynesie_tranche_b,35510,4939,COSR,,,656,droit_direct,annee
+2007,cps_polynesie_tranche_b,37128,5444,COSR,,,732,droit_direct,annee
+2008,cps_polynesie_tranche_b,38948,6022,COSR,,,811,droit_direct,annee
+2009,cps_polynesie_tranche_b,38237,6577,COSR,,,885,droit_direct,annee
+2010,cps_polynesie_tranche_b,37660,7246,COSR,,,962,droit_direct,annee
+2011,cps_polynesie_tranche_b,37056,8092,COSR,,,1041,droit_direct,annee
+2012,cps_polynesie_tranche_b,36587,8821,COSR,,,1110,droit_direct,annee
+2013,cps_polynesie_tranche_b,35951,9399,COSR,,,1181,droit_direct,annee
+2014,cps_polynesie_tranche_b,35008,9710,COSR,,,1274,droit_direct,annee
+2015,cps_polynesie_tranche_b,35652,9950,COSR,,,1346,droit_direct,annee
+2016,cps_polynesie_tranche_b,36349,10573,COSR,,,1421,droit_direct,annee
+2017,cps_polynesie_tranche_b,37099,10963,COSR,,,1525,droit_direct,annee
+2018,cps_polynesie_tranche_b,38493,11589,COSR,,,1634,droit_direct,annee
+2019,cps_polynesie_tranche_b,39601,12616,COSR,,,1713,droit_direct,annee
+2020,cps_polynesie_tranche_b,37024,12540,COSR,,,1700,droit_direct,annee
+2023,cps_polynesie_tranche_b,35357,12305,CPS,,,2095,droit_direct,31_decembre
 2022,gerants_debits_tabac,25078,37696,PAP,,,,pensionnes,annee
-2019,fonctionnaires_pacifique,10699,5183,GNC,,,,droit_direct_et_reversion,31_decembre
-2020,fonctionnaires_pacifique,10947,5307,GNC,,,,droit_direct_et_reversion,31_decembre
+2025,gerants_debits_tabac,22365,38428,PAP,,,,pensionnes,annee
+2025,cese_membres,153,865,PAP,,,,pensionnes,annee
+2023,enseignants_prive_additionnel,118694,65045,CGE,,,1807,droit_direct,31_decembre
+2021,cultes_alsace_moselle,0,746,SRE,,,98,droit_direct,31_decembre
+2022,cultes_alsace_moselle,0,753,SRE,,,98,droit_direct,31_decembre
+2023,cultes_alsace_moselle,0,757,SRE,,,106,droit_direct,31_decembre
+2024,cultes_alsace_moselle,0,765,SRE,,,104,droit_direct,31_decembre
+2025,cultes_alsace_moselle,0,777,SRE,,,106,droit_direct,31_decembre
+2019,fonctionnaires_pacifique,10333,5184,CTC_NC,,,,droit_direct_et_reversion,31_decembre
+2020,fonctionnaires_pacifique,10421,5307,CTC_NC,,,,droit_direct_et_reversion,annee
+2021,fonctionnaires_pacifique,10335,5625,CTC_NC,,,,droit_direct_et_reversion,annee
+2022,fonctionnaires_pacifique,10418,5728,CTC_NC,,,,droit_direct_et_reversion,annee
+2023,fonctionnaires_pacifique,10518,6051,CTC_NC,,,,droit_direct_et_reversion,annee
 2020,wallis_et_futuna,2303,822,IEOM,,,,retraites,30_juin
 2021,wallis_et_futuna,2257,833,IEOM,,,,retraites,30_juin
 2022,wallis_et_futuna,2344,845,IEOM,,,,retraites,30_juin
@@ -235,8 +329,10 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2020,canssm_personnel,90,598,CDC,,,,pensions,31_decembre
 2021,canssm_personnel,72,568,CDC,,,,pensions,31_decembre
 2025,assemblees_parlementaires,,1926,ASSEMBLEE_NATIONALE,,,,pensionnes,31_decembre
+2024,senateurs,,757,SENAT,,,,pensionnes,31_decembre
 2025,senateurs,,746,SENAT,,,,pensionnes,31_decembre
-2025,personnel_assemblee_nationale,,1445,ASSEMBLEE_NATIONALE,,,,pensionnes,31_decembre
+2025,personnel_assemblee_nationale,839,1145,PERSONNEL_AN,,,300,droit_direct,31_decembre
+2024,personnel_senat,,1215,SENAT,,,,pensionnes,31_decembre
 2025,personnel_senat,,1258,SENAT,,,,pensionnes,31_decembre
 2025,regime_general,21901057,14894844,CNAV,,,672606,droit_direct,31_decembre
 2024,agirc_arrco,20059735,,AGIRC_ARRCO,,,,cotisants_seuls,31_decembre
@@ -246,12 +342,25 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2024,crpnpac,36000,20400,CRPN,,,5100,droit_direct,annee
 2025,rafp,4400000,659774,ERAFP,,,,rentes,31_decembre
 2025,carmf_complementaire,127260,93692,CARMF_COMPLEMENTAIRE,,,,droit_direct,1er_juillet
-2016,polynesie_milieu_rural,,6517,CTC,,,,pensionnes,annee
-2017,polynesie_milieu_rural,,6699,CTC,,,,pensionnes,annee
-2018,polynesie_milieu_rural,,6809,CTC,,,,pensionnes,annee
-2019,polynesie_milieu_rural,,6970,CTC,,,,pensionnes,annee
-2020,polynesie_milieu_rural,,6968,CTC,,,,pensionnes,annee
+2025,cavec_complementaire,22399,12589,CAVEC,,,2809,droit_direct,31_decembre
+2025,cavamac_complementaire,12452,18814,CAVAMAC,,,9374,droit_direct,31_decembre
+2025,carpv_complementaire,12239,5095,CARPV,,,1695,droit_direct,annee
+2016,polynesie_milieu_rural,0,6517,CTC,,,,pensionnes,annee
+2017,polynesie_milieu_rural,0,6699,CTC,,,,pensionnes,annee
+2018,polynesie_milieu_rural,0,6809,CTC,,,,pensionnes,annee
+2019,polynesie_milieu_rural,0,6970,CTC,,,,pensionnes,annee
+2020,polynesie_milieu_rural,0,6968,CTC,,,,pensionnes,annee
+2023,polynesie_milieu_rural,0,6596,CPS,,,,pensionnes,31_decembre
 2024,carco,10000,8000,CARCO,,,,rentes,annee
 2025,chemins_fer_secondaires,0,1242,CNAV_COMPTES,,,,retraites,31_decembre
-2022,ortf,0,34,PAP_ORTF,,,,pensionnes,annee
-2024,ortf,0,20,PAP_ORTF,,,,pensionnes,annee
+2022,ortf,0,29,PAP_PENSIONS,,,,pensionnes,1er_juillet
+2023,ortf,0,24,PAP_PENSIONS,,,,pensionnes,1er_juillet
+2024,ortf,0,21,PAP_PENSIONS,,,,pensionnes,1er_juillet
+2025,ortf,0,15,PAP_PENSIONS,,,,pensionnes,1er_juillet
+2026,ortf,0,12,PAP_PENSIONS,,,,pensionnes,1er_juillet
+2020,cps_saint_pierre_et_miquelon,,1683,CPS_SPM,,,,droit_direct,annee
+2021,cps_saint_pierre_et_miquelon,,1717,CPS_SPM,,,,droit_direct,annee
+2022,cps_saint_pierre_et_miquelon,,1772,CPS_SPM,,,,droit_direct,annee
+2023,cps_saint_pierre_et_miquelon,,1825,CPS_SPM,,,,droit_direct,annee
+2024,cps_saint_pierre_et_miquelon,,1880,CPS_SPM,,,,droit_direct,annee
+2025,cps_saint_pierre_et_miquelon,,1955,CPS_SPM,,,264,droit_direct,annee

@@ -8480,23 +8480,21 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 107 fiches : 67 régimes en cours, 23 fermés et 17 fiches
-annexes. Liste confrontée à six IA, chaque statut au tableau « qui cotise où »
-de l'Union Retraite. Lire `docs/definitions.md` avant d'ajouter une fiche ou un
-chiffre. Reste, dans l'ordre : la décote des artisans d'avant juin 2009 ; les bonifications
+(`regimes/`) a 107 fiches : 67 régimes en cours, 23 fermés et 17 annexes. Liste
+confrontée à six IA et à l'Union Retraite. Lire `docs/definitions.md` avant
+d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les effectifs que
+publie la Caisse des dépôts, dont les sites rouvrent le 28 décembre (note du
+second classeur) ; la décote des artisans d'avant juin 2009 ; les bonifications
 militaires dans la surcote du privé ; les taux de cotisation de 2027, dès
 parution ; le chômage des maîtres du privé aux complémentaires, après 1994 ; la
 réforme calédonienne ; les séries des fiches à une seule année ; la pension
 moyenne ; les règlements du port de Strasbourg et des sénateurs, un relevé de
-points d'un notaire d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ;
-deux règles à relire au site de la CNRACL ; les listes de la Cnav. Notes
-récentes :
+points d'un notaire d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux
+règles à relire à la CNRACL ; les listes de la Cnav. Notes récentes :
+`193/2026-12-26-les-effectifs-du-second-classeur.md`,
 `193/2026-12-26-les-deux-analyses-de-claude.md`,
 `193/2026-12-26-l-allocation-des-liberaux.md`,
-`193/2026-12-26-l-analyse-de-perplexity.md`,
-`193/2026-12-26-la-seconde-analyse-de-chatgpt.md`,
-`193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
-`193/2026-12-26-le-sixieme-des-electriciens.md`.
+`193/2026-12-26-la-retenue-des-regimes-speciaux.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

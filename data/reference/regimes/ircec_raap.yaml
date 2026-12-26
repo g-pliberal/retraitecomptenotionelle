@@ -341,14 +341,14 @@ caisse:
     Pension = points × valeur du point. En 2026, un point coûte 90,30 € et
     rapporte {regle.servi.1.valeur_point_euros} € de pension par an.
   argent: >-
-    Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour 5
-    530 auteurs du livre, au titre du prêt en bibliothèque (6 millions d'euros
-    en 2024, rapport d'activité de l'IRCEC).
+    Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour
+    5 657 auteurs du livre, au titre du prêt en bibliothèque (7,1 millions
+    d'euros en 2025, rapport d'activité de l'IRCEC).
   decide: >-
     Le conseil d'administration de l'IRCEC, sous des statuts que le
     gouvernement approuve par arrêté.
   fait: >-
-    Ses bénéficiaires montent vite : {retraites_premiere_annee} en
+    Ses retraités sont de plus en plus nombreux : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}.
   simulateur: >-
     Avant 2016, il compte la cotisation la plus basse, six points par an. La

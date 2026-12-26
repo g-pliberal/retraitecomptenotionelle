@@ -35,6 +35,7 @@ inventaire:
     - {reference: "décret n° 94-1146 du 26 décembre 1994 portant coordination des régimes métropolitains et polynésiens de sécurité sociale, article 2 (le « régime de protection sociale en milieu rural » nommé à côté de celui des salariés)", id: LEGIARTI000006777962, fiche: "décret n° 94-1146 du 26 décembre 1994, article 2 : un régime distinct de celui des salariés"}
     - {reference: "chambre territoriale des comptes de la Polynésie française, « Caisse de prévoyance sociale : ensemble des prestations apportées », exercices 2016 et suivants, délibéré du 24 mars 2022 (bénéficiaires et pensions de 2016 à 2020 ; hors JORF)", id: null}
     - {reference: "conseil d'orientation et de suivi des retraites de la Polynésie française, rapport annuel 2020, p. 45 et 46 (« une existence éphémère de 1979 à 1995 » ; pensions financées par le régime de solidarité ; hors JORF)", id: null}
+    - {reference: "Caisse de prévoyance sociale de la Polynésie française, rapport annuel 2023, p. 111 et 113 (« Depuis 1995 […] il n'est plus possible de cotiser à ce régime » ; 6 596 bénéficiaires fin 2023 ; hors JORF)", id: null}
   raison_hors_champ: >-
     Fermé à toute nouvelle affiliation depuis février 1995, seize ans après sa
     création : plus aucune carrière ne s'y ouvre. Ses pensions valaient en
@@ -60,9 +61,6 @@ caisse:
   argent: >-
     Le régime de solidarité de la Polynésie paie ses pensions : 2,6 milliards de
     francs Pacifique en 2020, environ 22 millions d'euros.
-  cotisants_manquent: >-
-    Source cherchée : ses derniers affiliés en activité, que ni la Caisse de
-    prévoyance sociale ni la chambre territoriale des comptes ne comptent.
   decide: L'assemblée de la Polynésie française, par loi du pays.
   fait: >-
     Seize ans d'affiliations, de 1979 à 1995, et encore {retraites}

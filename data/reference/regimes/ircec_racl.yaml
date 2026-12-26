@@ -241,8 +241,8 @@ caisse:
     l'IRCEC).
   decide: Le conseil d'administration de l'IRCEC, sous le décret du 4 décembre 1961.
   fait: >-
-    {cotisants} cotisants en {annee}, {cotisants_premiere_annee} un an plus
-    tôt.
+    {cotisants} cotisants en {annee}, {cotisants_premiere_annee} en
+    {premiere_annee}.
   simulateur: >-
     Ce que rapporte un point en 2026 est appliqué à toute la carrière, et le
     revenu minimum pour être affilié est ignoré.

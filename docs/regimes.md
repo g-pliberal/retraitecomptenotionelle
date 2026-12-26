@@ -160,7 +160,7 @@ entreprise ou d'un métier.
 | Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) (`gerants_debits_tabac`) | spécial | depuis 1963 | ◐ partiel | `gerant_debit_tabac` | Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais le coefficient de référence, que rien ne publie, est estimé par le prix du tabac, et la valeur du point de 1964 à 2005 par les limites des tranches. Les services d'avant 1963 ne donnent aucun point ; le taux d'avant 1990 est projeté. |
 | Caisse des retraites de l'Imprimerie nationale | spécial | 1927-2013 | ⊘ hors champ | — | Régime éteint : les documents budgétaires du programme 195 comptent dix affiliés en 2007 et constatent l'extinction fin 2013 « avec le décès du dernier pensionné » ; aucun assuré vivant n'y a de droit, il n'y a rien à simuler. |
 | Régime spécial de retraite du Crédit foncier de France | spécial | 1930-1988 | ⊘ hors champ | — | Transféré au régime général au 1er janvier 1989, pensions et cotisants compris : les droits acquis avant 1989 deviennent une rente forfaitaire du régime général, la moitié du plafond de 1988 pour cent cinquante trimestres (décret n° 89-157, fiche `credit_foncier_transfert_1989`), et le reste est une retraite d'entreprise, servie par assureurs depuis 2009. Le dépôt n'a pas le barème du régime spécial d'avant 1989 (décret du 6 août 1931). |
-| Régime de retraite des personnels de l'ORTF | spécial | depuis 1964, fermé en 1975 | ⊘ hors champ | — | Régime en extinction, sans cotisant depuis 1975 : vingt allocataires au début de 2024. Les agents de l'Office relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget général en 2026. |
+| Régime de retraite des personnels de l'ORTF | spécial | depuis 1964, fermé en 1975 | ⊘ hors champ | — | Régime en extinction, sans cotisant depuis 1975 : douze allocataires au 1er juillet 2026. Les agents de l'Office relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) : 30 000 euros prévus pour 2027. |
 | Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM) | spécial | — | ⊘ hors champ | — | Un régime en extinction, géré par l'État depuis 1993, dont la Cnav assure l'équilibre depuis 2025 (L. 134-3, 3°, j) : il n'y a plus de carrière à simuler. Son règlement, approuvé en 1996, n'est pas publié (fiche `regies_ferroviaires_pensions_en_extinction`). |
 | Régimes de retraite complémentaire du personnel des Journaux officiels | spécial | depuis 1905, fermé en 2025 | ✚ à modéliser | — | Rien n'est porté. Il faudrait le service journalier de référence de la presse quotidienne nationale, année par année, que la convention collective fixe et que le Journal officiel ne publie pas ; les statuts d'avant 2025, que l'index ne porte pas ; et un statut pour ce personnel, que le menu range aujourd'hui avec les salariés du privé. Le texte ne dit pas que les services comptés par année de présence font une pension annuelle : la dépense de 2024 le laisse déduire. |
 | Régimes de retraite complémentaire des pilotes maritimes, station par station | spécial | depuis 1928 | ✚ à modéliser | — | Aucun règlement de caisse n'a été trouvé publié : le préfet de région les arrête, et les règlements locaux lus, ceux de la Loire et de Lorient, y renvoient sans les reproduire. Il faudrait, station par station, les conditions d'âge et de service, le taux de la pension et la part des recettes que la caisse prend, puis la recette partagée entre les pilotes. Aucun statut ne distingue le pilote des autres marins. |
@@ -800,8 +800,8 @@ le compense. La cotisation est de 3,60 % des produits de l'office, 3,80 % en 202
 pension a été la même que celle de la section C, la complémentaire proportionnelle de
 tous les notaires : chacune fait 34,26 % de leur pension moyenne en 2023
 ([rapport d'activité 2023, page 13](https://cprn.fr/wp-content/uploads/cprn-rapport-dactivite-2023.pdf)).
-Ils sont plus de 320 en activité
-([lettre de la caisse, juillet 2026, page 7](https://cprn.fr/wp-content/uploads/Fil-Info-N%C2%B021_pap.pdf)).
+Ils étaient 334 en activité fin novembre 2025
+([inspections générales des finances et de la justice, page 258](https://www.justice.gouv.fr/sites/default/files/2026-03/rapport_bilan_loi_CAECE.pdf)).
 Le dépôt l'avait croisé le 6 novembre 2026, à l'article 7 du décret n° 2026-418, et rangé
 parmi les régimes qu'il ne calcule pas.
 
@@ -1014,8 +1014,8 @@ maintenant son statut, « Écrivain ou traducteur ». Le modèle, qui le rangeai
 peintres, lui donnait des points de complémentaire dès 1977.
 
 **D'autres précisions.** L'Association pour la prévoyance collective, et non l'État, paie les
-anciens agents de l'ORTF : ils étaient vingt au début de 2024
-([projet annuel de performances 2025, page 60](https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/Regimes_sociaux_retraite.pdf)).
+anciens agents de l'ORTF : ils étaient douze au 1er juillet 2026
+([projet annuel de performances 2027, page 78](https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128300/file/PAP%202027%20-%20Pensions.pdf)).
 Les chemins de fer secondaires avaient encore 1 242 retraités fin 2025 (comptes de la Cnav,
 page 221). La Cavimac a remplacé la caisse des cultes le 1er janvier 2000, et non en 1998
 (loi n° 99-641, article 71, `LEGIARTI000006758180`). La Cnav équilibre le régime du chemin de
@@ -1138,6 +1138,50 @@ retraites supplémentaires obligatoires (`kerialis`, `carco`, `cpcea_retraite_su
 pilotes maritimes, le personnel de la caisse des mines et les élus du Pacifique. La seconde,
 trois : les notaires d'Alsace-Moselle, les Journaux officiels et les pilotes maritimes ; elle
 dit n'avoir pas pu vérifier les élus du Pacifique.
+
+## Les effectifs relus : un second classeur de ChatGPT
+
+Le propriétaire a donné, le 26 décembre 2026, un second classeur de ChatGPT : les mêmes
+régimes, avec pour chacun ses cotisants et ses retraités. Chaque nombre neuf a été cherché dans
+le document officiel dont il vient ; seul ce qui s'y lit est entré dans les fiches.
+
+**Quatre régimes n'avaient aucun effectif.** Les membres du CESE : 153 cotisants et 865
+pensionnés en 2025
+([projet annuel de performances 2027, page 74](https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128260/file/PAP%202027%20-%20R%C3%A9gimes%20sociaux%20et%20de%20retraite.pdf)).
+Le régime additionnel des maîtres du privé : 118 694 cotisants et 65 045 retraités fin 2023
+([compte général de l'État de 2025, page 200](https://www.budget.gouv.fr/documentation/file-download/33247)).
+Les ministres des cultes d'Alsace-Moselle : 777 retraités fin 2025, et personne ne cotise, l'État
+payant seul leur pension
+([Service des retraites de l'État](https://retraitesdeletat.gouv.fr/statistiques/autres-regimes.html)).
+Saint-Pierre-et-Miquelon : 1 955 retraités et 264 réversions en 2025
+([rapport d'activités de sa caisse, page 28](https://www.secuspm.com/images/PDF/CPS/lacps/RA2025.pdf)) ;
+ses cotisants n'y sont pas.
+
+**D'autres montraient un nombre plus ancien, ou compté autrement.**
+
+| Régime | La fiche disait | Elle dit |
+|---|---|---|
+| Buralistes | 25 078 cotisants et 37 696 pensionnés en 2022 | 22 365 et 38 428 en 2025 |
+| Salariés de Nouvelle-Calédonie | 63 574 cotisants et 42 748 pensionnés en 2025, réversions comprises | 63 574 et 38 135, et 4 553 veuves et veufs |
+| Fonctionnaires de Nouvelle-Calédonie | 10 947 affiliés et 5 307 pensionnés fin 2020 | 10 518 cotisants et 6 051 pensionnés en 2023 |
+| Salariés de Polynésie, première tranche | 77 178 et 34 613 en 2020, réversions comprises | 71 142 et 30 458 fin 2023, et 6 286 réversions |
+| Artistes-auteurs, premier étage | 47 440 et 25 554 en 2024, réversions comprises | 47 972 et 26 853 en 2025, et 2 456 réversions |
+| Personnel de l'Assemblée nationale | 1 445 pensionnés en 2025, ayants droit compris | 839 cotisants, 1 145 retraités et 300 ayants droit |
+
+**Trois caisses de libéraux comptent leur complémentaire**, quand leur fiche montrait les
+effectifs de la base : les experts-comptables, dont trois cotisants sur dix sont salariés, les
+agents d'assurance et les vétérinaires. Pour neuf autres régimes, le dernier compte publié est
+ancien ; la fiche le cite avec son année, sans le mettre en tête.
+
+**Aucun trait ne relie plus deux sources qui ne comptent pas la même chose.** La courbe d'une
+fiche s'arrête où finit la source qui la trace, et la fiche nomme les deux.
+
+**Ce que le classeur dit de faux, ou de dépassé.** 42 326 retraités en Polynésie : c'est une
+somme de retraités et de réversions, tous régimes réunis. 889 retraités des cultes
+d'Alsace-Moselle : ce sont tous les bénéficiaires, veuves et orphelins compris. 3 570 retraités
+des chemins de fer secondaires : c'était en 2019, il en restait 1 242 fin 2025. 51 686 retraités
+à la RATP : l'annexe 1 du projet de loi de financement pour 2027 l'imprime, quand les Comptes de
+la Sécurité sociale, d'où viennent les autres nombres de sa ligne, disent 51 606.
 
 ## Ce qui a été cherché sans être trouvé
 

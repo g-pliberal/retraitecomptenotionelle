@@ -34,6 +34,8 @@ inventaire:
   textes:
     - {reference: "règlement de la Caisse de retraites des membres du Conseil économique, social et environnemental au 1er janvier 2025, articles 4, 7, 8, 17 et 20 (lecese.fr, hors JORF)", id: null, fiche: "règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)"}
     - {reference: "loi n° 57-761 du 10 juillet 1957 et décret n° 59-601 du 5 mai 1959 (institution de la caisse)", id: null}
+    - {reference: "loi n° 2023-270 du 14 avril 2023, article 1er VI et IX (les membres désignés à compter du 1er septembre 2023 au régime général et à l'Ircantec)", id: JORFARTI000047445082, fiche: "loi n° 2023-270 du 14 avril 2023, article 1er : les membres désignés depuis le 1er septembre 2023 au régime général"}
+    - {reference: "projet annuel de performances 2027 de la mission « Régimes sociaux et de retraite », programme 195, action 12, p. 74 (153 cotisants et 865 pensionnés en 2025 ; la Cnav équilibre la caisse en 2027 ; hors JORF)", id: null}
   manque: >-
     La retenue de 3,42 fois celle de la fonction publique est lue ; le
     Conseil ne verse pas de cotisation à taux mais une subvention
@@ -599,12 +601,15 @@ caisse:
     Des années de mandat, par une retenue égale à 3,42 fois celle d'un
     fonctionnaire.
   calcul: Pension = indemnité × un taux par annuité, au règlement de la caisse.
-  argent: Les retenues des membres et une subvention d'équilibre du Conseil.
-  effectifs_manquent: >-
-    Source cherchée : les pensionnés et les membres qui cotisent encore, que
-    le CESE ne publie pas.
+  argent: >-
+    Les retenues des membres, 0,5 million d'euros au projet de budget de 2027
+    pour 10,2 de pensions. La Cnav paie le reste, et l'État la rembourse à
+    partir de 2027.
+  chiffres: {suivi: caisse}
   decide: Le bureau du CESE, par son règlement, sous la loi de 1957.
-  fait: Fermée en 2023, elle ne garde que les membres désignés avant.
+  fait: >-
+    Fermée aux membres désignés depuis septembre 2023 : {cotisants} cotisaient
+    encore en {annee}, pour {retraites} pensionnés.
   simulateur: >-
-    La subvention que verse le Conseil n'est pas comptée ; la pension, elle, suit
+    La subvention qui l'équilibre n'est pas comptée ; la pension, elle, suit
     le règlement.

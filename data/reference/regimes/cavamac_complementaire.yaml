@@ -607,4 +607,4 @@ caisse:
   simulateur: >-
     Les commissions sont estimées par une moyenne de la profession, et ce que
     rapportait un point avant 2023 est supposé le même qu'aujourd'hui.
-  chiffres: {suivi: cnavpl, code: cavamac}
+  chiffres: {suivi: cnavpl, code: cavamac, tete: [CAISSE, CAISSE]}

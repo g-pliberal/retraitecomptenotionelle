@@ -54,6 +54,11 @@ OBSERVES = {
     "cavimac": (2024, 17_683, 28_968, 934, 0.61),
     # CARMF, rapport d'activité 2025, p. 13 et 18, au 1er juillet.
     "carmf": (2025, 127_260, 93_692, None, 1.36),
+    # Brochure de la CAVEC, p. 10 ; statistiques de la CAVAMAC en ligne ; rapport
+    # d'activité 2025 de la CARPV, p. 8 : la complémentaire, le 31 décembre.
+    "cavec": (2025, 22_399, 12_589, 2_809, 1.78),
+    "cavamac": (2025, 12_452, 18_814, 9_374, 0.66),
+    "carpv": (2025, 12_239, 5_095, 1_695, 2.40),
     "msa_rco": (2024, 420_847, 616_621, 26_921, 0.68),
     "cnbf_complementaire": (2024, 78_047, 15_731, 3_423, 4.96),
 }
@@ -156,7 +161,10 @@ def test_la_tete_ecrit_ses_nombres_et_les_veuves_a_part(caisses, fiches, ident):
     assert f"{_ecrit(c['retraites'])} retraités" in tete
     if c.get("reversions"):
         # Cour des comptes, p. 14 : « conjoints ou enfants des affiliés décédés ».
-        mots = "conjoints ou enfants" if ident == "crpn" else "veuves et veufs qui n'ont ici"
+        # Les caisses de libéraux comptent des pensions de réversion.
+        mots = {"crpn": "conjoints ou enfants", "cavec": "pensions de réversion",
+                "cavamac": "pensions de réversion", "carpv": "pensions de réversion"}.get(
+                    ident, "veuves et veufs qui n'ont ici")
         assert f"{_ecrit(c['reversions'])} {mots}" in tete
 
 
@@ -165,7 +173,8 @@ def test_la_fiche_nomme_la_source_de_sa_tete(caisses, fiches):
     noms = {"CCSS": "Comptes de la Sécurité sociale", "DREES": "DREES",
             "CNAV": "Cnav", "AGIRC_ARRCO": "Agirc-Arrco",
             "CNBF": "CNBF", "CRPN": "Cour des comptes", "ERAFP": "ERAFP",
-            "CARMF_COMPLEMENTAIRE": "CARMF"}
+            "CARMF_COMPLEMENTAIRE": "CARMF", "CAVEC": "CAVEC", "CAVAMAC": "CAVAMAC",
+            "CARPV": "CARPV"}
     for ident in OBSERVES:
         fiche = fiches[ident]
         suite = _sources(fiche)

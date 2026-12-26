@@ -20,18 +20,19 @@ inventaire:
     - {reference: "code de la sécurité sociale, L. 134-3, k (solde du régime, au titre des allocations supplémentaires de retraite, porté par la Cnav)", id: LEGIARTI000051288904, fiche: "code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav"}
     - {reference: "arrêté du 26 juin 1980, retraite complémentaire des anciens agents non journalistes de l'Office placés en position spéciale", id: JORFTEXT000000832737, fiche: "arrêté du 26 juin 1980 : la retraite « sur-complémentaire » des non-journalistes"}
     - {reference: "arrêté du 14 avril 1980, validation pour la retraite des services accomplis à l'ORTF", id: JORFTEXT000000855476}
-    - {reference: "projet annuel de performances 2025 (p. 60), programme 195, action 07 : des prestations « liquidées et payées par l'association pour la prévoyance collective (APC) » ; 20 allocataires au premier trimestre 2024, 34 au premier trimestre 2022 selon l'édition 2023, p. 67 (hors JORF)", id: null}
+    - {reference: "projet annuel de performances 2025 (p. 60), programme 195, action 07 : des prestations « liquidées et payées par l'association pour la prévoyance collective (APC) » (hors JORF)", id: null}
+    - {reference: "projet annuel de performances 2027 du compte « Pensions », p. 78 : « Au 1er juillet 2026, 12 allocataires bénéficient de ce dispositif contre 15 en date du 1er juillet 2025 » (hors JORF)", id: null}
     - {reference: "lois de finances, programme 195, action « versements liés à la liquidation de l'ORTF »", id: JORFARTI000023316030}
   raison_hors_champ: >-
-    Régime en extinction, sans cotisant depuis 1975 : vingt allocataires au
-    début de 2024. Les agents de l'Office relevaient du régime général et de
+    Régime en extinction, sans cotisant depuis 1975 : douze allocataires au 1er
+    juillet 2026. Les agents de l'Office relevaient du régime général et de
     l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la
     position spéciale des agents nés en 1919 ou avant, puis leurs
     « allocations supplémentaires de retraite » (loi n° 74-696, article
     30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) :
-    58 000 euros du budget général en 2026.
+    30 000 euros prévus pour 2027.
 caisse:
-  relue: {le: 2026-12-26, regle: "87f08fea8ea2"}
+  relue: {le: 2026-12-26, regle: "1132e1e76c83"}
   ident: ortf
   rang: 485
   famille: special
@@ -46,13 +47,13 @@ caisse:
     et à la complémentaire des anciens agents.
   argent: >-
     L'APC paie ; depuis 2025, la Cnav la rembourse (code de la sécurité
-    sociale, L. 134-3), et l'État rembourse la Cnav : 58 000 € au budget de
-    2026.
+    sociale, L. 134-3), et l'État rembourse la Cnav : 30 000 € prévus pour
+    2027.
   chiffres: {suivi: caisse}
   decide: Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.
   fait: >-
-    Il restait 34 allocataires au début de 2022, et {retraites} au début
-    de {annee}.
+    Il lui reste {retraites} allocataires en {annee}, contre
+    {retraites_premiere_annee} en {premiere_annee}.
   simulateur: >-
     Il n'a plus de cotisant depuis 1975. Ses agents se calculent au régime général
     et à l'Ircantec.

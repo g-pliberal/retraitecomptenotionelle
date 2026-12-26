@@ -561,8 +561,8 @@ caisse:
     L'assemblée de la Polynésie française, par loi du pays ; le conseil des
     ministres fixe le taux, le plancher et le plafond.
   fait: >-
-    Ses bénéficiaires ont plus que triplé, de {retraites_premiere_annee} en
-    {premiere_annee} à {retraites} en {annee}.
+    Ses retraités ont plus que triplé en vingt ans, de
+    {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.
   simulateur: >-
     Le prix du point n'est pas publié avant 2024 : il applique à toute la carrière
     ce qu'un point rapporte en 2026. Le départ anticipé n'y est pas.

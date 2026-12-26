@@ -390,4 +390,4 @@ caisse:
   simulateur: >-
     Les montants de cotisation d'avant 2016 sont estimés, et les règles d'âge lues
     en 2021 sont supposées les mêmes avant.
-  chiffres: {suivi: cnavpl, code: carpv, point: carpv_complementaire}
+  chiffres: {suivi: cnavpl, code: carpv, tete: [CAISSE, CAISSE], point: carpv_complementaire}

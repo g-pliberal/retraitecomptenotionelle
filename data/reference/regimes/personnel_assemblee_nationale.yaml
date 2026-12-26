@@ -44,13 +44,10 @@ caisse:
   argent: >-
     Des cotisations et, pour près des trois quarts, une subvention de
     l'Assemblée : 48,57 millions d'euros en 2025.
-  cotisants_manquent: >-
-    Source cherchée : le nombre de fonctionnaires qui cotisent ; le rapport de
-    l'Assemblée dit seulement qu'il baisse, les contractuels n'y cotisant pas.
   decide: Le Bureau de l'Assemblée nationale, après avis des syndicats du personnel.
   fait: >-
-    {retraites} pensionnés fin {annee} : 1 145 anciens fonctionnaires et 300
-    ayants droit.
+    {cotisants} fonctionnaires cotisent pour {retraites} retraités : les
+    contractuels qui remplacent une partie des partants cotisent ailleurs.
   simulateur: >-
     Aucun métier du simulateur n'y mène : son règlement n'est publié que par
     morceaux, sans la valeur de l'annuité.

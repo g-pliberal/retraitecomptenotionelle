@@ -99,16 +99,19 @@ def test_les_fonctionnaires_de_l_etat_se_comptent_sans_double_compte(caisses):
 
 
 @pytest.mark.parametrize("ident,mot", [
-    # Les réversions sont comprises : Commission des comptes, IRCEC, COSR, CLR, CSSM.
+    # Les réversions sont comprises : Commission des comptes, CLR, CSSM.
     ("opera_de_paris", "1 959 bénéficiaires"),
     ("comedie_francaise", "448 bénéficiaires"), ("seita", "6 131 bénéficiaires"),
-    ("ircec_raap", "25 554 bénéficiaires"), ("cps_polynesie", "34 613 bénéficiaires"),
-    ("fonctionnaires_pacifique", "5 307 bénéficiaires"),
+    ("fonctionnaires_pacifique", "6 051 bénéficiaires"),
     ("cssm_mayotte", "3 579 bénéficiaires"),
-    # « Pensionnés » au rapport de la CAFAT et au PAP, « pensions » à celui de
-    # la Caisse des dépôts, « emplois déclarés » à celui de l'IEOM.
-    ("cafat_nouvelle_caledonie", "42 748 pensionnés"),
-    ("gerants_debits_tabac", "37 696 pensionnés"),
+    # La CPS ne dit pas si les pensions du milieu rural sont toutes propres.
+    ("polynesie_milieu_rural", "6 596 bénéficiaires"),
+    # « Pensionnés » au PAP, « allocataires » à celui du compte « Pensions »,
+    # « pensions » au rapport de la Caisse des dépôts, « emplois déclarés » à
+    # celui de l'IEOM.
+    ("gerants_debits_tabac", "38 428 pensionnés"),
+    ("cese_membres", "865 pensionnés"),
+    ("ortf", "12 allocataires"),
     ("canssm_personnel", "568 pensions"),
     ("wallis_et_futuna", "2 395 emplois déclarés"),
 ])
@@ -134,9 +137,9 @@ def test_l_asv_compte_ses_medecins_et_ses_conjoints_a_part(caisses, fiches):
 def test_les_complementaires_de_liberaux_disent_que_leurs_effectifs_sont_ceux_de_la_base(fiches):
     for section in SECTIONS:
         fiche = fiches[section.ident]
-        # La CARMF publie ceux de sa complémentaire.
+        # Quatre caisses publient ceux de leur complémentaire.
         assert ("au régime de base" in fiche[:fiche.index("Comment on gagne")]) \
-            == (section.ident != "carmf"), section.ident
+            == (section.ident not in ("carmf", "cavec", "cavamac", "carpv")), section.ident
 
 
 def test_un_superlatif_se_verifie_aux_effectifs(caisses):

@@ -3553,14 +3553,11 @@ const PENSIONNES = { retraite: "pensionné", retraites: "pensionnés" };
 const ALLOCATAIRES = { retraite: "allocataire", retraites: "allocataires" };
 const MOTS_DES_EFFECTIFS = {
   CCSS: BENEFICIAIRES,
-  IRCEC: BENEFICIAIRES,
-  CPS: BENEFICIAIRES,
-  GNC: BENEFICIAIRES,
+  CTC_NC: BENEFICIAIRES,
   CSSM: BENEFICIAIRES,
-  CTC: BENEFICIAIRES,
+  polynesie_milieu_rural: BENEFICIAIRES,
   CARCO: ALLOCATAIRES,
-  PAP_ORTF: ALLOCATAIRES,
-  CAFAT: PENSIONNES,
+  PAP_PENSIONS: ALLOCATAIRES,
   PAP: PENSIONNES,
   ASSEMBLEE_NATIONALE: PENSIONNES,
   SENAT: PENSIONNES,
@@ -3572,11 +3569,30 @@ const MOTS_DES_EFFECTIFS = {
 };
 
 /** Ceux qu'une fiche compte à part de ses retraités : d'ordinaire, qui n'a
- * dans la caisse que la réversion d'un autre. */
+ * dans la caisse que la réversion d'un autre. Des pensions de réversion, un
+ * retraité de la caisse peut aussi en toucher une. */
+const REVERSIONS = "pensions de réversion";
 const SURVIVANTS = {
   asv_conventionnes: "conjoints survivants",
+  cultes_alsace_moselle: "conjoints survivants",
   crpn: "conjoints ou enfants d'affiliés décédés",
+  enseignants_prive_additionnel: "allocataires indirects",
+  personnel_assemblee_nationale: "ayants droit",
+  cavamac: REVERSIONS,
+  cavec: REVERSIONS,
+  carpv: REVERSIONS,
+  cps_polynesie: REVERSIONS,
+  cps_polynesie_tranche_b: REVERSIONS,
+  cps_saint_pierre_et_miquelon: REVERSIONS,
+  ircec_raap: REVERSIONS,
+  ircec_racd: REVERSIONS,
+  ircec_racl: REVERSIONS,
 };
+
+function survivantsComptes(ident, c) {
+  return !c.reversions ? "" : `, et ${g.nombre(c.reversions, 0)} `
+    + (SURVIVANTS[ident] || "veuves et veufs qui n'ont ici que la réversion");
+}
 
 function motsDesEffectifs(ident, c) {
   return { cotisant: "cotisant", cotisants: "cotisants", retraite: "retraité",
@@ -3605,8 +3621,8 @@ function personnagesDeLaCaisse(ident, c, t) {
   if (t.sansRapport) return `<p>${t.sansRapport}</p>`;
   if (c.retraites === null) return effectifsInconnus(t);
   const mots = motsDesEffectifs(ident, c);
-  if (c.cotisants === null) return cotisantsInconnus(t, c, mots);
-  if (!c.cotisants) return personneNePaie(c, mots);
+  if (c.cotisants === null) return cotisantsInconnus(ident, t, c, mots);
+  if (!c.cotisants) return personneNePaie(ident, c, mots);
   const rapport = c.cotisants / c.retraites;
   const figure = (x, classe, part, rang) => {
     const corps = `<circle cx="${x}" cy="14" r="9"/>`
@@ -3639,21 +3655,20 @@ function personnagesDeLaCaisse(ident, c, t) {
       : `${mots.cotisant} pour ${rapportEcrit(1 / rapport)} ${mots.retraites}`;
   // La CNAVPL compte les affiliés de chaque section à la base commune.
   const base = c.source === "CNAVPL" && !c.sources_de_tete ? ", au régime de base" : "";
-  const conjoints = !c.reversions ? "" : SURVIVANTS[ident]
-    ? `, et ${g.nombre(c.reversions, 0)} ${SURVIVANTS[ident]}`
-    : `, et ${g.nombre(c.reversions, 0)} veuves et veufs qui n'ont ici que la réversion`;
   return `<p class="caisse-chiffre">${grand}</p><p>${phrase}</p>`
     + `<svg class="caisse-gens" viewBox="0 0 ${largeur} 60" aria-hidden="true">`
     + `${actifs}<text x="${xPour}" y="40">pour</text>${retraites}</svg>`
     + `<p class="caisse-note">${g.nombre(c.cotisants, 0)} ${mots.cotisants}, `
-    + `${retraitesComptes(c, mots)} ${observes(c, mots)}${conjoints}${base}.</p>`;
+    + `${retraitesComptes(c, mots)} ${observes(c, mots)}`
+    + `${survivantsComptes(ident, c)}${base}.</p>`;
 }
 
 /**
- * Un régime fermé n'a plus de cotisant (7 décembre 2026) : pas de rapport à
- * dessiner, des retraités seuls, qu'un autre paie.
+ * Un régime fermé n'a plus de cotisant (7 décembre 2026), et celui des cultes
+ * d'Alsace-Moselle n'en a jamais eu : pas de rapport à dessiner, des retraités
+ * seuls, qu'un autre paie.
  */
-function personneNePaie(c, mots) {
+function personneNePaie(ident, c, mots) {
   const corps = (x) => `<g class="retraite"><circle cx="${x}" cy="14" r="9"/>`
     + `<rect x="${x - 12}" y="26" width="24" height="32" rx="10"/></g>`;
   const n = Math.min(Math.max(Math.round(c.retraites), 1), 8);
@@ -3663,19 +3678,20 @@ function personneNePaie(c, mots) {
     + "paient ces pensions</p>"
     + `<svg class="caisse-gens" viewBox="0 0 ${Math.max(20 + n * 30, 200)} 60" `
     + `aria-hidden="true">${dessin}</svg>`
-    + `<p class="caisse-note">Le rapport ne lui compte pas de cotisant, et `
-    + `${retraitesComptes(c, mots)} ${observes(c, mots)}.</p>`;
+    + `<p class="caisse-note">${retraitesComptes(c, mots)} ${observes(c, mots)}`
+    + `${survivantsComptes(ident, c)}.</p>`;
 }
 
 /**
  * Une caisse qui ne publie pas ses cotisants (7 décembre 2026) : pas de
  * rapport inventé, les retraités seuls, et la source qui les donnerait.
  */
-function cotisantsInconnus(t, c, mots) {
+function cotisantsInconnus(ident, t, c, mots) {
   return "<p class=\"caisse-chiffre\">?</p><p>ses cotisants ne sont pas "
     + "publiés</p>"
     + `<p class="caisse-note">${retraitesComptes(c, mots)} `
-    + `${observes(c, mots)}. ${t.cotisantsManquent || ""}</p>`;
+    + `${observes(c, mots)}${survivantsComptes(ident, c)}. `
+    + `${t.cotisantsManquent || ""}</p>`;
 }
 
 /**
@@ -3755,6 +3771,11 @@ const SOURCES_DE_TETE = {
     CRPN: "nombre arrondi, au rapport de la Cour des comptes de décembre 2025",
     ERAFP: "agents qui ont cotisé, nombre arrondi, au rapport 2025 de l'ERAFP",
     CARMF_COMPLEMENTAIRE: "au 1er juillet, au rapport d'activité 2025 de la CARMF",
+    CAVEC: "70 % de libéraux et 30 % de salariés, à la brochure de la CAVEC, "
+      + "le 31 décembre",
+    CAVAMAC: "agents, sans leurs 89 conjoints collaborateurs, aux statistiques "
+      + "2025 de la CAVAMAC",
+    CARPV: "au rapport d'activité 2025 de la CARPV",
   },
   retraites: {
     DREES: "à l'enquête de la DREES auprès des caisses",
@@ -3765,6 +3786,9 @@ const SOURCES_DE_TETE = {
       + "capitaux uniques compris, et trouve 1,42 cotisant pour un",
     ERAFP: "rentes en paiement, au même rapport",
     CARMF_COMPLEMENTAIRE: "au même rapport, dans la complémentaire",
+    CAVEC: "à la même brochure, dans la complémentaire",
+    CAVAMAC: "aux mêmes statistiques, dans la complémentaire, le 31 décembre",
+    CARPV: "au même rapport, dans la complémentaire",
   },
 };
 
@@ -3780,6 +3804,8 @@ const PRECISIONS_DE_TETE = {
     + "2022, puis des Comptes.",
   cnbf_complementaire: " La loi affilie les mêmes personnes au régime de base "
     + "et à la complémentaire.",
+  cps_polynesie: " Le rapport de 2023 imprime 300 458 retraités, pour 36 040 "
+    + "pensionnés tous régimes réunis : un zéro de trop.",
 };
 
 /**
@@ -3819,35 +3845,42 @@ function sourcesDeLaTete(ident, c) {
  * 2026) : le rapport qui les publie, et ce qu'il appelle un retraité.
  */
 const SOURCE_DES_EFFECTIFS = {
-  IRCEC: "Cotisants, hors taxés d'office, et prestataires de droits propres "
-    + "ou de réversion, aux rapports d'activité de l'IRCEC.",
-  CAFAT: "Salariés et pensionnés au 31 décembre, au rapport d'activité 2025 "
-    + "de la CAFAT.",
+  IRCEC: "Cotisants, hors taxés d'office, et retraités de droits propres, aux "
+    + "rapports d'activité de l'IRCEC, de 2023 à 2025.",
+  CAFAT: "Salariés au 31 décembre, et retraités payés dans l'année, au rapport "
+    + "d'activité 2025 de la CAFAT.",
   CSSM: "Bénéficiaires d'une pension, réversions comprises, au rapport "
     + "d'activité 2024 de la CSSM.",
   CARMF: "Médecins conventionnés, et médecins retraités qui touchent l'ASV, "
     + "sans les conjoints survivants, au 1er juillet, aux rapports du "
     + "directeur 2022 et 2023 et aux rapports d'activité 2024 et 2025 de la "
     + "CARMF.",
-  CPS: "Cotisants et pensionnés, réversions comprises, au rapport public "
-    + "annuel 2021 du COSR de Polynésie française, d'après la CPS : le dernier "
-    + "en ligne. Source cherchée pour 2021 et après : les rapports annuels de "
-    + "la CPS.",
-  CTC: "Bénéficiaires payés dans l'année, au rapport 2022 de la chambre "
-    + "territoriale des comptes de la Polynésie française sur la CPS. Source "
-    + "cherchée pour la suite : les rapports annuels de la CPS.",
+  CPS: "En tête de fiche, les effectifs du 31 décembre 2023, au rapport "
+    + "annuel 2023 de la CPS, le dernier en ligne. Source cherchée pour la "
+    + "suite : ses rapports de 2024 et de 2025.",
+  COSR: "Courbe : cotisants et pensions de droit direct, au rapport public "
+    + "annuel 2021 du COSR de Polynésie française. Les deux ne comptent pas les "
+    + "cotisants de la même façon, et ne se suivent pas.",
+  CPS_SPM: "Bénéficiaires d'une retraite personnelle, au rapport d'activités "
+    + "2025 de la CPS de Saint-Pierre-et-Miquelon.",
+  CTC: "Courbe : bénéficiaires payés dans l'année, au rapport 2022 de la "
+    + "chambre territoriale des comptes de la Polynésie française sur la CPS.",
   CARCO: "Cotisants et allocataires de 2024, nombres arrondis, à la notice 2026 "
     + "de la CARCO.",
   CNAV_COMPTES: "Retraités en paiement au 31 décembre 2025, aux états financiers "
     + "2025 de la Cnav, qui sert leurs pensions.",
-  PAP: "Cotisants et pensionnés, au projet annuel de performances de la "
-    + "mission « Régimes sociaux et de retraite » du PLF 2026.",
-  PAP_ORTF: "Allocataires du premier trimestre 2024, au projet annuel de "
-    + "performances de la mission « Régimes sociaux et de retraite » du PLF "
-    + "2025 ; le PLF 2026 ne les compte plus.",
-  GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
-    + "2020, au communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars "
-    + "2022. Source cherchée pour la suite : les rapports d'activité de la CLR.",
+  PAP: "Cotisants et pensionnés, aux projets annuels de performances de la "
+    + "mission « Régimes sociaux et de retraite », jusqu'à celui de 2027.",
+  PAP_PENSIONS: "Allocataires au 1er juillet, aux projets annuels de "
+    + "performances du compte « Pensions », de 2023 à 2027.",
+  CTC_NC: "Cotisants et pensionnés, réversions comprises, aux rapports de la "
+    + "chambre territoriale des comptes de la Nouvelle-Calédonie, d'après la "
+    + "caisse ; 2024 n'y est pas. Source cherchée pour la suite : les rapports "
+    + "d'activité de la CLR.",
+  SRE: "Pensions de droit direct au 31 décembre, aux statistiques du Service "
+    + "des retraites de l'État.",
+  CGE: "Actifs affiliés et allocataires directs au 31 décembre 2023, la "
+    + "dernière évaluation du régime, au compte général de l'État de 2025.",
   IEOM: "Emplois déclarés à la CPSWF au 30 juin, sans les fonctionnaires de "
     + "l'État, et retraités de l'année, aux rapports annuels économiques de "
     + "l'IEOM, 2021 à 2025, d'après la CPSWF.",
@@ -3857,16 +3890,26 @@ const SOURCE_DES_EFFECTIFS = {
     + "Source cherchée pour la suite : un rapport d'après 2021.",
   ASSEMBLEE_NATIONALE: "Pensionnés au 31 décembre 2025, au rapport de la "
     + "commission des comptes de l'Assemblée nationale.",
-  SENAT: "Pensionnés au 31 décembre 2025, au rapport du Sénat sur ses comptes.",
+  PERSONNEL_AN: "Fonctionnaires en activité au 31 décembre 2025, au projet "
+    + "annuel de performances 2027 des pouvoirs publics ; retraités le même "
+    + "jour, au rapport de la commission des comptes de l'Assemblée nationale.",
+  SENAT: "Pensionnés au 31 décembre, au rapport du Sénat sur ses comptes de 2025.",
 };
+
+/** Les sources d'un régime que compte sa caisse : celle de sa tête et, quand sa
+ * courbe vient d'ailleurs, celle de sa courbe. */
+function sourcesDesEffectifs(ident, c) {
+  return [[c.source, PRECISIONS_DE_TETE[ident]], [c.source_de_la_courbe]]
+    .filter(([source]) => SOURCE_DES_EFFECTIFS[source])
+    .map(([source, precision]) => (
+      `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[source]}${precision || ""}</p>`)).join("");
+}
 
 function demographieDeLaCaisse(ident, c) {
   const d = c.demographie;
   if (d && d.annees.length === 1) {
     return `<p>Une seule année relevée, ${d.annees[0]} : la série viendra des `
-      + "rapports des années d'avant.</p>"
-      + (SOURCE_DES_EFFECTIFS[c.source]
-        ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "");
+      + `rapports des années d'avant.</p>${sourcesDesEffectifs(ident, c)}`;
   }
   if (!d || d.annees.length < 2) return "";
   const plusGrand = Math.max(...d.cotisants, ...d.retraites);
@@ -3899,8 +3942,7 @@ function demographieDeLaCaisse(ident, c) {
       ? "<p class=\"caisse-note\">Cotisants, et bénéficiaires d'une pension de "
         + "vieillesse, de droit direct ou de réversion, au rapport à la "
         + "Commission des comptes de la Sécurité sociale.</p>"
-      : SOURCE_DES_EFFECTIFS[c.source]
-        ? `<p class="caisse-note">${SOURCE_DES_EFFECTIFS[c.source]}</p>` : "";
+      : sourcesDesEffectifs(ident, c);
   const projetee = c.observe_jusqu_en && !repere
     ? "<p class=\"caisse-note\">Toute cette courbe est une projection du COR.</p>" : "";
   const courbes = cotisantsPublies ? `${titre(mots.cotisants)} et ${mots.retraites}`

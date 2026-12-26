@@ -474,18 +474,29 @@ def _fiche_de_la_complementaire(caisse: Caisse, cotisants_du_cor, observes: Obse
     }
 
 
+def _annees_de_la_courbe(sources: dict[int, str]) -> list[int]:
+    """Les années qu'une courbe peut relier, de la source de chacune : celles
+    de la dernière source qui en compte deux. Aucun trait ne passe d'une source
+    à l'autre, qui ne comptent pas la même chose ; faute de deux années, la
+    dernière seule."""
+    for source in (sources[annee] for annee in sorted(sources, reverse=True)):
+        annees = sorted(annee for annee, autre in sources.items() if autre == source)
+        if len(annees) > 1:
+            return annees
+    return [max(sources)]
+
+
 def _fiche_de_sa_caisse(caisse: Caisse, regimes: Path) -> dict:
-    """La fiche d'un régime que compte sa caisse : cotisants (``None`` quand
-    elle ne les publie pas) et retraités d'année en année, sans trou jusqu'à
-    la dernière, les réserves que publie le rapport de la dernière, et les
-    conjoints survivants quand il les compte à part (``reversions``)."""
+    """La fiche d'un régime que compte sa caisse : en tête, la dernière année,
+    ses cotisants (``None`` quand elle ne les publie pas), ses retraités, les
+    réversions quand elle les compte à part, et les réserves de son rapport ;
+    dessous, les années d'une même source, la sienne ou, s'il n'y en a qu'une,
+    celle d'avant (``source_de_la_courbe``)."""
     lignes = {int(l["annee"]): l for l in _lignes(regimes / "effectifs_caisses_propres.csv")
               if l["regime"] == caisse.code}
     derniere = max(lignes)
-    premiere = derniere
-    while premiere - 1 in lignes:
-        premiere -= 1
-    annees = list(range(premiere, derniere + 1))
+    annees = _annees_de_la_courbe({annee: l["source"] for annee, l in lignes.items()})
+    source_de_la_courbe = lignes[annees[-1]]["source"]
 
     def cotisants(annee: int) -> int | None:
         valeur = lignes[annee]["cotisants"]
@@ -511,6 +522,8 @@ def _fiche_de_sa_caisse(caisse: Caisse, regimes: Path) -> dict:
         "historique_reserves": None,
         "point": None,
         "source": fin["source"],
+        **({"source_de_la_courbe": source_de_la_courbe}
+           if source_de_la_courbe != fin["source"] else {}),
         "annee": derniere,
     }
 

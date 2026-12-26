@@ -17170,7 +17170,7 @@ true
 "court":"PCV des auxiliaires médicaux",
 "decide":"Le gouvernement, par décret : le n° 2008-1044 du 10 octobre 2008 fixe le forfait, l'ajustement et les points.",
 "droits":"Des points : 24,5 par an pour le forfait, 222 € à la charge de l'auxiliaire en 2025, et d'autres pour l'ajustement de 0,40 % du revenu.",
-"effectifsManquent":"Source cherchée : un rapport d'activité de la CARPIMKO plus récent que celui de 2021, qui ne compte que les retraités de la caisse, tous régimes confondus (75 751 droits propres fin 2021), ou une demande à la caisse.",
+"effectifsManquent":"Source cherchée : un rapport d'activité de la CARPIMKO plus récent que celui de 2021, qui ne compte que les retraités de la caisse, tous régimes confondus (75 751 droits propres fin 2021), ou une demande à la caisse. Fin juin 2008, la CNAVPL comptait dans cet étage 139 475 cotisants, 23 250 retraités et 1 946 réversions.",
 "fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus grande part de la cotisation.",
 "famille":"independant",
 "gerePar":"CARPIMKO",
@@ -17188,7 +17188,7 @@ true
 "court":"PCV des dentistes",
 "decide":"Le gouvernement, par décret : le n° 2007-458 du 25 mars 2007 fixe le forfait, l'ajustement et la valeur du point.",
 "droits":"Des points : dix par an pour le forfait, 1 648,76 € à la charge du dentiste en 2025, et jusqu'à 1,93 de plus pour l'ajustement sur le revenu.",
-"effectifsManquent":"Source cherchée : les PCV comptées à part par la CARCDSF, dont les « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes confondus 41 200 dentistes cotisants et 25 300 retraités.",
+"effectifsManquent":"Source cherchée : les PCV comptées à part par la CARCDSF, dont les « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes confondus 41 200 dentistes cotisants et 25 300 retraités. Fin juin 2008, la CNAVPL comptait dans cet étage 36 304 cotisants, 11 615 retraités et 3 335 réversions.",
 "fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus grande part de la cotisation.",
 "famille":"independant",
 "gerePar":"CARCDSF",
@@ -17223,7 +17223,7 @@ true
 "court":"PCV des biologistes",
 "decide":"Le gouvernement, par décret : le n° 2007-597 du 24 avril 2007 fixe le forfait, l'ajustement et la valeur du point.",
 "droits":"Des points : 262 par an pour le forfait, 713 € à la charge du biologiste en 2025, et jusqu'à 50 de plus pour l'ajustement sur le revenu.",
-"effectifsManquent":"Source cherchée : les PCV comptées à part par la CAVP, dont les « chiffres clés » 2025 comptent 2 843 biologistes cotisants, mais les allocataires de tous ses régimes ensemble.",
+"effectifsManquent":"Source cherchée : les PCV comptées à part par la CAVP, dont les « chiffres clés » 2025 comptent 2 843 biologistes cotisants, mais les allocataires de tous ses régimes ensemble. Fin 2011, l'Inspection générale des affaires sociales comptait dans cet étage 3 725 cotisants, 2 141 retraités et 369 réversions.",
 "fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie la plus grande part de la cotisation.",
 "famille":"independant",
 "gerePar":"CAVP",
@@ -17241,7 +17241,7 @@ true
 "court":"PCV des sages-femmes",
 "decide":"Le gouvernement, par décret : le n° 2011-2002 du 28 décembre 2011 fixe le forfait et la valeur du point.",
 "droits":"Dix-huit points par an pour un forfait de 780 €, dont 260 € à la charge de la sage-femme en 2025, sans part sur le revenu.",
-"effectifsManquent":"Source cherchée : les PCV comptées à part par la CARCDSF, dont les « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes confondus 9 200 sages-femmes cotisantes et 2 400 retraitées.",
+"effectifsManquent":"Source cherchée : les PCV comptées à part par la CARCDSF, dont les « chiffres clés » au 31 décembre 2025 ne comptent que tous régimes confondus 9 200 sages-femmes cotisantes et 2 400 retraitées. Fin juin 2008, la CNAVPL comptait dans cet étage 2 724 cotisantes, 987 retraitées et 38 réversions.",
 "fait":"Le conventionnement oblige à cotiser, et l'assurance maladie paie les deux tiers du forfait.",
 "famille":"independant",
 "gerePar":"CARCDSF",
@@ -17293,7 +17293,7 @@ true
 "court":"Salariés de Nouvelle-Calédonie",
 "decide":"Le congrès de la Nouvelle-Calédonie, par délibération ; le conseil d'administration de la CAFAT fixe chaque année la valeur du point, son prix et le rendement. Le congrès a voté le 22 décembre 2026 une réforme pour juillet 2027, qui n'est pas encore promulguée.",
 "droits":"Des points, achetés par les cotisations sur le salaire.",
-"fait":"Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee}, {cotisants} fin {annee}, quand ses pensionnés montent.",
+"fait":"Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee}, {cotisants} fin {annee}, quand ses retraités montent.",
 "famille":"outre_mer",
 "gerePar":"CAFAT",
 "mode":"points",
@@ -17605,21 +17605,20 @@ true
 ]
 },
 "cese_membres":{
-"argent":"Les retenues des membres et une subvention d'équilibre du Conseil.",
+"argent":"Les retenues des membres, 0,5 million d'euros au projet de budget de 2027 pour 10,2 de pensions. La Cnav paie le reste, et l'État la rembourse à partir de 2027.",
 "calcul":"Pension = indemnité × un taux par annuité, au règlement de la caisse.",
 "court":"Membres du CESE",
 "decide":"Le bureau du CESE, par son règlement, sous la loi de 1957.",
 "droits":"Des années de mandat, par une retenue égale à 3,42 fois celle d'un fonctionnaire.",
-"effectifsManquent":"Source cherchée : les pensionnés et les membres qui cotisent encore, que le CESE ne publie pas.",
-"fait":"Fermée en 2023, elle ne garde que les membres désignés avant.",
+"fait":"Fermée aux membres désignés depuis septembre 2023 : {cotisants} cotisaient encore en {annee}, pour {retraites} pensionnés.",
 "famille":"elus",
 "mode":"annuités",
 "nom":"Régime de retraite des anciens membres du Conseil économique, social et environnemental",
 "pour":"Les membres du Conseil économique, social et environnemental désignés avant le 1er septembre 2023 ; les suivants vont au régime général et à l'Ircantec.",
 "rang":488,
 "regime":"cese_membres",
-"simulateur":"La subvention que verse le Conseil n'est pas comptée ; la pension, elle, suit le règlement.",
-"textes":[["règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)",null]]
+"simulateur":"La subvention qui l'équilibre n'est pas comptée ; la pension, elle, suit le règlement.",
+"textes":[["règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)",null],["loi n° 2023-270 du 14 avril 2023, article 1er : les membres désignés depuis le 1er septembre 2023 au régime général","JORFARTI000047445082"]]
 },
 "chemin_fer_franco_ethiopien":{
 "argent":"Plus aucune cotisation : l'État paie, depuis la loi du 12 juillet 1977. Depuis 2025, la Cnav équilibre ce régime et le budget de l'État la rembourse.",
@@ -17663,7 +17662,7 @@ true
 "court":"Chemins de fer d'Afrique du Nord",
 "decide":"Le Parlement, par la loi ; la caisse des cheminots verse pour l'État.",
 "droits":"Des années de service dans ces réseaux, avant les indépendances.",
-"effectifsManquent":"Source cherchée : le budget de l'État, qui prévoyait 2 554 bénéficiaires et 16,2 millions d'euros en 2023, contre 3 534 en 2020, et ne les compte plus à part depuis 2024. Aucun effectif observé n'a été trouvé.",
+"effectifsManquent":"Source cherchée : le budget de l'État, qui ne les compte plus à part depuis 2024. Il en comptait 4 137 fin 2018, le dernier effectif observé ; il en prévoyait 3 534 en 2020 et 2 554 en 2023, pour 16,2 millions d'euros.",
 "fait":"Environ 2 500 pensions prévues en 2023, pour des services d'avant les indépendances.",
 "famille":"special",
 "mode":"annuités",
@@ -17877,7 +17876,7 @@ true
 "court":"Notaires d'Alsace-Moselle",
 "decide":"Le conseil de la CPRN, après avis de quatre notaires d'Alsace-Moselle, propose le taux et le prix du point ; un décret les fixe chaque année.",
 "droits":"La cotisation, 3,80 % des produits de l'office en 2026, achète des points. Jusqu'en juillet 2026, le règlement promettait une pension en principe égale à celle de la section C, qui coûte 4,10 %.",
-"effectifsManquent":"Source cherchée : un rapport de la CPRN qui compte à part ses pensionnés. Elle dit plus de 320 notaires en activité en juillet 2026 ; le dernier compte complet est de la fin de 2011 : 250 cotisants et 155 pensionnés.",
+"effectifsManquent":"Source cherchée : un rapport de la CPRN qui compte à part ses pensionnés. Les inspections générales des finances et de la justice comptaient 334 notaires libéraux en Alsace-Moselle fin novembre 2025 ; le dernier compte complet est de la fin de 2011 : 250 cotisants et 155 pensionnés.",
 "fait":"Ailleurs, un notaire présente son successeur, qui lui paie sa charge. En Alsace-Moselle, il n'en a pas le droit : ce régime a été créé en 1951 pour le compenser.",
 "famille":"independant",
 "gerePar":"CPRN",
@@ -17920,7 +17919,7 @@ true
 "court":"Salariés de Polynésie",
 "decide":"L'assemblée de la Polynésie française, par loi du pays ; le conseil des ministres fixe chaque année le taux et le plafond.",
 "droits":"Des années d'assurance : trente-huit années pleines donnent le taux entier depuis 2023, au prorata en deçà.",
-"fait":"Ses bénéficiaires ont plus que doublé, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}, pour {cotisants_premiere_annee} puis {cotisants} cotisants.",
+"fait":"Ses retraités ont plus que doublé en vingt ans, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.",
 "famille":"outre_mer",
 "gerePar":"CPS",
 "mode":"annuités",
@@ -17941,7 +17940,7 @@ true
 "court":"Tranche B de Polynésie",
 "decide":"L'assemblée de la Polynésie française, par loi du pays ; le conseil des ministres fixe le taux, le plancher et le plafond.",
 "droits":"Des points : chaque année, le salaire de la tranche divisé par le salaire horaire de référence.",
-"fait":"Ses bénéficiaires ont plus que triplé, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.",
+"fait":"Ses retraités ont plus que triplé en vingt ans, de {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.",
 "famille":"outre_mer",
 "gerePar":"CPS",
 "mode":"points",
@@ -17959,10 +17958,10 @@ true
 "cps_saint_pierre_et_miquelon":{
 "argent":"Les cotisations n'en couvrent que la moitié : 17,4 millions d'euros de pensions en 2024, 8,5 de déficit, que la CNAM comble (IEDOM).",
 "calcul":"Pension = salaire annuel moyen × taux × (trimestres ÷ trimestres exigés), les formules du régime général.",
+"cotisantsManquent":"Source cherchée : le nombre de ses cotisants, que ni le rapport 2025 de la CPS ni l'IEDOM ne donnent.",
 "court":"Saint-Pierre-et-Miquelon",
 "decide":"Le Parlement et le gouvernement, par des textes propres à l'archipel, que la caisse prépare.",
 "droits":"Des trimestres, comme au régime général, avec une durée requise et des âges propres, en retard de quelques générations.",
-"effectifsManquent":"Source cherchée : les rapports d'activité de la CPS, qui ne sont pas en ligne ; l'IEDOM ne publie que ses comptes.",
 "fait":"Un régime calqué sur le régime général, que la solidarité nationale équilibre.",
 "famille":"outre_mer",
 "gerePar":"CPS",
@@ -18099,13 +18098,12 @@ true
 "textes":[["décret n° 87-175 du 16 mars 1987 : le régime des salariés de Mayotte","LEGIARTI000006770150"],["ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 : âge, durée, taux plein","LEGIARTI000033155436"]]
 },
 "cultes_alsace_moselle":{
-"argent":"L'État, sur son budget : les pensions sont « de l'État » depuis 2007.",
+"argent":"L'État, sur son budget, 17,4 millions d'euros en 2025 : les pensions sont « de l'État » depuis 2007.",
 "calcul":"Pension = traitement × 20/60 après dix ans, plus 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus ; à 60 ans depuis 2001.",
 "court":"Cultes d'Alsace-Moselle",
 "decide":"Le gouvernement, par décret, qui modifie la loi locale de 1909 ; le ministère de l'intérieur liquide.",
 "droits":"Des années de services, dix au moins ; aucune cotisation n'est retenue.",
-"effectifsManquent":"Source cherchée : le nombre de pensionnés, que l'État paie avec ses fonctionnaires. En fonction, 1 144 ministres des cultes au 31 décembre 2022 (réponse à la question écrite n° 7183, JO du 31 octobre 2023).",
-"fait":"Une pension de l'État sans cotisation, au barème d'une loi locale de 1909, d'avant le retour de l'Alsace-Moselle à la France.",
+"fait":"Une pension de l'État sans cotisation, au barème d'une loi locale de 1909, d'avant le retour de l'Alsace-Moselle à la France. 1 144 ministres des cultes étaient en fonction fin 2022 (réponse à la question écrite n° 7183, JO du 31 octobre 2023).",
 "famille":"special",
 "gerePar":"L'État",
 "mode":"annuités",
@@ -18241,7 +18239,6 @@ true
 "court":"Maîtres du privé, additionnel",
 "decide":"Le gouvernement, par décret et arrêté, sous la loi de 2005.",
 "droits":"Dix-sept ans de services de maître, un peu moins si vous en aviez déjà quinze avant 2015. Elle commence à l'âge légal, ou avec l'avantage temporaire de l'État. Sans ces années, vos cotisations vous sont rendues en un capital.",
-"effectifsManquent":"Source cherchée : les maîtres qui cotisent et les allocataires, que ni le régime ni le ministère ne publient.",
 "fait":"Un étage de plus, propre aux maîtres du privé, depuis la loi de 2005.",
 "famille":"prive",
 "mode":"pourcentage des autres pensions",
@@ -18277,7 +18274,7 @@ true
 "court":"Fonctionnaires de Nouvelle-Calédonie",
 "decide":"Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.",
 "droits":"Des années de services ; la pension d'ancienneté en demandait trente, six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.",
-"fait":"{cotisants} agents affiliés pour {retraites} pensionnés fin {annee} : {cotisants_par_retraite} pour un, quand ils étaient huit pour un en 1986.",
+"fait":"{cotisants} cotisants pour {retraites} pensionnés en {annee} : {cotisants_par_retraite} pour un, quand ils étaient huit pour un en 1986.",
 "famille":"public",
 "gerePar":"CLR",
 "mode":"annuités",
@@ -18326,12 +18323,12 @@ true
 "textes":[["décret n° 67-711 du 18 août 1967 : le régime des pensions des ouvriers des établissements industriels de l'État","LEGIARTI000006767403"],["décret n° 2004-1056 du 5 octobre 2004, article 8 : la pension tient lieu du régime général et de l'Ircantec","LEGIARTI000006781477"]]
 },
 "gerants_debits_tabac":{
-"argent":"Les cotisations des gérants, et pour les deux tiers une part du droit d'accise sur les tabacs ; depuis la loi de finances pour 2025, une subvention de l'État qui la remplace, 71,4 millions d'euros en 2026 (projet annuel de performances du PLF 2026).",
+"argent":"Les cotisations des gérants, et pour les deux tiers une part du droit d'accise sur les tabacs ; depuis la loi de finances pour 2025, une subvention de l'État qui la remplace, 72,2 millions d'euros votés pour 2026, 52 millions demandés pour 2027 (projet annuel de performances du PLF 2027).",
 "calcul":"Allocation = points × valeur de service, 2,44 € au 1er juillet 2026, à taux plein à 65 ans, ou dès 60 ans avec une réduction définitive ; avant quinze ans de gestion, une part de cette rente, ou un capital versé une fois. Les points d'avant 2005 sont estimés : leur prix d'achat n'est pas publié.",
 "court":"Buralistes",
 "decide":"Le gouvernement, par décret ; le ministre fixe chaque année le prix et la valeur du point.",
 "droits":"Des points, comptés sur les remises et non sur la cotisation : les remises de l'année, réduites par tranches, divisées par cent fois la valeur d'achat du point, 4,94 € au 1er janvier 2026.",
-"fait":"Un buraliste qui cotise pour un et demi qui touchent : {cotisants} cotisants pour {retraites} pensionnés en {annee}.",
+"fait":"Un buraliste cotise pour presque deux qui touchent : {cotisants} cotisants pour {retraites} pensionnés en {annee}, contre {cotisants_premiere_annee} pour {retraites_premiere_annee} en {premiere_annee}.",
 "famille":"independant",
 "mode":"points",
 "nom":"L'allocation viagère des gérants de débits de tabac (RAVGDT)",
@@ -18356,12 +18353,12 @@ true
 "textes":[["décret n° 70-1277 du 23 décembre 1970 portant création du régime","JORFTEXT000000306984"],["décret n° 2024-767 du 8 juillet 2024 : les médecins titulaires des CHU, depuis le 1er septembre 2024","JORFARTI000049908403"]]
 },
 "ircec_raap":{
-"argent":"Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour 5 530 auteurs du livre, au titre du prêt en bibliothèque (6 millions d'euros en 2024, rapport d'activité de l'IRCEC).",
+"argent":"Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour 5 657 auteurs du livre, au titre du prêt en bibliothèque (7,1 millions d'euros en 2025, rapport d'activité de l'IRCEC).",
 "calcul":"Pension = points × valeur du point. En 2026, un point coûte 90,30 € et rapporte 9,75 € de pension par an.",
 "court":"Artistes-auteurs",
 "decide":"Le conseil d'administration de l'IRCEC, sous des statuts que le gouvernement approuve par arrêté.",
 "droits":"Des points, achetés par une cotisation de 8 % des revenus artistiques.",
-"fait":"Ses bénéficiaires montent vite : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}.",
+"fait":"Ses retraités sont de plus en plus nombreux : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}.",
 "famille":"independant",
 "mode":"points",
 "nom":"La complémentaire des artistes-auteurs (RAAP, IRCEC)",
@@ -18411,7 +18408,7 @@ true
 "court":"Auteurs lyriques",
 "decide":"Le conseil d'administration de l'IRCEC, sous le décret du 4 décembre 1961.",
 "droits":"Des points, achetés par 6,5 % des droits d'auteur de l'année précédente.",
-"fait":"{cotisants} cotisants en {annee}, {cotisants_premiere_annee} un an plus tôt.",
+"fait":"{cotisants} cotisants en {annee}, {cotisants_premiere_annee} en {premiere_annee}.",
 "famille":"independant",
 "mode":"points",
 "nom":"La complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)",
@@ -18610,12 +18607,12 @@ true
 ]
 },
 "ortf":{
-"argent":"L'APC paie ; depuis 2025, la Cnav la rembourse (code de la sécurité sociale, L. 134-3), et l'État rembourse la Cnav : 58 000 € au budget de 2026.",
+"argent":"L'APC paie ; depuis 2025, la Cnav la rembourse (code de la sécurité sociale, L. 134-3), et l'État rembourse la Cnav : 30 000 € prévus pour 2027.",
 "calcul":"Une retraite « sur-complémentaire », ajoutée aux pensions de droit commun et à la complémentaire des anciens agents.",
 "court":"ORTF",
 "decide":"Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.",
 "droits":"Des services à l'Office, jusqu'à sa dissolution.",
-"fait":"Il restait 34 allocataires au début de 2022, et {retraites} au début de {annee}.",
+"fait":"Il lui reste {retraites} allocataires en {annee}, contre {retraites_premiere_annee} en {premiere_annee}.",
 "famille":"special",
 "gerePar":"l'Association pour la prévoyance collective (APC)",
 "mode":"forfait",
@@ -18654,11 +18651,10 @@ true
 "personnel_assemblee_nationale":{
 "argent":"Des cotisations et, pour près des trois quarts, une subvention de l'Assemblée : 48,57 millions d'euros en 2025.",
 "calcul":"Pension = traitement × un taux par annuité ; 64 ans à partir de la génération 1969, comme dans la fonction publique.",
-"cotisantsManquent":"Source cherchée : le nombre de fonctionnaires qui cotisent ; le rapport de l'Assemblée dit seulement qu'il baisse, les contractuels n'y cotisant pas.",
 "court":"Personnel de l'Assemblée nationale",
 "decide":"Le Bureau de l'Assemblée nationale, après avis des syndicats du personnel.",
 "droits":"Des années de service comme fonctionnaire de l'Assemblée.",
-"fait":"{retraites} pensionnés fin {annee} : 1 145 anciens fonctionnaires et 300 ayants droit.",
+"fait":"{cotisants} fonctionnaires cotisent pour {retraites} retraités : les contractuels qui remplacent une partie des partants cotisent ailleurs.",
 "famille":"public",
 "gerePar":"l'Assemblée nationale",
 "mode":"annuités",
@@ -18672,7 +18668,7 @@ true
 "personnel_senat":{
 "argent":"En 2025 : 4,93 millions d'euros de cotisations du personnel et 13,58 du Sénat, pour 63,99 de pensions ; les placements de la caisse paient le reste.",
 "calcul":"Celui du règlement de la caisse, que le Sénat ne publie pas.",
-"cotisantsManquent":"Source cherchée : le nombre de fonctionnaires qui cotisent, que le Sénat ne publie pas ; il compte 1 096 personnels en 2025.",
+"cotisantsManquent":"Source cherchée : le nombre de fonctionnaires qui cotisent, que le Sénat ne publie pas ; il compte 1 096 personnels fin 2025, outre 151 contractuels.",
 "court":"Personnel du Sénat",
 "decide":"Le Bureau du Sénat et ses Questeurs.",
 "droits":"Des années de service comme fonctionnaire du Sénat.",
@@ -18714,7 +18710,6 @@ true
 "polynesie_milieu_rural":{
 "argent":"Le régime de solidarité de la Polynésie paie ses pensions : 2,6 milliards de francs Pacifique en 2020, environ 22 millions d'euros.",
 "calcul":"Pension = points × valeur du point, aux règles du régime des salariés polynésiens, à 62 ans depuis 2023.",
-"cotisantsManquent":"Source cherchée : ses derniers affiliés en activité, que ni la Caisse de prévoyance sociale ni la chambre territoriale des comptes ne comptent.",
 "court":"Polynésie, milieu rural",
 "decide":"L'assemblée de la Polynésie française, par loi du pays.",
 "droits":"Des points sur le revenu déclaré, avec cinq années de cotisation au moins.",
@@ -18923,7 +18918,7 @@ true
 "court":"Maîtres du privé, départ anticipé",
 "decide":"Le gouvernement, par décret, codifié au code de l'éducation ; l'APC liquide et paie pour l'État.",
 "droits":"Les services d'enseignement ; quinze ans au moins pour partir à l'âge du maître public.",
-"effectifsManquent":"Source cherchée : le nombre de maîtres servis par l'APC, que ni le rapport annuel de performances 2024 de l'enseignement scolaire ni le projet annuel de la mission ne publient.",
+"effectifsManquent":"Source cherchée : le nombre de maîtres servis par l'APC, que ni le rapport annuel de performances 2024 de l'enseignement scolaire ni le projet annuel de la mission ne publient. En 2010, ils étaient environ 13 400, avec ceux de l'enseignement agricole (compte général de l'État).",
 "fait":"Un avantage temporaire : il s'éteint quand le régime général prend le relais.",
 "famille":"public",
 "gerePar":"APC",
@@ -18942,7 +18937,7 @@ true
 "court":"Sapeurs-pompiers volontaires",
 "decide":"Le Parlement, par la loi de 1996 ; l'APFR gère et contrôle.",
 "droits":"Des années de service, par tranches de cinq ans.",
-"effectifsManquent":"Source cherchée : les bénéficiaires, que l'APFR, qui gère la prestation, ne publie pas.",
+"effectifsManquent":"Source cherchée : les bénéficiaires, que l'APFR, qui gère la prestation, ne publie pas. La prestation qu'elle a remplacée en avait 14 284 en 2015 ; l'allocation de vétérance, que touchent les plus anciens, 92 241 en 2019 (rapport de l'Assemblée nationale n° 4154).",
 "fait":"Une reconnaissance du volontariat plus qu'une retraite.",
 "famille":"special",
 "mode":"forfait",
@@ -19054,7 +19049,7 @@ true
 "court":"Transports de Tunisie et du Maroc",
 "decide":"Le Parlement, par la loi ; la caisse de la RATP verse pour l'État.",
 "droits":"Des années de service dans ces transports, avant l'indépendance.",
-"effectifsManquent":"Source cherchée : le budget de l'État, qui prévoyait 50 bénéficiaires et 165 000 euros en 2023, contre 69 en 2020, et ne les compte plus à part depuis 2024. Aucun effectif observé n'a été trouvé.",
+"effectifsManquent":"Source cherchée : le budget de l'État, qui ne les compte plus à part depuis 2024. Il en comptait 76 fin 2018, le dernier effectif observé ; il en prévoyait 69 en 2020 et 50 en 2023, pour 165 000 euros.",
 "fait":"Une cinquantaine de pensions prévues en 2023, pour des services d'avant l'indépendance.",
 "famille":"special",
 "mode":"annuités",
@@ -19763,12 +19758,13 @@ true
 "annee":2025,
 "comptes":null,
 "cotisants":63574,
-"demographie":{"annees":[2023,2024,2025],"cotisants":[76253,64488,63574],"retraites":[40862,41790,42748]},
+"demographie":{"annees":[2023,2024,2025],"cotisants":[76253,64488,63574],"retraites":[36529,37265,38135]},
 "financement":null,
 "historique_reserves":null,
 "point":null,
 "reserves":{"annee":2025,"mois":null,"montant_md":0.087},
-"retraites":42748,
+"retraites":38135,
+"reversions":4553,
 "source":"CAFAT"
 },
 "caisse_francais_etranger":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -19830,7 +19826,7 @@ true
 "carpv":{
 "annee":2025,
 "comptes":null,
-"cotisants":11771,
+"cotisants":12239,
 "demographie":{
 "annees":[1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
 "cotisants":[5870,6066,6287,6455,6658,6827,6973,7079,7217,7352,7495,7661,7750,7865,7969,8023,8178,8308,8355,8661,8707,8903,9057,9393,9552,9713,9935,10053,10134,10384,10472,10638,10921,10896,10999,11049,11185,11183,11285,11518,11771],
@@ -19840,13 +19836,15 @@ true
 "historique_reserves":null,
 "point":{"appel":1.0,"prix":602.0,"valeur":39.54},
 "reserves":null,
-"retraites":4992,
-"source":"CNAVPL"
+"retraites":5095,
+"reversions":1695,
+"source":"CNAVPL",
+"sources_de_tete":{"cotisants":"CARPV","retraites":"CARPV"}
 },
 "cavamac":{
 "annee":2025,
 "comptes":null,
-"cotisants":11777,
+"cotisants":12452,
 "demographie":{
 "annees":[1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
 "cotisants":[22185,21698,21506,21394,21127,20612,20064,19401,18488,18597,17799,17521,17307,16756,16161,15522,15177,14661,14206,14271,13920,13513,13247,12957,12761,12459,12230,11896,11580,11554,11541,11373,11499,11349,11190,11366,11445,11608,11805,11764,11777],
@@ -19856,13 +19854,15 @@ true
 "historique_reserves":null,
 "point":null,
 "reserves":null,
-"retraites":25573,
-"source":"CNAVPL"
+"retraites":18814,
+"reversions":9374,
+"source":"CNAVPL",
+"sources_de_tete":{"cotisants":"CAVAMAC","retraites":"CAVAMAC"}
 },
 "cavec":{
 "annee":2025,
 "comptes":null,
-"cotisants":15223,
+"cotisants":22399,
 "demographie":{
 "annees":[1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
 "cotisants":[11599,11702,11906,12247,12445,12944,13338,13780,14234,15107,15458,15577,15850,15917,16003,16141,16232,16398,16682,17033,17191,17508,18091,18461,18736,18611,18620,13705,13799,13912,14082,14008,14266,14202,14193,14317,14321,14629,14880,15070,15223],
@@ -19872,8 +19872,10 @@ true
 "historique_reserves":null,
 "point":null,
 "reserves":null,
-"retraites":12275,
-"source":"CNAVPL"
+"retraites":12589,
+"reversions":2809,
+"source":"CNAVPL",
+"sources_de_tete":{"cotisants":"CAVEC","retraites":"CAVEC"}
 },
 "cavimac":{
 "annee":2024,
@@ -19922,7 +19924,7 @@ true
 "source":"CNAVPL"
 },
 "ccpma_retraite_supplementaire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"cese_membres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"cese_membres":{"annee":2025,"comptes":null,"cotisants":153,"demographie":{"annees":[2025],"cotisants":[153],"retraites":[865]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":865,"source":"PAP"},
 "chemin_fer_franco_ethiopien":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[4,3,2]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2,"source":"CCSS"},
 "chemin_fer_la_mure":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemins_fer_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -21686,38 +21688,54 @@ true
 "cprn_colmar_metz":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cprn_section_b":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cps_polynesie":{
-"annee":2020,
+"annee":2023,
 "comptes":null,
-"cotisants":77178,
+"cotisants":71142,
 "demographie":{
 "annees":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],
 "cotisants":[76209,77875,79124,81417,84721,82765,80340,78009,75932,74655,73292,73009,73455,75248,77807,78659,80360,77178],
-"retraites":[15584,16662,17658,18752,19910,21293,22703,24407,26199,27728,28627,29177,29390,30770,31602,32835,34662,34613]
+"retraites":[13585,14553,15458,16474,17496,18811,20140,21741,23439,24871,25685,26183,26339,27665,28413,29592,31463,31408]
 },
 "financement":null,
 "historique_reserves":null,
 "point":null,
 "reserves":null,
-"retraites":34613,
-"source":"CPS"
+"retraites":30458,
+"reversions":6286,
+"source":"CPS",
+"source_de_la_courbe":"COSR"
 },
 "cps_polynesie_tranche_b":{
-"annee":2020,
+"annee":2023,
 "comptes":null,
-"cotisants":37024,
+"cotisants":35357,
 "demographie":{
 "annees":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],
 "cotisants":[30595,31663,33168,35510,37128,38948,38237,37660,37056,36587,35951,35008,35652,36349,37099,38493,39601,37024],
-"retraites":[4210,4712,5108,5524,6091,6721,7332,8062,8981,9764,10386,10758,11063,11727,12196,12902,13975,13954]
+"retraites":[3772,4210,4565,4939,5444,6022,6577,7246,8092,8821,9399,9710,9950,10573,10963,11589,12616,12540]
 },
 "financement":null,
 "historique_reserves":null,
 "point":null,
 "reserves":null,
-"retraites":13954,
-"source":"CPS"
+"retraites":12305,
+"reversions":2095,
+"source":"CPS",
+"source_de_la_courbe":"COSR"
 },
-"cps_saint_pierre_et_miquelon":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"cps_saint_pierre_et_miquelon":{
+"annee":2025,
+"comptes":null,
+"cotisants":null,
+"demographie":{"annees":[2020,2021,2022,2023,2024,2025],"cotisants":[null,null,null,null,null,null],"retraites":[1683,1717,1772,1825,1880,1955]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":null,
+"retraites":1955,
+"reversions":264,
+"source":"CPS_SPM"
+},
 "crcgmf":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crfm_mayotte":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "crfom":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -22326,7 +22344,7 @@ true
 },
 "crpnpac_tranche_2":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cssm_mayotte":{"annee":2024,"comptes":null,"cotisants":null,"demographie":{"annees":[2024],"cotisants":[null],"retraites":[3579]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3579,"source":"CSSM"},
-"cultes_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"cultes_alsace_moselle":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2021,2022,2023,2024,2025],"cotisants":[0,0,0,0,0],"retraites":[746,753,757,765,777]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":777,"reversions":106,"source":"SRE"},
 "deputes":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1926]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1926,"source":"ASSEMBLEE_NATIONALE"},
 "electricite_gaz_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_locaux_avant_1992":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -22728,9 +22746,9 @@ true
 "source":"COR",
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
-"enseignants_prive_additionnel":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"enseignants_prive_additionnel":{"annee":2023,"comptes":null,"cotisants":118694,"demographie":{"annees":[2023],"cotisants":[118694],"retraites":[65045]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":65045,"reversions":1807,"source":"CGE"},
 "fonctionnaires_algerie_maroc_tunisie":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"fonctionnaires_pacifique":{"annee":2020,"comptes":null,"cotisants":10947,"demographie":{"annees":[2019,2020],"cotisants":[10699,10947],"retraites":[5183,5307]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":5307,"source":"GNC"},
+"fonctionnaires_pacifique":{"annee":2023,"comptes":null,"cotisants":10518,"demographie":{"annees":[2019,2020,2021,2022,2023],"cotisants":[10333,10421,10335,10418,10518],"retraites":[5184,5307,5625,5728,6051]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6051,"source":"CTC_NC"},
 "fpe":{
 "annee":2024,
 "annee_financement":2023,
@@ -23265,7 +23283,7 @@ true
 "source":"COR",
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
-"gerants_debits_tabac":{"annee":2022,"comptes":null,"cotisants":25078,"demographie":{"annees":[2022],"cotisants":[25078],"retraites":[37696]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":37696,"source":"PAP"},
+"gerants_debits_tabac":{"annee":2025,"comptes":null,"cotisants":22365,"demographie":{"annees":[2022,2025],"cotisants":[25078,22365],"retraites":[37696,38428]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":38428,"source":"PAP"},
 "ircantec":{
 "annee":2024,
 "annee_financement":2023,
@@ -23662,10 +23680,46 @@ true
 "source":"COR",
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
-"ircec_raap":{"annee":2024,"comptes":null,"cotisants":47440,"demographie":{"annees":[2023,2024],"cotisants":[47198,47440],"retraites":[22217,25554]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":312,"montant_md":0.824},"retraites":25554,"source":"IRCEC"},
+"ircec_raap":{
+"annee":2025,
+"comptes":null,
+"cotisants":47972,
+"demographie":{"annees":[2023,2024,2025],"cotisants":[47198,47440,47972],"retraites":[20236,23355,26853]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":{"annee":2025,"mois":312,"montant_md":0.905},
+"retraites":26853,
+"reversions":2456,
+"source":"IRCEC"
+},
 "ircec_raap_taux_amenage":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"ircec_racd":{"annee":2024,"comptes":null,"cotisants":29438,"demographie":{"annees":[2023,2024],"cotisants":[27313,29438],"retraites":[7574,8433]},"financement":null,"historique_reserves":null,"point":null,"reserves":{"annee":2024,"mois":228,"montant_md":0.269},"retraites":8433,"source":"IRCEC"},
-"ircec_racl":{"annee":2024,"comptes":null,"cotisants":8210,"demographie":{"annees":[2023,2024],"cotisants":[7255,8210],"retraites":[3312,3586]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":3586,"source":"IRCEC"},
+"ircec_racd":{
+"annee":2025,
+"comptes":null,
+"cotisants":27403,
+"demographie":{"annees":[2023,2024,2025],"cotisants":[27313,29438,27403],"retraites":[6909,7692,8559]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":{"annee":2025,"mois":216,"montant_md":0.28},
+"retraites":8559,
+"reversions":837,
+"source":"IRCEC"
+},
+"ircec_racl":{
+"annee":2025,
+"comptes":null,
+"cotisants":8846,
+"demographie":{"annees":[2023,2024,2025],"cotisants":[7255,8210,8846],"retraites":[2839,3075,3364]},
+"financement":null,
+"historique_reserves":null,
+"point":null,
+"reserves":{"annee":2025,"mois":84,"montant_md":0.084},
+"retraites":3364,
+"reversions":564,
+"source":"IRCEC"
+},
 "journaux_officiels":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "kerialis":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "micro_entrepreneurs":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -24674,12 +24728,12 @@ true
 "opera_de_paris":{"annee":2025,"comptes":null,"cotisants":1787,"demographie":{"annees":[2023,2024,2025],"cotisants":[1817,1769,1787],"retraites":[1909,1930,1959]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1959,"source":"CCSS"},
 "organic_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "orpesc":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"ortf":{"annee":2024,"comptes":null,"cotisants":0,"demographie":{"annees":[2024],"cotisants":[0],"retraites":[20]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":20,"source":"PAP_ORTF"},
+"ortf":{"annee":2026,"comptes":null,"cotisants":0,"demographie":{"annees":[2022,2023,2024,2025,2026],"cotisants":[0,0,0,0,0],"retraites":[29,24,21,15,12]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":12,"source":"PAP_PENSIONS"},
 "parlement_europeen":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"personnel_assemblee_nationale":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1445]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1445,"source":"ASSEMBLEE_NATIONALE"},
-"personnel_senat":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1258]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1258,"source":"SENAT"},
+"personnel_assemblee_nationale":{"annee":2025,"comptes":null,"cotisants":839,"demographie":{"annees":[2025],"cotisants":[839],"retraites":[1145]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1145,"reversions":300,"source":"PERSONNEL_AN"},
+"personnel_senat":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2024,2025],"cotisants":[null,null],"retraites":[1215,1258]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1258,"source":"SENAT"},
 "pilotes_maritimes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"polynesie_milieu_rural":{"annee":2020,"comptes":null,"cotisants":null,"demographie":{"annees":[2016,2017,2018,2019,2020],"cotisants":[null,null,null,null,null],"retraites":[6517,6699,6809,6970,6968]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6968,"source":"CTC"},
+"polynesie_milieu_rural":{"annee":2023,"comptes":null,"cotisants":0,"demographie":{"annees":[2016,2017,2018,2019,2020],"cotisants":[0,0,0,0,0],"retraites":[6517,6699,6809,6970,6968]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6596,"source":"CPS","source_de_la_courbe":"CTC"},
 "port_strasbourg":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "ports_autonomes_titulaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "prefecture_haut_rhin":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[2,1,1]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1,"source":"CCSS"},
@@ -25794,7 +25848,7 @@ true
 "retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "sapeurs_pompiers_volontaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
-"senateurs":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[746]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":746,"source":"SENAT"},
+"senateurs":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2024,2025],"cotisants":[null,null],"retraites":[757,746]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":746,"source":"SENAT"},
 "sncf":{
 "annee":2024,
 "annee_financement":2023,
@@ -48383,7 +48437,9 @@ null
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"règlement de la Caisse de retraites des membres du Conseil économique, social et environnemental au 1er janvier 2025, articles 4, 7, 8, 17 et 20 (lecese.fr, hors JORF)"},
-{"id":null,"reference":"loi n° 57-761 du 10 juillet 1957 et décret n° 59-601 du 5 mai 1959 (institution de la caisse)"}
+{"id":null,"reference":"loi n° 57-761 du 10 juillet 1957 et décret n° 59-601 du 5 mai 1959 (institution de la caisse)"},
+{"id":"JORFARTI000047445082","reference":"loi n° 2023-270 du 14 avril 2023, article 1er VI et IX (les membres désignés à compter du 1er septembre 2023 au régime général et à l'Ircantec)"},
+{"id":null,"reference":"projet annuel de performances 2027 de la mission « Régimes sociaux et de retraite », programme 195, action 12, p. 74 (153 cotisants et 865 pensionnés en 2025 ; la Cnav équilibre la caisse en 2027 ; hors JORF)"}
 ]
 },
 {
@@ -49195,7 +49251,7 @@ null
 "manque":"",
 "nom":"Régime de retraite des personnels de l'ORTF",
 "population":"Les anciens agents non journalistes de l'Office de radiodiffusion-télévision française (ORTF), mis en « position spéciale » à sa dissolution, fin 1974.",
-"raison_hors_champ":"Régime en extinction, sans cotisant depuis 1975 : vingt allocataires au début de 2024. Les agents de l'Office relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget général en 2026.",
+"raison_hors_champ":"Régime en extinction, sans cotisant depuis 1975 : douze allocataires au 1er juillet 2026. Les agents de l'Office relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) : 30 000 euros prévus pour 2027.",
 "statuts":[],
 "succede_a":[],
 "textes":[
@@ -49203,10 +49259,8 @@ null
 {"id":"LEGIARTI000051288904","reference":"code de la sécurité sociale, L. 134-3, k (solde du régime, au titre des allocations supplémentaires de retraite, porté par la Cnav)"},
 {"id":"JORFTEXT000000832737","reference":"arrêté du 26 juin 1980, retraite complémentaire des anciens agents non journalistes de l'Office placés en position spéciale"},
 {"id":"JORFTEXT000000855476","reference":"arrêté du 14 avril 1980, validation pour la retraite des services accomplis à l'ORTF"},
-{
-"id":null,
-"reference":"projet annuel de performances 2025 (p. 60), programme 195, action 07 : des prestations « liquidées et payées par l'association pour la prévoyance collective (APC) » ; 20 allocataires au premier trimestre 2024, 34 au premier trimestre 2022 selon l'édition 2023, p. 67 (hors JORF)"
-},
+{"id":null,"reference":"projet annuel de performances 2025 (p. 60), programme 195, action 07 : des prestations « liquidées et payées par l'association pour la prévoyance collective (APC) » (hors JORF)"},
+{"id":null,"reference":"projet annuel de performances 2027 du compte « Pensions », p. 78 : « Au 1er juillet 2026, 12 allocataires bénéficient de ce dispositif contre 15 en date du 1er juillet 2025 » (hors JORF)"},
 {"id":"JORFARTI000023316030","reference":"lois de finances, programme 195, action « versements liés à la liquidation de l'ORTF »"}
 ]
 },
@@ -50464,7 +50518,8 @@ null
 {"id":null,"reference":"délibération n° 94-6 AT du 3 février 1994, article 18, rédaction de la délibération n° 95-41 AT du 9 février 1995 (LexPol, texte 181024, lu le 25 décembre 2026 ; hors JORF)"},
 {"id":"LEGIARTI000006777962","reference":"décret n° 94-1146 du 26 décembre 1994 portant coordination des régimes métropolitains et polynésiens de sécurité sociale, article 2 (le « régime de protection sociale en milieu rural » nommé à côté de celui des salariés)"},
 {"id":null,"reference":"chambre territoriale des comptes de la Polynésie française, « Caisse de prévoyance sociale : ensemble des prestations apportées », exercices 2016 et suivants, délibéré du 24 mars 2022 (bénéficiaires et pensions de 2016 à 2020 ; hors JORF)"},
-{"id":null,"reference":"conseil d'orientation et de suivi des retraites de la Polynésie française, rapport annuel 2020, p. 45 et 46 (« une existence éphémère de 1979 à 1995 » ; pensions financées par le régime de solidarité ; hors JORF)"}
+{"id":null,"reference":"conseil d'orientation et de suivi des retraites de la Polynésie française, rapport annuel 2020, p. 45 et 46 (« une existence éphémère de 1979 à 1995 » ; pensions financées par le régime de solidarité ; hors JORF)"},
+{"id":null,"reference":"Caisse de prévoyance sociale de la Polynésie française, rapport annuel 2023, p. 111 et 113 (« Depuis 1995 […] il n'est plus possible de cotiser à ce régime » ; 6 596 bénéficiaires fin 2023 ; hors JORF)"}
 ]
 }
 ],

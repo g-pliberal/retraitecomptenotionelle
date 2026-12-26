@@ -133,17 +133,17 @@ caisse:
     Pension = traitement × 20/60 après dix ans, plus 1/60 par année jusqu'à
     trente, 1/120 au-delà, 45/60 au plus ; à {regle.liquidation.1.age_ouverture} ans depuis 2001.
   argent: >-
-    L'État, sur son budget : les pensions sont « de l'État » depuis 2007.
-  effectifs_manquent: >-
-    Source cherchée : le nombre de pensionnés, que l'État paie avec ses
-    fonctionnaires. En fonction, 1 144 ministres des cultes au 31 décembre
-    2022 (réponse à la question écrite n° 7183, JO du 31 octobre 2023).
+    L'État, sur son budget, 17,4 millions d'euros en 2025 : les pensions sont
+    « de l'État » depuis 2007.
+  chiffres: {suivi: caisse}
   decide: >-
     Le gouvernement, par décret, qui modifie la loi locale de 1909 ; le
     ministère de l'intérieur liquide.
   fait: >-
     Une pension de l'État sans cotisation, au barème d'une loi locale de
-    1909, d'avant le retour de l'Alsace-Moselle à la France.
+    1909, d'avant le retour de l'Alsace-Moselle à la France. 1 144 ministres des
+    cultes étaient en fonction fin 2022 (réponse à la question écrite n° 7183,
+    JO du 31 octobre 2023).
   simulateur: >-
     Le départ pour incapacité avant l'âge et la réversion des veuves et des
     orphelins manquent.

@@ -598,9 +598,9 @@ caisse:
   argent: >-
     Les cotisations n'en couvrent que la moitié : 17,4 millions d'euros de
     pensions en 2024, 8,5 de déficit, que la CNAM comble (IEDOM).
-  effectifs_manquent: >-
-    Source cherchée : les rapports d'activité de la CPS, qui ne sont pas en
-    ligne ; l'IEDOM ne publie que ses comptes.
+  cotisants_manquent: >-
+    Source cherchée : le nombre de ses cotisants, que ni le rapport 2025 de la
+    CPS ni l'IEDOM ne donnent.
   decide: >-
     Le Parlement et le gouvernement, par des textes propres à l'archipel,
     que la caisse prépare.
@@ -611,3 +611,4 @@ caisse:
     Il prend le salaire des dix, puis des vingt-cinq meilleures années, quand le
     texte en compte davantage. Le régime d'avant août 1987 et la surcote manquent,
     et le plafond est celui de la métropole.
+  chiffres: {suivi: caisse}

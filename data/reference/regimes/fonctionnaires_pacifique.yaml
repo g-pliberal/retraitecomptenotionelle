@@ -1037,7 +1037,7 @@ caisse:
   decide: >-
     Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.
   fait: >-
-    {cotisants} agents affiliés pour {retraites} pensionnés fin {annee} :
+    {cotisants} cotisants pour {retraites} pensionnés en {annee} :
     {cotisants_par_retraite} pour un, quand ils étaient huit pour un en 1986.
   simulateur: >-
     Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées.
