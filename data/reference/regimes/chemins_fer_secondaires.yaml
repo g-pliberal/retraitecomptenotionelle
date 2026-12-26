@@ -439,13 +439,13 @@ caisse:
   argent: >-
     Plus aucune cotisation : la caisse de retraite complémentaire des
     transports verse une contribution, et la Cnav équilibre les comptes.
-  effectifs_manquent: >-
-    Source cherchée : ses pensionnés, que le projet annuel de performances de
-    la mission « Régimes sociaux et de retraite » ne compte pas.
   decide: Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.
-  fait: Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.
+  fait: >-
+    {retraites} retraités fin {annee}, et 12,8 millions d'euros de pensions dans
+    l'année, contre 30,9 millions en 2019 : le régime, fermé en 1954, s'éteint.
   simulateur: >-
     Il prend la revalorisation du régime général avant 1954 et n'en compte aucune
     en 1954 et 1955. Quelques textes, comme la liste des métiers pénibles, restent
     à trouver.
   exemple: {naissance: 1920, age: 60}
+  chiffres: {suivi: caisse}

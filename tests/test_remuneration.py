@@ -426,7 +426,7 @@ def test_les_auteurs_n_ont_pas_de_fiche_de_paie(pieces):
     convertir.
     """
     affiliations = pieces["affiliations"]
-    for statut in ("artiste_auteur", "auteur_dramatique", "auteur_lyrique"):
+    for statut in ("artiste_auteur", "ecrivain", "auteur_dramatique", "auteur_lyrique"):
         assert affiliations.famille(statut) == "prive", statut
         assert not fiche_de_paie_possible(affiliations, statut), statut
         assert profil_de_la_fiche(

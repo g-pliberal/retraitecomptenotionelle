@@ -17,6 +17,10 @@ notes: >-
   Professions libérales réparties en dix sections professionnelles (CARMF,
   CARPIMKO, CARCDSF, CAVP, CAVEC, CAVAMAC, CAVOM, CIPAV, CRN, CAVA).
   Professions libérales réglementées et, jusqu'en 2018, non réglementées.
+  Les artistes-auteurs en relevaient avant le 1er janvier 1977 (loi n° 48-101,
+  article 6 : « homme de lettres, artiste ») : l'IRCEC sert encore ces droits,
+  selon les règles de ce régime et à la charge de la Cnav (décret n° 77-222,
+  article 7).
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -27,9 +31,11 @@ inventaire:
             expert_comptable, agent_general_assurance, notaire, notaire_alsace_moselle,
             veterinaire,
             officier_ministeriel, chirurgien_dentiste_ou_sage_femme, medecin_liberal,
-            medecin_liberal_secteur_2, sage_femme, biologiste_liberal]
+            medecin_liberal_secteur_2, sage_femme, biologiste_liberal,
+            artiste_auteur, auteur_dramatique, auteur_lyrique]
   textes:
     - {reference: "loi n° 48-101 du 17 janvier 1948", id: null}
+    - {reference: "décret n° 77-222 du 8 mars 1977, article 7 : l'IRCEC liquide et sert les allocations de base des artistes-auteurs d'avant 1977, à la charge du régime général", id: LEGIARTI000006766692}
     - {reference: "code de la sécurité sociale, L. 640-1 (professions affiliées ; liste resserrée par la LFSS 2018)", id: LEGIARTI000048684761, fiche: "code de la sécurité sociale, L. 640-1 : les professions affiliées"}
     - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 (les libéraux hors L. 640-1 affiliés avant le 1er janvier 2019 restent à la CNAVPL et à la Cipav)", id: JORFARTI000036339157}
     - {reference: "code de la sécurité sociale, D. 643-1", id: LEGIARTI000029825121}

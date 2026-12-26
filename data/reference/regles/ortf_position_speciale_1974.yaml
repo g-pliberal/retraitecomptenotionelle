@@ -52,9 +52,13 @@ versions:
       ensemble la dernière rémunération d'activité soumise à cotisation à l'Ircantec,
       revalorisée comme les salaires ; la rémunération est réduite d'autant
     retraite_complementaire: >-
-      une retraite complémentaire est attribuée aux anciens agents non journalistes
-      placés en position spéciale, à des conditions que fixe l'arrêté du 26 juin 1980,
-      connu par son analyse
+      les « allocations supplémentaires de retraite » : les anciens agents non
+      journalistes placés en position spéciale ont, depuis le 1er janvier 1976, les
+      « prestations viagères de retraite "sur-complémentaire" prévues par l'Institution
+      paritaire de retraites interprofessionnelle des salariés (IPRIS) », que
+      l'arrêté du 26 juin 1980 fait liquider et payer par l'Association pour la
+      prévoyance collective (projet annuel de performances 2025, programme 195,
+      p. 60) : 34 allocataires au premier trimestre 2022, 20 au premier trimestre 2024
     financement: >-
       les « pensions de l'ORTF » sont une ligne du compte d'affectation spéciale
       Pensions, programme des régimes divers : 532 000 € de participation du budget
@@ -98,15 +102,14 @@ versions:
       civiles et militaires (arrêté du 14 avril 1980, connu par son analyse)
   exemples: aucun trouvé
 sources:
-  lu_le: 2026-10-14
+  lu_le: 2026-12-26
   prochaine_relecture: 2027-10-14
   a_relire:
   - >-
-    Ce que sont les « allocations supplémentaires de retraite » que L. 134-3 nomme
-    depuis 2025 : le complément que l'État verse, à la limite d'âge, entre les pensions
-    de droit commun et la rémunération de position spéciale, ou une allocation propre
-    aux journalistes ? Le décret d'application de L. 134-3 et les arrêtés de 1975 qui
-    ont organisé la position spéciale, au fac-similé du Journal officiel.
+    Le montant des « allocations supplémentaires de retraite » que L. 134-3 nomme
+    depuis 2025 : le budget dit qui les reçoit et qui les paie, non leur calcul. Le
+    décret d'application de L. 134-3 et les arrêtés de 1975 qui ont organisé la
+    position spéciale, au fac-similé du Journal officiel.
   - >-
     L'arrêté du 26 juin 1980 (retraite complémentaire des non-journalistes en position
     spéciale) et l'arrêté du 14 avril 1980 (validation des services au service de
@@ -124,6 +127,11 @@ sources:
       et 2026 (LEGIARTI000053511458), état A, ligne 94 du compte Pensions ; par l'index
       LEGI du dépôt
     date: 2026-10-14
+  - type: autre
+    reference: >-
+      projets annuels de performances de la mission « Régimes sociaux et de retraite »,
+      programme 195, action 07 : PLF 2023 (p. 67), PLF 2025 (p. 60) et PLF 2026 (p. 61)
+    date: 2026-12-26
   - type: jorf
     reference: >-
       loi n° 2023-1250, article 15 (JORFARTI000048668717) ; loi n° 2025-199, article 24
@@ -138,6 +146,10 @@ historique:
   2026-10-14 — née avec l'action 145, étape 2 : la ligne d'inventaire de l'ORTF disait
   le régime « en extinction » sans dire ce qu'il servait ; la loi de 1974 et L. 134-3 le
   disent.
+- >-
+  2026-12-26 — action 193, seconde analyse de ChatGPT : les « allocations supplémentaires
+  de retraite » sont une retraite « sur-complémentaire » des seuls non-journalistes, que
+  l'Association pour la prévoyance collective liquide et paie ; le budget le dit.
 effet: >-
   Les agents de l'Office nés en 1919 ou avant, mis en position spéciale de 1975 à leur
   limite d'âge, et leurs conjoints survivants : quelques dizaines de milliers d'euros

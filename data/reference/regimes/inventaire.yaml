@@ -168,8 +168,8 @@ inventaire:
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre,
       artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
-      artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
-      clerc_de_notaire, agent_banque_de_france, agent_seita, agent_port_strasbourg,
+      artiste_auteur, ecrivain, personnel_navigant, agent_sncf, agent_ratp, agent_ieg,
+      mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_port_strasbourg,
       agent_statutaire_canssm, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif,
       salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
       salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
@@ -1069,8 +1069,9 @@ inventaire:
     nom: Régime des artistes-auteurs professionnels (IRCEC)
     famille: liberal
     population: >-
-      Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs
-      : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.
+      Peintres, illustrateurs, graphistes, photographes, compositeurs, auteurs dramatiques
+      et, depuis 2004, écrivains et traducteurs : en plus du régime général, dès 10
+      692 € de revenus artistiques en 2025.
     creation: 1962
     fermeture: null
     extinction: null
@@ -1078,21 +1079,36 @@ inventaire:
     integre_dans: null
     gestionnaire: ircec
     couverture: partiel
-    statuts: [artiste_auteur, auteur_dramatique, auteur_lyrique]
+    statuts: [artiste_auteur, ecrivain, auteur_dramatique, auteur_lyrique]
     textes:
     - {reference: "décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse\
         \ complémentaire commun aux artistes", id: LEGIARTI000025102749}
     - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC",
       id: LEGIARTI000028255012}
+    - {reference: "décret n° 62-420, texte d'origine (Journal officiel du 13 avril 1962,\
+        \ p. 3828) : un régime commun aux deux sections, quatre classes, classe I d'office\
+        \ à défaut d'option", id: JORFTEXT000000305256}
     - {reference: "décret n° 62-420, article 2, rédaction du 1er janvier 1981 : cinq\
         \ classes, classe spéciale d'office à défaut d'option", id: LEGIARTI000006781619}
+    - {reference: "décret n° 77-1517 du 28 décembre 1977 : les assujettis du a et du\
+        \ b de l'article 1er", id: JORFTEXT000000885847}
+    - {reference: "code de la sécurité sociale, L. 382-12, de 1985 à 2003 : le champ\
+        \ des régimes complémentaires « tel qu'il était fixé antérieurement au 1er janvier\
+        \ 1977 »", id: LEGIARTI000006742875}
+    - {reference: "loi n° 2003-517 du 18 juin 2003, article 2 : la complémentaire des\
+        \ écrivains et des traducteurs", id: JORFARTI000001844133}
+    - {reference: "décret n° 62-420, article 1er, rédaction du décret n° 2004-461 :\
+        \ toutes les personnes de L. 382-12, au 1er janvier 2004", id: LEGIARTI000006781618}
+    - {reference: "ordonnance n° 2002-411 du 27 mars 2002, article 23-8-1, de l'ordonnance\
+        \ n° 2026-647 du 22 juillet 2026 : les artistes-auteurs qui résident à Mayotte\
+        \ relèvent des régimes de L. 382-12", id: LEGIARTI000054468946}
     manque: >-
-      De 1981 à 2015 la cotisation est la classe spéciale d'office, six points par an
-      au montant du décret de l'exercice ; les musiciens étaient en classe A d'office
-      jusqu'en 2004, et la forme d'avant 1981 n'est pas connue (8 %). Le minimum de
-      trente points n'est pas appliqué. La minoration de l'IRCEC est lue depuis 2014
-      ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les
-      générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
+      De 1962 à 2015 la cotisation est la classe d'office, six points par an au montant
+      du décret de l'exercice (1969 à 1971 reportés de 1968) ; qui choisissait une classe
+      plus haute, ou refusait le régime en 1962, n'est pas connu. Le minimum de trente
+      points n'est pas appliqué. La minoration de l'IRCEC est lue depuis 2014 ; avant,
+      le coefficient de 2013 est présumé depuis l'origine du régime, et les générations
+      nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
 
   - code: ircec_raap_taux_amenage
     nom: >-
@@ -2961,6 +2977,80 @@ inventaire:
       pas application » (article 6). Les statuts du site ne nomment que le rail et le
       tramway.
 
+  - code: transports_lyonnais
+    nom: >-
+      Régime de retraite des transports en commun de la région lyonnaise (TCRL)
+    famille: special
+    population: >-
+      Les anciens agents des transports en commun de la région lyonnaise d'avant 1954,
+      et leurs veuves et veufs.
+    creation: null
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cnav
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour\
+        \ 2003, article 80, I, 23° (garantie de l'État aux « régimes spécifiques de\
+        \ retraites versées aux personnels de chemins de fer secondaires d'intérêt général\
+        \ ou de voies ferrées d'intérêt local : le chemin de fer de La Mure et la ligne\
+        \ Lyon-Croix-Rousse »)", id: LEGIARTI000027669382}
+    - {reference: "loi du 22 juillet 1922, article 1er, 3° et 4° (hors du régime des\
+        \ chemins de fer secondaires, les compagnies qui ont déjà un régime au moins\
+        \ équivalent)", id: LEGIARTI000006757542}
+    - {reference: "projet annuel de performances 2023 (p. 36), programme 198 « Régimes\
+        \ sociaux et de retraite des transports terrestres » : la Cnav verse les pensions,\
+        \ que financent « l'État (à hauteur de 0,825 %), le département du Rhône et\
+        \ la communauté urbaine de Lyon » ; 53 bénéficiaires en 2022 et 48 prévus en\
+        \ 2023, avec ceux de La Mure (hors JORF)", id: null}
+    - {reference: "états financiers 2025 de la Cnav (p. 51) : la « 484ème caisse mutuelle\
+        \ de retraite des transports en commun de la région lyonnaise (TCRL) », parmi\
+        \ les « autres régimes déjà fermés » qu'elle équilibre depuis le 1er janvier\
+        \ 2025 (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022, avec
+      celles du chemin de fer de La Mure, et plus de carrière à simuler. Aucun règlement
+      n'est dans l'index.
+
+  - code: chemin_fer_la_mure
+    nom: Régime de retraite du chemin de fer de La Mure
+    famille: special
+    population: >-
+      Les anciens agents du chemin de fer de La Mure, en Isère, d'avant 1954, et leurs
+      veuves et veufs.
+    creation: null
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cnav
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour\
+        \ 2003, article 80, I, 23° (garantie de l'État aux « régimes spécifiques de\
+        \ retraites versées aux personnels de chemins de fer secondaires d'intérêt général\
+        \ ou de voies ferrées d'intérêt local : le chemin de fer de La Mure et la ligne\
+        \ Lyon-Croix-Rousse »)", id: LEGIARTI000027669382}
+    - {reference: "loi du 22 juillet 1922, article 1er, 3° et 4° (hors du régime des\
+        \ chemins de fer secondaires, les compagnies qui ont déjà un régime au moins\
+        \ équivalent)", id: LEGIARTI000006757542}
+    - {reference: "projet annuel de performances 2023 (p. 36), programme 198 « Régimes\
+        \ sociaux et de retraite des transports terrestres » : la Cnav verse les pensions,\
+        \ que finance « l'État pour le Chemin de fer de la Mure » ; 53 bénéficiaires\
+        \ en 2022 et 48 prévus en 2023, avec ceux des transports lyonnais (hors JORF)",
+      id: null}
+    - {reference: "états financiers 2025 de la Cnav (p. 51) : la « caisse de retraite\
+        \ du chemin de fer de La Mure », parmi les « autres régimes déjà fermés » qu'elle\
+        \ équilibre depuis le 1er janvier 2025 (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022, avec
+      celles des transports lyonnais, et plus de carrière à simuler. Aucun règlement
+      n'est dans l'index.
+
   - code: cavimac
     nom: Régime des cultes (CAVIMAC)
     famille: special
@@ -3063,13 +3153,14 @@ inventaire:
     nom: Régime de retraite des personnels de l'ORTF
     famille: special
     population: >-
-      Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.
+      Les anciens agents non journalistes de l'Office de radiodiffusion-télévision française
+      (ORTF), mis en « position spéciale » à sa dissolution, fin 1974.
     creation: 1964
     fermeture: 1975
     extinction: null
     succede_a: []
     integre_dans: null
-    gestionnaire: etat
+    gestionnaire: apc
     couverture: hors_champ
     statuts: []
     textes:
@@ -3077,17 +3168,23 @@ inventaire:
         \ de cinquante-cinq ans et plus au 31 décembre 1974)", id: LEGIARTI000006420141}
     - {reference: "code de la sécurité sociale, L. 134-3, k (solde du régime, au titre\
         \ des allocations supplémentaires de retraite, porté par la Cnav)", id: LEGIARTI000051288904}
+    - {reference: "arrêté du 26 juin 1980, retraite complémentaire des anciens agents\
+        \ non journalistes de l'Office placés en position spéciale", id: JORFTEXT000000832737}
     - {reference: "arrêté du 14 avril 1980, validation pour la retraite des services\
         \ accomplis à l'ORTF", id: JORFTEXT000000855476}
+    - {reference: "projet annuel de performances 2025 (p. 60), programme 195, action\
+        \ 07 : des prestations « liquidées et payées par l'association pour la prévoyance\
+        \ collective (APC) » ; 20 allocataires au premier trimestre 2024, 34 au premier\
+        \ trimestre 2022 selon l'édition 2023, p. 67 (hors JORF)", id: null}
     - {reference: "lois de finances, programme 195, action « versements liés à la liquidation\
         \ de l'ORTF »", id: JORFARTI000023316030}
     raison_hors_champ: >-
-      Régime en extinction dont l'État verse les derniers engagements ; aucun cotisant
-      depuis 1975. Ses agents relevaient du régime général et de l'IGRANTE, puis de
-      l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents
-      nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi
-      n° 74-696, article 30 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du
-      budget général en 2026.
+      Régime en extinction, sans cotisant depuis 1975 : vingt allocataires au début
+      de 2024. Les agents de l'Office relevaient du régime général et de l'IGRANTE,
+      puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale
+      des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite
+      » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`)
+      : 58 000 euros du budget général en 2026.
 
   - code: regies_ferroviaires_outre_mer
     nom: Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM)
@@ -4101,9 +4198,12 @@ inventaire:
     statuts: [profession_liberale, liberal_non_reglemente, auxiliaire_medical, pharmacien,
       expert_comptable, agent_general_assurance, notaire, notaire_alsace_moselle, veterinaire,
       officier_ministeriel, chirurgien_dentiste_ou_sage_femme, medecin_liberal, medecin_liberal_secteur_2,
-      sage_femme, biologiste_liberal]
+      sage_femme, biologiste_liberal, artiste_auteur, auteur_dramatique, auteur_lyrique]
     textes:
     - {reference: loi n° 48-101 du 17 janvier 1948, id: null}
+    - {reference: "décret n° 77-222 du 8 mars 1977, article 7 : l'IRCEC liquide et sert\
+        \ les allocations de base des artistes-auteurs d'avant 1977, à la charge du\
+        \ régime général", id: LEGIARTI000006766692}
     - {reference: "code de la sécurité sociale, L. 640-1 (professions affiliées ; liste\
         \ resserrée par la LFSS 2018)", id: LEGIARTI000048684761}
     - {reference: "loi n° 2017-1836 du 30 décembre 2017, article 15 (les libéraux hors\
@@ -4559,7 +4659,10 @@ inventaire:
       2004, qui a repris ses affiliés et leurs points ; le statut `profession_liberale`
       route vers la Cipav sur toute la période, et le barème propre de la CREA n'est
       pas au Journal officiel, qui n'a que l'arrêté de 1952 sur ses taux et les arrêtés
-      d'approbation de ses statuts.
+      d'approbation de ses statuts. Les artistes-auteurs que la loi du 31 décembre 1975
+      a passés au régime général en 1977 cotisaient jusque-là aux deux mêmes sections
+      : leurs droits de base sont servis par l'IRCEC, et le modèle les porte à la fiche
+      `cnavpl`.
 
   - code: asv_conventionnes
     nom: >-

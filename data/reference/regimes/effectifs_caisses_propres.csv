@@ -11,6 +11,8 @@
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
 #            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
 #            carco_notice_retraite_2026 (employés de commissaires de justice),
+#            cnav_etats_financiers_2025 (chemins de fer secondaires),
+#            pap_2025_regimes_sociaux_retraite (anciens agents de l'ORTF),
 #            grandes_caisses_effectifs (régime général, Agirc-Arrco, CNBF, CRPN, RAFP, complémentaire des médecins)
 # unite: personnes ; réserves en milliards d'euros, fin d'année
 # fiabilite:
@@ -105,6 +107,16 @@
 #    trimestre. Des nombres arrondis, que la page dit arrondis. Les trois autres
 #    caisses de métier (Kerialis, CPCEA et CCPMA) ne comptent pas à part leurs
 #    retraités : pas de ligne (action 193, 25 décembre 2026).
+#    LES CHEMINS DE FER SECONDAIRES, fermés depuis 1954, sont comptés par la
+#    Cnav, qui sert leurs pensions (états financiers 2025, p. 221) : « ils sont
+#    1 242 retraités en paiement au 31 décembre 2025 soit 18,3 % de moins que
+#    fin 2024 » ; plus aucun cotisant (action 193, 26 décembre 2026).
+#    LES ANCIENS AGENTS DE L'ORTF sont comptés par les projets annuels de
+#    performances de la mission « Régimes sociaux et de retraite » : « Au cours
+#    du 1er trimestre 2024, 20 allocataires bénéficiaient de ce dispositif »
+#    (PLF 2025, p. 60) ; 34 au premier trimestre 2022 (PLF 2023, p. 67, que le
+#    PLF 2024 répète) ; 2023 n'est publié nulle part, et la fiche ne trace donc
+#    que 2024. Le PLF 2026 ne les compte plus (action 193, 26 décembre 2026).
 # 4. RÉSERVES : celles que le rapport de l'année publie, avec la durée de
 #    prestations qu'il en donne (RAAP : « vingt-six années », 312 mois) ;
 #    vide quand il n'en dit rien de constaté (RACL : un montant prévu).
@@ -240,3 +252,6 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2019,polynesie_milieu_rural,,6970,CTC,,,,pensionnes,annee
 2020,polynesie_milieu_rural,,6968,CTC,,,,pensionnes,annee
 2024,carco,10000,8000,CARCO,,,,rentes,annee
+2025,chemins_fer_secondaires,0,1242,CNAV_COMPTES,,,,retraites,31_decembre
+2022,ortf,0,34,PAP_ORTF,,,,pensionnes,annee
+2024,ortf,0,20,PAP_ORTF,,,,pensionnes,annee

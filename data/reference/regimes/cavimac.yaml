@@ -18,7 +18,8 @@ population: >-
 notes: >-
   Ministres des cultes et membres des congrégations et collectivités
   religieuses. Régime créé par la loi du 2 janvier 1978, géré par la CAMAVIC
-  puis, depuis 1998, par la CAVIMAC. Un assuré n'y a pas de salaire : la
+  puis, depuis le 1er janvier 2000, par la CAVIMAC (loi n° 99-641 du 27
+  juillet 1999, article 71, LEGIARTI000006758180). Un assuré n'y a pas de salaire : la
   cotisation porte sur un forfait égal au SMIC mensuel, supporté pour partie
   par lui et pour partie par sa congrégation — c'est pourquoi le régime est
   rangé en `special` et non en `non_salarie` : il a bel et bien un payeur

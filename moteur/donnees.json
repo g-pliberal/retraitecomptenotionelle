@@ -634,7 +634,16 @@
 "releve_par":null,
 "sans_employeur":true
 },
-"artiste_auteur":{"categorie_active":null,"famille":"prive","libelle":"Artiste-auteur (écrivain, illustrateur, photographe…)","part_salariale_seule":true,"pension_militaire":null,"periodes":[{"debut":1977,"fin":null,"regimes":["regime_general","ircec_raap"]}],"releve_par":null,"sans_employeur":false},
+"artiste_auteur":{
+"categorie_active":null,
+"famille":"prive",
+"libelle":"Artiste-auteur (peintre, illustrateur, photographe…)",
+"part_salariale_seule":true,
+"pension_militaire":null,
+"periodes":[{"debut":1949,"fin":1961,"regimes":["cnavpl"]},{"debut":1962,"fin":1976,"regimes":["cnavpl","ircec_raap"]},{"debut":1977,"fin":null,"regimes":["regime_general","ircec_raap"]}],
+"releve_par":null,
+"sans_employeur":false
+},
 "assure_volontaire_expatrie":{
 "assurance_volontaire":{"age_de_la_4e_categorie":22,"age_de_la_4e_categorie_depuis":1969,"arrondi_trimestriel_a_l_euro_depuis":2014,"parts_du_plafond":{"1":1.0,"2":0.75,"3":0.5,"4":0.25}},
 "categorie_active":null,
@@ -653,7 +662,13 @@
 "libelle":"Auteur ou compositeur dramatique, auteur de l'audiovisuel (SACD)",
 "part_salariale_seule":true,
 "pension_militaire":null,
-"periodes":[{"debut":1964,"fin":1976,"regimes":["ircec_racd"]},{"debut":1977,"fin":2015,"regimes":["regime_general","ircec_raap","ircec_racd"]},{"debut":2016,"fin":null,"regimes":["regime_general","ircec_raap_taux_amenage","ircec_racd"]}],
+"periodes":[
+{"debut":1960,"fin":1961,"regimes":["cnavpl"]},
+{"debut":1962,"fin":1963,"regimes":["cnavpl","ircec_raap"]},
+{"debut":1964,"fin":1976,"regimes":["cnavpl","ircec_raap","ircec_racd"]},
+{"debut":1977,"fin":2015,"regimes":["regime_general","ircec_raap","ircec_racd"]},
+{"debut":2016,"fin":null,"regimes":["regime_general","ircec_raap_taux_amenage","ircec_racd"]}
+],
 "releve_par":null,
 "sans_employeur":false
 },
@@ -663,7 +678,7 @@
 "libelle":"Auteur ou compositeur de musique (SACEM)",
 "part_salariale_seule":true,
 "pension_militaire":null,
-"periodes":[{"debut":1962,"fin":1976,"regimes":["ircec_racl"]},{"debut":1977,"fin":2015,"regimes":["regime_general","ircec_raap","ircec_racl"]},{"debut":2016,"fin":null,"regimes":["regime_general","ircec_raap_taux_amenage","ircec_racl"]}],
+"periodes":[{"debut":1957,"fin":1961,"regimes":["cnavpl"]},{"debut":1962,"fin":1976,"regimes":["cnavpl","ircec_raap","ircec_racl"]},{"debut":1977,"fin":2015,"regimes":["regime_general","ircec_raap","ircec_racl"]},{"debut":2016,"fin":null,"regimes":["regime_general","ircec_raap_taux_amenage","ircec_racl"]}],
 "releve_par":null,
 "sans_employeur":false
 },
@@ -781,6 +796,16 @@
 "part_salariale_seule":false,
 "pension_militaire":null,
 "periodes":[{"debut":1945,"fin":1959,"regimes":["regime_general"]},{"debut":1960,"fin":1970,"regimes":["regime_general","igrante","igrante_tranche_2"]},{"debut":1971,"fin":null,"regimes":["regime_general","ircantec"]}],
+"releve_par":null,
+"sans_employeur":false
+},
+"ecrivain":{
+"categorie_active":null,
+"famille":"prive",
+"libelle":"Écrivain ou traducteur",
+"part_salariale_seule":true,
+"pension_militaire":null,
+"periodes":[{"debut":1957,"fin":2003,"regimes":["regime_general"]},{"debut":2004,"fin":null,"regimes":["regime_general","ircec_raap"]}],
 "releve_par":null,
 "sans_employeur":false
 },
@@ -17617,7 +17642,7 @@ true
 "textes":[["règlement de la caisse de retraites au 1er janvier 2025 (lecese.fr, hors Journal officiel)",null]]
 },
 "chemin_fer_franco_ethiopien":{
-"argent":"Plus aucune cotisation : l'État paie les pensions sur son budget, depuis la loi du 12 juillet 1977.",
+"argent":"Plus aucune cotisation : l'État paie, depuis la loi du 12 juillet 1977. Depuis 2025, la Cnav équilibre ce régime et le budget de l'État la rembourse.",
 "calcul":"Selon le règlement de la compagnie figé au 12 juillet 1977 ; seules des réversions se liquident encore.",
 "court":"Chemin de fer franco-éthiopien",
 "decide":"L'État ; la Caisse des dépôts gère pour lui.",
@@ -17632,6 +17657,25 @@ true
 "role":"ferme",
 "simulateur":"Il ne restait que huit pensionnés en 2019 : plus de carrière à simuler.",
 "textes":[["loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français","JORFTEXT000000704674"]]
+},
+"chemin_fer_la_mure":{
+"argent":"Plus aucune cotisation : l'État payait seul, la ligne étant sa concession. Depuis 2025, la Cnav équilibre ce régime.",
+"calcul":"Au règlement de la caisse, qui n'a pas été trouvé publié.",
+"court":"Chemin de fer de La Mure",
+"decide":"Le Parlement, par la loi ; la Cnav verse les pensions.",
+"droits":"Des années de service sur cette ligne de l'Isère, avant 1954.",
+"effectifsManquent":"Source cherchée : le budget de l'État, qui comptait ces retraités avec ceux des transports lyonnais : 156 en 2013, 53 en 2022, 48 prévus en 2023. Il ne les compte plus depuis 2024.",
+"fait":"L'État ne prévoyait que 9 006 euros en 2023 pour ce régime et sa petite part de celui de Lyon.",
+"famille":"special",
+"gerePar":"la Cnav",
+"mode":"annuités",
+"nom":"Les retraites du chemin de fer de La Mure",
+"pour":"Les anciens agents du chemin de fer de La Mure, en Isère, d'avant 1954, et leurs veuves et veufs.",
+"rang":365,
+"regime":"chemin_fer_la_mure",
+"role":"ferme",
+"simulateur":"Il ne reste que des retraités et leurs veuves ou veufs : plus de carrière à simuler.",
+"textes":[["loi n° 2003-1312 du 30 décembre 2003, article 80 : la garantie de l'État","LEGIARTI000027669382"],["loi du 22 juillet 1922, article 1er : les compagnies qui gardent leur régime","LEGIARTI000006757542"]]
 },
 "chemins_fer_afrique_nord":{
 "argent":"Plus aucune cotisation : l'État paie. Depuis 2025, la Cnav équilibre ces régimes et le budget de l'État la rembourse.",
@@ -17663,9 +17707,8 @@ true
 "court":"Chemins de fer secondaires",
 "decide":"Le Parlement, par la loi de 1922 ; la Cnav gère depuis 1992.",
 "droits":"Des années de service, jusqu'au départ des agents embauchés avant octobre 1954.",
-"effectifsManquent":"Source cherchée : ses pensionnés, que le projet annuel de performances de la mission « Régimes sociaux et de retraite » ne compte pas.",
 "exemple":{"age":60,"naissance":1920},
-"fait":"Fermé en 1954, il ne sert plus que des pensions anciennes et des réversions.",
+"fait":"{retraites} retraités fin {annee}, et 12,8 millions d'euros de pensions dans l'année, contre 30,9 millions en 2019 : le régime, fermé en 1954, s'éteint.",
 "famille":"special",
 "gerePar":"la Cnav",
 "mode":"annuités",
@@ -18342,7 +18385,7 @@ true
 "famille":"independant",
 "mode":"points",
 "nom":"La complémentaire des artistes-auteurs (RAAP, IRCEC)",
-"pour":"Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
+"pour":"Peintres, illustrateurs, graphistes, photographes, compositeurs, auteurs dramatiques et, depuis 2004, écrivains et traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
 "rang":380,
 "regime":"ircec_raap",
 "simulateur":"Avant 2016, il compte la cotisation la plus basse, six points par an. La baisse pour départ avant l'âge est supposée avant 2014.",
@@ -18587,23 +18630,26 @@ true
 ]
 },
 "ortf":{
-"argent":"La Cnav porte le solde du régime (code de la sécurité sociale, L. 134-3) ; l'État inscrit encore 58 000 € à son budget en 2026.",
-"calcul":"Des allocations supplémentaires de retraite, ajoutées aux pensions de droit commun des anciens agents.",
+"argent":"L'APC paie ; depuis 2025, la Cnav la rembourse (code de la sécurité sociale, L. 134-3), et l'État rembourse la Cnav : 58 000 € au budget de 2026.",
+"calcul":"Une retraite « sur-complémentaire », ajoutée aux pensions de droit commun et à la complémentaire des anciens agents.",
 "court":"ORTF",
 "decide":"Le Parlement et le gouvernement, par la loi de 1974 et ses décrets.",
 "droits":"Des services à l'Office, jusqu'à sa dissolution.",
-"effectifsManquent":"Source cherchée : les allocataires, que ni le projet annuel de performances ni la Cnav ne comptent à part.",
-"fait":"Un régime fermé avec l'Office, qui ne sert plus que des allocations.",
+"fait":"Il restait 34 allocataires au début de 2022, et {retraites} au début de {annee}.",
 "famille":"special",
-"gerePar":"l'État et la Cnav",
+"gerePar":"l'Association pour la prévoyance collective (APC)",
 "mode":"forfait",
 "nom":"Les retraites des personnels de l'ORTF",
-"pour":"Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.",
+"pour":"Les anciens agents non journalistes de l'Office de radiodiffusion-télévision française (ORTF), mis en « position spéciale » à sa dissolution, fin 1974.",
 "rang":485,
 "regime":"ortf",
 "role":"ferme",
 "simulateur":"Il n'a plus de cotisant depuis 1975. Ses agents se calculent au régime général et à l'Ircantec.",
-"textes":[["loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans","LEGIARTI000006420141"],["code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav","LEGIARTI000051288904"]]
+"textes":[
+["loi n° 74-696 du 7 août 1974, article 30 : les agents de cinquante-cinq ans","LEGIARTI000006420141"],
+["code de la sécurité sociale, L. 134-3, k : le solde du régime porté par la Cnav","LEGIARTI000051288904"],
+["arrêté du 26 juin 1980 : la retraite « sur-complémentaire » des non-journalistes","JORFTEXT000000832737"]
+]
 },
 "parlement_europeen":{
 "argent":"L'État, qui verse l'indemnité et ses cotisations.",
@@ -18975,6 +19021,25 @@ true
 "role":"ferme",
 "simulateur":"C'est un avantage d'entreprise, et il ne calcule que les régimes obligatoires.",
 "textes":[["arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension","JORFARTI000001092999"]]
+},
+"transports_lyonnais":{
+"argent":"Plus aucune cotisation : le département du Rhône et la communauté urbaine de Lyon payaient, l'État pour 0,825 %. Depuis 2025, la Cnav équilibre ce régime.",
+"calcul":"Au règlement de la caisse, qui n'a pas été trouvé publié.",
+"court":"Transports lyonnais",
+"decide":"Le Parlement, par la loi ; la Cnav verse les pensions.",
+"droits":"Des années de service dans le réseau lyonnais, avant 1954.",
+"effectifsManquent":"Source cherchée : le budget de l'État, qui comptait ces retraités avec ceux du chemin de fer de La Mure : 156 en 2013, 53 en 2022, 48 prévus en 2023. Il ne les compte plus depuis 2024.",
+"fait":"Avec ceux de La Mure, 53 retraités en 2022, contre 156 neuf ans plus tôt : le régime s'éteint.",
+"famille":"special",
+"gerePar":"la Cnav",
+"mode":"annuités",
+"nom":"Les retraites des anciens transports en commun lyonnais (TCRL)",
+"pour":"Les anciens agents des transports en commun de la région lyonnaise d'avant 1954, et leurs veuves et veufs.",
+"rang":364,
+"regime":"transports_lyonnais",
+"role":"ferme",
+"simulateur":"Il ne reste que des retraités et leurs veuves ou veufs : plus de carrière à simuler.",
+"textes":[["loi n° 2003-1312 du 30 décembre 2003, article 80 : la garantie de l'État","LEGIARTI000027669382"],["loi du 22 juillet 1922, article 1er : les compagnies qui gardent leur régime","LEGIARTI000006757542"]]
 },
 "transports_urbains_afrique_nord":{
 "argent":"Plus aucune cotisation : l'État paie. Depuis 2025, la Cnav équilibre ce régime et le budget de l'État la rembourse.",
@@ -19853,8 +19918,9 @@ true
 "ccpma_retraite_supplementaire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cese_membres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemin_fer_franco_ethiopien":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[4,3,2]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":2,"source":"CCSS"},
+"chemin_fer_la_mure":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemins_fer_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"chemins_fer_secondaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"chemins_fer_secondaires":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2025],"cotisants":[0],"retraites":[1242]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1242,"source":"CNAV_COMPTES"},
 "cipav":{
 "annee":2025,
 "comptes":null,
@@ -24602,7 +24668,7 @@ true
 "opera_de_paris":{"annee":2025,"comptes":null,"cotisants":1787,"demographie":{"annees":[2023,2024,2025],"cotisants":[1817,1769,1787],"retraites":[1909,1930,1959]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1959,"source":"CCSS"},
 "organic_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "orpesc":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"ortf":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"ortf":{"annee":2024,"comptes":null,"cotisants":0,"demographie":{"annees":[2024],"cotisants":[0],"retraites":[20]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":20,"source":"PAP_ORTF"},
 "parlement_europeen":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "personnel_assemblee_nationale":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1445]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1445,"source":"ASSEMBLEE_NATIONALE"},
 "personnel_senat":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1258]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":1258,"source":"SENAT"},
@@ -26119,6 +26185,7 @@ true
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
 "sudac":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"transports_lyonnais":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "transports_urbains_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "wallis_et_futuna":{"annee":2025,"comptes":null,"cotisants":2395,"demographie":{"annees":[2020,2021,2022,2023,2024,2025],"cotisants":[2303,2257,2344,2298,2285,2395],"retraites":[822,833,845,873,907,951]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":951,"source":"IEOM"}
 },
@@ -27412,11 +27479,31 @@ true
 "cprn_section_b|2024":[[null,2704.0,2,10.0],[null,5408.0,2,20.0],[null,8112.0,2,30.0],[null,10816.0,2,40.0],[null,13520.0,2,50.0],[null,16224.0,2,60.0],[null,18928.0,2,70.0],[null,21632.0,2,80.0]],
 "cprn_section_b|2025":[[null,2758.1,2,10.0],[null,5516.2,2,20.0],[null,8274.3,2,30.0],[null,11032.4,2,40.0],[null,13790.5,2,50.0],[null,16548.6,2,60.0],[null,19306.7,2,70.0],[null,22064.8,2,80.0]],
 "cprn_section_b|2026":[[null,2791.2,2,10.0],[null,5582.4,2,20.0],[null,8373.6,2,30.0],[null,11164.8,2,40.0],[null,13956.0,2,50.0],[null,16747.2,2,60.0],[null,19538.4,2,70.0],[null,22329.6,2,80.0]],
+"ircec_raap|1962":[[null,22.87,2]],
+"ircec_raap|1963":[[null,22.87,2]],
+"ircec_raap|1964":[[null,22.87,2]],
+"ircec_raap|1965":[[null,22.87,2]],
+"ircec_raap|1966":[[null,22.87,2]],
+"ircec_raap|1967":[[null,22.87,2]],
+"ircec_raap|1968":[[null,22.87,2]],
+"ircec_raap|1972":[[null,35.06,2]],
+"ircec_raap|1973":[[null,37.81,2]],
+"ircec_raap|1974":[[null,41.47,2]],
+"ircec_raap|1975":[[null,51.83,2]],
+"ircec_raap|1976":[[null,56.41,2]],
+"ircec_raap|1977":[[null,62.81,2]],
+"ircec_raap|1978":[[null,70.13,2]],
+"ircec_raap|1979":[[null,82.32,2]],
+"ircec_raap|1980":[[null,91.47,2]],
+"ircec_raap|1981":[[null,103.67,2]],
+"ircec_raap|1982":[[null,118.0,2]],
+"ircec_raap|1983":[[null,128.06,2]],
 "ircec_raap|1984":[[null,133.55,2]],
 "ircec_raap|1985":[[null,142.69,2]],
 "ircec_raap|1986":[[null,150.01,2]],
 "ircec_raap|1987":[[null,154.58,2]],
 "ircec_raap|1988":[[null,160.07,2]],
+"ircec_raap|1989":[[null,167.85,2]],
 "ircec_raap|1990":[[null,172.88,2]],
 "ircec_raap|1991":[[null,180.65,2]],
 "ircec_raap|1992":[[null,187.51,2]],
@@ -46864,6 +46951,7 @@ null
 "conjoint_collaborateur_artisan",
 "conjoint_collaborateur_commercant",
 "artiste_auteur",
+"ecrivain",
 "personnel_navigant",
 "agent_sncf",
 "agent_ratp",
@@ -47514,16 +47602,22 @@ null
 "fermeture":null,
 "gestionnaires":["ircec"],
 "integre_dans":null,
-"manque":"De 1981 à 2015 la cotisation est la classe spéciale d'office, six points par an au montant du décret de l'exercice ; les musiciens étaient en classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas connue (8 %). Le minimum de trente points n'est pas appliqué. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).",
+"manque":"De 1962 à 2015 la cotisation est la classe d'office, six points par an au montant du décret de l'exercice (1969 à 1971 reportés de 1968) ; qui choisissait une classe plus haute, ou refusait le régime en 1962, n'est pas connu. Le minimum de trente points n'est pas appliqué. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).",
 "nom":"Régime des artistes-auteurs professionnels (IRCEC)",
-"population":"Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
+"population":"Peintres, illustrateurs, graphistes, photographes, compositeurs, auteurs dramatiques et, depuis 2004, écrivains et traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
 "raison_hors_champ":"",
-"statuts":["artiste_auteur","auteur_dramatique","auteur_lyrique"],
+"statuts":["artiste_auteur","ecrivain","auteur_dramatique","auteur_lyrique"],
 "succede_a":[],
 "textes":[
 {"id":"LEGIARTI000025102749","reference":"décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse complémentaire commun aux artistes"},
 {"id":"LEGIARTI000028255012","reference":"arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC"},
-{"id":"LEGIARTI000006781619","reference":"décret n° 62-420, article 2, rédaction du 1er janvier 1981 : cinq classes, classe spéciale d'office à défaut d'option"}
+{"id":"JORFTEXT000000305256","reference":"décret n° 62-420, texte d'origine (Journal officiel du 13 avril 1962, p. 3828) : un régime commun aux deux sections, quatre classes, classe I d'office à défaut d'option"},
+{"id":"LEGIARTI000006781619","reference":"décret n° 62-420, article 2, rédaction du 1er janvier 1981 : cinq classes, classe spéciale d'office à défaut d'option"},
+{"id":"JORFTEXT000000885847","reference":"décret n° 77-1517 du 28 décembre 1977 : les assujettis du a et du b de l'article 1er"},
+{"id":"LEGIARTI000006742875","reference":"code de la sécurité sociale, L. 382-12, de 1985 à 2003 : le champ des régimes complémentaires « tel qu'il était fixé antérieurement au 1er janvier 1977 »"},
+{"id":"JORFARTI000001844133","reference":"loi n° 2003-517 du 18 juin 2003, article 2 : la complémentaire des écrivains et des traducteurs"},
+{"id":"LEGIARTI000006781618","reference":"décret n° 62-420, article 1er, rédaction du décret n° 2004-461 : toutes les personnes de L. 382-12, au 1er janvier 2004"},
+{"id":"LEGIARTI000054468946","reference":"ordonnance n° 2002-411 du 27 mars 2002, article 23-8-1, de l'ordonnance n° 2026-647 du 22 juillet 2026 : les artistes-auteurs qui résident à Mayotte relèvent des régimes de L. 382-12"}
 ]
 },
 {
@@ -48717,6 +48811,62 @@ null
 ]
 },
 {
+"code":"transports_lyonnais",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"special",
+"fermeture":null,
+"gestionnaires":["cnav"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite des transports en commun de la région lyonnaise (TCRL)",
+"population":"Les anciens agents des transports en commun de la région lyonnaise d'avant 1954, et leurs veuves et veufs.",
+"raison_hors_champ":"Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022, avec celles du chemin de fer de La Mure, et plus de carrière à simuler. Aucun règlement n'est dans l'index.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{
+"id":"LEGIARTI000027669382",
+"reference":"loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour 2003, article 80, I, 23° (garantie de l'État aux « régimes spécifiques de retraites versées aux personnels de chemins de fer secondaires d'intérêt général ou de voies ferrées d'intérêt local : le chemin de fer de La Mure et la ligne Lyon-Croix-Rousse »)"
+},
+{"id":"LEGIARTI000006757542","reference":"loi du 22 juillet 1922, article 1er, 3° et 4° (hors du régime des chemins de fer secondaires, les compagnies qui ont déjà un régime au moins équivalent)"},
+{
+"id":null,
+"reference":"projet annuel de performances 2023 (p. 36), programme 198 « Régimes sociaux et de retraite des transports terrestres » : la Cnav verse les pensions, que financent « l'État (à hauteur de 0,825 %), le département du Rhône et la communauté urbaine de Lyon » ; 53 bénéficiaires en 2022 et 48 prévus en 2023, avec ceux de La Mure (hors JORF)"
+},
+{"id":null,"reference":"états financiers 2025 de la Cnav (p. 51) : la « 484ème caisse mutuelle de retraite des transports en commun de la région lyonnaise (TCRL) », parmi les « autres régimes déjà fermés » qu'elle équilibre depuis le 1er janvier 2025 (hors JORF)"}
+]
+},
+{
+"code":"chemin_fer_la_mure",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"special",
+"fermeture":null,
+"gestionnaires":["cnav"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite du chemin de fer de La Mure",
+"population":"Les anciens agents du chemin de fer de La Mure, en Isère, d'avant 1954, et leurs veuves et veufs.",
+"raison_hors_champ":"Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022, avec celles des transports lyonnais, et plus de carrière à simuler. Aucun règlement n'est dans l'index.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{
+"id":"LEGIARTI000027669382",
+"reference":"loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour 2003, article 80, I, 23° (garantie de l'État aux « régimes spécifiques de retraites versées aux personnels de chemins de fer secondaires d'intérêt général ou de voies ferrées d'intérêt local : le chemin de fer de La Mure et la ligne Lyon-Croix-Rousse »)"
+},
+{"id":"LEGIARTI000006757542","reference":"loi du 22 juillet 1922, article 1er, 3° et 4° (hors du régime des chemins de fer secondaires, les compagnies qui ont déjà un régime au moins équivalent)"},
+{
+"id":null,
+"reference":"projet annuel de performances 2023 (p. 36), programme 198 « Régimes sociaux et de retraite des transports terrestres » : la Cnav verse les pensions, que finance « l'État pour le Chemin de fer de la Mure » ; 53 bénéficiaires en 2022 et 48 prévus en 2023, avec ceux des transports lyonnais (hors JORF)"
+},
+{"id":null,"reference":"états financiers 2025 de la Cnav (p. 51) : la « caisse de retraite du chemin de fer de La Mure », parmi les « autres régimes déjà fermés » qu'elle équilibre depuis le 1er janvier 2025 (hors JORF)"}
+]
+},
+{
 "code":"cavimac",
 "couverture":"modelise",
 "creation":1979,
@@ -48801,18 +48951,23 @@ null
 "extinction":null,
 "famille":"special",
 "fermeture":1975,
-"gestionnaires":["etat"],
+"gestionnaires":["apc"],
 "integre_dans":null,
 "manque":"",
 "nom":"Régime de retraite des personnels de l'ORTF",
-"population":"Les agents de l'Office de radiodiffusion-télévision française, dissous en 1974.",
-"raison_hors_champ":"Régime en extinction dont l'État verse les derniers engagements ; aucun cotisant depuis 1975. Ses agents relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget général en 2026.",
+"population":"Les anciens agents non journalistes de l'Office de radiodiffusion-télévision française (ORTF), mis en « position spéciale » à sa dissolution, fin 1974.",
+"raison_hors_champ":"Régime en extinction, sans cotisant depuis 1975 : vingt allocataires au début de 2024. Les agents de l'Office relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) : 58 000 euros du budget général en 2026.",
 "statuts":[],
 "succede_a":[],
 "textes":[
 {"id":"LEGIARTI000006420141","reference":"loi n° 74-696 du 7 août 1974, article 30 (position spéciale des agents de cinquante-cinq ans et plus au 31 décembre 1974)"},
 {"id":"LEGIARTI000051288904","reference":"code de la sécurité sociale, L. 134-3, k (solde du régime, au titre des allocations supplémentaires de retraite, porté par la Cnav)"},
+{"id":"JORFTEXT000000832737","reference":"arrêté du 26 juin 1980, retraite complémentaire des anciens agents non journalistes de l'Office placés en position spéciale"},
 {"id":"JORFTEXT000000855476","reference":"arrêté du 14 avril 1980, validation pour la retraite des services accomplis à l'ORTF"},
+{
+"id":null,
+"reference":"projet annuel de performances 2025 (p. 60), programme 195, action 07 : des prestations « liquidées et payées par l'association pour la prévoyance collective (APC) » ; 20 allocataires au premier trimestre 2024, 34 au premier trimestre 2022 selon l'édition 2023, p. 67 (hors JORF)"
+},
 {"id":"JORFARTI000023316030","reference":"lois de finances, programme 195, action « versements liés à la liquidation de l'ORTF »"}
 ]
 },
@@ -49487,11 +49642,15 @@ null
 "medecin_liberal",
 "medecin_liberal_secteur_2",
 "sage_femme",
-"biologiste_liberal"
+"biologiste_liberal",
+"artiste_auteur",
+"auteur_dramatique",
+"auteur_lyrique"
 ],
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"loi n° 48-101 du 17 janvier 1948"},
+{"id":"LEGIARTI000006766692","reference":"décret n° 77-222 du 8 mars 1977, article 7 : l'IRCEC liquide et sert les allocations de base des artistes-auteurs d'avant 1977, à la charge du régime général"},
 {"id":"LEGIARTI000048684761","reference":"code de la sécurité sociale, L. 640-1 (professions affiliées ; liste resserrée par la LFSS 2018)"},
 {"id":"JORFARTI000036339157","reference":"loi n° 2017-1836 du 30 décembre 2017, article 15 (les libéraux hors L. 640-1 affiliés avant le 1er janvier 2019 restent à la CNAVPL et à la Cipav)"},
 {"id":"LEGIARTI000029825121","reference":"code de la sécurité sociale, D. 643-1"},
@@ -49771,7 +49930,7 @@ null
 "manque":"",
 "nom":"Caisse de retraite de l'enseignement, des arts appliqués, du sport et du tourisme (CREA)",
 "population":"Enseignants libéraux, professeurs de musique et musiciens, artistes hors AGESSA, professions du sport et du tourisme, vendeurs-colporteurs de presse",
-"raison_hors_champ":"Section de la CNAVPL dès l'organisation de 1949 (professeurs de musique et musiciens, artistes hors L. 631-1), nommée CREA en 1977 et fondue dans la Cipav au 1er janvier 2004, qui a repris ses affiliés et leurs points ; le statut `profession_liberale` route vers la Cipav sur toute la période, et le barème propre de la CREA n'est pas au Journal officiel, qui n'a que l'arrêté de 1952 sur ses taux et les arrêtés d'approbation de ses statuts.",
+"raison_hors_champ":"Section de la CNAVPL dès l'organisation de 1949 (professeurs de musique et musiciens, artistes hors L. 631-1), nommée CREA en 1977 et fondue dans la Cipav au 1er janvier 2004, qui a repris ses affiliés et leurs points ; le statut `profession_liberale` route vers la Cipav sur toute la période, et le barème propre de la CREA n'est pas au Journal officiel, qui n'a que l'arrêté de 1952 sur ses taux et les arrêtés d'approbation de ses statuts. Les artistes-auteurs que la loi du 31 décembre 1975 a passés au régime général en 1977 cotisaient jusque-là aux deux mêmes sections : leurs droits de base sont servis par l'IRCEC, et le modèle les porte à la fiche `cnavpl`.",
 "statuts":[],
 "succede_a":[],
 "textes":[
@@ -187711,18 +187870,18 @@ null
 {
 "assiette":"plafonnee_3_pass",
 "assiette_facteur_revenu":null,
-"assiette_forfaitaire":false,
+"assiette_forfaitaire":true,
 "assiette_grille":null,
 "assiette_minimale_pass":null,
 "assiette_plancher":false,
-"assiette_repere_smic":null,
+"assiette_repere_smic":1.0,
 "au":1980,
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
 "cotisation_forfaitaire_annee":null,
 "cotisation_forfaitaire_euros":null,
-"cotisation_par_classes":false,
+"cotisation_par_classes":true,
 "du":1962,
 "invalide_exonere":false,
 "part_salariale":1.0,
@@ -187730,13 +187889,13 @@ null
 "perimetre_taux":"total",
 "points_ajustement_maximum":null,
 "points_ajustement_par_forfait":null,
-"points_maximum":null,
+"points_maximum":6.0,
 "points_minimum_annuels":null,
 "points_par_trimestre_valide":null,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
-"taux_cotisation_retraite":0.08
+"taux_cotisation_retraite":0.0
 },
 {
 "assiette":"plafonnee_3_pass",
@@ -188113,7 +188272,7 @@ null
 }
 ],
 "nom":"Régime des artistes et auteurs professionnels (RAAP), géré par l'IRCEC",
-"population":"Écrivains, illustrateurs, graphistes, photographes, compositeurs, traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
+"population":"Peintres, illustrateurs, graphistes, photographes, compositeurs, auteurs dramatiques et, depuis 2004, écrivains et traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques en 2025.",
 "servi":[{"au":null,"du":"1962-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"pension_forfaitaire_suit":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":2026,"valeur_point_euros":9.75,"valeur_point_suit":null}],
 "source_id":"ircec_memos",
 "structure":[{"au":null,"du":"1962-01-01","points_de":null,"type_calcul":"points"}],

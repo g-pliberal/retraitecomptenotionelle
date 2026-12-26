@@ -417,11 +417,11 @@ RENVOIS_RANGES = {
     # par les mots : « cotisée dans le présent régime » ».
     ("cavamac_complementaire", "surcote_trimestres_cotises", 2024):
         ("JORFARTI000047977908", "2024-01-01"),
-    # Ircec, RAAP : décret n° 62-420, article 2, rédaction du 25 juillet 1981 :
-    # « A compter du 1er janvier 1981, le régime comporte cinq classes de
-    # cotisation », dont la « Classe spéciale : portant attribution annuelle de
-    # 6 points de retraite ».
-    ("ircec_raap", "cotisation_par_classes", 1981): ("LEGIARTI000006781619", "1981-01-01"),
+    # Ircec, RAAP : décret n° 62-420, article 2, texte d'origine (JO du 13 avril
+    # 1962, p. 3829) : « Classe I : 150 NF : 6 points », où est « inscrit
+    # d'office » qui n'a pas opté. La cotisation est annuelle et le décret ne dit
+    # pas de quel jour elle est due : la ligne prend l'année entière.
+    ("ircec_raap", "cotisation_par_classes", 1962): ("JORFTEXT000000305256", "1962-01-01"),
     # CRPN : R. 426-11, II, du code de l'aviation civile, rédaction du décret
     # n° 2021-1637, « applicables aux pensions prenant effet à compter du
     # 1er janvier 2022 » : le taux plein à trente annuités, et « une décote égale

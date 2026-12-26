@@ -1,9 +1,10 @@
 schema_version: 1
 id: raap_classe_speciale
 intitule: >-
-  De 1981 à 2015, le RAAP prélevait une classe et non un taux : cinq classes de
-  6 à 48 points par an, dont le montant est fixé chaque année par décret ; à défaut
-  d'option, l'assuré est inscrit d'office en classe spéciale, six points par an.
+  De 1962 à 2015, le RAAP prélevait une classe et non un taux : quatre classes de 6
+  à 30 points par an jusqu'en 1980, puis cinq de 6 à 48 points, dont le montant est
+  fixé par décret ; à défaut d'option, l'assuré est inscrit d'office dans la plus
+  basse, six points par an.
 regimes: [ircec_raap]
 etat: approchee
 effet: >-
@@ -11,22 +12,22 @@ effet: >-
   — et servait donc, à un revenu moyen, quatre à six fois les points de la classe
   d'office. Depuis le 22 septembre 2026, les années 1981 à 2015 servent six points
   par an (`points_maximum`) valorisés à la valeur de service de la caisse, et portent
-  au compte notionnel le montant de la classe (`classes_cotisation.csv`) ; tenu
-  par tests/test_ircec_auteurs.py. Les témoins des trois statuts d'auteur perdent
-  de 7 à 27 % au scénario 1. Approximations : de 1981 à mai 2004, les assujettis
-  du b de l'article 1er — sans doute les musiciens et compositeurs — étaient inscrits
-  d'office en classe A, douze points pour le double, et la fiche leur sert la classe
-  spéciale ; les montants de 1981 à 1983 et de 1989 sont reportés de la grille voisine
-  au rapport des plafonds.
+  au compte notionnel le montant de la classe (`classes_cotisation.csv`) ; depuis le
+  26 décembre 2026, les années 1962 à 1980 de même, dans la classe I du texte
+  d'origine ; tenu par tests/test_ircec_auteurs.py. Les témoins des trois statuts
+  d'auteur ont perdu de 7 à 27 % au scénario 1 à la première étape. La classe d'office
+  est la bonne pour tous les statuts du modèle, compositeurs et auteurs dramatiques
+  compris : le décret n° 77-1517 les range au a de l'article 1er. Approximations : les
+  montants de 1969 à 1971 sont reportés de 1968 au rapport des plafonds, faute du
+  décret n° 69-251 ; le modèle ne sait pas qui a choisi une classe plus haute.
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-26
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    La rédaction de l'article 1er antérieure à 2004 n'est pas dans l'index : la
-    lire dirait qui étaient les assujettis du a et du b, et si les auteurs lyriques
-    du modèle relevaient de la classe A. Avant 1981, la forme de la cotisation n'est
-    pas connue et la fiche garde 8 %.
+    Le décret n° 69-251 du 19 mars 1969 (Journal officiel du 23 mars 1969), qui fixe
+    les montants des classes à partir de 1969, et les textes qui le suivent jusqu'au
+    décret n° 72-426 : aucun des deux dépôts de fac-similés n'a ce numéro.
   lectures:
   - type: legifrance
     reference: >-
@@ -57,7 +58,29 @@ sources:
     url: >-
       https://www.ircec.fr/wp-content/uploads/2026/02/guide-de-la-retraite-ircec.pdf
     date: 2026-09-22
+  - type: jorf
+    reference: >-
+      décret n° 62-420 du 11 avril 1962 dans son texte d'origine (Journal officiel du 13
+      avril 1962, p. 3828-3829 ; JORFTEXT000000305256), lu au fac-similé : quatre classes,
+      « Classe I : 150 NF : 6 points », où l'assujetti qui n'a pas opté « est inscrit
+      d'office » ; et les décrets qui en portent le montant à 230 F (n° 72-426), 248 F
+      (73-1088), 272 F (74-296), 340 F (75-771), 370 F (76-292), 412 F (77-260), 460 F
+      (78-608), 540 F (79-370), 600 F (80-405), puis la classe spéciale à 680 F (81-716),
+      774 F (82-673), 840 F (83-599) et 1 101 F (89-313)
+    date: 2026-12-26
+  - type: jorf
+    reference: >-
+      décret n° 77-1517 du 28 décembre 1977 (Journal officiel du 3 janvier 1978, p. 153 ;
+      JORFTEXT000000885847), article 1er, lu au fac-similé : le a vise « les auteurs et
+      compositeurs de musique, les auteurs et compositeurs dramatiques, les auteurs de
+      films, ainsi que les artistes auteurs d'œuvres graphiques et plastiques relevant de
+      l'article L. 613-1 », le b « les professeurs de musique, musiciens et artistes
+      auteurs ne relevant pas de l'article L. 613-1 »
+    date: 2026-12-26
 textes_a_rattacher:
+- reference: >-
+    décret n° 62-420 du 11 avril 1962, texte d'origine (JORFTEXT000000305256), et décret
+    n° 77-1517 du 28 décembre 1977 (JORFTEXT000000885847)
 - reference: >-
     décret n° 62-420 du 11 avril 1962, article 2, rédactions du 25 juillet 1981
     (LEGIARTI000006781619) au 1er janvier 2016 (LEGIARTI000026885109)
@@ -71,7 +94,7 @@ code:
     assiette_forfaitaire: true
     cotisation_par_classes: true
   moteur: >-
-    `cotisation_par_classes` : de 1981 à 2015, le RAAP prélève le montant de sa classe
+    `cotisation_par_classes` : de 1962 à 2015, le RAAP prélève le montant de sa classe
     (`classes_cotisation.csv`), et non un taux ; `assiette_forfaitaire` : l'assiette est
     le repère de la période, quel que soit le revenu.
   javascript: >-

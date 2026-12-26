@@ -3550,6 +3550,7 @@ function parts(part) {
  */
 const BENEFICIAIRES = { retraite: "bénéficiaire", retraites: "bénéficiaires" };
 const PENSIONNES = { retraite: "pensionné", retraites: "pensionnés" };
+const ALLOCATAIRES = { retraite: "allocataire", retraites: "allocataires" };
 const MOTS_DES_EFFECTIFS = {
   CCSS: BENEFICIAIRES,
   IRCEC: BENEFICIAIRES,
@@ -3557,7 +3558,8 @@ const MOTS_DES_EFFECTIFS = {
   GNC: BENEFICIAIRES,
   CSSM: BENEFICIAIRES,
   CTC: BENEFICIAIRES,
-  CARCO: { retraite: "allocataire", retraites: "allocataires" },
+  CARCO: ALLOCATAIRES,
+  PAP_ORTF: ALLOCATAIRES,
   CAFAT: PENSIONNES,
   PAP: PENSIONNES,
   ASSEMBLEE_NATIONALE: PENSIONNES,
@@ -3836,8 +3838,13 @@ const SOURCE_DES_EFFECTIFS = {
     + "cherchée pour la suite : les rapports annuels de la CPS.",
   CARCO: "Cotisants et allocataires de 2024, nombres arrondis, à la notice 2026 "
     + "de la CARCO.",
+  CNAV_COMPTES: "Retraités en paiement au 31 décembre 2025, aux états financiers "
+    + "2025 de la Cnav, qui sert leurs pensions.",
   PAP: "Cotisants et pensionnés, au projet annuel de performances de la "
     + "mission « Régimes sociaux et de retraite » du PLF 2026.",
+  PAP_ORTF: "Allocataires du premier trimestre 2024, au projet annuel de "
+    + "performances de la mission « Régimes sociaux et de retraite » du PLF "
+    + "2025 ; le PLF 2026 ne les compte plus.",
   GNC: "Agents affiliés et pensionnés, réversions comprises, fin 2019 et fin "
     + "2020, au communiqué du gouvernement de la Nouvelle-Calédonie du 9 mars "
     + "2022. Source cherchée pour la suite : les rapports d'activité de la CLR.",
@@ -4292,7 +4299,7 @@ rapports d'activité de leur caisse. Fonctionnaires de Nouvelle-Calédonie : com
 leur gouvernement du 9 mars 2022. Wallis-et-Futuna : rapports annuels de
 l'IEOM, 2021 à 2025. Milieu rural de Polynésie : rapport 2022 de la chambre
 territoriale des comptes. Employés de commissaires de justice : notice 2026 de
-la CARCO.</p>`, "sources-des-caisses")}
+la CARCO. Chemins de fer secondaires : états financiers 2025 de la Cnav.</p>`, "sources-des-caisses")}
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;
@@ -16910,7 +16917,7 @@ statut</strong> : l'année d'un changement revient au métier qui en occupe le
 plus de mois, et à égalité à celui qui l'ouvre, tandis que le revenu porté au
 compte reste la somme de ce que les deux ont réellement payé.</p>
 <p>Un statut ne se déclare qu'<strong>aux dates où son régime recrutait</strong>.
-Le menu date chacun (« depuis 1977 » pour l'artiste-auteur, « recrutés avant
+Le menu date chacun (« depuis 1949 » pour l'artiste-auteur, « recrutés avant
 septembre 2010 » pour le mineur) et grise ceux que l'entrée saisie ferme. La
 date opposée est celle de l'entrée dans le métier, au mois près : qui est entré
 à la RATP en octobre 2022 garde son régime, fermé aux recrutés du

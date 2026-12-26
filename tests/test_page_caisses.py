@@ -53,14 +53,15 @@ CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
 
 #: Les régimes fermés, sans cotisant (7 décembre 2026).
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien",
-          "prefecture_haut_rhin")
+          "prefecture_haut_rhin", "chemins_fer_secondaires", "ortf")
 
 #: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
 DES_ASSEMBLEES = ("deputes", "senateurs", "personnel_assemblee_nationale", "personnel_senat")
 SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "polynesie_milieu_rural", *DES_ASSEMBLEES)
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
-UNE_SEULE_ANNEE = ("gerants_debits_tabac", "carco", *DES_ASSEMBLEES)
+UNE_SEULE_ANNEE = ("gerants_debits_tabac", "carco", "chemins_fer_secondaires", "ortf",
+                   *DES_ASSEMBLEES)
 
 
 @pytest.fixture(scope="module")
@@ -724,8 +725,9 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # Le 8 décembre 2026, les dix-neuf derniers ont la leur : la carte n'a
     # plus de pastille. 105 depuis le 25 décembre 2026 : quatre régimes que nous
     # n'avions pas, trois que deux fiches réunissaient à tort, et les caisses de
-    # retraite supplémentaire, quatre de métier et deux fermées.
-    assert fiches == 105
+    # retraite supplémentaire, quatre de métier et deux fermées. 107 le 26 : les
+    # transports lyonnais et le chemin de fer de La Mure.
+    assert fiches == 107
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
@@ -849,7 +851,10 @@ ROLES = {
         "caisses_entreprise_fermees", "orpesc",
         # Le même jour encore : l'électricité et le gaz d'Afrique du Nord entrent,
         # les entrepreneurs du bâtiment sortent, leurs points devenus ceux du RCI.
-        "electricite_gaz_afrique_nord"},
+        "electricite_gaz_afrique_nord",
+        # Le 26 décembre 2026 : deux réseaux que la loi de 1922 avait laissés à
+        # leurs caisses, une cinquantaine de pensions en 2023.
+        "transports_lyonnais", "chemin_fer_la_mure"},
     # Une affiliation : la pension vient d'un autre régime.
     "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
                "parlement_europeen"},
@@ -902,7 +907,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("105 fiches : 68 régimes, 21 régimes fermés qui versent leurs "
+    assert titre == ("107 fiches : 68 régimes, 23 régimes fermés qui versent leurs "
                      "dernières pensions et 16 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -920,10 +925,10 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
                 if ligne.couverture in ("modelise", "partiel")}
     assert (len(en_cours), len(en_cours & calcules)) == (68, 58)
     pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
-    assert ("Ce site en recense 68 et en calcule 58 ; 21 autres, fermés, versent leurs "
+    assert ("Ce site en recense 68 et en calcule 58 ; 23 autres, fermés, versent leurs "
             "dernières pensions.") in pages["/"]
     assert "et les règles de 68 régimes" in pages["/"]
-    assert ("68 Régimes recensés dont 58 calculés, un par un ; 21 autres, fermés, versent "
+    assert ("68 Régimes recensés dont 58 calculés, un par un ; 23 autres, fermés, versent "
             "leurs dernières pensions") in pages["/methode"]
     # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
     assert ("Le simulateur calcule 58 des 68 régimes en cours. Il garde aussi les règles de "
@@ -931,7 +936,7 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
     # Aucune page n'en compte d'autres : « 89 barèmes », « 86 régimes sur 89 ».
     for chemin, texte in pages.items():
         comptes = set(re.findall(r"(\d+) (?:régimes|barèmes)\b", texte, re.I))
-        assert comptes <= {"68", "58", "21", "23"}, (chemin, comptes)
+        assert comptes <= {"68", "58", "23"}, (chemin, comptes)
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1272,6 +1277,15 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # caisse, « Quelques chiffres du régime de retraite (2024) » : « +
         # 10.000 participants », « près de 8.000 allocataires ».
         "carco": ("CARCO", {2024: (10_000, 8_000)}),
+        # Les chemins de fer secondaires, aux états financiers 2025 de la Cnav,
+        # p. 221 : « ils sont 1 242 retraités en paiement au 31 décembre 2025
+        # soit 18,3 % de moins que fin 2024 ». Le régime est fermé depuis 1954.
+        "chemins_fer_secondaires": ("CNAV_COMPTES", {2025: (0, 1_242)}),
+        # L'ORTF, aux projets annuels de performances 2023 (p. 67) et 2025
+        # (p. 60) : « Au cours du 1er trimestre 2022, 34 allocataires
+        # bénéficiaient de ce dispositif », et 20 au premier trimestre 2024.
+        # Aucune année ne se suit : la fiche ne montre que la dernière.
+        "ortf": ("PAP_ORTF", {2024: (0, 20)}),
     }
     assert {r.ident for r in PROPRES} == set(attendus)
     for ident, (source, annees) in attendus.items():
@@ -1309,7 +1323,8 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
                 or "projet annuel de performances" in fiche
                 or "gouvernement de la Nouvelle-Calédonie" in fiche
                 or "chambre territoriale des comptes" in fiche
-                or "IEOM" in fiche or "notice 2026 de la CARCO" in fiche), r.ident
+                or "IEOM" in fiche or "notice 2026 de la CARCO" in fiche
+                or "états financiers 2025 de la Cnav" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
         assert "caisses de libéraux" not in fiche, r.ident
@@ -1643,14 +1658,16 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
 
 SPECIAUX_SANS_CHIFFRE = (
     "crpnpac_tranche_2", "enseignants_prive_additionnel", "port_strasbourg",
-    "ports_autonomes_titulaires", "chemins_fer_secondaires", "ortf", "crcgmf",
+    "ports_autonomes_titulaires", "crcgmf",
     "sudac", "cese_membres", "elus_locaux_avant_1992", "elus_pacifique",
     "assemblee_union_francaise", "sapeurs_pompiers_volontaires",
     # Le 25 décembre 2026. Des chemins de fer et des transports d'Afrique du Nord,
     # le budget de l'État ne publie que des prévisions, 2 554 et 50 pensionnés pour
     # 2023, que la fiche dit telles ; de l'électricité et du gaz, que des euros.
     "journaux_officiels", "pilotes_maritimes", "chemins_fer_afrique_nord",
-    "transports_urbains_afrique_nord", "electricite_gaz_afrique_nord")
+    "transports_urbains_afrique_nord", "electricite_gaz_afrique_nord",
+    # Le 26 décembre 2026 : le budget ne compte que les deux ensemble.
+    "transports_lyonnais", "chemin_fer_la_mure")
 
 NON_SALARIES_SANS_CHIFFRE = (
     "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973")

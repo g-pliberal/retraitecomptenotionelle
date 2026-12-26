@@ -12,14 +12,18 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Écrivains, illustrateurs, graphistes, photographes, compositeurs,
-  traducteurs : en plus du régime général, dès 10 692 € de revenus artistiques
-  en 2025.
+  Peintres, illustrateurs, graphistes, photographes, compositeurs, auteurs
+  dramatiques et, depuis 2004, écrivains et traducteurs : en plus du régime
+  général, dès 10 692 € de revenus artistiques en 2025.
 notes: >-
-  Artistes-auteurs : écrivains, illustrateurs, photographes, auteurs de bande
-  dessinée, traducteurs. Complémentaire obligatoire au-dessus du RÉGIME
-  GÉNÉRAL, auquel les artistes-auteurs sont affiliés pour leur retraite de
-  base — ce n'est donc pas un régime de base.
+  Artistes-auteurs. Complémentaire obligatoire au-dessus du RÉGIME GÉNÉRAL,
+  auquel les artistes-auteurs sont affiliés pour leur retraite de base depuis
+  1977 — ce n'est donc pas un régime de base. De 1962 à 1976, elle s'ajoutait
+  à la retraite de base des professions libérales, pour les deux sections des
+  arts graphiques et plastiques et des musiciens, auteurs et compositeurs.
+  L'écrivain et le traducteur n'y sont affiliés que depuis le 1er janvier
+  2004 ; les artistes-auteurs qui résident à Mayotte, que depuis le 23 juillet
+  2026, comme aux deux autres régimes de l'IRCEC.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
@@ -27,17 +31,23 @@ inventaire:
   gestionnaire: ircec
   nom: Régime des artistes-auteurs professionnels (IRCEC)
   couverture: partiel
-  statuts: [artiste_auteur,
+  statuts: [artiste_auteur, ecrivain,
             auteur_dramatique, auteur_lyrique]
   textes:
     - {reference: "décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse complémentaire commun aux artistes", id: LEGIARTI000025102749, fiche: "décret n° 62-420 du 11 avril 1962 : le régime commun aux artistes-auteurs"}
     - {reference: "arrêté du 21 novembre 2013 portant approbation des statuts de l'IRCEC", id: LEGIARTI000028255012, fiche: true}
+    - {reference: "décret n° 62-420, texte d'origine (Journal officiel du 13 avril 1962, p. 3828) : un régime commun aux deux sections, quatre classes, classe I d'office à défaut d'option", id: JORFTEXT000000305256}
     - {reference: "décret n° 62-420, article 2, rédaction du 1er janvier 1981 : cinq classes, classe spéciale d'office à défaut d'option", id: LEGIARTI000006781619}
+    - {reference: "décret n° 77-1517 du 28 décembre 1977 : les assujettis du a et du b de l'article 1er", id: JORFTEXT000000885847}
+    - {reference: "code de la sécurité sociale, L. 382-12, de 1985 à 2003 : le champ des régimes complémentaires « tel qu'il était fixé antérieurement au 1er janvier 1977 »", id: LEGIARTI000006742875}
+    - {reference: "loi n° 2003-517 du 18 juin 2003, article 2 : la complémentaire des écrivains et des traducteurs", id: JORFARTI000001844133}
+    - {reference: "décret n° 62-420, article 1er, rédaction du décret n° 2004-461 : toutes les personnes de L. 382-12, au 1er janvier 2004", id: LEGIARTI000006781618}
+    - {reference: "ordonnance n° 2002-411 du 27 mars 2002, article 23-8-1, de l'ordonnance n° 2026-647 du 22 juillet 2026 : les artistes-auteurs qui résident à Mayotte relèvent des régimes de L. 382-12", id: LEGIARTI000054468946}
   manque: >-
-    De 1981 à 2015 la cotisation est la classe spéciale d'office, six points
-    par an au montant du décret de l'exercice ; les musiciens étaient en
-    classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas
-    connue (8 %). Le minimum de trente points n'est pas appliqué.
+    De 1962 à 2015 la cotisation est la classe d'office, six points par an au
+    montant du décret de l'exercice (1969 à 1971 reportés de 1968) ; qui
+    choisissait une classe plus haute, ou refusait le régime en 1962, n'est
+    pas connu. Le minimum de trente points n'est pas appliqué.
     La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
     de 2013 est présumé depuis l'origine du régime, et les générations
     nées avant 1955 jusqu'en 2024 restent approchées (voir
@@ -78,15 +88,9 @@ liquidation:
       l'ancien article n'étant pas lu, et le moteur le servait déjà par la
       décote du régime de base. Avant soixante ans, âge minimum de
       l'annexe, la décote du régime de base, comme avant.
-      COTISATION AVANT 1981 : le décret n° 62-420 dans sa rédaction
-      d'origine n'est pas dans l'index LEGI, et rien n'y dit comment le
-      régime appelait ses cotisations avant les cinq classes de 1981. La
-      période garde le taux proportionnel de 8 %, qui SURESTIME : la
-      caisse écrit que « jusqu'à présent, 80 % des adhérents cotisent sur
-      la base » la plus basse. Voir la période suivante.
       VALEUR DE SERVICE : 9,75 € en 2026, publiée par la caisse (guide et
       mémo 2026), revalorisée sur les prix vers l'année de liquidation.
-      Elle sert les points des classes de 1981 à 2015 ; les cotisations
+      Elle sert les points des classes de 1962 à 2015 ; les cotisations
       proportionnelles passent, elles, par le rendement de
       `rendements_points.csv`.
   - du: 2014-01-01
@@ -153,7 +157,39 @@ cotisation:
   - du: 1962-01-01
     au: 1981-01-01
     assiette: plafonnee_3_pass
-    taux_cotisation_retraite: 0.08
+    taux_cotisation_retraite: 0.0
+    cotisation_par_classes: raap_classe_speciale
+    points_maximum: 6
+    assiette_forfaitaire: raap_classe_speciale
+    assiette_repere_smic: 1
+    textes:
+      cotisation_par_classes: {id: JORFTEXT000000305256, depuis: "1962-01-01"}
+    notes: >-
+      LA CLASSE I, SIX POINTS PAR AN. Le décret n° 62-420, lu dans son texte
+      d'origine (Journal officiel du 13 avril 1962, p. 3828-3829), institue
+      quatre classes : « Classe I : 150 NF : 6 points », puis 12, 18 et 30
+      points pour 300, 450 et 750 NF. « L'assujetti qui, dans les trois mois
+      […] suivant le début de son activité […], n'a pas expressément opté pour
+      une des classes de cotisations prévues ci-dessus est inscrit d'office
+      dans la classe I » (article 2). C'est la règle de la classe spéciale de
+      1981, et le modèle la sert de même. Un décret par exercice porte le
+      montant à 230 F en 1972, 340 F en 1975, 600 F en 1980
+      (`classes_cotisation.csv`). La fiche prélevait 8 % du revenu, qu'aucun
+      texte ne porte, jusqu'au 26 décembre 2026.
+      QUI Y ÉTAIT AFFILIÉ. L'article 1er rend le régime obligatoire « entre,
+      d'une part, les ressortissants de la section professionnelle des arts
+      graphiques et plastiques et, d'autre part, les ressortissants de la
+      section professionnelle des professeurs de musique, des musiciens, des
+      auteurs et compositeurs ». La cotisation « s'ajoute éventuellement » à
+      celle des compositeurs de musique ; qui y était affilié avant le 1er
+      juillet 1962 pouvait refuser le nouveau régime, et les auteurs
+      dramatiques affiliés au leur « dès la première année », en 1964, le
+      quitter et se faire rembourser (décret n° 64-226, article 2) : choix que
+      le modèle ne présume pas. Il ne présume pas non plus les exonérations
+      qui « peuvent être accordées » la première année avant vingt-huit ans,
+      ou en cas d'infortune ou d'incapacité (article 3). Le décret paraît le
+      13 avril et ne dit pas de quel jour la cotisation est due : le modèle
+      compte l'année 1962 entière.
   - du: 1981-01-01
     au: 2014-01-01
     assiette: plafonnee_3_pass
@@ -177,8 +213,8 @@ cotisation:
       porte. Mais le même article dit ce que devient qui ne choisit pas :
       « A défaut d'option, les personnes mentionnées à l'article 1er […]
       sont inscrites d'office en classe spéciale » (rédaction de 2004,
-      LEGIARTI000018123994 ; en 1981, pour les artistes graphiques et
-      plastiques). Le modèle ne prête jamais un choix qu'il ne connaît
+      LEGIARTI000018123994 ; de 1981 à 2004, pour le a de cet article, voir
+      plus bas). Le modèle ne prête jamais un choix qu'il ne connaît
       pas — c'est la règle des classes de la CNBF et des minima sous
       condition de demande —, et la caisse écrit que « 80 % des adhérents
       cotisent sur la base » la plus basse : la période sert la classe
@@ -187,17 +223,24 @@ cotisation:
       compte notionnel, le montant de la classe que fixe le décret de
       l'exercice (`cotisation_par_classes`, `classes_cotisation.csv`) —
       876 F en 1984, 1 500 F en 2000, 409 € en 2012, 448 € en 2015.
-      CE QUI RESTE APPROCHÉ. De 1981 à mai 2004, « les assujettis
-      mentionnés au b » de l'article 1er — que l'index ne reproduit pas ;
-      sans doute les professeurs de musique, musiciens, auteurs et
-      compositeurs — étaient inscrits d'office en classe A, douze points
-      pour le double : la fiche leur sert la classe spéciale. Les montants
-      de 1981 à 1983, antérieurs au premier décret lu, et celui de 1989,
-      dont l'index n'a que le sommaire, sont reportés de la grille voisine
-      au rapport des plafonds. Et la période AVANT 2004 couvre des statuts
-      que le décret ne couvrait pas encore : il ne vise « les personnes
-      relevant de l'article L. 382-12 », tous les artistes-auteurs, que
-      depuis le 29 mai 2004 (LEGIARTI000006781618).
+      QUI EST D'OFFICE EN CLASSE SPÉCIALE. De 1981 à 2004, « les artistes
+      auteurs mentionnés au a de l'article 1er » ; « les assujettis
+      mentionnés au b » étaient d'office en classe A, douze points pour le
+      double. Le décret n° 77-1517 (Journal officiel du 3 janvier 1978,
+      p. 153) dit qui est au a : « les auteurs et compositeurs de musique, les
+      auteurs et compositeurs dramatiques, les auteurs de films, ainsi que les
+      artistes auteurs d'œuvres graphiques et plastiques relevant de l'article
+      L. 613-1 » ; au b, « les professeurs de musique, musiciens et artistes
+      auteurs ne relevant pas de l'article L. 613-1 », que nos statuts ne
+      visent pas. La classe spéciale est donc la bonne pour tous les nôtres.
+      L'ÉCRIVAIN ET LE TRADUCTEUR n'y sont qu'au 1er janvier 2004 : L. 382-12
+      (LEGIARTI000006742875) réservait jusque-là le régime à qui entrait dans
+      son champ « tel qu'il était fixé antérieurement au 1er janvier 1977 » ;
+      la loi n° 2003-517 (article 2) et le décret n° 2004-461 (articles 11 et
+      13) l'ouvrent à tous ceux de L. 382-1. Le statut `ecrivain` commence
+      donc en 2004.
+      Les montants sont tous lus, de 1981 à 2015
+      (`classes_cotisation.csv`).
       LIQUIDATION : celle de la période précédente.
   - du: 2014-01-01
     au: 2016-01-01
@@ -283,7 +326,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "921332a25ff8"}
+  relue: {le: 2026-12-26, regle: "fdb349dc4f4a"}
   ident: ircec_raap
   rang: 380
   famille: independant

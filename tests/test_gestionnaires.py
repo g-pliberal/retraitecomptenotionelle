@@ -50,7 +50,7 @@ LUS_AUX_SOURCES = {
     # consignations » (LEGIARTI000047909408).
     "banque_de_france": "caisse_des_depots",
     "msa_salaries": "msa",  # « une gestion distincte confiée à la Mutualité sociale agricole »
-    "cavimac": "cavimac",  # « géré par la CAMAVIC puis, depuis 1998, par la CAVIMAC »
+    "cavimac": "cavimac",  # « géré par la CAMAVIC puis, depuis le 1er janvier 2000, par la CAVIMAC »
     "cafat_nouvelle_caledonie": "cafat",  # « régime d'assurance vieillesse de base géré par la CAFAT »
     "ircec_raap": "ircec",  # « (RAAP), géré par l'IRCEC »
     "cnavpl": "cnavpl",  # « La caisse gère pour le compte de la CNAVPL le régime de base »
@@ -60,6 +60,10 @@ LUS_AUX_SOURCES = {
     # RATP celles des transports urbains de Tunisie et du Maroc.
     "chemins_fer_afrique_nord": "cprp_sncf",
     "transports_urbains_afrique_nord": "crp_ratp",
+    # Le même, p. 36 : « La Caisse nationale d'assurance-vieillesse verse les
+    # pensions », par son « département des régimes intégrés ou adossés ».
+    "transports_lyonnais": "cnav",
+    "chemin_fer_la_mure": "cnav",
     # Projet annuel de performances 2027, programme 195, p. 75 : la caisse des
     # industries électriques et gazières sert celles de l'électricité et du gaz.
     "electricite_gaz_afrique_nord": "cnieg",
@@ -67,7 +71,10 @@ LUS_AUX_SOURCES = {
     # des retraites de la Caisse des dépôts, dont celui de la préfecture.
     "prefecture_haut_rhin": "caisse_des_depots",
     "polynesie_milieu_rural": "cps_polynesie",  # « Sa gestion administrative et financière est confiée à la CPS »
-    "ortf": "etat",  # « Régime en extinction dont l'État verse les derniers engagements »
+    # Projet annuel de performances 2026, programme 195, p. 61 : « Ces prestations
+    # sont servies par l'association pour la prévoyance collective (APC) », que
+    # l'arrêté du 26 juin 1980 charge de les liquider et de les payer.
+    "ortf": "apc",
     "cultes_alsace_moselle": "etat",  # « leur pension, servie par l'État »
     # L'État paie les avantages du RETREP ; l'arrêté du 24 mars 1987, que la
     # fiche cite, désigne l'APC « pour liquider et payer » (JORFTEXT000000495426).

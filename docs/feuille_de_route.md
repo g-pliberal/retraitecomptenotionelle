@@ -24,7 +24,7 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->135<!--/--> lignes d'inventaire,
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->137<!--/--> lignes d'inventaire,
 <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->56<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
 `limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
@@ -8480,21 +8480,21 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 105 fiches : 68 régimes en cours, 21 fermés et 16 fiches
-annexes. Liste confrontée à Mistral, Gemini, Grok et ChatGPT, chaque statut au
-tableau « qui cotise où » de l'Union Retraite. Lire `docs/definitions.md` avant
-d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les taux de cotisation
-de 2027, dès parution ; le chômage des maîtres du privé aux
-complémentaires, après 1994 ; la réforme calédonienne, une fois promulguée ; les
-séries des fiches à une seule année ; la pension moyenne ; les règlements du
-port de Strasbourg et des sénateurs, un relevé de points d'un notaire
-d'Alsace-Moselle ; l'année d'appel des artisans d'avant 1973, une fiche de la
-Cnav (note du service national) ; la fiche des cantonniers et deux doctrines
-(note des emplois classés). Notes récentes :
+(`regimes/`) a 107 fiches : 68 régimes en cours, 23 fermés et 16 fiches
+annexes. Liste confrontée à Mistral, Gemini, Grok et deux fois à ChatGPT, chaque
+statut au tableau « qui cotise où » de l'Union Retraite. Lire
+`docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
+l'ordre : la minoration des libéraux nés avant 1953, puis leur base prise avant
+1985 (seconde analyse de ChatGPT) ; les taux de cotisation de 2027, dès
+parution ; le chômage des maîtres du privé aux complémentaires, après 1994 ; la
+réforme calédonienne, une fois promulguée ; les séries des fiches à une seule
+année ; la pension moyenne ; les règlements du port de Strasbourg et des
+sénateurs, un relevé de points d'un notaire d'Alsace-Moselle ; l'année d'appel
+des artisans d'avant 1973 (service national) ; la fiche des cantonniers et deux
+doctrines (emplois classés). Notes récentes :
+`193/2026-12-26-la-seconde-analyse-de-chatgpt.md`,
 `193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
 `193/2026-12-26-le-service-national-des-regimes-speciaux.md`,
-`193/2026-12-26-les-taux-de-cotisation-de-2026.md`,
-`193/2026-12-26-l-analyse-de-chatgpt.md`,
 `193/2026-12-26-les-taux-des-maitres-du-prive.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`.
 

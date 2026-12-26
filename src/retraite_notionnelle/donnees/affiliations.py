@@ -241,7 +241,7 @@ class Affiliations:
     def part_salariale_seule(self, affiliation: str) -> bool:
         """Ce statut ne paie-t-il que la part salariale, sans part patronale ?
 
-        Vrai pour les trois statuts d'auteur : l'auteur paie la cotisation du
+        Vrai pour les quatre statuts d'auteur : l'auteur paie la cotisation du
         salarié, à son taux, et personne ne paie celle de l'employeur — le
         diffuseur ne verse qu'une contribution de 1 %, toutes branches
         confondues. C'est l'inverse de ``sans_employeur``, où l'assuré paie

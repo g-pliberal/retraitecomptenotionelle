@@ -366,15 +366,16 @@ gestionnaires:
     drees: [cavimac]
     creation: {annee: 1979, texte: "Loi n° 78-4 du 2 janvier 1978 relative aux régimes d'assurance maladie, maternité, invalidité, vieillesse applicables aux ministres des cultes, et décret n° 79-607 du 3 juillet 1979 : la caisse mutuelle d'assurance vieillesse des cultes (CAMAVIC), devenue la CAVIMAC"}
     nom: Caisse d'assurance vieillesse, invalidité et maladie des cultes (CAVIMAC)
-    note: La CAMAVIC jusqu'en 1998.
+    note: La CAMAVIC jusqu'au 31 décembre 1999 (loi n° 99-641 du 27 juillet 1999, article 71).
   apc:
     creation: {annee: 1963, texte: "Arrêté du 6 mars 1963 autorisant le fonctionnement de l'Association pour la prévoyance collective, cité par l'arrêté du 9 mai 1995"}
     nom: Association pour la prévoyance collective (APC)
     note: >-
       Elle liquide et paie, par désignation de l'État, les pensions du
       personnel de la SEITA (arrêté du 9 mai 1995), les avantages temporaires
-      des maîtres du privé (arrêté du 24 mars 1987) et le régime additionnel
-      des enseignants du privé (arrêté du 9 octobre 2013).
+      des maîtres du privé (arrêté du 24 mars 1987), le régime additionnel
+      des enseignants du privé (arrêté du 9 octobre 2013) et les allocations
+      des anciens agents de l'ORTF (arrêté du 26 juin 1980).
   caisse_journaux_officiels:
     creation: {annee: 1905, texte: "Statuts approuvés par l'arrêté du 18 août 2025 : une caisse de retraite « constituée, à dater du 17 mars 1905 »"}
     nom: Caisse de pensions de retraite de la Société anonyme des Journaux officiels

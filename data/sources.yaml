@@ -1137,6 +1137,23 @@ institutions:
           de la CARCDSF (chiffres clés 2025) et de la CAVP (chiffres clés 2025)
           ne comptent pas les allocataires de leur ASV à part.
 
+      - id: pap_2025_regimes_sociaux_retraite
+        titre: >-
+          Projet annuel de performances de la mission « Régimes sociaux et de
+          retraite », annexe au projet de loi de finances pour 2025 : les
+          allocataires de la retraite « sur-complémentaire » des anciens agents
+          de l'ORTF
+        url: https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/Regimes_sociaux_retraite.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Programme 195, action 07 (p. 60) : « Au cours du 1er trimestre 2024,
+          20 allocataires bénéficiaient de ce dispositif » ; l'édition 2023
+          (p. 67) en comptait 34 au premier trimestre 2022
+          (https://www.assemblee-nationale.fr/dyn/content/download/494562/file/PAP2023_BG_Regimes_sociaux_retraite.pdf).
+          Lu le 26 décembre 2026 (action 193).
+
       - id: pap_2026_regimes_sociaux_retraite
         titre: >-
           Projet annuel de performances de la mission « Régimes sociaux et de
@@ -1326,6 +1343,26 @@ institutions:
           « Quelques chiffres du régime de retraite (2024) », page 4 : « + 10.000
           participants » ont cotisé, « près de 8.000 allocataires » touchent une
           rente chaque trimestre. Lu le 25 décembre 2026 (action 193).
+
+      - id: cnav_etats_financiers_2025
+        titre: >-
+          États financiers 2025 de la branche retraite et de la Caisse nationale
+          d'assurance vieillesse : les retraités des chemins de fer secondaires,
+          et les régimes fermés que la Cnav équilibre
+        url: https://www.lassuranceretraite.fr/portail-info/files/live/sites/pub/files/PDF/etat-financier-2025.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Page 221 : 12,8 millions d'euros « versés au titre du régime spécial des
+          chemins de fer secondaires », « 1 242 retraités en paiement au 31
+          décembre 2025 soit 18,3 % de moins que fin 2024 » ; 30,9 millions aux
+          comptes de 2019. La même page compte 4,1 millions d'euros servis par
+          l'IRCEC « aux artistes auteurs dont la pension n'a pas été liquidée par
+          le régime général ». Page 51 : la liste des régimes fermés que la Cnav
+          équilibre depuis le 1er janvier 2025
+          (`regimes/_listes_officielles.yaml`). Lu le 26 décembre 2026 (action
+          193).
 
       - id: cor_reserves_regimes_historique
         titre: >-

@@ -151,23 +151,33 @@ carpv_complementaire,2026,76994,10234,haute
 carpv_complementaire,2026,102659,12642,haute
 carpv_complementaire,2026,128324,15050,haute
 carpv_complementaire,2026,,16856,haute
-# RAAP : LA CLASSE SPÉCIALE, 1984-2015. Avant la réforme de 2016, le régime
-# ne prélevait pas un taux mais une CLASSE : « le régime comporte cinq classes
+# RAAP : LA CLASSE D'OFFICE, 1962-2015. Avant la réforme de 2016, le régime
+# ne prélevait pas un taux mais une CLASSE, que l'assuré choisissait. De 1962 à
+# 1980, quatre classes, de 6, 12, 18 et 30 points par an, et « l'assujetti qui
+# […] n'a pas expressément opté […] est inscrit d'office dans la classe I »
+# (décret n° 62-420, article 2, Journal officiel du 13 avril 1962, p. 3829).
+# Depuis 1981 : « le régime comporte cinq classes
 # de cotisation ainsi définies : Classe spéciale : portant attribution annuelle
 # de 6 points de retraite ; Classe A : 12 points ; B : 24 ; C : 36 ; D : 48 »,
 # les montants de A à D étant « deux, quatre, six et huit fois » celui de la
-# classe spéciale (décret n° 62-420, article 2, rédaction du 1er janvier 1981,
+# classe spéciale (même article, rédaction du 1er janvier 1981,
 # LEGIARTI000006781619). La classe se CHOISISSAIT, et c'est ce qui la tenait
 # hors du modèle ; mais « à défaut d'option, les personnes mentionnées à
 # l'article 1er […] sont inscrites d'office en classe spéciale » (même article,
-# rédaction de 2004, LEGIARTI000018123994 ; en 1981 déjà pour les artistes
-# graphiques et plastiques). Le dépôt ne prête jamais un choix qu'il ne connaît
+# rédaction de 2004, LEGIARTI000018123994 ; de 1981 à 2004, « les artistes
+# auteurs mentionnés au a de l'article 1er », c'est-à-dire tous ceux du régime
+# général, compositeurs et auteurs dramatiques compris : décret n° 77-1517).
+# Le dépôt ne prête jamais un choix qu'il ne connaît
 # pas : c'est la classe d'office qui entre ici, une ligne par exercice et sans
 # borne, et l'IRCEC écrit que « 80 % des adhérents » cotisaient sur la base la
 # plus basse. La fiche `ircec_raap` lui sert SIX POINTS par an
 # (`points_maximum`), la grille ne portant que ce qui a été versé.
 #
-# OÙ SE LISENT LES MONTANTS : un décret par exercice, lu dans les index LEGI et
+# OÙ SE LISENT LES MONTANTS : un décret par exercice. De 1962 à 1983 et en 1989,
+# au fac-similé du Journal officiel : le décret n° 62-420 fixe 150 F jusqu'au
+# décret n° 69-251, puis les décrets n° 72-426, 73-1088, 74-296, 75-771,
+# 76-292, 77-260, 78-608, 79-370 et 80-405 (classe I), 81-716, 82-673, 83-599
+# et 89-313 (classe spéciale). Ensuite, dans les index LEGI et
 # JORF du dépôt — décrets n° 84-435 (1984), 85-1086, 86-1022, 87-296, 88-94,
 # 90-311, 91-864, 92-326, 93-646, du 6 juillet 1994, 95-517, 96-1003, 97-830,
 # 98-599, 99-959, 2000-1082, 2001-1182, 2002-1525, 2003-1214, 2004-1095,
@@ -175,14 +185,35 @@ carpv_complementaire,2026,,16856,haute
 # 2012-1528, 2013-1081, 2014-1639 et 2015-1802. Jusqu'en 1994 et depuis 2012 ils
 # fixent la classe spéciale ; de 1995 à 2011 la classe A, « classe de
 # référence », dont la classe spéciale est la moitié. Francs convertis à
-# 6,55957. Le décret n° 89-313 n'a que son sommaire dans l'index : 1989 prend
-# la grille de 1988 au rapport des plafonds, comme tout exercice sans grille,
-# et 1981 à 1983, antérieurs au premier montant lu, celle de 1984.
+# 6,55957. LE TROU : le décret n° 69-251 (Journal officiel du 23 mars 1969)
+# n'est pas lu ; 1969 à 1971 prennent la grille de 1968 au rapport des
+# plafonds, comme tout exercice sans grille (170, 187,50 et 206 F). La même
+# règle donnerait 229 F en 1972, pour 230 F lus.
+ircec_raap,1962,,22.87,haute
+ircec_raap,1963,,22.87,haute
+ircec_raap,1964,,22.87,haute
+ircec_raap,1965,,22.87,haute
+ircec_raap,1966,,22.87,haute
+ircec_raap,1967,,22.87,haute
+ircec_raap,1968,,22.87,haute
+ircec_raap,1972,,35.06,haute
+ircec_raap,1973,,37.81,haute
+ircec_raap,1974,,41.47,haute
+ircec_raap,1975,,51.83,haute
+ircec_raap,1976,,56.41,haute
+ircec_raap,1977,,62.81,haute
+ircec_raap,1978,,70.13,haute
+ircec_raap,1979,,82.32,haute
+ircec_raap,1980,,91.47,haute
+ircec_raap,1981,,103.67,haute
+ircec_raap,1982,,118.00,haute
+ircec_raap,1983,,128.06,haute
 ircec_raap,1984,,133.55,haute
 ircec_raap,1985,,142.69,haute
 ircec_raap,1986,,150.01,haute
 ircec_raap,1987,,154.58,haute
 ircec_raap,1988,,160.07,haute
+ircec_raap,1989,,167.85,haute
 ircec_raap,1990,,172.88,haute
 ircec_raap,1991,,180.65,haute
 ircec_raap,1992,,187.51,haute

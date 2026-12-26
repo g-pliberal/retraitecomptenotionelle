@@ -3300,7 +3300,7 @@ def test_les_statuts_a_part_salariale_seule_sont_les_auteurs():
 
     Le drapeau est l'inverse de `sans_employeur`, et les deux s'excluent : on
     ne peut pas à la fois tout payer et n'en payer qu'une part. La liste est
-    un contrat, comme la précédente — le routage des trois statuts d'auteur
+    un contrat, comme la précédente — le routage des quatre statuts d'auteur
     passe par le régime général, dont la fiche porte la répartition d'un
     salarié, et c'est le statut qui dit que cette répartition est à moitié
     fausse pour eux.
@@ -3309,7 +3309,7 @@ def test_les_statuts_a_part_salariale_seule_sont_les_auteurs():
     affiliations = _affiliations()
     seule = {code for code in affiliations.codes
              if affiliations.part_salariale_seule(code)}
-    assert seule == {"artiste_auteur", "auteur_dramatique", "auteur_lyrique"}
+    assert seule == {"artiste_auteur", "ecrivain", "auteur_dramatique", "auteur_lyrique"}
     for code in seule:
         assert not affiliations.sans_employeur(code), code
         assert "regime_general" in affiliations.regimes(code, 2026), code
@@ -3684,7 +3684,10 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
                  "journaux_officiels", "pilotes_maritimes", "polynesie_milieu_rural",
                  "prefecture_haut_rhin", "chemins_fer_afrique_nord",
                  "transports_urbains_afrique_nord",
-                 # Le même jour, les caisses de retraite supplémentaire.
+                 # Le 26 décembre 2026, nommés par la seconde analyse de ChatGPT
+                 # et par les comptes de la Cnav.
+                 "transports_lyonnais", "chemin_fer_la_mure",
+                 # Le 25 décembre, les caisses de retraite supplémentaire.
                  "kerialis", "carco", "cpcea_retraite_supplementaire",
                  "ccpma_retraite_supplementaire", "caisses_entreprise_fermees",
                  "orpesc"):

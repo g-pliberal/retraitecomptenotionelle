@@ -171,13 +171,39 @@ listes:
       - {nom: "Autres régimes : Polynésie (CPS)", regimes: [cps_polynesie, cps_polynesie_tranche_b, polynesie_milieu_rural]}
 
   - code: budget_2023_programme_198
-    titre: "Projet annuel de performances 2023, programme 198, p. 35 : les pensions des anciens agents des chemins de fer d'Afrique du Nord et d'outre-mer, la colonne « Régime »"
+    titre: "Projet annuel de performances 2023, programme 198, p. 35 et 36 : les pensions des anciens agents des chemins de fer d'Afrique du Nord et d'outre-mer, la colonne « Régime », et des chemins de fer secondaires d'intérêt local, « ces deux régimes »"
     source: https://www.assemblee-nationale.fr/dyn/content/download/494562/file/PAP2023_BG_Regimes_sociaux_retraite.pdf
     note: "La dernière édition qui les compte un à un : celles de 2024 à 2027 n'en donnent plus le nombre."
     lignes:
       - {nom: "Chemins de fer d'Afrique du Nord et du Niger-Méditerranée", regimes: [chemins_fer_afrique_nord], ensemble: "la source elle-même réunit les réseaux algérien, marocain, tunisien et Méditerranée-Niger"}
       - {nom: "Transports urbains tunisiens et marocains", regimes: [transports_urbains_afrique_nord]}
       - {nom: "Réseau franco-éthiopien", regimes: [chemin_fer_franco_ethiopien]}
+      - {nom: "Chemin de fer de la Mure", regimes: [chemin_fer_la_mure]}
+      - {nom: "Transports en commun de la région lyonnaise", regimes: [transports_lyonnais]}
+
+  - code: cnav_2025_regimes_fermes
+    titre: "États financiers 2025 de la Cnav, p. 51 : les régimes spéciaux fermés que la Cnav équilibre depuis le 1er janvier 2025"
+    source: https://www.lassuranceretraite.fr/portail-info/files/live/sites/pub/files/PDF/etat-financier-2025.pdf
+    note: >-
+      Les cinq que la loi de 2023 a fermés, celui de la SNCF, et les « autres
+      régimes déjà fermés ». Le code de la sécurité sociale (L. 134-3, 3°) ne
+      nomme pas les deux derniers. Le fonds des chemins de fer secondaires, que
+      la Cnav gère aussi, est compté à part, p. 221.
+    lignes:
+      - {nom: "Régime de la Caisse de retraites du Personnel de la RATP (CRPRATP)", regimes: [ratp]}
+      - {nom: "Régime des agents de la Banque De France (BDF)", regimes: [banque_de_france]}
+      - {nom: "Régime de la Caisse de Retraite et de Prévoyance des Clercs et Employés de Notaires (CRPCEN)", regimes: [crpcen]}
+      - {nom: "Régime de la Caisse Nationale des Industries Electriques et Gazières (CNIEG)", regimes: [ieg]}
+      - {nom: "Régime du Conseil Economique Social et Environnemental (CESE)", regimes: [cese_membres]}
+      - {nom: "Régime spécial de la Caisse de Prévoyance et de Retraite du Personnel Ferroviaire (CPRPF)", regimes: [sncf]}
+      - {nom: "Régime des mines", regimes: [mines]}
+      - {nom: "Régime de la SEITA", regimes: [seita]}
+      - {nom: "Régime de l'ORTF", regimes: [ortf]}
+      - {nom: "Régime des anciens agents des anciens réseaux d'Afrique du Nord", regimes: [chemins_fer_afrique_nord, transports_urbains_afrique_nord], ensemble: "la source réunit les réseaux que le budget partage entre la caisse de la SNCF et celle de la RATP"}
+      - {nom: "Caisse des retraites des régies ferroviaires d'outre-mer", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "Caisse de retraite du chemin de fer franco-éthiopien", regimes: [chemin_fer_franco_ethiopien]}
+      - {nom: "484ème caisse mutuelle de retraite des transports en commun de la région lyonnaise (TCRL)", regimes: [transports_lyonnais]}
+      - {nom: "Caisse de retraite du chemin de fer de La Mure", regimes: [chemin_fer_la_mure]}
 
   - code: budget_2027_programme_195
     titre: "Projet annuel de performances 2027, programme 195 : ses neuf actions"
@@ -739,7 +765,7 @@ qui_cotise_ou:
         maitre_enseignement_prive: [apc, "le régime additionnel des maîtres du privé sous contrat, que l'APC gère pour eux seuls"]
         maitre_enseignement_prive_instituteur: [apc, "le régime additionnel des maîtres du privé sous contrat, que l'APC gère pour eux seuls"]
     - {nom: "Personnel navigant de l'aéronautique civile", caisses: [cnav, crpn], statuts: [personnel_navigant]}
-    - {nom: "Artistes-auteurs professionnels", caisses: [cnav, ircec], statuts: [artiste_auteur, auteur_dramatique, auteur_lyrique]}
+    - {nom: "Artistes-auteurs professionnels", caisses: [cnav, ircec], statuts: [artiste_auteur, ecrivain, auteur_dramatique, auteur_lyrique]}
     - nom: "Artisans, commerçants, industriels et libéraux non réglementés"
       caisses: [cnav, cpsti]
       statuts: [artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant, liberal_non_reglemente, micro_entrepreneur, gerant_debit_tabac]

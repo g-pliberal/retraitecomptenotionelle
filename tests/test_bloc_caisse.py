@@ -104,11 +104,11 @@ def test_le_portage_ne_porte_plus_aucune_bulle():
     assert "TEXTES_DES_CAISSES" not in pages
 
 
-def test_les_105_bulles_sont_dans_les_fiches_de_leur_regime():
+def test_les_107_bulles_sont_dans_les_fiches_de_leur_regime():
     lues = bulles(DONNEES)
-    assert len(lues) == 105
+    assert len(lues) == 107
     assert list(lues)[:3] == ["cnav", "agirc_arrco", "caisse_francais_etranger"]
-    assert len({b["rang"] for b in lues.values()}) == 105
+    assert len({b["rang"] for b in lues.values()}) == 107
     cnav = fiche_de_regime(DONNEES, "regime_general")["caisse"]
     assert cnav["ident"] == "cnav"
     assert cnav["gere_par"] == "la Cnav"
@@ -344,7 +344,7 @@ def test_chaque_fiche_dit_ou_lire_ses_effectifs_ou_pourquoi_ils_manquent():
     assert not lues["crpcen"].courbe_du_cor
     # Sans code à elle, une caisse prend celui de son régime.
     assert (lues["seita"].suivi, lues["seita"].code) == ("ccss", "seita")
-    assert lues["ortf"].suivi is None
+    assert lues["sudac"].suivi is None
 
 
 @pytest.mark.parametrize("chiffres", [{"suivi": "insee"}, {"suivi": "cor", "cotisant": "x"}])

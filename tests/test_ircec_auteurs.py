@@ -24,6 +24,11 @@ une classe — six points par an pour la classe spéciale, douze à quarante-hui
 pour les classes A à D —, que l'assuré choisissait ; « à défaut d'option »,
 il était « inscrit d'office en classe spéciale » (décret n° 62-420, article 2,
 de 1981 à 2015). La fiche prélevait 8 % du revenu, qu'aucun texte ne porte.
+
+**Qui cotisait où, de 1949 à 2003** (26 décembre 2026). Avant 1977, la retraite
+de base des artistes était celle des professions libérales ; le RAAP prélevait
+déjà, depuis 1962, sa classe d'office. L'écrivain, lui, est au régime général
+depuis 1957, et n'a le RAAP que depuis 2004.
 """
 
 from __future__ import annotations
@@ -166,6 +171,112 @@ def test_la_classe_speciale_coute_ce_que_le_decret_de_l_exercice_fixe(
         for revenu in (10_000.0, 90_000.0):
             montant, _ = classes.cotisation("ircec_raap", annee, revenu)
             assert montant == pytest.approx(attendu, abs=0.01), (annee, revenu)
+
+
+# --- Qui cotisait où, de 1949 à 2003 ------------------------------------------
+#
+# L'artiste exerce une PROFESSION LIBÉRALE jusqu'au 31 décembre 1976 (loi
+# n° 48-101 du 17 janvier 1948, article 6 : « homme de lettres, artiste ») : sa
+# retraite de base est celle de la CNAVPL, que la loi n° 75-1348 remplace par
+# le régime général au 1er janvier 1977. Le rapport du Sénat n° 111 (1975-1976)
+# range à la CAVAR « les artistes peintres, sculpteurs, graveurs, illustrateurs
+# et graphistes », à la CAVMU les compositeurs (décret n° 57-388 du 22 mars
+# 1957) et les auteurs dramatiques et de films (« affiliés depuis 1960 »,
+# rapport n° 123 ; décret n° 60-636 du 28 juin 1960), et les écrivains au
+# régime général (décret n° 57-409 du 30 mars 1957), « privés de tout système
+# de retraite complémentaire obligatoire ».
+#
+# Le RAAP naît en 1962 pour les deux sections (décret n° 62-420, article 1er),
+# et les écrivains et les traducteurs n'y entrent qu'au 1er janvier 2004 (loi
+# n° 2003-517, article 2 ; décret n° 2004-461, articles 11 et 13) : jusque-là
+# L. 382-12 le réservait à qui entrait « dans le champ d'application de ces
+# régimes tel qu'il était fixé antérieurement au 1er janvier 1977 ». Les
+# photographes y étaient déjà, avec les illustrateurs (rapports du Sénat n° 1,
+# 2002-2003, et de l'Assemblée nationale n° 703, 2003).
+
+@pytest.mark.parametrize("statut,annee,attendus", [
+    ("artiste_auteur", 1949, {"cnavpl"}),
+    ("artiste_auteur", 1961, {"cnavpl"}),
+    ("artiste_auteur", 1962, {"cnavpl", "ircec_raap"}),
+    ("artiste_auteur", 1976, {"cnavpl", "ircec_raap"}),
+    ("artiste_auteur", 1977, {"regime_general", "ircec_raap"}),
+    ("auteur_lyrique", 1957, {"cnavpl"}),
+    ("auteur_lyrique", 1961, {"cnavpl"}),
+    ("auteur_lyrique", 1962, {"cnavpl", "ircec_raap", "ircec_racl"}),
+    ("auteur_lyrique", 1976, {"cnavpl", "ircec_raap", "ircec_racl"}),
+    ("auteur_lyrique", 1977, {"regime_general", "ircec_raap", "ircec_racl"}),
+    ("auteur_dramatique", 1960, {"cnavpl"}),
+    ("auteur_dramatique", 1963, {"cnavpl", "ircec_raap"}),
+    ("auteur_dramatique", 1964, {"cnavpl", "ircec_raap", "ircec_racd"}),
+    ("auteur_dramatique", 1976, {"cnavpl", "ircec_raap", "ircec_racd"}),
+    ("auteur_dramatique", 1977, {"regime_general", "ircec_raap", "ircec_racd"}),
+    ("ecrivain", 1957, {"regime_general"}),
+    ("ecrivain", 1976, {"regime_general"}),
+    ("ecrivain", 2003, {"regime_general"}),
+    ("ecrivain", 2004, {"regime_general", "ircec_raap"}),
+    ("ecrivain", 2026, {"regime_general", "ircec_raap"}),
+])
+def test_chaque_metier_d_auteur_cotise_aux_regimes_de_son_epoque(
+        simulateur, statut, annee, attendus):
+    assert set(simulateur.affiliations.regimes(statut, annee)) == attendus
+
+
+def test_avant_1977_l_artiste_acquiert_la_retraite_de_base_des_liberaux(simulateur):
+    """Peintre né en 1950, installé en 1972, parti à soixante-cinq ans.
+
+    De 1972 à 1976, vingt trimestres à la CNAVPL, « convertis en points à
+    raison de cent points par trimestre » (D. 643-1) : 2 000 points, que
+    l'IRCEC lui sert pour le compte de la Cnav (décret n° 77-222, article 7).
+    Le modèle n'en comptait rien, et perdait aussi les vingt trimestres : la
+    durée d'assurance, tous régimes réunis, gagne les cinq années.
+    """
+    _, pensions = _calculer(simulateur, "artiste_auteur", 1950, 22.0, 65.0)
+    assert "2,000.00 points" in pensions["cnavpl"].detail
+    _, seul = _calculer(simulateur, "artiste_auteur", 1955, 22.0, 65.0)
+    assert "cnavpl" not in seul
+
+
+@pytest.mark.parametrize("statut", ["artiste_auteur", "auteur_dramatique", "auteur_lyrique"])
+def test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points(simulateur, statut):
+    """« L'assujetti qui […] n'a pas expressément opté pour une des classes de
+    cotisations prévues ci-dessus est inscrit d'office dans la classe I »,
+    « 6 points » (décret n° 62-420, article 2, JO du 13 avril 1962, p. 3829).
+    Né en 1945, entré en 1965, parti en 2010 : quarante-six années à six
+    points, et plus rien à 8 % du revenu avant 1981."""
+    _, pensions = _calculer(simulateur, statut, 1945, 20.0, 65.0)
+    detail = pensions["ircec_raap"].detail
+    assert "276.00 points" in detail, detail
+    assert "rendement" not in detail, detail
+
+
+def test_l_ecrivain_n_a_de_complementaire_que_depuis_2004(simulateur):
+    """Né en 1960, entré en 1982 : douze années de classe spéciale, de 2004 à
+    2015, soit 72 points, quand l'illustrateur en a trente-quatre, soit 204."""
+    _, ecrivain = _calculer(simulateur, "ecrivain", 1960, 22.0, 64.0)
+    assert "72.00 points" in ecrivain["ircec_raap"].detail
+    _, illustrateur = _calculer(simulateur, "artiste_auteur", 1960, 22.0, 64.0)
+    assert "204.00 points" in illustrateur["ircec_raap"].detail
+    assert ecrivain["regime_general"].montant == pytest.approx(
+        illustrateur["regime_general"].montant, rel=1e-9)
+
+
+@pytest.mark.parametrize("annee,francs", [
+    # Décret n° 62-420, article 2 : « Classe I : 150 NF », jusqu'au décret
+    # n° 69-251, dont le Journal officiel (23 mars 1969) n'est pas lu.
+    (1962, 150), (1965, 150), (1968, 150),
+    # Un décret par exercice, lus au Journal officiel : n° 72-426, 73-1088,
+    # 74-296, 75-771, 76-292, 77-260, 78-608, 79-370 et 80-405 (classe I).
+    (1972, 230), (1973, 248), (1974, 272), (1975, 340), (1976, 370),
+    (1977, 412), (1978, 460), (1979, 540), (1980, 600),
+    # Classe spéciale : n° 81-716, 82-673, 83-599, et 89-313 (17 mai 1989).
+    (1981, 680), (1982, 774), (1983, 840), (1989, 1101),
+])
+def test_la_classe_d_office_coute_ce_que_dit_le_journal_officiel(annee, francs):
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.regimes import ClassesCotisation
+
+    montant, _ = ClassesCotisation(RACINE_DONNEES).cotisation("ircec_raap", annee, 30_000.0)
+    assert montant == pytest.approx(francs / 6.55957, abs=0.01)
 
 
 # --- Le RACL à 5 % jusqu'aux droits de 2010 --------------------------------

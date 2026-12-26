@@ -134,7 +134,7 @@ STATUTS = (
     "salarie_wallis_et_futuna", "fonctionnaire_pacifique",
     "salarie_regime_professionnel_integre", "chirurgien_dentiste_ou_sage_femme", "expert_comptable",
     "pharmacien", "biologiste_liberal", "sage_femme", "medecin_liberal_secteur_2", "auxiliaire_medical", "veterinaire", "officier_ministeriel",
-    "artiste_auteur", "ministre_du_culte", "membre_congregation",
+    "artiste_auteur", "ecrivain", "ministre_du_culte", "membre_congregation",
     "personnel_navigant",
     "agent_general_assurance", "notaire", "notaire_alsace_moselle",
     "agent_seita", "agent_port_strasbourg", "agent_chemins_fer_secondaires",

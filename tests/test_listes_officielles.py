@@ -40,6 +40,11 @@ l'enseignement privé recruté depuis 2017 aussi, qui est à l'Ircantec.
 Le même jour, l'analyse de ChatGPT, une quatrième, n'a nommé aucun régime qui nous
 manque. Elle a fait trouver, dans les textes qu'elle suit, ce que nos fiches disaient
 mal de ceux qu'elles couvrent : leurs tests sont plus bas, chacun sur son texte.
+
+Sa seconde analyse, le même jour, en nomme deux que nous n'avions pas : les transports
+en commun lyonnais et le chemin de fer de La Mure. La page 36 du budget de 2023 les
+disait déjà, et nous n'avions recopié que la page 35 ; les comptes de la Cnav les
+nomment parmi les régimes fermés qu'elle équilibre, une liste qui manquait ici.
 """
 
 from __future__ import annotations
@@ -63,8 +68,12 @@ LISTES = {
     "css_l_134_3": 14,
     # Convention du GIP, 3° : trente-cinq membres.
     "gip_union_retraite": 35,
-    # PAP 2023, programme 198, p. 35 : les trois lignes de la colonne « Régime ».
-    "budget_2023_programme_198": 3,
+    # PAP 2023, programme 198 : les trois lignes de la colonne « Régime », p. 35, et
+    # les « deux régimes » de la page 36, que cette liste oubliait.
+    "budget_2023_programme_198": 3 + 2,
+    # États financiers 2025 de la Cnav, p. 51 : les cinq régimes fermés en 2023, celui
+    # de la SNCF, et les huit « autres régimes déjà fermés ».
+    "cnav_2025_regimes_fermes": 5 + 1 + 8,
     # PAP 2027, programme 195 : ses neuf actions.
     "budget_2027_programme_195": 9,
     # R. 711-1 : du 1° au 10°.
@@ -452,6 +461,38 @@ def test_l_independant_caledonien_ne_cotise_que_s_il_le_demande(fiches):
     affilié « pendant 5 années au moins »."""
     pour = fiches["cafat_nouvelle_caledonie"]["pour"]
     assert "indépendants" in pour and "cinq ans" in pour
+
+
+def test_les_transports_lyonnais_et_la_mure_ont_chacun_leur_regime(fiches):
+    """Loi n° 2003-1312 du 30 décembre 2003, article 80, I, 23° (LEGIARTI000027669382) :
+    l'État garantit les « régimes spécifiques de retraites versées aux personnels de
+    chemins de fer secondaires d'intérêt général ou de voies ferrées d'intérêt local : le
+    chemin de fer de La Mure et la ligne Lyon-Croix-Rousse ». Le budget de 2023 (programme
+    198, p. 36) n'en compte les pensionnés qu'ensemble : 53 en 2022, 48 prévus en 2023."""
+    for regime in ("transports_lyonnais", "chemin_fer_la_mure"):
+        bulle = fiches[regime]
+        assert bulle["role"] == "ferme", regime
+        assert "LEGIARTI000027669382" in {ident for _, ident in bulle["textes"]}, regime
+        assert "53" in bulle["effectifsManquent"] and "48" in bulle["effectifsManquent"], regime
+        assert "Cnav" in bulle["argent"], regime
+    assert "0,825 %" in fiches["transports_lyonnais"]["argent"]
+
+
+def test_la_cavimac_remplace_la_camavic_au_1er_janvier_2000(notes):
+    """Loi n° 99-641 du 27 juillet 1999, article 71, II (LEGIARTI000006758180) : ses
+    dispositions « prennent effet le 1er janvier qui suit la promulgation de la présente
+    loi », et « à partir de cette date, il est mis fin aux activités […] de la caisse
+    mutuelle d'assurance vieillesse des cultes ». La fiche disait 1998."""
+    assert "1er janvier 2000, par la CAVIMAC" in " ".join(notes["cavimac"]["notes"].split())
+    gestionnaires = charger_yaml(FICHIER.with_name("_gestionnaires.yaml"))["gestionnaires"]
+    assert "1999" in gestionnaires["cavimac"]["note"]
+
+
+def test_la_cnav_equilibre_le_regime_franco_ethiopien(fiches):
+    """États financiers 2025 de la Cnav, p. 51 : la « caisse de retraite du chemin de fer
+    franco-éthiopien » est des « autres régimes déjà fermés » qu'elle équilibre depuis le
+    1er janvier 2025. La fiche disait que l'État payait sur son budget."""
+    assert "Cnav" in fiches["chemin_fer_franco_ethiopien"]["argent"]
 
 
 def test_l_allocation_du_combattant_porte_son_nom_de_2023():

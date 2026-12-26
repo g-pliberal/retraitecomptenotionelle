@@ -463,13 +463,23 @@ affiliations:
     famille: prive
     part_salariale_seule: true
     periodes:
-      - {debut: 1964, fin: 1976, regimes: [ircec_racd]}
+      - {debut: 1960, fin: 1961, regimes: [cnavpl]}
+      - {debut: 1962, fin: 1963, regimes: [cnavpl, ircec_raap]}
+      - {debut: 1964, fin: 1976, regimes: [cnavpl, ircec_raap, ircec_racd]}
       - {debut: 1977, fin: 2015, regimes: [regime_general, ircec_raap, ircec_racd]}
       - {debut: 2016, fin: null, regimes: [regime_general, ircec_raap_taux_amenage, ircec_racd]}
     note: >-
       Comme l'artiste-auteur, avec le RACD en plus depuis le décret
-      n° 64-226 ; le régime général et le RAAP suivent la loi du 31
-      décembre 1975. L'auteur paie la part salariale, personne la part
+      n° 64-226, qui « s'ajoute » au RAAP. Avant 1977, sa retraite de base
+      est celle des professions libérales, à la section des musiciens (CAVMU)
+      depuis le décret n° 60-636 du 28 juin 1960 (« affiliés depuis 1960 »,
+      rapport du Sénat n° 123, 1975-1976). Avant 1960, la loi du 17 janvier
+      1948 le rangeait déjà parmi les libéraux, et le décret n° 49-457 du 30
+      mars 1949 (JO du 2 avril, p. 3430) dans une section « des gens de
+      lettres et des auteurs », que rien ne montre en service : le statut n'y
+      affilie personne. Qui entrait au RACD « dès la première année » pouvait
+      quitter le RAAP (décret n° 64-226, article 2), choix que le statut ne
+      présume pas. L'auteur paie la part salariale, personne la part
       patronale (`part_salariale_seule`). C'est l'organisme de perception qui
       route :
       le simulateur « Quel est mon régime ? » de l'IRCEC envoie la SACD au
@@ -483,13 +493,22 @@ affiliations:
     famille: prive
     part_salariale_seule: true
     periodes:
-      - {debut: 1962, fin: 1976, regimes: [ircec_racl]}
+      - {debut: 1957, fin: 1961, regimes: [cnavpl]}
+      - {debut: 1962, fin: 1976, regimes: [cnavpl, ircec_raap, ircec_racl]}
       - {debut: 1977, fin: 2015, regimes: [regime_general, ircec_raap, ircec_racl]}
       - {debut: 2016, fin: null, regimes: [regime_general, ircec_raap_taux_amenage, ircec_racl]}
     note: >-
       Comme l'artiste-auteur, avec le RACL en plus depuis le décret
-      n° 61-1304 ; le régime général et le RAAP suivent la loi du 31
-      décembre 1975. Depuis 2016, le RAAP de qui cotise au RACL est à la
+      n° 61-1304. Avant 1977, sa retraite de base est celle des professions
+      libérales, à la section des musiciens (CAVMU), étendue aux auteurs et
+      compositeurs par le décret n° 57-388 du 22 mars 1957 (le rapport du
+      Sénat n° 111, 1975-1976, écrit « en 1960 » ; le décret n° 58-442 nomme
+      pourtant déjà la section « des musiciens, des auteurs et compositeurs de
+      musique »). La section « des gens de lettres et des auteurs » de 1949,
+      qui le visait aussi, n'a pas servi. Le RAAP
+      « s'ajoute » au RACL dès 1962 ; qui était au RACL avant le 1er juillet
+      1962 pouvait le refuser (décret n° 62-420, article 1er), choix que le
+      statut ne présume pas. Depuis 2016, le RAAP de qui cotise au RACL est à la
       moitié du taux (décret n° 62-420, article 2 II) : la fiche
       `ircec_raap_taux_amenage` le porte, et ses points sont ceux du RAAP.
 
@@ -1622,20 +1641,62 @@ affiliations:
       sédentaire.
 
   artiste_auteur:
-    libelle: Artiste-auteur (écrivain, illustrateur, photographe…)
+    libelle: Artiste-auteur (peintre, illustrateur, photographe…)
     famille: prive
     part_salariale_seule: true
     periodes:
+      - {debut: 1949, fin: 1961, regimes: [cnavpl]}
+      - {debut: 1962, fin: 1976, regimes: [cnavpl, ircec_raap]}
       - {debut: 1977, fin: null, regimes: [regime_general, ircec_raap]}
     note: >-
-      Les artistes-auteurs relèvent du RÉGIME GÉNÉRAL pour leur retraite de
-      base — la loi du 31 décembre 1975 les y rattache — et du RAAP pour leur
-      complémentaire. Le statut n'est PAS marqué `sans_employeur` : l'auteur
+      Le peintre, le sculpteur, le graveur, l'illustrateur, le graphiste, le
+      photographe d'art. Depuis le 1er janvier 1977, leur retraite de base est
+      au RÉGIME GÉNÉRAL — la loi du 31 décembre 1975 les y rattache — et leur
+      complémentaire est le RAAP. AVANT 1977, ils exerçaient une PROFESSION
+      LIBÉRALE (loi n° 48-101 du 17 janvier 1948, article 6 : « homme de
+      lettres, artiste ») : la retraite de base des libéraux, à la section des
+      arts graphiques et plastiques (CAVAR), et le RAAP depuis 1962 (décret
+      n° 62-420, article 1er). L'IRCEC sert encore ces droits de base, selon
+      les règles des libéraux et à la charge de la Cnav (décret n° 77-222,
+      article 7, LEGIARTI000006766692) : le statut les porte à la fiche
+      `cnavpl`. Le statut n'est PAS marqué `sans_employeur` : l'auteur
       ne paie pas la part patronale à la place d'un employeur, il paie la
       part salariale, au taux du salarié, et personne ne paie l'autre
       (`part_salariale_seule`) — le diffuseur ne verse qu'une contribution de
-      1 %, toutes branches confondues. Avant 1977, aucune affiliation
-      obligatoire.
+      1 %, toutes branches confondues. L'écrivain et le traducteur, qui n'ont
+      eu ni la même base avant 1977 ni le RAAP avant 2004, ont leur statut
+      (`ecrivain`) depuis le 26 décembre 2026.
+
+  ecrivain:
+    libelle: Écrivain ou traducteur
+    famille: prive
+    part_salariale_seule: true
+    periodes:
+      - {debut: 1957, fin: 2003, regimes: [regime_general]}
+      - {debut: 2004, fin: null, regimes: [regime_general, ircec_raap]}
+    note: >-
+      L'écrivain dont les livres paraissent chez un éditeur, depuis 1957, et le
+      traducteur, depuis 1977 seulement : le statut ne les distingue pas, et un
+      traducteur n'y saisit ses années qu'à partir de 1977. L'écrivain est au
+      RÉGIME GÉNÉRAL dès le décret n° 57-409 du 30 mars 1957
+      (LEGIARTI000006767495 : l'article L. 242 est applicable « aux écrivains
+      non-salariés » dont c'est « la principale activité ») ; la loi n° 49-970
+      et le décret n° 50-371 l'y étendaient déjà, mais « ne furent pas
+      appliqués » (rapport du Sénat n° 111, 1975-1976). La loi du 31 décembre
+      1975 reprend la règle au 1er janvier 1977. PAS DE COMPLÉMENTAIRE AVANT
+      2004 : L. 382-12 (LEGIARTI000006742875) réservait les régimes
+      complémentaires à qui entrait dans leur champ « tel qu'il était fixé
+      antérieurement au 1er janvier 1977 », et l'écrivain et le traducteur
+      « n'entraient dans le champ d'aucun de ces régimes » (rapport du Sénat
+      n° 1, 2002-2003) ; la loi n° 2003-517 du 18 juin 2003 et le décret
+      n° 2004-461 (articles 11 et 13) les affilient au RAAP au 1er janvier
+      2004. De 1957 à 1976, la cotisation portait sur une assiette forfaitaire,
+      et la Caisse nationale des lettres payait la part patronale : le statut
+      prend le revenu saisi et la seule part de l'auteur (docs/limites.md).
+      Depuis 2004, le droit de prêt en bibliothèque paie « 50 % du montant de
+      la cotisation annuelle » au RAAP (décret n° 62-420, article 3,
+      LEGIARTI000021639988) : le statut la compte entière, et les points sont
+      les mêmes. `part_salariale_seule` : comme l'artiste-auteur.
 
   chirurgien_dentiste_ou_sage_femme:
     libelle: Chirurgien-dentiste libéral

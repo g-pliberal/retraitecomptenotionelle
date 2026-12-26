@@ -163,6 +163,27 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   dissimulé est redressé au forfait ; un salaire diminué de trois dixièmes
   pour frais professionnels au voyageur représentant placier, dans une
   limite par employeur.
+- **artistes et auteurs d'avant 2004** — avant 1977, le peintre, le compositeur
+  et l'auteur dramatique ont la retraite de base des libéraux, et leur
+  cotisation était un forfait : 970 F en 1975 à la section des arts graphiques
+  et plastiques, 1 668 F à celle des musiciens (rapport du Sénat n° 111,
+  1975-1976). Le modèle leur prélève la cotisation conventionnelle de la fiche
+  `cnavpl`, <!--chiffre:valeur(data/reference/regimes/cnavpl.yaml:cotisation.du=1949-01-01.taux_cotisation_retraite*100)-->8,5<!--/--> %
+  du revenu : la pension n'en dépend pas, le compte notionnel si. Il compte l'année 1957 entière au compositeur et l'année 1960 entière à
+  l'auteur dramatique, les décrets n° 57-388 et n° 60-636 n'étant pas lus, et
+  n'affilie ni l'un ni l'autre avant : la section que le décret n° 49-457 leur
+  donnait en 1949 n'a, semble-t-il, jamais servi. À la complémentaire, la
+  classe d'office de 1969 à 1971 est celle de 1968 montée comme le plafond de
+  la sécurité sociale, faute du décret n° 69-251 ; aucune source ne dit qui
+  prenait une classe plus haute, ni qui a quitté le régime quand il le
+  pouvait, en 1962 et en 1964. L'écrivain d'avant 1977 cotise ici sur le revenu
+  saisi, quand la caisse prenait un forfait, et la part patronale que payait la
+  Caisse nationale des lettres n'entre pas à son compte. Le photographe d'avant
+  1977 est rangé avec les peintres, d'après le seul rapport de l'Assemblée
+  nationale n° 703 de 2003. Enfin la base des libéraux est trop forte pour qui
+  est parti avant 1978 : tous touchaient alors la même allocation après quinze
+  ans, quand le modèle compte chaque trimestre (fiche `cnavpl_valeur_service`,
+  qui le dit supposé).
 - **indépendants des DOM** — le modèle exonère de toute cotisation l'artisan,
   le commerçant et le gérant d'un débit de tabac dont la ligne porte un
   département d'outre-mer et dont le revenu de l'année ne dépasse pas le

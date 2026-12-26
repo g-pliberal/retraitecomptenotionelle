@@ -1,0 +1,63 @@
+code: transports_lyonnais
+nom: Régime de retraite des transports en commun de la région lyonnaise (TCRL)
+famille: special
+population: >-
+  Les anciens agents des transports en commun de la région lyonnaise d'avant
+  1954, et leurs veuves et veufs.
+notes: >-
+  Agents du réseau lyonnais, tramways et ligne Lyon-Croix-Rousse, d'avant 1954.
+  La Cnav nomme leur caisse « la 484ème caisse mutuelle de retraite des
+  transports en commun de la région lyonnaise (TCRL) », verse leurs pensions
+  et, depuis le 1er janvier 2025, équilibre le régime. La loi du 22 juillet
+  1922, qui donnait un régime aux chemins de fer secondaires et aux tramways,
+  laissait à part les compagnies « qui jouissent déjà d'un régime de retraites »
+  au moins équivalent (article 1er, 3° et 4°) : c'est sans doute le cas de
+  celle-ci, sans qu'un texte lu le dise. Le dépôt ne connaissait pas ce régime
+  jusqu'au 26 décembre 2026 : la seconde analyse de ChatGPT l'a nommé.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: speciaux
+  rang: 122
+  gestionnaire: cnav
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "loi n° 2003-1312 du 30 décembre 2003 de finances rectificative pour 2003, article 80, I, 23° (garantie de l'État aux « régimes spécifiques de retraites versées aux personnels de chemins de fer secondaires d'intérêt général ou de voies ferrées d'intérêt local : le chemin de fer de La Mure et la ligne Lyon-Croix-Rousse »)", id: LEGIARTI000027669382, fiche: "loi n° 2003-1312 du 30 décembre 2003, article 80 : la garantie de l'État"}
+    - {reference: "loi du 22 juillet 1922, article 1er, 3° et 4° (hors du régime des chemins de fer secondaires, les compagnies qui ont déjà un régime au moins équivalent)", id: LEGIARTI000006757542, fiche: "loi du 22 juillet 1922, article 1er : les compagnies qui gardent leur régime"}
+    - {reference: "projet annuel de performances 2023 (p. 36), programme 198 « Régimes sociaux et de retraite des transports terrestres » : la Cnav verse les pensions, que financent « l'État (à hauteur de 0,825 %), le département du Rhône et la communauté urbaine de Lyon » ; 53 bénéficiaires en 2022 et 48 prévus en 2023, avec ceux de La Mure (hors JORF)", id: null}
+    - {reference: "états financiers 2025 de la Cnav (p. 51) : la « 484ème caisse mutuelle de retraite des transports en commun de la région lyonnaise (TCRL) », parmi les « autres régimes déjà fermés » qu'elle équilibre depuis le 1er janvier 2025 (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022,
+    avec celles du chemin de fer de La Mure, et plus de carrière à simuler.
+    Aucun règlement n'est dans l'index.
+caisse:
+  relue: {le: 2026-12-26, regle: "70b36af5966c"}
+  ident: transports_lyonnais
+  rang: 364
+  famille: special
+  role: ferme
+  court: Transports lyonnais
+  nom: Les retraites des anciens transports en commun lyonnais (TCRL)
+  gere_par: la Cnav
+  mode: annuités
+  droits: Des années de service dans le réseau lyonnais, avant 1954.
+  calcul: Au règlement de la caisse, qui n'a pas été trouvé publié.
+  argent: >-
+    Plus aucune cotisation : le département du Rhône et la communauté urbaine
+    de Lyon payaient, l'État pour 0,825 %. Depuis 2025, la Cnav équilibre ce
+    régime.
+  effectifs_manquent: >-
+    Source cherchée : le budget de l'État, qui comptait ces retraités avec ceux
+    du chemin de fer de La Mure : 156 en 2013, 53 en 2022, 48 prévus en 2023.
+    Il ne les compte plus depuis 2024.
+  decide: Le Parlement, par la loi ; la Cnav verse les pensions.
+  fait: >-
+    Avec ceux de La Mure, 53 retraités en 2022, contre 156 neuf ans plus tôt :
+    le régime s'éteint.
+  simulateur: >-
+    Il ne reste que des retraités et leurs veuves ou veufs : plus de carrière à
+    simuler.

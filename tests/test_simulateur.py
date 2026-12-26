@@ -894,7 +894,7 @@ def test_les_auteurs_ne_portent_que_leur_part_salariale(simulateur):
     scénarios 4 et 5 lui prêtaient la part patronale d'un salarié — 54 % du
     compte du témoin, le 22 septembre 2026.
     """
-    for affiliation in ("artiste_auteur", "auteur_dramatique", "auteur_lyrique"):
+    for affiliation in ("artiste_auteur", "ecrivain", "auteur_dramatique", "auteur_lyrique"):
         carriere = simulateur.carriere_simple(
             annee_naissance=1975, sexe="F", affiliation=affiliation,
             age_debut=27, age_liquidation=64,

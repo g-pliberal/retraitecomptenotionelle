@@ -282,7 +282,8 @@ def test_le_menu_des_statuts_est_date(page, saisies):
     texte = page("/simuler", naissance=1975, statut="salarie_prive_non_cadre",
                  debut=21, liquidation=64)
     assert ">Mineur (recrutés avant septembre 2010)<" in texte
-    assert ">Artiste-auteur (écrivain, illustrateur, photographe…) (depuis 1977)<" in texte
+    assert ">Artiste-auteur (peintre, illustrateur, photographe…) (depuis 1949)<" in texte
+    assert ">Écrivain ou traducteur (depuis 1957)<" in texte
     assert ">Salarié du secteur privé, non cadre<" in texte
     # Entré en 1996 : la SEITA (fermée en juillet 1980) est grisée, les mines non.
     assert '<option value="agent_seita" disabled data-fermeture="1980-07">' in texte
@@ -307,7 +308,8 @@ def test_le_menu_des_statuts_est_date(page, saisies):
     dates = {s["code"]: s for s in pages.statuts(site().contexte)}
     assert dates["mineur"]["fermeture_entrants"] == "2010-09"
     assert dates["mineur"]["releve_par"] == "salarie_prive_non_cadre"
-    assert dates["artiste_auteur"]["ouverture"] == 1977
+    assert dates["artiste_auteur"]["ouverture"] == 1949
+    assert dates["ecrivain"]["ouverture"] == 1957
     assert dates["salarie_prive_non_cadre"]["fermeture_entrants"] is None
 
 

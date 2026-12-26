@@ -3721,7 +3721,7 @@ export class Affiliations {
   /**
    * Ce statut ne paie-t-il que la part salariale, sans part patronale ?
    *
-   * Vrai pour les trois statuts d'auteur : l'auteur paie la cotisation du
+   * Vrai pour les quatre statuts d'auteur : l'auteur paie la cotisation du
    * salarié, à son taux, et personne ne paie celle de l'employeur. C'est
    * l'inverse de `sansEmployeur`, où l'assuré paie les deux ; dans les deux
    * cas, le compte ne porte aucune part patronale.
