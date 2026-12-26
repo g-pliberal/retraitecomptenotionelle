@@ -108,6 +108,27 @@ def test_le_taux_suit_la_date_d_effet(simulateur, deces, attendu):
     assert _lignes(simulateur, carriere, [("regime_general", 5000.0)], 1982) == [attendu]
 
 
+@pytest.mark.parametrize("conjoint, ressources, attendu", [
+    ("1944", None, (0.54, 5400.0, "servie", "reforme_2004", "2004-10-01")),
+    # 2 080 × 7,19 € = 14 955,20 €, moins 14 000 € de ressources.
+    ("1944", 14000.0, (0.54, 955.2, "ecretee", "reforme_2004", "2004-10-01")),
+    # Cinquante-cinq ans le 1er octobre 2004, puis le mois suivant : un mois de moins.
+    ("1949-09-10", None, (0.54, 5400.0, "servie", "reforme_2004", "2004-10-01")),
+    ("1949-10-10", None, (0.54, 5400.0, "servie", "reforme_2004", "2004-11-01")),
+])
+def test_de_juillet_a_decembre_2004_la_reversion_de_la_reforme(
+        simulateur, conjoint, ressources, attendu):
+    """« 54 p. 100 de la pension principale » (D. 353-1), sous un plafond de
+    « 2 080 fois le montant horaire du salaire minimum de croissance en vigueur
+    au 1er janvier » (D. 353-1-1), 7,19 € en 2004, à « 55 ans pour les pensions
+    prenant effet avant le 1er juillet 2005 » (décret n° 2004-858, article 24).
+    Décès du 10 septembre 2004, pension de 10 000 €."""
+    carriere = _carriere(simulateur, 1939, 65.0, conjoint, "2004-09-10",
+                         ressources=ressources)
+    ligne, = _lignes(simulateur, carriere, [("regime_general", 10000.0)], 2004)
+    assert ligne[1:] == attendu
+
+
 def test_l_age_requis_reporte_la_date_d_effet(simulateur):
     """Cinquante-cinq ans : le conjoint de quarante-cinq ans attend le premier
     jour du mois qui suit son anniversaire (R. 353-7), au régime général comme
@@ -1150,6 +1171,17 @@ def test_les_ieg_reversent_la_moitie_sous_la_condition_de_l_article_24(
     ligne, = _lignes(simulateur, carriere, [("ieg", 30000.0)], int(deces[:4]))
     assert (ligne[0], ligne[4]) == ("ieg", "conjoints_2008")
     assert ligne[2:4] == ((15000.0, "servie") if servie else (0.0, "mariage"))
+
+
+def test_avant_2008_la_veuve_des_ieg_a_la_moitie_de_la_pension(simulateur):
+    """Annexe 3 de 1946, article 6 : « sa veuve a droit à une prestation pension
+    dite de réversibilité égale à 50 % de la prestation pension », que le modèle
+    lit majoration pour enfants comprise."""
+    carriere = _carriere(simulateur, 1922, 57.0, "1924", "1987-05-10")
+    ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere,
+                       1987, majorations={"ieg": 1000.0}).regimes
+    assert (ligne.version, ligne.date_effet) == ("veuves_1946", "1987-06-01")
+    assert (ligne.montant, ligne.majoration) == (5000.0 + 500.0, 500.0)
 
 
 def test_les_ieg_reversent_la_majoration_pour_enfants_a_moitie(simulateur):

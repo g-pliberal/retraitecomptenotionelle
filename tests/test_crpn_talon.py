@@ -10,6 +10,7 @@ et par jour cotisé en 2026, soit 922,9248 € par annuité de 360 jours.
 
 import pytest
 
+from facade import Simulateur
 from test_oracle import _carriere_exemple
 
 PAR_ANNUITE_2026 = 0.21364 * 12 * 360
@@ -38,3 +39,22 @@ def test_la_decote_s_applique_au_talon():
     26 × 922,9248 × 0,8 = 19 196,84 €."""
     pensions = _caisse("1971-07", "2026-08", 104)
     assert pensions["crpnpac"] == pytest.approx(26 * PAR_ANNUITE_2026 * 0.8, abs=0.01)
+
+
+@pytest.mark.parametrize("debut, annuites", [(35.0, 25), (36.0, 24)])
+def test_de_2012_a_2018_le_talon_vaut_deux_pour_cent_du_plafond(debut, annuites):
+    """R. 426-16-3 du code de l'aviation civile, de 2012 à 2018 : à vingt-cinq
+    annuités, la pension avant décote « ne peut être inférieure à 2 % du plafond
+    annuel de la sécurité sociale [...] par annuité ». Parti à soixante ans en
+    février 2015, plafond de 38 040 € : 25 × 760,80 € = 19 020 € ; à
+    vingt-quatre annuités, aucun talon."""
+    simulateur = Simulateur()
+    carriere = simulateur.carriere_simple(
+        1955, "H", "personnel_navigant", debut, 60.0, niveau_salaire=0.4, jour_naissance=15)
+    pensions = {p.regime: p for p in
+                simulateur.scenario_actuel.calculer(carriere).pensions_par_regime}
+    if annuites >= 25:
+        assert pensions["crpnpac"].montant == pytest.approx(annuites * 0.02 * 38040, abs=0.01)
+    else:
+        assert "talon" not in pensions["crpnpac"].detail
+        assert pensions["crpnpac"].montant < annuites * 0.02 * 38040

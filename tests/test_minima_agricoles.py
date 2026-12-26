@@ -383,6 +383,36 @@ def test_un_chef_parti_en_2019_atteint_75_pour_cent_du_smic_net(simulateur):
         resultat.total_contributif + sum(a.montant for a in resultat.avantages_appliques))
 
 
+@pytest.mark.parametrize("trimestres_de_2002, complement", [
+    (1, None),
+    # (75 % × 1 820 × 7,9546 € − (8 355,52 € + 3 750 × 0,3425 €)) × 70 / 165.
+    (2, (0.75 * 1820 * 7.9546 - (8355.52 + 3750 * 0.3425)) * 70 / 165),
+])
+def test_le_complement_de_2017_a_2021_suit_sa_formule_et_son_seuil(
+        simulateur, trimestres_de_2002, complement):
+    """D. 732-166-4, de 2015 à octobre 2021 : « CD = ((P × 1 820 × SMICnet)-
+    (PMR1 + (3 750 × vpRCO)) * (DCE/ DR) », P valant « 75 % à compter du 1er
+    janvier 2017 » (L. 732-63, IV) ; dix-sept années et demie de chef, soit
+    soixante-dix trimestres (D. 732-166-1). Salarié de 1976 à 2001, chef à la
+    fin de 2002 puis de 2003 à 2019, parti en janvier 2020 : à soixante-neuf
+    trimestres, rien ; à soixante-dix, la formule, arrondie au point."""
+    releve = [LigneRelevee(annee, "salarie_prive_non_cadre", 6000.0, 4)
+              for annee in range(1976, 2002)]
+    releve += [LigneRelevee(2002, "exploitant_agricole", 750.0 * trimestres_de_2002,
+                            trimestres_de_2002)]
+    releve += [LigneRelevee(annee, "exploitant_agricole", 3000.0, 4)
+               for annee in range(2003, 2020)]
+    carriere = simulateur.carriere_releve(
+        annee_naissance=1954, sexe="H", age_liquidation=65.9, jour_naissance=15,
+        releve=releve)
+    _, avantages, _ = _resultat(simulateur, carriere)
+    if complement is None:
+        assert "complement_differentiel_rco" not in avantages
+    else:
+        assert avantages["complement_differentiel_rco"].montant == pytest.approx(
+            complement, abs=0.3425)
+
+
 def test_un_chef_parti_en_2024_atteint_85_pour_cent(simulateur):
     """En 2024, la cible est de 85 %, et le plafond de toutes les pensions
     s'y ajoute : les deux pensions agricoles l'atteignent à un demi-point

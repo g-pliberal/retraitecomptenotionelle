@@ -553,6 +553,27 @@ def test_une_organisation_internationale_compte_pour_le_taux_seul(saisies, simul
     assert somme(avant["regime_general"]) == 0
 
 
+@pytest.mark.parametrize("debut, fin, trimestres", [
+    (49 + 7 / 12, 55 + 7 / 12, 24),   # de janvier 2000 à décembre 2005
+    (50 + 7 / 12, 50 + 10 / 12, 1),   # de janvier à mars 2001 : 90 jours
+    (50 + 7 / 12, 51 + 1 / 12, 2),    # de janvier à juin 2001 : 181 jours
+])
+def test_en_2010_l_organisation_internationale_compte_par_quatre_vingt_dix_jours(
+        simulateur, debut, fin, trimestres):
+    """R. 161-16-1 : « autant de trimestres qu'elles comportent de fois 90
+    jours », quatre au plus par année civile, pour le taux seul, dès les
+    pensions de 2010. Née en juin 1950, partie à soixante ans."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1950, sexe="F", mois_naissance=6,
+        metiers=[Metier("salarie_prive_non_cadre", 22.0)], age_liquidation=60.0,
+        macro=simulateur.macro, interruptions={a: "sans_activite" for a in range(2000, 2006)},
+        etranger={"periodes": [{"pays": "OI", "debut": debut, "fin": fin,
+                                "activite": "salariee"}],
+                  "pensions": [], "residence": None})
+    retenus = _trimestres_etrangers(simulateur, carriere)["regime_general"].values()
+    assert (sum(t for t, _ in retenus), sum(c for _, c in retenus)) == (trimestres, 0)
+
+
 def test_la_carriere_longue_compte_les_periodes_etrangeres(saisies):
     """Un salarié né en 1958, entré au Portugal à quinze ans, en France à
     vingt-six : la convention de 1973, puis les règlements européens

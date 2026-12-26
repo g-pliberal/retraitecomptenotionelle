@@ -163,3 +163,14 @@ def test_le_point_des_medecins_entre_ses_ancrages(s, naissance, francs):
     p = _pension(s, "medecin_liberal", 40, naissance, 65, "asv_conventionnes")
     _, service = _points_et_service(p.detail)
     assert francs[0] / FRANC < service < francs[1] / FRANC
+
+
+def test_au_premier_semestre_2007_le_directeur_de_laboratoire_garde_une_valeur_unique(s):
+    """Décret n° 2007-597, article 3 : « 1,92 euros pour le premier semestre de
+    l'exercice 2007 », quelle que soit l'année des points. Né en janvier 1941,
+    en activité de 1971 à 2006, parti en 2007 : 131 points par an depuis le
+    1er juillet 1981 (décret n° 81-1046), vingt-cinq ans et demi, 3 340,5
+    points ; 3 340,5 × 1,92 € = 6 413,76 €."""
+    pension = _pension(s, "biologiste_liberal", 30, 1941, 66, "asv_directeurs_laboratoire")
+    assert _points_et_service(pension.detail) == (3340.5, 1.92)
+    assert pension.montant == pytest.approx(6413.76, abs=0.01)

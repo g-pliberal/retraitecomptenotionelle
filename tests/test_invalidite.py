@@ -891,6 +891,26 @@ def test_le_fonctionnaire_radie_pour_invalidite_liquide_a_sa_radiation(saisies):
     assert "taux 75.000%" in detail and "la moitié du traitement (L. 30)" in detail
 
 
+@pytest.mark.parametrize("taux, au_plancher", [(60, True), (59, False)])
+def test_des_1964_soixante_pour_cent_d_invalidite_garantissent_la_moitie_du_traitement(
+        saisies, taux, au_plancher):
+    """L. 30, du 1er décembre 1964 à 2003 : « Lorsque le fonctionnaire est
+    atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la
+    pension [...] ne peut être inférieur à 50 % des émoluments de base ». Radié
+    en septembre 1973 après sept ans de services."""
+    actuel = _actuel(saisies, naissance="1939", statut="fonctionnaire_territorial_hospitalier",
+                     debut="1966-09", radiation_invalidite="1973-09",
+                     taux_invalidite=str(taux), metier2_debut="1973-09",
+                     metier2_statut="sans_activite")
+    pension = _pension(actuel, "cnracl")
+    traitement = float(pension.detail.split("SR ")[1].split(" €")[0].replace(",", ""))
+    if au_plancher:
+        assert pension.montant_a_l_effet == pytest.approx(0.5 * traitement, abs=0.01)
+    else:
+        assert "(L. 30)" not in pension.detail
+        assert pension.montant_a_l_effet < 0.5 * traitement
+
+
 def test_la_rente_viagere_d_invalidite_et_le_plafond_du_traitement(saisies):
     """Invalide à 70 % du fait du service : la rente viagère s'ajoute à la
     pension portée à la moitié du traitement, et le total, qui le dépasse,

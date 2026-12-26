@@ -106,6 +106,24 @@ def test_la_banque_de_france_ne_decote_ni_ne_surcote_les_pensions_de_2007(simula
     assert simulateur.scenario_actuel.calculer(longue).taux_liquidation == pytest.approx(0.75)
 
 
+@pytest.mark.parametrize("age,liquides", [
+    (60.0, 80),            # vingt ans et un mois : trente jours, négligés
+    (60.0 + 1 / 12, 81),   # vingt ans et deux mois : soixante jours
+    (60.25, 81),           # vingt ans et quatre mois : un trimestre, trente jours
+    (60.0 + 4 / 12, 82),   # vingt ans et cinq mois : un trimestre, soixante jours
+])
+def test_la_banque_de_france_arrondit_les_services_a_quarante_cinq_jours(
+        simulateur, age, liquides):
+    """Règlement de 2007, article 31, II : « La fraction de trimestre égale ou
+    supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction
+    de trimestre inférieure à quarante-cinq jours est négligée ». Entrée en mai
+    1987, soixante ans au deuxième trimestre 2007 : 151 trimestres requis."""
+    carriere = _carriere(simulateur, "agent_banque_de_france", 1947, 5, age, debut=40.0)
+    pension, = simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+    assert pension.regime == "banque_de_france"
+    assert f"× {liquides}/151" in pension.detail
+
+
 # -- les artisans et les commerçants d'avant 1973, le 7 octobre 2012 --------------
 
 

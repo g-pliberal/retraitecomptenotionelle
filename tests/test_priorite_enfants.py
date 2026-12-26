@@ -314,6 +314,39 @@ def test_la_crpcen_coupe_au_1er_juillet_2006(simulateur):
     assert (seul.trimestres, seul.services) == (2, 0)
 
 
+@pytest.mark.parametrize("statut, naissance, debut, depart, naissances, liquides", [
+    # CRPCEN, départ en 1991 : « une majoration de leur durée d'assurance d'une
+    # année pour chacun de leurs enfants » (décret n° 90-1215, article 92).
+    ("clerc_de_notaire", 1934, 22, 57, ("1960-03-01", "1963-06-01"), "148/150"),
+    # Départ en 2007 : un an pour l'enfant né avant le 1er juillet 2006 (I),
+    # « deux trimestres » pour celui né depuis (III).
+    ("clerc_de_notaire", 1946, 30, 61, ("1970-03-01", "2006-09-01"), "130/150"),
+    # État, départ en 2010 : « une bonification fixée à un an, qui s'ajoute aux
+    # services effectifs », par enfant né avant 2004 (L. 12, b).
+    ("fonctionnaire_etat", 1948, 30, 62, ("1979-03-01", "1982-06-01"), "136/160"),
+    # IEG, départ en 2009 : « un an pour chacun des enfants », « doublée pour le
+    # second enfant » d'une fratrie de deux (annexe 3, article 12).
+    ("agent_ieg", 1954, 30, 55, ("1985-03-01", "1988-06-01"), "112/152"),
+    # RATP, départ en 2007 : « une bonification d'une année » (décret
+    # n° 2008-637, article 20, 3°), que la fiche présume servie avant lui.
+    ("agent_ratp", 1947, 30, 60, ("1978-03-01", "1981-06-01"), "128/150"),
+    # SNCF, départ en 2007 : la majoration naît le 1er juillet 2008 (décret
+    # n° 2008-47) ; avant lui, la fiche présume que rien n'était accordé.
+    ("agent_sncf", 1943, 30, 64, ("1974-03-01", "1977-06-01"), "136/150"),
+])
+def test_les_trimestres_des_enfants_entrent_dans_la_pension_de_leur_epoque(
+        simulateur, statut, naissance, debut, depart, naissances, liquides):
+    """Une mère de deux enfants, tous nés en service : ses années de services,
+    de son entrée à son départ, et ce que le texte de son départ y ajoute, sur la
+    durée de l'époque (action 194, les règles que rien ne gardait)."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(statut, float(debut), 1.0)],
+        age_liquidation=float(depart), macro=simulateur.macro, mois_naissance=1,
+        jour_naissance=15, nombre_enfants=2, naissances_enfants=naissances)
+    pension = simulateur.scenario_actuel.calculer(carriere).pensions_par_regime[0]
+    assert f"× taux 75.000% × {liquides}" in pension.detail
+
+
 @pytest.mark.parametrize("fin_seita, regime", [(60, "seita"), (58, "regime_general")])
 def test_la_seita_ne_demande_rien_a_qui_part_en_fonctions(simulateur, fin_seita, regime):
     """Douze ans à la SEITA jusqu'à soixante ans : l'article 110 ouvre la

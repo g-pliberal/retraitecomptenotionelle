@@ -8515,16 +8515,15 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 
 ### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
 
-**Reprise, au 23 décembre 2026.** La carte de justesse est au tableau de
+**Reprise, au 26 décembre 2026.** La carte de justesse est au tableau de
 bord (`docs/etat.md`, section 1). Le propriétaire a choisi la traçabilité
 totale : chaque règle renvoie à son texte ; restent 145 versions qui nomment
 un texte sans le citer. Le contrôle mathématique des règles ne laisse plus de
 question sans réponse. Des règles pouvaient être faussées sans qu'aucun test
-s'en aperçoive : les neuf premières, choisies pour les départs récents ou
-courants, ont maintenant le leur
-(`194/2026-12-23-neuf-regles-que-rien-ne-gardait.md`). Le propriétaire décide
-s'il faut continuer par les seize suivantes, et si l'Agirc-Arrco se présume
-demandée avant le régime général. Lire
+s'en aperçoive : les vingt-cinq premières de la liste ont maintenant le leur
+(`194/2026-12-26-seize-regles-que-rien-ne-gardait.md`) ; les suivantes portent
+surtout sur des caisses fermées ou minuscules. Le propriétaire décide si
+l'Agirc-Arrco se présume demandée avant le régime général. Lire
 `194/2026-12-06-textes-des-regles-presumees.md`, puis
 `194/2026-12-06-inventaire-de-la-tracabilite.md`.
 

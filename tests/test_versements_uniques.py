@@ -255,6 +255,21 @@ def test_l_arrco_d_avant_2019_compte_ses_points_minores_ou_non(simulateur):
     assert minoree.capital == pytest.approx(17.0 * minoree.montant)
 
 
+def test_en_2019_l_agirc_arrco_garde_la_table_d_avant_la_fusion(simulateur):
+    """Le seuil est celui de l'accord du 17 novembre 2017, article 107 :
+    « inférieur ou égal à une somme équivalant à 100 points ». La table de 2019
+    n'est pas trouvée : la fiche garde celle de la fiche RET-B100, 19,1 à
+    soixante ans, 17,0 à soixante-cinq."""
+    regle = _regle(simulateur, FICHE_DU_VERSEMENT_AGIRC_ARRCO, "2019-06-01")
+    (allocation,) = regle["allocations"]
+    assert (allocation["seuil_points"], allocation["seuil_compris"]) == (100, True)
+    assert [completer.coefficient_du_versement(regle, age)[0]
+            for age in (55.0, 60.0, 65.0)] == [21.0, 19.1, 17.0]
+    arrco = _pensions(simulateur, 1954, 65,
+                      [(1984, "salarie_prive_non_cadre", 2000.0)])["arrco"]
+    assert arrco.capital == pytest.approx(17.0 * arrco.montant)
+
+
 def test_l_agirc_arrco_compare_l_allocation_a_cent_points(simulateur):
     """En 2022, 30,72 € d'allocation, sous les 128,41 € de cent points à 1,2841 € :
     un capital à 26,1 fois, le coefficient de 64 ans de la table de 2020 ; deux ans

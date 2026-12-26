@@ -355,6 +355,30 @@ def test_rien_avant_le_decret_de_1986_puis_trente_ans_de_services(simulateur):
     assert "× 140/154" in pensions["cnracl"].detail
 
 
+@pytest.mark.parametrize("metiers, trimestres", [
+    # Trente ans de sapeur-pompier : le cinquième, six ans, borné à cinq.
+    ([Metier(POMPIER, 30.0, 1.0)], [20]),
+    # Quinze ans de sapeur-pompier sur trente : le cinquième de quinze, trois.
+    ([Metier("fonctionnaire_territorial_hospitalier", 30.0, 1.0),
+      Metier(POMPIER, 45.0, 1.0)], [12]),
+    # Quatorze ans de sapeur-pompier sur trente ; vingt-sept ans de services.
+    ([Metier("fonctionnaire_territorial_hospitalier", 30.0, 1.0),
+      Metier(POMPIER, 46.0, 1.0)], []),
+    ([Metier(POMPIER, 33.0, 1.0)], []),
+])
+def test_de_1986_a_2003_trente_ans_de_services_dont_quinze_de_pompier(
+        simulateur, metiers, trimestres):
+    """Décret n° 86-169 : « une bonification du cinquième du temps de service
+    qu'ils ont effectivement accompli en qualité de sapeurs-pompiers
+    professionnels, sans que cette bonification puisse dépasser cinq ans », à
+    qui compte trente ans de services, dont quinze en cette qualité. Né en
+    janvier 1943, parti à soixante ans en 2003."""
+    durees, _, pensions = _calculer(simulateur, metiers, naissance=1943, liquidation=60.0)
+    assert [e.services for e in durees.emplois] == trimestres
+    services = 120 if metiers[0].age_debut == 30.0 else 108
+    assert f"× {services + sum(trimestres)}/150" in pensions["cnracl"].detail
+
+
 # -- la bonification du cinquième des militaires -------------------------------
 
 MILITAIRE = "militaire"
