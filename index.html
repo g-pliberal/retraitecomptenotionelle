@@ -61,6 +61,28 @@
   font-display: swap; src: url(moteur/polices/jost-latin.woff2) format("woff2");
 }
 @font-face {
+  font-family: "Jost repli"; font-weight: 400 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 95.5%; ascent-override: 112%; descent-override: 39.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Jost repli"; font-weight: 600 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 96.4%; ascent-override: 111%; descent-override: 39.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 100 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 102.8%; ascent-override: 92.4%; descent-override: 22.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 98.2%; ascent-override: 96.8%; descent-override: 23.4%; line-gap-override: 0%;
+}
+@font-face {
   font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400;
   font-display: swap; src: url(moteur/polices/atkinson-hyperlegible-400.woff2) format("woff2");
 }
@@ -167,12 +189,13 @@
   --t-chiffre: clamp(2.25rem, 4.5vw, 3rem);
   --t-titre: clamp(2.25rem, 5vw, 3.5rem);
   
-  --jost: "Jost", "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --jost: "Jost", "Jost repli", "Futura", "Century Gothic", "Avenir Next", system-ui,
+    sans-serif;
   --titres: var(--jost);
   --serif: var(--titres);
   
-  --police: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --police: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 :root[data-taille] { font-size: calc(100% * var(--echelle)); }
 :root[data-taille="grand"] { --echelle: 1.17647; }

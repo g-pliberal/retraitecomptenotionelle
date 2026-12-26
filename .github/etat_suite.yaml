@@ -1,24 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 3187f99bc80fc6da845b91fea828191e1650e6de
-date: 2026-12-26T23:07:54Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52019934553
-echecs:
-  - "FAILED tests/test_web.py::test_la_page_ne_depend_d_aucun_service_exterieur - AssertionError: assert 10 == 6"
+etat: vert
+sources: 59021d289b0935703c74b8f5182bf7eaf09f8077
+date: 2026-12-26T23:10:56Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52020877036
 presomptions: vert
 durees:
-  fabrique: 898
-  suite: 389
-  tranche_1: 284
-  tranche_2: 272
-  tranche_3: 352
-  tranche_4: 286
-  tranche_5: 339
-  tranche_6: 287
-  tranche_7: 200
-  tranche_8: 389
-  garde: 435
+  fabrique: 570
+  suite: 399
+  tranche_1: 259
+  tranche_2: 235
+  tranche_3: 230
+  tranche_4: 267
+  tranche_5: 233
+  tranche_6: 268
+  tranche_7: 227
+  tranche_8: 399
+  garde: 261
 bouge:
   temoins: 19 sur 1035
   plus_grand_ecart: "ieg_depart_a_l_ouverture, scénario 1 : 23 533 € → 27 569 € par an (+17,15 %)"
