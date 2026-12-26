@@ -26,6 +26,8 @@ lecteur dont la ligne est lente le voyait donc à sa première visite.
 - Écartée : `font-display: optional`, qui ne déplace rien non plus, mais laisse
   à la première visite toute la page dans la police du système, titres
   compris, dès que la ligne est un peu lente.
+- Le test qui tenait six `@font-face` (`test_web.py`) compte celles que le
+  dépôt sert, et vérifie que leurs replis ne chargent rien.
 
 ## Ce que ça ne règle pas
 

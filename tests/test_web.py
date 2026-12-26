@@ -2528,8 +2528,13 @@ def test_la_page_ne_depend_d_aucun_service_exterieur():
     #: Public Sans en deux jeux, latin et latin-ext ; Jost, la police des
     #: titres du parti, en un seul (8 novembre 2026) ; Atkinson Hyperlegible,
     #: la police très lisible du panneau « Affichage », en deux graisses et
-    #: une italique (action 189, étape 7).
-    assert len(re.findall(r"@font-face", feuille)) == 6
+    #: une italique (action 189, étape 7). Les autres sont leurs replis, le
+    #: temps qu'elles arrivent : des polices du système, qui ne chargent rien.
+    declarees = re.findall(r"@font-face\s*\{[^}]*\}", feuille)
+    servies = [police for police in declarees if "url(polices/" in police]
+    assert len(servies) == 6
+    assert all(re.search(r"src:\s*local\(", police) and "url(" not in police
+               for police in declarees if police not in servies)
 
     #: Seules adresses tolérées dans le routeur et la coquille des pages, et
     #: aucune n'est chargée avec la page : le dépôt lui-même (liens que le
