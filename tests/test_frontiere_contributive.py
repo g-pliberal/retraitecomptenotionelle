@@ -27,6 +27,8 @@ import pytest
 import yaml
 
 from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.contributions_equilibre import charger_contributions_equilibre
+from retraite_notionnelle.donnees.regimes import charger_taux_appel
 
 RACINE = RACINE_DONNEES.parent
 sys.path.insert(0, str(RACINE / "scripts"))
@@ -349,15 +351,63 @@ def test_les_taux_agirc_arrco_se_recomposent(donnees):
 
 
 def test_la_part_sans_droits_de_la_complementaire_est_celle_qu_on_annonce(donnees):
-    """38 % sur la tranche 1 : le chiffre le plus fort de ce chantier.
+    """38 % sous le plafond, 40 et 31 % au-dessus : ce que la paie porte, face à
+    ce qui achète des points.
 
-    Il ne vaut que si l'on additionne au taux appelé la contribution
-    d'équilibre général, que la fédération qualifie elle-même de « non
-    génératrice de droits ». Le test fixe la convention autant que le nombre.
+    L'accord du 17 novembre 2017 fait acheter des points à 6,20 et 17 %
+    (article 35), que l'appel porte à 7,87 et 21,59 % (article 36) ; la
+    contribution d'équilibre général y ajoute 2,15 et 2,70 %, et la technique
+    0,35 %, sur les deux tranches, à qui gagne plus que le plafond (article
+    37). La tranche 2 commence au plafond (article 32) : nul ne la paie sans la
+    contribution technique. Le tableau l'oubliait, et donnait à la tranche 2
+    24,29 % versés, dont 30,0 % sans droits, jusqu'au 26 décembre 2026.
     """
     par_tranche = {t["nom"]: t for t in frontiere.part_sans_contrepartie_complementaire(donnees)}
-    assert round(par_tranche["Tranche 1"]["part_sous_plafond"], 3) == 0.381
-    assert round(par_tranche["Tranche 2"]["part_sous_plafond"], 3) == 0.300
+    une, deux = par_tranche["Tranche 1"], par_tranche["Tranche 2"]
+    assert round(une["verse_sous_plafond"], 4) == 0.1002
+    assert round(une["part_sous_plafond"], 3) == 0.381
+    assert round(une["verse_au_dessus"], 4) == 0.1037
+    assert round(une["part_au_dessus"], 3) == 0.402
+    assert deux["verse_sous_plafond"] is None
+    assert deux["part_sous_plafond"] is None
+    assert round(deux["verse_au_dessus"], 4) == 0.2464
+    assert round(deux["part_au_dessus"], 3) == 0.310
+
+
+def test_la_complementaire_porte_les_taux_de_la_fiche_de_paie(donnees):
+    """Les contributions d'équilibre s'écrivent deux fois : ici, pour la page
+    Droits non cotisés, et dans le barème de la paie et des indicateurs de
+    cycle de vie. Les deux découpent le salaire aux mêmes bornes, et y lèvent
+    les mêmes taux."""
+    paie = charger_contributions_equilibre(RACINE_DONNEES)
+    generale, technique = (paie[code].baremes[-1].tranches(cadre=False)
+                           for code in ("ceg", "cet"))
+    ici = donnees["taux_agirc_arrco"]
+    assert [t["jusqu_en_plafonds"] for t in ici["tranches"]] == [
+        t.jusqu_en_plafonds for t in generale]
+    assert [t["contribution_equilibre_general"] for t in ici["tranches"]] == [
+        pytest.approx(t.taux) for t in generale]
+    assert [t.taux for t in technique] == [
+        pytest.approx(ici["contribution_equilibre_technique"])]
+
+
+def test_le_tableau_imprime_dit_la_tranche_que_nul_ne_paie_sous_le_plafond(capsys):
+    """``--chiffrer`` écrit un tiret, et non un taux, là où rien ne se verse."""
+    frontiere.chiffrer()
+    ligne = next(l for l in capsys.readouterr().out.splitlines() if "Tranche 2" in l)
+    assert ligne.split() == ["Tranche", "2", "17.00%", "-", "-", "24.64%", "31.0%"]
+
+
+def test_le_taux_d_appel_change_de_signe_l_annee_ou_il_passe_cent_pour_cent(donnees):
+    """Un rabais sous 100 %, un prélèvement sans contrepartie dès qu'il passe
+    100 % : 1952 à l'Agirc pour l'un, 1971 à l'Arrco pour l'autre. La fiche
+    datait le second de 1995, l'année des 125 % à l'Agirc."""
+    appels = charger_taux_appel(RACINE_DONNEES)
+    serie = [(annee, taux) for regime in ("arrco", "agirc")
+             for annee, taux in appels[regime].items()]
+    annee_de = {b["code"]: int(str(b["date"])[:4]) for b in donnees["bascules_hors_legi"]}
+    assert annee_de["taux_appel_rabais"] == min(a for a, taux in serie if taux < 1.0)
+    assert annee_de["taux_appel_supplement"] == min(a for a, taux in serie if taux > 1.0)
 
 
 # --- Le chiffrage ----------------------------------------------------------

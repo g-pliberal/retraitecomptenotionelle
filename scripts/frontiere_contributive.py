@@ -187,10 +187,10 @@ def cotisations_sans_contrepartie() -> dict[int, dict[str, float]]:
 def part_sans_contrepartie_complementaire(donnees: dict) -> list[dict]:
     """Quelle FRACTION du versement Agirc-Arrco n'achète aucun point.
 
-    C'est un rapport de TAUX, pas une masse : le dépôt n'a pas la répartition
-    de l'assiette entre les deux tranches, et une masse supposerait de
-    l'inventer. Le rapport, lui, est exact — il ne met en jeu que des taux
-    publiés par la fédération.
+    C'est un rapport de TAUX, pas une masse, et il est exact : il ne met en jeu
+    que des taux publiés par la fédération. L'assiette de chaque tranche, dont
+    une masse se tirerait, est au dépôt depuis novembre 2026
+    (``regimes/assiettes_agirc_arrco.csv``) ; rien ne l'en tire encore.
 
     ``donnees`` n'est plus lu que pour sa forme : le calcul vient du modèle,
     qui relit le même fichier. L'argument reste pour que les tests puissent
@@ -229,14 +229,15 @@ def chiffrer(sortie=None) -> None:
 
     print("\n\nCE QUE LA COMPLÉMENTAIRE PRÉLÈVE SANS ACHETER DE POINT",
           file=sortie)
-    print("part du versement, faute d'une assiette par tranche qui en ferait "
-          "une masse\n", file=sortie)
+    print("part du versement, et non une masse\n", file=sortie)
     print(f"{'tranche':>10} {'acquisitif':>11} {'versé':>8} {'sans droits':>12}   "
           f"{'versé >PSS':>10} {'sans droits':>12}", file=sortie)
     for t in part_sans_contrepartie_complementaire(charger()):
-        print(f"{t['nom']:>10} {t['acquisitif']:>11.2%} {t['verse_sous_plafond']:>8.2%} "
-              f"{t['part_sous_plafond']:>12.1%}   {t['verse_au_dessus']:>10.2%} "
-              f"{t['part_au_dessus']:>12.1%}", file=sortie)
+        # La tranche 2 commence au plafond : rien ne s'y verse sous lui.
+        sous, part = (("-", "-") if t["verse_sous_plafond"] is None else
+                      (f"{t['verse_sous_plafond']:.2%}", f"{t['part_sous_plafond']:.1%}"))
+        print(f"{t['nom']:>10} {t['acquisitif']:>11.2%} {sous:>8} {part:>12}   "
+              f"{t['verse_au_dessus']:>10.2%} {t['part_au_dessus']:>12.1%}", file=sortie)
     print("\nLe total est un PLANCHER de la non-contributivité du VERSEMENT : la\n"
           "complémentaire n'y entre qu'en proportion, et la fonction publique pas du\n"
           "tout — le taux du compte d'affectation spéciale est fixé pour équilibrer,\n"

@@ -818,7 +818,8 @@ def _grilles() -> dict[tuple[str, str], Grille]:
         # La frontière contributive, chargée de chaque côté.
         (FRONTIERE, "charger_frontiere"): Grille(("module:frontiere",), ((SOURCE,),), champs=(
             "annees:annee,assiette_md,taux,total_md,salariale_md,patronale_md",
-            "tranches:nom,acquisitif,verse_sous_plafond,verse_au_dessus,part_sous_plafond",
+            "tranches:nom,acquisitif,verse_sous_plafond,verse_au_dessus,part_sous_plafond,"
+            "part_au_dessus",
             "pourcentage_appel", "source_complementaire", "lu_le")),
     }
 

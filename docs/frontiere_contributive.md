@@ -335,6 +335,13 @@ Ce n'est pas une masse, et ce ne peut pas l'être ici : il faudrait la répartit
 de l'assiette entre les deux tranches, que le dépôt n'a pas. Le rapport, lui,
 est exact — il ne met en jeu que des taux publiés.
 
+*Corrigé le 26 décembre 2026.* Les 24,29 % et 30,0 % de la tranche 2 ne
+décrivent personne : elle commence au plafond, et qui le dépasse doit la
+contribution d'équilibre technique dès le premier euro (accord du 17 novembre
+2017, articles 32 et 37). Seuls valent 24,64 % versés et 31,0 % sans droits. Et
+l'assiette de chaque tranche est au dépôt depuis novembre 2026
+(`data/reference/regimes/assiettes_agirc_arrco.csv`) : une masse s'en tirerait.
+
 ### Le mécanisme a changé de signe
 
 Le pourcentage d'appel n'a pas toujours prélevé. Instauré en 1952 à l'Agirc, il
@@ -343,6 +350,11 @@ constituer des réserves inutiles : le cotisant versait moins que le taux
 contractuel et acquérait les points du taux entier. Il joue en sa faveur
 jusqu'en 1978, atteint 125 % en 1992 à l'Arrco et en 1995 à l'Agirc, et 127 %
 à la fusion. **Le même instrument a fait les deux.**
+
+*Corrigé le 26 décembre 2026.* À l'Agirc, il ne joue en faveur du cotisant que
+jusqu'en 1965, et reste neutre, à 100 %, jusqu'en 1978. Il prélève sans
+contrepartie dès qu'il passe 100 %, en 1971 à l'Arrco et en 1979 à l'Agirc :
+la page Droits non cotisés le datait des 125 %.
 
 ### Ce que ce total n'est pas
 

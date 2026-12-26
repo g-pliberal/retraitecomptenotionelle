@@ -35,12 +35,18 @@ class TrancheComplementaire {
   constructor(ligne) {
     this.nom = ligne.nom;
     this.acquisitif = ligne.acquisitif;
+    // `null` pour la tranche 2, qui commence au plafond.
     this.verse_sous_plafond = ligne.verse_sous_plafond;
     this.verse_au_dessus = ligne.verse_au_dessus;
   }
 
   get part_sous_plafond() {
-    return 1 - this.acquisitif / this.verse_sous_plafond;
+    return this.verse_sous_plafond === null ? null
+      : 1 - this.acquisitif / this.verse_sous_plafond;
+  }
+
+  get part_au_dessus() {
+    return 1 - this.acquisitif / this.verse_au_dessus;
   }
 }
 

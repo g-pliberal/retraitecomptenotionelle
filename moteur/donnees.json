@@ -45199,7 +45199,7 @@ null
 "lu_le":"2026-09-21",
 "pourcentage_appel":1.27,
 "source_complementaire":"https://reglementation.agirc-arrco.fr/home/liste-fiche-reglementaires/listes-area/liste-de-fiches-reglementaires/taux-de-cotisations.html",
-"tranches":[{"acquisitif":0.062,"nom":"Tranche 1","verse_au_dessus":0.10370000000000001,"verse_sous_plafond":0.10020000000000001},{"acquisitif":0.17,"nom":"Tranche 2","verse_au_dessus":0.2464,"verse_sous_plafond":0.2429}]
+"tranches":[{"acquisitif":0.062,"nom":"Tranche 1","verse_au_dessus":0.10370000000000001,"verse_sous_plafond":0.10020000000000001},{"acquisitif":0.17,"nom":"Tranche 2","verse_au_dessus":0.2464,"verse_sous_plafond":null}]
 },
 "gestionnaires":{
 "agirc":{

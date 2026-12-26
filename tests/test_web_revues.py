@@ -2790,6 +2790,29 @@ def test_droits_non_cotises_disent_ce_que_le_moteur_sert(page, contexte):
         assert avantage.libelle in texte
 
 
+def test_droits_non_cotises_disent_ce_que_la_complementaire_preleve(page):
+    """Ce que la page dit de l'Agirc-Arrco, de l'accord du 17 novembre 2017.
+    Son tableau oubliait sur la tranche 2 la contribution d'équilibre technique
+    (24,29 % versés, dont 30,0 % sans droits), que paie dès le premier euro
+    quiconque dépasse le plafond ; et sa phrase datait de 1992 et de 1995, les
+    années des 125 %, un taux d'appel qui prélève sans contrepartie depuis
+    qu'il passe 100 % (lecture du 26 décembre 2026)."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.regimes import charger_taux_appel
+
+    texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page("/avantages"))))
+    for rangee in ("Tranche 1, salaire sous le plafond 6,20 % 10,02 % 38,1 %",
+                   "Tranche 1, salaire au-dessus 6,20 % 10,37 % 40,2 %",
+                   "Tranche 2 17,00 % 24,64 % 31,0 %"):
+        assert rangee in texte, rangee
+
+    arrco, agirc = (
+        min(annee for annee, taux in charger_taux_appel(RACINE_DONNEES)[regime].items()
+            if taux > 1.0) for regime in ("arrco", "agirc"))
+    assert (f"En passant 100 %, en {arrco} à l'Arrco et en {agirc} à l'Agirc, "
+            "il est devenu un prélèvement sans contrepartie.") in texte
+
+
 def _depliant(corps: str, titre: str) -> str:
     """La prose du dépliant dont le titre commence par ``titre``."""
     debut = corps.index(f"<span>{titre}")

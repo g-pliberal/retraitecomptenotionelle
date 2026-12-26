@@ -83,11 +83,15 @@ class TrancheComplementaire:
 
     nom: str
     acquisitif: float
-    verse_sous_plafond: float
+    #: Ce que la tranche verse quand le salaire ne dépasse pas le plafond ;
+    #: ``None`` pour la tranche 2, qui commence au plafond.
+    verse_sous_plafond: float | None
     verse_au_dessus: float
 
     @property
-    def part_sous_plafond(self) -> float:
+    def part_sous_plafond(self) -> float | None:
+        if self.verse_sous_plafond is None:
+            return None
         return 1.0 - self.acquisitif / self.verse_sous_plafond
 
     @property
@@ -179,16 +183,16 @@ def charger_frontiere(racine: Path) -> Frontiere:
         racine / "reference" / "legislation" / "frontiere_contributive.yaml"
     )["taux_agirc_arrco"]
     cet = fiche["contribution_equilibre_technique"]
-    tranches = tuple(
-        TrancheComplementaire(
-            nom=t["nom"],
-            acquisitif=t["taux_calcul_des_points"],
-            verse_sous_plafond=t["taux_appele"] + t["contribution_equilibre_general"],
-            verse_au_dessus=t["taux_appele"] + t["contribution_equilibre_general"] + cet,
-        )
-        for t in fiche["tranches"]
-    )
+    tranches: list[TrancheComplementaire] = []
+    debut = 0  # de la tranche, en plafonds
+    for t in fiche["tranches"]:
+        verse = t["taux_appele"] + t["contribution_equilibre_general"]
+        tranches.append(TrancheComplementaire(
+            nom=t["nom"], acquisitif=t["taux_calcul_des_points"],
+            verse_sous_plafond=verse if debut < 1 else None,
+            verse_au_dessus=verse + cet))
+        debut = t["jusqu_en_plafonds"]
     return Frontiere(
-        annees=tuple(annees), tranches=tranches,
+        annees=tuple(annees), tranches=tuple(tranches),
         pourcentage_appel=fiche["pourcentage_appel"],
         source_complementaire=fiche["source"], lu_le=str(fiche["lu_le"]))

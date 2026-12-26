@@ -8478,20 +8478,21 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 105 fiches : 68 régimes en cours, 21 fermés et 16 fiches
-annexes. La liste a été confrontée à Mistral, à Gemini, à Grok et à ChatGPT, et
+annexes. La liste a été confrontée à Mistral, Gemini, Grok et ChatGPT, et
 chaque statut au tableau « qui cotise où » de l'Union Retraite. Lire
 `docs/definitions.md` avant d'ajouter une fiche ou un chiffre. Reste, dans
-l'ordre : la retenue des agents de cinq régimes spéciaux, à un taux unique quand
-des décrets en donnent les marches (note de ChatGPT) ; le chômage des maîtres du
-privé aux complémentaires, après 1994 ; la réforme calédonienne, une fois
-promulguée ; les séries des fiches à une seule année ; la pension moyenne ; les
-règlements du port de Strasbourg et des sénateurs, et un relevé de points d'un
-notaire d'Alsace-Moselle ; la fiche des cantonniers et deux doctrines à relire
-(note des emplois classés). Notes, les plus récentes :
+l'ordre : les taux de cotisation de 2027, dès leur parution ; la retenue des
+agents de cinq régimes spéciaux, dont des décrets donnent les marches (note de
+ChatGPT) ; le chômage des maîtres du privé aux complémentaires, après 1994 ; la
+réforme calédonienne, une fois promulguée ; les séries des fiches à une seule
+année ; la pension moyenne ; les règlements du port de Strasbourg et des
+sénateurs, et un relevé de points d'un notaire d'Alsace-Moselle ; la fiche des
+cantonniers et deux doctrines à relire (note des emplois classés). Notes
+récentes :
+`193/2026-12-26-les-taux-de-cotisation-de-2026.md`,
 `193/2026-12-26-l-analyse-de-chatgpt.md`,
 `193/2026-12-26-les-taux-des-maitres-du-prive.md`,
 `193/2026-12-26-le-service-national.md`,
-`193/2026-12-26-la-liste-de-grok.md`,
 `193/2026-12-25-les-services-des-emplois-classes.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que

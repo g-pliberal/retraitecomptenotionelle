@@ -11407,12 +11407,17 @@ function avantagesCarteVersement(contexte) {
     // sur la plus haute bande au lieu de leur somme.
     "Md€ courants", true, 0, true, null, "", [], "Année", null, "", 1,
   );
-  const lignes = frontiere.tranches.map((t) => `<tr><th scope="row">${t.nom}</th>`
-    + `<td>${g.pourcentage(t.acquisitif, false, 2)}</td>`
-    + `<td>${g.pourcentage(t.verse_sous_plafond, false, 2)}</td>`
-    + `<td><strong>${g.pourcentage(t.part_sous_plafond, false, 1)}</strong></td></tr>`).join("");
-  const forte = frontiere.tranches.reduce(
-    (a, b) => (b.part_sous_plafond > a.part_sous_plafond ? b : a));
+  const rangee = (salaire, tranche, verse, part) => `<tr><th scope="row">${salaire}</th>`
+    + `<td>${g.pourcentage(tranche.acquisitif, false, 2)}</td>`
+    + `<td>${g.pourcentage(verse, false, 2)}</td>`
+    + `<td><strong>${g.pourcentage(part, false, 1)}</strong></td></tr>`;
+  // La tranche 1 se paie sans la contribution d'équilibre technique, ou avec
+  // elle si le salaire dépasse le plafond ; la tranche 2, jamais sans elle.
+  const lignes = frontiere.tranches.map((t) => (t.verse_sous_plafond === null
+    ? rangee(t.nom, t, t.verse_au_dessus, t.part_au_dessus)
+    : rangee(`${t.nom}, salaire sous le plafond`, t, t.verse_sous_plafond, t.part_sous_plafond)
+      + rangee(`${t.nom}, salaire au-dessus`, t, t.verse_au_dessus, t.part_au_dessus))).join("");
+  const sous = frontiere.tranches.find((t) => t.verse_sous_plafond !== null);
   return g.cle(
     "Et l'inverse : que cotise-t-on sans rien acquérir ?",
     `<strong>${milliards(derniere.total_md * 1000, 1)} en
@@ -11424,42 +11429,40 @@ au plafond.`,
     courbe
     + `<h3>À la complémentaire, c'est une proportion</h3>
 <div class="defilant" tabindex="0" role="region"
-aria-label="Ce qu'un salarié verse à la complémentaire, et ce qu'il en acquiert">
-<table class="donnees"><caption>Ce qu'un salarié verse à la complémentaire, et
-ce qu'il en acquiert</caption><thead><tr><th scope="col">Tranche</th>
+aria-label="Ce qu'un salarié et son employeur versent à la complémentaire, et ce qui achète des points">
+<table class="donnees"><caption>Ce qu'un salarié et son employeur versent à la
+complémentaire, et ce qui achète des points</caption><thead><tr><th scope="col">Tranche</th>
 <th scope="col">Acquisitif</th><th scope="col">Versé</th>
 <th scope="col">Sans droits</th></tr></thead><tbody>${lignes}</tbody></table></div>
-<p><strong>Sur la ${forte.nom.toLowerCase()},
-${g.pourcentage(forte.part_sous_plafond, false, 0)} du versement n'achète
-aucun point.</strong> Trois fois plus, en proportion, que dans le régime de
-base. La fédération Agirc-Arrco l'écrit elle-même : « seule » la cotisation
-calculée au taux d'acquisition des points ouvre des droits.</p>`
+<p><strong>Sous le plafond, ${g.pourcentage(sous.part_sous_plafond, false, 0)}
+du versement n'achète aucun point.</strong> Près de trois fois plus, en
+proportion, que dans le régime de base. Au-dessus s'ajoutent
+${g.pourcentage(sous.verse_au_dessus - sous.verse_sous_plafond, false, 2)}, dès
+le premier euro. La fédération Agirc-Arrco l'écrit elle-même : « seule » la
+cotisation calculée au taux d'acquisition des points ouvre des droits.</p>`
     + g.depliant(
       "Ce que ce chiffre n'est pas",
       `<p><strong>Il ne se soustrait pas des avantages ci-dessus.</strong>
-Ce sont deux grandeurs de sens opposé, sur deux faces de la même frontière :
-l'une dit ce que le système donne sans qu'on ait payé, l'autre ce qu'on paie
-sans rien recevoir. Elles ne tombent pas dans la même poche : un cadre supporte
-les secondes sans toucher les premières.</p>
+Ce sont deux grandeurs de sens opposé : ce que le système donne sans qu'on ait
+payé, ce qu'on paie sans rien recevoir. Elles ne tombent pas dans la même
+poche : un cadre supporte la seconde sans toucher la première.</p>
 <p><strong>L'assiette est la totalité du salaire, pas la part au-dessus du
-plafond.</strong> C'est l'erreur qu'on fait spontanément, et elle vaut un
-facteur dix : la cotisation déplafonnée est prélevée dès le premier euro.</p>
+plafond.</strong> L'erreur, qu'on fait spontanément, vaut un facteur dix.</p>
 <p><strong>C'est un plancher.</strong> Il ne porte que le régime général. La
-complémentaire n'y entre qu'en proportion, faute d'une assiette publiée par
-tranche. Quant à la fonction publique, elle n'y est pas du tout : le taux de la
-contribution de l'État employeur est fixé chaque année pour <em>équilibrer</em>
-le compte des pensions, non pour acquérir un droit, et la Commission des
-comptes de la sécurité sociale le nomme « contribution d'équilibre ».</p>
+complémentaire n'y entre qu'en proportion, la fonction publique pas du tout :
+le taux de la contribution de l'État employeur est fixé chaque année pour
+<em>équilibrer</em> le compte des pensions, non pour acquérir un droit, et la
+Commission des comptes de la sécurité sociale le nomme « contribution
+d'équilibre ».</p>
 <p><strong>Ce que la complémentaire prélève sans contrepartie porte deux
 noms.</strong> Le pourcentage d'appel, fixé à
 ${g.pourcentage(frontiere.pourcentage_appel - 1, false, 0)} au-dessus du taux
-d'acquisition depuis 2019, et les deux contributions d'équilibre, que la
-fédération qualifie de « non génératrices de droits ».</p>
+d'acquisition depuis 2019, et les deux contributions d'équilibre.</p>
 <p><strong>Le mécanisme a déjà changé de signe.</strong> Le pourcentage d'appel,
-instauré en 1952, était à l'origine <em>inférieur</em> à 100 %, soit 78 % cette
-année-là : on versait moins que le taux contractuel et l'on acquérait les
-points du taux entier. Il n'est devenu un prélèvement sans contrepartie qu'en
-1992 à l'Arrco et 1995 à l'Agirc.</p>`,
+instauré en 1952 à l'Agirc, était à l'origine <em>inférieur</em> à 100 %, soit
+78 % cette année-là : on versait moins que le taux contractuel et l'on
+acquérait les points du taux entier. En passant 100 %, en 1971 à l'Arrco et en
+1979 à l'Agirc, il est devenu un prélèvement sans contrepartie.</p>`,
     ),
     `Sources : taux de la cotisation déplafonnée certifiés contre les
 décrets dans la base LEGI ; assiette déplafonnée publiée par l'Urssaf, qui la

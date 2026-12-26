@@ -49,21 +49,25 @@ from retraite_notionnelle.avantages import LIGNES_LUES
 from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.castypes import GENERATIONS
 from retraite_notionnelle.config import (
+    RACINE_DONNEES,
     ModeIndexation,
     Parametres,
     RevalorisationStock,
 )
+from retraite_notionnelle.contributions_equilibre import charger_contributions_equilibre
 from retraite_notionnelle import memoire, pont
 from retraite_notionnelle.cout import (
     CONVENTION_RAPPORT,
     financer,
 )
 from retraite_notionnelle.donnees.bilan import charger_bilan
-from retraite_notionnelle.donnees.chargement import Fiabilite, journal_certification
+from retraite_notionnelle.donnees.chargement import (
+    Fiabilite, charger_serie_annuelle, journal_certification)
 from retraite_notionnelle.donnees.distribution import DistributionPensions, part_femmes
 from retraite_notionnelle.remuneration import AnneeComparee, charger_prelevements
 from retraite_notionnelle.cout import COMPOSANTE_GARANTIE
 from retraite_notionnelle.donnees.equilibre import ORGANISMES, POSTES_TRANSFERTS
+from retraite_notionnelle.donnees.regimes import charger_taux_appel
 from retraite_notionnelle.contexte import Contexte
 from retraite_notionnelle.web.site import ErreurSite, disponible, module, site
 
@@ -2780,18 +2784,26 @@ def _(m: Modele):
 
 @controle("part_sans_droits_de_la_tranche_1")
 def _(m: Modele):
-    """38 % du versement de tranche 1 n'achète aucun point, et c'est la plus forte.
+    """Sous le plafond, 38 % du versement n'achète aucun point.
 
     Le nombre est un rapport de taux publiés, pas une estimation : le taux
     appelé et la contribution d'équilibre général d'un côté, le taux de calcul
-    des points de l'autre. La page annonce le maximum des deux tranches ; le
-    contrôle vérifie que c'est bien la tranche 1 qui le porte, faute de quoi
-    la phrase nommerait la mauvaise.
+    des points de l'autre. La tranche 1 est la seule que paie un salaire sous
+    le plafond. « Près de trois fois plus » qu'au régime de base se mesure à
+    ce que la cotisation déplafonnée pèse dans ce que ce salaire y verse.
     """
-    tranches = m.contexte.frontiere().tranches
-    forte = max(tranches, key=lambda t: t.part_sous_plafond)
-    assert forte.nom == "Tranche 1"
-    assert round(forte.part_sous_plafond, 2) == 0.38
+    (tranche,) = [t for t in m.contexte.frontiere().tranches
+                  if t.verse_sous_plafond is not None]
+    assert tranche.nom == "Tranche 1"
+    assert round(tranche.part_sous_plafond, 2) == 0.38
+    plafonnee, deplafonnee = (
+        charger_serie_annuelle(
+            RACINE_DONNEES / "reference" / "regimes" / "taux_cotisation_annuels.csv",
+            "valeur", interpolation="escalier",
+            filtre={"regime": "regime_general", "mesure": mesure})(2026)
+        for mesure in ("taux_plafonne", "taux_deplafonne"))
+    base = deplafonnee / (plafonnee + deplafonnee)
+    assert 2.5 < tranche.part_sous_plafond / base < 3.0
 
 
 @controle("assiette_deplafonnee_est_entiere")
@@ -2816,7 +2828,7 @@ def _(m: Modele):
     Deux façons de le vérifier sans rien supposer : l'assiette employée est
     celle du secteur privé, donc strictement inférieure aux salaires bruts des
     comptes nationaux de la même année ; et la complémentaire n'apporte aucune
-    masse, seulement des taux, faute d'une assiette publiée par tranche.
+    masse, seulement des taux.
     """
     frontiere = m.contexte.frontiere()
     nationale = m.contexte.assiette()
@@ -2847,21 +2859,33 @@ def _(m: Modele):
     """L'écart entre ce qu'on verse et ce qu'on acquiert se décompose en deux.
 
     Le pourcentage d'appel d'abord, qui majore le taux d'acquisition sans rien
-    donner de plus ; la contribution d'équilibre général ensuite, qui s'ajoute.
-    Le contrôle reconstitue la décomposition : ce qui reste après avoir retiré
-    l'un et l'autre doit être nul. Une troisième contribution existe, la
-    technique, mais elle ne pèse que sur les rémunérations des salariés qui
-    dépassent le plafond — c'est la seconde assertion.
+    donner de plus, arrondi au centième (accord du 17 novembre 2017, article
+    36) ; les deux contributions d'équilibre ensuite, aux taux que lève la
+    fiche de paie : la générale sur chaque tranche, et la technique, sur les
+    deux, au seul salaire qui dépasse le plafond (article 37). Rien ne reste.
     """
     frontiere = m.contexte.frontiere()
-    appel = frontiere.pourcentage_appel
-    assert appel > 1.0
-    for tranche in frontiere.tranches:
-        equilibre = tranche.verse_sous_plafond - tranche.acquisitif * appel
-        assert equilibre > 0.0
-        assert _proche(tranche.acquisitif * appel + equilibre,
-                       tranche.verse_sous_plafond, 1e-9)
-        assert tranche.verse_au_dessus > tranche.verse_sous_plafond
+    assert frontiere.pourcentage_appel > 1.0
+    paie = charger_contributions_equilibre(RACINE_DONNEES)
+    generale, technique = (paie[code].baremes[-1].tranches(cadre=False)
+                           for code in ("ceg", "cet"))
+    for tranche, ceg in zip(frontiere.tranches, generale, strict=True):
+        appele = round(tranche.acquisitif * frontiere.pourcentage_appel, 4)
+        assert _proche(tranche.verse_au_dessus, appele + ceg.taux + technique[0].taux)
+        if tranche.verse_sous_plafond is not None:
+            assert _proche(tranche.verse_sous_plafond, appele + ceg.taux)
+
+
+@controle("taux_d_appel_rabais_puis_prelevement")
+def _(m: Modele):
+    """Le pourcentage d'appel de l'Agirc valait 78 % en 1952 : sous 100 %, on
+    versait moins que le taux qui achète les points. Passé 100 %, on verse
+    plus, et c'est depuis lors un prélèvement sans contrepartie."""
+    appels = charger_taux_appel(RACINE_DONNEES)["agirc"]
+    rabais = [annee for annee, taux in appels.items() if taux < 1.0]
+    prelevement = [annee for annee, taux in appels.items() if taux > 1.0]
+    assert min(rabais) == 1952 and appels[1952] == 0.78
+    assert max(rabais) < min(prelevement)
 
 
 @controle("plus_grosse_ligne_lue")

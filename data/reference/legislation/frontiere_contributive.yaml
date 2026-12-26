@@ -1386,11 +1386,14 @@ liste_legale:
 # « non génératrices de droits ». Le critère n'est donc pas une interprétation
 # du dépôt : c'est celui du régime.
 #
-# CES VALEURS NE SONT PAS CERTIFIÉES, et elles ne peuvent pas l'être : elles
-# viennent d'un accord national interprofessionnel, qui n'est pas publié au
-# Journal officiel et n'entre donc pas dans l'index LEGI. Aucun script ne peut
-# les revérifier. Elles sont au niveau d'une SAISIE, avec leur date de lecture
-# et l'article de l'ANI que la fiche cite.
+# CES VALEURS SONT UNE SAISIE, avec sa date de lecture et l'article de l'ANI
+# que la fiche cite. L'accord n'est pas au Journal officiel, donc pas dans
+# l'index LEGI ; la base KALI des conventions collectives le porte
+# (KALITEXT000036731682), et les taux y ont été relus le 26 décembre 2026 : les
+# tranches à l'article 32, les taux qui achètent des points à l'article 35,
+# l'appel à l'article 36, les contributions d'équilibre à l'article 37. Le
+# barème de la paie (`contributions_equilibre_agirc_arrco.yaml`) porte ces deux
+# contributions aussi : un test confronte les deux fichiers.
 taux_agirc_arrco:
   source: https://reglementation.agirc-arrco.fr/home/liste-fiche-reglementaires/listes-area/liste-de-fiches-reglementaires/taux-de-cotisations.html
   lu_le: 2026-09-21
@@ -1400,10 +1403,12 @@ taux_agirc_arrco:
   article_ani_equilibre: article 37 de l'ANI
   tranches:
     - nom: Tranche 1
+      jusqu_en_plafonds: 1
       taux_calcul_des_points: 0.0620
       taux_appele: 0.0787
       contribution_equilibre_general: 0.0215
     - nom: Tranche 2
+      jusqu_en_plafonds: 8
       taux_calcul_des_points: 0.1700
       taux_appele: 0.2159
       contribution_equilibre_general: 0.0270
@@ -1411,7 +1416,8 @@ taux_agirc_arrco:
   #: salariés dont les revenus excèdent le plafond de la sécurité sociale ».
   #: Elle ne pèse donc que sur les salaires au-dessus du plafond, mais sur la
   #: TOTALITÉ de leur rémunération — la même dissymétrie que la cotisation
-  #: déplafonnée du régime général.
+  #: déplafonnée du régime général —, et la tranche 2, qui commence au plafond,
+  #: ne se paie jamais sans elle.
   contribution_equilibre_technique: 0.0035
 
 # Ce que le dépôt ne saura jamais certifier, et qui bouge quand même
@@ -1436,8 +1442,7 @@ bascules_hors_legi:
       constituer des réserves inutiles. Le cotisant versait alors MOINS que le
       taux contractuel et acquérait les points de ce taux entier : le
       mécanisme jouait en sa faveur. Il reste à 100 % jusqu'en 1978 à l'Agirc.
-      C'est le même instrument qui, quarante ans plus tard, prélève sans rien
-      donner.
+      C'est le même instrument qui, passé 100 %, prélève sans rien donner.
     dispositifs: []
     source: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1073.pdf
     lu_le: 2026-09-21
@@ -1451,19 +1456,21 @@ bascules_hors_legi:
       le taux d'appel absent des données : il y était déjà, et appliqué.
 
   - code: taux_appel_supplement
-    date: 1995-01-01
+    date: 1971-01-01
     face: cotisation
     sens: sterilise
-    libelle: À 125 %, il devient un prélèvement sans contrepartie
+    libelle: Passé 100 %, il devient un prélèvement sans contrepartie
     quoi: >-
-      Monté par paliers, le pourcentage d'appel atteint 125 % en 1992 à
-      l'Arrco et en 1995 à l'Agirc, et y demeure jusqu'à la fusion. Un
-      cinquième du versement cesse alors d'acheter quoi que ce soit. Le
-      secrétariat général du COR note que « ce mécanisme est peu connu des
-      cotisants ».
+      Le pourcentage d'appel passe 100 % en 1971 à l'Arrco (102,5 %) et en 1979
+      à l'Agirc (103 %) : ce qui se verse au-delà n'achète aucun point. Monté
+      par paliers, il atteint 125 % en 1992 à l'Arrco et en 1995 à l'Agirc, et
+      y demeure jusqu'à la fusion : un cinquième du versement n'achète alors
+      plus rien. Le secrétariat général du COR note que « ce mécanisme est peu
+      connu des cotisants ». Cette fiche datait la bascule de 1995, l'année des
+      125 %, jusqu'au 26 décembre 2026.
     dispositifs: []
     source: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1073.pdf
-    lu_le: 2026-09-21
+    lu_le: 2026-12-26
     portee_modele: applique
     effet_modele: >-
       Même lecture : `valeurs_point.csv` porte le taux d'appel de chaque année
@@ -1489,9 +1496,13 @@ bascules_hors_legi:
     dispositifs: []
     source: https://reglementation.agirc-arrco.fr/home/liste-fiche-reglementaires/listes-area/liste-de-fiches-reglementaires/taux-de-cotisations.html
     lu_le: 2026-09-21
-    portee_modele: non_applique
+    portee_modele: applique
     effet_modele: >-
-      Sur la tranche 1, un salarié sous le plafond verse 10,02 % et n'en
+      La fiche de paie prélève les deux contributions et les indicateurs de
+      cycle de vie les comptent ; elles n'achètent aucun point, et le compte
+      notionnel ne les porte pas non plus, par décision du propriétaire
+      (2 octobre 2026). Un salaire sous le plafond verse 10,02 % et n'en
       acquiert que 6,20 : 38 % du versement complémentaire n'achète aucun
-      point. C'est trois fois plus, en proportion, que la part sans
-      contrepartie du régime de base.
+      point, près de trois fois plus, en proportion, qu'au régime de base.
+      Au-dessus du plafond, la CET s'ajoute : 40 % sur la tranche 1, 31 % sur
+      la tranche 2.
