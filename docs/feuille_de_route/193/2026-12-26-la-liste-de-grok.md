@@ -63,6 +63,23 @@ nouveaux membres dans son régime depuis septembre 2023.
 - Les congés de maladie des vrais fonctionnaires ne comptent pas dans la durée de services
   qui ouvre leur pension : trouvé en chemin, non corrigé.
 
+**Les taux de l'étape suivante, lus au décret n° 80-6.** Part de l'État et part minimale du
+maître réunies, taux contractuels ; le taux d'appel s'y ajoute, réparti à proportion.
+
+| Depuis | À l'Arrco (article 2) | À l'Agirc (article 3) |
+|---|---|---|
+| 10 janvier 1980 | 6,5 % (LEGIARTI000006455610 et 615) | 8 % |
+| 1er janvier 1981 | 6,1 % (LEGIARTI000006455611) | 16 % du certifié ou de l'agrégé, 14 % du professeur de collège ou de l'adjoint d'enseignement, 8 % des autres échelles (LEGIARTI000006455616) |
+| 1er janvier 1993 | 6,8 % (LEGIARTI000006455612) | mêmes taux ; le professeur des écoles à 16 %, le maître auxiliaire à 8 % (LEGIARTI000006455617) |
+| 1er janvier 1994 | 7,4 % | l'auxiliaire à 10 %, puis 12 % en 1995, 13 % en 1996, 14 % en 1997 (LEGIARTI000006455618) |
+| 1er janvier 1995 | 8 % | mêmes taux |
+| 15 septembre 2002 | 8 % sous le plafond ; au-dessus, pour qui n'est pas cadre, 12 %, 14 % en 2004, 16 % en 2005 (LEGIARTI000006455613) | 16 % pour tous (LEGIARTI000006455619) |
+| 7 février 2007 | ceux de l'accord (LEGIARTI000006455614) | ceux de la convention (LEGIARTI000006455620) |
+
+Le modèle leur prête, hors taux d'appel, ceux du privé : à l'Arrco, 4 % jusqu'en 1995, puis de
+4,5 % en 1996 à 6 % en 1999 ; à l'Agirc, 8 % jusqu'en 1993, puis de 10 % en 1994 à 16 % en
+1999. Il ne connaît pas l'échelle du maître : il faudra en présumer une.
+
 Le détail et les sources : `docs/regimes.md`, « la liste de Grok ». Tests :
 `tests/test_listes_officielles.py`, `tests/test_regimes_du_navigant.py`,
 `tests/test_regimes_des_maitres_du_prive.py`, `tests/test_retrep_moteur.py`,
