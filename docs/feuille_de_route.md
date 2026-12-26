@@ -8489,14 +8489,15 @@ de cotisation de 2027, dès parution ; le chômage des maîtres du privé aux
 complémentaires, après 1994 ; la réforme calédonienne ; les séries des fiches à
 une seule année ; la pension moyenne ; les règlements du port de Strasbourg et
 des sénateurs, un relevé de points d'un notaire d'Alsace-Moselle ; l'appel des
-artisans d'avant 1973 ; deux règles de la CNRACL ; les listes de la Cnav.
+artisans d'avant 1973 ; deux règles de la CNRACL ; relire à leur source les
+listes de la Cnav.
 Notes récentes :
+`193/2026-12-26-les-listes-de-la-cnav.md`,
 `193/2026-12-26-les-effectifs-du-second-classeur.md`,
 `193/2026-12-26-les-deux-analyses-de-claude.md`,
 `193/2026-12-26-l-allocation-des-liberaux.md`,
 `193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
-`193/2026-12-26-la-reversion-des-commercants.md`,
-`193/2026-12-26-la-surcote-sans-les-bonifications.md`.
+`193/2026-12-26-la-reversion-des-commercants.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

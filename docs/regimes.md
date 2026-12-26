@@ -1061,8 +1061,7 @@ du 16 novembre 1954, `JORFTEXT000000328310`), et de La Rochelle (décret du 2 se
 `JORFTEXT000000508597`) ; les caisses d'épargne du Bas-Rhin, du Haut-Rhin et de la Moselle
 (décret n° 56-538, `JORFTEXT000000876430`) ; la Banque de l'Algérie, déjà nommée plus haut, dont
 la Banque de France a repris les pensionnés (décret n° 74-689, `JORFTEXT000000498205`). La
-liste de la Cnav, dont le site était en maintenance ce jour-là, en nomme d'autres : seul un
-extrait de moteur de recherche en a été lu, et elle reste à confronter ligne à ligne.
+liste de la Cnav en nomme d'autres : ils sont plus bas, à la quatorzième passe.
 
 **Une liste officielle de plus** est confrontée aux fiches : les dix régimes spéciaux que le
 décret n° 2014-1617 écarte du compte pénibilité (article 1er, `LEGIARTI000029967719`).
@@ -1138,6 +1137,58 @@ retraites supplémentaires obligatoires (`kerialis`, `carco`, `cpcea_retraite_su
 pilotes maritimes, le personnel de la caisse des mines et les élus du Pacifique. La seconde,
 trois : les notaires d'Alsace-Moselle, les Journaux officiels et les pilotes maritimes ; elle
 dit n'avoir pas pu vérifier les élus du Pacifique.
+
+## Ce qu'une quatorzième passe a trouvé : les listes de la Cnav
+
+Le 26 décembre 2026, le site où la Cnav publie ses textes était en maintenance. Un moteur de
+recherche en a rendu les pages par extraits : la liste des régimes de base obligatoires, celle
+des régimes spéciaux, celle des régimes spéciaux supprimés, et deux circulaires. Chaque nom a
+été cherché dans les fiches, et chaque décret au Journal officiel. Aucun régime en cours ne
+manquait. Une fiche oubliait une partie de ses retraités.
+
+**La Banque de France paie aussi les anciens de la Banque de l'Algérie.** Un décret de 1974 a
+mis fin à leur régime, et la Banque de France sert depuis leurs pensions, revalorisées comme
+celles de ses agents (loi n° 73-1128, article 10, `LEGIARTI000006272872`). Qui travaillait à
+Alger à vingt ans, en 1962, en a quatre-vingt-quatre en 2026. La fiche `banque_de_france` ne le
+disait pas.
+
+**Vingt régimes spéciaux supprimés**, chacun avec sa date et son décret, sont à la
+[liste de la Cnav](https://www.legislation.cnav.fr/Pages/expose.aspx?Nom=cotisation_reversement_cotisation_regime_special_supprime_ex).
+Quatre sont ceux des ports, réunis dans une fiche. Huit étaient déjà nommés plus haut, de la
+Banque de l'Algérie à l'Institut de France. Huit nous étaient inconnus :
+
+| Régime | Supprimé le | Texte |
+|---|---|---|
+| Journal *Le Petit Parisien* | 1er octobre 1948 | [décret n° 48-1102](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_481102_07071948) |
+| Chambre de commerce d'Armentières et d'Hazebrouck | 1er janvier 1949 | décret n° 52-703 |
+| Chambre de commerce de Dunkerque | 1er janvier 1952 | décret n° 52-285 |
+| Chambre de commerce de Boulogne-sur-Mer | 1er juillet 1952 | décret n° 52-701 |
+| Compagnie fermière de Vichy | 1er juillet 1952 | [décret n° 52-702](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_52702_16061952) |
+| Chambre de commerce de Lorient et du Morbihan | 1er juillet 1953 | [décret du 10 juin 1953](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_10061953) |
+| Chambre de commerce de Nice et des Alpes-Maritimes | 1er janvier 1954 | [décret du 15 décembre 1953](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_15121953) |
+| Gardes forestiers auxiliaires | 1er janvier 1963 | décret n° 62-1512 (`JORFTEXT000000849184`) |
+
+Aucun des huit n'a de fiche, parce qu'il n'en reste rien à payer. Les extraits donnent le texte
+de quatre décrets, ceux dont le lien est au tableau, et tous font la même chose : le régime
+général reprend les agents et les retraités, comme s'ils y avaient cotisé depuis juillet 1930,
+et la caisse lui verse un capital.
+
+**Un de plus, que cette liste n'a pas** : les peseurs, jaugeurs et mesureurs jurés de
+Marseille, qu'une [circulaire de 1956](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=CR_MIN_85SS_27071956)
+nomme. Ils sont passés en 1968 à la caisse des collectivités locales (décret n° 68-315,
+`JORFTEXT000000335190`), comme les Forts des Halles dix ans plus tôt.
+
+**Un doute.** Une [circulaire de 2007](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=CR_CN_2007008_19012007)
+range parmi les régimes « en voie d'extinction » ceux « des organismes de sécurité sociale du
+Haut-Rhin, du Bas-Rhin et de la Moselle ». L'index du Journal officiel n'en porte aucun texte.
+En 1993, l'État taxait chaque caisse par pension servie, jusqu'à celles qui n'en servaient
+qu'une : aucune n'est de ce nom.
+
+**La déclaration des employeurs** entre aux listes officielles : les codes de régime que chaque
+employeur écrit chaque mois, vingt-deux pour la base et huit pour la complémentaire
+([cahier technique de 2027, pages 194, 195 et 293](https://www.net-entreprises.fr/media/documentation/dsn-cahier-technique-2027.1.pdf)).
+Tous avaient leur fiche, ou leur ligne d'inventaire. La liste des régimes supprimés y entrera
+quand elle aura été lue à sa source.
 
 ## Les effectifs relus : un second classeur de ChatGPT
 
@@ -1245,7 +1296,10 @@ l'index JORF et LEGI du dépôt et n'y ont pas laissé de texte propre.
     porte un « régime normal de retraite » de ses employés, en règlement
     annexé, connu par son analyse ; sa fermeture n'est pas dans l'index.
     Reste une piste, au fac-similé du Journal officiel.
-  - *Condition des soies de Lyon* : aucun texte dans l'index. Écartée.
+  - *Condition des soies de Lyon* : aucun texte dans l'index. Écartée. *Trouvé le
+    26 décembre 2026* : le décret du 26 septembre 1958, qui met fin à la caisse de
+    retraites de ses employés (`JORFTEXT000000303933`, titre seul). Ils sont au
+    régime général depuis le 1er janvier 1959 : voir la quatorzième passe.
 
 ## L'étape suivante : les règles à travers l'histoire
 

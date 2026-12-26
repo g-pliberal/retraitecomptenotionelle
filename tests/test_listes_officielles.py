@@ -48,7 +48,9 @@ nomment parmi les régimes fermés qu'elle équilibre, une liste qui manquait ic
 
 Celle de Perplexity, une cinquième, n'en nomme aucun que nous n'ayons pas. Elle donnait
 pour la liste légale des régimes spéciaux celle d'un décret de 2014 sur la pénibilité, qui
-entre ici pour ce qu'elle est ; la liste légale, R. 711-1, y était déjà.
+entre ici pour ce qu'elle est ; la liste légale, R. 711-1, y était déjà. En cherchant
+ailleurs les listes de la Cnav, dont le site ne répondait plus, on a trouvé celle dont se
+sert chaque employeur : les codes de régime de la déclaration sociale nominative.
 """
 
 from __future__ import annotations
@@ -112,6 +114,12 @@ LISTES = {
     # Caisse des dépôts, notice d'information d'octobre 2025, partie 11 : les fonds du
     # traitement « Gérer les retraites », de l'Ircantec au supplément familial.
     "caisse_des_depots_2025": 25,
+    # Cahier technique de la déclaration sociale nominative de 2027, p. 194 et 195 :
+    # vingt-deux codes de régimes français, Monaco et le travailleur non assujetti, et
+    # cinq absences d'affiliation.
+    "declaration_sociale_2027_base": 22 + 2 + 5,
+    # Le même, p. 293 : les codes de la retraite complémentaire.
+    "declaration_sociale_2027_complementaire": 9,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
@@ -521,6 +529,17 @@ def test_la_cnav_equilibre_le_regime_franco_ethiopien(fiches):
     franco-éthiopien » est des « autres régimes déjà fermés » qu'elle équilibre depuis le
     1er janvier 2025. La fiche disait que l'État payait sur son budget."""
     assert "Cnav" in fiches["chemin_fer_franco_ethiopien"]["argent"]
+
+
+def test_la_banque_de_france_paie_les_anciens_de_la_banque_de_l_algerie(fiches):
+    """Loi n° 73-1128 du 21 décembre 1973, article 10 (LEGIARTI000006272872, en vigueur) :
+    « Les anciens agents titulaires de l'ancienne Banque de l'Algérie, intégrés ou non à la
+    Banque de France, […] seront […] pris en charge par le régime spécial de sécurité sociale
+    de la Banque de France ». Qui y servait en 1962, à vingt ans, en a quatre-vingt-quatre en
+    2026. La fiche ne nommait que les agents de la Banque de France."""
+    fiche = fiches["banque_de_france"]
+    assert "Banque de l'Algérie" in fiche["pour"]
+    assert "LEGIARTI000006272872" in {ident for _, ident in fiche["textes"]}
 
 
 def test_l_allocation_du_combattant_porte_son_nom_de_2023():

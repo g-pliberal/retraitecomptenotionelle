@@ -458,6 +458,65 @@ listes:
       - {nom: "Compensation du supplément familial de traitement, agents à temps complet", hors: "une compensation entre employeurs, sans pension"}
       - {nom: "Compensation du supplément familial de traitement, agents à temps non complet", hors: "une compensation entre employeurs, sans pension"}
 
+  - code: declaration_sociale_2027_base
+    titre: "Déclaration sociale nominative de 2027, cahier technique, p. 194 et 195 : « Code régime de base risque vieillesse »"
+    source: https://www.net-entreprises.fr/media/documentation/dsn-cahier-technique-2027.1.pdf
+    empreinte: "SHA-256 29ece64483b0ffd5b5b88803d64230c65cef9fbaa2270c2a832adb850551865e"
+    note: >-
+      La rubrique S21.G00.40.020 : le code que l'employeur écrit, chaque mois, pour
+      chaque salarié (version CT2027.1.3 du 28 octobre 2026). Celle de 2026 a les
+      mêmes valeurs. Elle garde deux régimes où plus personne ne cotise, la chambre
+      de commerce de Paris et la Seita.
+    lignes:
+      - {nom: "120 retraite des agents des collectivités locales (CNRACL)", regimes: [cnracl]}
+      - {nom: "121 pensions des ouvriers des établissements industriels de l'Etat (FSPOEIE)", regimes: [fspoeie]}
+      - {nom: "122 pensions civiles et militaires de retraite de l'Etat (SRE)", regimes: [fonction_publique_etat]}
+      - {nom: "134 régime spécial de la branche ferroviaire", regimes: [sncf]}
+      - {nom: "135 régime spécial de la RATP", regimes: [ratp]}
+      - {nom: "136 établissement des invalides de la marine (ENIM)", regimes: [marins]}
+      - {nom: "137 mineurs ou assimilés (fonds Caisse des Dépôts)", regimes: [mines]}
+      - {nom: "139 Banque de France", regimes: [banque_de_france]}
+      - {nom: "140 clercs et employés de notaires (CRPCEN)", regimes: [crpcen]}
+      - {nom: "141 chambre de commerce et d'industrie de Paris", regimes: [cci_paris]}
+      - {nom: "144 Assemblée Nationale", regimes: [assemblees_parlementaires, personnel_assemblee_nationale]}
+      - {nom: "145 Sénat", regimes: [senateurs, personnel_senat]}
+      - {nom: "147 régime spécial des industries électriques et gazières (CNIEG)", regimes: [ieg]}
+      - {nom: "149 régime des cultes (CAVIMAC)", regimes: [cavimac]}
+      - {nom: "157 régime de retraite des avocats (CNBF)", regimes: [cnbf]}
+      - {nom: "158 SEITA", regimes: [seita]}
+      - {nom: "159 Comédie Française", regimes: [comedie_francaise]}
+      - {nom: "160 Opéra de Paris", regimes: [opera_de_paris]}
+      - {nom: "200 régime général (CNAV)", regimes: [regime_general]}
+      - {nom: "300 régime agricole (MSA)", regimes: [msa_salaries]}
+      - {nom: "900 autre régime (réservé Polynésie Française, Nouvelle Calédonie)", regimes: [cps_polynesie, cafat_nouvelle_caledonie]}
+      - {nom: "904 principauté de Monaco", hors: "le régime d'un autre État"}
+      - {nom: "905 régime général pour la déclaration des individus de Mayotte affiliés à la CSSM", regimes: [cssm_mayotte]}
+      - {nom: "909 travailleur non assujetti à un régime de base risque vieillesse en France", hors: "aucune cotisation de retraite en France"}
+      - {nom: "994 absence d'affiliation pour le personnel médical hospitalier universitaire", hors: "une absence d'affiliation, non un régime"}
+      - {nom: "995 absence d'affiliation pour un fonctionnaire en cumul d'activité à titre accessoire", hors: "une absence d'affiliation, non un régime"}
+      - {nom: "996 absence d'affiliation pour un expatrié", hors: "une absence d'affiliation, non un régime"}
+      - {nom: "997 absence d'affiliation pour un stagiaire hors formation professionnelle", hors: "une absence d'affiliation, non un régime"}
+      - {nom: "998 absence d'affiliation pour un élu", hors: "une absence d'affiliation, non un régime"}
+
+  - code: declaration_sociale_2027_complementaire
+    titre: "Déclaration sociale nominative de 2027, cahier technique, p. 293 : « Code régime Retraite Complémentaire »"
+    source: https://www.net-entreprises.fr/media/documentation/dsn-cahier-technique-2027.1.pdf
+    empreinte: "SHA-256 29ece64483b0ffd5b5b88803d64230c65cef9fbaa2270c2a832adb850551865e"
+    note: >-
+      La rubrique S21.G00.71.002, du même document. Le code des clercs de notaire n'y
+      vaut qu'avec le régime local d'Alsace-Moselle : leur caisse y complète le régime
+      général.
+    lignes:
+      - {nom: "RETA retraite complémentaire ARRCO", regimes: [arrco]}
+      - {nom: "RETC retraite complémentaire ARRCO et AGIRC", regimes: [arrco, agirc], ensemble: "le cadre d'avant 2019 cotisait aux deux régimes, sous un seul code"}
+      - {nom: "RUAA régime unifié AGIRC-ARRCO", regimes: [agirc_arrco]}
+      - {nom: "CAVEC caisse d'assurance vieillesse des experts-comptables et des commissaires aux comptes", regimes: [cavec_complementaire]}
+      - {nom: "CNBF Caisse nationale des Barreaux Français", regimes: [cnbf_complementaire]}
+      - {nom: "CRPCEN clercs et employés de notaire", regimes: [crpcen]}
+      - {nom: "CRPNPAC Caisse de Retraite du Personnel Navigant Professionnel de l'Aéronautique Civile", regimes: [crpnpac]}
+      - {nom: "IRCANTEC institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques", regimes: [ircantec]}
+      - {nom: "90000 pas de régime complémentaire", hors: "une absence d'affiliation, non un régime"}
+
   - code: coordination_polynesie
     titre: "Décret n° 94-1146 du 26 décembre 1994, article 2 : les régimes de Polynésie française que la métropole coordonne avec les siens"
     source: LEGIARTI000006777962
