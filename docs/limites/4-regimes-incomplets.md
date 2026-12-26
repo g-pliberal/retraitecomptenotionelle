@@ -189,7 +189,10 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
   achète les points de chaque année à sa valeur de référence ; avant 2001,
   rien ne le publie. Le taux de Wallis-et-Futuna est celui de la retraite
   seule, sans les prestations familiales que la caisse compte dans ses
-  cotisations ; avant 2009, la caisse locale garde le barème de 2009.
+  cotisations ; avant 2009, la caisse locale garde le barème de 2009. À
+  Mayotte, les trimestres que la loi attribue pour 1987 à 2002 vont d'office à
+  qui remplit les conditions de durée du décret : la caisse n'a pas dit si elle
+  demande la preuve d'emplois perdus (fiche `mayotte_trimestres_1987_2002`).
 * **Des régimes hors champ dont la loi garde une part.** L'agent mahorais
   intégré dans une fonction publique reçoit une pension unique dont la part
   d'avant l'intégration suit le règlement de la CRFM, sur ses derniers

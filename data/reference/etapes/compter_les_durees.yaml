@@ -57,7 +57,7 @@ objets:
 
   assimilee:
     champs:
-      motif: {porte: "apprentissage, ou le motif de la période assimilée", type: identifiant, obligatoire: true}
+      motif: {porte: "apprentissage, le motif de la période assimilée, ou la fiche mayotte_trimestres_1987_2002", type: identifiant, obligatoire: true}
       regime: {porte: "le régime qui les valide", type: identifiant, obligatoire: true}
       annee: {porte: "l'année civile où ils comptent", type: entier, obligatoire: true}
       fiche: {porte: "la fiche qui les porte", type: identifiant, obligatoire: true}

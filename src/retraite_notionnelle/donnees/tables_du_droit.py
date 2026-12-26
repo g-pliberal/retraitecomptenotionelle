@@ -879,7 +879,13 @@ class FichesDatees:
     classés, que ``ouvrir.derogationActive`` lit à la même date
     (``services_des_emplois_classes``),
     et les taux de complémentaire des maîtres du privé, que
-    ``Affiliations.tranches`` du portage lit à l'année de la ligne.
+    ``Affiliations.tranches`` du portage lit à l'année de la ligne,
+    et les bases d'outre-mer dont le taux plein sert l'Agirc et l'Arrco sans
+    coefficient, que ``liquider.complementairesAuTauxPleinDOutreMer`` lit à la
+    date d'effet de la pension (``agirc_arrco_taux_plein_outre_mer``),
+    et les trimestres que Mayotte attribue pour 1987 à 2002, que
+    ``compter.trimestresDeMayotteDAvant2003`` lit à la même date
+    (``mayotte_trimestres_1987_2002``).
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -906,7 +912,8 @@ class FichesDatees:
             "taux_plein_chomeurs_de_1982", "taux_plein_a_soixante_cinq_ans",
             "majoration_enfants_a_charge_agirc_arrco", "majoration_enfants_agirc_arrco",
             "majoration_conjoint_a_charge",
-            "coefficients_anticipation_agirc_arrco", "coefficient_anticipation_ircantec",
+            "coefficients_anticipation_agirc_arrco", "agirc_arrco_taux_plein_outre_mer",
+            "coefficient_anticipation_ircantec",
             "majorations_forfaitaires_1972_1982",
             "indemnite_sujetions_speciales_police",
             "prime_speciale_sujetion_aides_soignants",
@@ -932,6 +939,7 @@ class FichesDatees:
             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
             "surcote_regime_general", "trimestres_au_revenu", "un_statut_par_annee",
             "service_national_regimes_speciaux", "periodes_assimilees_mines",
+            "mayotte_trimestres_1987_2002",
             "cavp_valeur_par_generation",
             "asv_auxiliaires_medicaux_valeur_de_service",
             "asv_chirurgiens_dentistes_valeur_de_service",

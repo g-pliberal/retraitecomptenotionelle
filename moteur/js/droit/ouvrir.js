@@ -356,7 +356,8 @@ export function ouvrir(moteur, releve, regimes = null) {
       }
     }
   }
-  // LE MINEUR SANS PENSION DU RÉGIME GÉNÉRAL NI DU RÉGIME AGRICOLE : la table
+  // LE MINEUR SANS PENSION DU RÉGIME GÉNÉRAL NI DU RÉGIME AGRICOLE, et comme lui
+  // le salarié de Nouvelle-Calédonie ou de Saint-Pierre-et-Miquelon : la table
   // des trimestres manquants lui reste fermée, « subordonnée à la liquidation
   // de la pension d'assurance vieillesse par les régimes de base visés »
   // (annexe E de 2011, article 4, pour toute liquidation prenant effet à
@@ -373,7 +374,7 @@ export function ouvrir(moteur, releve, regimes = null) {
   const regleDesCoefficients = effet === null ? null
     : moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, effet);
   if (regleDesCoefficients?.table_subordonnee_a_la_pension === true
-      && droits.codes.includes("mines")
+      && droits.codes.some((code) => BASES_HORS_DE_L_ARTICLE_84.has(code))
       && !droits.codes.some((code) => REGIMES_DE_L_ARTICLE_84.has(code))) {
     for (const code of codes) {
       const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code),
@@ -2419,6 +2420,16 @@ export function sansAgesPropres(moteur, periodes) {
 export const REGIMES_DE_L_ARTICLE_84 = new Set(["msa_salaries", "regime_general"]);
 
 /**
+ * Les régimes de base que l'article 84, 3, ne nomme pas, et dont la durée du taux plein
+ * n'est pas celle du régime général : les mines, la Nouvelle-Calédonie,
+ * Saint-Pierre-et-Miquelon. L'Agirc-Arrco oppose à leurs assurés la durée du deuxième
+ * alinéa de L. 351-1 (`liquider.dureeDuRegimeEnPoints`), et ferme, à qui n'a de pension
+ * ni du régime général ni du régime agricole, la table des trimestres manquants.
+ */
+export const BASES_HORS_DE_L_ARTICLE_84 = new Set([
+  "cafat_nouvelle_caledonie", "cps_saint_pierre_et_miquelon", "mines"]);
+
+/**
  * Les motifs qui, servant la pension du régime général ou agricole au taux
  * plein avant l'âge légal, y servent sans coefficient la complémentaire de
  * l'Agirc-Arrco qui se demande à son âge, à cette date d'effet : la carrière
@@ -2472,7 +2483,7 @@ function plusLongueDuree(moteur, carriere, periodes) {
  * dataient le taux plein du fonctionnaire un trimestre après lui, celui du
  * militaire devenu libéral jusqu'à trois ans et demi.
  */
-function trimestresDuTauxPlein(moteur, carriereSaisie, codes) {
+export function trimestresDuTauxPlein(moteur, carriereSaisie, codes) {
   const durees = compter.compter(moteur, coordonner.coordonner(moteur,
     indemnisationBornee(moteur, carriereSaisie)));
   return Math.floor(durees.pourLeTaux(etranger.familleDesRegimes(moteur, codes))

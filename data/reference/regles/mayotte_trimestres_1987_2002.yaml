@@ -1,0 +1,261 @@
+schema_version: 1
+id: mayotte_trimestres_1987_2002
+intitule: >-
+  L'assuré de Mayotte né avant 1987 dont le travail salarié a validé quatre trimestres au
+  moins de 1987 à 2002 reçoit, sur les années de cette période que rien ne valide, de 5 % à
+  60 % des trimestres qui manquent, selon sa durée d'assurance de salarié depuis 2003 :
+  l'incendie de 1993 a détruit les archives de la caisse. La mesure vaut aux pensions prenant
+  effet depuis le 1er janvier 2022, et ne porte pas la durée au-delà de celle du taux plein.
+domaine: periodes_assimilees
+regimes: [cssm_mayotte]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- la date de naissance de l'assuré, et la date d'effet de sa pension
+- ses trimestres de travail salarié à Mayotte de 1987 à 2002, sans la maladie ni le chômage
+- sa durée d'assurance de salarié depuis 2003, la maladie et le chômage indemnisé compris
+- les trimestres que tous ses régimes de base valident de 1987 à 2002
+- la durée d'assurance totale, et celle que le taux plein de la caisse demande
+ecrit:
+- >-
+  des trimestres d'assurance au régime de Mayotte, pour le taux et le prorata, sans salaire
+  porté au compte
+dates_qui_decident:
+- liquidation.date_effet
+# Le moteur (`droit/compter.js`, `trimestresDeMayotteDAvant2003`) lit : `statuts`, ceux
+# dont les années sont du salariat à Mayotte ; `periode`, la première et la dernière année
+# couvertes ; `nes_avant` ; `trimestres_de_salariat`, ceux que le travail doit avoir validés
+# dans la période ; `parts`, la part attribuée (`part`, en %) dès que la durée validée depuis la fin
+# de la période atteint `des` % de la durée maximale ; `trimestres_retenus`, ceux de la
+# période, par année de naissance.
+versions:
+- id: avant_2022
+  statut: lue
+  textes:
+  - id: LEGIARTI000044400221
+    article: ordonnance n° 2002-411, article 7-1
+    en_vigueur: 2022-01-01
+    citation: >-
+      « Conformément au IV de l'article 7 de l'ordonnance n° 2021-1553 du 1er décembre 2021,
+      ces dispositions s'appliquent aux pensions de retraite prenant effet à compter du 1er
+      janvier 2022. »
+    lu_le: 2026-12-26
+  bornes:
+    liquidation.date_effet: [null, 2022-01-01]
+  contenu:
+    droit: aucun trimestre attribué
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: aucun droit avant 2022
+- id: part_des_trimestres_manquants_depuis_2022
+  statut: lue
+  textes:
+  - id: LEGIARTI000044400221
+    article: ordonnance n° 2002-411, article 7-1, créé par l'ordonnance n° 2021-1553, article 6
+    en_vigueur: 2022-01-01
+    citation: >-
+      « tout assuré qui n'est pas en mesure de justifier de l'ensemble des activités
+      salariées exercées entre le 1er janvier 1987 et le 31 décembre 2002 peut bénéficier,
+      sous réserve que ces activités n'aient pas donné lieu à validation à un autre titre
+      [...], d'un nombre de trimestres d'assurance supplémentaires, à condition : 1° De
+      justifier de l'exercice effectif d'une activité salariée, pendant une durée minimale
+      définie par décret, au cours de cette période ; 2° D'avoir validé dans le régime au
+      titre d'une activité salariée, entre le 1er janvier 2003 et la date de liquidation,
+      une durée minimale d'assurance, définie par décret »
+    lu_le: 2026-12-26
+  - id: LEGIARTI000044808996
+    article: décret n° 2003-589, article 8-1, créé par le décret n° 2021-1955
+    en_vigueur: 2022-01-01
+    citation: >-
+      « les assurés nés avant le 1er janvier 1987 et justifiant, d'une part, entre le 1er
+      janvier 1987 et le 31 décembre 2002, de l'exercice d'une activité salariée donnant
+      lieu à la validation d'au moins quatre trimestres, et d'autre part, entre le 1er
+      janvier 2003 et la date de liquidation de leur pension, d'une durée d'assurance
+      calculée en application des articles 7 et 8 de l'ordonnance du 27 mars 2002 susvisée
+      égale ou supérieure à un pourcentage de la durée d'assurance maximale pouvant être
+      cotisée sur la période bénéficient d'une majoration de leur durée d'assurance totale »
+      (I) ; « Ce nombre de trimestres est minoré du nombre de trimestres validés à un autre
+      titre dans le régime de retraite de Mayotte ou un autre régime de base obligatoire »
+      (II) ; « La majoration prévue au I, arrondie au trimestre inférieur ne peut avoir pour
+      effet : [...] 2° De porter la durée d'assurance totale de l'assuré au-delà de la durée
+      requise pour le bénéfice d'une pension à taux plein prévue à l'article 9 » (III)
+    lu_le: 2026-12-26
+  - id: LEGIARTI000042683436
+    article: >-
+      ordonnance n° 2002-411, article 8 : la maladie, la maternité, l'invalidité, l'accident
+      du travail et le chômage indemnisé comptent dans la durée d'assurance
+    en_vigueur: 2020-12-16
+    lu_le: 2026-12-26
+  - id: LEGIARTI000054468935
+    article: >-
+      ordonnance n° 2002-411, article 8, qui ajoute à ces périodes le « congé supplémentaire
+      de naissance »
+    en_vigueur: 2026-07-24
+    lu_le: 2026-12-26
+  - id: LEGIARTI000026514439
+    article: >-
+      décret n° 2003-589, article 13 : la pension « est réduite au prorata » de la durée
+      dans le régime, que ces trimestres augmentent
+    en_vigueur: 2012-10-21
+    lu_le: 2026-12-26
+  - reference: >-
+      rapport au Président de la République sur l'ordonnance n° 2021-1553 (JORF du 2 décembre
+      2021, JORFARTI000044394806)
+    citation: >-
+      « Cette mesure est justifiée par la disparition des archives de la Caisse de sécurité
+      sociale de Mayotte dans un incendie en 1993 et par le faible nombre de trimestres validés
+      sur cette période » ; elle attribue les trimestres « aux assurés concernés, sous réserve
+      qu'ils aient validé une durée minimale d'assurance entre 2003 et la liquidation de leur
+      pension »
+    lu_le: 2026-12-26
+  nee_de: LEGIARTI000044808996
+  bornes:
+    liquidation.date_effet: [2022-01-01, 2028-01-01]
+  contenu:
+    droit: >-
+      les trimestres retenus, 64 pour les nés avant 1972, quatre de moins par année de
+      naissance ensuite, moins ceux qui sont déjà validés de 1987 à 2002 ; de ce reste, 60 %
+      quand la durée validée depuis 2003 atteint 80 % de la durée maximale, puis 50, 40, 30,
+      20, 10 et 5 % à 70, 60, 50, 40, 30 et 20 %, au trimestre inférieur
+    limites: >-
+      ni au-delà des trimestres civils de 1987 à 2002, ni au-delà de la durée du taux plein
+      (III)
+    lecture_retenue: >-
+      les trimestres vont d'office à qui remplit les conditions du décret, sans demander si des
+      emplois d'avant 2003 manquent à son relevé. L'ordonnance vise l'assuré « qui n'est pas en
+      mesure de justifier de l'ensemble des activités salariées » ; mais le décret, sa notice et
+      le rapport au Président n'écrivent que les deux durées, la mesure répond aussi au « faible
+      nombre de trimestres validés », et le ministre a parlé en passant de « la validation
+      d'office d'un certain nombre de trimestres entre 1997 et 2002 », sans doute pour 1987
+      (question au Gouvernement n° 521). La durée depuis 2003 compte la maladie et le chômage
+      indemnisé, comme le décret l'écrit, quand l'ordonnance la veut « au titre d'une activité
+      salariée ». La caisse n'a rien publié de sa pratique : lectures retenues le 26 décembre
+      2026, questions posées à la caisse de Mayotte (lettre à la CSSM, questions-aux-caisses.md
+      des fichiers du projet)
+    parametres:
+      existe: true
+      regime: cssm_mayotte
+      statuts: [salarie_mayotte]
+      periode: [1987, 2002]
+      nes_avant: 1987
+      trimestres_de_salariat: 4
+      parts:
+      - {des: 80, part: 60}
+      - {des: 70, part: 50}
+      - {des: 60, part: 40}
+      - {des: 50, part: 30}
+      - {des: 40, part: 20}
+      - {des: 30, part: 10}
+      - {des: 20, part: 5}
+      trimestres_retenus: {avant_1972: 64, "1972": 60, "1973": 56, "1974": 52, "1975": 48,
+        "1976": 44, "1977": 40, "1978": 36, "1979": 32, "1980": 28, "1981": 24, "1982": 20,
+        "1983": 16, "1984": 12, "1985": 8, "1986": 4}
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les circulaires et les exemples de la Cnav (legislation.lassuranceretraite.fr), le site de
+    la caisse de Mayotte, l'étude d'impact et les débats de 2023 : aucun cas chiffré
+- id: code_de_la_securite_sociale_2028
+  statut: supposee
+  hypothese: >-
+    le décret que L. 753-7-2 du code de la sécurité sociale attend garde les nombres de
+    l'article 8-1 du décret n° 2003-589 ; la durée du taux plein est celle que la fiche de
+    régime prolonge après 2027
+  fiabilite: moyenne
+  textes_cherches: >-
+    cherché le 26 décembre 2026 dans l'index LEGI et le JORF de la DILA, à jour au 20 décembre
+    2026 : aucun décret d'application de l'ordonnance n° 2026-647 sur ces trimestres
+  textes:
+  - id: LEGIARTI000054467037
+    article: CSS, article L. 753-7-2, créé par l'ordonnance n° 2026-647
+    en_vigueur: 2028-01-01
+    citation: >-
+      « 1° [...] tout assuré qui n'est pas en mesure de justifier de l'ensemble des activités
+      salariées exercées à Mayotte entre le 1er janvier 1987 et le 31 décembre 2002 peut
+      bénéficier [...] d'un nombre de trimestres d'assurance supplémentaires » ; « 2° Le
+      nombre total de trimestres supplémentaires [...] ne peut être supérieur à un
+      pourcentage, défini par décret »
+    lu_le: 2026-12-26
+  bornes:
+    liquidation.date_effet: [2028-01-01, null]
+  contenu:
+    droit: comme depuis 2022
+    parametres:
+      existe: true
+      regime: cssm_mayotte
+      statuts: [salarie_mayotte]
+      periode: [1987, 2002]
+      nes_avant: 1987
+      trimestres_de_salariat: 4
+      parts:
+      - {des: 80, part: 60}
+      - {des: 70, part: 50}
+      - {des: 60, part: 40}
+      - {des: 50, part: 30}
+      - {des: 40, part: 20}
+      - {des: 30, part: 10}
+      - {des: 20, part: 5}
+      trimestres_retenus: {avant_1972: 64, "1972": 60, "1973": 56, "1974": 52, "1975": 48,
+        "1976": 44, "1977": 40, "1978": 36, "1979": 32, "1980": 28, "1981": 24, "1982": 20,
+        "1983": 16, "1984": 12, "1985": 8, "1986": 4}
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: le décret d'application n'est pas pris
+approximations:
+- version: [part_des_trimestres_manquants_depuis_2022, code_de_la_securite_sociale_2028]
+  ecart: >-
+    Les trimestres d'avant 2003 que la carrière saisie déclare sont tenus pour validés par la
+    caisse : l'assuré dont l'incendie a effacé des années en a déclaré plus que son relevé
+    n'en porte, et le modèle lui en attribue moins que la caisse, sur une durée plus longue.
+  effet: non mesuré
+- version: [part_des_trimestres_manquants_depuis_2022, code_de_la_securite_sociale_2028]
+  ecart: >-
+    L'attribution d'office (lecture_retenue) va aussi à qui n'a rien perdu dans l'incendie :
+    un premier emploi en 2002 suffit.
+  effet: >-
+    si la caisse exige des emplois introuvables, ces trimestres sont de trop : trente-six pour
+    qui est né en 1963, salarié depuis 2002 et parti à soixante-deux ans
+- version: [part_des_trimestres_manquants_depuis_2022, code_de_la_securite_sociale_2028]
+  ecart: >-
+    Le congé supplémentaire de naissance, que l'article 8 compte depuis juillet 2026, n'entre
+    pas dans la durée depuis 2003.
+  effet: >-
+    un trimestre au plus par enfant, pour qui est né avant 1987 et en a un depuis 2026
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-01
+  lectures:
+  - type: jorf
+    reference: >-
+      décret n° 2021-1955 du 31 décembre 2021 « relatif à la validation rétroactive de
+      trimestres en faveur des assurés affiliés au régime d'assurance vieillesse applicable à
+      Mayotte » (JORFTEXT000044806976), sa notice et ses articles 1er et 4
+    date: 2022-01-01
+  - type: autre
+    reference: >-
+      Assemblée nationale, question au Gouvernement n° 521, réponse du 1er février 2023 ;
+      amendement n° 20560 du Gouvernement au projet de loi de financement rectificative de la
+      sécurité sociale pour 2023 : « une mesure de validation rétroactive gratuite de périodes
+      d'assurances »
+    date: 2023-02-01
+  a_relire:
+  - >-
+    La lecture d'office et la durée depuis 2003 (lecture_retenue), à la réponse de la caisse
+    de Mayotte.
+  - >-
+    Le décret d'application de L. 753-7-2, attendu avant 2028.
+code:
+  javascript: >-
+    moteur/js/droit/compter.js : trimestresDeMayotteDAvant2003
+  parametres: >-
+    contenu.parametres de chaque version : existe, regime, statuts, periode, nes_avant,
+    trimestres_de_salariat, parts, trimestres_retenus, fiabilite
+  tests: [tests/test_mayotte_trimestres_1987_2002.py]
+  moteur: >-
+    les trimestres s'attribuent après ceux des enfants, dans les trimestres libres, de 2002 en
+    remontant ; ils comptent à l'assurance de la caisse, jamais parmi les trimestres cotisés.
+effet: >-
+  Les salariés de Mayotte nés avant 1987 et partis depuis 2022 : né en 1963, salarié depuis
+  1993, parti à soixante-deux ans en 2025, quatorze trimestres de plus.

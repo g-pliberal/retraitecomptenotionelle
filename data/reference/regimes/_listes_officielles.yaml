@@ -368,9 +368,8 @@ listes:
     titre: "Arrêté du 17 novembre 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, articles 29 et 46 : les fonds qu'elle gère"
     source: JORFARTI000001477449
     note: >-
-      L'article 46 est JORFARTI000001281391. La carte des mandats de février
-      2026, que la Caisse des dépôts publie, reprend les mêmes régimes ; son
-      site, fermé du 25 au 27 décembre 2026, reste à relire ligne à ligne.
+      L'article 46 est JORFARTI000001281391. Ce que la Caisse des dépôts gère
+      encore est à la liste suivante, qu'elle publie elle-même.
     lignes:
       - {nom: "CNRACL", regimes: [cnracl]}
       - {nom: "FIPHFP", hors: "l'insertion des personnes handicapées, sans retraite"}
@@ -421,6 +420,43 @@ listes:
       - {nom: "Retraite supplémentaire du Conseil supérieur de la pêche", hors: "la retraite supplémentaire d'un employeur, au-dessus du régime général et de l'Ircantec"}
       - {nom: "Conseillers généraux des Bouches-du-Rhône, de Lot-et-Garonne, de la Creuse et du Gard", regimes: [elus_locaux_avant_1992], ensemble: "un régime par collectivité, dont aucune ne publie les comptes"}
       - {nom: "Allocations viagères des débitants de tabac", regimes: [gerants_debits_tabac]}
+
+  - code: caisse_des_depots_2025
+    titre: "Notice d'information de la Caisse des dépôts, octobre 2025, partie 11 : les fonds et régimes du traitement « Gérer les retraites »"
+    source: https://www.caissedesdepots.fr/sites/cdc.fr/files/2025-10/Notice-d-information-Gestion-des-retraites.pdf
+    note: >-
+      Chaque ligne y a son fondement, un décret ou une convention de gestion.
+      Trois fonds que l'arrêté de 2006 nommait n'y sont plus : les pensions des
+      chemins de fer de l'Hérault, celles des cantonniers de l'Isère, et
+      l'Imprimerie nationale, éteinte en 2013. Les fonds d'une seconde liste,
+      « Liquider les droits à invalidité et à compensation du handicap », ne
+      versent aucune retraite.
+    lignes:
+      - {nom: "Ircantec", regimes: [ircantec]}
+      - {nom: "Retraite des mines", regimes: [mines]}
+      - {nom: "Régime du personnel statutaire de la CANSSM", regimes: [canssm_personnel]}
+      - {nom: "Régime d'allocations viagères des gérants de débit de tabac", regimes: [gerants_debits_tabac]}
+      - {nom: "Régimes de retraite des conseillers généraux du Lot-et-Garonne, des Bouches-du-Rhône, de la Creuse, du Gard et de la Haute-Savoie", regimes: [elus_locaux_avant_1992], ensemble: "un régime par collectivité, dont aucune ne publie les comptes"}
+      - {nom: "Caisse de retraite du personnel sédentaire des sociétés du groupe de la Compagnie générale maritime et financière", regimes: [crcgmf]}
+      - {nom: "Régime de retraite supplémentaire des agents non titulaires de l'ancien Conseil supérieur de la pêche", hors: "la retraite supplémentaire d'un employeur, au-dessus du régime général et de l'Ircantec"}
+      - {nom: "CNRACL", regimes: [cnracl]}
+      - {nom: "Retraite additionnelle de la fonction publique", regimes: [rafp]}
+      - {nom: "FSPOEIE", regimes: [fspoeie]}
+      - {nom: "Caisse de retraite des chemins de fer franco-éthiopiens", regimes: [chemin_fer_franco_ethiopien]}
+      - {nom: "Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne", regimes: [atc_icna]}
+      - {nom: "Caisse de retraite des régies ferroviaires d'outre-mer", regimes: [regies_ferroviaires_outre_mer]}
+      - {nom: "Caisse de retraite du personnel du département du Haut-Rhin", regimes: [prefecture_haut_rhin]}
+      - {nom: "Complément de pension de la Compagnie générale des eaux", hors: "la compensation, au-dessus de la CNRACL, de bonifications perdues"}
+      - {nom: "Complément de pension de la Société des eaux de Versailles et de Saint-Cloud", hors: "la compensation, au-dessus de la CNRACL, de bonifications perdues"}
+      - {nom: "Complément de pension de la SUDAC", regimes: [sudac]}
+      - {nom: "Fonds de la mairie de Fort-de-France", hors: "une incitation au départ, fermée fin 2023"}
+      - {nom: "Allocation temporaire d'invalidité des agents des collectivités locales", hors: "une allocation d'invalidité, sans retraite"}
+      - {nom: "Régime d'indemnisation des sapeurs-pompiers volontaires", hors: "l'indemnisation de leurs accidents en service"}
+      - {nom: "Rentes d'accidents du travail des ouvriers civils des établissements militaires", hors: "des rentes d'accident du travail, sans retraite"}
+      - {nom: "Fonds pour l'emploi hospitalier", hors: "une aide au temps partiel des hospitaliers"}
+      - {nom: "Remboursement du congé de paternité", hors: "un remboursement aux employeurs, sans pension"}
+      - {nom: "Compensation du supplément familial de traitement, agents à temps complet", hors: "une compensation entre employeurs, sans pension"}
+      - {nom: "Compensation du supplément familial de traitement, agents à temps non complet", hors: "une compensation entre employeurs, sans pension"}
 
   - code: coordination_polynesie
     titre: "Décret n° 94-1146 du 26 décembre 1994, article 2 : les régimes de Polynésie française que la métropole coordonne avec les siens"

@@ -64,7 +64,7 @@ entreprise ou d'un métier.
 | Caisse nationale des retraites pour la vieillesse (CNRV) | base, privé | 1850-1949 | ⊘ hors champ | — | Une caisse de capitalisation à adhésion facultative, antérieure à 1930 pour l'essentiel de son activité : ses rentes s'achetaient par versements et ne relèvent pas des comptes notionnels, et les régimes obligatoires qui y constituaient des rentes — les régimes d'agents publics que la loi du 30 mars 1944 et les textes de 1942 et 1944 nomment — relèvent des successeurs que l'inventaire décrit (Ircantec, après l'IPACTE et l'IGRANTE, et fonction publique). |
 | Retraites ouvrières et paysannes | base, privé | 1911-1930 | ⊘ hors champ | — | Régime en capitalisation, antérieur à 1930, l'année où le modèle commence : aucun assuré vivant n'y a cotisé, et le texte n'est pas dans le dump de la DILA, qui commence en 1947. |
 | Assurances sociales (assurance vieillesse) (`assurances_sociales`) | base, privé | 1930-1945 | ✅ modélisé | `salarie_prive_non_cadre`, `agent_cci_paris`, `salarie_prive_cadre`, `salarie_agricole`, `salarie_prive_cadre_entreprise_recente`, `salarie_prive_non_cadre_entreprise_recente`, `salarie_prive_non_cadre_generalise_en_1973`, `salarie_regime_professionnel_integre` |  |
-| Régime local d'assurance invalidité-vieillesse d'Alsace-Moselle | base, privé | 1919-1946 | ⊘ hors champ | — | Législation allemande de 1889 et 1911 maintenue après 1918, fondue dans le régime général en 1946 : les droits acquis sous ce régime sont liquidés par le régime général selon les décrets de 1974 à 1977. Aucun assuré vivant n'y a cotisé assez longtemps pour que ses règles pèsent. |
+| Régime local d'assurance invalidité-vieillesse d'Alsace-Moselle | base, privé | depuis 1919, fermé en 1946 | ⊘ hors champ | — | Législation allemande de 1889 et 1911 maintenue après 1918, mise en extinction au 1er juillet 1946 (ordonnance n° 45-2250). Le code de la sécurité sociale en garde les règles (L. 357-1 à L. 357-21, D. 357-1 à D. 357-22) : « seuls les assurés qui ont, avant le 1er juillet 1946, cotisé à cet ex-régime local ont la faculté d'opter pour la liquidation de leurs droits à retraite » à ces règles (réponse à la question écrite n° 45703, JO du 31 mars 1997). Les plus jeunes ont plus de quatre-vingt-dix ans : le modèle leur calcule la pension du régime général, sans l'option. |
 | Allocation aux vieux travailleurs salariés (`avts`) | base, privé | 1941-1945 | ✅ modélisé | — |  |
 | Régime général de la Sécurité sociale (Cnav) (`regime_general`) | base, privé | depuis 1945 | ✅ modélisé | `salarie_prive_non_cadre`, `agent_cci_roubaix`, `agent_cci_paris`, `agent_compagnie_generale_eaux`, `salarie_prive_cadre`, `assure_volontaire_expatrie`, `contractuel_public`, `contractuel_public_non_cadre`, `artisan`, `commercant`, `conjoint_collaborateur_artisan`, `conjoint_collaborateur_commercant`, `artiste_auteur`, `ecrivain`, `personnel_navigant`, `agent_sncf`, `agent_ratp`, `agent_ieg`, `mineur`, `clerc_de_notaire`, `agent_banque_de_france`, `agent_seita`, `agent_port_strasbourg`, `agent_statutaire_canssm`, `agent_chemins_fer_secondaires`, `agent_chemins_fer_secondaires_actif`, `salarie_prive_cadre_entreprise_recente`, `salarie_prive_non_cadre_entreprise_recente`, `salarie_prive_non_cadre_generalise_en_1973`, `maitre_enseignement_prive`, `maitre_enseignement_prive_instituteur`, `elu_local`, `elu_local_affilie_en_1992`, `elu_local_ayant_cesse_son_activite`, `auteur_dramatique`, `auteur_lyrique`, `gerant_debit_tabac`, `micro_entrepreneur`, `membre_cese`, `salarie_regime_professionnel_integre`, `liberal_non_reglemente` |  |
 | Régime des salariés agricoles (MSA) (`msa_salaries`) | agricole | depuis 1930 | ✅ modélisé | `salarie_agricole` |  |
@@ -134,7 +134,7 @@ entreprise ou d'un métier.
 | Régime de retraite du personnel de la préfecture du Haut-Rhin | fonction publique | depuis 1924 | ⊘ hors champ | — | Une caisse à son dernier pensionné : il n'y a plus de carrière à simuler, et son règlement de 1924 n'est pas dans l'index. |
 | Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle (`cultes_alsace_moselle`) | fonction publique | depuis 1909 | ◐ partiel | `ministre_culte_concordataire` | Le statut `ministre_culte_concordataire` route le ministre du culte concordataire au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`) : dix années de services, puis 20/60 du traitement, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont le traitement saisi tient lieu, et la réversion aux veuves et orphelins des ministres protestants et israélites (fiche `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit. |
 | Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) | fonction publique | depuis 1997 | ◷ servie à côté de la pension | — | L'allocation est servie depuis le 4 décembre 2026 au statut `icna` (`moteur/js/droit/temporaire.js`), d'après la fiche `atc_icna_allocation`, version par version à la date de radiation et ligne par ligne au mois de perception, sur l'indemnité spéciale de qualification d'un premier contrôleur (`indemnite_speciale_qualification_icna`, mois par mois de 1998 à 2026). Reste le complément individuel temporaire de 2016 (fiche `atc_icna_complement_individuel`, sa formule lue au fac-similé), que le moteur ne sert pas. |
-| Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux | fonction publique | depuis 1896 | ⊘ hors champ | — | Des rentes viagères constituées avant la sécurité sociale pour des agents des Ponts et Chaussées et de services départementaux, dont il ne reste que des pensions résiduelles, gérées en fonds spéciaux par la Caisse des dépôts : plus de carrière à simuler. L'index n'a des textes de 1896 et 1950 que les titres. |
+| Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux | fonction publique | 1896-2025 | ⊘ hors champ | — | Éteint au plus tard en 2025. Des rentes viagères constituées avant la sécurité sociale pour des agents des Ponts et Chaussées et de services départementaux : la Caisse des dépôts en gérait les derniers fonds en 2006 et ne les nomme plus dans sa liste d'octobre 2025. Aucun assuré vivant n'y a de carrière à simuler, et l'index n'a des textes de 1896 et 1950 que les titres. |
 | Régimes de retraite par rente des élus locaux constitués avant 1992 | spécial | — | ⊘ hors champ | — | Des régimes supplémentaires par rente, propres à chaque collectivité, fermés en 1992 et dont les droits sont figés au 30 mars 1992 : ils s'ajoutent à l'Ircantec, que les statuts des élus locaux routent depuis 1973 ou 1992, et à la retraite par rente que la loi de 1992 a ouverte (FONPEL, CAREL), facultative. Aucun règlement n'est publié. |
 | Régime de retraite des anciens membres de l'Assemblée de l'Union française | spécial | — | ⊘ hors champ | — | Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y acquérir de droit depuis, et les survivants éventuels, majeurs en 1958, ont plus de quatre-vingt-cinq ans. Le régime suivait celui des députés, que la ligne des assemblées parlementaires décrit. |
 
@@ -231,7 +231,7 @@ entreprise ou d'un métier.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**68 gestionnaires** gèrent les 107 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 19 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**69 gestionnaires** gèrent les 107 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 18 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
@@ -244,6 +244,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse de prévoyance sociale de la Polynésie française (CPS) | — | Régime de retraite des travailleurs salariés de Polynésie française (CPS) ; Régime de retraite des travailleurs salariés de Polynésie française, tranche B (CPS) ; Régime de retraite des non-salariés du milieu rural de Polynésie française (RPSMR) |
 | CAFAT, la caisse de sécurité sociale de la Nouvelle-Calédonie | — | Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT) |
 | Caisse des prestations sociales de Wallis-et-Futuna | — | Retraite des salariés de Wallis-et-Futuna |
+| L'institution d'assurance invalidité-vieillesse d'Alsace-Lorraine, à Strasbourg (Landesversicherungsanstalt) | — | Régime local d'assurance invalidité-vieillesse d'Alsace-Moselle |
 | Fédération Agirc-Arrco | — | Retraite complémentaire obligatoire des cultes (Arrco, puis Agirc-Arrco) ; Caisse de retraite complémentaire des ouvriers mineurs (CARCOM) ; Retraite complémentaire Agirc-Arrco |
 | Les institutions des régimes professionnels de salariés, des banques, des assurances, de la sécurité sociale, des caisses d'épargne, des CCI ou des VRP | — | Régimes professionnels de salariés intégrés à l'Agirc-Arrco |
 | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | Caisse des dépôts et consignations | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) ; Affiliation des élus locaux à l'Ircantec ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec |
@@ -256,7 +257,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Organisme de retraite et de prévoyance des employés des sociétés de courses (ORPESC) | — | Allocations de retraite supplémentaire des employés des sociétés de courses (ORPESC) |
 | Les caisses de retraite des entreprises, et les assureurs qui paient pour elles | — | Anciennes caisses de retraite d'entreprise (institutions de retraite supplémentaire) |
 | L'État | — | Pensions civiles et militaires de retraite (Service des retraites de l'État) ; Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle ; Régime de retraite des régies ferroviaires d'outre-mer (CRRFOM) |
-| Caisse des dépôts et consignations | — | Régime de retraite du personnel de la préfecture du Haut-Rhin ; Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) ; Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux ; Régimes de retraite par rente des élus locaux constitués avant 1992 ; Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) ; Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») ; Pension statutaire et complément de pension des anciens agents de la SUDAC |
+| Caisse des dépôts et consignations | — | Régime de retraite du personnel de la préfecture du Haut-Rhin ; Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) ; Régimes de retraite par rente des élus locaux constitués avant 1992 ; Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) ; Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires ») ; Pension statutaire et complément de pension des anciens agents de la SUDAC |
 | Caisse nationale de retraites des agents des collectivités locales (CNRACL) | Caisse des dépôts et consignations | Régime des fonctionnaires territoriaux et hospitaliers (CNRACL) |
 | Fonds spécial des pensions des ouvriers des établissements industriels de l'État (FSPOEIE) | Caisse des dépôts et consignations | Régime de retraite des ouvriers de l'État (FSPOEIE) |
 | Établissement de retraite additionnelle de la fonction publique (ERAFP) | Caisse des dépôts et consignations | Retraite additionnelle de la fonction publique |
@@ -313,7 +314,6 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse nationale des retraites pour la vieillesse (CNRV) | Caisse des dépôts et consignations | Caisse nationale des retraites pour la vieillesse (CNRV) |
 | Les caisses des retraites ouvrières et paysannes : la Caisse nationale des retraites pour la vieillesse et les caisses agréées | — | Retraites ouvrières et paysannes |
 | Les caisses d'assurances sociales, départementales ou d'affinité | — | Assurances sociales (assurance vieillesse) |
-| L'institution d'assurance invalidité-vieillesse d'Alsace-Lorraine, à Strasbourg (Landesversicherungsanstalt) | — | Régime local d'assurance invalidité-vieillesse d'Alsace-Moselle |
 | Association générale des institutions de retraite des cadres (Agirc) | — | Retraite complémentaire des cadres (Agirc) ; Agirc, barème des entreprises créées après 1981 |
 | Association des régimes de retraite complémentaire des salariés (Arrco) | — | Retraite complémentaire des salariés (Arrco) ; Arrco, tranche 2 des non-cadres ; Arrco, tranche 2 des entreprises créées après 1997 |
 | Union nationale des institutions de retraite des salariés (UNIRS) | — | Retraite complémentaire des salariés non cadres (UNIRS) |
@@ -563,8 +563,8 @@ La Réunion (décret n° 55-1302), et en Algérie les notaires, avoués et huiss
 employés des mines (CARCIEMA, décret n° 62-715, supprimée par le décret
 n° 68-121).
 
-**Un doute** : la fiche `cantonniers_etat` tient ces fonds pour en service. La
-page de la Caisse des dépôts qui le dirait était fermée ce jour-là.
+**Un doute, levé le lendemain** : la fiche `cantonniers_etat` tenait ces fonds pour
+en service. La Caisse des dépôts ne les gère plus (treizième passe, plus bas).
 
 `tests/test_listes_officielles.py` tient désormais ce contrôle : une ligne qui
 n'a ni régime ni raison, deux lignes qui partagent une fiche sans raison écrite,
@@ -1084,6 +1084,60 @@ le troisième étage, que quatre régimes imposent.
 **Ce qu'elle oublie.** Vingt-neuf de nos soixante-sept régimes en cours, dont ceux d'outre-mer,
 les cinq des soignants conventionnés, et les complémentaires des artistes-auteurs, des avocats
 et du personnel navigant.
+
+## Ce qu'une treizième passe a trouvé : les deux analyses de Claude
+
+Le propriétaire a donné, le 26 décembre 2026, deux listes des régimes faites par Claude.
+Chaque nom y a été cherché dans les fiches : tous y avaient la leur, ou la raison de ne pas
+en avoir. Mais, en relisant les textes de chaque régime, on a trouvé deux règles fausses, un
+régime dit éteint qui paie encore, et un autre dit en cours qui ne paie plus.
+
+**En Nouvelle-Calédonie et à Saint-Pierre-et-Miquelon, la complémentaire suit la caisse
+locale.** Qui a la pension de cette caisse sans abattement prend l'Agirc-Arrco sans abattement
+non plus, si la moitié au moins de son activité s'est faite sur place : depuis 2007 en
+Nouvelle-Calédonie, depuis octobre 2012 dans l'archipel
+([circulaire Agirc-Arrco 2020-02-DRJ, fiche 3, I.1.3.4](https://www.gisti.org/IMG/pdf/2020-02-drj_regime_agirc-arrco_reglementation_applicable_aux_individus.pdf)).
+Le modèle lui retirait jusqu'à 22 % à soixante-deux ans. Règle :
+`agirc_arrco_taux_plein_outre_mer`.
+
+**À Mayotte, une part des trimestres d'avant 2003 est attribuée.** Un incendie a détruit en
+1993 les archives de la caisse. Depuis 2022, qui a travaillé à Mayotte avant 2003, et cotisé
+assez depuis, reçoit de 5 à 60 % des trimestres qui lui manquent de 1987 à 2002 (décret
+n° 2003-589, article 8-1, `LEGIARTI000044808996`). Le modèle n'en donnait aucun. Règle :
+`mayotte_trimestres_1987_2002`.
+
+**L'ancien régime local d'Alsace-Moselle paie encore** (`regime_local_alsace_moselle`).
+L'inventaire le disait fondu dans le régime général en 1946. Le code de la sécurité sociale en
+garde les règles (L. 357-1, `LEGIARTI000006742686`) : qui y a cotisé avant le 1er juillet 1946
+peut encore choisir la pension qu'elles donnent (réponse à la question écrite n° 45703, Journal
+officiel du 31 mars 1997). Il a maintenant sa fiche, comme une part du régime général, qui
+paie ces pensions.
+
+**Le régime des cantonniers de l'État est éteint** (`cantonniers_etat`). En 2006, la Caisse des
+dépôts gérait encore les pensions des chemins de fer de l'Hérault et des cantonniers de l'Isère.
+Sa [liste d'octobre 2025, partie 11](https://www.caissedesdepots.fr/sites/cdc.fr/files/2025-10/Notice-d-information-Gestion-des-retraites.pdf),
+qui va jusqu'aux fonds de quelques pensionnés, ne les nomme plus. Les vingt-cinq lignes de cette
+liste sont maintenant confrontées aux fiches.
+
+**Ce que les deux analyses disent de faux, ou de dépassé.** La première compte le port de
+Strasbourg parmi les régimes ouverts ; la seconde hésite, pour la fin de ses recrutements,
+entre 2005 et 2015 : c'est le 1er janvier 2015. La seconde rend l'Agirc-Arrco obligatoire à
+Saint-Pierre-et-Miquelon en 1995 : c'est le 1er janvier 1988 (arrêté du 21 juin 1988,
+`JORFTEXT000000498739`). Elle fait payer encore la complémentaire des entrepreneurs du bâtiment,
+dont les points sont ceux des indépendants depuis 2023, et ne sait pas si le personnel de la
+caisse des mines entre encore à son régime, fermé depuis le 1er mai 2005 (ordonnance
+n° 2005-389, article 4). Les deux rangent parmi les régimes le fonds de la mairie de
+Fort-de-France, qui n'en est pas un ; la seconde y ajoute les compléments de la Compagnie
+générale des eaux et de la SEVESC, et l'assurance vieillesse, volontaire, des indépendants
+polynésiens. Pour l'Imprimerie nationale, la première ne sait pas si elle paie encore, la
+seconde la range à l'État : elle avait sa caisse, éteinte en 2013.
+
+**Ce qu'elles oublient.** La première, neuf de nos soixante-sept régimes en cours : les quatre
+retraites supplémentaires obligatoires (`kerialis`, `carco`, `cpcea_retraite_supplementaire`,
+`ccpma_retraite_supplementaire`), les notaires d'Alsace-Moselle, les Journaux officiels, les
+pilotes maritimes, le personnel de la caisse des mines et les élus du Pacifique. La seconde,
+trois : les notaires d'Alsace-Moselle, les Journaux officiels et les pilotes maritimes ; elle
+dit n'avoir pas pu vérifier les élus du Pacifique.
 
 ## Ce qui a été cherché sans être trouvé
 

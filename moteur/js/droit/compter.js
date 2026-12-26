@@ -22,6 +22,7 @@ import {
 import * as coordonner from "./coordonner.js";
 import { compterLesPeriodes, familleDesRegimes } from "./etranger.js";
 import * as limiteAge from "./limite_age.js";
+import { dureeRequise } from "./ouvrir.js";
 
 /**
  * La version du schéma de l'étape : la deuxième compte les trimestres des
@@ -839,11 +840,21 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     : [];
   trimestres += emplois.reduce((somme, emploi) => somme + enTrimestres(emploi.duree), 0);
   ecartAuJourSpecial += fractionsDesEmplois(emplois, decompteSpecial);
+  // Les trimestres que Mayotte attribue pour 1987 à 2002 viennent en dernier :
+  // ils ne portent pas la durée au-delà de celle du taux plein.
+  const mahorais = avantagesNonContributifs
+    ? trimestresDeMayotteDAvant2003(moteur, carriere, assimilees, trimestres) : [];
+  for (const { regime, annee, trimestres: nombre } of mahorais) {
+    crediterTrimestres("assurance", regime, annee, nombre);
+    plafondsAssimilees.set(annee, 4);
+    trimestresParRegime.set(regime, trimestresParRegime.get(regime) + nombre);
+    trimestres += nombre;
+  }
   return new Durees({
     carriere, parAnnee, horsAnnee, enfants: majorationEnfants, trimestres,
     trimestresParRegime, bonificationsParRegime, etranger, emplois,
     decompte, jours: decompte !== null ? jours : { assurance: new Map(), services: new Map() },
-    ecartAuJour, assimilees, plafondsAssimilees,
+    ecartAuJour, assimilees: [...assimilees, ...mahorais], plafondsAssimilees,
     decompteSpecial,
     joursSpecial: decompteSpecial !== null ? joursSpecial
       : { assurance: new Map(), services: new Map() },
@@ -1003,6 +1014,71 @@ export function trimestresAssimiles(moteur, carriere, assurance) {
   return [...trimestresDeLApprentissage(moteur, carriere, assurance, effet),
     ...trimestresDesPeriodes(moteur, carriere, effet)]
     .filter((a) => a.trimestres > 0 && !carriere.anneesDeclarees.has(a.annee));
+}
+
+/** La fiche des trimestres que Mayotte attribue pour 1987 à 2002. */
+export const FICHE_DES_TRIMESTRES_DE_MAYOTTE = "mayotte_trimestres_1987_2002";
+
+/**
+ * LES TRIMESTRES SUPPLÉMENTAIRES DE MAYOTTE (ordonnance n° 2002-411, article
+ * 7-1 ; décret n° 2003-589, article 8-1) : l'incendie de 1993 a détruit les
+ * archives de la caisse, et les pensions prenant effet depuis 2022 reçoivent,
+ * pour 1987 à 2002, une part des trimestres que l'âge de l'assuré permettait et
+ * que rien ne valide — ni emploi, ni période de `assimilees` —, d'autant plus
+ * forte que sa durée de salariat depuis 2003 est complète. Ils ne portent pas la
+ * durée totale, `duree`, au-delà de celle du taux plein. Rendus année par année,
+ * de la plus récente à la plus ancienne, dans les trimestres libres.
+ */
+export function trimestresDeMayotteDAvant2003(moteur, carriere, assimilees, duree) {
+  const effet = dateDEffet(carriere);
+  const version = effet === null ? null
+    : moteur.fichesDatees.version(FICHE_DES_TRIMESTRES_DE_MAYOTTE, effet);
+  if (version === null || !version.parametres.existe) {
+    return [];
+  }
+  const regle = version.parametres;
+  const [debut, fin] = regle.periode;
+  const depart = carriere.anneeLiquidation;
+  const duSalarie = carriere.lignes.filter(
+    ({ affiliation, annee }) => regle.statuts.includes(affiliation) && annee <= depart);
+  // Avant 2003, l'« exercice d'une activité salariée » : ni la maladie, ni le
+  // chômage. Depuis, une « durée d'assurance », qui les compte.
+  const travailles = carriere.trimestresCumules(duSalarie.filter(
+    ({ annee, type_periode: nature }) => annee >= debut && annee <= fin
+      && (nature ?? "emploi") === "emploi"));
+  if (carriere.annee_naissance >= regle.nes_avant
+      || travailles < regle.trimestres_de_salariat) {
+    return [];
+  }
+  const maximum = 4 * (depart - fin - 1) + plafondDeLAnnee(carriere, depart);
+  const valides = carriere.trimestresCumules(duSalarie.filter(({ annee }) => annee > fin));
+  const part = regle.parts.find(({ des }) => 100 * valides >= des * maximum)?.part ?? 0;
+  const libres = [];
+  for (let annee = fin; annee >= debut; annee -= 1) {
+    const occupes = assimilees.filter((a) => a.annee === annee).reduce(
+      (somme, a) => somme + a.trimestres,
+      carriere.trimestresParAnnee(carriere.lignesDe(annee)).get(annee) ?? 0);
+    libres.push([annee, Math.max(0, 4 - occupes)]);
+  }
+  const manquants = valeurParAnnee(regle.trimestres_retenus, carriere.annee_naissance)
+    - libres.reduce((somme, [, libre]) => somme + 4 - libre, 0);
+  const periode = periodeDeLiquidation(
+    moteur.catalogue.obtenir(regle.regime), carriere.dateLiquidation);
+  let reste = Math.min(Math.floor((part * manquants) / 100),
+    dureeRequise(moteur, periode, carriere)[0] - duree);
+  const resultat = [];
+  for (const [annee, libre] of libres) {
+    const trimestres = Math.min(libre, reste);
+    if (trimestres > 0) {
+      resultat.push(new TrimestresAssimiles({
+        motif: FICHE_DES_TRIMESTRES_DE_MAYOTTE, regime: regle.regime, annee,
+        fiche: FICHE_DES_TRIMESTRES_DE_MAYOTTE, version: version.id, texte: version.texte,
+        trimestres, fiabilite: fiabiliteDepuisTexte(regle.fiabilite),
+      }));
+      reste -= trimestres;
+    }
+  }
+  return resultat;
 }
 
 /**

@@ -109,6 +109,9 @@ LISTES = {
     # L'Union Retraite devant le Conseil d'orientation des retraites, le 24 septembre
     # 2026, p. 3 : cinq « régimes manquants » à son groupement, quatre « autres ».
     "union_retraite_hors_du_gip": 5 + 4,
+    # Caisse des dépôts, notice d'information d'octobre 2025, partie 11 : les fonds du
+    # traitement « Gérer les retraites », de l'Ircantec au supplément familial.
+    "caisse_des_depots_2025": 25,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
@@ -242,7 +245,7 @@ def test_ce_qui_n_a_pas_de_fiche_se_declare(listes):
     assert sans == SANS_FICHE
 
 
-def test_le_decret_de_1993_compte_les_pensions_de_chaque_caisse(listes, fiches):
+def test_le_decret_de_1993_compte_les_pensions_de_chaque_caisse(listes, fiches, notes):
     """Une caisse versait 219 F par pension servie : chaque montant en est un
     multiple, ce qui prouve la recopie, et dit combien de retraités avaient deux
     fiches dont personne ne publie l'effectif."""
@@ -258,9 +261,28 @@ def test_le_decret_de_1993_compte_les_pensions_de_chaque_caisse(listes, fiches):
         pensions[regime] = pensions.get(regime, 0) + sum(montants.values()) // FRANCS_PAR_PENSION
     assert caisses == 115
     assert pensions["regime_general"] == 7_939_526
-    for regime in ("caisses_locales_alsace_moselle", "cantonniers_etat"):
-        compte = f"{pensions[regime]:,}".replace(",", " ")
-        assert f"{compte} pensions" in fiches[regime]["effectifsManquent"], (regime, compte)
+    alsace = f"{pensions['caisses_locales_alsace_moselle']:,}".replace(",", " ")
+    assert f"{alsace} pensions" in fiches["caisses_locales_alsace_moselle"]["effectifsManquent"]
+    assert f"{pensions['cantonniers_etat']} pensions" in " ".join(
+        notes["cantonniers_etat"]["notes"].split())
+
+
+def test_un_fonds_que_son_gestionnaire_ne_nomme_plus_ne_verse_plus_de_pensions(listes, fiches):
+    """La Caisse des dépôts nommait en 2006 les pensions des chemins de fer de l'Hérault
+    et des cantonniers de l'Isère ; en octobre 2025, elle nomme jusqu'à la SUDAC et aux
+    régies d'outre-mer, et plus elles. La fiche écrivait qu'elles se versaient encore."""
+    de_2006, de_2025 = (
+        {regime for ligne in listes[code]["lignes"] for regime in ligne.get("regimes") or ()}
+        for code in ("caisse_des_depots_2006", "caisse_des_depots_2025"))
+    # L'Imprimerie nationale a perdu son dernier pensionné en 2013 ; les fonctionnaires de
+    # la Caisse des dépôts sont à l'État, que cette liste n'a pas à nommer.
+    assert de_2006 - de_2025 == {
+        "cantonniers_etat", "imprimerie_nationale", "fonction_publique_etat"}
+    # Les articles 29 et 46 de l'arrêté de 2006 ne nommaient ni le RAFP ni les mines.
+    assert de_2025 - de_2006 == {"rafp", "mines", "canssm_personnel"}
+    lignes = {ligne.code: ligne for ligne in charger_inventaire(RACINE_DONNEES)}
+    for code in ("cantonniers_etat", "imprimerie_nationale"):
+        assert lignes[code].extinction is not None and code not in fiches, code
 
 
 def test_les_caisses_d_entreprise_se_comptent_comme_l_etat_les_a_comptees(listes):

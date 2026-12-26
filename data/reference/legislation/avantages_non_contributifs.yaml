@@ -704,6 +704,7 @@ avantages:
       - accident_du_travail_periodes_assimilees
       - fin_indemnisation_chomage
       - periodes_assimilees_mines
+      - mayotte_trimestres_1987_2002
     creation: 1945
     fin: null
     regimes: régime général, régimes alignés, non-salariés, mines

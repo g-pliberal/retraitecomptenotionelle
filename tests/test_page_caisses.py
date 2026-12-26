@@ -726,7 +726,9 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # plus de pastille. 105 depuis le 25 décembre 2026 : quatre régimes que nous
     # n'avions pas, trois que deux fiches réunissaient à tort, et les caisses de
     # retraite supplémentaire, quatre de métier et deux fermées. 107 le 26 : les
-    # transports lyonnais et le chemin de fer de La Mure.
+    # transports lyonnais, le chemin de fer de La Mure et l'ancien régime local
+    # d'Alsace-Moselle entrent ; les cantonniers sortent, dont plus personne ne
+    # verse les pensions.
     assert fiches == 107
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
@@ -840,7 +842,7 @@ ROLES = {
     "ferme": {
         "assemblee_union_francaise", "seita", "chemins_fer_secondaires", "crfm_mayotte", "crfom",
         "fonctionnaires_algerie_maroc_tunisie", "ortf", "regies_ferroviaires_outre_mer",
-        "chemin_fer_franco_ethiopien", "crcgmf", "sudac", "cantonniers_etat",
+        "chemin_fer_franco_ethiopien", "crcgmf", "sudac",
         "caisses_locales_alsace_moselle", "elus_locaux_avant_1992",
         # Le 25 décembre 2026 : trois que deux fiches réunissaient, et le régime
         # rural de Polynésie, fermé en 1995.
@@ -865,7 +867,10 @@ ROLES = {
     "part": {
         "crpnpac_tranche_2", "cps_polynesie_tranche_b", "cprn_section_b",
         "ircec_raap_taux_amenage", "cancava_avant_1973", "organic_avant_1973",
-        "arrco_cultes", "carcom", "regimes_professionnels_integres"},
+        "arrco_cultes", "carcom", "regimes_professionnels_integres",
+        # Le 26 décembre 2026 : le régime général sert encore ses pensions, à ses
+        # propres règles (code de la sécurité sociale, L. 357-1).
+        "regime_local_alsace_moselle"},
     # Une prestation à côté de la retraite.
     "prestation": {"sapeurs_pompiers_volontaires", "retrep", "atc_icna"},
 }
@@ -910,8 +915,8 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("107 fiches : 67 régimes, 24 régimes fermés qui versent leurs "
-                     "dernières pensions et 16 fiches annexes.")
+    assert titre == ("107 fiches : 67 régimes, 23 régimes fermés qui versent leurs "
+                     "dernières pensions et 17 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
 
@@ -928,10 +933,10 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
                 if ligne.couverture in ("modelise", "partiel")}
     assert (len(en_cours), len(en_cours & calcules)) == (67, 58)
     pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
-    assert ("Ce site en recense 67 et en calcule 58 ; 24 autres, fermés, versent leurs "
+    assert ("Ce site en recense 67 et en calcule 58 ; 23 autres, fermés, versent leurs "
             "dernières pensions.") in pages["/"]
     assert "et les règles de 67 régimes" in pages["/"]
-    assert ("67 Régimes recensés dont 58 calculés, un par un ; 24 autres, fermés, versent "
+    assert ("67 Régimes recensés dont 58 calculés, un par un ; 23 autres, fermés, versent "
             "leurs dernières pensions") in pages["/methode"]
     # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
     assert ("Le simulateur calcule 58 des 67 régimes en cours. Il garde aussi les règles de "
@@ -1538,7 +1543,7 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
 # la Nouvelle-Calédonie, communiqué du 9 mars 2022 : « À la fin de l'année
 # 2020, le régime couvrait une population d'environ 10 947 agents affiliés
 # (contre 10 699 agents affiliés à fin 2019), ainsi que 5 307 pensionnés
-# (contre 5183 à fin 2019) ». Les huit autres n'ont aucun effectif publié à
+# (contre 5183 à fin 2019) ». Les autres n'ont aucun effectif publié à
 # part : régimes fermés dont l'État ou la CNRACL sert les pensions avec les
 # siennes, fonds de la Caisse des dépôts, avantages temporaires que l'APC
 # paie pour l'État, pensions des cultes payées par l'État.
@@ -1546,7 +1551,7 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
 FONCTION_PUBLIQUE_SANS_CHIFFRE = (
     "crfom", "fonctionnaires_algerie_maroc_tunisie", "crfm_mayotte",
     "caisses_locales_alsace_moselle", "cultes_alsace_moselle", "retrep",
-    "atc_icna", "cantonniers_etat")
+    "atc_icna")
 
 
 def test_la_caisse_locale_de_nouvelle_caledonie_est_comptee_par_son_gouvernement(caisses):
@@ -1594,12 +1599,13 @@ def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
 # régimes intégrés sont dans l'Agirc-Arrco, les élus et les représentants au
 # Parlement européen à l'Ircantec, qui ne compte ses élus cotisants qu'en part
 # (6,4 % de 3 204 400 en 2023) et ses élus allocataires en arrondi (201 300
-# fin 2024, rapport d'activité 2024, p. 60).
+# fin 2024, rapport d'activité 2024, p. 60). L'ancien régime local d'Alsace-Moselle
+# les rejoint le 26 décembre 2026 : la Cnav compte ses pensions avec les siennes.
 
 PRIVE_SANS_CHIFFRE = (
     "cps_saint_pierre_et_miquelon", "caisse_francais_etranger", "arrco_cultes",
     "carcom", "elus_locaux_ircantec", "regimes_professionnels_integres",
-    "parlement_europeen")
+    "parlement_europeen", "regime_local_alsace_moselle")
 
 
 def test_wallis_et_futuna_est_compte_par_l_ieom(caisses):
@@ -1715,7 +1721,7 @@ def test_la_fiche_des_senateurs_dit_que_leur_pension_est_estimee():
 REUNISSENT = {
     "ports_autonomes_titulaires", "elus_pacifique", "caisses_locales_alsace_moselle",
     "fonctionnaires_algerie_maroc_tunisie", "chemins_fer_afrique_nord",
-    "cantonniers_etat", "elus_locaux_avant_1992",
+    "elus_locaux_avant_1992",
     # Deux règlements aux Journaux officiels, une caisse par station de pilotage.
     "journaux_officiels", "pilotes_maritimes",
     # Une caisse par entreprise : personne ne publie les comptes de chacune.
@@ -1731,7 +1737,7 @@ def test_une_fiche_qui_reunit_plusieurs_regimes_dit_lesquels():
         fiche = _une_ligne(_fiche(corps, ident).split("Qui paie pour qui")[0])
         assert ("Réunit plusieurs régimes" in fiche) == bool(bulle.get("reunit")), ident
     tete = _une_ligne(corps[:corps.index('class="carte-des-caisses"')])
-    assert "10 fiches réunissent plusieurs petits régimes" in tete
+    assert "9 fiches réunissent plusieurs petits régimes" in tete
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")

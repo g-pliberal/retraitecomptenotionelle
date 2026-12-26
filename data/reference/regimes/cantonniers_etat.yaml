@@ -10,14 +10,17 @@ notes: >-
   du décret du 22 février 1896, qui constituait des rentes viagères dont un
   décret fixait chaque année le montant maximum (décret n° 50-430 du 4 avril
   1950 pour 1949), et, parmi les « pensions sur fonds spéciaux » que la Caisse
-  des dépôts gère, les pensions des agents du chemin de fer de l'Hérault et
+  des dépôts gérait, les pensions des agents du chemin de fer de l'Hérault et
   des cantonniers de l'Isère. En 1993, « chemin de fer de l'Hérault,
   cantonniers de l'Isère » et la direction départementale de l'équipement de
   Maine-et-Loire figurent encore parmi les débiteurs de pensions qui
-  contribuent au fonds spécial d'allocation vieillesse.
+  contribuent au fonds spécial d'allocation vieillesse : 22 pensions. La Caisse
+  des dépôts les nommait encore en novembre 2006 ; sa liste d'octobre 2025, qui
+  va jusqu'aux fonds de quelques pensionnés, ne les nomme plus, et aucune source
+  ne dit l'année où la dernière pension a cessé.
 creation: 1896
 fermeture: null
-extinction: null
+extinction: 2025        # au plus tard : la liste d'octobre 2025 ne les nomme plus
 succede_a: []
 integre_dans: null
 inventaire:
@@ -28,42 +31,16 @@ inventaire:
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "décret du 22 février 1896 portant régime de retraites des cantonniers de l'État (notice JORF)", id: JORFTEXT000000848515, fiche: "décret du 22 février 1896 : la retraite des cantonniers de l'État"}
+    - {reference: "décret du 22 février 1896 portant régime de retraites des cantonniers de l'État (notice JORF)", id: JORFTEXT000000848515}
     - {reference: "décret n° 50-430 du 4 avril 1950 fixant pour 1949 le montant maximum de rente viagère des agents des Ponts et Chaussées affiliés au régime de retraite du décret du 22 février 1896 (notice JORF)", id: JORFTEXT000000496487}
-    - {reference: "décret n° 93-426 du 18 mars 1993, article 2 (« Chemin de fer de l'Hérault, cantonniers de l'Isère » et « D.D.E. de Maine-et-Loire » contributeurs au fonds spécial d'allocation vieillesse)", id: LEGIARTI000006928885, fiche: "décret n° 93-426 du 18 mars 1993, article 2 : les fonds spéciaux"}
+    - {reference: "décret n° 93-426 du 18 mars 1993, article 2 (« Chemin de fer de l'Hérault, cantonniers de l'Isère » et « D.D.E. de Maine-et-Loire » contributeurs au fonds spécial d'allocation vieillesse)", id: LEGIARTI000006928885}
     - {reference: "arrêté du 14 avril 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, article 29 (pensions sur fonds spéciaux : pensions des chemins de fer de l'Hérault, des cantonniers de l'Isère, régime spécial de l'Imprimerie nationale, caisse du personnel de la préfecture du Haut-Rhin)", id: JORFARTI000002103219}
+    - {reference: "arrêté du 17 novembre 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, article 29 (les mêmes fonds, nommés pour la dernière fois)", id: JORFARTI000001477449}
+    - {reference: "Caisse des dépôts, notice d'information « Gérer les retraites », octobre 2025, partie 11 (la liste des fonds et régimes qu'elle gère : ni l'Hérault, ni l'Isère), hors JORF", id: null}
   raison_hors_champ: >-
-    Des rentes viagères constituées avant la sécurité sociale pour des
-    agents des Ponts et Chaussées et de services départementaux, dont il
-    ne reste que des pensions résiduelles, gérées en fonds spéciaux par
-    la Caisse des dépôts : plus de carrière à simuler. L'index n'a des
-    textes de 1896 et 1950 que les titres.
-caisse:
-  relue: {le: 2026-12-23, regle: "29afeace3a18"}
-  ident: cantonniers_etat
-  rang: 79
-  famille: public
-  role: ferme
-  court: Cantonniers de l'État
-  nom: Les retraites des cantonniers de l'État et les fonds spéciaux
-  gere_par: Caisse des dépôts
-  reunit: >-
-    ceux des cantonniers de l'État, du chemin de fer de l'Hérault et des
-    cantonniers de l'Isère
-  mode: rentes
-  droits: Des rentes viagères, constituées avant la sécurité sociale.
-  calcul: >-
-    Une rente viagère, que le décret de 1896 organise ; il ne reste que des
-    pensions résiduelles.
-  argent: >-
-    Des fonds spéciaux, que la Caisse des dépôts gère pour les services qui
-    en ont eu les agents.
-  effectifs_manquent: >-
-    Source cherchée : les rentiers de ces fonds, que la Caisse des dépôts
-    gère sans les compter dans son rapport annuel. En 1993, un décret leur
-    comptait 22 pensions.
-  decide: Le gouvernement, par décret ; la Caisse des dépôts liquide et paie.
-  fait: Un régime d'avant 1945, qui ne sert plus que des pensions résiduelles.
-  simulateur: >-
-    Il n'en reste que quelques rentes d'avant la Sécurité sociale : plus de
-    carrière à simuler.
+    Éteint au plus tard en 2025. Des rentes viagères constituées avant la
+    sécurité sociale pour des agents des Ponts et Chaussées et de services
+    départementaux : la Caisse des dépôts en gérait les derniers fonds en 2006
+    et ne les nomme plus dans sa liste d'octobre 2025. Aucun assuré vivant n'y
+    a de carrière à simuler, et l'index n'a des textes de 1896 et 1950 que les
+    titres.

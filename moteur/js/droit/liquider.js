@@ -419,6 +419,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     moteur, invalidite.REGIME_DES_SALARIES, carriere, durees, ageLiquidation, ouverture);
   const codes = droits.codes.filter((code) => regimes === null || regimes.has(code));
   const groupes = releve.groupes;
+  // L'Agirc et l'Arrco que le taux plein de la Nouvelle-Calédonie ou de
+  // Saint-Pierre-et-Miquelon sert sans coefficient.
+  const auTauxPleinDOutreMer = complementairesAuTauxPleinDOutreMer(
+    moteur, releve, ouverture, regimes, nationale, servies);
 
   const pensions = [];
   let fiabiliteGlobale = Fiabilite.CERTIFIEE;
@@ -504,7 +508,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
 
     if (periode.type_calcul === "points" || periode.type_calcul === "mixte") {
       const requisDuRegime = dureeDuRegimeEnPoints(
-        moteur, periode, carriere, requisReference, droits.codes.includes("mines"));
+        moteur, periode, carriere, requisReference,
+        droits.codes.some((base) => ouvrir.BASES_HORS_DE_L_ARTICLE_84.has(base)));
       if (periode.duree_requise_par_generation && regime.etage === "base") {
         requisDesPoints = Math.max(requisDesPoints, requisDuRegime);
       }
@@ -816,7 +821,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         abattement = abattementPoints(
           moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
           anneeLiquidation, trimestresParRegime.get(code) ?? 0,
-          parLeHandicap(code) || (ouverture.parLArticle84?.has(code) ?? false),
+          parLeHandicap(code) || (ouverture.parLArticle84?.has(code) ?? false)
+            || auTauxPleinDOutreMer.has(code),
           parCategorie, durees, parLaCarriereLongue(code), code, provisoire,
           ouverture.sansLaBase?.has(code) ?? false,
           ouverture.sansLaTable?.has(code) ?? false,
@@ -5975,6 +5981,76 @@ export function mineurDeFond(moteur, regle, carriere, ageLiquidation) {
   return servies + 1e-9 >= regle.services_annees;
 }
 
+/** La fiche des bases d'outre-mer dont le taux plein vaut à l'Agirc-Arrco. */
+export const FICHE_DU_TAUX_PLEIN_D_OUTRE_MER = "agirc_arrco_taux_plein_outre_mer";
+
+/**
+ * L'AGIRC ET L'ARRCO SUIVENT LE TAUX PLEIN DE LA NOUVELLE-CALÉDONIE ET DE
+ * SAINT-PIERRE-ET-MIQUELON : elles servent sans coefficient « les participants
+ * qui liquident la retraite Agirc-Arrco au même âge que celui retenu par le
+ * régime de base [...] si la durée d'activité salariée Agirc ou Arrco ou
+ * Agirc-Arrco dans ces territoires est supérieure ou égale à 50% de l'activité
+ * salariée totale validée par ces régimes » (circulaire Agirc-Arrco
+ * 2020-02-DRJ, fiche 3, I.1.3.4) ; à qui est « titulaire d'une pension de base
+ * à taux plein » (guide réglementaire de 2016, VIII.2.3.4.4 et VIII.2.3.4.5),
+ * et selon les dates que la fiche `agirc_arrco_taux_plein_outre_mer` porte.
+ * Rend les complémentaires ainsi servies, aucune sans cela.
+ *
+ * La base se juge au jour où sa pension part, sur la durée et l'âge d'alors :
+ * ce jour, ou celui d'un départ précédent (`servies`) ; tant qu'elle n'est pas
+ * demandée, elle ne sert rien. L'activité se compte en années d'emploi, comme
+ * les services du mineur de fond.
+ */
+export function complementairesAuTauxPleinDOutreMer(moteur, releve, ouverture, regimes,
+  nationale, servies) {
+  const { carriere, durees, droits } = releve;
+  const jour = dateDEffet(carriere);
+  const regle = jour === null ? null
+    : moteur.fichesDatees.regle(FICHE_DU_TAUX_PLEIN_D_OUTRE_MER, jour);
+  const bases = (regle?.bases ?? []).filter((base) => droits.codes.includes(base));
+  if (bases.length === 0) {
+    return new Set();
+  }
+  // Les années que l'Agirc et l'Arrco valident, et leur régime de base ; les
+  // services passés de l'archipel d'avant 1987, que rien ne route, en sont.
+  const annees = (sert) => dureeServie(carriere.tranchesDeService((statut, annee) => {
+    const regimesDeLAnnee = moteur.affiliations.regimes(statut, annee,
+      moteur.affiliations.dateEntree(carriere, statut, annee));
+    if (regimesDeLAnnee.length === 0) {
+      return statut in regle.services_passes && sert([regle.services_passes[statut]]);
+    }
+    return regle.complementaires.some((code) => regimesDeLAnnee.includes(code))
+      && sert(regimesDeLAnnee);
+  }, coordonner.borneCarriere(carriere)));
+  const auTauxPlein = (base) => {
+    let vue = carriere;
+    let trimestres = durees.pourLeTaux(familleDuRegime(moteur, base), nationale);
+    if (regimes === null || regimes.has(base)) {
+      if (ouverture.motifDe(base) === "non_ouverte") {
+        return false;
+      }
+    } else {
+      const servie = servies.find(({ regime }) => regime === base);
+      if (servie === undefined) {
+        return false;
+      }
+      const effet = servie.date_effet;
+      vue = carriere.liquideeAu(
+        new DateMois(Number(effet.slice(0, 4)), Number(effet.slice(5, 7))));
+      trimestres = ouvrir.trimestresDuTauxPlein(moteur, vue, [base]);
+    }
+    const periode = periodeDeLiquidation(moteur.catalogue.obtenir(base), vue.dateLiquidation);
+    return periode !== null && abattementRegimeDeBase(moteur, periode, vue, trimestres,
+      ouvrir.dureeRequise(moteur, periode, vue)[0], vue.age_liquidation,
+      vue.anneeLiquidation) >= 1.0;
+  };
+  const activite = annees(() => true);
+  return new Set(bases.some((base) => auTauxPlein(base)
+    && annees((codes) => codes.includes(base)) + 1e-9
+      >= regle.part_minimale_de_l_activite * activite)
+    ? regle.complementaires : []);
+}
+
 /**
  * Le parent de trois enfants a-t-il, à cet âge, le taux plein du régime
  * général que lui donne le IV de l'article 20 de la loi n° 2010-1330 à
@@ -6130,15 +6206,19 @@ export function renteOuCapitalTabac(moteur, carriere, code, points) {
  * - la famille libérale avant 2004 : L. 643-3 n'oppose la durée que depuis le
  *   1er janvier 2004, où la période de la CNAVPL commence à la lire, et aucun texte lu ne dit
  *   ce que les complémentaires, la CNBF et l'IRCEC opposaient avant ;
- * - l'Agirc-Arrco et l'Ircantec, qui suivent le taux plein de la base, celui de
- *   la Nouvelle-Calédonie et de Saint-Pierre-et-Miquelon compris (circulaire
- *   Agirc-Arrco 2020-02-DRJ, fiche 3) ; sauf pour le mineur (`mineur`), dont la
- *   base ne sert pas ce taux plein : la CARCOM oppose la durée du régime
- *   général, non les cent vingt trimestres des mines (voir `ouvrir`).
+ * - l'Agirc-Arrco et l'Ircantec, qui suivent le taux plein de la base ; sauf
+ *   l'Agirc-Arrco de qui a une base que l'article 84, 3, ne nomme pas
+ *   (`horsDeLArticle84`, `ouvrir.BASES_HORS_DE_L_ARTICLE_84`) : elle oppose au
+ *   mineur la durée du régime général, non les cent vingt trimestres des mines,
+ *   et au salarié de Nouvelle-Calédonie ou de Saint-Pierre-et-Miquelon « la
+ *   durée requise en Métropole » (guide réglementaire Agirc-Arrco de 2016,
+ *   VIII.2.3.4.4, 2), non celle de sa caisse, que
+ *   `complementairesAuTauxPleinDOutreMer` lit à part.
  */
-export function dureeDuRegimeEnPoints(moteur, periode, carriere, reference, mineur = false) {
+export function dureeDuRegimeEnPoints(moteur, periode, carriere, reference,
+  horsDeLArticle84 = false) {
   const suitSaBase = periode.abattement_points === "ircantec"
-    || (periode.abattement_points === "agirc_arrco" && !mineur);
+    || (periode.abattement_points === "agirc_arrco" && !horsDeLArticle84);
   const liberalDAvant2004 = moteur.catalogue.obtenir(periode.regime).famille === "liberal"
     && !periodeDeLiquidation(moteur.catalogue.obtenir("cnavpl"), carriere.dateLiquidation)
       ?.duree_requise_par_generation;

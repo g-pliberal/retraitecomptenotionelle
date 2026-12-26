@@ -1,12 +1,41 @@
 code: regime_local_alsace_moselle
 nom: Régime local d'assurance invalidité-vieillesse d'Alsace-Moselle
 famille: base_prive
-population: Salariés du Bas-Rhin, du Haut-Rhin et de la Moselle
+population: Les salariés du Bas-Rhin, du Haut-Rhin et de la Moselle qui y ont cotisé avant le 1er juillet 1946
 creation: 1919
 fermeture: 1946
-extinction: 1946
+extinction: null
 succede_a: []
 integre_dans: regime_general
+caisse:
+  relue: {le: 2026-12-26, regle: "176243bf4981"}
+  ident: regime_local_alsace_moselle
+  rang: 503
+  famille: prive
+  role: part
+  court: Alsace-Moselle, avant 1946
+  nom: Les pensions de l'ancien régime local d'Alsace-Moselle
+  gere_par: la caisse d'assurance retraite d'Alsace-Moselle
+  mode: salaires cotisés
+  droits: Une part de chaque cotisation, puis de chaque salaire depuis l'été 1942.
+  calcul: >-
+    Pension d'un ouvrier = 3,66 euros par an + 22 % de ses cotisations jusqu'en juin
+    1942 + 1,33 % de ses salaires ensuite. Pour un employé : 7,32 euros, 20 % et 0,84 %.
+    L'assuré la choisit si elle dépasse celle du régime général.
+  argent: Celui du régime général, qui sert ces pensions depuis juillet 1946.
+  effectifs_manquent: >-
+    Source cherchée : les pensions servies à ces règles, que ni la Cnav ni la caisse
+    d'Alsace-Moselle ne publient à part. En 2005, celle-ci comptait près de 300
+    nouvelles pensions de veuf ou de veuve par an.
+  decide: >-
+    Le gouvernement, par décret ; la caisse d'assurance retraite d'Alsace-Moselle sert
+    les pensions.
+  fait: >-
+    Qui a cotisé en Alsace ou en Moselle avant juillet 1946 garde le choix entre cette
+    pension, née des lois allemandes, et celle du régime général.
+  simulateur: >-
+    Ses derniers cotisants ont plus de quatre-vingt-dix ans : il calcule leur pension du
+    régime général, sans la comparer à celle-ci.
 inventaire:
   section: prive_base
   rang: 30
@@ -14,9 +43,16 @@ inventaire:
   couverture: hors_champ
   statuts: []
   textes:
+    - {reference: "code de la sécurité sociale, article L. 357-1, les pensions d'avant le 1er juillet 1946", id: LEGIARTI000006742686, fiche: "code de la sécurité sociale, L. 357-1 : les pensions d'avant juillet 1946"}
+    - {reference: "code de la sécurité sociale, article D. 357-1, l'âge et le calcul", id: LEGIARTI000006736596, fiche: "code de la sécurité sociale, D. 357-1 : le calcul"}
+    - {reference: "code de la sécurité sociale, article D. 357-10, la minoration avant soixante-cinq ans", id: LEGIARTI000020090046}
+    - {reference: "code de la sécurité sociale, article D. 357-16, les pensions de veuf et de veuve", id: LEGIARTI000006736607}
     - {reference: "décret n° 76-405 du 10 mai 1976, modalités d'application aux assurés relevant de l'ex-régime local", id: LEGITEXT000006062483}
   raison_hors_champ: >-
-    Législation allemande de 1889 et 1911 maintenue après 1918, fondue dans
-    le régime général en 1946 : les droits acquis sous ce régime sont liquidés
-    par le régime général selon les décrets de 1974 à 1977. Aucun assuré
-    vivant n'y a cotisé assez longtemps pour que ses règles pèsent.
+    Législation allemande de 1889 et 1911 maintenue après 1918, mise en extinction au
+    1er juillet 1946 (ordonnance n° 45-2250). Le code de la sécurité sociale en garde
+    les règles (L. 357-1 à L. 357-21, D. 357-1 à D. 357-22) : « seuls les assurés qui
+    ont, avant le 1er juillet 1946, cotisé à cet ex-régime local ont la faculté d'opter
+    pour la liquidation de leurs droits à retraite » à ces règles (réponse à la question
+    écrite n° 45703, JO du 31 mars 1997). Les plus jeunes ont plus de quatre-vingt-dix
+    ans : le modèle leur calcule la pension du régime général, sans l'option.

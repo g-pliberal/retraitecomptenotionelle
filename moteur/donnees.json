@@ -17408,26 +17408,6 @@ true
 "simulateur":"Les règles d'avant 1993 et la cotisation d'avant 1991 ne sont pas lues : il prend celles des fonctionnaires de l'État.",
 "textes":[["arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés","JORFTEXT000021334669"],["décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel","LEGIARTI000006764858"]]
 },
-"cantonniers_etat":{
-"argent":"Des fonds spéciaux, que la Caisse des dépôts gère pour les services qui en ont eu les agents.",
-"calcul":"Une rente viagère, que le décret de 1896 organise ; il ne reste que des pensions résiduelles.",
-"court":"Cantonniers de l'État",
-"decide":"Le gouvernement, par décret ; la Caisse des dépôts liquide et paie.",
-"droits":"Des rentes viagères, constituées avant la sécurité sociale.",
-"effectifsManquent":"Source cherchée : les rentiers de ces fonds, que la Caisse des dépôts gère sans les compter dans son rapport annuel. En 1993, un décret leur comptait 22 pensions.",
-"fait":"Un régime d'avant 1945, qui ne sert plus que des pensions résiduelles.",
-"famille":"public",
-"gerePar":"Caisse des dépôts",
-"mode":"rentes",
-"nom":"Les retraites des cantonniers de l'État et les fonds spéciaux",
-"pour":"Les anciens cantonniers et agents des Ponts et Chaussées, du chemin de fer de l'Hérault et des cantonniers de l'Isère.",
-"rang":79,
-"regime":"cantonniers_etat",
-"reunit":"ceux des cantonniers de l'État, du chemin de fer de l'Hérault et des cantonniers de l'Isère",
-"role":"ferme",
-"simulateur":"Il n'en reste que quelques rentes d'avant la Sécurité sociale : plus de carrière à simuler.",
-"textes":[["décret du 22 février 1896 : la retraite des cantonniers de l'État","JORFTEXT000000848515"],["décret n° 93-426 du 18 mars 1993, article 2 : les fonds spéciaux","LEGIARTI000006928885"]]
-},
 "carcdsf":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
 "court":"Dentistes, sages-femmes",
@@ -18893,6 +18873,25 @@ true
 "simulateur":"Il s'éteint, et son règlement n'est pas publié : plus de carrière à simuler.",
 "textes":[["décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État","JORFTEXT000000332371"],["code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime","LEGIARTI000051288904"]]
 },
+"regime_local_alsace_moselle":{
+"argent":"Celui du régime général, qui sert ces pensions depuis juillet 1946.",
+"calcul":"Pension d'un ouvrier = 3,66 euros par an + 22 % de ses cotisations jusqu'en juin 1942 + 1,33 % de ses salaires ensuite. Pour un employé : 7,32 euros, 20 % et 0,84 %. L'assuré la choisit si elle dépasse celle du régime général.",
+"court":"Alsace-Moselle, avant 1946",
+"decide":"Le gouvernement, par décret ; la caisse d'assurance retraite d'Alsace-Moselle sert les pensions.",
+"droits":"Une part de chaque cotisation, puis de chaque salaire depuis l'été 1942.",
+"effectifsManquent":"Source cherchée : les pensions servies à ces règles, que ni la Cnav ni la caisse d'Alsace-Moselle ne publient à part. En 2005, celle-ci comptait près de 300 nouvelles pensions de veuf ou de veuve par an.",
+"fait":"Qui a cotisé en Alsace ou en Moselle avant juillet 1946 garde le choix entre cette pension, née des lois allemandes, et celle du régime général.",
+"famille":"prive",
+"gerePar":"la caisse d'assurance retraite d'Alsace-Moselle",
+"mode":"salaires cotisés",
+"nom":"Les pensions de l'ancien régime local d'Alsace-Moselle",
+"pour":"Les salariés du Bas-Rhin, du Haut-Rhin et de la Moselle qui y ont cotisé avant le 1er juillet 1946",
+"rang":503,
+"regime":"regime_local_alsace_moselle",
+"role":"part",
+"simulateur":"Ses derniers cotisants ont plus de quatre-vingt-dix ans : il calcule leur pension du régime général, sans la comparer à celle-ci.",
+"textes":[["code de la sécurité sociale, L. 357-1 : les pensions d'avant juillet 1946","LEGIARTI000006742686"],["code de la sécurité sociale, D. 357-1 : le calcul","LEGIARTI000006736596"]]
+},
 "regimes_professionnels_integres":{
 "argent":"L'Agirc-Arrco pour les points, les employeurs du métier pour le complément.",
 "calcul":"Les droits figés sont convertis ; un complément paie l'écart avec l'ancien régime.",
@@ -19777,7 +19776,6 @@ true
 "caisses_locales_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cancava_avant_1973":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "canssm_personnel":{"annee":2021,"comptes":null,"cotisants":72,"demographie":{"annees":[2018,2019,2020,2021],"cotisants":[106,101,90,72],"retraites":[588,567,598,568]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":568,"source":"CDC"},
-"cantonniers_etat":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "carcdsf":{
 "annee":2025,
 "comptes":null,
@@ -25791,6 +25789,7 @@ true
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
 "regies_ferroviaires_outre_mer":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[46,40,34]},"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":34,"source":"CCSS"},
+"regime_local_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "regimes_professionnels_integres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "sapeurs_pompiers_volontaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -35874,6 +35873,55 @@ null
 }
 ]
 },
+"agirc_arrco_taux_plein_outre_mer":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"agirc_arrco_taux_plein_outre_mer",
+"versions":[
+{
+"bornes":{"liquidation.date_effet":[null,"2007-01-01"]},
+"exception_de":null,
+"id":"avant_2007",
+"parametres":{"bases":[]},
+"texte":"guide réglementaire Agirc-Arrco, mis à jour le 10 mars 2016, titre VIII (guides_html/guide_1/titre_niveau_1_10.html), lu dans sa capture par Common Crawl du 17 décembre 2018, collection CC-MAIN-2018-51, empreinte sha1 TFKRYVJRUAW7T5UXFHATNNPYEXIYQGOC (hors JORF)"
+},
+{
+"bornes":{"liquidation.date_effet":["2007-01-01","2012-10-01"]},
+"exception_de":null,
+"id":"nouvelle_caledonie_depuis_2007",
+"parametres":{
+"bases":["cafat_nouvelle_caledonie"],
+"complementaires":["agirc","agirc_arrco","agirc_entreprises_nouvelles","arrco","arrco_cultes","arrco_tranche_2","arrco_tranche_2_entreprises_nouvelles","carcom","unirs"],
+"part_minimale_de_l_activite":0.5,
+"services_passes":{"salarie_saint_pierre_et_miquelon":"cps_saint_pierre_et_miquelon"}
+},
+"texte":"guide réglementaire Agirc-Arrco, mis à jour le 10 mars 2016, titre VIII (guides_html/guide_1/titre_niveau_1_10.html), lu dans sa capture par Common Crawl du 17 décembre 2018, collection CC-MAIN-2018-51, empreinte sha1 TFKRYVJRUAW7T5UXFHATNNPYEXIYQGOC (hors JORF)"
+},
+{
+"bornes":{"liquidation.date_effet":["2012-10-01","2031-01-01"]},
+"exception_de":null,
+"id":"saint_pierre_et_miquelon_depuis_octobre_2012",
+"parametres":{
+"bases":["cafat_nouvelle_caledonie","cps_saint_pierre_et_miquelon"],
+"complementaires":["agirc","agirc_arrco","agirc_entreprises_nouvelles","arrco","arrco_cultes","arrco_tranche_2","arrco_tranche_2_entreprises_nouvelles","carcom","unirs"],
+"part_minimale_de_l_activite":0.5,
+"services_passes":{"salarie_saint_pierre_et_miquelon":"cps_saint_pierre_et_miquelon"}
+},
+"texte":"circulaire Agirc-Arrco 2012-18-DRJ du 1er octobre 2012, « Conditions de liquidation des allocations à Saint-Pierre et Miquelon » (hors JORF)"
+},
+{
+"bornes":{"liquidation.date_effet":["2031-01-01",null]},
+"exception_de":null,
+"id":"reconduite_depuis_2031",
+"parametres":{
+"bases":["cafat_nouvelle_caledonie","cps_saint_pierre_et_miquelon"],
+"complementaires":["agirc","agirc_arrco","agirc_entreprises_nouvelles","arrco","arrco_cultes","arrco_tranche_2","arrco_tranche_2_entreprises_nouvelles","carcom","unirs"],
+"part_minimale_de_l_activite":0.5,
+"services_passes":{"salarie_saint_pierre_et_miquelon":"cps_saint_pierre_et_miquelon"}
+},
+"texte":"CLEISS, « La sécurité sociale des salariés en Nouvelle-Calédonie », pension complémentaire"
+}
+]
+},
 "apprentissage":{
 "dates_qui_decident":["periode.debut"],
 "id":"apprentissage",
@@ -39745,6 +39793,47 @@ null
 {"bornes":{"liquidation.date_effet":["1973-01-01","1974-01-01"]},"exception_de":null,"id":"en_1973","parametres":{"fiabilite":"haute","majorations":[{"date":"1982-12-01","duree_maximum":true,"planchers":[],"regimes":["regime_general","msa_salaries"],"taux":0.055}]},"texte":"LEGIARTI000006756135"},
 {"bornes":{"liquidation.date_effet":["1974-01-01","1975-01-01"]},"exception_de":null,"id":"en_1974","parametres":{"fiabilite":"haute","majorations":[{"date":"1982-12-01","duree_maximum":true,"planchers":[],"regimes":["regime_general","msa_salaries"],"taux":0.015}]},"texte":"LEGIARTI000006756135"},
 {"bornes":{"liquidation.date_effet":["1975-01-01",null]},"exception_de":null,"id":"depuis_1975","parametres":{"fiabilite":"haute","majorations":[]},"texte":"LEGIARTI000006756135"}
+]
+},
+"mayotte_trimestres_1987_2002":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"mayotte_trimestres_1987_2002",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"2022-01-01"]},"exception_de":null,"id":"avant_2022","parametres":{"existe":false},"texte":"LEGIARTI000044400221"},
+{
+"bornes":{"liquidation.date_effet":["2022-01-01","2028-01-01"]},
+"exception_de":null,
+"id":"part_des_trimestres_manquants_depuis_2022",
+"parametres":{
+"existe":true,
+"fiabilite":"haute",
+"nes_avant":1987,
+"parts":[{"des":80,"part":60},{"des":70,"part":50},{"des":60,"part":40},{"des":50,"part":30},{"des":40,"part":20},{"des":30,"part":10},{"des":20,"part":5}],
+"periode":[1987,2002],
+"regime":"cssm_mayotte",
+"statuts":["salarie_mayotte"],
+"trimestres_de_salariat":4,
+"trimestres_retenus":{"1972":60,"1973":56,"1974":52,"1975":48,"1976":44,"1977":40,"1978":36,"1979":32,"1980":28,"1981":24,"1982":20,"1983":16,"1984":12,"1985":8,"1986":4,"avant_1972":64}
+},
+"texte":"LEGIARTI000044808996"
+},
+{
+"bornes":{"liquidation.date_effet":["2028-01-01",null]},
+"exception_de":null,
+"id":"code_de_la_securite_sociale_2028",
+"parametres":{
+"existe":true,
+"fiabilite":"moyenne",
+"nes_avant":1987,
+"parts":[{"des":80,"part":60},{"des":70,"part":50},{"des":60,"part":40},{"des":50,"part":30},{"des":40,"part":20},{"des":30,"part":10},{"des":20,"part":5}],
+"periode":[1987,2002],
+"regime":"cssm_mayotte",
+"statuts":["salarie_mayotte"],
+"trimestres_de_salariat":4,
+"trimestres_retenus":{"1972":60,"1973":56,"1974":52,"1975":48,"1976":44,"1977":40,"1978":36,"1979":32,"1980":28,"1981":24,"1982":20,"1983":16,"1984":12,"1985":8,"1986":4,"avant_1972":64}
+},
+"texte":"LEGIARTI000054467037"
+}
 ]
 },
 "minimum_garanti_banque_de_france":{
@@ -47036,18 +47125,24 @@ null
 "code":"regime_local_alsace_moselle",
 "couverture":"hors_champ",
 "creation":1919,
-"extinction":1946,
+"extinction":null,
 "famille":"base_prive",
 "fermeture":1946,
 "gestionnaires":["institution_alsace_lorraine"],
 "integre_dans":"regime_general",
 "manque":"",
 "nom":"Régime local d'assurance invalidité-vieillesse d'Alsace-Moselle",
-"population":"Salariés du Bas-Rhin, du Haut-Rhin et de la Moselle",
-"raison_hors_champ":"Législation allemande de 1889 et 1911 maintenue après 1918, fondue dans le régime général en 1946 : les droits acquis sous ce régime sont liquidés par le régime général selon les décrets de 1974 à 1977. Aucun assuré vivant n'y a cotisé assez longtemps pour que ses règles pèsent.",
+"population":"Les salariés du Bas-Rhin, du Haut-Rhin et de la Moselle qui y ont cotisé avant le 1er juillet 1946",
+"raison_hors_champ":"Législation allemande de 1889 et 1911 maintenue après 1918, mise en extinction au 1er juillet 1946 (ordonnance n° 45-2250). Le code de la sécurité sociale en garde les règles (L. 357-1 à L. 357-21, D. 357-1 à D. 357-22) : « seuls les assurés qui ont, avant le 1er juillet 1946, cotisé à cet ex-régime local ont la faculté d'opter pour la liquidation de leurs droits à retraite » à ces règles (réponse à la question écrite n° 45703, JO du 31 mars 1997). Les plus jeunes ont plus de quatre-vingt-dix ans : le modèle leur calcule la pension du régime général, sans l'option.",
 "statuts":[],
 "succede_a":[],
-"textes":[{"id":"LEGITEXT000006062483","reference":"décret n° 76-405 du 10 mai 1976, modalités d'application aux assurés relevant de l'ex-régime local"}]
+"textes":[
+{"id":"LEGIARTI000006742686","reference":"code de la sécurité sociale, article L. 357-1, les pensions d'avant le 1er juillet 1946"},
+{"id":"LEGIARTI000006736596","reference":"code de la sécurité sociale, article D. 357-1, l'âge et le calcul"},
+{"id":"LEGIARTI000020090046","reference":"code de la sécurité sociale, article D. 357-10, la minoration avant soixante-cinq ans"},
+{"id":"LEGIARTI000006736607","reference":"code de la sécurité sociale, article D. 357-16, les pensions de veuf et de veuve"},
+{"id":"LEGITEXT000006062483","reference":"décret n° 76-405 du 10 mai 1976, modalités d'application aux assurés relevant de l'ex-régime local"}
+]
 },
 {
 "code":"avts",
@@ -48549,7 +48644,7 @@ null
 "code":"cantonniers_etat",
 "couverture":"hors_champ",
 "creation":1896,
-"extinction":null,
+"extinction":2025,
 "famille":"fonction_publique",
 "fermeture":null,
 "gestionnaires":["caisse_des_depots"],
@@ -48557,7 +48652,7 @@ null
 "manque":"",
 "nom":"Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux",
 "population":"Les anciens cantonniers et agents des Ponts et Chaussées, du chemin de fer de l'Hérault et des cantonniers de l'Isère.",
-"raison_hors_champ":"Des rentes viagères constituées avant la sécurité sociale pour des agents des Ponts et Chaussées et de services départementaux, dont il ne reste que des pensions résiduelles, gérées en fonds spéciaux par la Caisse des dépôts : plus de carrière à simuler. L'index n'a des textes de 1896 et 1950 que les titres.",
+"raison_hors_champ":"Éteint au plus tard en 2025. Des rentes viagères constituées avant la sécurité sociale pour des agents des Ponts et Chaussées et de services départementaux : la Caisse des dépôts en gérait les derniers fonds en 2006 et ne les nomme plus dans sa liste d'octobre 2025. Aucun assuré vivant n'y a de carrière à simuler, et l'index n'a des textes de 1896 et 1950 que les titres.",
 "statuts":[],
 "succede_a":[],
 "textes":[
@@ -48567,7 +48662,9 @@ null
 {
 "id":"JORFARTI000002103219",
 "reference":"arrêté du 14 avril 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, article 29 (pensions sur fonds spéciaux : pensions des chemins de fer de l'Hérault, des cantonniers de l'Isère, régime spécial de l'Imprimerie nationale, caisse du personnel de la préfecture du Haut-Rhin)"
-}
+},
+{"id":"JORFARTI000001477449","reference":"arrêté du 17 novembre 2006 portant délégation de signature pour la direction des retraites de la Caisse des dépôts, article 29 (les mêmes fonds, nommés pour la dernière fois)"},
+{"id":null,"reference":"Caisse des dépôts, notice d'information « Gérer les retraites », octobre 2025, partie 11 (la liste des fonds et régimes qu'elle gère : ni l'Hérault, ni l'Isère), hors JORF"}
 ]
 },
 {
