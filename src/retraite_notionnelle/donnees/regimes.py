@@ -580,6 +580,10 @@ class PeriodeRegime:
     #: « au-delà de cent soixante-quatre trimestres » (D. 732-42, décret
     #: n° 2006-1611). ``None`` : le rang.
     surcote_seuil_de_duree: int | None
+    #: Nombre de trimestres au-dessous duquel ne descend pas le seuil de la
+    #: surcote d'un régime spécial réformé en 2008 : 160 aux IEG (circulaire
+    #: de la CNIEG n° 2024-04, § 2). ``None`` : la durée requise.
+    surcote_seuil_minimal: int | None
     #: Barème d'abattement des régimes en points. ``decote_du_regime_de_base``
     #: applique le coefficient de minoration ci-dessus ; ``agirc_arrco``
     #: applique les coefficients d'anticipation propres à ce régime.
@@ -2656,6 +2660,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "surcote_seuil_de_duree": lambda p, lieu: (
         None if p.get("surcote_seuil_de_duree") is None
         else int(p["surcote_seuil_de_duree"])
+    ),
+    "surcote_seuil_minimal": lambda p, lieu: (
+        None if p.get("surcote_seuil_minimal") is None
+        else int(p["surcote_seuil_minimal"])
     ),
     "abattement_points": lambda p, lieu: p.get("abattement_points", "decote_du_regime_de_base"),
     "bareme_anticipation": lambda p, lieu: p.get("bareme_anticipation"),

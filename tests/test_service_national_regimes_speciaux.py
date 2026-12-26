@@ -110,14 +110,15 @@ def test_des_1946_l_annee_de_l_electricien_est_majoree_de_deux_mois(simulateur):
     assert _trimestres(pensions["ieg"]) == pytest.approx(104.67, abs=0.01)
 
 
-@pytest.mark.parametrize("naissance, taux", [(1952, 85.312), (1955, 80.625)])
+@pytest.mark.parametrize("naissance, taux", [(1952, 75.937), (1955, 75.0)])
 def test_la_surcote_de_l_electricien_lit_cette_bonification_jusqu_en_2016(
         simulateur, naissance, taux):
     """« Les bonifications de durée de services […] ne sont pas prises en compte pour le calcul
     de la durée d'assurance » de la surcote (annexe 3, article 10, II), des pensions prenant
     effet depuis le 1er janvier 2017 (décret n° 2011-290, article 25). Appelé deux ans, quarante
     ans d'assurance, 160 trimestres : parti en février 2016, un de plus par ses quatre mois de
-    bonification, onze au-delà des 150 ; en février 2019, six au-delà des 154. À 1,25 % chacun."""
+    bonification, au-delà des 160 d'où la CNIEG compte la surcote (circulaire n° 2024-04, § 2),
+    soit 1,25 % ; en février 2019, la bonification ne compte plus, et il n'en a aucun."""
     sans = dict.fromkeys(range(naissance + 21, naissance + 27), "sans_activite")
     pensions = _pensions(simulateur, [(PRIVE, naissance + 18), ("agent_ieg", 1992)],
                          {naissance + 19: APPEL, naissance + 20: APPEL, **sans},

@@ -139,6 +139,21 @@ def test_la_surcote_de_la_fonction_publique_se_compte_en_duree(simulateur):
     assert prive.taux_liquidation == pytest.approx(0.50 * (1 + 4 * 0.0125))
 
 
+@pytest.mark.parametrize("affiliation", [
+    "fonctionnaire_etat", "fonctionnaire_territorial_hospitalier", "ouvrier_etat"])
+def test_les_deux_mois_de_l_annee_d_entree_comptent_dans_la_duree(simulateur, affiliation):
+    """Née le 1er mars 1966, entrée en novembre 1988, partie le 1er août 2033. Les 172
+    trimestres requis, quarante-trois ans, sont faits le 31 octobre 2031, après l'âge légal :
+    restent vingt et un mois, sept trimestres de surcote. Novembre et décembre 1988 ne
+    valident aucun trimestre, mais sont dans « la durée des services » (L. 14, I) ; le modèle
+    les oubliait, et n'en servait que six."""
+    carriere, resultat = _calculer(simulateur, affiliation, 1966, 22 + 8 / 12, 67 + 5 / 12,
+                                   mois=3, sexe="F", jour=1)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == (2033, 8)
+    assert resultat.trimestres_requis == 172
+    assert resultat.taux_liquidation == pytest.approx(0.75 * (1 + 7 * 0.0125))
+
+
 def test_un_trimestre_de_duree_prend_le_taux_de_son_dernier_mois(simulateur):
     """Né le 15 janvier 1948, à soixante ans le 15 janvier 2008, parti le 1er
     février 2011 : douze trimestres depuis février 2008, dont trois achevés

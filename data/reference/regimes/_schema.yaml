@@ -1110,6 +1110,17 @@ champs_periode:
       le rang.
     defaut: null
 
+  surcote_seuil_minimal:
+    description: >-
+      Régimes spéciaux réformés en 2008 : nombre de trimestres au-dessous
+      duquel ne descend pas le seuil au-delà duquel la surcote se compte,
+      quand la durée requise est moindre. Les IEG : 160, « sans être inférieure
+      à cent soixante trimestres » (annexe 3, article 10, II), que la CNIEG lit
+      ainsi (circulaire n° 2024-04, § 2). `null` : la surcote se compte au-delà
+      de la durée requise, et cent soixante trimestres n'en sont que la
+      condition.
+    defaut: null
+
   abattement_points:
     description: >-
       Barème d'abattement d'un régime EN POINTS liquidé avant le taux plein.

@@ -22,7 +22,9 @@ effet: >-
   mois qui suit l'anniversaire, ou l'anniversaire même pour qui est né un 1er. Depuis
   le 28 septembre 2026, le modèle lit le jour de naissance (fiche
   `date_effet_mois_suivant`), et l'exemple 3 de la CNRACL, né le 1er janvier 1962, a
-  ses six trimestres.
+  ses six trimestres. Depuis le 26 décembre 2026, novembre et décembre de l'année
+  d'entrée, qui ne valident aucun trimestre, sont dans la durée : une agente entrée en
+  novembre 1988 et partie en août 2033 a sept trimestres, et non six.
 sources:
   lu_le: 2026-12-02
   prochaine_relecture: 2027-03-31
@@ -106,11 +108,11 @@ code:
     2008, 1,25 % depuis (L. 14 III) ; pour une pension prenant effet avant 2009, le
     trimestre entamé de services achevés avant 2009 compte (coefficientSurcoteDatee).
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteDatee ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteDatee,
+    surcoteEnDuree ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun, derogationActive,
     droitMilitaire, SURCOTE_EMPLOIS_CLASSES, AGE_SURCOTE_AVANT_2023 ;
-    moteur/js/droit/coordonner.js : REGIMES_CODE_DES_PENSIONS ; moteur/js/regimes.js :
-    SurcoteBaremes
+    moteur/js/regimes.js : SurcoteBaremes
   parametres: >-
     regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml :
     surcote_par_trimestre, duree_requise_trimestres, age_ouverture ;

@@ -794,8 +794,8 @@ class FichesDatees:
     Et les bonifications des emplois classés de la fonction publique, celle des
     militaires et celle du service national des électriciens et gaziers, que
     ``compter.trimestres_des_emplois`` lit (``compter.FICHES_DES_EMPLOIS``), et
-    les régimes spéciaux dont la surcote écarte ces bonifications, que
-    ``surcoteSansBonifications`` du portage lit à la date d'effet de la pension,
+    les régimes dont la surcote écarte ces bonifications, que
+    ``bonificationsHorsSurcote`` du portage lit à la date d'effet de la pension,
     et le départ anticipé des parents de trois enfants, que
     ``ouvrir.depart_parent_trois_enfants`` lit, et le plafond de L. 18, que
     ``completer.plafond_de_l_article_l18`` lit, et la majoration exceptionnelle

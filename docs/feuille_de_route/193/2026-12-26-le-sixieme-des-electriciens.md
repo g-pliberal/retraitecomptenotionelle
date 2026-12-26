@@ -33,9 +33,10 @@ hommes partis à 64 ans sauf mention :
 
 **Reste** :
 
-- la surcote du régime général lit encore les bonifications militaires et policières, que
-  L. 351-1-2 du code de la sécurité sociale écarte depuis novembre 2010 ; celle du
-  fonctionnaire les écarte dès 2004 au modèle, au lieu de la même date ;
+- la surcote du régime général lit encore les bonifications militaires et policières, et celle
+  du fonctionnaire les écarte dès 2004 : corrigé le même jour, voir
+  `2026-12-26-la-surcote-sans-les-bonifications.md` (la règle vaut depuis 2013, et non depuis
+  novembre 2010 comme cette note le disait) ;
 - les IEG bonifient aussi les services actifs, d'un sixième, et insalubres, d'un tiers : la
   saisie ne dit pas ce classement ;
 - la Cnav, comme dans la note précédente : son site est encore en maintenance.

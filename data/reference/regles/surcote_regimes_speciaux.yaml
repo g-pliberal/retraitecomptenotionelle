@@ -4,8 +4,9 @@ intitule: >-
   Surcote des régimes spéciaux réformés en 2008, SNCF, RATP, IEG, CRPCEN, Comédie-Française
   et Opéra : un coefficient par trimestre d'assurance cotisé et effectué après le 1er juillet
   2008, au-delà de l'âge que fixe chaque décret et en sus de la durée requise, pour qui
-  totalise au moins cent soixante trimestres ; au taux du fonctionnaire, 0,75 % pour un trimestre de
-  2008 et 1,25 % depuis 2009, dans la limite de vingt trimestres tant que le décret l'écrit.
+  totalise au moins cent soixante trimestres, en sus desquels les IEG comptent toujours ; au
+  taux du fonctionnaire, 0,75 % pour un trimestre de 2008 et 1,25 % depuis 2009, dans la limite
+  de vingt trimestres tant que le décret l'écrit.
 regimes: [comedie_francaise, crpcen, ieg, opera_de_paris, ratp, sncf]
 etat: transcrite
 etape: liquider_chaque_regime
@@ -41,7 +42,10 @@ effet: >-
   trimestres de la CRPCEN et de la Comédie-Française, que le moteur levait dès 2011, tient
   jusqu'aux pensions de 2016 : le clerc parti à soixante-dix ans en janvier 2016 a vingt
   trimestres de surcote, et non trente. Et depuis 2017 la surcote ne lit plus les
-  bonifications de services (fiche `surcote_sans_bonifications`).
+  bonifications de services (fiche `surcote_sans_bonifications`). Le même jour, le seuil des
+  IEG : la CNIEG compte la surcote au-delà de cent soixante trimestres quand la durée requise
+  est moindre ; l'agent né en 1954, entré à vingt-quatre ans et parti à soixante-cinq, en a
+  quatre, et non douze, 78,75 % de son salaire au lieu de 86,25 %.
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
@@ -69,15 +73,18 @@ sources:
     période, qui est l'âge du 1° de son article 6 que l'article 12, III, nomme. L'Opéra
     lit sa table depuis le 1er décembre 2026 (`age_surcote_table`).
   - >-
-    Trouver un exemple publié de surcote de l'un de ces régimes (CNIEG, CRPCEN, CPRPSNCF, CRP
-    RATP) : la fiche reste `transcrite` jusque-là.
+    Savoir si la SNCF, la RATP, la CRPCEN, l'Opéra et la Comédie-Française comptent, comme les
+    IEG, la surcote au-delà de cent soixante trimestres quand la durée requise est moindre :
+    leurs décrets ont la même phrase, « en sus du nombre de trimestres mentionné à l'alinéa
+    précédent », qui en nomme deux, la durée requise et cent soixante. La page de la CPR (SNCF)
+    ne parle que de « la durée nécessaire pour obtenir une pension au taux plein » ; le site de
+    la RATP refuse la lecture (403). Le modèle compte depuis la durée requise ; la question est
+    posée au propriétaire le 26 décembre 2026. La fiche reste `transcrite` jusque-là.
   - >-
-    Le taux des trimestres du second semestre de 2008 est lu par renvoi : les décrets donnent «
-    celui prévu pour les fonctionnaires de l'Etat en application du III de l'article L. 14 », et
-    la loi n° 2008-1330 n'applique le 1,25 % qu'aux trimestres effectués à compter du 1er janvier
-    2009. Aucune caisse ne l'écrit dans ce que le dépôt a lu ; la circulaire de la CNIEG n° 2021-04
-    « La surcote », que les moteurs de recherche indexent, répond 404 le 3 novembre 2026. La lire,
-    ou demander à la CPRPSNCF et à la CNIEG ce qu'elles servent à ces deux trimestres.
+    Aux IEG, borner la pension surcotée, majoration pour enfants comprise, au salaire de
+    référence : « Ce taux sera donc ramené à 100 % » (circulaire de la CNIEG n° 2024-04, § 4). Le
+    modèle ne le fait pas : l'agent né en 1958, entré à vingt ans et parti à soixante-neuf, reçoit
+    105,9 % de ce salaire. Voir aussi `majoration_enfants_regimes_speciaux`.
   lectures:
   - type: legifrance
     reference: >-
@@ -144,6 +151,34 @@ sources:
       supprimés », et chacun, à son article 13 (JORFARTI000024565427, JORFARTI000024577815),
       les dit « applicables aux pensions prenant effet à compter du 1er janvier 2017 »
     date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024-04, « La surcote », § 2 et 3 : « le nombre de trimestres
+      nécessaires pour atteindre le seuil de déclenchement de la surcote » est de 160 jusqu'aux
+      nés de juin 1953 et aux droits ouverts avant le 1er juillet 2013 ; la période de surcote
+      commence « le lendemain (jour inclus) du jour de l'atteinte de la condition liée à la durée
+      d'assurance tous régimes ». De ses exemples, tous d'agents sédentaires, que le statut
+      `agent_ieg` ne porte pas, celui de Monsieur A, qui ne tient qu'à l'âge, se rejoue
+    date: 2026-12-26
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
+  - type: autre
+    reference: >-
+      CNIEG, page « Surcote » : « au-delà de la durée d'assurance requise, sans que cette durée
+      soit inférieure à 160 trimestres » ; Monsieur E, né le 31 janvier 1949, dont la durée est
+      « fixée à 152 trimestres mais qui ne peut être inférieure à 160 trimestres », et Madame F,
+      née le 31 mars 1959, que le dépôt rejoue ; « votre coefficient de surcote ne peut pas avoir
+      pour effet de porter votre coefficient total de pension au-delà de 100 % »
+    date: 2026-12-26
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/surcote.html
+  - type: autre
+    reference: >-
+      CPR (SNCF), « Simuler ma retraite » : « 0,75% par trimestre, pour les trimestres
+      supplémentaires cotisés et effectués entre le 1er juillet 2008 et le 31 décembre 2008,
+      1,25% par trimestre, pour les trimestres supplémentaires cotisés et effectués depuis le
+      1er janvier 2009 » ; l'âge de la surcote, de soixante ans (1956 et avant) à soixante-quatre
+      (1970 et au-delà)
+    date: 2026-12-26
+    url: https://www.cprpf.fr/actifs/preparer-ma-retraite/preparer-ma-retraite-rs/simuler-ma-retraite-rs/
 textes_a_rattacher:
 - reference: décret n° 2008-639, article 13, II (LEGIARTI000054622824)
 - reference: décret n° 2008-637, article 24, II (LEGIARTI000047914227)
@@ -167,6 +202,9 @@ textes_sans_effet:
     coefficient de majoration
 reformes:
 - regimes_speciaux_2008
+exemples:
+- cnieg_2024_04_surcote_monsieur_a
+- cnieg_surcote_madame_f
 code:
   interrupteurs:
     age_surcote_regimes_speciaux: true
@@ -178,6 +216,8 @@ code:
     et depuis le 1er juillet 2008 jusqu'à la date d'effet de la pension, les services comptés
     « pour leur durée », au mois, l'année du départ comprise, et les seuls « trimestres
     entiers » du total retenus (`trimestresCotisesAuMois`, comme à la Banque de France).
+    `surcote_seuil_minimal`, que posent les périodes des IEG depuis 2008 : la durée requise n'y
+    est pas comptée sous cent soixante trimestres.
     `liquider.coefficient_surcote_regimes_speciaux` : ceux de 2009 et après au taux de la
     période (`surcote_par_trimestre`), ceux de 2008 au taux que le barème `fonction_publique`
     de `legislation/surcote_baremes.csv` donne à leur date, 0,75 % ; au plus
@@ -200,7 +240,8 @@ code:
   parametres: >-
     regimes/comedie_francaise.yaml, regimes/crpcen.yaml, regimes/ieg.yaml,
     regimes/opera_de_paris.yaml, regimes/ratp.yaml, regimes/sncf.yaml :
-    surcote_par_trimestre, surcote_trimestres_maximum, duree_requise_trimestres, age_ouverture ;
+    surcote_par_trimestre, surcote_trimestres_maximum, surcote_seuil_minimal,
+    duree_requise_trimestres, age_ouverture ;
     legislation/age_surcote_regimes_speciaux.csv : age ; legislation/ages_surcote_regimes.csv :
     age ; legislation/surcote_baremes.csv :
     fonction_publique

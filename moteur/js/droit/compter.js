@@ -189,8 +189,8 @@ export class TrimestresAssimiles {
 /**
  * Ce que l'emploi classé ajoute dans le régime qui le pensionne : des services
  * liquidés, sous le pourcentage maximum sauf `auDelaDuMaximum` ; de la durée
- * tous régimes, que la surcote du fonctionnaire ne lit pas (L. 14, III), ni,
- * depuis 2017, celle des régimes spéciaux ; une majoration de la seule durée
+ * tous régimes, que la surcote ne lit plus, au régime et à la date que porte la
+ * fiche `surcote_sans_bonifications` ; une majoration de la seule durée
  * que ce régime oppose à sa décote. En trimestres entiers, sauf la bonification
  * que son règlement n'arrondit qu'au décompte final. Voir `TrimestresEmploi` du
  * Python.
@@ -481,8 +481,8 @@ export class Durees {
 
   /**
    * Ce que la durée d'assurance de ces régimes, `trimestres` et leur écart au
-   * jour, doit aux emplois classés : la surcote du fonctionnaire ne le lit pas
-   * (L. 14, III), ni celle que nomme `surcoteSansBonifications` (`liquider.js`).
+   * jour, doit aux emplois classés : la surcote ne le lit pas, aux régimes et
+   * aux dates que porte sa fiche (`bonificationsHorsSurcote`, `liquider.js`).
    */
   dureeHorsSurcote(membres) {
     return this.emplois.reduce((somme, e) => somme + enTrimestres(e.duree), 0)

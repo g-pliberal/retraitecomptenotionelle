@@ -527,7 +527,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
             pensions.length,
             ignorerPenaliteAge ? 1.0 : abattementPoints(
               moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
-              anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0),
+              anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0, false, null,
+              durees, false, code),
             regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
               moteur, code, carriere, parLaCarriereLongue(code)), conjointHorsForfait(code));
         }
@@ -1332,18 +1333,21 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // classé, depuis l'âge anticipé ou minoré majoré de cinq ou dix ans
       // (XXIV, D, de la loi du 14 avril 2023) —, et le militaire n'en a
       // aucune : le III de l'article L. 14 ne la donne qu'au « fonctionnaire
-      // civil », et ne lit pas les bonifications des emplois classés, que les
-      // règlements des régimes spéciaux en écartent à leur tour.
+      // civil ». Les bonifications des emplois classés n'y comptent pas, au
+      // régime que nomme leur fiche (`bonificationsHorsSurcote`).
       // Le régime spécial et le code des pensions comptés au jour lisent leurs
       // « trimestres entiers » d'une durée d'assurance comptée au jour (L. 14,
       // I et III ; SNCF, décret n° 2008-639, article 13, II et III).
-      const horsSurcote = surcoteSansBonifications(moteur, periode, code, carriere)
-        ? durees.dureeHorsSurcote(membres) : 0;
+      const ageOuverture = ouvrir.ageSurcote(moteur, periode, carriere);
+      // Le seuil au-delà duquel elle se compte : la durée requise, et cent
+      // soixante trimestres au moins aux IEG.
+      const seuil = Math.max(requis, periode.surcote_seuil_minimal ?? 0);
+      const horsSurcote = bonificationsHorsSurcote(moteur, periode, code, carriere, durees,
+        membres, trimestres, seuil, ageOuverture);
       const dureeDeLaSurcote = auJour && ["special", "fonction_publique"].includes(
         moteur.catalogue.obtenir(code).famille)
         ? Math.floor(trimestres + ecartAuJour - horsSurcote + 1e-9) : trimestres - horsSurcote;
-      let supplementaires = Math.max(0, dureeDeLaSurcote - requis);
-      const ageOuverture = ouvrir.ageSurcote(moteur, periode, carriere);
+      let supplementaires = Math.max(0, dureeDeLaSurcote - seuil);
       if (periode.surcote_par_trimestre && supplementaires > 0
           && ageLiquidation >= ageOuverture
           && ouvrir.droitMilitaire(moteur, periode, carriere) === null) {
@@ -1361,7 +1365,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           // vigueur quand il a été accompli, depuis le trimestre qui suit
           // l'âge légal (D. 351-1-4).
           const [coefficient, fiabiliteSurcote] = coefficientSurcoteDatee(
-            moteur, periode, carriere, trimestres, requis, supplementaires, ageOuverture,
+            moteur, periode, carriere, trimestres - horsSurcote, seuil, supplementaires,
+            ageOuverture,
           );
           coefficientSurcote = coefficient;
           if (fiabiliteSurcote !== null) {
@@ -1371,7 +1376,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           // « les trimestres entiers » d'une durée qui « totalise la durée
           // des services » (SNCF, décret n° 2008-639, article 13, II et III).
           coefficientSurcote = coefficientSurcoteRegimesSpeciaux(
-            moteur, periode, carriere, dureeDeLaSurcote, requis, ageOuverture);
+            moteur, periode, carriere, dureeDeLaSurcote, seuil, ageOuverture);
         } else {
           supplementaires = Math.min(
             supplementaires,
@@ -2791,7 +2796,8 @@ export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve
     coefficient = abattementPoints(
       moteur, periode, carriere, trimestres,
       dureeDuRegimeEnPoints(moteur, periode, carriere, requis), ageLiquidation,
-      anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0,
+      anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0, false, null, durees,
+      false, code,
     );
   }
   const minoration = Math.min(coefficient, 1.0);
@@ -4709,20 +4715,33 @@ export function millesimeDuBareme(moteur, periode, carriere, anneeLiquidation) {
 /** La surcote des régimes spéciaux ne compte que les trimestres d'après le 1er juillet 2008. */
 const SURCOTE_REGIMES_SPECIAUX_DEPUIS = new DateMois(2008, 7);
 
-/** La fiche des régimes spéciaux dont la surcote ne lit pas les bonifications de services. */
+/** La fiche des régimes dont la surcote ne lit pas les bonifications de services. */
 export const FICHE_SURCOTE_SANS_BONIFICATIONS = "surcote_sans_bonifications";
 
 /**
- * La surcote de ce régime écarte-t-elle de la durée d'assurance les bonifications
- * de services, « quel que soit le régime de retraite de base au titre duquel elles
- * ont été acquises » ? Celle du code des pensions (L. 14, III), au barème qu'en porte
- * la période, et celle des régimes spéciaux que la fiche nomme à la date d'effet.
+ * Les trimestres de bonifications de services que la surcote de ce régime écarte de
+ * la durée d'assurance, « quel que soit le régime de retraite de base au titre duquel
+ * elles ont été acquises », à la date d'effet de la pension. Aucun pour qui avait, ces
+ * bonifications comprises, l'âge et la durée de la surcote au jour que la fiche donne
+ * au régime : la règle d'avant lui reste (loi n° 2011-1906, article 86, V).
  */
-function surcoteSansBonifications(moteur, periode, code, carriere) {
-  return periode.surcote_bareme === "fonction_publique" || (
-    moteur.catalogue.obtenir(code).famille === "special" && moteur.fichesDatees.version(
-      FICHE_SURCOTE_SANS_BONIFICATIONS, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET)
-      .parametres.regimes.includes(code));
+function bonificationsHorsSurcote(moteur, periode, code, carriere, durees, membres, trimestres,
+  requis, ageSurcote) {
+  const regle = moteur.fichesDatees.version(FICHE_SURCOTE_SANS_BONIFICATIONS,
+    dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET).parametres.regimes[code];
+  const bonifications = regle === undefined ? 0 : durees.dureeHorsSurcote(membres);
+  const limite = regle?.conditions_reunies_au_plus_tard;
+  if (bonifications > 0 && limite !== undefined) {
+    // L'âge vient au jour de l'anniversaire, la durée au dernier jour de son dernier mois.
+    const jours = (mois, jour) => mois.rang * 31 + jour;
+    const dernier = jours(chrono.moisDe(limite), Number(limite.slice(8)));
+    const duree = moisDeLaDureeRequise(periode, carriere, trimestres, requis);
+    if (jours(carriere.moisDeLAnniversaire(ageSurcote), carriere.jour_naissance ?? 1) <= dernier
+        && duree !== null && jours(duree.plusMois(-1), 31) <= dernier) {
+      return 0;
+    }
+  }
+  return bonifications;
 }
 
 /**
@@ -6413,7 +6432,7 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
   }
   return surcotePoints(
     moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
-    trimestresRegime, code,
+    trimestresRegime, code, durees,
   );
 }
 
@@ -6466,6 +6485,69 @@ function moisDeLAnnee(carriere, annee) {
 }
 
 /**
+ * La surcote du code des pensions, et celle des régimes spéciaux réformés en 2008,
+ * se comptent en durée, depuis le mois où l'âge est révolu, et non en trimestres
+ * civils (L. 14, III ; SNCF, décret n° 2008-639, article 13, II et III).
+ */
+function surcoteEnDuree(periode) {
+  return periode.surcote_bareme === "fonction_publique"
+    || BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote);
+}
+
+/** Les trimestres de chaque année de la carrière, et ceux qui ne tiennent à aucune. */
+function dureeParAnnee(carriere, trimestres) {
+  const parAnnee = carriere.trimestresParAnnee(carriere.lignes.filter(
+    (ligne) => ligne.annee <= carriere.anneeLiquidation,
+  ));
+  let horsAnnees = trimestres;
+  for (const valides of parAnnee.values()) {
+    horsAnnees -= valides;
+  }
+  return [parAnnee, horsAnnees];
+}
+
+/**
+ * Le premier mois qui suit l'acquisition de la durée que la surcote requiert,
+ * les trimestres d'une année pris depuis janvier ; `null` si la carrière ne
+ * l'atteint pas. Les trimestres qui ne tiennent à aucune année (majoration pour
+ * enfants, bonifications) sont réputés acquis d'emblée.
+ */
+function moisDeLaDureeRequise(periode, carriere, trimestres, requis) {
+  const [parAnnee, horsAnnees] = dureeParAnnee(carriere, trimestres);
+  let acquis = horsAnnees;
+  if (acquis >= requis) {
+    return SURCOTE_DEPUIS;
+  }
+  const enDuree = surcoteEnDuree(periode);
+  // L'année d'emploi de moins de trois mois ne valide aucun trimestre, mais ses
+  // mois comptent dans une durée.
+  const annees = new Set(parAnnee.keys());
+  for (const ligne of enDuree ? carriere.lignes : []) {
+    if (ligne.cotise && ligne.annee <= carriere.anneeLiquidation
+        && carriere.partRetenue(ligne.annee) < 0.25) {
+      annees.add(ligne.annee);
+    }
+  }
+  for (const annee of [...annees].sort((a, b) => a - b)) {
+    const valides = parAnnee.get(annee) ?? 0;
+    // Le code des pensions compte sa durée au jour (L. 14, I) : l'année y
+    // apporte ses mois, trois par trimestre, depuis son premier mois, et la
+    // durée requise est atteinte au mois où ils la complètent, non au
+    // trimestre civil (L. 14, III).
+    const mois = enDuree ? moisDeLAnnee(carriere, annee) : null;
+    const apport = mois === null ? valides : Math.min(4, Math.max(valides, mois[1] / 3));
+    if (acquis + apport >= requis - 1e-9) {
+      const manquants = requis - acquis;
+      return mois === null
+        ? new DateMois(annee, 1).plusMois(3 * manquants)
+        : mois[0].plusMois(Math.ceil(3 * manquants - 1e-9));
+    }
+    acquis += apport;
+  }
+  return null;
+}
+
+/**
  * Coefficient de surcote, trimestre civil par trimestre civil.
  *
  * Règle de la circulaire Cnav 2018-04 (point 2) : la PÉRIODE DE RÉFÉRENCE
@@ -6484,29 +6566,21 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
   ageOuverture) {
   const anneeLiquidation = carriere.anneeLiquidation;
   const dateLegal = carriere.moisDeLAnniversaire(ageOuverture);
-  // La fonction publique compte des durées, depuis le premier mois où l'âge
-  // est révolu, et non des trimestres civils : voir le Python.
-  const enDuree = REGIMES_CODE_DES_PENSIONS.has(periode.regime);
+  const enDuree = surcoteEnDuree(periode);
   const trimestreLegal = Math.floor((dateLegal.mois - 1) / 3);
   const debutAge = enDuree
     ? carriere.dateDeLAge(ageOuverture)
     : new DateMois(dateLegal.annee, 1).plusMois(3 * (trimestreLegal + 1));
 
-  const parAnnee = carriere.trimestresParAnnee(carriere.lignes.filter(
-    (ligne) => ligne.annee <= anneeLiquidation,
-  ));
+  const [parAnnee, horsAnnees] = dureeParAnnee(carriere, trimestres);
   const cotisesParAnnee = carriere.trimestresParAnnee(carriere.lignes.filter(
     (ligne) => ligne.cotise && ligne.annee <= anneeLiquidation,
   ));
-  let acquis = trimestres;
-  for (const valides of parAnnee.values()) {
-    acquis -= valides;
-  }
   // La durée totale au terme de chaque trimestre civil, les trimestres d'une
-  // année pris depuis janvier, comme pour la durée requise ci-dessous : la MSA
-  // des non-salariés y lit son seuil de cent soixante-quatre trimestres
-  // (`surcote_seuil_de_duree`, D. 732-42, décret n° 2006-1611).
-  const horsAnnees = acquis;
+  // année pris depuis janvier, comme pour la durée requise
+  // (`moisDeLaDureeRequise`) : la MSA des non-salariés y lit son seuil de cent
+  // soixante-quatre trimestres (`surcote_seuil_de_duree`, D. 732-42, décret
+  // n° 2006-1611).
   const dureeAuTrimestre = (date) => {
     let duree = horsAnnees;
     for (const [annee, valides] of parAnnee) {
@@ -6518,29 +6592,7 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
     }
     return duree;
   };
-  let debutDuree = null;
-  if (acquis >= requis) {
-    debutDuree = SURCOTE_DEPUIS;
-  }
-  for (const annee of [...parAnnee.keys()].sort((a, b) => a - b)) {
-    if (debutDuree !== null) {
-      break;
-    }
-    const valides = parAnnee.get(annee);
-    // Le code des pensions compte sa durée au jour (L. 14, I) : l'année y
-    // apporte ses mois, trois par trimestre, depuis son premier mois, et la
-    // durée requise est atteinte au mois où ils la complètent, non au
-    // trimestre civil (L. 14, III).
-    const mois = enDuree ? moisDeLAnnee(carriere, annee) : null;
-    const apport = mois === null ? valides : Math.min(4, Math.max(valides, mois[1] / 3));
-    if (acquis + apport >= requis - 1e-9) {
-      const manquants = requis - acquis;
-      debutDuree = mois === null
-        ? new DateMois(annee, 1).plusMois(3 * manquants)
-        : mois[0].plusMois(Math.ceil(3 * manquants - 1e-9));
-    }
-    acquis += apport;
-  }
+  const debutDuree = moisDeLaDureeRequise(periode, carriere, trimestres, requis);
   if (debutDuree === null) {
     return [1.0, null];
   }
@@ -6601,7 +6653,7 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
 }
 
 export function surcotePoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
-  anneeLiquidation, trimestresRegime = 0, code = null) {
+  anneeLiquidation, trimestresRegime = 0, code = null, durees = null) {
   const mode = periode.surcote_points;
   if (mode === "aucune") {
     return 1.0;
@@ -6622,8 +6674,10 @@ export function surcotePoints(moteur, periode, carriere, trimestres, requis, age
     return 1.0;
   }
   if (mode === "regime_general") {
-    let supplementaires = Math.max(0, trimestres - requis);
     const ageOuverture = ouvrir.ageOuvertureCommun(moteur, periode, carriere);
+    const comptes = durees === null ? trimestres : trimestres - bonificationsHorsSurcote(
+      moteur, periode, code, carriere, durees, [code], trimestres, requis, ageOuverture);
+    let supplementaires = Math.max(0, comptes - requis);
     if (supplementaires <= 0 || ageLiquidation < ageOuverture
         || ouvrir.droitMilitaire(moteur, periode, carriere) !== null) {
       return 1.0;
@@ -6634,7 +6688,7 @@ export function surcotePoints(moteur, periode, carriere, trimestres, requis, age
       // annuités (la CNAVPL, R. 643-8 : 0,75 % avant le 1er septembre 2023,
       // 1,25 % ensuite).
       return coefficientSurcoteDatee(
-        moteur, periode, carriere, trimestres, requis, supplementaires, ageOuverture,
+        moteur, periode, carriere, comptes, requis, supplementaires, ageOuverture,
       )[0];
     }
     supplementaires = Math.min(

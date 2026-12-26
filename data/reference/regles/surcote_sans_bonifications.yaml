@@ -1,12 +1,32 @@
 schema_version: 1
 id: surcote_sans_bonifications
 intitule: >-
-  La durée d'assurance qui ouvre la surcote d'un régime spécial ne compte plus les
-  bonifications de services, hors celles des enfants et du handicap, quel que soit le régime
-  qui les a accordées : à la Banque de France depuis le 1er janvier 2016, à la SNCF, à la
-  RATP, aux IEG, à la CRPCEN, à l'Opéra et à la Comédie-Française depuis le 1er janvier 2017.
+  La durée d'assurance qui ouvre la surcote ne compte plus les bonifications de services, hors
+  celles des enfants et du handicap, quel que soit le régime qui les a accordées : aux salariés,
+  aux indépendants, aux exploitants agricoles, aux libéraux, aux avocats et aux fonctionnaires
+  qui n'avaient pas l'âge et la durée de la surcote avant 2013 ; à la Banque de France depuis le
+  1er janvier 2016 ; à la SNCF, à la RATP, aux IEG, à la CRPCEN, à l'Opéra et à la
+  Comédie-Française depuis le 1er janvier 2017.
 domaine: decote_surcote
-regimes: [banque_de_france, comedie_francaise, crpcen, ieg, opera_de_paris, ratp, sncf]
+regimes:
+- banque_de_france
+- canssm_personnel
+- cavimac
+- cnavpl
+- cnbf
+- cnracl
+- comedie_francaise
+- crpcen
+- fonction_publique_etat
+- fspoeie
+- ieg
+- msa_non_salaries
+- msa_salaries
+- opera_de_paris
+- ratp
+- regime_general
+- rsi
+- sncf
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
@@ -15,38 +35,91 @@ lit:
   (Durees.emplois)
 - liquidation.date_effet
 ecrit:
-- la durée d'assurance que la surcote compare à la durée requise et aux cent soixante
-  trimestres
+- la durée d'assurance que la surcote compare à la durée requise, et aux cent soixante
+  trimestres des régimes spéciaux
 dates_qui_decident:
 - liquidation.date_effet
-# `regimes` : les régimes spéciaux dont la surcote écarte les bonifications à cette date.
-# Le code des pensions les écarte aussi (L. 14, III) : le moteur le lit du barème de surcote
-# de la période, que le personnel statutaire de la CANSSM a « par référence ».
+# `regimes` : les régimes dont la surcote écarte les bonifications à cette date ; et, pour
+# certains, `conditions_reunies_au_plus_tard` : le dernier jour où l'assuré qui réunissait l'âge
+# et la durée de la surcote, bonifications comprises, les garde. La loi dit « avant le 1er janvier
+# 2013 » ; la CNIEG, une surcote commencée avant le 1er janvier 2017, et elle commence « le
+# lendemain » : le 30 décembre 2016.
 versions:
-- id: avant_2016
+- id: avant_2013
   statut: lue
   textes:
-  - {id: LEGIARTI000032935163, article: "décret n° 2008-639, article 13", en_vigueur: 2016-07-24, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006742670, article: "code de la sécurité sociale, L. 351-1-2", en_vigueur: 2003-08-22, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006585548, article: "code rural, L. 732-25-1", en_vigueur: 2004-07-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019959509, article: "code de la sécurité sociale, L. 723-10-1", en_vigueur: 2008-12-19, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019959477, article: "code de la sécurité sociale, L. 643-3", en_vigueur: 2008-12-19, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019959691, article: "code des pensions civiles et militaires de retraite, L. 14", en_vigueur: 2008-12-19, lu_le: 2026-12-26}
+  - {id: LEGIARTI000020085562, article: "décret n° 2008-639, article 13", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
   - {id: LEGIARTI000023732870, article: "décret n° 2008-637, article 24", en_vigueur: 2011-03-21, lu_le: 2026-12-26}
-  - {id: LEGIARTI000031800065, article: "statut des IEG, annexe 3, article 10", en_vigueur: 2016-01-01, lu_le: 2026-12-26}
   - {id: LEGIARTI000020057012, article: "décret n° 90-1215, article 85-1", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
-  - {id: LEGIARTI000030058962, article: "décret n° 68-382, article 14", en_vigueur: 2015-01-01, lu_le: 2026-12-26}
   - {id: LEGIARTI000020057002, article: "décret n° 68-960, article 12", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
   - {id: LEGIARTI000020085558, article: "décret n° 2007-262, annexe, article 33", en_vigueur: 2009-01-01, lu_le: 2026-12-26}
-  nee_de: LEGIARTI000020085558
+  nee_de: LEGIARTI000006742670
   bornes:
-    liquidation.date_effet: [null, 2016-01-01]
+    liquidation.date_effet: [null, 2013-01-01]
   contenu:
     droit: >-
-      « La durée d'assurance totalise la durée des services et des bonifications prises en
-      compte pour la liquidation » (IEG, annexe 3, article 10, III), et rien n'en écarte une
-      bonification pour la surcote.
+      « La durée d'assurance totalise la durée des services et bonifications admissibles en
+      liquidation » (code des pensions, L. 14, I), et rien n'en écarte une bonification pour la
+      surcote. La loi du 9 novembre 2010 l'a écrit à L. 14, III, et à L. 351-1-2 (article 50),
+      sans que ce soit appliqué : « Cet article, qui prévoyait un décret d'application, n'est
+      toutefois pas entré en vigueur à ce jour » (réponse à la question n° 130559, Journal
+      officiel du 19 juin 2012).
     parametres:
-      regimes: []
+      regimes: {}
   exemples: aucun trouvé
   exemples_cherches: >-
     le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et la circulaire de la CNIEG
     n° 2024-04 : aucun de leurs exemples de surcote ne porte de bonification de services
+- id: loi_du_21_decembre_2011
+  statut: lue
+  textes:
+  - {id: JORFARTI000025006401, article: "loi n° 2011-1906, article 86", publie_le: 2011-12-22, lu_le: 2026-12-26}
+  - {id: LEGIARTI000025014540, article: "code de la sécurité sociale, L. 351-1-2", en_vigueur: 2011-12-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000025014520, article: "code rural, L. 732-25-1", en_vigueur: 2011-12-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000025014525, article: "code de la sécurité sociale, L. 723-10-1, I", en_vigueur: 2011-12-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000025014529, article: "code de la sécurité sociale, L. 643-3, I", en_vigueur: 2011-12-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000025014534, article: "code des pensions civiles et militaires de retraite, L. 14, III", en_vigueur: 2011-12-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000025014511, article: "code de la sécurité sociale, L. 634-2", en_vigueur: 2011-12-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019959668, article: "code de la sécurité sociale, L. 382-27", en_vigueur: 2008-12-19, lu_le: 2026-12-26}
+  nee_de: JORFARTI000025006401
+  bornes:
+    liquidation.date_effet: [2013-01-01, 2016-01-01]
+  contenu:
+    droit: >-
+      « Toutefois, les bonifications de durée de services et majorations de durée d'assurance,
+      à l'exclusion de celles accordées au titre des enfants et du handicap, prévues par les
+      dispositions législatives et réglementaires, quel que soit le régime de retraite de base
+      au titre duquel elles ont été acquises, ne sont pas prises en compte dans la durée
+      d'assurance tous régimes confondus pour apprécier le dépassement de la limite »
+      (L. 351-1-2, que L. 634-2 et L. 382-27 rendent applicable aux indépendants et aux ministres
+      des cultes) ; la même phrase chez les exploitants, les avocats, les libéraux et les
+      fonctionnaires. Elle « n'est pas applicable aux assurés qui remplissent, avant le
+      1er janvier 2013, les conditions d'âge et de durée d'assurance ouvrant droit au bénéfice de
+      la majoration de pension », dans la « rédaction antérieure » (article 86, V), qui comptait
+      ces bonifications.
+    parametres:
+      regimes:
+        canssm_personnel: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cavimac: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnavpl: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnbf: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnracl: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        fonction_publique_etat: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        fspoeie: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        msa_non_salaries: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        msa_salaries: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        regime_general: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        rsi: {conditions_reunies_au_plus_tard: "2012-12-31"}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et la page « La surcote » du
+    service des retraites de l'État, qui dit la règle sans l'illustrer ; les exemples de la
+    CNRACL ne se lisent que par extraits, son site étant fermé jusqu'au 27 décembre
 - id: banque_de_france_de_2016
   statut: lue
   textes:
@@ -64,7 +137,19 @@ versions:
       pour le calcul de la durée d'assurance » (annexe, article 33), pour les « pensions
       prenant effet à compter du 1er janvier 2016 ».
     parametres:
-      regimes: [banque_de_france]
+      regimes:
+        banque_de_france: {}
+        canssm_personnel: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cavimac: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnavpl: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnbf: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnracl: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        fonction_publique_etat: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        fspoeie: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        msa_non_salaries: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        msa_salaries: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        regime_general: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        rsi: {conditions_reunies_au_plus_tard: "2012-12-31"}
   exemples: aucun trouvé
   exemples_cherches: >-
     le 26 décembre 2026, tests/temoins/exemples_officiels.yaml : aucun exemple de la Banque
@@ -91,73 +176,178 @@ versions:
   contenu:
     droit: >-
       La même phrase entre dans les six autres règlements, dont les décrets de 2011 la disent
-      applicable « aux pensions prenant effet à compter du 1er janvier 2017 ».
+      applicable « aux pensions prenant effet à compter du 1er janvier 2017 ». La caisse des IEG
+      garde les bonifications « si le début de la période de surcote intervient avant le
+      1er janvier 2017 » (circulaire n° 2024-04, § 2) : le modèle la suit.
     parametres:
-      regimes: [banque_de_france, comedie_francaise, crpcen, ieg, opera_de_paris, ratp, sncf]
+      regimes:
+        banque_de_france: {}
+        comedie_francaise: {}
+        crpcen: {}
+        ieg: {conditions_reunies_au_plus_tard: "2016-12-30"}
+        opera_de_paris: {}
+        ratp: {}
+        sncf: {}
+        canssm_personnel: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cavimac: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnavpl: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnbf: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        cnracl: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        fonction_publique_etat: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        fspoeie: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        msa_non_salaries: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        msa_salaries: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        regime_general: {conditions_reunies_au_plus_tard: "2012-12-31"}
+        rsi: {conditions_reunies_au_plus_tard: "2012-12-31"}
   exemples: aucun trouvé
   exemples_cherches: >-
     le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et la circulaire de la CNIEG
     n° 2024-04 : aucun de leurs exemples de surcote ne porte de bonification de services
 approximations:
-- version: reglements_de_2017
+- version: [loi_du_21_decembre_2011, banque_de_france_de_2016, reglements_de_2017]
   ecart: >-
-    La CNIEG garde les bonifications dans cette durée « si le début de la période de surcote
-    intervient avant le 1er janvier 2017 » (circulaire n° 2024-04, § 2), ce que le décret
-    n'écrit pas : le modèle les écarte de toute pension prenant effet depuis cette date.
+    « Un décret fixe la liste des bonifications et majorations auxquelles s'applique le présent
+    alinéa » : il n'a jamais été publié. Le modèle écarte toutes les bonifications de services
+    qu'il compte, comme le service des retraites de l'État.
   effet: >-
-    à l'agent des IEG qui avait l'âge et la durée avant 2017 et n'est parti qu'après, un
-    trimestre de surcote ou deux pour ses années d'appel ; bien plus à l'ancien militaire, si
-    la caisse garde aussi le cinquième de ses années d'armée, ce que sa circulaire ne dit pas
-- version: [avant_2016, banque_de_france_de_2016, reglements_de_2017]
-  ecart: >-
-    La même phrase est dans le code des pensions (L. 14, III) et dans celui de la sécurité
-    sociale (L. 351-1-2) depuis le 11 novembre 2010 (loi n° 2010-1330, article 50) : le
-    modèle l'applique au fonctionnaire dès 2004, et ne l'applique pas au régime général.
-  effet: >-
-    l'ancien militaire ou policier parti du régime général après l'âge légal, sans la durée
-    requise hors bonifications : jusqu'à vingt trimestres de surcote de trop
+    aucun connu chez les fonctionnaires, dont le juge écarte ces bonifications sans le décret
+    (tribunal administratif de Paris, n° 1310485, 4 juillet 2014) ; la pratique de la Cnav et de
+    la MSA reste à lire
+textes_sans_effet:
+- id: LEGIARTI000053280388
+  article: code de la sécurité sociale, L. 643-3
+  en_vigueur: 2025-12-31
+  motif: >-
+    la rédaction récrit le II, les carrières longues (« dans les conditions définies à l'article
+    L. 351-1-1 ») ; le I, où est la phrase sur les bonifications, reste mot pour mot
+- id: LEGIARTI000048844775
+  article: code des pensions civiles et militaires de retraite, L. 14
+  en_vigueur: 2023-12-31
+  motif: >-
+    la rédaction dit « aux majorations de durée d'assurance mentionnées à l'article L. 12 quater
+    du présent code et à l'article 78 de la loi », là où celle d'avant ne nommait que la
+    majoration de l'article 78 ; le reste, mot pour mot, dont le III
+- id: LEGIARTI000048697351
+  article: code de la sécurité sociale, L. 382-27
+  en_vigueur: 2023-12-28
+  motif: >-
+    la rédaction ajoute « et L. 358-1 à L. 358-7 », les pensions d'orphelin ; elle renvoie
+    toujours aux « articles L. 351-1 à L. 351-1-3 », donc à la surcote de L. 351-1-2
+- id: LEGIARTI000048697333
+  article: code de la sécurité sociale, L. 634-2
+  en_vigueur: 2023-12-28
+  motif: >-
+    la rédaction ajoute « et VIII » aux « chapitres Ier à V du titre V du livre III », où est
+    toujours L. 351-1-2
 sources:
   lu_le: 2026-12-26
   prochaine_relecture: 2027-12-26
   a_relire:
   - >-
-    Lire le décret qui fixe « la liste des bonifications et majorations de durée auxquelles
-    s'applique le présent alinéa » (L. 14, III), que les sept règlements reprennent : les
-    index LEGI et JORF ne l'ont pas rendu le 26 décembre 2026.
+    Lire la circulaire de la Cnav n° 2018-04 du 1er février 2018, « Majoration de la retraite
+    dite surcote », § 2, pour savoir si la caisse écarte ces bonifications sans attendre le
+    décret : son site répond 503 le 26 décembre 2026. Les extraits que les moteurs de recherche
+    en donnent ne le disent pas.
+  - >-
+    Relire la page de la CNRACL « Calcul de la surcote », fermée jusqu'au 27 décembre 2026 : les
+    moteurs de recherche en donnent « la durée d'assurance tous régimes confondus à laquelle on
+    soustrait les trimestres correspondants aux bonifications et majorations, autres que celles
+    accordées au titre des enfants et du handicap ». Son règlement (décret n° 2003-1306,
+    article 20) et celui des ouvriers de l'État (n° 2004-1056, article 16) n'ont pas la phrase.
+  - >-
+    Savoir si les caisses de la SNCF, de la RATP, des clercs, de l'Opéra, de la Comédie-Française
+    et de la Banque de France gardent, comme celle des IEG, les bonifications de qui surcotait
+    déjà quand leur règlement les a écartées : leurs décrets ne le disent pas.
   lectures:
   - type: legifrance
     reference: >-
       loi n° 2010-1330 du 9 novembre 2010, article 50 (JORFARTI000023022199), qui met la phrase
-      aux codes des pensions et de la sécurité sociale
+      aux codes des pensions et de la sécurité sociale ; loi n° 2011-1906 du 21 décembre 2011,
+      article 86 (JORFARTI000025006401), qui la récrit, l'étend aux libéraux, aux avocats et aux
+      exploitants, et en dispense les droits ouverts avant 2013
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      Assemblée nationale, réponse à la question n° 130559, Journal officiel du 19 juin 2012,
+      page 4210 : l'article 50 de la loi de 2010 « n'est toutefois pas entré en vigueur à ce
+      jour, compte tenu de sa rédaction jugée ambiguë par le Conseil d'Etat », et celui de 2011
+      « ne s'appliquera pas aux agents ayant commencé à faire de la surcote avant le 1er janvier
+      2013 »
+    date: 2026-12-26
+    url: https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE130559.pdf
+  - type: autre
+    reference: >-
+      Sénat, rapport sur le projet de loi de financement de la sécurité sociale pour 2012, à
+      l'article qui devient le 86 : la limite vise les « affiliés du régime général et des
+      régimes alignés [...], ces derniers pouvant avoir obtenu des bonifications de durée
+      d'assurance s'ils ont relevé du régime des fonctionnaires au cours de leur carrière »
+    date: 2026-12-26
+    url: https://www.senat.fr/rap/l11-074-7/l11-074-773.html
+  - type: autre
+    reference: >-
+      service des retraites de l'État, « La surcote » : « seules sont comprises dans la durée
+      d'assurance tous régimes les bonifications de durée de services et majorations de durée
+      d'assurance accordées au titre des enfants et du handicap »
+    date: 2026-12-26
+    url: https://retraitesdeletat.gouv.fr/actif/le-calcul-de-ma-retraite/la-surcote
+  - type: autre
+    reference: >-
+      ministère des Armées, fiches pratiques « Les pensions de retraite », fiche n° 16, janvier
+      2024, pour les fonctionnaires et les ouvriers de l'État : après les services et les
+      bonifications d'enfants, « Toutes les autres bonifications sont » exclues du calcul de la
+      surcote
+    date: 2026-12-26
+    url: https://www.unsa-defense.org/wp-content/uploads/2024/07/2024_derniere_version_NP_DRHMD_retraite_fiches-pratiques.pdf
+  - type: autre
+    reference: >-
+      tribunaux administratifs de Paris, n° 1310485, 4 juillet 2014, et de Bordeaux, n° 1401704,
+      25 juin 2015 (bulletins du service des retraites de l'État n° 506 et 509) : l'application de
+      la phrase « n'était pas impossible en l'absence du décret » (Paris)
     date: 2026-12-26
   - type: legifrance
     reference: >-
-      chaque rédaction des sept articles depuis 2009, dans l'index LEGI à jour au 20 décembre
-      2026, et la note qui date l'application de la phrase à la CRPCEN
+      chaque rédaction des sept règlements spéciaux depuis 2009, dans l'index LEGI à jour au
+      20 décembre 2026, et la note qui date l'application de la phrase à la CRPCEN
       (LEGIARTI000024573568), à l'Opéra (LEGIARTI000029135161), à la Comédie-Française
       (LEGIARTI000024579850) et à la Banque de France (LEGIARTI000025882187)
+    date: 2026-12-26
+  - type: jorf
+    reference: >-
+      personnel de la CANSSM : son statut, « établi par référence directe au statut des
+      fonctionnaires de l'Etat », renvoie au code des pensions (JORFARTI000021334678)
     date: 2026-12-26
   - type: autre
     reference: >-
       CNIEG, circulaire n° 2024-04, « La surcote », § 2 : « les bonifications pour services
       actifs, militaires et insalubres sont exclues de la durée d'assurance constituant le
-      seuil de déclenchement de la surcote »
+      seuil de déclenchement de la surcote. Cette prise en compte est toutefois maintenue si le
+      début de la période de surcote intervient avant le 1er janvier 2017. »
     date: 2026-12-26
     url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
 code:
   javascript: >-
-    moteur/js/droit/liquider.js : surcoteSansBonifications, liquiderChaqueRegime ;
-    moteur/js/droit/compter.js : dureeHorsSurcote
-  parametres: "contenu.parametres de chaque version : regimes"
-  tests: [tests/test_surcote_regimes_speciaux.py, tests/test_service_national_regimes_speciaux.py]
+    moteur/js/droit/liquider.js : bonificationsHorsSurcote, moisDeLaDureeRequise,
+    liquiderChaqueRegime, surcotePoints ; moteur/js/droit/compter.js : dureeHorsSurcote
+  parametres: >-
+    contenu.parametres de chaque version : regimes
+  tests:
+  - tests/test_surcote_sans_bonifications.py
+  - tests/test_surcote_regimes_speciaux.py
+  - tests/test_service_national_regimes_speciaux.py
   moteur: >-
     la durée d'assurance de la surcote se lit sans les bonifications, au jour quand le régime
-    compte au jour
+    compte au jour, et la surcote court du mois où cette durée atteint la durée requise
 historique:
 - >-
   2026-12-26 — écrite : le modèle lisait dans la surcote des régimes spéciaux, et du
   personnel statutaire de la CANSSM, les bonifications qu'un autre régime ou le service
   national y met.
+- >-
+  2026-12-26 — étendue à la loi du 21 décembre 2011 : le modèle lisait encore ces
+  bonifications dans la surcote des salariés, des indépendants, des exploitants, des libéraux
+  et des avocats, et les écartait de celle du fonctionnaire dès 2004, même de qui surcotait
+  avant 2013.
 effet: >-
-  L'ancien militaire ou policier parti d'un régime spécial depuis 2017 : jusqu'à vingt
-  trimestres que sa surcote ne lit plus.
+  L'ancien militaire ou policier qui surcote dans un second métier : depuis 2013, sa surcote ne
+  lit plus jusqu'à vingt trimestres de bonification, s'il n'avait pas l'âge et la durée avant
+  cette année-là.

@@ -855,6 +855,7 @@ def _champs_du_paquet(p) -> dict:
                 "majoration_apres_age": p.majoration_apres_age,
                 "regles_de_l_anticipation": p.regles_de_l_anticipation,
                 "surcote_seuil_de_duree": p.surcote_seuil_de_duree,
+                "surcote_seuil_minimal": p.surcote_seuil_minimal,
                 "abattement_points": p.abattement_points,
                 "surcote_points": p.surcote_points,
                 "surcote_age_debut": p.surcote_age_debut,

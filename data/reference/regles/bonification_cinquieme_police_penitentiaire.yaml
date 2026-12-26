@@ -4,8 +4,9 @@ intitule: >-
   Bonification du cinquième des policiers actifs et des surveillants pénitentiaires :
   une annuité par cinq années de services super-actifs, cinq au plus, aux services
   liquidés dans la limite du pourcentage de 75 %, à la durée d'assurance de la décote
-  et non à celle de la surcote ; réduite, jusqu'en août 2023, des services accomplis
-  au-delà de cinquante-cinq ans, puis de cinquante-sept.
+  et non, depuis 2013, à celle de la surcote (`surcote_sans_bonifications`) ; réduite,
+  jusqu'en août 2023, des services accomplis au-delà de cinquante-cinq ans, puis de
+  cinquante-sept.
 domaine: duree
 regimes:
 - fonction_publique_etat

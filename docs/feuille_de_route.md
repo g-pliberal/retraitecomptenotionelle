@@ -8484,19 +8484,19 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 confrontée à six IA et à l'Union Retraite. Lire `docs/definitions.md` avant
 d'ajouter une fiche ou un chiffre. Reste, dans l'ordre : les effectifs de la
 Caisse des dépôts, sites rouverts le 28 décembre ; la décote des artisans
-d'avant juin 2009, leur réversion ; les bonifications militaires dans la
-surcote du privé ; les taux de cotisation de 2027, dès parution ; le chômage
-des maîtres du privé aux complémentaires, après 1994 ; la réforme calédonienne
-; les séries des fiches à une seule année ; la pension moyenne ; les règlements
-du port de Strasbourg et des sénateurs, un relevé de points d'un notaire
-d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux règles de la CNRACL
-; les listes de la Cnav.
+d'avant juin 2009, leur réversion ; le plafond de la surcote des IEG ; les taux
+de cotisation de 2027, dès parution ; le chômage des maîtres du privé aux
+complémentaires, après 1994 ; la réforme calédonienne ; les séries des fiches à
+une seule année ; la pension moyenne ; les règlements du port de Strasbourg et
+des sénateurs, un relevé de points d'un notaire d'Alsace-Moselle ; l'appel des
+artisans d'avant 1973 ; deux règles de la CNRACL ; les listes de la Cnav.
 Notes récentes :
 `193/2026-12-26-les-effectifs-du-second-classeur.md`,
 `193/2026-12-26-les-deux-analyses-de-claude.md`,
 `193/2026-12-26-l-allocation-des-liberaux.md`,
 `193/2026-12-26-la-retenue-des-regimes-speciaux.md`,
-`193/2026-12-26-la-reversion-des-commercants.md`.
+`193/2026-12-26-la-reversion-des-commercants.md`,
+`193/2026-12-26-la-surcote-sans-les-bonifications.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

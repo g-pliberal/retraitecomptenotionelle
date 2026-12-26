@@ -201,7 +201,9 @@ liquidation:
     notes: >-
       [PAR RENVOI] Loi n° 2008-1330 de financement de la sécurité sociale
       pour 2009 : la surcote passe de 0,75 % à 1,25 % par trimestre au
-      1er janvier 2009, comme à l'État.
+      1er janvier 2009, comme à l'État. LA DURÉE D'ASSURANCE S'Y COMPTE
+      PAR TRIMESTRES CIVILS, et non au jour comme à l'État : la surcote
+      peut y perdre un trimestre.
   - du: 2011-07-01
     au: 2023-09-01
     age_ouverture: 62

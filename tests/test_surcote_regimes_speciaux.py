@@ -167,15 +167,16 @@ def test_chaque_trimestre_de_surcote_a_le_taux_de_sa_date_dans_la_limite_du_decr
     # Partis en janvier 2016 : 150 requis à la SNCF, 161 à la Banque de France, où la règle vaut
     # dès cette année-là.
     ("agent_sncf", "sncf", 1952, 16), ("agent_banque_de_france", "banque_de_france", 1952, 3),
-    # Partis en janvier 2019 : 150 requis, 154 aux IEG, 158 à la CRPCEN, 162 à la
-    # Comédie-Française.
+    # Partis en janvier 2019 : 150 requis, 158 à la CRPCEN, 162 à la Comédie-Française.
     ("agent_sncf", "sncf", 1955, 14), ("agent_ratp", "ratp", 1955, 14),
-    ("personnel_opera", "opera_de_paris", 1955, 14), ("agent_ieg", "ieg", 1955, 10),
+    ("personnel_opera", "opera_de_paris", 1955, 14),
     ("clerc_de_notaire", "crpcen", 1955, 6),
     ("personnel_comedie_francaise", "comedie_francaise", 1955, 2),
-    # Parti en janvier 2014, 162 requis : le statut de la caisse des mines applique à son
-    # personnel le code des pensions, dont l'article L. 14, III porte la phrase.
-    ("agent_statutaire_canssm", "canssm_personnel", 1950, 2)])
+    # La caisse des IEG les garde « si le début de la période de surcote intervient avant le
+    # 1er janvier 2017 » (circulaire de la CNIEG n° 2024-04, § 2) : cent soixante trimestres à
+    # la mi-2015, soixante ans en janvier 2016. Le suivant, 161 requis, a l'âge de la surcote,
+    # soixante et un ans, en janvier 2020.
+    ("agent_ieg", "ieg", 1956, 16), ("agent_ieg", "ieg", 1959, 3)])
 def test_la_surcote_ne_lit_plus_les_bonifications_de_services(
         simulateur, statut, regime, naissance, trimestres):
     """« Toutefois, les bonifications de durée de services […] quel que soit le régime de
@@ -191,5 +192,64 @@ def test_la_surcote_ne_lit_plus_les_bonifications_de_services(
                  Metier(affiliation=statut, age_debut=40.0)])
     pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
                    if p.regime == regime)
+    lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
+    assert lu == pytest.approx(TAUX_PLEIN * (1.0 + 0.0125 * trimestres), abs=5e-4 + 1e-9)
+
+
+#: Le militaire passé aux IEG : sa naissance, l'année et le mois où il entre à l'armée, puis aux
+#: IEG, ses années sans activité, la date d'effet de sa pension, ses trimestres de surcote.
+CAS_DES_IEG = {
+    # Entré aux IEG en janvier 1978, sans armée : 164 trimestres pour 152 requis. Le modèle en
+    # comptait douze de surcote.
+    "sans_armee": ((1954, 1, 1), None, (1978, 1), (), (2019, 1), 4),
+    # Militaire dix-sept ans, 158 requis, l'âge de la surcote, soixante ans et quatre mois, en
+    # mai 2017 : 164 trimestres, sans le cinquième.
+    "age_apres_2016": ((1957, 1, 1), (1980, 1), (1997, 1), (), (2021, 1), 4),
+    # Soixante ans la veille du dernier jour de 2016, et ce jour-là : la surcote commence « le
+    # lendemain », le 31 décembre pour le premier, seize trimestres avant son départ ; le
+    # 1er janvier 2017 pour le second, qui n'a que ses 164 trimestres.
+    "soixante_ans_le_30_decembre": ((1956, 12, 30), (1980, 1), (1997, 1), (), (2021, 1), 16),
+    "soixante_ans_le_31_decembre": ((1956, 12, 31), (1980, 1), (1997, 1), (), (2021, 1), 4),
+    # Militaire vingt ans, quatre-vingts trimestres et les seize du cinquième ; seize années aux
+    # IEG au 31 décembre 2016 : les cent soixante trimestres tombent ce jour-là, la surcote
+    # commencerait le lendemain, et le cinquième ne compte plus : 148 en janvier 2018.
+    "duree_le_31_decembre": ((1953, 1, 1), (1976, 1), (1996, 1), range(2000, 2005), (2018, 1), 0),
+    # Une année de plus : cent soixante au 31 décembre 2015, et les huit trimestres d'après.
+    "duree_un_an_plus_tot": ((1953, 1, 1), (1976, 1), (1996, 1), range(2000, 2004), (2018, 1), 8),
+    # La durée se compte au mois : militaire dix-huit ans, de mai 1977 à avril 1995, soixante-douze
+    # trimestres et les quatorze du cinquième ; dix-huit ans et demi aux IEG au 31 octobre 2016,
+    # soixante-quatorze trimestres. Restent trente-huit mois, douze trimestres entiers.
+    "duree_en_octobre": ((1956, 6, 1), (1977, 5), (1995, 5), (2002, 2005, 2010), (2020, 1), 12),
+    # Entré à l'armée en novembre, deux mois de 1975 qui n'y valident aucun trimestre : vingt ans
+    # au 31 octobre 1995, quatre-vingts trimestres et les seize du cinquième, puis seize années
+    # aux IEG au 31 octobre 2016. Restent quatorze mois, quatre trimestres entiers.
+    "entre_en_novembre": ((1953, 1, 1), (1975, 11), (1995, 11), range(2000, 2005), (2018, 1), 4),
+}
+
+
+@pytest.mark.parametrize("cle", CAS_DES_IEG)
+def test_la_surcote_des_ieg_se_compte_au_dela_de_cent_soixante_trimestres(simulateur, cle):
+    """« Le nombre de trimestres nécessaires pour atteindre le seuil de déclenchement de la
+    surcote » est de 160 pour les droits ouverts jusqu'au 30 juin 2013, et la période de surcote
+    commence « le lendemain (jour inclus) du jour de l'atteinte » de ce seuil ; les bonifications
+    militaires n'y comptent que si elle commence « avant le 1er janvier 2017 » (circulaire de la
+    CNIEG n° 2024-04, § 2 et 3)."""
+    (annee, mois, jour), armee, ieg, trous, effet, trimestres = CAS_DES_IEG[cle]
+
+    def age(date) -> float:
+        return date[0] - annee + (date[1] - mois) / 12
+
+    metiers = [Metier(affiliation="agent_ieg", age_debut=age(ieg))]
+    if armee is not None:
+        metiers.insert(0, Metier(affiliation="militaire", age_debut=age(armee)))
+    # La pension prend effet le premier du mois qui suit l'anniversaire, sauf pour qui est né
+    # un premier.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=annee, mois_naissance=mois, jour_naissance=jour, sexe="H",
+        age_liquidation=age(effet) - (jour > 1) / 12, macro=simulateur.macro,
+        metiers=metiers, interruptions={an: "sans_activite" for an in trous} or None)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == effet
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "ieg")
     lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
     assert lu == pytest.approx(TAUX_PLEIN * (1.0 + 0.0125 * trimestres), abs=5e-4 + 1e-9)
