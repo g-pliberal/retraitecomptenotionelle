@@ -12,7 +12,8 @@
  * (`reversion_sncf`), l'Agirc-Arrco
  * (`reversion_agirc_arrco`), le RAFP (`reversion_rafp`),
  * l'Ircantec (`reversion_ircantec`), la complémentaire des indépendants
- * (`reversion_rci`). Les autres régimes n'ont pas encore de fiche : leur ligne
+ * (`reversion_rci`) et celle des commerçants d'avant 2013
+ * (`reversion_nrco`). Les autres régimes n'ont pas encore de fiche : leur ligne
  * le dit, sans montant. Le régime général et les régimes alignés : le taux de
  * la pension sans le minimum contributif qui la relevait (L. 351-10), avec ce
  * que le maximum des pensions en avait retiré, porté au minimum de D. 353-1,
@@ -42,7 +43,9 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   REGIMES_ALIGNES, REGIMES_ALIGNES_TETE, luraApplicable, regimesDe, teteDeSuccession,
 } from "./coordonner.js";
-import { ageLegalDuConjointSurvivant, periodeDeLiquidation } from "./commun.js";
+import {
+  REVERSIONS_DES_INDEPENDANTS, ageLegalDuConjointSurvivant, periodeDeLiquidation,
+} from "./commun.js";
 import {
   anneesDExercice, maximumDesPensions, valeurDuPoint, valeurPointFiche,
 } from "./liquider.js";
@@ -70,7 +73,8 @@ export const MOTIFS = Object.freeze({
  * des autres régimes de base comptent à leurs ressources : le régime général et
  * les régimes alignés, puis la complémentaire des indépendants.
  */
-export const APRES_LES_BASES = Object.freeze(["reversion", "reversion_cnavpl", "reversion_rci"]);
+export const APRES_LES_BASES = Object.freeze(["reversion", "reversion_cnavpl",
+  ...REVERSIONS_DES_INDEPENDANTS]);
 
 /**
  * Les fiches que la réversion du régime général sert : la sienne et celle de la
@@ -148,7 +152,8 @@ export class ReversionRegime {
     majoration_forfaitaire_enfants = 0.0, majoration_forfaitaire_enfants_etapes = [],
     majorations_forfaitaires = [], cumul_effet = null, reduction_du_cumul = 0.0,
     revision_effet = null, reduction_de_la_revision = 0.0, revisions = [],
-    ressources_des_revisions = [], derniere_revision = null, orphelins = [] }) {
+    ressources_des_revisions = [], derniere_revision = null, orphelins = [],
+    abattement_repris = 0.0 }) {
     this.regime = regime;
     this.base = base;
     this.montant = montant;
@@ -249,6 +254,9 @@ export class ReversionRegime {
     // montant du survivant, depuis chaque jour où il change, `[jour, montant]`,
     // la dernière étape nulle : aux chemins de fer secondaires seuls.
     this.orphelins = Object.freeze([...orphelins]);
+    // Ce que l'abattement des complémentaires des indépendants avait retiré de
+    // `base`, que leur réversion reprend ; 0 sans lui.
+    this.abattement_repris = abattement_repris;
     Object.freeze(this);
   }
 
@@ -292,6 +300,7 @@ export class ReversionRegime {
       // Les orphelins ne s'écrivent que servis : voir le Python.
       ...(this.orphelins.length > 0
         ? { orphelins: this.orphelins.map(([date, montant]) => ({ date, montant })) } : {}),
+      ...(this.abattement_repris > 0 ? { abattement_repris: this.abattement_repris } : {}),
     };
   }
 }
@@ -2226,13 +2235,15 @@ function periodeSuivante(moteur, periodicite, carriere, deces, annee, montant) {
  * plafond : la version qui le dit (`majoration_sans_anticipation`) la reverse
  * au lieu de `majorations`. `pensionsAuDepart` donne, régime par régime, la
  * pension du défunt à son départ, en euros de sa date d'effet : la réversion
- * des gérants de débits de tabac en relit les points. Voir `reversion` du
- * Python.
+ * des gérants de débits de tabac en relit les points. `abattements` donne,
+ * régime par régime, le coefficient d'abattement de sa pension : la réversion
+ * des complémentaires des indépendants se calcule sans lui
+ * (`sans_abattement`). Voir `reversion` du Python.
  */
 export function reversion(moteur, pensions, carriere, annee, decesSuppose = null,
   enCapital = new Set(), majorations = null, durees = null, minima = null,
   maxima = null, avantLeDepart = false, majorationsDesPensions = null,
-  majorationsSansAnticipation = null, pensionsAuDepart = null) {
+  majorationsSansAnticipation = null, pensionsAuDepart = null, abattements = null) {
   const conjoint = carriere.conjoint;
   const deces = decesSuppose === null ? carriere.deces : decesSuppose;
   if (deces === null || conjoint === null) {
@@ -2729,14 +2740,47 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
   // de R. 353-1, « personnelles ou du ménage », que les réversions de tous les
   // régimes de base grossissent (articles 17 et 35 de son règlement). Un
   // dépassement de son plafond, le même pour un ménage, réduit ses réversions à
-  // due concurrence, chacune au prorata de son montant.
+  // due concurrence, chacune au prorata de son montant. Le régime des
+  // commerçants d'avant 2013 n'en oppose aucun.
   const independantes = [];
   for (const [regime, base, fiabilite] of servies) {
     const fiche = table.ficheDuRegime(regime);
-    if (fiche === null || fiche.id !== "reversion_rci") {
+    if (fiche === null || !REVERSIONS_DES_INDEPENDANTS.includes(fiche.id)) {
       continue;
     }
-    const version = table.version(fiche, lendemain, deces);
+    let version = table.version(fiche, lendemain, deces);
+    let depuis = lendemain;
+    let fin = null;
+    let admis = admisAilleurs(version.parametres, deces);
+    // L'ancien régime des commerçants : qui n'en remplit pas les conditions
+    // d'âge et de mariage avant le jour où le nouveau le reprend passe sous les
+    // règles de celui-ci, ce jour au plus tôt (règlement du RCI, article 18).
+    const reprise = version.parametres.reprise_le ?? null;
+    if (reprise !== null) {
+      const admisSansDuree = admis;
+      admis = (ex) => admisSansDuree(ex) && (enfants > 0 || chrono.anneesRevolues(ex.mariage,
+        ex.divorce) >= version.parametres.mariage_minimum_annees);
+      const ouverte = effetDuMariage(version.parametres, conjoint, deces, depart, enfants,
+        aLAge(conjoint.naissance, lendemain, Number(version.parametres.age_minimum)));
+      const remariage = finAuRemariage(version.parametres, conjoint);
+      const rejetee = ouverte === null || (remariage !== null && remariage <= ouverte);
+      // La demande rejetée pour le mariage n'ouvre rien en 2013 quand un autre
+      // conjoint avait ouvert son droit avant (même article).
+      if (rejetee && carriere.exConjoints.some((ex) => admis(ex)
+        && aLAge(chrono.naissance(carriere.chronologie, ex.personne).debut, lendemain,
+          Number(version.parametres.age_minimum)) < reprise)) {
+        lignes.set(regime, ligne(regime, base, 0.0, "mariage", fiche, version,
+          Number(version.parametres.taux), lendemain, fiabilite));
+        continue;
+      }
+      if (rejetee || ouverte >= reprise) {
+        version = table.version(fiche, reprise, reprise);
+        admis = admisAilleurs(version.parametres, deces);
+        depuis = lendemain > reprise ? lendemain : reprise;
+      } else if (remariage !== null && remariage < reprise) {
+        fin = remariage;
+      }
+    }
     // Le versement forfaitaire unique de l'assuré « fait obstacle à
     // l'attribution d'une pension de réversion » (article 41, II).
     if (version.parametres.rien_apres_un_capital && enCapital.has(regime)) {
@@ -2748,35 +2792,47 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       }));
       continue;
     }
-    const part = partDuSurvivant(carriere, conjoint, deces,
-      admisAilleurs(version.parametres, deces));
-    independantes.push([regime, base, fiabilite, fiche, version, part]);
+    const part = partDuSurvivant(carriere, conjoint, deces, admis);
+    // « Sans qu'il soit tenu compte de l'abattement pratiqué sur la pension de
+    // l'assuré » (règlement du RCI, article 20).
+    const repris = version.parametres.sans_abattement
+      ? base / (abattements?.[regime] ?? 1.0) - base : 0.0;
+    if ((version.parametres.ressources ?? null) === null) {
+      const taux = Number(version.parametres.taux);
+      lignes.set(regime, ligne(regime, base, taux * (base + repris) * part, "servie",
+        fiche, version, taux,
+        aLAge(conjoint.naissance, depuis, Number(version.parametres.age_minimum)), fiabilite)
+        .avec({ part, fin, abattement_repris: repris }));
+      continue;
+    }
+    independantes.push([regime, base, fiabilite, fiche, version, part, depuis, repris]);
   }
   if (independantes.length > 0) {
     const premiers = independantes[0][4].parametres;
     const [personnelles, facteur, menage] = ressourcesDuPlafond(premiers, conjoint, ressources,
-      aLAge(conjoint.naissance, lendemain, Number(premiers.age_minimum)));
+      aLAge(conjoint.naissance, independantes[0][6], Number(premiers.age_minimum)));
     const plafondAnnuel = facteur * Number(premiers.plafond_pass)
       * moteur.macro.plafond_securite_sociale.valeur(annee);
     const retenues = personnelles + autresBases;
     let brut = 0.0;
-    for (const [, base, , , version, part] of independantes) {
-      brut += Number(version.parametres.taux) * base * part;
+    for (const [, base, , , version, part, , repris] of independantes) {
+      brut += Number(version.parametres.taux) * (base + repris) * part;
     }
     const depassement = Math.max(0.0, retenues + brut - plafondAnnuel);
-    for (const [regime, base, fiabilite, fiche, version, part] of independantes) {
+    for (const [regime, base, fiabilite, fiche, version, part, depuis,
+      repris] of independantes) {
       const parametres = version.parametres;
       const taux = Number(parametres.taux);
-      let montant = taux * base * part;
+      let montant = taux * (base + repris) * part;
       let motif = "servie";
       if (depassement > 0 && brut > 0) {
         montant = Math.max(0.0, montant - depassement * montant / brut);
         motif = "ecretee";
       }
-      const dateEffet = aLAge(conjoint.naissance, lendemain, Number(parametres.age_minimum));
+      const dateEffet = aLAge(conjoint.naissance, depuis, Number(parametres.age_minimum));
       lignes.set(regime, ligne(regime, base, montant, motif, fiche, version, taux,
         dateEffet, fiabilite).avec({ plafond: plafondAnnuel, ressources_retenues: retenues,
-        plafond_du_menage: menage, part }));
+        plafond_du_menage: menage, part, abattement_repris: repris }));
     }
   }
 

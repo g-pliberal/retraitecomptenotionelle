@@ -226,9 +226,11 @@ export function examiner(moteur, carriere) {
   }
   // Les complémentaires qui suivent un régime qui sert la retraite
   // progressive : pas celles des libéraux avant 2023.
+  // Ni celle des commerçants avant 2013 (règlement du RCI, article 32).
   const complementaires = new Set();
+  const sansFraction = new Set(lue.complementaires_sans_fraction ?? []);
   for (const [code, avec] of suivies) {
-    if (code !== lesDeparts.RAFP
+    if (code !== lesDeparts.RAFP && !sansFraction.has(code)
         && [...avec].some((base) => retenues.has(base) && ouverts.has(base))) {
       complementaires.add(code);
     }

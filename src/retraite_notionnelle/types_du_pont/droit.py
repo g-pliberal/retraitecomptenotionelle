@@ -121,6 +121,11 @@ class PensionRegime:
     #: et au maximum » (exposé de la Cnav, « Montant de la retraite personnelle »).
     planchers: tuple[tuple[str, float], ...] = ()
     avant_les_planchers: float = 0.0
+    #: Le coefficient d'abattement qu'une pension de complémentaire
+    #: d'indépendant a reçu, que sa réversion retire : « calculée sans qu'il
+    #: soit tenu compte de l'abattement pratiqué sur la pension de l'assuré »
+    #: (règlement du RCI, article 20). ``None`` : aucun.
+    abattement_des_points: float | None = None
 
 
 @dataclass(frozen=True)
@@ -799,6 +804,10 @@ class ReversionRegime:
     #: secondaires seuls (fiche ``reversion_chemins_fer_secondaires``) ; vide
     #: ailleurs, et sans orphelin.
     orphelins: tuple[tuple[str, float], ...] = ()
+    #: Ce que l'abattement des complémentaires des indépendants avait retiré de
+    #: ``base``, que leur réversion reprend (règlement du RCI, article 20) ;
+    #: 0 sans lui.
+    abattement_repris: float = 0.0
 
     def donnees(self) -> dict:
         return {"regime": self.regime, "base": self.base, "taux": self.taux,
@@ -840,7 +849,9 @@ class ReversionRegime:
                 # autres régimes ne changent pas.
                 **({"orphelins": [{"date": jour, "montant": montant}
                                   for jour, montant in self.orphelins]}
-                   if self.orphelins else {})}
+                   if self.orphelins else {}),
+                **({"abattement_repris": self.abattement_repris}
+                   if self.abattement_repris else {})}
 
 
 @dataclass(frozen=True)

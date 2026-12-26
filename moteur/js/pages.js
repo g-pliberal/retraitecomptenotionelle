@@ -8028,6 +8028,9 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       ? ` <span class="discret">(et ${g.euros(mensuel(ligne.ecretement_du_maximum,
         ligne.regime))} que le maximum des pensions en retirait, `
         + "que la réversion reprend)</span>"
+      : "") + (ligne.abattement_repris > 0
+      ? ` <span class="discret">(et ${g.euros(mensuel(ligne.abattement_repris,
+        ligne.regime))} que la décote en retirait, que la réversion reprend)</span>`
       : ""),
     ligne.fiche === null ? "—" : g.pourcentage(ligne.taux, false, 0),
     ligne.motif === "servie" ? g.euros(reverse(ligne.montant, ligne)) + dont(ligne)

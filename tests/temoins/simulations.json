@@ -146681,6 +146681,7 @@
     "personne": "conjoint",
     "regimes": [
      {
+      "abattement_repris": 42.445104346902326,
       "base": 1372.391707216505,
       "cumul_effet": null,
       "date_effet": "2023-06-01",
@@ -146703,7 +146704,7 @@
       "minimum": 0.0,
       "minimum_contributif": 0.0,
       "moments_examines": [],
-      "montant": 457.30745942495133,
+      "montant": 457.3074594249508,
       "motif": "ecretee",
       "part": 1.0,
       "periode_de_reference": 0,
@@ -146721,6 +146722,7 @@
       "version": "plafond_2021"
      },
      {
+      "abattement_repris": 141.7003437289868,
       "base": 4581.644447237239,
       "cumul_effet": null,
       "date_effet": "2023-06-01",
@@ -146743,7 +146745,7 @@
       "minimum": 0.0,
       "minimum_contributif": 0.0,
       "moments_examines": [],
-      "montant": 1526.6925405750505,
+      "montant": 1526.692540575049,
       "motif": "ecretee",
       "part": 1.0,
       "periode_de_reference": 0,
@@ -146806,7 +146808,7 @@
     "ressources": 86000.0,
     "ressources_presumees": false,
     "schema_version": 1,
-    "total": 1984.0000000000018
+    "total": 1983.9999999999998
    },
    "scenarios": {
     "actuel": {

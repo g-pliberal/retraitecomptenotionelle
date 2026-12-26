@@ -905,6 +905,7 @@ def _reversion(
         majorations_des_pensions=None,
         majorations_sans_anticipation=None,
         pensions_au_depart=None,
+        abattements=None,
 ): ...
 
 

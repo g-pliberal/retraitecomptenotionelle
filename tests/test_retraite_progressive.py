@@ -179,7 +179,29 @@ def test_le_paquet_porte_la_fiche_que_le_moteur_lit():
     paquet = json.loads((RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
     preparee = versions.preparer(charger_yaml(RACINE / "data" / _FICHE))
     assert paquet["fiches_datees"][progressive.FICHE] == preparee
-    assert len(preparee["versions"]) == 8
+    assert len(preparee["versions"]) == 9
+
+
+@pytest.mark.parametrize("naissance, age, attendus", [
+    # Au 1er février 2010, puis au 1er février 2013 : la fraction de la
+    # complémentaire n'est servie qu'après la fusion.
+    (1950, 60.0, (False, True)), (1950, 63.0, (True, True))])
+def test_le_commercant_n_a_pas_de_fraction_complementaire_avant_2013(
+        simulateur, naissance, age, attendus):
+    """Règlement du RCI, article 32 (JORFARTI000025395326) : la retraite
+    progressive « ne s'applique pas à la pension du régime complémentaire
+    liquidée au titre d'une activité commerciale [...] lorsque, dans le régime
+    vieillesse de base, une pension a été attribuée dans le cadre du dispositif
+    de retraite progressive avec une entrée en jouissance antérieure au
+    1er janvier 2013 ». L'artisan, lui, l'a (article 15 bis de son règlement)."""
+    moteur = simulateur.scenario_actuel
+    for metier, code, attendu in zip(("commercant", "artisan"), ("nric", "rco_artisans"),
+                                     attendus):
+        carriere = _carriere(simulateur, [Metier(metier, 20.0)], naissance=naissance,
+                             liquidation=65,
+                             retraite_progressive={"age": age, "quotite": 0.5})
+        examinee = progressive.examiner(moteur, carriere)
+        assert (code in examinee.complementaires) is attendu, code
 
 
 # -- la carrière à temps partiel --------------------------------------------------

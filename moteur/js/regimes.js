@@ -2106,7 +2106,7 @@ export class Reversions {
 /** Les fiches de la réversion que le moteur lit, dans cet ordre. */
 Reversions.FICHES = Object.freeze([
   "reversion", "reversion_fonction_publique", "reversion_agirc_arrco",
-  "reversion_rafp", "reversion_ircantec", "reversion_rci", "reversion_crpcen",
+  "reversion_rafp", "reversion_ircantec", "reversion_rci", "reversion_nrco", "reversion_crpcen",
   "reversion_ieg", "reversion_sncf", "reversion_carcdsf", "reversion_cavamac",
   "reversion_fspoeie", "reversion_cnavpl", "reversion_carmf", "reversion_asv_medecins",
   "reversion_cese", "reversion_cci_paris", "ravgdt_reversion",

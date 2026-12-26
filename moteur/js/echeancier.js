@@ -28,7 +28,7 @@ import * as chrono from "./chronologie.js";
 import { formatFixe } from "./format.js";
 import { Fiabilite } from "./serie.js";
 import {
-  MAJORATION_ENFANTS, dateDEffet, majorationDuConjoint, partsDeLaMajoration,
+  MAJORATION_ENFANTS, abattementsDesPoints, dateDEffet, majorationDuConjoint, partsDeLaMajoration,
   partsSansAnticipation,
 } from "./droit/commun.js";
 import * as leCumul from "./droit/cumul.js";
@@ -357,9 +357,11 @@ export class Echeancier {
         this._pensionsAuDeces(carriere, carriere.deces));
       durees = this.dureesAuDepart;
     }
+    // Mort avant son départ, le défunt n'a pas d'abattement : `au_deces`.
     this.reversion = reversion(this.moteur, pensions, carriere, annee, null, enCapital,
       majorations, durees, minima, maxima, avantLeDepart, apres, sansAnticipation,
-      avantLeDepart ? null : this._pensionsDuDepart());
+      avantLeDepart ? null : this._pensionsDuDepart(),
+      avantLeDepart ? null : abattementsDesPoints(this.auDepart.pensions_par_regime));
     const survivant = carriere.conjoint.personne;
     const evenement = new Evenement({
       id: `reversion_${survivant}`, date: moisSuivant(carriere.deces),
@@ -386,7 +388,7 @@ export class Echeancier {
       this._pensionsAuDeces(carriere, deces));
     this.reversion = reversion(this.moteur, pensions, carriere, annee, deces, enCapital,
       majorations, this.dureesAuDepart, minima, maxima, false, apres, sansAnticipation,
-      this._pensionsDuDepart());
+      this._pensionsDuDepart(), abattementsDesPoints(this.auDepart.pensions_par_regime));
   }
 
   /** La pension de chaque régime au départ, en euros de sa date d'effet. */

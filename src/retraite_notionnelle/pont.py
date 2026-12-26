@@ -953,7 +953,7 @@ ENTIERS_DU_RESULTAT = frozenset({
 #: portage ne distingue pas du zéro d'un flottant (décision du propriétaire,
 #: 31 octobre 2026 ; action 161, étape 6).
 FLOTTANTS_DU_RESULTAT = frozenset({
-    "age", "age_conversion", "age_legal", "age_liquidation", "age_minimum", "age_ouverture",
+    "abattement_des_points", "abattement_repris", "age", "age_conversion", "age_legal", "age_liquidation", "age_minimum", "age_ouverture",
     "age_ouverture_opposable", "age_taux_plein", "agent", "au_depart", "aujourd_hui", "base",
     "base_annuelle", "brute", "capital", "capital_a_la_bascule", "capital_droits_acquis",
     "capital_hors_frais", "capital_notionnel", "capital_volontaire", "coefficient",
@@ -2029,7 +2029,8 @@ CHAMPS_SANS_OBJET = {
         "date_effet", "montant_a_l_effet", "capital", "conjoint", "ecretement_du_maximum",
         "surcote", "coefficient_du_maximum", "sur_la_duree_maximum", "planchers",
         "avant_les_planchers", "liquidee_a_nouveau", "navigants", "paliers",
-        "bonification_au_plafond", "majoration_des_conjoints", "points_de_la_grille"}),
+        "bonification_au_plafond", "majoration_des_conjoints", "points_de_la_grille",
+        "abattement_des_points"}),
     "AvantageApplique": frozenset({"par_regime", "par_regime_sans_anticipation", "a_charge"}),
     "ResultatActuel": frozenset({"minimum_ecrete"}),
 }

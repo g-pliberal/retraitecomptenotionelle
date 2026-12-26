@@ -244,6 +244,24 @@ export function partsDeLaMajoration(avantages, quand = null, avecACharge = true)
 }
 
 /**
+ * Les fiches de la réversion des complémentaires des indépendants, chiffrées
+ * ensemble : le régime complémentaire des indépendants, et celui des
+ * commerçants d'avant la fusion de 2013.
+ */
+export const REVERSIONS_DES_INDEPENDANTS = Object.freeze(["reversion_rci", "reversion_nrco"]);
+
+/**
+ * L'abattement de chaque pension de complémentaire d'indépendant, régime par
+ * régime (`abattement_des_points`), que sa réversion retire (règlement du RCI,
+ * article 20).
+ */
+export function abattementsDesPoints(pensions) {
+  return Object.fromEntries(pensions
+    .filter((pension) => pension.abattement_des_points !== undefined)
+    .map((pension) => [pension.regime, pension.abattement_des_points]));
+}
+
+/**
  * Les parts de la majoration pour enfants nés ou élevés, régime par régime,
  * sans le coefficient d'anticipation qui a pu réduire celle de la date
  * d'effet, sous le même plafond (`par_regime_sans_anticipation` de

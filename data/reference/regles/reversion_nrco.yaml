@@ -1,0 +1,210 @@
+schema_version: 1
+id: reversion_nrco
+intitule: >-
+  Pension de réversion de la retraite complémentaire des commerçants (NRCO) : pour un décès
+  du 30 mai 2009 au 31 décembre 2012, 60 % de la pension de l'assuré décédé, sans son
+  abattement, à soixante ans, après deux ans de mariage, sans condition de ressources (annexe de l'arrêté du 2 avril
+  2009, article 6) ; depuis la fusion du 1er janvier 2013, la règle du RCI.
+domaine: reversion
+regimes:
+- nric
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- conjoint.deces
+- union.debut et union.fin, d'un mariage, présent, dissous par un divorce ou nouveau ; les
+  précédents conjoints de l'assuré, leur mariage, leur divorce et leur remariage
+- la naissance du survivant, qui dit son âge
+- les points de l'assuré décédé au NRCO, et le coefficient d'abattement de sa pension
+ecrit:
+- la pension de réversion du survivant, en points de l'assuré décédé
+dates_qui_decident:
+- conjoint.deces
+effet: >-
+  Le conjoint d'un commerçant décédé du 30 mai 2009 au 31 décembre 2012. Jusqu'au 26
+  décembre 2026, le modèle ne lui servait rien de la complémentaire : 3 000 euros de NRCO
+  laissent 1 800 euros par an à qui a soixante ans.
+versions:
+- id: annexe_d_avant_mai_2009
+  statut: supposee
+  hypothese: >-
+    la règle de la réversion que l'arrêté du 2 avril 2009 remplace n'est pas trouvée : le
+    moteur ne sert pas la réversion d'un commerçant décédé avant le 30 mai 2009, et sa ligne
+    le dit
+  fiabilite: estimee
+  textes_cherches: >-
+    Cherché le 26 décembre 2026 dans les index JORF et LEGI : le règlement approuvé par
+    l'arrêté du 17 décembre 2004 (JORFTEXT000000810229) est annexé sans être publié, et les
+    arrêtés qui le modifient avant 2009 n'écrivent pas son article 6. Le tableau du COR de
+    décembre 2008 donne déjà soixante ans et les conditions de mariage, sans le taux.
+  bornes:
+    conjoint.deces: [null, 2009-05-30]
+  contenu:
+    droit: la réversion du régime complémentaire des commerçants avant l'arrêté de 2009
+    parametres:
+      portee: false
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Cherché le 26 décembre 2026 sur le web et dans les rapports du COR : aucun exemple chiffré
+    de réversion du NRCO.
+- id: arrete_du_2_avril_2009
+  statut: lue
+  textes:
+  - id: JORFARTI000020676114
+    article: arrêté du 2 avril 2009, annexe, article 6
+    publie_le: 2009-05-29
+    citation: >-
+      « a droit à partir de l'âge de 60 ans, sur sa demande, à une pension du régime
+      complémentaire d'assurance vieillesse composée de 60 % de la pension du régime
+      complémentaire obligatoire de l'assuré sans qu'il soit tenu compte de l'abattement
+      éventuellement pratiqué sur ce droit »
+  - id: LEGIARTI000054891965
+    article: arrêté du 9 février 2012, règlement, article 18
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Le conjoint survivant ou divorcé dont la demande de pension de réversion au titre de
+      l'un des régimes complémentaires d'assurance vieillesse du régime social des
+      indépendants en vigueur avant le 1er janvier 2013 a été rejetée car il ne satisfaisait
+      pas à la condition de durée de mariage ou de non-remariage peut ouvrir droit à une
+      pension de réversion dans le cadre du régime complémentaire des indépendants dans les
+      situations suivantes : - si aucun droit à pension de réversion n'a été ouvert pour un
+      autre conjoint survivant ou divorcé au titre des régimes complémentaires vieillesse en
+      vigueur avant le 1er janvier 2013 ; »
+  - reference: >-
+      Conseil d'orientation des retraites, sixième rapport, « Retraites : droits familiaux et
+      conjugaux », 17 décembre 2008, tableau « Conditions liées au mariage pour bénéficier
+      d'une pension de réversion », ligne « Régime complémentaire des commerçants (ex
+      ORGANIC) »
+    en_vigueur: 2008-12-17
+  bornes:
+    conjoint.deces: [2009-05-30, 2013-01-01]
+  contenu:
+    droit: >-
+      60 % de la pension de l'assuré, sans son abattement, ou, quand il n'était pas
+      retraité, des points acquis depuis le 1er janvier 2004
+    beneficiaire: >-
+      le conjoint survivant ou le conjoint divorcé non remarié, « visé à l'article
+      L. 353-3 » ; entre plusieurs, un partage au prorata des mariages
+    conditions: >-
+      soixante ans ; deux ans de mariage, sauf enfant né du mariage ; la pension s'éteint au
+      remariage ; aucune condition de ressources écrite. Qui ne les remplit pas avant le 1er
+      janvier 2013 passe sous le règlement du RCI, qui reprend ce jour les points du régime
+      (article 7), l'ouvre à cinquante-cinq ans et rend son droit à qui la durée du mariage
+      ou le remariage l'avaient refusé, sauf quand un autre conjoint avait ouvert le sien
+      (article 18)
+    parametres:
+      taux: 0.60
+      ex_conjoints: non_remaries
+      age_minimum: 60
+      mariage_minimum_annees: 2
+      perte_au_remariage: [mariage]
+      sans_abattement: true
+      reprise_le: 2013-01-01
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Cherché le 26 décembre 2026 sur le web et dans les rapports du COR : aucun exemple chiffré
+    de réversion du NRCO.
+- id: reprise_par_le_rci
+  statut: lue
+  textes:
+  - id: LEGIARTI000025397326
+    article: arrêté du 9 février 2012, règlement, articles 16 à 35
+    en_vigueur: 2013-01-01
+    citation: >-
+      « RÈGLEMENT DU RÉGIME COMPLÉMENTAIRE D'ASSURANCE VIEILLESSE DES INDÉPENDANTS ARTISANS,
+      INDUSTRIELS ET COMMERÇANTS »
+  bornes:
+    conjoint.deces: [2013-01-01, null]
+  contenu:
+    droit: la fiche reversion_rci
+    parametres:
+      renvoi: reversion_rci
+  exemples: aucun trouvé
+  exemples_cherches: ceux de la fiche reversion_rci, à laquelle cette version renvoie
+approximations:
+- version: [annexe_d_avant_mai_2009]
+  ecart: >-
+    la réversion d'un commerçant décédé avant le 30 mai 2009 n'est pas servie : sa ligne le
+    dit
+  effet: non mesuré
+- version: [arrete_du_2_avril_2009]
+  ecart: >-
+    la durée de mariage et le remariage ne sont pas à l'article 6 : ils viennent du tableau
+    du COR de décembre 2008, et l'article 18 du règlement de 2013 confirme que les régimes
+    d'avant les opposaient. Le même tableau note « Oui » à la condition de ressources des
+    commerçants, que le modèle NE pose PAS : l'article 6, récrit en 2009, n'en dit rien, et le
+    COR dit que la fusion l'a étendue à eux (« généralisation de la condition de ressources
+    aux commerçants », COR, séance du 26 mars 2013, document 11, note 6). Tout enfant du
+    défunt compte pour un enfant du mariage
+  effet: >-
+    les conjoints aux ressources élevées, si la caisse leur opposait un plafond
+- version: [arrete_du_2_avril_2009]
+  ecart: >-
+    que le survivant qui n'a pas soixante ans au 1er janvier 2013 passe à cinquante-cinq ans
+    est DÉDUIT de la reprise des points et de l'article 18, qui ne nomme que les demandes
+    rejetées pour la durée du mariage ou le remariage. Celle qu'un remariage avait éteinte en
+    cours de service n'est pas rendue ; un remariage d'après 2013 n'éteint plus la pension
+    ouverte avant ; le survivant rejeté n'obtient rien quand l'ex-conjoint, admis avant 2013,
+    meurt ensuite. Les ressources sont celles que la saisie déclare
+  effet: >-
+    les survivants nés après 1952 d'un commerçant décédé du 30 mai 2009 au 31 décembre 2012
+- ecart: >-
+    le montant est celui de l'année du décès ; le droit dérivé des conjoints de commerçants
+    n'est pas porté
+  effet: non mesuré
+presomptions:
+  reversion_demandee_dans_l_annee: >-
+    la date d'effet, au premier jour du mois qui suit le décès, ou qui suit l'âge requis
+  deces_apres_le_depart: >-
+    la réversion que la page montre sans décès déclaré, pour un décès supposé juste
+    après le départ, ou cette année pour qui est déjà parti
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Le règlement du NRCO d'avant le 30 mai 2009 (arrêté du 17 décembre 2004,
+    JORFTEXT000000810229), et l'article qui portait ses conditions de mariage.
+  lectures:
+  - type: legifrance
+    reference: >-
+      arrêté du 2 avril 2009 modifiant le règlement du régime complémentaire des industriels
+      et commerçants, annexe, article 6 ; règlement du RCI, articles 7, 16 à 20 et 35, dans
+      les index JORF et LEGI du dépôt
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      COR, sixième rapport (décembre 2008), tableaux des conditions de la réversion : 60 ans,
+      deux ans de mariage sauf enfant, non-remariage des divorcés, suppression au remariage
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1708.pdf
+  - type: autre
+    reference: >-
+      COR, séance du 26 mars 2013, document 11, note 6, sur la fusion de 2013 : « Suppression
+      de la condition de non-remariage et de la condition de durée minimum de mariage,
+      abaissement de l'âge d'ouverture à 55 ans, généralisation de la condition de ressources
+      aux commerçants »
+    date: 2026-12-26
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1948.pdf
+textes_sans_effet:
+- id: LEGIARTI000054896529
+  article: arrêté du 9 février 2012, règlement, article 18
+  en_vigueur: 2024-06-26
+  motif: >-
+    la rédaction dit « n'a pas été attribuée » au lieu de « a été rejetée », et « du présent
+    régime » au lieu de « du régime complémentaire des indépendants » ; le reste mot pour mot
+code:
+  javascript: >-
+    moteur/js/droit/reversion.js : reversion ; moteur/js/droit/commun.js :
+    abattementsDesPoints ; moteur/js/regimes.js : Reversions
+  parametres: >-
+    contenu.parametres de chaque version : portee, fiabilite, taux, ex_conjoints,
+    age_minimum, mariage_minimum_annees, perte_au_remariage, sans_abattement, reprise_le, renvoi
+  tests: tests/test_reversion.py
+historique:
+- >-
+  2026-12-26 — née à l'action 193 : la fiche reversion_rci disait la règle des commerçants
+  d'avant 2013 illisible, quand l'arrêté du 2 avril 2009 l'écrit.

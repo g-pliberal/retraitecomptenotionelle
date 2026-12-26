@@ -25,8 +25,8 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
-  moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge,
+  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS, ageLegalDeLAssure, dateDEffet,
+  derniereAnnee, moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge,
 } from "./commun.js";
 import {
   FICHE_DU_DECOMPTE, arrondirLesServices, servicesDuCodeDe1948, trimestresDeLaLigneEntre,
@@ -977,6 +977,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // Le capital versé en une fois, que la réversion lit : il n'y en a
         // pas après lui (fiche `reversion_rafp`). Absent pour une rente.
         ...(capital === null ? {} : { capital }),
+        // L'abattement des complémentaires des indépendants, que leur
+        // réversion retire (règlement du RCI, article 20).
+        ...(abattement > 0.0 && abattement < 1.0 && REVERSIONS_DES_INDEPENDANTS.includes(
+          moteur.reversions.ficheDuRegime(code)?.id) ? { abattement_des_points: abattement } : {}),
       });
       if (abattement > 0.0 && abattement < 1.0) {
         anticipations.push([code, abattement]);

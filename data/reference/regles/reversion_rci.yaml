@@ -10,7 +10,6 @@ domaine: reversion
 regimes:
 - rci
 - rco_artisans
-- nric
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
@@ -30,9 +29,9 @@ dates_qui_decident:
 - conjoint.deces
 # Les versions forment un partage de la date du décès (§ 4.1). Le règlement
 # s'applique depuis le 1er janvier 2013, et aux pensions que les régimes des
-# artisans et des commerçants avaient liquidées avant (article 35) ; leurs
-# règles d'avant 2013 ne sont pas lues, et le moteur n'en sert pas la
-# réversion (`portee: false`). Le plafond, que l'instance délibérante fixe
+# artisans et des commerçants avaient liquidées avant (article 35) ; celle
+# des artisans d'avant 2013 n'est pas portée (`portee: false`), celle des
+# commerçants est à la fiche reversion_nrco. Le plafond, que l'instance délibérante fixe
 # chaque année, n'est lu qu'à partir de 2021, dans les circulaires de la Cnav :
 # deux plafonds annuels de la Sécurité sociale (`plafond_pass`). Les
 # ressources sont « personnelles ou du ménage », appréciées comme celles de
@@ -43,18 +42,19 @@ versions:
 - id: avant_2013
   statut: supposee
   hypothese: >-
-    les règlements du régime complémentaire des artisans et du nouveau régime des
-    industriels et commerçants ne sont pas lus : le moteur ne sert pas la réversion d'un
-    décès d'avant 2013, et sa ligne le dit
+    la réversion d'un artisan décédé avant 2013 n'est pas portée : le moteur ne la sert pas,
+    et sa ligne le dit ; son règlement, approuvé par l'arrêté du 15 décembre 1978 modifié,
+    en écrit pourtant la règle dans ses rédactions de 2008 et de 2009
   fiabilite: estimee
   textes_cherches: >-
-    Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements du RCO des
-    artisans et du NRCO des commerçants, approuvés par arrêtés, n'y ont que des titres ;
-    le décret n° 2007-1900 n'en règle que la cotisation.
+    Trouvées le 26 décembre 2026 dans l'index JORF, à porter : JORFARTI000017871580,
+    JORFARTI000020676129 et JORFARTI000021059798, 60 % à l'âge de L. 353-1, sous un plafond
+    de ressources depuis le 1er janvier 2009. La règle des commerçants est à la fiche
+    reversion_nrco.
   bornes:
     conjoint.deces: [null, 2013-01-01]
   contenu:
-    droit: la réversion des régimes complémentaires des artisans et des commerçants
+    droit: la réversion du régime complémentaire des artisans
     parametres:
       portee: false
       fiabilite: estimee
@@ -86,6 +86,12 @@ versions:
       et le ou les précédents conjoints divorcés au prorata de la durée respective de chaque
       mariage, la durée de chaque mariage étant déterminée de date à date et arrondie au
       nombre de mois inférieur. »
+  - id: LEGIARTI000054891988
+    article: arrêté du 9 février 2012, règlement, article 20
+    en_vigueur: 2013-01-01
+    citation: >-
+      « La pension de réversion visée au premier alinéa de l'article 19 est calculée sans
+      qu'il soit tenu compte de l'abattement pratiqué sur la pension de l'assuré. »
   - id: LEGIARTI000054892280
     article: 'arrêté du 9 février 2012, règlement, article 41, II : rien après un versement unique'
     en_vigueur: 2013-01-01
@@ -123,6 +129,7 @@ versions:
       abattement_activite: 0.30
       abattement_activite_age: 55
       rien_apres_un_capital: true
+      sans_abattement: true
       fiabilite: moyenne
   exemples: aucun trouvé
 - id: plafond_2021
@@ -146,6 +153,13 @@ versions:
       disposer de ressources, personnelles ou du ménage, n'excédant pas le plafond de
       ressources fixé chaque année par décision l'instance délibérante mentionnée au
       deuxième alinéa de l'article L. 612-2 du code de la sécurité sociale. »
+  - id: LEGIARTI000054907180
+    article: arrêté du 9 février 2012, règlement, article 20
+    en_vigueur: 2024-06-26
+    citation: >-
+      « La pension de réversion visée au premier alinéa de l'article 19 est calculée sans
+      qu'il soit tenu compte de l'abattement mentionné à l'article 12 pratiqué sur les
+      points acquis par l'assuré décédé. »
   - id: LEGIARTI000054907403
     article: arrêté du 9 février 2012, règlement, article 41
     en_vigueur: 2024-06-26
@@ -188,6 +202,7 @@ versions:
       abattement_activite: 0.30
       abattement_activite_age: 55
       rien_apres_un_capital: true
+      sans_abattement: true
       fiabilite: haute
   exemples: [ur_reversion_independant_rci]
 approximations:
@@ -201,12 +216,11 @@ approximations:
     touchés ; non mesuré
 - version: [avant_2013]
   ecart: >-
-    la réversion d'un décès d'avant 2013, aux régimes complémentaires des artisans et
-    des commerçants, n'est pas servie : sa ligne le dit
+    la réversion d'un décès d'avant 2013, au régime complémentaire des artisans, n'est
+    pas servie : sa ligne le dit
   effet: non mesuré
 - ecart: >-
-    les 60 % s'appliquent à la retraite servie, abattement compris, quand le règlement
-    les calcule sans lui ; les ressources du survivant, et de son ménage, sont celles
+    les ressources du survivant, et de son ménage, sont celles
     que la saisie déclare à la date d'effet, comme au régime général (fiche
     reversion), sans révision quand elles varient, ni quand le survivant forme une
     union après la date d'effet ; le droit dérivé des conjoints de commerçants n'est
@@ -246,8 +260,8 @@ sources:
     Sécurité sociale de 2021, 2024 et 2026.
   - >-
     Les décisions annuelles du conseil d'administration de la caisse nationale du RSI,
-    de 2013 à 2018, puis du CPSTI, de 2019 à 2020, qui fixent le plafond ; et les
-    règlements d'avant 2013 des régimes complémentaires des artisans et des commerçants.
+    de 2013 à 2018, puis du CPSTI, de 2019 à 2020, qui fixent le plafond ; et le
+    règlement d'avant 2013 du régime complémentaire des artisans.
   lectures:
   - type: legifrance
     reference: >-
@@ -318,7 +332,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : portee, fiabilite, taux, ex_conjoints,
     age_minimum, ressources, plafond_pass, facteur_menage, abattement_activite,
-    abattement_activite_age, rien_apres_un_capital
+    abattement_activite_age, rien_apres_un_capital, sans_abattement
   tests: tests/test_reversion.py, tests/test_versements_uniques.py
 historique:
 - >-
@@ -335,6 +349,11 @@ historique:
   sur ses points au dernier jour du trimestre civil qui précède le décès, sans
   abattement ; le partage entre conjoints au prorata des mariages, avec tous les
   précédents conjoints divorcés (article 22).
+- >-
+  2026-12-26 — action 193 : les 60 % se calculent sans l'abattement du défunt (article 20),
+  que la fiche déclarait sans le retirer ; les commerçants passent à la fiche
+  reversion_nrco, qui sert les décès du 30 mai 2009 au 31 décembre 2012 et renvoie ici
+  depuis.
 effet: >-
   Tout conjoint, ou ex-conjoint, d'un artisan, d'un commerçant ou d'un industriel qui
   décède depuis 2013. Le modèle la calcule pour le conjoint que la saisie déclare,

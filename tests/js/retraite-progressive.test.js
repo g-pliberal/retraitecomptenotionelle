@@ -48,11 +48,11 @@ function paquetRetouche(version, parametres) {
 
 const moteur = moteurSur(paquet);
 
-test("le paquet porte la fiche de la retraite progressive, ses huit versions", () => {
+test("le paquet porte la fiche de la retraite progressive, ses neuf versions", () => {
   const fiche = paquet.fiches_datees[FICHE];
   assert.ok(fiche, "la fiche manque à fiches_datees");
   assert.deepEqual(fiche.dates_qui_decident, ["liquidation.date_effet"]);
-  assert.equal(fiche.versions.length, 8);
+  assert.equal(fiche.versions.length, 9);
 });
 
 test("la règle est celle de la version qui vaut au jour de la demande", () => {

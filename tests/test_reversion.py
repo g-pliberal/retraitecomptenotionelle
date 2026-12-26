@@ -1797,6 +1797,175 @@ def test_la_rci_compte_le_menage_sous_le_meme_plafond(simulateur):
     assert ligne.plafond_du_menage is True
 
 
+# -- la complémentaire des commerçants avant la fusion de 2013 --------------------------
+
+# Annexe de l'arrêté du 2 avril 2009, article 6 (JORFARTI000020676114, publié le
+# 29 mai 2009) : le conjoint survivant, ou divorcé non remarié, « a droit à
+# partir de l'âge de 60 ans, sur sa demande, à une pension [...] composée de
+# 60 % de la pension du régime complémentaire obligatoire de l'assuré sans qu'il
+# soit tenu compte de l'abattement éventuellement pratiqué sur ce droit ».
+
+def test_le_commercant_mort_en_2010_laisse_soixante_pour_cent(simulateur):
+    """3 000 € de NRCO laissent 1 800 € au conjoint de soixante-cinq ans, sans
+    condition de ressources : l'article 6 n'en écrit aucune, et 100 000 € n'y
+    retirent rien, quand le RCI, en 2013, les compte."""
+    for ressources in (None, 100000.0):
+        carriere = _carriere(simulateur, 1945, 62.0, "1945", "2010-05-10",
+                             ressources=ressources)
+        assert _lignes(simulateur, carriere, [("nric", 3000.0)], 2010) == [
+            ("nric", 0.60, 1800.0, "servie", "arrete_du_2_avril_2009", "2010-06-01")]
+
+
+def test_le_conjoint_du_commercant_attend_soixante_ans_avant_2013(simulateur):
+    """Né le 10 mars 1952, il a soixante ans en mars 2012."""
+    carriere = _carriere(simulateur, 1945, 62.0, "1952-03-10", "2010-05-10")
+    ligne, = _lignes(simulateur, carriere, [("nric", 3000.0)], 2010)
+    assert (ligne[2], ligne[4], ligne[5]) == (1800.0, "arrete_du_2_avril_2009", "2012-04-01")
+
+
+@pytest.mark.parametrize("naissance, effet", [
+    ("1955-03-10", "2013-01-01"), ("1957-12-31", "2013-01-01"), ("1960-03-10", "2015-04-01")])
+def test_la_fusion_de_2013_rend_la_reversion_a_qui_n_avait_pas_soixante_ans(
+        simulateur, naissance, effet):
+    """Le règlement du RCI reprend les points du NRCO au 1er janvier 2013
+    (article 7) et ouvre la réversion à cinquante-cinq ans, même au survivant
+    d'un décès d'avant (article 18) : qui n'avait pas ses soixante ans l'obtient
+    alors, sous les règles de 2013."""
+    carriere = _carriere(simulateur, 1945, 62.0, naissance, "2010-05-10")
+    ligne, = _lignes(simulateur, carriere, [("nric", 3000.0)], 2010)
+    assert (ligne[2], ligne[3], ligne[4], ligne[5]) == (
+        1800.0, "servie", "reglement_2013", effet)
+
+
+@pytest.mark.parametrize("deces, version", [
+    ("2009-05-29", None), ("2009-05-30", "arrete_du_2_avril_2009"),
+    # Mort en novembre 2012, la réversion part le 1er décembre ; en décembre, le
+    # 1er janvier 2013, sous le nouveau règlement.
+    ("2012-11-30", "arrete_du_2_avril_2009"), ("2012-12-01", "reglement_2013"),
+    ("2013-01-01", "reglement_2013")])
+def test_les_bornes_de_la_reversion_des_commercants(simulateur, deces, version):
+    """L'arrêté, publié le 29 mai 2009, vaut le lendemain ; la règle d'avant,
+    qu'il remplace, n'est pas trouvée, et la ligne le dit."""
+    carriere = _carriere(simulateur, 1944, 62.0, "1945", deces)
+    ligne, = _lignes(simulateur, carriere, [("nric", 3000.0)], int(deces[:4]))
+    assert (ligne[4], ligne[3]) == (version, "servie" if version else "non_portee")
+
+
+def test_un_ex_conjoint_de_commercant_remarie_n_a_pas_de_part_avant_2013(simulateur):
+    """« Le conjoint divorcé non remarié » (article 6) ; le règlement de 2013
+    les prend tous. Vingt ans de mariage chacun."""
+    ex = {"naissance": "1947", "mariage": "1970-01", "divorce": "1990-01",
+          "remariage": "1995-01"}
+    montants = {}
+    for deces in ("2012-01-10", "2014-01-10"):
+        carriere = _carriere(simulateur, 1945, 62.0, "1945", deces, mariage="1992-01",
+                             ex_conjoints=[ex])
+        ligne, = _lignes(simulateur, carriere, [("nric", 3000.0)], int(deces[:4]))
+        montants[deces[:4]] = ligne[2]
+    assert montants["2012"] == 1800.0
+    assert montants["2014"] < 1800.0
+
+
+@pytest.mark.parametrize("cas, attendu", [
+    # Dix-huit mois de mariage : rien avant 2013, puis la règle de 2013.
+    ({"mariage": "2008-11"}, ("reglement_2013", "2013-01-01", None)),
+    # Un enfant lève la condition ; deux ans la remplissent.
+    ({"mariage": "2008-11", "enfants": 1}, ("arrete_du_2_avril_2009", "2010-06-01", None)),
+    ({"mariage": "2008-05-10"}, ("arrete_du_2_avril_2009", "2010-06-01", None)),
+    # Le remariage de septembre 2011 éteint la pension ; celui de 2015, non.
+    ({"mariage": "1970", "nouvelle_union": "mariage", "union_depuis": "2011-09-10"},
+     ("arrete_du_2_avril_2009", "2010-06-01", "2011-10-01")),
+    ({"mariage": "1970", "nouvelle_union": "mariage", "union_depuis": "2015-09-10"},
+     ("arrete_du_2_avril_2009", "2010-06-01", None)),
+])
+def test_les_conditions_de_mariage_des_commercants_finissent_en_2013(
+        simulateur, cas, attendu):
+    """Sixième rapport du COR (décembre 2008), tableau des conditions liées au
+    mariage, « régime complémentaire des commerçants (ex ORGANIC) » : deux ans,
+    condition qui « disparaît si un enfant est né du mariage », et suppression
+    au remariage. La fusion de 2013 les supprime, et le règlement du RCI rend
+    son droit à qui elles l'avaient refusé (article 18)."""
+    carriere = _carriere(simulateur, 1945, 62.0, "1945", "2010-05-10", **cas)
+    ligne, = reversion(simulateur.scenario_actuel, [("nric", 3000.0, HAUTE)],
+                       carriere, 2010).regimes
+    assert (ligne.version, ligne.date_effet, ligne.fin) == attendu
+    assert round(ligne.montant, 2) == 1800.0
+
+
+def test_la_reprise_de_2013_lit_les_ressources_de_2013(simulateur):
+    """Remarié en septembre 2011, soixante ans en 2012, son droit s'ouvre au
+    1er janvier 2013 sous le plafond du RCI, « ressources, personnelles ou du
+    ménage » (article 17) : les 90 000 € de son nouveau conjoint y comptent, et
+    passent les deux plafonds de 2011, 70 704 €."""
+    carriere = _carriere(simulateur, 1945, 62.0, "1952-03-10", "2011-05-10", mariage="1975",
+                         nouvelle_union="mariage", union_depuis="2011-09-10", apport=90000.0)
+    ligne, = reversion(simulateur.scenario_actuel, [("nric", 3000.0, HAUTE)],
+                       carriere, 2011).regimes
+    assert (ligne.date_effet, ligne.plafond, ligne.plafond_du_menage) == (
+        "2013-01-01", 70704.0, True)
+    assert (ligne.montant, ligne.motif) == (0.0, "ecretee")
+
+
+@pytest.mark.parametrize("naissance, attendu", [
+    # L'ex-conjoint de soixante ans avant 2013 a ouvert son droit : rien au
+    # survivant ; plus jeune, il n'a rien ouvert, et ils partagent en 2013.
+    ("1945", (0.0, "mariage")), ("1956", (125.58, "servie"))])
+def test_le_droit_de_l_ex_conjoint_ferme_celui_du_survivant_marie_depuis_peu(
+        simulateur, naissance, attendu):
+    """Règlement du RCI, article 18 : la demande rejetée pour la durée du
+    mariage ouvre un droit « si aucun droit à pension de réversion n'a été
+    ouvert pour un autre conjoint survivant ou divorcé » avant 2013."""
+    ex = {"naissance": naissance, "mariage": "1970-01", "divorce": "1990-01"}
+    carriere = _carriere(simulateur, 1945, 62.0, "1945", "2010-05-10", mariage="2008-11",
+                         ex_conjoints=[ex])
+    ligne, = _lignes(simulateur, carriere, [("nric", 3000.0)], 2010)
+    # 125,58 € : 1 800 € pour dix-huit mois de mariage sur 258.
+    assert (ligne[2], ligne[3]) == attendu
+
+
+def test_un_ex_conjoint_marie_un_an_n_a_pas_de_part_avant_2013(simulateur):
+    """Les deux ans de mariage valent pour l'ex-conjoint comme pour le
+    survivant ; le règlement de 2013 ne les demande plus."""
+    ex = {"naissance": "1945", "mariage": "1970-01", "divorce": "1971-01"}
+    parts = []
+    for deces in ("2012-01-10", "2014-01-10"):
+        carriere = _carriere(simulateur, 1945, 62.0, "1945", deces, mariage="1975-01",
+                             ex_conjoints=[ex])
+        parts.append(_lignes(simulateur, carriere, [("nric", 3000.0)], int(deces[:4]))[0][2])
+    assert parts[0] == 1800.0 and parts[1] < 1800.0
+
+
+def test_le_conjoint_de_commercant_remarie_avant_ses_soixante_ans_attend_2013(simulateur):
+    """Remarié en 2011, soixante ans en 2012 : la demande de 2012 est rejetée,
+    celle de 2013 ne l'est plus (règlement du RCI, article 18)."""
+    carriere = _carriere(simulateur, 1945, 62.0, "1952-03-10", "2010-05-10", mariage="1975",
+                         nouvelle_union="mariage", union_depuis="2011-09-10")
+    ligne, = _lignes(simulateur, carriere, [("nric", 3000.0)], 2010)
+    assert (ligne[2], ligne[4], ligne[5]) == (1800.0, "reglement_2013", "2013-01-01")
+
+
+@pytest.mark.parametrize("deces, regime, naissance", [
+    ("2011-05-10", "nric", "1950-01"), ("2015-05-10", "nric", "1950-01"),
+    ("2017-05-10", "rci", "1954-01")])
+def test_la_reversion_des_independants_ignore_l_abattement_du_defunt(
+        saisies, deces, regime, naissance):
+    """« Sans qu'il soit tenu compte de l'abattement » : le même texte en 2009
+    (article 6) et en 2013 (article 20). La pension servie au défunt, divisée par
+    le coefficient que sa formule affiche, est la base des 60 %."""
+    comparaison = saisies.simuler({
+        "naissance": naissance, "liquidation": "60" if regime == "nric" else "62",
+        "conjoint": "1945", "salaire": "1", "debut": "35", "statut": "commercant",
+        "deces": deces})
+    ligne, = (l for l in comparaison.dictionnaire()["reversion"]["regimes"]
+              if l["regime"] == regime)
+    pension, = (p for p in comparaison.actuel.pensions_par_regime if p.regime == regime)
+    coefficient = pension.abattement_des_points
+    assert 0.5 < coefficient < 1.0
+    assert ligne["montant"] == pytest.approx(0.60 * ligne["base"] / coefficient)
+    assert ligne["abattement_repris"] == pytest.approx(ligne["base"] / coefficient
+                                                       - ligne["base"])
+
+
 # -- la base des professions libérales -------------------------------------------------
 
 # L. 643-7, depuis le 1er janvier 2004 (loi n° 2003-775, article 91 ;

@@ -122,6 +122,15 @@ versions:
       « Sous réserve des dispositions de l'article R. 351-45, la durée d'assurance et de
       périodes reconnues équivalentes mentionnée au 2° du premier alinéa de l'article L.
       351-15 est fixée à 160 trimestres. »
+  - id: JORFARTI000025395326
+    article: règlement du RCI, article 32 (arrêté du 9 février 2012)
+    publie_le: 2012-02-23
+    citation: >-
+      « Le dispositif de retraite progressive ne s'applique pas à la pension du régime
+      complémentaire liquidée au titre d'une activité commerciale, quelle que soit la date
+      d'effet de ladite pension, lorsque, dans le régime vieillesse de base, une pension a
+      été attribuée dans le cadre du dispositif de retraite progressive avec une entrée en
+      jouissance antérieure au 1er janvier 2013. »
   bornes:
     liquidation.date_effet: [1993-08-28, 2006-06-08]
   contenu:
@@ -136,6 +145,7 @@ versions:
       quotite_maximum: 0.80
       regimes_ouverts: [regime_general, msa_salaries, cancava, organic, rsi, msa_non_salaries]
       regimes_liquides: [regime_general, msa_salaries, cancava, organic, rsi, msa_non_salaries, cnavpl]
+      complementaires_sans_fraction: [nric]
       pension_complete: provisoire
   exemples: aucun trouvé
 - id: pension_complete_recalculee_2006
@@ -174,8 +184,17 @@ versions:
       agricoles et les personnes non salariées des professions artisanales, industrielles
       et commerciales, des professions libérales et des professions agricoles fixée à 150
       trimestres. »
+  - id: JORFARTI000025395326
+    article: règlement du RCI, article 32 (arrêté du 9 février 2012)
+    publie_le: 2012-02-23
+    citation: >-
+      « Le dispositif de retraite progressive ne s'applique pas à la pension du régime
+      complémentaire liquidée au titre d'une activité commerciale, quelle que soit la date
+      d'effet de ladite pension, lorsque, dans le régime vieillesse de base, une pension a
+      été attribuée dans le cadre du dispositif de retraite progressive avec une entrée en
+      jouissance antérieure au 1er janvier 2013. »
   bornes:
-    liquidation.date_effet: [2006-06-08, 2014-01-22]
+    liquidation.date_effet: [2006-06-08, 2013-01-01]
   contenu:
     droit: la version tranches_1988, la liquidation dite « provisoire » depuis 2003
     conditions: cent cinquante trimestres de nouveau (R. 351-39, puis L. 351-15 en 2010)
@@ -192,8 +211,46 @@ versions:
       quotite_maximum: 0.80
       regimes_ouverts: [regime_general, msa_salaries, cancava, organic, rsi, msa_non_salaries]
       regimes_liquides: [regime_general, msa_salaries, cancava, organic, rsi, msa_non_salaries, cnavpl]
+      complementaires_sans_fraction: [nric]
       pension_complete: recalculee
   exemples: aucun trouvé
+- id: complementaire_des_commercants_2013
+  statut: lue
+  textes:
+  - id: JORFARTI000025395326
+    article: règlement du RCI, article 32 (arrêté du 9 février 2012)
+    publie_le: 2012-02-23
+    citation: >-
+      « Les règles définies aux articles 28 à 31 du présent règlement s'appliquent à la
+      pension du régime complémentaire des indépendants au titre d'une carrière artisanale ou
+      commerciale lorsque, dans le régime vieillesse de base, une pension a été attribuée dans
+      le cadre du dispositif de retraite progressive avec une entrée en jouissance postérieure
+      ou égale au 1er janvier 2013. »
+  bornes:
+    liquidation.date_effet: [2013-01-01, 2014-01-22]
+  contenu:
+    droit: >-
+      la version pension_complete_recalculee_2006 ; la complémentaire des commerçants sert
+      sa fraction, comme les autres (règlement du RCI, articles 28 à 32)
+    conditions: cent cinquante trimestres de nouveau (R. 351-39, puis L. 351-15 en 2010)
+    pension_complete: >-
+      « liquidée dans les conditions de droit commun. Toutefois, elle ne peut être
+      inférieure au montant entier ayant servi de base au calcul de la fraction [...],
+      le cas échéant revalorisé » (D. 351-15)
+    parametres:
+      existe: true
+      age: age_legal
+      duree_requise: 150
+      fraction: par_tranches
+      tranches: [[0.60, 0.30], [0.40, 0.50], [0.0, 0.70]]
+      quotite_maximum: 0.80
+      regimes_ouverts: [regime_general, msa_salaries, cancava, organic, rsi, msa_non_salaries]
+      regimes_liquides: [regime_general, msa_salaries, cancava, organic, rsi, msa_non_salaries, cnavpl]
+      pension_complete: recalculee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, dans les exemples du dépôt : aucun commerçant en retraite progressive
+    en 2013
 - id: deux_ans_avant_2014
   statut: lue
   textes:
@@ -526,6 +583,11 @@ versions:
   exemples: aucun trouvé
 approximations:
 - ecart: >-
+    le droit des conjoints de commerçants et la complémentaire du bâtiment (régime
+    organic_conjoints_batiment) servent encore leur fraction avant 2013, quand celle des
+    commerçants ne la sert pas : l'article 32 du règlement du RCI ne dit pas s'il les vise
+  effet: non mesuré
+- ecart: >-
     une seule quotité, déclarée avec la date de la demande, court jusqu'au départ : les
     changements de quotité, qui révisent la fraction au mois suivant (R. 351-42,
     D. 161-2-24-4), la suspension et la reprise d'un temps plein qui la supprime
@@ -731,7 +793,8 @@ code:
   parametres: >-
     contenu.parametres de chaque version : existe, age, age_plancher, duree_requise,
     fraction, tranches, quotite_minimum, quotite_maximum, quotite_des_fonctionnaires,
-    decote_maximum, regimes_ouverts, regimes_liquides, pension_complete,
+    decote_maximum, regimes_ouverts, regimes_liquides,
+    complementaires_sans_fraction, pension_complete,
     pension_complete_sans_plancher
   tests: >-
     tests/test_retraite_progressive.py ; tests/js/retraite-progressive.test.js, où une
@@ -791,6 +854,11 @@ historique:
   écrivaient en constantes en sont parties. Aucun résultat ne change : les témoins sont
   identiques. Un écart s'y déclare, que la conversion garde : les bornes de quotité du
   fonctionnaire prêtées, de 2014 à 2023, à qui travaille aussi dans la fonction publique.
+- >-
+  2026-12-26 — action 193 : la complémentaire des commerçants ne sert plus de fraction quand
+  la retraite progressive prend effet avant le 1er janvier 2013 (règlement du RCI, article
+  32) ; elle attend la pension complète. Celle des artisans la garde (article 15 bis de
+  leur règlement).
 effet: >-
   Les salariés, les indépendants et, depuis 2023, les fonctionnaires, les libéraux et les
   avocats qui passent à temps partiel en fin de carrière. Une salariée née en 1965,
