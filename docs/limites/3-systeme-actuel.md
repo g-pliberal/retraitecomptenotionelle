@@ -180,10 +180,11 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   saisi, quand la caisse prenait un forfait, et la part patronale que payait la
   Caisse nationale des lettres n'entre pas à son compte. Le photographe d'avant
   1977 est rangé avec les peintres, d'après le seul rapport de l'Assemblée
-  nationale n° 703 de 2003. Enfin la base des libéraux est trop forte pour qui
-  est parti avant 1978 : tous touchaient alors la même allocation après quinze
-  ans, quand le modèle compte chaque trimestre (fiche `cnavpl_valeur_service`,
-  qui le dit supposé).
+  nationale n° 703 de 2003. Enfin, à la base des libéraux d'avant 1983,
+  la date où quinze années d'exercice ont remplacé dix est supposée, en 1956 ;
+  le modèle ne demande pas que la profession libérale soit la dernière
+  activité, et devine la part de qui complète sa durée comme artisan,
+  commerçant ou agriculteur (fiche `cnavpl_montant_allocation`).
 - **indépendants des DOM** — le modèle exonère de toute cotisation l'artisan,
   le commerçant et le gérant d'un débit de tabac dont la ligne porte un
   département d'outre-mer et dont le revenu de l'année ne dépasse pas le

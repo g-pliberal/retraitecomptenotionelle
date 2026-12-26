@@ -1327,7 +1327,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18964.984856188963,
+    "pension_annuelle": 17981.530130682928,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1337,8 +1337,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,400.00 points × valeur de service 0.440819 €",
-      "montant": 7670.249743006036,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,674.72 € (174 trimestres, 150 au plus)",
+      "montant": 6686.7950175,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -3017,7 +3017,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11759.77295353516,
+    "pension_annuelle": 11752.918003080258,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3051,8 +3051,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,000.00 points × valeur de service 0.324587 €",
-      "montant": 649.173476454903,
+      "detail": "20/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
+      "montant": 642.318526,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -4290,7 +4290,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14835.122378328873,
+    "pension_annuelle": 14588.1802317451,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4300,8 +4300,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,500.00 points × valeur de service 0.422307 €",
-      "montant": 6545.754416583773,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,519.52 € (155 trimestres, 150 au plus)",
+      "montant": 6298.812269999999,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4475,7 +4475,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4704.611760679052,
+    "pension_annuelle": 4718.4062693296355,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4491,8 +4491,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,900.00 points × valeur de service 0.333214 € × coefficient d'anticipation 0.8000",
-      "montant": 3971.9139044560843,
+      "detail": "149/60 de l'allocation aux vieux travailleurs salariés 2,006.23 € × coefficient d'anticipation 0.8000",
+      "montant": 3985.7084131066676,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4680,7 +4680,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4120.727833983717,
+    "pension_annuelle": 4083.4540408851817,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4696,8 +4696,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,500.00 points × valeur de service 0.324587 € × coefficient d'anticipation 0.7500",
-      "montant": 3529.8807782235353,
+      "detail": "145/60 de l'allocation aux vieux travailleurs salariés 1,926.96 € × coefficient d'anticipation 0.7500",
+      "montant": 3492.6069851250004,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4867,7 +4867,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4102.872399399879,
+    "pension_annuelle": 4065.5986063013443,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4883,8 +4883,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,500.00 points × valeur de service 0.324587 € × coefficient d'anticipation 0.7500",
-      "montant": 3529.8807782235353,
+      "detail": "145/60 de l'allocation aux vieux travailleurs salariés 1,926.96 € × coefficient d'anticipation 0.7500",
+      "montant": 3492.6069851250004,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -5508,7 +5508,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14934.051711045895,
+    "pension_annuelle": 14922.720601007632,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5542,8 +5542,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "4,000.00 points × valeur de service 0.306714 €",
-      "montant": 1226.8579407049306,
+      "detail": "40/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 1215.5268306666667,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -6269,7 +6269,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13164.329274397493,
+    "pension_annuelle": 13131.851361831585,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -6279,8 +6279,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,100.00 points × valeur de service 0.414457 € × coefficient d'anticipation 0.9500",
-      "montant": 5945.384552440908,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,489.64 € (151 trimestres, 150 au plus) × coefficient d'anticipation 0.9500",
+      "montant": 5912.906639875,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -6312,7 +6312,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31581.2208506441,
+    "pension_annuelle": 31631.35609917136,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -6328,8 +6328,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,000.00 points × valeur de service 0.464372 €",
-      "montant": 6501.211418139403,
+      "detail": "140/60 de l'allocation aux vieux travailleurs salariés 2,807.72 €",
+      "montant": 6551.346666666665,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7033,7 +7033,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11119.821894978444,
+    "pension_annuelle": 11114.156339959312,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7067,8 +7067,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,000.00 points × valeur de service 0.306714 €",
-      "montant": 613.4289703524653,
+      "detail": "20/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 607.7634153333333,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -7425,7 +7425,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5480.019430977886,
+    "pension_annuelle": 5430.32104017984,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7435,8 +7435,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,500.00 points × valeur de service 0.324587 €",
-      "montant": 4706.507704298047,
+      "detail": "145/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
+      "montant": 4656.809313500001,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -8319,7 +8319,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 8853.477907338496,
+    "pension_annuelle": 8820.223993537507,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8329,8 +8329,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "13,900.00 points × valeur de service 0.390338 € × coefficient d'anticipation 0.8000",
-      "montant": 4340.558610494324,
+      "detail": "139/60 de l'allocation aux vieux travailleurs salariés 2,324.09 € × coefficient d'anticipation 0.8000",
+      "montant": 4307.304696693333,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -8604,7 +8604,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4102.872399399879,
+    "pension_annuelle": 4065.5986063013443,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8620,8 +8620,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,500.00 points × valeur de service 0.324587 € × coefficient d'anticipation 0.7500",
-      "montant": 3529.8807782235353,
+      "detail": "145/60 de l'allocation aux vieux travailleurs salariés 1,926.96 € × coefficient d'anticipation 0.7500",
+      "montant": 3492.6069851250004,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -11224,7 +11224,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16143.213488986325,
+    "pension_annuelle": 16126.21682392893,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -11258,8 +11258,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "6,000.00 points × valeur de service 0.306714 €",
-      "montant": 1840.2869110573956,
+      "detail": "60/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 1823.290246,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -13269,7 +13269,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11542.14607302987,
+    "pension_annuelle": 11533.081184999259,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13303,8 +13303,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "3,200.00 points × valeur de service 0.306714 €",
-      "montant": 981.4863525639444,
+      "detail": "32/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 972.4214645333334,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -13380,7 +13380,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20691.874822643316,
+    "pension_annuelle": 19570.28194176868,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13390,8 +13390,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,500.00 points × valeur de service 0.44811 €",
-      "montant": 7841.926683374638,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,688.13 € (175 trimestres, 150 au plus)",
+      "montant": 6720.3338025,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -13506,7 +13506,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10198.119783196064,
+    "pension_annuelle": 10137.623328003607,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13516,8 +13516,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,300.00 points × valeur de service 0.399312 € × coefficient d'anticipation 0.8500",
-      "montant": 4853.635843849124,
+      "detail": "143/60 de l'allocation aux vieux travailleurs salariés 2,366.01 € × coefficient d'anticipation 0.8500",
+      "montant": 4793.139388656667,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -13687,7 +13687,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5866.981266341067,
+    "pension_annuelle": 5561.440512042107,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13703,8 +13703,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,000.00 points × valeur de service 0.378 € × coefficient d'anticipation 0.7500",
-      "montant": 4536.00098242396,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,256.25 € (160 trimestres, 150 au plus) × coefficient d'anticipation 0.7500",
+      "montant": 4230.460228125001,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -13989,7 +13989,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 2749.7052281100237,
+    "pension_annuelle": 2533.762028761616,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -14005,8 +14005,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "12,400.00 points × valeur de service 0.205435 €",
-      "montant": 2547.396836742367,
+      "detail": "allocation 1,128.12 € + 64 trimestres au-delà de 60 × 1/60 de 1,128.12 €",
+      "montant": 2331.4536373939595,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -14797,7 +14797,7 @@
       "a_charge": [],
       "code": "minimum_vieillesse",
       "detail": "allocation aux vieux travailleurs salariés et allocation supplémentaire, sous le plafond d'une personne seule",
-      "montant": 488.4560645413394,
+      "montant": 525.7298576398744,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      }
@@ -14821,8 +14821,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,500.00 points × valeur de service 0.324587 € × coefficient d'anticipation 0.7500",
-      "montant": 3529.8807782235353,
+      "detail": "145/60 de l'allocation aux vieux travailleurs salariés 1,926.96 € × coefficient d'anticipation 0.7500",
+      "montant": 3492.6069851250004,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -15953,7 +15953,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11647.214418432026,
+    "pension_annuelle": 11634.77051667013,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15963,8 +15963,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,700.00 points × valeur de service 0.407725 € × coefficient d'anticipation 0.9000",
-      "montant": 5394.206730791896,
+      "detail": "147/60 de l'allocation aux vieux travailleurs salariés 2,440.71 € × coefficient d'anticipation 0.9000",
+      "montant": 5381.762829030001,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -16230,7 +16230,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 6338.845586452331,
+    "pension_annuelle": 6214.1014404903835,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16246,8 +16246,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,300.00 points × valeur de service 0.343691 €",
-      "montant": 5258.464800961948,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,053.49 € (153 trimestres, 150 au plus)",
+      "montant": 5133.720655,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -16897,7 +16897,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 8900.455801375163,
+    "pension_annuelle": 8379.470097254807,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16931,8 +16931,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,000.00 points × valeur de service 0.260493 €",
-      "montant": 520.9857041203552,
+      "detail": "allocation non attribuée : moins de 15 ans d'exercice (décret n° 49-456, article 7)",
+      "montant": 0.0,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -17711,7 +17711,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4754.134189839248,
+    "pension_annuelle": 4660.576080367788,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17727,8 +17727,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,300.00 points × valeur de service 0.343691 € × coefficient d'anticipation 0.7500",
-      "montant": 3943.8486007214606,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,053.49 € (153 trimestres, 150 au plus) × coefficient d'anticipation 0.7500",
+      "montant": 3850.29049125,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -18822,7 +18822,7 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 6846.381205170736,
+    "pension_annuelle": 6825.922304263772,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18832,8 +18832,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "13,100.00 points × valeur de service 0.365673 € × coefficient d'anticipation 0.7500",
-      "montant": 3592.7395539944646,
+      "detail": "131/60 de l'allocation aux vieux travailleurs salariés 2,181.55 € × coefficient d'anticipation 0.7500",
+      "montant": 3572.2806530875005,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -18878,7 +18878,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 7657.307053527007,
+    "pension_annuelle": 7287.719389315262,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18894,8 +18894,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,900.00 points × valeur de service 0.378 €",
-      "montant": 6010.201301711746,
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,256.25 € (159 trimestres, 150 au plus)",
+      "montant": 5640.613637500001,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -18930,7 +18930,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10179.128845422993,
+    "pension_annuelle": 10169.531914786128,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18958,8 +18958,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,800.00 points × valeur de service 0.324587 €",
-      "montant": 908.8428670368643,
+      "detail": "28/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
+      "montant": 899.2459364000001,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -20240,7 +20240,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 6024.473080959091,
+    "pension_annuelle": 5449.254440404363,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20268,8 +20268,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,800.00 points × valeur de service 0.205435 €",
-      "montant": 575.2186405547282,
+      "detail": "allocation non attribuée : moins de 15 ans d'exercice (décret n° 49-456, article 7)",
+      "montant": 0.0,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -20560,7 +20560,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10094.279350781364,
+    "pension_annuelle": 10090.880017769885,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20594,8 +20594,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "1,200.00 points × valeur de service 0.306714 €",
-      "montant": 368.05738221147914,
+      "detail": "12/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 364.6580492,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -21651,7 +21651,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4293.86960645866,
+    "pension_annuelle": 4256.595813360125,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21667,8 +21667,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,500.00 points × valeur de service 0.324587 € × coefficient d'anticipation 0.7500",
-      "montant": 3529.8807782235353,
+      "detail": "145/60 de l'allocation aux vieux travailleurs salariés 1,926.96 € × coefficient d'anticipation 0.7500",
+      "montant": 3492.6069851250004,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -22826,7 +22826,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 7557.479472859252,
+    "pension_annuelle": 7537.642849251537,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -22836,8 +22836,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "13,500.00 points × valeur de service 0.378 € × coefficient d'anticipation 0.7500",
-      "montant": 3827.250828920216,
+      "detail": "135/60 de l'allocation aux vieux travailleurs salariés 2,256.25 € × coefficient d'anticipation 0.7500",
+      "montant": 3807.4142053125006,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -23310,7 +23310,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5586.726465806374,
+    "pension_annuelle": 5603.107444828942,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23326,8 +23326,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,900.00 points × valeur de service 0.333214 € × coefficient d'anticipation 0.9500",
-      "montant": 4716.6477615416,
+      "detail": "149/60 de l'allocation aux vieux travailleurs salariés 2,006.23 € × coefficient d'anticipation 0.9500",
+      "montant": 4733.0287405641675,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -23495,7 +23495,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11762.898421432383,
+    "pension_annuelle": 11751.56731139412,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23529,8 +23529,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "4,000.00 points × valeur de service 0.306714 €",
-      "montant": 1226.8579407049306,
+      "detail": "40/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 1215.5268306666667,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -25652,7 +25652,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13460.400610027102,
+    "pension_annuelle": 13453.5456595722,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25686,8 +25686,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,000.00 points × valeur de service 0.324587 €",
-      "montant": 649.173476454903,
+      "detail": "20/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
+      "montant": 642.318526,
       "regime": "cnavpl",
       "type_calcul": "points"
      },

@@ -306,23 +306,15 @@ approximations:
     Journal officiel du 2 avril 1949, p. 3429) ; décret n° 83-677 du 18 juillet 1983
     (JORFTEXT000000686565), par sa notice
   ecart: >-
-    le modèle ouvre l'allocation à tout libéral de soixante-cinq ans. L'article 7 la
-    réserve : « Peuvent seules bénéficier des allocations de vieillesse les personnes
-    qui justifient : 1° Avoir exercé leur profession comme dernière activité pendant dix
-    années consécutives. [...] 2° Avoir versé régulièrement les cotisations légalement
-    exigibles. » Cinq décrets le modifient ou le complètent de 1949 à 1961, que l'index
-    ne porte que par leur notice, et le décret n° 83-677 lève la condition : l'allocation
-    « est désormais due dès que l'assuré justifie d'un trimestre d'assurance et même si
-    celui-ci n'a pas exercé une profession libérale comme dernière activité » (notice).
-    L'article 19 fait entrer le décret en vigueur « pour le droit à l'allocation à
-    compter du 1er avril 1949 », quand la ligne du régime commence le 1er janvier 1949,
-    avec les cotisations
+    la durée d'exercice de l'article 7, dix puis quinze années, que le décret n° 83-677
+    lève, est dans la fiche `cnavpl_montant_allocation` : l'allocation refusée y vaut 0 €.
+    La « dernière activité » n'est pas demandée. L'article 19 fait entrer le décret en
+    vigueur « pour le droit à l'allocation à compter du 1er avril 1949 », quand la ligne
+    du régime commence le 1er janvier 1949, avec les cotisations
   effet: >-
-    non mesuré pour la condition d'exercice : avant le décret n° 83-677, le salarié
-    devenu libéral sur le tard et le libéral qui finit salarié reçoivent du modèle une
-    allocation que l'article 7 leur refusait. Nul pour la date : au libéral né en
-    janvier ou février 1884, servi le 1er février ou le 1er mars 1949, le modèle ne
-    compte aucun trimestre, et son allocation est de 0 €
+    non mesuré pour la dernière activité : avant le décret n° 83-677, le libéral qui finit
+    salarié reçoit du modèle une allocation que l'article 7 lui refusait. Pour la date,
+    un ou deux mois d'allocation servis trop tôt au libéral parti en février ou mars 1949
 - version: pension_en_points
   textes: R. 643-6 CSS
   ecart: >-

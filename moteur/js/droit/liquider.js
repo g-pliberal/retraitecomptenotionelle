@@ -576,7 +576,16 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       let fiabiliteRegime = regime.fiabilite;
       const details = [];
 
-      const points = pointsAcquis.get(code) ?? 0.0;
+      let points = pointsAcquis.get(code) ?? 0.0;
+      // L'ALLOCATION DES LIBÉRAUX D'AVANT 2004 n'est pas la somme de leurs
+      // points : `allocationDesLiberaux`.
+      const allocation = code === REGIME_DES_LIBERAUX
+        ? allocationDesLiberaux(moteur, carriere, points) : null;
+      if (allocation !== null) {
+        points = allocation.points;
+        fiabiliteRegime = Math.min(fiabiliteRegime, allocation.fiabilite);
+        details.push(allocation.detail);
+      }
       // Ce que vaut un point dans le montant, quand il a une valeur de
       // service : la part des points abattus s'y mesure.
       let serviceDesPoints = null;
@@ -635,23 +644,25 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           montant += points * service * coefficientDuree;
           serviceDesPoints = service * coefficientDuree;
           fiabiliteRegime = Math.min(
-            fiabiliteRegime, fiabiliteService, fiabilitePoints.get(code),
+            fiabiliteRegime, fiabiliteService, fiabilitePoints.get(code) ?? fiabiliteService,
           );
           const gratuits = (gratuitsAttribues.get(code) ?? [0.0, 0])[0];
-          // Un point qui vaut des dizaines d'euros (la CARMF, 77,14 €) s'écrit
-          // à quatre décimales : à deux, la formule refaite s'écarterait de
-          // quarante centimes de la ligne.
-          details.push(
-            `${formatFixe(points, service >= 50 ? 4 : 2, true)} points × valeur de service `
-            + `${sansZerosInutiles(service, 6)} €`
-            + (generation === 1.0 ? "" : ` (${sansZerosInutiles(valeur[0], 6)} € × `
-              + `${sansZerosInutiles(generation, 6)} pour la génération)`)
-            + (coefficientDuree === 1.0 ? "" : ` × ${formatFixe(coefficientDuree, 4)}`)
-            + (parTranche === null ? "" : ` (moyenne : ${parTranche.texte})`)
-            // Les points gratuits sont DANS le compte : la formule se refait
-            // sur le total, et le lecteur voit ce qu'il n'a pas cotisé.
-            + (!gratuits ? "" : ` (dont ${formatFixe(gratuits, 2, true)} points gratuits)`),
-          );
+          if (allocation === null) {
+            // Un point qui vaut des dizaines d'euros (la CARMF, 77,14 €) s'écrit
+            // à quatre décimales : à deux, la formule refaite s'écarterait de
+            // quarante centimes de la ligne.
+            details.push(
+              `${formatFixe(points, service >= 50 ? 4 : 2, true)} points × valeur de service `
+              + `${sansZerosInutiles(service, 6)} €`
+              + (generation === 1.0 ? "" : ` (${sansZerosInutiles(valeur[0], 6)} € × `
+                + `${sansZerosInutiles(generation, 6)} pour la génération)`)
+              + (coefficientDuree === 1.0 ? "" : ` × ${formatFixe(coefficientDuree, 4)}`)
+              + (parTranche === null ? "" : ` (moyenne : ${parTranche.texte})`)
+              // Les points gratuits sont DANS le compte : la formule se refait
+              // sur le total, et le lecteur voit ce qu'il n'a pas cotisé.
+              + (!gratuits ? "" : ` (dont ${formatFixe(gratuits, 2, true)} points gratuits)`),
+            );
+          }
         }
       }
 
@@ -3037,6 +3048,126 @@ export function valeurDeLExercice(moteur, regime, fiche, jour, liquidee, points,
   return montant / points;
 }
 
+/** Le régime de base des libéraux, et la fiche de son allocation d'avant 2004. */
+const REGIME_DES_LIBERAUX = "cnavpl";
+export const FICHE_DE_L_ALLOCATION_DES_LIBERAUX = "cnavpl_montant_allocation";
+
+/**
+ * Les bases des autres non-salariés, dont les années s'ajoutent à celles du
+ * libéral qui n'a pas la durée d'exercice ; deux régimes qui se succèdent dans
+ * un même métier n'en font qu'un.
+ */
+const AUTRES_NON_SALARIES = [
+  ["cancava_avant_1973", "cancava"], ["organic_avant_1973", "organic"], ["msa_non_salaries"],
+];
+
+/** Le montant en francs en vigueur au jour `jour`, en euros ; `null` avant le premier. */
+function enEurosAuJour(montants, jour) {
+  const lignes = (montants ?? []).filter((ligne) => ligne.depuis <= jour);
+  return lignes.length === 0 ? null : lignes[lignes.length - 1].francs / FRANCS_PAR_EURO;
+}
+
+/**
+ * L'allocation de vieillesse entière des libéraux au mois `mois` de `annee`, en
+ * euros par an, avec les paramètres de la version qui la fixe ; `null` depuis
+ * 2004, où la pension est en points. Les montants propres aux non-salariés
+ * jusqu'en octobre 1964, l'allocation aux vieux travailleurs salariés ensuite.
+ */
+function montantDeLAllocation(moteur, annee, mois) {
+  const jour = dateIso(annee, mois, 1);
+  const parametres = moteur.fichesDatees.version(
+    FICHE_DE_L_ALLOCATION_DES_LIBERAUX, jour)?.parametres;
+  if (!parametres?.points_de_l_allocation) {
+    return null;
+  }
+  const propre = parametres.avts_depuis !== undefined && jour >= parametres.avts_depuis
+    ? null : enEurosAuJour(parametres.montants_francs, jour);
+  if (propre !== null) {
+    return { montant: propre, parametres, fiabilite: Fiabilite.HAUTE, jour };
+  }
+  const avts = moteur.minimumContributif.avts(annee, mois);
+  return avts === null ? null : {
+    montant: avts[0] * parametres.part_de_l_avts,
+    parametres,
+    fiabilite: parametres.part_de_l_avts === 1 ? avts[1] : Fiabilite.MOYENNE,
+    jour,
+  };
+}
+
+/**
+ * L'ALLOCATION DES LIBÉRAUX à une pension d'avant 2004 : ses points, un
+ * soixantième en valant cent (loi n° 2003-775, article 96, II), leur
+ * fiabilité et la formule ; `null` depuis 2004. `points` sont ceux des
+ * trimestres cotisés depuis 1949.
+ *
+ * - Jusqu'en juin 1978, un montant, le même pour tous, à qui a la durée
+ *   d'exercice, dix puis quinze années ; rien en deçà (décret n° 49-456,
+ *   article 7).
+ * - De juillet 1978 à 1982, ce montant, majoré d'un soixantième du taux de la
+ *   caisse par trimestre cotisé au-delà du soixantième (décret n° 78-446).
+ * - Depuis 1983, autant de soixantièmes que de trimestres, cent cinquante au
+ *   plus, et soixante à qui a quinze années d'assurance et d'exercice (décret
+ *   n° 83-677 ; R. 643-10 et R. 643-11).
+ */
+function allocationDesLiberaux(moteur, carriere, points) {
+  const effet = carriere.dateLiquidation;
+  const entiere = montantDeLAllocation(moteur, effet.annee, effet.mois);
+  if (entiere === null) {
+    return null;
+  }
+  const { parametres, fiabilite } = entiere;
+  // Tout l'exercice compte, celui d'avant 1949 compris (décret n° 49-456, article 6 quater).
+  const depuis = dateIso(carriere.annee_naissance, 1, 1);
+  const exercice = (code) => anneesDExercice(moteur, carriere, code, depuis);
+  const euros = `${formatFixe(entiere.montant, 2, true)} €`;
+  const parSoixantieme = parametres.points_de_l_allocation / 60;
+  const trimestres = points / parSoixantieme;
+  if (parametres.soixantiemes) {
+    const annees = parametres.exercice_de_l_allocation_entiere_annees;
+    if (trimestres < parametres.trimestres_de_l_allocation
+        && exercice(REGIME_DES_LIBERAUX) >= annees - 1e-9) {
+      return { points: parametres.points_de_l_allocation, fiabilite,
+        detail: `allocation entière ${euros}, pour ${annees} ans d'assurance et d'exercice` };
+    }
+    const retenus = Math.min(trimestres, parametres.trimestres_maximum);
+    return { points: retenus * parSoixantieme, fiabilite,
+      detail: `${sansZerosInutiles(retenus, 2)}/60 de l'allocation aux vieux travailleurs `
+        + `salariés ${euros}`
+        + (retenus < trimestres ? ` (${sansZerosInutiles(trimestres, 2)} trimestres, `
+          + `${parametres.trimestres_maximum} au plus)` : "") };
+  }
+  const minimum = parametres.exercice_minimum_annees;
+  const annees = exercice(REGIME_DES_LIBERAUX);
+  if (annees < minimum - 1e-9) {
+    const autres = AUTRES_NON_SALARIES.reduce((total, codes) =>
+      total + Math.max(...codes.map((code) => exercice(code))), 0.0);
+    if (entiere.jour < parametres.coordination_depuis || annees + autres < minimum - 1e-9) {
+      return { points: 0.0, fiabilite,
+        detail: `allocation non attribuée : moins de ${minimum} ans d'exercice `
+          + "(décret n° 49-456, article 7)" };
+    }
+    // La coordination des non-salariés (décret n° 55-1187), dont seule la
+    // notice est lue : la part de ses années de libéral.
+    return { points: parametres.points_de_l_allocation * annees / minimum,
+      fiabilite: Math.min(fiabilite, Fiabilite.ESTIMEE),
+      detail: `${sansZerosInutiles(annees, 2)}/${minimum} de l'allocation ${euros}, le reste `
+        + "de la durée venant des autres régimes de non-salariés" };
+  }
+  const taux = enEurosAuJour(parametres.taux_de_la_majoration_francs, entiere.jour);
+  const auDela = taux === null ? 0.0
+    : Math.max(0.0, trimestres - parametres.trimestres_de_l_allocation);
+  if (auDela === 0) {
+    return { points: parametres.points_de_l_allocation, fiabilite,
+      detail: `allocation ${euros}, la même pour tous` };
+  }
+  return {
+    points: parametres.points_de_l_allocation * (1 + auDela / 60 * taux / entiere.montant),
+    fiabilite,
+    detail: `allocation ${euros} + ${sansZerosInutiles(auDela, 2)} trimestres au-delà de `
+      + `${parametres.trimestres_de_l_allocation} × 1/60 de ${formatFixe(taux, 2, true)} €`,
+  };
+}
+
 /**
  * Ce que vaut, au jour `quand`, un point acquis dans ``code``.
  *
@@ -3065,6 +3196,13 @@ export function valeurDeLExercice(moteur, regime, fiche, jour, liquidee, points,
  */
 export function valeurDuPoint(moteur, code, quand) {
   const [anneeLiquidation, mois] = anneeEtMois(quand);
+  if (code === REGIME_DES_LIBERAUX) {
+    const allocation = montantDeLAllocation(moteur, anneeLiquidation, mois);
+    if (allocation !== null) {
+      return [allocation.montant / allocation.parametres.points_de_l_allocation,
+        allocation.fiabilite];
+    }
+  }
   let conversion = 1.0;
   let courant = code;
   let fiabilite = Fiabilite.CERTIFIEE;

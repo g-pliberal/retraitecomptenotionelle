@@ -1,0 +1,420 @@
+schema_version: 1
+id: cnavpl_montant_allocation
+intitule: >-
+  L'allocation de vieillesse des professions libérales, de 1949 à 2003 : un montant, le
+  même pour tous, à qui a dix puis quinze années d'exercice — la moitié de l'allocation
+  aux vieux travailleurs salariés à l'origine, 600 F au 1er avril 1962, son montant
+  entier depuis le 1er novembre 1964 — ; majoré, depuis le 1er juillet 1978, d'un
+  soixantième par trimestre cotisé au-delà du soixantième ; et, depuis 1983, autant de
+  soixantièmes de l'allocation aux vieux travailleurs salariés que de trimestres
+  d'assurance, cent cinquante au plus, l'exercice d'avant 1949 portant à l'allocation
+  entière.
+domaine: points
+regimes: [cnavpl]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de l'allocation, au mois, avant le 1er janvier 2004
+- les trimestres d'assurance à la CNAVPL, depuis le 1er janvier 1949
+- les années d'exercice de la profession, celles d'avant 1949 ou d'avant le rattachement
+  de la profession comprises
+- >-
+  l'allocation aux vieux travailleurs salariés du jour
+  (`legislation/minimum_vieillesse_avant_2007.csv`, montants datés de `MinimumContributif`)
+ecrit:
+- le montant de l'allocation, avant les coefficients d'anticipation
+- la valeur, avant 2004, des cent points qu'un soixantième de l'allocation est devenu
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: dix_annees_d_exercice
+  statut: lue
+  textes:
+  - id: JORFTEXT000000300180
+    article: >-
+      décret n° 49-456 du 30 mars 1949, articles 6 et 7, rédaction d'origine, Journal
+      officiel du 2 avril 1949, p. 3429, lu au fac-similé
+    publie_le: 1949-04-02
+    citation: >-
+      « Le montant de l'allocation ne peut être inférieur à la moitié du taux minimum de
+      l'allocation aux vieux travailleurs salariés » ; « Peuvent seules bénéficier des
+      allocations de vieillesse les personnes qui justifient : 1° Avoir exercé leur
+      profession comme dernière activité pendant dix années consécutives. »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000505131
+    article: >-
+      décret n° 49-1586 du 10 décembre 1949, article 1er, Journal officiel du 14 décembre
+      1949, lu au fac-similé
+    publie_le: 1949-12-14
+    citation: >-
+      « 1° Avoir exercé une profession libérale pendant dix années consécutives et comme
+      dernière activité ouvrant droit à une allocation de vieillesse. »
+    lu_le: 2026-12-26
+  nee_de: JORFTEXT000000300180
+  bornes:
+    liquidation.date_effet: [null, 1956-04-26]
+  contenu:
+    droit: >-
+      un montant, le même pour tous, que la caisse nationale fixe et que deux ministres
+      approuvent (article 6), à qui a exercé dix années consécutives ; l'exercice d'avant
+      1949 compte, puisque les premières allocations sont du 1er avril 1949. Montants
+      servis : la moitié de l'allocation aux vieux travailleurs salariés, au taux le plus
+      bas, 21 000 anciens francs en 1950, 24 600 anciens francs au 1er janvier 1951, 28 200 au 1er octobre 1951, 31 200
+      au 1er janvier 1954, 34 320 au 1er janvier 1956 (tableau de l'AVTS du recueil
+      statistique 2021 de la CNAVPL, en euros)
+    parametres:
+      points_de_l_allocation: 6000
+      exercice_minimum_annees: 10
+      coordination_depuis: "1955-09-08"
+      part_de_l_avts: 0.5
+      montants_francs:
+      - {depuis: "1950-01-01", francs: 210}
+      - {depuis: "1951-01-01", francs: 246}
+      - {depuis: "1951-10-01", francs: 282}
+      - {depuis: "1954-01-01", francs: 312}
+      - {depuis: "1956-01-01", francs: 343.2}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026 : les recueils et les guides de la CNAVPL, les questions écrites
+    de l'Assemblée nationale et du Sénat, sans exemple chiffré d'avant 1978
+- id: quinze_annees_d_exercice
+  statut: supposee
+  hypothese: >-
+    la durée d'exercice est passée de dix à quinze années au décret n° 56-410 du 23 avril
+    1956, dont l'index ne porte que la notice (« conditions à remplir pour bénéficier de
+    l'allocation ») ; les décrets n° 50-1089 du 2 septembre 1950 et n° 58-265 du 10 mars
+    1958 modifient aussi l'article 7, et l'un d'eux peut l'avoir fait. La CNAVPL ne date
+    pas le passage : elle dit la « condition de 15 années d'activité » supprimée en 1983
+  fiabilite: moyenne
+  textes:
+  - id: JORFTEXT000000869892
+    article: >-
+      décret n° 56-410 du 23 avril 1956, qui modifie l'article 7 du décret n° 49-456,
+      notice du Journal officiel du 26 avril 1956
+    publie_le: 1956-04-26
+    citation: >-
+      « MODIFICATION DE L'ART. 7 DU D. 49456 DU 30-03-1949 RELATIF A L'ALLOCATION
+      VIEILLESSE DES PROFESSIONS LIBERALES (CONDITIONS A REMPLIR POUR BENEFICIER DE
+      L'ALLOCATION) »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000674259
+    article: >-
+      décret n° 62-440 du 14 avril 1962, article 8, Journal officiel du 15 avril 1962,
+      p. 3914, lu au fac-similé
+    publie_le: 1962-04-15
+    citation: >-
+      « Le taux minimum de l'allocation de vieillesse versée par les caisses visées aux
+      1°, 2°, 3° de l'article L. 645 du code de la sécurité sociale [...] sont portés à
+      600 NF. »
+    lu_le: 2026-12-26
+  nee_de: JORFTEXT000000869892
+  bornes:
+    liquidation.date_effet: [1956-04-26, 1978-07-01]
+  contenu:
+    droit: >-
+      le même montant pour tous, sans égard aux années au-delà de la quinzième. Montants
+      servis : 343,20 F, puis 600 F au 1er avril 1962 (décret n° 62-440, article 8), 700 F
+      au 1er juillet 1963, 900 F au 1er janvier 1964, et, depuis le 1er novembre 1964,
+      l'allocation aux vieux travailleurs salariés, 1 000 F ce jour-là (tableau de l'AVTS
+      du recueil statistique 2021 de la CNAVPL)
+    parametres:
+      points_de_l_allocation: 6000
+      exercice_minimum_annees: 15
+      coordination_depuis: "1955-09-08"
+      part_de_l_avts: 1
+      montants_francs:
+      - {depuis: "1956-01-01", francs: 343.2}
+      - {depuis: "1962-04-01", francs: 600}
+      - {depuis: "1963-07-01", francs: 700}
+      - {depuis: "1964-01-01", francs: 900}
+      avts_depuis: "1964-11-01"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, comme pour la version précédente
+- id: majoration_au_dela_de_quinze_annees
+  statut: lue
+  textes:
+  - id: JORFTEXT000000864133
+    article: >-
+      décret n° 78-446 du 20 mars 1978, article 6, Journal officiel du 30 mars 1978, cité
+      par la question écrite n° 6431 (Assemblée nationale, 30 septembre 1978)
+    publie_le: 1978-03-30
+    citation: >-
+      « la majoration est égale à un soixantième du montant minimal de l'allocation, au
+      taux en vigueur au 1er juillet 1978, par trimestre de cotisation versé au-delà du
+      soixantième antérieurement à la date d'effet de l'allocation »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000292652
+    article: arrêté du 22 septembre 1980, titre, Journal officiel du 12 octobre 1980
+    publie_le: 1980-10-12
+    citation: >-
+      « TAUX DE L'ALLOCATION SERVANT DE BASE AU CALCUL DE LA MAJORATION PREVUE A L'ART. 6
+      DU DECRET 49456 DU 30-03-1949 MODIFIE.(7400FRS A COMPTER DU 01-12-1979) »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000293830
+    article: arrêté du 23 décembre 1980, notice, Journal officiel du 9 janvier 1981
+    publie_le: 1981-01-09
+    citation: « LE TAUX EST FIXE A 7900FRS A COMPTER DU 01-06-1980. »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000316448
+    article: arrêté du 31 juillet 1981, titre, Journal officiel du 7 août 1981
+    publie_le: 1981-08-07
+    citation: « A 8500FRS A COMPTER DU 01-01-1981 ET 9400FRS A COMPTER DU 01-07-1981 »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000859081
+    article: arrêté du 4 mai 1982, titre, Journal officiel du 5 juin 1982
+    publie_le: 1982-06-05
+    citation: >-
+      « MAJORATION DU MONTANT MINIMUM DE L'ALLOCATION POUR LES ASSURES JUSTIFIANT DU
+      VERSEMENT EFFECTIF DE PLUS DE QUINZE ANNEES DE COTISATIONS). (10100FRS A COMPTER DU
+      01-01-1982) »
+    lu_le: 2026-12-26
+  - id: JORFTEXT000000653453
+    article: arrêté du 31 décembre 1982, titre, Journal officiel du 28 janvier 1983
+    publie_le: 1983-01-28
+    citation: « A 10900FRS A COMPTER DU 01-07-1982 »
+    lu_le: 2026-12-26
+  nee_de: JORFTEXT000000864133
+  bornes:
+    liquidation.date_effet: [1978-07-01, 1983-01-01]
+  contenu:
+    droit: >-
+      l'allocation aux vieux travailleurs salariés à qui a quinze années d'exercice,
+      majorée d'un soixantième d'un taux que la caisse fixe — 5 800 F au 1er juillet 1978,
+      puis 7 400 F au 1er décembre 1979, 7 900 F au 1er juin 1980, 8 500 et 9 400 F en
+      1981, 10 100 et 10 900 F en 1982 — par trimestre cotisé au-delà du soixantième
+    conditions: >-
+      5 800 F est l'allocation aux vieux travailleurs salariés du 1er juillet 1978 ; du
+      1er janvier au 30 novembre 1979, elle monte à 6 400 puis à 7 000 F sans que le taux
+      de la majoration suive
+    parametres:
+      points_de_l_allocation: 6000
+      exercice_minimum_annees: 15
+      coordination_depuis: "1955-09-08"
+      part_de_l_avts: 1
+      trimestres_de_l_allocation: 60
+      taux_de_la_majoration_francs:
+      - {depuis: "1978-07-01", francs: 5800}
+      - {depuis: "1979-12-01", francs: 7400}
+      - {depuis: "1980-06-01", francs: 7900}
+      - {depuis: "1981-01-01", francs: 8500}
+      - {depuis: "1981-07-01", francs: 9400}
+      - {depuis: "1982-01-01", francs: 10100}
+      - {depuis: "1982-07-01", francs: 10900}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    la question écrite n° 6431 chiffre douze trimestres de majoration à « de l'ordre de
+    1 000 francs par an » : 12/60 de 5 800 F font 1 160 F
+- id: soixantiemes
+  statut: lue
+  textes:
+  - id: LEGIARTI000006764248
+    article: décret n° 49-456, article 6, rédaction du décret n° 83-677 du 18 juillet 1983
+    en_vigueur: 1983-07-27
+    citation: >-
+      « le montant de l'allocation est majoré d'une soixantième du montant de l'allocation
+      aux vieux travailleurs salariés par trimestre d'assurance accompli au-delà du
+      soixantième antérieurement à la date d'effet de l'allocation, dans la limite de
+      quatre-vingt-dix soixantièmes »
+    lu_le: 2026-12-26
+  - id: LEGIARTI000006764249
+    article: décret n° 49-456, article 6 bis, rédaction du décret n° 83-677
+    en_vigueur: 1983-07-27
+    citation: >-
+      « Lorsque les périodes d'assurance définies à l'article 6 ter sont inférieures à
+      quinze années et que le total de ces périodes et des périodes d'exercice définies à
+      l'article 6 quater atteint au moins quinze années, l'allocation vieillesse qui est
+      versée est égale à l'allocation aux vieux travailleurs salariés. »
+    lu_le: 2026-12-26
+  - id: LEGIARTI000006751837
+    article: code de la sécurité sociale, R. 643-10
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque cette durée d'assurance est supérieure à quinze années, le montant de
+      l'allocation est majoré d'un soixantième du montant de l'allocation aux vieux
+      travailleurs salariés par trimestre d'assurance accompli au-delà du soixantième
+      antérieurement à la date d'effet de l'allocation, dans la limite de quatre-vingt-dix
+      soixantièmes. »
+    lu_le: 2026-12-26
+  - id: LEGIARTI000006751839
+    article: code de la sécurité sociale, R. 643-11
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lorsque les périodes d'assurance définies à l'article R. 643-12 sont inférieures à
+      quinze années et que le total de ces périodes et des périodes d'exercice définies à
+      l'article R. 643-13 atteint au moins quinze années, l'allocation vieillesse qui est
+      versée est égale à l'allocation aux vieux travailleurs salariés. »
+    lu_le: 2026-12-26
+  nee_de: LEGIARTI000006764248
+  bornes:
+    liquidation.date_effet: [1983-01-01, 2004-01-01]
+  contenu:
+    droit: >-
+      autant de soixantièmes de l'allocation aux vieux travailleurs salariés que de
+      trimestres d'assurance, dès le premier ; au-delà de soixante, quatre-vingt-dix de
+      plus au maximum, cent cinquante en tout, soit trente-sept ans et demi ; l'allocation
+      entière à qui a moins de quinze années d'assurance mais quinze avec l'exercice
+      d'avant l'obligation de cotiser
+    conditions: >-
+      depuis le 1er janvier 1983, date que la CNAVPL donne (« Le 1er janvier 1983, la
+      condition de 15 années d'activité est supprimée », recueil statistique 2021) ; le
+      décret n'est publié que le 27 juillet 1983 et ne dit pas d'effet antérieur
+    parametres:
+      points_de_l_allocation: 6000
+      part_de_l_avts: 1
+      trimestres_de_l_allocation: 60
+      soixantiemes: true
+      trimestres_maximum: 150
+      exercice_de_l_allocation_entiere_annees: 15
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026 : les recueils et les guides de la CNAVPL, sans exemple d'avant 2004
+- id: pension_en_points
+  statut: lue
+  textes:
+  - id: LEGIARTI000006758645
+    article: loi n° 2003-775, article 96, II
+    en_vigueur: 2004-01-01
+    publie_le: 2003-08-22
+    citation: >-
+      « A cette date, les droits acquis par les personnes affiliées au régime de base des
+      professions libérales sont transformés en points. Pour le calcul de ces droits, un
+      soixantième de l'allocation visée à l'article L. 811-1 du code de la sécurité sociale
+      vaut 100 points »
+    lu_le: 2026-12-26
+  - id: LEGIARTI000006758646
+    article: loi n° 2003-775, article 96, II
+    en_vigueur: 2003-12-19
+    citation: >-
+      « Pour le calcul de ces droits, un soixantième de l'allocation visée à l'article
+      L. 811-1 du code de la sécurité sociale vaut 100 points »
+    lu_le: 2026-12-26
+  nee_de: LEGIARTI000006758645
+  bornes:
+    liquidation.date_effet: [2004-01-01, null]
+  contenu:
+    droit: >-
+      plus d'allocation : la pension est le produit des points par la valeur de service
+      (fiche `cnavpl_valeur_service`), chaque trimestre d'avant 2004 en valant cent
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, la fiche s'arrête à l'allocation
+approximations:
+- version: dix_annees_d_exercice
+  ecart: >-
+    les arrêtés du 20 août 1949, du 18 avril et du 9 mai 1950 ne sont pas lus. En 1949, le
+    montant est la moitié de l'allocation aux vieux travailleurs salariés des villes, quand
+    le texte prend son taux minimum ; les 210 F de 1950 se déduisent du recueil, qui donne
+    246 F en janvier 1951, « 17,15 % » de plus que le montant précédent, et leur date du
+    1er janvier est supposée
+  effet: en 1949, une allocation trop haute, de 7 % si l'écart des deux taux est celui de 1950
+- version: [dix_annees_d_exercice, quinze_annees_d_exercice, majoration_au_dela_de_quinze_annees]
+  ecart: >-
+    le modèle compte toutes les années d'exercice, consécutives ou non, et ne demande pas
+    que la profession libérale soit la « dernière activité ouvrant droit à une allocation
+    de vieillesse » : le libéral devenu artisan ou commerçant garde son allocation
+  effet: non mesuré
+- version: [dix_annees_d_exercice, quinze_annees_d_exercice, majoration_au_dela_de_quinze_annees]
+  ecart: >-
+    depuis le 8 septembre 1955, qui n'a pas la durée comme libéral, mais l'atteint avec ses
+    années d'artisan, de commerçant ou d'exploitant agricole, reçoit la part de
+    l'allocation que font ses années de libéral. Le décret n° 55-1187 du 3 septembre 1955
+    coordonne ces régimes, et l'index n'en porte que la notice, qui parle de répartir « la
+    charge des allocations » : ce peut être une allocation entière, que les caisses se
+    partagent. La part est une hypothèse
+  effet: non mesuré
+- version: majoration_au_dela_de_quinze_annees
+  ecart: >-
+    la majoration est figée, à la liquidation, en part de l'allocation du jour. Le modèle
+    n'en donne pas à la pension déjà servie le 1er juillet 1978, et celle liquidée de
+    janvier à novembre 1979 ne rejoint pas le taux de 7 400 F du 1er décembre : les textes
+    lus ne disent pas ce qu'il en est des pensions en cours
+  effet: >-
+    jusqu'à 9 % de moins à qui est parti en juillet 1979 après cent vingt-deux trimestres,
+    si le taux de la caisse vaut pour les pensions en cours ; non mesuré avant juillet 1978
+- version: soixantiemes
+  ecart: >-
+    pour l'allocation entière, le modèle compte toutes les années d'exercice, quand
+    l'article 6 quater et R. 643-13 ne retiennent que celles d'avant 1949 ou d'avant le
+    rattachement de la profession, et les années exonérées. S'y ajoute que le modèle valide
+    les trimestres selon le revenu, quand la cotisation était forfaitaire : les deux écarts
+    se compensent pour le libéral au revenu très bas
+  effet: >-
+    l'allocation entière, au lieu d'une part, à qui a exercé quinze ans après 1949 sans
+    valider soixante trimestres
+- version: [dix_annees_d_exercice, quinze_annees_d_exercice, majoration_au_dela_de_quinze_annees, soixantiemes]
+  ecart: >-
+    qui a cessé d'exercer avant 1949, sans jamais cotiser, avait droit à l'allocation ; le
+    modèle ne lui connaît pas le régime. L'ajournement au-delà de soixante-cinq ans, que
+    la loi n° 48-101 (article 11) majore « suivant un barème établi par arrêté
+    ministériel », n'est pas majoré : aucun arrêté des professions libérales n'est à l'index
+  effet: non mesuré
+effet: >-
+  Jusqu'au 26 décembre 2026, le modèle servait cent points par trimestre cotisé depuis
+  1949 à la valeur de 2004 ramenée par les prix. Le libéral parti en juillet 1970 après
+  vingt et un ans de cotisation recevait 703 € par an au lieu de 252 €. Depuis 1983, la
+  différence avec l'ancien calcul est de 2 % au plus, de 4,5 % au second semestre de 1983,
+  sauf au-delà de cent cinquante trimestres, désormais plafonnés, et pour l'exercice
+  d'avant 1949, désormais compté.
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    L'article 7 du décret n° 49-456 après 1949 : décrets n° 50-1089 (Journal officiel du
+    5 septembre 1950), n° 56-410 (26 avril 1956), n° 58-265 (15 mars 1958) et n° 61-943
+    (25 août 1961), qui disent quand quinze années ont remplacé dix ; le décret n° 78-446
+    lui-même (30 mars 1978), que sa notice à l'index ne dit pas modifier l'article 6 ; le
+    décret n° 61-150 (12 février 1961), qui modifie l'article 6, « montant minimum des
+    allocations » ; les arrêtés du 19 juin 1951 et du 12 janvier 1952, qui fixent les taux
+    de janvier et d'octobre 1951 ; le décret n° 55-1187 (8 septembre 1955), qui coordonne les
+    régimes de non-salariés. Aucun de ces numéros n'est aux fac-similés du projet.
+  lectures:
+  - type: autre
+    reference: >-
+      Assemblée nationale, question écrite n° 6431 de M. Ginoux, 30 septembre 1978 : elle
+      cite mot à mot la majoration de l'article 6 du décret n° 78-446
+    url: https://archives.assemblee-nationale.fr/6/qst/6-qst-1978-09-30.pdf
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 78 (1978-1979), tome IV, p. 17 : « le décret du 20 mars 1978 a
+      institué une majoration de l'allocation de vieillesse des professions libérales
+      proportionnelle à la durée des périodes cotisées au profit des assurés ayant cotisé
+      plus de quinze ans »
+    url: https://www.senat.fr/rap/1978-1979/i1978_1979_0078_04.pdf
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNAVPL, recueil statistique 2021, « Assurance vieillesse de base, historique » et
+      « L'allocation aux vieux travailleurs salariés (AVTS) » : les montants de 1951 à
+      1964, propres aux non-salariés, puis ceux de l'AVTS
+    url: https://www.cnavpl.fr/wp-content/uploads/2022/09/recueil-2021-site.pdf
+    date: 2026-12-26
+historique:
+- >-
+  2026-12-26 — écrite (action 193) : l'allocation d'avant 2004 au montant de ses textes,
+  à la place des points de 2004 ramenés par les prix.
+textes_sans_effet:
+- id: LEGIARTI000006751840
+  article: "code de la sécurité sociale, R. 643-11, rédaction en vigueur depuis le 1er janvier 2004"
+  en_vigueur: 2004-01-01
+  motif: >-
+    l'article ne porte plus l'allocation entière, mais la section qui liquide : « ses droits
+    à l'assurance vieillesse de base sont liquidés par la section professionnelle à laquelle
+    elle a été affiliée en dernier lieu »
+code:
+  moteur: >-
+    `allocationDesLiberaux` (`moteur/js/droit/liquider.js`) rend, à la date d'effet, les
+    points que vaut l'allocation, ou son refus ; `valeurDuPoint` sert avant 2004 la valeur
+    de cent points, un soixantième de l'allocation du jour, à la liquidation comme à une
+    pension déjà servie
+  javascript: >-
+    moteur/js/droit/liquider.js : allocationDesLiberaux, montantDeLAllocation, valeurDuPoint
+  parametres: >-
+    contenu.parametres de chaque version : points_de_l_allocation, exercice_minimum_annees,
+    coordination_depuis, part_de_l_avts, montants_francs, avts_depuis,
+    trimestres_de_l_allocation, taux_de_la_majoration_francs, soixantiemes,
+    trimestres_maximum, exercice_de_l_allocation_entiere_annees
+  tests:
+  - tests/test_allocation_des_liberaux.py

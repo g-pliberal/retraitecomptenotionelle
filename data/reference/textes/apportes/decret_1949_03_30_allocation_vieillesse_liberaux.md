@@ -12,6 +12,7 @@ articles:
 - en entier
 versions:
 - cnavpl_valeur_service#avant_la_codification
+- cnavpl_montant_allocation#dix_annees_d_exercice
 lu_le: 2026-11-22
 etabli: Transcription faite par une session Claude Code depuis la couche texte du fac-similé de la DILA,
   lue colonne par colonne, puis relue ligne à ligne sur l'image de chaque colonne (rendue à 140 à 300

@@ -20,38 +20,36 @@ lit:
   la valeur de service au 31 décembre de chaque année depuis 2004
   (`regimes/valeurs_point.csv`)
 - >-
-  avant 2004, la valeur de 2004 ramenée par les prix ; après la dernière publiée, cette
-  dernière prolongée par les prix de l'année précédente
+  avant 2004, un six-millième de l'allocation entière du jour (fiche
+  `cnavpl_montant_allocation`) ; après la dernière publiée, cette dernière prolongée par les prix de l'année précédente
 ecrit:
 - la valeur de service qui sert les points de la CNAVPL à la liquidation
 dates_qui_decident:
 - liquidation.date_effet
 versions:
 - id: avant_la_codification
-  statut: supposee
-  hypothese: >-
-    non lue : les textes du régime d'allocation de 1948 à 1985 n'existent qu'au
-    fac-similé du Journal officiel, dont l'index ne garde que l'analyse — « Égale après 15
-    ans d'assurance à l'allocation aux vieux travailleurs salariés, elle est désormais
-    égale pour des durées d'assurance inférieures ou supérieures à autant de 60e de
-    l'allocation aux vieux travailleurs salariés que de trimestres d'assurance » (décret
-    n° 83-677) ; le modèle y sert, comme après 1985, les points convertis en 2004 à la
-    valeur de 2004 ramenée par les prix
-  fiabilite: faible
+  statut: lue
   textes:
-  - {id: JORFTEXT000000312716, reference: "loi n° 48-101 du 17 janvier 1948 instituant une allocation de vieillesse pour les personnes non salariées, analyse du JORF", publie_le: 1948-01-18}
-  - {id: JORFTEXT000000300180, reference: "décret n° 49-456 du 30 mars 1949, règlement d'administration publique du régime d'allocation vieillesse des non-salariés, analyse du JORF", publie_le: 1949-04-02}
-  - {id: JORFTEXT000000850073, reference: "décret n° 62-439 du 14 avril 1962, analyse du JORF", publie_le: 1962-04-15}
-  - {id: JORFTEXT000000686565, reference: "décret n° 83-677 du 18 juillet 1983 relatif au régime d'allocation de vieillesse des professions libérales, analyse du JORF", publie_le: 1983-07-27}
+  - id: LEGIARTI000006764248
+    article: décret n° 49-456, article 6, rédaction du décret n° 83-677 du 18 juillet 1983
+    en_vigueur: 1983-07-27
+    citation: >-
+      « le montant de l'allocation est majoré d'une soixantième du montant de l'allocation
+      aux vieux travailleurs salariés par trimestre d'assurance accompli au-delà du
+      soixantième antérieurement à la date d'effet de l'allocation, dans la limite de
+      quatre-vingt-dix soixantièmes »
+    lu_le: 2026-12-26
+  - {id: JORFTEXT000000312716, reference: "loi n° 48-101 du 17 janvier 1948 instituant une allocation de vieillesse pour les personnes non salariées", publie_le: 1948-01-18}
+  - {id: JORFTEXT000000300180, reference: "décret n° 49-456 du 30 mars 1949, articles 6 et 7, au fac-similé", publie_le: 1949-04-02}
+  - {id: JORFTEXT000000686565, reference: "décret n° 83-677 du 18 juillet 1983 relatif au régime d'allocation de vieillesse des professions libérales", publie_le: 1983-07-27}
   - {id: JORFTEXT000000700805, reference: "décret n° 84-1112 du 7 décembre 1984, analyse du JORF", publie_le: 1984-12-13}
   bornes:
     liquidation.date_effet: [null, 1985-12-21]
   contenu:
     droit: >-
-      non lu ; l'allocation, servie depuis le 1er janvier 1949, est égale à l'allocation
-      aux vieux travailleurs salariés après quinze ans d'assurance jusqu'au décret
-      n° 83-677, puis à autant de soixantièmes de cette allocation que de trimestres
-      d'assurance (analyses du JORF)
+      aucune valeur de point : une allocation, dont la fiche `cnavpl_montant_allocation`
+      porte les montants et les conditions ; cent points y valent un soixantième de
+      l'allocation entière du jour, comme la loi n° 2003-775 les convertit
   exemples: aucun trouvé
 - id: soixantiemes_de_l_allocation
   statut: lue
@@ -237,20 +235,6 @@ versions:
       vigueur à sa date d'effet
   exemples: aucun trouvé
 approximations:
-- version: avant_la_codification
-  ecart: >-
-    le droit n'est pas lu, et le modèle y sert les points convertis en 2004 à la valeur
-    de 2004 ramenée par les prix, comme après la codification
-  effet: non mesuré
-- version: soixantiemes_de_l_allocation
-  ecart: >-
-    le modèle sert cent points par trimestre à la valeur de 2004, 0,484 €, ramenée par
-    les prix à l'année de la liquidation ; le texte, un soixantième de l'allocation aux
-    vieux travailleurs salariés de l'année par trimestre
-  effet: >-
-    la valeur du point en deçà d'un soixantième de cette allocation pour cent points : de
-    1,7 % en 1985, de 0,8 % en 1990, à 0,2 % près depuis 1995
-    (`legislation/minimum_vieillesse_avant_2007.csv`)
 - version: [valeur_fixee_par_decret, revalorisee_comme_les_pensions]
   ecart: >-
     le modèle liquide à la valeur du 31 décembre de l'année de la date d'effet
@@ -268,8 +252,8 @@ effet: >-
   2019 en sortaient trop basses de 1,4 à 5 %. La série est certifiée de 2004 à 2026
   par `scripts/fetch/cnavpl_valeur_service.py` et `verifier_donnees.py`, à la valeur
   en vigueur au 31 décembre. Approchée depuis le 29 octobre 2026 : le modèle ne date
-  pas la valeur au jour de son relèvement, et sert les liquidations d'avant 2004 à la
-  valeur de 2004 ramenée par les prix.
+  pas la valeur au jour de son relèvement ; il servait aussi, jusqu'au 26 décembre 2026,
+  les liquidations d'avant 2004 à la valeur de 2004 ramenée par les prix.
 sources:
   lu_le: 2026-11-12
   prochaine_relecture: 2027-01-31
@@ -278,10 +262,6 @@ sources:
     La valeur de 2027, quand la caisse l'aura publiée ; et les valeurs datées de la
     caisse, qu'une ligne de `regimes/valeurs_service_datees.csv` servirait à la date
     d'effet, comme celles de l'Agirc-Arrco.
-  - >-
-    Les textes du régime d'allocation de 1948 à 1985 — loi n° 48-101, décret n° 49-456 et
-    ses modifications, décret n° 62-439, décret n° 83-677, décret n° 84-1112 — n'existent
-    qu'au fac-similé du Journal officiel : signalés au propriétaire le 29 octobre 2026.
   lectures:
   - type: legifrance
     reference: >-
@@ -316,6 +296,10 @@ sources:
     date: 2026-10-29
 historique:
 - >-
+  2026-12-26 — avant 2004, la valeur de cent points est un soixantième de l'allocation du
+  jour, et non plus la valeur de 2004 ramenée par les prix (action 193, fiche
+  `cnavpl_montant_allocation`).
+- >-
   2026-10-29 — lue au droit (action 130) : quatre versions sur la date d'effet — avant la
   codification de 1985, que seuls les fac-similés portent ; l'allocation en soixantièmes
   de l'allocation aux vieux travailleurs salariés ; la valeur fixée par décret de 2004 à
@@ -346,9 +330,10 @@ code:
     `scripts/fetch/cnavpl_valeur_service.py` relève. `valeur_du_point` sert à la
     liquidation celle de son année (`ValeursPoint.service_au`), que
     `regimes/valeurs_service_datees.csv` ne date pas au mois : un départ du premier
-    semestre de 2022 prend celle de juillet, 0,6027 €. Elle porte par les prix celle de
-    2004 aux liquidations antérieures, et prolonge celle de 2026 par les prix de l'année
-    précédente (`ValeursPoint.indice_convenu`), de fiabilité moyenne dans les deux cas.
+    semestre de 2022 prend celle de juillet, 0,6027 €. Avant 2004, `valeurDuPoint`
+    rend un six-millième de l'allocation du jour (`montantDeLAllocation`, fiche
+    `cnavpl_montant_allocation`). Elle prolonge celle de 2026 par les prix de l'année
+    précédente (`ValeursPoint.indice_convenu`), de fiabilité moyenne.
   javascript: >-
     moteur/js/regimes.js : ValeursPoint.service, ValeursPoint.serviceAu,
     ValeursPoint.indiceConvenu ; moteur/js/droit/liquider.js : valeurDuPoint

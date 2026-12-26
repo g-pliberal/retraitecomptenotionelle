@@ -79,14 +79,13 @@ liquidation:
       soixante-cinq ans, entière, ou le 1er janvier 1985 si la ligne suivante
       la lui ouvre d'abord, minorée : le modèle la sert à la première date où
       elle s'ouvre, quand l'assuré pouvait attendre. Ce que la ligne ne sait
-      pas : l'inapte, servi dès soixante ans ; la condition de l'article 7,
-      « Avoir exercé leur profession comme dernière activité pendant dix
-      années consécutives », que le décret n° 83-677 du 18 juillet 1983 lève
-      d'après sa notice. L'article 19 fait entrer le décret en vigueur « pour
+      pas : l'inapte, servi dès soixante ans ; la « dernière activité »
+      que demande l'article 7, jusqu'au décret n° 83-677 du 18 juillet 1983.
+      Les dix, puis quinze années d'exercice sont dans la fiche
+      cnavpl_montant_allocation. L'article 19 fait entrer le décret en vigueur « pour
       le calcul des cotisations à compter du 1er janvier 1949 et pour le
       droit à l'allocation à compter du 1er avril 1949 » : la ligne commence
-      avec les cotisations, trois mois avant le droit, sans effet, le modèle
-      ne comptant aucun trimestre à qui part avant avril 1949. Le dépôt
+      avec les cotisations, trois mois avant le droit. Le dépôt
       ouvrait ici soixante ans à 0,75 depuis 1949 (correction du 1er décembre
       2026, lue au fac-similé). Le montant et la cotisation : notes de la
       ligne suivante.
@@ -118,8 +117,9 @@ liquidation:
       LE DROIT D'AVANT 2004 N'EST PAS PROPORTIONNEL AU REVENU, et la fiche
       le faisait croire. Le régime servait une ALLOCATION VIEILLESSE, la
       même pour le notaire et pour le kinésithérapeute : la moitié de
-      l'AVTS à l'origine, son montant entier depuis le décret n° 62-439 du
-      14 avril 1962, puis, le 1er janvier 1983, « 1/15e d'AVTS par année
+      l'AVTS à l'origine, 600 F quand elle est de 800 (décret n° 62-440 du
+      14 avril 1962), son montant entier depuis novembre 1964 (fiche
+      cnavpl_montant_allocation), puis, le 1er janvier 1983, « 1/15e d'AVTS par année
       cotisée », la condition de quinze années d'activité ayant été
       supprimée (les périodes au-delà de quinze ans comptent depuis le
       1er juillet 1978). La réforme du 21 août 2003 a converti ce droit en
