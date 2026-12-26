@@ -1,21 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 5bb5ec7e19f37e88e1873b168fea52b993fdd12e
-date: 2026-12-26T17:34:09Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51980482936
+sources: b7ebffefacf5177f650e80e762bc9d119fcc4e44
+date: 2026-12-26T17:40:32Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/51981954263
 presomptions: vert
 durees:
-  fabrique: 867
-  suite: 413
-  tranche_1: 256
-  tranche_2: 246
-  tranche_3: 305
-  tranche_4: 208
-  tranche_5: 274
-  tranche_6: 413
-  tranche_7: 371
-  tranche_8: 198
-  garde: 325
+  fabrique: 559
+  suite: 378
+  tranche_1: 214
+  tranche_2: 378
+  tranche_3: 243
+  tranche_4: 245
+  tranche_5: 363
+  tranche_6: 366
+  tranche_7: 254
+  tranche_8: 331
+  garde: 361
 bouge:
-  temoins: 0 sur 1033
+  temoins: 1 sur 1033
+  plus_grand_ecart: "statut_conjoint_collaborateur_commercant_1945, scénario 1 : 367 € → 368 € par an (+0,08 %)"
