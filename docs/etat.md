@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **73 sur 369** (242 exemples : 233 reproduits, 9 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **199 sur 369**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **74 sur 369**, par 1 172 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **74 sur 369**, par 1 168 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **275 sur 369**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **308 sur 369**, soit 1575 versions, dont 223 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
@@ -137,9 +137,9 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 |---|---|
 | rattachées à une version | 2 798 |
 | sans effet | 218 |
-| à rattacher | 618 |
+| à rattacher | 621 |
 | à examiner | 6 394 |
-| sans statut | 8 993 |
+| sans statut | 8 990 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 33 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
 
@@ -623,7 +623,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 618 rédactions à rattacher à une version de la fiche qui les cite, 6 394 à examiner, et 8 993 sans statut, que le cliquet tient à 8 993 au plus. Les textes qui en ont le plus : `css` 4 623, `decret_46_2769` 933, `rural` 830, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
+- **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 394 à examiner, et 8 990 sans statut, que le cliquet tient à 8 990 au plus. Les textes qui en ont le plus : `css` 4 620, `decret_46_2769` 933, `rural` 830, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 35, chacun avec sa raison dans l'inventaire.
