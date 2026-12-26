@@ -120,8 +120,10 @@ versions:
     transition: >-
       l'agent est présumé actif, comme le modèle liquide sa pension, ouverte à cinquante-cinq
       ans (`classe_presumee`) ; il est mis en inactivité le premier mois qui suit celui où il
-      a son âge et ses vingt-cinq ans de services au régime (`services_requis`), à soixante
-      ans au plus tard (`a_defaut_des_services`)
+      a son âge et ses vingt-cinq ans de services au régime (`services_requis`), service
+      national compris (annexe 3, article 1er, § 5 ; fiche
+      `service_national_regimes_speciaux`), à soixante ans au plus tard
+      (`a_defaut_des_services`)
   exemples: aucun trouvé
 - id: recommandation_de_2007
   statut: supposee
@@ -256,8 +258,7 @@ approximations:
     saisie ne distingue pas, était admis d'office à soixante ans, et non à cinquante-cinq ;
     ses quinze ans de services actifs (circulaire PERS 70 du 21 mai 1952, que l'arrêt cite)
     sont présumés ; la bonification d'âge de la mère n'avance pas sa limite, pas plus que
-    son droit ; ses services militaires, que l'annexe 3 compte, ne comptent pas dans ses
-    vingt-cinq ans
+    son droit
   effet: non mesuré
 - version: [recommandation_de_2007]
   ecart: >-
@@ -347,6 +348,9 @@ historique:
   liquide, s'il a vingt-cinq ans de services, à soixante ans au plus tard (décret n° 54-50,
   article 2) ; du 28 novembre 2007 au 5 juillet 2008, il poursuit s'il le souhaite. Le
   modèle n'opposait aucune limite avant le 5 juillet 2008.
+- >-
+  2026-12-26 — action 193 : l'année de service national que le régime compte entre dans les
+  vingt-cinq ans de services (annexe 3, article 1er, § 5).
 effet: >-
   Tout agent des industries électriques et gazières, affilié au régime spécial, dont le
   départ saisi passe sa limite est mis en inactivité à cette limite, et sa pension du régime

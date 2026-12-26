@@ -55,6 +55,27 @@ export function periodeDeLiquidation(regime, date) {
 }
 
 /**
+ * Ces trimestres, sous le plafond que la période oppose à la pension liquidée avant un âge.
+ * L'article R. 13 du code des pensions de retraite des marins : « le maximum des annuités
+ * liquidables dans les pensions d'ancienneté dont la liquidation est demandée avant
+ * cinquante-cinq ans est fixé à vingt-cinq annuités », levé « au profit d'un marin âgé
+ * d'au moins cinquante-deux ans et demi, réunissant trente-sept annuités et demie de
+ * services » (même alinéa, b).
+ */
+export function plafonneeAvantUnAge(periode, age, trimestres) {
+  const maximum = periode.duree_maximum_avant_age_trimestres ?? null;
+  if (maximum === null || (periode.duree_maximum_avant_age ?? null) === null
+      || age >= periode.duree_maximum_avant_age) {
+    return trimestres;
+  }
+  const levee = periode.duree_maximum_levee_age != null
+    && periode.duree_maximum_levee_trimestres != null
+    && age >= periode.duree_maximum_levee_age
+    && trimestres >= periode.duree_maximum_levee_trimestres;
+  return levee ? trimestres : Math.min(trimestres, maximum);
+}
+
+/**
  * Le jour (AAAA-MM-JJ) dont `regime` lit les paramètres d'une pension prenant
  * effet le 1er du mois `date` : ce jour-là, et après la dernière année du
  * régime, le 1er décembre de cette année.

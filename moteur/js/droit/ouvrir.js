@@ -923,7 +923,7 @@ function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension,
   const deSuite = (enFonction ? suites.slice(-1) : suites)
     .map((suite) => moisDeLaDuree(suite, part * requis)).find((mois) => mois !== null);
   // Le service national se déduit de la durée requise : il n'y entre pas une seconde fois.
-  const deTous = moisDeLaDuree(services.filter(({ appel }) => !appel), compter.servicesActifsRequis(
+  const deTous = moisDeLaDuree(services.filter(({ motif }) => !motif), compter.servicesActifsRequis(
     moteur, carriere, enTout, coordonner.statutsRoutesVers(moteur, [...regimes]),
     moteur.dureesServicesActifs.dureeDeBase(enTout), durees));
   return deSuite === undefined || deTous === null ? null

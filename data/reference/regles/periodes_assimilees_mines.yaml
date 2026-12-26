@@ -1,0 +1,147 @@
+schema_version: 1
+id: periodes_assimilees_mines
+intitule: >-
+  La pension des mines compte, avec les trimestres de travail, ceux de maladie, de
+  maternité, d'accident du travail, d'invalidité, de service national et de chômage, et
+  depuis 1993 ceux de préretraite, pour son montant et pour les trente ans qui en abaissent
+  l'âge (décret n° 46-2769, article 166, puis article 132).
+domaine: periodes_assimilees
+regimes: [mines]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- les années sans travail du mineur, et leur motif
+- liquidation.date_effet
+ecrit:
+- les trimestres que ces années portent à la pension des mines
+- les années de services du mineur, dont trente ouvrent sa pension à cinquante ans
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: avant_1947
+  statut: supposee
+  hypothese: >-
+    le code des retraites minières d'avant le décret n° 46-2769 n'est pas lu ; aucune période
+    sans travail n'est comptée
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 26 décembre 2026 dans l'index LEGI : aucun article d'avant le 1er janvier 1947
+  bornes:
+    liquidation.date_effet: [null, 1947-01-01]
+  contenu:
+    droit: aucune règle appliquée
+    parametres:
+      motifs: []
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, les exemples de tests/temoins/exemples_officiels.yaml : aucun
+    mineur n'y a d'année sans travail
+- id: decret_de_1946
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000867981, article: "166, a à d, et 225, au fac-similé du Journal officiel du 3 décembre 1946, p. 10275, 10276 et 10280", en_vigueur: 1947-01-01, lu_le: 2026-12-26}
+  nee_de: JORFTEXT000000867981
+  bornes:
+    liquidation.date_effet: [1947-01-01, 1976-01-01]
+  contenu:
+    droit: >-
+      « Entrent en compte […] outre les périodes de travail […] : a) Le temps de maladie,
+      quand ladite maladie a donné lieu à l'attribution des indemnités journalières ; b)
+      […] du repos de maternité ; c) […] sur les accidents du travail et les maladies
+      professionnelles ; d) Les périodes de service militaire obligatoire ».
+    parametres:
+      motifs: [maladie, maternite, accident_travail, service_militaire]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, les exemples de tests/temoins/exemples_officiels.yaml : aucun
+    mineur n'y a d'année sans travail
+- id: article_166_de_1976
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765115, article: 166, en_vigueur: 1976-01-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006765115
+  bornes:
+    liquidation.date_effet: [1976-01-01, 1993-01-01]
+  contenu:
+    droit: >-
+      Les mêmes, et « e) Les périodes pendant lesquelles l'affilié […] a été titulaire soit
+      de la pension d'invalidité générale […] f) Les périodes pendant lesquelles l'affilié à
+      une société de secours minière pour le risque maladie s'est trouvé en chômage
+      involontaire constaté », indemnisé ou non, sans la limite du régime général.
+    parametres:
+      motifs: [maladie, maternite, accident_travail, invalidite, service_militaire,
+               chomage_indemnise, chomage_solidarite, chomage_non_indemnise]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, les exemples de tests/temoins/exemples_officiels.yaml : aucun
+    mineur n'y a d'année sans travail
+- id: article_132_de_1993
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765013, article: 132, en_vigueur: 1993-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765014, article: 132, en_vigueur: 1998-06-28, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765015, article: 132, en_vigueur: 2002-05-05, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006765013
+  bornes:
+    liquidation.date_effet: [1993-01-01, null]
+  contenu:
+    droit: >-
+      Les mêmes, et « à l'exception de celles susceptibles d'être prises en compte par un
+      autre régime d'assurance vieillesse obligatoire à raison de l'exercice d'une activité
+      rémunérée […] b) Les périodes mentionnées aux 2° et 3° de l'article L. 351-3 du code
+      de la sécurité sociale », le chômage indemnisé et la préretraite.
+    parametres:
+      motifs: [maladie, maternite, accident_travail, invalidite, service_militaire,
+               chomage_indemnise, chomage_solidarite, preretraite_fne]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, les exemples de tests/temoins/exemples_officiels.yaml : aucun
+    mineur n'y a d'année sans travail
+textes_sans_effet:
+- id: LEGIARTI000006765118
+  article: décret n° 46-2769, article 166
+  en_vigueur: 2005-01-01
+  motif: >-
+    depuis 1993, l'article 166 règle la réversion (« En cas de décès de l'affilié, son
+    conjoint survivant […] a droit à une pension de réversion »)
+approximations:
+- version: decret_de_1946
+  ecart: >-
+    L'invalidité et le chômage, absents du décret d'origine, sont dans la rédaction de 1976 ;
+    la date de leur ajout, que l'index LEGI n'a pas, n'est pas connue.
+  effet: ne touche que le mineur parti entre cet ajout et 1976
+- version: article_132_de_1993
+  ecart: >-
+    Le chômage non indemnisé, que L. 351-3 ne prend que dans une limite, n'est pas compté.
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 46-2769, articles 132 et 166, les rédactions citées, dans l'index LEGI du
+      dépôt, à jour au 20 décembre 2026
+    date: 2026-12-26
+  - type: jorf
+    reference: >-
+      décret n° 46-2769 du 27 novembre 1946 (JORFTEXT000000867981), rédaction d'origine,
+      articles 166 et 225, au fac-similé du Journal officiel du 3 décembre 1946
+    date: 2026-12-26
+code:
+  javascript: >-
+    moteur/js/droit/compter.js : compteAuxMines, lignesDesMines ; moteur/js/droit/acquerir.js :
+    acquerir ; moteur/js/droit/coordonner.js : auxServicesDesMines
+  parametres: "contenu.parametres de chaque version : motifs"
+  tests: [tests/test_service_national_regimes_speciaux.py]
+  moteur: >-
+    une année de ces motifs, au statut du mineur, crédite ses trimestres aux mines, et compte
+    parmi ses services
+historique:
+- >-
+  2026-12-26 — écrite : le modèle ne portait à la pension des mines que les années de
+  travail ; une année de maladie ou de service national y était perdue.
+effet: >-
+  Le mineur arrêté un an avant d'avoir cent vingt trimestres : quatre trimestres de plus,
+  environ 2 % de sa pension.

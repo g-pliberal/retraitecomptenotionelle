@@ -703,9 +703,10 @@ avantages:
       - conge_supplementaire_naissance
       - accident_du_travail_periodes_assimilees
       - fin_indemnisation_chomage
+      - periodes_assimilees_mines
     creation: 1945
     fin: null
-    regimes: régime général, régimes alignés, non-salariés
+    regimes: régime général, régimes alignés, non-salariés, mines
     etat_modele: integre
     ligne_cascade: null
     pourquoi_pas_chiffre: >-
@@ -873,7 +874,8 @@ avantages:
       sans cotisation et sans ouvrir de points de complémentaire. Dispositif en
       extinction, la conscription ayant été suspendue en 1997.
     base_legale: [L. 351-3 CSS]
-    fiches: []
+    fiches:
+      - service_national_regimes_speciaux
     creation: 1945
     fin: null
     regimes: tous

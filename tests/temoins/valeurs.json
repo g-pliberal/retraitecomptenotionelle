@@ -9,7 +9,7 @@
   "valeur": "fa28ad7fe4ca0a3b"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "a2860394284894cf"
+  "valeur": "cafc565c8252b403"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "5e9d3c824ea58c96"
@@ -207,7 +207,7 @@
   "valeur": "7e51ed63f14e9c4c"
  },
  "test_grille_large.py::échantillon daté, bâti et simulé": {
-  "valeur": "203c32841105c8ca"
+  "valeur": "2a27c1e5721abaa3"
  },
  "test_independants.py::droits au conjoint": {
   "valeur": "a6399618689ac475"
@@ -243,7 +243,7 @@
   "valeur": "fed70d8d04095bb9"
  },
  "test_pont.py::carrières de la grille": {
-  "valeur": "cf1b29041d986edf"
+  "valeur": "191103b7c616f012"
  },
  "test_pont.py::cases": {
   "valeur": "c22e10db54491480"

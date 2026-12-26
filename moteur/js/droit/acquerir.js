@@ -1182,8 +1182,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     }
   };
   const fiabilitePoints = new Map();
-  // Trimestres qu'un régime à la durée crédite, et ceux d'entre eux
-  // accomplis avant l'âge qui lève son plafond : voir le Python.
+  // Les lignes dont un régime à la durée crédite les trimestres, sous son plafond.
   const trimestresPlafonnables = new Map();
   // Dernière année cotisée dans chaque régime : elle désigne, dans une
   // chaîne de succession, la caisse qui liquide.
@@ -1221,7 +1220,9 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     if (partDeLaLigne <= 0) {
       return;
     }
-    if (!ligne.cotise && ligne.familles_cotisantes.length === 0) {
+    const auxMines = coordination.regimes[i].includes("mines")
+      && compter.compteAuxMines(moteur, ligne, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+    if (!ligne.cotise && ligne.familles_cotisantes.length === 0 && !auxMines) {
       return;
     }
     // Pendant une période indemnisée, seuls les régimes complémentaires
@@ -1270,7 +1271,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         continue;
       }
       const regime = moteur.catalogue.obtenir(code);
-      if (famillesAdmises !== null && !famillesAdmises.has(regime.famille)) {
+      const minier = auxMines && code === "mines";
+      if (famillesAdmises !== null && !famillesAdmises.has(regime.famille) && !minier) {
         continue;
       }
       if (services.has(code)) {
@@ -1283,7 +1285,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
       // Le premier jour validé : 1er octobre 1967, 1er août 1977 à l'Ircantec,
       // 1er avril 1974 pour le salarié agricole.
       let validee = 1.0;
-      if (nature !== null) {
+      if (nature !== null && !minier) {
         validee = chomage.partValidee(code, ligne.annee, ligne.affiliation);
         if (validee <= 0) {
           continue;
@@ -1579,24 +1581,12 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           const plafonnee = periodeDeLiquidation(regime, carriere.dateLiquidation);
           if (plafonnee !== null && plafonnee.trimestres_maximum !== null
               && plafonnee.trimestres_maximum !== undefined) {
-            // Le plafond se lit sur toute la durée : on note ici les
-            // trimestres de la ligne, et ceux d'entre eux qui précèdent l'âge
-            // qui le lève. Ils courent « jusqu'à ce que cet âge soit
-            // atteint » : jusqu'au mois de l'anniversaire, celui où un métier
-            // commence à l'âge dit : entré à la mine à dix-huit ans, on y a
-            // cent quarante-huit trimestres à cinquante-cinq.
+            // Le plafond se lit sur toute la durée : on note ici ses lignes
+            // (`compter.trimestresSousLeMaximum`).
             if (!trimestresPlafonnables.has(code)) {
-              trimestresPlafonnables.set(code, [0.0, 0.0]);
+              trimestresPlafonnables.set(code, []);
             }
-            const suivi = trimestresPlafonnables.get(code);
-            suivi[0] += carriere.trimestresRetenus(ligne);
-            if (plafonnee.trimestres_maximum_leve_avant_age !== null
-                && plafonnee.trimestres_maximum_leve_avant_age !== undefined) {
-              suivi[1] += compter.trimestresDeLaLigneEntre(
-                carriere, ligne, new DateMois(carriere.annee_naissance, 1),
-                carriere.moisDeLAnniversaire(plafonnee.trimestres_maximum_leve_avant_age),
-              );
-            }
+            trimestresPlafonnables.get(code).push(ligne);
           }
           let ajustement = null;
           if (periode.points_ajustement_par_forfait !== null
@@ -1802,14 +1792,14 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   // LE PLAFOND DE LA DURÉE, LEVÉ AVANT UN ÂGE : cent vingt trimestres au plus
   // aux mines, sauf ceux accomplis avant cinquante-cinq ans (article 136 du
   // décret n° 46-2769). Voir le Python.
-  for (const [code, [total, avantAge]] of trimestresPlafonnables) {
+  for (const [code, lignes] of trimestresPlafonnables) {
     const regime = moteur.catalogue.obtenir(code);
     const periode = periodeDeLiquidation(regime, carriere.dateLiquidation);
-    if (periode === null || periode.trimestres_maximum === null
-        || periode.trimestres_maximum === undefined || total <= 0) {
+    const { total, avantAge, retenus } = compter.trimestresSousLeMaximum(
+      periode, carriere, lignes);
+    if (total <= 0) {
       continue;
     }
-    const retenus = Math.min(total, Math.max(periode.trimestres_maximum, avantAge));
     plafonds.push([code, total, avantAge, retenus]);
     if (retenus < total && pointsAcquis.has(code)) {
       const rapport = retenus / total;

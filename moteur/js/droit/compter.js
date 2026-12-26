@@ -1955,6 +1955,48 @@ export function choisir(candidats, dernieres) {
 }
 
 /**
+ * LES PÉRIODES SANS TRAVAIL que la pension des mines compte, un trimestre pour un
+ * trimestre : la maladie, la maternité, l'accident du travail, l'invalidité, le service
+ * national et le chômage (décret n° 46-2769, articles 166 puis 132). Les motifs sont à la
+ * fiche, à la date d'effet.
+ */
+const FICHE_DES_PERIODES_DES_MINES = "periodes_assimilees_mines";
+
+export function compteAuxMines(moteur, ligne, dateEffet) {
+  return !ligne.cotise && (moteur.fichesDatees.version(FICHE_DES_PERIODES_DES_MINES, dateEffet)
+    ?.parametres.motifs.includes(ligne.type_periode) ?? false);
+}
+
+/** Les lignes que la pension des mines compte : le travail, et ces périodes. */
+export function lignesDesMines(moteur, { carriere, regimes }) {
+  const dateEffet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
+  return carriere.lignes.filter((ligne, i) => regimes[i].includes("mines")
+    && (ligne.cotise || compteAuxMines(moteur, ligne, dateEffet)));
+}
+
+/**
+ * Les trimestres de ces lignes à une pension au trimestre : le `total`, ceux d'avant l'âge
+ * qui lève le maximum, `avantAge`, et les `retenus`. Aux mines, cent vingt au plus, « pour
+ * les affiliés qui ont réalisé cette durée avant l'âge de cinquante-cinq ans, les trimestres
+ * accomplis postérieurement sont pris en compte jusqu'à ce que cet âge soit atteint »
+ * (décret n° 46-2769, article 136) : jusqu'au mois de l'anniversaire, celui où un métier
+ * commence à l'âge dit ; entré à la mine à dix-huit ans, on y a cent quarante-huit
+ * trimestres à cinquante-cinq.
+ */
+export function trimestresSousLeMaximum(periode, carriere, lignes) {
+  const somme = (compte) => lignes.reduce((total, ligne) => total + compte(ligne), 0.0);
+  const age = periode.trimestres_maximum_leve_avant_age ?? null;
+  const total = somme((ligne) => carriere.trimestresRetenus(ligne));
+  const avantAge = age === null ? 0.0 : somme((ligne) => trimestresDeLaLigneEntre(carriere,
+    ligne, new DateMois(carriere.annee_naissance, 1), carriere.moisDeLAnniversaire(age)));
+  const maximum = periode.trimestres_maximum ?? null;
+  return {
+    total, avantAge,
+    retenus: maximum === null ? total : Math.min(total, Math.max(maximum, avantAge)),
+  };
+}
+
+/**
  * Part des trimestres d'UNE ligne acquise entre deux dates, `fin` exclue : ses
  * trimestres sont répartis sur ses mois, comme le fait `trimestresEntreDates`,
  * qui en fait la somme.

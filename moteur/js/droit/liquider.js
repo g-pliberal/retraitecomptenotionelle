@@ -26,7 +26,7 @@ import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
-  moisRevolusAu, periodeDeLiquidation,
+  moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge,
 } from "./commun.js";
 import {
   FICHE_DU_DECOMPTE, arrondirLesServices, servicesDuCodeDe1948, trimestresDeLaLigneEntre,
@@ -1169,28 +1169,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     const rapportMaximum = limiteNavigants !== null
       ? Math.max(1.0, limiteNavigants / proratisation)
       : (bonifications ? periode.taux_maximum_bonifie / periode.taux_plein : 1.0);
-    if (!ignorerPenaliteAge && periode.duree_maximum_avant_age !== null
-        && periode.duree_maximum_avant_age !== undefined
-        && periode.duree_maximum_avant_age_trimestres !== null
-        && periode.duree_maximum_avant_age_trimestres !== undefined
-        && ageLiquidation < periode.duree_maximum_avant_age) {
-      // DURÉE LIQUIDABLE PLAFONNÉE PAR L'ÂGE. L'article R. 13 du code des
-      // pensions de retraite des marins : « le maximum des annuités
-      // liquidables dans les pensions d'ancienneté dont la liquidation est
-      // demandée avant cinquante-cinq ans est fixé à vingt-cinq annuités » :
-      // une pénalité d'âge, comme la décote, que des droits acquis ignorent.
-      // Levé « au profit d'un marin âgé d'au moins cinquante-deux ans et
-      // demi, réunissant trente-sept annuités et demie de services » : le
-      // même alinéa, b).
-      const levee = periode.duree_maximum_levee_age != null
-        && periode.duree_maximum_levee_trimestres != null
-        && ageLiquidation >= periode.duree_maximum_levee_age
-        && trimestresRegime >= periode.duree_maximum_levee_trimestres;
-      if (!levee) {
-        trimestresRegime = Math.min(
-          trimestresRegime, periode.duree_maximum_avant_age_trimestres,
-        );
-      }
+    if (!ignorerPenaliteAge) {
+      // DURÉE LIQUIDABLE PLAFONNÉE PAR L'ÂGE, celle des marins : une pénalité d'âge,
+      // comme la décote, que des droits acquis ignorent.
+      trimestresRegime = plafonneeAvantUnAge(periode, ageLiquidation, trimestresRegime);
     }
     if (periode.trimestres_retenus_maximum != null) {
       // LA DURÉE RETENUE MONTE PLUS LENTEMENT QUE LE DÉNOMINATEUR. De 1972 à

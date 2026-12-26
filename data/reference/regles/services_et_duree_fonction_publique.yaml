@@ -94,7 +94,8 @@ code:
     période. Le service national se compte à la pension que `rangerLeServiceNational` lui
     trouve, même fait avant l'entrée (L. 5, 2°), et, avec les congés, dans la durée qui
     ouvre le droit (`servicesSansEmploi`) ; à la pension d'un engagé, il s'ajoute à ses
-    services militaires.
+    services militaires. Les autres régimes spéciaux : fiche
+    `service_national_regimes_speciaux`.
   javascript: >-
     moteur/js/carriere.js : ligneAnnuelle ; moteur/js/droit/compter.js : compter ;
     moteur/js/droit/coordonner.js : rangerLeServiceNational, pensionDuServiceNational ;

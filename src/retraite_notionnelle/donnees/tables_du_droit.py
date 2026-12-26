@@ -927,6 +927,7 @@ class FichesDatees:
             "taux_plein_carriere_longue", "points_agricoles_au_revenu_cadastral",
             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
             "surcote_regime_general", "trimestres_au_revenu", "un_statut_par_annee",
+            "service_national_regimes_speciaux", "periodes_assimilees_mines",
             "cavp_valeur_par_generation",
             "asv_auxiliaires_medicaux_valeur_de_service",
             "asv_chirurgiens_dentistes_valeur_de_service",

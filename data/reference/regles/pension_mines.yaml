@@ -21,7 +21,8 @@ effet: >-
   d'origine, 1 800 F par année de service, 450 F par trimestre (articles 147, 148
   et 226, lus au fac-similé du Journal officiel du 3 décembre 1946) : seize années
   de service au 1er décembre 1946 valaient 45 302 F dans le modèle, 28 800 F au
-  décret.
+  décret. Depuis le 26 décembre 2026, les années de maladie, de chômage ou de service
+  national comptent avec celles de travail (fiche `periodes_assimilees_mines`).
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
@@ -95,18 +96,20 @@ exemples:
 - cor_mines_cent_vingt_trimestres_2024
 code:
   moteur: >-
-    `acquerir` porte aux mines un point par trimestre de services
-    (`points_par_trimestre_valide`), et borne leur total à `trimestres_maximum`, cent
-    vingt, sauf ceux accomplis avant `trimestres_maximum_leve_avant_age`,
-    cinquante-cinq ans, comptés jusqu'au mois de l'anniversaire.
+    `acquerir` porte aux mines un point par trimestre de services, ou assimilé
+    (`points_par_trimestre_valide`, `compteAuxMines`), et borne leur total à
+    `trimestres_maximum`, cent vingt, sauf ceux accomplis avant
+    `trimestres_maximum_leve_avant_age`, cinquante-cinq ans, comptés jusqu'au mois de
+    l'anniversaire.
     `liquider_chaque_regime` les multiplie par le coefficient de majoration et la
     valeur du trimestre de la date d'effet (`bareme_trimestre`), que
     `BaremesTrimestre.valeurs` lit au mois dans `bareme_trimestre_mines.csv`, et
     prolonge au-delà de sa dernière ligne, la valeur par les prix de l'année écoulée,
     le coefficient par le quotient de la loi ; avant sa première ligne, de juillet
     1992, la fiche reprend sa valeur (`valeur_point_euros`). `ouverture_par_services`
-    ouvre la pension à cinquante ans à qui réunit trente ans de services
-    (`age_ouverture_services`, `services_ouverture_annees`) : l'âge du fond, prêté à
+    ouvre la pension à cinquante ans à qui réunit trente ans de services, périodes
+    assimilées et service national compris (`auxServicesDesMines`,
+    `age_ouverture_services`, `services_ouverture_annees`) : l'âge du fond, prêté à
     tout mineur de trente années, sans la bonification de l'article 138.
   javascript: >-
     moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
@@ -119,6 +122,7 @@ code:
     legislation/bareme_trimestre_mines.csv : date_effet, valeur_trimestre, coefficient
   tests:
   - tests/test_mines.py
+  - tests/test_service_national_regimes_speciaux.py
   - tests/test_droit.py
   - >-
     tests/temoins/exemples_officiels.yaml, que tests/test_oracle.py rejoue :

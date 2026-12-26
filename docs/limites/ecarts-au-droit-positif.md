@@ -161,17 +161,22 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   ni la nouvelle bonification indiciaire, faute de statut ou de saisie.
 - **Le service national.** La pension de l'État, de la CNRACL ou des ouvriers de
   l'État le compte, fait avant ou pendant les fonctions (L. 5, 2°, du code des
-  pensions), et le régime général celui de l'agent parti sans droit à pension.
-  Restent des écarts. Les autres régimes spéciaux ne reçoivent pas l'année de
-  service faite avant d'y entrer, que la lettre ministérielle du 3 mai 2002 leur
-  donne : elle reste au régime où la saisie la met. L'année sans effet sur la
-  pension publique revient au premier régime d'après le service ; le modèle ne le
-  voit qu'au maximum de durée, pas au minimum garanti. La même année peut ouvrir le
-  droit à deux pensions, l'une d'elles seule la liquidant : L. 5 et L. 6 ne
-  l'excluent pas. Une année d'appel et une année d'emploi sous le même statut ne se
-  saisissent pas ensemble sur un relevé, et la prolongation au-delà de la limite
-  d'âge ne compte pas le service national. L'année d'invalidité de l'agent
-  rétabli au régime général n'y passe pas.
+  pensions) ; celle du premier régime spécial d'après lui aussi, quand son
+  règlement le prend (fiche `service_national_regimes_speciaux`) ; le régime
+  général, celui de l'agent parti sans droit à pension. Restent des écarts. Les
+  règlements de la SNCF et de la RATP d'avant 2008, celui de la Banque de France
+  d'avant 2007 et celui du port de Strasbourg ne sont pas lus. L'année sans effet
+  sur la pension du régime spécial revient au premier régime d'après le service ;
+  le modèle ne le voit qu'au maximum de durée, pas au minimum garanti. Aux
+  industries électriques et gazières, la bonification d'un sixième de l'année de
+  service n'est pas servie. La même année peut ouvrir le droit à deux pensions de
+  la fonction publique, l'une d'elles seule la liquidant : L. 5 et L. 6 ne
+  l'excluent pas. Une année d'appel et une année d'emploi sous le même statut ne
+  se saisissent pas ensemble sur un relevé, et la prolongation du fonctionnaire
+  au-delà de la limite d'âge ne compte pas le service national. L'artisan et le
+  commerçant appelés avant 1973 n'ont aucun point pour cette année, leurs textes
+  n'étant pas lus là-dessus. L'année d'invalidité de l'agent rétabli au régime
+  général n'y passe pas.
 - **Le temps partiel.** Il compte à temps plein dans la durée d'assurance, et
   seulement à sa quotité dans les services qui liquident une pension de la
   fonction publique — sauf le temps partiel thérapeutique, le temps partiel de

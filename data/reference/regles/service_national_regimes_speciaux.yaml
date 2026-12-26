@@ -1,0 +1,539 @@
+schema_version: 1
+id: service_national_regimes_speciaux
+intitule: >-
+  L'année de service national entre dans la pension du premier régime spécial où l'assuré
+  s'affilie ensuite, quand son règlement la prend et qu'une pension peut y être liquidée ;
+  le code des pensions et la CNRACL passent avant (SNCF, décret n° 2008-639, article 7,
+  II, 1° ; RATP, décret n° 2008-637, article 19, I, 4° ; IEG, annexe 3 du statut national,
+  article 3 ; Banque de France, décret n° 2007-262, annexe, article 8 ; CRPCEN, décret
+  n° 90-1215, article 90, 4° ; Opéra, décret n° 68-382, articles 6 et 12 ;
+  Comédie-Française, décret n° 68-960, articles 6 et 11 ; marins, code des transports,
+  L. 5552-14 ; mines, décret n° 46-2769, article 132, 6° ; SEITA, décret n° 62-766,
+  article 113). Le chemin de fer secondaire ne la prend qu'à l'agent déjà au réseau (loi
+  du 22 juillet 1922, article 12, 5°).
+domaine: coordination
+regimes: [sncf, ratp, ieg, banque_de_france, crpcen, opera_de_paris, comedie_francaise,
+  marins, mines, seita, canssm_personnel, chemins_fer_secondaires]
+etape: coordonner_les_affiliations
+face: droit
+etat: approchee
+lit:
+- les années de service national, et les services de chaque régime spécial d'après elles
+- liquidation.date_effet
+ecrit:
+- le statut sous lequel l'année de service national se compte (`service_compte_sous`)
+- si elle est une année de services de ce régime (`service_au_regime`)
+dates_qui_decident:
+- liquidation.date_effet
+# La date d'effet est celle de la pension du régime spécial, quand les régimes ne partent
+# pas ensemble. `regimes` : les régimes spéciaux dont le règlement prend l'année, et ce
+# qu'il demande à l'assuré qui n'y était pas affilié au moment de son appel, ou, avec
+# `affiliation_prealable`, ne l'avait jamais été : `travail_annees`, des années de travail ;
+# `profession_annees`, des années dans la profession, congés compris ; `trimestres_valides`,
+# des trimestres que le régime valide ; `premiere_activite`, d'y être entré dès son retour.
+# `ouvre_le_droit` : l'année compte dans la durée de services qui ouvre la pension, et, aux
+# marins et aux mines, dans celle qui en abaisse l'âge ; avec `radie_avant`, pour le seul
+# agent parti avant cette date. `service_valable` : elle n'est qu'un
+# service valable pour la retraite, que le minimum de pension de la SNCF compte.
+versions:
+- id: avant_1946
+  statut: supposee
+  hypothese: >-
+    les règlements d'avant le statut national des industries électriques et gazières ne sont
+    pas lus ; l'année reste au régime où la saisie la met
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 26 décembre 2026 dans l'index LEGI : le statut des industries électriques et
+    gazières y commence le 1er juin 1946, celui des mines le 1er janvier 1947, celui de la
+    SEITA en 1962, ceux de l'Opéra, de la
+    Comédie-Française et des marins en 1968, ceux de la SNCF, de la RATP et de la Banque de
+    France en 2007 et 2008.
+  bornes:
+    liquidation.date_effet: [null, 1946-06-01]
+  contenu:
+    droit: aucune règle appliquée
+    parametres:
+      regimes: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: industries_electriques_de_1946
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006632496, article: annexe 3, en_vigueur: 1946-06-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006632496
+  bornes:
+    liquidation.date_effet: [1946-06-01, 1947-01-01]
+  contenu:
+    droit: >-
+      « Le temps légal passé sous les drapeaux au titre du service militaire légal […]
+      comptera pour la durée effective dans les mêmes conditions que les services civils et
+      s'ajoutera à ces derniers pour l'établissement du droit aux prestations ci-dessus
+      visées et pour le décompte de ces prestations elles-mêmes » (IEG, annexe 3, article
+      1er, paragraphe 3).
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: mines_de_1947
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000867981, article: "166, d, et 225, au fac-similé du Journal officiel du 3 décembre 1946, p. 10275, 10276 et 10280", en_vigueur: 1947-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765115, article: 166, en_vigueur: 1976-01-01, lu_le: 2026-12-26}
+  nee_de: JORFTEXT000000867981
+  bornes:
+    liquidation.date_effet: [1947-01-01, 1962-08-01]
+  contenu:
+    droit: >-
+      Aux mines entrent en compte, « en ce qui concerne tant l'ouverture du droit que le
+      montant de la pension », « les périodes de service militaire obligatoire […] par les
+      affiliés qui réunissent, d'autre part, quinze années au moins de travail dans les
+      mines, si ces périodes ne donnent pas lieu à l'attribution d'une autre pension »,
+      condition « pas exigée des travailleurs occupés dans une exploitation minière […] au
+      moment de leur départ sous les drapeaux » (article 166, d, le même en 1946 et en 1976).
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        mines: {travail_annees: 15, ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: tabacs_de_1962
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006324597, article: 113, en_vigueur: 1962-07-11, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006324586, article: 112, en_vigueur: 1962-07-11, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006324597
+  bornes:
+    liquidation.date_effet: [1962-08-01, 1968-04-01]
+  contenu:
+    droit: >-
+      La SEITA compte à son tour, parmi les « services valables pour la retraite », « le
+      service militaire obligatoire dans la limite du temps du service légal » (article
+      113), mais n'ouvre sa pension qu'à l'agent de « quinze années de services effectifs au
+      S.E.I.T.A. » (article 112) : l'année n'y ouvre pas le droit.
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        mines: {travail_annees: 15, ouvre_le_droit: true}
+        seita: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: marins_de_1968
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006791895, article: L10, en_vigueur: 1968-03-31, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006791972, article: R2, en_vigueur: 1968-03-31, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006791895
+  bornes:
+    liquidation.date_effet: [1968-04-01, 1968-05-01]
+  contenu:
+    droit: >-
+      Les services militaires du marin « entrent en compte pour leur durée effective, pour
+      l'obtention de la pension » (L. 10), donc dans les vingt-cinq années de la pension
+      d'ancienneté, « accomplis dans les conditions indiquées aux articles L. 10 à L. 13 »
+      (R. 2).
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        mines: {travail_annees: 15, ouvre_le_droit: true}
+        seita: {}
+        marins: {ouvre_le_droit: true}
+        canssm_personnel: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: opera_de_1968
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765537, article: 6, en_vigueur: 1980-10-19, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765552, article: 12, en_vigueur: 1968-04-30, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006765552
+  bornes:
+    liquidation.date_effet: [1968-05-01, 1968-12-01]
+  contenu:
+    droit: >-
+      À l'Opéra, « le droit à pension est acquis après quinze années d'affiliation […] et de
+      services militaires », et « les services militaires sont comptés dans la liquidation de
+      la pension au même titre que les services civils, à condition de n'avoir pas déjà été
+      rémunérés » (articles 6 et 12).
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        mines: {travail_annees: 15, ouvre_le_droit: true}
+        seita: {}
+        marins: {ouvre_le_droit: true}
+        canssm_personnel: {}
+        opera_de_paris: {ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: comedie_francaise_de_1968
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765429, article: 6, en_vigueur: 1968-11-07, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765441, article: 11, en_vigueur: 1968-11-07, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006773231, article: 23, en_vigueur: 1985-10-12, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006765441
+  bornes:
+    liquidation.date_effet: [1968-12-01, 1991-01-01]
+  contenu:
+    droit: >-
+      La Comédie-Française écrit la règle de l'Opéra : « quinze années de services civils
+      effectifs au théâtre […] et de services militaires » ouvrent la pension (article 6),
+      qui les compte (article 11). Les clercs de notaire ne comptent que le service de
+      l'assuré qui « exerçait l'une des professions soumises au présent régime au moment de
+      son appel » (décret n° 51-721, article 23) : ils ne sont pas de la liste.
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        seita: {}
+        opera_de_paris: {ouvre_le_droit: true}
+        marins: {ouvre_le_droit: true}
+        mines: {travail_annees: 15, ouvre_le_droit: true}
+        canssm_personnel: {}
+        comedie_francaise: {ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: clercs_de_1990
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006775254, article: 90, en_vigueur: 1990-12-30, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006775247, article: 84, en_vigueur: 1990-12-30, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006775254
+  bornes:
+    liquidation.date_effet: [1991-01-01, 1993-01-01]
+  contenu:
+    droit: >-
+      Les clercs de notaire prennent le service national légal de l'assuré « affilié à la
+      C.R.P.C.E.N. au moment de son appel sous les drapeaux », ou « au titre de sa première
+      activité postérieurement » ; il « devra en outre être resté trente ans dans la
+      profession, s'il n'était pas affilié […] au moment de son appel » (décret n° 90-1215,
+      article 90, 4°). C'est une des « périodes assimilées » que comptent les quinze années
+      du droit à pension (article 84).
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        seita: {}
+        opera_de_paris: {ouvre_le_droit: true}
+        marins: {ouvre_le_droit: true}
+        mines: {travail_annees: 15, ouvre_le_droit: true}
+        canssm_personnel: {}
+        comedie_francaise: {ouvre_le_droit: true}
+        crpcen: {profession_annees: 30, premiere_activite: true, ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: mines_de_1993
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765013, article: 132, en_vigueur: 1993-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765014, article: 132, en_vigueur: 1998-06-28, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765538, article: 6, en_vigueur: 1995-09-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765539, article: 6, en_vigueur: 2002-03-14, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006765553, article: 12, en_vigueur: 1995-09-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006324598, article: 113, en_vigueur: 1995-02-02, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006324587, article: 112, en_vigueur: 1995-02-02, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006765013
+  bornes:
+    liquidation.date_effet: [1993-01-01, 2002-06-01]
+  contenu:
+    droit: >-
+      Aux mines, le service national légal entre en compte « tant pour l'ouverture du droit
+      que pour le calcul de la pension » s'il n'est pas pris en compte pour l'attribution
+      d'une autre ; mais celui des « assurés ne justifiant pas de soixante trimestres validés
+      au titre du présent régime » ne l'est « qu'en cas d'affiliation préalable audit
+      régime » (décret n° 46-2769, article 132, 6°). À l'Opéra, « les services militaires »
+      sont « assimilés aux services effectifs pour le calcul de la durée de quinze années »
+      (article 6, III, depuis le 1er septembre 1995). Les autres règlements ne changent pas.
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        seita: {}
+        opera_de_paris: {ouvre_le_droit: true}
+        marins: {ouvre_le_droit: true}
+        mines: {affiliation_prealable: true, trimestres_valides: 60, ouvre_le_droit: true}
+        canssm_personnel: {}
+        comedie_francaise: {ouvre_le_droit: true}
+        crpcen: {profession_annees: 30, premiere_activite: true, ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: lettre_ministerielle_de_2002
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765015, article: 132, en_vigueur: 2002-05-05, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006778516, article: annexe 8, en_vigueur: 2007-02-28, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006765015
+  bornes:
+    liquidation.date_effet: [2002-06-01, 2008-07-01]
+  contenu:
+    droit: >-
+      « En cas d'affiliation ultérieure à un régime spécial, dès lors qu'une pension peut
+      être liquidée au titre dudit régime, c'est à ce dernier qu'il incombe de prendre en
+      compte les périodes de service national » (lettre ministérielle du 3 mai 2002, citée
+      par la réponse à la question écrite n° 4376, Assemblée nationale, 12e législature).
+      Les mines prennent « les périodes mentionnées à l'article L. 161-19 du code de la
+      sécurité sociale […] si ces périodes ne sont pas prises en compte pour l'attribution
+      d'une pension », sans plus de durée ; la Banque de France met parmi les « périodes de
+      services effectifs », dont quinze années ouvrent le droit (annexe, articles 7 et 8),
+      « le temps accompli au titre du service national, dans la limite de la durée légale »
+      (depuis le 1er avril 2007). À la SNCF et à la RATP, dont les règlements d'avant 2008
+      ne sont pas lus, la lettre seule fonde la règle ; quinze ans « dans l'entreprise »
+      ouvrent la pension de la SNCF (réponse à la question écrite n° 2213, 11e législature,
+      4 mai 1998), et l'année n'y entre pas.
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        seita: {}
+        opera_de_paris: {ouvre_le_droit: true}
+        marins: {ouvre_le_droit: true}
+        mines: {ouvre_le_droit: true}
+        canssm_personnel: {}
+        comedie_francaise: {ouvre_le_droit: true}
+        crpcen: {profession_annees: 30, premiere_activite: true, ouvre_le_droit: true}
+        sncf: {}
+        ratp: {}
+        banque_de_france: {ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: reglements_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019108298, article: 7, en_vigueur: 2008-07-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019108252, article: 1er, en_vigueur: 2008-07-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019108259, article: 3, en_vigueur: 2008-07-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019104843, article: 19, en_vigueur: 2008-07-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019104813, article: 6, en_vigueur: 2008-07-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019226006, article: annexe 3, en_vigueur: 2008-06-30, lu_le: 2026-12-26}
+  - {id: LEGIARTI000018253874, article: 6, en_vigueur: 2008-07-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000019108298
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2008-09-01]
+  contenu:
+    droit: >-
+      À la SNCF, la durée « est augmentée […] du temps de service militaire ou de service
+      national actif effectivement accompli » (article 7, II, 1°) ; elle est de celles des
+      « services valables pour la retraite » de la pension d'ancienneté (article 1er), non
+      des « services effectifs dans le cadre permanent » de la pension proportionnelle
+      (article 3). La RATP prend « les services militaires et assimilés […] conformément aux
+      règles applicables aux fonctionnaires civils de l'Etat » (article 19, I, 4°), et son
+      droit demande des « services effectifs » (article 6), « accomplis à la régie » (même
+      article, rédaction de 2023). « Lorsque l'agent a été affilié successivement ou
+      alternativement à plusieurs régimes spéciaux, la validation des périodes précitées
+      incombe au premier régime spécial d'affiliation qui suit la période en cause » (IEG,
+      annexe 3, article 3). À l'Opéra, « un an de services effectifs au théâtre » ouvre le
+      droit, et les services militaires ne sont plus assimilés que « pour le calcul de la
+      pension » (article 6, II et III) : l'année n'ouvre plus que celle de l'agent parti
+      avant le 1er juillet 2008.
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        seita: {}
+        opera_de_paris: {ouvre_le_droit: true, radie_avant: "2008-07-01"}
+        marins: {ouvre_le_droit: true}
+        mines: {ouvre_le_droit: true}
+        canssm_personnel: {}
+        comedie_francaise: {ouvre_le_droit: true}
+        crpcen: {profession_annees: 30, premiere_activite: true, ouvre_le_droit: true}
+        sncf: {service_valable: true}
+        ratp: {}
+        banque_de_france: {ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+- id: clercs_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019375468, article: 90, en_vigueur: 2008-08-24, lu_le: 2026-12-26}
+  - {id: LEGIARTI000051830724, article: 90, en_vigueur: 2025-07-02, lu_le: 2026-12-26}
+  - {id: LEGIARTI000029165230, article: 7, en_vigueur: 2014-06-29, lu_le: 2026-12-26}
+  - {id: LEGIARTI000054622844, article: 7, en_vigueur: 2026-08-07, lu_le: 2026-12-26}
+  - {id: LEGIARTI000050710714, article: 19, en_vigueur: 2024-12-04, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047910509, article: 6, en_vigueur: 2023-09-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000052046924, article: annexe 3, en_vigueur: 2025-08-06, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047909725, article: annexe 8, en_vigueur: 2025-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000029135150, article: 6, en_vigueur: 2014-06-26, lu_le: 2026-12-26}
+  - {id: LEGIARTI000024468777, article: 12, en_vigueur: 2011-08-13, lu_le: 2026-12-26}
+  - {id: LEGIARTI000024579839, article: 11, en_vigueur: 2017-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000023654348, article: L5552-14, en_vigueur: 2011-02-26, lu_le: 2026-12-26}
+  - {id: LEGIARTI000024579829, article: 6, en_vigueur: 2011-09-23, lu_le: 2026-12-26}
+  - {id: LEGIARTI000048897095, article: 1, en_vigueur: 2024-01-07, lu_le: 2026-12-26}
+  - {id: LEGIARTI000048897100, article: 3, en_vigueur: 2024-01-07, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047910068, article: 84, en_vigueur: 2025-01-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000047913991, article: 6, en_vigueur: 2025-01-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000019375468
+  bornes:
+    liquidation.date_effet: [2008-09-01, null]
+  contenu:
+    droit: >-
+      Depuis le 24 août 2008, les clercs n'exigent plus trente ans, « sous réserve des
+      règles de coordination applicables aux assurés ayant relevé de plusieurs régimes »
+      (article 90, 4°). La SNCF prend l'année « sauf si l'intéressé justifie d'un droit à
+      pension au titre du code des pensions civiles et militaires de retraite ou du décret
+      n° 2003-1306 » (article 7, II, 1°, depuis le 29 juin 2014), la RATP de même (article
+      19, I, 4°, depuis le 4 décembre 2024) ; la Banque de France, « s'il n'a pas été pris
+      en compte pour le calcul d'une autre pension » (annexe, article 8) ; les marins, « sauf
+      s'ils ont déjà donné lieu à liquidation d'une pension au titre d'un autre régime
+      obligatoire » (L. 5552-14). Les durées qui ouvrent le droit nomment les mêmes services :
+      « valables pour la retraite » ou « effectifs dans le cadre permanent » à la SNCF
+      (articles 1 et 3, depuis le 7 janvier 2024), « effectifs accomplis à la régie » à la
+      RATP (article 6, depuis le 1er janvier 2025), « périodes assimilées au sens des
+      articles 90 et 91 » aux clercs (article 84, depuis le 1er janvier 2025) ; la
+      Comédie-Française n'en demande plus depuis le 1er juillet 2008 (article 6).
+    parametres:
+      regimes:
+        ieg: {ouvre_le_droit: true}
+        seita: {}
+        opera_de_paris: {ouvre_le_droit: true, radie_avant: "2008-07-01"}
+        marins: {ouvre_le_droit: true}
+        mines: {ouvre_le_droit: true}
+        canssm_personnel: {}
+        comedie_francaise: {ouvre_le_droit: true}
+        crpcen: {ouvre_le_droit: true}
+        sncf: {service_valable: true}
+        ratp: {}
+        banque_de_france: {ouvre_le_droit: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, tests/temoins/exemples_officiels.yaml, sans service national, et
+    une recherche sur les pages de la CPRPF, de la CNIEG, de la CRPCEN et de la CRP RATP :
+    aucune n'en chiffre un
+textes_sans_effet:
+- id: LEGIARTI000006765118
+  article: décret n° 46-2769, article 166
+  en_vigueur: 2005-01-01
+  motif: >-
+    depuis 1993, l'article 166 règle la réversion (« En cas de décès de l'affilié, son
+    conjoint survivant […] a droit à une pension de réversion ») ; les périodes comptées
+    sont passées à l'article 132
+- id: LEGIARTI000006757577
+  article: loi du 22 juillet 1922, article 12
+  en_vigueur: 1970-02-14
+  motif: >-
+    « le temps du service militaire légal entre[nt] en ligne de compte […] lorsque l'agent
+    a appartenu au personnel du réseau avant la date de son incorporation » : l'année
+    d'avant l'entrée n'y passe pas, et le régime n'est pas de la liste
+approximations:
+- version: [industries_electriques_de_1946, mines_de_1947, tabacs_de_1962, marins_de_1968,
+    opera_de_1968, comedie_francaise_de_1968, clercs_de_1990, mines_de_1993,
+    lettre_ministerielle_de_2002, reglements_de_2008, clercs_de_2008]
+  ecart: >-
+    Aux IEG, l'agent recruté avant le 1er janvier 2009 voit l'année de service bonifiée
+    d'un sixième, comme un service actif (annexe 3, article 3) : le modèle, qui ne porte
+    aucune des bonifications des services actifs et insalubres, la compte pour quatre
+    trimestres.
+  effet: deux tiers de trimestre par année de service national, environ 0,4 % de la pension
+- version: [marins_de_1968, opera_de_1968, comedie_francaise_de_1968, clercs_de_1990,
+    mines_de_1993, lettre_ministerielle_de_2002, reglements_de_2008, clercs_de_2008]
+  ecart: >-
+    Les services militaires du marin « ne peuvent excéder la moitié de la durée totale des
+    services » (L. 5552-14) : la borne n'est pas appliquée.
+  effet: ne touche que le marin d'un ou deux ans de navigation
+- version: [marins_de_1968, opera_de_1968, comedie_francaise_de_1968, clercs_de_1990,
+    mines_de_1993, lettre_ministerielle_de_2002, reglements_de_2008, clercs_de_2008]
+  ecart: >-
+    L'agent statutaire de la CANSSM a, passé quinze ans à la caisse, la pension du code des
+    pensions « par référence » (statut, article 40) : L. 5, 2° y prend le service national,
+    par renvoi, sans qu'aucun texte de la caisse ne le dise. L'année n'y ouvre pas le
+    droit, les quinze ans se comptant « à la caisse autonome nationale ».
+  effet: non mesuré ; un régime fermé aux recrutements
+- version: [lettre_ministerielle_de_2002, reglements_de_2008, clercs_de_2008]
+  ecart: >-
+    La Banque de France ne met l'année parmi les services effectifs que depuis le 1er avril
+    2007 ; de l'agent parti avant, dont le règlement n'est pas lu, le modèle dit de même.
+  effet: ne touche que l'agent parti avant 2007 avec un peu moins de quinze ans de services
+- version: [reglements_de_2008, clercs_de_2008]
+  ecart: >-
+    De l'agent des IEG passé ensuite à l'État ou à une collectivité, l'annexe 3 fait valider
+    l'année par « le premier régime spécial d'affiliation qui suit la période en cause », les
+    IEG ; la lettre de 2002, le décret de la SNCF et celui de la RATP mettent le code des
+    pensions et la CNRACL avant tout autre. Le modèle suit la lettre.
+  effet: quatre trimestres d'une pension à l'autre ; la pratique de la CNIEG n'est pas connue
+sources:
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
+  a_relire:
+  - >-
+    Lire les règlements de la SNCF, de la RATP et de la Banque de France d'avant 2007 et
+    2008, absents des index LEGI et JORF, et la convention du port de Strasbourg, dont le
+    régime ne reçoit pas l'année.
+  - >-
+    La Cnav (fiche 3.16 de la circulaire 2017-1) rend l'année au premier régime quand elle
+    ne change rien à la pension du régime spécial, « sur demande de l'assuré » selon
+    l'extrait d'un moteur de recherche : sa base était en maintenance le 26 décembre 2026.
+    Les règlements ne le disent pas ; le modèle suppose la demande faite.
+  lectures:
+  - type: legifrance
+    reference: >-
+      les articles cités, lus dans l'index LEGI du dépôt, à jour au 20 décembre 2026 ;
+      décret n° 51-721 (CRPCEN), article 23 (LEGIARTI000006773231) ; loi du 22 juillet
+      1922 (chemins de fer secondaires), article 12 (LEGIARTI000006757577)
+    date: 2026-12-26
+  - type: jorf
+    reference: >-
+      décret n° 46-2769 du 27 novembre 1946 (JORFTEXT000000867981), rédaction d'origine,
+      articles 166 et 225, au fac-similé du Journal officiel du 3 décembre 1946
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      Assemblée nationale, 12e législature, réponse à la question écrite n° 4376, qui cite
+      la lettre ministérielle du 3 mai 2002
+    date: 2026-12-26
+    url: https://questions.assemblee-nationale.fr/q12/12-4376QE.htm
+  - type: autre
+    reference: >-
+      Assemblée nationale, 11e législature, réponse à la question écrite n° 2213 (JO du 4 mai
+      1998, p. 2519), sur les articles 7, 10 et 11 de l'ancien règlement de la SNCF
+    date: 2026-12-26
+    url: https://www.assemblee-nationale.fr/dyn/11/questions/QANR5L11QE2213
+  - type: autre
+    reference: >-
+      COR, rapport annuel de juin 2024, fiche « Le régime des Mines » : l'âge de cinquante-cinq
+      ans est abaissé « si l'affilié justifie de 120 trimestres ou plus de services miniers et
+      assimilés »
+    date: 2026-12-26
+    url: >-
+      https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_CANSSM%20(MINES)_vf.pdf
+code:
+  javascript: >-
+    moteur/js/droit/coordonner.js : pensionSpecialeDuServiceNational, droitAvecLeService,
+    reglementAdmetLeService, memePensionSansLeService, statutSansPension,
+    rangerLeServiceNational
+  parametres: "contenu.parametres de chaque version : regimes"
+  tests: [tests/test_service_national_regimes_speciaux.py]
+  moteur: la coordination range l'année sous le statut du régime spécial qui la compte
+historique:
+- >-
+  2026-12-26 — écrite : le modèle laissait au régime général l'année de service faite avant
+  l'entrée dans un régime spécial.
+effet: >-
+  L'agent d'un régime spécial appelé avant son entrée, et qui n'a pas la durée maximale :
+  quatre trimestres de plus à sa pension, quatre de moins au régime général.

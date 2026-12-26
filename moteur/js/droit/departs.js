@@ -879,6 +879,9 @@ function examiner(demandees, parRegime, unites, legal) {
 export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definitive",
   liste = null, journal = null, progressive = null) {
   const lesDeparts = liste ?? departs(moteur, carriere);
+  // L'année de service national va à une seule pension, chacune lue à sa date.
+  const rangee = coordonner.rangerLeServiceNational(moteur, carriere, new Map(
+    lesDeparts.flatMap(({ date, regimes }) => [...regimes].map((code) => [code, date]))));
   const liquidations = [];
   for (const depart of lesDeparts) {
     const demande = new liquidation.Demande({
@@ -903,7 +906,7 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
         depart.unique ? null : depart.regimes);
       recalcul = lesProgressives.recalculee(moteur, depart.date);
     }
-    const etat = new liquidation.Etat(carriere.liquideeAu(depart.date), journal, servies,
+    const etat = new liquidation.Etat(rangee.liquideeAu(depart.date), journal, servies,
       initiales, recalcul);
     liquidations.push(liquidation.liquider(demande, etat, contexte));
   }

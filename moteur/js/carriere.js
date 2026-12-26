@@ -275,9 +275,10 @@ export class AnneeCarriere {
     //: ce n'est pas celui que la saisie lui donne ; vide ailleurs. Seul le scénario 1
     //: le renseigne, sur sa propre copie (`coordonner.rangerLeServiceNational`).
     service_compte_sous = "",
-    //: Cette année de service national s'ajoute-t-elle aux services militaires de
-    //: l'engagé (`tranchesDeService`) ? Renseigné de même.
-    service_d_un_militaire = false,
+    //: Cette année sans travail est-elle une année de services du statut qui la compte
+    //: (`tranchesDeService`) : le service national de l'engagé ou d'un régime spécial dont
+    //: le règlement l'y met, les périodes assimilées du mineur ? Renseigné de même.
+    service_au_regime = false,
   }) {
     Object.assign(this, {
       annee, revenu, affiliation, type_periode, quotite,
@@ -289,7 +290,7 @@ export class AnneeCarriere {
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, jours_de_services, micro, forfait_conjoint,
       cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
-      service_compte_sous, service_d_un_militaire,
+      service_compte_sous, service_au_regime,
     });
   }
 
@@ -2132,7 +2133,7 @@ export class Carriere {
   _tranchesServies() {
     let lues = TRANCHES_PAR_CARRIERE.get(this);
     if (lues === undefined) {
-      lues = this.lignes.filter((ligne) => ligne.cotise || ligne.service_d_un_militaire)
+      lues = this.lignes.filter((ligne) => ligne.cotise || ligne.service_au_regime)
         .map((ligne) => this.tranchesDeLaLigne(ligne));
       TRANCHES_PAR_CARRIERE.set(this, lues);
     }
@@ -2148,10 +2149,11 @@ export class Carriere {
    */
   tranchesDeLaLigne(ligne) {
     const { annee, affiliation } = ligne;
-    if (ligne.service_d_un_militaire) {
+    if (ligne.service_au_regime) {
       const mois = Math.round(ligne.partDeServices * MOIS_PAR_AN);
       return mois > 0 ? [{
-        statut: ligne.service_compte_sous || affiliation, annee, debut: 1, mois, appel: true,
+        statut: ligne.service_compte_sous || affiliation, annee, debut: 1, mois,
+        motif: ligne.type_periode,
       }] : [];
     }
     if (ligne.mois_des_statuts.length > 0) {
