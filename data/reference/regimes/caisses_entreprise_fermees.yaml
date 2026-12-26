@@ -21,6 +21,10 @@ notes: >-
   Marseille ont la leur. S'y ajoute la caisse des employés statutaires de la
   Société commerciale des potasses et de l'azote, dont une agence de l'État
   verse les pensions.
+  Une autre, qu'aucune de ces listes ne nomme, vit encore : la caisse
+  d'assistance et de pensions du lamanage, que la coopérative des marins qui
+  amarrent les navires au Havre et à Antifer a déclarée en 1990, et qui
+  convoquait ses retraités en juin 2025. Ce qu'elle verse n'est pas publié.
 creation: null
 fermeture: null
 extinction: null
@@ -42,6 +46,7 @@ inventaire:
     - {reference: "direction de la sécurité sociale, note du 16 juin 2010, Conseil d'orientation des retraites, document 1364 : le compte des mêmes 78 (hors JORF)", id: null}
     - {reference: "Autorité de contrôle des assurances et des mutuelles, rapport annuel 2007, p. 46 et 47 : 80 caisses, environ un milliard d'euros versé à 400 000 personnes, 20 milliards d'engagements (hors JORF)", id: null}
     - {reference: "accord du 15 janvier 2009, personnels des ports autonomes et des chambres de commerce maritimes : la caisse commune CRPCCMPA ferme et devient institution de gestion (KALIARTI000021284762, hors JORF)", id: null}
+    - {reference: "Journal officiel, associations, 29 août 1990 : création de la caisse d'assistance, de pensions et de répartition du lamanage des ports du Havre et d'Antifer, pour payer « des retraites et allocations » aux anciens de la coopérative, à leur veuve et à leurs orphelins (hors JORF)", id: null}
     - {reference: "North Atlantic Energies, autrefois Esso, rapport financier annuel 2025, p. 161 et 162 : régimes fermés en 2019, 52,1 millions d'euros de prestations en 2025, 731 millions d'engagements (hors JORF)", id: null}
   raison_hors_champ: >-
     Des retraites d'entreprise, au-dessus du régime général et de

@@ -1542,6 +1542,10 @@ inventaire:
     - {reference: "accord du 15 janvier 2009, personnels des ports autonomes et des\
         \ chambres de commerce maritimes : la caisse commune CRPCCMPA ferme et devient\
         \ institution de gestion (KALIARTI000021284762, hors JORF)", id: null}
+    - {reference: "Journal officiel, associations, 29 août 1990 : création de la caisse\
+        \ d'assistance, de pensions et de répartition du lamanage des ports du Havre\
+        \ et d'Antifer, pour payer « des retraites et allocations » aux anciens de la\
+        \ coopérative, à leur veuve et à leurs orphelins (hors JORF)", id: null}
     - {reference: "North Atlantic Energies, autrefois Esso, rapport financier annuel\
         \ 2025, p. 161 et 162 : régimes fermés en 2019, 52,1 millions d'euros de prestations\
         \ en 2025, 731 millions d'engagements (hors JORF)", id: null}
@@ -2278,6 +2282,10 @@ inventaire:
         \ de M. Jean Louis Masson, JO Sénat du 27 juillet 2023 : la loi du 15 novembre\
         \ 1909 « détermine le régime de retraite spécifique des agents des cultes statutaires\
         \ d'Alsace-Moselle », inchangé par la loi du 14 avril 2023 (hors JORF)", id: null}
+    - {reference: "décret n° 2001-31 du 10 janvier 2001 relatif au régime des cultes\
+        \ en Alsace-Moselle : il vise l'ordonnance royale du 12 août 1844 « autorisant\
+        \ la fondation, dans le diocèse de Metz, d'une caisse de retraite pour les prêtres\
+        \ âgés ou infirmes »", id: JORFTEXT000000754516}
     manque: >-
       Le statut `ministre_culte_concordataire` route le ministre du culte concordataire
       au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`)

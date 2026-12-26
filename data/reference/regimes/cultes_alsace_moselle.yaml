@@ -18,6 +18,9 @@ notes: >-
   fonctionnaires (Conseil d'État, avis du 27 août 1948), mais leur pension,
   servie par l'État sans cotisation, suit la loi locale du 15 novembre 1909,
   que la réforme de 2023 n'a pas touchée.
+  Les prêtres du diocèse de Metz ont en plus une caisse à eux, fondée par une
+  ordonnance royale du 12 août 1844 et toujours ouverte, la CREPAIM ; ce
+  qu'elle leur verse n'est pas publié.
 creation: 1909
 fermeture: null
 extinction: null
@@ -37,6 +40,7 @@ inventaire:
     - {reference: "décret n° 2007-1341 du 11 septembre 2007 modifiant la loi locale du 15 novembre 1909 (traitement selon un classement indiciaire, pensions « de l'État » et non plus « sur la caisse d'Alsace-Lorraine »)", id: JORFTEXT000000279682, fiche: "décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État"}
     - {reference: "décret n° 51-75 du 19 janvier 1951 relatif au régime de sécurité sociale des ministres des cultes en exercice en Alsace et en Lorraine (régime spécial pour la maladie, au 1er janvier 1947)", id: LEGITEXT000028855715}
     - {reference: "réponse du ministre de l'intérieur à la question écrite n° 06644 de M. Jean Louis Masson, JO Sénat du 27 juillet 2023 : la loi du 15 novembre 1909 « détermine le régime de retraite spécifique des agents des cultes statutaires d'Alsace-Moselle », inchangé par la loi du 14 avril 2023 (hors JORF)", id: null}
+    - {reference: "décret n° 2001-31 du 10 janvier 2001 relatif au régime des cultes en Alsace-Moselle : il vise l'ordonnance royale du 12 août 1844 « autorisant la fondation, dans le diocèse de Metz, d'une caisse de retraite pour les prêtres âgés ou infirmes »", id: JORFTEXT000000754516}
   manque: >-
     Le statut `ministre_culte_concordataire` route le ministre du culte
     concordataire au régime, et le modèle sert sa pension d'État au barème

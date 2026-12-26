@@ -584,8 +584,8 @@ répondaient à aucune ligne de l'inventaire :
   fiche des régimes professionnels intégrés, qui réunit ses semblables, le porte
   désormais ;
 - la **chambre de commerce de Toulon**, que l'Assurance retraite range avec celles
-  d'Alsace-Moselle : aucun texte de retraite à son nom dans l'index, et rien ne dit
-  si elle paie encore une pension. Elle reste sans fiche ;
+  d'Alsace-Moselle : aucun texte de retraite à son nom dans l'index, et plus aucune
+  pension payée dès 1984 (« Les noms en doute », plus bas). Elle reste sans fiche ;
 - le **régime complémentaire des géomètres et des experts agricoles et fonciers**
   (décret n° 62-543, `JORFTEXT000000493885`), dont la Cipav a repris les affiliés
   le 1er janvier 2000 (décret n° 99-913, article 1er, `JORFARTI000001319277`). La
@@ -676,17 +676,67 @@ cotisation (loi n° 55-366, article 19, `LEGIARTI000006272630`) ; les dix-huit
 autres fonds agréés depuis 2018 : quatorze assureurs qui vendent à toute
 entreprise, trois épargnes facultatives et le fonds d'un seul groupe bancaire.
 
-**Restent en doute**, sans fiche : la chambre de commerce de Toulon, que
-l'Assurance retraite nomme seule ; l'Institut de France et l'entrepôt des douanes
-du Havre, dont l'index n'a que le titre du décret (section suivante) ; trois
-caisses que seul le répertoire des entreprises nomme, celle des écuries de
-courses, à Chantilly, celle du lamanage, au Havre, et celle de gérants, à Troyes ;
-la caisse de retraite des prêtres âgés ou infirmes du diocèse de Metz, fondée en
-1844 et qu'un décret de 2001 cite encore (`JORFTEXT000000754516`) ; et des caisses
-d'entreprise que l'État autorisait dans les années 1990 et que le rapport de 2010
-ne nomme pas, comme celles de la Mutuelle de Poitiers (`JORFTEXT000000159694`), de
-L'Avenir à Lyon (`JORFTEXT000000722949`) ou de la Lyonnaise de banque
-(`JORFARTI000001196398`).
+**Les noms en doute, repris le 26 décembre 2026.** Cette passe laissait dix noms sans
+réponse. Le propriétaire a demandé des recherches de plus : aucun n'ajoute de fiche.
+
+*Deux caisses vivent encore, sans publier ce qu'elles versent.*
+
+- Celle du **lamanage**, au Havre. La coopérative des marins qui amarrent les navires l'a
+  créée en 1990 pour payer « des retraites et allocations » à ses anciens (Journal officiel,
+  associations, 29 août 1990), et réunissait encore ses retraités
+  [en juin 2025](https://www.societe.com/societe/ste-cooperative-maritime-de-lamanage-des-ports-du-havre-et-antifer-357500958.html).
+  C'est la caisse d'une seule entreprise : la fiche `caisses_entreprise_fermees` la nomme.
+- Celle des **prêtres du diocèse de Metz**, la CREPAIM, fondée par une ordonnance royale du
+  12 août 1844 que vise encore le décret n° 2001-31 (`JORFTEXT000000754516`). L'évêché en
+  présentait les comptes à ses prêtres
+  [en 2017](https://metz.catholique.fr/actualites/actualites-diocesaines/303035-reunion-conseil-presbyteral/),
+  et son bulletin en donnait des nouvelles
+  [à l'été 2026](https://metz.catholique.fr/actualites/edm-3/480270-eglise-de-metz-juillet-aout-2026/).
+  C'est le complément d'un seul diocèse, au-dessus de la pension de l'État : la fiche
+  `cultes_alsace_moselle` la nomme.
+
+*Trois ne payaient déjà plus rien en 1984.* Tout organisme que la loi ou un règlement
+chargeait de verser des retraites devait alors, pour chacune, une contribution au fonds spécial
+d'allocation vieillesse (code de la sécurité sociale, L. 814-5, `LEGIARTI000006744791`). Les
+décrets de 1984 et de 1990 à 1993 nomment ces organismes un par un (`LEGIARTI000006766410`,
+`LEGIARTI000006774910`, `LEGIARTI000006775670`, `LEGIARTI000006776563`, `LEGIARTI000006928885`),
+jusqu'au dernier pensionné : la chambre de commerce du Havre paie pour deux retraites en 1984,
+pour une seule en 1990, puis disparaît de la liste. Ces trois-là n'y sont jamais.
+
+- La **chambre de commerce de Toulon**, que l'Assurance retraite range encore parmi les régimes
+  spéciaux, sans texte ni date. Un tel régime vit jusqu'au décret qui met ses agents au régime
+  général (même code, R. 711-24, `LEGIARTI000034623061`). L'index n'en a pas pour elle : son nom
+  est sans doute resté pour cette raison. Le
+  [rapport de la chambre régionale des comptes](https://www.ccomptes.fr/fr/documents/32152) sur la
+  chambre du Var, en 2016, ne parle d'aucun régime.
+- L'**Institut de France**. Son personnel est au régime général depuis le 1er janvier 1949
+  (quatorzième passe, plus bas) ; restait la complémentaire que le décret n° 49-1372 instituait.
+  En 2015, la Cour des comptes ne trouvait à l'Institut que des fonctionnaires et des
+  contractuels
+  ([rapport](https://www.ccomptes.fr/sites/default/files/EzPublish/20150430-rapport-thematique-Institut-de-France.pdf)).
+- L'**entrepôt réel des douanes du Havre**, dont la ville avait cédé le privilège à une
+  entreprise, les Docks-Entrepôts, dès 1856
+  ([base Mérimée](https://pop.culture.gouv.fr/notice/merimee/IA00130197)). Après le décret de
+  1938 (`JORFTEXT000000666954`), aucun texte de l'index n'en parle.
+
+*Cinq n'étaient pas des régimes à part.*
+
+- Les **écuries de courses**, à Chantilly : la [Casrec](https://casrec.fr/) verse un secours,
+  non une pension. Il faut huit ans de métier et des revenus assez bas ; un prélèvement sur les
+  prix des propriétaires de chevaux le paie.
+- Les **gérants de succursales**, à Troyes : une caisse de l'Arrco. Leur accord du 18 juillet
+  1963, article 11 (`KALIARTI000005767059`), les fait cotiser depuis 1999 à l'AGRR, devenue
+  AG2R.
+- La **Lyonnaise de banque** (`JORFARTI000001196398`) : une banque du CIC, dont les caisses de
+  retraite n'en font qu'une depuis le 1er janvier 2008
+  ([comptes de 2011 d'une banque du groupe](https://www.journal-officiel.gouv.fr/telechargements/BALO/pdf/2012/0606/201206061203173.pdf)) ;
+  les Assurances du Crédit mutuel en ont pris l'argent en 2009 (`JORFTEXT000020913963`). La
+  fiche des régimes intégrés à l'Agirc-Arrco, qui réunit les banques, répond pour elle.
+- **L'Avenir**, à Lyon (`JORFTEXT000000722949`) : sans doute la coopérative du bâtiment de ce
+  nom, qui avait ouvert une caisse de retraite en 1923
+  ([Maitron](https://maitron.fr/charial-antoine/)) et dont le siège a fermé en 1992.
+- La **Mutuelle de Poitiers** (`JORFTEXT000000159694`) : la caisse des employés de la direction
+  générale d'un assureur. Une caisse d'entreprise, donc, mais rien ne dit ce qu'elle est devenue.
 
 **Ce qu'aucune liste ne donnera** : les contrats de retraite supplémentaire que
 chaque entreprise achète à un assureur pour son personnel. Ce ne sont pas des
@@ -1280,7 +1330,8 @@ l'index JORF et LEGI du dépôt et n'y ont pas laissé de texte propre.
     l'index. Écartée comme régime distinct.
   - *Institut de France* : le décret n° 49-1372 « institu[e] un régime
     complémentaire de retraite » de son personnel, connu par son seul titre ;
-    rien d'autre. Écarté, faute de texte.
+    rien d'autre. Écarté, faute de texte. Repris le 26 décembre 2026, plus haut
+    (« Les noms en doute ») : lui non plus ne payait plus de pension en 1984.
   - *Praticiens-conseils du contrôle médical* : l'arrêté du 28 mars 1963, pris
     sur un article du statut de 1961 que le Conseil d'État a jugé illégal
     (12 mars 1965) ; depuis le décret n° 69-505 (article 19,
@@ -1295,7 +1346,8 @@ l'index JORF et LEGI du dépôt et n'y ont pas laissé de texte propre.
   - *Entrepôt réel des douanes du Havre* : un décret du 30 septembre 1938
     porte un « régime normal de retraite » de ses employés, en règlement
     annexé, connu par son analyse ; sa fermeture n'est pas dans l'index.
-    Reste une piste, au fac-similé du Journal officiel.
+    Repris le 26 décembre 2026, plus haut (« Les noms en doute ») : il ne payait
+    déjà plus de pension en 1984.
   - *Condition des soies de Lyon* : aucun texte dans l'index. Écartée. *Trouvé le
     26 décembre 2026* : le décret du 26 septembre 1958, qui met fin à la caisse de
     retraites de ses employés (`JORFTEXT000000303933`, titre seul). Ils sont au

@@ -533,7 +533,7 @@ listes:
     lignes:
       - {nom: "Banque de France", regimes: [banque_de_france]}
       - {nom: "Caisses départementales de retraite des départements du Bas-Rhin, du Haut-Rhin et de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
-      - {nom: "Chambres de commerce et d'industrie de Colmar, de Strasbourg, de Toulon, de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes", sans_fiche: "celle de Toulon : aucun texte de retraite à son nom dans l'index"}
+      - {nom: "Chambres de commerce et d'industrie de Colmar, de Strasbourg, de Toulon, de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes", sans_fiche: "celle de Toulon : aucun texte de retraite à son nom dans l'index, et les décrets de 1984 et de 1990 à 1993, qui nomment chaque caisse jusqu'à sa dernière pension, ne la citent jamais"}
       - {nom: "Chemins de fer secondaires d'intérêt général et des chemins de fer d'intérêt local et de tramways", regimes: [chemins_fer_secondaires]}
       - {nom: "Clercs et employés de notaires", regimes: [crpcen]}
       - {nom: "Collectivités locales", regimes: [cnracl]}
