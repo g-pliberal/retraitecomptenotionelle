@@ -1,21 +1,26 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 2d38a3e96b7ef1ccb59cabc1e809beb8b953a76c
-date: 2026-12-27T23:09:20Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52183560983
+etat: rouge
+sources: d82e5258ddff2f0f0b1383d67f5b5ddb621428b7
+date: 2026-12-27T23:56:57Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52189158256
+echecs:
+  - "FAILED tests/test_web.py::test_la_composition_du_systeme_actuel_dit_ce_que_chaque_regime_sert[parti en avril 1970, port\xe9 \xe0 la pension minimum-champs0-255.54-libelles0] - assert 228.36 == 255.54 ± 0.02"
+  - "FAILED tests/test_web.py::test_la_composition_du_systeme_actuel_dit_ce_que_chaque_regime_sert[ex-invalide d'avril 1969, port\xe9 \xe0 la pension minimum-champs1-258.01-libelles1] - assert 247.25 == 258.01 ± 0.02"
+  - "FAILED tests/test_web_revues.py::test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent_pas - assert ('20,96 € ×12,9220 255,54 € ' + \"coefficients de l'article L. 161-23-1, date après date (moins 15,33 € : portée à la pension minimum, plancher que les majorations forfaitaires de 1972 à 1982 comprises dans sa revalorisation ne relèvent pas)\") in 'id=\"resultats-aujourdhui\"> Votre pension, de votre départ à aujourd\'hui Votre pension a pris effet en avril 1970. Ce...tôt que lue : les valeurs de point que les séries du dépôt ne portent pas, prolongées par la règle du régime général. '"
 presomptions: vert
 durees:
-  fabrique: 646
-  suite: 449
-  tranche_1: 346
-  tranche_2: 302
-  tranche_3: 235
-  tranche_4: 246
-  tranche_5: 411
-  tranche_6: 449
-  tranche_7: 400
-  tranche_8: 251
-  garde: 401
+  fabrique: 625
+  suite: 460
+  tranche_1: 256
+  tranche_2: 460
+  tranche_3: 269
+  tranche_4: 339
+  tranche_5: 312
+  tranche_6: 292
+  tranche_7: 256
+  tranche_8: 392
+  garde: 374
 bouge:
-  temoins: 0 sur 1064
+  temoins: 8 sur 1064
+  plus_grand_ecart: "invalidite_demandeur_d_emploi, scénario 1 : 25 342 € → 24 640 € par an (−2,77 %)"
