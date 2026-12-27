@@ -8486,8 +8486,8 @@ la Caisse des dépôts et la surcote des clercs de notaire, rouverts le 28
 décembre ; les artisans d'avant juin 2009 (décote, réversion) et d'avant 1973
 (appel) ; caisse des mines, plafond du minimum contributif (première note) ;
 minimum garanti (deuxième) ; clercs, enfants des marins et de l'Opéra
-(troisième) ; départ des parents, SNCF et RATP (quatrième) ; carrière longue
-(cinquième) ; IEG : plafond, garantie, chômage, foyer (suivantes) ; cotisations
+(troisième) ; emploi des agents SNCF et RATP (quatrième) ; carrière longue
+(sixième) ; IEG : plafond, garantie, chômage, foyer (suivantes) ; cotisations
 de 2027 ; chômage des maîtres du privé après 1994 ; réforme calédonienne ;
 fiches à une seule année ; pensions moyennes que la DREES n'a pas ; règlements
 du port de Strasbourg et des sénateurs ; points d'un notaire d'Alsace-Moselle ;
@@ -8495,6 +8495,7 @@ deux règles de la CNRACL ; listes de la Cnav. Notes récentes :
 `193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,
 `193/2026-12-27-le-plafond-de-la-pension-majoree.md`,
+`193/2026-12-27-l-age-de-depart-a-la-sncf-et-a-la-ratp.md`,
 `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,
 `193/2026-12-27-la-surcote-des-parents.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,

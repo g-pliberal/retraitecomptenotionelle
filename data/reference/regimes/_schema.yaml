@@ -350,11 +350,9 @@ champs_periode:
     description: >-
       L'âge au-delà duquel compte la surcote de l'assuré qui remplissait les
       conditions de liquidation avant un `jour`, quand le règlement lui garde
-      « l'âge d'ouverture des droits » d'avant : `age`, et `services_annees`,
-      les années de services au régime que son départ demande, s'il en demande
-      (RATP, décret n° 2008-637, article 51-1, IX ; Banque de France, règlement
-      annexé au décret n° 2007-262, article 69, VI). `null` : l'âge de la
-      période vaut pour tous.
+      « l'âge d'ouverture des droits » d'avant : `age` (RATP, décret n°
+      2008-637, article 51-1, IX ; Banque de France, règlement annexé au décret
+      n° 2007-262, article 69, VI). `null` : l'âge de la période vaut pour tous.
     defaut: null
 
   age_ouverture_par_generation:

@@ -451,6 +451,7 @@ code:
     auTrimestreSuperieur, BAREMES_DECOTE_EN_TABLE, BAREMES_REGIMES_SPECIAUX ;
     moteur/js/droit/ouvrir.js : ageTauxPlein, ageOuverture, moisOuvertureDesDroits,
     dureePropre ; moteur/js/droit/ieg.js : ouvertureDuDroit, tablesDeLaDuree,
+    ageDAnnulationDeLaDecote ; moteur/js/droit/sncf_ratp.js : ouvertureDuDroit, dureePropre,
     ageDAnnulationDeLaDecote ; moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/regimes.js : DecoteRegimesSpeciaux, AgesRegimes, DureesRequisesRegimes
   parametres: >-

@@ -26,6 +26,16 @@
 #       de l'article 1er, les agents de conduite. 167 trimestres des nés du
 #       1er novembre 1968 à 1969, 168 pour 1970-1971, 169 pour 1972, 170 pour
 #       1973-1975, 171 pour 1976-1977, 172 à compter de 1978.
+#   `sncf_autres` — le 1° du même I (agents du 2° du I de l'article 1er, « dans
+#       tous les autres cas »), lu le 27 décembre 2026 : 167 trimestres des nés
+#       du 1er juillet 1964 à 1965, 168 pour 1966-1967, 169 pour 1968, 170 pour
+#       1969-1970, 171 pour 1971-1972, 172 à compter de 1973.
+#   `sncf_avant_55` — décret n° 2008-639, article 12-1 (LEGIARTI000048240219,
+#       version du 22 octobre 2023, lue le 27 décembre 2026) : la durée de
+#       l'agent dispensé de condition d'âge, parent d'un enfant invalide, qui
+#       réunit ses conditions avant cinquante-cinq ans, 170 trimestres depuis
+#       2025, 171 depuis 2028, 172 depuis 2031 ; la table la porte comme celle
+#       de la RATP, `ratp_avant_60`.
 #   `ratp` — décret n° 2008-637, article 51, I (LEGIARTI000052292971, version du
 #       27 septembre 2025) : tous les assurés. 167 des nés du 1er juillet 1959
 #       à 1960, 168 pour 1961-1962, 169 pour 1963, 170 pour 1964-1965, 171 pour
@@ -40,16 +50,14 @@
 #       où le droit s'ouvre, que la table porte par la génération qui a
 #       soixante ans cette année-là (colonne `age_de_lecture`, plus bas) : 170
 #       trimestres de 2025 à 2027, 171 de 2028 à 2030, 172 ensuite. La fiche la
-#       nomme avant `ratp`. Elle ne vaut qu'avant soixante ans : à qui réunit
-#       les conditions plus tard, elle se lirait à sa propre génération, et
-#       donnerait un trimestre de moins que l'article 51 aux nés de 1966 à
-#       1970 ; le roulant, que la fiche sert, ouvre son droit avant
-#       cinquante-cinq ans (`tests/test_sncf_ratp.py`). La SNCF écrit la même
-#       durée à son article 12-1, avant cinquante-cinq ans : elle n'est pas
-#       transcrite, la table de l'agent de conduite, que la CPRPSNCF suit, ne
-#       s'en écartant que d'un trimestre, pour l'agent de conduite né d'avril
-#       à décembre 1975 ou d'octobre à décembre 1977 (fiche
-#       `duree_requise_sncf_ratp`).
+#       nomme avant `ratp`. Elle ne vaut qu'avant soixante ans (colonne
+#       `ouverture_avant`) : à qui réunit les conditions plus tard, elle se
+#       lirait à sa propre génération, et donnerait un trimestre de moins que
+#       l'article 51 aux nés de 1966 à 1970. La SNCF écrit la même durée à son
+#       article 12-1, avant cinquante-cinq ans : l'agent de conduite ne la lit
+#       pas, sa propre table, que la CPRPSNCF suit, ne s'en écartant que d'un
+#       trimestre, pour l'agent né d'avril à décembre 1975 ou d'octobre à
+#       décembre 1977 (fiche `duree_requise_sncf_ratp`).
 #   `ieg_actif_5` à `ieg_actif_17` — annexe 3 du statut national des IEG,
 #       article 45, I bis (LEGIARTI000052046924, version du 6 août 2025, lue le
 #       23 septembre 2026) : « à compter du 1er janvier 2025 », une table par
@@ -117,6 +125,10 @@
 #       ouvre son droit après soixante ans, la lit : 164 trimestres à Monsieur A,
 #       né en mai 1957, dont le droit s'ouvre en septembre 2017 (circulaire de
 #       la CNIEG n° 2024-04, § 3), et non les 165 du calendrier à cette date.
+#   `ratp_calendrier_a_60`, `sncf_calendrier_a_55` — le même, au mois des
+#       soixante ans (RATP, article 23-1) et des cinquante-cinq ans (SNCF,
+#       article 12-1), pour l'agent qui ouvre son droit plus tard, faute des
+#       années de services de son emploi.
 # Avant le 1er juillet 2019, et pour qui a réuni les conditions plus tôt, c'est
 # le calendrier de la réforme de 2008 qui répond
 # (`legislation/duree_requise_calendriers.csv`). Les tables `ieg_actif_*` ne
@@ -195,6 +207,11 @@
 # atteint soixante ans ce mois-là. Et les tables de 2023, qui ne répondent
 # qu'aux conditions réunies depuis 2025, quand l'article est abrogé, se lisent
 # à la génération de l'agent : leur colonne reste vide.
+#
+# LA COLONNE `ouverture_avant` BORNE `sncf_avant_55` ET `ratp_avant_60` : la table
+# ne répond qu'à qui réunit les conditions avant cet âge, « les agents qui
+# remplissent les conditions de liquidation d'une pension avant l'âge de
+# cinquante-cinq ans », ou de soixante ans.
 #
 # SAINT-PIERRE-ET-MIQUELON N'EST PAS UN RÉGIME SPÉCIAL, MAIS SA DURÉE EST LA
 # SIENNE : le c du 1° de l'article 5 de la loi n° 87-563 l'écrit génération par
@@ -346,7 +363,7 @@
 #       du 27 août 1993), que le code rural ne leur oppose pas. La ligne de 1949,
 #       sans trimestres, arrête la table : la durée de L. 161-17-3, la table
 #       commune, vaut à compter de cette génération.
-table,depuis,generation,trimestres,retranche_decote,fiabilite,age_de_lecture,age_minimum
+table,depuis,generation,trimestres,retranche_decote,fiabilite,age_de_lecture,age_minimum,ouverture_avant
 sncf_conduite,2025-01,1968.833,167,0,haute,,
 sncf_conduite,2025-01,1970,168,0,haute,,
 sncf_conduite,2025-01,1972,169,0,haute,,
@@ -357,15 +374,27 @@ sncf_conduite,2025-01,1977,171,6,haute,,
 sncf_conduite,2025-01,1978,172,8,haute,,
 sncf_conduite,2025-01,1979,172,9,haute,,
 sncf_conduite,2025-01,1980,172,10,haute,,
+sncf_autres,2025-01,1964.5,167,0,haute,,
+sncf_autres,2025-01,1966,168,0,haute,,
+sncf_autres,2025-01,1968,169,2,haute,,
+sncf_autres,2025-01,1969,170,3,haute,,
+sncf_autres,2025-01,1970,170,4,haute,,
+sncf_autres,2025-01,1971,171,6,haute,,
+sncf_autres,2025-01,1973,172,8,haute,,
+sncf_autres,2025-01,1974,172,9,haute,,
+sncf_autres,2025-01,1975,172,10,haute,,
+sncf_avant_55,2025-01,1970,170,0,haute,55,,55
+sncf_avant_55,2025-01,1973,171,0,haute,55,,55
+sncf_avant_55,2025-01,1976,172,0,haute,55,,55
 ratp,2025-01,1959.5,167,0,haute,,
 ratp,2025-01,1961,168,0,haute,,
 ratp,2025-01,1963,169,0,haute,,
 ratp,2025-01,1964,170,0,haute,,
 ratp,2025-01,1966,171,0,haute,,
 ratp,2025-01,1968,172,0,haute,,
-ratp_avant_60,2025-01,1965,170,0,haute,60,
-ratp_avant_60,2025-01,1968,171,0,haute,60,
-ratp_avant_60,2025-01,1971,172,0,haute,60,
+ratp_avant_60,2025-01,1965,170,0,haute,60,,60
+ratp_avant_60,2025-01,1968,171,0,haute,60,,60
+ratp_avant_60,2025-01,1971,172,0,haute,60,,60
 ieg_actif_5,2025-01,1964,170,0,haute,,
 ieg_actif_5,2025-01,1967,171,0,haute,,
 ieg_actif_5,2025-01,1969,172,0,haute,,
@@ -417,6 +446,30 @@ ieg_calendrier_a_60,2017-01,1955.5,163,0,haute,60,
 ieg_calendrier_a_60,2017-01,1956.5,164,0,haute,60,
 ieg_calendrier_a_60,2017-01,1957.5,165,0,haute,60,
 ieg_calendrier_a_60,2017-01,1958.5,166,0,haute,60,
+ratp_calendrier_a_60,2017-01,1950.5,155,0,haute,60,
+ratp_calendrier_a_60,2017-01,1951,156,0,haute,60,
+ratp_calendrier_a_60,2017-01,1951.5,157,0,haute,60,
+ratp_calendrier_a_60,2017-01,1952,158,0,haute,60,
+ratp_calendrier_a_60,2017-01,1952.5,159,0,haute,60,
+ratp_calendrier_a_60,2017-01,1952.917,160,0,haute,60,
+ratp_calendrier_a_60,2017-01,1953.5,161,0,haute,60,
+ratp_calendrier_a_60,2017-01,1954.5,162,0,haute,60,
+ratp_calendrier_a_60,2017-01,1955.5,163,0,haute,60,
+ratp_calendrier_a_60,2017-01,1956.5,164,0,haute,60,
+ratp_calendrier_a_60,2017-01,1957.5,165,0,haute,60,
+ratp_calendrier_a_60,2017-01,1958.5,166,0,haute,60,
+sncf_calendrier_a_55,2017-01,1955.5,155,0,haute,55,
+sncf_calendrier_a_55,2017-01,1956,156,0,haute,55,
+sncf_calendrier_a_55,2017-01,1956.5,157,0,haute,55,
+sncf_calendrier_a_55,2017-01,1957,158,0,haute,55,
+sncf_calendrier_a_55,2017-01,1957.5,159,0,haute,55,
+sncf_calendrier_a_55,2017-01,1957.917,160,0,haute,55,
+sncf_calendrier_a_55,2017-01,1958.5,161,0,haute,55,
+sncf_calendrier_a_55,2017-01,1959.5,162,0,haute,55,
+sncf_calendrier_a_55,2017-01,1960.5,163,0,haute,55,
+sncf_calendrier_a_55,2017-01,1961.5,164,0,haute,55,
+sncf_calendrier_a_55,2017-01,1962.5,165,0,haute,55,
+sncf_calendrier_a_55,2017-01,1963.5,166,0,haute,55,
 crpcen_2023,2025-01,1959.5,167,0,haute,,
 crpcen_2023,2025-01,1961,168,0,haute,,
 crpcen_2023,2025-01,1963,169,0,haute,,

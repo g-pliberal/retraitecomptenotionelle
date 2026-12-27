@@ -70,7 +70,7 @@ def test_chaque_droit_contrefactuel_est_une_pile_de_couches_qui_tiennent():
 
 
 @pytest.mark.parametrize("couche, reforme, nombre", [
-    ("sans_la_reforme_de_2023", "reforme_2023", 20),
+    ("sans_la_reforme_de_2023", "reforme_2023", 21),
     ("sans_la_suspension_de_2026", "lfss_2026_suspension", 12),
 ])
 def test_chaque_fiche_qui_declare_la_reforme_est_gardee_ou_declaree_hors_de_la_couche(

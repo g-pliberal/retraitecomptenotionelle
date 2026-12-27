@@ -70,6 +70,11 @@ versions:
       les décrets de 2008 ne fixent la durée qu'à qui réunit les conditions à compter du
       1er juillet 2008
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 2 novembre 2026, dans les tableaux par génération de la CPRPSNCF, qui donnent la durée
+    sans pension chiffrée ; le 27 décembre 2026, sur les pages publiques de la CPRPF et de la
+    CRP RATP, dans les documents du Conseil d'orientation des retraites de 2007 à 2024 et dans
+    le rapport de la Cour des comptes de 2019, où aucun agent n'a sa durée et sa pension
 - id: calendrier_de_2008
   statut: lue
   textes:
@@ -151,6 +156,8 @@ versions:
       né en mars ; l'agent qui part plus tard doit celle « en vigueur lorsque les agents
       atteignent l'âge de cinquante-cinq ans [soixante ans] »
   exemples: aucun trouvé
+  exemples_cherches: >-
+    les 2 novembre et 27 décembre 2026, aux mêmes endroits que pour la durée d'avant 2008
 - id: table_de_2014
   statut: lue
   textes:
@@ -276,6 +283,9 @@ versions:
         sncf: {1964.5: 167, 1966: 168, 1969: 169, 1972: 170, 1975: 171, 1978: 172}
         ratp: {1959.5: 167, 1961: 168, 1964: 169, 1967: 170, 1970: 171, 1973: 172}
       ages_de_lecture: {sncf: 55, ratp: 60}
+      tables:
+        sncf: {emploi: [sncf_2014], autres: [sncf_2014]}
+        ratp: {emploi: [ratp_2014], autres: [ratp_2014]}
       pourcentage_maximum: 0.75
     droit: >-
       « A compter du 1er juillet 2019, elle est fixée à : 167 trimestres pour les agents nés
@@ -299,6 +309,8 @@ versions:
       conduite né de novembre 1968 à 1969, 168 pour 1970 et 1971, 169 pour 1972, quand la
       table en donne 168 à 170 à leur propre génération
   exemples: aucun trouvé
+  exemples_cherches: >-
+    les 2 novembre et 27 décembre 2026, aux mêmes endroits que pour la durée d'avant 2008
 - id: tables_de_2023
   statut: lue
   textes:
@@ -370,6 +382,9 @@ versions:
         sncf_autres_agents: {1968: 2, 1969: 3, 1970: 4, 1971: 6, 1973: 8, 1974: 9, 1975: 10}
       ages_de_lecture: {sncf: 55, ratp: 60}
       duree_avant_l_age_de_lecture: {2025: 170, 2028: 171, 2031: 172}
+      tables:
+        sncf: {emploi: [sncf_conduite], autres: [sncf_autres], sans_age: [sncf_avant_55]}
+        ratp: {emploi: [ratp_avant_60, ratp], autres: [ratp_avant_60, ratp]}
       pourcentage_maximum: 0.75
     droit: >-
       « 1° Pour les agents relevant du 2° du I de l'article 1, à compter du 1er janvier
@@ -401,6 +416,8 @@ versions:
       1973 à 1975, 171 pour 1976 et 1977, 172 ensuite ; 172 pour l'agent du cas général né à
       compter de 1973
   exemples: aucun trouvé
+  exemples_cherches: >-
+    les 2 novembre et 27 décembre 2026, aux mêmes endroits que pour la durée d'avant 2008
 approximations:
 - version: [tables_de_2023]
   regime: sncf
@@ -411,23 +428,21 @@ approximations:
   effet: non mesuré
 - version: [calendrier_de_2008, table_de_2014, tables_de_2023]
   ecart: >-
-    l'agent est présumé agent de conduite de la SNCF ou roulant de la RATP : la table des
-    autres agents de la SNCF de 2023 et ce que le II de l'article 35 leur retranche ne sont
-    pas transcrits, et la durée que doivent les agents qui partent après cinquante-cinq ans
-    (SNCF) ou soixante ans (RATP), lue quand ils atteignent cet âge, n'est pas servie ; la
-    table qui porte, à la RATP depuis 2025, la durée par année de qui part avant soixante
-    ans (`ratp_avant_60`), lue à sa propre génération par qui ouvrirait son droit à cet âge
-    ou après, lui demanderait un trimestre de moins que l'article 51 s'il est né de 1966 à
-    1970 : le roulant, que le modèle sert, ouvre le sien avant cinquante-cinq ans
-  effet: non mesuré
+    le formulaire ne demande pas l'emploi : le modèle suppose l'agent à la conduite des trains
+    ou au tableau B de la RATP toutes ses années d'entreprise, et ne lit la durée des autres
+    agents qu'à celui qui n'a pas les années de services de cet emploi
+  effet: >-
+    deux trimestres de moins à l'agent de la SNCF né en 1970 qui n'a jamais conduit, 168 au
+    lieu de 170
 effet: >-
   Les deux fiches lisaient la table commune, suspension de 2026 comprise. Elles
   lisent désormais la leur (`duree_requise_table`, dans `legislation/duree_requise_regimes_speciaux.csv`),
   sur les périodes de 2025 et après ; en deçà de la première génération de la table,
   la table commune reste le repli. L'agent de conduite né en 1975 doit 170 trimestres
-  et non 172 ; celui né en 1980 compte sa décote par la durée sur 162. La table
-  des agents SÉDENTAIRES de la SNCF (1° du I de l'article 35) n'est pas transcrite
-  : aucune fiche ne les modélise. Depuis le 2 novembre 2026, l'agent qui réunit les
+  et non 172 ; celui né en 1980 compte sa décote par la durée sur 162. Depuis le
+  27 décembre 2026, l'agent qui part sans les années de services de son emploi lit la
+  durée des autres agents : à la SNCF, né en 1970, 170 trimestres et non 168 (1° du I
+  bis de l'article 35). Depuis le 2 novembre 2026, l'agent qui réunit les
   conditions avant cinquante-cinq ans (SNCF) ou soixante ans (RATP) de juillet 2019 à 2024
   lit la table de 2014 à la génération qui atteint cet âge ce mois-là (`age_de_lecture`),
   et le roulant de la RATP qui les réunit depuis 2025 doit la durée par année de l'article
@@ -531,6 +546,11 @@ historique:
   2026-12-27 — le second semestre de 2008 n'est plus approché : l'agent qui réunit alors les
   conditions doit 151 trimestres, ainsi l'agent de conduite né en août 1958, parti à cinquante
   ans.
+- >-
+  2026-12-27 — la durée de l'agent qui n'a pas les années de services de son emploi (action
+  193) : la table des autres agents de la SNCF (`sncf_autres`), le calendrier de 2008 lu au
+  mois des cinquante-cinq ans (SNCF) ou des soixante ans (RATP), et la durée par année de
+  l'article 12-1 à la mère d'un enfant invalide (`sncf_avant_55`).
 reformes:
 - regimes_speciaux_2008
 - touraine_2014
@@ -538,33 +558,36 @@ reformes:
 - lfss_2026_suspension
 code:
   moteur: >-
-    La période de 2025 et après nomme ses tables (`duree_requise_table`), essayées dans
-    l'ordre avant la table commune : `sncf_conduite` puis `sncf_2014` à la SNCF,
-    `ratp_avant_60`, `ratp` puis `ratp_2014` à la RATP, dans
-    `legislation/duree_requise_regimes_speciaux.csv`. Chacune se lit à la génération, pour
-    qui réunit les conditions à compter de sa date (`depuis`), au mois que
-    `mois_ouverture_des_droits` dit (`duree_propre`) ; les tables de 2014 et
-    `ratp_avant_60`, à qui les réunit avant cinquante-cinq ans (SNCF) ou soixante ans
-    (RATP), à la génération qui atteint cet âge ce mois-là (`age_de_lecture`,
-    `DureesRequisesRegimes.ligne`) ; la suspension, qui n'abaisse que la table commune, n'y
-    entre pas. La table de la SNCF
-    porte aussi les trimestres que le II de l'article 35 retranche à la durée pour
-    compter la décote par la durée (`retranche_decote`). Avant juillet 2019, le calendrier
-    de 2008 (`duree_requise_calendrier`), lu au même mois.
+    Chaque version nomme les tables de `legislation/duree_requise_regimes_speciaux.csv` que lit
+    le droit qui s'ouvre (`tables`) : celles de l'emploi, celles des autres agents, et, à la
+    SNCF, celle de qui n'a pas de condition d'âge (`sncf_ratp.dureePropre`) ; à défaut, celles
+    de la période (`duree_requise_table`), dans l'ordre, puis le calendrier de 2008
+    (`duree_requise_calendrier`) et la table commune, où seule la suspension de 2026 entre.
+    Chacune se lit à la génération, pour qui réunit les conditions à compter de sa date
+    (`depuis`), au mois que `moisOuvertureDesDroits` dit ; les tables de 2014 et la durée par
+    année, à la génération qui atteint cinquante-cinq ans (SNCF) ou soixante ans (RATP) ce
+    mois-là (`age_de_lecture`), la seconde à qui les réunit avant cet âge (`ouverture_avant`).
+    `sncf_calendrier_a_55` et `ratp_calendrier_a_60` donnent le calendrier de 2008 au mois de
+    cet âge à qui ouvre son droit plus tard. Les tables de la SNCF portent aussi les
+    trimestres que le II de l'article 35 retranche à la durée pour compter la décote
+    (`retranche_decote`).
   javascript: >-
     moteur/js/droit/ouvrir.js : dureeRequise, dureePropre, moisOuvertureDesDroits ;
-    moteur/js/droit/liquider.js : retrancheDecote ; moteur/js/regimes.js :
-    DureesRequisesRegimes, DureesRequisesRegimes.ligne
+    moteur/js/droit/sncf_ratp.js : dureePropre ; moteur/js/droit/liquider.js :
+    retrancheDecote ; moteur/js/regimes.js : DureesRequisesRegimes, DureesRequisesRegimes.ligne
   parametres: >-
     contenu.parametres de chaque version : trimestres, pourcentage_maximum, calendrier,
-    tables_par_generation, ages_de_lecture, retranche_decote, duree_avant_l_age_de_lecture ;
+    tables_par_generation, ages_de_lecture, retranche_decote, duree_avant_l_age_de_lecture,
+    tables ;
     regimes/ratp.yaml, regimes/sncf.yaml : duree_requise_table, duree_requise_calendrier,
     duree_requise_trimestres, taux_plein ; legislation/duree_requise_regimes_speciaux.csv :
-    ratp, ratp_2014, ratp_avant_60, sncf_conduite, sncf_2014, depuis, generation,
-    trimestres, retranche_decote, age_de_lecture ;
+    ratp, ratp_2014, ratp_avant_60, ratp_calendrier_a_60, sncf_conduite, sncf_autres, sncf_2014,
+    sncf_avant_55, sncf_calendrier_a_55, depuis, generation, trimestres, retranche_decote,
+    age_de_lecture, ouverture_avant ;
     legislation/duree_requise_calendriers.csv : regimes_speciaux_2008
   tests:
   - tests/test_sncf_ratp.py
+  - tests/test_ouverture_du_droit_sncf_ratp.py
   - >-
     tests/temoins/simulations.json, que le portage rejoue (tests/js/moteur.test.js) :
     statut_agent_sncf, enfants_sncf_trois_enfants et

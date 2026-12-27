@@ -43,6 +43,7 @@ import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
 import * as primes from "./primes.js";
 import * as retrep from "./retrep.js";
+import * as sncfRatp from "./sncf_ratp.js";
 import { primesSoumises } from "../primes.js";
 import * as ouvrir from "./ouvrir.js";
 import { TRIMESTRES_DECOTE_MILITAIRE } from "./ouvrir.js";
@@ -2214,7 +2215,8 @@ const FICHE_DU_MINIMUM_DE_PENSION = "minimum_pension_sncf";
  * l'âge de l'article 1er, et vingt-cinq ou vingt-sept ans de services,
  * abaissés pour qui a atteint vingt-cinq ans de 2017 à 2021 ; depuis 2017, au
  * taux plein, sauf chez l'agent qui avait avant cette date l'âge de
- * liquidation de 2008. Voir `minimum_de_pension_ouvert` du Python.
+ * liquidation de 2008. Le parent d'un enfant invalide l'a alors à tout âge et
+ * sans taux plein, avec les mêmes services.
  */
 export function minimumDePensionOuvert(moteur, periode, carriere, assurance, requis,
   ageLiquidation, ageAnnulation, sansDecote) {
@@ -2235,8 +2237,14 @@ export function minimumDePensionOuvert(moteur, periode, carriere, assurance, req
       }
     }
   }
-  const ageOuverture = ouvrir.ageOuverture(moteur, periode, carriere, true, false);
-  if (servies * MOIS_PAR_AN + 1e-6 < requisMois || ageLiquidation + 1e-9 < ageOuverture) {
+  if (servies * MOIS_PAR_AN + 1e-6 < requisMois) {
+    return false;
+  }
+  if (regle.enfant_invalide_a_tout_age
+      && sncfRatp.parentDUnEnfantInvalide(moteur, periode, carriere)) {
+    return true;
+  }
+  if (ageLiquidation + 1e-9 < ouvrir.ageMinimum(moteur, periode, carriere)) {
     return false;
   }
   if (!regle.taux_plein) {

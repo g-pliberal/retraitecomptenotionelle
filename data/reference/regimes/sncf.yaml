@@ -54,8 +54,9 @@ liquidation:
     avantages_non_contributifs: [enfants_sncf, categorie_active, majoration_enfants, reversion,
                                  minimum_pension_sncf]
     notes: >-
-      Ouverture à 50 ans pour les agents de conduite, 55 ans pour les autres
-      agents du cadre permanent. Aucune décote avant 2008 : un départ à
+      Ouverture à 50 ans pour les agents de conduite, 55 ans pour les
+      autres agents du cadre permanent (fiche
+      `age_ouverture_sncf_ratp`). Aucune décote avant 2008 : un départ à
       50 ans avec 150 trimestres donnait 75 % du dernier traitement.
       C'est le cas où l'écart à l'âge de référence atteint 15 ans.
   - du: 2008-07-01
@@ -130,7 +131,7 @@ liquidation:
     duree_requise_trimestres: 160
     duree_requise_par_generation: duree_requise_par_generation
     age_table: sncf_conduite_2011
-    duree_requise_table: [sncf_2014]
+    duree_requise_table: [sncf_2014, sncf_calendrier_a_55]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -154,7 +155,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     age_table: sncf_conduite_2011
-    duree_requise_table: [sncf_2014]
+    duree_requise_table: [sncf_2014, sncf_calendrier_a_55]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -175,7 +176,9 @@ liquidation:
       et huit mois pour 1968, cinquante et un ans pour 1969, et quatre
       mois pour 1970, et huit mois pour 1971, cinquante-deux ans à compter
       de 1972 ; cinquante-cinq à cinquante-sept ans, générations 1962 à
-      1967, pour les autres agents. La fiche le lit PAR GÉNÉRATION
+      1967, pour les autres agents. Le second vaut aussi pour qui ne conduit
+      plus et n'a pas les années de conduite que le premier demande (fiche
+      `age_ouverture_sncf_ratp`). L'un et l'autre se lisent PAR GÉNÉRATION
       (`age_table`) : chaque agent a l'âge de sa génération, quelle que
       soit l'année où il part, et non celui de la seule génération qui
       l'atteint l'année de la liquidation, comme le faisaient ses périodes
@@ -208,7 +211,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     age_table: sncf_conduite_2023
-    duree_requise_table: [sncf_conduite, sncf_2014]
+    duree_requise_table: [sncf_conduite, sncf_2014, sncf_calendrier_a_55]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -232,7 +235,8 @@ liquidation:
       (1976), et trois mois (1977), six mois (1978), neuf mois (1979),
       cinquante-quatre ans à compter de 1980 ; l'âge des autres agents de
       cinquante-sept à cinquante-neuf ans, générations 1968 à 1975. La
-      fiche le lit PAR GÉNÉRATION (`age_table`), pour tous les agents.
+      fiche `age_ouverture_sncf_ratp` les lit PAR GÉNÉRATION, l'un ou
+      l'autre selon les services de l'agent.
       L'ÂGE DE RÉFÉRENCE DE LA DÉCOTE NE MONTE PAS AVEC L'ÂGE D'OUVERTURE
       : le 1° du I de l'article 13, dans sa rédaction issue du même décret
       (LEGIARTI000048897107, puis LEGIARTI000054622824 depuis le décret n°
@@ -418,7 +422,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-27, regle: "26c240aa5c3e"}
+  relue: {le: 2026-12-27, regle: "e17865c72362"}
   ident: sncf
   rang: 250
   famille: special

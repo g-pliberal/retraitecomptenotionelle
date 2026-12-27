@@ -198,7 +198,7 @@ code:
     conditionDUnEmploi, servicesDesEmplois, fractionsDesEmplois ; moteur/js/carriere.js :
     anneesAuTitre, tranchesDeService ; moteur/js/chronologie.js : SERVICES_CLASSES_DES_IEG,
     invaliditeDeclaree ; moteur/js/saisie.js : SERVICES_CLASSES_MAXIMUM ;
-    moteur/js/pages.js : iegFormulaire, hypothesesDesIeg
+    moteur/js/pages.js : iegFormulaire, hypothesesDesRegimesSpeciaux
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime,
     services_classes, au_decompte_final, plafond_trimestres, condition, recrute_avant,

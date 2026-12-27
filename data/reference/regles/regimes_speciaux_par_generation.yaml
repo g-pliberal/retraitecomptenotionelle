@@ -222,7 +222,8 @@ code:
   moteur: >-
     Les âges d'ouverture et de référence se lisent à la génération, pour tous les agents,
     dans la table que la période nomme (`age_table`, `legislation/ages_regimes.csv`) :
-    `age_ouverture_commun` et `age_taux_plein`. La durée requise se lit au mois où
+    `age_ouverture_commun` et `age_taux_plein` ; à la SNCF et à la RATP, dans celle que le
+    droit de l'agent nomme (fiche `age_ouverture_sncf_ratp`). La durée requise se lit au mois où
     l'agent réunit les conditions (`mois_ouverture_des_droits`, `duree_propre`) : les
     tables de la période d'abord (`duree_requise_table`), chacune à compter de sa date
     (`depuis`), le 1er juillet 2019 pour celles de 2014, le 1er janvier 2025 pour celles

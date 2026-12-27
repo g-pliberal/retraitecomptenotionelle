@@ -176,10 +176,12 @@ def test_chaque_trimestre_de_surcote_a_le_taux_de_sa_date_dans_la_limite_du_decr
     ("agent_sncf", "sncf", 1952, 16), ("agent_banque_de_france", "banque_de_france", 1952, 3),
     # Partis en janvier 2019 : 150 requis, 158 à la CRPCEN, et la surcote ne part que de cent
     # soixante ; 162 requis à la Comédie-Française.
-    ("agent_sncf", "sncf", 1955, 4), ("agent_ratp", "ratp", 1955, 4),
-    ("personnel_opera", "opera_de_paris", 1955, 4),
+    ("agent_sncf", "sncf", 1955, 4), ("personnel_opera", "opera_de_paris", 1955, 4),
     ("clerc_de_notaire", "crpcen", 1955, 4),
     ("personnel_comedie_francaise", "comedie_francaise", 1955, 2),
+    # À la RATP, vingt-quatre ans de services ne font pas les vingt-cinq du tableau B : le droit ne
+    # s'ouvre qu'à soixante ans, en janvier 2015, à 162 trimestres.
+    ("agent_ratp", "ratp", 1955, 2),
     # La caisse des IEG les garde « si le début de la période de surcote intervient avant le
     # 1er janvier 2017 » (circulaire de la CNIEG n° 2024-04, § 2) : cent soixante trimestres à
     # la mi-2015, soixante ans en janvier 2016. Le suivant, 161 requis, a l'âge de la surcote,

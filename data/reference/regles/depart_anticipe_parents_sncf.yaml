@@ -1,0 +1,272 @@
+schema_version: 1
+id: depart_anticipe_parents_sncf
+intitule: >-
+  L'agente de la SNCF qui a quinze ans de services part sans condition d'âge si elle est mère de trois
+  enfants nés avant la fin de ses fonctions, ou d'un enfant de plus d'un an invalide à 80 %. Le décret
+  du 18 mars 2011 éteint le premier départ : les trois enfants et les quinze ans doivent être là avant
+  le 1er janvier 2017. Partie depuis cette date, la mère de trois enfants prend la durée requise et la
+  décote de l'année de ses cinquante-cinq ans, ou de l'âge des agents de conduite si elle l'est, sauf
+  si un autre droit s'est ouvert plus tôt pour elle.
+domaine: depart_anticipe
+regimes: [sncf]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- le sexe de l'assurée, qui présume l'interruption d'activité pour chaque enfant
+- la naissance de chaque enfant, déclarée ou présumée, et l'invalidité déclarée d'un enfant
+- >-
+  les mois de ses services à la SNCF, congés et service national compris, où se cherche celui qui lui
+  donne ses quinze ans, et le dernier, après lequel une naissance ne compte plus
+- l'âge que ses services lui ouvrent (`age_ouverture_sncf_ratp`)
+- la rédaction du décret n° 2008-639 en vigueur quand ses conditions sont réunies
+- la date d'effet de sa pension, avant ou depuis 2017, pour la mère de trois enfants
+ecrit:
+- >-
+  l'âge d'ouverture du droit à pension, le mois où ses conditions sont réunies et l'âge qu'elle aurait
+  sans cette dispense, d'où partent la durée requise (`duree_requise_sncf_ratp`) et l'âge de référence
+  de la décote (`age_reference_decote_sncf_ratp`)
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le moteur
+# (droit/sncf_ratp.js) lit : `beneficiaire`, `mere` seule connue ; `duree_minimale_de_services`, en
+# années, et `service_national`, s'il y compte ; `interruption`, les `mois` que la mère doit avoir
+# interrompus pour chaque enfant, comptés au plus tôt depuis tant de `semaines_avant_la_naissance` ;
+# `enfants_sans_age`, le nombre qui dispense de toute condition d'âge ; `enfant_invalide_sans_age`, si
+# un enfant invalide en dispense aussi ; `acquis_avant`, la date avant laquelle les conditions des
+# trois enfants doivent être réunies ; `annee_retenue`, l'âge dont l'année donne sa durée et sa décote
+# à la mère de trois enfants dont la pension part depuis `pensions_depuis` ; et `conge_parental`, les
+# années de congé que le régime compte pour chaque enfant né avant ce jour, `annees_avant`, ou depuis,
+# `annees`.
+versions:
+- id: reglement_d_avant_2008
+  statut: supposee
+  hypothese: >-
+    le règlement de retraites de la SNCF d'avant le 1er juillet 2008, que les index du dépôt ne portent
+    pas, n'est pas lu : la fiche suit ce que le Conseil d'orientation des retraites en écrit à la veille
+    de la réforme, « Sans condition d'âge : si au moins 3 enfants ou au moins 1 enfant invalide »
+    (28 mars 2007, document n° 2, annexe 2, qui en fait un droit des femmes), et lui prête les quinze ans
+    de services et les congés du décret de 2008 ; le service national n'y entre pas, pas plus que dans les
+    quinze ans que le modèle demande alors à toute pension de la SNCF (`age_ouverture_sncf_ratp`)
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000019108259, article: "décret n° 2008-639, article 3, II, qui garde ce départ", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "sont admis au bénéfice immédiat d'une pension proportionnelle"}
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+      conge_parental: {nes_avant: "2008-07-01", annees_avant: 1, annees: 3}
+    droit: aucune condition d'âge pour trois enfants ou un enfant invalide
+    conditions: >-
+      quinze ans de services, sans lesquels la SNCF ne servait alors aucune pension
+      (`age_ouverture_sncf_ratp`) ; rien n'est dit d'une interruption d'activité
+    beneficiaire: la mère, seule nommée par l'annexe du Conseil d'orientation des retraites
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les pages de la CPRPF, dans les documents du Conseil d'orientation des
+    retraites de 2007, 2009, 2016 et 2024 et dans le rapport de la Cour des comptes de 2019
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019108259, article: "décret n° 2008-639, article 3, II", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Les agents ayant au moins trois enfants vivants ou décédés par faits de guerre"}
+  - {id: LEGIARTI000019108298, article: "même décret, article 7, V", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "La durée ainsi prise en compte est limitée à un an par enfant pour les enfants nés ou adoptés avant le 1er juillet 2008 et à trois ans par enfant"}
+  nee_de: LEGIARTI000019108259
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2011-03-21]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      service_national: true
+      interruption: {semaines_avant_la_naissance: 4, mois: 2}
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+      conge_parental: {nes_avant: "2008-07-01", annees_avant: 1, annees: 3}
+    droit: >-
+      « Les agents ayant au moins trois enfants vivants ou décédés par faits de guerre ou un enfant
+      vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 % et comptant au
+      moins quinze années de services effectifs, qui cessent leurs fonctions volontairement, sont admis
+      au bénéfice immédiat d'une pension proportionnelle à condition qu'ils aient, pour chaque enfant,
+      interrompu leur activité » (article 3, II)
+    conditions: >-
+      l'interruption, « d'une durée continue au moins égale à deux mois », tombe entre « le premier jour
+      de la quatrième semaine précédant la naissance ou l'adoption et le dernier jour de la seizième »
+      qui la suit ; les quinze ans comptent le service national, les congés et, dans la limite de trois
+      ans par enfant, d'un seul pour l'enfant né avant juillet 2008, le congé parental (article 7, II et
+      V) ; « Les conditions d'interruption ou de réduction d'activité au moins égale à 2 mois
+      s'appliquent pour les enfants nés pendant l'activité professionnelle » (CPRPF, « Enfants et
+      retraite »)
+    beneficiaire: >-
+      le parent qui a interrompu son activité : la mère, à qui son congé de maternité le donne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits que pour le règlement d'avant 2008
+- id: reforme_de_2011
+  statut: lue
+  textes:
+  - {id: LEGIARTI000023733100, article: "décret n° 2008-639, article 3, II, rédaction du décret n° 2011-291", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "ayant un enfant vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 %"}
+  - {id: LEGIARTI000032935184, article: "même article", en_vigueur: 2016-07-24, citation: "ayant un enfant vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 %"}
+  - {id: LEGIARTI000041417176, article: "même article", en_vigueur: 2020-01-01, citation: "ayant un enfant vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 %"}
+  - {id: LEGIARTI000045021364, article: "même article", en_vigueur: 2022-01-02, citation: "ayant un enfant vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 %"}
+  - {id: LEGIARTI000048897100, article: "même article", en_vigueur: 2024-01-07, citation: "ayant un enfant vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 %"}
+  - {id: JORFARTI000023728762, article: "décret n° 2011-291, article 14, qui crée l'article 37-1 du décret n° 2008-639", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "Les agents ayant accompli quinze années de services effectifs avant le 1er janvier 2017 et parents à cette date de trois enfants vivants"}
+  - {id: LEGIARTI000029165223, article: "décret n° 2008-639, article 37-1, III", en_vigueur: 2017-01-01, citation: "l'année prise en compte est celle au cours de laquelle ils atteignent l'âge de cinquante-cinq ans ou, le cas échéant, l'âge prévu au 1° du I de l'article 1er"}
+  - {id: LEGIARTI000048240186, article: "même article, III", en_vigueur: 2023-10-22, publie_le: 2023-10-21, citation: "l'année prise en compte est celle au cours de laquelle ils atteignent l'âge de cinquante-cinq ans ou, le cas échéant, l'âge prévu au 1° du I de l'article 1er"}
+  - {id: LEGIARTI000048896987, article: "même article, III", en_vigueur: 2024-01-07, citation: "l'année prise en compte est celle au cours de laquelle ils atteignent l'âge de cinquante-cinq ans ou, le cas échéant, l'âge prévu au 1° du I de l'article 1er"}
+  - {id: LEGIARTI000054622844, article: "même décret, article 7, II, 1° et V", en_vigueur: 2026-08-07, citation: "La durée ainsi prise en compte est limitée à un an par enfant pour les enfants nés ou adoptés avant le 1er juillet 2008 et à trois ans par enfant pour les enfants nés ou adoptés à compter de cette date"}
+  - {id: JORFARTI000023728783, article: "décret n° 2011-291, article 18, I", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "sont applicables aux pensions prenant effet à compter du 1er janvier 2017"}
+  nee_de: LEGIARTI000023733100
+  bornes:
+    liquidation.date_effet: [2011-03-21, null]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      service_national: true
+      interruption: {semaines_avant_la_naissance: 4, mois: 2}
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+      acquis_avant: "2017-01-01"
+      annee_retenue: {pensions_depuis: "2017-01-01", age: 55}
+      conge_parental: {nes_avant: "2008-07-01", annees_avant: 1, annees: 3}
+    droit: >-
+      « Les agents ayant accompli quinze années de services effectifs avant le 1er janvier 2017 et parents
+      à cette date de trois enfants vivants, ou décédés par faits de guerre, conservent la possibilité de
+      liquider leur pension par anticipation » (article 37-1, III, 1°) ; le parent d'un enfant invalide
+      garde son départ, sans date (article 3, II)
+    conditions: >-
+      l'interruption ou la réduction d'activité de deux mois, prise jusqu'au « trente-sixième mois » de
+      l'enfant depuis 2011 ; « A compter du 1er janvier 2017, pour l'application de l'article 12-1 et des
+      I et II de l'article 35 du présent décret aux agents mentionnés au 1° du présent III, l'année prise
+      en compte est celle au cours de laquelle ils atteignent l'âge de cinquante-cinq ans ou, le cas
+      échéant, l'âge prévu au 1° du I de l'article 1er » (article 37-1, III, 2°), « votre pension
+      anticipée sera calculée dans des conditions moins avantageuses que si vous l'aviez demandée en
+      2016 » (CPRPF) ; « l'âge de référence est celui qui résulterait » de l'âge minimum sans cette
+      dispense (article 13, I) ; une pension d'avant 2017 garde celle de son droit
+    beneficiaire: le parent qui a interrompu ou réduit son activité pour chaque enfant
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits que pour le règlement d'avant 2008
+approximations:
+- version: [reglement_d_avant_2008, reforme_de_2008, reforme_de_2011]
+  ecart: >-
+    le modèle ne sert ces départs qu'à la mère, qu'il présume avoir pris deux mois de congé pour chaque
+    enfant né pendant qu'elle travaillait. Le père y a droit aussi depuis juillet 2008 s'il a interrompu
+    son activité, ou travaillé à temps partiel depuis 2011 : la saisie ne le dit pas, la page l'écrit
+  effet: non mesuré ; ces pères partent trop tard au modèle
+- version: [reglement_d_avant_2008, reforme_de_2008, reforme_de_2011]
+  ecart: >-
+    les enfants recueillis, ceux du conjoint et ceux qui sont morts avant le départ ne sont pas
+    distingués : l'enfant déclaré est réputé celui de l'agente, et vivant ; l'invalidité d'un enfant est
+    réputée égale ou supérieure à 80 %
+  effet: non mesuré
+- version: [reforme_de_2011]
+  ecart: >-
+    la caisse regarde aussi, pour l'année qu'elle retient, la carrière longue de l'agente et son
+    handicap, que le modèle ne regarde pas
+  effet: non mesuré
+- version: [reforme_de_2008, reforme_de_2011]
+  ecart: >-
+    la mère d'un enfant invalide qui part après l'âge de son emploi doit la durée et la décote du mois
+    où son enfant lui ouvrait un droit, le plus ancien : c'est ce qu'écrit l'article 35, I, « pour les
+    personnes remplissant les conditions définies aux articles 1er à 5 », mais la caisse n'en dit rien
+  effet: non mesuré
+- version: [reforme_de_2011]
+  ecart: >-
+    la décote par la durée de la mère d'un enfant invalide dont le droit s'ouvre depuis 2025 se compte
+    sur la durée de sa génération, moins ce que le II de l'article 35 en retranche : 162 trimestres à la
+    conductrice née en 1985. Le dernier alinéa du II de l'article 3 lit cette durée « à la date à
+    laquelle le droit à pension est ouvert » : 170 trimestres si le sien s'ouvre en 2026, et 160 si les
+    mêmes dix s'en retranchent. La caisse ne dit pas laquelle elle suit
+  effet: au plus deux trimestres de décote, 2,5 % de la pension
+presomptions:
+  interruption_d_activite_par_la_mere: >-
+    la condition d'interruption, puis de réduction d'activité pour chaque enfant, depuis le 1er
+    juillet 2008
+  naissance_des_enfants: >-
+    la naissance de chaque enfant dont la date n'est pas déclarée, qui date le dernier des trois et
+    se compare à la fin des services
+effet: >-
+  Le modèle ouvrait le droit de ces mères à l'âge des agents de conduite, de cinquante à cinquante-quatre
+  ans. L'agente née en janvier 1970, conductrice depuis janvier 1995 et mère de trois enfants nés de 1997
+  à 2002, part désormais dès janvier 2010, à quarante ans, et non à cinquante et un ans et quatre mois.
+  Au salaire moyen, partie en janvier 2015, elle touche de la SNCF 13 996 € par an, sans décote ; partie
+  en janvier 2020, 13 534 €, avec la durée et la décote de l'année où elle a cinquante et un ans et
+  quatre mois. La mère d'un enfant invalide née en janvier 1980, conductrice depuis janvier 2008, part
+  dès janvier 2023, à quarante-trois ans, et non à cinquante-deux.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  lectures_divergentes:
+  - >-
+    La Cour de cassation (2e chambre civile, 19 décembre 2019, n° 18-16.974, publié) juge contraire à
+    l'article 157 du traité sur le fonctionnement de l'Union européenne la condition d'interruption
+    d'activité du départ des parents de trois enfants de la SNCF, et rejette le pourvoi de la caisse
+    contre l'arrêt qui l'ouvrait à un père. Le Conseil d'État valide la même condition pour les
+    fonctionnaires (Assemblée, 27 mars 2015, n° 372426), le décret n'a pas changé, et la caisse demande
+    toujours l'interruption sur sa page « Enfants et retraite » : le modèle suit le décret, et la page
+    du père le renvoie à la caisse.
+  a_relire:
+  - >-
+    Le règlement de retraites de la SNCF d'avant juillet 2008 : les bénéficiaires de ce départ, ses
+    quinze ans de services et ses congés.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2008-639 du 30 juin 2008, articles 3, 7, 13, 35 et 37-1, toutes leurs rédactions,
+      confrontées par script dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      décret n° 2011-291 du 18 mars 2011, articles 14 et 18 : le départ des parents de trois enfants
+      gardé à qui a réuni ses conditions avant 2017, et l'année retenue depuis
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, séance du 28 mars 2007, document n° 2, « Les droits
+      familiaux et conjugaux », annexe 2
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-758.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CPRPF, page « Enfants et retraite » du salarié au statut : les deux départs anticipés, les quinze
+      ans de services et ce qui y compte, l'interruption demandée pour chaque enfant
+    url: https://www.cprpf.fr/actifs/preparer-ma-retraite/preparer-ma-retraite-rs/mes-enfants-et-ma-retraite/
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Cour de cassation, 2e chambre civile, 19 décembre 2019, n° 18-16.974, lu en résumé
+    url: https://juricaf.org/arret/FRANCE-COURDECASSATION-20191219-1816974
+    date: 2026-12-27
+historique:
+- >-
+  2026-12-27 — écrite (action 193) : le modèle ne servait ces départs à aucun agent de la SNCF.
+reformes:
+- regimes_speciaux_2008
+- speciaux_bornes_2017
+code:
+  moteur: >-
+    Le module `regimes_speciaux`, que les industries électriques et gazières partagent, cherche dans
+    chaque rédaction le mois où les trois enfants et les quinze ans sont là, ou celui où l'enfant
+    invalide a un an, et retient le droit le plus précoce. Le droit « sans condition d'âge » a une
+    lecture à part : la durée requise et la décote de la mère de trois enfants se lisent à l'année que
+    le règlement retient, l'âge de référence partant de l'âge qu'elle aurait sans cette dispense ; à la
+    mère d'un enfant invalide, dont le droit s'ouvre depuis 2025 avant cinquante-cinq ans, la durée de
+    l'année (article 12-1) et, pour compter la décote, celle de sa génération (article 35, II).
+  javascript: >-
+    moteur/js/droit/regimes_speciaux.js : enfantsRetenus, naissancesRetenues, joursDesNaissances,
+    moisDeLInterruption, droitsSansAge, lectureSansAge, premiereOuverture ;
+    moteur/js/droit/sncf_ratp.js : ouvertureDuDroit, dureePropre, anneesDeConge ;
+    moteur/js/droit/ouvrir.js : agenteSansAge, moisOuvertureDesDroits, ageMinimum,
+    pereDUnRegimeSpecial ; moteur/js/droit/liquider.js : borneDeLaDuree, minimumDePensionOuvert ;
+    moteur/js/carriere.js : naissancesDesEnfants, enfantInvalideParmi ;
+    moteur/js/pages.js : hypothesesDesRegimesSpeciaux
+  parametres: >-
+    contenu.parametres de chaque version : beneficiaire, duree_minimale_de_services, service_national,
+    interruption, enfants_sans_age, enfant_invalide_sans_age, acquis_avant, annee_retenue,
+    conge_parental
+  tests: [tests/test_ouverture_du_droit_sncf_ratp.py]

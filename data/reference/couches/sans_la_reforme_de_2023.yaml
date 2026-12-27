@@ -35,6 +35,10 @@ operations:
   motif: >-
     le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
 - operation: garder
+  vise: age_ouverture_sncf_ratp
+  motif: >-
+    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; ses âges sont ceux des périodes des deux régimes, que le droit contrefactuel ne changeait pas non plus
+- operation: garder
   vise: age_reference_decote_ieg
   motif: >-
     le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions

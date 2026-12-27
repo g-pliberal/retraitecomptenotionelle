@@ -475,22 +475,24 @@ reformes:
 - reforme_2023
 code:
   moteur: >-
-    Le module `ieg` coupe l'ouverture du droit aux dates des deux fiches, celle des services et
+    Le moteur coupe l'ouverture du droit aux dates des deux fiches, celle des services et
     celle-ci, et cherche dans chaque rédaction le droit le plus précoce : l'âge des sédentaires,
     celui de chaque abaissement des services classés, et, pour la mère de quinze ans de services, les
     mêmes âges moins ce que ses enfants lui gagnent, ou aucun âge. Le droit « sans condition d'âge »
     a une lecture à part : la durée requise et la décote de la mère de trois enfants se lisent à
     l'année que le règlement retient, l'âge de référence partant de l'âge qu'elle aurait sans cette
-    dispense. La page dit au père que son droit s'ouvre peut-être plus tôt.
+    dispense. Le module `regimes_speciaux` porte ce que ces départs ont de commun avec ceux de la SNCF
+    et de la RATP, et `ieg` ce qui est propre à ce statut. La page dit au père que son droit s'ouvre
+    peut-être plus tôt.
   javascript: >-
-    moteur/js/droit/ieg.js : ouvertureDuDroit, redactions, naissancesRetenues, joursDesNaissances,
-    moisDeLInterruption, anneesDesEnfants, anneesDesEnfantsNesAvant, rangAvecSesEnfants,
-    enfantsRetenus, droitDuParent, droitAUnAge, droitsSansAge, auxServicesDuDroit, premierDroit,
-    lectureSansAge ;
-    moteur/js/droit/ouvrir.js : electricienneSansAge, moisOuvertureDesDroits, ageMinimum ;
-    moteur/js/droit/liquider.js : borneDeLaDuree ; moteur/js/droit/coordonner.js : droitAPension ;
-    moteur/js/carriere.js : naissancesDesEnfants, enfantInvalideParmi ; moteur/js/pages.js :
-    pereDesIeg
+    moteur/js/droit/ieg.js : ouvertureDuDroit, anneesDesEnfants, anneesDesEnfantsNesAvant,
+    droitDuParent, droitAUnAge ; moteur/js/droit/regimes_speciaux.js : premiereOuverture, redactions,
+    naissancesRetenues, joursDesNaissances, moisDeLInterruption, rangAvecSesEnfants, enfantsRetenus,
+    droitsSansAge, auxServicesDuDroit, premierDroit, lectureSansAge ;
+    moteur/js/droit/ouvrir.js : agenteSansAge, moisOuvertureDesDroits, ageMinimum,
+    pereDUnRegimeSpecial ; moteur/js/droit/liquider.js : borneDeLaDuree ;
+    moteur/js/droit/coordonner.js : droitAPension ; moteur/js/carriere.js : naissancesDesEnfants,
+    enfantInvalideParmi ; moteur/js/pages.js : hypothesesDesRegimesSpeciaux
   parametres: >-
     contenu.parametres de chaque version : beneficiaire, duree_minimale_de_services,
     annees_par_enfant, interruption, ages, nes_avant, enfants_sans_age, enfant_invalide_sans_age,

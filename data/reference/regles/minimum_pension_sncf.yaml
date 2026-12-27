@@ -7,7 +7,8 @@ intitule: >-
   peut être inférieure à 3 379,38 € par trimestre au 1er décembre 2008, 1 215,64 € par
   mois au 1er octobre 2014, revalorisés comme les pensions de l'État ; depuis 2017,
   au taux plein seulement — la durée requise, ou l'âge d'annulation de la décote —,
-  sauf à l'agent qui avait atteint avant cette date l'âge de liquidation de 2008.
+  sauf à l'agent qui avait atteint avant cette date l'âge de liquidation de 2008 et au
+  parent d'un enfant invalide à 80 %.
 domaine: minima
 regimes:
 - sncf
@@ -31,9 +32,9 @@ dates_qui_decident:
 # règlement de retraites d'avant le 1er juillet 2008, que l'index ne porte pas, puis
 # l'article 15 de 2008, puis celui que le décret n° 2011-291 applique aux pensions
 # prenant effet à compter du 1er janvier 2017 (article 18, II). L'étape qui liquide
-# dit si le minimum est ouvert (droit/liquider.py, minimum_de_pension_ouvert, et son
-# jumeau) ; celle qui complète porte la pension à son montant (droit/completer.py,
-# minimum_de_pension_sncf, et son jumeau).
+# dit si le minimum est ouvert (moteur/js/droit/liquider.js, minimumDePensionOuvert) ;
+# celle qui complète porte la pension à son montant (moteur/js/droit/completer.js,
+# minimumDePensionSncf).
 versions:
 - id: avant_2008
   statut: supposee
@@ -172,7 +173,8 @@ versions:
       vingt-cinq ans et quatre mois [...] en 2017 ; ― à vingt-cinq ans et huit mois
       [...] en 2018 ; ― à vingt-six ans [...] en 2019 ; ― à vingt-six ans et quatre
       mois [...] en 2020 ; ― à vingt-six ans et huit mois [...] en 2021 » (article
-      37-1, I, 3°)
+      37-1, I, 3°) ; et, à tout âge et sans le taux plein, le parent d'un enfant
+      invalide à 80 % (article 3, II) qui a ces années de services
     conditions: >-
       « les agents qui ont atteint, avant cette date, l'âge de liquidation qui leur
       était applicable en vertu du I de l'article 1er du décret du 30 juin 2008
@@ -196,6 +198,7 @@ versions:
       services_abaisses_mois: [[2016, 300], [2017, 304], [2018, 308], [2019, 312],
                                [2020, 316], [2021, 320]]
       taux_plein: true
+      enfant_invalide_a_tout_age: true
       age_du_droit_ancien: 50
       droit_ancien_avant: 2017-01-01
       fiabilite: haute
@@ -222,10 +225,10 @@ approximations:
     ne sont pas portés : le minimum de la pension calculée sur un grade à service
     discontinu, 90 % du traitement fixe d'un agent en début de carrière de ce grade
     (article 15, I) ; celui de la pension de réforme, réduit au rapport à vingt-cinq
-    ans des services (II, III et V), que le modèle ne liquide pas ; les motifs du II
-    de l'article 3, de l'article 4 et de l'article 5 — l'enfant invalide, l'amiante,
-    le handicap —, qui ouvrent le minimum sans le taux plein et que le modèle ne
-    porte pas à la SNCF ; le 5° du I de l'article 37-1, qui écarte de la durée
+    ans des services (II, III et V), que le modèle ne liquide pas ; les motifs de
+    l'article 4 et de l'article 5 — l'amiante, le handicap —, qui ouvrent le minimum
+    sans le taux plein et que le modèle ne porte pas à la SNCF ; le 5° du I de
+    l'article 37-1, qui écarte de la durée
     abaissée les agents ayant quitté le cadre permanent ou l'emploi de conduite après
     vingt-cinq ans de services accomplis avant le 21 mars 2011
   effet: non mesuré
@@ -239,10 +242,21 @@ approximations:
   effet: non mesuré
 - version: [taux_plein_2017]
   ecart: >-
+    le parent d'un enfant invalide part avec une pension que l'article 3 nomme
+    « proportionnelle », quand l'article 15 ne porte au minimum que « la pension
+    d'ancienneté », tout en citant son motif : le modèle lit qu'il a le minimum s'il
+    a les années de services de la pension d'ancienneté, et rien à moins ; et qu'il le
+    garde après l'âge de l'article 1er, l'article 3 n'en donnant aucun à son motif
+  effet: >-
+    aucun trouvé chez la caisse ; à lire l'article 15 autrement, ce parent aurait le
+    minimum entier dès quinze ans de services, ou jamais, ou le perdrait à son âge
+- version: [taux_plein_2017]
+  ecart: >-
     l'âge de liquidation de 2008 que le droit ancien lit est celui de l'agent de
-    conduite, cinquante ans, que le modèle prête à tout agent de la SNCF (fiche du
-    régime) : l'agent sédentaire né de 1962 à 1966, qui n'avait cinquante-cinq ans
-    qu'après 2016, garde le minimum sans le taux plein, que le droit lui refuse ;
+    conduite, cinquante ans, que le modèle présume de tout agent de la SNCF
+    (`age_ouverture_sncf_ratp`) : l'agent sédentaire né de 1962 à 1966, qui n'avait
+    cinquante-cinq ans qu'après 2016, garde le minimum sans le taux plein, que le
+    droit lui refuse ;
     l'écrêtement du IV et la condition d'avoir liquidé toutes ses pensions ne sont
     pas appliqués, faute du décret de L. 17 qui en fixe le montant
   effet: non mesuré
@@ -299,12 +313,14 @@ sources:
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees, Reversions ; moteur/js/droit/liquider.js :
-    minimumDePensionOuvert ; moteur/js/droit/completer.js : minimumDePensionSncf,
-    completer
+    minimumDePensionOuvert ; moteur/js/droit/sncf_ratp.js : parentDUnEnfantInvalide ;
+    moteur/js/droit/ouvrir.js : ageMinimum ; moteur/js/droit/completer.js :
+    minimumDePensionSncf, completer
   parametres: >-
     contenu.parametres de chaque version : existe, fiabilite, services_requis_mois,
-    taux_plein, seuil_des_services_abaisses_mois, services_abaisses_mois,
-    age_du_droit_ancien, droit_ancien_avant ; legislation/minimum_pension_sncf.csv
+    taux_plein, enfant_invalide_a_tout_age, seuil_des_services_abaisses_mois,
+    services_abaisses_mois, age_du_droit_ancien, droit_ancien_avant ;
+    legislation/minimum_pension_sncf.csv
   tests: [tests/test_minimum_pension_sncf.py]
   moteur: >-
     FichesDatees lit les versions de cette fiche, Reversions.minimum_pension_sncf la
@@ -319,6 +335,11 @@ historique:
   pensions de l'État (article 30) : il restait à son montant de 2026. L'agent né en
   1980, payé 40 % du salaire moyen et parti à soixante ans, en 2040, a 1 436 € par mois
   au lieu de 1 194, en euros de 2026.
+- >-
+  2026-12-27 — le parent d'un enfant invalide a le minimum à tout âge et sans le taux
+  plein depuis 2017 (action 193) : la conductrice née en janvier 1975, entrée à dix-neuf
+  ans et partie à quarante-sept, en février 2022, à 30 % du salaire moyen, reçoit
+  15 135 € par an, et non 6 259 €.
 effet: >-
   Les petites pensions d'ancienneté de la SNCF — l'agent à 30 % du salaire moyen
   parti à cinquante-cinq ans en 2010 passe de 6 461 € à 13 653 € par an — et, par

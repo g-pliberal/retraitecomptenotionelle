@@ -51329,19 +51329,19 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": 52.75,
+     "age_ouverture_opposable": 56.916666666666664,
      "avantages_appliques": [
       {
        "code": "majoration_duree_assurance",
        "detail": "12 trimestres pour 3 enfants, au titre du régime « ratp »",
        "libelle": "Trimestres pour enfants de la RATP",
-       "montant": 1166.2449630889096
+       "montant": 1152.683975146021
       },
       {
        "code": "majoration_enfants",
        "detail": "jusqu'à 10% selon le régime",
        "libelle": "Majoration pour trois enfants et plus",
-       "montant": 4081.857370811189
+       "montant": 4034.393913011059
       }
      ],
      "liquidation_ouverte": true,
@@ -51349,17 +51349,17 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 66,087.21 € × taux 75.000% × 140/170",
-       "montant": 40818.573708111886,
+       "detail": "SR 66,087.21 € × taux 75.000% × 140/172",
+       "montant": 40343.939130110586,
        "regime": "ratp"
       }
      ],
-     "pension_annuelle": 44900.43107892307,
-     "pension_annuelle_euros_constants": 35834.64264703271,
+     "pension_annuelle": 44378.333043121645,
+     "pension_annuelle_euros_constants": 35417.960755788146,
      "pension_hors_repartition": 0.0,
-     "pension_mensuelle": 3741.702589910256,
-     "taux_remplacement": 0.6794117647058824,
-     "total_contributif": 39652.32874502298
+     "pension_mensuelle": 3698.194420260137,
+     "taux_remplacement": 0.6715116279069768,
+     "total_contributif": 39191.255154964565
     },
     "notionnel_liberal": {
      "annees_part_employeur": {
@@ -51426,7 +51426,7 @@
      "rente_capitalisation_obligatoire": 3719.757066755392,
      "rente_capitalisation_volontaire": 1859.878533377696,
      "taux_remplacement": 0.2710910551268346,
-     "variation_vs_actuel": -0.5982464991125847
+     "variation_vs_actuel": -0.5935199873374386
     },
     "notionnel_prospectif": {
      "annees_part_employeur": {},
@@ -51459,7 +51459,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.30503561423181286,
-     "variation_vs_actuel": -0.5510298318665958
+     "variation_vs_actuel": -0.5457478298885559
     },
     "notionnel_prospectif_employeur": {
      "annees_part_employeur": {},
@@ -51492,7 +51492,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.37317986006401105,
-     "variation_vs_actuel": -0.4507309418971266
+     "variation_vs_actuel": -0.4442689529782693
     },
     "notionnel_retroactif": {
      "annees_part_employeur": {},
@@ -51519,7 +51519,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.10675033165697134,
-     "variation_vs_actuel": -0.8428782997256699
+     "variation_vs_actuel": -0.8410298091342072
     },
     "notionnel_retroactif_employeur": {
      "annees_part_employeur": {
@@ -51549,7 +51549,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.2650744004782051,
-     "variation_vs_actuel": -0.6098472027593518
+     "variation_vs_actuel": -0.6052571698506384
     }
    },
    "unite": {
@@ -139912,7 +139912,7 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": 52.75,
+     "age_ouverture_opposable": 64.0,
      "avantages_appliques": [],
      "liquidation_ouverte": true,
      "minimum_applique": false,
@@ -139934,8 +139934,8 @@
        "regime": "arrco_tranche_2"
       },
       {
-       "detail": "SR 59,351.33 € × taux 75.000% × 64/170",
-       "montant": 16758.02371764706,
+       "detail": "SR 59,351.33 € × taux 67.500% × 64/172",
+       "montant": 14906.846679069768,
        "regime": "ratp"
       },
       {
@@ -139944,12 +139944,12 @@
        "regime": "regime_general"
       }
      ],
-     "pension_annuelle": 28045.617234633944,
-     "pension_annuelle_euros_constants": 22382.962641317117,
+     "pension_annuelle": 26194.440196056654,
+     "pension_annuelle_euros_constants": 20905.554383538747,
      "pension_hors_repartition": 0.0,
-     "pension_mensuelle": 2337.134769552829,
-     "taux_remplacement": 0.4725355833557835,
-     "total_contributif": 28045.617234633944
+     "pension_mensuelle": 2182.8700163380545,
+     "taux_remplacement": 0.44134543287698735,
+     "total_contributif": 26194.440196056654
     },
     "notionnel_liberal": {
      "annees_part_employeur": {
@@ -140018,7 +140018,7 @@
      "rente_capitalisation_obligatoire": 3504.4027174646844,
      "rente_capitalisation_volontaire": 1752.2013587323422,
      "taux_remplacement": 0.27668486292928557,
-     "variation_vs_actuel": -0.41043943392085025
+     "variation_vs_actuel": -0.3687748297297422
     },
     "notionnel_prospectif": {
      "annees_part_employeur": {},
@@ -140051,7 +140051,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.2541351935984477,
-     "variation_vs_actuel": -0.4621882403147973
+     "variation_vs_actuel": -0.42418075578164927
     },
     "notionnel_prospectif_employeur": {
      "annees_part_employeur": {},
@@ -140084,7 +140084,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.32551400111437373,
-     "variation_vs_actuel": -0.31113335676715304
+     "variation_vs_actuel": -0.26245073163564003
     },
     "notionnel_retroactif": {
      "annees_part_employeur": {},
@@ -140114,7 +140114,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.09717706206588536,
-     "variation_vs_actuel": -0.7943497474290345
+     "variation_vs_actuel": -0.779816318858406
     },
     "notionnel_retroactif_employeur": {
      "annees_part_employeur": {
@@ -140146,7 +140146,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.24030769222143802,
-     "variation_vs_actuel": -0.4914505897844639
+     "variation_vs_actuel": -0.455511093306324
     }
    },
    "unite": {

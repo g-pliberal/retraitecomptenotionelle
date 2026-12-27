@@ -387,10 +387,11 @@ function dansLesCadres(moteur, carriere, duRegime) {
 /**
  * Les périodes sans emploi que `compte(ligne)` range parmi ces services : leur `annee`, la
  * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`, et leur `debut` et leurs `mois`,
- * placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant, sauf
- * `entier`, quand `compte` l'a déjà borné.
+ * placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant, ou aux
+ * `anneesDeConge` que le règlement de l'agent lui compte, sauf `entier`, quand `compte` l'a déjà borné.
  */
-export function periodesSansEmploi(carriere, services, compte, { entier = false } = {}) {
+export function periodesSansEmploi(carriere, services, compte,
+  { entier = false, anneesDeConge = null } = {}) {
   const borne = borneCarriere(carriere);
   const parAnnee = new Map();
   const fins = new Map();
@@ -410,7 +411,8 @@ export function periodesSansEmploi(carriere, services, compte, { entier = false 
     let part = Math.min(ligne.partDeServices, Math.max(0.0, 1.0 - deja));
     const plafond = entier ? 0 : ligne.services_plafond_trimestres_par_enfant;
     if (plafond > 0) {
-      const restant = budget.get(plafond) ?? plafond * carriere.nombre_enfants / 4;
+      const restant = budget.get(plafond)
+        ?? anneesDeConge ?? plafond * carriere.nombre_enfants / 4;
       part = Math.min(part, restant);
       budget.set(plafond, restant - part);
     }
@@ -421,6 +423,18 @@ export function periodesSansEmploi(carriere, services, compte, { entier = false 
     comptees.push({ annee, part, motif: ligne.type_periode, debut, mois });
   }
   return comptees;
+}
+
+/**
+ * L'invalidité a-t-elle frappé l'agent de ces `services` à son dernier emploi, parmi ces années
+ * `enPoste` ? La SNCF et la RATP le mettent en réforme. Les mois que la saisie, par années, laisse à
+ * celle du `depart` ne sont pas une reprise.
+ */
+export function misEnReforme(services, enPoste, depart) {
+  const invalide = [...enPoste].filter(({ type_periode: motif }) => motif === "invalidite")
+    .map(({ annee }) => annee);
+  return invalide.length > 0 && !services.some(({ annee }) => (
+    annee > Math.max(...invalide) && annee < depart.annee));
 }
 
 /**
@@ -497,15 +511,10 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     // fonctionnaires radiés des cadres pour invalidité » (L. 4, 2°).
     exigees = 0.0;
   }
-  const invalide = [...enPoste].filter(({ type_periode: motif }) => motif === "invalidite")
-    .map(({ annee }) => annee);
   if (coordinationDesRegimesSpeciaux(moteur, carriere).regimes[cle]?.reforme
-      && invalide.length > 0 && !services.some(({ annee }) => (
-        annee > Math.max(...invalide) && annee < depart.annee))) {
-    // L'agent que l'invalidité frappe à son dernier emploi est mis en réforme, et pensionné
-    // « quelle que soit la durée de services accomplis par l'agent au moment de la cessation des
+      && misEnReforme(services, enPoste, depart)) {
+    // « Quelle que soit la durée de services accomplis par l'agent au moment de la cessation des
     // fonctions » (SNCF, décret n° 2008-639, article 2 ; RATP, décret n° 2008-637, article 13).
-    // Les mois que la saisie, par années, laisse à celle du départ ne sont pas une reprise.
     exigees = 0.0;
   }
   if (cle === "ieg") {

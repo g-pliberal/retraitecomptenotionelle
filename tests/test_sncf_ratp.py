@@ -11,9 +11,11 @@ décote (`age_reference_decote_sncf_ratp`), l'âge d'où court la surcote
 données du modèle le portent : les périodes de `regimes/sncf.yaml` et de
 `regimes/ratp.yaml`, et les tables qu'elles nomment. Une période couvre des
 années entières : une version qui commence en cours d'année se confronte aux
-années qu'elle couvre en entier. Le modèle sert l'agent de conduite de la
-SNCF et le roulant de la RATP ; ce qu'il fait autrement que le droit, les
-fiches le déclarent, et le dernier test le tient, cas par cas.
+années qu'elle couvre en entier. Le modèle présume l'agent de conduite de la
+SNCF et le roulant de la RATP, et sert les « autres cas » des deux décrets à qui
+n'a pas les années de services de cet emploi (`age_ouverture_sncf_ratp`,
+`tests/test_ouverture_du_droit_sncf_ratp.py`) ; ce qu'il fait autrement que le
+droit, les fiches le déclarent, et le dernier test le tient, cas par cas.
 """
 
 from __future__ import annotations
@@ -35,10 +37,12 @@ REGIMES = ("sncf", "ratp")
 PERIODES = {regime: periodes_ecrites(lire_fiche_de_regime(
                 RACINE_DONNEES / "reference" / "regimes" / f"{regime}.yaml"))
             for regime in REGIMES}
-#: L'agent que le modèle sert : l'agent de conduite de la SNCF (1° du I de
-#: l'article 1er du décret n° 2008-639), le roulant du tableau B de la RATP
-#: (2° du II de l'article 6 du décret n° 2008-637).
-SERVI = {"sncf": "agents_de_conduite", "ratp": "tableau_b"}
+#: Les agents que le modèle sert, sous les noms que leur donne chaque fiche :
+#: l'agent de conduite de la SNCF (1° du I de l'article 1er du décret
+#: n° 2008-639) et le roulant du tableau B de la RATP (2° du II de l'article 6 du
+#: décret n° 2008-637), puis les « autres cas » des deux articles.
+SERVIS = {("sncf", "emploi"): "agents_de_conduite", ("ratp", "emploi"): "tableau_b",
+          ("sncf", "autres"): "autres_agents", ("ratp", "autres"): "autres_agents"}
 #: La première période des deux fiches de régime.
 DEBUT = DateMois(1930, 1)
 #: La dernière année que les confrontations parcourent.
@@ -95,11 +99,28 @@ def _atteint(annee: int, generation: int, *ages: float) -> bool:
     return annee - generation + 1 > min(ages)
 
 
-def _tables_d_ages(depuis: int) -> set[tuple[str, str]]:
-    """Les tables d'âges que nomment les périodes des deux régimes, de cette
-    année à l'horizon."""
-    return {(regime, _periode(regime, annee)["age_table"])
-            for regime in REGIMES for annee in range(depuis, HORIZON + 1)}
+def _tables_d_ages(depuis: int) -> set[tuple[str, str, str]]:
+    """Les tables d'âges des deux régimes, de cette année à l'horizon, celle de
+    l'emploi et celle des autres cas (`age_ouverture_sncf_ratp`)."""
+    return {(regime, agent, lus["ages"])
+            for version in _versions("age_ouverture_sncf_ratp")
+            if max(_annees_entieres(*version["bornes"]["liquidation.date_effet"])) >= depuis
+            for regime, agents in version["contenu"]["parametres"]["regimes"].items()
+            for agent, lus in agents.items()}
+
+
+def test_la_periode_du_regime_nomme_la_table_d_ages_de_l_emploi():
+    """`age_ouverture_sncf_ratp` : celle de sa version, chaque année que la
+    version couvre en entier et où la période en nomme une."""
+    confrontees = set()
+    for version in _versions("age_ouverture_sncf_ratp"):
+        for annee in _annees_entieres(*version["bornes"]["liquidation.date_effet"]):
+            for regime, agents in version["contenu"]["parametres"]["regimes"].items():
+                nommee = _periode(regime, annee).get("age_table")
+                if nommee:
+                    assert nommee == agents["emploi"]["ages"], (version["id"], regime, annee)
+                    confrontees.add(version["id"])
+    assert {"reforme_de_2011", "reforme_de_2023"} <= confrontees
 
 
 def test_l_age_d_annulation_de_la_decote_est_celui_de_chaque_version():
@@ -109,11 +130,12 @@ def test_l_age_d_annulation_de_la_decote_est_celui_de_chaque_version():
     diminué de seize trimestres la première année, de deux de moins chaque
     1er juillet jusqu'en 2013 puis d'un, de rien depuis juillet 2024 ; à qui
     les réunit depuis le 1er janvier 2025, cinquante-sept ans pour l'agent de
-    conduite et pour le roulant. Le barème des régimes spéciaux, lu au mois où
-    les conditions sont réunies (`liquider.millesime_du_bareme`), et les tables
-    d'âges que nomment les périodes le portent : une génération qui atteint
-    son âge d'ouverture avant 2025 garde l'âge d'avant, quelle que soit
-    l'année où elle part, comme la CPRPSNCF l'écrit."""
+    conduite et pour le roulant, soixante-deux et soixante-sept dans les autres
+    cas. Le barème des régimes spéciaux, lu au mois où les conditions sont réunies
+    (`liquider.millesime_du_bareme`), et les tables d'âges des deux régimes le
+    portent : une génération qui atteint son âge d'ouverture avant 2025 garde
+    l'âge d'avant, quelle que soit l'année où elle part, comme la CPRPSNCF
+    l'écrit."""
     bareme = _tables().decote_regimes_speciaux
     ages = _tables().ages_regimes
     for version in _versions("age_reference_decote_sncf_ratp"):
@@ -139,7 +161,7 @@ def test_l_age_d_annulation_de_la_decote_est_celui_de_chaque_version():
         debut = ouverture[0].year if ouverture[0] else DEBUT.annee
         fin = ouverture[1].year if ouverture[1] else HORIZON + 1
         confrontees = 0
-        for regime, table in _tables_d_ages(max(debut, 2011)):
+        for regime, agent, table in _tables_d_ages(max(debut, 2012)):
             for generation in range(1930, 1996):
                 age_ouverture, reference, _ = ages.ages(table, generation)
                 # Le mois où le dernier-né de la génération, puis le premier,
@@ -149,8 +171,8 @@ def test_l_age_d_annulation_de_la_decote_est_celui_de_chaque_version():
                     continue
                 confrontees += 1
                 if "ages_de_reference" in lus:
-                    assert reference == lus["ages_de_reference"][regime][SERVI[regime]], (
-                        version["id"], table, generation)
+                    assert reference == lus["ages_de_reference"][regime][
+                        SERVIS[regime, agent]], (version["id"], table, generation)
                 else:
                     assert reference - age_ouverture == pytest.approx(
                         lus["majoration_de_l_age_minimum"], abs=0.005), (table, generation)
@@ -195,12 +217,12 @@ def test_la_duree_requise_est_celle_de_chaque_version():
     à compter du 1er juillet 2019, la table par génération de 2014 de chaque
     régime, lue, pour qui réunit les conditions avant cinquante-cinq ans
     (SNCF) ou soixante ans (RATP), à la génération qui atteint cet âge ce
-    mois-là ; à compter du 1er janvier 2025, les tables de 2023, celle de
-    l'agent de conduite à la SNCF avec ce que le II de l'article 35 retranche
-    pour la décote, et, à la RATP, avant soixante ans, la durée par année de
-    l'article 23-1. Le pourcentage maximum est de 75 %. Le calendrier et les
-    tables du modèle le portent, au mois où les conditions sont réunies ; une
-    table ne répond pas avant sa date."""
+    mois-là ; à compter du 1er janvier 2025, les tables de 2023, celles de
+    l'agent de conduite et des autres agents à la SNCF avec ce que le II de
+    l'article 35 retranche pour la décote, et, avant l'âge de lecture, la durée
+    par année des articles 12-1 et 23-1. Le pourcentage maximum est de 75 %. Le
+    calendrier et les tables du modèle le portent, au mois où les conditions sont
+    réunies ; une table ne répond pas avant sa date."""
     calendriers = _tables().calendriers_duree_requise
     tables = _tables().durees_requises_regimes
     for version in _versions("duree_requise_sncf_ratp"):
@@ -224,7 +246,8 @@ def test_la_duree_requise_est_celle_de_chaque_version():
             for regime in REGIMES:
                 assert {_periode(regime, annee).get("duree_requise_calendrier")
                         for annee in annees} == {"regimes_speciaux_2008"}, (version["id"], regime)
-            for nom in ("sncf_2014", "ratp_2014", "sncf_conduite", "ratp", "ratp_avant_60"):
+            for nom in ("sncf_2014", "ratp_2014", "sncf_conduite", "sncf_autres",
+                        "sncf_avant_55", "ratp", "ratp_avant_60"):
                 assert tables.ligne(nom, 1975, mois[-1].rang) is None, (version["id"], nom)
         for cle, nom in TABLES_DU_MODELE.get(version["id"], {}).items():
             table = lus["tables_par_generation"][cle]
@@ -234,8 +257,13 @@ def test_la_duree_requise_est_celle_de_chaque_version():
                 retranche = _escalier((lus.get("retranche_decote") or {}).get(cle) or {}, generation)
                 assert (ligne and ligne[1]) == (ligne and (retranche or 0)), (nom, generation)
             assert tables.ligne(nom, 1980, mois[0].plus_mois(-1).rang) is None, (nom, version["id"])
-            assert all(nom in _periode(cle[:4], annee)["duree_requise_table"] for annee in annees), (
-                nom, version["id"])
+            assert nom in sum(lus["tables"][cle[:4]].values(), []), (nom, version["id"])
+        # Les périodes des régimes nomment aussi celles de l'emploi, dans le même ordre.
+        for regime, tables_de in lus.get("tables", {}).items():
+            for annee in annees:
+                nommees = _periode(regime, annee)["duree_requise_table"]
+                assert nommees[:len(tables_de["emploi"])] == tables_de["emploi"], (
+                    version["id"], regime, annee)
         for regime, nom in AVANT_L_AGE_DU_MODELE.get(version["id"], {}).items():
             age = lus["ages_de_lecture"][regime]
             for m in mois:
@@ -247,26 +275,25 @@ def test_la_duree_requise_est_celle_de_chaque_version():
                                      round(m.annee - age + (m.mois - 1) / 12, 3)))
                 assert (ligne and ligne[0]) == attendu, (nom, str(m))
             assert tables.ligne(nom, 1980, mois[0].plus_mois(-1).rang) is None, (nom, version["id"])
-            assert all(_periode(regime, annee)["duree_requise_table"][0] == nom
-                       for annee in annees), (nom, version["id"])
+            assert nom in {noms[0] for noms in lus["tables"][regime].values()}, (
+                nom, version["id"])
 
 
 #: La table du modèle qui porte chaque table d'une version de
-#: `duree_requise_sncf_ratp` ; celle des autres agents de la SNCF, que le
-#: modèle ne sert pas, n'est pas transcrite.
+#: `duree_requise_sncf_ratp`.
 TABLES_DU_MODELE = {
     "table_de_2014": {"sncf": "sncf_2014", "ratp": "ratp_2014"},
-    "tables_de_2023": {"sncf_agents_de_conduite": "sncf_conduite", "ratp": "ratp"},
+    "tables_de_2023": {"sncf_agents_de_conduite": "sncf_conduite",
+                       "sncf_autres_agents": "sncf_autres", "ratp": "ratp"},
 }
-#: La table du modèle, nommée la première par les périodes, qui porte ce que
-#: doit l'agent qui part avant l'âge de lecture : la table de 2014, lue à la
-#: génération qui atteint cet âge, puis, à la RATP, la durée par année de
-#: 2025. Celle de l'article 12-1 de la SNCF n'est pas transcrite : le modèle
-#: suit la table de l'agent de conduite, comme la CPRPSNCF, et la fiche
-#: déclare l'écart.
+#: La table du modèle qui porte ce que doit l'agent qui part avant l'âge de
+#: lecture : la table de 2014, lue à la génération qui atteint cet âge, puis la
+#: durée par année de 2025. À la SNCF, celle de l'article 12-1 ne sert que le
+#: parent dispensé de condition d'âge : à l'agent de conduite, le modèle suit sa
+#: propre table, comme la CPRPSNCF, et la fiche déclare l'écart.
 AVANT_L_AGE_DU_MODELE = {
     "table_de_2014": {"sncf": "sncf_2014", "ratp": "ratp_2014"},
-    "tables_de_2023": {"ratp": "ratp_avant_60"},
+    "tables_de_2023": {"sncf": "sncf_avant_55", "ratp": "ratp_avant_60"},
 }
 
 
@@ -329,23 +356,21 @@ def test_qui_part_avant_l_age_de_lecture_doit_la_duree_de_qui_l_atteint(
                    for a in fiche.get("approximations") or []), (regime, version)
 
 
-def test_la_duree_par_annee_de_la_ratp_ne_sert_que_qui_part_avant_soixante_ans():
-    """La table qui porte, depuis 2025, la durée par année de l'article 23-1
-    (`ratp_avant_60`) se lit à la génération qui a soixante ans le mois où le
-    droit s'ouvre ; à qui ouvrirait le sien à soixante ans ou après, elle se
-    lirait à sa propre génération, et donnerait 170 trimestres aux nés de 1966
-    et 1967 et 171 aux nés de 1968 à 1970, un de moins que l'article 51. Le
-    modèle ne sert que le roulant : chaque table d'âges que nomment les
-    périodes de 2025 et après, et l'âge qu'elles écrivent, ouvrent son droit
-    avant soixante ans."""
-    ages = _tables().ages_regimes
+@pytest.mark.parametrize("nom, age", [("sncf_avant_55", 55), ("ratp_avant_60", 60)])
+def test_la_duree_par_annee_ne_sert_que_qui_part_avant_l_age_de_lecture(nom, age):
+    """La durée par année des articles 12-1 et 23-1 se lit à la génération qui a
+    cinquante-cinq ans, ou soixante, le mois où le droit s'ouvre ; lue à sa
+    propre génération par qui ouvre le sien à cet âge ou après, elle donnerait,
+    à la RATP, 170 trimestres aux nés de 1966 et 1967 et 171 aux nés de 1968 à
+    1970, un de moins que l'article 51."""
+    tables = _tables().durees_requises_regimes
     for annee in range(2025, HORIZON + 1):
-        periode = _periode("ratp", annee)
-        assert periode["duree_requise_table"][0] == "ratp_avant_60", annee
-        assert periode["age_ouverture"] < 60, annee
-        for generation in range(1940, 2000):
-            lu = ages.ages(periode["age_table"], generation)
-            assert lu is None or lu[0] is None or lu[0] < 60, (annee, generation)
+        ouverture = DateMois(annee, 1)
+        # Un mois avant cet âge, à cet âge, et cinq ans plus tard.
+        assert tables.ligne(nom, annee - age + 1 / 12, ouverture.rang)[0] == _escalier(
+            {2025: 170, 2028: 171, 2031: 172}, annee), annee
+        for generation in (annee - age, annee - age - 5):
+            assert tables.ligne(nom, generation, ouverture.rang) is None, (annee, generation)
 
 
 #: Ce que le modèle fait autrement que le droit, cas par cas : le régime, le

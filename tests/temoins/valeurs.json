@@ -9,7 +9,7 @@
   "valeur": "4c22f10e5fc022fe"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "a8c56ae7c837019c"
+  "valeur": "7ca936b9f5357157"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "5e9d3c824ea58c96"
@@ -51,7 +51,7 @@
   "valeur": "bc9dcea8743c5590"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/13": {
-  "valeur": "28c3a695401a8568"
+  "valeur": "cc5e585382434adc"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/14": {
   "valeur": "86f78053fa5961df"
@@ -105,7 +105,7 @@
   "valeur": "361a1fe3b25a9e37"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
-  "valeur": "672011fef5ba16e8"
+  "valeur": "3645cc9c69b46194"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
   "valeur": "ebb0473618a3232c"
@@ -249,7 +249,7 @@
   "valeur": "c22e10db54491480"
  },
  "test_pont.py::cases de la grille des carrières types": {
-  "valeur": "62bf65ec89af5f6e"
+  "valeur": "ac5c2c5615ad5197"
  },
  "test_pont.py::cases de la grille et leurs refus": {
   "valeur": "9ac1714aca64af49"
@@ -324,10 +324,10 @@
   "valeur": "06e1ecff2ba1420a"
  },
  "test_pont.py::âges des cas types sous les paramètres de projection": {
-  "valeur": "b4c757b07cb642db"
+  "valeur": "91a510d633700e1b"
  },
  "test_pont.py::âges des cas types sous les paramètres de référence": {
-  "valeur": "b4c757b07cb642db"
+  "valeur": "91a510d633700e1b"
  },
  "test_saisie_assimilees.py::périodes assimilées saisies": {
   "valeur": "f24c49f97c792365"
@@ -348,7 +348,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/01": {
-  "valeur": "0dbece654820bec6"
+  "valeur": "871c2f31a367c5c1"
  },
  "test_web.py::carrières tirées au hasard/02": {
   "valeur": "bfec6ab74c74280e"

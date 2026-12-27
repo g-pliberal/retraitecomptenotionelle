@@ -436,6 +436,24 @@ def test_une_carriere_longue_arretee_avec_un_trimestre_de_trop_y_descend_aussi()
     assert 58.0 < age < 59.0
 
 
+@pytest.mark.parametrize("requete, declarees, jusqu_au_bout", [
+    ("trois_ages", "2028:2031:sans_activite", "2028:2045:sans_activite"),
+    ("releve", "2026:2038:sans_activite", "2026:2045:sans_activite"),
+    # Ce que le champ dit d'une année d'après le départ demandé garde le dernier mot.
+    ("trois_ages", "2031:2031:chomage_indemnise, 2033:2045:sans_activite",
+     "2031:2032:chomage_indemnise, 2033:2045:sans_activite"),
+])
+def test_qui_ne_travaille_pas_au_depart_demande_ne_reprend_pas_ensuite(
+        requete, declarees, jusqu_au_bout):
+    """Au départ demandé, la situation se prolonge jusqu'aux départs plus tardifs, comme celle d'une
+    période sans emploi du formulaire ou de la dernière année d'un relevé : l'interruption déclarée
+    jusque-là s'arrêtait à sa dernière année, et l'estimation remettait l'assuré au travail."""
+    dits, attendus = _departs_du_portage([
+        {**REQUETES[requete], "interruptions": plages} for plages in (declarees, jusqu_au_bout)])
+    assert len(dits) > 1
+    assert dits == attendus
+
+
 @pytest.mark.parametrize("passage", ["2031-09", "2032-09"], ids=["avant", "apres"])
 def test_un_metier_pris_apres_un_depart_n_en_est_pas(passage):
     """Partir à un âge, c'est ne pas avoir pris les métiers d'après. Salariée
@@ -698,10 +716,11 @@ def test_les_departs_sous_trois_etats_du_droit(page):
 
 
 #: Des carrières qui mêlent des régimes dont les âges diffèrent : un agent de
-#: conduite de la SNCF, entré à vingt-deux ans, devenu libéral à trente-cinq, né
+#: conduite de la SNCF, entré à vingt-deux ans, devenu libéral à trente-sept, ses
+#: quinze ans de conduite faits (décret n° 2008-639, article 1er, I), né
 #: en 1975, puis né en 1968 ; un militaire du rang devenu libéral à quarante ans.
 CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf", "debut": "1997-06",
-              "metier2_debut": "2010-06", "metier2_statut": "profession_liberale",
+              "metier2_debut": "2012-06", "metier2_statut": "profession_liberale",
               "liquidation": "2039-06"}
 CONDUCTEUR_DE_1968 = {**CONDUCTEUR, "naissance": "1968-05-15", "debut": "1990-06",
                       "liquidation": "2032-06"}
@@ -833,12 +852,12 @@ def test_des_regimes_qui_ont_les_memes_ages_font_les_memes_departs():
 
 
 def test_un_metier_repris_apres_l_age_d_un_regime_ne_le_cache_pas():
-    """Le même agent de conduite, sans activité de 2010 à 2030, s'installe en
+    """Le même agent de conduite, sans activité de 2013 à 2030, s'installe en
     janvier 2031, à 55 ans et 7 mois : à 52 ans et 9 mois, il n'a que sa pension
     de la SNCF, celle de qui ne s'installerait jamais. La saisie refusant un
     départ avant un métier, l'âge et la pension manquaient. Il a trop peu de
     trimestres pour avoir le taux plein de la CNAVPL avant 67 ans."""
-    arrete = {**CONDUCTEUR, "interruptions": "2010:2030:sans_activite"}
+    arrete = {**CONDUCTEUR, "interruptions": "2013:2030:sans_activite"}
     installe = {**arrete, "metier2_debut": "2031-01"}
     assert _par_regime(installe) == [
         (52.75, "2028-03", [("sncf", "legal")]),

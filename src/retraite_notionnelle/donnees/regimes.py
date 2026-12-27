@@ -1064,8 +1064,7 @@ class PeriodeRegime:
     #: la table donne pour l'année de la date d'effet, la dernière année écrite
     #: qui la précède (décret n° 74-434, article 2). ``None`` : rien de propre.
     age_ouverture_des_anciens_combattants: dict[int, float] | None = None
-    #: L'ÂGE DE LA SURCOTE DE QUI POUVAIT PARTIR AVANT UN `jour` : `age`, et
-    #: `services_annees`, les années de services que son départ demande (RATP,
+    #: L'ÂGE DE LA SURCOTE DE QUI POUVAIT PARTIR AVANT UN `jour` : `age` (RATP,
     #: décret n° 2008-637, article 51-1, IX ; Banque de France, article 69,
     #: VI). ``None`` : l'âge de la période vaut pour tous.
     age_surcote_droit_ouvert_avant: dict[str, str | float] | None = None

@@ -189,29 +189,30 @@ def test_generation_par_generation_le_moteur_rend_la_duree_du_texte(simulateur, 
     assert ecarts == []
 
 
-def test_les_tables_lues_a_soixante_ans_sont_le_calendrier_a_soixante_ans(simulateur):
-    """Les tables que les fiches de la CRPCEN, de la Comédie-Française et des
-    IEG nomment pour les pensions de 2017 et après portent, génération par
-    génération, la marche du calendrier de 2008 que cette génération atteint à
-    soixante ans ; elles ne répondent qu'aux conditions réunies depuis le
-    1er janvier 2017 et se lisent, avant soixante ans, à la génération qui les
-    atteint. Celle des IEG remonte à juillet 1950, comme la CNIEG l'écrit
-    (circulaire n° 2024/15, § 3.1)."""
+@pytest.mark.parametrize("nom, premier, age", [
+    ("crpcen_calendrier_a_60", 1956, 60), ("comedie_francaise_calendrier_a_60", 1956, 60),
+    ("ieg_calendrier_a_60", 1950, 60), ("ratp_calendrier_a_60", 1950, 60),
+    ("sncf_calendrier_a_55", 1955, 55)])
+def test_les_tables_lues_a_un_age_sont_le_calendrier_a_cet_age(simulateur, nom, premier, age):
+    """Les tables que les fiches de la CRPCEN, de la Comédie-Française, des
+    IEG, de la RATP et de la SNCF nomment pour les pensions de 2017 et après
+    portent, génération par génération, la marche du calendrier de 2008 que
+    cette génération atteint à soixante ans, ou à cinquante-cinq à la SNCF
+    (décret n° 2008-639, article 12-1) ; elles ne répondent qu'aux conditions
+    réunies depuis le 1er janvier 2017 et se lisent, avant cet âge, à la
+    génération qui l'atteint. Celle des IEG remonte à juillet 1950, comme la
+    CNIEG l'écrit (circulaire n° 2024/15, § 3.1)."""
     tables = simulateur.scenario_actuel.durees_requises_regimes
     calendriers = simulateur.scenario_actuel.calendriers_duree_requise
-    for nom, premier in (("crpcen_calendrier_a_60", 1956),
-                         ("comedie_francaise_calendrier_a_60", 1956),
-                         ("ieg_calendrier_a_60", 1950)):
-        for rang in range(DateMois(premier, 7).rang, DateMois(1959, 6).rang + 1):
-            naissance = DateMois.depuis_rang(rang)
-            soixante = _soixante_ans(naissance)
-            ligne = tables.ligne(nom, _generation(naissance), DateMois(2030, 1).rang)
-            assert ligne is not None and ligne[0] == _escalier(CALENDRIER_2008, soixante), (
-                nom, str(naissance))
-            assert ligne[0] == calendriers.trimestres("regimes_speciaux_2008", soixante.rang)[0]
-        assert tables.ligne(nom, 1957.0, DateMois(2016, 12).rang) is None, nom
-        # Avant soixante ans, en mars 2018 : la génération de mars 1958.
-        assert tables.ligne(nom, 1960.0, DateMois(2018, 3).rang)[0] == 165, nom
+    for rang in range(DateMois(premier, 7).rang, DateMois(2019 - age, 6).rang + 1):
+        naissance = DateMois.depuis_rang(rang)
+        atteint = DateMois.depuis_rang(rang + 12 * age)
+        ligne = tables.ligne(nom, _generation(naissance), DateMois(2030, 1).rang)
+        assert ligne is not None and ligne[0] == _escalier(CALENDRIER_2008, atteint), str(naissance)
+        assert ligne[0] == calendriers.trimestres("regimes_speciaux_2008", atteint.rang)[0]
+    assert tables.ligne(nom, 2017.0 - age, DateMois(2016, 12).rang) is None
+    # Avant cet âge, en mars 2018 : la génération qui l'atteint ce mois-là.
+    assert tables.ligne(nom, 2020.0 - age, DateMois(2018, 3).rang)[0] == 165
 
 
 #: Qui part avant soixante ans, au titre d'une carrière longue : la durée

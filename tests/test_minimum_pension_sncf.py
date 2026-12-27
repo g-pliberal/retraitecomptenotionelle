@@ -51,7 +51,8 @@ MINIMUM_2014 = 1215.64 * 12
 MINIMUM_FEVRIER_2010 = MINIMUM_2008 * 1.01
 MINIMUM_FEVRIER_2017 = MINIMUM_2014 * 1.001
 MINIMUM_FEVRIER_2019 = MINIMUM_FEVRIER_2017 * 1.008 * 1.003
-MINIMUM_FEVRIER_2023 = MINIMUM_FEVRIER_2019 * 1.01 * 1.004 * 1.011 * 1.04 * 1.008
+MINIMUM_FEVRIER_2022 = MINIMUM_FEVRIER_2019 * 1.01 * 1.004 * 1.011
+MINIMUM_FEVRIER_2023 = MINIMUM_FEVRIER_2022 * 1.04 * 1.008
 MINIMUM_FEVRIER_2024 = MINIMUM_FEVRIER_2023 * 1.053
 #: Le dernier paru : 2,2 % en 2025, 0,9 % en 2026.
 MINIMUM_2026 = MINIMUM_FEVRIER_2024 * 1.022 * 1.009
@@ -63,11 +64,11 @@ def simulateur() -> Simulateur:
 
 
 def _liquider(simulateur: Simulateur, naissance: int, liquidation: float,
-              metiers: list[Metier], enfants: int = 0):
+              metiers: list[Metier], enfants: int = 0, sexe: str = "H", **options):
     carriere = Carriere.depuis_parcours(
-        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe=sexe,
         metiers=metiers, age_liquidation=liquidation, macro=simulateur.macro,
-        nombre_enfants=enfants)
+        nombre_enfants=enfants, **options)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     minimum = next((a for a in resultat.avantages_appliques
                     if a.code == "minimum_pension_sncf"), None)
@@ -182,6 +183,57 @@ def test_vingt_cinq_ans_atteints_en_2019_demandent_vingt_six_ans(simulateur, pri
         assert pensions["sncf"].montant == pytest.approx(MINIMUM_FEVRIER_2023, abs=0.01)
     else:
         assert pensions["sncf"].montant < MINIMUM_FEVRIER_2023
+
+
+INVALIDE = {"naissances_enfants": ("2012-03-05",),
+            "enfants_invalides": [{"enfant": 1, "depuis": None}]}
+
+
+@pytest.mark.parametrize("naissance, debut, liquidation, enfants, options, porte", [
+    # Vingt-cinq ans de services en 2019 : vingt-six ans demandés, et vingt-sept faits en 2022.
+    (1975, 19.0, 47.0, 1, INVALIDE, True),
+    # Vingt-cinq ans et un mois, sur les vingt-six ans et huit mois de qui les a en 2021 : une pension
+    # proportionnelle.
+    (1975, 22.0, 47.0, 1, INVALIDE, False),
+    # La mère de trois enfants : l'article 3, II, ne la nomme plus depuis 2011.
+    (1975, 19.0, 47.0, 3, {"naissances_enfants": ("1999-03-05", "2001-03-05", "2005-03-05")}, False),
+    # Avant 2017, la pension que l'article 3, II, ouvre est « proportionnelle », sans minimum.
+    (1968, 19.0, 47.0, 1, INVALIDE, False),
+    (1963, 19.0, 47.0, 3, {"naissances_enfants": ("1989-03-05", "1991-03-05", "1995-03-05")}, False),
+])
+def test_le_parent_d_un_enfant_invalide_a_le_minimum_avant_l_age_et_sans_le_taux_plein(
+        simulateur, naissance, debut, liquidation, enfants, options, porte):
+    """« Ou si la liquidation intervient pour les motifs prévus au II de l'article 3 » (article 15, I,
+    des pensions prenant effet depuis 2017) : l'enfant invalide à 80 %. Le minimum reste celui de « la
+    pension d'ancienneté », qui veut ses années de services."""
+    carriere, resultat, pensions, minimum = _liquider(
+        simulateur, naissance, liquidation, _agent(debut), enfants, sexe="F", **options)
+    assert commun.date_d_effet(carriere) == f"{naissance + 47}-02-01"
+    assert (minimum is not None) == porte
+    if porte:
+        assert resultat.taux_liquidation < 0.75
+        assert pensions["sncf"].montant == pytest.approx(MINIMUM_FEVRIER_2022, abs=0.01)
+
+
+@pytest.mark.parametrize("naissance, debut, liquidation, enfant, decote", [
+    # Cinquante et un ans et huit mois en septembre 2022. Le droit de l'enfant, de mars 2013, compte sa
+    # décote jusqu'à cinquante-trois ans et huit mois : trois trimestres.
+    (1971, 19.0, 53.0, "2012-03-05", True),
+    # Cinquante-deux ans en janvier 2024. Le droit de l'enfant, de janvier 2007, n'a pas de décote.
+    (1972, 20.0, 52.0, "2002-03-05", False),
+])
+def test_ce_minimum_ne_se_perd_pas_a_l_age_de_la_conduite(
+        simulateur, naissance, debut, liquidation, enfant, decote):
+    """L'article 3, II, n'écrit aucun âge au-delà duquel l'enfant invalide cesserait d'ouvrir le droit :
+    sa mère « [est admise] au bénéfice immédiat d'une pension » à tout âge, et l'article 15, I, porte au
+    minimum celle qu'elle liquide « pour [ce] motif », même après l'âge de l'article 1er."""
+    carriere, resultat, pensions, minimum = _liquider(
+        simulateur, naissance, liquidation, _agent(debut), 1, sexe="F",
+        naissances_enfants=(enfant,), enfants_invalides=[{"enfant": 1, "depuis": None}])
+    assert commun.date_d_effet(carriere) == "2024-02-01"
+    assert (resultat.taux_liquidation < 0.75) == decote
+    assert minimum is not None
+    assert pensions["sncf"].montant == pytest.approx(MINIMUM_FEVRIER_2024, abs=0.01)
 
 
 def test_la_majoration_pour_enfants_se_calcule_sur_le_minimum(simulateur):

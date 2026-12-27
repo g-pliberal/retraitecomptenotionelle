@@ -599,15 +599,16 @@ code:
     ouvert : l'agent actif né en 1967, dont le droit s'ouvre en 2024, la commence à soixante-deux
     ans, et non à soixante-trois ans et trois mois.
   javascript: >-
-    moteur/js/droit/ieg.js : ouvertureDuDroit, ageDeLaSurcote, redactions, premierDroit, droitAUnAge,
-    situationDeLAgent, emploiEtConges, auxServicesDuDroit, sertLInvalidite, apresLaMiseEnInvalidite,
-    servicesClasses, premieresAnnees, rangDeLaDuree, rangDeLaDureeRelevee, rangDuClassement,
-    moisDesServicesClasses ; moteur/js/droit/coordonner.js : periodesSansEmploi ;
+    moteur/js/droit/ieg.js : ouvertureDuDroit, ageDeLaSurcote, droitAUnAge, situationDeLAgent,
+    sertLInvalidite, apresLaMiseEnInvalidite, servicesClasses, premieresAnnees, rangDuClassement,
+    moisDesServicesClasses ; moteur/js/droit/regimes_speciaux.js : premiereOuverture, redactions,
+    premierDroit, emploiEtConges, auxServicesDuDroit, rangDeLaDuree, rangDeLaDureeRelevee ;
+    moteur/js/droit/coordonner.js : periodesSansEmploi ;
     moteur/js/carriere.js : auxTrimestresDuReleve ;
     moteur/js/droit/ouvrir.js : ageOuvertureDesServices, moisDeLAge,
     ageSurcote ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
     trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js : FichesDatees ;
-    moteur/js/pages.js : iegFormulaire, hypothesesDesIeg
+    moteur/js/pages.js : iegFormulaire, hypothesesDesRegimesSpeciaux
   parametres: >-
     contenu.parametres de chaque version : ages_des_sedentaires, age_de_l_invalide, anticipations,
     duree_minimale_de_services, services_classes_presumes, service_national_classe,

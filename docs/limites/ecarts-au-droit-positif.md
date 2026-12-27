@@ -191,6 +191,18 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   à un départ pour carrière longue avant 2025 n'en garde pas les règles d'alors.
   L'agent sorti avant juillet 2008 est supposé avoir rendu à la caisse le reliquat
   de cotisations qu'elle lui aurait versé, sans quoi il n'a pas de pension.
+- **L'emploi des agents de la SNCF et de la RATP.** À la conduite des trains et au
+  « tableau B » de la RATP, le droit s'ouvre dès cinquante à cinquante-quatre ans ;
+  dans un autre emploi, cinq ans plus tard, et jusqu'à dix à la RATP. Le formulaire
+  ne demande pas l'emploi : le modèle suppose le premier à tous, pendant toutes leurs
+  années d'entreprise, et ne donne l'âge des autres qu'à celui qui n'a pas les années
+  de services que cet emploi demande et, à la SNCF, ne conduit plus à cet âge (fiche
+  `age_ouverture_sncf_ratp`). C'est trop tôt pour la plupart des cheminots, dont moins
+  d'un départ sur dix, en 2017, était d'un agent de conduite : la page de résultats le
+  dit. Le modèle sert à la mère le départ anticipé des parents (fiches
+  `depart_anticipe_parents_sncf` et `depart_anticipe_parents_ratp`), et non au père, à
+  qui la page le dit. Il ne sert pas celui de l'agent handicapé ni celui d'une maladie
+  de l'amiante.
 - **L'agent que son régime spécial ne pensionne pas.** La SNCF, la RATP et les
   industries électriques et gazières ne servent de pension qu'après quinze ans
   de services, un an depuis juillet 2008. En deçà, le régime paie la part de ses
@@ -199,7 +211,8 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   Il suppose non cadre l'agent de la SNCF ou de la RATP, dont la complémentaire
   suit les règles du privé. Mis en réforme, cet agent a la pension de son régime
   sans condition de durée : le modèle ne le sait que s'il déclare une période
-  d'invalidité, et la page de résultats le lui dit.
+  d'invalidité, et la page de résultats le lui dit. Il ne la lui sert qu'à l'âge de
+  son emploi, et avec la décote, quand le droit la sert à tout âge et sans elle.
 - **La garantie du régime général à l'agent que son régime spécial
   pensionne.** Quand cette même part, calculée comme au régime général, dépasse
   la pension de la SNCF, de la RATP ou des industries électriques et gazières,

@@ -253,10 +253,12 @@ def test_les_resultats_le_disent_au_pere_d_un_enfant_invalide(debut, annoncee):
         "père, votre droit s'ouvre peut-être plus tôt"] * annoncee
 
 
-@pytest.mark.parametrize("naissance, annoncee", [("1948-05-15", False), ("1948-06-15", True)])
+@pytest.mark.parametrize("naissance, annoncee", [
+    ("1948-05-15", False), ("1948-06-15", False), ("1949-06-15", True)])
 def test_avant_juillet_2008_rien_n_avance_le_pere(naissance, annoncee):
     """« Ce dispositif n'a été ouvert aux hommes qu'à compter de 2008 » (note de la CNIEG au Conseil
-    d'orientation des retraites, mai 2016) : partis à soixante ans, l'un en juin, l'autre en juillet."""
+    d'orientation des retraites, mai 2016) : partis à soixante ans, l'un en juin 2008, l'autre en
+    juillet, qui les avait en juin ; le troisième, un an plus tard, pouvait partir dès juillet 2008."""
     assert _annonces(naissance=naissance, liquidation="60", services_actifs_ieg="0", enfants="2",
                      naissances="1975, 1977", sexe="H") == [
         "père, votre droit s'ouvre peut-être plus tôt"] * annoncee
@@ -265,7 +267,7 @@ def test_avant_juillet_2008_rien_n_avance_le_pere(naissance, annoncee):
 def test_l_agent_de_bureau_apprend_quand_son_droit_s_ouvre():
     """Né en 1965 : soixante-deux ans et neuf mois sans service actif, qu'il demande sa pension en
     2025 ou en 2024 ; cinquante-neuf ans avec neuf années."""
-    attente = "il faut attendre 62,75 ans"
+    attente = "il faut attendre 62 ans et 9 mois."
     for depart in ("60", "59"):
         assert attente in rendre("/simuler", {
             **_AGENT, "liquidation": depart, "services_actifs_ieg": "0"})[1]

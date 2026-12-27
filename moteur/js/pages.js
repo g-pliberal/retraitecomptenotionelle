@@ -47,8 +47,10 @@ import {
   AGIRC_ARRCO as AGIRC_ARRCO_DU_CUMUL, COMPLEMENTAIRES_DES_INDEPENDANTS,
   COMPLEMENTAIRES_DES_LIBERAUX, PRIORITE as PRIORITE_DU_CUMUL,
 } from "./droit/cumul.js";
-import { partsDeLaMajoration } from "./droit/commun.js";
+import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
 import { coordonner } from "./droit/coordonner.js";
+import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
+import { effetDeLEmploiSuppose } from "./droit/sncf_ratp.js";
 import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
@@ -1046,8 +1048,9 @@ export function formulaire(saisie, contexte, comparaison = null) {
     g.champ("enfant_invalide", "Enfant invalide à 80 % ou plus",
       saisie.enfant_invalide, "facultatif : « 2:2006-04 », ou « 2 » depuis sa naissance",
       "text", { autocomplete: "off", spellcheck: "false" },
-      "La mère fonctionnaire, ou agente de l'électricité et du gaz, d'un enfant de plus "
-      + "d'un an invalide à 80 % ou plus part à tout âge après quinze ans de services, et la "
+      "La mère fonctionnaire, ou agente de l'électricité et du gaz, de la SNCF ou de la RATP, "
+      + "d'un enfant de plus d'un an invalide à 80 % ou plus part à tout âge après quinze ans de "
+      + "services, et la "
       + "maîtresse du privé touche alors l'avantage temporaire de l'État. Pour l'agent de l'électricité "
       + "et du gaz, mère ou père, il compte pour deux dans la majoration de pension s'il est reconnu "
       + "invalide avant ses vingt ans, et vaut 10 % à lui seul. Dites son rang dans "
@@ -5372,63 +5375,63 @@ function limitesDAgePassees(contexte, { carriere }) {
 }
 
 /**
- * Les dernières générations qu'un enfant, puis deux, font partir plus tôt, et le premier départ d'un
- * père qui y a droit : avant lui, la règle ne valait que pour les mères (`pereDesIeg`).
+ * Les régimes spéciaux dont le calcul suppose quelque chose de l'agent (action 193) : leur nom, leur
+ * caisse, l'emploi qu'il lui prête, faute de question au formulaire (présomption
+ * `emploi_de_conduite_ou_du_tableau_b`), et ce que la justice a dit des pères.
  */
-const DERNIERES_GENERATIONS_DES_PARENTS_IEG = Object.freeze([1963, 1966]);
-const PREMIER_DEPART_DES_PERES_IEG = new DateMois(2008, 7);
+const SUPPOSITIONS_DES_REGIMES_SPECIAUX = {
+  ieg: ["Électricité et gaz", "la CNIEG"],
+  sncf: ["SNCF", "la CPRPF", "à la conduite des trains.</strong> Il compte toutes vos années à la SNCF "
+    + "pour des années de conduite.", " En 2019, la Cour de cassation a donné raison à un père de "
+    + "trois enfants qui n'avait pas arrêté de travailler."],
+  ratp: ["RATP", "la CRP RATP", "au « tableau B ».</strong> Ce sont les machinistes, l'exploitation du "
+    + "métro et du RER, une partie de l'entretien."],
+};
+
+/** Ce que l'emploi supposé change au départ de l'agent (`sncf_ratp.effetDeLEmploiSuppose`), dit à lui. */
+const effetDeLEmploi = ({ age: ouvert, autre }) => (autre - ouvert < 1e-9
+  ? "Dans un autre emploi, votre pension pourrait être plus basse"
+  : `Votre droit s'ouvre à ${age(ouvert)}. Dans un autre emploi, ce serait plus tard, jusqu'à `
+    + `${age(autre)}, et votre pension pourrait être plus basse`)
+  + " : le formulaire ne sait pas encore le dire.";
 
 /**
- * Le père des industries électriques et gazières que ses enfants laisseraient partir plus tôt s'il a
- * « interrompu ou réduit » son activité pour chacun, ce que le calcul ne présume que de la mère
- * (fiche `depart_anticipe_parents_ieg`) : un ou deux, nés avant juillet 2008, jusqu'à la génération
- * où l'avantage s'éteint ; trois, avec quinze ans de services avant 2017 ; un enfant invalide, avec
- * quinze ans de services.
+ * Ce que le calcul suppose de l'agent des IEG, de la SNCF ou de la RATP qui part avec cette `carriere` :
+ * les services actifs qu'il prête au premier quand il n'en dit rien, l'emploi qu'il prête aux deux
+ * autres, si leur départ en dépend et qu'il ne le prouve pas, déjà parti plus tôt que tout autre emploi
+ * n'ouvre le droit, et celui des parents, qu'il n'avance qu'à la mère. Muet sans pension de ces régimes.
  */
-function pereDesIeg(carriere) {
-  if (carriere.sexe === "F"
-      || carriere.dateLiquidation.rang < PREMIER_DEPART_DES_PERES_IEG.rang) {
-    return false;
-  }
-  const nesAvant = (jour) => carriere.naissancesDesEnfants
-    .filter(([, naissance]) => naissance < jour).length;
-  const quinzeAnsAvant = (fin) => carriere.lignes.filter(
-    ({ affiliation, annee }) => affiliation === STATUT_IEG && annee < fin).length >= 15;
-  const enfants = Math.min(nesAvant("2008-07-01"), DERNIERES_GENERATIONS_DES_PARENTS_IEG.length);
-  return (enfants > 0
-      && Math.floor(carriere.generation) <= DERNIERES_GENERATIONS_DES_PARENTS_IEG[enfants - 1])
-    || (nesAvant("2017-01-01") >= 3 && quinzeAnsAvant(2017))
-    || (carriere.enfantInvalide !== null && quinzeAnsAvant(Infinity));
-}
-
-/**
- * Ce que le calcul suppose de l'agent des industries électriques et gazières (action 193) : les
- * services actifs qu'il lui prête quand il n'en dit rien, et le départ anticipé des parents, qu'il ne
- * sert qu'à la mère. Muet sans pension de ce régime.
- */
-function hypothesesDesIeg(contexte, saisie, comparaison) {
-  if (!comparaison.actuel.pensions_par_regime.some(
-    ({ regime, montant }) => regime === "ieg" && montant > 0)) {
-    return "";
-  }
+function hypothesesDesRegimesSpeciaux(contexte, saisie, { actuel }, carriere) {
+  const { scenarioActuel, catalogue } = contexte.simulateur();
+  const servis = new Set(actuel.pensions_par_regime
+    .filter(({ montant }) => montant > 0).map(({ regime }) => regime));
   const { valeur: presumes } = contexte.paquet.presomptions.services_actifs_des_ieg;
-  const notes = [];
-  if (saisie.services_actifs_ieg === null && (saisie.services_insalubres_ieg ?? 0) < presumes) {
-    notes.push("le calcul vous prête des services actifs.</strong> Sans réponse, il en compte de "
-      + `quoi faire ${presumes} ans, ou tous vos services si vous en avez moins. Ils avancent `
-      + "votre départ, jusqu'à cinq ans, et, si vous êtes embauché avant 2009, allongent votre "
-      + "durée de deux mois par an. Un emploi de bureau n'en compte pas : dites 0 au "
-      + "formulaire, votre départ sera plus tardif et votre pension peut être plus basse.");
-  }
-  if (pereDesIeg(comparaison.carriere)) {
-    notes.push("père, votre droit s'ouvre peut-être plus tôt.</strong> Après quinze ans de "
-      + "services, les enfants avancent le départ du parent qui a arrêté ou réduit son travail "
-      + "pour chacun d'eux ; le calcul le suppose de la mère, pas de vous. Si c'est votre cas, "
-      + "votre pension peut s'ouvrir avant l'âge retenu ici, et votre décote s'alléger : votre "
-      + "caisse, la CNIEG, vous dira quand.");
-  }
-  return notes.map((note) => `<div class="note"><strong>Électricité et gaz : ${note}</div>`)
-    .join("");
+  return Object.entries(SUPPOSITIONS_DES_REGIMES_SPECIAUX).filter(([code]) => servis.has(code))
+    .flatMap(([code, [nom, caisse, emploi, jugement = ""]]) => {
+      const periode = periodeDeLiquidation(catalogue.obtenir(code), carriere.dateLiquidation);
+      const effet = effetDeLEmploiSuppose(scenarioActuel, periode, carriere);
+      const prouve = carriere.anneeLiquidation < contexte.base.annee_courante
+        && effet?.autre > carriere.age_liquidation + 1e-9;
+      const notes = [];
+      if (effet !== null && !prouve) {
+        notes.push(`le calcul vous suppose ${emploi} ${effetDeLEmploi(effet)}`);
+      } else if (code === "ieg" && saisie.services_actifs_ieg === null
+          && (saisie.services_insalubres_ieg ?? 0) < presumes) {
+        notes.push("le calcul vous prête des services actifs.</strong> Sans réponse, il en compte de "
+          + `quoi faire ${presumes} ans, ou tous vos services si vous en avez moins. Ils avancent `
+          + "votre départ, jusqu'à cinq ans, et, si vous êtes embauché avant 2009, allongent votre "
+          + "durée de deux mois par an. Un emploi de bureau n'en compte pas : dites 0 au "
+          + "formulaire, votre départ sera plus tardif et votre pension peut être plus basse.");
+      }
+      if (pereDUnRegimeSpecial(scenarioActuel, periode, carriere)) {
+        notes.push("père, votre droit s'ouvre peut-être plus tôt.</strong> Les enfants avancent le "
+          + "départ du parent qui a arrêté ou réduit son travail pour chacun d'eux ; le calcul le "
+          + "suppose de la mère, pas de vous. Si c'est votre cas, votre pension peut s'ouvrir avant "
+          + `l'âge retenu ici, et votre décote s'alléger : votre caisse, ${caisse}, vous dira `
+          + `quand.${jugement}`);
+      }
+      return notes.map((note) => `<div class="note"><strong>${nom} : ${note}</div>`);
+    }).join("");
 }
 
 /**
@@ -6801,8 +6804,7 @@ function departDecrit(depart, court) {
  * taux du haut. Rien pour qui est déjà parti, ni pour qui saisit sa pension :
  * l'estimation officielle chiffre un départ à venir.
  */
-function estimationOfficielle(contexte, saisie, montants) {
-  const departs = contexte.departsDeLEstimation(saisie);
+function estimationOfficielle(contexte, saisie, montants, departs) {
   if (departs.length === 0) return "";
   const mensuel = (depart, etage) => (depart.etages[etage] ?? 0.0) / 12;
   const etages = ETAGES_ESTIMATION.filter(([etage]) =>
@@ -6880,6 +6882,44 @@ commencent que plus tard.</p>` : ""}
   l'estimation officielle leur prête « une évolution régulière », un peu plus
   rapide.${minimum}</p>
 </div>`;
+}
+
+/**
+ * L'âge à attendre quand le droit n'ouvre pas le départ demandé, tel que la page le `dite`, et la carrière
+ * `poursuivie` jusqu'à lui. C'est celui de la carrière arrêtée à ce départ : le conducteur qui s'arrête ne
+ * conduit plus à l'âge des conducteurs, et le droit lui en oppose un autre une fois là. À qui travaille
+ * encore, la page dit aussi le premier départ de l'estimation (`departs`), si continuer l'ouvre plus tôt.
+ */
+function attenteDuDroit(contexte, saisie, { carriere, actuel }, departs) {
+  if (actuel.age_ouverture_opposable === null) {
+    return { dite: "", poursuivie: carriere };
+  }
+  const { scenarioActuel } = contexte.simulateur(saisie.parametres(contexte.base));
+  const arretee = (quand) => scenarioActuel.calculer(
+    carriere.liquideeAu(saisie.partantA(quand).dateLiquidation));
+  const confirme = (quand) => {
+    const oppose = arretee(quand).age_ouverture_opposable;
+    return oppose !== null && oppose > quand + 1e-9 ? confirme(oppose) : quand;
+  };
+  // Son âge atteint, et non la seule complémentaire, qui s'ouvre avant la pension de base.
+  const ouvre = ({ liquidation_ouverte: ouverte, age_ouverture_opposable: oppose }, quand) => (
+    ouverte && (oppose === null || enMois(oppose) <= enMois(quand)));
+  const attendu = confirme(actuel.age_ouverture_opposable);
+  const premier = departs.find(({ quoi }) => quoi.includes("legal"))?.age ?? Infinity;
+  if (premier <= carriere.age_liquidation || premier >= attendu - 1e-9) {
+    return { dite: ` — il faut attendre ${age(attendu)}`, poursuivie: carriere };
+  }
+  const poursuivie = contexte.carriere(saisie.partantA(premier));
+  if (ouvre(arretee(premier), premier)) {
+    return { dite: ` — il faut attendre ${age(premier)}`, poursuivie };
+  }
+  const veille = carriere.dateLiquidation.plusMois(-1).annee;
+  const travaille = carriere.lignes.some(({ annee, type_periode: nature }) => (
+    annee === veille && nature === "emploi"));
+  return travaille && ouvre(scenarioActuel.calculer(poursuivie), premier)
+    ? { dite: ` — il faut attendre ${age(attendu)}, ou ${age(premier)} si vous continuez de `
+      + "travailler jusque-là", poursuivie }
+    : { dite: ` — il faut attendre ${age(attendu)}`, poursuivie: carriere };
 }
 
 function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
@@ -7135,15 +7175,17 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
       + "proposition lui substitue sa garantie vieillesse.</p>";
   }
 
+  const departs = contexte.departsDeLEstimation(saisie);
+  let carriereQuiOuvre = carriere;
   let ouverture = "";
   if (!comparaison.actuel.liquidation_ouverte) {
-    const age = comparaison.actuel.age_ouverture_opposable;
-    const attente = age === null ? "" : ` — il faut attendre ${g.nombre(age, 2)} ans`;
+    const { dite: attente, poursuivie } = attenteDuDroit(contexte, saisie, comparaison, departs);
+    carriereQuiOuvre = poursuivie;
     ouverture = '<p class="note avertissement">'
       + g.icone("triangle-alert", "Avertissement")
       + "<span>Le droit en vigueur <strong>n'ouvre pas"
       + "</strong> cette liquidation à "
-      + `${g.nombre(comparaison.carriere.age_liquidation, 2)} ans${attente}. `
+      + `${age(carriere.age_liquidation)}${attente}. `
       + "Ni l'âge légal du régime, ni le départ anticipé pour carrière longue "
       + "ou pour handicap ne le permettent. Le montant du système 1 reste "
       + "calculé, parce qu'il "
@@ -7210,7 +7252,8 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${fiabilite}
   ${capitalisation}
   ${minimum}
-  ${ouverture}${hypothesesDesIeg(contexte, saisie, comparaison)}${sansPensionDeSonRegime(contexte, comparaison)}\
+  ${ouverture}${hypothesesDesRegimesSpeciaux(contexte, saisie, comparaison, carriereQuiOuvre)}\
+${sansPensionDeSonRegime(contexte, comparaison)}\
 ${chomageSansRegime(contexte, comparaison)}\
 ${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   ${report}
@@ -7219,7 +7262,7 @@ ${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   <div class="fiches">${fiches}</div>
   ${resumeParcours(contexte, saisie, controle)}
 </div>
-${estimationOfficielle(contexte, saisie, montants)}
+${estimationOfficielle(contexte, saisie, montants, departs)}
 ${salaireNet(comparaison, saisie, contexte.paquet)}
 ${reversionDuConjoint(contexte, comparaison, saisie, montants)}
 <h2>Pour aller plus loin</h2>

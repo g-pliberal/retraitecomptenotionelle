@@ -157,6 +157,10 @@ class DureesRequisesRegimes:
     compter d'elle, la table ne répond plus, et la table commune reprend. Le
     code rural (R. 732-39) écrit la durée des non-salariés agricoles nés
     avant 1949 et renvoie, pour les suivants, à celle du régime général.
+
+    ET UNE TABLE PEUT NE VALOIR QU'À QUI RÉUNIT LES CONDITIONS AVANT UN ÂGE
+    (colonne `ouverture_avant`), la durée par année des articles 12-1 (SNCF,
+    cinquante-cinq ans) et 23-1 (RATP, soixante ans).
     """
 
     FICHIER = "duree_requise_regimes_speciaux.csv"
@@ -166,6 +170,7 @@ class DureesRequisesRegimes:
         self._depuis: dict[str, int] = {}
         self._age_de_lecture: dict[str, float] = {}
         self._age_minimum: dict[str, float] = {}
+        self._ouverture_avant: dict[str, float] = {}
         chemin = racine / "reference" / "legislation" / self.FICHIER
         if chemin.exists():
             with chemin.open(encoding="utf-8") as flux:
@@ -183,6 +188,9 @@ class DureesRequisesRegimes:
                     minimum = (ligne.get("age_minimum") or "").strip()
                     if minimum:
                         self._age_minimum[ligne["table"]] = float(minimum)
+                    avant = (ligne.get("ouverture_avant") or "").strip()
+                    if avant:
+                        self._ouverture_avant[ligne["table"]] = float(avant)
         self._generations = {cle: tuple(sorted(valeurs))
                              for cle, valeurs in self._table.items()}
 
@@ -195,7 +203,8 @@ class DureesRequisesRegimes:
         avant la date d'effet de la table, elle ne répond pas. Une table qui
         porte un âge de lecture répond, à qui réunit les conditions avant cet
         âge, pour la génération qui l'atteint ce mois-là. Une table qui porte
-        un âge minimum ne répond qu'à qui liquide à cet âge ou après.
+        un âge minimum ne répond qu'à qui liquide à cet âge ou après ; celle qui
+        porte un âge d'ouverture, qu'à qui réunit les conditions avant lui.
         """
         generations = self._generations.get(table)
         if not generations or ouverture < self._depuis[table]:
@@ -204,11 +213,14 @@ class DureesRequisesRegimes:
         if minimum is not None and (age_liquidation is None
                                     or age_liquidation < minimum):
             return None
+        date = DateMois.depuis_rang(ouverture)
+        atteinte = date.annee + (date.mois - 1) / 12
+        avant = self._ouverture_avant.get(table)
+        if avant is not None and atteinte - generation >= avant - 1e-3:
+            return None
         age = self._age_de_lecture.get(table)
         if age is not None:
-            date = DateMois.depuis_rang(ouverture)
-            generation = min(generation,
-                             round(date.annee - age + (date.mois - 1) / 12, 3))
+            generation = min(generation, round(atteinte - age, 3))
         lue = valeur_par_generation(self._table[table], generations, generation)
         return None if lue is None or lue[0] is None else lue
 
@@ -904,6 +916,8 @@ class FichesDatees:
             "bonification_services_classes_ieg",
             "age_ouverture_ieg_actifs", "depart_anticipe_parents_ieg", "duree_requise_ieg",
             "age_reference_decote_ieg", "exemptions_de_decote_ieg",
+            "age_ouverture_sncf_ratp", "duree_requise_sncf_ratp",
+            "depart_anticipe_parents_sncf", "depart_anticipe_parents_ratp",
             "surcote_sans_bonifications",
             "depart_anticipe_parents_trois_enfants",
             "majoration_enfants_plafond_fonction_publique",

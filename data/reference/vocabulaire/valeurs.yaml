@@ -323,7 +323,7 @@ listes:
       interruption_d_activite_par_la_mere:
         dit: la mère a interrompu ou réduit son activité pour chaque enfant, et elle seule
         valeur: remplie par la mère seule
-        appliquee_par: le paramètre beneficiaire (mere) des versions de la fiche enfants_fonction_publique, lu par MajorationsPourEnfants.par_enfant, et des fiches depart_anticipe_parents_trois_enfants, lu par departParentTroisEnfants (droit/ouvrir.js), et depart_anticipe_parents_ieg, lu par enfantsRetenus (droit/ieg.js)
+        appliquee_par: le paramètre beneficiaire (mere) des versions de la fiche enfants_fonction_publique, lu par MajorationsPourEnfants.par_enfant, et des fiches depart_anticipe_parents_trois_enfants, lu par departParentTroisEnfants (droit/ouvrir.js), et depart_anticipe_parents_ieg, depart_anticipe_parents_sncf et depart_anticipe_parents_ratp, lu par enfantsRetenus (droit/regimes_speciaux.js)
         entrera_a: compter_les_durees
         raison: >-
           depuis la loi du 21 août 2003, la bonification de L. 12 b va à chaque
@@ -331,8 +331,9 @@ listes:
           de R. 13 ; depuis la loi du 30 décembre 2004, le départ anticipé du
           parent de trois enfants aussi, dans celles de R. 37, que le congé de
           maternité remplit ; de même aux industries électriques et gazières depuis
-          juillet 2008 (annexe 3 du statut, articles 13 et 16) ; le formulaire ne
-          demande ni les congés ni la quotité de chacun
+          juillet 2008 (annexe 3 du statut, articles 13 et 16), à la SNCF (décret
+          n° 2008-639, article 3) et à la RATP (n° 2008-637, articles 6 et 9) ; le
+          formulaire ne demande ni les congés ni la quotité de chacun
       demande_de_pension_avant_2011:
         dit: le parent de trois enfants dont la pension prend effet au plus tard le 1er juillet 2011 l'a demandée avant le 1er janvier 2011
         valeur: demandée avant le 1er janvier 2011
@@ -775,6 +776,23 @@ listes:
           poste n'en ont aucune dans leur emploi (CNIEG, annuaire statistique
           2025) : le formulaire la demande, et une réponse, zéro compris, prend
           la place de la présomption
+      emploi_de_conduite_ou_du_tableau_b:
+        dit: >-
+          l'agent de la SNCF conduit les trains, et celui de la RATP tient un
+          emploi du tableau B, pendant tous ses services à l'entreprise
+        valeur: agent de conduite à la SNCF, agent du tableau B à la RATP
+        appliquee_par: >-
+          situationDeLAgent (moteur/js/droit/sncf_ratp.js), qui compte à cet
+          emploi tous ses services à l'entreprise, sauf quand le classement est
+          retiré pour chiffrer ce qu'il coûte (categorie_active)
+        entrera_a: preparer_la_chronologie
+        raison: >-
+          le formulaire n'offre qu'un statut par entreprise, celui de l'âge de
+          départ le plus bas. Il n'est pas le plus fréquent : en 2017, les
+          agents de conduite font moins de 10 % des départs de la SNCF, et ceux
+          qui partent dix ans plus tôt environ 40 % de ceux de la RATP (Cour des
+          comptes, juillet 2019). Un autre agent ouvre son droit cinq ans plus
+          tard à la SNCF, et jusqu'à dix ans plus tard à la RATP
       residence_en_france:
         dit: >-
           l'assuré qui ne déclare pas de résidence hors de France réside en

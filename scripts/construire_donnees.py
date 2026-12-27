@@ -2077,8 +2077,8 @@ def _complement_differentiel_rco() -> dict:
 def _durees_requises_regimes() -> dict:
     """Durée requise propre à un régime spécial, par table et par génération,
     avec le mois (rang) à compter duquel chaque table vaut, l'âge auquel une
-    table se lit et l'âge de liquidation à partir duquel elle vaut, quand
-    elle en porte."""
+    table se lit, l'âge de liquidation à partir duquel elle vaut et celui avant
+    lequel le droit doit s'ouvrir, quand elle en porte."""
     from retraite_notionnelle.donnees.tables_du_droit import DureesRequisesRegimes
 
     tables = DureesRequisesRegimes(DONNEES)
@@ -2089,6 +2089,8 @@ def _durees_requises_regimes() -> dict:
                if table in tables._age_de_lecture else {}),
             **({"age_minimum": tables._age_minimum[table]}
                if table in tables._age_minimum else {}),
+            **({"ouverture_avant": tables._ouverture_avant[table]}
+               if table in tables._ouverture_avant else {}),
             "lignes": {
                 (str(int(generation)) if float(generation).is_integer()
                  else str(generation)): [trimestres, retranche, int(fiabilite)]

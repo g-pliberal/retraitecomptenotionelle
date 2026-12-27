@@ -2257,12 +2257,21 @@ export class Saisie {
   /**
    * La saisie de qui part à `age` : les métiers et les périodes sans emploi qui
    * commencent après n'en sont pas encore, et une activité ajoutée s'arrête au
-   * départ. Le reste ne bouge pas, et `verifier` refuse ce que l'âge y rend
-   * incohérent.
+   * départ. L'interruption qui court encore à la veille du départ déclaré va
+   * jusqu'à un départ plus tardif, comme le dernier métier : sans elle, qui ne
+   * travaille plus retravaillerait l'année d'après. Le reste ne bouge pas, et
+   * `verifier` refuse ce que l'âge y rend incohérent.
    */
   partantA(age) {
     const autre = new Saisie({ ...this, liquidation: age });
     const depart = autre.dateLiquidation.rang;
+    const veille = this.dateLiquidation.plusMois(-1).annee;
+    const motif = this.interruptionsAnalysees().get(veille);
+    if (motif !== undefined && depart > this.dateLiquidation.rang) {
+      // En tête du champ, dont la dernière plage l'emporte : ce qu'il dit d'une année d'après reste.
+      const fin = autre.dateLiquidation.plusMois(-1).annee;
+      autre.interruptions = `${veille}:${fin}:${motif}, ${this.interruptions}`;
+    }
     const lignes = this.lignesCarriere;
     const gardees = lignes.filter(
       ({ debut }, rang) => rang === 0 || autre.dateDe(debut).rang < depart);

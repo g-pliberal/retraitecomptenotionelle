@@ -35,7 +35,7 @@ inventaire:
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
 caisse:
-  relue: {le: 2026-12-27, regle: "31fa0b39f618"}
+  relue: {le: 2026-12-27, regle: "fe49f46abed4"}
   ident: ratp
   rang: 255
   famille: special
@@ -70,7 +70,9 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion]
-    notes: 50 ans pour les tables de roulement, 55 ans pour les autres agents.
+    notes: >-
+      50 ans au tableau B, 55 au tableau A, 60 dans les services sédentaires
+      (fiche `age_ouverture_sncf_ratp`).
   - du: 2008-07-01
     au: 2017-01-01
     # Le règlement de 2008 vaut pour les pensions prenant effet à compter du
@@ -136,7 +138,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     age_table: ratp_roulant_2011
-    duree_requise_table: [ratp_2014]
+    duree_requise_table: [ratp_2014, ratp_calendrier_a_60]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -156,11 +158,15 @@ liquidation:
       puis quatre mois de plus par année de naissance jusqu'à
       cinquante-deux ans pour les agents nés à compter de 1972 ; même
       calendrier de cinquante-cinq à cinquante-sept ans pour le tableau A.
-      La fiche le lit PAR GÉNÉRATION (`age_table`) : chaque agent a l'âge
-      de sa génération, quelle que soit l'année où il part, et non celui
-      de la seule génération qui l'atteint l'année de la liquidation,
-      comme le faisaient ses périodes annuelles. L'âge de référence de la
-      décote (`bareme_decote: decote_regimes_speciaux`) suit, cinq ans au-dessus.
+      L'agent qui n'a pas les années de services du tableau B a l'âge «
+      des autres cas », soixante à soixante-deux ans (fiche
+      `age_ouverture_sncf_ratp`). L'un et l'autre se lisent PAR
+      GÉNÉRATION (`age_table`) : chaque agent a l'âge de sa génération,
+      quelle que soit l'année où il part, et non celui de la seule
+      génération qui l'atteint l'année de la liquidation, comme le
+      faisaient ses périodes annuelles. L'âge de référence de la décote
+      (`bareme_decote: decote_regimes_speciaux`) suit, cinq ans
+      au-dessus.
       LA DURÉE REQUISE SE LIT À LA DATE OÙ L'AGENT RÉUNIT LES CONDITIONS,
       pour les retraités comme pour les actifs. La réforme de 2008 la fait
       monter de 151 à 166 trimestres selon cette date, de juillet 2008 à
@@ -188,7 +194,7 @@ liquidation:
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     age_table: ratp_roulant_2023
-    duree_requise_table: [ratp_avant_60, ratp, ratp_2014]
+    duree_requise_table: [ratp_avant_60, ratp, ratp_2014, ratp_calendrier_a_60]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -199,9 +205,9 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
     # « pour les assurés remplissant les conditions de liquidation de la pension avant le 1er janvier 2025 », « l'âge
-    # d'ouverture des droits » d'avant : soixante-deux ans, et vingt-sept années de services pour le départ du tableau B
-    # (décret n° 2008-637, article 51-1, IX ; fiche `age_surcote_sncf_ratp`)
-    age_surcote_droit_ouvert_avant: {jour: 2025-01-01, age: 62, services_annees: 27}
+    # d'ouverture des droits » d'avant, soixante-deux ans (décret n° 2008-637, article 51-1, IX ; fiche
+    # `age_surcote_sncf_ratp`)
+    age_surcote_droit_ouvert_avant: {jour: 2025-01-01, age: 62}
     avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, surcote_parentale]
     notes: >-
       LE RELÈVEMENT DE LA LOI DU 14 AVRIL 2023 EST ÉTALÉ PAR GÉNÉRATION,
@@ -217,8 +223,9 @@ liquidation:
       (1978), neuf mois (1979), cinquante-quatre ans à compter de 1980 ;
       son 2° celui du tableau A de cinquante-sept à cinquante-neuf ans,
       générations 1968 à 1975 ; son 3° celui des autres agents de soixante
-      à soixante-quatre ans. La fiche lit le tableau B PAR GÉNÉRATION (`age_table:
-      ratp_roulant_2023`), pour tous les agents.
+      à soixante-quatre ans. La fiche `age_ouverture_sncf_ratp` lit le premier et
+      le dernier PAR GÉNÉRATION, selon que l'agent a ou non les années de services
+      du tableau B.
       L'ÂGE DE RÉFÉRENCE DE LA DÉCOTE EST L'ÂGE D'OUVERTURE FINAL MAJORÉ
       DE TROIS ANS, ET NON L'ÂGE DE L'ASSURÉ MAJORÉ DE CINQ. Le 1° du I de
       l'article 24 (LEGIARTI000047914227) le fixe à « l'âge minimum

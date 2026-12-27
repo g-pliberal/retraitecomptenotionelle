@@ -1249,6 +1249,60 @@ avantages:
         Conseil d'orientation des retraites, en mai 2016 (document n° 9.2), la part des
         départs anticipés au titre des enfants dans chaque génération, sans leur coût.
 
+  - code: depart_anticipe_parents_sncf
+    libelle: Départ anticipé des parents de la SNCF
+    famille: age_et_bonifications
+    quoi: >-
+      Après quinze ans de services, le parent de trois enfants, ou d'un enfant invalide à
+      80 %, a sa pension à tout âge. Le décret du 18 mars 2011 éteint le départ des trois
+      enfants : ils doivent être là, comme les quinze ans, avant 2017. Le règlement d'avant
+      juillet 2008, qui n'est pas dans les index, l'ouvrait déjà aux mères.
+    base_legale: [décret n° 2008-639 articles 3 et 37-1, décret n° 2011-291]
+    fiches: [depart_anticipe_parents_sncf]
+    creation: 2008
+    fin: null
+    regimes: SNCF
+    etat_modele: integre
+    ligne_cascade: null
+    pourquoi_pas_chiffre: >-
+      Un âge, pas un montant, comme la carrière longue : le moteur le sert à la
+      mère par la fiche `depart_anticipe_parents_sncf`, et aucun retrait ne le mesure
+      encore.
+    sans_chiffre: >-
+      servi, pas encore mesuré : un âge, pas un montant
+    cout:
+      mesurable_par: aucune
+      note: >-
+        PAS ENCORE MESURÉ. Le retrait se ferait en vidant la fiche.
+
+  - code: depart_anticipe_parents_ratp
+    libelle: Départ anticipé des parents de la RATP
+    famille: age_et_bonifications
+    quoi: >-
+      Chaque enfant né avant juillet 2008 avance d'un an l'âge de départ du parent, et
+      retire un an aux services qu'il demande ; après quinze ans de services, trois
+      enfants, ou un enfant invalide à 80 %, ouvrent la pension à tout âge. Le décret du
+      18 mars 2011 éteint les deux premiers droits à qui n'en réunit les conditions que
+      depuis 2017. Le règlement d'avant juillet 2008, qui n'est pas dans les index, les
+      ouvrait déjà aux mères.
+    base_legale: [décret n° 2008-637 articles 6 9 et 51-1, décret n° 2011-292]
+    fiches: [depart_anticipe_parents_ratp]
+    creation: 2008
+    fin: null
+    regimes: RATP
+    etat_modele: integre
+    ligne_cascade: null
+    pourquoi_pas_chiffre: >-
+      Un âge, pas un montant, comme la carrière longue : le moteur le sert à la
+      mère par la fiche `depart_anticipe_parents_ratp`, et aucun retrait ne le mesure
+      encore.
+    sans_chiffre: >-
+      servi, pas encore mesuré : un âge, pas un montant
+    cout:
+      mesurable_par: aucune
+      note: >-
+        PAS ENCORE MESURÉ. Le retrait se ferait en vidant la fiche.
+
   - code: age_jouissance_militaire
     chiffre_par: scripts/cout_avantages.py
     libelle: Jouissance immédiate de la pension militaire

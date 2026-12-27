@@ -404,20 +404,10 @@ versions:
 approximations:
 - version: [soixante_quatre_ans]
   ecart: >-
-    à la RATP, le modèle demande vingt-sept années de services pour tenir le droit ouvert avant
-    2025 ; le 2° du IV de l'article 51-1 n'en demande que vingt-cinq à vingt-six ans et huit mois
-    à qui en avait vingt-cinq avant 2022, ce qui ne change rien à l'agent resté à la Régie. Le droit
-    ouvert avant 2025 par une carrière longue ou au titre des enfants n'est pas lu, le modèle ne
-    portant pas ces départs : parents de trois enfants qui avaient quinze ans de services avant
-    2017 (article 51-1, I, 1°) ; parents d'enfants nés avant juillet 2008, à qui le V ôte encore, en
-    âge et en services, de deux à dix mois par enfant
-  effet: >-
-    la conductrice née en janvier 1973, entrée en janvier 1993, mère de deux enfants et partie en
-    janvier 2037 pouvait partir en septembre 2024 : huit trimestres de surcote ordinaire,
-    51 590,53 € par an, et le modèle lui en sert quatre, ceux des parents, 49 245,50 €. Celle de
-    trois enfants née en janvier 1970, salariée depuis janvier 1989, entrée à la Régie en janvier
-    2000 et partie en janvier 2034 a 40 344,38 € de la Régie au lieu de 42 265,54 €, avant sa
-    majoration
+    à la RATP, le droit qu'une carrière longue ouvrait avant 2025 (article 7-1) n'est pas lu :
+    l'agent qui n'avait pas encore les années de services de son emploi est renvoyé à l'âge de sa
+    génération, soixante-deux ans et trois mois à soixante-trois ans, et non à soixante-deux
+  effet: non mesuré
 effet: >-
   Le modèle comptait la surcote depuis l'âge d'ouverture de la fiche — cinquante-quatre
   ans pour un agent de conduite né en 1980. Le défaut ne se voyait pas tant que
@@ -496,6 +486,15 @@ historique:
   2026-12-27 — à la RATP, qui remplissait les conditions de liquidation avant 2025 garde l'âge
   d'avant (article 51-1, IX), et la surcote des parents est servie aux deux régimes (fiche
   `surcote_parentale`).
+- >-
+  2026-12-27 — ce droit d'avant 2025 se lit avec les années de services relevées selon l'année où
+  l'agent en a vingt-cinq, et avec les enfants de l'agente (action 193 ; fiches
+  `age_ouverture_sncf_ratp` et `depart_anticipe_parents_ratp`). La conductrice née en janvier 1973,
+  entrée en janvier 1993, mère de deux enfants et partie en janvier 2037 pouvait partir en septembre
+  2024 : huit trimestres de surcote ordinaire et non quatre, ceux des parents, 51 590,53 € par an et
+  non 49 245,50 €. Celle de trois enfants née en janvier 1970, salariée depuis janvier 1989, entrée
+  à la Régie en janvier 2000 et partie en janvier 2034 a 42 015,45 € de la Régie, et non
+  40 344,38 €, avant sa majoration.
 reformes:
 - regimes_speciaux_2008
 - woerth_2010
@@ -509,11 +508,11 @@ code:
     décalé de cinq générations que les décrets de la SNCF (article 37-1, IV) et de la
     RATP (article 51-1, II, 3°) écrivent, soixante-quatre ans à compter de la génération
     1970 —, et non au-delà de l'âge d'ouverture de la période ; à la RATP depuis 2025,
-    `age_surcote_droit_ouvert_avant` garde soixante-deux ans au plus à l'agent dont le droit
-    s'ouvrait et dont les vingt-sept années de services étaient faites avant la période.
+    `age_surcote_droit_ouvert_avant` garde soixante-deux ans au plus à l'agent dont le droit,
+    âge, services et enfants (`sncf_ratp.ouvertureDuDroit`), s'ouvrait avant la période.
   javascript: >-
     moteur/js/droit/ouvrir.js : ageSurcote, ageSurcoteDuDroitOuvertAvant ;
-    moteur/js/droit/liquider.js :
+    moteur/js/droit/sncf_ratp.js : ouvertureDuDroit ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime, trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js :
     AgesSurcoteRegimesSpeciaux
   parametres: >-
@@ -521,6 +520,7 @@ code:
     regimes/sncf.yaml : age_surcote_regimes_speciaux, surcote_par_trimestre ;
     regimes/ratp.yaml : age_surcote_droit_ouvert_avant ;
     legislation/age_surcote_regimes_speciaux.csv : age
-  tests: [tests/test_sncf_ratp.py, tests/test_surcote_regimes_speciaux.py,
+  tests: [tests/test_sncf_ratp.py, tests/test_ouverture_du_droit_sncf_ratp.py,
+    tests/test_surcote_regimes_speciaux.py,
     tests/test_simulateur.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

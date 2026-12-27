@@ -76,11 +76,13 @@ export class DureesRequisesRegimes {
     this._tables = Object.fromEntries(
       Object.entries(paquet.durees_requises_regimes ?? {})
         .map(([table, {
-          depuis, age_de_lecture: ageDeLecture, age_minimum: ageMinimum, lignes,
+          depuis, age_de_lecture: ageDeLecture, age_minimum: ageMinimum,
+          ouverture_avant: ouvertureAvant, lignes,
         }]) => [
           table, {
             depuis, ageDeLecture: ageDeLecture ?? null,
             ageMinimum: ageMinimum ?? null,
+            ouvertureAvant: ouvertureAvant ?? Infinity,
             lignes: new TableParGeneration(lignes),
           },
         ]),
@@ -89,8 +91,10 @@ export class DureesRequisesRegimes {
 
   /**
    * Une table ne répond qu'à qui réunit les conditions à compter de sa date
-   * d'effet (`ouverture`, rang du mois), et, si elle porte un âge minimum, qu'à
-   * qui liquide à cet âge ou après — portage de `DureesRequisesRegimes`.
+   * d'effet (`ouverture`, rang du mois), avant l'âge qu'elle porte
+   * (`ouverture_avant` : SNCF, article 12-1 ; RATP, article 23-1), et, si elle a
+   * un âge minimum, qu'à qui liquide à cet âge ou après — portage de
+   * `DureesRequisesRegimes`.
    * @returns {[number, number, number] | null} trimestres, retranchés pour la décote, fiabilité.
    */
   ligne(table, generation, ouverture, ageLiquidation = null) {
@@ -103,12 +107,13 @@ export class DureesRequisesRegimes {
             || ageLiquidation < lue.ageMinimum)) {
       return null;
     }
-    let lueA = generation;
-    if (lue.ageDeLecture !== null) {
-      const date = DateMois.depuisRang(ouverture);
-      lueA = Math.min(generation, Math.round(
-        (date.annee - lue.ageDeLecture + (date.mois - 1) / 12) * 1000) / 1000);
+    const { annee, mois } = DateMois.depuisRang(ouverture);
+    const atteinte = annee + (mois - 1) / 12;
+    if (atteinte - generation >= lue.ouvertureAvant - 1e-3) {
+      return null;
     }
+    const lueA = lue.ageDeLecture === null ? generation
+      : Math.min(generation, Math.round((atteinte - lue.ageDeLecture) * 1000) / 1000);
     // Une ligne sans trimestres arrête la table : la table commune reprend.
     const valeur = lue.lignes.valeur(lueA);
     return valeur === null || valeur === undefined || valeur[0] === null

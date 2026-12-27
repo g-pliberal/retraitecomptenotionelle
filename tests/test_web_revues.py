@@ -2833,9 +2833,10 @@ def test_droits_non_cotises_disent_ce_que_le_moteur_sert(page, contexte):
     non_mesures = [a for a in contexte.inventaire_avantages().avantages
                    if a.etat_modele == "integre" and a.mesurable_par == "aucune"]
     # Le cinquième, le talon des navigants, intégré le 4 décembre 2026 ; le
-    # sixième, le minimum des chemins de fer secondaires, le 5 décembre 2026 ; le septième, le
-    # départ anticipé des parents de l'électricité et du gaz, le 27 décembre 2026.
-    assert len(non_mesures) == 7
+    # sixième, le minimum des chemins de fer secondaires, le 5 décembre 2026 ; les trois derniers,
+    # le départ anticipé des parents de l'électricité et du gaz, de la SNCF et de la RATP, le 27
+    # décembre 2026.
+    assert len(non_mesures) == 9
     assert "ne sont pas encore mesurés" in texte
     for avantage in non_mesures:
         assert avantage.libelle in texte

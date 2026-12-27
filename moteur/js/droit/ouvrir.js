@@ -34,6 +34,7 @@ import * as etranger from "./etranger.js";
 import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
+import * as sncfRatp from "./sncf_ratp.js";
 
 export { SANS_DATE_D_EFFET };
 
@@ -1779,6 +1780,29 @@ function ageDeLaLimite(moteur, periode, carriere) {
     ? limiteAge.ouvertureALaLimite(moteur, carriere, periode.regime) : null;
 }
 
+/**
+ * L'ouverture du droit que donnent ses services et ses enfants à l'agent des IEG, de la SNCF ou de la
+ * RATP ; `null` ailleurs. `aInterrompu`, s'il a interrompu son activité pour chacun ; à défaut, ce que
+ * le calcul en présume.
+ */
+const ouvertureDuRegimeSpecial = (moteur, periode, carriere, aInterrompu) => (
+  ieg.ouvertureDuDroit(moteur, periode, carriere, aInterrompu)
+    ?? sncfRatp.ouvertureDuDroit(moteur, periode, carriere, aInterrompu));
+
+/**
+ * Le père que ses enfants laisseraient partir plus tôt de ce régime s'il a « interrompu ou réduit » son
+ * activité pour chacun, ce que le calcul ne présume que de la mère (fiches `depart_anticipe_parents_ieg`,
+ * `depart_anticipe_parents_sncf` et `depart_anticipe_parents_ratp`).
+ */
+export function pereDUnRegimeSpecial(moteur, periode, carriere) {
+  if (carriere.sexe === "F") {
+    return false;
+  }
+  const sien = ouvertureDuRegimeSpecial(moteur, periode, carriere);
+  return sien !== null
+    && ouvertureDuRegimeSpecial(moteur, periode, carriere, true).age < sien.age - 1e-9;
+}
+
 /** L'âge d'ouverture que donnent la génération, la catégorie et les services. */
 function ageOuvertureDesServices(moteur, periode, carriere) {
   const derogation = derogationActive(moteur, periode, carriere);
@@ -1797,9 +1821,9 @@ function ageOuvertureDesServices(moteur, periode, carriere) {
   if (banque !== null) {
     return banque;
   }
-  const electricien = ieg.ouvertureDuDroit(moteur, periode, carriere);
-  if (electricien !== null) {
-    return electricien.age;
+  const special = ouvertureDuRegimeSpecial(moteur, periode, carriere);
+  if (special !== null) {
+    return special.age;
   }
   const anticipation = anticipationDeLaFiche(moteur, periode, carriere);
   if (anticipation !== null) {
@@ -2062,24 +2086,18 @@ export function ageSurcote(moteur, periode, carriere) {
 
 /**
  * L'âge de la surcote que son règlement garde à l'assuré « remplissant les conditions de
- * liquidation de la pension avant » un jour, l'âge et les services de son départ (RATP, décret
- * n° 2008-637, article 51-1, IX ; Banque de France, article 69, VI) ; `Infinity` aux autres. Les
- * IEG ont leur propre lecture (`ieg.ageDeLaSurcote`).
+ * liquidation de la pension avant » un jour (RATP, décret n° 2008-637, article 51-1, IX ; Banque de
+ * France, article 69, VI) ; `Infinity` aux autres. Les IEG ont leur propre lecture
+ * (`ieg.ageDeLaSurcote`).
  */
 function ageSurcoteDuDroitOuvertAvant(moteur, periode, carriere) {
   const garde = periode.age_surcote_droit_ouvert_avant ?? null;
   if (garde === null) {
     return Infinity;
   }
-  const limite = premierMoisDepuis(garde.jour).rang;
-  if (garde.services_annees) {
-    const { statuts } = servicesDansLeRegime(moteur, periode, carriere);
-    const faits = carriere.dateDeService(statuts, garde.services_annees);
-    if (faits === null || faits.rang >= limite) {
-      return Infinity;
-    }
-  }
-  return moisOuvertureDesDroits(moteur, periode, carriere) < limite ? garde.age : Infinity;
+  const ouvert = sncfRatp.ouvertureDuDroit(moteur, periode, carriere)?.mois.rang
+    ?? moisOuvertureDesDroits(moteur, periode, carriere);
+  return ouvert < premierMoisDepuis(garde.jour).rang ? garde.age : Infinity;
 }
 
 function ageSurcoteDeLaPeriode(moteur, periode, carriere) {
@@ -2836,9 +2854,10 @@ function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere, titre) {
   if (periode.bareme_decote === BAREME_BANQUE_DE_FRANCE) {
     return ageAnnulationBanqueDeFrance(moteur, periode, carriere);
   }
-  const electricien = ieg.ageDAnnulationDeLaDecote(moteur, periode, carriere);
-  if (electricien !== null) {
-    return electricien;
+  const special = ieg.ageDAnnulationDeLaDecote(moteur, periode, carriere)
+    ?? sncfRatp.ageDAnnulationDeLaDecote(moteur, periode, carriere);
+  if (special !== null) {
+    return special;
   }
   if (periode.age_table) {
     const propres = moteur.agesRegimes.ages(periode.age_table, carriere.generation);
@@ -2997,24 +3016,24 @@ export function anneeOuvertureDesDroits(moteur, periode, carriere, anneeLiquidat
 
 /**
  * Le mois où cet âge d'ouverture a ouvert le droit (`moisDeLaDerogation`, pour l'emploi classé, et
- * `ieg.ouvertureDuDroit`, dont les services peuvent s'achever après l'âge).
+ * `ouvertureDuRegimeSpecial`, dont les services peuvent s'achever après l'âge).
  */
 function moisDeLAge(moteur, periode, carriere, age) {
   const derogation = derogationActive(moteur, periode, carriere);
   if (derogation !== null && Math.abs(age - derogation.ageOuverture) < 1e-9) {
     return moisDeLaDerogation(moteur, periode, carriere);
   }
-  const electricien = ieg.ouvertureDuDroit(moteur, periode, carriere);
-  return electricien !== null && Math.abs(age - electricien.age) < 1e-9
-    ? electricien.mois : carriere.moisDeLAnniversaire(age);
+  const special = ouvertureDuRegimeSpecial(moteur, periode, carriere);
+  return special !== null && Math.abs(age - special.age) < 1e-9
+    ? special.mois : carriere.moisDeLAnniversaire(age);
 }
 
 /**
- * Le droit que ses enfants ouvrent à l'agente des IEG sans condition d'âge, si c'est lui qui ouvre sa
- * pension ; `null` sinon.
+ * Le droit que ses enfants ouvrent sans condition d'âge à l'agente des IEG, de la SNCF ou de la RATP,
+ * si c'est lui qui ouvre sa pension ; `null` sinon.
  */
-function electricienneSansAge(moteur, periode, carriere) {
-  const droit = ieg.ouvertureDuDroit(moteur, periode, carriere);
+function agenteSansAge(moteur, periode, carriere) {
+  const droit = ouvertureDuRegimeSpecial(moteur, periode, carriere);
   return droit !== null && droit.sansAge
     && Math.abs(ageOuverture(moteur, periode, carriere) - droit.age) < 1e-9 ? droit : null;
 }
@@ -3024,7 +3043,7 @@ function electricienneSansAge(moteur, periode, carriere) {
  * départ ; à la mère de trois enfants, celui que son règlement retient, même après son départ.
  */
 export function moisOuvertureDesDroits(moteur, periode, carriere) {
-  const parent = electricienneSansAge(moteur, periode, carriere);
+  const parent = agenteSansAge(moteur, periode, carriere);
   if (parent !== null) {
     return parent.lecture.mois.rang;
   }
@@ -3037,7 +3056,7 @@ export function moisOuvertureDesDroits(moteur, periode, carriere) {
  * ou celui que l'agente aurait si ses enfants ne la dispensaient pas de toute condition d'âge.
  */
 export function ageMinimum(moteur, periode, carriere) {
-  return electricienneSansAge(moteur, periode, carriere)?.lecture.age
+  return agenteSansAge(moteur, periode, carriere)?.lecture.age
     ?? ageOuverture(moteur, periode, carriere);
 }
 
@@ -3049,6 +3068,10 @@ export function dureePropre(moteur, periode, carriere) {
     return null;
   }
   const ouverture = moisOuvertureDesDroits(moteur, periode, carriere);
+  const desCheminots = sncfRatp.dureePropre(moteur, periode, carriere, ouverture);
+  if (desCheminots !== null) {
+    return desCheminots;
+  }
   for (const table of tables) {
     const ligne = moteur.dureesRequisesRegimes.ligne(
       table, carriere.generation, ouverture, carriere.age_liquidation,
