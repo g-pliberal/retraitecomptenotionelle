@@ -1048,7 +1048,9 @@ export function formulaire(saisie, contexte, comparaison = null) {
       "text", { autocomplete: "off", spellcheck: "false" },
       "La mère fonctionnaire, ou agente de l'électricité et du gaz, d'un enfant de plus "
       + "d'un an invalide à 80 % ou plus part à tout âge après quinze ans de services, et la "
-      + "maîtresse du privé touche alors l'avantage temporaire de l'État. Dites son rang dans "
+      + "maîtresse du privé touche alors l'avantage temporaire de l'État. Pour l'agent de l'électricité "
+      + "et du gaz, mère ou père, il compte pour deux dans la majoration de pension s'il est reconnu "
+      + "invalide avant ses vingt ans, et vaut 10 % à lui seul. Dites son rang dans "
       + "l'ordre des naissances, la sienne dite, et le mois où son invalidité "
       + "est reconnue, s'il ne l'est pas depuis sa naissance."),
     g.champ("interruptions", "Interruptions", saisie.interruptions,

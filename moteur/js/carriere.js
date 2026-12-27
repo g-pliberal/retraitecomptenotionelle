@@ -1827,6 +1827,18 @@ export class Carriere {
   }
 
   /**
+   * Combien de ses enfants sont invalides à 80 % à ce `jour`, reconnus tels avant leur
+   * anniversaire de tant d'`ans`.
+   */
+  enfantsInvalidesAvant(ans, jour) {
+    return this.naissancesDesEnfants.filter(([enfant, naissance]) => {
+      const depuis = chrono.invaliditeDeLEnfant(this.chronologie, enfant);
+      return depuis !== null && depuis <= jour
+        && depuis < `${Number(naissance.slice(0, 4)) + ans}${naissance.slice(4)}`;
+    }).length;
+  }
+
+  /**
    * Génération, mois compris — la clé des tables par génération. Deux textes
    * ne coupent pas au 1er janvier : la loi du 9 novembre 2010 vise les assurés
    * nés à compter du 1er juillet 1951, celle du 14 avril 2023 ceux nés à

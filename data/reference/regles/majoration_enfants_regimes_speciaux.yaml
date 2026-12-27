@@ -4,7 +4,7 @@ intitule: >-
   Majoration pour enfants des régimes spéciaux : 10 % pour trois enfants et 5 %
   par enfant au-delà à la SNCF, à la RATP, aux IEG, à la CRPCEN, au SEITA, à l'Opéra
   et à la Comédie-Française ; 8,5 % puis 4,25 % à la Banque de France ; un dixième,
-  sans supplément, aux mines.
+  sans supplément, aux mines. Aux IEG, l'enfant invalide à 80 % compte pour deux.
 regimes:
 - banque_de_france
 - comedie_francaise
@@ -22,6 +22,9 @@ effet: >-
   10 % au lieu de 8,5. Et rien du tout aux mineurs, à l'Opéra ni à la Comédie-Française,
   dont les fiches ne déclaraient pas la majoration. Barème `taux_majoration_enfants`
   de chaque période ; `test_les_regimes_speciaux_majorent_par_enfant_au_dela_de_trois`.
+  Aux IEG, depuis juillet 2008, la mère d'un enfant unique invalide à 80 %, née en mars 1966,
+  entrée en janvier 1992 et partie en avril 2024, reçoit 34 891,96 euros par an au lieu de 31 719,96 :
+  10 % de plus, que le modèle ne servait pas ; avec un second enfant, 36 990,72 au lieu de 33 627,93.
 sources:
   lu_le: 2026-09-23
   prochaine_relecture: 2027-06-30
@@ -35,8 +38,18 @@ sources:
   - >-
     Le jour où la majoration commence. Le modèle la sert dès le départ, quand le parent ne
     l'a qu'aux seize ans de l'enfant à la SNCF (article 16) et à la RATP (article 25, IV),
-    ou après neuf ans de charge aux IEG (article 21, I) : la mère de trois enfants qui part
-    avant la reçoit trop tôt. Et l'enfant invalide à 80 %, que les IEG comptent pour deux.
+    ou après neuf ans de charge aux IEG (article 21, I), « le 1er jour du mois qui suit » (circulaire
+    de la CNIEG n° 2024/02, § 4) : la mère de trois enfants, ou d'un seul qui est invalide, qui part
+    avant la reçoit trop tôt. À l'inverse, l'enfant des IEG dont l'invalidité est reconnue après le
+    départ donne droit à sa part au mois qui suit la demande, et le modèle ne la sert jamais.
+  - >-
+    Avant juillet 2008, la caisse des IEG comptait-elle déjà l'enfant invalide pour deux ? L'annexe de
+    1946 (article 5, § 1) n'en dit rien, et le modèle le compte pour un. L'article 21, I, ne réserve
+    aux pensions prises depuis juillet 2008 que les 10 % du parent d'un enfant unique.
+  - >-
+    La carte d'invalidité établie entre les vingt et les vingt-cinq ans de l'enfant compte aussi,
+    quand le handicap a été constaté avant ses vingt ans (même circulaire, § 3) : le modèle ne la
+    compte pas, et il faut lui dire le mois du constat, non celui de la carte.
   lectures:
   - type: legifrance
     reference: >-
@@ -49,6 +62,15 @@ sources:
       Opéra LEGIARTI000019138600, Comédie-Française LEGIARTI000006765450, Banque
       de France LEGIARTI000047909725 (« 8, 5 % » et « 4, 25 % »), mines LEGIARTI000006765039
     date: 2026-09-23
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/02 du 13 mars 2024, « Majoration de pension pour enfants élevés » :
+      « L'enfant atteint d'une incapacité égale ou supérieure à 80 % est compté pour deux enfants », et
+      10 % « aux parents d'un enfant unique » qui l'est (§ 1, douze exemples, de Monsieur A à
+      Monsieur L) ; ce taux « attesté avant le vingtième anniversaire de l'enfant » (§ 3) ; le jour où
+      la majoration commence (§ 4) ; son plafond, « 100 % du dernier salaire brut » (§ 5)
+    date: 2026-12-27
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_02_Majo_pension_enfants.pdf
 textes_a_rattacher:
 - reference: décret n° 2008-639, article 16
 - reference: décret n° 2008-637, article 25
@@ -66,16 +88,21 @@ code:
     (`taux_majoration_enfants`), par nombre d'enfants, le dernier taux valant au-delà :
     10 % à trois enfants et 5 % de plus par enfant, 8,5 % puis 4,25 % à la Banque de
     France. `_taux_majoration_enfants` le lit avant le barème commun, que les mines
-    gardent, 10 % dès trois enfants sans supplément ; `completer` sert la majoration de
+    gardent, 10 % dès trois enfants sans supplément ; aux IEG depuis juillet 2008,
+    `majoration_enfant_invalide` compte pour deux l'enfant invalide à 80 % avant ses vingt ans,
+    et donne 10 % au parent d'un enfant unique qui l'est ; `completer` sert la majoration de
     chaque pension dont la période déclare `majoration_enfants`, sans la borner au
     traitement, que le plafond de L. 18 (fiche
     `majoration_enfants_plafond_fonction_publique`) ne vise pas.
   javascript: >-
-    moteur/js/droit/completer.js : completer, tauxMajorationEnfants
+    moteur/js/droit/completer.js : completer, tauxDeSesEnfants, tauxMajorationEnfants ;
+    moteur/js/carriere.js : enfantsInvalidesAvant
   parametres: >-
     regimes/banque_de_france.yaml, regimes/comedie_francaise.yaml, regimes/crpcen.yaml,
     regimes/ieg.yaml, regimes/opera_de_paris.yaml, regimes/ratp.yaml,
     regimes/seita.yaml, regimes/sncf.yaml : taux_majoration_enfants,
-    avantages_non_contributifs ; regimes/mines.yaml : avantages_non_contributifs
+    avantages_non_contributifs ; regimes/ieg.yaml : majoration_enfant_invalide ;
+    regimes/mines.yaml : avantages_non_contributifs
   tests:
   - tests/test_simulateur.py
+  - tests/test_depart_des_parents_ieg.py

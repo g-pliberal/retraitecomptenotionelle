@@ -489,3 +489,57 @@ def test_la_mere_de_trois_enfants_part_a_cinquante_ans_en_1998(simulateur):
     """La même, sans décote, à 150 trimestres."""
     agente = ((1948, 1), (1970, 1), ("1975-05-10", "1978-05-10", "1981-05-10"))
     assert _taux(simulateur, *agente, depart=(1998, 1)) == pytest.approx(75)
+
+
+# -- la majoration de la pension, où l'enfant invalide compte pour deux -------------------------------
+
+def _majoration(simulateur, enfants, invalides, depart=(2030, 1), **options) -> float | None:
+    """La majoration pour enfants que les IEG servent, rapportée à leur pension : l'agente née en
+    janvier 1966, entrée en janvier 1990, mère de tant d'`enfants`, dont les premiers sont `invalides`,
+    chacun depuis le jour dit, ou sa naissance."""
+    naissances = [f"{1992 + 2 * rang}-05-10" for rang in range(enfants)]
+    carriere, _ = _mere(simulateur, (1966, 1), (1990, 1), naissances, depart=depart,
+                        enfants_invalides=[{"enfant": rang + 1, "depuis": depuis}
+                                           for rang, depuis in enumerate(invalides)], **options)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pensions = {pension.regime: pension.montant for pension in resultat.pensions_par_regime}
+    return next((dict(avantage.par_regime)["ieg"] / pensions["ieg"]
+                 for avantage in resultat.avantages_appliques
+                 if avantage.code == "majoration_enfants"), None)
+
+
+@pytest.mark.parametrize("enfants, invalides, taux", [
+    # Monsieur A à Monsieur G, « pour les familles de trois enfants au plus ».
+    (1, 1, 0.10), (2, 1, 0.10), (2, 2, 0.15), (3, 0, 0.10), (3, 1, 0.15), (3, 2, 0.20), (3, 3, 0.25),
+    # Madame H à Monsieur L, « au-delà de trois enfants ».
+    (4, 0, 0.15), (4, 1, 0.20), (4, 2, 0.25), (4, 3, 0.30), (4, 4, 0.35),
+])
+def test_les_douze_exemples_de_la_caisse_pour_la_majoration(simulateur, enfants, invalides, taux):
+    """« L'enfant atteint d'une incapacité égale ou supérieure à 80 % est compté pour deux enfants » ;
+    « Pour les pensions liquidées à compter du 1er juillet 2008, la majoration de pension est également
+    servie, à hauteur de 10 %, aux parents d'un enfant unique » qui l'est (annexe 3, article 21, I ;
+    CNIEG, circulaire n° 2024/02 du 13 mars 2024, § 1, exemples de Monsieur A à Monsieur L)."""
+    assert _majoration(simulateur, enfants, [None] * invalides) == pytest.approx(taux)
+
+
+@pytest.mark.parametrize("enfants, invalides, options, taux", [
+    (1, [], {}, None), (2, [], {}, None),
+    # « Attesté avant le vingtième anniversaire de l'enfant » (§ 3), né le 10 mai 1992.
+    (1, ["2012-05-09"], {}, 0.10), (1, ["2012-05-10"], {}, None), (3, ["2012-05-10"], {}, 0.10),
+    # Reconnu après le départ : il ne compte que pour un.
+    (3, ["2010-07-01"], {"depart": (2010, 6)}, 0.10), (3, ["2010-06-01"], {"depart": (2010, 6)}, 0.15),
+])
+def test_l_enfant_invalide_l_est_avant_ses_vingt_ans_et_avant_le_depart(simulateur, enfants, invalides,
+                                                                       options, taux):
+    """« Le droit à majoration pour enfants est apprécié […] à la date de liquidation » (circulaire n°
+    2024/02, § 4)."""
+    assert _majoration(simulateur, enfants, invalides, **options) == (
+        None if taux is None else pytest.approx(taux))
+
+
+@pytest.mark.parametrize("enfants, taux", [(1, None), (2, None), (3, 0.10)])
+def test_avant_juillet_2008_l_enfant_invalide_compte_pour_un(simulateur, enfants, taux):
+    """« 10 p. 100 pour trois enfants ; 5 p. 100 en sus par enfant au-delà du troisième », sans rien
+    de l'enfant invalide (annexe 3, article 5, § 1, rédaction de 1946)."""
+    assert _majoration(simulateur, enfants, [None], depart=(2008, 6)) == (
+        None if taux is None else pytest.approx(taux))

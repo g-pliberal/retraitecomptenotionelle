@@ -101,6 +101,13 @@ approximations:
     d'antériorité tient le départ pour la liquidation, et tout enfant déclaré pour un
     enfant né de l'union ; les montants sont ceux de l'année du décès
   effet: non mesuré
+- ecart: >-
+    l'enfant qui touche la pension d'orphelin, jusqu'à ses vingt et un ans, ou sans limite d'âge s'il
+    est invalide à 80 % (articles 21, IV, et 29), sort de la majoration de la réversion tant qu'elle
+    est servie : le modèle l'y compte toujours
+  effet: >-
+    le veuf d'une agente née en mars 1960, dont le seul enfant est invalide de naissance, reçoit en
+    février 2026 une réversion de 21 763 euros par an, dont 1 978 que la pension de l'enfant retirerait
 - version: [conjoints_2008]
   ecart: >-
     le partage au prorata des mariages (article 22, I) lit les précédents conjoints

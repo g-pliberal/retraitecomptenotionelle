@@ -1138,6 +1138,9 @@ def _regles_des_sections(p) -> dict:
         # La surcote de qui pouvait partir avant 2025 : la RATP et la Banque de
         # France.
         "age_surcote_droit_ouvert_avant": p.age_surcote_droit_ouvert_avant,
+        # L'enfant invalide que la majoration pour enfants compte pour deux :
+        # les IEG depuis juillet 2008.
+        "majoration_enfant_invalide": p.majoration_enfant_invalide,
         # La pension servie au premier jour du trimestre civil qui suit : la
         # CAVOM, la CARPIMKO, la CAVP, la CARMF depuis le 18 juillet 2026.
         "effet_au_trimestre_civil": (list(p.effet_au_trimestre_civil)

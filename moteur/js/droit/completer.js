@@ -2043,9 +2043,10 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     }
   }
 
-  if (avantagesNonContributifs && carriere.nombre_enfants >= 2) {
+  if (avantagesNonContributifs && carriere.nombre_enfants > 0) {
     let majoration = 0.0;
     let tauxCite = 0.0;
+    let enfantInvalide = false;
     // Le plafond de l'Agirc-Arrco s'oppose à la majoration du RÉGIME qui le
     // porte, pas à celle de chacune de ses fiches : un seau par régime du
     // plafond (`plafond_majoration_regime`), l'Arrco et l'Agirc chacun le
@@ -2101,7 +2102,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET)?.titreA === false) {
         continue;
       }
-      let taux = tauxMajorationEnfants(regime, carriere.nombre_enfants, periode);
+      let taux = tauxDeSesEnfants(regime, carriere, periode);
       const points = pointsAcquis.get(pension.regime) ?? 0.0;
       const majores = pointsMajores.get(pension.regime) ?? 0.0;
       if (majores > 0.0 && points > 0.0) {
@@ -2180,6 +2181,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       }
       parts.push([pension.regime, part, seau, (part - auDela) / restant]);
       tauxCite = Math.max(tauxCite, taux);
+      enfantInvalide ||= Boolean(periode.majoration_enfant_invalide);
     }
     const plafonnee = seaux.size > 0;
     const retenues = new Map();
@@ -2200,9 +2202,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       }
       avantages.push({
         code: "majoration_enfants",
-        libelle: carriere.nombre_enfants >= 3
-          ? "Majoration pour trois enfants et plus"
-          : "Bonification pour deux enfants",
+        libelle: libelleDeLaMajoration(carriere, enfantInvalide),
         montant: majoration,
         detail,
         par_regime: parts.map(([code, part, seau]) => [
@@ -3096,6 +3096,32 @@ export function complementMinimum(nue, plancher, coefficientSurcote, dateEffet) 
     return Math.max(0.0, plancher - nue);
   }
   return Math.max(0.0, plancher - nue * coefficientSurcote);
+}
+
+/**
+ * Le taux de la majoration que ses enfants donnent à l'assuré, l'enfant invalide
+ * à 80 % compté pour deux là où la période le dit, et le parent d'un enfant
+ * unique majoré de même (IEG, annexe 3, article 21, I ; circulaire de la CNIEG
+ * n° 2024/02).
+ */
+function tauxDeSesEnfants(regime, carriere, periode) {
+  const { nombre_enfants: nombre } = carriere;
+  const regle = periode.majoration_enfant_invalide ?? null;
+  const invalides = regle === null ? 0 : carriere.enfantsInvalidesAvant(
+    regle.avant_l_age, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+  if (invalides === 0) {
+    return tauxMajorationEnfants(regime, nombre, periode);
+  }
+  return nombre === 1 ? regle.enfant_unique : tauxMajorationEnfants(
+    regime, nombre + invalides * (regle.compte_pour - 1), periode);
+}
+
+/** Le nom de cette majoration, selon le nombre d'enfants, ou l'enfant invalide qui l'ouvre. */
+function libelleDeLaMajoration({ nombre_enfants: nombre }, enfantInvalide) {
+  if (nombre >= 3) {
+    return "Majoration pour trois enfants et plus";
+  }
+  return enfantInvalide ? "Majoration pour enfant invalide" : "Bonification pour deux enfants";
 }
 
 /**

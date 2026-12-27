@@ -44,6 +44,10 @@ sauf mention :
 - **La page de résultats taisait le taux plein** de qui l'a eu à un départ passé, l'a perdu depuis et le retrouve plus
   tard : des mères de trois enfants, ici et dans la fonction publique, quelques militaires et marins. Elle le donne :
   avril 2027 à celle qui est née en mars 1966, entrée aux industries électriques et gazières en janvier 1988.
+- **L'enfant invalide à 80 % compte pour deux dans la majoration de pension**, et vaut 10 % à lui seul, s'il est reconnu
+  invalide avant ses vingt ans et avant le départ (article 21, I ; circulaire n° 2024/02) ; le modèle le comptait comme
+  un autre. La mère d'un enfant unique, née en mars 1966, entrée en janvier 1992 et partie en avril 2024, reçoit
+  34 892 € par an au lieu de 31 720. Les douze exemples de la circulaire tombent juste.
 
 Contrôles : cinq exemples publiés par la caisse, qui tombent juste (`cnieg_2024_11_madame_a` et `_b`,
 `cnieg_2024_10_madame_x` et `_y`, `cnieg_2024_04_surcote_madame_h`) ; 670 carrières au hasard, avant et après : aucun
@@ -64,8 +68,10 @@ simulateur d'un agent de ces industries, qui prenait plus de quatre secondes, en
   reproduire ;
 - depuis 2025, la mère de deux enfants qui a aussi des services actifs, née en 1965 ou 1966 : l'âge où sa décote
   s'annule est celui des agents sans enfant, faute d'exemple de la caisse ;
-- la majoration de 10 % pour trois enfants, servie dès le départ quand le statut demande de les avoir élevés neuf ans
-  (article 21, I) ; à la SNCF et à la RATP, elle commence aux seize ans de l'enfant ;
+- la majoration pour enfants, servie dès le départ quand le statut demande de les avoir élevés neuf ans (article 21,
+  I) ; à la SNCF et à la RATP, elle commence aux seize ans de l'enfant ;
+- la pension de l'orphelin invalide, qui le retire de la majoration de la réversion tant qu'elle est servie
+  (article 21, IV) ;
 - la mère de trois enfants qui avait aussi droit à une carrière longue, ou à un départ pour inaptitude ou handicap :
   la caisse lit sa durée au plus ancien de ces droits, le modèle à celui des enfants ou des services ;
 - la mère qui avait l'âge et les services avant juin 2014, et dont un enfant est né quand elle travaillait ailleurs :

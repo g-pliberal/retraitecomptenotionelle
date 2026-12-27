@@ -1067,6 +1067,11 @@ class PeriodeRegime:
     #: décret n° 2008-637, article 51-1, IX ; Banque de France, article 69,
     #: VI). ``None`` : l'âge de la période vaut pour tous.
     age_surcote_droit_ouvert_avant: dict[str, str | float] | None = None
+    #: L'ENFANT INVALIDE À 80 % DANS LA MAJORATION POUR ENFANTS : il en compte
+    #: `compte_pour`, reconnu tel avant ses `avant_l_age` ans, et vaut à son
+    #: parent la majoration `enfant_unique` quand il est le seul (IEG, annexe
+    #: 3, article 21, I). ``None`` : il compte pour un.
+    majoration_enfant_invalide: dict[str, float] | None = None
     #: BORNES EN EUROS, ANNÉE PAR ANNÉE : celle que le régime fixe lui-même
     #: chaque année, et qui ne suit ni le plafond de la Sécurité sociale ni un
     #: montant figé. C'est le plafond propre de la première tranche du RCI de
@@ -2934,6 +2939,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("age_surcote_droit_ouvert_avant") is None
         else {cle: str(valeur) if cle == "jour" else float(valeur)
               for cle, valeur in p["age_surcote_droit_ouvert_avant"].items()}
+    ),
+    "majoration_enfant_invalide": lambda p, lieu: (
+        None if p.get("majoration_enfant_invalide") is None
+        else {cle: float(valeur) for cle, valeur
+              in p["majoration_enfant_invalide"].items()}
     ),
     "points_de": lambda p, lieu: p.get("points_de"),
     "valeur_point_euros": lambda p, lieu: (
