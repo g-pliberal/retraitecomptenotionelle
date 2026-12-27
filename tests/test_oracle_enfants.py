@@ -9,7 +9,8 @@ des deux modèles doit rendre exactement ce que SA règle commande.
 
 * **Au-delà de trois enfants** : la bonification de L. 12, b, un an par enfant
   né avant 2004, et la majoration de L. 18, dix pour cent puis cinq par enfant
-  au-delà du troisième, que le traitement plafonne. Rien à corriger.
+  au-delà du troisième, que le traitement plafonne. OpenFisca la sert dès le
+  départ aux parents d'enfants de moins de seize ans, que L. 18, IV fait attendre.
 * **Les enfants nés depuis 2004** : la majoration de durée de L. 12 bis, deux
   trimestres en durée, aucun en services. Rien à corriger à l'État ; à la
   CNRACL, OpenFisca n'en accorde aucune.
@@ -19,7 +20,7 @@ des deux modèles doit rendre exactement ce que SA règle commande.
   l'interruption prise dans un congé du statut, et la majoration de L. 12 bis
   à la femme qui a accouché avant son recrutement.
 
-Le dépôt avait raison sur chaque point ; les trois écarts sont chez
+Le dépôt a raison sur chaque point ; les quatre écarts sont chez
 OpenFisca, au registre (``data/reference/referents.yaml``).
 """
 
@@ -121,6 +122,14 @@ def _taux_de_majoration(enfants: int) -> float:
     return MAJORATION_DE_TROIS + MAJORATION_PAR_ENFANT_EN_PLUS * (enfants - 3)
 
 
+def _de_seize_ans_au_depart(profil: dict) -> int:
+    """L. 18, IV (LEGIARTI000006362714) et décret n° 2003-1306, article 24, IV
+    (LEGIARTI000006400888) : la majoration est accordée « au moment où l'enfant
+    atteint l'âge de seize ans ». Les pensions du témoin partent un 1er janvier."""
+    il_y_a_seize_ans = f"{profil['liquidation'] - 16}-01-01"
+    return sum(naissance <= il_y_a_seize_ans for naissance in profil["naissances"])
+
+
 # -- la convention ---------------------------------------------------------------
 
 def test_le_temoin_suit_sa_convention_de_traduction(temoin):
@@ -199,15 +208,26 @@ def test_la_bonification_compte_chaque_enfant_au_dela_de_trois(temoin, nous):
 def test_la_majoration_de_pension_croit_de_cinq_points_par_enfant(temoin, nous):
     """L. 18 : dix pour cent au parent de trois enfants, cinq de plus par
     enfant au-delà — 15 % pour quatre, 20 % pour cinq —, au père comme à la
-    mère, sur la pension de chacun. Des deux côtés."""
+    mère, sur la pension de chacun. OpenFisca sert dès le départ la part de tous
+    les enfants ; le dépôt, celle de ceux qui ont seize ans ce jour-là : trois,
+    et dix pour cent, aux parents de quatre et de cinq enfants partis en 2018."""
+    ages = {}
     for code, entree in temoin["profils"].items():
         if code == "mere_sept_enfants_plafond_2014":
             continue
         eux, moi = entree["openfisca"], nous[code]
-        taux = _taux_de_majoration(len(entree["profil"]["naissances"]))
-        assert moi["majoration_pension"] == pytest.approx(taux * moi["pension"], abs=1e-6), code
+        naissances = entree["profil"]["naissances"]
+        ages[code] = len(naissances), _de_seize_ans_au_depart(entree["profil"])
+        assert moi["majoration_pension"] == pytest.approx(
+            _taux_de_majoration(ages[code][1]) * moi["pension"], abs=1e-6), code
         assert eux["majoration_pension"] == pytest.approx(
-            taux * eux["pension_brute"], rel=PRECISION_OPENFISCA, abs=1e-6), code
+            _taux_de_majoration(len(naissances)) * eux["pension_brute"],
+            rel=PRECISION_OPENFISCA, abs=1e-6), code
+    assert {code: nombres for code, nombres in ages.items() if nombres[0] >= 3} == {
+        "cnracl_mere_cinq_enfants_2018": (5, 3),
+        "mere_quatre_enfants_2018": (4, 3),
+        "pere_quatre_enfants_2018": (4, 3),
+    }
 
 
 def test_le_traitement_plafonne_la_pension_majoree(temoin, nous):

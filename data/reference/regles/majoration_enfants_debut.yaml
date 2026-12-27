@@ -226,13 +226,16 @@ versions:
       - regimes: [ieg]
         age_de_l_enfant: 9
         commence: mois_suivant
-  exemples:
-  - >-
-    CNIEG, circulaire n° 2024/02, § 4 : « Monsieur X décède alors que ses enfants sont âgés de 12, 15
-    et 7 ans. La veuve de Monsieur X bénéficie d'une pension de réversion le 1er jour du mois qui suit
-    le décès de son conjoint sans majoration pour enfant. Dès que le troisième enfant aura réalisé la
-    condition de charge, c'est-à-dire à son neuvième anniversaire, la veuve de Monsieur X pourra
-    prétendre à un droit à majoration pour enfants à hauteur de 10% »
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les sites de la CNIEG et du SRE : un exemple sans montant, d'une
+    réversion, que le modèle ne rejoue pas (il y lit la majoration entière, plus bas). CNIEG,
+    circulaire n° 2024/02, § 4 : « Monsieur X
+    décède alors que ses enfants sont âgés de 12, 15 et 7 ans. La veuve de Monsieur X bénéficie d'une
+    pension de réversion le 1er jour du mois qui suit le décès de son conjoint sans majoration pour
+    enfant. Dès que le troisième enfant aura réalisé la condition de charge, c'est-à-dire à son
+    neuvième anniversaire, la veuve de Monsieur X pourra prétendre à un droit à majoration pour
+    enfants à hauteur de 10% »
 approximations:
 - version: [seize_ans]
   ecart: >-
@@ -313,6 +316,12 @@ sources:
       de la majoration »
     date: 2026-12-27
     url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_02_Majo_pension_enfants.pdf
+effet: >-
+  Les parents de trois enfants et plus qui partent avant les seize ans du troisième, ou d'un enfant de
+  plus : militaires, emplois classés, départs de parents, enfants nés tard. Le sous-officier né en janvier
+  1980 et parti à quarante ans, dont le troisième enfant est né en septembre 2008, reçoit 13 737 € par an
+  au départ, et non 15 111 €, jusqu'en septembre 2024. Le fonctionnaire de l'État né en 1960 et parti à
+  soixante-deux ans avec les mêmes enfants, 31 140 €, et non 34 254 €.
 code:
   javascript: >-
     moteur/js/droit/completer.js : agesDesEnfants, tauxAuFilDesEnfants, etapesAVenir, detailAuFil,
@@ -322,7 +331,7 @@ code:
     moteur/js/revalorisation.js : faireVivre, reviserLeMinimum, modificationConstatee,
     reviserLesExploitants, reviserLeComplement ; moteur/js/cycle-de-vie.js : effetDesEnfants
   parametres: >-
-    contenu.parametres de chaque version : ages (regimes, age_de_l_enfant, commence)
+    contenu.parametres de chaque version : existe, ages
   tests: [tests/test_debut_majoration_enfants.py, tests/test_cci_paris.py, tests/js/cycle-de-vie.test.js]
   moteur: >-
     L'étape qui complète sert au départ la part des enfants qui ont l'âge, et écrit celle des autres en

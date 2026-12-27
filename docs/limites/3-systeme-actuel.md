@@ -974,12 +974,13 @@ enfants des fonctionnaires (`tests/test_oracle_enfants.py`), ne trouve rien à
 corriger non plus : la bonification d'un an par enfant né avant 2004 jusqu'à
 sept enfants, la majoration de pension de cinq points par enfant au-delà du
 troisième et son plafond au traitement, la majoration de durée des enfants
-nés depuis 2004 à l'État concordent. Ses trois écarts tiennent à ce qu'il ne
+nés depuis 2004 à l'État concordent. Ses quatre écarts tiennent à ce qu'il ne
 lit pas : le recrutement, si bien qu'il accorde la bonification à l'enfant né
 avant lui d'une pension de 2009, que R. 13 réservait alors à l'interruption
 prise dans un congé du statut, et la majoration de durée à la femme qui a
-accouché avant ; et la liquidation de la CNRACL, que sa majoration de durée
-confond avec celle de l'État, de sorte qu'il ne la sert jamais. Comme lui, le
+accouché avant ; la liquidation de la CNRACL, que sa majoration de durée
+confond avec celle de l'État, de sorte qu'il ne la sert jamais ; et l'âge des
+enfants, dont il compte la majoration de pension avant leurs seize ans. Comme lui, le
 dépôt ne lit pas le b bis de L. 12, la bonification de la femme qui a
 accouché pendant ses études. La troisième, la catégorie active
 (`tests/test_oracle_categorie_active.py`), a trouvé une erreur chez nous : le

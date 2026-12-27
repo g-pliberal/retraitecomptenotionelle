@@ -1789,6 +1789,20 @@ referents:
           tests/temoins/openfisca_enfants.json ;
           tests/test_oracle_enfants.py
       - constat: >-
+          Il sert dès le départ la majoration de pension de tous les enfants,
+          quel que soit leur âge : 20 % à l'agente de la CNRACL partie en
+          janvier 2018 dont le quatrième enfant a quinze ans et le cinquième
+          quatorze, 15 % aux parents de quatre enfants dont le dernier a
+          quatorze ans, au lieu de 10 %.
+        tranche: >-
+          L. 18, IV (LEGIARTI000006362714) et décret n° 2003-1306, article 24,
+          IV (LEGIARTI000006400888) : la majoration est accordée au moment où
+          l'enfant atteint l'âge de seize ans. Le dépôt, qui la servait comme
+          lui jusqu'au 27 décembre 2026, a désormais raison
+        preuve: >-
+          tests/temoins/openfisca_enfants.json ;
+          tests/test_oracle_enfants.py ; tests/test_debut_majoration_enfants.py
+      - constat: >-
           Il ne lit ni le recrutement ni la radiation : il accorde la
           bonification de L. 12, b, à chaque enfant né avant 2004, né avant
           le recrutement ou non. La mère recrutée en 1985, dont les deux

@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import pytest
 
+from retraite_notionnelle import chronologie
 from retraite_notionnelle.types_du_pont.carriere import Metier
 from retraite_notionnelle.types_du_pont.droit import AvantageApplique
 
@@ -179,13 +180,14 @@ def test_l_enfant_qui_a_seize_ans_le_jour_du_depart_compte(simulateur):
 
 
 def test_les_naissances_presumees_donnent_les_seize_ans(simulateur):
-    """Sans date déclarée, les trois enfants sont nés aux trente ans de leur père : le
-    sous-officier né en janvier 1978 et parti à quarante-deux ans reçoit la majoration
-    à quarante-six ans, en janvier 2024."""
+    """Sans date déclarée, les trois enfants sont nés à l'âge que le vocabulaire présume,
+    trente ans : le sous-officier né en janvier 1978 et parti à quarante-deux ans reçoit
+    la majoration à quarante-six ans, en janvier 2024."""
     carriere, resultat = _partir(simulateur, "militaire", 1978, 20, 42, nombre_enfants=3)
+    seize_ans = 1978 + chronologie.valeur("naissance_des_enfants") + 16
     assert _majoration(resultat).montant == 0.0
-    assert _taux_servi(simulateur, carriere, resultat, 2023) == 0.0
-    assert _taux_servi(simulateur, carriere, resultat, 2024) == pytest.approx(0.10, abs=1e-9)
+    assert _taux_servi(simulateur, carriere, resultat, seize_ans - 1) == 0.0
+    assert _taux_servi(simulateur, carriere, resultat, seize_ans) == pytest.approx(0.10, abs=1e-9)
 
 
 @pytest.mark.parametrize("naissance, depart, troisieme, debut", [
