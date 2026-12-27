@@ -46,7 +46,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | artisans, commerçants et autres non-salariés | 273 | 20 | 4 | 170 | 59 | 20 | 193 | 46 |
 | régimes agricoles | 297 | 22 | 6 | 183 | 73 | 13 | 210 | 49 |
 | libéraux et avocats | 362 | 13 | 0 | 252 | 74 | 23 | 254 | 33 |
-| régimes spéciaux | 583 | 22 | 2 | 373 | 170 | 16 | 465 | 41 |
+| régimes spéciaux | 584 | 22 | 2 | 373 | 171 | 16 | 465 | 42 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | toute la carte | 1668 | 22 | 29 | 1084 | 413 | 120 | 1246 | 105 |
@@ -136,8 +136,8 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Statut | Rédactions |
 |---|---|
 | rattachées à une version | 2 816 |
-| sans effet | 216 |
-| à rattacher | 621 |
+| sans effet | 215 |
+| à rattacher | 622 |
 | à examiner | 6 386 |
 | sans statut | 8 982 |
 
@@ -634,8 +634,8 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 386 à examiner, et 8 982 sans statut, que le cliquet tient à 8 982 au plus. Les textes qui en ont le plus : `css` 4 614, `decret_46_2769` 933, `rural` 828, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
-- **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
+- **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 386 à examiner, et 8 982 sans statut, que le cliquet tient à 8 982 au plus. Les textes qui en ont le plus : `css` 4 614, `decret_46_2769` 933, `rural` 828, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
+- **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 422 qu'elle cite sans y répondre, que le cliquet tient à 0 et 422 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 35, chacun avec sa raison dans l'inventaire.
 
