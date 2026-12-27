@@ -3160,7 +3160,8 @@ def test_une_part_de_chaque_categorie_de_fonctionnaires_civils_part_avec_une_sur
     autant que la surcote moyenne de sa catégorie ; le reste part au taux
     plein. Le militaire, que la loi ne surcote pas, et les agents de la
     conduite et des IEG, qui partent à l'ouverture de leur statut, gardent
-    leur départ."""
+    leur départ. Le sédentaire de la CNRACL compte pour deux agents, dont l'un
+    au minimum garanti (action 197)."""
     assert G.SURCOTE_DES_STATUTAIRES
     surcotes = G.surcotes_des_fonctionnaires()
     poids = _poids(population, simulateur.effectifs, source.millesime)
@@ -3171,7 +3172,8 @@ def test_une_part_de_chaque_categorie_de_fonctionnaires_civils_part_avec_une_sur
             siens = [v for v in civils if v.cas.affiliation == affiliation
                      and v.cas.sexe == sexe]
             avec = [v for v in siens if v.surcote]
-            assert len(siens) == 2 * len(avec) == 28
+            agents = 2 if affiliation == "fonctionnaire_territorial_hospitalier" else 1
+            assert len(siens) == 2 * len(avec) == 28 * agents
             assert all(v.surcote == pytest.approx(attente) and v.cas.depuis_la_surcote
                        and v.cas.attente == pytest.approx(attente) for v in avec)
             assert (sum(poids[v.cas.code] for v in avec)
@@ -3440,7 +3442,7 @@ def test_la_mesure_de_la_surcote_compte_les_jumelles_et_les_conditions():
 
 def test_la_mesure_de_la_surcote_se_refait_sur_un_cas_court(tmp_path):
     """Le script de la mesure se lance tel que la note le dit, ici sur la grille
-    de la page, ses 18 cas types : aucune n'est une jumelle qui surcote, d'où
+    de la page, ses 19 cas types : aucune n'est une jumelle qui surcote, d'où
     une part nulle au drapeau ; la constante de la version n'y touche pas,
     d'où deux pesées égales. Les colonnes des sources se posent à la main :
     la table H de l'EACR, 122 368 des 648 346 liquidants de la Cnav en 2024
@@ -3456,7 +3458,7 @@ def test_la_mesure_de_la_surcote_se_refait_sur_un_cas_court(tmp_path):
     sortie = tmp_path / "mesure.json"
     assert S.main(["--grille", "reference", "--processus", "1", "--json", str(sortie)]) == 0
     mesure = json.loads(sortie.read_text(encoding="utf-8"))
-    assert mesure["cas_types"] == 18
+    assert mesure["cas_types"] == 19
     assert mesure["constante"] == "SURCOTE_SELON_LA_GENERATION"
     version, eteinte = mesure["pesees"]["version"], mesure["pesees"]["eteinte"]
     assert version == eteinte

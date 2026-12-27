@@ -57,3 +57,8 @@ qu'un écart contraire cachait. Je n'ai pas trouvé d'où il vient.
   treize carrières de la page « Cas types », où aucun agent ne le touche : le vrai coût est bien
   plus haut. C'est à reprendre avec ce tableau (`avantages.py`).
 - La complémentaire des indépendants, première des autres pentes fausses de la note de la veille.
+
+Suite du même jour : le premier envoi a laissé la suite de GitHub rouge, faute d'avoir joué
+`test_grille_large.py`, `test_solde_fusion.py` et `verifier_prose.py`. Réparé : la grille compte 19
+cas types, l'accueil dit neuf points de PIB de réserves en 2070 au lieu de huit, et la fenêtre de la
+garantie au jeu « jour 1 » est mesurée, non plus déduite.

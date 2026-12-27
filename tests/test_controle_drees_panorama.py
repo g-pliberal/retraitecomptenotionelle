@@ -1978,10 +1978,10 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # Remesuré le 27 décembre 2026, les agents de la CNRACL au taux de
         # liquidation de chaque année, et l'un d'eux au minimum garanti (action
         # 197) : la garantie passe de 37 530 à 37 562 ; avant : 6 639,14 et
-        # 30 890,85 au 15, 6 645,40 et 30 838,10 au 1er, ce jeu-là décalé du
-        # même écart, non remesuré.
+        # 30 890,85 au 15, 6 645,40 et 30 838,10 au 1er. Ce jeu-là, d'abord
+        # décalé du même écart, 30 869,70, est remesuré le même jour.
         15: ((6_590, 6_690), (30_892, 30_952)),   # mesuré : 6 639,14 et 30 922,45
-        1: ((6_595, 6_695), (30_840, 30_900)),    # déduit : 6 645,40 et 30 869,70
+        1: ((6_595, 6_695), (30_809, 30_869)),    # mesuré : 6 645,40 et 30 839,03
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net
