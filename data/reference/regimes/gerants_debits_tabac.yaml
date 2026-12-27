@@ -18,7 +18,9 @@ notes: >-
   Gérants de débits de tabac : un étage obligatoire en points, géré par la
   Caisse des dépôts, qui s'ajoute au régime des commerçants du gérant et que
   le fonds des redevances finance aux deux tiers (décret n° 63-1104 du 30
-  octobre 1963).
+  octobre 1963). Les années de gérance comptaient aussi dans la durée
+  d'assurance que lit le taux des autres pensions, jusqu'à celles qui ont
+  pris effet en 2017 (fiche `ravgdt_duree_d_assurance`).
 hors_repartition: false
 inventaire:
   section: speciaux
@@ -29,9 +31,13 @@ inventaire:
   textes:
     - {reference: "décret n° 63-1104 du 30 octobre 1963 relatif au régime d'allocation viagère des gérants de débits de tabac, modifié par le décret n° 90-424 du 16 mai 1990", id: LEGIARTI000006774753, fiche: "décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère"}
     - {reference: "arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842, fiche: "arrêté du 13 novembre 1963 : les remises, les points, leur valeur"}
+    - {reference: "loi n° 2017-1836 du 30 décembre 2017 de financement de la sécurité sociale pour 2018, article 42 : le régime « ne constitue pas un régime de retraite de base obligatoire », pour les pensions prenant effet depuis le 1er janvier 2018", id: LEGIARTI000036358446, fiche: "loi de financement de la sécurité sociale pour 2018, article 42 : un régime additionnel, non de base"}
+    - {reference: "loi n° 70-601 du 9 juillet 1970, article 24 : les remises sur les tabacs sont des bénéfices non commerciaux, et celles du receveur auxiliaire des impôts ne cotisent qu'à ce régime", id: LEGIARTI000006519487}
   manque: >-
-    Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation
-    ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points
+    Le revenu saisi tient lieu de remises sur les tabacs, et cotise en entier
+    au régime des commerçants, alors que l'administration laisse le débitant
+    en ôter ses remises ; la cotisation au présent régime ignore le plafond
+    de remises de l'article 6 jusqu'en 2005. Les points
     d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais
     le coefficient de référence, que rien ne publie, est estimé par le prix
     du tabac, et la valeur du point de 1964 à 2005 par les limites des
@@ -280,7 +286,7 @@ servi:
       les prix au-delà de 2026 (hypothèse). Elle sert tous les points, ceux d'avant 2005
       compris (fiche ravgdt_allocation_viagere).
 caisse:
-  relue: {le: 2026-12-23, regle: "70db6b7939f8"}
+  relue: {le: 2026-12-27, regle: "a6d24db6eed7"}
   ident: gerants_debits_tabac
   rang: 375
   famille: independant
@@ -290,7 +296,9 @@ caisse:
   droits: >-
     Des points, comptés sur les remises et non sur la cotisation : les
     remises de l'année, réduites par tranches, divisées par cent fois la
-    valeur d'achat du point, 4,94 € au 1er janvier 2026.
+    valeur d'achat du point, 4,94 € au 1er janvier 2026. Pour les pensions
+    prises avant 2018, ces années comptaient aussi dans la durée qui fait le
+    taux des autres régimes.
   calcul: >-
     Allocation = points × valeur de service, {regle.servi.1.valeur_point_euros} € au 1er juillet 2026, à
     taux plein à {regle.liquidation.1.age_taux_plein} ans, ou dès {regle.liquidation.1.age_ouverture} ans avec une réduction définitive ; avant
@@ -311,7 +319,8 @@ caisse:
     {cotisants_premiere_annee} pour {retraites_premiere_annee} en
     {premiere_annee}.
   simulateur: >-
-    Le revenu que vous saisissez tient lieu de remises sur le tabac. Avant 2005,
-    la valeur du point et le nombre de points sont en partie estimés par le prix
-    du tabac.
+    Le revenu que vous saisissez tient lieu de remises sur le tabac. Il entre
+    aussi en entier dans votre pension de commerçant, alors que l'Urssaf vous
+    laisse en retirer ces remises. Avant 2005, la valeur du point et le nombre
+    de points sont en partie estimés par le prix du tabac.
   chiffres: {suivi: caisse}

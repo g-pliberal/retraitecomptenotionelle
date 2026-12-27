@@ -1,0 +1,198 @@
+schema_version: 1
+id: ravgdt_duree_d_assurance
+intitule: >-
+  Pour une pension prenant effet avant 2018, les années de gérance d'un débit de tabac,
+  cotisées au régime d'allocations viagères, comptent dans la durée d'assurance tous régimes
+  qui fait le taux des autres pensions, sans dépasser avec elles quatre trimestres par an ;
+  depuis le 1er janvier 2018, elles n'y comptent plus, quelle que soit l'année des cotisations.
+domaine: duree
+regimes: [gerants_debits_tabac]
+etape: coordonner_les_affiliations
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension
+- les mois de gérance de chaque année, depuis la création du régime en 1963
+ecrit:
+- >-
+  les trimestres de gérance de chaque année (`trimestres_du_tabac` de la ligne), cotisés : ils
+  comptent dans toute durée qui réunit les régimes, jamais dans la durée propre d'un régime
+dates_qui_decident:
+- liquidation.date_effet
+# Le moteur (`droit/coordonner.js`, `ajouterLesDebitsDeTabac`) lit : `regime`, celui dont les
+# années cotisées comptent ; `trimestres_par_an`, ceux qu'une année entière de gérance en fait.
+versions:
+- id: regime_de_base_jusqu_en_2017
+  statut: lue
+  textes:
+  - reference: >-
+      Cour de cassation, 2e chambre civile, 17 janvier 2007, n° 05-13.395, Bulletin 2007, II,
+      n° 8 (JURITEXT000017625300)
+    publie_le: 2007-01-17
+    citation: >-
+      « un régime […] géré par l'Etat, financé par les cotisations de celui-ci et des débitants »
+      ; « en retenant que la durée d'assurance validée par le RAVGDT devait être prise en compte
+      par la CRAM dans l'examen du droit à pension de M. X..., la cour d'appel a légalement
+      justifié sa décision »
+    lu_le: 2026-12-27
+  - reference: >-
+      Cour de cassation, 2e chambre civile, 20 juin 2007, n° 06-16.635 (JURITEXT000007530634),
+      sur l'allocation parentale d'éducation
+    publie_le: 2007-06-20
+    citation: >-
+      « ce régime s'analysait en un régime de retraite autonome particulier et constituait un
+      régime de base »
+    lu_le: 2026-12-27
+  - reference: >-
+      cour d'appel de Paris, 25 janvier 2018, n° 14/08172, pour une pension prenant effet le
+      1er mars 2013 ; la Cour de cassation a rejeté le pourvoi de la Cnav sans motif spécial
+      (2e chambre civile, 9 mai 2019, n° 18-15.182 ; code de procédure civile, article 1014)
+    publie_le: 2018-01-25
+    citation: >-
+      « la durée d'assurance validée par le R.A.V.G.D. T. devait être prise en compte par la
+      CNAV dans l'examen du droit à pension de M. E..., peu important que le législateur ait
+      omis de prévoir un système de conversion des points en trimestres »
+    lu_le: 2026-12-27
+  bornes:
+    liquidation.date_effet: [null, 2018-01-01]
+  contenu:
+    droit: >-
+      les trimestres civils de gérance, à côté de ceux du commerce : quatre au plus par année
+      civile, tous régimes réunis
+    lecture_retenue: >-
+      aucun texte ne dit combien de trimestres vaut une année de ce régime en points. Le modèle
+      compte ceux du calendrier : quatre pour une année entière, deux pour une gérance commencée
+      le 1er juillet. Deux décisions lues les chiffrent ainsi, qu'aucune autre n'a confirmées. La
+      cour d'appel de Dijon (26 janvier 2023, n° 20/00221) en compte un pour 2002 et quatre pour
+      chacune des autres années ; son arrêt est cassé le 15 mai 2025 en application de la loi de
+      2017 (l'assuré ne pouvait prendre sa retraite avant 2024), et la Cour de cassation ne dit
+      rien de ce compte. Le tribunal judiciaire de Vannes (23 mai 2022) en ordonne « quatre
+      trimestres […] par an tous régimes confondus sur les années 2004 à 2016 », et la caisse a
+      fait appel (cour d'appel de Rennes, 17 décembre 2024, n° 24/06058).
+      Ce que faisaient les caisses n'est connu que par quelques dossiers. Selon un député, le RSI
+      convertissait les points « en trimestres validés » jusqu'en 2018 (question écrite
+      n° 16900) ; il l'a confirmé à un assuré par une lettre de 2017 (cour d'appel de Poitiers,
+      8 février 2024, n° 22/01620), et refusé à celui de Dijon. Le régime général les a refusés
+      aux deux anciens salariés des arrêts de 2007 et de 2018.
+      Le débitant cotisait à ce régime : ses trimestres ont « donné lieu à cotisations à la charge
+      de l'assuré », et comptent aussi pour la carrière longue, la surcote et la majoration du
+      minimum contributif (L. 351-1-1, L. 351-1-2 et L. 351-10 du code de la sécurité sociale), ce
+      qu'aucune décision lue n'avait à trancher. Lecture retenue le 27 décembre 2026
+    parametres:
+      existe: true
+      regime: gerants_debits_tabac
+      trimestres_par_an: 4
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les arrêts de la Cour de cassation et des cours d'appel que publient Judilibre et la DILA
+    (bases CASS, INCA et CAPP), les questions écrites, le site de la Caisse des dépôts et les
+    circulaires de la Cnav : aucun décompte complet d'une pension
+- id: regime_additionnel_depuis_2018
+  statut: lue
+  textes:
+  - id: LEGIARTI000036358446
+    article: loi n° 2017-1836 du 30 décembre 2017, article 42
+    en_vigueur: 2018-01-01
+    citation: >-
+      « I. - Ne constitue pas un régime de retraite de base obligatoire, pour l'application du
+      code des pensions civiles et militaires de retraite, du code rural et de la pêche maritime
+      et du code de la sécurité sociale, le régime additionnel obligatoire d'allocations viagères
+      aux gérants de débits de tabacs prévu à l'article 59 de la loi de finances pour 1963
+      (n° 63-156 du 23 février 1963). II. - Sous réserve des décisions passées en force de chose
+      jugée, le I s'applique à compter de la date d'entrée en vigueur du présent article. »
+    lu_le: 2026-12-27
+  - reference: >-
+      Cour de cassation, 2e chambre civile, 7 juillet 2022, n° 21-10.954 (JURITEXT000046056423),
+      et 15 mai 2025, n° 23-13.799 (JURITEXT000051661334), pour des cotisations de 1998 à 2010
+    publie_le: 2022-07-07
+    citation: >-
+      « la durée d'assurance validée par le RAVGDT ne doit pas être prise en compte dans
+      l'examen du droit à pension de l'assuré dans son régime de base obligatoire »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000036358446
+  bornes:
+    liquidation.date_effet: [2018-01-01, null]
+  contenu:
+    droit: aucun trimestre
+    lecture_retenue: >-
+      la date d'effet de la pension décide, comme l'écrivent les cours d'appel de Pau
+      (18 janvier 2024, n° 21/01417) et de Poitiers (8 février 2024, n° 22/01620) : « c'est à la
+      date de la liquidation des droits à la retraite qu'il convient d'apprécier la nature de
+      l'affiliation »
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: aucun droit depuis 2018
+approximations:
+- version: regime_de_base_jusqu_en_2017
+  ecart: >-
+    Quatre trimestres par année entière de gérance, et pour tous. Les caisses n'auraient retenu
+    « habituellement qu'un trimestre par an » (question écrite n° 108149), et aucun dans plusieurs
+    des litiges lus. La Cour de cassation a approuvé, pour l'allocation parentale, une durée
+    appréciée au revenu (20 juin 2007).
+  effet: >-
+    né en 1950, salarié de 1970 à 1993, buraliste de 1994 à 2011 à 4 000 € par an, parti à
+    soixante-deux ans : 14 910 € par an ; 13 555 € à un trimestre par an, 12 063 € sans eux
+- version: regime_de_base_jusqu_en_2017
+  ecart: >-
+    Les durées qui additionnent les régimes sans limite de quatre par an, celle du minimum
+    contributif et celle de la majoration après soixante-cinq ans, ne prennent que ce que le
+    tabac ajoute au commerce, comme le juge de Vannes : quatre de plus par an y réduiraient la
+    pension, ce qu'aucune caisse n'est connue pour avoir fait.
+  effet: >-
+    né en 1945, salarié de 1975 à 1995, buraliste de 1996 à 2011 à 20 000 € par an, parti à
+    soixante-sept ans : 19 591 € par an ; 19 098 € à quatre de plus par an
+- version: regime_de_base_jusqu_en_2017
+  ecart: >-
+    Au-delà de la durée requise, ces trimestres réduisent le minimum contributif, que chaque
+    régime verse au prorata de sa durée dans le total : quelques petites pensions baissent. Aucune
+    caisse n'est connue pour les avoir comptés à un assuré qui ne les demandait pas.
+  effet: >-
+    né en 1944, salarié de 1961 à 1980, buraliste de 1981 à 2010, à 2 000 € par an, parti à
+    soixante-sept ans : 10 618 € par an ; 11 101 € sans eux
+- version: regime_additionnel_depuis_2018
+  ecart: >-
+    « Sous réserve des décisions passées en force de chose jugée » : l'assuré qui a fait juger
+    ses trimestres avant 2018 les garde pour une pension prise depuis. Le modèle ne le demande
+    pas.
+  effet: non mesuré ; l'assuré peut saisir les trimestres de son relevé
+- version: regime_de_base_jusqu_en_2017
+  ecart: >-
+    L'année dont le relevé saisi porte les trimestres les garde, avec ou sans ceux du tabac.
+  effet: aucun, si le relevé est celui que la caisse a retenu
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-01
+  lectures:
+  - type: autre
+    reference: >-
+      Assemblée nationale, réponses aux questions écrites n° 16900 et n° 19433 (JO du 5 novembre
+      2019, p. 9798) : avant 2018, les cotisations au régime « pouvaient être prises en compte
+      dans la durée d'assurance tous régimes » ; la première question : « les points acquis au
+      titre de RAVGDT convertis en trimestres validés par la caisse du RSI »
+    date: 2019-11-05
+  - type: autre
+    reference: >-
+      Assemblée nationale, question écrite n° 108149 (JO du 10 mai 2011, p. 4754), restée sans
+      réponse : « l'assurance maladie ne retienne habituellement qu'un trimestre par an »
+    date: 2011-05-10
+  a_relire:
+  - >-
+    Combien de trimestres la caisse retenait par année de gérance avant 2018, et si elle les
+    comptait à tous (question préparée pour la Caisse des dépôts et la Cnav).
+code:
+  javascript: >-
+    moteur/js/droit/coordonner.js : ajouterLesDebitsDeTabac ; moteur/js/carriere.js :
+    trimestresParAnnee, trimestresDuTabac
+  parametres: >-
+    contenu.parametres de chaque version : existe, regime, trimestres_par_an, fiabilite
+  tests: [tests/test_ravgdt.py]
+  moteur: >-
+    chaque ligne de gérance porte ses trimestres (`trimestres_du_tabac`), à côté de ceux du
+    commerce ; toute durée qui réunit les régimes les lit, quatre au plus par année ; le prorata
+    de chaque régime ne les lit pas, et retirer les avantages non contributifs les garde.
+effet: >-
+  Une pension prise avant 2018 après des années de débit de tabac, quand le commerce ne valide pas
+  quatre trimestres par an : le modèle en ajoute jusqu'à trois par année de gérance. Reste inconnu
+  le nombre que les caisses retenaient ; à un par an, l'exemple mesuré perd 9 %.

@@ -293,6 +293,27 @@ listes:
       - {nom: "Régime complémentaire obligatoire des exploitants agricoles", regimes: [msa_rco]}
       - {nom: "Caisse nationale du barreau français (CNBF)", regimes: [cnbf_complementaire]}
 
+  - code: drees_2026_diversite
+    titre: "DREES, « Les retraités et les retraites », édition 2026, annexe 2, tableau 1, p. 295 : « La diversité des régimes de retraite »"
+    source: https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-10/Les%20retrait%C3%A9s%20et%20les%20retraites%20-%20%C3%89dition%202026.pdf
+    note: >-
+      Un tableau par métier, non par régime : une caisse y revient à chaque métier qu'elle
+      couvre. Il n'est pas complet, et le dit d'un « etc. » : les marins, l'Opéra ou les ouvriers
+      de l'État n'y sont pas nommés, non plus que les trois régimes additionnels sauf la RAFP.
+    lignes:
+      - {nom: "Salariés agricoles : MSA, alignée sur le régime général ; Agirc-Arrco", regimes: [msa_salaries, agirc_arrco], ensemble: &par_metier "le tableau suit les métiers : la même caisse y revient à chacun de ceux qu'elle couvre"}
+      - {nom: "Salariés du secteur privé : Cnav ; Agirc-Arrco", regimes: [regime_general, agirc_arrco], ensemble: *par_metier}
+      - {nom: "Agents publics contractuels de droit privé : Cnav ; Agirc-Arrco", regimes: [regime_general, agirc_arrco], ensemble: *par_metier}
+      - {nom: "Artisans : Cnav ; RCI", regimes: [regime_general, rci], ensemble: *par_metier}
+      - {nom: "Industriels et commerçants : Cnav ; RCI", regimes: [regime_general, rci], ensemble: *par_metier}
+      - {nom: "Agents publics contractuels de droit public : Cnav ; Ircantec", regimes: [regime_general, ircantec], ensemble: *par_metier}
+      - {nom: "Professions libérales : CNAVPL ou CNBF ; régimes complémentaires obligatoires selon la section professionnelle", regimes: [cnavpl, cprn_complementaire, cavom_complementaire, carmf_complementaire, carcdsf_complementaire, cavp_complementaire, carpimko_complementaire, carpv_complementaire, cavamac_complementaire, cavec_complementaire, cipav_complementaire, cnbf, cnbf_complementaire], ensemble: *par_metier}
+      - {nom: "Non-salariés agricoles : MSA ; RCO", regimes: [msa_non_salaries, msa_rco]}
+      - {nom: "Agents titulaires civils et militaires de la fonction publique de l'État : Service des retraites de l'État ; RAFP", regimes: [fonction_publique_etat, rafp], ensemble: *par_metier}
+      - {nom: "Agents titulaires de la fonction publique hospitalière et de la fonction publique territoriale : CNRACL ; RAFP", regimes: [cnracl, rafp], ensemble: *par_metier}
+      - {nom: "Salariés des entreprises publiques et autres régimes spéciaux : SNCF, RATP, CNIEG, CRPCEN, Banque de France, mines, etc.", regimes: [sncf, ratp, ieg, crpcen, banque_de_france, mines]}
+      - {nom: "Salariés des cultes : Cavimac", regimes: [cavimac]}
+
   - code: css_r_711_1
     titre: "Code de la sécurité sociale, R. 711-1 : les organisations spéciales de sécurité sociale"
     source: LEGIARTI000048031379

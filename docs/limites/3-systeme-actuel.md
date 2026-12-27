@@ -18,7 +18,7 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   antérieures ne sont pas publiées. Restent au rendement instantané, faute
   d'une série de prix d'achat, les complémentaires des sections libérales et de
   l'IRCEC, quelques petits régimes — CAFAT, tranche B de la Polynésie,
-  additionnel des enseignants du privé, gérants de débits de tabac, conjoints du
+  additionnel des enseignants du privé, gérants de débits de tabac avant 2005, conjoints du
   bâtiment —, et les années postérieures au dernier barème publié de
   l'Agirc-Arrco, de l'Ircantec, du RCI et de la complémentaire des avocats. Le
   RAFP, lui, a sa série ;
@@ -257,6 +257,15 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   (D. 756-6). Non mesuré. Le micro-entrepreneur, dont la caisse neutralise les
   taux réduits des DOM pour calculer ses droits (circulaires Cnav 2024/23 à
   2026/12), est servi comme elle le sert.
+- **gérants de débits de tabac** — pour une pension prise avant 2018, le modèle
+  compte à tous quatre trimestres par année de gérance, ceux du commerce compris.
+  Aucun texte ne fixe ce nombre, et les caisses en ont refusé le compte à
+  plusieurs assurés (fiche `ravgdt_duree_d_assurance`). Qui a pris sa retraite
+  avant 2018 sans ces trimestres a pu toucher moins que ce que le modèle affiche,
+  ou un peu plus s'il était au minimum contributif, qu'ils réduisent. Le revenu
+  saisi est compté en entier au régime des commerçants, quand le débitant peut en
+  déduire les remises sur le tabac (réponse du ministre du 5 novembre 2019,
+  question n° 16900).
 - **Accre et Acre** — le modèle n'applique aux indépendants aucune exonération
   de début d'activité : il porte au compte leurs cotisations entières.
   L'Accre, puis l'Acre depuis 2019, exonère pourtant leur retraite de base,

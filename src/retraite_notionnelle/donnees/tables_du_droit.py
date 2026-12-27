@@ -900,6 +900,8 @@ class FichesDatees:
     et les trimestres que Mayotte attribue pour 1987 à 2002, que
     ``compter.trimestresDeMayotteDAvant2003`` lit à la même date
     (``mayotte_trimestres_1987_2002``),
+    et la durée d'assurance des gérants de débits de tabac, que
+    ``coordonner.retablir`` lit à la même date (``ravgdt_duree_d_assurance``),
     et ce que la coordination fait des années d'un régime spécial qui ne pensionne pas son agent,
     que ``coordonner.retablir`` et ``liquider.pensionDeCoordination`` lisent à la même date.
     """
@@ -966,7 +968,7 @@ class FichesDatees:
             "service_national_regimes_speciaux", "coordination_des_regimes_speciaux",
             "chomage_apres_un_regime_special", "disponibilite_pour_elever_un_enfant",
             "periodes_assimilees_mines",
-            "mayotte_trimestres_1987_2002",
+            "mayotte_trimestres_1987_2002", "ravgdt_duree_d_assurance",
             "cavp_valeur_par_generation",
             "asv_auxiliaires_medicaux_valeur_de_service",
             "asv_chirurgiens_dentistes_valeur_de_service",

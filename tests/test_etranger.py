@@ -528,6 +528,22 @@ def test_l_annee_ne_depasse_pas_quatre_trimestres(saisies, simulateur):
     assert trimestres["fonction_publique"] == {}
 
 
+def test_un_stage_indemnise_laisse_moins_de_place_a_l_etranger(simulateur):
+    """Un stage de formation professionnelle de janvier à juin 2016, 182 jours, vaut trois
+    trimestres, un par cinquante jours (R. 351-12, 4°, i) ; l'emploi en Allemagne de juillet à
+    décembre, deux. L'année 2016 n'en garde que quatre (R. 351-5) : un seul d'Allemagne."""
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1990, sexe="F", age_liquidation=64.0, macro=simulateur.macro,
+        releve=[LigneRelevee(annee, "salarie_prive_non_cadre", 30000.0)
+                for annee in range(2020, 2054)],
+        periodes_assimilees=[{"motif": "stage_de_formation_professionnelle",
+                              "debut": "2016-01", "fin": "2016-07"}],
+        etranger={"periodes": [{"pays": "DE", "debut": 26.5, "fin": 27.0,
+                                "activite": "salariee"}],
+                  "pensions": [], "residence": None})
+    assert _trimestres_etrangers(simulateur, carriere)["regime_general"] == {2016: (1, 1)}
+
+
 def test_une_organisation_internationale_compte_pour_le_taux_seul(saisies, simulateur):
     """Depuis 2010, l'affiliation au régime d'une organisation internationale
     compte pour le taux, un trimestre par quatre-vingt-dix jours (R. 161-16-1),

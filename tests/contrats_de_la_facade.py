@@ -287,6 +287,7 @@ class _Regles_liquider:
             trimestres,
             requis,
             age_liquidation,
+            ajoutes=None,
     ) -> float | None: ...
     @staticmethod
     def annees_au_prorata(total, duree, somme) -> int: ...
@@ -318,6 +319,7 @@ class _Regles_liquider:
             requis,
             supplementaires,
             age_ouverture,
+            ajoutes=None,
     ) -> tuple[float, Fiabilite | None]: ...
     @staticmethod
     def decote_opposable(

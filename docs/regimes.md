@@ -157,7 +157,7 @@ entreprise ou d'un métier.
 | Régime de retraite des transports en commun de la région lyonnaise (TCRL) | spécial | — | ⊘ hors champ | — | Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022, avec celles du chemin de fer de La Mure, et plus de carrière à simuler. Aucun règlement n'est dans l'index. |
 | Régime de retraite du chemin de fer de La Mure | spécial | — | ⊘ hors champ | — | Un régime d'agents entrés avant 1954 : une cinquantaine de pensions en 2022, avec celles des transports lyonnais, et plus de carrière à simuler. Aucun règlement n'est dans l'index. |
 | Régime des cultes (CAVIMAC) (`cavimac`) | spécial | depuis 1979 | ✅ modélisé | `ministre_du_culte`, `membre_congregation` |  |
-| Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) (`gerants_debits_tabac`) | spécial | depuis 1963 | ◐ partiel | `gerant_debit_tabac` | Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais le coefficient de référence, que rien ne publie, est estimé par le prix du tabac, et la valeur du point de 1964 à 2005 par les limites des tranches. Les services d'avant 1963 ne donnent aucun point ; le taux d'avant 1990 est projeté. |
+| Régime d'allocation viagère des gérants de débits de tabac (RAVGDT) (`gerants_debits_tabac`) | spécial | depuis 1963 | ◐ partiel | `gerant_debit_tabac` | Le revenu saisi tient lieu de remises sur les tabacs, et cotise en entier au régime des commerçants, alors que l'administration laisse le débitant en ôter ses remises ; la cotisation au présent régime ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais le coefficient de référence, que rien ne publie, est estimé par le prix du tabac, et la valeur du point de 1964 à 2005 par les limites des tranches. Les services d'avant 1963 ne donnent aucun point ; le taux d'avant 1990 est projeté. |
 | Caisse des retraites de l'Imprimerie nationale | spécial | 1927-2013 | ⊘ hors champ | — | Régime éteint : les documents budgétaires du programme 195 comptent dix affiliés en 2007 et constatent l'extinction fin 2013 « avec le décès du dernier pensionné » ; aucun assuré vivant n'y a de droit, il n'y a rien à simuler. |
 | Régime spécial de retraite du Crédit foncier de France | spécial | 1930-1988 | ⊘ hors champ | — | Transféré au régime général au 1er janvier 1989, pensions et cotisants compris : les droits acquis avant 1989 deviennent une rente forfaitaire du régime général, la moitié du plafond de 1988 pour cent cinquante trimestres (décret n° 89-157, fiche `credit_foncier_transfert_1989`), et le reste est une retraite d'entreprise, servie par assureurs depuis 2009. Le dépôt n'a pas le barème du régime spécial d'avant 1989 (décret du 6 août 1931). |
 | Régime de retraite des personnels de l'ORTF | spécial | depuis 1964, fermé en 1975 | ⊘ hors champ | — | Régime en extinction, sans cotisant depuis 1975 : douze allocataires au 1er juillet 2026. Les agents de l'Office relevaient du régime général et de l'IGRANTE, puis de l'Ircantec ; le seul droit propre de l'Office est la position spéciale des agents nés en 1919 ou avant, puis leurs « allocations supplémentaires de retraite » (loi n° 74-696, article 30 ; arrêté du 26 juin 1980 ; fiche `ortf_position_speciale_1974`) : 30 000 euros prévus pour 2027. |
@@ -359,9 +359,10 @@ Lu dans les projets annuels de performances annexés au PLF 2026 (mission
 « Régimes sociaux et de retraite », programmes 195, 197 et 198), apportés par
 l'utilisateur le 20 septembre 2026 ; ce qu'ils chiffrent est saisi dans
 `data/reference/regimes/pap_regimes_subventionnes.csv`, avec la page de
-chaque valeur. Les textes de l'article `L. 134-3` et de l'article `L. 241-3`
-n'ont pas été relus dans l'index LEGI : c'est le PAP qui les cite, et la ligne
-de veille le dit.
+chaque valeur. Les deux articles, relus dans l'index LEGI le 27 décembre 2026, le
+disent : `L. 134-3`, 3° (`LEGIARTI000051288904`), et `L. 241-3`, 8°, « Les sommes
+versées par l'Etat pour l'équilibre des régimes de retraite mentionnés au même
+3° » (`LEGIARTI000051289018`).
 
 ## La liste relue contre l'échantillon interrégimes de cotisants
 
@@ -1297,6 +1298,62 @@ maîtres du privé et des buralistes, obligatoires aussi, n'y sont pas.
 **Ce qu'elle oublie.** Quinze de nos soixante-sept régimes en cours : les sept d'outre-mer, les
 quatre retraites supplémentaires obligatoires, les notaires d'Alsace-Moselle, les Journaux
 officiels, les pilotes maritimes et le personnel de la caisse des mines.
+
+## Ce qu'une seizième passe a trouvé : l'analyse de Muse Ember
+
+Le propriétaire a donné, le 27 décembre 2026, la liste des régimes faite par une huitième IA,
+Muse Ember. Chaque nom y a été cherché dans les fiches : tous y étaient, et ses dates de
+fermeture sont les nôtres. Elle dit le régime des buralistes « additionnel obligatoire » depuis
+la loi de financement pour 2018 : en relisant cette loi, on a trouvé une règle d'avant 2018 qui
+manquait au modèle.
+
+**Avant 2018, les années de tabac comptaient dans la durée d'assurance**
+(`gerants_debits_tabac`). La Cour de cassation tenait ce régime pour un régime de base, dont la
+durée s'ajoute à celle des autres
+([17 janvier 2007, n° 05-13.395](https://www.courdecassation.fr/decision/6079416d9ba5988459c4111e)).
+La loi l'a exclu pour les pensions prises depuis le 1er janvier 2018 (loi n° 2017-1836, article
+42, `LEGIARTI000036358446`), et le modèle l'excluait pour toutes. Il compte maintenant, pour les
+pensions d'avant, quatre trimestres par année de tabac, avec ceux du commerce. Cela ne change
+que la pension de qui déclarait trop peu pour les valider par son commerce. Aucun texte ne fixe
+ce nombre : ce qu'en disent les juges, le ministre et les caisses est dans la fiche
+`ravgdt_duree_d_assurance`, et la question est prête pour les caisses.
+
+**Une liste officielle de plus** est confrontée aux fiches : le tableau de la DREES sur la
+diversité des régimes
+([édition 2026, page 295](https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-10/Les%20retrait%C3%A9s%20et%20les%20retraites%20-%20%C3%89dition%202026.pdf)).
+Ses douze métiers avaient tous leurs régimes chez nous.
+
+**Ce que l'analyse dit de faux, ou de dépassé.**
+
+- *Les recrutés d'après les fermetures* iraient tous à l'Agirc-Arrco : c'est vrai de la Banque de
+  France, mais ceux du Conseil économique, social et environnemental vont à l'Ircantec (loi
+  n° 2023-270, article 1er).
+- *Le port de Strasbourg* serait quasi éteint : il est fermé aux nouveaux agents depuis le
+  1er janvier 2015, ce qu'elle ne dit pas.
+- *Les pensions des cultes d'Alsace-Moselle* viendraient du décret du 19 janvier 1951. Ce décret
+  règle la maladie, la maternité, l'invalidité et le décès (n° 51-75, articles 2 à 4,
+  `LEGITEXT000028855715`) ; les pensions viennent de la loi locale du 15 novembre 1909. Elle a
+  raison sur un point que notre fiche disait mal : les employés des autorités religieuses y ont
+  droit aussi.
+- *Le régime des mines* couvrirait les « anciens agents employés par le régime minier » : ce sont
+  les mineurs. Le personnel de leur caisse a le sien, qu'elle oublie (`canssm_personnel`).
+- *Les exploitants agricoles* seraient dans un régime aligné sur le régime général : seuls les
+  salariés agricoles le sont.
+- *La caisse de Mayotte* est donnée pour une antenne du régime général : elle a son propre régime
+  (`cssm_mayotte`).
+- *Les chemins de fer fermés* seraient payés par les programmes 195 et 198 du budget : depuis
+  2025, la Cnav les équilibre, et l'État la rembourse (L. 134-3, `LEGIARTI000051288904`).
+- *Fonpel, Carel-Mudel et la retraite mutualiste du combattant* ne sont pas des produits fermés
+  depuis octobre 2020 (DREES, édition 2026, pages 247 et 248).
+- *Les fonds de retraite professionnelle supplémentaire* sont des assureurs, non des régimes, et
+  les retraites « chapeaux » relèvent de L. 137-11 du code de la sécurité sociale, non du code
+  monétaire et financier (même source, page 249).
+- *L'étage supplémentaire* serait tout entier facultatif : quatre caisses de métier l'imposent.
+
+**Ce qu'elle oublie.** Vingt de nos soixante-sept régimes en cours : les sept d'outre-mer, les
+cinq des soignants conventionnés, les quatre retraites supplémentaires obligatoires, les
+notaires d'Alsace-Moselle, les Journaux officiels, les pilotes maritimes et le personnel de la
+caisse des mines.
 
 ## Les effectifs relus : un second classeur de ChatGPT
 

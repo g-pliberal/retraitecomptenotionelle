@@ -2758,8 +2758,8 @@ export class CarriereLongue {
     for (const ligne of carriere.lignes) {
       if (ligne.trimestres_valides > 0 && ligne.annee <= carriere.annee_naissance + ageMax
           && ligne.annee < anneeLiquidation) {
-        parAnnee.set(ligne.annee,
-          (parAnnee.get(ligne.annee) ?? 0) + ligne.trimestres_valides);
+        parAnnee.set(ligne.annee, (parAnnee.get(ligne.annee) ?? 0) + ligne.trimestres_valides
+          + ligne.trimestres_du_tabac);
       }
     }
     for (const [annee, trimestres] of etrangers ?? []) {

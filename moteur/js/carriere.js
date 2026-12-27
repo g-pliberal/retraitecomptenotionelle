@@ -291,6 +291,11 @@ export class AnneeCarriere {
     //: aucune : le régime général, où l'agent public a cotisé avant ou se trouve rétabli ;
     //: vide ailleurs. Renseigné de même (`coordonner.rangerLeChomage`).
     validee_par = "",
+    //: LES TRIMESTRES QUE LE RÉGIME DES DÉBITS DE TABAC AJOUTE, pour une pension d'avant
+    //: 2018, à ceux que le commerce valide : cotisés, ils comptent dans toute durée qui
+    //: réunit les régimes (`Carriere.trimestresParAnnee`), jamais dans celle d'un autre.
+    //: Renseigné de même (`coordonner.ajouterLesDebitsDeTabac`).
+    trimestres_du_tabac = 0,
   }) {
     Object.assign(this, {
       annee, revenu, affiliation, type_periode, quotite,
@@ -302,7 +307,7 @@ export class AnneeCarriere {
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, retabli_sous, coordonne_par, jours_de_services, micro, forfait_conjoint,
       cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
-      service_compte_sous, service_au_regime, validee_par,
+      service_compte_sous, service_au_regime, validee_par, trimestres_du_tabac,
     });
   }
 
@@ -2363,15 +2368,30 @@ export class Carriere {
   }
 
   /**
+   * Ceux de {@link trimestresActuels} que le régime des débits de tabac ajoute, chaque
+   * année, dans la place que les autres laissent (`trimestres_du_tabac`).
+   */
+  get trimestresDuTabac() {
+    let total = 0;
+    for (const [annee, trimestres] of this.trimestresParAnnee(this.lignes)) {
+      total += Math.max(0, trimestres - this.lignesDe(annee).reduce(
+        (somme, ligne) => somme + this.trimestresRetenus(ligne), 0));
+    }
+    return total;
+  }
+
+  /**
    * Trimestres que ces lignes font entrer dans une durée, année par année :
    * quatre au plus par année civile, quel que soit le nombre d'activités
    * (R. 351-5, et le 2° de R. 173-4-4-1 pour les régimes alignés). Une année
-   * d'une seule ligne n'est pas touchée.
+   * d'une seule ligne n'est pas touchée. Ceux du régime des débits de tabac y
+   * sont (`trimestres_du_tabac`).
    */
   trimestresParAnnee(lignes, ecoules = false) {
     const sommes = new Map();
     for (const ligne of lignes) {
-      const retenus = ecoules ? this.trimestresEcoules(ligne) : this.trimestresRetenus(ligne);
+      const retenus = ligne.trimestres_du_tabac
+        + (ecoules ? this.trimestresEcoules(ligne) : this.trimestresRetenus(ligne));
       if (retenus > 0) {
         sommes.set(ligne.annee, (sommes.get(ligne.annee) ?? 0) + retenus);
       }

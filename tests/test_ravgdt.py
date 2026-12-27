@@ -708,3 +708,220 @@ def test_l_allocation_s_ouvre_a_soixante_ans_depuis_2005():
     depuis_2005 = [l for l in regime["liquidation"] if str(l["du"]) >= "2005-01-01"]
     assert depuis_2005
     assert {(l["age_ouverture"], l["age_taux_plein"]) for l in depuis_2005} == {(60, 65)}
+
+
+# --- La durée d'assurance : un régime de base pour les pensions d'avant 2018 --------
+
+SALARIE = "salarie_prive_non_cadre"
+TABAC = "gerant_debit_tabac"
+
+
+def _servie(simulateur, naissance, age, *blocs, **options):
+    """La pension en droit actuel d'une carrière en blocs : `(statut, première année,
+    dernière année, revenu annuel[, trimestres du relevé])`."""
+    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+    releve = [LigneRelevee(annee, statut, revenu, *trimestres)
+              for statut, debut, fin, revenu, *trimestres in blocs
+              for annee in range(debut, fin + 1)]
+    return simulateur.simuler(
+        simulateur.carriere_releve(naissance, "H", releve, age, **options)).actuel
+
+
+def _montants(pension):
+    return {p.regime: p.montant for p in pension.pensions_par_regime}
+
+
+@pytest.mark.rapide
+def test_avant_2018_les_annees_de_tabac_comptent_pour_le_taux(simulateur):
+    """« La durée d'assurance validée par le RAVGDT devait être prise en compte par la
+    CRAM dans l'examen du droit à pension » (Cour de cassation, 2e civ., 17 janvier 2007,
+    n° 05-13.395). Posé à la main : né en 1950, vingt-deux ans salarié (1972-1993), 88
+    trimestres, puis dix-huit ans de débit de tabac (1994-2011) à 2 000 € par an, où le
+    commerce ne valide qu'un trimestre — 200 heures de SMIC font 1 062 € en 1994 et 1 800 €
+    en 2011, le double 2 124 € au moins. Les dix-huit années comptent quatre trimestres :
+    88 + 72 = 160, deux de moins que les 162 de sa génération. Chaque trimestre manquant ôte
+    « 1,625 % pour l'assuré né en 1950 » du taux plein (R. 351-27, LEGIARTI000024113020) :
+    50 % × (1 − 2 × 0,01625) = 48,375 % à 62 ans, en 2012. Sans elles, 106 trimestres, et les
+    douze trimestres qui le séparent de 65 ans : 50 % × (1 − 12 × 0,01625) = 40,25 %."""
+    pension = _servie(simulateur, 1950, 62.0, (SALARIE, 1972, 1993, 20_000.0),
+                      (TABAC, 1994, 2011, 2_000.0))
+    assert (pension.trimestres_valides, pension.trimestres_requis) == (160, 162)
+    assert pension.taux_liquidation == pytest.approx(0.48375)
+
+
+@pytest.mark.rapide
+def test_depuis_2018_les_annees_de_tabac_n_y_comptent_plus(simulateur):
+    """« Ne constitue pas un régime de retraite de base obligatoire […] le régime
+    additionnel obligatoire d'allocations viagères aux gérants de débits de tabacs » (loi
+    n° 2017-1836, article 42), à la date d'effet de la pension et quelle que soit l'année
+    des cotisations (Cour de cassation, 2e civ., 7 juillet 2022, n° 21-10.954 ; 15 mai 2025,
+    n° 23-13.799). Posé à la main : né en 1955, vingt-deux ans salarié (1978-1999), 88
+    trimestres, puis treize ans de débit de tabac (2000-2012) à 2 000 €, un trimestre par
+    an au commerce. À 62 ans, en 2017 : 88 + 52 = 140. À 63 ans, en 2018 : 88 + 13 = 101."""
+    blocs = ((SALARIE, 1978, 1999, 20_000.0), (TABAC, 2000, 2012, 2_000.0))
+    assert _servie(simulateur, 1955, 62.0, *blocs).trimestres_valides == 140
+    assert _servie(simulateur, 1955, 63.0, *blocs).trimestres_valides == 101
+
+
+@pytest.mark.rapide
+def test_les_annees_de_tabac_ne_passent_pas_quatre_trimestres_par_an(simulateur):
+    """À 20 000 € de revenu, le commerce valide déjà les quatre trimestres de l'année : le
+    tabac n'y ajoute rien, et le débitant a la durée du commerçant."""
+    durees = {statut: _servie(simulateur, 1950, 62.0, (SALARIE, 1972, 1993, 20_000.0),
+                              (statut, 1994, 2011, 20_000.0)).trimestres_valides
+              for statut in (TABAC, "commercant")}
+    assert durees == {TABAC: 160, "commercant": 160}
+
+
+@pytest.mark.rapide
+def test_l_annee_dont_le_releve_porte_les_trimestres_les_garde(simulateur):
+    """Les trimestres que le relevé déclare sont ceux que la caisse a retenus, avec ou sans
+    le tabac : la règle n'y ajoute rien. 88 + 18 × 2 = 124."""
+    pension = _servie(simulateur, 1950, 62.0, (SALARIE, 1972, 1993, 20_000.0),
+                      (TABAC, 1994, 2011, 2_000.0, 2))
+    assert pension.trimestres_valides == 124
+
+
+@pytest.mark.rapide
+def test_les_annees_de_tabac_n_allongent_pas_la_pension_du_commerce(simulateur):
+    """Le régime d'allocations viagères sert ses propres points : ses trimestres vont au
+    taux, non au prorata des autres régimes. Du même relevé, seul le taux change entre la
+    pension du salariat et du commerce du débitant et celle du commerçant : 48,375 % contre
+    40,25 %."""
+    montants = {statut: _montants(_servie(
+        simulateur, 1950, 62.0, (SALARIE, 1972, 1993, 20_000.0), (statut, 1994, 2011, 2_000.0)))
+        for statut in (TABAC, "commercant")}
+    for regime in ("regime_general", "rsi"):
+        assert montants[TABAC][regime] / montants["commercant"][regime] == pytest.approx(
+            48.375 / 40.25, rel=1e-6)
+
+
+@pytest.mark.rapide
+def test_la_date_d_effet_decide_d_un_mois_a_l_autre(simulateur):
+    """« Le I s'applique à compter de la date d'entrée en vigueur du présent article », le
+    1er janvier 2018. Né en novembre 1955, parti à 62 ans le 1er décembre 2017 : les 88
+    trimestres de 1978 à 1999 et les quatre de chaque année de 2000 à 2012, 140. Né en
+    décembre, parti le 1er janvier 2018 : un seul par an au commerce, 101."""
+    blocs = ((SALARIE, 1978, 1999, 20_000.0), (TABAC, 2000, 2012, 2_000.0))
+    durees = {mois: _servie(simulateur, 1955, 62.0, *blocs, mois_naissance=mois).trimestres_valides
+              for mois in (11, 12)}
+    assert durees == {11: 140, 12: 101}
+
+
+@pytest.mark.rapide
+def test_une_carriere_relue_en_2018_perd_les_trimestres_comptes_en_2017(simulateur):
+    """Qui a pris une pension en 2017 et en ouvre une autre en 2018 : la seconde se lit sur la
+    même carrière, à sa propre date, où « ne constitue pas un régime de retraite de base
+    obligatoire » le régime des débits de tabac."""
+    from facade import DateMois, coordonner, liquidee_au
+    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+    moteur = simulateur.scenario_actuel
+    releve = [LigneRelevee(annee, TABAC, 2_000.0) for annee in range(2000, 2013)]
+    en_2017 = coordonner.coordonner(moteur, simulateur.carriere_releve(
+        1955, "H", releve, 62.0, mois_naissance=11)).carriere
+    en_2018 = coordonner.coordonner(moteur, liquidee_au(en_2017, DateMois(2018, 1))).carriere
+    assert [{ligne.trimestres_du_tabac for ligne in carriere.lignes if ligne.annee < 2013}
+            for carriere in (en_2017, en_2018)] == [{4}, {0}]
+
+
+@pytest.mark.rapide
+def test_apres_65_ans_les_trimestres_du_tabac_ferment_la_majoration_de_duree(simulateur):
+    """La durée du régime général n'est majorée que « tant qu'ils n'ont pas accompli dans le
+    régime général et, le cas échéant, dans un ou plusieurs autres régimes obligatoires, une
+    durée totale » de 154 trimestres (L. 351-6, LEGIARTI000006742631 ; né en 1945). Posé à la
+    main : vingt-trois ans salarié (1973-1995), 92 trimestres, puis seize ans de débit de tabac
+    (1996-2011) à 2 000 €, quatre par an, un du commerce et trois du tabac : 92 + 64 = 156, pas
+    de majoration. Le commerçant, à 92 + 16 = 108, reçoit 2,5 % par trimestre écoulé de 65 à
+    67 ans : 92 × 1,20 = 110,4, arrondis à 111."""
+    montants = {statut: _montants(_servie(
+        simulateur, 1945, 67.0, (SALARIE, 1973, 1995, 20_000.0), (statut, 1996, 2011, 2_000.0)))
+        for statut in (TABAC, "commercant")}
+    assert (montants[TABAC]["regime_general"] / montants["commercant"]["regime_general"]
+            == pytest.approx(92 / 111, rel=1e-6))
+
+
+@pytest.mark.rapide
+def test_les_trimestres_du_tabac_reduisent_le_minimum_contributif(simulateur):
+    """Au-delà de la durée requise, le minimum est réduit à la « Durée d'assurance » du régime
+    sur la « Durée d'assurance à tous les régimes » (Cnav, exposé « Calcul du minimum
+    contributif »). Posé à la main : né en 1948, trente ans salarié (1966-1995), 120
+    trimestres, puis douze ans de débit de tabac (1996-2007) à 2 000 €, quatre par an, un du
+    commerce et trois du tabac : 120 + 12 + 36 = 168, plus que les 160 requis, tous cotisés. À
+    60 ans, en janvier 2008, la pension du commerce est portée à 12/168 du minimum majoré,
+    7 603,41 €, soit 543,10 €."""
+    montants = _montants(_servie(simulateur, 1948, 60.0, (SALARIE, 1966, 1995, 9_000.0),
+                                 (TABAC, 1996, 2007, 2_000.0)))
+    assert montants["rsi"] == pytest.approx(7_603.41 * 12 / 168, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_le_debitant_qui_a_ses_quatre_trimestres_a_la_pension_du_commercant(simulateur):
+    """Le commerce valide déjà l'année entière à 9 000 € : le tabac ne lui ajoute rien, ni au
+    taux, ni au total qui réduit le minimum contributif."""
+    regimes = ("regime_general", "rsi")
+    montants = {statut: _montants(_servie(
+        simulateur, 1948, 60.0, (SALARIE, 1966, 1995, 9_000.0), (statut, 1996, 2007, 9_000.0)))
+        for statut in (TABAC, "commercant")}
+    assert ([montants[TABAC][regime] for regime in regimes]
+            == pytest.approx([montants["commercant"][regime] for regime in regimes]))
+
+
+@pytest.mark.rapide
+def test_la_surcote_attend_l_annee_ou_le_tabac_complete_la_duree(simulateur):
+    """La surcote compte les trimestres cotisés « au-delà de la limite » de durée
+    (L. 351-1-2) : après l'année où elle est atteinte. Posé à la main : né en 1948, trente ans
+    salarié (1970-1999), 120 trimestres, puis treize ans de débit de tabac (2000-2012) à
+    2 000 €, quatre par an : 160 fin 2009. De 2010 au départ, à 65 ans, douze de plus :
+    50 % × (1 + 12 × 1,25 %) = 57,5 %."""
+    pension = _servie(simulateur, 1948, 65.0, (SALARIE, 1970, 1999, 20_000.0),
+                      (TABAC, 2000, 2012, 2_000.0))
+    assert (pension.trimestres_valides, pension.trimestres_requis) == (172, 160)
+    assert pension.taux_liquidation == pytest.approx(0.575)
+
+
+@pytest.mark.rapide
+def test_les_annees_de_tabac_ouvrent_le_depart_pour_carriere_longue(simulateur):
+    """La carrière longue lit une durée « dans le régime général et, le cas échéant, dans un ou
+    plusieurs autres régimes obligatoires […] ayant donné lieu à cotisations à la charge de
+    l'assuré » (L. 351-1-1, LEGIARTI000006742669) ; celui-ci est « financé par les cotisations »
+    de l'État « et des débitants » (arrêt du 17 janvier 2007). Posé à la main : né en décembre
+    1952, salarié de 1970, l'année de ses 18 ans, à 1990, 84 trimestres, puis débitant de 1991 à
+    2012 à 2 000 €, 88 : 172 cotisés, plus que les 164 de sa génération, qui ouvrent le départ à
+    60 ans depuis le 1er novembre 2012 (D. 351-1-1, décret n° 2012-847). Le commerçant, à
+    84 + 22 = 106, attend son âge légal, 60 ans et 9 mois."""
+    motifs = {statut: _servie(
+        simulateur, 1952, 60.0, (SALARIE, 1970, 1990, 20_000.0), (statut, 1991, 2012, 2_000.0),
+        mois_naissance=12).motif_ouverture for statut in (TABAC, "commercant")}
+    assert motifs == {TABAC: "carriere_longue", "commercant": "age_legal"}
+
+
+@pytest.mark.rapide
+def test_un_emploi_a_l_etranger_ne_porte_pas_l_annee_au_dela_de_quatre(simulateur):
+    """« À hauteur de quatre trimestres par an tous régimes confondus » (tribunal judiciaire de
+    Vannes, 23 mai 2022). Un emploi en Allemagne de 1994 à 2003, en plus du débit de tabac, ne
+    trouve plus de place dans des années que le commerce et le tabac remplissent : 160
+    trimestres et 48,375 %, comme sans lui."""
+    pension = _servie(
+        simulateur, 1950, 62.0, (SALARIE, 1972, 1993, 20_000.0), (TABAC, 1994, 2011, 2_000.0),
+        etranger={"periodes": [{"pays": "DE", "debut": 44.0, "fin": 54.0,
+                                "activite": "salariee"}], "pensions": [], "residence": None})
+    assert pension.trimestres_valides == 160
+    assert pension.taux_liquidation == pytest.approx(0.48375)
+
+
+@pytest.mark.rapide
+def test_deux_metiers_la_meme_annee_ne_passent_pas_quatre_trimestres(simulateur):
+    """Le salarié qui tient aussi un débit de tabac de 1994 à 2011 a déjà ses quatre trimestres
+    par son salaire : 88 + 72 = 160, et non 88 + 72 + 72."""
+    pension = _servie(simulateur, 1950, 62.0, (SALARIE, 1972, 2011, 20_000.0),
+                      (TABAC, 1994, 2011, 2_000.0))
+    assert pension.trimestres_valides == 160
+
+
+@pytest.mark.rapide
+def test_l_annee_du_depart_s_arrete_a_ses_trimestres_ecoules(simulateur):
+    """Parti à 62 ans et demi, le 1er juillet 2012, le débitant qui a tenu son débit jusque-là
+    n'a que les deux trimestres civils écoulés : 88 + 72 + 2 = 162."""
+    pension = _servie(simulateur, 1950, 62.5, (SALARIE, 1972, 1993, 20_000.0),
+                      (TABAC, 1994, 2012, 2_000.0))
+    assert pension.trimestres_valides == 162

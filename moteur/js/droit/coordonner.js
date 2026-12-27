@@ -947,10 +947,38 @@ function retablirEnDetail(moteur, carriere) {
 function retablirRangee(moteur, carriere) {
   const { carriere: retablie, retablissements } = retablirSeul(moteur, carriere);
   return {
-    carriere: rangerLesParentsAuFoyer(moteur,
-      rangerLeChomage(moteur, ecarterLesAccessoires(moteur, retablie))),
+    carriere: ajouterLesDebitsDeTabac(moteur, rangerLesParentsAuFoyer(moteur,
+      rangerLeChomage(moteur, ecarterLesAccessoires(moteur, retablie)))),
     retablissements,
   };
+}
+
+/** La fiche de la durée d'assurance des gérants de débits de tabac. */
+export const FICHE_DES_DEBITS_DE_TABAC = "ravgdt_duree_d_assurance";
+
+/**
+ * La carrière, chaque année de gérance d'un débit de tabac avec les trimestres que valide son
+ * régime d'allocations viagères, ceux de ses mois (`trimestres_du_tabac`). C'était un régime
+ * de base, dont la durée entre dans celle que lit le taux des autres (Cour de cassation,
+ * 2e civ., 17 janvier 2007, n° 05-13.395), jusqu'aux pensions prenant effet en 2018 (loi
+ * n° 2017-1836, article 42) : une carrière déjà comptée les perd, relue depuis. L'année qu'un
+ * relevé déclare garde les trimestres qu'il porte.
+ */
+function ajouterLesDebitsDeTabac(moteur, carriere) {
+  const regle = moteur.fichesDatees.regle(FICHE_DES_DEBITS_DE_TABAC,
+    dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  const deTabac = (ligne) => regle?.existe && ligne.cotise
+    && !carriere.anneesDeclarees.has(ligne.annee)
+    && regimesDe(moteur, ligne, ligne.annee, moteur.affiliations.dateEntree(
+      carriere, ligne.affiliation, ligne.annee)).includes(regle.regime);
+  const lignes = carriere.lignes.map((ligne) => {
+    const trimestres = deTabac(ligne) ? Math.min(regle.trimestres_par_an,
+      trimestresCivils(Math.round(carriere.partRetenueLigne(ligne) * MOIS_PAR_AN))) : 0;
+    return trimestres === ligne.trimestres_du_tabac ? ligne
+      : new AnneeCarriere({ ...ligne, trimestres_du_tabac: trimestres });
+  });
+  return lignes.every((ligne, i) => ligne === carriere.lignes[i]) ? carriere
+    : carriere.avecLignes(lignes);
 }
 
 /** Les familles de régimes, et le régime des cultes, qui ne comptent pas l'année du parent au foyer. */

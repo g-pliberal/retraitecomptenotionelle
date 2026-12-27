@@ -1563,7 +1563,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       });
       const surcoteDe = (age, auDela) => coefficientDeSurcote(moteur, periode, carriere, {
         duree: dureeDeLaSurcote, trimestres: trimestres - horsSurcote,
-        sansCotisation: lignesSansCotisationAuJour(releve),
+        sansCotisation: lignesSansCotisationAuJour(releve), ajoutes: durees.ajoutes,
       }, auDela, age, ageLiquidation, anneeLiquidation);
       if (periode.surcote_par_trimestre && dureeDeLaSurcote > seuil
           && ageLiquidation >= ageOuverture
@@ -1822,9 +1822,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // Ce que le minimum d'un polypensionné lit depuis 2004, et l'AVPF que
         // le régime général valide.
         dureeTousRegimes: dureeRegime + autresDeBase.reduce(
-          (somme, autre) => somme + durees.trimestresParRegime.get(autre), 0),
+          (somme, autre) => somme + durees.trimestresParRegime.get(autre), 0)
+          + carriere.trimestresDuTabac,
         cotiseeTousRegimes: cotiseeRegime + autresDeBase.reduce(
-          (somme, autre) => somme + cumulPlafonne("cotises", [autre]), 0),
+          (somme, autre) => somme + cumulPlafonne("cotises", [autre]), 0)
+          + carriere.trimestresDuTabac,
         porteAvpf: membres.includes("regime_general"),
         // Les droits d'avant 1973 des artisans et des commerçants, qui bornent
         // leur minimum (D. 634-6) : voir `EligibleMinimum` du Python.
@@ -5121,7 +5123,7 @@ function bonificationsHorsSurcote(moteur, periode, code, carriere, durees, membr
     // L'âge vient au jour de l'anniversaire, la durée au dernier jour de son dernier mois.
     const jours = (mois, jour) => mois.rang * 31 + jour;
     const dernier = jours(chrono.moisDe(limite), Number(limite.slice(8)));
-    const duree = moisDeLaDureeRequise(periode, carriere, trimestres, requis);
+    const duree = moisDeLaDureeRequise(periode, carriere, trimestres, requis, durees.ajoutes);
     if (jours(carriere.moisDeLAnniversaire(ageSurcote), carriere.jour_naissance ?? 1) <= dernier
         && duree !== null && jours(duree.plusMois(-1), 31) <= dernier) {
       return 0;
@@ -5717,7 +5719,7 @@ export function dureeMajoreeApresTauxPlein(moteur, periode, carriere, durees, me
       dureesDeBase.set(code, nombre);
     }
   }
-  let horsRegime = 0;
+  let horsRegime = carriere.trimestresDuTabac;
   for (const [code, nombre] of dureesDeBase) {
     if (!membres.includes(code)) {
       horsRegime += nombre;
@@ -6930,8 +6932,8 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
  * 5).
  */
 export function ageDeLaDureeAtteinte(moteur, periode, carriere, trimestres, requis,
-  ageLiquidation) {
-  const atteinte = moisDeLaDureeRequise(periode, carriere, trimestres, requis);
+  ageLiquidation, ajoutes = new Map()) {
+  const atteinte = moisDeLaDureeRequise(periode, carriere, trimestres, requis, ajoutes);
   if (atteinte === null) {
     return null;
   }
@@ -6962,11 +6964,17 @@ function surcoteEnDuree(periode) {
     || BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote);
 }
 
-/** Les trimestres de chaque année de la carrière, et ceux qui ne tiennent à aucune. */
-function dureeParAnnee(carriere, trimestres) {
-  const parAnnee = carriere.trimestresParAnnee(carriere.lignes.filter(
+/**
+ * Les trimestres de chaque année de la carrière, avec ceux que d'autres périodes
+ * y ajoutent (`Durees.ajoutes`), et ceux qui ne tiennent à aucune année.
+ */
+function dureeParAnnee(carriere, trimestres, ajoutes) {
+  const parAnnee = new Map(carriere.trimestresParAnnee(carriere.lignes.filter(
     (ligne) => ligne.annee <= carriere.anneeLiquidation,
-  ));
+  )));
+  for (const [annee, nombre] of ajoutes) {
+    parAnnee.set(annee, (parAnnee.get(annee) ?? 0) + nombre);
+  }
   let horsAnnees = trimestres;
   for (const valides of parAnnee.values()) {
     horsAnnees -= valides;
@@ -6980,8 +6988,8 @@ function dureeParAnnee(carriere, trimestres) {
  * l'atteint pas. Les trimestres qui ne tiennent à aucune année (majoration pour
  * enfants, bonifications) sont réputés acquis d'emblée.
  */
-function moisDeLaDureeRequise(periode, carriere, trimestres, requis) {
-  const [parAnnee, horsAnnees] = dureeParAnnee(carriere, trimestres);
+function moisDeLaDureeRequise(periode, carriere, trimestres, requis, ajoutes) {
+  const [parAnnee, horsAnnees] = dureeParAnnee(carriere, trimestres, ajoutes);
   let acquis = horsAnnees;
   if (acquis >= requis) {
     return SURCOTE_DEPUIS;
@@ -7021,8 +7029,8 @@ function moisDeLaDureeRequise(periode, carriere, trimestres, requis) {
  * compte en durée (`surcoteEnDuree`), aux trimestres validés ailleurs.
  */
 export function trimestresCotisesAuDelaDeLaDuree(periode, carriere, trimestres, requis, debut,
-  fin) {
-  const atteinte = moisDeLaDureeRequise(periode, carriere, trimestres, requis);
+  fin, ajoutes = new Map()) {
+  const atteinte = moisDeLaDureeRequise(periode, carriere, trimestres, requis, ajoutes);
   if (atteinte === null) {
     return 0.0;
   }
@@ -7047,7 +7055,7 @@ export function trimestresCotisesAuDelaDeLaDuree(periode, carriere, trimestres, 
  * d'emblée.
  */
 export function trimestresDeSurcoteDatee(moteur, periode, carriere, trimestres, requis,
-  supplementaires, ageOuverture) {
+  supplementaires, ageOuverture, ajoutes = new Map()) {
   const anneeLiquidation = carriere.anneeLiquidation;
   const dateLegal = carriere.moisDeLAnniversaire(ageOuverture);
   const enDuree = surcoteEnDuree(periode);
@@ -7056,7 +7064,7 @@ export function trimestresDeSurcoteDatee(moteur, periode, carriere, trimestres, 
     ? carriere.dateDeLAge(ageOuverture)
     : new DateMois(dateLegal.annee, 1).plusMois(3 * (trimestreLegal + 1));
 
-  const [parAnnee, horsAnnees] = dureeParAnnee(carriere, trimestres);
+  const [parAnnee, horsAnnees] = dureeParAnnee(carriere, trimestres, ajoutes);
   const cotisesParAnnee = carriere.trimestresParAnnee(carriere.lignes.filter(
     (ligne) => ligne.cotise && ligne.annee <= anneeLiquidation,
   ));
@@ -7076,7 +7084,7 @@ export function trimestresDeSurcoteDatee(moteur, periode, carriere, trimestres, 
     }
     return duree;
   };
-  const debutDuree = moisDeLaDureeRequise(periode, carriere, trimestres, requis);
+  const debutDuree = moisDeLaDureeRequise(periode, carriere, trimestres, requis, ajoutes);
   if (debutDuree === null) {
     return [];
   }
@@ -7142,12 +7150,13 @@ function dureeDuRegimeGeneral(moteur, carriere) {
  * Le coefficient de surcote d'une pension en annuités, au barème de sa période : celui des
  * trimestres cotisés après `age` et au-delà de `requis`. `duree` est la durée d'assurance que
  * la surcote lit, `trimestres` la même en trimestres civils, `sansCotisation` les lignes sans
- * cotisation que les régimes spéciaux y comptent au jour.
+ * cotisation que les régimes spéciaux y comptent au jour, `ajoutes` ce que des périodes sans
+ * ligne y ajoutent chaque année (`Durees.ajoutes`).
  *
  * @returns {[number, number|null]} coefficient et fiabilité.
  */
-function coefficientDeSurcote(moteur, periode, carriere, { duree, trimestres, sansCotisation },
-  requis, age, ageLiquidation, anneeLiquidation) {
+function coefficientDeSurcote(moteur, periode, carriere,
+  { duree, trimestres, sansCotisation, ajoutes }, requis, age, ageLiquidation, anneeLiquidation) {
   const enSus = duree - requis;
   if (enSus <= 0 || ageLiquidation < age) {
     return [1.0, null];
@@ -7159,7 +7168,8 @@ function coefficientDeSurcote(moteur, periode, carriere, { duree, trimestres, sa
   if (periode.surcote_bareme) {
     // Barème DATÉ : chaque trimestre civil de surcote au taux en vigueur quand il a été
     // accompli, depuis le trimestre qui suit l'âge légal (D. 351-1-4).
-    return coefficientSurcoteDatee(moteur, periode, carriere, trimestres, requis, enSus, age);
+    return coefficientSurcoteDatee(moteur, periode, carriere, trimestres, requis, enSus, age,
+      ajoutes);
   }
   if (BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote)) {
     // « les trimestres entiers » d'une durée qui « totalise la durée des services » (SNCF,
@@ -7177,9 +7187,9 @@ function coefficientDeSurcote(moteur, periode, carriere, { duree, trimestres, sa
  * @returns {[number, number|null]} coefficient et fiabilité.
  */
 export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, requis, supplementaires,
-  ageOuverture) {
+  ageOuverture, ajoutes = new Map()) {
   const dates = trimestresDeSurcoteDatee(
-    moteur, periode, carriere, trimestres, requis, supplementaires, ageOuverture);
+    moteur, periode, carriere, trimestres, requis, supplementaires, ageOuverture, ajoutes);
   if (dates.length === 0) {
     return [1.0, null];
   }
@@ -7227,6 +7237,7 @@ export function surcotePoints(moteur, periode, carriere, trimestres, requis, age
       // 1,25 % ensuite).
       return coefficientSurcoteDatee(
         moteur, periode, carriere, comptes, requis, supplementaires, ageOuverture,
+        durees?.ajoutes,
       )[0];
     }
     supplementaires = Math.min(
@@ -7253,7 +7264,7 @@ export function surcotePoints(moteur, periode, carriere, trimestres, requis, age
   }
   if (periode.surcote_depuis_la_duree) {
     let parLaDuree = ageDeLaDureeAtteinte(
-      moteur, periode, carriere, trimestres, requis, ageLiquidation,
+      moteur, periode, carriere, trimestres, requis, ageLiquidation, durees?.ajoutes,
     );
     const derniere = periode.surcote_age_legal_de_la_base_jusqu_a_la_generation;
     if (parLaDuree !== null && derniere !== null && derniere !== undefined

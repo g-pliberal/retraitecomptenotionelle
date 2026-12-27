@@ -18322,7 +18322,7 @@ true
 "gerePar":"L'État",
 "mode":"annuités",
 "nom":"Les pensions des ministres des cultes d'Alsace-Moselle",
-"pour":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, que l'État rémunère, et leurs veuves et orphelins.",
+"pour":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, et les employés des secrétariats de leurs autorités, que l'État rémunère, avec leurs veuves et orphelins.",
 "rang":72,
 "regime":"cultes_alsace_moselle",
 "simulateur":"Le départ pour incapacité avant l'âge et la réversion des veuves et des orphelins manquent.",
@@ -18541,7 +18541,7 @@ true
 "calcul":"Allocation = points × valeur de service, 2,44 € au 1er juillet 2026, à taux plein à 65 ans, ou dès 60 ans avec une réduction définitive ; avant quinze ans de gestion, une part de cette rente, ou un capital versé une fois. Les points d'avant 2005 sont estimés : leur prix d'achat n'est pas publié.",
 "court":"Buralistes",
 "decide":"Le gouvernement, par décret ; le ministre fixe chaque année le prix et la valeur du point.",
-"droits":"Des points, comptés sur les remises et non sur la cotisation : les remises de l'année, réduites par tranches, divisées par cent fois la valeur d'achat du point, 4,94 € au 1er janvier 2026.",
+"droits":"Des points, comptés sur les remises et non sur la cotisation : les remises de l'année, réduites par tranches, divisées par cent fois la valeur d'achat du point, 4,94 € au 1er janvier 2026. Pour les pensions prises avant 2018, ces années comptaient aussi dans la durée qui fait le taux des autres régimes.",
 "fait":"Un buraliste cotise pour presque deux qui touchent : {cotisants} cotisants pour {retraites} pensionnés en {annee}, contre {cotisants_premiere_annee} pour {retraites_premiere_annee} en {premiere_annee}.",
 "famille":"independant",
 "mode":"points",
@@ -18549,8 +18549,12 @@ true
 "pour":"Les gérants de débits de tabac, sur les remises que leur vaut la vente des tabacs, en plus du régime des commerçants.",
 "rang":375,
 "regime":"gerants_debits_tabac",
-"simulateur":"Le revenu que vous saisissez tient lieu de remises sur le tabac. Avant 2005, la valeur du point et le nombre de points sont en partie estimés par le prix du tabac.",
-"textes":[["décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère","LEGIARTI000006774753"],["arrêté du 13 novembre 1963 : les remises, les points, leur valeur","LEGIARTI000006787842"]]
+"simulateur":"Le revenu que vous saisissez tient lieu de remises sur le tabac. Il entre aussi en entier dans votre pension de commerçant, alors que l'Urssaf vous laisse en retirer ces remises. Avant 2005, la valeur du point et le nombre de points sont en partie estimés par le prix du tabac.",
+"textes":[
+["décret n° 63-1104 du 30 octobre 1963 : le régime d'allocation viagère","LEGIARTI000006774753"],
+["arrêté du 13 novembre 1963 : les remises, les points, leur valeur","LEGIARTI000006787842"],
+["loi de financement de la sécurité sociale pour 2018, article 42 : un régime additionnel, non de base","LEGIARTI000036358446"]
+]
 },
 "ircantec":{
 "calcul":"Pension annuelle = vos points × la valeur du point.",
@@ -45167,6 +45171,20 @@ null
 }
 ]
 },
+"ravgdt_duree_d_assurance":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"ravgdt_duree_d_assurance",
+"versions":[
+{
+"bornes":{"liquidation.date_effet":[null,"2018-01-01"]},
+"exception_de":null,
+"id":"regime_de_base_jusqu_en_2017",
+"parametres":{"existe":true,"fiabilite":"moyenne","regime":"gerants_debits_tabac","trimestres_par_an":4},
+"texte":"Cour de cassation, 2e chambre civile, 17 janvier 2007, n° 05-13.395, Bulletin 2007, II, n° 8 (JURITEXT000017625300)"
+},
+{"bornes":{"liquidation.date_effet":["2018-01-01",null]},"exception_de":null,"id":"regime_additionnel_depuis_2018","parametres":{"existe":false},"texte":"LEGIARTI000036358446"}
+]
+},
 "ravgdt_rente_ou_capital":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"ravgdt_rente_ou_capital",
@@ -49898,7 +49916,7 @@ null
 "integre_dans":null,
 "manque":"Le statut `ministre_culte_concordataire` route le ministre du culte concordataire au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`) : dix années de services, puis 20/60 du traitement, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont le traitement saisi tient lieu, et la réversion aux veuves et orphelins des ministres protestants et israélites (fiche `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit.",
 "nom":"Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle",
-"population":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, que l'État rémunère, et leurs veuves et orphelins.",
+"population":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, et les employés des secrétariats de leurs autorités, que l'État rémunère, avec leurs veuves et orphelins.",
 "raison_hors_champ":"",
 "statuts":["ministre_culte_concordataire"],
 "succede_a":[],
@@ -50431,7 +50449,7 @@ null
 "fermeture":null,
 "gestionnaires":["caisse_des_depots"],
 "integre_dans":null,
-"manque":"Le revenu saisi tient lieu de remises sur les tabacs, et la cotisation ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais le coefficient de référence, que rien ne publie, est estimé par le prix du tabac, et la valeur du point de 1964 à 2005 par les limites des tranches. Les services d'avant 1963 ne donnent aucun point ; le taux d'avant 1990 est projeté.",
+"manque":"Le revenu saisi tient lieu de remises sur les tabacs, et cotise en entier au régime des commerçants, alors que l'administration laisse le débitant en ôter ses remises ; la cotisation au présent régime ignore le plafond de remises de l'article 6 jusqu'en 2005. Les points d'avant l'exercice 2005 se comptent aux tranches de chaque arrêté, mais le coefficient de référence, que rien ne publie, est estimé par le prix du tabac, et la valeur du point de 1964 à 2005 par les limites des tranches. Les services d'avant 1963 ne donnent aucun point ; le taux d'avant 1990 est projeté.",
 "nom":"Régime d'allocation viagère des gérants de débits de tabac (RAVGDT)",
 "population":"Les gérants de débits de tabac, sur les remises que leur vaut la vente des tabacs, en plus du régime des commerçants.",
 "raison_hors_champ":"",
@@ -50439,7 +50457,9 @@ null
 "succede_a":[],
 "textes":[
 {"id":"LEGIARTI000006774753","reference":"décret n° 63-1104 du 30 octobre 1963 relatif au régime d'allocation viagère des gérants de débits de tabac, modifié par le décret n° 90-424 du 16 mai 1990"},
-{"id":"LEGIARTI000006787842","reference":"arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17"}
+{"id":"LEGIARTI000006787842","reference":"arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17"},
+{"id":"LEGIARTI000036358446","reference":"loi n° 2017-1836 du 30 décembre 2017 de financement de la sécurité sociale pour 2018, article 42 : le régime « ne constitue pas un régime de retraite de base obligatoire », pour les pensions prenant effet depuis le 1er janvier 2018"},
+{"id":"LEGIARTI000006519487","reference":"loi n° 70-601 du 9 juillet 1970, article 24 : les remises sur les tabacs sont des bénéfices non commerciaux, et celles du receveur auxiliaire des impôts ne cotisent qu'à ce régime"}
 ]
 },
 {
@@ -181699,7 +181719,7 @@ null
 }
 ],
 "nom":"Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle (loi locale du 15 novembre 1909)",
-"population":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, que l'État rémunère, et leurs veuves et orphelins.",
+"population":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, et les employés des secrétariats de leurs autorités, que l'État rémunère, avec leurs veuves et orphelins.",
 "servi":[{"au":null,"du":"1930-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"pension_forfaitaire_suit":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":null,"valeur_point_euros":null,"valeur_point_suit":null}],
 "source_id":"legifrance_textes",
 "structure":[{"au":null,"du":"1930-01-01","points_de":null,"type_calcul":"annuites"}],

@@ -293,7 +293,7 @@ export class Durees {
     jours = comptesDeJoursVides(), ecartAuJour = 0.0,
     assimilees = [], plafondsAssimilees = new Map(), coordonnes = null, decompteSpecial = null,
     joursSpecial = comptesDeJoursVides(),
-    ecartAuJourSpecial = 0.0 }) {
+    ecartAuJourSpecial = 0.0, ajoutes = new Map() }) {
     this.carriere = carriere;
     /** Par compte, par régime et par année, les trimestres crédités. */
     this.parAnnee = parAnnee;
@@ -353,6 +353,12 @@ export class Durees {
      * `assurance` seul.
      */
     this.assimilees = assimilees;
+    /**
+     * Ce qu'elles ajoutent à la durée tous régimes de chaque année, sous son
+     * plafond : ces trimestres ne tiennent à aucune ligne de la carrière, mais
+     * la surcote les lit à leur année.
+     */
+    this.ajoutes = ajoutes;
     /**
      * Le plafond des années où une période assimilée compte : leurs trimestres
      * civils jusqu'à la date d'effet, même quand la carrière n'en couvre
@@ -777,7 +783,8 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
       }
     } else if (retenusLigne > 0) {
       autresParAnneeSpecial.set(ligne.annee,
-        (autresParAnneeSpecial.get(ligne.annee) ?? 0) + retenusLigne);
+        (autresParAnneeSpecial.get(ligne.annee) ?? 0) + retenusLigne
+          + ligne.trimestres_du_tabac);
     }
     if (comptesAuJour.length > 0 && ligne.services_fonction_publique) {
       // Une ligne de services se compte au jour même quand elle ne valide
@@ -804,7 +811,8 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
         joursParAnnee.set(ligne.annee, (joursParAnnee.get(ligne.annee) ?? 0.0) + dureeJours);
       }
     } else if (retenusLigne > 0) {
-      autresParAnnee.set(ligne.annee, (autresParAnnee.get(ligne.annee) ?? 0) + retenusLigne);
+      autresParAnnee.set(ligne.annee, (autresParAnnee.get(ligne.annee) ?? 0) + retenusLigne
+        + ligne.trimestres_du_tabac);
     }
     if (retenusLigne <= 0) {
       return;
@@ -849,6 +857,11 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   const assimilees = avantagesNonContributifs
     ? trimestresAssimiles(moteur, carriere, parAnnee.assurance) : [];
   const plafondsAssimilees = new Map();
+  const ajoutes = new Map();
+  const ajouter = (annee, nombre) => {
+    trimestres += nombre;
+    ajoutes.set(annee, (ajoutes.get(annee) ?? 0) + nombre);
+  };
   if (assimilees.length > 0) {
     const parAnneeAssimilees = new Map();
     for (const assimilee of assimilees) {
@@ -860,7 +873,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
       const plafond = plafondDeLAnnee(carriere, annee);
       plafondsAssimilees.set(annee, plafond);
       const deja = carriere.trimestresParAnnee(carriere.lignesDe(annee)).get(annee) ?? 0;
-      trimestres += Math.max(0, Math.min(parAnneeAssimilees.get(annee), plafond - deja));
+      ajouter(annee, Math.max(0, Math.min(parAnneeAssimilees.get(annee), plafond - deja)));
     }
   }
   const provisoire = new Durees({
@@ -897,10 +910,11 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   }
   // Les périodes hors de France comptent pour le taux, chacune au titre que la
   // coordination lui a donné, sans dépasser quatre trimestres par année avec
-  // ceux de la carrière : jamais dans la durée d'un régime.
+  // ceux de la carrière et ceux qui s'y ajoutent : jamais dans la durée d'un
+  // régime.
   const etranger = coordination.etranger.length > 0
     ? compterLesPeriodes(carriere, coordination.etranger, carriere.trimestresActuels,
-      familleDesRegimes(moteur, parAnnee.assurance.keys()))
+      familleDesRegimes(moteur, parAnnee.assurance.keys()), ajoutes)
     : null;
   // Ce que les emplois classés ajoutent : leur bonification à la durée tous
   // régimes, comme les services et bonifications admissibles en liquidation
@@ -919,7 +933,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     crediterTrimestres("assurance", regime, annee, nombre);
     plafondsAssimilees.set(annee, 4);
     trimestresParRegime.set(regime, trimestresParRegime.get(regime) + nombre);
-    trimestres += nombre;
+    ajouter(annee, nombre);
   }
   return new Durees({
     carriere, parAnnee, horsAnnee, enfants: majorationEnfants, trimestres,
@@ -929,7 +943,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     decompteSpecial,
     joursSpecial: decompteSpecial !== null ? joursSpecial
       : comptesDeJoursVides(),
-    ecartAuJourSpecial,
+    ecartAuJourSpecial, ajoutes,
   });
 }
 

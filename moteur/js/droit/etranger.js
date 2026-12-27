@@ -301,12 +301,16 @@ export function familleDesRegimes(moteur, codes) {
  * écoulés avant lui —, ceux d'un accord d'abord ; et, de même, ceux que la
  * pension nationale retient, sans les périodes qu'un accord compare. Un seul
  * accord à la fois : chaque famille retient celui qui lui apporte le plus de
- * trimestres, avec les États tiers que sa convention fait compter. Voir
- * `compter_les_periodes` du Python.
+ * trimestres, avec les États tiers que sa convention fait compter. `ajoutes`,
+ * ce que d'autres périodes françaises ajoutent à chaque année (`Durees.ajoutes`),
+ * y prend place avant elles. Voir `compter_les_periodes` du Python.
  */
 export function compterLesPeriodes(carriere, periodes, trimestresFrancais,
-  famille = GENERALE) {
-  const francais = carriere.trimestresParAnnee(carriere.lignes);
+  famille = GENERALE, ajoutes = new Map()) {
+  const francais = new Map(carriere.trimestresParAnnee(carriere.lignes));
+  for (const [annee, nombre] of ajoutes) {
+    francais.set(annee, (francais.get(annee) ?? 0) + nombre);
+  }
   const depart = carriere.dateLiquidation;
   const candidats = [];
   for (const coordonnee of periodes) {

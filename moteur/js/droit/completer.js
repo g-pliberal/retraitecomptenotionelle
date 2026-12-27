@@ -3095,7 +3095,7 @@ export function auPlafond(pension, avantages, quand = null) {
  */
 export function trimestresDeSurcoteParentale(moteur, releve, regime, duree, seuil,
   ageLegalMinimal, maximum) {
-  const { carriere } = releve;
+  const { carriere, durees: { ajoutes } } = releve;
   const periode = periodeDeLiquidation(moteur.catalogue.obtenir(regime),
     carriere.dateLiquidation);
   if (periode === null
@@ -3112,7 +3112,8 @@ export function trimestresDeSurcoteParentale(moteur, releve, regime, duree, seui
     }
     const [depuisLAgeAbaisse, depuisLAgeLegal] = [age - 1, age].map(
       (debut) => liquider.trimestresDeSurcoteDatee(
-        moteur, periode, carriere, duree, seuil, Math.max(0, duree - seuil), debut).length);
+        moteur, periode, carriere, duree, seuil, Math.max(0, duree - seuil), debut,
+        ajoutes).length);
     return Math.min(maximum, depuisLAgeAbaisse - depuisLAgeLegal);
   }
   if (liquider.surcoteParmiLesDerniers(periode)) {
@@ -3142,7 +3143,7 @@ export function trimestresDeSurcoteParentale(moteur, releve, regime, duree, seui
   }
   const dateLegale = carriere.dateDeLAge(ageLegal);
   const cotises = liquider.trimestresCotisesAuDelaDeLaDuree(
-    periode, carriere, duree, seuil, dateLegale.plusMois(-12), dateLegale);
+    periode, carriere, duree, seuil, dateLegale.plusMois(-12), dateLegale, ajoutes);
   return Math.min(maximum, Math.floor(cotises + 1e-9));
 }
 

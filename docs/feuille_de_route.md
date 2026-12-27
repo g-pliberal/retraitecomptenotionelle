@@ -8488,7 +8488,7 @@ contributif (première note) ; caisse des mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ; emploi des
 agents SNCF et RATP (cinquième) ; carrière longue (septième) ; début de la
 majoration pour enfants (huitième) ; IEG : garantie, chômage, foyer ; invalidité
-des régimes spéciaux (dernière) ; cotisations de 2027 ; chômage des maîtres du
+des régimes spéciaux (dernière) ; cotisations 2027 ; chômage des maîtres du
 privé après 1994 ; réforme calédonienne ; fiches à une seule année ; pensions
 moyennes absentes de la DREES ; port de Strasbourg ; sénateurs ; points d'un
 notaire d'Alsace-Moselle ; deux règles de la CNRACL ; listes de la Cnav. Notes :
@@ -8503,6 +8503,7 @@ notaire d'Alsace-Moselle ; deux règles de la CNRACL ; listes de la Cnav. Notes 
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,
+`193/2026-12-27-l-analyse-de-muse-ember.md`,
 `193/2026-12-27-le-handicap-et-l-invalidite-des-theatres.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que

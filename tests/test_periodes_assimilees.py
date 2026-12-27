@@ -188,6 +188,23 @@ def test_les_stages_comptent_cinquante_jours_par_trimestre(simulateur):
     assert stages.trimestres == facade.trimestres_actuels(sans) + 4
 
 
+def test_la_surcote_attend_l_annee_ou_le_stage_complete_la_duree(simulateur):
+    """La surcote compte la durée cotisée « au-delà de la limite » (L. 351-1-2), et un stage
+    compte à son année. Posé à la main : né en janvier 1953, salarié de 1975 à 2015, 164
+    trimestres, en stage de janvier à juin 2016, 182 jours, trois trimestres, puis salarié en
+    2017. Les 165 de sa génération sont atteints au début de 2016 : à 65 ans, en 2018, seuls
+    comptent les quatre trimestres de 2017, non ceux de la fin de 2015 :
+    50 % × (1 + 4 × 1,25 %) = 52,5 %."""
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1953, sexe="H", age_liquidation=65.0, macro=simulateur.macro,
+        releve=[LigneRelevee(annee, SALARIE, 30000.0) for annee in [*range(1975, 2016), 2017]],
+        periodes_assimilees=[{"motif": "stage_de_formation_professionnelle",
+                              "debut": "2016-01", "fin": "2016-07"}])
+    pension = simulateur.simuler(carriere).actuel
+    assert (pension.trimestres_valides, pension.trimestres_requis) == (171, 165)
+    assert pension.taux_liquidation == pytest.approx(0.525)
+
+
 def test_les_tuc_ne_comptent_que_pour_les_pensions_de_septembre_2023(simulateur):
     """Le 9° de L. 351-3, pour les pensions qui prennent effet depuis le
     1er septembre 2023 : neuf mois de TUC en 1985, deux cent soixante-treize

@@ -3156,6 +3156,8 @@ class Table:
 #: substitue.
 TABLES_DES_REGLES: dict[str, frozenset[str]] = {
     "compter.majoration_pour_enfants": frozenset({"trimestres_par_regime"}),
+    "liquider.age_de_la_duree_atteinte": frozenset({"ajoutes"}),
+    "liquider.coefficient_surcote_datee": frozenset({"ajoutes"}),
     "liquider.majorer_les_points_de_1952_a_1972": frozenset({"points"}),
     "liquider.repartir_les_annees": frozenset({"durees", "minimums"}),
     "carriere.prolonger_releve": frozenset({"interruptions", "temps_partiel", "dispenses"}),

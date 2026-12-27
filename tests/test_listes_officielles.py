@@ -53,7 +53,8 @@ ailleurs les listes de la Cnav, dont le site ne répondait plus, on a trouvé ce
 sert chaque employeur : les codes de régime de la déclaration sociale nominative.
 
 Celle de DeepSeek, le 27 décembre 2026, n'en nomme aucun non plus. De ses sources, une seule
-liste n'était pas ici : les régimes complémentaires dont la loi approuve les comptes.
+liste n'était pas ici : les régimes complémentaires dont la loi approuve les comptes. Celle de
+Muse Ember, le même jour, n'en nomme aucun, et sa seule liste nouvelle est un tableau de la DREES.
 """
 
 from __future__ import annotations
@@ -126,6 +127,9 @@ LISTES = {
     # Annexe 4 du projet de loi d'approbation des comptes de la Sécurité sociale pour
     # 2025, p. 5 : les huit lignes de son tableau 1, sans le total.
     "comptes_2025_complementaires": 8,
+    # DREES, « Les retraités et les retraites », édition 2026, p. 295 : les douze métiers
+    # de son tableau « La diversité des régimes de retraite ».
+    "drees_2026_diversite": 12,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
