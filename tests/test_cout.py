@@ -915,13 +915,14 @@ def test_le_scenario_1_sert_les_revalorisations_de_son_droit(avenir):
 #: -0,8 % en 2070.
 DECOMPOSITION_TETES = 0.03
 #: Le cliquet de la PENSION MOYENNE RELATIVE à l'horizon : le modèle la fait
-#: reculer de 14,5 % de 2025 à 2070, le COR de 17,2 % ; 3,2 % de trop depuis le
-#: 26 décembre 2026 (action 197), chaque groupe de régimes pesant chaque année
-#: ce que le COR lui projette, et le traitement des fonctionnaires mesuré depuis
-#: 2000. L'écart était de 16,8 % le 5 octobre, de 4,2 % la veille ; chaque
-#: déplacement est à l'historique de ce commentaire.
-#: Il ne doit que descendre.
-DECOMPOSITION_PENSION_CLIQUET = 0.04
+#: reculer de 14,8 % de 2025 à 2070, le COR de 17,2 % ; 2,9 % de trop depuis le
+#: 27 décembre 2026 (action 193), les agents de la SNCF et de la RATP entrés
+#: avant 2009 touchant les années que leur emploi ajoute, que ceux de 2070
+#: n'auront pas. L'écart était de 3,2 % la veille, chaque groupe de régimes
+#: pesant chaque année ce que le COR lui projette (action 197), de 4,2 %
+#: l'avant-veille, de 16,8 % le 5 octobre ; chaque déplacement est à
+#: l'historique de ce commentaire. Il ne doit que descendre.
+DECOMPOSITION_PENSION_CLIQUET = 0.03
 DECOMPOSITION_PENSION_CIBLE = 0.03
 
 
