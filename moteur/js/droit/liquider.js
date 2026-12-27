@@ -3612,7 +3612,9 @@ export function pensionDeCoordination(moteur, carriere, durees, membres, maximum
   const cotises = durees.trimestresCoordonnes("cotises", membres);
   const siens = durees.cumulPlafonne("assurance", membres) - total(coordonnes.values());
   const sien = salaireDe(mode === "commun" ? carriere.lignes : lignesDe(""));
-  const reduction = Math.min(1, Math.max(0, maximum - siens) / total(coordonnes.values()));
+  // Aucun trimestre à partager quand chaque année du régime spécial est aussi une du régime général.
+  const reduction = Math.min(
+    1, Math.max(0, maximum - siens) / Math.max(1, total(coordonnes.values())));
   const speciales = [];
   let exacts = 0.0;
   let retenus = 0;

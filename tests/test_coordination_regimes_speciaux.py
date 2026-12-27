@@ -339,6 +339,18 @@ def test_les_enfants_reviennent_au_regime_general(s):
     assert "× 116/167" in detail
 
 
+@pytest.mark.parametrize("regime, enfants", [("sncf", 10), ("ratp", 10), ("ieg", 6)])
+def test_un_second_emploi_n_ajoute_rien_a_la_duree_deja_complete(s, regime, enfants):
+    """Salariée du privé de 1961 à 1990, et agente à la fois depuis 1984 : ses enfants lui font les
+    150 trimestres au régime général, et le régime spécial n'en a plus un à partager. La pension
+    est celle de la même femme sans ce second emploi."""
+    prive = (PRIVE, 1961, 1990, 0.5)
+    seul, deux = (_pensions(s, _carriere(
+        s, 1932, 60, *emplois, sexe="F", nombre_enfants=enfants))["regime_general"].montant
+        for emplois in ([prive], [prive, (STATUTS[regime], 1984, 1990, 0.3)]))
+    assert deux == pytest.approx(seul)
+
+
 @pytest.mark.parametrize("naissance, age, premiere, prive, artisan, derniere", [
     (1946, 60, 1966, 1976, 1991, 2005), (1926, 78, 1941, 1951, 1961, 1990)])
 def test_les_regimes_alignes_se_partagent_les_annees_sans_celles_du_regime_special(
