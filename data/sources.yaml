@@ -6653,6 +6653,25 @@ institutions:
           PageIllisible plutôt que d'écrire une série muette, et contrôle que le
           mensuel annoncé soit bien l'annuel divisé par douze.
 
+      - id: sre_bulletin_minimum_garanti
+        titre: >-
+          Montant mensuel du minimum garanti, trimestre par trimestre, de 2006 à 2012
+          (Bulletin officiel du service des pensions, puis des retraites de l'État,
+          n° 476, 480, 484, 492 et 496)
+        url: https://retraitesdeletat.gouv.fr/liste-publication/le-bulletin-dinformation-du-sre
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/legislation/minimum_garanti.csv
+        note: >-
+          Les circulaires de chaque début d'année, communes à la CNRACL et au FSPOEIE, donnent
+          le minimum de soixante à cent soixante trimestres de services : 707 montants,
+          transcrits dans tests/temoins/sre_minimum_garanti_2006_2012.json, que
+          `tests/test_fonction_publique_etat.py` redonne au centime. Le fichier n'en garde
+          que la colonne `plancher_15_ans`, que le tableau de la loi ne porte pas : 57,1 % de
+          l'indice 227 à quinze ans, chaque année. La liste en ligne s'ouvre au n° 472 : le
+          n° 471, qui porte la circulaire n° 2111 du 28 décembre 2005, et ceux de 2004 n'y
+          sont pas.
+
       - id: dila_legi_minimum_vieillesse
         titre: Montant de l'ASPA, code de la sécurité sociale D. 815-1, 2006-2020
         url: https://echanges.dila.gouv.fr/OPENDATA/LEGI/

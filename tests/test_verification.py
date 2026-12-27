@@ -1302,7 +1302,13 @@ def test_le_bareme_du_minimum_garanti_se_lit_en_six_colonnes():
         "I : 2003 II : 60 % III : 216 IV : 4 points V : Vingt-cinq ans VI : Sans objet "
         "I : 2004 II : 59,7 % III : 217 IV : 3,8 points V : Vingt-cinq ans et demi "
         "VI : 0,04 point "
-        "I : 2013 II : 57,5 % III : 227 IV : 2,5 points V : Trente ans VI : 0,5 point"
+        "I : 2013 II : 57,5 % III : 227 IV : 2,5 points V : Trente ans VI : 0,5 point "
+        "Pour l'application du tableau figurant à l'alinéa précédent, le décompte des "
+        "années de services mentionné au b de l'article L. 17 prend en compte les "
+        "bonifications prévues à cet article dans sa rédaction antérieure au 1er janvier "
+        "2004 […] dans la limite de : - cinq ans de bonifications en 2004 ; - quatre ans "
+        "de bonifications en 2005 ; - trois ans de bonifications en 2006 ; - deux ans de "
+        "bonifications en 2007 ; - un an de bonifications en 2008."
     )
     table = module.bareme([("2004-01-01", texte)])
     # La ligne 2003 décrit le droit antérieur : le dépôt la date de 1976 et le
@@ -1314,8 +1320,11 @@ def test_le_bareme_du_minimum_garanti_se_lit_en_six_colonnes():
         "points_15_30": pytest.approx(0.0095),   # 3,8 points par an
         "points_30_40": pytest.approx(0.0001),   # 0,04 point par an
         "trimestres_seuil": 102.0,               # vingt-cinq ans et demi
+        "bonifications_trimestres": 20.0,        # cinq ans
     }
     assert table[2013]["trimestres_seuil"] == 120.0
+    # La loi ne nomme plus aucune bonification après 2008.
+    assert table[2013]["bonifications_trimestres"] == 0.0
 
 
 def test_les_bornes_en_toutes_lettres_du_minimum_garanti():

@@ -19,6 +19,10 @@ générations de la montée en charge.** L'article 3 du décret n° 2010-1744 le
 minore de neuf trimestres pour qui atteint l'âge d'ouverture en 2011, puis de
 sept, cinq, trois et un.
 
+**De 2004 à 2008, le minimum compte encore des années d'enfants.** Le V de
+l'article 66 de la loi n° 2003-775 en garde cinq en 2004, puis quatre, trois, deux et
+une : le modèle n'en comptait plus aucune dès 2004.
+
 **L'emploi classé surcote avant l'âge légal de sa génération.** Le D du XXIV de
 l'article 10 de la loi du 14 avril 2023 lui donne l'âge anticipé majoré de cinq
 années — l'âge minoré majoré de dix pour la super-active —, et soixante-deux
@@ -29,9 +33,12 @@ de soixante-deux ans et neuf mois.
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from retraite_notionnelle.calendrier import date_d_effet
+from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 from facade import Carriere, Simulateur, ouvrir
@@ -148,6 +155,117 @@ def test_l_age_du_minimum_est_minore_pendant_la_montee_en_charge(simulateur):
     _, resultat, pensions = _calculer(
         simulateur, metiers, naissance=1951, mois=8, liquidation=60.5)
     assert "porté au minimum garanti" not in pensions["fonction_publique_etat"].detail
+
+
+def test_les_montants_publies_de_2006_a_2012(simulateur):
+    """Les tableaux du Bulletin officiel du service des pensions, cent un montants par an.
+
+    Ils posent le montant des années entières de services, et la ligne droite entre deux :
+    vingt-sept ans et demi, où la pente change en 2008, y valent la moyenne de vingt-sept et
+    de vingt-huit ans. À quinze ans, jamais moins de 57,1 % de l'indice 227, soit les 60 %
+    de l'indice 216 de 2003, que le tableau de la loi du 21 août 2003 n'atteint pas avant
+    2013 ; et le soixantième de ce montant par trimestre en dessous."""
+    temoin = json.loads((RACINE_DONNEES.parent / "tests" / "temoins"
+                         / "sre_minimum_garanti_2006_2012.json").read_text(encoding="utf-8"))
+    minimum = simulateur.scenario_actuel.minimum_garanti
+    ecarts = {}
+    for annee, montants in temoin["montants"].items():
+        assert len(montants) == 101
+        for trimestres, publie in enumerate(montants, start=60):
+            ecart = minimum.montant(int(annee), trimestres)[0] / 12 - publie
+            if abs(ecart) > 0.015:
+                ecarts[annee, trimestres] = round(ecart, 2)
+        assert minimum.montant(int(annee), 40)[0] / 12 == pytest.approx(
+            montants[0] * 40 / 60, abs=0.015)
+    assert ecarts == {}
+
+
+# -- les bonifications au minimum garanti, de 2004 à 2008 ---------------------
+
+PUBLICS = [("fonctionnaire_etat", "fonction_publique_etat"),
+           ("fonctionnaire_territorial_hospitalier", "cnracl"),
+           ("ouvrier_etat", "fspoeie")]
+
+
+@pytest.mark.parametrize("statut, regime", PUBLICS, ids=[regime for _, regime in PUBLICS])
+@pytest.mark.parametrize("annee, part, reference", [
+    # 59,7 % à quinze ans et 3,8 points par an : 24 ans, quatre d'enfants.
+    (2004, 0.597 + 9 * 0.038, 11975.57 * 217 / 227),
+    # 59,1 % et 3,4 points : 23 ans, trois seulement comptent.
+    (2006, 0.591 + 8 * 0.034, 11975.57 * 219 / 227 * 1.02 * 1.018),
+    # 58,5 % et 3,1 points : 21 ans, un seul.
+    (2008, 0.585 + 6 * 0.031, 11975.57 * 221 / 227 * 1.02 * 1.018 * 1.018 * 1.011),
+    # 58,2 % et 3 points : 20 ans, aucun.
+    (2009, 0.582 + 5 * 0.030, 11975.57 * 222 / 227 * 1.02 * 1.018 * 1.018 * 1.011 * 1.008)])
+def test_de_2004_a_2008_le_minimum_compte_des_annees_d_enfants(
+        simulateur, statut, regime, annee, part, reference):
+    """Vingt ans de services et quatre enfants : « le décompte des années de services
+    mentionné au b de l'article L. 17 prend en compte les bonifications […] dans la limite
+    de : - cinq ans de bonifications en 2004 ; - quatre ans […] en 2005 ; - trois ans […] en
+    2006 ; - deux ans […] en 2007 ; - un an de bonifications en 2008 » (loi n° 2003-775,
+    article 66, V ; décrets n° 2003-1306, article 65, V, et n° 2004-1056, article 50, IV).
+    Née un 1er janvier, elle les a de ses vingt-cinq à ses quarante-cinq ans, et part à
+    soixante."""
+    naissance = annee - 60
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe="F",
+        metiers=[Metier(statut, 25, 0.4), Metier("salarie_prive_non_cadre", 45, 0.3)],
+        age_liquidation=60, macro=simulateur.macro, part_primes=0.0, nombre_enfants=4,
+        naissances_enfants=tuple(f"{naissance + age}-03-01" for age in (26, 28, 30, 32)))
+    pensions = simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+    assert {p.regime: p.montant for p in pensions}[regime] == pytest.approx(
+        part * reference, abs=0.02)
+
+
+@pytest.mark.parametrize("annee, part, reference", [
+    # Dix-sept ans, et trois ans et demi du cinquième : tout entre, sous cinq ans.
+    (2004, 0.597 + 5.5 * 0.038, 11975.57 * 217 / 227),
+    # Trois ans au plus : vingt ans.
+    (2006, 0.591 + 5 * 0.034, 11975.57 * 219 / 227 * 1.02 * 1.018),
+    # Plus rien : dix-sept ans.
+    (2009, 0.582 + 2 * 0.030, 11975.57 * 222 / 227 * 1.02 * 1.018 * 1.018 * 1.011 * 1.008)])
+def test_le_cinquieme_des_militaires_y_entre_aussi(simulateur, annee, part, reference):
+    """Les « bonifications prévues à cet article dans sa rédaction antérieure » sont celles
+    de l'article L. 12, dont le i est le cinquième des militaires. Sorti de l'armée en
+    janvier, à trente-cinq ans, après dix-sept ans."""
+    _, _, pensions = _calculer(
+        simulateur, [Metier("militaire", 18, 0.5), Metier("salarie_prive_non_cadre", 35, 0.5)],
+        naissance=annee - 35, liquidation=64)
+    assert pensions["fonction_publique_etat"].montant_a_l_effet == pytest.approx(
+        part * reference, abs=0.02)
+
+
+def test_sous_quinze_ans_de_services_elles_n_ouvrent_pas_le_b(simulateur):
+    """L'article 66, V, compte les bonifications au b de L. 17, et « cette disposition
+    dérogatoire n'a pas eu pour effet de modifier les conditions d'application des
+    dispositions du c » (Conseil d'État, 28 février 2007, n° 288769) : la fonctionnaire
+    qui, à temps partiel, « comptait moins de quinze années de services effectifs » a le c.
+    Vingt ans à 70 % en valent quatorze, et ses quatre enfants n'y changent rien : 14/15 de
+    57,1 % de 12 215,08 € en janvier 2005, 6 509,82 €."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1945, mois_naissance=1, jour_naissance=1, sexe="F",
+        metiers=[Metier("fonctionnaire_etat", 25, 0.4),
+                 Metier("salarie_prive_non_cadre", 45, 0.3)],
+        age_liquidation=60, macro=simulateur.macro, part_primes=0.0, nombre_enfants=4,
+        naissances_enfants=("1971-03-01", "1973-03-01", "1975-03-01", "1977-03-01"),
+        temps_partiel={annee: 0.7 for annee in range(1970, 1990)})
+    pensions = simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+    assert {p.regime: p.montant for p in pensions}["fonction_publique_etat"] == pytest.approx(
+        0.571 * 11975.57 * 1.02 * 14 / 15, abs=0.02)
+
+
+def test_celui_des_policiers_n_y_entre_pas(simulateur):
+    """Avant 2004, « 4 p. 100 […] par année de services effectifs et de bonifications
+    prévues à l'article L. 12 » : la bonification des policiers est de la loi n° 57-444, et
+    non de L. 12. Entré à trente-cinq ans, radié à sa limite d'âge de cinquante-cinq ans en
+    janvier 2000, il a 80 % de la référence pour vingt ans, et non 96 % pour vingt-quatre."""
+    _, _, pensions = _calculer(
+        simulateur, [Metier("fonctionnaire_etat_super_actif", 35, 0.5)],
+        naissance=1945, liquidation=55)
+    reference, _ = simulateur.scenario_actuel.minimum_garanti.reference(2000)
+    pension = pensions["fonction_publique_etat"]
+    assert "× 96/150" in pension.detail
+    assert pension.montant == pytest.approx(0.80 * reference, abs=0.02)
 
 
 # -- la surcote de l'emploi classé -------------------------------------------

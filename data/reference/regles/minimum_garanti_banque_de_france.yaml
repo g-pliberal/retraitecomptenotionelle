@@ -243,6 +243,10 @@ historique:
   ans, à la Banque depuis janvier 2002 à 35 % du salaire moyen, mère de deux enfants nés
   en 2002 et en 2003, partie en janvier 2024, avait 80 % de la référence que le modèle lui
   prête, 12 720,10 €, et non 75 %, 11 925,09 €.
+- >-
+  2026-12-27 — les bonifications n'ouvrent plus le b à qui a moins de quinze ans de services
+  effectifs : le Conseil d'État l'a jugé de la même phrase de la loi n° 2003-775 (28 février
+  2007, n° 288769 ; fiche `minimum_garanti`).
 reformes: []
 code:
   moteur: >-
@@ -251,10 +255,10 @@ code:
     l'agent qui avait l'âge de la sauvegarde avant sa date le garde, les autres ont la
     condition du taux plein, l'âge d'annulation de la décote minoré selon l'année où
     l'âge d'ouverture est atteint, et le d. Il compte les services effectifs, que la fiche
-    decompte_des_services_regimes_speciaux arrondit, et, quand elles les portent à quinze
-    ans au moins, les bonifications dans la limite de l'année.
+    decompte_des_services_regimes_speciaux arrondit, et, à quinze ans de services au moins,
+    les bonifications dans la limite de l'année.
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumBanqueDeFrance,
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumGaranti,
     trimestresDuMinimumGaranti
   parametres: >-
     contenu.parametres de chaque version : sans_condition, sauvegarde, minoration,

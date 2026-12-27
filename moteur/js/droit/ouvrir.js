@@ -689,10 +689,33 @@ function dureeDuParentDUnEnfantInvalide(moteur, periode, carriere, parent) {
     ouverture = DateMois.depuisRang(Math.min(
       ouverture.rang, carriere.dateLiquidation.rang));
   }
-  if (ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang) {
-    return moteur.dureesRequisesAvantSoixanteAns.depuis2023(ouverture);
-  }
-  return dureeDeLAnnee(moteur, periode, ouverture.annee);
+  return dureeAvantSoixanteAns(moteur, periode, ouverture);
+}
+
+/**
+ * La durée d'une pension civile dont le droit s'ouvre ce mois-là, avant soixante ans et
+ * hors de la catégorie active : celle de qui les atteint cette année-là, et à compter du
+ * 1er septembre 2023 celle du C, 2°, du XXIV de l'article 10 de la loi n° 2023-270.
+ *
+ * @returns {[number, number|null] | null}
+ */
+function dureeAvantSoixanteAns(moteur, periode, ouverture) {
+  return ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang
+    ? moteur.dureesRequisesAvantSoixanteAns.depuis2023(ouverture)
+    : dureeDeLAnnee(moteur, periode, ouverture.annee);
+}
+
+/**
+ * La durée « nécessaire pour obtenir le pourcentage maximum d'une pension civile et
+ * militaire de retraite » (code des pensions, L. 17, d) à qui ouvre son droit à cet âge :
+ * celle de sa génération, ou avant soixante ans celle de l'année où il l'ouvre.
+ *
+ * @returns {number}
+ */
+export function dureeDUnePensionCivile(moteur, periode, carriere, ageOuverture) {
+  return (ageOuverture < AGE_DUREE_A_L_OUVERTURE
+    ? dureeAvantSoixanteAns(moteur, periode, carriere.moisDeLAnniversaire(ageOuverture))
+    : moteur.dureesRequises.deLaPension(dateDEffet(carriere), carriere.generation))[0];
 }
 
 /**

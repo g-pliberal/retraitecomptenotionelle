@@ -221,6 +221,12 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   cinquièmes et à neuf dixièmes du temps plein, six septièmes et
   trente-deux trente-cinquièmes du traitement, que le modèle ramène à la
   quotité ; et l'année entamée, la quotité se déclarant par années entières.
+  À l'Opéra et à la Comédie-Française avant juillet 2008, et pour le personnel
+  de la caisse des mines à toute date, la pension compte encore en entier un
+  temps partiel que les textes ne comptent qu'à sa fraction : elle est trop
+  haute. Aux deux théâtres, celle de moins de quinze ans de services, que leurs
+  décrets liquidaient à un taux plus bas puis portaient au minimum du régime
+  général, est encore comptée comme les autres.
 - **Rachats, surcotisation.**
   Le modèle liquide chaque régime une fois, à sa date (« Les départs
   échelonnés », ci-dessous), sur la carrière saisie, la retraite progressive
@@ -670,16 +676,19 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   limite de vingt-quatre trimestres (R. 31-1) ; le modèle, qui ne les distingue
   pas dans une carrière de fonctionnaire, sous-estime le minimum de qui en a
   (fiche `minimum_garanti`).
-- **Le minimum garanti manque à trois régimes spéciaux.** L'Opéra (décret
-  n° 68-382, article 16), la Comédie-Française (décret n° 68-960, article 14) et
-  la RATP (décret n° 2008-637, article 27) prennent celui de l'État ; le modèle
-  ne le leur sert pas, et sous-estime leurs petites pensions. À la Banque de
-  France, il sert le barème de l'État, quand le règlement a les siens : un
+- **Le minimum garanti manque à la RATP, et celui de la Banque de France n'est
+  pas le sien.** La RATP (décret n° 2008-637, article 27) prend celui de l'État ;
+  le modèle ne le lui sert pas, et sous-estime ses petites pensions. À la Banque
+  de France, il sert le barème de l'État, quand le règlement a les siens : un
   tableau plus haut jusqu'en 2016 (article 71, II), et une référence à elle, un
   indice de sa grille, puis le SMIC net depuis le 1er septembre 2023 (fiche
-  `minimum_garanti_banque_de_france`). Chez les fonctionnaires partis de 2004 à
-  2008, il ignore les années d'enfants que la loi du 21 août 2003 y laisse
-  compter (article 66, V).
+  `minimum_garanti_banque_de_france`). À l'Opéra et à la Comédie-Française, il
+  suit leurs décrets sans avoir trouvé un seul calcul de leurs caisses : le
+  tableau de transition de l'État de 2008 à 2013, et le montant entier pour
+  plafond des annuités d'avant, sont sa lecture (fiches
+  `minimum_garanti_opera_de_paris` et `minimum_garanti_comedie_francaise`). Au
+  militaire, il ne compte pas les bénéfices de campagne ni les services aériens,
+  que la saisie ne demande pas.
 - **La date d'effet suit l'anniversaire, et le jour se présume.** La pension
   prend effet le premier jour du mois qui suit celui où l'âge est atteint, ou
   le jour même pour qui est né un 1er (R. 351-37 ; L. 90 du code des

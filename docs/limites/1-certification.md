@@ -61,7 +61,7 @@ résumé :
 | Salaire qui valide un trimestre | 1946-1948 et 1971 | **certifiée** | DILA : les 18 F de `R. 351-9` (base LEGI), le quart de l'AVTS que la notice du décret n° 70-879 porte au 1er octobre 1970 (base JORF) |
 | Salaire qui valide un trimestre | 1949-1970 | haute | `R. 351-9` : le quart de l'allocation aux vieux travailleurs salariés au 1er janvier, que le barème de la Cnav des seuils redonne au centime |
 | Minimum garanti, traitement de référence | 2004 et année courante | **certifiée** | Service des retraites de l'État, sa page du minimum garanti |
-| Minimum garanti, traitement de référence | ancres intermédiaires | haute | non publiées : la page ne porte que l'ancre et l'année courante |
+| Minimum garanti, traitement de référence | ancres intermédiaires | haute | la page ne porte que l'ancre et l'année courante ; de 2006 à 2012, le Bulletin officiel du service des pensions publie, au centime, ce que donne la chaîne des revalorisations (`tests/temoins/sre_minimum_garanti_2006_2012.json`) |
 | Âge d'ouverture des droits par génération | <!--chiffre:minimum(data/reference/legislation/age_ouverture_requis.csv:generation?fiabilite=certifiee)-->1900<!--/-->-<!--chiffre:maximum(data/reference/legislation/age_ouverture_requis.csv:generation?fiabilite=certifiee)-->1975<!--/--> | **certifiée** | DILA, base LEGI, code de la sécurité sociale `D. 161-2-1-9` |
 | Durée d'assurance requise par génération | 1958-1975 | **certifiée** | DILA, base LEGI, code de la sécurité sociale `L. 161-17-3` |
 | Durée d'assurance requise par génération | 1953-1957 | **certifiée** | DILA, base LEGI, décrets d'application des lois de 2003 et de 2010 |

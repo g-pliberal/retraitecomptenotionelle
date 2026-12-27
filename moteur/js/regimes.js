@@ -1492,6 +1492,17 @@ export class MinimumGaranti {
     return this._bareme[String(applicable)];
   }
 
+  /**
+   * Les trimestres de bonification que le barème d'une année compte au plus en
+   * sus des services effectifs ; `null`, tous, avant 2004. La loi n° 2003-775
+   * (article 66, V) les borne à cinq ans en 2004, puis quatre, trois, deux et un
+   * en 2008.
+   */
+  bonifications(anneeLiquidation) {
+    const bareme = this.bareme(anneeLiquidation);
+    return bareme === null || bareme === undefined ? 0 : bareme[6];
+  }
+
   _pointIndice(annee) {
     const annees = Object.keys(this._point).map(Number).filter((a) => a <= annee);
     if (annees.length === 0) {
@@ -1603,21 +1614,45 @@ export class MinimumGaranti {
   }
 
   /**
+   * La part du montant plein que valent des années entières de services, quinze
+   * au moins : le tableau de la loi, la totalité à quarante ans et, à quinze,
+   * jamais moins que le plancher publié, en part de l'indice 227.
+   */
+  _part(anneeDuBareme, annees) {
+    const [indice, part, pointsBas, pointsHaut, seuil, , , plancher] = this.bareme(anneeDuBareme);
+    const duree = annees * 4;
+    if (duree >= MinimumGaranti.SEUIL_HAUT) {
+      return 1.0;
+    }
+    if (duree === MinimumGaranti.SEUIL_BAS && plancher !== null) {
+      return Math.max(part, plancher * MinimumGaranti.INDICE_REFERENCE / indice);
+    }
+    return part + (Math.min(duree, seuil) - MinimumGaranti.SEUIL_BAS) * pointsBas
+      + Math.max(0, duree - seuil) * pointsHaut;
+  }
+
+  /**
    * Plancher opposable pour une durée de services donnée.
+   *
+   * Le montant se pose aux années entières, et les trimestres entre deux suivent
+   * la ligne droite : c'est ainsi que le Bulletin officiel du service des
+   * pensions le publie, trimestre par trimestre, de 2006 à 2012.
    *
    * Sous quinze ans, deux règles : le c de L. 17 — un quinzième de 57,5 % par
    * année — ne vaut plus, depuis la loi du 9 novembre 2010, que pour
    * l'invalidité ; le d rapporte le montant plein, par année de services, à la
    * durée qui ouvre le pourcentage maximum. `dureeMaximum` est ce dénominateur ;
-   * `null` garde le c.
+   * `null` garde le c. `anneeDuBareme` est celle dont les parts valent, quand le
+   * règlement du régime garde celles d'une autre année que la pension ; la
+   * référence reste celle de la date d'effet.
    */
-  montant(anneeLiquidation, trimestresServices, dureeMaximum = null, mois = 1) {
-    const bareme = this.bareme(anneeLiquidation);
+  montant(anneeLiquidation, trimestresServices, dureeMaximum = null, mois = 1,
+    anneeDuBareme = anneeLiquidation) {
+    const bareme = this.bareme(anneeDuBareme);
     const reference = this.reference(anneeLiquidation, mois);
     if (bareme === null || bareme === undefined || reference === null) {
       return null;
     }
-    const [, part, pointsBas, pointsHaut, seuil] = bareme;
     const duree = Math.max(0, Math.min(trimestresServices, MinimumGaranti.SEUIL_HAUT));
     if (duree <= 0) {
       return null;
@@ -1626,14 +1661,12 @@ export class MinimumGaranti {
     if (duree < MinimumGaranti.SEUIL_BAS && dureeMaximum) {
       taux = duree / dureeMaximum;
     } else if (duree < MinimumGaranti.SEUIL_BAS) {
-      taux = part * duree / MinimumGaranti.SEUIL_BAS;
-    } else if (duree >= MinimumGaranti.SEUIL_HAUT) {
-      taux = 1.0;
-    } else if (duree < seuil) {
-      taux = part + (duree - MinimumGaranti.SEUIL_BAS) * pointsBas;
+      taux = this._part(anneeDuBareme, 15) * duree / MinimumGaranti.SEUIL_BAS;
     } else {
-      taux = part + (seuil - MinimumGaranti.SEUIL_BAS) * pointsBas
-        + (duree - seuil) * pointsHaut;
+      const annees = Math.floor(duree / 4);
+      const entieres = this._part(anneeDuBareme, annees);
+      taux = entieres
+        + (this._part(anneeDuBareme, annees + 1) - entieres) * (duree / 4 - annees);
     }
     return [reference[0] * taux, reference[1]];
   }

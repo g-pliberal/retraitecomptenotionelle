@@ -4816,6 +4816,15 @@ def source_minimum_garanti_seuil() -> dict[tuple, float]:
     return _minimum_garanti("trimestres_seuil")
 
 
+def source_minimum_garanti_bonifications() -> dict[tuple, float]:
+    """Trimestres de bonification que le minimum compte au plus, 2004-2013.
+
+    L'alinéa qui suit le tableau : « dans la limite de : - cinq ans de
+    bonifications en 2004 ; […] - un an de bonifications en 2008 ».
+    """
+    return _minimum_garanti("bonifications_trimestres")
+
+
 def _cles_non_certifiees(chemin: Path, cles: tuple[str, ...]) -> set[tuple]:
     """Les lignes d'une table que la base LEGI n'a pas certifiées.
 
@@ -11600,6 +11609,17 @@ CERTIFICATIONS = (
         cles=("annee",),
         colonne="trimestres_seuil",
         source=source_minimum_garanti_seuil,
+        origine="DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V",
+        decimales=0,
+        tolerance=0.5,
+        unite=" trimestres",
+    ),
+    Certification(
+        nom="minimum_garanti_bonifications",
+        chemin=REFERENCE / "legislation" / "minimum_garanti.csv",
+        cles=("annee",),
+        colonne="bonifications_trimestres",
+        source=source_minimum_garanti_bonifications,
         origine="DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V",
         decimales=0,
         tolerance=0.5,

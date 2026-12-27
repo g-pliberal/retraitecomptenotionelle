@@ -40,7 +40,7 @@ dates_qui_decident:
 # que la fiche de la fonction publique : `existe`, `regimes`, `unite_jours`,
 # et `services_a_quotite`, les régimes dont les services à temps partiel ne
 # comptent que pour leur quotité ;
-# `seuil_jours`, `duree_au_jour`, `minimum_garanti`, `fiabilite` ; et
+# `seuil_jours`, `duree_au_jour`, `fiabilite` ; et
 # `decote_ecartee_au_maximum`, que la fonction publique tient de la
 # jurisprudence (Conseil d'État, 2 février 2010, n° 311495) et qu'aucun texte
 # ni aucun arrêt ne donne à ces régimes : faux ici. Une version ne porte que
@@ -97,7 +97,6 @@ versions:
       seuil_jours: 45
       duree_au_jour: true
       decote_ecartee_au_maximum: false
-      minimum_garanti: services_effectifs
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -156,7 +155,6 @@ versions:
       seuil_jours: 45
       duree_au_jour: true
       decote_ecartee_au_maximum: false
-      minimum_garanti: services_effectifs
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -242,7 +240,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, services_a_quotite,
     unite_jours, seuil_jours,
-    duree_au_jour, decote_ecartee_au_maximum, minimum_garanti, fiabilite
+    duree_au_jour, decote_ecartee_au_maximum, fiabilite
   tests: [tests/test_duree_des_regimes_speciaux.py, tests/test_cumul_activites.py]
   moteur: >-
     Durees en porte le décompte (decompteSpecial, jours, ecartAuJourSpecial) ; le
@@ -265,10 +263,10 @@ historique:
   commerçant aussi depuis 2005 et parti en juillet 2012, l'agent de la SNCF a 166
   trimestres, et non 168.
 - >-
-  2026-12-27 — le minimum garanti, que le modèle ne sert parmi ces régimes qu'à la Banque
-  de France, compte ses services effectifs, et des années des enfants une part, de 2007 à
-  2011 seulement (règlement, articles 34 et 71, II ; fiche
-  minimum_garanti_banque_de_france).
+  2026-12-27 — le minimum garanti de la Banque de France et des deux théâtres compte les
+  services effectifs que cette fiche arrondit, et ce que la fiche de chacun y ajoute des
+  années des enfants (minimum_garanti_banque_de_france, minimum_garanti_opera_de_paris,
+  minimum_garanti_comedie_francaise) ; il les comptait toutes, à toute date.
 reformes:
 - banque_de_france_2007
 - regimes_speciaux_2008

@@ -29,7 +29,9 @@ dates_qui_decident:
 # (`annees_dans_l_emploi`), les années de services de la fonction publique civile
 # (`annees_de_services`, sur `services_comptes`), et l'âge anticipé de la catégorie
 # active à la génération (`age_anticipe`) ; la radiation pour invalidité imputable au
-# service en dispense.
+# service en dispense. `au_minimum_garanti` : jusqu'en 2008, le minimum garanti de la
+# CNRACL compte les « bonifications prévues à l'article 11 » (décret n° 65-773, article
+# 17), puis « à l'article 15 » (décret n° 2003-1306, article 65, V), où est celle-ci.
 versions:
 - id: avant_le_decret_de_1986
   statut: lue
@@ -94,6 +96,7 @@ versions:
       age_anticipe: true
       age_de_reduction: null
       au_dela_du_maximum: false
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -134,6 +137,7 @@ versions:
       age_anticipe: true
       age_de_reduction: null
       au_dela_du_maximum: false
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -194,6 +198,7 @@ versions:
       age_anticipe: true
       age_de_reduction: null
       au_dela_du_maximum: false
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -250,6 +255,7 @@ versions:
       age_anticipe: false
       age_de_reduction: null
       au_dela_du_maximum: false
+      au_minimum_garanti: true
       cumul_maximum_trimestres: 20
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -311,7 +317,7 @@ code:
     contenu.parametres de chaque version : existe, nature, statuts, regime, classement,
     services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
     annees_de_services, age_anticipe, age_de_reduction, au_dela_du_maximum,
-    cumul_maximum_trimestres, fiabilite
+    au_minimum_garanti, cumul_maximum_trimestres, fiabilite
   tests: [tests/test_bonifications_emplois.py]
   moteur: >-
     Le paquet du site porte ses versions.

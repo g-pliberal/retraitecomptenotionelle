@@ -2174,8 +2174,9 @@ def _minimum_garanti() -> dict:
     minimum = MinimumGaranti(DONNEES, DonneesMacro(DONNEES))
     return {
         "bareme": {
-            str(annee): [indice, part, bas, haut, seuil, int(fiabilite)]
-            for annee, (indice, part, bas, haut, seuil, fiabilite)
+            str(annee): [indice, part, bas, haut, seuil, int(fiabilite), bonifications,
+                         plancher]
+            for annee, (indice, part, bas, haut, seuil, fiabilite, bonifications, plancher)
             in sorted(minimum._bareme.items())
         },
         "point_indice": {str(annee): [valeur, int(fiabilite)]

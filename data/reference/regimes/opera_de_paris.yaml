@@ -52,7 +52,8 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs:
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       TRENTE-SEPT ANNUITÉS ET DEMIE, et non vingt-cinq. L'article 14 du
       décret n° 68-382 du 5 avril 1968 le dit depuis l'origine : « chaque
@@ -92,7 +93,8 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs:
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       L'ÂGE DE LA DANSE CESSE DE DÉPENDRE DU SEXE. L'article 6, dans sa
       rédaction du décret n° 2002-347 du 12 mars 2002, en vigueur le 14 mars
@@ -131,7 +133,8 @@ liquidation:
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs:
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     textes:
       duree_requise_par_generation: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
       bareme_decote: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
@@ -162,7 +165,8 @@ liquidation:
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs:
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     textes:
       duree_requise_par_generation: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
       bareme_decote: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
@@ -222,7 +226,8 @@ liquidation:
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs:
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       CENT SOIXANTE-DOUZE TRIMESTRES, ÉCRITS EN TOUTES LETTRES. L'article
       14, depuis le 26 juin 2014, ne renvoie plus à la fonction publique :
@@ -276,7 +281,8 @@ liquidation:
     # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
     age_surcote_table: opera_de_paris
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs:
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       La période de 2014, sans la limite de vingt trimestres de la surcote,
       que l'article 14, III, ne porte plus à compter du 1er janvier 2017.
@@ -409,7 +415,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "66a47fe83c87"}
+  relue: {le: 2026-12-27, regle: "e4496f450e35"}
   ident: opera_de_paris
   rang: 330
   famille: special

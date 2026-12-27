@@ -39,7 +39,9 @@ dates_qui_decident:
 # `age_legal`, l'âge de L. 161-17-2 à la génération —, il n'y a plus de bonification.
 # `au_dela_du_maximum` : les bonifications de L. 12 portent le pourcentage à 80 %
 # (L. 14 jusqu'en 2003, L. 12 et L. 13 depuis) ; celle de la loi de finances pour 1972,
-# qui n'est pas de L. 12, ne le fait pas.
+# qui n'est pas de L. 12, ne le fait pas. `au_minimum_garanti` : le minimum garanti
+# compte les bonifications de L. 12 (L. 17, b, jusqu'en 2003 ; loi n° 2003-775, article
+# 66, V, dans une limite qui s'éteint en 2008).
 versions:
 - id: avant_la_loi_de_finances_pour_1972
   statut: lue
@@ -156,6 +158,7 @@ versions:
       reduction_par_annee_entiere: true
       age_de_suppression: 58
       au_dela_du_maximum: true
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: estimee
   exemples: aucun trouvé
@@ -201,6 +204,7 @@ versions:
       reduction_par_annee_entiere: true
       age_de_suppression: 58
       au_dela_du_maximum: true
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -251,6 +255,7 @@ versions:
       reduction_par_annee_entiere: true
       age_de_suppression: 60
       au_dela_du_maximum: true
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -306,6 +311,7 @@ versions:
       reduction_par_annee_entiere: true
       age_de_suppression: age_legal
       au_dela_du_maximum: true
+      au_minimum_garanti: true
       cumul_maximum_trimestres: null
       fiabilite: moyenne
   exemples: [sre_militaire_radie_le_lendemain_de_ses_62_ans]
@@ -346,6 +352,7 @@ versions:
       reduction_par_annee_entiere: false
       age_de_suppression: null
       au_dela_du_maximum: true
+      au_minimum_garanti: true
       cumul_maximum_trimestres: 20
       fiabilite: moyenne
   exemples: aucun trouvé
@@ -511,7 +518,7 @@ code:
     contenu.parametres de chaque version : existe, nature, statuts, regime,
     services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
     en_fonction, age_de_reduction, reduction_par_annee_entiere, age_de_suppression,
-    au_dela_du_maximum, cumul_maximum_trimestres, fiabilite
+    au_dela_du_maximum, au_minimum_garanti, cumul_maximum_trimestres, fiabilite
   tests: [tests/test_bonifications_emplois.py, tests/test_oracle.py]
   moteur: >-
     liquider_chaque_regime ajoute la bonification aux services au-delà du maximum ; le

@@ -1,6 +1,7 @@
 # Minimum garanti de la fonction publique — article L. 17 du code des pensions
 # -----------------------------------------------------------------------------
-# source_id: legifrance_textes, sre_rapport_annuel, openfisca_france
+# source_id: legifrance_textes, sre_rapport_annuel, openfisca_france,
+#   sre_bulletin_minimum_garanti
 #
 # Le pendant, dans la fonction publique, du minimum contributif du privé — et
 # le modèle ne le servait pas. Les fiches de régime le déclaraient pourtant
@@ -34,20 +35,38 @@
 # services — et l'indice de référence était 216. La montée en charge court de
 # 2004 à 2013, année par année : c'est elle que porte ce fichier.
 #
+# LE MONTANT SE POSE AUX ANNÉES ENTIÈRES, et les trimestres entre deux suivent la
+# ligne droite : le Bulletin officiel du service des pensions le publie ainsi,
+# trimestre par trimestre, de 2006 à 2012 (fiche `minimum_garanti`). À quinze ans,
+# il donne chaque année 57,1 % de l'indice 227, soit les 60 % de l'indice 216 de
+# 2003, au-dessus du tableau de la loi : la colonne `plancher_15_ans`, en part de
+# l'indice 227. Ses tableaux de 2004 et de 2005 ne sont pas en ligne ; la même
+# valeur y est posée. Vide, la colonne ne borne rien.
+#
 # Les colonnes `points_15_30` et `points_30_40` sont PAR TRIMESTRE, et
 # `trimestres_seuil` est la borne haute de la première marche, en trimestres :
 # 100 (vingt-cinq ans) avant 2004, 120 (trente ans) à partir de 2013.
 #
+# LES BONIFICATIONS SORTENT DU DÉCOMPTE EN CINQ ANS. Avant 2004, le minimum
+# compte « par année de services effectifs et de bonifications prévues à
+# l'article L. 12 » (L. 17, b) : toutes, et la colonne `bonifications_trimestres`
+# est vide. L'alinéa qui suit le tableau de la loi en garde encore, « dans la
+# limite de : - cinq ans de bonifications en 2004 ; - quatre ans […] en 2005 ;
+# - trois ans […] en 2006 ; - deux ans […] en 2007 ; - un an de bonifications en
+# 2008 » : vingt trimestres, puis seize, douze, huit et quatre, et zéro depuis
+# 2009. Elles s'ajoutent aux services effectifs du b, quinze ans et plus ; le c,
+# sous quinze ans, n'en compte aucune.
+#
 # D'OÙ VIENNENT CES VALEURS. Du V de l'article 66 de la loi n° 2003-775 du
 # 21 août 2003, LU dans la base LEGI de la DILA par
 # `scripts/fetch/dila_legi_minimum_garanti.py`. La loi y déroge aux a et b de
-# l'article L. 17 le temps de la montée en charge, et son tableau porte les cinq
-# colonnes à la fois :
+# l'article L. 17 le temps de la montée en charge, et son tableau porte cinq
+# colonnes à la fois, l'alinéa qui le suit la sixième :
 #
 #   « I : 2004 II : 59,7 % III : 217 IV : 3,8 points V : Vingt-cinq ans et demi
 #     VI : 0,04 point »
 #
-# Niveau `certifiee` de 2004 à 2013, et les cinquante valeurs saisies s'y sont
+# Niveau `certifiee` de 2004 à 2013, et les soixante valeurs saisies s'y sont
 # retrouvées à l'identique. Le dépôt compte les points PAR TRIMESTRE et en
 # fraction quand la loi compte par année et en points de pourcentage : 3,8
 # points par an font 0,0095.
@@ -62,15 +81,15 @@
 # n'est dû qu'aux pensions liquidées AU TAUX PLEIN — durée requise atteinte,
 # ou décote nulle par l'âge. Les assurés qui atteignaient l'âge d'ouverture de
 # leurs droits avant 2011 y échappent, et le touchent sans condition.
-annee,indice_majore,part_15_ans,points_15_30,points_30_40,trimestres_seuil,fiabilite
-1976,216,0.600,0.010000,0.000000,100,haute
-2004,217,0.597,0.009500,0.000100,102,certifiee
-2005,218,0.594,0.009000,0.000200,104,certifiee
-2006,219,0.591,0.008500,0.000325,106,certifiee
-2007,220,0.588,0.008000,0.000525,108,certifiee
-2008,221,0.585,0.007750,0.000550,110,certifiee
-2009,222,0.582,0.007500,0.000575,112,certifiee
-2010,223,0.579,0.007125,0.000775,114,certifiee
-2011,224,0.576,0.006875,0.000875,116,certifiee
-2012,225,0.575,0.006625,0.000950,118,certifiee
-2013,227,0.575,0.006250,0.001250,120,certifiee
+annee,indice_majore,part_15_ans,points_15_30,points_30_40,trimestres_seuil,bonifications_trimestres,plancher_15_ans,fiabilite
+1976,216,0.600,0.010000,0.000000,100,,,haute
+2004,217,0.597,0.009500,0.000100,102,20,0.571,certifiee
+2005,218,0.594,0.009000,0.000200,104,16,0.571,certifiee
+2006,219,0.591,0.008500,0.000325,106,12,0.571,certifiee
+2007,220,0.588,0.008000,0.000525,108,8,0.571,certifiee
+2008,221,0.585,0.007750,0.000550,110,4,0.571,certifiee
+2009,222,0.582,0.007500,0.000575,112,0,0.571,certifiee
+2010,223,0.579,0.007125,0.000775,114,0,0.571,certifiee
+2011,224,0.576,0.006875,0.000875,116,0,0.571,certifiee
+2012,225,0.575,0.006625,0.000950,118,0,0.571,certifiee
+2013,227,0.575,0.006250,0.001250,120,0,,certifiee

@@ -464,8 +464,12 @@ avantages:
       Le plancher des pensions civiles et militaires, barème en points d'indice
       par durée de services, ouvert au taux plein — ou à qui atteignait l'âge
       d'ouverture de ses droits avant 2011.
-    base_legale: [L. 17 CPCMR, loi n° 2003-775 article 66 V]
-    fiches: [minimum_garanti, minimum_garanti_banque_de_france]
+    base_legale:
+      [L. 17 CPCMR, loi n° 2003-775 article 66 V, décret n° 68-382 article 16,
+       décret n° 68-960 article 14]
+    fiches:
+      [minimum_garanti, minimum_garanti_banque_de_france, minimum_garanti_comedie_francaise,
+       minimum_garanti_opera_de_paris]
     creation: 1964
     fin: null
     regimes: fonction publique, régimes spéciaux

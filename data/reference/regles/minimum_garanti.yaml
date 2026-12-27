@@ -2,15 +2,28 @@ schema_version: 1
 id: minimum_garanti
 intitule: >-
   Plancher de la pension civile, barème en escalier sur la durée de services effectifs,
-  arrondis au décompte final et sans les bonifications, référence gelée en 2004 puis
-  revalorisée comme les pensions civiles (L. 16). Sous quinze ans, depuis 2011, la référence
+  arrondis au décompte final, référence gelée en 2004 puis revalorisée comme les pensions
+  civiles (L. 16). Le montant se pose aux années entières, les trimestres suivant la ligne
+  droite entre deux, et quinze ans valent, de 2004 à 2012, au moins 57,1 % de l'indice 227,
+  comme le Bulletin officiel du service des pensions le publie. Les bonifications de L. 12 y
+  entrent toutes jusqu'en 2003, cinq ans au plus en 2004, quatre en 2005, trois en 2006,
+  deux en 2007, un en 2008, aucune ensuite (loi n° 2003-775, article 66, V), et depuis 2004
+  à quinze ans de services effectifs au moins. Sous quinze ans, depuis 2011, la référence
   rapportée à la durée qui ouvre le pourcentage maximum (L. 17, d), le quinzième
   de 57,5 % par année restant à l'invalidité et à qui avait atteint l'âge d'ouverture
   avant 2011 (L. 17, c). Sans la durée, ouvert à l'âge d'annulation de la décote,
   minoré de neuf, sept, cinq, trois et un trimestres pour un âge d'ouverture atteint
-  de 2011 à 2015. À la Banque de France, la même réforme vaut depuis 2016 (fiche
-  `minimum_garanti_banque_de_france`).
-regimes: [banque_de_france, cnracl, fonction_publique_etat, fspoeie]
+  de 2011 à 2015. La Banque de France, la Comédie-Française et l'Opéra ont leurs règles et
+  leurs dates (fiches `minimum_garanti_banque_de_france`, `minimum_garanti_comedie_francaise`
+  et `minimum_garanti_opera_de_paris`), et ce barème depuis 2007 et juillet 2008.
+regimes:
+- banque_de_france
+- canssm_personnel
+- cnracl
+- comedie_francaise
+- fonction_publique_etat
+- fspoeie
+- opera_de_paris
 etat: conforme
 etape: completer_tous_regimes
 effet: >-
@@ -59,13 +72,65 @@ sources:
     modèle ne distingue pas ces périodes dans une carrière de fonctionnaire : le
     minimum de qui en a est sous-estimé. Le porter demande que la saisie les connaisse.
   - >-
-    LES BONIFICATIONS DE 2004 À 2008 NE SONT PAS COMPTÉES. L'article 66, V, de la loi
-    n° 2003-775 en laisse entrer au b, « dans la limite de : - cinq ans de bonifications
-    en 2004 ; - quatre ans […] en 2005 ; - trois ans […] en 2006 ; - deux ans […] en
-    2007 ; - un an de bonifications en 2008 », de même à la CNRACL (décret n° 2003-1306,
-    article 65, V) et au FSPOEIE (décret n° 2004-1056, article 50, IV) ; lu le 27
-    décembre 2026, à porter.
+    LES BÉNÉFICES DE CAMPAGNE ET LES SERVICES AÉRIENS N'Y ENTRENT PAS. L. 17, b, les ajoute
+    « aux services effectifs militaires », de quinze à trente ans, et la loi n° 2003-775
+    (article 66, V) les tient hors de la limite de 2004 à 2008 : le modèle ne connaît ni les
+    uns ni les autres. Les porter demande que la saisie les connaisse.
   lectures:
+  - type: legifrance
+    reference: >-
+      loi n° 2003-775, article 66, V (LEGIARTI000006758610), décret n° 2003-1306, article 65,
+      V (LEGIARTI000006400937), et décret n° 2004-1056, article 50, IV
+      (LEGIARTI000006781529) : le b compte de 2004 à 2008 les bonifications de l'ancien
+      L. 17, « dans la limite de : - cinq ans de bonifications en 2004 ; - quatre ans […] en
+      2005 ; - trois ans […] en 2006 ; - deux ans […] en 2007 ; - un an de bonifications en
+      2008 ». L'ancien b les nommait « de bonifications prévues à l'article L. 12 »
+      (LEGIARTI000006362711), à la CNRACL « prévues à l'article 11 » (LEGIARTI000006368221),
+      au FSPOEIE « prévues à l'article 6 […], sans pouvoir excéder le traitement brut
+      afférent à l'indice 100 » (LEGIARTI000006766756) : le modèle les borne au montant
+      entier partout. Le cinquième des policiers, des surveillants et des contrôleurs de la
+      navigation aérienne, de lois à part, n'est pas de L. 12 et n'y entre pas
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Bulletin officiel du service des pensions, puis des retraites de l'État, n° 476
+      (circulaire n° 2133 du 29 décembre 2006, commune à la CNRACL et au FSPOEIE), 480
+      (n° 2155 du 30 janvier 2008), 484 (FP n° 2180 du 29 janvier 2009), 492 (4 mars 2011) et
+      496 (8 mars 2012) : le montant mensuel de chaque trimestre, de soixante à cent
+      soixante, pour les pensions de 2006 à 2012, transcrit dans
+      tests/temoins/sre_minimum_garanti_2006_2012.json. Il suit le tableau de la loi aux
+      années entières, la ligne droite entre deux (27 ans et demi, où la pente change en
+      2008, valent la moyenne de 27 et de 28 ans), et donne à quinze ans 57,1 % de l'indice
+      227 chaque année, soit les 60 % de l'indice 216 de 2003, au-dessus du tableau ; « par
+      trimestre de services effectifs, […] un soixantième du montant défini ci-dessus pour
+      soixante trimestres » en dessous. 2004 et 2005, dont le bulletin n'est pas en ligne,
+      suivent la même règle
+    url: https://retraitesdeletat.gouv.fr/liste-publication/le-bulletin-dinformation-du-sre
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'État, 28 février 2007, n° 288769 (Bulletin officiel du service des pensions
+      n° 476, B-R3-07-1) : l'article 66, V, « n'a pas eu pour effet de modifier les
+      conditions d'application des dispositions du c) de l'article L 17 » ; la fonctionnaire
+      « qui comptait moins de quinze années de services effectifs entrant dans le décompte
+      destiné à déterminer le montant de sa pension », douze ans et vingt-cinq jours après
+      ses temps partiels, a le c, quels que soient ses enfants
+    url: https://retraitesdeletat.gouv.fr/files/files/Publications/Bulletins%20d%27information/BO476.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, séance du 25 mai 2011, document n° 6 : au minimum
+      garanti, « la durée retenue pour le calcul inclut aussi quelques bonifications, pour
+      les militaires » (celles de campagne et de services aériens, seules restées depuis
+      2009)
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      statut du personnel de la Caisse autonome nationale de la sécurité sociale dans les
+      mines, article 40 (JORFARTI000021334678) : « Les dispositions applicables aux agents
+      réunissant quinze ans de services […] sont, par référence, celles du code des pensions
+      civiles et militaires de retraite »
+    date: 2026-12-27
   - type: autre
     reference: >-
       Jaune pensions annexé au PLF 2027 (sre_jaune_pensions_2027), partie III : les
@@ -154,7 +219,9 @@ sources:
       septembre 1965 (LEGIARTI000006368220) et du 19 novembre 1985
       (LEGIARTI000006368221), et décret n° 65-836 du 24 septembre 1965 (ouvriers
       de l'État), article 10, rédaction du 9 octobre 1976 (LEGIARTI000006766756) :
-      le même minimum, jusqu'au 1er janvier 2004
+      le même minimum, jusqu'au 1er janvier 2004. La première, jusqu'au 19 juillet 1977,
+      ne compte que les « services effectifs », sans bonification, et l'index n'a rien
+      d'elle à 1985 : le modèle les compte dès 1976
     date: 2026-09-29
   - type: jorf
     reference: >-
@@ -178,6 +245,14 @@ textes_a_rattacher:
 - reference: >-
     décret n° 2010-1744 du 30 décembre 2010, article 3 (JORFARTI000023334941)
 textes_sans_effet:
+- id: LEGIARTI000048697797
+  article: code des pensions civiles et militaires de retraite, article L. 17
+  en_vigueur: 2023-12-28
+  motif: >-
+    la rédaction retire « validées en application des articles L. 381-1 et L. 381-2 du code
+    de la sécurité sociale ou les périodes » de celles qui comptent comme services
+    effectifs, et la phrase sur l'entrée en vigueur du II de l'article 45 ; le reste, mot
+    pour mot ; ces périodes, le modèle ne les porte pas, et la fiche le déclare
 - id: LEGIARTI000050941662
   article: décret n° 2003-1306, article 22
   en_vigueur: 2025-01-02
@@ -187,7 +262,35 @@ textes_sans_effet:
     effectifs, et n'y laisse que celles où le fonctionnaire en remplissait les
     conditions en restant affilié à un régime spécial ; le barème du minimum, mot pour
     mot ; ces périodes, le modèle ne les porte pas, et la fiche le déclare
+- id: LEGIARTI000023414075
+  article: décret n° 2003-1306, article 65
+  en_vigueur: 2011-07-01
+  motif: le V, son tableau et la limite des bonifications, au mot près de 2004
+- id: LEGIARTI000029135009
+  article: décret n° 2003-1306, article 65
+  en_vigueur: 2014-06-26
+  motif: >-
+    le V, son tableau et la limite des bonifications, mot pour mot. Son tableau dit depuis
+    2004 58,1 % pour 2006, où la loi dit 59,1 % : une coquille, que la circulaire commune
+    aux trois régimes ne suit pas (n° 2133 du 29 décembre 2006)
+- id: LEGIARTI000023414063
+  article: décret n° 2004-1056, article 50
+  en_vigueur: 2011-07-01
+  motif: >-
+    le IV, son tableau et la limite des bonifications, mot pour mot. Son tableau intervertit
+    depuis l'origine 2004 et 2005 (« 2005 59,7 % 217 […] 2004 59,4 % 218 ») : une coquille,
+    les autres lignes baissant d'année en année comme dans la loi
 historique:
+- >-
+  2026-12-27 — les bonifications de L. 12 entrent au minimum de 2004 à 2008, dans la limite
+  de l'année, et non plus aucune ; avant 2004, le cinquième des policiers n'y entre plus,
+  qui n'est pas de L. 12 (action 193). La mère de quatre enfants nés avant 2004, vingt ans
+  de services, avait 9 129,50 € en 2006 ; elle en a 10 353,17. Les montants publiés de 2006
+  à 2012 ont corrigé le reste : quinze ans de services valaient 607,41 € par mois en 2008,
+  et non 608,97 ; vingt-sept ans et demi, 1 009,76 €, et non 1 002,28. Le personnel de la
+  caisse des mines, que son statut renvoie au code, ne compte plus ses bonifications après
+  2008, et a l'âge minoré de 2011 à 2015. Deux théâtres entrent (fiches
+  `minimum_garanti_opera_de_paris` et `minimum_garanti_comedie_francaise`).
 - >-
   2026-10-08 — action 138, étape 17, sur l'écart que la confrontation à TRAJECTOiRE
   laissait ouvert au cas type 10 : la référence suit la chaîne des revalorisations des
@@ -215,38 +318,44 @@ referents:
       minoration de 2011 à 2015 : les écarts sont les siens (registre)
 code:
   moteur: >-
-    `liquider_chaque_regime` retient au minimum garanti la pension de chaque régime
-    dont la période le déclare (`avantages_non_contributifs`), sur ses services
-    effectifs arrondis au décompte final, sans les bonifications
-    (`Durees.services_effectifs`), avant 2004 sur le décompte de la pension
-    (`EligibleMinimumGaranti`). Il le dit ouvert à l'invalidité, à qui avait atteint
+    `liquiderChaqueRegime` retient au minimum garanti la pension de chaque régime
+    dont la période le déclare (`avantages_non_contributifs`). `trimestresDuMinimumGaranti`
+    compte ses services effectifs, arrondis au décompte final, et, à quinze ans au moins ou
+    avant 2004, ses bonifications de L. 12 (`Durees.bonificationsDuMinimum` : les trimestres
+    de services des enfants, et ceux des emplois que leur fiche dit `au_minimum_garanti`),
+    dans la limite du barème de l'année. Il le dit ouvert à l'invalidité, à qui avait atteint
     l'âge d'ouverture avant 2011, au taux plein, ou à l'âge d'annulation de la décote,
     minoré de neuf à un trimestre de 2011 à 2015 (`MINORATION_AGE_MINIMUM_GARANTI`) ;
     sous quinze ans, le d de L. 17 rapporte la référence à la durée qui ouvre le
     pourcentage maximum, le c, en quinzièmes, restant à l'ancien droit et à
     l'invalidité. `completer` porte la pension, surcote parentale comprise, au plancher
-    que `MinimumGaranti.montant` lit au barème de l'année (`MinimumGaranti.bareme`) et
-    à la référence de la date d'effet, revalorisée comme les pensions civiles
-    (`MinimumGaranti.reference`). La Banque de France le reçoit au même barème, la
-    condition, le d et la minoration de neuf à un trimestre de 2016 à 2020 valant
-    aux pensions de 2016 et après, sauf à qui avait soixante ans (cinquante-cinq aux
-    emplois classés) avant 2016 (fiche `minimum_garanti_banque_de_france`). Ni
-    l'écrêtement, sans décret, ni les périodes d'AVPF et d'aidant de 2023 ne sont
+    que `MinimumGaranti.montant` lit au barème de l'année (`MinimumGaranti.bareme`), aux
+    années entières et à la ligne droite entre deux, à quinze ans jamais moins que le
+    plancher publié, et à la référence de la date d'effet, revalorisée comme les pensions
+    civiles (`MinimumGaranti.reference`). `regleDuMinimumGaranti` prend la règle de la
+    Banque de France, de la Comédie-Française et de l'Opéra à leur fiche, celle des autres
+    ici. Ni l'écrêtement, sans décret, ni les périodes d'AVPF et d'aidant de 2023 ne sont
     portés.
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, MINORATION_AGE_MINIMUM_GARANTI ;
-    moteur/js/droit/compter.js : Durees.servicesEffectifs ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumGaranti,
+    trimestresDuMinimumGaranti, MINORATION_AGE_MINIMUM_GARANTI ;
+    moteur/js/droit/compter.js : Durees.servicesEffectifs, Durees.bonificationsDuMinimum ;
     moteur/js/droit/completer.js : completer ; moteur/js/regimes.js : MinimumGaranti,
-    MinimumGaranti.montant, MinimumGaranti.bareme, MinimumGaranti.reference
+    MinimumGaranti.montant, MinimumGaranti.bareme, MinimumGaranti.bonifications,
+    MinimumGaranti.reference
   parametres: >-
-    regimes/banque_de_france.yaml, regimes/cnracl.yaml,
-    regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml :
+    regimes/banque_de_france.yaml, regimes/canssm_personnel.yaml, regimes/cnracl.yaml,
+    regimes/comedie_francaise.yaml, regimes/fonction_publique_etat.yaml,
+    regimes/fspoeie.yaml, regimes/opera_de_paris.yaml :
     avantages_non_contributifs ; legislation/minimum_garanti.csv : indice_majore,
-    part_15_ans, points_15_30, points_30_40, trimestres_seuil ;
+    part_15_ans, points_15_30, points_30_40, trimestres_seuil, bonifications_trimestres,
+    plancher_15_ans ;
     legislation/minimum_garanti_montants.csv : valeur
   tests:
   - tests/test_fonction_publique_etat.py
   - tests/test_minimum_garanti_banque_de_france.py
+  - tests/test_minimum_garanti_des_theatres.py
+  - tests/test_canssm_personnel.py
   - tests/test_simulateur.py
   - tests/test_oracle_minima.py
   - tests/test_invalidite.py

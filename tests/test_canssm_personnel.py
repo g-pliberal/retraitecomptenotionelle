@@ -150,3 +150,34 @@ def test_le_traitement_et_la_pension_sont_ceux_de_l_etat(s):
     etat = _pensions(s, _carriere(s, 1955, [("fonctionnaire_etat", 20)], 62))
     assert agent.montant == pytest.approx(etat["fonction_publique_etat"].montant)
     assert agent.montant == pytest.approx(33094.81, abs=0.01)
+
+
+def test_le_minimum_garanti_est_celui_du_code_sans_les_annees_d_enfants(s):
+    """Le statut renvoie au code (article 40), donc à L. 17, dont le minimum ne compte plus
+    aucune bonification depuis 2009 (loi n° 2003-775, article 66, V). Née en janvier 1950,
+    à la caisse de vingt-cinq à quarante-cinq ans, où naissent ses deux enfants, partie en
+    janvier 2015 : 22 ans liquidés, vingt de services effectifs, soit 57,5 % et cinq fois 2,5
+    points, 70 % de 13 882,80 €, 9 717,96 €, et non les 75 % de vingt-deux ans."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1950, sexe="F", mois_naissance=1, jour_naissance=1,
+        metiers=[Metier("salarie_prive_non_cadre", 22.0, 0.3), Metier(STATUT, 25.0, 0.3),
+                 Metier("salarie_prive_non_cadre", 45.0, 0.3)],
+        age_liquidation=65.0, macro=s.macro, part_primes=0.0, nombre_enfants=2,
+        naissances_enfants=("1976-03-01", "1978-03-01"))
+    pension = _pensions(s, carriere)[REGIME]
+    assert "× 88/" in pension.detail
+    assert pension.montant == pytest.approx(9717.96, abs=0.02)
+
+
+@pytest.mark.parametrize("depart, servi", [(60.5, False), (63.0, True)])
+def test_le_minimum_garanti_s_y_ouvre_aussi_a_l_age_minore(s, depart, servi):
+    """Né en août 1951, il ouvre son droit en 2011. Sa décote s'annule à 63 ans et un mois,
+    neuf trimestres avant la limite d'âge de 65 ans et 4 mois, et le minimum s'ouvre neuf
+    trimestres plus tôt encore, à 60 ans et 10 mois (décret n° 2010-1744, article 3, que le
+    renvoi du statut au code emporte) : à 63 ans, avec une décote, il l'a."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1951, sexe="H", mois_naissance=8, jour_naissance=1,
+        metiers=[Metier(STATUT, 40.0, 0.4)], age_liquidation=depart, macro=s.macro,
+        part_primes=0.0)
+    pension = _pensions(s, carriere)[REGIME]
+    assert ("porté au minimum garanti" in pension.detail) is servi

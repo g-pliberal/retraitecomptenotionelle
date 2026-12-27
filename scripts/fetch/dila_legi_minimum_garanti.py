@@ -36,6 +36,11 @@ CE QUE CHAQUE COLONNE DEVIENT DANS LE DÉPÔT
 * **VI** — les points gagnés au-delà, jusqu'à quarante ans : `points_30_40`,
   compté de la même façon.
 
+L'alinéa qui suit le tableau borne les bonifications que le minimum compte
+encore, « dans la limite de : - cinq ans de bonifications en 2004 ; […] - un an
+de bonifications en 2008 » : `bonifications_trimestres`, nulle aux années qu'il
+ne nomme pas.
+
 **LA LIGNE 1976 DU DÉPÔT N'EST PAS DANS LE TABLEAU.** Celui-ci s'ouvre sur une
 ligne « 2003 » qui décrit le droit antérieur — 60 %, indice 216, quatre points,
 vingt-cinq ans —, que le dépôt date de 1976, année où le barème a pris cette
@@ -95,6 +100,9 @@ UNITES = {
     "sept": 7, "huit": 8, "neuf": 9,
 }
 
+#: « - trois ans de bonifications en 2006 ; », sous le tableau.
+BONIFICATIONS = re.compile(r"\b([a-z]+)\s+ans?\s+de\s+bonifications\s+en\s+(20\d\d)", re.I)
+
 FILTRE = r"""
 import re, sys
 LOI = re.compile(r"2003-775")
@@ -148,6 +156,8 @@ def bareme(versions: list[tuple[str, str]]) -> dict[int, dict[str, float]]:
     """Barème du minimum garanti, année de liquidation par année."""
     table: dict[int, dict[str, float]] = {}
     for _, texte in sorted(versions):
+        bonifications = {int(annee): UNITES[nombre.lower()] * TRIMESTRES_PAR_AN
+                         for nombre, annee in BONIFICATIONS.findall(texte)}
         for annee, part, indice, points, borne, au_dela in LIGNE.findall(texte):
             if not ANNEES[0] <= int(annee) <= ANNEES[1]:
                 continue
@@ -162,6 +172,7 @@ def bareme(versions: list[tuple[str, str]]) -> dict[int, dict[str, float]]:
                 "points_30_40": (float((au_dela or "0").replace(",", "."))
                                  / POINTS_PAR_FRACTION / TRIMESTRES_PAR_AN),
                 "trimestres_seuil": seuil * TRIMESTRES_PAR_AN,
+                "bonifications_trimestres": float(bonifications.get(int(annee), 0)),
             }
     return table
 
@@ -242,6 +253,11 @@ def main(arguments: list[str] | None = None) -> int:
             print(f"ÉCHEC   le seuil recule de {precedente} à {courante}",
                   file=sys.stderr)
             return 1
+        if (table[courante]["bonifications_trimestres"]
+                > table[precedente]["bonifications_trimestres"]):
+            print(f"ÉCHEC   les bonifications montent de {precedente} à {courante}",
+                  file=sys.stderr)
+            return 1
     for annee, ligne in table.items():
         if not PART_PLAUSIBLE[0] <= ligne["part_15_ans"] <= PART_PLAUSIBLE[1]:
             print(f"ÉCHEC   {annee} : part de {ligne['part_15_ans']:.1%} hors de "
@@ -252,7 +268,8 @@ def main(arguments: list[str] | None = None) -> int:
         ligne = table[annee]
         print(f"OK      {annee} : {ligne['part_15_ans']:.1%} à quinze ans, indice "
               f"{ligne['indice_majore']:g}, seuil "
-              f"{ligne['trimestres_seuil']:g} trimestres")
+              f"{ligne['trimestres_seuil']:g} trimestres, "
+              f"{ligne['bonifications_trimestres']:g} de bonifications")
 
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(

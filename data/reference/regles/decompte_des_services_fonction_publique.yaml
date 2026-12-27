@@ -9,8 +9,8 @@ intitule: >-
   six mois. La durée d'assurance que la décote lit ne s'arrondit pas ; les trimestres qui
   lui manquent s'arrondissent à l'entier supérieur (L. 14, I) ; la pension que l'arrondi
   porte au pourcentage maximum ne subit pas de décote (Conseil d'État, 2 février 2010, n°
-  311495). Le minimum garanti compte les services effectifs, arrondis de même, sans les
-  bonifications (L. 17).
+  311495). Le minimum garanti compte les services effectifs, arrondis de même ; ce qu'il y
+  ajoute de bonifications est à sa fiche (`minimum_garanti`).
 domaine: duree
 regimes:
 - fonction_publique_etat
@@ -41,9 +41,7 @@ dates_qui_decident:
 # soixante ; `duree_au_jour`, si la durée d'assurance de la décote se compte au
 # jour, sans arrondi, ses trimestres manquants arrondis à l'entier supérieur et
 # la décote écartée quand l'arrondi atteint le pourcentage maximum ;
-# `minimum_garanti`, ce que le minimum compte : `services_effectifs`, arrondis
-# au décompte final, sans bonification, ou `liquidation`, le décompte de la
-# pension, bonifications comprises ; `fiabilite` ; sous le code de 1948,
+# `fiabilite` ; sous le code de 1948,
 # `services_reduits`, la part des services comptés aux cinq sixièmes, les durées
 # de la pension d'ancienneté selon la catégorie, et la part de ces durées que
 # les bonifications peuvent remplacer, et `pension_proportionnelle`, son
@@ -133,7 +131,6 @@ versions:
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: false
-      minimum_garanti: liquidation
       fiabilite: estimee
       # Trois lectures du modèle, d'où l'estimation : l'agent de la catégorie
       # B est celui dont la carrière ouvre la dérogation de l'âge
@@ -213,7 +210,6 @@ versions:
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: false
-      minimum_garanti: liquidation
       fiabilite: haute
       # Lecture : la date qui compte est celle de l'entrée en jouissance, la date
       # d'effet de la pension.
@@ -266,7 +262,6 @@ versions:
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: false
-      minimum_garanti: liquidation
       fiabilite: haute
   exemples: aucun trouvé
 - id: loi_du_21_aout_2003
@@ -366,7 +361,6 @@ versions:
       unite_jours: 90
       seuil_jours: 45
       duree_au_jour: true
-      minimum_garanti: services_effectifs
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
@@ -405,13 +399,6 @@ approximations:
     écoulés. Seule la décote des trois régimes du code des pensions lit ces services au
     jour.
   effet: non mesuré ; au plus un trimestre de la durée tous régimes du régime général
-- version: [code_de_1964_regime_transitoire, code_de_1964]
-  ecart: >-
-    Le minimum garanti d'avant 2004 compte le décompte de la pension, bonifications
-    comprises, comme son b le dit des pensions de moins de vingt-cinq ans ; son a, qui
-    sert le minimum entier à vingt-cinq années de services EFFECTIFS, est lu sur le même
-    décompte.
-  effet: non mesuré ; les seules pensions d'avant 2004 portées au minimum par des bonifications
 - version: [loi_du_20_septembre_1948]
   ecart: >-
     L'article 4, I, de la loi n° 64-1339 est écrit (`nouvelle_liquidation_par_quarts`) :
@@ -527,7 +514,7 @@ code:
     moteur/js/saisie.js : releveAnalyse
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, unite_jours, seuil_jours,
-    duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle,
+    duree_au_jour, fiabilite, services_reduits, pension_proportionnelle,
     age_reduit_des_meres, liquidation_par_quarts, nouvelle_liquidation_par_quarts
   tests: [tests/test_decompte_des_services.py, tests/test_services_au_mois.py,
     tests/test_trajectoire.py, tests/test_cumul_activites.py,

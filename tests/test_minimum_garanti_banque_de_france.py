@@ -180,15 +180,16 @@ def test_jusqu_en_2011_le_minimum_compte_des_bonifications_bornees(
     assert pension.montant == pytest.approx(attendu, rel=1e-6)
 
 
-@pytest.mark.parametrize("entree, comptes", [(35, 50), (31, 58 + 8)])
-def test_a_mi_temps_les_annees_des_enfants_n_ouvrent_que_le_b(
+@pytest.mark.parametrize("entree, comptes", [(35, 50), (31, 58), (29, 62 + 8)])
+def test_a_mi_temps_les_annees_des_enfants_n_entrent_qu_au_b(
         simulateur, entree, comptes):
     """Née en janvier 1950, à mi-temps à la Banque jusqu'en janvier 2010, deux enfants.
     Vingt-cinq ans comptent « pour la totalité de leur durée » au droit à pension
-    (article 8), et pour douze ans et demi au minimum (article 34) : quatorze et demi
-    avec les enfants, sous les quinze ans du b, seul à compter des bonifications (article
-    71, II). Le c reste « par année de services effectifs ». Entrée quatre ans plus tôt,
-    elle a seize ans et demi avec ses enfants, et le b."""
+    (article 8), et pour douze ans et demi au minimum (article 34), qui sert le c, « par
+    année de services effectifs ». Les bonifications n'entrent qu'au b (article 71, II), et
+    n'y mènent pas : à quatorze ans et demi de services, c'est encore le c (Conseil d'État,
+    28 février 2007, n° 288769, sur la même phrase de la loi n° 2003-775). Entrée deux ans
+    plus tôt, elle a quinze ans et demi de services, et le b les compte."""
     pension = _mere(simulateur, 1950, entree, 60, ("1987-03-01", "1989-03-01"),
                     quotite=0.5)
     attendu, _ = simulateur.scenario_actuel.minimum_garanti.montant(2010, comptes)

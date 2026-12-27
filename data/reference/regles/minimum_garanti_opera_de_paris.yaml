@@ -1,0 +1,393 @@
+schema_version: 1
+id: minimum_garanti_opera_de_paris
+intitule: >-
+  Le minimum garanti de l'Opéra national de Paris (décret n° 68-382, article 16) : jusqu'au
+  5 juillet 2008, le montant de l'article L. 17 du code des pensions, entier à vingt-cinq ans
+  de services effectifs, 4 % par année en dessous, celles des enfants comprises depuis le
+  1er septembre 1995 ; ensuite, le barème de l'État ; sans condition aux pensions d'avant 2017
+  et à qui avait avant 2017 l'âge de l'ancien article 6 ; réservé depuis au taux plein, ou à
+  l'âge d'annulation de la décote, minoré de neuf trimestres pour qui atteint l'âge
+  d'ouverture en 2017 à un en 2021 (article 52, IV).
+domaine: minima
+regimes: [opera_de_paris]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  la date d'effet de la pension, qui choisit la rédaction de l'article 16
+- >-
+  les services effectifs à l'Opéra, et les trimestres que ses enfants y ajoutent
+- >-
+  le mois où l'agent atteint quarante ans, l'âge du ballet, qui lui garde l'ancien article 16
+- >-
+  l'année où il atteint l'âge d'ouverture de son droit, qui dit la minoration de l'âge
+  d'annulation de la décote
+ecrit:
+- >-
+  si le minimum garanti est ouvert sans condition, et si le d vaut sous quinze ans ; la
+  minoration de l'âge qui l'ouvre sans la durée ; les trimestres qu'il compte, et l'année
+  du barème qui les lit
+dates_qui_decident:
+- liquidation.date_effet
+# Le moteur (moteur/js/droit/liquider.js, `regleDuMinimumGaranti`) lit dans la version de la
+# date d'effet : `bareme`, l'année de `legislation/minimum_garanti.csv` dont les parts valent,
+# null celle de la pension, la référence restant celle de la date d'effet ; `bonifications`,
+# ce que le minimum ajoute aux services effectifs, `toutes` ou, année de pension par année,
+# des trimestres au plus ; `services_minimaux`, les trimestres de services sans lesquels il
+# n'est pas servi, le temps partiel y comptant `entier` ou pour sa `quotite`, null sans
+# minimum ; `sans_condition`, `sauvegarde` et `minoration`, comme à la Banque de France ;
+# `duree_du_d`, la durée à laquelle le d rapporte le montant entier : `pension_civile`,
+# celle d'une pension de l'État, et sans ce paramètre celle du régime.
+versions:
+- id: par_annee_de_services_effectifs
+  statut: lue
+  textes:
+  - id: JORFTEXT000000868342
+    article: 16
+    publie_le: 1968-04-30
+    reference: >-
+      décret n° 68-382 du 5 avril 1968, article 16, lu au Journal officiel du 30 avril 1968,
+      l'index n'en gardant que la notice
+    citation: >-
+      « Le montant de la pension ne peut être inférieur : a) Lorsque la pension rémunère
+      vingt-cinq années au moins de services effectifs, au traitement brut afférent à
+      l'indice 100 […] ; b) Lorsque la pension rémunère moins de vingt-cinq années de
+      services effectifs, à 4 p. 100 du traitement brut afférent à l'indice 100 […], par
+      année de services effectifs. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006765564
+    article: 16
+    en_vigueur: 1974-05-18
+    citation: >-
+      « a) Lorsque la pension rémunère vingt-cinq années au moins de services effectifs, au
+      montant garanti visé à l'article L. 17 a du Code des pensions civiles et militaires de
+      retraite ; b) Lorsque la pension rémunère moins de vingt-cinq années de services
+      effectifs, à 4 % du montant garanti […], par année de services effectifs. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006765550
+    article: 11 bis
+    en_vigueur: 1980-10-19
+    citation: >-
+      « Les personnels de toutes catégories qui ne totalisent pas le minimum de temps de
+      service exigé à l'article 6 ou à l'article 11 ci-dessus bénéficient d'un droit à pension
+      ouvert à l'âge de soixante-cinq ans. »
+    lu_le: 2026-12-27
+  nee_de: JORFTEXT000000868342
+  bornes:
+    liquidation.date_effet: [null, 1995-09-01]
+  contenu:
+    parametres:
+      bareme: 1976
+      bonifications: []
+      services_minimaux: null
+      sans_condition: true
+      sauvegarde: null
+      minoration: []
+    droit: >-
+      le montant entier du a de L. 17 à vingt-cinq ans de services effectifs, 4 % par année
+      en dessous, à toute pension, même la plus courte, celle de soixante-cinq ans de
+      l'article 11 bis ; les années des enfants n'y comptent pas
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, minimum
+    garanti) et dans quatre notes du Conseil d'orientation des retraites sur les minima (27
+    juin 2006, 25 mai 2011, 22 janvier 2014 et 24 mai 2018) : aucun calcul de l'Opéra
+- id: par_annuite_liquidable
+  statut: lue
+  textes:
+  - id: LEGIARTI000006765565
+    article: 16
+    en_vigueur: 1995-09-01
+    citation: >-
+      « I. - Le montant des pensions servies en application des articles 6 et 11 du présent
+      décret ne peut être inférieur : […] b) Lorsque la pension rémunère moins de vingt-cinq
+      années de services effectifs, à 4 p. 100 du minimum garanti […], par annuité liquidable
+      décomptée dans les conditions prévues aux articles 12 à 14 ci-dessus. II. - Les
+      pensions servies au titre des I, III et IV de l'article 11 bis sont portées au montant
+      minimum prévu à l'article L. 351-10 du code de la sécurité sociale »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006765549
+    article: 11
+    en_vigueur: 1995-09-01
+    citation: >-
+      « après un minimum de dix années de services civils effectifs au théâtre […]. La durée
+      de dix années de services […] doit avoir été accomplie dans un ou plusieurs des emplois
+      énumérés audit alinéa. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006765538
+    article: 6, II
+    en_vigueur: 1995-09-01
+    citation: >-
+      « Les périodes de travail à temps partiel sont comptées pour la totalité de leur
+      durée. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006765539, article: "6, II, au mot près", en_vigueur: 2002-03-14, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006765565
+  bornes:
+    liquidation.date_effet: [1995-09-01, 2008-07-01]
+  contenu:
+    parametres:
+      bareme: 1976
+      bonifications: toutes
+      services_minimaux: {trimestres: 40, temps_partiel: entier}
+      sans_condition: true
+      sauvegarde: null
+      minoration: []
+    droit: >-
+      la même règle, « par annuité liquidable » : les années que la pension compte pour les
+      enfants y entrent ; mais aux seules pensions des articles 6 et 11, que quinze ans de
+      services ouvrent, dix aux artistes, le temps partiel y comptant pour toute sa durée
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, minimum
+    garanti) et dans quatre notes du Conseil d'orientation des retraites sur les minima (27
+    juin 2006, 25 mai 2011, 22 janvier 2014 et 24 mai 2018) : aucun calcul de l'Opéra
+- id: premier_juillet_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000018253851
+    article: 16
+    en_vigueur: 2008-07-01
+    citation: >-
+      « I.-Le montant des pensions servies en application de l'article 6 du présent décret ne
+      peut être inférieur : […] b) […] à 4 p. 100 du minimum garanti […], par annuité
+      liquidable »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000018253874
+    article: 6, II
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Le droit à pension est acquis après un minimum d'un an de services effectifs au
+      théâtre »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000018253851
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2008-07-05]
+  contenu:
+    parametres:
+      bareme: 1976
+      bonifications: toutes
+      services_minimaux: null
+      sans_condition: true
+      sauvegarde: null
+      minoration: []
+    droit: la même règle, à toute pension de l'article 6, qu'une année de services ouvre
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, comme pour la version précédente ; cinq jours, et le seul 1er
+    juillet 2008 pour date d'effet
+- id: minimum_garanti_de_l_etat
+  statut: lue
+  textes:
+  - id: LEGIARTI000019138603
+    article: 16
+    en_vigueur: 2008-07-05
+    citation: >-
+      « Le montant des pensions servies en application de l'article 6 ne peut être inférieur
+      au minimum garanti calculé dans les conditions prévues à l'article L. 17 du code des
+      pensions civiles et militaires de retraite. Le montant minimum garanti est revalorisé
+      dans les conditions prévues au même article. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006362712
+    article: code des pensions, L. 17
+    en_vigueur: 2004-01-01
+    citation: >-
+      « b) Lorsque la pension rémunère quinze années, à 57,5 % du montant défini à l'alinéa
+      précédent, ce taux étant augmenté de 2,5 points par année supplémentaire de services
+      effectifs de quinze à trente ans […] ; c) Lorsque la pension rémunère moins de quinze
+      années de services effectifs, à un quinzième du montant défini à l'alinéa précédent
+      […], par année de services effectifs. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006758610
+    article: loi n° 2003-775, article 66, V
+    en_vigueur: 2004-01-01
+    citation: >-
+      « le décompte des années de services mentionné au b de l'article L. 17 prend en compte
+      les bonifications […] dans la limite de : […] un an de bonifications en 2008. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000019138603
+  bornes:
+    liquidation.date_effet: [2008-07-05, 2017-01-01]
+  contenu:
+    parametres:
+      bareme: null
+      bonifications:
+      - {annee: 2008, trimestres: 4}
+      services_minimaux: null
+      sans_condition: true
+      sauvegarde: null
+      minoration: []
+    droit: >-
+      le barème de l'État de l'année de la pension, et le c sous quinze ans, sans condition :
+      le taux plein n'est exigé que des pensions de 2017 (décret n° 2011-953, article 13, I)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, minimum
+    garanti) et dans quatre notes du Conseil d'orientation des retraites sur les minima (27
+    juin 2006, 25 mai 2011, 22 janvier 2014 et 24 mai 2018) : aucun calcul de l'Opéra
+- id: taux_plein_de_2017
+  statut: lue
+  textes:
+  - id: LEGIARTI000024468791
+    article: 16
+    en_vigueur: 2017-01-01
+    citation: >-
+      « Si le nombre de trimestres de durée d'assurance […] est égal au nombre de trimestres
+      nécessaire pour obtenir le pourcentage maximum de la pension […] ou si l'intéressé a
+      atteint l'âge auquel s'annule le cœfficient de minoration prévu au II du même article
+      ou si la liquidation intervient pour les motifs prévus aux articles 6 bis, 19 et 20, le
+      montant de la pension ne peut, sous réserve des dispositions transitoires du V de
+      l'article 66 de la loi n° 2003-775 […], être inférieur au minimum garanti calculé dans
+      les conditions prévues aux a, b, c et d de l'article L. 17 »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000048031513, article: "16, les mêmes conditions", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - id: LEGIARTI000024468806
+    article: 52, IV
+    en_vigueur: 2011-08-13
+    citation: >-
+      « l'âge mentionné au premier alinéa de l'article 16, auquel s'annule le coefficient de
+      minoration […], est minoré […] 2017 9 trimestres 2018 7 trimestres 2019 5 trimestres
+      2020 3 trimestres 2021 1 trimestre Les assurés qui ont atteint, avant le 1er janvier
+      2017, l'âge de liquidation qui leur est applicable en vertu du I de l'article 6 […],
+      dans leur rédaction antérieure […], conservent le bénéfice des dispositions de
+      l'article 16 dans leur rédaction antérieure […] et des dispositions de l'article L. 17
+      […] dans leur rédaction antérieure à l'entrée en vigueur de la loi du 9 novembre
+      2010 »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000029135174, article: "52, IV, au mot près", en_vigueur: 2014-06-26, lu_le: 2026-12-27}
+  - id: LEGIARTI000048697797
+    article: code des pensions, L. 17
+    en_vigueur: 2023-12-28
+    citation: >-
+      « d) Lorsque la pension liquidée pour tout autre motif que celui visé au c rémunère
+      moins de quinze années de services effectifs, à un montant égal, par année de services
+      effectifs, au montant visé au a rapporté à la durée des services et bonifications
+      nécessaire pour obtenir le pourcentage maximum d'une pension civile et militaire de
+      retraite visée au premier alinéa de l'article 5 de la loi n° 2003-775 »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000024468791
+  bornes:
+    liquidation.date_effet: [2017-01-01, null]
+  contenu:
+    parametres:
+      bareme: null
+      bonifications: []
+      services_minimaux: null
+      sans_condition: false
+      sauvegarde:
+        avant: "2017-01-01"
+        age: {sedentaire: 40}
+      minoration:
+      - {annee: 2017, trimestres: 9}
+      - {annee: 2018, trimestres: 7}
+      - {annee: 2019, trimestres: 5}
+      - {annee: 2020, trimestres: 3}
+      - {annee: 2021, trimestres: 1}
+      duree_du_d: pension_civile
+    droit: >-
+      le minimum de l'État, au taux plein ou à l'âge d'annulation de la décote, minoré selon
+      l'année où l'âge d'ouverture est atteint, avec le d sous quinze ans, à la durée d'une
+      pension civile ; l'ancien, sans condition, à qui avait avant 2017 l'âge de l'ancien
+      article 6
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, minimum
+    garanti) et dans quatre notes du Conseil d'orientation des retraites sur les minima (27
+    juin 2006, 25 mai 2011, 22 janvier 2014 et 24 mai 2018) : aucun calcul de l'Opéra
+approximations:
+- version: [par_annee_de_services_effectifs, par_annuite_liquidable, premier_juillet_2008]
+  ecart: >-
+    le b ne borne pas ses 4 % au montant entier : vingt-quatre ans de services et quatre
+    enfants en donneraient 112 %, plus que vingt-cinq ans ; le modèle s'arrête au montant
+    entier. De 2004 à juillet 2008, le a de L. 17 est pris à l'indice de l'année du
+    tableau de transition (217 en 2004, 221 en 2008), et non à 227 : la loi le dit de
+    L. 17, l'article 16 y renvoie sans le redire. Avant 1976, le dépôt n'a pas de barème,
+    et ne sert aucun minimum. Les services se comptent année par année, en trimestres
+    entiers, et non en semestres au décompte final (article 14) : quatre trimestres à 80 %
+    n'en font que trois. Les dix ans de l'article 11, qui n'est qu'aux artistes, aux chefs
+    d'orchestre, aux directeurs et aux régisseurs de scène, sont prêtés à tous, comme l'âge
+    du ballet. La pension de l'article 11 bis est servie à tout âge, minimum compris avant
+    1995, quand le décret ne l'ouvre qu'à soixante-cinq ans, ou dès soixante ans et réduite ;
+    portée depuis 1995 au minimum contributif, elle ne l'est pas ici
+  effet: >-
+    huit ans de services jusqu'à soixante-cinq ans, à 20 % du salaire moyen, laissent
+    919,71 € en janvier 2002 ; le minimum contributif en donnerait 1 345,63
+- version: [minimum_garanti_de_l_etat]
+  ecart: >-
+    le tableau de transition de l'État (2008 à 2013) et l'année de bonifications de 2008
+    sont appliqués par le renvoi à L. 17 : le décret ne nomme le V de l'article 66 que dans
+    sa rédaction de 2011
+  effet: >-
+    au plus 3 % du minimum : la référence de 2008 est à l'indice 221, et non 227
+- version: [taux_plein_de_2017]
+  ecart: >-
+    la sauvegarde est lue à quarante ans, l'âge du ballet, que le modèle prête à tout agent
+    de l'Opéra : les chœurs, l'orchestre et les machinistes l'ont plus tard, à cinquante,
+    cinquante-cinq ou soixante ans. Le d prend la durée d'une pension civile dont le droit
+    s'ouvrirait le même jour, avant soixante ans celle de l'année où il s'ouvre : le texte ne
+    dit pas laquelle opposer à un droit ouvert à quarante ans. La pension d'invalidité
+    (« motifs prévus aux articles 6 bis, 19 et 20 ») n'est pas portée. L'écrêtement de L. 17
+    au total des pensions ne l'est pas non plus, son décret n'étant pas paru (fiche
+    `minimum_garanti`)
+  effet: non mesuré
+effet: >-
+  Jusqu'au 27 décembre 2026, le modèle ne servait aucun minimum à l'Opéra. L'agente née en
+  janvier 1950, peu payée dans le privé depuis ses vingt-deux ans, à l'Opéra de trente-cinq
+  à soixante-cinq ans à 40 % du salaire moyen, n'avait que 10 551,74 € en janvier 2015 ;
+  trente ans de services lui en donnent 95 % de 13 882,80 €, 13 188,66 €.
+textes_sans_effet:
+- id: LEGIARTI000029135150
+  article: décret n° 68-382, article 6
+  en_vigueur: 2014-06-26
+  motif: >-
+    l'âge d'ouverture du droit, que la fiche du régime porte ; la sauvegarde de l'article 52,
+    IV, lit celui de l'ancien article 6
+- id: LEGIARTI000019138614
+  article: décret n° 68-382, article 11
+  en_vigueur: 2008-07-05
+  motif: >-
+    l'article 11 des dix ans de services n'est plus : celui-ci dit la surcotisation des temps
+    partiels, que le modèle ne porte pas
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    LA PRATIQUE DE LA CAISSE DE L'OPÉRA N'EST PAS CONNUE. — Aucun calcul publié de son
+    minimum garanti ; à chercher : si elle suivait le tableau de transition de l'État de
+    2008 à 2013, et si elle arrêtait au montant entier les 4 % par annuité liquidable.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 68-382 du 5 avril 1968, articles 6, 11, 11 bis, 12, 13 ter, 14, 16 et 52,
+      toutes leurs rédactions depuis 1974 dans l'index LEGI du dépôt ; code des pensions,
+      article L. 17 ; loi n° 2003-775, article 66, V
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      Journal officiel du 30 avril 1968, décret n° 68-382, article 16, dans la couche de
+      texte du fac-similé
+    date: 2026-12-27
+historique:
+- >-
+  2026-12-27 — née de la surcote des cinq régimes spéciaux (action 193) : le modèle ne
+  servait aucun minimum à l'Opéra, dont le décret en donne un depuis 1968.
+reformes: []
+code:
+  moteur: >-
+    `regleDuMinimumGaranti` lit la version de cette fiche que choisit la date d'effet : le
+    barème de 1976, vingt-cinq ans pour le montant entier, jusqu'au 5 juillet 2008, celui de
+    l'année ensuite ; sans condition avant 2017 et à qui avait quarante ans avant cette
+    date ; sinon la durée, ou l'âge d'annulation de la décote minoré selon l'année où l'âge
+    d'ouverture est atteint, et le d, à la durée de `dureeDUnePensionCivile`.
+    `trimestresDuMinimumGaranti` compte les services effectifs, et les années d'enfants que
+    la version y ajoute.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumGaranti,
+    trimestresDuMinimumGaranti ; moteur/js/droit/ouvrir.js : dureeDUnePensionCivile ;
+    moteur/js/regimes.js : MinimumGaranti
+  parametres: >-
+    contenu.parametres de chaque version : bareme, bonifications, services_minimaux,
+    sans_condition, sauvegarde, minoration, duree_du_d
+  tests: [tests/test_minimum_garanti_des_theatres.py]

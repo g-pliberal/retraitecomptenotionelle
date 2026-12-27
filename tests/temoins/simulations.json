@@ -86894,8 +86894,8 @@
      "avantages_appliques": [
       {
        "code": "minimum_garanti",
-       "detail": "barème de l'article L. 17, sur la durée de services",
-       "libelle": "Minimum garanti de la fonction publique",
+       "detail": "barème du code des pensions (article L. 17) ou du régime, sur la durée de services",
+       "libelle": "Minimum garanti",
        "montant": 3671.422493264384
       }
      ],
@@ -143057,8 +143057,8 @@
      "avantages_appliques": [
       {
        "code": "minimum_garanti",
-       "detail": "barème de l'article L. 17, sur la durée de services",
-       "libelle": "Minimum garanti de la fonction publique",
+       "detail": "barème du code des pensions (article L. 17) ou du régime, sur la durée de services",
+       "libelle": "Minimum garanti",
        "montant": 6515.390239620204
       }
      ],

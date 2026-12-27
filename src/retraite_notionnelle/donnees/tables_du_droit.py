@@ -941,7 +941,8 @@ class FichesDatees:
             "cotisation_rco_agricole_2026", "decote_banque_de_france",
             "droits_apres_la_premiere_pension", "seconde_pension",
             "surcote_banque_de_france", "majoration_apres_age_crpcen",
-            "minimum_garanti_banque_de_france",
+            "minimum_garanti_banque_de_france", "minimum_garanti_comedie_francaise",
+            "minimum_garanti_opera_de_paris",
             "age_ouverture_banque_de_france_actifs",
             "age_legal_par_generation", "carriere_longue_sauvegarde_de_2023",
             "taux_plein_carriere_longue", "points_agricoles_au_revenu_cadastral",
@@ -1906,7 +1907,12 @@ class MinimumGaranti:
              if r.date_effet < DEBUT_REGLE_GENERALE_PUBLIC]
             + [r for r in revalorisations.generales
                if r.date_effet >= DEBUT_REGLE_GENERALE_PUBLIC])
-        self._bareme: dict[int, tuple[int, float, float, float, int, Fiabilite]] = {}
+        # L'indice majoré, la part à quinze ans, les points par trimestre jusqu'au
+        # seuil puis au-delà, le seuil, la fiabilité, les trimestres de
+        # bonification que le b compte au plus (``None``, tous, avant 2004), et ce
+        # que quinze ans donnent au moins, en part de l'indice 227.
+        self._bareme: dict[int, tuple[int, float, float, float, int, Fiabilite,
+                                      int | None, float | None]] = {}
         self._point: dict[int, tuple[float, Fiabilite]] = {}
         self._montants: dict[int, tuple[float, Fiabilite]] = {}
         dossier = racine / "reference" / "legislation"
@@ -1922,6 +1928,10 @@ class MinimumGaranti:
                         float(ligne["points_30_40"]),
                         int(ligne["trimestres_seuil"]),
                         Fiabilite.depuis_texte(ligne["fiabilite"]),
+                        (int(ligne["bonifications_trimestres"])
+                         if ligne["bonifications_trimestres"] else None),
+                        (float(ligne["plancher_15_ans"])
+                         if ligne["plancher_15_ans"] else None),
                     )
         for fichier, table in (("point_indice_fonction_publique.csv", self._point),
                                ("minimum_garanti_montants.csv", self._montants)):
@@ -2017,7 +2027,7 @@ class MinimumGaranti:
         bareme = self.bareme(annee_liquidation)
         if bareme is None:
             return None
-        indice, _, _, _, _, fiabilite_bareme = bareme
+        indice, _, _, _, _, fiabilite_bareme, _, _ = bareme
 
         if annee_liquidation <= self.ANNEE_GEL and annee_liquidation not in self._montants:
             point = self._point_indice(annee_liquidation)
@@ -2075,10 +2085,23 @@ class MinimumGaranti:
             applicable = candidate
         return self._bareme[applicable]
 
+    def _part(self, annee: int, annees: int) -> float:
+        """La part du montant plein que valent des années entières de services."""
+        indice, part, points_bas, points_haut, seuil, _, _, plancher = self.bareme(annee)
+        duree = annees * 4
+        if duree >= self.SEUIL_HAUT:
+            return 1.0
+        if duree == self.SEUIL_BAS and plancher is not None:
+            return max(part, plancher * self.INDICE_REFERENCE / indice)
+        return (part + (min(duree, seuil) - self.SEUIL_BAS) * points_bas
+                + max(0, duree - seuil) * points_haut)
+
     def montant(self, annee_liquidation: int, trimestres_services: int,
                 duree_maximum: int | None = None, mois: int = 1
                 ) -> tuple[float, Fiabilite] | None:
-        """Plancher opposable pour une durée de services donnée.
+        """Plancher opposable pour une durée de services donnée : le montant des
+        années entières, et la ligne droite entre deux, comme les tableaux du
+        Bulletin officiel du service des pensions de 2006 à 2012.
 
         **Sous quinze ans, deux règles, et le module n'en servait qu'une.** Le
         c de L. 17 donne un quinzième de 57,5 % par année de services ; depuis
@@ -2099,21 +2122,18 @@ class MinimumGaranti:
         reference = self.reference(annee_liquidation, mois)
         if bareme is None or reference is None:
             return None
-        _, part, points_bas, points_haut, seuil, _ = bareme
         duree = max(0, min(trimestres_services, self.SEUIL_HAUT))
         if duree <= 0:
             return None
         if duree < self.SEUIL_BAS and duree_maximum:
             taux = duree / duree_maximum
         elif duree < self.SEUIL_BAS:
-            taux = part * duree / self.SEUIL_BAS
-        elif duree >= self.SEUIL_HAUT:
-            taux = 1.0
-        elif duree < seuil:
-            taux = part + (duree - self.SEUIL_BAS) * points_bas
+            taux = self._part(annee_liquidation, 15) * duree / self.SEUIL_BAS
         else:
-            taux = (part + (seuil - self.SEUIL_BAS) * points_bas
-                    + (duree - seuil) * points_haut)
+            annees = int(duree // 4)
+            entieres = self._part(annee_liquidation, annees)
+            taux = entieres + (self._part(annee_liquidation, annees + 1)
+                               - entieres) * (duree / 4 - annees)
         return reference[0] * taux, reference[1]
 
 

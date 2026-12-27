@@ -191,60 +191,112 @@ const BAREMES_REGIMES_SPECIAUX = new Set(["regimes_speciaux", "regimes_speciaux_
  */
 export const MINORATION_AGE_MINIMUM_GARANTI = { 2011: 9, 2012: 7, 2013: 5, 2014: 3, 2015: 1 };
 
-/** La fiche du minimum garanti de la Banque de France (article 34 de son règlement). */
-export const FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE = "minimum_garanti_banque_de_france";
+/**
+ * Les régimes dont le règlement écrit le minimum garanti, et la fiche qui le
+ * porte : la Banque de France (article 34), la Comédie-Française (décret
+ * n° 68-960, article 14) et l'Opéra (décret n° 68-382, article 16). Les autres
+ * qui le déclarent suivent L. 17 du code des pensions : la fonction publique, et
+ * le personnel de la caisse des mines, que son statut y renvoie (article 40).
+ */
+export const FICHES_DU_MINIMUM_GARANTI = Object.freeze({
+  banque_de_france: "minimum_garanti_banque_de_france",
+  comedie_francaise: "minimum_garanti_comedie_francaise",
+  opera_de_paris: "minimum_garanti_opera_de_paris",
+});
+
+/** `bonifications` d'une fiche du minimum garanti : toutes, sans limite. */
+const TOUTES_LES_BONIFICATIONS = "toutes";
+
+/** `duree_du_d` d'une fiche du minimum garanti : non celle du régime, celle de l'État. */
+const DUREE_D_UNE_PENSION_CIVILE = "pension_civile";
+
+/** `services_minimaux.temps_partiel` : il compte pour toute sa durée. */
+const TEMPS_PARTIEL_ENTIER = "entier";
 
 /**
- * Ce que l'article 34 du règlement de la Banque de France dit du minimum
- * garanti de cet agent (fiche `minimum_garanti_banque_de_france`), dans la
- * version que choisit la date d'effet : `ancienDroit`, le minimum sans
- * condition et le c sous quinze ans, à la pension d'avant 2016 et à l'agent
- * qui avait l'âge de la sauvegarde avant sa date (décret n° 2012-701, article
- * 41, IV) ; sinon, `minoration`, les trimestres ôtés à l'âge d'annulation de
- * la décote selon l'année où l'âge d'ouverture est atteint (article 72, III) ;
- * et `bonifications`, les trimestres de bonification qu'il compte au plus en
- * sus des services effectifs, selon l'année de la pension (article 71, II).
+ * Ce que son texte dit du minimum garanti de cet assuré dans ce régime :
+ * `ancienDroit`, le minimum sans condition et le c sous quinze ans ; sinon
+ * `minoration`, les trimestres ôtés à l'âge d'annulation de la décote selon
+ * l'année où l'âge d'ouverture est atteint ; `bonifications`, les trimestres
+ * qu'il compte au plus en sus des services effectifs, `null` toutes ;
+ * `servicesMinimaux`, ceux sans lesquels il n'est pas servi, et si le temps
+ * partiel y compte entier, `null` sans minimum ; `anneeDuBareme`, celle dont les
+ * parts valent ; `dureeDuD`, celle à laquelle le d rapporte le montant plein,
+ * `null` celle du régime.
+ *
+ * Sous L. 17, l'ancien droit reste à qui atteignait l'âge d'ouverture avant 2011,
+ * et au parent de trois enfants qui garde l'ancien calcul (loi n° 2010-1330,
+ * article 45) ; les bonifications se lisent au barème de l'année. Ailleurs, à la
+ * fiche du régime (`FICHES_DU_MINIMUM_GARANTI`), dans la version de la date
+ * d'effet : `sans_condition`, ou la `sauvegarde` de qui avait son âge avant sa
+ * date (Banque de France, décret n° 2012-701, article 41, IV ; Comédie-Française,
+ * article 51, IV ; Opéra, article 52, IV).
  */
-export function regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverture) {
+export function regleDuMinimumGaranti(moteur, periode, carriere, ageOuverture, parent = null) {
+  const code = periode.regime;
   const effet = dateDEffet(carriere);
-  const version = moteur.fichesDatees.versionAuxDates(
-    FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE, { "liquidation.date_effet": effet });
+  const annee = Number(effet.slice(0, 4));
+  const anneeOuverture = carriere.moisDeLAnniversaire(ageOuverture).annee;
+  const fiche = FICHES_DU_MINIMUM_GARANTI[code];
+  if (fiche === undefined) {
+    return {
+      ancienDroit: carriere.annee_naissance + ageOuverture < 2011
+        || (parent !== null && parent.ancienCalcul),
+      minoration: MINORATION_AGE_MINIMUM_GARANTI[anneeOuverture] ?? 0,
+      bonifications: moteur.minimumGaranti.bonifications(annee),
+      servicesMinimaux: null, anneeDuBareme: annee, dureeDuD: null,
+    };
+  }
+  const version = moteur.fichesDatees.versionAuxDates(fiche, { "liquidation.date_effet": effet });
   if (version === null) {
-    throw new Error(`${FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE} : aucune version au ${effet}`);
+    throw new Error(`${fiche} : aucune version au ${effet}`);
   }
   const parametres = version.parametres;
-  const deLAnnee = (lignes, annee) => (
-    lignes.find((ligne) => ligne.annee === annee)?.trimestres ?? 0);
-  const bonifications = deLAnnee(parametres.bonifications, Number(effet.slice(0, 4)));
-  if (parametres.sans_condition) {
-    return { ancienDroit: true, minoration: 0, bonifications };
+  const deLAnnee = (lignes, cherchee) => (
+    lignes.find((ligne) => ligne.annee === cherchee)?.trimestres ?? 0);
+  const { sans_condition: sansCondition, sauvegarde } = parametres;
+  let ancienDroit = sansCondition;
+  if (!sansCondition && sauvegarde !== null) {
+    const classe = code === "banque_de_france" && carriere.emploiDeLaBanque === "active";
+    const atteint = carriere.moisDeLAnniversaire(sauvegarde.age[classe ? "active" : "sedentaire"]);
+    const [avant, mois] = sauvegarde.avant.split("-").map(Number);
+    ancienDroit = atteint.annee * 12 + atteint.mois < avant * 12 + mois;
   }
-  const sauvegarde = parametres.sauvegarde;
-  if (sauvegarde !== null) {
-    const age = sauvegarde.age[carriere.emploiDeLaBanque === "active" ? "active" : "sedentaire"];
-    const atteint = carriere.moisDeLAnniversaire(age);
-    const [annee, mois] = sauvegarde.avant.split("-").map(Number);
-    if (atteint.annee * 12 + atteint.mois < annee * 12 + mois) {
-      return { ancienDroit: true, minoration: 0, bonifications };
-    }
-  }
-  const anneeOuverture = carriere.moisDeLAnniversaire(ageOuverture).annee;
   return {
-    ancienDroit: false, minoration: deLAnnee(parametres.minoration, anneeOuverture),
-    bonifications,
+    ancienDroit,
+    minoration: ancienDroit ? 0 : deLAnnee(parametres.minoration, anneeOuverture),
+    bonifications: parametres.bonifications === TOUTES_LES_BONIFICATIONS ? null
+      : deLAnnee(parametres.bonifications, annee),
+    servicesMinimaux: parametres.services_minimaux ?? null,
+    anneeDuBareme: parametres.bareme ?? annee,
+    dureeDuD: parametres.duree_du_d === DUREE_D_UNE_PENSION_CIVILE
+      ? ouvrir.dureeDUnePensionCivile(moteur, periode, carriere, ageOuverture) : null,
   };
 }
 
 /**
- * Les trimestres que compte le minimum garanti des services effectifs. Celui de
- * la Banque de France y ajoute ses `bonifications`, au plus, pour « le décompte
- * des années de services mentionné au b » (règlement, article 71, II) : le c,
- * sous quinze ans, n'en compte aucune.
+ * Les trimestres que compte ce minimum garanti : les services effectifs, et les
+ * bonifications que sa règle y ajoute. Bornées, elles n'entrent qu'au « décompte des
+ * années de services mentionné au b » (loi n° 2003-775, article 66, V ; règlement de
+ * la Banque de France, article 71, II), que quinze ans de services effectifs ouvrent
+ * seuls (Conseil d'État, 28 février 2007, n° 288769) : le c n'en compte aucune.
  */
-function trimestresDuMinimumGaranti(durees, membres, bonifications) {
-  const effectifs = durees.servicesEffectifs(membres);
-  const bonifies = Math.min(durees.servicesLiquidables(membres), effectifs + bonifications);
-  return bonifies >= MinimumGaranti.SEUIL_BAS ? bonifies : effectifs;
+function trimestresDuMinimumGaranti(durees, membres, { bonifications, servicesMinimaux }) {
+  const effectifs = durees.auJour(membres) ? durees.servicesEffectifs(membres)
+    : durees.cumulPlafonne("services", membres, () => true);
+  if (servicesMinimaux !== null) {
+    const ouvrants = servicesMinimaux.temps_partiel === TEMPS_PARTIEL_ENTIER
+      ? durees.cumulPlafonne("assurance", membres, () => true) : effectifs;
+    if (ouvrants < servicesMinimaux.trimestres) {
+      return 0;
+    }
+  }
+  const ouvertes = durees.bonificationsDuMinimum(membres);
+  if (bonifications === null) {
+    return effectifs + ouvertes;
+  }
+  return effectifs < MinimumGaranti.SEUIL_BAS ? effectifs
+    : effectifs + Math.min(ouvertes, bonifications);
 }
 
 /**
@@ -1741,50 +1793,31 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // droits avant 2011 gardent le droit inconditionnel, et le c de L. 17
       // sous quinze ans ; les autres ont le d. Le parent de trois enfants qui
       // garde l'ancien calcul garde aussi l'ancien L. 17 ; l'âge qui compte
-      // pour les autres est celui d'avant son départ anticipé.
+      // pour les autres est celui d'avant son départ anticipé. La Banque de
+      // France et les deux théâtres ont leur règle et leurs dates
+      // (`regleDuMinimumGaranti`).
       const ageOuverturePeriode = ouvrir.ageOuverture(moteur, periode, carriere, true, false);
       const parent = ouvrir.departParentTroisEnfants(moteur, periode, carriere);
-      // La Banque de France a sa réforme à elle, en 2016
-      // (`regleDuMinimumBanqueDeFrance`).
-      const banque = code === "banque_de_france";
-      const regleBanque = banque
-        ? regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverturePeriode) : null;
-      const ancienDroit = banque ? regleBanque.ancienDroit
-        : carriere.annee_naissance + ageOuverturePeriode < 2011
-          || (parent !== null && parent.ancienCalcul);
-      // L'âge d'annulation de la décote qui ouvre le minimum est minoré à
-      // titre transitoire, selon l'année où l'âge d'ouverture est atteint
-      // (décret n° 2010-1744, article 3).
-      const fonctionPublique = moteur.catalogue.obtenir(code).famille === "fonction_publique";
-      const minoration = fonctionPublique
-        ? (MINORATION_AGE_MINIMUM_GARANTI[
-          carriere.moisDeLAnniversaire(ageOuverturePeriode).annee] ?? 0)
-        : (banque ? regleBanque.minoration : 0);
-      // Le minimum compte les SERVICES EFFECTIFS, sans les bonifications
-      // (L. 17), arrondis au décompte final ; avant 2004, le décompte de la
-      // pension.
+      const regle = regleDuMinimumGaranti(
+        moteur, periode, carriere, ageOuverturePeriode, parent);
       eligiblesGaranti.push({
         indice: indicePension,
-        trimestresServices: auJour
-          && durees.decompteDe(membres).parametres.minimum_garanti === "services_effectifs"
-          ? trimestresDuMinimumGaranti(durees, membres, banque ? regleBanque.bonifications : 0)
-          : (auJour ? numerateur : cumulPlafonne("services", membres)),
+        trimestresServices: trimestresDuMinimumGaranti(durees, membres, regle),
         // La pension liquidée pour invalidité a le minimum garanti sans
         // condition de taux plein, et le c de L. 17 sous quinze ans ; celle
         // du parent d'un enfant invalide, « pour les motifs prévus aux 2° à
         // 5° du I de l'article L. 24 », aussi (L. 17, depuis 2011).
         ouvert: pourInvalidite !== null
-          || ancienDroit
+          || regle.ancienDroit
           || (parent !== null && parent.motif === ouvrir.MOTIF_ENFANT_INVALIDE
             && ageLiquidation < ageOuverturePeriode - 1e-9)
           || trimestresDecote <= 0
           || trimestres + majorationsEmplois + ecartAuJour >= requis - 1e-9
-          || (minoration > 0 && ageAnnulation !== null
-            && ageLiquidation + 1e-9 >= ageAnnulation - minoration / 4),
-        // Le d et la minoration ne valent que pour la fonction publique et,
-        // depuis 2016, la Banque de France.
-        dureeMaximum: (fonctionPublique || banque) && !ancienDroit && pourInvalidite === null
-          ? proratisation : null,
+          || (regle.minoration > 0 && ageAnnulation !== null
+            && ageLiquidation + 1e-9 >= ageAnnulation - regle.minoration / 4),
+        dureeMaximum: regle.ancienDroit || pourInvalidite !== null ? null
+          : regle.dureeDuD ?? proratisation,
+        anneeDuBareme: regle.anneeDuBareme,
       });
     }
     if (periode.avantages_non_contributifs.includes("minimum_pension_sncf")) {

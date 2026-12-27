@@ -51,12 +51,6 @@ export const JOURS_PAR_MOIS = 30;
 export const JOURS_PAR_TRIMESTRE = 90;
 export const JOURS_PAR_AN = 360;
 
-/**
- * Ce que le minimum garanti compte (`contenu.parametres.minimum_garanti`) :
- * les services effectifs arrondis, ou le décompte de la pension.
- */
-export const MINIMA_DU_DECOMPTE = Object.freeze(["services_effectifs", "liquidation"]);
-
 /** La tolérance des jours, qu'un produit par une quotité laisse flottants. */
 const EPSILON_JOURS = 1e-6;
 
@@ -199,12 +193,12 @@ export class TrimestresAssimiles {
  * tous régimes, que la surcote ne lit plus, au régime et à la date que porte la
  * fiche `surcote_sans_bonifications` ; une majoration de la seule durée
  * que ce régime oppose à sa décote. En trimestres entiers, sauf la bonification
- * que son règlement n'arrondit qu'au décompte final. Voir `TrimestresEmploi` du
- * Python.
+ * que son règlement n'arrondit qu'au décompte final. `auMinimumGaranti` dit celle
+ * que le texte du minimum garanti nomme. Voir `TrimestresEmploi` du Python.
  */
 export class TrimestresEmploi {
   constructor({ regime, fiche, version, texte, services, duree, majoration,
-    auDelaDuMaximum, fiabilite }) {
+    auDelaDuMaximum, auMinimumGaranti, fiabilite }) {
     this.regime = regime;
     this.fiche = fiche;
     this.version = version;
@@ -213,6 +207,7 @@ export class TrimestresEmploi {
     this.duree = duree;
     this.majoration = majoration;
     this.auDelaDuMaximum = auDelaDuMaximum;
+    this.auMinimumGaranti = auMinimumGaranti;
     this.fiabilite = fiabilite;
   }
 }
@@ -541,6 +536,19 @@ export class Durees {
   bonificationsDesEmplois(membres) {
     return this.emplois.filter((e) => membres.includes(e.regime) && e.auDelaDuMaximum)
       .reduce((somme, e) => somme + e.services, 0);
+  }
+
+  /**
+   * Les bonifications que le minimum garanti de ces régimes peut ajouter aux
+   * services effectifs : celles des enfants, et celles des emplois que son texte
+   * nomme. L. 17 du code des pensions ne renvoyait qu'à L. 12, où le cinquième des
+   * policiers n'est pas.
+   */
+  bonificationsDuMinimum(membres) {
+    const enfants = membres.reduce(
+      (somme, membre) => somme + (this.horsAnnee.services.get(membre) ?? 0), 0);
+    return this.emplois.filter((e) => membres.includes(e.regime) && e.auMinimumGaranti)
+      .reduce((somme, e) => somme + e.services, enfants);
   }
 
   /**
@@ -1384,10 +1392,6 @@ export function decompteDesServices(moteur, carriere, anneeLiquidation,
   if (!(Number.isInteger(unite) && unite > 0 && seuil > 0 && seuil <= unite)) {
     throw new Error(`${fiche}.${version.id} : unité ${unite}, seuil ${seuil}`);
   }
-  if (!MINIMA_DU_DECOMPTE.includes(parametres.minimum_garanti)) {
-    throw new Error(`${fiche}.${version.id} : minimum garanti inconnu, `
-      + `${parametres.minimum_garanti}`);
-  }
   const reduits = parametres.services_reduits;
   if (reduits !== undefined && reduits !== null && !(
     Array.isArray(reduits.part) && reduits.part.length === 2
@@ -1670,7 +1674,8 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
     services: bonification ? trimestres : 0,
     duree: bonification ? trimestres : 0,
     majoration: bonification ? 0 : trimestres,
-    auDelaDuMaximum: Boolean(parametres.au_dela_du_maximum), fiabilite: fiabiliteLue,
+    auDelaDuMaximum: Boolean(parametres.au_dela_du_maximum),
+    auMinimumGaranti: Boolean(parametres.au_minimum_garanti), fiabilite: fiabiliteLue,
   });
 }
 

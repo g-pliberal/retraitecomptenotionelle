@@ -1836,7 +1836,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       }
       const plancher = moteur.minimumGaranti.montant(
         anneeLiquidation, eligible.trimestresServices, eligible.dureeMaximum,
-        carriere.moisLiquidation,
+        carriere.moisLiquidation, eligible.anneeDuBareme,
       );
       if (plancher === null) {
         continue;
@@ -1882,9 +1882,9 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       total += releveGaranti;
       avantages.push({
         code: "minimum_garanti",
-        libelle: "Minimum garanti de la fonction publique",
+        libelle: "Minimum garanti",
         montant: releveGaranti,
-        detail: "barème de l'article L. 17, sur la durée de services",
+        detail: "barème du code des pensions (article L. 17) ou du régime, sur la durée de services",
       });
     }
   }
