@@ -1,0 +1,256 @@
+schema_version: 1
+id: minimum_garanti_ratp
+intitule: >-
+  Le minimum garanti de la RATP (décret n° 2008-637, article 27, 1°) : le montant que l'article
+  L. 17 du code des pensions donne à vingt-cinq ans de services, entier à vingt-cinq annuités
+  liquidables, réduit de 4 % par année qui manque ; à toute pension jusqu'en 2016, et depuis à qui
+  avait avant 2017 l'âge de l'ancien article 6 ; aux autres, au taux plein ou à l'âge d'annulation
+  de la décote, minoré de neuf trimestres pour qui atteint l'âge d'ouverture en 2017 à un en 2021
+  (article 51-1, VII).
+domaine: minima
+regimes: [ratp]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  la date d'effet de la pension, qui choisit la rédaction de l'article 27 et le montant de L. 17
+- >-
+  les trimestres liquidés à la RATP, services, années d'enfants et années que l'emploi ajoute
+- >-
+  le mois où l'agent atteint l'âge que l'article 6 donnait à son emploi avant 2011, avancé d'un an par
+  enfant (article 9), qui lui garde l'ancien article 27
+- >-
+  l'année où il atteint l'âge d'ouverture de son droit, qui dit la minoration de l'âge d'annulation
+  de la décote
+ecrit:
+- >-
+  si le minimum garanti est ouvert ; et le montant que la pension ne peut pas ne pas atteindre
+dates_qui_decident:
+- liquidation.date_effet
+# Le moteur (moteur/js/droit/liquider.js, `regleDuMinimumGaranti`) lit dans la version de la date
+# d'effet : `annuites`, celles dont le montant est celui de L. 17 et au-dessous desquelles il est
+# réduit à proportion, sur les trimestres que la pension liquide ; `sans_condition` ; `sauvegarde`,
+# qui avait `avant` cette date l'âge que la rédaction du jour `ages_du` demandait à son emploi (fiche
+# `age_ouverture_sncf_ratp`), avancé pour ses enfants (fiche `depart_anticipe_parents_ratp`) ;
+# `minoration`, les trimestres ôtés à l'âge d'annulation de la décote, selon l'année où l'âge
+# d'ouverture est atteint ; `bareme`, l'année de `legislation/minimum_garanti.csv` dont les parts
+# valent, null celle de la pension.
+versions:
+- id: reglement_d_avant_2008
+  statut: lue
+  fiabilite: moyenne
+  textes:
+  - id: JORFARTI000017881442
+    article: "décret n° 2008-48 du 15 janvier 2008, article 1er, 14° : le règlement, article 32"
+    publie_le: 2008-01-16
+    lu_le: 2026-12-27
+    citation: >-
+      « Avant les mots : « Article 32 » est inséré le titre : « Minimum de pension ». Au début de
+      l'article 32, les mots : « est fixée à 2 % des émoluments de base par annuité liquidable. Elle »
+      sont supprimés. »
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    parametres:
+      annuites: 25
+      bareme: null
+      sans_condition: true
+      sauvegarde: null
+      minoration: []
+    droit: >-
+      L'ancien règlement, dans les statuts que la caisse publie (version du 23 juin 2011), que son site
+      ne laisse pas télécharger et dont un moteur de recherche rend l'article 32 : la pension « ne peut
+      toutefois être inférieure : […] 3° Pour une pension basée sur un minimum de 25 annuités
+      liquidables au chiffre retenu en pareil cas pour le calcul des pensions des fonctionnaires de
+      l'Etat ; 4° Dans le cas d'une pension basée sur moins de 25 annuités liquidables, au montant de la
+      pension calculée à raison de 4% du chiffre visé au paragraphe précédent par annuité liquidable ».
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche, sur le site de la caisse et au Conseil
+    d'orientation des retraites (documents 690, 1087 et 1089) : aucun calcul
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000019104849
+    article: 27, 1°
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+    citation: >-
+      « La pension ne peut être inférieure : 1° Au montant garanti dans les conditions prévues par
+      l'article L. 17 du code des pensions civiles et militaires de retraite pour une pension calculée
+      sur vingt-cinq annuités liquidables. Toutefois, dans le cas d'une pension calculée dans le présent
+      régime sur moins de vingt-cinq annuités liquidables, ce montant est réduit de 4 % par année
+      manquante »
+  nee_de: LEGIARTI000019104849
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2017-01-01]
+  contenu:
+    parametres:
+      annuites: 25
+      bareme: null
+      sans_condition: true
+      sauvegarde: null
+      minoration: []
+    droit: >-
+      à toute pension, sans condition de taux plein, que le décret n° 2011-292 ne demande qu'aux
+      pensions de 2017
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits
+- id: taux_plein_de_2017
+  statut: lue
+  textes:
+  - id: LEGIARTI000023732876
+    article: 27, 1°
+    en_vigueur: 2017-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « 1° Si le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 24, est
+      égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné
+      à l'article 23 ou si l'intéressé a atteint l'âge auquel s'annule le coefficient de minoration prévu
+      au I de l'article 24 ou si la liquidation intervient pour les motifs prévus au 1° de l'article 6 et
+      à l'article 7, au minimum garanti dans les conditions prévues par l'article L. 17 […] pour une
+      pension calculée sur vingt-cinq annuités liquidables. »
+  - id: LEGIARTI000023732876
+    article: "27, la règle de passage (décret n° 2011-292, article 13, III)"
+    en_vigueur: 2017-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « les agents qui ont atteint, avant cette date, l'âge de liquidation qui leur est applicable en
+      vertu des 2°, 3° et 4° de l'article 6 et de l'article 7-1 du décret du 30 juin 2008, dans leur
+      rédaction antérieure […], conservent le bénéfice des dispositions de l'article 27 […] dans leur
+      rédaction antérieure »
+  - id: LEGIARTI000019104811
+    article: 9, l'âge avancé pour les enfants
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+    citation: >-
+      « Les âges et durées de services ou d'assurance prévus aux 2° à 4° de l'article 6 et à l'article 7 sont
+      réduits d'une année au titre de chacun des enfants des assurés nés ou adoptés avant le 1er juillet
+      2008 »
+  - {id: LEGIARTI000023732861, article: "9, qui ne garde l'abaissement qu'à la carrière longue", en_vigueur: 2011-03-21, lu_le: 2026-12-27}
+  - id: LEGIARTI000023732424
+    article: 51-1, VII
+    en_vigueur: 2011-03-21
+    lu_le: 2026-12-27
+    citation: >-
+      « A titre transitoire, l'âge mentionné au 1° de l'article 27, auquel s'annule le coefficient de
+      minoration […], est minoré […] ANNÉE AU COURS DE LAQUELLE est atteint l'âge d'ouverture du droit à
+      une pension de retraite […] 2017 9 trimestres 2018 7 trimestres 2019 5 trimestres 2020 3 trimestres
+      2021 1 trimestre »
+  - {id: LEGIARTI000029137528, article: "51-1, VII, les mêmes trimestres", en_vigueur: 2014-06-26, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047910468, article: "27, 1°, les mêmes conditions", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047910453, article: "51-1, VII, les mêmes trimestres", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000050710683, article: "27, 1°, les mêmes conditions", en_vigueur: 2024-12-04, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047914257, article: "51-1, VII, les mêmes trimestres", en_vigueur: 2025-01-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000023732876
+  bornes:
+    liquidation.date_effet: [2017-01-01, null]
+  contenu:
+    parametres:
+      annuites: 25
+      bareme: null
+      sans_condition: false
+      sauvegarde: {ages_du: "2008-07-01", avant: "2017-01-01"}
+      minoration:
+      - {annee: 2017, trimestres: 9}
+      - {annee: 2018, trimestres: 7}
+      - {annee: 2019, trimestres: 5}
+      - {annee: 2020, trimestres: 3}
+      - {annee: 2021, trimestres: 1}
+    droit: >-
+      le même montant, au taux plein par la durée, ou à l'âge d'annulation de la décote, minoré selon
+      l'année où l'âge d'ouverture est atteint ; et au parent d'un enfant invalide, au 1° de l'article 6 ;
+      sans condition, comme avant, à qui avait avant 2017 l'âge de l'ancien article 6, avancé d'un an pour
+      chaque enfant né avant juillet 2008 qui a interrompu sa carrière
+    beneficiaire: >-
+      les parents de trois enfants, qui partent « par dérogation à l'article 6 » (article 51-1, I, 1°),
+      n'en ont pas le motif : il leur faut le taux plein
+  exemples: [cdc_2019_minimum_garanti_ratp]
+approximations:
+- version: [reglement_d_avant_2008, reforme_de_2008, taux_plein_de_2017]
+  ecart: >-
+    « 4 % par année manquante » est compté au trimestre, 1 % chacun : le texte ne dit rien de l'année
+    commencée, et la Cour des comptes dit le montant « proratisé ». Avant 1976, le dépôt n'a pas de
+    barème de L. 17, et ne sert aucun minimum.
+  effet: >-
+    trois trimestres sur cent au plus, 3 % du minimum
+- version: [taux_plein_de_2017]
+  ecart: >-
+    Des motifs du 1° de l'article 6 et de l'article 7, seul le parent d'un enfant invalide est servi :
+    le modèle ne porte ni la réforme de l'agent inapte, ni la maladie incurable, ni le départ de l'agent
+    handicapé à la RATP. L'âge de la carrière longue d'avant 2011 (article 7-1) ne garde pas l'ancien
+    article 27. L'écrêtement au total des pensions n'est pas porté, son décret n'étant pas paru (fiche
+    `minimum_garanti` ; Cour des comptes, même rapport, p. 34).
+  effet: non mesuré
+- version: [taux_plein_de_2017]
+  ecart: >-
+    Le parent d'un enfant invalide a le minimum à quelque âge qu'il parte. L'article 27 le donne à la
+    liquidation « pour les motifs prévus au 1° de l'article 6 », sans dire s'ils valent encore à qui a l'âge
+    ordinaire. L'article L. 17 parle de même du fonctionnaire, à qui le modèle ne le sert qu'avant cet âge.
+  effet: le minimum de ce seul parent, parti après l'âge ordinaire et sans le taux plein
+- version: [taux_plein_de_2017]
+  ecart: >-
+    L'âge que les enfants avancent, à l'ancien article 9, est celui de la fiche `depart_anticipe_parents_ratp`,
+    avec ses écarts : l'interruption n'est supposée qu'aux femmes, et l'enfant né après le départ de la RATP
+    compte.
+  effet: >-
+    pour une mère partie à trente pour cent du salaire moyen, le double de sa pension, ou rien
+effet: >-
+  Jusqu'au 27 décembre 2026, le modèle ne servait aucun minimum à la RATP.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    Le règlement des retraites de la RATP d'avant juillet 2008, article 32, au mot près : les statuts de la
+    caisse, version du 23 juin 2011, que son site refuse.
+  - >-
+    Ce que la caisse retire pour une année commencée.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2008-637 du 30 juin 2008, articles 6, 7-1, 9, 27 et 51-1, toutes leurs rédactions dans l'index
+      LEGI du dépôt
+    date: 2026-12-27
+  - type: jorf
+    reference: décret n° 2008-48 du 15 janvier 2008, article 1er, 14°
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Cour des comptes, « Les régimes spéciaux de retraite de la RATP, de la SNCF et des industries
+      électriques et gazières », juillet 2019, p. 33-34 et tableau n° 5 : les montants au 1er octobre 2017,
+      et les plafonds de ressources non appliqués, faute de décret
+    date: 2026-12-27
+    url: https://www.ccomptes.fr/system/files/2019-07/20190716-rapport-regimes-speciaux-retraite.pdf
+  - type: autre
+    reference: >-
+      CRP RATP, statuts et ancien règlement des retraites, version du 23 juin 2011, article 32, rendu par un
+      moteur de recherche, le site répondant 403 à la lecture directe
+    date: 2026-12-27
+    url: https://www.crpratp.fr/c/document_library/get_file?uuid=813fc966-c843-476d-b429-e68343a958b0&groupId=13821
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, février 2009, document 1087, tableau du montant garanti : à la CRP
+      RATP, « Idem FP + règles spécifiques au régime »
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1087.pdf
+historique:
+- >-
+  2026-12-27 — née des années ajoutées aux agents de la RATP (action 193) : le modèle ne servait aucun
+  minimum à la RATP, dont le règlement en donne un depuis l'origine de l'index.
+reformes: []
+code:
+  moteur: >-
+    `regleDuMinimumGaranti` lit la version de cette fiche que choisit la date d'effet ; la sauvegarde se lit
+    par `sncf_ratp.avaitSonAge`, dans les fiches `age_ouverture_sncf_ratp` et `depart_anticipe_parents_ratp`,
+    le parent d'un enfant invalide par `sncf_ratp.parentDUnEnfantInvalide`.
+    `MinimumGaranti.montantDAnnuites` rend le montant de vingt-cinq ans, réduit à proportion.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumGaranti ;
+    moteur/js/droit/completer.js : completerAvecLeMinimum ; moteur/js/droit/sncf_ratp.js : avaitSonAge, parentDUnEnfantInvalide ;
+    moteur/js/regimes.js : MinimumGaranti
+  parametres: >-
+    contenu.parametres de chaque version : annuites, bareme, sans_condition, sauvegarde, minoration
+  tests: [tests/test_minimum_garanti_ratp.py]

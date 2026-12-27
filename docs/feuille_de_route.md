@@ -8485,8 +8485,8 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 clercs, rouverts le 28 décembre ; artisans d'avant juin 2009 (décote,
 réversion), d'avant 1973 (appel) ; plafond du minimum contributif (première
 note) ; caisse des mines (deuxième) ; minimum garanti (troisième) ; clercs,
-enfants des marins et de l'Opéra (quatrième) ; RATP, minimum de pension ;
-SNCF, services avant dix-huit ans (cinquième) ; carrière longue (septième) ;
+enfants des marins et de l'Opéra (quatrième) ; année d'un changement
+d'emploi, réforme SNCF et RATP (cinquième) ; carrière longue (septième) ;
 enfants SNCF et RATP, revalorisation en double, exploitants (huitième) ;
 IEG : garantie, chômage, foyer ; invalidité des régimes spéciaux (dernière) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
@@ -8497,7 +8497,7 @@ de la CNRACL ; listes de la Cnav. Notes :
 `193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,
 `193/2026-12-27-le-plafond-de-la-pension-majoree.md`,
-`193/2026-12-27-les-annees-ajoutees-a-la-sncf-et-a-la-ratp.md`,
+`193/2026-12-27-le-minimum-de-la-ratp-et-les-agents-entres-avant-dix-huit-ans.md`,
 `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,
 `193/2026-12-27-la-surcote-des-parents.md`,
 `193/2026-12-27-le-jour-ou-la-majoration-pour-enfants-commence.md`,

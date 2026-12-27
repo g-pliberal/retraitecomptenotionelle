@@ -199,14 +199,16 @@ export const MINORATION_AGE_MINIMUM_GARANTI = { 2011: 9, 2012: 7, 2013: 5, 2014:
 /**
  * Les régimes dont le règlement écrit le minimum garanti, et la fiche qui le
  * porte : la Banque de France (article 34), la Comédie-Française (décret
- * n° 68-960, article 14) et l'Opéra (décret n° 68-382, article 16). Les autres
- * qui le déclarent suivent L. 17 du code des pensions : la fonction publique, et
- * le personnel de la caisse des mines, que son statut y renvoie (article 40).
+ * n° 68-960, article 14), l'Opéra (décret n° 68-382, article 16) et la RATP
+ * (décret n° 2008-637, article 27). Les autres qui le déclarent suivent L. 17 du
+ * code des pensions : la fonction publique, et le personnel de la caisse des
+ * mines, que son statut y renvoie (article 40).
  */
 export const FICHES_DU_MINIMUM_GARANTI = Object.freeze({
   banque_de_france: "minimum_garanti_banque_de_france",
   comedie_francaise: "minimum_garanti_comedie_francaise",
   opera_de_paris: "minimum_garanti_opera_de_paris",
+  ratp: "minimum_garanti_ratp",
 });
 
 /** `bonifications` d'une fiche du minimum garanti : toutes, sans limite. */
@@ -227,7 +229,8 @@ const TEMPS_PARTIEL_ENTIER = "entier";
  * `servicesMinimaux`, ceux sans lesquels il n'est pas servi, et si le temps
  * partiel y compte entier, `null` sans minimum ; `anneeDuBareme`, celle dont les
  * parts valent ; `dureeDuD`, celle à laquelle le d rapporte le montant plein,
- * `null` celle du régime.
+ * `null` celle du régime ; `annuites`, celles dont la pension a le montant, réduit
+ * à proportion en dessous (RATP), `null` sous le barème de L. 17.
  *
  * Sous L. 17, l'ancien droit reste à qui atteignait l'âge d'ouverture avant 2011,
  * et au parent de trois enfants qui garde l'ancien calcul (loi n° 2010-1330,
@@ -235,7 +238,7 @@ const TEMPS_PARTIEL_ENTIER = "entier";
  * fiche du régime (`FICHES_DU_MINIMUM_GARANTI`), dans la version de la date
  * d'effet : `sans_condition`, ou la `sauvegarde` de qui avait son âge avant sa
  * date (Banque de France, décret n° 2012-701, article 41, IV ; Comédie-Française,
- * article 51, IV ; Opéra, article 52, IV).
+ * article 51, IV ; Opéra, article 52, IV ; RATP, décret n° 2011-292, article 13, III).
  */
 export function regleDuMinimumGaranti(moteur, periode, carriere, ageOuverture, parent = null) {
   const code = periode.regime;
@@ -249,7 +252,7 @@ export function regleDuMinimumGaranti(moteur, periode, carriere, ageOuverture, p
         || (parent !== null && parent.ancienCalcul),
       minoration: MINORATION_AGE_MINIMUM_GARANTI[anneeOuverture] ?? 0,
       bonifications: moteur.minimumGaranti.bonifications(annee),
-      servicesMinimaux: null, anneeDuBareme: annee, dureeDuD: null,
+      servicesMinimaux: null, anneeDuBareme: annee, dureeDuD: null, annuites: null,
     };
   }
   const version = moteur.fichesDatees.versionAuxDates(fiche, { "liquidation.date_effet": effet });
@@ -261,7 +264,9 @@ export function regleDuMinimumGaranti(moteur, periode, carriere, ageOuverture, p
     lignes.find((ligne) => ligne.annee === cherchee)?.trimestres ?? 0);
   const { sans_condition: sansCondition, sauvegarde } = parametres;
   let ancienDroit = sansCondition;
-  if (!sansCondition && sauvegarde !== null) {
+  if (!sansCondition && sauvegarde?.ages_du) {
+    ancienDroit = sncfRatp.avaitSonAge(moteur, periode, carriere, sauvegarde);
+  } else if (!sansCondition && sauvegarde !== null) {
     const classe = code === "banque_de_france" && carriere.emploiDeLaBanque === "active";
     const atteint = carriere.moisDeLAnniversaire(sauvegarde.age[classe ? "active" : "sedentaire"]);
     const [avant, mois] = sauvegarde.avant.split("-").map(Number);
@@ -271,11 +276,12 @@ export function regleDuMinimumGaranti(moteur, periode, carriere, ageOuverture, p
     ancienDroit,
     minoration: ancienDroit ? 0 : deLAnnee(parametres.minoration, anneeOuverture),
     bonifications: parametres.bonifications === TOUTES_LES_BONIFICATIONS ? null
-      : deLAnnee(parametres.bonifications, annee),
+      : deLAnnee(parametres.bonifications ?? [], annee),
     servicesMinimaux: parametres.services_minimaux ?? null,
     anneeDuBareme: parametres.bareme ?? annee,
     dureeDuD: parametres.duree_du_d === DUREE_D_UNE_PENSION_CIVILE
       ? ouvrir.dureeDUnePensionCivile(moteur, periode, carriere, ageOuverture) : null,
+    annuites: parametres.annuites ?? null,
   };
 }
 
@@ -1851,7 +1857,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         moteur, periode, carriere, ageOuverturePeriode, parent);
       eligiblesGaranti.push({
         indice: indicePension,
-        trimestresServices: trimestresDuMinimumGaranti(durees, membres, regle),
+        // À la RATP, les « annuités liquidables » de la pension, à la place du barème.
+        annuites: regle.annuites,
+        trimestresServices: regle.annuites === null
+          ? trimestresDuMinimumGaranti(durees, membres, regle) : trimestresRegime,
         // La pension liquidée pour invalidité a le minimum garanti sans
         // condition de taux plein, et le c de L. 17 sous quinze ans, aux deux
         // théâtres aussi ; celle du parent d'un enfant invalide, « pour les
@@ -1861,6 +1870,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           || regle.ancienDroit
           || (parent !== null && parent.motif === ouvrir.MOTIF_ENFANT_INVALIDE
             && ageLiquidation < ageOuverturePeriode - 1e-9)
+          || (code === "ratp"
+            && sncfRatp.parentDUnEnfantInvalide(moteur, periode, carriere))
           || (trimestresDecote <= 0 && !dispenseDuHandicap)
           || trimestres + majorationsEmplois + ecartAuJour >= requis - 1e-9
           || (regle.minoration > 0 && ageAnnulation !== null

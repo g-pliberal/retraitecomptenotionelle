@@ -1940,6 +1940,16 @@ exemples:
       droit à soixante-trois ans, le 1er août 2029.
     carriere: {naissance: "1966-08-01", sexe: H, affiliation: agent_ratp_sedentaire, liquidation: "2029-08", debut: "1990-05"}
     attendu: {date_age_legal: "2029-08"}
+  - id: cdc_2019_minimum_garanti_ratp
+    source: {editeur: "Cour des comptes", reference: "Les régimes spéciaux de retraite de la RATP, de la SNCF et des industries électriques et gazières, juillet 2019, tableau n° 5, p. 34", verifie_le: "2026-12-27"}
+    enonce: >-
+      Le minimum garanti de la RATP au 1er octobre 2017 : « Maximum pour 25 ans de service
+      (963,04 €) et proratisé en deçà ». La carrière construite : un agent sédentaire,
+      vingt-cinq ans à la RATP à 30 % du salaire moyen, assez peu pour que le minimum
+      s'applique, parti ce jour-là à soixante-deux ans, l'âge que l'ancien article 6
+      demandait à son emploi atteint avant 2017.
+    carriere: {naissance: "1955-10-01", sexe: H, affiliation: agent_ratp_sedentaire, liquidation: "2017-10", debut: "1992-10", niveau_salaire: 0.3}
+    attendu: {trimestres_valides: 100, pensions_annuelles_des_regimes: {ratp: 11556.48}}
 
   # ---- CRPCEN (clercs et employés de notaires) ---------------------------
   # La page « La décote » de la CRPCEN, mise à jour le 16 janvier 2026, lue

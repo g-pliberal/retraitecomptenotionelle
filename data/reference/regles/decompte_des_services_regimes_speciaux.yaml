@@ -7,9 +7,9 @@ intitule: >-
   se néglige (SNCF, décret n° 2008-639, article 12 ; RATP, décret n° 2008-637, article
   23 ; IEG, annexe 3 du statut national, article 9 ; CRPCEN, décret n° 90-1215, article
   85 ; Opéra, décret n° 68-382, article 14 ; Comédie-Française, décret n° 68-960, article
-  12 ; Banque de France, décret n° 2007-262, annexe, article 31). Aux deux théâtres, avant
-  juillet 2008, la fraction de semestre d'au moins trois mois en faisait six. Le temps
-  partiel ne compte aux services que pour sa fraction, sauf à la CRPCEN. La durée
+  12 ; Banque de France, décret n° 2007-262, annexe, article 31). Aux deux théâtres et à la
+  RATP, avant juillet 2008, la fraction de semestre d'au moins trois mois en faisait six.
+  Le temps partiel ne compte aux services que pour sa fraction, sauf à la CRPCEN. La durée
   d'assurance que la décote et la surcote lisent « totalise la durée des services », sans
   arrondi écrit ; les trimestres qui manquent à la décote s'arrondissent à l'entier
   supérieur, ceux de la surcote sont des « trimestres entiers ».
@@ -53,11 +53,13 @@ versions:
 - id: avant_les_decrets_des_theatres
   statut: supposee
   hypothese: >-
-    les règlements d'avant la réforme (SNCF et RATP d'entreprise, annexe 3 des IEG de
-    1946, décrets de la CRPCEN d'avant 2008) totalisent les services en annuités sans
-    écrire d'arrondi, ou ne sont pas dans l'index LEGI, et ceux des deux théâtres d'avant
-    1968 ne sont pas lus ; on ne leur prête aucun décompte au jour, et le modèle garde son
-    décompte année par année, en trimestres entiers
+    à la RATP, la règle que son règlement portait encore en 2008, prêtée à toutes les
+    pensions d'avant, faute d'en avoir lu les rédactions successives. Les autres règlements
+    d'avant la réforme (SNCF d'entreprise, annexe 3 des IEG de 1946, décrets de la CRPCEN
+    d'avant 2008) totalisent les services en annuités sans écrire d'arrondi, ou ne sont pas
+    dans l'index LEGI, et ceux des deux théâtres d'avant 1968 ne sont pas lus ; on ne leur
+    prête aucun décompte au jour, et le modèle garde son décompte année par année, en
+    trimestres entiers
   fiabilite: faible
   textes_cherches: >-
     Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements de retraite
@@ -65,13 +67,25 @@ versions:
     statut des IEG de 1946 (LEGIARTI000006632496) totalise les services en années sans
     arrondi écrit, et les décrets de la CRPCEN d'avant 2008 n'y ont pas de rédaction qui
     décompte au jour. Ceux des deux théâtres en ont une, lue le 27 décembre : les versions
-    suivantes, où les autres régimes restent sous cette hypothèse jusqu'à leur réforme.
+    suivantes, où les autres régimes restent sous cette hypothèse jusqu'à leur réforme. Le
+    règlement de la RATP, lui, se retrouve le 27 décembre par un moteur de recherche, dans les
+    statuts de sa caisse (version du 23 juin 2011, article 30, II).
   bornes:
     liquidation.date_effet: [null, 1968-05-01]
   contenu:
-    droit: aucun décompte lu
+    droit: >-
+      à la RATP, la fraction de semestre d'au moins trois mois fait six mois, la plus courte
+      se néglige (règlement d'avant juillet 2008, article 30, II), et le temps partiel compte
+      à sa fraction ; pour les autres régimes, aucun décompte lu
     parametres:
-      existe: false
+      existe: true
+      regimes: [ratp]
+      services_a_quotite: [ratp]
+      unite_jours: 180
+      seuil_jours: 90
+      duree_au_jour: true
+      decote_ecartee_au_maximum: false
+      fiabilite: moyenne
   exemples: aucun trouvé
   exemples_cherches: >-
     le 21 novembre 2026, les exemples publiés que tests/temoins/exemples_officiels.yaml
@@ -111,11 +125,11 @@ versions:
       six mois au décompte final, la plus courte se néglige ; aucun texte lu n'y réduit le
       temps partiel, qui compte en entier. Aucune décote : la durée d'assurance ne sert qu'à
       l'annonce, au jour comme depuis 2008. Les autres régimes spéciaux n'ont pas de
-      décompte lu à ces dates.
+      décompte lu à ces dates, sauf la RATP, qui garde la règle de la version précédente.
     parametres:
       existe: true
-      regimes: [opera_de_paris, comedie_francaise]
-      services_a_quotite: []
+      regimes: [opera_de_paris, comedie_francaise, ratp]
+      services_a_quotite: [ratp]
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: true
@@ -148,8 +162,8 @@ versions:
       et tout le temps partiel de la carrière.
     parametres:
       existe: true
-      regimes: [opera_de_paris, comedie_francaise]
-      services_a_quotite: [comedie_francaise]
+      regimes: [opera_de_paris, comedie_francaise, ratp]
+      services_a_quotite: [comedie_francaise, ratp]
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: true
@@ -182,8 +196,8 @@ versions:
       ter, II), sans mesure transitoire au décret n° 95-982 qui l'écrit
     parametres:
       existe: true
-      regimes: [opera_de_paris, comedie_francaise]
-      services_a_quotite: [opera_de_paris, comedie_francaise]
+      regimes: [opera_de_paris, comedie_francaise, ratp]
+      services_a_quotite: [opera_de_paris, comedie_francaise, ratp]
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: true
@@ -207,17 +221,18 @@ versions:
       (décret n° 2007-262, article 1er) ; « La fraction de trimestre égale ou
       supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de
       trimestre inférieure à quarante-cinq jours est négligée » (annexe, article 31,
-      II). Les autres régimes spéciaux ne sont pas encore réformés : les deux théâtres
-      comptent au semestre jusqu'au 1er juillet 2008 (versions précédentes).
+      II). Les autres régimes spéciaux ne sont pas encore réformés : les deux théâtres et la
+      RATP comptent au semestre jusqu'au 1er juillet 2008 (versions précédentes).
     parametres:
       existe: true
-      regimes: [banque_de_france, opera_de_paris, comedie_francaise]
-      services_a_quotite: [banque_de_france, opera_de_paris, comedie_francaise]
+      regimes: [banque_de_france, opera_de_paris, comedie_francaise, ratp]
+      services_a_quotite: [banque_de_france, opera_de_paris, comedie_francaise, ratp]
       unite_jours: 90
       seuil_jours: 45
       par_regime:
         opera_de_paris: {unite_jours: 180, seuil_jours: 90}
         comedie_francaise: {unite_jours: 180, seuil_jours: 90}
+        ratp: {unite_jours: 180, seuil_jours: 90}
       duree_au_jour: true
       decote_ecartee_au_maximum: false
       fiabilite: haute
@@ -298,6 +313,15 @@ textes_sans_effet:
     gestion par la Caisse des dépôts ; il ne touche pas au décompte des services, que
     l'article 31 de l'annexe porte
 approximations:
+- version: [avant_les_decrets_des_theatres, theatres_au_semestre, temps_partiel_a_la_comedie_francaise,
+    temps_partiel_a_l_opera, reglement_banque_de_france_de_2007]
+  ecart: >-
+    De la RATP d'avant juillet 2008, le modèle ne connaît que la dernière rédaction de l'ancien
+    règlement, rendue par un moteur de recherche : l'arrondi au semestre (article 30, II) est prêté
+    à toutes les pensions d'avant. Le temps partiel à sa fraction se déduit de ce que l'agent peut
+    racheter ses « périodes de temps partiel non travaillées antérieures au 1er juillet 2008 »
+    (décret n° 2008-637, article 51, IV ; arrêté du 16 mars 2009) : elles ne comptaient donc pas.
+  effet: non mesuré, faute de connaître les rédactions d'avant
 - version: [theatres_au_semestre]
   ecart: >-
     L'article 12 d'origine de la Comédie-Française (Journal officiel du 7 novembre 1968) n'est
@@ -371,8 +395,8 @@ sources:
   prochaine_relecture: 2027-05-21
   a_relire:
   - >-
-    Lire les règlements d'avant 2008 de la SNCF et de la RATP, absents de l'index LEGI,
-    et la pratique des caisses sur l'arrondi des annuités d'avant la réforme.
+    Lire le règlement d'avant 2008 de la SNCF, absent de l'index LEGI, celui de la RATP au mot
+    près, et la pratique des caisses sur l'arrondi des annuités d'avant la réforme.
   - >-
     Lire l'article 12 d'origine du décret n° 68-960 (Journal officiel du 7 novembre 1968) ;
     chercher comment les caisses des deux théâtres comptaient le temps partiel avant 1993 et
@@ -407,6 +431,19 @@ sources:
       Journal officiel du 30 avril 1968, décret n° 68-382, article 14, dans la couche de texte
       du fac-similé
     date: 2026-12-27
+  - type: jorf
+    reference: >-
+      décret n° 2008-48 du 15 janvier 2008 (RATP), article 1er, 11° et 12° (JORFARTI000017881442) :
+      le jour et le trimestre y remplacent l'ancien décompte au 1er juillet 2008 ; arrêté du 16 mars
+      2009 (JORFTEXT000020671777) : le rachat du temps partiel d'avant
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CRP RATP, statuts et ancien règlement des retraites, version du 23 juin 2011, article 30, II,
+      rendu par un moteur de recherche, le site répondant 403 à la lecture directe : la fraction de
+      semestre d'au moins trois mois compte pour six mois, la plus courte se néglige
+    date: 2026-12-27
+    url: https://www.crpratp.fr/c/document_library/get_file?uuid=813fc966-c843-476d-b429-e68343a958b0&groupId=13821
 code:
   javascript: >-
     moteur/js/droit/compter.js : compter, decompteDesServices, ecartDesAnneesAuJour,
@@ -418,7 +455,8 @@ code:
     duree_au_jour, decote_ecartee_au_maximum, fiabilite
   tests: [tests/test_duree_des_regimes_speciaux.py, tests/test_cumul_activites.py,
     tests/test_temps_partiel_regimes_speciaux.py,
-    tests/test_services_des_theatres_et_des_mines.py]
+    tests/test_services_des_theatres_et_des_mines.py,
+    tests/test_services_ratp_avant_2008.py]
   moteur: >-
     Durees en porte le décompte (decompteSpecial, jours, ecartAuJourSpecial) ; le
     paquet du site porte ses versions.
@@ -451,6 +489,10 @@ historique:
   l'Opéra en octobre 1965 et parti en octobre 1995, à mi-temps de 1980 à 1989, l'agent né
   en 1940 a 100 trimestres, et non 120 ; entré et parti en août, à temps plein, 120, et non
   119.
+- >-
+  2026-12-27 — la RATP compte de même avant juillet 2008, les années que l'emploi ajoute avec
+  les autres. Entré en septembre 1974 et parti en mars 2007, l'agent sédentaire né en 1946 a
+  130 trimestres, et non 129 ; à mi-temps pendant dix ans sur trente, 100, et non 120.
 reformes:
 - banque_de_france_2007
 - regimes_speciaux_2008
@@ -458,5 +500,5 @@ effet: >-
   Les agents dont l'année d'entrée et celle du départ sont entamées : un trimestre
   liquidable de plus, et un trimestre de décote de moins ou de surcote de plus, quand
   les deux fractions additionnées atteignent quarante-cinq jours ; +0,8 % à +2,1 % de
-  pension dans les exemples du test. Aux deux théâtres, avant juillet 2008, jusqu'à deux
-  trimestres de plus à temps plein, et le temps partiel à sa fraction.
+  pension dans les exemples du test. Aux deux théâtres et à la RATP, avant juillet 2008,
+  jusqu'à deux trimestres de plus à temps plein, et le temps partiel à sa fraction.

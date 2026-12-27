@@ -35,7 +35,7 @@ inventaire:
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
 caisse:
-  relue: {le: 2026-12-27, regle: "fe49f46abed4"}
+  relue: {le: 2026-12-27, regle: "608b1cbb0ef1"}
   ident: ratp
   rang: 255
   famille: special
@@ -69,7 +69,7 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       50 ans au tableau B, 55 au tableau A, 60 dans les services sédentaires
       (fiche `age_ouverture_sncf_ratp`).
@@ -96,7 +96,7 @@ liquidation:
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
-    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, minimum_garanti]
     textes:
       duree_requise_par_generation: {id: LEGIARTI000019104835, depuis: "2008-07-01"}
       bareme_decote: {id: LEGIARTI000019104847, depuis: "2008-07-01"}
@@ -148,7 +148,7 @@ liquidation:
     surcote_seuil_minimal: 160
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
-    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       LE RELÈVEMENT DE 2017 EST ÉTALÉ PAR GÉNÉRATION, quatre mois par
       année de naissance : l'article 51-1 II du décret n° 2008-637
@@ -209,7 +209,7 @@ liquidation:
     # d'ouverture des droits » d'avant, soixante-deux ans (décret n° 2008-637, article 51-1, IX ; fiche
     # `age_surcote_sncf_ratp`)
     age_surcote_droit_ouvert_avant: {jour: 2025-01-01, age: 62}
-    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, surcote_parentale]
+    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, surcote_parentale, minimum_garanti]
     notes: >-
       LE RELÈVEMENT DE LA LOI DU 14 AVRIL 2023 EST ÉTALÉ PAR GÉNÉRATION,
       trois mois par année de naissance, aux pensions prenant effet à

@@ -531,13 +531,14 @@ export class Durees {
 
   /**
    * Les trimestres que les emplois classés ajoutent aux services liquidés de
-   * ces régimes, sous le pourcentage maximum. La fraction de trimestre que leur
-   * règlement garde jusqu'au décompte final s'y arrondit avec les services.
+   * ces régimes, sous le pourcentage maximum. Le décompte final arrondit les uns
+   * et les autres ensemble, au trimestre ou au semestre, avec la fraction de
+   * trimestre que leur règlement garde jusque-là.
    */
   servicesDesEmplois(membres) {
     const trimestres = this.emplois.filter((e) => membres.includes(e.regime))
       .reduce((somme, e) => somme + e.services, 0);
-    if (Number.isInteger(trimestres) || !this.auJour(membres)) {
+    if (trimestres === 0 || !this.auJour(membres)) {
       return trimestres;
     }
     return arrondirLesServices(

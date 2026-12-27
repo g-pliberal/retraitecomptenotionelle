@@ -15,7 +15,7 @@
  */
 
 import * as chrono from "./chronologie.js";
-import { preparer } from "./droit/preparer.js";
+import { affilierALAge, preparer } from "./droit/preparer.js";
 import { AgesAnnulationDecote, FichesDatees } from "./regimes.js";
 import { ANNEE_AVPF_DES_HOMMES, DEPARTEMENTS_D_OUTRE_MER } from "./macro.js";
 import {
@@ -2860,15 +2860,18 @@ export class Carriere {
    * le moteur d'aujourd'hui les liquide. La naissance donne l'année, le mois, le
    * jour s'il est déclaré et le sexe ; le départ, l'âge déclaré ; les filiations, le nombre des enfants ;
    * les périodes, les années — d'un relevé ligne à ligne, d'un parcours métier
-   * par métier. Voir `carriere.py`.
+   * par métier, l'emploi que son régime n'affilie qu'à un âge coupé à cet âge
+   * (`affilierALAge`). Voir `carriere.py`.
    */
-  static depuisChronologie(chronologie, macro, personne = chrono.ASSURE,
+  static depuisChronologie(declaree, macro, personne = chrono.ASSURE,
     identifiant = "assuré") {
-    const naissance = chrono.naissance(chronologie, personne);
+    const naissance = chrono.naissance(declaree, personne);
     if (naissance === null) {
       throw new Error(`${identifiant} : la chronologie ne date pas la naissance `
         + `de ${personne}`);
     }
+    const chronologie = affilierALAge(declaree, personne, macro.paquet,
+      fichesDuPaquet(macro.paquet));
     const dateNaissance = chrono.moisDe(naissance.debut);
     const acte = chrono.depart(chronologie, personne);
     const ageLiquidation = acte === null ? null : acte.attributs.age;
@@ -2956,7 +2959,8 @@ export function revenuAnnuel(macro, metier, age, annee, salaireMoyen) {
     return metier.niveau_salaire * macro.smicAnnuel(annee);
   }
   return metier.niveau_salaire
-    * profilSalaire(macro.paquet, metier.profil, age, annee, metier.affiliation)
+    * profilSalaire(macro.paquet, metier.profil, age, annee,
+      metier.statut_de_l_emploi ?? metier.affiliation)
     * salaireMoyen.get(annee);
 }
 
@@ -3289,8 +3293,11 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
   const toutes = [...periodes, ...cumuls]
     .sort((a, b) => a.ouverture.rang - b.ouverture.rang);
   for (const { metier, ouverture } of toutes) {
-    if (!Object.prototype.hasOwnProperty.call(datesEntree, metier.affiliation)) {
-      datesEntree[metier.affiliation] = ouverture;
+    // L'admission de l'agent affilié plus tard est celle de son emploi.
+    for (const statut of [metier.affiliation, metier.statut_de_l_emploi ?? metier.affiliation]) {
+      if (!Object.prototype.hasOwnProperty.call(datesEntree, statut)) {
+        datesEntree[statut] = ouverture;
+      }
     }
   }
   return [limitees, datesEntree];

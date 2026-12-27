@@ -26,6 +26,7 @@ import {
   AFFILIATIONS_AGRICOLES, CONJOINTS_COLLABORATEURS, INTERRUPTIONS_DE_RUPTURE,
   ancrageSalaireMoyen, bornesDeformation, anneeDEntree, salaireMoyenAnnuel,
 } from "./carriere.js";
+import * as chrono from "./chronologie.js";
 import { repartition } from "./capitalisation.js";
 import { CourbeTauxSansRisque } from "./taux.js";
 import {
@@ -51,6 +52,7 @@ import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
 import { supposeAuxAteliers } from "./droit/compter.js";
 import { coordonner } from "./droit/coordonner.js";
 import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
+import { FICHE_DE_L_AGE_D_AFFILIATION } from "./droit/preparer.js";
 import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
@@ -5482,6 +5484,32 @@ function sansPensionDeSonRegime(contexte, { carriere, actuel }) {
 }
 
 /**
+ * L'agent admis avant dix-huit ans à la SNCF ou à la RATP, qui ne l'affiliaient qu'à cet âge
+ * (action 193, `FICHE_DE_L_AGE_D_AFFILIATION`) : où vont ses premières années.
+ */
+function avantSonAffiliation(contexte, { carriere }) {
+  const { affiliations, fichesDatees } = contexte.simulateur().scenarioActuel;
+  const dates = new Map();
+  for (const { debut, fin, attributs }
+    of chrono.periodes(carriere.chronologie, carriere.personne)) {
+    if (attributs.statut_de_l_emploi) {
+      const [code] = affiliations.regimes(attributs.statut_de_l_emploi, chrono.anneeDe(debut));
+      dates.set(code, [dates.get(code)?.[0] ?? debut, fin]);
+    }
+  }
+  return [...dates].map(([code, [debut, fin]]) => {
+    const [nom] = REGIMES_QUI_COORDONNENT[code];
+    const { age, au_plus_tard: limites } = fichesDatees.versionAuxDates(
+      FICHE_DE_L_AGE_D_AFFILIATION, { "periode.debut": debut }).parametres;
+    const auPlusTard = limites[code] ? `, au plus tard en ${chrono.moisDe(limites[code])}` : "";
+    return `<div class="note"><strong>${nom} : de ${chrono.moisDe(debut)} à `
+      + `${chrono.moisDe(fin).plusMois(-1)}, vous cotisiez au régime général.</strong> L'agent `
+      + `admis avant juillet 2008 n'entrait au régime de la ${nom} qu'à ${age} ans${auPlusTard}. `
+      + "Ce temps compte dans votre retraite du régime général.</div>";
+  }).join("");
+}
+
+/**
  * Le chômage que nul régime ne compte : celui de l'agent public qui n'était pas assuré du régime
  * général avant (action 193, fiche `chomage_apres_un_regime_special`). Un emploi que la saisie
  * oublie le rendrait, sauf à qui avait quitté ce régime pour s'installer à son compte : une note
@@ -7253,6 +7281,7 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${capitalisation}
   ${minimum}
   ${ouverture}${hypothesesDesRegimesSpeciaux(contexte, saisie, comparaison, carriereQuiOuvre)}\
+${avantSonAffiliation(contexte, comparaison)}\
 ${sansPensionDeSonRegime(contexte, comparaison)}\
 ${chomageSansRegime(contexte, comparaison)}\
 ${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}

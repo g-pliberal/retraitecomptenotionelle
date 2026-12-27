@@ -126,7 +126,7 @@ def test_le_liberal_parti_plus_tard_lit_la_duree_au_mois_de_sa_pension(simulateu
     # pension en novembre 2026, où L. 161-17-3 demande 170 trimestres : 169 n'y suffisent pas.
     droits, echeancier = _droits(
         simulateur, 1964, 59.5, _emploi(64.5, 66, niveau=0.5),
-        [Metier("agent_sncf", 17.25), Metier("profession_liberale", 40.0)])
+        [Metier("agent_sncf", 17 + 10 / 12), Metier("profession_liberale", 40.0)])
     depart = echeancier.au_depart
     assert depart.trimestres_valides == 169
     assert depart.cumul.integral_depuis is None

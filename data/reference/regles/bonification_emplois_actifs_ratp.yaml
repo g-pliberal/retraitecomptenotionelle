@@ -35,8 +35,8 @@ versions:
     pas, n'a été vu que par un moteur de recherche, dans les statuts que la caisse publie et que son site
     ne laisse pas télécharger : les deux bonifications y sont celles du décret du 30 juin 2008, pour tous
     les agents de ces emplois, comme les décrivait le Conseil d'orientation des retraites en juillet 2006.
-    Son total s'arrondit au semestre (article 30, II), et non au trimestre comme ici : voir les
-    approximations
+    Elles s'ajoutent aux services avant l'arrondi du total, au semestre (article 30, II ; fiche
+    `decompte_des_services_regimes_speciaux`)
   fiabilite: moyenne
   textes:
   - id: JORFARTI000017881442
@@ -62,7 +62,7 @@ versions:
       emplois_bonifies:
         tableau_b: {fraction: [1, 5]}
         tableau_a: {fraction: [1, 2], apres_l_age: {age: 50}}
-      au_decompte_final: false
+      au_decompte_final: true
       plafond_trimestres: 20
       condition: date_de_recrutement
       recrute_avant: null
@@ -190,12 +190,6 @@ approximations:
     d'admission et le dernier jour du mois au cours duquel ils quittent la régie », sans rien en retirer.
   effet: >-
     pour cinq ans de maladie, quatre trimestres de trop au plus au tableau B, et dix aux ateliers
-- version: [reglement_d_avant_2008]
-  ecart: >-
-    L'ancien règlement arrondit au semestre le total des annuités, trois mois et plus comptant pour six
-    (article 30, II) ; le modèle arrondit la bonification au trimestre, et le total comme les autres
-    durées d'avant 2008.
-  effet: un trimestre au plus, dans un sens ou dans l'autre
 presomptions:
   atelier_du_tableau_a: >-
     l'emploi de l'agent du tableau A, dont seule la seconde partie, celle des ateliers et de

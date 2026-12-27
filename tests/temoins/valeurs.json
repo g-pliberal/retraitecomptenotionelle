@@ -66,7 +66,7 @@
   "valeur": "5f1e980f23e64b7b"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/18": {
-  "valeur": "c27b6e3f4ba67c37"
+  "valeur": "40278a7e8fde2ac2"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/19": {
   "valeur": "fc7bb8759c2b7ac8"
@@ -102,7 +102,7 @@
   "valeur": "20dcb89e8c6f5dd8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
-  "valeur": "630ddae803fd323b"
+  "valeur": "1bf6b300871ffbfb"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
   "valeur": "82406f39e56d7792"
@@ -513,7 +513,7 @@
   "valeur": "51a67455e7995fd8"
  },
  "test_web.py::carrières tirées au hasard/56": {
-  "valeur": "5849b85731fb0c2a"
+  "valeur": "13c2063759581f42"
  },
  "test_web.py::carrières tirées au hasard/57": {
   "valeur": "a508f7802abe636d"

@@ -1,0 +1,209 @@
+schema_version: 1
+id: affiliation_a_dix_huit_ans_sncf_ratp
+intitule: >-
+  L'agent admis au cadre permanent de la SNCF ou de la RATP avant le 1er juillet 2008 n'est affilié au
+  régime spécial qu'à dix-huit ans : ses années d'avant sont celles d'un salarié du régime général. La
+  RATP l'affilie au plus tard ce jour-là, qui voit partir la condition d'âge de son règlement ; admis
+  depuis, il l'est dès son admission, dans les deux entreprises.
+domaine: coordination
+regimes: [sncf, ratp, regime_general, arrco]
+etape: preparer_la_chronologie
+face: droit
+etat: approchee
+lit:
+- la date de naissance
+- >-
+  les périodes d'emploi que la saisie met sous un statut de la SNCF ou de la RATP, et la date de la
+  première, celle de l'admission
+ecrit:
+- >-
+  la période d'avant l'affiliation, sous le statut du salarié du régime général : elle garde le
+  statut déclaré (`statut_de_l_emploi`), d'où se lisent le salaire et la date d'admission
+dates_qui_decident:
+- periode.debut
+# `periode.debut` est l'admission : le début de la première période sous un statut qui mène au régime.
+# Le moteur (moteur/js/droit/preparer.js, `affilierALAge`) lit `age`, atteint au mois de
+# l'anniversaire ; `au_plus_tard`, par régime, le jour d'où l'agent est affilié sans attendre cet
+# âge ; `statut_d_avant`, celui de la période qui précède.
+versions:
+- id: affilie_a_dix_huit_ans
+  statut: lue
+  textes:
+  - id: LEGIARTI000019108288
+    article: décret n° 2008-639 du 30 juin 2008, article 37
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+    citation: >-
+      « Pour les agents admis au cadre permanent avant le 1er juillet 2008, le point de départ de
+      l'affiliation ne peut être antérieur à leur dix-huitième anniversaire. »
+  - id: JORFARTI000017881377
+    article: "décret n° 2008-47 du 15 janvier 2008, article 1er, 1°, a : le règlement de la SNCF, article 2"
+    publie_le: 2008-01-16
+    lu_le: 2026-12-27
+    citation: >-
+      « Au premier alinéa, les mots : « , et âgé d'au moins 18 ans » sont supprimés. »
+  - id: JORFARTI000017881442
+    article: "décret n° 2008-48 du 15 janvier 2008, article 1er, 1° et 7° : le règlement de la RATP, articles 1er et 20"
+    publie_le: 2008-01-16
+    lu_le: 2026-12-27
+    citation: >-
+      « Au 2°, les mots : « , et au plus tôt de l'âge de 18 ans, » sont supprimés » ; « Au 1°, les mots :
+      « entre l'âge de 18 ans et le » sont remplacés par les mots : « jusqu'au ». »
+  - id: LEGIARTI000019104801
+    article: décret n° 2008-637 du 30 juin 2008, article 3
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+    citation: >-
+      « Les périodes d'assurance ne peuvent être retenues pour la détermination du droit à pension que si
+      elles ont donné lieu au versement d'un minimum de cotisations. »
+  - {id: LEGIARTI000042597022, article: "3, la même règle, sauf l'activité partielle", en_vigueur: 2020-12-03, lu_le: 2026-12-27}
+  - {id: LEGIARTI000044523771, article: "3, la même règle, sauf deux périodes de l'article 19", en_vigueur: 2021-12-20, lu_le: 2026-12-27}
+  - id: LEGIARTI000019104823
+    article: décret n° 2008-637 du 30 juin 2008, article 14
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+    citation: >-
+      « sont retenus les services effectifs accomplis à la régie par les affiliés entre la date d'admission et
+      le dernier jour du mois au cours duquel ils quittent la régie »
+  - {id: LEGIARTI000050710729, article: "14, devenu la pension de réforme ; la phrase est à l'article 6 depuis septembre 2023", en_vigueur: 2024-12-04, lu_le: 2026-12-27}
+  - reference: >-
+      Assemblée nationale, question écrite n° 20561, sur les agents de la SNCF recrutés avant dix-huit ans
+      (questions.assemblee-nationale.fr/q13/13-20561QE.htm)
+    article: question n° 20561, Journal officiel du 8 avril 2008, p. 2999
+    lu_le: 2026-12-27
+    citation: >-
+      « Ils ont dans un premier temps cotisé pour l'assurance vieillesse au régime général, puis à 18 ans
+      seulement à la caisse de retraite de la SNCF » : les mots de la question, que la réponse ne dément pas
+  bornes:
+    periode.debut: [null, 2008-07-01]
+  contenu:
+    droit: >-
+      Avant ses dix-huit ans, l'agent cotise au régime général. À la RATP, la condition disparaît du
+      règlement le 1er juillet 2008 : qui a moins de dix-huit ans ce jour-là est affilié sans les attendre ;
+      la période d'avant n'a pas cotisé au régime, et n'y compte pas.
+    parametres:
+      existe: true
+      age: 18
+      au_plus_tard: {sncf: null, ratp: "2008-07-01"}
+      statut_d_avant: salarie_prive_non_cadre
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche, aux deux caisses et à l'Assemblée nationale : la
+    règle, sans carrière chiffrée
+- id: affilie_a_l_admission
+  statut: lue
+  textes:
+  - id: LEGIARTI000019108288
+    article: décret n° 2008-639 du 30 juin 2008, article 37, a contrario
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+  - id: LEGIARTI000019104797
+    article: décret n° 2008-637 du 30 juin 2008, article 1er, 1°
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-27
+    citation: >-
+      « Sont affiliés au régime spécial […] : 1° Les agents et anciens agents du cadre permanent de la
+      régie, comprenant les stagiaires et les commissionnés »
+  - {id: LEGIARTI000047910513, article: "1er, 1°, les agents recrutés avant septembre 2023", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000050710739, article: "1er, 1°, les mêmes agents", en_vigueur: 2024-12-04, lu_le: 2026-12-27}
+  - reference: >-
+      Assemblée nationale, question écrite n° 20561, la réponse du ministre
+      (questions.assemblee-nationale.fr/q13/13-20561QE.htm)
+    article: question n° 20561, Journal officiel du 12 mai 2009, p. 4701
+    lu_le: 2026-12-27
+    citation: >-
+      « Depuis le 1er juillet 2008, les personnes de moins de dix-huit ans […] intégrées au cadre permanent de
+      la SNCF sont affiliées de plein droit au régime spécial de la SNCF »
+  bornes:
+    periode.debut: [2008-07-01, null]
+  contenu:
+    parametres:
+      existe: false
+      age: null
+      au_plus_tard: {}
+      statut_d_avant: null
+    droit: >-
+      L'admission au cadre permanent affilie au régime spécial, quel que soit l'âge.
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, avec ceux de la version d'avant : aucun
+approximations:
+- version: affilie_a_dix_huit_ans
+  ecart: >-
+    La retraite complémentaire de ces années est supposée celle de tout salarié non cadre : l'Arrco, qui
+    n'affiliait jusqu'en 1973 qu'à vingt et un ans (`arrco`), et que la loi n° 72-1223 du 29 décembre
+    1972 oblige ensuite. Aucun texte lu ne nomme la caisse complémentaire de l'agent mineur.
+  effet: >-
+    quatre années de points au plus, au salaire de début
+- version: affilie_a_dix_huit_ans
+  ecart: >-
+    Pour les pensions que la RATP sert depuis juillet 2008, c'est une lecture. Son décret n'a pas l'article 37
+    de la SNCF, et retient les services « entre la date d'admission et le dernier jour du mois » du départ
+    (article 14). Le modèle en ôte ceux d'avant l'affiliation : ils n'ont pas cotisé au régime (article 3), et
+    comptent au régime général.
+  effet: quatre années de services au plus, si la caisse les comptait depuis l'admission
+- version: affilie_a_dix_huit_ans
+  ecart: >-
+    L'année des dix-huit ans va entière à la pension du régime qui en a le plus de mois, avec son salaire
+    (fiche `un_statut_par_annee`). La durée qui ouvre le droit, elle, part du mois de l'anniversaire, dont le
+    jour n'est pas compté.
+  effet: >-
+    deux trimestres au plus, gagnés ou perdus : 146 au lieu de 148 pour l'agent de la SNCF né en juillet 1955,
+    admis à dix-sept ans et parti à cinquante-cinq
+- version: affilie_a_dix_huit_ans
+  ecart: >-
+    Un relevé de carrière est cru tel quel : ses années d'avant dix-huit ans restent sous le statut
+    qu'il leur donne.
+  effet: aucun sur le relevé d'une caisse, qui les porte déjà au régime général
+- version: affilie_a_dix_huit_ans
+  ecart: >-
+    L'ancien règlement de la RATP comptait avant dix-huit ans des services « validés » que l'agent avait
+    cotisés dans les anciennes compagnies de transport : la saisie ne les demande pas.
+  effet: des carrières commencées avant 1949
+effet: >-
+  Jusqu'au 27 décembre 2026, le modèle affiliait ces agents au régime spécial dès leur admission.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    Le règlement de la SNCF d'avant juillet 2008, article 2, et celui de la RATP, articles 1er et 20, au mot
+    près : l'index n'en porte que ce que les deux décrets du 15 janvier 2008 y changent.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2008-639 du 30 juin 2008, article 37 ; décret n° 2008-637 du 30 juin 2008, articles 1er, 3, 6 et
+      14, dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: jorf
+    reference: décrets n° 2008-47 et n° 2008-48 du 15 janvier 2008, article 1er de chacun
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Assemblée nationale, treizième législature, question écrite n° 20561, Journal officiel du 8 avril 2008,
+      p. 2999, et la réponse du ministre, Journal officiel du 12 mai 2009, p. 4701
+    date: 2026-12-27
+    url: https://questions.assemblee-nationale.fr/q13/13-20561QE.htm
+  - type: autre
+    reference: >-
+      CRP RATP, statuts et ancien règlement des retraites, version du 23 juin 2011, rendus par un moteur de
+      recherche, le site répondant 403 à la lecture directe : le règlement s'applique au stagiaire « au plus
+      tôt de l'âge de 18 ans »
+    date: 2026-12-27
+    url: https://www.crpratp.fr/c/document_library/get_file?uuid=813fc966-c843-476d-b429-e68343a958b0&groupId=13821
+historique:
+- >-
+  2026-12-27 — née du minimum de pension de la RATP (action 193) : le modèle comptait au régime spécial
+  les années d'avant dix-huit ans.
+reformes: []
+code:
+  moteur: >-
+    `affilierALAge` coupe, au mois de l'affiliation, la période d'emploi que la chronologie met sous un
+    statut de ces régimes ; `Carriere.depuisChronologie` l'appelle avant d'en tirer les années, et
+    `lignesDuParcours` lit dans `statut_de_l_emploi` le profil du salaire et la date d'admission.
+  javascript: >-
+    moteur/js/droit/preparer.js : affilierALAge ; moteur/js/carriere.js : Carriere.depuisChronologie,
+    lignesDuParcours, revenuAnnuel ; moteur/js/pages.js : avantSonAffiliation
+  parametres: >-
+    contenu.parametres de chaque version : existe, age, au_plus_tard, statut_d_avant
+  tests: [tests/test_affiliation_a_dix_huit_ans.py]

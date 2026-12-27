@@ -342,11 +342,16 @@ export function ouvertureDuDroit(moteur, periode, carriere,
     situationDeLAgent(moteur, periode, carriere, aInterrompu), droitAUnAge);
 }
 
-/** L'agent avait-il, `avant` cette date, l'âge que demandait à son emploi la rédaction de ce jour, `ages_du` ? */
+/**
+ * L'agent avait-il, `avant` cette date, l'âge que demandait à son emploi la rédaction de ce jour, `ages_du`,
+ * abaissé pour les enfants de l'agente comme elle le disait (RATP, article 9) ?
+ */
 export function avaitSonAge(moteur, periode, carriere, { ages_du: jour, avant }) {
   const ages = moteur.fichesDatees.regle(FICHE_DES_AGES, jour);
-  const agent = situationDeLAgent(moteur, periode, carriere, false);
-  return droitAUnAge({ ages }, agent, null).mois.rang < premierMoisDepuis(avant).rang;
+  const parents = moteur.fichesDatees.regle(FICHES_DES_PARENTS[periode.regime], jour);
+  const agent = situationDeLAgent(moteur, periode, carriere, presumeAvoirInterrompu(carriere));
+  return droitAUnAge({ ages, parents }, agent, enfantsRetenus(parents, agent)).mois.rang
+    < premierMoisDepuis(avant).rang;
 }
 
 /**

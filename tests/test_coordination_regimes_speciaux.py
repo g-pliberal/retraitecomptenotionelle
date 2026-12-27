@@ -547,10 +547,10 @@ def test_les_resultats_disent_pourquoi_le_regime_ne_pensionne_pas(statut, dates,
 
 
 def test_les_resultats_disent_quand_la_caisse_n_a_rien_a_payer():
-    """Né en 1946, à la SNCF de quatorze à dix-huit ans, puis quarante-deux ans dans le privé : ses
+    """Né en 1946, à la SNCF de dix-huit à vingt-deux ans, puis quarante ans dans le privé : ses
     années au régime général font à elles seules la durée maximum."""
-    note = _note(naissance="1946", statut="agent_sncf", debut="14", metier2_debut="18",
-                 liquidation="60")
+    note = _note(naissance="1946", statut="agent_sncf", debut="18", metier2_debut="22",
+                 liquidation="62")
     assert "vous en paie la part" not in note and "complémentaire" in note
 
 

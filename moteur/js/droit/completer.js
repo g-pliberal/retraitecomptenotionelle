@@ -2013,10 +2013,13 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
       if (!eligible.ouvert) {
         continue;
       }
-      const plancher = moteur.minimumGaranti.montant(
-        anneeLiquidation, eligible.trimestresServices, eligible.dureeMaximum,
-        carriere.moisLiquidation, eligible.anneeDuBareme,
-      );
+      const plancher = eligible.annuites === null
+        ? moteur.minimumGaranti.montant(
+          anneeLiquidation, eligible.trimestresServices, eligible.dureeMaximum,
+          carriere.moisLiquidation, eligible.anneeDuBareme)
+        : moteur.minimumGaranti.montantDAnnuites(
+          eligible.annuites, eligible.trimestresServices, anneeLiquidation,
+          carriere.moisLiquidation, eligible.anneeDuBareme);
       if (plancher === null) {
         continue;
       }

@@ -209,8 +209,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   `bonification_conduite_sncf` et `bonification_emplois_actifs_ratp`). Il suppose
   l'agent du tableau A aux ateliers, seuls à compter ces années, et la page le lui
   dit ; avant juillet 2008, il prête les mêmes règles aux règlements d'alors, qu'aucun
-  texte lu ne donne. Il compte à l'agent de la SNCF entré avant juillet 2008 ses
-  services d'avant dix-huit ans, que le règlement n'admet pas (article 37).
+  texte lu ne donne. L'agent entré avant juillet 2008 n'est à son régime qu'à dix-huit
+  ans : ses années d'avant vont au régime général, et à une complémentaire que le
+  modèle suppose celle d'un salarié non cadre (fiche
+  `affiliation_a_dix_huit_ans_sncf_ratp`) ; à l'Opéra et à la Comédie-Française, dont
+  les règlements posent la même limite, il les compte encore.
 - **L'agent que son régime spécial ne pensionne pas.** La SNCF, la RATP et les
   industries électriques et gazières ne servent de pension qu'après quinze ans
   de services, un an depuis juillet 2008. En deçà, le régime paie la part de ses
@@ -705,19 +708,19 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   limite de vingt-quatre trimestres (R. 31-1) ; le modèle, qui ne les distingue
   pas dans une carrière de fonctionnaire, sous-estime le minimum de qui en a
   (fiche `minimum_garanti`).
-- **Le minimum garanti manque à la RATP, et celui de la Banque de France n'est
-  pas le sien.** La RATP (décret n° 2008-637, article 27) prend celui de l'État ;
-  le modèle ne le lui sert pas, et sous-estime ses petites pensions. À la Banque
-  de France, il sert le barème de l'État, quand le règlement a les siens : un
-  tableau plus haut jusqu'en 2016 (article 71, II), et une référence à elle, un
-  indice de sa grille, puis le SMIC net depuis le 1er septembre 2023 (fiche
+- **Le minimum garanti de la Banque de France n'est pas le sien.** Le modèle y
+  sert le barème de l'État, quand le règlement a les siens : un tableau plus
+  haut jusqu'en 2016 (article 71, II), et une référence à elle, un indice de sa
+  grille, puis le SMIC net depuis le 1er septembre 2023 (fiche
   `minimum_garanti_banque_de_france`). À l'Opéra et à la Comédie-Française, il
   suit leurs décrets sans avoir trouvé un seul calcul de leurs caisses : le
   tableau de transition de l'État de 2008 à 2013, et le montant entier pour
   plafond des annuités d'avant, sont sa lecture (fiches
-  `minimum_garanti_opera_de_paris` et `minimum_garanti_comedie_francaise`). Au
-  militaire, il ne compte pas les bénéfices de campagne ni les services aériens,
-  que la saisie ne demande pas.
+  `minimum_garanti_opera_de_paris` et `minimum_garanti_comedie_francaise`). À la
+  RATP, il retrouve le montant que la Cour des comptes relève en 2017 ; avant
+  juillet 2008, il suit l'ancien règlement, vu par un moteur de recherche (fiche
+  `minimum_garanti_ratp`). Au militaire, il ne compte pas les bénéfices de
+  campagne ni les services aériens, que la saisie ne demande pas.
 - **La date d'effet suit l'anniversaire, et le jour se présume.** La pension
   prend effet le premier jour du mois qui suit celui où l'âge est atteint, ou
   le jour même pour qui est né un 1er (R. 351-37 ; L. 90 du code des
@@ -779,6 +782,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   sauf dans les régimes qui le valident, dont les IEG depuis décembre 2020.
   Dans la fonction publique elle-même, la maladie et la maternité d'après le
   départ, quand l'agent n'a pas repris d'emploi, comptent encore en services.
+- **L'année d'un changement d'emploi.** Elle va entière, salaire et services, au
+  métier qui en a le plus de mois. L'agent public ou d'un régime spécial qui y entre ou
+  en sort en cours d'année, un autre emploi avant ou après, y gagne ou y perd jusqu'à
+  six mois de services dans sa pension. La durée qui ouvre le droit, elle, se compte au
+  mois.
 - **Montée en charge propre aux régimes spéciaux.** La décote créée par la
   réforme de 2008 y monte en charge comme celle de la fonction publique, mais
   selon un calendrier qui lui est propre, régime par régime. Le modèle applique

@@ -72,6 +72,16 @@ def test_vingt_trimestres_au_policier_de_trente_trois_ans_de_services(simulateur
     assert "× 152/162" in pensions["fonction_publique_etat"].detail
 
 
+def test_avant_2004_elle_s_arrondit_au_semestre_avec_les_services(simulateur):
+    """Policier depuis novembre 1980, parti à la limite d'âge, cinquante-cinq ans atteints en
+    cours de janvier 2002 : deux cent cinquante-cinq mois de services, et leur cinquième,
+    cinquante et un. Ensemble, trois cent six mois, cinquante et un semestres (R. 26, avant
+    2004) : cent deux trimestres."""
+    _, _, pensions = _calculer(
+        simulateur, [Metier(POLICIER, 33 + 10 / 12, 1.0)], naissance=1947, liquidation=55.0)
+    assert "× 102/150" in pensions["fonction_publique_etat"].detail
+
+
 def test_sans_la_duree_de_l_age_minore_pas_de_bonification(simulateur):
     """Vingt-deux ans de services actifs, quand la génération 1960 en demande
     vingt-sept pour l'âge minoré : ni l'un ni l'autre."""

@@ -1676,6 +1676,18 @@ export class MinimumGaranti {
     }
     return [reference[0] * taux, reference[1]];
   }
+
+  /**
+   * Le minimum garanti d'une pension de tant d'`annuites` : le montant de L. 17 pour
+   * cette durée, réduit à proportion des trimestres liquidables qui y manquent, « 4 %
+   * par année manquante » pour vingt-cinq (RATP, décret n° 2008-637, article 27, 1°).
+   */
+  montantDAnnuites(annuites, trimestresLiquidables, annee, mois, anneeDuBareme) {
+    const plein = 4 * annuites;
+    const entier = this.montant(annee, plein, null, mois, anneeDuBareme);
+    return entier === null ? null
+      : [entier[0] * Math.min(trimestresLiquidables / plein, 1), entier[1]];
+  }
 }
 
 /** Quinze ans de services, en trimestres : première marche du barème. */
