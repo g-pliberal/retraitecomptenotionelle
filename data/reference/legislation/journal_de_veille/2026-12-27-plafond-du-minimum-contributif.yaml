@@ -1,0 +1,21 @@
+date: "2026-12-27"
+session: "action 193 : le total des pensions que borne le plafond du minimum contributif (L. 173-2 du code de la sécurité sociale)"
+consulte: >-
+  Index LEGI à jour au 25 décembre 2026 : code de la sécurité sociale, L. 173-2 (rédactions de 2010 et de 2018), R. 173-7 et
+  R. 173-8 (2011), R. 815-18 à R. 815-20 et R. 815-22, L. 351-1-2 et L. 351-1-2-1, D. 732-113 du code rural ; arrêté du 30
+  décembre 1970, article 16 (Ircantec). Cour de cassation, 2e chambre civile, 30 novembre 2023, pourvoi n° 21-20.287
+  (courdecassation.fr). La base de législation de la Cnav, fermée du 25 au 27 décembre 2026, n'a pas pu être lue.
+trouve: >-
+  Le total que le plafond borne lit les pensions « portées le cas échéant au minimum de pension » (L. 173-2) : le modèle y mettait
+  celle d'un fonctionnaire ou d'un agent de la SNCF d'avant son minimum garanti.
+  La majoration pour enfants y compte (Cour de cassation, 30 novembre 2023) : le modèle l'écartait, et sa fiche le disait.
+  La surcote n'y compte pas : R. 173-7 écarte les majorations « attribuées au titre des périodes d'assurance validées […] après
+  l'âge » légal « et au-delà de la durée d'assurance maximale », donc ni celle qu'un régime spécial donne avant l'un ou l'autre, ni
+  les 0,75 % de l'Ircantec pour le temps écoulé. Le modèle la comptait, à tous les régimes, et n'écartait du total de la majoration
+  exceptionnelle de septembre 2023 que celle de la pension relevée.
+  Détail : docs/feuille_de_route/193/2026-12-27-le-plafond-du-minimum-contributif.md.
+reste: >-
+  À la base de législation de la Cnav, dès sa réouverture : la surcote parentale dans ce total (lue à la lettre de R. 173-7, qui ne
+  l'écarte pas), et la façon dont le dépassement se retire à qui a la majoration pour enfants (l'arrêt valide « un abattement de
+  10 % », le modèle divise par 1,10). Les 5 % par année d'un clerc de notaire après soixante-cinq ans, que le modèle compte dans le
+  total. La révision du minimum quand une pension française commence après lui (R. 173-8).

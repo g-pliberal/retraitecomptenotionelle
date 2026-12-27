@@ -2031,7 +2031,7 @@ def simulations(cas: list[dict], paquet: bytes | None = None,
 CHAMPS_SANS_OBJET = {
     "PensionRegime": frozenset({
         "date_effet", "montant_a_l_effet", "capital", "conjoint", "ecretement_du_maximum",
-        "surcote", "coefficient_du_maximum", "sur_la_duree_maximum", "planchers",
+        "surcote", "hors_ecretement", "coefficient_du_maximum", "sur_la_duree_maximum", "planchers",
         "avant_les_planchers", "liquidee_a_nouveau", "navigants", "paliers",
         "bonification_au_plafond", "majoration_des_conjoints", "points_de_la_grille",
         "abattement_des_points"}),
@@ -2718,7 +2718,7 @@ LECTURES_DE_LA_FACADE = {
     "liquidation.liquider": liquidation_des_donnees,
     "progressive.liquider": liquidation_des_donnees,
     "progressive.initiales": lambda lu: lu_strictement(
-        tuple[tuple[str, float], ...], lu, "progressive.initiales"),
+        tuple[tuple[str, float, float], ...], lu, "progressive.initiales"),
     "liquidation.demande_de_depart": demande_des_donnees,
     "departs.liquider_les_departs": departs_liquides_des_donnees,
     "coordonner.coordonner": coordination_des_donnees,

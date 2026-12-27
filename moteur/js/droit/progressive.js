@@ -287,10 +287,11 @@ export function recalculee(moteur, date) {
 
 /**
  * La pension provisoire de chaque régime de base de la retraite progressive,
- * entière, menée jusqu'à `date` : `[[régime, montant], …]`, ce que la pension
- * complète ne peut descendre sous — hors des régimes que la fiche dit sans
- * plancher à cette date, ceux de la fonction publique. `regimes` borne ceux
- * qu'un départ liquide.
+ * entière, menée jusqu'à `date` : `[[régime, montant, surcote], …]`, ce que la
+ * pension complète ne peut descendre sous — hors des régimes que la fiche dit sans
+ * plancher à cette date, ceux de la fonction publique. `surcote` est ce que le
+ * plafond du minimum contributif n'en compte pas. `regimes` borne ceux qu'un
+ * départ liquide.
  */
 export function initiales(moteur, progressive, provisoire, date, regimes = null) {
   const sansPlancher = new Set(regle(moteur, date).pension_complete_sans_plancher ?? []);
@@ -298,5 +299,6 @@ export function initiales(moteur, progressive, provisoire, date, regimes = null)
     && !sansPlancher.has(p.regime)
     && (regimes === null || regimes.has(p.regime)));
   const menees = menerAuMois(moteur, pensions, progressive.date, date);
-  return pensions.map((p, i) => [p.regime, menees[i]]);
+  return pensions.map((p, i) => [p.regime, menees[i],
+    p.montant > 0.0 ? menees[i] * (p.hors_ecretement ?? 0.0) / p.montant : 0.0]);
 }

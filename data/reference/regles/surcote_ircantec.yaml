@@ -312,7 +312,7 @@ code:
     depuis 2010.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints, surcotePoints,
-    surcoteIrcantec, trimestresDeLaFenetreIrcantec, cotisesParmiLesDerniers, dureeAuMois,
+    majorationsIrcantec, trimestresDeLaFenetreIrcantec, cotisesParmiLesDerniers, dureeAuMois,
     dureeAtteinteAu, SURCOTE_IRCANTEC_AGE, SURCOTE_IRCANTEC_DUREE ;
     moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/droit/ouvrir.js : ageTauxPlein, ageOuvertureCommun

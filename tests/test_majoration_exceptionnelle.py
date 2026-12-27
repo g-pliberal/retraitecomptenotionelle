@@ -66,14 +66,14 @@ def test_la_fiche_porte_les_parametres_du_decret(simulateur):
 # -- les exemples de la circulaire --------------------------------------------
 
 def _majorations(simulateur, pensions: list[tuple[str, float, str]],
-                 petites: list[PetitePension]) -> dict:
+                 petites: list[PetitePension], *autres: PensionRegime) -> dict:
     """Ce que la majoration sert, le mois où elle est due, à des pensions de
     ``pensions`` — (régime, montant mensuel, type de calcul) —, telles que la
     circulaire les donne pour septembre 2023 : chacune prise le 1er août 2023,
-    que rien ne revalorise jusque-là."""
+    que rien ne revalorise jusque-là ; ``autres`` en ajoute, déjà faites."""
     debut = date(2023, 8, 1)
     regimes = [PensionRegime(code, mensuel * 12.0, calcul, "", Fiabilite.CERTIFIEE)
-               for code, mensuel, calcul in pensions]
+               for code, mensuel, calcul in pensions] + list(autres)
     datees = [(p, 2023, debut, p.montant) for p in regimes]
     servis = [RegimeServi(p.regime, p.montant, 1.0, "regime_general", Fiabilite.CERTIFIEE)
               for p in regimes]
@@ -167,6 +167,20 @@ def test_le_plafond_tous_regimes_ecrete_au_prorata_des_majorations(simulateur):
         [_petite("regime_general", 160, 96, 160, 144), _petite("rsi", 160, 48, 160, 144)])
     assert majorations["regime_general"].retenue == 60.0
     assert majorations["rsi"].retenue == 30.0
+    assert majorations["regime_general"].servie == pytest.approx(33.33, abs=1e-9)
+    assert majorations["rsi"].servie == pytest.approx(16.66, abs=1e-9)
+
+
+def test_la_surcote_d_aucune_pension_n_y_compte(simulateur):
+    """Le plafond tous régimes est celui de l'article L. 173-2, dont le total ne compte pas la
+    surcote (R. 173-7) : le même exemple, où la pension de l'État, de 542,23 € dont 40 € de
+    surcote, remplace les 502,23 € de complémentaire."""
+    petites = [_petite("regime_general", 160, 96, 160, 144), _petite("rsi", 160, 48, 160, 144)]
+    etat = PensionRegime("fonction_publique_etat", 542.23 * 12.0, "annuites", "",
+                         Fiabilite.CERTIFIEE, hors_ecretement=40.0 * 12.0)
+    majorations = _majorations(
+        simulateur, [("regime_general", 500.0, "annuites"), ("rsi", 300.0, "annuites")],
+        petites, etat)
     assert majorations["regime_general"].servie == pytest.approx(33.33, abs=1e-9)
     assert majorations["rsi"].servie == pytest.approx(16.66, abs=1e-9)
 

@@ -19,8 +19,9 @@ lit:
   surcote exclue, et son taux plein
 - la durée cotisée et la durée validée dans le régime, la durée d'assurance maximum de
   la génération et les trimestres cotisés tous régimes, français et étrangers
-- toutes les pensions françaises, de base et complémentaires, servies ce mois-là, et le
-  plafond de l'article L. 173-2 (legislation/minimum_contributif.csv)
+- toutes les pensions françaises, de base et complémentaires, servies ce mois-là, sans la
+  surcote que R. 173-7 écarte (fiche `minimum_contributif`), et le plafond de l'article
+  L. 173-2 (legislation/minimum_contributif.csv)
 ecrit:
 - la majoration de chaque régime, théorique, retenue sous le plafond du régime, servie
   sous le plafond tous régimes, puis menée à l'échéance
@@ -107,11 +108,6 @@ versions:
   exemples: aucun trouvé
 approximations:
 - ecart: >-
-    la comparaison écarte la surcote des seules pensions qui portent le minimum
-    contributif ; celle d'une autre pension de base, de la fonction publique par
-    exemple, reste dans le total tous régimes
-  effet: non mesuré
-- ecart: >-
     la révision ne suit que les pensions françaises qui commencent après le 1er
     septembre 2023 parmi celles que les départs liquident ; la seconde pension de qui
     retravaille, et une pension modifiée après coup, dont le minimum contributif que
@@ -186,6 +182,11 @@ historique:
   n° 2023-21) : le moteur cherchait à la majorer, et la page du retraité d'avant septembre
   2023 qui avait reçu un versement forfaitaire unique du régime général s'arrêtait en
   erreur (action 193).
+- >-
+  2026-12-27 — le total de toutes les pensions, que borne le plafond de L. 173-2, ne compte
+  plus la surcote qu'écarte R. 173-7 (fiche `minimum_contributif`) : il n'écartait que celle
+  des pensions qui portent le minimum contributif, et gardait celle d'un fonctionnaire ou
+  d'un libéral (action 193).
 reformes: [reforme_2023]
 exemples: []
 effet: >-

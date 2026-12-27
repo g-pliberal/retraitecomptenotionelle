@@ -76,6 +76,11 @@ class PensionRegime:
     ecretement_du_maximum: float = 0.0
     surcote: float = 0.0
     coefficient_du_maximum: float = 1.0
+    #: Ce que le plafond du minimum contributif ne compte pas de la pension
+    #: (R. 173-7), aux euros de ``montant`` : la surcote des trimestres cotisés
+    #: après l'âge légal et au-delà de la durée du régime général. Rien quand un
+    #: minimum de pension l'a effacée.
+    hors_ecretement: float = 0.0
     #: La pension a-t-elle été liquidée sur la durée d'assurance maximum que sa
     #: date d'effet prenait en compte — 120 trimestres avant 1972, 128 en 1972,
     #: 136 en 1973, 144 en 1974 — ? Les majorations forfaitaires de 1972 à 1982
@@ -196,14 +201,20 @@ class MinimumEcrete:
     conditions prévues à l'article L. 161-23-1 » (R. 173-8). En euros de la
     liquidation."""
 
-    #: Le complément de tous les régimes, avant l'écrêtement.
+    #: Le complément de tous les régimes, avant l'écrêtement. Celui d'une
+    #: pension servie à un plancher plus haut ne se révise pas : ni lui, ni
+    #: ``par_regime`` ne le comptent.
     avant_ecretement: float
     #: Ce qui sépare les pensions du plafond de l'article L. 173-2 : le
-    #: plafond, moins les pensions, celles d'autres départs et les pensions
-    #: étrangères qu'il compte ; négatif quand elles le dépassent.
+    #: plafond, moins les pensions sans le complément, leur majoration pour
+    #: enfants comprise et leur surcote non, celles d'autres départs et les
+    #: pensions étrangères qu'il compte ; négatif quand elles le dépassent.
     marge: float
     #: Le complément de chaque régime, après l'écrêtement.
     par_regime: tuple[tuple[str, float], ...]
+    #: Ce qu'un euro de complément prend sous le plafond : lui, et la
+    #: majoration pour enfants qui se calcule sur lui.
+    poids: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -234,9 +245,6 @@ class PetitePension:
     #: quatre par an au plus, l'AVPF exclue : cent vingt ouvrent la majoration
     #: (circulaire, 2.3).
     cotises_tous_regimes: int
-    #: Ce que la surcote ajoute à la pension, que la comparaison aux plafonds
-    #: écarte (circulaire, 3.2.3).
-    surcote: float = 0.0
 
 
 @dataclass(frozen=True)

@@ -700,9 +700,9 @@ def test_une_convention_a_calcul_separe_garde_le_minimum_de_toute_pension(saisie
     assert senegal.montant > espagne.montant
 
 
-#: Une pension sénégalaise de 750 € par mois, en euros d'aujourd'hui, depuis
+#: Une pension sénégalaise de 800 € par mois, en euros d'aujourd'hui, depuis
 #: avril 2020.
-AU_SENEGAL = {"pension_etrangere1_pays": "SN", "pension_etrangere1": "750",
+AU_SENEGAL = {"pension_etrangere1_pays": "SN", "pension_etrangere1": "800",
               "pension_etrangere1_debut": "2020-04"}
 
 
@@ -732,40 +732,44 @@ def test_l_ecretement_du_minimum_compte_les_pensions_etrangeres(saisies, simulat
         assert minimum(declaree) == minimum(avec) > 0
         return
     # Le total des pensions françaises et de la pension sénégalaise, en euros
-    # de la date d'effet, atteint le plafond, et ne le dépasse pas.
+    # de la date d'effet, atteint le plafond, et ne le dépasse que de la surcote,
+    # que R. 173-7 n'y compte pas.
     _, _, plafond, _ = simulateur.scenario_actuel.minimum_contributif.valeurs(2024)
-    etrangere = 750 * 12 * simulateur.macro.coefficient_prix(
+    etrangere = 800 * 12 * simulateur.macro.coefficient_prix(
         simulateur.parametres.annee_courante, 2024)
-    assert declaree.pension_annuelle + etrangere == pytest.approx(plafond, abs=0.01)
+    surcote = sum(p.surcote for p in declaree.pensions_par_regime)
+    assert declaree.pension_annuelle + etrangere - surcote == pytest.approx(plafond, abs=0.01)
     assert 0 < minimum(declaree) < minimum(avec)
 
 
+@pytest.mark.parametrize("enfants, poids, par_mois", [("0", 1.0, 800), ("3", 1.1, 750)])
 def test_le_minimum_se_revise_quand_une_pension_etrangere_commence_apres_le_depart(
-        saisies):
+        saisies, enfants, poids, par_mois):
     """La majoration du minimum « est révisée lorsque le montant des avantages
     personnels de retraite a varié », le plafond revalorisé comme les pensions
     (R. 173-8) : la pension sénégalaise qui commence en 2025, un an après le
-    départ, ne change rien au départ, et rogne aujourd'hui le minimum de ce
-    qu'elle passe de la marge sous le plafond. Une pension des règlements
-    européens n'y compte pas ; une petite pension tient dans la marge."""
-    sans = saisies.simuler(APRES_LE_SENEGAL)
-    apres = {**AU_SENEGAL, "pension_etrangere1_debut": "2025-01"}
-    avec = saisies.simuler({**APRES_LE_SENEGAL, **apres})
+    départ, ne change rien au départ, et retire aujourd'hui au minimum, et à la
+    majoration pour trois enfants qui s'y ajoute, ce qu'elle passe de la marge
+    sous le plafond. Une pension des règlements européens n'y compte pas ; une
+    petite pension tient dans la marge."""
+    assure = {**APRES_LE_SENEGAL, "enfants": enfants}
+    sans = saisies.simuler(assure)
+    apres = {**AU_SENEGAL, "pension_etrangere1": str(par_mois),
+             "pension_etrangere1_debut": "2025-01"}
+    avec = saisies.simuler({**assure, **apres})
     assert avec.actuel.pension_annuelle == pytest.approx(sans.actuel.pension_annuelle)
     ecrete = avec.actuel.minimum_ecrete
-    assert ecrete is not None and ecrete.marge > ecrete.avant_ecretement > 0
+    assert ecrete is not None and ecrete.marge > poids * ecrete.avant_ecretement > 0
     servi = next(r for r in avec.aujourd_hui.actuel.regimes if r.regime == "regime_general")
     garde = next(r for r in sans.aujourd_hui.actuel.regimes if r.regime == "regime_general")
     assert garde.revision == 0 and servi.coefficient == pytest.approx(garde.coefficient)
-    # Les 750 € d'aujourd'hui, en euros de l'année : 9 000 € par an.
-    mene = servi.coefficient
-    attendue = (ecrete.avant_ecretement * mene
-                - max(0.0, min(ecrete.avant_ecretement * mene, ecrete.marge * mene - 9000.0)))
-    assert servi.revision == pytest.approx(attendue) and servi.revision > 0
-    assert servi.aujourd_hui == pytest.approx(garde.aujourd_hui - attendue)
+    # La pension étrangère est en euros d'aujourd'hui.
+    marge = (ecrete.marge - poids * ecrete.avant_ecretement) * servi.coefficient
+    assert servi.revision == pytest.approx(par_mois * 12 - marge) and servi.revision > 0
+    assert servi.aujourd_hui == pytest.approx(garde.aujourd_hui - servi.revision)
     for autre in ({**apres, "pension_etrangere1_pays": "ES"},
                   {**apres, "pension_etrangere1": "300"}):
-        tenue = saisies.simuler({**APRES_LE_SENEGAL, **autre})
+        tenue = saisies.simuler({**assure, **autre})
         assert all(r.revision == 0 for r in tenue.aujourd_hui.actuel.regimes)
 
 

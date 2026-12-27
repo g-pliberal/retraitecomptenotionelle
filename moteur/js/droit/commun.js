@@ -253,6 +253,12 @@ export function partsDeLaMajoration(avantages, quand = null, avecACharge = true)
   return parts;
 }
 
+/** La majoration pour enfants que porte la pension de `regime`, à sa date d'effet ou à `quand`. */
+export function majorationDuRegime(avantages, regime, quand = null) {
+  return partsDeLaMajoration(avantages, quand).filter(([code]) => code === regime)
+    .reduce((somme, [, part]) => somme + part, 0.0);
+}
+
 /**
  * Les fiches de la réversion des complémentaires des indépendants, chiffrées
  * ensemble : le régime complémentaire des indépendants, et celui des

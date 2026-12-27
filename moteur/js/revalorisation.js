@@ -966,9 +966,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
  * le départ (R. 173-8) : les pensions que l'écrêtement compte, commencées après
  * le mois du départ et au plus tard en décembre de `annee`, s'ajoutent à la
  * marge qui séparait les pensions du plafond, menée comme le minimum ; ce
- * qu'elles en passent retire au minimum, jamais plus que lui, chaque régime à
- * proportion du sien. Modifie `regimes` en place. Voir `reviser_le_minimum` du
- * Python.
+ * qu'elles en passent retire au minimum, jamais plus que lui, et à la majoration
+ * pour enfants qu'il porte, chaque régime à proportion du sien. Modifie `regimes`
+ * en place. Voir `reviser_le_minimum` du Python.
  */
 export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee) {
   const ecrete = resultat.minimum_ecrete ?? null;
@@ -992,14 +992,15 @@ export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee) {
   // Le coefficient du minimum, celui de ses régimes à proportion de leur part :
   // le plafond et la marge le suivent.
   const mene = servi / somme;
+  const poids = ecrete.poids ?? 1.0;
   const revise = Math.max(0.0, Math.min(ecrete.avant_ecretement * mene,
-    ecrete.marge * mene - nouvelles));
+    (ecrete.marge * mene - nouvelles) / poids));
   const baisse = Math.max(0.0, servi - revise);
   if (baisse <= 0) {
     return;
   }
   const retraits = new Map(parts.map(([code, part, coefficient]) => [
-    code, part * coefficient / servi * baisse]));
+    code, part * coefficient / servi * baisse * poids]));
   for (const r of regimes) {
     r.revision = retraits.get(r.regime) ?? 0.0;
     r.aujourd_hui = servieALEcheance(r);
@@ -1070,8 +1071,8 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
         continue;
       }
       const coefficient = servie.coefficient(pension, a, debut, quand, mensuel2019)[0];
-      const petite = petites.get(pension.regime);
-      const surcote = petite === undefined ? 0.0 : petite.surcote;
+      const surcote = pension.montant > 0
+        ? montant * (pension.hors_ecretement ?? 0.0) / pension.montant : 0.0;
       const enfant = (enfants.get(pension.regime) ?? 0.0) * (aLEffet.get(pension.regime) ?? 1.0);
       const mensuelle = !pension.conjoint || pension.conjoint.length === 0
         ? (montant - surcote + enfant) * coefficient / 12.0

@@ -21,7 +21,7 @@ import { formatFixe, formatG, formatPourcentage } from "../format.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   MAJORATION_ENFANTS, dateDEffet, derniereAnnee, ligneCotisee, majorationDuConjoint,
-  periodeDeLiquidation,
+  majorationDuRegime, periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
 import { titreDeLaCciParis } from "./compter.js";
@@ -1390,12 +1390,12 @@ export class Complements {
     // au total contributif.
     this.plancher = plancher;
     // Le minimum contributif servi, et ce que sa révision relit après le
-    // départ (R. 173-8) : `{avant_ecretement, marge, par_regime}`, en euros de
-    // la liquidation ; `null` sans lui. Voir `MinimumEcrete` du Python.
+    // départ (R. 173-8) : `{avant_ecretement, marge, poids, par_regime}`, en euros
+    // de la liquidation ; `null` sans lui. Voir `MinimumEcrete` du Python.
     this.minimumEcrete = minimumEcrete;
     // Ce que la majoration exceptionnelle de septembre 2023 relit de chaque
     // pension que le minimum contributif regarde : `{regime, taux_plein,
-    // cotisee, validee, maximum, cotises_tous_regimes, surcote}`. Voir
+    // cotisee, validee, maximum, cotises_tous_regimes}`. Voir
     // `PetitePension` du Python.
     this.petitesPensions = petitesPensions;
     // Ce que le relèvement des exploitants de septembre 2023 relit : `{regime,
@@ -1435,10 +1435,56 @@ export class Complements {
  * accord compare : la pension proratisée de chaque régime porté au minimum
  * contributif se compare à elle, chacune à son minimum, et la plus élevée est
  * servie. Voir le Python.
+ *
+ * L'ÉCRÊTEMENT DU MINIMUM CONTRIBUTIF, depuis 2012, compare au plafond de
+ * L. 173-2 un total qui compte ce que l'étape n'ajoute qu'après ce minimum :
+ * les autres pensions « portées, le cas échéant, au minimum de pension », et
+ * « la majoration pour enfants » (Cour de cassation, 2e chambre civile,
+ * 30 novembre 2023, n° 21-20.287), dont une part se calcule sur lui. L'étape se
+ * mène donc aussi pour la seule mesure de ce total : la part servie du minimum
+ * baisse de ce qui passe le plafond, rapporté à ce que le minimum entier y prend. Elle
+ * se cherche d'abord sans les planchers que la pension rejoint après lui ; quand un
+ * régime sert le sien, le total le compte, et seul le minimum des autres baisse encore.
  */
-export function completer(moteur, releve, ouverture, liquidees, contexte = null,
-  servies = 0.0, initiales = [], recalcul = true, nationales = null,
-  nature = "definitive", premiereRetraite = null) {
+export function completer(...etape) {
+  const entier = completerAvecLeMinimum(1.0, {}, ...etape);
+  if (entier.minimumEcrete === null) {
+    return entier;
+  }
+  const mesurer = (part, planchers) => completerAvecLeMinimum(
+    part, { mesure: true, planchers }, ...etape).minimumEcrete;
+  let part = 1.0;
+  let mesure = mesurer(part, false);
+  let planchers;
+  do {
+    planchers = mesure.planchers;
+    if (mesure.marge < 0.0 && mesure.prise > 0.0) {
+      part = Math.max(0.0, part + mesure.marge / mesure.prise);
+    }
+    mesure = mesurer(part, true);
+  } while (mesure.planchers > planchers);
+  const servi = part === 1.0 ? entier : completerAvecLeMinimum(part, {}, ...etape);
+  const { avant_ecretement, par_regime } = servi.minimumEcrete;
+  // Ce que relit la révision du minimum (R. 173-8) : rien, quand chaque pension
+  // qu'il porterait est servie à son plancher.
+  servi.minimumEcrete = par_regime.length === 0 ? null : {
+    avant_ecretement, marge: mesure.marge + part * mesure.prise,
+    poids: mesure.prise / avant_ecretement, par_regime,
+  };
+  return servi;
+}
+
+/**
+ * L'étape, avec la part `partDuMinimum` du minimum contributif, de zéro à un.
+ * `mesure` : pour le seul total de L. 173-2, où les minima des exploitants agricoles
+ * que ce même total borne valent zéro ; ils se calculent après lui.
+ * `planchers` : avec ceux que la pension rejoint après ce minimum, la pension
+ * provisoire d'une retraite progressive et l'AVTS de l'ex-invalide.
+ * `serviesAuPlafond` : ce que ce total compte des pensions déjà servies.
+ */
+function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = true }, moteur,
+  releve, ouverture, liquidees, contexte = null, servies = 0.0, initiales = [], recalcul = true,
+  nationales = null, nature = "definitive", premiereRetraite = null, serviesAuPlafond = servies) {
   const carriere = releve.carriere;
   const { durees, droits } = releve;
   const anneeLiquidation = carriere.anneeLiquidation;
@@ -1463,6 +1509,8 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   let fiabiliteGlobale = Fiabilite.CERTIFIEE;
   let minimumApplique = false;
   let minimumEcrete = null;
+  // Les pensions que porte un plancher qui vient après le minimum contributif.
+  const aLeurPlancher = new Set();
   // Ce que le minimum contributif ajoute à chaque pension, par son indice.
   let ajoutsDuMinimum = new Map();
   let chef = null;
@@ -1621,29 +1669,20 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     if (releveMinimum > 0 && regle.ecretement) {
       // Écrêtement de l'article L. 173-2, pour les pensions qui prennent effet
       // depuis le 1er janvier 2012 : le complément est rogné de ce qui
-      // dépasse le plafond, tous régimes confondus, et jamais au-delà. La
-      // comparaison porte sur les pensions PERSONNELLES, majorations pour
-      // enfants exclues — raison de plus pour les calculer après —, celles que
-      // d'autres départs servent déjà comprises, au montant du mois de la date
-      // d'effet (R. 173-7).
-      // Depuis 2012, les pensions étrangères aussi, hors celles des règlements
-      // européens et de six conventions.
-      const etrangeres = etranger.pensionsALEcretement(moteur, carriere);
-      const marge = plafond - total - servies - etrangeres;
-      const admissible = Math.max(0.0, Math.min(releveMinimum, marge));
-      if (admissible < releveMinimum) {
-        const facteur = admissible / releveMinimum;
-        for (const [indice, complement] of complements) {
-          complements.set(indice, complement * facteur);
-        }
+      // dépasse le plafond, tous régimes confondus, et jamais au-delà
+      // (`completer`). Le plafond se compare aux pensions PERSONNELLES, celles
+      // que d'autres départs servent déjà comprises, au montant du mois de la
+      // date d'effet (R. 173-7), et les pensions étrangères aussi, hors celles
+      // des règlements européens et de six conventions.
+      const entiers = [...complements];
+      for (const [indice, complement] of entiers) {
+        complements.set(indice, complement * partDuMinimum);
       }
       minimumEcrete = {
-        avant_ecretement: releveMinimum,
-        marge,
-        par_regime: [...complements].map(([indice, complement]) => [
-          pensions[indice].regime, complement]),
+        entiers,
+        marge: plafond - serviesAuPlafond - etranger.pensionsALEcretement(moteur, carriere),
       };
-      releveMinimum = admissible;
+      releveMinimum *= partDuMinimum;
     }
     if (releveMinimum > 0) {
       ajoutsDuMinimum = new Map(complements);
@@ -1655,6 +1694,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         pensions[indice] = {
           ...pensions[indice],
           montant: pensions[indice].montant + complement,
+          ...(complement > 0 && surcoteAbsorbee(dateEffet) ? { hors_ecretement: 0.0 } : {}),
           detail: `${pensions[indice].detail} = `
             + `${formatFixe(pensions[indice].montant, 2, true)} €, porté `
             + (pensionMinimum !== null ? "à la pension minimum" : "au minimum contributif")
@@ -1703,7 +1743,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   // de l'AVTS, ou à la pension d'invalidité liquidée avant le 31 mai 1983 ; le
   // plus élevé est servi, et la majoration pour enfants s'y ajoute. Ce qu'il
   // ajoute est un minimum, que la réversion ne compte pas. Voir le Python.
-  const plancherSubstitue = avantagesNonContributifs
+  const plancherSubstitue = avantagesNonContributifs && planchers
     ? plancherDeLaSubstitution(moteur, carriere, pensions.map((p) => p.regime))
     : null;
   const indiceSubstitue = plancherSubstitue === null ? -1
@@ -1733,6 +1773,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           + `plancher de la pension substituée, ${quoi}, par + ${formatFixe(ecart, 2, true)} €`,
       };
       ajoutsDuMinimum.set(indiceSubstitue, (ajoutsDuMinimum.get(indiceSubstitue) ?? 0.0) + ecart);
+      aLeurPlancher.add(indiceSubstitue);
       total += ecart;
       fiabiliteGlobale = Math.min(fiabiliteGlobale, plancherSubstitue.fiabilite);
       const categorie = plancherSubstitue.categorie === null ? ""
@@ -1757,7 +1798,6 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   // le 1er avril 1983, que la pension minimum regarde, n'en relève pas.
   let petitesPensions = [];
   if (avantagesNonContributifs && regle.existe) {
-    const moisDEffet = [anneeLiquidation, carriere.moisLiquidation];
     petitesPensions = eligiblesMinimum.map((eligible) => ({
       regime: pensions[eligible.indice].regime,
       taux_plein: eligible.tauxPlein,
@@ -1765,8 +1805,6 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       validee: eligible.dureeRegime,
       maximum: eligible.proratisation,
       cotises_tous_regimes: trimestresCotises,
-      surcote: surcoteHorsMinimum(pensions[eligible.indice].montant, eligible,
-        ajoutsDuMinimum.get(eligible.indice) ?? 0.0, moisDEffet),
     }));
   }
 
@@ -1861,6 +1899,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         pensions[eligible.indice] = {
           ...pension,
           montant: plancher[0],
+          hors_ecretement: 0.0,
           // Le complément est DIT, comme pour le minimum contributif :
           // sans lui, refaire la formule donnait la pension d'avant le
           // plancher, et l'écart restait sans explication.
@@ -1910,6 +1949,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         pensions[eligible.indice] = {
           ...pension,
           montant: plancher[0],
+          hors_ecretement: 0.0,
           detail: `${pension.detail} = `
             + `${formatFixe(pension.montant, 2, true)} €, `
             + (parentale
@@ -1950,6 +1990,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         pensions[eligible.indice] = {
           ...pension,
           montant: minimum,
+          hors_ecretement: 0.0,
           detail: `${pension.detail} = ${formatFixe(pension.montant, 2, true)} €, porté au `
             + `minimum de Mayotte par + ${formatFixe(complement, 2, true)} € (${detail} = `
             + `${formatFixe(minimum, 2, true)} €)`,
@@ -1973,7 +2014,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   // pension qui porte sa surcote parentale, et l'efface quand il l'emporte :
   // voir le Python, qui cite la circulaire Cnav 2018/31.
   let plancherProgressive = 0.0;
-  for (const [regime, initiale] of initiales) {
+  for (const [regime, initiale, sienne = 0.0] of planchers ? initiales : []) {
     pensions.forEach((pension, indice) => {
       if (pension.regime !== regime) {
         return;
@@ -1986,9 +2027,11 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       const ecart = initiale - pension.montant;
       plancherProgressive += ecart;
       total += ecart;
+      aLeurPlancher.add(indice);
       pensions[indice] = {
         ...pension,
         montant: initiale,
+        hors_ecretement: sienne,
         detail: recalcul
           ? `${pension.detail} = ${formatFixe(pension.montant, 2, true)} €, `
             + (parentale
@@ -2371,7 +2414,8 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     surcote: liquidees.agricole.surcote + surcoteDeLExploitante,
   } : null;
   if (avantagesNonContributifs && agricole !== null) {
-    const etrangeres = etranger.pensionsEtrangeresServies(
+    // Mesurer les met à zéro quand le total des pensions les borne.
+    const etrangeres = mesure ? Infinity : etranger.pensionsEtrangeresServies(
       moteur.macro, carriere, carriere.dateLiquidation);
     let base = pensions[agricole.indice];
     // Avant 2009, les plans de revalorisation portent la retraite
@@ -2515,6 +2559,26 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       .map(([code]) => code)));
   if (fiabiliteVersee !== null) {
     fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteVersee);
+  }
+
+  // Ce que toutes les pensions laissent sous le plafond du minimum contributif ;
+  // celle qu'il porte y compte, même versée en capital. Et ce que lui-même y prend,
+  // entier, avec la majoration pour enfants qui se calcule sur lui : celui d'une
+  // pension servie à son plancher n'y prend rien.
+  if (minimumEcrete !== null) {
+    const libres = minimumEcrete.entiers.filter(([indice]) => !aLeurPlancher.has(indice));
+    minimumEcrete = {
+      planchers: aLeurPlancher.size,
+      marge: minimumEcrete.marge - pensions.reduce((somme, pension, indice) => somme
+        + auPlafond(regardeesDuMinimum.has(indice) ? { ...pension, capital: null } : pension,
+          avantages), 0.0),
+      prise: libres.reduce((somme, [indice, complement]) => somme + complement
+        * (1.0 + majorationDuRegime(avantages, pensions[indice].regime) / pensions[indice].montant),
+      0.0),
+      avant_ecretement: libres.reduce((somme, [, complement]) => somme + complement, 0.0),
+      par_regime: libres.map(([indice, complement]) => [
+        pensions[indice].regime, complement * partDuMinimum]),
+    };
   }
 
   return new Complements({
@@ -2966,20 +3030,17 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
 }
 
 /**
- * Ce que la surcote ajoute à `montant`, la pension d'un régime que le minimum
- * contributif a peut-être relevée de `ajout` : celle de la pension nue, que le
- * minimum laisse en sus depuis avril 2009 ; avant, rien quand il l'a relevée.
- * Voir `surcote_hors_minimum` du Python.
+ * Ce que le total des pensions de L. 173-2 compte de `pension` : elle, et la
+ * majoration pour enfants qu'elle porte à sa date d'effet ou à `quand`, sans la
+ * surcote que R. 173-7 écarte (`hors_ecretement`), celle « des périodes […] après
+ * l'âge » légal et « au-delà de la durée d'assurance maximale » ; la surcote
+ * parentale, d'avant cet âge, y compte. Rien d'une pension versée en capital, qui
+ * n'est pas un « montant mensuel ».
  */
-export function surcoteHorsMinimum(montant, eligible, ajout, dateEffet) {
-  const [annee, mois] = dateEffet;
-  const [anneeRegle, moisRegle] = SURCOTE_AJOUTEE_AU_MINIMUM_DEPUIS;
-  const avant2009 = annee < anneeRegle || (annee === anneeRegle && mois < moisRegle);
-  if (eligible.surcote <= 1.0 || (ajout > 0 && avant2009)) {
-    return 0.0;
-  }
-  const nue = (montant - ajout - (eligible.horsMinimum ?? 0.0)) / eligible.surcote;
-  return Math.max(0.0, nue * (eligible.surcote - 1.0));
+export function auPlafond(pension, avantages, quand = null) {
+  return (pension.capital ?? null) !== null ? 0.0
+    : pension.montant - (pension.hors_ecretement ?? 0.0)
+      + majorationDuRegime(avantages, pension.regime, quand);
 }
 
 /**
@@ -3108,12 +3169,14 @@ export function complementMinimum(nue, plancher, coefficientSurcote, dateEffet) 
   if (nue <= 0) {
     return 0.0;
   }
-  const [annee, mois] = dateEffet;
+  return Math.max(0.0, plancher
+    - (surcoteAbsorbee(dateEffet) ? nue * coefficientSurcote : nue));
+}
+
+/** Le minimum contributif de `dateEffet` absorbe-t-il la surcote de la pension qu'il relève ? */
+function surcoteAbsorbee([annee, mois]) {
   const [anneeRegle, moisRegle] = SURCOTE_AJOUTEE_AU_MINIMUM_DEPUIS;
-  if (annee > anneeRegle || (annee === anneeRegle && mois >= moisRegle)) {
-    return Math.max(0.0, plancher - nue);
-  }
-  return Math.max(0.0, plancher - nue * coefficientSurcote);
+  return annee < anneeRegle || (annee === anneeRegle && mois < moisRegle);
 }
 
 /**

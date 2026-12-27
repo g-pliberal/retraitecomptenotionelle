@@ -645,6 +645,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         }
         if (coefficient > 1.0) {
           surcotesDesPoints.push([code, coefficient]);
+          pension.hors_ecretement = pension.montant * (1.0 - 1.0 / coefficient);
         }
         pensions.push(pension);
         ouvrirLaSurcoteDesParents(periode, code, requisDuRegime, trimestres);
@@ -1123,6 +1124,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         detail,
         fiabilite: fiabiliteRegime,
         ...(pointsDeLaGrille === null ? {} : { points_de_la_grille: pointsDeLaGrille }),
+        // Des majorations d'un départ retardé, R. 173-7 n'écarte du plafond du
+        // minimum contributif que celles qui paient une durée d'assurance.
+        hors_ecretement: montantBrut * (periode.surcote_points === "ircantec"
+          ? majorationsIrcantec(
+            moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation)[1]
+          : periode.surcote_points === "regime_general" ? Math.max(0.0, abattement - 1.0) : 0.0),
         // Le capital versé en une fois, que la réversion lit : il n'y en a
         // pas après lui (fiche `reversion_rafp`). Absent pour une rente.
         ...(capital === null ? {} : { capital }),
@@ -1378,6 +1385,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // « opposable à l'assuré » : celle de l'ajournement d'avant 1983 ou du taux
     // acquis au 31 mars 1983, non celle de la surcote.
     let coefficientDuMaximum = 1.0;
+    // Ce que la surcote que R. 173-7 écarte du plafond du minimum contributif ajoute
+    // à la pension d'avant elle : ses trimestres cotisés après l'âge légal et au-delà
+    // de la durée du régime général.
+    let surcoteEcartee = 0.0;
     // Trimestres de décote effectivement retenus : la condition d'ouverture
     // du minimum garanti en dépend.
     let trimestresDecote = 0.0;
@@ -1520,8 +1531,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         duree: surcoteParmiLesDerniers(periode) ? dureeDeLaSurcote : trimestres - horsSurcote,
         seuil,
       });
-      let supplementaires = Math.max(0, dureeDeLaSurcote - seuil);
-      if (periode.surcote_par_trimestre && supplementaires > 0
+      const surcoteDe = (age, auDela) => coefficientDeSurcote(moteur, periode, carriere, {
+        duree: dureeDeLaSurcote, trimestres: trimestres - horsSurcote,
+        sansCotisation: lignesSansCotisationAuJour(releve),
+      }, auDela, age, ageLiquidation, anneeLiquidation);
+      if (periode.surcote_par_trimestre && dureeDeLaSurcote > seuil
           && ageLiquidation >= ageOuverture
           && ouvrir.droitMilitaire(moteur, periode, carriere) === null) {
         // Le maximum garde le coefficient du taux acquis au 31 mars 1983 :
@@ -1529,38 +1543,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // dernière date » (arrêté du 9 octobre 1986, article 2, en vigueur
         // depuis), et la surcote s'applique à la pension ramenée à ce maximum.
         coefficientDuMaximum = coefficientSurcote;
-        coefficientSurcote = 1.0;
-        if (periode.surcote_bareme === "banque_de_france") {
-          coefficientSurcote = coefficientSurcoteBanqueDeFrance(
-            moteur, carriere, supplementaires, ageOuverture, anneeLiquidation,
-            lignesSansCotisationAuJour(releve));
-        } else if (periode.surcote_bareme) {
-          // Barème DATÉ : chaque trimestre civil de surcote au taux en
-          // vigueur quand il a été accompli, depuis le trimestre qui suit
-          // l'âge légal (D. 351-1-4).
-          const [coefficient, fiabiliteSurcote] = coefficientSurcoteDatee(
-            moteur, periode, carriere, trimestres - horsSurcote, seuil, supplementaires,
-            ageOuverture,
-          );
-          coefficientSurcote = coefficient;
-          if (fiabiliteSurcote !== null) {
-            fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteSurcote);
-          }
-        } else if (BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote)) {
-          // « les trimestres entiers » d'une durée qui « totalise la durée
-          // des services » (SNCF, décret n° 2008-639, article 13, II et III).
-          coefficientSurcote = coefficientSurcoteRegimesSpeciaux(
-            moteur, periode, carriere, dureeDeLaSurcote, seuil, ageOuverture,
-            lignesSansCotisationAuJour(releve));
-        } else {
-          supplementaires = Math.min(
-            supplementaires,
-            trimestresCotisesApres(carriere, ageOuverture, anneeLiquidation),
-          );
-          if (supplementaires > 0) {
-            coefficientSurcote = 1.0 + periode.surcote_par_trimestre * supplementaires;
-          }
+        const [coefficient, fiabiliteSurcote] = surcoteDe(ageOuverture, seuil);
+        coefficientSurcote = coefficient;
+        if (fiabiliteSurcote !== null) {
+          fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteSurcote);
         }
+        // Un régime spécial la donne plus tôt que le régime général.
+        surcoteEcartee = surcoteDe(
+          Math.max(ageOuverture, ageLegalDeLAssure(moteur, carriere)?.[0] ?? 0.0),
+          Math.max(seuil, dureeDuRegimeGeneral(moteur, carriere)))[0] - 1.0;
         taux *= coefficientSurcote;
         coefficientSurcote *= coefficientDuMaximum;
       }
@@ -1663,6 +1654,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       fiabiliteGlobale = Math.min(fiabiliteGlobale, maximum[1]);
     }
     const surcoteDeLaPension = montant * (1.0 - 1.0 / coefficientDeLaSurcote);
+    const avantLaSurcote = montant - surcoteDeLaPension;
     // Le taux plein, que le minimum contributif et les majorations de la
     // fraction d'avant 1998 des cultes demandent : lu pour eux seuls. Avant le
     // 1er avril 1983, où le taux croît avec l'âge seul, la pension minimum de
@@ -1938,6 +1930,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // euros de `montant`. Voir `PensionRegime` du Python.
       ecretement_du_maximum: ecretementDuMaximum,
       surcote: surcoteDeLaPension,
+      hors_ecretement: (avantLaSurcote + (fractionCultes?.avantSurcote ?? 0.0)) * surcoteEcartee,
       coefficient_du_maximum: coefficientDuMaximum,
       // La durée maximum que sa date prenait en compte : voir le Python.
       sur_la_duree_maximum: trimestresRegime >= (periode.trimestres_retenus_maximum != null
@@ -7081,6 +7074,48 @@ export function trimestresDeSurcoteDatee(moteur, periode, carriere, trimestres, 
 }
 
 /**
+ * La durée d'assurance que le deuxième alinéa de L. 351-1 demande à l'assuré, celle du
+ * régime général.
+ */
+function dureeDuRegimeGeneral(moteur, carriere) {
+  return ouvrir.dureeRequise(moteur, periodeDeLiquidation(
+    moteur.catalogue.obtenir("regime_general"), carriere.dateLiquidation), carriere)[0];
+}
+
+/**
+ * Le coefficient de surcote d'une pension en annuités, au barème de sa période : celui des
+ * trimestres cotisés après `age` et au-delà de `requis`. `duree` est la durée d'assurance que
+ * la surcote lit, `trimestres` la même en trimestres civils, `sansCotisation` les lignes sans
+ * cotisation que les régimes spéciaux y comptent au jour.
+ *
+ * @returns {[number, number|null]} coefficient et fiabilité.
+ */
+function coefficientDeSurcote(moteur, periode, carriere, { duree, trimestres, sansCotisation },
+  requis, age, ageLiquidation, anneeLiquidation) {
+  const enSus = duree - requis;
+  if (enSus <= 0 || ageLiquidation < age) {
+    return [1.0, null];
+  }
+  if (periode.surcote_bareme === "banque_de_france") {
+    return [coefficientSurcoteBanqueDeFrance(
+      moteur, carriere, enSus, age, anneeLiquidation, sansCotisation), null];
+  }
+  if (periode.surcote_bareme) {
+    // Barème DATÉ : chaque trimestre civil de surcote au taux en vigueur quand il a été
+    // accompli, depuis le trimestre qui suit l'âge légal (D. 351-1-4).
+    return coefficientSurcoteDatee(moteur, periode, carriere, trimestres, requis, enSus, age);
+  }
+  if (BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote)) {
+    // « les trimestres entiers » d'une durée qui « totalise la durée des services » (SNCF,
+    // décret n° 2008-639, article 13, II et III).
+    return [coefficientSurcoteRegimesSpeciaux(
+      moteur, periode, carriere, duree, requis, age, sansCotisation), null];
+  }
+  return [1.0 + periode.surcote_par_trimestre * Math.min(
+    enSus, trimestresCotisesApres(carriere, age, anneeLiquidation)), null];
+}
+
+/**
  * Coefficient de surcote des trimestres de `trimestresDeSurcoteDatee`.
  *
  * @returns {[number, number|null]} coefficient et fiabilité.
@@ -7112,9 +7147,9 @@ export function surcotePoints(moteur, periode, carriere, trimestres, requis, age
     return majorationRafp(ageLiquidation, carriere.dateDeLAge(ageLiquidation));
   }
   if (mode === "ircantec") {
-    return surcoteIrcantec(
-      moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
-    );
+    const [parLAge, parLaDuree] = majorationsIrcantec(
+      moteur, periode, carriere, trimestres, requis, ageLiquidation);
+    return 1.0 + parLAge + parLaDuree;
   }
   const taux = periode.surcote_par_trimestre;
   if (!taux) {
@@ -7568,9 +7603,8 @@ export function premieresAnneesMajorees(moteur, periode, carriere, cotisations, 
   return [majorees, annees[0], derniere, pointsMajores];
 }
 
-/** Les deux taux du IV de l'article 16 — voir `surcotePoints`. */
-export function surcoteIrcantec(moteur, periode, carriere, trimestres, requis, ageLiquidation,
-  anneeLiquidation) {
+/** Les deux majorations du IV de l'article 16, le 1° puis le 2° — voir `surcotePoints`. */
+export function majorationsIrcantec(moteur, periode, carriere, trimestres, requis, ageLiquidation) {
   const ageTauxPlein = ouvrir.ageTauxPlein(moteur, periode, carriere);
   // 1° — le temps écoulé, en trimestres ENTIERS.
   const ecoules = Math.floor(
@@ -7580,9 +7614,7 @@ export function surcoteIrcantec(moteur, periode, carriere, trimestres, requis, a
   const ageOuverture = ouvrir.ageOuvertureCommun(moteur, periode, carriere);
   const supplementaires = ageLiquidation < ageOuverture ? 0 : trimestresDeLaFenetreIrcantec(
     carriere, trimestres, requis, ageOuverture, ageTauxPlein, ageLiquidation);
-  return 1.0
-    + SURCOTE_IRCANTEC_AGE * ecoules
-    + SURCOTE_IRCANTEC_DUREE * supplementaires;
+  return [SURCOTE_IRCANTEC_AGE * ecoules, SURCOTE_IRCANTEC_DUREE * supplementaires];
 }
 
 /**

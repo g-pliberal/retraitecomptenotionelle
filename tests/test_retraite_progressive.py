@@ -286,8 +286,8 @@ def test_la_pension_complete_du_fonctionnaire_n_a_pas_de_plancher(simulateur):
     assert examinee.ouverte
     assert {"fonction_publique_etat", "regime_general"} <= examinee.bases
     provisoire = progressive.liquider(moteur, carriere, liquidation.Contexte(moteur), examinee)
-    bornees = dict(progressive.initiales(moteur, examinee, provisoire,
-                                         carriere.date_liquidation))
+    bornees = {regime for regime, *_ in progressive.initiales(
+        moteur, examinee, provisoire, carriere.date_liquidation)}
     assert "regime_general" in bornees and "fonction_publique_etat" not in bornees
 
 

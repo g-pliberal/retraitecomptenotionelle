@@ -860,6 +860,16 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   de l'agent de la SEITA, dont la pension se calcule sur une part du traitement,
   plus forte pour les ouvriers que pour les cadres : il compte chacun comme un
   ouvrier.
+- **Le plafond du minimum contributif.** Depuis le 27 décembre 2026, le total des
+  pensions que ce plafond borne (L. 173-2) les compte avec leur minimum garanti et
+  leur majoration pour enfants, sans leur surcote (fiche `minimum_contributif`).
+  Le modèle y laisse la surcote des parents et celle qu'un régime spécial donne
+  avant l'âge légal, que R. 173-7 n'écarte pas à la lettre, et les cinq pour cent
+  par année qu'un clerc de notaire gagne après soixante-cinq ans, qu'il écarterait en
+  partie : ce que la Cnav en fait n'est pas lu. À qui a trois enfants, il retire du
+  minimum ce qui amène le total au plafond, majoration comprise ; la caisse dont la
+  Cour de cassation a validé le calcul en retirait un peu moins, neuf dixièmes du
+  dépassement.
 - **Le minimum de pension des IEG.** Depuis le 1er juillet 2008, la CNIEG
   porte au minimum — huit cents, neuf cents ou mille euros de 2008, selon
   quinze, trente ou trente-cinq ans de services, revalorisés depuis — la

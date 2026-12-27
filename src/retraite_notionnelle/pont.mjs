@@ -2553,7 +2553,7 @@ ENTREES_DE_LA_FACADE["progressive.liquider"] = (moteur, carriere, demande, neutr
 /**
  * Les pensions provisoires que la pension complète ne peut descendre sous
  * (`progressive.initiales` du Python), de la liquidation provisoire de cette
- * demande, refaite : elle est pure. `[[régime, montant], …]`.
+ * demande, refaite : elle est pure. `[[régime, montant, surcote], …]`.
  */
 ENTREES_DE_LA_FACADE["progressive.initiales"] = (moteur, carriere, demande, neutralisations,
   [annee, mois], regimes = null) => {

@@ -27,6 +27,7 @@ import { menerAuMois } from "../revalorisation.js";
 import {
   SANS_LEUR_BASE, ageLegalDeLAssure, derniereAnnee, ligneCotisee, periodeDeLiquidation,
 } from "./commun.js";
+import { auPlafond } from "./completer.js";
 import * as compter from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import * as etranger from "./etranger.js";
@@ -911,6 +912,8 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
         anterieure.carriere.dateLiquidation, depart.date);
       anterieure.regimes.forEach((pension, i) => {
         servies.push({ regime: pension.regime, montant: menes[i],
+          au_plafond: pension.montant > 0 ? menes[i] / pension.montant
+            * auPlafond(pension, anterieure.avantages, depart.dateEffet) : 0.0,
           date_effet: anterieure.demande.dateEffet });
       });
     }

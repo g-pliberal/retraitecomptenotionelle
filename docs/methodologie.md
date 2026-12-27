@@ -1056,11 +1056,12 @@ précédent, et le modèle en prenait deux à l'envers.
    calculée sur cette pension, s'ajoute au minimum pour les pensions prenant
    effet depuis le 1er avril 2009 (D. 351-2-1, dernier alinéa) ; avant, elle
    entrait dans la pension comparée au minimum. Il est enfin écrêté, depuis
-   2012, de ce qui ferait dépasser le plafond de l'article L. 173-2 — plafond
-   auquel se comparent les pensions personnelles, majorations pour enfants
-   exclues ; de décembre 1984 à 2003, c'est le cumul de plusieurs pensions
-   portées au minimum qui était limité au minimum entier. La règle de chaque
-   date est une version de la fiche `minimum_contributif`.
+   2012, de ce qui ferait dépasser le plafond de l'article L. 173-2 : toutes
+   les pensions personnelles s'y comparent, portées à leur propre minimum,
+   majoration pour enfants comprise (Cour de cassation, 30 novembre 2023) et
+   surcote exclue (R. 173-7) ; de décembre 1984 à 2003, c'est le cumul de
+   plusieurs pensions portées au minimum qui était limité au minimum entier.
+   La règle de chaque date est une version de la fiche `minimum_contributif`.
 4. **Minimum garanti** de la fonction publique (L. 17) — non pas un plancher
    proratisé mais un barème en escalier sur la durée de services : <!--chiffre:tenu(test_le_minimum_garanti_de_la_fonction_publique_est_servi)-->57,5<!--/--> % de la
    référence à quinze ans, <!--chiffre:tenu(test_le_minimum_garanti_de_la_fonction_publique_est_servi)-->95<!--/--> % à trente, la totalité à quarante. La référence

@@ -555,6 +555,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
         detail: detailDate(pension.detail, depart, declare, pension.montant, ramene),
         ecretement_du_maximum: (pension.ecretement_du_maximum ?? 0.0) * facteurs[i],
         surcote: (pension.surcote ?? 0.0) * facteurs[i],
+        hors_ecretement: (pension.hors_ecretement ?? 0.0) * facteurs[i],
       });
       if (isoler && moteur.catalogue.obtenir(pension.regime).hors_repartition) {
         horsRepartition += ramene;
