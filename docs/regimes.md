@@ -1247,6 +1247,57 @@ employeur écrit chaque mois, vingt-deux pour la base et huit pour la complémen
 Tous avaient leur fiche, ou leur ligne d'inventaire. La liste des régimes supprimés y entrera
 quand elle aura été lue à sa source.
 
+## Ce qu'une quinzième passe a trouvé : l'analyse de DeepSeek
+
+Le propriétaire a donné, le 27 décembre 2026, la liste des régimes faite par une septième IA,
+DeepSeek. Chaque nom y a été cherché dans les fiches : tous y étaient. Chaque source qu'elle
+cite et que son site laissait lire a été ouverte : aucune ne contredit une fiche.
+
+**Deux pages officielles donnent les mêmes règles que nous.** Celle de la Douane sur
+[les buralistes](https://www.douane.gouv.fr/fiche/regime-dallocations-viageres-des-gerants-de-tabacs-ravgdt)
+a les âges, les réductions, la valeur du point et la réversion de `gerants_debits_tabac`. Elle
+retarde seulement sur la cotisation : 1,570 % de la remise, le taux de 2024, quand le décret
+n° 63-1104 porte 1,555 % depuis le 1er janvier 2025 (article 2, `LEGIARTI000048725388`). Celle de
+Service-Public sur
+[la retraite additionnelle des fonctionnaires](https://www.service-public.gouv.fr/particuliers/vosdroits/F12387)
+a les valeurs du point et le seuil de 5 125 points de `rafp`.
+
+**Une liste officielle de plus** est confrontée aux fiches : les huit régimes de l'annexe 4 des
+comptes de la Sécurité sociale de 2025
+([page 5](https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1112985/file/PLACSS2025_Annexe%204.pdf)).
+Tous avaient la leur. Elle-même n'est pas complète : les régimes des artistes-auteurs, des
+maîtres du privé et des buralistes, obligatoires aussi, n'y sont pas.
+
+**Ce que l'analyse dit de faux, ou de dépassé.**
+
+- *« 26 régimes de base + 16 complémentaires + 3 additionnels = 42 »* : la somme fait 45. Le
+  budget de 2027 compte 45 régimes, et quarante-deux situations professionnelles, qui sont les
+  façons de les combiner
+  ([annexe « Pensions », page 25](https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF_2027/12-Jaune-2027-Pensions-de-retraite-fonction-publique.pdf)).
+- *Le régime des mines* serait encore ouvert : il est fermé aux embauchés depuis le 1er septembre
+  2010 (décret n° 2010-975). Celui du port de Strasbourg l'est depuis le 1er janvier 2015, ce
+  qu'elle ne dit pas.
+- *Les élus locaux* ne seraient au régime général que s'ils cessent leur métier, ce que la note 36
+  de la même annexe écrit aussi. La loi les y affilie tous (L. 382-31, `LEGIARTI000048697317`) :
+  ils cotisent dès que leurs indemnités dépassent la moitié du plafond de la Sécurité sociale
+  (D. 382-34, `LEGIARTI000027364746`), et sur la moindre indemnité s'ils ont cessé leur métier.
+- *Les artistes-auteurs* y seraient depuis 2020 : c'est depuis 1977, et 1957 pour l'écrivain.
+- *L'ASV et la PCV* seraient deux régimes : la seconde est
+  [le nouveau nom de la première](https://www.cnavpl.fr/les-regimes/regimes-complementaires-et-prevoyance/),
+  et L. 645-1 (`LEGIARTI000037062649`) la donne aux cinq professions de santé conventionnées, non
+  aux seuls médecins.
+- *Le clergé et les mineurs* n'auraient pas de complémentaire, d'après la même annexe : le tableau
+  de l'Union Retraite leur donne l'Agirc-Arrco, comme nos fiches.
+- *Les régimes fermés* seraient tous à la charge du régime général : L. 134-3 ne nomme ni
+  l'Imprimerie nationale, ni les caisses d'Alsace-Moselle, ni les chambres de commerce.
+- *L'étage supplémentaire* serait tout entier facultatif : quatre caisses de métier l'imposent.
+- *L'article R. 711-1*, la liste légale des régimes spéciaux, y est cité dans une version remplacée
+  le 1er septembre 2023 (`LEGIARTI000048031379`).
+
+**Ce qu'elle oublie.** Quinze de nos soixante-sept régimes en cours : les sept d'outre-mer, les
+quatre retraites supplémentaires obligatoires, les notaires d'Alsace-Moselle, les Journaux
+officiels, les pilotes maritimes et le personnel de la caisse des mines.
+
 ## Les effectifs relus : un second classeur de ChatGPT
 
 Le propriétaire a donné, le 26 décembre 2026, un second classeur de ChatGPT : les mêmes

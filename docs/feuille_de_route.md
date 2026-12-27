@@ -8481,8 +8481,8 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 27 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Lire
-`docs/definitions.md` avant d'ajouter fiche ou chiffre. Reste : les effectifs de
-la Caisse des dépôts et la surcote des clercs de notaire, rouverts le 28
+`docs/definitions.md` avant d'ajouter fiche ou chiffre. Reste : effectifs de
+la Caisse des dépôts et surcote des clercs de notaire, rouverts le 28
 décembre ; les artisans d'avant juin 2009 (décote, réversion) et d'avant 1973
 (appel) ; plafond du minimum contributif (première note) ; caisse des mines
 (deuxième) ; minimum garanti (troisième) ; clercs, enfants des marins et de
@@ -8500,7 +8500,8 @@ deux règles de la CNRACL ; listes de la Cnav. Notes récentes :
 `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,
 `193/2026-12-27-la-surcote-des-parents.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
-`193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`.
+`193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
+`193/2026-12-27-l-analyse-de-deepseek.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

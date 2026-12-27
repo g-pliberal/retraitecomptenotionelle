@@ -51,6 +51,9 @@ pour la liste légale des régimes spéciaux celle d'un décret de 2014 sur la p
 entre ici pour ce qu'elle est ; la liste légale, R. 711-1, y était déjà. En cherchant
 ailleurs les listes de la Cnav, dont le site ne répondait plus, on a trouvé celle dont se
 sert chaque employeur : les codes de régime de la déclaration sociale nominative.
+
+Celle de DeepSeek, le 27 décembre 2026, n'en nomme aucun non plus. De ses sources, une seule
+liste n'était pas ici : les régimes complémentaires dont la loi approuve les comptes.
 """
 
 from __future__ import annotations
@@ -120,6 +123,9 @@ LISTES = {
     "declaration_sociale_2027_base": 22 + 2 + 5,
     # Le même, p. 293 : les codes de la retraite complémentaire.
     "declaration_sociale_2027_complementaire": 9,
+    # Annexe 4 du projet de loi d'approbation des comptes de la Sécurité sociale pour
+    # 2025, p. 5 : les huit lignes de son tableau 1, sans le total.
+    "comptes_2025_complementaires": 8,
 }
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus

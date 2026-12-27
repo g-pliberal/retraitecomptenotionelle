@@ -274,6 +274,25 @@ listes:
       - {nom: "Additionnel : RAVGDT (gérants des débits de tabac)", regimes: [gerants_debits_tabac]}
       - {nom: "Additionnel : Régime du RAR (enseignants du privé)", regimes: [enseignants_prive_additionnel]}
 
+  - code: comptes_2025_complementaires
+    titre: "Annexe 4 du projet de loi d'approbation des comptes de la Sécurité sociale pour 2025, tableau 1, p. 5 : la population des régimes complémentaires obligatoires"
+    source: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1112985/file/PLACSS2025_Annexe%204.pdf
+    note: >-
+      Le tableau n'est pas complet : l'Ircec des artistes-auteurs, le régime additionnel
+      des maîtres du privé et celui des buralistes, tous trois obligatoires, n'y sont pas.
+      Son texte nomme à part la prestation complémentaire de vieillesse des soignants. Ses
+      effectifs de 2025 sont des estimations provisoires, et ceux de la RAFP sont de 2024 :
+      les fiches gardent ceux des caisses, comme le veut docs/definitions.md.
+    lignes:
+      - {nom: "Association générale des institutions de retraite des cadres et association des régimes de retraite complémentaire (AGIRC-ARRCO)", regimes: [agirc_arrco]}
+      - {nom: "Complémentaire de la CNAVPL", regimes: [cprn_complementaire, cavom_complementaire, carmf_complementaire, carcdsf_complementaire, cavp_complementaire, carpimko_complementaire, carpv_complementaire, cavamac_complementaire, cavec_complementaire, cipav_complementaire]}
+      - {nom: "Régime complémentaire des indépendants", regimes: [rci]}
+      - {nom: "Institut de retraite complémentaire des agents non titulaires de l'État et des collectivités (IRCANTEC)", regimes: [ircantec]}
+      - {nom: "Régime additionnel de la fonction publique (RAFP)", regimes: [rafp]}
+      - {nom: "Caisse de retraite du personnel navigant de l'aviation civile (CRPNPAC)", regimes: [crpnpac]}
+      - {nom: "Régime complémentaire obligatoire des exploitants agricoles", regimes: [msa_rco]}
+      - {nom: "Caisse nationale du barreau français (CNBF)", regimes: [cnbf_complementaire]}
+
   - code: css_r_711_1
     titre: "Code de la sécurité sociale, R. 711-1 : les organisations spéciales de sécurité sociale"
     source: LEGIARTI000048031379
