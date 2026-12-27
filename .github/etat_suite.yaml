@@ -1,21 +1,23 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 74abd05cd4650cc1265e9c58b32ad6c244d4c2ea
-date: 2026-12-27T17:59:48Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52146578041
-presomptions: vert
+sources: dcbb17f8d4f1dc6a89b9b0873a5b35b0af147cdb
+date: 2026-12-27T18:10:04Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52146970862
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_ravgdt.py::test_la_date_d_effet_decide_d_un_mois_a_l_autre - assert {11: 140, 12: 140} == {11: 140, 12: 101}"
 durees:
-  fabrique: 606
-  suite: 427
-  tranche_1: 293
-  tranche_2: 408
-  tranche_3: 197
-  tranche_4: 237
-  tranche_5: 336
-  tranche_6: 299
-  tranche_7: 427
-  tranche_8: 347
-  garde: 350
+  fabrique: 888
+  suite: 472
+  tranche_1: 429
+  tranche_2: 464
+  tranche_3: 250
+  tranche_4: 240
+  tranche_5: 472
+  tranche_6: 433
+  tranche_7: 346
+  tranche_8: 223
+  garde: 363
 bouge:
   temoins: 0 sur 1042
