@@ -113,21 +113,20 @@ versions:
 approximations:
 - version: [avant_le_statut_de_1993, statut_de_1993]
   ecart: >-
-    la pension de coordination servie par le routage des années
-    de services au régime général et à l'Ircantec, comme le rétablissement de la fonction
-    publique (`retablir`, dans moteur/js/droit/coordonner.js), mais au salaire de chaque
-    année limité au plafond (D. 173-2) et non au dernier traitement (D. 173-16), et avec
-    les quinze ans de `legislation/services_ouvrant_pension.csv` sans la bascule de 2011 ;
-    la complémentaire « du type IRCANTEC », que la Caisse des dépôts sert elle-même, est
-    servie aux règles de l'Ircantec, faute de son règlement ; l'option pour la convention
-    collective n'est pas saisie
+    en deçà des quinze ans de `legislation/services_ouvrant_pension.csv`, qui ne suivent pas
+    la bascule de 2011, la pension de coordination est celle de la fiche
+    `coordination_des_regimes_speciaux`, avec ses approximations ; la complémentaire « du type
+    IRCANTEC », que la Caisse des dépôts sert elle-même, est servie aux règles de l'Ircantec,
+    faute de son règlement ; l'option pour la convention collective n'est pas saisie
   effet: non mesuré
 effet: >-
   Avant le 2 décembre 2026, le modèle n'avait pas de statut pour l'agent de la caisse. Saisi en fonctionnaire de l'État,
   il recevait la pension du code, exacte à quinze ans et plus, mais au prorata dès deux ans
   de services depuis 2011 : sur le cas C du LISEZ-MOI (né en 1954, salarié du privé de
   vingt à cinquante ans, agent de la caisse de 2004 à 2016, départ à soixante-deux ans),
-  23 629,94 € par an au lieu de 24 082,42 € en coordination, 452,48 € de moins. Saisi en
+  23 629,94 € par an au lieu de 22 022,10 € en coordination, 1 607,84 € de trop ; le modèle
+  servait 24 082,42 € jusqu'au 27 décembre 2026, un seul salaire annuel moyen liquidant
+  toutes les années. Saisi en
   salarié du privé, il perd la pension du code : sur le cas A (agent de vingt à
   soixante-deux ans, né en 1955), 23 059,01 € par an au lieu de 33 094,81 €. Le statut
   `agent_statutaire_canssm` les sert désormais (tests/test_canssm_personnel.py).
@@ -192,4 +191,8 @@ historique:
 - >-
   2026-12-02 — intégrée : le statut `agent_statutaire_canssm`, les quinze ans de
   `services_ouvrant_pension.csv` et la coordination au salaire de chaque année.
+- >-
+  2026-12-27 — la coordination passe à la fiche `coordination_des_regimes_speciaux`, avec la
+  SNCF, la RATP et les industries électriques et gazières : la part de la caisse a son propre
+  salaire annuel moyen et ses trimestres à elle, et les années de chômage ou de congé comptent.
 reformes: []

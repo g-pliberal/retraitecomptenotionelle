@@ -48,6 +48,7 @@ import {
   COMPLEMENTAIRES_DES_LIBERAUX, PRIORITE as PRIORITE_DU_CUMUL,
 } from "./droit/cumul.js";
 import { partsDeLaMajoration } from "./droit/commun.js";
+import { coordonner } from "./droit/coordonner.js";
 import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
@@ -5416,6 +5417,51 @@ function hypothesesDesIeg(contexte, saisie, comparaison) {
 }
 
 /**
+ * Les régimes spéciaux qui coordonnent (action 193) : leur nom, la durée de services qui ouvre
+ * leur pension, et ce qu'en dit `sansPensionDeSonRegime` que le calcul ne sait pas.
+ */
+const UNE_REFORME = " Mis en réforme pour inaptitude, vous l'auriez quelle que soit votre durée : "
+  + "dites-le au champ « Interruptions », sur votre dernière année dans l'entreprise "
+  + "(« 1989:1989:invalidite »).";
+const REGIMES_QUI_COORDONNENT = {
+  sncf: ["SNCF", "quinze ans de services à qui est parti avant juillet 2008, un an depuis",
+    UNE_REFORME],
+  ratp: ["RATP", "quinze ans de services à qui est parti avant juillet 2008, un an depuis",
+    UNE_REFORME],
+  ieg: ["Électricité et gaz",
+    "quinze ans de services pour une pension d'avant juillet 2008, un an depuis", ""],
+  canssm_personnel: ["Caisse des mines", "quinze ans de services", ""],
+};
+
+/**
+ * L'agent que son régime spécial ne pensionne pas, faute de services : où va ce temps, qui le lui
+ * paie, et ce que le calcul suppose de sa complémentaire (action 193).
+ */
+function sansPensionDeSonRegime(contexte, { carriere, actuel }) {
+  const { scenarioActuel } = contexte.simulateur();
+  const servies = actuel.pensions_par_regime;
+  return coordonner(scenarioActuel, carriere).retablissements
+    .filter(([{ cle, coordonne }]) => coordonne !== null
+      && !servies.some(({ regime }) => regime === cle))
+    .map(([{ cle, coordonne: { payeur, sous } }]) => {
+      const [nom, duree, reserve] = REGIMES_QUI_COORDONNENT[cle];
+      const ircantec = sous === "contractuel_public";
+      const complementaire = ircantec ? "une complémentaire, aux règles de l'Ircantec"
+        : "une complémentaire, que le calcul suppose celle d'un salarié non cadre";
+      // La part de la caisse est nulle quand les autres années font la durée maximum.
+      const payee = servies.some(({ regime, detail }) => regime === "regime_general"
+        && detail.includes(`par ${payeur}`));
+      return `<div class="note"><strong>${nom} : vos services sont trop courts pour une pension `
+        + `de ce régime.</strong> Il faut ${duree}. Ce temps compte au régime général`
+        + (payeur === undefined ? ` et à l'${ircantec ? "Ircantec" : "Agirc-Arrco"}.`
+          : payee ? `, et ${echapper(payeur)} vous en paie la part, avec ${complementaire}.`
+            : ", où vos autres années font déjà une carrière complète : "
+              + `${echapper(payeur)} ne vous paie qu'${complementaire}.`)
+        + `${reserve}</div>`;
+    }).join("");
+}
+
+/**
  * Quand les régimes du système 1 ne liquident pas tous à la même date
  * (`droit/departs.js`) : ce qui commence, quand, à quel âge, et pourquoi à
  * cette date. Le droit ne connaît pas de départ « tous régimes » : chaque
@@ -7112,7 +7158,8 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${fiabilite}
   ${capitalisation}
   ${minimum}
-  ${ouverture}${hypothesesDesIeg(contexte, saisie, comparaison)}${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
+  ${ouverture}${hypothesesDesIeg(contexte, saisie, comparaison)}${sansPensionDeSonRegime(contexte, comparaison)}\
+${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   ${report}
 </div>
 <div class="carte">

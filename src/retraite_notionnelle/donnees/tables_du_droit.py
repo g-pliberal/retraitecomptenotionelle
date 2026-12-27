@@ -886,7 +886,9 @@ class FichesDatees:
     date d'effet de la pension (``agirc_arrco_taux_plein_outre_mer``),
     et les trimestres que Mayotte attribue pour 1987 à 2002, que
     ``compter.trimestresDeMayotteDAvant2003`` lit à la même date
-    (``mayotte_trimestres_1987_2002``).
+    (``mayotte_trimestres_1987_2002``),
+    et ce que la coordination fait des années d'un régime spécial qui ne pensionne pas son agent,
+    que ``coordonner.retablir`` et ``liquider.pensionDeCoordination`` lisent à la même date.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -942,7 +944,8 @@ class FichesDatees:
             "taux_plein_carriere_longue", "points_agricoles_au_revenu_cadastral",
             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
             "surcote_regime_general", "trimestres_au_revenu", "un_statut_par_annee",
-            "service_national_regimes_speciaux", "periodes_assimilees_mines",
+            "service_national_regimes_speciaux", "coordination_des_regimes_speciaux",
+            "periodes_assimilees_mines",
             "mayotte_trimestres_1987_2002",
             "cavp_valeur_par_generation",
             "asv_auxiliaires_medicaux_valeur_de_service",

@@ -47,9 +47,9 @@ sources:
     exclut, sont rétablis comme les autres. Sur un relevé, radiation et premier
     engagement sont datés au 1er janvier, faute du mois. Et un agent parti avant le
     29 janvier 1950 garde la pension au prorata que le modèle lui servait, le droit
-    d'alors n'ayant pas été lu. Hors du modèle : les pensions de coordination des autres régimes
-    spéciaux (SNCF, RATP, IEG), et la Banque de France, que l'article 9 du décret
-    n° 70-1277 nomme ; l'Imprimerie nationale, que D. 173-15 nomme aussi, est un
+    d'alors n'ayant pas été lu. La SNCF, la RATP et les IEG ont leur fiche,
+    `coordination_des_regimes_speciaux`. Hors du modèle : la Banque de France, que l'article 9 du
+    décret n° 70-1277 nomme ; l'Imprimerie nationale, que D. 173-15 nomme aussi, est un
     régime éteint que le modèle ne calcule pas. La pension sans durée de qui atteint
     en fonctions « la limite d'âge de son emploi ou l'âge de soixante ans » (lois
     n° 48-1450, art. 6, III, 3°, et n° 64-1339, art. 6) est lue à soixante ans

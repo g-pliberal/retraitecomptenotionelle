@@ -189,11 +189,21 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   à un départ pour carrière longue avant 2025 n'en garde pas les règles d'alors.
   L'agent sorti avant juillet 2008 est supposé avoir rendu à la caisse le reliquat
   de cotisations qu'elle lui aurait versé, sans quoi il n'a pas de pension.
-- **La durée minimale de trois régimes spéciaux.** La SNCF, la RATP et les
+- **L'agent que son régime spécial ne pensionne pas.** La SNCF, la RATP et les
   industries électriques et gazières ne servent de pension qu'après quinze ans
-  de services, un an depuis juillet 2008. Le modèle en sert encore une à qui ne
-  les a pas, sans ses bonifications, au lieu de rétablir ses années au régime
-  général comme il le fait pour la fonction publique.
+  de services, un an depuis juillet 2008. En deçà, le régime paie la part de ses
+  années dans une pension calculée comme au régime général, et une
+  complémentaire : le modèle les sert (fiche `coordination_des_regimes_speciaux`).
+  Il suppose non cadre l'agent de la SNCF ou de la RATP, dont la complémentaire
+  suit les règles du privé. Mis en réforme, cet agent a la pension de son régime
+  sans condition de durée : le modèle ne le sait que s'il déclare une période
+  d'invalidité, et la page de résultats le lui dit.
+- **La garantie du régime général à l'agent que son régime spécial
+  pensionne.** Quand cette même part, calculée comme au régime général, dépasse
+  la pension de la SNCF, de la RATP ou des industries électriques et gazières,
+  le régime la porte à ce montant une fois la pension du régime général
+  demandée. Le modèle ne fait pas encore cette comparaison : il peut servir trop
+  peu à l'agent parti tôt et mieux payé ensuite.
 - **Le temps partiel.** Il compte à temps plein dans la durée d'assurance, et
   seulement à sa quotité dans les services qui liquident une pension de la
   fonction publique — sauf le temps partiel thérapeutique, le temps partiel de
@@ -704,8 +714,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
 - **Ce qui compte en services dans les régimes spéciaux.** La pension des
   dix-huit régimes spéciaux du catalogue se proratise, comme celle de la
   fonction publique, sur des services et non sur une durée d'assurance ; mais
-  ce que chacun retient comme service tient à son propre règlement, et aucun
-  n'a été lu. La règle tirée des articles L. 5 et L. 9 du code des pensions —
+  ce que chacun retient comme service tient à son propre règlement. Ceux de la
+  SNCF, de la RATP et des industries électriques et gazières n'ont été lus que
+  pour la durée qui ouvre la pension : les congés de maladie, de maternité et
+  d'accident du travail y comptent, et le modèle n'y met pas encore le congé
+  parental. La règle tirée des articles L. 5 et L. 9 du code des pensions —
   le chômage n'ouvre aucun service, les congés de maladie et de maternité en
   ouvrent, le congé parental dans la limite de trois ans par enfant — ne
   s'applique donc qu'à la famille `fonction_publique`. Partout ailleurs, une

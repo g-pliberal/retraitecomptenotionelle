@@ -1935,7 +1935,7 @@ def _mesurer_la_section_b(exemple: dict, carriere, cle: str, droit) -> dict:
             "cout_a_115": round(cout * majoration, 2)}
 
 GRANDEURS_DU_RESULTAT = {"trimestres_valides", "trimestres_requis", "taux_liquidation",
-                         "pension_base_sur_sam"}
+                         "pension_base_sur_sam", "trimestres_de_coordination"}
 
 
 def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool = False,
@@ -2061,18 +2061,23 @@ def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool 
         # Les années de services actifs de l'agent des IEG, comme la saisie les
         # déclare : zéro, un agent sédentaire.
         communs["invalidite"] = {"services_actifs_ieg": float(c["services_actifs_ieg"])}
-    if "releve_entier" in c:
+    if "releve_entier" in c or "releve_par_statut" in c:
         # Le relevé de carrière, année par année, comme le simulateur le lit :
         # chaque ligne est une année civile et son salaire brut, au régime de
-        # l'affiliation ; rien n'est reconstitué ni projeté. Une grille du
-        # salaire annuel moyen (action 194) pose ainsi ses salaires elle-même.
+        # l'affiliation, ou du statut que la période nomme ; rien n'est
+        # reconstitué ni projeté. Une grille du salaire annuel moyen (action
+        # 194) pose ainsi ses salaires elle-même.
         options = dict(
             annee_naissance=naissance.annee, sexe=communs["sexe"],
             releve=[LigneRelevee(int(annee), c["affiliation"], float(salaire))
-                    for annee, salaire in c["releve_entier"]],
+                    for annee, salaire in c.get("releve_entier") or ()]
+            + [LigneRelevee(annee, statut, float(salaire), *trimestres)
+               for debut, fin, statut, salaire, *trimestres in c.get("releve_par_statut") or ()
+               for annee in range(debut, fin + 1)],
             age_liquidation=age, mois_naissance=naissance.mois, jour_naissance=jour,
             nombre_enfants=communs["nombre_enfants"],
-            naissances_enfants=communs["naissances_enfants"])
+            naissances_enfants=communs["naissances_enfants"],
+            **{cle: communs[cle] for cle in ("invalidite",) if cle in communs})
         carriere = pont.carriere_des_donnees(_rendu(
             droit, "simulateur.carriere_releve", pont.SIMULATEUR, options))
         # Le résultat, que lisent les grandeurs de la liquidation (la grille du
@@ -2320,6 +2325,15 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
                                    .replace(",", ""))
                 for p in resultat["pensions_par_regime"]
                 if p["regime"] in exemple["attendu"][cle]}
+    if cle == "trimestres_de_coordination":
+        # Ceux que la formule affichée du régime général dit dus par le régime
+        # spécial qui ne pensionne pas (« dont 20 trimestres en pension de
+        # coordination »), zéro quand elle n'en dit rien.
+        generale = next(p for p in resultat["pensions_par_regime"]
+                        if p["regime"] == "regime_general")
+        lu = re.search(r"dont ([0-9]+) trimestres en pension de coordination",
+                       generale["detail"])
+        return int(lu[1]) if lu else 0
     if cle == "taux_des_regimes":
         # Le taux qu'écrit la formule affichée d'un régime en annuités
         # (« SR … × taux 44.400 % × … »), décote faite : ce que la caisse des

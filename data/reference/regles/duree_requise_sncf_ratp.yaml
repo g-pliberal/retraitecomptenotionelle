@@ -402,11 +402,6 @@ versions:
       compter de 1973
   exemples: aucun trouvé
 approximations:
-- version: [calendrier_de_2008]
-  ecart: >-
-    les pensions du second semestre de 2008, que le modèle liquide sous sa période d'avant
-    la réforme, gardent 150 trimestres au lieu de 151
-  effet: au plus 0,7 % de pension
 - version: [tables_de_2023]
   regime: sncf
   ecart: >-
@@ -532,6 +527,10 @@ historique:
   durée par année avant soixante ans (`ratp_avant_60`). Reste approchée : les pensions du
   second semestre de 2008, la durée par année de l'article 12-1 de la SNCF, et l'agent
   présumé agent de conduite ou roulant.
+- >-
+  2026-12-27 — le second semestre de 2008 n'est plus approché : l'agent qui réunit alors les
+  conditions doit 151 trimestres, ainsi l'agent de conduite né en août 1958, parti à cinquante
+  ans.
 reformes:
 - regimes_speciaux_2008
 - touraine_2014

@@ -285,6 +285,10 @@ class AnneeCarriere:
     #: autre année : seul le scénario 1 le renseigne, sur sa propre copie de
     #: la carrière (voir `droit.coordonner.retablir`).
     revenu_retabli: float = 0.0
+    #: Le statut sous lequel la coordination d'un régime spécial porte l'année au régime
+    #: général, et le régime spécial qui en doit la part de pension : voir carriere.js.
+    retabli_sous: str = ""
+    coordonne_par: str = ""
     #: Les jours de services que le RELEVÉ porte pour l'année : ses trimestres,
     #: fractions comprises, à quatre-vingt-dix jours le trimestre. Le code des
     #: pensions compte ses services au jour et ne les arrondit qu'au décompte

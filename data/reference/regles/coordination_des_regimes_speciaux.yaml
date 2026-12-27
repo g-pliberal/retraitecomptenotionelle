@@ -1,0 +1,406 @@
+# Écrite le 27 décembre 2026 (action 193), avec la durée minimale de la SNCF, de la RATP et des
+# industries électriques et gazières, que `legislation/services_ouvrant_pension.csv` porte.
+schema_version: 1
+id: coordination_des_regimes_speciaux
+intitule: >-
+  L'agent qui quitte la SNCF, la RATP, les industries électriques et gazières ou la Caisse
+  autonome nationale des mines sans la durée de services qui ouvre une pension de son régime a
+  droit aux avantages que le régime général lui aurait servis (code de la sécurité sociale,
+  D. 173-1 à D. 173-3). Son régime spécial lui en paie la part de ses années, la pension de
+  coordination : ses trimestres, dans ce que ceux du régime général laissent de la durée maximum,
+  au taux du régime général et à son salaire annuel moyen, ou, depuis la lettre ministérielle du
+  16 juin 1987, à celui des salaires du régime spécial, plafonnés, quand il est meilleur
+  (circulaire Cnav n° 2007/3) ; et une complémentaire, aux règles de l'Arrco ou de l'Agirc à la
+  SNCF et à la RATP, de l'Ircantec aux autres. Depuis le 1er juillet 2008, les industries
+  électriques et gazières rétablissent leur agent au régime général et à l'Ircantec, comme la
+  fonction publique, à son dernier salaire ; depuis le 31 mars 2018, à l'Agirc-Arrco.
+domaine: coordination
+regimes: [sncf, ratp, ieg, canssm_personnel, assurances_sociales, regime_general, unirs, arrco,
+  arrco_tranche_2, agirc_arrco, ipacte, igrante, ircantec]
+etape: coordonner_les_affiliations
+face: droit
+etat: approchee
+lit:
+- les années au régime spécial, congés de maladie, de maternité et d'accident de l'agent en
+  fonctions compris, comptées contre la durée de services qui y ouvre une pension
+- la période d'invalidité de l'agent en fonctions, qui le met en réforme à la SNCF et à la RATP
+- le salaire soumis à retenue de chaque année, et le dernier
+- liquidation.date_effet
+ecrit:
+- les années du régime spécial portées au régime général et à la complémentaire, et leur salaire
+- le régime spécial qui doit la part de pension de chacune (`coordonne_par`)
+- la pension de coordination dans celle du régime général, et son minimum contributif à part
+dates_qui_decident:
+- liquidation.date_effet
+# `regimes` : les régimes spéciaux qui coordonnent. `sous` : le statut dont les régimes, général
+# et complémentaires, reçoivent leurs années. `salaire` : celui que le régime général porte au
+# compte de l'année, `de_chaque_annee` (D. 173-2) ou le `dernier` (D. 173-16, le rétablissement,
+# où aucune part n'est due par le régime spécial). `au_depart_depuis` : le statut `sous` de qui
+# part depuis cette date. `reforme` : l'agent mis en réforme a la pension du régime quelle que
+# soit sa durée. `payeur`, qui paie la part, et `texte`, celui qui la lui fait payer : ce que dit
+# le détail de la pension. `salaire_moyen` : le salaire annuel moyen de cette part, `commun` à
+# tous les salaires, celui du `regime_general`, ou `le_plus_avantageux` de celui-ci et de celui du
+# régime spécial (`pensionDeCoordination`, moteur/js/droit/liquider.js).
+versions:
+- id: avant_1950
+  statut: supposee
+  hypothese: >-
+    la coordination d'avant le décret n° 50-132 n'est pas lue ; l'agent parti sans la durée de
+    son régime garde la pension au prorata que le modèle lui sert
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 27 décembre 2026 dans l'index LEGI : le décret n° 50-132 du 20 janvier 1950 est le
+    plus ancien texte de coordination entre le régime général et les régimes spéciaux qu'il porte.
+  bornes:
+    liquidation.date_effet: [null, 1950-01-29]
+  contenu:
+    droit: aucune règle appliquée
+    parametres:
+      salaire_moyen: commun
+      regimes: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, circulaire Cnav n° 2007/3, réponses ministérielles de 1988 à 2000 et pages
+    de la CPRPF, de la CNIEG et de la CRP RATP : aucun d'avant 1950
+- id: decret_de_1950
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006761399, article: "décret n° 50-132, article 1er", en_vigueur: 1950-01-29, lu_le: 2026-12-27}
+  - id: LEGIARTI000006761400
+    article: même décret, article 2
+    en_vigueur: 1950-01-29
+    lu_le: 2026-12-27
+    citation: >-
+      « droit, en ce qui concerne l'assurance vieillesse, aux avantages dont ils auraient bénéficié
+      sous le régime général des assurances sociales si ce régime leur avait été applicable durant
+      la ou les périodes où ils ont été soumis à un régime spécial de retraites postérieurement au
+      30 juin 1930 »
+  - id: LEGIARTI000006761401
+    article: même décret, article 3
+    en_vigueur: 1950-01-29
+    lu_le: 2026-12-27
+    citation: >-
+      « La charge desdits avantages est répartie entre les différents régimes de retraites auquel
+      l'assuré a été soumis proportionnellement aux périodes d'affiliation à chacun desdits
+      régimes » ; « Chaque régime effectue le service de la fraction des avantages dont il a la
+      charge »
+  - {id: LEGIARTI000006761409, article: "même décret, article 8", en_vigueur: 1950-01-29, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006632496, article: "décret n° 46-1541, annexe 3, article 3, paragraphe 2, et article 4, paragraphe 2", en_vigueur: 1946-06-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006368128, article: "décret n° 70-1277, article 9", en_vigueur: 1971-01-01, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006761400
+  bornes:
+    liquidation.date_effet: [1950-01-29, 1974-07-01]
+  contenu:
+    droit: >-
+      L'assuré du régime général et d'un régime spécial, ou d'un régime spécial seul qu'il a quitté
+      sans droit à pension, reçoit les avantages du régime général pour toutes ses années depuis
+      juillet 1930, ses salaires du régime spécial réputés cotisés dans la limite du plafond : une
+      seule pension, de tous ses salaires, que chaque régime paie à proportion de ses années.
+      L'Ircantec valide celles des industries électriques et gazières, que l'article 9 de son
+      décret nomme.
+    parametres:
+      salaire_moyen: commun
+      texte: "décret n° 50-132 du 20 janvier 1950, art. 3"
+      regimes:
+        sncf: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la SNCF}
+        ratp: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la RATP}
+        ieg: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la caisse des industries électriques et gazières}
+        canssm_personnel: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la Caisse des dépôts}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, circulaire Cnav n° 2007/3, réponses ministérielles de 1988 à 2000 et pages
+    de la CPRPF, de la CNIEG et de la CRP RATP : aucun d'avant 1974
+- id: decret_de_1975
+  statut: lue
+  textes:
+  - id: LEGIARTI000006762043
+    article: décret n° 75-109, article 17
+    en_vigueur: 1975-02-26
+    lu_le: 2026-12-27
+    citation: >-
+      « Les avantages de vieillesse dus par le régime général […] sont déterminés sur la base des
+      seules périodes d'assurance valables au regard dudit régime »
+  - {id: LEGIARTI000006762045, article: "même décret, article 18", en_vigueur: 1975-02-26, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006762047, article: "même décret, article 20", en_vigueur: 1975-02-26, lu_le: 2026-12-27, citation: "s'appliquent aux avantages prenant effet postérieurement au 30 juin 1974"}
+  - {id: LEGIARTI000006747866, article: "code de la sécurité sociale, R. 173-4", en_vigueur: 1985-12-21, lu_le: 2026-12-26}
+  - {id: LEGIARTI000006735520, article: "même code, D. 173-3", en_vigueur: 1985-12-21, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006762043
+  bornes:
+    liquidation.date_effet: [1974-07-01, 1987-06-16]
+  contenu:
+    droit: >-
+      Le régime général ne calcule plus sa pension que sur ses propres périodes, et liquide celle
+      que le régime spécial doit pour les siennes. La circulaire Cnav n° 79-76 du 7 juillet 1976
+      réduit la durée du régime spécial à ce que celle du régime général laisse de la durée
+      maximum. Le salaire annuel moyen des deux est celui du régime général : la lettre
+      ministérielle du 16 juin 1987 n'y a dérogé qu'ensuite.
+    parametres:
+      salaire_moyen: regime_general
+      texte: "décret n° 50-132 du 20 janvier 1950, art. 3"
+      regimes:
+        sncf: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la SNCF}
+        ratp: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la RATP}
+        ieg: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la caisse des industries électriques et gazières}
+        canssm_personnel: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la Caisse des dépôts}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, circulaire Cnav n° 2007/3, réponses ministérielles de 1988 à 2000 et pages
+    de la CPRPF, de la CNIEG et de la CRP RATP : aucun de 1974 à 1987
+- id: lettre_de_1987
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006735518, article: "code de la sécurité sociale, D. 173-1", en_vigueur: 1985-12-21, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006735519, article: "même code, D. 173-2", en_vigueur: 1985-12-21, lu_le: 2026-12-27}
+  - id: LEGIARTI000006735520
+    article: même code, D. 173-3
+    en_vigueur: 1985-12-21
+    lu_le: 2026-12-27
+    citation: >-
+      « Chaque régime auquel l'assuré a été affilié supporte la charge de la prestation qui lui
+      incombe, sur la base des seules périodes valables au regard dudit régime, postérieures au
+      30 juin 1930 et antérieures à la date de l'entrée en jouissance »
+  - {id: LEGIARTI000006735527, article: "même code, D. 173-9", en_vigueur: 1985-12-21, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006747863, article: "même code, R. 173-1", en_vigueur: 1985-12-21, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006747866, article: "même code, R. 173-4", en_vigueur: 1985-12-21, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006368129, article: "décret n° 70-1277, article 9", en_vigueur: 1990-11-25, lu_le: 2026-12-26}
+  nee_de: LEGIARTI000006735520
+  bornes:
+    liquidation.date_effet: [1987-06-16, 2008-07-01]
+  contenu:
+    droit: >-
+      « Par dérogation apportée par la lettre ministérielle du 16 juin 1987, le salaire annuel
+      moyen est déterminé, lorsque l'intéressé y trouve avantage, à partir des salaires perçus
+      durant la période d'affiliation au régime spécial » (circulaire Cnav n° 2007/3, point 11),
+      sur le nombre d'années du régime général (point 12). « Il n'est pas envisagé de faire masse
+      des meilleurs salaires » des deux (réponse à la question écrite n° 1394, 28 juin 1993). La
+      part du régime spécial est portée au minimum contributif « au prorata » de sa durée (point 4).
+    parametres:
+      salaire_moyen: le_plus_avantageux
+      texte: "code de la sécurité sociale, D. 173-3"
+      regimes:
+        sncf: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la SNCF}
+        ratp: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la RATP}
+        ieg: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la caisse des industries électriques et gazières}
+        canssm_personnel: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la Caisse des dépôts}
+  exemples:
+  - cnav_2007_3_coordination_exemple_1
+  - cnav_2007_3_coordination_exemple_2
+  - cnav_2007_3_coordination_exemple_3
+- id: ieg_retablis_en_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006735520, article: "code de la sécurité sociale, D. 173-3", en_vigueur: 1985-12-21, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019108282, article: "décret n° 2008-639 (SNCF), article 33", en_vigueur: 2008-07-01, lu_le: 2026-12-26, citation: "la garantie des avantages dont ils auraient bénéficié s'ils avaient été bénéficiaires du régime général"}
+  - {id: LEGIARTI000047913991, article: "décret n° 2008-637 (RATP), article 6, I", en_vigueur: 2025-01-01, lu_le: 2026-12-27, citation: "Par dérogation, cette durée est de quinze ans pour les assurés ayant quitté le service de la régie avant le 1er juillet 2008"}
+  - id: LEGIARTI000019104869
+    article: décret n° 2008-637 (RATP), article 44
+    en_vigueur: 2008-07-01
+    lu_le: 2026-12-26
+    citation: "conformément à la réglementation applicable en matière de coordination vieillesse"
+  - {id: LEGIARTI000047910440, article: "même décret, article 44", en_vigueur: 2023-09-01, lu_le: 2026-12-26}
+  - {id: LEGIARTI000019104807, article: "même décret, article 13", en_vigueur: 2008-07-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019104823, article: "même décret, article 14", en_vigueur: 2008-07-01, lu_le: 2026-12-27, citation: "entre la date d'admission et le dernier jour du mois au cours duquel ils quittent la régie"}
+  - id: LEGIARTI000050710729
+    article: même décret, article 14
+    en_vigueur: 2024-12-04
+    lu_le: 2026-12-27
+    citation: >-
+      « Il est procédé à la liquidation d'une pension de retraite de réforme immédiate quelle que
+      soit la durée des services accomplis par l'intéressé au moment de la cessation de ses
+      fonctions »
+  - {id: LEGIARTI000019108256, article: "décret n° 2008-639 (SNCF), article 2", en_vigueur: 2008-07-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000048897016, article: "même décret, article 2", en_vigueur: 2024-01-07, lu_le: 2026-12-27, citation: "Il est procédé à la liquidation d'une pension de réforme quelle que soit la durée de services accomplis par l'agent"}
+  - {id: LEGIARTI000019108298, article: "même décret, article 7", en_vigueur: 2008-07-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000054622844, article: "même décret, article 7", en_vigueur: 2026-08-07, lu_le: 2026-12-27, citation: "La durée de service à prendre en compte pour la détermination du droit […] est la durée de l'affiliation"}
+  - {id: LEGIARTI000048897070, article: "même décret, article 33", en_vigueur: 2024-01-07, lu_le: 2026-12-27}
+  - {id: LEGIARTI000053335453, article: "code de la sécurité sociale, R. 173-4", en_vigueur: 2026-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019226006, article: "décret n° 46-1541 (IEG), annexe 3, article 43", en_vigueur: 2008-07-01, lu_le: 2026-12-26, citation: "selon les dispositions des articles D. 173-15 à D. 173-20"}
+  - {id: LEGIARTI000036754954, article: "décret n° 70-1277, article 9", en_vigueur: 2018-03-31, lu_le: 2026-12-26}
+  - {id: LEGIARTI000036755043, article: "décret n° 46-1541 (IEG), annexe 3, article 43", en_vigueur: 2018-03-31, lu_le: 2026-12-27, citation: "Ces droits sont également rétablis aux institutions de retraite complémentaire mentionnées à l'article L. 921-4"}
+  - {id: JORFARTI000036750544, article: "décret n° 2018-214, article 3", en_vigueur: 2018-03-31, lu_le: 2026-12-27, citation: "demeure applicable aux assurés dont les droits ont été rétablis à l'institution de retraite complémentaire des agents non titulaires […] avant l'entrée en vigueur dudit décret"}
+  - {id: LEGIARTI000052046924, article: "décret n° 46-1541 (IEG), annexe 3, articles 1er et 43", en_vigueur: 2025-08-06, lu_le: 2026-12-27, citation: "l'ensemble des périodes cotisées et effectivement travaillées ainsi que les arrêts de travail visés au a du paragraphe 1er et aux paragraphes 2, 3 et 4 de l'article 22 du statut national"}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      La SNCF garde la garantie du régime général à tous ses agents, et doit à celui qui part sans
+      droit « un avantage de retraite complémentaire déterminé, selon le niveau occupé par les
+      intéressés », aux règles de l'Arrco ou de l'Agirc (article 33) ; la RATP le rétablit au
+      régime général et à l'Agirc ou à l'Arrco (article 44). Les industries électriques et
+      gazières le rétablissent au régime général et à l'Ircantec comme un fonctionnaire, au
+      dernier salaire (D. 173-16), quelle que soit la date de son départ, dès lors que ses droits
+      ne sont pas liquidés ; à l'Agirc-Arrco, quand ils n'étaient pas rétablis à l'Ircantec le
+      31 mars 2018 (décret n° 2018-214, articles 2 et 3), ce que le modèle lit sur la date du
+      départ. La durée d'un an, ou de quinze, est celle de l'affiliation : les congés de maladie,
+      de maternité et d'accident de l'agent en fonctions y comptent, et aux industries électriques
+      et gazières l'invalidité que le régime sert. L'agent que la SNCF ou la RATP met en réforme a
+      la pension de son régime quelle que soit sa durée.
+    parametres:
+      salaire_moyen: le_plus_avantageux
+      texte: "code de la sécurité sociale, D. 173-3"
+      regimes:
+        sncf: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la SNCF}
+        ratp: {sous: salarie_prive_non_cadre, salaire: de_chaque_annee, reforme: true, payeur: la caisse de la RATP}
+        ieg:
+          sous: contractuel_public
+          salaire: dernier
+          au_depart_depuis: {date: "2018-03-31", sous: salarie_prive_non_cadre}
+        canssm_personnel: {sous: contractuel_public, salaire: de_chaque_annee, payeur: la Caisse des dépôts}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, pages de la CPRPF, de la CNIEG et de la CRP RATP : aucun depuis juillet
+    2008. Le calcul est celui des exemples de la circulaire Cnav n° 2007/3, à la version d'avant
+approximations:
+- version: [decret_de_1950, decret_de_1975, lettre_de_1987, ieg_retablis_en_2008]
+  ecart: >-
+    la complémentaire suppose l'agent de la SNCF et de la RATP sous le niveau de l'Agirc, que la
+    saisie ne demande pas : ses points sont ceux de l'Arrco d'un non-cadre. C'est le cas le plus
+    fréquent : la caisse de la RATP servait 3 161 complémentaires aux règles de l'Arrco et 247 à
+    celles de l'Agirc (rapport d'activité de 2018, connu par une recherche en ligne, le document
+    n'ayant pu être ouvert). La page de résultats le dit à l'agent
+  effet: non mesuré
+- version: [decret_de_1950, decret_de_1975]
+  ecart: >-
+    la complémentaire est servie quelle que soit la date de la pension : une question écrite de
+    1998 (n° 2213) la dit due à la SNCF pour les pensions d'après le 1er juillet 1980 seulement,
+    sans que le texte en soit trouvé, et la date de la RATP ne l'est pas. Avant 1990, la
+    validation de l'Ircantec, sur demande, est présumée demandée
+  effet: non mesuré
+- version: [decret_de_1950, decret_de_1975, lettre_de_1987, ieg_retablis_en_2008]
+  ecart: >-
+    l'assuré qui n'a que des années au régime spécial, moins de cinq, reçoit la même pension avant
+    le 21 décembre 1985, quand l'article 8 du décret n° 50-132 la lui refusait ; le reliquat des
+    cotisations remboursé à l'agent (D. 173-12) n'est pas compté ; la pension de coordination est
+    servie avec celle du régime général, dans la même ligne, qui dit qui la paie
+  effet: non mesuré
+- version: [decret_de_1950, decret_de_1975, lettre_de_1987, ieg_retablis_en_2008]
+  ecart: >-
+    la mise en réforme se lit d'une période d'invalidité déclarée au bout du dernier emploi à la
+    SNCF ou à la RATP, et la page dit comment la saisir ; la pension est servie à la date demandée,
+    quand la réforme l'ouvre dès la fin des fonctions ; les règlements d'avant juillet 2008, qui
+    n'ont pas été lus, sont supposés l'ouvrir de même
+  effet: non mesuré
+- version: [decret_de_1950, decret_de_1975, lettre_de_1987, ieg_retablis_en_2008]
+  ecart: >-
+    le congé parental n'entre pas dans la durée exigée, quand la SNCF en compte une année par
+    enfant né avant juillet 2008 et trois ensuite (article 7, V), et la RATP pour les naissances
+    depuis juillet 2008 (article 19) ; ni l'année par enfant que les industries électriques et
+    gazières ajoutaient aux quinze ans de la mère de trois enfants (annexe 3, article 3, rédaction
+    de 1946)
+  effet: non mesuré
+- version: [lettre_de_1987]
+  ecart: >-
+    la lettre ministérielle du 16 juin 1987, connue par la circulaire n° 2007/3 seule, est supposée
+    valoir pour les pensions qui prennent effet depuis sa date
+  effet: non mesuré
+- version: [ieg_retablis_en_2008]
+  ecart: >-
+    depuis le 1er septembre 2023, la RATP rétablit aussi l'agent des régimes alignés selon la
+    liquidation unique (article 44, 1° bis) : le modèle garde la règle de la circulaire
+  effet: non mesuré
+- version: [ieg_retablis_en_2008]
+  ecart: >-
+    l'agent parti des industries électriques et gazières avant le 31 mars 2018 est supposé déjà
+    rétabli à l'Ircantec ce jour-là, où le décret n° 2018-214 (article 3) laisse ses droits. C'est
+    probable de qui est parti de juillet 2008 à mars 2017, la caisse versant « dans un délai d'un
+    an à compter de la radiation » (D. 173-16) ; ce l'est moins de qui est parti dans l'année qui
+    précède, ou avant juillet 2008, que rien ne montre rétabli : l'Agirc-Arrco leur serait due.
+    Celui qui part depuis est supposé non cadre. L'article 9 du décret n° 70-1277, dans sa
+    rédaction du même jour, nomme encore les industries électriques et gazières parmi les régimes
+    que l'Ircantec valide : l'article 43 de leur annexe, qui leur est propre, est suivi
+  effet: non mesuré
+effet: >-
+  Tout agent parti de la SNCF ou de la RATP avant juillet 2008 à moins de quinze ans de services,
+  ou depuis à moins d'un an, et, pour une pension d'avant juillet 2008, des industries électriques
+  et gazières. Le modèle leur servait, jusqu'au 27 décembre 2026, une pension du régime au
+  prorata, sur le dernier traitement. Né le 15 janvier 1960, agent de la SNCF de vingt à trente
+  ans, puis salarié du privé, non cadre, au salaire moyen, parti à soixante-quatre ans :
+  31 239,41 € par an, dont 6 405,53 € de la SNCF ; désormais 30 231,96 €, dont 22 602,90 € du
+  régime général et de la pension de coordination, 6 526,59 € de l'Arrco et 1 102,47 € de
+  l'Agirc-Arrco. À la RATP, les mêmes montants.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    L'avantage garanti à l'agent que son régime pensionne : la pension du régime spécial est
+    « imputée » sur la part de coordination (D. 173-3, dernier alinéa ; SNCF, article 33, premier
+    alinéa ; réponses n° 6199 de 1988, n° 1550 de 1993 et n° 44684 de 2000), et portée à elle quand
+    celle-ci est plus forte, une fois la pension du régime général demandée. Le modèle ne le fait
+    pas encore.
+  - >-
+    La lettre ministérielle du 16 juin 1987 et la circulaire Cnav n° 79-76 du 7 juillet 1976,
+    connues par la circulaire n° 2007/3 ; les circulaires de la Cnav d'après 2017, la base de la
+    caisse étant fermée le 27 décembre 2026.
+  - >-
+    La coordination de la Banque de France, de la CRPCEN, de l'Opéra et de la Comédie-Française
+    avant leurs réformes, que D. 173-1 couvre aussi, et le règlement complémentaire de chacune.
+  lectures:
+  - type: autre
+    reference: >-
+      circulaire Cnav n° 2007/3 du 8 janvier 2007, « Coordination entre le régime général et les
+      régimes spéciaux de retraite […] Détermination de l'avantage garanti par les régimes
+      spéciaux », entière
+    url: https://documents.gereso.com/client/edition/docs-edition/pratique/retraite/docs/circulairecnav2007-3-8-1-2007.pdf
+    date: 2026-12-26
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, D. 173-1 à D. 173-20 et R. 173-1 à R. 173-4 ; décrets n° 50-132,
+      articles 1er à 9, et n° 75-109, articles 16 à 20 ; décrets n° 2008-637, 2008-639 et 46-1541,
+      annexe 3, dans l'index LEGI du dépôt ; décret n° 2018-214 du 29 mars 2018, dans celui du JORF
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      réponses ministérielles aux questions écrites n° 64531 (1992) et n° 1394 (28 juin 1993), le
+      choix du salaire annuel moyen ; n° 2213 (4 mai 1998), les quinze ans du règlement de la SNCF,
+      ses articles 10 et 11 ; n° 26545 (21 juin 1999), « les IEG versent aux agents concernés une
+      pension de base liquidée selon les règles du régime général » ; n° 6199 (1988), n° 1550 (23
+      août 1993) et n° 44684 (23 octobre 2000), l'avantage garanti
+    url: https://questions.assemblee-nationale.fr/dyn/11/questions/QANR5L11QE2213.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, fiche de la CRP RATP, juillet 2024 : « pension de
+      Sécurité sociale de coordination » et complémentaire aux règles de l'Agirc-Arrco à moins de
+      quinze ans de services avant juillet 2008, d'un an depuis ; fiche de la CPRPF
+    date: 2026-12-26
+code:
+  moteur: >-
+    `retablir` lit, pour chaque régime que la version de la date d'effet nomme, le droit de
+    l'agent (`droitAPension`, sur la durée de `legislation/services_ouvrant_pension.csv`) : ses
+    années, au trimestre quand un relevé les compte, les congés qui touchent son emploi
+    (`anneesEnPoste`), dont le dernier retarde son départ, et, aux IEG, l'invalidité servie ;
+    aucune durée n'est exigée du réformé (`reforme`). Sans
+    pension, chacune de ses années va aux régimes du statut `sous` (`retabli_sous`), à son propre
+    salaire ou au dernier, et garde le régime qui en doit la part (`coordonne_par`) ; l'année d'un
+    chômage ou d'un congé y va sans salaire, le régime général la comptant à sa façon.
+    `compter` range à part les trimestres que ces régimes doivent, dans la place que ceux du
+    régime général laissent chaque année ; `liquider` les réduit à ce qui reste de la durée
+    maximum, partagé entre les régimes spéciaux au prorata, donne à chaque part son salaire annuel
+    moyen, et sert le tout dans la ligne du régime général, que le détail partage ; il les ôte du
+    partage des années entre régimes alignés (`dusParDesRegimesSpeciaux`) ; `completer` porte
+    chaque part à son minimum contributif, depuis avril 1983. La coordination suit la date où le
+    régime général commence, quand elle n'est pas celle qui est demandée (`departsEtDemandes`).
+  javascript: >-
+    moteur/js/droit/coordonner.js : FICHE_DE_LA_COORDINATION, coordinationDesRegimesSpeciaux,
+    retablir, droitAPension, anneesEnPoste, regimesDe ; moteur/js/carriere.js :
+    auxTrimestresDuReleve ;
+    moteur/js/droit/ieg.js : invaliditeServie ; moteur/js/droit/compter.js : Durees ;
+    moteur/js/droit/liquider.js : pensionDeCoordination ; moteur/js/droit/completer.js :
+    completer ; moteur/js/droit/departs.js : departsEtDemandes ; moteur/js/pages.js :
+    sansPensionDeSonRegime
+  parametres: >-
+    contenu.parametres de chaque version : salaire_moyen, texte, regimes ;
+    legislation/services_ouvrant_pension.csv : sncf, ratp, ieg, canssm_personnel, radiation_depuis,
+    annees, pension_depuis ; legislation/affiliations.yaml :
+    affiliations.salarie_prive_non_cadre.periodes, affiliations.contractuel_public.periodes
+  tests: [tests/test_coordination_regimes_speciaux.py, tests/test_canssm_personnel.py,
+    tests/test_priorite_enfants.py]
+historique:
+- >-
+  2026-12-27 — créée, pour la SNCF, la RATP et les industries électriques et gazières, que le
+  modèle pensionnait au prorata sans condition de durée, et reprend le personnel de la Caisse
+  autonome nationale des mines, coordonné depuis le 2 décembre 2026 sur un seul salaire annuel
+  moyen de toutes ses années.
+reformes: []

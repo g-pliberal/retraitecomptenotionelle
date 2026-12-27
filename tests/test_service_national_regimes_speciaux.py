@@ -134,11 +134,12 @@ def test_avant_2008_ces_deux_mois_n_ouvrent_pas_le_droit(simulateur):
     """Les quinze ans se comptent sur les services « non majorés » (annexe 3 de 1946, article
     1er, paragraphe 5) : appelé en 1965, agent de 1966 à octobre 1979, quatorze ans et dix
     mois, quinze ans avec la majoration. Parti en février 2006, l'année reste au régime
-    général : vingt-neuf ans."""
+    général : vingt-neuf ans, 116 des 154 trimestres, et les IEG paient les 38 autres."""
     pensions = _pensions(simulateur, [(PRIVE, 1963), ("agent_ieg", 1966),
                                       (PRIVE, 1979 + 10 / 12)], {1965: APPEL},
                          naissance=1945, liquidation=61.0)
-    assert "× 116/154" in pensions["regime_general"]
+    assert "ieg" not in pensions
+    assert "× 154/154, dont 38 trimestres en pension de coordination" in pensions["regime_general"]
 
 
 def test_depuis_2008_un_an_aux_ieg_suffit_meme_a_qui_est_parti_avant(simulateur):
@@ -477,11 +478,12 @@ def test_l_annee_ouvre_le_droit_quand_le_reglement_le_dit(
 def test_l_annee_n_ouvre_pas_le_droit_a_la_sncf_ni_a_la_ratp(simulateur, statut, regime):
     """Les quinze ans de l'agent parti avant juillet 2008 sont « dans l'entreprise » (SNCF,
     réponse à la question écrite n° 2213, JO du 4 mai 1998), « accomplis à la régie » (RATP,
-    décret n° 2008-637, article 6) : quatorze ans, et l'année reste au régime général."""
+    décret n° 2008-637, article 6) : quatorze ans, et l'année reste au régime général, qui en a
+    120 trimestres sur 169 ; l'entreprise paie les 49 autres, sans pension de son régime."""
     pensions = _pensions(simulateur, [(PRIVE, 1982), (statut, 1984), (PRIVE, 1998)],
                          {1983: APPEL})
-    assert "× 56/" in pensions[regime]
-    assert "× 120/169" in pensions["regime_general"]
+    assert regime not in pensions
+    assert "× 169/169, dont 49 trimestres en pension de coordination" in pensions["regime_general"]
 
 
 def test_l_annee_n_ouvre_pas_le_droit_a_la_seita(simulateur):
@@ -535,7 +537,7 @@ def test_l_annee_est_un_service_valable_pour_le_minimum_de_la_sncf(simulateur, m
     # Quatre ans à la SEITA.
     ([("agent_seita", 1979), ("agent_sncf", 1996)], 1982, {"naissance": 1960}, {"sncf": 116}),
     # Neuf ans à la SNCF, partis avant 2008.
-    ([("agent_sncf", 1980), ("agent_ieg", 1990)], 1983, {}, {"sncf": 36, "ieg": 149})])
+    ([("agent_sncf", 1980), ("agent_ieg", 1990)], 1983, {}, {"ieg": 149})])
 def test_l_annee_faite_dans_un_regime_sans_pension_va_au_suivant(
         simulateur, metiers, appel, options, attendus):
     """« Dès lors qu'une pension peut être liquidée au titre dudit régime » : quatre trimestres
@@ -724,11 +726,12 @@ def test_la_cci_reprise_par_le_regime_general_apres_un_premier_depart(simulateur
 def test_l_annee_d_un_regime_jamais_exerce_suit_les_annees_retablies(simulateur):
     """Né en 1954, appelé en 1972 sous le statut des IEG, où il n'a pas travaillé, quatorze ans
     à la RATP, quatorze à la SEITA, puis artisan : le régime général, qui reprend les années
-    de la SEITA, compte l'appel, et non le régime des artisans."""
+    de la SEITA, compte l'appel, et non le régime des artisans : soixante trimestres, et les
+    cinquante-six que paie la RATP."""
     pensions = _pensions(simulateur, [("agent_ieg", 1972), ("agent_ratp", 1973),
                                       ("agent_seita", 1987), ("artisan", 2001)],
                          {1972: APPEL}, naissance=1954, liquidation=55.1)
-    assert "× 60/165" in pensions["regime_general"]
+    assert "× 116/165, dont 56 trimestres en pension de coordination" in pensions["regime_general"]
 
 
 def test_la_limite_d_age_des_ieg_compte_le_service(simulateur):

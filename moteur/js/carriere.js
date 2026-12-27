@@ -233,6 +233,14 @@ export class AnneeCarriere {
     //: l'année (D. 173-16). Zéro ailleurs : seul le scénario 1 le renseigne,
     //: sur sa propre copie de la carrière. Voir carriere.py.
     revenu_retabli = 0.0,
+    //: LA COORDINATION D'UN RÉGIME SPÉCIAL qui ne pensionne pas son agent, faute de durée :
+    //: le statut sous lequel l'année va au régime général, vide quand elle reste à son
+    //: régime ou suit le rétablissement de la fonction publique ; et le régime spécial qui
+    //: doit la part de pension de l'année (code de la sécurité sociale, D. 173-3), vide quand
+    //: le régime général la porte seul. Seul le scénario 1 les renseigne, sur sa propre copie
+    //: de la carrière (`coordonner.retablir`).
+    retabli_sous = "",
+    coordonne_par = "",
     //: Les jours de services que le RELEVÉ porte pour l'année : ses
     //: trimestres, fractions comprises, à quatre-vingt-dix jours le trimestre
     //: (R. 26). ``null`` hors d'un relevé qui les déclare : les mois de la
@@ -288,7 +296,7 @@ export class AnneeCarriere {
       services_fonction_publique, services_plafond_trimestres_par_enfant,
       reputes_cotises_nature,
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
-      revenu_retabli, jours_de_services, micro, forfait_conjoint,
+      revenu_retabli, retabli_sous, coordonne_par, jours_de_services, micro, forfait_conjoint,
       cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
       service_compte_sous, service_au_regime,
     });
@@ -2182,6 +2190,16 @@ export class Carriere {
     const debut = entree !== null && entree.annee === annee ? entree.mois : 1;
     const mois = Math.min(Math.round(ligne.fraction_annee * MOIS_PAR_AN), MOIS_PAR_AN - debut + 1);
     return mois > 0 ? [{ statut: affiliation, annee, debut, mois, quotite }] : [];
+  }
+
+  /** Cette tranche d'emploi, réduite aux trimestres de son année quand un relevé les dit. */
+  auxTrimestresDuReleve(tranche) {
+    const dits = this.lignesDe(tranche.annee).filter((ligne) => ligne.cotise
+      && ligne.affiliation === tranche.statut && ligne.jours_de_services !== null);
+    return dits.length === 0 ? tranche : {
+      ...tranche, mois: Math.min(tranche.mois, Math.round(
+        dits.reduce((total, ligne) => total + ligne.partDeServices, 0) * MOIS_PAR_AN)),
+    };
   }
 
   /**

@@ -47,8 +47,8 @@ def _pension(simulateur, metiers, actifs=None, naissance=1960, depart=62.0, insa
                  for statut, annee in metiers],
         invalidite={titre: annees for titre, annees in dites.items() if annees is not None}
         or None, **options)
-    return next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
-                if p.regime == "ieg")
+    return next((p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                 if p.regime == "ieg"), None)
 
 
 def _trimestres(pension) -> float:
@@ -157,13 +157,15 @@ def test_ce_sixieme_ne_porte_pas_la_pension_au_dela_de_75_pour_cent(simulateur):
     assert "taux 75.000% × 162/162" in pension.detail
 
 
-@pytest.mark.parametrize("sortie, trimestres", [(1984, 56), (1985, 70)])
-def test_avant_2008_ce_sixieme_n_ouvre_pas_le_droit(simulateur, sortie, trimestres):
+def test_avant_2008_ce_sixieme_n_ouvre_pas_le_droit(simulateur):
     """La pension demande quinze ans de services « non majorés » (annexe 3 de 1946, article 1er,
-    paragraphe 5) : l'agent de 1970 à 1983, quatorze ans, n'a pas le sixième, qui l'aurait
-    porté à seize ; celui de 1970 à 1984 l'a, deux ans et demi. Pension de janvier 2006."""
-    pension = _pension(simulateur, [(IEG, 1970), (PRIVE, sortie)], 17, naissance=1945, depart=61.0)
-    assert _trimestres(pension) == pytest.approx(trimestres, abs=0.01)
+    paragraphe 5) : l'agent de 1970 à 1983 n'en a que quatorze, que le sixième aurait portés à
+    seize, et le régime ne le pensionne pas ; celui de 1970 à 1984 a sa pension, et deux ans et
+    demi de plus. Pension de janvier 2006."""
+    def pension(sortie):
+        return _pension(simulateur, [(IEG, 1970), (PRIVE, sortie)], 17, naissance=1945, depart=61.0)
+    assert pension(1984) is None
+    assert _trimestres(pension(1985)) == pytest.approx(70, abs=0.01)
 
 
 @pytest.mark.parametrize("entree, sortie, trimestres", [(1984, 1998, 65), (1987, 1992, 23)])

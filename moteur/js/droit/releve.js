@@ -95,14 +95,16 @@ export class Releve {
     const faits = new Faits(carriere);
     const lignes = [];
     const cotisees = new Set();
-    const retablies = new Set();
+    // Les années qu'un régime sans pension rend au régime général, et la fiche qui le dit.
+    const retablies = new Map();
     carriere.lignes.forEach((ligne, i) => {
       for (const code of this.coordination.regimes[i]) {
         if (ligne.cotise && !this.gratuites.has(`${code}|${ligne.annee}`)) {
           cotisees.add(`${code}|${ligne.annee}`);
         }
-        if (ligne.revenu_retabli > 0) {
-          retablies.add(`${code}|${ligne.annee}`);
+        if (ligne.revenu_retabli > 0 || ligne.retabli_sous) {
+          retablies.set(`${code}|${ligne.annee}`, ligne.retabli_sous
+            ? coordonnerEtape.FICHE_DE_LA_COORDINATION : FICHE_RETABLISSEMENT);
         }
       }
     });
@@ -117,7 +119,7 @@ export class Releve {
           if (compte === "services") {
             fiche = FICHE_SERVICES;
           } else if (retablies.has(`${code}|${annee}`)) {
-            fiche = FICHE_RETABLISSEMENT;
+            fiche = retablies.get(`${code}|${annee}`);
           }
           lignes.push(ligneDuReleve(
             `${compte}_${code}_${annee}`, carriere.personne, fait,

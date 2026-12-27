@@ -8484,17 +8484,18 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 à six IA, à l'Union Retraite. Lire `docs/definitions.md` avant d'ajouter fiche
 ou chiffre. Reste : les effectifs de la Caisse des dépôts et la surcote des
 clercs de notaire, sites rouverts le 28 décembre ; les artisans d'avant juin
-2009 (décote, réversion) et d'avant 1973 (appel) ; aux IEG, SNCF, RATP, la durée
-minimale et le départ des parents ; la surcote des parents dans sept régimes, la
-carrière longue (première note) ; cotisations de 2027 ; chômage des maîtres du
-privé aux complémentaires, après 1994 ; réforme calédonienne ; fiches à une seule
-année ; pensions moyennes que la DREES n'a pas ; règlements du port de Strasbourg
-et des sénateurs ; points d'un notaire d'Alsace-Moselle ; deux règles de la
-CNRACL ; les listes de la Cnav, à leur source.
+2009 (décote, réversion) et d'avant 1973 (appel) ; aux IEG, SNCF, RATP, départ
+des parents et garantie du régime général (première note) ; la surcote des
+parents dans sept régimes, la carrière longue (deuxième note) ; cotisations de
+2027 ; chômage des maîtres du privé aux complémentaires, après 1994 ; réforme
+calédonienne ; fiches à une seule année ; pensions moyennes que la DREES n'a
+pas ; règlements du port de Strasbourg et des sénateurs ; points d'un notaire
+d'Alsace-Moselle ; deux règles de la CNRACL ; les listes de la Cnav, à leur
+source.
 Notes récentes :
+`193/2026-12-27-la-pension-de-coordination.md`,
 `193/2026-12-26-le-chomage-les-enfants-et-les-deux-metiers.md`,
-`193/2026-12-26-l-age-de-depart-des-electriciens.md`,
-`193/2026-12-26-la-surcote-des-cinq-autres-regimes.md`.
+`193/2026-12-26-l-age-de-depart-des-electriciens.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

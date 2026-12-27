@@ -1057,16 +1057,21 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         moteur, periode, carriere, carriere.annee_naissance, enfantsMajores),
       nationale ? 0 : trimestresEtrangersAuSalaireMoyen(moteur, carriere, durees, famille))
       : null;
+    // Les régimes éteints dont ce régime compte les trimestres à sa durée :
+    // les assurances sociales de 1930 à 1944 (`regimesRepris`).
+    const repris = regimesRepris(moteur, membres, droits.codes, durees);
+    const membresDeLaDuree = [...membres, ...repris];
+    const salaireDesLignes = (vue) => salaireDeReference(
+      moteur, code, vue, periode, anneeLiquidation, plafonner,
+      carriere.annee_naissance, avpf, membres, enfantsMajores,
+      dureesCultes === null ? null : cultes.ALIGNEMENT,
+      anneesAlignees === null ? null : anneesAlignees[0],
+      false, false, null, repris,
+    );
     let salaireReference = forfaitaire
       ? forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiquidation,
         (fiabilite) => { fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabilite); })
-      : salaireDeReference(
-        moteur, code, carriere, periode, anneeLiquidation, plafonner,
-        carriere.annee_naissance, avpf, membres, enfantsMajores,
-        dureesCultes === null ? null : cultes.ALIGNEMENT,
-        anneesAlignees === null ? null : anneesAlignees[0],
-        false, false, null, regimesRepris(moteur, membres, droits.codes, durees),
-      );
+      : salaireDesLignes(carriere);
     // L'ABATTEMENT DES MARINS (R. 11, 3°) : au-delà de huit fois le traitement
     // de l'indice 100 à la date d'effet, la portion du salaire « n'est comptée
     // que pour moitié ». Voir `plafondDuSalaireDeReference`.
@@ -1094,6 +1099,13 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     );
     if (fiabiliteProratisation !== null) {
       fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteProratisation);
+    }
+    // LA PENSION DE COORDINATION de l'agent qu'un régime spécial n'a pas pensionné, liquidée
+    // avec celle du régime général : voir `pensionDeCoordination`.
+    const coordination = pensionDeCoordination(moteur, carriere, durees, membresDeLaDuree,
+      proratisation, (lignes) => salaireDesLignes(carriere.avecLignes(lignes)));
+    if (coordination !== null) {
+      salaireReference = coordination.salaire;
     }
     // LA PRIME SOUMISE À RETENUE du policier, de l'aide-soignant, du
     // sapeur-pompier professionnel (`primes.js`) : le traitement majoré, ou
@@ -1129,9 +1141,6 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // Le code des pensions compte ses services au jour, et ne les arrondit
     // qu'au décompte final (R. 26 ; fiche decompte_des_services_fonction_publique).
     const auJour = dureesCultes === null && durees.auJour(membres);
-    // Les régimes éteints dont ce régime compte les trimestres à sa durée :
-    // les assurances sociales de 1930 à 1944 (`regimesRepris`).
-    const membresDeLaDuree = [...membres, ...regimesRepris(moteur, membres, droits.codes, durees)];
     // LE CODE DE 1948 : la pension d'ancienneté ou proportionnelle, et ses
     // services aux cinq sixièmes (loi n° 48-1450, art. 6 et 16 ;
     // `servicesDuCodeDe1948`).
@@ -1615,7 +1624,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         .map(([autre]) => autre);
       const [borneeAvec, borneeAuMinimumEntier] = regimesQuiBornentLeMinimum(
         moteur, carriere, membres);
-      eligiblesMinimum.push({
+      const eligible = {
         indice: indicePension,
         prorataAssurance: prorata,
         prorataCotise: cotisesRegime / proratisation,
@@ -1640,7 +1649,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // leur minimum (D. 634-6) : voir `EligibleMinimum` du Python.
         borneeAvec,
         borneeAuMinimumEntier,
-      });
+      };
+      eligiblesMinimum.push(coordination === null ? eligible
+        : { ...eligible, parts: partsDuMinimum(coordination.parts, eligible) });
     }
     if (periode.avantages_non_contributifs.includes("minimum_garanti")) {
       // Depuis la loi du 9 novembre 2010, le minimum garanti n'est dû qu'au
@@ -1761,6 +1772,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + (code1948 !== null && code1948.proportionnelle
           ? ", pension proportionnelle (loi du 20 septembre 1948, art. 6, III, et 16, IV)" : "")
         + detailHandicap
+        + (coordination === null ? ""
+          : detailDeLaCoordination(moteur, carriere, coordination.parts))
         + (anneesAlignees === null ? ""
           : `, ${anneesAlignees[0]} années au plus au salaire annuel moyen (${anneesAlignees[1]})`)
         // La succession est DITE : sans elle, le lecteur cherche la ligne
@@ -2415,6 +2428,14 @@ export function dureesDesNonSalaries(carriere, durees, code) {
 }
 
 /**
+ * Les trimestres que des régimes spéciaux doivent, au titre de la coordination, dans la durée de
+ * ces régimes : « le total des durées d'assurance accomplies dans les régimes » alignés, que les
+ * répartitions comparent (R. 173-3-2, R. 173-4-3), ne les compte pas.
+ */
+const dusParDesRegimesSpeciaux = (durees, membres) => [
+  ...durees.trimestresCoordonnes("assurance", membres).values()].reduce((a, b) => a + b, 0);
+
+/**
  * La première répartition de R. 173-3-2 : `total` années entre les régimes
  * alignés, ensemble (clé `alignes`), et celui des non-salariés agricoles (clé
  * `code`), au prorata de leurs durées. Voir le Python.
@@ -2428,7 +2449,8 @@ export function premiereRepartition(moteur, carriere, releve, code, total, duree
   return repartirLesAnnees(
     total,
     new Map([
-      ["alignes", alignes.length > 0 ? durees.cumulPlafonne("assurance", alignes) : 0],
+      ["alignes", alignes.length > 0 ? durees.cumulPlafonne("assurance", alignes)
+        - dusParDesRegimesSpeciaux(durees, alignes) : 0],
       [code, durees.trimestresParRegime.get(code) ?? 0],
     ]),
     new Map([
@@ -2467,7 +2489,7 @@ export function dureeDuRegimeAligne(carriere, durees, membres) {
   for (const membre of membres) {
     total += durees.horsAnnee.assurance.get(membre) ?? 0;
   }
-  return total;
+  return total - dusParDesRegimesSpeciaux(durees, membres);
 }
 
 /**
@@ -3464,6 +3486,105 @@ function eteintsAReprendre(catalogue) {
       .map((regime) => [regime.code, regime.duree_reprise_par]));
   }
   return _eteintsAReprendre.get(catalogue);
+}
+
+/**
+ * LA PENSION DE COORDINATION, liquidée avec celle du régime général : la part que paie chaque
+ * régime spécial qui n'a pas pensionné son agent (code de la sécurité sociale, D. 173-1 à
+ * D. 173-3 ; circulaire Cnav n° 2007/3), au taux du régime général.
+ *
+ * Sa durée, ce sont les trimestres du régime spécial, réduits pour que le total ne passe pas la
+ * durée maximum, `maximum` : ceux du régime général d'abord, dont la pension ne perd rien
+ * (R. 173-4), et ce qui reste partagé entre les régimes spéciaux au prorata des leurs. Son salaire
+ * annuel moyen est celui que le régime général retient pour sa propre pension, ou celui des années
+ * du régime spécial quand l'assuré y gagne (lettre ministérielle du 16 juin 1987) ou qu'il n'a pas
+ * d'autre salaire ; avant le 1er juillet 1974, celui de tous ses salaires (`salaire_moyen`).
+ *
+ * Rend les `parts` — `regime`, `null` à celle du régime général, `trimestres`, `bruts` avant la
+ * réduction, `cotises`, `salaire` — et le `salaire` qui, sur leur durée, rend leur somme ; `null`
+ * sans année coordonnée. `salaireDe(lignes)` : le salaire annuel moyen de ces lignes.
+ */
+export function pensionDeCoordination(moteur, carriere, durees, membres, maximum, salaireDe) {
+  if (!membres.includes("regime_general")
+      || !carriere.lignes.some((ligne) => ligne.coordonne_par)) {
+    return null;
+  }
+  const mode = coordonner.coordinationDesRegimesSpeciaux(moteur, carriere).salaire_moyen;
+  const total = (nombres) => [...nombres].reduce((somme, nombre) => somme + nombre, 0);
+  const lignesDe = (code) => carriere.lignes.filter((ligne) => ligne.coordonne_par === code);
+  const coordonnes = durees.trimestresCoordonnes("assurance", membres);
+  const cotises = durees.trimestresCoordonnes("cotises", membres);
+  const siens = durees.cumulPlafonne("assurance", membres) - total(coordonnes.values());
+  const sien = salaireDe(mode === "commun" ? carriere.lignes : lignesDe(""));
+  const reduction = Math.min(1, Math.max(0, maximum - siens) / total(coordonnes.values()));
+  const speciales = [];
+  let exacts = 0.0;
+  let retenus = 0;
+  for (const [regime, bruts] of coordonnes) {
+    exacts += bruts * reduction;
+    const trimestres = Math.round(exacts) - retenus;
+    retenus += trimestres;
+    speciales.push({
+      regime, trimestres, bruts, cotises: Math.min(cotises.get(regime) ?? 0, trimestres),
+      cotisesBruts: cotises.get(regime) ?? 0,
+      salaire: mode === "le_plus_avantageux" || sien <= 0
+        ? Math.max(sien, salaireDe(lignesDe(regime))) : sien,
+    });
+  }
+  // Sans salaire au régime général, les trimestres de ses enfants vont à la part du régime
+  // spécial (point 32 de la circulaire) : au même salaire.
+  const moyen = (parts) => total(parts.map((part) => part.trimestres * part.salaire))
+    / Math.max(1, total(parts.map((part) => part.trimestres)));
+  const parts = [{
+    regime: null, trimestres: Math.min(siens, maximum), bruts: siens,
+    cotises: durees.cumulPlafonne("cotises", membres) - total(cotises.values()),
+    salaire: sien > 0 ? sien : moyen(speciales),
+  }, ...speciales];
+  return { parts, salaire: moyen(parts) };
+}
+
+/**
+ * Les parts d'une pension que le minimum contributif relève chacune au sien (circulaire Cnav
+ * n° 2007/3, point 4) : celle du régime général, sur sa durée et celle de tous les régimes, et
+ * celle de chaque régime spécial, sur ses trimestres réduits et le total qu'ils font. `part` : ce
+ * que chacune fait de la pension.
+ */
+function partsDuMinimum(parts, eligible) {
+  const total = (champ) => parts.reduce((somme, part) => somme + champ(part), 0);
+  const pension = total((part) => part.trimestres * part.salaire);
+  const speciales = parts.filter((part) => part.regime !== null);
+  const perdus = (retenu, brut) => speciales.reduce(
+    (somme, part) => somme + part[brut] - part[retenu], 0);
+  return pension <= 0 ? undefined : parts.map((part) => ({
+    part: part.trimestres * part.salaire / pension,
+    prorataAssurance: eligible.prorataAssurance * part.trimestres
+      / total(({ trimestres }) => trimestres),
+    prorataCotise: Math.min(part.cotises, eligible.proratisation) / eligible.proratisation,
+    dureeRegime: part.regime === null ? part.bruts : part.trimestres,
+    cotiseeRegime: part.cotises,
+    ...(part.regime === null ? {} : {
+      dureeTousRegimes: eligible.dureeTousRegimes - perdus("trimestres", "bruts"),
+      cotiseeTousRegimes: eligible.cotiseeTousRegimes - perdus("cotises", "cotisesBruts"),
+      porteAvpf: false,
+    }),
+  }));
+}
+
+/** Ce que le détail de la pension dit des parts que des régimes spéciaux paient. */
+function detailDeLaCoordination(moteur, carriere, [siens, ...speciales]) {
+  const { regimes, texte } = coordonner.coordinationDesRegimesSpeciaux(moteur, carriere);
+  const payees = speciales.filter((part) => part.trimestres > 0);
+  if (payees.length === 0) {
+    return "";
+  }
+  const meilleure = payees.some((part) => part.salaire > siens.salaire + 0.005);
+  return `, dont ${payees.map(({ regime, trimestres, salaire }, rang) => (
+    `${trimestres} ${rang === 0 ? "trimestres en pension de coordination payée " : ""}`
+      + `par ${regimes[regime].payeur}`
+      + (meilleure ? ` au salaire annuel moyen de ${formatFixe(salaire, 2, true)} €` : "")
+  )).join(", ")}${meilleure && siens.trimestres > 0
+    ? `, le reste à celui du régime général, ${formatFixe(siens.salaire, 2, true)} €` : ""}`
+    + ` (${texte})`;
 }
 
 export function salaireDeReference(moteur, code, carriere, periode, anneeLiquidation, plafonner,

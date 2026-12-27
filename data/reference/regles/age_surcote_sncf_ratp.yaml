@@ -383,12 +383,6 @@ versions:
       compter de 1970
   exemples: aucun trouvé
 approximations:
-- version: [soixante_ans]
-  ecart: >-
-    les pensions du second semestre de 2008, que le modèle liquide sous sa période d'avant
-    la réforme, n'ont pas de surcote : au plus deux trimestres, ceux d'après le 1er juillet
-    2008, à 0,75 %
-  effet: non mesuré
 - version: [soixante_quatre_ans]
   ecart: >-
     la surcote que le IV de l'article 13 (SNCF) et le IV de l'article 24 (RATP) ouvrent,
@@ -404,8 +398,8 @@ effet: >-
   ans avec 172 trimestres pour 170 requis, qui recevait deux trimestres de surcote
   qu'il n'a pas accomplis au-delà de soixante-quatre ans. Corrigé par `legislation/age_surcote_regimes_speciaux.csv`
   et le drapeau `age_surcote_regimes_speciaux` des deux fiches, sur toutes leurs
-  périodes à surcote. Approchée depuis le 2 novembre 2026 : ni le second semestre de
-  2008, ni la surcote des parents de 2025 ne sont servis.
+  périodes à surcote. Approchée depuis le 2 novembre 2026 : la surcote des parents de 2025
+  n'est pas servie.
 sources:
   lu_le: 2026-11-02
   prochaine_relecture: 2027-11-02
@@ -464,6 +458,9 @@ historique:
   2011, l'âge légal de soixante-deux ans abaissé par génération, soixante ans pour les nés
   avant 1957 ; pour les pensions de 2025, jusqu'à soixante-quatre ans pour 1970.
   Approchée : le second semestre de 2008 et la surcote des parents de 2025.
+- >-
+  2026-12-27 — le second semestre de 2008 n'est plus approché : les règles des deux régimes
+  changent au 1er juillet 2008, et non plus en 2009 (tests/test_bascule_regimes_speciaux_2008.py).
 reformes:
 - regimes_speciaux_2008
 - woerth_2010

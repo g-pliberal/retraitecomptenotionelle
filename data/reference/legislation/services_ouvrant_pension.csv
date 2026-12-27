@@ -17,17 +17,22 @@
 # Être « susceptible d'accorder une pension », c'est avoir la durée de services
 # que le régime exige. En deçà, le régime spécial ne pensionne pas : la
 # fonction publique rétablit l'agent au régime général et à l'Ircantec, la
-# RATP lui sert une « pension de sécurité sociale de coordination » calculée
-# selon les règles du régime général — le cas même que R. 173-15 renvoie au
-# régime général. Cette table porte cette durée, régime par régime.
+# SNCF et la RATP lui servent une « pension de sécurité sociale de
+# coordination » calculée selon les règles du régime général — le cas même que
+# R. 173-15 renvoie au régime général. Cette table porte cette durée, régime
+# par régime.
 #
-# ELLE SERT DONC DEUX FOIS. À la priorité des trimestres d'enfants, et au
+# ELLE SERT DONC TROIS FOIS. À la priorité des trimestres d'enfants ; au
 # RÉTABLISSEMENT lui-même : l'agent de l'État, de la CNRACL, du FSPOEIE ou de
 # la SEITA qui part sans l'avoir servie est « rétabli, en ce qui concerne
 # l'assurance vieillesse, dans la situation qu'il aurait eue s'il avait été
 # affilié au régime général [...] et à l'Ircantec » (L. 65 du code des
 # pensions ; D. 173-15 et D. 173-16 du code de la sécurité sociale), et le
-# modèle route ses années vers ces deux régimes (`droit.coordonner.retablir`).
+# modèle route ses années vers ces deux régimes (`droit.coordonner.retablir`) ;
+# à la COORDINATION, enfin, de la SNCF, de la RATP, des IEG et de la CANSSM,
+# qui paient à l'agent « les avantages dont [il aurait] bénéficié sous le
+# régime général » (D. 173-2 et D. 173-3 ; fiche
+# `coordination_des_regimes_speciaux`).
 #
 # UNE BASCULE PAR RÉGIME, ET ELLE SE LIT À LA RADIATION. Tous les régimes lus
 # exigeaient quinze ans ; les réformes les ont ramenés à un an ou deux, pour
@@ -68,17 +73,19 @@
 #   sncf  Une année de services effectifs dans le cadre permanent pour qui
 #       quitte la SNCF depuis le 1er juillet 2008 (décret n° 2008-639,
 #       article 3, LEGIARTI000019108259). Avant, quinze ans : le règlement des
-#       retraites d'alors n'est pas dans l'index, et c'est la fiche du COR
-#       sur la CPRPF (juillet 2024, note 3) qui le dit — « pour les ex-agents
-#       ayant quitté la SNCF avant le 1er juillet 2008, la durée de services
-#       exigée pour pouvoir bénéficier d'une pension proportionnelle est de
-#       15 ans ». D'où le niveau `moyenne`.
+#       retraites d'alors n'est pas dans l'index. Le ministre des transports
+#       en cite l'article 10, qui sert une pension « proportionnelle » de
+#       quinze à vingt-cinq ans de services, et l'article 11, qui n'en sert
+#       pas à moins de quinze (réponse à la question écrite n° 2213, JO de
+#       l'Assemblée du 4 mai 1998), et la fiche du COR sur la CPRPF (juillet
+#       2024, note 3) le dit de même. D'où le niveau `moyenne`.
 #   ratp  « Le droit à pension est subordonné à une durée de services
-#       effectifs d'au moins un an » (décret n° 2008-637, article 6,
-#       LEGIARTI000019104813). Avant le 1er juillet 2008, quinze ans, que la
-#       fiche du COR sur la CRP RATP (juillet 2024, note 1) donne seule :
-#       en deçà, une pension de coordination selon les règles du régime
-#       général.
+#       effectifs d'au moins un an. Par dérogation, cette durée est de quinze
+#       ans pour les assurés ayant quitté le service de la régie avant le 1er
+#       juillet 2008 » (décret n° 2008-637, article 6, I, LEGIARTI000047913991 ;
+#       la dérogation, à l'article 51, VI, jusqu'au 1er septembre 2023,
+#       LEGIARTI000019104897). En deçà, une pension de coordination selon les
+#       règles du régime général.
 #   ieg  « Pour avoir droit aux prestations : pension proportionnelle, l'agent
 #       doit totaliser quinze ans de service » (annexe 3 du statut national,
 #       version de 1946, LEGIARTI000006632496) ; depuis le 1er juillet 2008,
@@ -171,9 +178,9 @@ cnracl,1900-01-01,15,,"décret n° 65-773, art. 6 ; décret n° 2003-1306, art. 
 cnracl,2011-01-01,2,,"décret n° 2003-1306, art. 7",LEGIARTI000023414028,haute,,,
 fspoeie,1900-01-01,15,,"décret n° 65-836, art. 3 ; décret n° 2004-1056, art. 3",LEGIARTI000006781471,haute,,,
 fspoeie,2011-01-01,2,,"décret n° 2004-1056, art. 3",LEGIARTI000023414025,haute,,,
-sncf,1900-01-01,15,,"fiche CPRPF du COR (juillet 2024), note 3",,moyenne,,,
+sncf,1900-01-01,15,,"règlement des retraites de la SNCF, art. 10 et 11 (réponse à la question écrite n° 2213, 4 mai 1998)",,moyenne,,,
 sncf,2008-07-01,1,,"décret n° 2008-639, art. 3",LEGIARTI000019108259,haute,,,
-ratp,1900-01-01,15,,"fiche CRP RATP du COR (juillet 2024), note 1",,moyenne,,,
+ratp,1900-01-01,15,,"décret n° 2008-637, art. 6, I, et 51, VI",LEGIARTI000047913991,haute,,,
 ratp,2008-07-01,1,,"décret n° 2008-637, art. 6",LEGIARTI000019104813,haute,,,
 ieg,1900-01-01,15,,"décret n° 46-1541, annexe 3, art. 3",LEGIARTI000006632496,haute,,,
 ieg,2008-07-01,1,,"décret n° 46-1541, annexe 3, art. 1er",LEGIARTI000019226006,haute,,,2008-07-01

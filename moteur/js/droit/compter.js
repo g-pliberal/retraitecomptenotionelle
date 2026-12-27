@@ -292,7 +292,7 @@ export class Durees {
   constructor({ carriere, parAnnee, horsAnnee, enfants, trimestres, trimestresParRegime,
     bonificationsParRegime, etranger = null, emplois = [], decompte = null,
     jours = { assurance: new Map(), services: new Map() }, ecartAuJour = 0.0,
-    assimilees = [], plafondsAssimilees = new Map(), decompteSpecial = null,
+    assimilees = [], plafondsAssimilees = new Map(), coordonnes = null, decompteSpecial = null,
     joursSpecial = { assurance: new Map(), services: new Map() },
     ecartAuJourSpecial = 0.0 }) {
     this.carriere = carriere;
@@ -358,6 +358,43 @@ export class Durees {
      * qu'une partie.
      */
     this.plafondsAssimilees = plafondsAssimilees;
+    /**
+     * Ceux de `parAnnee` qu'un régime spécial doit au titre de la coordination
+     * (`coordonne_par`) : par compte, par régime spécial et par année.
+     */
+    this.coordonnes = coordonnes ?? { assurance: new Map(), cotises: new Map() };
+  }
+
+  /**
+   * Les trimestres que chaque régime spécial doit, au titre de la coordination, à la pension
+   * de ces régimes, dont le régime général : ceux qu'ils comptent pour lui, dans la place que
+   * les leurs laissent chaque année — la pension du régime général « sur la base des seules
+   * périodes d'assurance valables au regard dudit régime » (R. 173-4) ne la perd jamais.
+   */
+  trimestresCoordonnes(table, membres) {
+    const parRegime = new Map();
+    if (!membres.includes("regime_general")) {
+      return parRegime;
+    }
+    const places = new Map();
+    for (const regime of [...this.coordonnes[table].keys()].sort()) {
+      for (const [annee, trimestres] of this.coordonnes[table].get(regime)) {
+        if (!places.has(annee)) {
+          const tous = membres.reduce((somme, membre) => somme
+            + (this.parAnnee[table].get(membre)?.get(annee) ?? 0), 0);
+          const siens = [...this.coordonnes[table].values()].reduce(
+            (somme, autres) => somme + (autres.get(annee) ?? 0), 0);
+          // Une année que ces régimes ne comptent pas, comme celle d'avant 1945 sans les
+          // assurances sociales, n'y prend rien.
+          places.set(annee, tous === 0 ? 0
+            : Math.max(0, this.plafond(table, annee, membres) - (tous - siens)));
+        }
+        const retenus = Math.min(trimestres, places.get(annee));
+        places.set(annee, places.get(annee) - retenus);
+        parRegime.set(regime, (parRegime.get(regime) ?? 0) + retenus);
+      }
+    }
+    return parRegime;
   }
 
   /**
@@ -639,11 +676,13 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   // Ce qui ne tient à aucune année — la majoration pour enfants — et
   // s'ajoute donc hors plafond annuel.
   const horsAnnee = { assurance: new Map(), services: new Map(), cotises: new Map() };
-  const crediterTrimestres = (table, code, annee, nombre) => {
-    if (!parAnnee[table].has(code)) {
-      parAnnee[table].set(code, new Map());
+  // Ceux des années qu'un régime spécial doit au titre de la coordination.
+  const coordonnes = { assurance: new Map(), cotises: new Map() };
+  const crediterTrimestres = (table, code, annee, nombre, comptes = parAnnee) => {
+    if (!comptes[table].has(code)) {
+      comptes[table].set(code, new Map());
     }
-    const annees = parAnnee[table].get(code);
+    const annees = comptes[table].get(code);
     annees.set(annee, (annees.get(annee) ?? 0) + nombre);
   };
   // LES SERVICES DU CODE DES PENSIONS AU JOUR, à côté des trimestres : le
@@ -747,6 +786,11 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     // cultuelle d'avant 1979 — entre dans la durée, pas parmi les trimestres
     // cotisés (`ligneCotisee`).
     const cotisee = ligneCotisee(moteur, carriere, ligne);
+    if (ligne.coordonne_par) {
+      for (const compte of cotisee ? ["assurance", "cotises"] : ["assurance"]) {
+        crediterTrimestres(compte, ligne.coordonne_par, ligne.annee, retenusLigne, coordonnes);
+      }
+    }
     for (const code of coordination.regimes[i]) {
       if (!moteur.catalogue.contient(code)) {
         continue;
@@ -845,7 +889,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     carriere, parAnnee, horsAnnee, enfants: majorationEnfants, trimestres,
     trimestresParRegime, bonificationsParRegime, etranger, emplois,
     decompte, jours: decompte !== null ? jours : { assurance: new Map(), services: new Map() },
-    ecartAuJour, assimilees: [...assimilees, ...mahorais], plafondsAssimilees,
+    ecartAuJour, assimilees: [...assimilees, ...mahorais], plafondsAssimilees, coordonnes,
     decompteSpecial,
     joursSpecial: decompteSpecial !== null ? joursSpecial
       : { assurance: new Map(), services: new Map() },

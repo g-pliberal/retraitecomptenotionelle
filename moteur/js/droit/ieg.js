@@ -18,6 +18,7 @@ import { CHOMAGE, incapaciteReconnue } from "./invalidite.js";
 const REGIME = "ieg";
 const [ACTIFS, INSALUBRES] = SERVICES_CLASSES_DES_IEG;
 const SERVICE_NATIONAL = "service_militaire";
+const CONGE_PARENTAL = "education_enfant";
 const INVALIDITE = "invalidite";
 export const FICHE_DE_L_AGE = "age_ouverture_ieg_actifs";
 export const FICHE_DE_LA_DUREE = "duree_requise_ieg";
@@ -34,16 +35,6 @@ function reglesAuDroit(moteur, fiche, { annee, mois }) {
 }
 
 const parMois = (a, b) => a.annee - b.annee || a.debut - b.debut;
-
-/** Cette tranche d'emploi, réduite aux trimestres de son année quand un relevé les dit. */
-function auReleve(carriere, tranche) {
-  const dits = carriere.lignesDe(tranche.annee).filter((ligne) => ligne.cotise
-    && ligne.affiliation === tranche.statut && ligne.jours_de_services !== null);
-  return dits.length === 0 ? tranche : {
-    ...tranche, mois: Math.min(tranche.mois, Math.round(
-      dits.reduce((total, ligne) => total + ligne.partDeServices, 0) * MOIS_PAR_AN)),
-  };
-}
 
 /**
  * Le rang du mois où s'achèvent ces tranches, celles qui commencent avant `rang`, et lui au plus. Un
@@ -78,7 +69,7 @@ function sertLInvalidite(carriere, services, duRegime, mois) {
   const fin = finAvant(
     debut.rang, [...services.filter(({ motif }) => motif !== INVALIDITE), ...chomage]);
   const ailleurs = carriere.tranchesDeService((statut, annee) => !duRegime(statut, annee))
-    .map((tranche) => auReleve(carriere, tranche));
+    .map((tranche) => carriere.auxTrimestresDuReleve(tranche));
   return fin >= debut.rang - MOIS_PAR_AN && fin >= finAvant(debut.rang, ailleurs);
 }
 
@@ -95,29 +86,46 @@ function apresLaMiseEnInvalidite(services, pension) {
 }
 
 /**
- * Les `services` de la « durée minimale de services », tranche par tranche, dans l'ordre des mois :
- * l'emploi, à temps partiel comme à temps plein, les congés et l'invalidité que le régime sert, le
- * congé parental dans sa limite par enfant, le service national que le régime compte (articles 1er
- * à 4 et 16, I ; circulaire de la CNIEG n° 2025/02). Un congé se place après les mois travaillés de
- * son année. Et `invalide`, le mois où commence la pension d'invalidité que le régime sert à l'agent
- * (article 31), `null` sans elle.
+ * L'emploi de l'agent, ses congés et son invalidité, tranche par tranche, dans l'ordre des mois, avec
+ * l'année de service national que `prendLeService(ligne)` retient. Un congé se place après les mois
+ * travaillés de son année. Et `duRegime(statut, annee)`, si ce statut est alors au régime.
  */
-function situationDeLAgent(moteur, carriere) {
+function emploiEtConges(moteur, carriere, prendLeService) {
   const { services: emplois, regimesDuStatut } = coordonner.servicesDeLaPension(
     moteur, REGIME, carriere);
   const duRegime = (statut, annee) => regimesDuStatut(statut, annee).includes(REGIME);
-  const travailles = emplois.map((tranche) => auReleve(carriere, tranche));
-  const fins = new Map(travailles.map(({ annee, debut, mois }) => [annee, debut + mois]));
-  const conges = coordonner.periodesSansEmploi(carriere, travailles, (ligne) => (
-    duRegime(ligne.affiliation, ligne.annee)
-    || (ligne.type_periode === SERVICE_NATIONAL
-      && coordonner.pensionDuServiceNational(moteur, carriere, ligne)?.code === REGIME)));
-  const services = [...travailles, ...conges.map(({ annee, part, motif }) => {
-    const debut = fins.get(annee) ?? 1;
-    const mois = Math.min(Math.round(part * MOIS_PAR_AN), MOIS_PAR_AN + 1 - debut);
-    fins.set(annee, debut + mois);
-    return { annee, debut, mois, motif };
-  })].sort(parMois);
+  const travailles = emplois.map((tranche) => carriere.auxTrimestresDuReleve(tranche));
+  const auRegime = ({ affiliation, annee }) => duRegime(affiliation, annee);
+  const enPoste = coordonner.anneesEnPoste(carriere, travailles, auRegime);
+  const conges = coordonner.periodesSansEmploi(carriere, travailles, (ligne) => enPoste.has(ligne)
+    || (ligne.type_periode === INVALIDITE && auRegime(ligne))
+    || (ligne.type_periode === SERVICE_NATIONAL && prendLeService(ligne)));
+  return {
+    duRegime,
+    services: [...travailles, ...conges.filter(({ mois }) => mois > 0)].sort(parMois),
+  };
+}
+
+/**
+ * Le régime sert-il cette année d'invalidité ? L'agent « continuera à être considéré comme en service
+ * pour l'obtention des prestations pension d'ancienneté » (annexe 3 de 1946, article 4, § 2).
+ */
+export function invaliditeServie(moteur, carriere) {
+  const { services, duRegime } = emploiEtConges(moteur, carriere, () => false);
+  return ({ annee, type_periode: motif }) => motif === INVALIDITE
+    && sertLInvalidite(carriere, services, duRegime, new DateMois(annee, 1));
+}
+
+/**
+ * Les `services` de la « durée minimale de services » : l'emploi, à temps partiel comme à temps plein,
+ * les congés et l'invalidité que le régime sert, le congé parental dans sa limite par enfant, le
+ * service national que le régime compte (articles 1er à 4 et 16, I ; circulaire de la CNIEG n°
+ * 2025/02). Et `invalide`, le mois où commence la pension d'invalidité que le régime sert à l'agent
+ * (article 31), `null` sans elle.
+ */
+function situationDeLAgent(moteur, carriere) {
+  const { services, duRegime } = emploiEtConges(moteur, carriere, (ligne) => (
+    coordonner.pensionDuServiceNational(moteur, carriere, ligne)?.code === REGIME));
   const sert = (mois) => sertLInvalidite(carriere, services, duRegime, mois);
   const invalide = carriere.pensionDInvalidite?.debut ?? null;
   const siens = services.filter(({ annee, motif }) => (
@@ -255,6 +263,19 @@ function ouvertureSelon(regles, carriere, services, invalide) {
 }
 
 /**
+ * Cette ouverture, retardée au mois où l'agent a les services sans lesquels la rédaction ne lui ouvre
+ * aucun droit, quinze ans avant juillet 2008, hors congé parental ; `null` s'il ne les a jamais.
+ */
+function auxServicesDuDroit(ouverture, { services_du_droit: annees }, carriere, services) {
+  const servis = annees === undefined ? ouverture.mois
+    : moisDeLaDuree(services.filter(({ motif }) => motif !== CONGE_PARENTAL), annees);
+  return servis === null || servis.rang <= ouverture.mois.rang ? servis && ouverture : {
+    ...ouverture, mois: servis,
+    age: Math.max(ouverture.age, carriere.ageAu(servis.plusMois(1))),
+  };
+}
+
+/**
  * L'ouverture du droit de l'agent, `null` à un autre régime : la première qu'une rédaction lui donne
  * pendant qu'elle est en vigueur (`ouvertureSelon`), à quelque date qu'il demande sa pension ; le
  * droit que seule une réforme ouvre ne la précède pas. Le classement de l'emploi retiré, comme le
@@ -268,8 +289,10 @@ export function ouvertureDuDroit(moteur, periode, carriere) {
   const services = periode.avantages_non_contributifs.includes("categorie_active") ? siens : [];
   for (const { bornes, parametres } of versionsDeLAge(moteur)) {
     const [debut, fin] = bornes["liquidation.date_effet"];
-    const ouverture = ouvertureSelon(parametres, carriere, services, invalide);
-    if (fin === null || ouverture.mois.rang < premierMoisDepuis(fin).rang) {
+    const ouverture = auxServicesDuDroit(
+      ouvertureSelon(parametres, carriere, services, invalide), parametres, carriere, siens);
+    if (ouverture !== null
+        && (fin === null || ouverture.mois.rang < premierMoisDepuis(fin).rang)) {
       const vigueur = debut === null ? ouverture.mois : premierMoisDepuis(debut);
       return ouverture.mois.rang >= vigueur.rang ? ouverture : {
         ...ouverture, mois: vigueur, age: Math.max(ouverture.age, carriere.ageAu(vigueur)),

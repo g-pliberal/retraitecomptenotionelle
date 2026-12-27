@@ -19,13 +19,15 @@ import {
 } from "./commun.js";
 import { coordonnerLesPeriodes, donneesDeLaPeriode } from "./etranger.js";
 import * as compter from "./compter.js";
+import * as ieg from "./ieg.js";
 import * as ouvrir from "./ouvrir.js";
 
 /**
  * La version du schéma de l'étape : la deuxième dit ce que la coordination fait
- * des périodes passées hors de France.
+ * des périodes passées hors de France, la troisième où vont les années d'un régime
+ * spécial qui ne pensionne pas son agent, et qui en doit la pension.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /**
  * Les régimes que L. 13 du code des pensions et le XXIV visent : l'État, et
@@ -81,17 +83,25 @@ export const REGIMES_RETABLIS = new Set([
   "fonction_publique_etat", "pensions_civiles_1853", "cnracl", "fspoeie", "seita",
 ]);
 /**
- * LA COORDINATION AU SALAIRE DE CHAQUE ANNÉE : les régimes spéciaux dont
- * l'agent parti sans la durée de services est « soumis aux dispositions des
- * articles D. 173-1 et suivants » et reçoit « une pension de coordination,
- * calculée selon les règles du régime général » et une complémentaire « du
- * type IRCANTEC » — le personnel statutaire de la CANSSM, à moins de quinze
- * ans de services (statut, titre II, article 40, JORFARTI000021334678). Ses
- * années vont où vont celles du rétablissement, mais chacune à son propre
- * traitement, limité au plafond (D. 173-2), et non au dernier (D. 173-16).
- * Fiche `droit_a_pension_canssm_personnel`.
+ * LA COORDINATION DES AUTRES RÉGIMES SPÉCIAUX : l'agent parti de la SNCF, de la RATP, des
+ * IEG ou de la CANSSM sans la durée qui ouvre une pension a droit « aux avantages dont [il
+ * aurait] bénéficié sous le régime général de sécurité sociale si ce régime [lui] avait été
+ * applicable » (code de la sécurité sociale, D. 173-2) ; son régime en paie la part de ses
+ * années (D. 173-3), et une complémentaire aux règles du privé ou des contractuels du public.
+ * Les IEG le rétablissent, comme la fonction publique, depuis juillet 2008. La version de la
+ * date d'effet dit pour chaque régime sous quel statut ses années vont au régime général
+ * (`sous`), à leur propre salaire (`de_chaque_annee`, D. 173-2) ou au `dernier` (D. 173-16),
+ * et quel salaire annuel moyen liquide la part du régime spécial (`salaire_moyen`,
+ * `liquider.pensionDeCoordination`).
  */
-export const REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE = new Set(["canssm_personnel"]);
+export const FICHE_DE_LA_COORDINATION = "coordination_des_regimes_speciaux";
+
+/** Ce que la coordination des régimes spéciaux prévoit à la date d'effet de cette pension. */
+export function coordinationDesRegimesSpeciaux(moteur, carriere) {
+  return moteur.fichesDatees.regle(FICHE_DE_LA_COORDINATION,
+    dateDEffet(carriere) ?? SANS_DATE_D_EFFET) ?? { salaire_moyen: null, regimes: {} };
+}
+
 /**
  * LES RÉGIMES FERMÉS AU DROIT COMMUN : à une pension qui prend effet depuis le
  * 1er janvier de l'année où le régime s'éteint (`extinction`, dans son fichier),
@@ -289,34 +299,65 @@ export function servicesDeLaPension(moteur, code, carriere) {
 }
 
 /**
- * Les services sans emploi que L. 5 et L. 9 comptent « dans la constitution du droit à
- * pension » (`services_fonction_publique`), en années : les congés du fonctionnaire en
- * activité, le congé parental dans sa limite par enfant, et le service national,
- * qu'il ait été déjà en fonctions ou non (L. 5, 2°), jusqu'à sa dernière année de
+ * Les services sans emploi qui comptent dans la durée ouvrant la pension, en années. Au code
+ * des pensions, ceux de L. 5 et L. 9 (`services_fonction_publique`) : les congés du
+ * fonctionnaire en activité, le congé parental dans sa limite par enfant, et le service
+ * national, qu'il ait été déjà en fonctions ou non (L. 5, 2°), jusqu'à sa dernière année de
  * services. L'invalidité n'est pas dans la liste de L. 9 : elle ouvre le droit par
- * elle-même (L. 4, 2°). Une année n'en fait jamais plus d'une, l'emploi compris.
+ * elle-même (L. 4, 2°). Dans un régime spécial, les congés de l'agent en fonctions (`enPoste`) :
+ * sa durée est celle « de l'affiliation » (SNCF, décret n° 2008-639, article 7), « entre la date
+ * d'admission et le dernier jour » (RATP, décret n° 2008-637, article 14) ; et, aux IEG,
+ * l'invalidité que le régime sert (`ieg.invaliditeServie`). Une année n'en fait jamais plus
+ * d'une, l'emploi compris.
  */
-function servicesSansEmploi(carriere, { regimes, services, regimesDuStatut }) {
-  if (services.length === 0
-      || ![...regimes].some((code) => REGIMES_CODE_DES_PENSIONS.has(code))) {
+function servicesSansEmploi(moteur, carriere, { regimes, cle, services, duRegime, enPoste }) {
+  if (services.length === 0) {
     return 0.0;
   }
-  return periodesSansEmploi(carriere, services, (ligne) => ligne.type_periode !== "invalidite"
-    && ((ligne.type_periode === SERVICE_NATIONAL && ligne.annee <= services.at(-1).annee)
-      || regimesDuStatut(ligne.affiliation, ligne.annee).some((code) => regimes.has(code))))
+  const duCode = [...regimes].some((code) => REGIMES_CODE_DES_PENSIONS.has(code));
+  const invalidite = cle === "ieg" ? ieg.invaliditeServie(moteur, carriere) : () => false;
+  return periodesSansEmploi(carriere, services, duCode
+    ? (ligne) => ligne.type_periode !== "invalidite"
+      && ((ligne.type_periode === SERVICE_NATIONAL && ligne.annee <= services.at(-1).annee)
+        || duRegime(ligne))
+    : (ligne) => (enPoste.has(ligne) && CONGES_EN_ACTIVITE.has(ligne.type_periode))
+      || (duRegime(ligne) && invalidite(ligne)))
     .reduce((total, { part }) => total + part, 0.0);
 }
 
 /**
+ * Les années sans travail où l'agent garde son poste : ses congés, son service national, son
+ * invalidité, quand ils touchent son emploi ou l'une de ces années. Parti, puis malade ou invalide
+ * sans avoir repris d'emploi, la saisie le laisse à son dernier statut, non le régime.
+ */
+export function anneesEnPoste(carriere, services, duRegime) {
+  const servies = new Set(services.map(({ annee }) => annee));
+  const lignes = carriere.lignes.filter((ligne) => !ligne.cotise
+    && ligne.services_fonction_publique && duRegime(ligne)).sort((a, b) => a.annee - b.annee);
+  const enPoste = new Set();
+  for (const [sens, suite] of [[-1, lignes], [1, [...lignes].reverse()]]) {
+    for (const ligne of suite) {
+      if (servies.has(ligne.annee) || servies.has(ligne.annee + sens)) {
+        servies.add(ligne.annee);
+        enPoste.add(ligne);
+      }
+    }
+  }
+  return enPoste;
+}
+
+/**
  * Les périodes sans emploi que `compte(ligne)` range parmi ces services : leur `annee`, la
- * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`. Le congé parental s'arrête à sa
- * limite par enfant.
+ * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`, et leur `debut` et leurs `mois`,
+ * placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant.
  */
 export function periodesSansEmploi(carriere, services, compte) {
   const borne = borneCarriere(carriere);
   const parAnnee = new Map();
-  for (const { annee, mois } of services) {
+  const fins = new Map();
+  for (const { annee, debut, mois } of services) {
     parAnnee.set(annee, (parAnnee.get(annee) ?? 0.0) + mois / MOIS_PAR_AN);
+    fins.set(annee, Math.max(fins.get(annee) ?? 1, debut + mois));
   }
   const budget = new Map();
   const comptees = [];
@@ -335,7 +376,10 @@ export function periodesSansEmploi(carriere, services, compte) {
       budget.set(plafond, restant - part);
     }
     parAnnee.set(annee, deja + part);
-    comptees.push({ annee, part, motif: ligne.type_periode });
+    const debut = fins.get(annee) ?? 1;
+    const mois = Math.min(Math.round(part * MOIS_PAR_AN), MOIS_PAR_AN + 1 - debut);
+    fins.set(annee, debut + mois);
+    comptees.push({ annee, part, motif: ligne.type_periode, debut, mois });
   }
   return comptees;
 }
@@ -374,7 +418,14 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
   const depart = new DateMois(anneeLiquidation,
     carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
       ? carriere.dateLiquidation.mois : 1);
-  let radiation = finDeLaTranche(dernier);
+  const duRegime = (ligne) => regimesDuStatut(ligne.affiliation, ligne.annee)
+    .some((c) => regimes.has(c));
+  const special = regimes.has(cle) && !REGIMES_CODE_DES_PENSIONS.has(cle);
+  const enPoste = special ? anneesEnPoste(carriere, services, duRegime) : new Set();
+  // L'agent d'un régime spécial ne quitte ses fonctions qu'au bout du congé qui les finit.
+  let radiation = [dernier, ...periodesSansEmploi(carriere, services, (l) => enPoste.has(l))]
+    .filter(({ mois }) => mois > 0).map(finDeLaTranche)
+    .reduce((a, b) => (b.rang > a.rang ? b : a));
   const enFonctions = radiation.rang >= depart.rang;
   if (enFonctions) {
     radiation = depart;
@@ -404,13 +455,28 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     // fonctionnaires radiés des cadres pour invalidité » (L. 4, 2°).
     exigees = 0.0;
   }
-  // L'année de service national que le règlement d'un régime spécial met parmi ses
-  // services n'ouvre le droit que s'il le dit.
-  const duDroit = regimes.has(cle) && !REGIMES_CODE_DES_PENSIONS.has(cle)
-    && !ouvreLeDroit(reglementDuService(moteur, cle, carriere), premierDuMois(radiation))
-    ? services.filter(({ motif }) => motif !== SERVICE_NATIONAL) : services;
+  const invalide = [...enPoste].filter(({ type_periode: motif }) => motif === "invalidite")
+    .map(({ annee }) => annee);
+  if (coordinationDesRegimesSpeciaux(moteur, carriere).regimes[cle]?.reforme
+      && invalide.length > 0 && !services.some(({ annee }) => (
+        annee > Math.max(...invalide) && annee < depart.annee))) {
+    // L'agent que l'invalidité frappe à son dernier emploi est mis en réforme, et pensionné
+    // « quelle que soit la durée de services accomplis par l'agent au moment de la cessation des
+    // fonctions » (SNCF, décret n° 2008-639, article 2 ; RATP, décret n° 2008-637, article 13).
+    // Les mois que la saisie, par années, laisse à celle du départ ne sont pas une reprise.
+    exigees = 0.0;
+  }
+  // Dans un régime spécial, l'année d'un relevé compte pour ses trimestres, et celle du service
+  // national que le règlement met parmi les services n'ouvre le droit que s'il le dit.
+  let duDroit = services;
+  if (special) {
+    const ouvre = ouvreLeDroit(reglementDuService(moteur, cle, carriere),
+      premierDuMois(radiation));
+    duDroit = services.filter(({ motif }) => ouvre || motif !== SERVICE_NATIONAL)
+      .map((tranche) => carriere.auxTrimestresDuReleve(tranche));
+  }
   const servies = dureeServie(duDroit)
-    + servicesSansEmploi(carriere, { regimes, services, regimesDuStatut });
+    + servicesSansEmploi(moteur, carriere, { regimes, cle, services: duDroit, duRegime, enPoste });
   return {
     regimes,
     cle,
@@ -657,6 +723,26 @@ function memePensionSansLeService(moteur, carriere, { regimes, services, regimes
 }
 
 /**
+ * Les années de l'agent que `code` ne pensionne pas vont-elles au régime général ? Par la
+ * coordination de son régime, quand la fiche en porte une (`coordonne`), ou par le
+ * rétablissement de la fonction publique.
+ */
+function vaAuRegimeGeneral(code, droit, coordonne) {
+  return !droit.pension && (coordonne !== null
+    || (REGIMES_RETABLIS.has(code) && droit.radiation >= RETABLISSEMENT_DEPUIS));
+}
+
+/**
+ * La coordination de l'agent parti ce jour-là : la complémentaire où les IEG le rétablissent
+ * dépend de son départ (décret n° 2018-214, articles 2 et 3).
+ */
+function auDepart(coordonne, radiation) {
+  const change = coordonne?.au_depart_depuis;
+  return change !== undefined && radiation >= change.date
+    ? { ...coordonne, sous: change.sous } : coordonne;
+}
+
+/**
  * Le statut sous lequel se compte l'année de service national qu'aucune pension ne prend,
  * quand le régime où la saisie l'a mise ne pensionnera pas l'assuré : celui où le
  * rétablissement, la coordination ou le droit commun portent ses autres années. Sous un
@@ -674,9 +760,8 @@ function statutSansPension(moteur, saisie, ligne, regimesDuStatut, aSaDate) {
     if (reprisAuDroitCommun(moteur, code, vue(code))) {
       return REGIMES_FERMES_AU_DROIT_COMMUN.get(code);
     }
-    const retabli = REGIMES_RETABLIS.has(code)
-      || REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE.has(code);
-    if (!retabli && !estSpecial(moteur, code)) {
+    const coordonne = coordinationDesRegimesSpeciaux(moteur, vue(code)).regimes[code] ?? null;
+    if (coordonne === null && !REGIMES_RETABLIS.has(code) && !estSpecial(moteur, code)) {
       continue;
     }
     const droit = droitDe(code);
@@ -687,8 +772,9 @@ function statutSansPension(moteur, saisie, ligne, regimesDuStatut, aSaDate) {
       const suivant = suivants.find((s) => !speciaux(s).some((c) => droitDe(c)?.pension));
       return suivant === undefined || speciaux(suivant).length > 0 ? ailleurs : suivant;
     }
-    if (retabli && !droit.pension && droit.radiation >= RETABLISSEMENT_DEPUIS) {
-      return ailleurs;
+    if (vaAuRegimeGeneral(code, droit, coordonne)) {
+      const sous = auDepart(coordonne, droit.radiation)?.sous;
+      return sous !== undefined && regimesDuStatut(sous).length > 0 ? sous : ailleurs;
     }
   }
   return null;
@@ -856,7 +942,34 @@ export function ecarterLesAccessoires(moteur, carriere) {
   )));
 }
 
-/** Le rétablissement seul. Voir `_retablir` dans le Python. */
+/**
+ * Ce que devient au régime général une année de l'agent que son régime ne pensionne pas :
+ * son salaire porté au compte, le statut sous lequel elle y va, et qui en doit la pension ;
+ * `null` quand elle n'y va pas. La fonction publique ne rétablit que les années soumises à
+ * retenue, au dernier traitement ; un régime spécial, toutes les siennes, le régime général
+ * comptant à sa façon celles d'un chômage ou d'un congé. L'année de service national est
+ * déjà rangée (`rangerLeServiceNational`) ; celle que la branche famille cotise (AVPF) est au
+ * seul régime général.
+ */
+function anneeRetablie(ligne, code, traitement, coordonne) {
+  const auDernier = coordonne === null || coordonne.salaire === "dernier";
+  const soumise = ligne.cotise || (auDernier && CONGES_EN_ACTIVITE.has(ligne.type_periode));
+  const salaire = (auDernier ? traitement : ligne.revenuAnnualise * (1.0 - ligne.part_primes))
+    * ligne.fraction_annee;
+  if (coordonne === null) {
+    return soumise ? { revenu_retabli: salaire } : null;
+  }
+  if (ligne.service_compte_sous && ligne.service_compte_sous !== coordonne.sous) {
+    return null;
+  }
+  return {
+    revenu_retabli: soumise ? salaire : 0.0,
+    retabli_sous: coordonne.sous,
+    coordonne_par: auDernier || ligne.revenu_avpf > 0 ? "" : code,
+  };
+}
+
+/** Le rétablissement seul, et la coordination. Voir `_retablir` dans le Python. */
 function retablirSeul(moteur, carriere) {
   if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
     return { carriere, retablissements: [] };
@@ -865,29 +978,29 @@ function retablirSeul(moteur, carriere) {
   const vus = new Set();
   const retablies = new Map();
   const faits = [];
-  for (const code of [...REGIMES_RETABLIS, ...REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE].sort()) {
+  const speciaux = coordinationDesRegimesSpeciaux(moteur, carriere).regimes;
+  for (const code of [...REGIMES_RETABLIS, ...Object.keys(speciaux)].sort()) {
     const droit = droitAPension(moteur, code, carriere, anneeLiquidation);
     if (droit === null || vus.has(droit.cleRegimes)) {
       continue;
     }
     vus.add(droit.cleRegimes);
-    if (droit.pension || droit.radiation < RETABLISSEMENT_DEPUIS) {
+    const coordonne = auDepart(speciaux[code] ?? null, droit.radiation);
+    if (!vaAuRegimeGeneral(code, droit, coordonne)) {
       continue;
     }
     const derniere = droit.lignes[droit.lignes.length - 1];
     const traitement = derniere.revenuAnnualise * (1.0 - derniere.part_primes);
-    const auSalaireDeLAnnee = REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE.has(code);
-    faits.push([droit, traitement]);
+    faits.push([{ ...droit, coordonne }, traitement]);
     for (const ligne of carriere.lignes) {
-      const soumise = ligne.cotise
-        || (!auSalaireDeLAnnee && CONGES_EN_ACTIVITE.has(ligne.type_periode));
-      if (soumise && ligne.annee <= anneeLiquidation && moteur.affiliations.regimes(
+      if (ligne.annee <= anneeLiquidation && moteur.affiliations.regimes(
         ligne.affiliation, ligne.annee,
         moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
       ).some((c) => droit.regimes.has(c))) {
-        retablies.set(ligne, auSalaireDeLAnnee
-          ? ligne.revenuAnnualise * (1.0 - ligne.part_primes) * ligne.fraction_annee
-          : traitement * ligne.fraction_annee);
+        const retablie = anneeRetablie(ligne, code, traitement, coordonne);
+        if (retablie !== null) {
+          retablies.set(ligne, retablie);
+        }
       }
     }
   }
@@ -901,7 +1014,7 @@ function retablirSeul(moteur, carriere) {
           ligne.affiliation, ligne.annee,
           moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
         ).includes(code)) {
-        retablies.set(ligne, ligne.revenu);
+        retablies.set(ligne, { revenu_retabli: ligne.revenu });
       }
     }
   }
@@ -911,7 +1024,7 @@ function retablirSeul(moteur, carriere) {
   return {
     carriere: carriere.avecLignes(carriere.lignes.map((ligne) => (
       retablies.has(ligne)
-        ? new AnneeCarriere({ ...ligne, revenu_retabli: retablies.get(ligne) })
+        ? new AnneeCarriere({ ...ligne, ...retablies.get(ligne) })
         : ligne
     ))),
     retablissements: faits,
@@ -921,7 +1034,8 @@ function retablirSeul(moteur, carriere) {
 /**
  * Les régimes auxquels cette ligne cotise cette année-là : ceux de son
  * statut, sauf pour une année RÉTABLIE, qui quitte son régime spécial pour le
- * régime général et l'Ircantec et garde le RAFP, et pour l'activité accessoire
+ * régime général et l'Ircantec — ou ceux du statut que la coordination nomme
+ * (`retabli_sous`) — et garde le RAFP, et pour l'activité accessoire
  * de l'agent d'un régime spécial, qui quitte le régime général
  * (`ecarterLesAccessoires`). Voir `regimes_de` dans le Python.
  */
@@ -932,7 +1046,7 @@ export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = nul
   if (ligne.accessoire_d_un_regime_special) {
     return regimes.filter((code) => code !== "regime_general");
   }
-  if (!(ligne.revenu_retabli > 0)) {
+  if (!(ligne.revenu_retabli > 0) && !ligne.retabli_sous) {
     return regimes;
   }
   const ferme = regimes.find((code) => REGIMES_FERMES_AU_DROIT_COMMUN.has(code));
@@ -942,15 +1056,11 @@ export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = nul
       ...regimes.filter((code) => code !== ferme),
     ];
   }
-  let cibles = [];
-  for (const statut of STATUTS_DU_RETABLISSEMENT) {
-    cibles = [...moteur.affiliations.regimes(statut, annee)];
-    if (cibles.length > 0) {
-      break;
-    }
-  }
-  return [...cibles, ...regimes.filter((code) => !REGIMES_RETABLIS.has(code)
-    && !REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE.has(code))];
+  const cibles = [...(ligne.retabli_sous ? [ligne.retabli_sous] : []),
+    ...STATUTS_DU_RETABLISSEMENT].map((statut) => moteur.affiliations.regimes(statut, annee))
+    .find((codes) => codes.length > 0) ?? [];
+  return [...cibles, ...regimes.filter((code) => !cibles.includes(code)
+    && !REGIMES_RETABLIS.has(code) && !(ligne.retabli_sous && estSpecial(moteur, code)))];
 }
 
 /**
@@ -984,6 +1094,7 @@ export class Coordination {
       lignes: this.carriere.lignes.map((ligne, i) => ({
         annee: ligne.annee, affiliation: ligne.affiliation,
         regimes: [...this.regimes[i]], revenu_retabli: ligne.revenu_retabli,
+        coordonne_par: ligne.coordonne_par || null,
       })),
       etranger: this.etranger.map(donneesDeLaPeriode),
     };

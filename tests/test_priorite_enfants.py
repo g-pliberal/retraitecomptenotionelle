@@ -122,9 +122,16 @@ def test_un_regime_absent_de_la_table_n_y_est_pas_invente(simulateur):
     moteur présume la pension possible au niveau ``estimee``."""
     table = simulateur.scenario_actuel.services_ouvrant_pension
     assert table.annees("port_strasbourg", "2020-01-01", False) is None
-    # Les deux lignes tirées des fiches du COR, non d'un texte lu, le disent.
+    # La ligne tirée d'une fiche du COR et d'une réponse ministérielle, non d'un texte lu, le dit.
     assert table.annees("sncf", "2000-01-01", False)[1] == Fiabilite.MOYENNE
-    assert table.annees("ratp", "2000-01-01", False)[1] == Fiabilite.MOYENNE
+
+
+def test_les_quinze_ans_de_la_ratp_sont_dans_son_reglement(simulateur):
+    """« Par dérogation, cette durée est de quinze ans pour les assurés ayant quitté le service de
+    la régie avant le 1er juillet 2008 » (décret n° 2008-637, article 6, I ; article 51, VI,
+    jusqu'au 1er septembre 2023)."""
+    table = simulateur.scenario_actuel.services_ouvrant_pension
+    assert table.annees("ratp", "2008-06-01", False) == (15, Fiabilite.HAUTE)
 
 
 # -- le régime spécial d'abord ------------------------------------------------

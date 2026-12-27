@@ -438,6 +438,31 @@ def test_des_1946_l_agent_de_bureau_part_a_soixante_ans(simulateur):
         assert _ouverture(simulateur, (1940, 1), (1962, 1), actifs, depart=60.0)[0] == age
 
 
+@pytest.mark.parametrize("sortie, ouverture, duree", [
+    ((1985, 1), DateMois(2006, 3), 150),
+    # Dix ans : rien avant la réforme, « une durée minimale d'affiliation d'un an » depuis (annexe
+    # 3, article 1er), et ses « 151 trimestres » (article 45, I).
+    ((1980, 1), DateMois(2008, 7), 151),
+])
+def test_avant_2008_le_droit_demande_quinze_ans_de_services(simulateur, sortie, ouverture, duree):
+    """« Pour avoir droit aux prestations : pension proportionnelle, l'agent doit totaliser quinze
+    ans de service » (annexe 3, article 3, § 2, rédaction de 1946). Né en mars 1946, entré en 1970,
+    parti dans le privé, soixante ans en mars 2006."""
+    agent = (simulateur, (1946, 3), (1970, 1), 0)
+    options = {"sortie": sortie, "depart": 63.0}
+    assert _ouverture(*agent, **options)[1] == ouverture
+    assert _duree(*agent, **options) == duree
+
+
+def test_le_conge_d_apres_le_depart_ne_fait_pas_les_quinze_ans(simulateur):
+    """Le même, quatorze ans aux IEG, trois sans activité, puis une année de maladie que la saisie
+    laisse à son dernier statut : il avait quitté le régime, et son droit attend juillet 2008."""
+    agent = (simulateur, (1946, 3), (1970, 1), 0)
+    options = {"sortie": (1988, 1), "depart": 63.0, "interruptions": {
+        1984: "sans_activite", 1985: "sans_activite", 1986: "sans_activite", 1987: "maladie"}}
+    assert _ouverture(*agent, **options)[1] == DateMois(2008, 7)
+
+
 def test_avant_2008_le_service_national_ne_compte_pas_parmi_les_services_actifs(simulateur):
     """« Au moins 15 années de services effectifs civils dans un emploi classé dans la catégorie
     actif » (circulaire PERS 70 du 21 mai 1952, citée par la Cour de cassation, 9 mars 2016,

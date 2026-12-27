@@ -46,7 +46,13 @@
 #     annuel moyen (taux × prorata) ;
 #   salaire_annuel_moyen — le salaire annuel moyen du régime général, en
 #     euros, au centime ; la carrière se donne alors par son relevé
-#     (`releve_entier` : des paires année, salaire brut de l'année civile) ;
+#     (`releve_entier` : des paires année, salaire brut de l'année civile ;
+#     `releve_par_statut`, quand l'exemple passe d'un régime à l'autre : première
+#     et dernière année, statut, salaire de chacune, et leurs trimestres quand ils
+#     ne sont pas quatre) ;
+#   trimestres_de_coordination — les trimestres que retient la pension due par
+#     le régime spécial qui ne pensionne pas son agent (CSS, D. 173-1 à
+#     D. 173-3), zéro quand le régime général remplit seul la durée ;
 #   indemnites_de_maternite_au_compte, salaire_retenu_avec_les_indemnites —
 #     le montant forfaitaire que chaque année reçoit des congés de maternité
 #     d'avant 2012, et le salaire de l'année retenu avec lui, par année ;
@@ -858,6 +864,36 @@ exemples:
       10,25 %.
     carriere: {naissance: "1944-02", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2009-05", trimestres_valides: 171}
     attendu: {trimestres_requis: 160, taux_liquidation: 0.55125}
+
+  # ---- Cnav, circulaire 2007/3 du 8 janvier 2007 (pension de coordination) ----
+  # Elle ne nomme pas son régime spécial (« RS ») : c'est ici la SNCF. L'exemple 4,
+  # à deux régimes spéciaux, en a un de trente-trois ans, que le régime pensionne ;
+  # l'exemple 3 donne 163 trimestres au régime général, dont trois l'année d'entrée.
+  - id: cnav_2007_3_coordination_exemple_1
+    source: {editeur: "Cnav", reference: "circulaire n° 2007/3 du 8 janvier 2007, point 4111, exemple 1", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Date d'effet : 1/01/2006. Assuré né en 1946 inapte. RG : 100 trimestres.
+      RS : 20 trimestres. Minimum part RS : 6760,82 x 20/156 ».
+    carriere: {naissance: "1946-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2006-01", inaptitude: true, releve_par_statut: [[1976, 1980, agent_sncf, 10000], [1981, 2005, salarie_prive_non_cadre, 20000]]}
+    attendu: {trimestres_de_coordination: 20}
+
+  - id: cnav_2007_3_coordination_exemple_2
+    source: {editeur: "Cnav", reference: "circulaire n° 2007/3 du 8 janvier 2007, point 4112, exemple 2", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Date d'effet : 1/01/2006. Assuré né en 1946 inapte. RG : 144 trimestres.
+      RS : 36 trimestres. Durée d'assurance RS : 156 - 144 = 12 trimestres.
+      Minimum part RS : 6760,82 x 12/156 ».
+    carriere: {naissance: "1946-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2006-01", inaptitude: true, releve_par_statut: [[1961, 1969, agent_sncf, 1000], [1970, 2005, salarie_prive_non_cadre, 20000]]}
+    attendu: {trimestres_de_coordination: 12}
+
+  - id: cnav_2007_3_coordination_exemple_3
+    source: {editeur: "Cnav", reference: "circulaire n° 2007/3 du 8 janvier 2007, point 4112, exemple 3", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Date d'effet : 1/01/2006. Assuré né en 1946 inapte. RG : 163 trimestres.
+      RS : 20 trimestres. Durée d'assurance RS : 156 < 163 = 0. Minimum part
+      RS = 0 ».
+    carriere: {naissance: "1946-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2006-01", inaptitude: true, releve_par_statut: [[1960, 1964, agent_sncf, 1000], [1965, 1965, salarie_prive_non_cadre, 2000, 3], [1966, 2005, salarie_prive_non_cadre, 20000]]}
+    attendu: {trimestres_de_coordination: 0, trimestres_des_regimes: {regime_general: 156}}
 
   # ---- Cnav, circulaire 22/83 du 16 février 1983 (taux acquis) -----------
   # Trois cas d'un même assuré, né en mars 1917, dont la pension prend effet

@@ -596,10 +596,26 @@ export function departsEtDemandes(moteur, carriereSaisie) {
   if (carriereSaisie.age_liquidation === null) {
     return [[], []];
   }
+  const carriere = coordonner.retablir(moteur, carriereSaisie);
+  const lus = departsDe(moteur, carriereSaisie, carriere);
+  // LA PENSION QUE JUILLET 2008 OUVRE à l'agent des IEG, un an de services suffisant dès lors
+  // (annexe 3 du statut, article 1er) : c'est la date où le régime général liquide qui dit si
+  // ses années y vont. Quand elle n'est pas celle du départ et le change, les départs se datent
+  // à nouveau.
+  const general = lus[0].find(({ regimes }) => regimes.has(REGIME_GENERAL));
+  if (general === undefined) {
+    return lus;
+  }
+  const { lignes } = coordonner.retablir(moteur, carriereSaisie.liquideeAu(general.date));
+  return lignes.every((ligne, i) => ligne.coordonne_par === carriere.lignes[i].coordonne_par)
+    ? lus : departsDe(moteur, carriereSaisie, carriere.avecLignes(lignes));
+}
+
+/** Les mêmes, sur la carrière saisie et ce que la coordination en fait, `carriere`. */
+function departsDe(moteur, carriereSaisie, carriere) {
   const declare = carriereSaisie.dateLiquidation;
   const unique = [new Depart(declare)];
   const demandees = carriereSaisie.demandesDePension;
-  const carriere = coordonner.retablir(moteur, carriereSaisie);
   const routes = routage(moteur, carriere);
   const codes = regimesAcquis(moteur, carriere, routes);
   const bases = basesDe(moteur, codes);

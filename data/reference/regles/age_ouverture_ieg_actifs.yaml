@@ -72,6 +72,7 @@ versions:
       duree_minimale_de_services: 15
       services_classes_presumes: 17
       service_national_classe: false
+      services_du_droit: 15
       relevement_en_mois: {}
     droit: >-
       « Pour avoir droit aux prestations : pension d'ancienneté, un agent doit avoir 55 ans
@@ -515,6 +516,11 @@ sources:
     date: 2026-12-26
 historique:
 - >-
+  2026-12-27 — avant juillet 2008, le droit demande quinze ans de services (article 3, § 2) :
+  l'agent qui a soixante ans plus tôt sans les avoir ouvre le sien le 1er juillet 2008, à 151
+  trimestres. Né en mars 1948, dix ans aux IEG, parti à soixante et un ans : 4 653,13 € par an au
+  lieu de 4 684,15 €.
+- >-
   2026-12-26 — action 193 : l'âge suit les services actifs, insalubres et militaires que
   l'agent déclare ou que la fiche lui présume, et sa durée minimale de services. Chaque
   version porte l'âge des sédentaires par génération et les années de services de chaque
@@ -543,22 +549,26 @@ code:
     l'ouverture la plus précoce. Il lit les rédactions dans l'ordre, jusqu'à la première qui
     ouvre le droit pendant qu'elle est en vigueur : l'agent de bureau né en 1965 qui demande
     sa pension en 2024 apprend qu'elle s'ouvrira à soixante-deux ans et neuf mois, et non à
-    l'âge qu'écrivait la rédaction d'alors. `age_surcote_regimes_speciaux` : la surcote des IEG ne se
+    l'âge qu'écrivait la rédaction d'alors. La rédaction d'avant juillet 2008 n'ouvre rien à moins
+    de quinze ans de services (`services_du_droit`) : l'agent parti plus tôt et qui a déjà soixante
+    ans voit son droit s'ouvrir le 1er juillet 2008, avec les 151 trimestres de la réforme.
+    `age_surcote_regimes_speciaux` : la surcote des IEG ne se
     compte qu'au-delà de l'âge du 1° du I de l'article 16, celui des sédentaires, lu dans la
     rédaction sous laquelle le droit s'ouvre : l'agent actif né en 1967, dont le droit s'ouvre en
     2024, la commence à soixante-deux ans, et non à soixante-trois ans et trois mois.
   javascript: >-
     moteur/js/droit/ieg.js : ouvertureDuDroit, ageDeLaSurcote, ouvertureSelon, situationDeLAgent,
-    auReleve, sertLInvalidite, apresLaMiseEnInvalidite, servicesClasses, premieresAnnees,
-    moisDeLaDureeRelevee, moisDuClassement, moisDesServicesClasses ; moteur/js/droit/coordonner.js :
-    periodesSansEmploi ; moteur/js/droit/ouvrir.js : ageOuvertureDesServices, moisDeLAge,
+    emploiEtConges, auxServicesDuDroit, sertLInvalidite, apresLaMiseEnInvalidite, servicesClasses,
+    premieresAnnees, moisDeLaDureeRelevee, moisDuClassement, moisDesServicesClasses ; moteur/js/droit/coordonner.js :
+    periodesSansEmploi ; moteur/js/carriere.js : auxTrimestresDuReleve ;
+    moteur/js/droit/ouvrir.js : ageOuvertureDesServices, moisDeLAge,
     ageSurcote ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
     trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js : FichesDatees ;
     moteur/js/pages.js : iegFormulaire, hypothesesDesIeg
   parametres: >-
     contenu.parametres de chaque version : ages_des_sedentaires, age_de_l_invalide, anticipations,
     duree_minimale_de_services, services_classes_presumes, service_national_classe,
-    relevement_en_mois ; regimes/ieg.yaml : age_ouverture, age_surcote_regimes_speciaux,
+    services_du_droit, relevement_en_mois ; regimes/ieg.yaml : age_ouverture, age_surcote_regimes_speciaux,
     surcote_par_trimestre
   tests: [tests/test_age_des_ieg_selon_les_services_actifs.py, tests/test_surcote_regimes_speciaux.py,
     tests/test_ieg.py, tests/test_oracle.py,

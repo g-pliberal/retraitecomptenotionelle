@@ -15,10 +15,15 @@
 # accord, une organisation internationale, l'équivalence de l'activité
 # d'avant 1983 —, et les familles de régimes qui la retiennent
 # (moteur/js/droit/etranger.js).
+#
+# La version 3 (27 décembre 2026) dit où vont les années de l'agent que la SNCF,
+# la RATP, les industries électriques et gazières ou la Caisse des mines ne
+# pensionnent pas, et lequel de ces régimes en doit la pension
+# (`coordonne_par` ; fiche coordination_des_regimes_speciaux).
 # Le code : moteur/js/droit/coordonner.js.
 
 etape: coordonner_les_affiliations
-schema_version: 2
+schema_version: 3
 lit: [chronologie]
 ecrit: coordination
 
@@ -28,7 +33,7 @@ objets:
     champs:
       schema_version: {porte: "la version de ce schéma", type: entier, obligatoire: true}
       personne: {porte: "la personne dont les affiliations sont coordonnées", type: identifiant, obligatoire: true}
-      retablissements: {porte: "les rétablissements faits : l'agent parti sans droit à pension, rétabli au régime général et à l'Ircantec", type: liste, de: {objet: retablissement}, defaut: []}
+      retablissements: {porte: "les régimes que l'agent quitte sans droit à pension, et qui rendent ses années au régime général et à une complémentaire, par le rétablissement ou par la coordination", type: liste, de: {objet: retablissement}, defaut: []}
       lignes: {porte: "chaque ligne de la carrière, dans son ordre, et les régimes qui la reçoivent", type: liste, de: {objet: ligne}, obligatoire: true}
       etranger: {porte: "chaque période passée hors de France, et le titre auquel elle compte", type: liste, de: {objet: periode_etrangere}, defaut: []}
 
@@ -36,14 +41,15 @@ objets:
     champs:
       regimes: {porte: "les régimes, comptés ensemble, que l'agent quitte sans droit à pension", type: liste, de: identifiant, obligatoire: true}
       radiation: {porte: "la date de sa radiation des cadres", type: date, obligatoire: true}
-      traitement: {porte: "son dernier traitement annuel, hors primes, que le régime général porte au compte de chaque année rétablie", type: nombre, obligatoire: true}
+      traitement: {porte: "son dernier traitement annuel, hors primes, que le régime général porte au compte de chaque année rétablie ; la coordination y porte le salaire de l'année", type: nombre, obligatoire: true}
 
   ligne:
     champs:
       annee: {porte: "l'année de la ligne", type: entier, obligatoire: true}
       affiliation: {porte: "le statut sous lequel l'activité est exercée", type: identifiant, obligatoire: true}
-      regimes: {porte: "les régimes qui la reçoivent, rétablissement fait", type: liste, de: identifiant, obligatoire: true}
-      revenu_retabli: {porte: "pour une année rétablie, le traitement que le régime général porte à son compte", type: nombre, defaut: 0}
+      regimes: {porte: "les régimes qui la reçoivent, rétablissement et coordination faits", type: liste, de: identifiant, obligatoire: true}
+      revenu_retabli: {porte: "pour une année rétablie ou coordonnée, le salaire que le régime général porte à son compte", type: nombre, defaut: 0}
+      coordonne_par: {porte: "le régime spécial qui doit la part de pension de l'année, au titre de la coordination (code de la sécurité sociale, D. 173-3) ; vide quand aucun ne la doit", type: identifiant, defaut: null}
 
   periode_etrangere:
     champs:

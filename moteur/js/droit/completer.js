@@ -1547,8 +1547,15 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           pensions.filter((p) => p.regime === DROITS_D_AVANT_1973.get(pension.regime))
             .reduce((somme, p) => somme + p.montant, 0.0));
       } else if (alternative === undefined) {
-        complement = complementDu(pension, eligible,
-          plancherNational(eligible, majoree, pension.regime));
+        // La part que paie un régime spécial au titre de la coordination est portée à son
+        // minimum à part de celle du régime général (`partsDuMinimum`, `liquider.js`).
+        complement = (pensionMinimum === null && eligible.parts ? eligible.parts : [{ part: 1.0 }])
+          .reduce((somme, { part, ...propre }) => {
+            const sienne = { ...eligible, ...propre,
+              horsMinimum: (eligible.horsMinimum ?? 0.0) * part };
+            return somme + complementDu({ ...pension, montant: pension.montant * part }, sienne,
+              plancherNational(sienne, majoree, pension.regime));
+          }, 0.0);
       } else {
         const plancher = international
           ? borne(eligible, plancherInternational(selonLaRegle(eligible, regle, avpf),
