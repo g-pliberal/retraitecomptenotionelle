@@ -8486,7 +8486,7 @@ ou chiffre. Reste : les effectifs de la Caisse des dépôts et la surcote des
 clercs de notaire, sites rouverts le 28 décembre ; les artisans d'avant juin
 2009 (décote, réversion) et d'avant 1973 (appel) ; aux IEG, SNCF, RATP, départ
 des parents et garantie du régime général (première note) ; la surcote des
-parents dans sept régimes, la carrière longue (deuxième note) ; cotisations de
+parents dans cinq régimes, la carrière longue (troisième note) ; cotisations de
 2027 ; chômage des maîtres du privé aux complémentaires, après 1994 ; réforme
 calédonienne ; fiches à une seule année ; pensions moyennes que la DREES n'a
 pas ; règlements du port de Strasbourg et des sénateurs ; points d'un notaire
@@ -8494,6 +8494,7 @@ d'Alsace-Moselle ; deux règles de la CNRACL ; les listes de la Cnav, à leur
 source.
 Notes récentes :
 `193/2026-12-27-la-pension-de-coordination.md`,
+`193/2026-12-27-les-enfants-des-exploitantes-et-des-cultes.md`,
 `193/2026-12-26-le-chomage-les-enfants-et-les-deux-metiers.md`,
 `193/2026-12-26-l-age-de-depart-des-electriciens.md`.
 

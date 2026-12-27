@@ -1340,7 +1340,7 @@ presomptions:
     les plans, qui ne refusent les points des conjoints, ne les plafonnent et ne figent
     le minimum A du veuf d'avant 1995 qu'à la réversion du régime que l'assuré déclare
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-10-31
   a_relire:
   - >-
@@ -1361,6 +1361,13 @@ sources:
     (L. 732-46, V), et si la majoration de la réversion de D. 732-140 et D. 732-147,
     exprimée en points, est restée servie après 2009, que la PMR retrancherait.
   lectures:
+  - type: legifrance
+    reference: >-
+      D. 732-113 (LEGIARTI000006597537) : « n représente le nombre annuel moyen de points sur
+      la période DCE 1 », celle de chef ; D. 732-144 (LEGIARTI000006597578) de même : ni les
+      trimestres d'enfants ni leurs points (D. 732-74) n'y entrent. Lu dans l'index LEGI du
+      dépôt
+    date: 2026-12-27
   - type: jorf
     reference: >-
       décret n° 97-163 du 24 février 1997, articles 1er à 4 (JORFARTI000002386544,
@@ -1424,6 +1431,12 @@ sources:
     date: 2026-10-19
 textes_a_rattacher: []
 textes_sans_effet:
+- id: LEGIARTI000053365737
+  article: D. 732-113 du code rural
+  en_vigueur: 2026-01-01
+  motif: >-
+    le numéro porte un autre article, le plafond de la pension majorée de référence (2° de
+    L. 732-54-3) ; le minimum de points des plans et son n sont ceux de la rédaction de 2005
 - id: LEGIARTI000053365746
   motif: >-
     D. 732-115 dans sa rédaction du 1er janvier 2026 (décret n° 2025-1410) : l'article ne
@@ -1530,3 +1543,5 @@ effet: >-
   proportionnelle : le moteur ne servait que le calcul contributif — un chef de
   quarante ans à faible revenu parti en 2002 touchait 4 485 € par an, quand le plan lui
   garantissait le minimum vieillesse, 6 833 €.
+  Depuis le 27 décembre 2026 (action 193), les points que les trimestres d'enfants donnent
+  à l'exploitante restent hors de la moyenne n des plans de 1997 à 2008.

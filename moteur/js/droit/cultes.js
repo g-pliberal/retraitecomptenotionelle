@@ -89,7 +89,8 @@ export function partDeLEcart(naissance) {
 }
 
 /**
- * La pension des périodes d'avant 1998 — `{ montant, detail, fiabilite }` —,
+ * La pension des périodes d'avant 1998 — `{ montant, detail, fiabilite }`, et
+ * au taux plein ce que la surcote majore, `avantSurcote` —,
  * ou `null` s'il n'y en a pas. Voir `fraction_d_avant_1998` dans cultes.py.
  */
 export function fractionDAvant1998(moteur, carriere, duree, proratisation, tauxPlein,
@@ -129,7 +130,7 @@ export function fractionDAvant1998(moteur, carriere, duree, proratisation, tauxP
     detail += ` × surcote ${formatFixe(surcote, 4)}`;
   }
   if (!majorations) {
-    return { montant, detail, fiabilite };
+    return { montant, detail, fiabilite, avantSurcote: base };
   }
   const [minimum, majore, , fiabiliteMinimum] = moteur.minimumContributif.valeurs(
     annee, carriere.moisLiquidation);
@@ -165,5 +166,5 @@ export function fractionDAvant1998(moteur, carriere, duree, proratisation, tauxP
         + "d'avant 1979 (minimum contributif)";
     }
   }
-  return { montant, detail, fiabilite };
+  return { montant, detail, fiabilite, avantSurcote: base };
 }

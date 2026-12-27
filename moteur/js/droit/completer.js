@@ -422,7 +422,9 @@ export function pensionMajoree(moteur, carriere, eligible, pension, ressources,
     return null;
   }
   const duree = eligible.duree + (regle.majorations_de_duree ? eligible.enfants : 0);
-  if (duree < (regle.duree_minimale ?? 0)) {
+  // Les trimestres des enfants comptent toujours pour la durée exigée, « sauf en
+  // ce qui concerne la majoration [...] prévue à l'article L. 351-4 » (D. 732-109).
+  if (eligible.duree + (eligible.enfants ?? 0) < (regle.duree_minimale ?? 0)) {
     return null;
   }
   const annee = quand === null ? carriere.anneeLiquidation : quand.annee;
@@ -981,8 +983,11 @@ export function majorationRetraiteProportionnelle(moteur, carriere, eligible, pe
     }
     [moyenne, duree, points] = revises;
   } else {
+    // « sur la période » de chef (D. 732-113) : sans les trimestres des enfants
+    // ni les points qu'ils donnent.
     moyenne = Math.max(PLANCHER_DES_POINTS_D_UNE_ANNEE,
-      proportionnelle / service / Math.min(trimestres / 4.0, ANNEES_DU_MINIMUM_AU_PLUS));
+      (proportionnelle - (eligible.pensionDesEnfants ?? 0.0)) / service
+        / Math.min((trimestres - (eligible.enfants ?? 0)) / 4.0, ANNEES_DU_MINIMUM_AU_PLUS));
     duree = Math.min(chef, ANNEES_DU_MINIMUM_AU_PLUS);
     points = Math.max(0.0, minimum - moyenne) * duree;
     if (regle.minorations && chef < ANNEES_SANS_MINORATION) {
@@ -1933,7 +1938,8 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     if (regardeesDuMinimum.has(indice)) {
       const eligible = regardeesDuMinimum.get(indice);
       return (pension.montant - (ajoutsDuMinimum.get(indice) ?? 0.0)
-        - (eligible.horsMinimum ?? 0.0)) / eligible.surcote;
+        - (eligible.horsMinimum ?? 0.0)) / eligible.surcote
+        + (eligible.avantSurcoteHorsMinimum ?? 0.0);
     }
     if (surcotesDesPoints.has(pension.regime)) {
       return pension.montant / surcotesDesPoints.get(pension.regime);
@@ -1988,6 +1994,8 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   // au-delà de l'âge légal, celle-là dans l'année qui le précède — et les deux
   // se cumulent, en UN coefficient sur la pension d'avant la surcote : voir le
   // Python, qui cite la CNRACL et D. 351-2-1.
+  // Celle de l'exploitante, que ses minima retirent avec l'autre.
+  let surcoteDeLExploitante = 0.0;
   if (parentaux.size > 0) {
     let gainParental = 0.0;
     let trimestresParentaux = 0;
@@ -2002,6 +2010,9 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           + `${formatPourcentage(tauxParental * trimestres, 2)} de `
           + `${formatFixe(avantSurcote, 2, true)} €`,
       };
+      if (liquidees.agricole?.indice === indice) {
+        surcoteDeLExploitante = tauxParental * trimestres;
+      }
       gainParental += supplement;
       trimestresParentaux = Math.max(trimestresParentaux, trimestres);
       if (surcotesL18.has(indice)) {
@@ -2330,7 +2341,10 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   // enfants, que leurs plafonds comptent : la pension majorée de référence
   // relève la pension de base, puis le complément différentiel ajoute des
   // points de RCO, en comptant la pension relevée. Voir le Python.
-  const agricole = liquidees.agricole ?? null;
+  const agricole = liquidees.agricole ? {
+    ...liquidees.agricole,
+    surcote: liquidees.agricole.surcote + surcoteDeLExploitante,
+  } : null;
   if (avantagesNonContributifs && agricole !== null) {
     const etrangeres = etranger.pensionsEtrangeresServies(
       moteur.macro, carriere, carriere.dateLiquidation);

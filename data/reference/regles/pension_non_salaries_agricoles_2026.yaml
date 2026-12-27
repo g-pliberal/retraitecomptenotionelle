@@ -86,8 +86,12 @@ effet: >-
   décret n° 68-571 accordait des points supplémentaires, que l'article 2 du décret
   n° 86-1084 excluait, années et points, et que D. 732-77 ne nomme plus, le moteur ne
   les connaît pas.
+  Depuis le 27 décembre 2026 (action 193), les trimestres d'enfants entrent dans ce calcul :
+  la mère de deux enfants née en janvier 1964, installée en janvier 1986 à 60 % du salaire
+  moyen et partie en janvier 2027, a le taux plein et seize trimestres de plus au revenu
+  moyen, 14 310,99 € par an au lieu de 11 875,35 €.
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -129,6 +133,17 @@ sources:
     circulaire ou fiche) : l'exemple de la MSA ne donne que la répartition des années et
     la moyenne des points.
   lectures:
+  - type: legifrance
+    reference: >-
+      R. 732-61, du 1er janvier 2026 (LEGIARTI000053336713) à la rédaction des pensions de
+      2027 (LEGIARTI000054978170) : les trimestres d'enfants comptent au 1° ; « Toutefois »,
+      au a et au b de la seule assurée sans période depuis 2016, à qui R. 732-66, III
+      (LEGIARTI000054059787), renvoie. Celle qui a des périodes des deux côtés ne les a qu'au
+      1° : la notice du décret n° 2026-346 (JORFTEXT000054048102) et la page « Majorations
+      pour enfants » de la MSA le disent ; le modèle les comptait aussi au b, sans effet
+      puisqu'aucune exploitante n'en avait. Lu dans l'index du dépôt
+    url: https://www.msa.fr/lfp/retraite/majorations-pour-enfants
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       code rural et de la pêche maritime, L. 732-24, rédaction du 1er janvier 2026
@@ -183,7 +198,7 @@ sources:
       R. 732-61 (LEGIARTI000054059805) et R. 732-63 (LEGIARTI000054059797), rédaction du
       décret n° 2026-346 : les majorations de durée d'assurance comptent pour le 1°, et
       pour le a quand l'assuré n'a été affilié qu'avant 2016, les trimestres des enfants
-      « en outre » pour le b ; la durée du a est celle des périodes d'assurance de R.
+      « en outre » pour le b, à lui aussi seulement ; la durée du a est celle des périodes d'assurance de R.
       732-48 et des périodes assimilées. R. 732-48 (LEGIARTI000053328383) : quatre
       trimestres par année civile d'avant 2016 dont les cotisations ont été acquittées.
       Lu dans l'index LEGI du dépôt

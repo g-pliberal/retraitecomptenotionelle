@@ -1205,7 +1205,8 @@ def test_la_majoration_pour_enfants_ne_porte_pas_sur_la_pmr(simulateur):
     """Une mère de trois enfants : les 10 % de D. 732-38 portent sur la
     pension calculée, non sur la majoration de L. 732-54-1 ; la PMR, elle,
     compte la majoration pour enfants dans les ressources qu'elle écrête."""
-    carriere = _chef(simulateur, 1958, 66, sexe="F", nombre_enfants=3, niveau=0.2)
+    carriere = _chef(simulateur, 1958, 66, sexe="F", nombre_enfants=3, niveau=0.2,
+                      petite_jusqu=2024)
     _, avantages, pensions = _resultat(simulateur, carriere)
     pmr = avantages["pension_majoree_reference"].montant
     part = dict(avantages["majoration_enfants"].par_regime)["msa_non_salaries"]

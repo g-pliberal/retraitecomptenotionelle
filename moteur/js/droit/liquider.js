@@ -465,6 +465,19 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const anticipations = [];
   // Le coefficient de surcote des régimes en points qu'il majore.
   const surcotesDesPoints = [];
+  // La surcote des parents de la dernière pension en points liquidée, que
+  // `completer.js` sert (`trimestresDeSurcoteParentale`).
+  const ouvrirLaSurcoteDesParents = (periode, code, requis, trimestres) => {
+    if (periode.avantages_non_contributifs.includes("surcote_parentale")) {
+      surcotes.push({
+        indice: pensions.length - 1,
+        duree: trimestres - bonificationsHorsSurcote(
+          moteur, periode, code, carriere, durees, [code], trimestres, requis,
+          ouvrir.ageOuvertureCommun(moteur, periode, carriere)),
+        seuil: requis,
+      });
+    }
+  };
   // La durée et le seuil que la surcote de chaque pension oppose.
   const surcotes = [];
   // La pension des non-salariés agricoles, que la pension majorée de
@@ -531,18 +544,22 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           ageLiquidation, anneeLiquidation, ignorerPenaliteAge,
         );
         fiabiliteGlobale = Math.min(fiabiliteGlobale, pension.fiabilite);
+        const coefficient = ignorerPenaliteAge ? 1.0 : abattementPoints(
+          moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
+          anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0, false, null,
+          durees, false, code);
         if (periode.avantages_non_contributifs.includes("pension_majoree_reference")) {
           agricole = eligibleAgricole(
             moteur, periode, carriere, releve, membres, trimestres, ageLiquidation,
-            pensions.length,
-            ignorerPenaliteAge ? 1.0 : abattementPoints(
-              moteur, periode, carriere, trimestres, requisDuRegime, ageLiquidation,
-              anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0, false, null,
-              durees, false, code),
+            pensions.length, coefficient,
             regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
               moteur, code, carriere, parLaCarriereLongue(code)), conjointHorsForfait(code));
         }
+        if (coefficient > 1.0) {
+          surcotesDesPoints.push([code, coefficient]);
+        }
         pensions.push(pension);
+        ouvrirLaSurcoteDesParents(periode, code, requisDuRegime, trimestres);
         continue;
       }
       const fraction = code === retrep.REGIME_ADDITIONNEL
@@ -695,9 +712,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           fiabiliteRegime = Math.min(fiabiliteRegime, fiabiliteProrataForfait);
         }
         const conjoint = conjointHorsForfait(code);
+        // Au prorata du « nombre d'années de cette activité » (R. 732-61 avant
+        // 2026), que R. 732-63 énumère : les trimestres des enfants n'en sont pas.
         const acquis = Math.min(
           Math.max(0, (trimestresParRegime.get(code) ?? 0)
-            - trimestresHorsForfait(carriere, durees, code, anneeLiquidation) - conjoint),
+            - trimestresHorsForfait(carriere, durees, code, anneeLiquidation) - conjoint
+            - (durees.horsAnnee.assurance.get(code) ?? 0)),
           proratisationForfait,
         );
         if (proratisationForfait > 0 && acquis > 0) {
@@ -722,6 +742,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         }
       }
 
+      // La pension que les cotisations de chaque année valent au régime des
+      // exploitants, que les trimestres de leurs enfants lisent.
+      const pensionsAgricoles = new Map();
       // Années sans prix d'achat connu : le rendement instantané prend le
       // relais, régime par régime et année par année. Une fiche qui emprunte
       // le barème du point d'un autre régime (`points_de`) en emprunte aussi
@@ -790,6 +813,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
             cotisationsAgricoles = [...pensions].map(([annee, pension]) =>
               [annee, rendement > 0 ? pension / rendement : 0.0]);
           }
+          for (const [annee, cotisation] of cotisationsAgricoles) {
+            pensionsAgricoles.set(annee,
+              (pensionsAgricoles.get(annee) ?? 0.0) + cotisation * rendement);
+          }
         }
         // LES POINTS DE CHEF DE 1952 À 1972 SE MAJORENT, pour les pensions
         // prises du 1er juillet 1986 au 31 décembre 2025 : voir le Python.
@@ -816,6 +843,28 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
               + ")",
             );
           }
+        }
+      }
+
+      // LES TRIMESTRES D'ENFANTS DE L'EXPLOITANTE lui donnent aussi des points
+      // (`pointsDesEnfantsAgricoles`), à la valeur que leur dernière année a.
+      const enfantsAgricoles = pointsDesEnfantsAgricoles(durees, code, (annee) =>
+        droits.points.reduce((somme, [regimeDuPoint, an, credites]) =>
+          somme + (regimeDuPoint === code && an === annee ? credites : 0.0), 0.0));
+      let pensionDesEnfants = 0.0;
+      if (enfantsAgricoles !== null) {
+        const parPoint = serviceDesPoints ?? 0.0;
+        const auRendement = (pensionsAgricoles.get(enfantsAgricoles.annee) ?? 0.0)
+          * enfantsAgricoles.trimestres / 4.0;
+        const supplement = enfantsAgricoles.points * parPoint + auRendement;
+        if (supplement > 0) {
+          montant += supplement;
+          pensionDesEnfants = supplement;
+          details.push((auRendement > 0
+            ? `${formatFixe(supplement, 2, true)} €`
+            : `${formatFixe(enfantsAgricoles.points, 2, true)} points`)
+            + ` pour ${enfantsAgricoles.trimestres} trimestres d'enfants, le quart de l'année `
+            + `${enfantsAgricoles.annee} chacun (D. 732-74)`);
         }
       }
 
@@ -945,7 +994,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           moteur, periode, carriere, releve, membres, trimestres, ageLiquidation,
           pensions.length, abattement,
           regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
-            moteur, code, carriere, parLaCarriereLongue(code)), conjointHorsForfait(code));
+            moteur, code, carriere, parLaCarriereLongue(code)), conjointHorsForfait(code),
+          pensionDesEnfants);
       }
       if (periode.rente_ou_capital === "ravgdt" && montantBrut > 0) {
         // LA RENTE OU LE CAPITAL DU GÉRANT DE DÉBIT DE TABAC : les points que
@@ -998,15 +1048,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       } else if (abattement > 1.0) {
         surcotesDesPoints.push([code, abattement]);
       }
-      if (periode.avantages_non_contributifs.includes("surcote_parentale")) {
-        surcotes.push({
-          indice: pensions.length - 1,
-          duree: trimestres - bonificationsHorsSurcote(
-            moteur, periode, code, carriere, durees, [code], trimestres, requisDuRegime,
-            ouvrir.ageOuvertureCommun(moteur, periode, carriere)),
-          seuil: requisDuRegime,
-        });
-      }
+      ouvrirLaSurcoteDesParents(periode, code, requisDuRegime, trimestres);
       continue;
     }
 
@@ -1636,6 +1678,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         cotiseeRegime,
         proratisation,
         requis,
+        // La fraction d'avant 1998 des cultes, que la surcote des parents majore
+        // aussi (décret n° 2006-1325, article 2, IV).
+        avantSurcoteHorsMinimum: fractionCultes?.avantSurcote ?? 0.0,
         horsMinimum: (fractionCultes === null ? 0.0 : fractionCultes.montant)
           + majorationHandicap,
         // Ce que le minimum d'un polypensionné lit depuis 2004, et l'AVPF que
@@ -2319,7 +2364,8 @@ export function enAllocationViagere(moteur, code, durees, membres, allocation) {
 }
 
 export function eligibleAgricole(moteur, periode, carriere, releve, membres, trimestres,
-  ageLiquidation, indice, coefficient, parLeHandicap, conjoint = 0) {
+  ageLiquidation, indice, coefficient, parLeHandicap, conjoint = 0,
+  pensionDesEnfants = 0.0) {
   const durees = releve.durees;
   const code = membres[0];
   const requis = ouvrir.dureeRequise(moteur, periode, carriere)[0];
@@ -2342,6 +2388,7 @@ export function eligibleAgricole(moteur, periode, carriere, releve, membres, tri
   for (const nombre of horsForfait.values()) {
     trimestresSansForfait += nombre;
   }
+  const enfants = Math.max(0, toutes - annees);
   return {
     indice,
     tauxPlein: trimestres >= requis
@@ -2352,11 +2399,12 @@ export function eligibleAgricole(moteur, periode, carriere, releve, membres, tri
     surcote: Math.max(1.0, coefficient),
     duree: principales,
     chef,
-    enfants: Math.max(0, toutes - annees),
+    enfants,
     reference: Math.max(150, proratisation),
     collaborateurRegularise: regularise,
     conjointAvant1999: avant1999,
-    horsForfait: trimestresSansForfait,
+    pensionDesEnfants,
+    horsForfait: trimestresSansForfait + enfants,
     anneesHorsForfait: horsForfait.size,
   };
 }
@@ -2423,8 +2471,32 @@ export function dureesDesNonSalaries(carriere, durees, code) {
     }
   }
   const enfants = durees.horsAnnee.assurance.get(code) ?? 0;
-  return [apres > 0 ? apres + enfants : 0, avant + (apres === 0 ? enfants : 0),
-    avant > 0 ? avant + enfants : 0];
+  // Les trimestres des enfants vont au 1° (R. 732-61, premier alinéa) ; au a et
+  // au b (second alinéa, « Toutefois ») de qui n'a de période qu'avant 2016.
+  const dAvant = avant + (apres === 0 ? enfants : 0);
+  return [apres > 0 ? apres + enfants : 0, dAvant, dAvant];
+}
+
+/**
+ * Les points des trimestres d'enfants d'une exploitante agricole : « chaque
+ * trimestre supplémentaire accordé en vertu de l'article D. 732-48 ouvre droit
+ * à un nombre de points correspondant au quart de celui de la dernière année
+ * d'assurance » (D. 732-74 ; décret n° 55-753, article 38, avant 2005).
+ * `pointsDe` rend les points d'une année. `{trimestres, annee, points}`, ou
+ * `null` hors de ce régime ou sans trimestre d'enfant.
+ */
+export function pointsDesEnfantsAgricoles(durees, code, pointsDe) {
+  if (code !== coordonner.REGIME_DES_NON_SALARIES_AGRICOLES) {
+    return null;
+  }
+  const trimestres = durees.horsAnnee.assurance.get(code) ?? 0;
+  const annees = [...durees.parAnnee.assurance.get(code) ?? []]
+    .filter(([, nombre]) => nombre > 0).map(([annee]) => annee);
+  if (trimestres <= 0 || annees.length === 0) {
+    return null;
+  }
+  const annee = Math.max(...annees);
+  return { trimestres, annee, points: pointsDe(annee) * trimestres / 4.0 };
 }
 
 /**
@@ -2899,13 +2971,19 @@ export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve
   }
 
   if (periode.calcul_provisoire_non_salaries) {
-    // LE CALCUL PROVISOIRE de 2026 et 2027 : le forfait sur toute la durée,
-    // et les points d'après 2016 un à un.
-    const retenue = Math.min(durees.trimestresParRegime.get(code) ?? 0, proratisation);
+    // LE CALCUL PROVISOIRE de 2026 et 2027 : le forfait sur toute la durée
+    // d'activité, et les points d'après 2016 un à un, avec ceux des enfants
+    // (D. 732-74, que l'article 6 du décret n° 2025-1409 maintient). Sans
+    // période depuis 2016, les points d'avant comptent déjà les enfants.
+    const enfants = duree1 > 0
+      ? pointsDesEnfantsAgricoles(durees, code, (annee) => pointsMajores.get(annee) ?? 0.0)
+      : null;
+    const retenue = Math.min((durees.trimestresParRegime.get(code) ?? 0)
+      - (durees.horsAnnee.assurance.get(code) ?? 0), proratisation);
     const forfaitTotal = proratisation > 0 ? forfait * retenue / proratisation : 0.0;
     const pointsApres = [...pointsMajores].filter(([annee]) => annee >= coupure)
       .reduce((somme, [, points]) => somme + points, 0);
-    const pointsProvisoires = pointsB + pointsApres;
+    const pointsProvisoires = pointsB + pointsApres + (enfants?.points ?? 0.0);
     const termesProvisoires = [];
     if (pointsProvisoires > 0) {
       termesProvisoires.push(`${formatFixe(pointsProvisoires, 2, true)} points × valeur `
@@ -2923,6 +3001,11 @@ export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve
           + `moyenne arrondie des ${retenues} meilleures années`,
         ...(majoration1952 !== null ? [majoration1952] : [])]
         : [];
+      if (enfants !== null && enfants.points > 0) {
+        explications.push(`dont ${formatFixe(enfants.points, 2, true)} points pour `
+          + `${enfants.trimestres} trimestres d'enfants, le quart de l'année `
+          + `${enfants.annee} chacun (D. 732-74)`);
+      }
       explications.push(`calcul provisoire de 2026 et 2027, que le recalcul de 2028 `
         + `ne dépasse pas (${formatFixe(montant, 2, true)} €)`);
       montant = provisoire;

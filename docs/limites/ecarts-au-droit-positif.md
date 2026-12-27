@@ -773,12 +773,16 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
 - **Majorations pour enfants des non-salariés agricoles.** La majoration d'un
   dixième des parents de trois enfants est servie depuis le 1er juillet 1974
   (décret n° 55-753, article 37, puis D. 732-38 du code rural, puis L. 351-12
-  depuis 2026) ; aucune période ne la déclarait avant le 5 octobre 2026. La
-  MSA sert aussi une majoration de durée d'assurance, mais elle s'y convertit
-  en POINTS et non en trimestres, selon une règle qui change au 1er janvier
-  2026. Le régime des exploitants étant déjà le plus approché du catalogue, la
-  porter ici donnerait un chiffre plus précis d'apparence et pas davantage de
-  vérité.
+  depuis 2026) ; aucune période ne la déclarait avant le 5 octobre 2026. Les
+  trimestres d'enfants le sont depuis le 27 décembre 2026, à la même date : ils
+  comptent pour le taux plein, et chacun donne le quart des points de la
+  dernière année (D. 732-74) ; pour les pensions prises depuis 2026, ils vont au
+  revenu moyen des années depuis 2016, ou au forfait et aux points de qui a
+  cessé avant. Ils n'augmentent pas la retraite forfaitaire d'avant 2026,
+  qui suit les années d'activité (R. 732-61, R. 732-63) : aucune source ne le
+  dit en toutes lettres. Reste dehors la révision, depuis 2026, de la pension
+  majorée de référence des pensions prises avant, que D. 732-110 proratise
+  désormais avec ces trimestres.
 - **Le plafond de la majoration pour enfants des fonctionnaires.** Depuis le
   8 octobre 2026, la pension majorée du code des pensions est bornée au
   traitement qui l'a liquidée (L. 18, V, et les décrets de la CNRACL et du

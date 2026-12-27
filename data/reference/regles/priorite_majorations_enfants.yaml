@@ -53,6 +53,8 @@ regimes:
 - cancava
 - rsi
 - cnavpl
+- msa_non_salaries
+- cavimac
 - fonction_publique_etat
 - cnracl
 - fspoeie
@@ -300,7 +302,7 @@ presomptions:
   radiation_au_1er_janvier_suivant: >-
     la date à laquelle se lit la durée de services qui ouvre une pension, sur un relevé
 sources:
-  lu_le: 2026-09-24
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -324,6 +326,14 @@ sources:
     général de qui n'a pas la durée est fait depuis le 24 septembre 2026 (`retablissement_fonction_publique`)
     : la mère rétablie reçoit les trimestres de ses enfants du régime général.
   lectures:
+  - type: legifrance
+    reference: >-
+      R. 173-15 : le régime général passe avant « les régimes de protection sociale
+      agricole » dès 1985 (LEGIARTI000006747882), donc avant celui des exploitants, et avant
+      celui des cultes depuis 2011 (LEGIARTI000024083898) ; les cultes, que les rédactions
+      de 1998 à 2011 ne nomment pas, suivent la même règle dans le modèle. Lu dans l'index
+      LEGI du dépôt
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       décret n° 75-109, article 16, dans ses deux rédactions (LEGIARTI000006762040,

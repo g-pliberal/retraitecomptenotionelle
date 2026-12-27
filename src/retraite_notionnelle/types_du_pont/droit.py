@@ -286,6 +286,10 @@ class EligibleAgricole:
     #: aux travaux, que les plans de revalorisation de 1998 à 2008 portent à un
     #: minimum de points (D. 732-123, D. 732-145) ; ``chef`` ne la compte pas.
     conjoint_avant_1999: int = 0
+    #: Ce que les points des trimestres d'enfants valent dans la pension, avant
+    #: surcote (D. 732-74), que la moyenne des plans de revalorisation de 1997
+    #: à 2008 ne lit pas (D. 732-113).
+    pension_des_enfants: float = 0.0
     #: Les trimestres et les années de chef à titre secondaire que la retraite
     #: forfaitaire ne compte pas (``anneesHorsForfait`` de ``moteur/js/droit/liquider.js``) : la retraite
     #: proportionnelle est la pension moins le forfait des autres, et la durée

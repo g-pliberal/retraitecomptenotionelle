@@ -7,8 +7,8 @@ intitule: >-
   celui des salariés agricoles, c'est la surcote ordinaire, ouverte un an plus tôt ; ces
   trimestres entrent dans le coefficient de la surcote ordinaire, sur la pension d'avant
   la surcote.
-regimes: [canssm_personnel, cnavpl, cnbf, cnracl, fonction_publique_etat, fspoeie, msa_salaries,
-  regime_general]
+regimes: [canssm_personnel, cavimac, cnavpl, cnbf, cnracl, fonction_publique_etat, fspoeie,
+  msa_non_salaries, msa_salaries, regime_general]
 etat: transcrite
 etape: completer_tous_regimes
 effet: >-
@@ -72,6 +72,10 @@ effet: >-
   `test_la_surcote_parentale_ne_depend_pas_du_mois_du_depart`,
   `test_la_surcote_parentale_se_compte_avant_l_age_legal_de_la_generation` et
   `test_la_surcote_parentale_suit_l_age_legal_de_la_date_d_effet` tiennent la règle.
+  Jusqu'au 27 décembre 2026, ni les exploitants agricoles ni les cultes ne l'avaient :
+  la mère de deux enfants née le 1er janvier 1969, exploitante depuis janvier 1986 à
+  60 % du salaire moyen et partie en janvier 2033, a trois trimestres, 676,02 € par an ;
+  `test_la_surcote_des_parents_des_deux_regimes` tient la règle.
 sources:
   lu_le: 2026-12-27
   prochaine_relecture: 2027-03-31
@@ -123,6 +127,16 @@ sources:
     d'ici là, seule une naissance déclarée dans l'année qui précède l'âge légal de la
     mère, que la saisie accepte, s'en écarte.
   lectures:
+  - type: legifrance
+    reference: >-
+      les exploitants agricoles : L. 732-18 du code rural, rédaction de 2026
+      (LEGIARTI000051289367), qui rend applicable L. 351-1-2-1 ; de septembre 2023 à 2025,
+      L. 732-25-2 (LEGIARTI000047449244), dont aucune pension n'a pu se servir, l'âge légal
+      n'atteignant pas soixante-trois ans. Le calcul provisoire de 2026 et 2027 prend le même
+      compte. Les cultes : L. 382-27 du code de la sécurité sociale (LEGIARTI000048697351),
+      et l'article 2, IV, du décret n° 2006-1325 (LEGIARTI000023397816), qui applique la
+      majoration de D. 351-1-4 à la fraction d'avant 1998. Lus dans l'index LEGI du dépôt
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       L. 14, IV et V, du code des pensions civiles et militaires, rédaction du 31
@@ -287,6 +301,24 @@ textes_a_rattacher:
 exemples:
 - cnracl_surcote_enfants_duree_atteinte_dans_l_annee
 textes_sans_effet:
+- id: LEGIARTI000051289367
+  article: L. 732-18 du code rural
+  en_vigueur: 2026-01-01
+  motif: >-
+    l'article rend le code de la sécurité sociale applicable aux exploitants agricoles, donc
+    L. 351-1-2-1, sans rien changer à la règle ; la fiche du régime la sert depuis cette date
+- id: LEGIARTI000048697351
+  article: L. 382-27 CSS
+  en_vigueur: 2023-12-28
+  motif: >-
+    n'ajoute aux renvois des cultes que « et L. 358-1 à L. 358-7 », la pension d'orphelin ;
+    celui à la surcote des parents est le même, mot pour mot
+- id: LEGIARTI000023397816
+  article: décret n° 2006-1325 (cultes), article 2
+  en_vigueur: 2011-07-01
+  motif: >-
+    antérieure à la surcote parentale : le décret n° 2010-1734 n'y change que l'âge du taux
+    plein ; le IV, qui renvoie à la majoration de D. 351-1-4, reste tel quel
 - id: LEGIARTI000025014540
   article: L. 351-1-2 CSS
   en_vigueur: 2011-12-23
@@ -363,12 +395,13 @@ code:
     moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/regimes.js : SurcoteParentale, SurcoteParentale.parametres
   parametres: >-
-    regimes/canssm_personnel.yaml, regimes/cnavpl.yaml, regimes/cnbf.yaml,
+    regimes/canssm_personnel.yaml, regimes/cavimac.yaml, regimes/cnavpl.yaml, regimes/cnbf.yaml,
     regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml,
-    regimes/msa_salaries.yaml, regimes/regime_general.yaml :
+    regimes/msa_non_salaries.yaml, regimes/msa_salaries.yaml, regimes/regime_general.yaml :
     avantages_non_contributifs ; legislation/surcote_parentale.csv : debut, fin,
     age_ouverture, taux_par_trimestre, trimestres_maximum, fiabilite
   tests:
+  - tests/test_enfants_exploitants_et_cultes.py
   - tests/test_oracle.py
   - tests/test_retraite_progressive.py
   - tests/test_simulateur.py

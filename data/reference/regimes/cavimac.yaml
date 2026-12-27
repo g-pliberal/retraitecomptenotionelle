@@ -99,7 +99,7 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     avantages_non_contributifs:
-      [minimum_contributif, minimum_vieillesse, reversion]
+      [minimum_contributif, minimum_vieillesse, mda, reversion]
     notes: >-
       Taux repris du régime général, comme l'exigent R. 382-89 pour la part
       de l'assuré et R. 382-90 pour celle de la congrégation : « le taux de
@@ -139,7 +139,7 @@ liquidation:
     surcote_par_trimestre: 0.0075
     surcote_bareme: surcote_regime_general
     avantages_non_contributifs:
-      [minimum_contributif, minimum_vieillesse, reversion]
+      [minimum_contributif, minimum_vieillesse, mda, reversion]
     notes: >-
       Taux repris du régime général, comme l'exigent R. 382-89 pour la part
       de l'assuré et R. 382-90 pour celle de la congrégation : « le taux de
@@ -178,7 +178,7 @@ liquidation:
     surcote_par_trimestre: 0.0075
     surcote_bareme: surcote_regime_general
     avantages_non_contributifs:
-      [minimum_contributif, minimum_vieillesse, reversion]
+      [minimum_contributif, minimum_vieillesse, mda, reversion]
     textes:
       age_ouverture_par_generation: {id: JORFARTI000001085913, depuis: "2006-11-02"}
       age_taux_plein_par_generation: {id: JORFARTI000001085913, depuis: "2006-11-02"}
@@ -220,7 +220,7 @@ liquidation:
     surcote_par_trimestre: 0.0125
     surcote_bareme: surcote_regime_general
     avantages_non_contributifs:
-      [minimum_contributif, minimum_vieillesse, reversion]
+      [minimum_contributif, minimum_vieillesse, mda, reversion, surcote_parentale]
     notes: >-
       Taux repris du régime général, comme l'exigent R. 382-89 pour la part
       de l'assuré et R. 382-90 pour celle de la congrégation : « le taux de
@@ -414,7 +414,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "8bfea32c1ff7"}
+  relue: {le: 2026-12-27, regle: "6b47362b88b0"}
   ident: cavimac
   rang: 320
   famille: special

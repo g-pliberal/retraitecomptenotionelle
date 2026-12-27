@@ -671,7 +671,7 @@ presomptions:
     la PMR, qui ne retranche, ne compte au plafond et ne sert au 2° de D. 732-110, II,
     que la réversion du régime que l'assuré déclare
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
@@ -686,6 +686,15 @@ sources:
     (D. 732-110, III) : PMR2, comme le modèle, ou rien, DM2 ne comptant que les
     périodes du 4° du II.
   lectures:
+  - type: legifrance
+    reference: >-
+      D. 732-109, dernier alinéa (LEGIARTI000020254724, LEGIARTI000028958254) : pas plus de
+      quatre trimestres par année civile, « sauf en ce qui concerne la majoration de durée
+      d'assurance prévue à l'article L. 351-4 » : ces trimestres comptent donc dans la durée
+      minimale. D. 732-110 d'avant 2026, qui proratise, ne les nomme pas ; sa rédaction de
+      2026 (LEGIARTI000053365690) les ajoute, même aux pensions prises avant : le modèle ne
+      révise pas celles-ci. Lu dans l'index LEGI du dépôt
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       Les trois rédactions du 1er janvier 2026 que la fiche n'avait pas lues (action 184,
@@ -885,6 +894,8 @@ effet: >-
   2009 : le moteur ne servait que le calcul contributif, forfait et points, souvent sous
   la PMR — un chef parti en 2019 avec 44 ans de carrière à faible revenu touchait
   6 892 € avant surcote, quand la PMR était de 8 273 €.
+  Depuis le 27 décembre 2026 (action 193), les trimestres d'enfants comptent dans les
+  dix-sept ans et demi exigés jusqu'en janvier 2014, pas au prorata d'avant 2026.
 referents:
   calcul_pension:
     equivalent: >-

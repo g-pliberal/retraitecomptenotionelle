@@ -14,6 +14,8 @@ regimes:
 - cancava
 - rsi
 - cnavpl
+- msa_non_salaries
+- cavimac
 etape: compter_les_durees
 face: droit
 etat: approchee
@@ -246,8 +248,8 @@ presomptions:
     la condition d'éducation de la majoration, de 1972 à 2003 : l'enfant qui a neuf
     ans à la date d'effet est présumé élevé par sa mère neuf ans avant ses seize ans
 sources:
-  lu_le: 2026-09-27
-  prochaine_relecture: 2026-12-31
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-03-31
   a_relire:
   - >-
     La fiche portait jusqu'au 27 septembre 2026, avec la majoration du régime général,
@@ -275,6 +277,23 @@ sources:
     une convention du dépôt : le modèle présume qu'aucun accord des parents n'a été
     exprimé, et sert tout à la mère.
   lectures:
+  - type: legifrance
+    reference: >-
+      les exploitants agricoles : décret n° 55-753, article 38 (LEGIARTI000006763659) : « A
+      compter du 1er juillet 1974 », deux années par enfant élevé neuf ans avant ses seize
+      ans ; code rural, D. 732-48, qui renvoie à D. 351-1-7 (LEGIARTI000006597452, 2005 ;
+      LEGIARTI000006597453, 2007), puis à L. 351-4 (LEGIARTI000025263113, du 1er mars 2012
+      au 1er janvier 2026) ; R. 732-61 depuis. La version `mda_1972` ne les concerne pas : la
+      fiche du régime ne porte `mda` qu'au 1er juillet 1974. Les points que chaque trimestre
+      leur donne : fiche `retraite_proportionnelle_msa`. Lus dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      les cultes : code de la sécurité sociale, L. 721-6, rédaction du 23 décembre 1997
+      (LEGIARTI000006744308), et L. 382-27 (LEGIARTI000048697351), qui renvoient à L. 351-4
+      pour les périodes postérieures au 31 décembre 1997 ; la rédaction d'avant
+      (LEGIARTI000006744307) n'a pas de majoration. Lus dans l'index LEGI du dépôt
+    date: 2026-12-27
   - type: autre
     reference: >-
       Cour de cassation, deuxième chambre civile, 19 février 2009, n° 07-20.668, publié au
@@ -393,6 +412,7 @@ textes_a_rattacher:
 textes_a_relire:
 - {id: LEGIARTI000051289761, en_vigueur: 2025-02-28, question: un renvoi au code rural est retiré du IX (loi n° 2025-199)}
 textes_sans_effet:
+- {id: LEGIARTI000048697351, en_vigueur: 2023-12-28, motif: "renvoi à la pension d'orphelin ajouté (L. 382-27) ; celui à L. 351-4 inchangé"}
 - {id: LEGIARTI000022267455, en_vigueur: 2010-05-08, motif: renvoi au code rural et de la pêche maritime}
 - {id: LEGIARTI000036391746, en_vigueur: 2018-01-01, motif: renvoi retiré (L. 634-3-2)}
 - {id: LEGIARTI000037063369, en_vigueur: 2018-06-14, motif: renvoi mis à jour (L. 653-2)}
@@ -403,7 +423,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
     beneficiaire, fiabilite, enfants_minimum, age_minimum, par_annee_d_education
-  tests: [tests/test_priorite_enfants.py, tests/test_scenarios_meres.py]
+  tests: [tests/test_enfants_exploitants_et_cultes.py, tests/test_priorite_enfants.py, tests/test_scenarios_meres.py]
   moteur: >-
     MajorationsPourEnfants lit les versions de cette fiche. Le paquet du site porte ses
     versions.

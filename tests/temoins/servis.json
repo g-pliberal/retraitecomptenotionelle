@@ -9826,6 +9826,14 @@
     "avantages_appliques": [
      {
       "a_charge": [],
+      "code": "majoration_duree_assurance",
+      "detail": "24 trimestres pour 3 enfants, au titre du régime « cavimac »",
+      "montant": 1421.5629483368048,
+      "par_regime": [],
+      "par_regime_sans_anticipation": []
+     },
+     {
+      "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 8% selon le régime, plafonnée en euros à la complémentaire",
       "montant": 79.10820644256607,
@@ -9846,7 +9854,7 @@
       "a_charge": [],
       "code": "minimum_vieillesse",
       "detail": "allocation différentielle, barème d'une personne seule",
-      "montant": 4700.032998885392,
+      "montant": 3477.1558168860165,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      }
@@ -9864,15 +9872,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 16,814.56 € × taux 50.000% × 73/165 = 3,719.58 € ; avant 1998, maximum 4,635.65 € × 11/165 + 198.69 € pour 11 trimestres cotisés de 1979 à 1997 (minimum contributif) = 507.73 €",
-      "montant": 4227.3140952481,
+      "detail": "SR 16,814.56 € × taux 50.000% × 97/165 = 4,942.46 € ; avant 1998, maximum 4,635.65 € × 11/165 + 198.69 € pour 11 trimestres cotisés de 1979 à 1997 (minimum contributif) = 507.73 €",
+      "montant": 5450.191277247475,
       "regime": "cavimac",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.5,
     "trimestres_requis": 165,
-    "trimestres_valides": 84
+    "trimestres_valides": 108
    },
    "annee_liquidation": 2018,
    "coefficient_euros_constants": 1.1937887067178565,

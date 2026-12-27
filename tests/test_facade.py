@@ -146,11 +146,12 @@ def test_une_classe_que_le_portage_ecrit_en_casse_de_chameau_se_relit_sous_ses_n
         "indice": 3, "tauxPlein": True, "dureeRequiseAtteinte": False, "surcote": 0,
         "duree": 150, "chef": 120, "enfants": 8, "reference": 160,
         "collaborateurRegularise": 4, "conjointAvant1999": 0, "horsForfait": 2,
-        "anneesHorsForfait": 1})
+        "anneesHorsForfait": 1, "pensionDesEnfants": 0})
     assert lu == EligibleAgricole(indice=3, taux_plein=True, duree_requise_atteinte=False,
                                   surcote=0.0, duree=150, chef=120, enfants=8, reference=160,
                                   collaborateur_regularise=4, conjoint_avant_1999=0,
-                                  hors_forfait=2, annees_hors_forfait=1)
+                                  hors_forfait=2, annees_hors_forfait=1,
+                                  pension_des_enfants=0.0)
     with pytest.raises(ValueError, match="EligibleAgricole.*taux_plein"):
         pont.lu_strictement(EligibleAgricole, {"taux_plein": True})
 

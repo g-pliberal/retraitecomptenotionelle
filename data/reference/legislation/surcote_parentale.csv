@@ -45,11 +45,11 @@
 # reste à relire.
 #
 # Quels régimes la servent : leur fiche le dit, par l'avantage
-# `surcote_parentale` — régime général, salariés agricoles, fonction publique,
-# ouvriers de l'État, libéraux, avocats, personnel de la caisse des mines. Les
-# textes de sept autres la prévoient, et le modèle ne l'y sert pas encore : la
-# SNCF, la RATP, les clercs de notaire, la Banque de France, les industries
-# électriques et gazières, les cultes, les exploitants agricoles.
+# `surcote_parentale` — régime général, salariés et exploitants agricoles,
+# cultes, fonction publique, ouvriers de l'État, libéraux, avocats, personnel
+# de la caisse des mines. Les textes de cinq autres la prévoient, et le modèle
+# ne l'y sert pas encore : la SNCF, la RATP, les clercs de notaire, la Banque
+# de France, les industries électriques et gazières.
 #
 # `fin` vaut 2100 pour une règle toujours en vigueur, comme partout ailleurs
 # dans data/.

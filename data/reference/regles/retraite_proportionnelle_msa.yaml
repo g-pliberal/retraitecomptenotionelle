@@ -160,8 +160,13 @@ effet: >-
   au lieu de 4 276,27 €. La majoration de 17 % de
   D. 732-76 (du 22 avril 2005 au 1er janvier 2026), que la DILA rattache à l'article 2
   du décret n° 81-790, n'est pas appliquée : voir a_relire.
+  Depuis le 27 décembre 2026 (action 193), les trimestres d'enfants de l'exploitante lui
+  donnent chacun le quart des points de sa dernière année d'assurance (D. 732-74) : née en
+  janvier 1955, installée en janvier 1978 à 60 % du salaire moyen et partie en janvier 2017
+  avec deux enfants, 236 points de plus, et le taux plein, 10 309,04 € par an au lieu de
+  8 303,80 €. La retraite forfaitaire, au « nombre d'années » d'activité, ne bouge pas.
 sources:
-  lu_le: 2026-12-04
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -318,6 +323,26 @@ sources:
     que le dépôt porte désormais à chaque date de revalorisation (fiche
     minimum_contributif). Lire l'instruction de la caisse centrale de la MSA qui le fixe.
   lectures:
+  - type: legifrance
+    reference: >-
+      code rural, D. 732-74 (LEGIARTI000006597484, du 22 avril 2005 ; LEGIARTI000006597485, de
+      2007 au 1er janvier 2026) : « chaque trimestre supplémentaire accordée en vertu de
+      l'article D. 732-48 ouvre droit à un nombre de points correspondant au quart de celui de
+      la dernière année d'assurance » ; avant, le décret n° 55-753, article 38
+      (LEGIARTI000006763659, 1977 ; LEGIARTI000006763660, 2002). La section reste celle du
+      calcul provisoire de 2026 et 2027 (décret n° 2025-1409, article 6,
+      JORFARTI000053227599). Lu dans l'index LEGI du dépôt ; la page « Majorations pour
+      enfants » de la MSA, du 19 mars 2026, le dit aussi
+    url: https://www.msa.fr/lfp/retraite/majorations-pour-enfants
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      le forfait d'avant 2026 : R. 732-61 (LEGIARTI000035918397) le proportionne au « nombre
+      d'années de cette activité », et R. 732-63 (LEGIARTI000006597471) énumère les périodes
+      « comptées comme périodes d'activité agricole non salariée, pour la détermination du
+      montant de la pension de retraite forfaitaire », sans les trimestres d'enfants. Lus dans
+      l'index LEGI du dépôt
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       code de la sécurité sociale, R. 173-3-2, rédaction du 1er août 2026
@@ -669,6 +694,19 @@ textes_a_rattacher:
     familial et le collaborateur, « une cotisation calculée sur une assiette forfaitaire
     fixée par décret », le forfait de 600 SMIC que D. 731-123 fixe depuis 2026
 textes_sans_effet:
+- id: LEGIARTI000053336440
+  article: D. 732-74 du code rural
+  en_vigueur: 2026-01-01
+  motif: >-
+    le numéro porte un autre article, l'autorisation préfectorale de poursuivre la mise en
+    valeur de l'exploitation ; les points des trimestres d'enfants restent, pour le calcul
+    provisoire de 2026 et 2027, ceux de la rédaction d'avant
+- id: LEGIARTI000054059797
+  article: R. 732-63 du code rural
+  en_vigueur: 2026-05-09
+  motif: >-
+    ne vaut que « aux pensions prenant effet à compter du 1er janvier 2026 », pour la durée du
+    a du 2° de L. 732-24 : fiche `pension_non_salaries_agricoles_2026`
 - id: LEGIARTI000054059256
   motif: >-
     D. 732-76 dans sa rédaction du 9 mai 2026 (décret n° 2026-347), et celle du 1er
@@ -741,7 +779,7 @@ code:
     moteur/js/droit/acquerir.js : acquerir, pointsMsa, pointsMsaRetenus,
     POINTS_MSA_MINIMUM, assietteDuCollaborateur, sansRetraiteProportionnelle,
     FICHE_DE_LA_RETRAITE_PROPORTIONNELLE_MSA ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, valeurPointFiche, anneesHorsForfait,
+    liquiderChaqueRegime, valeurPointFiche, anneesHorsForfait, pointsDesEnfantsAgricoles,
     majorationDesPointsDe1952A1972DAvant2026, tauxDeMajorationDe1952A1972,
     MAJORATION_DE_1952_A_1972_DEPUIS, MAJORATION_DE_1952_A_1972_JUSQU_A,
     MAJORATION_DE_1952_A_1972_CODIFIEE_DEPUIS ;
@@ -753,7 +791,8 @@ code:
     valeur_point_annee, pension_forfaitaire_annuelle, pension_forfaitaire_annee ;
     legislation/pension_minimum_avant_1983.csv : date, valeur ;
     legislation/minimum_contributif.csv : montant_base
-  tests: [tests/test_simulateur.py, tests/test_pension_minimum_avant_1983.py,
+  tests: [tests/test_enfants_exploitants_et_cultes.py, tests/test_simulateur.py,
+    tests/test_pension_minimum_avant_1983.py,
     tests/test_minima_agricoles.py, tests/js/moteur.test.js,
     tests/test_famille_agricole_d_avant_1994.py,
     tests/js/famille-agricole-d-avant-1994.test.js,
