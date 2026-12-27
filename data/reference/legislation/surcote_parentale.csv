@@ -28,7 +28,8 @@
 # LEGIARTI000051289776) ; ailleurs compte la durée « accomplie l'année précédant
 # l'âge mentionné à l'article L. 161-17-2, lorsque celui-ci est égal ou
 # supérieur à soixante-trois ans » (L. 14, IV, du code des pensions ; L. 643-3
-# et L. 653-2 du code de la sécurité sociale). Jusqu'au 23 septembre 2026, le modèle
+# et L. 653-2 du code de la sécurité sociale), ou, dans les régimes spéciaux,
+# l'âge que leur règlement donne à la surcote. Jusqu'au 23 septembre 2026, le modèle
 # faisait courir la fenêtre de 63 ans à l'âge légal : exact pour un âge légal
 # de 64 ans, faux depuis que la suspension de 2026 le fixe entre 62 ans et
 # 9 mois et 63 ans et 9 mois pour les générations 1964 à 1968. Père comme mère
@@ -46,10 +47,11 @@
 #
 # Quels régimes la servent : leur fiche le dit, par l'avantage
 # `surcote_parentale` — régime général, salariés et exploitants agricoles,
-# cultes, fonction publique, ouvriers de l'État, libéraux, avocats, personnel
-# de la caisse des mines. Les textes de cinq autres la prévoient, et le modèle
-# ne l'y sert pas encore : la SNCF, la RATP, les clercs de notaire, la Banque
-# de France, les industries électriques et gazières.
+# cultes, fonction publique, ouvriers de l'État, libéraux, avocats, SNCF, RATP,
+# industries électriques et gazières, clercs de notaire, Banque de France,
+# personnel de la caisse des mines. Saint-Pierre-et-Miquelon, dont la loi la
+# prévoit aussi (n° 87-563, article 5, g bis), n'a encore aucune surcote dans
+# le modèle.
 #
 # `fin` vaut 2100 pour une règle toujours en vigueur, comme partout ailleurs
 # dans data/.

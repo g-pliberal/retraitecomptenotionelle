@@ -1059,7 +1059,7 @@ liquidation:
     majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion, surcote_parentale]
     textes:
       majoration_apres_age: {id: LEGIARTI000047909839, depuis: "2025-01-01"}
       age_ouverture_par_generation: {id: LEGIARTI000047910068, depuis: "2025-01-01"}
@@ -1256,7 +1256,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "dcf0e46c5bab"}
+  relue: {le: 2026-12-27, regle: "8faec9d96048"}
   ident: crpcen
   rang: 300
   famille: special

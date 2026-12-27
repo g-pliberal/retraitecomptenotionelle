@@ -5,7 +5,8 @@ intitule: >-
   après le 1er juillet 2008 au-delà d'un âge propre : soixante ans jusqu'au 20 mars 2011 ;
   puis l'âge légal de soixante-deux ans, abaissé à soixante ans pour les nés avant 1957 et
   relevé de quatre mois par génération ; pour les pensions de 2025 et après, de trois mois
-  par génération à compter de 1963, jusqu'à soixante-quatre ans à compter de 1970.
+  par génération à compter de 1963, jusqu'à soixante-quatre ans à compter de 1970, sauf, à
+  la RATP, pour qui pouvait partir avant 2025, qui garde l'âge d'avant.
 domaine: decote_surcote
 regimes: [ratp, sncf]
 etape: liquider_chaque_regime
@@ -14,6 +15,7 @@ etat: approchee
 lit:
 - la génération de l'agent
 - la date d'effet de sa pension, qui sépare les règles de 2008, de 2011 et de 2025
+- le mois où son droit s'ouvre et ses années de services, à la RATP, pour les pensions de 2025 et après
 ecrit:
 - >-
   l'âge au-delà duquel les trimestres cotisés et effectués après le 1er juillet 2008
@@ -356,7 +358,18 @@ versions:
       pension, au nombre de trimestres de services effectués après le 1er juillet 2008,
       au-delà de l'âge mentionné au 4° du II de l'article 6 et en sus du nombre de
       trimestres mentionné à l'alinéa précédent. »
-  - {id: LEGIARTI000047914257, article: "décret n° 2008-637, article 51-1, II, 3°", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "L'âge d'ouverture du droit à pension de soixante-quatre ans mentionné au 4° du II de l'article 6 s'applique aux agents nés à compter du 1er janvier 1970"}
+  - id: LEGIARTI000047914257
+    article: décret n° 2008-637, article 51-1, II, 3°, et IX
+    en_vigueur: 2025-01-01
+    publie_le: 2023-07-30
+    citation: >-
+      « L'âge d'ouverture du droit à pension de soixante-quatre ans mentionné au 4° du II de
+      l'article 6 s'applique aux agents nés à compter du 1er janvier 1970. » « IX.-Par
+      dérogation aux articles 6,8,23-1 et 51, l'âge d'ouverture des droits et la durée des
+      services et bonifications nécessaire pour obtenir le pourcentage maximum de la pension
+      mentionné à l'article 23 pour les assurés remplissant les conditions de liquidation de
+      la pension avant le 1er janvier 2025 sont égaux à ceux applicables avant l'entrée en
+      vigueur du décret n° 2023-690 du 28 juillet 2023 »
   nee_de: LEGIARTI000048240186
   bornes:
     liquidation.date_effet: [2025-01-01, null]
@@ -370,26 +383,41 @@ versions:
       plus par génération jusqu'à soixante-trois ans et neuf mois pour 1969 (SNCF,
       article 37-1, IV) ; « L'âge d'ouverture du droit à pension de soixante-quatre ans
       mentionné au 4° du II de l'article 6 s'applique aux agents nés à compter du
-      1er janvier 1970 », le même calendrier (RATP, article 51-1, II, 3°)
+      1er janvier 1970 », le même calendrier (RATP, article 51-1, II, 3°) ; mais « l'âge
+      d'ouverture des droits [...] pour les assurés remplissant les conditions de liquidation
+      de la pension avant le 1er janvier 2025 » est, à la RATP, celui d'avant (article 51-1,
+      IX), soixante-deux ans au plus
     conditions: >-
       la suspension de 2026 n'y est pas reprise : aucun des deux décrets n'a été modifié
       depuis le 30 décembre 2025 sur ce point (index LEGI à jour de l'incrément du
-      2 novembre 2026). Le IV de l'article 13 et celui de l'article 24 ouvrent en outre la
-      surcote, à l'assuré qui a au moins un trimestre de majoration de durée pour enfant ou
-      de bonification, sur la durée cotisée l'année qui précède l'âge légal — à la SNCF,
-      celui de L. 161-17-2, à la RATP, celui du 4° du II de l'article 6 — quand cet âge est
-      d'au moins soixante-trois ans : la CPRPSNCF l'écrit « surcote anticipée à 63 ans »,
-      pour les nés à compter du 1er janvier 1966. La CPRPSNCF écrit soixante-quatre ans à
-      compter de 1970
+      2 novembre 2026). LA DÉROGATION DE LA RATP vaut pour la surcote : le II de l'article 24
+      la compte « au-delà de l'âge mentionné au 4° du II de l'article 6 », auquel le IX
+      déroge ; la CNIEG lit de même la clause des IEG, mot pour mot (circulaire n° 2024-04,
+      § 2, « Droit à pension ouvert avant 2025 »). Pour partir du tableau B, il faut l'âge et
+      « vingt-sept années de services » (article 6, II, 2°) : les deux, avant 2025. À la SNCF, le
+      I bis de l'article 35 ne déroge qu'« aux articles 1 et 12-1 et au I du présent article »,
+      et non à l'âge de l'article 13 : le calendrier vaut pour tous, et la CPRPSNCF le publie par
+      génération. Le IV de l'article 13 et celui de l'article 24 ouvrent aux parents la surcote un
+      an plus tôt, quand cet âge est d'au moins soixante-trois ans : fiche `surcote_parentale`.
+      La CPRPSNCF écrit soixante-quatre ans à compter de 1970
   exemples: aucun trouvé
 approximations:
 - version: [soixante_quatre_ans]
   ecart: >-
-    la surcote que le IV de l'article 13 (SNCF) et le IV de l'article 24 (RATP) ouvrent,
-    l'année qui précède l'âge légal quand il est d'au moins soixante-trois ans, à l'assuré
-    qui a au moins un trimestre de majoration de durée pour enfant ou de bonification,
-    n'est pas servie : au plus quatre trimestres, 5 % de pension
-  effet: non mesuré
+    à la RATP, le modèle demande vingt-sept années de services pour tenir le droit ouvert avant
+    2025 ; le 2° du IV de l'article 51-1 n'en demande que vingt-cinq à vingt-six ans et huit mois
+    à qui en avait vingt-cinq avant 2022, ce qui ne change rien à l'agent resté à la Régie. Le droit
+    ouvert avant 2025 par une carrière longue ou au titre des enfants n'est pas lu, le modèle ne
+    portant pas ces départs : parents de trois enfants qui avaient quinze ans de services avant
+    2017 (article 51-1, I, 1°) ; parents d'enfants nés avant juillet 2008, à qui le V ôte encore, en
+    âge et en services, de deux à dix mois par enfant
+  effet: >-
+    la conductrice née en janvier 1973, entrée en janvier 1993, mère de deux enfants et partie en
+    janvier 2037 pouvait partir en septembre 2024 : huit trimestres de surcote ordinaire,
+    51 590,53 € par an, et le modèle lui en sert quatre, ceux des parents, 49 245,50 €. Celle de
+    trois enfants née en janvier 1970, salariée depuis janvier 1989, entrée à la Régie en janvier
+    2000 et partie en janvier 2034 a 40 344,38 € de la Régie au lieu de 42 265,54 €, avant sa
+    majoration
 effet: >-
   Le modèle comptait la surcote depuis l'âge d'ouverture de la fiche — cinquante-quatre
   ans pour un agent de conduite né en 1980. Le défaut ne se voyait pas tant que
@@ -398,8 +426,11 @@ effet: >-
   ans avec 172 trimestres pour 170 requis, qui recevait deux trimestres de surcote
   qu'il n'a pas accomplis au-delà de soixante-quatre ans. Corrigé par `legislation/age_surcote_regimes_speciaux.csv`
   et le drapeau `age_surcote_regimes_speciaux` des deux fiches, sur toutes leurs
-  périodes à surcote. Approchée depuis le 2 novembre 2026 : la surcote des parents de 2025
-  n'est pas servie.
+  périodes à surcote. Jusqu'au 27 décembre 2026, le modèle opposait l'âge de 2023 à tous les agents de
+  la RATP, même à ceux qui pouvaient partir avant 2025 : né le 1er janvier 1966, conducteur depuis
+  janvier 1986 et parti en janvier 2030, l'agent a huit trimestres et non quatre, 43 549,80 € par an
+  au lieu de 41 570,27 €.
+  `test_qui_remplissait_les_conditions_avant_2025_garde_l_age_de_la_surcote_d_avant` tient la règle.
 sources:
   lu_le: 2026-11-02
   prochaine_relecture: 2027-11-02
@@ -461,6 +492,10 @@ historique:
 - >-
   2026-12-27 — le second semestre de 2008 n'est plus approché : les règles des deux régimes
   changent au 1er juillet 2008, et non plus en 2009 (tests/test_bascule_regimes_speciaux_2008.py).
+- >-
+  2026-12-27 — à la RATP, qui remplissait les conditions de liquidation avant 2025 garde l'âge
+  d'avant (article 51-1, IX), et la surcote des parents est servie aux deux régimes (fiche
+  `surcote_parentale`).
 reformes:
 - regimes_speciaux_2008
 - woerth_2010
@@ -473,14 +508,19 @@ code:
     `legislation/age_surcote_regimes_speciaux.csv` à l'ANNÉE DE NAISSANCE — l'âge légal
     décalé de cinq générations que les décrets de la SNCF (article 37-1, IV) et de la
     RATP (article 51-1, II, 3°) écrivent, soixante-quatre ans à compter de la génération
-    1970 —, et non au-delà de l'âge d'ouverture de la période.
+    1970 —, et non au-delà de l'âge d'ouverture de la période ; à la RATP depuis 2025,
+    `age_surcote_droit_ouvert_avant` garde soixante-deux ans au plus à l'agent dont le droit
+    s'ouvrait et dont les vingt-sept années de services étaient faites avant la période.
   javascript: >-
-    moteur/js/droit/ouvrir.js : ageSurcote ; moteur/js/droit/liquider.js :
+    moteur/js/droit/ouvrir.js : ageSurcote, ageSurcoteDuDroitOuvertAvant ;
+    moteur/js/droit/liquider.js :
     liquiderChaqueRegime, trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js :
     AgesSurcoteRegimesSpeciaux
   parametres: >-
     contenu.parametres de chaque version : ages_de_surcote ; regimes/ratp.yaml,
     regimes/sncf.yaml : age_surcote_regimes_speciaux, surcote_par_trimestre ;
+    regimes/ratp.yaml : age_surcote_droit_ouvert_avant ;
     legislation/age_surcote_regimes_speciaux.csv : age
-  tests: [tests/test_sncf_ratp.py, tests/test_simulateur.py, tests/js/moteur.test.js,
+  tests: [tests/test_sncf_ratp.py, tests/test_surcote_regimes_speciaux.py,
+    tests/test_simulateur.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

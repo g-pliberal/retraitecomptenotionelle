@@ -16,6 +16,8 @@ lit:
 - >-
   la date d'effet de la pension, qui dit si la limite de vingt trimestres vaut encore
 - >-
+  le mois où son droit s'ouvre, qui dit, aux pensions de 2025 et après, s'il garde l'âge d'avant
+- >-
   les trimestres cotisés entre le mois où l'agent a l'âge d'ouverture de son droit, au
   plus tôt le 1er avril 2007, et la date d'effet, au mois près
 - >-
@@ -247,7 +249,11 @@ versions:
       n'abroge : un agent parti en 2016 garde 0,75 % pour ses trimestres d'avril 2007 à
       décembre 2008. Les deux présomptions de la version d'avant valent ici, la limite en
       moins. L'âge est celui de la table du régime : de soixante ans pour les nés avant
-      1956 à soixante-quatre ans pour ceux de 1970
+      1956 à soixante-quatre ans pour ceux de 1970. Mais « l'âge d'ouverture des droits [...]
+      pour les assurés remplissant les conditions de liquidation de la pension avant le 1er
+      janvier 2025 » est, « par dérogation aux dispositions des articles 26, 31 et 72 », celui
+      d'avant le décret n° 2023-693 (article 69, VI) : soixante-deux ans, d'où court leur
+      surcote, puisque l'article 33 la compte depuis l'âge de l'article 26
   exemples: aucun trouvé
   exemples_cherches: >-
     un cas chiffré de surcote d'un agent de la Banque de France, le 19 novembre 2026 :
@@ -292,19 +298,12 @@ textes_sans_effet:
   motif: >-
     l'article 33 y est celui du 9 mai 2012, à l'espacement de « 1,25 % » près
 approximations:
-- version: [sans_limite_de_trimestres]
-  ecart: >-
-    depuis le 1er janvier 2025, l'article 33 ouvre aux parents une surcote pour les
-    trimestres cotisés l'année qui précède l'âge légal, quand celui-ci atteint
-    soixante-trois ans : le modèle ne la sert pas à la Banque de France
-    (`surcote_parentale`)
-  effet: non mesuré
 - version: [vingt_trimestres_au_plus, sans_limite_de_trimestres]
   ecart: >-
-    la saisie ne dit pas la catégorie de l'agent : pour celui dont le droit s'ouvre à 55
-    puis 57 ans, la surcote se compte quand même depuis l'âge de droit commun, comme le
-    texte l'écrit jusqu'en 2012 (« soixante ans ») ; depuis, l'article 33 vise le seul
-    troisième alinéa de l'article 26
+    le droit ouvert avant 2025 par une carrière longue n'est pas lu : cet agent garde aussi
+    soixante-deux ans (article 69, VI), et le modèle lui oppose l'âge de sa génération. Celui de
+    catégorie active, dont le droit s'ouvre à 55 puis 57 ans, est lu : sa surcote se compte
+    depuis l'âge de droit commun, que l'article 33 vise seul
   effet: non mesuré
 effet: >-
   Le dépôt servait à tous les trimestres accomplis depuis l'âge d'ouverture le taux de
@@ -341,9 +340,9 @@ sources:
     en novembre 2008, l'agent a servi huit mois après ses soixante ans, et le modèle lui PRÉSUME deux
     trimestres, sans compter celui qui est entamé.
   - >-
-    La surcote des parents de la rédaction du 1er janvier 2025 : à servir. Les
-    bonifications de services, que la surcote ne lit plus depuis 2016 : fiche
-    `surcote_sans_bonifications`.
+    Les bonifications de services, que la surcote ne lit plus depuis 2016 : fiche
+    `surcote_sans_bonifications`. La surcote des parents, servie depuis le 27 décembre 2026 :
+    fiche `surcote_parentale`.
   lectures:
   - type: legifrance
     reference: >-
@@ -385,6 +384,14 @@ historique:
   `trimestres_entiers_depuis`) : né en janvier 1948, entré en février 1970 et parti en décembre 2008,
   l'agent a trois trimestres en sus des 153 requis, et non deux, 27 500,65 € par an au lieu de
   27 298,94 € (`test_la_duree_arrondie_a_l_entier_superieur_donne_ses_trimestres_en_sus_avant_2009`).
+- >-
+  2026-12-27 — qui remplissait les conditions de liquidation avant 2025 garde soixante-deux ans
+  (article 69, VI) : né en janvier 1966, entré en janvier 1986 dans un emploi de catégorie active et
+  parti en janvier 2030, l'agent a huit trimestres de surcote, et non quatre, 46 119,02 € par an au
+  lieu de 44 022,70 €
+  (`test_qui_remplissait_les_conditions_avant_2025_garde_l_age_de_la_surcote_d_avant`). La surcote des
+  parents est servie (fiche `surcote_parentale`), et la pension monte à 80 % par les bonifications
+  (fiche `taux_maximum_fonction_publique`).
 reformes: []
 code:
   interrupteurs:
@@ -395,11 +402,13 @@ code:
     trimestres cotisés entiers depuis le mois où l'âge est révolu, au plus tôt la
     première date de la table, parmi les derniers de la carrière, ceux qui dépassent la
     durée requise (`cotisesParmiLesDerniers`), les plus récents d'abord.
+    `age_surcote_droit_ouvert_avant` garde soixante-deux ans à l'agent dont le droit s'ouvrait
+    avant 2025.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteBanqueDeFrance,
     cotisesParmiLesDerniers, trimestresCotisesAuMois, lignesSansCotisationAuJour ;
-    moteur/js/droit/ouvrir.js : ageSurcote
+    moteur/js/droit/ouvrir.js : ageSurcote, ageSurcoteDuDroitOuvertAvant
   parametres: >-
     contenu.parametres de chaque version : taux, trimestres_maximum, trimestres_entiers_depuis ;
-    regimes/banque_de_france.yaml : surcote_bareme
-  tests: [tests/test_surcote_banque_de_france.py]
+    regimes/banque_de_france.yaml : surcote_bareme, age_surcote_droit_ouvert_avant
+  tests: [tests/test_surcote_banque_de_france.py, tests/test_surcote_regimes_speciaux.py]

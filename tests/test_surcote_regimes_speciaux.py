@@ -287,6 +287,40 @@ def test_aux_ieg_l_age_de_la_surcote_tient_au_mois_ou_le_droit_s_ouvre(simulateu
     assert lu == pytest.approx(age, abs=0.005)
 
 
+@pytest.mark.parametrize("regime, naissance, entree, faits, age", [
+    # Le tableau B ouvre à cinquante ans en janvier 2016, à cinquante-deux ans en décembre 2024, à
+    # cinquante-deux ans et trois mois en avril 2025.
+    ("ratp", (1966, 1), (1986, 1), {}, 62), ("ratp", (1972, 12), (1992, 12), {}, 62),
+    ("ratp", (1973, 1), (1993, 1), {}, 64),
+    # « pour les assurés qui justifient de vingt-sept années de services » (article 6, II, 2°), le
+    # 31 décembre 2024, puis un mois plus tard.
+    ("ratp", (1966, 1), (1998, 1), {}, 62), ("ratp", (1966, 1), (1998, 2), {}, 63),
+    # L'âge d'avant ne relève pas celui des générations plus anciennes.
+    ("ratp", (1961, 1), (1981, 1), {}, 61 + 8 / 12),
+    # Les catégories de la Banque ouvrent à cinquante-sept ans en décembre 2024, à cinquante-sept
+    # ans et trois mois en avril 2025 ; les autres agents, à l'âge de leur génération.
+    ("banque_de_france", (1967, 12), (1987, 12), {"banque": "active"}, 62),
+    ("banque_de_france", (1968, 1), (1988, 1), {"banque": "active"}, 63.5),
+    ("banque_de_france", (1966, 1), (1986, 1), {}, 63),
+])
+def test_qui_remplissait_les_conditions_avant_2025_garde_l_age_de_la_surcote_d_avant(
+        simulateur, regime, naissance, entree, faits, age):
+    """« Par dérogation », « l'âge d'ouverture des droits [...] pour les assurés remplissant les
+    conditions de liquidation de la pension avant le 1er janvier 2025 » est celui d'avant les
+    décrets de 2023 (RATP, décret n° 2008-637, article 51-1, IX ; Banque de France, règlement
+    annexé au décret n° 2007-262, article 69, VI), et la surcote court depuis cet âge (articles 24,
+    II, et 33). La CNIEG lit de même la clause des IEG, mot pour mot."""
+    statut = {"ratp": "agent_ratp", "banque_de_france": "agent_banque_de_france"}[regime]
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance[0], mois_naissance=naissance[1], jour_naissance=1, sexe="H",
+        age_liquidation=65, macro=simulateur.macro, invalidite=faits or None,
+        metiers=[Metier(affiliation=statut,
+                        age_debut=entree[0] - naissance[0] + (entree[1] - naissance[1]) / 12)])
+    periode = simulateur.catalogue[regime].a_la_date(date_d_effet(carriere))
+    lu = ouvrir.age_surcote(simulateur.scenario_actuel, periode, carriere)
+    assert lu == pytest.approx(age, abs=0.005)
+
+
 #: Les cinq autres règlements : leur statut, leur régime.
 LES_CINQ_AUTRES = [("agent_sncf", "sncf"), ("agent_ratp", "ratp"),
                    ("clerc_de_notaire", "crpcen"), ("personnel_opera", "opera_de_paris"),

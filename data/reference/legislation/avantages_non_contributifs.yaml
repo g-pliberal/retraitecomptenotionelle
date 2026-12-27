@@ -306,7 +306,8 @@ avantages:
     famille: droits_familiaux
     quoi: >-
       1,25 % par trimestre cotisé au-delà de la durée requise dans l'année qui
-      précède l'âge légal, quatre au plus, à qui détient au moins un trimestre de
+      précède l'âge légal, ou l'âge que le règlement d'un régime spécial donne à
+      sa surcote, quatre au plus, à qui détient au moins un trimestre de
       majoration pour enfants, dès que cet âge atteint 63 ans. C'est la
       contrepartie directe du recul de l'âge légal de 2023 : elle paie l'année
       que la surcote ordinaire ne récompensait pas.
@@ -314,7 +315,10 @@ avantages:
     fiches: [surcote_parentale]
     creation: 2023
     fin: null
-    regimes: régime général, régimes alignés, fonction publique, libéraux, avocats
+    regimes: >-
+      régime général, régimes alignés, exploitants agricoles, cultes, fonction publique, ouvriers
+      de l'État, libéraux, avocats, SNCF, RATP, industries électriques et gazières, clercs de
+      notaire, Banque de France, personnel de la caisse des mines
     etat_modele: chiffre
     ligne_cascade: surcote_parentale
     sans_chiffre: >-

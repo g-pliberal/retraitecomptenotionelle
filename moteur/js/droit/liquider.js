@@ -299,7 +299,8 @@ export class Pensions {
     /**
      * La durée d'assurance que la surcote de chaque pension oppose, et le seuil
      * au-delà duquel elle se compte : `{indice, duree, seuil}`. La surcote
-     * parentale se compte sur elles (`trimestresDeSurcoteParentale`).
+     * parentale se compte sur elles (`trimestresDeSurcoteParentale`), avec la
+     * fraction de trimestre des régimes de `surcoteParmiLesDerniers`.
      */
     this.surcotes = surcotes;
     /**
@@ -1419,16 +1420,19 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       const seuil = Math.max(requis, periode.surcote_seuil_minimal ?? 0);
       const horsSurcote = bonificationsHorsSurcote(moteur, periode, code, carriere, durees,
         membres, trimestres, seuil, ageOuverture);
-      const reformeDe2008 = BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote);
-      surcotes.push({ indice: indicePension, duree: trimestres - horsSurcote, seuil });
       let dureeDeLaSurcote = trimestres - horsSurcote;
       if (auJour && ["special", "fonction_publique"].includes(
         moteur.catalogue.obtenir(code).famille)) {
         dureeDeLaSurcote += ecartAuJour;
-        if (!reformeDe2008 && periode.surcote_bareme !== "banque_de_france") {
+        if (!surcoteParmiLesDerniers(periode)) {
           dureeDeLaSurcote = Math.floor(dureeDeLaSurcote + 1e-9);
         }
       }
+      surcotes.push({
+        indice: indicePension,
+        duree: surcoteParmiLesDerniers(periode) ? dureeDeLaSurcote : trimestres - horsSurcote,
+        seuil,
+      });
       let supplementaires = Math.max(0, dureeDeLaSurcote - seuil);
       if (periode.surcote_par_trimestre && supplementaires > 0
           && ageLiquidation >= ageOuverture
@@ -1455,7 +1459,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           if (fiabiliteSurcote !== null) {
             fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteSurcote);
           }
-        } else if (reformeDe2008) {
+        } else if (BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote)) {
           // « les trimestres entiers » d'une durée qui « totalise la durée
           // des services » (SNCF, décret n° 2008-639, article 13, II et III).
           coefficientSurcote = coefficientSurcoteRegimesSpeciaux(
@@ -5052,6 +5056,16 @@ function cotisesParmiLesDerniers(enSus, debut, fin, dureeEntre) {
 }
 
 /**
+ * Les régimes dont la surcote compte ses trimestres parmi les derniers, ceux
+ * qui dépassent la durée requise (`cotisesParmiLesDerniers`) : les régimes
+ * spéciaux réformés en 2008 et la Banque de France.
+ */
+export function surcoteParmiLesDerniers(periode) {
+  return BAREMES_REGIMES_SPECIAUX.has(periode.bareme_decote)
+    || periode.surcote_bareme === "banque_de_france";
+}
+
+/**
  * La durée d'assurance « comptée pour sa durée », trois mois au trimestre, des
  * régimes spéciaux, du code des pensions et de l'Ircantec (« un trimestre
  * équivaut à une période de 90 jours ») : les mois cotisés
@@ -5079,7 +5093,7 @@ function dureeAuMois(carriere, auJour = null) {
  * compte au jour, comme `compter` : le chômage et les congés de leurs agents,
  * même au-delà des trimestres qu'ils valident ; pas l'année sans activité.
  */
-function lignesSansCotisationAuJour({ carriere, coordination, durees }) {
+export function lignesSansCotisationAuJour({ carriere, coordination, durees }) {
   const codes = durees.decompteSpecial === null ? [] : durees.decompteSpecial.parametres.regimes;
   return new Set(carriere.lignes.filter((ligne, i) => !ligne.cotise
     && !(ligne.type_periode === "sans_activite" && carriere.trimestresRetenus(ligne) <= 0)

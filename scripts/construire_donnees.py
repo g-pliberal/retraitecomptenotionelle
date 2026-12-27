@@ -1135,6 +1135,9 @@ def _regles_des_sections(p) -> dict:
             None if p.age_ouverture_des_anciens_combattants is None
             else {str(annee): age for annee, age
                   in sorted(p.age_ouverture_des_anciens_combattants.items())}),
+        # La surcote de qui pouvait partir avant 2025 : la RATP et la Banque de
+        # France.
+        "age_surcote_droit_ouvert_avant": p.age_surcote_droit_ouvert_avant,
         # La pension servie au premier jour du trimestre civil qui suit : la
         # CAVOM, la CARPIMKO, la CAVP, la CARMF depuis le 18 juillet 2026.
         "effet_au_trimestre_civil": (list(p.effet_au_trimestre_civil)

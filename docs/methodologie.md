@@ -1078,11 +1078,13 @@ précédent, et le modèle en prenait deux à l'envers.
    qui avait déjà sa durée ne rapportait rien, la surcote ordinaire ne comptant
    qu'au-delà de l'âge légal. Les deux se cumulent donc sans se recouvrir, en un
    seul coefficient, sur la pension d'avant la surcote et, au régime général,
-   d'avant le minimum contributif (D. 351-2-1) ; au code des pensions, le
-   minimum garanti se compare à la pension qui les porte toutes deux, et les
-   efface quand il l'emporte (service des retraites de l'État, « Le minimum
-   garanti ») ; chez les libéraux, elles composent le coefficient de la
-   surcote de leurs points (L. 643-3, R. 643-8) ; au départ d'une retraite
+   d'avant le minimum contributif (D. 351-2-1) ; au code des pensions et à la
+   Banque de France, le minimum garanti se compare à la pension qui les porte
+   toutes deux, et les efface quand il l'emporte (service des retraites de
+   l'État, « Le minimum garanti »), comme le minimum de pension de la SNCF ;
+   chez les libéraux, elles composent le
+   coefficient de la surcote de leurs points (L. 643-3, R. 643-8), et chez les
+   avocats celui de leur forfait (R. 653-3) ; au départ d'une retraite
    progressive, la pension complète se compare à la pension provisoire
    revalorisée surcote parentale comprise, et la provisoire, quand elle
    l'emporte, l'efface (circulaire Cnav 2018/31, 8.2). Le V de L. 14, qui défend de
@@ -1090,11 +1092,16 @@ précédent, et le modèle en prenait deux à l'envers.
    la CNRACL l'applique. Elle
    s'ouvre avec cet âge minimal, celui de la date d'effet : rien avant la
    génération 1964, ni, depuis septembre 2026, aux assurés de 1964 et du premier
-   trimestre 1965 ; quatre trimestres au plus ensuite. Au régime général et à
-   celui des salariés agricoles, c'est la surcote ordinaire ouverte un an plus
-   tôt, en trimestres civils ; ailleurs, la durée cotisée dans l'année qui
-   précède l'âge légal, comptée en mois au code des pensions. C'est le trimestre
-   pour enfants qui ouvre le droit, et non le sexe.
+   trimestre 1965 ; quatre trimestres au plus ensuite. Au régime général, à
+   ceux des agriculteurs et des cultes, c'est la surcote ordinaire ouverte un an
+   plus tôt, en trimestres civils ; ailleurs, la durée cotisée dans l'année qui
+   précède l'âge légal, comptée en mois au code des pensions. À la SNCF, à la
+   RATP, dans les industries électriques et gazières, chez les clercs de notaire
+   et à la Banque de France, l'année précède l'âge que leur règlement donne à la
+   surcote, soixante-trois ans pour la génération 1966, et les mois des deux
+   surcotes s'additionnent avant l'arrondi, comme la caisse des électriciens les
+   compte (circulaire n° 2024-04) : rien, donc, à la génération 1965. C'est le
+   trimestre pour enfants qui ouvre le droit, et non le sexe.
 6. **Majoration pour trois enfants et plus** — <!--chiffre:tenu(test_la_majoration_de_10_pour_cent_n_apparait_qu_a_trois_enfants)-->10<!--/--> %, davantage dans la fonction
    publique et dans la plupart des régimes spéciaux, qui ajoutent un
    supplément par enfant au-delà du troisième, calculée sur le montant DÉJÀ

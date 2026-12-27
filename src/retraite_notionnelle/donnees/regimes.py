@@ -1062,6 +1062,11 @@ class PeriodeRegime:
     #: la table donne pour l'année de la date d'effet, la dernière année écrite
     #: qui la précède (décret n° 74-434, article 2). ``None`` : rien de propre.
     age_ouverture_des_anciens_combattants: dict[int, float] | None = None
+    #: L'ÂGE DE LA SURCOTE DE QUI POUVAIT PARTIR AVANT UN `jour` : `age`, et
+    #: `services_annees`, les années de services que son départ demande (RATP,
+    #: décret n° 2008-637, article 51-1, IX ; Banque de France, article 69,
+    #: VI). ``None`` : l'âge de la période vaut pour tous.
+    age_surcote_droit_ouvert_avant: dict[str, str | float] | None = None
     #: BORNES EN EUROS, ANNÉE PAR ANNÉE : celle que le régime fixe lui-même
     #: chaque année, et qui ne suit ni le plafond de la Sécurité sociale ni un
     #: montant figé. C'est le plafond propre de la première tranche du RCI de
@@ -2924,6 +2929,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("age_ouverture_des_anciens_combattants") is None
         else {int(annee): float(age)
               for annee, age in p["age_ouverture_des_anciens_combattants"].items()}
+    ),
+    "age_surcote_droit_ouvert_avant": lambda p, lieu: (
+        None if p.get("age_surcote_droit_ouvert_avant") is None
+        else {cle: str(valeur) if cle == "jour" else float(valeur)
+              for cle, valeur in p["age_surcote_droit_ouvert_avant"].items()}
     ),
     "points_de": lambda p, lieu: p.get("points_de"),
     "valeur_point_euros": lambda p, lieu: (

@@ -3591,6 +3591,128 @@ def test_la_surcote_parentale_suit_l_age_legal_de_la_date_d_effet(simulateur, st
     assert servis == attendus
 
 
+@pytest.mark.parametrize("statut, naissance, entree, depart, parentaux, ordinaires", [
+    # Le calendrier que les cinq règlements écrivent : soixante-deux ans et neuf mois pour 1965, « lorsque celui-ci est
+    # égal ou supérieur à soixante-trois ans », et trois mois de plus par génération jusqu'à soixante-quatre ans pour
+    # 1970. La caisse de la SNCF l'écrit : « Vous êtes né(e) à compter du 1er janvier 1966 ».
+    ("clerc_de_notaire", (1965, 6), (1985, 1), (2031, 1), 0, 11),
+    ("agent_banque_de_france", (1965, 6), (1985, 1), (2031, 1), 0, 11),
+    ("agent_sncf", (1965, 1), (1985, 1), (2028, 1), 0, 1),
+    ("agent_sncf", (1966, 1), (1986, 1), (2029, 1), 4, 0),
+    ("agent_ieg", (1966, 1), (1986, 1), (2029, 1), 4, 0),
+    # Soixante-trois ans et demi le 1er juillet 2031 : juillet 2030 à juin 2031, puis juillet à décembre.
+    ("clerc_de_notaire", (1968, 1), (1988, 1), (2032, 1), 4, 2),
+    ("agent_banque_de_france", (1968, 1), (1988, 1), (2032, 1), 4, 2),
+    ("agent_sncf", (1968, 1), (1988, 1), (2032, 1), 4, 2),
+    ("agent_ieg", (1968, 1), (1988, 1), (2032, 1), 4, 2),
+    # L'exemple de la caisse de la SNCF, soixante-trois ans au printemps 2033 : « 1,25% par trimestre effectué au delà ».
+    ("agent_sncf", (1970, 4), (1990, 1), (2034, 4), 4, 0),
+    # La conductrice de la RATP née en 1974 ouvre son droit à cinquante-deux ans et demi, en juillet 2026.
+    ("agent_ratp", (1974, 1), (1994, 1), (2038, 1), 4, 0),
+    # L'exemple de la CNIEG, « 16 trimestres » de soixante-trois à soixante-sept ans, pour une génération dont l'âge est
+    # de soixante-quatre ans, et à temps plein : quatre avant lui et douze après.
+    ("agent_ieg", (1970, 7), (1990, 1), (2037, 7), 4, 12),
+    # 166 trimestres et les huit de ses enfants : deux au-delà des 172, les derniers.
+    ("clerc_de_notaire", (1970, 1), (1992, 7), (2034, 1), 2, 0),
+    ("agent_banque_de_france", (1970, 1), (1992, 7), (2034, 1), 2, 0),
+    ("agent_ieg", (1970, 1), (1992, 7), (2034, 1), 2, 0),
+    # La durée en mois : quarante et un ans et trois mois, 165 trimestres, et huit.
+    ("clerc_de_notaire", (1970, 5), (1993, 2), (2034, 5), 1, 0),
+    # « il convient de cumuler les périodes pour déterminer le coefficient de surcote retenu » (CNIEG, circulaire
+    # n° 2024-04, § 5) : neuf mois au-delà de la durée, cinq avant soixante-quatre ans et quatre après, trois trimestres.
+    ("agent_ieg", (1970, 1), (1992, 8), (2034, 5), 2, 1),
+    ("clerc_de_notaire", (1970, 1), (1992, 8), (2034, 5), 2, 1),
+    ("agent_banque_de_france", (1970, 1), (1992, 8), (2034, 5), 2, 1),
+])
+def test_la_surcote_parentale_des_regimes_speciaux(
+        simulateur, statut, naissance, entree, depart, parentaux, ordinaires):
+    """« la durée d'assurance ayant donné lieu à cotisations à la charge de l'assuré, accomplie l'année précédant l'âge
+    mentionné » par le règlement, « lorsque celui-ci est égal ou supérieur à soixante-trois ans », et au-delà de la
+    durée requise, « ouvre droit à une majoration de pension dans les mêmes conditions » que la surcote, depuis le
+    1er janvier 2025 : SNCF, décret n° 2008-639, article 13, IV ; RATP, n° 2008-637, article 24, IV ; IEG, annexe 3 du
+    décret n° 46-1541, article 10, IV ; clercs de notaire, n° 90-1215, article 85-1, IV ; Banque de France,
+    n° 2007-262, article 33. Le modèle ne la servait à aucun des cinq."""
+    faits = {"invalidite": {"services_actifs_ieg": 0}} if statut == "agent_ieg" else {}
+    servis, resultat = _trimestres_parentaux(simulateur, naissance, statut, entree, depart, 2, **faits)
+    assert servis == parentaux
+    pension, = resultat.pensions_par_regime
+    # Un seul coefficient, sur la pension au pourcentage maximal, soixante-quinze pour cent du dernier salaire. À la
+    # Banque de France, les huit trimestres de bonification des enfants s'ajoutent à ceux des services : 180 pour 172 à
+    # qui a fait toute sa carrière (article 31, I).
+    pourcentage = 0.75
+    if statut == "agent_banque_de_france":
+        requis = 171 if naissance[0] == 1965 else 172
+        services = 4 * (depart[0] - entree[0]) + (depart[1] - entree[1]) / 3
+        pourcentage *= (min(requis, services) + 8) / requis
+    dernier_salaire = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert pension.montant == pytest.approx(
+        dernier_salaire * pourcentage * (1 + 0.0125 * (parentaux + ordinaires)), abs=0.02)
+
+
+def _coefficients_des_surcotes(pension) -> tuple[float, float]:
+    """Les trimestres de surcote parentale et d'ordinaire que porte une pension au taux plein de soixante-quinze pour
+    cent, lus dans son détail."""
+    taux = float(re.search(r"× taux ([\d.]+)%", pension.detail).group(1))
+    parentale = re.search(r"surcote parentale ([\d.]+)%", pension.detail)
+    return (0 if parentale is None else round(float(parentale.group(1)) / 1.25, 2),
+            round((taux / 75 - 1) / 0.0125, 2))
+
+
+@pytest.mark.parametrize("metiers, faits, parentaux, ordinaires", [
+    # Le droit de la conductrice s'ouvre à cinquante ans, en janvier 2016, et ses vingt-sept ans de services sont
+    # faits : huit trimestres depuis soixante-deux ans.
+    ([("agent_ratp", 1986)], {}, 0, 8),
+    # Entrée à la Régie en janvier 2000, elle ne les a qu'en 2026 : l'âge de sa génération, soixante-trois ans.
+    ([("salarie_prive_non_cadre", 1986), ("agent_ratp", 2000)], {}, 4, 4),
+    # Dix-sept ans de services actifs ouvrent le droit de l'agente des IEG à cinquante-sept ans, en janvier 2023.
+    ([("agent_ieg", 1986)], {"invalidite": {"services_actifs_ieg": 17}}, 0, 8),
+    ([("agent_ieg", 1986)], {"invalidite": {"services_actifs_ieg": 0}}, 4, 4),
+])
+def test_qui_pouvait_partir_avant_2025_garde_l_age_de_la_surcote_d_avant(
+        simulateur, metiers, faits, parentaux, ordinaires):
+    """« Par dérogation », « l'âge d'ouverture des droits [...] pour les assurés remplissant les conditions de
+    liquidation de la pension avant le 1er janvier 2025 » est celui d'avant les décrets de 2023 (RATP, décret
+    n° 2008-637, article 51-1, IX ; IEG, annexe 3, article 45, I ter) : soixante-deux ans, d'où court la surcote, et
+    qui n'atteint pas les soixante-trois ans que demande celle des parents. Mère de deux enfants, née le 1er janvier
+    1966 et partie en janvier 2030."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1966, mois_naissance=1, jour_naissance=1, sexe="F", nombre_enfants=2,
+        age_liquidation=64, macro=simulateur.macro,
+        metiers=[Metier(affiliation=statut, age_debut=annee - 1966) for statut, annee in metiers], **faits)
+    regime = metiers[-1][0].removeprefix("agent_")
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime if p.regime == regime)
+    assert _coefficients_des_surcotes(pension) == (parentaux, ordinaires)
+
+
+@pytest.mark.parametrize("statut", ["agent_banque_de_france", "clerc_de_notaire"])
+def test_travailler_un_mois_de_plus_ne_fait_pas_perdre_un_trimestre_de_surcote_parentale(simulateur, statut):
+    """Née le 1er avril 1970, entrée en janvier 1993 et passée au privé en janvier 2010, elle a 176 trimestres pour 172
+    le 1er janvier 2035 : ceux d'avril à décembre 2034, après ses soixante-quatre ans, et le premier de 2034. Janvier et
+    février 2035 n'en valident pas un cinquième au privé, et ne lui en ôtent aucun."""
+    for mois in (1, 2, 3):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1970, mois_naissance=4, jour_naissance=1, sexe="F", nombre_enfants=2,
+            age_liquidation=65 + (mois - 4) / 12, macro=simulateur.macro,
+            metiers=[Metier(affiliation=statut, age_debut=22.75),
+                     Metier(affiliation="salarie_prive_non_cadre", age_debut=39.75)])
+        assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == (2035, mois)
+        resultat = simulateur.scenario_actuel.calculer(carriere)
+        assert resultat.trimestres_valides == 176
+        regime = {"clerc_de_notaire": "crpcen"}.get(statut, "banque_de_france")
+        pension = next(p for p in resultat.pensions_par_regime if p.regime == regime)
+        assert _coefficients_des_surcotes(pension) == (1, 3), mois
+
+
+@pytest.mark.parametrize("statut, naissance, depart", [
+    ("agent_banque_de_france", (1970, 1), (2034, 1)), ("clerc_de_notaire", (1970, 1), (2034, 1)),
+    ("agent_sncf", (1970, 1), (2034, 1)), ("agent_ratp", (1974, 1), (2038, 1))])
+def test_la_surcote_parentale_des_regimes_speciaux_veut_un_trimestre_d_enfant(simulateur, statut, naissance, depart):
+    """« Pour les assurés qui bénéficient d'au moins un trimestre » de bonification ou de majoration pour enfant."""
+    entree = (naissance[0] + 20, 1)
+    assert _trimestres_parentaux(simulateur, naissance, statut, entree, depart, 0)[0] == 0
+    assert _trimestres_parentaux(simulateur, naissance, statut, entree, depart, 1)[0] == 4
+
+
 def test_la_surcote_est_passee_a_1_25_pour_cent_au_1er_janvier_2009(simulateur):
     """La fiche servait 0,75 % jusqu'en 2010, la loi 1,25 % depuis 2009 — pour
     les trimestres accomplis depuis 2009, les autres gardant leur taux.
@@ -3856,6 +3978,108 @@ def test_la_surcote_parentale_du_liberal_entre_dans_le_coefficient_de_sa_surcote
     assert "4 trimestres" in parentale.detail
     avant_surcote = (pension.montant - parentale.montant) / (1 + 7 * 0.0125)
     assert pension.montant == pytest.approx(avant_surcote * (1 + 11 * 0.0125))
+
+
+def test_la_surcote_parentale_de_l_avocate_entre_dans_le_coefficient_de_sa_surcote(simulateur):
+    """L. 653-2, I, renvoie comme L. 643-3 à la surcote, « dans les mêmes conditions », et R. 653-3 fixe « cette
+    majoration » à 1,25 % « par trimestre accompli » : un seul coefficient, sur le forfait. Le modèle majorait la
+    pension déjà surcotée. L'avocate née le 1er janvier 1969, installée en 1992 et partie à soixante-six ans : sept
+    trimestres de surcote, d'avril 2033 à décembre 2034, et les quatre de l'année 2032."""
+    servis, resultat = _trimestres_parentaux(simulateur, (1969, 1), "avocat", (1992, 1), (2035, 1), 2)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == "cnbf")
+    forfait = float(re.match(r"forfait ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert servis == 4
+    assert pension.montant == pytest.approx(forfait * (1 + (7 + 4) * 0.0125), abs=0.02)
+
+
+def test_le_minimum_de_la_banque_de_france_se_compare_a_la_pension_qui_porte_les_deux_surcotes(simulateur):
+    """« le montant de la pension ne peut [...] être inférieur » au minimum garanti (règlement de la Banque de France,
+    article 34), et la surcote parentale majore la pension « dans les mêmes conditions que celles prévues au premier
+    alinéa » de l'article 33. Née le 1er janvier 1969 et partie en juillet 2033, l'agente a quatre trimestres au titre de
+    ses deux enfants, d'octobre 2031 à septembre 2032, et trois de surcote ordinaire, d'octobre 2032, l'âge de son
+    règlement, à juin 2033 : 8,75 % sur 180 cent soixante-douzièmes de soixante-quinze pour cent de son traitement."""
+    garanti = simulateur.scenario_actuel.minimum_garanti
+
+    def liquider_l_agente(niveau_salaire):
+        carriere = simulateur.carriere_simple(
+            annee_naissance=1969, mois_naissance=1, jour_naissance=1, sexe="F", nombre_enfants=2,
+            affiliation="agent_banque_de_france", age_debut=21, age_liquidation=64.5, niveau_salaire=niveau_salaire)
+        resultat = simulateur.scenario_actuel.calculer(carriere)
+        pension, = resultat.pensions_par_regime
+        traitement = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+        minimum = garanti.montant(carriere.annee_liquidation, 40 * 4, None, carriere.mois_liquidation)[0]
+        return (pension.montant, traitement * 0.75 * 180 / 172, minimum,
+                {avantage.code for avantage in resultat.avantages_appliques})
+
+    # Sous le minimum avec sa seule surcote ordinaire, au-dessus avec les deux : la pension.
+    servie, base, minimum, servis = liquider_l_agente(0.36)
+    assert base * 1.0375 < minimum < base * 1.0875
+    assert servie == pytest.approx(base * 1.0875, abs=0.02)
+    assert "surcote_parentale" in servis and "minimum_garanti" not in servis
+    # Dessous avec les deux : le minimum, et lui seul.
+    servie, base, minimum, servis = liquider_l_agente(0.28)
+    assert base * 1.0875 < minimum
+    assert servie == pytest.approx(minimum)
+    assert "minimum_garanti" in servis and "surcote_parentale" not in servis
+
+
+@pytest.mark.parametrize("enfants, pourcentage", [
+    (0, 0.75),
+    # Quatre trimestres de bonification par enfant né avant avril 2007.
+    (1, 0.75 * 175 / 171), (2, 0.75 * 179 / 171),
+    # 183 trimestres en donneraient 80,3 %.
+    (3, 0.80), (4, 0.80)])
+def test_les_bonifications_d_enfants_portent_la_pension_de_la_banque_de_france_a_80_pour_cent(
+        simulateur, enfants, pourcentage):
+    """« Ce pourcentage maximum est fixé à 75 % [...]. Il peut être porté à 80 % du chef des bonifications prévues à
+    l'article 12 », un an « pour chacun de leurs enfants nés antérieurement au 1er avril 2007 » (règlement annexé au
+    décret n° 2007-262, articles 12 et 31, I). Le modèle s'arrêtait à 75 %. Née le 1er janvier 1965, entrée en janvier
+    1984 et partie à l'âge de sa génération, en octobre 2027, l'agente a 175 trimestres de services pour 171."""
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1965, mois_naissance=1, jour_naissance=1, sexe="F", nombre_enfants=enfants,
+        affiliation="agent_banque_de_france", age_debut=19, age_liquidation=62.75)
+    pension, = simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+    traitement = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert pension.montant == pytest.approx(traitement * pourcentage, abs=0.02)
+
+
+def test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcotes(simulateur):
+    """« Lorsque la pension a été calculée, il convient ensuite de la comparer au minimum » (caisse de prévoyance et de
+    retraite du personnel de la SNCF), et la surcote parentale majore la pension « dans les mêmes conditions » que
+    l'ordinaire (décret n° 2008-639, article 13, IV). Née le 1er janvier 1966 et partie en janvier 2030, l'agente a
+    quatre trimestres au titre de ses deux enfants, en 2028, et quatre de surcote ordinaire, en 2029."""
+    def liquider_l_agente(niveau_salaire):
+        carriere = simulateur.carriere_simple(
+            annee_naissance=1966, mois_naissance=1, jour_naissance=1, sexe="F", nombre_enfants=2,
+            affiliation="agent_sncf", age_debut=20, age_liquidation=64, niveau_salaire=niveau_salaire)
+        resultat = simulateur.scenario_actuel.calculer(carriere)
+        pension, = resultat.pensions_par_regime
+        traitement = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+        return pension.montant, traitement * 0.75, {a.code for a in resultat.avantages_appliques}
+
+    # Dessous avec les deux surcotes : le minimum, et lui seul.
+    minimum, base, servis = liquider_l_agente(0.30)
+    assert base * 1.10 < minimum
+    assert "minimum_pension_sncf" in servis and "surcote_parentale" not in servis
+    # Sous le minimum avec sa seule surcote ordinaire, au-dessus avec les deux : la pension.
+    servie, base, servis = liquider_l_agente(0.43)
+    assert base * 1.05 < minimum < base * 1.10
+    assert servie == pytest.approx(base * 1.10, abs=0.02)
+    assert "surcote_parentale" in servis and "minimum_pension_sncf" not in servis
+
+
+def test_la_surcote_parentale_du_personnel_de_la_caisse_des_mines_s_ajoute_a_l_ordinaire(simulateur):
+    """Le personnel statutaire de la caisse des mines a la surcote du code des pensions, dont le IV de l'article L. 14
+    majore la pension « dans les mêmes conditions que celles prévues au III » : un seul coefficient, 1,25 % par
+    trimestre, sur la pension d'avant la surcote. Le modèle majorait la pension déjà surcotée. Née le 1er janvier 1969,
+    entrée en janvier 1990 et partie à soixante-six ans, elle a huit trimestres après ses soixante-quatre ans, et les
+    quatre de l'année 2032."""
+    servis, resultat = _trimestres_parentaux(
+        simulateur, (1969, 1), "agent_statutaire_canssm", (1990, 1), (2035, 1), 2)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == "canssm_personnel")
+    traitement = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert servis == 4
+    assert pension.montant == pytest.approx(traitement * 0.75 * 180 / 172 * (1 + (8 + 4) * 0.0125), abs=0.02)
 
 
 def test_les_deux_moteurs_servent_la_meme_surcote_parentale():

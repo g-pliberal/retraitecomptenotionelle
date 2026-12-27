@@ -4,11 +4,11 @@ intitule: >-
   1,25 % par trimestre cotisé dans l'année qui précède l'âge légal et au-delà de
   la durée requise, quatre au plus, dès que l'âge légal atteint 63 ans, à qui détient
   un trimestre de majoration de durée d'assurance pour enfants ; au régime général et à
-  celui des salariés agricoles, c'est la surcote ordinaire, ouverte un an plus tôt ; ces
-  trimestres entrent dans le coefficient de la surcote ordinaire, sur la pension d'avant
-  la surcote.
-regimes: [canssm_personnel, cavimac, cnavpl, cnbf, cnracl, fonction_publique_etat, fspoeie,
-  msa_non_salaries, msa_salaries, regime_general]
+  celui des salariés agricoles, c'est la surcote ordinaire, ouverte un an plus tôt ; dans les
+  régimes spéciaux, l'année précède l'âge que leur règlement donne à la surcote ; ces trimestres
+  entrent dans le coefficient de la surcote ordinaire, sur la pension d'avant la surcote.
+regimes: [banque_de_france, canssm_personnel, cavimac, cnavpl, cnbf, cnracl, crpcen,
+  fonction_publique_etat, fspoeie, ieg, msa_non_salaries, msa_salaries, ratp, regime_general, sncf]
 etat: transcrite
 etape: completer_tous_regimes
 effet: >-
@@ -76,6 +76,25 @@ effet: >-
   la mère de deux enfants née le 1er janvier 1969, exploitante depuis janvier 1986 à
   60 % du salaire moyen et partie en janvier 2033, a trois trimestres, 676,02 € par an ;
   `test_la_surcote_des_parents_des_deux_regimes` tient la règle.
+  Jusqu'au 27 décembre 2026 encore, il ne la servait à aucun des cinq régimes spéciaux dont le
+  règlement la prévoit depuis la réforme de 2023 : née le 1er avril 1970, cheminote depuis
+  janvier 1990 et partie en avril 2034, la mère de deux enfants a quatre trimestres, 46 111,39 € par
+  an au lieu de 43 915,61 € ; née le 1er janvier 1974, conductrice à la RATP depuis janvier 1994 et
+  partie en janvier 2038, de même, 50 452,01 € au lieu de 48 049,54 € ; née le 1er juillet 1970,
+  agente sédentaire des industries électriques et gazières depuis janvier 1990 et partie en
+  juillet 2037, elle en a seize, et non douze, 59 850,70 € au lieu de 57 356,92 € ; née le
+  1er janvier 1968, clerc de notaire depuis janvier 1988 et partie en janvier 2032, six, et non deux,
+  43 311,22 € au lieu de 41 296,75 €. Il la calculait enfin sur la pension déjà surcotée de l'avocate
+  et de l'agente statutaire de la caisse des mines : 25 567,47 € au lieu de 25 469,51 €, et
+  59 234,86 € au lieu de 58 978,44 €, à celles des tests.
+  `test_la_surcote_parentale_des_regimes_speciaux`,
+  `test_travailler_un_mois_de_plus_ne_fait_pas_perdre_un_trimestre_de_surcote_parentale`,
+  `test_la_surcote_parentale_des_regimes_speciaux_veut_un_trimestre_d_enfant`,
+  `test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcotes`,
+  `test_le_minimum_de_la_banque_de_france_se_compare_a_la_pension_qui_porte_les_deux_surcotes`,
+  `test_la_surcote_parentale_de_l_avocate_entre_dans_le_coefficient_de_sa_surcote` et
+  `test_la_surcote_parentale_du_personnel_de_la_caisse_des_mines_s_ajoute_a_l_ordinaire` tiennent la
+  règle.
 sources:
   lu_le: 2026-12-27
   prochaine_relecture: 2027-03-31
@@ -110,6 +129,30 @@ sources:
     les fonctionnaires nées en 1964, qui ne la reçoivent qu'en partant avant septembre 2026, donc avant
     leurs 63 ans : 1 038,53 € par an pour celle de juillet 2026 citée plus haut. Libérales et avocates
     n'y sont pas : L. 643-3 et L. 653-2 du code de la sécurité sociale ne posent pas cette condition.
+    Les cinq règlements des régimes spéciaux renvoient de même aux conditions de leur surcote, son âge
+    atteint, et beaucoup de leurs agents partent avant lui : le modèle sert à qui part dans l'année qui
+    le précède les trimestres de cette année-là. La caisse de la SNCF parle d'« une surcote anticipée à
+    63 ans », de « 1,25% par trimestre effectué au delà » de cet anniversaire ; aucune ne donne
+    d'exemple d'un départ avant l'âge.
+  - >-
+    « AVOIR UN ÂGE COMPRIS ENTRE 63 ANS ET 64 ANS ». La CNIEG l'écrit de la surcote des parents (circulaire
+    n° 2024-04, § 5), et la caisse de la SNCF, « à 63 ans ». Pris à la lettre pour les générations 1966 à
+    1969, dont l'âge est de soixante-trois ans à soixante-trois ans et neuf mois, ces mots leur donneraient
+    zéro à trois trimestres au lieu de quatre : agente sédentaire des IEG née le 1er janvier 1966, entrée en
+    janvier 1986 et partie en janvier 2029, 40 814,52 € par an au lieu de 42 855,25 €. Le modèle suit les
+    règlements, « l'année précédant l'âge mentionné », qui commence à soixante-deux ans pour 1966 : la
+    caisse de la SNCF ouvre d'ailleurs la mesure à cette génération. Premières pensions en 2028.
+  - >-
+    L'ÂGE DE LA BANQUE DE FRANCE. L'article 33 nomme, pour l'année des parents, « l'âge mentionné à
+    l'article L. 161-17-2 du code de la sécurité sociale », et, pour la surcote ordinaire, celui de
+    l'article 26, que l'article 72 donne par génération. Le modèle PRÉSUME que c'est le même, celui de
+    l'article 72, soixante-trois ans pour 1966 et trois mois de plus par génération : la caisse de la
+    SNCF lit ainsi les mêmes mots de son règlement, et réserve la mesure aux agents « né(e)[s] à compter
+    du 1er janvier 1966 ». À la lettre, l'âge du code, relevé pour tous depuis septembre 2026, donnerait
+    trois trimestres au lieu de quatre aux nées de 1966 à 1969, et deux ou trois, au lieu d'aucun, aux
+    nées en 1964 parties avant septembre 2026 et aux nées d'avril à décembre 1965. Le site de la Caisse
+    des dépôts, qui paie ces pensions, n'a pas pu être lu le 27 décembre 2026 :
+    https://politiques-sociales.caissedesdepots.fr/retraite-banquedefrance
   - >-
     Au fonctionnaire qui a les deux surcotes, le modèle arrondit chacune au trimestre entier
     inférieur : sept mois cotisés avant l'âge légal et cinq après lui en donnent deux et un, quand
@@ -178,6 +221,66 @@ sources:
       (LEGIARTI000053280388), et L. 653-2 (LEGIARTI000053280412). L'âge de L. 161-17-2 est celui de la
       génération, que les départs anticipés n'abaissent pas.
     date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      Règlement annexé au décret n° 2007-262 (Banque de France), article 33, depuis le 1er janvier 2025
+      (fiche `surcote_banque_de_france`), lu dans l'index LEGI du dépôt le 27 décembre 2026 : à qui a « au moins un
+      trimestre de bonification de service au titre de l'article 12 [...] ou de majoration de durée
+      d'assurance au titre des articles 16 ou 17 », la durée cotisée « accomplie l'année précédant l'âge
+      mentionné à l'article L. 161-17-2 du code de la sécurité sociale, lorsque celui-ci est égal ou
+      supérieur à soixante-trois ans, et au-delà du nombre de trimestres nécessaires pour obtenir le
+      pourcentage maximum de la pension [...] ouvre droit à une majoration de pension dans les mêmes
+      conditions que celles prévues au premier alinéa du présent article », la surcote de 1,25 %.
+      L'article 34 : « le montant de la pension ne peut [...] être inférieur » au minimum garanti.
+    date: 2025-01-01
+  - type: legifrance
+    reference: >-
+      Les trois autres règlements, lus de même, chacun « dans les mêmes conditions » que sa surcote : SNCF,
+      décret n° 2008-639, article 13, IV, l'année « précédant l'âge mentionné à l'article L. 161-17-2 », dès le
+      22 octobre 2023, l'article 2 du décret n° 2023-967 ne remettant à 2025 que la décote ; aucune pension n'y
+      tient, la génération 1966 n'ayant soixante-deux ans qu'en 2028 ; RATP, décret n° 2008-637, article 24,
+      IV, « l'âge mentionné au 4° du II de l'article 6 », et industries électriques et gazières, annexe 3 du
+      décret n° 46-1541, article 10, IV, depuis le 1er janvier 2025 (fiches `age_surcote_sncf_ratp` et
+      `age_ouverture_ieg_actifs`). Leur calendrier est celui des clercs de notaire. Le trimestre d'enfant
+      qu'ils demandent peut venir d'un autre régime.
+    date: 2025-01-01
+  - type: autre
+    reference: >-
+      Caisse nationale des industries électriques et gazières, circulaire n° 2024-04, § 5, lue le 27 décembre
+      2026 : « il convient de cumuler les périodes pour déterminer le coefficient de surcote retenu », celle
+      d'avant l'âge et celle d'après. Un seul arrondi, que le modèle fait aux cinq régimes.
+    url: >-
+      https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Caisse de prévoyance et de retraite du personnel ferroviaire, page « Simuler ma retraite », lue le
+      27 décembre 2026 : « Une surcote anticipée à 63 ans est possible » aux agents « né(e)[s] à compter du
+      1er janvier 1966 », et « Lorsque la pension a été calculée, il convient ensuite de la comparer au
+      minimum ». Son actualité du 24 octobre 2023, « Réforme des retraites 2023 » : né le 15 mars 1970, la
+      durée requise faite le 15 mars 2033, l'agent a « une surcote de 1,25% par trimestre effectué au delà ».
+    url: >-
+      https://www.cprpf.fr/actifs/preparer-ma-retraite/preparer-ma-retraite-rs/simuler-ma-retraite-rs/
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      Décret n° 90-1215 (clercs de notaire), article 85-1, IV, depuis le 1er janvier 2025 (fiche
+      `surcote_regimes_speciaux`), lu de même : la durée cotisée « accomplie l'année précédant l'âge mentionné
+      au 1° du I de l'article 84, lorsque celui-ci est égal ou supérieur à soixante-trois ans, et au-delà
+      de la durée d'assurance requise [...] ouvre droit à une majoration de pension dans les mêmes
+      conditions que celles prévues au II du présent article ». L'article 84, I, 1° (période de 2025 du
+      régime) : soixante-trois ans pour les nés en 1966, trois mois de plus par génération
+      jusqu'à soixante-trois ans et neuf mois pour 1969, l'âge de L. 161-17-2 à compter de 1970 ;
+      soixante-deux ans et neuf mois pour 1965, qui n'ouvre donc rien.
+    date: 2025-01-01
+  - type: legifrance
+    reference: >-
+      R. 653-3 CSS, depuis le 1er septembre 2023 (fiche `cnbf_surcote`), lu de même : la majoration des
+      avocats « est égale à 0,75 % par trimestre accompli à compter du 1er janvier 2004 et avant le 1er
+      juillet 2010 et à 1,25 % par trimestre accompli à compter du 1er juillet 2010 », et l'année qui
+      précède l'âge légal ouvre droit à une majoration « dans les mêmes conditions » (L. 653-2, I) : un
+      seul coefficient, comme chez les libéraux.
+    date: 2023-09-01
   - type: jorf
     reference: >-
       Loi n° 2023-1250 du 26 décembre 2023, article 92 (JORFARTI000048668789), lu dans
@@ -382,22 +485,29 @@ code:
     (`trimestresDeSurcoteDatee`). Ailleurs, les trimestres cotisés de l'année qui précède
     l'âge légal, depuis le mois où la durée requise est atteinte
     (`trimestresCotisesAuDelaDeLaDuree`) : au mois au code des pensions, aux trimestres
-    validés chez les libéraux et les avocats. `completer` les compte avant les minima, le
-    minimum garanti se comparant à la pension qui les
-    porte, puis les sert à 1,25 % chacun sur la pension d'avant la surcote, dans le
+    validés chez les libéraux et les avocats. Les régimes spéciaux et la Banque de France
+    (`surcoteParmiLesDerniers`) les comptent d'un seul tenant avec leur surcote, parmi les derniers
+    trimestres, ceux qui dépassent la durée requise : ceux que `trimestresDeSurcoteRegimesSpeciaux`
+    trouve de plus quand l'âge de la surcote (`ageSurcote`) baisse d'un an. `completer` les compte
+    avant les minima, le minimum garanti et le minimum de pension de la SNCF se comparant à la
+    pension qui les porte, puis les sert à 1,25 % chacun sur la pension d'avant la surcote, dans le
     coefficient de la surcote ordinaire — celui de L. 14 au code des pensions —, avant
     la majoration pour enfants ; la pension provisoire d'une retraite progressive qui
     l'emporte les efface.
   javascript: >-
     moteur/js/droit/completer.js : trimestresDeSurcoteParentale, completer ;
     moteur/js/droit/liquider.js : trimestresDeSurcoteDatee,
-    trimestresCotisesAuDelaDeLaDuree, liquiderChaqueRegime ;
+    trimestresCotisesAuDelaDeLaDuree, surcoteParmiLesDerniers,
+    trimestresDeSurcoteRegimesSpeciaux, liquiderChaqueRegime ;
+    moteur/js/droit/ouvrir.js : ageSurcote ;
     moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/regimes.js : SurcoteParentale, SurcoteParentale.parametres
   parametres: >-
-    regimes/canssm_personnel.yaml, regimes/cavimac.yaml, regimes/cnavpl.yaml, regimes/cnbf.yaml,
-    regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml,
-    regimes/msa_non_salaries.yaml, regimes/msa_salaries.yaml, regimes/regime_general.yaml :
+    regimes/banque_de_france.yaml, regimes/canssm_personnel.yaml, regimes/cavimac.yaml,
+    regimes/cnavpl.yaml, regimes/cnbf.yaml, regimes/cnracl.yaml, regimes/crpcen.yaml,
+    regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml, regimes/ieg.yaml,
+    regimes/msa_non_salaries.yaml, regimes/msa_salaries.yaml, regimes/ratp.yaml,
+    regimes/regime_general.yaml, regimes/sncf.yaml :
     avantages_non_contributifs ; legislation/surcote_parentale.csv : debut, fin,
     age_ouverture, taux_par_trimestre, trimestres_maximum, fiabilite
   tests:

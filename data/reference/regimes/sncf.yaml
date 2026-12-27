@@ -219,7 +219,7 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
     avantages_non_contributifs: [enfants_sncf, categorie_active, majoration_enfants, reversion,
-                                 minimum_pension_sncf]
+                                 minimum_pension_sncf, surcote_parentale]
     notes: >-
       LE RELÈVEMENT DE LA LOI DU 14 AVRIL 2023 EST ÉTALÉ PAR GÉNÉRATION,
       trois mois par année de naissance, aux pensions prenant effet à
@@ -418,7 +418,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "4f32262a1bef"}
+  relue: {le: 2026-12-27, regle: "26c240aa5c3e"}
   ident: sncf
   rang: 250
   famille: special

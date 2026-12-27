@@ -2033,6 +2033,33 @@ export function ouvertureParServices(moteur, periode, carriere) {
  * avant — et non l'âge légal de leur génération.
  */
 export function ageSurcote(moteur, periode, carriere) {
+  return Math.min(ageSurcoteDeLaPeriode(moteur, periode, carriere),
+    ageSurcoteDuDroitOuvertAvant(moteur, periode, carriere));
+}
+
+/**
+ * L'âge de la surcote que son règlement garde à l'assuré « remplissant les conditions de
+ * liquidation de la pension avant » un jour, l'âge et les services de son départ (RATP, décret
+ * n° 2008-637, article 51-1, IX ; Banque de France, article 69, VI) ; `Infinity` aux autres. Les
+ * IEG lisent le leur dans la rédaction où le droit s'ouvre (`ieg.ageDeLaSurcote`).
+ */
+function ageSurcoteDuDroitOuvertAvant(moteur, periode, carriere) {
+  const garde = periode.age_surcote_droit_ouvert_avant ?? null;
+  if (garde === null) {
+    return Infinity;
+  }
+  const limite = premierMoisDepuis(garde.jour).rang;
+  if (garde.services_annees) {
+    const { statuts } = servicesDansLeRegime(moteur, periode, carriere);
+    const faits = carriere.dateDeService(statuts, garde.services_annees);
+    if (faits === null || faits.rang >= limite) {
+      return Infinity;
+    }
+  }
+  return moisOuvertureDesDroits(moteur, periode, carriere) < limite ? garde.age : Infinity;
+}
+
+function ageSurcoteDeLaPeriode(moteur, periode, carriere) {
   if (periode.age_surcote_table) {
     const propre = moteur.agesSurcoteRegimes.age(periode.age_surcote_table, carriere.generation);
     if (propre !== null) {

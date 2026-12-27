@@ -1,10 +1,10 @@
 schema_version: 1
 id: taux_maximum_fonction_publique
 intitule: >-
-  Pourcentage maximum de la pension civile : 75 % du traitement, que les bonifications
-  seules peuvent porter jusqu'à 80 % ; les services restent plafonnés à la durée
-  requise.
-regimes: [cnracl, fonction_publique_etat, fspoeie]
+  Pourcentage maximum de la pension civile, et de celle de la Banque de France : 75 % du
+  traitement, que les bonifications seules peuvent porter jusqu'à 80 % ; les services restent
+  plafonnés à la durée requise.
+regimes: [banque_de_france, cnracl, fonction_publique_etat, fspoeie]
 etat: conforme
 effet: >-
   Fonctionnaires dont les services et les bonifications dépassent la durée requise,
@@ -13,15 +13,20 @@ effet: >-
   pour 169 requis, était liquidée sur 169/169 et non sur 180/169, soit 6,5 % de
   pension en moins. Le champ `taux_maximum_bonifie` des fiches porte les 80 % ;
   `test_les_bonifications_portent_le_taux_au_dela_de_75_pour_cent` tient la règle.
-  Aucun exemple chiffré publié ne l'atteint.
+  Aucun exemple chiffré publié ne l'atteint. Jusqu'au 27 décembre 2026, la Banque de France restait
+  à 75 % : née le 1er janvier 1965, entrée en janvier 1984 et partie en octobre 2027, la mère de deux
+  enfants a 171 trimestres de services et 8 de bonification pour 171 requis, 41 094,71 € par an au
+  lieu de 39 258,08 € ; à trois enfants, elle atteint les 80 %, 41 875,28 € avant sa majoration.
+  `test_les_bonifications_d_enfants_portent_la_pension_de_la_banque_de_france_a_80_pour_cent` tient la
+  règle.
 sources:
-  lu_le: 2026-09-23
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    Les règlements de la SNCF, de la RATP, des IEG, de l'Opéra et de la Comédie-Française
-    portent la même clause ; leurs bonifications ne sont pas modélisées, et leurs
-    fiches ne portent donc pas le champ.
+    À la SNCF, à la RATP et aux IEG, les cinq points de plus ne viennent que des bénéfices de campagne
+    (« du chef de ces bénéfices »), que le modèle ne porte pas ; l'Opéra et la Comédie-Française ont une
+    clause, dont les bonifications ne sont pas modélisées. Leurs fiches ne portent donc pas le champ.
   lectures:
   - type: legifrance
     reference: >-
@@ -33,6 +38,14 @@ sources:
       décret n° 2003-1306, article 15, LEGIARTI000054590023, et décret n° 2004-1056,
       article 12, LEGIARTI000054590048 : la même clause
     date: 2026-09-23
+  - type: legifrance
+    reference: >-
+      règlement de la Banque de France annexé au décret n° 2007-262, article 31, I, lu dans l'index
+      LEGI du dépôt : « Ce pourcentage maximum est fixé à 75 % du traitement mentionné à l'article 30.
+      Il peut être porté à 80 % du chef des bonifications prévues à l'article 12 », les mêmes mots dans
+      toutes ses rédactions depuis le 1er avril 2007 (fiche `surcote_banque_de_france`, qui les liste) ;
+      l'article 12 donne aux mères un an par enfant né avant avril 2007
+    date: 2026-12-27
   - type: autre
     reference: >-
       Service des retraites de l'État, « La formule de calcul » : « le pourcentage
@@ -45,6 +58,7 @@ textes_a_rattacher:
 - reference: L. 13 CPCMR
 - reference: décret n° 2003-1306, article 15 III (CNRACL)
 - reference: décret n° 2004-1056, article 12 II (FSPOEIE)
+- reference: décret n° 2007-262, règlement annexé, article 31, I (Banque de France)
 textes_sans_effet:
 - id: LEGIARTI000054978195
   article: décret n° 2003-1306, article 15
@@ -88,8 +102,8 @@ code:
     moteur/js/droit/compter.js : compter, Durees, Durees.bonificationsDesEmplois,
     TrimestresEmploi ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
-    regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml :
-    taux_maximum_bonifie, taux_plein
+    regimes/banque_de_france.yaml, regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml,
+    regimes/fspoeie.yaml : taux_maximum_bonifie, taux_plein
   tests: [tests/test_services_fonction_publique.py,
     tests/test_bonifications_emplois.py, tests/test_plafond_majoration_enfants.py,
     tests/test_simulateur.py, tests/test_trajectoire.py, tests/js/moteur.test.js,

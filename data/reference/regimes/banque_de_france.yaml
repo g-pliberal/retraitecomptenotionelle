@@ -79,6 +79,8 @@ liquidation:
     duree_requise_table: [banque_de_france_2023, banque_de_france_2014]
     duree_requise_calendrier: banque_de_france_2007
     taux_plein: 0.75
+    # « Il peut être porté à 80 % du chef des bonifications prévues à l'article 12 » (article 31, I)
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_banque_de_france
     decote_par_trimestre: 0.0125
@@ -117,6 +119,7 @@ liquidation:
     duree_requise_table: [banque_de_france_2023, banque_de_france_2014]
     duree_requise_calendrier: banque_de_france_2007
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_banque_de_france
     decote_par_trimestre: 0.0125
@@ -195,6 +198,7 @@ liquidation:
     duree_requise_table: [banque_de_france_2023, banque_de_france_2014]
     duree_requise_calendrier: banque_de_france_2007
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_banque_de_france
     decote_par_trimestre: 0.0125
@@ -220,6 +224,7 @@ liquidation:
     duree_requise_table: [banque_de_france_2023, banque_de_france_2014]
     duree_requise_calendrier: banque_de_france_2007
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_banque_de_france
     decote_par_trimestre: 0.0125
@@ -253,14 +258,18 @@ liquidation:
     duree_requise_table: [banque_de_france_2023, banque_de_france_2014]
     duree_requise_calendrier: banque_de_france_2007
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_banque_de_france
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
     surcote_bareme: surcote_banque_de_france
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.085, 0.1275, 0.17, 0.2125, 0.255, 0.2975, 0.34, 0.3825, 0.425, 0.4675]
+    # « pour les assurés remplissant les conditions de liquidation de la pension avant le 1er janvier 2025 », « l'âge
+    # d'ouverture des droits » d'avant (article 69, VI ; fiche `surcote_banque_de_france`)
+    age_surcote_droit_ouvert_avant: {jour: 2025-01-01, age: 62}
     avantages_non_contributifs:
-      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
+      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti, surcote_parentale]
     textes:
       age_ouverture_par_generation: {id: LEGIARTI000047909725, depuis: "2025-01-01"}
     notes: >-
@@ -534,7 +543,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "762323fc339b"}
+  relue: {le: 2026-12-27, regle: "3f16c1f6d44f"}
   ident: banque_de_france
   rang: 290
   famille: special

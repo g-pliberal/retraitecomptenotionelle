@@ -17110,9 +17110,10 @@ contributifs que la carrière suffit à déterminer :</p>
   <li><strong>la surcote parentale</strong>, créée par la loi du 14 avril 2023 :
   1,25 % par trimestre cotisé dans l'année qui précède l'âge légal au-delà de la
   durée requise, quatre au plus, dès que cet âge atteint 63 ans, à qui détient
-  un trimestre de majoration pour enfants. C'est la contrepartie du recul de
-  l'âge légal, et elle se cumule avec la surcote ordinaire, qui ne compte
-  qu'au-delà de cet âge ;</li>
+  un trimestre de majoration pour enfants. Dans les régimes spéciaux qui la
+  servent, l'année précède l'âge que leur règlement donne à la surcote. C'est la
+  contrepartie du recul de l'âge légal, et elle se cumule avec la surcote
+  ordinaire, qui ne compte qu'au-delà de cet âge ;</li>
   <li><strong>la majoration pour enfants</strong>, calculée sur le montant
   déjà relevé par les minima et plafonnée en euros à la complémentaire : 10 %
   dès trois enfants, 5 % de plus par enfant au-delà dans la fonction publique

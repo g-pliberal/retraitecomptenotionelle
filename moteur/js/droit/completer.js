@@ -1773,12 +1773,42 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     [ageLegalMinimal, tauxParental, maximum, fiabiliteParentale] = parametresParentale;
     for (const { indice, duree, seuil } of liquidees.surcotes) {
       const acquis = trimestresDeSurcoteParentale(
-        moteur, carriere, pensions[indice].regime, duree, seuil, ageLegalMinimal, maximum);
+        moteur, releve, pensions[indice].regime, duree, seuil, ageLegalMinimal, maximum);
       if (acquis > 0) {
         parentaux.set(indice, acquis);
       }
     }
   }
+
+  // Les pensions que le minimum contributif regarde, par leur indice.
+  const regardeesDuMinimum = new Map(
+    eligiblesMinimum.map((eligible) => [eligible.indice, eligible]));
+  // Le coefficient de surcote des régimes en points, par leur code.
+  const surcotesDesPoints = new Map(liquidees.surcotesDesPoints ?? []);
+  // La pension que le coefficient de la surcote parentale majore, celle d'avant
+  // la surcote ordinaire : la pension civile moins ce que la surcote de L. 14,
+  // III, y ajoute ; celle d'un régime que le minimum contributif regarde,
+  // d'avant sa surcote et d'avant le minimum ; celle des libéraux, d'avant la
+  // surcote de leurs points ; les autres, avocats et régimes spéciaux, moins ce
+  // que leur surcote y ajoute.
+  const avantLaSurcote = (indice, pension) => {
+    if (surcotesL18.has(indice)) {
+      return pension.montant - surcotesL18.get(indice);
+    }
+    if (regardeesDuMinimum.has(indice)) {
+      const eligible = regardeesDuMinimum.get(indice);
+      return (pension.montant - (ajoutsDuMinimum.get(indice) ?? 0.0)
+        - (eligible.horsMinimum ?? 0.0)) / eligible.surcote
+        + (eligible.avantSurcoteHorsMinimum ?? 0.0);
+    }
+    if (surcotesDesPoints.has(pension.regime)) {
+      return pension.montant / surcotesDesPoints.get(pension.regime);
+    }
+    return pension.montant - (pension.surcote ?? 0.0);
+  };
+  // La surcote parentale de cette pension.
+  const surcoteParentale = (indice, pension) => (parentaux.has(indice)
+    ? avantLaSurcote(indice, pension) * tauxParental * parentaux.get(indice) : 0.0);
 
   if (avantagesNonContributifs && eligiblesGaranti.length > 0) {
     // Le minimum garanti n'est pas un minimum proratisé mais un BARÈME sur la
@@ -1801,11 +1831,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       // LE MONTANT NORMAL, que le minimum relève, porte les deux surcotes :
       // voir le Python, qui cite le service des retraites de l'État et L. 14,
       // IV. Le module servait la surcote parentale en sus du minimum.
-      let parentale = 0.0;
-      if (surcotesL18.has(eligible.indice) && parentaux.has(eligible.indice)) {
-        parentale = (pension.montant - surcotesL18.get(eligible.indice))
-          * tauxParental * parentaux.get(eligible.indice);
-      }
+      const parentale = surcoteParentale(eligible.indice, pension);
       const normale = pension.montant + parentale;
       if (normale > 0 && normale < plancher[0]) {
         // Le complément était calculé en ligne et jamais nommé, alors que la
@@ -1853,14 +1879,16 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   if (avantagesNonContributifs && ouverts.length > 0) {
     // LE MINIMUM DE PENSION DE LA SNCF : la pension d'ancienneté ne peut être
     // inférieure au montant de l'article 15, IV ; il se compare à la pension
-    // surcotée, s'y substitue, et la majoration pour enfants se calcule sur
-    // lui. Voir le Python.
+    // et à ses deux surcotes, s'y substitue, et la majoration pour enfants se
+    // calcule sur lui. Voir le Python.
     let releveSncf = 0.0;
     const partsSncf = [];
     const plancher = minimumDePensionSncf(moteur, anneeLiquidation, carriere.moisLiquidation);
     for (const eligible of ouverts) {
       const pension = pensions[eligible.indice];
-      if (plancher !== null && pension.montant > 0 && pension.montant < plancher[0]) {
+      const parentale = surcoteParentale(eligible.indice, pension);
+      const normale = pension.montant + parentale;
+      if (plancher !== null && normale > 0 && normale < plancher[0]) {
         const complement = plancher[0] - pension.montant;
         releveSncf += complement;
         partsSncf.push([pension.regime, complement]);
@@ -1869,9 +1897,13 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           ...pension,
           montant: plancher[0],
           detail: `${pension.detail} = `
-            + `${formatFixe(pension.montant, 2, true)} €, porté au minimum `
-            + `de pension par + ${formatFixe(complement, 2, true)} €`,
+            + `${formatFixe(pension.montant, 2, true)} €, `
+            + (parentale
+              ? `${formatFixe(normale, 2, true)} € avec la surcote parentale, `
+              : "")
+            + `porté au minimum de pension par + ${formatFixe(complement, 2, true)} €`,
         };
+        parentaux.delete(eligible.indice);
       }
     }
     if (releveSncf > 0) {
@@ -1921,32 +1953,6 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     }
   }
 
-  // Les pensions que le minimum contributif regarde, par leur indice.
-  const regardeesDuMinimum = new Map(
-    eligiblesMinimum.map((eligible) => [eligible.indice, eligible]));
-  // Le coefficient de surcote des régimes en points, par leur code.
-  const surcotesDesPoints = new Map(liquidees.surcotesDesPoints ?? []);
-  // La pension que le coefficient de la surcote parentale majore, celle d'avant
-  // la surcote ordinaire : la pension civile moins ce que la surcote de L. 14,
-  // III, y ajoute ; celle d'un régime que le minimum contributif regarde,
-  // d'avant sa surcote et d'avant le minimum ; celle des libéraux, d'avant la
-  // surcote de leurs points.
-  const avantLaSurcote = (indice, pension) => {
-    if (surcotesL18.has(indice)) {
-      return pension.montant - surcotesL18.get(indice);
-    }
-    if (regardeesDuMinimum.has(indice)) {
-      const eligible = regardeesDuMinimum.get(indice);
-      return (pension.montant - (ajoutsDuMinimum.get(indice) ?? 0.0)
-        - (eligible.horsMinimum ?? 0.0)) / eligible.surcote
-        + (eligible.avantSurcoteHorsMinimum ?? 0.0);
-    }
-    if (surcotesDesPoints.has(pension.regime)) {
-      return pension.montant / surcotesDesPoints.get(pension.regime);
-    }
-    return pension.montant;
-  };
-
   // LA PENSION COMPLÈTE D'UNE RETRAITE PROGRESSIVE (droit/progressive.js) :
   // elle ne peut être inférieure à la pension provisoire, revalorisée ; avant
   // le décret du 8 juin 2006, elle l'était. Le plancher se compare à la
@@ -1958,9 +1964,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       if (pension.regime !== regime) {
         return;
       }
-      const parentale = parentaux.has(indice)
-        ? avantLaSurcote(indice, pension) * tauxParental * parentaux.get(indice)
-        : 0.0;
+      const parentale = surcoteParentale(indice, pension);
       const normale = pension.montant + parentale;
       if (recalcul && normale >= initiale) {
         return;
@@ -2963,8 +2967,9 @@ export function surcoteHorsMinimum(montant, eligible, ajout, dateEffet) {
  * les départs anticipés n'abaissent pas, reste sous `ageLegalMinimal`. `duree`
  * et `seuil` sont ceux de la surcote de droit commun (`Pensions.surcotes`).
  */
-export function trimestresDeSurcoteParentale(moteur, carriere, regime, duree, seuil,
+export function trimestresDeSurcoteParentale(moteur, releve, regime, duree, seuil,
   ageLegalMinimal, maximum) {
+  const { carriere } = releve;
   const periode = periodeDeLiquidation(moteur.catalogue.obtenir(regime),
     carriere.dateLiquidation);
   if (periode === null
@@ -2983,6 +2988,20 @@ export function trimestresDeSurcoteParentale(moteur, carriere, regime, duree, se
       (debut) => liquider.trimestresDeSurcoteDatee(
         moteur, periode, carriere, duree, seuil, Math.max(0, duree - seuil), debut).length);
     return Math.min(maximum, depuisLAgeAbaisse - depuisLAgeLegal);
+  }
+  if (liquider.surcoteParmiLesDerniers(periode)) {
+    // Les régimes spéciaux, « dans les mêmes conditions » que la surcote ordinaire, dont
+    // l'âge avance d'un an : « il convient de cumuler les périodes pour déterminer le
+    // coefficient de surcote retenu » (CNIEG, circulaire n° 2024-04, § 5).
+    const age = ouvrir.ageSurcote(moteur, periode, carriere);
+    if (age < ageLegalMinimal) {
+      return 0;
+    }
+    const auJour = liquider.lignesSansCotisationAuJour(releve);
+    const [depuisUnAnPlusTot, depuisLAge] = [age - 1, age].map(
+      (debut) => liquider.trimestresDeSurcoteRegimesSpeciaux(
+        carriere, duree, seuil, debut, auJour));
+    return Math.min(maximum, depuisUnAnPlusTot - depuisLAge);
   }
   // Ailleurs, la durée cotisée « accomplie l'année précédant l'âge mentionné à
   // l'article L. 161-17-2 [...] et au delà de la limite » (L. 14, IV, du code

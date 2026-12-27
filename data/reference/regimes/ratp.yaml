@@ -35,7 +35,7 @@ inventaire:
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels.
 caisse:
-  relue: {le: 2026-12-26, regle: "d5975cc37c3a"}
+  relue: {le: 2026-12-27, regle: "31fa0b39f618"}
   ident: ratp
   rang: 255
   famille: special
@@ -198,7 +198,11 @@ liquidation:
     surcote_seuil_minimal: 160
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
-    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion]
+    # « pour les assurés remplissant les conditions de liquidation de la pension avant le 1er janvier 2025 », « l'âge
+    # d'ouverture des droits » d'avant : soixante-deux ans, et vingt-sept années de services pour le départ du tableau B
+    # (décret n° 2008-637, article 51-1, IX ; fiche `age_surcote_sncf_ratp`)
+    age_surcote_droit_ouvert_avant: {jour: 2025-01-01, age: 62, services_annees: 27}
+    avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion, surcote_parentale]
     notes: >-
       LE RELÈVEMENT DE LA LOI DU 14 AVRIL 2023 EST ÉTALÉ PAR GÉNÉRATION,
       trois mois par année de naissance, aux pensions prenant effet à
