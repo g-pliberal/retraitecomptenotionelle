@@ -799,12 +799,12 @@ def test_les_annees_de_tabac_n_allongent_pas_la_pension_du_commerce(simulateur):
 @pytest.mark.rapide
 def test_la_date_d_effet_decide_d_un_mois_a_l_autre(simulateur):
     """« Le I s'applique à compter de la date d'entrée en vigueur du présent article », le
-    1er janvier 2018. Né en novembre 1955, parti à 62 ans le 1er décembre 2017 : les 88
-    trimestres de 1978 à 1999 et les quatre de chaque année de 2000 à 2012, 140. Né en
-    décembre, parti le 1er janvier 2018 : un seul par an au commerce, 101."""
+    1er janvier 2018. Né le 15 novembre 1955, parti à 62 ans le 1er décembre 2017 : les 88
+    trimestres de 1978 à 1999 et les quatre de chaque année de 2000 à 2012, 140. Né le
+    15 décembre, parti le 1er janvier 2018 : un seul par an au commerce, 101."""
     blocs = ((SALARIE, 1978, 1999, 20_000.0), (TABAC, 2000, 2012, 2_000.0))
-    durees = {mois: _servie(simulateur, 1955, 62.0, *blocs, mois_naissance=mois).trimestres_valides
-              for mois in (11, 12)}
+    durees = {mois: _servie(simulateur, 1955, 62.0, *blocs, mois_naissance=mois,
+                            jour_naissance=15).trimestres_valides for mois in (11, 12)}
     assert durees == {11: 140, 12: 101}
 
 
