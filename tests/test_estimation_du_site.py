@@ -783,6 +783,32 @@ def test_un_regime_dont_les_ages_sont_passes_ne_tait_pas_les_autres():
         (67.0, "2047-06", [("cnavpl", "automatique")])]
 
 
+@pytest.mark.parametrize("statut, age, mois", [
+    ("agent_ieg", 61.0, "2027-04"),
+    # Deux mois font un trimestre, dès quarante-cinq jours (code des pensions, R. 26).
+    ("fonctionnaire_etat", 60 + 11 / 12, "2027-03")])
+def test_un_taux_plein_passe_et_perdu_depuis_se_redonne_a_venir(page, statut, age, mois):
+    """Née en mars 1966, entrée en janvier 1988, mère de trois enfants nés de 1990 à 1995, elle
+    peut partir depuis ses quinze ans de services, à trente-six ans : le premier départ que la
+    saisie accepte, à quarante ans, donnait en 2006 une pension entière. Elle ne l'est plus : la
+    durée requise se lit désormais à l'année de ses soixante ans, 169 trimestres (statut national
+    des IEG, annexe 3, article 45, VII ; loi n° 2010-1330, article 44, IV). Elle en a 157 à la fin
+    de mars 2027, et douze de bonification pour ses enfants : le taux plein est au 1er avril. Le
+    premier, passé, tenait lieu du second, que la page taisait. Les départs côte à côte, eux,
+    partent toujours de cette année, où elle peut déjà partir."""
+    mere = {"naissance": "1966-03-15", "sexe": "F", "statut": statut, "debut": "1988-01",
+            "enfants": "3", "naissances": "1990-05, 1992-05, 1995-05",
+            "services_actifs_ieg": "0", "liquidation": "2026-10"}
+    departs, = _departs_du_portage([mere])
+    assert [(depart.age, depart.date, depart.quoi) for depart in departs] == [
+        (pytest.approx(age), mois, ("taux_plein",)), (67.0, "2033-04", ("automatique",))]
+    assert departs[0].trimestres_requis == 169
+    ages = _ages_de_depart(page("/simuler", **mere))
+    rangees = _textes(re.findall(r'<tr><th[^>]*scope="row">(.*?)</th>',
+                                 ages[:ages.index("</table>")]))
+    assert rangees[0].startswith("60 ans") and rangees[-1].startswith("67 ans")
+
+
 def test_l_agent_sans_pension_de_son_regime_a_les_ages_du_regime_general():
     """Le même agent de conduite, parti en juin 2003 après treize ans : il en fallait quinze
     (SNCF, décret n° 2008-639, article 3). Ses années valent une pension de coordination, aux

@@ -18,7 +18,9 @@ etat: approchee
 lit:
 - >-
   l'âge d'ouverture du droit de l'agent, et les années dont ses services actifs, insalubres
-  et militaires l'abaissent (`age_ouverture_ieg_actifs`)
+  et militaires l'abaissent (`age_ouverture_ieg_actifs`) ; celui de la mère, ou, si trois
+  enfants ou un enfant invalide l'en dispensent, celui qu'elle aurait sans cette dispense
+  (`depart_anticipe_parents_ieg`)
 - >-
   le mois où l'agent réunit les conditions d'ouverture du droit, qui donne la diminution
   de l'année et sépare les règles d'avant et d'après le 1er janvier 2025
@@ -120,6 +122,8 @@ versions:
   - cnieg_decote_monsieur_e
   - cnieg_2024_15_monsieur_a
   - cnieg_2024_15_madame_b
+  - cnieg_2024_10_madame_x
+  - cnieg_2024_10_madame_y
 - id: age_minimum_majore_de_trois_ans
   statut: lue
   textes:
@@ -167,7 +171,9 @@ versions:
       1973, 1972 et 1971, et l'agent sédentaire à soixante-sept ans à compter de 1970 ; la
       CNIEG écrit « Age minimum + 3 ans (sauf exceptions) »,
       « de façon à maintenir un âge d'annulation de la décote au plus tard à 67 ans » ; la
-      diminution d'avant 2025 n'a plus cours ; la rédaction du 6 août 2025 ne change que
+      diminution d'avant 2025 n'a plus cours ; les âges fixes ne visent que l'agent sédentaire
+      et celui des services actifs : la mère d'un ou deux enfants sans service actif a l'âge
+      minimum majoré de trois ans ; la rédaction du 6 août 2025 ne change que
       l'article 1er
   exemples:
   - cnieg_2024_15_monsieur_c
@@ -177,6 +183,16 @@ approximations:
     la majoration de cinq ans de l'agent inapte ou en longue maladie, que le 7° de l'article
     16 laisse partir à cinquante ans, n'est pas servie : le modèle ne lui ouvre pas ce départ
   effet: non mesuré
+- version: age_minimum_majore_de_trois_ans
+  ecart: >-
+    la mère de deux enfants qui les ajoute à ses services actifs garde l'âge fixe de ces services,
+    à la lettre du II, qui désigne les agents par leurs seuls services (« mentionnés au 2° du I de
+    l'article 16 », ou aux 6° à 9° du V de l'article 45) ; la CNIEG
+    n'écrit pas si elle majore plutôt de trois ans l'âge minimum, que les enfants abaissent encore
+  effet: >-
+    si la caisse majore l'âge minimum, un âge de référence trop haut de six à dix trimestres ; pour
+    les mères nées en 1965 et 1966, d'un à trois ans d'abaissement, qui ouvrent leur droit depuis
+    2025
 effet: >-
   La fiche portait l'âge d'ouverture majoré de CINQ ans — 63,75 ans pour les liquidations
   de 2025-2026, 64 ans ensuite —, règle d'avant la réforme de 2023. Un agent liquidant

@@ -399,5 +399,5 @@ caisse:
     Une taxe sur vos factures d'électricité et de gaz, la contribution
     tarifaire d'acheminement, paie une part de ces pensions.
   simulateur: >-
-    Le minimum de pension et le départ anticipé des parents n'y sont pas.
+    Le minimum de pension et le départ anticipé des pères n'y sont pas.
   chiffres: {suivi: cor, code: cnieg, tete: [CCSS, DREES]}

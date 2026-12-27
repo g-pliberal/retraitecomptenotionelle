@@ -45,6 +45,13 @@ CAS = {
     # dix-sept trimestres de décote, moins que n'en laisse manquer sa durée,
     # 75 % × (1 − 0,2125).
     "ieg_fevrier": ("agent_ieg", "ieg", 1975, 2, 30, 62.75, 131, 172, 59.0625),
+    # Monsieur W, de la circulaire de la CNIEG n° 2024/15, § 4 : soixante ans « au 31
+    # août 2012 », donc né un 1er septembre, et parti le lendemain, « 39 ans 6 mois et
+    # 46 jours soit une durée arrondie à 159 trimestres », mais « En durée d'assurance
+    # Monsieur W ne totalise que 158 trimestres », pour 159 requis : « il sera soumis à
+    # décote pour 1 trimestre », à 0,375 % : 75 % × (1 − 0,00375). Deux mois y font les
+    # quarante-six jours, qui passent le même seuil sans faire un trimestre de plus.
+    "ieg_monsieur_w": ("agent_ieg", "ieg", 1952, 9, 20 + 4 / 12, 60, 159, 159, 74.71875),
     # Le même, né en janvier : 394 mois aussi, le modèle comptait déjà 131.
     "sncf_janvier": ("agent_sncf", "sncf", 1975, 1, 30, 62.75, 131, 170, 75.0),
     # Clerc de notaire né en février 1975, entré à 22 ans, parti à 62 ans et

@@ -183,9 +183,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   sixième et d'un tiers s'il est recruté avant 2009. À qui ne répond pas, le
   modèle prête dix-sept ans de services actifs, trop pour l'agent de bureau : la
   page de résultats le dit. Il prend ces années pour les premières de l'emploi,
-  ce qui ouvre trop tôt le droit de l'agent passé tard aux services actifs. Il ne
-  sert ni le départ anticipé des parents, que la page signale à ceux qu'il
-  touche, ni celui de l'agent inapte ou accidenté du travail ; et qui avait droit
+  ce qui ouvre trop tôt le droit de l'agent passé tard aux services actifs. Il sert
+  à la mère le départ anticipé des parents (fiche `depart_anticipe_parents_ieg`),
+  mais pas au père, faute de savoir s'il a arrêté ou réduit son travail pour chaque
+  enfant : la page le lui dit. Il ne sert pas celui de l'agent inapte ou accidenté du
+  travail, ni celui du conjoint d'un retraité ; et qui avait droit
   à un départ pour carrière longue avant 2025 n'en garde pas les règles d'alors.
   L'agent sorti avant juillet 2008 est supposé avoir rendu à la caisse le reliquat
   de cotisations qu'elle lui aurait versé, sans quoi il n'a pas de pension.
@@ -773,8 +775,7 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   ensuite —, que le COR dément pour les mines et les marins, à qui il n'en
   connaît aucun (séance du 19 octobre 2023, document n° 2). Les congés pris
   pour élever un enfant, que ces régimes comptent comme services, ne sont pas
-  portés : la carrière ne les dit pas ; ni l'âge que la bonification des IEG
-  avance pour les parents d'un ou deux enfants.
+  portés : la carrière ne les dit pas.
 - **Majorations pour enfants des non-salariés agricoles.** La majoration d'un
   dixième des parents de trois enfants est servie depuis le 1er juillet 1974
   (décret n° 55-753, article 37, puis D. 732-38 du code rural, puis L. 351-12

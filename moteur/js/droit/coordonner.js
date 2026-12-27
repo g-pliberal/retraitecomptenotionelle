@@ -502,6 +502,9 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     // Les mois que la saisie, par années, laisse à celle du départ ne sont pas une reprise.
     exigees = 0.0;
   }
+  if (cle === "ieg") {
+    exigees = Math.max(0, exigees - ieg.anneesDesEnfantsNesAvant(moteur, carriere, radiation.rang));
+  }
   // Dans un régime spécial, l'année d'un relevé compte pour ses trimestres, et celle du service
   // national que le règlement met parmi les services n'ouvre le droit que s'il le dit.
   let duDroit = services;

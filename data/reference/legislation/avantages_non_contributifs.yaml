@@ -1205,6 +1205,36 @@ avantages:
         publique annexé au projet de loi de finances dénombre les départs de ce
         motif, qui donneraient la population à laquelle l'appliquer.
 
+  - code: depart_anticipe_parents_ieg
+    libelle: Départ anticipé des parents de l'électricité et du gaz
+    famille: age_et_bonifications
+    quoi: >-
+      Après quinze ans de services, le parent d'un enfant né avant juillet 2008 ouvre
+      sa pension à cinquante-neuf ans, celui de deux à cinquante-sept, plus tôt encore
+      s'il a des services actifs ; celui de trois enfants, ou d'un enfant invalide à
+      80 %, à tout âge. Le décret du 18 mars 2011 éteint les départs que le nombre des
+      enfants ouvre : l'âge remonte par paliers depuis 2017, et les trois enfants
+      comme les quinze ans doivent être là avant.
+    base_legale: [statut national des IEG annexe 3 articles 16 et 45, décret n° 2011-290]
+    fiches: [depart_anticipe_parents_ieg]
+    creation: 1946
+    fin: null
+    regimes: industries électriques et gazières
+    etat_modele: integre
+    ligne_cascade: null
+    pourquoi_pas_chiffre: >-
+      Un âge, pas un montant, comme la carrière longue : le moteur le sert à la
+      mère par la fiche `depart_anticipe_parents_ieg`, et aucun retrait ne le mesure
+      encore.
+    sans_chiffre: >-
+      servi, pas encore mesuré : un âge, pas un montant
+    cout:
+      mesurable_par: aucune
+      note: >-
+        PAS ENCORE MESURÉ. Le retrait se ferait en vidant la fiche. La CNIEG a donné au
+        Conseil d'orientation des retraites, en mai 2016 (document n° 9.2), la part des
+        départs anticipés au titre des enfants dans chaque génération, sans leur coût.
+
   - code: age_jouissance_militaire
     chiffre_par: scripts/cout_avantages.py
     libelle: Jouissance immédiate de la pension militaire

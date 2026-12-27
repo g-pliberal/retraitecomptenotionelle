@@ -911,13 +911,12 @@ bascules:
     version_precedente: LEGIARTI000006362730
     texte: loi n° 2010-1330 du 9 novembre 2010
     lu_le: 2026-09-21
-    portee_modele: non_applique
+    portee_modele: applique
     effet_modele: >-
-      Le modèle ne connaît pas ce départ anticipé, et n'a donc rien perdu à son
-      extinction. Mais il ne le servait pas non plus quand il existait : les
-      générations qui en ont bénéficié partent, dans le modèle, à l'âge de
-      droit commun. C'est un écart au droit positif sur les liquidations
-      d'avant 2011.
+      Le moteur sert ce départ à la mère fonctionnaire depuis le 8 octobre 2026
+      (fiche depart_anticipe_parents_trois_enfants), avec les conditions et les
+      transitions de la loi du 9 novembre 2010 ; il ne le sert pas au père, dont
+      il ne sait pas s'il a interrompu son activité.
 
   - code: categorie_active_dix_sept_ans
     date: 2011-07-01

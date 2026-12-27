@@ -1209,6 +1209,7 @@ export function retoursAuStatut(lignes, affiliations) {
 }
 
 const TRANCHES_PAR_CARRIERE = new WeakMap();
+const RETOURS_PAR_CARRIERE = new WeakMap();
 
 /**
  * Carrière complète d'un assuré.
@@ -1789,31 +1790,38 @@ export class Carriere {
   }
 
   /**
-   * Le premier mois où l'un des enfants est « âgé de plus d'un an et atteint
-   * d'une invalidité égale ou supérieure à 80 % » (L. 24, I, 3°, du code des
-   * pensions) au premier jour : le mois qui suit son premier anniversaire, ou
-   * celui où son invalidité court dès le premier ; null sans enfant invalide.
+   * Le premier mois où l'un des enfants que `compte(naissance)` retient est « âgé
+   * de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 % » (L. 24,
+   * I, 3°, du code des pensions) au premier jour : le mois qui suit son premier
+   * anniversaire, ou celui où son invalidité court dès le premier ; null sans
+   * enfant invalide.
    */
+  enfantInvalideParmi(compte) {
+    let premier = null;
+    for (const [enfant, naissance] of this.naissancesDesEnfants) {
+      const depuis = compte(naissance)
+        ? chrono.invaliditeDeLEnfant(this.chronologie, enfant) : null;
+      if (depuis === null) {
+        continue;
+      }
+      const unAn = new DateMois(Number(naissance.slice(0, 4)) + 1,
+        Number(naissance.slice(5, 7))).plusMois(1);
+      let invalide = new DateMois(Number(depuis.slice(0, 4)), Number(depuis.slice(5, 7)));
+      if (Number(depuis.slice(8, 10)) > 1) {
+        invalide = invalide.plusMois(1);
+      }
+      const mois = invalide.rang > unAn.rang ? invalide : unAn;
+      if (premier === null || mois.rang < premier.rang) {
+        premier = mois;
+      }
+    }
+    return premier;
+  }
+
+  /** Le premier mois où l'un de tous les enfants l'est (`enfantInvalideParmi`). */
   get enfantInvalide() {
     if (this._enfantInvalide === undefined) {
-      let premier = null;
-      for (const [enfant, naissance] of this.naissancesDesEnfants) {
-        const depuis = chrono.invaliditeDeLEnfant(this.chronologie, enfant);
-        if (depuis === null) {
-          continue;
-        }
-        const unAn = new DateMois(Number(naissance.slice(0, 4)) + 1,
-          Number(naissance.slice(5, 7))).plusMois(1);
-        let invalide = new DateMois(Number(depuis.slice(0, 4)), Number(depuis.slice(5, 7)));
-        if (Number(depuis.slice(8, 10)) > 1) {
-          invalide = invalide.plusMois(1);
-        }
-        const mois = invalide.rang > unAn.rang ? invalide : unAn;
-        if (premier === null || mois.rang < premier.rang) {
-          premier = mois;
-        }
-      }
-      this._enfantInvalide = premier;
+      this._enfantInvalide = this.enfantInvalideParmi(() => true);
     }
     return this._enfantInvalide;
   }
@@ -2119,9 +2127,18 @@ export class Carriere {
     return annee === null ? null : new DateMois(annee, 1);
   }
 
-  /** Les retours à ce statut, ou à ces statuts pris ensemble, dans l'ordre (`retoursAuStatut`). */
+  /**
+   * Les retours à ce statut, ou à ces statuts pris ensemble, dans l'ordre (`retoursAuStatut`), lus une
+   * fois : la date d'entrée de chaque tranche de services les redemande.
+   */
   retours(...affiliations) {
-    return retoursAuStatut(this.lignes, affiliations);
+    const lus = RETOURS_PAR_CARRIERE.get(this) ?? new Map();
+    RETOURS_PAR_CARRIERE.set(this, lus);
+    const cle = affiliations.join();
+    if (!lus.has(cle)) {
+      lus.set(cle, retoursAuStatut(this.lignes, affiliations));
+    }
+    return lus.get(cle);
   }
 
   get anneesCotisees() {

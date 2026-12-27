@@ -5,9 +5,9 @@ intitule: >-
   services sédentaires : soixante ans, relevés par génération née depuis 1957 jusqu'à
   soixante-deux ans pour 1962 dans les pensions prises depuis le 21 mars 2011, puis jusqu'à
   soixante-quatre ans pour 1970 dans celles de 2025 et après. Ses années de services actifs,
-  insalubres et militaires abaissent cet âge : d'un an pour trois années, de deux pour six,
-  de trois pour neuf, de quatre pour douze, de cinq pour quinze, ou pour dix de services
-  insalubres ; le décret du 18 mars 2011 porte ces durées à cinq, huit, onze, quatorze et
+  insalubres et militaires abaissent cet âge : de cinq ans pour quinze années, ou pour dix de
+  services insalubres, et, depuis juillet 1968, d'un an pour trois années, de deux pour six, de
+  trois pour neuf, de quatre pour douze ; le décret du 18 mars 2011 porte ces durées à cinq, huit, onze, quatorze et
   dix-sept ans, de quatre mois par an de 2017 à 2022. L'âge abaissé suit celui des
   sédentaires nés autant d'années plus tôt : avec cinq ans d'abaissement, cinquante-cinq ans
   avant 1962, cinquante-neuf depuis 1975, que la suspension de 2026 ne change pas. Depuis
@@ -43,23 +43,73 @@ ecrit:
   d'office d'avant 2007 (`limite_age_ieg`)
 - >-
   l'âge au-delà duquel ses trimestres comptent pour la surcote (II de l'article 10), celui des
-  services sédentaires dans la rédaction sous laquelle son droit s'ouvre
+  services sédentaires dans la rédaction sous laquelle il part, ou dans celle d'avant 2025 si
+  son droit était déjà ouvert
 dates_qui_decident:
 - liquidation.date_effet
 versions:
 - id: statut_de_1946
   statut: lue
   hypothese: >-
-    le texte de 1946 ne dit ni combien d'années de services actifs font l'agent actif, ni
-    que moins d'années abaissent l'âge d'autant moins : l'échelle est celle que le Conseil
-    d'orientation des retraites décrit à la veille de la réforme de 2008, et le modèle
-    l'applique depuis 1946 ; il en écarte l'année d'appel à chaque marche, quand la
-    circulaire PERS 70 ne parle que des quinze ans
+    le texte de 1946 ne dit pas combien d'années font l'agent des services actifs ou
+    insalubres : ce sont les quinze ans de la circulaire PERS 70, et les dix de services
+    insalubres que le Conseil d'orientation des retraites rapporte à la veille de la réforme
+    de 2008 ; le modèle les applique depuis 1946
   textes:
   - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 à 3, rédaction de 1946", en_vigueur: 1946-06-01, citation: "Les agents mères de famille ayant eu trois enfants bénéficieront d'une bonification d'âge et de service d'une année par enfant"}
   nee_de: LEGIARTI000006632496
   bornes:
-    liquidation.date_effet: [null, 2008-07-01]
+    liquidation.date_effet: [null, 1968-07-15]
+  contenu:
+    parametres:
+      ages_des_sedentaires: {1900: 60}
+      anticipations:
+      - {annees: 5, services_classes: 15, services_insalubres: 10}
+      duree_minimale_de_services: 15
+      services_classes_presumes: 17
+      service_national_classe: false
+      services_du_droit: 15
+      relevement_en_mois: {}
+    droit: >-
+      « Pour avoir droit aux prestations : pension d'ancienneté, un agent doit avoir 55 ans
+      d'âge, s'il appartient aux services insalubres ou actifs, 60 ans d'âge, s'il
+      appartient aux services sédentaires - et doit totaliser 25 ans de service » ; la
+      pension proportionnelle, à quinze ans de service, a sa jouissance « différée jusqu'à
+      l'âge requis pour la pension d'ancienneté » (article 3, § 1 et 2) ; rien ne majore
+      les années passées au-delà, la pension ne pouvant « dépasser 75 % du salaire » (§ 3)
+    conditions: >-
+      « 55 ans pour les autres catégories classées actives de la RATP [...], IEG (avec 10 ans
+      de services classés insalubres ou 15 ans de services classés actifs » (Conseil
+      d'orientation des retraites, séance du 11 février 2009, document n° 7) ; ces
+      quinze ans sont « au moins 15 années de services effectifs civils dans un emploi classé
+      dans la catégorie actif » (circulaire PERS 70 du 21 mai 1952, connue par sa citation,
+      Cour de cassation, 9 mars 2016, n° 14-25.840) : l'année d'appel n'y entre pas, que le
+      texte ne tient pour services actifs que « pour le décompte des prestations » (article
+      1er, § 4) ; l'invalide « continuera à être considéré comme en service pour l'obtention
+      des prestations pension d'ancienneté » (article 4, 2°, § 2) ; la réforme de 2008 est le « maintien d'une condition de durée minimale de
+      quinze ans de services pour bénéficier des anticipations de départ » (EDF, même séance,
+      document n° 12) ; la mère a son propre droit, « bonification d'âge et de service d'une
+      année par enfant » (§ 1) ou départ immédiat (§ 2), fiche `depart_anticipe_parents_ieg`
+    beneficiaire: >-
+      les agents des services actifs, insalubres et sédentaires, chacun à son âge
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, sur les pages de la CNIEG, dans ses circulaires n° 2024/15 et 2025/02
+    et dans les documents n° 7 et 12 du Conseil d'orientation des retraites (11 février 2009) :
+    tous les agents pris en exemple y partent après le 1er juillet 2008
+- id: circulaire_de_1968
+  statut: supposee
+  hypothese: >-
+    la circulaire PERS N. 68-61 du 15 juillet 1968, non publiée, n'a pas été lue : la note 56 du
+    statut annoté (CMCAS, mise à jour du 9 juin 2007) en donne la date et la règle, que le Conseil
+    d'orientation des retraites décrit de même à la veille de la réforme de 2008 ; on prête sa
+    date à la date d'effet de la pension, et l'on écarte l'année d'appel à chaque marche, quand la
+    circulaire PERS 70 ne parle que des quinze ans
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 à 3, rédaction de 1946, que la circulaire assouplit", en_vigueur: 1946-06-01, citation: "55 ans d'âge, s'il appartient aux services insalubres ou actifs"}
+  bornes:
+    liquidation.date_effet: [1968-07-15, 2008-07-01]
   contenu:
     parametres:
       ages_des_sedentaires: {1900: 60}
@@ -75,34 +125,19 @@ versions:
       services_du_droit: 15
       relevement_en_mois: {}
     droit: >-
-      « Pour avoir droit aux prestations : pension d'ancienneté, un agent doit avoir 55 ans
-      d'âge, s'il appartient aux services insalubres ou actifs, 60 ans d'âge, s'il
-      appartient aux services sédentaires - et doit totaliser 25 ans de service » ; la
-      pension proportionnelle, à quinze ans de service, a sa jouissance « différée jusqu'à
-      l'âge requis pour la pension d'ancienneté » (article 3, § 1 et 2) ; rien ne majore
-      les années passées au-delà, la pension ne pouvant « dépasser 75 % du salaire » (§ 3)
+      « Possibilité d'anticipation d'un an par tranche de 3 années de services actifs (circulaire
+      N. 68-61 du 15 juillet 1968) » (statut annoté, note 56) ; « en-deçà, la réduction de l'âge
+      d'ouverture du droit est d'1 an pour 3 ans de services actifs » (Conseil d'orientation des
+      retraites, séance du 11 février 2009, document n° 7)
     conditions: >-
-      « 55 ans pour les autres catégories classées actives de la RATP [...], IEG (avec 10 ans
-      de services classés insalubres ou 15 ans de services classés actifs ; en-deçà, la
-      réduction de l'âge d'ouverture du droit est d'1 an pour 3 ans de services actifs) »
-      (Conseil d'orientation des retraites, séance du 11 février 2009, document n° 7) ; ces
-      quinze ans sont « au moins 15 années de services effectifs civils dans un emploi classé
-      dans la catégorie actif » (circulaire PERS 70 du 21 mai 1952, connue par sa citation,
-      Cour de cassation, 9 mars 2016, n° 14-25.840) : l'année d'appel n'y entre pas, que le
-      texte ne tient pour services actifs que « pour le décompte des prestations » (article
-      1er, § 4) ; l'invalide « continuera à être considéré comme en service pour l'obtention
-      des prestations pension d'ancienneté » (article 4, 2°, § 2) ; la réforme de 2008 est le « maintien d'une condition de durée minimale de
-      quinze ans de services pour bénéficier des anticipations de départ » (EDF, même séance,
-      document n° 12) ; « Les agents mères de famille ayant eu trois enfants bénéficieront
-      d'une bonification d'âge et de service d'une année par enfant » (§ 1), que le modèle ne
-      sert pas
+      les mêmes qu'avant : quinze ans de services pour ouvrir une pension, et les services actifs
+      « civils » de la circulaire PERS 70
     beneficiaire: >-
       les agents des services actifs, insalubres et sédentaires, chacun à son âge
   exemples: aucun trouvé
   exemples_cherches: >-
-    le 26 décembre 2026, sur les pages de la CNIEG, dans ses circulaires n° 2024/15 et 2025/02
-    et dans les documents n° 7 et 12 du Conseil d'orientation des retraites (11 février 2009) :
-    tous les agents pris en exemple y partent après le 1er juillet 2008
+    le 27 décembre 2026, dans le statut annoté des CMCAS (2007) et dans les documents du Conseil
+    d'orientation des retraites de 2007 et 2009 : aucun agent pris en exemple n'y part avant 2008
 - id: reforme_de_2008
   statut: lue
   textes:
@@ -143,8 +178,8 @@ versions:
       que seule l'année d'appel fait partir plus tôt, comme il l'ouvre, réunit ses conditions
       ce jour-là au plus tôt ; la rédaction du 1er janvier 2009 ne change, à l'article 10, que le décompte des
       trimestres de surcote, « les trimestres entiers cotisés », et garde l'article 16 mot
-      pour mot ; les départs anticipés des parents (3° et 4° du I de l'article 16) relèvent
-      d'une autre fiche, `depart_anticipe_parents_trois_enfants`, qui les dit non servis
+      pour mot ; les départs anticipés des parents (3° à 5° du I de l'article 16) relèvent
+      d'une autre fiche, `depart_anticipe_parents_ieg`
   exemples:
   - cnieg_surcote_monsieur_e
 - id: reforme_de_2011
@@ -256,6 +291,7 @@ versions:
     parametres:
       ages_des_sedentaires: {1900: 60, 1957: 60.33, 1958: 60.67, 1959: 61, 1960: 61.33, 1961: 61.67, 1962: 62, 1963: 62.25, 1964: 62.5, 1965: 62.75, 1966: 63, 1967: 63.25, 1968: 63.5, 1969: 63.75, 1970: 64}
       age_de_l_invalide: 62
+      garde_les_droits_ouverts: true
       anticipations:
       - {annees: 5, services_classes: 15, services_insalubres: 10}
       - {annees: 4, services_classes: 12}
@@ -299,7 +335,7 @@ versions:
   exemples:
   - cnieg_2024_15_monsieur_c
 approximations:
-- version: [statut_de_1946, reforme_de_2008, reforme_de_2011, reforme_de_2023]
+- version: [statut_de_1946, circulaire_de_1968, reforme_de_2008, reforme_de_2011, reforme_de_2023]
   ecart: >-
     les années de services actifs et insalubres de l'agent, déclarées ou présumées, sont
     prises pour les premières de son emploi, congés de maladie, de maternité et d'accident
@@ -313,7 +349,7 @@ approximations:
     classé à 50 %, perd le classement de son invalidité : né en 1965, cinq ans au bureau puis cinq
     ans actifs, invalide en 2000, il ouvre son droit à soixante et un ans et six mois au lieu de
     cinquante-six ans et quatre mois
-- version: [statut_de_1946, reforme_de_2008, reforme_de_2011, reforme_de_2023]
+- version: [statut_de_1946, circulaire_de_1968, reforme_de_2008, reforme_de_2011, reforme_de_2023]
   ecart: >-
     le congé parental compte dans la durée minimale de services comme dans la pension, trois
     ans par enfant au plus ; la CNIEG n'y compte celui d'un enfant né avant le 1er juillet
@@ -335,14 +371,12 @@ approximations:
     cinquante-six ans et huit mois
 - version: [reforme_de_2008, reforme_de_2011, reforme_de_2023]
   ecart: >-
-    les autres départs anticipés de l'agent ne sont pas servis : le parent d'un, de deux ou de
-    trois enfants (article 16, 3° et 4°, puis article 45, VI), l'agent dont le conjoint est
-    retraité (article 45, IV), et, à l'article 16, le parent d'un enfant handicapé et le
-    conjoint d'un infirme (5° et 6°, sans condition d'âge), l'agent inapte ou en longue
-    maladie (7°, cinquante ans), l'accidenté du travail et assimilés (8°, trois ou six mois
-    par tranche de 10 % d'incapacité), que la saisie ne distingue pas ; le départ du parent de
-    trois enfants a sa fiche, `depart_anticipe_parents_trois_enfants` ; la page le dit au parent
-    que cela touche
+    d'autres départs anticipés de l'agent ne sont pas servis : l'agent dont le conjoint est
+    retraité (article 45, IV), et, à l'article 16, le conjoint d'un infirme (6°, sans condition
+    d'âge), l'agent inapte ou en longue maladie (7°, cinquante ans), l'accidenté du travail et
+    assimilés (8°, trois ou six mois par tranche de 10 % d'incapacité), que la saisie ne
+    distingue pas ; ceux des parents ont leur fiche, `depart_anticipe_parents_ieg`, qui ne les
+    sert qu'à la mère
   effet: ces agents ouvrent leur droit trop tard au modèle ; non mesuré
 - version: reforme_de_2023
   ecart: >-
@@ -354,11 +388,6 @@ approximations:
     surcote s'il part après soixante-deux ans et, s'il a cessé plus tôt, doit un trimestre de trop,
     décoté ; né en janvier 1963, aux IEG de 1981 à 2022 et parti à soixante-deux ans, il touche
     35 661 € par an au lieu de 36 327 €, et lit un droit qui ne s'ouvrirait que trois mois plus tard
-- version: statut_de_1946
-  ecart: >-
-    la mère de trois enfants, à qui l'article 3 donne une bonification d'âge d'une année
-    par enfant, n'ouvre pas son droit plus tôt au modèle
-  effet: non mesuré
 presomptions:
   services_actifs_des_ieg: >-
     les services actifs de l'agent qui n'en dit rien, dix-sept ans, ou tous ses services s'il
@@ -388,9 +417,9 @@ sources:
     son emploi.
   - >-
     La circulaire PERS 70 du 21 mai 1952, qui fixe à quinze ans les services actifs de
-    l'agent actif d'avant 2008, n'est connue que par sa citation, et l'abaissement d'un an
-    par tranche de trois ans que par la note du Conseil d'orientation des retraites : les
-    lire.
+    l'agent actif d'avant 2008, n'est connue que par sa citation, et la circulaire N. 68-61 du
+    15 juillet 1968, qui abaisse l'âge d'un an par tranche de trois ans, que par une note du
+    statut annoté : les lire.
   lectures:
   - type: legifrance
     reference: >-
@@ -514,7 +543,17 @@ sources:
       document n° 12 de la même séance
     url: https://cor-retraites.fr/sites/default/files/2019-06/doc-1090.pdf
     date: 2026-12-26
+  - type: autre
+    reference: >-
+      Statut national du personnel des IEG annoté par les CMCAS, mise à jour du 9 juin 2007,
+      annexe 3, article 3, note 56
+    url: https://portail-qualif.cmcas.com/wp-content/blogs.dir/51/files/StatutIEG.pdf
+    date: 2026-12-27
 historique:
+- >-
+  2026-12-27 — la mère ouvre son droit plus tôt (`depart_anticipe_parents_ieg`), et qui l'a
+  ouvert avant 2025 garde les règles d'avant (`garde_les_droits_ouverts`) ; l'abaissement d'un an
+  par trois années de services actifs date de juillet 1968 (`circulaire_de_1968`), et non de 1946.
 - >-
   2026-12-27 — avant juillet 2008, le droit demande quinze ans de services (article 3, § 2) :
   l'agent qui a soixante ans plus tôt sans les avoir ouvre le sien le 1er juillet 2008, à 151
@@ -549,18 +588,22 @@ code:
     l'ouverture la plus précoce. Il lit les rédactions dans l'ordre, jusqu'à la première qui
     ouvre le droit pendant qu'elle est en vigueur : l'agent de bureau né en 1965 qui demande
     sa pension en 2024 apprend qu'elle s'ouvrira à soixante-deux ans et neuf mois, et non à
-    l'âge qu'écrivait la rédaction d'alors. La rédaction d'avant juillet 2008 n'ouvre rien à moins
+    l'âge qu'écrivait la rédaction d'alors. Celle qui porte `garde_les_droits_ouverts` laisse ses
+    règles d'avant à qui a réuni ses conditions plus tôt (article 45, I ter). La rédaction d'avant
+    juillet 2008 n'ouvre rien à moins
     de quinze ans de services (`services_du_droit`) : l'agent parti plus tôt et qui a déjà soixante
     ans voit son droit s'ouvrir le 1er juillet 2008, avec les 151 trimestres de la réforme.
     `age_surcote_regimes_speciaux` : la surcote des IEG ne se
     compte qu'au-delà de l'âge du 1° du I de l'article 16, celui des sédentaires, lu dans la
-    rédaction sous laquelle le droit s'ouvre : l'agent actif né en 1967, dont le droit s'ouvre en
-    2024, la commence à soixante-deux ans, et non à soixante-trois ans et trois mois.
+    rédaction sous laquelle l'agent part, ou dans celle d'avant 2025 si son droit était déjà
+    ouvert : l'agent actif né en 1967, dont le droit s'ouvre en 2024, la commence à soixante-deux
+    ans, et non à soixante-trois ans et trois mois.
   javascript: >-
-    moteur/js/droit/ieg.js : ouvertureDuDroit, ageDeLaSurcote, ouvertureSelon, situationDeLAgent,
-    emploiEtConges, auxServicesDuDroit, sertLInvalidite, apresLaMiseEnInvalidite, servicesClasses,
-    premieresAnnees, moisDeLaDureeRelevee, moisDuClassement, moisDesServicesClasses ; moteur/js/droit/coordonner.js :
-    periodesSansEmploi ; moteur/js/carriere.js : auxTrimestresDuReleve ;
+    moteur/js/droit/ieg.js : ouvertureDuDroit, ageDeLaSurcote, redactions, premierDroit, droitAUnAge,
+    situationDeLAgent, emploiEtConges, auxServicesDuDroit, sertLInvalidite, apresLaMiseEnInvalidite,
+    servicesClasses, premieresAnnees, rangDeLaDuree, rangDeLaDureeRelevee, rangDuClassement,
+    moisDesServicesClasses ; moteur/js/droit/coordonner.js : periodesSansEmploi ;
+    moteur/js/carriere.js : auxTrimestresDuReleve ;
     moteur/js/droit/ouvrir.js : ageOuvertureDesServices, moisDeLAge,
     ageSurcote ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
     trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js : FichesDatees ;
@@ -568,7 +611,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : ages_des_sedentaires, age_de_l_invalide, anticipations,
     duree_minimale_de_services, services_classes_presumes, service_national_classe,
-    services_du_droit, relevement_en_mois ; regimes/ieg.yaml : age_ouverture, age_surcote_regimes_speciaux,
+    services_du_droit, relevement_en_mois, garde_les_droits_ouverts ; regimes/ieg.yaml : age_ouverture, age_surcote_regimes_speciaux,
     surcote_par_trimestre
   tests: [tests/test_age_des_ieg_selon_les_services_actifs.py, tests/test_surcote_regimes_speciaux.py,
     tests/test_ieg.py, tests/test_oracle.py,

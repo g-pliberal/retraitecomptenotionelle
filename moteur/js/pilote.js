@@ -22,7 +22,7 @@
  * confronter les deux moteurs, est retirée.
  */
 
-import { enMois, MOIS_PAR_AN } from "./calendrier.js";
+import { DateMois, enMois, MOIS_PAR_AN } from "./calendrier.js";
 import { unitesDeLaCarriere } from "./droit/departs.js";
 import * as limiteAge from "./droit/limite_age.js";
 import { sansMinoration } from "./droit/liquidation.js";
@@ -211,11 +211,12 @@ export const DEPARTS_DE_L_ESTIMATION = Object.freeze(["legal", "taux_plein", "au
  * agent de conduite de la SNCF devenu libéral s'arrêtait à cinquante-sept ans,
  * sept ans avant que sa pension de libéral ne s'ouvre.
  *
- * `unites`, une par unité : `regimes`, ses codes, et `ages`, les siens
+ * `unites`, une par unité : `regimes`, ses codes, `ages`, les siens
  * (`agesDesRegimes`), chacun `null` quand la saisie refuse la carrière à cet
  * âge — un départ avant quarante ans, une période à l'étranger qui finit après
- * lui — : les autres restent. `premier` et `dernier` : du plus précoce de ces
- * âges au plus tardif. `null` quand il n'en reste aucun.
+ * lui — : les autres restent ; et `perdu`, un taux plein qu'elle a eu et n'a
+ * plus. `premier` et `dernier` : du plus précoce de ces âges au plus tardif.
+ * `null` quand il n'en reste aucun.
  */
 export function agesDeLEstimation(actuel, batir, depart) {
   const baties = new Map();
@@ -231,9 +232,9 @@ export function agesDeLEstimation(actuel, batir, depart) {
   // sert jusqu'à sa limite d'âge n'a pas quitté l'armée avant de partir.
   const unites = unitesDeLaCarriere(actuel, batir(depart)).map((unite) => ({
     regimes: [...unite.regimes],
-    ages: agesDesRegimes(actuel, carriere, depart, unite),
+    ...agesDesRegimes(actuel, carriere, depart, unite),
   }));
-  const ages = unites.flatMap((unite) => Object.values(unite.ages))
+  const ages = unites.flatMap((unite) => [...Object.values(unite.ages), unite.perdu])
     .filter((age) => age !== null);
   return ages.length === 0 ? null
     : { unites, premier: Math.min(...ages), dernier: Math.max(...ages) };
@@ -265,6 +266,15 @@ export function agesDeLEstimation(actuel, batir, depart) {
  * plein au navigant dont la pension était de moitié, et l'ôtait pendant huit
  * ans à l'officier.
  *
+ * LE TAUX PLEIN PEUT SE PERDRE. La mère de trois enfants des régimes spéciaux et
+ * de la fonction publique, qui part sans condition d'âge, l'avait aux règles de
+ * l'année de ses quinze ans de services jusqu'en 2011 ou en 2016, et ne l'a plus
+ * qu'à celles de l'année de ses soixante ans (IEG, annexe 3, article 45, VII ;
+ * loi n° 2010-1330, article 44, IV) ; le militaire et le marin peuvent la perdre
+ * aussi en attendant. Un départ passé ne se propose plus : quand la pension
+ * entière alors ne l'est plus au premier départ de l'année courante, la
+ * recherche reprend de lui, et l'âge d'avant est `perdu`.
+ *
  * Deux âges peuvent se confondre : la page les réunit (`departsDeLEstimation`,
  * contexte.js). Un âge est `null` quand le droit n'en oppose aucun à ces
  * régimes, ou quand la saisie le refuse (`refuse`). La pension militaire de qui
@@ -275,7 +285,7 @@ function agesDesRegimes(actuel, carriere, depart, { regimes, sortie }) {
   const ages = Object.fromEntries(DEPARTS_DE_L_ESTIMATION.map((quoi) => [quoi, null]));
   const ouverture = sansRefus((age) => ouvrir.ageOuvertureDroit(actuel, carriere(age), regimes));
   if (ouverture(depart) === null) {
-    return ages;
+    return { ages, perdu: null };
   }
   const entiere = sansRefus((age) => sansMinoration(actuel, carriere(age), regimes));
   if (sortie !== null) {
@@ -285,7 +295,7 @@ function agesDesRegimes(actuel, carriere, depart, { regimes, sortie }) {
       ages.legal = servie;
       ages.taux_plein = entiere(servie) ? servie : null;
     }
-    return ages;
+    return { ages, perdu: null };
   }
   const ouvert = descendre(pointFixe(depart, ouverture), ouverture);
   const premier = premierMois(ouvert, ouvert - 1, (age) => {
@@ -301,21 +311,36 @@ function agesDesRegimes(actuel, carriere, depart, { regimes, sortie }) {
   if (!refuse(dernier, annulation)) {
     ages.automatique = dernier;
   }
-  for (let age = premier; ages.taux_plein === null; age += TRIMESTRE) {
+  const plein = premierEntier(premier, dernier, entiere);
+  const anneeCourante = carriere(depart).ageAu(
+    new DateMois(actuel.parametres.annee_courante, 1));
+  if (plein !== null && plein < anneeCourante
+      && entiere(Math.min(anneeCourante, dernier)) === false) {
+    ages.taux_plein = premierEntier(anneeCourante, dernier, entiere);
+    return { ages, perdu: plein };
+  }
+  // Entière dès le premier départ que la saisie accepte, après une ouverture
+  // qu'elle refuse : le taux plein est passé, lui aussi.
+  if (plein !== null && (plein > premier || ages.legal !== null)) {
+    ages.taux_plein = plein;
+  }
+  return { ages, perdu: null };
+}
+
+/**
+ * Le premier âge, de `depuis` à `dernier`, où la pension est `entiere` : de
+ * trimestre en trimestre, puis au mois près. `null` quand il n'y en a pas.
+ */
+function premierEntier(depuis, dernier, entiere) {
+  for (let age = depuis; ; age += TRIMESTRE) {
     const essai = Math.min(age, dernier);
     if (entiere(essai)) {
-      // Entière dès le premier départ que la saisie accepte, après une ouverture
-      // qu'elle refuse : le taux plein est passé, lui aussi.
-      if (essai > premier || ages.legal !== null) {
-        ages.taux_plein = premierMois(essai, Math.max(premier, age - TRIMESTRE), entiere);
-      }
-      break;
+      return premierMois(essai, Math.max(depuis, age - TRIMESTRE), entiere);
     }
     if (essai === dernier) {
-      break;
+      return null;
     }
   }
-  return ages;
 }
 
 /** La décote se compte par trimestre, et l'âge s'affiche en mois. */

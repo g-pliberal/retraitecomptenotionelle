@@ -8482,20 +8482,20 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 **Reprise, au 27 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Lire
 `docs/definitions.md` avant d'ajouter fiche ou chiffre. Reste : les effectifs de
-la Caisse des dépôts et la surcote des clercs de notaire, sites rouverts le 28
+la Caisse des dépôts et la surcote des clercs de notaire, rouverts le 28
 décembre ; les artisans d'avant juin 2009 (décote, réversion) et d'avant 1973
 (appel) ; enfants et plafond à la Banque de France, plafond des clercs, carrière
-longue (première note) ; aux IEG, SNCF, RATP, départ des parents, garantie du
-régime général, chômage, agents publics au foyer (trois suivantes) ; cotisations
-de 2027 ; chômage des maîtres du privé après 1994 ; réforme calédonienne ;
-fiches à une seule année ; pensions moyennes que la DREES n'a pas ; règlements du
-port de Strasbourg et des sénateurs ; points d'un notaire d'Alsace-Moselle ; deux
-règles de la CNRACL ; les listes de la Cnav. Notes récentes :
+longue (deuxième note) ; à la SNCF et à la RATP, départ des parents (première) ;
+aux IEG aussi, garantie du régime général, chômage, agents au foyer (trois
+suivantes) ; cotisations de 2027 ; chômage des maîtres du privé après 1994 ;
+réforme calédonienne ; fiches à une seule année ; pensions moyennes que la DREES
+n'a pas ; règlements du port de Strasbourg et des sénateurs ; points d'un
+notaire d'Alsace-Moselle ; deux règles de la CNRACL ; les listes de la Cnav.
+Notes récentes : `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,
 `193/2026-12-27-la-surcote-des-parents.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
-`193/2026-12-27-la-pension-de-coordination.md`,
-`193/2026-12-27-les-enfants-des-exploitantes-et-des-cultes.md`.
+`193/2026-12-27-la-pension-de-coordination.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

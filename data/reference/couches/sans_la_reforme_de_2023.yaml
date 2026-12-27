@@ -59,6 +59,10 @@ operations:
   motif: >-
     le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
 - operation: garder
+  vise: depart_anticipe_parents_ieg
+  motif: >-
+    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; ses âges se comptent de ceux d'`age_ouverture_ieg_actifs`, gardée hors de la couche
+- operation: garder
   vise: duree_requise_carriere_longue_fonction_publique
   motif: >-
     le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions

@@ -234,13 +234,32 @@ def test_les_resultats_disent_les_services_actifs_que_le_calcul_prete(dites, ann
     # Né depuis juillet 2008, un enfant n'avance plus rien.
     ("1966", "22", "1990, 2009", False),
 ])
-def test_les_resultats_disent_au_parent_un_depart_que_le_calcul_ne_sert_pas(
+def test_les_resultats_disent_au_pere_un_depart_que_le_calcul_ne_sert_qu_a_la_mere(
         naissance, debut, naissances, annoncee):
     """« Les enfants nés de l'agent [...] antérieurement au 1er juillet 2008 » (annexe 3,
-    article 45, VI et VII)."""
-    lues = _annonces(naissance=naissance, debut=debut, liquidation="64", services_actifs_ieg="0",
-                     enfants=str(naissances.count(",") + 1), naissances=naissances)
-    assert lues == ["parent, votre droit s'ouvre peut-être plus tôt"] * annoncee
+    article 45, VI et VII), au parent qui a « interrompu ou réduit » son activité : le calcul le
+    présume de la mère seule."""
+    dites = dict(naissance=naissance, debut=debut, liquidation="64", services_actifs_ieg="0",
+                 enfants=str(naissances.count(",") + 1), naissances=naissances)
+    assert _annonces(**dites, sexe="H") == ["père, votre droit s'ouvre peut-être plus tôt"] * annoncee
+    assert _annonces(**dites, sexe="F") == []
+
+
+@pytest.mark.parametrize("debut, annoncee", [("40", True), ("52", False)])
+def test_les_resultats_le_disent_au_pere_d_un_enfant_invalide(debut, annoncee):
+    """Né en 1975, à qui a quinze ans de services, sans limite de date (article 16, I, 5°)."""
+    assert _annonces(naissance="1975", debut=debut, liquidation="64", services_actifs_ieg="0",
+                     enfants="1", naissances="2000", enfant_invalide="1", sexe="H") == [
+        "père, votre droit s'ouvre peut-être plus tôt"] * annoncee
+
+
+@pytest.mark.parametrize("naissance, annoncee", [("1948-05-15", False), ("1948-06-15", True)])
+def test_avant_juillet_2008_rien_n_avance_le_pere(naissance, annoncee):
+    """« Ce dispositif n'a été ouvert aux hommes qu'à compter de 2008 » (note de la CNIEG au Conseil
+    d'orientation des retraites, mai 2016) : partis à soixante ans, l'un en juin, l'autre en juillet."""
+    assert _annonces(naissance=naissance, liquidation="60", services_actifs_ieg="0", enfants="2",
+                     naissances="1975, 1977", sexe="H") == [
+        "père, votre droit s'ouvre peut-être plus tôt"] * annoncee
 
 
 def test_l_agent_de_bureau_apprend_quand_son_droit_s_ouvre():

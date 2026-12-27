@@ -56,6 +56,8 @@ couples:
   "cultes_retraite_complementaire / cultes_arrco_2006": {classe: a_faire, commentaire: "réforme du 2006-01-01 ; aucune version ne commence cette année-là"}
   "decompte_des_services_regimes_speciaux / banque_de_france_2007": {classe: portee, version: reglement_banque_de_france_de_2007, texte: "décret n° 2007-262, article 1er (LEGIARTI000006260745) : « à compter du 1er avril 2007 »"}
   "decote_fonction_publique / reforme_2023": {classe: a_faire, commentaire: "fiche sans version"}
+  "depart_anticipe_parents_ieg / reforme_2023": {classe: portee, version: reforme_de_2023, texte: "statut national des IEG, annexe 3, article 45, I ter (LEGIARTI000047909955) : « pour les assurés remplissant les conditions de liquidation de la pension avant le 1er janvier 2025 [...] ceux applicables avant l'entrée en vigueur du décret n° 2023-692 »"}
+  "depart_anticipe_parents_ieg / speciaux_bornes_2017": {classe: sans_version, raison: "la rédaction du 21 mars 2011 (version reforme_de_2011) écrit d'avance les bornes et le calendrier de 2017 : article 45, VI et VII, « avant le 1er janvier 2017 », « à compter du 1er janvier 2017 »"}
   "depart_anticipe_parents_trois_enfants / fillon_2003": {classe: a_faire, commentaire: "réforme du 2004-01-01 ; une version commence le 2004-12-31"}
   "depart_anticipe_parents_trois_enfants / woerth_2010": {classe: a_faire, commentaire: "réforme du 2011-07-01 ; une version commence le 2011-01-01"}
   "deputes_pension_des_anciens_deputes / deputes_2018": {classe: a_faire, commentaire: "réforme du 2018-01-01 ; aucune version ne commence cette année-là"}

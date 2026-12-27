@@ -1674,8 +1674,10 @@ exemples:
   # lisait jusqu'au 27 septembre 2026 dans la table par génération : 169. Et elle se
   # contredit sur sa décote, huit trimestres au § 5, que le § 6 reprend à quatre :
   # le témoin retient le § 5, qui les compte. Madame X (§ 7), mère de trois enfants,
-  # part par une anticipation que le modèle ne sert pas aux IEG ; le § 2 et le § 4
-  # ne donnent pas la date du départ, ou comptent la durée au jour.
+  # y doit 168 trimestres sans que la caisse regarde le droit que deux d'entre eux lui
+  # ouvraient plus tôt, contre ses circulaires n° 2024/10 et 2024-04 : le modèle lui
+  # en oppose 167 (fiche `depart_anticipe_parents_ieg`). Le § 2 ne donne pas la date du
+  # départ, et le § 4 compte la durée au jour (`tests/test_duree_des_regimes_speciaux.py`).
   - id: cnieg_decote_madame_d
     source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Décote », exemple de Madame D", verifie_le: "2026-09-27"}
     enonce: >-
@@ -1747,11 +1749,80 @@ exemples:
       actifs y ajoutent, ses 157 trimestres.
     carriere: {naissance: "1969-03-15", sexe: H, affiliation: agent_ieg, liquidation: "2031-01", debut: "1993-02", services_actifs_ieg: 8}
     attendu: {trimestres_valides: 157, trimestres_requis: 171, date_age_legal: "2030-06", taux_liquidation: 0.628125}
-  # La surcote. De la circulaire n° 2024-04, Madame H, mère de trois enfants, se voit
-  # opposer la durée d'une anticipation que le modèle ne sert pas aux IEG, et
-  # Monsieur C n'a ni date ni carrière. Le mois où s'ouvre le droit de Monsieur A, et
-  # de Madame F plus bas, ne se confronte pas : la carrière que le témoin leur
-  # prête, commencée à dix-huit et dix-neuf ans, ouvre un départ pour carrière longue.
+  # Le départ anticipé des parents. Le jour de naissance de leurs enfants est celui du
+  # témoin quand la circulaire n'en dit que l'année, ou qu'elle est d'avant juillet 2008.
+  - id: cnieg_2024_11_madame_a
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/11 du 13 mars 2024, « Départ anticipé des parents d'un ou de deux enfants », § 2, exemple de Madame A", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Madame A est née le 17 juin 1961. Elle est parent d'un enfant né avant le
+      01/07/2008 pour lequel elle réunit la condition d'interruption totale d'activité.
+      Elle a eu 59 ans le 17 juin 2020. Elle a atteint ses 15 ans de durée minimale de
+      services le 3 février 2018. Son âge d'ouverture du droit à pension est de 61 ans
+      qu'elle atteint le 17 juin 2022. Sa date d'ouverture du droit sera donc le 17 juin
+      2022 avec une liquidation de pension possible au 1er juillet 2022. » Le témoin la
+      fait entrer en mars 2003 : ses quinze ans en février 2018.
+    carriere: {naissance: "1961-06-17", sexe: F, affiliation: agent_ieg, liquidation: "2022-07", debut: "2003-03", services_actifs_ieg: 0, nombre_enfants: 1, naissances_enfants: ["1990-05-10"]}
+    attendu: {date_age_legal: "2022-06"}
+  - id: cnieg_2024_11_madame_b
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/11 du 13 mars 2024, « Départ anticipé des parents d'un ou de deux enfants », § 2, exemple de Madame B", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Madame B est née le 17 juin 1965. Elle est parent de deux enfants nés avant le
+      01/07/2008 pour chacun desquels elle réunit la condition d'interruption totale
+      d'activité. Elle a eu 57 ans le 17 juin 2022. Elle atteint ses 15 ans de durée
+      minimale de services le 15 mai 2021. Son âge d'ouverture du droit à pension est de
+      62 ans qu'elle atteint le 17 juin 2027. Sa date d'ouverture du droit sera donc le
+      17 juin 2027 avec une liquidation de pension possible au 1er juillet 2027. » Le
+      témoin la fait entrer en juin 2006 : ses quinze ans en mai 2021.
+    carriere: {naissance: "1965-06-17", sexe: F, affiliation: agent_ieg, liquidation: "2027-07", debut: "2006-06", services_actifs_ieg: 0, nombre_enfants: 2, naissances_enfants: ["1993-05-10", "1996-05-10"]}
+    attendu: {date_age_legal: "2027-06"}
+  - id: cnieg_2024_10_madame_x
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/10 du 13 mars 2024, « Départ anticipé des parents de trois enfants », § 3, exemple de la pension liquidée à compter du 1er janvier 2017", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Madame X est née le 11 juillet 1964. Elle a trois enfants nés en 1993, 1995 et
+      2008 […]. Elle atteint ses 15 ans de durée minimale de services le 21 juin 2011 et
+      n'a que des services sédentaires. […] Elle décide de partir le 1er juin 2018. Les
+      paramètres de liquidation de sa pension seront ceux en vigueur à la date de ses 60
+      ans, soit le 11 juillet 2024. A cette date, la durée d'assurance requise est fixée à
+      169 trimestres et le taux de décote est de 1,250 %. Son âge d'annulation de la décote
+      est fixé à 66 ans et 2 mois ». Le témoin la fait entrer en juillet 1996 : ses quinze
+      ans en juin 2011. Trop loin de cet âge et de cette durée, elle doit le plafond de
+      l'article 10, I, 169 − 150 = 19 trimestres. Taux : 75 % × (1 − 19 × 1,25 %).
+    carriere: {naissance: "1964-07-11", sexe: F, affiliation: agent_ieg, liquidation: "2018-06", debut: "1996-07", services_actifs_ieg: 0, nombre_enfants: 3, naissances_enfants: ["1993-05-10", "1995-05-10", "2008-05-10"]}
+    attendu: {trimestres_requis: 169, taux_liquidation: 0.571875}
+  - id: cnieg_2024_10_madame_y
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/10 du 13 mars 2024, « Départ anticipé des parents de trois enfants », § 3, exemple de Madame Y", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Madame Y est née le 11 juin 1958. Elle a trois enfants (deux enfants nés le 15
+      octobre 1980 et le 12 janvier 1985 et un enfant adopté plénier le 3 août 2008) […].
+      Elle atteint ses 15 ans de durée minimale de services le 21 juin 2011. Elle n'a que
+      des services sédentaires. […] Elle décide de liquider sa pension le 1er juin 2022 » :
+      « L'âge d'ouverture du droit à pension au titre de parent de deux enfants est maintenu
+      à 57 ans, que Madame Y a atteint le 11 juin 2015. A cette date, la durée d'assurance
+      requise est de 162 trimestres et le taux de décote est de 0,625 %. Son âge
+      d'annulation de la décote est fixé à 59 ans et 6 mois », qu'elle a passé : aucune
+      décote. Le témoin la fait entrer en juillet 1996, et porte la naissance du troisième
+      enfant à la date de son adoption.
+    carriere: {naissance: "1958-06-11", sexe: F, affiliation: agent_ieg, liquidation: "2022-06", debut: "1996-07", services_actifs_ieg: 0, nombre_enfants: 3, naissances_enfants: ["1980-10-15", "1985-01-12", "2008-08-03"]}
+    attendu: {trimestres_requis: 162, taux_liquidation: 0.75}
+  - id: cnieg_2024_04_surcote_madame_h
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024-04, « La surcote », § 3, exemple de Madame H", verifie_le: "2026-12-27"}
+    enonce: >-
+      « Madame H, née le 10/03/1958 (carrière en services sédentaires), est mère de
+      famille de 3 enfants nés avant 2008. Elle choisit de liquider sa pension le
+      01/06/2019 », avec 170 trimestres dont « 154 trimestres d'activité cotisée au sein
+      des IEG » et « 12 trimestres au titre de la bonification pour enfants ». Elle
+      surcote « Au-delà de l'âge légal d'ouverture du droit, soit le lendemain de ses 60
+      ans et 8 mois » et « de la durée d'assurance requise tous régimes », « 162 trimestres
+      (au 10/03/2015, date de son 57ème anniversaire pour une anticipation acquise au titre
+      de parents de 2 enfants) […] soit 2 trimestres et 20 jours arrondis à 2 trimestres ».
+      Taux : 75 % × (1 + 2 × 1,25 %). Le témoin la fait entrer en décembre 1980 : ses 154
+      trimestres aux IEG, sans les quatre d'ailleurs.
+    carriere: {naissance: "1958-03-10", sexe: F, affiliation: agent_ieg, liquidation: "2019-06", debut: "1980-12", services_actifs_ieg: 0, nombre_enfants: 3, naissances_enfants: ["1985-05-10", "1988-05-10", "1991-05-10"]}
+    attendu: {trimestres_requis: 162, taux_liquidation: 0.76875}
+  # La surcote. De la circulaire n° 2024-04, Monsieur C n'a ni date ni carrière. Le mois
+  # où s'ouvre le droit de Monsieur A, et de Madame F plus bas, ne se confronte pas : la
+  # carrière que le témoin leur prête, commencée à dix-huit et dix-neuf ans, ouvre un
+  # départ pour carrière longue.
   - id: cnieg_2024_04_surcote_monsieur_a
     source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024-04, « La surcote », § 3, exemple de Monsieur A", verifie_le: "2026-12-26"}
     enonce: >-

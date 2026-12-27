@@ -16033,6 +16033,21 @@ true
 "servi_en_partie":""
 },
 {
+"base_legale":["statut national des IEG annexe 3 articles 16 et 45","décret n° 2011-290"],
+"code":"depart_anticipe_parents_ieg",
+"creation":1946,
+"etat_modele":"integre",
+"famille":"age_et_bonifications",
+"fin":null,
+"libelle":"Départ anticipé des parents de l'électricité et du gaz",
+"ligne_cascade":null,
+"mesurable_par":"aucune",
+"quoi":"Après quinze ans de services, le parent d'un enfant né avant juillet 2008 ouvre sa pension à cinquante-neuf ans, celui de deux à cinquante-sept, plus tôt encore s'il a des services actifs ; celui de trois enfants, ou d'un enfant invalide à 80 %, à tout âge. Le décret du 18 mars 2011 éteint les départs que le nombre des enfants ouvre : l'âge remonte par paliers depuis 2017, et les trois enfants comme les quinze ans doivent être là avant.",
+"regimes":"industries électriques et gazières",
+"sans_chiffre":"servi, pas encore mesuré : un âge, pas un montant",
+"servi_en_partie":""
+},
+{
 "base_legale":["L. 24 CPCMR","L. 25 CPCMR"],
 "code":"age_jouissance_militaire",
 "creation":1831,
@@ -17911,7 +17926,7 @@ true
 "pour":"Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.",
 "rang":260,
 "regime":"ieg",
-"simulateur":"Le minimum de pension et le départ anticipé des parents n'y sont pas.",
+"simulateur":"Le minimum de pension et le départ anticipé des pères n'y sont pas.",
 "textes":[
 ["loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement","JORFTEXT000000787077"],
 ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"],
@@ -36244,9 +36259,16 @@ null
 "id":"age_ouverture_ieg_actifs",
 "versions":[
 {
-"bornes":{"liquidation.date_effet":[null,"2008-07-01"]},
+"bornes":{"liquidation.date_effet":[null,"1968-07-15"]},
 "exception_de":null,
 "id":"statut_de_1946",
+"parametres":{"ages_des_sedentaires":{"1900":60},"anticipations":[{"annees":5,"services_classes":15,"services_insalubres":10}],"duree_minimale_de_services":15,"relevement_en_mois":{},"service_national_classe":false,"services_classes_presumes":17,"services_du_droit":15},
+"texte":"LEGIARTI000006632496"
+},
+{
+"bornes":{"liquidation.date_effet":["1968-07-15","2008-07-01"]},
+"exception_de":null,
+"id":"circulaire_de_1968",
 "parametres":{
 "ages_des_sedentaires":{"1900":60},
 "anticipations":[{"annees":5,"services_classes":15,"services_insalubres":10},{"annees":4,"services_classes":12},{"annees":3,"services_classes":9},{"annees":2,"services_classes":6},{"annees":1,"services_classes":3}],
@@ -36295,6 +36317,7 @@ null
 "ages_des_sedentaires":{"1900":60,"1957":60.33,"1958":60.67,"1959":61,"1960":61.33,"1961":61.67,"1962":62,"1963":62.25,"1964":62.5,"1965":62.75,"1966":63,"1967":63.25,"1968":63.5,"1969":63.75,"1970":64},
 "anticipations":[{"annees":5,"services_classes":15,"services_insalubres":10},{"annees":4,"services_classes":12},{"annees":3,"services_classes":9},{"annees":2,"services_classes":6},{"annees":1,"services_classes":3}],
 "duree_minimale_de_services":15,
+"garde_les_droits_ouverts":true,
 "relevement_en_mois":{"2017":4,"2018":8,"2019":12,"2020":16,"2021":20,"2022":24},
 "service_national_classe":true,
 "services_classes_presumes":17
@@ -38888,6 +38911,81 @@ null
 }
 ]
 },
+"depart_anticipe_parents_ieg":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"depart_anticipe_parents_ieg",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"1981-10-27"]},"exception_de":null,"id":"texte_de_1946","parametres":{"ages":{},"annees_par_enfant":{"3":1},"beneficiaire":"mere","duree_minimale_de_services":15,"enfant_invalide_sans_age":false,"enfants_sans_age":3},"texte":"LEGIARTI000006632496"},
+{
+"bornes":{"liquidation.date_effet":["1981-10-27","2008-07-01"]},
+"exception_de":null,
+"id":"circulaire_de_1981",
+"parametres":{"ages":{"1":59,"2":57},"annees_par_enfant":{"1":1,"2":1.5,"3":1},"beneficiaire":"mere","duree_minimale_de_services":15,"enfant_invalide_sans_age":true,"enfants_sans_age":3},
+"texte":"LEGIARTI000006632496"
+},
+{
+"bornes":{"liquidation.date_effet":["2008-07-01","2011-03-21"]},
+"exception_de":null,
+"id":"reforme_de_2008",
+"parametres":{"ages":{"1":59,"2":57},"beneficiaire":"mere","duree_minimale_de_services":15,"enfant_invalide_sans_age":true,"enfants_sans_age":3,"interruption":{"au_regime":true,"mois":2,"semaines_avant_la_naissance":4},"nes_avant":"2008-07-01"},
+"texte":"LEGIARTI000019226006"
+},
+{
+"bornes":{"liquidation.date_effet":["2011-03-21","2014-06-28"]},
+"exception_de":null,
+"id":"reforme_de_2011",
+"parametres":{
+"acquis_avant":"2017-01-01",
+"ages":{"1":59,"2":57},
+"ages_par_annee":{"1":{"2017":59.5,"2018":60,"2019":60.5,"2020":61,"2021":61.5},"2":{"2017":57.83,"2018":58.67,"2019":59.5,"2020":60.33,"2021":61.17}},
+"annee_retenue":{"age":60,"pensions_depuis":"2017-01-01"},
+"beneficiaire":"mere",
+"duree_minimale_de_services":15,
+"enfant_invalide_sans_age":true,
+"enfants_sans_age":3,
+"interruption":{"au_regime":true,"mois":2,"semaines_avant_la_naissance":4},
+"nes_avant":"2008-07-01"
+},
+"texte":"LEGIARTI000023733902"
+},
+{
+"bornes":{"liquidation.date_effet":["2014-06-28","2025-01-01"]},
+"exception_de":null,
+"id":"reforme_de_2014",
+"parametres":{
+"acquis_avant":"2017-01-01",
+"ages":{"1":59,"2":57},
+"ages_par_annee":{"1":{"2017":59.5,"2018":60,"2019":60.5,"2020":61,"2021":61.5},"2":{"2017":57.83,"2018":58.67,"2019":59.5,"2020":60.33,"2021":61.17}},
+"annee_retenue":{"age":60,"pensions_depuis":"2017-01-01"},
+"beneficiaire":"mere",
+"duree_minimale_de_services":15,
+"enfant_invalide_sans_age":true,
+"enfants_sans_age":3,
+"interruption":{"mois":2,"semaines_avant_la_naissance":4},
+"nes_avant":"2008-07-01"
+},
+"texte":"LEGIARTI000029150159"
+},
+{
+"bornes":{"liquidation.date_effet":["2025-01-01",null]},
+"exception_de":null,
+"id":"reforme_de_2023",
+"parametres":{
+"acquis_avant":"2017-01-01",
+"ages":{"1":59,"2":57},
+"ages_par_annee":{"1":{"2017":59.5,"2018":60,"2019":60.5,"2020":61,"2021":61.5,"2022":62},"2":{"2017":57.83,"2018":58.67,"2019":59.5,"2020":60.33,"2021":61.17,"2022":62,"2023":62.83}},
+"annee_retenue":{"age":60,"pensions_depuis":"2017-01-01"},
+"beneficiaire":"mere",
+"duree_minimale_de_services":15,
+"enfant_invalide_sans_age":true,
+"enfants_sans_age":3,
+"interruption":{"mois":2,"semaines_avant_la_naissance":4},
+"nes_avant":"2008-07-01"
+},
+"texte":"LEGIARTI000047909955"
+}
+]
+},
 "depart_anticipe_parents_trois_enfants":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"depart_anticipe_parents_trois_enfants",
@@ -38983,7 +39081,7 @@ null
 "pourcentage_maximum":0.75,
 "table_des_sedentaires":{"1959.5":167,"1961":168,"1963":169,"1964":170,"1966":171,"1968":172},
 "table_par_anticipation":{"0":"ieg_sedentaire","1":"ieg_actif_5","2":"ieg_actif_8","3":"ieg_actif_11","4":"ieg_actif_14","5":"ieg_actif_17"},
-"tables_par_services_actifs":{"5":{"1964":170,"1967":171,"1969":172},"8":{"1965":170,"1968":171,"1970":172},"11":{"1966":170,"1969":171,"1971":172},"14":{"1967":170,"1970":171,"1972":172},"17":{"1968":170,"1971":171,"1973":172}}
+"tables_par_services_actifs":{"11":{"1966":170,"1969":171,"1971":172},"14":{"1967":170,"1970":171,"1972":172},"17":{"1968":170,"1971":171,"1973":172},"5":{"1964":170,"1967":171,"1969":172},"8":{"1965":170,"1968":171,"1970":172}}
 },
 "texte":"LEGIARTI000047909955"
 }

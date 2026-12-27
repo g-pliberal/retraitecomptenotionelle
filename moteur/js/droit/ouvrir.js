@@ -2024,7 +2024,7 @@ export function ouvertureParServices(moteur, periode, carriere) {
  * de droit commun, sauf le régime dont le décret écrit sa table
  * (`age_surcote_table` : l'Opéra, de soixante à soixante-deux ans, et non
  * les quarante ans du ballet), la SNCF et la RATP, qui ont leur calendrier, les
- * IEG, qui le lisent quand le droit s'ouvre (`ieg.ageDeLaSurcote`), et
+ * IEG, qui gardent celui d'avant 2025 au droit déjà ouvert (`ieg.ageDeLaSurcote`), et
  * l'emploi classé de la fonction publique. Pour lui, le D du XXIV de
  * l'article 10 de la loi du 14 avril 2023 (et le II, D, de l'article 13 du
  * décret n° 2023-435) donne l'âge anticipé majoré de cinq années aux actifs
@@ -2041,7 +2041,7 @@ export function ageSurcote(moteur, periode, carriere) {
  * L'âge de la surcote que son règlement garde à l'assuré « remplissant les conditions de
  * liquidation de la pension avant » un jour, l'âge et les services de son départ (RATP, décret
  * n° 2008-637, article 51-1, IX ; Banque de France, article 69, VI) ; `Infinity` aux autres. Les
- * IEG lisent le leur dans la rédaction où le droit s'ouvre (`ieg.ageDeLaSurcote`).
+ * IEG ont leur propre lecture (`ieg.ageDeLaSurcote`).
  */
 function ageSurcoteDuDroitOuvertAvant(moteur, periode, carriere) {
   const garde = periode.age_surcote_droit_ouvert_avant ?? null;
@@ -2986,9 +2986,36 @@ function moisDeLAge(moteur, periode, carriere, age) {
     ? electricien.mois : carriere.moisDeLAnniversaire(age);
 }
 
+/**
+ * Le droit que ses enfants ouvrent à l'agente des IEG sans condition d'âge, si c'est lui qui ouvre sa
+ * pension ; `null` sinon.
+ */
+function electricienneSansAge(moteur, periode, carriere) {
+  const droit = ieg.ouvertureDuDroit(moteur, periode, carriere);
+  return droit !== null && droit.sansAge
+    && Math.abs(ageOuverture(moteur, periode, carriere) - droit.age) < 1e-9 ? droit : null;
+}
+
+/**
+ * Le mois où le droit s'ouvre, dont se lisent la durée requise et la décote, au plus tard celui du
+ * départ ; à la mère de trois enfants, celui que son règlement retient, même après son départ.
+ */
 export function moisOuvertureDesDroits(moteur, periode, carriere) {
+  const parent = electricienneSansAge(moteur, periode, carriere);
+  if (parent !== null) {
+    return parent.lecture.mois.rang;
+  }
   const age = ageOuverture(moteur, periode, carriere);
   return Math.min(moisDeLAge(moteur, periode, carriere, age).rang, rangDuDepart(carriere));
+}
+
+/**
+ * L'âge d'où partent les trimestres qui bornent la décote par la durée : celui où le droit s'ouvre,
+ * ou celui que l'agente aurait si ses enfants ne la dispensaient pas de toute condition d'âge.
+ */
+export function ageMinimum(moteur, periode, carriere) {
+  return electricienneSansAge(moteur, periode, carriere)?.lecture.age
+    ?? ageOuverture(moteur, periode, carriere);
 }
 
 /** Durée requise propre au régime : [trimestres, retranchés, fiabilité] ou null. */

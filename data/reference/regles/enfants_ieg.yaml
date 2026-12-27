@@ -183,11 +183,20 @@ approximations:
 - version: [texte_de_1946, circulaire_de_1981, bonification_2008, bonification_2011]
   ecart: >-
     la bonification va à la mère, dont l'interruption d'activité est présumée par son
-    congé de maternité ; le père qui a pris deux mois de congé n'en reçoit pas. La
-    bonification avance aussi l'âge d'ouverture des parents d'un ou deux enfants (la
-    « bonification d'âge » : cinquante-sept ans au lieu de soixante pour deux enfants,
-    génération 1956, CNIEG au COR, 25 mai 2016), que le modèle ne porte pas
+    congé de maternité ; le père qui a pris deux mois de congé n'en reçoit pas. L'âge où
+    s'ouvre le droit des parents (la « bonification d'âge ») est la fiche
+    `depart_anticipe_parents_ieg`
   effet: non mesuré
+- version: [bonification_2008, bonification_2011]
+  ecart: >-
+    jusqu'au 27 juin 2014, l'interruption devait être celle « des services effectués dans les
+    industries électriques et gazières » (article 13, II), sauf de qui « n'exerçai[t] pas
+    d'activité professionnelle au moment de la naissance » (III) : l'enfant né quand sa mère
+    travaillait ailleurs ne donnait pas la bonification. Le modèle la lui donne, alors qu'il
+    écarte cet enfant du départ anticipé (`depart_anticipe_parents_ieg`)
+  effet: >-
+    non mesuré ; les pensions prises de juillet 2008 à juin 2014 par des mères entrées au
+    régime après leurs enfants
 - version: [bonification_2008, bonification_2011, majoration_article_14, circulaire_de_1981, texte_de_1946]
   ecart: >-
     la fratrie est faite des enfants nés avant la date d'effet de la pension, et le rang

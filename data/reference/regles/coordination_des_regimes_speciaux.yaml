@@ -285,9 +285,7 @@ approximations:
   ecart: >-
     le congé parental n'entre pas dans la durée exigée, quand la SNCF en compte une année par
     enfant né avant juillet 2008 et trois ensuite (article 7, V), et la RATP pour les naissances
-    depuis juillet 2008 (article 19) ; ni l'année par enfant que les industries électriques et
-    gazières ajoutaient aux quinze ans de la mère de trois enfants (annexe 3, article 3, rédaction
-    de 1946)
+    depuis juillet 2008 (article 19)
   effet: non mesuré
 - version: [lettre_de_1987]
   ecart: >-
@@ -371,7 +369,8 @@ code:
     l'agent (`droitAPension`, sur la durée de `legislation/services_ouvrant_pension.csv`) : ses
     années, au trimestre quand un relevé les compte, les congés qui touchent son emploi
     (`anneesEnPoste`), dont le dernier retarde son départ, et, aux IEG, l'invalidité servie ;
-    aucune durée n'est exigée du réformé (`reforme`). Sans
+    à la mère qui part des IEG avant juillet 2008, il en retranche les années que ses enfants
+    valent (`depart_anticipe_parents_ieg`) ; aucune n'est exigée du réformé (`reforme`). Sans
     pension, chacune de ses années va aux régimes du statut `sous` (`retabli_sous`), à son propre
     salaire ou au dernier, et garde le régime qui en doit la part (`coordonne_par`) ; l'année d'un
     chômage ou d'un congé y va sans salaire, le régime général la comptant à sa façon.
@@ -386,7 +385,8 @@ code:
     moteur/js/droit/coordonner.js : FICHE_DE_LA_COORDINATION, coordinationDesRegimesSpeciaux,
     retablir, droitAPension, anneesEnPoste, regimesDe ; moteur/js/carriere.js :
     auxTrimestresDuReleve ;
-    moteur/js/droit/ieg.js : invaliditeServie ; moteur/js/droit/compter.js : Durees ;
+    moteur/js/droit/ieg.js : invaliditeServie, anneesDesEnfantsNesAvant ;
+    moteur/js/droit/compter.js : Durees ;
     moteur/js/droit/liquider.js : pensionDeCoordination ; moteur/js/droit/completer.js :
     completer ; moteur/js/droit/departs.js : departsEtDemandes ; moteur/js/pages.js :
     sansPensionDeSonRegime

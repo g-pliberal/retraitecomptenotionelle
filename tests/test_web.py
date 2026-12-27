@@ -4720,7 +4720,11 @@ BUDGETS_DEPLIES: dict[str, int] = {
     # chemins de fer secondaires entre à l'inventaire, sa ligne dans les deux
     # tableaux et son nom dans la phrase des lignes pas encore mesurées
     # (7 826 mots).
-    "/avantages": 7830,
+    # Puis à 7 930 le 27 décembre 2026 (action 193) : le départ anticipé des
+    # parents aux industries électriques et gazières entre à l'inventaire, sa
+    # ligne dans les deux tableaux et son nom dans la phrase des lignes pas
+    # encore mesurées (7 927 mots).
+    "/avantages": 7930,
     # Méthode et sources tout déplié, hors ses deux bases : 5 944 mots le
     # 24 octobre 2026 (action 173, étape 10). Ses dépliants redisaient trois
     # fois que le choix des maturités ne change rien sous les taux à terme,

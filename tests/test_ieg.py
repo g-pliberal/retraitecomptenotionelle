@@ -100,7 +100,7 @@ def test_l_age_des_sedentaires_est_celui_de_la_surcote(tables):
         for annee in _annees_entieres(*version["bornes"]["liquidation.date_effet"]):
             periode = _periode(annee)
             assert (periode["surcote_par_trimestre"] is None) == (
-                version["id"] == "statut_de_1946"), (version["id"], annee)
+                version["id"] in ("statut_de_1946", "circulaire_de_1968")), (version["id"], annee)
             for generation in range(max(annee - 75, 1900), annee - 50):
                 attendu, modele = _escalier(ages, generation), surcote.age(generation)[0]
                 if _atteint(annee, generation, attendu, modele):

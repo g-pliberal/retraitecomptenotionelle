@@ -163,8 +163,10 @@ versions:
     le 21 novembre 2026, les exemples publiés que tests/temoins/exemples_officiels.yaml
     porte pour ces régimes (circulaire CNIEG 2024/15, pages « La décote » de la CNIEG et
     de la CRPCEN, brochures d'info-retraite des clercs de notaires) : tous donnent la
-    durée en trimestres entiers, aucun une fraction de trimestre ni son arrondi ; les
-    pages publiques de la CPRPSNCF et de la CRP RATP n'en donnent pas
+    durée en trimestres entiers ; les pages publiques de la CPRPSNCF et de la CRP RATP
+    n'en donnent pas. Le 27 décembre 2026, Monsieur W de la même circulaire (§ 4), dont la
+    durée se compte au jour, ce que le témoin ne sait pas dire : le test de la fiche le
+    refait à deux mois pour ses quarante-six jours
 textes_sans_effet:
 - id: LEGIARTI000047909408
   article: décret n° 2007-262, article 1er
@@ -187,8 +189,10 @@ approximations:
   ecart: >-
     La durée d'assurance de la décote « totalise la durée des services » sans écrire
     d'arrondi : le modèle la lit au jour, comme celle de la fonction publique (L. 14,
-    I). Si la caisse l'arrondissait aux quarante-cinq jours, comme les services
-    liquidables, les trimestres manquants changeraient d'au plus un.
+    I), et comme la CNIEG, « sur la base d'un trimestre pour 90 jours » (circulaire
+    n° 2024/15, § 4, Monsieur W). Si une autre caisse l'arrondissait aux quarante-cinq
+    jours, comme les services liquidables, les trimestres manquants changeraient d'au
+    plus un.
   effet: >-
     au plus un trimestre de décote ; les deux lectures donnent le même nombre dans
     les exemples du test ; non mesuré ailleurs
@@ -213,8 +217,8 @@ sources:
     Lire les règlements d'avant 2008 de la SNCF et de la RATP, absents de l'index LEGI,
     et la pratique des caisses sur l'arrondi des annuités d'avant la réforme.
   - >-
-    Chercher si une caisse (CPRP SNCF, CRP RATP, CNIEG) arrondit la durée d'assurance
-    de la décote aux quarante-cinq jours, ou la lit au jour.
+    Chercher si la CPRP SNCF ou la CRP RATP arrondit la durée d'assurance de la décote
+    aux quarante-cinq jours, ou la lit au jour, comme la CNIEG.
   lectures:
   - type: legifrance
     reference: >-

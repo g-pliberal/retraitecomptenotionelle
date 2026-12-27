@@ -17,7 +17,9 @@ etape: ouvrir_le_droit
 face: droit
 etat: approchee
 lit:
-- le mois où l'agent réunit les conditions d'ouverture du droit (`age_ouverture_ieg_actifs`)
+- >-
+  le mois où l'agent réunit les conditions d'ouverture du droit (`age_ouverture_ieg_actifs`), ou
+  celui que son règlement retient pour la mère de trois enfants (`depart_anticipe_parents_ieg`)
 - >-
   les années dont ses services actifs, insalubres et militaires abaissent son âge, déclarées
   ou présumées (`age_ouverture_ieg_actifs`)
@@ -189,6 +191,8 @@ versions:
   - cnieg_decote_madame_d
   - cnieg_surcote_monsieur_e
   - cnieg_2024_04_surcote_monsieur_a
+  - cnieg_2024_10_madame_y
+  - cnieg_2024_04_surcote_madame_h
 - id: table_de_2014
   statut: lue
   textes:
@@ -245,6 +249,7 @@ versions:
   - cnieg_decote_monsieur_e
   - cnieg_2024_04_surcote_madame_b
   - cnieg_surcote_madame_f
+  - cnieg_2024_10_madame_x
 - id: tables_de_2023
   statut: lue
   textes:
@@ -295,11 +300,11 @@ versions:
 approximations:
 - version: [calendrier_de_2008, table_de_2014, tables_de_2023]
   ecart: >-
-    le parent que le statut laisse partir plus tôt doit la durée du mois où il a réuni ces
-    conditions-là : 162 trimestres à Madame H, née en mars 1958, mère de trois enfants, qui
-    les réunit en mars 2015 (CNIEG, circulaire n° 2024-04, § 3) ; le modèle, qui ne sert pas
-    ces départs, lui en demande 165, la durée de ses soixante ans
-  effet: une durée trop longue, et une surcote trop courte, à ces parents ; non mesuré
+    l'agent que le statut laisse partir plus tôt doit la durée du mois où il a réuni ces
+    conditions-là ; le modèle, qui ne sert le départ des parents qu'à la mère
+    (`depart_anticipe_parents_ieg`) et ignore celui du conjoint d'un retraité (article 45, IV),
+    demande au père et à ce conjoint la durée de l'âge que leurs services ouvrent
+  effet: une durée trop longue, et une surcote trop courte, à ces agents ; non mesuré
 presomptions:
   services_actifs_des_ieg: >-
     les services actifs de l'agent qui n'en dit rien, dix-sept ans, ou tous ses services s'il

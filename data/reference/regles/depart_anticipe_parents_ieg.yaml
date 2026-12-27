@@ -1,0 +1,498 @@
+schema_version: 1
+id: depart_anticipe_parents_ieg
+intitule: >-
+  L'agente des industries électriques et gazières qui a quinze ans de services ouvre son
+  droit à pension plus tôt si elle est mère : à cinquante-neuf ans avec un enfant, à
+  cinquante-sept ans avec deux, nés avant le 1er juillet 2008, et sans condition d'âge avec
+  trois, ou avec un enfant invalide à 80 %. Le décret du 18 mars 2011 éteint les trois
+  premiers départs : l'âge remonte par paliers depuis 2017, de six mois par an pour un
+  enfant et de dix pour deux, jusqu'à celui des autres agents, et les trois enfants comme les
+  quinze ans doivent être là avant le 1er janvier 2017. Un ou deux enfants se cumulent avec
+  l'abaissement des services actifs. Partie depuis 2017, la mère de trois enfants prend la durée
+  requise et la décote de l'année de ses soixante ans, sauf si un autre droit s'est ouvert plus
+  tôt pour elle.
+domaine: depart_anticipe
+regimes: [ieg]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- le sexe de l'assurée, qui présume l'interruption d'activité pour chaque enfant
+- la naissance de chaque enfant, déclarée ou présumée, et l'invalidité déclarée d'un enfant
+- l'emploi qu'elle avait ailleurs à chaque naissance, de juillet 2008 à juin 2014
+- >-
+  les mois de ses services au régime, congés compris, où se cherche celui qui lui donne ses
+  quinze ans, et le dernier, après lequel une naissance ne compte plus
+- >-
+  l'âge que ses services actifs, insalubres et militaires lui ouvrent (`age_ouverture_ieg_actifs`)
+- la rédaction de l'annexe 3 en vigueur quand ses conditions sont réunies
+- >-
+  la date d'effet de sa pension, avant ou depuis 2017, pour la mère de trois enfants
+ecrit:
+- >-
+  l'âge d'ouverture du droit à pension, le mois où ses conditions sont réunies et les années
+  d'abaissement des services qui s'y ajoutent, d'où partent la durée requise
+  (`duree_requise_ieg`) et l'âge de référence de la décote (`age_reference_decote_ieg`)
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1), les bornes de l'âge des
+# services depuis 2008, plus celles de 1981 et de 2014. Le moteur (droit/ieg.js) lit :
+# `beneficiaire`, `mere` seule connue ; `duree_minimale_de_services`, en années, et
+# `annees_par_enfant`, celles que chaque enfant y ajoute avant juillet 2008, selon leur nombre ;
+# `interruption`, les `mois` que la mère doit avoir interrompus pour chaque enfant, comptés au plus
+# tôt depuis tant de `semaines_avant_la_naissance`, et, avec `au_regime`, sur ses services au régime ;
+# `ages`, l'âge de l'agente sans service classé selon ses enfants, un ou deux au plus ;
+# `nes_avant`, la date avant laquelle ils sont nés ;
+# `enfants_sans_age`, le nombre qui dispense de toute condition d'âge ; `enfant_invalide_sans_age`,
+# si un enfant invalide en dispense aussi ; `acquis_avant`, la date avant laquelle les conditions
+# de ces départs doivent être réunies, l'enfant invalide mis à part ; `ages_par_annee`, l'âge selon
+# l'année où elles le sont ensuite, soixante ans et quatre mois s'écrivant 60.33 ; `annee_retenue`,
+# l'âge dont l'année donne sa durée et sa décote à la mère de trois enfants dont la pension part
+# depuis `pensions_depuis`.
+versions:
+- id: texte_de_1946
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 et 2, rédaction de 1946", en_vigueur: 1946-06-01, citation: "sauf pour l'agent mère de famille répondant aux conditions précisées au paragraphe 1, 2ème alinéa du présent article, qui la perçoit immédiatement"}
+  nee_de: LEGIARTI000006632496
+  bornes:
+    liquidation.date_effet: [null, 1981-10-27]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      annees_par_enfant: {3: 1}
+      ages: {}
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: false
+    droit: >-
+      « La jouissance de la pension proportionnelle est différée jusqu'à l'âge requis pour la
+      pension d'ancienneté, sauf pour l'agent mère de famille répondant aux conditions
+      précisées au paragraphe 1, 2ème alinéa du présent article, qui la perçoit
+      immédiatement » (article 3, § 2)
+    conditions: >-
+      ce 2ème alinéa vise « Les agents mères de famille ayant eu trois enfants », et leur donne
+      « une bonification d'âge et de service d'une année par enfant » : partie sans condition
+      d'âge, la mère n'a que faire de la première ; la seconde, que la fiche `enfants_ieg` met
+      dans sa pension, compte aussi dans les quinze ans que la pension proportionnelle demande :
+      « L'agent mère de famille bénéficie des bonifications de service définies à l'alinéa
+      précédent » (§ 2), donc douze ans de services avec trois enfants
+    beneficiaire: la mère de trois enfants
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les pages de la CNIEG, dans ses circulaires de 2024 et 2025, dans le
+    statut annoté des CMCAS (2007) et dans les documents du Conseil d'orientation des retraites de
+    2007, 2009 et 2016 : tous les exemples partent après 2008
+- id: circulaire_de_1981
+  statut: supposee
+  hypothese: >-
+    la caisse appliquait l'annexe de 1946 comme le Conseil d'orientation des retraites le
+    décrit à la veille de la réforme de 2008 : « Réduction de la condition d'âge : d'un an par
+    enfant (3 ans pour 2 enfants aux IEG) » et « Sans condition d'âge : si au moins 3 enfants
+    ou au moins 1 enfant invalide » (28 mars 2007, document n° 2) ; on prête à la réduction, et au
+    départ du parent d'un enfant invalide, la date de la circulaire PERS N. 81-35 du 27 octobre
+    1981, non publiée et non lue, que la note 57 du statut annoté cite pour les « trois ans pour
+    deux enfants » (CMCAS, mise à jour du 9 juin 2007), comme la fiche `enfants_ieg` ; et les années
+    d'un ou de deux enfants comptent dans les quinze ans de services comme celles de trois (article
+    3, § 2), quoique la CNIEG écrive, des départs d'avant juillet 2008, que « les agents n'ayant pas 15
+    ans n'étaient jamais retraités de la CNIEG » (note de mai 2016)
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 et 2, rédaction de 1946, que la circulaire interprète", en_vigueur: 1946-06-01, citation: "sauf pour l'agent mère de famille répondant aux conditions précisées au paragraphe 1, 2ème alinéa du présent article, qui la perçoit immédiatement"}
+  bornes:
+    liquidation.date_effet: [1981-10-27, 2008-07-01]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      annees_par_enfant: {1: 1, 2: 1.5, 3: 1}
+      ages: {1: 59, 2: 57}
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+    droit: >-
+      un an de moins que l'âge des services sédentaires ou actifs pour un enfant, trois pour
+      deux, et aucune condition d'âge pour trois enfants ou un enfant invalide
+    conditions: >-
+      quinze ans de services, bonification des enfants comprise, « d'une année pour chaque enfant
+      né avant la cessation d'activité », et de « trois ans pour deux enfants » (note 57 du statut
+      annoté)
+    beneficiaire: >-
+      la mère : « ce dispositif n'a été ouvert aux hommes qu'à compter de 2008 mais avec une
+      condition d'interruption ou de réduction d'activité (condition rarement remplie par les
+      hommes) » (CNIEG, note au Conseil d'orientation des retraites, mai 2016)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les pages de la CNIEG, dans ses circulaires de 2024 et 2025, dans le
+    statut annoté des CMCAS (2007) et dans les documents du Conseil d'orientation des retraites de
+    2007, 2009 et 2016 : tous les exemples partent après 2008
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019226006, article: "statut national, annexe 3, article 16, I, 3° à 5°, rédaction du décret n° 2008-627", en_vigueur: 2008-06-30, publie_le: 2008-06-29, citation: "Sans condition d'âge, si l'agent a trois enfants"}
+  - {id: LEGIARTI000020085612, article: "même annexe, article 16, I, 3° à 5°", en_vigueur: 2009-01-01, citation: "Sans condition d'âge, si l'agent a trois enfants"}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2011-03-21]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      interruption: {semaines_avant_la_naissance: 4, mois: 2, au_regime: true}
+      ages: {1: 59, 2: 57}
+      nes_avant: "2008-07-01"
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+    droit: >-
+      « 3° Lorsque l'agent a atteint : a) Soit au moins l'âge de cinquante-sept ans s'il a deux
+      enfants nés de lui ou adoptés pléniers avant la cessation d'activité dans les industries
+      électriques et gazières et antérieurement au 1er juillet 2008 ; b) Soit au moins l'âge de
+      cinquante-neuf ans s'il a un enfant » ; « 4° Sans condition d'âge, si l'agent a trois
+      enfants » ; « 5° Sans condition d'âge, si l'agent a un enfant vivant âgé au minimum d'un an
+      né de lui, adopté ou recueilli avant la cessation d'activité dans les industries
+      électriques et gazières, atteint d'une incapacité égale ou supérieure à 80 % » (article
+      16, I)
+    conditions: >-
+      « à condition d'avoir, pour chaque enfant, interrompu totalement son activité dans les
+      conditions fixées à l'article 13 » et de « justifier d'une durée minimale de services de
+      quinze ans telle que définie à l'article 1er ». L'interruption dure deux mois, au plus tôt
+      depuis « le premier jour de la quatrième semaine précédant la naissance », et le droit que le
+      troisième enfant achève s'ouvre « le dernier jour des deux mois d'interruption » (CNIEG,
+      circulaire n° 2024/08, § 6). C'est celle « des services effectués dans les industries
+      électriques et gazières », condition qui « n'est pas exigée […] pour ceux qui n'exerçaient pas
+      d'activité professionnelle au moment de la naissance » (article 13, II et III) : l'enfant né
+      quand sa mère travaillait ailleurs ne compte pas. Les trois enfants du 4° peuvent être nés
+      depuis le 1er juillet 2008 ; les services actifs se cumulent avec un ou deux enfants, « Seules
+      les dispositions des paragraphes 2° et 3°, d'une part […] sont susceptibles d'être cumulées »
+      (article 16, I)
+    beneficiaire: >-
+      l'agent qui a interrompu son activité pour chaque enfant ; le modèle le présume de la mère
+      seule
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans les circulaires de la CNIEG n° 2024/10, 2024/11 et 2024/15 et dans la
+    note de mai 2016 au Conseil d'orientation des retraites : les agents pris en exemple y partent
+    après mars 2011
+- id: reforme_de_2011
+  statut: lue
+  textes:
+  - {id: LEGIARTI000023733902, article: "statut national, annexe 3, articles 16, I, 5°, et 45, VI et VII, rédaction du décret n° 2011-290", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000024588157, article: "même annexe, mêmes articles", en_vigueur: 2011-09-26, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000026950690, article: "même annexe, mêmes articles", en_vigueur: 2013-04-01, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  nee_de: LEGIARTI000023733902
+  bornes:
+    liquidation.date_effet: [2011-03-21, 2014-06-28]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      interruption: {semaines_avant_la_naissance: 4, mois: 2, au_regime: true}
+      ages: {1: 59, 2: 57}
+      nes_avant: "2008-07-01"
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+      acquis_avant: "2017-01-01"
+      ages_par_annee:
+        1: {2017: 59.5, 2018: 60, 2019: 60.5, 2020: 61, 2021: 61.5}
+        2: {2017: 57.83, 2018: 58.67, 2019: 59.5, 2020: 60.33, 2021: 61.17}
+      annee_retenue: {pensions_depuis: "2017-01-01", age: 60}
+    droit: >-
+      « Par dérogation à l'article 16, l'âge d'ouverture du droit à pension des agents parents
+      de deux enfants est fixé à cinquante-sept ans […] à condition qu'ils justifient d'une durée
+      minimale de services de quinze ans […] avant le 1er janvier 2017 et qu'ils atteignent l'âge
+      de cinquante-sept ans avant cette même date. Lorsque ces conditions […] sont remplies à
+      compter du 1er janvier 2017 », il est de cinquante-sept ans et dix mois en 2017 et de dix
+      mois de plus par année ; de même cinquante-neuf ans pour un enfant, puis cinquante-neuf ans
+      et six mois en 2017 et six mois de plus par année (article 45, VI, 1° et 2°) ; « les agents
+      justifiant d'une durée minimale de services de quinze ans […] avant le 1er janvier 2017 et
+      parents à cette date de trois enfants conservent la possibilité de liquider leur pension par
+      anticipation » (VII, 1°) ; le 5° du I de l'article 16, sur l'enfant invalide, reste
+    conditions: >-
+      l'agent a « interrompu ou réduit » son activité pour chaque enfant ; les services actifs
+      « sont susceptibles d'être cumulé[s] » avec un ou deux enfants (VI, 4°) : la CNIEG retranche
+      de l'âge que donnent les services ce que le calendrier gagne sur celui des agents
+      sédentaires de sa génération (circulaire n° 2024/11, § 3) ; « A compter du 1er janvier 2017 »,
+      l'année prise en compte pour la durée et la décote du parent de trois enfants « est celle au
+      cours de laquelle ces agents atteignent » soixante ans ou l'âge de leurs services actifs, et
+      « Si cet âge est atteint après le 30 juin 2019 », la minoration est entière (VII, 2°) ;
+      quand un autre droit, ouvert au jour du départ, est plus ancien, ce sont ses règles
+      (circulaires n° 2024/10, § 3, et 2024/15, § 7). Avant 2017, « l'ensemble des conditions », les
+      deux mois d'interruption compris (circulaire n° 2024/10, § 2) ; ces deux mois restent ceux « des
+      services effectués dans les industries électriques et gazières » (article 13, II)
+    beneficiaire: >-
+      l'agent qui a interrompu ou réduit son activité pour chaque enfant ; le modèle le présume
+      de la mère seule
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans les circulaires de la CNIEG n° 2024/04, 2024/10, 2024/11 et 2024/15 et dans
+    la note de mai 2016 au Conseil d'orientation des retraites : trois mères de la circulaire n° 2024/10
+    ouvrent leur droit en juin 2011, mais l'une part « avant le 1er janvier 2017 », sans autre date, et
+    les deux autres depuis 2017
+- id: reforme_de_2014
+  statut: lue
+  textes:
+  - {id: LEGIARTI000029150159, article: "statut national, annexe 3, articles 13, II, 16, I, 5°, et 45, VI et VII, rédaction du décret n° 2014-698", en_vigueur: 2014-06-28, publie_le: 2014-06-27, citation: "à une réduction d'activité, intervenues dans le cadre"}
+  - {id: LEGIARTI000030058926, article: "même annexe, mêmes articles", en_vigueur: 2015-01-01, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000031800065, article: "même annexe, mêmes articles", en_vigueur: 2016-01-01, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000029150204, article: "même annexe, mêmes articles", en_vigueur: 2017-01-01, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000034764555, article: "même annexe, mêmes articles", en_vigueur: 2018-01-01, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000036755043, article: "même annexe, mêmes articles", en_vigueur: 2018-03-31, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000038189976, article: "même annexe, mêmes articles", en_vigueur: 2019-03-02, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000042597001, article: "même annexe, mêmes articles", en_vigueur: 2020-12-03, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000047908882, article: "même annexe, mêmes articles", en_vigueur: 2023-09-01, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  nee_de: LEGIARTI000029150159
+  bornes:
+    liquidation.date_effet: [2014-06-28, 2025-01-01]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      interruption: {semaines_avant_la_naissance: 4, mois: 2}
+      ages: {1: 59, 2: 57}
+      nes_avant: "2008-07-01"
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+      acquis_avant: "2017-01-01"
+      ages_par_annee:
+        1: {2017: 59.5, 2018: 60, 2019: 60.5, 2020: 61, 2021: 61.5}
+        2: {2017: 57.83, 2018: 58.67, 2019: 59.5, 2020: 60.33, 2021: 61.17}
+      annee_retenue: {pensions_depuis: "2017-01-01", age: 60}
+    droit: >-
+      les mêmes âges et le même calendrier ; les périodes retenues sont celles d'« une interruption » ou
+      d'« une réduction d'activité » (article 13, II), et non plus « des services effectués dans les
+      industries électriques et gazières »
+    conditions: >-
+      « Les enfants nés ou adoptés avant l'embauche dans les IEG sont pris en compte » (CNIEG,
+      circulaire n° 2024/11, § 2), que leur mère ait alors travaillé ailleurs ou non ; à celle qui
+      avait déjà l'âge et les services, le droit naît le 28 juin 2014 ; les huit rédactions suivantes,
+      jusqu'à celle du 1er septembre 2023, gardent ces règles
+    beneficiaire: >-
+      l'agent qui a interrompu ou réduit son activité pour chaque enfant ; le modèle le présume
+      de la mère seule
+  exemples:
+  - cnieg_2024_11_madame_a
+  - cnieg_2024_10_madame_x
+  - cnieg_2024_10_madame_y
+  - cnieg_2024_04_surcote_madame_h
+- id: reforme_de_2023
+  statut: lue
+  textes:
+  - {id: LEGIARTI000047909955, article: "statut national, annexe 3, articles 16, I, 5°, et 45, VI et VII, rédaction du décret n° 2023-692", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  - {id: LEGIARTI000052046924, article: "même annexe, mêmes articles", en_vigueur: 2025-08-06, citation: "parents à cette date de trois enfants conservent la possibilité de liquider leur pension par anticipation"}
+  nee_de: LEGIARTI000047909955
+  bornes:
+    liquidation.date_effet: [2025-01-01, null]
+  contenu:
+    parametres:
+      beneficiaire: mere
+      duree_minimale_de_services: 15
+      interruption: {semaines_avant_la_naissance: 4, mois: 2}
+      ages: {1: 59, 2: 57}
+      nes_avant: "2008-07-01"
+      enfants_sans_age: 3
+      enfant_invalide_sans_age: true
+      acquis_avant: "2017-01-01"
+      ages_par_annee:
+        1: {2017: 59.5, 2018: 60, 2019: 60.5, 2020: 61, 2021: 61.5, 2022: 62}
+        2: {2017: 57.83, 2018: 58.67, 2019: 59.5, 2020: 60.33, 2021: 61.17, 2022: 62, 2023: 62.83}
+      annee_retenue: {pensions_depuis: "2017-01-01", age: 60}
+    droit: >-
+      les mêmes règles, dont le calendrier se prolonge avec l'âge des agents sédentaires :
+      soixante-deux ans pour qui réunit ses conditions en 2022, avec un enfant ou deux, et
+      soixante-deux ans et dix mois en 2023 avec deux (article 45, VI, 1° et 2°)
+    conditions: >-
+      l'agent qui a trois enfants et quinze ans de services avant 2017 garde les règles d'avant
+      2025, « quelle que soit la date de leur 60ème anniversaire et la date d'effet de leur pension »
+      (CNIEG, circulaire n° 2024/15, § 7) ; le parent d'un enfant invalide dont le droit s'ouvre
+      depuis 2025 doit la durée de sa génération, l'article 9-1, qui la lisait à l'année du droit,
+      étant abrogé
+    beneficiaire: >-
+      l'agent qui a interrompu ou réduit son activité pour chaque enfant ; le modèle le présume
+      de la mère seule
+  exemples:
+  - cnieg_2024_11_madame_b
+approximations:
+- version: [reforme_de_2008, reforme_de_2011, reforme_de_2014, reforme_de_2023]
+  ecart: >-
+    l'interruption ou la réduction d'activité pour chaque enfant (article 13) est présumée de la
+    mère, que son congé de maternité suffit à lui donner ; le père, qui ne la remplit que par un
+    congé d'adoption, parental ou sans solde, ou par un temps partiel, n'a jamais ces départs
+  effet: >-
+    non mesuré ; « Les anticipations au titre des enfants ne concernent quasiment que les femmes »
+    (CNIEG, note au Conseil d'orientation des retraites, mai 2016)
+- ecart: >-
+    les enfants sont tous réputés vivants et élevés par l'agente ; les enfants adoptés, et ceux que
+    l'agent recueille et élève neuf ans, que le 4° et le 5° admettent, ne sont pas saisis
+  effet: non mesuré
+- version: [reforme_de_2008, reforme_de_2011]
+  ecart: >-
+    l'enfant né pendant que sa mère était en congé chez un autre employeur compte, comme si elle
+    n'avait pas eu d'emploi : la carrière ne dit d'elle, ce mois-là, qu'une période sans activité
+  effet: non mesuré ; les pensions prises de juillet 2008 à juin 2014
+- version: [reforme_de_2014]
+  ecart: >-
+    la mère qui avait déjà l'âge et les services, et dont un enfant est né quand elle travaillait
+    ailleurs, ouvre son droit le 28 juin 2014, jour de la réforme qui le lui donne : aucun texte lu ne
+    le dit, et la caisse pourrait le dater du jour où elle a réuni ces conditions
+  effet: >-
+    née en août 1955, deux enfants, aux IEG depuis septembre 1990 et partie en octobre 2014, elle doit
+    161 trimestres et reçoit 19 670 euros par an ; l'autre lecture, 159 trimestres et 19 918 euros
+- version: [reforme_de_2011, reforme_de_2014, reforme_de_2023]
+  ecart: >-
+    depuis 2017, la mère de trois enfants prend la durée requise et la décote de son droit le plus
+    ancien. La caisse regarde ses enfants et ses services, comme le modèle, mais aussi la carrière
+    longue, l'inaptitude, le handicap, l'incapacité permanente et le conjoint infirme ou retraité
+    (circulaire n° 2024/15, § 7), que le modèle ne regarde pas
+  effet: >-
+    dans la carrière longue essayée, 169 trimestres requis au lieu de 168, et une pension plus basse
+    de 0,6 % ; pas d'autre mesure
+- version: [circulaire_de_1981]
+  ecart: >-
+    une mère de quatre enfants ou plus dont trois ne donnent pas droit au départ, faute d'être nés
+    avant la fin de ses services, n'a que l'âge de deux enfants, le plus bas que la source chiffre
+    sans dispense d'âge
+  effet: aucun à qui a trois enfants nés avant la fin de ses services
+presomptions:
+  interruption_d_activite_par_la_mere: >-
+    la condition d'interruption, puis de réduction d'activité pour chaque enfant, depuis le 1er
+    juillet 2008
+  naissance_des_enfants: >-
+    la naissance de chaque enfant dont la date n'est pas déclarée, qui date le dernier des trois et
+    se compare à la fin des services et au 1er juillet 2008
+effet: >-
+  La mère de deux enfants nés avant juillet 2008, née en juillet 1962, employée de bureau depuis
+  juillet 1990, ouvre son droit à cinquante-neuf ans et six mois, et non à soixante-deux ans. Partie à
+  soixante-deux ans, en juillet 2024, elle touche 29 465,24 euros par an au lieu de 25 025,27 : sa
+  décote se compte de l'âge que ses enfants lui ont ouvert, et tombe de dix-huit trimestres à sept.
+  Avec un enfant, née en juillet 1961, entrée en juillet 1992 et partie en juillet 2023, 22 454,65
+  euros au lieu de 21 433,99. Avec trois, née en juillet 1960, entrée en juillet 1992 et partie en
+  juillet 2022, 27 418,19 euros des IEG au lieu de 22 010,49, avant sa majoration pour enfants : elle
+  n'a plus de décote, et doit 165 trimestres au lieu de 167. Celle qui veut partir à cinquante-huit
+  ans, née en juillet 1964 et entrée en juillet 1986, le peut, quand le modèle lui fermait son droit.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  lectures_divergentes:
+  - >-
+    La circulaire n° 2024/10 dit que les pensions des parents de trois enfants qui partent depuis
+    2025 suivent le II de l'article 45, donc les âges de la réforme de 2023, et renvoie à une
+    circulaire « 2024/14 » ; la circulaire n° 2024/15, plus récente, leur garde « des paramètres en
+    vigueur jusqu'au 31 décembre 2024 » (§ 7), comme l'article 45, I ter : le modèle suit la seconde.
+  - >-
+    L'exemple de Madame X, dans la circulaire n° 2024/15 (§ 7), lit sa durée requise et sa décote à
+    ses soixante ans moins trois ans de services actifs, sans regarder le droit que deux de ses
+    enfants lui ouvraient plus tôt, quand la circulaire n° 2024/10 (§ 3, Madame Y) et la circulaire
+    n° 2024-04 (§ 3, Madame H) le regardent : le modèle le regarde toujours. Il lui oppose 167
+    trimestres et un âge de référence de soixante ans et cinq mois, la caisse 168 et soixante-deux
+    ans et quatre mois : à salaire égal, une pension plus haute d'environ 13 %.
+  - >-
+    Depuis 2025, la durée requise dépend « du motif de départ en retraite : départ au titre des
+    services actifs et insalubres (anticipation de 1 à 5 ans) ou à un autre titre » (circulaire n°
+    2024/15, § 3.2), quand l'article 45, I bis, la donne aux agents « qui ont accompli » ces services.
+    Au parent d'un enfant invalide qui en a, et dont le droit s'ouvre depuis 2025, la première lecture
+    demande la durée des sédentaires, la seconde un ou deux trimestres de moins : le modèle suit le
+    texte.
+  a_relire:
+  - >-
+    La circulaire PERS N. 81-35 du 27 octobre 1981, que la note 57 du statut annoté cite sans la
+    reproduire : sa date d'effet, et si c'est elle qui abaisse l'âge de la mère d'un ou deux enfants
+    et dispense d'âge le parent d'un enfant invalide.
+  lectures:
+  - type: legifrance
+    reference: >-
+      annexe 3 du statut national des IEG, ses dix-sept rédactions en vigueur, de celle de 1946
+      (LEGIARTI000006632496, article 3, § 1 et 2) à celle du 6 août 2025 (LEGIARTI000052046924,
+      articles 9 à 10, 13, 16, I, 3° à 5°, et 45, I à II et V à VII), confrontées par script. Lu dans
+      l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/11 du 13 mars 2024, « Départ anticipé des parents d'un ou de deux
+      enfants » : les enfants retenus (§ 2), le tableau des âges, le cumul avec les services actifs et
+      « Ses paramètres de liquidation sont définitivement fixés à la DOD et ce quelle que soit sa date
+      de départ » (§ 3), avec Madame A, Madame B, Monsieur X et Monsieur Y
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_11_Depart_ant_un_deux_enfants.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/08 du 13 mars 2024, « Condition d'interruption totale ou de réduction
+      d'activité » : les deux mois « de date à date » et leur période de référence (§ 2), la mère sans
+      emploi à la naissance (§ 4), le jour où le droit s'ouvre (§ 6)
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire_2024_08_Condition_interruption_r%C3%A9duction_activite.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2025/02 du 4 décembre 2025, « La durée minimale de services » : les quinze
+      ans « ne tien[nen]t pas compte des bonifications éventuelles (exemples : bonifications pour
+      enfants [...]) » (§ 2)
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-circulaire-25-02dur%C3%A9e-min-serv
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/10 du 13 mars 2024, « Départ anticipé des parents de trois enfants » :
+      les conditions d'avant 2017 (§ 2) et les paramètres du départ d'avant et d'après 2017 (§ 3),
+      avec Madame X et Madame Y
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_10_Depart_ant_trois_enfants.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/15 du 30 octobre 2024, « La décote », § 3, 4 et 7 : l'âge de
+      référence du parent, « l'âge d'ouverture du droit dont bénéficierait la personne si elle ne
+      pouvait pas partir » sans condition d'âge, et le maintien des paramètres d'avant 2025
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_15_Decote.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024-04, « La surcote », § 3 : Madame H, mère de trois enfants, à 162
+      trimestres « au 10/03/2015, date de son 57ème anniversaire »
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, séance du 25 mai 2016, document n° 9.2, note de la CNIEG :
+      le tableau des âges par génération (annexe 1), l'année retenue pour le parent de trois enfants
+      depuis 2017
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3393.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, séance du 28 mars 2007, document n° 2, « Les droits
+      familiaux et conjugaux » : réduction de la condition d'âge et départ sans condition d'âge aux
+      IEG
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-758.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Statut national du personnel des IEG annoté par les CMCAS, mise à jour du 9 juin 2007, annexe 3,
+      article 3, note 57 ; extrait au dossier du projet, architecture/ieg-bonification-des-meres/
+    url: https://portail-qualif.cmcas.com/wp-content/blogs.dir/51/files/StatutIEG.pdf
+    date: 2026-12-27
+historique:
+- >-
+  2026-12-27 — écrite (action 193) : le modèle ne servait ces départs à aucun agent des IEG.
+reformes:
+- regimes_speciaux_2008
+- speciaux_bornes_2017
+- reforme_2023
+code:
+  moteur: >-
+    Le module `ieg` coupe l'ouverture du droit aux dates des deux fiches, celle des services et
+    celle-ci, et cherche dans chaque rédaction le droit le plus précoce : l'âge des sédentaires,
+    celui de chaque abaissement des services classés, et, pour la mère de quinze ans de services, les
+    mêmes âges moins ce que ses enfants lui gagnent, ou aucun âge. Le droit « sans condition d'âge »
+    a une lecture à part : la durée requise et la décote de la mère de trois enfants se lisent à
+    l'année que le règlement retient, l'âge de référence partant de l'âge qu'elle aurait sans cette
+    dispense. La page dit au père que son droit s'ouvre peut-être plus tôt.
+  javascript: >-
+    moteur/js/droit/ieg.js : ouvertureDuDroit, redactions, naissancesRetenues, joursDesNaissances,
+    moisDeLInterruption, anneesDesEnfants, anneesDesEnfantsNesAvant, rangAvecSesEnfants,
+    enfantsRetenus, droitDuParent, droitAUnAge, droitsSansAge, auxServicesDuDroit, premierDroit,
+    lectureSansAge ;
+    moteur/js/droit/ouvrir.js : electricienneSansAge, moisOuvertureDesDroits, ageMinimum ;
+    moteur/js/droit/liquider.js : borneDeLaDuree ; moteur/js/droit/coordonner.js : droitAPension ;
+    moteur/js/carriere.js : naissancesDesEnfants, enfantInvalideParmi ; moteur/js/pages.js :
+    pereDesIeg
+  parametres: >-
+    contenu.parametres de chaque version : beneficiaire, duree_minimale_de_services,
+    annees_par_enfant, interruption, ages, nes_avant, enfants_sans_age, enfant_invalide_sans_age,
+    acquis_avant, ages_par_annee, annee_retenue
+  tests: [tests/test_depart_des_parents_ieg.py, tests/test_oracle.py]

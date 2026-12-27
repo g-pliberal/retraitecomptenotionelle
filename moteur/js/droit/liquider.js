@@ -5161,7 +5161,7 @@ export function coefficientSurcoteRegimesSpeciaux(moteur, periode, carriere, tri
  * les trimestres cotisés depuis l'ouverture du droit, au mois près.
  */
 export function borneDeLaDuree(moteur, periode, carriere, cible) {
-  const ouverture = carriere.dateDeLAge(ouvrir.ageOuverture(moteur, periode, carriere));
+  const ouverture = carriere.dateDeLAge(ouvrir.ageMinimum(moteur, periode, carriere));
   const fin = carriere.dateLiquidation;
   // Les trimestres « cotisés et effectués au-delà de l'âge auquel le droit à
   // pension est ouvert », au mois, comme la durée d'assurance qui « totalise

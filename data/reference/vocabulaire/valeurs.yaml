@@ -323,15 +323,16 @@ listes:
       interruption_d_activite_par_la_mere:
         dit: la mère a interrompu ou réduit son activité pour chaque enfant, et elle seule
         valeur: remplie par la mère seule
-        appliquee_par: le paramètre beneficiaire (mere) des versions de la fiche enfants_fonction_publique, lu par MajorationsPourEnfants.par_enfant, et de la fiche depart_anticipe_parents_trois_enfants, lu par depart_parent_trois_enfants (droit/ouvrir.py, ouvrir.js)
+        appliquee_par: le paramètre beneficiaire (mere) des versions de la fiche enfants_fonction_publique, lu par MajorationsPourEnfants.par_enfant, et des fiches depart_anticipe_parents_trois_enfants, lu par departParentTroisEnfants (droit/ouvrir.js), et depart_anticipe_parents_ieg, lu par enfantsRetenus (droit/ieg.js)
         entrera_a: compter_les_durees
         raison: >-
           depuis la loi du 21 août 2003, la bonification de L. 12 b va à chaque
           parent qui a interrompu ou réduit son activité, dans les conditions
           de R. 13 ; depuis la loi du 30 décembre 2004, le départ anticipé du
           parent de trois enfants aussi, dans celles de R. 37, que le congé de
-          maternité remplit ; le formulaire ne demande ni les congés ni la
-          quotité de chacun
+          maternité remplit ; de même aux industries électriques et gazières depuis
+          juillet 2008 (annexe 3 du statut, articles 13 et 16) ; le formulaire ne
+          demande ni les congés ni la quotité de chacun
       demande_de_pension_avant_2011:
         dit: le parent de trois enfants dont la pension prend effet au plus tard le 1er juillet 2011 l'a demandée avant le 1er janvier 2011
         valeur: demandée avant le 1er janvier 2011

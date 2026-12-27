@@ -273,8 +273,8 @@ approximations:
 - version: [decret_de_1954]
   ecart: >-
     les années de services actifs de l'agent, déclarées ou présumées, sont prises pour les
-    premières de son emploi ; la bonification d'âge de la mère n'avance pas sa limite, pas
-    plus que son droit
+    premières de son emploi ; la bonification d'âge de la mère, qui avance son droit
+    (`depart_anticipe_parents_ieg`), n'avance pas sa limite
   effet: non mesuré
 - version: [recommandation_de_2007]
   ecart: >-

@@ -335,7 +335,7 @@ code:
     `age_surcote_regimes_speciaux`, que posent les périodes de la CRPCEN depuis 2008 : l'âge
     de la surcote se lit dans `legislation/age_surcote_regimes_speciaux.csv`, le calendrier
     du b et du c de l'article 84, soixante ans avant 1957, soixante-quatre ans à compter de
-    1970 ; aux IEG, dans la rédaction sous laquelle le droit s'ouvre (fiche
+    1970 ; aux IEG, dans la rédaction du départ, ou celle d'avant 2025 si le droit était ouvert (fiche
     `age_ouverture_ieg_actifs`). `age_surcote_table`, que posent les périodes de l'Opéra depuis 2008, passe avant :
     l'âge se lit dans la table qu'elle nomme de `legislation/ages_surcote_regimes.csv`,
     soixante ans avant 1957, soixante-deux à compter de 1962.

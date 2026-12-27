@@ -1046,9 +1046,9 @@ export function formulaire(saisie, contexte, comparaison = null) {
     g.champ("enfant_invalide", "Enfant invalide à 80 % ou plus",
       saisie.enfant_invalide, "facultatif : « 2:2006-04 », ou « 2 » depuis sa naissance",
       "text", { autocomplete: "off", spellcheck: "false" },
-      "La mère fonctionnaire d'un enfant de plus d'un an invalide à 80 % ou plus "
-      + "part à tout âge après quinze ans de services, et la maîtresse du privé "
-      + "touche alors l'avantage temporaire de l'État. Dites son rang dans "
+      "La mère fonctionnaire, ou agente de l'électricité et du gaz, d'un enfant de plus "
+      + "d'un an invalide à 80 % ou plus part à tout âge après quinze ans de services, et la "
+      + "maîtresse du privé touche alors l'avantage temporaire de l'État. Dites son rang dans "
       + "l'ordre des naissances, la sienne dite, et le mois où son invalidité "
       + "est reconnue, s'il ne l'est pas depuis sa naissance."),
     g.champ("interruptions", "Interruptions", saisie.interruptions,
@@ -5368,29 +5368,40 @@ function limitesDAgePassees(contexte, { carriere }) {
   return phrases.map((phrase) => `<p>${phrase}</p>\n`).join("");
 }
 
-/** Les dernières générations qu'un enfant, puis deux, font partir plus tôt (`parentDesIeg`). */
+/**
+ * Les dernières générations qu'un enfant, puis deux, font partir plus tôt, et le premier départ d'un
+ * père qui y a droit : avant lui, la règle ne valait que pour les mères (`pereDesIeg`).
+ */
 const DERNIERES_GENERATIONS_DES_PARENTS_IEG = Object.freeze([1963, 1966]);
+const PREMIER_DEPART_DES_PERES_IEG = new DateMois(2008, 7);
 
 /**
- * L'agent des industries électriques et gazières que ses enfants laissent partir plus tôt, ce que
- * le calcul ne sert pas (statut national, annexe 3, article 45) : un ou deux, nés avant juillet
- * 2008, jusqu'à la génération où l'avantage s'éteint (VI) ; trois, avec quinze ans de services
- * avant 2017 (VII).
+ * Le père des industries électriques et gazières que ses enfants laisseraient partir plus tôt s'il a
+ * « interrompu ou réduit » son activité pour chacun, ce que le calcul ne présume que de la mère
+ * (fiche `depart_anticipe_parents_ieg`) : un ou deux, nés avant juillet 2008, jusqu'à la génération
+ * où l'avantage s'éteint ; trois, avec quinze ans de services avant 2017 ; un enfant invalide, avec
+ * quinze ans de services.
  */
-function parentDesIeg(carriere) {
+function pereDesIeg(carriere) {
+  if (carriere.sexe === "F"
+      || carriere.dateLiquidation.rang < PREMIER_DEPART_DES_PERES_IEG.rang) {
+    return false;
+  }
   const nesAvant = (jour) => carriere.naissancesDesEnfants
     .filter(([, naissance]) => naissance < jour).length;
+  const quinzeAnsAvant = (fin) => carriere.lignes.filter(
+    ({ affiliation, annee }) => affiliation === STATUT_IEG && annee < fin).length >= 15;
   const enfants = Math.min(nesAvant("2008-07-01"), DERNIERES_GENERATIONS_DES_PARENTS_IEG.length);
   return (enfants > 0
       && Math.floor(carriere.generation) <= DERNIERES_GENERATIONS_DES_PARENTS_IEG[enfants - 1])
-    || (nesAvant("2017-01-01") >= 3 && carriere.lignes.filter(
-      ({ affiliation, annee }) => affiliation === STATUT_IEG && annee < 2017).length >= 15);
+    || (nesAvant("2017-01-01") >= 3 && quinzeAnsAvant(2017))
+    || (carriere.enfantInvalide !== null && quinzeAnsAvant(Infinity));
 }
 
 /**
  * Ce que le calcul suppose de l'agent des industries électriques et gazières (action 193) : les
- * services actifs qu'il lui prête quand il n'en dit rien, et le départ des parents, qu'il ne sert
- * pas. Muet sans pension de ce régime.
+ * services actifs qu'il lui prête quand il n'en dit rien, et le départ anticipé des parents, qu'il ne
+ * sert qu'à la mère. Muet sans pension de ce régime.
  */
 function hypothesesDesIeg(contexte, saisie, comparaison) {
   if (!comparaison.actuel.pensions_par_regime.some(
@@ -5406,11 +5417,12 @@ function hypothesesDesIeg(contexte, saisie, comparaison) {
       + "durée de deux mois par an. Un emploi de bureau n'en compte pas : dites 0 au "
       + "formulaire, votre départ sera plus tardif et votre pension peut être plus basse.");
   }
-  if (parentDesIeg(comparaison.carriere)) {
-    notes.push("parent, votre droit s'ouvre peut-être plus tôt.</strong> Le calcul ne connaît "
-      + "pas les départs anticipés des parents : un, deux ou trois enfants pour qui vous avez "
-      + "arrêté de travailler, et quinze ans de services, peuvent ouvrir votre pension avant "
-      + "l'âge retenu ici, et alléger votre décote. Votre caisse, la CNIEG, vous dira quand.");
+  if (pereDesIeg(comparaison.carriere)) {
+    notes.push("père, votre droit s'ouvre peut-être plus tôt.</strong> Après quinze ans de "
+      + "services, les enfants avancent le départ du parent qui a arrêté ou réduit son travail "
+      + "pour chacun d'eux ; le calcul le suppose de la mère, pas de vous. Si c'est votre cas, "
+      + "votre pension peut s'ouvrir avant l'âge retenu ici, et votre décote s'alléger : votre "
+      + "caisse, la CNIEG, vous dira quand.");
   }
   return notes.map((note) => `<div class="note"><strong>Électricité et gaz : ${note}</div>`)
     .join("");

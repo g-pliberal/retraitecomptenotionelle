@@ -438,6 +438,20 @@ def test_des_1946_l_agent_de_bureau_part_a_soixante_ans(simulateur):
         assert _ouverture(simulateur, (1940, 1), (1962, 1), actifs, depart=60.0)[0] == age
 
 
+@pytest.mark.parametrize("naissance, actifs, age, mois", [
+    # Cinquante-sept ans en 1967, sans la circulaire : son droit l'attend, sa pension le mois d'après.
+    ((1910, 1), 9, _ans(58, 7), (1968, 7)), ((1912, 1), 9, 57, (1969, 1)),
+    # Soixante ans avant elle ; et quinze ans de services actifs, l'âge de l'annexe.
+    ((1908, 1), 9, 60, (1968, 1)), ((1910, 1), 15, 55, (1965, 1)),
+])
+def test_l_abaissement_d_un_an_pour_trois_ans_actifs_date_de_1968(simulateur, naissance, actifs, age,
+                                                                 mois):
+    """« Possibilité d'anticipation d'un an par tranche de 3 années de services actifs (circulaire
+    N. 68-61 du 15 juillet 1968) » (statut annoté des CMCAS, 2007, note 56)."""
+    assert _ouverture(simulateur, naissance, (1932, 1), actifs, depart=62.0) == (
+        pytest.approx(age), DateMois(*mois))
+
+
 @pytest.mark.parametrize("sortie, ouverture, duree", [
     ((1985, 1), DateMois(2006, 3), 150),
     # Dix ans : rien avant la réforme, « une durée minimale d'affiliation d'un an » depuis (annexe
