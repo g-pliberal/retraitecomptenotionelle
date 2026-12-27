@@ -19142,7 +19142,7 @@ export const MESURES_BLOCAGES = {
   // 18 % à 2,2 points.
   solde_moyen_proposition: 0.2,
   solde_moyen_actuel: -1.1,
-  dette_2070_proposition: -9,
+  dette_2070_proposition: -10,
   dette_2070_actuel: 66,
   coefficient_minimum: 0.96,
   decennie_coefficient_minimum: 2020,
