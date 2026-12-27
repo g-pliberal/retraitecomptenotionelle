@@ -1246,11 +1246,12 @@ def test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent
     vont à « tous les ex-invalides » (n° 79/82, B, 1°). La revalorisation de
     la ligne les comprend : la cellule de la règle dit ce qu'elle retire.
     Le salarié parti en avril 1970, porté à la pension minimum : 20,96 € par
-    mois au départ, ×12,9220, dont les 6 % de décembre 1982 que le plancher ne
-    reçoit pas, 20,96 × 12,9220 × 6/106 = 15,33 €. L'ex-invalide d'avril 1969
+    mois au départ, ×11,5478 — sans les 11,9 % du 1er avril 1970, le jour même
+    de son départ —, dont les 6 % de décembre 1982 que le plancher ne
+    reçoit pas, 20,96 × 11,5478 × 6/106 = 13,70 €. L'ex-invalide d'avril 1969
     porté à la pension minimum entière, au montant de l'AVTS, son autre
     plancher — la cellule nomme le premier, comme le détail de la liquidation —,
-    de même : 19,69 × 13,8886 × 6/106 = 15,48 €. Celui que sa pension
+    de même : 19,69 × 13,3097 × 6/106 = 14,84 €. Celui que sa pension
     d'invalidité relève, que les 6 % relèvent avec elle, n'a rien de moins."""
     def chemin(requete: dict) -> str:
         corps = rendre("/simuler", requete)[1]
@@ -1264,13 +1265,13 @@ def test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent
               "1982 comprises dans sa revalorisation ne relèvent pas)")
     minimum = chemin({"naissance": "1905-03-15", "debut": "1945-03",
                       "liquidation": "1970-04", "salaire": "0.18"})
-    assert "20,96 € ×12,9220 255,54 € " + retire.format("15,33 €") in minimum
+    assert "20,96 € ×11,5478 228,36 € " + retire.format("13,70 €") in minimum
     ex_invalide = {"naissance": "1909-03-15", "debut": "1945-03", "liquidation": "1969-04",
                    "interruptions": "1960:1969:invalidite"}
     a_l_avts = chemin({**ex_invalide, "salaire": "0.12"})
-    assert "19,69 € ×13,8886 258,01 € " + retire.format("15,48 €") in a_l_avts
+    assert "19,69 € ×13,3097 247,25 € " + retire.format("14,84 €") in a_l_avts
     a_l_invalidite = chemin({**ex_invalide, "salaire": "0.3"})
-    assert "33,01 € ×13,8886 458,42 € coefficients de l'article L. 161-23-1, date après " \
+    assert "33,01 € ×13,3097 439,31 € coefficients de l'article L. 161-23-1, date après " \
         "date Retraite complémentaire des salariés non cadres" in a_l_invalidite
     assert "(moins " not in a_l_invalidite
 

@@ -1000,11 +1000,11 @@ def test_le_systeme_actuel_dit_sa_base_et_ses_complementaires(nom, champs, libel
 @pytest.mark.parametrize("nom, champs, base, libelles", [
     ("parti en avril 1970, porté à la pension minimum",
      {"naissance": "1905-03-15", "debut": "1945-03", "liquidation": "1970-04",
-      "salaire": "0.18"}, 255.54,
+      "salaire": "0.18"}, 228.36,
      ["retraite de base", "retraite complémentaire", "minimum vieillesse"]),
     ("ex-invalide d'avril 1969, porté à la pension minimum",
      {"naissance": "1909-03-15", "debut": "1945-03", "liquidation": "1969-04",
-      "salaire": "0.12", "interruptions": "1960:1969:invalidite"}, 258.01,
+      "salaire": "0.12", "interruptions": "1960:1969:invalidite"}, 247.25,
      ["retraite de base", "retraite complémentaire", "minimum vieillesse"]),
     # En brut : la ligne se compare à « Votre pension, de votre départ à
     # aujourd'hui », brute dans les deux modes.
@@ -1020,11 +1020,13 @@ def test_la_composition_du_systeme_actuel_dit_ce_que_chaque_regime_sert(nom, cha
     votre départ à aujourd'hui » écrit en 2026 pour chaque régime, avec ce que
     « faire vivre » y retire ou y ajoute. Elle menait chaque pension par son
     seul coefficient : le salarié parti en avril 1970, porté à la pension
-    minimum, touche en 2026 du régime général 20,96 € × 12,9220 − 15,33 € =
-    255,54 € par mois, le plancher que les majorations forfaitaires de 1972 à
+    minimum, touche en 2026 du régime général 20,96 € × 11,5478 − 13,70 € =
+    228,36 € par mois, le plancher que les majorations forfaitaires de 1972 à
     1982 ne relèvent pas retiré ; l'ex-invalide d'avril 1969, 19,69 € ×
-    13,8886 − 15,48 € = 258,01 € ; l'ASPA les porte l'un et l'autre à
-    1 043,59 € par mois. La pension au minimum contributif liquidée en 2022
+    13,3097 − 14,84 € = 247,25 € ; l'ASPA les porte l'un et l'autre à
+    1 043,59 € par mois. Ni l'un ni l'autre ne reçoit la hausse du 1er avril de
+    son départ (1,119 en 1970, 1,0435 en 1969), qui va aux pensions prenant
+    effet avant ce jour. La pension au minimum contributif liquidée en 2022
     reçoit la majoration de septembre 2023, que le coefficient ne mène pas.
     Les termes dépassaient le total, et la page taisait la ligne."""
     montant, ligne = _systeme_actuel(champs)
