@@ -80,7 +80,8 @@ code:
     periodeDeLiquidation ; moteur/js/contexte.js : statutFerme
   parametres: >-
     legislation/reformes.yaml : reformes ; legislation/affiliations.yaml :
-    affiliations.agent_ratp.periodes, affiliations.agent_ieg.periodes,
+    affiliations.agent_ratp.periodes, affiliations.agent_ratp_tableau_a.periodes,
+    affiliations.agent_ratp_sedentaire.periodes, affiliations.agent_ieg.periodes,
     affiliations.clerc_de_notaire.periodes, affiliations.agent_banque_de_france.periodes,
     affiliations.membre_cese.periodes ; regimes/agirc_arrco.yaml,
     regimes/asv_conventionnes.yaml, regimes/cafat_nouvelle_caledonie.yaml,

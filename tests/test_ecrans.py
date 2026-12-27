@@ -1196,6 +1196,14 @@ def _rendus(nom: str, gestes: list[dict]) -> dict:
     }
 
 
+#: L'option « agent de conduite » du deuxième métier est-elle grisée, après un tri du menu ?
+NOTER_LA_CONDUITE = """(() => {
+  const menu = document.querySelector('select[name="metier2_statut"]');
+  menu.dispatchEvent(new Event("input", { bubbles: true }));
+  window.conduite = [...window.conduite ?? [],
+    menu.querySelector('option[value="agent_sncf_conduite"]').disabled];
+})()"""
+
 COURSES = [
     _rendus("un rendu", []),
     _rendus("deux rendus", [{"geste": 'location.hash = "naissance=1981"'}]),
@@ -1226,6 +1234,18 @@ COURSES = [
         ("relevé sans date", [_releve_ratp("02/10/2023 31/12/2023 9 000 € CRP RATP"),
                               _releve_ratp("2023 9 000 € 4 trimestres CRP RATP")]))),
     {
+        # L'agent de la SNCF depuis 2012, puis le salarié du privé, qui prendraient la conduite en 2022.
+        "nom": "changement d'emploi", "depart": "simuler/#naissance=1985-01-01&debut=2012-01-01"
+            "&statut=agent_sncf&metier2_debut=2022-01-01&metier2_statut=salarie_prive_non_cadre"
+            "&metier2_salaire=1", "retenir": [],
+        "etapes": [{"jusqua": PRETE}, {"geste": NOTER_LA_CONDUITE}, {"geste": """(() => {
+          const statut = document.querySelector('select[name="statut"]');
+          statut.value = "salarie_prive_non_cadre";
+          statut.dispatchEvent(new Event("input", { bubbles: true }));
+        })()"""}, {"geste": NOTER_LA_CONDUITE}],
+        "rendre": "({ grisees: window.conduite })",
+    },
+    {
         # Un PDF déposé, dont la lecture attend son module ; puis un relevé en
         # texte, lu jusqu'au bout pendant ce temps ; puis le module du PDF.
         "nom": "deux relevés", "depart": "simuler/", "retenir": [LECTURE_PDF],
@@ -1255,6 +1275,13 @@ def _courses() -> dict:
     """Chaque course jouée, par son nom."""
     rendus = jouer_ensemble(*({"courses": [course]} for course in COURSES))
     return {course["nom"]: course for rendu in rendus for course in rendu["courses"]}
+
+
+def test_le_menu_laisse_changer_d_emploi_dans_l_entreprise():
+    """Le régime de la SNCF est fermé aux recrutés depuis 2020 : l'agent d'avant peut encore y prendre
+    la conduite des trains, le salarié du privé non."""
+    course = _courses()["changement d'emploi"]
+    assert not course["fautes"] and course["grisees"] == [False, True], course
 
 
 def test_un_moteur_qui_ne_se_charge_pas_ne_le_dit_qu_une_fois():

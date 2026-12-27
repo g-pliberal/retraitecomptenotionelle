@@ -25,7 +25,7 @@ inventaire:
   rang: 10
   gestionnaire: cprp_sncf
   couverture: modelise
-  statuts: [agent_sncf]
+  statuts: [agent_sncf, agent_sncf_conduite]
   textes:
     - {reference: "loi du 21 juillet 1909 relative aux conditions de retraite du personnel des grands réseaux de chemins de fer", id: null}
     - {reference: "code de la sécurité sociale, R. 711-1 6°", id: LEGIARTI000048031379}

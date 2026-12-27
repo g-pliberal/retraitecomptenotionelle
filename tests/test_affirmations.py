@@ -244,7 +244,7 @@ class Modele:
     @cached_property
     def deja_liquidee(self):
         """Une carrière liquidée en 2012, bien avant la bascule."""
-        return self.simuler_requete(statut="agent_sncf", naissance="1960-01-01",
+        return self.simuler_requete(statut="agent_sncf_conduite", naissance="1960-01-01",
                                     liquidation="52", debut="20")
 
     @cached_property

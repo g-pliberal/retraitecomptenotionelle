@@ -776,23 +776,6 @@ listes:
           poste n'en ont aucune dans leur emploi (CNIEG, annuaire statistique
           2025) : le formulaire la demande, et une réponse, zéro compris, prend
           la place de la présomption
-      emploi_de_conduite_ou_du_tableau_b:
-        dit: >-
-          l'agent de la SNCF conduit les trains, et celui de la RATP tient un
-          emploi du tableau B, pendant tous ses services à l'entreprise
-        valeur: agent de conduite à la SNCF, agent du tableau B à la RATP
-        appliquee_par: >-
-          situationDeLAgent (moteur/js/droit/sncf_ratp.js), qui compte à cet
-          emploi tous ses services à l'entreprise, sauf quand le classement est
-          retiré pour chiffrer ce qu'il coûte (categorie_active)
-        entrera_a: preparer_la_chronologie
-        raison: >-
-          le formulaire n'offre qu'un statut par entreprise, celui de l'âge de
-          départ le plus bas. Il n'est pas le plus fréquent : en 2017, les
-          agents de conduite font moins de 10 % des départs de la SNCF, et ceux
-          qui partent dix ans plus tôt environ 40 % de ceux de la RATP (Cour des
-          comptes, juillet 2019). Un autre agent ouvre son droit cinq ans plus
-          tard à la SNCF, et jusqu'à dix ans plus tard à la RATP
       residence_en_france:
         dit: >-
           l'assuré qui ne déclare pas de résidence hors de France réside en

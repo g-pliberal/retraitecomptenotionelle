@@ -147,11 +147,18 @@ class Affiliations:
                  and periode.get("entres_avant") is not None), None)
         return self._maintiens[affiliation]
 
-    def meme_contrat_que(self, affiliation: str) -> str | None:
-        """Le statut où l'assuré passe sans rompre son contrat de travail : le
+    def meme_contrat_que(self, affiliation: str) -> tuple[str, ...]:
+        """Les statuts où l'assuré passe sans rompre son contrat de travail : le
         maître du privé qui change d'échelle de rémunération (R. 914-61 du code
-        de l'éducation). ``None`` pour tous les autres."""
-        return self._profils[affiliation].get("meme_contrat_que")
+        de l'éducation), l'agent de la SNCF ou de la RATP qui y change d'emploi.
+        Aucun pour tous les autres."""
+        return tuple(self._profils[affiliation].get("meme_contrat_que") or ())
+
+    def emploi(self, affiliation: str) -> str | None:
+        """L'emploi dont le règlement du régime fait dépendre l'âge du départ :
+        la conduite à la SNCF, le tableau B ou A à la RATP ; ``None`` pour les
+        autres agents, et partout ailleurs."""
+        return self._profils[affiliation].get("emploi")
 
     def taux_propres(self, affiliation: str) -> str | None:
         """La fiche des taux de cotisation propres à ce statut, que le portage
@@ -160,9 +167,8 @@ class Affiliations:
         return self._profils[affiliation].get("taux_propres")
 
     def statuts_du_contrat(self, affiliation: str) -> tuple[str, ...]:
-        """Ce statut, et celui du même contrat (:meth:`meme_contrat_que`)."""
-        autre = self.meme_contrat_que(affiliation)
-        return (affiliation,) if autre is None else (affiliation, autre)
+        """Ce statut, et ceux du même contrat (:meth:`meme_contrat_que`)."""
+        return (affiliation, *self.meme_contrat_que(affiliation))
 
     def date_entree(self, carriere: Carriere, affiliation: str,
                     annee: int) -> DateMois | None:

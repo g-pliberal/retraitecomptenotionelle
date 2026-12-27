@@ -909,8 +909,8 @@ qui_cotise_ou:
     - nom: "Salariés de l'industrie, du commerce et des services"
       caisses: [cnav, agirc_arrco]
       statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, salarie_prive_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_cadre_entreprise_recente, salarie_regime_professionnel_integre, agent_seita, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif]
-    - {nom: "note 1 : « les agents RATP, IEG, Banque de France ainsi que les clercs et employés de notaires »", entres: "2023-09", caisses: [cnav, agirc_arrco], statuts: [agent_ratp, agent_ieg, agent_banque_de_france, clerc_de_notaire]}
-    - {nom: "note 1 : « et les agents SNCF depuis 2020 »", entres: "2020-01", caisses: [cnav, agirc_arrco], statuts: [agent_sncf]}
+    - {nom: "note 1 : « les agents RATP, IEG, Banque de France ainsi que les clercs et employés de notaires »", entres: "2023-09", caisses: [cnav, agirc_arrco], statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire, agent_ieg, agent_banque_de_france, clerc_de_notaire]}
+    - {nom: "note 1 : « et les agents SNCF depuis 2020 »", entres: "2020-01", caisses: [cnav, agirc_arrco], statuts: [agent_sncf, agent_sncf_conduite]}
     - nom: "Agents non titulaires de l'État et des collectivités publiques"
       caisses: [cnav, ircantec]
       statuts: [contractuel_public, contractuel_public_non_cadre, maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
@@ -943,9 +943,9 @@ qui_cotise_ou:
     - {nom: "Statut particulier : FSPOEIE", caisses: [fspoeie], statuts: [ouvrier_etat, ouvrier_etat_actif]}
     - {nom: "Statut particulier : CRPCEN, note 2", entres: "2023-08", caisses: [crpcen], statuts: [clerc_de_notaire]}
     - {nom: "Statut particulier : CNIEG, note 2", entres: "2023-08", caisses: [cnieg], statuts: [agent_ieg]}
-    - {nom: "Statut particulier : CRP RATP, note 2", entres: "2023-08", caisses: [crp_ratp], statuts: [agent_ratp]}
+    - {nom: "Statut particulier : CRP RATP, note 2", entres: "2023-08", caisses: [crp_ratp], statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire]}
     - {nom: "Statut particulier : Banque de France, note 2", entres: "2023-08", caisses: [banque_de_france], statuts: [agent_banque_de_france]}
-    - {nom: "Statut particulier : CPR, note 3", entres: "2019-12", caisses: [cprp_sncf], statuts: [agent_sncf]}
+    - {nom: "Statut particulier : CPR, note 3", entres: "2019-12", caisses: [cprp_sncf], statuts: [agent_sncf, agent_sncf_conduite]}
     - {nom: "Statut particulier : CRPCF", caisses: [comedie_francaise], statuts: [personnel_comedie_francaise]}
     - {nom: "Statut particulier : Cropera", caisses: [opera_de_paris], statuts: [personnel_opera]}
     - {nom: "Statut particulier : port autonome de Strasbourg", entres: "2010-01", caisses: [port_strasbourg], statuts: [agent_port_strasbourg]}

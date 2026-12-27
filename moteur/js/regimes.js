@@ -94,10 +94,11 @@ export class DureesRequisesRegimes {
    * d'effet (`ouverture`, rang du mois), avant l'âge qu'elle porte
    * (`ouverture_avant` : SNCF, article 12-1 ; RATP, article 23-1), et, si elle a
    * un âge minimum, qu'à qui liquide à cet âge ou après — portage de
-   * `DureesRequisesRegimes`.
+   * `DureesRequisesRegimes`. À qui part avant son droit, `ouverture` est le mois
+   * de son départ, et `reunies` celui où il aurait réuni les conditions.
    * @returns {[number, number, number] | null} trimestres, retranchés pour la décote, fiabilité.
    */
-  ligne(table, generation, ouverture, ageLiquidation = null) {
+  ligne(table, generation, ouverture, ageLiquidation = null, reunies = ouverture) {
     const lue = this._tables[table];
     if (lue === undefined || ouverture < lue.depuis) {
       return null;
@@ -107,11 +108,11 @@ export class DureesRequisesRegimes {
             || ageLiquidation < lue.ageMinimum)) {
       return null;
     }
-    const { annee, mois } = DateMois.depuisRang(ouverture);
-    const atteinte = annee + (mois - 1) / 12;
-    if (atteinte - generation >= lue.ouvertureAvant - 1e-3) {
+    const enAnnees = ({ annee, mois }) => annee + (mois - 1) / 12;
+    if (enAnnees(DateMois.depuisRang(reunies)) - generation >= lue.ouvertureAvant - 1e-3) {
       return null;
     }
+    const atteinte = enAnnees(DateMois.depuisRang(ouverture));
     const lueA = lue.ageDeLecture === null ? generation
       : Math.min(generation, Math.round((atteinte - lue.ageDeLecture) * 1000) / 1000);
     // Une ligne sans trimestres arrête la table : la table commune reprend.
@@ -3685,13 +3686,13 @@ export class Affiliations {
   }
 
   /**
-   * Les statuts d'un même contrat de travail : celui-ci, et celui où l'assuré
+   * Les statuts d'un même contrat de travail : celui-ci, et ceux où l'assuré
    * passe sans le rompre (`meme_contrat_que`), le maître du privé qui change
-   * d'échelle de rémunération. Voir le Python (`Affiliations.statuts_du_contrat`).
+   * d'échelle de rémunération, l'agent de la SNCF ou de la RATP qui y change
+   * d'emploi. Voir le Python (`Affiliations.statuts_du_contrat`).
    */
   statutsDuContrat(affiliation) {
-    const autre = this._profil(affiliation).meme_contrat_que ?? null;
-    return autre === null ? [affiliation] : [affiliation, autre];
+    return [affiliation, ...this._profil(affiliation).meme_contrat_que ?? []];
   }
 
   /**
@@ -3725,6 +3726,13 @@ export class Affiliations {
     });
   }
 
+  /** Le mois où la carrière entre dans ce contrat de travail (`statutsDuContrat`), ou `null`. */
+  entreeAuContrat(carriere, affiliation) {
+    return this.statutsDuContrat(affiliation).map((statut) => carriere.dateEntree(statut))
+      .reduce((premiere, entree) => (premiere === null || entree?.rang < premiere.rang
+        ? entree : premiere), null);
+  }
+
   /**
    * La date d'entrée qui décide des régimes de ce statut cette année-là : celle
    * de la carrière, la première des statuts du même contrat, sauf sous un
@@ -3734,16 +3742,12 @@ export class Affiliations {
    * Voir le Python (`Affiliations.date_entree`), qui porte les sources.
    */
   dateEntree(carriere, affiliation, annee) {
-    const statuts = this.statutsDuContrat(affiliation);
-    let entree = null;
-    for (const statut of statuts) {
-      const sienne = carriere.dateEntree(statut);
-      if (sienne !== null && (entree === null || sienne.rang < entree.rang)) entree = sienne;
-    }
+    let entree = this.entreeAuContrat(carriere, affiliation);
     const regle = this.maintien(affiliation);
     if (entree === null || regle === null) return entree;
     const [borne, annees] = regle;
-    for (const { reprise, depart, suspendu } of carriere.retours(...statuts)) {
+    for (const { reprise, depart, suspendu } of carriere.retours(
+      ...this.statutsDuContrat(affiliation))) {
       if (reprise.annee > annee) break;
       if (reprise.rang < borne.rang) continue;
       const horsStatut = reprise.rang - depart.rang - 1;
@@ -3808,6 +3812,14 @@ export class Affiliations {
       );
     }
     return classement;
+  }
+
+  /**
+   * L'emploi dont le règlement du régime fait dépendre l'âge du départ : `conduite` à la SNCF,
+   * `tableau_b` ou `tableau_a` à la RATP ; `null` pour les autres agents, et partout ailleurs.
+   */
+  emploi(affiliation) {
+    return (this._profils[affiliation] ?? {}).emploi ?? null;
   }
 
   /**

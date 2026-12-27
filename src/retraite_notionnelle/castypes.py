@@ -569,7 +569,7 @@ CAS_TYPES: tuple[CasType, ...] = (
     CasType(
         code="agent_sncf_conduite",
         libelle="Agent de conduite SNCF",
-        affiliation="agent_sncf",
+        affiliation="agent_sncf_conduite",
         age_debut=20, age_liquidation=52, niveau_salaire=1.1,
         caisses=("sncf",),
         regle_liquidation="ouverture",

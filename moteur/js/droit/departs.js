@@ -37,6 +37,7 @@ import * as liquidation from "./liquidation.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 import * as lesProgressives from "./progressive.js";
 import * as retrep from "./retrep.js";
+import * as sncfRatp from "./sncf_ratp.js";
 
 /** L'étage des régimes qui forment une unité. */
 export const ETAGES_DES_UNITES = new Set(["base", "integre"]);
@@ -386,13 +387,15 @@ function premiereOuvertureSous(moteur, carriere, periodes) {
 
 /**
  * Ce que les textes d'une date d'effet opposent à l'anticipation, pour ces
- * périodes : les portes de la carrière longue, la durée requise et l'âge des
- * emplois classés, lus sur la carrière vue à cette date. Deux dates qui rendent
- * la même chaîne ouvrent le droit de la même façon.
+ * périodes : les portes de la carrière longue, la durée requise, l'âge des
+ * emplois classés et celui de la SNCF et de la RATP, qui tient aux fonctions
+ * que l'agent garde, lus sur la carrière vue à cette date. Deux dates qui
+ * rendent la même chaîne ouvrent le droit de la même façon.
  */
 function droitDeLaDate(moteur, vue, periodes) {
   return JSON.stringify([moteur.carriereLongue.portes(vue),
     periodes.map(([, periode]) => ouvrirLeDroit.dureeRequise(moteur, periode, vue)[0]),
+    periodes.map(([, periode]) => sncfRatp.ouvertureDuDroit(moteur, periode, vue)?.age ?? null),
     // Le départ des assurés handicapés, ses durées et le taux d'incapacité qu'il exige.
     periodes.map(([code]) => invalidite.versionDuHandicap(moteur, code, vue)?.id ?? null),
     // L'âge minoré d'avant septembre 2023 se perd à la radiation.

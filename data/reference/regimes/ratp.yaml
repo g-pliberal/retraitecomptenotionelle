@@ -24,7 +24,7 @@ inventaire:
   rang: 20
   gestionnaire: crp_ratp
   couverture: modelise
-  statuts: [agent_ratp]
+  statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire]
   textes:
     - {reference: "loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)", id: null}
     - {reference: "code de la sécurité sociale, R. 711-1 : les régimes spéciaux", id: LEGIARTI000048031379, fiche: true}
@@ -158,12 +158,13 @@ liquidation:
       puis quatre mois de plus par année de naissance jusqu'à
       cinquante-deux ans pour les agents nés à compter de 1972 ; même
       calendrier de cinquante-cinq à cinquante-sept ans pour le tableau A.
-      L'agent qui n'a pas les années de services du tableau B a l'âge «
-      des autres cas », soixante à soixante-deux ans (fiche
-      `age_ouverture_sncf_ratp`). L'un et l'autre se lisent PAR
-      GÉNÉRATION (`age_table`) : chaque agent a l'âge de sa génération,
-      quelle que soit l'année où il part, et non celui de la seule
-      génération qui l'atteint l'année de la liquidation, comme le
+      L'agent d'un emploi sédentaire, ou sans les années de services de
+      son tableau, a l'âge « des autres cas », soixante à soixante-deux
+      ans, abaissé selon ses années aux tableaux (fiche
+      `age_ouverture_sncf_ratp`). Les trois se lisent PAR GÉNÉRATION
+      (`age_table` est celle du tableau B) : chaque agent a l'âge de sa
+      génération, quelle que soit l'année où il part, et non celui de la
+      seule génération qui l'atteint l'année de la liquidation, comme le
       faisaient ses périodes annuelles. L'âge de référence de la décote
       (`bareme_decote: decote_regimes_speciaux`) suit, cinq ans
       au-dessus.
@@ -223,9 +224,9 @@ liquidation:
       (1978), neuf mois (1979), cinquante-quatre ans à compter de 1980 ;
       son 2° celui du tableau A de cinquante-sept à cinquante-neuf ans,
       générations 1968 à 1975 ; son 3° celui des autres agents de soixante
-      à soixante-quatre ans. La fiche `age_ouverture_sncf_ratp` lit le premier et
-      le dernier PAR GÉNÉRATION, selon que l'agent a ou non les années de services
-      du tableau B.
+      à soixante-quatre ans. La fiche `age_ouverture_sncf_ratp` lit les trois PAR
+      GÉNÉRATION, selon l'emploi que dit le statut et les années de services qu'il
+      demande.
       L'ÂGE DE RÉFÉRENCE DE LA DÉCOTE EST L'ÂGE D'OUVERTURE FINAL MAJORÉ
       DE TROIS ANS, ET NON L'ÂGE DE L'ASSURÉ MAJORÉ DE CINQ. Le 1° du I de
       l'article 24 (LEGIARTI000047914227) le fixe à « l'âge minimum

@@ -262,18 +262,19 @@ versions:
       du 1er janvier 1972. 57 ans pour les agents de conduite nés à compter du 1er janvier
       1975 », et ses tableaux par génération donnent cinquante-six ans et neuf mois à
       l'agent de conduite né en 1973 ou 1974, que le texte ne lui donne pas (lecture
-      divergente) ; la CRP RATP ne publie pas sa règle hors de l'espace de ses affiliés ; la
-      rédaction du 7 août 2026 de l'article 13 (décret n° 2026-738) ne touche pas le 1° du I
+      divergente) ; la CRP RATP écrit : « si sa date d'ouverture se situe entre le 1er
+      janvier 2025 et le 31 décembre 2033, l'âge d'annulation de la décote est défini par la
+      date d'ouverture de droit de la réforme 2010 plus 5 ans », et depuis 2034 cinquante-sept
+      ans au tableau B, soixante-deux au tableau A, « 67 ans moins les abaissements métier
+      des tableaux A et /ou B dans tous les autres cas » ; jusqu'en 2033, l'agent qui a changé
+      d'emploi garde donc l'âge du jour où son droit s'ouvrait avant le décret de 2023, sans
+      les années de tableau qu'il fait depuis, à moins d'y finir ses vingt-sept ans (lecture
+      divergente), et l'agent d'un seul tableau, parti avant ses vingt-sept ans, à qui la
+      réforme de 2010 n'abaissait rien, a soixante-sept ans (`reference_d_avant`, fiche
+      `age_ouverture_sncf_ratp`) ; la rédaction du 7 août 2026 de l'article 13 (décret
+      n° 2026-738) ne touche pas le 1° du I
   exemples: aucun trouvé
 approximations:
-- version: [age_minimum_majore_de_cinq_ans, age_fixe_depuis_2025]
-  ecart: >-
-    le formulaire ne demande pas l'emploi : le modèle suppose l'agent à la conduite des trains
-    ou au tableau B de la RATP toutes ses années d'entreprise, et ne donne l'âge de référence
-    des autres agents, jusqu'à soixante-deux ans à la SNCF et soixante-sept à la RATP, qu'à
-    celui qui n'a pas les années de services de cet emploi ; il ne donne à personne celui du
-    tableau A de la RATP, soixante-deux ans au plus
-  effet: non mesuré
 - version: [age_fixe_depuis_2025]
   regime: sncf
   ecart: >-
@@ -294,9 +295,11 @@ effet: >-
   remonte, l'écart de la proposition se creuse. Les soixante-deux à soixante-quatre
   ans des générations 1963 à 1970 que les deux fiches donnaient pour l'âge d'annulation
   sont ceux de la SURCOTE (IV de l'article 37-1 pour la SNCF, 3° du II de l'article
-  51-1 pour la RATP). Depuis le 27 décembre 2026, l'agent qui part sans les années de
-  services de cet emploi reçoit l'âge des autres agents : né en 1970, soixante-deux ans à
-  la SNCF et soixante-sept à la RATP, et non cinquante-six ans et quatre mois.
+  51-1 pour la RATP). Depuis le 27 décembre 2026, l'âge de référence est celui de l'emploi
+  que dit le statut : né en 1970, soixante-deux ans à l'agent de la SNCF qui ne conduit pas
+  et au tableau A de la RATP, soixante-sept au sédentaire de la RATP, soixante et un ans et cinq
+  mois à qui y a fait quinze ans au tableau B avant un emploi sédentaire, où le modèle
+  donnait à tous cinquante-six ans et quatre mois.
 sources:
   lu_le: 2026-11-02
   prochaine_relecture: 2027-11-02
@@ -318,22 +321,25 @@ sources:
     après, et la diminution de l'article 35, pour qui a atteint cinquante-sept ans en 2024,
     soixante et un ans et neuf mois au plus bas. Aucune rédaction lue ne les abaisse : la
     fiche suit le texte, et l'écart du modèle à la caisse est déclaré.
+  - >-
+    À la RATP, de 2025 à 2033, l'agent dont le droit attend ses années de services, vingt-sept
+    ans d'un tableau ou trente en tout à qui a changé d'emploi : la lettre n° 13 compte les
+    cinq ans de « la date d'ouverture de droit de la réforme 2010 », soit soixante ans à qui
+    l'ouvre à cinquante-cinq. L'article 24 les compte de « l'âge minimum d'ouverture du droit
+    à pension applicable à l'assuré », cinquante-deux ans au tableau B : le modèle lui donne
+    cinquante-sept ans. Il les donne aussi à l'agent qui a changé d'emploi et finit ses
+    vingt-sept ans au tableau après l'ouverture de son droit, quand la lettre lui garderait
+    l'âge de ce jour-là.
+  - >-
+    À la RATP, l'agent dont le droit s'ouvre avant 2034 et qui part après : le 2° du VII de
+    l'article 51-1 garde l'âge de référence d'avant « jusqu'au 31 décembre 2033 inclus », sans
+    dire si c'est la date du droit ou celle de la pension. La lettre n° 13 écrit « si sa date
+    d'ouverture se situe entre » ces dates : le modèle la suit.
   a_relire:
   - >-
     Les âges d'annulation que les tableaux de la CPRPSNCF donnent à l'agent de conduite né
     en 1973 ou 1974 et à l'agent du cas général né de 1967 à 1971 : demander à la caisse le
     texte qui les fonde.
-  - >-
-    RATP, 2° du VII de l'article 51-1 : de 2025 à 2033, l'âge de référence « applicable
-    avant » se lit-il avec l'âge d'ouverture d'avant le décret n° 2023-690, cinquante-deux
-    ans au tableau B, d'où cinquante-sept, ou avec celui que le 1° du II lui substitue,
-    jusqu'à cinquante-trois ans et neuf mois pour 1979, d'où cinquante-huit ans et neuf
-    mois, avant de retomber à cinquante-sept ans en 2034 ? La CRP RATP ne publie pas sa
-    lecture ; la fiche, comme le modèle, retient cinquante-sept ans, le seul âge qui ne
-    retombe pas.
-  - >-
-    L'âge de référence du tableau A de la RATP, et celui de l'agent de la SNCF ou de la RATP
-    qui n'a jamais tenu l'emploi présumé : à servir quand la saisie demandera l'emploi.
   lectures:
   - type: legifrance
     reference: >-
@@ -369,6 +375,13 @@ sources:
     url: >-
       https://www.crpratp.fr/web/actif/preparez-votre-depart-a-la-retraite/ouverture-du-droit
     date: 2026-09-22
+  - type: autre
+    reference: >-
+      CRP RATP, lettre aux actifs n° 13, novembre 2024 : l'âge d'annulation de la décote de
+      2025 à 2033, et depuis 2034 ; lue par les extraits d'un moteur de recherche, le site
+      refusant la lecture automatique
+    url: https://www.crpratp.fr/documents/10184/1310324/Newsletter+n%C2%B013/fce76cf2-bdaf-497e-9f3b-cb6dd31f540d
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       décret n° 2008-639, articles 13 et 35, leurs onze et cinq rédactions, et décret
@@ -407,6 +420,12 @@ historique:
   2026-12-27 — l'âge de référence suit le droit qui s'ouvre (action 193) : celui de l'emploi,
   celui des autres agents à qui n'en a pas les années de services, et, à la RATP, un an de
   moins par enfant à l'agente dont ils avancent l'âge (`depart_anticipe_parents_ratp`).
+- >-
+  2026-12-27 — l'emploi vient du statut, que le formulaire demande (action 193), et non plus
+  d'une présomption : l'agent de la SNCF qui ne conduit pas, le tableau A et le sédentaire de
+  la RATP ont leur âge de référence, et l'agent de la RATP qui a tenu plusieurs emplois le
+  sien, entre celui du tableau et celui des autres agents (`age_ouverture_sncf_ratp`), que
+  la lettre n° 13 de la CRP RATP laisse, de 2025 à 2033, à ce que donnait la réforme de 2010.
 reformes:
 - regimes_speciaux_2008
 - woerth_2010
@@ -416,29 +435,35 @@ code:
     L'âge de référence se lit à la génération dans la table d'âges du droit qui s'ouvre
     (`age_ouverture_sncf_ratp`, colonne `age_taux_plein` de `legislation/ages_regimes.csv`) :
     celle de l'emploi, cinquante-sept ans à compter de la génération 1972, ou celle des autres
-    agents. `sncf_ratp.ageDAnnulationDeLaDecote` rend le plus bas de ceux des droits ouverts
+    agents, que la RATP abaisse au prorata (`droitAuProrata`), et par les règles d'avant 2023
+    quand le droit s'ouvre de 2025 à 2033 (`droitAUnAge`).
+    `sncf_ratp.ageDAnnulationDeLaDecote` rend le plus bas de ceux des droits ouverts
     au jour de la pension, et l'âge de la période (`age_taux_plein`) reste le repli.
     `ageTauxPlein` le rend à `decoteOpposable`, qui en fait l'âge d'annulation, diminué
     pendant la montée en charge des trimestres de son barème.
   javascript: >-
     moteur/js/droit/ouvrir.js : ageTauxPlein ; moteur/js/droit/sncf_ratp.js :
-    ageDAnnulationDeLaDecote, droitAUnAge ; moteur/js/droit/liquider.js :
+    ageDAnnulationDeLaDecote, droitAUnAge, droitAuProrata ; moteur/js/droit/liquider.js :
     decoteOpposable, millesimeDuBareme ; moteur/js/regimes.js : AgesRegimes, AgesRegimes.ages
   parametres: >-
     contenu.parametres de chaque version : majoration_de_l_age_minimum,
     diminution_en_trimestres, ages_de_reference ; regimes/ratp.yaml, regimes/sncf.yaml :
     age_table, age_taux_plein, bareme_decote, decote_par_trimestre ;
-    legislation/ages_regimes.csv : ratp_roulant_2011, ratp_roulant_2023, ratp_autres_2011,
-    ratp_autres_2023, sncf_conduite_2011, sncf_conduite_2023, sncf_autres_2011,
+    legislation/ages_regimes.csv : ratp_roulant_2011, ratp_roulant_2023, ratp_tableau_a_2011,
+    ratp_tableau_a_2023, ratp_autres_2011, ratp_autres_2023, sncf_conduite_2011, sncf_conduite_2023, sncf_autres_2011,
     sncf_autres_2023, age_ouverture, age_taux_plein ;
     legislation/decote_regimes_speciaux.csv : annee, trimestres_avant_limite
   tests:
   - tests/test_sncf_ratp.py
   - tests/test_ouverture_du_droit_sncf_ratp.py
+  - tests/test_emploi_sncf_ratp.py
   - >-
     tests/test_simulateur.py, test_la_decote_des_regimes_speciaux_arrive_quatre_ans_apres,
-    cinquante-sept ans en 2025 comme en 2034 ; aucun témoin ne liquide une pension que
-    cet âge change, et aucun cas n'y confronte le portage
+    cinquante-sept ans en 2025 comme en 2034
+  - >-
+    tests/temoins/simulations.json, que le portage rejoue (tests/js/moteur.test.js) :
+    reversion_agent_sncf et ses trois variantes, l'agent qui ne conduit pas, changent avec
+    son âge de référence ; aucun autre témoin ne part avec une décote que cet âge change
 textes_sans_effet:
 - id: LEGIARTI000052292971
   article: décret n° 2008-637 (RATP), article 51

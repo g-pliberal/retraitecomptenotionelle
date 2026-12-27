@@ -197,7 +197,8 @@
 # `carriere.trimestres_valides` demande au test de choisir l'âge d'entrée qui
 # donne exactement ce nombre de trimestres à la liquidation ; `age_debut`
 # l'impose, et `debut` le date au mois, celui d'une carrière qui commence hors
-# de France. `etranger` liste les périodes hors de France comme la saisie les
+# de France ; `puis` liste les métiers d'après, chacun un statut et le mois où il
+# commence. `etranger` liste les périodes hors de France comme la saisie les
 # déclare — `pays`, le code de l'État au tableau des accords, `debut` et `fin`
 # au mois, `activite` salariée quand elle n'est pas dite —, `residence` l'État
 # où l'assuré réside hors de France. `temps_partiel` dit les années à temps
@@ -1890,6 +1891,54 @@ exemples:
       l'appelle en 1985 : la page ne dit pas quand il a servi.
     carriere: {naissance: "1956-01-04", sexe: H, affiliation: agent_ieg, liquidation: "2016-02", debut: "1983-11", interruptions: {1985: service_militaire}, services_actifs_ieg: 1.5}
     attendu: {trimestres_des_regimes: {ieg: 131}}
+
+  # ---- CRP RATP ------------------------------------------------------------
+  # Le site de la caisse refuse la lecture automatique : ses lettres aux actifs
+  # n'ont été lues que par les extraits qu'un moteur de recherche en donne, et
+  # chaque énoncé les résume sans les citer. Le modèle compte les services au mois,
+  # et la caisse au jour : le témoin fait commencer chaque emploi au mois qui finit
+  # ses années le mois que la lettre dit.
+  - id: crp_ratp_lettre_13_tableau_b
+    source: {editeur: "CRP RATP", reference: "lettre aux actifs n° 13, novembre 2024", verifie_le: "2026-12-27"}
+    enonce: >-
+      Un agent né le 18 janvier 1973, entré le 5 janvier 2001 et toujours au tableau B
+      ouvre son droit le 5 janvier 2028, à ses vingt-sept ans de services, passé son âge.
+      Le témoin le fait entrer en février 2001 : vingt-sept ans fin janvier 2028.
+    carriere: {naissance: "1973-01-18", sexe: H, affiliation: agent_ratp, liquidation: "2028-02", debut: "2001-02"}
+    attendu: {date_age_legal: "2028-01"}
+  - id: crp_ratp_lettre_14_regis
+    source: {editeur: "CRP RATP", reference: "lettre aux actifs n° 14, janvier 2025, exemple de Régis", verifie_le: "2026-12-27"}
+    enonce: >-
+      Régis, né en avril 1974, a fait douze ans, cinq mois et onze jours au tableau B, puis
+      six ans, neuf mois et neuf jours à un emploi sédentaire, et tient depuis un emploi du
+      tableau A. Ses années aux deux tableaux abaissent l'âge et la durée de services au
+      prorata : son droit s'ouvre le 9 avril 2031, pour un départ le 1er mai.
+    carriere: {naissance: "1974-04", sexe: H, affiliation: agent_ratp, liquidation: "2031-05", debut: "1999-03", puis: [[agent_ratp_sedentaire, "2011-08"], [agent_ratp_tableau_a, "2018-05"]]}
+    attendu: {date_age_legal: "2031-04"}
+    ecart_connu:
+      modele: {date_age_legal: "2030-11"}
+      explication: >-
+        La date vient du simulateur de la caisse, qui « n'affichera pas » la dérogation de juin
+        2024 (lettre aux actifs n° 13) : elle ne recule que de trois mois par an, de 2025 à 2031,
+        le droit de qui a changé d'emploi. Avant la réforme de 2023, celui de Régis, que le témoin
+        suppose né au milieu d'avril, s'ouvrait début août 2029 ; quinze mois plus tard, début
+        novembre 2030. Sans la dérogation, le modèle rend avril 2031.
+      fiche: age_ouverture_sncf_ratp
+      depuis: "2026-12-27"
+  - id: crp_ratp_lettre_14_regis_parti_en_2025
+    source: {editeur: "CRP RATP", reference: "lettre aux actifs n° 14, janvier 2025, exemple de Régis", verifie_le: "2026-12-27"}
+    enonce: >-
+      Le même Régis, s'il quitte l'entreprise le 1er septembre 2025 : ses droits sont figés à
+      cette date, et s'ouvrent le 22 avril 2032.
+    carriere: {naissance: "1974-04", sexe: H, affiliation: agent_ratp, liquidation: "2032-05", debut: "1999-03", puis: [[agent_ratp_sedentaire, "2011-08"], [agent_ratp_tableau_a, "2018-05"], [salarie_prive_non_cadre, "2025-09"]]}
+    attendu: {date_age_legal: "2032-04"}
+  - id: crp_ratp_reforme_2023_sedentaire
+    source: {editeur: "CRP RATP", reference: "lettre spéciale sur la réforme des retraites de 2023, troisième version, exemple d'un emploi sédentaire", verifie_le: "2026-12-27"}
+    enonce: >-
+      Un agent né le 1er août 1966, entré le 30 avril 1990 dans un emploi sédentaire, ouvre son
+      droit à soixante-trois ans, le 1er août 2029.
+    carriere: {naissance: "1966-08-01", sexe: H, affiliation: agent_ratp_sedentaire, liquidation: "2029-08", debut: "1990-05"}
+    attendu: {date_age_legal: "2029-08"}
 
   # ---- CRPCEN (clercs et employés de notaires) ---------------------------
   # La page « La décote » de la CRPCEN, mise à jour le 16 janvier 2026, lue

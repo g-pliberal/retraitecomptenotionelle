@@ -50,7 +50,6 @@ import {
 import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
 import { coordonner } from "./droit/coordonner.js";
 import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
-import { effetDeLEmploiSuppose } from "./droit/sncf_ratp.js";
 import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
@@ -545,8 +544,11 @@ function libelleDate(affiliations, code) {
  * ce sont les lignes qui ne décrivent pas un emploi. La première ligne ne les
  * reçoit pas — une carrière commence quand on commence à travailler —, et
  * aucune date ne les ferme : on peut être au chômage en 1950 comme en 2050.
+ *
+ * `periodes` dit le statut et le mois de début des autres lignes : changer d'emploi à la SNCF ou à la RATP
+ * n'est pas y entrer, et l'option porte les statuts du même contrat en `data-contrat`.
  */
-export function optionsStatuts(affiliations, entree, sansEmploi = false) {
+export function optionsStatuts(affiliations, entree, sansEmploi = false, periodes = []) {
   // Les statuts sont rendus PAR FAMILLE — un `<optgroup>` par valeur de
   // FAMILLES_STATUT, dans l'ordre de cette table — : soixante-deux options à
   // la file ne se parcourent pas. Les périodes sans emploi forment le
@@ -567,11 +569,16 @@ export function optionsStatuts(affiliations, entree, sansEmploi = false) {
       continue;
     }
     const fermeture = affiliations.fermetureEntrants(code);
+    const contrat = affiliations.statutsDuContrat(code);
     const disponible = entree === null || fermeture === null
-      || entree.rang < fermeture.rang;
+      || [entree, ...periodes.filter(([statut]) => contrat.includes(statut)).map(([, mois]) => mois)]
+        .some(({ rang }) => rang < fermeture.rang);
     const attributs = fermeture === null
       ? {}
       : { "data-fermeture": `${fermeture.annee}-${String(fermeture.mois).padStart(2, "0")}` };
+    if (fermeture !== null && contrat.length > 1) {
+      attributs["data-contrat"] = contrat.slice(1).join(" ");
+    }
     parFamille[affiliations.famille(code)].push(
       [code, libelleDate(affiliations, code), disponible, attributs],
     );
@@ -1513,7 +1520,7 @@ function invaliditeFormulaire(saisie) {
       "Avec assez de trimestres cotisés depuis, votre durée requise moins 60 à 100 "
       + "selon l'âge, le départ s'ouvre dès 55 ans, au taux plein, la pension majorée. "
       + "Sinon, le taux plein à 62 ans au régime général, sans décote dans la "
-      + "fonction publique."),
+      + "fonction publique, à l'Opéra et à la Comédie-Française."),
     g.liste("deporte", "Déporté ou interné", ouiNon, saisie.deporte ? OUI : "",
       "titulaire de la carte", {},
       "Le taux plein quelle que soit votre durée d'assurance, à l'âge légal, à "
@@ -1823,7 +1830,7 @@ function entreesATrancher(saisie, affiliations) {
   }
   return [...new Set(lignes.map((ligne) => ligne.affiliation))]
     .map((code) => {
-      const annee = anneeDEntree(lignes, code);
+      const annee = anneeDEntree(lignes, ...affiliations.statutsDuContrat(code));
       return [code, annee, affiliations.fermetureEnCoursDAnnee(code, annee)];
     })
     .filter(([, , fermeture]) => fermeture !== null);
@@ -2630,12 +2637,14 @@ function metiersFormulaire(saisie, affiliations, echelle) {
         false, "", saisie.statut)),
   )];
 
+  const periodes = [saisie, ...saisie.metiers].map(({ statut, debut }) => [
+    statut, saisie.dateDe(debut)]);
   saisie.metiers.forEach((metier, index) => {
     const rang = index + 2;
     lignes.push(ligneMetier(rang, champsMetier(
       rang, saisie.jourDe(metier.debut), saisie.calculDe(metier.debut),
       metier.statut, nombreBrut(metier.salaire),
-      optionsStatuts(affiliations, saisie.dateDe(metier.debut), true),
+      optionsStatuts(affiliations, saisie.dateDe(metier.debut), true, periodes),
       saisie, echelle, metier.cumul,
       metier.fin === null ? "" : saisie.jourDe(metier.fin),
       metier.fin === null ? "" : saisie.calculDe(metier.fin),
@@ -5376,30 +5385,19 @@ function limitesDAgePassees(contexte, { carriere }) {
 
 /**
  * Les régimes spéciaux dont le calcul suppose quelque chose de l'agent (action 193) : leur nom, leur
- * caisse, l'emploi qu'il lui prête, faute de question au formulaire (présomption
- * `emploi_de_conduite_ou_du_tableau_b`), et ce que la justice a dit des pères.
+ * caisse, et ce que la justice a dit des pères.
  */
 const SUPPOSITIONS_DES_REGIMES_SPECIAUX = {
   ieg: ["Électricité et gaz", "la CNIEG"],
-  sncf: ["SNCF", "la CPRPF", "à la conduite des trains.</strong> Il compte toutes vos années à la SNCF "
-    + "pour des années de conduite.", " En 2019, la Cour de cassation a donné raison à un père de "
-    + "trois enfants qui n'avait pas arrêté de travailler."],
-  ratp: ["RATP", "la CRP RATP", "au « tableau B ».</strong> Ce sont les machinistes, l'exploitation du "
-    + "métro et du RER, une partie de l'entretien."],
+  sncf: ["SNCF", "la CPRPF", " En 2019, la Cour de cassation a donné raison à un père de trois enfants "
+    + "qui n'avait pas arrêté de travailler."],
+  ratp: ["RATP", "la CRP RATP"],
 };
-
-/** Ce que l'emploi supposé change au départ de l'agent (`sncf_ratp.effetDeLEmploiSuppose`), dit à lui. */
-const effetDeLEmploi = ({ age: ouvert, autre }) => (autre - ouvert < 1e-9
-  ? "Dans un autre emploi, votre pension pourrait être plus basse"
-  : `Votre droit s'ouvre à ${age(ouvert)}. Dans un autre emploi, ce serait plus tard, jusqu'à `
-    + `${age(autre)}, et votre pension pourrait être plus basse`)
-  + " : le formulaire ne sait pas encore le dire.";
 
 /**
  * Ce que le calcul suppose de l'agent des IEG, de la SNCF ou de la RATP qui part avec cette `carriere` :
- * les services actifs qu'il prête au premier quand il n'en dit rien, l'emploi qu'il prête aux deux
- * autres, si leur départ en dépend et qu'il ne le prouve pas, déjà parti plus tôt que tout autre emploi
- * n'ouvre le droit, et celui des parents, qu'il n'avance qu'à la mère. Muet sans pension de ces régimes.
+ * les services actifs qu'il prête au premier quand il n'en dit rien, et le départ des parents, qu'il
+ * n'avance qu'à la mère. Muet sans pension de ces régimes.
  */
 function hypothesesDesRegimesSpeciaux(contexte, saisie, { actuel }, carriere) {
   const { scenarioActuel, catalogue } = contexte.simulateur();
@@ -5407,15 +5405,10 @@ function hypothesesDesRegimesSpeciaux(contexte, saisie, { actuel }, carriere) {
     .filter(({ montant }) => montant > 0).map(({ regime }) => regime));
   const { valeur: presumes } = contexte.paquet.presomptions.services_actifs_des_ieg;
   return Object.entries(SUPPOSITIONS_DES_REGIMES_SPECIAUX).filter(([code]) => servis.has(code))
-    .flatMap(([code, [nom, caisse, emploi, jugement = ""]]) => {
+    .flatMap(([code, [nom, caisse, jugement = ""]]) => {
       const periode = periodeDeLiquidation(catalogue.obtenir(code), carriere.dateLiquidation);
-      const effet = effetDeLEmploiSuppose(scenarioActuel, periode, carriere);
-      const prouve = carriere.anneeLiquidation < contexte.base.annee_courante
-        && effet?.autre > carriere.age_liquidation + 1e-9;
       const notes = [];
-      if (effet !== null && !prouve) {
-        notes.push(`le calcul vous suppose ${emploi} ${effetDeLEmploi(effet)}`);
-      } else if (code === "ieg" && saisie.services_actifs_ieg === null
+      if (code === "ieg" && saisie.services_actifs_ieg === null
           && (saisie.services_insalubres_ieg ?? 0) < presumes) {
         notes.push("le calcul vous prête des services actifs.</strong> Sans réponse, il en compte de "
           + `quoi faire ${presumes} ans, ou tous vos services si vous en avez moins. Ils avancent `

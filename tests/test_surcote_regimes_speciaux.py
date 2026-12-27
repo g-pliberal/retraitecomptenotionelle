@@ -52,15 +52,16 @@ CAS = {
     # Né en janvier 1951, l'agent de conduite part à sa limite d'âge, en
     # janvier 2016 : vingt trimestres depuis ses soixante ans, en janvier
     # 2011, tous au taux de 2009. Le modèle servait 0,75 % (1,15).
-    "sncf_1951": ("agent_sncf", "sncf", 1951, 1, 20, 65.0, 0, 20),
+    "sncf_1951": ("agent_sncf_conduite", "sncf", 1951, 1, 20, 65.0, 0, 20),
     # Né en juillet 1948, sa limite d'âge l'arrête en juillet 2013 : vingt
     # trimestres depuis juillet 2008, dont deux en 2008. Le modèle : 1,15.
     "sncf_1948": ("agent_sncf", "sncf", 1948, 7, 20, 68.0, 2, 18),
     # Nés en janvier 1945, partis à soixante-quatre ans en janvier 2009 :
     # les deux trimestres du second semestre de 2008, à 0,75 %. Le modèle
-    # servait 1,25 % à la RATP et à la CRPCEN.
+    # servait 1,25 % à la RATP et à la CRPCEN. À la conduite et au tableau B,
+    # la limite d'âge était alors de soixante ans.
     "sncf_1945": ("agent_sncf", "sncf", 1945, 1, 21, 64.0, 2, 0),
-    "ratp_1945": ("agent_ratp", "ratp", 1945, 1, 21, 64.0, 2, 0),
+    "ratp_1945": ("agent_ratp_sedentaire", "ratp", 1945, 1, 21, 64.0, 2, 0),
     "crpcen_1945": ("clerc_de_notaire", "crpcen", 1945, 1, 21, 64.0, 2, 0),
     # Né en janvier 1951, le roulant part en janvier 2016 : vingt trimestres
     # depuis ses soixante ans, au taux de 2009, comme le modèle le servait.
@@ -323,8 +324,9 @@ def test_qui_remplissait_les_conditions_avant_2025_garde_l_age_de_la_surcote_d_a
     assert lu == pytest.approx(age, abs=0.005)
 
 
-#: Les cinq autres règlements : leur statut, leur régime.
-LES_CINQ_AUTRES = [("agent_sncf", "sncf"), ("agent_ratp", "ratp"),
+#: Les cinq autres règlements : leur statut, leur régime. Hors de la conduite et du tableau B, dont la
+#: limite d'âge était de soixante ans jusqu'au 30 janvier 2010.
+LES_CINQ_AUTRES = [("agent_sncf", "sncf"), ("agent_ratp_sedentaire", "ratp"),
                    ("clerc_de_notaire", "crpcen"), ("personnel_opera", "opera_de_paris"),
                    ("personnel_comedie_francaise", "comedie_francaise")]
 

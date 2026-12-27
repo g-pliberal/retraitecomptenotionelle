@@ -190,7 +190,7 @@ export const droitA = (carriere, age, servis, reste) => ({
 });
 
 /** Ce mois est-il dans l'une de ces tranches ? */
-const dansLes = (tranches, { rang }) => tranches.some(({ annee, debut, mois }) => {
+export const dansLes = (tranches, { rang }) => tranches.some(({ annee, debut, mois }) => {
   const du = new DateMois(annee, debut).rang;
   return du <= rang && rang < du + mois;
 });
@@ -308,7 +308,7 @@ function auxServicesDuDroit(ouverture, { ages, parents }, agent) {
   }
   const servis = rangAvecSesEnfants(siens.filter(({ motif }) => motif !== CONGE_PARENTAL),
     ages.services_du_droit, joursDesNaissances(parents, agent), agent);
-  if (servis === Infinity || servis <= ouverture.mois.rang) {
+  if (servis === Infinity || servis < ouverture.mois.rang) {
     return servis === Infinity ? null : ouverture;
   }
   return {
@@ -346,26 +346,31 @@ function premierDroit(regles, agent, selon) {
  * son `age` celui qu'elle aurait sans cette dispense, d'où se comptent l'âge de référence et les
  * trimestres qui bornent la décote (IEG, article 10, I ; SNCF, article 13, I ; RATP, article 24, I) ;
  * ouvert avant 2017, il ignore le calendrier des parents. À la mère de trois enfants qui part depuis,
- * c'est l'âge que la rédaction nomme, soixante ans ou cinquante-cinq, ou celui de ses seuls services,
+ * c'est l'âge que la rédaction nomme, soixante ans ou cinquante-cinq, ou celui de son emploi, `duSeulEmploi`,
  * même après son départ, sauf si un autre droit, ouvert ce jour-là, se lit plus tôt (IEG, article 45,
  * VII, 2°, et circulaires de la CNIEG n° 2024/10, § 3, et 2024/15, § 4 et 7 ; SNCF, article 37-1, III,
- * 2° ; RATP, article 51-1, I, 2°).
+ * 2° ; RATP, article 51-1, I, 2°). Une rédaction postérieure à sa pension n'y change rien, et l'agente
+ * garde le droit qu'une plus ancienne lui a ouvert et que celle du jour ne lui donne plus.
  */
-function lectureSansAge(regles, agent, ouverture, droitAUnAge) {
+function lectureSansAge(toutes, agent, ouverture, droitAUnAge) {
   const { carriere } = agent;
   const effet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
+  const servie = Math.max(premierMoisDepuis(effet).rang, ouverture.mois.rang + 1);
+  const regles = toutes.filter((redaction) => entreeEnVigueur(redaction) <= servie);
   const { parents } = regles.at(-1);
   const { pensions_depuis: depuis = SANS_DATE_D_EFFET, age: retenu } = parents.annee_retenue ?? {};
-  const aUnAge = (parent, horsCalendrier) => premierDroit(regles, agent, (redaction) => droitAUnAge(
-    redaction, agent, parent ? enfantsRetenus(redaction.parents, agent) : null, horsCalendrier));
+  const aUnAge = (horsCalendrier) => premierDroit(regles, agent, (redaction) => droitAUnAge(
+    redaction, agent, enfantsRetenus(redaction.parents, agent), horsCalendrier));
+  const deSonEmploi = () => premierDroit(regles, agent, (redaction) => droitAUnAge(
+    redaction, { ...agent, duSeulEmploi: true }, null, false));
   const auDepart = carriere.ageAu(premierMoisDepuis(effet)) + 1e-9;
   const limite = limiteDesParents(parents, -Infinity);
-  const avecSesEnfants = aUnAge(true, false);
+  const avecSesEnfants = aUnAge(false);
   const lus = auDepart >= avecSesEnfants.age ? [{ mois: avecSesEnfants.mois }] : [];
-  for (const { sansAge, age, mois } of droitsSansAge(
-    parents, enfantsRetenus(parents, agent), carriere)) {
+  for (const { sansAge, age, mois } of [
+    ...droitsSansAge(parents, enfantsRetenus(parents, agent), carriere), ouverture]) {
     if (sansAge === "trois_enfants" && effet >= depuis) {
-      lus.push({ mois: carriere.moisDeLAnniversaire(retenu) }, { mois: aUnAge(false, false).mois });
+      lus.push({ mois: carriere.moisDeLAnniversaire(retenu) }, { mois: deSonEmploi().mois });
     } else if (auDepart >= age) {
       const ouvert = Math.max(mois.rang, ouverture.mois.rang);
       lus.push({ mois: DateMois.depuisRang(ouvert), horsCalendrier: ouvert < limite });
@@ -373,7 +378,7 @@ function lectureSansAge(regles, agent, ouverture, droitAUnAge) {
   }
   const { mois, horsCalendrier = false } = lus.reduce(
     (tot, lu) => (lu.mois.rang < tot.mois.rang ? lu : tot), lus[0] ?? { mois: ouverture.mois });
-  return { ...(horsCalendrier ? aUnAge(true, true) : avecSesEnfants), mois };
+  return { ...(horsCalendrier ? aUnAge(true) : avecSesEnfants), mois };
 }
 
 /**

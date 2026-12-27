@@ -39,7 +39,7 @@ CAS = {
     # 131 trimestres et un mois, soit 131 (trente jours, sous quarante-cinq).
     # Le modèle en comptait 130 (3 + 124 + 3). Âge de référence atteint : pas de
     # décote.
-    "sncf_fevrier": ("agent_sncf", "sncf", 1975, 2, 30, 62.75, 131, 170, 75.0),
+    "sncf_fevrier": ("agent_sncf_conduite", "sncf", 1975, 2, 30, 62.75, 131, 170, 75.0),
     # À la RATP, vingt-sept ans de services au tableau B en janvier 2032 : la durée
     # de qui a soixante ans cette année-là (article 23-1).
     "ratp_fevrier": ("agent_ratp", "ratp", 1975, 2, 30, 62.75, 131, 172, 75.0),
@@ -55,7 +55,7 @@ CAS = {
     # quarante-six jours, qui passent le même seuil sans faire un trimestre de plus.
     "ieg_monsieur_w": ("agent_ieg", "ieg", 1952, 9, 20 + 4 / 12, 60, 159, 159, 74.71875),
     # Le même, né en janvier : 394 mois aussi, le modèle comptait déjà 131.
-    "sncf_janvier": ("agent_sncf", "sncf", 1975, 1, 30, 62.75, 131, 170, 75.0),
+    "sncf_janvier": ("agent_sncf_conduite", "sncf", 1975, 1, 30, 62.75, 131, 170, 75.0),
     # Clerc de notaire né en février 1975, entré à 22 ans, parti à 62 ans et
     # 9 mois : 490 mois, 163 trimestres et un mois, liquidés à 163 ; la durée
     # d'assurance, 163,33 trimestres, en laisse manquer 8,67 sur 172, arrondis à

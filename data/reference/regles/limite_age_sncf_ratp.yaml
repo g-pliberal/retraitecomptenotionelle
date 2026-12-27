@@ -2,18 +2,21 @@ schema_version: 1
 id: limite_age_sncf_ratp
 intitule: >-
   L'agent du cadre permanent de la SNCF et de la RATP est admis à la retraite à sa limite
-  d'âge : soixante-cinq ans depuis le 31 janvier 2010, relevés jusqu'à soixante-sept ans
-  pour les générations nées depuis 1957, atteints par les nés depuis 1962 ; depuis le
-  1er septembre 2023, l'agent dont l'emploi n'ouvre pas de départ anticipé peut, sur
-  autorisation de son employeur, être maintenu en fonctions jusqu'à soixante-dix ans.
+  d'âge : soixante ans de 1954 à 2010 pour l'agent de conduite et celui du tableau B,
+  soixante-cinq pour les autres, et pour tous depuis le 31 janvier 2010, relevés jusqu'à
+  soixante-sept ans pour les générations nées depuis 1957, atteints par les nés depuis
+  1962 ; depuis le 1er septembre 2023, l'agent dont l'emploi n'ouvre pas de départ
+  anticipé peut, sur autorisation de son employeur, être maintenu en fonctions jusqu'à
+  soixante-dix ans.
 domaine: age
 regimes: [sncf, ratp]
 etape: preparer_la_chronologie
 face: droit
 etat: approchee
 lit:
-- le statut d'agent de la SNCF ou de la RATP, quand il route le régime spécial ; ni le
-  roulant ni le sédentaire ne sont saisis, et le modèle traite tout agent en sédentaire
+- le statut d'agent de la SNCF ou de la RATP, quand il route le régime spécial, et
+  l'emploi qu'il dit, celui de la fin des services ; de 1954 à 2010, celui qu'il tient à
+  soixante ans et, à la SNCF, ses années de conduite (`age_ouverture_sncf_ratp`)
 ecrit:
 - la date de l'admission à la retraite par limite d'âge, d'où part la pension du régime
   spécial (`droit/limite_age.py`)
@@ -86,15 +89,19 @@ versions:
     age_atteint: [1954-01-11, 2010-01-31]
   contenu:
     parametres:
-      limites: {active: 60, sedentaire: 65}
+      limites: {conduite: 60, tableau_b: 60, tableau_a: 65, sedentaire: 65}
+      annees_de_l_emploi: {conduite: 15}
       exceptions: []
     droit: >-
       l'admission à la retraite « obligatoirement d'office » à soixante ans pour le roulant
       de la SNCF, dont la pension s'ouvre à cinquante ans, et pour l'actif du tableau B de la
       RATP ; à soixante-cinq ans pour les autres (décrets n° 54-24 et n° 54-23, article 3,
-      lus au Journal officiel du 10 janvier 1954, p. 421) ; le modèle, qui ne saisit pas le
-      roulant, présume l'agent sédentaire
+      lus au Journal officiel du 10 janvier 1954, p. 421)
     conditions: >-
+      à la SNCF, l'âge d'ouverture de l'agent en décide, et non son emploi du jour : il est de
+      cinquante ans à qui a quinze ans de conduite (`annees_de_l_emploi`), même s'il a quitté
+      les trains, et à qui conduit à soixante ans ; à la RATP, c'est l'emploi que l'agent
+      « occupe » à soixante ans ;
       l'article 8 du règlement des retraites de la RATP, que réserve le décret n° 54-23, n'est
       pas lu ; l'admission d'office est réputée prononcée à la limite
   exemples: aucun trouvé
@@ -112,7 +119,7 @@ versions:
     age_atteint: [2010-01-31, 2011-03-21]
   contenu:
     parametres:
-      limites: {sedentaire: 65}
+      limites: {conduite: 65, tableau_b: 65, tableau_a: 65, sedentaire: 65}
       exceptions: []
     droit: >-
       « La limite d'âge à laquelle les agents du cadre permanent de la Société nationale
@@ -136,7 +143,7 @@ versions:
     age_atteint: [2011-03-21, 2023-09-01]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65}
+      limites_avant: {conduite: 65, tableau_b: 65, tableau_a: 65, sedentaire: 65}
       ecart_de_reference: 65
       marche:
       - {depuis: "1957-01-01", mois: 4}
@@ -179,7 +186,7 @@ versions:
     age_atteint: [2023-09-01, null]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65}
+      limites_avant: {conduite: 65, tableau_b: 65, tableau_a: 65, sedentaire: 65}
       ecart_de_reference: 65
       marche:
       - {depuis: "1957-01-01", mois: 4}
@@ -202,7 +209,7 @@ versions:
 presomptions:
   exceptions_a_la_limite_d_age: >-
     le maintien jusqu'à soixante-dix ans, présumé autorisé autant que le départ saisi le
-    demande, l'agent étant présumé sédentaire
+    demande, à l'agent dont l'emploi n'abaisse pas l'âge du départ
 approximations:
 - version: [avant_1954]
   ecart: >-
@@ -220,11 +227,6 @@ approximations:
   ecart: >-
     la marche des générations 1957 à 1961 est supposée : quatre mois de plus par génération,
     comme l'âge d'ouverture des mêmes régimes
-  effet: non mesuré
-- version: [decrets_de_1954, decret_de_2010, decret_de_2011, reforme_2023]
-  ecart: >-
-    le roulant n'est pas distingué : l'agent est présumé sédentaire, à soixante-cinq ans de
-    1954 à 2010 quand le roulant était admis d'office à soixante
   effet: non mesuré
 sources:
   lu_le: 2026-10-16
@@ -299,14 +301,15 @@ sources:
     date: 2026-10-18
 code:
   javascript: >-
-    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, limiteDe, morceaux,
-    ageDeLaVersion, exceptions ; moteur/js/droit/departs.js : departsEtDemandes ;
+    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, limiteDe,
+    classeAuJourDeLaLimite, morceaux, ageDeLaVersion, exceptions ;
+    moteur/js/droit/departs.js : departsEtDemandes ;
     moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
   parametres: >-
-    contenu.parametres de chaque version : exceptions, limites, limites_avant,
-    ecart_de_reference, marche
-  tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+    contenu.parametres de chaque version : exceptions, limites, annees_de_l_emploi,
+    limites_avant, ecart_de_reference, marche
+  tests: [tests/test_limite_age.py, tests/test_emploi_sncf_ratp.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
   2026-10-16 — née et appliquée, action 151, étape 4 : l'agent de la SNCF ou de la RATP
@@ -317,11 +320,18 @@ historique:
   2026-11-21 — la version `avant_2010` coupée au 11 janvier 1954 : les décrets n° 54-24 et
   n° 54-23, lus au Journal officiel, admettent l'agent d'office à soixante ou soixante-cinq
   ans (version `decrets_de_1954`).
+- >-
+  2026-12-27 — action 193 : l'agent dit son emploi, que le modèle présumait sédentaire ;
+  l'agent de conduite et celui du tableau B ont leurs soixante ans de 1954 à 2010, même
+  celui qui a quitté les trains après quinze ans, et ne sont pas maintenus après
+  soixante-sept, ni celui du tableau A.
 effet: >-
   Tout agent de la SNCF ou de la RATP, affilié au régime spécial, dont le départ saisi
   passe soixante-cinq ans depuis 2010 — soixante-sept pour les nés depuis 1962, et
-  soixante-dix depuis le 1er septembre 2023 par le maintien présumé — est admis à la
-  retraite à cette limite, et sa pension du régime spécial en part ; de 1954 à 2010, à
-  soixante-cinq ans (décrets n° 54-24 et n° 54-23). Approchée : la marche des générations
-  1957 à 1961 est supposée, le roulant n'est pas distingué, et aucune limite n'est opposée
-  avant 1954.
+  soixante-dix depuis le 1er septembre 2023 par le maintien présumé, hors de la conduite et
+  des deux tableaux — est admis à la retraite à cette limite, et sa pension du régime
+  spécial en part ; de 1954 à 2010, à soixante ans à qui conduit les trains ou les a conduits
+  quinze ans et à qui tient alors un emploi du tableau B, à soixante-cinq dans les autres cas
+  (décrets n° 54-24 et n° 54-23). Approchée : la
+  marche des générations 1957 à 1961 est supposée, et aucune limite n'est opposée avant
+  1954.

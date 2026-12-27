@@ -191,18 +191,19 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   à un départ pour carrière longue avant 2025 n'en garde pas les règles d'alors.
   L'agent sorti avant juillet 2008 est supposé avoir rendu à la caisse le reliquat
   de cotisations qu'elle lui aurait versé, sans quoi il n'a pas de pension.
-- **L'emploi des agents de la SNCF et de la RATP.** À la conduite des trains et au
-  « tableau B » de la RATP, le droit s'ouvre dès cinquante à cinquante-quatre ans ;
-  dans un autre emploi, cinq ans plus tard, et jusqu'à dix à la RATP. Le formulaire
-  ne demande pas l'emploi : le modèle suppose le premier à tous, pendant toutes leurs
-  années d'entreprise, et ne donne l'âge des autres qu'à celui qui n'a pas les années
-  de services que cet emploi demande et, à la SNCF, ne conduit plus à cet âge (fiche
-  `age_ouverture_sncf_ratp`). C'est trop tôt pour la plupart des cheminots, dont moins
-  d'un départ sur dix, en 2017, était d'un agent de conduite : la page de résultats le
-  dit. Le modèle sert à la mère le départ anticipé des parents (fiches
-  `depart_anticipe_parents_sncf` et `depart_anticipe_parents_ratp`), et non au père, à
-  qui la page le dit. Il ne sert pas celui de l'agent handicapé ni celui d'une maladie
-  de l'amiante.
+- **L'emploi des agents de la SNCF et de la RATP.** Il décide de l'âge du droit, de
+  cinquante à soixante-quatre ans, et le formulaire le demande avec le statut :
+  conduite des trains ou autre emploi à la SNCF ; stations et conduite (tableau B),
+  ateliers et entretien (tableau A) ou emploi sédentaire à la RATP (fiche
+  `age_ouverture_sncf_ratp`). Un relevé de carrière ne le dit pas : le modèle lit
+  alors hors de la conduite les années de SNCF, au tableau B celles de RATP, et dit à
+  l'assuré quel statut écrire à la place. À l'agent de la RATP qui a changé d'emploi, il
+  n'étale la réforme de 2023 que de trois mois par an, comme sa caisse depuis juin 2024,
+  ce qu'aucun texte publié ne dit. Il sert à la mère le départ anticipé des
+  parents (fiches `depart_anticipe_parents_sncf` et `depart_anticipe_parents_ratp`),
+  et non au père, à qui la page le dit. Il ne sert ni celui de l'agent handicapé, ni
+  celui d'une maladie de l'amiante, ni les années que des règlements ajoutent aux
+  services de conduite et des tableaux pour qui est entré avant 2009.
 - **L'agent que son régime spécial ne pensionne pas.** La SNCF, la RATP et les
   industries électriques et gazières ne servent de pension qu'après quinze ans
   de services, un an depuis juillet 2008. En deçà, le régime paie la part de ses
@@ -444,8 +445,8 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   `limite_age_sncf_ratp`), avec les seules exceptions que leur droit leur
   ouvre, et leurs pensions partent de la radiation ; approchés : la limite de
   l'ouvrier avant 2004, supposée de soixante ans, la marche des cheminots nés
-  de 1957 à 1961, supposée de quatre mois par génération, le roulant, traité en
-  sédentaire, et la durée d'assurance du contractuel, comptée par les années
+  de 1957 à 1961, supposée de quatre mois par génération, et la durée
+  d'assurance du contractuel, comptée par les années
   cotisées. Depuis l'étape 6, l'agent des industries électriques et gazières,
   le personnel de l'Opéra et l'agent de la SEITA ont la leur
   (`limite_age_ieg`, `limite_age_opera`, `limite_age_seita`) ; approchés : la

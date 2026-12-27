@@ -1144,18 +1144,18 @@ function ligneAnnuelle({
 }
 
 /**
- * L'année d'entrée dans ce statut parmi ces lignes — d'une carrière, ou d'un
- * relevé saisi —, null s'il n'y figure pas : sa première année d'emploi. Les
+ * L'année d'entrée dans ce statut, ou dans ces statuts pris ensemble, parmi ces lignes — d'une
+ * carrière, ou d'un relevé saisi —, null s'il n'y figure pas : sa première année d'emploi. Les
  * textes datent l'entrée du recrutement ou de l'installation, qu'une ligne ne
  * dit que par une année d'emploi : une année d'interruption sous le statut,
  * non travaillée, ne l'ouvre pas. Un statut qu'aucune année d'emploi ne porte
  * se date de sa première ligne. Voir le Python (`Carriere._entrees`).
  */
-export function anneeDEntree(lignes, affiliation) {
+export function anneeDEntree(lignes, ...affiliations) {
   let premiere = null;
   let emploi = null;
   for (const ligne of lignes) {
-    if (ligne.affiliation !== affiliation) continue;
+    if (!affiliations.includes(ligne.affiliation)) continue;
     if (premiere === null || ligne.annee < premiere) premiere = ligne.annee;
     if ((ligne.type_periode ?? "emploi") === "emploi"
       && (emploi === null || ligne.annee < emploi)) {
@@ -3380,7 +3380,10 @@ export const PROFIL_SMIC = "smic";
 export const PROFIL_SECTEUR_PAR_AFFILIATION = {
   agent_ieg: "D",
   agent_sncf: "H",
+  agent_sncf_conduite: "H",
   agent_ratp: "H",
+  agent_ratp_tableau_a: "H",
+  agent_ratp_sedentaire: "H",
   agent_chemins_fer_secondaires: "H",
   agent_port_strasbourg: "H",
   marin: "H",

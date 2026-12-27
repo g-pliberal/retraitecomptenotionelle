@@ -1418,6 +1418,7 @@ LECTURES_DU_DROIT = {
     "scenario_actuel.minimum_garanti.montant": tuple[float, Fiabilite] | None,
     "scenario_actuel.valeurs_point.achat": tuple[float, float, Fiabilite] | None,
     "scenario_actuel.valeurs_point.service": tuple[float, Fiabilite] | None,
+    "simulateur.carriere_parcours": carriere_relue,
     "simulateur.carriere_releve": carriere_relue,
     "simulateur.carriere_simple": carriere_relue,
 }

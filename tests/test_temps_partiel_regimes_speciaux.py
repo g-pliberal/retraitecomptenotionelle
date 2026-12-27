@@ -39,7 +39,7 @@ pytestmark = pytest.mark.rapide
 # liquidés. La durée d'assurance reste de 168 : le taux ne bouge pas.
 # Clé : (statut, régime, trimestres liquidés, durée requise, taux en %).
 CAS = {
-    "sncf": ("agent_sncf", "sncf", 148, 170, 75.0),
+    "sncf": ("agent_sncf_conduite", "sncf", 148, 170, 75.0),
     "ratp": ("agent_ratp", "ratp", 148, 170, 75.0),
     # L'agent de bureau des IEG n'a sa pension sans décote qu'à soixante-sept
     # ans : les quatre trimestres qui manquent à 172 lui coûtent 5 %.

@@ -26,14 +26,16 @@ from retraite_notionnelle import pont
 pytestmark = pytest.mark.rapide
 
 # Né le 1er janvier 1946, entré à 18 ans ; durée bien au-delà de la durée
-# requise. Clé : (statut, régime, âge de départ, taux attendu en %).
+# requise. À la SNCF et à la RATP, l'agent dont la limite d'âge est de
+# soixante-cinq ans, et non celui de la conduite ou du tableau B, arrêté à
+# soixante. Clé : (statut, régime, âge de départ, taux attendu en %).
 #   - départ en mai 2008 : l'ancien règlement, pas de surcote, 75 % ;
 #   - départ en novembre 2008 : juillet, août, septembre et octobre 2008
 #     après l'âge d'ouverture, 1,33 trimestre arrondi à 2, à 0,75 % :
 #     75 % × 1,015 = 76,125 % ;
 #   - départ en janvier 2009 : six mois, deux trimestres entiers : 76,125 %.
 CAS = {}
-for _statut, _regime in [("agent_sncf", "sncf"), ("agent_ratp", "ratp"),
+for _statut, _regime in [("agent_sncf", "sncf"), ("agent_ratp_sedentaire", "ratp"),
                          ("personnel_opera", "opera_de_paris"),
                          ("personnel_comedie_francaise", "comedie_francaise"),
                          ("clerc_de_notaire", "crpcen")]:

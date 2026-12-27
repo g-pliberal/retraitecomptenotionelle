@@ -788,7 +788,7 @@ def test_carriere_interrompue_perd_davantage_en_notionnel(simulateur):
 def test_regime_special_a_depart_precoce_est_le_plus_touche(simulateur):
     """Le cas emblématique : quinze ans d'anticipation."""
     sncf = simulateur.simuler(simulateur.carriere_simple(
-        annee_naissance=1955, sexe="H", affiliation="agent_sncf",
+        annee_naissance=1955, sexe="H", affiliation="agent_sncf_conduite",
         age_debut=20, age_liquidation=50,
     ))
     prive = simulateur.simuler(simulateur.carriere_simple(
@@ -1100,7 +1100,7 @@ def test_le_repli_est_compte_quand_aucune_serie_n_existe(simulateur):
     dans le décompte des années, et la fiabilité du scénario retombe.
     """
     carriere = simulateur.carriere_simple(
-        annee_naissance=1940, sexe="H", affiliation="agent_sncf",
+        annee_naissance=1940, sexe="H", affiliation="agent_sncf_conduite",
         age_debut=20, age_liquidation=50,
     )
     comparaison = simulateur.simuler(carriere)
@@ -1120,7 +1120,7 @@ def test_une_carriere_sncf_a_cheval_sur_1992_melange_les_deux(simulateur):
     repli lui prêtait l'effort d'un salarié du privé.
     """
     carriere = simulateur.carriere_simple(
-        annee_naissance=1955, sexe="H", affiliation="agent_sncf",
+        annee_naissance=1955, sexe="H", affiliation="agent_sncf_conduite",
         age_debut=20, age_liquidation=50, jour_naissance=15,
     )
     employeur = simulateur.simuler(carriere).contribution_employeur
@@ -1164,7 +1164,7 @@ def test_la_part_employeur_est_decomposee(simulateur, entiere):
 def test_les_scenarios_4_et_5_ne_qualifient_pas_la_fiabilite_d_ensemble(simulateur):
     """Un repli du scénario 4 ne doit pas dégrader l'étalon ni le scénario 2."""
     carriere = simulateur.carriere_simple(
-        annee_naissance=1955, sexe="H", affiliation="agent_sncf",
+        annee_naissance=1955, sexe="H", affiliation="agent_sncf_conduite",
         age_debut=20, age_liquidation=50,
     )
     comparaison = simulateur.simuler(carriere)
@@ -4996,7 +4996,7 @@ def test_la_decote_des_regimes_speciaux_arrive_quatre_ans_apres(simulateur):
 
     def agent(annee_naissance: int):
         return simulateur.carriere_simple(
-            annee_naissance=annee_naissance, sexe="H", affiliation="agent_sncf",
+            annee_naissance=annee_naissance, sexe="H", affiliation="agent_sncf_conduite",
             age_debut=25, age_liquidation=55, niveau_salaire=1.2,
         )
 
@@ -5064,7 +5064,7 @@ def test_la_decote_des_regimes_speciaux_se_lit_au_mois_et_borne_la_duree(simulat
             jour_naissance=1,
         )
 
-    carriere = agent("agent_sncf", 1967, 4, 20, 52.0)
+    carriere = agent("agent_sncf_conduite", 1967, 4, 20, 52.0)
     periode = simulateur.catalogue["sncf"].a_la_date(date_d_effet(carriere))
     coefficient, age_annulation, _ = liquider.decote_opposable(
         scenario, periode, carriere, carriere.annee_liquidation)
@@ -9246,7 +9246,7 @@ def test_la_derogation_ne_deborde_pas_sur_un_regime_special(simulateur):
     """
     carriere = simulateur.carriere_parcours(
         annee_naissance=1965, sexe="H", age_liquidation=57,
-        metiers=[Metier("agent_sncf", 20, 1.1),
+        metiers=[Metier("agent_sncf_conduite", 20, 1.1),
                  Metier("fonctionnaire_territorial_hospitalier_actif", 35, 1.1)],
     )
     scenario = simulateur.scenario_actuel

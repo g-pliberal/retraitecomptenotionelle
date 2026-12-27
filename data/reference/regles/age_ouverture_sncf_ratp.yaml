@@ -3,12 +3,14 @@ id: age_ouverture_sncf_ratp
 intitule: >-
   L'agent de conduite de la SNCF et l'agent du tableau B de la RATP ouvrent leur droit à pension à
   cinquante ans, relevés par génération née depuis 1967 jusqu'à cinquante-deux ans pour 1972, puis
-  jusqu'à cinquante-quatre ans pour 1980 dans les pensions de 2025 et après. À la SNCF, il faut
-  conduire encore, ou avoir conduit quinze ans ; à la RATP, vingt-cinq années de services dans
-  l'emploi : la réforme de 2011 y ajoute deux ans, de quatre mois par an de 2017 à 2022. L'agent qui
-  ne les a pas, « dans tous les autres cas », l'ouvre à cinquante-cinq ans à la SNCF et à soixante à
-  la RATP, relevés jusqu'à cinquante-sept et soixante-deux ans, puis cinquante-neuf et
-  soixante-quatre. Une année de services suffit depuis juillet 2008 ; il en fallait quinze.
+  jusqu'à cinquante-quatre ans pour 1980 dans les pensions de 2025 et après ; l'agent du tableau A de
+  la RATP, cinq ans plus tard. À la SNCF, il faut conduire encore, ou avoir conduit quinze ans ; à la
+  RATP, vingt-cinq années de services dans l'emploi : la réforme de 2011 y ajoute deux ans, de quatre
+  mois par an de 2017 à 2022. « Dans tous les autres cas », l'âge est de cinquante-cinq ans à la SNCF
+  et de soixante à la RATP, relevés jusqu'à cinquante-sept et soixante-deux ans, puis cinquante-neuf et
+  soixante-quatre ; la RATP l'abaisse au prorata des années faites à ses deux tableaux, et, à qui a
+  changé d'emploi, n'étale la réforme de 2023 que d'un trimestre par an jusqu'en 2031. Une année de
+  services suffit depuis juillet 2008 ; il en fallait quinze.
 domaine: age
 regimes: [ratp, sncf]
 etape: ouvrir_le_droit
@@ -17,8 +19,11 @@ etat: approchee
 lit:
 - la date de naissance de l'agent, dont la génération se lit à l'année
 - >-
-  les mois de ses services à la SNCF ou à la RATP, congés compris, où se cherche celui qui lui donne
-  les années de services que son emploi demande ; à la SNCF, le temps partiel de ces services
+  l'emploi de chaque période, que dit son statut : la conduite des trains ou un autre à la SNCF ; un
+  emploi du tableau B, du tableau A ou sédentaire à la RATP
+- >-
+  les mois de ses services dans chaque emploi, congés compris, où se cherche celui qui lui donne les
+  années que cet emploi demande ; à la SNCF, le temps partiel de ces services
 - >-
   à la SNCF, s'il conduit encore à l'âge des agents de conduite, reprend la conduite ensuite, ou part
   avant en conduisant
@@ -34,11 +39,19 @@ dates_qui_decident:
 # (droit/sncf_ratp.js) lit : `services_du_droit`, les années de services sans lesquelles aucun droit ne
 # s'ouvre ; `garde_les_droits_ouverts`, si qui a réuni ses conditions avant cette rédaction garde les
 # règles d'avant ; `relevement_en_mois`, les mois qui s'ajoutent aux années de services de l'emploi,
-# selon celle où l'agent atteint leur durée d'avant 2011 ; et, pour chaque régime, l'`emploi`, avec
-# la table de ses `ages` (`legislation/ages_regimes.csv`), les années de `services` qu'il demande,
-# `en_fonctions`, si exercer cet emploi à cet âge, ou le reprendre ensuite, en dispense, et
-# `a_quotite`, si le temps partiel n'y compte que pour sa fraction ; et les `autres` cas, avec la
-# table des leurs.
+# selon celle où l'agent atteint leur durée d'avant 2011 ; et, pour chaque régime, ses `emplois`, sous
+# le code que leur donne `legislation/affiliations.yaml`, chacun avec son `age` et celui de `reference`
+# de la décote, ou la table des `ages` de chaque génération (`legislation/ages_regimes.csv`), les années
+# de `services` qu'il demande, `en_fonctions`, si exercer cet emploi à cet âge, ou le reprendre ensuite,
+# en dispense, et `a_quotite`, si le temps partiel n'y compte que pour sa fraction ; les `autres` cas,
+# avec les leurs ; et ce que la RATP en retire `au_prorata` : les `annees` que chaque tableau retire à
+# l'âge quand l'agent a toutes celles qu'il demande, les `services` exigés, avant leur relèvement, ce
+# que les tableaux en retirent au plus, et `un_seul_emploi`, si l'agent d'un seul tableau y a droit ; sa
+# `reference_d_avant`, les dates entre lesquelles l'âge où la décote s'annule reste celui que donnaient
+# les `regles_du` jour qu'elle nomme, au mois où le droit s'ouvre ou à la pension si elle vient avant ;
+# enfin sa `derogation`, à qui a tenu plusieurs emplois : l'âge que lui donnaient les `regles_du` jour
+# qu'elle nomme, retardé des mois de `report_en_mois` selon l'année où il ouvrait son droit, s'il garde le
+# même emploi depuis le jour `emploi_garde_depuis`.
 versions:
 - id: reglements_d_avant_2008
   statut: supposee
@@ -60,11 +73,15 @@ versions:
       relevement_en_mois: {}
       regimes:
         sncf:
-          emploi: {ages: sncf_conduite_2011, services: 15, en_fonctions: true, a_quotite: true}
-          autres: {ages: sncf_autres_2011}
+          emplois:
+            conduite: {age: 50, reference: 55, services: 15, en_fonctions: true, a_quotite: true}
+          autres: {age: 55, reference: 60}
         ratp:
-          emploi: {ages: ratp_roulant_2011, services: 25}
-          autres: {ages: ratp_autres_2011}
+          emplois:
+            tableau_b: {age: 50, reference: 55, services: 25}
+            tableau_a: {age: 55, reference: 60, services: 25}
+          autres: {age: 60, reference: 65}
+          au_prorata: {annees: {tableau_b: 10, tableau_a: 5}, services: 30, services_au_plus: 5}
     droit: >-
       « L'âge légal de départ à la retraite est alors, à la SNCF, de 55 ans pour les agents dits
       "sédentaires" et de 50 ans pour les agents de conduite. À la RATP et dans les IEG, il
@@ -78,8 +95,9 @@ versions:
       coordination » (CRP RATP, même date), fiche `coordination_des_regimes_speciaux` ; la mère a ses
       propres droits, fiches `depart_anticipe_parents_sncf` et `depart_anticipe_parents_ratp`
     beneficiaire: >-
-      les agents de conduite et les autres agents du cadre permanent de la SNCF ; les agents du tableau
-      B et ceux du cas général de la RATP
+      les agents de conduite et les autres agents du cadre permanent de la SNCF ; à la RATP, les agents
+      du tableau B, surtout la conduite et les stations, ceux du tableau A, les ateliers, l'entretien et
+      les magasins, et les autres, dits sédentaires
   exemples: aucun trouvé
   exemples_cherches: >-
     le 27 décembre 2026, sur les pages de la CPRPF, dans les notes des deux caisses au Conseil
@@ -93,7 +111,9 @@ versions:
   - {id: LEGIARTI000019108259, article: "même décret, article 3, I", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "a droit à une pension de retraite proportionnelle dès qu'il a atteint l'âge correspondant à celui d'ouverture du droit à la retraite défini à l'article 1er"}
   - {id: LEGIARTI000019108298, article: "même décret, article 7, IV et V", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "à raison de la fraction de leur durée égale au rapport"}
   - {id: LEGIARTI000019104813, article: "décret n° 2008-637 (RATP), article 6", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "A l'âge de cinquante ans pour les assurés qui justifient de vingt-cinq années de services valables dans un emploi de la deuxième catégorie figurant au tableau B annexé au présent décret"}
-  - {id: LEGIARTI000020085587, article: "même article", en_vigueur: 2009-01-01, citation: "A l'âge de soixante ans dans tous les autres cas"}
+  - {id: LEGIARTI000020085587, article: "même article", en_vigueur: 2009-01-01, citation: "A l'âge de cinquante-cinq ans pour les assurés qui justifient de vingt-cinq années de services valables dans un emploi de la deuxième catégorie figurant au tableau A annexé au présent décret, sous réserve des dispositions des articles 8 à 11 ; 4° A l'âge de soixante ans dans tous les autres cas"}
+  - {id: LEGIARTI000019104809, article: "même décret, article 8", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Pour les assurés qui ont occupé des emplois de catégorie différente au regard du présent décret, l'âge exigible est obtenu en abaissant l'âge de soixante ans d'un temps égal"}
+  - {id: LEGIARTI000019104799, article: "même décret, article 2", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Sont classés en services sédentaires tous les emplois qui ne sont pas énumérés aux tableaux A et B annexés au présent décret"}
   - {id: LEGIARTI000019104843, article: "même décret, article 19, I, 1°", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "les périodes d'activité à temps partiel sont prises en compte comme des périodes d'activité à temps plein"}
   nee_de: LEGIARTI000019108252
   bornes:
@@ -104,25 +124,35 @@ versions:
       relevement_en_mois: {}
       regimes:
         sncf:
-          emploi: {ages: sncf_conduite_2011, services: 15, en_fonctions: true, a_quotite: true}
-          autres: {ages: sncf_autres_2011}
+          emplois:
+            conduite: {age: 50, reference: 55, services: 15, en_fonctions: true, a_quotite: true}
+          autres: {age: 55, reference: 60}
         ratp:
-          emploi: {ages: ratp_roulant_2011, services: 25}
-          autres: {ages: ratp_autres_2011}
+          emplois:
+            tableau_b: {age: 50, reference: 55, services: 25}
+            tableau_a: {age: 55, reference: 60, services: 25}
+          autres: {age: 60, reference: 65}
+          au_prorata: {annees: {tableau_b: 10, tableau_a: 5}, services: 30, services_au_plus: 5}
     droit: >-
       à la SNCF, « 1° Cinquante ans s'il remplit des fonctions d'agent de conduite [...] ou si,
       remplissant ou ayant rempli d'autres fonctions, il compte au moins quinze années d'affiliation
       dans l'un quelconque de ces emplois. 2° Cinquante-cinq ans dans tous les autres cas » (article
       1er, I) ; à la RATP, « 2° A l'âge de cinquante ans pour les assurés qui justifient de vingt-cinq
       années de services valables dans un emploi de la deuxième catégorie figurant au tableau B
-      [...] ; 4° A l'âge de soixante ans dans tous les autres cas » (article 6)
+      [...] ; 3° A l'âge de cinquante-cinq ans » pour ceux du tableau A, après autant d'années ; « 4° A
+      l'âge de soixante ans dans tous les autres cas » (article 6) ; à qui a tenu « des emplois de
+      catégorie différente », soixante ans moins deux cinquièmes de ses années au tableau B, dix ans au
+      plus, et un cinquième de celles au tableau A, cinq ans au plus, sans passer sous l'âge du plus
+      favorable des deux tableaux où il a servi (article 8)
     conditions: >-
       un an de services effectifs (SNCF, article 3, I ; RATP, article 6), les vingt-cinq ans de
       l'article 1er de la SNCF ne séparant que la pension « d'ancienneté » de la « proportionnelle »,
       ouvertes au même âge ; le temps partiel ne compte dans les quinze ans de conduite qu'« à raison
       de la fraction de leur durée » (SNCF, article 7, IV, 2°), et comme un temps plein dans les
-      vingt-cinq ans de la RATP (article 19, I, 1°) ; ni le service national ni le congé parental, que
-      la RATP range parmi les « services sédentaires » (article 19, II), ne sont de l'emploi ; les
+      vingt-cinq ans de la RATP (article 19, I, 1°) ; l'abaissement de l'article 8 demande trente ans de
+      services, moins un cinquième de ceux des deux tableaux, cinq ans au plus ; ni le service national ni
+      le congé parental, que la RATP range parmi les « services sédentaires » (article 19, II), ne sont de
+      l'emploi ; les
       tables d'âges sont celles de 2011, qui ne relèvent que l'âge de qui atteint le sien depuis 2017
     beneficiaire: les mêmes qu'avant
   exemples: aucun trouvé
@@ -138,37 +168,86 @@ versions:
   - {id: JORFARTI000023728762, article: "décret n° 2011-291, article 14, qui crée l'article 37-1 du décret n° 2008-639", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "L'âge d'ouverture du droit à pension de cinquante-deux ans mentionné au 1° du I de l'article 1er s'applique aux agents nés à compter du 1er janvier 1972"}
   - {id: LEGIARTI000029165223, article: "décret n° 2008-639, article 37-1, I", en_vigueur: 2017-01-01, citation: "n'est pas applicable aux agents qui ont accompli une durée d'affiliation de quinze ans"}
   - {id: LEGIARTI000023732842, article: "décret n° 2008-637 (RATP), article 6, rédaction du décret n° 2011-292", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "A l'âge de cinquante-deux ans pour les assurés qui justifient de vingt-sept années de services valables dans un emploi de la deuxième catégorie figurant au tableau B annexé au présent décret"}
-  - {id: LEGIARTI000029137534, article: "même article", en_vigueur: 2014-06-26, citation: "A l'âge de soixante-deux ans dans tous les autres cas"}
+  - {id: LEGIARTI000029137534, article: "même article", en_vigueur: 2014-06-26, citation: "A l'âge de cinquante-sept ans pour les assurés qui justifient de vingt-sept années de services valables dans un emploi de la deuxième catégorie figurant au tableau A"}
   - {id: LEGIARTI000042597138, article: "même article", en_vigueur: 2020-12-03, citation: "A l'âge de soixante-deux ans dans tous les autres cas"}
-  - {id: LEGIARTI000047910509, article: "même article", en_vigueur: 2023-09-01, citation: "A l'âge de soixante-deux ans dans tous les autres cas"}
-  - {id: LEGIARTI000050710734, article: "même article", en_vigueur: 2024-12-04, citation: "A l'âge de soixante-deux ans dans tous les autres cas"}
+  - {id: LEGIARTI000023732859, article: "même décret, article 8", en_vigueur: 2011-03-21, publie_le: 2011-03-20, citation: "un temps égal au rapport entre cette limite et la durée de service mentionnée au 2° de l'article 6"}
   nee_de: LEGIARTI000023733092
   bornes:
-    liquidation.date_effet: [2011-03-21, 2025-01-01]
+    liquidation.date_effet: [2011-03-21, 2023-09-01]
   contenu:
     parametres:
       services_du_droit: 1
       relevement_en_mois: {2017: 4, 2018: 8, 2019: 12, 2020: 16, 2021: 20, 2022: 24}
       regimes:
         sncf:
-          emploi: {ages: sncf_conduite_2011, services: 15, en_fonctions: true, a_quotite: true}
+          emplois:
+            conduite: {ages: sncf_conduite_2011, services: 15, en_fonctions: true, a_quotite: true}
           autres: {ages: sncf_autres_2011}
         ratp:
-          emploi: {ages: ratp_roulant_2011, services: 25}
+          emplois:
+            tableau_b: {ages: ratp_roulant_2011, services: 25}
+            tableau_a: {ages: ratp_tableau_a_2011, services: 25}
           autres: {ages: ratp_autres_2011}
+          au_prorata: {annees: {tableau_b: 10, tableau_a: 5}, services: 30, services_au_plus: 5}
     droit: >-
       « Cinquante-deux ans », avec « dix-sept années d'affiliation », et « Cinquante-sept ans dans tous
       les autres cas » (SNCF, article 1er, I) ; cinquante-deux ans et vingt-sept années de services au
-      tableau B, « soixante-deux ans dans tous les autres cas » (RATP, article 6) ; ces âges montent
-      de quatre mois par génération, de cinquante ans avant 1967 à cinquante-deux pour 1972, de
-      cinquante-cinq avant 1962 à cinquante-sept pour 1967, de soixante avant 1957 à soixante-deux
-      pour 1962 (SNCF, article 37-1, I ; RATP, article 51-1, II)
+      tableau B, cinquante-sept et autant d'années au tableau A, « soixante-deux ans dans tous les autres
+      cas » (RATP, article 6) ; ces âges montent de quatre mois par génération, de cinquante ans avant
+      1967 à cinquante-deux pour 1972, de cinquante-cinq avant 1962 à cinquante-sept pour 1967, de
+      soixante avant 1957 à soixante-deux pour 1962 (SNCF, article 37-1, I ; RATP, article 51-1, II) ;
+      l'article 8 suit l'âge des autres cas et les années de services que chaque tableau demande : dix
+      ans de moins pour qui en a autant au tableau B, cinq au tableau A, et la part qu'en fait qui en a
+      moins
     conditions: >-
       la durée de dix-sept ans « est abaissée : ― à quinze ans pour les agents qui atteignent la durée
       d'affiliation de quinze ans [...] avant le 1er janvier 2017 ; ― à quinze ans et quatre mois [...]
       en 2017 », et de quatre mois de plus chaque année jusqu'à dix-sept ans en 2022 (SNCF, article
-      37-1, I, 4°) ; de même, de vingt-cinq à vingt-sept ans, à la RATP (article 51-1, IV, 2°) ; un an
-      de services effectifs suffit toujours à ouvrir un droit
+      37-1, I, 4°) ; de même, à la RATP, de vingt-cinq à vingt-sept ans aux deux tableaux, et de trente à
+      trente-deux pour l'article 8 (article 51-1, IV) ; un an de services effectifs suffit toujours à
+      ouvrir un droit
+    beneficiaire: les mêmes qu'avant
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits que pour les règlements d'avant 2008
+- id: un_seul_emploi_2023
+  statut: lue
+  textes:
+  - {id: LEGIARTI000047910451, article: "décret n° 2008-637 (RATP), article 8, rédaction du décret n° 2023-690", en_vigueur: 2023-09-01, publie_le: 2023-07-30, citation: "Pour les assurés qui ont occupé des emplois de deuxième catégorie figurant aux tableaux A et B au regard du présent décret, l'âge exigible est obtenu en abaissant l'âge mentionné au 4° du II de l'article 6"}
+  - {id: LEGIARTI000050710653, article: "même article", en_vigueur: 2024-12-04, citation: "Pour les assurés qui ont occupé des emplois de deuxième catégorie figurant aux tableaux A et B"}
+  - {id: LEGIARTI000047910509, article: "même décret, article 6", en_vigueur: 2023-09-01, citation: "A l'âge de soixante-deux ans dans tous les autres cas"}
+  - {id: LEGIARTI000050710734, article: "même article", en_vigueur: 2024-12-04, citation: "A l'âge de soixante-deux ans dans tous les autres cas"}
+  nee_de: LEGIARTI000047910451
+  bornes:
+    liquidation.date_effet: [2023-09-01, 2025-01-01]
+  contenu:
+    parametres:
+      services_du_droit: 1
+      relevement_en_mois: {2017: 4, 2018: 8, 2019: 12, 2020: 16, 2021: 20, 2022: 24}
+      regimes:
+        sncf:
+          emplois:
+            conduite: {ages: sncf_conduite_2011, services: 15, en_fonctions: true, a_quotite: true}
+          autres: {ages: sncf_autres_2011}
+        ratp:
+          emplois:
+            tableau_b: {ages: ratp_roulant_2011, services: 25}
+            tableau_a: {ages: ratp_tableau_a_2011, services: 25}
+          autres: {ages: ratp_autres_2011}
+          au_prorata:
+            annees: {tableau_b: 10, tableau_a: 5}
+            services: 30
+            services_au_plus: 5
+            un_seul_emploi: true
+          reference_d_avant: {regles_du: "2023-08-31", depuis: "2025-01-01", avant: "2034-01-01"}
+    droit: >-
+      à la RATP, l'abaissement au prorata ne demande plus d'avoir occupé des emplois « de catégorie
+      différente » : il va à qui a « occupé des emplois de deuxième catégorie figurant aux tableaux A et
+      B » (article 8, I, A), et donc à l'agent d'un seul tableau parti avant ses vingt-sept ans de
+      services
+    conditions: >-
+      les mêmes ; rien ne change à la SNCF ; la décote de l'agent d'un seul tableau est à la fiche
+      `age_reference_decote_sncf_ratp`
     beneficiaire: les mêmes qu'avant
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -184,6 +263,8 @@ versions:
   - {id: LEGIARTI000048240179, article: "même décret, article 35, I bis", en_vigueur: 2023-10-22, publie_le: 2023-10-21, citation: "sont égaux à ceux applicables avant l'entrée en vigueur du décret n° 2023-967"}
   - {id: LEGIARTI000048897024, article: "même article", en_vigueur: 2024-01-07, citation: "sont égaux à ceux applicables avant l'entrée en vigueur du décret n° 2023-967"}
   - {id: LEGIARTI000047913991, article: "décret n° 2008-637 (RATP), article 6, II, rédaction du décret n° 2023-690", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "A l'âge de soixante-quatre ans dans tous les autres cas"}
+  - {id: LEGIARTI000050710653, article: "même décret, article 8, II", en_vigueur: 2024-12-04, citation: "Les dispositions du I ne peuvent avoir pour effet d'abaisser l'âge d'ouverture du droit à pension en dessous des âges mentionnés aux 2° et 3° du II de l'article 6"}
+  - {id: LEGIARTI000050710744, article: "même décret, article 2", en_vigueur: 2024-12-04, citation: "Sont classés en services sédentaires tous les emplois qui ne sont pas énumérés aux tableaux A et B annexés au présent décret"}
   - {id: LEGIARTI000050710714, article: "même décret, article 19, I, 1°", en_vigueur: 2024-12-04, citation: "les périodes d'activité à temps partiel sont prises en compte comme des périodes d'activité à temps plein"}
   - {id: LEGIARTI000047914257, article: "même décret, article 51-1, II, IV et IX", en_vigueur: 2025-01-01, publie_le: 2023-07-30, citation: "n'est pas applicable aux agents qui ont accompli une durée de services de vingt-cinq ans avant le 1er janvier 2022"}
   nee_de: LEGIARTI000048240230
@@ -196,52 +277,75 @@ versions:
       relevement_en_mois: {2017: 4, 2018: 8, 2019: 12, 2020: 16, 2021: 20, 2022: 24}
       regimes:
         sncf:
-          emploi: {ages: sncf_conduite_2023, services: 15, en_fonctions: true, a_quotite: true}
+          emplois:
+            conduite: {ages: sncf_conduite_2023, services: 15, en_fonctions: true, a_quotite: true}
           autres: {ages: sncf_autres_2023}
         ratp:
-          emploi: {ages: ratp_roulant_2023, services: 25}
+          emplois:
+            tableau_b: {ages: ratp_roulant_2023, services: 25}
+            tableau_a: {ages: ratp_tableau_a_2023, services: 25}
           autres: {ages: ratp_autres_2023}
+          au_prorata:
+            annees: {tableau_b: 10, tableau_a: 5}
+            services: 30
+            services_au_plus: 5
+            un_seul_emploi: true
+          reference_d_avant: {regles_du: "2023-08-31", depuis: "2025-01-01", avant: "2034-01-01"}
+          derogation:
+            regles_du: "2023-08-31"
+            emploi_garde_depuis: "2024-08-01"
+            report_en_mois: {2025: 3, 2026: 6, 2027: 9, 2028: 12, 2029: 15, 2030: 18, 2031: 21}
     droit: >-
-      cinquante-quatre ans pour l'agent de conduite et le tableau B, « Cinquante-neuf ans dans tous les
-      autres cas » à la SNCF (article 1er, I) et « soixante-quatre ans dans tous les autres cas » à la
-      RATP (article 6, II, 4°), par trimestre et par génération : de cinquante-deux ans et trois mois
-      pour 1973 à cinquante-quatre pour 1980, de cinquante-sept ans et trois mois pour 1968 à
-      cinquante-neuf pour 1975, de soixante-deux ans et trois mois pour 1963 à soixante-quatre pour
-      1970 (SNCF, article 37-1, I ; RATP, article 51-1, II)
+      cinquante-quatre ans pour l'agent de conduite et le tableau B, cinquante-neuf pour le tableau A,
+      « Cinquante-neuf ans dans tous les autres cas » à la SNCF (article 1er, I) et « soixante-quatre ans
+      dans tous les autres cas » à la RATP (article 6, II, 4°), par trimestre et par génération : de
+      cinquante-deux ans et trois mois pour 1973 à cinquante-quatre pour 1980, de cinquante-sept ans et
+      trois mois pour 1968 à cinquante-neuf pour 1975, de soixante-deux ans et trois mois pour 1963 à
+      soixante-quatre pour 1970 (SNCF, article 37-1, I ; RATP, article 51-1, II) ; l'abaissement au
+      prorata part de l'âge relevé des autres cas (article 8)
+    pratique: >-
+      à qui a tenu plusieurs emplois, la CRP RATP applique une dérogation que le décret n'écrit pas, « la
+      lettre ministérielle du 24 juin 2024 » : l'âge d'avant la réforme, plus « 3 mois supplémentaires pour
+      ceux dont les droits devaient s'ouvrir en 2025, 6 mois pour ceux prévus en 2026, et ainsi de suite
+      jusqu'en 2031 », « en fonction de votre tableau de service actuel et de votre situation
+      administrative arrêtée au 1er août 2024 » (lettre aux actifs n° 13, novembre 2024)
     conditions: >-
       « l'âge d'ouverture des droits et la durée des services [...] pour les assurés remplissant les
       conditions de liquidation de la pension avant le 1er janvier 2025 sont égaux à ceux applicables
       avant » la réforme (RATP, article 51-1, IX ; SNCF, article 35, I bis) ; les années de services de
       l'emploi ne changent pas
     beneficiaire: les mêmes qu'avant
-  exemples: aucun trouvé
-  exemples_cherches: >-
-    le 27 décembre 2026, aux mêmes endroits que pour les règlements d'avant 2008
+  exemples:
+  - crp_ratp_lettre_13_tableau_b
+  - crp_ratp_lettre_14_regis
+  - crp_ratp_lettre_14_regis_parti_en_2025
+  - crp_ratp_reforme_2023_sedentaire
 approximations:
-- version: [reglements_d_avant_2008, reforme_de_2008, reforme_de_2011, reforme_de_2023]
-  ecart: >-
-    l'agent est présumé agent de conduite à la SNCF, et du tableau B à la RATP, tout au long de ses
-    services : ceux qui ne le sont pas, contrôleurs, agents de gare, employés de bureau ou agents du
-    tableau A, n'ont pas de choix où le dire, et ouvrent au modèle leur droit de deux à dix ans trop
-    tôt s'ils ont les années de services que l'emploi présumé demande
-  effet: >-
-    non mesuré sur la population ; en 2017, les agents de conduite font moins de 10 % des départs de la
-    SNCF, et les agents qui partent dix ans plus tôt, ceux du tableau B, environ 40 % de ceux de la RATP
-    (Cour des comptes, juillet 2019)
-- version: [reforme_de_2008, reforme_de_2011, reforme_de_2023]
+- version: [reglements_d_avant_2008, reforme_de_2008, reforme_de_2011, un_seul_emploi_2023, reforme_de_2023]
   regime: ratp
   ecart: >-
-    l'agent qui a tenu des emplois de catégories différentes ouvre son droit à un âge compris entre
-    les deux, abaissé au prorata (article 8) : la saisie ne le dit pas
-  effet: aucun à qui n'a tenu que des emplois du tableau B, le seul que le modèle présume
-- version: [reforme_de_2011, reforme_de_2023]
+    les années de chaque emploi se comptent au mois, et la caisse les compte au jour : elle a daté du
+    9 avril 2031 le droit de l'agent de son exemple, que le modèle ouvre le même mois
+  effet: un mois au plus, à qui a pris ou quitté son emploi en cours de mois
+- version: [reforme_de_2023]
+  regime: ratp
+  ecart: >-
+    la dérogation de juin 2024 n'est publiée que par la caisse, qui l'a écrite à chacun des agents
+    concernés sur sa situation au 1er août 2024, et prévient qu'un changement ultérieur, d'emploi ou de
+    situation administrative, peut la remettre en cause : le modèle la donne à qui a tenu plusieurs
+    emplois et garde le sien sans interruption, congé de maladie compris, la retire à qui en change ou
+    prend un congé parental, et n'en voit pas les autres motifs d'exclusion
+  effet: >-
+    à l'agent que la caisse en aurait écarté, un droit ouvert jusqu'à vingt et un mois trop tôt ; à
+    celui à qui elle l'aurait laissée, d'autant trop tard ; non mesuré
+- version: [reforme_de_2011, un_seul_emploi_2023, reforme_de_2023]
   ecart: >-
     l'agent qui a fait ses quinze ans de conduite, ou ses vingt-cinq ans au tableau B, avant le 21 mars
     2011, puis a changé d'emploi ou quitté l'entreprise, échappe à leur relèvement (SNCF, article 37-1,
     I, 5° ; RATP, article 51-1, IV, 2°) : il les a faits avant 2017, et le modèle les lui garde sans
     lire l'exception
   effet: aucun
-- version: [reglements_d_avant_2008, reforme_de_2008, reforme_de_2011, reforme_de_2023]
+- version: [reglements_d_avant_2008, reforme_de_2008, reforme_de_2011, un_seul_emploi_2023, reforme_de_2023]
   ecart: >-
     à l'agent mis en réforme, dont la dernière année à la SNCF ou à la RATP est une invalidité, le
     modèle ouvre le droit à l'âge de l'emploi sans lui demander ses années de services : les deux
@@ -251,23 +355,18 @@ approximations:
   effet: >-
     l'agent touche cette pension plus tard qu'au droit, et moindre s'il part avant l'âge où la décote
     s'annule ; non mesuré
-- version: [reforme_de_2008, reforme_de_2011, reforme_de_2023]
+- version: [reforme_de_2008, reforme_de_2011, un_seul_emploi_2023, reforme_de_2023]
   ecart: >-
     d'autres départs anticipés ne sont pas servis : l'assuré ou le conjoint atteint d'une infirmité ou
     d'une maladie incurable, après quinze ans de services (RATP, article 6, 1°, c), et l'agent
     handicapé, que la saisie ne distingue pas de l'invalide
   effet: ces agents ouvrent leur droit trop tard au modèle ; non mesuré
-- version: [reglements_d_avant_2008, reforme_de_2008, reforme_de_2011, reforme_de_2023]
+- version: [reglements_d_avant_2008, reforme_de_2008, reforme_de_2011, un_seul_emploi_2023, reforme_de_2023]
   regime: sncf
   ecart: >-
     l'apprenti « qui n'[a] pas été admis au cadre permanent » n'a pas de pension proportionnelle
     (article 3, I) : le modèle ne distingue pas l'apprentissage
   effet: aucun à qui a fait sa carrière au cadre permanent
-presomptions:
-  emploi_de_conduite_ou_du_tableau_b: >-
-    l'emploi de l'agent pendant tous ses services à la SNCF ou à la RATP, celui que l'agrégat des
-    catégories actives lui prête ; le classement retiré, comme pour chiffrer le coût des départs
-    anticipés, il n'a que l'âge des autres cas
 textes_sans_effet:
 - id: LEGIARTI000052292971
   article: décret n° 2008-637 (RATP), article 51
@@ -277,17 +376,18 @@ textes_sans_effet:
     2008, que le I de l'article 6 porte depuis le 1er septembre 2023 (LEGIARTI000047910509) ; il ne
     reste à l'article 51 que la durée requise et le coefficient de minoration
 effet: >-
-  Le modèle ouvrait à cinquante ans ou un peu plus le droit de tout agent des deux entreprises, quelles
-  que fussent ses années de services. L'agente du tableau B née en janvier 1970, entrée à la RATP en
-  janvier 2002 et partie à soixante-quatre ans, ouvrait le sien à cinquante et un ans et quatre mois ;
-  elle l'ouvre désormais au mois où elle a ses vingt-sept ans de services, en décembre 2028, à la veille
-  de ses cinquante-neuf ans, et doit 171 trimestres au lieu de 168 : 32 648 € par an au lieu de
-  33 231 €, au salaire moyen. À la SNCF, l'agent qui a conduit moins de quinze ans et qui a quitté
-  l'entreprise attend l'âge des autres agents, de cinquante-cinq à cinquante-neuf ans : né en janvier
-  1960, conducteur de 1999 à 2008, il ouvre son droit à cinquante-cinq ans et non à cinquante, et la
-  SNCF lui sert 7 210 € par an, à soixante-deux ans, au lieu de 7 585 €. Qui conduit encore à l'âge des
-  agents de conduite le garde, quelles que soient ses années ; qui reprend la conduite ensuite ouvre son
-  droit en la reprenant.
+  Le modèle ouvrait à cinquante ans ou un peu plus le droit de tout agent des deux entreprises, quels
+  que fussent son emploi et ses années de services. Né en janvier 1970, entré en janvier 1995 et payé
+  au salaire moyen, l'agent de la SNCF qui ne conduit pas ouvre désormais le sien à cinquante-sept ans
+  et neuf mois, et non à cinquante et un ans et quatre mois ; il doit 170 trimestres au lieu de 168, et
+  touche, parti à soixante ans, 29 370 € par an au lieu de 32 569 €. À la RATP, le même agent l'ouvre
+  au même âge dans un emploi du tableau A, à soixante-quatre ans dans un emploi sédentaire, pour
+  33 625 € au lieu de 40 500 €, et à cinquante-sept ans, par la dérogation de juin 2024, s'il a fait
+  quinze ans au tableau B avant un emploi sédentaire ; sans elle, à cinquante-huit ans et six mois. Qui a
+  quitté le tableau B avant ses vingt-sept ans de services n'attend plus l'âge des autres cas : entré en
+  2000 et parti en 2020, il ouvre son droit en avril 2028, à cinquante-huit ans et quatre mois, et non à
+  soixante-quatre ans. L'agent de conduite, et celui du tableau B qui a ses vingt-sept ans, gardent leur
+  âge et leur pension.
 sources:
   lu_le: 2026-12-27
   prochaine_relecture: 2027-12-27
@@ -297,17 +397,59 @@ sources:
     pour la pension « proportionnelle » de la SNCF, sans distinguer l'agent de conduite. Le I de
     l'article 3 l'ouvre à « l'âge correspondant à celui d'ouverture du droit à la retraite défini à
     l'article 1er », qui est celui de l'emploi : le modèle suit le texte.
+  - >-
+    L'agent qui a quitté la SNCF en conduisant, avant l'âge et sans ses quinze ou dix-sept années de
+    conduite. L'article 1er ouvre l'âge des conducteurs à l'agent « quittant ou ayant quitté » l'entreprise
+    « s'il remplit des fonctions d'agent de conduite […] ou si, remplissant ou ayant rempli d'autres
+    fonctions, il compte » ces années. Le modèle lit ce présent au jour où l'agent a l'âge : il ne les
+    remplit plus, et attend l'âge des autres cas. Lu au jour où il quitte l'entreprise, le texte lui
+    ouvrirait celui des conducteurs.
+  - >-
+    Le plancher de l'article 8 de la RATP, avant septembre 2023 : ni « en dessous de cinquante ans » à
+    qui a tenu un emploi du tableau B, « ni en dessous de cinquante-cinq ans » à qui en a tenu un « de
+    première ou de deuxième catégorie figurant au tableau A ». Lu à la lettre, le second vaut pour
+    quiconque a tenu un emploi sédentaire, et le premier ne sert plus à personne, l'article ne visant que
+    des carrières mixtes. Le modèle retient le plancher du plus favorable des deux tableaux où l'agent a
+    servi, que la rédaction de 2023 écrit : l'âge de qui en a occupé plusieurs « ne peut être inférieur à
+    l'âge mentionné au 2° ».
+  - >-
+    La RATP, avant septembre 2023, pour l'agent qui a tenu les deux tableaux et aucun emploi sédentaire :
+    l'article 8 veut des « emplois de catégorie différente », et l'article 2 n'en a que deux, les
+    services sédentaires et les services actifs, où sont les deux tableaux. Lu à la lettre, il ne lui
+    abaisse rien ; le modèle le lui applique, comme la rédaction de 2023, qui vise « des emplois de
+    deuxième catégorie figurant aux tableaux A et B ».
+  - >-
+    Les trente à trente-deux ans de services de l'article 8, à qui a quitté la RATP sans les avoir. Le texte
+    les veut faits ; la caisse ouvre en avril 2032 le droit de l'agent de son exemple, parti en 2025 avec
+    vingt-six ans et demi, quand il lui en faudrait vingt-huit et quatre mois. Le modèle la suit, et
+    compte ces services comme s'il était resté, pour que partir n'avance jamais le droit : à qui en a très
+    peu, il vient à l'âge où il les aurait eus, une date que la caisse n'a pas donnée. Sa lettre dit
+    seulement que la date dépend alors des années faites à chaque tableau ; elle se lirait aussi comme
+    une dispense de toute durée de services. Le modèle relève de même ces trente ans selon l'année où il
+    les aurait faits : le IV de l'article 51-1, qui n'épargne les trente-deux ans qu'à qui a « accompli »
+    les trente avant 2022, se lirait aussi comme trente-deux ans à tous ceux qui sont partis plus tôt.
+  - >-
+    L'agent d'un seul tableau de la RATP dont le nouvel article 8 ouvre le droit entre septembre 2023 et
+    décembre 2024, et qui part ensuite. Le IX de l'article 51-1 lui garde l'âge « applicable avant »
+    le décret n° 2023-690, qui ne l'abaissait pas encore ; le modèle lui garde le droit que la rédaction
+    en vigueur lui a ouvert.
   a_relire:
   - >-
     Les règlements des deux entreprises d'avant juillet 2008 (règlement de retraites de la SNCF ;
     règlement annexé au décret du 23 septembre 1959 pour la RATP), que les index du dépôt ne portent
     pas : leurs âges, leurs années de services et la durée minimale de quinze ans.
+  - >-
+    La pratique de la RATP avant septembre 2023 pour l'agent d'un seul tableau parti sans ses années : le
+    texte ne lui donne que l'âge des autres cas, et la caisse n'en publie rien.
+  - >-
+    La lettre ministérielle du 24 juin 2024, que rien ne publie, et la seconde note que l'UNSA de la RATP
+    annonçait pour la compléter : à demander à la caisse, avec les agents qu'elles écartent.
   lectures:
   - type: legifrance
     reference: >-
       décret n° 2008-639 du 30 juin 2008 (SNCF), articles 1er, 3, 7, 13, 35 et 37-1, et décret n°
-      2008-637 du 30 juin 2008 (RATP), articles 6, 8, 9, 19, 24, 51 et 51-1, toutes leurs rédactions,
-      confrontées par script dans l'index LEGI du dépôt
+      2008-637 du 30 juin 2008 (RATP), articles 2, 6, 8 à 12, 19, 24, 51 et 51-1 et tableaux A et B,
+      toutes leurs rédactions, confrontées par script dans l'index LEGI du dépôt
     date: 2026-12-27
   - type: jorf
     reference: >-
@@ -332,27 +474,63 @@ sources:
       catégories et l'agent parti avant quinze ans de services
     url: https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_RATP_vf.pdf
     date: 2026-12-27
+  - type: autre
+    reference: >-
+      CRP RATP, lettre aux actifs n° 14, janvier 2025 : l'abaissement au prorata des années aux deux
+      tableaux, l'exemple de Régis, et ses droits figés s'il quitte l'entreprise ; lue par les extraits
+      d'un moteur de recherche, le site refusant la lecture automatique
+    url: https://www.crpratp.fr/documents/10184/1310324/Newsletter+n%C2%B014/226d4526-78b5-4f46-9f5a-b56d8a4c1724
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CRP RATP, lettre aux actifs n° 13, novembre 2024 : l'agent du tableau B dont le droit attend les
+      vingt-sept ans de services ; la dérogation de juin 2024 et son calendrier, que le simulateur de la
+      caisse « n'affichera pas » ; lue de même
+    url: https://www.crpratp.fr/documents/10184/1310324/Newsletter+n%C2%B013/fce76cf2-bdaf-497e-9f3b-cb6dd31f540d
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CRP RATP, lettre spéciale sur la réforme des retraites de 2023, troisième version : l'exemple d'un
+      agent sédentaire né en 1966 ; lue de même
+    url: https://crpratp.fr/documents/10184/1310324/Newsletter+r%C3%A9forme+2023+V3/97366fd5-da8a-4c3d-99bc-eb7beb442ed1
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CGT-RATP, 21 septembre 2024, « Réforme des retraites 2024 : carrière mixte », le même calendrier année
+      par année, pour cinq à six cents agents ; UNSA Groupe RATP, 11 et 26 octobre 2024, les agents
+      concernés, passés par plusieurs tableaux ; lues de même
+    url: https://www.cgt-ratp.fr/reforme-des-retraites-2024-carriere-mixte/
+    date: 2026-12-27
 historique:
 - >-
   2026-12-27 — écrite (action 193) : l'âge suit les années de services de l'emploi ; les tables
   `sncf_autres_2011`, `sncf_autres_2023`, `ratp_autres_2011` et `ratp_autres_2023` portent celui des
   autres cas.
+- >-
+  2026-12-27 — l'agent dit son emploi, que le modèle supposait à tous le plus favorable : trois statuts
+  de plus, le tableau A et l'article 8 de la RATP, les tables `ratp_tableau_a_2011` et
+  `ratp_tableau_a_2023`, la version `un_seul_emploi_2023`, et la dérogation de juin 2024.
 reformes:
 - regimes_speciaux_2008
 - speciaux_bornes_2017
 - reforme_2023
 code:
   moteur: >-
-    Le module `sncf_ratp` cherche dans chaque rédaction le droit le plus précoce : l'âge de l'emploi, à
-    qui en a les années de services, relevées selon l'année où il en a la durée d'avant 2011, ou, à la
-    SNCF, à qui conduit encore à cet âge, reprend la conduite ensuite ou part avant en conduisant ;
-    l'âge des autres cas ; et ceux des parents. Il lit les rédactions dans l'ordre, jusqu'à la première
+    Le module `sncf_ratp` cherche dans chaque rédaction le droit le plus précoce : l'âge de chaque emploi
+    que le statut des périodes nomme, à qui en a les années de services, relevées selon l'année où il en
+    a la durée d'avant 2011, ou, à la SNCF, à qui conduit encore à cet âge, reprend la conduite ensuite
+    ou part avant en conduisant ; l'âge des autres cas, et, à la RATP, celui que l'article 8 en abaisse au
+    prorata, cherché au mois, ou celui de la dérogation de juin 2024 ; et ceux des parents. Il lit les
+    rédactions dans l'ordre, jusqu'à la première
     qui ouvre le droit pendant qu'elle est en vigueur, et celle de 2025 laisse ses règles d'avant à qui
     a réuni ses conditions plus tôt. L'âge de référence de la décote est, avant ce que l'année en
     retranche, le plus bas de ceux des droits ouverts au jour de la pension.
   javascript: >-
     moteur/js/droit/sncf_ratp.js : ouvertureDuDroit, ageDAnnulationDeLaDecote, situationDeLAgent,
-    rangDeLaDureeAQuotite, rangAuPoste, droitAUnAge, effetDeLEmploiSuppose ; moteur/js/droit/regimes_speciaux.js : premiereOuverture,
+    rangDeLaDureeAQuotite, rangDansLEmploi, rangAuPoste, conditionsDe, droitAuProrata,
+    droitParDerogation, gardeSonEmploi, droitsDe, droitsEnFonctions, droitAUnAge ;
+    moteur/js/regimes.js : Affiliations.emploi ;
+    moteur/js/droit/regimes_speciaux.js : premiereOuverture,
     premierDroit, auxServicesDuDroit, emploiEtConges, rangDeLaDureeRelevee, relevementDeLaDuree ;
     moteur/js/droit/coordonner.js : misEnReforme, periodesSansEmploi ; moteur/js/droit/ouvrir.js :
     ageOuvertureDesServices, ageAnnulationDeLaDecote, moisDeLAge, ageSurcoteDuDroitOuvertAvant
@@ -360,5 +538,8 @@ code:
     contenu.parametres de chaque version : services_du_droit, garde_les_droits_ouverts,
     relevement_en_mois, regimes ;
     legislation/ages_regimes.csv : sncf_conduite_2011, sncf_conduite_2023, sncf_autres_2011,
-    sncf_autres_2023, ratp_roulant_2011, ratp_roulant_2023, ratp_autres_2011, ratp_autres_2023
-  tests: [tests/test_ouverture_du_droit_sncf_ratp.py, tests/test_sncf_ratp.py]
+    sncf_autres_2023, ratp_roulant_2011, ratp_roulant_2023, ratp_tableau_a_2011, ratp_tableau_a_2023,
+    ratp_autres_2011, ratp_autres_2023 ; legislation/affiliations.yaml :
+    affiliations.agent_sncf_conduite.emploi, affiliations.agent_ratp.emploi,
+    affiliations.agent_ratp_tableau_a.emploi
+  tests: [tests/test_emploi_sncf_ratp.py, tests/test_ouverture_du_droit_sncf_ratp.py, tests/test_sncf_ratp.py]

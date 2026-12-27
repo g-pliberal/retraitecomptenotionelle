@@ -386,8 +386,8 @@ function dansLesCadres(moteur, carriere, duRegime) {
 
 /**
  * Les périodes sans emploi que `compte(ligne)` range parmi ces services : leur `annee`, la
- * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`, et leur `debut` et leurs `mois`,
- * placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant, ou aux
+ * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`, leur `statut`, et leur `debut` et leurs
+ * `mois`, placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant, ou aux
  * `anneesDeConge` que le règlement de l'agent lui compte, sauf `entier`, quand `compte` l'a déjà borné.
  */
 export function periodesSansEmploi(carriere, services, compte,
@@ -420,7 +420,8 @@ export function periodesSansEmploi(carriere, services, compte,
     const debut = fins.get(annee) ?? 1;
     const mois = Math.min(Math.round(part * MOIS_PAR_AN), MOIS_PAR_AN + 1 - debut);
     fins.set(annee, debut + mois);
-    comptees.push({ annee, part, motif: ligne.type_periode, debut, mois });
+    comptees.push({
+      annee, part, motif: ligne.type_periode, statut: ligne.affiliation, debut, mois });
   }
   return comptees;
 }

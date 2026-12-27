@@ -30,7 +30,7 @@
  */
 
 import { DateMois } from "../calendrier.js";
-import { AnneeCarriere, dureeServie, finDeLaTranche } from "../carriere.js";
+import { AnneeCarriere, dureeServie, finDeLaTranche, moisDeLaDuree } from "../carriere.js";
 import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import { servicesActifsRequis } from "./compter.js";
@@ -147,7 +147,8 @@ export function emploiDe(moteur, affiliation, annee, entree = null) {
   const active = moteur.affiliations.categorieActive(affiliation);
   const propre = [...regimes].sort().find((code) => code in FICHE_DU_REGIME);
   if (propre !== undefined) {
-    return [FICHE_DU_REGIME[propre], active ? ACTIVE : SEDENTAIRE];
+    return [FICHE_DU_REGIME[propre], moteur.affiliations.emploi(affiliation)
+      ?? (active ? ACTIVE : SEDENTAIRE)];
   }
   if (!regimes.some((code) => REGIMES_RADIES.has(code))) {
     return null;
@@ -320,10 +321,33 @@ function ageDesTravauxInsalubres(moteur, carriere, classement) {
 }
 
 /**
+ * La classe de l'agent sous les décrets de 1954, la veille de leur limite la plus basse : l'emploi dont
+ * il a tant d'années (`annees_de_l_emploi`), même s'il l'a quitté, la SNCF admettant à soixante ans les
+ * agents « dont l'âge d'ouverture du droit à pension d'ancienneté est fixé à cinquante ans » (décret
+ * n° 54-24, article 3) ; sinon celui qu'il tient ce jour-là, la RATP y admettant ceux « qui occupent un
+ * emploi classé » au tableau B (décret n° 54-23, article 3) ; sinon son dernier, `classe`.
+ */
+function classeAuJourDeLaLimite(moteur, carriere, nom, parametres, classe) {
+  const { annees_de_l_emploi: annees, limites } = parametres;
+  const veille = carriere.dateDeLAge(Math.min(...Object.values(limites))).rang - 1;
+  const siennes = carriere.tranchesDeService(() => true).flatMap((tranche) => {
+    const emploi = emploiDeLaLigne(
+      moteur, carriere, { affiliation: tranche.statut, annee: tranche.annee });
+    const { rang } = new DateMois(tranche.annee, tranche.debut);
+    return emploi?.[0] === nom && rang <= veille ? [{ ...tranche, rang, emploi: emploi[1] }] : [];
+  });
+  const acquis = Object.keys(annees).find((emploi) => (moisDeLaDuree(
+    siennes.filter((tranche) => tranche.emploi === emploi), annees[emploi])?.rang ?? Infinity)
+      <= veille);
+  return acquis ?? siennes.find(({ rang, mois: duree }) => veille < rang + duree)?.emploi ?? classe;
+}
+
+/**
  * La limite d'âge de cette classe, en mois, la version qui la donne, et le jour
  * où l'agent l'atteint, son anniversaire ou le premier jour de la version qui
  * la crée ; une version peut prêter à l'agent la classe que le modèle lui
- * présume (`classe_presumee`), et ne s'atteindre qu'avec des années de services.
+ * présume (`classe_presumee`), lire son emploi au jour de la limite
+ * (`classeAuJourDeLaLimite`), et ne s'atteindre qu'avec des années de services.
  * `null` à qui n'a jamais celles de la classe active (`services_insalubres`).
  */
 function limiteDe(moteur, carriere, nom, classe) {
@@ -343,7 +367,10 @@ function limiteDe(moteur, carriere, nom, classe) {
     if (reunis === null) {
       continue;
     }
-    for (let [debut, fin, m] of morceaux(carriere, version, parametres.classe_presumee ?? classe)) {
+    const sienne = parametres.annees_de_l_emploi
+      ? classeAuJourDeLaLimite(moteur, carriere, nom, parametres, classe)
+      : parametres.classe_presumee ?? classe;
+    for (let [debut, fin, m] of morceaux(carriere, version, sienne)) {
       m = Math.max(m, reunis);
       if (parametres.services_requis !== undefined) {
         m = auTermeDesServices(moteur, carriere, nom, m, parametres);

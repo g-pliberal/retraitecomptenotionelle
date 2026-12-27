@@ -1158,19 +1158,22 @@ function verifierStatutsReleve(affiliations, carriere) {
 function moisDEntree(affiliations, saisie, releve) {
   const emplois = releve.filter((ligne) => ligne.type_periode === "emploi");
   return Object.fromEntries(saisie.entrees.filter(([code]) => {
-    const annee = anneeDEntree(emplois, code);
+    const annee = anneeDEntree(emplois, ...affiliations.statutsDuContrat(code));
     return annee !== null && saisie.moisDEntreeDit(code, annee) !== null
       && affiliations.fermetureEnCoursDAnnee(code, annee) !== null;
   }));
 }
 
-/** `[fermeture, entrée]` si ce statut se déclare trop tard, sinon `null`. */
+/**
+ * `[fermeture, entrée]` si ce statut se déclare trop tard, sinon `null`. Changer d'emploi dans
+ * l'entreprise n'est pas y entrer (`Affiliations.entreeAuContrat`).
+ */
 function statutFerme(affiliations, carriere, code) {
   const fermeture = affiliations.fermetureEntrants(code);
   if (fermeture === null) {
     return null;
   }
-  const entree = carriere.dateEntree(code);
+  const entree = affiliations.entreeAuContrat(carriere, code);
   if (entree === null || entree.rang < fermeture.rang) {
     return null;
   }

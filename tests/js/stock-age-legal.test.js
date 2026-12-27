@@ -110,7 +110,7 @@ test("droit_commun : parti avant l'âge légal de sa génération, il garde le d
   // Un agent de conduite de la SNCF né en 1960, parti à cinquante-deux ans en
   // 2012 : son régime lui ouvrait la retraite à cinquante ans, le régime
   // général à soixante-deux.
-  const options = { annee_naissance: 1960, affiliation: "agent_sncf", age_debut: 20, age_liquidation: 52 };
+  const options = { annee_naissance: 1960, affiliation: "agent_sncf_conduite", age_debut: 20, age_liquidation: 52 };
   const droit = simuler(null, options);
   const commun = simuler("droit_commun", options);
   const simulateur = sous("tout_droit");

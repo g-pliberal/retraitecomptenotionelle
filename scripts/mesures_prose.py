@@ -127,7 +127,7 @@ EXEMPLES = {
                       "depart": "64", "primes": "0.2", "profil": "ascendant"},
     # L'agent de conduite de l'introduction du README, parti à cinquante ans
     # avant la bascule : ses scénarios 3 et 5 sont le système actuel.
-    "sncf": {"generation": "1955", "sexe": "H", "affiliation": "agent_sncf",
+    "sncf": {"generation": "1955", "sexe": "H", "affiliation": "agent_sncf_conduite",
              "debut": "20", "depart": "50", "niveau": "1.1", "profil": "ascendant"},
     # Deux salariés du privé non cadres, actifs à la bascule, pour la fiche
     # de paie : au salaire moyen, et au SMIC — le niveau et le profil plat du

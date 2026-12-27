@@ -1135,6 +1135,8 @@ const FONCTIONS_DU_DROIT = {
   "scenario_actuel.valeurs_point.service":
     (moteur, ...valeurs) => moteur.valeursPoint.service(...valeurs),
   // Ses lignes de relevé, `LigneRelevee` du Python, passent par leurs champs.
+  "simulateur.carriere_parcours": (simulateur, options) => carriereEnDonnees(
+    simulateur.carriereParcours(optionsDeCarriere(options))),
   "simulateur.carriere_releve":
     (simulateur, options) => carriereEnDonnees(simulateur.carriereReleve(options)),
   "simulateur.carriere_simple":

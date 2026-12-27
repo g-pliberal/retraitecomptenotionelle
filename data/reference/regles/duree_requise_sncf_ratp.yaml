@@ -426,23 +426,15 @@ approximations:
     durée par année de l'article 12-1 à l'agent de conduite né d'avril à décembre 1975 ou
     d'octobre à décembre 1977
   effet: non mesuré
-- version: [calendrier_de_2008, table_de_2014, tables_de_2023]
-  ecart: >-
-    le formulaire ne demande pas l'emploi : le modèle suppose l'agent à la conduite des trains
-    ou au tableau B de la RATP toutes ses années d'entreprise, et ne lit la durée des autres
-    agents qu'à celui qui n'a pas les années de services de cet emploi
-  effet: >-
-    deux trimestres de moins à l'agent de la SNCF né en 1970 qui n'a jamais conduit, 168 au
-    lieu de 170
 effet: >-
   Les deux fiches lisaient la table commune, suspension de 2026 comprise. Elles
   lisent désormais la leur (`duree_requise_table`, dans `legislation/duree_requise_regimes_speciaux.csv`),
   sur les périodes de 2025 et après ; en deçà de la première génération de la table,
   la table commune reste le repli. L'agent de conduite né en 1975 doit 170 trimestres
   et non 172 ; celui né en 1980 compte sa décote par la durée sur 162. Depuis le
-  27 décembre 2026, l'agent qui part sans les années de services de son emploi lit la
-  durée des autres agents : à la SNCF, né en 1970, 170 trimestres et non 168 (1° du I
-  bis de l'article 35). Depuis le 2 novembre 2026, l'agent qui réunit les
+  27 décembre 2026, la durée est celle de l'emploi que dit le statut : l'agent de la SNCF
+  né en 1970 qui ne conduit pas doit 170 trimestres et non 168 (1° du I bis de
+  l'article 35), le sédentaire de la RATP 172 et non 168. Depuis le 2 novembre 2026, l'agent qui réunit les
   conditions avant cinquante-cinq ans (SNCF) ou soixante ans (RATP) de juillet 2019 à 2024
   lit la table de 2014 à la génération qui atteint cet âge ce mois-là (`age_de_lecture`),
   et le roulant de la RATP qui les réunit depuis 2025 doit la durée par année de l'article
@@ -551,6 +543,11 @@ historique:
   193) : la table des autres agents de la SNCF (`sncf_autres`), le calendrier de 2008 lu au
   mois des cinquante-cinq ans (SNCF) ou des soixante ans (RATP), et la durée par année de
   l'article 12-1 à la mère d'un enfant invalide (`sncf_avant_55`).
+- >-
+  2026-12-27 — l'emploi vient du statut, que le formulaire demande (action 193), et non plus
+  d'une présomption. La mère de trois enfants doit la durée de l'année où elle réunit les
+  conditions de son emploi, ou de ses soixante ans, sans qu'une rédaction postérieure à sa
+  pension s'y mêle.
 reformes:
 - regimes_speciaux_2008
 - touraine_2014
@@ -567,6 +564,9 @@ code:
     (`depuis`), au mois que `moisOuvertureDesDroits` dit ; les tables de 2014 et la durée par
     année, à la génération qui atteint cinquante-cinq ans (SNCF) ou soixante ans (RATP) ce
     mois-là (`age_de_lecture`), la seconde à qui les réunit avant cet âge (`ouverture_avant`).
+    À qui s'arrête avant son droit, départ fermé que la page montre pour information ou
+    carrière que la réforme proposée arrête à la bascule, elles se lisent au mois où il
+    s'arrête, la seconde seulement si son droit s'ouvrait avant cet âge.
     `sncf_calendrier_a_55` et `ratp_calendrier_a_60` donnent le calendrier de 2008 au mois de
     cet âge à qui ouvre son droit plus tard. Les tables de la SNCF portent aussi les
     trimestres que le II de l'article 35 retranche à la durée pour compter la décote
@@ -588,11 +588,13 @@ code:
   tests:
   - tests/test_sncf_ratp.py
   - tests/test_ouverture_du_droit_sncf_ratp.py
+  - tests/test_emploi_sncf_ratp.py
   - >-
     tests/temoins/simulations.json, que le portage rejoue (tests/js/moteur.test.js) :
-    statut_agent_sncf, enfants_sncf_trois_enfants et
-    sncf_surcote_apres_soixante_quatre_ans changent sans la table de l'agent de
-    conduite ; sncf_generation_1970 et ratp_generation_1970 sans l'âge de lecture des
+    statut_agent_sncf_conduite et sncf_depart_a_l_ouverture changent sans la table de
+    l'agent de conduite ; statut_agent_sncf, enfants_sncf_trois_enfants et
+    sncf_surcote_apres_soixante_quatre_ans sans celle des autres agents de la SNCF ;
+    sncf_generation_1970 et ratp_generation_1970 sans l'âge de lecture des
     tables de 2014 (140 trimestres sur 168, et non sur 169 ou 171) ;
-    enfants_ratp_trois_enfants et statut_agent_ratp sans la durée par année de la RATP
-    (170 trimestres, et non 172)
+    enfants_ratp_trois_enfants, statut_agent_ratp et statut_agent_ratp_tableau_a sans la durée
+    par année de la RATP (170 trimestres au tableau B, et non 172)

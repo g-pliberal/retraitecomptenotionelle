@@ -719,7 +719,7 @@ def test_les_departs_sous_trois_etats_du_droit(page):
 #: conduite de la SNCF, entré à vingt-deux ans, devenu libéral à trente-sept, ses
 #: quinze ans de conduite faits (décret n° 2008-639, article 1er, I), né
 #: en 1975, puis né en 1968 ; un militaire du rang devenu libéral à quarante ans.
-CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf", "debut": "1997-06",
+CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf_conduite", "debut": "1997-06",
               "metier2_debut": "2012-06", "metier2_statut": "profession_liberale",
               "liquidation": "2039-06"}
 CONDUCTEUR_DE_1968 = {**CONDUCTEUR, "naissance": "1968-05-15", "debut": "1990-06",

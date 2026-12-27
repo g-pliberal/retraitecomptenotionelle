@@ -102,15 +102,18 @@
 #       par génération jusqu'à cinquante-quatre ans pour 1980 ; l'âge de
 #       référence ne dépasse plus cinquante-sept ans (SNCF, article 13 ; RATP,
 #       article 24 et VII de l'article 51-1).
+#   `ratp_tableau_a_2011`, `ratp_tableau_a_2023` — l'emploi du tableau A de la RATP
+#       (articles 6, 3°, et 51-1, II, 2°), lu le 27 décembre 2026 : l'âge et l'âge
+#       de référence des autres agents de la SNCF.
 #   `sncf_autres_2011`, `ratp_autres_2011`, `sncf_autres_2023`, `ratp_autres_2023`
-#       — l'âge « dans tous les autres cas », celui de l'agent qui n'a pas les
-#       années de services de l'emploi (fiche `age_ouverture_sncf_ratp`), mêmes
-#       textes, lus le 27 décembre 2026 : à la SNCF, cinquante-cinq ans avant la
-#       génération 1962, cinquante-sept pour 1967, cinquante-neuf pour 1975 ; à
-#       la RATP, soixante ans avant 1957, soixante-deux pour 1962,
-#       soixante-quatre pour 1970. L'âge de référence, cinq ans au-dessus, ne
-#       dépasse pas soixante-deux ans (SNCF, article 13) ni soixante-sept (RATP,
-#       article 24).
+#       — l'âge « dans tous les autres cas », celui de l'agent dont l'emploi n'est
+#       pas classé, ou qui n'en a pas les années de services (fiche
+#       `age_ouverture_sncf_ratp`), mêmes textes, lus le 27 décembre 2026 : à la
+#       SNCF, cinquante-cinq ans avant la génération 1962, cinquante-sept pour
+#       1967, cinquante-neuf pour 1975 ; à la RATP, soixante ans avant 1957,
+#       soixante-deux pour 1962, soixante-quatre pour 1970. L'âge de référence,
+#       cinq ans au-dessus, ne dépasse pas soixante-deux ans (SNCF, article 13) ni
+#       soixante-sept (RATP, article 24).
 #   Les tables de la SNCF et de la RATP partent de 1800, et non de 1900 : leur
 #   fiche les lit à toute date d'effet, et l'échéancier du coût va jusqu'aux
 #   générations de 1880.
@@ -407,6 +410,28 @@ ratp_autres_2023,1967,63.25,67,haute,
 ratp_autres_2023,1968,63.5,67,haute,
 ratp_autres_2023,1969,63.75,67,haute,
 ratp_autres_2023,1970,64,67,haute,
+ratp_tableau_a_2011,1800,55,60,haute,
+ratp_tableau_a_2011,1962,55.33,60.33,haute,
+ratp_tableau_a_2011,1963,55.67,60.67,haute,
+ratp_tableau_a_2011,1964,56,61,haute,
+ratp_tableau_a_2011,1965,56.33,61.33,haute,
+ratp_tableau_a_2011,1966,56.67,61.67,haute,
+ratp_tableau_a_2011,1967,57,62,haute,
+ratp_tableau_a_2023,1800,55,60,haute,
+ratp_tableau_a_2023,1962,55.33,60.33,haute,
+ratp_tableau_a_2023,1963,55.67,60.67,haute,
+ratp_tableau_a_2023,1964,56,61,haute,
+ratp_tableau_a_2023,1965,56.33,61.33,haute,
+ratp_tableau_a_2023,1966,56.67,61.67,haute,
+ratp_tableau_a_2023,1967,57,62,haute,
+ratp_tableau_a_2023,1968,57.25,62,haute,
+ratp_tableau_a_2023,1969,57.5,62,haute,
+ratp_tableau_a_2023,1970,57.75,62,haute,
+ratp_tableau_a_2023,1971,58,62,haute,
+ratp_tableau_a_2023,1972,58.25,62,haute,
+ratp_tableau_a_2023,1973,58.5,62,haute,
+ratp_tableau_a_2023,1974,58.75,62,haute,
+ratp_tableau_a_2023,1975,59,62,haute,
 crpcen_2011,1900,55,60,haute,
 crpcen_2011,1953.5,55.5,60.5,haute,
 crpcen_2011,1954,56,61,haute,

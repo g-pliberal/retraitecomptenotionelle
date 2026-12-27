@@ -199,7 +199,7 @@ REQUETES = {
                       "debut": "22", "liquidation": "64", "unite_revenu": "moyen",
                       "salaire": "1", "profil": "ascendant", "primes": "0.2",
                       "montants": "brut"},
-    "sncf": {"naissance": "1955", "sexe": "H", "statut": "agent_sncf",
+    "sncf": {"naissance": "1955", "sexe": "H", "statut": "agent_sncf_conduite",
              "debut": "20", "liquidation": "50", "unite_revenu": "moyen",
              "salaire": "1.1", "profil": "ascendant", "montants": "brut"},
 }

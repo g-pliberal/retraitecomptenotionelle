@@ -178,17 +178,17 @@ def test_avant_cinquante_cinq_ans_l_annee_passe_le_plafond_des_mines(simulateur)
 
 
 def test_au_maximum_l_annee_reste_au_regime_general(simulateur):
-    """Agent de la SNCF de 1986 à 2025, 160 trimestres pour 158 requis : rien à y gagner."""
-    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_sncf", 1986)], {1984: APPEL})
+    """Conducteur de train de 1986 à 2025, 160 trimestres pour 158 requis : rien à y gagner."""
+    pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_sncf_conduite", 1986)], {1984: APPEL})
     assert "× 158/158" in pensions["sncf"]
     assert "× 16/169" in pensions["regime_general"]
 
 
 def test_la_pension_de_l_etat_passe_avant(simulateur):
-    """Appelé en 1983, à la SNCF de 1984 à 1999, à l'État de 2000 à 2025 : « sauf si
+    """Appelé en 1983, conducteur de 1984 à 1999, à l'État de 2000 à 2025 : « sauf si
     l'intéressé justifie d'un droit à pension au titre du code des pensions »."""
     pensions = _pensions(simulateur,
-                         [(PRIVE, 1982), ("agent_sncf", 1984), (ETAT, 2000)], {1983: APPEL})
+                         [(PRIVE, 1982), ("agent_sncf_conduite", 1984), (ETAT, 2000)], {1983: APPEL})
     assert "× 64/158" in pensions["sncf"]
     assert "× 108/169" in pensions["fonction_publique_etat"]
 
@@ -245,7 +245,7 @@ def test_le_premier_d_apres_se_lit_au_mois(simulateur, metiers, appel, premier, 
 def test_sans_pension_de_l_etat_le_regime_special_le_prend(simulateur):
     """Appelé en 1985 alors qu'il était à l'État, parti avant quinze ans : rétabli au
     régime général, 1984 et 1986 à 1994, et la SNCF compte l'année du service."""
-    pensions = _pensions(simulateur, [(ETAT, 1984), ("agent_sncf", 1995)], {1985: APPEL})
+    pensions = _pensions(simulateur, [(ETAT, 1984), ("agent_sncf_conduite", 1995)], {1985: APPEL})
     assert "fonction_publique_etat" not in pensions
     assert "× 128/158" in pensions["sncf"]
     assert "× 40/169" in pensions["regime_general"]
@@ -270,7 +270,7 @@ def test_de_deux_regimes_speciaux_le_premier_d_apres(simulateur, premier, second
 
 def test_le_service_fait_a_la_sncf_y_reste(simulateur):
     """Appelé en 1987, déjà agent, puis aux industries électriques."""
-    pensions = _pensions(simulateur, [("agent_sncf", 1984), ("agent_ieg", 2000)],
+    pensions = _pensions(simulateur, [("agent_sncf_conduite", 1984), ("agent_ieg", 2000)],
                          {1987: APPEL})
     assert "× 64/158" in pensions["sncf"]
     assert "× 104/" in pensions["ieg"]
@@ -321,14 +321,14 @@ def test_avant_2002_les_mines_exigent_soixante_trimestres(simulateur, depart, tr
 def test_un_regime_complementaire_du_prive_ne_retient_pas_l_annee(simulateur):
     """Le pilote de ligne relève du régime général et de la CRPN, qui n'est pas un régime de
     base : appelé en 1984, l'agent de la SNCF depuis 1995 y compte l'année."""
-    pensions = _pensions(simulateur, [("personnel_navigant", 1982), ("agent_sncf", 1995)],
+    pensions = _pensions(simulateur, [("personnel_navigant", 1982), ("agent_sncf_conduite", 1995)],
                          {1984: APPEL})
     assert "× 128/158" in pensions["sncf"]
 
 
 def test_l_annee_du_cheminot_ne_va_pas_au_fonds_des_ouvriers(simulateur):
     """Appelé en 1987, agent de la SNCF, ouvrier de l'État depuis 2000 : son régime la garde."""
-    pensions = _pensions(simulateur, [("agent_sncf", 1984), ("ouvrier_etat", 2000)],
+    pensions = _pensions(simulateur, [("agent_sncf_conduite", 1984), ("ouvrier_etat", 2000)],
                          {1987: APPEL})
     assert "× 64/158" in pensions["sncf"]
     assert "× 104/" in pensions["fspoeie"]

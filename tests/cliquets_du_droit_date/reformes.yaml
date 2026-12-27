@@ -25,7 +25,6 @@ couples:
   "age_ouverture_ieg_actifs / lfss_2026_suspension": {classe: a_faire, commentaire: "réforme du 2026-09-01 ; aucune version ne commence cette année-là"}
   "age_ouverture_ieg_actifs / reforme_2023": {classe: a_faire, commentaire: "réforme du 2023-09-01 ; aucune version ne commence cette année-là"}
   "age_ouverture_ieg_actifs / speciaux_bornes_2017": {classe: a_faire, commentaire: "réforme du 2017-01-01 ; aucune version ne commence cette année-là"}
-  "age_ouverture_sncf_ratp / reforme_2023": {classe: portee, version: reforme_de_2023, texte: "décret n° 2023-967, article 2 (SNCF), et décret n° 2008-637, article 51-1, IX (RATP, LEGIARTI000047914257) : les pensions prenant effet à compter du 1er janvier 2025, de qui remplit les conditions de liquidation depuis cette date"}
   "age_ouverture_sncf_ratp / speciaux_bornes_2017": {classe: sans_version, raison: "la rédaction du 21 mars 2011 (version reforme_de_2011) écrit d'avance les bornes de 2017 : article 37-1, I (SNCF), et article 51-1, II et IV (RATP), « avant le 1er janvier 2017 », puis quatre mois de plus par an ou par génération"}
   "age_reference_decote_ieg / reforme_2023": {classe: a_faire, commentaire: "réforme du 2023-09-01 ; aucune version ne commence cette année-là"}
   "age_reference_decote_ieg / regimes_speciaux_2008": {classe: a_faire, commentaire: "réforme du 2008-07-01 ; aucune version ne commence cette année-là"}

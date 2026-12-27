@@ -584,10 +584,20 @@ function daterStatuts(contenu) {
     const champ = formulaire.elements[nom];
     return champ ? rangDeDate(champ.value) : null;
   };
+  const rangDuMenu = (menu) => (
+    menu.name === "statut" ? 1 : Number(menu.name.replace(/\D/g, "")));
   const trier = () => {
     const naissance = lire("naissance");
-    for (const menu of formulaire.querySelectorAll("select[name$='statut']")) {
-      const rang = menu.name === "statut" ? 1 : Number(menu.name.replace(/\D/g, ""));
+    const debutDe = (menu) => {
+      const rang = rangDuMenu(menu);
+      const debut = rang === 1 ? lire("debut") : lire(`metier${rang}_debut`);
+      return naissance !== null && debut !== null && debut > naissance ? debut : null;
+    };
+    const menus = [...formulaire.querySelectorAll("select[name$='statut']")];
+    const periodes = menus.map((menu) => [menu.value, debutDe(menu)])
+      .filter(([, debut]) => debut !== null);
+    for (const menu of menus) {
+      const rang = rangDuMenu(menu);
       // Une période sans emploi ne paie aucun revenu : son champ s'en va dès
       // que le motif est choisi, plutôt qu'au rendu suivant. Désactivé autant
       // que masqué — un champ caché mais soumis reste une saisie invisible.
@@ -599,16 +609,17 @@ function daterStatuts(contenu) {
         revenu.closest("div").hidden = creux;
       }
       if (rang > 1) { montrerAjout(rang, CODES_SANS_EMPLOI.has(menu.value)); }
-      const debut = rang === 1 ? lire("debut") : lire(`metier${rang}_debut`);
-      const entree = naissance !== null && debut !== null && debut > naissance
-        ? debut
-        : null;
+      const entree = debutDe(menu);
       for (const option of menu.options) {
-        const fermeture = option.dataset.fermeture;
+        const { fermeture, contrat = "" } = option.dataset;
         if (!fermeture) { continue; }
+        // Changer d'emploi dans l'entreprise n'est pas y entrer.
+        const siens = [option.value, ...contrat.split(" ")];
+        const premiere = Math.min(entree, ...periodes.filter(
+          ([statut]) => siens.includes(statut)).map(([, debut]) => debut));
         const [annee, moisFermeture] = fermeture.split("-").map(Number);
         option.disabled = entree !== null && option.value !== menu.value
-          && entree >= rangMois(annee, moisFermeture);
+          && premiere >= rangMois(annee, moisFermeture);
       }
     }
   };

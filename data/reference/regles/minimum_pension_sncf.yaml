@@ -199,8 +199,7 @@ versions:
                                [2020, 316], [2021, 320]]
       taux_plein: true
       enfant_invalide_a_tout_age: true
-      age_du_droit_ancien: 50
-      droit_ancien_avant: 2017-01-01
+      droit_ancien: {ages_du: "2008-07-01", avant: "2017-01-01"}
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
@@ -252,11 +251,6 @@ approximations:
     minimum entier dès quinze ans de services, ou jamais, ou le perdrait à son âge
 - version: [taux_plein_2017]
   ecart: >-
-    l'âge de liquidation de 2008 que le droit ancien lit est celui de l'agent de
-    conduite, cinquante ans, que le modèle présume de tout agent de la SNCF
-    (`age_ouverture_sncf_ratp`) : l'agent sédentaire né de 1962 à 1966, qui n'avait
-    cinquante-cinq ans qu'après 2016, garde le minimum sans le taux plein, que le
-    droit lui refuse ;
     l'écrêtement du IV et la condition d'avoir liquidé toutes ses pensions ne sont
     pas appliqués, faute du décret de L. 17 qui en fixe le montant
   effet: non mesuré
@@ -313,13 +307,14 @@ sources:
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees, Reversions ; moteur/js/droit/liquider.js :
-    minimumDePensionOuvert ; moteur/js/droit/sncf_ratp.js : parentDUnEnfantInvalide ;
+    minimumDePensionOuvert ; moteur/js/droit/sncf_ratp.js : avaitSonAge,
+    parentDUnEnfantInvalide ;
     moteur/js/droit/ouvrir.js : ageMinimum ; moteur/js/droit/completer.js :
     minimumDePensionSncf, completer
   parametres: >-
     contenu.parametres de chaque version : existe, fiabilite, services_requis_mois,
     taux_plein, enfant_invalide_a_tout_age, seuil_des_services_abaisses_mois,
-    services_abaisses_mois, age_du_droit_ancien, droit_ancien_avant ;
+    services_abaisses_mois, droit_ancien ;
     legislation/minimum_pension_sncf.csv
   tests: [tests/test_minimum_pension_sncf.py]
   moteur: >-
@@ -340,6 +335,12 @@ historique:
   plein depuis 2017 (action 193) : la conductrice née en janvier 1975, entrée à dix-neuf
   ans et partie à quarante-sept, en février 2022, à 30 % du salaire moyen, reçoit
   15 135 € par an, et non 6 259 €.
+- >-
+  2026-12-27 — l'âge du droit ancien est celui de l'emploi, que le statut dit désormais
+  (action 193), lu dans la rédaction de 2008 de l'article 1er (`age_ouverture_sncf_ratp`),
+  et non plus cinquante ans pour tous : l'agent né en janvier 1964 qui ne conduit pas, entré
+  à vingt ans à 30 % du salaire moyen et parti à cinquante-six, en février 2020, n'a eu
+  cinquante-cinq ans qu'en 2019 ; sa pension décotée reste à 6 073 € par an.
 effet: >-
   Les petites pensions d'ancienneté de la SNCF — l'agent à 30 % du salaire moyen
   parti à cinquante-cinq ans en 2010 passe de 6 461 € à 13 653 € par an — et, par

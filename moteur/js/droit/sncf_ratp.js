@@ -1,7 +1,8 @@
 /**
- * L'ouverture du droit à la SNCF et à la RATP : l'âge de l'emploi, conduite des trains ou tableau B, à
- * qui en a les années de services, ou conduit à cet âge ou depuis ; l'âge « dans tous les autres cas » ;
- * l'année que la RATP retire par enfant ; les parents dispensés de condition d'âge. Et ce qui s'y lit, la
+ * L'ouverture du droit à la SNCF et à la RATP : l'âge de l'emploi que dit le statut, conduite des trains,
+ * tableau B ou tableau A, à qui en a les années de services, ou conduit à cet âge ou depuis ; l'âge
+ * « dans tous les autres cas », que la RATP abaisse au prorata des années faites aux deux tableaux ;
+ * l'année qu'elle retire par enfant ; les parents dispensés de condition d'âge. Et ce qui s'y lit, la
  * durée requise et l'âge de référence de la décote (décrets n° 2008-639 et n° 2008-637).
  */
 
@@ -9,9 +10,9 @@ import { DateMois, MOIS_PAR_AN, enMois, premierMoisDepuis } from "../calendrier.
 import { SANS_DATE_D_EFFET, dateDEffet } from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import {
-  ENFANT_INVALIDE, INVALIDITE, SERVICE_NATIONAL, droitA, droitsSansAge, emploiEtConges,
-  enfantsRetenus, lePlusTot, ligneA, premiereOuverture, presumeAvoirInterrompu, rangDeLaDuree,
-  rangDeLaDureeRelevee, reglesAuDroit, relevementDeLaDuree, servicesAilleurs,
+  ENFANT_INVALIDE, INVALIDITE, SERVICE_NATIONAL, dansLes, droitA, droitsSansAge, emploiEtConges,
+  enfantsRetenus, finAvant, lePlusTot, ligneA, parMois, premiereOuverture, presumeAvoirInterrompu,
+  rangDeLaDuree, reglesAuDroit, relevementDeLaDuree, servicesAilleurs,
 } from "./regimes_speciaux.js";
 
 export const FICHE_DES_AGES = "age_ouverture_sncf_ratp";
@@ -29,11 +30,12 @@ function anneesDeConge(moteur, regime, carriere) {
 }
 
 /**
- * Les `services` de l'agent à son emploi, congés de maladie, de maternité et d'accident compris, et les
- * `siens`, avec le congé parental que le règlement lui compte (SNCF, article 7, I et V ; RATP, article
- * 19, I, 1° et 6°, que son II range parmi les services sédentaires) ; à part, son `serviceNational`, qui
- * ne compte qu'aux quinze ans du parent, à la SNCF. Le classement de l'emploi retiré, comme le fait le
- * coût des avantages (`avantages.NEUTRALISATIONS`), l'agent n'a que l'âge des autres.
+ * Les services de l'agent, les `siens`, avec le congé parental que le règlement lui compte (SNCF,
+ * article 7, I et V ; RATP, article 19, I, 1° et 6°) ; ceux de chaque emploi, que dit son statut, congés
+ * de maladie, de maternité et d'accident compris ; à part, son `serviceNational`, qui ne compte à la
+ * SNCF qu'aux quinze ans du parent. Lui et le congé parental ne sont d'aucun emploi (`null`), comme les
+ * services que la RATP dit « sédentaires », où elle les range (article 19, II). Le classement des
+ * emplois retiré, comme le fait le coût des avantages (`avantages.NEUTRALISATIONS`), tous le sont.
  */
 function situationDeLAgent(moteur, periode, carriere, aInterrompu) {
   const { regime } = periode;
@@ -42,27 +44,39 @@ function situationDeLAgent(moteur, periode, carriere, aInterrompu) {
     { anneesDeConge: anneesDeConge(moteur, regime, carriere) });
   const depart = premierMoisDepuis(dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
   const siens = services.filter(({ motif }) => motif !== INVALIDITE && motif !== SERVICE_NATIONAL);
+  const serviceNational = services.filter(({ motif }) => motif === SERVICE_NATIONAL);
   const classe = periode.avantages_non_contributifs.includes("categorie_active");
-  const deLEmploi = classe ? siens.filter(({ motif }) => (
-    !motif || coordonner.CONGES_EN_ACTIVITE.has(motif))) : [];
+  const emploiDe = ({ statut, motif }) => (
+    classe && (!motif || coordonner.CONGES_EN_ACTIVITE.has(motif))
+      ? moteur.affiliations.emploi(statut) : null);
+  const deLEmploi = (tranches) => (emploi) => tranches.filter(
+    (tranche) => emploiDe(tranche) === emploi);
+  const tenus = emplois.filter(({ motif }) => !motif);
   return {
     carriere,
     regime,
     depart,
-    services: deLEmploi,
-    // Un relevé dit les trimestres d'une année, non ses mois : l'agent est à son poste tout l'an.
-    enFonctions: classe ? [...emplois.filter(({ motif }) => !motif), ...deLEmploi] : [],
     siens,
-    serviceNational: services.filter(({ motif }) => motif === SERVICE_NATIONAL),
+    serviceNational,
+    tous: [...serviceNational, ...siens].sort(parMois),
+    services: deLEmploi([...serviceNational, ...siens].sort(parMois)),
+    // Un relevé dit les trimestres d'une année, non ses mois : l'agent est à son poste tout l'an.
+    enFonctions: deLEmploi([...tenus, ...siens]),
+    emploisTenus: new Set(tenus.map(emploiDe)),
+    agesDu: (jour) => moteur.fichesDatees.regle(FICHE_DES_AGES, jour),
     ailleurs: servicesAilleurs(carriere, duRegime),
     aInterrompu,
     deSesEnfants: () => 0,
-    reforme: classe && coordonner.misEnReforme(emplois, enPoste, depart),
-    // La table écrit cinquante ans et huit mois 50,67.
-    agesDe: (table) => {
+    reforme: coordonner.misEnReforme(emplois, enPoste, depart)
+      ? { emploi: emploiDe(tenus.at(-1)) } : null,
+    // Les âges de la fiche, ou ceux de sa génération dans la table, qui écrit cinquante ans et huit mois 50,67.
+    agesDe: ({ ages: table, ...reste }) => {
+      if (table === undefined) {
+        return reste;
+      }
       const [age, reference] = moteur.agesRegimes.ages(table, carriere.generation)
         .map((lu) => enMois(lu) / MOIS_PAR_AN);
-      return { age, reference };
+      return { ...reste, age, reference };
     },
   };
 }
@@ -83,6 +97,10 @@ function rangDeLaDureeAQuotite(services, annees) {
   return Infinity;
 }
 
+/** Le rang du mois où l'agent a tant d'`annees` dans cet emploi, comptées comme la fiche le dit. */
+const rangDansLEmploi = (agent, emploi, { a_quotite: aQuotite }, annees) => (
+  aQuotite ? rangDeLaDureeAQuotite : rangDeLaDuree)(agent.services(emploi), annees);
+
 /**
  * Le rang du premier mois, depuis celui de rang `rang`, où l'agent est à l'un de ces postes, ou vient de
  * le quitter ; l'infini s'il n'y revient pas.
@@ -93,71 +111,211 @@ const rangAuPoste = (postes, rang) => Math.min(...postes.map(({ annee, debut, mo
 }));
 
 /**
+ * Ce que cette rédaction demande à l'agent, selon l'emploi et « dans tous les autres cas » : l'`age` et
+ * celui de `reference` de la décote ; les années de `services`, relevées selon celle où il en a la durée
+ * d'avant 2011 (SNCF, article 37-1, I, 4° ; RATP, article 51-1, IV) ; et ce que la RATP retire
+ * `auProrata` (article 8), hors de l'année dont la mère de trois enfants prend la durée requise : le
+ * règlement n'y nomme que l'âge d'un emploi, le `duSeulEmploi` (article 51-1, I, 2°).
+ */
+function conditionsDe({ relevement_en_mois: relevement, regimes }, agent) {
+  const { emplois, autres, au_prorata: auProrata } = regimes[agent.regime];
+  const relevees = (services, faites) => (
+    services + relevementDeLaDuree(services, relevement, faites) / MOIS_PAR_AN);
+  return {
+    emplois: Object.fromEntries(Object.entries(emplois).map(([emploi, siennes]) => [
+      emploi, { ...agent.agesDe(siennes), services: relevees(
+        siennes.services, (annees) => rangDansLEmploi(agent, emploi, siennes, annees)) }])),
+    autres: agent.agesDe(autres),
+    auProrata: auProrata && !agent.duSeulEmploi ? { ...auProrata, services: relevees(
+      auProrata.services, (annees) => rangSIlEtaitReste(agent, annees)) } : undefined,
+  };
+}
+
+/** Les années faites dans ces tranches avant le premier jour du mois de ce rang. */
+const anneesAvant = (tranches, rang) => tranches.reduce((total, { annee, debut, mois }) => total
+  + Math.min(mois, Math.max(0, rang - new DateMois(annee, debut).rang)), 0) / MOIS_PAR_AN;
+
+/** Le rang du mois où l'agent a tant d'`annees` de services, ou les aurait s'il n'avait pas quitté la RATP. */
+function rangSIlEtaitReste({ tous }, annees) {
+  const faites = rangDeLaDuree(tous, annees);
+  const fin = finAvant(Infinity, tous);
+  return faites < Infinity || tous.length === 0 ? faites
+    : fin + Math.ceil((annees - anneesAvant(tous, fin)) * MOIS_PAR_AN - 1e-9) - 1;
+}
+
+/**
+ * Le droit de l'agent de la RATP qui a tenu plusieurs emplois, ou un seul si la rédaction le dit (article
+ * 8), une liste vide sans lui : l'âge « de tous les autres cas », moins la part des `annees` de chaque
+ * tableau qu'y font ses services, jamais sous l'âge du plus favorable des tableaux où il a servi, après
+ * des services réduits de même. À qui a quitté l'entreprise, la caisse compte ces services comme s'il y
+ * était resté, et n'arrête que ses années aux tableaux. `enfants`, les années qu'ils retirent.
+ */
+function droitAuProrata({ emplois, autres, auProrata }, agent, enfants) {
+  const { carriere, tous } = agent;
+  const { annees, services, services_au_plus: auPlus, un_seul_emploi: unSeul } = auProrata;
+  const tableaux = Object.keys(annees).filter((emploi) => agent.services(emploi).length > 0);
+  if (tableaux.length === 0 || (agent.emploisTenus.size < 2 && !unSeul)) {
+    return [];
+  }
+  const fin = finAvant(Infinity, tous);
+  const requis = (rang) => {
+    const parts = tableaux.map((emploi) => [annees[emploi],
+      Math.min(1, anneesAvant(agent.services(emploi), rang) / emplois[emploi].services)]);
+    const enMoins = parts.reduce((total, [duTableau, part]) => total + duTableau * part, 0);
+    const deServices = auPlus * Math.min(1, parts.reduce((total, [, part]) => total + part, 0));
+    const abaisse = (cle) => Math.max(autres[cle] - enMoins,
+      Math.min(...tableaux.map((emploi) => emplois[emploi][cle]))) - enfants.annees;
+    return { age: abaisse("age"), reference: abaisse("reference"),
+      services: services - deServices - enfants.services };
+  };
+  // L'âge se compte ici au jour près : le prorata l'arrête rarement au mois.
+  const ageAuPremier = (rang) => (rang - carriere.dateNaissance.rang
+    - (carriere.jourDeNaissance - 1) / 30) / MOIS_PAR_AN;
+  const enAvance = (rang) => ageAuPremier(rang) - requis(rang).age;
+  const ouvert = (rang) => rang > enfants.acquis && enAvance(rang) > -1e-9
+    && anneesAvant(tous, rang) + Math.max(0, rang - fin) / MOIS_PAR_AN
+      > requis(rang).services - 1e-9;
+  let ferme = carriere.moisDeLAnniversaire(requis(Infinity).age).rang - 1;
+  let rang = carriere.dateDeLAge(autres.age).rang;
+  if (!ouvert(rang)) {
+    return [];
+  }
+  while (rang - ferme > 1) {
+    const milieu = Math.floor((ferme + rang) / 2);
+    [ferme, rang] = ouvert(milieu) ? [ferme, milieu] : [milieu, rang];
+  }
+  return [{
+    emploi: tableaux[0],
+    age: carriere.ageAu(DateMois.depuisRang(rang)),
+    mois: DateMois.depuisRang(enAvance(rang) < 1e-9 ? rang : rang - 1),
+    reference: requis(rang).reference,
+  }];
+}
+
+/** Sans enfant : aucune année en moins, et aucune condition acquise avec l'un d'eux. */
+const SANS_ENFANT = { annees: 0, services: 0, acquis: -Infinity };
+
+/** L'agent tient-il le même emploi, sans l'avoir quitté un mois, du rang `du` jusqu'au premier jour de `au` ? */
+const gardeSonEmploi = (agent, du, au) => [...agent.emploisTenus].some((emploi) => {
+  const tranches = agent.enFonctions(emploi);
+  return Array.from({ length: Math.max(1, au - du) }, (_, n) => ({ rang: au - 1 - n }))
+    .every((mois) => dansLes(tranches, mois));
+});
+
+/**
+ * Le droit de l'agent de la RATP qui a tenu plusieurs emplois, par la `derogation` que les ministères ont
+ * accordée à la caisse, une liste vide sans elle : l'âge que lui donnaient les règles du jour qu'elle
+ * nomme, d'avant la réforme de 2023, retardé de tant de mois selon l'année où il ouvrait son droit. Elle
+ * va à qui garde son emploi de la date qu'elle dit jusqu'à ce jour, ou jusqu'à son départ.
+ */
+function droitParDerogation({ regimes }, agent) {
+  const { derogation } = regimes[agent.regime];
+  const avant = derogation && conditionsDe(agent.agesDu(derogation.regles_du), agent);
+  if (!avant?.auProrata) {
+    return [];
+  }
+  const debut = premierMoisDepuis(derogation.emploi_garde_depuis).rang;
+  return droitAuProrata(avant, agent, SANS_ENFANT).flatMap(({ age, mois, ...reste }) => {
+    const retard = derogation.report_en_mois[mois.annee];
+    const retarde = retard === undefined ? null : age + retard / MOIS_PAR_AN;
+    return retarde !== null && gardeSonEmploi(agent, debut,
+      Math.min(agent.depart.rang, agent.carriere.dateDeLAge(retarde).rang))
+      ? [{ ...reste, age: retarde, mois: mois.plusMois(retard) }] : [];
+  });
+}
+
+/**
+ * Les droits que ces conditions ouvrent à l'agent à un âge, chacun avec son `emploi`, `null` dans les
+ * autres cas, moins ce qu'en retirent ses `enfants` : tant d'`annees` à l'âge, tant de `services`, depuis
+ * le mois, de rang `acquis`, où il a interrompu son activité pour eux. « Dans tous les autres cas », ils
+ * ne retirent rien qu'à qui a ses `services` dans un emploi sédentaire (RATP, article 9 de 2008). À
+ * l'agent mis en réforme, que le modèle ne pensionne pas à sa réforme, son emploi n'en demande aucun.
+ */
+function droitsDe(conditions, agent, enfants = SANS_ENFANT) {
+  const { emplois, autres, auProrata } = conditions;
+  const seul = enfants.annees === 0;
+  const ouvert = (emploi, { age, reference }, servis) => (servis === Infinity ? [] : [
+    droitA(agent.carriere, age - enfants.annees, Math.max(servis, enfants.acquis), {
+      emploi, reference: reference - enfants.annees })]);
+  return [
+    ...Object.entries(emplois).flatMap(([emploi, siennes]) => ouvert(emploi, siennes,
+      seul && agent.reforme?.emploi === emploi ? 0
+        : rangDansLEmploi(agent, emploi, siennes, siennes.services - enfants.services))),
+    ...ouvert(null, autres, seul ? 0
+      : rangDeLaDuree(agent.services(null), autres.services - enfants.services)),
+    ...(auProrata ? droitAuProrata(conditions, agent, enfants) : []),
+  ];
+}
+
+/**
+ * Le droit de l'agent qui conduit un train à l'âge des agents de conduite, le prend ensuite, ou part
+ * avant en conduisant, quelles que soient ses années (SNCF, article 1er, I, 1°).
+ */
+function droitsEnFonctions({ emplois }, minimum, agent) {
+  const { carriere, depart, siens } = agent;
+  return Object.entries(emplois).filter(([, regles]) => regles.en_fonctions).flatMap(
+    ([emploi, { age, reference }]) => {
+      const requis = Math.max(
+        carriere.moisDeLAnniversaire(age).rang, rangDeLaDuree(siens, minimum));
+      const auPoste = rangAuPoste(agent.enFonctions(emploi), Math.min(depart.rang, requis));
+      return auPoste > depart.rang ? [] : [
+        droitA(carriere, age, auPoste > requis ? auPoste : 0, { emploi, reference })];
+    });
+}
+
+/**
  * Les droits que la RATP ouvre à l'agente par ses enfants : un an de moins pour chacun, sur l'âge et sur
  * les services, ceux-ci dans la limite de la fiche (article 9 de 2008) ; si les conditions ne sont
  * réunies que depuis 2017, tant de mois pour chacun selon l'année où elles le sont, sur l'âge de sa
  * génération et sa durée relevée (article 51-1, V). `horsCalendrier` ignore cette extinction.
  */
-function droitsParEnfant({ abaissement, acquis_avant: limite }, enfants, carriere, emploi,
+function droitsParEnfant({ abaissement, acquis_avant: limite }, enfants, conditions, agent,
   horsCalendrier) {
-  const { nes_avant: avant, services_au_plus: auPlus } = abaissement;
-  const droits = [];
-  enfants.naissances.filter(({ jour }) => !avant || jour < avant).forEach(({ acquise }, rang) => {
-    const moins = (retires, { age, reference, services }) => {
-      const servis = Math.max(acquise, emploi.faits(services - Math.min(retires, auPlus)));
-      return servis === Infinity ? null : {
-        ...droitA(carriere, age - retires, servis, { emploi: true }), reference: reference - retires };
-    };
-    let droit = moins(rang + 1, abaissement.avant_2011);
-    if (droit !== null && limite && !horsCalendrier
-        && droit.mois.rang >= premierMoisDepuis(limite).rang) {
-      const mois = ligneA(abaissement.mois_par_annee, droit.mois.annee, 0);
-      droit = mois === 0 ? null : moins((rang + 1) * mois / MOIS_PAR_AN, emploi);
-    }
-    droits.push(...(droit === null ? [] : [droit]));
-  });
-  return droits;
+  const { nes_avant: avant, services_au_plus: auPlus, avant_2011: anciennes } = abaissement;
+  const { services } = anciennes.autres;
+  const selon = (siennes, annees, acquis) => droitsDe(
+    siennes, agent, { annees, services: Math.min(annees, auPlus), acquis });
+  return enfants.naissances.filter(({ jour }) => !avant || jour < avant).flatMap(
+    ({ acquise }, rang) => {
+      const droits = selon({ ...anciennes, auProrata: {
+        ...conditions.auProrata, services, un_seul_emploi: false } }, rang + 1, acquise);
+      if (droits.length === 0 || !limite || horsCalendrier) {
+        return droits;
+      }
+      const { mois } = lePlusTot(droits);
+      if (mois.rang < premierMoisDepuis(limite).rang) {
+        return droits;
+      }
+      const retires = ligneA(abaissement.mois_par_annee, mois.annee, 0);
+      return retires === 0 ? [] : selon({
+        ...conditions, autres: { ...conditions.autres, services },
+      }, (rang + 1) * retires / MOIS_PAR_AN, acquise);
+    });
 }
 
 /**
  * Le premier droit que cette rédaction ouvre à un âge, avec l'âge de `reference` de sa décote, le plus
- * bas de ceux des droits ouverts au jour de la pension, et s'il tient à son `emploi`. L'emploi veut
- * ses années de services, relevées selon celle où l'agent atteint la durée d'avant 2011 (SNCF, article
- * 37-1, I, 4° ; RATP, article 51-1, IV, 2°) ; à la SNCF, il suffit de conduire à cet âge ou depuis, ou
- * au jour de la pension s'il vient avant. À l'agent mis en réforme, que le modèle ne pensionne pas à sa
- * réforme, il ne demande rien.
+ * bas de ceux des droits ouverts au jour de la pension, et l'`emploi` auquel il tient. À la RATP, l'âge
+ * de `reference` est celui que les règles d'avant la réforme de 2023 donnaient à l'agent, quand son droit
+ * s'ouvre, ou sa pension si elle vient avant, entre les dates `reference_d_avant` (article 51-1, VII, 2°).
  */
 function droitAUnAge({ ages, parents }, agent, enfants, horsCalendrier) {
-  const { carriere, depart, services, enFonctions, reforme, agesDe } = agent;
-  const { relevement_en_mois: relevement, services_du_droit: minimum } = ages;
-  const { emploi, autres } = ages.regimes[agent.regime];
-  const deLEmploi = agesDe(emploi.ages);
-  const faits = (annees) => (
-    emploi.a_quotite ? rangDeLaDureeAQuotite : rangDeLaDuree)(services, annees);
-  const droits = [];
-  const servis = reforme ? 0 : rangDeLaDureeRelevee(emploi.services, relevement, faits);
-  if (servis !== Infinity) {
-    droits.push(droitA(carriere, deLEmploi.age, servis, {
-      emploi: true, reference: deLEmploi.reference }));
-  }
-  if (emploi.en_fonctions) {
-    const requis = Math.max(
-      carriere.moisDeLAnniversaire(deLEmploi.age).rang, rangDeLaDuree(services, minimum));
-    const auPoste = rangAuPoste(enFonctions, Math.min(depart.rang, requis));
-    if (auPoste <= depart.rang) {
-      droits.push(droitA(carriere, deLEmploi.age, auPoste > requis ? auPoste : 0, {
-        emploi: true, reference: deLEmploi.reference }));
-    }
-  }
-  if (enfants !== null && parents.abaissement) {
-    const releves = relevementDeLaDuree(emploi.services, relevement, faits) / MOIS_PAR_AN;
-    droits.push(...droitsParEnfant(parents, enfants, carriere,
-      { ...deLEmploi, faits, services: emploi.services + releves }, horsCalendrier));
-  }
-  const desAutres = agesDe(autres.ages);
-  droits.push(droitA(carriere, desAutres.age, 0, {
-    emploi: false, reference: desAutres.reference }));
+  const { carriere, depart } = agent;
+  const conditions = conditionsDe(ages, agent);
+  const droits = [
+    ...droitsDe(conditions, agent),
+    ...droitsEnFonctions(conditions, ages.services_du_droit, agent),
+    ...droitParDerogation(ages, agent),
+    ...(enfants !== null && parents.abaissement
+      ? droitsParEnfant(parents, enfants, conditions, agent, horsCalendrier) : []),
+  ];
   const premier = lePlusTot(droits);
+  const { reference_d_avant: avant } = ages.regimes[agent.regime];
+  const lu = Math.min(premier.mois.rang, depart.rang);
+  if (avant && lu >= premierMoisDepuis(avant.depuis).rang && lu < premierMoisDepuis(avant.avant).rang) {
+    return { ...premier, reference: droitAUnAge(
+      { ages: agent.agesDu(avant.regles_du), parents }, agent, enfants, horsCalendrier).reference };
+  }
   const auDepart = droits.filter(({ age }) => enMois(age) <= enMois(carriere.ageAu(depart)));
   return { ...premier, reference: Math.min(
     ...(auDepart.length > 0 ? auDepart : [premier]).map(({ reference }) => reference)) };
@@ -174,20 +332,11 @@ export function ouvertureDuDroit(moteur, periode, carriere,
     situationDeLAgent(moteur, periode, carriere, aInterrompu), droitAUnAge);
 }
 
-/**
- * Ce que change l'emploi que le modèle suppose à l'agent, conduite des trains ou tableau B : l'`age` où
- * son droit s'ouvre, et celui où il s'ouvrirait « dans tous les autres cas », `autre`, le même à qui n'a
- * pas de condition d'âge. `null` quand il ne change rien : à qui n'en a pas les années de services, à
- * l'agent mis en réforme, à un autre régime.
- */
-export function effetDeLEmploiSuppose(moteur, periode, carriere) {
-  const droit = ouvertureDuDroit(moteur, periode, carriere);
-  if (!droit?.lecture.emploi
-      || situationDeLAgent(moteur, periode, carriere, false).reforme) {
-    return null;
-  }
-  const autre = { regime: periode.regime, avantages_non_contributifs: [] };
-  return { age: droit.age, autre: ouvertureDuDroit(moteur, autre, carriere).age };
+/** L'agent avait-il, `avant` cette date, l'âge que demandait à son emploi la rédaction de ce jour, `ages_du` ? */
+export function avaitSonAge(moteur, periode, carriere, { ages_du: jour, avant }) {
+  const ages = moteur.fichesDatees.regle(FICHE_DES_AGES, jour);
+  const agent = situationDeLAgent(moteur, periode, carriere, false);
+  return droitAUnAge({ ages }, agent, null).mois.rang < premierMoisDepuis(avant).rang;
 }
 
 /** Un enfant invalide à 80 % dispense-t-il l'agent, à son départ, de toute condition d'âge ? */
@@ -222,7 +371,7 @@ export function dureePropre(moteur, periode, carriere, ouverture) {
     return null;
   }
   const ligne = (noms) => noms.map((table) => moteur.dureesRequisesRegimes.ligne(
-    table, carriere.generation, ouverture, carriere.age_liquidation))
+    table, carriere.generation, ouverture, carriere.age_liquidation, droit.mois.rang))
     .find((lue) => lue !== null) ?? null;
   const deSonAge = ligne(droit.lecture.emploi ? tables.emploi : tables.autres);
   const sansAge = droit.sansAge && tables.sans_age ? ligne(tables.sans_age) : null;

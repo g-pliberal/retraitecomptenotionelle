@@ -118,7 +118,8 @@ STATUTS = (
     "fonctionnaire_territorial_hospitalier_super_actif", "sapeur_pompier_professionnel",
     "ouvrier_etat_actif", "militaire", "militaire_officier",
     "contractuel_public", "contractuel_public_non_cadre", "agent_sncf",
-    "agent_ratp", "agent_ieg", "artisan", "commercant",
+    "agent_sncf_conduite", "agent_ratp", "agent_ratp_tableau_a", "agent_ratp_sedentaire",
+    "agent_ieg", "artisan", "commercant",
     "conjoint_collaborateur_artisan", "conjoint_collaborateur_commercant", "profession_liberale",
     "liberal_non_reglemente",
     "exploitant_agricole", "collaborateur_agricole", "salarie_agricole", "avocat", "marin",
@@ -2051,7 +2052,7 @@ def _cas() -> list[dict]:
     # branches que le cas de base, né en 1975 et parti à soixante-quatre ans
     # avec 172 trimestres, ne visite pas.
     for nom, statut, naissance, liquidation in (
-        ("sncf_depart_a_l_ouverture", "agent_sncf", 1980, "54"),
+        ("sncf_depart_a_l_ouverture", "agent_sncf_conduite", 1980, "54"),
         ("ratp_duree_propre", "agent_ratp", 1966, "60"),
         ("sncf_surcote_apres_soixante_quatre_ans", "agent_sncf", 1975, "66"),
         ("ieg_duree_par_anciennete_active", "agent_ieg", 1968, "60"),
@@ -2059,20 +2060,20 @@ def _cas() -> list[dict]:
         # Des RETRAITÉS : la durée se lit au mois où ils ont réuni les
         # conditions (calendrier de 2008, table de 2014), l'âge à leur
         # génération — et non à l'année où ils sont partis.
-        ("sncf_retraite_de_2010", "agent_sncf", 1960, "50"),
+        ("sncf_retraite_de_2010", "agent_sncf_conduite", 1960, "50"),
         ("ieg_generation_1965_partie_en_2025", "agent_ieg", 1965, "60"),
         ("ratp_generation_1970", "agent_ratp", 1970, "56"),
         # L'agent de conduite né en 1970 réunit les conditions en 2021, avant
         # cinquante-cinq ans : il doit la durée de la génération qui les a ce
         # mois-là, 168 trimestres, et non les 169 de la sienne (article 12-1).
-        ("sncf_generation_1970", "agent_sncf", 1970, "56"),
+        ("sncf_generation_1970", "agent_sncf_conduite", 1970, "56"),
         # La surcote est celle du fonctionnaire, 1,25 % par trimestre depuis
         # 2009, dans la limite de vingt trimestres jusqu'au 31 décembre 2016
         # (article 13, II, du décret n° 2008-639 ; article 14, III, du décret
         # n° 68-382) : l'agent de conduite né en 1951, parti à sa limite d'âge
         # en 2016, en a vingt depuis ses soixante ans ; l'agent de l'Opéra né
         # en 1950, parti à soixante-six ans, plus de vingt, que la limite arrête.
-        ("sncf_surcote_de_2016", "agent_sncf", 1951, "65"),
+        ("sncf_surcote_de_2016", "agent_sncf_conduite", 1951, "65"),
         ("opera_limite_de_la_surcote", "personnel_opera", 1950, "66"),
     ):
         cas_statut(nom, statut, naissance)
@@ -2505,7 +2506,7 @@ def _pages() -> dict:
             "reversion_agricole": "2010-03", "reversion_agricole_mensuel": "150",
         }),
         ("simuler_regime_special", "/simuler", {
-            **BASE, "statut": "agent_sncf", "naissance": "1960", "liquidation": "52",
+            **BASE, "statut": "agent_sncf_conduite", "naissance": "1960", "liquidation": "52",
         }),
         # La réversion (le domaine de la réversion, docs/architecture.md, § 11) :
         # le bloc « Conjoint » rempli, et la section qui dit ce que le conjoint

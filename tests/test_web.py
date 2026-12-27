@@ -275,6 +275,41 @@ def test_la_fermeture_se_lit_au_mois_et_sur_la_date_d_entree(saisies):
         regimes({**second_metier, "metier2_debut": "48"})
 
 
+def test_changer_d_emploi_dans_l_entreprise_n_est_pas_y_entrer(page, saisies):
+    """La SNCF ne recrute plus au statut depuis 2020 : l'agent de 2012 qui conduit des trains depuis 2022 y
+    était déjà ; le salarié du privé n'y entre plus. Le menu et le calcul le disent de même, au relevé
+    comme aux métiers."""
+    champs = {"naissance": "1985", "statut": "agent_sncf", "debut": "27", "liquidation": "60",
+              "metier2_debut": "37", "metier2_statut": "agent_sncf_conduite", "metier2_salaire": "1"}
+    prive = {**champs, "statut": "salarie_prive_non_cadre"}
+    assert {p.regime for p in saisies.simuler(champs).actuel.pensions_par_regime} == {"sncf"}
+    with pytest.raises(RefusDuPortage, match="Métier n° 2 : le statut"):
+        saisies.simuler(prive)
+    fermee = '<option value="agent_sncf" disabled data-fermeture="2020-01"'
+    assert fermee not in page("/simuler", **champs)
+    assert fermee in page("/simuler", **prive)
+
+    def releve(premier):
+        return {"naissance": "1985", "liquidation": "60", "releve": "\n".join(
+            f"{annee}:{premier if annee < 2022 else 'agent_sncf_conduite'}:30000"
+            for annee in range(2012, 2025))}
+    assert {p.regime for p in saisies.simuler(releve("agent_sncf")).actuel.pensions_par_regime} == {
+        "sncf"}
+    with pytest.raises(RefusDuPortage, match="fermé aux recrutés depuis 2020"):
+        saisies.simuler(releve("salarie_prive_non_cadre"))
+
+
+def test_le_releve_ne_demande_pas_le_mois_d_un_changement_d_emploi(page):
+    """Le statut de la RATP ferme en septembre 2023 : le relevé doit dire le mois de qui y entre cette
+    année-là, non de qui, agent depuis 2010, y change d'emploi."""
+    def demande(premier):
+        return "entree_agent_ratp_sedentaire" in page("/simuler", naissance=1985, liquidation=62,
+            releve="\n".join(f"{annee}:{premier if annee < 2023 else 'agent_ratp_sedentaire'}:30000"
+                             for annee in range(2010, 2025)))
+    assert demande("salarie_prive_non_cadre")
+    assert not demande("agent_ratp")
+
+
 def test_le_menu_des_statuts_est_date(page, saisies):
     """Chaque statut dit entre quelles dates il se déclare, et le menu grise
     ceux que l'entrée saisie ferme — sauf la sélection, qu'un navigateur

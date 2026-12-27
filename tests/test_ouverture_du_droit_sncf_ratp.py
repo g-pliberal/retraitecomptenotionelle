@@ -11,8 +11,9 @@ juillet 2008 (article 9), ce que la réforme de 2011 éteint de 2017 à 2021 (ar
 régimes dispensent de toute condition d'âge, après quinze ans de services, le parent de trois enfants,
 si tout est réuni avant 2017 (SNCF, 37-1, III ; RATP, 51-1, I), et celui d'un enfant invalide à 80 %.
 
-Les attendus sont calculés à la main sur les décrets, rédactions de 2008, 2011, 2014 et 2023 : aucune
-des deux caisses ne publie d'exemple. Le rapport de la Cour des comptes de juillet 2019 sur les
+Les attendus sont calculés à la main sur les décrets, rédactions de 2008, 2011, 2014 et 2023, pour
+l'agent qui conduit à la SNCF ou sert au tableau B de la RATP ; `test_emploi_sncf_ratp.py` éprouve les
+autres emplois, et `test_oracle.py` les exemples de la caisse de la RATP. Le rapport de la Cour des comptes de juillet 2019 sur les
 régimes spéciaux de la RATP, de la SNCF et des industries électriques et gazières donne les mêmes
 conditions (tableau 8 et pages 35 et 36).
 """
@@ -30,6 +31,8 @@ from retraite_notionnelle.web.site import rendre
 from facade import Carriere, Simulateur, ouvrir
 
 PRIVE = "salarie_prive_non_cadre"
+#: Le statut de l'emploi dont ce fichier éprouve les années de services ; `test_emploi_sncf_ratp.py`, les autres.
+EMPLOI = {"sncf": "agent_sncf_conduite", "ratp": "agent_ratp"}
 TAUX_DU_DETAIL = re.compile(r"× taux ([0-9]+[.,][0-9]+) ?%")
 
 
@@ -53,7 +56,7 @@ def _agent(simulateur, regime, naissance, entree, enfants=(), depart=(2040, 1), 
     def age(date):
         return (DateMois(*date).rang - ne.rang) / 12
 
-    metiers = [Metier(f"agent_{regime}", age(entree))]
+    metiers = [Metier(EMPLOI[regime], age(entree))]
     if avant is not None:
         metiers.insert(0, Metier(PRIVE, age(avant)))
     if sortie is not None:
@@ -103,8 +106,11 @@ def _taux(simulateur, regime, *agente, **options) -> float:
     ((1980, 1), (2005, 1), None, _ans(54), (2034, 1)),
     ((1961, 1), (1986, 1), (2006, 1), _ans(61, 8), (2022, 9)),  # vingt ans : « les autres cas »
     ((1968, 1), (1990, 1), (2015, 1), _ans(50, 8), (2018, 9)),  # partie avec vingt-cinq ans
-    ((1968, 1), (1994, 1), (2018, 1), _ans(63, 6), (2031, 7)),  # vingt-quatre ans
-    ((1975, 1), (2000, 1), (2020, 1), _ans(64), (2039, 1)),
+    # Vingt-quatre ans au tableau B : l'article 8 en retire huit ans et dix mois aux soixante-deux des
+    # autres cas, à toute pension prise depuis septembre 2023.
+    ((1968, 1), (1994, 1), (2018, 1), _ans(55, 8), (2023, 9)),
+    # Vingt ans sur vingt-sept : 64 − 10 × 20 / 27, soit cinquante-six ans et sept mois.
+    ((1975, 1), (2000, 1), (2020, 1), _ans(56, 8), (2031, 8)),
 ])
 def test_le_tableau_b_de_la_ratp_demande_ses_annees_de_services(
         simulateur, naissance, entree, sortie, age, mois):
@@ -124,6 +130,8 @@ def test_le_tableau_b_de_la_ratp_demande_ses_annees_de_services(
     # suffit, et non plus quinze, lui ouvre son droit le jour où elle entre en vigueur.
     ((1955, 1), (1999, 1), (2009, 1), _ans(53, 6), (2008, 7)),
     ((1960, 1), (2012, 1), None, _ans(53), (2012, 12)),  # embauchée après l'âge : un an de services
+    # Cinquante ans le 1er mars 2005, et ses quinze ans de services à la fin de ce mois.
+    ((1955, 3), (1990, 4), None, _ans(50, 1), (2005, 3)),
 ])
 def test_l_age_du_conducteur_demande_de_conduire_encore_ou_de_l_avoir_fait_quinze_ans(
         simulateur, naissance, entree, sortie, age, mois):
@@ -178,7 +186,10 @@ def test_le_temps_partiel_ne_compte_que_pour_sa_fraction_dans_les_annees_de_cond
     # Les autres agents : article 35, I et I bis (SNCF), article 51, I (RATP), et cinq ans de plus.
     ("sncf", (1970, 1), (2010, 1), (2020, 1), 170, _ans(62)),
     ("sncf", (1967, 6), (2000, 1), (2010, 1), 168, _ans(62)),  # droit de juin 2024, table de 2014
-    ("ratp", (1970, 1), (2000, 1), (2020, 1), 172, _ans(67)),
+    # Vingt ans au tableau B, sur vingt-sept : l'article 8 ouvre le droit en avril 2028, quand l'article
+    # 23-1 demande 171 trimestres ; l'âge de référence est jusqu'en 2033 celui d'avant la réforme de
+    # 2023, qui ne donnait pas l'article 8 à l'agent d'un seul emploi (article 51-1, VII, 2°).
+    ("ratp", (1970, 1), (2000, 1), (2020, 1), 171, _ans(67)),
     # La durée se lit à cinquante-cinq ans, à soixante ans : 164 trimestres en avril 2017, et non les
     # 165 du mois où le droit s'ouvre, en août (articles 12-1 et 23-1).
     ("sncf", (1962, 4), (1999, 1), (2009, 1), 164, _ans(60, 4)),
@@ -234,7 +245,8 @@ def test_la_ratp_retire_un_an_par_enfant_ne_avant_juillet_2008(
 
 @pytest.mark.parametrize("options, age", [
     ({"sexe": "H"}, _ans(51, 8)),  # du père, le modèle ne présume pas l'interruption d'activité
-    ({"sortie": (2010, 1)}, _ans(64)),  # dix-huit ans : l'article 9 ne sert pas « les autres cas »
+    # Dix-huit ans : l'article 9 ne sert pas « les autres cas », que l'article 8 abaisse de 10 × 18 / 27.
+    ({"sortie": (2010, 1)}, _ans(57, 4)),
 ])
 def test_l_abaissement_de_la_ratp_demande_l_interruption_et_les_services(simulateur, options, age):
     assert _ouverture(simulateur, "ratp", (1971, 1), (1992, 1), DEUX, **options)[0] == age
@@ -340,8 +352,11 @@ INVALIDE = {"enfants": ("2010-05-10",), "enfants_invalides": [{"enfant": 1, "dep
     # Partie avant dix-sept ans de conduite, sans conduire au jour de sa pension.
     ("sncf", (1985, 1), (2012, 1), (2029, 1), {"sortie": (2028, 1)}, _ans(42), (2026, 12), 170,
      _ans(62)),
+    # Seize ans au tableau B, sur vingt-sept : cinq ans après 62 − 10 × 16 / 27 avant 2025, et cinq ans
+    # après soixante-deux ans de 2025 à 2033, l'âge d'avant la réforme de 2023 (article 51-1, VII, 2°).
     ("ratp", (1985, 1), (2012, 1), (2028, 1), {}, _ans(42), (2026, 12), 170, _ans(67)),
-    ("ratp", (1980, 1), (2008, 1), (2024, 1), {}, _ans(43), (2022, 12), 168, _ans(67)),
+    ("ratp", (1980, 1), (2008, 1), (2024, 1), {}, _ans(43), (2022, 12), 168,
+     pytest.approx(67 - 10 * 16 / 27)),
 ])
 def test_le_parent_d_un_enfant_invalide_part_a_tout_age(
         simulateur, regime, naissance, entree, depart, options, age, mois, duree, reference):
@@ -398,7 +413,7 @@ LE_PERE = "père, votre droit s'ouvre peut-être plus tôt"
 def _resultats(regime, **dites) -> str:
     """Les résultats de l'agent né en janvier 1970, entré à vingt-cinq ans, parti à soixante-quatre."""
     return rendre("/simuler", {"naissance": "1970", "naissance_mois": "1", "debut": "25",
-                               "liquidation": "64", "statut": f"agent_{regime}", **dites})[1]
+                               "liquidation": "64", "statut": EMPLOI[regime], **dites})[1]
 
 
 def _notes(regime, **dites) -> list[str]:
@@ -411,55 +426,17 @@ def _au_pere(regime, **dites) -> bool:
     return any(note.startswith(LE_PERE) for note in _notes(regime, **dites))
 
 
-PARTIE_POUR_LE_PRIVE = {"metier2_statut": PRIVE, "metier2_salaire": "1"}
 #: Salarié du privé à dix-huit ans, appelé en 1991, entré dans l'entreprise à trente-trois.
 APPELE = {"statut": PRIVE, "debut": "18", "interruptions": "1991:1991:service_militaire",
           "metier2_debut": "33", "metier2_salaire": "1"}
 
 
-@pytest.mark.parametrize("regime, dites, emploi, effet", [
-    # Vingt-six ans de services fin 2020, à cinquante ans et onze mois : avant son âge.
-    ("sncf", {}, "à la conduite des trains",
-     "Votre droit s'ouvre à 51 ans et 4 mois. Dans un autre emploi, ce serait plus tard, jusqu'à "
-     "57 ans et 9 mois, et votre pension pourrait être plus basse"),
-    ("ratp", {}, "au « tableau B »",
-     "Votre droit s'ouvre à 51 ans et 4 mois. Dans un autre emploi, ce serait plus tard, jusqu'à "
-     "64 ans, et votre pension pourrait être plus basse"),
-    # Vingt-sept ans au tableau B à cinquante-quatre ans : il lui en manque un à l'âge demandé.
-    ("ratp", {"naissance": "1980", "debut": "27", "liquidation": "53"}, "au « tableau B »",
-     "Votre droit s'ouvre à 54 ans. Dans un autre emploi, ce serait plus tard, jusqu'à 64 ans, et votre "
-     "pension pourrait être plus basse"),
-    # La mère de trois enfants : à tout âge dans tout emploi, sa décote comptée de l'âge du sien.
-    ("sncf", {"sexe": "F", "enfants": "3", "naissances": "1999, 2001, 2003"},
-     "à la conduite des trains", "Dans un autre emploi, votre pension pourrait être plus basse"),
-])
-def test_les_resultats_disent_l_emploi_que_le_calcul_suppose(regime, dites, emploi, effet):
-    """Le formulaire n'offre qu'un statut par entreprise, celui des départs les plus précoces : en 2017,
-    moins de dix départs sur cent à la SNCF (Cour des comptes, juillet 2019). La note dit ce que cet
-    emploi change : l'âge « dans tous les autres cas » est celui de l'agent né en janvier 1970."""
-    note, = [note for note in _notes(regime, **dites) if "vous suppose" in note]
-    assert note.startswith(f"le calcul vous suppose {emploi}. ")
-    assert note.endswith(f" {effet} : le formulaire ne sait pas encore le dire.")
-
-
-@pytest.mark.parametrize("regime, dites", [
-    # Douze ans au tableau B, dix ans de conduite, et l'entreprise quittée : l'âge de tous les autres.
-    ("ratp", {"debut": "30", "metier2_debut": "42", **PARTIE_POUR_LE_PRIVE}),
-    ("sncf", {"debut": "30", "metier2_debut": "40", **PARTIE_POUR_LE_PRIVE}),
-    # Mis en réforme pour inaptitude : sa pension ne dépend pas de son emploi.
-    ("sncf", {"debut": "20", "metier2_debut": "40", "interruptions": "2009:2009:invalidite",
-              **PARTIE_POUR_LE_PRIVE}),
-    # Parti à cinquante-deux ans, en 2012 : il conduisait, sans quoi il n'aurait pas pu.
-    ("sncf", {"naissance": "1960", "debut": "20", "liquidation": "52"}),
-])
-def test_les_resultats_taisent_l_emploi_qui_ne_change_rien(regime, dites):
-    assert _notes(regime, **dites) == []
-
-
 @pytest.mark.parametrize("regime, dites, attente", [
-    # Vingt-six ans au tableau B à cinquante-trois ans, vingt-sept l'année d'après.
+    # Vingt-six ans au tableau B à cinquante-trois ans, vingt-sept l'année d'après ; à qui s'arrête,
+    # l'article 8 retire 10 × 26 / 27 aux soixante-quatre ans : cinquante-quatre ans et quatre mois.
     ("ratp", {"naissance": "1980", "debut": "27", "liquidation": "53"},
-     "à 53 ans — il faut attendre 64 ans, ou 54 ans si vous continuez de travailler jusque-là."),
+     "à 53 ans — il faut attendre 54 ans et 4 mois, ou 54 ans si vous continuez de travailler "
+     "jusque-là."),
     # Quatorze ans de services : l'enfant invalide en veut quinze, le 1er janvier 2030.
     ("sncf", {"naissance": "1985", "debut": "30", "liquidation": "44", "sexe": "F", "enfants": "1",
               "naissances": "2016", "enfant_invalide": "1"},
@@ -473,8 +450,9 @@ def test_les_resultats_taisent_l_emploi_qui_ne_change_rien(regime, dites):
     # Sans activité au départ demandé, ils n'ont pas leurs années de services et ne les auront pas.
     ("sncf", {"naissance": "1976", "naissance_mois": "6", "debut": "29", "liquidation": "56",
               "interruptions": "2013:2032:sans_activite"}, "à 56 ans — il faut attendre 59 ans."),
+    # À la RATP, vingt et un ans et demi au tableau B retirent huit ans aux soixante-quatre.
     ("ratp", {"naissance": "1978", "naissance_mois": "6", "debut": "26", "liquidation": "55",
-              "interruptions": "2026:2033:sans_activite"}, "à 55 ans — il faut attendre 64 ans."),
+              "interruptions": "2026:2033:sans_activite"}, "à 55 ans — il faut attendre 56 ans."),
     # Le fonctionnaire entré à dix-huit ans a ses 172 trimestres à soixante et un ans : la carrière
     # longue l'attend à soixante-deux ans, qu'il travaille encore ou non.
     ("sncf", {"statut": "fonctionnaire_etat", "naissance": "1973", "naissance_mois": "12",
@@ -497,7 +475,7 @@ def test_l_age_a_attendre_se_dit_aussi_a_qui_reste_dans_l_entreprise(regime, dit
     ("ratp", {"debut": "32", "naissances": "1999, 2001, 2003"}, True),
     # L'année de service national fait la quinzième à la SNCF (article 7, II, 1°), dont la caisse la
     # compte dans les « services effectifs » de ce départ ; la RATP veut des « services civils effectifs ».
-    ("sncf", {**APPELE, "metier2_statut": "agent_sncf", "naissances": "1999, 2001, 2003"}, True),
+    ("sncf", {**APPELE, "metier2_statut": EMPLOI["sncf"], "naissances": "1999, 2001, 2003"}, True),
     ("ratp", {**APPELE, "metier2_statut": "agent_ratp", "naissances": "1999, 2001, 2003"}, False),
     # Deux enfants : rien à la SNCF ; à la RATP, l'âge baisse à qui a ses années au tableau B avant 2022.
     ("sncf", {"naissances": "1999, 2001"}, False),

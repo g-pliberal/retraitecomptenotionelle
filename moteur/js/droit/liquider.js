@@ -2265,8 +2265,8 @@ const FICHE_DU_MINIMUM_DE_PENSION = "minimum_pension_sncf";
  * version de la date d'effet n'en sert aucun. La pension d'ancienneté seule —
  * l'âge de l'article 1er, et vingt-cinq ou vingt-sept ans de services,
  * abaissés pour qui a atteint vingt-cinq ans de 2017 à 2021 ; depuis 2017, au
- * taux plein, sauf chez l'agent qui avait avant cette date l'âge de
- * liquidation de 2008. Le parent d'un enfant invalide l'a alors à tout âge et
+ * taux plein, sauf chez l'agent qui avait avant cette date l'âge que 2008
+ * donnait à son emploi. Le parent d'un enfant invalide l'a alors à tout âge et
  * sans taux plein, avec les mêmes services.
  */
 export function minimumDePensionOuvert(moteur, periode, carriere, assurance, requis,
@@ -2301,10 +2301,7 @@ export function minimumDePensionOuvert(moteur, periode, carriere, assurance, req
   if (!regle.taux_plein) {
     return true;
   }
-  const avant = regle.droit_ancien_avant;
-  if (avant !== null && avant !== undefined
-      && carriere.moisDeLAnniversaire(Number(regle.age_du_droit_ancien)).rang
-      < new DateMois(Number(avant.slice(0, 4)), Number(avant.slice(5, 7))).rang) {
+  if (sncfRatp.avaitSonAge(moteur, periode, carriere, regle.droit_ancien)) {
     return true;
   }
   return sansDecote || assurance >= requis - 1e-9

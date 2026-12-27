@@ -37,11 +37,18 @@
 # du privé recrutés avant 2017, gardée « jusqu'à la rupture du contrat de
 # travail des salariés concernés » (loi n° 2014-40, art. 51, IV).
 #
-# `meme_contrat_que: <statut>` nomme celui où l'assuré passe SANS ROMPRE SON
-# CONTRAT : le maître du privé qui accède de l'échelle des instituteurs à celle
-# des professeurs des écoles (R. 914-61 du code de l'éducation). La date
-# d'entrée et les retours se lisent alors sur les deux statuts ensemble
-# (`Affiliations.statuts_du_contrat`).
+# `meme_contrat_que: [<statut>, ...]` nomme ceux où l'assuré passe SANS ROMPRE
+# SON CONTRAT : le maître du privé qui accède de l'échelle des instituteurs à
+# celle des professeurs des écoles (R. 914-61 du code de l'éducation), l'agent de
+# la SNCF ou de la RATP qui y change d'emploi. La date d'entrée et les retours se
+# lisent alors sur ces statuts ensemble (`Affiliations.statuts_du_contrat`).
+#
+# `emploi: <code>` dit l'emploi dont le règlement du régime fait dépendre l'âge du
+# départ, là où une même entreprise en a plusieurs : `conduite` à la SNCF
+# (décret n° 2008-639, article 1er, I, 1°), `tableau_b` et `tableau_a` à la RATP
+# (décret n° 2008-637, article 2 et annexe). Sans lui, l'agent a l'âge « dans tous
+# les autres cas ». La fiche `age_ouverture_sncf_ratp` donne à chacun ses âges et
+# ses années de services, `limite_age_sncf_ratp` sa limite d'âge.
 #
 # `taux_propres: <fiche>` nomme la fiche de `regles/` qui porte les taux
 # contractuels du statut, année par année, là où un texte lui en fixe d'autres
@@ -229,7 +236,7 @@ affiliations:
   maitre_enseignement_prive:
     libelle: Maître de l'enseignement privé sous contrat
     famille: prive
-    meme_contrat_que: maitre_enseignement_prive_instituteur
+    meme_contrat_que: [maitre_enseignement_prive_instituteur]
     taux_propres: taux_complementaires_des_maitres_du_prive
     periodes:
       - {debut: 1945, fin: 1946, regimes: [regime_general]}
@@ -290,7 +297,7 @@ affiliations:
   maitre_enseignement_prive_instituteur:
     libelle: Maître de l'enseignement privé sous contrat, sur l'échelle des instituteurs
     famille: prive
-    meme_contrat_que: maitre_enseignement_prive
+    meme_contrat_que: [maitre_enseignement_prive]
     taux_propres: taux_complementaires_des_maitres_du_prive
     periodes:
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
@@ -1301,9 +1308,10 @@ affiliations:
       D. 732-111 ; D. 732-166-1, II).
 
   agent_sncf:
-    libelle: Agent du cadre permanent de la SNCF
+    libelle: Agent du cadre permanent de la SNCF, hors conduite des trains
     famille: special
     releve_par: salarie_prive_non_cadre
+    meme_contrat_que: [agent_sncf_conduite]
     periodes:
       - {debut: 1930, fin: null, regimes: [sncf], entres_avant: 2020}
       - {debut: 2020, fin: null, regimes: [regime_general, agirc_arrco],
@@ -1312,12 +1320,32 @@ affiliations:
       Régime fermé aux agents RECRUTÉS depuis le 1er janvier 2020, et à eux
       seuls : celui qui était déjà là le garde jusqu'à sa retraite. Le
       routage par la seule année faisait basculer tout le monde en 2020,
-      y compris l'agent entré vingt ans plus tôt.
+      y compris l'agent entré vingt ans plus tôt. L'agent de conduite a son
+      statut, `agent_sncf_conduite` ; les autres sont neuf partants sur dix
+      (Cour des comptes, juillet 2019 : 7,9 % d'agents de conduite en 2017).
 
-  agent_ratp:
-    libelle: Agent statutaire de la RATP
+  agent_sncf_conduite:
+    libelle: Agent de conduite de la SNCF
     famille: special
     releve_par: salarie_prive_non_cadre
+    meme_contrat_que: [agent_sncf]
+    emploi: conduite
+    periodes:
+      - {debut: 1930, fin: null, regimes: [sncf], entres_avant: 2020}
+      - {debut: 2020, fin: null, regimes: [regime_general, agirc_arrco],
+         entres_depuis: 2020}
+    note: >-
+      « Fonctions d'agent de conduite » (décret n° 2008-639, article 1er, I, 1°) :
+      le droit s'ouvre de cinquante à cinquante-quatre ans, contre cinquante-cinq
+      à cinquante-neuf aux autres agents. Qui a changé d'emploi le dit par deux
+      périodes ; le régime et sa fermeture sont ceux d'`agent_sncf`.
+
+  agent_ratp:
+    libelle: "Agent statutaire de la RATP : conduite, stations (tableau B)"
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    meme_contrat_que: [agent_ratp_tableau_a, agent_ratp_sedentaire]
+    emploi: tableau_b
     periodes:
       - {debut: 1930, fin: null, regimes: [ratp], entres_avant: 2023-09}
       - {debut: 2023, fin: null, regimes: [regime_general, agirc_arrco],
@@ -1326,7 +1354,42 @@ affiliations:
       Régime fermé aux agents RECRUTÉS depuis le 1er septembre 2023 (loi
       n° 2023-270, art. 1er I, JORFARTI000047445082) : la réforme du 14 avril
       2023 l'éteint par clause du grand-père, et celui qui était déjà là le
-      garde.
+      garde. Le tableau B, « Tous agents » de l'exploitation du réseau ferré,
+      machinistes et receveurs, et des équipes de l'entretien (décret
+      n° 2008-637, annexe, LEGIARTI000050710782) : le droit s'ouvre de cinquante
+      à cinquante-quatre ans après vingt-cinq à vingt-sept ans de services.
+
+  agent_ratp_tableau_a:
+    libelle: "Agent statutaire de la RATP : ateliers, entretien, magasins (tableau A)"
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    meme_contrat_que: [agent_ratp, agent_ratp_sedentaire]
+    emploi: tableau_a
+    periodes:
+      - {debut: 1930, fin: null, regimes: [ratp], entres_avant: 2023-09}
+      - {debut: 2023, fin: null, regimes: [regime_general, agirc_arrco],
+         entres_depuis: 2023-09}
+    note: >-
+      Le tableau A : l'entretien et les ateliers que le tableau B ne nomme pas,
+      les magasins, les bureaux de dépôt, le contrôle administratif, la maîtrise
+      des travaux, une partie des cadres (décret n° 2008-637, annexe). Le droit
+      s'ouvre de cinquante-cinq à cinquante-neuf ans après vingt-cinq à
+      vingt-sept ans de services ; le régime et sa fermeture sont ceux
+      d'`agent_ratp`.
+
+  agent_ratp_sedentaire:
+    libelle: Agent statutaire de la RATP, emploi sédentaire
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    meme_contrat_que: [agent_ratp, agent_ratp_tableau_a]
+    periodes:
+      - {debut: 1930, fin: null, regimes: [ratp], entres_avant: 2023-09}
+      - {debut: 2023, fin: null, regimes: [regime_general, agirc_arrco],
+         entres_depuis: 2023-09}
+    note: >-
+      « Sont classés en services sédentaires tous les emplois qui ne sont pas
+      énumérés aux tableaux A et B » (décret n° 2008-637, article 2) : le droit
+      s'ouvre de soixante à soixante-quatre ans.
 
   agent_ieg:
     libelle: Agent des industries électriques et gazières

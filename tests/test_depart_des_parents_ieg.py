@@ -183,6 +183,18 @@ def test_l_enfant_ne_quand_sa_mere_travaillait_ailleurs_compte_depuis_juin_2014(
     assert ouvrir.duree_requise(moteur, periode, carriere)[0] == duree
 
 
+@pytest.mark.parametrize("depart", [(2012, 6), (2013, 6)])
+def test_la_mere_garde_la_duree_du_droit_ouvert_avant_2008(simulateur, depart):
+    """Trois enfants, dont deux d'avant son entrée, quand elle était artisane, et quinze ans de services en
+    mai 2006 : son droit s'est ouvert sous le règlement d'alors, qui les comptait tous. Elle doit la durée
+    de ce mois-là, 150 trimestres, même partie en juin 2013, quand la règle ne retient plus que le dernier
+    et que ses services actifs lui ouvrent un autre droit, à cinquante-quatre ans."""
+    agente = ((1959, 6), (1991, 6), ("1982-12-28", "1986-05-28", "1995-11-15"))
+    options = {"depart": depart, "avant": "artisan", "actifs": 22}
+    assert _ouverture(simulateur, *agente, **options) == (_ans(47), DateMois(2006, 5))
+    assert _parametres(simulateur, *agente, **options)[0] == 150
+
+
 def test_l_age_des_deux_enfants_ne_remonte_plus_apres_2023(simulateur):
     """L'agente aux dix-sept ans de services actifs, née en 1968, a cinquante-sept ans en 2025,
     au-delà du calendrier du VI : elle garde l'âge de ses services."""

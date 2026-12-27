@@ -82,7 +82,7 @@ from retraite_notionnelle.calendrier import DateMois
 
 import facade
 from facade import Carriere
-from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere, LigneRelevee
+from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere, LigneRelevee, Metier
 from retraite_notionnelle.config import Parametres
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.donnees.chargement import Fiabilite, SerieAnnuelle
@@ -2091,6 +2091,16 @@ def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool 
         # d'une carrière qui commence hors de France se date.
         debut = (float(c["age_debut"]) if "age_debut" in c else age_du_mois(c["debut"]))
         options = dict(communs, age_debut=debut)
+        if "puis" in c:
+            # Les métiers d'après, chacun daté de son premier mois : l'agent qui
+            # change d'emploi dans l'entreprise, puis qui la quitte.
+            niveau = options.pop("niveau_salaire")
+            options["metiers"] = [
+                Metier(options.pop("affiliation"), options.pop("age_debut"), niveau),
+                *(Metier(statut, age_du_mois(mois), niveau) for statut, mois in c["puis"])]
+            carriere = pont.carriere_des_donnees(_rendu(
+                droit, "simulateur.carriere_parcours", pont.SIMULATEUR, options))
+            return carriere, _rendu(droit, "scenario_actuel.calculer", pont.MOTEUR, carriere)
         lus, refus = droit({
             "carriere": ("simulateur.carriere_simple", pont.SIMULATEUR, options),
             "resultat": ("scenario_actuel.calculer", pont.MOTEUR, pont.CarriereSimple(options)),
@@ -2922,7 +2932,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "CAVAMAC", "Cour des comptes", "SRE", "COR", "CNRACL", "CNIEG",
             "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
-            "CRPN", "CPRN", "Gouvernement de la Nouvelle-Calédonie",
+            "CRPN", "CPRN", "CRP RATP", "Gouvernement de la Nouvelle-Calédonie",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]

@@ -1371,8 +1371,10 @@ def _affiliations() -> dict:
             "pension_militaire": affiliations.pension_militaire(code),
             "releve_par": affiliations.releve_par(code),
             "periodes": list(affiliations.periodes(code)),
-            **({} if (autre := affiliations.meme_contrat_que(code)) is None
-               else {"meme_contrat_que": autre}),
+            **({"meme_contrat_que": list(autres)}
+               if (autres := affiliations.meme_contrat_que(code)) else {}),
+            **({} if (emploi := affiliations.emploi(code)) is None
+               else {"emploi": emploi}),
             **({} if (fiche := affiliations.taux_propres(code)) is None
                else {"taux_propres": fiche}),
             **_sans_prise_en_charge(affiliations, code),

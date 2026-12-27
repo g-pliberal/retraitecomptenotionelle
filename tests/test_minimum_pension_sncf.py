@@ -18,9 +18,9 @@ depuis 2017, abaissées à vingt-cinq ans et quatre mois de plus par année pour
 qui les atteint de 2017 à 2021 (article 37-1, I, 3°) ; en deçà, la pension
 proportionnelle (article 3), sans minimum.
 
-L'agent, né le 15 janvier, part le 1er du mois qui suit son anniversaire ; le
-modèle prête à tout agent de la SNCF l'âge de l'agent de conduite (fiche du
-régime), cinquante ans dans la rédaction de 2008.
+L'agent, né le 15 janvier, part le 1er du mois qui suit son anniversaire. Il
+conduit les trains, sauf quand le test dit autre chose : l'article 1er de 2008 lui
+ouvre le droit à cinquante ans, aux autres agents à cinquante-cinq.
 """
 
 from __future__ import annotations
@@ -76,8 +76,9 @@ def _liquider(simulateur: Simulateur, naissance: int, liquidation: float,
             minimum)
 
 
-def _agent(debut: float, salaire: float = 0.3) -> list[Metier]:
-    return [Metier(affiliation="agent_sncf", age_debut=debut, niveau_salaire=salaire)]
+def _agent(debut: float, salaire: float = 0.3,
+           statut: str = "agent_sncf_conduite") -> list[Metier]:
+    return [Metier(affiliation=statut, age_debut=debut, niveau_salaire=salaire)]
 
 
 def test_la_pension_d_anciennete_est_portee_au_minimum(simulateur):
@@ -108,7 +109,7 @@ def test_la_pension_proportionnelle_n_a_pas_de_minimum(simulateur):
     d'ancienneté : la pension proportionnelle de l'article 3 reste ce qu'elle
     est."""
     carriere, _, pensions, minimum = _liquider(simulateur, 1955, 55.0, _agent(32.0))
-    assert facade.duree_de_service(carriere, ["agent_sncf"]) < 25
+    assert facade.duree_de_service(carriere, ["agent_sncf_conduite"]) < 25
     assert minimum is None
     assert 0 < pensions["sncf"].montant < MINIMUM_FEVRIER_2010
 
@@ -155,6 +156,29 @@ def test_l_agent_qui_avait_l_age_avant_2017_garde_le_minimum_sans_le_taux_plein(
     assert pensions["sncf"].montant == pytest.approx(MINIMUM_FEVRIER_2017, abs=0.01)
 
 
+@pytest.mark.parametrize("naissance, liquidation, metiers, garde", [
+    # Cinquante-cinq ans en janvier 2016, et parti à cinquante-six ans : l'article 15 d'avant 2011.
+    (1961, 56.0, [(20.0, "agent_sncf")], True),
+    # Cinquante-cinq ans en janvier 2019 : les cinquante ans qu'il a eus en 2014 n'étaient pas son âge.
+    (1964, 56.0, [(20.0, "agent_sncf")], False),
+    # Seize années de conduite, puis les bureaux : l'âge de la conduite, cinquante ans en janvier 2016.
+    (1966, 51.0, [(20.0, "agent_sncf_conduite"), (36.0, "agent_sncf")], True),
+    # Quatorze années de conduite : l'âge des autres agents, cinquante-cinq ans.
+    (1964, 56.0, [(20.0, "agent_sncf_conduite"), (34.0, "agent_sncf")], False),
+])
+def test_l_age_d_avant_2011_est_celui_de_l_emploi(simulateur, naissance, liquidation, metiers,
+                                                  garde):
+    """« Les agents qui ont atteint, avant cette date, l'âge de liquidation qui leur était applicable en
+    vertu du I de l'article 1er du décret du 30 juin 2008 [...], dans sa rédaction antérieure » (décret
+    n° 2011-291, article 18, II) : cinquante ans à qui conduit ou a conduit quinze ans, cinquante-cinq
+    « dans tous les autres cas ». Celui qui les a eus depuis 2017, et part décoté, n'a pas de minimum."""
+    _, resultat, pensions, minimum = _liquider(simulateur, naissance, liquidation, [
+        Metier(affiliation=statut, age_debut=debut, niveau_salaire=0.3) for debut, statut in metiers])
+    assert resultat.taux_liquidation < 0.75
+    assert (minimum is not None) == garde
+    assert (pensions["sncf"].montant < MINIMUM_FEVRIER_2017) == (not garde)
+
+
 @pytest.mark.parametrize("prive_depuis, porte", [
     # La SNCF jusqu'en 2020 : vingt-six ans et six mois de services.
     (53.0 + 7 / 12, True),
@@ -170,13 +194,13 @@ def test_vingt_cinq_ans_atteints_en_2019_demandent_vingt_six_ans(simulateur, pri
     pour le privé, et liquide à cinquante-six ans, en février 2023, au-delà de
     l'âge d'annulation de la décote : vingt-six ans et un mois de services
     ouvrent le minimum, vingt-cinq ans et onze mois non."""
-    metiers = [Metier(affiliation="agent_sncf", age_debut=27.5, niveau_salaire=0.3),
+    metiers = [Metier(affiliation="agent_sncf_conduite", age_debut=27.5, niveau_salaire=0.3),
                Metier(affiliation="salarie_prive_non_cadre", age_debut=prive_depuis,
                       niveau_salaire=0.3)]
     carriere, _, pensions, minimum = _liquider(simulateur, 1967, 56.0, metiers)
     assert commun.date_d_effet(carriere) == "2023-02-01"
-    assert facade.date_de_service(carriere, ["agent_sncf"], 25.0) == DateMois(2019, 6)
-    assert facade.duree_de_service(carriere, ["agent_sncf"]) == pytest.approx(
+    assert facade.date_de_service(carriere, ["agent_sncf_conduite"], 25.0) == DateMois(2019, 6)
+    assert facade.duree_de_service(carriere, ["agent_sncf_conduite"]) == pytest.approx(
         26 + 1 / 12 if porte else 25 + 11 / 12)
     assert (minimum is not None) == porte
     if porte:
@@ -268,7 +292,7 @@ REQUETE = {
     "enfants": "0", "euros": "2026", "indexation": "triple_lock_inverse",
     "interruptions": "", "liquidation": "55", "naissance": "1955", "naissance_mois": "1",
     "primes": "0", "profil": "plat", "projection": "cor_reference", "salaire": "0.3",
-    "sexe": "H", "statut": "agent_sncf", "stock": "prix", "table": "unisexe",
+    "sexe": "H", "statut": "agent_sncf_conduite", "stock": "prix", "table": "unisexe",
 }
 CAS = [
     {},

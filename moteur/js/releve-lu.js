@@ -244,6 +244,16 @@ export const MOTIFS = [
   ["inactivite", "sans_activite"],
 ];
 
+/** Ce que le relevé tait à la SNCF et à la RATP, où l'emploi décide de l'âge du départ. */
+const EMPLOIS_A_DIRE = {
+  sncf: "Le relevé ne dit pas votre emploi à la SNCF, qui décide de l'âge du départ : ces années "
+    + "sont lues hors conduite des trains. Pour celles où vous conduisiez, écrivez "
+    + "« agent_sncf_conduite » à la place de « agent_sncf ».",
+  ratp: "Le relevé ne dit pas votre emploi à la RATP, qui décide de l'âge du départ : ces années "
+    + "sont lues au tableau B, la conduite et les stations. Écrivez « agent_ratp_tableau_a » pour "
+    + "les ateliers, l'entretien et les magasins, « agent_ratp_sedentaire » pour les bureaux.",
+};
+
 /** Les motifs d'une période où l'assuré n'est pas en emploi : elle n'ouvre aucun statut. */
 const HORS_EMPLOI = new Set(["chomage_non_indemnise", "chomage_indemnise",
   "service_militaire", "education_enfant", "sans_activite"]);
@@ -934,6 +944,8 @@ export function lireReleve(lignes, anneeMaximale = null, revenuDesPoints = null)
       + "lues comme des années de cadre.",
     );
   }
+  notes.push(...regimes.filter((code) => Object.hasOwn(EMPLOIS_A_DIRE, code))
+    .map((code) => EMPLOIS_A_DIRE[code]));
   if (converties.length) {
     notes.push(
       (converties.length === 1

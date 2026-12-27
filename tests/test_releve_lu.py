@@ -456,6 +456,21 @@ def test_les_francs_sont_convertis_et_les_anciens_francs_aussi():
     assert any("anciens francs" in note for note in lecture.notes)
 
 
+@pytest.mark.parametrize("caisse, lu, autres", [
+    ("CPRPSNCF", "agent_sncf", ["agent_sncf_conduite"]),
+    ("CRP RATP", "agent_ratp", ["agent_ratp_tableau_a", "agent_ratp_sedentaire"]),
+    ("CNIEG", "agent_ieg", []),
+])
+def test_le_releve_ne_dit_pas_l_emploi_de_l_agent(caisse, lu, autres):
+    """L'âge du départ tient à l'emploi à la SNCF et à la RATP : le compte rendu dit celui qu'il lit, et
+    comment s'écrivent les autres."""
+    lecture = lire_releve(["Relevé de carrière", caisse, "2019 28 000 € 4 trimestres"])
+    assert [ligne.statut for ligne in lecture.lignes] == [lu]
+    notes = [note for note in lecture.notes if "ne dit pas votre emploi" in note]
+    assert len(notes) == (1 if autres else 0)
+    assert all(f"« {statut} »" in notes[0] for statut in autres)
+
+
 def test_une_annee_sans_revenu_devient_une_interruption():
     """Le relevé nomme la période — service national, maladie, chômage — et le
     formulaire la porte dans son champ « Interruptions », par plages."""

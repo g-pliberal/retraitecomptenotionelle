@@ -569,8 +569,33 @@
 },
 "agent_ratp":{
 "categorie_active":null,
+"emploi":"tableau_b",
 "famille":"special",
-"libelle":"Agent statutaire de la RATP",
+"libelle":"Agent statutaire de la RATP : conduite, stations (tableau B)",
+"meme_contrat_que":["agent_ratp_tableau_a","agent_ratp_sedentaire"],
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[{"debut":1930,"entres_avant":"2023-09","fin":null,"regimes":["ratp"]},{"debut":2023,"entres_depuis":"2023-09","fin":null,"regimes":["regime_general","agirc_arrco"]}],
+"releve_par":"salarie_prive_non_cadre",
+"sans_employeur":false
+},
+"agent_ratp_sedentaire":{
+"categorie_active":null,
+"famille":"special",
+"libelle":"Agent statutaire de la RATP, emploi sédentaire",
+"meme_contrat_que":["agent_ratp","agent_ratp_tableau_a"],
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[{"debut":1930,"entres_avant":"2023-09","fin":null,"regimes":["ratp"]},{"debut":2023,"entres_depuis":"2023-09","fin":null,"regimes":["regime_general","agirc_arrco"]}],
+"releve_par":"salarie_prive_non_cadre",
+"sans_employeur":false
+},
+"agent_ratp_tableau_a":{
+"categorie_active":null,
+"emploi":"tableau_a",
+"famille":"special",
+"libelle":"Agent statutaire de la RATP : ateliers, entretien, magasins (tableau A)",
+"meme_contrat_que":["agent_ratp","agent_ratp_sedentaire"],
 "part_salariale_seule":false,
 "pension_militaire":null,
 "periodes":[{"debut":1930,"entres_avant":"2023-09","fin":null,"regimes":["ratp"]},{"debut":2023,"entres_depuis":"2023-09","fin":null,"regimes":["regime_general","agirc_arrco"]}],
@@ -590,7 +615,20 @@
 "agent_sncf":{
 "categorie_active":null,
 "famille":"special",
-"libelle":"Agent du cadre permanent de la SNCF",
+"libelle":"Agent du cadre permanent de la SNCF, hors conduite des trains",
+"meme_contrat_que":["agent_sncf_conduite"],
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[{"debut":1930,"entres_avant":2020,"fin":null,"regimes":["sncf"]},{"debut":2020,"entres_depuis":2020,"fin":null,"regimes":["regime_general","agirc_arrco"]}],
+"releve_par":"salarie_prive_non_cadre",
+"sans_employeur":false
+},
+"agent_sncf_conduite":{
+"categorie_active":null,
+"emploi":"conduite",
+"famille":"special",
+"libelle":"Agent de conduite de la SNCF",
+"meme_contrat_que":["agent_sncf"],
 "part_salariale_seule":false,
 "pension_militaire":null,
 "periodes":[{"debut":1930,"entres_avant":2020,"fin":null,"regimes":["sncf"]},{"debut":2020,"entres_depuis":2020,"fin":null,"regimes":["regime_general","agirc_arrco"]}],
@@ -973,7 +1011,7 @@
 "categorie_active":null,
 "famille":"prive",
 "libelle":"Maître de l'enseignement privé sous contrat",
-"meme_contrat_que":"maitre_enseignement_prive_instituteur",
+"meme_contrat_que":["maitre_enseignement_prive_instituteur"],
 "part_salariale_seule":false,
 "pension_militaire":null,
 "periodes":[
@@ -993,7 +1031,7 @@
 "categorie_active":null,
 "famille":"prive",
 "libelle":"Maître de l'enseignement privé sous contrat, sur l'échelle des instituteurs",
-"meme_contrat_que":"maitre_enseignement_prive",
+"meme_contrat_que":["maitre_enseignement_prive"],
 "part_salariale_seule":false,
 "pension_militaire":null,
 "periodes":[
@@ -1591,6 +1629,32 @@
 "1978":[53.5,57.0,2,null,null],
 "1979":[53.75,57.0,2,null,null],
 "1980":[54.0,57.0,2,null,null]
+},
+"ratp_tableau_a_2011":{
+"1800":[55.0,60.0,2,null,null],
+"1962":[55.333333333333336,60.333333333333336,2,null,null],
+"1963":[55.666666666666664,60.666666666666664,2,null,null],
+"1964":[56.0,61.0,2,null,null],
+"1965":[56.333333333333336,61.333333333333336,2,null,null],
+"1966":[56.666666666666664,61.666666666666664,2,null,null],
+"1967":[57.0,62.0,2,null,null]
+},
+"ratp_tableau_a_2023":{
+"1800":[55.0,60.0,2,null,null],
+"1962":[55.333333333333336,60.333333333333336,2,null,null],
+"1963":[55.666666666666664,60.666666666666664,2,null,null],
+"1964":[56.0,61.0,2,null,null],
+"1965":[56.333333333333336,61.333333333333336,2,null,null],
+"1966":[56.666666666666664,61.666666666666664,2,null,null],
+"1967":[57.0,62.0,2,null,null],
+"1968":[57.25,62.0,2,null,null],
+"1969":[57.5,62.0,2,null,null],
+"1970":[57.75,62.0,2,null,null],
+"1971":[58.0,62.0,2,null,null],
+"1972":[58.25,62.0,2,null,null],
+"1973":[58.5,62.0,2,null,null],
+"1974":[58.75,62.0,2,null,null],
+"1975":[59.0,62.0,2,null,null]
 },
 "sncf_autres_2011":{
 "1800":[55.0,60.0,2,null,null],
@@ -36433,26 +36497,62 @@ null
 "bornes":{"liquidation.date_effet":[null,"2008-07-01"]},
 "exception_de":null,
 "id":"reglements_d_avant_2008",
-"parametres":{"regimes":{"ratp":{"autres":{"ages":"ratp_autres_2011"},"emploi":{"ages":"ratp_roulant_2011","services":25}},"sncf":{"autres":{"ages":"sncf_autres_2011"},"emploi":{"a_quotite":true,"ages":"sncf_conduite_2011","en_fonctions":true,"services":15}}},"relevement_en_mois":{},"services_du_droit":15},
+"parametres":{
+"regimes":{
+"ratp":{"au_prorata":{"annees":{"tableau_a":5,"tableau_b":10},"services":30,"services_au_plus":5},"autres":{"age":60,"reference":65},"emplois":{"tableau_a":{"age":55,"reference":60,"services":25},"tableau_b":{"age":50,"reference":55,"services":25}}},
+"sncf":{"autres":{"age":55,"reference":60},"emplois":{"conduite":{"a_quotite":true,"age":50,"en_fonctions":true,"reference":55,"services":15}}}
+},
+"relevement_en_mois":{},
+"services_du_droit":15
+},
 "texte":"LEGIARTI000019108259"
 },
 {
 "bornes":{"liquidation.date_effet":["2008-07-01","2011-03-21"]},
 "exception_de":null,
 "id":"reforme_de_2008",
-"parametres":{"regimes":{"ratp":{"autres":{"ages":"ratp_autres_2011"},"emploi":{"ages":"ratp_roulant_2011","services":25}},"sncf":{"autres":{"ages":"sncf_autres_2011"},"emploi":{"a_quotite":true,"ages":"sncf_conduite_2011","en_fonctions":true,"services":15}}},"relevement_en_mois":{},"services_du_droit":1},
+"parametres":{
+"regimes":{
+"ratp":{"au_prorata":{"annees":{"tableau_a":5,"tableau_b":10},"services":30,"services_au_plus":5},"autres":{"age":60,"reference":65},"emplois":{"tableau_a":{"age":55,"reference":60,"services":25},"tableau_b":{"age":50,"reference":55,"services":25}}},
+"sncf":{"autres":{"age":55,"reference":60},"emplois":{"conduite":{"a_quotite":true,"age":50,"en_fonctions":true,"reference":55,"services":15}}}
+},
+"relevement_en_mois":{},
+"services_du_droit":1
+},
 "texte":"LEGIARTI000019108252"
 },
 {
-"bornes":{"liquidation.date_effet":["2011-03-21","2025-01-01"]},
+"bornes":{"liquidation.date_effet":["2011-03-21","2023-09-01"]},
 "exception_de":null,
 "id":"reforme_de_2011",
 "parametres":{
-"regimes":{"ratp":{"autres":{"ages":"ratp_autres_2011"},"emploi":{"ages":"ratp_roulant_2011","services":25}},"sncf":{"autres":{"ages":"sncf_autres_2011"},"emploi":{"a_quotite":true,"ages":"sncf_conduite_2011","en_fonctions":true,"services":15}}},
+"regimes":{
+"ratp":{"au_prorata":{"annees":{"tableau_a":5,"tableau_b":10},"services":30,"services_au_plus":5},"autres":{"ages":"ratp_autres_2011"},"emplois":{"tableau_a":{"ages":"ratp_tableau_a_2011","services":25},"tableau_b":{"ages":"ratp_roulant_2011","services":25}}},
+"sncf":{"autres":{"ages":"sncf_autres_2011"},"emplois":{"conduite":{"a_quotite":true,"ages":"sncf_conduite_2011","en_fonctions":true,"services":15}}}
+},
 "relevement_en_mois":{"2017":4,"2018":8,"2019":12,"2020":16,"2021":20,"2022":24},
 "services_du_droit":1
 },
 "texte":"LEGIARTI000023733092"
+},
+{
+"bornes":{"liquidation.date_effet":["2023-09-01","2025-01-01"]},
+"exception_de":null,
+"id":"un_seul_emploi_2023",
+"parametres":{
+"regimes":{
+"ratp":{
+"au_prorata":{"annees":{"tableau_a":5,"tableau_b":10},"services":30,"services_au_plus":5,"un_seul_emploi":true},
+"autres":{"ages":"ratp_autres_2011"},
+"emplois":{"tableau_a":{"ages":"ratp_tableau_a_2011","services":25},"tableau_b":{"ages":"ratp_roulant_2011","services":25}},
+"reference_d_avant":{"avant":"2034-01-01","depuis":"2025-01-01","regles_du":"2023-08-31"}
+},
+"sncf":{"autres":{"ages":"sncf_autres_2011"},"emplois":{"conduite":{"a_quotite":true,"ages":"sncf_conduite_2011","en_fonctions":true,"services":15}}}
+},
+"relevement_en_mois":{"2017":4,"2018":8,"2019":12,"2020":16,"2021":20,"2022":24},
+"services_du_droit":1
+},
+"texte":"LEGIARTI000047910451"
 },
 {
 "bornes":{"liquidation.date_effet":["2025-01-01",null]},
@@ -36460,7 +36560,16 @@ null
 "id":"reforme_de_2023",
 "parametres":{
 "garde_les_droits_ouverts":true,
-"regimes":{"ratp":{"autres":{"ages":"ratp_autres_2023"},"emploi":{"ages":"ratp_roulant_2023","services":25}},"sncf":{"autres":{"ages":"sncf_autres_2023"},"emploi":{"a_quotite":true,"ages":"sncf_conduite_2023","en_fonctions":true,"services":15}}},
+"regimes":{
+"ratp":{
+"au_prorata":{"annees":{"tableau_a":5,"tableau_b":10},"services":30,"services_au_plus":5,"un_seul_emploi":true},
+"autres":{"ages":"ratp_autres_2023"},
+"derogation":{"emploi_garde_depuis":"2024-08-01","regles_du":"2023-08-31","report_en_mois":{"2025":3,"2026":6,"2027":9,"2028":12,"2029":15,"2030":18,"2031":21}},
+"emplois":{"tableau_a":{"ages":"ratp_tableau_a_2023","services":25},"tableau_b":{"ages":"ratp_roulant_2023","services":25}},
+"reference_d_avant":{"avant":"2034-01-01","depuis":"2025-01-01","regles_du":"2023-08-31"}
+},
+"sncf":{"autres":{"ages":"sncf_autres_2023"},"emplois":{"conduite":{"a_quotite":true,"ages":"sncf_conduite_2023","en_fonctions":true,"services":15}}}
+},
 "relevement_en_mois":{"2017":4,"2018":8,"2019":12,"2020":16,"2021":20,"2022":24},
 "services_du_droit":1
 },
@@ -39173,7 +39282,15 @@ null
 "bornes":{"liquidation.date_effet":[null,"2008-07-01"]},
 "exception_de":null,
 "id":"reglement_d_avant_2008",
-"parametres":{"abaissement":{"avant_2011":{"age":50,"reference":55,"services":25},"services_au_plus":5},"beneficiaire":"mere","conge_parental":{"annees":3,"annees_avant":0,"nes_avant":"2008-07-01"},"duree_minimale_de_services":15,"enfant_invalide_sans_age":true,"enfants_sans_age":3,"nes_apres_les_services":true},
+"parametres":{
+"abaissement":{"avant_2011":{"autres":{"age":60,"reference":65,"services":30},"emplois":{"tableau_a":{"age":55,"reference":60,"services":25},"tableau_b":{"age":50,"reference":55,"services":25}}},"services_au_plus":5},
+"beneficiaire":"mere",
+"conge_parental":{"annees":3,"annees_avant":0,"nes_avant":"2008-07-01"},
+"duree_minimale_de_services":15,
+"enfant_invalide_sans_age":true,
+"enfants_sans_age":3,
+"nes_apres_les_services":true
+},
 "texte":"LEGIARTI000019104813"
 },
 {
@@ -39181,7 +39298,7 @@ null
 "exception_de":null,
 "id":"reforme_de_2008",
 "parametres":{
-"abaissement":{"avant_2011":{"age":50,"reference":55,"services":25},"nes_avant":"2008-07-01","services_au_plus":5},
+"abaissement":{"avant_2011":{"autres":{"age":60,"reference":65,"services":30},"emplois":{"tableau_a":{"age":55,"reference":60,"services":25},"tableau_b":{"age":50,"reference":55,"services":25}}},"nes_avant":"2008-07-01","services_au_plus":5},
 "beneficiaire":"mere",
 "conge_parental":{"annees":3,"annees_avant":0,"nes_avant":"2008-07-01"},
 "duree_minimale_de_services":15,
@@ -39197,7 +39314,12 @@ null
 "exception_de":null,
 "id":"reforme_de_2011",
 "parametres":{
-"abaissement":{"avant_2011":{"age":50,"reference":55,"services":25},"mois_par_annee":{"2017":10,"2018":8,"2019":6,"2020":4,"2021":2,"2022":0},"nes_avant":"2008-07-01","services_au_plus":5},
+"abaissement":{
+"avant_2011":{"autres":{"age":60,"reference":65,"services":30},"emplois":{"tableau_a":{"age":55,"reference":60,"services":25},"tableau_b":{"age":50,"reference":55,"services":25}}},
+"mois_par_annee":{"2017":10,"2018":8,"2019":6,"2020":4,"2021":2,"2022":0},
+"nes_avant":"2008-07-01",
+"services_au_plus":5
+},
 "acquis_avant":"2017-01-01",
 "annee_retenue":{"age":60,"pensions_depuis":"2017-01-01"},
 "beneficiaire":"mere",
@@ -40146,20 +40268,30 @@ null
 "id":"limite_age_sncf_ratp",
 "versions":[
 {"bornes":{"age_atteint":[null,"1954-01-11"]},"exception_de":null,"id":"avant_1954","parametres":{"exceptions":[]},"texte":"LEGIARTI000006501741"},
-{"bornes":{"age_atteint":["1954-01-11","2010-01-31"]},"exception_de":null,"id":"decrets_de_1954","parametres":{"exceptions":[],"limites":{"active":60,"sedentaire":65}},"texte":"JORFTEXT000000325381"},
-{"bornes":{"age_atteint":["2010-01-31","2011-03-21"]},"exception_de":null,"id":"decret_de_2010","parametres":{"exceptions":[],"limites":{"sedentaire":65}},"texte":"LEGIARTI000021764893"},
+{"bornes":{"age_atteint":["1954-01-11","2010-01-31"]},"exception_de":null,"id":"decrets_de_1954","parametres":{"annees_de_l_emploi":{"conduite":15},"exceptions":[],"limites":{"conduite":60,"sedentaire":65,"tableau_a":65,"tableau_b":60}},"texte":"JORFTEXT000000325381"},
+{"bornes":{"age_atteint":["2010-01-31","2011-03-21"]},"exception_de":null,"id":"decret_de_2010","parametres":{"exceptions":[],"limites":{"conduite":65,"sedentaire":65,"tableau_a":65,"tableau_b":65}},"texte":"LEGIARTI000021764893"},
 {
 "bornes":{"age_atteint":["2011-03-21","2023-09-01"]},
 "exception_de":null,
 "id":"decret_de_2011",
-"parametres":{"ecart_de_reference":65,"exceptions":[],"limites_avant":{"sedentaire":65},"marche":[{"depuis":"1957-01-01","mois":4},{"depuis":"1958-01-01","mois":8},{"depuis":"1959-01-01","mois":12},{"depuis":"1960-01-01","mois":16},{"depuis":"1961-01-01","mois":20},{"depuis":"1962-01-01","mois":24}]},
+"parametres":{
+"ecart_de_reference":65,
+"exceptions":[],
+"limites_avant":{"conduite":65,"sedentaire":65,"tableau_a":65,"tableau_b":65},
+"marche":[{"depuis":"1957-01-01","mois":4},{"depuis":"1958-01-01","mois":8},{"depuis":"1959-01-01","mois":12},{"depuis":"1960-01-01","mois":16},{"depuis":"1961-01-01","mois":20},{"depuis":"1962-01-01","mois":24}]
+},
 "texte":"JORFTEXT000023728583"
 },
 {
 "bornes":{"age_atteint":["2023-09-01",null]},
 "exception_de":null,
 "id":"reforme_2023",
-"parametres":{"ecart_de_reference":65,"exceptions":["maintien"],"limites_avant":{"sedentaire":65},"marche":[{"depuis":"1957-01-01","mois":4},{"depuis":"1958-01-01","mois":8},{"depuis":"1959-01-01","mois":12},{"depuis":"1960-01-01","mois":16},{"depuis":"1961-01-01","mois":20},{"depuis":"1962-01-01","mois":24}]},
+"parametres":{
+"ecart_de_reference":65,
+"exceptions":["maintien"],
+"limites_avant":{"conduite":65,"sedentaire":65,"tableau_a":65,"tableau_b":65},
+"marche":[{"depuis":"1957-01-01","mois":4},{"depuis":"1958-01-01","mois":8},{"depuis":"1959-01-01","mois":12},{"depuis":"1960-01-01","mois":16},{"depuis":"1961-01-01","mois":20},{"depuis":"1962-01-01","mois":24}]
+},
 "texte":"LEGIARTI000048031571"
 }
 ]
@@ -41290,8 +41422,7 @@ null
 "exception_de":null,
 "id":"taux_plein_2017",
 "parametres":{
-"age_du_droit_ancien":50,
-"droit_ancien_avant":"2017-01-01",
+"droit_ancien":{"ages_du":"2008-07-01","avant":"2017-01-01"},
 "enfant_invalide_a_tout_age":true,
 "existe":true,
 "fiabilite":"haute",
@@ -48499,7 +48630,10 @@ null
 "ecrivain",
 "personnel_navigant",
 "agent_sncf",
+"agent_sncf_conduite",
 "agent_ratp",
+"agent_ratp_tableau_a",
+"agent_ratp_sedentaire",
 "agent_ieg",
 "mineur",
 "clerc_de_notaire",
@@ -48956,7 +49090,10 @@ null
 "salarie_prive_cadre",
 "salarie_agricole",
 "agent_sncf",
+"agent_sncf_conduite",
 "agent_ratp",
+"agent_ratp_tableau_a",
+"agent_ratp_sedentaire",
 "agent_ieg",
 "mineur",
 "clerc_de_notaire",
@@ -50034,7 +50171,7 @@ null
 "nom":"Régime spécial de retraite du personnel de la SNCF (CPRPF)",
 "population":"Les cheminots embauchés au statut avant 2020.",
 "raison_hors_champ":"",
-"statuts":["agent_sncf"],
+"statuts":["agent_sncf","agent_sncf_conduite"],
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"loi du 21 juillet 1909 relative aux conditions de retraite du personnel des grands réseaux de chemins de fer"},
@@ -50057,7 +50194,7 @@ null
 "nom":"Régime spécial de retraite du personnel de la RATP (CRP RATP)",
 "population":"Les agents embauchés avant septembre 2023.",
 "raison_hors_champ":"",
-"statuts":["agent_ratp"],
+"statuts":["agent_ratp","agent_ratp_tableau_a","agent_ratp_sedentaire"],
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"loi n° 48-506 du 21 mars 1948 (organisation des transports parisiens)"},
@@ -60662,7 +60799,6 @@ null
 "demande_de_pension_avant_2011":{"dit":"le parent de trois enfants dont la pension prend effet au plus tard le 1er juillet 2011 l'a demandée avant le 1er janvier 2011","valeur":"demandée avant le 1er janvier 2011"},
 "depart_de_chaque_regime":{"dit":"chaque pension est demandée au départ déclaré ; celle d'un régime qui n'ouvre pas encore à cette date l'est au jour où il s'ouvre, et la pension militaire dès la sortie de l'armée","valeur":"au départ déclaré, à l'ouverture du régime, ou à la sortie de l'armée"},
 "domicile_fiscal_au_pays_de_residence":{"dit":"qui réside hors de France après son départ n'y a pas son domicile fiscal","valeur":"le pays de résidence que la saisie dit"},
-"emploi_de_conduite_ou_du_tableau_b":{"dit":"l'agent de la SNCF conduit les trains, et celui de la RATP tient un emploi du tableau B, pendant tous ses services à l'entreprise","valeur":"agent de conduite à la SNCF, agent du tableau B à la RATP"},
 "enfant_eleve_neuf_ans":{"dit":"chaque enfant qui a neuf ans à la date d'effet a été élevé neuf ans avant son seizième anniversaire","valeur":"élevé neuf ans"},
 "exceptions_a_la_limite_d_age":{
 "dit":"le fonctionnaire dont le départ saisi passe la limite d'âge de son emploi a demandé et obtenu, autant que ce départ le demande, la prolongation pour carrière incomplète, celle de l'actif jusqu'à la limite des sédentaires et le maintien jusqu'à soixante-dix ans ; le militaire a la limite la plus haute de sa catégorie",

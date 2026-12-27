@@ -213,7 +213,7 @@ def test_le_theatre_compte_aussi_la_duree_validee(simulateur):
     # Le théâtre en veut 129 validés à 55 ans, 119 à 56 ; le régime général s'ouvre dès 55 ans.
     (COMEDIE[0], "salarie_prive_non_cadre", 45.0, 55.0, "comedie_francaise", "2026-01-01"),
     # Le conducteur de la SNCF parti à 54 ans : le régime général, à 55, pour 111 cotisés.
-    ("salarie_prive_non_cadre", "agent_sncf", 38.0, 54.0, "regime_general", "2025-01-01"),
+    ("salarie_prive_non_cadre", "agent_sncf_conduite", 38.0, 54.0, "regime_general", "2025-01-01"),
 ])
 def test_la_pension_attend_l_age_que_le_handicap_lui_ouvre(
         simulateur, premier, second, change, depart, regime, effet):
@@ -231,11 +231,11 @@ def test_la_pension_attend_l_age_que_le_handicap_lui_ouvre(
     ("salarie_prive_non_cadre", 30.0, "regime_general"),
 ])
 def test_l_age_se_lit_dans_les_regles_de_son_mois(simulateur, premier, change, regime):
-    """Né en 1960, handicapé et au travail depuis ses vingt ans, parti de la SNCF en décembre 2014 : le
+    """Né en 1960, handicapé et au travail depuis ses vingt ans, conducteur parti en décembre 2014 : le
     mois suivant, il a cinquante-cinq ans, et l'incapacité exigée passe de 80 à 50 %."""
     resultat = simulateur.scenario_actuel.calculer(Carriere.depuis_parcours(
         annee_naissance=1960, sexe="H", mois_naissance=1, jour_naissance=1,
-        metiers=[Metier(premier, 20.0), Metier("agent_sncf", change)],
+        metiers=[Metier(premier, 20.0), Metier("agent_sncf_conduite", change)],
         age_liquidation=54 + 11 / 12, macro=simulateur.macro, invalidite={"handicap": 20.0}))
     pension = _pension(resultat, (None, regime))
     assert pension.date_effet == "2015-01-01"

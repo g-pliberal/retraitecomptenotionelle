@@ -2,9 +2,10 @@ schema_version: 1
 id: depart_anticipe_parents_ratp
 intitule: >-
   L'agente de la RATP ouvre son droit à pension un an plus tôt pour chacun de ses enfants nés avant le
-  1er juillet 2008, si elle a vingt-cinq ans de services au tableau B, eux aussi réduits d'un an par
-  enfant, de cinq au plus. Après quinze ans de services, elle part sans condition d'âge avec trois
-  enfants, ou avec un enfant de plus d'un an invalide à 80 %. Le décret du 18 mars 2011 éteint les deux
+  1er juillet 2008, si elle a les services de son emploi, vingt-cinq ans au tableau B ou au tableau A,
+  trente ans sédentaire, eux aussi réduits d'un an par enfant, de cinq au plus. Après quinze ans de
+  services, elle part sans condition d'âge avec trois enfants, ou avec un enfant de plus d'un an
+  invalide à 80 %. Le décret du 18 mars 2011 éteint les deux
   premiers départs : l'abaissement par enfant tombe à dix mois en 2017, puis de deux mois par an
   jusqu'à deux en 2021 ; les trois enfants et les quinze ans doivent être là avant le 1er janvier 2017.
   Partie depuis cette date, la mère de trois enfants prend la durée requise et la décote de l'année de
@@ -17,9 +18,10 @@ etat: approchee
 lit:
 - le sexe de l'assurée, qui présume l'interruption d'activité pour chaque enfant
 - la naissance de chaque enfant, déclarée ou présumée, et l'invalidité déclarée d'un enfant
+- l'emploi de chaque période, que dit son statut, tableau B, tableau A ou sédentaire
 - >-
   les mois de ses services à la RATP, congés compris et service national exclu, où se cherchent celui
-  qui lui donne ses quinze ans et celui qui lui donne, avec ses enfants, les années du tableau B
+  qui lui donne ses quinze ans et celui qui lui donne, avec ses enfants, les années de son emploi
 - l'âge que ses services lui ouvrent (`age_ouverture_sncf_ratp`)
 - la rédaction du décret n° 2008-637 en vigueur quand ses conditions sont réunies
 - la date d'effet de sa pension, avant ou depuis 2017, pour la mère de trois enfants
@@ -39,7 +41,8 @@ dates_qui_decident:
 # `acquis_avant`, la date avant laquelle les conditions des trois enfants doivent être réunies, et
 # depuis laquelle l'abaissement s'éteint ; `abaissement`, l'année d'âge et de services que chaque
 # enfant né avant `nes_avant` retire à l'âge, à celui de `reference` de la décote et aux `services`
-# d'avant 2011 (`avant_2011`), dans la limite de tant d'années de `services_au_plus`, et, à qui ne
+# d'avant 2011 (`avant_2011`), ceux de chaque emploi et des `autres` cas, qui demandent trente ans d'un
+# emploi sédentaire, dans la limite de tant d'années de `services_au_plus`, et, à qui ne
 # réunit ces conditions que depuis `acquis_avant`, les mois qu'il retire à ceux de sa génération selon
 # l'année où elle les réunit (`mois_par_annee`) ; `annee_retenue`, l'âge dont l'année donne sa durée
 # et sa décote à la mère de trois enfants dont la pension part depuis `pensions_depuis` ;
@@ -70,7 +73,11 @@ versions:
       enfant_invalide_sans_age: true
       abaissement:
         services_au_plus: 5
-        avant_2011: {age: 50, reference: 55, services: 25}
+        avant_2011:
+          emplois:
+            tableau_b: {age: 50, reference: 55, services: 25}
+            tableau_a: {age: 55, reference: 60, services: 25}
+          autres: {age: 60, reference: 65, services: 30}
       conge_parental: {nes_avant: "2008-07-01", annees_avant: 0, annees: 3}
     droit: >-
       un an de moins par enfant, et aucune condition d'âge pour trois enfants ou un enfant invalide
@@ -89,6 +96,7 @@ versions:
   - {id: LEGIARTI000019104813, article: "décret n° 2008-637, article 6, 1°, b", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "Lorsque l'assuré est parent de trois enfants, vivants ou décédés par faits de guerre"}
   - {id: LEGIARTI000020085587, article: "même article", en_vigueur: 2009-01-01, citation: "Lorsque l'assuré est parent de trois enfants, vivants ou décédés par faits de guerre"}
   - {id: LEGIARTI000019104811, article: "même décret, article 9", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "La réduction de la durée de services résultant du présent article est fixée au maximum à cinq ans"}
+  - {id: LEGIARTI000019104821, article: "même décret, article 12", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "les réductions d'âge et de durée de services ou d'assurance prévues aux articles 7 à 11 sont cumulatives"}
   - {id: LEGIARTI000019104843, article: "même décret, article 19, I, 6°", en_vigueur: 2008-07-01, publie_le: 2008-07-01, citation: "pour les enfants nés ou adoptés à compter du 1er juillet 2008"}
   nee_de: LEGIARTI000019104813
   bornes:
@@ -104,7 +112,11 @@ versions:
       abaissement:
         nes_avant: "2008-07-01"
         services_au_plus: 5
-        avant_2011: {age: 50, reference: 55, services: 25}
+        avant_2011:
+          emplois:
+            tableau_b: {age: 50, reference: 55, services: 25}
+            tableau_a: {age: 55, reference: 60, services: 25}
+          autres: {age: 60, reference: 65, services: 30}
       conge_parental: {nes_avant: "2008-07-01", annees_avant: 0, annees: 3}
     droit: >-
       « Les âges et durées de services ou d'assurance prévus aux 2° à 4° de l'article 6 [...] sont
@@ -119,10 +131,11 @@ versions:
       mois comprise entre le premier jour de la quatrième semaine précédant la naissance ou l'adoption et
       le dernier jour de la seizième semaine » qui la suit (article 6) ; aucune à qui n'avait pas
       d'emploi à la naissance ; « La réduction de la durée de services [...] est fixée au maximum à cinq
-      ans » ; l'agent qui n'a ni l'âge ni les services de son emploi ne gagne rien à l'article 9, que son
-      deuxième alinéa réserve, au 4° de l'article 6, à « trente années de services valables dans un emploi
-      de la première catégorie » ; le congé parental ne compte que pour l'enfant né depuis juillet 2008,
-      trois ans au plus (article 19, I, 6°)
+      ans » ; dans « tous les autres cas », à soixante ans, l'article 9 ne va qu'à qui justifie « d'une
+      durée de trente années de services valables dans un emploi de la première catégorie », réduite de
+      même ; ses réductions « sont cumulatives » avec celles de l'article 8, à qui a tenu plusieurs
+      emplois (article 12) ; le congé parental ne compte que pour l'enfant né depuis juillet 2008, trois
+      ans au plus (article 19, I, 6°)
     beneficiaire: >-
       le parent qui a interrompu son activité : la mère, à qui son congé de maternité le donne
   exemples: aucun trouvé
@@ -159,7 +172,11 @@ versions:
       abaissement:
         nes_avant: "2008-07-01"
         services_au_plus: 5
-        avant_2011: {age: 50, reference: 55, services: 25}
+        avant_2011:
+          emplois:
+            tableau_b: {age: 50, reference: 55, services: 25}
+            tableau_a: {age: 55, reference: 60, services: 25}
+          autres: {age: 60, reference: 65, services: 30}
         mois_par_annee: {2017: 10, 2018: 8, 2019: 6, 2020: 4, 2021: 2, 2022: 0}
       conge_parental: {nes_avant: "2008-07-01", annees_avant: 0, annees: 3}
     droit: >-
@@ -178,8 +195,9 @@ versions:
       « trente-sixième mois » de l'enfant ; « A compter du 1er janvier 2017, pour l'application de
       l'article 23-1 et des I et II de l'article 51 aux agents mentionnés au 1° du présent I, l'année
       prise en compte est celle au cours de laquelle ils atteignent l'âge de soixante ans, ou le cas
-      échéant, l'âge prévu aux 2° et 3° » de l'article 6 (article 51-1, I, 2°) ; « l'âge de référence est
-      celui qui résulterait » de l'âge minimum sans cette dispense (article 24, I)
+      échéant, l'âge prévu aux 2° et 3° » de l'article 6, celui d'un des deux tableaux et non celui de
+      l'article 8 (article 51-1, I, 2°) ; « l'âge de référence est celui qui résulterait » de l'âge
+      minimum sans cette dispense (article 24, I), au droit du jour de la pension
     beneficiaire: le parent qui a interrompu ou réduit son activité pour chaque enfant
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -191,12 +209,6 @@ approximations:
     enfant né pendant qu'elle travaillait. Le père y a droit aussi depuis juillet 2008 s'il a interrompu
     son activité, ou travaillé à temps partiel depuis 2011 : la saisie ne le dit pas, la page l'écrit
   effet: non mesuré ; ces pères partent trop tard au modèle
-- version: [reglement_d_avant_2008, reforme_de_2008, reforme_de_2011]
-  ecart: >-
-    l'agent est présumé du tableau B (`age_ouverture_sncf_ratp`) : la mère qui a trente ans d'un emploi
-    de la « première catégorie », de bureau, et que l'article 9 fait partir un an plus tôt par enfant sur
-    soixante ans, n'est pas servie, ni celle du tableau A
-  effet: aucun à l'agente du tableau B
 - version: [reglement_d_avant_2008, reforme_de_2008, reforme_de_2011]
   ecart: >-
     les enfants recueillis, ceux du conjoint et ceux qui sont morts avant le départ ne sont pas
@@ -238,6 +250,11 @@ sources:
     l'article 157 du traité sur le fonctionnement de l'Union européenne la condition d'interruption
     d'activité du départ des parents de trois enfants de la SNCF, écrite dans les mêmes mots à la RATP.
     Le décret n'a pas changé : le modèle le suit, et la page du père le renvoie à la caisse.
+  - >-
+    La mère qui a tenu plusieurs emplois sans avoir les années d'aucun. L'article 9 ne retire l'année de
+    chaque enfant, à qui relève des autres cas, qu'avec trente ans de services « dans un emploi de la
+    première catégorie », sédentaire ; l'article 12 dit « cumulatives » les réductions des articles 7 à
+    11, donc celle de l'article 8 et la sienne. Le modèle les cumule, sans lui demander ces trente ans.
   a_relire:
   - >-
     Le règlement annexé au décret du 23 septembre 1959, qui régissait la RATP avant juillet 2008 : les
@@ -269,6 +286,10 @@ sources:
 historique:
 - >-
   2026-12-27 — écrite (action 193) : le modèle ne servait ces départs à aucun agent de la RATP.
+- >-
+  2026-12-27 — l'agente dit son emploi : l'abaissement va aussi à celle du tableau A, à la sédentaire
+  de trente ans de services et à qui a changé d'emploi, et une rédaction postérieure à la pension n'en
+  change plus la durée ni la décote.
 reformes:
 - regimes_speciaux_2008
 - speciaux_bornes_2017
@@ -280,7 +301,8 @@ code:
     Le départ sans condition d'âge est au module `regimes_speciaux`, que les industries électriques et
     gazières et la SNCF partagent.
   javascript: >-
-    moteur/js/droit/sncf_ratp.js : ouvertureDuDroit, droitsParEnfant, droitAUnAge, anneesDeConge ;
+    moteur/js/droit/sncf_ratp.js : ouvertureDuDroit, droitsParEnfant, conditionsDe, droitAUnAge,
+    anneesDeConge ;
     moteur/js/droit/regimes_speciaux.js : enfantsRetenus, naissancesRetenues, joursDesNaissances,
     moisDeLInterruption, droitsSansAge, lectureSansAge, premiereOuverture ;
     moteur/js/droit/ouvrir.js : agenteSansAge, moisOuvertureDesDroits, ageMinimum,
@@ -291,4 +313,4 @@ code:
     contenu.parametres de chaque version : beneficiaire, duree_minimale_de_services, interruption,
     nes_apres_les_services, enfants_sans_age, enfant_invalide_sans_age, acquis_avant, annee_retenue,
     abaissement, conge_parental
-  tests: [tests/test_ouverture_du_droit_sncf_ratp.py]
+  tests: [tests/test_ouverture_du_droit_sncf_ratp.py, tests/test_emploi_sncf_ratp.py]

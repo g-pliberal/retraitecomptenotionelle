@@ -5394,12 +5394,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32670.4389159692,
+    "pension_annuelle": 32265.09688661599,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "203.81 points × valeur de service 1.2841 €",
-      "montant": 261.71848651710684,
+      "detail": "203.81 points × valeur de service 1.2841 € × coefficient d'anticipation 0.9800",
+      "montant": 256.4841167867647,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -5410,14 +5410,14 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 43,211.63 € × taux 75.000% × 154/154",
-      "montant": 32408.720429452093,
+      "detail": "SR 43,211.63 € × taux 75.000% × 160/162",
+      "montant": 32008.612769829226,
       "regime": "sncf",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
-    "trimestres_requis": 154,
+    "trimestres_requis": 162,
     "trimestres_valides": 160
    },
    "annee_liquidation": 2022,
@@ -8937,18 +8937,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32408.720429452093,
+    "pension_annuelle": 32008.612769829226,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 43,211.63 € × taux 75.000% × 154/154",
-      "montant": 32408.720429452093,
+      "detail": "SR 43,211.63 € × taux 75.000% × 160/162",
+      "montant": 32008.612769829226,
       "regime": "sncf",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
-    "trimestres_requis": 154,
+    "trimestres_requis": 162,
     "trimestres_valides": 160
    },
    "annee_liquidation": 2022,
@@ -12475,7 +12475,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 33339.3785333665,
+    "pension_annuelle": 32939.27087374363,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12503,8 +12503,8 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 43,211.63 € × taux 75.000% × 154/154",
-      "montant": 32408.720429452093,
+      "detail": "SR 43,211.63 € × taux 75.000% × 160/162",
+      "montant": 32008.612769829226,
       "regime": "sncf",
       "type_calcul": "annuites"
      }
