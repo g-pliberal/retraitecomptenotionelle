@@ -305,15 +305,16 @@ avantages:
     libelle: Surcote parentale
     famille: droits_familiaux
     quoi: >-
-      1,25 % par trimestre, quatre au plus, à qui détient au moins un trimestre
-      de majoration pour enfants et avait sa durée requise à 63 ans. C'est la
+      1,25 % par trimestre cotisé au-delà de la durée requise dans l'année qui
+      précède l'âge légal, quatre au plus, à qui détient au moins un trimestre de
+      majoration pour enfants, dès que cet âge atteint 63 ans. C'est la
       contrepartie directe du recul de l'âge légal de 2023 : elle paie l'année
       que la surcote ordinaire ne récompensait pas.
     base_legale: [L. 351-1-2-1 CSS]
     fiches: [surcote_parentale]
     creation: 2023
     fin: null
-    regimes: régime général, régimes alignés, fonction publique
+    regimes: régime général, régimes alignés, fonction publique, libéraux, avocats
     etat_modele: chiffre
     ligne_cascade: surcote_parentale
     sans_chiffre: >-
@@ -322,9 +323,10 @@ avantages:
     cout:
       mesurable_par: modele
       note: >-
-        Montée en charge par génération : rien avant 1964, un trimestre pour
-        1965, quatre à partir de 1968. La série de coût ne commence donc qu'en
-        2027 et croît jusqu'en 2032.
+        Rien avant la génération 1964 ; quatre trimestres au plus aux assurés
+        nés depuis avril 1965, dont l'âge légal atteint 63 ans. Les pensions qui
+        la portent commencent avant septembre 2026, en carrière longue, puis en
+        2027, et surtout en 2028.
 
   - code: salaire_de_reference_des_parents
     chiffre_par: scripts/cout_avantages.py

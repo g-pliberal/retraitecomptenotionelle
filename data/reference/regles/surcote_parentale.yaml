@@ -3,19 +3,23 @@ id: surcote_parentale
 intitule: >-
   1,25 % par trimestre cotisé dans l'année qui précède l'âge légal et au-delà de
   la durée requise, quatre au plus, dès que l'âge légal atteint 63 ans, à qui détient
-  un trimestre de majoration de durée d'assurance pour enfants ; ces trimestres entrent
-  dans le coefficient de la surcote ordinaire, sur la pension d'avant la surcote.
-regimes: [cnavpl, cnracl, fonction_publique_etat, fspoeie, msa_salaries, regime_general]
+  un trimestre de majoration de durée d'assurance pour enfants ; au régime général et à
+  celui des salariés agricoles, c'est la surcote ordinaire, ouverte un an plus tôt ; ces
+  trimestres entrent dans le coefficient de la surcote ordinaire, sur la pension d'avant
+  la surcote.
+regimes: [canssm_personnel, cnavpl, cnbf, cnracl, fonction_publique_etat, fspoeie, msa_salaries,
+  regime_general]
 etat: transcrite
 etape: completer_tous_regimes
 effet: >-
-  Parents dont l'âge légal atteint 63 ans, générations 1965 nées après mars et suivantes.
+  Parents dont l'âge légal atteint 63 ans à la date d'effet de leur pension : ceux de la
+  génération 1964 jusqu'en août 2026, puis ceux qui sont nés depuis avril 1965.
   Jusqu'au 23 septembre 2026, le module faisait courir la fenêtre de 63 ans à l'âge
   légal, et demandait la durée requise à 63 ans : zéro trimestre à la génération
   1965 née après mars, un à 1966, deux à 1967, trois à 1968, là où le texte en ouvre
   quatre à chacune ; et rien du tout à qui atteignait la durée en cours de fenêtre,
-  là où le texte paie les trimestres qui la dépassent. La fenêtre est datée au mois,
-  les trimestres de chaque année répartis sur ses mois ; `test_la_surcote_parentale_ne_compte_que_les_trimestres_au_dela_de_la_duree`
+  là où le texte paie les trimestres qui la dépassent ;
+  `test_la_surcote_parentale_ne_compte_que_les_trimestres_au_dela_de_la_duree`
   tient la règle. Jusqu'au 18 octobre 2026, le module appliquait la surcote parentale
   à la pension déjà surcotée, et relevée au minimum contributif : 1,025 × 1,05 pour
   deux trimestres de droit commun et quatre d'enfants, là où la CNRACL sert 1,075 ;
@@ -40,9 +44,36 @@ effet: >-
   lui faisait servir 5 % d'elle de trop, 1 412,83 euros par an. Aucun des 909 témoins ne
   bougeait, aucun n'ayant de plancher qui lie ;
   `test_le_plancher_se_compare_a_la_pension_qui_porte_la_surcote_parentale` tient la
-  règle.
+  règle. Jusqu'au 26 décembre 2026, le module se trompait six fois sur les trimestres. Il comptait
+  deux fois l'année où deux métiers se cumulent : la mère de deux enfants née en janvier 1969,
+  salariée depuis janvier 1999, commerçante aussi depuis 2005 et partie en janvier 2033, a
+  152 trimestres pour 172 requis, et recevait quand même 5 %, 33 452,71 € par an au lieu de
+  32 449,30 €. Il remplaçait un trimestre de chômage de la fenêtre par un trimestre cotisé avant que
+  la durée soit atteinte. Il suivait, pour les salariées, la rédaction de 2023, remplacée avant la
+  première pension par celle du 28 février 2025, qui abaisse d'un an l'âge de la surcote et se
+  compte donc comme elle, en trimestres civils entiers : née le 1er janvier 1969, salariée depuis
+  janvier 1990 et partie à 64 ans, en janvier 2033, la mère de deux enfants a les trois trimestres
+  d'avril à décembre 2032, et non quatre, 36 046,23 € au lieu de 36 373,11 € ; née le 15 mai 1970,
+  salariée depuis mars 1995 et partie en août 2034, elle en a deux, et non aucun, 36 162,28 € au lieu
+  de 35 492,99 €. Il perdait, pour les fonctionnaires, dont la durée se compte en mois, ceux de
+  l'année d'entrée et de l'année du départ : née le 1er mai 1970, entrée à l'État en février 1993 et
+  partie à 64 ans, la mère de deux enfants a un trimestre, et non aucun, 49 048,94 € au lieu de
+  48 443,40 €. Il prenait enfin pour âge légal celui que le départ des parents de trois enfants,
+  l'inaptitude ou la radiation avancent : née en janvier 1969, fonctionnaire de l'État depuis janvier
+  1990 et partie en juillet 2033, la mère de trois enfants a quatre trimestres, et non aucun,
+  59 297,29 € au lieu de 56 539,28 €. Et, hors du régime général, il lisait pour la génération 1964
+  l'âge légal d'après septembre 2026 à toute date : née le 1er janvier 1964, fonctionnaire de l'État
+  depuis janvier 1981 et partie en juillet 2026, la mère de deux enfants a deux trimestres, et non
+  aucun, 42 579,64 € au lieu de 41 541,12 €.
+  `test_la_surcote_parentale_ne_compte_ni_deux_fois_l_annee_ni_le_chomage`,
+  `test_la_surcote_parentale_compte_le_second_metier_apres_l_indemnisation`,
+  `test_la_surcote_parentale_des_salaries_court_depuis_l_age_abaisse_d_un_an`,
+  `test_la_surcote_parentale_du_fonctionnaire_compte_les_mois_de_son_entree`,
+  `test_la_surcote_parentale_ne_depend_pas_du_mois_du_depart`,
+  `test_la_surcote_parentale_se_compte_avant_l_age_legal_de_la_generation` et
+  `test_la_surcote_parentale_suit_l_age_legal_de_la_date_d_effet` tiennent la règle.
 sources:
-  lu_le: 2026-10-28
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -54,7 +85,32 @@ sources:
     2026/7 ; la page « Être parent » de l'Assurance retraite et la fiche F19643 de
     service-public (vérifiée le 1er janvier 2026) n'ont pas d'exemple. Le régime général
     n'a ni circulaire ni exemple ; l'exemple de la CNRACL ne rejoue que la fenêtre du
-    fonctionnaire.
+    fonctionnaire. Le 27 décembre 2026, deux recherches n'en trouvaient toujours pas. Elle dira si
+    la Cnav compte, depuis l'âge abaissé d'un an, les trimestres civils entiers de D. 351-1-4, comme
+    le modèle. Les premières pensions qui la portent sont celles des mères nées au début de 1964 et
+    parties en carrière longue avant septembre 2026, quand leur âge légal était encore de 63 ans ;
+    les suivantes ne viendront qu'en 2027.
+  - >-
+    La salariée qui cesse de travailler l'année de ses 63 ans, mais avant eux. D. 351-1-4 retient,
+    cette année-là, « un nombre de trimestres égal au nombre de trimestres civils entiers » qui
+    suivent l'âge, sans demander lesquels sont cotisés ; le modèle les sert dans la limite des
+    trimestres cotisés de l'année, comme pour la surcote ordinaire. Née le 1er juin 1970, salariée
+    depuis avril 1993, mère de deux enfants, elle cesse fin mars 2033 et reçoit sa pension en juin
+    2034 : un trimestre, 326,48 € par an.
+  - >-
+    Le fonctionnaire qui part avant l'âge légal. L. 14, IV, donne la surcote des enfants « dans les
+    mêmes conditions que celles prévues au III », qui veut l'âge légal atteint ; la CNRACL, elle,
+    parle d'« une surcote à un âge anticipé ». Le modèle la sert à qui part dans l'année qui
+    précède l'âge légal : la mère de trois enfants née en janvier 1969, entrée à l'État en janvier
+    1990 et partie en juillet 2032 en a deux trimestres, 1 346,03 € par an. Le doute vaut pour toutes
+    les fonctionnaires nées en 1964, qui ne la reçoivent qu'en partant avant septembre 2026, donc avant
+    leurs 63 ans : 1 038,53 € par an pour celle de juillet 2026 citée plus haut. Libérales et avocates
+    n'y sont pas : L. 643-3 et L. 653-2 du code de la sécurité sociale ne posent pas cette condition.
+  - >-
+    Au fonctionnaire qui a les deux surcotes, le modèle arrondit chacune au trimestre entier
+    inférieur : sept mois cotisés avant l'âge légal et cinq après lui en donnent deux et un, quand
+    les douze ensemble en feraient quatre. L. 14, V, défend de les cumuler, sans dire comment
+    arrondir.
   - >-
     LE TRIMESTRE D'ENFANT DATÉ. La CNRACL ne compte la surcote au titre des enfants que
     « sous réserve que l'assuré justifie à partir de cette date » d'un trimestre d'enfant
@@ -86,6 +142,28 @@ sources:
       de la surcote, « sous réserve qu'il soit égal ou supérieur à soixante-trois
       ans, est abaissé d'un an »
     date: 2026-09-23
+  - type: legifrance
+    reference: >-
+      Relus dans l'index LEGI du dépôt le 27 décembre 2026. Au régime général et, par L. 742-3 du
+      code rural (LEGIARTI000047453569), aux salariés agricoles : L. 351-1-2-1, rédaction du
+      28 février 2025 (LEGIARTI000051289776), qui s'applique « à compter du 1er janvier 2025 » (loi
+      n° 2025-199, article 87, VIII, A), « l'âge mentionné au premier alinéa de l'article L. 351-1-2,
+      sous réserve qu'il soit égal ou supérieur à soixante-trois ans, est abaissé d'un an » ; la surcote de
+      L. 351-1-2 (LEGIARTI000025014540) se compte en « trimestres civils entiers suivant celui au
+      cours duquel cet âge a été atteint » (D. 351-1-4, LEGIARTI000053356001 depuis le 1er janvier
+      2026, LEGIARTI000023397575 avant). La rédaction du 1er septembre 2023 n'a servi à aucune
+      pension : la première génération dont l'âge légal atteignait 63 ans, celle de 1964, ne pouvait
+      en avoir une avant 2026.
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      Relus de même : la fenêtre de l'année « précédant l'âge mentionné à l'article L. 161-17-2 »
+      reste dans L. 14, IV, du code des pensions (LEGIARTI000048844775), le décret n° 2003-1306,
+      article 20, V (LEGIARTI000054590030), le décret n° 2004-1056, article 16, V
+      (LEGIARTI000054590056), et, au code de la sécurité sociale, L. 643-3, I
+      (LEGIARTI000053280388), et L. 653-2 (LEGIARTI000053280412). L'âge de L. 161-17-2 est celui de la
+      génération, que les départs anticipés n'abaissent pas.
+    date: 2026-12-27
   - type: jorf
     reference: >-
       Loi n° 2023-1250 du 26 décembre 2023, article 92 (JORFARTI000048668789), lu dans
@@ -208,26 +286,86 @@ textes_a_rattacher:
 - reference: D. 351-2-1 CSS (LEGIARTI000047961314)
 exemples:
 - cnracl_surcote_enfants_duree_atteinte_dans_l_annee
+textes_sans_effet:
+- id: LEGIARTI000025014540
+  article: L. 351-1-2 CSS
+  en_vigueur: 2011-12-23
+  motif: >-
+    antérieure à la surcote parentale, créée en 2023 : la loi n° 2011-1906 n'y change que les
+    bonifications et majorations qui n'entrent pas dans la durée ; la surcote que L. 351-1-2-1
+    ouvre un an plus tôt est celle-là, sans nouvelle rédaction depuis
+- id: LEGIARTI000053356001
+  article: D. 351-1-4 CSS
+  en_vigueur: 2026-01-01
+  motif: >-
+    le décret n° 2025-1410 ne change que la mention de son application, « aux pensions
+    prenant effet à compter du 1er janvier 2026 » ; les « trimestres civils entiers » se
+    comptent comme en 2011, mot pour mot
+- id: LEGIARTI000048844775
+  article: L. 14 CPCMR
+  en_vigueur: 2023-12-31
+  motif: >-
+    n'y change que les majorations de durée d'assurance de l'aide à un enfant handicapé, qui
+    dispensent de la minoration ; le IV et le V sont les mêmes, mot pour mot
+- id: LEGIARTI000053280388
+  article: L. 643-3 CSS
+  en_vigueur: 2025-12-31
+  motif: >-
+    la loi n° 2025-1403, article 104, n'y récrit que le II, le départ anticipé pour carrière
+    longue ; la majoration de l'année qui précède l'âge légal, au I, est la même, mot pour mot
+- id: LEGIARTI000053280412
+  article: L. 653-2 CSS
+  en_vigueur: 2025-12-31
+  motif: >-
+    la loi n° 2025-1403, article 104, n'y récrit que le II, le départ anticipé pour carrière
+    longue ; la majoration de l'année qui précède l'âge légal, au I, est la même, mot pour mot
+- id: LEGIARTI000047453569
+  article: L. 742-3 du code rural
+  en_vigueur: 2023-09-01
+  motif: >-
+    la loi n° 2023-270, article 26, n'y supprime que l'alinéa sur L. 351-15, la retraite
+    progressive ; le renvoi au code de la sécurité sociale est le même, mot pour mot
+- id: LEGIARTI000054590030
+  article: décret n° 2003-1306 (CNRACL), article 20
+  en_vigueur: 2026-08-01
+  motif: >-
+    n'ajoute au I que les majorations de l'article 15 ; le V, la surcote des enfants, est
+    le même, mot pour mot
+- id: LEGIARTI000054590056
+  article: décret n° 2004-1056 (ouvriers de l'État), article 16
+  en_vigueur: 2026-08-01
+  motif: >-
+    n'ajoute au I que les majorations de l'article 12 ; le V, la surcote des enfants, est
+    le même, mot pour mot
 reformes:
 - reforme_2023
 code:
   moteur: >-
-    `trimestres_de_surcote_parentale` compte, pour chaque pension dont la période
-    déclare `surcote_parentale`, à qui détient des trimestres pour enfants, les
-    trimestres cotisés de l'année qui précède l'âge légal, datée au mois, dès que cet
-    âge atteint soixante-trois ans, et seulement ceux qui dépassent la durée requise,
-    trimestres pour enfants compris, quatre au plus (`SurcoteParentale`). `completer`
-    les compte avant les minima, le minimum garanti se comparant à la pension qui les
+    `trimestresDeSurcoteParentale` compte les trimestres de chaque pension dont la période
+    déclare `surcote_parentale`, à qui détient des trimestres pour enfants, dès que l'âge
+    légal de la génération atteint soixante-trois ans, quatre au plus (`SurcoteParentale`),
+    sur la durée et le seuil de la surcote ordinaire, que `liquiderChaqueRegime` note
+    (`Pensions.surcotes`). Au barème du régime général, ce sont les trimestres que la
+    surcote ordinaire compte de plus quand son âge baisse d'un an
+    (`trimestresDeSurcoteDatee`). Ailleurs, les trimestres cotisés de l'année qui précède
+    l'âge légal, depuis le mois où la durée requise est atteinte
+    (`trimestresCotisesAuDelaDeLaDuree`) : au mois au code des pensions, aux trimestres
+    validés chez les libéraux et les avocats. `completer` les compte avant les minima, le
+    minimum garanti se comparant à la pension qui les
     porte, puis les sert à 1,25 % chacun sur la pension d'avant la surcote, dans le
     coefficient de la surcote ordinaire — celui de L. 14 au code des pensions —, avant
     la majoration pour enfants ; la pension provisoire d'une retraite progressive qui
     l'emporte les efface.
   javascript: >-
     moteur/js/droit/completer.js : trimestresDeSurcoteParentale, completer ;
+    moteur/js/droit/liquider.js : trimestresDeSurcoteDatee,
+    trimestresCotisesAuDelaDeLaDuree, liquiderChaqueRegime ;
+    moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/regimes.js : SurcoteParentale, SurcoteParentale.parametres
   parametres: >-
-    regimes/cnavpl.yaml, regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml,
-    regimes/fspoeie.yaml, regimes/msa_salaries.yaml, regimes/regime_general.yaml :
+    regimes/canssm_personnel.yaml, regimes/cnavpl.yaml, regimes/cnbf.yaml,
+    regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml,
+    regimes/msa_salaries.yaml, regimes/regime_general.yaml :
     avantages_non_contributifs ; legislation/surcote_parentale.csv : debut, fin,
     age_ouverture, taux_par_trimestre, trimestres_maximum, fiabilite
   tests:

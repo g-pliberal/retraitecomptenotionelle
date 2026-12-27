@@ -409,8 +409,9 @@ def test_la_pension_complete_ne_descend_pas_sous_la_provisoire(simulateur):
 
 def _mere_de_deux_enfants(simulateur: Simulateur) -> Carriere:
     """La salariée née le 1er janvier 1969, mère de deux enfants, entrée à
-    dix-huit ans, partie à soixante-quatre ans, son âge légal : quatre
-    trimestres de surcote parentale, 5 % de sa pension."""
+    dix-huit ans, partie à soixante-quatre ans, son âge légal : les trois
+    trimestres civils entiers qui suivent celui de ses soixante-trois ans,
+    d'avril à décembre 2032, 3,75 % de sa pension."""
     return simulateur.carriere_simple(
         annee_naissance=1969, mois_naissance=1, jour_naissance=1, sexe="F",
         affiliation="salarie_prive_non_cadre", age_debut=18, age_liquidation=64,
@@ -443,7 +444,7 @@ def test_le_plancher_se_compare_a_la_pension_qui_porte_la_surcote_parentale(simu
     libre, complete, servis = liquider()
     parentale = servis["surcote_parentale"]
     avant = complete.montant - parentale
-    assert parentale == pytest.approx(0.05 * avant)
+    assert parentale == pytest.approx(0.0375 * avant)
 
     # Sous la pension complète, mais au-dessus de la même sans sa surcote
     # parentale : la pension complète, que le plancher ne relève pas.

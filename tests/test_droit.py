@@ -166,6 +166,22 @@ def test_acquerir_plafonne_la_duree_des_mines(simulateur):
         assert retenus == min(total, max(120.0, avant))
 
 
+@pytest.mark.parametrize("depart", [55 + 4 / 12, 55.5, 55 + 7 / 12], ids=["octobre", "decembre", "janvier"])
+def test_les_trimestres_du_mineur_avant_cinquante_cinq_ans_ne_dependent_pas_de_son_depart(simulateur, depart):
+    """« les trimestres accomplis postérieurement sont pris en compte jusqu'à ce que cet âge soit atteint »
+    (décret n° 46-2769, article 136). Né en juin 1953, à la mine depuis mars 1970 : trois trimestres en 1970,
+    148 de 1971 à 2007, et en 2008 cinq mois avant ses cinquante-cinq ans, un trimestre et deux tiers. Parti en
+    décembre 2008, il n'avait que les cinq onzièmes des trois trimestres de l'année."""
+    carriere = _carriere(simulateur, [Metier("mineur", 16.75)], naissance=1953, mois_naissance=6,
+                         jour_naissance=1, liquidation=depart)
+    actuel = simulateur.scenario_actuel
+    coordination = coordonner.coordonner(actuel, carriere)
+    droits = acquerir.acquerir(actuel, coordination, compter.compter(actuel, coordination))
+    [(code, _, avant, retenus)] = droits.plafonds
+    assert code == "mines"
+    assert avant == retenus == pytest.approx(3 + 148 + 5 / 3)
+
+
 def test_acquerir_attribue_les_points_gratuits_de_la_rco(simulateur):
     """Un chef d'exploitation installé en 1975, parti en 2019 : la RCO lui
     attribue des points pour ses années d'avant 2003, sans cotisation — une

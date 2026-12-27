@@ -25412,7 +25412,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20239.76891442443,
+    "pension_annuelle": 20315.66157442349,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25422,8 +25422,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 62,016 € × rendement 9.79% × coefficient de majoration 1.0625",
-      "montant": 6450.876099920528,
+      "detail": "cotisations revalorisées 62,016 € × rendement 9.79% × coefficient de majoration 1.0750",
+      "montant": 6526.768759919592,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },

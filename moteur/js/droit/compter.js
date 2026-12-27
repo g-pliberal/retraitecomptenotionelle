@@ -2157,11 +2157,10 @@ export function lignesDesMines(moteur, { carriere, regimes }) {
  * trimestres à cinquante-cinq.
  */
 export function trimestresSousLeMaximum(periode, carriere, lignes) {
-  const somme = (compte) => lignes.reduce((total, ligne) => total + compte(ligne), 0.0);
   const age = periode.trimestres_maximum_leve_avant_age ?? null;
-  const total = somme((ligne) => carriere.trimestresRetenus(ligne));
-  const avantAge = age === null ? 0.0 : somme((ligne) => trimestresDeLaLigneEntre(carriere,
-    ligne, new DateMois(carriere.annee_naissance, 1), carriere.moisDeLAnniversaire(age)));
+  const total = carriere.trimestresCumules(lignes);
+  const avantAge = age === null ? 0.0 : trimestresDesLignesEntre(carriere, lignes,
+    new DateMois(carriere.annee_naissance, 1), carriere.moisDeLAnniversaire(age));
   const maximum = periode.trimestres_maximum ?? null;
   return {
     total, avantAge,
@@ -2170,20 +2169,48 @@ export function trimestresSousLeMaximum(periode, carriere, lignes) {
 }
 
 /**
- * Part des trimestres d'UNE ligne acquise entre deux dates, `fin` exclue : ses
- * trimestres sont répartis sur ses mois, comme le fait `trimestresEntreDates`,
- * qui en fait la somme.
+ * Le premier mois de l'année que la carrière couvre, et le nombre de ses
+ * mois, ceux de son activité la plus longue : un second métier continue quand
+ * l'indemnisation du chômage s'arrête (`indemnisationBornee`). Depuis janvier,
+ * sauf l'année d'entrée, qui finit en décembre ; `null` quand elle n'en couvre
+ * aucun.
  */
-export function trimestresDeLaLigneEntre(carriere, ligne, debut, fin) {
-  const retenus = carriere.trimestresEcoules(ligne);
-  const moisLigne = Math.round(carriere.partRetenue(ligne.annee) * 12);
-  if (retenus <= 0 || moisLigne <= 0) {
-    return 0.0;
+export function moisDeLAnnee(carriere, annee) {
+  const nombre = Math.round(12 * Math.max(
+    0, ...carriere.lignesDe(annee).map((ligne) => carriere.partRetenueLigne(ligne))));
+  if (nombre <= 0) {
+    return null;
   }
-  const premier = (moisLigne === 12 || ligne.annee === carriere.anneeLiquidation)
-    ? new DateMois(ligne.annee, 1)
-    : new DateMois(ligne.annee, 13 - moisLigne);
-  const dernier = premier.plusMois(moisLigne);
-  const recouvrement = Math.min(fin.rang, dernier.rang) - Math.max(debut.rang, premier.rang);
-  return recouvrement > 0 ? retenus * recouvrement / moisLigne : 0.0;
+  const entree = annee === carriere.lignes[0].annee && annee !== carriere.anneeLiquidation;
+  return [new DateMois(annee, entree ? 13 - nombre : 1), nombre];
+}
+
+/**
+ * Le nombre de mois de l'année que la carrière couvre (`moisDeLAnnee`), et de
+ * ceux d'entre eux qui tombent entre deux dates, `fin` exclue.
+ */
+export function moisDeLAnneeEntre(carriere, annee, debut, fin) {
+  const [premier, nombre] = moisDeLAnnee(carriere, annee) ?? [debut, 0];
+  return [nombre, Math.max(
+    0, Math.min(fin.rang, premier.rang + nombre) - Math.max(debut.rang, premier.rang))];
+}
+
+/**
+ * Trimestres que ces lignes valident entre deux dates, `fin` exclue : ceux de
+ * chaque année civile, quatre au plus quel que soit le nombre d'activités
+ * (R. 351-5, `Carriere.trimestresParAnnee`), répartis sur les mois que la
+ * carrière en couvre. L'année du départ ne valide que des trimestres civils
+ * entiers (`trimestresCivils`) : les mois d'après le dernier n'en portent pas.
+ */
+export function trimestresDesLignesEntre(carriere, lignes, debut, fin) {
+  let total = 0.0;
+  for (const [annee, valides] of carriere.trimestresParAnnee(lignes, true)) {
+    const [premier, nombre] = moisDeLAnnee(carriere, annee);
+    const mois = premier.mois === 1 ? 3 * trimestresCivils(nombre) : nombre;
+    const couverts = Math.min(fin.rang, premier.rang + mois) - Math.max(debut.rang, premier.rang);
+    if (couverts > 0) {
+      total += valides * couverts / mois;
+    }
+  }
+  return total;
 }

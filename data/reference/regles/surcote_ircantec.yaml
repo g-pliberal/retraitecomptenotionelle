@@ -180,8 +180,23 @@ effet: >-
   L. 161-17-2 et L. 351-8, 1°, à la génération), la date du 1er janvier 2010 et la somme
   des deux majorations. Il compte la fenêtre du 2° d'anniversaire à anniversaire, au mois
   près, et y range le trimestre à cheval sur l'âge du taux plein, comme la rédaction du 14
-  septembre 2023 (`liquider._fenetre_ircantec`) : il la comptait par année civile, à l'âge
-  atteint dans l'année. Il compte en mois, non en trimestres de 90 jours, et ne retire pas
+  septembre 2023 (`trimestresDeLaFenetreIrcantec`) : il la comptait par année civile, à l'âge
+  atteint dans l'année. Jusqu'au 26 décembre 2026, il se trompait quatre fois sur les trimestres du
+  2°. Il oubliait ceux des enfants dans la durée qui ouvre la majoration, alors qu'ils comptent
+  dans celle du taux plein : la mère de deux enfants née en janvier 1950, contractuelle depuis
+  janvier 1972 et partie en janvier 2013, a douze trimestres, et non deux, 8 577,43 € par an au lieu
+  de 8 078,74 €. Il comptait deux fois l'année où deux métiers se cumulent : né en janvier 1950,
+  entré en janvier 1968, commerçant aussi depuis 2005 et parti en janvier 2013, l'affilié a douze
+  trimestres, et non dix-huit, 8 696,44 € au lieu de 8 999,80 €. Il remplaçait un trimestre de
+  chômage par un trimestre cotisé avant que la durée soit atteinte : né en janvier 1950, entré en
+  janvier 1971, au chômage en 2012 et parti en janvier 2013, il en a deux, et non six, 7 883,37 € au
+  lieu de 8 078,02 €. Et il perdait les mois de l'année du départ qui ne font pas un trimestre
+  civil : né en juin 1961, entré en janvier 1979 et parti en décembre 2023, l'affilié a deux
+  trimestres après ses soixante-deux ans, et non un, 9 495,86 € au lieu de 9 437,24 €. Avant le
+  14 septembre 2023, où le texte ne dit pas la longueur du trimestre, le modèle présume la même.
+  `test_la_surcote_compte_les_trimestres_cotises_apres_l_age_et_la_duree` et
+  `test_la_surcote_ne_compte_que_les_trimestres_deja_faits` tiennent la règle. Il compte en mois, non
+  en trimestres de 90 jours, et ne retire pas
   du 1° le mois du trimestre à cheval qui suit l'âge du taux plein : l'approximation de la
   version de 2023, lue au droit le 3 novembre 2026.
 sources:
@@ -195,6 +210,12 @@ sources:
     Avant 2023, le texte ne dit pas où compter le trimestre à cheval sur l'âge du taux
     plein, ni la longueur du trimestre : la caisse appliquait-elle déjà ce que la
     rédaction du 14 septembre 2023 écrit, comme le modèle le présume ?
+  - >-
+    La base documentaire du régime, fermée du 25 au 27 décembre 2026 : dit-elle, à sa page « La
+    surcote » ou aux voisines, que les trimestres des enfants avancent la date où le taux plein est
+    atteint ? Le modèle le tient du texte et de cette page, lue le 27 septembre : la surcote compte
+    les trimestres faits après la date « à laquelle est atteint le taux plein », et la durée du taux
+    plein compte ceux des enfants (L. 351-4).
   lectures:
   - type: legifrance
     reference: >-
@@ -284,11 +305,16 @@ code:
     0,625 % par trimestre COTISÉ au-delà de la durée requise entre l'âge légal et l'âge
     du taux plein (son 2°), sans qu'une même période puisse être comptée deux fois. La
     fenêtre du 2° se compte au mois, et celle que l'âge du taux plein ferme garde son
-    trimestre entamé (`liquider._fenetre_ircantec`). La période de l'Ircantec porte
-    `surcote_points` depuis 2010.
+    trimestre entamé (`trimestresDeLaFenetreIrcantec`). Les trimestres au-delà de la durée requise
+    sont les derniers de la carrière, dont seuls comptent les cotisés (`cotisesParmiLesDerniers`),
+    une année ne donnant jamais plus de quatre trimestres quel que soit le nombre de métiers
+    (R. 351-5, `trimestresDesLignesEntre`). La période de l'Ircantec porte `surcote_points`
+    depuis 2010.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints, surcotePoints,
-    surcoteIrcantec, fenetreIrcantec, SURCOTE_IRCANTEC_AGE, SURCOTE_IRCANTEC_DUREE ;
+    surcoteIrcantec, trimestresDeLaFenetreIrcantec, cotisesParmiLesDerniers, dureeAuMois,
+    dureeAtteinteAu, SURCOTE_IRCANTEC_AGE, SURCOTE_IRCANTEC_DUREE ;
+    moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/droit/ouvrir.js : ageTauxPlein, ageOuvertureCommun
   parametres: >-
     contenu.parametres de chaque version : surcote_points, age_taux_plein,

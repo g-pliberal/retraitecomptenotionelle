@@ -18,7 +18,7 @@
   "valeur": "eb1af74de2087fc9"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/02": {
-  "valeur": "67a202726ea3feed"
+  "valeur": "8d1cfa821cdc64e0"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/03": {
   "valeur": "62d1cdfed40eb197"
@@ -36,13 +36,13 @@
   "valeur": "bf49c072701b8960"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/08": {
-  "valeur": "168b9bcf0864b0bf"
+  "valeur": "78cbbe90f496b055"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/09": {
   "valeur": "4ee2f124217f5f0a"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/10": {
-  "valeur": "e425d29137d68e70"
+  "valeur": "b9ec8bddd01e5802"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/11": {
   "valeur": "7ae979099344928f"
@@ -72,7 +72,7 @@
   "valeur": "1538042c4524aa69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/20": {
-  "valeur": "b595c2cb3d64db96"
+  "valeur": "925a0cb93f77157d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/21": {
   "valeur": "8e3d9b6b95489bb4"
@@ -96,7 +96,7 @@
   "valeur": "f14f131b24d3d1b2"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/28": {
-  "valeur": "30f61505176d75ee"
+  "valeur": "2a9508ed6648d0e4"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/29": {
   "valeur": "20dcb89e8c6f5dd8"
@@ -111,7 +111,7 @@
   "valeur": "76e2ef017d1d0842"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/33": {
-  "valeur": "44f1f030993715ea"
+  "valeur": "84698ac2c674ebf3"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/34": {
   "valeur": "b6561f62ab6d21dc"
@@ -120,7 +120,7 @@
   "valeur": "e837763cf45a3a57"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/36": {
-  "valeur": "ad7a511f1bad1c10"
+  "valeur": "561f1dfc551e3e4f"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/37": {
   "valeur": "5fd484337b34d964"

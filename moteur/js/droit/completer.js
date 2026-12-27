@@ -23,7 +23,7 @@ import {
   periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
-import { titreDeLaCciParis, trimestresDeLaLigneEntre } from "./compter.js";
+import { titreDeLaCciParis } from "./compter.js";
 import * as etranger from "./etranger.js";
 import { plancherDeLaSubstitution, substitution } from "./invalidite.js";
 import * as liquider from "./liquider.js";
@@ -1759,10 +1759,9 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     let ageLegalMinimal;
     let maximum;
     [ageLegalMinimal, tauxParental, maximum, fiabiliteParentale] = parametresParentale;
-    for (let indice = 0; indice < pensions.length; indice += 1) {
+    for (const { indice, duree, seuil } of liquidees.surcotes) {
       const acquis = trimestresDeSurcoteParentale(
-        moteur, carriere, pensions[indice].regime, majorationEnfants.trimestres,
-        ageLegalMinimal, maximum);
+        moteur, carriere, pensions[indice].regime, duree, seuil, ageLegalMinimal, maximum);
       if (acquis > 0) {
         parentaux.set(indice, acquis);
       }
@@ -2938,13 +2937,12 @@ export function surcoteHorsMinimum(montant, eligible, ajout, dateEffet) {
 }
 
 /**
- * Les trimestres de surcote parentale (L. 351-1-2-1, L. 14, IV) que la pension
- * de `regime` porte : zéro quand sa période ne la sert pas, quand l'âge légal
- * reste sous `ageLegalMinimal` ou quand la durée requise n'est pas dépassée
- * dans la fenêtre. Voir `trimestres_de_surcote_parentale` du Python, qui cite
- * les textes.
+ * Les trimestres de surcote parentale que la pension de `regime` porte : zéro
+ * quand sa période ne la sert pas, ou quand l'âge légal de la génération, que
+ * les départs anticipés n'abaissent pas, reste sous `ageLegalMinimal`. `duree`
+ * et `seuil` sont ceux de la surcote de droit commun (`Pensions.surcotes`).
  */
-export function trimestresDeSurcoteParentale(moteur, carriere, regime, trimestresDEnfants,
+export function trimestresDeSurcoteParentale(moteur, carriere, regime, duree, seuil,
   ageLegalMinimal, maximum) {
   const periode = periodeDeLiquidation(moteur.catalogue.obtenir(regime),
     carriere.dateLiquidation);
@@ -2952,26 +2950,34 @@ export function trimestresDeSurcoteParentale(moteur, carriere, regime, trimestre
       || !periode.avantages_non_contributifs.includes("surcote_parentale")) {
     return 0;
   }
-  const ageLegal = ouvrir.ageOuverture(moteur, periode, carriere);
-  const requis = ouvrir.dureeRequise(moteur, periode, carriere)[0];
-  // LA FENÊTRE EST L'ANNÉE QUI PRÉCÈDE L'ÂGE LÉGAL, dès que cet âge atteint
-  // 63 ans, au MOIS près : l'âge légal tombe en cours d'année depuis 2026.
-  if (ageLegal < ageLegalMinimal || requis <= 0) {
+  if (periode.surcote_bareme === "regime_general") {
+    // « l'âge mentionné au premier alinéa de l'article L. 351-1-2 [...] est
+    // abaissé d'un an » (L. 351-1-2-1, depuis le 1er janvier 2025) : la surcote
+    // de droit commun, moins ce qu'elle compte depuis l'âge légal.
+    const age = ouvrir.ageSurcote(moteur, periode, carriere);
+    if (age < ageLegalMinimal) {
+      return 0;
+    }
+    const [depuisLAgeAbaisse, depuisLAgeLegal] = [age - 1, age].map(
+      (debut) => liquider.trimestresDeSurcoteDatee(
+        moteur, periode, carriere, duree, seuil, Math.max(0, duree - seuil), debut).length);
+    return Math.min(maximum, depuisLAgeAbaisse - depuisLAgeLegal);
+  }
+  // Ailleurs, la durée cotisée « accomplie l'année précédant l'âge mentionné à
+  // l'article L. 161-17-2 [...] et au delà de la limite » (L. 14, IV, du code
+  // des pensions ; L. 643-3, I, et L. 653-2 du code de la sécurité sociale) :
+  // celui de la date d'effet, sauf à l'emploi classé et au militaire, qui
+  // ouvrent leur droit plus tôt.
+  const ouverture = ouvrir.ageOuverture(moteur, periode, carriere, false, false);
+  const ageLegal = ouverture < ouvrir.ageOuvertureCommun(moteur, periode, carriere)
+    ? ouverture : ouvrir.ageLegalALaDateDEffet(moteur, periode, carriere);
+  if (ageLegal < ageLegalMinimal) {
     return 0;
   }
   const dateLegale = carriere.dateDeLAge(ageLegal);
-  const debutFenetre = dateLegale.plusMois(-12);
-  // Seuls comptent les trimestres cotisés de la fenêtre accomplis « au delà
-  // de la limite » de durée, trimestres pour enfants compris.
-  const avant = trimestresDEnfants + trimestresEntreDates(
-    carriere, new DateMois(carriere.annee_naissance, 1), debutFenetre, false,
-  );
-  const validesFenetre = trimestresEntreDates(carriere, debutFenetre, dateLegale, false);
-  return Math.min(
-    maximum,
-    trimestresEntreDates(carriere, debutFenetre, dateLegale, true),
-    Math.max(0, avant + validesFenetre - requis),
-  );
+  const cotises = liquider.trimestresCotisesAuDelaDeLaDuree(
+    periode, carriere, duree, seuil, dateLegale.plusMois(-12), dateLegale);
+  return Math.min(maximum, Math.floor(cotises + 1e-9));
 }
 
 /**
@@ -3069,21 +3075,4 @@ export function tauxMajorationEnfants(regime, nombreEnfants, periode = null) {
     return 0.1 + 0.05 * (nombreEnfants - 3);
   }
   return 0.1;
-}
-
-/**
- * Trimestres acquis entre deux DATES, au mois près — `fin` exclue. Portage de
- * `_trimestres_entre_dates` : chaque ligne répartit ses trimestres sur ses
- * mois (les premiers de l'année du départ, les derniers de celle de
- * l'entrée), seuls comptent ceux de la plage, arrondi au trimestre inférieur.
- */
-function trimestresEntreDates(carriere, debut, fin, cotisesSeulement) {
-  let total = 0.0;
-  for (const ligne of carriere.lignes) {
-    if (cotisesSeulement && !ligne.cotise) {
-      continue;
-    }
-    total += trimestresDeLaLigneEntre(carriere, ligne, debut, fin);
-  }
-  return Math.floor(total + 1e-9);
 }

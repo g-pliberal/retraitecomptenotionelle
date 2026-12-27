@@ -104,6 +104,7 @@ versions:
       - {depuis: "2007-04-01", taux: 0.0075}
       - {depuis: "2009-01-01", taux: 0.0125}
       trimestres_maximum: 20
+      trimestres_entiers_depuis: "2009-01-01"
     droit: >-
       article 33, rédaction d'origine : « Lorsque la durée d'assurance définie à l'article
       15 est supérieure au nombre de trimestres nécessaires pour obtenir le pourcentage
@@ -114,7 +115,9 @@ versions:
       supplémentaires pris en compte pour ce calcul est égal, à la date de liquidation de
       la pension, au nombre de trimestres de services effectués après le 1er avril 2007,
       au-delà de l'âge de soixante ans et en sus du nombre de trimestres nécessaires pour
-      obtenir le pourcentage maximum ». Décret n° 2008-1514, article 1er : « le
+      obtenir le pourcentage maximum » ; article 15, de cette durée, jusqu'au 8 mai 2012 :
+      « Le nombre de trimestres correspondant est arrondi à l'entier supérieur ». Décret
+      n° 2008-1514, article 1er : « le
       pourcentage : "0,75 %" est remplacé par le pourcentage : "1,25 %" », « les mots :
       "trimestres de services" sont remplacés par les mots : "trimestres d'assurance" »,
       « Sont pris en compte pour ce calcul les trimestres entiers cotisés » ; II, 2° :
@@ -324,11 +327,19 @@ sources:
     Le règlement d'avant le 1er avril 2007, que l'index LEGI ne porte pas : la version
     `avant_le_reglement_de_2007` suppose qu'il n'avait pas de surcote.
   - >-
-    Les trimestres que la carrière valide sans cotiser une fois la durée atteinte : le moteur les
-    remplace par des trimestres cotisés d'avant. Né en janvier 1950, entré en janvier 1972, au chômage
-    en 2012 et parti en janvier 2013, l'agent a sept trimestres de surcote ; ceux « en sus » des 157
-    requis et cotisés sont au nombre de trois. Corrigé aux régimes spéciaux réformés en 2008 le
-    26 décembre 2026 (`cotisesParmiLesDerniers`), à corriger ici.
+    De janvier 2009 au 8 mai 2012, l'article 15 arrondit la durée d'assurance « à l'entier supérieur »
+    et l'article 33 ne prend que « les trimestres entiers cotisés ». Né en janvier 1950, entré en
+    février 1972 et parti en janvier 2012, l'agent a 159 trimestres et deux tiers pour 157 requis :
+    le modèle lui PRÉSUME deux trimestres entiers en sus, quand 160 en donneraient trois, 1,25 % de
+    plus. Qu'a fait la caisse ?
+  - >-
+    Jusqu'aux pensions de mars 2009, l'article 33 paie les « trimestres de services », et ensuite les
+    « trimestres d'assurance » (décret n° 2008-1514, article 1er, II, 2°) : le modèle compte aussi,
+    avant, les trimestres cotisés à un autre régime. Non mesuré.
+  - >-
+    Avant 2009, l'article 33 ne dit pas que ses trimestres sont « entiers » : né en mars 1948 et parti
+    en novembre 2008, l'agent a servi huit mois après ses soixante ans, et le modèle lui PRÉSUME deux
+    trimestres, sans compter celui qui est entamé.
   - >-
     La surcote des parents de la rédaction du 1er janvier 2025 : à servir. Les
     bonifications de services, que la surcote ne lit plus depuis 2016 : fiche
@@ -358,6 +369,22 @@ historique:
   2026-12-26 — deux métiers tenus la même année ne comptent plus deux fois les mêmes mois : né en
   janvier 1950, entré à vingt ans, commerçant aussi depuis 2005 et parti à soixante-deux, l'agent a
   huit trimestres de surcote, et non seize.
+- >-
+  2026-12-26 — un trimestre validé sans cotiser après la durée requise, au chômage par exemple, n'est
+  plus remplacé par un trimestre cotisé d'avant : né en janvier 1950, entré en janvier 1972, au
+  chômage en 2012 et parti en janvier 2013, l'agent a trois trimestres de surcote, et non sept,
+  30 611,62 € par an au lieu de 32 086,88 €. L'article 33 compte les trimestres « en sus du nombre de
+  trimestres nécessaires pour obtenir le pourcentage maximum », et seulement les « trimestres entiers
+  cotisés » ; `test_les_trimestres_de_chomage_en_sus_ne_surcotent_pas` tient la règle. Et le second
+  métier cotise toute l'année où l'indemnisation du chômage s'arrête : né en mars 1950, entré en
+  janvier 1970, commerçant aussi depuis 2005, au chômage indemnisé en 2010 et parti en janvier 2012,
+  l'agent n'y perd plus un trimestre, 31 809,50 € au lieu de 31 443,87 €
+  (`test_le_second_metier_cotise_encore_quand_l_indemnisation_du_chomage_s_arrete`).
+- >-
+  2026-12-26 — pour les services d'avant 2009, la durée s'arrondit au trimestre supérieur (article 15,
+  `trimestres_entiers_depuis`) : né en janvier 1948, entré en février 1970 et parti en décembre 2008,
+  l'agent a trois trimestres en sus des 153 requis, et non deux, 27 500,65 € par an au lieu de
+  27 298,94 € (`test_la_duree_arrondie_a_l_entier_superieur_donne_ses_trimestres_en_sus_avant_2009`).
 reformes: []
 code:
   interrupteurs:
@@ -366,13 +393,13 @@ code:
     `surcote_bareme: banque_de_france` lit dans la version de cette fiche que choisit la
     date d'effet les taux par date de trimestre et la limite de trimestres : les
     trimestres cotisés entiers depuis le mois où l'âge est révolu, au plus tôt la
-    première date de la table, dans la limite de ceux qui dépassent la durée requise,
-    les plus récents d'abord.
+    première date de la table, parmi les derniers de la carrière, ceux qui dépassent la
+    durée requise (`cotisesParmiLesDerniers`), les plus récents d'abord.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteBanqueDeFrance,
-    trimestresCotisesAuMois ;
+    cotisesParmiLesDerniers, trimestresCotisesAuMois, lignesSansCotisationAuJour ;
     moteur/js/droit/ouvrir.js : ageSurcote
   parametres: >-
-    contenu.parametres de chaque version : taux, trimestres_maximum ;
+    contenu.parametres de chaque version : taux, trimestres_maximum, trimestres_entiers_depuis ;
     regimes/banque_de_france.yaml : surcote_bareme
   tests: [tests/test_surcote_banque_de_france.py]

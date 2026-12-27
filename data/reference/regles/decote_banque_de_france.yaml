@@ -91,12 +91,14 @@ versions:
   textes:
   - {id: LEGIARTI000006778516, article: "décret n° 2007-262 du 27 février 2007, règlement annexé, articles 32 et 70, rédaction d'origine", en_vigueur: 2007-02-28, publie_le: 2007-02-28, citation: "1er juillet 2021 au 30 juin 2022. 1,250 % 64 ans et 3 trimestres 59 ans et 3 trimestres"}
   - {id: LEGIARTI000020085558, article: "même règlement, mêmes articles, au mot près", en_vigueur: 2009-01-01, citation: "1er juillet 2021 au 30 juin 2022. 1,250 % 64 ans et 3 trimestres 59 ans et 3 trimestres"}
+  - {id: LEGIARTI000020085558, article: "même règlement, article 15, au mot près de la rédaction d'origine", en_vigueur: 2009-01-01, citation: "Le nombre de trimestres correspondant est arrondi à l'entier supérieur"}
   nee_de: LEGIARTI000006778516
   bornes:
     liquidation.date_effet: [2007-04-01, 2012-05-09]
   contenu:
     parametres:
       lecture: ouverture_du_droit
+      duree_a_l_entier_superieur: true
       table:
       - {depuis: "2009-01-01", coefficient: 0.00125, age_annulation: 61.0, age_annulation_a_55_ans: 56.0}
       - {depuis: "2009-07-01", coefficient: 0.00125, age_annulation: 61.25, age_annulation_a_55_ans: 56.25}
@@ -127,7 +129,10 @@ versions:
       s'applique au montant de la pension […] dans la limite de vingt trimestres », les
       trimestres manquants étant le plus petit de ceux qui séparent « l'âge auquel la
       pension est liquidée de la limite d'âge du grade » et de ceux qui manquent à la
-      durée ; article 70 : « Jusqu'au 30 juin 2022, sont fixés comme indiqué dans le
+      durée ; article 15, qui définit cette durée : « Le nombre de trimestres
+      correspondant est arrondi à l'entier supérieur », une phrase que le décret
+      n° 2012-701 retire le 9 mai 2012 ; article 70 : « Jusqu'au 30 juin 2022, sont fixés
+      comme indiqué dans le
       tableau suivant : 1° Le taux du coefficient de minoration, par dérogation aux
       dispositions de l'article 32 ; 2° L'âge auquel s'annule le coefficient de
       minoration », par « période au cours de laquelle l'agent est susceptible de liquider
@@ -311,6 +316,10 @@ sources:
   - >-
     Le règlement d'avant le 1er avril 2007, que l'index LEGI ne porte pas : la version
     `avant_le_reglement_de_2007` suppose qu'il n'avait pas de décote.
+  - >-
+    Depuis le 9 mai 2012, l'article 15 n'arrondit plus la durée, et l'article 32 ne dit pas ce que
+    vaut un trimestre manquant entamé : le modèle PRÉSUME qu'il compte entier, comme l'écrit
+    l'article L. 14, I, du code des pensions (« arrondi à l'entier supérieur »).
   lectures:
   - type: legifrance
     reference: >-
@@ -347,6 +356,12 @@ historique:
   taux plein de l'agent né en juillet 1951 passe de 65 ans et 4 mois à 62 ans et un
   trimestre. La fin de l'indemnisation du chômage garde l'âge de L. 351-8, que nomme
   L. 5421-4 du code du travail.
+- >-
+  2026-12-26 — jusqu'au 8 mai 2012, la durée s'arrondit au trimestre supérieur avant d'être
+  comparée à la durée requise (article 15, `duree_a_l_entier_superieur`) ; le modèle en gardait
+  la fraction et comptait un trimestre manquant de trop : né en mars 1951, entré en février 1972
+  et parti en avril 2011, l'agent en a deux, et non trois, 27 923,66 € par an au lieu de
+  27 818,16 € (`test_la_duree_s_arrondit_a_l_entier_superieur_jusqu_au_8_mai_2012`).
 reformes: []
 code:
   interrupteurs:
@@ -362,13 +377,13 @@ code:
     `trimestres_avant_limite_de_la_direction`. L'âge ainsi lu est l'âge du taux plein
     du régime (`ageTauxPlein`), « Sans objet » l'âge d'ouverture.
   javascript: >-
-    moteur/js/droit/liquider.js : decoteOpposable, decoteBanqueDeFrance ;
+    moteur/js/droit/liquider.js : decoteOpposable, decoteBanqueDeFrance, trimestresDeDecote ;
     moteur/js/droit/limite_age.js : limiteDuTableau ; moteur/js/droit/ouvrir.js :
-    moisOuvertureDesDroits, minorationBanqueDeFrance, ageAnnulationBanqueDeFrance,
-    ageTauxPlein
+    moisOuvertureDesDroits, decoteDeLaBanque, minorationBanqueDeFrance,
+    ageAnnulationBanqueDeFrance, ageTauxPlein
   parametres: >-
-    contenu.parametres de chaque version : lecture, table, limite_d_age,
-    trimestres_de_moins_des_emplois_classes ;
+    contenu.parametres de chaque version : lecture, duree_a_l_entier_superieur, table,
+    limite_d_age, trimestres_de_moins_des_emplois_classes ;
     regimes/banque_de_france.yaml : bareme_decote
   tests: [tests/test_decote_banque_de_france.py, tests/test_categorie_active_banque_de_france.py,
     tests/test_direction_banque_de_france.py, tests/test_age_du_taux_plein_banque_de_france.py]

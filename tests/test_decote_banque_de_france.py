@@ -29,8 +29,9 @@ import pytest
 import yaml
 
 from retraite_notionnelle.config import RACINE_PROJET
+from retraite_notionnelle.types_du_pont.carriere import Metier
 
-from facade import Simulateur
+from facade import Carriere, Simulateur
 
 REGLES = Path(RACINE_PROJET) / "data" / "reference" / "regles"
 
@@ -90,6 +91,31 @@ def test_le_tableau_de_2012_se_lit_a_la_periode_de_naissance(
         simulateur, naissance, mois, depart, trimestres, coefficient):
     assert _taux(simulateur, naissance, mois, depart) == pytest.approx(
         0.75 * (1 - trimestres * coefficient))
+
+
+@pytest.mark.parametrize("entree, manquants", [
+    # Né en mars 1951, il lui faut 159 trimestres. Trente-neuf ans et deux mois, 156 trimestres et deux
+    # tiers, en font 157.
+    ((1972, 2), 2),
+    # 157 trimestres tout rond.
+    ((1972, 1), 2),
+    # 157 et un tiers, qui en font 158.
+    ((1971, 12), 1),
+    # 158 et deux tiers, qui font les 159 : aucune décote.
+    ((1971, 8), 0),
+])
+def test_la_duree_s_arrondit_a_l_entier_superieur_jusqu_au_8_mai_2012(simulateur, entree, manquants):
+    """« Le nombre de trimestres correspondant est arrondi à l'entier supérieur », dit de la durée d'assurance
+    l'article 15 du règlement (LEGIARTI000006778516, puis LEGIARTI000020085558, jusqu'au décret n° 2012-701, qui
+    retire la phrase le 9 mai 2012), et la décote de l'article 32 la lit : le modèle gardait la fraction, et
+    comptait un trimestre manquant de trop. Droit ouvert et pension prise en 2011, 0,375 % par trimestre."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1951, mois_naissance=3, jour_naissance=1, sexe="H", macro=simulateur.macro,
+        age_liquidation=60 + 1 / 12, metiers=[Metier(
+            affiliation="agent_banque_de_france", age_debut=entree[0] - 1951 + (entree[1] - 3) / 12)])
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == (2011, 4)
+    assert resultat.taux_liquidation == pytest.approx(0.75 * (1 - manquants * 0.00375))
 
 
 def _version(fiche: dict, identifiant: str) -> dict:

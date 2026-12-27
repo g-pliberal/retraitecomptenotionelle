@@ -1067,7 +1067,8 @@ def test_la_carpimko_ne_majore_pas_avant_l_age_legal_de_la_base_les_nes_avant_19
     # 1er janvier 2019 (63 ans) : les quatre trimestres civils de 2018, 1,05.
     # Né le 10 décembre 1956, que le texte ne tranche pas (son abattement, par
     # trimestre manquant, est nul dès la durée atteinte) : le modèle garde sa
-    # lecture, 1,0625 à 63 ans.
+    # lecture. Au 1er janvier 2020 (63 ans), 172 trimestres depuis janvier 1977 ;
+    # les 166 de sa génération, le 1er juillet 2018 : six trimestres civils, 1,075.
     requete = {**REQUETE, "statut": "auxiliaire_medical", "debut": "20"}
     cas = [{"cle": cle, "requete": {**requete, "naissance": naissance, "liquidation": age}}
            for cle, naissance, age in (("1954 à 62 ans", "1954-12-10", "62"),
@@ -1086,7 +1087,7 @@ def test_la_carpimko_ne_majore_pas_avant_l_age_legal_de_la_base_les_nes_avant_19
     assert de_1954["montant"] == pytest.approx(5544.34, abs=0.01)
     assert pension("1954 à 63 ans")["detail"].endswith("coefficient de majoration 1.0625")
     assert pension("1955 à 63 ans")["detail"].endswith("coefficient de majoration 1.0500")
-    assert pension("1956 à 63 ans")["detail"].endswith("coefficient de majoration 1.0625")
+    assert pension("1956 à 63 ans")["detail"].endswith("coefficient de majoration 1.0750")
 
 
 #: Statuts de 1984 de la CARPIMKO (action 130, ligne 20 de la file) : la clé —

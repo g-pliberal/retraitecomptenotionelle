@@ -15637,8 +15637,8 @@ true
 "libelle":"Surcote parentale",
 "ligne_cascade":"surcote_parentale",
 "mesurable_par":"modele",
-"quoi":"1,25 % par trimestre, quatre au plus, à qui détient au moins un trimestre de majoration pour enfants et avait sa durée requise à 63 ans. C'est la contrepartie directe du recul de l'âge légal de 2023 : elle paie l'année que la surcote ordinaire ne récompensait pas.",
-"regimes":"régime général, régimes alignés, fonction publique",
+"quoi":"1,25 % par trimestre cotisé au-delà de la durée requise dans l'année qui précède l'âge légal, quatre au plus, à qui détient au moins un trimestre de majoration pour enfants, dès que cet âge atteint 63 ans. C'est la contrepartie directe du recul de l'âge légal de 2023 : elle paie l'année que la surcote ordinaire ne récompensait pas.",
+"regimes":"régime général, régimes alignés, fonction publique, libéraux, avocats",
 "sans_chiffre":"créée en 2023, elle ne paie que des pensions prenant effet à compter de 2026 : rien à mesurer sur les années publiées",
 "servi_en_partie":""
 },
@@ -38553,6 +38553,7 @@ null
 "exception_de":null,
 "id":"tableau_par_periode_de_liquidation",
 "parametres":{
+"duree_a_l_entier_superieur":true,
 "lecture":"ouverture_du_droit",
 "table":[
 {"age_annulation":61.0,"age_annulation_a_55_ans":56.0,"coefficient":0.00125,"depuis":"2009-01-01"},
@@ -45587,7 +45588,13 @@ null
 "id":"surcote_banque_de_france",
 "versions":[
 {"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_le_reglement_de_2007","parametres":{"taux":[],"trimestres_maximum":null},"texte":"JORFARTI000001483411"},
-{"bornes":{"liquidation.date_effet":["2007-04-01","2016-01-01"]},"exception_de":null,"id":"vingt_trimestres_au_plus","parametres":{"taux":[{"depuis":"2007-04-01","taux":0.0075},{"depuis":"2009-01-01","taux":0.0125}],"trimestres_maximum":20},"texte":"LEGIARTI000006778516"},
+{
+"bornes":{"liquidation.date_effet":["2007-04-01","2016-01-01"]},
+"exception_de":null,
+"id":"vingt_trimestres_au_plus",
+"parametres":{"taux":[{"depuis":"2007-04-01","taux":0.0075},{"depuis":"2009-01-01","taux":0.0125}],"trimestres_entiers_depuis":"2009-01-01","trimestres_maximum":20},
+"texte":"LEGIARTI000006778516"
+},
 {"bornes":{"liquidation.date_effet":["2016-01-01",null]},"exception_de":null,"id":"sans_limite_de_trimestres","parametres":{"taux":[{"depuis":"2007-04-01","taux":0.0075},{"depuis":"2009-01-01","taux":0.0125}],"trimestres_maximum":null},"texte":"JORFARTI000025824221"}
 ]
 },

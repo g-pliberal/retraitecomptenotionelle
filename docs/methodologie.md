@@ -1088,10 +1088,13 @@ précédent, et le modèle en prenait deux à l'envers.
    l'emporte, l'efface (circulaire Cnav 2018/31, 8.2). Le V de L. 14, qui défend de
    cumuler les deux majorations du fonctionnaire, vise une même période, comme
    la CNRACL l'applique. Elle
-   s'ouvre avec cet âge minimal : rien jusqu'à la génération 1964 ni pour les
-   assurés nés au premier trimestre 1965, quatre trimestres au plus ensuite. La fenêtre est datée au mois, les trimestres de chaque année
-   répartis sur ses mois. C'est le trimestre pour enfants qui ouvre le droit, et
-   non le sexe.
+   s'ouvre avec cet âge minimal, celui de la date d'effet : rien avant la
+   génération 1964, ni, depuis septembre 2026, aux assurés de 1964 et du premier
+   trimestre 1965 ; quatre trimestres au plus ensuite. Au régime général et à
+   celui des salariés agricoles, c'est la surcote ordinaire ouverte un an plus
+   tôt, en trimestres civils ; ailleurs, la durée cotisée dans l'année qui
+   précède l'âge légal, comptée en mois au code des pensions. C'est le trimestre
+   pour enfants qui ouvre le droit, et non le sexe.
 6. **Majoration pour trois enfants et plus** — <!--chiffre:tenu(test_la_majoration_de_10_pour_cent_n_apparait_qu_a_trois_enfants)-->10<!--/--> %, davantage dans la fonction
    publique et dans la plupart des régimes spéciaux, qui ajoutent un
    supplément par enfant au-delà du troisième, calculée sur le montant DÉJÀ

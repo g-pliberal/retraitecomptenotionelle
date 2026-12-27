@@ -671,11 +671,9 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   type né en janvier part donc au 1er février, et l'année de son départ compte
   un mois, que le pas annuel du moteur traite parfois comme une année : le
   traitement de référence de la fonction publique se lit sur la ligne de
-  cette année-là, une ligne d'un mois reçoit le minimum annuel de points de la
-  RCO, et la fenêtre de la surcote parentale perd un trimestre quand elle
-  chevauche une année de départ qui ne compte pas un nombre entier de
-  trimestres civils. Ces effets valaient déjà pour tout départ hors de
-  janvier ; l'action 134 de la feuille de route les reprend. Un relevé qui
+  cette année-là, et une ligne d'un mois reçoit le minimum annuel de points de
+  la RCO. Ces effets valaient déjà pour tout départ hors de janvier ;
+  l'action 134 de la feuille de route les reprend. Un relevé qui
   s'arrête à l'année d'avant, lui, n'en souffre plus : le site lui ajoute les
   mois qui le séparent du départ (§ 5, « Les carrières réelles »).
 - **La durée requise d'un droit ouvert avant soixante ans : servie, sauf au

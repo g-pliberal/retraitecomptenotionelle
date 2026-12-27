@@ -2810,7 +2810,7 @@ function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere, titre) {
 }
 
 /** Le barème de la décote du règlement de la Banque de France. */
-const BAREME_BANQUE_DE_FRANCE = "banque_de_france";
+export const BAREME_BANQUE_DE_FRANCE = "banque_de_france";
 
 /** La fiche de la décote propre à la Banque de France (article 70 de son règlement). */
 export const FICHE_DECOTE_BANQUE_DE_FRANCE = "decote_banque_de_france";
@@ -2824,6 +2824,17 @@ function ligneDepuis(table, jour) {
     }
   }
   return lue;
+}
+
+/** Les paramètres de `decote_banque_de_france` à la date d'effet de cette carrière. */
+export function decoteDeLaBanque(moteur, carriere, anneeLiquidation = carriere.anneeLiquidation) {
+  const effet = dateDEffet(carriere) ?? `${String(anneeLiquidation).padStart(4, "0")}-01-01`;
+  const version = moteur.fichesDatees.versionAuxDates(
+    FICHE_DECOTE_BANQUE_DE_FRANCE, { "liquidation.date_effet": effet });
+  if (version === null) {
+    throw new Error(`${FICHE_DECOTE_BANQUE_DE_FRANCE} : aucune version au ${effet}`);
+  }
+  return version.parametres;
 }
 
 /**
@@ -2843,12 +2854,7 @@ function ligneDepuis(table, jour) {
 export function minorationBanqueDeFrance(moteur, periode, carriere,
   anneeLiquidation = carriere.anneeLiquidation) {
   const effet = dateDEffet(carriere) ?? `${String(anneeLiquidation).padStart(4, "0")}-01-01`;
-  const version = moteur.fichesDatees.versionAuxDates(
-    FICHE_DECOTE_BANQUE_DE_FRANCE, { "liquidation.date_effet": effet });
-  if (version === null) {
-    throw new Error(`${FICHE_DECOTE_BANQUE_DE_FRANCE} : aucune version au ${effet}`);
-  }
-  const parametres = version.parametres;
+  const parametres = decoteDeLaBanque(moteur, carriere, anneeLiquidation);
   const deux = (n) => String(n).padStart(2, "0");
   const classe = carriere.emploiDeLaBanque === "active";
   if (parametres.lecture === "ouverture_du_droit") {

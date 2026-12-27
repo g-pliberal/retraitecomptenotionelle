@@ -3336,13 +3336,11 @@ def test_la_surcote_parentale_recompense_l_annee_imposee_par_la_reforme_de_2023(
     La loi du 14 avril 2023 a reculé l'âge légal à 64 ans : qui avait sa durée
     requise à 63 ans s'est vu imposer une année de travail de plus qui ne lui
     rapportait rien, la surcote ordinaire ne comptant qu'au-delà de l'âge légal.
-    L'article L. 351-1-2-1 la paie 1,25 % par trimestre, quatre au plus, à qui
-    détient un trimestre de majoration de durée d'assurance pour enfants.
+    L'article L. 351-1-2-1 abaisse d'un an l'âge de la surcote, 1,25 % par
+    trimestre, à qui détient un trimestre de majoration de durée d'assurance
+    pour enfants.
     """
-    # Nées le 1er du mois. Datée au mois, la fenêtre chevauche deux années
-    # civiles, et celle du départ ne valide que ses trimestres civils écoulés :
-    # deux mois de naissance sur trois y perdent un trimestre, le 1er comme le
-    # 15 (feuille de route, action 132).
+    # Nées le 1er du mois.
     def surcote(**kw):
         reglages = dict(annee_naissance=1969, sexe="F",
                         affiliation="salarie_prive_non_cadre",
@@ -3354,16 +3352,18 @@ def test_la_surcote_parentale_recompense_l_annee_imposee_par_la_reforme_de_2023(
         return next((a for a in resultat.avantages_appliques
                      if a.code == "surcote_parentale"), None)
 
-    # Génération 1969 : âge légal 64 ans, donc quatre trimestres entre 63 et 64.
+    # Génération 1969 : soixante-trois ans le 1er janvier 2032, et les trimestres
+    # civils entiers qui suivent celui de cet anniversaire (D. 351-1-4) : trois
+    # au 1er janvier 2033, à soixante-quatre ans, quatre au 1er avril.
     acquise = surcote()
-    assert acquise is not None
+    assert "3 trimestres" in acquise.detail and "3.75%" in acquise.detail
+    acquise = surcote(age_liquidation=64.25)
     assert "4 trimestres" in acquise.detail and "5.00%" in acquise.detail
-    # LA FENÊTRE EST L'ANNÉE QUI PRÉCÈDE L'ÂGE LÉGAL, non la plage de 63 ans à
-    # l'âge légal. Le test demandait ici trois trimestres à la génération 1968,
-    # dont la suspension de 2026 fixe l'âge légal à 63 ans et 9 mois : c'était
-    # l'erreur du module, que ce test figeait. Le texte en ouvre quatre à
-    # toutes les générations dont l'âge légal atteint 63 ans : le module en
-    # servait zéro à celle de 1965 née après mars, un à 1966, deux à 1967.
+    # L'ANNÉE COMPTÉE EST CELLE QUI PRÉCÈDE L'ÂGE LÉGAL, non la plage de 63 ans à
+    # l'âge légal : les générations dont l'âge légal atteint 63 ans sans
+    # atteindre 64 ont leurs quatre trimestres. Le module en servait zéro à celle
+    # de 1965 née après mars, un à 1966, deux à 1967 et trois à 1968, dont la
+    # suspension de 2026 fixe l'âge légal à 63 ans et 9 mois.
     for annee_naissance in (1966, 1967, 1968):
         assert "4 trimestres" in surcote(annee_naissance=annee_naissance).detail
     assert "4 trimestres" in surcote(annee_naissance=1965, mois_naissance=6).detail
@@ -3387,17 +3387,20 @@ def test_la_surcote_parentale_recompense_l_annee_imposee_par_la_reforme_de_2023(
 
 def test_la_surcote_parentale_ne_compte_que_les_trimestres_au_dela_de_la_duree(
         simulateur):
-    """« accomplie l'année précédant l'âge […] et au delà de la limite ».
+    """« accomplie après l'âge […] et au-delà de la limite » (L. 351-1-2), l'âge
+    abaissé d'un an.
 
-    L. 351-1-2-1 ne demande pas la durée requise à l'ouverture de la fenêtre :
-    il compte les trimestres cotisés de cette année-là qui la DÉPASSENT. Le
-    module servait tout ou rien — quatre trimestres si la durée était atteinte
-    à 63 ans, aucun sinon. Une mère de deux enfants née le 1er janvier 1969,
+    L. 351-1-2-1 ne demande pas la durée requise à soixante-trois ans : il
+    compte les trimestres cotisés de l'année d'avant l'âge légal qui la
+    DÉPASSENT. Le module servait tout ou rien — quatre trimestres si la durée
+    était atteinte à 63 ans, aucun sinon. Entrée à vingt-quatre ans, elle a la
+    durée : les trois trimestres civils qui suivent celui de ses soixante-trois
+    ans, le 1er janvier 2032. Une mère de deux enfants née le 1er janvier 1969,
     entrée le 1er novembre 1993, dont les deux mois de salaire moyen,
     2 764 €, valent deux fois deux cents heures de SMIC (5,19 € de l'heure au
     1er janvier 1993, 1 038,48 € : 2,66 fois),
-    et non trois (R. 351-9), a 170 trimestres à l'ouverture de la fenêtre
-    pour 172 requis : les deux derniers de l'année sont au-delà.
+    et non trois (R. 351-9), a 170 trimestres fin 2031 pour 172 requis : les
+    deux derniers de l'année sont au-delà.
     """
     def surcote(age_debut):
         resultat = simulateur.scenario_actuel.calculer(simulateur.carriere_simple(
@@ -3407,9 +3410,185 @@ def test_la_surcote_parentale_ne_compte_que_les_trimestres_au_dela_de_la_duree(
         return next((a.detail for a in resultat.avantages_appliques
                      if a.code == "surcote_parentale"), None)
 
-    assert "4 trimestres" in surcote(24)
+    assert "3 trimestres" in surcote(24)
     assert "2 trimestres" in surcote(24 + 10 / 12)
     assert surcote(25) is None
+
+
+@pytest.mark.parametrize("mois, entree, chomage, attendus", [
+    # Née en janvier, 172 requis : 152 trimestres avec ceux de ses enfants, et aucun droit.
+    (1, (1999, 1), (), 0),
+    # 170 à l'ouverture de la fenêtre : les deux derniers de l'année.
+    (1, (1993, 11), (), 2),
+    # Née en juillet, 174 trimestres à soixante-quatre ans : les deux en sus sont ceux de 2033.
+    (7, (1994, 1), (), 2),
+    # Elle est alors au chômage : aucun n'est cotisé.
+    (7, (1994, 1), (2033,), 0),
+])
+@pytest.mark.parametrize("commerce", [False, True])
+def test_la_surcote_parentale_ne_compte_ni_deux_fois_l_annee_ni_le_chomage(
+        simulateur, mois, entree, chomage, attendus, commerce):
+    """La mère de deux enfants née en 1969 et partie à soixante-quatre ans a la même surcote, qu'elle
+    tienne ou non un commerce depuis 2005 en plus de son emploi : une année civile ne vaut que quatre
+    trimestres (R. 351-5), et le modèle, qui les comptait deux fois, lui croyait la durée requise. Seule
+    compte « la durée d'assurance ayant donné lieu à cotisations à la charge de l'assuré accomplie après
+    l'âge », abaissé d'un an, « et au-delà de la limite » (L. 351-1-2 et L. 351-1-2-1)."""
+    def age(date) -> float:
+        return date[0] - 1969 + (date[1] - mois) / 12
+
+    metiers = [Metier(affiliation="salarie_prive_non_cadre", age_debut=age(entree))]
+    if commerce:
+        metiers.append(Metier(affiliation="commercant", age_debut=age((2005, 1)), cumul=True))
+        if chomage:
+            # Le commerce cotise l'année du chômage.
+            attendus = 2
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1969, mois_naissance=mois, jour_naissance=1, sexe="F", nombre_enfants=2,
+        age_liquidation=64.0, macro=simulateur.macro, metiers=metiers,
+        interruptions={an: "chomage_non_indemnise" for an in chomage} or None)
+    servie = next((a.detail for a in simulateur.scenario_actuel.calculer(carriere).avantages_appliques
+                   if a.code == "surcote_parentale"), None)
+    assert (servie is None) if attendus == 0 else (f"pour {attendus} trimestres" in servie)
+
+
+@pytest.mark.parametrize("statut, entree, au_depart, ensuite", [
+    # 172 trimestres requis, qu'elle a depuis longtemps : les trimestres civils entiers depuis juillet 2033, qui suit
+    # celui de ses soixante-trois ans (D. 351-1-4), jusqu'à juin 2034, celui de ses soixante-quatre ans.
+    ("salarie_prive_non_cadre", (1990, 1), 3, 4),
+    # 172 trimestres fin 2033, avec les seize de ses enfants : les deux premiers de 2034.
+    ("salarie_prive_non_cadre", (1995, 3), 1, 2),
+    # Les douze mois d'avant ses soixante-quatre ans (L. 643-3, I), en trimestres validés.
+    ("profession_liberale", (1990, 1), 3, 4),
+    # Le code des pensions compte une durée : douze mois, quatre trimestres, à toute date.
+    ("fonctionnaire_etat", (1990, 1), 4, 4),
+])
+@pytest.mark.parametrize("depart", [(2034, 6), (2034, 7), (2034, 8), (2034, 9), (2034, 11), (2034, 12), (2035, 1)])
+def test_la_surcote_parentale_ne_depend_pas_du_mois_du_depart(
+        simulateur, statut, entree, au_depart, ensuite, depart):
+    """L'année qui précède l'âge légal est la même à toute date d'effet qui la suit : à la salariée mère de
+    deux enfants née le 15 mai 1970, le modèle donnait quatre trimestres si elle partait en juillet 2034 et
+    trois en août, l'année du départ ne validant que des trimestres civils entiers, qu'il étalait sur tous
+    ses mois. Partie à l'âge légal, le 1er juin, elle n'a pas encore le trimestre civil en cours."""
+    def age(date) -> float:
+        return date[0] - 1970 + (date[1] - 5) / 12
+
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1970, mois_naissance=5, jour_naissance=15, sexe="F", nombre_enfants=2,
+        age_liquidation=age(depart) - 1 / 12, macro=simulateur.macro,
+        metiers=[Metier(affiliation=statut, age_debut=age(entree))])
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == depart
+    servie = next((a.detail for a in simulateur.scenario_actuel.calculer(carriere).avantages_appliques
+                   if a.code == "surcote_parentale"), None)
+    attendus = au_depart if depart == (2034, 6) else ensuite
+    assert servie is not None and f"pour {attendus} trimestre" in servie
+
+
+@pytest.mark.parametrize("mois, depart", [(1, (2031, 7)), (3, (2031, 12))])
+def test_la_surcote_parentale_compte_le_second_metier_apres_l_indemnisation(simulateur, mois, depart):
+    """La mère de quatre enfants née en 1966, salariée depuis 1990 et commerçante aussi depuis 2018, est au
+    chômage en 2029. Son indemnisation s'arrête à l'âge légal, où elle a la durée requise ; son commerce
+    cotise toute l'année, et les douze mois d'avant cet âge donnent quatre trimestres."""
+    def age(date) -> float:
+        return date[0] - 1966 + (date[1] - mois) / 12
+
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1966, mois_naissance=mois, jour_naissance=1, sexe="F", nombre_enfants=4,
+        age_liquidation=age(depart), macro=simulateur.macro,
+        interruptions={2029: "chomage_indemnise"},
+        metiers=[Metier(affiliation="salarie_prive_non_cadre", age_debut=age((1990, 1))),
+                 Metier(affiliation="commercant", age_debut=age((2018, 1)), cumul=True)])
+    servie = next((a.detail for a in simulateur.scenario_actuel.calculer(carriere).avantages_appliques
+                   if a.code == "surcote_parentale"), None)
+    assert servie is not None and "pour 4 trimestres" in servie
+
+
+def _trimestres_parentaux(simulateur, naissance, statut, entree, depart, enfants, **faits):
+    """Les trimestres de surcote parentale d'une mère née le 1er du mois, et le résultat entier."""
+    def age(date) -> float:
+        return date[0] - naissance[0] + (date[1] - naissance[1]) / 12
+
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance[0], mois_naissance=naissance[1], jour_naissance=1, sexe="F",
+        nombre_enfants=enfants, age_liquidation=age(depart), macro=simulateur.macro,
+        metiers=[Metier(affiliation=statut, age_debut=age(entree))], **faits)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = next((a.detail for a in resultat.avantages_appliques
+                   if a.code == "surcote_parentale"), None)
+    return (0 if servie is None else int(re.search(r"pour (\d+) trimestre", servie).group(1))), resultat
+
+
+@pytest.mark.parametrize("statut", ["salarie_prive_non_cadre", "salarie_agricole"])
+@pytest.mark.parametrize("naissance, enfants, entree, depart, parentaux, ordinaires", [
+    # Soixante-trois ans le 1er avril 2033, premier jour d'un trimestre civil qui ne compte donc pas : juillet 2033 à
+    # mars 2034, le deuxième trimestre de 2034 n'étant pas fini.
+    ((1970, 4), 2, (1990, 1), (2034, 5), 3, 0),
+    ((1970, 4), 2, (1990, 1), (2034, 7), 4, 0),
+    # 180 trimestres pour 172, atteints fin 2036 : 2037 et 2038 entiers, dont le troisième de 2037, où tombent ses
+    # soixante-quatre ans, et que la surcote ordinaire, qui part du suivant, ne compte pas.
+    ((1973, 8), 1, (1996, 3), (2039, 3), 3, 5),
+])
+def test_la_surcote_parentale_des_salaries_court_depuis_l_age_abaisse_d_un_an(
+        simulateur, statut, naissance, enfants, entree, depart, parentaux, ordinaires):
+    """« l'âge mentionné au premier alinéa de l'article L. 351-1-2, sous réserve qu'il soit égal ou supérieur à
+    soixante-trois ans, est abaissé d'un an » (L. 351-1-2-1, depuis le 1er janvier 2025) : une seule surcote, dont les
+    trimestres sont les « trimestres civils entiers suivant celui au cours duquel cet âge a été atteint »
+    (D. 351-1-4). Le modèle comptait à part les douze mois d'avant l'âge légal, la rédaction de 2023 : un trimestre
+    de trop à qui est née le premier jour d'un trimestre civil, un de moins à qui l'atteint en cours de trimestre."""
+    servis, resultat = _trimestres_parentaux(simulateur, naissance, statut, entree, depart, enfants)
+    assert servis == parentaux
+    assert resultat.taux_liquidation == pytest.approx(0.5 * (1 + ordinaires * 0.0125))
+
+
+@pytest.mark.parametrize("statut", ["fonctionnaire_etat", "fonctionnaire_territorial_hospitalier"])
+@pytest.mark.parametrize("mois, attendus", [(5, 1), (8, 2), (11, 3)])
+def test_la_surcote_parentale_du_fonctionnaire_compte_les_mois_de_son_entree(
+        simulateur, statut, mois, attendus):
+    """Entrée le 1er février 1993 et partie à soixante-quatre ans, la mère de deux enfants née le 1er mai 1970 a
+    quarante et un ans et trois mois de services, 165 trimestres, et huit de bonification : 173 pour 172, un en sus.
+    Le modèle, qui réduisait à trois trimestres les onze mois de 1993 et à un les quatre de 2034, n'en voyait
+    aucun, quand la surcote de droit commun lit ces mois."""
+    servis, _ = _trimestres_parentaux(
+        simulateur, (1970, mois), statut, (1993, 2), (2034, mois), 2)
+    assert servis == attendus
+
+
+@pytest.mark.parametrize("statut, enfants, depart, faits, attendus", [
+    # Trois enfants et quinze ans de services avant 2012 : elle aurait pu partir bien avant (loi n° 2010-1330,
+    # article 44).
+    ("fonctionnaire_etat", 3, (2033, 7), {}, 4),
+    ("fonctionnaire_territorial_hospitalier", 3, (2033, 7), {}, 4),
+    # Inapte, elle aurait pu partir à soixante-deux ans (L. 351-1-5).
+    ("salarie_prive_non_cadre", 2, (2033, 7), {"invalidite": {"inaptitude": True}}, 4),
+    # Radiée pour invalidité à soixante-trois ans et demi : six mois depuis ses soixante-trois ans.
+    ("fonctionnaire_etat", 2, (2032, 7), {"invalidite": {"radiation": {"age": 63.5}}}, 2),
+])
+def test_la_surcote_parentale_se_compte_avant_l_age_legal_de_la_generation(
+        simulateur, statut, enfants, depart, faits, attendus):
+    """L'année majorée précède « l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale » (L. 14, IV),
+    soixante-quatre ans pour la mère née en janvier 1969, et non celui d'un départ anticipé qui lui était ouvert : la
+    fonctionnaire de trois enfants n'avait aucune surcote parentale, quand celle de deux enfants avait la sienne."""
+    servis, _ = _trimestres_parentaux(
+        simulateur, (1969, 1), statut, (1990, 1), depart, enfants, **faits)
+    assert servis == attendus
+
+
+@pytest.mark.parametrize("statut, attendus", [
+    # Les trimestres civils entiers d'après celui de ses soixante-deux ans : le deuxième de 2026.
+    ("salarie_prive_non_cadre", [1, 1, 0]),
+    # Les trimestres cotisés de l'année qui précède ses soixante-trois ans, depuis janvier 2026.
+    ("fonctionnaire_etat", [2, 2, 0]), ("fonctionnaire_territorial_hospitalier", [2, 2, 0]),
+    ("ouvrier_etat", [2, 2, 0]), ("profession_liberale", [2, 2, 0]),
+    # La pension que l'avocate demande en août part au trimestre civil suivant, le 1er octobre.
+    ("avocat", [2, 0, 0])])
+def test_la_surcote_parentale_suit_l_age_legal_de_la_date_d_effet(simulateur, statut, attendus):
+    """Née le 1er janvier 1964 et entrée en janvier 1981, la mère de deux enfants part en carrière longue, en
+    juillet, en août ou en septembre 2026. Aux pensions d'avant septembre 2026, l'âge légal de sa génération est de
+    soixante-trois ans (loi n° 2023-270) ; il est ensuite de soixante-deux ans et neuf mois, sous les « soixante-trois
+    ans » que les textes demandent. Hors du régime général, le modèle lisait le second à toute date, et ne servait
+    rien."""
+    servis = [_trimestres_parentaux(simulateur, (1964, 1), statut, (1981, 1), (2026, mois), 2)[0]
+              for mois in (7, 8, 9)]
+    assert servis == attendus
 
 
 def test_la_surcote_est_passee_a_1_25_pour_cent_au_1er_janvier_2009(simulateur):
@@ -3566,7 +3745,7 @@ def test_la_surcote_parentale_du_regime_general_est_la_surcote_ouverte_un_an_plu
     minimum » (D. 351-2-1). Le moteur appliquait la surcote parentale à la
     pension déjà surcotée, et relevée au minimum contributif.
     """
-    def calcul(**reglages):
+    def calcul(trimestres, **reglages):
         resultat = simulateur.scenario_actuel.calculer(simulateur.carriere_simple(
             annee_naissance=1969, mois_naissance=1, jour_naissance=1, sexe="F",
             affiliation="salarie_prive_non_cadre", nombre_enfants=2, **reglages))
@@ -3574,26 +3753,26 @@ def test_la_surcote_parentale_du_regime_general_est_la_surcote_ouverte_un_an_plu
                        if p.regime == "regime_general")
         parentale = next(a for a in resultat.avantages_appliques
                          if a.code == "surcote_parentale")
-        assert "4 trimestres" in parentale.detail
+        assert f"{trimestres} trimestres" in parentale.detail
         return resultat, pension, parentale
 
-    # Onze trimestres civils de surcote ordinaire de 64 à 67 ans, et les quatre
-    # de l'année d'avant : 15 × 1,25 % de la pension d'avant surcote.
-    resultat, pension, parentale = calcul(age_debut=18, age_liquidation=67)
+    # Quinze trimestres civils entiers de 63 à 67 ans, celui de l'anniversaire ne
+    # comptant pas : onze de surcote ordinaire, depuis 64 ans, et quatre avant.
+    resultat, pension, parentale = calcul(4, age_debut=18, age_liquidation=67)
     assert resultat.taux_liquidation == pytest.approx(0.5 * (1 + 11 * 0.0125))
     avant_surcote = (pension.montant - parentale.montant) / (1 + 11 * 0.0125)
     assert pension.montant == pytest.approx(avant_surcote * (1 + 15 * 0.0125))
 
     # Une petite pension, liquidée à l'âge légal et portée au minimum
-    # contributif : la surcote parentale vaut 5 % de la pension d'avant le
-    # minimum, et s'ajoute à lui.
-    resultat, pension, parentale = calcul(age_debut=21, age_liquidation=64,
+    # contributif : trois trimestres civils depuis 63 ans, 3,75 % de la pension
+    # d'avant le minimum, qui s'ajoutent à lui.
+    resultat, pension, parentale = calcul(3, age_debut=21, age_liquidation=64,
                                           niveau_salaire=0.3)
     assert resultat.taux_liquidation == pytest.approx(0.5)
     minimum = next(a for a in resultat.avantages_appliques
                    if a.code == "minimum_contributif")
     assert parentale.montant == pytest.approx(
-        0.05 * (pension.montant - parentale.montant - minimum.montant))
+        0.0375 * (pension.montant - parentale.montant - minimum.montant))
 
 
 def test_le_minimum_garanti_se_compare_a_la_pension_qui_porte_les_deux_surcotes(
@@ -7627,10 +7806,10 @@ def test_la_surcote_ircantec_suit_les_deux_taux_de_l_arrete(simulateur):
     assert liquider.abattement_points(scenario,
         periode, carriere, 164, 160, 67.0, 2012) == pytest.approx(1.06)
 
-    # Le même, liquidé À l'âge du taux plein : le 1° ne donne rien, et le 2°
-    # non plus — ses quatre trimestres de trop sont postérieurs à cet âge.
+    # Le même, liquidé À l'âge du taux plein, n'a encore que 156 trimestres : le
+    # 1° ne donne rien, et le 2° non plus.
     assert liquider.abattement_points(scenario,
-        periode, carriere, 164, 160, 65.0, 2010) == pytest.approx(1.0)
+        periode, carriere, 156, 160, 65.0, 2010) == pytest.approx(1.0)
 
 
 def test_la_surcote_ircantec_ne_paie_pas_deux_fois_la_meme_periode(simulateur):

@@ -33,6 +33,8 @@ import pytest
 from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.noyau import carte
 from retraite_notionnelle.donnees.regimes import lire_fiche_de_regime
+from retraite_notionnelle.types_du_pont.carriere import Metier
+from facade import Carriere, Simulateur
 from outils_fiches import periodes_ecrites
 
 ANTICIPATION, SURCOTE = "coefficient_anticipation_ircantec", "surcote_ircantec"
@@ -701,3 +703,100 @@ def test_le_resume_du_depart_est_celui_de_la_base():
     assert all(base["age"] is not None for base in bases)
     assert [(resume["age_ouverture_opposable"], resume["motif_ouverture"]) for resume in resumes] \
         == [(base["age"], base["motif"]) for base in bases]
+
+
+#: Une carrière de contractuel public : l'année de naissance, l'année de l'entrée, un commerce tenu en
+#: même temps depuis 2005 ou non, le nombre d'enfants de la mère, les années de chômage non indemnisé,
+#: l'année du départ, au 1er janvier, puis les trimestres au taux de 0,625 % et à celui de 0,75 %.
+CAS_DE_LA_SURCOTE = {
+    # Né en 1950, 162 trimestres requis ; à soixante ans il en a 168, et douze depuis.
+    "un_seul_metier": (1950, 1968, False, 0, (), 2013, 12, 0),
+    # Le commerce n'y ajoute rien : « supérieur à quatre […] au titre d'une même année civile » (R. 351-5).
+    "et_un_commerce": (1950, 1968, True, 0, (), 2013, 12, 0),
+    # 164 trimestres : les deux derniers.
+    "deux_en_sus": (1950, 1972, False, 0, (), 2013, 2, 0),
+    "deux_en_sus_et_un_commerce": (1950, 1972, True, 0, (), 2013, 2, 0),
+    # Les seize trimestres de ses deux enfants sont de la durée d'assurance (L. 351-4) : elle a les 162
+    # avant soixante ans.
+    "deux_enfants": (1950, 1972, False, 2, (), 2013, 12, 0),
+    # 168 trimestres, six en sus : quatre de chômage en 2012, deux cotisés en 2011.
+    "au_chomage_en_2012": (1950, 1971, False, 0, (2012,), 2013, 2, 0),
+    # Son commerce cotise en 2012 : les six.
+    "au_chomage_et_un_commerce": (1950, 1971, True, 0, (2012,), 2013, 6, 0),
+    # Né en 1945, 160 requis, il quitte son emploi à soixante-cinq ans, l'âge du taux plein, et garde son
+    # commerce : 156 trimestres alors, rien au 2°, et huit trimestres écoulés depuis au 1°.
+    "commerce_apres_soixante_cinq_ans": (1945, 1971, True, 0, (), 2012, 0, 8),
+    # Avec seize trimestres d'enfants, elle en a 172 à soixante-cinq ans : douze en sus.
+    "deux_enfants_et_un_commerce_apres_soixante_cinq_ans": (1945, 1971, True, 2, (), 2012, 12, 8),
+}
+
+
+@pytest.fixture(scope="module")
+def simulateur() -> Simulateur:
+    return Simulateur()
+
+
+@pytest.mark.parametrize("cle", CAS_DE_LA_SURCOTE)
+def test_la_surcote_compte_les_trimestres_cotises_apres_l_age_et_la_duree(simulateur, cle):
+    """« La durée d'assurance ayant donné lieu à cotisations à la charge de l'assuré accomplie après
+    l'âge prévu à l'article L. 161-17-2 […] et la limite prévue à l'article L. 351-1 du même code et avant
+    l'âge prévu au 1° de l'article L. 351-8 […] donne lieu à une majoration du total des points égale à
+    0,625 % par trimestre accompli » (arrêté du 30 décembre 1970, article 16, IV, 2°)."""
+    naissance, entree, commerce, enfants, chomage, depart, cotises, ecoules = CAS_DE_LA_SURCOTE[cle]
+    metiers = [("contractuel_public", (entree, 1))]
+    if commerce:
+        metiers.append(("commercant", (2005, 1)))
+    _verifier_la_surcote(simulateur, (naissance, 1), metiers, (depart, 1),
+                         {an: "chomage_non_indemnise" for an in chomage}, cotises, ecoules, enfants)
+
+
+#: Au mois près : le mois de naissance, les métiers et leur début, le mois du départ, les années de chômage,
+#: puis les trimestres au taux de 0,625 % et à celui de 0,75 %.
+CAS_AU_MOIS_PRES = {
+    # Le 1er juillet 2012, il a tout juste les 162 trimestres requis. L'exploitant agricole valide d'avance les
+    # quatre de l'année où il cesse ; les deux derniers ne sont pas encore faits.
+    "exploitant_agricole": (
+        (1950, 1), [("contractuel_public", (1972, 1)), ("exploitant_agricole", (2005, 1))], (2012, 7), {}, 0, 0),
+    "exploitant_agricole_entre_un_an_plus_tot": (
+        (1950, 1), [("contractuel_public", (1971, 1)), ("exploitant_agricole", (2005, 1))], (2012, 7), {}, 4, 0),
+    # Dix trimestres depuis ses soixante ans : son indemnisation s'arrête en juillet 2010, son commerce non.
+    "chomage_indemnise_et_un_commerce": (
+        (1950, 7), [("contractuel_public", (1968, 1)), ("commercant", (2005, 1))], (2013, 1),
+        {2010: "chomage_indemnise"}, 10, 0),
+    # À soixante-cinq ans, en août, 164 trimestres et sept mois de chômage pour 161 requis : les trois derniers
+    # de 2013 seulement, et un trimestre écoulé depuis.
+    "chomage_l_annee_des_soixante_cinq_ans": (
+        (1949, 8), [("contractuel_public", (1973, 1))], (2015, 1), {2014: "chomage_non_indemnise"}, 3, 1),
+    # Six mois cotisés après ses soixante-deux ans, en juin 2023 : « un trimestre équivaut à une période de 90
+    # jours » (IV, 3°, depuis le 14 septembre 2023), quel que soit le mois du départ.
+    "six_mois_apres_l_age_legal": (
+        (1961, 6), [("contractuel_public", (1979, 1))], (2023, 12), {}, 2, 0),
+    # En mars, 164 trimestres et deux mois de chômage pour 162 requis : les deux derniers de 2014.
+    "chomage_et_depart_en_juillet": (
+        (1950, 3), [("contractuel_public", (1974, 1))], (2015, 7), {2015: "chomage_non_indemnise"}, 2, 1),
+}
+
+
+@pytest.mark.parametrize("cle", CAS_AU_MOIS_PRES)
+def test_la_surcote_ne_compte_que_les_trimestres_deja_faits(simulateur, cle):
+    """La durée « accomplie » avant l'âge du taux plein ou le départ : ni les trimestres que l'exploitant
+    agricole valide d'avance, ni un trimestre entamé compté deux fois, et tous ceux du second métier."""
+    _verifier_la_surcote(simulateur, *CAS_AU_MOIS_PRES[cle])
+
+
+def _verifier_la_surcote(simulateur, naissance, metiers, depart, chomage, cotises, ecoules, enfants=0) -> None:
+    """Le coefficient servi à qui est né le premier jour de ce mois ; le commerce s'ajoute au métier."""
+    def age(mois) -> float:
+        return mois[0] - naissance[0] + (mois[1] - naissance[1]) / 12
+
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance[0], mois_naissance=naissance[1], jour_naissance=1,
+        sexe="F" if enfants else "H", nombre_enfants=enfants, age_liquidation=age(depart),
+        macro=simulateur.macro, interruptions=chomage or None,
+        metiers=[Metier(affiliation=statut, age_debut=age(debut), cumul=statut == "commercant")
+                 for statut, debut in metiers])
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "ircantec")
+    trouve = re.search(r"coefficient de majoration ([0-9.]+)", pension.detail)
+    assert float(trouve.group(1) if trouve else 1.0) == pytest.approx(
+        1.0 + 0.00625 * cotises + 0.0075 * ecoules, abs=5e-5 + 1e-9)

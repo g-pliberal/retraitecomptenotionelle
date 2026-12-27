@@ -718,6 +718,72 @@ def test_la_carpimko_majore_depuis_son_age(simulateur):
     assert _coefficient(pensions["carpimko_complementaire"].detail) == pytest.approx(1.025)
 
 
+@pytest.mark.parametrize("commerce", [False, True])
+def test_un_second_metier_ne_retarde_pas_la_majoration_de_la_carpimko(simulateur, commerce):
+    """Né en janvier 1962, auxiliaire médical dès dix-neuf ans : à soixante-deux ans et demi, l'âge légal
+    de sa génération, il a 174 trimestres pour 169 requis, et la pension est majorée dès lors, jusqu'à
+    ses soixante-cinq ans, dix trimestres civils à 1,25 %. Le commerce qu'il tient aussi depuis 2005 n'y
+    change rien, une année civile ne valant que quatre trimestres : le modèle comptait deux fois les
+    trimestres d'après l'âge légal, et ne trouvait la durée atteinte qu'à soixante-trois ans et trois
+    mois."""
+    metiers = [Metier(affiliation="auxiliaire_medical", age_debut=19.0)]
+    if commerce:
+        metiers.append(Metier(affiliation="commercant", age_debut=43.0, cumul=True))
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1962, mois_naissance=1, jour_naissance=1, sexe="H", age_liquidation=65.0,
+        macro=simulateur.macro, metiers=metiers)
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "carpimko_complementaire")
+    assert _coefficient(pension.detail) == pytest.approx(1.125)
+
+
+def test_l_annee_ou_l_exploitant_cesse_n_avance_pas_la_majoration_de_la_carpimko(simulateur):
+    """Né en janvier 1962, auxiliaire médical de janvier 1983 à 2024, puis exploitant agricole : à
+    soixante-deux ans et demi, en juillet 2024, il a 166 trimestres pour 169 requis, qu'il atteint en
+    avril 2025. De là à son départ, en juillet 2026, cinq trimestres civils à 1,25 %. Les quatre
+    trimestres que l'exploitant valide l'année où il cesse, dont deux ne sont pas encore faits, ne
+    comptent pas dans la durée d'avant : le modèle la trouvait atteinte dès octobre 2024."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1962, mois_naissance=1, jour_naissance=1, sexe="H", age_liquidation=64.5,
+        macro=simulateur.macro, metiers=[
+            Metier(affiliation="auxiliaire_medical", age_debut=21.0),
+            Metier(affiliation="exploitant_agricole", age_debut=63.0)])
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "carpimko_complementaire")
+    assert _coefficient(pension.detail) == pytest.approx(1.0625)
+
+
+def test_la_majoration_de_la_carpimko_part_du_mois_ou_la_duree_est_atteinte(simulateur):
+    """Né en juin 1960, auxiliaire médical depuis avril 1981 : trois trimestres en 1981 et 164 de 1982 à
+    2022, les 167 de sa génération, qu'il a le 1er janvier 2023, sept mois après son âge légal. Parti le
+    1er octobre 2023, il a trois trimestres civils entiers d'ajournement à 1,25 %. Le modèle cherchait la
+    durée de trois mois en trois mois depuis l'âge légal, ne la trouvait qu'en mars 2023, et perdait un
+    trimestre."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=6, jour_naissance=1, sexe="H", age_liquidation=63 + 4 / 12,
+        macro=simulateur.macro,
+        metiers=[Metier(affiliation="auxiliaire_medical", age_debut=20 + 10 / 12)])
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.trimestres_valides == 170
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == "carpimko_complementaire")
+    assert _coefficient(pension.detail) == pytest.approx(1.0375)
+
+
+def test_la_majoration_de_la_carpimko_suit_le_chomage_dont_la_moitie_de_l_annee_est_validee(simulateur):
+    """Né en mars 1957, installé en décembre 1978, au chômage non indemnisé en 2018 et en 2020 : six trimestres en
+    tout, quatre puis deux, ceux du début de 2020. Il a 164 trimestres fin 2019 et les 166 de sa génération le
+    1er juillet 2020. Parti en décembre 2024, il a dix-sept trimestres civils entiers d'ajournement ; le modèle
+    étalait les deux de 2020 sur l'année, et en comptait quinze."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1957, mois_naissance=3, jour_naissance=1, sexe="H", age_liquidation=67.75,
+        macro=simulateur.macro, metiers=[Metier(affiliation="auxiliaire_medical", age_debut=21.75)],
+        interruptions={2018: "chomage_non_indemnise", 2020: "chomage_non_indemnise"})
+    assert [ligne.trimestres_valides for ligne in carriere.lignes if ligne.annee in (2018, 2020)] == [4, 2]
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == "carpimko_complementaire")
+    assert _coefficient(pension.detail) == pytest.approx(1.0 + 17 * 0.0125)
+
+
 #: Ce que le modèle ne porte pas d'une version lue de la CARPIMKO, et que sa
 #: fiche déclare : les statuts du 31 juillet 2015 entrent en vigueur le
 #: 3 octobre 2015, la table `carpimko_2016` le 1er janvier 2016

@@ -345,7 +345,7 @@ code:
     coefficientSurcoteRegimesSpeciaux,
     SURCOTE_REGIMES_SPECIAUX_DEPUIS, SURCOTE_AU_TAUX_DE_2009_DEPUIS,
     BAREMES_REGIMES_SPECIAUX, trimestresCotisesAuMois ; moteur/js/droit/compter.js :
-    trimestresDeLaLigneEntre ;
+    trimestresDesLignesEntre ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun ;
     moteur/js/droit/ieg.js : ageDeLaSurcote ; moteur/js/regimes.js :
     AgesSurcoteRegimesSpeciaux, AgesSurcoteRegimes

@@ -15,18 +15,20 @@
 # les seuls parents — d'où son nom. Trois conditions cumulatives :
 #
 #   * un âge légal d'au moins 63 ans — c'est la colonne `age_ouverture` ;
-#   * justifier de la durée d'assurance requise pour le taux plein un an
-#     AVANT l'âge légal ;
+#   * avoir cotisé, dans l'année qui précède l'âge légal, des trimestres qui
+#     DÉPASSENT la durée d'assurance requise pour le taux plein ;
 #   * détenir au moins UN trimestre de majoration de durée d'assurance au titre
 #     des enfants — maternité, adoption, éducation, enfant handicapé, ou congé
 #     parental.
 #
 # Elle majore alors la pension de 1,25 % par trimestre acquis dans l'année qui
-# précède l'âge légal — « accomplie l'année précédant l'âge mentionné à
-# l'article L. 161-17-2, lorsque celui-ci est égal ou supérieur à
-# soixante-trois ans » (version de 2023) ; l'âge de la surcote « est abaissé
-# d'un an » (version du 28 février 2025, LEGIARTI000051289776) —, dans la
-# limite de quatre trimestres, soit 5 %. Jusqu'au 23 septembre 2026, le modèle
+# précède l'âge légal, dans la limite de quatre trimestres, soit 5 %. Au régime
+# général et à celui des salariés agricoles, l'âge de la surcote ordinaire « est
+# abaissé d'un an » (L. 351-1-2-1, rédaction du 28 février 2025,
+# LEGIARTI000051289776) ; ailleurs compte la durée « accomplie l'année précédant
+# l'âge mentionné à l'article L. 161-17-2, lorsque celui-ci est égal ou
+# supérieur à soixante-trois ans » (L. 14, IV, du code des pensions ; L. 643-3
+# et L. 653-2 du code de la sécurité sociale). Jusqu'au 23 septembre 2026, le modèle
 # faisait courir la fenêtre de 63 ans à l'âge légal : exact pour un âge légal
 # de 64 ans, faux depuis que la suspension de 2026 le fixe entre 62 ans et
 # 9 mois et 63 ans et 9 mois pour les générations 1964 à 1968. Père comme mère
@@ -39,17 +41,15 @@
 # pensions prenant effet à compter du 1er septembre 2023 : le modèle ne
 # connaissant que l'année, la ligne s'ouvre en 2023.
 #
-# CE QUE LE MODÈLE APPROCHE. Il compte, dans l'année qui précède l'âge
-# légal, datée au mois, les trimestres COTISÉS accomplis « au delà de la
-# limite » de durée : tous si la durée requise est atteinte à l'ouverture de
-# la fenêtre, trimestres pour enfants compris, ceux d'après la limite si elle
-# l'est en cours de fenêtre. Le modèle ne date pas les trimestres au jour : il
-# répartit ceux d'une année sur ses mois, et arrondit au trimestre inférieur.
+# CE QUE LE MODÈLE COMPTE : la fiche `surcote_parentale` le dit, et ce qui
+# reste à relire.
 #
 # Quels régimes la servent : leur fiche le dit, par l'avantage
-# `surcote_parentale`. La loi vise les régimes de base — régime général,
-# régimes alignés, fonction publique. Les régimes spéciaux ne la portent pas
-# ici, faute d'un texte qui la leur transpose article par article.
+# `surcote_parentale` — régime général, salariés agricoles, fonction publique,
+# ouvriers de l'État, libéraux, avocats, personnel de la caisse des mines. Les
+# textes de sept autres la prévoient, et le modèle ne l'y sert pas encore : la
+# SNCF, la RATP, les clercs de notaire, la Banque de France, les industries
+# électriques et gazières, les cultes, les exploitants agricoles.
 #
 # `fin` vaut 2100 pour une règle toujours en vigueur, comme partout ailleurs
 # dans data/.

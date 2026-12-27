@@ -556,8 +556,9 @@ approximations:
     pouvoir liquider la retraite de base à taux plein » (article 12 quater, 1°, de 2015 ;
     article 4 du règlement), est nul dès la durée atteinte, quand le taux plein avant
     l'âge de la table (article 11, 2°, a ; article 3, 2) du règlement) demande les
-    conditions de la base. Le modèle la fait courir de l'âge où la durée est atteinte,
-    cherché depuis l'âge minimal de la caisse (`age_ouverture_commun`).
+    conditions de la base. Le modèle la fait courir du mois où la durée requise est
+    atteinte (`moisDeLaDureeRequise`), au plus tôt l'âge minimal de la caisse
+    (`age_ouverture_commun`).
     Pour les générations 1955 et antérieures de 2015 à 2024, le texte tranche, et le
     modèle le suit depuis le 14 novembre 2026 (action 130, décision du propriétaire du
     13, ligne 19 de la file) : le taux plein avant l'âge de la table y suppose de
@@ -909,8 +910,8 @@ code:
     minimal de 60 ans, du même pas jusqu'à 61 ans et 8 mois pour 1960, l'âge légal de la
     génération ensuite. `age_taux_plein` en tire l'âge qui annule la décote, 1,25 % par
     trimestre, sur le moindre des trimestres manquants à la durée requise et de ceux qui
-    séparent de cet âge (`decote_opposable`) ; la surcote se compte de cet âge, ou de
-    celui où la durée est atteinte, cherché depuis l'âge minimal (`surcote_points`,
+    séparent de cet âge (`decote_opposable`) ; la surcote se compte de cet âge, ou du
+    mois où la durée est atteinte, au plus tôt l'âge minimal (`surcote_points`,
     `age_de_la_duree_atteinte`, `age_ouverture_commun`), sans remonter avant l'âge légal
     de la base pour les générations 1955 et antérieures, de 2015 à 2023
     (`surcote_age_legal_de_la_base_jusqu_a_la_generation`). Du 5 juin 1987 à 2015, les
@@ -929,7 +930,8 @@ code:
   javascript: >-
     moteur/js/regimes.js : AgesRegimes, AgesRegimes.ages ; moteur/js/droit/ouvrir.js :
     ouvrir, ageTauxPlein, ageOuvertureCommun ; moteur/js/droit/liquider.js :
-    decoteOpposable, trimestresDeDecote, surcotePoints, ageDeLaDureeAtteinte ;
+    decoteOpposable, trimestresDeDecote, surcotePoints, ageDeLaDureeAtteinte,
+    moisDeLaDureeRequise ;
     moteur/js/droit/departs.js : auTrimestreCivil, departsEtDemandes
   parametres: >-
     contenu.parametres de chaque version : age_table, decote_par_trimestre,

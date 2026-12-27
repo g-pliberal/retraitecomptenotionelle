@@ -101,6 +101,30 @@ def test_les_trimestres_comptes_sont_ceux_en_sus_de_la_duree(simulateur):
     assert _majoration(simulateur, 1947, 63, debut=25) == pytest.approx(2 * 0.0125)
 
 
+@pytest.mark.parametrize("naissance, entree, depart, majoration", [
+    # Né en janvier 1948, 153 trimestres requis. En décembre 2008, 155 et un tiers en font 156 : trois en sus,
+    # les onze mois faits depuis ses soixante ans en donnant trois entiers.
+    (1948, (1970, 2), (2008, 12), 3 * 0.0075),
+    # Né en janvier 1950, 157 requis. En janvier 2012, 159 et deux tiers : deux « trimestres entiers cotisés »
+    # en sus, comme l'article 33 l'écrit depuis 2009 — PRÉSOMPTION que la fiche déclare, 160 en donnant trois.
+    (1950, (1972, 2), (2012, 1), 2 * 0.0125),
+])
+def test_la_duree_arrondie_a_l_entier_superieur_donne_ses_trimestres_en_sus_avant_2009(
+        simulateur, naissance, entree, depart, majoration):
+    """« Le nombre de trimestres correspondant est arrondi à l'entier supérieur », dit de la durée d'assurance
+    l'article 15 du règlement jusqu'au 8 mai 2012 (LEGIARTI000006778516, LEGIARTI000020085558), et l'article 33
+    paie les trimestres en sus des requis."""
+    def age(date) -> float:
+        return date[0] - naissance + (date[1] - 1) / 12
+
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe="H", macro=simulateur.macro,
+        age_liquidation=age(depart), metiers=[Metier(affiliation="agent_banque_de_france", age_debut=age(entree))])
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == depart
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.taux_liquidation == pytest.approx(0.75 * (1 + majoration))
+
+
 def test_un_second_metier_ne_compte_pas_deux_fois(simulateur):
     """Né en janvier 1950, pension de février 2012 : huit trimestres depuis ses soixante ans, qu'il
     tienne ou non un commerce en même temps. Le modèle comptait deux fois les mêmes mois : seize."""
@@ -113,6 +137,61 @@ def test_un_second_metier_ne_compte_pas_deux_fois(simulateur):
                    if p.regime == "banque_de_france")
     taux = re.search(r"× taux ([0-9]+[.,][0-9]+) ?%", pension.detail).group(1)
     assert float(taux.replace(",", ".")) == pytest.approx(75.0 * (1 + 8 * 0.0125), abs=5e-4)
+
+
+#: Une fin de carrière sans cotiser : l'année de naissance, l'année de l'entrée, les années de chômage
+#: non indemnisé, un commerce tenu en même temps depuis 2005 ou non, la date d'effet, puis les
+#: trimestres à 0,75 % et à 1,25 %. La durée requise est de 157 trimestres pour l'agent né en 1950, de
+#: 150 pour celui de 1947 (article 69).
+CAS_DU_CHOMAGE = {
+    # 164 trimestres, sept en sus : les quatre de 2012 ne sont pas cotisés, restent trois de 2011.
+    "en_2012": (1950, 1972, (2012,), False, (2013, 1), 0, 3),
+    # Les sept derniers sont tous de chômage, 2010 est du nombre des 157.
+    "en_2011_et_2012": (1950, 1972, (2011, 2012), False, (2013, 1), 0, 0),
+    # Son commerce cotise en 2012 : « les trimestres entiers cotisés », quel que soit le régime.
+    "et_commerce": (1950, 1972, (2012,), True, (2013, 1), 0, 7),
+    # Cent soixante trimestres au 31 décembre 2011, trois en sus, puis deux mois de chômage.
+    "deux_mois": (1950, 1972, (2012,), False, (2012, 3), 0, 3),
+    # 156 trimestres, six en sus : quatre de chômage en 2009, deux de 2008, au taux de leur date.
+    "en_2009": (1947, 1971, (2009,), False, (2010, 1), 2, 0),
+}
+
+
+@pytest.mark.parametrize("cle", CAS_DU_CHOMAGE)
+def test_les_trimestres_de_chomage_en_sus_ne_surcotent_pas(simulateur, cle):
+    """Les trimestres comptés sont ceux « effectués après le 1er avril 2007, au-delà de l'âge […] et en
+    sus du nombre de trimestres nécessaires », et « Sont pris en compte pour ce calcul les trimestres
+    entiers cotisés » (article 33, LEGIARTI000020085558) : le chômage d'après la durée requise y tient
+    sa place, et des trimestres cotisés avant elle ne le remplacent pas."""
+    naissance, entree, chomage, commerce, effet, a_0_75, a_1_25 = CAS_DU_CHOMAGE[cle]
+    metiers = [Metier(affiliation="agent_banque_de_france", age_debut=float(entree - naissance))]
+    if commerce:
+        metiers.append(Metier(affiliation="commercant", age_debut=55.0, cumul=True))
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe="H",
+        age_liquidation=effet[0] - naissance + (effet[1] - 1) / 12, macro=simulateur.macro,
+        metiers=metiers, interruptions={an: "chomage_non_indemnise" for an in chomage})
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "banque_de_france")
+    taux = re.search(r"× taux ([0-9]+[.,][0-9]+) ?%", pension.detail).group(1)
+    assert float(taux.replace(",", ".")) == pytest.approx(
+        75.0 * (1 + a_0_75 * 0.0075 + a_1_25 * 0.0125), abs=5e-4 + 1e-9)
+
+
+def test_le_second_metier_cotise_encore_quand_l_indemnisation_du_chomage_s_arrete(simulateur):
+    """Né en mars 1950, entré en janvier 1970, commerçant aussi depuis 2005, l'agent est au chômage en
+    2010 : son indemnisation s'arrête en juillet, à la durée du taux plein, et son commerce cotise toute
+    l'année. De ses soixante ans, en mars 2010, à janvier 2012, vingt-deux mois : sept trimestres."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1950, mois_naissance=3, jour_naissance=1, sexe="H",
+        age_liquidation=62 - 2 / 12, macro=simulateur.macro,
+        interruptions={2010: "chomage_indemnise"},
+        metiers=[Metier(affiliation="agent_banque_de_france", age_debut=20 - 2 / 12),
+                 Metier(affiliation="commercant", age_debut=55 - 2 / 12, cumul=True)])
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "banque_de_france")
+    taux = re.search(r"× taux ([0-9]+[.,][0-9]+) ?%", pension.detail).group(1)
+    assert float(taux.replace(",", ".")) == pytest.approx(75.0 * (1 + 7 * 0.0125), abs=5e-4 + 1e-9)
 
 
 def test_vingt_trimestres_au_plus_avant_2016(simulateur):
@@ -138,6 +217,7 @@ def test_la_fiche_porte_les_taux_les_dates_et_la_limite_du_texte():
         "taux": [{"depuis": "2007-04-01", "taux": 0.0075},
                  {"depuis": "2009-01-01", "taux": 0.0125}],
         "trimestres_maximum": 20,
+        "trimestres_entiers_depuis": "2009-01-01",
     }
     de_2016 = _version(fiche, "sans_limite_de_trimestres")
     assert [str(borne) for borne in de_2016["bornes"]["liquidation.date_effet"]] == [

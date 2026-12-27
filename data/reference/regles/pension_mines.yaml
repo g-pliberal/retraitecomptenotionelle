@@ -23,6 +23,10 @@ effet: >-
   de service au 1er décembre 1946 valaient 45 302 F dans le modèle, 28 800 F au
   décret. Depuis le 26 décembre 2026, les années de maladie, de chômage ou de service
   national comptent avec celles de travail (fiche `periodes_assimilees_mines`).
+  Jusqu'à cette date, l'année des cinquante-cinq ans perdait une part de ses trimestres selon le
+  mois du départ : né en juin 1953, à la mine depuis mars 1970 et parti en décembre 2008, le mineur
+  a 152,67 trimestres d'avant cet âge, et non 152,36, 14 747,20 € par an au lieu de 14 717,92 €
+  (`test_les_trimestres_du_mineur_avant_cinquante_cinq_ans_ne_dependent_pas_de_son_depart`).
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
@@ -100,7 +104,7 @@ code:
     (`points_par_trimestre_valide`, `compteAuxMines`), et borne leur total à
     `trimestres_maximum`, cent vingt, sauf ceux accomplis avant
     `trimestres_maximum_leve_avant_age`, cinquante-cinq ans, comptés jusqu'au mois de
-    l'anniversaire.
+    l'anniversaire (`trimestresSousLeMaximum`).
     `liquider_chaque_regime` les multiplie par le coefficient de majoration et la
     valeur du trimestre de la date d'effet (`bareme_trimestre`), que
     `BaremesTrimestre.valeurs` lit au mois dans `bareme_trimestre_mines.csv`, et
@@ -112,7 +116,8 @@ code:
     `age_ouverture_services`, `services_ouverture_annees`) : l'âge du fond, prêté à
     tout mineur de trente années, sans la bonification de l'article 138.
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
+    moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/compter.js :
+    trimestresSousLeMaximum, trimestresDesLignesEntre ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime ; moteur/js/regimes.js : BaremesTrimestre,
     BaremesTrimestre.valeurs ; moteur/js/droit/ouvrir.js : ouvertureParServices
   parametres: >-
