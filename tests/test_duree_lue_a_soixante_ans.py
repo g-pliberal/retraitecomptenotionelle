@@ -84,7 +84,7 @@ def _escalier(table: dict, cle):
 
 
 def _generation(naissance: DateMois) -> float:
-    return naissance.annee + (naissance.mois - 1) / 12
+    return round(naissance.annee + (naissance.mois - 1) / 12, 3)
 
 
 def _soixante_ans(naissance: DateMois) -> DateMois:
@@ -190,16 +190,19 @@ def test_generation_par_generation_le_moteur_rend_la_duree_du_texte(simulateur, 
 
 
 def test_les_tables_lues_a_soixante_ans_sont_le_calendrier_a_soixante_ans(simulateur):
-    """Les tables que les fiches de la CRPCEN et de la Comédie-Française
-    nomment pour les pensions de 2017 et après portent, génération par
+    """Les tables que les fiches de la CRPCEN, de la Comédie-Française et des
+    IEG nomment pour les pensions de 2017 et après portent, génération par
     génération, la marche du calendrier de 2008 que cette génération atteint à
     soixante ans ; elles ne répondent qu'aux conditions réunies depuis le
     1er janvier 2017 et se lisent, avant soixante ans, à la génération qui les
-    atteint."""
+    atteint. Celle des IEG remonte à juillet 1950, comme la CNIEG l'écrit
+    (circulaire n° 2024/15, § 3.1)."""
     tables = simulateur.scenario_actuel.durees_requises_regimes
     calendriers = simulateur.scenario_actuel.calendriers_duree_requise
-    for nom in ("crpcen_calendrier_a_60", "comedie_francaise_calendrier_a_60"):
-        for rang in range(DateMois(1956, 7).rang, DateMois(1959, 6).rang + 1):
+    for nom, premier in (("crpcen_calendrier_a_60", 1956),
+                         ("comedie_francaise_calendrier_a_60", 1956),
+                         ("ieg_calendrier_a_60", 1950)):
+        for rang in range(DateMois(premier, 7).rang, DateMois(1959, 6).rang + 1):
             naissance = DateMois.depuis_rang(rang)
             soixante = _soixante_ans(naissance)
             ligne = tables.ligne(nom, _generation(naissance), DateMois(2030, 1).rang)

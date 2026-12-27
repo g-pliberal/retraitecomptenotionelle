@@ -64,12 +64,19 @@
 #       1960, 168 pour 1961-1963, 169 pour 1964-1966, 170 pour 1967-1969. C'est
 #       elle, et non la table actuelle du I (169 pour 1963), qui vaut.
 #
-# LA FICHE DES IEG LIT `ieg_actif_17`, et elle seule. Son âge d'ouverture de
-# 2025 et après est l'âge légal abaissé de cinq ans : c'est celui des dix-sept
-# ans de services actifs, et la table va avec. Les quatre autres sont
-# transcrites pour qu'une carrière qui en déclarerait moins les trouve ; le
-# modèle ne sait pas encore la compter. La table des agents SÉDENTAIRES, le I
-# du même article, n'est pas transcrite : aucune fiche ne les modélise.
+#   `ieg_sedentaire` — le I du même article, même version, lu le 26 décembre
+#       2026 : 167 trimestres des nés du 1er juillet 1959 à 1960, 168 pour 1961
+#       et 1962, 169 pour 1963, 170 pour 1964 et 1965, 171 pour 1966 et 1967,
+#       172 à compter de 1968.
+#
+# CHAQUE AGENT DES IEG LIT LA TABLE DE SON ABAISSEMENT D'ÂGE, depuis le
+# 26 décembre 2026 : `ieg_actif_17` pour cinq ans, `ieg_actif_14` pour quatre,
+# jusqu'à `ieg_sedentaire` pour aucun. La fiche `duree_requise_ieg` le dit
+# (`table_par_anticipation`), et non les périodes de `regimes/ieg.yaml`. C'est
+# l'abaissement qui choisit, et non les années de services que le texte écrit :
+# Monsieur C, que huit ans de services actifs font partir deux ans plus tôt,
+# lit la table des huit ans (circulaire de la CNIEG n° 2024/15, exemple 3), et
+# le relèvement de 2017 à 2022 en demande de six à huit.
 #
 # LA COLONNE `retranche_decote` SERT À LA SNCF, ET À LA CRPN PLUS BAS. Le II de l'article 35
 # du décret n° 2008-639 ajoute : « Pour le calcul du nombre de trimestres
@@ -103,6 +110,13 @@
 #       1970-1972, 172 à compter de 1973.
 #   `ieg_2014` — annexe 3 du statut des IEG, article 45, I, version du
 #       3 décembre 2020 (LEGIARTI000042597001) : les mêmes marches que la RATP.
+#   `ieg_calendrier_a_60` — le calendrier de 2008 au mois des soixante ans,
+#       pour les pensions prenant effet à compter du 1er janvier 2017 (article
+#       9-1, plus bas), de 155 trimestres pour qui les a au second semestre de
+#       2010 à 166 depuis juillet 2018. L'agent de services sédentaires, qui
+#       ouvre son droit après soixante ans, la lit : 164 trimestres à Monsieur A,
+#       né en mai 1957, dont le droit s'ouvre en septembre 2017 (circulaire de
+#       la CNIEG n° 2024-04, § 3), et non les 165 du calendrier à cette date.
 # Avant le 1er juillet 2019, et pour qui a réuni les conditions plus tôt, c'est
 # le calendrier de la réforme de 2008 qui répond
 # (`legislation/duree_requise_calendriers.csv`). Les tables `ieg_actif_*` ne
@@ -173,7 +187,7 @@
 # réunit les conditions avant soixante ans, à la génération qui les atteint
 # au mois où il les réunit ; la CNIEG l'écrit en regard de sa table, « De
 # juillet 1959 à décembre 1960 », 167 trimestres, « Du 01/07/2019 au
-# 31/12/2020 » (circulaire n° 2024/15). Les agents actifs, qui ouvrent tous
+# 31/12/2020 » (circulaire n° 2024/15). Les agents actifs, qui ouvrent
 # leur droit avant soixante ans, lisaient la table à leur propre génération :
 # 169 trimestres au lieu de 167 pour un agent né en décembre 1964 dont le
 # droit s'ouvre en décembre 2020. Avant le 1er juillet 2019, le calendrier lu
@@ -367,6 +381,12 @@ ieg_actif_14,2025-01,1972,172,0,haute,,
 ieg_actif_17,2025-01,1968,170,0,haute,,
 ieg_actif_17,2025-01,1971,171,0,haute,,
 ieg_actif_17,2025-01,1973,172,0,haute,,
+ieg_sedentaire,2025-01,1959.5,167,0,haute,,
+ieg_sedentaire,2025-01,1961,168,0,haute,,
+ieg_sedentaire,2025-01,1963,169,0,haute,,
+ieg_sedentaire,2025-01,1964,170,0,haute,,
+ieg_sedentaire,2025-01,1966,171,0,haute,,
+ieg_sedentaire,2025-01,1968,172,0,haute,,
 sncf_2014,2019-07,1964.5,167,0,haute,55,
 sncf_2014,2019-07,1966,168,0,haute,55,
 sncf_2014,2019-07,1969,169,0,haute,55,
@@ -385,6 +405,18 @@ ieg_2014,2019-07,1964,169,0,haute,60,
 ieg_2014,2019-07,1967,170,0,haute,60,
 ieg_2014,2019-07,1970,171,0,haute,60,
 ieg_2014,2019-07,1973,172,0,haute,60,
+ieg_calendrier_a_60,2017-01,1950.5,155,0,haute,60,
+ieg_calendrier_a_60,2017-01,1951,156,0,haute,60,
+ieg_calendrier_a_60,2017-01,1951.5,157,0,haute,60,
+ieg_calendrier_a_60,2017-01,1952,158,0,haute,60,
+ieg_calendrier_a_60,2017-01,1952.5,159,0,haute,60,
+ieg_calendrier_a_60,2017-01,1952.917,160,0,haute,60,
+ieg_calendrier_a_60,2017-01,1953.5,161,0,haute,60,
+ieg_calendrier_a_60,2017-01,1954.5,162,0,haute,60,
+ieg_calendrier_a_60,2017-01,1955.5,163,0,haute,60,
+ieg_calendrier_a_60,2017-01,1956.5,164,0,haute,60,
+ieg_calendrier_a_60,2017-01,1957.5,165,0,haute,60,
+ieg_calendrier_a_60,2017-01,1958.5,166,0,haute,60,
 crpcen_2023,2025-01,1959.5,167,0,haute,,
 crpcen_2023,2025-01,1961,168,0,haute,,
 crpcen_2023,2025-01,1963,169,0,haute,,

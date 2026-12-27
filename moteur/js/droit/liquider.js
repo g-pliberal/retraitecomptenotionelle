@@ -37,6 +37,7 @@ import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as cultes from "./cultes.js";
 import { refusFauteDeServices } from "./anciennete.js";
 import { familleDuRegime } from "./etranger.js";
+import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
 import * as primes from "./primes.js";
@@ -1257,13 +1258,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           || regimesDuHandicap.has(code)
           || carriere.au_deces
           || (invalidite.sansDecoteDuFonctionnaire(moteur, code, carriere)
-            && ouvrir.droitMilitaire(moteur, periode, carriere) === null)) {
+            && ouvrir.droitMilitaire(moteur, periode, carriere) === null)
+          || ieg.sansDecote(moteur, code, carriere)) {
         // Le taux de soixante-cinq ans des femmes d'avant 1983 ; le taux plein
         // de l'inapte, quelle que soit sa durée (L. 351-8, 2°), et celui des
         // catégories des 3° à 5° (`categories.js`) ; la pension du
         // fonctionnaire mis à la retraite pour invalidité, sans décote (L. 14, I) ;
         // le départ anticipé des assurés handicapés, au taux plein ; le
         // fonctionnaire handicapé, sans coefficient de minoration (L. 14, I) ;
+        // l'agent des IEG, invalide ou handicapé (annexe 3, article 10, I) ;
         // la pension que l'assuré eût obtenue à son décès, au taux de
         // l'inaptitude (R. 353-6) et sans coefficient de minoration (L. 14, I).
         trimestresDecote = 0.0;

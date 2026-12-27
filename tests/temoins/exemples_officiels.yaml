@@ -1591,17 +1591,55 @@ exemples:
     attendu: {trimestres_requis: 170, liquidation_ouverte: true}
 
   # ---- CNIEG (industries électriques et gazières) ------------------------
-  # La page « Décote » de la CNIEG, lue le 27 septembre 2026. Son second
-  # exemple, Monsieur E, est sédentaire, quand le modèle prête à tout agent
-  # l'âge de l'agent actif : il n'est pas rejoué. De la circulaire n° 2024/15, seul
-  # l'exemple 1 l'est. La durée qu'il oppose, 167 trimestres — celle des
-  # agents qui ont soixante ans l'année où le droit s'ouvre, article 9-1 de
-  # l'annexe 3 —, le modèle la lisait jusqu'au 27 septembre 2026 dans la table
-  # par génération : 169. Et il se contredit sur la décote, huit trimestres au
-  # § 5, que le § 6 reprend à quatre : le témoin retient le § 5, qui les
-  # compte. Ses autres agents ouvrent leur droit à soixante ou soixante-deux
-  # ans (exemple 2, § 4), sont sédentaires (§ 7), n'anticipent que de deux ans
-  # (exemple 3) ou partent à une date qu'elle ne donne pas (§ 2).
+  # L'âge, la page « Service actif » : ses trois agents, dont la page ne dit pas
+  # la durée d'assurance. Le modèle présume les années de services actifs les
+  # premières de la carrière, quand Monsieur B et Madame C ont les leurs après :
+  # c'est la même anticipation, et le même mois.
+  - id: cnieg_service_actif_monsieur_b
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Âge légal, « Service actif », exemple de Monsieur B", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Monsieur B est né le 28/02/1966 et a été embauché dans les IEG le
+      20/05/2001. Il est en services actifs à 100 % depuis le 01/01/2004. » Ses
+      quinze ans de services finissent en 2016, ses quinze ans de services actifs
+      le 31 décembre 2018, « donc il sera exigé de lui qu'il réalise 15 ans et 8
+      mois de services actifs, qui seront atteints le 31/08/2019 ». « Son âge légal
+      de départ à la retraite au titre des services actifs est fixé à 56 ans et 8
+      mois, soit à la date du 28/10/2022 ».
+    carriere: {naissance: "1966-02-28", sexe: H, affiliation: agent_ieg, liquidation: "2022-11", debut: "2001-05", services_actifs_ieg: 18.8}
+    attendu: {date_age_legal: "2022-10"}
+  - id: cnieg_service_actif_monsieur_x
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Âge légal, « Service actif », exemple 1, Monsieur X", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Monsieur X, né le 25/05/1956, a été embauché le 01/02/1978. […] Il a validé
+      au cours de sa carrière : 1 an de services militaires et 9 ans et 3 mois de
+      services civils actifs, soit un total de 10 ans et 3 mois, qu'il a réalisé
+      avant 2016. Il peut prétendre à un abaissement de son âge légal de la retraite
+      (anticipation) de 3 ans. Il peut donc bénéficier de sa retraite à partir de
+      l'âge de 57 ans, soit le 25/05/2013, et sa retraite peut être liquidée à
+      partir du 01/06/2013. » Le témoin l'appelle en 1979 : la page ne dit pas quand
+      il a servi.
+    carriere: {naissance: "1956-05-25", sexe: H, affiliation: agent_ieg, liquidation: "2013-06", debut: "1978-02", interruptions: {1979: service_militaire}, services_actifs_ieg: 9.25}
+    attendu: {date_age_legal: "2013-05"}
+  - id: cnieg_service_actif_madame_c
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Âge légal, « Service actif », exemple 2, Madame C", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Madame C est née le 10/02/1962, elle est rentrée dans les IEG le 01/02/1991
+      et elle a effectué des services actifs du 01/02/2015 au 31/07/2019 au taux de
+      100 %, soit un total de 4 ans et 6 mois. […] Cela lui permet d'obtenir une
+      année d'abaissement de son âge de la retraite (anticipation). […] étant née en
+      1962, son âge de la retraite a été relevé à 60 ans et 8 mois, soit le
+      10/10/2022. […] sa retraite pourra donc être liquidée au plus tôt à effet du
+      01/11/2022. »
+    carriere: {naissance: "1962-02-10", sexe: F, affiliation: agent_ieg, liquidation: "2022-11", debut: "1991-02", services_actifs_ieg: 4.5}
+    attendu: {date_age_legal: "2022-10"}
+  # La décote. De la circulaire n° 2024/15, les trois exemples du § 5. La durée
+  # qu'elle oppose à Monsieur A, 167 trimestres — celle des agents qui ont soixante
+  # ans l'année où le droit s'ouvre, article 9-1 de l'annexe 3 —, le modèle la
+  # lisait jusqu'au 27 septembre 2026 dans la table par génération : 169. Et elle se
+  # contredit sur sa décote, huit trimestres au § 5, que le § 6 reprend à quatre :
+  # le témoin retient le § 5, qui les compte. Madame X (§ 7), mère de trois enfants,
+  # part par une anticipation que le modèle ne sert pas aux IEG ; le § 2 et le § 4
+  # ne donnent pas la date du départ, ou comptent la durée au jour.
   - id: cnieg_decote_madame_d
     source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Décote », exemple de Madame D", verifie_le: "2026-09-27"}
     enonce: >-
@@ -1616,6 +1654,18 @@ exemples:
       actifs, et leur sixième, ses 147 trimestres.
     carriere: {naissance: "1962-09-14", sexe: F, affiliation: agent_ieg, liquidation: "2019-02", debut: "1987-08", services_actifs_ieg: 31.5}
     attendu: {trimestres_valides: 147, trimestres_requis: 165, date_age_legal: "2018-01", taux_liquidation: 0.6825}
+  - id: cnieg_decote_monsieur_e
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Décote », exemple de Monsieur E", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Monsieur E, né le 5 février 1961 effectue toute sa carrière en services
+      sédentaires. Sa date d'ouverture de droit à retraite est fixée à 61 ans et 8
+      mois, soit le 5 octobre 2022. Il liquide sa pension le 1er novembre 2022 » avec
+      154 trimestres pour 168 requis ; âge d'annulation « 61 ans et 8 mois + 18
+      trimestres : 66 ans et 2 mois » : 18 trimestres par l'âge, 14 par la durée ;
+      « 1,25% x 14 trimestres = 17,50% ». Taux : 75 % × (1 − 17,50 %). Le témoin le fait
+      entrer en mai 1984 : ses 154 trimestres.
+    carriere: {naissance: "1961-02-05", sexe: H, affiliation: agent_ieg, liquidation: "2022-11", debut: "1984-05", services_actifs_ieg: 0}
+    attendu: {trimestres_valides: 154, trimestres_requis: 168, date_age_legal: "2022-10", taux_liquidation: 0.61875}
   - id: cnieg_2024_15_monsieur_a
     source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/15 du 30 octobre 2024, « La décote », § 5, exemple 1, et § 6", verifie_le: "2026-09-27"}
     enonce: >-
@@ -1634,10 +1684,38 @@ exemples:
       159 trimestres au jour.
     carriere: {naissance: "1964-12-01", sexe: H, affiliation: agent_ieg, liquidation: "2021-12", debut: "1984-09", services_actifs_ieg: 15}
     attendu: {trimestres_valides: 159, trimestres_requis: 167, date_age_legal: "2020-12", taux_liquidation: 0.675}
-  # De la circulaire n° 2024-04, « La surcote », seul Monsieur A se rejoue : comme
-  # Madame H et Madame B, il est sédentaire, et la caisse lui oppose une durée qui
-  # n'est pas celle de l'agent actif ; mais sa surcote ne tient qu'à l'âge, le même
-  # pour tous. Monsieur C n'a ni date ni carrière.
+  - id: cnieg_2024_15_madame_b
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/15 du 30 octobre 2024, « La décote », § 5, exemple 2", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Madame B, née le 17 avril 1962, ouvre droit à pension au plus tôt à 62 ans le
+      17 avril 2024. Elle liquide sa pension à effet du 1er mai 2024. » Dix-neuf
+      trimestres par l'âge (« 62 ans + 19 trimestres, soit 66 ans et 9 mois »),
+      dix-neuf par la durée, « 168-149 », que « la différence entre le nombre de
+      trimestres requis et 150, soit 168-150 = 18 » plafonne : « Résultat final = 18
+      trimestres de décote ». Taux : 75 % × (1 − 18 × 1,25 %). Le témoin la fait
+      entrer en février 1987 : ses 149 trimestres.
+    carriere: {naissance: "1962-04-17", sexe: F, affiliation: agent_ieg, liquidation: "2024-05", debut: "1987-02", services_actifs_ieg: 0}
+    attendu: {trimestres_valides: 149, trimestres_requis: 168, date_age_legal: "2024-04", taux_liquidation: 0.58125}
+  - id: cnieg_2024_15_monsieur_c
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024/15 du 30 octobre 2024, « La décote », § 5, exemple 3", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Monsieur C, né le 15 mars 1969, remplit les conditions pour une anticipation
+      de 2 ans au titre des services actifs. Il ouvre droit à pension au plus tôt à
+      61 ans et 3 mois le 15 juin 2030. […] Il liquide sa pension à effet du 1er
+      janvier 2031. » « Compte tenu des dispositions transitoires de la réforme
+      2023, son âge d'annulation de la décote est fixé à 65 ans » : treize trimestres
+      par l'âge ; « Compte tenu de son motif de départ et de sa génération, Monsieur
+      C a un nombre de trimestres requis de 171 », quatorze de plus que ses 157 :
+      « Résultat final = 13 trimestres de décote ». Taux : 75 % × (1 − 13 × 1,25 %).
+      Le témoin le fait entrer en février 1993 : 455 mois, et les seize que huit ans
+      actifs y ajoutent, ses 157 trimestres.
+    carriere: {naissance: "1969-03-15", sexe: H, affiliation: agent_ieg, liquidation: "2031-01", debut: "1993-02", services_actifs_ieg: 8}
+    attendu: {trimestres_valides: 157, trimestres_requis: 171, date_age_legal: "2030-06", taux_liquidation: 0.628125}
+  # La surcote. De la circulaire n° 2024-04, Madame H, mère de trois enfants, se voit
+  # opposer la durée d'une anticipation que le modèle ne sert pas aux IEG, et
+  # Monsieur C n'a ni date ni carrière. Le mois où s'ouvre le droit de Monsieur A, et
+  # de Madame F plus bas, ne se confronte pas : la carrière que le témoin leur
+  # prête, commencée à dix-huit et dix-neuf ans, ouvre un départ pour carrière longue.
   - id: cnieg_2024_04_surcote_monsieur_a
     source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024-04, « La surcote », § 3, exemple de Monsieur A", verifie_le: "2026-12-26"}
     enonce: >-
@@ -1650,10 +1728,33 @@ exemples:
       trimestres. » Taux : 75 % × (1 + 2 × 1,25 %). Le témoin le fait entrer en mai
       1975 : ses 166 trimestres au début de novembre 2016.
     carriere: {naissance: "1957-05-23", sexe: H, affiliation: agent_ieg, liquidation: "2018-06", debut: "1975-05", services_actifs_ieg: 0}
-    attendu: {taux_liquidation: 0.76875}
-  # Monsieur E, l'autre exemple de cette page, a « 152 trimestres mais qui ne peut
-  # être inférieure à 160 trimestres » : le seuil que le modèle suit. Né en 1949, il
-  # est de ceux que le modèle fait partir à cinquante-cinq ans, avant la surcote.
+    attendu: {trimestres_requis: 164, taux_liquidation: 0.76875}
+  - id: cnieg_2024_04_surcote_madame_b
+    source: {editeur: "CNIEG", reference: "circulaire CNIEG n° 2024-04, « La surcote », § 4, exemple de Madame B", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Madame B est née le 20/05/1960, elle travaille jusqu'au 30 novembre 2022,
+      bénéficie de son compte-épargne temps jusqu'au 31 janvier 2023 et liquide sa
+      pension au 01/02/2023. A l'âge de 61 ans et 4 mois (son âge légal de retraite
+      dans les IEG), le 20/09/2021, elle réunissait 165 trimestres de durée
+      d'assurance tous régimes (sur 167 trimestres requis). […] elle a acquis 5
+      trimestres et 41 jours, dont 3 trimestres et 41 jours de surcote, arrondis à 3
+      trimestres. » Taux : 75 % × (1 + 3 × 1,25 %). Le témoin la fait entrer en juillet
+      1980 : ses 165 trimestres en septembre 2021.
+    carriere: {naissance: "1960-05-20", sexe: F, affiliation: agent_ieg, liquidation: "2023-02", debut: "1980-07", services_actifs_ieg: 0}
+    attendu: {trimestres_requis: 167, date_age_legal: "2021-09", taux_liquidation: 0.778125}
+  - id: cnieg_surcote_monsieur_e
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Surcote », exemple 1, Monsieur E", verifie_le: "2026-12-26"}
+    enonce: >-
+      « Monsieur E est né le 31 janvier 1949. Son âge légal de départ à la retraite
+      est fixé à 60 ans (âge au-delà duquel il peut surcoter) le 31 janvier 2009. Sa
+      durée d'assurance requise est de 152 trimestres. Le 1er février 2009, il a
+      acquis 168 trimestres […] et liquide sa pension le 1er août 2009 » : « six mois
+      de plus » au-delà de la durée requise, « fixée à 152 trimestres mais qui ne
+      peut être inférieure à 160 trimestres », deux trimestres de surcote, 2,50 %. Le
+      témoin le fait entrer en février 1967 : ses 168 trimestres au 1er février 2009.
+      Taux : 75 % × (1 + 2 × 1,25 %).
+    carriere: {naissance: "1949-01-31", sexe: H, affiliation: agent_ieg, liquidation: "2009-08", debut: "1967-02", services_actifs_ieg: 0}
+    attendu: {trimestres_requis: 152, date_age_legal: "2009-01", taux_liquidation: 0.76875}
   - id: cnieg_surcote_madame_f
     source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Surcote », exemple 2, Madame F", verifie_le: "2026-12-26"}
     enonce: >-
@@ -1666,7 +1767,7 @@ exemples:
       3,75 %. Le témoin la fait entrer en avril 1978 : ses 168 trimestres au
       1er avril 2020. Taux : 75 % × (1 + 3 × 1,25 %).
     carriere: {naissance: "1959-03-31", sexe: F, affiliation: agent_ieg, liquidation: "2021-01", debut: "1978-04", services_actifs_ieg: 0}
-    attendu: {taux_liquidation: 0.778125}
+    attendu: {trimestres_requis: 166, taux_liquidation: 0.778125}
   # De la page « Durée d'assurance », le décompte des seuls services : le modèle ne
   # porte ni les années d'études rachetées ni la majoration pour enfant handicapé de
   # Monsieur B, et l'exemple tait les dates de ses deux ans au régime général.

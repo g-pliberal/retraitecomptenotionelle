@@ -41,7 +41,9 @@ pytestmark = pytest.mark.rapide
 CAS = {
     "sncf": ("agent_sncf", "sncf", 148, 170, 75.0),
     "ratp": ("agent_ratp", "ratp", 148, 170, 75.0),
-    "ieg": ("agent_ieg", "ieg", 148, 172, 75.0),
+    # L'agent de bureau des IEG n'a sa pension sans décote qu'à soixante-sept
+    # ans : les quatre trimestres qui manquent à 172 lui coûtent 5 %.
+    "ieg": ("agent_ieg", "ieg", 148, 172, 71.25),
     "banque_de_france": ("agent_banque_de_france", "banque_de_france", 148, 172, 71.25),
     "opera_de_paris": ("personnel_opera", "opera_de_paris", 148, 162, 80.625),
     "comedie_francaise": ("personnel_comedie_francaise", "comedie_francaise", 148, 172, 71.25),

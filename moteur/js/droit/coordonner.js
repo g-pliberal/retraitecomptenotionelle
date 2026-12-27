@@ -301,33 +301,43 @@ function servicesSansEmploi(carriere, { regimes, services, regimesDuStatut }) {
       || ![...regimes].some((code) => REGIMES_CODE_DES_PENSIONS.has(code))) {
     return 0.0;
   }
+  return periodesSansEmploi(carriere, services, (ligne) => ligne.type_periode !== "invalidite"
+    && ((ligne.type_periode === SERVICE_NATIONAL && ligne.annee <= services.at(-1).annee)
+      || regimesDuStatut(ligne.affiliation, ligne.annee).some((code) => regimes.has(code))))
+    .reduce((total, { part }) => total + part, 0.0);
+}
+
+/**
+ * Les périodes sans emploi que `compte(ligne)` range parmi ces services : leur `annee`, la
+ * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`. Le congé parental s'arrête à sa
+ * limite par enfant.
+ */
+export function periodesSansEmploi(carriere, services, compte) {
   const borne = borneCarriere(carriere);
   const parAnnee = new Map();
   for (const { annee, mois } of services) {
     parAnnee.set(annee, (parAnnee.get(annee) ?? 0.0) + mois / MOIS_PAR_AN);
   }
   const budget = new Map();
-  let total = 0.0;
+  const comptees = [];
   for (const ligne of carriere.lignes) {
     const { annee } = ligne;
     if (ligne.cotise || !ligne.services_fonction_publique || (borne !== null && annee > borne)
-        || ligne.type_periode === "invalidite"
-        || !((ligne.type_periode === SERVICE_NATIONAL && annee <= services.at(-1).annee)
-          || regimesDuStatut(ligne.affiliation, annee).some((code) => regimes.has(code)))) {
+        || !compte(ligne)) {
       continue;
     }
     const deja = parAnnee.get(annee) ?? 0.0;
-    let comptee = Math.min(ligne.partDeServices, Math.max(0.0, 1.0 - deja));
+    let part = Math.min(ligne.partDeServices, Math.max(0.0, 1.0 - deja));
     const plafond = ligne.services_plafond_trimestres_par_enfant;
     if (plafond > 0) {
       const restant = budget.get(plafond) ?? plafond * carriere.nombre_enfants / 4;
-      comptee = Math.min(comptee, restant);
-      budget.set(plafond, restant - comptee);
+      part = Math.min(part, restant);
+      budget.set(plafond, restant - part);
     }
-    parAnnee.set(annee, deja + comptee);
-    total += comptee;
+    parAnnee.set(annee, deja + part);
+    comptees.push({ annee, part, motif: ligne.type_periode });
   }
-  return total;
+  return comptees;
 }
 
 /**

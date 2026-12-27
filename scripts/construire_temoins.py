@@ -1219,13 +1219,35 @@ def _cas() -> list[dict]:
     # L'ÉLECTRICIEN QUI DIT SES SERVICES ACTIFS ET INSALUBRES (action 193 ; fiche
     # ``bonification_services_classes_ieg``) : né en 1960, entré en 1984, parti à
     # soixante ans, dix ans et demi actifs et six insalubres, trois ans et neuf
-    # mois de bonification ; et l'agent sédentaire de la même carrière.
+    # mois de bonification ; et l'agent sédentaire de la même carrière, que le
+    # droit ne laisse partir qu'à soixante et un ans et quatre mois.
     for services, annees in (("classes", ("10.5", "6")), ("sedentaires", ("0", ""))):
         cas.append((f"ieg_services_{services}", {
             "statut": "agent_ieg", "naissance": "1960-01-15", "debut": "1984-01",
             "liquidation": "2020-02", "services_actifs_ieg": annees[0],
             "services_insalubres_ieg": annees[1],
         }))
+    # SON ÂGE DE DÉPART SUIT SES SERVICES (action 193 ; fiche
+    # ``age_ouverture_ieg_actifs``), et chacun part au sien : l'agent de bureau,
+    # à soixante-deux ans et neuf mois s'il est né en 1965, à soixante ans avant
+    # juillet 2008 ; le né en 1970, à soixante ans et trois mois avec neuf années
+    # de services actifs, à cinquante-sept ans et neuf mois avec dix de services
+    # insalubres ; l'agent entré à quarante-cinq ans, avec ses dix-sept ans de
+    # services.
+    for nom, modifications in (
+            ("agent_de_bureau", {
+                "naissance": "1965", "liquidation": "62.75", "services_actifs_ieg": "0"}),
+            ("agent_de_bureau_avant_2008", {
+                "naissance": "1945", "liquidation": "60", "services_actifs_ieg": "0"}),
+            ("neuf_annees_actives", {
+                "naissance": "1970", "liquidation": "60.25", "services_actifs_ieg": "9"}),
+            ("dix_annees_insalubres", {
+                "naissance": "1970", "liquidation": "57.75", "services_actifs_ieg": "0",
+                "services_insalubres_ieg": "10"}),
+            ("entre_a_45_ans", {
+                "statut": "salarie_prive_non_cadre", "naissance": "1965", "liquidation": "62",
+                "metier2_debut": "45", "metier2_statut": "agent_ieg"})):
+        cas.append((f"ieg_age_{nom}", {"statut": "agent_ieg", "debut": "22", **modifications}))
     # LE MICRO-ENTREPRENEUR SAISI PAR SON CHIFFRE D'AFFAIRES (action 138,
     # étape 12) : abattu de 71, 50 ou 34 % selon l'activité (L. 613-7, II), en
     # euros, en net, où il passe tel quel, et en multiples ; la Cipav routée

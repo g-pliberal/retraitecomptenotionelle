@@ -2512,17 +2512,17 @@ function iegFormulaire(saisie, paquet) {
     "Électricien ou gazier, vos années de services actifs, à 100 %", actifs,
     `0 pour un emploi de bureau ; vide, le calcul en compte ${presumes} au plus`,
     "Votre employeur classe les emplois, chacun à un taux : deux ans dans un emploi actif "
-    + "à 50 % en font un. Votre caisse, la CNIEG, en fait le total. Embauché avant 2009, "
-    + "chaque année ajoute deux mois à votre durée. N'y mettez pas votre service militaire, "
-    + "que le calcul compte déjà. Votre réponse ne change encore ni l'âge du départ ni la "
-    + `durée demandée : le simulateur garde ceux de ${presumes} ans de services actifs, `
-    + "jusqu'à cinq ans plus tôt que pour un emploi de bureau (statut national, annexe 3, "
-    + "articles 2, 3 et 16).")}${annees(
+    + "à 50 % en font un. Votre caisse, la CNIEG, en fait le total. Trois à cinq ans avancent "
+    + `votre départ d'un an ; quinze à ${presumes}, de cinq ans : le compte monte de 2017 à `
+    + "2022. Le calcul prend ces années pour les premières de votre emploi. Embauché avant "
+    + "2009, chacune ajoute aussi deux mois à votre durée. N'y mettez pas votre service "
+    + "militaire, que le calcul compte déjà (statut national, annexe 3, articles 2, 3, 16 "
+    + "et 45).")}${annees(
     "services_insalubres_ieg",
     "Électricien ou gazier, vos années de services insalubres, à 100 %", insalubres,
     "vide, aucune",
-    "Embauché avant 2009, chacune ajoute quatre mois à votre durée. Ne les comptez pas "
-    + "aussi parmi vos services actifs.")}</div>`;
+    "Dix ans avancent votre départ de cinq ans. Embauché avant 2009, chacune ajoute quatre "
+    + "mois à votre durée. Ne les comptez pas aussi parmi vos services actifs.")}</div>`;
 }
 
 /**
@@ -5367,32 +5367,52 @@ function limitesDAgePassees(contexte, { carriere }) {
   return phrases.map((phrase) => `<p>${phrase}</p>\n`).join("");
 }
 
+/** Les dernières générations qu'un enfant, puis deux, font partir plus tôt (`parentDesIeg`). */
+const DERNIERES_GENERATIONS_DES_PARENTS_IEG = Object.freeze([1963, 1966]);
+
 /**
- * Ce que le calcul suppose des services actifs de l'agent des industries
- * électriques et gazières (action 193) : ceux qu'il lui prête quand il n'en dit
- * rien ; et, quand il en dit moins, l'âge du départ et la durée requise qui en
- * restent. Muet sans pension de ce régime.
+ * L'agent des industries électriques et gazières que ses enfants laissent partir plus tôt, ce que
+ * le calcul ne sert pas (statut national, annexe 3, article 45) : un ou deux, nés avant juillet
+ * 2008, jusqu'à la génération où l'avantage s'éteint (VI) ; trois, avec quinze ans de services
+ * avant 2017 (VII).
  */
-function servicesActifsDesIeg(contexte, saisie, comparaison) {
-  const { valeur: presumes } = contexte.paquet.presomptions.services_actifs_des_ieg;
-  const actifs = saisie.services_actifs_ieg;
-  const insalubres = saisie.services_insalubres_ieg ?? 0;
-  if ((actifs ?? 0) + insalubres >= presumes || !comparaison.actuel.pensions_par_regime.some(
+function parentDesIeg(carriere) {
+  const nesAvant = (jour) => carriere.naissancesDesEnfants
+    .filter(([, naissance]) => naissance < jour).length;
+  const enfants = Math.min(nesAvant("2008-07-01"), DERNIERES_GENERATIONS_DES_PARENTS_IEG.length);
+  return (enfants > 0
+      && Math.floor(carriere.generation) <= DERNIERES_GENERATIONS_DES_PARENTS_IEG[enfants - 1])
+    || (nesAvant("2017-01-01") >= 3 && carriere.lignes.filter(
+      ({ affiliation, annee }) => affiliation === STATUT_IEG && annee < 2017).length >= 15);
+}
+
+/**
+ * Ce que le calcul suppose de l'agent des industries électriques et gazières (action 193) : les
+ * services actifs qu'il lui prête quand il n'en dit rien, et le départ des parents, qu'il ne sert
+ * pas. Muet sans pension de ce régime.
+ */
+function hypothesesDesIeg(contexte, saisie, comparaison) {
+  if (!comparaison.actuel.pensions_par_regime.some(
     ({ regime, montant }) => regime === "ieg" && montant > 0)) {
     return "";
   }
-  if (actifs === null) {
-    return "<div class=\"note\"><strong>Électricité et gaz : le calcul vous prête des services "
-      + `actifs.</strong> Sans réponse, il en compte de quoi faire ${presumes} ans, ou tous vos `
-      + "services si vous en avez moins. Ils peuvent avancer votre départ, alléger votre "
-      + "décote et, si vous êtes embauché avant 2009, allonger votre durée de deux mois par "
-      + "an. Un emploi de bureau n'en compte pas : dites 0 au formulaire, votre pension peut "
-      + "être plus basse.</div>";
+  const { valeur: presumes } = contexte.paquet.presomptions.services_actifs_des_ieg;
+  const notes = [];
+  if (saisie.services_actifs_ieg === null && (saisie.services_insalubres_ieg ?? 0) < presumes) {
+    notes.push("le calcul vous prête des services actifs.</strong> Sans réponse, il en compte de "
+      + `quoi faire ${presumes} ans, ou tous vos services si vous en avez moins. Ils avancent `
+      + "votre départ, jusqu'à cinq ans, et, si vous êtes embauché avant 2009, allongent votre "
+      + "durée de deux mois par an. Un emploi de bureau n'en compte pas : dites 0 au "
+      + "formulaire, votre départ sera plus tardif et votre pension peut être plus basse.");
   }
-  return "<div class=\"note\"><strong>Électricité et gaz : votre pension peut être "
-    + `surestimée.</strong> L'âge du départ et la durée demandée restent ceux de ${presumes} `
-    + "ans de services actifs. Avec moins, votre caisse ouvre en général la pension plus tard, "
-    + "jusqu'à cinq ans pour un emploi de bureau, et peut demander plus de trimestres.</div>";
+  if (parentDesIeg(comparaison.carriere)) {
+    notes.push("parent, votre droit s'ouvre peut-être plus tôt.</strong> Le calcul ne connaît "
+      + "pas les départs anticipés des parents : un, deux ou trois enfants pour qui vous avez "
+      + "arrêté de travailler, et quinze ans de services, peuvent ouvrir votre pension avant "
+      + "l'âge retenu ici, et alléger votre décote. Votre caisse, la CNIEG, vous dira quand.");
+  }
+  return notes.map((note) => `<div class="note"><strong>Électricité et gaz : ${note}</div>`)
+    .join("");
 }
 
 /**
@@ -7092,7 +7112,7 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${fiabilite}
   ${capitalisation}
   ${minimum}
-  ${ouverture}${servicesActifsDesIeg(contexte, saisie, comparaison)}${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
+  ${ouverture}${hypothesesDesIeg(contexte, saisie, comparaison)}${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   ${report}
 </div>
 <div class="carte">

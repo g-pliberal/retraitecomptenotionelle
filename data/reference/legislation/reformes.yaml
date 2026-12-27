@@ -1282,15 +1282,16 @@ reformes:
         [comedie_francaise_2014, comedie_francaise_calendrier_a_60]`), non la
         table commune suspendue.
       ieg: >-
-        La durée requise des agents actifs est celle du I bis de l'article 45
+        La durée requise des agents est celle du I et du I bis de l'article 45
         de l'annexe 3, et non celle de L. 161-17-3 ; sa dernière
         version est du 6 août 2025 (LEGIARTI000052046924, index LEGI relu le
-        23 septembre 2026). La fiche lit donc la table du régime
-        (`duree_requise_table: ieg_actif_17`), non la table commune suspendue.
-        L'âge d'ouverture des actifs, lui, suit le calendrier du 2° du V de
-        l'article 45 jusqu'à la génération 1974, puis l'âge de L. 161-17-2
-        abaissé de cinq ans, soixante-quatre moins cinq pour les nés à compter
-        de 1975 avant comme après la suspension : relu le 23 septembre 2026.
+        26 décembre 2026). Chacun lit donc la table du régime, celle de ses
+        services actifs (fiche `duree_requise_ieg`), non la table commune
+        suspendue. L'âge d'ouverture, lui, suit le calendrier du V de l'article
+        45 jusqu'à la génération 1969 pour les services sédentaires, 1974 avec
+        dix-sept ans de services actifs, puis l'âge de L. 161-17-2, abaissé pour
+        ces derniers de cinq ans, soixante-quatre avant comme après la
+        suspension : relu le 26 décembre 2026.
       ratp: >-
         La loi ne réécrit que L. 161-17-2, L. 161-17-3 et le XXIV de la loi de
         2023 ; le décret n° 2008-637 garde ses propres tables — âges du II de

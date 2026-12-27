@@ -6,15 +6,19 @@ intitule: >-
   d'ouverture majoré de cinq ans, diminué de seize trimestres la première année, de deux
   de moins chaque 1er juillet jusqu'en 2013, d'un ensuite, de rien depuis le 1er juillet
   2024 ; à qui les réunit depuis le 1er janvier 2025, l'âge minimum majoré de trois ans,
-  et soixante-deux ans pour l'agent en services actifs né avant 1975 ; à qui a ouvert son
-  droit plus tôt, la CNIEG garde l'âge d'avant, quelle que soit la date d'effet.
+  et, tant que cet âge monte, soixante-deux ans avec cinq ans d'abaissement pour services
+  actifs, un an de plus par année d'abaissement en moins, soixante-sept ans sans services
+  actifs ; à qui a ouvert son droit plus tôt, la CNIEG garde l'âge d'avant, quelle que soit
+  la date d'effet.
 domaine: decote_surcote
 regimes: [ieg]
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
 lit:
-- l'âge d'ouverture du droit de l'agent (`age_ouverture_ieg_actifs`)
+- >-
+  l'âge d'ouverture du droit de l'agent, et les années dont ses services actifs, insalubres
+  et militaires l'abaissent (`age_ouverture_ieg_actifs`)
 - >-
   le mois où l'agent réunit les conditions d'ouverture du droit, qui donne la diminution
   de l'année et sépare les règles d'avant et d'après le 1er janvier 2025
@@ -59,6 +63,9 @@ versions:
       les rédactions suivantes gardent cette phrase mot pour mot, jusqu'à celle du 6 août
       2025
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, dans la circulaire de la CNIEG n° 2024/15, « La décote » : ses exemples
+    sont tous d'un droit ouvert depuis le 1er juillet 2010
 - id: age_minimum_majore_de_cinq_ans
   statut: lue
   textes:
@@ -110,7 +117,9 @@ versions:
       § 3) : la version les sert jusqu'au bout, comme la caisse
   exemples:
   - cnieg_decote_madame_d
+  - cnieg_decote_monsieur_e
   - cnieg_2024_15_monsieur_a
+  - cnieg_2024_15_madame_b
 - id: age_minimum_majore_de_trois_ans
   statut: lue
   textes:
@@ -135,7 +144,13 @@ versions:
   contenu:
     parametres:
       majoration_de_l_age_minimum: 3
-      age_des_actifs_nes_avant_1975: 62
+      ages_transitoires:
+        5: {nes_avant: 1975, age: 62}
+        4: {nes_avant: 1974, age: 63}
+        3: {nes_avant: 1973, age: 64}
+        2: {nes_avant: 1972, age: 65}
+        1: {nes_avant: 1971, age: 66}
+        0: {nes_avant: 1970, age: 67}
     droit: >-
       l'âge de référence est « l'âge minimum d'ouverture du droit à pension applicable à
       l'assuré majoré de trois ans ou, lorsque celui-ci relève du 7° de l'article 16, de
@@ -148,19 +163,19 @@ versions:
       (article 45, II)
     conditions: >-
       l'actif né à compter de 1975 ouvre son droit à cinquante-neuf ans, et sa décote
-      s'annule à soixante-deux ; la CNIEG écrit « Age minimum + 3 ans (sauf exceptions) »,
+      s'annule à soixante-deux ; de même avec moins de services actifs, à compter de 1974,
+      1973, 1972 et 1971, et l'agent sédentaire à soixante-sept ans à compter de 1970 ; la
+      CNIEG écrit « Age minimum + 3 ans (sauf exceptions) »,
       « de façon à maintenir un âge d'annulation de la décote au plus tard à 67 ans » ; la
       diminution d'avant 2025 n'a plus cours ; la rédaction du 6 août 2025 ne change que
       l'article 1er
-  exemples: aucun trouvé
+  exemples:
+  - cnieg_2024_15_monsieur_c
 approximations:
-- version: [age_minimum_majore_de_cinq_ans, age_minimum_majore_de_trois_ans]
+- version: age_minimum_majore_de_trois_ans
   ecart: >-
-    l'âge de référence est celui de l'agent en services actifs, que le modèle présume
-    (`age_ouverture_ieg_actifs`) : celui du sédentaire, cinq ans au-dessus, puis
-    soixante-sept ans pour les nés avant 1970 depuis 2025, celui de l'agent de cinq à
-    quatorze ans de services actifs, de soixante-trois à soixante-six ans depuis 2025, et
-    la majoration de cinq ans de l'agent inapte du 7° de l'article 16 ne sont pas servis
+    la majoration de cinq ans de l'agent inapte ou en longue maladie, que le 7° de l'article
+    16 laisse partir à cinquante ans, n'est pas servie : le modèle ne lui ouvre pas ce départ
   effet: non mesuré
 effet: >-
   La fiche portait l'âge d'ouverture majoré de CINQ ans — 63,75 ans pour les liquidations
@@ -177,17 +192,18 @@ effet: >-
   fiche `decote_regimes_speciaux` inscrit, et la hiérarchie retient la caisse. Le moteur
   retranchait la diminution de soixante-deux ans : un agent actif né en janvier 1965,
   dont le droit s'ouvre en mai 2021, parti à soixante ans en janvier 2025, perdait quatre
-  trimestres de décote au lieu de deux. Il lit désormais l'âge dans la période en
-  vigueur l'année où le droit s'ouvre (`age_taux_plein_a_l_ouverture`) : les agents nés
+  trimestres de décote au lieu de deux. Il lit désormais l'âge dans la version en
+  vigueur le mois où le droit s'ouvre : les agents nés
   de 1964 à 1966 partis en 2025 et après avant leur âge d'annulation perdent un à trois
   trimestres de décote de moins ; sur les témoins, celui né en 1965 parti à soixante ans
   gagne 3,2 % de pension, dont 2,6 points pour l'âge d'annulation. Les générations 1968
-  et suivantes, qui ouvrent leur droit en 2025 ou après, gardent soixante-deux ans.
-  Approchée depuis le 29 octobre 2026 : l'âge de référence est celui de l'agent en
-  services actifs, que le modèle présume.
+  et suivantes, qui ouvrent leur droit en 2025 ou après, gardent soixante-deux ans. Depuis
+  le 26 décembre 2026, l'âge de référence suit les services actifs de l'agent : l'agent de
+  bureau né en 1970, qui ouvre son droit à soixante-quatre ans, a soixante-sept ans pour
+  référence, et non soixante-deux.
 sources:
-  lu_le: 2026-10-29
-  prochaine_relecture: 2027-10-29
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
   lectures_divergentes:
   - >-
     Âge d'annulation des pensions de 2025 et après dont le droit s'est ouvert plus tôt : le
@@ -201,10 +217,6 @@ sources:
     Le 7° de l'article 16 des IEG garde les cinq ans, et la fiche ne distingue pas
     cette population. La question posée ici pour la SNCF et la RATP a été menée
     le 22 septembre 2026 : voir `age_reference_decote_sncf_ratp`.
-  - >-
-    L'âge de référence du sédentaire et des agents de cinq à quatorze ans de services
-    actifs, que le II de l'article 45 écrit depuis 2025 : à servir quand la saisie dira les
-    années de services actifs de l'agent.
   lectures:
   - type: legifrance
     reference: >-
@@ -263,7 +275,27 @@ sources:
     url: >-
       https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/decote/age-annulation-decote.html
     date: 2026-10-29
+  - type: legifrance
+    reference: >-
+      même annexe, rédaction du 6 août 2025, article 45, II : depuis 2025, soixante-deux,
+      soixante-trois, soixante-quatre, soixante-cinq, soixante-six et soixante-sept ans pour
+      les agents nés avant 1975, 1974, 1973, 1972, 1971 et 1970, selon que leurs services
+      actifs abaissent leur âge de cinq, quatre, trois, deux ou un an, ou ne l'abaissent pas.
+      Lu dans l'index LEGI du dépôt
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/15 du 30 octobre 2024, « La décote », § 1 : l'âge minimum
+      est « l'âge au plus tôt auquel l'assuré peut obtenir la liquidation de sa retraite » ;
+      § 3.2, le même tableau d'âges d'annulation ; exemples 1 à 3
+    url: >-
+      https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_15_Decote.pdf
+    date: 2026-12-26
 historique:
+- >-
+  2026-12-26 — action 193 : l'âge de référence se majore depuis l'âge d'ouverture de
+  l'agent, selon ses services actifs, et la dernière version porte les six âges fixes du II
+  de l'article 45, par abaissement, au lieu du seul âge de l'actif.
 - >-
   2026-10-29 — lue au droit (action 130) : trois versions sur le mois où le droit s'ouvre —
   aucune décote avant le 1er juillet 2010 ; l'âge minimum majoré de cinq ans, diminué de
@@ -273,24 +305,19 @@ reformes:
 - regimes_speciaux_2008
 - reforme_2023
 code:
-  interrupteurs:
-    age_taux_plein_a_l_ouverture: true
   moteur: >-
-    `age_taux_plein_a_l_ouverture` : sur la période de 2025 des IEG, l'âge d'annulation se
-    lit dans la période en vigueur l'année où l'agent réunit les conditions. Qui les réunit
-    avant le 1er janvier 2025 garde l'âge de référence de la période de 2017 à 2024,
-    l'âge d'ouverture majoré de cinq ans (`ieg_actif_2011` dans `legislation/ages_regimes.csv`),
-    dont le barème des régimes spéciaux retranche la diminution de l'année ; qui les
-    réunit ensuite a soixante-deux ans (`ieg_actif_2023`), sans diminution.
+    L'âge de référence se lit dans la version de la fiche en vigueur le mois où le droit
+    s'ouvre, à la date d'ouverture la plus précoce de l'agent : l'âge d'ouverture majoré, ou
+    l'âge fixe de son abaissement (`ages_transitoires`) quand il est né avant la génération
+    que le texte nomme. Le barème des régimes spéciaux en retranche la diminution de l'année
+    (`decote_regimes_speciaux`), nulle depuis juillet 2024.
   javascript: >-
+    moteur/js/droit/ieg.js : ageDAnnulationDeLaDecote, ouvertureDuDroit ;
     moteur/js/droit/ouvrir.js : ageTauxPlein, moisOuvertureDesDroits ;
-    moteur/js/droit/liquider.js : decoteOpposable, millesimeDuBareme ;
-    moteur/js/regimes.js : AgesRegimes
+    moteur/js/droit/liquider.js : decoteOpposable, millesimeDuBareme
   parametres: >-
     contenu.parametres de chaque version : majoration_de_l_age_minimum,
-    diminution_en_trimestres, age_des_actifs_nes_avant_1975 ; regimes/ieg.yaml :
-    age_taux_plein, age_table, age_taux_plein_a_l_ouverture, bareme_decote ;
-    legislation/ages_regimes.csv : ieg_actif_2011, ieg_actif_2023 ;
-    legislation/decote_regimes_speciaux.csv : annee, trimestres_avant_limite
-  tests: [tests/test_ieg.py, tests/test_simulateur.py, tests/test_oracle.py, tests/js/moteur.test.js,
-    tests/temoins/simulations.json]
+    diminution_en_trimestres, ages_transitoires ; regimes/ieg.yaml : age_taux_plein,
+    bareme_decote ; legislation/decote_regimes_speciaux.csv : annee, trimestres_avant_limite
+  tests: [tests/test_age_des_ieg_selon_les_services_actifs.py, tests/test_ieg.py, tests/test_simulateur.py,
+    tests/test_oracle.py, tests/js/moteur.test.js, tests/temoins/simulations.json]

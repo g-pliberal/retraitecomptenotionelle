@@ -561,9 +561,10 @@ CAS_TYPES: tuple[CasType, ...] = (
         caisses=("cnieg",),
         regle_liquidation="ouverture",
         commentaire=(
-            "Régime spécial fermé aux embauches depuis 2023. L'âge d'ouverture "
-            "y est celui du millésime de départ : cinquante-cinq ans jusqu'en "
-            "2016, cinquante-neuf à compter de 2034."
+            "Régime spécial fermé aux embauches depuis 2023. L'agent, à qui le "
+            "calcul prête dix-sept ans de services actifs, part à l'âge du "
+            "millésime de départ : cinquante-cinq ans jusqu'en 2016, "
+            "cinquante-neuf à compter de 2034."
         ),
     ),
     CasType(

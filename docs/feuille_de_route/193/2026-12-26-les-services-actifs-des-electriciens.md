@@ -36,11 +36,9 @@ régime en euros par an :
 - **Le coût** a sa ligne, `bonification_services_classes_ieg`, parmi les avantages non
   contributifs, mesurée par retrait de la fiche du même nom.
 
-**Reste** : la réponse change le montant, pas encore l'âge. Un agent de bureau part plus tard, de
-cinq ans au plus, que ce que le modèle lui ouvre ; le résultat le dit. À écrire : l'âge d'ouverture,
-la durée requise, l'âge où la décote s'annule et la limite d'âge d'avant 2008 selon les années
-déclarées (statut, article 16 et 45, et annexe 3 ; seuils de 5, 8, 11, 14 et 17 ans, de 3, 6, 9, 12
-et 15 ans avant 2017). La page « Service actif » de la caisse en donne quatre exemples.
+**Suite** : l'âge d'ouverture, la durée requise, l'âge où la décote s'annule et la limite d'âge
+d'avant 2008 suivent les années déclarées depuis le même jour
+(`2026-12-26-l-age-de-depart-des-electriciens.md`).
 
 **Vu en passant** : la SNCF, la RATP et les IEG servent encore, dans le modèle, une pension à qui
 n'a pas la durée minimale, quinze ans avant juillet 2008, un an depuis (cinq ans de 1975 à 1979,

@@ -9,7 +9,8 @@ majorait déjà « de deux mois par année » (article 1er, paragraphe 2).
 
 L'agent dit ses années de services actifs, « l'équivalent 100 % » que sa caisse compte (CNIEG,
 « Service actif ») ; zéro pour des services sédentaires. S'il ne dit rien, le modèle lui en
-prête dix-sept, ce que demande l'âge de départ qu'il lui prête déjà.
+prête dix-sept, ceux de l'agent actif, et l'âge de départ qui va avec
+(`test_age_des_ieg_selon_les_services_actifs.py`).
 
 Les durées se posent à la main, en mois.
 """
@@ -209,18 +210,46 @@ def test_la_question_ne_parait_qu_a_l_agent_des_ieg():
     assert all(champ in corps for champ in champs)
 
 
-@pytest.mark.parametrize("dites, annonce", [
-    ({}, "le calcul vous prête des services actifs"),
-    ({"services_insalubres_ieg": "10"}, "le calcul vous prête des services actifs"),
-    ({"services_insalubres_ieg": "17"}, None),
-    ({"services_actifs_ieg": "0"}, "votre pension peut être surestimée"),
-    ({"services_actifs_ieg": "10", "services_insalubres_ieg": "7"}, None)])
-def test_les_resultats_disent_ce_que_le_calcul_suppose(dites, annonce):
-    """À l'agent qui ne dit rien, les services actifs qu'on lui prête ; à celui qui en dit
-    moins de dix-sept ans, que l'âge et la durée restent ceux de dix-sept."""
+def _annonces(**dites) -> list[str]:
     corps = rendre("/simuler", {**_AGENT, **dites})[1]
-    annonces = re.findall(r"<strong>Électricité et gaz : (.*?)\.</strong>", corps)
-    assert annonces == ([annonce] if annonce else [])
+    return re.findall(r"<strong>Électricité et gaz : (.*?)\.</strong>", corps)
+
+
+@pytest.mark.parametrize("dites, annoncee", [
+    ({}, True), ({"services_insalubres_ieg": "10"}, True), ({"services_insalubres_ieg": "17"}, False),
+    ({"services_actifs_ieg": "0"}, False),
+    ({"services_actifs_ieg": "10", "services_insalubres_ieg": "7"}, False)])
+def test_les_resultats_disent_les_services_actifs_que_le_calcul_prete(dites, annoncee):
+    assert _annonces(**dites) == ["le calcul vous prête des services actifs"] * annoncee
+
+
+@pytest.mark.parametrize("naissance, debut, naissances, annoncee", [
+    # Un enfant avance l'âge jusqu'à la génération 1963, deux jusqu'à 1966.
+    ("1963", "22", "1990", True), ("1964", "22", "1990", False),
+    ("1966", "22", "1990, 1992", True), ("1967", "22", "1990, 1992", False),
+    # Trois, sans condition d'âge, à qui a quinze ans de services avant 2017.
+    ("1975", "27", "2000, 2002, 2004", True), ("1975", "28", "2000, 2002, 2004", False),
+    # Né depuis juillet 2008, un enfant n'avance plus rien.
+    ("1966", "22", "1990, 2009", False),
+])
+def test_les_resultats_disent_au_parent_un_depart_que_le_calcul_ne_sert_pas(
+        naissance, debut, naissances, annoncee):
+    """« Les enfants nés de l'agent [...] antérieurement au 1er juillet 2008 » (annexe 3,
+    article 45, VI et VII)."""
+    lues = _annonces(naissance=naissance, debut=debut, liquidation="64", services_actifs_ieg="0",
+                     enfants=str(naissances.count(",") + 1), naissances=naissances)
+    assert lues == ["parent, votre droit s'ouvre peut-être plus tôt"] * annoncee
+
+
+def test_l_agent_de_bureau_apprend_quand_son_droit_s_ouvre():
+    """Né en 1965 : soixante-deux ans et neuf mois sans service actif, qu'il demande sa pension en
+    2025 ou en 2024 ; cinquante-neuf ans avec neuf années."""
+    attente = "il faut attendre 62,75 ans"
+    for depart in ("60", "59"):
+        assert attente in rendre("/simuler", {
+            **_AGENT, "liquidation": depart, "services_actifs_ieg": "0"})[1]
+    for dites in ({}, {"services_actifs_ieg": "9"}):
+        assert "il faut attendre" not in rendre("/simuler", {**_AGENT, **dites})[1]
 
 
 @pytest.mark.parametrize("dites", ["-1", "61"])

@@ -46,8 +46,8 @@ effet: >-
   2025, « quelle que soit la date d'effet », et le moteur retranchait la diminution de
   soixante-deux ans pour toute pension de 2025 et après, opposant jusqu'à trois
   trimestres de trop (3,75 points) aux agents nés en 1964 et 1965, un ou deux à ceux de
-  1966 ; il lit désormais l'âge de référence dans la période en vigueur l'année où le
-  droit s'ouvre (`age_taux_plein_a_l_ouverture`, fiche `age_reference_decote_ieg`). Avec
+  1966 ; il lit désormais l'âge de référence dans la rédaction en vigueur le mois où le
+  droit s'ouvre (fiche `age_reference_decote_ieg`). Avec
   la lecture au mois, Monsieur A, droit ouvert en décembre 2020, a l'âge d'annulation de
   la CNIEG, « 56 ans + 16 trimestres, soit 60 ans », et non 59 ans et 9 mois.
 sources:
@@ -65,9 +65,11 @@ sources:
     `cnieg_decote_madame_d`, et le modèle le rend. L'exemple 1 de la circulaire CNIEG
     2024/15 l'est aussi, `cnieg_2024_15_monsieur_a` : ses huit trimestres de décote au §
     5, que le § 6 reprend à quatre, et sa durée de 167 trimestres, que le modèle rend
-    depuis que la fiche `regimes_speciaux_par_generation` lit l'article 9-1 ; ses autres
-    agents sont sédentaires, ouvrent leur droit à soixante ans ou plus, ou partent à une
-    date qu'elle ne donne pas. Celui de Maria (page « La décote » de la CRPCEN) est porté,
+    depuis que la fiche `regimes_speciaux_par_generation` lit l'article 9-1 ; ses exemples
+    2 et 3, `cnieg_2024_15_madame_b` et `cnieg_2024_15_monsieur_c`, et Monsieur E de la page
+    « Décote », `cnieg_decote_monsieur_e`, trois agents de bureau ou de huit ans actifs, le
+    sont depuis que l'âge de l'agent suit ses services (`age_ouverture_ieg_actifs`).
+    Celui de Maria (page « La décote » de la CRPCEN) est porté,
     `crpcen_decote_maria`, et le modèle le rend : 168 trimestres, droit ouvert en juillet
     2023, trois trimestres de décote ; l'âge d'annulation qu'il écrit, 66 ans et 2 mois,
     contredit le tableau de la même page (66 ans et 5 mois pour novembre 1961), que le
@@ -82,8 +84,8 @@ sources:
     garde les paramètres d'avant la réforme de 2023 à qui a ouvert son droit avant le 1er
     janvier 2025, « quelle que soit la date d'effet de la retraite IEG », en s'appuyant sur
     le I ter du même article. La hiérarchie retient ce que la caisse applique et documente
-    (docs/architecture.md, § 3.3), et le moteur la suit (`age_taux_plein_a_l_ouverture`,
-    fiche `age_reference_decote_ieg`).
+    (docs/architecture.md, § 3.3), et le moteur la suit (fiche
+    `age_reference_decote_ieg`).
   lectures:
   - type: legifrance
     reference: >-
@@ -419,7 +421,10 @@ textes_sans_effet:
     rédaction précédente au mot près
 exemples:
 - cnieg_decote_madame_d
+- cnieg_decote_monsieur_e
 - cnieg_2024_15_monsieur_a
+- cnieg_2024_15_madame_b
+- cnieg_2024_15_monsieur_c
 - crpcen_decote_maria
 code:
   interrupteurs:
@@ -445,7 +450,8 @@ code:
     millesimeDuBareme, trimestresDeDecote, borneDeLaDuree, retrancheDecote,
     auTrimestreSuperieur, BAREMES_DECOTE_EN_TABLE, BAREMES_REGIMES_SPECIAUX ;
     moteur/js/droit/ouvrir.js : ageTauxPlein, ageOuverture, moisOuvertureDesDroits,
-    dureePropre ; moteur/js/droit/compter.js : trimestresDeLaLigneEntre ;
+    dureePropre ; moteur/js/droit/ieg.js : ouvertureDuDroit, tablesDeLaDuree,
+    ageDAnnulationDeLaDecote ; moteur/js/droit/compter.js : trimestresDeLaLigneEntre ;
     moteur/js/regimes.js : DecoteRegimesSpeciaux, AgesRegimes, DureesRequisesRegimes
   parametres: >-
     regimes/comedie_francaise.yaml, regimes/crpcen.yaml, regimes/ieg.yaml,

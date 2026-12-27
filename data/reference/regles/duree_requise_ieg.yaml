@@ -5,10 +5,12 @@ intitule: >-
   de 75 % : trente-sept annuités et demie, à 2 % chacune, jusqu'en 2008 ; 151 trimestres à
   qui réunit les conditions au second semestre de 2008, un de plus chaque 1er janvier et
   1er juillet jusqu'en 2012, le 1er décembre 2012, puis chaque 1er juillet jusqu'à 166 en
-  2018 ; à compter du 1er juillet 2019, 167 à 172 trimestres selon la génération, lue
-  depuis 2017 à celle qui a soixante ans l'année où le droit s'ouvre ; à qui les réunit
-  depuis le 1er janvier 2025, une table par durée de services actifs — 170 à 172 trimestres
-  pour les dix-sept ans de l'actif né depuis 1968 — et l'ancienne règle en deçà.
+  2018 ; à compter du 1er juillet 2019, 167 à 172 trimestres selon la génération ; dans les
+  pensions de 2017 et après, la durée de l'année où l'agent a soixante ans, ou de l'année où
+  il peut partir si elle vient avant ; à qui réunit les conditions depuis le 1er janvier
+  2025, une table par abaissement de l'âge pour services actifs — 170 à 172 trimestres avec
+  cinq ans d'abaissement pour les nés depuis 1968 —, l'ancienne règle en deçà, et celle des
+  agents sédentaires, 169 trimestres pour les nés de 1963, 172 à compter de 1968.
 domaine: duree
 regimes: [ieg]
 etape: ouvrir_le_droit
@@ -17,9 +19,11 @@ etat: approchee
 lit:
 - le mois où l'agent réunit les conditions d'ouverture du droit (`age_ouverture_ieg_actifs`)
 - >-
-  sa génération, et, de 2017 à 2024, celle qui atteint soixante ans le mois où son droit
-  s'ouvre (article 9-1)
-- ses années de services actifs, présumées dix-sept
+  les années dont ses services actifs, insalubres et militaires abaissent son âge, déclarées
+  ou présumées (`age_ouverture_ieg_actifs`)
+- >-
+  sa génération, et, dans les pensions de 2017 et après, le mois de ses soixante ans, ou la
+  génération qui a soixante ans l'année où son droit s'ouvre plus tôt (article 9-1)
 ecrit:
 - >-
   la durée des services et bonifications requise pour le pourcentage maximum de 75 %, à
@@ -49,6 +53,9 @@ versions:
       salaire ou traitement considéré » (article 3, § 3) : trente-sept annuités et demie,
       cent cinquante trimestres, la portent au maximum
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, sur la page « Tableau des durées d'assurance » de la CNIEG et dans sa
+    circulaire n° 2024/15 : aucun exemple d'un droit ouvert avant le 1er juillet 2008
 - id: calendrier_de_2008
   statut: lue
   textes:
@@ -174,10 +181,14 @@ versions:
       soixante ans », et, pour qui peut liquider avant, « celle exigée des agents
       atteignant l'âge de soixante ans l'année à compter de laquelle la liquidation peut
       intervenir » (article 9-1, rédaction du décret n° 2014-698) : sur ce calendrier, la
-      même, que la CNIEG lit « A la date au plus tôt d'ouverture des droits » (circulaire
-      n° 2024/15)
+      même pour qui ouvre son droit avant soixante ans, que la CNIEG lit « A la date au plus
+      tôt d'ouverture des droits » (circulaire n° 2024/15) ; l'agent sédentaire, qui l'ouvre
+      après, a celle de ses soixante ans : Monsieur A, né le 23 mai 1957, qui ne peut partir
+      qu'en octobre 2017, doit les 164 trimestres de mai 2017 (circulaire n° 2024-04)
   exemples:
   - cnieg_decote_madame_d
+  - cnieg_surcote_monsieur_e
+  - cnieg_2024_04_surcote_monsieur_a
 - id: table_de_2014
   statut: lue
   textes:
@@ -224,10 +235,16 @@ versions:
       les 167 trimestres de la génération 1960 (circulaire n° 2024/15, exemple 1) ; à qui a
       réuni les conditions avant le 1er janvier 2025, cette durée reste due après, « quelle
       que soit leur génération ou le motif de départ » (article 45, I ter, et CNIEG,
-      « Tableau des durées d'assurance ») ; les rédactions de 2018 à 2023 gardent les deux
-      articles mot pour mot
+      « Tableau des durées d'assurance ») ; l'agent sédentaire qui a soixante ans avant
+      juillet 2019 garde celle du calendrier : Madame F, née en mars 1959, qui ne peut partir
+      qu'en avril 2020, doit 166 trimestres (CNIEG, « Surcote ») ; les rédactions de 2018 à
+      2023 gardent les deux articles mot pour mot
   exemples:
   - cnieg_2024_15_monsieur_a
+  - cnieg_2024_15_madame_b
+  - cnieg_decote_monsieur_e
+  - cnieg_2024_04_surcote_madame_b
+  - cnieg_surcote_madame_f
 - id: tables_de_2023
   statut: lue
   textes:
@@ -245,6 +262,7 @@ versions:
         14: {1967: 170, 1970: 171, 1972: 172}
         17: {1968: 170, 1971: 171, 1973: 172}
       table_des_sedentaires: {1959.5: 167, 1961: 168, 1963: 169, 1964: 170, 1966: 171, 1968: 172}
+      table_par_anticipation: {5: ieg_actif_17, 4: ieg_actif_14, 3: ieg_actif_11, 2: ieg_actif_8, 1: ieg_actif_5, 0: ieg_sedentaire}
       pourcentage_maximum: 0.75
     droit: >-
       « Par dérogation à l'article 9 de la présente annexe et au I du présent article, à
@@ -266,59 +284,38 @@ versions:
       remplissant les conditions de liquidation de la pension avant le 1er janvier 2025 »
       reste celle d'avant (article 45, I ter) ; la CNIEG publie les mêmes tables, celle de
       l'actif « au titre d'au moins 15 ans de services actifs » (« Tableau des durées
-      d'assurance requise à compter du 1er janvier 2025 ») ; la rédaction du 6 août 2025 ne
+      d'assurance requise à compter du 1er janvier 2025 ») ; Monsieur C, né en mars 1969, que
+      ses huit ans de services actifs font partir deux ans plus tôt, à soixante et un ans et
+      trois mois, doit les 171 trimestres de cet abaissement (circulaire n° 2024/15, exemple
+      3) : la table suit l'abaissement, et non les cinq à dix-sept ans que le I bis écrit, que
+      le relèvement de 2017 à 2022 ramène à trois à quinze ; la rédaction du 6 août 2025 ne
       change que l'article 1er
-  exemples: aucun trouvé
+  exemples:
+  - cnieg_2024_15_monsieur_c
 approximations:
-- version: calendrier_de_2008
-  ecart: >-
-    le modèle liquide les pensions du second semestre de 2008 sous la période de 1991 à
-    2008, à cent cinquante trimestres, quand l'agent qui a réuni les conditions ce
-    semestre-là en doit cent cinquante et un
-  effet: >-
-    une pension de 0,7 % trop haute au plus, à l'agent qui liquide ce semestre-là avec
-    moins de cent cinquante et un trimestres de services
 - version: [calendrier_de_2008, table_de_2014, tables_de_2023]
   ecart: >-
-    l'agent est présumé en services actifs, de dix-sept ans (`age_ouverture_ieg_actifs`) :
-    il lit la durée au mois où son droit s'ouvre et, depuis 2025, la table des dix-sept
-    ans ; le sédentaire la lirait, depuis 2017, au mois de ses soixante ans (article 9-1)
-    et, depuis 2025, dans la table du I de l'article 45, que le modèle ne transcrit pas ;
-    l'agent de cinq à quatorze ans de services actifs, dans la sienne, transcrite et non
-    lue
-  effet: non mesuré
+    le parent que le statut laisse partir plus tôt doit la durée du mois où il a réuni ces
+    conditions-là : 162 trimestres à Madame H, née en mars 1958, mère de trois enfants, qui
+    les réunit en mars 2015 (CNIEG, circulaire n° 2024-04, § 3) ; le modèle, qui ne sert pas
+    ces départs, lui en demande 165, la durée de ses soixante ans
+  effet: une durée trop longue, et une surcote trop courte, à ces parents ; non mesuré
+presomptions:
+  services_actifs_des_ieg: >-
+    les services actifs de l'agent qui n'en dit rien, dix-sept ans, ou tous ses services s'il
+    en a moins ; aucun service insalubre
 effet: >-
-  La fiche lisait la table commune, suspension de 2026 comprise. Le cas type des
-  IEG part à l'âge légal abaissé de cinq ans, celui des dix-sept ans de services
-  actifs (2° du I de l'article 16) : il lit désormais leur table, `ieg_actif_17`
-  dans `legislation/duree_requise_regimes_speciaux.csv` — 170 trimestres pour les
-  nés de 1968 à 1970, 171 pour 1971-1972, 172 à compter de 1973 —, et en deçà la
-  table d'avant le décret n° 2023-692. Un agent né en 1968 doit 170 trimestres au
-  lieu de 172. Les agents nés avant 1968, qui ont tous ouvert leur droit avant 2025,
-  lisent cette table d'avant à la génération qui atteint soixante ans à l'ouverture
-  (article 9-1 de l'annexe 3, fiche `regimes_speciaux_par_generation`) : 167
-  trimestres pour les nés en 1964, 168 pour 1965 et 1966, 169 pour 1967, au lieu des
-  169 de leur génération, et 170 pour 1967, que le modèle leur opposait. Les quatre
-  autres tables, de cinq à quatorze ans, sont transcrites sans qu'aucune fiche ne les
-  lise.
-  La lecture du 22 septembre, qui voulait brancher la table du I, se trompait de
-  population : elle est celle des sédentaires.
-  Approchée depuis le 29 octobre 2026 : les pensions du second semestre de 2008 gardent
-  cent cinquante trimestres, et l'agent est présumé en services actifs.
+  La durée suit les services actifs de l'agent. Celui qui en a dix-sept ans, ou n'en dit
+  rien, garde la sienne : 170 trimestres pour les nés de 1968 à 1970, 171 pour 1971 et 1972,
+  172 à compter de 1973, et, à qui a ouvert son droit avant 2025, celle de la génération qui
+  avait soixante ans à l'ouverture, 167 trimestres pour les nés de 1964. L'agent de bureau,
+  que le modèle tenait pour actif, en doit 169 s'il est né en 1963, 170 en 1964 ou 1965, 171
+  en 1966 ou 1967, 172 à compter de 1968, jusqu'à trois de plus. Avant 2025, il lit la durée
+  de ses soixante ans, et non celle de ses cinquante-cinq : 164 trimestres pour l'agent né en
+  mai 1957, au lieu de 158.
 sources:
-  lu_le: 2026-10-29
-  prochaine_relecture: 2027-10-29
-  a_relire:
-  - >-
-    Une carrière qui déclarerait moins de dix-sept ans de services actifs devrait lire une
-    autre table et partir plus tard : le modèle ne compte pas les années actives aux IEG.
-    La table des sédentaires (le I de l'article 45) n'est pas transcrite, ni leur lecture
-    de la durée à soixante ans (article 9-1) de 2017 à 2024.
-  - >-
-    Couper les périodes de `regimes/ieg.yaml` au 1er juillet 2008 (`date_effet`) servirait
-    aux pensions du second semestre de 2008 le calendrier de la réforme, et la surcote ;
-    celle-ci au taux de 0,75 % que L. 14 du code des pensions écrit jusqu'au 31 décembre
-    2008.
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
   lectures:
   - type: legifrance
     reference: >-
@@ -370,7 +367,27 @@ sources:
     url: >-
       https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/duree-assurance/tableau-duree-assurance.html
     date: 2026-10-29
+  - type: legifrance
+    reference: >-
+      même annexe, rédaction du 6 août 2025, article 45, I et I bis : la table des agents
+      sédentaires, 167 trimestres des nés du 1er juillet 1959 à 1960, 168 pour 1961 et 1962,
+      169 pour 1963, 170 pour 1964 et 1965, 171 pour 1966 et 1967, 172 à compter de 1968 ;
+      article 9-1 dans ses rédactions de 2017 à 2023. Lu dans l'index LEGI du dépôt
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024-04, « La surcote », § 3 et 4, exemples de Monsieur A et de
+      Madame B, agents sédentaires : la durée requise est celle de leurs soixante ans, 164 et
+      167 trimestres
+    url: >-
+      https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
+    date: 2026-12-26
 historique:
+- >-
+  2026-12-26 — action 193 : chaque agent lit la table de son abaissement d'âge
+  (`table_par_anticipation`), et non plus celle des dix-sept ans de services actifs ; la table
+  des sédentaires est transcrite (`ieg_sedentaire`), et le calendrier de 2008 se lit, dans les
+  pensions de 2017 et après, au mois des soixante ans (`ieg_calendrier_a_60`).
 - >-
   2026-10-29 — lue au droit (action 130) : quatre versions sur le mois où le droit
   s'ouvre — les trente-sept annuités et demie de 1946 ; le calendrier de 2008, de 151 à
@@ -384,27 +401,29 @@ reformes:
 - lfss_2026_suspension
 code:
   moteur: >-
-    La période de 2025 et après nomme `ieg_actif_17`, puis `ieg_2014`
-    (`duree_requise_table`) : la table des dix-sept ans de services actifs, lue à la
-    génération pour qui réunit les conditions à compter de janvier 2025, et en deçà de
-    sa première génération la table d'avant le décret n° 2023-692 (`duree_propre`),
-    dans `legislation/duree_requise_regimes_speciaux.csv`. Les tables de cinq à
-    quatorze ans, `ieg_actif_5` à `ieg_actif_14`, sont transcrites sans qu'aucune période
-    ne les nomme.
+    Le module `ieg` nomme la table de l'abaissement de l'agent (`table_par_anticipation`), que
+    la version de 2025 porte seule. Elle passe avant celles que la période nomme
+    (`duree_requise_table` : `ieg_2014`, puis `ieg_calendrier_a_60` pour les pensions de 2017
+    et après), qui répondent en deçà de sa première génération et à qui a réuni les conditions
+    avant 2025 (`dureePropre`) ; à défaut, `duree_requise_calendrier`. Toutes sont dans
+    `legislation/duree_requise_regimes_speciaux.csv`.
   javascript: >-
-    moteur/js/droit/ouvrir.js : dureeRequise, dureePropre ; moteur/js/regimes.js :
-    DureesRequisesRegimes, DureesRequisesRegimes.ligne
+    moteur/js/droit/ieg.js : tablesDeLaDuree, ouvertureDuDroit ; moteur/js/droit/ouvrir.js :
+    dureeRequise, dureePropre ; moteur/js/regimes.js : DureesRequisesRegimes,
+    DureesRequisesRegimes.ligne
   parametres: >-
     contenu.parametres de chaque version : trimestres, pourcentage_maximum, calendrier,
-    table_par_generation, age_de_lecture, tables_par_services_actifs, table_des_sedentaires
-    ; regimes/ieg.yaml : duree_requise_trimestres, duree_requise_table,
+    table_par_generation, age_de_lecture, tables_par_services_actifs, table_des_sedentaires,
+    table_par_anticipation ; regimes/ieg.yaml : duree_requise_trimestres, duree_requise_table,
     duree_requise_calendrier, taux_plein ; legislation/duree_requise_regimes_speciaux.csv :
-    ieg_actif_5, ieg_actif_8, ieg_actif_11, ieg_actif_14, ieg_actif_17, ieg_2014, depuis,
-    generation, trimestres, age_de_lecture ; legislation/duree_requise_calendriers.csv :
-    regimes_speciaux_2008
+    ieg_actif_5, ieg_actif_8, ieg_actif_11, ieg_actif_14, ieg_actif_17, ieg_sedentaire,
+    ieg_2014, ieg_calendrier_a_60, depuis, generation, trimestres, age_de_lecture ;
+    legislation/duree_requise_calendriers.csv : regimes_speciaux_2008
   tests: >-
-    tests/test_ieg.py, qui confronte les versions aux données ; tests/test_simulateur.py,
-    test_l_agent_des_ieg_qui_ouvre_son_droit_avant_2025_garde_les_regles_d_avant, 170
-    trimestres à l'agent né en janvier 1968 ; le cas type des IEG dans les deux moteurs,
-    tests/test_cycle_de_vie_script.py ; six des seize témoins des IEG
-    (tests/temoins/simulations.json), que le portage rejoue (tests/js/moteur.test.js)
+    tests/test_age_des_ieg_selon_les_services_actifs.py, les durées de chaque abaissement ;
+    tests/test_ieg.py et tests/test_duree_lue_a_soixante_ans.py, qui confrontent les versions
+    aux données ; tests/test_oracle.py, neuf exemples de la CNIEG ; tests/test_simulateur.py,
+    test_l_agent_des_ieg_qui_ouvre_son_droit_avant_2025_garde_les_regles_d_avant ; le cas type
+    des IEG dans les deux moteurs, tests/test_cycle_de_vie_script.py ; six des seize témoins
+    des IEG (tests/temoins/simulations.json), que le portage rejoue
+    (tests/js/moteur.test.js)

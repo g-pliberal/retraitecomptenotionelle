@@ -899,6 +899,8 @@ class FichesDatees:
             "majoration_duree_hospitaliers_actifs",
             "bonification_service_national_ieg",
             "bonification_services_classes_ieg",
+            "age_ouverture_ieg_actifs", "duree_requise_ieg", "age_reference_decote_ieg",
+            "exemptions_de_decote_ieg",
             "surcote_sans_bonifications",
             "depart_anticipe_parents_trois_enfants",
             "majoration_enfants_plafond_fonction_publique",

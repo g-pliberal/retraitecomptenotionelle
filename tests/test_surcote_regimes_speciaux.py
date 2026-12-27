@@ -40,9 +40,10 @@ import shutil
 import pytest
 
 from retraite_notionnelle import pont
+from retraite_notionnelle.calendrier import date_d_effet
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
-from facade import Carriere, Simulateur
+from facade import Carriere, Simulateur, ouvrir
 
 #: Le cas : le statut, le régime, l'année et le mois de naissance (le 1er du
 #: mois), l'âge au premier emploi, l'âge du départ demandé ; puis les
@@ -203,20 +204,21 @@ def test_la_surcote_ne_lit_plus_les_bonifications_de_services(
     assert lu == pytest.approx(TAUX_PLEIN * (1.0 + 0.0125 * trimestres), abs=5e-4 + 1e-9)
 
 
-#: Le militaire passé aux IEG : sa naissance, l'année et le mois où il entre à l'armée, puis aux
-#: IEG, ses années sans activité, la date d'effet de sa pension, ses trimestres de surcote.
+#: Le militaire passé aux IEG, agent de bureau : sa naissance, l'année et le mois où il entre à
+#: l'armée, puis aux IEG, ses années sans activité, la date d'effet de sa pension, ses trimestres
+#: de surcote. Il doit la durée de ses soixante ans, cent soixante trimestres au moins.
 CAS_DES_IEG = {
-    # Entré aux IEG en janvier 1978, sans armée : 164 trimestres pour 152 requis. Le modèle en
-    # comptait douze de surcote.
-    "sans_armee": ((1954, 1, 1), None, (1978, 1), (), (2019, 1), 4),
-    # Militaire dix-sept ans, 158 requis, l'âge de la surcote, soixante ans et quatre mois, en
-    # mai 2017 : 164 trimestres, sans le cinquième.
-    "age_apres_2016": ((1957, 1, 1), (1980, 1), (1997, 1), (), (2021, 1), 4),
+    # Entré aux IEG en janvier 1974, sans armée : 164 trimestres pour 154 requis. Le modèle en
+    # comptait dix de surcote.
+    "sans_armee": ((1950, 1, 1), None, (1974, 1), (), (2015, 1), 4),
+    # Militaire dix-sept ans, 164 requis, l'âge de la surcote, soixante ans et quatre mois, en
+    # mai 2017 : 172 trimestres, sans le cinquième.
+    "age_apres_2016": ((1957, 1, 1), (1978, 1), (1995, 1), (), (2021, 1), 8),
     # Soixante ans la veille du dernier jour de 2016, et ce jour-là : la surcote commence « le
     # lendemain », le 31 décembre pour le premier, seize trimestres avant son départ ; le
-    # 1er janvier 2017 pour le second, qui n'a que ses 164 trimestres.
-    "soixante_ans_le_30_decembre": ((1956, 12, 30), (1980, 1), (1997, 1), (), (2021, 1), 16),
-    "soixante_ans_le_31_decembre": ((1956, 12, 31), (1980, 1), (1997, 1), (), (2021, 1), 4),
+    # 1er janvier 2017 pour le second, qui n'a que ses 172 trimestres.
+    "soixante_ans_le_30_decembre": ((1956, 12, 30), (1978, 1), (1995, 1), (), (2021, 1), 16),
+    "soixante_ans_le_31_decembre": ((1956, 12, 31), (1978, 1), (1995, 1), (), (2021, 1), 8),
     # Militaire vingt ans, quatre-vingts trimestres et les seize du cinquième ; seize années aux
     # IEG au 31 décembre 2016 : les cent soixante trimestres tombent ce jour-là, la surcote
     # commencerait le lendemain, et le cinquième ne compte plus : 148 en janvier 2018.
@@ -225,8 +227,8 @@ CAS_DES_IEG = {
     "duree_un_an_plus_tot": ((1953, 1, 1), (1976, 1), (1996, 1), range(2000, 2004), (2018, 1), 8),
     # La durée se compte au mois : militaire dix-huit ans, de mai 1977 à avril 1995, soixante-douze
     # trimestres et les quatorze du cinquième ; dix-huit ans et demi aux IEG au 31 octobre 2016,
-    # soixante-quatorze trimestres. Restent trente-huit mois, douze trimestres entiers.
-    "duree_en_octobre": ((1956, 6, 1), (1977, 5), (1995, 5), (2002, 2005, 2010), (2020, 1), 12),
+    # soixante-quatorze trimestres. Restent vingt mois, six trimestres entiers.
+    "duree_en_octobre": ((1953, 6, 1), (1977, 5), (1995, 5), (2002, 2005, 2010), (2018, 7), 6),
     # Entré à l'armée en novembre, deux mois de 1975 qui n'y valident aucun trimestre : vingt ans
     # au 31 octobre 1995, quatre-vingts trimestres et les seize du cinquième, puis seize années
     # aux IEG au 31 octobre 2016. Restent quatorze mois, quatre trimestres entiers.
@@ -237,10 +239,10 @@ CAS_DES_IEG = {
 @pytest.mark.parametrize("cle", CAS_DES_IEG)
 def test_la_surcote_des_ieg_se_compte_au_dela_de_cent_soixante_trimestres(simulateur, cle):
     """« Le nombre de trimestres nécessaires pour atteindre le seuil de déclenchement de la
-    surcote » est de 160 pour les droits ouverts jusqu'au 30 juin 2013, et la période de surcote
-    commence « le lendemain (jour inclus) du jour de l'atteinte » de ce seuil ; les bonifications
-    militaires n'y comptent que si elle commence « avant le 1er janvier 2017 » (circulaire de la
-    CNIEG n° 2024-04, § 2 et 3)."""
+    surcote » est de 160 pour les droits ouverts jusqu'au 30 juin 2013, la durée requise ensuite,
+    et la période de surcote commence « le lendemain (jour inclus) du jour de l'atteinte » de ce
+    seuil ; les bonifications militaires n'y comptent que si elle commence « avant le 1er janvier
+    2017 » (circulaire de la CNIEG n° 2024-04, § 2 et 3)."""
     (annee, mois, jour), armee, ieg, trous, effet, trimestres = CAS_DES_IEG[cle]
 
     def age(date) -> float:
@@ -262,6 +264,27 @@ def test_la_surcote_des_ieg_se_compte_au_dela_de_cent_soixante_trimestres(simula
                    if p.regime == "ieg")
     lu = float(TAUX_DU_DETAIL.search(pension.detail).group(1).replace(",", "."))
     assert lu == pytest.approx(TAUX_PLEIN * (1.0 + 0.0125 * trimestres), abs=5e-4 + 1e-9)
+
+
+@pytest.mark.parametrize("naissance, actifs, age", [
+    # « Droit à pension ouvert avant 2025 » : dix-sept ans actifs ouvrent en janvier 2024, à
+    # cinquante-sept ans, celui de l'agent né en 1967 ; onze, à cinquante-neuf, celui de 1965.
+    (1967, 17, 62), (1965, 11, 62), (1963, 5, 62), (1961, 17, 61 + 8 / 12),
+    # « Droit à pension ouvert à/c de 2025 ».
+    (1967, 14, 63.25), (1965, 5, 62.75), (1963, 0, 62.25), (1969, 17, 63.75), (1970, 17, 64),
+])
+def test_aux_ieg_l_age_de_la_surcote_tient_au_mois_ou_le_droit_s_ouvre(simulateur, naissance,
+                                                                       actifs, age):
+    """Le tableau de l'« âge légal d'ouverture du droit à pension » au-delà duquel la CNIEG compte
+    la surcote (circulaire n° 2024-04, § 2)."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe="H",
+        age_liquidation=64, macro=simulateur.macro,
+        metiers=[Metier(affiliation="agent_ieg", age_debut=18)],
+        invalidite={"services_actifs_ieg": actifs})
+    periode = simulateur.catalogue["ieg"].a_la_date(date_d_effet(carriere))
+    lu = ouvrir.age_surcote(simulateur.scenario_actuel, periode, carriere)
+    assert lu == pytest.approx(age, abs=0.005)
 
 
 #: Les cinq autres règlements : leur statut, leur régime.

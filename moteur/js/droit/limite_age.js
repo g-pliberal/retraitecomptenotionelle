@@ -35,6 +35,7 @@ import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import { servicesActifsRequis } from "./compter.js";
 import { rangerLeServiceNational, regimesInterpenetres, statutsRoutesVers } from "./coordonner.js";
+import { moisDesServicesClasses } from "./ieg.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 
 export const FICHE_DE_LA_LIMITE = "limite_age_fonction_publique";
@@ -277,8 +278,9 @@ function morceaux(carriere, version, classe) {
 
 /**
  * La limite, en mois, d'une version qui demande des années de services dans
- * l'emploi (`services_requis`), celle du décret n° 54-50, le service national que
- * le régime prend compris. Voir `_au_terme_des_services` du Python.
+ * l'emploi (`services_requis`), dont des services actifs (`services_actifs_requis`)
+ * ou insalubres (`services_insalubres_requis`), celle du décret n° 54-50, le service
+ * national que le régime prend compris. Voir `_au_terme_des_services` du Python.
  */
 function auTermeDesServices(moteur, carriere, nom, enMois, parametres) {
   const statuts = new Set();
@@ -289,12 +291,19 @@ function auTermeDesServices(moteur, carriere, nom, enMois, parametres) {
     }
   }
   const plafond = mois(parametres.a_defaut_des_services);
-  const reunis = rangerLeServiceNational(moteur, carriere)
-    .dateDeService(statuts, parametres.services_requis);
-  if (reunis === null) {
+  const rangee = rangerLeServiceNational(moteur, carriere);
+  const reunis = [
+    rangee.dateDeService(statuts, parametres.services_requis),
+    moisDesServicesClasses(moteur, rangee, {
+      services_classes: parametres.services_actifs_requis,
+      services_insalubres: parametres.services_insalubres_requis,
+    }),
+  ];
+  if (reunis.includes(null)) {
     return plafond;
   }
-  return Math.min(Math.max(enMois, mois(carriere.ageAu(reunis.plusMois(1)))), plafond);
+  const dernier = DateMois.depuisRang(Math.max(...reunis.map(({ rang }) => rang)));
+  return Math.min(Math.max(enMois, mois(carriere.ageAu(dernier.plusMois(1)))), plafond);
 }
 
 /**

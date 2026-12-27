@@ -1,0 +1,153 @@
+schema_version: 1
+id: exemptions_de_decote_ieg
+intitule: >-
+  La décote n'atteint pas l'agent des industries électriques et gazières mis en inactivité à la
+  suite d'une invalidité, ni celui dont l'incapacité permanente est d'au moins 80 %, 50 % depuis
+  le 1er janvier 2015 (statut national, annexe 3, article 10, I, a).
+domaine: decote_surcote
+regimes: [ieg]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  la pension d'invalidité que la saisie déclare, ou que la carrière qui finit en invalidité
+  fait présumer, et ce que faisait l'agent quand elle a commencé, ou dans l'année d'avant
+- le mois depuis lequel l'incapacité permanente atteint son taux, et ce taux
+- liquidation.date_effet
+ecrit:
+- la pension des IEG de cet agent, sans coefficient de minoration
+dates_qui_decident:
+- liquidation.date_effet
+# `taux_incapacite` : le taux d'incapacité permanente qui exempte ; `null` quand le régime n'a
+# pas de décote.
+versions:
+- id: sans_decote
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006632496, article: "annexe 3, article 3, § 3, rédaction de 1946", en_vigueur: 1946-06-01, citation: "2 % du salaire ou traitement annuel"}
+  nee_de: LEGIARTI000006632496
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    parametres:
+      taux_incapacite: null
+    droit: l'annexe de 1946 ne connaît pas de décote, et n'en dispense personne
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, faute de décote dans cette rédaction
+- id: incapacite_de_80_pour_cent
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3, article 10, I, a", en_vigueur: 2008-06-30, publie_le: 2008-06-29, lu_le: 2026-12-27}
+  - {id: LEGIARTI000029150159, article: "annexe 3, article 10, I, a", en_vigueur: 2014-06-28, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2015-01-01]
+  contenu:
+    parametres:
+      taux_incapacite: 80
+    droit: >-
+      « Le coefficient de minoration n'est pas applicable : a) Aux agents handicapés dont
+      l'incapacité permanente est au moins égale à 80 % ni aux agents mis en inactivité suite à
+      une invalidité », mot pour mot dans les six rédactions de 2008 à 2014
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits que pour la version suivante
+- id: incapacite_de_50_pour_cent
+  statut: lue
+  textes:
+  - {id: LEGIARTI000030058926, article: "annexe 3, article 10, I, a", en_vigueur: 2015-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000052046924, article: "annexe 3, article 10, I, a", en_vigueur: 2025-08-06, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000030058926
+  bornes:
+    liquidation.date_effet: [2015-01-01, null]
+  contenu:
+    parametres:
+      taux_incapacite: 50
+    droit: >-
+      « Le coefficient de minoration n'est pas applicable : a) Aux agents handicapés dont
+      l'incapacité permanente est au moins égale à 50 % dans les conditions prévues à l'article
+      D. 821-1 du code de la sécurité sociale ni aux agents mis en inactivité suite à une
+      invalidité », mot pour mot dans toutes les rédactions depuis
+    conditions: >-
+      l'incapacité et l'invalidité se constatent « au moment de la liquidation », l'invalidité
+      « sur demande ou par transformation d'office » (CNIEG, circulaire n° 2024/15, § 2)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans les circulaires de la CNIEG n° 2024/05 et 2024/15 et sur ses pages
+    « Retraite après une pension d'invalidité » et « Retraite anticipée liée au handicap, à
+    l'invalidité, à la maladie » : ses exemples d'invalides ne donnent que des dates
+approximations:
+- version: [incapacite_de_80_pour_cent]
+  ecart: >-
+    la saisie déclare une incapacité d'au moins 50 %, qui n'établit pas les 80 % d'avant 2015 :
+    l'agent garde sa décote
+  effet: non mesuré
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    les autres exemptions de l'article ne sont pas servies : l'agent inapte à son emploi, en
+    longue maladie ou accidenté du travail, que le modèle ne laisse pas partir à ces titres (c) ;
+    le travailleur de l'amiante (d) ; depuis 2017, à soixante-cinq ans, le parent d'un enfant
+    handicapé (e) ; depuis 2025, qui part au titre d'une carrière longue (f), sans décote de toute
+    façon, faute de trimestre manquant
+  effet: non mesuré
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    l'ancien agent qu'un autre régime a déclaré invalide garde sa décote : l'article ne vise que
+    « les agents mis en inactivité », quand la CNIEG écrit « Invalides au moment de la
+    liquidation » sans dire de quel régime (circulaire n° 2024/15, § 2)
+  effet: >-
+    une décote de trop si la caisse le lit ainsi : né en janvier 1960, aux IEG de 1984 à 2014,
+    puis dans le privé, invalide fin 2015 et parti à soixante-deux ans, 61,875 % et non 75 %
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  lectures:
+  - type: legifrance
+    reference: >-
+      statut national du personnel des industries électriques et gazières, annexe 3, article 10,
+      I : les rédactions en vigueur depuis le 30 juin 2008, de LEGIARTI000019226006 à
+      LEGIARTI000052046924, dans l'index LEGI à jour au 20 décembre 2026
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/15 du 30 octobre 2024, « La décote », § 2, « Cas de
+      non-application de la décote » : l'incapacité permanente « au moins égale à 50% au moment
+      de la liquidation de la pension » ; les « Invalides au moment de la liquidation de le
+      retraite (sur demande ou par transformation d'office) »
+    date: 2026-12-27
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_15_Decote.pdf
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/05 du 13 mars 2024, « Modifications de situation pendant
+      l'invalidité », § 5.1 : « La pension de vieillesse attribuée consécutivement à l'extinction de la
+      pension d'invalidité […] n'est pas soumise à la décote »
+    date: 2026-12-27
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_05_Modif_situation_invalidit%c3%a9.pdf
+  - type: autre
+    reference: >-
+      CNIEG, page « Retraite anticipée liée au handicap, à l'invalidité, à la maladie », situation
+      n° 5, « vous êtes titulaire d'une pension d'invalidité statutaire » : « Cette retraite est
+      liquidée sans décote »
+    date: 2026-12-27
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/depart-anticipe-lie-handicap.html
+code:
+  javascript: >-
+    moteur/js/droit/ieg.js : sansDecote, situationDeLAgent, sertLInvalidite ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : taux_incapacite
+  tests: [tests/test_exemptions_de_decote_ieg.py]
+  moteur: >-
+    Les trimestres de décote de cette pension sont nuls. L'invalide est celui dont la pension
+    d'invalidité a commencé pendant qu'il était aux IEG, congés et chômage indemnisé compris, ou
+    dans les douze mois suivants s'il n'avait pas pris d'autre emploi, le temps que le régime lui
+    garde ses droits (CNIEG, circulaire n° 2024/05, § 1 ; pour le congé parental, L. 161-9 du code
+    de la sécurité sociale).
+historique:
+- >-
+  2026-12-27 — écrite (action 193) : l'agent de bureau, qui ouvre désormais son droit à
+  soixante-deux ans et plus, aurait subi cette décote.
+effet: >-
+  L'agent de bureau né en janvier 1960, entré à vingt-quatre ans, invalide ou handicapé et parti
+  à soixante-deux ans : quatorze trimestres de décote en moins, soit 75 % et non 61,875 %.

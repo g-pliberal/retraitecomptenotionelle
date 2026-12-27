@@ -8479,19 +8479,20 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 26 décembre 2026.** La page « Les régimes de retraite »
+**Reprise, au 27 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Liste confrontée
 à six IA, à l'Union Retraite. Lire `docs/definitions.md` avant d'ajouter fiche
 ou chiffre. Reste : les effectifs de la Caisse des dépôts et la surcote des
 clercs de notaire, sites rouverts le 28 décembre ; la décote des artisans
-d'avant juin 2009, leur réversion ; l'âge, la décote et la surcote des IEG ;
-celle de trois autres régimes (première note) ; les taux de cotisation de 2027 ;
-le chômage des maîtres du privé aux complémentaires, après 1994 ; la réforme
-calédonienne ; les fiches à une seule année ; les pensions moyennes que la DREES
-n'a pas ; les règlements du port de Strasbourg et des sénateurs, les points d'un
-notaire d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux règles de la
-CNRACL ; les listes de la Cnav, à leur source.
+d'avant juin 2009, leur réversion ; durée minimale et départ des parents aux
+IEG, SNCF, RATP (première note) ; les taux de cotisation de 2027 ; le chômage
+des maîtres du privé aux complémentaires, après 1994 ; la réforme
+calédonienne ; les fiches à une seule année ; les pensions moyennes que la
+DREES n'a pas ; les règlements du port de Strasbourg et des sénateurs, les
+points d'un notaire d'Alsace-Moselle ; l'appel des artisans d'avant 1973 ; deux
+règles de la CNRACL ; les listes de la Cnav, à leur source.
 Notes récentes :
+`193/2026-12-26-l-age-de-depart-des-electriciens.md`,
 `193/2026-12-26-la-surcote-des-cinq-autres-regimes.md`,
 `193/2026-12-26-les-pensions-moyennes.md`,
 `193/2026-12-26-les-services-actifs-des-electriciens.md`.

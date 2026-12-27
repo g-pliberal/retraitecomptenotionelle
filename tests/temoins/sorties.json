@@ -13560,6 +13560,33 @@
   "script": "comparer-droit.mjs",
   "sortie": "3f31ed3c836a32e3"
  },
+ "3b6c526a38de2948": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "22",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "62",
+   "metier2_debut": "45",
+   "metier2_statut": "agent_ieg",
+   "naissance": "1965",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "100e6471eb1cd368"
+ },
  "3b6ddbc000cf994d": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -35760,6 +35787,32 @@
   "script": "comparer-droit.mjs",
   "sortie": "807bbd996a031b13"
  },
+ "a8e71477d187b97d": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "22",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "60",
+   "naissance": "1945",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "services_actifs_ieg": "0",
+   "sexe": "H",
+   "statut": "agent_ieg",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "06324244aa976282"
+ },
  "a8f72c6e64844ac4": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -36044,6 +36097,32 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "7b4af5782bb566a7"
+ },
+ "aa977f9862aa9819": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "22",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "60",
+   "naissance": "1945",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "services_actifs_ieg": "0",
+   "sexe": "H",
+   "statut": "agent_ieg",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "9fa8de115d5454c7"
  },
  "aae97e2cc3747342": {
   "entree": {

@@ -762,16 +762,18 @@ listes:
         valeur: 17
         unite: ans
         appliquee_par: >-
-          bonificationDesServicesClasses (moteur/js/droit/compter.js), qui en lit
-          le nombre dans la fiche bonification_services_classes_ieg
+          bonificationDesServicesClasses (moteur/js/droit/compter.js) et
+          servicesClasses (moteur/js/droit/ieg.js), qui en lisent le nombre dans
+          les fiches bonification_services_classes_ieg et age_ouverture_ieg_actifs
         entrera_a: preparer_la_chronologie
         raison: >-
-          dix-sept ans sont la durée que demande l'âge de départ que le modèle
-          prête à tous ces agents (fiche age_ouverture_ieg_actifs). C'est près
-          de la moyenne de ceux qui en ont : seize ans, sur les pensions de
-          2025. Mais 57 % des agents en poste n'en ont aucune dans leur emploi
-          (CNIEG, annuaire statistique 2025) : le formulaire la demande, et
-          une réponse, zéro compris, prend la place de la présomption
+          dix-sept ans sont la durée que demande l'âge de départ le plus bas,
+          cinq ans avant celui des emplois de bureau (fiche
+          age_ouverture_ieg_actifs). C'est près de la moyenne de ceux qui en
+          ont : seize ans, sur les pensions de 2025. Mais 57 % des agents en
+          poste n'en ont aucune dans leur emploi (CNIEG, annuaire statistique
+          2025) : le formulaire la demande, et une réponse, zéro compris, prend
+          la place de la présomption
       residence_en_france:
         dit: >-
           l'assuré qui ne déclare pas de résidence hors de France réside en

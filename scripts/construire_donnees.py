@@ -913,8 +913,8 @@ def _champs_du_paquet(p) -> dict:
                 "cotisation_forfaitaire_euros": p.cotisation_forfaitaire_euros,
                 "cotisation_forfaitaire_annee": p.cotisation_forfaitaire_annee,
                 "avantages_non_contributifs": list(p.avantages_non_contributifs),
-                # Deux périodes le posent, celles de 2025 des IEG et de la
-                # CRPCEN : absent, le moteur JavaScript le lit faux.
+                # La période de 2025 de la CRPCEN le pose : absent, le moteur
+                # JavaScript le lit faux.
                 **({"age_taux_plein_a_l_ouverture": True}
                    if p.age_taux_plein_a_l_ouverture else {}),
                 # Les périodes de la caisse du CESE le posent : absent, le

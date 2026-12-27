@@ -1083,12 +1083,14 @@ def test_depuis_le_28_novembre_2007_l_agent_des_ieg_poursuit_s_il_le_souhaite(si
 def test_la_prolongation_de_l_agent_des_ieg_s_arrete_a_cent_cinquante_trimestres(simulateur):
     """La carrière incomplète ne prolonge pas au-delà de la durée du taux
     maximum moins cent cinquante trimestres : quatre trimestres pour le né en
-    1955, à qui le modèle demande 154 trimestres ; rien pour le né en 1950, à
-    qui il en demande 150 ; le né en 1965, à qui il en demande 168, est arrêté
-    à soixante-dix ans par le plafond de 2023."""
+    1955, à qui le modèle demande 154 trimestres ; rien pour le né en 1950 entré
+    à quarante ans, à qui il en demande 150 ; trois pour celui qui entre à
+    quarante-cinq ans, qui n'a ses quinze ans de services que fin 2009, et en
+    doit 153 ; le né en 1965 est arrêté à soixante-dix ans par le plafond de
+    2023."""
     moteur = simulateur.scenario_actuel
-    for naissance, debut, depart, age in ((1955, 40, 72, 66.0), (1950, 45, 70, 65.0),
-                                          (1965, 45, 75, 70.0)):
+    for naissance, debut, depart, age in ((1955, 40, 72, 66.0), (1950, 40, 70, 65.0),
+                                          (1950, 45, 70, 65.75), (1965, 45, 75, 70.0)):
         carriere = simulateur.carriere_simple(naissance, "H", "agent_ieg", debut, depart)
         radiation = limite_age.radiation(moteur, carriere)
         assert radiation.age == age, naissance

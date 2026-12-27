@@ -54,11 +54,14 @@ liquidation:
     avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion]
     notes: >-
       Statut national du personnel des IEG (décret du 22 juin 1946).
-      Ouverture à 55 ans pour les services actifs ou insalubres, que la
-      fiche porte, et à 60 ans pour les services sédentaires : « 55 ans
-      d'âge, s'il appartient aux services insalubres ou actifs, 60 ans
-      d'âge, s'il appartient aux services sédentaires » (annexe 3, version
-      de 1946, LEGIARTI000006632496).
+      Ouverture à 55 ans pour les services actifs ou insalubres, à 60 ans
+      pour les services sédentaires : « 55 ans d'âge, s'il appartient aux
+      services insalubres ou actifs, 60 ans d'âge, s'il appartient aux
+      services sédentaires » (annexe 3, version de 1946,
+      LEGIARTI000006632496). L'âge de chaque agent, à toutes les périodes,
+      est dans la fiche `age_ouverture_ieg_actifs`, selon ses années de
+      services actifs ; `age_ouverture`, ici, n'est que celui des services
+      actifs.
       SIX POUR CENT DE RETENUE DE 1946 À 1983 : l'annexe 3 du statut
       national (LEGIARTI000006632496, version de 1946) évalue les «
       retenues participations, prestations, pensions » d'un agent qui
@@ -73,7 +76,6 @@ liquidation:
     age_taux_plein: 62
     duree_requise_trimestres: 160
     duree_requise_par_generation: duree_requise_par_generation
-    age_table: ieg_actif_2011
     duree_requise_table: [ieg_2014]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
@@ -127,8 +129,7 @@ liquidation:
     age_taux_plein: 62
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
-    age_table: ieg_actif_2011
-    duree_requise_table: [ieg_2014]
+    duree_requise_table: [ieg_2014, ieg_calendrier_a_60]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -140,30 +141,30 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion]
     notes: >-
-      LE RELÈVEMENT DE 2017 EST ÉTALÉ PAR GÉNÉRATION, quatre mois par
-      année de naissance : l'annexe 3 du statut national, dans sa version
-      du 21 mars 2011 (LEGIARTI000023733902, décret n° 2011-290) fixe
-      l'âge d'ouverture de la catégorie services actifs (cinquante-sept
-      ans) à cinquante-cinq ans pour les agents nés avant 1962, puis
-      quatre mois de plus par année de naissance jusqu'à cinquante-sept
-      ans pour les agents nés à compter de 1967 ; soixante à soixante-deux
-      ans, générations 1957 à 1962, pour les services sédentaires. La
-      fiche le lit PAR GÉNÉRATION (`age_table`) : chaque agent a l'âge de
-      sa génération, quelle que soit l'année où il part, et non celui de
-      la seule génération qui l'atteint l'année de la liquidation, comme
-      le faisaient ses périodes annuelles. L'âge de référence de la décote
-      (`bareme_decote: decote_regimes_speciaux`) suit, cinq ans au-dessus. LA
-      DURÉE REQUISE SE LIT À LA DATE OÙ L'AGENT RÉUNIT LES CONDITIONS,
-      pour les retraités comme pour les actifs. La réforme de 2008 la fait
-      monter de 151 à 166 trimestres selon cette date, de juillet 2008 à
-      juillet 2018 (`duree_requise_calendrier: regimes_speciaux_2008`) ;
-      la table par génération de 2014 ne vaut qu'à compter du 1er juillet
-      2019, et celle de 2023 qu'à compter du 1er janvier 2025, les décrets
-      gardant « les règles applicables avant » à qui a réuni les
-      conditions plus tôt (`duree_requise_table`, essayées dans l'ordre).
-      La fiche opposait à tous la table commune par génération : 167
-      trimestres à un agent né en 1960 parti en 2010, dont le droit en
-      demande 154.
+      L'ÂGE EST CELUI DES SERVICES DE L'AGENT ET DE SA GÉNÉRATION, que la
+      fiche `age_ouverture_ieg_actifs` porte depuis le 26 décembre 2026 :
+      l'annexe 3 du statut national, dans sa version du 21 mars 2011
+      (LEGIARTI000023733902, décret n° 2011-290), étale son relèvement de
+      quatre mois par année de naissance, de soixante à soixante-deux ans
+      pour les services sédentaires, générations 1957 à 1962, de
+      cinquante-cinq à cinquante-sept ans avec dix-sept ans de services
+      actifs, générations 1962 à 1967. L'âge de référence de la décote
+      (`age_reference_decote_ieg`) suit, cinq ans au-dessus. LA DURÉE
+      REQUISE SE LIT À LA DATE OÙ L'AGENT RÉUNIT LES CONDITIONS, pour les
+      retraités comme pour les actifs. La réforme de 2008 la fait monter de
+      151 à 166 trimestres selon cette date, de juillet 2008 à juillet 2018
+      (`duree_requise_calendrier: regimes_speciaux_2008`) ; la table par
+      génération de 2014 ne vaut qu'à compter du 1er juillet 2019, et celle
+      de 2023 qu'à compter du 1er janvier 2025, les décrets gardant « les
+      règles applicables avant » à qui a réuni les conditions plus tôt
+      (`duree_requise_table`, essayées dans l'ordre). La fiche opposait à
+      tous la table commune par génération : 167 trimestres à un agent né en
+      1960 parti en 2010, dont le droit en demande 154.
+      L'AGENT SÉDENTAIRE, QUI PART APRÈS SOIXANTE ANS, DOIT LA DURÉE DE SES
+      SOIXANTE ANS : l'article 9-1 de l'annexe 3, qui vaut pour les pensions
+      prenant effet à compter de 2017, retient « celle qui est en vigueur
+      lorsque les agents atteignent l'âge de soixante ans »
+      (`ieg_calendrier_a_60`, et `age_de_lecture` de la table de 2014).
       L'AGENT QUI RÉUNIT LES CONDITIONS AVANT SOIXANTE ANS DOIT, DE 2017 À
       2024, LA DURÉE DE LA GÉNÉRATION QUI ATTEINT CET ÂGE CE MOIS-LÀ :
       l'article 9-1 de l'annexe 3 lui oppose « celle exigée des agents
@@ -178,9 +179,7 @@ liquidation:
     age_taux_plein: 62
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
-    age_table: ieg_actif_2023
-    age_taux_plein_a_l_ouverture: age_reference_decote_ieg
-    duree_requise_table: [ieg_actif_17, ieg_2014]
+    duree_requise_table: [ieg_2014, ieg_calendrier_a_60]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
@@ -192,66 +191,49 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion]
     notes: >-
-      L'ÂGE DES SERVICES ACTIFS SUIT LE CALENDRIER DE L'ARTICLE 45, ET NON
-      LE SEUL ARTICLE 16. Le décret n° 2023-692 du 28 juillet 2023 réécrit
-      l'article 16 de l'annexe 3 — l'âge des actifs devient « l'âge
-      mentionné à l'article L. 161-17-2 du code de la sécurité sociale […]
-      abaissé de cinq ans » —, mais le 2° du V de l'article 45, dans sa
-      version en vigueur (LEGIARTI000052046924, lue le 23 septembre 2026),
-      ne l'applique qu'« aux agents nés à compter du 1er janvier 1975 » et
-      l'abaisse pour les autres : cinquante-cinq ans avant 1962, quatre
-      mois de plus par génération jusqu'à cinquante-sept ans pour 1967,
-      trois mois de plus ensuite jusqu'à cinquante-huit ans et neuf mois
-      pour 1974. La fiche portait cinquante-huit ans et neuf mois dès 2025
-      et cinquante-neuf ans dès 2027, lus dans l'article 16 seul : jusqu'à
-      six trimestres trop tard pour les générations 1968 à 1974. Elle le
-      lit désormais PAR GÉNÉRATION (`age_table: ieg_actif_2023`), pour
-      tous les agents, et non pour la seule génération qui l'atteint
-      l'année de la liquidation. LA SUSPENSION DE 2026 N'Y CHANGE RIEN :
-      pour les nés à compter de 1975, L. 161-17-2 donne soixante-quatre
-      ans dans sa rédaction suspendue comme dans la précédente, et le
-      calendrier des générations antérieures est écrit dans l'annexe, que
-      l'article 105 de la loi du 30 décembre 2025 ne touche pas. LA
-      SURCOTE ne se compte qu'au-delà de l'âge du 1° du I de l'article 16
-      (II de l'article 10), dont le 1° du V de l'article 45 écrit le même
-      calendrier que la SNCF et la RATP, soixante ans avant 1957,
-      soixante-quatre ans à compter de 1970
-      (`age_surcote_regimes_speciaux`). La durée requise est celle du I
-      bis de l'article 45, une table par durée de services actifs ; l'âge
-      d'ouverture de la fiche, l'âge légal abaissé de cinq ans, est celui
-      des dix-sept ans, et la fiche lit leur table (`duree_requise_table:
-      ieg_actif_17`) : 170 trimestres pour les nés de 1968 à 1970, 171
-      pour 1971-1972, 172 à compter de 1973, et en deçà la table d'avant
-      le décret n° 2023-692 — 169 pour 1964-1966, 170 pour 1967. Elle
-      portait la table commune, suspension de 2026 comprise, que l'annexe
-      n'a pas reprise. Le régime est fermé aux agents recrutés à compter
-      du 1er septembre 2023 (annexe 3, art. 1er), ce que le routage porte.
+      L'ÂGE SUIT LE CALENDRIER DE L'ARTICLE 45, ET NON LE SEUL ARTICLE 16.
+      Le décret n° 2023-692 du 28 juillet 2023 réécrit l'article 16 de
+      l'annexe 3 — l'âge des actifs devient « l'âge mentionné à l'article
+      L. 161-17-2 du code de la sécurité sociale […] abaissé de cinq ans »
+      —, mais le V de l'article 45, dans sa version en vigueur
+      (LEGIARTI000052046924), ne l'applique qu'« aux agents nés à compter du
+      1er janvier 1975 » et l'abaisse pour les autres, comme celui des
+      sédentaires avant 1970 : la fiche `age_ouverture_ieg_actifs` porte ce
+      calendrier, et l'abaissement que donnent les services actifs. LA
+      SUSPENSION DE 2026 N'Y CHANGE RIEN : pour les nés à compter de 1970,
+      L. 161-17-2 donne soixante-quatre ans dans sa rédaction suspendue comme
+      dans la précédente, et le calendrier des générations antérieures est
+      écrit dans l'annexe, que l'article 105 de la loi du 30 décembre 2025 ne
+      touche pas. LA SURCOTE ne se compte qu'au-delà de l'âge du 1° du I de
+      l'article 16 (II de l'article 10), celui des sédentaires, soixante ans
+      avant 1957, soixante-quatre ans à compter de 1970, et soixante-deux au
+      plus à qui a ouvert son droit avant 2025 (`age_surcote_regimes_speciaux`).
+      LA DURÉE REQUISE EST CELLE DE L'ABAISSEMENT DE L'AGENT : l'article 45
+      écrit une table par durée de services actifs (I bis) et celle des
+      sédentaires (I), que la fiche `duree_requise_ieg` désigne
+      (`table_par_anticipation`) — avec cinq ans d'abaissement, 170 trimestres
+      pour les nés de 1968 à 1970, 171 pour 1971-1972, 172 à compter de 1973 ;
+      sans services actifs, 169 pour 1963, 170 pour 1964-1965, 171 pour
+      1966-1967, 172 à compter de 1968 — et, en deçà, la table d'avant le
+      décret n° 2023-692 (`duree_requise_table`). La fiche portait la table
+      commune, suspension de 2026 comprise, que l'annexe n'a pas reprise. Le
+      régime est fermé aux agents recrutés à compter du 1er septembre 2023
+      (annexe 3, art. 1er), ce que le routage porte.
       L'ÂGE DE RÉFÉRENCE EST L'ÂGE MINIMUM MAJORÉ DE TROIS ANS, ET NON DE
-      CINQ, DEPUIS LE 1er JANVIER 2025. Le I de l'article 10 de l'annexe
-      3, dans sa version en vigueur (LEGIARTI000052046924, lue le 22
-      septembre 2026), compte les trimestres de minoration jusqu'à « un
-      âge de référence correspondant à l'âge minimum d'ouverture du droit
-      à pension applicable à l'assuré majoré de trois ans ou, lorsque
-      celui-ci relève du 7° de l'article 16, de cinq ans » ; et son
-      article 45 fixe, « pour les pensions prenant effet à compter du 1er
-      janvier 2025 », l'âge d'annulation à soixante-deux ans pour les
-      agents du 2° du I de l'article 16 nés avant le 1er janvier 1975. La
-      fiche portait l'âge d'ouverture majoré de CINQ ans — 63,75 puis 64
-      ans —, règle d'avant la réforme de 2023 : elle décotait un agent
-      liquidant à soixante-deux ans de sept trimestres de trop, soit 8,75
-      % de pension. La CNIEG l'écrit de son côté en toutes lettres : « à
-      compter du 1er janvier 2025 […] âge minimum + 3 ans (sauf
-      exceptions) », « de façon à maintenir un âge d'annulation de la
-      décote au plus tard à 67 ans ».
+      CINQ, à qui ouvre son droit depuis le 1er janvier 2025 : l'article 45
+      fixe, tant que l'âge monte, l'âge d'annulation à soixante-deux ans pour
+      cinq ans d'abaissement, un an de plus par année d'abaissement en moins,
+      soixante-sept ans pour les sédentaires (`age_reference_decote_ieg`). La
+      CNIEG l'écrit de son côté : « à compter du 1er janvier 2025 […] âge
+      minimum + 3 ans (sauf exceptions) », « de façon à maintenir un âge
+      d'annulation de la décote au plus tard à 67 ans ».
       QUI A OUVERT SON DROIT AVANT LE 1er JANVIER 2025 GARDE L'ÂGE D'AVANT :
       la CNIEG maintient « les paramètres en vigueur avant la réforme,
       quelle que soit la date d'effet de la retraite IEG (cf art. 45 - I ter
       de l'annexe III) » (circulaire n° 2024/15, § 3), c'est-à-dire l'âge
-      minimum majoré de cinq ans, dont se retranche la diminution de l'année
-      ; la période le lit dans celle de 2017 à 2024
-      (`age_taux_plein_a_l_ouverture`). Un agent né en janvier 1965, dont le
-      droit s'ouvre en mai 2021, parti à soixante ans en janvier 2025,
-      perdait quatre trimestres de décote au lieu de deux.
+      minimum majoré de cinq ans, dont se retranche la diminution de l'année.
+      Un agent actif né en janvier 1965, dont le droit s'ouvre en mai 2021,
+      parti à soixante ans en janvier 2025, perd deux trimestres de décote.
       LA DURÉE REQUISE SE LIT À LA DATE OÙ
       L'AGENT RÉUNIT LES CONDITIONS, pour les retraités comme pour les
       actifs. La réforme de 2008 la fait monter de 151 à 166 trimestres
@@ -402,7 +384,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "121d3cd7713d"}
+  relue: {le: 2026-12-26, regle: "0977808ac01c"}
   ident: cnieg
   rang: 260
   famille: special
@@ -417,5 +399,5 @@ caisse:
     Une taxe sur vos factures d'électricité et de gaz, la contribution
     tarifaire d'acheminement, paie une part de ces pensions.
   simulateur: >-
-    Le minimum de pension n'y est pas.
+    Le minimum de pension et le départ anticipé des parents n'y sont pas.
   chiffres: {suivi: cor, code: cnieg, tete: [CCSS, DREES]}

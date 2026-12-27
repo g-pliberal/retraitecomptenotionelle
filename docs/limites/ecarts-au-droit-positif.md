@@ -177,15 +177,18 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   L'année d'invalidité de l'agent rétabli au régime général n'y passe pas.
 - **Les services actifs des industries électriques et gazières.** L'employeur
   classe les emplois, et le statut saisi ne le dit pas. Le formulaire demande à
-  l'agent ses années de services actifs et insalubres, que sa pension bonifie
-  d'un sixième et d'un tiers s'il est recruté avant 2009 ; à qui ne répond pas,
-  le modèle prête dix-sept ans de services actifs, trop pour l'agent sédentaire
-  (fiche `bonification_services_classes_ieg`). La réponse ne change pas encore
-  l'âge du départ, la durée requise, l'âge où la décote s'annule ni la limite
-  d'âge d'avant 2008 : ce sont ceux de dix-sept ans de services actifs, jusqu'à
-  cinq ans avant ceux du sédentaire. L'agent sorti avant juillet 2008 est
-  supposé avoir rendu à la caisse le reliquat de cotisations qu'elle lui aurait
-  versé, sans quoi il n'a pas de pension.
+  l'agent ses années de services actifs et insalubres : elles avancent son âge
+  de départ, jusqu'à cinq ans, règlent la durée requise et l'âge où sa décote
+  s'annule (fiche `age_ouverture_ieg_actifs`), et bonifient sa pension d'un
+  sixième et d'un tiers s'il est recruté avant 2009. À qui ne répond pas, le
+  modèle prête dix-sept ans de services actifs, trop pour l'agent de bureau : la
+  page de résultats le dit. Il prend ces années pour les premières de l'emploi,
+  ce qui ouvre trop tôt le droit de l'agent passé tard aux services actifs. Il ne
+  sert ni le départ anticipé des parents, que la page signale à ceux qu'il
+  touche, ni celui de l'agent inapte ou accidenté du travail ; et qui avait droit
+  à un départ pour carrière longue avant 2025 n'en garde pas les règles d'alors.
+  L'agent sorti avant juillet 2008 est supposé avoir rendu à la caisse le reliquat
+  de cotisations qu'elle lui aurait versé, sans quoi il n'a pas de pension.
 - **La durée minimale de trois régimes spéciaux.** La SNCF, la RATP et les
   industries électriques et gazières ne servent de pension qu'après quinze ans
   de services, un an depuis juillet 2008. Le modèle en sert encore une à qui ne
@@ -419,10 +422,10 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   (`limite_age_banque_de_france`) ; approché : son niveau, les plus hauts
   partant plus tard jusqu'aux nés de 1955, traité comme les autres. Depuis
   l'étape 9, l'agent des IEG est admis d'office à la retraite de 1954 au
-  27 novembre 2007, à l'ouverture de son droit s'il a vingt-cinq ans de
-  services, à soixante ans au plus tard (décret n° 54-50, lu dans sa citation
-  par un arrêt) ; approché : l'agent, présumé actif comme sa pension, l'est à
-  cinquante-cinq ans, le sédentaire l'étant à soixante. Depuis l'étape 10, le
+  27 novembre 2007, à cinquante-cinq ans s'il a vingt-cinq ans de services dont
+  quinze de services actifs, ou dix d'insalubres, à soixante ans sinon (décret
+  n° 54-50, lu dans sa citation par un arrêt) ; approché : qui ne dit rien de ses
+  services actifs est présumé les avoir. Depuis l'étape 10, le
   mineur a la sienne, l'âge d'ouverture de sa pension, cinquante-cinq ans
   (`limite_age_mines`, décret n° 54-51) ; approché : présumé maintenu dans
   l'intérêt du service jusqu'à son départ, il n'est jamais radié par elle, et
@@ -514,13 +517,17 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   taux plein, la pension majorée, l'Agirc-Arrco, l'Ircantec et la
   complémentaire des indépendants sans coefficient ; sans cette durée,
   l'incapacité fait partir au taux plein à soixante-deux ans, et le
-  fonctionnaire handicapé n'a jamais de décote. Restent dehors les départs
+  fonctionnaire handicapé n'a jamais de décote, non plus que l'agent des
+  industries électriques et gazières, handicapé ou invalide (fiche
+  `exemptions_de_decote_ieg`). Restent dehors les départs
   d'avant 2015, quand le taux exigé était de <!--chiffre:valeur(data/reference/regles/retraite_anticipee_handicap.yaml:versions.id=travailleurs_handicapes_2011.contenu.parametres.taux_incapacite)-->80<!--/--> %, que la saisie n'établit pas ;
   la reconnaissance de la qualité de travailleur handicapé, qui compte pour les
   périodes d'avant 2016 ; la commission qui valide des périodes sans
   justificatif ; une incapacité interrompue ; les régimes que la fiche
   `retraite_anticipee_handicap` ne nomme pas — non-salariés agricoles,
-  professions libérales, avocats, cultes, régimes spéciaux — ; la majoration de
+  professions libérales, avocats, cultes, régimes spéciaux, dont la CRPCEN,
+  l'Opéra et la Comédie-Française, qui dispensent aussi de décote l'invalide et
+  le handicapé — ; la majoration de
   qui part à l'âge légal sans l'avoir demandée, que la Cnav compare à une
   retraite anticipée fictive ; et la réversion, que la Cnav calcule sur la
   pension non majorée. L'inaptitude, la pension d'invalidité et la radiation pour

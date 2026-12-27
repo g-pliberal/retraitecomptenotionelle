@@ -1,15 +1,18 @@
 schema_version: 1
 id: age_ouverture_ieg_actifs
 intitule: >-
-  L'agent des industries électriques et gazières en services actifs ouvre son droit à
-  pension à cinquante-cinq ans depuis le statut de 1946, avec quinze ans de services
-  actifs depuis le 1er juillet 2008 ; depuis le 21 mars 2011, avec dix-sept ans, à un âge
-  relevé de quatre mois par génération née depuis 1962, cinquante-sept ans pour 1967 ;
-  pour les pensions de 2025 et après, de trois mois par génération jusqu'à cinquante-huit
-  ans et neuf mois pour 1974, puis à l'âge de L. 161-17-2 abaissé de cinq ans,
-  cinquante-neuf ans, que la suspension de 2026 ne change pas. Sa surcote, que la réforme
-  de 2008 crée, ne court qu'au-delà de soixante ans, puis de l'âge du 1° du I de l'article
-  16, relevé par génération jusqu'à soixante-quatre ans pour 1970.
+  L'agent des industries électriques et gazières ouvre son droit à pension à l'âge des
+  services sédentaires : soixante ans, relevés par génération née depuis 1957 jusqu'à
+  soixante-deux ans pour 1962 dans les pensions prises depuis le 21 mars 2011, puis jusqu'à
+  soixante-quatre ans pour 1970 dans celles de 2025 et après. Ses années de services actifs,
+  insalubres et militaires abaissent cet âge : d'un an pour trois années, de deux pour six,
+  de trois pour neuf, de quatre pour douze, de cinq pour quinze, ou pour dix de services
+  insalubres ; le décret du 18 mars 2011 porte ces durées à cinq, huit, onze, quatorze et
+  dix-sept ans, de quatre mois par an de 2017 à 2022. L'âge abaissé suit celui des
+  sédentaires nés autant d'années plus tôt : avec cinq ans d'abaissement, cinquante-cinq ans
+  avant 1962, cinquante-neuf depuis 1975, que la suspension de 2026 ne change pas. Depuis
+  2025, l'invalide du régime l'ouvre à soixante-deux ans au plus tard. La
+  surcote, que la réforme de 2008 crée, ne court qu'au-delà de l'âge des sédentaires.
 domaine: age
 regimes: [ieg]
 etape: ouvrir_le_droit
@@ -18,20 +21,40 @@ etat: approchee
 lit:
 - la date de naissance de l'agent, dont la génération se lit au mois
 - >-
-  le statut d'agent des industries électriques et gazières, présumé en services actifs,
-  ses années de services actifs et sa durée minimale de services présumées acquises
-- la date d'effet de la pension, qui désigne la rédaction de l'annexe 3
+  ses années de services actifs et de services insalubres, celles qu'il déclare
+  (`services_actifs_ieg`, `services_insalubres_ieg`) ou, s'il n'en dit rien, les dix-sept
+  années de services actifs que la fiche lui présume, et l'année de service national que le
+  régime compte (`service_national_regimes_speciaux`)
+- >-
+  les mois de ses services au régime, congés compris, où se cherche celui qui lui donne la
+  durée minimale et les années de services classés ; d'un relevé, les trimestres de chaque
+  année, trois mois chacun
+- le mois où commence sa pension d'invalidité, quand le régime la sert
+- >-
+  la rédaction de l'annexe 3 en vigueur quand ses conditions sont réunies, à quelque date
+  qu'il demande sa pension
 ecrit:
 - >-
-  l'âge d'ouverture du droit à pension de l'agent, d'où partent le mois où son droit
-  s'ouvre, la durée requise qui s'y lit (`duree_requise_ieg`) et l'âge d'annulation de sa
-  décote (`age_reference_decote_ieg`)
-- l'âge au-delà duquel ses trimestres comptent pour la surcote (II de l'article 10)
+  l'âge d'ouverture du droit à pension de l'agent, le mois où ses conditions sont réunies et
+  les années dont cet âge est abaissé, d'où partent la durée requise (`duree_requise_ieg`)
+  et l'âge d'annulation de sa décote (`age_reference_decote_ieg`)
+- >-
+  le mois où l'agent a ses quinze ans de services classés, que lit la mise en inactivité
+  d'office d'avant 2007 (`limite_age_ieg`)
+- >-
+  l'âge au-delà duquel ses trimestres comptent pour la surcote (II de l'article 10), celui des
+  services sédentaires dans la rédaction sous laquelle son droit s'ouvre
 dates_qui_decident:
 - liquidation.date_effet
 versions:
 - id: statut_de_1946
   statut: lue
+  hypothese: >-
+    le texte de 1946 ne dit ni combien d'années de services actifs font l'agent actif, ni
+    que moins d'années abaissent l'âge d'autant moins : l'échelle est celle que le Conseil
+    d'orientation des retraites décrit à la veille de la réforme de 2008, et le modèle
+    l'applique depuis 1946 ; il en écarte l'année d'appel à chaque marche, quand la
+    circulaire PERS 70 ne parle que des quinze ans
   textes:
   - {id: LEGIARTI000006632496, article: "statut national, annexe 3, article 3, § 1 à 3, rédaction de 1946", en_vigueur: 1946-06-01, citation: "Les agents mères de famille ayant eu trois enfants bénéficieront d'une bonification d'âge et de service d'une année par enfant"}
   nee_de: LEGIARTI000006632496
@@ -39,8 +62,17 @@ versions:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:
     parametres:
-      ages_des_actifs: {1900: 55}
-      ages_de_surcote: null
+      ages_des_sedentaires: {1900: 60}
+      anticipations:
+      - {annees: 5, services_classes: 15, services_insalubres: 10}
+      - {annees: 4, services_classes: 12}
+      - {annees: 3, services_classes: 9}
+      - {annees: 2, services_classes: 6}
+      - {annees: 1, services_classes: 3}
+      duree_minimale_de_services: 15
+      services_classes_presumes: 17
+      service_national_classe: false
+      relevement_en_mois: {}
     droit: >-
       « Pour avoir droit aux prestations : pension d'ancienneté, un agent doit avoir 55 ans
       d'âge, s'il appartient aux services insalubres ou actifs, 60 ans d'âge, s'il
@@ -49,12 +81,27 @@ versions:
       l'âge requis pour la pension d'ancienneté » (article 3, § 1 et 2) ; rien ne majore
       les années passées au-delà, la pension ne pouvant « dépasser 75 % du salaire » (§ 3)
     conditions: >-
-      « Les agents mères de famille ayant eu trois enfants bénéficieront d'une bonification
-      d'âge et de service d'une année par enfant » (§ 1) ; le texte ne dit pas combien
-      d'années de services actifs font l'agent actif, quinze selon la circulaire PERS 70 du
-      21 mai 1952, connue par sa citation (Cour de cassation, 9 mars 2016, n° 14-25.840)
-    beneficiaire: l'agent des services actifs ou insalubres
+      « 55 ans pour les autres catégories classées actives de la RATP [...], IEG (avec 10 ans
+      de services classés insalubres ou 15 ans de services classés actifs ; en-deçà, la
+      réduction de l'âge d'ouverture du droit est d'1 an pour 3 ans de services actifs) »
+      (Conseil d'orientation des retraites, séance du 11 février 2009, document n° 7) ; ces
+      quinze ans sont « au moins 15 années de services effectifs civils dans un emploi classé
+      dans la catégorie actif » (circulaire PERS 70 du 21 mai 1952, connue par sa citation,
+      Cour de cassation, 9 mars 2016, n° 14-25.840) : l'année d'appel n'y entre pas, que le
+      texte ne tient pour services actifs que « pour le décompte des prestations » (article
+      1er, § 4) ; l'invalide « continuera à être considéré comme en service pour l'obtention
+      des prestations pension d'ancienneté » (article 4, 2°, § 2) ; la réforme de 2008 est le « maintien d'une condition de durée minimale de
+      quinze ans de services pour bénéficier des anticipations de départ » (EDF, même séance,
+      document n° 12) ; « Les agents mères de famille ayant eu trois enfants bénéficieront
+      d'une bonification d'âge et de service d'une année par enfant » (§ 1), que le modèle ne
+      sert pas
+    beneficiaire: >-
+      les agents des services actifs, insalubres et sédentaires, chacun à son âge
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 26 décembre 2026, sur les pages de la CNIEG, dans ses circulaires n° 2024/15 et 2025/02
+    et dans les documents n° 7 et 12 du Conseil d'orientation des retraites (11 février 2009) :
+    tous les agents pris en exemple y partent après le 1er juillet 2008
 - id: reforme_de_2008
   statut: lue
   textes:
@@ -65,25 +112,40 @@ versions:
     liquidation.date_effet: [2008-07-01, 2011-03-21]
   contenu:
     parametres:
-      ages_des_actifs: {1900: 55}
-      ages_de_surcote: {1900: 60}
-      services_actifs_requis: 15
+      ages_des_sedentaires: {1900: 60}
+      anticipations:
+      - {annees: 5, services_classes: 15, services_insalubres: 10}
+      - {annees: 4, services_classes: 12}
+      - {annees: 3, services_classes: 9}
+      - {annees: 2, services_classes: 6}
+      - {annees: 1, services_classes: 3}
+      duree_minimale_de_services: 15
+      services_classes_presumes: 17
+      service_national_classe: true
+      relevement_en_mois: {}
     droit: >-
       « La liquidation de la pension de vieillesse intervient sur demande : 1° Lorsque
       l'agent a atteint au moins l'âge de soixante ans ; 2° Lorsque l'agent a atteint au
       moins l'âge de cinquante-cinq ans s'il totalise quinze ans de services effectifs
       actifs, insalubres et militaires ou dix ans de services effectifs insalubres »,
       l'âge de soixante ans étant abaissé « de un an par tranche de trois ans » de services
-      actifs pour qui en a moins, sous une durée minimale de quinze ans de services
-      (article 16, I) ; la surcote ne compte que les trimestres « cotisés et effectués après
+      actifs pour qui en a moins ; « Pour bénéficier de ces dispositions, l'agent doit
+      justifier d'une durée minimale de services de quinze ans telle que définie à l'article
+      1er » (article 16, I) ; la surcote ne compte que les trimestres « cotisés et effectués après
       le 1er juillet 2008, au-delà de l'âge de soixante ans » (article 10, II)
     conditions: >-
-      le décret n° 2008-627 « entre en vigueur le 1er juillet 2008 » (article 2) ; la
-      rédaction du 1er janvier 2009 ne change, à l'article 10, que le décompte des
+      « L'agent placé en position d'invalidité conserve le bénéfice du classement dans la
+      catégorie actifs ou insalubres de l'emploi qu'il occupait avant sa mise en invalidité
+      uniquement pour la détermination de l'âge d'ouverture des droits à pension de vieillesse »
+      (article 37), mot pour mot dans les rédactions suivantes ;
+      le décret n° 2008-627 « entre en vigueur le 1er juillet 2008 » (article 2) : l'agent
+      que seule l'année d'appel fait partir plus tôt, comme il l'ouvre, réunit ses conditions
+      ce jour-là au plus tôt ; la rédaction du 1er janvier 2009 ne change, à l'article 10, que le décompte des
       trimestres de surcote, « les trimestres entiers cotisés », et garde l'article 16 mot
       pour mot ; les départs anticipés des parents (3° et 4° du I de l'article 16) relèvent
       d'une autre fiche, `depart_anticipe_parents_trois_enfants`, qui les dit non servis
-  exemples: aucun trouvé
+  exemples:
+  - cnieg_surcote_monsieur_e
 - id: reforme_de_2011
   statut: lue
   textes:
@@ -104,38 +166,56 @@ versions:
     liquidation.date_effet: [2011-03-21, 2025-01-01]
   contenu:
     parametres:
-      ages_des_actifs: {1900: 55, 1962: 55.33, 1963: 55.67, 1964: 56, 1965: 56.33, 1966: 56.67, 1967: 57}
-      ages_de_surcote: {1900: 60, 1957: 60.33, 1958: 60.67, 1959: 61, 1960: 61.33, 1961: 61.67, 1962: 62}
-      services_actifs_requis: 17
+      ages_des_sedentaires: {1900: 60, 1957: 60.33, 1958: 60.67, 1959: 61, 1960: 61.33, 1961: 61.67, 1962: 62}
+      anticipations:
+      - {annees: 5, services_classes: 15, services_insalubres: 10}
+      - {annees: 4, services_classes: 12}
+      - {annees: 3, services_classes: 9}
+      - {annees: 2, services_classes: 6}
+      - {annees: 1, services_classes: 3}
+      duree_minimale_de_services: 15
+      services_classes_presumes: 17
+      service_national_classe: true
+      relevement_en_mois: {2017: 4, 2018: 8, 2019: 12, 2020: 16, 2021: 20, 2022: 24}
     droit: >-
       « 1° Lorsque l'agent a atteint au moins l'âge de soixante-deux ans ; 2° Lorsque
       l'agent a atteint au moins l'âge de cinquante-sept ans s'il totalise dix-sept ans de
       services effectifs actifs, insalubres et militaires ou dix ans de services effectifs
-      insalubres » (article 16, I) ; « L'âge d'ouverture du droit à pension de
+      insalubres », l'âge du 1° étant abaissé d'un an pour cinq ans de services actifs, de
+      deux pour huit, de trois pour onze, de quatre pour quatorze, sous « une durée minimale
+      de services de dix-sept ans » (article 16, I) ; « L'âge d'ouverture du droit à pension de
       cinquante-sept ans mentionné au 2° du I de l'article 16 s'applique aux agents nés à
       compter du 1er janvier 1967. Pour les agents nés antérieurement à cette date, cet âge
       est abaissé : -à cinquante-cinq ans pour les agents nés avant le 1er janvier 1962 ;
       -à cinquante-cinq ans et quatre mois pour les agents nés en 1962 » — huit mois pour
       1963, cinquante-six ans pour 1964, quatre et huit mois de plus pour 1965 et 1966
-      (article 45, V, 2°) ; soixante-deux ans au 1° pour les « agents nés à compter du 1er
+      (article 45, V, 2°), et de même, une génération plus tôt par année d'abaissement en
+      moins, pour quatre, trois, deux et un ans (V, 6° à 9°) ; soixante-deux ans au 1° pour les « agents nés à compter du 1er
       janvier 1962 », soixante ans avant 1957, quatre mois de plus par génération entre les
       deux (V, 1°) ; la surcote court au-delà de « l'âge mentionné au 1° du I de l'article
       16 » (article 10, II), « L'âge de soixante ans mentionné au II de l'article 10 »
       évoluant « jusqu'à atteindre l'âge de soixante-deux ans [...] dans les conditions
       fixées par le 1° du présent V » (V, 3°)
     conditions: >-
-      les dix-sept ans de services actifs sont abaissés à quinze ans pour qui les a atteints
-      avant le 1er janvier 2017, puis de quatre mois par an jusqu'à seize ans et huit mois
-      en 2021 (V, 4°) ; l'agent qui en a moins voit l'âge du 1° abaissé d'un à quatre ans
-      pour cinq à quatorze ans de services actifs, à un calendrier par génération (V, 6° à
-      9°) ; le décret n° 2011-290 ne reporte au 1er janvier 2017 ni l'article 16 ni le V de
+      les dix-sept ans de services actifs et de durée minimale restent quinze ans pour qui a
+      les siens avant le 1er janvier 2017, et montent ensuite de quatre mois par année où il
+      les atteint, jusqu'à seize ans et huit mois en 2021 (V, 4°) ; de même les cinq, huit,
+      onze et quatorze ans, qui partent de trois, six, neuf et douze (V, 6° à 9°) ; les dix
+      ans de services insalubres ne bougent pas ; la CNIEG relève à part la durée minimale et
+      celle des services classés (circulaire n° 2025/02) ; le décret n° 2011-290 ne reporte au 1er janvier 2017 ni l'article 16 ni le V de
       l'article 45 (article 25) ; les onze rédactions suivantes, jusqu'à celle du 1er
       septembre 2023, les gardent mot pour mot ; les générations nées depuis 1963, qui
       n'ont soixante-deux ans qu'en 2025, et depuis 1968, qui n'ont cinquante-sept ans
       qu'en 2025, ne relèvent que de la version suivante
   exemples:
+  - cnieg_service_actif_monsieur_b
+  - cnieg_service_actif_monsieur_x
+  - cnieg_service_actif_madame_c
   - cnieg_decote_madame_d
+  - cnieg_decote_monsieur_e
   - cnieg_2024_15_monsieur_a
+  - cnieg_2024_15_madame_b
+  - cnieg_2024_04_surcote_madame_b
 - id: reforme_de_2023
   statut: lue
   textes:
@@ -173,9 +253,18 @@ versions:
     liquidation.date_effet: [2025-01-01, null]
   contenu:
     parametres:
-      ages_des_actifs: {1900: 55, 1962: 55.33, 1963: 55.67, 1964: 56, 1965: 56.33, 1966: 56.67, 1967: 57, 1968: 57.25, 1969: 57.5, 1970: 57.75, 1971: 58, 1972: 58.25, 1973: 58.5, 1974: 58.75, 1975: 59}
-      ages_de_surcote: {1900: 60, 1957: 60.33, 1958: 60.67, 1959: 61, 1960: 61.33, 1961: 61.67, 1962: 62, 1963: 62.25, 1964: 62.5, 1965: 62.75, 1966: 63, 1967: 63.25, 1968: 63.5, 1969: 63.75, 1970: 64}
-      services_actifs_requis: 17
+      ages_des_sedentaires: {1900: 60, 1957: 60.33, 1958: 60.67, 1959: 61, 1960: 61.33, 1961: 61.67, 1962: 62, 1963: 62.25, 1964: 62.5, 1965: 62.75, 1966: 63, 1967: 63.25, 1968: 63.5, 1969: 63.75, 1970: 64}
+      age_de_l_invalide: 62
+      anticipations:
+      - {annees: 5, services_classes: 15, services_insalubres: 10}
+      - {annees: 4, services_classes: 12}
+      - {annees: 3, services_classes: 9}
+      - {annees: 2, services_classes: 6}
+      - {annees: 1, services_classes: 3}
+      duree_minimale_de_services: 15
+      services_classes_presumes: 17
+      service_national_classe: true
+      relevement_en_mois: {2017: 4, 2018: 8, 2019: 12, 2020: 16, 2021: 20, 2022: 24}
     droit: >-
       « 1° Lorsque l'agent a atteint au moins l'âge mentionné à l'article L. 161-17-2 du
       code de la sécurité sociale ; 2° Lorsque l'agent a atteint au moins l'âge mentionné à
@@ -185,73 +274,122 @@ versions:
       et le calendrier de 2011 se prolonge pour les générations antérieures de trois mois
       par génération, « à cinquante-sept ans et trois mois pour les agents nés en 1968 »
       jusqu'à « cinquante-huit ans et neuf mois pour les agents nés en 1974 » (article 45,
-      V, 2°) ; l'âge du 1°, celui de la surcote, s'applique « aux agents nés à compter du
-      1er janvier 1970 », soixante-deux ans pour 1962 puis trois mois de plus par génération
-      jusqu'à « soixante-trois ans et neuf mois pour les agents nés en 1969 » (V, 1°)
+      V, 2°), pour ceux de 1973, 1972, 1971 et 1970 avec quatre, trois, deux et un ans
+      d'abaissement (V, 6° à 9°) ; l'âge du 1°, celui de la surcote, s'applique « aux agents
+      nés à compter du 1er janvier 1970 », soixante-deux ans pour 1962 puis trois mois de
+      plus par génération jusqu'à « soixante-trois ans et neuf mois pour les agents nés en
+      1969 » (V, 1°)
     conditions: >-
       « ces dispositions sont applicables aux pensions prenant effet à compter du 1er
       janvier 2025 » (décret n° 2023-692, article 3, IV) ; à qui remplit les conditions
       avant cette date, l'âge reste « égal à ceux applicables avant l'entrée en vigueur du
       décret n° 2023-692 » (article 45, I ter), le même pour toute génération qui l'atteint
-      avant 2025 ; L. 161-17-2 donne soixante-quatre ans aux nés à compter de 1968, puis de
+      avant 2025, et la CNIEG compte la surcote de l'actif né en 1963 ou après, dont le droit
+      s'est ouvert plus tôt, depuis soixante-deux ans (circulaire n° 2024-04, § 2) ;
+      « bénéficiaire de la pension d'invalidité mentionnée à l'article 31 », l'agent ouvre son
+      droit à « l'âge mentionné à l'article L. 161-17-2 […] abaissé de deux années » (16, I,
+      7° bis), les soixante-quatre ans du « premier alinéa » (article 37) : « 62 ans, quelle
+      qu'en soit la catégorie » (circulaire n° 2024/05, § 5.1), sous la durée requise du 1°,
+      faute de texte qui en donne une autre ; L. 161-17-2 donne
+      soixante-quatre ans aux nés à compter de 1968, puis de
       1969 depuis la suspension de 2026, qui ne touche pas les générations que l'annexe y
-      renvoie, 1970 et après pour le 1°, 1975 et après pour le 2° ; la rédaction du 6 août
-      2025 (décret n° 2025-761) ne change que l'article 1er
-  exemples: aucun trouvé
+      renvoie, 1970 et après pour le 1°, 1971 à 1975 et après pour le 2° ; la rédaction du
+      6 août 2025 (décret n° 2025-761) ne change que l'article 1er
+  exemples:
+  - cnieg_2024_15_monsieur_c
 approximations:
 - version: [statut_de_1946, reforme_de_2008, reforme_de_2011, reforme_de_2023]
   ecart: >-
-    l'agent des IEG est présumé en services actifs, ses années de services actifs et sa
-    durée minimale de services acquises : le sédentaire, et l'agent qui a moins de quinze
-    ans de services actifs (dix-sept depuis 2011), que la saisie ne distingue pas, ouvrent
-    au modèle leur droit à l'âge de l'actif, jusqu'à cinq ans trop tôt
-  effet: non mesuré
+    les années de services actifs et insalubres de l'agent, déclarées ou présumées, sont
+    prises pour les premières de son emploi, congés de maladie, de maternité et d'accident
+    compris, les insalubres d'abord : la saisie ne dit pas où elles tombent dans la carrière,
+    ni à quel taux l'emploi est classé. L'invalidité a leur classement si elles vont jusqu'au
+    dernier emploi, à moins d'un an près, car elles se disent souvent rondes
+  effet: >-
+    aucun, hors invalidité, à qui a ces années avant son âge ; l'agent qui passe tard des
+    services sédentaires aux services actifs ouvre son droit trop tôt, et le relèvement de 2017
+    à 2022 peut lui échapper ; l'invalide venu tard aux services actifs, ou dont l'emploi était
+    classé à 50 %, perd le classement de son invalidité : né en 1965, cinq ans au bureau puis cinq
+    ans actifs, invalide en 2000, il ouvre son droit à soixante et un ans et six mois au lieu de
+    cinquante-six ans et quatre mois
+- version: [statut_de_1946, reforme_de_2008, reforme_de_2011, reforme_de_2023]
+  ecart: >-
+    le congé parental compte dans la durée minimale de services comme dans la pension, trois
+    ans par enfant au plus ; la CNIEG n'y compte celui d'un enfant né avant le 1er juillet
+    2008 que contre versement, dans la limite d'un an (circulaire n° 2025/02)
+  effet: >-
+    l'agent qui n'a ses quinze ans que par ce congé ouvre son droit à l'âge abaissé, au lieu
+    de l'âge des sédentaires
+- version: [reforme_de_2011, reforme_de_2023]
+  ecart: >-
+    l'agent qui a fait ses trois à quinze ans de services classés avant le 21 mars 2011, puis
+    est passé aux services sédentaires ou a quitté la branche, échappe à leur relèvement
+    (article 45, V, 5° et 10°) : il les a faits avant 2017, et le modèle les lui garde sans
+    lire l'exception. À la lettre, le 10° lui ôterait aussi le calendrier d'âge des un à
+    quatre ans d'abaissement, contre l'objet d'une mesure de sauvegarde ; le modèle le lui
+    laisse, et la CNIEG n'en écrit rien
+  effet: >-
+    aucun, sauf si la caisse lit le 10° à la lettre : le droit de l'agent né en 1962, qui a fait
+    douze ans de services actifs avant 2011, s'ouvrirait à cinquante-neuf ans, et non à
+    cinquante-six ans et huit mois
+- version: [reforme_de_2008, reforme_de_2011, reforme_de_2023]
+  ecart: >-
+    les autres départs anticipés de l'agent ne sont pas servis : le parent d'un, de deux ou de
+    trois enfants (article 16, 3° et 4°, puis article 45, VI), l'agent dont le conjoint est
+    retraité (article 45, IV), et, à l'article 16, le parent d'un enfant handicapé et le
+    conjoint d'un infirme (5° et 6°, sans condition d'âge), l'agent inapte ou en longue
+    maladie (7°, cinquante ans), l'accidenté du travail et assimilés (8°, trois ou six mois
+    par tranche de 10 % d'incapacité), que la saisie ne distingue pas ; le départ du parent de
+    trois enfants a sa fiche, `depart_anticipe_parents_trois_enfants` ; la page le dit au parent
+    que cela touche
+  effet: ces agents ouvrent leur droit trop tard au modèle ; non mesuré
+- version: reforme_de_2023
+  ecart: >-
+    le départ pour carrière longue ouvert avant 2025 ne garde pas à l'agent les règles d'avant la
+    réforme (article 45, I ter) : son âge, sa durée et l'âge de sa surcote se lisent au mois où ses
+    services lui ouvrent le droit
+  effet: >-
+    l'agent de bureau né en 1963 ou 1964, entré avant vingt ans, perd un ou deux trimestres de
+    surcote s'il part après soixante-deux ans et, s'il a cessé plus tôt, doit un trimestre de trop,
+    décoté ; né en janvier 1963, aux IEG de 1981 à 2022 et parti à soixante-deux ans, il touche
+    35 661 € par an au lieu de 36 327 €, et lit un droit qui ne s'ouvrirait que trois mois plus tard
 - version: statut_de_1946
   ecart: >-
     la mère de trois enfants, à qui l'article 3 donne une bonification d'âge d'une année
     par enfant, n'ouvre pas son droit plus tôt au modèle
   effet: non mesuré
-- version: reforme_de_2008
-  ecart: >-
-    le modèle liquide les pensions du second semestre de 2008 sous la période de 1991 à
-    2008, sans surcote : les trimestres cotisés depuis le 1er juillet 2008 au-delà de
-    soixante ans n'y comptent pas
-  effet: >-
-    au plus deux trimestres de surcote à 0,75 % (L. 14, III, du code des pensions, dans sa
-    rédaction de 2004), 1,5 % de pension, à l'agent de plus de soixante ans qui dépasse la
-    durée requise et cent soixante trimestres d'assurance
+presomptions:
+  services_actifs_des_ieg: >-
+    les services actifs de l'agent qui n'en dit rien, dix-sept ans, ou tous ses services s'il
+    en a moins ; aucun service insalubre
 textes_sans_effet:
 - reference: loi n° 2025-1403 du 30 décembre 2025, article 105
   motif: >-
     la suspension ne change L. 161-17-2 que pour les générations nées avant 1969, quand
-    l'annexe 3 n'y renvoie qu'à compter de 1970 pour le 1° du I de l'article 16, et de 1975
-    pour le 2° : elle écrit elle-même le calendrier des générations antérieures (article 45,
-    V, 1° et 2°)
+    l'annexe 3 n'y renvoie qu'à compter de 1970 pour le 1° du I de l'article 16, et de 1971
+    à 1975 pour le 2°, selon l'abaissement : elle écrit elle-même le calendrier des
+    générations antérieures (article 45, V, 1° et 2°)
 effet: >-
-  LA SUSPENSION NE CHANGE RIEN, MAIS LA FICHE ÉTAIT FAUSSE. Elle portait l'âge des
-  actifs lu dans le seul article 16 réécrit en 2023 : 58 ans et 9 mois dès 2025,
-  59 ans dès 2027, jusqu'à six trimestres trop tard pour les générations 1968 à
-  1974, que le 2° du V de l'article 45 laisse partir de 57 ans et 3 mois à 58 ans
-  et 9 mois. Elle suit désormais ce calendrier par année de liquidation, huit périodes
-  de 2025 à 2034. Et la surcote partait de l'âge d'ouverture de la fiche : elle
-  part de l'âge du 1° du I de l'article 16, par le drapeau `age_surcote_regimes_speciaux`,
-  le même calendrier qu'à la SNCF et à la RATP. Le calendrier se lit depuis par
-  génération (`age_table: ieg_actif_2023`), et non plus par périodes annuelles. Approchée
-  depuis le 29 octobre 2026 : l'agent est présumé en services actifs, la bonification
-  d'âge des mères de 1946 n'est pas servie, et les pensions du second semestre de 2008
-  n'ont pas de surcote.
+  L'agent de bureau, et celui qui a moins de quinze ans de services actifs, ouvraient au
+  modèle leur droit à l'âge de qui en a dix-sept. Nés en 1965, ils l'ouvrent désormais à
+  soixante-deux ans et neuf mois sans service actif, cinquante-neuf ans avec neuf années,
+  et toujours à cinquante-six ans et quatre mois avec quinze. L'agent qui ne dit rien de ses
+  services actifs reste présumé en avoir dix-sept ans : rien ne change pour lui, sauf s'il
+  est entré tard et n'a pas la durée minimale de services à son âge. Avant juillet 2008,
+  l'agent de bureau part à soixante ans, et non à cinquante-cinq.
 sources:
-  lu_le: 2026-10-29
-  prochaine_relecture: 2027-10-29
+  lu_le: 2026-12-26
+  prochaine_relecture: 2027-12-26
   a_relire:
   - >-
-    Les années de services actifs de l'agent, et le taux de services actifs de son emploi
-    (décret n° 2011-1175), que la saisie ne porte pas : une saisie qui les dirait ouvrirait
-    l'âge des sédentaires et celui des agents de cinq à quatorze ans de services actifs
-    (V, 6° à 9°, de l'article 45).
+    Le taux de services actifs de l'emploi (décret n° 2011-1175) et les dates de ces emplois,
+    que la saisie ne porte pas : l'agent dit un nombre d'années, prises pour les premières de
+    son emploi.
   - >-
-    La circulaire PERS 70 du 21 mai 1952, qui fixerait à quinze ans les services actifs de
-    l'agent actif d'avant 2008, n'est connue que par sa citation : la lire.
+    La circulaire PERS 70 du 21 mai 1952, qui fixe à quinze ans les services actifs de
+    l'agent actif d'avant 2008, n'est connue que par sa citation, et l'abaissement d'un an
+    par tranche de trois ans que par la note du Conseil d'orientation des retraites : les
+    lire.
   lectures:
   - type: legifrance
     reference: >-
@@ -270,6 +408,31 @@ sources:
       et effectués après le 1er juillet 2008, au-delà de l'âge mentionné au 1° du
       I de l'article 16 »
     date: 2026-09-23
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/05 du 13 mars 2024, « Modifications de situation pendant
+      l'invalidité », § 5.1 : « A compter du 1er janvier 2025, l'âge
+      d'ouverture de droit à une pension de vieillesse pour les assurés titulaires d'une pension
+      d'invalidité est fixé à 62 ans, quelle qu'en soit la catégorie » ; le classement est conservé
+      « pendant la période d'invalidité, par référence au dernier emploi occupé et uniquement pour
+      déterminer l'âge au plus tôt de liquidation »
+    date: 2026-12-27
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_05_Modif_situation_invalidit%c3%a9.pdf
+  - type: autre
+    reference: >-
+      CNIEG, page « Retraite après une pension d'invalidité » : Monsieur C, né le 15 novembre 1958,
+      des services actifs, invalide, dont la pension d'invalidité est transformée « au 1er décembre
+      2013 », à cinquante-cinq ans
+    date: 2026-12-27
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/invalidite/retraite.html
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024-04, « La surcote », § 2, « Condition d'âge » : le tableau de l'« âge
+      légal d'ouverture du droit à pension », soixante-deux ans aux nés depuis 1963 dont le « droit à
+      pension » est « ouvert avant 2025 », de soixante-deux ans et trois mois à soixante-quatre ans à
+      ceux dont il est « ouvert à/c de 2025 »
+    date: 2026-12-27
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
   - type: legifrance
     reference: >-
       loi n° 2025-1403, article 105 : L. 161-17-2 suspendu pour les générations
@@ -303,7 +466,60 @@ sources:
     url: >-
       https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/age-legal/service-actif.html
     date: 2026-10-29
+  - type: legifrance
+    reference: >-
+      annexe 3 du statut national, les quinze rédactions du 30 juin 2008 au 6 août 2025,
+      article 16, I, 2°, et article 45, V, 1° à 9° : les années de services actifs de chaque
+      abaissement, leur relèvement de quatre mois par an de 2017 à 2022, et l'âge abaissé de
+      chaque génération, celui des sédentaires nés autant d'années plus tôt ; rédaction de
+      1946, article 1er, § 3 à 5. Lu dans l'index LEGI du dépôt
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, « Service actif » et « Service sédentaire » : l'âge d'ouverture de chaque
+      génération pour cinq, quatre, trois, deux et un ans d'abaissement et sans abaissement ;
+      dix ans de services insalubres valent quinze ans de services actifs ; les exemples de
+      Monsieur B, de Monsieur X et de Madame C
+    url: >-
+      https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/age-legal/service-actif.html
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2025/02 du 4 décembre 2025, « La durée minimale de services » : les
+      périodes comptées, service national et congés compris, sans les bonifications, les
+      études rachetées ni le chômage ; le congé parental d'un enfant né avant le 1er juillet
+      2008 « dans la limite d'un an, sous réserve du versement [...] des cotisations »
+    url: >-
+      https://www.cnieg.fr/accueil/reglementation/particulier/circulaires-cnieg.html
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/15 du 30 octobre 2024, « La décote », § 1 : « L'âge minimum
+      d'ouverture du droit à pension est [...] l'âge au plus tôt auquel l'assuré peut obtenir
+      la liquidation de sa retraite » ; exemples 1 à 3
+    url: >-
+      https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_15_Decote.pdf
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      Franck Le Morvan, « La réforme des régimes spéciaux de retraite », Regards sur
+      l'actualité n° 344, octobre 2008, document n° 7 de la séance du Conseil d'orientation
+      des retraites du 11 février 2009
+    url: https://cor-retraites.fr/sites/default/files/2019-06/doc-1085.pdf
+    date: 2026-12-26
+  - type: autre
+    reference: >-
+      EDF, « Les mesures d'accompagnement de la réforme prises à EDF », janvier 2009,
+      document n° 12 de la même séance
+    url: https://cor-retraites.fr/sites/default/files/2019-06/doc-1090.pdf
+    date: 2026-12-26
 historique:
+- >-
+  2026-12-26 — action 193 : l'âge suit les services actifs, insalubres et militaires que
+  l'agent déclare ou que la fiche lui présume, et sa durée minimale de services. Chaque
+  version porte l'âge des sédentaires par génération et les années de services de chaque
+  abaissement, au lieu du seul âge de l'actif ; les tables `ieg_actif_2011` et
+  `ieg_actif_2023` de `legislation/ages_regimes.csv` disparaissent.
 - >-
   2026-10-29 — lue au droit (action 130) : quatre versions sur la date d'effet — l'annexe
   de 1946, cinquante-cinq ans sans surcote ; la réforme du 1er juillet 2008, quinze ans de
@@ -320,19 +536,30 @@ code:
   interrupteurs:
     age_surcote_regimes_speciaux: true
   moteur: >-
-    `age_surcote_regimes_speciaux` : la surcote des IEG ne se compte qu'au-delà de l'âge
-    du 1° du I de l'article 16 de l'annexe 3, dont le 1° du V de l'article 45 écrit le
-    même calendrier que la SNCF et la RATP ; le moteur le lit dans la même table, `legislation/age_surcote_regimes_speciaux.csv`,
-    que la fiche `age_surcote_sncf_ratp` décrit.
+    L'âge abaissé de n années est celui des sédentaires nés n années plus tôt, moins n ans :
+    c'est ce que le V de l'article 45 écrit, table par table. Le module `ieg` cherche dans
+    les services du régime le mois où l'agent a la durée minimale et celui où il a les années
+    classées de chaque abaissement, relevées selon l'année où il les atteint, et retient
+    l'ouverture la plus précoce. Il lit les rédactions dans l'ordre, jusqu'à la première qui
+    ouvre le droit pendant qu'elle est en vigueur : l'agent de bureau né en 1965 qui demande
+    sa pension en 2024 apprend qu'elle s'ouvrira à soixante-deux ans et neuf mois, et non à
+    l'âge qu'écrivait la rédaction d'alors. `age_surcote_regimes_speciaux` : la surcote des IEG ne se
+    compte qu'au-delà de l'âge du 1° du I de l'article 16, celui des sédentaires, lu dans la
+    rédaction sous laquelle le droit s'ouvre : l'agent actif né en 1967, dont le droit s'ouvre en
+    2024, la commence à soixante-deux ans, et non à soixante-trois ans et trois mois.
   javascript: >-
-    moteur/js/droit/ouvrir.js : ageOuverture, ageOuvertureCommun, ageSurcote ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime,
-    trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js : AgesRegimes,
-    AgesSurcoteRegimesSpeciaux
+    moteur/js/droit/ieg.js : ouvertureDuDroit, ageDeLaSurcote, ouvertureSelon, situationDeLAgent,
+    auReleve, sertLInvalidite, apresLaMiseEnInvalidite, servicesClasses, premieresAnnees,
+    moisDeLaDureeRelevee, moisDuClassement, moisDesServicesClasses ; moteur/js/droit/coordonner.js :
+    periodesSansEmploi ; moteur/js/droit/ouvrir.js : ageOuvertureDesServices, moisDeLAge,
+    ageSurcote ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
+    trimestresDeSurcoteRegimesSpeciaux ; moteur/js/regimes.js : FichesDatees ;
+    moteur/js/pages.js : iegFormulaire, hypothesesDesIeg
   parametres: >-
-    contenu.parametres de chaque version : ages_des_actifs, ages_de_surcote,
-    services_actifs_requis ; regimes/ieg.yaml : age_ouverture, age_table,
-    age_surcote_regimes_speciaux, surcote_par_trimestre ; legislation/ages_regimes.csv :
-    ieg_actif_2011, ieg_actif_2023 ; legislation/age_surcote_regimes_speciaux.csv : age
-  tests: [tests/test_ieg.py, tests/test_simulateur.py, tests/test_limite_age.py, tests/js/moteur.test.js,
-    tests/temoins/simulations.json]
+    contenu.parametres de chaque version : ages_des_sedentaires, age_de_l_invalide, anticipations,
+    duree_minimale_de_services, services_classes_presumes, service_national_classe,
+    relevement_en_mois ; regimes/ieg.yaml : age_ouverture, age_surcote_regimes_speciaux,
+    surcote_par_trimestre
+  tests: [tests/test_age_des_ieg_selon_les_services_actifs.py, tests/test_surcote_regimes_speciaux.py,
+    tests/test_ieg.py, tests/test_oracle.py,
+    tests/test_simulateur.py, tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]

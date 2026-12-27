@@ -136,16 +136,6 @@ approximations:
   effet: une petite pension des IEG au lieu de ces années au régime général
 - version: [statut_de_1946, reforme_de_2008]
   ecart: >-
-    Les années que l'agent déclare ne changent ni l'âge qui ouvre sa pension, ni la durée
-    qu'elle demande, ni l'âge où sa décote s'annule : le modèle garde ceux de dix-sept ans de
-    services actifs (`age_ouverture_ieg_actifs`, `duree_requise_ieg`,
-    `age_reference_decote_ieg`). L'agent sédentaire, ou qui a moins de dix-sept ans de
-    services actifs, part plus tard, jusqu'à cinq ans.
-  effet: >-
-    la pension du sédentaire qui part avant son âge légal est servie, et sa décote est trop
-    faible
-- version: [statut_de_1946, reforme_de_2008]
-  ecart: >-
     Les autres régimes lisent ces bonifications dans la durée tous régimes en trimestres
     entiers, comme celles de la fonction publique ; aucun texte lu ne dit ce que la CNIEG leur
     en déclare.
@@ -208,7 +198,7 @@ code:
     conditionDUnEmploi, servicesDesEmplois, fractionsDesEmplois ; moteur/js/carriere.js :
     anneesAuTitre, tranchesDeService ; moteur/js/chronologie.js : SERVICES_CLASSES_DES_IEG,
     invaliditeDeclaree ; moteur/js/saisie.js : SERVICES_CLASSES_MAXIMUM ;
-    moteur/js/pages.js : iegFormulaire, servicesActifsDesIeg
+    moteur/js/pages.js : iegFormulaire, hypothesesDesIeg
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime,
     services_classes, au_decompte_final, plafond_trimestres, condition, recrute_avant,

@@ -31,6 +31,7 @@ import * as compter from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { borneCarriere, REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as etranger from "./etranger.js";
+import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
 
@@ -1773,6 +1774,10 @@ function ageOuvertureDesServices(moteur, periode, carriere) {
   if (banque !== null) {
     return banque;
   }
+  const electricien = ieg.ouvertureDuDroit(moteur, periode, carriere);
+  if (electricien !== null) {
+    return electricien.age;
+  }
   const anticipation = anticipationDeLaFiche(moteur, periode, carriere);
   if (anticipation !== null) {
     return anticipation.ageOuverture;
@@ -2018,7 +2023,8 @@ export function ouvertureParServices(moteur, periode, carriere) {
  * Âge au-delà duquel les trimestres cotisés ouvrent la surcote : l'âge légal
  * de droit commun, sauf le régime dont le décret écrit sa table
  * (`age_surcote_table` : l'Opéra, de soixante à soixante-deux ans, et non
- * les quarante ans du ballet), la SNCF et la RATP, qui ont leur calendrier, et
+ * les quarante ans du ballet), la SNCF et la RATP, qui ont leur calendrier, les
+ * IEG, qui le lisent quand le droit s'ouvre (`ieg.ageDeLaSurcote`), et
  * l'emploi classé de la fonction publique. Pour lui, le D du XXIV de
  * l'article 10 de la loi du 14 avril 2023 (et le II, D, de l'article 13 du
  * décret n° 2023-435) donne l'âge anticipé majoré de cinq années aux actifs
@@ -2034,9 +2040,10 @@ export function ageSurcote(moteur, periode, carriere) {
     }
   }
   if (periode.age_surcote_regimes_speciaux) {
-    const propre = moteur.agesSurcoteRegimesSpeciaux.age(carriere.generation);
+    const propre = ieg.ageDeLaSurcote(moteur, periode, carriere)
+      ?? moteur.agesSurcoteRegimesSpeciaux.age(carriere.generation)?.[0] ?? null;
     if (propre !== null) {
-      return propre[0];
+      return propre;
     }
   }
   const commun = periode.surcote_bareme === "regime_general"
@@ -2779,6 +2786,10 @@ function ageAnnulationDeLaDecote(moteur, periodeLiquidation, carriere, titre) {
   if (periode.bareme_decote === BAREME_BANQUE_DE_FRANCE) {
     return ageAnnulationBanqueDeFrance(moteur, periode, carriere);
   }
+  const electricien = ieg.ageDAnnulationDeLaDecote(moteur, periode, carriere);
+  if (electricien !== null) {
+    return electricien;
+  }
   if (periode.age_table) {
     const propres = moteur.agesRegimes.ages(periode.age_table, carriere.generation);
     if (propres !== null && propres[1] !== null) {
@@ -2928,12 +2939,18 @@ export function anneeOuvertureDesDroits(moteur, periode, carriere, anneeLiquidat
   return Math.min(anneeLiquidation, reunies.annee);
 }
 
-/** Le mois où cet âge d'ouverture a ouvert le droit (`moisDeLaDerogation`, pour l'emploi classé). */
+/**
+ * Le mois où cet âge d'ouverture a ouvert le droit (`moisDeLaDerogation`, pour l'emploi classé, et
+ * `ieg.ouvertureDuDroit`, dont les services peuvent s'achever après l'âge).
+ */
 function moisDeLAge(moteur, periode, carriere, age) {
   const derogation = derogationActive(moteur, periode, carriere);
-  return derogation !== null && Math.abs(age - derogation.ageOuverture) < 1e-9
-    ? moisDeLaDerogation(moteur, periode, carriere)
-    : carriere.moisDeLAnniversaire(age);
+  if (derogation !== null && Math.abs(age - derogation.ageOuverture) < 1e-9) {
+    return moisDeLaDerogation(moteur, periode, carriere);
+  }
+  const electricien = ieg.ouvertureDuDroit(moteur, periode, carriere);
+  return electricien !== null && Math.abs(age - electricien.age) < 1e-9
+    ? electricien.mois : carriere.moisDeLAnniversaire(age);
 }
 
 export function moisOuvertureDesDroits(moteur, periode, carriere) {
@@ -2943,7 +2960,8 @@ export function moisOuvertureDesDroits(moteur, periode, carriere) {
 
 /** Durée requise propre au régime : [trimestres, retranchés, fiabilité] ou null. */
 export function dureePropre(moteur, periode, carriere) {
-  const tables = periode.duree_requise_table ?? [];
+  const tables = [...ieg.tablesDeLaDuree(moteur, periode, carriere),
+    ...(periode.duree_requise_table ?? [])];
   if (tables.length === 0 && !periode.duree_requise_calendrier) {
     return null;
   }

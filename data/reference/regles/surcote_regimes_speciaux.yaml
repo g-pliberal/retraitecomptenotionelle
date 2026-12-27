@@ -56,6 +56,9 @@ effet: >-
   depuis 2005 et parti en janvier 2012, il en a huit, et non seize. Et la pension du 1er janvier 2009,
   dont les services s'achèvent en décembre 2008, arrondit comme eux « à l'entier supérieur » : né en
   août 1948 et entré à vingt ans, il en a deux, et non un.
+  Le 27 décembre 2026, l'âge de la surcote des IEG : l'agent dont le droit s'est ouvert avant 2025
+  garde les soixante-deux ans, comme la CNIEG l'écrit. Né en janvier 1967, entré à dix-huit ans,
+  actif et parti à soixante-quatre, il a huit trimestres de surcote, et non trois.
 sources:
   lu_le: 2026-12-26
   prochaine_relecture: 2027-03-31
@@ -195,9 +198,8 @@ sources:
       nécessaires pour atteindre le seuil de déclenchement de la surcote » est de 160 jusqu'aux
       nés de juin 1953 et aux droits ouverts avant le 1er juillet 2013 ; la période de surcote
       commence « le lendemain (jour inclus) du jour de l'atteinte de la condition liée à la durée
-      d'assurance tous régimes ». De ses exemples, tous d'agents sédentaires, dont le statut
-      `agent_ieg` ne porte pas la durée requise, celui de Monsieur A, qui ne tient qu'à l'âge,
-      se rejoue
+      d'assurance tous régimes ». Ses exemples sont d'agents sédentaires : ceux de Monsieur A et
+      de Madame B se rejouent, sans année de services actifs
     date: 2026-12-26
     url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_04_Surcote.pdf
   - type: autre
@@ -306,6 +308,8 @@ reformes:
 - regimes_speciaux_2008
 exemples:
 - cnieg_2024_04_surcote_monsieur_a
+- cnieg_2024_04_surcote_madame_b
+- cnieg_surcote_monsieur_e
 - cnieg_surcote_madame_f
 code:
   interrupteurs:
@@ -331,7 +335,8 @@ code:
     `age_surcote_regimes_speciaux`, que posent les périodes de la CRPCEN depuis 2008 : l'âge
     de la surcote se lit dans `legislation/age_surcote_regimes_speciaux.csv`, le calendrier
     du b et du c de l'article 84, soixante ans avant 1957, soixante-quatre ans à compter de
-    1970. `age_surcote_table`, que posent les périodes de l'Opéra depuis 2008, passe avant :
+    1970 ; aux IEG, dans la rédaction sous laquelle le droit s'ouvre (fiche
+    `age_ouverture_ieg_actifs`). `age_surcote_table`, que posent les périodes de l'Opéra depuis 2008, passe avant :
     l'âge se lit dans la table qu'elle nomme de `legislation/ages_surcote_regimes.csv`,
     soixante ans avant 1957, soixante-deux à compter de 1962.
   javascript: >-
@@ -341,7 +346,8 @@ code:
     SURCOTE_REGIMES_SPECIAUX_DEPUIS, SURCOTE_AU_TAUX_DE_2009_DEPUIS,
     BAREMES_REGIMES_SPECIAUX, trimestresCotisesAuMois ; moteur/js/droit/compter.js :
     trimestresDeLaLigneEntre ;
-    moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun ; moteur/js/regimes.js :
+    moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun ;
+    moteur/js/droit/ieg.js : ageDeLaSurcote ; moteur/js/regimes.js :
     AgesSurcoteRegimesSpeciaux, AgesSurcoteRegimes
   parametres: >-
     regimes/comedie_francaise.yaml, regimes/crpcen.yaml, regimes/ieg.yaml,

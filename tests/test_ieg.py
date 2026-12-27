@@ -3,7 +3,7 @@
 Trois fiches de la carte, lues au droit le 29 octobre 2026 (action 130) dans
 les rédactions de l'annexe 3 du statut national du personnel — celle de 1946,
 puis celles des décrets n° 2008-627, n° 2011-290, n° 2014-698 et n° 2023-692 :
-l'âge d'ouverture de l'agent actif et l'âge d'où court sa surcote
+l'âge d'ouverture selon les services de l'agent et l'âge d'où court sa surcote
 (`age_ouverture_ieg_actifs`), l'âge d'annulation de sa décote
 (`age_reference_decote_ieg`), la durée qui lui donne le pourcentage maximum
 (`duree_requise_ieg`). Chaque version dit ce qu'elle lit, et les données du
@@ -85,57 +85,43 @@ def _atteint(annee: int, generation: int, *ages: float) -> bool:
     return annee - generation + 1 > min(ages)
 
 
-def test_l_age_de_l_actif_et_celui_de_sa_surcote_sont_ceux_de_chaque_version(tables):
-    """`age_ouverture_ieg_actifs` : cinquante-cinq ans de 1946 au 21 mars 2011,
-    puis le calendrier par génération du 2° du V de l'article 45, cinquante-sept
-    ans pour 1967, que la rédaction de 2025 prolonge jusqu'à cinquante-neuf ans
-    pour 1975 ; aucune surcote avant le 1er juillet 2008, puis au-delà de
-    soixante ans, enfin de l'âge du 1° du I de l'article 16, que le 1° du V
-    relève par génération jusqu'à soixante-quatre ans pour 1970. Chaque année
-    qu'une version couvre en entier, la période du régime donne à toute
-    génération qui peut y avoir l'âge l'âge que la version écrit."""
-    ages = tables.ages_regimes
+def test_l_age_des_sedentaires_est_celui_de_la_surcote(tables):
+    """`age_ouverture_ieg_actifs` : soixante ans aux services sédentaires de 1946
+    au 21 mars 2011, puis le calendrier par génération du 1° du V de l'article 45,
+    soixante-deux ans pour 1962, que la rédaction de 2025 prolonge jusqu'à
+    soixante-quatre ans pour 1970 : le calendrier de la table de la SNCF et de
+    la RATP. C'est au-delà de cet âge que la surcote se compte (article 10, II),
+    depuis le 1er juillet 2008. Ce que les services actifs en abaissent :
+    `test_age_des_ieg_selon_les_services_actifs`."""
     surcote = tables.ages_surcote_regimes_speciaux
     confrontes = set()
     for version in _versions("age_ouverture_ieg_actifs"):
-        lus = version["contenu"]["parametres"]
+        ages = version["contenu"]["parametres"]["ages_des_sedentaires"]
         for annee in _annees_entieres(*version["bornes"]["liquidation.date_effet"]):
             periode = _periode(annee)
+            assert (periode["surcote_par_trimestre"] is None) == (
+                version["id"] == "statut_de_1946"), (version["id"], annee)
             for generation in range(max(annee - 75, 1900), annee - 50):
-                attendu = _escalier(lus["ages_des_actifs"], generation)
-                modele = (ages.ages(periode["age_table"], generation)[0]
-                          if periode.get("age_table") else periode["age_ouverture"])
+                attendu, modele = _escalier(ages, generation), surcote.age(generation)[0]
                 if _atteint(annee, generation, attendu, modele):
                     assert modele == pytest.approx(attendu, abs=0.005), (
                         version["id"], annee, generation)
                     confrontes.add(version["id"])
-                if lus["ages_de_surcote"] is None:
-                    assert periode["surcote_par_trimestre"] is None, (version["id"], annee)
-                    continue
-                assert periode.get("age_surcote_regimes_speciaux"), (version["id"], annee)
-                attendu = _escalier(lus["ages_de_surcote"], generation)
-                modele = surcote.age(generation)[0]
-                if _atteint(annee, generation, attendu, modele):
-                    assert modele == pytest.approx(attendu, abs=0.005), (
-                        version["id"], annee, generation)
     assert confrontes == {v["id"] for v in _versions("age_ouverture_ieg_actifs")}
 
 
-def test_l_age_d_annulation_de_la_decote_est_celui_de_chaque_version(tables):
+def test_la_diminution_de_l_age_de_reference_est_celle_de_chaque_version(tables):
     """`age_reference_decote_ieg` : aucune décote à qui réunit les conditions
-    avant le 1er juillet 2010 ; puis l'âge minimum d'ouverture majoré de cinq
-    ans, diminué de seize trimestres la première année, de deux de moins chaque
-    1er juillet jusqu'en 2013 puis d'un, de rien depuis juillet 2024 ; à qui les
-    réunit depuis le 1er janvier 2025, majoré de trois ans, et soixante-deux ans
-    pour l'actif né avant 1975. Le barème des régimes spéciaux, lu au mois où
-    les conditions sont réunies (`liquider.millesime_du_bareme`), et les tables
-    d'âges que nomment les périodes le portent."""
+    avant le 1er juillet 2010 ; puis l'âge de référence diminué de seize
+    trimestres la première année, de deux de moins chaque 1er juillet jusqu'en
+    2013 puis d'un, de rien depuis juillet 2024. Le barème des régimes spéciaux
+    le porte, lu au mois où les conditions sont réunies
+    (`liquider.millesime_du_bareme`). L'âge de référence lui-même :
+    `test_age_des_ieg_selon_les_services_actifs`."""
     bareme = tables.decote_regimes_speciaux
-    ages = tables.ages_regimes
     for version in _versions("age_reference_decote_ieg"):
         lus = version["contenu"]["parametres"]
-        bornes = version["bornes"]["ouverture_du_droit"]
-        for mois in _mois(*bornes):
+        for mois in _mois(*version["bornes"]["ouverture_du_droit"]):
             ligne = bareme.parametres(mois.annee + (mois.mois >= 7))
             if lus["majoration_de_l_age_minimum"] is None:
                 assert ligne is None, (version["id"], str(mois))
@@ -143,18 +129,6 @@ def test_l_age_d_annulation_de_la_decote_est_celui_de_chaque_version(tables):
             diminution = _escalier(lus.get("diminution_en_trimestres") or {"": 0},
                                    f"{mois.annee:04d}-{mois.mois:02d}")
             assert ligne[0] == diminution, (version["id"], str(mois))
-        if lus["majoration_de_l_age_minimum"] is None:
-            continue
-        tables = {_periode(annee)["age_table"] for annee in _annees_entieres(*bornes)}
-        assert tables, version["id"]
-        for table in tables:
-            for generation in range(1930, 1996):
-                ouverture, reference, _ = ages.ages(table, generation)
-                if generation < 1975 and "age_des_actifs_nes_avant_1975" in lus:
-                    assert reference == lus["age_des_actifs_nes_avant_1975"], (table, generation)
-                else:
-                    assert reference - ouverture == pytest.approx(
-                        lus["majoration_de_l_age_minimum"], abs=0.005), (table, generation)
 
 
 def test_la_duree_requise_est_celle_de_chaque_version(tables):
@@ -164,9 +138,9 @@ def test_la_duree_requise_est_celle_de_chaque_version(tables):
     à compter du 1er juillet 2019, la table par génération de 2014, lue à la
     génération qui a soixante ans le mois où le droit s'ouvre (article 9-1) ;
     à compter du 1er janvier 2025, une table par durée de services actifs, et
-    l'ancienne règle en deçà de sa première génération. Le pourcentage maximum
-    est de 75 %. Le calendrier de 2008 et les tables du modèle le portent, au
-    mois où les conditions sont réunies."""
+    l'ancienne règle en deçà de sa première génération ; celle des sédentaires.
+    Le pourcentage maximum est de 75 %. Le calendrier de 2008 et les tables du
+    modèle le portent, au mois où les conditions sont réunies."""
     calendriers = tables.calendriers_duree_requise
     tables = tables.durees_requises_regimes
     for version in _versions("duree_requise_ieg"):
@@ -199,13 +173,14 @@ def test_la_duree_requise_est_celle_de_chaque_version(tables):
             assert tables.ligne("ieg_2014", 1963 + 10 / 12, ouverture.rang)[0] == _escalier(
                 lus["table_par_generation"], lue)
             assert {tuple(_periode(annee)["duree_requise_table"]) for annee in annees} == {
-                ("ieg_2014",)}, version["id"]
+                ("ieg_2014", "ieg_calendrier_a_60")}, version["id"]
         if "tables_par_services_actifs" in lus:
-            for services, table in lus["tables_par_services_actifs"].items():
-                nom = f"ieg_actif_{services}"
+            for nom, table in [("ieg_sedentaire", lus["table_des_sedentaires"]), *(
+                    (f"ieg_actif_{services}", table)
+                    for services, table in lus["tables_par_services_actifs"].items())]:
                 for generation in _generations(table):
                     ligne = tables.ligne(nom, generation, mois[0].rang)
                     assert (ligne and ligne[0]) == _escalier(table, generation), (nom, generation)
                     assert tables.ligne(nom, generation, mois[0].plus_mois(-1).rang) is None
             assert {tuple(_periode(annee)["duree_requise_table"]) for annee in annees} == {
-                ("ieg_actif_17", "ieg_2014")}, version["id"]
+                ("ieg_2014", "ieg_calendrier_a_60")}, version["id"]

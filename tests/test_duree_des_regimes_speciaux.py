@@ -41,7 +41,10 @@ CAS = {
     # atteint : pas de décote.
     "sncf_fevrier": ("agent_sncf", "sncf", 1975, 2, 30, 62.75, 131, 170, 75.0),
     "ratp_fevrier": ("agent_ratp", "ratp", 1975, 2, 30, 62.75, 131, 170, 75.0),
-    "ieg_fevrier": ("agent_ieg", "ieg", 1975, 2, 30, 62.75, 131, 172, 75.0),
+    # Aux IEG, l'agent de bureau a soixante-sept ans pour âge de référence :
+    # dix-sept trimestres de décote, moins que n'en laisse manquer sa durée,
+    # 75 % × (1 − 0,2125).
+    "ieg_fevrier": ("agent_ieg", "ieg", 1975, 2, 30, 62.75, 131, 172, 59.0625),
     # Le même, né en janvier : 394 mois aussi, le modèle comptait déjà 131.
     "sncf_janvier": ("agent_sncf", "sncf", 1975, 1, 30, 62.75, 131, 170, 75.0),
     # Clerc de notaire né en février 1975, entré à 22 ans, parti à 62 ans et
@@ -82,7 +85,7 @@ SANS_ACTIVITE = {annee: "sans_activite" for annee in range(2006, 2016)}
 APRES_DIX_ANNEES_VIDES = {
     "sncf_fevrier": (91, 75.0),
     "ratp_fevrier": (91, 75.0),
-    "ieg_fevrier": (91, 75.0),
+    "ieg_fevrier": (91, 59.0625),
     "crpcen_fevrier": (123, 59.0625),
     "comedie_francaise_fevrier": (123, 59.0625),
     "banque_de_france_fevrier": (91, None),

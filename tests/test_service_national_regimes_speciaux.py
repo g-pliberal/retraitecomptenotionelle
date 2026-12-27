@@ -35,15 +35,16 @@ def simulateur() -> Simulateur:
     return Simulateur()
 
 
-def _carriere(simulateur, metiers, interruptions, naissance=1962, liquidation=64.0, enfants=0):
+def _carriere(simulateur, metiers, interruptions, naissance=1962, liquidation=64.0, enfants=0,
+              actifs=0):
     return Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="H", jour_naissance=15,
         metiers=[Metier(affiliation=statut, age_debut=float(annee - naissance))
                  for statut, annee in metiers],
         age_liquidation=liquidation, macro=simulateur.macro, interruptions=interruptions,
         nombre_enfants=enfants,
-        # Aux IEG, sédentaire : le sixième des services actifs a ses propres tests.
-        invalidite={"services_actifs_ieg": 0})
+        # Aux IEG, agent de bureau : le sixième des services actifs a ses propres tests.
+        invalidite={"services_actifs_ieg": actifs})
 
 
 def _pensions(simulateur, metiers, interruptions, **options):
@@ -75,15 +76,16 @@ def test_le_regime_special_compte_le_service_d_avant_l_entree(simulateur, statut
     assert "× 48/169" in pensions["regime_general"]
 
 
-@pytest.mark.parametrize("entree, trimestres", [(1995, 129), (2008, 77), (2009, 72), (1986, 164)])
+@pytest.mark.parametrize("entree, trimestres", [(1995, 129), (2008, 77), (2009, 72), (1986, 165)])
 def test_l_annee_de_l_electricien_est_bonifiee_d_un_sixieme(simulateur, entree, trimestres):
     """« Pour les agents recrutés avant le 1er janvier 2009, ces périodes sont considérées
     comme des services actifs et, en tant que tels, bonifiées d'un sixième de leur durée »
     (annexe 3, article 3) : deux mois, un trimestre au décompte final, qui compte la fraction
     de quarante-cinq jours (article 9). Entré en 1995, trente et un ans, un an et ce
-    trimestre ; en 1986, le maximum de 164."""
+    trimestre ; en 1986, quarante ans et un mois, et quatorze mois. Agent de bureau né en 1962,
+    il doit 168 trimestres (article 45, I)."""
     pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", entree)], {1984: APPEL})
-    assert f"× {trimestres}/164" in pensions["ieg"]
+    assert f"× {trimestres}/168" in pensions["ieg"]
 
 
 @pytest.mark.parametrize("mois, trimestres", [(1, 129), (2, 130)])
@@ -93,13 +95,13 @@ def test_les_deux_mois_s_arrondissent_avec_les_services(simulateur, mois, trimes
     388 mois, 129 trimestres et un mois ; parti le 1er avril, 389 mois, 130 trimestres."""
     pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", 1995)], {1984: APPEL},
                          liquidation=64 + mois / 12)
-    assert f"× {trimestres}/164" in pensions["ieg"]
+    assert f"× {trimestres}/168" in pensions["ieg"]
 
 
 def test_le_service_fait_en_fonctions_est_bonifie_aussi(simulateur):
     """Électricien de 1983 à 1999, appelé en 1984 : dix-sept ans et un trimestre."""
     pensions = _pensions(simulateur, [("agent_ieg", 1983), (PRIVE, 2000)], {1984: APPEL})
-    assert "× 69/164" in pensions["ieg"]
+    assert "× 69/168" in pensions["ieg"]
 
 
 def test_des_1946_l_annee_de_l_electricien_est_majoree_de_deux_mois(simulateur):
@@ -146,7 +148,7 @@ def test_depuis_2008_un_an_aux_ieg_suffit_meme_a_qui_est_parti_avant(simulateur)
     trente ans au régime général."""
     pensions = _pensions(simulateur, [(PRIVE, 1982), ("agent_ieg", 1984), (PRIVE, 1997)],
                          {1983: APPEL})
-    assert "× 57/164" in pensions["ieg"]
+    assert "× 57/168" in pensions["ieg"]
     assert "× 120/169" in pensions["regime_general"]
 
 
@@ -732,10 +734,10 @@ def test_l_annee_d_un_regime_jamais_exerce_suit_les_annees_retablies(simulateur)
 def test_la_limite_d_age_des_ieg_compte_le_service(simulateur):
     """« 25 ans de service décomptés conformément au paragraphe 5 », « les services militaires
     effectifs » compris (IEG, annexe 3, articles 3 et 1er) : né en 1930, agent depuis 1961,
-    vingt-quatre ans à cinquante-cinq ans, et l'appel. Il est admis d'office à la retraite en
-    février 1985 ; sans l'appel, un an de service plus tard."""
+    vingt-quatre ans à cinquante-cinq ans, dont quinze de services actifs, et l'appel. Il est
+    admis d'office à la retraite en février 1985 ; sans l'appel, un an de service plus tard."""
     metiers = [(PRIVE, 1948), ("agent_ieg", 1961)]
-    options = {"naissance": 1930, "liquidation": 58.0}
+    options = {"naissance": 1930, "liquidation": 58.0, "actifs": 15}
     avec = _pensions(simulateur, metiers, {1951: APPEL}, **options)
     sans = _pensions(simulateur, metiers, {1951: "sans_activite"}, **options)
     assert "servie depuis le 1er février 1985" in avec["ieg"]
@@ -743,11 +745,13 @@ def test_la_limite_d_age_des_ieg_compte_le_service(simulateur):
 
 
 def test_les_services_s_arretent_a_cette_limite_d_age(simulateur):
-    """Né en 1929, salarié de 1950 à 1960, agent des IEG depuis 1961 : vingt-cinq ans, l'appel
-    de 1951 compris, au 1er janvier 1985. Il n'a plus de services ensuite : quarante trimestres
-    au régime général, cent un aux IEG avec les deux mois de l'appel, neuf de moins que les cent
-    cinquante de 1989, à 1,25 point chacun."""
-    pensions = _pensions(simulateur, [(PRIVE, 1950), ("agent_ieg", 1961)], {1951: APPEL},
-                         naissance=1929, liquidation=58.0)
+    """Né en 1929, salarié de 1950 à 1960, deux ans exceptés, agent des IEG depuis 1961 :
+    vingt-cinq ans, l'appel de 1951 compris, au 1er janvier 1985. Il n'a plus de services
+    ensuite : trente-deux trimestres au régime général, cent onze aux IEG avec les deux mois de
+    l'appel et les trente de quinze ans de services actifs, sept de moins que les cent cinquante
+    de 1989, à 1,25 point chacun."""
+    sans = dict.fromkeys((1952, 1953), "sans_activite")
+    pensions = _pensions(simulateur, [(PRIVE, 1950), ("agent_ieg", 1961)], {1951: APPEL, **sans},
+                         naissance=1929, liquidation=58.0, actifs=15)
     assert "servie depuis le 1er janvier 1985" in pensions["ieg"]
-    assert "taux 38.750% × 40/150" in pensions["regime_general"]
+    assert "taux 41.250% × 32/150" in pensions["regime_general"]

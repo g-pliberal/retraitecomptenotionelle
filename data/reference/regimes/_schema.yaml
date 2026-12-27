@@ -307,9 +307,11 @@ champs_periode:
       l'ordre avant la table commune (`legislation/duree_requise_regimes_speciaux.csv`).
       Chaque table ne répond qu'à qui RÉUNIT LES CONDITIONS à compter de sa date
       d'effet — 2019-07 pour `sncf_2014`, `ratp_2014`, `ieg_2014`, 2025-01 pour
-      `sncf_conduite`, `ratp` et `ieg_actif_5` à `ieg_actif_17` —, parce que les
-      décrets de 2023 gardent « les règles applicables avant » à qui les a
-      réunies plus tôt. La table de la SNCF de 2023 porte en plus les trimestres
+      `sncf_conduite` et `ratp` —, parce que les décrets de 2023 gardent « les
+      règles applicables avant » à qui les a réunies plus tôt. Aux IEG, celles de
+      2025, `ieg_actif_5` à `ieg_actif_17` et `ieg_sedentaire`, ne se nomment pas
+      ici : la fiche `duree_requise_ieg` donne à chaque agent celle de ses services
+      actifs, qui passe avant. La table de la SNCF de 2023 porte en plus les trimestres
       que le II de l'article 35 du décret n° 2008-639 retranche à la durée
       requise pour compter la décote par la durée. Une liste, ou un nom seul.
     defaut: []
@@ -364,10 +366,9 @@ champs_periode:
     description: >-
       L'âge d'annulation de la décote se lit-il dans la période en vigueur
       l'ANNÉE OÙ L'ASSURÉ RÉUNIT LES CONDITIONS, et non dans celle de la
-      liquidation ? La période de 2025 des IEG le pose : qui a ouvert son droit
-      avant le 1er janvier 2025 garde l'âge de référence d'avant le décret
-      n° 2023-692, l'âge d'ouverture majoré de cinq ans, quelle que soit la
-      date d'effet de sa pension.
+      liquidation ? La période de 2025 de la CRPCEN le pose : qui a ouvert son
+      droit avant le 1er janvier 2025 garde l'âge d'annulation d'avant la réforme,
+      quelle que soit la date d'effet de sa pension.
     renvoi: true
     valeurs: [true]
     defaut: false
@@ -398,7 +399,7 @@ champs_periode:
       `age_taux_plein_par_generation`, qui reprennent la main pour une
       génération que la table ne couvre pas. Elle sert aussi aux régimes de base
       en annuités qui écrivent leurs âges par génération — `sncf_conduite_2011`,
-      `sncf_conduite_2023`, `ratp_roulant_*`, `ieg_actif_*`. `cavom` : 60 et 65 ans avant la
+      `sncf_conduite_2023`, `ratp_roulant_*`. `cavom` : 60 et 65 ans avant la
       génération 1956, 62 et 67 de 1959 à 1964, 64 et 67 dès 1968. La table
       peut aussi porter, génération par génération, le coefficient de
       minoration (`decote_par_trimestre`), qui passe alors avant celui de la
