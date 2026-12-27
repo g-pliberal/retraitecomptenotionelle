@@ -576,10 +576,11 @@ CAS_TYPES: tuple[CasType, ...] = (
         commentaire=(
             "Écart à l'âge de référence parmi les plus élevés du système : "
             "cinquante ans jusqu'aux départs de 2016, cinquante-quatre au terme "
-            "de la montée en charge. Le régime est fermé aux embauches depuis "
-            "2020, et la règle en tire la conséquence : la génération 2000, "
-            "entrée après la fermeture, relève du régime général et liquide à "
-            "l'âge de celui-ci."
+            "de la montée en charge. Entré avant 2009, il ajoute à ses services "
+            "jusqu'à cinq ans de bonification de traction. Le régime est fermé "
+            "aux embauches depuis 2020, et la règle en tire la conséquence : la "
+            "génération 2000, entrée après la fermeture, relève du régime "
+            "général et liquide à l'âge de celui-ci."
         ),
     ),
     CasType(

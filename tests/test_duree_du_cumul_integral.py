@@ -28,7 +28,7 @@ def _reprise(simulateur, *metiers, naissance=1960, depart=62.25):
 
 @pytest.mark.parametrize("metiers", [
     [("agent_sncf", 23.0)],
-    [("agent_ratp", 23.0)],
+    [("agent_ratp_sedentaire", 23.0)],
     [("marin", 23.0)],
     [("agent_sncf", 22.0), ("avocat", 40.0)],
 ])

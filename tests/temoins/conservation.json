@@ -4,6 +4,8 @@
    "activite_partielle_bonifiante",
    "afrique_du_nord_hors_financement",
    "apprentis_au_fsv",
+   "bonification_des_ateliers_ratp_a_52_ans",
+   "bonification_des_ateliers_ratp_a_54_ans",
    "bonification_enfants_fp_conditionnee",
    "bonifications_ratp_fermees_aux_nouveaux",
    "bonifications_sncf_fermees_aux_nouveaux",
@@ -12,6 +14,7 @@
    "cinquieme_militaire_dix_sept_ans",
    "cinquieme_militaire_non_degressif",
    "conge_de_mobilite_bonifiant",
+   "conge_de_mobilite_ratp",
    "conge_supplementaire_de_naissance",
    "cotisation_deplafonnee_employeur",
    "cotisation_deplafonnee_salarie",
@@ -10146,19 +10149,6 @@
     "be07658cbb246f25",
     "8184491a2262f1c0"
    ],
-   "11. Les régimes spéciaux : fermés une fois, élargis depuis": [
-    "fcd357ed04528e0e",
-    "f996f4fc696d5088",
-    "74af298f6b21ebfc",
-    "344980943142903a",
-    "f8a4b65f8be8e440",
-    "0eae752196509b97",
-    "d4dc881d8ec466f7",
-    "3ebd67d14ca6259c",
-    "87e6839e5d364a12",
-    "db668aca3102e6a1",
-    "fbe767c0404cb76a"
-   ],
    "2. La liste existait déjà, et le législateur la tenait lui-même": [
     "43a1495fd92af455",
     "e9bcf41ffea0c780",
@@ -10206,17 +10196,6 @@
     "a64c5867081f3152",
     "7db048c9b9b830a0"
    ],
-   "5. Ce que la chronologie montre, et qu'aucune liste ne montrait": [
-    "601ac2cacb65de2e",
-    "ccded952c1f99f10",
-    "1a69f7b4bb98f5e8",
-    "de898779482ee9cf",
-    "3d763e7e85093a2c",
-    "dd30e7a4745e2d91",
-    "195e39458cea1298",
-    "0765073096fb2ba9",
-    "989cccb97c271ea3"
-   ],
    "6. Trois corrections que ces lectures apportent à l'inventaire": [
     "0100be59ac481459",
     "71bd778e6c0da21f",
@@ -10244,12 +10223,8 @@
    "Ce que le modèle en fait, et ce qu'il n'en fait pas": [
     "c258b06ef167bed2",
     "108a2ddef3bc672d",
-    "39cfee4dccf9e0f6"
-   ],
-   "Ce qui a changé de côté": [
-    "ecb6422aed1f767a",
-    "4eed4d26091e6d4e",
-    "09976bcdc8d2938e"
+    "39cfee4dccf9e0f6",
+    "321ce2e81db8b365"
    ],
    "Ce qui manque encore": [
     "c58cc1bfacc8b5a2",
@@ -10265,7 +10240,8 @@
     "54517d2b83875943",
     "a8d30b48ffa937dd",
     "e0c8d006c80a8fe6",
-    "281b8180a2e0bec1"
+    "281b8180a2e0bec1",
+    "ad078394cd71bd62"
    ],
    "La liste des périodes financées n'est pas celle des périodes validées": [
     "f0d9734ff7ee0a04",
@@ -10275,7 +10251,8 @@
    ],
    "Le mécanisme a changé de signe": [
     "e06f513951e09a79",
-    "3d3c4d33462a0a0a"
+    "3d3c4d33462a0a0a",
+    "53ef89c804214369"
    ],
    "Le poste qu'on n'attendait pas : la branche paie une complémentaire": [
     "abeacb62f70b8b03",

@@ -1,0 +1,238 @@
+schema_version: 1
+id: bonification_conduite_sncf
+intitule: >-
+  Le conducteur de trains admis au cadre permanent de la SNCF avant le 1er janvier 2009 a un
+  trimestre de plus par année de conduite au-delà de la troisième, vingt au plus : la bonification
+  de traction, qui s'ajoute à ses services, sous le maximum de 75 %, et à sa durée d'assurance.
+domaine: duree
+regimes: [sncf]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- >-
+  les services de l'agent dans un emploi de conduite, que dit son statut, mois par mois, à leur
+  quotité de travail, congé de maternité compris
+- ses congés de maladie et d'accident dans cet emploi, et leur durée dans l'année
+- la date d'entrée au cadre permanent, dans tout emploi
+- liquidation.date_effet
+ecrit:
+- >-
+  la bonification de traction, aux services liquidés de la SNCF, sous le pourcentage maximum, et à
+  la durée d'assurance (Durees.emplois)
+- >-
+  les années de services valables pour la retraite que son minimum de pension demande
+  (`minimum_pension_sncf`)
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux des autres bonifications d'emploi (`bonification_services_classes_ieg`),
+# sauf `emplois_bonifies`, qui remplace leur `fraction` : pour chaque emploi, sous le code que lui
+# donne `legislation/affiliations.yaml`, la `fraction` de ses années qui s'ajoute aux services, en
+# numérateur et dénominateur ; les premières, qui n'en donnent aucune (`au_dela_d_annees`) ; et les mois
+# au-delà desquels une maladie ou un accident n'y compte pas (`absences_au_plus_mois`). `statuts` sont
+# ceux du cadre permanent : y être entré avant la date de `recrute_avant` ouvre le droit.
+versions:
+- id: reglement_d_avant_2008
+  statut: supposee
+  hypothese: >-
+    le règlement des retraites de la SNCF d'avant le 1er juillet 2008, que les index du dépôt ne
+    portent pas, n'est pas lu ; on lui prête la bonification du décret du 30 juin 2008, pour tous les
+    conducteurs, que le Conseil d'orientation des retraites décrivait de même en juillet 2006. Le décret
+    qui le modifie ne change à la sienne que la condition d'être admis avant le 1er janvier 2009 ; ce
+    qu'il fait des absences est supposé le même, et son arrondi, inconnu, au trimestre
+  fiabilite: moyenne
+  textes:
+  - id: JORFARTI000017881377
+    article: "décret n° 2008-47 du 15 janvier 2008, article 1er, 7°, b : le règlement, article 13"
+    publie_le: 2008-01-16
+    lu_le: 2026-12-27
+    citation: >-
+      « après la mention : « 3° » sont insérés les mots : « pour les personnels dont l'admission au
+      cadre permanent de la SNCF a été prononcée avant le 1er janvier 2009, ». »
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    droit: >-
+      « Agents de conduite : 3 mois par année après 3 ans d'affiliation dans la limite de 60 mois »
+      (Conseil d'orientation des retraites, 12 juillet 2006, document 690, p. 33). Elle est supposée
+      rester sous le maximum de la pension, comme depuis : la phrase que le décret de janvier 2008 écrit
+      au règlement ne le porte à 80 % que « du chef des bénéfices de campagne (double) et de la
+      bonification visées aux 1° et 2° », non de celle-ci, son 3°.
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_sncf, agent_sncf_conduite]
+      regime: sncf
+      emplois_bonifies:
+        conduite: {fraction: [1, 4], au_dela_d_annees: 3, absences_au_plus_mois: 3}
+      au_decompte_final: false
+      plafond_trimestres: 20
+      condition: date_de_recrutement
+      recrute_avant: null
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans l'index du Journal officiel, les notes de la SNCF au Conseil
+    d'orientation des retraites (2009, 2016) et les questions des parlementaires : aucune pension de
+    conducteur n'y est suivie
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019108305, article: "décret n° 2008-639, article 9, 1°", en_vigueur: 2008-07-01, publie_le: 2008-07-01, lu_le: 2026-12-27, citation: "une bonification d'un trimestre par année d'affiliation, au-delà de la troisième, dans l'un des emplois mentionnés au II de l'article 1er, qui ouvrent droit à pension normale à l'âge de cinquante ans. Cette bonification est limitée à un maximum de vingt trimestres."}
+  - {id: LEGIARTI000023733112, article: "même article", en_vigueur: 2011-03-21, lu_le: 2026-12-27}
+  - {id: LEGIARTI000023733183, article: "même article", en_vigueur: 2017-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000042597049, article: "même article, l'activité partielle comptée depuis le 1er mars 2020", en_vigueur: 2020-12-03, lu_le: 2026-12-27}
+  - {id: LEGIARTI000048897013, article: "même article", en_vigueur: 2024-01-07, lu_le: 2026-12-27}
+  - {id: LEGIARTI000054622839, article: "même article, sans le congé de mobilité", en_vigueur: 2026-08-07, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019108298, article: "même décret, article 7, IV", en_vigueur: 2008-07-01, publie_le: 2008-07-01, lu_le: 2026-12-27, citation: "à raison de la fraction de leur durée égale au rapport entre la durée des services effectués et les obligations de service à temps plein"}
+  - {id: LEGIARTI000054622844, article: "même décret, article 7, I et IV", en_vigueur: 2026-08-07, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019108311, article: "même décret, article 12", en_vigueur: 2008-07-01, publie_le: 2008-07-01, lu_le: 2026-12-27, citation: "Dans le décompte final des trimestres liquidables, la fraction de trimestre égale ou supérieure à quarante-cinq jours est comptée pour un trimestre."}
+  - {id: LEGIARTI000045021328, article: "même décret, article 12", en_vigueur: 2022-01-02, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019108313, article: "même décret, article 13, III", en_vigueur: 2008-07-01, publie_le: 2008-07-01, lu_le: 2026-12-27, citation: "La durée d'assurance totalise la durée des services et des bonifications admissibles en liquidation"}
+  - {id: LEGIARTI000054622824, article: "même décret, article 13, III", en_vigueur: 2026-08-07, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000019108305
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      « Les bonifications suivantes s'ajoutent aux services définis à l'article 7 : 1° Pour les
+      personnels dont l'admission au cadre permanent de la SNCF a été prononcée avant le 1er janvier
+      2009, une bonification d'un trimestre par année d'affiliation, au-delà de la troisième, dans l'un
+      des emplois » de conduite, « limitée à un maximum de vingt trimestres », « pour toute période de
+      services sur les engins de traction ferroviaire effectivement accomplis », et cela « même si
+      l'agent termine sa carrière dans un emploi autre » et même s'il a conduit moins de quinze ans. En
+      sortent « les absences provoquées par des maladies ou blessures hors service, les absences
+      consécutives à une blessure en service ou à une maladie professionnelle », de plus de trois mois
+      d'affilée.
+    conditions: >-
+      « Le total des services valables et des bonifications est décompté en année, mois et jours, puis
+      converti en trimestres. Si le reliquat de jours est au moins égal à 45, on compte un trimestre
+      supplémentaire » (CPR du personnel ferroviaire). La surcote ne les lit plus depuis 2017 (fiche
+      `surcote_sans_bonifications`).
+    beneficiaire: >-
+      les agents de conduite, dans les emplois de l'annexe 3 du décret, même s'ils en ont quitté un pour
+      un autre emploi ; aucun autre agent de la SNCF
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_sncf, agent_sncf_conduite]
+      regime: sncf
+      emplois_bonifies:
+        conduite: {fraction: [1, 4], au_dela_d_annees: 3, absences_au_plus_mois: 3}
+      au_decompte_final: true
+      plafond_trimestres: 20
+      condition: date_de_recrutement
+      recrute_avant: "2009-01-01"
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les pages de la CPR du personnel ferroviaire, dont le seul exemple arrondit
+    « 31 ans 4 mois 17 jours » à 126 trimestres sans dire ce qu'ils portent, et dans les notes de la
+    caisse au Conseil d'orientation des retraites (2009, 2016, 2024)
+approximations:
+- version: [reglement_d_avant_2008, reforme_de_2008]
+  ecart: >-
+    Trois années de plus au plus à qui n'a pas ses vingt trimestres parce qu'il a attendu deux ans un
+    poste de conduite après son examen, ou sept ans cet examen après son admission, ou pour raison
+    médicale : « chaque année de conduite au-delà de la quinzième donne droit à une année
+    supplémentaire ». Le calcul ne connaît pas l'examen, et n'en compte aucune.
+  effet: trois trimestres de moins au plus à qui a commencé à conduire tard
+- version: [reglement_d_avant_2008, reforme_de_2008]
+  ecart: >-
+    L'année au-delà de la troisième qui n'est pas entière donne sa part de trimestre, et l'année à temps
+    partiel la sienne, à sa quotité, comme à la durée de conduite que l'âge du conducteur demande
+    (article 7, IV, 2°) : le texte dit « par année d'affiliation », la caisse « 3 mois par année », et
+    ni l'un ni l'autre ce que donne une année commencée ou à temps partiel.
+  effet: >-
+    un trimestre au plus pour l'année commencée, à qui a conduit moins de vingt-trois ans ; à temps
+    partiel, jusqu'à la moitié de la bonification, et le minimum de pension à qui n'aurait ses
+    vingt-cinq ou vingt-sept ans de services que par elle entière
+- version: [reglement_d_avant_2008, reforme_de_2008]
+  ecart: >-
+    Les absences se lisent année par année : une maladie de deux mois à la fin d'une année et de deux
+    mois au début de la suivante compte comme deux de moins de trois mois. Les remises en service
+    sédentaire, les absences irrégulières et le congé de mobilité, que le règlement écarte aussi, ne
+    sont pas demandés.
+  effet: un trimestre au plus par année d'absence
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    Le règlement des retraites de la SNCF d'avant juillet 2008, article 13 : le nombre d'années sans
+    bonification, son plafond et son arrondi.
+  - >-
+    Ce que la caisse compte d'une année de conduite commencée, et d'une année à temps partiel.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2008-639 du 30 juin 2008, article 9, ses six rédactions, et articles 1er, 7, 12 et 13,
+      dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      décret n° 2008-47 du 15 janvier 2008, article 1er, 7° ; décret n° 2020-1489 du 1er décembre 2020 ;
+      décret n° 2026-738 du 4 août 2026, article 1er : le congé de mobilité compte aux services, non à la
+      bonification
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CPR du personnel ferroviaire, « Simuler ma retraite » : les bonifications de traction « pour les
+      agents de conduite admis au cadre permanent avant le 1er janvier 2009 », dans les trimestres acquis
+      et dans la durée d'assurance ; l'arrondi à quarante-cinq jours et son exemple
+    date: 2026-12-27
+    url: https://www.cprpf.fr/actifs/preparer-ma-retraite/preparer-ma-retraite-rs/simuler-ma-retraite-rs/
+  - type: autre
+    reference: >-
+      SNCF et CPRPSNCF, note au Conseil d'orientation des retraites, mai 2016 (document 3397), p. 14 :
+      « des bonifications sont acquises à raison de 3 mois par année de conduite au-delà de la troisième
+      année, dans la limite de 5 ans » ; et la pension d'ancienneté, « au moins 25 ans de services
+      valables pour la retraite (y compris bonifications de traction) »
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3397.pdf
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, 12 juillet 2006, document 690, p. 33 : les règles des régimes
+      spéciaux d'avant la réforme, la bonification des agents de conduite
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-690.pdf
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, février 2009, document 1088 : la réforme de 2008 à la SNCF, et
+      le document d'orientation du 10 octobre 2007
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1088.pdf
+  - type: autre
+    reference: >-
+      OFCE, Clair & net n° 24, 2007 : « les conducteurs ont une bonification de 1 an tous les 5 ans à la
+      RATP, de 1 an tous les 4 ans à la SNCF »
+    date: 2026-12-27
+    url: https://www.ofce.sciences-po.fr/pdf/clair&net/clair&net-24.pdf
+code:
+  javascript: >-
+    moteur/js/droit/compter.js : trimestresDUnEmploi, conditionDUnEmploi, servicesDesEmplois,
+    fractionsDesEmplois ; moteur/js/droit/sncf_ratp.js : anneesBonifiees, emploiDesServices ;
+    moteur/js/droit/regimes_speciaux.js : emploiEtConges
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, regime, emplois_bonifies,
+    au_decompte_final, plafond_trimestres, condition, recrute_avant, au_dela_du_maximum,
+    cumul_maximum_trimestres, fiabilite
+  tests: [tests/test_bonifications_sncf_ratp.py, tests/test_minimum_pension_sncf.py]
+  moteur: >-
+    un quart d'année par année de conduite au-delà de la troisième, vingt trimestres au plus, ajouté aux
+    services avant l'arrondi du décompte final, et à la durée d'assurance au jour
+historique:
+- >-
+  2026-12-27 — écrite : le modèle savait depuis le même jour qui conduit, et ne lui servait pas cette
+  bonification.
+effet: >-
+  Le conducteur né en janvier 1970, entré à la SNCF en 1995, au salaire moyen : parti en janvier 2026, à
+  cinquante-six ans, ses 124 trimestres en font 144 sur 168, et sa pension passe de 25 732 € à 29 882 € par
+  an, 16 % de plus. Le même à 30 % du salaire moyen, né en 1967, entré en 2001 et parti en février 2023,
+  compte vingt-six ans et dix mois de services au lieu de vingt-deux ans et un mois : il a le minimum de
+  pension de la SNCF, 15 867 € par an et non 5 304 €. Rien ne change à l'agent des autres emplois, ni au
+  conducteur entré depuis 2009.

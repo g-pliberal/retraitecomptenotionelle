@@ -22,7 +22,7 @@ def _liquider(s, naissance, age, *metiers):
     return resultat, {p.regime: p.detail for p in resultat.pensions_par_regime}
 
 
-@pytest.mark.parametrize("statut", ["agent_sncf", "agent_ratp", "marin"])
+@pytest.mark.parametrize("statut", ["agent_sncf", "agent_ratp_sedentaire", "marin"])
 @pytest.mark.parametrize("metier, regimes", [
     ("profession_liberale", ["cnavpl", "cipav_complementaire"]),
     ("avocat", ["cnbf_complementaire"]),

@@ -3,7 +3,8 @@
  * tableau B ou tableau A, à qui en a les années de services, ou conduit à cet âge ou depuis ; l'âge
  * « dans tous les autres cas », que la RATP abaisse au prorata des années faites aux deux tableaux ;
  * l'année qu'elle retire par enfant ; les parents dispensés de condition d'âge. Et ce qui s'y lit, la
- * durée requise et l'âge de référence de la décote (décrets n° 2008-639 et n° 2008-637).
+ * durée requise et l'âge de référence de la décote (décrets n° 2008-639 et n° 2008-637). Et les années que
+ * les deux règlements ajoutent aux services de ces emplois (`anneesBonifiees`).
  */
 
 import { DateMois, MOIS_PAR_AN, enMois, premierMoisDepuis } from "../calendrier.js";
@@ -21,6 +22,16 @@ export const FICHES_DES_PARENTS = {
 };
 export const FICHE_DE_LA_DUREE = "duree_requise_sncf_ratp";
 
+/** Les absences que la SNCF retire de sa bonification quand elles durent. */
+const MALADIES = new Set(["maladie", "accident_travail"]);
+
+/**
+ * L'emploi où se font ces services, que dit leur statut, congés de maladie, de maternité et d'accident
+ * compris ; `null` au sédentaire et à ce qui n'est d'aucun emploi, le congé parental et le service national.
+ */
+const emploiDesServices = (moteur, { statut, motif }) => (
+  !motif || coordonner.CONGES_EN_ACTIVITE.has(motif) ? moteur.affiliations.emploi(statut) : null);
+
 /** Les années de congé parental que le règlement compte à l'agent, selon la naissance de chaque enfant. */
 function anneesDeConge(moteur, regime, carriere) {
   const { conge_parental: regles } = moteur.fichesDatees.version(
@@ -33,9 +44,10 @@ function anneesDeConge(moteur, regime, carriere) {
  * Les services de l'agent, les `siens`, avec le congé parental que le règlement lui compte (SNCF,
  * article 7, I et V ; RATP, article 19, I, 1° et 6°) ; ceux de chaque emploi, que dit son statut, congés
  * de maladie, de maternité et d'accident compris ; à part, son `serviceNational`, qui ne compte à la
- * SNCF qu'aux quinze ans du parent. Lui et le congé parental ne sont d'aucun emploi (`null`), comme les
- * services que la RATP dit « sédentaires », où elle les range (article 19, II). Le classement des
- * emplois retiré, comme le fait le coût des avantages (`avantages.NEUTRALISATIONS`), tous le sont.
+ * SNCF qu'aux quinze ans du parent et aux années de son minimum de pension (`anneesValables`). Lui et le
+ * congé parental ne sont d'aucun emploi (`null`), comme les services que la RATP dit « sédentaires », où
+ * elle les range (article 19, II). Le classement des emplois retiré, comme le fait le coût des avantages
+ * (`avantages.NEUTRALISATIONS`), tous le sont.
  */
 function situationDeLAgent(moteur, periode, carriere, aInterrompu) {
   const { regime } = periode;
@@ -46,9 +58,7 @@ function situationDeLAgent(moteur, periode, carriere, aInterrompu) {
   const siens = services.filter(({ motif }) => motif !== INVALIDITE && motif !== SERVICE_NATIONAL);
   const serviceNational = services.filter(({ motif }) => motif === SERVICE_NATIONAL);
   const classe = periode.avantages_non_contributifs.includes("categorie_active");
-  const emploiDe = ({ statut, motif }) => (
-    classe && (!motif || coordonner.CONGES_EN_ACTIVITE.has(motif))
-      ? moteur.affiliations.emploi(statut) : null);
+  const emploiDe = (tranche) => (classe ? emploiDesServices(moteur, tranche) : null);
   const deLEmploi = (tranches) => (emploi) => tranches.filter(
     (tranche) => emploiDe(tranche) === emploi);
   const tenus = emplois.filter(({ motif }) => !motif);
@@ -339,6 +349,15 @@ export function avaitSonAge(moteur, periode, carriere, { ages_du: jour, avant })
   return droitAUnAge({ ages }, agent, null).mois.rang < premierMoisDepuis(avant).rang;
 }
 
+/**
+ * Les années de l'agent de la SNCF « valables pour la retraite » avant le mois de rang `avant` : celles de
+ * son affiliation, congés de maladie, de maternité et d'accident compris, le temps partiel entier, son
+ * service national et le congé parental que le règlement lui compte (article 7, I, II, IV et V).
+ */
+export function anneesValables(moteur, periode, carriere, avant) {
+  return anneesAvant(situationDeLAgent(moteur, periode, carriere, false).tous, avant);
+}
+
 /** Un enfant invalide à 80 % dispense-t-il l'agent, à son départ, de toute condition d'âge ? */
 export function parentDUnEnfantInvalide(moteur, periode, carriere) {
   const agent = situationDeLAgent(moteur, periode, carriere, presumeAvoirInterrompu(carriere));
@@ -380,4 +399,28 @@ export function dureePropre(moteur, periode, carriere, ouverture) {
   }
   const [trimestres, , fiabilite] = sansAge;
   return [trimestres, trimestres - (deSonAge[0] - deSonAge[1]), Math.min(fiabilite, deSonAge[2])];
+}
+
+/**
+ * Les années que le règlement ajoute aux services faits avant le mois de rang `avant` dans chacun de ces
+ * `emplois` (SNCF, article 9, 1° ; RATP, article 20, 1° et 2°) : une `fraction` de leur durée, à la quotité
+ * de travail. La SNCF n'en bonifie ni les premières années (`au_dela_d_annees`), ni la maladie ou l'accident
+ * de plus de tant de mois (`absences_au_plus_mois`), lus année par année ; aux ateliers, la RATP n'en bonifie
+ * que ce qui suit un âge (`apres_l_age`), en années ou celui de la génération dans la table des âges.
+ */
+export function anneesBonifiees(moteur, regime, carriere, emplois, avant = Infinity) {
+  const { services } = emploiEtConges(moteur, regime, carriere, () => false);
+  return Object.entries(emplois).reduce((total, [emploi, regles]) => {
+    const { fraction: [numerateur, denominateur], au_dela_d_annees: premieres = 0,
+      absences_au_plus_mois: absence = Infinity, apres_l_age: borne } = regles;
+    const depuis = borne === undefined ? -Infinity : carriere.dateDeLAge(
+      borne.age ?? moteur.agesRegimes.ages(borne.ages, carriere.generation)[0]).rang;
+    const servis = services.filter((tranche) => emploiDesServices(moteur, tranche) === emploi
+      && !(MALADIES.has(tranche.motif) && tranche.mois > absence))
+      .reduce((somme, { annee, debut, mois, quotite = 1 }) => {
+        const { rang } = new DateMois(annee, debut);
+        return somme + quotite * Math.max(0, Math.min(rang + mois, avant) - Math.max(rang, depuis));
+      }, 0);
+    return total + Math.max(0, servis / MOIS_PAR_AN - premieres) * numerateur / denominateur;
+  }, 0);
 }

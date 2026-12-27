@@ -432,7 +432,9 @@ def test_changer_d_emploi_dans_l_entreprise_garde_son_regime(simulateur, emplois
 def test_le_menu_offre_chaque_emploi_et_la_page_n_en_suppose_plus(statut):
     saisie = {"naissance": "1970", "naissance_mois": "1", "debut": "25", "liquidation": "64"}
     assert f'value="{statut}"' in rendre("/simuler", saisie)[1]
-    assert "vous suppose" not in rendre("/simuler", {**saisie, "statut": statut})[1]
+    # Du tableau A, elle ne suppose que la partie : les ateliers (`test_bonifications_sncf_ratp`).
+    page = rendre("/simuler", {**saisie, "statut": statut})[1]
+    assert page.count("vous suppose") == (1 if statut == TABLEAU_A else 0)
 
 
 def test_la_page_ouvre_a_chacun_le_droit_de_son_emploi():

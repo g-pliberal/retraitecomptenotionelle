@@ -36,11 +36,14 @@ pytestmark = pytest.mark.rapide
 # Né le 1er janvier 1975, entré à 22 ans (janvier 1997), parti à 64 ans
 # (janvier 2039) : 504 mois, 168 trimestres. À mi-temps de 2005 à 2014,
 # cent vingt mois qui n'en valent que soixante : 444 mois, 148 trimestres
-# liquidés. La durée d'assurance reste de 168 : le taux ne bouge pas.
+# liquidés. La durée d'assurance reste de 168 : le taux ne bouge pas. Le conducteur
+# de la SNCF et l'agent du tableau B de la RATP, entrés avant 2009, ont en plus les
+# vingt trimestres que leur emploi ajoute (articles 9 et 20) : trente-sept ans à
+# plein temps en donneraient davantage.
 # Clé : (statut, régime, trimestres liquidés, durée requise, taux en %).
 CAS = {
-    "sncf": ("agent_sncf_conduite", "sncf", 148, 170, 75.0),
-    "ratp": ("agent_ratp", "ratp", 148, 170, 75.0),
+    "sncf": ("agent_sncf_conduite", "sncf", 168, 170, 75.0),
+    "ratp": ("agent_ratp", "ratp", 168, 170, 75.0),
     # L'agent de bureau des IEG n'a sa pension sans décote qu'à soixante-sept
     # ans : les quatre trimestres qui manquent à 172 lui coûtent 5 %.
     "ieg": ("agent_ieg", "ieg", 148, 172, 71.25),

@@ -1,0 +1,277 @@
+schema_version: 1
+id: bonification_emplois_actifs_ratp
+intitule: >-
+  L'agent de la RATP entré avant le 1er janvier 2009 a un cinquième de plus de ses services dans un
+  emploi du tableau B, et la moitié de plus de ceux qu'il fait aux ateliers, seconde partie du tableau A,
+  après l'âge où s'ouvre une pension du tableau B, cinquante ans puis cinquante-quatre ; cinq ans au plus
+  en tout, sous le maximum de 75 % et à sa durée d'assurance.
+domaine: duree
+regimes: [ratp]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- >-
+  les services de l'agent dans un emploi du tableau B ou du tableau A, que dit son statut, mois par
+  mois, à leur quotité de travail, congés de maladie, de maternité et d'accident compris
+- >-
+  au tableau A, le mois où il a l'âge d'ouverture du tableau B (`ages_regimes.csv`)
+- la date d'entrée à la régie, dans tout emploi
+- liquidation.date_effet
+ecrit:
+- >-
+  la bonification, aux services liquidés de la RATP, sous le pourcentage maximum, et à la durée
+  d'assurance (Durees.emplois)
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux de la bonification des conducteurs de la SNCF (`bonification_conduite_sncf`).
+# Dans `emplois_bonifies`, `apres_l_age` borne les services d'un emploi à ceux qui suivent un âge : `age`,
+# en années, ou `ages`, la table de `legislation/ages_regimes.csv` où sa génération le lit.
+versions:
+- id: reglement_d_avant_2008
+  statut: supposee
+  hypothese: >-
+    le règlement des retraites de la RATP d'avant le 1er juillet 2008, que les index du dépôt ne portent
+    pas, n'a été vu que par un moteur de recherche, dans les statuts que la caisse publie et que son site
+    ne laisse pas télécharger : les deux bonifications y sont celles du décret du 30 juin 2008, pour tous
+    les agents de ces emplois, comme les décrivait le Conseil d'orientation des retraites en juillet 2006.
+    Son total s'arrondit au semestre (article 30, II), et non au trimestre comme ici : voir les
+    approximations
+  fiabilite: moyenne
+  textes:
+  - id: JORFARTI000017881442
+    article: "décret n° 2008-48 du 15 janvier 2008, article 1er, 10° : le règlement, article 29, I"
+    publie_le: 2008-01-16
+    lu_le: 2026-12-27
+    citation: "dont l'admission à la Régie a été prononcée antérieurement au 1er janvier 2009, une"
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    droit: >-
+      À l'article 29, I, 2° et 3°, du règlement, le décret remplace « Une », devant « bonification », par
+      « Pour les personnes visées à l'article 1er dont l'admission à la Régie a été prononcée
+      antérieurement au 1er janvier 2009, une ». « Dans la limite de 5 ans : 1 an pour 5 ans de services
+      actifs tableau B ou la moitié des services actifs tableau A, 2° partie (bureaux de dépôts,
+      entretien et ateliers) accomplis après 50 ans » (Conseil d'orientation des retraites, 12 juillet
+      2006, document 690, p. 33).
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire]
+      regime: ratp
+      emplois_bonifies:
+        tableau_b: {fraction: [1, 5]}
+        tableau_a: {fraction: [1, 2], apres_l_age: {age: 50}}
+      au_decompte_final: false
+      plafond_trimestres: 20
+      condition: date_de_recrutement
+      recrute_avant: null
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans l'index du Journal officiel, les documents du Conseil d'orientation des
+    retraites et les questions des parlementaires : aucune pension d'agent n'y est suivie
+- id: reforme_de_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019104831, article: "décret n° 2008-637, article 20, 1° et 2°", en_vigueur: 2008-07-01, publie_le: 2008-07-01, lu_le: 2026-12-27, citation: "une bonification de services égale au cinquième de la durée des services effectivement accomplis dans un des emplois de la deuxième catégorie figurant au tableau B annexé au présent décret, avec un maximum de cinq ans"}
+  nee_de: LEGIARTI000019104831
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2011-03-21]
+  contenu:
+    droit: >-
+      « Pour le calcul de la pension : 1° Les assurés dont l'admission à la régie a été prononcée
+      antérieurement au 1er janvier 2009 bénéficient d'une bonification de services égale au cinquième de
+      la durée des services effectivement accomplis » au tableau B ; 2° les mêmes, d'une bonification
+      « égale à la moitié de la durée des services effectivement accomplis après l'âge de cinquante ans »
+      dans la « deuxième partie du tableau A ». Chacune a « un maximum de cinq ans », et leur cumul « ne
+      peut avoir pour effet d'entraîner une bonification totale supérieure à cinq ans ».
+    conditions: >-
+      Comme aux services, « la fraction de trimestre égale ou supérieure à quarante-cinq jours est prise
+      en compte pour un trimestre » (article 23), et le temps partiel compte à sa quotité. La surcote ne
+      les lit plus depuis 2017 (fiche `surcote_sans_bonifications`).
+    beneficiaire: >-
+      les agents d'exploitation et de conduite du tableau B, et ceux des ateliers et de l'entretien de la
+      seconde partie du tableau A ; aucun agent sédentaire, ni ceux de sa première partie
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire]
+      regime: ratp
+      emplois_bonifies:
+        tableau_b: {fraction: [1, 5]}
+        tableau_a: {fraction: [1, 2], apres_l_age: {age: 50}}
+      au_decompte_final: true
+      plafond_trimestres: 20
+      condition: date_de_recrutement
+      recrute_avant: "2009-01-01"
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur le site de la CRP RATP et dans les documents du Conseil d'orientation des
+    retraites : aucune pension d'agent n'y est suivie
+- id: reforme_de_2011
+  statut: lue
+  textes:
+  - {id: LEGIARTI000023732863, article: "décret n° 2008-637, article 20, 2°", en_vigueur: 2011-03-21, lu_le: 2026-12-27, citation: "après l'âge de cinquante-deux ans"}
+  - {id: LEGIARTI000023732912, article: "même article, les bénéfices de campagne à quinze ans de services", en_vigueur: 2017-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000042597011, article: "même article, l'activité partielle comptée depuis le 1er mars 2020", en_vigueur: 2020-12-03, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047910446, article: "même article", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000050710711, article: "même article, l'emploi équivalent d'un employeur qui a repris les lignes", en_vigueur: 2024-12-04, lu_le: 2026-12-27}
+  - {id: LEGIARTI000023732424, article: "même décret, article 51-1, III, 1°", en_vigueur: 2011-03-21, lu_le: 2026-12-27, citation: "évolue jusqu'à atteindre l'âge de cinquante-deux ans mentionné au 2° de l'article 6 dans les conditions fixées par le 1° du II du présent article"}
+  nee_de: LEGIARTI000023732863
+  bornes:
+    liquidation.date_effet: [2011-03-21, 2025-01-01]
+  contenu:
+    droit: >-
+      La même, dont l'âge des ateliers passe de cinquante à cinquante-deux ans, quatre mois par génération
+      de 1967 à 1972 : c'est l'âge d'ouverture du tableau B.
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire]
+      regime: ratp
+      emplois_bonifies:
+        tableau_b: {fraction: [1, 5]}
+        tableau_a: {fraction: [1, 2], apres_l_age: {ages: ratp_roulant_2011}}
+      au_decompte_final: true
+      plafond_trimestres: 20
+      condition: date_de_recrutement
+      recrute_avant: "2009-01-01"
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits
+- id: reforme_de_2023
+  statut: lue
+  textes:
+  - {id: LEGIARTI000047914213, article: "décret n° 2008-637, article 20, 2°", en_vigueur: 2025-01-01, lu_le: 2026-12-27, citation: "après l'âge de cinquante-quatre ans"}
+  - {id: LEGIARTI000047914257, article: "même décret, article 51-1, III, 1°", en_vigueur: 2025-01-01, lu_le: 2026-12-27, citation: "évolue jusqu'à atteindre l'âge de cinquante-quatre ans mentionné au 2° du II de l'article 6 dans les conditions fixées par le 1° du II du présent article"}
+  nee_de: LEGIARTI000047914213
+  bornes:
+    liquidation.date_effet: [2025-01-01, null]
+  contenu:
+    droit: >-
+      « Conformément au III de l'article 3 du décret n° 2023-690 du 28 juillet 2023, ces dispositions
+      s'appliquent aux pensions prenant effet à compter du 1er janvier 2025 » : l'âge des ateliers passe de
+      cinquante-deux à cinquante-quatre ans, trois mois par génération depuis 1973, comme celui du
+      tableau B.
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire]
+      regime: ratp
+      emplois_bonifies:
+        tableau_b: {fraction: [1, 5]}
+        tableau_a: {fraction: [1, 2], apres_l_age: {ages: ratp_roulant_2023}}
+      au_decompte_final: true
+      plafond_trimestres: 20
+      condition: date_de_recrutement
+      recrute_avant: "2009-01-01"
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux mêmes endroits
+approximations:
+- version: [reglement_d_avant_2008, reforme_de_2008, reforme_de_2011, reforme_de_2023]
+  ecart: >-
+    Les absences de l'agent, sauf le congé parental et l'invalidité, comptent comme ses services : le
+    règlement bonifie des « services effectivement accomplis », sans dire, comme celui de la SNCF, ce
+    qu'une longue maladie en retire. Il retient pour le droit à pension, à l'article 14
+    (LEGIARTI000019104823), « les services effectifs accomplis à la régie par les affiliés entre la date
+    d'admission et le dernier jour du mois au cours duquel ils quittent la régie », sans rien en retirer.
+  effet: >-
+    pour cinq ans de maladie, quatre trimestres de trop au plus au tableau B, et dix aux ateliers
+- version: [reglement_d_avant_2008]
+  ecart: >-
+    L'ancien règlement arrondit au semestre le total des annuités, trois mois et plus comptant pour six
+    (article 30, II) ; le modèle arrondit la bonification au trimestre, et le total comme les autres
+    durées d'avant 2008.
+  effet: un trimestre au plus, dans un sens ou dans l'autre
+presomptions:
+  atelier_du_tableau_a: >-
+    l'emploi de l'agent du tableau A, dont seule la seconde partie, celle des ateliers et de
+    l'entretien, est bonifiée
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    Le règlement des retraites de la RATP d'avant juillet 2008, articles 29 et 30, au mot près : les
+    statuts de la caisse, version du 23 juin 2011, que son site refuse.
+  - >-
+    Ce que la caisse compte d'une longue maladie.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2008-637 du 30 juin 2008, article 20, ses sept rédactions, et articles 2, 7-1, 14, 23 et
+      51-1, dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, 12 juillet 2006, document 690, p. 33 : les règles des régimes
+      spéciaux d'avant la réforme, les deux bonifications et leur limite
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-690.pdf
+  - type: autre
+    reference: >-
+      CRP RATP, statuts et ancien règlement des retraites, version du 23 juin 2011, articles 29 et 30,
+      résumés par un moteur de recherche, le site répondant 403 à la lecture directe
+    date: 2026-12-27
+    url: https://www.crpratp.fr/c/document_library/get_file?uuid=813fc966-c843-476d-b429-e68343a958b0&groupId=13821
+  - type: jorf
+    reference: >-
+      décret n° 2008-48 du 15 janvier 2008, article 1er, 10° ; décret n° 2024-1088 du 2 décembre 2024 :
+      « ou dans un emploi équivalent »
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 804 (2021-2022), p. 7 : les cotisants de la RATP au 1er janvier 2022, 29 383 au
+      tableau B, 3 877 à la seconde partie du tableau A et 464 à la première ; p. 34 : 16 160 agents du
+      tableau B et 2 953 des ateliers bonifiés en 2022
+    date: 2026-12-27
+    url: https://www.senat.fr/rap/r21-804/r21-8041.pdf
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, février 2009, document 1088 : la réforme de 2008 à la RATP, et
+      le document d'orientation du 10 octobre 2007
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1088.pdf
+  - type: autre
+    reference: >-
+      OFCE, Clair & net n° 24, 2007 : « les conducteurs ont une bonification de 1 an tous les 5 ans à la
+      RATP »
+    date: 2026-12-27
+    url: https://www.ofce.sciences-po.fr/pdf/clair&net/clair&net-24.pdf
+code:
+  javascript: >-
+    moteur/js/droit/compter.js : trimestresDUnEmploi, conditionDUnEmploi, servicesDesEmplois,
+    fractionsDesEmplois ; moteur/js/droit/sncf_ratp.js : anneesBonifiees, emploiDesServices ;
+    moteur/js/droit/regimes_speciaux.js : emploiEtConges
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, regime, emplois_bonifies,
+    au_decompte_final, plafond_trimestres, condition, recrute_avant, au_dela_du_maximum,
+    cumul_maximum_trimestres, fiabilite
+  tests: [tests/test_bonifications_sncf_ratp.py]
+  moteur: >-
+    un cinquième des années du tableau B et la moitié de celles du tableau A après l'âge d'ouverture du
+    tableau B, celui de la génération, vingt trimestres au plus en tout, ajoutés aux services avant
+    l'arrondi du décompte final, et à la durée d'assurance au jour
+historique:
+- >-
+  2026-12-27 — écrite : le modèle savait depuis le même jour à quel tableau est l'agent, et ne lui servait
+  pas cette bonification.
+effet: >-
+  Le conducteur de bus ou de métro né en janvier 1970, entré à la RATP en 1995, au salaire moyen : parti en
+  janvier 2026, à cinquante-six ans, ses 124 trimestres en font 144 sur 168, et sa pension passe de 25 732 €
+  à 29 882 € par an, 16 % de plus. L'agent des ateliers né en 1965, entré en 1990 et parti en janvier 2026 :
+  onze ans après ses cinquante ans, vingt trimestres de plus, 34 782 € et non 30 540 €. Rien ne change à
+  l'agent sédentaire, ni à qui est entré depuis 2009.

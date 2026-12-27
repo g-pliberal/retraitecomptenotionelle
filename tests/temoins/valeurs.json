@@ -6,7 +6,7 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "e2184ec1880c347d"
+  "valeur": "0f57c84e5b29bdf3"
  },
  "test_cout.py::grille du coût bâtie": {
   "valeur": "03cf5624a3a73fb0"
@@ -51,7 +51,7 @@
   "valeur": "bc9dcea8743c5590"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/13": {
-  "valeur": "e401d9d9dc338210"
+  "valeur": "cece20d11e4e8f82"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/14": {
   "valeur": "86f78053fa5961df"
@@ -105,7 +105,7 @@
   "valeur": "630ddae803fd323b"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
-  "valeur": "3645cc9c69b46194"
+  "valeur": "82406f39e56d7792"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
   "valeur": "ebb0473618a3232c"
@@ -201,7 +201,7 @@
   "valeur": "4c7875340e43be87"
  },
  "test_grille_large.py::mesure proratisations de l'échantillon": {
-  "valeur": "cd932bcf306c3c32"
+  "valeur": "324eea53cbbba7d1"
  },
  "test_grille_large.py::mesure surcote de l'échantillon": {
   "valeur": "7e51ed63f14e9c4c"
@@ -279,13 +279,13 @@
   "valeur": "c2dfe8b3740dae7b"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "665c7660e6b6428c"
+  "valeur": "fef164eafe2e31fc"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "dcdb60b0c8b7abc4"
+  "valeur": "8143fb2dded937f0"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "7408631cff4baf2c"
@@ -339,10 +339,10 @@
   "valeur": "e47256182fea0b71"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
-  "valeur": "4e705f30c8670f97"
+  "valeur": "cf058453263dac7f"
  },
  "test_stock_age_legal.py::pensions des cas sous tout_droit": {
-  "valeur": "187f5e2d9afbceab"
+  "valeur": "13484f2aebfc5dc7"
  },
  "test_web.py::carrières tirées au hasard/00": {
   "valeur": "bfec6ab74c74280e"
@@ -459,7 +459,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/38": {
-  "valeur": "d29e4d4337a81e0c"
+  "valeur": "ac0e030e084965ec"
  },
  "test_web.py::carrières tirées au hasard/39": {
   "valeur": "bfec6ab74c74280e"

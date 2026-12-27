@@ -105,13 +105,75 @@ def test_le_minimum_d_un_depart_a_venir_suit_les_prix(simulateur):
 
 
 def test_la_pension_proportionnelle_n_a_pas_de_minimum(simulateur):
-    """Vingt-trois ans de services, sous les vingt-cinq de la pension
-    d'ancienneté : la pension proportionnelle de l'article 3 reste ce qu'elle
-    est."""
-    carriere, _, pensions, minimum = _liquider(simulateur, 1955, 55.0, _agent(32.0))
-    assert facade.duree_de_service(carriere, ["agent_sncf_conduite"]) < 25
+    """Vingt-trois ans de services hors de la conduite, sous les vingt-cinq de la
+    pension d'ancienneté : la pension proportionnelle de l'article 3 reste ce
+    qu'elle est."""
+    carriere, _, pensions, minimum = _liquider(
+        simulateur, 1955, 55.0, _agent(32.0, statut="agent_sncf"))
+    assert facade.duree_de_service(carriere, ["agent_sncf"]) < 25
     assert minimum is None
     assert 0 < pensions["sncf"].montant < MINIMUM_FEVRIER_2010
+
+
+@pytest.mark.parametrize("debut, porte", [
+    # Vingt et un ans et un mois de conduite, et dix-huit trimestres : vingt-cinq ans et demi.
+    (34.0, True),
+    # Vingt ans et un mois, et dix-sept trimestres : vingt-quatre ans et un trimestre.
+    (35.0, False),
+])
+def test_les_annees_ajoutees_a_la_conduite_font_la_pension_d_anciennete(simulateur, debut, porte):
+    """La bonification du conducteur « s'ajoute aux services définis à l'article 7 » (article 9), ceux
+    « pour la détermination du droit » : la caisse demande « au moins 25 ans de services valables pour
+    la retraite (y compris bonifications de traction) » (note au Conseil d'orientation des retraites,
+    mai 2016, p. 14)."""
+    carriere, _, pensions, minimum = _liquider(simulateur, 1955, 55.0, _agent(debut))
+    assert facade.duree_de_service(carriere, ["agent_sncf_conduite"]) == pytest.approx(
+        55.0 - debut + 1 / 12)
+    assert (minimum is not None) == porte
+    assert (pensions["sncf"].montant >= MINIMUM_FEVRIER_2010 - 0.01) == porte
+
+
+@pytest.mark.parametrize("debut, statut, options, porte", [
+    # Vingt et un ans et un mois de conduite, dont une année de maladie, qui n'est pas bonifiée :
+    # dix-sept trimestres de plus, vingt-cinq ans et quatre mois.
+    (34.0, "agent_sncf_conduite", {"interruptions": {2000: "maladie"}}, True),
+    # Hors de la conduite, vingt-cinq ans et un mois, congé de maternité ou mi-temps compris.
+    (30.0, "agent_sncf", {"interruptions": {2000: "maternite"}, "enfants": 1, "sexe": "F",
+                          "naissances_enfants": ("2000-03-05",)}, True),
+    (30.0, "agent_sncf", {"temps_partiel": dict.fromkeys(range(1990, 2000), 0.5)}, True),
+    # Vingt-quatre ans et un mois, et l'année d'appel d'avant l'entrée ; un an de moins ne suffit pas.
+    (31.0, "agent_sncf", {"interruptions": {1976: "service_militaire"}}, True),
+    (32.0, "agent_sncf", {"interruptions": {1976: "service_militaire"}}, False),
+    # Le congé parental, un an par enfant né avant juillet 2008 : deux ans de congé en retirent un.
+    (30.0, "agent_sncf", {"interruptions": {2000: "education_enfant"}, "enfants": 1, "sexe": "F",
+                          "naissances_enfants": ("1999-12-05",)}, True),
+    (30.0, "agent_sncf", {"interruptions": {2000: "education_enfant", 2001: "education_enfant"},
+                          "enfants": 1, "sexe": "F", "naissances_enfants": ("1999-12-05",)}, False),
+])
+def test_la_pension_d_anciennete_compte_les_conges_et_le_service_national(
+        simulateur, debut, statut, options, porte):
+    """« La durée de service à prendre en compte pour la détermination du droit […] est la durée de
+    l'affiliation », « augmentée » du service national ; le temps partiel, « à raison de la totalité de
+    [sa] durée » ; le congé parental, « un an par enfant » né avant juillet 2008 (article 7, I, II, IV
+    et V). Né en 1955, l'agent part en février 2010 ; il était salarié avant."""
+    metiers = [Metier(affiliation="salarie_prive_non_cadre", age_debut=20.0, niveau_salaire=0.3),
+               *_agent(debut, statut=statut)]
+    _, _, pensions, minimum = _liquider(simulateur, 1955, 55.0, metiers, **options)
+    assert (minimum is not None) == porte
+    assert (pensions["sncf"].montant >= MINIMUM_FEVRIER_2010 - 0.01) == porte
+
+
+@pytest.mark.parametrize("debut, porte", [(34.0, True), (34.25, False)])
+def test_les_vingt_cinq_ans_atteints_en_2021_comptent_ces_annees(simulateur, debut, porte):
+    """Né en 1967, le conducteur part en février 2023, à cinquante-six ans. Entré en janvier 2001, il
+    compte vingt-cinq ans avec sa bonification en 2021 : la pension d'ancienneté lui demande vingt-six
+    ans et huit mois, et il a vingt-deux ans et un mois, et quatre ans et neuf mois de plus. Entré en
+    avril, il a vingt et un ans et dix mois, et quatre ans et huit mois."""
+    carriere, _, pensions, minimum = _liquider(simulateur, 1967, 56.0, _agent(debut))
+    assert facade.duree_de_service(carriere, ["agent_sncf_conduite"]) == pytest.approx(
+        56.0 - debut + 1 / 12)
+    assert (minimum is not None) == porte
+    assert (pensions["sncf"].montant >= MINIMUM_FEVRIER_2023 - 0.01) == porte
 
 
 def test_avant_le_1er_juillet_2008_aucun_minimum_n_est_lu(simulateur):
@@ -181,26 +243,26 @@ def test_l_age_d_avant_2011_est_celui_de_l_emploi(simulateur, naissance, liquida
 
 @pytest.mark.parametrize("prive_depuis, porte", [
     # La SNCF jusqu'en 2020 : vingt-six ans et six mois de services.
-    (53.0 + 7 / 12, True),
+    (58.0 + 7 / 12, True),
     # La SNCF jusqu'en 2019 : vingt-cinq ans et six mois.
-    (53.0 + 5 / 12, False),
+    (58.0 + 5 / 12, False),
 ])
 def test_vingt_cinq_ans_atteints_en_2019_demandent_vingt_six_ans(simulateur, prive_depuis,
                                                                  porte):
-    """Entré en juillet 1994, l'agent a vingt-cinq ans de services en juin 2019 :
-    la durée de vingt-sept ans de la pension d'ancienneté est « abaissée [...] à
-    vingt-six ans pour les agents qui atteignent la durée de services de
-    vingt-cinq ans [...] en 2019 » (article 37-1, I, 3°). Il quitte la SNCF
-    pour le privé, et liquide à cinquante-six ans, en février 2023, au-delà de
-    l'âge d'annulation de la décote : vingt-six ans et un mois de services
+    """Entré en juillet 1994, l'agent, qui ne conduit pas, a vingt-cinq ans de
+    services en juin 2019 : la durée de vingt-sept ans de la pension d'ancienneté
+    est « abaissée [...] à vingt-six ans pour les agents qui atteignent la durée de
+    services de vingt-cinq ans [...] en 2019 » (article 37-1, I, 3°). Il quitte la
+    SNCF pour le privé, et liquide à soixante et un ans, en février 2023, au-delà
+    de l'âge d'annulation de la décote : vingt-six ans et un mois de services
     ouvrent le minimum, vingt-cinq ans et onze mois non."""
-    metiers = [Metier(affiliation="agent_sncf_conduite", age_debut=27.5, niveau_salaire=0.3),
+    metiers = [Metier(affiliation="agent_sncf", age_debut=32.5, niveau_salaire=0.3),
                Metier(affiliation="salarie_prive_non_cadre", age_debut=prive_depuis,
                       niveau_salaire=0.3)]
-    carriere, _, pensions, minimum = _liquider(simulateur, 1967, 56.0, metiers)
+    carriere, _, pensions, minimum = _liquider(simulateur, 1962, 61.0, metiers)
     assert commun.date_d_effet(carriere) == "2023-02-01"
-    assert facade.date_de_service(carriere, ["agent_sncf_conduite"], 25.0) == DateMois(2019, 6)
-    assert facade.duree_de_service(carriere, ["agent_sncf_conduite"]) == pytest.approx(
+    assert facade.date_de_service(carriere, ["agent_sncf"], 25.0) == DateMois(2019, 6)
+    assert facade.duree_de_service(carriere, ["agent_sncf"]) == pytest.approx(
         26 + 1 / 12 if porte else 25 + 11 / 12)
     assert (minimum is not None) == porte
     if porte:
@@ -229,9 +291,11 @@ def test_le_parent_d_un_enfant_invalide_a_le_minimum_avant_l_age_et_sans_le_taux
         simulateur, naissance, debut, liquidation, enfants, options, porte):
     """« Ou si la liquidation intervient pour les motifs prévus au II de l'article 3 » (article 15, I,
     des pensions prenant effet depuis 2017) : l'enfant invalide à 80 %. Le minimum reste celui de « la
-    pension d'ancienneté », qui veut ses années de services."""
+    pension d'ancienneté », qui veut ses années de services ; la mère ne conduit pas, et rien ne
+    s'ajoute aux siennes."""
     carriere, resultat, pensions, minimum = _liquider(
-        simulateur, naissance, liquidation, _agent(debut), enfants, sexe="F", **options)
+        simulateur, naissance, liquidation, _agent(debut, statut="agent_sncf"), enfants, sexe="F",
+        **options)
     assert commun.date_d_effet(carriere) == f"{naissance + 47}-02-01"
     assert (minimum is not None) == porte
     if porte:
@@ -296,18 +360,21 @@ REQUETE = {
 }
 CAS = [
     {},
-    {"debut": "32"},
+    # Vingt ans de conduite, qui en ajoutent quatre et un trimestre : sous vingt-cinq.
+    {"debut": "35"},
     {"naissance": "1952"},
     {"naissance": "1968", "liquidation": "51"},
     {"naissance": "1968", "liquidation": "56"},
     {"naissance": "1966", "liquidation": "51"},
     {"enfants": "3"},
-    # Vingt-cinq ans de services atteints en 2019, puis le privé.
-    {"naissance": "1967", "liquidation": "56", "debut": "27", "debut_mois": "6",
-     "metier2_debut": "53", "metier2_debut_mois": "7",
+    # Vingt-cinq ans de services atteints en 2019, les années ajoutées comprises, puis le
+    # privé après vingt et un ans et demi de conduite, qui en font vingt-six et un mois et demi ;
+    # après vingt et un ans et trois mois, qui n'en font pas vingt-six.
+    {"naissance": "1967", "liquidation": "56", "debut": "32",
+     "metier2_debut": "53", "metier2_debut_mois": "6",
      "metier2_statut": "salarie_prive_non_cadre", "metier2_salaire": "0.3"},
-    {"naissance": "1967", "liquidation": "56", "debut": "27", "debut_mois": "6",
-     "metier2_debut": "53", "metier2_debut_mois": "5",
+    {"naissance": "1967", "liquidation": "56", "debut": "32",
+     "metier2_debut": "53", "metier2_debut_mois": "3",
      "metier2_statut": "salarie_prive_non_cadre", "metier2_salaire": "0.3"},
     # La réversion de la pension portée au minimum, au journal du décès.
     {"conjoint": "1957", "mariage": "1980-06", "deces": "2023-05"},

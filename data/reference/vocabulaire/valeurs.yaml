@@ -776,6 +776,22 @@ listes:
           poste n'en ont aucune dans leur emploi (CNIEG, annuaire statistique
           2025) : le formulaire la demande, et une réponse, zéro compris, prend
           la place de la présomption
+      atelier_du_tableau_a:
+        dit: >-
+          l'agent de la RATP au tableau A est dans sa seconde partie, celle des
+          ateliers et de l'entretien
+        valeur: seconde partie
+        appliquee_par: >-
+          anneesBonifiees (moteur/js/droit/sncf_ratp.js), qui lit dans la fiche
+          bonification_emplois_actifs_ratp l'emploi tableau_a, sans ses parties
+        entrera_a: preparer_la_chronologie
+        raison: >-
+          seule la seconde partie bonifie les services faits après cinquante
+          ans, cinquante-quatre pour les plus jeunes (décret n° 2008-637,
+          article 20, 2°), et le formulaire ne demande que le tableau. Neuf
+          agents du tableau A sur dix y sont :
+          3 877 cotisants sur 4 341 au 1er janvier 2022 (Sénat, rapport n° 804,
+          2021-2022, p. 7)
       residence_en_france:
         dit: >-
           l'assuré qui ne déclare pas de résidence hors de France réside en

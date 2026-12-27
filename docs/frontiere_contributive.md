@@ -5,11 +5,11 @@ document décrit son **déplacement** : ce qui n'était pas contributif et l'est
 devenu, ce qui l'était et ne l'est plus, et le versant que le dépôt ne portait
 nulle part — ce qui est **versé sans rien ouvrir**.
 
-Quarante et un déplacements datés, de 1991 à 2026, vivent dans
+Quarante-quatre déplacements datés, de 1991 à 2026, vivent dans
 `data/reference/legislation/frontiere_contributive.yaml`. Chacun porte
 l'identifiant de la version d'article qui en fait foi, et
 `python scripts/frontiere_contributive.py --verifier` rouvre l'index LEGI du
-dépôt pour confronter les soixante-quatorze identifiants cités à ce que le dump
+dépôt pour confronter les quatre-vingts identifiants cités à ce que le dump
 contient. Une date écrite sans version opposable serait une mémoire.
 
 ## 1. Le mot « contributif » en cache trois, et elles bougent séparément
@@ -149,7 +149,7 @@ le plus net de ce document.**
 |---|---|---|
 | Code de la sécurité sociale (privé) | **5** | 1 |
 | Code des pensions civiles et militaires | 4 | **6** |
-| Régimes spéciaux (SNCF, RATP) | 3 | 3 |
+| Régimes spéciaux (SNCF, RATP) | 4 | 5 |
 
 Dans le privé, **la frontière ne recule jamais**, et l'unique « fermeture » n'en
 est pas une : c'est la seconde pension du cumul emploi-retraite, un objet neuf,
@@ -165,9 +165,10 @@ ouvertures**, et les trois plus lourdes tombent le même jour. Le § 9 les
 détaille. C'est une dissymétrie qu'aucune des deux listes ne montre seule, et
 elle ne se voit qu'en lisant les deux codes avec la même grille.
 
-Les régimes spéciaux, eux, sont à l'équilibre, et d'une façon qui leur est
-propre : ils se sont fermés d'un coup, en 2008, aux entrants d'après, puis n'ont
-plus fait que s'élargir pour ceux qui restaient. Le § 11 le raconte.
+Les régimes spéciaux, eux, sont presque à l'équilibre, et d'une façon qui leur
+est propre : ils se sont fermés d'un coup, en 2008, aux entrants d'après. À ceux
+qui restaient, ils ont compté des périodes de plus, pendant que les réformes de
+l'État resserraient leurs bonifications. Le § 11 le raconte.
 
 **Du côté du financement, la visibilité se referme, et c'est récent.** Dix
 charges ont été isolées chez un payeur nommé, dont neuf avant 2015 ; six ont
@@ -598,7 +599,7 @@ document — l'ouverture des droits et la refonte des financements — ne sont p
 seulement simultanés, ils se répondent.
 
 
-## 11. Les régimes spéciaux : fermés une fois, élargis depuis
+## 11. Les régimes spéciaux : fermés aux entrants, retouchés pour les autres
 
 Les bonifications de service de la SNCF et de la RATP ne sont pas dans le code
 de la sécurité sociale ni dans celui des pensions : elles vivent dans deux
@@ -610,23 +611,26 @@ initiale de l'article 9 du décret SNCF réserve la bonification de conduite —
 un trimestre par année au-delà de la troisième, vingt au plus — aux
 « personnels dont l'admission au cadre permanent de la SNCF a été prononcée
 **avant le 1<sup>er</sup> janvier 2009** ». L'article 20 du décret RATP fait de
-même pour le cinquième du tableau B. Le droit demeure entier pour qui l'avait ;
-il n'existe plus pour personne d'autre.
+même pour le cinquième du tableau B et la moitié des ateliers. Le droit demeure
+entier pour qui l'avait ; il n'existe plus pour personne d'autre.
 
 Il n'y a pas de version antérieure à citer : ces décrets remplacent des
-règlements de caisse que l'index ne porte pas sous ces numéros d'article. La
-fermeture se lit donc dans le texte qui l'institue, non dans l'écart entre deux
-versions — c'est le seul cas de ce fichier où il en va ainsi, et la ligne le
-dit.
+règlements de caisse que l'index ne porte pas. Deux décrets du 15 janvier 2008,
+n° 2008-47 et n° 2008-48, avaient d'abord écrit la même condition dans ces
+règlements, pour la même date, le 1<sup>er</sup> juillet 2008 : la bonification
+y était donc avant eux, pour tous. La fermeture se lit dans le texte qui
+l'institue, non dans l'écart entre deux versions — c'est le seul cas de ce
+fichier où il en va ainsi, et la ligne le dit.
 
-**Puis elles ne font plus que s'élargir**, trois fois en dix-huit ans, et pour
-ceux-là seuls qui restaient :
+**À ceux qui restent, les deux régimes comptent davantage**, quatre fois en
+dix-huit ans :
 
 | Date | Ce qui s'ouvre | Texte |
 |---|---|---|
 | 3 décembre 2020 | les périodes d'**activité partielle** comptent comme du service | décret n° 2020-1489 |
-| 1<sup>er</sup> janvier 2025 | la RATP étend le tableau B aux « emplois **équivalents** » | décret n° 2023-690 |
-| 7 août 2026 | le **congé de mobilité** compte lui aussi, à la SNCF | décret n° 2026-738 |
+| 20 décembre 2021 | le **congé de mobilité** compte aux services de la RATP, sans bonification | décret n° 2021-1707 |
+| 4 décembre 2024 | la RATP étend ses bonifications aux « emplois **équivalents** » d'un autre exploitant | décret n° 2024-1088 |
+| 7 août 2026 | le **congé de mobilité** compte aussi aux services de la SNCF, sans bonification | décret n° 2026-738 |
 
 La première mérite qu'on s'y arrête. Le décret du 1<sup>er</sup> décembre 2020
 ajoute que les périodes d'indemnité d'activité partielle « sont prises en compte
@@ -637,24 +641,25 @@ sans que personne ne l'ait décidé comme tel**, et rien dans le décret ne le
 présente ainsi.
 
 La dernière est le déplacement le plus **récent** que ce document porte, toutes
-faces confondues — et il va, comme presque tous ceux du côté des droits, dans le
-sens de l'élargissement.
+faces confondues.
 
-**Une seule fermeture leur est venue d'ailleurs.** Au 1<sup>er</sup> janvier
-2017, la même phrase entre dans les deux décrets : les bonifications ne sont
-prises en compte « que dès lors que la pension rémunère au moins quinze années
-de services effectifs ». C'est la condition que le code des pensions avait reçue
-six ans plus tôt, en 2011, pour ses propres bonifications. Les réformes de la
-fonction publique et celles des régimes spéciaux ne sont pas simultanées, mais
-elles se suivent — et le décalage est ici de six ans exactement.
+**Les réformes de l'État, elles, resserrent trois fois.** Celles de 2010 et de
+2023 relèvent l'âge d'où court la bonification des ateliers de la RATP, celui où
+s'ouvre une pension du tableau B : de cinquante à cinquante-deux ans le
+21 mars 2011, à cinquante-quatre le 1<sup>er</sup> janvier 2025, par paliers de
+génération. Et au 1<sup>er</sup> janvier 2017, la même phrase entre dans les deux
+décrets pour leurs bénéfices de campagne : ils ne sont pris en compte que « dès
+lors que la pension rémunère au moins quinze années de services effectifs ».
+C'est la condition que le code des pensions avait reçue six ans plus tôt, en
+2011, pour ses propres bonifications. Les réformes de la fonction publique et
+celles des régimes spéciaux ne sont pas simultanées, mais elles se suivent — et
+le décalage est ici de six ans exactement.
 
-**Le modèle n'en sert aucune.** L'inventaire range
-`bonifications_regimes_speciaux` en `absent`, et le § 4 sexies de
-`docs/avantages_non_contributifs.md` a déjà relevé pourquoi : les fiches de la
-SNCF et de la RATP déclarent le code `bonifications` depuis toujours, mais le
-moteur le lit comme la bonification pour enfants de la fonction publique.
-Aucune de ces six bascules ne change donc un euro calculé. Elles disent
-seulement, avec des dates, ce que le modèle ne fait pas.
+**Le modèle sert ces bonifications depuis le 27 décembre 2026**, à l'emploi que
+dit le statut de l'agent et à la date où il est entré (fiches
+`bonification_conduite_sncf` et `bonification_emplois_actifs_ratp`). Il ne sert
+aucun bénéfice de campagne, et ne demande ni l'emploi équivalent d'un autre
+exploitant, ni le congé de mobilité.
 
 ---
 

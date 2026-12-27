@@ -916,6 +916,7 @@ class FichesDatees:
             "majoration_duree_hospitaliers_actifs",
             "bonification_service_national_ieg",
             "bonification_services_classes_ieg",
+            "bonification_conduite_sncf", "bonification_emplois_actifs_ratp",
             "age_ouverture_ieg_actifs", "depart_anticipe_parents_ieg", "duree_requise_ieg",
             "age_reference_decote_ieg", "exemptions_de_decote_ieg",
             "exemptions_de_decote_regimes_speciaux",

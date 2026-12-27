@@ -30,8 +30,8 @@ import {
   derniereAnnee, moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge, porteLesParentsAuFoyer,
 } from "./commun.js";
 import {
-  FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne, moisDeLAnnee,
-  moisDeLAnneeEntre, servicesDuCodeDe1948, trimestresDesLignesEntre,
+  FICHE_DE_LA_CONDUITE, FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne,
+  moisDeLAnnee, moisDeLAnneeEntre, servicesDuCodeDe1948, trimestresDUnEmploi, trimestresDesLignesEntre,
 } from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
@@ -2261,12 +2261,23 @@ export function minimumDeMayotte(moteur, regle, annee, mois, trimestresRegime, p
 const FICHE_DU_MINIMUM_DE_PENSION = "minimum_pension_sncf";
 
 /**
+ * Les années que la conduite ajoute aux « services valables pour la retraite » de l'agent de la SNCF,
+ * faite avant le mois de rang `avant` : sa bonification « s'ajoute aux services définis à l'article 7 »
+ * (décret n° 2008-639, article 9), ceux « pour la détermination du droit ».
+ */
+function anneesDeTraction(moteur, carriere, avant) {
+  const version = moteur.fichesDatees.version(FICHE_DE_LA_CONDUITE, dateDEffet(carriere));
+  return version?.parametres.existe
+    ? (trimestresDUnEmploi(moteur, carriere, FICHE_DE_LA_CONDUITE, version, avant)?.services ?? 0) / 4 : 0;
+}
+
+/**
  * Le minimum de pension de la SNCF relève-t-il cette pension ? `null` quand la
  * version de la date d'effet n'en sert aucun. La pension d'ancienneté seule —
- * l'âge de l'article 1er, et vingt-cinq ou vingt-sept ans de services,
- * abaissés pour qui a atteint vingt-cinq ans de 2017 à 2021 ; depuis 2017, au
- * taux plein, sauf chez l'agent qui avait avant cette date l'âge que 2008
- * donnait à son emploi. Le parent d'un enfant invalide l'a alors à tout âge et
+ * l'âge de l'article 1er, et vingt-cinq ou vingt-sept ans de services, bonification
+ * de traction comprise, abaissés pour qui a atteint vingt-cinq ans de 2017 à 2021 ;
+ * depuis 2017, au taux plein, sauf chez l'agent qui avait avant cette date l'âge que
+ * 2008 donnait à son emploi. Le parent d'un enfant invalide l'a alors à tout âge et
  * sans taux plein, avec les mêmes services.
  */
 export function minimumDePensionOuvert(moteur, periode, carriere, assurance, requis,
@@ -2275,20 +2286,11 @@ export function minimumDePensionOuvert(moteur, periode, carriere, assurance, req
   if (regle === null || !regle.existe) {
     return null;
   }
-  const { statuts, servies } = ouvrir.servicesDansLeRegime(moteur, periode, carriere);
-  let requisMois = Number(regle.services_requis_mois);
-  const abaisses = regle.services_abaisses_mois;
-  if (abaisses && abaisses.length) {
-    const seuil = carriere.dateDeService(
-      statuts, Number(regle.seuil_des_services_abaisses_mois) / MOIS_PAR_AN);
-    if (seuil !== null) {
-      const abaisse = abaisses.find(([annee]) => seuil.annee <= Number(annee));
-      if (abaisse !== undefined) {
-        requisMois = Number(abaisse[1]);
-      }
-    }
-  }
-  if (servies * MOIS_PAR_AN + 1e-6 < requisMois) {
+  const moisValables = (avant) => MOIS_PAR_AN * (anneesDeTraction(moteur, carriere, avant.rang)
+    + sncfRatp.anneesValables(moteur, periode, carriere, avant.rang)) + 1e-6;
+  const abaisse = (regle.services_abaisses_mois ?? []).find(([annee]) => moisValables(
+    new DateMois(Number(annee) + 1, 1)) >= Number(regle.seuil_des_services_abaisses_mois));
+  if (moisValables(carriere.dateLiquidation) < Number(abaisse?.[1] ?? regle.services_requis_mois)) {
     return false;
   }
   if (regle.enfant_invalide_a_tout_age

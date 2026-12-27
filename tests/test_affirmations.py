@@ -2925,14 +2925,18 @@ def _(m: Modele):
     l'AVTS, que la ligne du minimum contributif porte (`droit/completer.py`),
     et, depuis le 20 novembre 2026, les périodes assimilées d'avant 1945, que
     la durée du régime général compte avec les années des assurances
-    sociales (R. 351-9) : moins d'un centième de la dépense. Les carrières de
-    1959, nées avant les assurances sociales, sont courtes."""
+    sociales (R. 351-9), et, depuis le 27 décembre, les années que la SNCF et
+    la RATP ajoutent aux services de leurs roulants : moins d'un centième de la
+    dépense chacune. Les carrières de 1959, nées avant les assurances sociales,
+    sont courtes."""
     premiere = next(a for a in m.avantages.annees if a.observee)
     assert set(premiere.modele) <= {
-        "minimum_vieillesse", "minimum_contributif", "periodes_assimilees"}
+        "minimum_vieillesse", "minimum_contributif", "periodes_assimilees",
+        "bonifications_regimes_speciaux"}
     assert all(premiere.modele["minimum_vieillesse"] > montant
                for ligne, montant in premiere.modele.items() if ligne != "minimum_vieillesse")
     assert premiere.modele.get("periodes_assimilees", 0.0) < 0.01 * premiere.observee
+    assert premiere.modele.get("bonifications_regimes_speciaux", 0.0) < 0.01 * premiere.observee
     parts = [(a.annee, a.modele.get("minimum_vieillesse", 0.0) / a.observee)
              for a in m.avantages.annees if a.observee]
     assert parts[0][1] == max(part for _, part in parts)

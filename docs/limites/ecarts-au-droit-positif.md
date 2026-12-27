@@ -202,8 +202,15 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   ce qu'aucun texte publié ne dit. Il sert à la mère le départ anticipé des
   parents (fiches `depart_anticipe_parents_sncf` et `depart_anticipe_parents_ratp`),
   et non au père, à qui la page le dit. Il ne sert ni celui de l'agent handicapé, ni
-  celui d'une maladie de l'amiante, ni les années que des règlements ajoutent aux
-  services de conduite et des tableaux pour qui est entré avant 2009.
+  celui d'une maladie de l'amiante. Il ajoute à ses services les années que les
+  règlements y ajoutent s'il est entré avant 2009 : un trimestre par année de conduite
+  à la SNCF au-delà de la troisième, un cinquième du tableau B, la moitié des ateliers
+  après cinquante ans, puis cinquante-quatre, cinq ans au plus (fiches
+  `bonification_conduite_sncf` et `bonification_emplois_actifs_ratp`). Il suppose
+  l'agent du tableau A aux ateliers, seuls à compter ces années, et la page le lui
+  dit ; avant juillet 2008, il prête les mêmes règles aux règlements d'alors, qu'aucun
+  texte lu ne donne. Il compte à l'agent de la SNCF entré avant juillet 2008 ses
+  services d'avant dix-huit ans, que le règlement n'admet pas (article 37).
 - **L'agent que son régime spécial ne pensionne pas.** La SNCF, la RATP et les
   industries électriques et gazières ne servent de pension qu'après quinze ans
   de services, un an depuis juillet 2008. En deçà, le régime paie la part de ses

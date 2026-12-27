@@ -1980,8 +1980,12 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # 197) : la garantie passe de 37 530 à 37 562 ; avant : 6 639,14 et
         # 30 890,85 au 15, 6 645,40 et 30 838,10 au 1er. Ce jeu-là, d'abord
         # décalé du même écart, 30 869,70, est remesuré le même jour.
-        15: ((6_590, 6_690), (30_892, 30_952)),   # mesuré : 6 639,14 et 30 922,45
-        1: ((6_595, 6_695), (30_809, 30_869)),    # mesuré : 6 645,40 et 30 839,03
+        # Remesuré le 27 décembre 2026, les années que la SNCF et la RATP ajoutent aux
+        # services de leurs agents entrés avant 2009 (action 193) : leurs pensions du
+        # système actuel montent, et la garantie de 37 562 à 37 686 ; avant : 6 639,14
+        # et 30 922,45 au 15, 6 645,40 et 30 839,03 au 1er.
+        15: ((6_588, 6_688), (31_019, 31_079)),   # mesuré : 6 637,25 et 31 048,69
+        1: ((6_594, 6_694), (30_937, 30_997)),    # mesuré : 6 643,51 et 30 967,28
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

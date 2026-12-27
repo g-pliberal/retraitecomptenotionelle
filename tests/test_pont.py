@@ -436,13 +436,13 @@ def _grille_des_avantages() -> tuple:
     référence des parents (la carrière interrompue), le classement de l'emploi
     (l'agent actif), la jouissance militaire, que le garde-fou refuse, et la
     bonification du militaire, le départ anticipé pour carrière longue (le
-    salarié au SMIC entré à dix-huit ans), un régime spécial ; l'artisan né en
-    1910 descend sous l'âge écrit, l'agent des IEG né en 1885 est écarté. Et
-    un policier, qu'aucun cas type de la grille n'est, pour la bonification
-    des emplois classés."""
+    salarié au SMIC entré à dix-huit ans), deux régimes spéciaux et leurs
+    bonifications ; l'artisan né en 1910 descend sous l'âge écrit, l'agent des
+    IEG né en 1885 est écarté. Et un policier, qu'aucun cas type de la grille
+    n'est, pour la bonification des emplois classés."""
     grille = tuple(cas for cas in CAS_TYPES if cas.code in (
         "carriere_interrompue", "fonctionnaire_actif", "militaire", "smic_carriere_complete",
-        "artisan", "agent_ieg"))
+        "artisan", "agent_ieg", "agent_sncf_conduite"))
     actif = next(cas for cas in grille if cas.code == "fonctionnaire_actif")
     return (*grille, replace(actif, code="policier", libelle="Policier", affiliation="policier"))
 
@@ -484,7 +484,8 @@ def test_le_cout_des_avantages_liquide_sa_grille_au_portage_sans_les_jumeaux(mem
     assert mesurees >= {"periodes_assimilees", "categorie_active", "salaire_de_reference_des_parents",
                         "bonification_cinquieme_militaires",
                         "bonification_cinquieme_services_actifs",
-                        "bonification_services_classes_ieg"}
+                        "bonification_services_classes_ieg",
+                        "bonifications_regimes_speciaux"}
     assert set(refus) == {"age_jouissance_militaire"} and "age_jouissance_militaire" not in mesurees
     assert {p.motif for p in pensionnes} >= {"carriere_longue", "classement", "regime_special"}
 
@@ -494,7 +495,8 @@ def test_le_cout_des_avantages_liquide_sa_grille_au_portage_sans_les_jumeaux(mem
 #: ``carriere_simple`` : l'agent classé et le militaire partis avant l'âge
 #: légal, la mère de deux enfants partie après le 1er septembre 2026, le
 #: salarié entré à seize ans parti à soixante, l'assuré handicapé depuis ses
-#: vingt et un ans parti à cinquante-six, le policier, l'électricien.
+#: vingt et un ans parti à cinquante-six, le policier, l'électricien, le
+#: conducteur de trains.
 CARRIERES_DES_LEVIERS = {
     code: {"sexe": "H", "niveau_salaire": 1.0, "profil_carriere": "plat",
            "part_primes": 0.0, **options}
@@ -519,6 +521,9 @@ CARRIERES_DES_LEVIERS = {
         "bonification_services_classes_ieg": {
             "annee_naissance": 1965, "affiliation": "agent_ieg", "age_debut": 22,
             "age_liquidation": 58},
+        "bonifications_regimes_speciaux": {
+            "annee_naissance": 1965, "affiliation": "agent_sncf_conduite", "age_debut": 22,
+            "age_liquidation": 52},
     }.items()
 }
 

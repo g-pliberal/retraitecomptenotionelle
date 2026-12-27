@@ -23,6 +23,7 @@ import * as coordonner from "./coordonner.js";
 import { compterLesPeriodes, familleDesRegimes } from "./etranger.js";
 import * as limiteAge from "./limite_age.js";
 import { dureeRequise } from "./ouvrir.js";
+import { anneesBonifiees } from "./sncf_ratp.js";
 
 /**
  * La version du schéma de l'étape : la deuxième compte les trimestres des
@@ -102,6 +103,15 @@ export const FICHE_DU_SERVICE_NATIONAL = "bonification_service_national_ieg";
 export const FICHE_DES_SERVICES_DES_IEG = "bonification_services_classes_ieg";
 
 /**
+ * Les fiches des bonifications de services de la SNCF, celle des conducteurs, et de la RATP, celle du
+ * tableau B et des ateliers, que l'inventaire mesure ensemble.
+ */
+export const FICHE_DE_LA_CONDUITE = "bonification_conduite_sncf";
+const FICHE_DES_EMPLOIS_DE_LA_RATP = "bonification_emplois_actifs_ratp";
+export const FICHES_DE_LA_SNCF_ET_DE_LA_RATP = Object.freeze(
+  [FICHE_DE_LA_CONDUITE, FICHE_DES_EMPLOIS_DE_LA_RATP]);
+
+/**
  * Les fiches des bonifications et des majorations que l'emploi CLASSÉ, le
  * service militaire ou le service national ouvre dans le régime qui le
  * pensionne, lues par `FichesDatees` à la date d'effet, dans l'ordre du cumul que
@@ -113,7 +123,7 @@ export const FICHES_DES_EMPLOIS = Object.freeze([
   FICHE_DES_MILITAIRES, "bonification_cinquieme_police_penitentiaire",
   "bonification_cinquieme_icna", "bonification_cinquieme_sapeurs_pompiers",
   "majoration_duree_hospitaliers_actifs", FICHE_DU_SERVICE_NATIONAL,
-  FICHE_DES_SERVICES_DES_IEG,
+  FICHE_DES_SERVICES_DES_IEG, ...FICHES_DE_LA_SNCF_ET_DE_LA_RATP,
 ]);
 
 /**
@@ -1639,6 +1649,21 @@ export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
 }
 
 /**
+ * La pension de cet agent de la RATP tient-elle à ce que le calcul le suppose aux ateliers, seconde
+ * partie du tableau A, dont lui seul sait s'il est (présomption `atelier_du_tableau_a`) ?
+ */
+export function supposeAuxAteliers(moteur, carriere) {
+  const version = moteur.fichesDatees.version(FICHE_DES_EMPLOIS_DE_LA_RATP, dateDEffet(carriere));
+  if (!version?.parametres.existe) {
+    return false;
+  }
+  const { emplois_bonifies: { tableau_a: _ateliers, ...autres } } = version.parametres;
+  const bonifies = (emplois) => trimestresDUnEmploi(moteur, carriere, FICHE_DES_EMPLOIS_DE_LA_RATP, {
+    ...version, parametres: { ...version.parametres, emplois_bonifies: emplois } })?.services ?? 0;
+  return bonifies(version.parametres.emplois_bonifies) > bonifies(autres);
+}
+
+/**
  * Ce qu'un emploi classé ouvre, ou null s'il n'ouvre rien : une BONIFICATION,
  * fraction du temps servi dans les statuts qui l'ouvrent, sous son plafond,
  * diminuée des services accomplis au-delà de l'âge qui la réduit, comptés au
@@ -1647,12 +1672,14 @@ export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
  * fraction des services effectifs de la fonction publique civile, à la seule
  * durée de la décote. `motif` ne retient, des services, que les périodes de ce
  * motif : le service national ; `services_classes`, que ceux que leur classement
- * bonifie (`bonificationDesServicesClasses`). En trimestres, un demi-trimestre
+ * bonifie (`bonificationDesServicesClasses`) ; `emplois_bonifies`, que ceux de ces
+ * emplois de la SNCF et de la RATP, faits avant le mois de rang `avant`
+ * (`anneesBonifiees`). En trimestres, un demi-trimestre
  * et plus comptant pour un, sauf `au_decompte_final`, qui garde la fraction :
  * l'arrondi du règlement la joint aux services (`servicesDesEmplois`). Voir
  * `trimestres_d_un_emploi` du Python.
  */
-export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
+export function trimestresDUnEmploi(moteur, carriere, fiche, version, avant = Infinity) {
   const parametres = version.parametres;
   const nature = parametres.nature;
   if (!NATURES_DES_EMPLOIS.includes(nature)) {
@@ -1684,6 +1711,8 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version) {
   let annees;
   if (parametres.services_classes) {
     annees = bonificationDesServicesClasses(carriere, statuts, borne, parametres.services_classes);
+  } else if (parametres.emplois_bonifies) {
+    annees = anneesBonifiees(moteur, regime, carriere, parametres.emplois_bonifies, avant);
   } else {
     const base = carriere.dureeDeService(
       bonification ? statuts : [...parametres.services_comptes], borne, parametres.motif ?? null);

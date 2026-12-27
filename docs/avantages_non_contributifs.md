@@ -104,6 +104,8 @@ comme une source. Une déduction n'est pas une lecture.
 | Jouissance immédiate de la pension militaire | L. 24 CPCMR; L. 25 CPCMR | intégré | modèle |
 | Bonification du cinquième du temps de service des militaires | L. 12 i CPCMR; loi n° 71-1061 article 53 | intégré | modèle |
 | Bonification du cinquième des policiers, pompiers et surveillants | loi n° 57-444 article 1er; loi n° 96-452 article 24; loi n° 83-1179 article 125 | intégré | modèle |
+| Bonifications de services de la SNCF et de la RATP | décret n° 2008-639 article 9; décret n° 2008-637 article 20 | intégré | modèle |
+| Bonification des services actifs des électriciens et gaziers | décret n° 46-1541 annexe 3 | intégré | modèle |
 | Bonification de dépaysement | L. 12 a CPCMR | absent | — |
 | Bénéfices de campagne | L. 12 c CPCMR | absent | — |
 | Bonification pour service aérien ou sous-marin commandé | L. 12 d CPCMR | absent | — |
@@ -939,6 +941,14 @@ plus —, réservées dans les deux cas aux agents admis avant le 1<sup>er</sup>
 janvier 2009. La conversion en euros se heurte au même mur qu'au jaune : il
 faudrait une valeur du trimestre par régime et par génération, et ce serait
 une déduction.
+
+**Corrigé le 27 décembre 2026.** À la SNCF, l'écart est de deux trimestres en
+2012 et d'un et demi en 2023, non d'un demi-trimestre. Et ces bonifications ne
+sont plus `absent` : depuis ce jour, le scénario 1 les sert (fiches
+`bonification_conduite_sncf` et `bonification_emplois_actifs_ratp`), et
+l'inventaire les mesure par retrait, comme celles des électriciens et gaziers.
+L'article 20 en ajoute une troisième, la moitié des services faits aux ateliers
+après cinquante ans, puis cinquante-deux, puis cinquante-quatre.
 
 ## 5. Pourquoi, et c'est le vrai résultat de ce chantier
 

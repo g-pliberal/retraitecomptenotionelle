@@ -416,7 +416,7 @@ def test_la_banque_de_france_coupe_au_1er_avril_2007(simulateur):
     ("agent_ieg", 1954, 30, 55, ("1985-03-01", "1988-06-01"), "124/150"),
     # RATP, départ en 2007 : « une bonification d'une année » (décret
     # n° 2008-637, article 20, 3°), que la fiche présume servie avant lui.
-    ("agent_ratp", 1947, 30, 60, ("1978-03-01", "1981-06-01"), "128/150"),
+    ("agent_ratp_sedentaire", 1947, 30, 60, ("1978-03-01", "1981-06-01"), "128/150"),
     # SNCF, départ en 2007 : la majoration naît le 1er juillet 2008 (décret
     # n° 2008-47) ; avant lui, la fiche présume que rien n'était accordé.
     ("agent_sncf", 1943, 30, 64, ("1974-03-01", "1977-06-01"), "136/150"),

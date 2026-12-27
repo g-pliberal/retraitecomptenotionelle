@@ -11,7 +11,8 @@ prend : SNCF (décret n° 2008-639, article 7, II, 1°), RATP (n° 2008-637, art
 article 132, 6°). Le chemin de fer secondaire ne prend que l'agent déjà au réseau (loi du
 22 juillet 1922, article 12, 5°).
 
-Les prorata se posent à la main : quatre trimestres par année.
+Les prorata se posent à la main : quatre trimestres par année, et au conducteur de la SNCF un de
+plus par année de conduite au-delà de la troisième, vingt au plus (n° 2008-639, article 9).
 """
 
 from __future__ import annotations
@@ -63,7 +64,7 @@ def _details(simulateur, carriere):
 
 
 @pytest.mark.parametrize("statut, regime", [
-    ("agent_sncf", "sncf"), ("agent_ratp", "ratp"),
+    ("agent_sncf", "sncf"), ("agent_ratp_sedentaire", "ratp"),
     ("agent_banque_de_france", "banque_de_france"), ("clerc_de_notaire", "crpcen"),
     ("personnel_opera", "opera_de_paris"),
     ("personnel_comedie_francaise", "comedie_francaise"), ("marin", "marins"),
@@ -186,10 +187,11 @@ def test_au_maximum_l_annee_reste_au_regime_general(simulateur):
 
 def test_la_pension_de_l_etat_passe_avant(simulateur):
     """Appelé en 1983, conducteur de 1984 à 1999, à l'État de 2000 à 2025 : « sauf si
-    l'intéressé justifie d'un droit à pension au titre du code des pensions »."""
+    l'intéressé justifie d'un droit à pension au titre du code des pensions ». Seize ans de
+    conduite, et treize trimestres de plus."""
     pensions = _pensions(simulateur,
                          [(PRIVE, 1982), ("agent_sncf_conduite", 1984), (ETAT, 2000)], {1983: APPEL})
-    assert "× 64/158" in pensions["sncf"]
+    assert "× 77/158" in pensions["sncf"]
     assert "× 108/169" in pensions["fonction_publique_etat"]
 
 
@@ -244,10 +246,11 @@ def test_le_premier_d_apres_se_lit_au_mois(simulateur, metiers, appel, premier, 
 
 def test_sans_pension_de_l_etat_le_regime_special_le_prend(simulateur):
     """Appelé en 1985 alors qu'il était à l'État, parti avant quinze ans : rétabli au
-    régime général, 1984 et 1986 à 1994, et la SNCF compte l'année du service."""
+    régime général, 1984 et 1986 à 1994, et la SNCF compte l'année du service avec les
+    trente et une de conduite, et les vingt trimestres qu'elles ajoutent."""
     pensions = _pensions(simulateur, [(ETAT, 1984), ("agent_sncf_conduite", 1995)], {1985: APPEL})
     assert "fonction_publique_etat" not in pensions
-    assert "× 128/158" in pensions["sncf"]
+    assert "× 148/158" in pensions["sncf"]
     assert "× 40/169" in pensions["regime_general"]
 
 
@@ -269,10 +272,11 @@ def test_de_deux_regimes_speciaux_le_premier_d_apres(simulateur, premier, second
 
 
 def test_le_service_fait_a_la_sncf_y_reste(simulateur):
-    """Appelé en 1987, déjà agent, puis aux industries électriques."""
+    """Appelé en 1987, déjà agent, puis aux industries électriques : seize ans, dont quinze de
+    conduite, qui en ajoutent douze trimestres."""
     pensions = _pensions(simulateur, [("agent_sncf_conduite", 1984), ("agent_ieg", 2000)],
                          {1987: APPEL})
-    assert "× 64/158" in pensions["sncf"]
+    assert "× 76/158" in pensions["sncf"]
     assert "× 104/" in pensions["ieg"]
 
 
@@ -320,17 +324,19 @@ def test_avant_2002_les_mines_exigent_soixante_trimestres(simulateur, depart, tr
 
 def test_un_regime_complementaire_du_prive_ne_retient_pas_l_annee(simulateur):
     """Le pilote de ligne relève du régime général et de la CRPN, qui n'est pas un régime de
-    base : appelé en 1984, l'agent de la SNCF depuis 1995 y compte l'année."""
+    base : appelé en 1984, le conducteur de la SNCF depuis 1995 y compte l'année, avec trente et
+    une de conduite et vingt trimestres de plus."""
     pensions = _pensions(simulateur, [("personnel_navigant", 1982), ("agent_sncf_conduite", 1995)],
                          {1984: APPEL})
-    assert "× 128/158" in pensions["sncf"]
+    assert "× 148/158" in pensions["sncf"]
 
 
 def test_l_annee_du_cheminot_ne_va_pas_au_fonds_des_ouvriers(simulateur):
-    """Appelé en 1987, agent de la SNCF, ouvrier de l'État depuis 2000 : son régime la garde."""
+    """Appelé en 1987, conducteur de la SNCF, ouvrier de l'État depuis 2000 : son régime la garde,
+    seize ans, dont quinze de conduite, qui en ajoutent douze trimestres."""
     pensions = _pensions(simulateur, [("agent_sncf_conduite", 1984), ("ouvrier_etat", 2000)],
                          {1987: APPEL})
-    assert "× 64/158" in pensions["sncf"]
+    assert "× 76/158" in pensions["sncf"]
     assert "× 104/" in pensions["fspoeie"]
 
 
@@ -347,12 +353,12 @@ def test_les_mines_comptent_les_periodes_de_l_article_132(simulateur, motif):
 # -- deux départs, de part et d'autre d'un texte ------------------------------------
 
 @pytest.mark.parametrize("statut, regime, naissance, entree, trimestres, general", [
-    ("agent_sncf", "sncf", 1945, 1970, 120, 28), ("agent_ratp", "ratp", 1945, 1970, 120, 28)])
+    ("agent_sncf", "sncf", 1945, 1970, 120, 28), ("agent_ratp", "ratp", 1945, 1970, 140, 28)])
 def test_la_pension_partie_avant_la_regle_laisse_l_annee_au_regime_general(
         simulateur, statut, regime, naissance, entree, trimestres, general):
     """Parti de la SNCF ou de la RATP en février 2000, trente ans, avant la lettre du 3 mai
-    2002 ; la pension du régime général, en 2005, compte l'année de 1967 que l'autre n'a
-    pas : 1963 à 1969, sept ans."""
+    2002, et au tableau B de la RATP cinq ans de plus, un cinquième ; la pension du régime
+    général, en 2005, compte l'année de 1967 que l'autre n'a pas : 1963 à 1969, sept ans."""
     pensions = _pensions(simulateur, [(PRIVE, 1963), (statut, entree)], {1967: APPEL},
                          naissance=naissance, liquidation=55.1)
     assert f"× {trimestres}/150" in pensions[regime]

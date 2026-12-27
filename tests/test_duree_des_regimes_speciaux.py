@@ -35,14 +35,15 @@ from retraite_notionnelle import pont
 #: le texte compte, la durée requise, et le taux de la pension en pour cent.
 CAS = {
     # Né le 1er février 1975, entré à 30 ans, parti à 62 ans et 9 mois :
-    # 394 mois de services (onze en 2005, trente et une années, onze en 2037),
-    # 131 trimestres et un mois, soit 131 (trente jours, sous quarante-cinq).
-    # Le modèle en comptait 130 (3 + 124 + 3). Âge de référence atteint : pas de
-    # décote.
-    "sncf_fevrier": ("agent_sncf_conduite", "sncf", 1975, 2, 30, 62.75, 131, 170, 75.0),
+    # 393 mois de services (onze en 2005, trente et une années, dix en 2037),
+    # 131 trimestres. Le modèle en comptait 130 (3 + 124 + 3). S'y ajoutent les vingt
+    # que donne la conduite à qui est entré avant 2009, un par année au-delà de la
+    # troisième, cinq ans au plus (article 9). Âge de référence atteint : pas de décote.
+    "sncf_fevrier": ("agent_sncf_conduite", "sncf", 1975, 2, 30, 62.75, 151, 170, 75.0),
     # À la RATP, vingt-sept ans de services au tableau B en janvier 2032 : la durée
-    # de qui a soixante ans cette année-là (article 23-1).
-    "ratp_fevrier": ("agent_ratp", "ratp", 1975, 2, 30, 62.75, 131, 172, 75.0),
+    # de qui a soixante ans cette année-là (article 23-1). Le cinquième de trente-deux
+    # ans et neuf mois passe les cinq ans, qui le bornent (article 20, 1°).
+    "ratp_fevrier": ("agent_ratp", "ratp", 1975, 2, 30, 62.75, 151, 172, 75.0),
     # Aux IEG, l'agent de bureau a soixante-sept ans pour âge de référence :
     # dix-sept trimestres de décote, moins que n'en laisse manquer sa durée,
     # 75 % × (1 − 0,2125).
@@ -54,13 +55,12 @@ CAS = {
     # décote pour 1 trimestre », à 0,375 % : 75 % × (1 − 0,00375). Deux mois y font les
     # quarante-six jours, qui passent le même seuil sans faire un trimestre de plus.
     "ieg_monsieur_w": ("agent_ieg", "ieg", 1952, 9, 20 + 4 / 12, 60, 159, 159, 74.71875),
-    # Le même, né en janvier : 394 mois aussi, le modèle comptait déjà 131.
-    "sncf_janvier": ("agent_sncf_conduite", "sncf", 1975, 1, 30, 62.75, 131, 170, 75.0),
+    # Le même, né en janvier : 393 mois aussi, dont le modèle comptait déjà les 131.
+    "sncf_janvier": ("agent_sncf_conduite", "sncf", 1975, 1, 30, 62.75, 151, 170, 75.0),
     # Clerc de notaire né en février 1975, entré à 22 ans, parti à 62 ans et
-    # 9 mois : 490 mois, 163 trimestres et un mois, liquidés à 163 ; la durée
-    # d'assurance, 163,33 trimestres, en laisse manquer 8,67 sur 172, arrondis à
-    # 9 ; l'âge de référence, 67 ans, en laisse 17 : 9 trimestres de décote à
-    # 1,25 %, taux 75 % × (1 − 0,1125) = 66,5625 %. Le modèle : 162 et 10.
+    # 9 mois : 489 mois, 163 trimestres ; il en manque 9 à sa durée d'assurance
+    # sur 172 ; l'âge de référence, 67 ans, en laisse 17 : 9 trimestres de décote
+    # à 1,25 %, taux 75 % × (1 − 0,1125) = 66,5625 %. Le modèle : 162 et 10.
     "crpcen_fevrier": ("clerc_de_notaire", "crpcen", 1975, 2, 22, 62.75, 163, 172, 66.5625),
     "comedie_francaise_fevrier": ("personnel_comedie_francaise", "comedie_francaise",
                                   1975, 2, 22, 62.75, 163, 172, 66.5625),
@@ -85,16 +85,18 @@ CAS = {
 SANS_ACTIVITE = {annee: "sans_activite" for annee in range(2006, 2016)}
 
 #: Les trimestres liquidés et le taux des mêmes cas quand ces dix années sont
-#: vides. L'agent de la SNCF n'a plus que 274 mois de services sur 394 :
-#: quatre-vingt-onze trimestres et un mois, liquidés à 91. Le clerc de notaire en
-#: a 370 : cent vingt-trois trimestres et un mois ; sa décote reste celle des
+#: vides. L'agent de la SNCF n'a plus que 273 mois de services sur 393 :
+#: quatre-vingt-onze trimestres. Conducteur vingt-deux ans et neuf mois, il en a
+#: dix-neuf trimestres et trois quarts de plus, 110,75, liquidés à 111 ; au tableau B
+#: de la RATP, le cinquième, dix-huit et deux dixièmes, 109. Le clerc de notaire en
+#: a 369 : cent vingt-trois trimestres ; sa décote reste celle des
 #: dix-sept trimestres qui le séparent de l'âge de référence, moins nombreux que
 #: ceux qui manquent à sa durée : 75 % × (1 − 0,2125), soit 59,0625 %. L'agent de
 #: la RATP, sans les vingt-sept ans du tableau B, a le même âge de référence, et
 #: la même décote. L'artiste de l'Opéra a 429 mois, cent quarante-trois trimestres.
 APRES_DIX_ANNEES_VIDES = {
-    "sncf_fevrier": (91, 75.0),
-    "ratp_fevrier": (91, 59.0625),
+    "sncf_fevrier": (111, 75.0),
+    "ratp_fevrier": (109, 59.0625),
     "ieg_fevrier": (91, 59.0625),
     "crpcen_fevrier": (123, 59.0625),
     "comedie_francaise_fevrier": (123, 59.0625),

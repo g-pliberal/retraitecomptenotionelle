@@ -48,6 +48,7 @@ import {
   COMPLEMENTAIRES_DES_LIBERAUX, PRIORITE as PRIORITE_DU_CUMUL,
 } from "./droit/cumul.js";
 import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
+import { supposeAuxAteliers } from "./droit/compter.js";
 import { coordonner } from "./droit/coordonner.js";
 import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
 import {
@@ -5398,8 +5399,8 @@ const SUPPOSITIONS_DES_REGIMES_SPECIAUX = {
 
 /**
  * Ce que le calcul suppose de l'agent des IEG, de la SNCF ou de la RATP qui part avec cette `carriere` :
- * les services actifs qu'il prête au premier quand il n'en dit rien, et le départ des parents, qu'il
- * n'avance qu'à la mère. Muet sans pension de ces régimes.
+ * les services actifs qu'il prête au premier quand il n'en dit rien, l'atelier à l'agent du tableau A, et
+ * le départ des parents, qu'il n'avance qu'à la mère. Muet sans pension de ces régimes.
  */
 function hypothesesDesRegimesSpeciaux(contexte, saisie, { actuel }, carriere) {
   const { scenarioActuel, catalogue } = contexte.simulateur();
@@ -5417,6 +5418,12 @@ function hypothesesDesRegimesSpeciaux(contexte, saisie, { actuel }, carriere) {
           + "votre départ, jusqu'à cinq ans, et, si vous êtes embauché avant 2009, allongent votre "
           + "durée de deux mois par an. Un emploi de bureau n'en compte pas : dites 0 au "
           + "formulaire, votre départ sera plus tardif et votre pension peut être plus basse.");
+      }
+      if (code === "ratp" && supposeAuxAteliers(scenarioActuel, carriere)) {
+        notes.push("le calcul vous suppose aux ateliers.</strong> Entré avant 2009, vos années "
+          + "d'atelier d'après 50 ans, 54 pour les plus jeunes, comptent une fois et demie. Dans les "
+          + "autres emplois du tableau A (magasins, informatique, travaux, contrôle, cadres), elles "
+          + "ne comptent qu'une fois, et votre pension peut être plus basse.");
       }
       if (pereDUnRegimeSpecial(scenarioActuel, periode, carriere)) {
         notes.push("père, votre droit s'ouvre peut-être plus tôt.</strong> Les enfants avancent le "
@@ -11637,11 +11644,11 @@ vieillards sans droits ; il s'est éteint à mesure que les carrières se
 complétaient. La courbe remonte ensuite, à partir des années 1980 : les minima
 de pension et les périodes assimilées rattrapent des carrières incomplètes là
 où l'on secourait des carrières absentes.</p>
-<p><strong>Et ce total reste un plancher.</strong> Les bonifications de service
-des militaires et des corps actifs, la majoration de durée au titre du congé
-parental ne sont ni calculées par le modèle ni isolées par les comptes ; les
-départs anticipés pour handicap, que le modèle sert à qui déclare son
-incapacité, aucun cas type ne les porte.</p>`,
+<p><strong>Et ce total reste un plancher.</strong> Les bénéfices de campagne des
+militaires, les bonifications de dépaysement et de service aérien, la majoration
+de durée au titre du congé parental ne sont ni calculés par le modèle ni isolés
+par les comptes ; les départs anticipés pour handicap, que le modèle sert à qui
+déclare son incapacité, aucun cas type ne les porte.</p>`,
     ),
     `Sources : pour les lignes lues, les comptes de la protection
 sociale de la DREES, sous-postes du risque vieillesse-survie, et son enquête
@@ -12022,7 +12029,7 @@ function avantagesDetailEtats(contexte) {
       + "l'enquête de la DREES auprès des caisses, et c'est le chiffre le plus "
       + "sûr de cette page."],
     [LIBELLES_ETATS.absent, String(inventaire.compte("absent")),
-      "Ni déclarés ni servis : les bonifications de service, l'allocation "
+      "Ni déclarés ni servis : les bénéfices de campagne, l'allocation "
       + "veuvage. Un écart au droit positif, que le dépôt nomme plutôt que "
       + "de l'estimer."],
   ];

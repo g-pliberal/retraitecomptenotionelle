@@ -155,7 +155,7 @@ import * as garantie from "../../moteur/js/garantie.js";
 import * as impotRevenu from "../../moteur/js/impot-revenu.js";
 import {
   FICHE_DE_L_APPRENTISSAGE, FICHE_DES_MILITAIRES, FICHE_DES_SERVICES_DES_IEG,
-  FICHE_DU_SERVICE_NATIONAL, FICHES_DES_EMPLOIS, contrats,
+  FICHE_DU_SERVICE_NATIONAL, FICHES_DE_LA_SNCF_ET_DE_LA_RATP, FICHES_DES_EMPLOIS, contrats,
 } from "../../moteur/js/droit/compter.js";
 import * as acquerirEtape from "../../moteur/js/droit/acquerir.js";
 import * as compterEtape from "../../moteur/js/droit/compter.js";
@@ -1337,14 +1337,17 @@ function moteurAuBaremeDeLAspa(moteur, bareme) {
 /**
  * Les fiches que retire chacune des neutralisations des bonifications de
  * service : celles des emplois classés de la fonction publique, celle des
- * militaires, celle des électriciens et gaziers. Celle du service national tombe
- * avec lui, que l'inventaire retire de la carrière.
+ * militaires, celle des électriciens et gaziers, celles des agents de la SNCF et de
+ * la RATP. Celle du service national tombe avec lui, que l'inventaire retire de la
+ * carrière.
  */
 const FICHES_RETIREES = {
   bonification_cinquieme_services_actifs: FICHES_DES_EMPLOIS.filter((nom) => ![
-    FICHE_DES_MILITAIRES, FICHE_DU_SERVICE_NATIONAL, FICHE_DES_SERVICES_DES_IEG].includes(nom)),
+    FICHE_DES_MILITAIRES, FICHE_DU_SERVICE_NATIONAL, FICHE_DES_SERVICES_DES_IEG,
+    ...FICHES_DE_LA_SNCF_ET_DE_LA_RATP].includes(nom)),
   bonification_cinquieme_militaires: [FICHE_DES_MILITAIRES],
   bonification_services_classes_ieg: [FICHE_DES_SERVICES_DES_IEG],
+  bonifications_regimes_speciaux: FICHES_DE_LA_SNCF_ET_DE_LA_RATP,
 };
 
 /** Les scénarios neutralisés de chaque simulateur, bâtis une fois. */

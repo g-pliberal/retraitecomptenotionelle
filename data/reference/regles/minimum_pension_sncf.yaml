@@ -16,8 +16,10 @@ etape: completer_tous_regimes
 face: droit
 etat: approchee
 lit:
-- les années de services valables pour la retraite à la SNCF, et le mois où elles
-  atteignent vingt-cinq ans
+- les années de services valables pour la retraite à la SNCF (article 7), congés de
+  maladie, de maternité et d'accident, service national et congé parental compris, le
+  temps partiel entier, avec la bonification de traction (`bonification_conduite_sncf`) ;
+  et l'année où elles atteignent vingt-cinq ans
 - l'âge de liquidation, l'âge d'ouverture de l'article 1er et l'âge d'annulation de la
   décote, que l'étape qui liquide calcule
 - la durée d'assurance de l'article 13, III, et la durée requise de l'article 12
@@ -66,6 +68,7 @@ versions:
   - {id: LEGIARTI000019108319, article: "décret n° 2008-639, article 15", en_vigueur: 2008-07-01, citation: "Le montant du minimum de pension est égal à 3 367,02 € par trimestre à compter du 1er juillet 2008 et à 3 379,38 € par trimestre à compter du 1er décembre 2008"}
   - {id: LEGIARTI000030598853, article: "décret n° 2008-639, article 15", en_vigueur: 2015-05-18, citation: "à 1 215,64 euros par mois à partir du 1er octobre 2014"}
   - {id: LEGIARTI000019108252, article: "décret n° 2008-639, article 1er", en_vigueur: 2008-07-01, citation: "a droit à une pension de retraite lorsqu'il a au moins vingt-cinq années de services valables pour la retraite et atteint l'âge"}
+  - {id: LEGIARTI000019108298, article: "décret n° 2008-639, article 7", en_vigueur: 2008-07-01, citation: "La durée de service à prendre en compte pour la détermination du droit aux prestations définies par le présent règlement et pour le calcul de la pension est la durée de l'affiliation"}
   - {id: LEGIARTI000019108259, article: "décret n° 2008-639, article 3", en_vigueur: 2008-07-01, citation: "une pension de retraite proportionnelle"}
   - {id: LEGIARTI000023733100, article: "décret n° 2008-639, article 3", en_vigueur: 2011-03-21, citation: "une pension de retraite proportionnelle"}
   - {id: LEGIARTI000032935184, article: "décret n° 2008-639, article 3", en_vigueur: 2016-07-24, citation: "une pension de retraite proportionnelle"}
@@ -93,7 +96,10 @@ versions:
       l'agent qui « a droit à une pension de retraite lorsqu'il a au moins vingt-cinq
       années de services valables pour la retraite et atteint l'âge » de l'article 1er
       (rédaction de 2008) ; celui qui ne peut y prétendre a « une pension de retraite
-      proportionnelle » (article 3), sans minimum
+      proportionnelle » (article 3), sans minimum. Ces années sont « la durée de
+      l'affiliation », « augmentée » du service national ; le temps partiel y compte « à
+      raison de la totalité de [sa] durée », le congé parental dans la limite d'un an par
+      enfant né avant le 1er juillet 2008, de trois ans après (article 7, I, II, IV et V)
     conditions: >-
       aucune autre : ni durée d'assurance ni âge du taux plein ; la pension calculée
       sur un grade à service discontinu a un autre minimum, « 90 % du traitement fixe
@@ -117,6 +123,7 @@ versions:
   - {id: LEGIARTI000045021371, article: "décret n° 2008-639, article 1er", en_vigueur: 2022-01-02, citation: "au moins vingt-sept années de services valables pour la retraite"}
   - {id: LEGIARTI000048240230, article: "décret n° 2008-639, article 1er", en_vigueur: 2023-10-22, citation: "au moins vingt-sept années de services valables pour la retraite"}
   - {id: LEGIARTI000048897095, article: "décret n° 2008-639, article 1er", en_vigueur: 2024-01-07, citation: "au moins vingt-sept années de services valables pour la retraite"}
+  - {id: LEGIARTI000054622844, article: "décret n° 2008-639, article 7", en_vigueur: 2026-08-07, citation: "La durée de service à prendre en compte pour la détermination du droit aux prestations définies par le présent règlement et pour le calcul de la pension est la durée de l'affiliation"}
   - id: LEGIARTI000041417176
     article: décret n° 2008-639, article 3
     en_vigueur: 2020-01-01
@@ -249,6 +256,16 @@ approximations:
   effet: >-
     aucun trouvé chez la caisse ; à lire l'article 15 autrement, ce parent aurait le
     minimum entier dès quinze ans de services, ou jamais, ou le perdrait à son âge
+- version: [anciennete_2008, taux_plein_2017]
+  ecart: >-
+    les services d'avant dix-huit ans comptent, à la pension comme à ce minimum, quand
+    « le point de départ de l'affiliation ne peut être antérieur [au] dix-huitième
+    anniversaire » de l'agent admis avant le 1er juillet 2008 (article 37) ; et le service
+    national compte tel que déclaré, quand l'article 7, II, le borne au temps légal
+  effet: >-
+    l'agent né en janvier 1955, entré à seize ans, passé au privé en 1997 et parti en
+    février 2010, à 30 % du salaire moyen, a vingt-six ans de services et le minimum,
+    13 653 € par an ; ses vingt-quatre ans d'après dix-huit ans lui en feraient 4 030
 - version: [taux_plein_2017]
   ecart: >-
     l'écrêtement du IV et la condition d'avoir liquidé toutes ses pensions ne sont
@@ -304,11 +321,19 @@ sources:
       1er juillet 2008 ; rien du minimum
     date: 2026-10-19
     url: https://cor-retraites.fr/sites/default/files/2024-07/Fiche_CPRPF%20%28SNCF%29.pdf
+  - type: autre
+    reference: >-
+      SNCF et CPRPSNCF, note au Conseil d'orientation des retraites, mai 2016 (document
+      3397), p. 14 : la pension d'ancienneté veut « au moins 25 ans de services valables
+      pour la retraite (y compris bonifications de traction) »
+    date: 2026-12-27
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3397.pdf
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees, Reversions ; moteur/js/droit/liquider.js :
-    minimumDePensionOuvert ; moteur/js/droit/sncf_ratp.js : avaitSonAge,
-    parentDUnEnfantInvalide ;
+    minimumDePensionOuvert, anneesDeTraction ; moteur/js/droit/compter.js :
+    trimestresDUnEmploi ; moteur/js/droit/sncf_ratp.js : anneesBonifiees, anneesValables,
+    avaitSonAge, parentDUnEnfantInvalide ;
     moteur/js/droit/ouvrir.js : ageMinimum ; moteur/js/droit/completer.js :
     minimumDePensionSncf, completer
   parametres: >-
@@ -341,6 +366,17 @@ historique:
   et non plus cinquante ans pour tous : l'agent né en janvier 1964 qui ne conduit pas, entré
   à vingt ans à 30 % du salaire moyen et parti à cinquante-six, en février 2020, n'a eu
   cinquante-cinq ans qu'en 2019 ; sa pension décotée reste à 6 073 € par an.
+- >-
+  2026-12-27 — les années ajoutées à la conduite comptent aux vingt-cinq ou vingt-sept ans
+  (action 193), comme « s'ajoutent aux services définis à l'article 7 » (article 9), ceux « pour
+  la détermination du droit », et comme la caisse l'écrit : le conducteur né en janvier 1967,
+  entré en 2001 à 30 % du salaire moyen et parti en février 2023, compte vingt-six ans et dix
+  mois, et a le minimum, 15 867 € par an.
+- >-
+  2026-12-27 — ces années comptent les congés de maladie, de maternité et d'accident, le
+  service national et le congé parental (action 193, relecture) ; seuls les mois travaillés
+  l'étaient : l'agent né en janvier 1955, entré en 1985 à 30 % du salaire moyen, malade toute
+  l'année 2000 et parti en février 2010, a le minimum, 13 653 € par an, et non 4 996 €.
 effet: >-
   Les petites pensions d'ancienneté de la SNCF — l'agent à 30 % du salaire moyen
   parti à cinquante-cinq ans en 2010 passe de 6 461 € à 13 653 € par an — et, par

@@ -225,12 +225,12 @@ def _droits_par_code(donnees: dict) -> dict[str, dict[str, int]]:
 
 
 COMPTES_DE_LA_PROSE = {
-    "Quarante et un déplacements datés":
-        lambda d: len(d["bascules"]) == 41,
-    "soixante-quatorze identifiants cités":
+    "Quarante-quatre déplacements datés":
+        lambda d: len(d["bascules"]) == 44,
+    "quatre-vingts identifiants cités":
         lambda d: sum(1 for b in d["bascules"]
                       for c in ("version", "version_precedente") if b.get(c))
-                  + 1 + len(d["liste_legale"].get("lectures") or ()) == 74,
+                  + 1 + len(d["liste_legale"].get("lectures") or ()) == 80,
     # Le partage par code, qui est le résultat de la section 5 : le privé ne
     # se referme jamais, la fonction publique est le seul endroit où la
     # frontière a reculé. Un chiffre faux ici retournerait la conclusion.
@@ -238,15 +238,15 @@ COMPTES_DE_LA_PROSE = {
         lambda d: _droits_par_code(d)["CSS"] == {"ouvre": 5, "ferme": 1},
     "| Code des pensions civiles et militaires | 4 | **6** |":
         lambda d: _droits_par_code(d)["CPCMR"] == {"ouvre": 4, "ferme": 6},
-    "| Régimes spéciaux (SNCF, RATP) | 3 | 3 |":
-        lambda d: _droits_par_code(d)["SPECIAUX"] == {"ouvre": 3, "ferme": 3},
+    "| Régimes spéciaux (SNCF, RATP) | 4 | 5 |":
+        lambda d: _droits_par_code(d)["SPECIAUX"] == {"ouvre": 4, "ferme": 5},
     "six fermetures contre quatre ouvertures":
         lambda d: _droits_par_code(d)["CPCMR"] == {"ouvre": 4, "ferme": 6},
     "Dix bascules, lues dans trois articles du code des pensions":
         lambda d: sum("CPCMR" in b["article"] for b in d["bascules"]) == 10,
-    "trois fois en dix-huit ans":
+    "quatre fois en dix-huit ans":
         lambda d: sum("décret" in b["article"] and b["sens"] == "ouvre"
-                      for b in d["bascules"]) == 3,
+                      for b in d["bascules"]) == 4,
     "Dix charges ont été isolées chez un payeur nommé, dont neuf avant 2015":
         lambda d: (sum(b["sens"] == "identifie" for b in d["bascules"]) == 10
                    and sum(b["sens"] == "identifie" and str(b["date"]) < "2015"

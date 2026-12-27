@@ -421,9 +421,16 @@ fichiers:
   # comptes de lignes du fichier de données, et
   # `tests/test_frontiere_contributive.py` les recalcule phrase par phrase —
   # c'est ce test qui le tient, et non une sonde de `verifier_prose.py`, qui ne
-  # sait pas lire un dump LEGI.
+  # sait pas lire un dump LEGI. Trois sections comptent les bascules du
+  # fichier : une de plus change leurs phrases, que ce test veut justes et que
+  # le gel voulait intactes ; elles sont `tenu` depuis le 27 décembre 2026.
   docs/frontiere_contributive.md:
     defaut: recit
+    test: tests/test_frontiere_contributive.py
+    sections:
+      Ce qui a changé de côté: tenu
+      "5. Ce que la chronologie montre, et qu'aucune liste ne montrait": tenu
+      "11. Les régimes spéciaux : fermés aux entrants, retouchés pour les autres": tenu
   # La procédure de veille, écrite pour être SUIVIE par la session d'après :
   # périmée, elle enverrait relire ce qui l'a déjà été. Elle ne porte plus de
   # compte : ce que le registre porte se lit dans le tableau de bord.

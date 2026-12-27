@@ -716,14 +716,16 @@ def test_les_departs_sous_trois_etats_du_droit(page):
 
 
 #: Des carrières qui mêlent des régimes dont les âges diffèrent : un agent de
-#: conduite de la SNCF, entré à vingt-deux ans, devenu libéral à trente-sept, ses
+#: conduite de la SNCF, entré à vingt-cinq ans, devenu libéral à quarante, ses
 #: quinze ans de conduite faits (décret n° 2008-639, article 1er, I), né
 #: en 1975, puis né en 1968 ; un militaire du rang devenu libéral à quarante ans.
-CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf_conduite", "debut": "1997-06",
-              "metier2_debut": "2012-06", "metier2_statut": "profession_liberale",
+#: Admis avant 2009, l'agent de conduite a trois mois de plus par an au-delà de la
+#: troisième année (article 9, 1°) : trois ans, douze trimestres.
+CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf_conduite", "debut": "2000-06",
+              "metier2_debut": "2015-06", "metier2_statut": "profession_liberale",
               "liquidation": "2039-06"}
-CONDUCTEUR_DE_1968 = {**CONDUCTEUR, "naissance": "1968-05-15", "debut": "1990-06",
-                      "liquidation": "2032-06"}
+CONDUCTEUR_DE_1968 = {**CONDUCTEUR, "naissance": "1968-05-15", "debut": "1993-06",
+                      "metier2_debut": "2008-06", "liquidation": "2032-06"}
 MILITAIRE = {**CONDUCTEUR, "naissance": "1980-05-15", "statut": "militaire",
              "debut": "2002-06", "metier2_debut": "2020-06", "liquidation": "2044-06"}
 
@@ -748,12 +750,11 @@ def test_chaque_regime_d_une_carriere_mixte_a_ses_ages():
     (décrets n° 2008-639 et n° 2023-967, table ``sncf_conduite_2023``) ; la
     CNAVPL ouvre le sien à 64 ans (L. 643-3, I, et D. 161-2-1-9), donne le taux
     plein aux 172 trimestres de L. 161-17-3, et sans eux à 67 ans (L. 351-8,
-    1°). Entré en juin 1997, il en a deux et un tiers cette année-là, puis quatre
-    par an : à la fin de 2039, 170 et un tiers, et les deux premiers de 2040 au
-    1er juillet, à 65 ans et 1 mois. Le plus précoce des deux régimes tenait lieu
-    de tous :
-    l'estimation s'arrêtait à 57 ans, avant que la pension de libéral ne
-    s'ouvre."""
+    1°). Entré en juin 2000, il en a deux et un tiers cette année-là, puis quatre
+    par an, et douze pour ses quinze ans de conduite : à la fin de 2039, 170 et un
+    tiers, et les deux premiers de 2040 au 1er juillet, à 65 ans et 1 mois. Le plus
+    précoce des deux régimes tenait lieu de tous : l'estimation s'arrêtait à 57 ans,
+    avant que la pension de libéral ne s'ouvre."""
     assert _par_regime(CONDUCTEUR) == [
         (52.75, "2028-03", [("sncf", "legal")]),
         (57.0, "2032-06", [("sncf", "taux_plein", "automatique")]),
@@ -790,9 +791,10 @@ def test_un_regime_dont_les_ages_sont_passes_ne_tait_pas_les_autres():
     services (L. 24, II, du code des pensions). Il leur reste ceux de la CNAVPL :
     63 ans et 9 mois pour le premier, 64 ans pour le second (L. 161-17-2 du code
     de la sécurité sociale, après la suspension de la loi n° 2025-1403), et
-    67 ans. Le premier, entré en juin 1990, a 170 trimestres et un tiers à la fin
-    de 2032, et les 172 requis au 1er juillet 2033 ; le second les a déjà, avec
-    la bonification du cinquième (L. 12, i). Le bloc restait vide."""
+    67 ans. Le premier, entré en juin 1993, a 170 trimestres et un tiers à la fin
+    de 2032, dont douze pour ses quinze ans de conduite, et les 172 requis au
+    1er juillet 2033 ; le second les a déjà, avec la bonification du cinquième
+    (L. 12, i). Le bloc restait vide."""
     assert _par_regime(CONDUCTEUR_DE_1968) == [
         (63.75, "2032-03", [("cnavpl", "legal")]),
         (65 + 1 / 12, "2033-07", [("cnavpl", "taux_plein")]),
@@ -833,7 +835,8 @@ def test_l_agent_sans_pension_de_son_regime_a_les_ages_du_regime_general():
     (SNCF, décret n° 2008-639, article 3). Ses années valent une pension de coordination, aux
     règles du régime général (code de la sécurité sociale, D. 173-2) ; ses âges et sa durée sont
     ceux de la CNAVPL, et aucun régime n'est à nommer."""
-    departs, = _departs_du_portage([{**CONDUCTEUR_DE_1968, "metier2_debut": "2003-06"}])
+    departs, = _departs_du_portage([{**CONDUCTEUR_DE_1968, "debut": "1990-06",
+                                     "metier2_debut": "2003-06"}])
     assert [(depart.quoi, pytest.approx(depart.age), depart.par_regime) for depart in departs] == [
         (("legal",), 63.75, None), (("taux_plein",), 65 + 1 / 12, None),
         (("automatique",), 67.0, None)]
@@ -852,12 +855,13 @@ def test_des_regimes_qui_ont_les_memes_ages_font_les_memes_departs():
 
 
 def test_un_metier_repris_apres_l_age_d_un_regime_ne_le_cache_pas():
-    """Le même agent de conduite, sans activité de 2013 à 2030, s'installe en
-    janvier 2031, à 55 ans et 7 mois : à 52 ans et 9 mois, il n'a que sa pension
+    """Le même agent de conduite, entré à vingt-deux ans, sans activité de 2013 à 2030, s'installe
+    en janvier 2031, à 55 ans et 7 mois : à 52 ans et 9 mois, il n'a que sa pension
     de la SNCF, celle de qui ne s'installerait jamais. La saisie refusant un
     départ avant un métier, l'âge et la pension manquaient. Il a trop peu de
     trimestres pour avoir le taux plein de la CNAVPL avant 67 ans."""
-    arrete = {**CONDUCTEUR, "interruptions": "2013:2030:sans_activite"}
+    arrete = {**CONDUCTEUR, "debut": "1997-06", "metier2_debut": "2012-06",
+              "interruptions": "2013:2030:sans_activite"}
     installe = {**arrete, "metier2_debut": "2031-01"}
     assert _par_regime(installe) == [
         (52.75, "2028-03", [("sncf", "legal")]),

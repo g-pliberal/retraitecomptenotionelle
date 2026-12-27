@@ -479,6 +479,13 @@ NEUTRALISATIONS: tuple[Neutralisation, ...] = (
         par="table",
     ),
     Neutralisation(
+        code="bonifications_regimes_speciaux",
+        quoi="les fiches des bonifications de la SNCF et de la RATP sont "
+             "retirées : le conducteur, l'agent d'exploitation et l'agent des "
+             "ateliers liquident leurs seuls services",
+        par="table",
+    ),
+    Neutralisation(
         code="apprentissage",
         quoi="la fiche de l'apprentissage est retirée : le contrat ne valide "
              "plus que ce que ses salaires portent, sans les trimestres que le "
