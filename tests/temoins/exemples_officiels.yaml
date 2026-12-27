@@ -1912,25 +1912,26 @@ exemples:
       Régis, né en avril 1974, a fait douze ans, cinq mois et onze jours au tableau B, puis
       six ans, neuf mois et neuf jours à un emploi sédentaire, et tient depuis un emploi du
       tableau A. Ses années aux deux tableaux abaissent l'âge et la durée de services au
-      prorata : son droit s'ouvre le 9 avril 2031, pour un départ le 1er mai.
-    carriere: {naissance: "1974-04", sexe: H, affiliation: agent_ratp, liquidation: "2031-05", debut: "1999-03", puis: [[agent_ratp_sedentaire, "2011-08"], [agent_ratp_tableau_a, "2018-05"]]}
+      prorata : son droit s'ouvre le 9 avril 2031, pour un départ le 1er mai. La lettre ne
+      dit pas son jour de naissance : le témoin le fait naître le 15.
+    carriere: {naissance: "1974-04-15", sexe: H, affiliation: agent_ratp, liquidation: "2031-05", debut: "1999-03", puis: [[agent_ratp_sedentaire, "2011-08"], [agent_ratp_tableau_a, "2018-05"]]}
     attendu: {date_age_legal: "2031-04"}
     ecart_connu:
       modele: {date_age_legal: "2030-11"}
       explication: >-
         La date vient du simulateur de la caisse, qui « n'affichera pas » la dérogation de juin
         2024 (lettre aux actifs n° 13) : elle ne recule que de trois mois par an, de 2025 à 2031,
-        le droit de qui a changé d'emploi. Avant la réforme de 2023, celui de Régis, que le témoin
-        suppose né au milieu d'avril, s'ouvrait début août 2029 ; quinze mois plus tard, début
-        novembre 2030. Sans la dérogation, le modèle rend avril 2031.
+        le droit de qui a changé d'emploi. Avant la réforme de 2023, celui de Régis s'ouvrait
+        début août 2029 ; quinze mois plus tard, début novembre 2030. Sans la dérogation, le
+        modèle rend avril 2031.
       fiche: age_ouverture_sncf_ratp
       depuis: "2026-12-27"
   - id: crp_ratp_lettre_14_regis_parti_en_2025
     source: {editeur: "CRP RATP", reference: "lettre aux actifs n° 14, janvier 2025, exemple de Régis", verifie_le: "2026-12-27"}
     enonce: >-
       Le même Régis, s'il quitte l'entreprise le 1er septembre 2025 : ses droits sont figés à
-      cette date, et s'ouvrent le 22 avril 2032.
-    carriere: {naissance: "1974-04", sexe: H, affiliation: agent_ratp, liquidation: "2032-05", debut: "1999-03", puis: [[agent_ratp_sedentaire, "2011-08"], [agent_ratp_tableau_a, "2018-05"], [salarie_prive_non_cadre, "2025-09"]]}
+      cette date, et s'ouvrent le 22 avril 2032. Le témoin le fait naître le 15.
+    carriere: {naissance: "1974-04-15", sexe: H, affiliation: agent_ratp, liquidation: "2032-05", debut: "1999-03", puis: [[agent_ratp_sedentaire, "2011-08"], [agent_ratp_tableau_a, "2018-05"], [salarie_prive_non_cadre, "2025-09"]]}
     attendu: {date_age_legal: "2032-04"}
   - id: crp_ratp_reforme_2023_sedentaire
     source: {editeur: "CRP RATP", reference: "lettre spéciale sur la réforme des retraites de 2023, troisième version, exemple d'un emploi sédentaire", verifie_le: "2026-12-27"}
