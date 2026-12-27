@@ -10,12 +10,14 @@ intitule: >-
   lui manquent s'arrondissent à l'entier supérieur (L. 14, I) ; la pension que l'arrondi
   porte au pourcentage maximum ne subit pas de décote (Conseil d'État, 2 février 2010, n°
   311495). Le minimum garanti compte les services effectifs, arrondis de même ; ce qu'il y
-  ajoute de bonifications est à sa fiche (`minimum_garanti`).
+  ajoute de bonifications est à sa fiche (`minimum_garanti`). Le personnel statutaire de la
+  caisse des mines a ces règles « par référence » (son statut, article 40).
 domaine: duree
 regimes:
 - fonction_publique_etat
 - cnracl
 - fspoeie
+- canssm_personnel
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
@@ -206,7 +208,7 @@ versions:
       décembre jusqu'en 1967.
     parametres:
       existe: true
-      regimes: [fonction_publique_etat, cnracl, fspoeie]
+      regimes: [fonction_publique_etat, cnracl, fspoeie, canssm_personnel]
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: false
@@ -246,6 +248,15 @@ versions:
       supérieure à trois mois est comptée pour six mois, la fraction de semestre
       inférieure à trois mois est négligée. »
     lu_le: 2026-12-06
+  - id: JORFARTI000021334678
+    article: statut de la Caisse autonome nationale de la sécurité sociale dans les mines, article 40
+    en_vigueur: 1993-09-21
+    publie_le: 2009-11-26
+    citation: >-
+      « Les dispositions applicables aux agents réunissant quinze ans de services à la caisse
+      autonome nationale sont, par référence, celles du code des pensions civiles et
+      militaires de retraite. »
+    lu_le: 2026-12-27
   nee_de: LEGIARTI000006362923
   bornes:
     liquidation.date_effet: [1967-12-27, 2004-01-01]
@@ -255,10 +266,11 @@ versions:
       ou supérieure à trois mois est comptée pour six mois. La fraction de semestre
       inférieure à trois mois est négligée » (R. 26) ; les mêmes mots au décret n°
       65-836, article 7, II, pour les ouvriers de l'État, et au décret n° 65-773,
-      article 14, pour la CNRACL. Aucune décote : la durée d'assurance ne compte pas.
+      article 14, pour la CNRACL. Aucune décote : la durée d'assurance ne compte pas. Le
+      personnel de la caisse des mines a la même règle, à laquelle son statut renvoie.
     parametres:
       existe: true
-      regimes: [fonction_publique_etat, cnracl, fspoeie]
+      regimes: [fonction_publique_etat, cnracl, fspoeie, canssm_personnel]
       unite_jours: 180
       seuil_jours: 90
       duree_au_jour: false
@@ -354,10 +366,11 @@ versions:
       décote » (2 février 2010, n° 311495 : 155 trimestres, deux mois et vingt-deux
       jours, liquidés à 156 et 75 %). Le minimum garanti compte « les services effectifs
       retenus en liquidation du droit » avec la même règle d'arrondi (CNRACL), les
-      bonifications exclues (L. 17).
+      bonifications exclues (L. 17). Le statut du personnel de la caisse des mines renvoie à
+      ces articles (article 40).
     parametres:
       existe: true
-      regimes: [fonction_publique_etat, cnracl, fspoeie]
+      regimes: [fonction_publique_etat, cnracl, fspoeie, canssm_personnel]
       unite_jours: 90
       seuil_jours: 45
       duree_au_jour: true
@@ -391,6 +404,18 @@ approximations:
     chaque métier, à ses deux bouts.
   effet: >-
     six mois de services au plus, en plus ou en moins, à chaque changement ; non mesuré
+- version: [code_de_1964_regime_transitoire, code_de_1964]
+  ecart: >-
+    Le statut du personnel de la caisse des mines n'est publié que dans sa rédaction du 21
+    septembre 1993, annexée à l'arrêté du 13 novembre 2009 : son renvoi au code est prêté aux
+    pensions d'avant, depuis décembre 1964, comme la fiche du régime. Celles d'avant décembre
+    1964 gardent leurs trimestres entiers, année par année : les cinq sixièmes du code de 1948
+    ne leur sont pas prêtés ; ni les paliers de la loi de 1964, que l'État suit jusqu'en
+    novembre 1967 : le code de 1964 leur est prêté en entier.
+  effet: >-
+    aux pensions de cette caisse d'avant septembre 1993 : deux trimestres au plus à temps
+    plein, et le temps partiel compté en entier ou à sa quotité, vingt trimestres pour dix ans
+    à mi-temps ; ses agents étaient une centaine à cotiser en 2019
 - version: [loi_du_21_aout_2003]
   ecart: >-
     La durée tous régimes que lisent les autres régimes, le régime général d'abord,
@@ -476,6 +501,13 @@ sources:
       soit 156 trimestres et 75 %, que le ministre minorait de 1,25 %
     url: https://www.legifrance.gouv.fr/ceta/id/CETATEXT000021785214
     date: 2010-02-02
+  - type: jorf
+    reference: >-
+      statut de la Caisse autonome nationale de la sécurité sociale dans les mines, titre II,
+      annexé à l'arrêté du 13 novembre 2009 (JORFARTI000021334678) : l'article 40 renvoie la
+      pension au code des pensions, l'article 32 le « régime de travail (temps partiel) » aux
+      règles des fonctionnaires des administrations centrales de l'État
+    date: 2026-12-27
   - type: autre
     reference: >-
       CNRACL, documentation juridique, « Trimestres liquidables » (publiée le 22
@@ -518,7 +550,8 @@ code:
     age_reduit_des_meres, liquidation_par_quarts, nouvelle_liquidation_par_quarts
   tests: [tests/test_decompte_des_services.py, tests/test_services_au_mois.py,
     tests/test_trajectoire.py, tests/test_cumul_activites.py,
-    tests/test_pensions_de_l_etat_de_1948.py, tests/test_code_des_pensions_de_1964.py]
+    tests/test_pensions_de_l_etat_de_1948.py, tests/test_code_des_pensions_de_1964.py,
+    tests/test_services_des_theatres_et_des_mines.py]
   moteur: >-
     Durees en porte le décompte (jours, decompte, ecart_au_jour, services_liquidables,
     services_effectifs), AnneeCarriere les jours de services de chaque année
@@ -548,6 +581,11 @@ historique:
   commerçant aussi depuis 2005 et parti en juillet 2018, le fonctionnaire de l'État a 154
   trimestres, et non 156, et la décote qu'il aurait sans son commerce : 26 784,74 € par an
   de l'État, au lieu de 27 172,92 €.
+- >-
+  2026-12-27 — le personnel de la caisse des mines, que son statut renvoie au code, y entre
+  (action 193) : le modèle comptait ses services en trimestres civils, et son temps partiel en
+  entier. Né en mars 1950, à la caisse de mars 1990 à mars 2015, à mi-temps, il a cinquante
+  trimestres, et non 99.
 reformes:
 - fillon_2003
 effet: >-

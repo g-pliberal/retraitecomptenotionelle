@@ -8484,14 +8484,15 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 `docs/definitions.md` avant d'ajouter fiche ou chiffre. Reste : les effectifs de
 la Caisse des dépôts et la surcote des clercs de notaire, rouverts le 28
 décembre ; les artisans d'avant juin 2009 (décote, réversion) et d'avant 1973
-(appel) ; minimum garanti (première note) ; plafond des clercs, enfants des mines,
-des marins et de l'Opéra (deuxième) ; départ des parents, SNCF et RATP
-(troisième) ; carrière longue (quatrième) ; aux IEG, plafond, garantie du régime
-général, chômage, agents au foyer (suivantes) ; cotisations de 2027 ; chômage
-des maîtres du privé après 1994 ; réforme calédonienne ; fiches à une seule
-année ; pensions moyennes que la DREES n'a pas ; règlements du port de
-Strasbourg et des sénateurs ; points d'un notaire d'Alsace-Moselle ; deux règles
-de la CNRACL ; listes de la Cnav. Notes récentes :
+(appel) ; caisse des mines, plafond du minimum contributif (première note) ;
+minimum garanti (deuxième) ; clercs, enfants des marins et de l'Opéra
+(troisième) ; départ des parents, SNCF et RATP (quatrième) ; carrière longue
+(cinquième) ; IEG : plafond, garantie, chômage, foyer (suivantes) ; cotisations
+de 2027 ; chômage des maîtres du privé après 1994 ; réforme calédonienne ;
+fiches à une seule année ; pensions moyennes que la DREES n'a pas ; règlements
+du port de Strasbourg et des sénateurs ; points d'un notaire d'Alsace-Moselle ;
+deux règles de la CNRACL ; listes de la Cnav. Notes récentes :
+`193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,
 `193/2026-12-27-le-plafond-de-la-pension-majoree.md`,
 `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,

@@ -176,6 +176,16 @@ def test_l_opera_le_sert_des_dix_ans(simulateur, entree, trimestres, part):
         assert pension.montant == pytest.approx(part * EN_2007, abs=0.02)
 
 
+def test_a_temps_partiel_les_dix_ans_de_l_opera_se_lisent_a_temps_plein(simulateur):
+    """Le temps partiel compte « pour la totalité de [sa] durée » (article 6, II) : quinze ans à
+    mi-temps ouvrent le minimum, si peu payés que chaque année n'y valide pas ses quatre
+    trimestres. Ils en liquident sept et demi, 30 % du montant entier de février 2002,
+    11 192,58 € (indice majoré 216, à 51,8175 € le point)."""
+    pension, services = _pension(simulateur, OPERA, 1942, 2, 45.0, 60.0, quotite=0.5, salaire=0.2)
+    assert services == 30
+    assert pension.montant == pytest.approx(0.30 * 11192.58, abs=0.02)
+
+
 @pytest.mark.parametrize("caisse", [OPERA, COMEDIE], ids=["opera", "comedie"])
 @pytest.mark.parametrize("enfants, part", [((), 0.74), ((1974, 1976), 0.771)])
 def test_depuis_juillet_2008_le_bareme_est_celui_de_l_etat(simulateur, caisse, enfants, part):

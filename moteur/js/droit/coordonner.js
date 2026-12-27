@@ -39,6 +39,12 @@ export const SCHEMA_VERSION = 3;
 export const REGIMES_CODE_DES_PENSIONS = new Set(["fonction_publique_etat", "cnracl", "fspoeie"]);
 
 /**
+ * Les régimes dont le statut renvoie, pour la pension, à ce même code : celui du personnel
+ * de la caisse des mines (titre II, article 40). Ils n'en sont pas interpénétrés.
+ */
+export const REGIMES_RENVOYANT_AU_CODE = new Set(["canssm_personnel"]);
+
+/**
  * Les trois régimes que la liquidation unique des régimes alignés réunit — le
  * régime général, les salariés agricoles et la sécurité sociale des
  * indépendants sous ses trois noms. Les exploitants agricoles n'en sont pas :

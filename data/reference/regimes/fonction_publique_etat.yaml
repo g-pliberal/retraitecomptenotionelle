@@ -46,12 +46,10 @@ inventaire:
     radiation par limite d'âge de grade, qui ouvre la pension militaire quelle
     que soit la durée accomplie, ne l'est pas non plus, le grade n'étant pas
     saisi. Les fonctionnaires de La Poste et d'Orange ont la même pension
-    mais une contribution employeur propre depuis 2006, non distinguée. Le
-    temps partiel ne compte qu'à sa quotité dans les services, et le modèle,
-    qui ne la saisit pas, le compte à temps plein ; ni le rachat d'études ni
-    la surcotisation ne sont servis ; le plafond du dernier traitement de la
-    majoration pour enfants (L. 18, V) et l'écrêtement du minimum garanti
-    par le total des pensions ne sont pas appliqués.
+    mais une contribution employeur propre depuis 2006, non distinguée. Ni
+    le rachat d'études ni la surcotisation d'un temps partiel ne sont servis ;
+    l'écrêtement du minimum garanti par le total des pensions (L. 17) n'est
+    pas appliqué, son décret n'étant pas paru.
 structure:
   type_calcul: annuites
 liquidation:
@@ -396,7 +394,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "1a8bedacbe44"}
+  relue: {le: 2026-12-27, regle: "d3d73ab3dfbe"}
   ident: fpe
   rang: 30
   famille: public
@@ -418,7 +416,6 @@ caisse:
     actifs, fixée pour équilibrer le compte.
   simulateur: >-
     Les bonifications pour campagne, dépaysement ou services aériens n'y sont pas,
-    ni le rachat d'années d'études. Le temps partiel y compte comme un temps
-    plein.
+    ni le rachat d'années d'études, ni la surcotisation du temps partiel.
   exemple: {primes: 0.2}
   chiffres: {suivi: cor, tete: [CCSS, DREES]}

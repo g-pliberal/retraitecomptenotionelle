@@ -24,7 +24,7 @@ import { ComptesRetraite, varianteDuScenario } from "./equilibre.js";
 import { Restitution } from "./restitution.js";
 import { assietteMaladie, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
 import { Simulateur, niveauPourPension } from "./simulateur.js";
-import { REGIMES_CODE_DES_PENSIONS } from "./droit/coordonner.js";
+import { REGIMES_CODE_DES_PENSIONS, REGIMES_RENVOYANT_AU_CODE } from "./droit/coordonner.js";
 import { pensionsEtrangeresServies } from "./droit/etranger.js";
 import { dureeOpposee, ouvrir } from "./droit/ouvrir.js";
 import { construire } from "./droit/releve.js";
@@ -691,9 +691,9 @@ export class Contexte {
           && !auJour(simulateur.affiliations, ligne.affiliation, ligne.annee)) {
         throw new ErreurSaisie(
           `Relevé, année ${ligne.annee} : une fraction de trimestre ne se `
-          + "déclare que des services de la fonction publique, qui se "
-          + `comptent au jour ; « ${ligne.affiliation} » valide des `
-          + "trimestres entiers.",
+          + "déclare que des services de la fonction publique et du personnel "
+          + "de la caisse des mines, que le relevé porte au jour ; ceux de "
+          + `« ${ligne.affiliation} » se déclarent en trimestres entiers.`,
         );
       }
     }
@@ -1055,14 +1055,15 @@ function verifierRadiationPourInvalidite(affiliations, carriere) {
 }
 
 /**
- * Ce statut verse-t-il, cette année-là, à un régime du code des pensions, qui
- * compte ses services au jour (R. 26) ? Seule sa ligne de relevé peut alors
- * porter une fraction de trimestre.
+ * Ce statut verse-t-il, cette année-là, à un régime du code des pensions, ou qui y
+ * renvoie, et qui compte ses services au jour (R. 26) ? Seule sa ligne de relevé
+ * peut alors porter une fraction de trimestre.
  */
 function auJour(affiliations, affiliation, annee) {
   return affiliations.periodes(affiliation).some((periode) => periode.debut <= annee
     && (periode.fin === null || periode.fin === undefined || annee <= periode.fin)
-    && (periode.regimes ?? []).some((code) => REGIMES_CODE_DES_PENSIONS.has(code)));
+    && (periode.regimes ?? []).some((code) => REGIMES_CODE_DES_PENSIONS.has(code)
+      || REGIMES_RENVOYANT_AU_CODE.has(code)));
 }
 
 /**

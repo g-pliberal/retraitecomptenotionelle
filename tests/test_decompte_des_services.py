@@ -156,6 +156,18 @@ def test_une_fraction_ne_se_declare_que_des_services_de_la_fonction_publique(sai
         saisies.simuler(prive)
 
 
+def test_le_releve_de_la_caisse_des_mines_se_compte_au_jour_aussi(saisies):
+    """Le statut de son personnel renvoie au code des pensions (titre II, article 40) : la
+    carrière du Conseil d'État y fait les mêmes 156 trimestres, et la même pension."""
+    mines = {**CONSEIL_D_ETAT, "releve": _releve("1.33", "2.33", range(1968, 2006),
+                                                 statut="agent_statutaire_canssm")}
+    pension = next(p for p in saisies.simuler(mines).actuel.pensions_par_regime
+                   if p.regime == "canssm_personnel")
+    assert "× 156/156" in pension.detail, pension.detail
+    assert pension.montant == pytest.approx(
+        _fonction_publique(saisies, CONSEIL_D_ETAT)[1].montant, abs=0.01)
+
+
 def test_le_relevé_refuse_plus_de_quatre_trimestres():
     with pytest.raises(ErreurSite, match=refus_de_la_saisie("trimestres attendus entre 0 et 4")):
         saisie_du_portage({**CONSEIL_D_ETAT,

@@ -18431,7 +18431,7 @@ true
 "pour":"Enseignants, policiers, militaires, agents des ministères : une seule pension, base et complémentaire réunies.",
 "rang":30,
 "regime":"fonction_publique_etat",
-"simulateur":"Les bonifications pour campagne, dépaysement ou services aériens n'y sont pas, ni le rachat d'années d'études. Le temps partiel y compte comme un temps plein.",
+"simulateur":"Les bonifications pour campagne, dépaysement ou services aériens n'y sont pas, ni le rachat d'années d'études, ni la surcotisation du temps partiel.",
 "textes":[
 ["code des pensions civiles et militaires de retraite, L. 13 : 75 % pour une durée complète","LEGIARTI000053280906"],
 ["code des pensions civiles et militaires de retraite, L. 14 : la décote","LEGIARTI000048844775"],
@@ -38629,26 +38629,69 @@ null
 "existe":true,
 "fiabilite":"haute",
 "liquidation_par_quarts":{"ancien_code_au":"1964-11-30","droits_ouverts_avant":"1967-12-01","paliers":[["1964-12-01",[1,4]],["1965-12-01",[1,2]],["1966-12-01",[3,4]],["1967-12-01",[1,1]]],"regimes":["fonction_publique_etat"]},
-"regimes":["fonction_publique_etat","cnracl","fspoeie"],
+"regimes":["fonction_publique_etat","cnracl","fspoeie","canssm_personnel"],
 "seuil_jours":90,
 "unite_jours":180
 },
 "texte":"JORFTEXT000000875638"
 },
-{"bornes":{"liquidation.date_effet":["1967-12-27","2004-01-01"]},"exception_de":null,"id":"code_de_1964","parametres":{"duree_au_jour":false,"existe":true,"fiabilite":"haute","regimes":["fonction_publique_etat","cnracl","fspoeie"],"seuil_jours":90,"unite_jours":180},"texte":"LEGIARTI000006362923"},
-{"bornes":{"liquidation.date_effet":["2004-01-01",null]},"exception_de":null,"id":"loi_du_21_aout_2003","parametres":{"duree_au_jour":true,"existe":true,"fiabilite":"haute","regimes":["fonction_publique_etat","cnracl","fspoeie"],"seuil_jours":45,"unite_jours":90},"texte":"LEGIARTI000006362924"}
+{
+"bornes":{"liquidation.date_effet":["1967-12-27","2004-01-01"]},
+"exception_de":null,
+"id":"code_de_1964",
+"parametres":{"duree_au_jour":false,"existe":true,"fiabilite":"haute","regimes":["fonction_publique_etat","cnracl","fspoeie","canssm_personnel"],"seuil_jours":90,"unite_jours":180},
+"texte":"LEGIARTI000006362923"
+},
+{
+"bornes":{"liquidation.date_effet":["2004-01-01",null]},
+"exception_de":null,
+"id":"loi_du_21_aout_2003",
+"parametres":{"duree_au_jour":true,"existe":true,"fiabilite":"haute","regimes":["fonction_publique_etat","cnracl","fspoeie","canssm_personnel"],"seuil_jours":45,"unite_jours":90},
+"texte":"LEGIARTI000006362924"
+}
 ]
 },
 "decompte_des_services_regimes_speciaux":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"decompte_des_services_regimes_speciaux",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2007-04-01"]},"exception_de":null,"id":"avant_les_reglements_de_2007","parametres":{"existe":false},"texte":null},
+{"bornes":{"liquidation.date_effet":[null,"1968-05-01"]},"exception_de":null,"id":"avant_les_decrets_des_theatres","parametres":{"existe":false},"texte":null},
+{
+"bornes":{"liquidation.date_effet":["1968-05-01","1993-03-25"]},
+"exception_de":null,
+"id":"theatres_au_semestre",
+"parametres":{"decote_ecartee_au_maximum":false,"duree_au_jour":true,"existe":true,"fiabilite":"haute","regimes":["opera_de_paris","comedie_francaise"],"services_a_quotite":[],"seuil_jours":90,"unite_jours":180},
+"texte":"JORFTEXT000000868342"
+},
+{
+"bornes":{"liquidation.date_effet":["1993-03-25","1995-09-01"]},
+"exception_de":null,
+"id":"temps_partiel_a_la_comedie_francaise",
+"parametres":{"decote_ecartee_au_maximum":false,"duree_au_jour":true,"existe":true,"fiabilite":"haute","regimes":["opera_de_paris","comedie_francaise"],"services_a_quotite":["comedie_francaise"],"seuil_jours":90,"unite_jours":180},
+"texte":"LEGIARTI000006765444"
+},
+{
+"bornes":{"liquidation.date_effet":["1995-09-01","2007-04-01"]},
+"exception_de":null,
+"id":"temps_partiel_a_l_opera",
+"parametres":{"decote_ecartee_au_maximum":false,"duree_au_jour":true,"existe":true,"fiabilite":"haute","regimes":["opera_de_paris","comedie_francaise"],"services_a_quotite":["opera_de_paris","comedie_francaise"],"seuil_jours":90,"unite_jours":180},
+"texte":"LEGIARTI000006765558"
+},
 {
 "bornes":{"liquidation.date_effet":["2007-04-01","2008-07-01"]},
 "exception_de":null,
 "id":"reglement_banque_de_france_de_2007",
-"parametres":{"decote_ecartee_au_maximum":false,"duree_au_jour":true,"existe":true,"fiabilite":"haute","regimes":["banque_de_france"],"services_a_quotite":["banque_de_france"],"seuil_jours":45,"unite_jours":90},
+"parametres":{
+"decote_ecartee_au_maximum":false,
+"duree_au_jour":true,
+"existe":true,
+"fiabilite":"haute",
+"par_regime":{"comedie_francaise":{"seuil_jours":90,"unite_jours":180},"opera_de_paris":{"seuil_jours":90,"unite_jours":180}},
+"regimes":["banque_de_france","opera_de_paris","comedie_francaise"],
+"services_a_quotite":["banque_de_france","opera_de_paris","comedie_francaise"],
+"seuil_jours":45,
+"unite_jours":90
+},
 "texte":"LEGIARTI000006778516"
 },
 {
@@ -49146,7 +49189,7 @@ null
 "fermeture":null,
 "gestionnaires":["etat"],
 "integre_dans":null,
-"manque":"Les bonifications de SERVICE — dépaysement, campagne, services aériens — ne sont pas servies, faute de connaître le corps et le détail des services ; celle du cinquième l'est aux militaires (L. 12, i), aux policiers et aux surveillants pénitentiaires depuis octobre 2026 ; la radiation par limite d'âge de grade, qui ouvre la pension militaire quelle que soit la durée accomplie, ne l'est pas non plus, le grade n'étant pas saisi. Les fonctionnaires de La Poste et d'Orange ont la même pension mais une contribution employeur propre depuis 2006, non distinguée. Le temps partiel ne compte qu'à sa quotité dans les services, et le modèle, qui ne la saisit pas, le compte à temps plein ; ni le rachat d'études ni la surcotisation ne sont servis ; le plafond du dernier traitement de la majoration pour enfants (L. 18, V) et l'écrêtement du minimum garanti par le total des pensions ne sont pas appliqués.",
+"manque":"Les bonifications de SERVICE — dépaysement, campagne, services aériens — ne sont pas servies, faute de connaître le corps et le détail des services ; celle du cinquième l'est aux militaires (L. 12, i), aux policiers et aux surveillants pénitentiaires depuis octobre 2026 ; la radiation par limite d'âge de grade, qui ouvre la pension militaire quelle que soit la durée accomplie, ne l'est pas non plus, le grade n'étant pas saisi. Les fonctionnaires de La Poste et d'Orange ont la même pension mais une contribution employeur propre depuis 2006, non distinguée. Ni le rachat d'études ni la surcotisation d'un temps partiel ne sont servis ; l'écrêtement du minimum garanti par le total des pensions (L. 17) n'est pas appliqué, son décret n'étant pas paru.",
 "nom":"Pensions civiles et militaires de retraite (Service des retraites de l'État)",
 "population":"Enseignants, policiers, militaires, agents des ministères : une seule pension, base et complémentaire réunies.",
 "raison_hors_champ":"",

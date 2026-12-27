@@ -405,6 +405,16 @@ export class Durees {
     return null;
   }
 
+  /**
+   * Ce que ce décompte règle : sa version, et ce qu'un de ces régimes y garde en propre
+   * (`par_regime`), comme le semestre des deux théâtres pendant que la Banque de France
+   * compte déjà au trimestre.
+   */
+  parametresDuDecompte(membres) {
+    const { parametres } = this.decompteDe(membres) ?? this.decompte;
+    return Object.assign({}, parametres, ...membres.map((m) => parametres.par_regime?.[m]));
+  }
+
   /** Les jours de services du décompte dont relèvent ces régimes. */
   joursDe(membres) {
     return this.decompteDe(membres) === this.decompteSpecial && this.decompteSpecial !== null
@@ -459,12 +469,13 @@ export class Durees {
 
   /**
    * Les jours de services de ces régimes, sommés année par année, trois cent
-   * soixante au plus par année.
+   * soixante au plus par année ; ou, au compte `assurance`, ceux où le temps partiel
+   * est entier, que lisent les durées qui ouvrent un droit.
    */
-  joursDeServices(membres) {
+  joursDeServices(membres, compte = "services") {
     const sommes = new Map();
     for (const membre of membres) {
-      for (const [annee, jours] of this.joursDe(membres).services.get(membre) ?? []) {
+      for (const [annee, jours] of this.joursDe(membres)[compte].get(membre) ?? []) {
         sommes.set(annee, (sommes.get(annee) ?? 0.0) + jours);
       }
     }
@@ -478,7 +489,7 @@ export class Durees {
   /** Les services effectifs de ces régimes, en trimestres, arrondis. */
   servicesEffectifs(membres) {
     return arrondirLesServices(this.joursDeServices(membres),
-      (this.decompteDe(membres) ?? this.decompte).parametres);
+      this.parametresDuDecompte(membres));
   }
 
   /**
@@ -506,7 +517,7 @@ export class Durees {
     }
     return arrondirLesServices(
       this.joursDeServices(membres) + trimestres * JOURS_PAR_TRIMESTRE,
-      this.decompteDe(membres).parametres) - this.servicesEffectifs(membres);
+      this.parametresDuDecompte(membres)) - this.servicesEffectifs(membres);
   }
 
   /**
@@ -697,7 +708,9 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   // décompte final les arrondit une seule fois (R. 26), et la durée que la
   // décote lit ne les arrondit pas (L. 14, I). Voir `compter` du Python.
   // Les jours se comptent dans toute la famille de la fonction publique : les
-  // trois régimes liquident aussi les services de ceux qu'ils réunissent.
+  // trois régimes liquident aussi les services de ceux qu'ils réunissent. Et dans
+  // les autres régimes de la version : le personnel de la caisse des mines, dont le
+  // statut renvoie au code.
   const decompte = decompteDesServices(moteur, carriere, anneeLiquidation);
   const jours = { assurance: new Map(), services: new Map() };
   const budgetJours = new Map();
@@ -714,7 +727,8 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   // aussi : « Dans le décompte final des trimestres liquidables, la fraction
   // de trimestre égale ou supérieure à quarante-cinq jours est comptée pour
   // un trimestre » (SNCF, décret n° 2008-639, article 12 ; les autres
-  // règlements de même). Fiche decompte_des_services_regimes_speciaux.
+  // règlements de même) ; et ceux des deux théâtres au semestre avant leur
+  // réforme. Fiche decompte_des_services_regimes_speciaux.
   const decompteSpecial = decompteDesServices(moteur, carriere, anneeLiquidation,
     FICHE_DU_DECOMPTE_SPECIAL);
   const joursSpecial = { assurance: new Map(), services: new Map() };
@@ -723,8 +737,9 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   carriere.lignes.forEach((ligne, i) => {
     const retenusLigne = carriere.trimestresRetenus(ligne);
     const comptesAuJour = decompte === null ? [] : coordination.regimes[i]
-      .filter((code) => moteur.catalogue.contient(code)
-        && moteur.catalogue.obtenir(code).famille === "fonction_publique");
+      .filter((code) => decompte.parametres.regimes.includes(code)
+        || (moteur.catalogue.contient(code)
+          && moteur.catalogue.obtenir(code).famille === "fonction_publique"));
     // « La durée de service à prendre en compte […] est la durée de
     // l'affiliation » (SNCF, article 7, I) : l'année sans activité, qui ne
     // valide aucun trimestre, n'en est pas. Le chômage et les congés, qui en
@@ -1387,10 +1402,11 @@ export function decompteDesServices(moteur, carriere, anneeLiquidation,
     return null;
   }
   const parametres = version.parametres;
-  const unite = parametres.unite_jours;
-  const seuil = parametres.seuil_jours;
-  if (!(Number.isInteger(unite) && unite > 0 && seuil > 0 && seuil <= unite)) {
-    throw new Error(`${fiche}.${version.id} : unité ${unite}, seuil ${seuil}`);
+  for (const propres of [{}, ...Object.values(parametres.par_regime ?? {})]) {
+    const { unite_jours: unite, seuil_jours: seuil } = { ...parametres, ...propres };
+    if (!(Number.isInteger(unite) && unite > 0 && seuil > 0 && seuil <= unite)) {
+      throw new Error(`${fiche}.${version.id} : unité ${unite}, seuil ${seuil}`);
+    }
   }
   const reduits = parametres.services_reduits;
   if (reduits !== undefined && reduits !== null && !(

@@ -7,10 +7,12 @@ intitule: >-
   se néglige (SNCF, décret n° 2008-639, article 12 ; RATP, décret n° 2008-637, article
   23 ; IEG, annexe 3 du statut national, article 9 ; CRPCEN, décret n° 90-1215, article
   85 ; Opéra, décret n° 68-382, article 14 ; Comédie-Française, décret n° 68-960, article
-  12 ; Banque de France, décret n° 2007-262, annexe, article 31). La durée d'assurance
-  que la décote et la surcote lisent « totalise la durée des services », sans arrondi
-  écrit ; les trimestres qui manquent à la décote s'arrondissent à l'entier supérieur,
-  ceux de la surcote sont des « trimestres entiers ».
+  12 ; Banque de France, décret n° 2007-262, annexe, article 31). Aux deux théâtres, avant
+  juillet 2008, la fraction de semestre d'au moins trois mois en faisait six. Le temps
+  partiel ne compte aux services que pour sa fraction, sauf à la CRPCEN. La durée
+  d'assurance que la décote et la surcote lisent « totalise la durée des services », sans
+  arrondi écrit ; les trimestres qui manquent à la décote s'arrondissent à l'entier
+  supérieur, ceux de la surcote sont des « trimestres entiers ».
 domaine: duree
 regimes:
 - sncf
@@ -24,7 +26,8 @@ etape: liquider_chaque_regime
 face: droit
 etat: approchee
 lit:
-- les mois de chaque année de services dans ces régimes, à trente jours le mois
+- les mois de chaque année de services dans ces régimes, à trente jours le mois, et la
+  quotité de l'année
 - les trimestres que les autres régimes valident la même année
 - liquidation.date_effet
 ecrit:
@@ -40,29 +43,31 @@ dates_qui_decident:
 # que la fiche de la fonction publique : `existe`, `regimes`, `unite_jours`,
 # et `services_a_quotite`, les régimes dont les services à temps partiel ne
 # comptent que pour leur quotité ;
-# `seuil_jours`, `duree_au_jour`, `fiabilite` ; et
+# `seuil_jours`, `duree_au_jour`, `fiabilite` ; `par_regime`, l'unité et le seuil qu'un
+# régime garde en propre quand la version en règle plusieurs qui diffèrent ; et
 # `decote_ecartee_au_maximum`, que la fonction publique tient de la
 # jurisprudence (Conseil d'État, 2 février 2010, n° 311495) et qu'aucun texte
 # ni aucun arrêt ne donne à ces régimes : faux ici. Une version ne porte que
 # les régimes dont le règlement l'écrit à sa date.
 versions:
-- id: avant_les_reglements_de_2007
+- id: avant_les_decrets_des_theatres
   statut: supposee
   hypothese: >-
     les règlements d'avant la réforme (SNCF et RATP d'entreprise, annexe 3 des IEG de
-    1946, décrets de la CRPCEN, de l'Opéra et de la Comédie-Française d'avant 2008)
-    totalisent les services en annuités sans écrire d'arrondi, ou ne sont pas dans
-    l'index LEGI ; on ne leur prête aucun décompte au jour, et le modèle garde son
+    1946, décrets de la CRPCEN d'avant 2008) totalisent les services en annuités sans
+    écrire d'arrondi, ou ne sont pas dans l'index LEGI, et ceux des deux théâtres d'avant
+    1968 ne sont pas lus ; on ne leur prête aucun décompte au jour, et le modèle garde son
     décompte année par année, en trimestres entiers
   fiabilite: faible
   textes_cherches: >-
     Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements de retraite
     d'entreprise de la SNCF et de la RATP d'avant 2008 n'y sont pas, l'annexe 3 du
     statut des IEG de 1946 (LEGIARTI000006632496) totalise les services en années sans
-    arrondi écrit, et les décrets de la CRPCEN, de l'Opéra et de la Comédie-Française
-    d'avant 2008 n'y ont pas de rédaction qui décompte au jour.
+    arrondi écrit, et les décrets de la CRPCEN d'avant 2008 n'y ont pas de rédaction qui
+    décompte au jour. Ceux des deux théâtres en ont une, lue le 27 décembre : les versions
+    suivantes, où les autres régimes restent sous cette hypothèse jusqu'à leur réforme.
   bornes:
-    liquidation.date_effet: [null, 2007-04-01]
+    liquidation.date_effet: [null, 1968-05-01]
   contenu:
     droit: aucun décompte lu
     parametres:
@@ -74,6 +79,120 @@ versions:
     de la CRPCEN, brochures d'info-retraite des clercs de notaires) : tous donnent la
     durée en trimestres entiers, aucun une fraction de trimestre ni son arrondi ; les
     pages publiques de la CPRPSNCF et de la CRP RATP n'en donnent pas
+- id: theatres_au_semestre
+  statut: lue
+  textes:
+  - id: JORFTEXT000000868342
+    article: 14
+    publie_le: 1968-04-30
+    reference: >-
+      décret n° 68-382 du 5 avril 1968, article 14, lu au Journal officiel du 30 avril 1968,
+      l'index n'en gardant que la notice
+    citation: >-
+      « Dans le décompte des annuités liquidables, la fraction de semestre supérieure ou
+      égale à trois mois est comptée pour six mois. La fraction de semestre inférieure à
+      trois mois est négligée. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006765559, article: "décret n° 68-382, article 14 : la même phrase", en_vigueur: 1980-10-19, lu_le: 2026-12-27}
+  - id: LEGIARTI000006765442
+    article: décret n° 68-960, article 12
+    en_vigueur: 1980-11-01
+    citation: >-
+      « Dans le décompte des annuités liquidables, la fraction de semestre supérieure ou
+      égale à trois mois est comptée pour six mois. La fraction de semestre inférieure à
+      trois mois est négligée. »
+    lu_le: 2026-12-27
+  nee_de: JORFTEXT000000868342
+  bornes:
+    liquidation.date_effet: [1968-05-01, 1993-03-25]
+  contenu:
+    droit: >-
+      à l'Opéra et à la Comédie-Française, la fraction de semestre d'au moins trois mois fait
+      six mois au décompte final, la plus courte se néglige ; aucun texte lu n'y réduit le
+      temps partiel, qui compte en entier. Aucune décote : la durée d'assurance ne sert qu'à
+      l'annonce, au jour comme depuis 2008. Les autres régimes spéciaux n'ont pas de
+      décompte lu à ces dates.
+    parametres:
+      existe: true
+      regimes: [opera_de_paris, comedie_francaise]
+      services_a_quotite: []
+      unite_jours: 180
+      seuil_jours: 90
+      duree_au_jour: true
+      decote_ecartee_au_maximum: false
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, de la
+    Comédie-Française, calcul de la pension) : les deux caisses ne publient aucun calcul
+- id: temps_partiel_a_la_comedie_francaise
+  statut: lue
+  textes:
+  - id: LEGIARTI000006765444
+    article: décret n° 68-960, article 13 bis
+    en_vigueur: 1993-03-25
+    citation: >-
+      « Les personnels exerçant leur activité à temps partiel bénéficient des mêmes
+      dispositions que celles qui sont prévues par les articles L. 5, L. 11 et L. 15 du code
+      des pensions civiles et militaires de retraite. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000006765444
+  bornes:
+    liquidation.date_effet: [1993-03-25, 1995-09-01]
+  contenu:
+    droit: >-
+      le semestre de la version précédente ; à la Comédie-Française, le temps partiel compte
+      comme dans la fonction publique : en entier pour ouvrir le droit (L. 5), et aux
+      services liquidés « pour la fraction de sa durée » (L. 11). Le décret n° 93-430, qui
+      l'écrit, n'a pas de mesure transitoire : la règle vaut pour toute pension prise depuis,
+      et tout le temps partiel de la carrière.
+    parametres:
+      existe: true
+      regimes: [opera_de_paris, comedie_francaise]
+      services_a_quotite: [comedie_francaise]
+      unite_jours: 180
+      seuil_jours: 90
+      duree_au_jour: true
+      decote_ecartee_au_maximum: false
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, de la
+    Comédie-Française, calcul de la pension) : les deux caisses ne publient aucun calcul
+- id: temps_partiel_a_l_opera
+  statut: lue
+  textes:
+  - id: LEGIARTI000006765558
+    article: décret n° 68-382, article 13 ter, II
+    en_vigueur: 1995-09-01
+    citation: >-
+      « Pour la liquidation de la pension, les périodes de travail à temps partiel sont
+      comptées pour la fraction de leur durée égale au rapport entre la durée hebdomadaire du
+      service effectué et la durée hebdomadaire du service à temps plein des personnels de
+      même catégorie. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006765560, article: "décret n° 68-382, article 14 : la phrase de 1968 sur la fraction de semestre", en_vigueur: 1995-09-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006765558
+  bornes:
+    liquidation.date_effet: [1995-09-01, 2007-04-01]
+  contenu:
+    droit: >-
+      le semestre des versions précédentes ; à l'Opéra aussi, le temps partiel compte en
+      entier pour ouvrir le droit (article 6, II) et pour sa fraction à la pension (article 13
+      ter, II), sans mesure transitoire au décret n° 95-982 qui l'écrit
+    parametres:
+      existe: true
+      regimes: [opera_de_paris, comedie_francaise]
+      services_a_quotite: [opera_de_paris, comedie_francaise]
+      unite_jours: 180
+      seuil_jours: 90
+      duree_au_jour: true
+      decote_ecartee_au_maximum: false
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, de la
+    Comédie-Française, calcul de la pension) : les deux caisses ne publient aucun calcul
 - id: reglement_banque_de_france_de_2007
   statut: lue
   textes:
@@ -88,13 +207,17 @@ versions:
       (décret n° 2007-262, article 1er) ; « La fraction de trimestre égale ou
       supérieure à quarante-cinq jours est comptée pour un trimestre. La fraction de
       trimestre inférieure à quarante-cinq jours est négligée » (annexe, article 31,
-      II). Les autres régimes spéciaux ne sont pas encore réformés.
+      II). Les autres régimes spéciaux ne sont pas encore réformés : les deux théâtres
+      comptent au semestre jusqu'au 1er juillet 2008 (versions précédentes).
     parametres:
       existe: true
-      regimes: [banque_de_france]
-      services_a_quotite: [banque_de_france]
+      regimes: [banque_de_france, opera_de_paris, comedie_francaise]
+      services_a_quotite: [banque_de_france, opera_de_paris, comedie_francaise]
       unite_jours: 90
       seuil_jours: 45
+      par_regime:
+        opera_de_paris: {unite_jours: 180, seuil_jours: 90}
+        comedie_francaise: {unite_jours: 180, seuil_jours: 90}
       duree_au_jour: true
       decote_ecartee_au_maximum: false
       fiabilite: haute
@@ -175,6 +298,42 @@ textes_sans_effet:
     gestion par la Caisse des dépôts ; il ne touche pas au décompte des services, que
     l'article 31 de l'annexe porte
 approximations:
+- version: [theatres_au_semestre]
+  ecart: >-
+    L'article 12 d'origine de la Comédie-Française (Journal officiel du 7 novembre 1968) n'est
+    pas parmi les fac-similés du projet : la phrase de 1980, qui est aussi celle de l'Opéra en
+    1968, lui est prêtée depuis mai 1968.
+  effet: >-
+    deux trimestres au plus, aux seules pensions de la Comédie-Française d'avant novembre 1980
+- version: [theatres_au_semestre, temps_partiel_a_la_comedie_francaise]
+  ecart: >-
+    Le temps partiel des pensions prises avant que le décret n'en parle compte en entier,
+    faute de texte : à la Comédie-Française avant le 25 mars 1993, à l'Opéra avant le 1er
+    septembre 1995. La caisse le réduisait peut-être déjà, comme L. 11 le faisait aux
+    fonctionnaires.
+  effet: >-
+    trente ans de services dont dix à mi-temps valent 60 % du traitement au lieu de 50 %
+- version: [temps_partiel_a_la_comedie_francaise, temps_partiel_a_l_opera,
+    reglement_banque_de_france_de_2007]
+  ecart: >-
+    La date qui décide est la date d'effet de la pension, comme partout dans le modèle. Pour
+    qui a quitté le théâtre avant le décret et ne prend sa pension qu'après, les droits
+    pourraient se lire au jour de son départ : la pension de l'article 11 de l'Opéra est « à
+    jouissance différée », et les décrets de 1968 parlaient des « droits résultant de la
+    cessation de service ». Aucun texte ni arrêt lu ne le tranche. Le décret de l'Opéra paraît
+    au Journal officiel le 1er septembre 1995, et n'oblige qu'un jour franc après : la pension
+    prise ce jour-là suit la date de l'index LEGI, qui est celle de la parution.
+  effet: >-
+    à l'Opéra de janvier 1970 à janvier 1992, dont dix ans à mi-temps, la pension prise en
+    janvier 2000 est de 8 314,08 € (68/150) ; 10 759,40 € (88/150) au droit de 1992
+- version: [theatres_au_semestre, temps_partiel_a_la_comedie_francaise,
+    temps_partiel_a_l_opera, reglement_banque_de_france_de_2007]
+  ecart: >-
+    Le modèle connaît la carrière au mois, et compte le mois pour trente jours : la fraction
+    de semestre se compare à trois mois entiers, alors que le service compte au jour.
+  effet: >-
+    deux trimestres liquidables au plus, quand quelques jours tombent de part et d'autre du
+    seuil ; non mesuré
 - version: [reglement_banque_de_france_de_2007, reforme_de_2008]
   ecart: >-
     Le modèle connaît la carrière au mois, et compte le mois pour trente jours : la
@@ -215,6 +374,10 @@ sources:
     Lire les règlements d'avant 2008 de la SNCF et de la RATP, absents de l'index LEGI,
     et la pratique des caisses sur l'arrondi des annuités d'avant la réforme.
   - >-
+    Lire l'article 12 d'origine du décret n° 68-960 (Journal officiel du 7 novembre 1968) ;
+    chercher comment les caisses des deux théâtres comptaient le temps partiel avant 1993 et
+    1995.
+  - >-
     Chercher si la CPRP SNCF ou la CRP RATP arrondit la durée d'assurance de la décote
     aux quarante-cinq jours, ou la lit au jour, comme la CNIEG.
   lectures:
@@ -232,6 +395,18 @@ sources:
       annexe, article 31 (LEGIARTI000006260745, LEGIARTI000006778516,
       LEGIARTI000047909725), lus dans l'index LEGI du dépôt, à jour au 16 novembre 2026
     date: 2026-11-21
+  - type: legifrance
+    reference: >-
+      décret n° 68-382 (Opéra), articles 6, 13 bis, 13 ter et 14, et décret n° 68-960
+      (Comédie-Française), articles 12 et 13 bis, toutes leurs rédactions dans l'index LEGI
+      du dépôt ; décrets n° 93-430 et n° 95-982 qui les récrivent, dont aucun article ne
+      diffère l'effet ni ne garde l'ancien compte
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      Journal officiel du 30 avril 1968, décret n° 68-382, article 14, dans la couche de texte
+      du fac-similé
+    date: 2026-12-27
 code:
   javascript: >-
     moteur/js/droit/compter.js : compter, decompteDesServices, ecartDesAnneesAuJour,
@@ -239,9 +414,11 @@ code:
     coefficientSurcoteRegimesSpeciaux
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, services_a_quotite,
-    unite_jours, seuil_jours,
+    unite_jours, seuil_jours, par_regime,
     duree_au_jour, decote_ecartee_au_maximum, fiabilite
-  tests: [tests/test_duree_des_regimes_speciaux.py, tests/test_cumul_activites.py]
+  tests: [tests/test_duree_des_regimes_speciaux.py, tests/test_cumul_activites.py,
+    tests/test_temps_partiel_regimes_speciaux.py,
+    tests/test_services_des_theatres_et_des_mines.py]
   moteur: >-
     Durees en porte le décompte (decompteSpecial, jours, ecartAuJourSpecial) ; le
     paquet du site porte ses versions.
@@ -267,6 +444,13 @@ historique:
   services effectifs que cette fiche arrondit, et ce que la fiche de chacun y ajoute des
   années des enfants (minimum_garanti_banque_de_france, minimum_garanti_opera_de_paris,
   minimum_garanti_comedie_francaise) ; il les comptait toutes, à toute date.
+- >-
+  2026-12-27 — les deux théâtres comptent au semestre de 1968 à juin 2008, et leur temps
+  partiel à sa fraction depuis 1993 et 1995 : la fiche disait leurs décrets muets, et le
+  modèle comptait en entier un temps partiel, en trimestres civils un service entamé. Entré à
+  l'Opéra en octobre 1965 et parti en octobre 1995, à mi-temps de 1980 à 1989, l'agent né
+  en 1940 a 100 trimestres, et non 120 ; entré et parti en août, à temps plein, 120, et non
+  119.
 reformes:
 - banque_de_france_2007
 - regimes_speciaux_2008
@@ -274,4 +458,5 @@ effet: >-
   Les agents dont l'année d'entrée et celle du départ sont entamées : un trimestre
   liquidable de plus, et un trimestre de décote de moins ou de surcote de plus, quand
   les deux fractions additionnées atteignent quarante-cinq jours ; +0,8 % à +2,1 % de
-  pension dans les exemples du test.
+  pension dans les exemples du test. Aux deux théâtres, avant juillet 2008, jusqu'à deux
+  trimestres de plus à temps plein, et le temps partiel à sa fraction.

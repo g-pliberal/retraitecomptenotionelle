@@ -10,7 +10,7 @@ intitule: >-
   aidant et le temps partiel thérapeutique (L. 11, 1°, a à e) ; et la
   surcotisation, depuis 2004, qui rend le temps plein à quatre trimestres de
   services au plus, huit à l'agent handicapé à 80 % (L. 11 bis).
-regimes: [fonction_publique_etat, cnracl, fspoeie]
+regimes: [fonction_publique_etat, cnracl, fspoeie, canssm_personnel]
 etat: approchee
 effet: >-
   Tout fonctionnaire qui a travaillé à temps partiel. Jusqu'au 11 octobre 2026, le
@@ -109,6 +109,18 @@ sources:
       article 10, du 19 novembre 1985 au 1er janvier 2004 ; loi n° 84-53, article 60
       : six septièmes et trente-deux trente-cinquièmes du traitement à 80 et 90 %
     date: 2026-10-11
+  - type: legifrance
+    reference: >-
+      Statut du personnel de la caisse des mines, titre II, approuvé le 21 septembre
+      1993 et annexé à l'arrêté du 13 novembre 2009 (JORFARTI000021334678), article 32 :
+      « Les dispositions applicables en matière de régime de travail (temps partiel) [...]
+      sont, par référence, celles prévues pour les fonctionnaires des administrations
+      centrales de l'Etat » ; article 40 : leur retraite suit « par référence » le code
+      des pensions civiles et militaires.
+      Le temps partiel y compte donc comme à l'État, dans les services comme dans
+      la durée d'assurance ; la règle du décompte est à la fiche
+      decompte_des_services_fonction_publique
+    date: 2026-12-27
   - type: autre
     reference: >-
       Service des retraites de l'État, « La formule de calcul » : les périodes à

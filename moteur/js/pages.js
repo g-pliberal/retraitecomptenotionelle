@@ -1063,8 +1063,9 @@ export function formulaire(saisie, contexte, comparaison = null) {
       { autocomplete: "off", spellcheck: "false" },
       "Les revenus que vous saisissez sont ceux d'un temps plein : ces années "
       + "en touchent la quotité, sauf sur un relevé, qui porte déjà ce que vous "
-      + "avez perçu. Dans la fonction publique, elles comptent à leur quotité "
-      + "dans les services, et en entier dans la durée d'assurance. Le temps "
+      + "avez perçu. Dans la fonction publique et la plupart des régimes spéciaux, "
+      + "elles comptent à leur quotité dans les services, et en entier dans la durée "
+      + "d'assurance. Le temps "
       + "partiel thérapeutique, et celui de droit pour élever un enfant né depuis "
       + "2004, jusqu'à ses trois ans, comptent à temps plein : ne les déclarez pas."),
     // LES DISPENSES DE L'ASSIETTE MINIMALE (action 138, étape 18 ; fiche

@@ -285,9 +285,10 @@ function trimestresDuMinimumGaranti(durees, membres, { bonifications, servicesMi
   const effectifs = durees.auJour(membres) ? durees.servicesEffectifs(membres)
     : durees.cumulPlafonne("services", membres, () => true);
   if (servicesMinimaux !== null) {
+    // La durée qui ouvre se lit au jour, sans l'arrondi, qui n'est que du décompte final.
     const ouvrants = servicesMinimaux.temps_partiel === TEMPS_PARTIEL_ENTIER
-      ? durees.cumulPlafonne("assurance", membres, () => true) : effectifs;
-    if (ouvrants < servicesMinimaux.trimestres) {
+      ? durees.joursDeServices(membres, "assurance") / JOURS_PAR_TRIMESTRE : effectifs;
+    if (ouvrants < servicesMinimaux.trimestres - 1e-9) {
       return 0;
     }
   }

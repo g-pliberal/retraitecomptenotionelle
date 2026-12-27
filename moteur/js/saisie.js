@@ -2383,9 +2383,9 @@ export class Saisie {
       }
       let trimestres = null;
       if (parties.length === 4 && parties[3]) {
-        // Une fraction se déclare des services de la fonction publique, qui
-        // se comptent au jour : « 3.33 » dit dix mois (R. 26). Le contexte
-        // refuse la fraction d'un autre statut.
+        // Une fraction se déclare des services de la fonction publique et du
+        // personnel de la caisse des mines, qui se comptent au jour : « 3.33 » dit
+        // dix mois (R. 26). Le contexte refuse la fraction d'un autre statut.
         const valeur = versFlottant(parties[3]);
         if (valeur === null || !(valeur >= 0 && valeur <= 4)) {
           throw new ErreurSaisie(

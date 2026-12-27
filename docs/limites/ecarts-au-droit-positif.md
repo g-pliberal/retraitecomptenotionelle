@@ -221,12 +221,15 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   cinquièmes et à neuf dixièmes du temps plein, six septièmes et
   trente-deux trente-cinquièmes du traitement, que le modèle ramène à la
   quotité ; et l'année entamée, la quotité se déclarant par années entières.
-  À l'Opéra et à la Comédie-Française avant juillet 2008, et pour le personnel
-  de la caisse des mines à toute date, la pension compte encore en entier un
-  temps partiel que les textes ne comptent qu'à sa fraction : elle est trop
-  haute. Aux deux théâtres, celle de moins de quinze ans de services, que leurs
-  décrets liquidaient à un taux plus bas puis portaient au minimum du régime
-  général, est encore comptée comme les autres.
+  Le personnel de la caisse des mines a la même règle, à laquelle son statut
+  renvoie. Les régimes spéciaux réformés en 2007 et 2008 ont la leur, qui
+  compte aussi le temps partiel à sa quotité, sauf chez les clercs de notaires ;
+  la Comédie-Française l'écrit depuis mars 1993, l'Opéra depuis septembre 1995.
+  Avant ces dates, et dans les autres régimes spéciaux, il compte en entier,
+  faute d'un texte lu qui le réduise : la pension peut être trop haute. Aux deux
+  théâtres, celle de moins de quinze ans de services, que leurs décrets
+  liquidaient à un taux plus bas puis portaient au minimum du régime général,
+  est encore comptée comme les autres.
 - **Rachats, surcotisation.**
   Le modèle liquide chaque régime une fois, à sa date (« Les départs
   échelonnés », ci-dessous), sur la carrière saisie, la retraite progressive

@@ -297,15 +297,13 @@ approximations:
     entier. De 2004 à juillet 2008, le a de L. 17 est pris à l'indice de l'année du
     tableau de transition (217 en 2004, 221 en 2008), et non à 227 : la loi le dit de
     L. 17, l'article 14 y renvoie sans le redire. Avant 1976, le dépôt n'a pas de barème,
-    et ne sert aucun minimum. Les services se comptent année par année, en trimestres
-    entiers, et non en semestres au décompte final (article 12) : quatre trimestres à 80 %
-    n'en font que trois. La pension de l'article 6 bis est servie avant l'âge du décret,
+    et ne sert aucun minimum. La pension de l'article 6 bis est servie avant l'âge du décret,
     soixante-cinq ans, ou soixante et réduite ; portée depuis 1993 au minimum contributif,
     elle ne l'est pas ici. Les services militaires, qui comptent aux quinze ans (article 6),
     n'y entrent pas
   effet: >-
-    vingt-deux ans à 80 %, à la moitié du salaire moyen, laissent 7 387,10 € en janvier 2002 ;
-    dix-sept ans et demi en donneraient 7 834,81
+    huit ans de services jusqu'à soixante-cinq ans, à 20 % du salaire moyen, laissent
+    919,71 € en janvier 2002 ; le minimum contributif en donnerait 1 345,63
 - version: [minimum_garanti_de_l_etat]
   ecart: >-
     le tableau de transition de l'État (2008 à 2013) et l'année de bonifications de 2008

@@ -1065,8 +1065,8 @@ function ligneAnnuelle({
   // lequel cotise la complémentaire.
   const abattement = cotise && outreMer && !micro && !exoneree
     ? abattementOutreMer(macro.paquet, affiliation, annee) : 0.0;
-  // Une fraction ne se déclare que des services de la fonction publique, qui
-  // se comptent au jour (`jours_de_services`) ; la durée en trimestres
+  // Une fraction ne se déclare que des services de la fonction publique et du
+  // personnel de la caisse des mines, au jour (`jours_de_services`) ; la durée en trimestres
   // entiers que les autres régimes lisent l'arrondit au mois et demi.
   // Les seuils que la caisse publie, en 2015 et de 2017 à 2019, valident à
   // la place du revenu cotisé (`trimestresAuxSeuilsMicro`) ; en 2014 et en
