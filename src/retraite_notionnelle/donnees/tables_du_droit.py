@@ -945,6 +945,7 @@ class FichesDatees:
             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
             "surcote_regime_general", "trimestres_au_revenu", "un_statut_par_annee",
             "service_national_regimes_speciaux", "coordination_des_regimes_speciaux",
+            "chomage_apres_un_regime_special", "disponibilite_pour_elever_un_enfant",
             "periodes_assimilees_mines",
             "mayotte_trimestres_1987_2002",
             "cavp_valeur_par_generation",

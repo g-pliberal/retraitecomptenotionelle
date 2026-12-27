@@ -324,6 +324,9 @@ class AnneeCarriere:
     #: elle est parmi ses années de services : voir carriere.js.
     service_compte_sous: str = ""
     service_au_regime: bool = False
+    #: Le régime qui valide cette année de chômage, quand celui de son statut n'en valide
+    #: aucune : voir carriere.js.
+    validee_par: str = ""
     #: LES MOIS DE CHAQUE STATUT l'année où un métier succède à un autre, et
     #: celle où la limite d'âge radie l'agent : (statut, premier mois, nombre
     #: de mois), dans l'ordre ; vide ailleurs. La ligne va entière à celui qui

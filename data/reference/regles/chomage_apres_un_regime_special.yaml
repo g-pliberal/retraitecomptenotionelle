@@ -1,0 +1,241 @@
+# Écrite le 27 décembre 2026 (action 193) : le chômage du fonctionnaire, que son régime ne compte
+# pas, et que le modèle laissait à ce régime.
+schema_version: 1
+id: chomage_apres_un_regime_special
+intitule: >-
+  Le régime de la fonction publique ne valide aucune période de chômage : elles relèvent du
+  régime général, à qui en a été assuré avant (code de la sécurité sociale, L. 351-3, 2° et 3°, et
+  R. 351-12, 4°). L'agent radié des cadres sans droit à pension l'est, son affiliation au régime
+  général étant rétroactive (code des pensions, L. 65 ; code de la sécurité sociale, D. 173-16).
+  Celui que son régime pensionne doit y avoir cotisé avant, si peu que ce soit. Une activité non
+  salariée exercée ensuite lui faisait perdre la qualité d'assuré ; depuis le 1er novembre 2019,
+  elle ne le fait plus, et avoir été artisan ou commerçant suffit aussi. À défaut, ces années ne
+  valent rien, ni au régime général, ni dans la durée tous régimes. Aucune n'ouvre de point : le
+  chômage doit être indemnisé au titre d'un emploi de l'Ircantec, ou d'un employeur que lie une
+  convention avec l'Agirc-Arrco.
+domaine: coordination
+regimes: [fonction_publique_etat, pensions_civiles_1853, cnracl, fspoeie, seita,
+  assurances_sociales, regime_general, msa_salaries, agirc_arrco, arrco, ircantec]
+etape: coordonner_les_affiliations
+face: droit
+etat: approchee
+lit:
+- >-
+  les années de chômage et de préretraite que la saisie met sous un statut public, indemnisées ou
+  non
+- les années cotisées avant elles, rétablies comprises, et leur régime
+- liquidation.date_effet
+ecrit:
+- >-
+  le régime qui valide chacune (`validee_par`), ou, à défaut, une année sans trimestre ni durée
+  réputée cotisée
+dates_qui_decident:
+- liquidation.date_effet
+# `sans_chomage` : les régimes qui n'en valident pas, et dont le modèle range ici les années.
+# `qualite_d_assure` : le régime où l'assuré a cotisé avant, et celui qui valide alors l'année.
+# `qualite_perdue` : les activités qui font perdre cette qualité, exercées après elle. Tout se lit
+# avant la première année du chômage.
+versions:
+- id: assure_du_regime_general
+  statut: lue
+  textes:
+  - id: LEGIARTI000006742919
+    article: code de la sécurité sociale, L. 351-3
+    en_vigueur: 1985-12-21
+    lu_le: 2026-12-27
+  - id: LEGIARTI000031828370
+    article: même code, R. 351-12, 4°, b, c et d
+    en_vigueur: 2016-01-01
+    lu_le: 2026-12-27
+  - reference: >-
+      circulaire Cnav n° 2017-1 du 13 janvier 2017, fiche 3.2, « Périodes assimilées : les périodes
+      de chômage indemnisé depuis 1980 », point 3 ; fiche 3.3, le chômage non indemnisé, de même
+      (gisti.org/IMG/pdf/circulaire_cnav_2017_01_13012017_fiche_3_2.pdf, hors JORF)
+    article: point 3
+    citation: >-
+      « La validation de périodes assimilées est subordonnée à la reconnaissance de la qualité
+      d'assuré social (QAS) du régime général antérieurement à la période de chômage indemnisé. La
+      condition d'assujettissement préalable est remplie dès lors qu'un versement de cotisations,
+      si minime soit-il, est intervenu avant la période à valider » ; « Le régime général valide les
+      périodes de chômage non validées par le régime spécial, si l'assuré : a été affilié au régime
+      général avant son affiliation au régime spécial ; et n'a pas perdu ensuite sa qualité
+      d'assuré social par l'exercice d'une activité non salariée »
+    lu_le: 2026-12-27
+    empreinte: sha256:2f6d31186caa63cde91583a249afd67c3ce467891ed9c12c8e61cc3379b0f4a2
+  - {id: LEGIARTI000006362815, article: "code des pensions civiles et militaires de retraite, L. 65", en_vigueur: 2005-07-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000025766876, article: "code de la sécurité sociale, D. 173-16", en_vigueur: 2012-04-30, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006742919
+  bornes:
+    liquidation.date_effet: [null, 2019-11-01]
+  contenu:
+    droit: >-
+      Le régime général valide le chômage de l'agent public qui en a été assuré avant, et ne l'a
+      pas quitté pour une activité non salariée. Le rétabli l'a été toute la durée de ses services.
+    parametres:
+      sans_chomage: [fonction_publique_etat, pensions_civiles_1853, cnracl, fspoeie, seita]
+      qualite_d_assure:
+        assurances_sociales: regime_general
+        regime_general: regime_general
+        msa_salaries: msa_salaries
+      qualite_perdue: [cancava_avant_1973, organic_avant_1973, cancava, organic, rsi, cnavpl,
+        cnbf, msa_non_salaries]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, circulaire Cnav n° 2017-1, guide de la DGAFP sur le chômage et réponses
+    ministérielles : la règle, sans carrière chiffrée
+- id: assure_du_regime_general_ou_independant
+  statut: lue
+  textes:
+  - id: LEGIARTI000043506371
+    article: code de la sécurité sociale, D. 173-21-3-1
+    en_vigueur: 2021-05-16
+    lu_le: 2026-12-27
+    citation: >-
+      « Le régime auquel incombe la charge de valider les périodes assimilées […] est : […] 4° Le
+      régime d'assurance vieillesse dont relevait la dernière activité professionnelle salariée
+      précédant la période de perception d'une allocation chômage pour chaque période mentionnée au
+      c du 4° de l'article R. 351-12 »
+  - {id: LEGIARTI000039122268, article: "même code, D. 173-21-3-1", en_vigueur: 2019-11-01, lu_le: 2026-12-27, citation: "sont applicables aux pensions liquidées à compter du 1er novembre 2019"}
+  - {id: LEGIARTI000054425288, article: "même code, R. 351-12, 4°, b, c et d", en_vigueur: 2026-11-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000051288449, article: "même code, L. 351-3, 2° et 3°", en_vigueur: 2026-11-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000037388250, article: "même code, L. 173-1-4", en_vigueur: 2019-01-01, lu_le: 2026-12-27}
+  - reference: >-
+      DGAFP, « Guide relatif à l'indemnisation du chômage dans la fonction publique civile », édition
+      2021, fiche 8, 2-2, pages 61 et 62
+      (www.fonction-publique.gouv.fr/files/files/publications/publications-dgafp/guide_chomage_2021.pdf,
+      hors JORF)
+    article: fiche 8, 2-2 et 2-3
+    citation: >-
+      « lorsque le régime spécial ne prévoit pas la validation des périodes de chômage, le régime
+      général valide les périodes de chômage si l'assuré a été affilié à ce régime avant son
+      affiliation au régime spécial, soit en tant que salarié possédant la qualité préalable
+      d'assuré social, soit en tant que travailleur indépendant »
+    lu_le: 2026-12-27
+    empreinte: sha256:5b2d05477bd7765eccbb69e8198b907c51858aa082b317d0cfa4c0b8b5c0d5ed
+  - {id: LEGIARTI000042696841, article: "arrêté du 30 décembre 1970 (Ircantec), article 11 ter", en_vigueur: 2020-12-19, lu_le: 2026-12-27, citation: "indemnisées au titre d'un emploi relevant de l'institution"}
+  nee_de: LEGIARTI000039122268
+  bornes:
+    liquidation.date_effet: [2019-11-01, null]
+  contenu:
+    droit: >-
+      La dernière activité « salariée » d'avant le chômage désigne le régime qui le valide : celle qui
+      ne l'était pas ne fait plus perdre la qualité d'assuré. L'affiliation à la sécurité sociale des
+      indépendants, avant le régime spécial, la donne aussi.
+    parametres:
+      sans_chomage: [fonction_publique_etat, pensions_civiles_1853, cnracl, fspoeie, seita]
+      qualite_d_assure:
+        assurances_sociales: regime_general
+        regime_general: regime_general
+        msa_salaries: msa_salaries
+        cancava_avant_1973: regime_general
+        organic_avant_1973: regime_general
+        cancava: regime_general
+        organic: regime_general
+        rsi: regime_general
+      qualite_perdue: []  # l'activité non salariée « ne fait plus perdre » la qualité d'assuré
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, guide de la DGAFP sur le chômage et réponses ministérielles : la règle,
+    sans carrière chiffrée ; la base de la Cnav est fermée ce jour-là
+approximations:
+- version: [assure_du_regime_general, assure_du_regime_general_ou_independant]
+  ecart: >-
+    la règle vaut pour tout régime spécial que la circulaire ne dit pas valider le chômage, soit
+    tous sauf ceux des mines, des marins, des clercs de notaire, de la Comédie-Française et de
+    l'Opéra, et, depuis le 3 décembre 2020, pour le chômage indemnisé, celui des industries
+    électriques et gazières (annexe 3 de leur statut, article 5, II). Le modèle ne la suit qu'à la
+    fonction publique et à la SEITA : à la SNCF, à la RATP, à la Banque de France, le chômage
+    déclaré sous le statut compte encore dans la pension du régime spécial
+    (`docs/limites/ecarts-au-droit-positif.md`)
+  effet: non mesuré
+- version: [assure_du_regime_general, assure_du_regime_general_ou_independant]
+  ecart: >-
+    le salarié agricole devenu fonctionnaire est supposé garder sa qualité d'assuré à la MSA, qui
+    valide alors son chômage : la circulaire ne parle que du régime général
+  effet: non mesuré
+- version: [assure_du_regime_general, assure_du_regime_general_ou_independant]
+  ecart: >-
+    les régimes d'outre-mer, où cotiser n'ouvre pas la qualité d'assuré du régime général, ne la
+    donnent ni ne la font perdre ; le congé, et l'invalidité, d'après la radiation restent comptés
+    au régime de la fonction publique
+  effet: non mesuré
+- version: [assure_du_regime_general, assure_du_regime_general_ou_independant]
+  ecart: >-
+    l'emploi privé de l'année où le chômage commence est tenu pour postérieur, l'année ne disant pas
+    l'ordre de ses mois ; et le chômage déclaré sous l'emploi privé qui suit la fonction publique est
+    tenu pour celui de cet emploi, que le régime général et la complémentaire valident
+  effet: non mesuré
+- version: [assure_du_regime_general, assure_du_regime_general_ou_independant]
+  ecart: >-
+    quelques mois au privé, l'année où la fonction publique embauche, donnent la qualité d'assuré,
+    mais leur salaire ne va pas au compte du régime général : l'année va entière au métier le plus
+    long. À qui n'y a rien cotisé d'autre, le chômage validé ne compte que dans la durée tous
+    régimes, sans la petite pension que la caisse servirait
+  effet: non mesuré
+- version: assure_du_regime_general
+  ecart: >-
+    l'artisan et le commerçant perdent la qualité d'assuré comme les autres non-salariés. La fiche
+    3.2 de 2017 écrit « sauf RSI » en tête de cette règle, parce que leur régime validait lui-même le
+    chômage qui suivait leur activité, non celui d'un emploi public pris ensuite ; elle ne traite pas
+    ce cas
+  effet: non mesuré
+effet: >-
+  Tout agent public qui déclare un chômage sous son statut. Le modèle laissait ces années au régime
+  de la fonction publique, qui n'en fait rien : perdues pour la pension du régime général, elles
+  comptaient dans la durée tous régimes de qui n'y avait jamais cotisé.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    Quatre textes connus par les extraits qu'un moteur de recherche en donne, la base de la Cnav étant
+    fermée le 27 décembre 2026. La lettre de la Cnav du 8 janvier 1991 range dans la règle « ceux
+    qui, radiés des cadres sans droit à pension, sont rétablis » au régime général, et ceux qui
+    partent avec une pension d'un régime qui n'intègre pas le chômage, s'ils ont relevé avant du
+    régime général. La circulaire n° 2015-34 du 29 juillet 2015 tient d'une lettre ministérielle du 8
+    octobre 1976 qu'une activité non salariée fait perdre la qualité d'assuré. Les circulaires n°
+    2020-18 du 20 mars 2020 et n° 2020-25 du 9 juillet 2020 (point 2.2.2.2) écrivent qu'elle « ne fait
+    plus perdre » cette qualité, et admettent l'affiliation à la sécurité sociale des indépendants.
+  lectures:
+  - type: autre
+    reference: >-
+      circulaire Cnav n° 2017-1 du 13 janvier 2017, fiches 3.1, 3.2 et 3.3, dans la copie du Gisti
+    url: https://www.gisti.org/IMG/pdf/circulaire_cnav_2017_01_13012017_fiche_3_2.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      DGAFP, guide relatif à l'indemnisation du chômage dans la fonction publique civile, édition
+      2021, fiche 8
+    url: https://www.fonction-publique.gouv.fr/files/files/publications/publications-dgafp/guide_chomage_2021.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      réponse à la question écrite n° 2280, JO Assemblée nationale du 12 février 2013, page 1635 :
+      « S'il a subi une période de chômage, celle-ci ouvre des droits au régime général et elle est
+      prise en compte dans le calcul de la retraite de ce régime »
+    url: https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE2280.pdf
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, L. 173-1-4, L. 351-3, D. 173-16, D. 173-21-3-1 (décret n° 2019-976
+      du 20 septembre 2019) et R. 351-12 ; code
+      des pensions civiles et militaires de retraite, L. 65 ; arrêté du 30 décembre 1970, article 11
+      ter, dans l'index LEGI du dépôt
+    date: 2026-12-27
+code:
+  moteur: >-
+    `retablir` range chaque année de chômage laissée sous un statut de `sans_chomage`, une fois les
+    années sans pension rétablies : au régime que `qualite_d_assure` donne au dernier où l'assuré a
+    cotisé avant la première année de ce chômage, au mois (`validee_par`, que `regimesDe` rend
+    seul), sauf s'il a depuis cotisé à un régime de `qualite_perdue` ; sinon l'année ne valide aucun
+    trimestre et n'est pas réputée cotisée.
+  javascript: >-
+    moteur/js/droit/coordonner.js : FICHE_DU_CHOMAGE, rangerLeChomage, regimesDe
+  parametres: >-
+    contenu.parametres de chaque version : sans_chomage, qualite_d_assure, qualite_perdue
+  tests: [tests/test_chomage_et_conge_des_fonctionnaires.py]
+historique:
+- >-
+  2026-12-27 — créée, avec la correction du congé qui retarde la radiation du fonctionnaire
+  (`retablissement_fonction_publique`).
+reformes: []

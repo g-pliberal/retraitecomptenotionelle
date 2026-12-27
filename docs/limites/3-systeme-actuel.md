@@ -445,7 +445,14 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   la guerre, régime spécial d'abord, dernier régime salarié avant le
   chômage — : l'année d'interruption reste au métier qui l'occupe le plus
   (`carriere.py`, `_lignes_du_parcours`), et la saisie ne déclare une période
-  sans emploi qu'après un premier métier.
+  sans emploi qu'après un premier métier. Deux règles sont lues : le service
+  national d'un agent public ou d'un régime spécial (fiches
+  `services_et_duree_fonction_publique` et `service_national_regimes_speciaux`),
+  et le chômage de l'agent public, que le régime général valide à qui en a relevé
+  avant et que nul ne valide aux autres (fiche `chomage_apres_un_regime_special`).
+  Le chômage non indemnisé qui suit cinquante-cinq ans et vingt ans de cotisations
+  devrait valider jusqu'à cinq ans (R. 351-12, 4°, d) ; le modèle s'arrête à six
+  trimestres.
 - **majorations de durée d'assurance** — le modèle sert, au régime général et
   dans les régimes alignés, la majoration pour enfants de L. 351-4 dans sa
   rédaction de la date d'effet — depuis avril 2010, quatre trimestres de

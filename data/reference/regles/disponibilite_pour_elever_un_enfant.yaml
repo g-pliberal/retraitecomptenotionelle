@@ -1,0 +1,113 @@
+# Écrite le 27 décembre 2026 (action 193) : jusqu'à quand élever un enfant garde le fonctionnaire
+# dans les cadres, et donc à quelle radiation se lit la durée qui ouvre sa pension.
+schema_version: 1
+id: disponibilite_pour_elever_un_enfant
+intitule: >-
+  Le fonctionnaire qui cesse de travailler pour élever un enfant reste dans les cadres, en congé
+  parental, puis en disponibilité de droit : jusqu'aux huit ans de l'enfant, jusqu'à ses douze ans
+  depuis le 8 mai 2020. Non réintégré ensuite, il est radié, et c'est à cette date que se lit la durée
+  de services qui ouvre la pension, quinze ans puis deux.
+domaine: coordination
+regimes: [fonction_publique_etat, pensions_civiles_1853, cnracl, fspoeie]
+etape: coordonner_les_affiliations
+face: droit
+etat: approchee
+lit:
+- les années que la saisie dit passées à élever un enfant, sous un statut public
+- le nombre des enfants
+- periode.debut
+ecrit:
+- le mois de la radiation, d'où la durée de services exigée
+dates_qui_decident:
+- periode.debut
+# `annees_par_enfant` : les années qu'élever chaque enfant peut faire passer hors de l'emploi sans
+# sortir des cadres.
+versions:
+- id: jusqu_a_huit_ans
+  statut: lue
+  textes:
+  - id: LEGIARTI000006362896
+    article: code des pensions civiles et militaires de retraite, R. 9
+    en_vigueur: 2006-05-12
+    lu_le: 2026-12-27
+    citation: "« Disponibilité pour élever un enfant de moins de 8 ans. Jusqu'aux 8 ans de l'enfant »"
+  bornes:
+    periode.debut: [null, 2020-05-08]
+  contenu:
+    droit: >-
+      Huit ans au plus par enfant, en congé parental puis en disponibilité, sans quitter les cadres.
+    parametres:
+      annees_par_enfant: 8
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans l'index LEGI : la règle, sans carrière chiffrée
+- id: jusqu_a_douze_ans
+  statut: lue
+  textes:
+  - id: JORFARTI000041853807
+    article: décret n° 2020-529 du 5 mai 2020, article 4 (État) ; articles 5 et 6, les mêmes mots aux territoriaux et aux hospitaliers
+    en_vigueur: 2020-05-08
+    lu_le: 2026-12-27
+    citation: >-
+      « Le 1° de l'article 47 est remplacé par les dispositions suivantes : "1° Pour élever un enfant
+      âgé de moins de douze ans" »
+  - {id: LEGIARTI000047985825, article: "code des pensions civiles et militaires de retraite, R. 9", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - id: LEGIARTI000050941558
+    article: code des pensions civiles et militaires de retraite, R. 9
+    en_vigueur: 2025-01-02
+    lu_le: 2026-12-27
+    citation: "« Disponibilité pour élever un enfant de moins de 12 ans. Jusqu'aux 12 ans de l'enfant »"
+  bornes:
+    periode.debut: [2020-05-08, null]
+  contenu:
+    droit: Douze ans au plus par enfant.
+    parametres:
+      annees_par_enfant: 12
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, dans les index LEGI et JORF : la règle, sans carrière chiffrée
+approximations:
+- version: [jusqu_a_huit_ans, jusqu_a_douze_ans]
+  ecart: >-
+    l'âge de l'enfant n'est pas lu : les années se comptent depuis la première que la saisie dit
+    passée à l'élever, sur le nombre des enfants. L'agent est supposé avoir demandé sa disponibilité
+    au bout du congé parental, sans interruption ; l'ouvrier de l'État suit la même règle
+  effet: non mesuré
+- version: jusqu_a_huit_ans
+  ecart: >-
+    les décrets n° 85-986, 86-68 et 88-976, qui donnent ce droit, ne sont pas dans l'index LEGI du
+    dépôt : lus à travers R. 9 et L. 9, 1°, qui les citent depuis 2004 ; la règle est prêtée aux années
+    d'avant 1985
+  effet: non mesuré
+effet: >-
+  Le fonctionnaire qui finit sa carrière à élever un enfant. Radié à son dernier jour travaillé avant
+  2011, il devait quinze ans de services ; radié depuis, deux suffisent.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire: []
+  lectures:
+  - type: legifrance
+    reference: >-
+      code des pensions civiles et militaires de retraite, L. 9, 1°, et R. 9, dans l'index LEGI du dépôt ;
+      code général de la fonction publique, L. 550-1, pour la radiation de qui n'est pas réintégré
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      décret n° 2020-529 du 5 mai 2020, articles 4 à 6, dans l'index JORF du dépôt
+    date: 2026-12-27
+code:
+  moteur: >-
+    `droitAPension` date la radiation du bout du congé qui finit les services (`dansLesCadres`) :
+    élever un enfant n'y compte que pour `annees_par_enfant` années par enfant, lues à l'année où
+    elles tombent.
+  javascript: >-
+    moteur/js/droit/coordonner.js : FICHE_DE_LA_DISPONIBILITE, dansLesCadres, droitAPension
+  parametres: >-
+    contenu.parametres de chaque version : annees_par_enfant
+  tests: [tests/test_chomage_et_conge_des_fonctionnaires.py]
+historique:
+- >-
+  2026-12-27 — créée, avec la correction du congé qui retarde la radiation du fonctionnaire
+  (`retablissement_fonction_publique`).
+reformes: []

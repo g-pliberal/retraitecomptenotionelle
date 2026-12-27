@@ -11,7 +11,9 @@
 
 import { premierDuMois, premierJanvier } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, trimestresCivils } from "../calendrier.js";
-import { AnneeCarriere, dureeServie, finDeLaTranche } from "../carriere.js";
+import {
+  AnneeCarriere, INTERRUPTIONS_DE_RUPTURE, dureeServie, finDeLaTranche,
+} from "../carriere.js";
 import { moisDe } from "../chronologie.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import {
@@ -95,6 +97,15 @@ export const REGIMES_RETABLIS = new Set([
  * `liquider.pensionDeCoordination`).
  */
 export const FICHE_DE_LA_COORDINATION = "coordination_des_regimes_speciaux";
+
+/**
+ * LE CHÔMAGE D'APRÈS UN RÉGIME QUI N'EN VALIDE PAS, celui des agents publics : le régime général
+ * le compte à qui en a relevé avant (lettre Cnav du 8 janvier 1991 ; circulaire n° 2017-1,
+ * fiche 3.2). La version de la date d'effet nomme ces régimes (`sans_chomage`), ceux où
+ * cotiser donne la qualité d'assuré, chacun avec le régime qui valide alors l'année
+ * (`qualite_d_assure`), et ceux où elle se perd (`qualite_perdue`).
+ */
+export const FICHE_DU_CHOMAGE = "chomage_apres_un_regime_special";
 
 /** Ce que la coordination des régimes spéciaux prévoit à la date d'effet de cette pension. */
 export function coordinationDesRegimesSpeciaux(moteur, carriere) {
@@ -347,11 +358,33 @@ export function anneesEnPoste(carriere, services, duRegime) {
 }
 
 /**
+ * Jusqu'à quand élever un enfant garde le fonctionnaire dans les cadres : la version de l'année dit
+ * combien d'années chaque enfant peut l'éloigner de l'emploi (`annees_par_enfant`).
+ */
+const FICHE_DE_LA_DISPONIBILITE = "disponibilite_pour_elever_un_enfant";
+
+/**
+ * Le fonctionnaire est-il dans les cadres cette année sans travail ? `duRegime(ligne)` dit celles
+ * de son statut. Élever un enfant l'y garde en congé parental puis en disponibilité, tant d'années par
+ * enfant ; non réintégré ensuite, il est radié. L'invalide, son régime l'a radié avant (L. 4, 2° ;
+ * `radiationPourInvalidite`).
+ */
+function dansLesCadres(moteur, carriere, duRegime) {
+  const elever = carriere.lignes
+    .filter((ligne) => ligne.services_plafond_trimestres_par_enfant > 0 && duRegime(ligne));
+  const trop = new Set(elever.filter(({ annee }, rang) => rang >= carriere.nombre_enfants
+    * moteur.fichesDatees.versionAuxDates(FICHE_DE_LA_DISPONIBILITE,
+      { "periode.debut": premierJanvier(annee) }).parametres.annees_par_enfant));
+  return (ligne) => duRegime(ligne) && ligne.type_periode !== "invalidite" && !trop.has(ligne);
+}
+
+/**
  * Les périodes sans emploi que `compte(ligne)` range parmi ces services : leur `annee`, la
  * `part` que l'emploi et elles-mêmes lui laissent, leur `motif`, et leur `debut` et leurs `mois`,
- * placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant.
+ * placés après ceux que l'année travaille. Le congé parental s'arrête à sa limite par enfant, sauf
+ * `entier`, quand `compte` l'a déjà borné.
  */
-export function periodesSansEmploi(carriere, services, compte) {
+export function periodesSansEmploi(carriere, services, compte, { entier = false } = {}) {
   const borne = borneCarriere(carriere);
   const parAnnee = new Map();
   const fins = new Map();
@@ -369,7 +402,7 @@ export function periodesSansEmploi(carriere, services, compte) {
     }
     const deja = parAnnee.get(annee) ?? 0.0;
     let part = Math.min(ligne.partDeServices, Math.max(0.0, 1.0 - deja));
-    const plafond = ligne.services_plafond_trimestres_par_enfant;
+    const plafond = entier ? 0 : ligne.services_plafond_trimestres_par_enfant;
     if (plafond > 0) {
       const restant = budget.get(plafond) ?? plafond * carriere.nombre_enfants / 4;
       part = Math.min(part, restant);
@@ -421,9 +454,12 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
   const duRegime = (ligne) => regimesDuStatut(ligne.affiliation, ligne.annee)
     .some((c) => regimes.has(c));
   const special = regimes.has(cle) && !REGIMES_CODE_DES_PENSIONS.has(cle);
-  const enPoste = special ? anneesEnPoste(carriere, services, duRegime) : new Set();
-  // L'agent d'un régime spécial ne quitte ses fonctions qu'au bout du congé qui les finit.
-  let radiation = [dernier, ...periodesSansEmploi(carriere, services, (l) => enPoste.has(l))]
+  // L'agent en congé reste en fonctions, et le fonctionnaire dans les cadres : la radiation est
+  // au bout du congé qui les finit (code général de la fonction publique, L. 550-1).
+  const enPoste = anneesEnPoste(carriere, services,
+    special ? duRegime : dansLesCadres(moteur, carriere, duRegime));
+  let radiation = [dernier,
+    ...periodesSansEmploi(carriere, services, (l) => enPoste.has(l), { entier: !special })]
     .filter(({ mois }) => mois > 0).map(finDeLaTranche)
     .reduce((a, b) => (b.rang > a.rang ? b : a));
   const enFonctions = radiation.rang >= depart.rang;
@@ -892,7 +928,67 @@ function retablirEnDetail(moteur, carriere) {
 /** Les mêmes, sur la carrière dont le service national est où il doit être. */
 function retablirRangee(moteur, carriere) {
   const { carriere: retablie, retablissements } = retablirSeul(moteur, carriere);
-  return { carriere: ecarterLesAccessoires(moteur, retablie), retablissements };
+  return {
+    carriere: rangerLeChomage(moteur, ecarterLesAccessoires(moteur, retablie)), retablissements,
+  };
+}
+
+/**
+ * La carrière, chaque année de chômage que le régime de l'agent ne valide pas rangée à celui
+ * qui la valide (`validee_par`) : le régime général, si l'assuré en avait « la qualité […]
+ * antérieurement à la période », pour y avoir cotisé, si peu que ce soit, ou y être rétabli, et
+ * ne l'avait pas perdue. Sinon elle ne vaut rien nulle part. Fiche
+ * `chomage_apres_un_regime_special`.
+ */
+function rangerLeChomage(moteur, carriere) {
+  const { sans_chomage: muets, qualite_d_assure: qualite, qualite_perdue: perdue } = (
+    moteur.fichesDatees.regle(FICHE_DU_CHOMAGE, dateDEffet(carriere) ?? SANS_DATE_D_EFFET));
+  const { affiliations } = moteur;
+  const entree = (statut, annee) => affiliations.dateEntree(carriere, statut, annee);
+  // Avant la création de son régime, le statut suit la règle de sa première année.
+  const sansChomage = (ligne) => {
+    const annee = Math.max(ligne.annee, affiliations.ouverture(ligne.affiliation));
+    return !ligne.cotise && INTERRUPTIONS_DE_RUPTURE.has(ligne.type_periode)
+      && regimesDe(moteur, ligne, annee, entree(ligne.affiliation, annee))
+        .some((code) => muets.includes(code));
+  };
+  const chomees = new Set(carriere.lignes.filter(sansChomage).map(({ annee }) => annee));
+  if (chomees.size === 0) {
+    return carriere;
+  }
+  // Ce que l'assuré a cotisé, de la fin au début : l'année où un métier succède à un autre va
+  // entière au plus long, mais chacun y a cotisé ses mois.
+  const cotisees = carriere.lignes.filter(({ cotise }) => cotise).flatMap((ligne) => (
+    ligne.mois_des_statuts.length > 0 ? ligne.mois_des_statuts : [[ligne.affiliation, 1]]
+  ).map(([statut, mois]) => ({
+    rang: new DateMois(ligne.annee, mois).rang,
+    codes: statut === ligne.affiliation
+      ? regimesDe(moteur, ligne, ligne.annee, entree(statut, ligne.annee))
+      : affiliations.regimes(statut, ligne.annee, entree(statut, ligne.annee)),
+  }))).sort((a, b) => b.rang - a.rang);
+  const donneLaQualite = (code) => Object.hasOwn(qualite, code);
+  const validePar = (annee) => {
+    // La qualité s'apprécie avant la période : l'emploi qui suit son début ne la donne pas.
+    let debut = annee;
+    while (chomees.has(debut - 1)) {
+      debut -= 1;
+    }
+    const avant = cotisees.filter(({ rang }) => rang < new DateMois(debut, 1).rang);
+    const acquise = avant.find(({ codes }) => codes.some(donneLaQualite));
+    const quittee = avant.find(({ codes }) => codes.some((code) => perdue.includes(code)));
+    return acquise === undefined || quittee?.rang > acquise.rang
+      ? "" : qualite[acquise.codes.find(donneLaQualite)];
+  };
+  return carriere.avecLignes(carriere.lignes.map((ligne) => {
+    if (!sansChomage(ligne)) {
+      return ligne;
+    }
+    const validee_par = validePar(ligne.annee);
+    return new AnneeCarriere({
+      ...ligne, validee_par,
+      ...(validee_par ? {} : { trimestres_valides: 0, reputes_cotises_nature: "" }),
+    });
+  }));
 }
 
 /**
@@ -1040,6 +1136,9 @@ function retablirSeul(moteur, carriere) {
  * (`ecarterLesAccessoires`). Voir `regimes_de` dans le Python.
  */
 export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = null, plafond = null) {
+  if (ligne.validee_par) {
+    return [ligne.validee_par];
+  }
   const regimes = moteur.affiliations.regimes(
     ligne.service_compte_sous || ligne.affiliation, annee, anneeEntree, revenu, plafond,
   );
@@ -1221,13 +1320,20 @@ export function chaineDepuis(moteur, membres) {
  * traitement des six derniers mois de la carrière publique entière. Voir
  * `regimesInterpenetres`.
  *
+ * `validants` : les régimes où des trimestres sont validés, qu'on y ait cotisé
+ * ou non. Un régime aligné qui n'a validé que du chômage apporte ses trimestres
+ * à la retraite unique (L. 173-1-2, I, 2°), sans la liquider.
+ *
  * @returns {Map<string, string[]>}
  */
-export function groupesDeSuccession(moteur, codes, anneeLiquidation, derniereAnneeParRegime, carriere = null) {
+export function groupesDeSuccession(moteur, codes, anneeLiquidation, derniereAnneeParRegime,
+  carriere = null, validants = []) {
   const parTete = new Map();
   const lura = carriere !== null && luraApplicable(carriere);
   const interpenetres = carriere !== null ? regimesInterpenetres(moteur, carriere) : new Set();
-  for (const code of codes) {
+  const apports = lura
+    ? validants.filter((code) => REGIMES_ALIGNES.has(code) && !codes.includes(code)) : [];
+  for (const code of [...codes, ...apports]) {
     const regime = moteur.catalogue.obtenir(code);
     const periode = regime.aLaDate(
       premierJanvier(Math.min(anneeLiquidation, derniereAnnee(regime))));

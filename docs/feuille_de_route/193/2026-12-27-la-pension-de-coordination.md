@@ -62,4 +62,5 @@ complémentaire. Pensions en euros par an, tous régimes :
   leurs réformes ;
 - vu en passant : le fonctionnaire que son régime ne pensionne pas perd ses années de chômage d'après le
   service public, 100 trimestres au lieu de 108 à qui a eu deux ans de chômage ; la coordination, elle,
-  les garde (`anneeRetablie`).
+  les garde (`anneeRetablie`). Corrigé le même jour :
+  `2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`.

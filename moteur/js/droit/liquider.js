@@ -3696,8 +3696,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     codesAdmis.add(eteint);
   }
   const anneesDesAssurancesSociales = new Set();
-  const avpfOuvert = avpf
-    && periode.avantages_non_contributifs.includes("avpf");
+  // Ce que la CNAF verse au régime général pour le parent au foyer (L. 381-1) entre à la moyenne
+  // de toute caisse qui liquide avec lui, celle des indépendants comprise (L. 173-1-2, I, 3°).
+  const avpfOuvert = avpf && [periode, ...(membres ?? []).filter((membre) => membre !== code)
+    .map((membre) => periodeDeLiquidation(
+      moteur.catalogue.obtenir(membre), carriere.dateLiquidation))]
+    .some((lue) => lue !== null && lue.avantages_non_contributifs.includes("avpf"));
   // Les coefficients des arrêtés ne valent que pour un salaire PORTÉ AU
   // COMPTE. Un régime qui liquide sur le dernier traitement ne porte rien à
   // un compte : lui appliquer les coefficients du régime général serait une

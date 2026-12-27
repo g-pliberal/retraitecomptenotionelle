@@ -10,7 +10,8 @@ intitule: >-
   janvier 2004 ; congés de maladie, de maternité, d'accident de service et de maladie
   professionnelle du fonctionnaire en activité ; congés de formation et congé civique
   ; détachement. Le chômage n'est pas une position statutaire : il n'ouvre aucun
-  service.
+  service, et le régime général le valide à qui en a relevé avant (fiche
+  `chomage_apres_un_regime_special`).
 regimes: [cnracl, fonction_publique_etat, fonctionnaires_pacifique, fspoeie,
   pensions_civiles_1853]
 etat: conforme
@@ -20,9 +21,10 @@ effet: >-
   le prorata de TOUTE période validée : cinq ans de chômage servaient exactement
   la même pension qu'une carrière pleine. Ils en retirent désormais vingt trimestres
   de services, soit 11,9 % de pension sur une carrière de fonctionnaire d'État née
-  en 1975 et partie à soixante-quatre ans. La durée d'assurance, elle, ne bouge
-  pas : les mêmes cinq ans restent vingt trimestres assimilés pour la décote, et
-  le régime général continue de les compter dans sa propre proratisation.
+  en 1975 et partie à soixante-quatre ans. La durée d'assurance, elle, garde ces
+  vingt trimestres quand le régime général les valide, à qui y a cotisé avant ; il les
+  porte alors dans sa propre proratisation. À qui n'a connu que la fonction publique,
+  ils ne comptent nulle part, depuis le 27 décembre 2026.
 presomptions:
   agent_en_activite: >-
     les années d'emploi, qui sont toutes des années de services
@@ -92,7 +94,8 @@ code:
     l'inactivité. `compter` ne crédite qu'à ces lignes les services de chaque régime, et
     les régimes de la famille `fonction_publique` se proratisent sur eux
     (`liquider_chaque_regime`) ; la durée d'assurance, que la décote lit, garde toute la
-    période. Le service national se compte à la pension que `rangerLeServiceNational` lui
+    période, sauf le chômage que nul régime ne valide (`rangerLeChomage`).
+    Le service national se compte à la pension que `rangerLeServiceNational` lui
     trouve, même fait avant l'entrée (L. 5, 2°), et, avec les congés, dans la durée qui
     ouvre le droit (`servicesSansEmploi`) ; à la pension d'un engagé, il s'ajoute à ses
     services militaires. Les autres régimes spéciaux : fiche

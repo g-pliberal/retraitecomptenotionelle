@@ -23,8 +23,8 @@ import {
   MOIS_PAR_AN, NOMS_DE_MOIS, DateMois, enMois, formaterAge, moisTravailles,
 } from "./calendrier.js";
 import {
-  AFFILIATIONS_AGRICOLES, CONJOINTS_COLLABORATEURS, ancrageSalaireMoyen, bornesDeformation,
-  anneeDEntree, salaireMoyenAnnuel,
+  AFFILIATIONS_AGRICOLES, CONJOINTS_COLLABORATEURS, INTERRUPTIONS_DE_RUPTURE,
+  ancrageSalaireMoyen, bornesDeformation, anneeDEntree, salaireMoyenAnnuel,
 } from "./carriere.js";
 import { repartition } from "./capitalisation.js";
 import { CourbeTauxSansRisque } from "./taux.js";
@@ -5462,6 +5462,43 @@ function sansPensionDeSonRegime(contexte, { carriere, actuel }) {
 }
 
 /**
+ * Le chômage que nul régime ne compte : celui de l'agent public qui n'était pas assuré du régime
+ * général avant (action 193, fiche `chomage_apres_un_regime_special`). Un emploi que la saisie
+ * oublie le rendrait, sauf à qui avait quitté ce régime pour s'installer à son compte : une note
+ * pour chacune de ces deux raisons.
+ */
+function chomageSansRegime(contexte, { carriere }) {
+  const enChomage = (ligne) => INTERRUPTIONS_DE_RUPTURE.has(ligne.type_periode);
+  const valides = new Set(carriere.lignes
+    .filter((ligne) => enChomage(ligne) && ligne.trimestres_valides > 0)
+    .map(({ annee }) => annee));
+  if (valides.size === 0) return "";
+  const { carriere: { lignes }, regimes } = coordonner(
+    contexte.simulateur().scenarioActuel, carriere);
+  const perdues = lignes.filter((ligne) => enChomage(ligne) && ligne.trimestres_valides === 0
+    && valides.has(ligne.annee)).map(({ annee }) => annee);
+  // Comme le moteur, avant le début du chômage.
+  const enRelevait = (annee) => (perdues.includes(annee - 1) ? enRelevait(annee - 1)
+    : lignes.some((ligne, i) => ligne.cotise && ligne.annee < annee
+      && regimes[i].some((code) => code === "regime_general" || code === "msa_salaries")));
+  return [false, true].map((parti) => {
+    const annees = perdues.filter((annee) => enRelevait(annee) === parti);
+    if (annees.length === 0) return "";
+    const plusieurs = annees.length > 1;
+    return `<div class="note"><strong>Chômage ${plagesDAnnees(annees)} : aucun régime ne compte `
+      + `${plusieurs ? "ces années" : "cette année"}.</strong> Votre régime d'agent public ne `
+      + "valide pas le chômage. Le régime général ne le valide qu'à qui en relevait avant"
+      + (parti
+        ? " ; vous l'aviez quitté pour une activité indépendante, ce qui faisait perdre ce droit "
+          + "aux retraites prises avant novembre 2019."
+        : ", comme salarié ou, pour une retraite prise depuis novembre 2019, comme artisan ou "
+          + "commerçant. S'il manque à votre carrière une telle activité, même courte, ajoutez-la : "
+          + `${plusieurs ? "ces années pourraient" : "cette année pourrait"} compter.`)
+      + "</div>";
+  }).join("");
+}
+
+/**
  * Quand les régimes du système 1 ne liquident pas tous à la même date
  * (`droit/departs.js`) : ce qui commence, quand, à quel âge, et pourquoi à
  * cette date. Le droit ne connaît pas de départ « tous régimes » : chaque
@@ -7159,6 +7196,7 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${capitalisation}
   ${minimum}
   ${ouverture}${hypothesesDesIeg(contexte, saisie, comparaison)}${sansPensionDeSonRegime(contexte, comparaison)}\
+${chomageSansRegime(contexte, comparaison)}\
 ${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   ${report}
 </div>

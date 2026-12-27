@@ -221,6 +221,7 @@ export function construire(moteur, carriereSaisie, {
     ? coordonnerEtape.groupesDeSuccession(
       moteur, droits.codes, coordination.carriere.anneeLiquidation,
       droits.derniereAnneeParRegime, coordination.carriere,
+      [...durees.trimestresParRegime].filter(([, nombre]) => nombre > 0).map(([code]) => code),
     )
     : new Map();
   const servicesLus = new Set([...durees.parAnnee.services.keys()].filter(

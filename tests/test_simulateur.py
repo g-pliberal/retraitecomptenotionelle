@@ -3787,6 +3787,51 @@ def test_la_liquidation_unique_reunit_les_regimes_alignes(simulateur):
     assert len(base(1955, 62, "salarie_agricole", mois=9)) == 1
 
 
+@pytest.mark.parametrize("statut, regime", [("artisan", "rsi"), ("salarie_agricole", "msa_salaries")])
+@pytest.mark.parametrize("naissance, depart, apport", [(1957, 67, 12), (1950, 65, 0)])
+def test_la_liquidation_unique_compte_le_chomage_qu_un_autre_regime_valide(
+        simulateur, statut, regime, naissance, depart, apport):
+    """« L'ensemble des périodes d'assurance retenues pour la détermination du droit à pension dans
+    l'un de ces régimes » (L. 173-1-2, I, 2°) : trois ans de chômage que le régime général valide
+    entrent dans la retraite unique de qui n'y a jamais cotisé, sauf né avant 1953. Le modèle ne
+    réunissait que les régimes où l'assuré avait cotisé, et les perdait."""
+    def trimestres(*chomage):
+        carriere = Carriere.depuis_releve(
+            annee_naissance=naissance, sexe="H", jour_naissance=15, macro=simulateur.macro,
+            age_liquidation=depart, releve=[
+                *[{"annee": annee, "affiliation": statut, "type_periode": "emploi", "trimestres": 4,
+                   "revenu": 25000.0} for annee in range(1982, 2010)],
+                *[{"annee": annee, "affiliation": "salarie_prive_non_cadre", "revenu": 0.0,
+                   "type_periode": "chomage_indemnise", "trimestres": 4} for annee in chomage]])
+        pensions = {p.regime: p for p in simulateur.scenario_actuel.calculer(
+            carriere).pensions_par_regime if p.montant and p.type_calcul != "points"}
+        assert "regime_general" not in pensions
+        return int(re.search(r"× (\d+)/\d+", pensions[regime].detail).group(1))
+
+    assert trimestres() == 112
+    assert trimestres(2010, 2011, 2012) == 112 + apport
+
+
+@pytest.mark.parametrize("premiere_annee", [1984, 1985])
+def test_la_liquidation_unique_prend_le_salaire_de_la_mere_au_foyer(simulateur, premiere_annee):
+    """« Les salaires et revenus annuels de base de chacun des régimes » (L. 173-1-2, I, 3°) : le
+    salaire que la CNAF cotise au régime général pour la mère au foyer (L. 381-1) entre dans la
+    moyenne, artisane ensuite ou salariée. Le modèle n'en prenait que les trimestres, et ne
+    moyennait que ses onze ans d'artisane. L'année cotisée au privé, en 1984, n'y change rien."""
+    def base(metier):
+        carriere = Carriere.depuis_releve(
+            annee_naissance=1960, sexe="F", jour_naissance=15, macro=simulateur.macro,
+            age_liquidation=67, nombre_enfants=3, releve=[
+                {"annee": annee, "affiliation": metier if annee >= 2005 else "salarie_prive_non_cadre",
+                 "type_periode": "education_enfant" if 1985 <= annee < 2005 else "emploi",
+                 "trimestres": 4, "revenu": 0.0 if 1985 <= annee < 2005 else 25000.0}
+                for annee in range(premiere_annee, 2016)])
+        return sum(p.montant for p in simulateur.scenario_actuel.calculer(
+            carriere).pensions_par_regime if p.type_calcul != "points")
+
+    assert base("artisan") == pytest.approx(base("salarie_prive_non_cadre"), abs=0.01)
+
+
 def test_le_bareme_2007_de_la_surcote_majore_au_dela_de_65_ans(simulateur):
     """L'âge du barème de 2007-2008 est un paramètre des versions de la fiche.
 

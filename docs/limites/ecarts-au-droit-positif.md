@@ -723,7 +723,12 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   ouvrent, le congé parental dans la limite de trois ans par enfant — ne
   s'applique donc qu'à la famille `fonction_publique`. Partout ailleurs, une
   interruption qui valide des trimestres continue d'entrer au prorata, ce qui
-  surestime la pension d'un agent de régime spécial à carrière hachée.
+  surestime la pension d'un agent de régime spécial à carrière hachée. Son
+  chômage devrait aller au régime général, s'il en a relevé avant, comme celui
+  des agents publics et de la SEITA (fiche `chomage_apres_un_regime_special`),
+  sauf dans les régimes qui le valident, dont les IEG depuis décembre 2020.
+  Dans la fonction publique elle-même, la maladie et la maternité d'après le
+  départ, quand l'agent n'a pas repris d'emploi, comptent encore en services.
 - **Montée en charge propre aux régimes spéciaux.** La décote créée par la
   réforme de 2008 y monte en charge comme celle de la fonction publique, mais
   selon un calendrier qui lui est propre, régime par régime. Le modèle applique

@@ -51,6 +51,13 @@ sources:
     date: 2017-07-01
   - type: legifrance
     reference: >-
+      L. 173-1-2, I, 2° CSS, relu le 27 décembre 2026 : sont additionnées « l'ensemble des périodes
+      d'assurance retenues pour la détermination du droit à pension dans l'un de ces régimes »,
+      cotisées ou assimilées ; R. 173-4-4-1, 1° en tire la durée qui proratise. La circulaire
+      n° 2017/27 n'en écarte que l'assuré qui n'a que des périodes reconnues équivalentes
+    date: 2025-02-28
+  - type: legifrance
+    reference: >-
       R. 173-4-4-1, 4° CSS (décret n° 2017-735 du 3 mai 2017) : le revenu annuel
       moyen est déterminé à partir de la somme des salaires et revenus d'une même
       année
@@ -72,7 +79,11 @@ code:
     alignés que la carrière a traversés (`REGIMES_ALIGNES` : le régime général, les
     salariés agricoles et les indépendants sous leurs trois noms) sous une seule tête
     (`REGIMES_ALIGNES_TETE`), que liquide le régime de la dernière période active : un
-    salaire annuel moyen, une durée, une pension. Hors d'elle,
+    salaire annuel moyen, une durée, une pension. Un régime aligné qui n'a validé que du
+    chômage ou une maladie, sans que l'assuré y ait cotisé, entre au groupe sans le liquider
+    (`validants`) : ses trimestres comptent (L. 173-1-2, I, 2°). Le salaire que la CNAF cotise au
+    régime général pour le parent au foyer entre à la moyenne, quel que soit le régime du groupe qui
+    liquide (même article, 3° ; `salaireDeReference`, `avpfOuvert`). Hors d'elle,
     `annees_des_regimes_alignes` partage entre eux les années du salaire moyen depuis
     2004, et `trimestres_etrangers_au_salaire_moyen` les réduit selon la rédaction de la
     date d'effet ; la réversion impute un seul plafond de ressources à leurs réversions
@@ -91,6 +102,11 @@ code:
   - >-
     tests/test_simulateur.py, test_la_liquidation_unique_reunit_les_regimes_alignes, et
     son pendant de tests/js/moteur.test.js
+  - >-
+    tests/test_simulateur.py,
+    test_la_liquidation_unique_compte_le_chomage_qu_un_autre_regime_valide : l'artisan et le
+    salarié agricole que le régime général valide au chômage ; et
+    test_la_liquidation_unique_prend_le_salaire_de_la_mere_au_foyer
   - tests/test_reversion.py
   - tests/test_etranger.py
   - >-

@@ -287,6 +287,10 @@ export class AnneeCarriere {
     //: (`tranchesDeService`) : le service national de l'engagé ou d'un régime spécial dont
     //: le règlement l'y met, les périodes assimilées du mineur ? Renseigné de même.
     service_au_regime = false,
+    //: LE RÉGIME QUI VALIDE CETTE ANNÉE DE CHÔMAGE, quand celui de son statut n'en valide
+    //: aucune : le régime général, où l'agent public a cotisé avant ou se trouve rétabli ;
+    //: vide ailleurs. Renseigné de même (`coordonner.rangerLeChomage`).
+    validee_par = "",
   }) {
     Object.assign(this, {
       annee, revenu, affiliation, type_periode, quotite,
@@ -298,7 +302,7 @@ export class AnneeCarriere {
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, retabli_sous, coordonne_par, jours_de_services, micro, forfait_conjoint,
       cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
-      service_compte_sous, service_au_regime,
+      service_compte_sous, service_au_regime, validee_par,
     });
   }
 
