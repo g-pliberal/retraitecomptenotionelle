@@ -337,14 +337,15 @@ def _moyenne_de_la_grille(stock: dict, annee: int) -> float:
 #: Chaque ligne du tableau 2 de la fiche 5, sous le régime de tête où le coût
 #: range ses pensions (``RevalorisationServie.regime_de_tete``), et le sens de
 #: l'écart de la pension de la grille à la publiée : +1, la grille sert plus ;
-#: -1, moins. Le rapport, mesuré le 5 novembre 2026, est à la note de l'étape
+#: -1, moins ; 0, la même, à 3 % près. Le rapport mesuré le 5 novembre 2026 est
+#: à la note de l'étape
 #: (``docs/feuille_de_route/178/2026-11-05-etape-5-fiches-5-et-8.md``).
 TABLEAU_2_DE_LA_FICHE_5 = {
     "regime_general": (("regime_general",), +1),
     "agirc_arrco": (("agirc_arrco",), +1),
     "msa_non_salaries_base": (("msa_non_salaries",), +1),
     "msa_non_salaries_complementaire": (("msa_rco",), +1),
-    "fpe_civils": (("fonction_publique_etat",), -1),
+    "fpe_civils": (("fonction_publique_etat",), 0),
     "ircantec": (("ircantec",), +1),
     "cnracl": (("cnracl",), -1),
     "regimes_speciaux": (("sncf", "ieg"), +1),
@@ -358,26 +359,30 @@ def test_la_grille_sert_trop_a_chaque_regime_sauf_aux_fonctionnaires(stock, temo
     général, 542 à l'Agirc-Arrco, 1 647 tous régimes —, son évolution en euros
     constants depuis 2023, 2020 et 2014, et l'écart entre femmes et hommes.
 
-    ÉCART DÉCLARÉ. La grille sert à chaque régime de 21 à 66 % de plus, sauf à
-    l'État civil (−5 %) et à la CNRACL (−24 %), dont les cas types sont des
-    carrières modestes de leur régime (``test_controle_ancetre.py``) ; tous
-    régimes, 16 % de plus. Elle compte des têtes de
-    caisse à carrière complète, quand le régime moyenne aussi les petites
-    pensions de ses polypensionnés et des carrières courtes (fiches 11 et 13).
+    ÉCART DÉCLARÉ. La grille sert à chaque régime de 22 à 78 % de plus, sauf à
+    la complémentaire agricole (+1 %), à l'État civil (+1 %) et à la CNRACL
+    (−21 %), dont l'agent sédentaire est une carrière modeste
+    (``test_controle_ancetre.py``) ; tous régimes, 18 % de plus. Elle compte
+    des têtes de caisse à carrière complète, quand le régime moyenne aussi les
+    petites pensions de ses polypensionnés et des carrières courtes (fiches 11
+    et 13).
     Au régime général, sa seule femme touche la moitié de plus que ses hommes,
     parmi lesquels les fonctionnaires et les contractuels n'y ont qu'une
     petite pension, quand la DREES mesure 27 % de moins ; à l'Agirc-Arrco,
     l'écart se retrouve. L'évolution de sa pension moyenne tous régimes suit
-    celle de la DREES à 1,1 point près en dix ans, ses prix étant la moyenne
+    celle de la DREES à 0,8 point près en dix ans, ses prix étant la moyenne
     annuelle, et ceux de la DREES, le glissement de décembre. Elle n'a ni
     salarié agricole ni avocat ; ce que la ligne des professions libérales
     compte de complémentaire, la source ne le dit pas : la publiée passe la
     base de la grille et reste sous sa base et sa complémentaire.
 
-    Les chiffres de l'écart sont ceux du 5 novembre 2026. Les valeurs
-    attendues sont les cellules du classeur : le test asserte le sens de
-    chaque écart, et que l'évolution de la grille, de même sens que la
-    publiée, s'en écarte de moins que celle-ci."""
+    Les chiffres de l'écart sont ceux du 27 décembre 2026. La pension de
+    l'État civil était de 5 % trop basse tant que son traitement, avant 2019,
+    se tenait à la valeur de 2019 ; suivi chaque année depuis 2000 (action
+    197), il rend la publiée. Les valeurs attendues sont les cellules du
+    classeur : le test asserte la pension de l'État civil à 3 % près, le sens
+    de chaque autre écart, et que l'évolution de la grille, de même sens que
+    la publiée, s'en écarte de moins que celle-ci."""
     publie = temoin["valeurs"]["05_tableau_2"]
     civils = _servie_par_regime(
         stock, 2024, lambda cas: cas.caisses == ("fonction_publique_etat_civile",))
@@ -389,7 +394,11 @@ def test_la_grille_sert_trop_a_chaque_regime_sauf_aux_fonctionnaires(stock, temo
             pension = servie[regimes[0]]
         else:
             pension = _servie_par_regime(stock, 2024, regimes=regimes)["reunis"]
-        assert sens * (pension - publie[ligne]["pension"]["valeur"]) > 0, (ligne, pension)
+        publiee = publie[ligne]["pension"]["valeur"]
+        if sens == 0:
+            assert pension == pytest.approx(publiee, rel=0.03), ligne
+        else:
+            assert sens * (pension - publiee) > 0, (ligne, pension)
     moyenne = {annee: _moyenne_de_la_grille(stock, annee) for annee in (2014, 2020, 2023, 2024)}
     assert moyenne[2024] > publie["ensemble"]["pension"]["valeur"]
     for depuis in (2023, 2020, 2014):
@@ -415,7 +424,7 @@ def test_le_tableau_4_de_la_fiche_5_est_le_tableau_3_2_du_cor(temoin):
     celles du tableau 3.2 du rapport du COR de juin 2026, que
     ``tests/test_controle_ancetre.py`` confronte à la grille depuis le 16
     octobre 2026 : l'ensemble à moins d'un dixième des carrières complètes, et
-    chaque régime qu'un seul cas type représente de 10 à 45 % dessous. Rien de
+    chaque régime qu'un seul cas type représente de 9 à 35 % dessous. Rien de
     neuf à confronter : le panorama en est la source, et les deux se
     recoupent."""
     cor = json.loads((RACINE / "tests" / "temoins" / "cor_pension_regime_principal_2026.json")
@@ -629,19 +638,23 @@ def test_la_grille_met_au_minimum_ses_hommes_nes_en_1953_et_aucune_femme(
     général, 22 % à la CNRACL, 27 % à la MSA non-salariés, 6 % à l'État civil,
     10 % chez les militaires.
 
-    ÉCART DÉCLARÉ. La grille en met 29 % au minimum, tous dans le régime de
-    leur seule caisse : aucune femme, sa seule femme, à carrière interrompue,
-    n'y touchant pas ; un tiers de ses hommes, trois fois la part publiée. Au
-    régime général, la part est la bonne à deux points près ; à la CNRACL, les
-    trois quarts, la variante sédentaire de son fonctionnaire actif ayant le
-    minimum garanti ; à la MSA non-salariés, tous ; à l'État et dans les
-    régimes spéciaux, aucun. Chiffres du 5 novembre 2026 ; les valeurs
-    attendues sont les cellules du classeur, et le test asserte le sens de
-    l'écart, et que la part du régime général est entre celles que la DREES
-    y mesure aux hommes et aux femmes."""
+    ÉCART DÉCLARÉ. La grille en met 20 % au minimum, à un point de la part
+    publiée, mais non les mêmes, et tous dans le régime de leur seule caisse :
+    aucune femme, sa seule femme, à carrière interrompue, n'y touchant pas ;
+    22 % de ses hommes, deux fois la part publiée. Au
+    régime général, la part est la bonne à deux points près ; à la MSA
+    non-salariés, tous ; à la CNRACL, à l'État et dans les régimes spéciaux,
+    aucun. Chiffres du 27 décembre 2026 : l'agent sédentaire de la CNRACL né
+    en 1955, parti en 2018, avait le minimum garanti tant que le traitement de
+    2018 se tenait à celui de 2019, et la grille en mettait 29 % au minimum ;
+    sur le traitement de son année (action 197), sa pension le passe. Les
+    valeurs attendues sont les cellules du classeur, et le test asserte la
+    part de l'ensemble à trois points près, le sens de chaque écart, et que la
+    part du régime général est entre celles que la DREES y mesure aux hommes
+    et aux femmes."""
     publie = temoin["valeurs"]["08_tableau_1"]["toutes_carrieres"]
-    assert _part_au_minimum(nes_en_1953, au_minimum) > publie["ensemble"][
-        "regime_principal"]["valeur"]
+    assert _part_au_minimum(nes_en_1953, au_minimum) == pytest.approx(
+        publie["ensemble"]["regime_principal"]["valeur"], abs=3.0)
     sexe = {cas.code: cas.sexe for cas in GRILLE_DU_COUT}
     femmes = [c for c in nes_en_1953 if sexe[c.code] == "F"]
     hommes = [c for c in nes_en_1953 if sexe[c.code] == "H"]
@@ -655,9 +668,8 @@ def test_la_grille_met_au_minimum_ses_hommes_nes_en_1953_et_aucune_femme(
                             "fpe_militaires", "regimes_speciaux")}
     general = par_regime["regime_general"]
     assert general["hommes"]["valeur"] < parts["regime_general"] < general["femmes"]["valeur"]
-    assert parts["cnracl"] > par_regime["cnracl"]["ensemble"]["valeur"]
-    assert parts["msa_non_salaries"] == 100.0
-    for regime in ("fpe_civils", "fpe_militaires", "regimes_speciaux"):
+    assert parts["msa_non_salaries"] == pytest.approx(100.0)
+    for regime in ("cnracl", "fpe_civils", "fpe_militaires", "regimes_speciaux"):
         assert parts[regime] == 0.0 < par_regime[regime]["ensemble"]["valeur"], regime
 
 
@@ -668,12 +680,14 @@ def test_les_beneficiaires_du_minimum_de_la_grille_touchent_trop(nes_en_1953, au
     les premiers ont liquidé à 62,6 ans en moyenne, et 36 % sont partis pour
     inaptitude ou invalidité.
 
-    ÉCART DÉCLARÉ. Ceux de la grille touchent 1 044 euros, deux cinquièmes de
-    plus, les autres 2 137, un sixième de plus ; ils ont liquidé à 61,3 ans,
-    leurs cas types partant au premier âge du taux plein, et 15 % seulement
+    ÉCART DÉCLARÉ. Ceux de la grille touchent 859 euros, un septième de
+    plus, les autres 2 053, un huitième de plus ; ils ont liquidé à 60,4 ans,
+    leurs cas types partant au premier âge du taux plein, et 23 % seulement
     pour inaptitude — l'inapte au Smic, la grille n'ayant pas d'invalide au
-    minimum. Chiffres du 5 novembre 2026 ; les valeurs attendues sont les
-    cellules du classeur, et le test asserte le sens de l'écart."""
+    minimum. Chiffres du 27 décembre 2026 : l'agent de la CNRACL, à 1 420
+    euros, n'en est plus (test précédent) ; avant, 1 044 euros, 2 137, 61,3 ans
+    et 15 %. Les valeurs attendues sont les cellules du classeur, et le test
+    asserte le sens de l'écart."""
     publie = temoin["valeurs"]
     beneficiaires = [c for c in nes_en_1953 if au_minimum(c.code, c.generation)]
     autres = [c for c in nes_en_1953 if not au_minimum(c.code, c.generation)]
@@ -918,17 +932,17 @@ def test_la_grille_fait_partir_ses_nes_en_1953_a_trop_peu_d_ages_et_trop_tard(gr
     ans, 45 % des femmes ; à 66 ans ou plus, 14 % des femmes (13 + 1) et 8 %
     des hommes (7 + 1).
 
-    ÉCART DÉCLARÉ, mesuré le 5 novembre 2026. Les cas types de la grille nés
+    ÉCART DÉCLARÉ, mesuré le 27 décembre 2026. Les cas types de la grille nés
     en 1953, pesés de leurs têtes de 2024, ne laissent à leurs femmes qu'un
     cas type, la carrière interrompue, qui part à 61 ans : 100 % à 61 ans,
     moyenne de 61,0, 0,6 an de moins que la publiée. Leurs hommes partent à
-    61,93 ans, 1,13 an de plus que les 60,8 publiés, et l'ensemble à 61,83
-    ans, 0,53 an de plus que les 61,3 : la grille fait partir ses carrières
-    plus tard parce qu'elle ne les fait presque pas partir avant 60 ans, 5,5
-    % des hommes (le militaire 1,66 %, l'agent de la SNCF 1,40 %, celui des
-    IEG 1,46 % et le fonctionnaire super-actif 1,02 % : 5,54 %) quand l'EIR
+    61,97 ans, 1,17 an de plus que les 60,8 publiés, et l'ensemble à 61,86
+    ans, 0,56 an de plus que les 61,3 : la grille fait partir ses carrières
+    plus tard parce qu'elle ne les fait presque pas partir avant 60 ans, 5,2
+    % des hommes (le militaire 1,53 %, l'agent de la SNCF 1,35 %, celui des
+    IEG 1,41 % et le fonctionnaire super-actif 0,95 % : 5,23 %) quand l'EIR
     en compte 22 %, et presque pas après 65 ans : le seul libéral, à 66 ans,
-    2,48 % des hommes, quand l'EIR en compte 8 %. Les bornes sont celles de la mesure, à quelques
+    2,54 % des hommes, quand l'EIR en compte 8 %. Les bornes sont celles de la mesure, à quelques
     centièmes d'an près : les valeurs publiées sont arrondies à 0,1 an et
     à l'entier de point, la grille compte des âges entiers."""
     cas_types = {cas.code: cas for cas in GRILLE_DU_COUT}
@@ -944,7 +958,7 @@ def test_la_grille_fait_partir_ses_nes_en_1953_a_trop_peu_d_ages_et_trop_tard(gr
         return sum(publie[colonne][ligne]["valeur"] for ligne in lignes)
 
     assert len({c.code for c in femmes}) == 1
-    assert _part(femmes, lambda c: age(c) == 61) == 100.0
+    assert _part(femmes, lambda c: age(c) == 61) == pytest.approx(100.0)
     assert _moyenne_des_tetes(femmes, age) < publie["femmes_en_france"]["age_moyen"]["valeur"]
     assert publie["femmes_en_france"]["61_ans"]["valeur"] < 50
     ecart_hommes = _moyenne_des_tetes(hommes, age) - publie["hommes_en_france"]["age_moyen"]["valeur"]
@@ -1976,13 +1990,14 @@ def test_les_nouveaux_allocataires_du_minimum_vieillesse_sont_un_flux_que_le_dep
 
     CE QUE LE DÉPÔT NE CALCULE PAS. La garantie de la page est un stock : aucun
     de ses champs ne compte des entrants ; il n'y a donc rien à confronter aux
-    70 660, et rien n'est corrigé. Son stock de bénéficiaires recule de 8 636 861
-    (2023) à 8 569 731 (2024), −0,8 % — remesuré le 9 novembre 2026, la garantie
-    devenue dégressive et servie d'office ; différentielle et réclamée une fois
-    sur deux, de 2 833 509 à 2 800 133, −1,2 % —, quand
-    celui de l'ASV et de l'Aspa avance de
-    +4,3 % : le facteur des pensions du système 4 passe de 0,7173 à 0,7365 en un
-    an, plus vite que les 1,9 % d'effectif (14,13 à 14,39 millions), quand le
+    70 660, et rien n'est corrigé. Son stock de bénéficiaires recule de 8 824 927
+    (2023) à 8 785 796 (2024), −0,4 % — remesuré le 27 décembre 2026, les poids
+    des cas types réglés chaque année (action 197) ; de 8 636 861 à 8 569 731,
+    −0,8 %, le 9 novembre, la garantie devenue dégressive et servie d'office ;
+    différentielle et réclamée une fois sur deux, de 2 833 509 à 2 800 133,
+    −1,2 % —, quand celui de l'ASV et de l'Aspa avance de
+    +4,3 % : le facteur des pensions du système 4 passe de 0,7021 à 0,7190 en un
+    an, plus vite que les 1,9 % d'effectif (14,14 à 14,41 millions), quand le
     minimum vieillesse a eu trois revalorisations exceptionnelles de 2018 à
     2020 (texte de la fiche). Ce n'est pas un écart du modèle : la garantie n'est
     pas l'Aspa."""
@@ -2048,7 +2063,7 @@ def test_les_nouveaux_allocataires_du_minimum_vieillesse_sont_un_flux_que_le_dep
     assert not [nom for nom in champs
                 if any(mot in nom for mot in ("entrant", "nouveau", "flux", "sortant"))]
     variation = ligne_2024.garantie.beneficiaires / ligne_2023.garantie.beneficiaires - 1
-    assert -0.011 < variation < -0.005 and evolution > 0.04
+    assert -0.0075 < variation < -0.0015 and evolution > 0.04
 
 
 # --- Fiche 28 : le recours au minimum vieillesse -----------------------------

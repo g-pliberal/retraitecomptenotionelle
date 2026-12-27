@@ -204,12 +204,15 @@ fiches:
       le 5 novembre 2026, à l'étape 5 (ci-dessous).
     etape: 4
     confrontation: >-
-      La grille sert à chaque régime de 21 à 66 % de plus que le tableau 2
-      (938 euros au régime général pour 777, 853 à l'Agirc-Arrco pour
-      542), sauf à l'État civil (−5 %) et à la CNRACL (−24 %) : elle
+      La grille sert à chaque régime de 22 à 78 % de plus que le tableau 2
+      (951 euros au régime général pour 777, 846 à l'Agirc-Arrco pour
+      542), sauf à la complémentaire agricole et à l'État civil (+1 %), et
+      à la CNRACL (−21 %) : elle
       compte des têtes de caisse à carrière complète, sans les petites
-      pensions des polypensionnés ; tous régimes, 16 % de plus, et son
-      évolution suit celle de la DREES à 1,1 point près en dix ans. Au
+      pensions des polypensionnés ; tous régimes, 18 % de plus, et son
+      évolution suit celle de la DREES à 0,8 point près en dix ans
+      (remesuré le 27 décembre 2026, action 197 ; l'État civil était à
+      −5 % le 5 novembre). Au
       régime général, sa seule femme y touche plus que ses hommes. Le
       tableau 4 est, valeur pour valeur, le tableau 3.2 du COR que
       `test_controle_ancetre.py` confronte déjà. Écarts déclarés.
@@ -280,9 +283,10 @@ fiches:
       La grille porte au minimum 24 % de ses nouveaux retraités de 2024 du
       régime général, pour 17,4 % ; aucun fonctionnaire, quand la CNRACL
       en compte 23,5 % ; tous ses exploitants, pour 18,4 %. Des nés en
-      1953, 29 % au minimum de leur régime principal pour 21 %, aucune
-      femme pour 30 %, un tiers des hommes pour 11 % ; ses bénéficiaires
-      touchent 1 044 euros pour 750. Le coût ne leur sert pas la
+      1953, 20 % au minimum de leur régime principal pour 21 %, aucune
+      femme pour 30 %, 22 % des hommes pour 11 % ; ses bénéficiaires
+      touchent 859 euros pour 750 (remesuré le 27 décembre 2026, action
+      197). Le coût ne leur sert pas la
       majoration exceptionnelle de 2023, que l'échéancier d'une carrière
       sert. Écarts déclarés : la grille n'est pas une population.
     confronte_par:
@@ -557,9 +561,9 @@ fiches:
       professions libérales du complément est celle de la SNCF.
     etape: 7
     confrontation: >-
-      Les cas types de la grille nés en 1953 partent à 61,83 ans en moyenne,
-      pour 61,3 au tableau 1 (EIR 2020) : leurs hommes à 61,93, pour 60,8 ;
-      leurs femmes, un seul cas type, à 61,0, pour 61,6. 5,5 % des hommes de
+      Les cas types de la grille nés en 1953 partent à 61,86 ans en moyenne,
+      pour 61,3 au tableau 1 (EIR 2020) : leurs hommes à 61,97, pour 60,8 ;
+      leurs femmes, un seul cas type, à 61,0, pour 61,6. 5,2 % des hommes de
       la grille partent avant 60 ans, pour 22 %, et personne à 67 ans ou plus,
       pour 1 %. Au tableau 2, le fonctionnaire de la grille part à l'âge des
       agents sédentaires : 62,29 ans à la CNRACL, pour 59,8, et 62,57 une fois

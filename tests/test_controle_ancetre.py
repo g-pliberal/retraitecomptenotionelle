@@ -139,7 +139,7 @@ def test_la_grille_retrouve_la_pension_des_carrieres_completes(confrontation):
 def test_chaque_regime_principal_s_ecarte_dans_le_sens_decrit(confrontation):
     """Le régime général, quatre carrières du privé et l'artisan, à moins d'un
     dixième de ses carrières complètes ; chaque régime qu'un seul cas type
-    représente au-dessous des siennes, de 10 à 45 % : le cas type est une
+    représente au-dessous des siennes, de 9 à 35 % : le cas type est une
     carrière modeste de son régime (la catégorie B, l'aide-soignant, le
     militaire du rang), que la page, calée sur la dépense de chaque groupe du
     COR, compense par des têtes. Un écart qui change de sens dit qu'une règle
@@ -149,4 +149,4 @@ def test_chaque_regime_principal_s_ecarte_dans_le_sens_decrit(confrontation):
     for ligne, ecart in confrontation.items():
         if ligne in (ENSEMBLE, "regime_general"):
             continue
-        assert 0.55 < ecart.rapport < 0.90, (ligne, ecart)
+        assert 0.62 < ecart.rapport < 0.94, (ligne, ecart)
