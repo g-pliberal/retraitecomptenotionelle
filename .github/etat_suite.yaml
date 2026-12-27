@@ -1,21 +1,31 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 038487f606ea8155bfa3002f2250f5d6ef35ac15
-date: 2026-12-27T20:57:44Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52168051070
-presomptions: vert
+etat: rouge
+sources: fe69bdb43cc68c17c37157094a881d37c8ded6b6
+date: 2026-12-27T21:41:12Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52172820124
+echecs:
+  - "FAILED tests/test_oracle_enfants.py::test_la_majoration_de_pension_croit_de_cinq_points_par_enfant - AssertionError: cnracl_mere_cinq_enfants_2018"
+  - "FAILED tests/test_carte.py::test_la_carte_tient - assert ['majoration_...cun trouvé »'] == []"
+  - "FAILED tests/test_carte.py::test_chaque_regle_du_scenario_1_est_lue_et_datee - AssertionError: ('majoration_enfants_debut', ['CNIEG, circulaire n° 2024/02, § 4 : « Monsieur X décède alors que ses enfants sont âgés...uvième anniversaire, la veuve de Monsieur X pourra prétendre à un droit à majoration pour enfants à hauteur de 10% »'])"
+  - "FAILED tests/test_carte.py::test_le_code_de_chaque_fiche_tient - assert [\"majoration_..., 'existe'])\"] == []"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_carte.py::test_la_carte_tient - assert ['majoration_...cun trouvé »'] == []"
+  - "FAILED tests/test_carte.py::test_chaque_regle_du_scenario_1_est_lue_et_datee - AssertionError: ('majoration_enfants_debut', ['CNIEG, circulaire n° 2024/02, § 4 : « Monsieur X décède alors que ses enfants sont âgés...uvième anniversaire, la veuve de Monsieur X pourra prétendre à un droit à majoration pour enfants à hauteur de 10% »'])"
+  - "FAILED tests/test_carte.py::test_le_code_de_chaque_fiche_tient - assert [\"majoration_..., 'existe'])\"] == []"
+  - "FAILED tests/test_debut_majoration_enfants.py::test_les_naissances_presumees_donnent_les_seize_ans - AssertionError: assert 0.1 == 0.0"
 durees:
-  fabrique: 638
-  suite: 452
-  tranche_1: 451
-  tranche_2: 390
-  tranche_3: 198
-  tranche_4: 389
-  tranche_5: 452
-  tranche_6: 420
-  tranche_7: 276
-  tranche_8: 345
-  garde: 458
+  fabrique: 777
+  suite: 545
+  tranche_1: 368
+  tranche_2: 451
+  tranche_3: 205
+  tranche_4: 391
+  tranche_5: 284
+  tranche_6: 432
+  tranche_7: 282
+  tranche_8: 545
+  garde: 377
 bouge:
   temoins: 0 sur 1063
