@@ -337,16 +337,51 @@ entree_fonction_publique:
 entree_cnracl:
   - {generation: 1963, annees: 6}
 
-# L'entrée tardive de l'agent SÉDENTAIRE de la CNRACL (action 138, étape 3),
-# de la même façon. Les sédentaires et les carrières longues de la caisse,
-# que le cas type porte ensemble, partent en 2025 avec 99,2 trimestres de
-# services en moyenne (89,9 et 116,3 ; jaune pensions annexé au PLF 2027,
-# tableau B-5), quand l'actif en a 127,6 : ce sont des polypensionnés, venus
-# tard à la fonction publique. Le cas type, entré dans la vie active à
-# 22 ans et parti au taux plein à 64 ans en 2025, en a 24,8 ans en passant
-# dix-sept ans sous contrat. Rien ne dit comment ce délai varie : il est tenu.
+# L'entrée tardive des deux agents SÉDENTAIRES de la CNRACL, carrières longues
+# comprises (action 138, étape 3 ; récrite par l'action 197) : celui que le
+# minimum garanti porte, et celui qui s'en passe (castypes.py). Elle se lit sur
+# le TAUX DE LIQUIDATION hors décote et surcote, et non sur les services que le
+# jaune imprime aux tableaux B-3bis et B-5, qu'il contredit lui-même :
+#
+# - ces tableaux donnent 101,9, 120,2 et 71,9 trimestres de services aux départs
+#   pour ancienneté, pour motifs familiaux et pour invalidité, 97,9 en moyenne,
+#   quand le B-1 en donne 109,5 à leur ensemble ;
+# - au B-5, la moyenne des carrières longues, 116,3, dépasse celle de chacun des
+#   deux versants, 111,3 et 105,3 ;
+# - le taux, lui, vaut 75 % × (services et bonifications / durée requise) : 51,3 %
+#   pour l'ancienneté, soit 115 trimestres, quand ces tableaux en donnent 105,5.
+#   Le rapport annuel de la DGAFP de 2026 (figure « F2 » des données
+#   complémentaires du flux) en donne 116,0 à la territoriale et 120,7 à
+#   l'hospitalière, et la Caisse des dépôts 117,2 pour la vieillesse
+#   (« Les brèves » n° 40).
+#
+# Jusqu'au 27 décembre 2026, un seul agent sédentaire portait les services du
+# B-5, dix-sept ans de délai à toutes les générations : un dixième de trop peu.
+#
+# LE NIVEAU. En 2025, les sédentaires et les carrières longues ont un taux de
+# 49,2 % (B-5, 46,2 et 54,6 %, pesés de leurs départs). Les pensions portées au
+# minimum garanti ont 38,9 % (tableau 85), les autres donc 53,0 % : 87 et 119
+# trimestres, que laissent 20,2 et 12,3 ans de délai à qui part à 64 ans.
+# LA PENTE. Le taux de tout le flux de la caisse, publié chaque année : 56,7 % en
+# 2000, 56,6 en 2010, 55,3 en 2016, 53,5 en 2020, 50,5 en 2025 (DGAFP, séries
+# longues, figure 5.3-2 ; jaune, B-14). Les deux délais varient ensemble pour
+# que les départs de la grille, l'actif compris, le suivent à un point près
+# (tests/test_pension_cnracl.py). La baisse depuis 2011 est celle des carrières
+# courtes : deux ans de services suffisent à une pension, contre quinze avant.
+# Après la génération 1961, partie en 2025, rien ne le dit : il est tenu.
 entree_cnracl_sedentaire:
-  - {generation: 1961, annees: 17}
+  - {generation: 1948, annees: 8}
+  - {generation: 1950, annees: 8.8}
+  - {generation: 1953, annees: 8.8}
+  - {generation: 1957, annees: 10.5}
+  - {generation: 1961, annees: 12.3}
+
+entree_cnracl_au_minimum:
+  - {generation: 1948, annees: 15.7}
+  - {generation: 1950, annees: 16.7}
+  - {generation: 1953, annees: 16.7}
+  - {generation: 1957, annees: 18.4}
+  - {generation: 1961, annees: 20.2}
 
 traitement_indiciaire:
   annee_base: 2025

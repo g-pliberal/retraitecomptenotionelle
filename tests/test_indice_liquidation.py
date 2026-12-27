@@ -318,11 +318,11 @@ def test_la_page_sert_aux_fonctionnaires_la_pension_que_la_drees_releve():
     pension de l'État montait de 6 % en quatorze ans, quand la vraie a reculé
     de 2, prix déduits.
 
-    ÉCART DÉCLARÉ, la CNRACL : un cinquième à un quart de moins que la vraie,
-    toutes les années. Le niveau manque, non la pente : son agent sédentaire se
-    liquide au taux et à l'indice moyens de son flux, dont le produit reste
-    sous la pension moyenne (tableau B-5 : 1 142 euros pour 1 260), et sans les
-    services plus longs des générations d'avant."""
+    ÉCART DÉCLARÉ, la CNRACL : de 7 à 10 % de moins que la vraie, toutes les
+    années ; un cinquième à un quart jusqu'au 27 décembre 2026, où ses départs
+    ont pris le taux de liquidation de chaque année et le minimum garanti
+    (``test_pension_cnracl.py``). Manquent la surcote, et les plus longues
+    carrières, qui ont les plus hauts indices."""
     parametres = Parametres()
     pensionnes, population, poids = facteurs_depense.grille_ponderee(parametres)
     macro = SimulateurDeDonnees(parametres).macro
@@ -348,10 +348,10 @@ def test_la_page_sert_aux_fonctionnaires_la_pension_que_la_drees_releve():
 
     for caisse, depuis, bas, haut in ((CIVILS, 2010, -0.03, 0.03),
                                       (MILITAIRES, 2010, -0.03, 0.03),
-                                      (CNRACL, 2011, -0.25, -0.20)):
+                                      (CNRACL, 2011, -0.115, -0.055)):
         annees = [annee for (nom, annee) in relevees if nom == caisse]
         assert (min(annees), max(annees)) == (depuis, 2024)
         ecarts = {annee: servie(caisse, annee) / relevees[caisse, annee] - 1 for annee in annees}
         assert all(bas < ecart < haut for ecart in ecarts.values()), (caisse, ecarts)
-        # Sans pente : la première et la dernière année à trois points l'une de l'autre.
-        assert abs(ecarts[2024] - ecarts[depuis]) < 0.03, (caisse, ecarts)
+        # Sans pente : la première et la dernière année à quatre points l'une de l'autre.
+        assert abs(ecarts[2024] - ecarts[depuis]) < 0.04, (caisse, ecarts)

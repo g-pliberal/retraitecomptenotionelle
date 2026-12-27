@@ -380,6 +380,35 @@ DEPARTS_CNRACL_2025 = {"active": 10_597, "sedentaire": 27_477, "carriere_longue"
 PART_ACTIVE_CNRACL = (DEPARTS_CNRACL_2025["active"]
                       / somme_ordonnee(DEPARTS_CNRACL_2025.values()))
 
+#: Ce que le minimum garanti fait des départs sédentaires de la CNRACL,
+#: carrières longues comprises, en 2025 (jaune pensions annexé au PLF 2027).
+#: Un sur quatre y est porté : 26,5 % des sédentaires, 28,4 % des carrières
+#: longues (tableau B-5). Ceux que la caisse y porte ont l'indice 413 (tableau
+#: 83 : 415 à la territoriale, 407 à l'hospitalière, pesés des départs du
+#: tableau 80) ; les autres ont celui qui rend aux sédentaires leur moyenne
+#: (B-5 : 489,5 et 485,6). Un seul agent moyen n'avait jamais le minimum, que
+#: son indice passait, et sa pension manquait d'autant (action 197).
+PARTS_AU_MINIMUM_CNRACL_2025 = {"sedentaire": 0.265, "carriere_longue": 0.284}
+INDICES_CNRACL_2025 = {"sedentaire": 489.5, "carriere_longue": 485.6}
+#: ``versant: (départs au minimum garanti, leur indice)``.
+AU_MINIMUM_CNRACL_2025 = {"fpt": (16_390, 415), "fph": (6_911, 407)}
+
+
+def _moyenne_des_sedentaires(valeurs: Mapping[str, float]) -> float:
+    """La moyenne des sédentaires et des carrières longues de la CNRACL,
+    pesée de leurs départs de 2025."""
+    return (somme_ordonnee(DEPARTS_CNRACL_2025[champ] * v for champ, v in valeurs.items())
+            / somme_ordonnee(DEPARTS_CNRACL_2025[champ] for champ in valeurs))
+
+
+PART_AU_MINIMUM_CNRACL = _moyenne_des_sedentaires(PARTS_AU_MINIMUM_CNRACL_2025)
+INDICE_AU_MINIMUM_CNRACL = (
+    somme_ordonnee(n * indice for n, indice in AU_MINIMUM_CNRACL_2025.values())
+    / somme_ordonnee(n for n, _ in AU_MINIMUM_CNRACL_2025.values()))
+INDICE_HORS_MINIMUM_CNRACL = (
+    (_moyenne_des_sedentaires(INDICES_CNRACL_2025)
+     - PART_AU_MINIMUM_CNRACL * INDICE_AU_MINIMUM_CNRACL) / (1.0 - PART_AU_MINIMUM_CNRACL))
+
 #: Les départs pour ancienneté des civils de l'État en 2025, au même jaune
 #: (tableau B-4, La Poste et Orange compris, comme la caisse que la DREES
 #: compte) : sédentaires hors carrières longues, actifs ouverts à cinquante-sept
@@ -622,16 +651,18 @@ def _cas(code: str) -> CasType:
     return next(cas for cas in CAS_TYPES if cas.code == code)
 
 
-#: L'agent SÉDENTAIRE de la CNRACL, que la page Coût pèse avec l'actif et que
-#: la page Cas types ne montre pas : la même carrière de catégorie C, hors de
-#: l'emploi classé. Il part au taux plein des sédentaires — les sédentaires de
-#: la CNRACL sont mis en paiement à 64,0 ans en 2025, trois ans après les
-#: actifs (tableau B-5) —, à l'indice 489,5 contre 508, d'où son niveau, et
-#: avec un quart de services en moins : il entre tard à la caisse
-#: (``entree_cnracl_sedentaire``). Les
-#: deux portent la caisse dans la proportion de leurs départs
-#: (:data:`PART_ACTIVE_CNRACL`). Son code dit de quel cas type il est la
-#: variante : les poids que la page affiche l'y rapportent
+#: Les deux agents SÉDENTAIRES de la CNRACL, que la page Coût pèse avec
+#: l'actif et que la page Cas types ne montre pas : la même carrière de
+#: catégorie C, hors de l'emploi classé. Ils partent au taux plein des
+#: sédentaires — ceux de la CNRACL sont mis en paiement à 64,0 ans en 2025,
+#: trois ans après les actifs (tableau B-5). L'un est de ceux que le minimum
+#: garanti porte, à petit indice et entré très tard à la caisse
+#: (:data:`AGENT_AU_MINIMUM_CNRACL`) ; celui-ci, des autres, à l'indice 516
+#: contre 508 à l'actif, d'où son niveau, et entré tard aussi
+#: (``entree_cnracl_sedentaire``). Les trois portent la caisse dans la
+#: proportion de leurs départs (:data:`PART_ACTIVE_CNRACL`,
+#: :data:`PART_AU_MINIMUM_CNRACL`). Le code de chacun dit de quel cas type il
+#: est la variante : les poids que la page affiche l'y rapportent
 #: (:func:`cas_type_affiche`).
 AGENT_SEDENTAIRE_CNRACL = replace(
     _cas("fonctionnaire_actif"),
@@ -639,13 +670,29 @@ AGENT_SEDENTAIRE_CNRACL = replace(
     libelle="Agent sédentaire de la fonction publique territoriale ou hospitalière",
     affiliation="fonctionnaire_territorial_hospitalier",
     age_liquidation=64,
-    niveau_salaire=round(0.9 * 489.5 / 508, 2),
-    parts_caisses=(("cnracl", 1.0 - PART_ACTIVE_CNRACL),),
+    niveau_salaire=round(0.9 * INDICE_HORS_MINIMUM_CNRACL / 508, 2),
+    parts_caisses=(("cnracl", (1.0 - PART_ACTIVE_CNRACL) * (1.0 - PART_AU_MINIMUM_CNRACL)),),
     serie_entree="entree_cnracl_sedentaire",
     commentaire=(
         "Agent technique, adjoint administratif territorial ou hospitalier, "
-        "hors catégorie active : quatre départs sur cinq de la CNRACL. La "
+        "hors catégorie active : trois départs sur cinq de la CNRACL. La "
         "pension ne s'ouvre qu'à l'âge légal, et il part au taux plein."
+    ),
+)
+
+#: Celui que le minimum garanti porte : un départ sédentaire sur quatre, à
+#: l'indice 413, au taux de 39 % avant le minimum (tableaux 83 et 85).
+AGENT_AU_MINIMUM_CNRACL = replace(
+    AGENT_SEDENTAIRE_CNRACL,
+    code="fonctionnaire_actif~au_minimum",
+    libelle="Agent territorial ou hospitalier au minimum garanti",
+    niveau_salaire=round(0.9 * INDICE_AU_MINIMUM_CNRACL / 508, 2),
+    parts_caisses=(("cnracl", (1.0 - PART_ACTIVE_CNRACL) * PART_AU_MINIMUM_CNRACL),),
+    serie_entree="entree_cnracl_au_minimum",
+    commentaire=(
+        "Agent d'entretien, agent des écoles : titularisé tard, à petit "
+        "indice, il a une vingtaine d'années de services, et le minimum "
+        "garanti relève sa pension."
     ),
 )
 
@@ -770,8 +817,8 @@ EX_INVALIDE_CNAV = replace(
 #: La grille de la page Coût : les cas types de la page Cas types, et les
 #: variantes qui partagent leur caisse avec eux.
 GRILLE_DU_COUT: tuple[CasType, ...] = CAS_TYPES + (
-    AGENT_SEDENTAIRE_CNRACL, FONCTIONNAIRE_ACTIF_ETAT, FONCTIONNAIRE_SUPER_ACTIF_ETAT,
-    INAPTE_CNAV, EX_INVALIDE_CNAV)
+    AGENT_SEDENTAIRE_CNRACL, AGENT_AU_MINIMUM_CNRACL, FONCTIONNAIRE_ACTIF_ETAT,
+    FONCTIONNAIRE_SUPER_ACTIF_ETAT, INAPTE_CNAV, EX_INVALIDE_CNAV)
 
 #: La carrière HEURTÉE de la maquette Osiris de la DSS (étude d'impact du
 #: projet de loi instituant un système universel de retraite, 2020, p. 202) :

@@ -326,6 +326,27 @@ def _servie_par_regime(stock: dict, annee: int, garder=lambda cas: True,
             for regime in masses if tetes[regime] > 0}
 
 
+def test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee(stock):
+    """La pension que la DREES relève à la CNRACL chaque année, de 2011 à 2024
+    (``regimes/pensions_moyennes.csv``), majoration pour enfants exclue.
+
+    ÉCART DÉCLARÉ. La grille la sert de 7 à 10 % trop basse, chaque année ; elle
+    l'était de 21 à 24 % jusqu'au 27 décembre 2026, quand un seul agent
+    sédentaire portait les quatre cinquièmes de la caisse, un dixième de
+    services en moins et jamais le minimum garanti (action 197). Reste ce que
+    trois agents ne portent pas : la surcote, que touche un départ sur quatre,
+    et les plus longues carrières, qui ont aussi les plus hauts indices."""
+    with (RACINE / "data/reference/regimes/pensions_moyennes.csv").open(encoding="utf-8") as f:
+        publiees = {int(l["annee"]): float(l["pension"])
+                    for l in csv.DictReader(x for x in f if not x.startswith("#"))
+                    if l["caisse"] == "cnracl"}
+    assert min(publiees) == 2011 and max(publiees) == 2024
+    vers = {annee: stock["en_euros_de"](annee) / stock["en_euros_de"](2024) for annee in publiees}
+    for annee, publiee in publiees.items():
+        servie = _servie_par_regime(stock, annee)["cnracl"] * vers[annee]
+        assert -0.115 < servie / publiee - 1 < -0.055, (annee, servie)
+
+
 def _moyenne_de_la_grille(stock: dict, annee: int) -> float:
     """La pension mensuelle moyenne, tous régimes, des têtes de la grille en
     ``annee`` (``controle_eacr.cohortes``), en euros de 2024."""
@@ -361,8 +382,8 @@ def test_la_grille_sert_trop_a_chaque_regime_sauf_aux_fonctionnaires(stock, temo
 
     ÉCART DÉCLARÉ. La grille sert à chaque régime de 22 à 78 % de plus, sauf à
     la complémentaire agricole (+1 %), à l'État civil (+1 %) et à la CNRACL
-    (−21 %), dont l'agent sédentaire est une carrière modeste
-    (``test_controle_ancetre.py``) ; tous régimes, 18 % de plus. Elle compte
+    (−7 %, et −21 % jusqu'au 27 décembre 2026 :
+    ``test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee``) ; tous régimes, 18 % de plus. Elle compte
     des têtes de caisse à carrière complète, quand le régime moyenne aussi les
     petites pensions de ses polypensionnés et des carrières courtes (fiches 11
     et 13).
@@ -642,12 +663,10 @@ def test_la_grille_met_au_minimum_ses_hommes_nes_en_1953_et_aucune_femme(
     publiée, mais non les mêmes, et tous dans le régime de leur seule caisse :
     aucune femme, sa seule femme, à carrière interrompue, n'y touchant pas ;
     22 % de ses hommes, deux fois la part publiée. Au
-    régime général, la part est la bonne à deux points près ; à la MSA
-    non-salariés, tous ; à la CNRACL, à l'État et dans les régimes spéciaux,
-    aucun. Chiffres du 27 décembre 2026 : l'agent sédentaire de la CNRACL né
-    en 1955, parti en 2018, avait le minimum garanti tant que le traitement de
-    2018 se tenait à celui de 2019, et la grille en mettait 29 % au minimum ;
-    sur le traitement de son année (action 197), sa pension le passe. Les
+    régime général, la part est la bonne à deux points près, et à la CNRACL à
+    trois points, depuis qu'un de ses agents est de ceux que le minimum garanti
+    porte (action 197, 27 décembre 2026 ; aucun la veille) ; à la MSA
+    non-salariés, tous ; à l'État et dans les régimes spéciaux, aucun. Les
     valeurs attendues sont les cellules du classeur, et le test asserte la
     part de l'ensemble à trois points près, le sens de chaque écart, et que la
     part du régime général est entre celles que la DREES y mesure aux hommes
@@ -669,7 +688,8 @@ def test_la_grille_met_au_minimum_ses_hommes_nes_en_1953_et_aucune_femme(
     general = par_regime["regime_general"]
     assert general["hommes"]["valeur"] < parts["regime_general"] < general["femmes"]["valeur"]
     assert parts["msa_non_salaries"] == pytest.approx(100.0)
-    for regime in ("cnracl", "fpe_civils", "fpe_militaires", "regimes_speciaux"):
+    assert parts["cnracl"] == pytest.approx(par_regime["cnracl"]["ensemble"]["valeur"], abs=3.0)
+    for regime in ("fpe_civils", "fpe_militaires", "regimes_speciaux"):
         assert parts[regime] == 0.0 < par_regime[regime]["ensemble"]["valeur"], regime
 
 
@@ -680,13 +700,12 @@ def test_les_beneficiaires_du_minimum_de_la_grille_touchent_trop(nes_en_1953, au
     les premiers ont liquidé à 62,6 ans en moyenne, et 36 % sont partis pour
     inaptitude ou invalidité.
 
-    ÉCART DÉCLARÉ. Ceux de la grille touchent 859 euros, un septième de
-    plus, les autres 2 053, un huitième de plus ; ils ont liquidé à 60,4 ans,
-    leurs cas types partant au premier âge du taux plein, et 23 % seulement
+    ÉCART DÉCLARÉ. Ceux de la grille touchent 903 euros, un cinquième de
+    plus, les autres 2 088, un septième de plus ; ils ont liquidé à 60,7 ans,
+    leurs cas types partant au premier âge du taux plein, et 21 % seulement
     pour inaptitude — l'inapte au Smic, la grille n'ayant pas d'invalide au
-    minimum. Chiffres du 27 décembre 2026 : l'agent de la CNRACL, à 1 420
-    euros, n'en est plus (test précédent) ; avant, 1 044 euros, 2 137, 61,3 ans
-    et 15 %. Les valeurs attendues sont les cellules du classeur, et le test
+    minimum. Chiffres du 27 décembre 2026, un agent de la CNRACL parmi eux
+    (test précédent). Les valeurs attendues sont les cellules du classeur, et le test
     asserte le sens de l'écart."""
     publie = temoin["valeurs"]
     beneficiaires = [c for c in nes_en_1953 if au_minimum(c.code, c.generation)]
@@ -1124,7 +1143,7 @@ def test_la_grille_met_chaque_regime_de_2024_a_un_ou_deux_ages_quand_la_source_l
     deux tranches (57-59 ans, 38,7 %, et 62 ans, 61,3 %), 75,7 points.
 
     Ce que la mesure ne dit pas : la grille compte des cohortes de cinq
-    générations, et deux de ses dix-huit cas types, les fonctionnaires
+    générations, et trois de ses dix-neuf cas types, les fonctionnaires
     sédentaires, n'ont aucune cohorte qui liquide en 2024 (celle de 1960 part en
     2023, la suivante en 2025) : l'instantané d'une seule année est irrégulier,
     et l'âge conjoncturel (graphique 2 de la fiche 15) en est la mesure lissée.
@@ -1138,7 +1157,8 @@ def test_la_grille_met_chaque_regime_de_2024_a_un_ou_deux_ages_quand_la_source_l
     cas_types = {cas.code: cas for cas in GRILLE_DU_COUT}
     nouveaux = [c for c in grille if c.nouvelle]
     assert {cas.code for cas in GRILLE_DU_COUT} - {c.code for c in nouveaux} == {
-        "fonctionnaire_sedentaire", "fonctionnaire_actif~sedentaire", "exploitant_agricole"}
+        "fonctionnaire_sedentaire", "fonctionnaire_actif~sedentaire",
+        "fonctionnaire_actif~au_minimum", "exploitant_agricole"}
 
     def regime(c) -> str:
         return REGIME_PRINCIPAL[cas_types[c.code].caisses[0]]
@@ -1268,14 +1288,16 @@ def test_la_grille_part_a_l_age_des_hommes_de_chaque_regime_et_de_sa_seule_femme
     −0,03). Femmes, la grille n'a qu'un cas type, la carrière interrompue, au
     régime général, à 61 ans pour 62,4 (−1,40 ; neutralisé 61,17 pour 62,5,
     −1,33). Le poids des régimes parmi les hommes diffère aussi : le régime
-    général en compte 61,4 % dans la grille pour 70,5 % publiés, la CNRACL
-    13,9 pour 5,3 (2,6 fois), l'État civil 12,8 pour 8,7 (1,5 fois). ÉTABLI,
+    général en compte 65,0 % dans la grille pour 70,5 % publiés, la CNRACL
+    11,6 pour 5,3 (2,2 fois), l'État civil 11,9 pour 8,7 (1,4 fois) — 61,4,
+    13,9 et 12,8 % jusqu'au 27 décembre 2026, où la pension de la CNRACL, qui
+    manquait d'un cinquième, se payait en têtes. ÉTABLI,
     par le test : la part d'un régime dans la grille de 1953 est celle de ses
     cas types dans les poids de la population entière, non une part de la
-    génération 1953 ; tous sexes mêlés, la CNRACL y pèse 12,40 % pour 7,4
-    publiés (1,7 fois). INFÉRÉ, ni écrit par la source ni démontré par le test :
+    génération 1953 ; tous sexes mêlés, la CNRACL y pèse 10,25 % pour 7,4
+    publiés (1,4 fois). INFÉRÉ, ni écrit par la source ni démontré par le test :
     que ce soit la cause de l'écart. La source ne dit pas ce que pèse la
-    CNRACL dans les poids de la grille ; le rapport tombe de 2,6 à 1,7 quand
+    CNRACL dans les poids de la grille ; le rapport tombe de 2,2 à 1,4 quand
     les sexes se mêlent (la source compte la CNRACL pour 9,3 % des femmes et
     5,3 % des hommes, cellules N10 et N20 ; les cas types de la CNRACL sont tous
     des hommes), de sorte que la répartition par sexe en est une part, et le
@@ -1329,8 +1351,8 @@ def test_la_grille_part_a_l_age_des_hommes_de_chaque_regime_et_de_sa_seule_femme
     assert sum(parts.values()) == pytest.approx(100.0)
 
     source = {nom: _nombre(publie["hommes"][cles.get(nom, nom)]["part"]) for nom in attendus}
-    assert parts["regime_general"] < source["regime_general"] - 7
-    assert 2.4 < parts["cnracl"] / source["cnracl"] < 2.9
+    assert parts["regime_general"] < source["regime_general"] - 4
+    assert 2.0 < parts["cnracl"] / source["cnracl"] < 2.4
     assert 1.3 < parts["fpe_civils"] / source["fpe_civils"] < 1.6
     # Le régime général de la grille n'a que 17 % de femmes (un cas type sur sept).
     general = [c for c in nes if regime(c) == "regime_general"]
@@ -1351,7 +1373,7 @@ def test_la_grille_part_a_l_age_des_hommes_de_chaque_regime_et_de_sa_seule_femme
         assert part_de_la_grille == pytest.approx(part_des_poids, rel=1e-3), nom
         if nom == "cnracl":
             publiee = _nombre(temoin["valeurs"]["16_tableau_2"]["cnracl"]["part"])
-            assert 1.6 < part_de_la_grille / publiee < 1.8
+            assert 1.3 < part_de_la_grille / publiee < 1.5
             # La répartition par sexe : 9,3 % des femmes et 5,3 % des hommes (N10, N20) font
             # 7,4 % de l'ensemble (tableau 2) si les femmes sont à peu près la moitié des retraités.
             femmes_cnracl = _nombre(publie["femmes"]["cnracl"]["part"])
@@ -1953,8 +1975,13 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # suivi année par année (action 197) : la garantie passe de 37 614 à
         # 37 530 ; avant : 6 639,14 et 30 974,75 au 15, 6 645,40 et 30 922,00 au
         # 1er, ce jeu-là décalé du même écart, non remesuré.
-        15: ((6_590, 6_690), (30_861, 30_921)),   # mesuré : 6 639,14 et 30 890,85
-        1: ((6_595, 6_695), (30_808, 30_868)),    # déduit : 6 645,40 et 30 838,10
+        # Remesuré le 27 décembre 2026, les agents de la CNRACL au taux de
+        # liquidation de chaque année, et l'un d'eux au minimum garanti (action
+        # 197) : la garantie passe de 37 530 à 37 562 ; avant : 6 639,14 et
+        # 30 890,85 au 15, 6 645,40 et 30 838,10 au 1er, ce jeu-là décalé du
+        # même écart, non remesuré.
+        15: ((6_590, 6_690), (30_892, 30_952)),   # mesuré : 6 639,14 et 30 922,45
+        1: ((6_595, 6_695), (30_840, 30_900)),    # déduit : 6 645,40 et 30 869,70
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

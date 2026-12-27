@@ -8557,18 +8557,18 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 197. Le coût réglé sur chaque année, et non sur une seule — `en cours`
 
-**Reprise, au 26 décembre 2026.** Le calcul du coût ne s'appuie plus sur la seule
+**Reprise, au 27 décembre 2026.** Le calcul du coût ne s'appuie plus sur la seule
 année 2025. Chaque année, de 1990 à 2070, chaque groupe de régimes y pèse ce
 qu'il coûte cette année-là, et la pension d'un fonctionnaire y suit le
-traitement de l'année de son départ, relevé depuis 2000. La pension moyenne du
-modèle suit depuis lors celle que relève la DREES, à deux pour cent près chaque
-année de 2004 à 2024. Reste à reprendre, un par un, les chiffres qui ne tiennent
-encore qu'à une année, ou dont l'évolution est fausse. Commencer par la pension
-des agents hospitaliers et territoriaux, que le modèle sert un cinquième trop
-bas toutes les années, puis par la retraite complémentaire des indépendants, qui
-monte de moitié dans le modèle quand elle baisse en vrai. Lire
-`197/2026-12-26-chaque-annee-dans-le-modele.md`, qui donne la méthode, les
-mesures et la liste de ce qui reste.
+traitement de l'année de son départ. La pension des agents hospitaliers et
+territoriaux, que le modèle servait un cinquième trop bas toutes les années, est
+corrigée : il en manque encore de 7 à 11 %. Reste à reprendre, un par un, les
+chiffres dont l'évolution est fausse. Commencer par la retraite complémentaire
+des indépendants, qui monte de moitié dans le modèle quand elle baisse en vrai.
+Lire `197/2026-12-26-chaque-annee-dans-le-modele.md`, qui donne la méthode et la
+liste de ce qui reste, puis
+`197/2026-12-27-la-pension-des-hospitaliers-et-territoriaux.md`, pour ce qu'une
+correction de ce genre déplace.
 
 **D'où elle vient.** Le 26 décembre 2026, le propriétaire : « j'ai l'impression
 qu'on s'accroche un peu trop aux données d'une année précise alors qu'il

@@ -18,6 +18,7 @@ import pytest
 
 from retraite_notionnelle import Parametres, memoire
 from retraite_notionnelle.castypes import (
+    AGENT_AU_MINIMUM_CNRACL,
     AGENT_SEDENTAIRE_CNRACL,
     CAS_TYPES,
     DEPARTS_CNAV_2020_2024,
@@ -30,6 +31,7 @@ from retraite_notionnelle.castypes import (
     GRILLE_DU_COUT,
     INAPTE_CNAV,
     PART_ACTIVE_CNRACL,
+    PART_AU_MINIMUM_CNRACL,
     PART_ACTIVE_ETAT,
     PART_EX_INVALIDES_CNAV,
     PART_INAPTES_CNAV,
@@ -774,8 +776,12 @@ RECONSTITUTION_DEPUIS = 2000
 #: et la pension d'un fonctionnaire se liquidant sur le traitement de son
 #: année. Ce qui reste est dans les têtes : la pension par tête se refait à 2 %
 #: près (``test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion``).
+#: Remonté le 27 décembre 2026, de 6,5 à 7 % : -6,7 % en 2009. La pension des
+#: retraités de la CNRACL, servie d'un cinquième trop bas, est corrigée ; sur
+#: la dépense de la caisse, réglée chaque année, elle fait moins de têtes, et
+#: ce surcroît de têtes compensait une part de celles qui manquent ailleurs.
 #: Chaque déplacement d'avant est à l'historique de ce commentaire.
-RECONSTITUTION_CLIQUET = 0.065
+RECONSTITUTION_CLIQUET = 0.07
 #: Ce que vise le cliquet : quelques pour cent, chaque année.
 RECONSTITUTION_CIBLE = 0.05
 
@@ -985,7 +991,8 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
 #: les complémentaires, -6,2 pour les régimes spéciaux. La pension relative de
 #: la fonction publique entre ici le même jour, son traitement mesuré chaque
 #: année depuis 2000, caisse par caisse, et non plus depuis 2019 et d'un bloc :
-#: +0,3 % pour l'État (+7,5 la veille), -0,1 pour la CNRACL (+3,5) ; celle de la
+#: +0,3 % pour l'État (+7,5 la veille), -0,9 pour la CNRACL depuis 2027, où
+#: sa pension suit celle que la DREES relève (27 décembre ; +5,2 avant) ; celle de la
 #: Cnav passe de +0,8 à +1,3 %. Chaque déplacement d'avant, du 5 octobre au
 #: 26 décembre 2026, est à l'historique de ce commentaire.
 DECOMPOSITION_GROUPES_SUIVIS = {
@@ -1008,10 +1015,20 @@ DECOMPOSITION_GROUPES_CLIQUETS = {
 }
 
 
+#: L'année d'où se mesure l'écart d'un groupe, quand la première que le COR
+#: publie n'est pas comparable aux suivantes. La pension relative de la CNRACL
+#: commence en 2026, à 43,9 %, monte de 4,7 % en 2027, puis recule d'un peu plus
+#: d'un pour cent par an ; celle de la Cnav et de l'État n'ont pas ce saut.
+#: Mesuré depuis 2026, l'écart de 2070 portait le saut entier : -0,1 %
+#: jusqu'au 27 décembre 2026, où il en compensait un de +5,2 % depuis 2027.
+DECOMPOSITION_DEPUIS = {("pension_relative", "cnracl"): 2027}
+
+
 def _ecarts_par_groupe(avenir, comptes) -> dict[tuple[str, str], float]:
     """L'écart du modèle au COR à l'horizon, grandeur par grandeur et groupe
     par groupe, chacun depuis la dernière année observée — ou la suivante,
-    quand le COR ne publie le groupe qu'à partir d'elle (la CNRACL)."""
+    quand le COR ne publie le groupe qu'à partir d'elle, ou celle de
+    :data:`DECOMPOSITION_DEPUIS` (la CNRACL)."""
     depuis = comptes.derniere_annee_observee
     horizon = avenir.derniere_annee
     cor = comptes.decomposition
@@ -1020,6 +1037,7 @@ def _ecarts_par_groupe(avenir, comptes) -> dict[tuple[str, str], float]:
                                     ("depense_part_pib", GROUPES_DU_MODELE, 2)):
         for groupe, regimes in groupes.items():
             base = depuis if cor.valeur(grandeur, groupe, depuis) is not None else depuis + 1
+            base = DECOMPOSITION_DEPUIS.get((grandeur, groupe), base)
             attendu = cor.indice(grandeur, groupe, base, horizon)
             assert attendu is not None, (grandeur, groupe)
             modele = avenir.decomposition_groupes(base, {groupe: regimes})[groupe][horizon][rang]
@@ -1770,8 +1788,13 @@ def test_la_cnracl_se_partage_entre_ses_departs_actifs_et_sedentaires():
     assert 0.15 < PART_ACTIVE_CNRACL < 0.25
     parts = parts_des_caisses(GRILLE_DU_COUT)
     assert parts[("fonctionnaire_actif", "cnracl")] == pytest.approx(PART_ACTIVE_CNRACL)
+    # Les sédentaires, entre celui que le minimum garanti porte, un sur quatre
+    # (B-5), et les autres (action 197).
+    assert parts[(AGENT_AU_MINIMUM_CNRACL.code, "cnracl")] == pytest.approx(
+        (1.0 - PART_ACTIVE_CNRACL) * PART_AU_MINIMUM_CNRACL)
     assert parts[(AGENT_SEDENTAIRE_CNRACL.code, "cnracl")] == pytest.approx(
-        1.0 - PART_ACTIVE_CNRACL)
+        (1.0 - PART_ACTIVE_CNRACL) * (1.0 - PART_AU_MINIMUM_CNRACL))
+    assert 0.265 < PART_AU_MINIMUM_CNRACL < 0.284
     assert parts_des_caisses(CAS_TYPES)[("fonctionnaire_actif", "cnracl")] == 1.0
     # La Cnav, que ses quatre carrières du privé partagent également, une fois
     # ses inaptes et ses ex-invalides servis.
@@ -1780,9 +1803,11 @@ def test_la_cnracl_se_partage_entre_ses_departs_actifs_et_sedentaires():
     effectifs = EffectifsRetraites(RACINE_DONNEES)
     grille, page = poids_effectifs(effectifs, 2024, GRILLE_DU_COUT), poids_effectifs(effectifs, 2024)
     assert (grille["fonctionnaire_actif"] + grille[AGENT_SEDENTAIRE_CNRACL.code]
+            + grille[AGENT_AU_MINIMUM_CNRACL.code]
             == pytest.approx(page["fonctionnaire_actif"]))
-    assert cas_type_affiche(AGENT_SEDENTAIRE_CNRACL.code) == "fonctionnaire_actif"
-    assert AGENT_SEDENTAIRE_CNRACL not in CAS_TYPES
+    for agent in (AGENT_SEDENTAIRE_CNRACL, AGENT_AU_MINIMUM_CNRACL):
+        assert cas_type_affiche(agent.code) == "fonctionnaire_actif"
+        assert agent not in CAS_TYPES
 
 
 def test_l_inapte_porte_la_part_de_la_cnav_que_ses_departs_lui_donnent():

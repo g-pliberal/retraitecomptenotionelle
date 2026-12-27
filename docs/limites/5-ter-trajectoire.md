@@ -279,10 +279,13 @@ disponibilité compris : les services des civils de l'État partis en 2025
 laissent six ans de leur carrière hors du régime, ceux de 2004 deux (tableau
 95). Le fonctionnaire sédentaire commence donc sa carrière contractuel, deux
 ans pour la génération 1944, six pour la génération 1961, douze pour la
-génération 2000 ; l'agent de la CNRACL, six ans pour toutes, le jaune ne
+génération 2000 ; l'agent actif de la CNRACL, six ans pour toutes, le jaune ne
 mesurant ses services qu'en 2025 et le COR n'écrivant de baisse que pour
 l'État (`entree_fonction_publique` et `entree_cnracl` de
-`macro/hypotheses_projection.yaml`). La pension de chacun se partage entre son
+`macro/hypotheses_projection.yaml`). Les deux agents sédentaires de la caisse,
+dont l'un est au minimum garanti, entrent de huit à vingt ans après, d'autant
+plus tard qu'ils sont nés tard : leur délai suit le taux de liquidation que la
+caisse publie chaque année depuis 2000 (action 197). La pension de chacun se partage entre son
 régime, le régime général et l'Ircantec, au même âge de départ. Ce que ces
 deux corrections ne portaient pas : les carrières incomplètes des natifs, entrés
 plus tard dans la vie active sous une durée requise qui s'allonge. Portées à
@@ -434,8 +437,10 @@ dérive commune à tous. Sept conventions y restent.
 - *La cible est une dépense, réversion comprise*, faute de droits directs par
   groupe. Régler la dépense ne règle ni la pension moyenne ni le nombre de
   retraités. La pension que la grille sert à un retraité de la CNRACL reste
-  d'un cinquième à un quart sous celle que la DREES relève, chaque année de 2011
-  à 2024 : la grille lui compte donc plus de retraités qu'elle n'en a.
+  de 7 à 11 % sous celle que la DREES relève, chaque année de 2011 à 2024
+  (d'un cinquième à un quart jusqu'au 27 décembre 2026) : la grille lui compte
+  donc encore plus de retraités qu'elle n'en a. Manquent la surcote, que touche
+  un départ sur quatre, et les plus longues carrières.
 - *Avant 2025, le niveau vient du COR et l'évolution des comptes de la DREES.*
   Les deux ne rangent pas les mêmes caisses ensemble : la CNRACL et les régimes
   spéciaux font un seul poste des comptes, et gardent entre eux le partage que
