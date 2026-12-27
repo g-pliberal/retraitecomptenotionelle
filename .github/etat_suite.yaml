@@ -1,24 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: c26a16603fab0ceafb5386d8f12b1ba42bdf03e3
-date: 2026-12-27T20:19:13Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52162589992
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_oracle.py::test_les_exemples_publies_par_les_caisses_sont_reproduits[crp_ratp_lettre_14_regis_parti_en_2025] - AssertionError: [('date_age_legal', '2032-05', 'au lieu de la valeur publiée', '2032-04')]"
+sources: 038487f606ea8155bfa3002f2250f5d6ef35ac15
+date: 2026-12-27T20:57:44Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52168051070
+presomptions: vert
 durees:
-  fabrique: 992
-  suite: 505
-  tranche_1: 450
-  tranche_2: 328
-  tranche_3: 323
-  tranche_4: 182
-  tranche_5: 380
-  tranche_6: 505
-  tranche_7: 370
-  tranche_8: 393
-  garde: 543
+  fabrique: 638
+  suite: 452
+  tranche_1: 451
+  tranche_2: 390
+  tranche_3: 198
+  tranche_4: 389
+  tranche_5: 452
+  tranche_6: 420
+  tranche_7: 276
+  tranche_8: 345
+  garde: 458
 bouge:
-  temoins: 22 sur 1063
-  plus_grand_ecart: "reversion_agent_sncf_mariage_tardif, scénario 1 : 26 924 € → 25 242 € par an (−6,25 %)"
+  temoins: 0 sur 1063
