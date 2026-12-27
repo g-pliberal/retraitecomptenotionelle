@@ -631,18 +631,36 @@ approximations:
     réversion du régime s'ouvre après le départ, dès le mois où elle commence, ou
     qu'une pension étrangère ou une autre pension commence, le mois qui suit, la
     majoration se refait à l'échéance à la règle de la date d'effet, sur les montants
-    et toutes les pensions de l'échéance (L. 732-54-3). Entre deux révisions, elle suit
-    le coefficient, comme la PMR et le plafond d'une pension prise avant septembre 2023
-    suivent L. 161-23-1 (D. 732-111 ; D. 732-113, I) : ce que les complémentaires,
-    revalorisées autrement, et le plafond d'une pension prise depuis, qui suit le SMIC,
-    changent à l'écrêtement ne la révise pas ; une pension commencée le mois de
-    l'échéance compte aux ressources d'une révision qu'un autre changement ouvre
+    et toutes les pensions de l'échéance (L. 732-54-3) ; de même, depuis le 27 décembre
+    2026, quand la majoration pour enfants d'une pension commence ou change, le mois qui
+    suit. Le complément différentiel de la RCO n'entre pas dans les ressources de cette
+    révision, comme à la liquidation : aucun texte lu ne l'en écarte en toutes lettres,
+    mais il se calcule après elle, et sur elle (D. 732-166-3, IV) ; la règle unique de
+    2022, pour une pension prise de 2009 à 2021, l'y compte encore, quand il ne le
+    faudrait pas. Sans révision, elle suit le coefficient, comme la PMR et le plafond
+    d'une pension prise avant septembre 2023 suivent L. 161-23-1 (D. 732-111 ;
+    D. 732-113, I). Ceux d'une pension prise depuis suivent le SMIC, et la majoration
+    devrait se recalculer avec eux chaque année (L. 732-54-3, « de l'évolution du
+    plafond ») : le modèle ne le fait qu'à partir d'une révision, que n'ouvrent ni les
+    complémentaires, revalorisées autrement, ni le relèvement de septembre 2023. Les
+    ressources comptent la pension qu'un versement unique a remplacée, et, quand la
+    pension agricole est prise après une autre, oublient la majoration pour enfants de
+    celle-ci ; une pension commencée le mois de l'échéance y compte dès ce mois, si un
+    autre changement ouvre une révision
   effet: >-
     la veuve de juin 2018 partie en 2016 : 468,91 € de majoration en décembre 2018 au
     lieu de 988,13 € ; une pension étrangère de 500 € par mois ou un régime général
-    demandé après le départ l'écrêtent entière ; entre deux révisions, non mesuré,
-    faible ; depuis 2022, aucun pour les conjoints collaborateurs partis de 2009 à
-    2021, que la règle unique porte au montant du chef
+    demandé après le départ l'écrêtent entière ; un clerc de notaire devenu exploitant,
+    dont le troisième enfant a seize ans en juin 2025, en perd 356 € cette année-là ; le
+    même, si cet enfant comptait au départ, que rien ne révise, a 14 338 € en 2026 au
+    lieu de 14 450 € ; mieux payé comme clerc, moins comme exploitant, il manque 142 € en
+    2026 et 846 € en 2040, le plafond montant plus vite que ses pensions ; un clerc passé
+    par le privé et parti en 2022, que ni le relèvement ni la majoration des petites
+    pensions du même jour ne révisent, 14 914 € en 2026 au lieu de 14 730 € ; un clerc
+    parti cinq ans avant de prendre sa pension agricole, 13 155 € de pensions en 2024,
+    hors complément, pour un plafond de 12 877 € ; depuis 2022, aucun pour les conjoints
+    collaborateurs partis de 2009 à 2021, que la règle unique porte au montant du chef ;
+    le complément compté en trop depuis 2022, non mesuré
 - ecart: >-
     la durée de référence DR est la durée de proratisation de la retraite forfaitaire que
     le modèle lit, 150 trimestres au moins ; pour les générations 1944 à 1948, R. 732-61
@@ -761,6 +779,14 @@ sources:
       comme les pensions de base, puis, depuis septembre 2023, comme le SMIC, dans
       l'index LEGI du dépôt à jour au 18 octobre 2026
     date: 2026-10-19
+  - type: autre
+    reference: >-
+      rapport n° 2842 de la commission des affaires sociales de l'Assemblée nationale
+      (XVIIe législature, 2026) : « La majoration est par ailleurs révisée en cas de
+      modification de la situation familiale de l'assuré ou du montant de ses pensions de
+      retraite de droit propre ou de droit dérivé »
+    url: https://www.assemblee-nationale.fr/dyn/17/rapports/cion-soc/l17b2842_rapport-fond.pdf
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       D. 732-110, II, 2°, rédactions de 2009, 2010, 2011 et 2016 (LEGIARTI000020254712 à
@@ -841,14 +867,16 @@ code:
     PensionMajoreeReference.montant ; moteur/js/droit/completer.js : pensionMajoree,
     reversionAgricoleServie, dureeDeChefReconstituee, completer ;
     moteur/js/droit/liquider.js : eligibleAgricole, anneesHorsForfait ;
-    moteur/js/revalorisation.js : reviserLesExploitants ; moteur/js/carriere.js :
+    moteur/js/revalorisation.js : reviserLesExploitants,
+    modificationConstatee ; moteur/js/carriere.js :
     reversionAgricole ; moteur/js/chronologie.js : reversionAgricole
   parametres: >-
     contenu.parametres de chaque version : existe, duree_minimale, montant,
     montant_reduit, seuil_chef, plafond, majorations_de_duree ;
     legislation/pension_majoree_reference.csv
   tests: >-
-    tests/test_minima_agricoles.py, dans les deux moteurs
+    tests/test_minima_agricoles.py, dans les deux moteurs ;
+    tests/test_debut_majoration_enfants.py, sa révision par la majoration pour enfants
   moteur: >-
     La série legislation/pension_majoree_reference.csv s'écrit par
     scripts/fetch/dila_legi_pension_majoree.py.
@@ -888,6 +916,10 @@ historique:
   2026-11-12 — action 184, étape 6 : les rédactions du 1er janvier 2026 de L. 732-54-1,
   L. 732-54-2 et D. 732-109, lues ; aucune ne change ce que le modèle calcule. La
   citation de L. 732-54-2 de septembre 2023, corrigée.
+- >-
+  2026-12-27 — action 193 : la majoration se révise aussi quand la majoration pour enfants
+  d'une pension commence ou change (D. 732-114), sans compter dans ses ressources le
+  complément différentiel, qui se calcule après elle (D. 732-166-3, IV).
 exemples: []
 effet: >-
   Les petites pensions de base des chefs d'exploitation liquidées au taux plein depuis

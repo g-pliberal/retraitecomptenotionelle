@@ -451,8 +451,8 @@ def test_le_pere_de_trois_enfants_n_a_pas_la_voie_des_meres(s, plafonds):
 # élevé au moins neuf ans avant l'âge de seize ans […]. En aucun cas, les
 # bonifications ne peuvent avoir pour effet de réduire de plus d'un cinquième la
 # durée des services exigée pour prétendre à une pension de retraite. » ; « La
-# pension est majorée de 10 % pour tout agent ayant élevé trois enfants », × 0,86
-# en 2000, × 0,77 en 2002 (titre A, article 6). « Aucune bonification ni
+# pension est majorée de 10 % pour tout agent ayant élevé trois enfants jusqu'à
+# l'âge de seize ans », × 0,86 en 2000, × 0,77 en 2002 (titre A, article 6). « Aucune bonification ni
 # majoration n'interviennent dans la détermination des pensions des agents
 # relevant du titre B » (titre B, article 3). Lecture retenue, que le texte ne
 # dit pas : l'annuité de bonification à 2 %, comme les annuités d'avant 1998.
@@ -541,14 +541,20 @@ def test_la_mere_de_trois_enfants_au_titre_a_par_la_duree_des_meres(s, plafonds)
     et 1994, partie à quarante-cinq ans, effet au 1er février 1998 : titre A
     par les « conditions du titre A qui leur sont spécifiques » (article 3) ;
     un an de bonification par enfant de moins de neuf ans, 15 + 3 annuités à
-    2 % ; majoration de 10 % × 0,95."""
+    2 % ; majoration de 10 % × 0,95, quand le troisième enfant a seize ans, en
+    mai 2010."""
     carriere = _carriere_de(s, 1953, _annees(STATUT, 1983, 1997, plafonds), 45.0,
                             sexe="F", nombre_enfants=3,
-                            naissances_enfants=("1990", "1992", "1994"))
+                            naissances_enfants=("1990-03-10", "1992-04-10", "1994-05-10"))
     pension = _pension_de(s, carriere)
     assert pension.montant == pytest.approx(
         _salaire_de_reference(pension) * (15 + 3) * 0.02, rel=1e-4)
-    assert _majoration_servie(s, carriere) == pytest.approx(0.095 * pension.montant, rel=1e-4)
+    assert _majoration_servie(s, carriere) == 0.0
+    majoration, = (a for a in s.scenario_actuel.calculer(carriere).avantages_appliques
+                   if a.code == "majoration_enfants")
+    (_, depart), (jour, parts) = majoration.a_venir
+    assert depart == () and jour == "2010-05-10"
+    assert dict(parts)[REGIME] == pytest.approx(0.095 * pension.montant, rel=1e-4)
 
 
 def test_l_enfant_ne_apres_l_effet_n_a_pas_de_bonification(s, plafonds):
@@ -1026,6 +1032,35 @@ def test_la_cascade_des_enfants_ne_compte_pas_la_prestation_deux_fois(s, plafond
     sans_enfant = _carriere_de(s, 1946, _annees(STATUT, 1971, 2005, plafonds), 60.0, sexe="F")
     assert resultat.total_contributif == pytest.approx(
         s.scenario_actuel.calculer(sans_enfant).total_contributif, rel=1e-9)
+
+
+@pytest.mark.parametrize("naissance, depart, enfants, taux", [
+    (1960, 63.0, ("1985-03-10", "1987-04-10", "1989-05-10"), 0.075),
+    # Le troisième n'a que sept mois à la fin du régime, et dix-sept ans au départ.
+    (1960, 63.0, ("1990-03-10", "1995-04-10", "2005-05-10"), 0.075),
+    # Le quatrième a seize ans au départ, mais il est né depuis 2006.
+    (1960, 63.0, ("1990-03-10", "1995-04-10", "2005-05-10", "2006-06-10"), 0.075),
+    # Le troisième n'a que treize ans au départ.
+    (1957, 62.0, ("1990-03-10", "1995-04-10", "2005-05-10"), 0.0),
+])
+def test_le_maintien_de_droits_compte_les_enfants_eleves_au_depart(
+        s, plafonds, naissance, depart, enfants, taux):
+    """Dispositif, article 9, A : « Les bonifications et majorations sont celles
+    auxquelles peut prétendre l'agent actif à sa date projetée de départ à la retraite à
+    taux plein sur la base de ses seuls enfants nés avant le 1er janvier 2006 ». Le père
+    de trois enfants élevés jusqu'à seize ans a 7,5 % de la pension du régime au 31
+    décembre 2005 (10 % × 0,75, titre A, article 6) de plus que l'agent sans enfant."""
+    lignes = _annees(STATUT, 1985, naissance + int(depart) - 1, plafonds)
+
+    def chambre(**enfants):
+        resultat = s.scenario_actuel.calculer(
+            _carriere_de(s, naissance, lignes, depart, sexe="H", **enfants))
+        return {p.regime: p for p in resultat.pensions_par_regime}[REGIME]
+
+    seul = chambre()
+    au_regime = _nombre(r"aux salaires de 2005, ([\d,.]+) €, moins", seul.detail)
+    pere = chambre(nombre_enfants=len(enfants), naissances_enfants=enfants)
+    assert pere.montant - seul.montant == pytest.approx(taux * au_regime, abs=0.02)
 
 
 def test_l_ancien_agent_parti_avant_2006_n_a_pas_la_prestation(s, plafonds):

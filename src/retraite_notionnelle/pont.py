@@ -1073,7 +1073,11 @@ def actuel_des_donnees(actuel: dict) -> dict:
                  (regime, _flottant(part))
                  for regime, part in avantage["par_regime_sans_anticipation"]],
              "a_charge": [(depuis, [(regime, _flottant(part)) for regime, part in parts])
-                          for depuis, parts in avantage["a_charge"]]}
+                          for depuis, parts in avantage["a_charge"]],
+             **({"a_venir": [(depuis, [(regime, _flottant(part)) for regime, part in parts])
+                             for depuis, parts in avantage["a_venir"]]}
+                if "a_venir" in avantage else {}),
+             **({"lue_au": avantage["lue_au"]} if "lue_au" in avantage else {})}
             for avantage in actuel["avantages_appliques"]],
         "trimestres_valides": _entier(actuel["trimestres_valides"], "trimestres_valides"),
         "trimestres_requis": _entier(actuel["trimestres_requis"], "trimestres_requis"),
@@ -2036,7 +2040,10 @@ CHAMPS_SANS_OBJET = {
         "avant_les_planchers", "liquidee_a_nouveau", "navigants", "paliers",
         "bonification_au_plafond", "majoration_des_conjoints", "points_de_la_grille",
         "abattement_des_points"}),
-    "AvantageApplique": frozenset({"par_regime", "par_regime_sans_anticipation", "a_charge"}),
+    "AvantageApplique": frozenset({"par_regime", "par_regime_sans_anticipation", "a_charge",
+                                   "a_venir", "lue_au"}),
+    "Revalorisee": frozenset({"majoration_commencee"}),
+    "ActuelAujourdhui": frozenset({"majoration_commencee"}),
     "ResultatActuel": frozenset({"minimum_ecrete"}),
 }
 

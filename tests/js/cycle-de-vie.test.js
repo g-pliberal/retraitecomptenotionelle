@@ -528,6 +528,158 @@ test("une réforme prospective garde la pension de qui est parti avant elle", ()
   }
 });
 
+/** Un père né le 15 janvier de cette année, ses enfants nés à ces jours. */
+function pere(annee, affiliation, entree, depart, naissances) {
+  return simulateur.simuler(simulateur.carriereSimple({
+    annee_naissance: annee, sexe: "H", affiliation, age_debut: entree,
+    age_liquidation: depart, niveau_salaire: 1.0, jour_naissance: 15,
+    nombre_enfants: naissances.length, naissances_enfants: naissances,
+  }));
+}
+
+/** Le niveau d'une année en euros de `reference`. */
+function reelDe(niveaux, reference, annee) {
+  return valeur(niveaux, annee) / simulateur.macro.coefficientPrix(reference, annee);
+}
+
+/**
+ * Le code des pensions ne sert la majoration de trois enfants qu'aux seize ans du
+ * troisième (L. 18, IV) : le sous-officier parti en 2020 la reçoit en septembre 2031,
+ * dix pour cent de sa pension, que les prix portent depuis comme elle. Une réforme
+ * prospective, qui lui garde sa pension, la lui garde aussi ; et le sous-officier qui
+ * part en 2030 l'attend jusqu'en 2034.
+ */
+test("la projection ajoute la majoration pour enfants quand elle commence", () => {
+  const courante = simulateur.parametres.annee_courante;
+  const parti = fluxDesSystemes(simulateur,
+    pere(1978, "militaire", 20, 42, ["2008-03-01", "2010-06-01", "2015-09-20"]));
+  for (const scenario of ["actuel", "notionnel_prospectif", "notionnel_prospectif_employeur"]) {
+    const { niveaux } = parti[scenario];
+    const sans = valeur(niveaux, courante);
+    for (const annee of [2030, 2031, 2045]) {
+      proche(reelDe(niveaux, courante, annee), (annee < 2031 ? 1.0 : 1.1) * sans, {},
+        `${scenario} ${annee}`);
+    }
+  }
+  const { niveaux } = fluxDesSystemes(simulateur,
+    pere(1988, "militaire", 20, 42, ["2010-03-01", "2014-06-01", "2018-09-20"])).actuel;
+  const depart = valeur(niveaux, 2030);
+  proche(reelDe(niveaux, 2030, 2033), depart);
+  proche(reelDe(niveaux, 2030, 2034), 1.1 * depart);
+});
+
+/** Un père né le 15 janvier de cette année, de deux métiers, ses enfants nés à ces jours. */
+function pereDeDeuxMetiers(annee, depart, metiers, naissances) {
+  return simulateur.simuler(simulateur.carriereParcours({
+    annee_naissance: annee, mois_naissance: 1, jour_naissance: 15, sexe: "H",
+    metiers: metiers.map(([affiliation, age_debut, niveau_salaire]) => (
+      { affiliation, age_debut, niveau_salaire })),
+    age_liquidation: depart, nombre_enfants: naissances.length, naissances_enfants: naissances,
+  }));
+}
+
+/**
+ * La pension militaire commence en 2010, celle du privé en 2034 : la majoration de trois
+ * enfants, dont le dernier a eu seize ans en 2019, est dans la pension de 2034, et la
+ * projection n'y ajoute rien.
+ */
+test("la projection ne rajoute pas la majoration commencée avant le second départ", () => {
+  const comparaison = pereDeDeuxMetiers(1970, 64,
+    [["militaire", 20, 1.0], ["salarie_prive_non_cadre", 40, 1.0]],
+    ["1998-03-10", "2000-07-02", "2003-09-20"]);
+  egal(comparaison.actuel.departs.length, 2);
+  const { niveaux } = fluxDesSystemes(simulateur, comparaison).actuel;
+  proche(valeur(niveaux, 2034), comparaison.actuel.pension_annuelle);
+  for (const annee of [2035, 2050]) proche(reelDe(niveaux, 2034, annee), valeur(niveaux, 2034));
+});
+
+/**
+ * Parti en 2034 avec le minimum contributif que le plafond de toutes ses pensions réduit,
+ * l'ancien fonctionnaire reçoit la majoration de sa pension de l'État en 2036 : le minimum
+ * cède ce qu'elle ajoute (R. 173-8), et le total ne bouge pas.
+ */
+test("la projection rend au plafond du minimum contributif la majoration qui commence", () => {
+  const comparaison = pereDeDeuxMetiers(1970, 64,
+    [["fonctionnaire_etat", 20, 1.0], ["salarie_prive_non_cadre", 35, 0.3]],
+    ["2010-03-10", "2013-07-02", "2020-09-20"]);
+  superieur(comparaison.actuel.minimum_ecrete.par_regime[0][1], 0.0);
+  const { niveaux } = fluxDesSystemes(simulateur, comparaison).actuel;
+  for (const annee of [2035, 2036, 2050]) {
+    proche(reelDe(niveaux, 2034, annee), valeur(niveaux, 2034), {}, `${annee}`);
+  }
+});
+
+/**
+ * Ce que le total des pensions plafonne cède quand l'une d'elles gagne sa majoration : la
+ * majoration des petites pensions de septembre 2023 comme le minimum contributif (décret
+ * n° 2023-754, article 3 ; R. 173-8), et le complément de l'exploitant agricole (code rural,
+ * D. 732-166-5-2). Une fois que son troisième enfant compte, à seize ans en février 2027 pour
+ * l'État, à neuf ans en juin pour les industries électriques et gazières, le père touche ce
+ * que touche celui dont les trois comptaient au départ, à un point de la RCO près.
+ */
+test("la projection révise ce que le total des pensions plafonne", () => {
+  for (const [ne, depart, metiers, troisieme] of [
+    [1960, 62, [["fonctionnaire_etat", 20, 1.0], ["salarie_prive_non_cadre", 40, 0.3]],
+      "2011-02-20"],
+    [1961, 62, [["agent_ieg", 20, 0.4], ["exploitant_agricole", 42, 0.2]], "2018-06-20"],
+  ]) {
+    const [attend, jumeau] = [troisieme, "2004-06-20"].map((naissance) => fluxDesSystemes(
+      simulateur, pereDeDeuxMetiers(ne, depart, metiers, ["2001-03-10", "2003-07-02", naissance]),
+    ).actuel.niveaux);
+    for (const annee of [2027, 2028, 2040]) {
+      proche(valeur(attend, annee), valeur(jumeau, annee), { rel: 5e-5 }, `${ne} ${annee}`);
+    }
+  }
+});
+
+/**
+ * Le gazier part en 2032, et ses pensions d'artisan viendront plus tard ; la projection les
+ * compte toutes dès le départ. Son cinquième enfant a neuf ans en janvier 2033 : il ajoute
+ * cinq pour cent à la pension du gaz, celle qui le porte, et rien aux autres.
+ */
+test("la projection n'ajoute l'enfant qui compte qu'à la pension qui le porte", () => {
+  const comparaison = pereDeDeuxMetiers(1971, 61, [["agent_ieg", 22, 1.6], ["artisan", 41, 0.3]],
+    ["1999-03-15", "2001-01-15", "2010-03-15", "2015-08-15", "2024-01-15"]);
+  const { niveaux } = fluxDesSystemes(simulateur, comparaison).actuel;
+  const depart = comparaison.actuel.pension_annuelle;
+  const gaz = comparaison.actuel.pensions_par_regime.find((p) => p.regime === "ieg").montant;
+  superieur(comparaison.actuel.pensions_par_regime.length, 1);
+  proche(valeur(niveaux, 2032), depart);
+  for (const annee of [2033, 2040]) {
+    proche(reelDe(niveaux, 2032, annee), depart + 0.05 * gaz, {}, `${annee}`);
+  }
+});
+
+/**
+ * Le troisième enfant du fonctionnaire a seize ans en septembre 2034, sept mois après le
+ * départ : la projection sert les dix pour cent dès 2034, comme elle le fait de toute année
+ * où la majoration commence.
+ */
+test("la majoration qui commence l'année du départ y est comptée", () => {
+  const comparaison = pere(1970, "fonctionnaire_etat", 22, 64,
+    ["2000-03-10", "2003-07-02", "2018-09-20"]);
+  const { niveaux } = fluxDesSystemes(simulateur, comparaison).actuel;
+  for (const annee of [2034, 2035, 2050]) {
+    proche(reelDe(niveaux, 2034, annee), 1.1 * comparaison.actuel.pension_annuelle, {}, `${annee}`);
+  }
+});
+
+/**
+ * L'Arrco majore de cinq pour cent la pension de qui a un enfant à charge, jusqu'à ses
+ * dix-huit ans (accord du 17 novembre 2017, article 93) : la projection la retire en 2030,
+ * à ceux de l'enfant né en mai 2012.
+ */
+test("la projection retire la majoration de l'enfant qui n'est plus à charge", () => {
+  const courante = simulateur.parametres.annee_courante;
+  const comparaison = pere(1955, "salarie_prive_non_cadre", 20, 62, ["2012-05-10"]);
+  const { niveaux } = fluxDesSystemes(simulateur, comparaison).actuel;
+  const vivante = faireVivre(simulateur, comparaison.carriere, comparaison.actuel, courante);
+  const complementaire = somme(vivante.regimes.filter((r) => r.regime !== "regime_general")
+    .map((r) => r.aujourd_hui));
+  proche(reelDe(niveaux, courante, 2029) - reelDe(niveaux, courante, 2030),
+    0.05 * complementaire);
+});
+
 /**
  * De la liquidation à toute année, la pension du scénario 4 est sa
  * pension de départ revalorisée par la règle du compte : les prix fois le

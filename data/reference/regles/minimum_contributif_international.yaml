@@ -224,12 +224,13 @@ approximations:
     la date d'effet, à son montant de départ suivi sur les prix ; celle qui commence
     après révise le minimum à chaque échéance qui la suit (R. 173-8), sur l'année
     entière et non du premier jour de son mois, la marge sous le plafond menée comme le
-    minimum ; un départ seulement, et non des départs échelonnés ; celle de l'accord
+    minimum, et de même la majoration pour enfants qui commence après le départ (fiche
+    `majoration_enfants_debut`) ; un départ seulement, et non des départs échelonnés ; celle de l'accord
     avec le Royaume-Uni en est écartée, comme celles des règlements européens et de la
     convention franco-britannique qu'il remplace, ce que la Cnav n'a pas écrit
   effet: >-
-    le minimum de l'année où une pension étrangère commence, et celui des départs
-    échelonnés qu'elle suit : trop élevé ; non mesuré
+    le minimum de l'année où une pension étrangère, ou la majoration pour enfants, commence,
+    et celui des départs échelonnés qu'elle suit : trop élevé ; non mesuré
 presomptions:
   pas_de_pension_etrangere: >-
     l'écrêtement, qui ne compte que les pensions étrangères que l'assuré déclare

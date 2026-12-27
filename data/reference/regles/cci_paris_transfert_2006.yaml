@@ -63,7 +63,10 @@ versions:
       est égal à la différence entre : • la prestation issue du RSAV […] : L'ancienneté
       de cotisation retenue est celle acquise au 31/12/2005 ; Le salaire moyen des 5
       meilleures années est celui connu au 31/12/2005 ; La valeur du point de retraite
-      est celle du point CCIP connu au 31/12/2005 […] • les prestations reconstituées
+      est celle du point CCIP connu au 31/12/2005 […] Les bonifications et majorations sont
+      celles auxquelles peut prétendre l'agent actif à sa date projetée de départ à la
+      retraite à taux plein sur la base de ses seuls enfants nés avant le 1er janvier
+      2006. […] • les prestations reconstituées
       par les régimes de droit commun CNAV, AGIRC et ARRCO au titre des activités
       professionnelles ayant entraîné une affiliation au RSAV […]. Ces prestations
       reconstituées sont celles que les agents ayant liquidé leur pension de retraite à
@@ -202,8 +205,9 @@ approximations:
     anticipés de l'article 11 ; le recalcul de l'agent qui quitte la chambre avant son départ, à
     qui rien n'est servi ; la mise à la retraite, où les majorations et abattements
     du droit commun comptent ; la bonification pour enfants (la version de 2006 du
-    régime n'a que la majoration), les enfants nés depuis 2006 que le maintien ne
-    compte pas ; l'Agirc du cadre ; la réversion de la prestation, que la
+    régime n'a que la majoration) ; la date projetée du taux plein, où les enfants nés
+    avant 2006 comptent s'ils ont seize ans : elle est lue au départ, même pris avant le
+    taux plein ; l'Agirc du cadre ; la réversion de la prestation, que la
     liquidation au décès, fictive, ne sert pas ; la répartition de la pension des
     pensionnés de 2005 (article 6). La majoration pour enfants du régime spécial
     entre dans la prestation, et celle du régime général est servie en plus,
@@ -298,6 +302,9 @@ historique:
 - >-
   2026-12-05 — la prestation transitoire de l'article 10 est servie à qui part
   dans les conditions de l'article 11, E, 1.
+- >-
+  2026-12-27 — le maintien de droits compte les seuls enfants nés avant 2006 et, parmi
+  eux, ceux qui ont seize ans au départ (action 193).
 effet: >-
   Les agents titulaires de la chambre partis avant 2006 touchent depuis leur pension
   en deux parts, une rente du régime général et ce que la chambre sert au-delà

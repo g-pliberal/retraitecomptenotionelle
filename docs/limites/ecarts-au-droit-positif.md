@@ -874,6 +874,24 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   de l'agent de la SEITA, dont la pension se calcule sur une part du traitement,
   plus forte pour les ouvriers que pour les cadres : il compte chacun comme un
   ouvrier.
+- **Le jour où la majoration pour enfants commence.** Depuis le 27 décembre
+  2026, la pension du fonctionnaire, du militaire, de l'ouvrier de l'État, de
+  l'agent de la Banque de France, de la SEITA, de l'Opéra, de la
+  Comédie-Française, de la chambre de commerce de Paris, de la caisse des mines
+  ou des chemins de fer secondaires, du clerc de notaire, du député et du membre
+  du CESE n'est majorée qu'aux seize ans du troisième enfant, puis de chaque
+  enfant de plus, même quand elle est déjà servie — au premier jour du mois
+  suivant pour le clerc de notaire ; celle des électriciens et gaziers partis
+  depuis juillet 2008, au mois qui suit ses neuf ans (fiche
+  `majoration_enfants_debut`). Le modèle servait tout dès le départ : le
+  militaire parti jeune recevait la majoration des années trop tôt. La
+  majoration qui commence retire autant au minimum contributif que le plafond
+  des pensions réduit, sauf à qui a pris ses pensions à des dates différentes ;
+  elle fait réviser de même ce que le régime agricole garantit à l'exploitant.
+  Restent servies dès le départ celles de la SNCF et de la RATP, que leurs
+  règlements font attendre aussi, et celles des marins et des sénateurs, dont
+  aucun texte lu ne dit le jour. La réversion compte la majoration entière, même
+  quand le parent meurt avant que l'enfant ait l'âge.
 - **Le plafond du minimum contributif.** Depuis le 27 décembre 2026, le total des
   pensions que ce plafond borne (L. 173-2) les compte avec leur minimum garanti et
   leur majoration pour enfants, sans leur surcote (fiche `minimum_contributif`).

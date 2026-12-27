@@ -42,14 +42,11 @@ sources:
     `cese_pension_des_membres`) ; les sénateurs gardent 10 % sans supplément, faute de
     texte lu.
   - >-
-    Le jour où la majoration commence. Le modèle la sert dès le départ, quand le parent ne
-    l'a qu'aux seize ans de l'enfant à la SNCF (article 16) et à la RATP depuis le 26 juin 2014
-    (article 25, IV), ou après neuf ans d'éducation, avant cette date à la RATP (LEGIARTI000019104837)
-    et aux IEG depuis juillet 2008 (article 21, I), « le 1er jour du mois qui suit » (circulaire
-    de la CNIEG n° 2024/02, § 4) ; avant, leur statut demandait des enfants élevés « jusqu'à l'âge de
-    seize ans » (article 5, paragraphe 1, LEGIARTI000006632496) : la mère de trois enfants, ou d'un seul qui est invalide, qui part
-    avant la reçoit trop tôt. À l'inverse, l'enfant des IEG dont l'invalidité est reconnue après le
-    départ donne droit à sa part au mois qui suit la demande, et le modèle ne la sert jamais.
+    Le jour où la majoration commence est à la fiche `majoration_enfants_debut`, sauf à la SNCF et
+    à la RATP, où le modèle la sert encore dès le départ, quand le parent ne l'a qu'aux seize ans de
+    l'enfant à la SNCF (article 16) et à la RATP depuis le 26 juin 2014 (article 25, IV), ou après
+    neuf ans d'éducation, de juillet 2008 à cette date, à la RATP (LEGIARTI000019104837) : l'agent
+    qui part avant la reçoit trop tôt.
   - >-
     Avant juillet 2008, la caisse des IEG comptait-elle déjà l'enfant invalide pour deux ? L'annexe de
     1946 (article 5, § 1) n'en dit rien, et le modèle le compte pour un. L'article 21, I, ne réserve

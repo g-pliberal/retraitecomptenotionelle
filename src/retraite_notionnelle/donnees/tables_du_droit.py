@@ -925,7 +925,7 @@ class FichesDatees:
             "depart_anticipe_parents_trois_enfants",
             "majoration_enfants_plafond_fonction_publique",
             "majoration_enfants_plafond_regimes_speciaux",
-            "majoration_enfants_plafond_crpcen",
+            "majoration_enfants_plafond_crpcen", "majoration_enfants_debut",
             "majoration_exceptionnelle_2023", "relevement_des_exploitants_2023",
             "versement_forfaitaire_unique", "versement_unique_agirc_arrco",
             "versement_unique_ircantec", "versement_unique_rci", "versement_unique_ircec",

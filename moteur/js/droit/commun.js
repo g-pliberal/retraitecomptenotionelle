@@ -209,9 +209,9 @@ export const MAJORATION_ENFANTS = "majoration_enfants";
 
 /**
  * Les parts de la dernière étape commencée à `quand` (AAAA-MM-JJ), celles de
- * la première avant elle.
+ * la première avant elle, ou sans `quand`.
  */
-function etapeAu(etapes, quand) {
+export function etapeAu(etapes, quand) {
   let retenues = etapes[0][1];
   for (const [depuis, parts] of etapes) {
     if (depuis <= quand) {
@@ -221,15 +221,41 @@ function etapeAu(etapes, quand) {
   return retenues;
 }
 
+/** Ce que des étapes changent de `depuis` à `quand` : une part perdue y est négative. */
+function ecartDesEtapes(etapes, depuis, quand) {
+  const [avant, apres] = [etapeAu(etapes, depuis), etapeAu(etapes, quand)];
+  return avant === apres ? [] : [...avant.map(([code, part]) => [code, -part]), ...apres];
+}
+
+/**
+ * Ce que la majoration pour enfants sert de plus, à `quand` (AAAA-MM-JJ), des enfants qui
+ * n'avaient pas au départ l'âge que leur régime demande (`a_venir` de l'avantage),
+ * régime par régime ; tous, sans `quand`. Le départ est celui où ses parts se lisent
+ * (`lue_au`), qui suit la date d'effet d'une pension prise avant les autres.
+ */
+export function partsCommencees(avantages, quand = null) {
+  return avantages.filter((avantage) => avantage.code === MAJORATION_ENFANTS
+      && (avantage.a_venir ?? []).length > 0)
+    .flatMap(({ a_venir: etapes, lue_au: lueAu }) => ecartDesEtapes(etapes, lueAu,
+      quand ?? etapes[etapes.length - 1][0]));
+}
+
 /**
  * Les parts de la majoration pour enfants, régime par régime : celles de la
  * date d'effet, ou, à `quand` (AAAA-MM-JJ), celles qu'elle sert alors, les
- * enfants à charge qui ne le sont plus retirés (`a_charge` de l'avantage) ;
+ * enfants à charge qui ne le sont plus retirés (`a_charge` de l'avantage), ceux
+ * qui ont eu depuis l'âge de leur régime ajoutés (`partsCommencees`) ;
  * sans `avecACharge`, celles des seuls enfants nés ou élevés, que la réversion
  * lit. Un régime peut y revenir : la part qu'elle perd s'y écrit en négatif.
  * Voir `parts_de_la_majoration` du Python.
  */
 export function partsDeLaMajoration(avantages, quand = null, avecACharge = true) {
+  return [...partsDesEnfantsDuDepart(avantages, quand, avecACharge),
+    ...(quand === null && avecACharge ? [] : partsCommencees(avantages, quand))];
+}
+
+/** Les mêmes, des seuls enfants qui comptent au départ. */
+export function partsDesEnfantsDuDepart(avantages, quand = null, avecACharge = true) {
   const parts = [];
   for (const avantage of avantages) {
     if (avantage.code !== MAJORATION_ENFANTS) {
@@ -237,20 +263,23 @@ export function partsDeLaMajoration(avantages, quand = null, avecACharge = true)
     }
     parts.push(...(avantage.par_regime ?? []));
     const aCharge = avantage.a_charge ?? [];
-    if (aCharge.length > 0 && !avecACharge) {
-      parts.push(...aCharge[0][1].map(([code, part]) => [code, -part]));
+    if (aCharge.length === 0) {
       continue;
     }
-    if (quand === null || aCharge.length === 0) {
-      continue;
-    }
-    const servies = etapeAu(aCharge, quand);
-    if (servies !== aCharge[0][1]) {
-      parts.push(...aCharge[0][1].map(([code, part]) => [code, -part]));
-      parts.push(...servies);
+    if (!avecACharge) {
+      parts.push(...etapeAu(aCharge, avantage.lue_au).map(([code, part]) => [code, -part]));
+    } else if (quand !== null) {
+      parts.push(...ecartDesEtapes(aCharge, avantage.lue_au, quand));
     }
   }
   return parts;
+}
+
+/** Ces parts, celles d'un même régime réunies. */
+export function partsReunies(parts) {
+  const reunies = new Map();
+  for (const [code, part] of parts) reunies.set(code, (reunies.get(code) ?? 0.0) + part);
+  return [...reunies];
 }
 
 /** La majoration pour enfants que porte la pension de `regime`, à sa date d'effet ou à `quand`. */
@@ -291,9 +320,9 @@ export function partsSansAnticipation(avantages) {
 }
 
 /**
- * Les étapes de deux majorations pour enfants à charge réunies, celles de deux
- * départs que le scénario additionne : à chaque date de l'une ou de l'autre,
- * la somme de leurs parts. Voir `fusionner_les_charges` du Python.
+ * Les étapes de deux majorations pour enfants réunies, enfants à charge ou à venir,
+ * celles de deux départs que le scénario additionne : à chaque date de l'une ou de
+ * l'autre, la somme de leurs parts. Voir `fusionner_les_charges` du Python.
  */
 export function fusionnerLesCharges(une, autre) {
   if (une.length === 0) {

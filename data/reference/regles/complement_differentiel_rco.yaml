@@ -199,6 +199,28 @@ versions:
       points acquis par l'assuré, par cotisation ou à titre gratuit [...] au titre des
       périodes d'assurance accomplies par l'assuré en qualité de chef d'exploitation »
     lu_le: 2026-10-07
+  - id: LEGIARTI000043671226
+    article: D. 732-166-3 code rural
+    en_vigueur: 2021-11-01
+    citation: >-
+      « IV.-Le complément différentiel est calculé en tenant compte : 1° Du total des
+      droits propres servis à l'assuré par le régime de base d'assurance vieillesse des
+      personnes non salariées des professions agricoles en application des articles
+      L. 732-24, L. 732-25-1 et L. 732-54-1 à L. 732-54-4 »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000043670999
+    article: D. 732-166-5-2 code rural
+    en_vigueur: 2021-11-01
+    citation: >-
+      « Le complément différentiel est révisé lorsque le montant des pensions de retraite
+      de droit propre a varié par rapport au montant déterminé selon les modalités
+      prévues à l'article D. 732-166-5-1. Cette révision prend effet à compter du premier
+      jour du mois suivant la date à laquelle la variation a été constatée. Le montant du
+      plafond mentionné au V de l'article L. 732-63 auquel le total des pensions de
+      retraite est comparé est celui en vigueur lors de l'entrée en jouissance du
+      complément différentiel, revalorisé dans les conditions prévues à l'article
+      L. 161-23-1 du code de la sécurité sociale »
+    lu_le: 2026-12-27
   - id: LEGIARTI000043670997
     article: D. 732-166-5-1 code rural
     en_vigueur: 2021-11-01
@@ -223,7 +245,8 @@ versions:
       prorata de la durée de chef, et les points de RCO de cette durée ; il ne fait
       dépasser ni aux pensions agricoles ce montant au prorata de la durée agricole, ni
       à l'ensemble des pensions personnelles, majorations pour enfants comprises, ce
-      montant entier
+      montant entier ; il se révise quand ces pensions varient, dès le mois qui suit,
+      sous le plafond de son premier jour revalorisé comme elles
     parametres:
       existe: true
       pourcentage: 0.85
@@ -282,7 +305,12 @@ versions:
   - id: LEGIARTI000053365801
     article: D. 732-166-3 code rural
     en_vigueur: 2026-01-01
-    lu_le: 2026-10-07
+    citation: >-
+      « IV. - Le complément différentiel est calculé en tenant compte : 1° Du total des
+      droits propres servis à l'assuré par le régime de base d'assurance vieillesse des
+      personnes non salariées des professions agricoles en application des articles
+      L. 732-24, et L. 732-54-1 à L. 732-54-4 du présent code »
+    lu_le: 2026-12-27
   - id: LEGIARTI000053365809
     article: D. 732-166-4 code rural
     en_vigueur: 2026-01-01
@@ -341,14 +369,46 @@ approximations:
     aussi : vingt-neuf ans de chef puis quinze de collaborateur, parti en 2026,
     recevaient 1 184 points de complément de moins, 468 € par an
 - ecart: >-
-    le complément se calcule au départ : servi depuis 2015 aux pensions liquidées avant,
-    revu à chaque changement des pensions, il ne l'est pas — seul l'est le relèvement de
-    septembre 2023, qui l'ouvre au taux plein aux pensions prises depuis 2015 (fiche
-    relevement_des_exploitants_2023) ; le plafond tous régimes ne distingue pas les
-    pensions des élus locaux exclues depuis 2026
-  effet: non mesuré
+    servi depuis 2015 aux pensions liquidées avant, il ne l'est pas ici — seul l'est le
+    relèvement de septembre 2023, qui l'ouvre au taux plein aux pensions prises depuis
+    2015 (fiche relevement_des_exploitants_2023) ; celui d'une pension prise de 2015 à
+    octobre 2021 garde sa règle, quand la loi porte à 85 % celui de toutes les pensions, au
+    SMIC du 1er janvier 2022 pour celles prises avant lui (loi n° 2020-839, article 1er,
+    II, B, 1° ; décret n° 2021-769) ; le plafond tous régimes ne distingue pas les pensions
+    des élus locaux exclues depuis 2026
+  effet: >-
+    un chef d'exploitation né en 1957, de carrière complète à faible revenu, parti en 2019 :
+    11 441 € à la fin de 2022 au lieu de 13 327 € environ
+- ecart: >-
+    le complément pris depuis novembre 2021, ou au relèvement de septembre 2023, se révise
+    depuis le 27 décembre 2026 (D. 732-166-5-2) quand une autre pension, française ou
+    étrangère, commence après lui, ou que la majoration pour enfants d'une pension commence
+    ou change : refait en entier sur les pensions de l'échéance, ramenées aux euros de son
+    premier jour par les coefficients de L. 161-23-1. Le texte ne le dit que du plafond de
+    toutes les pensions ; le modèle mène de même la formule et le plafond des pensions
+    agricoles. Jusqu'à la première révision, le complément suit le point de la RCO, et ce
+    que les complémentaires, revalorisées autrement, changent au total ne le révise pas ;
+    depuis elle, il se refait à chaque échéance. Il peut alors baisser, même pour une
+    pension prise avant 2022, dont ce plafond « ne peut avoir pour conséquence une baisse »
+    (loi n° 2020-839, article 1er, II, B, 2°) : le texte ne dit pas si cette garantie
+    survit au passage à la règle neuve
+  effet: >-
+    un gazier devenu exploitant, parti en 2023, dont le troisième enfant a neuf ans en juin
+    2025 : 14 704 € cette année-là au lieu de 15 475 € ; un exploitant parti la même année,
+    dont une pension belge de 300 € par mois commence en 2025, 11 121 € de pensions
+    françaises au lieu de 14 617 € ; avant 2022, 144 € par an de complément en moins pour un
+    clerc de notaire devenu exploitant, parti en novembre 2021
+- ecart: >-
+    au départ, le total des pensions compte celle qu'un versement unique remplace, quand le
+    texte ne vise que les pensions « servies à l'assuré » ; le relèvement de septembre 2023
+    et la révision l'écartent. Quand la pension agricole est prise après une autre, il
+    oublie la majoration pour enfants de celle-ci
+  effet: >-
+    une année au privé, à la moitié du salaire moyen, pour qui part en 2024 : 106 € par an
+    de complément en moins ; la majoration oubliée, un clerc de notaire parti cinq ans avant
+    de prendre sa pension agricole : 14 403 € en 2024, pour un plafond de 14 124 €
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-27
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
@@ -359,6 +419,12 @@ sources:
     Chercher un exemple chiffré publié d'un complément différentiel, et le rejouer dans
     exemples_officiels.yaml.
   lectures:
+  - type: legifrance
+    reference: >-
+      D. 732-166-5-2 du code rural (LEGIARTI000043670999), la révision du complément, et
+      D. 732-166-3, IV (LEGIARTI000043671226 et LEGIARTI000053365801), ce dont son calcul
+      tient compte, la pension majorée de référence comprise, dans l'index LEGI du dépôt
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       L. 732-63 du code rural (rédactions de 2014, 2020, 2023 et 2026) et D. 732-166-1 à
@@ -399,17 +465,24 @@ textes_a_rattacher:
 code:
   javascript: >-
     moteur/js/regimes.js : ComplementDifferentielRco, ComplementDifferentielRco.regle ;
-    moteur/js/droit/completer.js : complementDifferentiel, completer
+    moteur/js/droit/completer.js : complementDifferentiel, completer ;
+    moteur/js/revalorisation.js : complementALEcheance, reviserLeComplement,
+    modificationConstatee
   parametres: >-
     contenu.parametres de chaque version : existe, pourcentage, formule, condition,
     seuil_chef, plafond_tous_regimes, pmr_au_mois, majorations_de_duree ;
     legislation/complement_differentiel_rco.csv : smic_net_horaire
   tests: >-
-    tests/test_minima_agricoles.py, dans les deux moteurs
+    tests/test_minima_agricoles.py, dans les deux moteurs ;
+    tests/test_debut_majoration_enfants.py, sa révision
   moteur: >-
     ComplementDifferentielRco lit la version de la date d'effet (regle) et le SMIC net
     agricole horaire de chaque année (table).
 historique:
+- >-
+  2026-12-27 — action 193 : le complément se révise quand les pensions personnelles
+  varient (D. 732-166-5-2, lu) ; celui des pensions prises avant novembre 2021, que le
+  décret n° 2021-769 relève aussi, déclaré.
 - >-
   2026-11-12 — action 184, étape 6 : D. 732-166-5 dans sa rédaction du 1er janvier 2026,
   le plafond du complément, lu et rattaché à la version de 2026 ; il ne change pas ce que

@@ -255,6 +255,7 @@ avantages:
       - majoration_enfants_plafond_fonction_publique
       - majoration_enfants_plafond_regimes_speciaux
       - majoration_enfants_plafond_crpcen
+      - majoration_enfants_debut
       - majoration_enfants_a_charge_agirc_arrco
       - majoration_enfants_agirc_arrco
       - ircantec_majoration_enfants

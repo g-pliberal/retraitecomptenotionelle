@@ -608,8 +608,9 @@ approximations:
 - ecart: >-
     le minimum contributif d'un départ s'écrête sur les pensions que les départs
     précédents servent, menées au mois de sa date d'effet (R. 173-7) ; il n'est pas
-    révisé quand une pension commence après lui (R. 173-8), et la condition d'avoir
-    liquidé toutes ses pensions (L. 351-10-1) est tenue pour remplie
+    révisé quand une pension, ou la majoration pour enfants, commence après lui
+    (R. 173-8), et la condition d'avoir liquidé toutes ses pensions (L. 351-10-1) est
+    tenue pour remplie
   effet: non mesuré
 - ecart: >-
     les montants du scénario 1 sont ceux du départ déclaré : une pension servie avant

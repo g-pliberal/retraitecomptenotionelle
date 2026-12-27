@@ -673,6 +673,8 @@ def _resume_aujourd_hui(aujourd_hui: PensionAujourdhui | None) -> dict | None:
             ],
             "majoration_enfants": actuel.majoration_enfants,
             "coefficient_majoration": actuel.coefficient_majoration,
+            **({"majoration_commencee": actuel.majoration_commencee}
+               if actuel.majoration_commencee else {}),
             "minimum_vieillesse": actuel.minimum_vieillesse,
             "mensuel_decembre_2019": actuel.mensuel_decembre_2019,
             "fiabilite": str(actuel.fiabilite),

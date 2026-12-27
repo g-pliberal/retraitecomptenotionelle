@@ -8486,9 +8486,9 @@ des clercs, rouverts le 28 décembre ; les artisans d'avant juin 2009
 (décote, réversion) et d'avant 1973 (appel) ; plafond du minimum
 contributif (première note) ; caisse des mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ; bonifications
-SNCF et RATP (cinquième) ; carrière longue (septième) ; début de la
-majoration pour enfants (huitième) ; IEG : garantie, chômage, foyer ; invalidité
-des régimes spéciaux (dernière) ; cotisations 2027 ; chômage des maîtres du
+SNCF et RATP (cinquième), leurs enfants, revalorisation en double, exploitants
+(huitième) ; carrière longue (septième) ; IEG : garantie, chômage, foyer ;
+invalidité des régimes spéciaux (dernière) ; cotisations 2027 ; chômage des maîtres du
 privé après 1994 ; réforme calédonienne ; fiches à une seule année ; pensions
 moyennes absentes de la DREES ; port de Strasbourg ; sénateurs ; points d'un
 notaire d'Alsace-Moselle ; deux règles de la CNRACL ; listes de la Cnav. Notes :
@@ -8499,7 +8499,7 @@ notaire d'Alsace-Moselle ; deux règles de la CNRACL ; listes de la Cnav. Notes 
 `193/2026-12-27-l-emploi-des-agents-de-la-sncf-et-de-la-ratp.md`,
 `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,
 `193/2026-12-27-la-surcote-des-parents.md`,
-`193/2026-12-27-le-plafond-a-la-sncf-a-la-ratp-et-aux-ieg.md`,
+`193/2026-12-27-le-jour-ou-la-majoration-pour-enfants-commence.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,

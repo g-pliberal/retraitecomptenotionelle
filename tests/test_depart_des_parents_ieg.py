@@ -505,12 +505,12 @@ def test_la_mere_de_trois_enfants_part_a_cinquante_ans_en_1998(simulateur):
 
 # -- la majoration de la pension, où l'enfant invalide compte pour deux -------------------------------
 
-def _majoration(simulateur, enfants, invalides, depart=(2030, 1), entree=(1990, 1),
+def _majoration(simulateur, enfants, invalides, depart=(2030, 1), entree=(1990, 1), premier=1992,
                 **options) -> float | None:
-    """La majoration pour enfants que les IEG servent, rapportée à leur pension : l'agente née en
-    janvier 1966, entrée en janvier 1990, mère de tant d'`enfants`, dont les premiers sont `invalides`,
-    chacun depuis le jour dit, ou sa naissance."""
-    naissances = [f"{1992 + 2 * rang}-05-10" for rang in range(enfants)]
+    """La majoration pour enfants que les IEG servent au départ, rapportée à leur pension : l'agente née
+    en janvier 1966, entrée en janvier 1990, mère de tant d'`enfants`, nés tous les deux ans depuis le
+    `premier`, dont les premiers sont `invalides`, chacun depuis le jour dit, ou sa naissance."""
+    naissances = [f"{premier + 2 * rang}-05-10" for rang in range(enfants)]
     carriere, _ = _mere(simulateur, (1966, 1), entree, naissances, depart=depart,
                         enfants_invalides=[{"enfant": rang + 1, "depuis": depuis}
                                            for rang, depuis in enumerate(invalides)], **options)
@@ -556,6 +556,7 @@ def test_l_enfant_invalide_l_est_avant_ses_vingt_ans_et_avant_le_depart(simulate
 @pytest.mark.parametrize("enfants, taux", [(1, None), (2, None), (3, 0.10)])
 def test_avant_juillet_2008_l_enfant_invalide_compte_pour_un(simulateur, enfants, taux):
     """« 10 p. 100 pour trois enfants ; 5 p. 100 en sus par enfant au-delà du troisième », sans rien
-    de l'enfant invalide (annexe 3, article 5, § 1, rédaction de 1946)."""
-    assert _majoration(simulateur, enfants, [None], depart=(2008, 6)) == (
+    de l'enfant invalide (annexe 3, article 5, § 1, rédaction de 1946), qui les demande « élevé[s]
+    jusqu'à l'âge de seize ans » : le troisième les a en 2006."""
+    assert _majoration(simulateur, enfants, [None], depart=(2008, 6), premier=1986) == (
         None if taux is None else pytest.approx(taux))

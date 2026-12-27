@@ -159,6 +159,15 @@ class AvantageApplique:
     #: cessent avec la charge (:func:`parts_de_la_majoration`, fiche
     #: ``majoration_enfants_a_charge_agirc_arrco``).
     a_charge: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = ()
+    #: Ce que les enfants qui n'ont pas au départ l'âge que leur régime demande
+    #: ajoutent à la majoration, depuis chaque jour où l'un d'eux l'atteint, la
+    #: première étape, vide, étant la date d'effet (fiche
+    #: ``majoration_enfants_debut``).
+    a_venir: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = ()
+    #: Le jour où ``par_regime`` se lit, quand ce n'est pas celui de la première
+    #: étape : le départ déclaré, pour qui prend ses pensions à plusieurs dates.
+    #: Les étapes d'une pension prise avant lui qu'il a passées y sont comprises.
+    lue_au: str | None = None
     #: Les parts de la majoration pour enfants nés ou élevés, régime par régime,
     #: sans le coefficient d'anticipation qui a pu réduire celles de
     #: ``par_regime``, sous le même plafond : ce que la réversion reprend quand

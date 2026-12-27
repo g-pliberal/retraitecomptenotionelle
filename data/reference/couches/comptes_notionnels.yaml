@@ -66,6 +66,9 @@ operations:
   vise: majoration_enfants_plafond_crpcen
   motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
+  vise: majoration_enfants_debut
+  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+- operation: neutraliser
   vise: majoration_enfants_regimes_speciaux
   motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser

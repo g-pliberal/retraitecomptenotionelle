@@ -1110,6 +1110,184 @@ def test_le_chemin_de_la_pension_ne_compte_au_depart_que_ce_qui_est_servi(
     assert "n'ont pas encore commencé" in texte, nom
 
 
+def test_le_chemin_de_la_pension_dit_la_majoration_commencee_depuis():
+    """Le sous-officier parti en février 2020 ne reçoit la majoration de ses trois
+    enfants que depuis les seize ans du troisième, en septembre 2024 (code des
+    pensions, L. 18, IV) : sa ligne part de rien, et vaut aujourd'hui dix pour cent de
+    la pension qui la porte."""
+    champs = {"sexe": "H", "unite_revenu": "moyen", "montants": "brut",
+              "naissance": "1980-01-15", "statut": "militaire", "debut": "20",
+              "liquidation": "40", "salaire": "1", "enfants": "3",
+              "naissances": "2005,2007,2008-09"}
+    texte, cellules = _chemin_de_la_pension(champs)
+    lignes = {c[0]: c for c in cellules}
+    pension = next(c for c in cellules[1:] if not c[0].startswith("+"))
+    majoration = lignes["+ Majoration pour enfants"]
+    total = lignes["Pension du système actuel"]
+    assert _nombres(majoration[1]) == [0.0]
+    assert "commencée quand un enfant a rempli la condition du régime" in majoration[4]
+    assert _nombres(majoration[3])[0] == pytest.approx(
+        0.10 * _nombres(pension[3])[0], abs=0.02)
+    assert _nombres(total[1])[0] == pytest.approx(_nombres(pension[1])[0], abs=0.02)
+    assert _nombres(total[3])[0] == pytest.approx(
+        _nombres(pension[3])[0] + _nombres(majoration[3])[0], abs=0.02)
+    # Les revalorisations ne se comparent aux prix que sur la même pension : la
+    # majoration, que le départ ne servait pas, n'en est pas une.
+    assert total[2] == "—"
+    assert "plus la majoration pour enfants commencée depuis" in texte
+    compare = re.search(r"vaudrait ([\d\s]+,\d+)\s€.*?Celle que vous touchez, sans la majoration "
+                        r"commencée depuis, est de ([\d\s]+,\d+)\s€, soit ([-+]\d+,\d)\s%", texte)
+    assert compare is not None, texte
+    aux_prix, servie, ecart = (float(re.sub(r"\s", "", n).replace(",", "."))
+                               for n in compare.groups())
+    assert servie == pytest.approx(_nombres(pension[3])[0], abs=0.02)
+    assert ecart == pytest.approx(100.0 * (servie / aux_prix - 1.0), abs=0.06)
+    # Sous le montant du système 1, la composition compte la majoration servie.
+    _, ligne = _systeme_actuel(champs)
+    assert ligne != ""
+
+
+def test_le_chemin_de_la_pension_dit_ce_que_le_minimum_contributif_cede():
+    """L'ancien fonctionnaire parti en février 2022 avec le minimum contributif que le
+    plafond de ses pensions réduit : la majoration de sa pension de l'État, commencée en
+    septembre 2024, retire autant au régime général (code de la sécurité sociale,
+    R. 173-8). Son coefficient ne fait plus sa pension, et la ligne dit pourquoi ; l'une
+    et l'autre se compensent, et la phrase sur les prix ne compte ni l'une ni l'autre."""
+    texte, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": "1960-01-15",
+         "statut": "fonctionnaire_etat", "debut": "20", "salaire": "1", "liquidation": "62",
+         "metier2_debut": "35", "metier2_statut": "salarie_prive_non_cadre",
+         "metier2_salaire": "0,3", "enfants": "3", "naissances": "2001,2003,2008-09"})
+    general = next(c for c in cellules if c[0].startswith("Régime général"))
+    majoration = next(c for c in cellules if c[0].endswith("depuis le départ"))
+    cede = re.search(r"moins ([\d,]+)\s€ de minimum contributif et de sa majoration", general[4])
+    assert cede is not None, general
+    assert float(cede.group(1).replace(",", ".")) == pytest.approx(
+        _nombres(majoration[3])[0], abs=0.02)
+    servie = re.search(r"sans la majoration commencée depuis ni la révision du minimum contributif, "
+                       r"est de ([\d\s]+,\d+)\s€", texte)
+    assert servie is not None, texte
+    total = next(c for c in cellules if c[0] == "Pension du système actuel")
+    assert float(re.sub(r"\s", "", servie.group(1)).replace(",", ".")) == pytest.approx(
+        _nombres(total[3])[0], abs=0.03)
+
+
+@pytest.mark.parametrize("nom, naissance, debut, salaire, depart, naissances, regime, refait, hors", [
+    ("complément différentiel", "1961-01-15", "42", "0,2", "62", "1995-03,1998-07,2016-06",
+     "Retraite complémentaire obligatoire des non-salariés agricoles",
+     "complément différentiel, refait depuis sur l'ensemble de vos pensions",
+     "la révision du complément différentiel"),
+    ("pension majorée de référence", "1960-01-15", "38", "0,18", "64", "1995-03,1998-07,2015-04",
+     "Régime des non-salariés agricoles",
+     "pension majorée de référence, refaite depuis sur l'ensemble de vos pensions",
+     "la pension majorée de référence refaite depuis"),
+])
+def test_le_chemin_de_la_pension_dit_ce_que_la_garantie_agricole_cede(
+        nom, naissance, debut, salaire, depart, naissances, regime, refait, hors):
+    """Gazier, puis exploitant agricole : la majoration de sa pension du gaz commence aux
+    neuf ans de son troisième enfant, et ce que le régime agricole lui garantit se refait
+    (code rural, D. 732-114 pour la pension majorée de référence, D. 732-166-5-2 pour le
+    complément différentiel). La ligne nomme ce qui cède, et non le minimum contributif, de
+    sorte qu'elle tombe juste ; la phrase sur les prix n'y compte aucun des deux."""
+    texte, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": naissance,
+         "statut": "agent_ieg", "debut": "20", "salaire": "0,4", "liquidation": depart,
+         "metier2_debut": debut, "metier2_statut": "exploitant_agricole",
+         "metier2_salaire": salaire, "enfants": "3", "naissances": naissances})
+    assert "minimum contributif" not in texte, nom
+    ligne = next(c for c in cellules if c[0].startswith(regime))
+    cede = re.search(rf"moins ([\d,]+)\s€ de {re.escape(refait)}\)", ligne[4])
+    assert cede is not None, ligne
+    cede = float(cede.group(1).replace(",", "."))
+    [au_depart], [servie] = _nombres(ligne[1]), _nombres(ligne[3])
+    coefficient = float(ligne[2].removeprefix("×").replace(",", "."))
+    assert servie == pytest.approx(au_depart * coefficient - cede, abs=0.04), nom
+    commencee = next(c for c in cellules if c[0].endswith("depuis le départ"))
+    total = next(c for c in cellules if c[0] == "Pension du système actuel")
+    menee = re.search(rf"sans la majoration commencée depuis ni {re.escape(hors)}, "
+                      r"est de ([\d\s]+,\d+)\s€", texte)
+    assert menee is not None, texte
+    assert float(re.sub(r"\s", "", menee.group(1)).replace(",", ".")) == pytest.approx(
+        _nombres(total[3])[0] - _nombres(commencee[3])[0] + cede, abs=0.02), nom
+
+
+@pytest.mark.parametrize("troisieme, points", [
+    ("2008-06", "points ouverts en septembre 2023, refaits depuis sur l'ensemble de vos pensions"),
+    ("1999-06", "points ouverts en septembre 2023 aux exploitants partis au taux plein"),
+])
+def test_le_chemin_de_la_pension_dit_les_points_ouverts_en_septembre_2023(troisieme, points):
+    """Clerc de notaire, puis exploitant agricole parti au taux plein en février 2023 : le
+    1er septembre lui ouvre le complément différentiel (loi n° 2023-270, article 18, VI),
+    refait en 2024 quand son troisième enfant a seize ans (code rural, D. 732-166-5-2). La
+    ligne de la complémentaire tombe juste, et la phrase sur les prix ne compte pas ces
+    points : elle compare la pension du départ, chaque ligne à son coefficient, que le
+    troisième enfant y ait compté ou non."""
+    texte, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": "1956-01-10",
+         "statut": "clerc_de_notaire", "debut": "28", "salaire": "0,7", "liquidation": "67",
+         "metier2_debut": "44", "metier2_statut": "exploitant_agricole",
+         "metier2_salaire": "0,25", "enfants": "3", "naissances": f"1985-03,1988-07,{troisieme}"})
+    menees = {c[0]: _nombres(c[1])[0] * float(c[2].removeprefix("×").replace(",", "."))
+              for c in cellules[1:] if c[2].startswith("×") and c[0] != "Pension du système actuel"}
+    ligne = next(c for c in cellules if "non-salariés agricoles (RCO)" in c[0])
+    ouverts = re.search(rf"plus ([\d,]+)\s€ de {re.escape(points)}\)", ligne[4])
+    assert ouverts is not None, ligne
+    assert _nombres(ligne[3])[0] == pytest.approx(
+        menees[ligne[0]] + float(ouverts.group(1).replace(",", ".")), abs=0.04)
+    menee = re.search(r"sans (?:la majoration commencée depuis ni )?les points ouverts en "
+                      r"septembre 2023, est de ([\d\s]+,\d+)\s€", texte)
+    assert menee is not None, texte
+    assert float(re.sub(r"\s", "", menee.group(1)).replace(",", ".")) == pytest.approx(
+        sum(menees.values()), abs=0.1)
+
+
+def test_le_chemin_de_la_pension_se_tait_quand_la_revision_retire_les_points_ouverts():
+    """Le clerc devenu exploitant dont la majoration, commencée en 2024, retire tous les
+    points ouverts en septembre 2023 : sa complémentaire vaut celle du départ menée par la
+    valeur du point. La ligne n'a rien à ajouter, et ne parle pas du minimum contributif,
+    que personne ne lui sert."""
+    _, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": "1956-01-10",
+         "statut": "clerc_de_notaire", "debut": "28", "salaire": "0,65", "liquidation": "67",
+         "metier2_debut": "47", "metier2_statut": "exploitant_agricole",
+         "metier2_salaire": "0,25", "enfants": "3", "naissances": "1985-03,1988-07,2008-06"})
+    ligne = next(c for c in cellules if "non-salariés agricoles (RCO)" in c[0])
+    assert _nombres(ligne[3])[0] == pytest.approx(
+        _nombres(ligne[1])[0] * float(ligne[2].removeprefix("×").replace(",", ".")), abs=0.02)
+    assert ligne[4] == "valeur de service du point, année après année"
+
+
+@pytest.mark.parametrize("champs", [
+    {"statut": "exploitant_agricole", "debut": "35", "salaire": "0,25", "enfants": "0"},
+    {"statut": "clerc_de_notaire", "debut": "24", "salaire": "0,3", "metier2_debut": "44",
+     "metier2_statut": "salarie_prive_non_cadre", "metier2_salaire": "0,1", "enfants": "3",
+     "naissances": "1985-03,1988-07,2008-06"},
+])
+def test_le_chemin_de_la_pension_se_compare_aux_prix_hors_minimum_vieillesse(champs):
+    """Partis en février 2023 avec le minimum vieillesse, dont ce qui a commencé depuis
+    prend la place, points de septembre 2023 pour l'un, majoration de 2024 pour l'autre :
+    il ne s'ajoute donc pas à la pension comparée. Les pensions ont gagné 5,3, 2,2 et 0,9 %
+    (coefficients de L. 161-23-1 de janvier 2024, 2025 et 2026), les prix 4,8 % : il reste
+    3,6 %."""
+    texte, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": "1956-01-10",
+         "liquidation": "67", **champs})
+    lignes = {c[0]: c for c in cellules}
+    allocation, total = lignes["+ Minimum vieillesse (ASPA)"], lignes["Pension du système actuel"]
+    assert _nombres(allocation[1])[0] > 250.0
+    compare = re.search(r"votre pension de départ, hors minimum vieillesse, vaudrait ([\d\s]+,\d+)"
+                        r"\s€.*?Celle que vous touchez, hors minimum vieillesse et sans [^,]+, est "
+                        r"de ([\d\s]+,\d+)\s€, soit ([-+]\d+,\d)\s%", texte)
+    assert compare is not None, texte
+    aux_prix, servie, ecart = (float(re.sub(r"\s", "", n).replace(",", "."))
+                               for n in compare.groups())
+    depart = _nombres(total[1])[0] - _nombres(allocation[1])[0]
+    assert aux_prix == pytest.approx(depart * 1.0476, rel=2e-4)
+    assert servie == pytest.approx(depart * 1.053 * 1.022 * 1.009, rel=5e-4)
+    assert ecart == 3.6
+    assert total[2] == "—"
+
+
 def test_le_chemin_de_la_pension_ne_perd_pas_tout_quand_rien_n_est_servi():
     """Le salarié parti en 2025 qui ne demande son régime général que pour 2027
     ne touche encore rien : sa pension n'a pas commencé, elle n'a pas baissé de

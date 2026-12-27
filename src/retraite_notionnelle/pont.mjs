@@ -921,7 +921,7 @@ function actuelEnDonnees(actuel) {
     pensions_par_regime: actuel.pensions_par_regime
       .map(({ regime, montant, type_calcul, detail }) => ({ regime, montant, type_calcul, detail })),
     avantages_appliques: actuel.avantages_appliques.map(({
-      code, montant, detail, par_regime, par_regime_sans_anticipation, a_charge,
+      code, montant, detail, par_regime, par_regime_sans_anticipation, a_charge, a_venir, lue_au,
     }) => ({
       code, montant, detail,
       par_regime: (par_regime ?? []).map(([regime, part]) => [regime, part]),
@@ -929,6 +929,9 @@ function actuelEnDonnees(actuel) {
         .map(([regime, part]) => [regime, part]),
       a_charge: (a_charge ?? []).map(([depuis, parts]) => [
         depuis, parts.map(([regime, part]) => [regime, part])]),
+      ...((a_venir ?? []).length > 0 ? { a_venir: a_venir.map(([depuis, parts]) => [
+        depuis, parts.map(([regime, part]) => [regime, part])]) } : {}),
+      ...(lue_au ? { lue_au } : {}),
     })),
     trimestres_valides: actuel.trimestres_valides,
     trimestres_requis: actuel.trimestres_requis,

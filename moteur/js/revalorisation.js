@@ -24,7 +24,8 @@ import {
   majorationRetraiteProportionnelle, pensionMajoree,
 } from "./droit/completer.js";
 import {
-  MAJORATION_ENFANTS, derniereAnnee, majorationDuConjoint, partsDeLaMajoration,
+  MAJORATION_ENFANTS, derniereAnnee, majorationDuConjoint, partsCommencees,
+  partsDeLaMajoration, partsDesEnfantsDuDepart, partsReunies,
 } from "./droit/commun.js";
 import * as liquider from "./droit/liquider.js";
 import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etranger.js";
@@ -701,8 +702,13 @@ export class ActuelAujourdhui {
     for (const r of this.regimes) {
       if (!r.hors_repartition) total += r.aujourd_hui;
     }
-    return total + this.majoration_enfants * this.coefficient_majoration
-      + this.minimum_vieillesse;
+    return total + this.majoration_servie + this.minimum_vieillesse;
+  }
+
+  /** La majoration pour enfants d'aujourd'hui, celle des enfants venus depuis comprise. */
+  get majoration_servie() {
+    return this.majoration_enfants * this.coefficient_majoration
+      + (this.majoration_commencee ?? 0.0);
   }
 
   get pension_hors_repartition() {
@@ -722,6 +728,15 @@ export class ActuelAujourdhui {
 export class Revalorisee {
   constructor(champs) {
     Object.assign(this, champs);
+  }
+
+  /**
+   * La majoration pour enfants servie à l'échéance : celle du départ, menée par son
+   * coefficient, et celle des enfants qui ont eu depuis l'âge de compter.
+   */
+  get majoration_servie() {
+    return this.majoration_enfants * this.coefficient_majoration
+      + (this.majoration_commencee ?? 0.0);
   }
 
   /** La revalorisation, telle que le schéma de l'étape la décrit. */
@@ -745,6 +760,8 @@ export class Revalorisee {
         ...(r.bonification ? { bonification_au_plafond: r.bonification } : {}),
       })),
       majoration: this.coefficient_majoration,
+      ...(this.majoration_commencee
+        ? { majoration_commencee: this.majoration_commencee } : {}),
       mensuel_decembre_2019: this.mensuel_decembre_2019,
       fiabilite: nomFiabilite(this.fiabilite),
     };
@@ -772,9 +789,10 @@ export function avecLeConjoint(pension, debut, montant, coefficient, quand) {
  * jamais la liquidation. Quand les régimes liquident à des dates différentes
  * (`droit/departs.js`), chaque pension part de SA date d'effet et de son
  * montant à cette date ; celle qui n'est pas encore servie à l'échéance n'y
- * est pas.
+ * est pas. L'année d'un départ à venir se lit au départ, ou, `enDecembre`, à sa fin.
  */
-export function faireVivre(simulateur, carriere, resultat, annee = null) {
+export function faireVivre(simulateur, carriere, resultat, annee = null,
+  { enDecembre = false } = {}) {
   const parametres = simulateur.parametres;
   const an = annee === null ? parametres.annee_courante : annee;
   const servie = new PensionServie(simulateur);
@@ -795,7 +813,7 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
   // L'année d'un départ à venir se lit le jour où la dernière de ces pensions
   // prend effet, et non au 31 décembre : ce que la réversion et le cumul en
   // tirent est la pension du départ, avant le relèvement d'un 1er novembre.
-  const fin = an === liquidation && an > parametres.annee_courante
+  const fin = an === liquidation && an > parametres.annee_courante && !enDecembre
     ? datees.reduce((dernier, [, , debut]) => (debut > dernier ? debut : dernier), depart)
     : finDAnnee;
   const pensions = datees.map(([p]) => p);
@@ -814,6 +832,15 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
   }
   // La part de chaque régime dans la majoration pour enfants, plafond compris.
   const partsMajoration = partsDeLaMajoration(resultat.avantages_appliques);
+
+  // Des parts du départ, menées chacune par le coefficient du régime qui la porte.
+  const mener = (parts, coefficients) => {
+    const parRegime = new Map();
+    pensions.forEach((p, rang) => { parRegime.set(p.regime, coefficients[rang]); });
+    for (const code of aVenir) parRegime.set(code, 0.0);
+    return parts.map(([code, part]) => [code, part * (aLEffet.get(code) ?? 1.0)
+      * (parRegime.has(code) ? parRegime.get(code) : 1.0)]);
+  };
 
   const coefficientMoyen = (coefficients) => {
     let masse = 0;
@@ -836,16 +863,19 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
     let masse = 0;
     for (const [, part] of partsMajoration) masse += part;
     if (masse <= 0) return coefficientMoyen(coefficients);
-    const parRegime = new Map();
-    pensions.forEach((p, rang) => { parRegime.set(p.regime, coefficients[rang]); });
-    for (const code of aVenir) parRegime.set(code, 0.0);
     let pondere = 0;
-    for (const [code, part] of partsDeLaMajoration(resultat.avantages_appliques, quand)) {
-      pondere += part * (aLEffet.get(code) ?? 1.0)
-        * (parRegime.has(code) ? parRegime.get(code) : 1.0);
+    for (const [, part] of mener(
+      partsDesEnfantsDuDepart(resultat.avantages_appliques, quand), coefficients)) {
+      pondere += part;
     }
     return pondere / masse;
   };
+
+  // Celle des enfants qui ont eu depuis le départ l'âge que leur régime demande, à
+  // `quand` : la date d'effet ne la servait pas.
+  const commencee = (coefficients, quand) => mener(
+    partsCommencees(resultat.avantages_appliques, quand), coefficients)
+    .reduce((somme, [, part]) => somme + part, 0.0);
 
   // Ce que le plancher de la pension n'a pas des majorations forfaitaires
   // venues à `quand`, et ce que le maximum du jour de la dernière y change, en
@@ -883,8 +913,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
           + bonificationAuPlafondALEcheance(simulateur, servie, p, a, debut, jusqu2019[rang],
             MOIS_DES_TRANCHES, null) : 0.0);
     });
-    mensuel2019 = (somme + majoration * coefficientDeLaMajoration(
-      planchers2019.map(([, , servi]) => servi), MOIS_DES_TRANCHES)) / 12.0;
+    const servis2019 = planchers2019.map(([, , servi]) => servi);
+    mensuel2019 = (somme + (majoration * coefficientDeLaMajoration(servis2019, MOIS_DES_TRANCHES)
+      + commencee(servis2019, MOIS_DES_TRANCHES))) / 12.0;
   }
 
   const regimes = [];
@@ -939,13 +970,26 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
     regimes.push(regime);
   }
   const coefficientMajoration = coefficientDeLaMajoration(coefficients, fin);
-  reviserLeMinimum(simulateur.scenarioActuel, carriere, resultat, regimes, an);
+  const majorationCommencee = commencee(coefficients, fin);
+  reviserLeMinimum(simulateur.scenarioActuel, carriere, resultat, regimes, an,
+    majorationCommencee);
   const majorations = majorerLesPetitesPensions(simulateur.scenarioActuel, resultat,
     datees, regimes, servie, aLEffet, mensuel2019, fin);
   const relevement = releverLesExploitants(simulateur.scenarioActuel, carriere, resultat,
     datees, regimes, servie, aLEffet, mensuel2019, fin);
+  const enfants = majoration * coefficientMajoration + majorationCommencee;
+  const complement = complementALEcheance(simulateur.scenarioActuel, carriere, resultat, datees,
+    servie, mensuel2019, fin, relevement);
   const exploitant = reviserLesExploitants(simulateur.scenarioActuel, resultat, datees,
-    regimes, servie, mensuel2019, fin, majoration * coefficientMajoration);
+    regimes, servie, mensuel2019, fin, enfants,
+    complement === null ? 0.0 : complement.points * complement.valeur);
+  const enCapital = pensions.filter((p) => (p.capital ?? null) !== null).map((p) => p.regime);
+  const enfantsEnCapital = mener(partsDeLaMajoration(resultat.avantages_appliques, fin)
+    .filter(([code]) => enCapital.includes(code)), coefficients)
+    .reduce((somme, [, part]) => somme + part, 0.0);
+  reviserLeComplement(simulateur.scenarioActuel, carriere, resultat, datees,
+    regimes.filter((r) => !enCapital.includes(r.regime)), servie, fin,
+    enfants - enfantsEnCapital, complement);
 
   return new Revalorisee({
     personne: carriere.personne,
@@ -953,6 +997,7 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
     regimes,
     majoration_enfants: majoration,
     coefficient_majoration: coefficientMajoration,
+    ...(majorationCommencee !== 0.0 ? { majoration_commencee: majorationCommencee } : {}),
     mensuel_decembre_2019: mensuel2019,
     fiabilite,
     majorations,
@@ -962,23 +1007,15 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
 }
 
 /**
- * La révision du minimum contributif quand une pension étrangère commence après
- * le départ (R. 173-8) : les pensions que l'écrêtement compte, commencées après
- * le mois du départ et au plus tard en décembre de `annee`, s'ajoutent à la
- * marge qui séparait les pensions du plafond, menée comme le minimum ; ce
- * qu'elles en passent retire au minimum, jamais plus que lui, et à la majoration
- * pour enfants qu'il porte, chaque régime à proportion du sien. Modifie `regimes`
- * en place. Voir `reviser_le_minimum` du Python.
+ * Ce que le minimum contributif perd, et la majoration pour enfants qu'il porte avec
+ * lui, quand les pensions que son écrêtement compte ont gagné `nouvelles` depuis lui
+ * (R. 173-8) : elles s'ajoutent à celles que la marge séparait du plafond, menée comme
+ * le minimum ; ce qu'elles en passent retire au minimum, jamais plus que lui, chaque
+ * régime à proportion du sien. `coefficients`, d'un régime à ce qui mène sa pension ;
+ * les nouvelles et les retraits sont aux euros où ils la mènent.
  */
-export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee) {
-  const ecrete = resultat.minimum_ecrete ?? null;
-  if (ecrete === null || carriere.pensionsEtrangeres.length === 0) {
-    return;
-  }
-  const nouvelles = pensionsALEcretement(moteur, carriere, carriere.dateLiquidation,
-    new DateMois(annee, 12), annee);
-  const coefficients = new Map(regimes.map((r) => [r.regime, r.coefficient]));
-  const parts = ecrete.par_regime.filter(([code]) => coefficients.has(code))
+function retraitsDuMinimum(ecrete, coefficients, nouvelles) {
+  const parts = (ecrete?.par_regime ?? []).filter(([code]) => coefficients.has(code))
     .map(([code, part]) => [code, part, coefficients.get(code)]);
   let servi = 0;
   let somme = 0;
@@ -987,7 +1024,7 @@ export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee) {
     somme += part;
   }
   if (nouvelles <= 0 || servi <= 0) {
-    return;
+    return new Map();
   }
   // Le coefficient du minimum, celui de ses régimes à proportion de leur part :
   // le plafond et la marge le suivent.
@@ -996,11 +1033,29 @@ export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee) {
   const revise = Math.max(0.0, Math.min(ecrete.avant_ecretement * mene,
     (ecrete.marge * mene - nouvelles) / poids));
   const baisse = Math.max(0.0, servi - revise);
-  if (baisse <= 0) {
+  return new Map(baisse <= 0 ? [] : parts.map(([code, part, coefficient]) => [
+    code, part * coefficient / servi * baisse * poids]));
+}
+
+/** Les pensions étrangères commencées après le départ, au plus tard en décembre de `annee`. */
+function etrangeresDepuisLeDepart(moteur, carriere, annee) {
+  return pensionsALEcretement(moteur, carriere, carriere.dateLiquidation,
+    new DateMois(annee, 12), annee);
+}
+
+/**
+ * La révision du minimum contributif quand les autres pensions de l'assuré varient
+ * après le départ (R. 173-8) : une pension étrangère commence au plus tard en décembre
+ * de `annee`, ou la majoration pour enfants, de `commencees`. Modifie `regimes` en place.
+ * Voir `reviser_le_minimum` du Python.
+ */
+export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee, commencees = 0.0) {
+  const retraits = retraitsDuMinimum(resultat.minimum_ecrete,
+    new Map(regimes.map((r) => [r.regime, r.coefficient])),
+    etrangeresDepuisLeDepart(moteur, carriere, annee) + commencees);
+  if (retraits.size === 0) {
     return;
   }
-  const retraits = new Map(parts.map(([code, part, coefficient]) => [
-    code, part * coefficient / servi * baisse * poids]));
   for (const r of regimes) {
     r.revision = retraits.get(r.regime) ?? 0.0;
     r.aujourd_hui = servieALEcheance(r);
@@ -1032,7 +1087,8 @@ export function auCentime(montant) {
  * menée jusqu'à l'échéance `fin` : théorique, au prorata de la durée cotisée
  * dans le régime ; retenue sous le plafond du régime, au prorata de sa durée
  * validée ; servie sous le plafond tous régimes de L. 173-2 ; révisée quand une
- * pension française commence après ; revalorisée ensuite par L. 161-23-1.
+ * pension française, ou la majoration pour enfants, commence après ; revalorisée
+ * ensuite par L. 161-23-1.
  * Le versement forfaitaire unique n'en a pas (circulaire).
  * Modifie `regimes` en place, la majoration de chacun en euros de l'échéance,
  * et rend le calcul de la caisse, régime par régime. Voir
@@ -1056,21 +1112,29 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
   }
   if (ouvertes.length === 0) return [];
   const due = ouvertes[0][3];
-  const enfants = new Map();
-  for (const [code, part] of partsDeLaMajoration(resultat.avantages_appliques, due)) {
-    enfants.set(code, (enfants.get(code) ?? 0.0) + part);
-  }
 
   // Chaque pension servie le mois `quand`, en euros par mois, au centime, sans
-  // sa surcote, majoration pour enfants comprise ; et ce qui l'y a menée. Une
-  // prestation versée en capital n'est pas servie.
+  // sa surcote, majoration pour enfants comprise, et sans ce que le minimum
+  // contributif cède à celle qui a commencé depuis lui ; et ce qui l'y a menée.
+  // Une prestation versée en capital n'est pas servie.
   const mensuellesAu = (quand) => {
+    const duMois = `${quand.slice(0, 7)}-31`;
+    const enfants = new Map(partsReunies(
+      partsDeLaMajoration(resultat.avantages_appliques, duMois)));
+    const coefficients = new Map(datees
+      .filter(([pension, , debut]) => debut <= quand
+        && (pension.capital === null || pension.capital === undefined))
+      .map(([pension, a, debut]) => [pension.regime,
+        servie.coefficient(pension, a, debut, quand, mensuel2019)[0]]));
+    const retraits = retraitsDuMinimum(resultat.minimum_ecrete, coefficients,
+      partsCommencees(resultat.avantages_appliques, duMois).reduce((somme, [code, part]) => somme
+        + part * (aLEffet.get(code) ?? 1.0) * (coefficients.get(code) ?? 0.0), 0.0));
     const servies = new Map();
     for (const [pension, a, debut, montant] of datees) {
-      if (debut > quand || (pension.capital !== null && pension.capital !== undefined)) {
+      if (!coefficients.has(pension.regime)) {
         continue;
       }
-      const coefficient = servie.coefficient(pension, a, debut, quand, mensuel2019)[0];
+      const coefficient = coefficients.get(pension.regime);
       const surcote = pension.montant > 0
         ? montant * (pension.hors_ecretement ?? 0.0) / pension.montant : 0.0;
       const enfant = (enfants.get(pension.regime) ?? 0.0) * (aLEffet.get(pension.regime) ?? 1.0);
@@ -1082,7 +1146,8 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
       // bonification des navigants au plafond du jour s'y ajoutent.
       const aNouveau = (liquideeANouveauALEcheance(servie, pension, a, debut, montant,
         coefficient, quand, mensuel2019) + bonificationAuPlafondALEcheance(moteur, servie,
-        pension, a, debut, coefficient, quand, mensuel2019)) / 12.0;
+        pension, a, debut, coefficient, quand, mensuel2019)
+        - (retraits.get(pension.regime) ?? 0.0)) / 12.0;
       servies.set(pension.regime, [auCentime(mensuelle + aNouveau), coefficient]);
     }
     return servies;
@@ -1127,11 +1192,14 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
   };
 
   // Une pension française qui commence après le mois où la majoration est due
-  // la révise, à sa date : la dernière vaut.
-  const nouvelles = datees
-    .filter(([pension, , debut]) => due < debut && debut <= fin
-      && (pension.capital === null || pension.capital === undefined))
-    .map(([, , debut]) => debut).sort();
+  // la révise, à sa date, et la majoration pour enfants, « au premier jour du
+  // mois » où elle commence (R. 173-8) : la dernière vaut.
+  const nouvelles = [...datees
+    .filter(([pension]) => pension.capital === null || pension.capital === undefined)
+    .map(([, , debut]) => debut),
+  ...resultat.avantages_appliques.flatMap((avantage) => (avantage.a_venir ?? []).slice(1)
+    .map(([jour]) => `${jour.slice(0, 7)}-01`))]
+    .filter((jour) => due < jour && jour <= fin).sort();
   const quand = nouvelles.length > 0 ? nouvelles[nouvelles.length - 1] : due;
   const mene = servie.revalorisations.generale(due, quand, false, null)[0];
   const servies = serviesSousLePlafond(quand, mene);
@@ -1159,6 +1227,21 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
 export const FICHE_DU_RELEVEMENT = "relevement_des_exploitants_2023";
 
 /**
+ * Le complément différentiel que ce relèvement ouvre le jour où il est dû, au SMIC et à la
+ * pension majorée de ce jour-là, sur la pension de base, la RCO sans lui et le total des
+ * pensions personnelles ; `debut` est la date d'effet de la pension de base.
+ */
+function complementDuRelevement(moteur, carriere, chef, regle, debut, valeurPoint) {
+  const due = String(regle.due_le);
+  const smic = [regle.smic_net_horaire, fiabiliteDepuisTexte(regle.fiabilite)];
+  const pmr = moteur.pensionMajoreeReference.montant(
+    moteur.pensionMajoreeReference.regle(debut).montant || "pmr_chef",
+    ...due.split("-").slice(0, 2).map(Number));
+  return (base, rco, personnelles) => complementDifferentiel(moteur, carriere, chef.eligible,
+    base, rco, chef.points + chef.gratuits, valeurPoint, personnelles, due, smic, pmr);
+}
+
+/**
  * Le relèvement des pensions des exploitants prises avant le 1er septembre 2023
  * (loi n° 2023-270, article 18, VI), mené jusqu'à l'échéance `fin` : le taux
  * plein ouvre depuis ce jour les points gratuits de la RCO et son complément
@@ -1184,7 +1267,6 @@ export function releverLesExploitants(moteur, carriere, resultat, datees, regime
       || valeur === null || valeur[0] <= 0) {
     return null;
   }
-  const smic = [regle.smic_net_horaire, fiabiliteDepuisTexte(regle.fiabilite)];
   let points = 0;
   if (!chef.complement && moteur.complementDifferentielRco.regle(debut).existe) {
     // Les pensions servies ce jour-là, majorations pour enfants comprises, les
@@ -1207,12 +1289,8 @@ export function releverLesExploitants(moteur, carriere, resultat, datees, regime
     for (const [montant, majoration] of servies.values()) personnelles += montant + majoration;
     personnelles += gratuits
       + pensionsEtrangeresServies(moteur.macro, carriere, new DateMois(annee, mois));
-    const pmr = moteur.pensionMajoreeReference.montant(
-      moteur.pensionMajoreeReference.regle(debut).montant || "pmr_chef", annee, mois);
-    const differentiel = complementDifferentiel(
-      moteur, carriere, chef.eligible, servies.get(chef.regime)[0],
-      servies.get(RCO)[0] + gratuits, chef.points + chef.gratuits, valeur[0],
-      personnelles, due, smic, pmr);
+    const differentiel = complementDuRelevement(moteur, carriere, chef, regle, debut, valeur[0])(
+      servies.get(chef.regime)[0], servies.get(RCO)[0] + gratuits, personnelles);
     points = differentiel === null ? 0 : differentiel.points;
   }
   if (chef.gratuits <= 0 && points <= 0) return null;
@@ -1221,7 +1299,7 @@ export function releverLesExploitants(moteur, carriere, resultat, datees, regime
     / servie.coefficient(pension, a, depuis, due, mensuel2019)[0];
   const relevement = {
     date: due, points_gratuits: chef.gratuits, points_complement: points,
-    valeur_point: valeur[0], smic_net: smic[0], coefficient,
+    valeur_point: valeur[0], smic_net: regle.smic_net_horaire, coefficient,
     a_l_echeance: (chef.gratuits + points) * valeur[0] * coefficient,
   };
   for (const r of regimes) {
@@ -1234,6 +1312,79 @@ export function releverLesExploitants(moteur, carriere, resultat, datees, regime
 }
 
 /**
+ * Le complément différentiel de la RCO à l'échéance `fin` (L. 732-63) : le jour `depuis` où
+ * il a commencé — le départ, ou le relèvement de septembre 2023 —, ses `points`, ce que le
+ * point sert à l'échéance, et `refait`, qui le recalcule aux euros de ce jour sur la pension
+ * de base, la RCO sans lui et le total des pensions personnelles ; sans `refait` avant
+ * novembre 2021, où ce total ne le plafonnait pas. `null` sans RCO servie par points.
+ */
+function complementALEcheance(moteur, carriere, resultat, datees, servie, mensuel2019, fin,
+  relevement) {
+  const chef = resultat.chef_d_exploitation ?? null;
+  const base = datees.find(([p]) => p.regime === chef?.regime);
+  const rco = datees.find(([p]) => p.regime === RCO);
+  if (base === undefined || rco === undefined
+      || (rco[0].capital !== null && rco[0].capital !== undefined)) {
+    return null;
+  }
+  const [pension, a, debut] = rco;
+  if (relevement !== null && relevement.points_complement > 0) {
+    return {
+      base: chef.regime, depuis: relevement.date, points: relevement.points_complement,
+      valeur: relevement.valeur_point * relevement.coefficient,
+      refait: complementDuRelevement(moteur, carriere, chef,
+        moteur.fichesDatees.regle(FICHE_DU_RELEVEMENT, base[2]), base[2], relevement.valeur_point),
+    };
+  }
+  const valeur = liquider.valeurDuPoint(moteur, RCO, debut);
+  if (valeur === null || valeur[0] <= 0) return null;
+  let montant = 0.0;
+  for (const avantage of resultat.avantages_appliques) {
+    if (avantage.code === "complement_differentiel_rco") montant += avantage.montant;
+  }
+  montant *= pension.date_effet != null && pension.montant
+    ? pension.montant_a_l_effet / pension.montant : 1.0;
+  const regle = moteur.complementDifferentielRco.regle(debut);
+  return {
+    base: chef.regime, depuis: debut, points: montant / valeur[0],
+    valeur: valeur[0] * servie.coefficient(pension, a, debut, fin, mensuel2019)[0],
+    refait: !regle.existe || !regle.plafond_tous_regimes ? null
+      : (deBase, complementaire, personnelles) => complementDifferentiel(moteur,
+        resultat.exploitant_agricole.carriere, chef.eligible, deBase, complementaire,
+        chef.points, valeur[0], personnelles),
+  };
+}
+
+/**
+ * La révision du complément différentiel de la RCO, « lorsque le montant des pensions de
+ * retraite de droit propre a varié », à compter du mois qui suit (D. 732-166-5-2) : refait en
+ * entier sur les pensions `regimes` servies à l'échéance `fin`, donc sans celles qu'un
+ * versement unique a remplacées, et leurs majorations pour enfants `enfants`, ramenées aux
+ * euros de son premier jour par ce qui revalorise son plafond, L. 161-23-1.
+ * Modifie la RCO de `regimes` en place, après la pension majorée de référence.
+ */
+export function reviserLeComplement(moteur, carriere, resultat, datees, regimes, servie, fin,
+  enfants, complement) {
+  if ((complement?.refait ?? null) === null || !modificationConstatee(carriere, datees,
+    resultat.avantages_appliques, complement.depuis, fin)) {
+    return;
+  }
+  const [annee, mois] = fin.split("-").map(Number);
+  const servi = complement.points * complement.valeur;
+  const montants = new Map(regimes.map((r) => [r.regime,
+    servieALEcheance(r) - (r.regime === RCO ? servi : 0.0)]));
+  let personnelles = enfants
+    + pensionsEtrangeresServies(moteur.macro, carriere, new DateMois(annee, mois));
+  for (const montant of montants.values()) personnelles += montant;
+  const plafond = servie.revalorisations.generale(complement.depuis, fin, false, null)[0];
+  const refait = complement.refait((montants.get(complement.base) ?? 0.0) / plafond,
+    montants.get(RCO) / plafond, personnelles / plafond);
+  const rco = regimes.find((r) => r.regime === RCO);
+  rco.revision = (complement.points - (refait === null ? 0 : refait.points)) * complement.valeur;
+  rco.aujourd_hui = servieALEcheance(rco);
+}
+
+/**
  * L'étape « foyer et net » à l'échéance de `vivante` : l'ASPA d'aujourd'hui,
  * comme à la liquidation, différentielle, sur TOUTES les pensions — le RAFP
  * compris —, et à 65 ans révolus dans l'année, à l'âge de l'inapte pour lui
@@ -1242,7 +1393,7 @@ export function releverLesExploitants(moteur, carriere, resultat, datees, regime
 export function foyerALEcheance(simulateur, carriere, vivante) {
   let ressources = 0;
   for (const r of vivante.regimes) ressources += r.aujourd_hui;
-  ressources += vivante.majoration_enfants * vivante.coefficient_majoration;
+  ressources += vivante.majoration_servie;
   return foyerEtNet(
     simulateur.scenarioActuel, carriere.personne, dateIso(vivante.annee, 12, 31),
     vivante.annee, ressources,
@@ -1265,6 +1416,8 @@ export function aujourdHui(vivante, foyer, resultat) {
     regimes: vivante.regimes,
     majoration_enfants: vivante.majoration_enfants,
     coefficient_majoration: vivante.coefficient_majoration,
+    ...(vivante.majoration_commencee
+      ? { majoration_commencee: vivante.majoration_commencee } : {}),
     minimum_vieillesse_au_depart: aspaAuDepart,
     minimum_vieillesse: foyer.minimumVieillesse,
     mensuel_decembre_2019: vivante.mensuel_decembre_2019,
@@ -1616,10 +1769,11 @@ export const PMR_UNIQUE = "2022-01-01";
  * par les revalorisations, à temps pour réviser sa majoration à l'échéance
  * `fin` (D. 732-114, la révision prenant effet le mois qui suit) : la
  * réversion du régime ouverte depuis, au plus tard le mois de l'échéance ;
- * une pension étrangère ou une autre pension de `datees` commencée depuis, au
- * plus tard le mois qui précède. Voir `modification_constatee` du Python.
+ * une pension étrangère, une autre pension de `datees` ou une étape de la
+ * majoration pour enfants d'`avantages`, qui peut tomber dans le mois du départ,
+ * commencée depuis, au plus tard le mois qui précède.
  */
-export function modificationConstatee(carriere, datees, debut, fin) {
+export function modificationConstatee(carriere, datees, avantages, debut, fin) {
   const rang = (jour) => {
     const [annee, mois] = jour.split("-").map(Number);
     return new DateMois(annee, mois).rang;
@@ -1633,7 +1787,10 @@ export function modificationConstatee(carriere, datees, debut, fin) {
   if (carriere.pensionsEtrangeres.some((p) => depart < p.debut.rang && p.debut.rang < echeance)) {
     return true;
   }
-  return datees.some(([, , d]) => depart < rang(d) && rang(d) < echeance);
+  const jours = [...datees.map(([, , jour]) => jour),
+    ...avantages.flatMap((avantage) => [avantage.a_venir, avantage.a_charge]
+      .flatMap((etapes) => (etapes ?? []).slice(1).map(([jour]) => jour)))];
+  return jours.some((jour) => debut < jour && rang(jour) < echeance);
 }
 
 /**
@@ -1646,12 +1803,13 @@ export function modificationConstatee(carriere, datees, debut, fin) {
  * pension prise de 2009 à 2021 ; la révision, quand la situation familiale ou
  * les ressources ont changé depuis le départ (D. 732-114,
  * `modificationConstatee`), qui refait à l'échéance la majoration d'une
- * pension prise depuis 2009 à la règle de sa date d'effet. Modifie la base de
- * `regimes` en place et rend le calcul, ou `null`. Voir
- * `reviser_les_exploitants` du Python.
+ * pension prise depuis 2009 à la règle de sa date d'effet, sans y compter le
+ * complément différentiel `complement`, qui se calcule après elle, comme à la
+ * liquidation. Modifie la base de `regimes` en place et rend le calcul, ou
+ * `null`. Voir `reviser_les_exploitants` du Python.
  */
 export function reviserLesExploitants(moteur, resultat, datees, regimes, servie, mensuel2019,
-  fin, enfants) {
+  fin, enfants, complement) {
   const exploitant = resultat.exploitant_agricole ?? null;
   if (exploitant === null) return null;
   const datee = datees.find(([p]) => p.regime === exploitant.regime);
@@ -1712,10 +1870,11 @@ export function reviserLesExploitants(moteur, resultat, datees, regimes, servie,
     }
   } else if (PMR_DES_PENSIONS_PRISES_AVANT <= debut && (
     (debut < PMR_UNIQUE && PMR_UNIQUE <= fin)
-    || modificationConstatee(carriere, datees, debut, fin))) {
+    || modificationConstatee(carriere, datees, resultat.avantages_appliques, debut, fin))) {
+    const unique = debut < PMR_UNIQUE && PMR_UNIQUE <= fin;
     const servieAuDepart = (exploitant.pmr ?? 0.0) * coefficient;
     let base = 0.0;
-    let ressources = enfants - servieAuDepart;
+    let ressources = enfants - servieAuDepart - (unique ? 0.0 : complement);
     for (const r of regimes) {
       const montant = servieALEcheance(r);
       if (r.regime === exploitant.regime) base = montant - servieAuDepart;
@@ -1726,7 +1885,7 @@ export function reviserLesExploitants(moteur, resultat, datees, regimes, servie,
       new DateMois(anneeFin, moisFin));
     // La PMR unique, à la règle des pensions dues ; la révision, à celle de
     // la date d'effet, que la liquidation a servie.
-    const reglePmr = !(debut < PMR_UNIQUE && PMR_UNIQUE <= fin) ? null : {
+    const reglePmr = !unique ? null : {
       ...moteur.pensionMajoreeReference.regle(
         fin < DERNIERE_REGLE_DES_PENSIONS_PRISES_AVANT
           ? fin : DERNIERE_REGLE_DES_PENSIONS_PRISES_AVANT),

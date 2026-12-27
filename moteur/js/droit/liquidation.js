@@ -14,8 +14,8 @@
 
 import { formatFixe } from "../format.js";
 import { Fiabilite } from "../serie.js";
-import { dateDEffet } from "./commun.js";
-import { FICHES, completer } from "./completer.js";
+import { dateDEffet, partsCommencees } from "./commun.js";
+import { FICHES, agesDesEnfants, completer } from "./completer.js";
 import { GENERALE } from "./etranger.js";
 import { liquiderChaqueRegime } from "./liquider.js";
 import { ouvrir } from "./ouvrir.js";
@@ -543,7 +543,8 @@ export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouver
     // salaires de l'année qui commence ; ramenée aux euros de la fin du régime.
     const auDernierJour = moteur.macro.coefficientRevalorisationSalaires(
       extinction - 1, extinction);
-    const auRegime = regime.total / auDernierJour;
+    const auRegime = (regime.total
+      + majorationProjetee(moteur, carriere, maintenue, regime, code)) / auDernierJour;
     // Les reconstituées, « sur la base de la valeur et du nombre de points
     // acquis au 31 décembre 2005 » : le régime général ramené de même ; les
     // points, à la valeur du 1er janvier, qui est encore celle de 2005.
@@ -564,6 +565,22 @@ export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouver
     };
   }
   return null;
+}
+
+/**
+ * Ce que la pension du régime fermé garantit en plus pour les enfants qu'elle ne compte
+ * pas encore à sa fin : « Les bonifications et majorations sont celles auxquelles peut
+ * prétendre l'agent actif à sa date projetée de départ à la retraite à taux plein sur la
+ * base de ses seuls enfants nés avant le 1er janvier 2006 » (dispositif, article 9, A).
+ * Cette date est lue au départ ; un enfant né depuis la fin du régime n'a l'âge qu'après
+ * `veille`, le dernier jour où l'un des autres l'atteint.
+ */
+function majorationProjetee(moteur, carriere, maintenue, regime, code) {
+  const age = agesDesEnfants(moteur, maintenue).get(code)?.age_de_l_enfant ?? 0;
+  const veille = `${maintenue.anneeLiquidation - 1 + age}-12-31`;
+  const depart = dateDEffet(carriere);
+  return partsCommencees(regime.avantages, depart < veille ? depart : veille)
+    .reduce((somme, [, part]) => somme + part, 0.0);
 }
 
 /** Les deux liquidations fictives du régime fermé, déjà faites, par moteur. */

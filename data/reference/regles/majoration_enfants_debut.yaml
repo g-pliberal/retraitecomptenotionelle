@@ -1,0 +1,341 @@
+schema_version: 1
+id: majoration_enfants_debut
+intitule: >-
+  Le jour où l'enfant compte dans la majoration de pension. Dans la fonction publique civile et
+  militaire, à la CNRACL, au FSPOEIE, à la Banque de France, au SEITA, à l'Opéra, à la
+  Comédie-Française, chez les députés et les membres du CESE, pour les personnels de la caisse des
+  mines et de la CCI de Paris et dans les chemins de fer secondaires, à ses seize ans ; à la CRPCEN,
+  au premier jour du mois qui les suit ; aux industries électriques et gazières, à ses seize ans
+  jusqu'en juin 2008, puis au premier jour du mois qui suit ses neuf ans. Le départ ne sert que la
+  part des enfants qui ont cet âge ; chacun des autres ajoute la sienne quand il l'atteint.
+domaine: enfants
+regimes: [fonction_publique_etat, cnracl, fspoeie, banque_de_france, crpcen, seita, opera_de_paris, comedie_francaise, assemblees_parlementaires, cese_membres, canssm_personnel, cci_paris, chemins_fer_secondaires, ieg]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- enfant.naissance, déclarée, ou présumée aux trente ans du parent
+- >-
+  aux industries électriques et gazières, l'invalidité à 80 % de l'enfant, et le jour où elle est
+  reconnue
+- le taux et le plafond de la majoration, aux fiches qui les portent
+- liquidation.date_effet
+ecrit:
+- >-
+  la majoration pour enfants servie au départ, celle des seuls enfants qui ont l'âge, et ses étapes
+  (`a_venir`), une à chaque jour où un autre se met à compter
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le moteur
+# (`agesDesEnfants`, moteur/js/droit/completer.js) lit `ages` : pour chaque groupe de régimes,
+# `age_de_l_enfant`, celui où il compte, et `commence`, le jour où sa part commence quand il a cet
+# âge après le départ, `anniversaire` ou `mois_suivant`. Un régime qu'aucun groupe ne nomme
+# compte l'enfant dès sa naissance : le régime général, les régimes alignés et les mines majorent la
+# pension de qui a « eu au moins trois enfants ». La complémentaire et l'ASV des médecins ne le
+# disent pas de toutes leurs années : voir les approximations.
+versions:
+- id: seize_ans
+  statut: lue
+  textes:
+  - id: JORFTEXT000000522949
+    reference: >-
+      loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions
+      militaires, lue au fac-similé du Journal officiel du 15 avril 1924, p. 3495
+    article: article 2
+    publie_le: 1924-04-15
+    citation: >-
+      « majorée de 10 p. 100 pour tous titulaires ayant élevé trois enfants jusqu'à l'âge de seize
+      ans »
+    lu_le: 2026-12-06
+  - id: JORFTEXT000000664989
+    article: décret du 30 juin 1939, article 28 (CRPCEN), fac-similé du JO du 2 juillet 1939
+    publie_le: 1939-07-02
+    citation: >-
+      « La pension est augmentée de 10 p. 100 pour tout assuré, de l'un ou l'autre sexe ayant élevé
+      au moins trois enfants jusqu'à l'âge de seize ans. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006632496
+    article: décret n° 46-1541, annexe 3, article 5, paragraphe 1 (IEG)
+    en_vigueur: 1946-06-01
+    citation: >-
+      « Les titulaires des prestations pensions fixées aux articles précédents de la présente annexe
+      ayant élevé des enfants jusqu'à l'âge de seize ans, bénéficieront des majorations suivantes »
+    lu_le: 2026-12-27
+  - {id: JORFTEXT000000684723, article: "loi n° 48-1450 du 20 septembre 1948, article 18, V : « ayant élevé au moins trois enfants jusqu'à l'âge de seize ans »", en_vigueur: 1948-09-21, lu_le: 2026-11-22}
+  - id: JORFTEXT000000317886
+    article: décret n° 51-721 du 8 juin 1951, article 25 (CRPCEN), fac-similé du JO du 9 juin 1951
+    publie_le: 1951-06-09
+    citation: "« Pour tout assuré de l'un ou l'autre sexe ayant élevé au moins trois enfants jusqu'à l'âge de seize ans »"
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006773234, article: "décret n° 51-721, article 25, rédaction de 1985 : la même phrase", en_vigueur: 1985-10-12, lu_le: 2026-12-27}
+  - id: LEGIARTI000006324645
+    article: décret n° 62-766, article 118 (SEITA)
+    en_vigueur: 1962-07-11
+    citation: >-
+      « Pour les titulaires ayant élevé au moins trois enfants jusqu'à l'âge de seize ans, la pension
+      est majorée de 10 p. 100 pour les trois premiers enfants et de 5 p. 100 par enfant au-delà du
+      troisième. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006368224
+    article: décret n° 65-773, article 19 (CNRACL)
+    en_vigueur: 1965-09-12
+    citation: >-
+      « Le bénéfice de la majoration est accordé : Soit au moment où l'enfant atteint l'âge de seize
+      ans ; Soit au moment où, postérieurement à l'âge de seize ans, il remplit la condition visée au
+      paragraphe III ci-dessus. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006368225, article: "décret n° 65-773, article 19 : la même phrase", en_vigueur: 1977-12-31, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006368226, article: "décret n° 65-773, article 19 : la même phrase", en_vigueur: 1985-11-19, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006765568, article: "décret n° 68-382, article 18 (Opéra) : la même phrase", en_vigueur: 1968-04-30, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006765569, article: "décret n° 68-382, article 18 : la même phrase", en_vigueur: 1995-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006765449, article: "décret n° 68-960, article 16 (Comédie-Française) : la même phrase", en_vigueur: 1968-11-07, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006765450, article: "décret n° 68-960, article 16 : la même phrase", en_vigueur: 1993-03-25, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006757577, article: "loi du 22 juillet 1922, article 12, 4° (chemins de fer secondaires) : la même phrase", en_vigueur: 1970-02-14, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006766757, article: "décret n° 65-836, article 11 (FSPOEIE) : la même phrase", en_vigueur: 1978-03-19, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006766758, article: "décret n° 65-836, article 11 : la même phrase", en_vigueur: 1985-03-10, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006362713, article: "code des pensions civiles et militaires de retraite, L. 18, IV : la même phrase", en_vigueur: 1982-07-14, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006362714, article: "même code, L. 18, IV : la même phrase", en_vigueur: 1991-07-27, lu_le: 2026-12-27}
+  - id: LEGIARTI000006775259
+    article: décret n° 90-1215, article 94 (CRPCEN)
+    en_vigueur: 1990-12-30
+    citation: >-
+      « Le bénéfice de la majoration est accordé aux retraités dont les enfants atteignent seize ans
+      après la liquidation de leur pension. » ; « Elle prend effet au premier jour du mois suivant la
+      date à laquelle les conditions sont remplies dans la limite de la prescription quinquennale. »
+    lu_le: 2026-12-27
+  - id: JORFARTI000021334678
+    article: statut de la Caisse autonome nationale de la sécurité sociale dans les mines, article 40
+    en_vigueur: 1993-09-21
+    publie_le: 2009-11-26
+    citation: >-
+      « Les dispositions applicables aux agents réunissant quinze ans de services à la caisse
+      autonome nationale sont, par référence, celles du code des pensions civiles et
+      militaires de retraite. »
+    lu_le: 2026-12-27
+  - id: JORFTEXT000000752576
+    article: règlement annexé au décret n° 97-1325, titre A, article 6 (CCI de Paris)
+    en_vigueur: 1998-01-01
+    citation: >-
+      « La pension est majorée de 10 % pour tout agent ayant élevé trois enfants jusqu'à l'âge de
+      seize ans et de 5 % pour chaque enfant au-delà du troisième. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006400887
+    article: décret n° 2003-1306, article 24, IV (CNRACL)
+    en_vigueur: 2004-01-01
+    citation: >-
+      « 1° Est mis en paiement au moment où l'enfant atteint l'âge de seize ans si la condition
+      mentionnée au III est déjà remplie au moment de la concession de la pension ; 2° Est accordé et
+      mis en paiement sur demande au moment où, postérieurement à l'âge de seize ans, il remplit la
+      condition visée au III. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006400888, article: "décret n° 2003-1306, article 24, IV : les mêmes phrases", en_vigueur: 2006-12-13, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006781490, article: "décret n° 2004-1056, article 20, IV (FSPOEIE) : les mêmes phrases", en_vigueur: 2004-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006781491, article: "décret n° 2004-1056, article 20, IV : les mêmes phrases", en_vigueur: 2006-12-13, lu_le: 2026-12-27}
+  - id: LEGIARTI000006778516
+    article: décret n° 2007-262, annexe, article 35, III (Banque de France)
+    en_vigueur: 2007-02-28
+    citation: >-
+      « soit au moment de la liquidation de la pension, si l'enfant a déjà atteint l'âge de seize ans
+      ou s'il a cessé d'être à charge dans les conditions prévues au II ci-dessus ; - soit
+      ultérieurement, au moment où l'enfant atteint l'âge de seize ans ou cesse, après cet âge, d'être
+      à charge. »
+    lu_le: 2026-12-27
+  nee_de: JORFTEXT000000522949
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    droit: >-
+      le parent reçoit la majoration des trois premiers enfants quand le troisième a seize ans, et la
+      part de chaque enfant de plus quand celui-ci les a, au jour de l'anniversaire si la pension est
+      déjà servie, au premier jour du mois qui suit à la CRPCEN
+    conditions: >-
+      l'enfant a été élevé neuf ans avant ses seize ans, ce que le modèle présume de tout enfant
+      déclaré
+    parametres:
+      existe: true
+      ages:
+      - regimes: [fonction_publique_etat, cnracl, fspoeie, banque_de_france, seita, opera_de_paris, comedie_francaise, assemblees_parlementaires, cese_membres, canssm_personnel, cci_paris, chemins_fer_secondaires, ieg]
+        age_de_l_enfant: 16
+        commence: anniversaire
+      - regimes: [crpcen]
+        age_de_l_enfant: 16
+        commence: mois_suivant
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (majoration pour enfants, seize ans, pension déjà
+    servie) : des questions parlementaires et des formulaires, aucun calcul d'avant 2008
+- id: neuf_ans_aux_industries_electriques
+  statut: lue
+  textes:
+  - id: LEGIARTI000019226006
+    article: décret n° 46-1541, annexe 3, article 21 (IEG)
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Une majoration de pension est accordée aux pensionnés ayant eu à leur charge au moins trois
+      enfants pendant neuf années avant leur vingtième anniversaire. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000052046924
+    article: "même article, III : la rédaction en vigueur garde la phrase de 2008"
+    en_vigueur: 2025-08-06
+    citation: >-
+      « En cas de décès de l'ouvrant droit avant la constitution des neuf ans de charge, la majoration
+      pour enfants est reportée sur les prestations servies aux ayants droit à compter du premier jour
+      du mois suivant la date où les conditions de charge se trouvent remplies. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000019138600, article: "décret n° 68-382, article 18 (Opéra) : « Soit au moment où l'enfant atteint l'âge de seize ans »", en_vigueur: 2008-07-05, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019375488, article: "décret n° 90-1215, article 94 (CRPCEN) : la phrase de 1990", en_vigueur: 2008-08-24, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047909826, article: "décret n° 90-1215, article 94 : la phrase de 1990", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000025076852, article: "code des pensions civiles et militaires de retraite, L. 18, IV : « Soit au moment où l'enfant atteint l'âge de seize ans »", en_vigueur: 2012-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047453210, article: "même code, L. 18, IV : la même phrase ; au III, la condition des neuf ans tombe pour tout enfant décédé", en_vigueur: 2023-04-16, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047456782, article: "même code, L. 18, IV : la même phrase", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047985951, article: "décret n° 2003-1306, article 24, IV (CNRACL) : les phrases de 2004", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047985989, article: "décret n° 2004-1056, article 20, IV (FSPOEIE) : les phrases de 2004", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047909725, article: "décret n° 2007-262, annexe, article 35, III (Banque de France) : les phrases de 2007", en_vigueur: 2025-01-01, lu_le: 2026-12-27}
+  - id: JORFARTI000036376125
+    article: règlement de la Caisse de pensions des députés et des anciens députés, article 25, 4
+    publie_le: 2018-01-04
+    citation: "« Le bénéfice de la majoration est accordé : - soit au moment où l'enfant atteint l'âge de 16 ans »"
+    lu_le: 2026-12-27
+  - reference: >-
+      règlement de la caisse de retraites des membres du Conseil économique, social et
+      environnemental au 1er janvier 2025 (site du Conseil, hors Journal officiel)
+    article: article 18
+    en_vigueur: 2025-01-01
+    citation: "« trois enfants, au moins, élevés jusqu'à l'âge de 16 ans »"
+    lu_le: 2026-10-13
+    empreinte: sha256:348a9bc8a02677bd6329328e111da01b3a841faa53b0a357f883defd84c91c1f
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      la même règle, sauf aux industries électriques et gazières : l'enfant y compte quand le parent
+      l'a eu neuf ans à charge, et sa part commence au premier jour du mois qui suit ; l'invalidité à
+      80 % reconnue après le départ, de même
+    conditions: >-
+      l'enfant est à la charge de son parent depuis sa naissance, ce que le modèle présume
+    parametres:
+      existe: true
+      ages:
+      - regimes: [fonction_publique_etat, cnracl, fspoeie, banque_de_france, seita, opera_de_paris, comedie_francaise, assemblees_parlementaires, cese_membres, canssm_personnel, cci_paris, chemins_fer_secondaires]
+        age_de_l_enfant: 16
+        commence: anniversaire
+      - regimes: [crpcen]
+        age_de_l_enfant: 16
+        commence: mois_suivant
+      - regimes: [ieg]
+        age_de_l_enfant: 9
+        commence: mois_suivant
+  exemples:
+  - >-
+    CNIEG, circulaire n° 2024/02, § 4 : « Monsieur X décède alors que ses enfants sont âgés de 12, 15
+    et 7 ans. La veuve de Monsieur X bénéficie d'une pension de réversion le 1er jour du mois qui suit
+    le décès de son conjoint sans majoration pour enfant. Dès que le troisième enfant aura réalisé la
+    condition de charge, c'est-à-dire à son neuvième anniversaire, la veuve de Monsieur X pourra
+    prétendre à un droit à majoration pour enfants à hauteur de 10% »
+approximations:
+- version: [seize_ans]
+  ecart: >-
+    Le texte de chaque régime est prêté aux dates d'avant sa première rédaction lue, comme l'est déjà
+    son barème : la Banque de France avant février 2007, l'Opéra et la Comédie-Française avant 1968,
+    le SEITA avant 1962, la CNRACL avant 1965, les députés avant 2018, les membres du CESE avant 2025,
+    les personnels de la caisse des mines avant septembre 1993 et ceux de la CCI de Paris avant 1998 ;
+    le premier jour du mois suivant, à la CRPCEN, vient du décret de 1990.
+  effet: >-
+    ces pensions attendent les seize ans ; un règlement plus ancien qui servirait la majoration plus tôt
+    leur donnerait 10 % de plus quelques années
+- version: [seize_ans, neuf_ans_aux_industries_electriques]
+  ecart: >-
+    Le règlement du CESE et celui de la CCI de Paris demandent des enfants élevés jusqu'à seize ans sans
+    dire quel jour la majoration d'une pension déjà servie commence : le modèle y lit l'anniversaire,
+    comme au code des pensions.
+  effet: un mois au plus, si la caisse attend le mois suivant
+- version: [seize_ans]
+  ecart: >-
+    La pension des industries électriques et gazières prise avant juillet 2008 attend les seize ans de
+    l'enfant, même après cette date. Le décret n° 2008-627 remplace l'annexe sans régler le sort de ces
+    pensions, et l'article 21 parle des « pensionnés » : la caisse a pu servir la majoration dès juillet
+    2008 à qui avait eu trois enfants neuf ans à charge.
+  effet: >-
+    pour un agent né en janvier 1952 et parti en février 2007, dont le troisième enfant est né en septembre
+    2012, rien avant septembre 2028, quand neuf ans à charge lui donneraient 3 112 € par an depuis octobre
+    2021 ; aucun pour qui n'a plus d'enfant de moins de seize ans
+- version: [seize_ans, neuf_ans_aux_industries_electriques]
+  ecart: >-
+    Les complémentaires majorent dès le départ. L'Arrco demandait pourtant, pour ses points de 1999 à
+    2011, des enfants élevés « pendant 9 ans avant l'âge de 16 ans » (fiche
+    `majoration_enfants_agirc_arrco`), et la complémentaire des médecins, en 1964, des enfants élevés
+    « jusqu'à l'âge de seize ans » (arrêté du 16 janvier 1964, fiche `carmf_asv_minoration_enfants`), sans
+    que ces textes disent quand la majoration d'une pension déjà servie commence.
+  effet: >-
+    pour qui part avant les neuf ans, ou les seize ans, de son troisième enfant, une majoration servie trop
+    tôt sur ces points
+- version: [seize_ans, neuf_ans_aux_industries_electriques]
+  ecart: >-
+    La part d'un enfant commence le jour où il a l'âge. Les caisses la servent sur demande quand
+    l'enfant n'était pas encore élevé neuf ans au départ, et la CNIEG toujours, « le 1er jour du mois
+    suivant la demande du pensionné ».
+  effet: nul pour qui demande à temps
+- version: [seize_ans, neuf_ans_aux_industries_electriques]
+  ecart: >-
+    La réversion lit la majoration entière, même quand le conjoint meurt avant les seize ans, ou les
+    neuf ans, de ses enfants.
+  effet: >-
+    la veuve de « Monsieur X » reçoit 10 % dès le décès, deux ans trop tôt
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Quatre régimes majorent encore dès le départ. La SNCF attend les seize ans (décret n° 2008-639,
+    article 16) et la RATP aussi, après avoir compté l'enfant élevé neuf ans de juillet 2008 au 25 juin
+    2014 (décret n° 2008-637, article 25) : ils entreront dans cette fiche. Les marins demandent des
+    enfants élevés « jusqu'à un âge fixé par décret » (code des transports, L. 5552-22), et le décret
+    ne dit pas si la bonification attend leurs seize ans (code des pensions des marins, R. 14). Le
+    règlement des sénateurs n'est pas lu.
+  lectures:
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « La majoration pour enfants », janvier 2024 : « La majoration est
+      accordée lorsque le troisième enfant, élevé pendant au moins neuf années, a atteint l'âge de 16
+      ans ou aurait atteint cet âge pour l'enfant décédé. De même, les suppléments de 5 % par enfant, à
+      partir du quatrième, sont dus lorsque l'enfant concerné a atteint l'âge de 16 ans » ; « Si, au
+      moment de l'attribution de votre pension, l'un des enfants mentionnés sur votre titre de pension
+      n'a pas encore atteint l'âge de 16 ans, la majoration sera mise en paiement automatiquement au 16e
+      anniversaire de l'enfant »
+    date: 2026-12-27
+    url: https://retraitesdeletat.gouv.fr/files/2024-12/majoration_enfants.pdf
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/02 du 13 mars 2024, § 4 : « Le droit est ouvert le 1er jour du mois qui
+      suit la date à laquelle l'ensemble des conditions exigées est réalisé » ; il « est également révisé
+      pour prendre en compte des enfants qui remplissent les conditions postérieurement à l'attribution
+      de la majoration »
+    date: 2026-12-27
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_02_Majo_pension_enfants.pdf
+code:
+  javascript: >-
+    moteur/js/droit/completer.js : agesDesEnfants, tauxAuFilDesEnfants, etapesAVenir, detailAuFil,
+    completer ; moteur/js/droit/commun.js : partsCommencees, partsDeLaMajoration, ecartDesEtapes ;
+    moteur/js/scenario-actuel.js : resultatDesDeparts ; moteur/js/droit/liquidation.js :
+    majorationProjetee ;
+    moteur/js/revalorisation.js : faireVivre, reviserLeMinimum, modificationConstatee,
+    reviserLesExploitants, reviserLeComplement ; moteur/js/cycle-de-vie.js : effetDesEnfants
+  parametres: >-
+    contenu.parametres de chaque version : ages (regimes, age_de_l_enfant, commence)
+  tests: [tests/test_debut_majoration_enfants.py, tests/test_cci_paris.py, tests/js/cycle-de-vie.test.js]
+  moteur: >-
+    L'étape qui complète sert au départ la part des enfants qui ont l'âge, et écrit celle des autres en
+    étapes, sous le même plafond ; la revalorisation ajoute chaque étape à sa date, menée comme la
+    pension qui la porte. Ce que le total des pensions plafonne se refait alors : le minimum contributif
+    cède autant, et l'exploitant agricole voit réviser sa pension majorée de référence et son complément
+    différentiel (fiches `pension_majoree_reference` et `complement_differentiel_rco`). La projection des
+    années à venir suit de même. De pensions prises à plusieurs dates, chacune garde ses étapes, et la majoration du départ déclaré est
+    celle que toutes servent ce jour-là. La prestation que la CCI de Paris garantit à ses agents de 2005
+    compte les seuls enfants nés avant 2006 et, parmi eux, ceux qui ont seize ans au départ
+    (`majorationProjetee`, fiche
+    `cci_paris_transfert_2006`).
+historique:
+- >-
+  2026-12-27 — née du reste de la fiche `majoration_enfants_regimes_speciaux` (action 193).
+reformes: []

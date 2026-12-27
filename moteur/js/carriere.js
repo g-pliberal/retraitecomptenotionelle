@@ -1832,15 +1832,21 @@ export class Carriere {
   }
 
   /**
-   * Combien de ses enfants sont invalides à 80 % à ce `jour`, reconnus tels avant leur
-   * anniversaire de tant d'`ans`.
+   * Le jour depuis lequel chacun de ses enfants est invalide à 80 %, reconnu tel avant
+   * son anniversaire de tant d'`ans` ; null s'il ne l'est pas. Dans l'ordre de
+   * `naissancesDesEnfants`.
    */
-  enfantsInvalidesAvant(ans, jour) {
-    return this.naissancesDesEnfants.filter(([enfant, naissance]) => {
+  invaliditesDesEnfantsAvant(ans) {
+    return this.naissancesDesEnfants.map(([enfant, naissance]) => {
       const depuis = chrono.invaliditeDeLEnfant(this.chronologie, enfant);
-      return depuis !== null && depuis <= jour
-        && depuis < `${Number(naissance.slice(0, 4)) + ans}${naissance.slice(4)}`;
-    }).length;
+      return depuis !== null && depuis < chrono.plusAns(naissance, ans) ? depuis : null;
+    });
+  }
+
+  /** Combien de ses enfants le sont à ce `jour`. */
+  enfantsInvalidesAvant(ans, jour) {
+    return this.invaliditesDesEnfantsAvant(ans)
+      .filter((depuis) => depuis !== null && depuis <= jour).length;
   }
 
   /**

@@ -890,7 +890,7 @@ function horsRepartition(simulateur, regime) {
 function servie(vivante) {
   let total = 0.0;
   for (const r of vivante.regimes) if (!r.hors_repartition) total += r.aujourd_hui;
-  return total + vivante.majoration_enfants * vivante.coefficient_majoration;
+  return total + vivante.majoration_servie;
 }
 
 /** La répartition du scénario 1 au départ, sans l'ASPA. */
@@ -939,6 +939,40 @@ function coefficientActuel(parts, revalorisation, anneeLiquidation, annee) {
 }
 
 /**
+ * Ce que la majoration pour enfants ajoute encore, après la fin de `depuis` — ou après un
+ * départ à venir, sans elle —, à la pension servie une année, en euros de cette année : un
+ * enfant a eu l'âge de compter, un autre n'est plus à charge, et ce que le total des pensions
+ * plafonne est révisé (`faireVivre`). Passé l'année qui suit la dernière étape, les prix seuls
+ * le mènent.
+ */
+function effetDesEnfants(simulateur, carriere, resultat, depuis = null) {
+  // Une étape de décembre ne révise les pensions plafonnées qu'en janvier.
+  const etapes = resultat.avantages_appliques.flatMap(({ a_venir, a_charge, lue_au: lueAu }) => (
+    [a_venir, a_charge].flatMap((dates) => (dates ?? []).slice(1).map(([jour]) => jour))
+      .filter((jour) => jour > (depuis === null ? lueAu ?? "" : `${depuis}-11-30`))));
+  if (etapes.length === 0) return () => 0.0;
+  const derniere = Math.max(...etapes.map((jour) => Number(jour.slice(0, 4)))) + 1;
+  const auDepart = (dates, lueAu) => dates?.filter(([jour], rang) => rang === 0
+    || jour <= (lueAu ?? ""));
+  const sans = { ...resultat,
+    avantages_appliques: resultat.avantages_appliques.map((avantage) => ({ ...avantage,
+      a_venir: auDepart(avantage.a_venir, avantage.lue_au),
+      a_charge: auDepart(avantage.a_charge, avantage.lue_au) })) };
+  const gains = new Map();
+  const gain = (annee) => {
+    const lue = Math.min(annee, derniere);
+    if (!gains.has(lue)) {
+      const [avec, figee] = [resultat, sans].map((actuel) => servie(
+        faireVivre(simulateur, carriere, actuel, lue, { enDecembre: true })));
+      gains.set(lue, avec - figee);
+    }
+    return gains.get(lue) * simulateur.macro.coefficientPrix(lue, annee);
+  };
+  return (annee) => gain(annee) - (depuis === null ? 0.0
+    : gain(depuis) * simulateur.macro.coefficientPrix(depuis, annee));
+}
+
+/**
  * Le niveau annuel de la pension du scénario 1, de l'année du départ à
  * `derniere`, en euros courants.
  *
@@ -949,7 +983,8 @@ function coefficientActuel(parts, revalorisation, anneeLiquidation, annee) {
  * ses conventions (`parametres.conventions_cor`) ; sinon, les prix pour tous.
  * Pour le cas type n° 2 du COR, ces conventions, cette valeur de service et le
  * taux moyen des entreprises, abaissent le rendement de 0,02 à 0,05 point
- * (note du 10 octobre 2026).
+ * (note du 10 octobre 2026). La majoration d'un enfant qui n'a pas encore l'âge de
+ * compter commence l'année où il l'a (`effetDesEnfants`).
  */
 export function niveauxActuels(simulateur, comparaison, revalorisation, derniere) {
   const carriere = comparaison.carriere;
@@ -958,21 +993,18 @@ export function niveauxActuels(simulateur, comparaison, revalorisation, derniere
   const liquidation = carriere.anneeLiquidation;
   const courante = simulateur.parametres.annee_courante;
   const niveaux = new Map();
-  let ancre;
-  if (liquidation <= courante) {
-    for (let annee = liquidation; annee <= courante; annee += 1) {
-      niveaux.set(annee, servie(faireVivre(simulateur, carriere, resultat, annee)));
-    }
-    ancre = courante;
-  } else {
-    niveaux.set(liquidation, auDepart(simulateur, resultat));
-    ancre = liquidation;
+  let vivante = null;
+  for (let annee = liquidation; annee <= courante; annee += 1) {
+    vivante = faireVivre(simulateur, carriere, resultat, annee);
+    niveaux.set(annee, servie(vivante));
   }
-  const depart = niveaux.get(ancre);
+  const ancre = Math.max(liquidation, courante);
+  const depart = vivante === null ? auDepart(simulateur, resultat) : niveaux.get(ancre);
   const parts = partsConvenues(simulateur, resultat, revalorisation);
-  for (let annee = ancre + 1; annee <= derniere; annee += 1) {
+  const enfants = effetDesEnfants(simulateur, carriere, resultat, vivante === null ? null : ancre);
+  for (let annee = vivante === null ? ancre : ancre + 1; annee <= derniere; annee += 1) {
     niveaux.set(annee, depart * macro.coefficientPrix(ancre, annee)
-      * coefficientActuel(parts, revalorisation, ancre, annee));
+      * coefficientActuel(parts, revalorisation, ancre, annee) + enfants(annee));
   }
   return niveaux;
 }
@@ -1012,9 +1044,11 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
     const niveaux = new Map([...actuels].filter(([annee]) => annee <= bascule));
     const base = actuels.get(bascule);
     const reindexe = parametres.revalorisation_stock === "reindexe";
+    // Il la garde avec la majoration des enfants qui ont l'âge de compter après elle.
+    const enfants = effetDesEnfants(simulateur, comparaison.carriere, comparaison.actuel, bascule);
     for (let annee = bascule + 1; annee <= derniere; annee += 1) {
       const reel = reindexe ? revalorisation.coefficient(bascule, annee) : 1.0;
-      niveaux.set(annee, base * macro.coefficientPrix(bascule, annee) * reel);
+      niveaux.set(annee, (base * macro.coefficientPrix(bascule, annee) + enfants(annee)) * reel);
     }
     return niveaux;
   }
@@ -1463,7 +1497,7 @@ export function partsExonerees(simulateur, comparaison) {
       simulateur.parametres.annee_courante);
     for (let annee = carriere.anneeLiquidation; annee <= derniere; annee += 1) {
       const vivante = faireVivre(simulateur, carriere, resultat, annee);
-      const majoration = vivante.majoration_enfants * vivante.coefficient_majoration;
+      const majoration = vivante.majoration_servie;
       const niveau = servie(vivante);
       const exoneree = majorationExoneree(annee, majoration, niveau - majoration,
         carriere.nombre_enfants);

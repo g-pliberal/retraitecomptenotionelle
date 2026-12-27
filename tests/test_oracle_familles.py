@@ -145,6 +145,9 @@ def _notre_calcul(simulateur: Simulateur, profil: dict) -> dict:
         "pension": pension.montant,
         "pension_avant_minimum": pension.montant - avantages.get("minimum_garanti", 0.0),
         "majoration_pension": avantages.get("majoration_enfants", 0.0),
+        "majoration_a_venir": sum(
+            montant for a in resultat.avantages_appliques for _, parts in a.a_venir[1:]
+            for _, montant in parts),
         "liquidation_ouverte": resultat.liquidation_ouverte,
         "depart": ouvrir.depart_parent_trois_enfants(scenario, periode, carriere),
         "derogation_active": ouvrir.derogation_active(scenario, periode, carriere),
@@ -547,10 +550,19 @@ def test_chacun_ouvre_le_depart_des_parents_selon_sa_regle(temoin, nous):
 def test_la_majoration_de_pension_est_de_dix_pour_cent_des_deux_cotes(temoin, nous):
     """L. 18 : dix pour cent de la pension au parent de trois enfants, au père
     comme à la mère, sur la pension de chacun ; rien au fonctionnaire sans
-    enfant."""
+    enfant. OpenFisca la sert dès le départ, un 1er janvier ; le dépôt, au premier
+    jour du mois où le troisième enfant a seize ans (L. 18, IV) : les quatre mères
+    parties en 2011, dont il est né entre 1995 et 2001, l'attendent, au même taux."""
+    attendent = 0
     for code, entree in temoin["profils"].items():
-        eux, moi = entree["openfisca"], nous[code]
-        taux = 0.10 if entree["profil"]["regle"] == PARENTS else 0.0
-        assert moi["majoration_pension"] == pytest.approx(taux * moi["pension"], abs=1e-6), code
+        eux, moi, profil = entree["openfisca"], nous[code], entree["profil"]
+        taux = 0.10 if profil["regle"] == PARENTS else 0.0
+        attend = taux > 0.0 and profil["naissances"][2] > f"{profil['liquidation'] - 16}-01-01"
+        attendent += attend
+        assert moi["majoration_pension"] == pytest.approx(
+            0.0 if attend else taux * moi["pension"], abs=1e-6), code
+        assert moi["majoration_a_venir"] == pytest.approx(
+            taux * moi["pension"] if attend else 0.0, abs=1e-6), code
         assert eux["majoration_pension"] == pytest.approx(
             taux * eux["pension_brute"], rel=PRECISION_OPENFISCA, abs=1e-6), code
+    assert attendent == 4

@@ -442,6 +442,8 @@ function resumeAujourdhui(aujourdhui) {
       })),
       majoration_enfants: actuel.majoration_enfants,
       coefficient_majoration: actuel.coefficient_majoration,
+      ...(actuel.majoration_commencee
+        ? { majoration_commencee: actuel.majoration_commencee } : {}),
       minimum_vieillesse: actuel.minimum_vieillesse,
       mensuel_decembre_2019: actuel.mensuel_decembre_2019,
       fiabilite: nomFiabilite(actuel.fiabilite),

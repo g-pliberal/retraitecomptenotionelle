@@ -398,8 +398,9 @@ def test_les_services_d_avant_1930_comptent_pour_l_anciennete(simulateur):
     trente ans de services, est majorée. Né le 15 janvier 1894, sédentaire de 1923
     au 31 décembre 1953, parti à soixante ans en 1954 : trente années
     d'affiliation, même si le modèle ne route au régime que les années depuis
-    1930 ; sa pension est majorée de 10 %."""
-    carriere = _carriere(SEDENTAIRE, 1894, 1923, 1953, {}, 60.0, **TROIS_ENFANTS)
+    1930 ; sa pension est majorée de 10 %, ses trois enfants ayant passé seize ans."""
+    carriere = _carriere(SEDENTAIRE, 1894, 1923, 1953, {}, 60.0, nombre_enfants=3,
+                         naissances_enfants=("1925-03", "1928-03", "1931-03"))
     pension = _pension(simulateur, carriere)
     assert pension.montant > 0.0
     resultat, majoration = _majoration(simulateur, carriere)

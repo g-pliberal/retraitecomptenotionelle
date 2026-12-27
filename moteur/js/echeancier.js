@@ -282,7 +282,7 @@ export class Echeancier {
       const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
       const pensions = {};
       for (const regime of vivante.regimes) pensions[regime.regime] = regime.aujourd_hui;
-      return [pensions, vivante.majoration_enfants * vivante.coefficient_majoration];
+      return [pensions, vivante.majoration_servie];
     };
     const cumul = leCumul.cumuler(this.moteur, carriere, this.auDepart, pensionsDe,
       this.simulateur.parametres.annee_courante);

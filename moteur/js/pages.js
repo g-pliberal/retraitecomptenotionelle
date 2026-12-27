@@ -1035,7 +1035,9 @@ export function formulaire(saisie, contexte, comparaison = null) {
       + "actuel : dans la fonction publique, un an s'il est né avant 2004, deux "
       + "trimestres s'il est né depuis et après votre recrutement — sinon, c'est "
       + "le régime général qui les accorde, si vous y avez cotisé. Une année "
-      + "suffit ; un mois se donne si on le connaît. Les naissances que vous ne "
+      + "suffit ; un mois se donne si on le connaît. La majoration de trois "
+      + "enfants et plus attend leurs seize ans dans la fonction publique et la "
+      + "plupart des régimes spéciaux. Les naissances que vous ne "
       + "dites pas sont présumées à vos "
       + `${contexte.paquet.presomptions.naissance_des_enfants.valeur} ans.`),
     // CE QUI PROLONGE LA CHARGE DES ENFANTS (action 138, étape 4) : facultatif,
@@ -6497,14 +6499,12 @@ function etagesActuels(comparaison, catalogue, regimesMaladie = new Set(),
     ? actuel.pensions_par_regime.map((pension) => [pension.regime, pension.montant])
     : servi.regimes.map((r) => [r.regime, r.aujourd_hui]);
   for (const [code, montant] of pensions) porter(code, montant, true);
+  for (const [code, part] of partsDeLaMajoration(
+    actuel.avantages_appliques, servi === null ? null : `${servi.annee}-12-31`)) {
+    porter(code, part * (coefficients.has(code) ? coefficients.get(code) : 1.0));
+  }
   for (const avantage of actuel.avantages_appliques) {
-    if (avantage.code === "majoration_enfants") {
-      for (const [code, part] of avantage.par_regime ?? []) {
-        porter(code, part * (coefficients.has(code) ? coefficients.get(code) : 1.0));
-      }
-    } else if (avantage.code === "minimum_vieillesse") {
-      minimum += avantage.montant;
-    }
+    if (avantage.code === "minimum_vieillesse") minimum += avantage.montant;
   }
   if (servi !== null) minimum = servi.minimum_vieillesse;
   const total = servi === null ? actuel.pension_annuelle : servi.pension_annuelle;
@@ -7895,8 +7895,43 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   // le premier à égalité, la pension minimum avant l'AVTS de l'ex-invalide,
   // comme le dit son détail —, la pension ne reçoit pas toutes les majorations
   // forfaitaires de 1972 à 1982 que son coefficient porte : la règle dit ce que
-  // le plancher en retire (`plancher_non_majore`, `revalorisation.js`).
+  // le plancher en retire (`plancher_non_majore`, `revalorisation.js`), et ce que
+  // le minimum contributif cède quand les autres pensions augmentent (`revision`).
+  // Ce que le régime agricole garantit se refait en entier, et peut aussi monter :
+  // la pension majorée de référence (`pmr`) et, à la RCO, le complément différentiel,
+  // qui peut n'avoir commencé qu'en septembre 2023 (`relevement`).
+  const garantieAgricole = (regime) => {
+    const complement = regime.regime === "msa_rco";
+    const ouverts = complement ? regime.relevement ?? 0.0 : 0.0;
+    const revision = regime.revision ?? 0.0;
+    const change = complement ? ouverts - revision : regime.pmr ?? 0.0;
+    if (Math.abs(change) < 0.005) return null;
+    const surLEnsemble = "depuis sur l'ensemble de vos pensions";
+    if (ouverts > 0) {
+      const points = "points ouverts en septembre 2023";
+      return { change, hors: `les ${points}`, nom: `${points}${revision === 0.0
+        ? " aux exploitants partis au taux plein" : `, refaits ${surLEnsemble}`}` };
+    }
+    if (complement) {
+      return { change, nom: `complément différentiel, refait ${surLEnsemble}`,
+        hors: "la révision du complément différentiel" };
+    }
+    const refaite = comparaison.actuel.avantages_appliques.some(
+      (avantage) => avantage.code === "pension_majoree_reference") ? "refaite" : "ouverte";
+    return { change, nom: `pension majorée de référence, ${refaite} ${surLEnsemble}`,
+      hors: `la pension majorée de référence ${refaite} depuis` };
+  };
   const regleSuivie = (regime) => {
+    const agricole = garantieAgricole(regime);
+    if (agricole !== null) {
+      return `${regleEnClair(regime)} <span class="discret">(${agricole.change < 0 ? "moins" : "plus"} `
+        + `${mois(Math.abs(agricole.change))} de ${agricole.nom})</span>`;
+    }
+    if (regime.regime !== "msa_rco" && (regime.revision ?? 0.0) > 0) {
+      return `${regleEnClair(regime)} <span class="discret">(moins ${mois(regime.revision)} de `
+        + `minimum contributif${actuel.majoration_enfants > 0 ? " et de sa majoration" : ""} : vos `
+        + "autres pensions ont augmenté depuis, et leur total avec lui est plafonné)</span>";
+    }
     if ((regime.plancher_non_majore ?? 0.0) <= 0) return regleEnClair(regime);
     const pension = comparaison.actuel.pensions_par_regime.find(
       (p) => p.regime === regime.regime);
@@ -7936,6 +7971,12 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       `×${g.nombre(majoration / depart.majoration, 4)}`, mois(majoration),
       "celle des régimes qui la portent"]);
   }
+  const commencee = actuel.majoration_commencee ?? 0.0;
+  if (commencee > 0) {
+    lignes.push([`+ Majoration pour enfants${depart.majoration > 0 ? ", depuis le départ" : ""}`,
+      mois(0.0), "—", mois(commencee),
+      "commencée quand un enfant a rempli la condition du régime"]);
+  }
   if (actuel.minimum_vieillesse_au_depart > 0 || actuel.minimum_vieillesse > 0) {
     lignes.push(["+ Minimum vieillesse (ASPA)",
       mois(actuel.minimum_vieillesse_au_depart), "—",
@@ -7946,9 +7987,20 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   const rienDeServi = actuel.regimes.length === 0 && lignes.length === 0;
   const totalDepart = rienDeServi ? 0.0 : depart.total;
   const total = actuel.pension_annuelle;
+  // Ce qui n'est pas une revalorisation : la majoration que le départ ne servait pas, ce
+  // que le minimum contributif cède depuis, ce qui se refait de la garantie agricole, et
+  // le minimum vieillesse, dont tout cela prend la place.
+  const agricoles = actuel.regimes.map(garantieAgricole).filter((garantie) => garantie !== null);
+  const revision = actuel.regimes.reduce((somme, r) => somme
+    + (r.regime === "msa_rco" ? 0.0 : r.revision ?? 0.0), 0.0);
+  const menee = agricoles.reduce((reste, garantie) => reste - garantie.change,
+    total - actuel.minimum_vieillesse - commencee + revision);
+  const sans = [commencee > 0 ? "la majoration commencée depuis" : "",
+    revision > 0 ? "la révision du minimum contributif" : "",
+    ...agricoles.map((garantie) => garantie.hors)].filter(Boolean).join(" ni ");
   lignes.push(["<strong>Pension du système actuel</strong>",
     `<strong>${mois(totalDepart)}</strong>`,
-    totalDepart > 0 ? `×${g.nombre(total / totalDepart, 4)}` : "—",
+    totalDepart > 0 && sans === "" ? `×${g.nombre(total / totalDepart, 4)}` : "—",
     `<strong>${mois(total)}</strong>`, ""]);
   for (const regime of actuel.regimes) {
     if (regime.hors_repartition && regime.au_depart > 0) {
@@ -7968,15 +8020,18 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
 
   // Ce que la page affichait avant : la pension du départ, ramenée par les
   // prix. Le rapport des deux coefficients de la comparaison le donne.
-  const parLesPrix = totalDepart * comparaison.coefficient_euros_constants
-    / comparaison.coefficient_euros_aujourd_hui;
+  const parLesPrix = (totalDepart - actuel.minimum_vieillesse_au_depart)
+    * comparaison.coefficient_euros_constants / comparaison.coefficient_euros_aujourd_hui;
+  const hors = actuel.minimum_vieillesse_au_depart > 0 || actuel.minimum_vieillesse > 0
+    ? "hors minimum vieillesse" : "";
+  const comparee = [hors, sans ? `sans ${sans}` : ""].filter(Boolean).join(" et ");
   let ecart = "";
   if (parLesPrix > 0) {
     ecart = `<p>Ramenée en euros de ${courante} par l'indice des prix, votre `
-      + `pension de départ vaudrait ${mois(parLesPrix)} bruts par mois : `
+      + `pension de départ${hors ? `, ${hors},` : ""} vaudrait ${mois(parLesPrix)} bruts par mois : `
       + "c'est ce que vous toucheriez si elle avait suivi l'inflation. "
-      + `Celle que vous touchez est de ${mois(total)}, soit `
-      + `<strong>${g.pourcentage(total / parLesPrix - 1.0, true)}</strong>. `
+      + `Celle que vous touchez${comparee ? `, ${comparee},` : ""} est de ${mois(menee)}, soit `
+      + `<strong>${g.pourcentage(menee / parLesPrix - 1.0, true)}</strong>. `
       + "Aucune revalorisation n'est une indexation sur les prix au jour "
       + "près, et certaines années n'en ont connu aucune.</p>";
   }
@@ -8045,7 +8100,8 @@ en ${courante} : elles s'y ajouteront à leur date.` : "";
 pension n'y a pas encore commencé. Il n'y a donc pas de chemin à refaire.`
     : `Votre pension a pris effet en ${departDate}. Ce que vous
 touchez aujourd'hui, c'est elle, revalorisée chaque année par le texte de
-chaque régime — et non par les prix. Le tableau refait le chemin.${aVenir}`;
+chaque régime — et non par les prix${commencee > 0
+    ? " —, plus la majoration pour enfants commencée depuis" : ""}. Le tableau refait le chemin.${aVenir}`;
   return g.depliant("Votre pension, de votre départ à aujourd'hui", `
 <p class="chapeau">${chapeau}</p>
 ${tableau}
@@ -10192,7 +10248,7 @@ function detail(contexte, comparaison) {
     lignesActuel.push([
       `+ ${echapper(avantage.libelle)}`,
       g.eurosCentimes(avantage.montant),
-      `<span class="discret">${echapper(avantage.detail)}</span>`,
+      `<span class="discret">${g.franciser(echapper(avantage.detail))}</span>`,
     ]);
   }
   if (lignesActuel.length > 0) {

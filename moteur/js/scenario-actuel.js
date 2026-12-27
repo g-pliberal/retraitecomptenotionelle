@@ -46,7 +46,10 @@ import { chargerPrelevementsHistoriques } from "./prelevements-historiques.js";
 import { RevalorisationsPensions, menerAuMois } from "./revalorisation.js";
 import { Fiabilite } from "./serie.js";
 import * as lesDeparts from "./droit/departs.js";
-import { fusionnerLesCharges } from "./droit/commun.js";
+import {
+  MAJORATION_ENFANTS, fusionnerLesCharges, partsDeLaMajoration, partsReunies,
+} from "./droit/commun.js";
+import { detailAuFil } from "./droit/completer.js";
 import { foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
 import * as limiteAge from "./droit/limite_age.js";
@@ -529,6 +532,9 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
   const isoler = moteur.parametres.isoler_capitalisation;
   const pensions = [];
   const avantages = new Map();
+  // Ce que chaque départ dit de sa majoration pour enfants.
+  const enfantsAuFil = [];
+  const jourDeclare = new lesDeparts.Depart(declare).dateEffet;
   const servis = [];
   let total = 0.0;
   let horsRepartition = 0.0;
@@ -562,34 +568,46 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
       }
     });
     let majoration = 0.0;
-    for (const avantage of resultat.avantages) {
-      const parts = (avantage.par_regime ?? []).map(
+    for (const servie of resultat.avantages) {
+      const ramenees = (parts) => (parts ?? []).map(
         ([code, part]) => [code, part * (parRegime.has(code) ? parRegime.get(code) : moyen)]);
-      // Celles de la majoration sans le coefficient d'anticipation, de même.
-      const sansAnticipation = (avantage.par_regime_sans_anticipation ?? []).map(
-        ([code, part]) => [code, part * (parRegime.has(code) ? parRegime.get(code) : moyen)]);
-      const montant = parts.length > 0
-        ? parts.reduce((somme, [, part]) => somme + part, 0.0)
-        : avantage.montant * moyen;
-      // Les étapes des enfants à charge sont ramenées comme les parts.
-      const aCharge = (avantage.a_charge ?? []).map(([depuis, etape]) => [depuis,
-        etape.map(([code, part]) => [code,
-          part * (parRegime.has(code) ? parRegime.get(code) : moyen)])]);
-      if (avantage.code === "majoration_enfants") {
-        majoration += montant;
+      const etapes = (du) => (du ?? []).map(([depuis, parts]) => [depuis, ramenees(parts)]);
+      const avantage = { ...servie, par_regime: ramenees(servie.par_regime),
+        // Celles de la majoration sans le coefficient d'anticipation, de même.
+        par_regime_sans_anticipation: ramenees(servie.par_regime_sans_anticipation),
+        // Les étapes des enfants à charge, et de ceux qui n'ont pas encore l'âge de
+        // compter, sont ramenées comme les parts, et gardent leurs dates.
+        a_charge: etapes(servie.a_charge),
+        ...(servie.a_venir ? { a_venir: etapes(servie.a_venir) } : {}) };
+      const pourEnfants = avantage.code === MAJORATION_ENFANTS;
+      if (pourEnfants && avantage.a_charge.length + (avantage.a_venir ?? []).length > 0) {
+        // Celles que le départ déclaré a passées y sont servies.
+        avantage.par_regime = partsReunies(partsDeLaMajoration([avantage], jourDeclare));
+        avantage.lue_au = jourDeclare;
+      }
+      avantage.montant = avantage.par_regime.length > 0
+        ? avantage.par_regime.reduce((somme, [, part]) => somme + part, 0.0)
+        : servie.montant * moyen;
+      if (pourEnfants) {
+        majoration += avantage.montant;
+        enfantsAuFil.push(resultat.complements.enfantsAuFil
+          ?? { details: [["", avantage.detail]], attendus: [], bornes: [] });
       }
       const deja = avantages.get(avantage.code);
       if (deja === undefined) {
-        avantages.set(avantage.code, { ...avantage, montant, par_regime: parts,
-          par_regime_sans_anticipation: sansAnticipation, a_charge: aCharge });
+        avantages.set(avantage.code, avantage);
       } else {
         const details = [...new Set([deja.detail, avantage.detail].filter((d) => d))];
+        const lueAu = deja.lue_au ?? avantage.lue_au;
+        const aVenir = fusionnerLesCharges(deja.a_venir ?? [], avantage.a_venir ?? []);
         avantages.set(avantage.code, {
-          ...deja, montant: deja.montant + montant, detail: details.join(" ; "),
-          par_regime: [...deja.par_regime, ...parts],
+          ...deja, montant: deja.montant + avantage.montant, detail: details.join(" ; "),
+          par_regime: [...deja.par_regime, ...avantage.par_regime],
           par_regime_sans_anticipation: [...deja.par_regime_sans_anticipation,
-            ...sansAnticipation],
-          a_charge: fusionnerLesCharges(deja.a_charge ?? [], aCharge),
+            ...avantage.par_regime_sans_anticipation],
+          a_charge: fusionnerLesCharges(deja.a_charge ?? [], avantage.a_charge),
+          ...(aVenir.length > 0 ? { a_venir: aVenir } : {}),
+          ...(lueAu ? { lue_au: lueAu } : {}),
         });
       }
     }
@@ -599,8 +617,12 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
     fiabilite = Math.min(fiabilite, resultat.fiabilite);
     servis.push(departServi(depart, resultat, servi));
   });
+  const pourEnfants = avantages.get(MAJORATION_ENFANTS);
+  if (pourEnfants?.a_venir) {
+    pourEnfants.detail = detailAuFil(enfantsAuFil, pourEnfants, jourDeclare);
+  }
   const foyer = foyerEtNet(
-    moteur, carriere.personne, new lesDeparts.Depart(declare).dateEffet, declare.annee,
+    moteur, carriere.personne, jourDeclare, declare.annee,
     total, (carriere.age_liquidation || 0.0) >= ageDeLAspa(moteur, carriere), contexte,
     carriere);
   const liste = [...avantages.values()];

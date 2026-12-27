@@ -109,10 +109,18 @@ versions:
 approximations:
 - ecart: >-
     la révision ne suit que les pensions françaises qui commencent après le 1er
-    septembre 2023 parmi celles que les départs liquident ; la seconde pension de qui
-    retravaille, et une pension modifiée après coup, dont le minimum contributif que
-    révise une pension étrangère, ne la révisent pas
+    septembre 2023 parmi celles que les départs liquident, et la majoration pour enfants qui
+    commence après cette date (fiche `majoration_enfants_debut`) ; la seconde pension de qui
+    retravaille ne la révise pas
   effet: non mesuré
+- ecart: >-
+    quand le minimum contributif que la pension porte baisse après elle (R. 173-8), la
+    majoration garde le plafond du régime calculé sur la pension d'avant (loi n° 2023-270,
+    article 18, V) : le texte ne dit pas s'il se refait, et une pension plus basse
+    laisserait à la majoration plus de place sous lui
+  effet: >-
+    un clerc de notaire devenu artisan, né en janvier 1957, dont le troisième enfant a seize
+    ans en septembre 2023 : 16 961 € en 2026 au lieu de 17 529 € si le plafond se refait
 - ecart: >-
     aux cultes, la durée cotisée et la durée validée sont celles d'après 1997, que le
     minimum contributif lit

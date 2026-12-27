@@ -29,9 +29,10 @@ class RegimeServi:
     #: Régime provisionné (RAFP) : servi à part, hors des totaux de la
     #: répartition, comme à la liquidation.
     hors_repartition: bool = False
-    #: Ce que la révision du minimum contributif retire, en euros de
-    #: l'échéance, quand une pension étrangère commence après le départ
-    #: (R. 173-8, :func:`reviser_le_minimum`).
+    #: Ce que la révision retire, en euros de l'échéance, quand les autres
+    #: pensions ont varié après le départ : au minimum contributif (R. 173-8,
+    #: ``reviserLeMinimum``) ou, à la RCO, au complément différentiel (code rural,
+    #: D. 732-166-5-2, ``reviserLeComplement``) ; négatif, ce qu'elle lui rend.
     revision: float = 0.0
     #: Ce que les majorations forfaitaires de 1972 à 1982, que le coefficient
     #: porte, ne donnent pas au plancher auquel la pension est portée — le
@@ -54,7 +55,8 @@ class RegimeServi:
     #: Ce que la révision d'une pension agricole déjà liquidée ajoute à la
     #: base des non-salariés agricoles, en euros de l'échéance : les plans de
     #: revalorisation servis à la règle des pensions dues, et la pension
-    #: majorée de référence ouverte en 2009 aux pensions prises avant
+    #: majorée de référence, ouverte en 2009 aux pensions prises avant ou
+    #: révisée depuis le départ, négatif si elle baisse
     #: (:func:`reviser_les_exploitants`).
     plans: float = 0.0
     pmr: float = 0.0
@@ -191,6 +193,15 @@ class Revalorisee:
     #: La révision d'une pension agricole déjà liquidée
     #: (:class:`RevisionAgricole`) ; ``None`` sans elle.
     exploitant: RevisionAgricole | None = None
+    #: La majoration des enfants qui ont eu depuis le départ l'âge que leur régime
+    #: demande, en euros de l'échéance.
+    majoration_commencee: float = 0.0
+
+    @property
+    def majoration_servie(self) -> float:
+        """La majoration pour enfants servie à l'échéance."""
+        return (self.majoration_enfants * self.coefficient_majoration
+                + self.majoration_commencee)
 
     def donnees(self) -> dict:
         """La revalorisation, telle que le schéma de l'étape la décrit."""
@@ -216,6 +227,8 @@ class Revalorisee:
                            if r.bonification else {})
                         for r in self.regimes],
             "majoration": self.coefficient_majoration,
+            **({"majoration_commencee": self.majoration_commencee}
+               if self.majoration_commencee else {}),
             "mensuel_decembre_2019": self.mensuel_decembre_2019,
             "fiabilite": self.fiabilite.name.lower(),
         }
@@ -243,12 +256,16 @@ class ActuelAujourdhui:
     #: pour une pension prise en janvier 2020, qui n'était pas encore servie.
     mensuel_decembre_2019: float | None
     fiabilite: Fiabilite
+    #: Celle des enfants qui ont eu depuis le départ l'âge que leur régime
+    #: demande, aux euros d'aujourd'hui.
+    majoration_commencee: float = 0.0
 
     @property
     def pension_annuelle(self) -> float:
         """La répartition, comme :attr:`ResultatActuel.pension_annuelle`."""
         return (somme_ordonnee(r.aujourd_hui for r in self.regimes if not r.hors_repartition)
-                + self.majoration_enfants * self.coefficient_majoration
+                + (self.majoration_enfants * self.coefficient_majoration
+                   + self.majoration_commencee)
                 + self.minimum_vieillesse)
 
     @property

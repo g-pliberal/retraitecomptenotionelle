@@ -17,11 +17,12 @@
 
 import { DateMois, MOIS_PAR_AN } from "../calendrier.js";
 import { AFFILIATIONS_AGRICOLES } from "../carriere.js";
+import { plusAns } from "../chronologie.js";
 import { formatFixe, formatG, formatPourcentage } from "../format.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
-  MAJORATION_ENFANTS, dateDEffet, derniereAnnee, ligneCotisee, majorationDuConjoint,
-  majorationDuRegime, periodeDeLiquidation,
+  MAJORATION_ENFANTS, dateDEffet, derniereAnnee, etapeAu, ligneCotisee, majorationDuConjoint,
+  majorationDuRegime, partsDeLaMajoration, periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
 import { titreDeLaCciParis } from "./compter.js";
@@ -64,6 +65,15 @@ export const POINTS_D_UNE_CARRIERE_COMPLETE = 3750;
  * (`plafondsDeLaMajoration`).
  */
 export const FICHE_DU_PLAFOND_L18 = "majoration_enfants_plafond_fonction_publique";
+
+/**
+ * La fiche qui dit à quel âge l'enfant compte dans la majoration de chaque régime
+ * qui ne le compte pas dès sa naissance (`agesDesEnfants`), et le jour où sa part
+ * commence quand il a cet âge après le départ : son anniversaire, ou le premier
+ * jour du mois qui le suit.
+ */
+export const FICHE_DU_DEBUT_DE_LA_MAJORATION = "majoration_enfants_debut";
+export const DEBUTS_DE_LA_MAJORATION = ["anniversaire", "mois_suivant"];
 
 /** Les plafonds qu'une version de ces fiches peut nommer : le traitement. */
 export const PLAFONDS_DE_L18 = ["traitement"];
@@ -379,6 +389,109 @@ export function plafondsDeLaMajoration(moteur, carriere) {
     plafonds.push({ ...parametres, borne });
   }
   return plafonds;
+}
+
+/**
+ * L'âge auquel chaque régime compte l'enfant dans sa majoration, à la date d'effet,
+ * et le jour où il la commence : une `Map` du régime à `{age_de_l_enfant, commence}`.
+ * Un régime absent compte l'enfant dès sa naissance.
+ */
+export function agesDesEnfants(moteur, carriere) {
+  const version = moteur.fichesDatees.version(FICHE_DU_DEBUT_DE_LA_MAJORATION,
+    dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+  const ages = new Map();
+  for (const regle of version?.parametres.ages ?? []) {
+    if (!DEBUTS_DE_LA_MAJORATION.includes(regle.commence)) {
+      throw new Error(`${FICHE_DU_DEBUT_DE_LA_MAJORATION}.${version.id} : début inconnu, `
+        + `${JSON.stringify(regle.commence)}`);
+    }
+    for (const regime of regle.regimes) ages.set(regime, regle);
+  }
+  return ages;
+}
+
+/**
+ * Le taux de la majoration au fil des âges des enfants, `[[jour, taux, attendu], ...]` :
+ * celui de la date d'effet, où ne comptent que les enfants qui ont l'âge que leur régime
+ * demande, puis celui de chaque jour où un autre l'atteint, ou voit son invalidité
+ * reconnue là où elle le fait compter pour deux ; `attendu` dit lequel des deux.
+ */
+function tauxAuFilDesEnfants(regime, carriere, periode, { age_de_l_enfant: age, commence },
+  dateEffet) {
+  const compter = (jour) => {
+    if (jour <= dateEffet) return dateEffet;
+    return commence === "mois_suivant" ? moisSuivant(jour) : jour;
+  };
+  const regle = periode.majoration_enfant_invalide ?? null;
+  const invalidites = regle === null ? []
+    : carriere.invaliditesDesEnfantsAvant(regle.avant_l_age);
+  const enfants = carriere.naissancesDesEnfants.map(([, naissance], rang) => {
+    const compte = compter(plusAns(naissance, age));
+    const invalide = invalidites[rang] ? compter(invalidites[rang]) : null;
+    // L'invalidité ne le fait compter pour deux que s'il compte déjà.
+    return { compte, invalide: invalide !== null && invalide < compte ? compte : invalide };
+  });
+  const jours = [...new Set([dateEffet, ...enfants.flatMap(
+    ({ compte, invalide }) => (invalide === null ? [compte] : [compte, invalide]))])].sort();
+  return jours.map((jour) => [jour, tauxDeCesEnfants(regime, carriere, periode,
+    enfants.filter(({ compte }) => compte <= jour).length,
+    enfants.filter(({ invalide }) => invalide !== null && invalide <= jour).length),
+  enfants.some(({ compte }) => compte === jour) ? `à ses ${age} ans`
+    : "une fois son invalidité reconnue"]);
+}
+
+/**
+ * Ce que la majoration ajoute au départ, à chaque jour où un enfant se met à compter
+ * (`a_venir` de l'avantage) : `[[date d'effet, []], [jour, [[régime, ajout], ...]], ...]`,
+ * des `ajouts` de chaque pension, `[jour, rang, régime, ajout]`, dans l'ordre des jours.
+ */
+function etapesAVenir(dateEffet, ajouts) {
+  const jours = [...new Set(ajouts.map(([jour]) => jour))].sort();
+  return [[dateEffet, []], ...jours.map((jour) => {
+    const servis = new Map();
+    for (const [depuis, rang, code, ajout] of ajouts) {
+      if (depuis <= jour) servis.set(rang, [code, ajout]);
+    }
+    return [jour, [...servis.values()]];
+  })];
+}
+
+/** Le mois d'un jour (AAAA-MM-JJ), en lettres. */
+const moisDuJour = (jour) => String(
+  new DateMois(Number(jour.slice(0, 4)), Number(jour.slice(5, 7))));
+
+/** Le détail de la majoration d'un départ où aucun enfant ne compte encore. */
+const RIEN_AU_DEPART = "rien au départ";
+
+/**
+ * Le détail de `majoration` quand un enfant n'y compte qu'après la date d'effet : ce
+ * qu'en disent à `quand` les `servies`, celles de chaque départ (`details`, étape par
+ * étape), puis son montant entier à chaque étape qui reste, avec les plafonds et l'âge
+ * attendu.
+ */
+export function detailAuFil(servies, majoration, quand) {
+  const somme = (parts) => parts.reduce((total, [, part]) => total + part, 0.0);
+  const auJour = servies.map(({ details }) => etapeAu(details, quand));
+  const textes = new Set(auJour);
+  if (majoration.montant > 0.0) textes.delete(RIEN_AU_DEPART);
+  const suites = [];
+  let precedente = somme(etapeAu(majoration.a_venir, quand));
+  for (const [jour, parts] of majoration.a_venir) {
+    if (jour > quand && somme(parts) !== precedente) {
+      precedente = somme(parts);
+      suites.push(`dès ${moisDuJour(jour)}, `
+        + `${formatFixe(somme(partsDeLaMajoration([majoration], jour)), 2, true)} €`);
+    }
+  }
+  if (suites.length > 0) {
+    const bornes = new Set(servies.flatMap((servie, rang) => (
+      auJour[rang] === RIEN_AU_DEPART ? servie.bornes : [])));
+    const attendus = [...new Set(servies.flatMap((servie) => servie.attendus))]
+      .sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+    textes.add([`${suites.join(", puis ")} par an en euros du départ`, ...bornes,
+      `l'enfant ne comptant qu'${attendus.join(" ou ")}`].join(", "));
+  }
+  return [...textes].join(" ; ");
 }
 
 /**
@@ -1394,7 +1507,7 @@ export function plancherInternational(eligible, montantBase, montantMajore, dure
 export class Complements {
   constructor({ personne, regimes, avantages, total, minimumApplique, fiabilite,
     plancher = 0.0, minimumEcrete = null, petitesPensions = [], chef = null,
-    exploitant = null }) {
+    exploitant = null, enfantsAuFil = null }) {
     this.personne = personne;
     this.regimes = regimes;
     this.avantages = avantages;
@@ -1422,6 +1535,9 @@ export class Complements {
     // `{regime, carriere, eligible, trimestres, pension, plans}` ; `null` sans
     // pension de base agricole. Voir `ExploitantAgricole` du Python.
     this.exploitant = exploitant;
+    // Ce que le détail de la majoration pour enfants relit au départ déclaré, quand
+    // un enfant compte après la date d'effet (`detailAuFil`) ; `null` sinon.
+    this.enfantsAuFil = enfantsAuFil;
   }
 
   /** Les compléments, tels que le schéma de l'étape les décrit. */
@@ -1531,6 +1647,7 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
   let ajoutsDuMinimum = new Map();
   let chef = null;
   let exploitant = null;
+  let enfantsAuFil = null;
 
   // La règle du minimum que la date d'effet fait valoir (fiche
   // `minimum_contributif`) : il n'existe que depuis le 1er avril 1983, sa
@@ -2145,7 +2262,6 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
 
   if (avantagesNonContributifs && carriere.nombre_enfants > 0) {
     let majoration = 0.0;
-    let tauxCite = 0.0;
     let enfantInvalide = false;
     // Le plafond de l'Agirc-Arrco s'oppose à la majoration du RÉGIME qui le
     // porte, pas à celle de chacune de ses fiches : un seau par régime du
@@ -2168,6 +2284,15 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     }
     const de1922 = new Map(liquidees.pensionsDe1922 ?? []);
     const bornes = new Set();
+    // LE JOUR OÙ L'ENFANT COMPTE : à ses seize ans dans la fonction publique et la
+    // plupart des régimes spéciaux, après le départ s'il le faut. La majoration
+    // servie au départ est celle des enfants qui ont cet âge ; la part des autres
+    // s'écrit en étapes (`a_venir`).
+    const ages = agesDesEnfants(moteur, carriere);
+    const attendus = new Set();
+    const ajouts = [];
+    // Le taux de chaque régime, au fil des mêmes jours.
+    const tauxAuFil = [];
     // SANS LE COEFFICIENT D'ANTICIPATION, là où la caisse la calcule ainsi :
     // la majoration se pose sur l'allocation que le coefficient n'a pas
     // réduite, et le plafond la borne ensuite. Voir le Python.
@@ -2200,7 +2325,11 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
         dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET)?.titreA === false) {
         continue;
       }
-      let taux = tauxDeSesEnfants(regime, carriere, periode);
+      const age = ages.get(pension.regime) ?? null;
+      const auFil = age === null ? [] : tauxAuFilDesEnfants(regime, carriere, periode, age,
+        dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+      let taux = age === null ? tauxDeSesEnfants(regime, carriere, periode)
+        : auFil[auFil.length - 1][1];
       const points = pointsAcquis.get(pension.regime) ?? 0.0;
       const majores = pointsMajores.get(pension.regime) ?? 0.0;
       if (majores > 0.0 && points > 0.0) {
@@ -2247,6 +2376,19 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
           bornes.add(plafondDuTraitement.borne);
         }
       }
+      if (auFil.length > 1) {
+        // Chaque étape sous le plafond que la dernière a rencontré, s'il a mordu.
+        const servie = (duJour) => Math.min((pension.montant / coefficient) * duJour, part);
+        const auDepart = servie(auFil[0][1]);
+        for (const [jour, duJour, attendu] of auFil.slice(1)) {
+          if (servie(duJour) > auDepart) {
+            ajouts.push([jour, indice, pension.regime, servie(duJour) - auDepart]);
+            attendus.add(attendu);
+          }
+        }
+        [[, taux]] = auFil;
+        part = auDepart;
+      }
       let auDela = 0.0;
       const servis = suitLeService.has(pension.regime)
         ? moteur.majorationsEnfantsPoints.etapes(
@@ -2283,8 +2425,10 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
         cumul[2] += (part - auDela) / restant;
         seaux.set(seau, cumul);
       }
-      parts.push([pension.regime, part, seau, (part - auDela) / restant]);
-      tauxCite = Math.max(tauxCite, taux);
+      if (part > 0.0) {
+        parts.push([pension.regime, part, seau, (part - auDela) / restant]);
+      }
+      tauxAuFil.push(auFil.length > 1 ? auFil : [["", taux]]);
       enfantInvalide ||= Boolean(periode.majoration_enfant_invalide);
     }
     const plafonnee = seaux.size > 0;
@@ -2295,16 +2439,17 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
       retenues.set(seau, cumul > plafond ? plafond / cumul : 1.0);
       retenuesSans.set(seau, cumulSans > plafond ? plafond / cumulSans : 1.0);
     }
-    if (majoration > 0) {
+    if (majoration > 0 || ajouts.length > 0) {
       total += majoration;
       // Les taux de la Banque de France ne sont pas ronds : 8,5 %, puis 4,25 %.
-      let detail = `jusqu'à ${formatG(tauxCite * 100, 4)}% selon le régime`;
-      if (plafonnee) {
-        detail += ", plafonnée en euros à la complémentaire";
-      }
-      for (const borne of bornes) {
-        detail += `, ${borne}`;
-      }
+      const enDire = (jour, depuis = "") => {
+        const taux = Math.max(...tauxAuFil.map((sien) => etapeAu(sien, jour)));
+        return [`jusqu'à ${formatG(taux * 100, 4)}% selon le régime${depuis}`,
+          ...(plafonnee ? ["plafonnée en euros à la complémentaire"] : []), ...bornes].join(", ");
+      };
+      const depart = dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET;
+      const detail = majoration > 0 ? enDire(depart) : RIEN_AU_DEPART;
+      const aVenir = ajouts.length === 0 ? [] : etapesAVenir(depart, ajouts);
       avantages.push({
         code: "majoration_enfants",
         libelle: libelleDeLaMajoration(carriere, enfantInvalide),
@@ -2323,7 +2468,15 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
         ...(auDelaDuService.size > 0
           ? { a_charge: [...auDelaDuService.entries()].sort(([a], [b]) => (a < b ? -1 : 1)) }
           : {}),
+        ...(aVenir.length > 0 ? { a_venir: aVenir } : {}),
       });
+      if (aVenir.length > 0) {
+        enfantsAuFil = {
+          details: aVenir.map(([jour], rang) => [jour,
+            rang === 0 ? detail : enDire(jour, ` depuis ${moisDuJour(jour)}`)]),
+          attendus: [...attendus], bornes: [...bornes],
+        };
+      }
     }
   }
 
@@ -2372,7 +2525,15 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
           ],
           a_charge: aCharge.etapes,
         };
+        if (enfantsAuFil !== null) {
+          enfantsAuFil.details = enfantsAuFil.details.map(([jour, detail]) => [jour,
+            detail === RIEN_AU_DEPART ? texte : `${detail} ; ${texte}`]);
+        }
       }
+    }
+    if (enfantsAuFil !== null) {
+      avantages[rang].detail = detailAuFil([enfantsAuFil], avantages[rang],
+        dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
     }
   }
 
@@ -2637,6 +2798,7 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     petitesPensions,
     chef,
     exploitant,
+    enfantsAuFil,
   });
 }
 
@@ -3231,14 +3393,19 @@ function surcoteAbsorbee([annee, mois]) {
  * n° 2024/02).
  */
 function tauxDeSesEnfants(regime, carriere, periode) {
-  const { nombre_enfants: nombre } = carriere;
   const regle = periode.majoration_enfant_invalide ?? null;
-  const invalides = regle === null ? 0 : carriere.enfantsInvalidesAvant(
-    regle.avant_l_age, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+  return tauxDeCesEnfants(regime, carriere, periode, carriere.nombre_enfants,
+    regle === null ? 0 : carriere.enfantsInvalidesAvant(
+      regle.avant_l_age, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET));
+}
+
+/** Celui que lui donnent `nombre` d'entre eux, dont tant d'`invalides`. */
+function tauxDeCesEnfants(regime, carriere, periode, nombre, invalides) {
   if (invalides === 0) {
     return tauxMajorationEnfants(regime, nombre, periode);
   }
-  return nombre === 1 ? regle.enfant_unique : tauxMajorationEnfants(
+  const regle = periode.majoration_enfant_invalide;
+  return carriere.nombre_enfants === 1 ? regle.enfant_unique : tauxMajorationEnfants(
     regime, nombre + invalides * (regle.compte_pour - 1), periode);
 }
 
