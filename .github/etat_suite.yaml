@@ -1,22 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 28b457bb6158b6a02f3e172bc791a21239a3a462
-date: 2026-12-27T03:25:28Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52048325527
+etat: rouge
+sources: b8330fd4982575f14663658f8313dd879bb8e52d
+date: 2026-12-27T04:05:57Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52052410446
+echecs:
+  - "FAILED tests/test_estimation_du_site.py::test_un_regime_dont_les_ages_sont_passes_ne_tait_pas_les_autres - TypeError: 'NoneType' object is not iterable"
 presomptions: vert
 durees:
-  fabrique: 623
-  suite: 415
-  tranche_1: 344
-  tranche_2: 333
-  tranche_3: 295
-  tranche_4: 415
-  tranche_5: 381
-  tranche_6: 397
-  tranche_7: 414
-  tranche_8: 284
-  garde: 377
+  fabrique: 643
+  suite: 438
+  tranche_1: 301
+  tranche_2: 290
+  tranche_3: 286
+  tranche_4: 240
+  tranche_5: 309
+  tranche_6: 438
+  tranche_7: 360
+  tranche_8: 269
+  garde: 328
 bouge:
-  temoins: 6 sur 1040
-  plus_grand_ecart: "fonctionnaire_interrompu, scénario 1 : 46 447 € → 47 007 € par an (+1,20 %)"
+  temoins: 2 sur 1040
+  plus_grand_ecart: "enfants_sncf_partie_avant_2008, scénario 1 : 33 638 € → 30 661 € par an (−8,85 %)"
