@@ -3,7 +3,8 @@
  * IEG (`ieg.js`), la SNCF et la RATP (`sncf_ratp.js`) : les services de l'agent datés au mois, le mois
  * où une durée est faite, les enfants que le règlement retient à la mère, le premier droit ouvert par
  * une rédaction en vigueur, et le droit dont se lisent la durée requise et la décote de qui part
- * « sans condition d'âge ». Chaque régime y apporte ses fiches et ses droits « à un âge ».
+ * « sans condition d'âge ». Chaque régime y apporte ses fiches et ses droits « à un âge ». Et la
+ * dispense de décote de l'agent invalide ou handicapé, à l'Opéra et à la Comédie-Française.
  *
  * L'`agent` : sa `carriere` ; ses `services`, ceux de son emploi ; les `siens`, tous ceux que le
  * régime lui compte ; à part, son `serviceNational`, si une rédaction le compte aux parents ; ses
@@ -17,12 +18,16 @@ import { moisDeLaDuree } from "../carriere.js";
 import { moisDe } from "../chronologie.js";
 import { SANS_DATE_D_EFFET, dateDEffet } from "./commun.js";
 import * as coordonner from "./coordonner.js";
+import { incapaciteReconnue } from "./invalidite.js";
 
 export const CONGE_PARENTAL = "education_enfant";
 export const INVALIDITE = "invalidite";
 export const SERVICE_NATIONAL = "service_militaire";
 /** Le motif du droit « sans condition d'âge » du parent d'un enfant invalide à 80 %. */
 export const ENFANT_INVALIDE = "enfant_invalide";
+/** Ce qui dispense de la décote, avec l'invalidité (`dispenseDeDecote`). */
+export const HANDICAP = "handicap";
+export const FICHE_DES_DISPENSES = "exemptions_de_decote_regimes_speciaux";
 
 /** Le parent présumé avoir interrompu son activité pour chaque enfant : la mère. */
 export const presumeAvoirInterrompu = ({ sexe }) => sexe === "F";
@@ -101,6 +106,44 @@ export function emploiEtConges(moteur, regime, carriere, prendLeService, options
     enPoste,
     services: [...travailles, ...conges.filter(({ mois }) => mois > 0)].sort(parMois),
   };
+}
+
+/**
+ * Quand a commencé l'invalidité qui dure ce `mois`, l'agent était-il au régime dont voici ses
+ * `services`, congés compris, ou l'avait-il quitté depuis `delai` mois au plus sans prendre d'autre
+ * emploi ?
+ */
+export function etaitAuRegime(carriere, services, duRegime, mois, delai = 0) {
+  const enInvalidite = (annee) => carriere.lignesDe(annee)
+    .some((ligne) => ligne.type_periode === INVALIDITE);
+  let debut = mois;
+  while (enInvalidite(debut.annee - 1)) {
+    debut = new DateMois(debut.annee - 1, 1);
+  }
+  const fin = finAvant(debut.rang, services.filter(({ motif }) => motif !== INVALIDITE));
+  return fin >= debut.rang - delai
+    && fin >= finAvant(debut.rang, servicesAilleurs(carriere, duRegime));
+}
+
+/**
+ * Ce qui dispense l'agent de la décote de ce régime, à l'Opéra et à la Comédie-Française : `INVALIDITE`,
+ * s'il y a été « mis en inactivité suite à une invalidité » ; `HANDICAP`, si son incapacité permanente
+ * fait le taux de la fiche à la date d'effet ; `null`, rien.
+ */
+export function dispenseDeDecote(moteur, regime, carriere) {
+  const version = moteur.fichesDatees.version(
+    FICHE_DES_DISPENSES, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  if (!version.parametres.regimes.includes(regime)) {
+    return null;
+  }
+  const invalide = carriere.pensionDInvalidite?.debut ?? null;
+  if (invalide !== null) {
+    const { services, duRegime } = emploiEtConges(moteur, regime, carriere, () => false);
+    if (etaitAuRegime(carriere, services, duRegime, invalide)) {
+      return INVALIDITE;
+    }
+  }
+  return incapaciteReconnue(carriere, version, "taux_incapacite") ? HANDICAP : null;
 }
 
 /** La ligne de cette table qui vaut à ce rang, année ou génération ; sans elle, `avant`. */

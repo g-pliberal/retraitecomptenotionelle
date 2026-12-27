@@ -11,9 +11,10 @@
  * `pension_d_invalidite_substituee`) ; l'invalide qui travaille la garde
  * jusqu'à sa demande, au plus tard à l'âge du taux plein automatique, le
  * demandeur d'emploi indemnisé six mois de plus. L'assuré qui a cotisé en
- * situation de handicap la durée de la fiche `retraite_anticipee_handicap` part
- * dès cinquante-cinq ans, au taux plein, sa pension majorée ; le fonctionnaire
- * handicapé n'a pas de coefficient de minoration. Voir le Python.
+ * situation de handicap la durée de la fiche `retraite_anticipee_handicap`, ou
+ * de celle des régimes spéciaux, part dès cinquante-cinq ans, au taux plein, sa
+ * pension majorée ; le fonctionnaire handicapé n'a pas de coefficient de
+ * minoration. Voir le Python.
  */
 
 import { premierJanvier } from "../axes.js";
@@ -470,19 +471,32 @@ export function plancherDeLaSubstitution(moteur, carriere, regimes) {
     presomption, version: version.id, fiabilite: Math.min(fiabilite, fiabiliteDeLaPension) });
 }
 
-// LE DÉPART ANTICIPÉ DES ASSURÉS HANDICAPÉS (fiche `retraite_anticipee_handicap`)
+// LE DÉPART ANTICIPÉ DES ASSURÉS HANDICAPÉS (fiches `retraite_anticipee_handicap`
+// et `retraite_anticipee_handicap_regimes_speciaux`)
 
 /** La famille des régimes du code des pensions. */
-export const FONCTION_PUBLIQUE = "fonction_publique";
+const FONCTION_PUBLIQUE = "fonction_publique";
+
+/** Les fiches de ce départ, chacune pour ses régimes. */
+const FICHES_DU_HANDICAP = ["handicap", "handicap_special"];
+
+/** Les régimes que leurs fiches ouvrent aux assurés handicapés avant l'âge des autres. */
+export const regimesDuHandicap = (moteur) => new Set(
+  FICHES_DU_HANDICAP.flatMap((fiche) => [...moteur.invalidites.regimes(fiche)]));
 
 /**
- * La version de la fiche `retraite_anticipee_handicap` pour une pension qui
- * prend effet à la date de liquidation de `carriere`, ou `null`.
+ * La version que la fiche de ce régime oppose à une pension qui prend effet à la date de
+ * liquidation de `carriere`, ou `null`.
  */
-export function versionDuHandicap(moteur, carriere) {
+export function versionDuHandicap(moteur, regime, carriere) {
   const date = dateDEffet(carriere);
-  return date === null ? null : moteur.invalidites.version("handicap", date);
+  const fiche = FICHES_DU_HANDICAP.find((nom) => moteur.invalidites.regimes(nom).has(regime));
+  return date === null || fiche === undefined ? null : moteur.invalidites.version(fiche, date);
 }
+
+/** Les versions que ces régimes opposent, chacune une fois. */
+const versionsDuHandicap = (moteur, regimes, carriere) => [...new Set([...regimes]
+  .map((regime) => versionDuHandicap(moteur, regime, carriere)))].filter((lue) => lue !== null);
 
 /**
  * L'année civile compte-t-elle en situation de handicap ? Toute l'année de la
@@ -560,12 +574,12 @@ function dureeLimite(moteur, carriere, parametres, requis) {
 }
 
 /**
- * Ce que la version exige pour partir à `age` au titre du handicap : `[âge
+ * Ce que le régime général exige pour partir à `age` au titre du handicap : `[âge
  * abaissé, durée cotisée, durée validée ou null]`, ou `null`. Voir
  * `exigences_du_handicap` du Python.
  */
 export function exigencesDuHandicap(moteur, carriere, requis, age = null) {
-  const version = versionDuHandicap(moteur, carriere);
+  const version = versionDuHandicap(moteur, REGIME_DES_SALARIES, carriere);
   if (version === null || !version.parametres.ages || version.parametres.ages.length === 0) {
     return null;
   }
@@ -587,27 +601,30 @@ export function exigencesDuHandicap(moteur, carriere, requis, age = null) {
     validees === null ? null : limite - Math.trunc(Number(validees[rang]))];
 }
 
-/** La demande vise-t-elle un régime de base que la fiche nomme ? */
-function regimesDuHandicap(moteur, regimes) {
-  const nommes = moteur.invalidites.regimes("handicap");
-  return [...regimes].some((code) => nommes.has(code));
+/** Le plus précoce de ces âges, ou `null` sans aucun. */
+function lePlusPrecoce(ages) {
+  const lus = ages.filter((age) => age !== null);
+  return lus.length === 0 ? null : Math.min(...lus);
 }
 
 /**
  * L'âge le plus précoce auquel le départ anticipé des assurés handicapés
  * ouvre CETTE liquidation, ou `null`. `etrangers` : `[cotisés, validés]` hors
- * de France, année par année. Voir `age_du_handicap` du Python.
+ * de France, année par année. `auPlus` : l'âge du départ ; l'infini, pour
+ * celui que ses durées ouvriront à qui l'attend. Voir `age_du_handicap` du
+ * Python.
  */
-export function ageDuHandicap(moteur, carriere, requis, regimes, etrangers = null) {
-  if (!regimesDuHandicap(moteur, regimes)) {
-    return null;
-  }
-  const version = versionDuHandicap(moteur, carriere);
-  if (version === null || !incapaciteReconnue(carriere, version, "taux_incapacite")) {
+export const ageDuHandicap = (moteur, carriere, requis, regimes, etrangers = null,
+  auPlus = carriere.age_liquidation) => lePlusPrecoce(
+  versionsDuHandicap(moteur, regimes, carriere)
+    .map((version) => ageSelon(version, moteur, carriere, requis, etrangers, auPlus)));
+
+/** L'âge que cette version ouvre à la liquidation, ou `null`. */
+function ageSelon(version, moteur, carriere, requis, etrangers, auPlus) {
+  if (!incapaciteReconnue(carriere, version, "taux_incapacite")) {
     return null;
   }
   const parametres = version.parametres;
-  const age = carriere.age_liquidation;
   const limite = dureeLimite(moteur, carriere, parametres, requis);
   const cotises = trimestresEnSituationDeHandicap(
     moteur, carriere, true, etrangers === null ? null : etrangers[0]);
@@ -616,7 +633,7 @@ export function ageDuHandicap(moteur, carriere, requis, regimes, etrangers = nul
     moteur, carriere, false, etrangers === null ? null : etrangers[1]);
   const ages = parametres.ages.map(Number);
   for (let i = 0; i < ages.length; i += 1) {
-    if (enMois(ages[i]) > enMois(age)) {
+    if (enMois(ages[i]) > enMois(auPlus)) {
       break;
     }
     if (cotises < limite - Math.trunc(Number(parametres.cotisees_retranchees[i]))) {
@@ -635,13 +652,29 @@ export function ageDuHandicap(moteur, carriere, requis, regimes, etrangers = nul
  * ouvrirait à qui continue de cotiser, ou `null`. Voir
  * `age_propose_du_handicap` du Python.
  */
-export function ageProposeDuHandicap(moteur, carriere, requis, regimes, etrangers = null) {
-  if (!regimesDuHandicap(moteur, regimes)) {
-    return null;
+export const ageProposeDuHandicap = (moteur, carriere, requis, regimes, etrangers = null) => (
+  lePlusPrecoce(versionsDuHandicap(moteur, regimes, carriere)
+    .map((version) => ageProposeSelon(version, moteur, carriere, requis, etrangers))));
+
+/**
+ * L'assuré qui a les durées de ce départ et prend sa pension à l'âge des autres, ou après, l'a-t-il
+ * majorée ? Oui dans les familles de régimes que la fiche nomme : la majoration y va « aux
+ * fonctionnaires handicapés visés à l'alinéa précédent » (L. 24, I, 5°, du code des pensions), « aux
+ * assurés handicapés mentionnés au I » (articles 6 bis des deux théâtres), que leurs durées désignent.
+ */
+export function majoreSansAnticipation(moteur, regime, carriere, requis, etrangers = null) {
+  if (carriere.incapacitePermanente === null) {
+    return false;
   }
-  const version = versionDuHandicap(moteur, carriere);
+  const majoration = versionDuHandicap(moteur, regime, carriere)?.parametres.majoration ?? null;
+  return (majoration?.sans_anticipation ?? []).includes(moteur.catalogue.obtenir(regime).famille)
+    && ageDuHandicap(moteur, carriere, requis, [regime], etrangers) !== null;
+}
+
+/** L'âge que cette version proposerait, ou `null`. */
+function ageProposeSelon(version, moteur, carriere, requis, etrangers) {
   const incapacite = carriere.incapacitePermanente;
-  const exige = version === null ? null : (version.parametres.taux_incapacite ?? null);
+  const exige = version.parametres.taux_incapacite ?? null;
   if (exige === null || incapacite === null || carriere.age_liquidation === null
       || carriere.age_liquidation === undefined || incapacite.taux < Number(exige)) {
     return null;
@@ -679,7 +712,7 @@ export function sansDecoteDuFonctionnaire(moteur, regime, carriere) {
       || moteur.catalogue.obtenir(regime).famille !== FONCTION_PUBLIQUE) {
     return false;
   }
-  const version = versionDuHandicap(moteur, carriere);
+  const version = versionDuHandicap(moteur, regime, carriere);
   return version !== null && Boolean(version.parametres.fonctionnaire_sans_decote)
     && incapaciteReconnue(carriere, version, "taux_incapacite");
 }

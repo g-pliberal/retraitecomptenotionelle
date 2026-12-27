@@ -1,0 +1,230 @@
+schema_version: 1
+id: retraite_anticipee_handicap_regimes_speciaux
+intitule: >-
+  À l'Opéra et à la Comédie-Française, l'agent handicapé part dès cinquante-cinq ans, quand il a
+  validé depuis son incapacité la durée requise diminuée de 40 à 80 trimestres selon l'âge, et cotisé
+  cette durée diminuée de 60 à 100 (décret n° 68-382, article 6 bis ; décret n° 68-960, article 6
+  bis) ; sa pension, prise alors ou plus tard, est majorée du tiers de la part de ses services
+  accomplis depuis, sous celle du pourcentage maximum. Le taux d'incapacité exigé est de 80 %
+  jusqu'au 31 décembre 2014, de 50 % depuis.
+domaine: age
+regimes: [opera_de_paris, comedie_francaise]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- le mois depuis lequel l'incapacité permanente atteint son taux, et ce taux
+- >-
+  les trimestres cotisés et validés de chaque année civile depuis celle de ce mois, tous régimes, et
+  les services au théâtre
+- l'âge à la date d'effet de la pension, la durée requise qu'elle oppose
+ecrit:
+- l'âge auquel le handicap ouvre le droit, et le motif de l'ouverture
+- >-
+  la pension sans décote, et sa majoration, que l'agent parte par anticipation ou à l'âge des autres
+- le minimum garanti, que ce droit ouvre
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux de la fiche `retraite_anticipee_handicap`, qui les dit : le taux
+# d'incapacité exigé, les âges, et, âge par âge, les trimestres retranchés à la durée requise pour
+# la durée cotisée et pour la durée validée ; la fraction de la majoration, son arrondi, et
+# `sans_anticipation`, les familles de régimes où elle va aussi à qui a ces durées et part à l'âge
+# des autres.
+versions:
+- id: avant_juillet_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765431, article: "décret n° 68-960, article 6 bis, rédaction de 1980", en_vigueur: 1980-11-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006765432, article: "décret n° 68-960, article 6 bis, rédaction de 1993", en_vigueur: 1993-03-25, lu_le: 2026-12-27}
+  - reference: >-
+      décret n° 2008-658 du 2 juillet 2008, article 4, et décret n° 2008-659 du 2 juillet 2008,
+      article 1er, publiés le 4 juillet 2008 (JORFTEXT000019117892 et JORFTEXT000019117964) : les
+      deux articles 6 bis sur les agents handicapés en viennent
+    lu_le: 2026-12-27
+  bornes:
+    liquidation.date_effet: [null, 2008-07-05]
+  contenu:
+    droit: >-
+      aucun départ anticipé des agents handicapés : l'article 6 bis de la Comédie-Française ouvre
+      alors, à soixante-cinq ans, le droit de qui n'a pas la durée de services exigée
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, faute de ce départ dans ces rédactions
+- id: incapacite_de_80_pour_cent
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019138621, article: "décret n° 68-382, article 6 bis", en_vigueur: 2008-07-05, lu_le: 2026-12-27}
+  - {id: LEGIARTI000024468770, article: "décret n° 68-382, article 6 bis", en_vigueur: 2011-08-13, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019122566, article: "décret n° 68-960, article 6 bis", en_vigueur: 2008-07-05, lu_le: 2026-12-27}
+  - {id: LEGIARTI000024579831, article: "décret n° 68-960, article 6 bis", en_vigueur: 2011-09-23, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000019122566
+  bornes:
+    liquidation.date_effet: [2008-07-05, 2015-01-01]
+  contenu:
+    droit: >-
+      « L'âge prévu au 1° de l'article 6 est abaissé pour les assurés handicapés : 1° A
+      cinquante-cinq ans pour ceux qui ont accompli dans le régime de la Comédie-Française, et, le
+      cas échéant, dans un ou plusieurs autres régimes de retraite obligatoires, alors qu'ils étaient
+      atteints d'une incapacité permanente au moins égale à 80 %, une durée d'assurance ou de
+      périodes reconnues équivalentes au moins égale à la limite définie au deuxième alinéa du I de
+      l'article 12 diminuée de quarante trimestres et une durée d'assurance ayant donné lieu à
+      cotisations à leur charge au moins égale à cette même limite diminuée de soixante trimestres »,
+      puis de cinquante-six à cinquante-neuf ans à 50 et 70, 60 et 80, 70 et 90, 80 et 100
+      trimestres ; de même à l'Opéra
+    parametres:
+      taux_incapacite: 80
+      ages: [55, 56, 57, 58, 59]
+      cotisees_retranchees: [60, 70, 80, 90, 100]
+      validees_retranchees: [40, 50, 60, 70, 80]
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [special]}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, comme pour la version suivante
+- id: incapacite_de_50_pour_cent
+  statut: lue
+  textes:
+  - {id: LEGIARTI000030058966, article: "décret n° 68-382, article 6 bis", en_vigueur: 2015-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000030058969, article: "décret n° 68-960, article 6 bis", en_vigueur: 2015-01-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000030058969
+  bornes:
+    liquidation.date_effet: [2015-01-01, null]
+  contenu:
+    droit: >-
+      les mêmes âges et les mêmes durées, l'incapacité permanente « au moins égale à 50 % » (décret
+      n° 2014-1702, articles 7 et 8) ; la réforme de 2023, qui a supprimé la durée validée au régime
+      général et au code des pensions, n'y a pas touché. « Une majoration de pension est accordée aux
+      assurés handicapés mentionnés au I. Le taux de cette majoration est fixé à un tiers du quotient
+      obtenu en divisant la durée des services effectivement accomplis durant laquelle l'intéressé
+      était atteint d'une incapacité permanente au moins égale à 50 % par la durée des services et
+      bonifications prise en compte pour la liquidation. Ce nombre est arrondi, le cas échéant, au
+      centième le plus proche. La pension ainsi majorée ne peut excéder la pension qui aurait été
+      obtenue par application du pourcentage maximum » (décret n° 68-960, article 6 bis, II)
+    conditions: >-
+      « mentionnés au I » : ceux qui ont l'âge et les durées du I, même s'ils ne partent qu'à l'âge
+      des autres. Le Service des retraites de l'État lit ainsi les mêmes mots du code des pensions
+      (L. 24, I, 5°) : la majoration s'ajoute « même si vous ne partez pas de façon anticipée au
+      titre du handicap »
+    parametres:
+      taux_incapacite: 50
+      ages: [55, 56, 57, 58, 59]
+      cotisees_retranchees: [60, 70, 80, 90, 100]
+      validees_retranchees: [40, 50, 60, 70, 80]
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [special]}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, de la
+    Comédie-Française, handicap, retraite anticipée, majoration) : les deux caisses ne publient ni
+    calcul ni circulaire ; les simulateurs de l'Union Retraite n'ont pas ces régimes
+approximations:
+- version: [incapacite_de_80_pour_cent]
+  ecart: >-
+    la saisie déclare une incapacité d'au moins 50 %, qui n'établit pas les 80 % d'avant 2015 : le
+    départ anticipé est refusé
+  effet: non mesuré
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    une seule date, celle depuis laquelle l'incapacité atteint son taux, réputée continue jusqu'au
+    départ, et lue année civile par année civile, comme au régime général (fiche
+    `retraite_anticipee_handicap`)
+  effet: non mesuré
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    la durée requise est celle des assurés de soixante ans « l'année à compter de laquelle la
+    liquidation peut intervenir » (décret n° 68-960, article 12, VI ; décret n° 68-382, article 14,
+    VI) : le modèle lit celle de l'année du départ, même quand le handicap ouvrait le droit plus tôt
+  effet: >-
+    par année d'attente jusqu'en 2018, puis par tranche de trois ans, un trimestre de trop au plus,
+    soit 0,6 % de la pension
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    le minimum garanti se compare à la pension déjà majorée ; à l'Opéra, « la majoration de pension
+    s'applique au montant de la pension porté, le cas échéant, au minimum de pension » (article 6
+    bis, II), et la Comédie-Française n'en dit rien
+  effet: >-
+    à la baisse : à l'Opéra, le danseur né en janvier 1964, entré et handicapé à vingt-cinq ans, vingt
+    ans de services à la moitié du salaire moyen, parti à soixante-deux ans : 11 477 € par an, et non
+    15 265 €, son minimum majoré d'un tiers
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    au numérateur de la majoration, les années à temps partiel comptent entières : à la
+    Comédie-Française, l'article 13 bis renvoie à L. 5 du code des pensions ; à l'Opéra, l'article 6
+    bis écrit « la durée des services effectivement accomplis » sans renvoi, et seul l'article 6, II,
+    compte les périodes à temps partiel « pour la totalité de leur durée », pour ouvrir le droit
+  effet: >-
+    à l'Opéra, l'agent né en janvier 1962, entré et handicapé à vingt-sept ans, à mi-temps de 2000 à
+    2019 et parti à soixante-deux ans : une majoration de 47 %, et de 33 % si ces années ne comptaient
+    que pour moitié
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    la surcote s'ajoute à la pension majorée, calculée sans la majoration et par-dessus le plafond,
+    comme au code des pensions (fiche `retraite_anticipee_handicap`) : elle « s'applique au montant de
+    la pension calculée en application du I » (décret n° 68-382, article 14, III ; décret n° 68-960,
+    article 12, III) ; aucun texte n'écrit le calcul entier
+  effet: >-
+    si elle portait aussi sur la majoration, le tiers de la surcote à temps plein, davantage après un
+    temps partiel
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    l'agent de l'Opéra que le modèle décrit est un danseur, dont le droit s'ouvre à quarante ans : la
+    majoration lui est servie, à la lettre, dès cinquante-cinq ans ; l'âge abaissé servirait aux
+    autres métiers de la maison, que la saisie ne décrit pas
+  effet: aucun sur les carrières que la saisie sait décrire
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    aucune des deux caisses n'a publié si elle majore la pension de qui part à l'âge des autres : le
+    modèle suit la lecture du Service des retraites de l'État sur les mêmes mots
+  effet: >-
+    à la Comédie-Française, l'agent né en janvier 1966, entré à trente-quatre ans, handicapé depuis
+    ses trente-six ans et parti à soixante-deux : 31 % de plus
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  a_relire:
+  - >-
+    À lire, pour les y ajouter : les départs anticipés des agents handicapés de la SNCF (décret
+    n° 2008-639), de la RATP (décret n° 2008-637), des industries électriques et gazières (annexe 3,
+    article 17), des clercs et employés de notaires (décret n° 90-1215, article 84, II) et de la
+    Banque de France (règlement, article 29).
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 68-382 du 5 avril 1968 et décret n° 68-960 du 11 octobre 1968, articles 6 bis :
+      toutes leurs rédactions depuis juillet 2008, dans l'index LEGI à jour au 20 décembre 2026 ;
+      celles de 2011 ne changent que la phrase qui ouvre le I, celles de 2015 que le taux, et
+      ajoutent les pièces à produire (III)
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      décret n° 2014-1702 du 30 décembre 2014, articles 7 et 8 (JORFARTI000030004780 et
+      JORFARTI000030004788) : le taux de 50 %, en vigueur le lendemain de sa publication du 31
+      décembre
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « Je suis fonctionnaire et atteint d'un handicap » : la
+      majoration de qui ne part pas par anticipation, que la fiche `retraite_anticipee_handicap` cite
+    url: https://retraitesdeletat.gouv.fr/invalidite/les-situations-dinvalidite/je-suis-fonctionnaire-et-atteint-dun-handicap
+    date: 2026-12-27
+code:
+  javascript: >-
+    moteur/js/droit/invalidite.js : regimesDuHandicap, versionDuHandicap, ageDuHandicap,
+    ageProposeDuHandicap, majoreSansAnticipation, coefficientDeMajoration ;
+    moteur/js/droit/compter.js : compter, Durees.joursDeServices, arrondirLesServices ;
+    moteur/js/droit/ouvrir.js : ouvrir, ageHandicapPropose ; moteur/js/droit/departs.js :
+    handicapAcquis, droitDeLaDate ; moteur/js/droit/liquider.js : liquiderChaqueRegime ;
+    moteur/js/regimes.js : Invalidites
+  parametres: >-
+    contenu.parametres de chaque version : existe, taux_incapacite, ages, cotisees_retranchees,
+    validees_retranchees, majoration
+  tests: [tests/test_handicap_et_invalidite_des_theatres.py]
+  moteur: >-
+    Le même calcul que celui de la fiche `retraite_anticipee_handicap`, sous ces rédactions. La
+    majoration rapporte les services au théâtre depuis l'incapacité à ceux que la pension rémunère.
+historique:
+- >-
+  2026-12-27 — écrite (action 193) : la fiche `retraite_anticipee_handicap` disait ces textes non
+  lus.
+effet: >-
+  L'agent de la Comédie-Française né en janvier 1970, handicapé depuis ses vingt ans et entré à
+  vingt-deux : il part à cinquante-cinq ans, et non à soixante-deux, avec une pension entière.

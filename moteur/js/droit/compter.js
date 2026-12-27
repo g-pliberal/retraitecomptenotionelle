@@ -277,6 +277,10 @@ export class MajorationEnfants {
   }
 }
 
+/** Les trois comptes des services au jour (`Durees.jours`), vides. */
+const comptesDeJoursVides = () => (
+  { assurance: new Map(), constitution: new Map(), services: new Map() });
+
 /**
  * Ce que l'étape écrit. Son schéma :
  * `data/reference/etapes/compter_les_durees.yaml`. Deux activités d'une même
@@ -286,9 +290,9 @@ export class MajorationEnfants {
 export class Durees {
   constructor({ carriere, parAnnee, horsAnnee, enfants, trimestres, trimestresParRegime,
     bonificationsParRegime, etranger = null, emplois = [], decompte = null,
-    jours = { assurance: new Map(), services: new Map() }, ecartAuJour = 0.0,
+    jours = comptesDeJoursVides(), ecartAuJour = 0.0,
     assimilees = [], plafondsAssimilees = new Map(), coordonnes = null, decompteSpecial = null,
-    joursSpecial = { assurance: new Map(), services: new Map() },
+    joursSpecial = comptesDeJoursVides(),
     ecartAuJourSpecial = 0.0 }) {
     this.carriere = carriere;
     /** Par compte, par régime et par année, les trimestres crédités. */
@@ -324,8 +328,10 @@ export class Durees {
      */
     this.decompte = decompte;
     /**
-     * Les services du code des pensions AU JOUR, par compte — `assurance` et
-     * `services` —, par régime et par année.
+     * Les services du code des pensions AU JOUR, par compte, par régime et par
+     * année : `assurance` ; `constitution`, ceux qui ouvrent le droit, où le temps
+     * partiel est entier (L. 5) et le congé pris pour un enfant borné (L. 9) ;
+     * `services`, ceux que la pension rémunère (L. 11).
      */
     this.jours = jours;
     /**
@@ -469,14 +475,17 @@ export class Durees {
 
   /**
    * Les jours de services de ces régimes, sommés année par année, trois cent
-   * soixante au plus par année ; ou, au compte `assurance`, ceux où le temps partiel
-   * est entier, que lisent les durées qui ouvrent un droit.
+   * soixante au plus par année ; ou, au compte `constitution`, ceux que lisent les
+   * durées qui ouvrent un droit, où le temps partiel est entier. `annees` ne garde
+   * que les années qu'il accepte.
    */
-  joursDeServices(membres, compte = "services") {
+  joursDeServices(membres, compte = "services", annees = null) {
     const sommes = new Map();
     for (const membre of membres) {
       for (const [annee, jours] of this.joursDe(membres)[compte].get(membre) ?? []) {
-        sommes.set(annee, (sommes.get(annee) ?? 0.0) + jours);
+        if (annees === null || annees(annee)) {
+          sommes.set(annee, (sommes.get(annee) ?? 0.0) + jours);
+        }
       }
     }
     let total = 0;
@@ -712,7 +721,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   // les autres régimes de la version : le personnel de la caisse des mines, dont le
   // statut renvoie au code.
   const decompte = decompteDesServices(moteur, carriere, anneeLiquidation);
-  const jours = { assurance: new Map(), services: new Map() };
+  const jours = comptesDeJoursVides();
   const budgetJours = new Map();
   const joursParAnnee = new Map();
   const autresParAnnee = new Map();
@@ -731,7 +740,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   // réforme. Fiche decompte_des_services_regimes_speciaux.
   const decompteSpecial = decompteDesServices(moteur, carriere, anneeLiquidation,
     FICHE_DU_DECOMPTE_SPECIAL);
-  const joursSpecial = { assurance: new Map(), services: new Map() };
+  const joursSpecial = comptesDeJoursVides();
   const joursParAnneeSpecial = new Map();
   const autresParAnneeSpecial = new Map();
   carriere.lignes.forEach((ligne, i) => {
@@ -758,6 +767,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
         const aQuotite = decompteSpecial.parametres.services_a_quotite ?? [];
         for (const code of comptesSpeciaux) {
           crediterJours("assurance", code, ligne.annee, dureeJours, joursSpecial);
+          crediterJours("constitution", code, ligne.annee, dureeJours, joursSpecial);
           crediterJours("services", code, ligne.annee,
             aQuotite.includes(code) && ligne.quotite < 1.0 ? dureeJours * ligne.quotite
               : dureeJours, joursSpecial);
@@ -775,16 +785,19 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
       const dureeJours = joursDeLaLigne(carriere, ligne);
       if (dureeJours > 0) {
         let servicesJours = ligne.quotite >= 1.0 ? dureeJours : dureeJours * ligne.quotite;
+        let constitutionJours = dureeJours;
         const plafondEnfants = ligne.services_plafond_trimestres_par_enfant;
         if (plafondEnfants) {
           const restant = budgetJours.get(plafondEnfants)
             ?? plafondEnfants * carriere.nombre_enfants * JOURS_PAR_TRIMESTRE;
           servicesJours = Math.min(servicesJours, restant);
+          constitutionJours = servicesJours;
           budgetJours.set(plafondEnfants, restant - servicesJours);
         }
         for (const code of comptesAuJour) {
           crediterJours("assurance", code, ligne.annee, dureeJours);
           if (servicesJours > 0) {
+            crediterJours("constitution", code, ligne.annee, constitutionJours);
             crediterJours("services", code, ligne.annee, servicesJours);
           }
         }
@@ -911,11 +924,11 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   return new Durees({
     carriere, parAnnee, horsAnnee, enfants: majorationEnfants, trimestres,
     trimestresParRegime, bonificationsParRegime, etranger, emplois,
-    decompte, jours: decompte !== null ? jours : { assurance: new Map(), services: new Map() },
+    decompte, jours: decompte !== null ? jours : comptesDeJoursVides(),
     ecartAuJour, assimilees: [...assimilees, ...mahorais], plafondsAssimilees, coordonnes,
     decompteSpecial,
     joursSpecial: decompteSpecial !== null ? joursSpecial
-      : { assurance: new Map(), services: new Map() },
+      : comptesDeJoursVides(),
     ecartAuJourSpecial,
   });
 }

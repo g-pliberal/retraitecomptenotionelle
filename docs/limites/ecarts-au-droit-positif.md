@@ -548,20 +548,25 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   depuis le 5 octobre 2026, par le mois depuis lequel l'incapacité permanente
   atteint <!--chiffre:valeur(data/reference/regles/retraite_anticipee_handicap.yaml:versions.id=generations_2026.contenu.parametres.taux_incapacite)-->50<!--/--> % : le départ anticipé des assurés handicapés s'ouvre dès
   cinquante-cinq ans à qui a cotisé depuis la durée que D. 351-1-5 exige, au
-  taux plein, la pension majorée, l'Agirc-Arrco, l'Ircantec et la
-  complémentaire des indépendants sans coefficient ; sans cette durée,
-  l'incapacité fait partir au taux plein à soixante-deux ans, et le
-  fonctionnaire handicapé n'a jamais de décote, non plus que l'agent des
-  industries électriques et gazières, handicapé ou invalide (fiche
-  `exemptions_de_decote_ieg`). Restent dehors les départs
+  taux plein, la pension majorée — celle du fonctionnaire même s'il part à l'âge
+  légal —, l'Agirc-Arrco, l'Ircantec et la complémentaire des indépendants sans
+  coefficient ; sans cette durée, l'incapacité fait partir au taux plein à
+  soixante-deux ans, et le fonctionnaire handicapé n'a jamais de décote, non plus
+  que l'agent handicapé ou invalide des industries électriques et gazières (fiche
+  `exemptions_de_decote_ieg`), de l'Opéra et de la Comédie-Française (fiche
+  `exemptions_de_decote_regimes_speciaux`) ; ces deux théâtres ouvrent aussi le
+  départ anticipé, et sa majoration, à leurs agents handicapés (fiche
+  `retraite_anticipee_handicap_regimes_speciaux`). Restent dehors les départs
   d'avant 2015, quand le taux exigé était de <!--chiffre:valeur(data/reference/regles/retraite_anticipee_handicap.yaml:versions.id=travailleurs_handicapes_2011.contenu.parametres.taux_incapacite)-->80<!--/--> %, que la saisie n'établit pas ;
   la reconnaissance de la qualité de travailleur handicapé, qui compte pour les
   périodes d'avant 2016 ; la commission qui valide des périodes sans
-  justificatif ; une incapacité interrompue ; les régimes que la fiche
-  `retraite_anticipee_handicap` ne nomme pas — non-salariés agricoles,
-  professions libérales, avocats, cultes, régimes spéciaux, dont la CRPCEN,
-  l'Opéra et la Comédie-Française, qui dispensent aussi de décote l'invalide et
-  le handicapé — ; la majoration de
+  justificatif ; une incapacité interrompue ; les régimes que ces fiches ne
+  nomment pas — non-salariés agricoles, professions libérales, avocats, cultes,
+  autres régimes spéciaux, dont la CRPCEN, qui dispense aussi de décote
+  l'invalide et le handicapé, et la Banque de France, qui en dispense
+  l'invalide — ; la mise à la retraite pour invalidité de ces deux théâtres, de
+  la SNCF, de la RATP et de la Banque de France, ouverte à tout âge, quand le
+  modèle fait attendre l'âge des autres ; au régime général, la majoration de
   qui part à l'âge légal sans l'avoir demandée, que la Cnav compare à une
   retraite anticipée fictive ; et la réversion, que la Cnav calcule sur la
   pension non majorée. L'inaptitude, la pension d'invalidité et la radiation pour

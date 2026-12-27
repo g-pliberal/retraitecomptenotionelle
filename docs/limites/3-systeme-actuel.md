@@ -80,7 +80,8 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
 - **départs anticipés** — la carrière longue est modélisée, et sert à dire si le
   droit ouvre la liquidation demandée ; l'inaptitude, l'invalidité et le
   handicap aussi, au régime général, dans les régimes alignés et dans la
-  fonction publique, à qui les déclare. La pénibilité ne l'est pas : elle
+  fonction publique, à qui les déclare, et le handicap à l'Opéra et à la
+  Comédie-Française. La pénibilité ne l'est pas : elle
   demande des informations professionnelles que le modèle ne collecte pas ;
 - **polypensionnés** — chaque régime liquide sur ses seules années, à sa
   date, et la durée acquise dans chacun est comptée séparément ; mais un

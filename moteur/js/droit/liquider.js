@@ -42,6 +42,7 @@ import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
 import * as primes from "./primes.js";
+import * as regimesSpeciaux from "./regimes_speciaux.js";
 import * as retrep from "./retrep.js";
 import * as sncfRatp from "./sncf_ratp.js";
 import { primesSoumises } from "../primes.js";
@@ -50,6 +51,9 @@ import { TRIMESTRES_DECOTE_MILITAIRE } from "./ouvrir.js";
 
 /** La version du schéma de l'étape. */
 export const SCHEMA_VERSION = 1;
+
+/** Les familles de régimes dont la majoration du handicap compte les services, et non la durée cotisée. */
+const FAMILLES_DES_SERVICES = new Set(["fonction_publique", "special"]);
 
 /**
  * Les forfaits revalorisés « par les coefficients applicables aux pensions du
@@ -288,7 +292,7 @@ function trimestresDuMinimumGaranti(durees, membres, { bonifications, servicesMi
   if (servicesMinimaux !== null) {
     // La durée qui ouvre se lit au jour, sans l'arrondi, qui n'est que du décompte final.
     const ouvrants = servicesMinimaux.temps_partiel === TEMPS_PARTIEL_ENTIER
-      ? durees.joursDeServices(membres, "assurance") / JOURS_PAR_TRIMESTRE : effectifs;
+      ? durees.joursDeServices(membres, "constitution") / JOURS_PAR_TRIMESTRE : effectifs;
     if (ouvrants < servicesMinimaux.trimestres - 1e-9) {
       return 0;
     }
@@ -338,7 +342,8 @@ export const COTISATIONS_DE_BASE_DU_CHEF = [[800, 0.0332, 0.0332], [600, 0.1155,
 export class Pensions {
   constructor({ personne, regimes, minimum, garanti, requis, taux, fiabilite,
     agricole = null, plafonds = [], allocationsViageres = [], anticipations = [], surcotesDesPoints = [],
-    surcotes = [], supplements = [], minimaDePension = [], minimaDeMayotte = [], pensionsDe1922 = [] }) {
+    surcotes = [], supplements = [], minimaDePension = [], minimaDeMayotte = [], pensionsDe1922 = [],
+    majorationsDuHandicap = [] }) {
     this.personne = personne;
     this.regimes = regimes;
     this.minimum = minimum;
@@ -379,6 +384,11 @@ export class Pensions {
      * le même (L. 643-3, I ; R. 643-8), sur la pension d'avant lui.
      */
     this.surcotesDesPoints = surcotesDesPoints;
+    /**
+     * Ce que la majoration des assurés handicapés ajoute à chaque pension qui la
+     * porte, `[indice, montant]` : la surcote parentale se calcule sans elle.
+     */
+    this.majorationsDuHandicap = majorationsDuHandicap;
     /**
      * La durée d'assurance que la surcote de chaque pension oppose, et le seuil
      * au-delà duquel elle se compte : `{indice, duree, seuil}`. La surcote
@@ -499,9 +509,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   // qui les suivent sans coefficient.
   const parLeHandicap = (code) => ouverture.motifDe(code) === "handicap";
   const regimesDuHandicap = new Set(
-    [...moteur.invalidites.regimes("handicap")].filter(parLeHandicap));
-  const versionDuHandicap = regimesDuHandicap.size > 0
-    ? invalidite.versionDuHandicap(moteur, carriere) : null;
+    [...invalidite.regimesDuHandicap(moteur)].filter(parLeHandicap));
   // La liquidation anticipée pour carrière longue (II de L. 643-3), que la
   // CAVP minore à part depuis le 10 janvier 2024.
   const parLaCarriereLongue = (code) => ouverture.motifDe(code) === "carriere_longue";
@@ -553,6 +561,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const anticipations = [];
   // Le coefficient de surcote des régimes en points qu'il majore.
   const surcotesDesPoints = [];
+  const majorationsDuHandicap = [];
   // La surcote des parents de la dernière pension en points liquidée, que
   // `completer.js` sert (`trimestresDeSurcoteParentale`).
   const ouvrirLaSurcoteDesParents = (periode, code, requis, trimestres) => {
@@ -1389,9 +1398,23 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // à la pension d'avant elle : ses trimestres cotisés après l'âge légal et au-delà
     // de la durée du régime général.
     let surcoteEcartee = 0.0;
+    // La pension de ce régime porte-t-elle la majoration des assurés handicapés ?
+    // Celle qu'ils prennent par anticipation, et celle du fonctionnaire et de
+    // l'agent des deux théâtres qui en a les durées et part à l'âge des autres.
+    const majoreDuHandicap = regimesDuHandicap.has(code)
+      || (invalidite.majoreSansAnticipation(moteur, code, carriere, requis,
+        durees.etranger === null ? null
+          : [durees.etranger.cotises[famille], durees.etranger.pourLeTaux[famille]])
+        && ouvrir.droitMilitaire(moteur, periode, carriere) === null);
+    // L'agent invalide ou handicapé de l'Opéra et de la Comédie-Française, que
+    // sa décote n'atteint pas (décrets n° 68-382, article 14, II, et n° 68-960,
+    // article 12, II).
+    const dispense = regimesSpeciaux.dispenseDeDecote(moteur, code, carriere);
     // Trimestres de décote effectivement retenus : la condition d'ouverture
-    // du minimum garanti en dépend.
+    // du minimum garanti en dépend, sauf quand ce handicap seul les écarte,
+    // sans les durées du départ anticipé.
     let trimestresDecote = 0.0;
+    let dispenseDuHandicap = false;
     // Âge d'annulation de la décote, que l'ouverture transitoire du minimum
     // garanti minore.
     let ageAnnulation = null;
@@ -1426,7 +1449,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           || carriere.au_deces
           || (invalidite.sansDecoteDuFonctionnaire(moteur, code, carriere)
             && ouvrir.droitMilitaire(moteur, periode, carriere) === null)
-          || ieg.sansDecote(moteur, code, carriere)) {
+          || ieg.sansDecote(moteur, code, carriere)
+          || dispense === regimesSpeciaux.INVALIDITE) {
         // Le taux de soixante-cinq ans des femmes d'avant 1983 ; le taux plein
         // de l'inapte, quelle que soit sa durée (L. 351-8, 2°), et celui des
         // catégories des 3° à 5° (`categories.js`) ; la pension du
@@ -1434,9 +1458,13 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // le départ anticipé des assurés handicapés, au taux plein ; le
         // fonctionnaire handicapé, sans coefficient de minoration (L. 14, I) ;
         // l'agent des IEG, invalide ou handicapé (annexe 3, article 10, I) ;
+        // l'agent invalide de l'Opéra ou de la Comédie-Française ;
         // la pension que l'assuré eût obtenue à son décès, au taux de
         // l'inaptitude (R. 353-6) et sans coefficient de minoration (L. 14, I).
         trimestresDecote = 0.0;
+      } else if (trimestresDecote > 0 && dispense === regimesSpeciaux.HANDICAP) {
+        trimestresDecote = 0.0;
+        dispenseDuHandicap = !majoreDuHandicap;
       }
       if (decote && trimestresDecote > 0) {
         // Les régimes sans décote (fonction publique avant 2004, régimes
@@ -1688,6 +1716,42 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       montant += fractionCultes.montant;
       fiabiliteGlobale = Math.min(fiabiliteGlobale, fractionCultes.fiabilite);
     }
+    // LA MAJORATION DES ASSURÉS HANDICAPÉS (D. 351-1-5, II ; R. 33 bis ; articles
+    // 6 bis des deux théâtres), hors de ce que le minimum contributif relève, et
+    // avant ce que la retraite pour invalidité ajoute : voir le Python.
+    let majorationHandicap = 0.0;
+    let detailHandicap = "";
+    if (majoreDuHandicap) {
+      const enSituation = (annee) => invalidite.anneeEnSituationDeHandicap(carriere, annee);
+      // Au numérateur, les services qui ouvrent le droit, où le temps partiel est entier
+      // (L. 5) ; au dénominateur, ceux que la pension rémunère, où il compte pour sa fraction
+      // (L. 11). Les uns et les autres négligent la même fraction de trimestre (R. 26).
+      const accomplis = FAMILLES_DES_SERVICES.has(moteur.catalogue.obtenir(code).famille)
+        ? arrondirLesServices(durees.joursDeServices(membres, "constitution", enSituation),
+          durees.parametresDuDecompte(membres))
+        : durees.cumulPlafonne("cotises", membres, enSituation);
+      const coefficient = invalidite.coefficientDeMajoration(
+        invalidite.versionDuHandicap(moteur, code, carriere), accomplis, trimestresRegime);
+      // La surcote ne majore que la pension de L. 13 (L. 14, III), et la majoration ne se
+      // plafonne qu'à elle (R. 33 bis, II) : l'une et l'autre s'ajoutent.
+      const horsSurcote = montant - surcoteDuMontant;
+      // La pension d'une durée entière, que le maximum borne aussi, et que des
+      // bonifications portent à 80 % du traitement (L. 12, dernier alinéa).
+      let entiere = salaireReference * (periode.taux_plein || 0.5) * rapportMaximum;
+      if (maximum !== null) {
+        entiere = Math.min(entiere, maximum[0]);
+      }
+      const brute = horsSurcote * coefficient;
+      majorationHandicap = Math.max(0.0, Math.min(brute, entiere - horsSurcote));
+      montant += majorationHandicap;
+      // Une pension déjà entière n'en reçoit rien : le détail n'en dit rien.
+      if (majorationHandicap > 0) {
+        majorationsDuHandicap.push([indicePension, majorationHandicap]);
+        detailHandicap = `, majoration des assurés handicapés ${formatFixe(coefficient, 2)}`
+          + (brute > majorationHandicap + 1e-9 ? " écrêtée à la pension entière" : "")
+          + (surcoteDuMontant > 0 ? ", hors surcote" : "");
+      }
+    }
     // Ce que la retraite pour invalidité ajoute à la pension : le plancher de
     // L. 30, la rente viagère de L. 28, le plafond de L. 30 ter.
     let detailInvalidite = "";
@@ -1700,31 +1764,6 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (pourInvalidite !== null) {
       [montant, detailInvalidite] = invalidite.pensionDuFonctionnaireInvalide(
         moteur, carriere, pourInvalidite, montant, salaireReference, anneeLiquidation);
-    }
-    // LA MAJORATION DU DÉPART ANTICIPÉ DES ASSURÉS HANDICAPÉS (D. 351-1-5, II ;
-    // R. 33 bis), hors de ce que le minimum contributif relève : voir le Python.
-    let majorationHandicap = 0.0;
-    let detailHandicap = "";
-    if (regimesDuHandicap.has(code) && versionDuHandicap !== null) {
-      const fonctionnaire = moteur.catalogue.obtenir(code).famille
-        === invalidite.FONCTION_PUBLIQUE;
-      const enSituation = durees.cumulPlafonne(
-        fonctionnaire ? "services" : "cotises", membres,
-        (annee) => invalidite.anneeEnSituationDeHandicap(carriere, annee));
-      const coefficient = invalidite.coefficientDeMajoration(
-        versionDuHandicap, enSituation, trimestresRegime);
-      if (coefficient > 0) {
-        // La pension d'une durée entière, que le maximum borne aussi.
-        let entiere = salaireReference * (periode.taux_plein || 0.5);
-        if (maximum !== null) {
-          entiere = Math.min(entiere, maximum[0]);
-        }
-        const brute = montant * coefficient;
-        majorationHandicap = Math.max(0.0, Math.min(brute, entiere - montant));
-        montant += majorationHandicap;
-        detailHandicap = `, majoration des assurés handicapés ${formatFixe(coefficient, 2)}`
-          + (brute > majorationHandicap + 1e-9 ? " écrêtée à la pension entière" : "");
-      }
     }
     if (periode.avantages_non_contributifs.includes("minimum_contributif")) {
       // Le minimum ne relève que les régimes de base qui le portent, au
@@ -1798,19 +1837,20 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         indice: indicePension,
         trimestresServices: trimestresDuMinimumGaranti(durees, membres, regle),
         // La pension liquidée pour invalidité a le minimum garanti sans
-        // condition de taux plein, et le c de L. 17 sous quinze ans ; celle
-        // du parent d'un enfant invalide, « pour les motifs prévus aux 2° à
-        // 5° du I de l'article L. 24 », aussi (L. 17, depuis 2011).
+        // condition de taux plein, et le c de L. 17 sous quinze ans, aux deux
+        // théâtres aussi ; celle du parent d'un enfant invalide, « pour les
+        // motifs prévus aux 2° à 5° du I de l'article L. 24 », aussi (L. 17,
+        // depuis 2011).
         ouvert: pourInvalidite !== null
           || regle.ancienDroit
           || (parent !== null && parent.motif === ouvrir.MOTIF_ENFANT_INVALIDE
             && ageLiquidation < ageOuverturePeriode - 1e-9)
-          || trimestresDecote <= 0
+          || (trimestresDecote <= 0 && !dispenseDuHandicap)
           || trimestres + majorationsEmplois + ecartAuJour >= requis - 1e-9
           || (regle.minoration > 0 && ageAnnulation !== null
             && ageLiquidation + 1e-9 >= ageAnnulation - regle.minoration / 4),
-        dureeMaximum: regle.ancienDroit || pourInvalidite !== null ? null
-          : regle.dureeDuD ?? proratisation,
+        dureeMaximum: regle.ancienDroit || pourInvalidite !== null
+          || dispense === regimesSpeciaux.INVALIDITE ? null : regle.dureeDuD ?? proratisation,
         anneeDuBareme: regle.anneeDuBareme,
       });
     }
@@ -1975,6 +2015,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     allocationsViageres,
     anticipations,
     surcotesDesPoints,
+    majorationsDuHandicap,
     surcotes,
     supplements: eligiblesSupplement,
     minimaDePension: eligiblesMinimumDePension,

@@ -1,0 +1,183 @@
+schema_version: 1
+id: exemptions_de_decote_regimes_speciaux
+intitule: >-
+  À l'Opéra et à la Comédie-Française, la décote n'atteint pas l'agent que l'invalidité a arrêté,
+  ni celui dont l'incapacité permanente est d'au moins 80 %, 50 % depuis le 1er janvier 2015
+  (décret n° 68-382, article 14, II ; décret n° 68-960, article 12, II).
+domaine: decote_surcote
+regimes: [opera_de_paris, comedie_francaise]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  la pension d'invalidité que la saisie déclare, ou que la carrière qui finit en invalidité
+  fait présumer, et ce que faisait l'agent quand elle a commencé
+- le mois depuis lequel l'incapacité permanente atteint son taux, et ce taux
+- liquidation.date_effet
+ecrit:
+- la pension du régime de cet agent, sans coefficient de minoration
+- son minimum garanti, que l'invalidité ouvre, et que la dispense du handicapé n'ouvre pas seule
+dates_qui_decident:
+- liquidation.date_effet
+# `regimes` : ceux dont le règlement dispense ; `taux_incapacite` : le taux d'incapacité permanente
+# qui dispense. Les industries électriques et gazières ont leur fiche, `exemptions_de_decote_ieg`,
+# et le code des pensions la sienne, `retraite_anticipee_handicap`.
+versions:
+- id: sans_decote
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006765560, article: "décret n° 68-382, article 14, rédaction de 1995", en_vigueur: 1995-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000006765442, article: "décret n° 68-960, article 12, rédaction de 1980", en_vigueur: 1980-11-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006765442
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    parametres:
+      regimes: []
+      taux_incapacite: null
+    droit: >-
+      aucune décote à l'Opéra. À la Comédie-Française, seule la pension de qui n'a pas la durée de
+      services exigée est réduite, de 0,78 à soixante ans à 0,96 à soixante-quatre, sauf pour
+      l'inapte, l'ancien déporté ou prisonnier de guerre et, depuis 1993, qui a la durée
+      d'assurance tous régimes (article 6 bis) : la fiche `minimum_garanti_comedie_francaise` dit
+      ces pensions, que le modèle ne sert pas
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, faute de décote dans ces rédactions
+- id: incapacite_de_80_pour_cent
+  statut: lue
+  textes:
+  - {id: LEGIARTI000018253858, article: "décret n° 68-382, article 14, II", en_vigueur: 2008-07-01, publie_le: 2008-03-09, lu_le: 2026-12-27}
+  - {id: LEGIARTI000029135692, article: "décret n° 68-382, article 14, II", en_vigueur: 2014-06-26, lu_le: 2026-12-27}
+  - {id: LEGIARTI000018253625, article: "décret n° 68-960, article 12, II", en_vigueur: 2008-07-01, publie_le: 2008-03-09, lu_le: 2026-12-27}
+  - {id: LEGIARTI000024579850, article: "décret n° 68-960, article 12, II, a", en_vigueur: 2011-09-23, lu_le: 2026-12-27}
+  - {id: LEGIARTI000029134312, article: "décret n° 68-960, article 12, II, a", en_vigueur: 2014-06-26, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000018253625
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2015-01-01]
+  contenu:
+    parametres:
+      regimes: [opera_de_paris, comedie_francaise]
+      taux_incapacite: 80
+    droit: >-
+      « Le coefficient de minoration n'est pas applicable aux assurés handicapés dont l'incapacité
+      permanente est au moins égale à 80 % ni aux assurés mis à la retraite d'office suite à une
+      invalidité » : « par suite d'une invalidité » à l'Opéra, « pour invalidité » à la
+      Comédie-Française depuis septembre 2011
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, comme pour la version suivante
+- id: incapacite_de_50_pour_cent
+  statut: lue
+  textes:
+  - {id: LEGIARTI000030058962, article: "décret n° 68-382, article 14, II, a", en_vigueur: 2015-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000029135161, article: "décret n° 68-382, article 14, II, a", en_vigueur: 2017-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000030058972, article: "décret n° 68-960, article 12, II, a", en_vigueur: 2015-01-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000029134341, article: "décret n° 68-960, article 12, II, a", en_vigueur: 2017-01-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000030058972
+  bornes:
+    liquidation.date_effet: [2015-01-01, null]
+  contenu:
+    parametres:
+      regimes: [opera_de_paris, comedie_francaise]
+      taux_incapacite: 50
+    droit: >-
+      « Le coefficient de minoration n'est pas applicable : a) Aux assurés handicapés dont
+      l'incapacité permanente est au moins égale à 50 % dans les conditions prévues à l'article
+      D. 821-1 du code de la sécurité sociale ni aux assurés mis en inactivité suite à une
+      invalidité » (décret n° 2014-1702, articles 7 et 8) : 50 % et non plus 80, et l'invalide « mis
+      en inactivité » et non plus « à la retraite d'office »
+    conditions: >-
+      l'agent invalide est celui que sa caisse reconnaît « hors d'état de continuer l'exercice de »
+      ses fonctions (décret n° 68-382, article 20 ; décret n° 68-960, article 18) : le régime
+      général ne lui sert que ses soins et ses indemnités de maladie et de maternité (code de la
+      sécurité sociale, D. 711-1). Le minimum garanti va, depuis 2017, à qui a la durée requise ou
+      l'âge où la décote s'annule, ou « si la liquidation intervient pour les motifs prévus aux
+      articles 6 bis, 17 et 18 » (décret n° 68-960, article 14 ; décret n° 68-382, article 16) :
+      le départ anticipé du handicapé, les enfants, l'invalidité, et non la seule dispense de décote
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, de la
+    Comédie-Française, retraite pour invalidité, handicap, décote) : les deux caisses ne publient
+    ni calcul ni circulaire
+approximations:
+- version: [incapacite_de_80_pour_cent]
+  ecart: >-
+    la saisie déclare une incapacité d'au moins 50 %, qui n'établit pas les 80 % d'avant 2015 :
+    l'agent garde sa décote
+  effet: non mesuré
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    l'agent que l'invalidité arrête a sa pension aussitôt, à tout âge, et au moins le montant d'une
+    pension d'invalidité du régime général (décret n° 68-382, articles 20 et 21 ; décret n° 68-960,
+    articles 18 et 19) : le modèle ne lui ouvre qu'à l'âge des autres, au jour qu'il demande
+  effet: >-
+    un départ refusé : à la Comédie-Française, l'agent invalide à cinquante ans attend
+    soixante-deux ans
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    les services et le traitement que la saisie donne à l'agent après son invalidité comptent
+    jusqu'à son départ, quand son règlement les arrête à sa mise en inactivité (mêmes articles)
+  effet: >-
+    à la hausse : à la Comédie-Française, né en 1962, entré à vingt-sept ans, invalide à soixante et
+    parti à soixante-deux, 28 868 € par an et non 27 193 € ; bien davantage si l'invalidité est venue
+    tôt
+- version: [incapacite_de_50_pour_cent]
+  ecart: >-
+    le handicapé parti à l'âge des autres sans la durée requise, ni celles de l'article 6 bis, n'a
+    pas le minimum garanti, à la lettre ; le Service des retraites de l'État ouvre le sien, sur le
+    même texte (L. 17 du code des pensions), au « titulaire d'une pension de retraite à taux plein,
+    c'est-à-dire sans décote », puis au fonctionnaire handicapé parti par anticipation : la pratique
+    des deux caisses n'est pas connue
+  effet: >-
+    à la Comédie-Française, vingt ans de services à 40 % du salaire moyen : 6 598 € par an en 2024,
+    et non 11 130 €
+- version: [incapacite_de_80_pour_cent, incapacite_de_50_pour_cent]
+  ecart: >-
+    depuis 2017 à l'Opéra, depuis septembre 2011 à la Comédie-Française, le parent d'un enfant
+    handicapé n'a pas de décote à soixante-cinq ans (c du même II) : le modèle ne le sert pas
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-12-27
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 68-382 du 5 avril 1968, article 14, et décret n° 68-960 du 11 octobre 1968,
+      article 12 : toutes leurs rédactions depuis juillet 2008, dans l'index LEGI à jour au 20
+      décembre 2026
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      décret n° 2014-1702 du 30 décembre 2014, articles 7 et 8 (JORFARTI000030004780 et
+      JORFARTI000030004788) : le taux de 50 %, en vigueur le lendemain de sa publication du 31
+      décembre
+    date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, D. 711-1 (LEGIARTI000036467619) : ce que le régime général couvre
+      des personnels de la Comédie-Française et de l'Opéra
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « Le minimum garanti » : qui l'a
+    url: https://retraitesdeletat.gouv.fr/actif/le-calcul-de-ma-retraite/le-minimum-garanti
+    date: 2026-12-27
+code:
+  javascript: >-
+    moteur/js/droit/regimes_speciaux.js : dispenseDeDecote, etaitAuRegime ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : regimes, taux_incapacite
+  tests: [tests/test_handicap_et_invalidite_des_theatres.py]
+  moteur: >-
+    Les trimestres de décote de cette pension sont nuls. L'invalide est celui qui était au théâtre,
+    congés compris, quand sa pension d'invalidité a commencé ; son minimum garanti suit le c de
+    L. 17 sous quinze ans de services.
+historique:
+- >-
+  2026-12-27 — écrite (action 193), après celle des industries électriques et gazières, qui
+  signalait que ces règlements portent la même dispense.
+effet: >-
+  L'agent de la Comédie-Française né en janvier 1962, entré à vingt-sept ans, invalide ou handicapé
+  et parti à soixante-deux ans : dix-huit trimestres de décote en moins, soit 75 % et non 58,125 %.

@@ -1042,21 +1042,167 @@ def test_le_handicap_ouvre_le_regime_general_que_la_sncf_devance(saisies):
     assert _pension(actuel, "sncf").montant == pytest.approx(_pension(valide, "sncf").montant)
 
 
-def test_le_policier_parti_a_son_age_n_a_pas_la_majoration_du_handicap(saisies):
-    """« Une majoration de pension est accordée aux fonctionnaires handicapés
-    visés à l'alinéa précédent », ceux dont le 5° abaisse l'âge (L. 24, I, du
-    code des pensions) : le policier né en 1975, vingt-huit ans de services,
-    part à cinquante-cinq ans à l'âge de sa catégorie, le 1°, sans décote
-    (L. 14, I) ni majoration. Le régime général, où il a fini, ne lui ouvre que
-    par le handicap : au taux plein, majoré."""
+@pytest.mark.parametrize("handicap, coefficient", [
+    # « ( 30 / 30 ) x 1 / 3 = 0,33 », l'exemple du Service des retraites de l'État.
+    ("1992-01", 0.33),
+    # Vingt-cinq de ses trente ans : cent trimestres, des 97 qu'il faut à 58 ans.
+    ("1997-01", 0.28),
+    # Vingt ans : quatre-vingts trimestres, des 87 qu'il faut à 59 ans.
+    ("2002-01", None),
+])
+def test_le_fonctionnaire_handicape_parti_a_l_age_legal_a_la_majoration(
+        saisies, handicap, coefficient):
+    """« Une majoration de pension est accordée aux fonctionnaires handicapés visés à l'alinéa
+    précédent » (L. 24, I, 5°, du code des pensions), ceux qui « totalisent » la durée ; elle s'ajoute à
+    la pension « même si vous ne partez pas de façon anticipée au titre du handicap » (Service des
+    retraites de l'État, page du fonctionnaire atteint d'un handicap). Né en janvier 1960, trente ans de
+    services, parti à soixante-deux ans : 120/167, sans décote."""
+    import re
+
+    pension = _pension(_actuel(
+        saisies, naissance="1960-01-01", statut="fonctionnaire_etat", debut="1992-01",
+        liquidation="2022-01", handicap=handicap), "fonction_publique_etat")
+    assert "taux 75.000% × 120/167" in pension.detail
+    traitement = float(re.search(r"SR ([0-9,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert ("majoration des assurés handicapés" in pension.detail) == (coefficient is not None)
+    assert pension.montant == pytest.approx(
+        traitement * 0.75 * 120 / 167 * (1 + (coefficient or 0)), abs=0.02)
+
+
+def test_le_policier_parti_a_son_age_a_aussi_la_majoration_du_handicap(saisies):
+    """Né en 1975, policier de vingt-deux à cinquante ans, il part à cinquante-cinq ans sans décote (L. 14,
+    I) : vingt-huit ans de services et cinq de bonification. Reconnu à vingt-cinq ans, il en a servi
+    vingt-cinq en situation de handicap, et le tiers de 25/33 fait 0,25. Le régime général, où il a fini,
+    ne lui ouvre que par le handicap : au taux plein, majoré."""
     actuel = _actuel(saisies, naissance="1975-05-15", statut="fonctionnaire_etat_super_actif",
                      debut="22", metier2_debut="50", metier2_statut="salarie_prive_non_cadre",
                      handicap="25", liquidation="55")
     police = _pension(actuel, "fonction_publique_etat").detail
-    assert "taux 75.000%" in police and "majoration des assurés handicapés" not in police
+    assert "taux 75.000%" in police and "majoration des assurés handicapés 0.25" in police
     general = _pension(actuel, "regime_general").detail
     assert "taux 50.000% × 21/172, majoration des assurés handicapés 0.33" in general
     assert "coefficient" not in _pension(actuel, "agirc_arrco").detail
+
+
+@pytest.mark.parametrize("enfants, maximum", [
+    # Quatre trimestres de bonification par enfant (L. 12, b) : 152/167, et 0,32.
+    ({"enfants": "2", "naissances": "1988-06,1990-06"}, 0.80),
+    # Sans enfant, 144/167 et 0,33.
+    ({}, 0.75),
+])
+def test_les_bonifications_portent_a_quatre_vingts_pour_cent_la_pension_majoree(
+        saisies, enfants, maximum):
+    """« Le total du montant de votre pension avec la majoration ne pourra toutefois pas être supérieur à
+    75 % de votre traitement ou 80 % si vous bénéficiez de certaines bonifications » (même page), celles
+    de l'article L. 12, dont le dernier alinéa ajoute cinq points au maximum. Trente-six ans de services
+    en situation de handicap : la majoration porterait la pension à 90 ou 86 % du traitement."""
+    import re
+
+    pension = _pension(_actuel(
+        saisies, naissance="1960-01-01", sexe="F", statut="fonctionnaire_etat", debut="1986-01",
+        liquidation="2022-01", handicap="1986-01", **enfants), "fonction_publique_etat")
+    traitement = float(re.search(r"SR ([0-9,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert "écrêtée à la pension entière" in pension.detail
+    assert pension.montant == pytest.approx(maximum * traitement, abs=0.02)
+
+
+def _fonctionnaire_handicape(simulateur, naissance, metiers, depart, handicap, sexe="H", **options):
+    """La pension de l'État de cette carrière, et le traitement dont elle part."""
+    import re
+
+    pension = _pension(simulateur.scenario_actuel.calculer(Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe=sexe, metiers=metiers,
+        age_liquidation=depart, macro=simulateur.macro, invalidite={"handicap": handicap}, **options)),
+        "fonction_publique_etat")
+    return pension, float(re.search(r"SR ([0-9,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+
+
+def test_les_annees_a_temps_partiel_comptent_entieres_a_la_majoration_du_fonctionnaire(simulateur):
+    """« Un tiers du quotient obtenu en divisant la durée des services accomplis au sens de l'article L. 5
+    […] par la durée de services et bonifications admise en liquidation » (R. 33 bis) : « les périodes de
+    services accomplies à temps partiel sont comptées pour la totalité de leur durée » à la première
+    (L. 5), pour leur fraction à la seconde (L. 11). Trente ans de services, handicapé dès le premier jour,
+    dont vingt à mi-temps : vingt ans liquidés, et le tiers de 30/20, 0,50."""
+    pension, traitement = _fonctionnaire_handicape(
+        simulateur, 1960, [Metier("fonctionnaire_etat", 32.0)], 62.0, 32.0,
+        temps_partiel=dict.fromkeys(range(2000, 2020), 0.5))
+    assert "× 80/167, majoration des assurés handicapés 0.50" in pension.detail
+    assert pension.montant == pytest.approx(traitement * 0.75 * 80 / 167 * 1.5, abs=0.02)
+
+
+def test_le_conge_d_un_enfant_compte_trois_ans_a_la_majoration_du_fonctionnaire(simulateur):
+    """« Dans la limite de trois ans par enfant », le congé parental entre « dans la constitution du droit à
+    pension » (L. 9, 1°), que le Service des retraites de l'État met au numérateur, et dans les services
+    liquidés. Vingt-quatre ans au service de l'État depuis janvier 2015, dont six en congé, de 2017 à 2022,
+    pour un enfant né en 2016 : vingt et un ans, 84 trimestres, sur ces 84 et celui dont l'enfant bonifie
+    la pension de sa mère (L. 12, b ter) ; le tiers, 0,33."""
+    pension, traitement = _fonctionnaire_handicape(
+        simulateur, 1975, [Metier("salarie_prive_non_cadre", 25.0), Metier("fonctionnaire_etat", 40.0)],
+        64.0, 30.0, sexe="F", nombre_enfants=1, naissances_enfants=("2016-06-01",),
+        interruptions=dict.fromkeys(range(2017, 2023), "education_enfant"))
+    assert "× 85/172, majoration des assurés handicapés 0.33" in pension.detail
+    assert pension.montant == pytest.approx(traitement * 0.75 * 85 / 172 * 1.33, abs=0.02)
+
+
+def test_a_temps_plein_la_majoration_du_fonctionnaire_ne_passe_pas_le_tiers(simulateur):
+    """Handicapé dès avant son recrutement, il a servi à temps plein de mars 1982 à décembre 1997 : tous ses
+    services sont des services accomplis depuis l'incapacité, et le quotient vaut un (R. 33 bis). Ils font
+    soixante-trois trimestres et trente jours, que R. 26 néglige aux deux termes : comptés au seul
+    numérateur, ils donneraient 0,34."""
+    pension, traitement = _fonctionnaire_handicape(
+        simulateur, 1960, [Metier("fonctionnaire_etat", 22 + 2 / 12),
+                           Metier("salarie_prive_non_cadre", 38.0)], 62.0, 22.0)
+    assert "× 63/167, majoration des assurés handicapés 0.33" in pension.detail
+    assert pension.montant == pytest.approx(traitement * 0.75 * 63 / 167 * 1.33, abs=0.02)
+
+
+@pytest.mark.parametrize("entree, trimestres, coefficient", [
+    # Trente-six ans de services : la pension majorée d'un tiers passerait 75 % du traitement.
+    (30.0, 144, None),
+    (40.0, 104, 0.33),
+])
+def test_la_surcote_s_ajoute_a_la_pension_majoree_du_handicap(
+        simulateur, entree, trimestres, coefficient):
+    """La surcote « s'applique au montant de la pension liquidée en application des articles L. 13 et
+    L. 15 » (L. 14, III), que ne majore pas L. 24 ; et la pension majorée du handicap se compare à celle
+    du « pourcentage maximum mentionné à l'article L. 13 » (R. 33 bis, II), que ne porte pas la surcote.
+    Né en 1957, au travail et handicapé dès vingt ans, il a ses 166 trimestres avant soixante-deux ans et
+    part à soixante-six : seize trimestres de surcote, 20 % de sa pension."""
+    pension, traitement = _fonctionnaire_handicape(
+        simulateur, 1957, [Metier("salarie_prive_non_cadre", 20.0),
+                           Metier("fonctionnaire_etat", entree)], 66.0, 20.0)
+    base = traitement * 0.75 * trimestres / 166
+    majoree = 0.75 * traitement if coefficient is None else base * (1 + coefficient)
+    assert f"× {trimestres}/166, majoration des assurés handicapés 0.33" in pension.detail
+    assert "hors surcote" in pension.detail
+    assert pension.montant == pytest.approx(majoree + 0.2 * base, abs=0.03)
+
+
+def test_la_surcote_des_parents_ne_compte_pas_la_majoration_du_handicap(simulateur):
+    """Elle se sert « dans les mêmes conditions que celles prévues au III » (L. 14, IV) : sur la pension de
+    L. 13. Née en 1975, au travail dès vingt ans, handicapée à trente, fonctionnaire de quarante à
+    soixante-quatre ans, deux enfants nés quand elle était salariée : elle a ses 172 trimestres à
+    soixante-trois ans, et quatre trimestres de cette surcote, 5 %."""
+    pension, traitement = _fonctionnaire_handicape(
+        simulateur, 1975, [Metier("salarie_prive_non_cadre", 20.0), Metier("fonctionnaire_etat", 40.0)],
+        64.0, 30.0, sexe="F", nombre_enfants=2, naissances_enfants=("2005-06-01", "2007-06-01"))
+    assert "× 96/172, majoration des assurés handicapés 0.33, surcote parentale 5.00%" in pension.detail
+    assert pension.montant == pytest.approx(traitement * 0.75 * 96 / 172 * (1.33 + 0.05), abs=0.03)
+
+
+def test_la_pension_entiere_ne_dit_pas_une_majoration_qui_n_ajoute_rien(saisies):
+    """Né en 1960, quarante-deux ans de services, tous en situation de handicap, il part à soixante-quatre
+    ans : 168 trimestres pour 167, et un de surcote. Sa pension passe déjà le pourcentage maximum de
+    L. 13, que la majoration ne peut dépasser (R. 33 bis, II) : elle n'en a pas, et le détail n'en dit
+    rien."""
+    import re
+
+    pension = _pension(_actuel(
+        saisies, naissance="1960-01-01", statut="fonctionnaire_etat", debut="1982-01",
+        liquidation="2024-01", handicap="1982-01"), "fonction_publique_etat")
+    traitement = float(re.search(r"SR ([0-9,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    assert pension.montant == pytest.approx(0.75 * 1.0125 * traitement, abs=0.02)
+    assert "handicapés" not in pension.detail
 
 
 def test_la_majoration_est_ecretee_a_la_pension_entiere(saisies):

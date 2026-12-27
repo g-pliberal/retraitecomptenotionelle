@@ -393,6 +393,8 @@ function premiereOuvertureSous(moteur, carriere, periodes) {
 function droitDeLaDate(moteur, vue, periodes) {
   return JSON.stringify([moteur.carriereLongue.portes(vue),
     periodes.map(([, periode]) => ouvrirLeDroit.dureeRequise(moteur, periode, vue)[0]),
+    // Le départ des assurés handicapés, ses durées et le taux d'incapacité qu'il exige.
+    periodes.map(([code]) => invalidite.versionDuHandicap(moteur, code, vue)?.id ?? null),
     // L'âge minoré d'avant septembre 2023 se perd à la radiation.
     periodes.map(([, periode]) => ouvrirLeDroit.derogationActive(
       moteur, periode, vue)?.ageOuverture ?? null),
@@ -457,8 +459,8 @@ export function ouvertureDe(moteur, carriere, unite) {
 
 /**
  * L'âge que le départ anticipé des assurés handicapés ouvre aux régimes de
- * `periodes` sur la durée accomplie au départ déclaré, ou `null`. Voir
- * `_handicap_acquis`.
+ * `periodes`, avant ou après le départ déclaré, sur la durée qui y est
+ * accomplie, ou `null`. Voir `_handicap_acquis`.
  */
 function handicapAcquis(moteur, carriere, periodes) {
   if (periodes.length === 0 || carriere.incapacitePermanente === null) {
@@ -470,7 +472,7 @@ function handicapAcquis(moteur, carriere, periodes) {
   const famille = etranger.familleDesRegimes(moteur, codes);
   const etrangers = etranger.trimestresEtrangers(moteur, carriere);
   return invalidite.ageDuHandicap(moteur, carriere, requis, codes,
-    [etrangers.cotises[famille], etrangers.pourLeTaux[famille]]);
+    [etrangers.cotises[famille], etrangers.pourLeTaux[famille]], Infinity);
 }
 
 /**

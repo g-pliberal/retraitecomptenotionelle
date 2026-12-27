@@ -315,10 +315,12 @@ approximations:
   ecart: >-
     la sauvegarde est lue à soixante ans : les machinistes, les électriciens, les régisseurs
     du spectacle et les pompiers l'ont à cinquante-cinq, et la carrière longue (article
-    6 ter) avant soixante, que le modèle ne porte pas. La
-    pension d'invalidité (« motifs prévus aux articles 6 bis, 17 et 18 ») n'est pas portée.
-    L'écrêtement de L. 17 au total des pensions ne l'est pas non plus, son décret n'étant
-    pas paru (fiche `minimum_garanti`)
+    6 ter) avant soixante, que le modèle ne porte pas. Des « motifs prévus aux articles 6 bis,
+    17 et 18 », le départ anticipé du handicapé et l'invalidité ouvrent ce minimum (fiches
+    `retraite_anticipee_handicap_regimes_speciaux` et `exemptions_de_decote_regimes_speciaux`),
+    mais l'invalide attend l'âge des autres ; le parent d'un enfant invalide n'est pas servi.
+    L'écrêtement de L. 17 au total des pensions n'est pas porté, son décret n'étant pas paru
+    (fiche `minimum_garanti`)
   effet: non mesuré
 effet: >-
   Jusqu'au 27 décembre 2026, le modèle ne servait aucun minimum à la Comédie-Française.
@@ -331,8 +333,9 @@ textes_sans_effet:
   article: décret n° 68-960, article 6 bis
   en_vigueur: 2015-01-01
   motif: >-
-    l'âge d'ouverture des assurés handicapés, que le modèle ne porte pas dans ce régime ;
-    l'article 6 bis des services courts, que la fiche lit, a disparu en juillet 2008
+    l'âge d'ouverture des assurés handicapés, à la fiche
+    `retraite_anticipee_handicap_regimes_speciaux` ; l'article 6 bis des services courts, que
+    la fiche lit, a disparu en juillet 2008
 - id: LEGIARTI000024579841
   article: décret n° 68-960, article 11 bis
   en_vigueur: 2011-09-23

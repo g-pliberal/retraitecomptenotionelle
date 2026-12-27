@@ -15,9 +15,10 @@ import { SANS_DATE_D_EFFET, dateDEffet } from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import { CHOMAGE, incapaciteReconnue } from "./invalidite.js";
 import {
-  INVALIDITE, SERVICE_NATIONAL, droitA, emploiEtConges, entreeEnVigueur, finAvant, joursDesNaissances,
-  lePlusTot, ligneA, parMois, premiereOuverture, presumeAvoirInterrompu, rangAvecSesEnfants,
-  rangDeLaDuree, rangDeLaDureeRelevee, redactions, reglesAuDroit, servicesAilleurs, versionsDe,
+  INVALIDITE, SERVICE_NATIONAL, droitA, emploiEtConges, entreeEnVigueur, etaitAuRegime,
+  joursDesNaissances, lePlusTot, ligneA, parMois, premiereOuverture, presumeAvoirInterrompu,
+  rangAvecSesEnfants, rangDeLaDuree, rangDeLaDureeRelevee, redactions, reglesAuDroit, servicesAilleurs,
+  versionsDe,
 } from "./regimes_speciaux.js";
 
 const REGIME = "ieg";
@@ -35,19 +36,10 @@ const FICHES = { ages: FICHE_DE_L_AGE, parents: FICHE_DES_PARENTS };
  * de la CNIEG n° 2024/05, § 1), la pension partant du mois suivant (article 33).
  */
 function sertLInvalidite(carriere, services, duRegime, mois) {
-  const enInvalidite = (annee) => carriere.lignesDe(annee)
-    .some((ligne) => ligne.type_periode === INVALIDITE);
-  let debut = mois;
-  while (enInvalidite(debut.annee - 1)) {
-    debut = new DateMois(debut.annee - 1, 1);
-  }
   const chomage = carriere.lignes.filter((ligne) => ligne.reputes_cotises_nature === CHOMAGE
     && duRegime(ligne.affiliation, ligne.annee)).flatMap((ligne) => carriere
     .tranchesDeLaLigne(ligne).map((tranche) => ({ ...tranche, motif: CHOMAGE })));
-  const fin = finAvant(
-    debut.rang, [...services.filter(({ motif }) => motif !== INVALIDITE), ...chomage]);
-  return fin >= debut.rang - MOIS_PAR_AN
-    && fin >= finAvant(debut.rang, servicesAilleurs(carriere, duRegime));
+  return etaitAuRegime(carriere, [...services, ...chomage], duRegime, mois, MOIS_PAR_AN);
 }
 
 /** Ces services, où ceux qui suivent le début de cette pension d'invalidité en deviennent. */

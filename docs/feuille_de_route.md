@@ -8480,18 +8480,18 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 27 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Lire
-`docs/definitions.md` avant d'ajouter fiche ou chiffre. Reste : effectifs de
-la Caisse des dépôts et surcote des clercs de notaire, rouverts le 28
-décembre ; les artisans d'avant juin 2009 (décote, réversion) et d'avant 1973
-(appel) ; plafond du minimum contributif (première note) ; caisse des mines
-(deuxième) ; minimum garanti (troisième) ; clercs, enfants des marins et de
-l'Opéra (quatrième) ; emploi des agents SNCF et RATP (cinquième) ; carrière
-longue (septième) ; IEG : plafond, garantie, chômage, foyer ; cotisations
-de 2027 ; chômage des maîtres du privé après 1994 ; réforme calédonienne ;
-fiches à une seule année ; pensions moyennes que la DREES n'a pas ; règlements
-du port de Strasbourg et des sénateurs ; points d'un notaire d'Alsace-Moselle ;
-deux règles de la CNRACL ; listes de la Cnav. Notes récentes :
+(`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Lire d'abord
+`docs/definitions.md`. Reste : effectifs de la Caisse des dépôts et surcote
+des clercs de notaire, rouverts le 28 décembre ; les artisans d'avant
+juin 2009 (décote, réversion) et d'avant 1973 (appel) ; plafond du minimum
+contributif (première note) ; caisse des mines (deuxième) ; minimum garanti
+(troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ; emploi des
+agents SNCF et RATP (cinquième) ; carrière longue (septième) ; IEG : plafond,
+garantie, chômage, foyer ; invalidité des régimes spéciaux (dernière) ;
+cotisations de 2027 ; chômage des maîtres du privé après 1994 ; réforme
+calédonienne ; fiches à une seule année ; pensions moyennes absentes de la
+DREES ; règlements du port de Strasbourg et des sénateurs ; points d'un notaire
+d'Alsace-Moselle ; deux règles de la CNRACL ; listes de la Cnav. Notes :
 `193/2026-12-27-le-plafond-du-minimum-contributif.md`,
 `193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,
@@ -8501,7 +8501,8 @@ deux règles de la CNRACL ; listes de la Cnav. Notes récentes :
 `193/2026-12-27-la-surcote-des-parents.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
-`193/2026-12-27-l-analyse-de-deepseek.md`.
+`193/2026-12-27-l-analyse-de-deepseek.md`,
+`193/2026-12-27-le-handicap-et-l-invalidite-des-theatres.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

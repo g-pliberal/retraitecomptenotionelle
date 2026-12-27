@@ -2159,7 +2159,8 @@ Reversions.FICHES = Object.freeze([
  * dont le moteur lit les versions : la substitution de la pension
  * d'invalidité (`substitution`), l'inaptitude au travail (`inaptitude`), la
  * retraite pour invalidité des fonctionnaires (`fonction_publique`), le départ
- * anticipé des assurés handicapés (`handicap`). Le paquet les porte préparées
+ * anticipé des assurés handicapés (`handicap`) et celui des agents des régimes
+ * spéciaux (`handicap_special`). Le paquet les porte préparées
  * (`versions_des_fiches`), avec leurs régimes. Voir `Invalidites` du Python.
  */
 export class Invalidites {
@@ -2219,6 +2220,7 @@ Invalidites.FICHES = Object.freeze({
   inaptitude: "inaptitude_au_travail",
   fonction_publique: "retraite_pour_invalidite_fonction_publique",
   handicap: "retraite_anticipee_handicap",
+  handicap_special: "retraite_anticipee_handicap_regimes_speciaux",
 });
 
 /**

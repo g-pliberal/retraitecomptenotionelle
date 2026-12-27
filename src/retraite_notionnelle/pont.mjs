@@ -1374,7 +1374,7 @@ function scenariosNeutralises(simulateur) {
   longue.carriereLongue = new CarriereLongue({});
   variantes.carriere_longue = longue;
   const handicap = scenario();
-  handicap.invalidites = handicap.invalidites.sans("handicap");
+  handicap.invalidites = handicap.invalidites.sans("handicap").sans("handicap_special");
   variantes.retraite_anticipee_handicap = handicap;
   for (const [code, noms] of Object.entries(FICHES_RETIREES)) {
     const emplois = scenario();

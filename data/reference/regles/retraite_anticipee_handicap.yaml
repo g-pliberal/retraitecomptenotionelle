@@ -6,7 +6,8 @@ intitule: >-
   trimestres selon l'âge (L. 351-1-3, D. 351-1-5) : au taux plein (L. 351-8, 4° bis),
   sa pension majorée d'un tiers du rapport de cette durée cotisée à sa durée
   d'assurance, sous la pension entière ; de même le fonctionnaire (L. 24, I, 5°, du
-  code des pensions), que le coefficient de minoration n'atteint jamais (L. 14, I).
+  code des pensions), que le coefficient de minoration n'atteint jamais (L. 14, I), et
+  dont la pension est majorée même s'il part à l'âge légal ou plus tard.
   Le taux d'incapacité exigé est de 80 % jusqu'au 31 décembre 2014, de 50 % depuis.
 domaine: age
 regimes: [regime_general, msa_salaries, cancava, organic, rsi, rci, fonction_publique_etat,
@@ -23,7 +24,8 @@ ecrit:
 - l'âge auquel le handicap ouvre le droit, et le motif de l'ouverture
 - le taux plein, sans décote ni coefficient d'anticipation des complémentaires qui le
   suivent
-- la majoration de pension de chaque régime de la fiche
+- la majoration de pension de chaque régime de la fiche, et celle du fonctionnaire qui a
+  ces durées et part à l'âge des autres
 - la pension du fonctionnaire handicapé sans coefficient de minoration
 dates_qui_decident:
 - liquidation.date_effet
@@ -37,7 +39,8 @@ dates_qui_decident:
 # est celle de L. 161-17-3 d'avant la loi du 14 avril 2023, et
 # `duree_d_avant_2023_version`, la version de la fiche `duree_requise_par_generation`
 # qui la porte ; `majoration`, la
-# fraction du rapport des durées et l'arrondi du coefficient ;
+# fraction du rapport des durées et l'arrondi du coefficient, et `sans_anticipation`, les
+# familles de régimes où elle va aussi à qui a ces durées et part à l'âge des autres ;
 # `fonctionnaire_sans_decote`, le coefficient de minoration écarté au même taux.
 versions:
 - id: avant_2004
@@ -168,7 +171,7 @@ versions:
       ages: [55, 56, 57, 58, 59]
       cotisees_retranchees: [60, 70, 80, 90, 100]
       validees_retranchees: [40, 50, 60, 70, 80]
-      majoration: {fraction: 0.3333333333333333, arrondi: 0.01}
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [fonction_publique]}
       fonctionnaire_sans_decote: true
   exemples: aucun trouvé
 - id: travailleurs_handicapes_2011
@@ -222,7 +225,7 @@ versions:
       ages: [55, 56, 57, 58, 59]
       cotisees_retranchees: [60, 70, 80, 90, 100]
       validees_retranchees: [40, 50, 60, 70, 80]
-      majoration: {fraction: 0.3333333333333333, arrondi: 0.01}
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [fonction_publique]}
       fonctionnaire_sans_decote: true
   exemples: aucun trouvé
 - id: cinquante_pour_cent_2015
@@ -411,7 +414,7 @@ versions:
       ages: [55, 56, 57, 58, 59]
       cotisees_retranchees: [60, 70, 80, 90, 100]
       validees_retranchees: [40, 50, 60, 70, 80]
-      majoration: {fraction: 0.3333333333333333, arrondi: 0.01}
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [fonction_publique]}
       fonctionnaire_sans_decote: true
   exemples: [ur_handicap_1961_59_fonctionnaire, ur_handicap_1961_59, ur_handicap_1963_59,
     ur_handicap_1964_58, ur_handicap_1965_57, ur_handicap_1966_56,
@@ -630,7 +633,7 @@ versions:
       - [1965.0, 1967.0, 3]
       - [1967.0, 1970.0, 2]
       - [1970.0, 1973.0, 1]
-      majoration: {fraction: 0.3333333333333333, arrondi: 0.01}
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [fonction_publique]}
       fonctionnaire_sans_decote: true
   exemples: [ur_handicap_1964_59, ur_handicap_1966_59, ur_handicap_1968_56,
     ur_handicap_1969_55, ur_handicap_1970_55, cnav_2026_18_majoration,
@@ -679,7 +682,7 @@ versions:
       validees_retranchees: null
       duree_d_avant_2023_jusqu_a: 1973.0
       duree_d_avant_2023_version: loi_de_2014
-      majoration: {fraction: 0.3333333333333333, arrondi: 0.01}
+      majoration: {fraction: 0.3333333333333333, arrondi: 0.01, sans_anticipation: [fonction_publique]}
       fonctionnaire_sans_decote: true
   exemples: [ur_handicap_1967_59, ur_handicap_1970_57, ur_handicap_1970_57_fonctionnaire,
     ur_handicap_1971_56, ur_handicap_1972_58, ur_handicap_1973_55,
@@ -708,26 +711,82 @@ approximations:
     les régimes que la fiche ne nomme pas — non-salariés agricoles (L. 732-18-2 du
     code rural), professions libérales (L. 643-3), avocats, cultes, et les régimes
     spéciaux des industries électriques et gazières, de la RATP, de la SNCF, des
-    clercs de notaire, de la Banque de France, de la Comédie-Française et de l'Opéra —
-    liquident au même départ sans le taux plein ni la majoration du handicap, leurs
-    textes n'étant pas lus
+    clercs de notaire et de la Banque de France — liquident au même départ sans le
+    taux plein ni la majoration du handicap, leurs textes n'étant pas lus ; ceux de la
+    Comédie-Française et de l'Opéra ont leur fiche,
+    `retraite_anticipee_handicap_regimes_speciaux`
   effet: non mesuré
 - ecart: >-
-    la majoration de qui part à l'âge légal ou plus tard sans avoir demandé le départ
-    anticipé — la retraite anticipée fictive que la circulaire Cnav n° 2026-18 (§ 4,
-    après la circulaire n° 2006-51, point 9) compare à la pension servie — n'est pas
-    calculée ; ni la majoration pour tierce personne ; la réversion se calcule sur la
-    pension majorée, quand la circulaire (3.8) la calcule sur la pension non majorée
+    au régime général et aux régimes alignés, la majoration de qui part à l'âge légal ou
+    plus tard sans avoir demandé le départ anticipé — la retraite anticipée fictive que la
+    circulaire Cnav n° 2026-18 (§ 4, après la circulaire n° 2006-51, point 9) compare à la
+    pension servie — n'est pas calculée ; ni la majoration pour tierce personne ; la
+    réversion se calcule sur la pension majorée, quand la circulaire (3.8) la calcule sur
+    la pension non majorée
   effet: non mesuré
+- version: [majoration_2006, travailleurs_handicapes_2011, cinquante_pour_cent_2015,
+    duree_cotisee_2023, generations_2026]
+  ecart: >-
+    la surcote du fonctionnaire s'ajoute à sa pension majorée, calculée sans la majoration et
+    par-dessus le plafond : elle « s'applique au montant de la pension liquidée en application
+    des articles L. 13 et L. 15 » (L. 14, III ; la surcote parentale « dans les mêmes
+    conditions », IV), et R. 33 bis, II, ne borne que « la pension ainsi majorée » ; aucun texte
+    n'écrit le calcul entier, et la pratique des caisses n'est pas connue
+  effet: >-
+    si la surcote portait aussi sur la majoration, l'assuré né en janvier 1957, handicapé et
+    salarié dès ses vingt ans, fonctionnaire de quarante à soixante-six ans, aurait 36 862 €
+    par an, et non 35 337 €
+- version: [majoration_2006, travailleurs_handicapes_2011, cinquante_pour_cent_2015,
+    duree_cotisee_2023, generations_2026]
+  ecart: >-
+    le plafond de la pension majorée passe de 75 à 80 % du traitement dès la première
+    bonification, comme l'écrit le Service des retraites de l'État (« 80 % si vous bénéficiez de
+    certaines bonifications ») ; L. 12 n'augmente le pourcentage maximum que « du chef des
+    bonifications », ce qui pourrait se lire dans la seule mesure de leurs trimestres
+  effet: >-
+    pour un seul enfant, quatre trimestres, 1,8 point : au plus 3,2 points de traitement de trop
+- version: [majoration_2006, travailleurs_handicapes_2011, cinquante_pour_cent_2015,
+    duree_cotisee_2023, generations_2026]
+  ecart: >-
+    à la retraite pour invalidité, la majoration entre dans la pension que l'article L. 30 porte
+    à la moitié du traitement quand l'invalidité atteint 60 % : ce plancher l'absorbe ; aucun
+    texte ne dit l'ordre des deux
+  effet: >-
+    au plus la majoration : un tiers de la pension des services à temps plein, davantage après un
+    temps partiel
+- version: [majoration_2006, travailleurs_handicapes_2011, cinquante_pour_cent_2015,
+    duree_cotisee_2023, generations_2026]
+  ecart: >-
+    au numérateur du fonctionnaire, le congé pris pour élever un enfant compte dans la limite de
+    trois ans par enfant que L. 9 admet « dans la constitution du droit à pension », comme au
+    Service des retraites de l'État, qui retient la « durée des périodes prises en compte en
+    constitution du droit » ; R. 33 bis n'écrit que « la durée des services accomplis au sens de
+    l'article L. 5 », dont L. 9 distingue ce temps
+  effet: >-
+    pour trois ans de ce congé parmi vingt et un ans de services, une majoration de 33 %, et de
+    28 % sans lui
+- version: [majoration_2006, travailleurs_handicapes_2011, cinquante_pour_cent_2015,
+    duree_cotisee_2023, generations_2026]
+  ecart: >-
+    le minimum garanti du fonctionnaire se compare à la pension déjà majorée ; ni L. 17 ni
+    R. 33 bis du code des pensions ne disent si la majoration s'ajoute au minimum
+  effet: >-
+    si elle s'y ajoutait, le fonctionnaire né en janvier 1964, entré et handicapé à vingt-cinq
+    ans, vingt ans de services à la moitié du salaire moyen, parti à soixante-deux ans, aurait
+    14 087 € par an, son minimum majoré d'un tiers et borné à 75 % du traitement, et non
+    11 477 €
 code:
   javascript: >-
     moteur/js/droit/invalidite.js : incapaciteReconnue, versionDuHandicap,
     trimestresEnSituationDeHandicap, exigencesDuHandicap, ageDuHandicap,
-    ageProposeDuHandicap, sansDecoteDuFonctionnaire, coefficientDeMajoration,
-    anneeEnSituationDeHandicap ; moteur/js/droit/ouvrir.js : ouvrir, ageOuvertureDroit,
-    ageTauxPleinDroit, ageHandicapPropose, motifsDesRegimesDevances, Ouverture.motifDe ;
-    moteur/js/droit/departs.js : handicapAcquis ; moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
-    abattementRegimeDeBase ; moteur/js/regimes.js : Invalidites
+    ageProposeDuHandicap, majoreSansAnticipation, sansDecoteDuFonctionnaire,
+    coefficientDeMajoration, anneeEnSituationDeHandicap ; moteur/js/droit/compter.js :
+    compter, Durees.joursDeServices, arrondirLesServices ; moteur/js/droit/ouvrir.js :
+    ouvrir, ageOuvertureDroit, ageTauxPleinDroit, ageHandicapPropose,
+    motifsDesRegimesDevances, Ouverture.motifDe ; moteur/js/droit/departs.js :
+    handicapAcquis, droitDeLaDate ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
+    abattementPoints, abattementRegimeDeBase, Pensions ;
+    moteur/js/droit/completer.js : completerAvecLeMinimum ; moteur/js/regimes.js : Invalidites
   parametres: >-
     contenu.parametres de chaque version : existe, taux_incapacite, ages,
     cotisees_retranchees, validees_retranchees, retranches_en_plus,
@@ -739,8 +798,12 @@ code:
     dans les deux moteurs
   moteur: >-
     La décote, la majoration et le minimum contributif du handicap se jouent dans
-    liquider_chaque_regime ; le coût retire la fiche (NEUTRALISATIONS), sans
-    jumeau, le coût n'en ayant pas.
+    liquider_chaque_regime, la majoration avant ce que la retraite pour invalidité ajoute
+    (L. 28, L. 30) et hors de la surcote ; la surcote parentale, que l'étape « compléter »
+    sert, la lit sans elle (majorationsDuHandicap). Au numérateur du fonctionnaire, les
+    services au jour qui ouvrent le droit — le temps partiel entier (L. 5), le congé pour un
+    enfant borné (L. 9) —, arrondis au trimestre comme ceux que la pension rémunère (R. 26).
+    Le coût retire la fiche (NEUTRALISATIONS), sans jumeau, le coût n'en ayant pas.
 sources:
   lu_le: 2026-11-11
   prochaine_relecture: 2027-09-30
@@ -749,7 +812,12 @@ sources:
     À lire : les départs anticipés des régimes que la fiche ne nomme pas (L. 732-18-2
     du code rural, L. 643-3 et L. 653-2 CSS, les décrets des régimes spéciaux), pour
     les y ajouter ; la circulaire Cnav qui appliquait la version de 2015, pour la
-    concomitance d'alors ; la règle du minimum garanti du fonctionnaire majoré.
+    concomitance d'alors ; le § 4 de la circulaire Cnav n° 2026-18, la retraite anticipée
+    fictive, pour la calculer (site de la Cnav fermé les 26 et 27 décembre 2026) ; la règle
+    du minimum garanti du fonctionnaire majoré, et de celui que son handicap dispense de
+    décote à l'âge des autres : L. 17 du code des pensions ne nomme que les motifs 2° à 5°
+    du I de L. 24, et le Service des retraites de l'État écrit « sans décote » (pages de la
+    CNRACL, fermées jusqu'au 28 décembre 2026).
   - >-
     Le simulateur d'info-retraite répond pour un départ à cet âge, sans date : ses
     vingt-quatre saisies sont rejouées à la seule date d'effet qu'un âge et une
@@ -791,6 +859,21 @@ sources:
       13, II, F, dans ses deux rédactions ; arrêté du 30 décembre 1970, article 16
       (Ircantec), dans l'index LEGI du dépôt (incréments du 27 septembre 2026)
     date: 2026-10-05
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « Je suis fonctionnaire et atteint d'un handicap » :
+      « Si vous remplissez la condition d'assurance cotisée requise couverte par un handicap
+      d'au moins 50 %, votre pension sera assortie d'une majoration qui s'ajoutera au montant
+      de votre pension de retraite, même si vous ne partez pas de façon anticipée au titre du
+      handicap » ; « Durée des périodes prises en compte en constitution du droit alors que
+      l'agent était atteint d'une invalidité au moins égale à 50 % », rapportée à la « Durée
+      totale des services et bonifications retenue dans la liquidation de la pension » ;
+      « Le total du montant de votre pension avec la majoration ne pourra
+      toutefois pas être supérieur à 75 % de votre traitement ou 80 % si vous bénéficiez de
+      certaines bonifications » ; ses exemples, « (25,5/30) x 1/3 = 0,28 » et « (30/30) x 1/3
+      = 0,33 »
+    url: https://retraitesdeletat.gouv.fr/invalidite/les-situations-dinvalidite/je-suis-fonctionnaire-et-atteint-dun-handicap
+    date: 2026-12-27
   - type: service_public
     reference: >-
       fiche F16337, « Retraite anticipée pour handicap du salarié du privé », vérifiée
@@ -861,6 +944,16 @@ historique:
   majoration, 678 € par mois en euros de 2026, au lieu de 1 202 € (L. 351-1-3, D.
   351-1-5). Le fonctionnaire parti à l'âge de son emploi, lui, n'a pas la majoration,
   réservée à qui part par le 5° du I de L. 24.
+- >-
+  2026-12-27 — cette dernière phrase était fausse : la majoration va « aux fonctionnaires
+  handicapés visés à l'alinéa précédent », ceux qui totalisent la durée, et le Service des
+  retraites de l'État la sert « même si vous ne partez pas de façon anticipée au titre du
+  handicap » (action 193). Né en janvier 1960, handicapé depuis ses trente-deux ans et parti
+  à soixante-deux, trente ans de services : un tiers de plus. Les bonifications de L. 12
+  portent son plafond à 80 % du traitement. Les années à temps partiel comptent entières parmi
+  les services accomplis depuis l'incapacité (R. 33 bis, L. 5), et non pour leur fraction : après
+  vingt ans à mi-temps sur trente, la majoration est de moitié. La surcote s'ajoute à la
+  pension majorée, par-dessus son plafond.
 effet: >-
   Les assurés qui ont cotisé en situation de handicap, depuis 2015 : le modèle leur
   ouvre ce départ à leur âge, au taux plein, leur pension majorée, et sert le

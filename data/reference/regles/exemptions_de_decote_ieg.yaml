@@ -134,6 +134,7 @@ sources:
 code:
   javascript: >-
     moteur/js/droit/ieg.js : sansDecote, situationDeLAgent, sertLInvalidite ;
+    moteur/js/droit/regimes_speciaux.js : etaitAuRegime ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : taux_incapacite

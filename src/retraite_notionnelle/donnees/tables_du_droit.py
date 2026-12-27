@@ -916,6 +916,7 @@ class FichesDatees:
             "bonification_services_classes_ieg",
             "age_ouverture_ieg_actifs", "depart_anticipe_parents_ieg", "duree_requise_ieg",
             "age_reference_decote_ieg", "exemptions_de_decote_ieg",
+            "exemptions_de_decote_regimes_speciaux",
             "age_ouverture_sncf_ratp", "duree_requise_sncf_ratp",
             "depart_anticipe_parents_sncf", "depart_anticipe_parents_ratp",
             "surcote_sans_bonifications",
@@ -1365,7 +1366,8 @@ class Invalidites:
     pension de vieillesse remplace à l'âge légal (``substitution``),
     l'inaptitude au travail (``inaptitude``), la retraite pour invalidité des
     fonctionnaires (``fonction_publique``), le départ anticipé des assurés
-    handicapés (``handicap``). Chaque fiche dit ses régimes : les autres
+    handicapés (``handicap``) et celui des agents des régimes spéciaux
+    (``handicap_special``). Chaque fiche dit ses régimes : les autres
     n'appliquent pas ses règles, et la fiche le dit en approximation.
     """
 
@@ -1373,7 +1375,8 @@ class Invalidites:
     FICHES = {"substitution": "pension_d_invalidite_substituee",
               "inaptitude": "inaptitude_au_travail",
               "fonction_publique": "retraite_pour_invalidite_fonction_publique",
-              "handicap": "retraite_anticipee_handicap"}
+              "handicap": "retraite_anticipee_handicap",
+              "handicap_special": "retraite_anticipee_handicap_regimes_speciaux"}
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

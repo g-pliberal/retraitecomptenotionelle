@@ -1837,15 +1837,18 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     eligiblesMinimum.map((eligible) => [eligible.indice, eligible]));
   // Le coefficient de surcote des régimes en points, par leur code.
   const surcotesDesPoints = new Map(liquidees.surcotesDesPoints ?? []);
+  // Ce que la majoration des assurés handicapés ajoute à une pension, par son indice.
+  const majorationsDuHandicap = new Map(liquidees.majorationsDuHandicap ?? []);
   // La pension que le coefficient de la surcote parentale majore, celle d'avant
-  // la surcote ordinaire : la pension civile moins ce que la surcote de L. 14,
-  // III, y ajoute ; celle d'un régime que le minimum contributif regarde,
-  // d'avant sa surcote et d'avant le minimum ; celle des libéraux, d'avant la
-  // surcote de leurs points ; les autres, avocats et régimes spéciaux, moins ce
-  // que leur surcote y ajoute.
+  // la surcote ordinaire et la majoration du handicap : la pension civile moins ce
+  // que la surcote de L. 14, III, y ajoute ; celle d'un régime que le minimum
+  // contributif regarde, d'avant sa surcote et d'avant le minimum ; celle des
+  // libéraux, d'avant la surcote de leurs points ; les autres, avocats et régimes
+  // spéciaux, moins ce que leur surcote y ajoute.
   const avantLaSurcote = (indice, pension) => {
+    const majoration = majorationsDuHandicap.get(indice) ?? 0.0;
     if (surcotesL18.has(indice)) {
-      return pension.montant - surcotesL18.get(indice);
+      return pension.montant - surcotesL18.get(indice) - majoration;
     }
     if (regardeesDuMinimum.has(indice)) {
       const eligible = regardeesDuMinimum.get(indice);
@@ -1856,7 +1859,7 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     if (surcotesDesPoints.has(pension.regime)) {
       return pension.montant / surcotesDesPoints.get(pension.regime);
     }
-    return pension.montant - (pension.surcote ?? 0.0);
+    return pension.montant - (pension.surcote ?? 0.0) - majoration;
   };
   // La surcote parentale de cette pension.
   const surcoteParentale = (indice, pension) => (parentaux.has(indice)
