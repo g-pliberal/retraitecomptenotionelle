@@ -44,7 +44,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | salariés du privé, complémentaires | 227 | 13 | 1 | 155 | 53 | 5 | 147 | 25 |
 | fonction publique | 343 | 13 | 17 | 203 | 92 | 18 | 250 | 37 |
 | artisans, commerçants et autres non-salariés | 273 | 20 | 4 | 170 | 59 | 20 | 193 | 46 |
-| régimes agricoles | 299 | 22 | 6 | 185 | 73 | 13 | 212 | 49 |
+| régimes agricoles | 294 | 22 | 6 | 185 | 68 | 13 | 208 | 49 |
 | libéraux et avocats | 362 | 13 | 0 | 252 | 74 | 23 | 254 | 33 |
 | régimes spéciaux | 598 | 22 | 2 | 384 | 174 | 16 | 474 | 44 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
@@ -135,11 +135,11 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 844 |
+| rattachées à une version | 2 845 |
 | sans effet | 216 |
 | à rattacher | 626 |
 | à examiner | 6 383 |
-| sans statut | 8 952 |
+| sans statut | 8 951 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 34 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
 
@@ -623,7 +623,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 - **Ce que les autres modèles font mieux** (action 138) : 291 points, lus chez 66 modèles : 44 à reprendre, 48 à trancher par le propriétaire (des choix du programme), 150 repris, 10 écartés, 39 coupés (léger ou nul, déclaré sans être fait). Les points à reprendre, par chantier de la feuille de route : 138.2 (1), 138.3 (8), 138.5 (5), 138.7 (2), 138.8 (1), 138.11 (1), 138.12 (1), 138.14 (12), 138.18 (4), 138.19 (2), 155.1 (1), 155.2 (1), 155.3 (3), 156.1 (1), 157.1 (1).
 - **Les fiches sans exemple officiel** : 304.
 - **Les domaines sans décision** (§ 8) : 151 fiches du droit réel qu'aucun des 5 univers de la proposition ne décide. 118 disent leur étape, et c'est une décision qui manque : `agirc_arrco_valeur_achat`, `assiette_minimale_independants`, `assiette_rco_independants`, `assiette_sociale_independants`, `assurance_volontaire_categories`, `assurance_volontaire_continuee`, `assurance_volontaire_non_salaries_hors_de_france`, `assurance_volontaire_parent_charge_de_famille`, `assurance_volontaire_parent_charge_de_famille_assiette`, `assurance_volontaire_salaries_hors_de_france`, `assurance_volontaire_tierce_personne`, `assurance_volontaire_volontaires_de_solidarite_internationale`, `asv_autres_professions_de_sante`, `asv_medecins_ajustement`, `asv_medecins_points`, `carpimko_assiette_2026`, `cavp_capitalisation`, `cci_paris_transfert_2006`, `cci_roubaix_transfert_1998`, `chomage_apres_un_regime_special`, `chomage_retraite_complementaire`, `cipav_seconde_tranche`, `clr_nouvelle_caledonie_minoration_des_pensions`, `cnavpl_points_d_accouchement`, `cnbf_cotisation_forfaitaire`, `cnbf_cotisation_proportionnelle`, `cnbf_droits_de_plaidoirie`, `compagnie_generale_eaux_transfert_1991`, `conjoint_collaborateur_independants`, `coordination_des_regimes_speciaux`, `cotisation_agricole_de_1952`, `cotisation_chemins_fer_secondaires`, `cotisation_maladie_des_non_residents`, `cotisation_maladie_pensions_complementaires`, `cotisation_rco_agricole_2026`, `cotisation_vieillesse_agricole_avant_2003`, `cotisation_vieillesse_independants`, `cotisation_vieillesse_independants_mayotte`, `cps_polynesie_cotisation_vieillesse`, `credit_foncier_transfert_1989`, `crfm_mayotte_pension_unique`, `crfom_regime_du_decret_1950`, `crpn_cotisation`, `csg_des_pensions_selon_le_revenu`, `cultes_retraite_complementaire_taux_specifiques`, `cumul_emploi_retraite_complementaire_des_independants`, `cumul_emploi_retraite_complementaires_des_liberaux`, `cumul_emploi_retraite_et_retraite_progressive`, `cumul_emploi_retraite_fonction_publique`, `cumul_emploi_retraite_ircantec`, `cumul_emploi_retraite_rco_agricole`, `disponibilite_pour_elever_un_enfant`, `droit_a_pension_canssm_personnel`, `droits_apres_la_premiere_pension`, `elus_locaux_affiliation`, `elus_nouvelle_caledonie_cafat`, `exoneration_independants_outre_mer`, `financement_chomage_complementaire`, `igrante_points`, `interpenetration_fonction_publique`, `ipacte_points`, `ircantec_valeurs_point`, `limite_age_banque_de_france`, `limite_age_chemins_fer_secondaires`, `limite_age_contractuels`, `limite_age_fonction_publique`, `limite_age_ieg`, `limite_age_militaires`, `limite_age_mines`, `limite_age_opera`, `limite_age_ouvriers_etat`, `limite_age_seita`, `limite_age_sncf_ratp`, `liquidation_regime_par_regime`, `liquidation_unique_regimes_alignes`, `maintien_affiliation_crpcen_ieg`, `maintien_en_fonctions_jusqu_a_70_ans`, `maintiens_en_fonctions_de_certains_corps`, `majoration_exceptionnelle_2023`, `majorations_forfaitaires_1972_1982`, `micro_social_abattement`, `organic_conjoints_de_commercants`, `parlement_europeen_affiliation`, `pension_d_invalidite_substituee`, `periodes_assimilees_mines`, `plafond_limite_age_fonction_publique`, `points_agricoles_au_revenu_cadastral`, `points_au_prorata_des_cotisations`, `points_invalidite_independants`, `prolongation_activite_carriere_incomplete`, `prolongation_activite_categorie_active`, `raap_seuil_d_affiliation`, `rachat_des_periodes_de_tierce_personne`, `rafp_age_d_ouverture`, `rafp_beneficiaires`, `rafp_compte_epargne_temps`, `rafp_cotisation_volontaire_outre_mer`, `rafp_gipa_hors_plafond`, `ravgdt_allocation_viagere`, `ravgdt_cotisation`, `rci_seuil_premiere_tranche`, `rco_points_gratuits_66`, `recul_limite_age_enfants`, `regies_ferroviaires_pensions_en_extinction`, `relevement_des_exploitants_2023`, `residence_et_minimum_vieillesse`, `retablissement_fonction_publique`, `retraite_progressive`, `retraite_proportionnelle_msa`, `revalorisation_chemins_fer_secondaires`, `service_national_regimes_speciaux`, `services_passes_cadres_1974`, `services_passes_generalisation_1973`, `services_passes_outre_mer`, `services_passes_unirs`, `taux_complementaires_des_maitres_du_prive`, `totalisation_des_periodes_etrangeres`, `un_statut_par_annee`. Les 33 autres ne disent pas encore leur étape, et une couche ne les atteint que par leur nom : la plupart sont des règles de la liquidation, que le compte notionnel remplace, et leur étape les rangera.
-- **Faire mûrir la carte** : 409 champs obligatoires manquent, à 94 fiches. Par champ :
+- **Faire mûrir la carte** : 411 champs obligatoires manquent, à 94 fiches. Par champ :
 
   | Champ | Fiches à qui il manque |
   |---|---|
@@ -633,11 +633,11 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `lit` | 65 |
   | `dates_qui_decident` | 62 |
   | `etape` | 40 |
-  | `approximations` | 20 |
+  | `approximations` | 22 |
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 626 rédactions à rattacher à une version de la fiche qui les cite, 6 383 à examiner, et 8 952 sans statut, que le cliquet tient à 8 952 au plus. Les textes qui en ont le plus : `css` 4 606, `decret_46_2769` 933, `rural` 819, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
+- **Les textes** : 626 rédactions à rattacher à une version de la fiche qui les cite, 6 383 à examiner, et 8 951 sans statut, que le cliquet tient à 8 951 au plus. Les textes qui en ont le plus : `css` 4 605, `decret_46_2769` 933, `rural` 819, `cpcmr` 543, `decret_90_1215` 309 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 422 qu'elle cite sans y répondre, que le cliquet tient à 0 et 422 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 35, chacun avec sa raison dans l'inventaire.
