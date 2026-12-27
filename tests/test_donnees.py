@@ -942,6 +942,11 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "caracteristiques_fonction_publique": "macro/caracteristiques_fonction_publique.csv",
         # La figure 3B du même jaune, lue sur ses tracés : les crédits de
         # dix-sept ministères, décomposés (action 159, étape 8).
+        # L'indice auquel la fonction publique liquide ses pensions, chaque année,
+        # et la part qu'en porte le minimum garanti (action 197).
+        "indice_liquidation_fonction_publique": "macro/indice_liquidation_fonction_publique.csv",
+        "part_minimum_garanti_fonction_publique":
+            "macro/part_minimum_garanti_fonction_publique.csv",
         "credits_ministeres": "macro/credits_ministeres.csv",
         # Les projets annuels de performances du PLF 2026, lus dans leurs PDF :
         # une transcription des caisses, donc `haute` ; les âges de départ,

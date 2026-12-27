@@ -2105,8 +2105,8 @@ class _Journaux(_Module):
 class _Pilote(_Module):
     """``pilote`` : ``age_de_depart``, servi par le portage sur un simulateur
     de la façade, le cas type passé par ce que le portage en lit
-    (``CasType.pour_le_portage``), la part des primes projetée comme le COR
-    la projette (``castypes.primes_projetees_en_donnees``). Ses appels de
+    (``CasType.pour_le_portage``), la paie et les primes d'un fonctionnaire
+    projetées (``castypes.primes_projetees_en_donnees``). Ses appels de
     ``liquider`` se comptent dans ``liquidation.appels()``."""
 
     _nom = "pilote"

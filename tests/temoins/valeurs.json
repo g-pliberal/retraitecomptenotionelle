@@ -9,7 +9,7 @@
   "valeur": "8e953f19d5e39fcc"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "cafc565c8252b403"
+  "valeur": "e9b2cef016adcf40"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "5e9d3c824ea58c96"
@@ -171,10 +171,10 @@
   "valeur": "4bca9a963f319de5"
  },
  "test_flux_fonction_publique.py::journal de la liquidation des statutaires": {
-  "valeur": "535df51dbd1d94ba"
+  "valeur": "c2062c32e9a7fcfb"
  },
  "test_flux_fonction_publique.py::mesures de l'étude": {
-  "valeur": "3dd44e6c1af39a69"
+  "valeur": "f083bffa7ffd72ab"
  },
  "test_grille_large.py::mesure avance de l'échantillon": {
   "valeur": "ceead619d3dde6bc"
@@ -207,7 +207,7 @@
   "valeur": "7e51ed63f14e9c4c"
  },
  "test_grille_large.py::échantillon daté, bâti et simulé": {
-  "valeur": "2a27c1e5721abaa3"
+  "valeur": "709ffd1bce99a379"
  },
  "test_independants.py::droits au conjoint": {
   "valeur": "a6399618689ac475"
@@ -243,7 +243,7 @@
   "valeur": "fed70d8d04095bb9"
  },
  "test_pont.py::carrières de la grille": {
-  "valeur": "191103b7c616f012"
+  "valeur": "634eb9df84f8b9b5"
  },
  "test_pont.py::cases": {
   "valeur": "c22e10db54491480"
@@ -273,10 +273,10 @@
   "valeur": "ed2f1d2a55341b48"
  },
  "test_pont.py::comptes de la grille du coût sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
-  "valeur": "b3135ecaadf0f1df"
+  "valeur": "8cac154a63915cc0"
  },
  "test_pont.py::comptes de la grille du coût sous le barème None": {
-  "valeur": "2d78dc8a08d2992a"
+  "valeur": "c2dfe8b3740dae7b"
  },
  "test_pont.py::coût des avantages": {
   "valeur": "665c7660e6b6428c"
@@ -288,25 +288,25 @@
   "valeur": "dcdb60b0c8b7abc4"
  },
  "test_pont.py::grille d'essai du coût": {
-  "valeur": "32a0213d3c00f092"
+  "valeur": "7408631cff4baf2c"
  },
  "test_pont.py::grille d'essai du coût sous la proposition prospective": {
-  "valeur": "16414c1c8fb1c7e9"
+  "valeur": "ae91f9a5ff92a9ea"
  },
  "test_pont.py::grille d'essai du coût sous le stock acquis": {
-  "valeur": "cbd3e7db9a86db2a"
+  "valeur": "fed1a0a86242cff7"
  },
  "test_pont.py::grille d'essai du coût sous le stock droit_commun": {
-  "valeur": "9a2b40274052bf22"
+  "valeur": "42a36806852ecbd5"
  },
  "test_pont.py::grille d'essai du coût sur des données d'ailleurs": {
-  "valeur": "ca2b3e30f072f59f"
+  "valeur": "aff59730b6b76822"
  },
  "test_pont.py::grille d'essai du coût, nés toute l'année": {
-  "valeur": "f43edfe7a1673b8c"
+  "valeur": "c703d960fde8ecaa"
  },
  "test_pont.py::grille du coût": {
-  "valeur": "e3f5bf6ce30621a3"
+  "valeur": "d97eb9b14df0adcc"
  },
  "test_pont.py::grille du coût, bascule en 2026": {
   "valeur": "f374dcfda8b75e83"
@@ -333,10 +333,10 @@
   "valeur": "f24c49f97c792365"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "2ff3c9aa0699ee91"
+  "valeur": "56dd63d9f36040ff"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "fe21e101dfee87e5"
+  "valeur": "e47256182fea0b71"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "4e705f30c8670f97"

@@ -275,41 +275,6 @@ class CasType:
         }
 
 
-def primes_projetees(carriere: Carriere, macro) -> Carriere:
-    """La carrière d'un cas type de fonctionnaire, sa part des primes portée
-    comme le COR la projette.
-
-    Le COR fait décrocher le traitement indiciaire du salaire moyen jusqu'en
-    2037 (annexe méthodologique du rapport de juin 2026, note 40), et monter
-    d'autant la part des primes de ses cas types de fonctionnaires, au fil des
-    générations : à rémunération totale égale, le traitement d'une année vaut
-    ce qu'il valait, fois le traitement relatif
-    (:meth:`~retraite_notionnelle.donnees.macro.DonneesMacro.traitement_indiciaire_relatif`).
-    Avant 2025, le même rapport porte le décrochage déjà fait, de 2019 à 2024 :
-    la part des primes y est plus basse, et la pension des générations parties
-    plus haute (action 147, étape 9).
-    Le cas type tenait sa part constante, et la pension de la fonction
-    publique, liquidée sur le traitement, en suivait le salaire moyen ; celle
-    des systèmes notionnels, qui cotisent sur la rémunération entière, ne
-    bouge pas. Seuls les cas types la suivent, et sous
-    ``Parametres.conventions_cor`` seulement, que la page Coût allume : une
-    personne qui saisit sa part des primes dit la sienne, et la page Cas types
-    montre le droit des carrières, non une projection du COR.
-    """
-    lignes = [
-        replace(ligne, part_primes=1.0 - (1.0 - ligne.part_primes)
-                * macro.traitement_indiciaire_relatif(ligne.annee))
-        if ligne.part_primes > 0.0 and macro.traitement_indiciaire_relatif(ligne.annee) != 1.0
-        else ligne
-        for ligne in carriere.lignes
-    ]
-    if all(nouvelle is ancienne for nouvelle, ancienne in zip(lignes, carriere.lignes)):
-        return carriere
-    # Les seules lignes changent, comme ``Carriere.avec_lignes`` les change :
-    # la carrière nue que rend le pont n'a pas cette méthode des règles.
-    return replace(carriere, lignes=lignes)
-
-
 #: Les années dont le portage reçoit le traitement relatif
 #: (:func:`primes_projetees_en_donnees`) : toutes celles qu'une carrière de la
 #: grille du coût peut porter, de la génération 1878 entrée à seize ans aux
@@ -318,19 +283,88 @@ def primes_projetees(carriere: Carriere, macro) -> Carriere:
 ANNEES_DU_TRAITEMENT_RELATIF = range(1850, 2151)
 
 
-def primes_projetees_en_donnees(simulateur: Simulateur) -> dict[int, float] | None:
-    """Ce que le portage lit pour projeter la part des primes d'un cas type
-    de fonctionnaire comme :func:`primes_projetees` (``primesProjetees`` de
-    ``pont.mjs``) : le traitement indiciaire rapporté au salaire moyen, année
-    par année (:data:`ANNEES_DU_TRAITEMENT_RELATIF`), sous les conventions du
-    COR ; ``None`` hors d'elles, où la carrière garde sa part. La convention
-    reste au Python, qui lit l'hypothèse ; le portage n'en reçoit que les
-    nombres."""
+def traitements_relatifs(macro) -> dict[str, dict[int, float]]:
+    """Le traitement indiciaire de chaque statut à primes des cas types,
+    rapporté au salaire moyen, année par année, 1 en 2025 : celui de la caisse
+    qui le pensionne
+    (:meth:`~retraite_notionnelle.donnees.macro.DonneesMacro.traitement_indiciaire_relatif`).
+
+    Le statut d'avant l'entrée (:attr:`CasType.affiliation_avant_entree`) y est
+    aussi, à 1 : un contractuel cotise au régime général et à l'Ircantec sur
+    toute sa paie, et rien n'y dépend de la part de ses primes. Un statut
+    absent arrête :func:`primes_projetees` et le portage, au lieu de garder sa
+    part."""
+    series: dict[str, dict[int, float]] = {}
+    for cas in GRILLE_DU_COUT:
+        if cas.part_primes > 0.0:
+            (caisse,) = cas.caisses
+            series[cas.affiliation] = {annee: macro.traitement_indiciaire_relatif(caisse, annee)
+                                       for annee in ANNEES_DU_TRAITEMENT_RELATIF}
+            if cas.affiliation_avant_entree:
+                series[cas.affiliation_avant_entree] = dict.fromkeys(
+                    ANNEES_DU_TRAITEMENT_RELATIF, 1.0)
+    return series
+
+
+def primes_projetees(carriere: Carriere, macro) -> Carriere:
+    """La carrière d'un cas type de fonctionnaire, son traitement et ses primes
+    portés comme ils ont évolué, puis comme le COR les projette.
+
+    Le cas type dit la paie et la part des primes de 2025. Le traitement d'une
+    autre année est celui de 2025, fois le traitement relatif de sa caisse
+    (:func:`traitements_relatifs`) ; la pension de la fonction publique, qui
+    s'y liquide, en suivait sans cela le salaire moyen.
+
+    APRÈS 2025, il décroche du salaire moyen jusqu'en 2037, et la part des
+    primes monte d'autant, au fil des générations : la rémunération totale ne
+    bouge pas (annexe méthodologique du rapport du COR de juin 2026, note 40).
+    La pension des systèmes notionnels, qui cotisent sur la rémunération
+    entière, ne bouge pas non plus.
+
+    AVANT 2025, il était plus haut, et les primes ne l'étaient pas moins pour
+    autant : elles suivent le salaire moyen, et la rémunération est la somme
+    des deux. Un civil de l'État gagnait ainsi en 2005 un dixième de plus,
+    rapporté au salaire moyen, qu'en 2025, ses primes faisant 16 % de sa paie
+    et non 18 (action 197 ; de 2019 à 2024 seulement et d'une même série pour
+    toutes les caisses, action 147, étape 9).
+
+    Une même formule fait les deux : la paie est la somme du traitement et des
+    primes de 2025, sans tomber sous celle de 2025. Seuls les cas types la
+    suivent, et sous ``Parametres.conventions_cor`` seulement, que la page Coût
+    allume : une personne qui saisit sa part des primes dit la sienne, et la
+    page Cas types montre le droit des carrières, non une projection du COR.
+    """
+    series = traitements_relatifs(macro)
+
+    def projetee(ligne):
+        if not ligne.part_primes > 0.0:
+            return ligne
+        relatif = series[ligne.affiliation][ligne.annee]
+        if relatif == 1.0:
+            return ligne
+        traitement = (1.0 - ligne.part_primes) * relatif
+        paie = max(1.0, traitement + ligne.part_primes)
+        return replace(ligne, revenu=ligne.revenu * paie, part_primes=1.0 - traitement / paie)
+
+    lignes = [projetee(ligne) for ligne in carriere.lignes]
+    if all(nouvelle is ancienne for nouvelle, ancienne in zip(lignes, carriere.lignes)):
+        return carriere
+    # Les seules lignes changent, comme ``Carriere.avec_lignes`` les change :
+    # la carrière nue que rend le pont n'a pas cette méthode des règles.
+    return replace(carriere, lignes=lignes)
+
+
+def primes_projetees_en_donnees(simulateur: Simulateur) -> dict[str, dict[int, float]] | None:
+    """Ce que le portage lit pour projeter la paie d'un cas type de
+    fonctionnaire comme :func:`primes_projetees` (``primesProjetees`` de
+    ``pont.mjs``) : le traitement indiciaire de chaque statut, rapporté au
+    salaire moyen, année par année (:func:`traitements_relatifs`), sous les
+    conventions du COR ; ``None`` hors d'elles, où la carrière garde sa part.
+    La convention reste au Python, qui lit les mesures et l'hypothèse ; le
+    portage n'en reçoit que les nombres."""
     if not simulateur.parametres.conventions_cor:
         return None
-    macro = simulateur.macro
-    return {annee: macro.traitement_indiciaire_relatif(annee)
-            for annee in ANNEES_DU_TRAITEMENT_RELATIF}
+    return traitements_relatifs(simulateur.macro)
 
 
 #: Les départs pour ancienneté de la CNRACL en 2025, au jaune pensions annexé

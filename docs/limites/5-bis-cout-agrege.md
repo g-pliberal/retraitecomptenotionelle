@@ -53,7 +53,7 @@ le 19 septembre 2026 :
    caisses de retraite dénombre les retraités caisse par caisse et année par
    année depuis 2004. Chaque cas type porte désormais l'effectif de sa caisse ;
    l'agent de conduite pèse <!--chiffre:mesure(poids?cas=agent_sncf_conduite)-->1,2<!--/--> % et non <!--chiffre:mesure(poids?cas=agent_sncf_conduite&ponderation=egale)-->5,6<!--/--> %, et les quatre carrières du
-   privé <!--chiffre:mesure(poids?cas=smic_carriere_complete|salaire_moyen|cadre|carriere_interrompue)-->43<!--/--> % à elles quatre.
+   privé <!--chiffre:mesure(poids?cas=smic_carriere_complete|salaire_moyen|cadre|carriere_interrompue)-->44<!--/--> % à elles quatre.
 
    Cet effectif se divise par les têtes que la pyramide donne aux cas types
    de la caisse : le poids vaut pour chaque génération, et un cas type qui part
@@ -62,8 +62,8 @@ le 19 septembre 2026 :
    plutôt qu'argumenté, et **le sens du biais annoncé était le bon**. On disait le rapport
    affiché « plutôt un plancher », les départs très précoces que le notionnel
    pénalise le plus étant surreprésentés. C'est vrai des scénarios qui portent
-   la part patronale — le scénario 4 passe de <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,4<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=4)-->−56,4<!--/--> % — et, de peu,
-   du scénario 2, qui passe de <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−82,6<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,6<!--/--> % : la pondération donne aux
+   la part patronale — le scénario 4 passe de <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,3<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,6<!--/--> % — et, de peu,
+   du scénario 2, qui passe de <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−82,8<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,5<!--/--> % : la pondération donne aux
    carrières du privé, que le compte salarial seul pénalise davantage encore,
    les deux tiers du poids.
 
@@ -79,7 +79,9 @@ le 19 septembre 2026 :
    plus qu'à l'intérieur du salariat privé. **Hors de 2004-2024, la répartition
    du bord est reconduite** : la France de 1960 comptait plus d'exploitants
    agricoles que ces poids ne le disent, et la série tombe au niveau `estimee`
-   pour le dire.
+   pour le dire. Depuis le 26 décembre 2026, les comptes de la DREES y
+   pourvoient en partie : de 1990 à 2024, chaque groupe de régimes pèse ce qu'il
+   a coûté cette année-là (action 197, § 5 ter).
 
    **Les polypensionnés de la fonction publique, au jaune pensions annexé au
    PLF 2027 (13 octobre 2026).** Le jaune publie, d'après le même échantillon

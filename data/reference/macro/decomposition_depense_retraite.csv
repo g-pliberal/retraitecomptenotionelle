@@ -19,8 +19,10 @@
 # revenus d'activité dans le PIB près, le produit de deux facteurs : le
 # nombre de retraités par cotisant, et la pension moyenne rapportée au
 # revenu d'activité moyen. Le COR publie les deux, pour l'ensemble et
-# pour quatre régimes ; le modèle peut calculer les siens. Aucune valeur
-# de ce fichier n'entre dans un calcul de pension ou de coût.
+# pour quatre régimes ; le modèle peut calculer les siens. Une seule
+# grandeur entre dans un calcul : la dépense par groupe, sur laquelle
+# les poids des cas types de la page Coût se règlent chaque année à
+# partir de 2025 (cout._poids_par_groupe ; actions 147 et 197).
 #
 # CE QU'IL FAUT SAVOIR AVANT DE LE LIRE
 # --------------------------------------

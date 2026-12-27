@@ -319,8 +319,8 @@ export function depenseMaximaleToutesVariantes(paquet) {
  * relative et cotisants par retraité, ensemble et par régime, dépense par
  * groupe de régimes, et croissances par sous-période. La page Coût la met en
  * regard de la trajectoire que le modèle refait de ses cas types, que la table
- * figée porte (`agregats.js`) ; le calage des poids, qui en lit la dépense par
- * groupe (action 147, étape 8), ne se fait plus qu'en Python
+ * figée porte (`agregats.js`) ; le réglage des poids, qui en lit la dépense par
+ * groupe chaque année (action 197), ne se fait plus qu'en Python
  * (`cout._poids_par_groupe`). Portage de `DecompositionDepense` dans
  * `donnees/equilibre.py`.
  */

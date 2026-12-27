@@ -6042,6 +6042,58 @@ def source_jaune_referents() -> dict[tuple, float]:
     return dict(sorted(valeurs.items()))
 
 
+#: Les populations du jaune dont le flux donne le traitement des cas types de
+#: fonctionnaires, et la caisse de chacune.
+CAISSES_DU_TRAITEMENT = {"fpe_civils": "fonction_publique_etat_civile",
+                         "fpe_militaires": "fonction_publique_etat_militaire",
+                         "cnracl_total": "cnracl"}
+
+
+def _flux_du_jaune(tableau: str, indicateur: str) -> dict[tuple[str, str], float]:
+    """Une série annuelle du flux de droit direct du jaune 2027, clé
+    (annee, caisse), pour les caisses de :data:`CAISSES_DU_TRAITEMENT`."""
+    return {(modalite, CAISSES_DU_TRAITEMENT[population]): valeur
+            for (lu, population, champ, modalite, mesure), valeur
+            in source_jaune_referents().items()
+            if lu == tableau and mesure == indicateur and champ == "droit_direct"
+            and population in CAISSES_DU_TRAITEMENT}
+
+
+#: L'écart admis entre les deux documents les années qu'ils publient tous
+#: deux : 0,9 % chez les militaires en 2018, l'arrondi ailleurs.
+ECART_DES_INDICES = 0.01
+
+
+def source_indice_liquidation() -> dict[tuple, float]:
+    """L'indice moyen des pensions de droit direct entrées en paiement dans
+    l'année, caisse par caisse, clé (annee, caisse) : le jaune pensions annexé
+    au PLF 2027 (tableau B-14) dès qu'il le publie, depuis 2016 ; avant, les
+    séries longues de la DGAFP, depuis 2000. De 2016 à 2020, les deux se
+    recoupent, ou la certification s'arrête."""
+    longues = {(str(ligne["annee"]), ligne["caisse"]): float(ligne["indice"])
+               for ligne in _lire_json("dgafp_series_longues.json",
+                                       "scripts/fetch/dgafp_series_longues.py")["indices"]}
+    jaune = _flux_du_jaune("B-14", "indice_liquidation")
+    if not jaune:
+        raise SourceAbsente("l'indice de liquidation manque au JSON du jaune 2027 "
+                            "(relancer scripts/fetch/sre_jaune_pensions.py)")
+    for cle in sorted(longues.keys() & jaune.keys()):
+        if abs(longues[cle] / jaune[cle] - 1.0) > ECART_DES_INDICES:
+            raise ValueError(f"l'indice de {cle} vaut {longues[cle]:g} à la DGAFP, "
+                             f"{jaune[cle]:g} au jaune")
+    return dict(sorted({**longues, **jaune}.items()))
+
+
+def source_part_minimum_garanti() -> dict[tuple, float]:
+    """La part des pensions de droit direct de l'année portées au minimum
+    garanti, à l'État, clé (annee, caisse) : tableau B-21 du jaune pensions
+    annexé au PLF 2027. L'indice de la CNRACL, lui, compte toutes ses pensions :
+    sa part n'entre pas."""
+    return {cle: valeur
+            for cle, valeur in _flux_du_jaune("B-21", "part_minimum_garanti").items()
+            if cle[1] != "cnracl"}
+
+
 def source_jaune_ministeres() -> dict[tuple, float]:
     """La figure 3B du jaune pensions annexé au PLF 2027 : la part des crédits
     de chaque ministère que trace chacune de ses parts, lue sur ses tracés par
@@ -7782,8 +7834,10 @@ CERTIFICATIONS = (
             "# revenus d'activité dans le PIB près, le produit de deux facteurs : le",
             "# nombre de retraités par cotisant, et la pension moyenne rapportée au",
             "# revenu d'activité moyen. Le COR publie les deux, pour l'ensemble et",
-            "# pour quatre régimes ; le modèle peut calculer les siens. Aucune valeur",
-            "# de ce fichier n'entre dans un calcul de pension ou de coût.",
+            "# pour quatre régimes ; le modèle peut calculer les siens. Une seule",
+            "# grandeur entre dans un calcul : la dépense par groupe, sur laquelle",
+            "# les poids des cas types de la page Coût se règlent chaque année à",
+            "# partir de 2025 (cout._poids_par_groupe ; actions 147 et 197).",
             "#",
             "# CE QU'IL FAUT SAVOIR AVANT DE LE LIRE",
             "# --------------------------------------",
@@ -12671,6 +12725,83 @@ CERTIFICATIONS = (
             "#",
             "# Ne pas modifier à la main : les valeurs seraient écrasées au prochain",
             "# scripts/verifier_donnees.py --appliquer.",
+        ),
+    ),
+    Certification(
+        nom="indice_liquidation_fonction_publique",
+        chemin=REFERENCE / "macro" / "indice_liquidation_fonction_publique.csv",
+        cles=("annee", "caisse"),
+        colonne="indice",
+        source=source_indice_liquidation,
+        origine="DGAFP, séries longues de l'édition 2021 (figure 5.3-2), puis jaune "
+                "pensions annexé au PLF 2027 (tableau B-14)",
+        decimales=1,
+        tolerance=0.051,
+        entete=(
+            "# L'indice auquel se liquident les pensions de la fonction publique, chaque année",
+            "# source_id: dgafp_series_longues, sre_jaune_pensions_2027",
+            "# unite: indice majoré",
+            "# fiabilite:",
+            "#   certifiee (2000-2015) : DGAFP, séries longues, figure 5.3-2, lue par",
+            "#             scripts/fetch/dgafp_series_longues.py ;",
+            "#   certifiee (2016-2025) : jaune pensions annexé au PLF 2027, tableau",
+            "#             B-14. Les deux documents se recoupent de 2016 à 2020, à",
+            "#             l'arrondi près, à 1 % près chez les militaires.",
+            "#",
+            "# CE QUE C'EST",
+            "# -------------",
+            "# L'indice moyen des pensions de droit direct ENTRÉES EN PAIEMENT dans",
+            "# l'année : le flux, et non les pensions en cours. Fois la valeur du",
+            "# point (legislation/point_indice_fonction_publique.csv), c'est le",
+            "# traitement sur lequel ces pensions se calculent. Les civils de l'État",
+            "# comptent La Poste et Orange, la CNRACL ses deux versants.",
+            "#",
+            "# LES RUPTURES",
+            "# -------------",
+            "# 2013, l'État : l'indice ne compte plus les pensions portées au minimum",
+            "# garanti (jaune, tableau 97, note 1, et tableau B-14, note 5). Le",
+            "# modèle les y remet, par leur part de l'année",
+            "# (part_minimum_garanti_fonction_publique.csv) et leur indice. Sans",
+            "# cela, il croirait le traitement des militaires monté d'un dixième en",
+            "# un an. La CNRACL compte toujours toutes ses pensions.",
+            "# 2011 : les parents de trois enfants, partis en nombre avant la fin de",
+            "# leur départ anticipé, tirent l'indice des civils de 612 à 599. Rien",
+            "# ne le corrige : ce sont bien les pensions de l'année.",
+            "# 2013, les militaires : les soldes de réserve entrent dans le champ.",
+            "#",
+            "# À QUOI CE FICHIER SERT : au traitement des cas types de fonctionnaires",
+            "# de la page Coût, rapporté au salaire moyen, chaque année passée",
+            "# (DonneesMacro.traitement_indiciaire_relatif ; action 197).",
+            "#",
+            "# Ne pas modifier à la main : les valeurs seraient écrasées au prochain",
+            "# scripts/verifier_donnees.py --appliquer.",
+        ),
+    ),
+    Certification(
+        nom="part_minimum_garanti_fonction_publique",
+        chemin=REFERENCE / "macro" / "part_minimum_garanti_fonction_publique.csv",
+        cles=("annee", "caisse"),
+        colonne="part",
+        source=source_part_minimum_garanti,
+        origine="Direction du budget, jaune pensions annexé au PLF 2027, tableau B-21",
+        decimales=3,
+        tolerance=0.00051,
+        entete=(
+            "# La part des nouvelles pensions de l'État portées au minimum garanti, chaque année",
+            "# source_id: sre_jaune_pensions_2027, sre_jaune_pensions",
+            "# unite: fraction (0.056 = 5,6 %)",
+            "# fiabilite:",
+            "#   certifiee (2016-2025) : jaune pensions annexé au PLF 2027, tableau",
+            "#             B-21, recontrôlé par scripts/verifier_donnees.py ;",
+            "#   haute (2013-2015) : le même tableau, à l'édition annexée au PLF 2026",
+            "#             (page 261), recopié ; la suivante commence en 2016.",
+            "#",
+            "# Les pensions de droit direct entrées en paiement dans l'année. L'indice",
+            "# que l'État publie (indice_liquidation_fonction_publique.csv) les laisse",
+            "# de côté depuis 2013 : cette part les y remet.",
+            "#",
+            "# Ne pas modifier les années certifiées à la main : elles seraient",
+            "# écrasées au prochain scripts/verifier_donnees.py --appliquer.",
         ),
     ),
     Certification(

@@ -5386,8 +5386,8 @@ class GrilleEnTetes:
 def en_tetes(parametres: Parametres, variantes: list[Variante],
              processus: int = 1, alleges: bool = False) -> GrilleEnTetes:
     """La grille de :func:`calculer`, la même simulation gardée, sous les poids
-    que la page lui donne : ceux de ses caisses, recalés sur la dépense des
-    groupes du COR (``cout._poids_par_groupe``). Sous ``alleges``, ses couples
+    que la page lui donne : ceux de ses caisses, réglés chaque année sur la
+    dépense de chaque groupe de régimes (``cout._poids_par_groupe``). Sous ``alleges``, ses couples
     n'ont que ce que les têtes en lisent (:func:`alleger`) : la mesure les
     demande, sans quoi la population de la vingt-sixième version ne tient pas
     dans la mémoire du conteneur."""
@@ -5405,7 +5405,8 @@ def en_tetes(parametres: Parametres, variantes: list[Variante],
     poids = C._poids_par_groupe(
         C._ponderation(simulateur, "effectifs", cas_types, tetes=tetes),
         pensionnes, population,
-        revalorisation, DecompositionDepense(racine / "reference" / "macro"))
+        revalorisation, DecompositionDepense(racine / "reference" / "macro"),
+        DepensesRetraite(racine))
     return GrilleEnTetes(pensionnes, cas_types, poids, population, revalorisation,
                          simulateur.macro, parametres.annee_euros_constants, echecs,
                          {v.cas.code: v.parts_des_generations for v in variantes

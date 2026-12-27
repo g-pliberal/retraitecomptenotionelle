@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-from .chargement import Fiabilite, SerieAnnuelle, charger_serie_annuelle, charger_yaml
+from .chargement import (
+    Fiabilite, SerieAnnuelle, charger_serie_annuelle, charger_table_csv, charger_yaml)
 
 #: Première année où les salaires portés au compte sont revalorisés sur les
 #: PRIX et non plus sur les salaires. Avant elle, les arrêtés annuels de
@@ -868,7 +869,7 @@ class DonneesMacro:
         return 1.0 / self.coefficient_salaire_moyen(annee_arrivee, annee_depart)
 
     @cached_property
-    def _traitement_relatif(self) -> tuple[int, dict[int, float]]:
+    def _traitement_a_venir(self) -> tuple[int, dict[int, float]]:
         """Le traitement indiciaire relatif au salaire moyen, année par année,
         de l'année de base à la fin du raccord : voir
         :meth:`traitement_indiciaire_relatif`."""
@@ -896,41 +897,96 @@ class DonneesMacro:
                 traitement = salaire
             indice *= traitement / salaire
             relatif[annee] = indice
-        passe = regle.get("passe")
-        if passe:
-            for annee, traitement, revenu in zip(passe["annees"], passe["traitement"],
-                                                 passe["revenu_moyen"]):
-                if int(annee) < base:
-                    relatif[int(annee)] = float(traitement) / float(revenu)
         return base, relatif
 
-    def traitement_indiciaire_relatif(self, annee: int) -> float:
-        """Le traitement indiciaire des fonctionnaires rapporté au salaire
-        moyen, 1 l'année de base (``traitement_indiciaire`` de
-        ``macro/hypotheses_projection.yaml``).
+    @cached_property
+    def _point_indice(self) -> SerieAnnuelle:
+        """La valeur annuelle d'un point d'indice majoré, au 1er janvier."""
+        return charger_serie_annuelle(
+            self.racine / "reference" / "legislation" / "point_indice_fonction_publique.csv",
+            colonne_valeur="valeur",
+            nom="point_indice_fonction_publique",
+        )
 
-        C'est la convention du COR (annexe méthodologique du rapport de juin
-        2026, note 40) : le traitement croît de 0,1 % en euros courants en
-        2026 et 2027, de 0,1 % en euros constants de 2028 à 2032, puis
-        rejoint en cinq ans le salaire moyen, qu'il suit dès 2038. Il décroche
-        donc du salaire moyen, et la part des primes monte d'autant
+    def _du_flux_de(self, caisse: str, fichier: str, colonne: str) -> SerieAnnuelle:
+        """Une mesure annuelle des pensions que ``caisse`` a mises en paiement."""
+        return charger_serie_annuelle(
+            self.racine / "reference" / "macro" / fichier, colonne_valeur=colonne,
+            nom=f"{colonne}:{caisse}", interpolation="ponctuelle", filtre={"caisse": caisse})
+
+    def indice_de_liquidation(self, caisse: str, annee: int) -> float:
+        """L'indice majoré moyen auquel se liquident les pensions de droit
+        direct que ``caisse``, de la fonction publique, met en paiement dans
+        l'année (``macro/indice_liquidation_fonction_publique.csv``) ; celui du
+        bord au-delà des années publiées.
+
+        TOUTES les pensions de l'année. Depuis 2013, l'indice que l'État publie
+        laisse celles que le minimum garanti relève ; elles y reviennent, à
+        leur part de l'année
+        (``macro/part_minimum_garanti_fonction_publique.csv``) et à leur
+        indice, rapporté à celui des autres (``minimum_garanti`` de
+        ``macro/hypotheses_projection.yaml``, qui dit la mesure et sa preuve).
+        """
+        indice = self._du_flux_de(caisse, "indice_liquidation_fonction_publique.csv",
+                                  "indice")(annee)
+        laissees = self._hypotheses["traitement_indiciaire"]["minimum_garanti"]
+        indices = laissees["indices"].get(caisse)
+        if indices is None or annee < int(laissees["laisse_depuis"]):
+            return indice
+        part = self._du_flux_de(caisse, "part_minimum_garanti_fonction_publique.csv",
+                                "part")(annee)
+        return indice * (1.0 - part + part * indices["au_minimum"] / indices["les_autres"])
+
+    def _traitement(self, caisse: str, annee: int) -> float:
+        """Le traitement moyen auquel se liquident les pensions que ``caisse``
+        met en paiement dans l'année, en euros : l'indice, fois le point, dont
+        la moyenne de l'année est celle de ses deux 1er janvier."""
+        return (self.indice_de_liquidation(caisse, annee)
+                * (self._point_indice(annee) + self._point_indice(annee + 1)) / 2.0)
+
+    @cached_property
+    def _traitements_passes(self) -> dict[str, dict[int, float]]:
+        """Le même, de chaque caisse, chaque année mesurée avant l'année de
+        base."""
+        base, _ = self._traitement_a_venir
+        indices, _ = charger_table_csv(
+            self.racine / "reference" / "macro" / "indice_liquidation_fonction_publique.csv",
+            ("caisse", "annee"), "indice")
+        passes: dict[str, dict[int, float]] = {}
+        for caisse, annee in ((caisse, int(annee)) for caisse, annee in indices):
+            if annee < base:
+                passes.setdefault(caisse, {})[annee] = (
+                    self._traitement(caisse, annee) / self._traitement(caisse, base)
+                    * self.coefficient_salaire_moyen(annee, base))
+        return passes
+
+    def traitement_indiciaire_relatif(self, caisse: str, annee: int) -> float:
+        """Le traitement indiciaire des fonctionnaires que ``caisse`` pensionne,
+        rapporté au salaire moyen, 1 l'année de base (``traitement_indiciaire``
+        de ``macro/hypotheses_projection.yaml``).
+
+        APRÈS ELLE, la convention du COR (annexe méthodologique du rapport de
+        juin 2026, note 40), la même pour toutes les caisses : le traitement
+        croît de 0,1 % en euros courants en 2026 et 2027, de 0,1 % en euros
+        constants de 2028 à 2032, puis rejoint en cinq ans le salaire moyen,
+        qu'il suit dès 2038. Il décroche donc du salaire moyen, et la part des
+        primes monte d'autant
         (:meth:`~retraite_notionnelle.castypes.CasType.construire`). La
         dernière valeur au-delà du raccord.
 
-        Avant l'année de base, le décrochage déjà fait (``passe``) : le
-        traitement moyen rapporté au revenu moyen d'activité, que le COR publie
-        de 2019 à 2024 (figure 1.14 du même rapport), le premier reconduit
-        avant lui ; 1 sans ``passe`` (action 147, étape 9).
+        AVANT ELLE, le décrochage déjà fait, mesuré chaque année depuis 2000 :
+        l'indice auquel la caisse liquide ses pensions de l'année
+        (:meth:`indice_de_liquidation`), fois le point, rapportés au salaire
+        moyen (action 197). La première année mesurée, reconduite avant elle ;
+        1 sans la règle.
         """
-        base, relatif = self._traitement_relatif
-        if not relatif or annee == base:
+        base, a_venir = self._traitement_a_venir
+        if not a_venir:
             return 1.0
-        if annee < base:
-            passe = [a for a in relatif if a < base]
-            if not passe:
-                return 1.0
-            return relatif.get(annee, relatif[min(passe)] if annee < min(passe) else 1.0)
-        return relatif[min(annee, max(relatif))]
+        if annee >= base:
+            return a_venir[min(annee, max(a_venir))]
+        passe = self._traitements_passes[caisse]
+        return passe[max(annee, min(passe))]
 
     def delai_entree_fonction_publique(self, generation: int) -> float:
         """Les années qu'un fonctionnaire de l'État né en ``generation`` passe

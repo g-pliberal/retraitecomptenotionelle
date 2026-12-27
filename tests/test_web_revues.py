@@ -482,6 +482,56 @@ def test_cas_types_dit_du_reglage_ce_que_le_solde_dit(contexte):
     assert "Le coefficient se lit dans les deux sens" in cout
 
 
+@pytest.mark.parametrize("annees, attendu", [
+    ([2026], "en 2026"),
+    ([2026, 2027, 2028], "de 2026 à 2028"),
+    ([2026, 2027, 2028, 2032], "de 2026 à 2028 et en 2032"),
+    ([2026, 2028, 2030, 2031], "en 2026, en 2028 et de 2030 à 2031"),
+])
+def test_des_annees_s_ecrivent_en_plages_qui_se_suivent(annees, attendu):
+    """Une plage ne réunit que des années qui se suivent : la page Coût disait
+    « de 2026 à 2032 » quand 2029, 2030 et 2031 n'y étaient pas."""
+    assert pages.plages_d_annees(annees) == attendu
+
+
+def test_la_page_cout_nomme_les_annees_ou_la_seconde_lecture_allege(contexte):
+    """Les années où la masse du modèle passe sous la dépense du COR sont les
+    seules où la seconde lecture allège la proposition ; ailleurs elle
+    l'alourdit, et la page ne dit « ensuite » que si ces années-là ouvrent la
+    projection d'un seul trait. Lues ici sur la trajectoire, sans passer par la
+    page ; la première année projetée, d'où la dérive se compte, ne penche
+    d'aucun côté."""
+    avenir = contexte.cout().avenir
+    derives = {ligne.annee: ligne.derive for ligne in avenir.projetees()
+               if ligne.annee > avenir.premiere_annee_projetee}
+    debut, fin = min(derives), max(derives)
+    sous = sorted(annee for annee, derive in derives.items() if derive < 1.0)
+    assert sous and derives[fin] > 1.0, "la phrase a changé de forme : la relire"
+    phrase = _lu(rendre("/cout", {})[1])
+    phrase = re.search(r"elle ne l'allège [^.]*\.", phrase).group(0)
+    for annee in range(debut, fin + 1):
+        nommee = any(int(de) <= annee <= int(a or de) for de, a in re.findall(
+            r"(?:de|en) (\d{4})(?: à (\d{4}))?",
+            phrase.split(" %")[0].rsplit(", ", 1)[0]))
+        assert nommee == (annee in sous), f"{annee} : {phrase}"
+    d_un_trait = sous == list(range(debut, debut + len(sous)))
+    assert ("ensuite" in phrase) == d_un_trait, phrase
+    assert ("les autres années" in phrase) == (not d_un_trait), phrase
+
+
+@pytest.mark.parametrize("coefficient, manque, attendu", [
+    (0.91, 220, "n'en paient que 91 %"),
+    (0.9966, 6, "n'en paient que 99,7 %"),
+    (1.04, 0, "couvrent ce montant 1,0 fois"),
+])
+def test_ce_qui_manque_ne_s_ecrit_jamais_cent_pour_cent(coefficient, manque, attendu):
+    """« Les recettes du système n'en paient que 100 % », sous une ligne qui dit
+    qu'il manque 6 € par mois : le coefficient, tout près de un, s'arrondissait
+    contre sa phrase."""
+    glose = _lu(pages.glose_financement({"coefficient": coefficient, "manque": manque}))
+    assert glose.endswith(attendu), glose
+
+
 def _reglage(dernier, sous_un, minimum=0.8315, annee_minimum=2048):
     """Un réglage de la proposition posé à la main, de 2026 à 2070, sous les
     noms que le portage lui donne (``reglageProposition``)."""

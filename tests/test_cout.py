@@ -764,42 +764,18 @@ def test_la_trajectoire_du_systeme_actuel_est_celle_du_cor(avenir, comptes):
 
 
 #: Première année que la reconstitution du passé contrôle. Les années 1990,
-#: que la DREES ventile aussi, s'écartent davantage encore (-24,5 % en 1990) :
+#: que la DREES ventile aussi, s'écartent davantage encore (-9,7 % en 1990) :
 #: le cliquet ne les tient pas.
 RECONSTITUTION_DEPUIS = 2000
 #: Le pire écart admis, depuis 2000, entre la base du modèle et la dépense
 #: observée. Un cliquet, qui ne doit que descendre : -19,2 % en 2009, le
-#: 5 octobre 2026 ; -19,8 % le même jour, l'étape 138.16 ayant corrigé un
-#: défaut qui en compensait un autre (voir le test) ; -17,1 % le même jour,
-#: l'étape 8 de l'action 147 ayant corrigé la comptabilité de la base ;
-#: -14,3 % le même jour, l'étape 10 comptant l'Agirc-Arrco au taux moyen des
-#: entreprises ; -16,1 % le 6 octobre, l'étape 14 pesant chaque génération de
-#: sa durée validée : les carrières plus courtes des femmes nées avant 1945
-#: abaissent le passé, que d'autres défauts tenaient déjà trop bas ; -16,6 %
-#: le 11 octobre, l'action 136 retirant de la grille de la page le minimum
-#: vieillesse des premiers non-salariés, que la dépense observée ne compte pas
-#: — un défaut qui en compensait un autre (voir le test) ; -13,9 % le
-#: 14 octobre, l'étape 19 servant au scénario 1 les revalorisations que son
-#: droit a servies, et non les prix ; -14,1 % le même jour, l'étape 138.18
-#: servant en points, et non plus en annuités, les années d'avant 1973 des
-#: artisans et des commerçants : sous le plafond, l'équivalence de D. 634-8
-#: leur ouvre moins que la classe minimale des commerçants (voir la fiche
-#: ``points_avant_1973_independants``), et les premières générations baissent ;
-#: -13,1 % le 17 octobre (-13,2 % la veille), l'étape 138.7 faisant vivre
-#: chaque cas type au rythme du vingtile de son diviseur, à nombre de décès
-#: égal : les plus fortes pensions pèsent davantage aux grands âges ; -11,9 %
-#: le 18 octobre, l'étape 138.3 faisant partir chaque cohorte de la grille
-#: l'année que le droit de sa génération lui donne : la masse de 2024 que
-#: l'ancrage rend égale à la dépense ne compte plus les cohortes que la grille
-#: faisait partir trop tôt, et le passé se refait d'autant mieux ; -11,0 % le
-#: 19 octobre, l'étape 138.7 donnant aux inaptes de la Cnav leur part de la
-#: caisse, et -10,7 % le même jour, aux ex-invalides la leur ; -11,0 % le
-#: 24 octobre (-10,6 % la veille), l'étape 138.3 divisant chaque caisse par
-#: les têtes de ses cas types — un défaut qui en compensait un autre (voir le
-#: test) ; -10,5 % le 20 novembre, les années des assurances sociales de 1930
-#: à 1944 comptant à la durée du régime général, dont la pension des premières
-#: générations proratisait trop court.
-RECONSTITUTION_CLIQUET = 0.105
+#: 5 octobre 2026, -9,7 % le 25 décembre ; -6,3 % depuis le 26
+#: (action 197), chaque groupe de régimes pesant chaque année ce qu'il a coûté,
+#: et la pension d'un fonctionnaire se liquidant sur le traitement de son
+#: année. Ce qui reste est dans les têtes : la pension par tête se refait à 2 %
+#: près (``test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion``).
+#: Chaque déplacement d'avant est à l'historique de ce commentaire.
+RECONSTITUTION_CLIQUET = 0.065
 #: Ce que vise le cliquet : quelques pour cent, chaque année.
 RECONSTITUTION_CIBLE = 0.05
 
@@ -814,66 +790,17 @@ def test_la_projection_refait_le_passe(avenir, depenses):
     (:meth:`Avenir.reconstitution`) : c'est le seul contrôle que la
     trajectoire puisse recevoir de faits, et non d'une autre projection.
 
-    *Le 5 octobre 2026*, elle ne les retrouve pas : la base du modèle vaut
+    *Le 5 octobre 2026*, elle ne les retrouvait pas : la base du modèle valait
     81,5 % de la dépense observée en 2000, 80 % en 2009, 95 % en 2020, et
-    72,6 % en 1990. La masse du modèle croît plus vite que la dépense réelle, et
-    l'ancrage reporte cette dérive sur l'avenir : c'est le symptôme le plus
-    direct de l'écart au COR en 2070, que
-    ``test_la_part_du_pib_reste_dans_un_ordre_de_grandeur_plausible`` tient à
-    part. L'ancrage suppose deux choses sans les vérifier : que l'écart du
-    modèle au réel est le même pour toutes les générations, et que la part de
-    la réversion reste celle de l'année d'ancrage.
+    72,6 % en 1990. La masse du modèle croissait plus vite que la dépense
+    réelle, et l'ancrage reportait cette dérive sur l'avenir. *Le 26 décembre*,
+    elle en vaut 100 % en 2000 et en 2020, 94 % en 2009, 90 % en 1990.
 
-    Le seuil est donc un CLIQUET, qui ne doit que descendre jusqu'à la cible
-    de quelques pour cent. Un écart qui le dépasse est une régression de la
+    Le seuil est un CLIQUET, qui ne doit que descendre jusqu'à la cible de
+    quelques pour cent. Un écart qui le dépasse est une régression de la
     projection, ou la correction d'un défaut qui en compensait un autre : le
     dire ici avant de toucher au chiffre. Un écart qui passe d'un point sous
     lui demande de l'abaisser.
-
-    *Le même jour*, l'étape 138.16 le relève de -19,2 % à -19,8 % en 2009,
-    et c'est le second cas. Elle sert à chaque liquidation la colonne de
-    revalorisation en vigueur à sa date, et non plus le rapport de deux
-    valeurs de la colonne de 2017, qui ajoutait aux départs d'avant 1993 une
-    revalorisation de janvier que la caisse ne leur servait pas, de 4 à 16 %.
-    Les pensions anciennes du modèle baissent, sa masse de 2009 avec elles,
-    et l'ancrage de 2024 n'en reporte que mieux la dérive : neutralisée
-    seule, la colonne rend 0,54 point des 0,62, les autres causes de
-    l'étape le reste. Le défaut corrigé masquait une part de celui que ce
-    test mesure.
-
-    *Le même jour*, l'étape 8 de l'action 147 le ramène à -17,1 % en 2009
-    (-14,9 % en 2000, -4,4 % en 2020, -23,1 % en 1990) : la base porte la
-    réversion à la part de chaque année, et les poids des cas types sont
-    calés sur la dépense de chaque groupe du COR.
-
-    *Le même jour*, l'étape 10 le ramène à -14,3 % en 2009 (-11,5 % en 2000,
-    -3,3 % en 2020, -20,0 % en 1990) : l'Agirc-Arrco compte ses points au taux
-    moyen des entreprises, et non au minimum de l'accord, plus haut d'un tiers
-    avant 1999 ; les pensions des générations anciennes remontent, et la
-    masse du passé avec elles.
-
-    *Le 11 octobre 2026*, l'action 136 le relève de -16,4 % à -16,6 % en 2009
-    (-15,3 % en 2000, -25,4 % en 1990), et c'est encore le second cas : la
-    grille de la page ne sert plus le minimum vieillesse, que la dépense
-    observée ne compte pas, aux non-salariés des premières générations. Il
-    grossissait la masse des plus vieilles cohortes, et masquait d'autant la
-    dérive que ce test mesure.
-
-    *Le 24 octobre 2026*, l'étape 138.3 le relève de -10,6 % à -11,0 % en
-    2009, et c'est encore le second cas : chaque caisse se divise par les
-    têtes de ses cas types. Pesés de la part de leur caisse dans le stock,
-    appliquée à chaque génération, le militaire, l'agent de conduite, celui
-    des IEG comptaient d'autant plus d'années de retraite qu'ils partent tôt
-    — le militaire 3,4 % des retraités de la grille en 2010 et 2,9 % en 2024,
-    pour 1,9 et 1,6 % à sa caisse —, et une part qui reculait de 2009 à 2024
-    freinait d'autant la croissance des têtes du modèle : en 2009, leur écart
-    passe de -5,0 à -5,5 %, celui de la pension par tête reste à -5,8 %.
-
-    *Le 20 novembre 2026*, l'action 131 le ramène à -10,2 % en 2009 : les
-    années 1981 à 1989 des chefs d'exploitation ont les points du barème au
-    revenu cadastral (décret n° 80-808), et non plus le rendement de leurs
-    cotisations ; les pensions des exploitants des générations anciennes
-    remontent, et la masse du passé avec elles.
     """
     reconstitution = avenir.reconstitution()
     # L'année d'ancrage est refaite par construction : sinon, la formule de
@@ -895,18 +822,18 @@ def test_la_projection_refait_le_passe(avenir, depenses):
 
 #: Ce que la décomposition de la reconstitution admet, depuis la première
 #: année de l'enquête auprès des caisses (2004), facteur par facteur. Mesuré
-#: le 14 octobre 2026 (action 147, étape 18) : les têtes -6,1 % au pire (2009
-#: et 2010), la pension de droit direct par tête -11,8 % (2007), la réversion
-#: -1,9 % (2004, la part du COR reconduite avant 2010). Des cliquets, qui ne
-#: doivent que descendre ; une session qui les fait passer sous eux d'un point
-#: les abaisse.
+#: le 26 décembre 2026 (action 197) : les têtes -6,0 % au pire (2009), la
+#: pension de droit direct par tête +1,9 % (2019), quand elle était à -11,8 % en
+#: 2007 le 14 octobre et à -4,7 % la veille, la réversion -1,9 % (2004, la part du COR reconduite
+#: avant 2010). Des cliquets, qui ne doivent que descendre ; une session qui
+#: les fait passer sous eux d'un point les abaisse.
 RECONSTITUTION_TETES = 0.065
-RECONSTITUTION_PENSION = 0.10
+RECONSTITUTION_PENSION = 0.025
 RECONSTITUTION_REVERSION = 0.02
 
 
 def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, depenses):
-    """Le passé refait, en ses trois facteurs : d'où viennent les -16 % de 2009.
+    """Le passé refait, en ses trois facteurs : d'où viennent les -6 % de 2009.
 
     L'enquête annuelle auprès des caisses compte, depuis 2004, les personnes
     qui touchent un droit direct, tous régimes réunis, et la masse de la
@@ -914,19 +841,21 @@ def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, de
     reconstitution est, au produit près, celui des têtes, celui de la pension
     de droit direct par tête et celui de la réversion.
 
-    *Le 14 octobre 2026*, en 2009, le pire depuis 2000 : -6,1 % de têtes,
-    -11,0 % de pension par tête, -0,1 % de réversion. Les têtes suivent
-    l'enquête en 2004 (+0,2 %), s'en écartent jusqu'en 2009 et y reviennent
-    ensuite : c'est le dessin des départs anticipés pour carrière longue, de
-    2004 à 2008, que la grille ne connaît pas (ses cas types partent à l'âge
-    du taux plein) — l'âge conjoncturel de départ des hommes tombe de 60,06 à
-    59,88 ans de 2004 à 2008 (DREES). La pension par tête, elle, croît plus
-    vite dans le modèle que dans les comptes, de dix points de 2004 à 2024 :
-    le défaut que la décomposition du COR situe déjà dans l'avenir. Les
-    revalorisations servies en faisaient une part, que le scénario 1 servait
-    sur les prix : depuis l'étape 19, il sert celles de son droit, et 2009
-    passe à -13,9 % (-6,1 % de têtes, -8,3 % de pension par tête), mais la
-    dérive de 2070 de 1,008 à 1,033.
+    En 2009, le pire depuis 2000 : -6,0 % de têtes, -0,3 % de pension par tête,
+    -0,1 % de réversion. Les têtes suivent l'enquête en 2004 (-0,7 %), s'en
+    écartent jusqu'en 2009 et y reviennent ensuite : c'est le dessin des
+    départs anticipés pour carrière longue, de 2004 à 2008, que la grille ne
+    connaît pas (ses cas types partent à l'âge du taux plein) — l'âge
+    conjoncturel de départ des hommes tombe de 60,06 à 59,88 ans de 2004 à 2008
+    (DREES).
+
+    La pension par tête, elle, croissait plus vite dans le modèle que dans les
+    comptes, de dix points de 2004 à 2024 le 14 octobre 2026, de trois encore le
+    25 décembre, et jusqu'à cinq de 2007 : c'était le défaut que la
+    décomposition du COR situait déjà dans l'avenir. Depuis le 26 (action 197),
+    chaque groupe de régimes pesant chaque année ce qu'il a coûté et la pension
+    d'un fonctionnaire suivant le traitement de son année, elle suit la vraie à
+    2 % près, chaque année de 2004 à 2024.
     """
     effectifs = EffectifsRetraites(RACINE_DONNEES)
     decompose = avenir.reconstitution_decomposee(
@@ -980,40 +909,13 @@ def test_le_scenario_1_sert_les_revalorisations_de_son_droit(avenir):
 #: -0,8 % en 2070.
 DECOMPOSITION_TETES = 0.03
 #: Le cliquet de la PENSION MOYENNE RELATIVE à l'horizon : le modèle la fait
-#: reculer de 3,3 % de 2025 à 2070, le COR de 17,2 % ; 16,8 % de trop, le
-#: 5 octobre 2026, puis 14,0 % le même jour, une fois suivies les deux
-#: conventions du COR (rendement de l'Agirc-Arrco, primes des fonctionnaires,
-#: action 147, étape 4), puis 13,1 % (le modèle -6,3 %), les poids calés
-#: groupe par groupe sur la dépense du COR (étape 8), puis 10,4 %, la fonction
-#: publique suivant les retraités et le traitement indiciaire du COR (étape
-#: 9), puis 6,2 % (le modèle -12,0 %), l'Agirc-Arrco au taux moyen des
-#: entreprises (étape 10), puis 3,1 % (le modèle -14,6 %), la masse de chaque
-#: génération portant ses arrivées tardives et le fonctionnaire de l'État
-#: entrant tard dans son régime (étape 11). L'étape 13 le relève à 5,3 % (le
-#: modèle -12,7 %) : les exploitants agricoles, la SNCF et les IEG suivent les
-#: retraités du COR, et leurs têtes vont aux carrières du privé, mieux payées
-#: que celles des exploitants — la correction d'un défaut qui en masquait un
-#: autre, l'écart passant de -2,3 à -0,4 % en 2050. L'étape 14 le ramène à
-#: 2,4 % (le modèle -15,2 %), à la cible : la complétude de chaque génération
-#: porte les carrières incomplètes des natifs, plus courtes à chaque
-#: génération après 1965. L'étape 19 le relève à 4,9 % (le modèle -13,4 %) :
-#: le scénario 1 sert les revalorisations de son droit, le stock de 2025,
-#: érodé par le gel de 2014 et les revalorisations sous les prix, pèse moins
-#: dans l'ancrage, et la masse remonte quand il s'éteint — la correction d'un
-#: défaut qui en masquait un autre, celui de la pension par tête qui croît trop
-#: vite (étape 18). Les grilles de chaque époque de la Cipav et de la CAVEC
-#: (action 131, 14 octobre) le relèvent à 5,4 % (le modèle -12,7 %) : la
-#: complémentaire du libéral de la population, seul de la Cipav pour les dix
-#: sections (action 152), baisse d'un tiers en 2025, et le calage sur la
-#: dépense des groupes du COR lui rend 18 % de têtes, et 2 % de masse à
-#: l'Agirc-Arrco, qu'ils gardent jusqu'en 2070. Le partage de la CNRACL entre
-#: ses départs actifs et sédentaires (action 138, étape 3, 16 octobre) le
-#: relève à 5,7 % : quatre agents sur cinq partent désormais au taux plein des
-#: sédentaires, trois ans après l'actif, comme le jaune pensions le dit, et
-#: leur pension est plus haute d'autant. Le libéral type du coût ramené de 2,5
-#: à 1,5 fois le salaire moyen (action 191, 20 novembre) le descend à 4,2 %.
+#: reculer de 14,5 % de 2025 à 2070, le COR de 17,2 % ; 3,2 % de trop depuis le
+#: 26 décembre 2026 (action 197), chaque groupe de régimes pesant chaque année
+#: ce que le COR lui projette, et le traitement des fonctionnaires mesuré depuis
+#: 2000. L'écart était de 16,8 % le 5 octobre, de 4,2 % la veille ; chaque
+#: déplacement est à l'historique de ce commentaire.
 #: Il ne doit que descendre.
-DECOMPOSITION_PENSION_CLIQUET = 0.05
+DECOMPOSITION_PENSION_CLIQUET = 0.04
 DECOMPOSITION_PENSION_CIBLE = 0.03
 
 
@@ -1048,17 +950,11 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
     Le COR la fait reculer de 17 % de 2025 à 2070 — l'indexation des droits sur
     les prix, la baisse du rendement de l'Agirc-Arrco, la part croissante des
     primes des fonctionnaires, que sa figure 2.7 lit régime par régime ; le
-    modèle, de 14,6 %, depuis qu'il suit les deux dernières conventions, que
-    ses poids sont calés sur la dépense des groupes du COR, que la fonction
-    publique suit ses retraités et son traitement indiciaire, que
-    l'Agirc-Arrco compte ses points au taux moyen des entreprises et que la
-    masse de chaque génération porte ses arrivées tardives (de 3,5 % avant,
-    puis de 5,6 %, de 6,3 %, de 8,6 %, de 12,0 %). C'est l'écart tout entier :
-    les effectifs, eux, se suivent
-    (``test_la_projection_compte_les_retraites_du_cor``). Le même défaut fait
-    la reconstitution du passé (``test_la_projection_refait_le_passe``) : la
-    pension relative du modèle croît de 11,4 % de 2005 à 2025 (17,5 % avant
-    l'étape 10), celle du COR de 8,9 %.
+    modèle, de 14,5 %, quand il ne la faisait reculer que de 3,3 % le 5 octobre
+    2026. C'est l'essentiel de l'écart : les effectifs, eux, se suivent
+    (``test_la_projection_compte_les_retraites_du_cor``). De 2005 à 2025, elle
+    croît de 4,0 % dans le modèle (11,4 % avant le 26 décembre 2026), de 8,9 %
+    au COR, dont la pension moyenne compte la réversion.
 
     Le seuil est un CLIQUET, comme celui de la reconstitution : il ne doit que
     descendre, et un écart qui passe d'un point sous lui demande de l'abaisser.
@@ -1080,219 +976,35 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
 
 #: Groupe par groupe de régimes, ce que la projection SUIT du COR, à
 #: l'horizon, depuis la dernière année observée : l'écart toléré, dans les deux
-#: sens. Mesuré le 5 octobre 2026 (action 147, étape 5) : pension moyenne
-#: relative de la Cnav -0,5 % ; dépense en part de PIB de LURA +1,6 %, de la
-#: CNRACL -3,4 %. À l'étape 9, LURA passe à +4,2 % : la fonction publique
-#: suivant les retraités que le COR lui projette, le privé pèse plus. La
-#: CNRACL quitte la liste : ses têtes suivent celles du COR, et sa dépense
-#: rend l'écart de sa pension moyenne, que ses têtes trop lentes masquaient.
-#: À l'étape 10, les complémentaires y entrent, à -0,1 % : l'Agirc-Arrco
-#: compte ses points au taux moyen des entreprises. À l'étape 13, la dépense
-#: du modèle porte sa réversion comme celle du COR (LURA +3,4 %, complémentaires
-#: -1,7 %), et les non-salariés y entrent, à +0,2 % : les exploitants
-#: agricoles suivent les retraités que le COR leur projette. À l'étape 14,
-#: les carrières incomplètes des natifs portées : LURA +0,5 %, Cnav +0,2 %,
-#: non-salariés -2,7 %, complémentaires -4,4 %, que les polypensionnés,
-#: absents de la grille, laissent sous le COR (tolérance relevée à 5 %). À
-#: l'étape 16, l'ancrage du salaire moyen lu dans les données (+2,2 %) et le
-#: cas type au SMIC payé au SMIC de chaque année : LURA +0,6 %, Cnav +0,3 %,
-#: complémentaires -4,0 %, non-salariés -3,2 % (tolérance relevée à 4 %).
-#: Le 7 octobre, la pension majorée de référence des exploitants (action 138,
-#: étape 8) : non-salariés -5,2 %, complémentaires -4,4 % (tolérance des
-#: non-salariés relevée à 6 %). Elle relève en 2025 les pensions des
-#: générations que leurs revenus agricoles laissaient basses, et lie moins
-#: celles qui suivent : la pension relative du groupe ne croît plus que de
-#: 3 % jusqu'en 2070, au lieu de 6. Le 19 octobre, l'inapte de la Cnav, puis
-#: l'ex-invalide (action 138, étape 7) : complémentaires +5,2 %, non-salariés
-#: +8,2 %, +6,0 avec le seul inapte (tolérances relevées à 6 et 9 %).
-#: L'ex-invalide sert LURA et les complémentaires dans d'autres proportions que
-#: les quatre carrières du privé dont il prend la part, et déplace le calage
-#: des poids par groupe (``_poids_par_groupe``) : sous la table commune même,
-#: les non-salariés pèsent 2,4 % de plus en 2070. Le 20 octobre, la valeur de
-#: service de l'Agirc-Arrco relevée de 1,4 % au 1er novembre 2026 (décision du
-#: 14 octobre), que le dépôt reconduisait gelée : complémentaires de +5,2 à
-#: +6,3 % (tolérance relevée à 7 %). Le 24 octobre, chaque caisse divisée par
-#: les têtes de ses cas types (action 138, étape 3) : complémentaires de +6,4 à
-#: +7,9 %, non-salariés de +7,5 à +10,8 % (tolérances relevées à 8 et 11 %),
-#: LURA de +2,4 à +3,1 %, pension relative de la Cnav de -0,2 à +0,8 %. Les
-#: caisses que le dépôt reconduit gardent désormais dans la grille la part de
-#: leurs retraités, et non plus celle-ci fois les années que leurs cas types
-#: passent en retraite : partis après les autres, l'artisan, le libéral et le
-#: contractuel de l'Ircantec pèsent plus en 2025 — 5,2, 2,0 et 9,1 % des têtes
-#: au lieu de 4,6, 1,6 et 8,1 —, et la reconduction de leur part davantage dans
-#: leurs groupes : les non-salariés, dont le COR fait reculer la dépense avec
-#: celle des exploitants, et les complémentaires. Le 3 novembre, l'assiette du
-#: RCO des artisans et du NRCO des commerçants lue au droit (action 177, étape
-#: 9 : l'avant-dernière année jusqu'en 2008, les forfaits de début, le 0,10 %
-#: sans points), qui ôte de 0,1 à 2,3 % à la pension des artisans et des
-#: commerçants d'avant 2009 : complémentaires de +7,87 à +8,17 %, non-salariés
-#: de +10,85 à +11,24 % (tolérances relevées à 9 et 12 %), mesurés l'un et
-#: l'autre état refaits ; LURA et la Cnav ne bougent pas au dixième. Tout ce
-#: déplacement vient de la correction : +0,30 et +0,39 point, que la relecture
-#: R-M2 retrouve dans l'arbre sans ses quatre commits du modèle ; le même jour,
-#: après le conjoint collaborateur remis sur l'avant-dernière année, +8,1703 et
-#: +11,2390 %, la grille n'ayant pas de conjoint. Pourquoi l'écart monte quand
-#: les pensions baissent : il compare la croissance de la dépense, de la
-#: dernière année observée à l'horizon, à celle du COR, et la correction
-#: touche pour l'essentiel les années d'avant 2009 (l'avant-dernière année
-#: jusqu'en 2008, le 0,10 % de 1985 à 1996), qui pèsent dans les pensions
-#: servies au départ bien plus qu'en 2070 ; les forfaits de début valent
-#: jusqu'en 2011, et la grille en sert encore à l'artisan né en 1985, qui
-#: commence en 2009 (``castypes.py``, ``age_debut=24``) : au forfait en 2009
-#: et 2010, sa pension pèse à l'horizon, non au départ. La dépense de départ
-#: baisse plus que celle de l'horizon, et la pente monte. Pourquoi les
-#: non-salariés bougent, qui n'ont
-#: pas de RCO (``GROUPES_DU_MODELE`` : msa_non_salaries, cnavpl, cnbf ; le RCO
-#: et le NRCO vont au RCI, leur ``integre_dans``, parmi les complémentaires) :
-#: par le calage des poids (``_poids_par_groupe``), qui multiplie le
-#: coefficient de chaque cas type par la moyenne des corrections de ses
-#: groupes, pondérée par ce qu'il y touche, puis ramène les poids à leur somme.
-#: Le RCO plus bas l'année du calage change la correction des complémentaires,
-#: et avec elle le poids de chaque cas type à proportion de ce qu'il y sert :
-#: ceux des non-salariés n'y servant pas la même part, le groupe change de
-#: composition, et de pente. Ce que le code et la règle disent ; la mesure
-#: n'isole pas ces deux effets.
+#: sens. Depuis le 26 décembre 2026 (action 197), les poids de la grille se
+#: règlent chaque année sur la dépense que le COR projette à chaque groupe : les
+#: six s'écartent de la sienne du même pas, +3,4 à +3,6 % en 2070, la dérive de
+#: l'ensemble (``tests/test_poids_par_groupe.py``). Réglés sur la seule année
+#: 2025, ils s'en écartaient chacun du sien, la veille : +20,4 % pour l'État,
+#: +8,3 pour la CNRACL, +7,6 pour les non-salariés, +2,9 pour LURA, +2,8 pour
+#: les complémentaires, -6,2 pour les régimes spéciaux. La pension relative de
+#: la fonction publique entre ici le même jour, son traitement mesuré chaque
+#: année depuis 2000, caisse par caisse, et non plus depuis 2019 et d'un bloc :
+#: +0,3 % pour l'État (+7,5 la veille), -0,1 pour la CNRACL (+3,5) ; celle de la
+#: Cnav passe de +0,8 à +1,3 %. Chaque déplacement d'avant, du 5 octobre au
+#: 26 décembre 2026, est à l'historique de ce commentaire.
 DECOMPOSITION_GROUPES_SUIVIS = {
-    ("pension_relative", "cnav"): 0.04,
-    ("depense_part_pib", "lura"): 0.05,
-    ("depense_part_pib", "complementaires"): 0.09,
-    ("depense_part_pib", "non_salaries_base"): 0.12,
+    ("pension_relative", "cnav"): 0.02,
+    ("pension_relative", "fpe"): 0.02,
+    ("pension_relative", "cnracl"): 0.02,
+    ("depense_part_pib", "lura"): 0.045,
+    ("depense_part_pib", "fpe"): 0.045,
+    ("depense_part_pib", "cnracl"): 0.045,
+    ("depense_part_pib", "non_salaries_base"): 0.045,
+    ("depense_part_pib", "regimes_speciaux"): 0.045,
+    ("depense_part_pib", "complementaires"): 0.045,
 }
-#: Et ce qu'elle ne suit pas encore : des CLIQUETS, qui ne doivent que
-#: descendre, comme celui de la pension moyenne relative de l'ensemble. Mesurés
-#: le même jour : pension relative de la FPE +37,6 %, de la CNRACL +12,3 %, de
-#: l'Agirc-Arrco +46,3 % ; dépense de la FPE +92,4 %, des non-salariés +129,7 %,
-#: des régimes spéciaux +81,4 %, des complémentaires +12,0 %. Les complémentaires
-#: passent à +13,3 % à l'étape 8 : le calage des poids sur la dépense des
-#: groupes du COR alourdit le cadre, dont l'Agirc croît plus vite ; la
-#: correction d'un défaut qui en masquait un autre. L'étape 9 fait suivre aux
-#: caisses de la fonction publique les retraités que le COR leur projette, et
-#: au traitement indiciaire son décrochage de 2019 à 2025 : pension relative de
-#: la FPE +16,8 %, de la CNRACL +8,8 % ; dépense de la FPE +38,1 %, de la
-#: CNRACL +11,1 %. La part que l'État perd revient aux autres cas types, dont
-#: l'écart s'en alourdit : non-salariés +133,2 %, régimes spéciaux +84,5 %,
-#: complémentaires +15,3 % — encore un défaut qui en masquait d'autres.
-#: L'étape 10 compte l'Agirc-Arrco au taux moyen des entreprises : pension
-#: relative de l'Agirc-Arrco +23,9 %, dépense des complémentaires -0,1 %, qui
-#: passent aux groupes suivis ; le calage des poids sur la dépense des groupes
-#: en reporte un peu sur les non-salariés, +134,7 %. L'étape 11 fait entrer le
-#: fonctionnaire de l'État dans son régime deux ans après le début de sa
-#: carrière, huit pour la génération 2000, et porte à la masse de chaque
-#: génération ses arrivées tardives : pension relative de la FPE +3,8 %, de la
-#: CNRACL +6,1 %, de l'Agirc-Arrco +20,4 % ; dépense de la FPE +23,1 %, de la
-#: CNRACL +8,4 %, des non-salariés +128,4 %, des régimes spéciaux +80,0 %.
-#: L'étape 13 compare la dépense du modèle réversion comprise, comme celle du
-#: COR, et fait suivre aux exploitants agricoles, à la SNCF et aux IEG les
-#: retraités qu'il leur projette, ce qu'ils perdent allant aux caisses
-#: reconduites : dépense de la FPE +19,1 %, de la CNRACL +4,8 % ; les régimes
-#: spéciaux passent sous le COR, à -32,7 %, la grille n'ayant que la SNCF et
-#: les IEG, qui se ferment plus vite que la RATP, les notaires ou la Banque de
-#: France ; les non-salariés passent aux groupes suivis. Le cliquet porte sur
-#: l'écart en valeur absolue. L'étape 14 pèse chaque génération de sa durée
-#: validée : pension relative de la FPE +1,0 %, de la CNRACL +3,2 %, de
-#: l'Agirc-Arrco +17,1 % ; dépense de la FPE +15,8 %, de la CNRACL +1,9 %, des
-#: régimes spéciaux -34,4 %. L'étape 16 lit l'ancrage du salaire moyen dans les
-#: données et paie le cas type au SMIC le SMIC de chaque année : la pension
-#: relative de la FPE passe de +0,97 à +1,01 %, au-dessus du cliquet de 1 %,
-#: qui remonte d'un point ; celle de l'Agirc-Arrco à +17,6 %. L'étape 17 de
-#: l'action 138 sert la bonification du cinquième des militaires (L. 12, i) :
-#: vingt trimestres au cas type militaire, dont la pension monte d'un cinquième.
-#: La pension relative de la FPE passe de +1,0 à +4,2 %, sa dépense de +15,8 à
-#: +19,2 %, et les deux cliquets remontent : la règle est le droit, et le cas
-#: type, vingt-cinq ans de services, en reçoit le plafond, quand le militaire
-#: qui liquide en 2023 en reçoit 16,4 trimestres (jaune, tableau 50).
-#: L'étape 1 de l'action 152 fait du cas type militaire le militaire moyen du
-#: jaune, radié à quarante-huit ans et demi après vingt-sept ans et demi de
-#: services, à 1,15 salaire moyen, quand il partait à quarante-quatre ans à
-#: 0,95 : la pension relative de la FPE passe de +4,2 à +9,3 %, sa dépense de
-#: +19,2 à +24,8 %, et les deux cliquets remontent. Plus haute d'un tiers, la
-#: pension militaire baisse aussi moins d'ici l'horizon : partie en 2028, quand
-#: le traitement indiciaire a déjà décroché de 5 %, elle perd 7 % rapportée au
-#: salaire moyen jusqu'aux départs de 2048, quand celle qui partait en 2024
-#: perdait 12 % jusqu'à ceux de 2044. L'étape 5 de l'action 159 recale les
-#: deux civils sur les départs de 2025 du jaune pensions annexé au PLF 2027 :
-#: le sédentaire entre dans l'État après six ans sous contrat pour la
-#: génération 1961, deux pour la génération 1944, douze pour la génération
-#: 2000 ; l'agent de la CNRACL part au taux plein et non plus à l'âge
-#: d'ouverture, à 0,9 salaire moyen et non plus 1,1, après six ans sous
-#: contrat. La pension relative de la FPE passe de +9,3 à +5,2 %, sa dépense de
-#: +24,8 à +19,9 % ; celle de la CNRACL de +3,2 à +0,2 %, et sa dépense de
-#: +1,5 à +10,9 % : ce cliquet-là remonte. Les têtes de la CNRACL croissaient
-#: de 4 % de moins que les retraités que le COR lui projette d'ici l'horizon,
-#: et sa pension relative de 3 % de plus ; ses têtes croissent désormais de
-#: 7 % de plus. Le cas type porte toute la caisse en catégorie active, parti
-#: à soixante-deux ans, quand le COR fait monter l'âge moyen de départ à la
-#: CNRACL de 61,5 à 64,3 ans avec ses sédentaires (Canopée, au registre,
-#: chantier 138.3) : encore un défaut qui en masquait un autre. L'étape 19
-#: de l'action 147, le scénario 1 servant les revalorisations de son droit,
-#: relève les pensions relatives à l'horizon — FPE +8,0 %, CNRACL +3,4 %,
-#: Agirc-Arrco +22,2 % — et les dépenses — FPE +23,1 %, CNRACL +13,7 %,
-#: régimes spéciaux -33,1 % — : le
-#: stock de 2025, revalorisé au point d'indice, par décret ou à une valeur de
-#: service gelée, sous les prix, pèse moins dans l'ancrage, et s'éteint.
-#: L'agent sédentaire de la CNRACL, qui porte quatre cinquièmes de la caisse
-#: et part trois ans après l'actif (action 138, étape 3), y suit enfin la
-#: montée de l'âge de départ que le COR projette : la dépense de la CNRACL
-#: passe de +13,3 à +7,5 %, sa pension relative de +3,4 à +3,5 %. Les deux
-#: actifs de l'État, qui portent un départ civil sur cinq et partent de deux à
-#: huit ans avant le sédentaire (même étape), y font de même pour la FPE : sa
-#: pension relative passe de +8,0 à +5,1 %, sa dépense de +22,3 à +19,3 %.
-#: L'étape 7 de l'action 138, le 17 octobre, fait vivre chaque cas type au
-#: rythme du vingtile de son diviseur, à nombre de décès égal : la pension
-#: relative de l'Agirc-Arrco passe de +22,2 à +21,4 %, la dépense de la FPE de
-#: +19,3 à +18,9 %, celle des régimes spéciaux de -33,6 à -32,3 %. L'étape 3,
-#: le 18 octobre, fait partir chaque cohorte de la grille l'année que le droit
-#: de sa génération lui donne, et le cliquet de l'Agirc-Arrco remonte, comme
-#: celui de la reconstitution le 5 octobre, parce qu'un défaut en masquait un
-#: autre : sa pension relative passe de +21,4 à +23,8 %, la dépense de la FPE
-#: de +18,9 à +22,4 %, celle de la CNRACL de +7,5 à +11,2 %. En 2025, d'où la
-#: mesure part, la grille faisait partir le cadre de 1961, le fonctionnaire
-#: sédentaire de l'État et l'agent sédentaire de la CNRACL de 1962, qui
-#: partent en 2026, à 168 et 169 trimestres : la pension moyenne de
-#: l'Agirc-Arrco et la dépense des deux fonctions publiques y étaient trop
-#: hautes, et leur croissance jusqu'à l'horizon trop basse. L'étape 7, le
-#: 19 octobre, donne à la Cnav ses inaptes, à leur part de ses départs et à
-#: leur mortalité : la dépense de la FPE passe de +22,4 à +22,0 %, celle de la
-#: CNRACL de +11,2 à +10,9 %. Le 20 octobre, la valeur de service de
-#: l'Agirc-Arrco relevée de 1,4 % au 1er novembre 2026, que le dépôt
-#: reconduisait gelée : sa pension relative passe de +23,1 à +24,8 %, et son
-#: cliquet remonte : la règle est le droit. L'étape 3, le 24 octobre, compte
-#: le militaire dès l'année de ses 48 ans, quand la pyramide, qui commençait à
-#: 50 ans, lui retirait ses deux premières années de pension, et fait entrer
-#: dans la grille la génération 2020, dont les militaires partent de 2066 à
-#: 2070 : la dépense de la FPE passe de +21,4 à +26,5 %, sa pension relative de
-#: +5,6 à +6,1 %, et leurs cliquets remontent, comme le 18 octobre, parce
-#: qu'un défaut en masquait un autre : l'année du calage, 2025, comptait le
-#: militaire à partir de 50 ans, l'horizon sans ses cinq cohortes les plus
-#: jeunes. La grille le pèse, jusqu'en 2070, de la part de sa caisse en 2024.
-#: Le même jour, chaque caisse se divise par les têtes de ses cas types
-#: (action 138, étape 3) : pesé de la part de sa caisse dans le stock,
-#: appliquée à chaque génération, un cas type qui part tôt comptait d'autant
-#: plus de retraités qu'il passe plus d'années en retraite. Le militaire
-#: faisait 30,3 % des retraités de l'État de la grille en 2030, 44,5 % en
-#: 2070, pour 19,5 et 32,8 % que le COR donne à sa caisse ; l'agent de
-#: conduite 1,03 % des têtes en 2025 et 0,16 % en 2070, quand le COR fait
-#: reculer sa caisse de 0,65 à 0,16 %. La dépense de la FPE passe de +26,5 à
-#: +17,6 %, sa pension relative de +6,1 à +4,9 %, la dépense de la CNRACL de
-#: +10,3 à +8,4 %, celle des régimes spéciaux de -32,5 à -4,5 %, et leurs
-#: cliquets descendent. L'action 193, le 24 décembre, ouvre la pension du
-#: fonctionnaire à sa limite d'âge (L. 24 du code des pensions) : le policier
-#: entré après trente ans, celui de la grille depuis la génération 1977, reçoit à
-#: cinquante-sept ans, sans décote et avec la bonification du cinquième, la
-#: pension que la grille différait à soixante-quatre ans. La pension relative de
-#: la FPE passe de +4,9 à +7,5 %, sa dépense de +17,5 à +20,4 %, et leurs cliquets
-#: remontent : la règle est le droit. Le 26 décembre, la même action compte aux
-#: agents des IEG recrutés avant 2009 le sixième de leurs services actifs : il
-#: relève la dépense de 2025, d'où la mesure part, plus que celle de l'horizon,
-#: où les agents recrutés depuis sont en retraite. La dépense des régimes
-#: spéciaux passe de -4,7 à -6,2 %, et son cliquet remonte, pour la même raison.
+#: Et ce qu'elle ne suit pas encore : un CLIQUET, qui ne doit que descendre,
+#: comme celui de la pension moyenne relative de l'ensemble. La pension relative
+#: de l'Agirc-Arrco, +25,2 %, est pour l'essentiel un écart de têtes, que sa
+#: dépense n'a pas (``test_l_ecart_au_cor_groupe_par_groupe``).
 DECOMPOSITION_GROUPES_CLIQUETS = {
-    ("pension_relative", "fpe"): 0.08,
-    ("pension_relative", "cnracl"): 0.04,
-    ("pension_relative", "agirc_arrco"): 0.25,
-    ("depense_part_pib", "fpe"): 0.21,
-    ("depense_part_pib", "cnracl"): 0.09,
-    ("depense_part_pib", "regimes_speciaux"): 0.07,
+    ("pension_relative", "agirc_arrco"): 0.26,
 }
 
 
@@ -1315,25 +1027,18 @@ def _ecarts_par_groupe(avenir, comptes) -> dict[tuple[str, str], float]:
     return ecarts
 
 
-def test_la_fonction_publique_suit_ses_retraites_et_son_traitement_au_cor():
-    """Les deux corrections de l'étape 9 de l'action 147, et leur jumeau.
-
-    LES RETRAITÉS. Au-delà de la dernière enquête de la DREES, la répartition
-    de 2024 était reconduite : les civils de l'État gardaient leur part des
-    retraités jusqu'en 2070, quand le COR la fait reculer d'un tiers. Les
+def test_la_fonction_publique_suit_ses_retraites_au_cor():
+    """La première correction de l'étape 9 de l'action 147. Au-delà de la
+    dernière enquête de la DREES, la répartition de 2024 était reconduite : les
+    civils de l'État gardaient leur part des retraités jusqu'en 2070, quand le
+    COR la fait reculer d'un tiers. (La seconde, le traitement indiciaire, est
+    dans ``tests/test_indice_liquidation.py``.) Les
     caisses de la fonction publique suivent désormais la croissance que le
     classeur par régime du COR donne à leurs retraités, rapportée à celle de
     tous les retraités ; les autres gardent leur effectif de bord, à ce
     qu'elles se partagent près depuis l'étape 13
     (``test_les_caisses_qui_se_ferment_rendent_leur_part_au_prive``).
-
-    LE TRAITEMENT. Le traitement indiciaire relatif valait un avant 2025 ; il
-    porte désormais le décrochage que la figure 1.14 du rapport de juin 2026
-    publie de 2019 à 2024, le premier point reconduit avant lui.
     """
-    from retraite_notionnelle.donnees.chargement import charger_yaml
-    from retraite_notionnelle.donnees.macro import DonneesMacro
-
     effectifs = EffectifsRetraites(RACINE_DONNEES)
     reconduits = EffectifsRetraites(RACINE_DONNEES, projetees=())
     chemin = RACINE_DONNEES / "reference" / "regimes" / "retraites_projetes.csv"
@@ -1353,22 +1058,6 @@ def test_la_fonction_publique_suit_ses_retraites_et_son_traitement_au_cor():
     poids, avant = poids_effectifs(effectifs, 2070), poids_effectifs(reconduits, 2070)
     assert poids["fonctionnaire_sedentaire"] < 0.7 * avant["fonctionnaire_sedentaire"]
     assert poids["fonctionnaire_actif"] > avant["fonctionnaire_actif"]
-
-    macro = DonneesMacro(RACINE_DONNEES)
-    passe = charger_yaml(RACINE_DONNEES / "reference" / "macro"
-                         / "hypotheses_projection.yaml")["traitement_indiciaire"]["passe"]
-    attendus = {int(annee): traitement / revenu for annee, traitement, revenu
-                in zip(passe["annees"], passe["traitement"], passe["revenu_moyen"])}
-    premiere = min(attendus)
-    attendus[premiere - 20] = attendus[premiere]
-    for annee, valeur in attendus.items():
-        assert macro.traitement_indiciaire_relatif(annee) == pytest.approx(valeur, rel=1e-12)
-    # Le décrochage déjà fait : 4 % depuis 2019, le revenu moyen de 2020
-    # plongeant avec l'activité partielle.
-    assert 1.03 < attendus[2019] < 1.05 < attendus[2020]
-    assert macro.traitement_indiciaire_relatif(2025) == 1.0
-    # Le portage JavaScript le refaisait, et un test l'y confrontait : il ne
-    # servait qu'au coût, figé depuis le 11 octobre 2026 (action 150).
 
 
 def test_les_arrivees_tardives_se_lisent_dans_la_pyramide():
@@ -1856,13 +1545,12 @@ def test_la_masse_se_decompose_regime_par_regime(avenir):
 def test_la_projection_suit_le_cor_groupe_par_groupe(avenir, comptes):
     """Groupe de régimes par groupe, ce que la projection suit du COR.
 
-    La Cnav garde sa pension moyenne relative, au COR comme dans le modèle ;
-    la dépense de LURA, rapportée au PIB, se suit à quelques pour cent, et
-    celle des complémentaires depuis que l'Agirc-Arrco compte ses points au
-    taux moyen des entreprises (action 147, étape 10). L'écart de la pension
-    moyenne relative de l'ensemble
+    La Cnav garde sa pension moyenne relative, au COR comme dans le modèle, et
+    les deux fonctions publiques voient reculer la leur du même pas que chez
+    lui. La dépense des six groupes, rapportée au PIB, se suit à quelques pour
+    cent, d'un même écart : l'écart de la pension moyenne relative de l'ensemble
     (``test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor``) n'est donc
-    ni dans le régime général ni dans les complémentaires du privé.
+    dans aucun groupe en particulier.
     """
     ecarts = _ecarts_par_groupe(avenir, comptes)
     for cle, tolerance in DECOMPOSITION_GROUPES_SUIVIS.items():
@@ -1878,20 +1566,11 @@ def test_l_ecart_au_cor_groupe_par_groupe(avenir, comptes):
     retraité de régime n'est pas une personne : le COR fait croître ceux de
     l'Agirc-Arrco d'un tiers de plus que ceux de la Cnav, ce que la grille,
     dont chaque carrière du privé a les deux, ne peut pas faire ; l'écart de
-    sa pension moyenne (+46 %, +24 % depuis l'étape 10, qui compte ses points
-    au taux moyen des entreprises) est donc pour l'essentiel un écart de têtes.
-    La DÉPENSE EN PART DE PIB (figure 2.6) ne dépend pas de ce compte : c'est
-    elle qui dit ce que chaque groupe pèse dans l'écart. Il était dans la
-    fonction publique d'État, où le COR fait baisser la pension relative par
-    la proratisation (des entrées plus tardives, six ans de services en moins
-    jusqu'à la génération 2000) : ses effectifs, la grille les suit depuis
-    l'étape 9 de l'action 147, le décrochage de son traitement depuis 2019, et
-    ses entrées tardives depuis l'étape 11, si bien qu'il n'en reste que sa
-    dépense, que le COR compte réversion comprise. Il est surtout dans les
-    régimes qui se ferment ou s'éteignent — non-salariés agricoles, régimes
-    spéciaux —, que la grille pèse aux effectifs de 2024.
+    sa pension moyenne est donc pour l'essentiel un écart de têtes. La DÉPENSE
+    EN PART DE PIB (figure 2.6) ne dépend pas de ce compte, et la grille s'y
+    règle chaque année (``test_la_projection_suit_le_cor_groupe_par_groupe``).
 
-    Des CLIQUETS : un écart qui passe d'un point sous le sien demande de
+    Un CLIQUET : un écart qui passe d'un point sous le sien demande de
     l'abaisser.
     """
     ecarts = _ecarts_par_groupe(avenir, comptes)
@@ -1945,18 +1624,21 @@ def test_la_derive_mesure_l_ecart_de_la_masse_du_modele_au_cor(avenir, comptes):
     # que le COR leur projette, leur dépense passant de -32,5 à -4,5 % de la
     # sienne, et les non-salariés et les complémentaires, dont des caisses sont
     # reconduites, s'en écartent un peu plus (``DECOMPOSITION_GROUPES_SUIVIS``) :
-    # le premier défaut compensait les seconds. Un écart à un de plus de six
-    # points et demi dirait qu'un défaut est revenu.
-    assert 0.99 < horizon.derive < 1.065, horizon.derive
+    # le premier défaut compensait les seconds. Puis 1,036, de 1,046 la veille,
+    # le 26 décembre (action 197) : chaque groupe pèse chaque année ce que le COR lui projette,
+    # et le traitement des fonctionnaires est mesuré depuis 2000. Un écart à un
+    # de plus de quatre points et demi dirait qu'un défaut est revenu.
+    assert 0.99 < horizon.derive < 1.045, horizon.derive
     # Les arrivées tardives et les carrières incomplètes des natifs pèsent dès
     # 2035 : la dérive passe sous un, au plus bas à 0,975 en 2054 (0,977 avant
     # l'étape 13, quand les régimes qui se ferment privaient le privé de leur
     # part, et 0,985 en 2034 avant l'étape 14). Depuis l'étape 19, elle reste
     # au-dessus de 0,99 et monte à 1,033 à l'horizon, 1,050 depuis le 18
-    # octobre 2026, 1,060 depuis le 24. Une dérive qui s'en écarterait de plus
-    # de 6,5 % dirait un défaut, non un écart d'hypothèses.
+    # octobre 2026, 1,060 depuis le 24, 1,036 depuis le 26 décembre. Une dérive
+    # qui s'écarterait d'un de plus de 4,5 % dirait un défaut, non un écart
+    # d'hypothèses.
     for ligne in avenir.projetees():
-        assert 0.97 < ligne.derive < 1.065, (ligne.annee, ligne.derive)
+        assert 0.98 < ligne.derive < 1.045, (ligne.annee, ligne.derive)
 
 
 def test_la_borne_haute_ne_touche_que_les_systemes_notionnels(cout):
@@ -1990,11 +1672,15 @@ def test_la_borne_haute_ne_touche_que_les_systemes_notionnels(cout):
     # du droit de sa génération (même étape, 18 octobre 2026), la dérive de
     # 2070 passant de 1,033 à 1,050 ; de vingt et demi depuis que l'exploitant
     # agricole a la porte des vingt ans de la carrière longue et part un an plus
-    # tôt (action 192, étape 2, 15 novembre 2026). Les deux lectures encadrent
+    # tôt (action 192, étape 2, 15 novembre 2026) ; de neuf depuis que chaque
+    # groupe de régimes pèse chaque année ce que le COR lui projette, et que le
+    # traitement des fonctionnaires est mesuré depuis 2000 (action 197, 26
+    # décembre 2026) : la dérive de 2070 passe de 1,046 à 1,036, et la fourchette
+    # se resserre de quatorze points et demi à neuf. Les deux lectures encadrent
     # encore la vérité.
     ecart = cout.dette_derive.horizon("notionnel_liberal") - cout.dette.horizon(
         "notionnel_liberal")
-    assert 0.12 < ecart < 0.22, ecart
+    assert 0.05 < ecart < 0.14, ecart
 
 
 def test_le_pib_projete_croit_moins_vite_que_l_hypothese_nominale(avenir):
@@ -3046,6 +2732,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
     notionnel n'a pas ; le facteur qui mène de l'une à l'autre passe, en 2030,
     de 0,788 à 0,786, et les ayants droit de 8,84 à 8,87 millions : 0,518 point
     versé, 0,316 net, 0,60 point en 2030.
+    REMESURÉ LE MÊME JOUR (action 197) : la pension actuelle d'un fonctionnaire
+    se liquide sur le traitement de son année, que ses primes complétaient
+    moins qu'aujourd'hui ; son compte notionnel, crédité sur toute sa paie, en
+    monte moins qu'elle. Le facteur de 2030 passe à 0,784, et les ayants droit
+    à 8,92 millions : 0,523 point versé, 0,319 net, 0,61 point en 2030.
     Le versé et le net sont proportionnels au recours, que la décision 20 du
     programme portera à un : ils se lisent ici au recours de l'étude. Les
     ayants droit n'en dépendent pas.
@@ -3056,11 +2747,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
              for annee in annees}
     reprises = {annee: avenir.annee(annee).part_pib_reprises() * 0.5 / recours
                 for annee in annees}
-    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.518, abs=0.005)
+    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.523, abs=0.005)
     assert 100 * sum(verse[annee] - reprises[annee] for annee in annees) / len(verse) == (
-        pytest.approx(0.316, abs=0.005))
-    assert 100 * verse[2030] == pytest.approx(0.60, abs=0.01)
-    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.87, abs=0.05)
+        pytest.approx(0.319, abs=0.005))
+    assert 100 * verse[2030] == pytest.approx(0.605, abs=0.01)
+    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.92, abs=0.05)
 
 
 def test_la_garantie_decroit_quand_les_pensions_montent_face_au_plancher(cout, avenir):

@@ -432,7 +432,7 @@ prend un diviseur plus élevé, donc un capital d'ouverture plus gros, et le
 cadeau va tout entier aux générations de transition. Le défaut suit l'âge légal
 de départ de la proposition, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans : moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du
 cliquet, et les deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,58<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,03<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,57<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,05<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -1995,6 +1995,16 @@ de retraite publie de 2004 à 2024. Une caisse réclamée par plusieurs cas type
 se partage également entre eux — la Cnav est celle des quatre carrières du
 privé —, et c'est la seule part de convention égalitaire qui subsiste.
 
+Ces poids se règlent ensuite, **chaque année**, sur ce que chaque groupe de
+régimes coûte cette année-là : le régime général et ceux qu'il a rejoints, les
+autres régimes de base des non-salariés, les complémentaires, l'État, la CNRACL
+et les régimes spéciaux. De 1990 à 2024, leur dépense évolue comme dans les
+comptes de la DREES ; à partir de 2025, elle est celle que le COR leur projette
+(`cout._poids_par_groupe`, action 197). Un groupe compte ainsi, dans le rapport
+des masses, pour ce qu'il coûte l'année même, au passé comme à l'horizon : la
+fonction publique de l'État, dont la part recule d'ici 2070, n'y garde pas celle
+d'aujourd'hui.
+
 **Pourquoi un rapport plutôt qu'un niveau.** Le scénario 1 est l'étalon du
 modèle, et il est une approximation du droit positif : ses erreurs de niveau
 sont documentées au §3 de `limites.md`. Dans un rapport, elles figurent au
@@ -2200,7 +2210,7 @@ d'attendre une réforme.
 
 ### Sources
 
-`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->308<!--/--> jeux de données des
+`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->309<!--/--> jeux de données des
 <!--chiffre:entrees(data/sources.yaml:institutions)-->45<!--/--> institutions, avec pour chacun l'URL, le mode
 d'accès et l'état d'intégration.
 

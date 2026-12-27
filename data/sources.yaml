@@ -3335,6 +3335,7 @@ institutions:
         statut_integration: saisi
         cible: >-
           data/reference/referents.yaml,
+          data/reference/macro/part_minimum_garanti_fonction_publique.csv,
           src/retraite_notionnelle/castypes.py,
           src/retraite_notionnelle/donnees/cotisants.py
         note: >-
@@ -3384,6 +3385,10 @@ institutions:
           les cotisants de l'État, des référents —, jusqu'à leur passage à
           l'édition 2027 dans les étapes suivantes de l'action.
 
+          Son tableau B-21 commence en 2010, quand celui de l'édition suivante
+          commence en 2016 : la part des pensions de l'État portées au minimum
+          garanti de 2013 à 2015 en est recopiée (action 197).
+
       - id: sre_jaune_pensions_2027
         titre: >-
           Rapport sur les pensions de retraite de la fonction publique, annexe
@@ -3430,7 +3435,9 @@ institutions:
           data/reference/legislation/avantages_non_contributifs.yaml,
           data/reference/legislation/contribution_employeur_public.csv,
           data/reference/macro/caracteristiques_fonction_publique.csv,
-          data/reference/macro/credits_ministeres.csv
+          data/reference/macro/credits_ministeres.csv,
+          data/reference/macro/indice_liquidation_fonction_publique.csv,
+          data/reference/macro/part_minimum_garanti_fonction_publique.csv
         note: >-
           L'ÉDITION SUIVANTE DE `sre_jaune_pensions` : le stock de pensionnés
           au 31 décembre 2025 et le flux des pensions entrées en paiement en
@@ -4656,6 +4663,32 @@ institutions:
         url: https://www.fonction-publique.gouv.fr/
         acces: fichier
         statut_integration: a_faire
+      - id: dgafp_series_longues
+        titre: >-
+          Séries longues du rapport annuel sur l'état de la fonction publique,
+          montant des pensions par versant (figures 5.3)
+        url: https://www.fonction-publique.gouv.fr/files/files/ArchivePortailFP/www.fonction-publique.gouv.fr/files/files/statistiques/series_longues/series-longues-2021/FT5.3-SL_Montant_pensions_FP.xlsx
+        acces: fichier
+        sha256: c95c87d56f77cb19f8f3bdb1c8db17377bc104c76b319bd331056ba6fa3d23dd
+        statut_integration: certifie
+        recuperation: scripts/fetch/dgafp_series_longues.py
+        cible: data/reference/macro/indice_liquidation_fonction_publique.csv
+        millesime: "édition 2021, données de 2000 à 2020"
+        note: >-
+          L'indice majoré moyen auquel l'État et la CNRACL liquident les
+          pensions de l'année, de 2000 à 2020 (figure 5.3-2), que le jaune
+          pensions ne publie que depuis 2016 (tableau B-14) : il date, année par
+          année, le décrochage du traitement des fonctionnaires sur le salaire
+          moyen (action 197). Le site de la DGAFP garde ce classeur dans
+          l'archive de son ancien portail, et répond à une session ; aucune
+          édition plus récente ne s'y trouve le 26 décembre 2026. Ses mentions
+          légales, lues ce jour, le placent sous licence ouverte Etalab 2.0.
+          Il recoupe le jaune de 2016 à 2020, à 1 % près. DEPUIS 2013, IL
+          CHANGE DE CHAMP SANS LE DIRE : l'indice de l'État ne compte plus les
+          pensions portées au minimum garanti (jaune, tableau 97, note 1). Le
+          même classeur porte la pension moyenne de tous les pensionnés depuis
+          2000 (figure 5.3-14), droits directs et dérivés ensemble, que rien ne
+          lit encore.
       - id: cisirh_noyau_rh
         titre: >-
           Noyau RH de l'État du CISIRH, nomenclatures (corps, grades, grilles

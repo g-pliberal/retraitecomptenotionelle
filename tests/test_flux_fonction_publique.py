@@ -42,12 +42,19 @@ s'écarte de celui du flux de sa caisse, qui baisse quand le sien monte : +4 %
 en 2016, +18 % en 2025. Le militaire perd six points de taux de 2016 à 2025,
 le flux réel quatre.
 
-LE STOCK, pesé comme la page le pèse : en 2025, la page sert au sédentaire, à
-l'actif et au militaire, au titre de leur régime, 1 à 3 % de moins que
-l'avantage principal du stock de leur caisse (tableau A-5) ; en 2016, 10, 13
-et 16 % de moins que le stock accessoires compris (tableau A-4). Le stock de
-la page monte plus vite que celui du jaune : il suit les prix, que le droit a
-revalorisés de 4 % de moins depuis 2016, et avec un an de retard en 2023.
+LE STOCK, pesé comme la page le pèse, face au stock accessoires compris
+(tableau A-4) : en 2016, 0,5 % de plus pour le sédentaire, 3,4 % de moins pour
+l'actif, 1,0 % de plus pour le militaire ; en 2025, 0,6, 0,2 et 6,2 % de plus.
+Depuis le 26 décembre 2026 (action 197), chaque pension en cours se liquide sur
+le traitement de son année, qui a décroché d'un cinquième du salaire moyen
+depuis 2000 ; le modèle tenait celui de 2019 pour toutes les années d'avant, et
+le stock de 2016 tombait 10, 13 et 16 % trop bas. Face à l'avantage principal
+seul (tableau A-5), que la page sert, celui de 2025 passe de 1 à 3 % trop bas à
+4,5, 6,3 et 10,9 % trop haut : il suit les prix, que le droit a revalorisés de
+4 % de moins depuis 2016, et avec un an de retard en 2023 ; et cette mesure ne
+compte pas la mortalité propre des cas types, que la page compte. L'enquête de
+la DREES, qui a le même avantage principal, trouve la page 0,5 et 0,8 % trop
+haut en 2024, militaires et civils (``tests/test_indice_liquidation.py``).
 
 Les écarts sont DÉCLARÉS : chacun tient dans sa fourchette, et une mesure qui
 en sort fait échouer la suite, qu'elle s'améliore ou qu'elle se dégrade. Qui
@@ -194,45 +201,49 @@ def test_l_entree_tardive_porte_le_recalage_des_deux_civils(mesures):
 #: où il part et en 2025 : l'âge en années, le reste rapporté au jaune.
 #: Mesuré le 14 octobre 2026, sur les cas types de l'étape 5 : la valeur du
 #: jour au milieu, à un quart d'année près pour l'âge, à un point et demi pour
-#: le reste.
+#: le reste. Remesuré le 26 décembre 2026 pour l'indice et la pension de 2016,
+#: le traitement de chaque année suivi caisse par caisse (action 197) : la
+#: CNRACL et les militaires s'écartaient de 6 points de leur série de 2016 à
+#: 2025, ils ne s'en écartent plus que de 0,4 et 2,4.
 ECARTS_ANNUELS_DECLARES = {
     ("fonctionnaire_sedentaire", "age_premiere_mise_en_paiement", 2016): (0.40, 0.90),
     ("fonctionnaire_sedentaire", "age_premiere_mise_en_paiement", 2025): (-0.65, -0.15),
     ("fonctionnaire_sedentaire", "taux_liquidation", 2016): (-0.056, -0.026),
     ("fonctionnaire_sedentaire", "taux_liquidation", 2025): (-0.066, -0.036),
-    ("fonctionnaire_sedentaire", "indice_liquidation", 2016): (0.033, 0.063),
+    ("fonctionnaire_sedentaire", "indice_liquidation", 2016): (0.038, 0.068),
     ("fonctionnaire_sedentaire", "indice_liquidation", 2025): (0.017, 0.047),
-    ("fonctionnaire_sedentaire", "pension_principale_eur", 2016): (-0.022, 0.008),
+    ("fonctionnaire_sedentaire", "pension_principale_eur", 2016): (-0.017, 0.013),
     ("fonctionnaire_sedentaire", "pension_principale_eur", 2025): (-0.048, -0.018),
     ("fonctionnaire_actif", "age_premiere_mise_en_paiement", 2016): (0.75, 1.25),
     ("fonctionnaire_actif", "age_premiere_mise_en_paiement", 2025): (0.75, 1.25),
     ("fonctionnaire_actif", "taux_liquidation", 2016): (0.028, 0.058),
     ("fonctionnaire_actif", "taux_liquidation", 2025): (0.169, 0.199),
-    ("fonctionnaire_actif", "indice_liquidation", 2016): (-0.019, 0.011),
+    ("fonctionnaire_actif", "indice_liquidation", 2016): (0.044, 0.074),
     ("fonctionnaire_actif", "indice_liquidation", 2025): (0.040, 0.070),
-    ("fonctionnaire_actif", "pension_principale_eur", 2016): (-0.101, -0.071),
+    ("fonctionnaire_actif", "pension_principale_eur", 2016): (-0.044, -0.014),
     ("fonctionnaire_actif", "pension_principale_eur", 2025): (0.031, 0.061),
     ("militaire", "taux_liquidation", 2016): (-0.074, -0.044),
     ("militaire", "taux_liquidation", 2025): (-0.110, -0.080),
-    ("militaire", "indice_liquidation", 2016): (-0.008, 0.022),
+    ("militaire", "indice_liquidation", 2016): (0.067, 0.097),
     ("militaire", "indice_liquidation", 2025): (0.043, 0.073),
-    ("militaire", "pension_principale_eur", 2016): (0.013, 0.043),
+    ("militaire", "pension_principale_eur", 2016): (0.090, 0.120),
     ("militaire", "pension_principale_eur", 2025): (0.037, 0.067),
 }
 
 #: L'écart du stock que la page sert, pesé comme elle, au stock de droit direct
 #: du jaune : en 2016 et en 2025 au tableau A-4, accessoires compris, et en
-#: 2025 au A-5, avantage principal seul — ce que la page sert.
+#: 2025 au A-5, avantage principal seul — ce que la page sert. Remesuré le 26
+#: décembre 2026, chaque pension liquidée sur le traitement de son année.
 ECARTS_DU_STOCK_DECLARES = {
-    ("fonctionnaire_sedentaire", 2016, "A-4"): (-0.114, -0.084),
-    ("fonctionnaire_sedentaire", 2025, "A-4"): (-0.061, -0.031),
-    ("fonctionnaire_sedentaire", 2025, "A-5"): (-0.024, 0.006),
-    ("fonctionnaire_actif", 2016, "A-4"): (-0.148, -0.118),
-    ("fonctionnaire_actif", 2025, "A-4"): (-0.097, -0.067),
-    ("fonctionnaire_actif", 2025, "A-5"): (-0.041, -0.011),
-    ("militaire", 2016, "A-4"): (-0.174, -0.144),
-    ("militaire", 2025, "A-4"): (-0.075, -0.045),
-    ("militaire", 2025, "A-5"): (-0.033, -0.003),
+    ("fonctionnaire_sedentaire", 2016, "A-4"): (-0.010, 0.020),
+    ("fonctionnaire_sedentaire", 2025, "A-4"): (-0.009, 0.021),
+    ("fonctionnaire_sedentaire", 2025, "A-5"): (0.030, 0.060),
+    ("fonctionnaire_actif", 2016, "A-4"): (-0.049, -0.019),
+    ("fonctionnaire_actif", 2025, "A-4"): (-0.013, 0.017),
+    ("fonctionnaire_actif", 2025, "A-5"): (0.048, 0.078),
+    ("militaire", 2016, "A-4"): (-0.005, 0.025),
+    ("militaire", 2025, "A-4"): (0.047, 0.077),
+    ("militaire", 2025, "A-5"): (0.094, 0.124),
 }
 
 

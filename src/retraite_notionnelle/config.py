@@ -688,8 +688,9 @@ class Parametres:
 
     #: Les conventions de projection du COR pour le scénario 1 : la valeur du
     #: point de l'Agirc-Arrco au salaire moyen moins 1,16 point jusqu'en 2037,
-    #: moins 0,86 ensuite, et la part croissante des primes des cas types de
-    #: fonctionnaires (``conventions_points`` et ``traitement_indiciaire`` de
+    #: moins 0,86 ensuite, et la part des primes des cas types de
+    #: fonctionnaires, mesurée chaque année de 2000 à 2025 et croissante
+    #: ensuite (``conventions_points`` et ``traitement_indiciaire`` de
     #: ``macro/hypotheses_projection.yaml``) ; et, comme ses cas types,
     #: l'Agirc-Arrco au taux moyen des entreprises, cotisation et points, et
     #: non au taux minimal de ses fiches (``regimes/taux_moyens_agirc_arrco.csv``,

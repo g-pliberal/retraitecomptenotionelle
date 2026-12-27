@@ -447,8 +447,8 @@ class DecompositionDepense:
     sous-période par sous-période. C'est le CONTRÔLE de la trajectoire que le
     modèle refait de ses cas types (``Avenir.decomposition``), et la mesure de
     son écart (action 147). Une seule grandeur entre dans un calcul : la
-    dépense par groupe, l'année où le COR publie les six, sur laquelle les
-    poids des cas types se calent (``cout._poids_par_groupe``, étape 8).
+    dépense par groupe, chaque année où le COR publie les six, sur laquelle les
+    poids des cas types se règlent (``cout._poids_par_groupe``, action 197).
     """
 
     def __init__(self, macro: Path) -> None:

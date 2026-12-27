@@ -142,6 +142,29 @@ SYSTEMES: tuple[Systeme, ...] = (
 
 CODES_SYSTEMES = tuple(systeme.code for systeme in SYSTEMES)
 
+#: Ce que chaque groupe des comptes réunit : ses systèmes, puis les régimes du
+#: modèle qu'ils servent, chacun pris au bout de ses fusions. C'est par eux que
+#: les poids de la grille du coût suivent, avant le COR, la dépense de chaque
+#: année (``cout._poids_par_groupe``, action 197). Les systèmes ont changé de
+#: périmètre, leurs groupes non : les artisans et les commerçants, base et
+#: complémentaire, sont passés en 2019 et 2020 des « autres régimes de
+#: non-salariés » au régime général. Les comptes portent d'un bloc la CNRACL et
+#: les régimes spéciaux, la base et la complémentaire des exploitants, celles
+#: des professions libérales. « repartition_autres », 0,3 % de la dépense en
+#: 2024, n'est dans aucun.
+GROUPES_DES_COMPTES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "prive": (("regime_general", "salaries_agricoles", "non_salaries_autres"),
+              ("regime_general", "msa_salaries", "cancava_avant_1973",
+               "organic_avant_1973", "rci")),
+    "complementaires": (("agirc_arrco", "ircantec"), ("agirc_arrco", "ircantec")),
+    "fonction_publique_etat": (("fonction_publique_etat",), ("fonction_publique_etat",)),
+    "regimes_speciaux": (("regimes_speciaux",),
+                         ("cnracl", "sncf", "ieg", "ratp", "crpcen", "banque_de_france")),
+    "exploitants_agricoles": (("exploitants_agricoles",), ("msa_non_salaries", "msa_rco")),
+    "professions_liberales": (("professions_liberales",),
+                              ("cnavpl", "cipav_complementaire")),
+}
+
 
 def _postes_non_contributifs(chemin) -> tuple[str, ...]:
     """Les postes présents dans le fichier, dans l'ordre alphabétique.

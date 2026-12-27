@@ -257,20 +257,40 @@ conventions_points:
 # totale, et voient leur part des primes monter d'autant : 1 - (1 - part) × le
 # traitement relatif. La note 40 fait aussi décrocher, puis converger, le
 # salaire total des fonctionnaires (« le SMPT total [...] évolue comme
-# l'inflation » en 2026 et 2027) : le modèle ne le suit pas.
+# l'inflation » en 2026 et 2027) : le modèle ne le suit pas. Avant
+# `annee_base`, leurs primes suivent le salaire moyen, et leur rémunération est
+# la somme des deux.
 #
-# `passe` est le décrochage déjà fait (action 147, étape 9). Source : classeur
-# des données de la partie 1 du rapport de juin 2026 (« Données_RA2026_P1 »,
-# feuille « Fig 1.14 », Direction du budget pour le COR) : le traitement
-# indiciaire moyen des fonctionnaires des trois versants (« TI
-# fonctionnaires ») et le revenu moyen d'activité de l'ensemble de l'économie
-# (« RMPT »), en réel, base 100 en 2025, de 2019 à 2024. Leur rapport est le
-# traitement relatif de l'année : 1,041 en 2019, 1,092 en 2020, où le revenu
-# moyen plonge avec l'activité partielle et le salaire moyen du modèle avec
-# lui. La part des primes de l'État y monte de 23,1 % à 27,9 % (figure 1.15).
-# Avant 2019, que la figure ne couvre pas, le premier rapport est reconduit :
-# le point d'indice a perdu le tiers de sa valeur sur le salaire moyen depuis
-# 2000, et le décrochage d'avant est sous-estimé d'autant.
+# Avant `annee_base`, le décrochage déjà fait se MESURE, caisse par caisse et
+# année par année depuis 2000 (action 197) : l'indice moyen des pensions que
+# la caisse met en paiement dans l'année
+# (indice_liquidation_fonction_publique.csv), fois la valeur moyenne du point
+# (legislation/point_indice_fonction_publique.csv), rapportés au salaire
+# moyen. Depuis 2000, le point a perdu 36 % de sa valeur sur le salaire moyen ;
+# l'indice ayant monté, le traitement n'en a perdu que 20 % chez les civils de
+# l'État et à la CNRACL, 26 % chez les militaires. Jusqu'au 26 décembre 2026,
+# le passé était une figure du COR, de 2019 à 2024 seulement, qui réunit les
+# trois versants (rapport de juin 2026, figure 1.14 ; action 147, étape 9) ;
+# elle sert de contrôle (tests/test_indice_liquidation.py).
+#
+# Avant 2000, la première année mesurée est reconduite. Le jaune annexé au PLF
+# 2027 donne bien l'indice de 1992 (page 156 : 498 chez les civils, 467 chez
+# les militaires, 352 à la CNRACL), sans dire s'il compte les pensions au
+# minimum garanti. Essayé, il éloigne le modèle du réel : la
+# pension moyenne des civils de l'État que la DREES relève recule de 1,9 % de
+# 2010 à 2024, prix déduits ; celle du modèle recule d'autant quand 2000 est
+# reconduit, et croît de 1,0 % quand 1992 y est.
+#
+# `minimum_garanti` remet l'indice de l'État au même champ toutes les années.
+# Depuis `laisse_depuis`, l'indice publié laisse les pensions que le minimum
+# garanti relève (jaune pensions annexé au PLF 2027, tableau 97, note 1, et
+# tableau B-14, note 5), quand celui d'avant les comptait. Leur part se publie
+# chaque année (part_minimum_garanti_fonction_publique.csv) ; leur indice, en
+# 2025 seulement (`indices`, tableau 83 du même jaune) : le modèle tient
+# constant son rapport à celui des autres. La preuve : de 2010 à 2012, l'indice
+# des civils se publie des deux façons, et ce rapport mène de l'une à l'autre
+# à 0,2 % près (612 et 636 en 2010, 599 et 621 en 2011, 633 et 654 en 2012).
+# La CNRACL compte toutes ses pensions, toutes les années.
 # L'entrée tardive dans la fonction publique (action 147, étape 11 ; action
 # 159, étape 5). Trois sources. L'annexe méthodologique en ligne du rapport du
 # COR de juin 2026 (§ 2.1, cas types de fonctionnaires de l'État), d'après
@@ -333,7 +353,8 @@ traitement_indiciaire:
   nominal: {depuis: 2026, jusqu_a: 2027, taux: 0.001}
   reel: {depuis: 2028, jusqu_a: 2032, taux: 0.001}
   raccord: {depuis: 2033, jusqu_a: 2037}
-  passe:
-    annees: [2019, 2020, 2021, 2022, 2023, 2024]
-    traitement: [104.9859, 105.8025, 104.1480, 101.1954, 101.1904, 99.6608]
-    revenu_moyen: [100.8719, 96.9277, 100.1965, 100.2078, 99.2465, 99.6146]
+  minimum_garanti:
+    laisse_depuis: 2013
+    indices:
+      fonction_publique_etat_civile: {au_minimum: 422, les_autres: 726}
+      fonction_publique_etat_militaire: {au_minimum: 391, les_autres: 600}

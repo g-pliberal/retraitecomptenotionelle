@@ -4894,7 +4894,10 @@ def test_la_page_cout_dit_que_chaque_caisse_se_divise_par_les_tetes_de_ses_cas_t
     têtes que la pyramide donne à ses cas types, le poids valant pour chaque
     génération (``castypes.poids_effectifs``, action 138, étape 3). La phrase
     qui présente la table disait encore qu'un cas type pèse les retraités de
-    sa caisse ; le modèle refuse désormais de les peser sans ces têtes."""
+    sa caisse ; le modèle refuse désormais de les peser sans ces têtes. Depuis
+    le 26 décembre 2026, elle dit aussi que chaque année a son réglage, les
+    comptes de la DREES jusqu'à leur dernière année, le COR ensuite, et non
+    plus la seule année 2025 (``cout._poids_par_groupe``, action 197)."""
     from retraite_notionnelle.castypes import GRILLE_DU_COUT
     from retraite_notionnelle.cout import _ponderation
 
@@ -4906,7 +4909,9 @@ def test_la_page_cout_dit_que_chaque_caisse_se_divise_par_les_tetes_de_ses_cas_t
     texte = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", section.group(0))))
     assert ("il pèse sa part des départs : les retraités de sa caisse, publiés par la "
             "DREES, divisés par les têtes que la pyramide donne aux cas types de la "
-            "caisse, puis calés") in texte
+            "caisse, puis réglés chaque année pour que chaque groupe de régimes pèse "
+            "ce qu'il coûte cette année-là, selon les comptes de la DREES jusqu'en 2024, "
+            "selon le COR ensuite.") in texte
     assert "pèse les retraités de sa caisse" not in texte
 
 

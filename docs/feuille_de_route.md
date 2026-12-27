@@ -8556,16 +8556,18 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 197. Le coût réglé sur chaque année, et non sur une seule — `en cours`
 
-**Reprise, au 26 décembre 2026.** Le calcul du coût donne à chaque groupe de
-régimes le poids que lui donne le COR en 2025, puis garde ce réglage de 1990 à
-2070. Un essai l'a refait chaque année : le passé se retrouve mieux, l'écart de
-la pire année tombant de 9,7 à 5,4 % ; les prévisions de la proposition ne
-bougent presque pas. Rien n'est encore dans le modèle. Reste à l'écrire dans
-`_poids_par_groupe` (`cout.py`), le test d'abord, dès que seront finies les deux
-corrections qui déplacent les mêmes résultats : le service national des
-fonctionnaires et la surcote de cinq régimes spéciaux. Lire
-`197/2026-12-26-l-essai-annee-par-annee.md`, qui donne la méthode, les mesures et
-les séries à employer.
+**Reprise, au 26 décembre 2026.** Le calcul du coût ne s'appuie plus sur la seule
+année 2025. Chaque année, de 1990 à 2070, chaque groupe de régimes y pèse ce
+qu'il coûte cette année-là, et la pension d'un fonctionnaire y suit le
+traitement de l'année de son départ, relevé depuis 2000. La pension moyenne du
+modèle suit depuis lors celle que relève la DREES, à deux pour cent près chaque
+année de 2004 à 2024. Reste à reprendre, un par un, les chiffres qui ne tiennent
+encore qu'à une année, ou dont l'évolution est fausse. Commencer par la pension
+des agents hospitaliers et territoriaux, que le modèle sert un cinquième trop
+bas toutes les années, puis par la retraite complémentaire des indépendants, qui
+monte de moitié dans le modèle quand elle baisse en vrai. Lire
+`197/2026-12-26-chaque-annee-dans-le-modele.md`, qui donne la méthode, les
+mesures et la liste de ce qui reste.
 
 **D'où elle vient.** Le 26 décembre 2026, le propriétaire : « j'ai l'impression
 qu'on s'accroche un peu trop aux données d'une année précise alors qu'il
@@ -8577,6 +8579,7 @@ prévisions futures. »
 
 1. la pension moyenne de chaque régime, avec toutes ses années, aux données et
    sur les fiches (action 193, faite le 26 décembre) ;
-2. le poids de chaque groupe de régimes réglé sur chaque année, de 2010 à 2070,
-   et les garde-fous du passé resserrés ;
+2. le poids de chaque groupe de régimes réglé sur chaque année, de 1990 à 2070,
+   le traitement des fonctionnaires relevé chaque année depuis 2000, et les
+   garde-fous du passé resserrés (faite le 26 décembre) ;
 3. les autres chiffres qui ne tiennent qu'à une année, un par un.

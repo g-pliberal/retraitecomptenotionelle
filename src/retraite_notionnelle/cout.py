@@ -132,9 +132,10 @@ la seule chose qu'on emprunte à une série pour l'appliquer à l'autre.
 
 from __future__ import annotations
 
+import functools
 import math
 from dataclasses import dataclass, field, replace
-from typing import TYPE_CHECKING, Callable, Iterable, Sequence
+from typing import TYPE_CHECKING, Callable, Iterable, Mapping, Sequence
 
 from . import pont
 from .config import ModeIndexation
@@ -149,7 +150,7 @@ from .castypes import (
 )
 from .donnees.assiette import AssietteActivite
 from .donnees.chargement import Fiabilite, SerieAnnuelle, dans_un_instantane
-from .donnees.depenses import DepensesRetraite
+from .donnees.depenses import GROUPES_DES_COMPTES, DepensesRetraite
 from .donnees.distribution import (
     DistributionPensions,
     part_femmes as part_femmes_distribution,
@@ -3639,30 +3640,13 @@ def _garantie_distribution(simulateur: SimulateurDeDonnees, pensionnes: list[Pen
     )
 
 
-def _masses_regimes(pensionnes: list[Pensionne], population: Population, annee: int,
-                    poids_cas: dict[str, float], revalorisation: RevalorisationServie,
-                    poids_alignement: dict[str, float] | None = None,
-                    alignees: dict[tuple[str, int, int], float] | None = None,
-                    ) -> tuple[dict[str, float], dict[str, float]]:
-    """La masse du scénario 1 et ses têtes, régime par régime, une année.
-
-    Le régime est pris au bout de ses fusions, comme le COR le compte ; la
-    masse de chacun est sa part de la pension (:attr:`Pensionne.parts_regimes`),
-    revalorisée comme la masse la revalorise (:func:`coefficient_servi`) : leur
-    somme est la masse ``actuel`` de :func:`_masses`. Une tête compte dans
-    chacun des régimes qui la servent.
-
-    ``poids_alignement`` pèse la grille entière quand ``poids_cas`` n'en garde
-    qu'un cas type, comme le calage des groupes : ses survivants sont alors
-    ceux que la grille lui laisse (:func:`_survies_alignees`). ``alignees``,
-    ces survivants déjà alignés, en dispense : le calage les aligne une fois
-    pour tous ses cas types.
-    """
-    masses: dict[str, float] = {}
-    tetes: dict[str, float] = {}
-    if alignees is None:
-        alignees = _survies_alignees(
-            pensionnes, poids_cas if poids_alignement is None else poids_alignement, annee)
+def _servies_par_regime(pensionnes: list[Pensionne], population: Population, annee: int,
+                        poids_cas: dict[str, float], revalorisation: RevalorisationServie,
+                        alignees: dict[tuple[str, int, int], float],
+                        ) -> Iterable[tuple[str, str, float, float]]:
+    """Chaque cohorte servie une année, régime par régime : son cas type, le
+    régime au bout de ses fusions, ses têtes et sa masse du scénario 1, aux
+    survivants que ``alignees`` lui laisse (:func:`_survies_alignees`)."""
     for pensionne in pensionnes:
         part = poids_cas.get(pensionne.code, 0.0)
         if part <= 0.0 or not pensionne.parts_regimes:
@@ -3686,11 +3670,37 @@ def _masses_regimes(pensionnes: list[Pensionne], population: Population, annee: 
             # dans :func:`_masses`.
             pese = effectif * pensionne.completude(decalage)
             for tete, parts in regroupees.items():
-                tetes[tete] = tetes.get(tete, 0.0) + effectif * partie
-                masses[tete] = masses.get(tete, 0.0) + pese * part_servie * pensionne.pensions["actuel"] * somme_ordonnee(
-                    part_regime * coefficient_servi(
-                        {regime: 1.0}, revalorisation, liquidation, annee)
-                    for regime, part_regime in parts)
+                yield (pensionne.code, tete, effectif * partie,
+                       pese * part_servie * pensionne.pensions["actuel"] * somme_ordonnee(
+                           part_regime * coefficient_servi(
+                               {regime: 1.0}, revalorisation, liquidation, annee)
+                           for regime, part_regime in parts))
+
+
+def _masses_regimes(pensionnes: list[Pensionne], population: Population, annee: int,
+                    poids_cas: dict[str, float], revalorisation: RevalorisationServie,
+                    poids_alignement: dict[str, float] | None = None,
+                    ) -> tuple[dict[str, float], dict[str, float]]:
+    """La masse du scénario 1 et ses têtes, régime par régime, une année.
+
+    Le régime est pris au bout de ses fusions, comme le COR le compte ; la
+    masse de chacun est sa part de la pension (:attr:`Pensionne.parts_regimes`),
+    revalorisée comme la masse la revalorise (:func:`coefficient_servi`) : leur
+    somme est la masse ``actuel`` de :func:`_masses`. Une tête compte dans
+    chacun des régimes qui la servent.
+
+    ``poids_alignement`` pèse la grille entière quand ``poids_cas`` n'en garde
+    que quelques cas types : leurs survivants sont alors ceux que la grille leur
+    laisse (:func:`_survies_alignees`).
+    """
+    masses: dict[str, float] = {}
+    tetes: dict[str, float] = {}
+    alignees = _survies_alignees(
+        pensionnes, poids_cas if poids_alignement is None else poids_alignement, annee)
+    for _, regime, effectif, masse in _servies_par_regime(
+            pensionnes, population, annee, poids_cas, revalorisation, alignees):
+        tetes[regime] = tetes.get(regime, 0.0) + effectif
+        masses[regime] = masses.get(regime, 0.0) + masse
     return masses, tetes
 
 
@@ -3982,113 +3992,168 @@ def _ponderation(simulateur: SimulateurDeDonnees, mode: str,
     return poids
 
 
-#: Combien de passes le calage des groupes fait (:func:`_poids_par_groupe`).
-#: Quatre groupes sur six n'ont que leurs propres cas types, et sont calés dès
-#: la première ; LURA et les complémentaires se partagent ceux du privé, et
-#: c'est leur partage qui demande des passes : à cent, le calage ne bouge plus
-#: au millionième.
-PASSES_CALAGE = 100
-#: D'où chercher l'année du calage : le COR publie ses groupes depuis 2025.
+#: L'écart à sa cible sous lequel un groupe est calé, et le nombre de passes
+#: au bout duquel on renonce (:func:`_caler`). Un groupe qui n'a que ses propres
+#: cas types l'est dès la première ; LURA et les complémentaires se partagent
+#: ceux du privé, et c'est leur partage qui en demande cent à deux cents.
+TOLERANCE_CALAGE = 1e-9
+PASSES_CALAGE = 1000
+#: D'où chercher les années du COR : il publie ses groupes depuis 2025.
 PREMIERE_ANNEE_CALAGE = 2000
 
 
-def _annee_calage(decomposition: DecompositionDepense) -> int | None:
-    """La première année où le COR publie la dépense de ses six groupes."""
-    for annee in range(PREMIERE_ANNEE_CALAGE, HORIZON + 1):
-        if all(decomposition.valeur("depense_part_pib", groupe, annee) is not None
-               for groupe in GROUPES_DU_MODELE):
-            return annee
-    return None
+def _annees_du_cor(decomposition: DecompositionDepense) -> tuple[int, int] | None:
+    """La première et la dernière année où le COR publie la dépense de ses six
+    groupes ; ``None`` sans année où il les publie tous."""
+    publiees = [annee for annee in range(PREMIERE_ANNEE_CALAGE, HORIZON + 1)
+                if all(decomposition.valeur("depense_part_pib", groupe, annee) is not None
+                       for groupe in GROUPES_DU_MODELE)]
+    return (publiees[0], publiees[-1]) if publiees else None
+
+
+def _caler(masses: dict[str, dict[str, float]], cibles: dict[str, float],
+           depart: dict[str, float]) -> dict[str, float]:
+    """Le coefficient de chaque cas type, tel que les masses se répartissent
+    entre les groupes comme ``cibles``.
+
+    ``masses`` donne ce que chaque cas type sert à chaque groupe ; ``depart``,
+    les coefficients d'où partir, un sans rien. Chaque passe multiplie celui
+    d'un cas type par la moyenne des corrections de ses groupes, pondérée par
+    ce qu'il y touche : elle ne sépare pas ce que les groupes réunissent, qui
+    garde donc le partage du départ. Un groupe que la grille ne sert pas, comme
+    dans une grille réduite, reste de côté : sa dépense ne se répartit pas sur
+    les autres.
+    """
+    servis = [groupe for groupe in cibles
+              if cibles[groupe] > 0.0
+              and any(groupes[groupe] > 0.0 for groupes in masses.values())]
+    coefficients = {code: depart.get(code, 1.0) for code in masses}
+    totaux = {code: somme_ordonnee(groupes[groupe] for groupe in servis)
+              for code, groupes in masses.items()}
+    total_cible = somme_ordonnee(cibles[groupe] for groupe in servis)
+    for _ in range(PASSES_CALAGE):
+        par_groupe = {groupe: somme_ordonnee(coefficients[code] * groupes[groupe]
+                                             for code, groupes in masses.items())
+                      for groupe in servis}
+        total = somme_ordonnee(par_groupe.values())
+        corrections = {groupe: (cibles[groupe] / total_cible) / (par_groupe[groupe] / total)
+                       for groupe in servis}
+        if all(abs(correction - 1.0) < TOLERANCE_CALAGE
+               for correction in corrections.values()):
+            break
+        for code, groupes in masses.items():
+            if totaux[code] > 0.0:
+                coefficients[code] *= somme_ordonnee(
+                    groupes[groupe] * corrections[groupe] for groupe in servis) / totaux[code]
+    return coefficients
 
 
 def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
                       pensionnes: list[Pensionne], population: Population,
                       revalorisation: RevalorisationServie,
-                      decomposition: DecompositionDepense
+                      decomposition: DecompositionDepense,
+                      depenses: DepensesRetraite,
                       ) -> Callable[[int], dict[str, float]]:
-    """Les poids des cas types, recalés sur la dépense de chaque groupe de
-    régimes du COR (action 147, étape 8).
+    """Les poids des cas types, réglés chaque année sur ce que chaque groupe de
+    régimes coûte cette année-là (action 147, étape 8 ; action 197).
 
     POURQUOI. Un seul ancrage convertissait la masse du modèle en euros, et
     gardait donc la STRUCTURE de la grille : en 2025, LURA y faisait 49,5 % de
     la masse, quand le COR lui en donne 42,5 ; la fonction publique d'État
     10,0 contre 15,3 ; les régimes spéciaux 2,2 contre 4,5. Les groupes ne
-    croissant pas au même rythme, la structure fausse fait la pente : elle
-    portait le tiers de l'écart de comptabilité à la dépense du COR.
+    croissant pas au même rythme, la structure fausse fait la pente. Réglés sur
+    la seule année 2025 jusqu'au 26 décembre 2026, les poids gardaient cette
+    année-là pour toutes les autres : en 2070, l'État dépassait encore d'un
+    cinquième ce que le COR lui projette.
 
-    COMMENT. Le COR part de la dépense de chaque régime ; on fait de même, mais
-    sur les POIDS des cas types plutôt que sur la seule masse du système
-    actuel. Chaque système en hérite, et les rapports de masses comparent
-    toujours les mêmes carrières — un coefficient sur la masse du scénario 1
-    seul les aurait fait comparer deux populations. Chaque cas type reçoit un
-    coefficient, le même chaque année, tel que la masse de droits directs du
-    scénario 1, l'année du calage, se répartisse entre les six groupes comme la
-    dépense que le COR leur donne (``depense_part_pib``). Un cas type du privé
-    sert à la fois LURA et une complémentaire : le coefficient est trouvé par
-    passes successives, chacune multipliant celui d'un cas type par la moyenne
-    des corrections de ses groupes, pondérée par ce qu'il y touche.
+    COMMENT. On règle les POIDS des cas types plutôt que la seule masse du
+    système actuel : chaque système en hérite, et les rapports de masses
+    comparent toujours les mêmes carrières. Le rapport de la page est ainsi
+    celui de chaque groupe, pesé de ce que ce groupe coûte l'année même. Chaque
+    cas type reçoit un coefficient par année (:func:`_caler`), tel que la masse
+    de droits directs du scénario 1 se répartisse comme la dépense :
+
+    * à partir de la première année où le COR publie ses six groupes, entre
+      eux, comme il la projette (``depense_part_pib``) ;
+    * avant elle, entre les groupes des comptes de la DREES
+      (:data:`~.donnees.depenses.GROUPES_DES_COMPTES`), comme leurs prestations
+      ont évolué jusqu'à la dernière année des comptes. Le niveau reste celui
+      du COR, les deux sources ne rangeant pas les mêmes caisses ensemble ; on
+      part de ses coefficients, si bien que ce que les comptes réunissent — la
+      CNRACL et les régimes spéciaux — garde le partage qu'il leur donne.
+
+    Hors des deux publications, avant 1990 et après l'horizon du COR, les
+    coefficients de l'année la plus proche, sur les poids de l'année.
 
     CE QUI EST CONVENU. La cible est la dépense de chaque groupe, réversion
     comprise : le rapport de juin 2026 ne publie pas les droits directs par
-    groupe, et le classeur par régime de 2024 n'est pas gardé. Les poids de
-    chaque année sont ramenés à la somme qu'ils avaient : le calage déplace les
-    carrières, il ne crée pas de retraités. Sans année où le COR publie les six
-    groupes, les poids sont rendus tels quels.
+    groupe. Les parts de la dernière année des comptes sont celles que le COR
+    donne à la première des siennes. Les poids de chaque année sont ramenés à
+    la somme qu'ils avaient : le calage déplace les carrières, il ne crée pas
+    de retraités. Sans année où le COR publie les six groupes, les poids sont
+    rendus tels quels.
     """
-    annee = _annee_calage(decomposition)
-    if annee is None:
+    bornes = _annees_du_cor(decomposition)
+    if bornes is None:
         return poids
-    masses: dict[str, dict[str, float]] = {}
-    bruts = poids(annee)
-    # Chaque cas type pesé seul, ses survivants alignés sur toute la grille :
-    # l'alignement est le même pour tous, et se fait une fois.
-    alignees = _survies_alignees(pensionnes, bruts, annee)
-    for code, part in bruts.items():
-        if part <= 0.0:
-            continue
-        regimes, _ = _masses_regimes(pensionnes, population, annee, {code: part},
-                                     revalorisation, alignees=alignees)
-        groupes = {groupe: somme_ordonnee(regimes.get(regime, 0.0) for regime in membres)
-                   for groupe, membres in GROUPES_DU_MODELE.items()}
-        if somme_ordonnee(groupes.values()) > 0.0:
-            masses[code] = groupes
-    # Les groupes que la grille sert : une grille réduite n'en a pas six, et
-    # la dépense des autres ne se répartit pas sur les siens.
-    servis = [groupe for groupe in GROUPES_DU_MODELE
-              if any(groupes[groupe] > 0.0 for groupes in masses.values())]
-    if not servis:
-        return poids
-    cibles = {groupe: decomposition.valeur("depense_part_pib", groupe, annee)
-              for groupe in servis}
-    total_cible = somme_ordonnee(cibles.values())
-    coefficients = {code: 1.0 for code in masses}
-    for _ in range(PASSES_CALAGE):
-        par_groupe = {groupe: somme_ordonnee(coefficients[code] * masses[code][groupe]
-                                  for code in masses)
-                      for groupe in servis}
-        total = somme_ordonnee(par_groupe.values())
-        corrections = {groupe: (cibles[groupe] / total_cible) / (par_groupe[groupe] / total)
-                       for groupe in servis}
-        for code, groupes in masses.items():
-            coefficients[code] *= (
-                somme_ordonnee(groupes[groupe] * corrections[groupe] for groupe in servis)
-                / somme_ordonnee(groupes[groupe] for groupe in servis)
-            )
-    memoire: dict[int, dict[str, float]] = {}
+    premiere_cor, derniere_cor = bornes
+    derniers_comptes = min(depenses.derniere_annee, premiere_cor)
+    des_comptes = {groupe: regimes for groupe, (_, regimes) in GROUPES_DES_COMPTES.items()}
 
+    def masses(annee: int, groupes: Mapping[str, tuple[str, ...]],
+               ) -> dict[str, dict[str, float]]:
+        """Ce que chaque cas type sert à chaque groupe, à ses poids d'effectifs."""
+        bruts = poids(annee)
+        servies: dict[str, dict[str, float]] = {}
+        for code, regime, _, masse in _servies_par_regime(
+                pensionnes, population, annee, bruts, revalorisation,
+                _survies_alignees(pensionnes, bruts, annee)):
+            par_regime = servies.setdefault(code, {})
+            par_regime[regime] = par_regime.get(regime, 0.0) + masse
+        return {code: {groupe: somme_ordonnee(par_regime.get(regime, 0.0)
+                                              for regime in membres)
+                       for groupe, membres in groupes.items()}
+                for code, par_regime in servies.items()}
+
+    def comptes(groupe: str, annee: int) -> float:
+        """Les prestations d'un groupe des comptes, une année."""
+        return somme_ordonnee(depenses.depense_systeme(code, annee)
+                              for code in GROUPES_DES_COMPTES[groupe][0])
+
+    @functools.cache
+    def a_la_jointure() -> dict[str, float]:
+        """Ce que chaque groupe des comptes pèse la première année du COR, sous
+        ses coefficients ; sans ceux que la grille ne sert pas."""
+        regles = coefficients(premiere_cor)
+        servies = masses(premiere_cor, des_comptes)
+        niveaux = {groupe: somme_ordonnee(regles[code] * groupes[groupe]
+                                          for code, groupes in servies.items())
+                   for groupe in des_comptes}
+        return {groupe: niveau for groupe, niveau in niveaux.items() if niveau > 0.0}
+
+    @functools.cache
+    def coefficients(annee: int) -> dict[str, float]:
+        """Le coefficient de chaque cas type, une année des deux publications."""
+        if annee >= premiere_cor:
+            return _caler(masses(annee, GROUPES_DU_MODELE),
+                          {groupe: decomposition.valeur("depense_part_pib", groupe, annee)
+                           for groupe in GROUPES_DU_MODELE}, {})
+        return _caler(masses(annee, des_comptes),
+                      {groupe: niveau * comptes(groupe, annee) / comptes(groupe, derniers_comptes)
+                       for groupe, niveau in a_la_jointure().items()},
+                      coefficients(premiere_cor))
+
+    @functools.cache
     def cales(millesime: int) -> dict[str, float]:
-        if millesime not in memoire:
-            bruts = poids(millesime)
-            recales = {code: part * coefficients.get(code, 1.0)
-                       for code, part in bruts.items()}
-            somme = somme_ordonnee(recales.values())
-            echelle = somme_ordonnee(bruts.values()) / somme if somme > 0.0 else 1.0
-            memoire[millesime] = {code: part * echelle for code, part in recales.items()}
-        return memoire[millesime]
+        bruts = poids(millesime)
+        regles = coefficients(min(max(millesime, depenses.premiere_annee_ventilee),
+                                  derniere_cor))
+        recales = {code: part * regles.get(code, 1.0) for code, part in bruts.items()}
+        somme = somme_ordonnee(recales.values())
+        echelle = somme_ordonnee(bruts.values()) / somme if somme > 0.0 else 1.0
+        return {code: part * echelle for code, part in recales.items()}
 
     return cales
-
-
 
 
 def _rapports(masses: dict[str, float], garantie: GarantieProjetee,
@@ -5105,7 +5170,8 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
     if ponderation == "effectifs":
         poids = _poids_par_groupe(
             poids, pensionnes, population, revalorisation,
-            DecompositionDepense(simulateur.parametres.racine_donnees / "reference" / "macro"))
+            DecompositionDepense(simulateur.parametres.racine_donnees / "reference" / "macro"),
+            depenses)
 
     derniere_publiee = depenses.derniere_annee
     masses_ancrage, _, _ = _masses(pensionnes, population, derniere_publiee,
@@ -5512,7 +5578,8 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
         poids = _poids_par_groupe(
             poids, pensionnes, population, revalorisation,
             comptes.decomposition if comptes is not None else DecompositionDepense(
-                simulateur.parametres.racine_donnees / "reference" / "macro"))
+                simulateur.parametres.racine_donnees / "reference" / "macro"),
+            depenses)
 
     # La garantie vieillesse ne se lit pas sur la grille mais sur la
     # distribution des pensions ; la grille dit seulement de combien cette

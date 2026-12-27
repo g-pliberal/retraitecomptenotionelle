@@ -26,8 +26,8 @@ que l'on a retouchée, que la fabrique bâtit depuis elles. Le portage la date e
 (:func:`carrieres_de_la_grille`, :func:`ages_de_depart`) : le Python, qui
 garde la définition des cas types et les conventions de projection du COR,
 ne lui passe que ce que chacun décrit — sa règle de départ, les options de sa
-carrière, les deux métiers de l'entrée tardive d'un fonctionnaire — et la part
-des primes que le décrochage du traitement porte
+carrière, les deux métiers de l'entrée tardive d'un fonctionnaire — et le
+traitement de chaque statut à primes, rapporté au salaire moyen
 (``castypes.primes_projetees_en_donnees``). Puis le portage la simule
 (:func:`grille_du_cout`), chaque carrière passée en données
 (:func:`carriere_en_donnees`) : celle qu'il a bâtie, ou, pour la grille
@@ -126,6 +126,10 @@ from .donnees.chargement import Fiabilite
 
 #: Le programme que node fait tourner.
 PROGRAMME = Path(__file__).with_name("pont.mjs")
+
+#: Le traitement indiciaire de chaque statut à primes, rapporté au salaire
+#: moyen, année par année (``castypes.primes_projetees_en_donnees``).
+TraitementsRelatifs = dict[str, dict[int, float]]
 
 
 class PontIndisponible(RuntimeError):
@@ -728,15 +732,15 @@ def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None 
     return resultats, reponse["echecs"]
 
 
-def ages_de_depart(cas: list[dict], parametres, primes: dict[int, float] | None = None,
+def ages_de_depart(cas: list[dict], parametres, primes: TraitementsRelatifs | None = None,
                    variante: str = "droit", paquet: bytes | None = None,
                    ) -> tuple[dict[str, float], frozenset[str], dict[str, str]]:
     """L'âge de départ de chaque cas type, ``{"cle", "regle", "options"}`` —
     ce que sa règle lit, et les options de sa carrière d'un seul statut, sans
     l'âge (``CasType.pour_le_portage``) —, que le pilote du portage fixe
-    (``ageDeDepart`` de ``moteur/js/pilote.js``) sous ``parametres``, la part
-    des primes projetée comme le COR la projette quand ``primes`` porte le
-    traitement relatif de chaque année (``castypes.primes_projetees_en_donnees``) :
+    (``ageDeDepart`` de ``moteur/js/pilote.js``) sous ``parametres``, sa paie
+    et ses primes projetées quand ``primes`` porte le traitement relatif de
+    chaque statut, chaque année (``castypes.primes_projetees_en_donnees``) :
     sous sa clé, l'âge, en flottant. Un cas type de la grille élargie y ajoute
     son parcours et l'attente de son départ (``CasTypeLarge.pour_le_portage``,
     étape 7) : les clés des âges que l'attente fixe suivent. Puis, sous leur
@@ -749,7 +753,7 @@ def ages_de_depart(cas: list[dict], parametres, primes: dict[int, float] | None 
             frozenset(reponse["attendus"]), reponse["echecs"])
 
 
-def carrieres_de_la_grille(cas: list[dict], parametres, primes: dict[int, float] | None = None,
+def carrieres_de_la_grille(cas: list[dict], parametres, primes: TraitementsRelatifs | None = None,
                            variante: str = "droit", paquet: bytes | None = None,
                            ) -> tuple[dict[str, dict], dict[str, str]]:
     """Chaque case de la grille du coût, ``{"cle", "regle", "options",
@@ -781,7 +785,7 @@ def carrieres_de_la_grille(cas: list[dict], parametres, primes: dict[int, float]
     return resultats, reponse["echecs"]
 
 
-def departs_des_cas(cas: list[dict], parametres, primes: dict[int, float] | None = None,
+def departs_des_cas(cas: list[dict], parametres, primes: TraitementsRelatifs | None = None,
                     paquet: bytes | None = None) -> tuple[dict[str, dict], dict[str, str]]:
     """Le départ de chaque cas type, ``{"cle", "regle", "options", "parcours",
     "entree", "attente", "lire"}`` (``CasType.pour_le_portage``), au scénario 1,
@@ -852,7 +856,7 @@ def _minimum_des_donnees(lu: dict) -> dict:
     }
 
 
-def debuts_de_la_surcote(cas: list[dict], parametres, primes: dict[int, float] | None = None,
+def debuts_de_la_surcote(cas: list[dict], parametres, primes: TraitementsRelatifs | None = None,
                          paquet: bytes | None = None,
                          ) -> tuple[dict[str, float | None], dict[str, str]]:
     """Le premier âge d'où le modèle sert une surcote à la pension de

@@ -1,0 +1,42 @@
+# La part des nouvelles pensions de l'État portées au minimum garanti, chaque année
+# source_id: sre_jaune_pensions_2027, sre_jaune_pensions
+# unite: fraction (0.056 = 5,6 %)
+# fiabilite:
+#   certifiee (2016-2025) : jaune pensions annexé au PLF 2027, tableau
+#             B-21, recontrôlé par scripts/verifier_donnees.py ;
+#   haute (2013-2015) : le même tableau, à l'édition annexée au PLF 2026
+#             (page 261), recopié ; la suivante commence en 2016.
+#
+# Les pensions de droit direct entrées en paiement dans l'année. L'indice
+# que l'État publie (indice_liquidation_fonction_publique.csv) les laisse
+# de côté depuis 2013 : cette part les y remet.
+#
+# Ne pas modifier les années certifiées à la main : elles seraient
+# écrasées au prochain scripts/verifier_donnees.py --appliquer.
+annee,caisse,part,fiabilite
+2013,fonction_publique_etat_civile,0.066,haute
+2013,fonction_publique_etat_militaire,0.216,haute
+2014,fonction_publique_etat_civile,0.064,haute
+2014,fonction_publique_etat_militaire,0.202,haute
+2015,fonction_publique_etat_civile,0.060,haute
+2015,fonction_publique_etat_militaire,0.194,haute
+2016,fonction_publique_etat_civile,0.054,certifiee
+2016,fonction_publique_etat_militaire,0.198,certifiee
+2017,fonction_publique_etat_civile,0.046,certifiee
+2017,fonction_publique_etat_militaire,0.154,certifiee
+2018,fonction_publique_etat_civile,0.046,certifiee
+2018,fonction_publique_etat_militaire,0.164,certifiee
+2019,fonction_publique_etat_civile,0.046,certifiee
+2019,fonction_publique_etat_militaire,0.179,certifiee
+2020,fonction_publique_etat_civile,0.043,certifiee
+2020,fonction_publique_etat_militaire,0.165,certifiee
+2021,fonction_publique_etat_civile,0.045,certifiee
+2021,fonction_publique_etat_militaire,0.151,certifiee
+2022,fonction_publique_etat_civile,0.044,certifiee
+2022,fonction_publique_etat_militaire,0.146,certifiee
+2023,fonction_publique_etat_civile,0.045,certifiee
+2023,fonction_publique_etat_militaire,0.169,certifiee
+2024,fonction_publique_etat_civile,0.053,certifiee
+2024,fonction_publique_etat_militaire,0.189,certifiee
+2025,fonction_publique_etat_civile,0.056,certifiee
+2025,fonction_publique_etat_militaire,0.226,certifiee

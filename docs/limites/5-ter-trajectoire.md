@@ -90,17 +90,20 @@ un modèle de population complet et une méthode qui n'a rien de commun avec
 celle-ci : il trouve <!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2024&poste=depenses)-->13,9<!--/--> % du PIB en 2024 et **<!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2070&poste=depenses)-->15,3<!--/--> % en 2070** (rapport annuel
 de juin 2026, champ « ensemble des régimes légalement obligatoires, y compris
 FSV, hors RAFP »). Le modèle, laissé à lui-même — sa masse de pensions mise à
-l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->15,55<!--/--> %**. Trois dixièmes de point
+l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->15,45<!--/--> %**. Trois dixièmes de point
 d'écart au départ — l'affaire du périmètre, la répartition obligatoire des
 Comptes de la protection sociale n'étant pas exactement celle du COR — et
-**trois dixièmes au-dessus à l'arrivée** : depuis l'étape 19 de l'action 147,
+**un à deux dixièmes au-dessus à l'arrivée** : depuis l'étape 19 de l'action 147,
 où le scénario 1 sert les revalorisations de son droit et non plus les prix,
 la trajectoire propre croît plus vite que celle du COR, et plus vite encore
 depuis que chaque cohorte de la grille part l'année que le droit de sa
 génération lui donne (action 138, étape 3, 18 octobre 2026) : en 2024,
 l'année de l'ancrage, la grille comptait des retraités partis un an trop
-tôt, et la masse qu'elle ancrait en était grossie. Elle finissait
-un à deux dixièmes au-dessus de lui de l'étape 19 au 18 octobre 2026, un
+tôt, et la masse qu'elle ancrait en était grossie. L'action 197 l'a ramenée
+d'un dixième, le 26 décembre 2026, en réglant la grille sur chaque année et
+non plus sur une seule (ci-dessous). Elle finissait trois dixièmes au-dessus
+de lui du 18 octobre au 26 décembre 2026, un à deux dixièmes de l'étape 19 au
+18 octobre, un
 demi-point sous lui de l'étape 14 à l'étape 18, un dixième sous lui à l'étape
 13, quatre dixièmes à l'étape 11, un point au-dessus jusqu'à l'étape 10, deux
 et demi jusqu'à l'étape 8. C'est pourquoi, depuis le 5 octobre 2026, la page
@@ -114,20 +117,22 @@ demeure dans le rapport, et les deux contrôles qui suivent le mesurent.
 publiée, le coût du système actuel est la masse de pensions des cas types, mise
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
-dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−2,4<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−9,7<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->−0,5<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−6,0<!--/--> % en 1990. La masse du
-modèle croît donc plus vite que la dépense réelle, et l'ancrage reporte cette
-dérive sur l'avenir : c'est le symptôme le plus direct de l'écart au COR.
-L'ancrage suppose, sans le vérifier, que l'écart des cas types au réel est le
+dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->+0,2<!--/--> % en 2000, de
+<!--chiffre:mesure(reconstitution?annee=2009)-->−6,3<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,2<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,7<!--/--> % en 1990. Jusqu'au
+26 décembre 2026, la masse du modèle croissait plus vite que la dépense réelle,
+et l'ancrage reportait cette dérive sur l'avenir. Elle la suit désormais à
+quelques pour cent près depuis 1995, sans pente : l'écart se creuse de 2004 à
+2009 et s'est refermé en 2020. Avant 1995, elle reste sous la dépense, d'autant
+plus qu'on remonte. L'ancrage suppose, sans le vérifier, que l'écart des cas types au réel est le
 même pour toutes les générations. Il ne suppose plus que la réversion garde sa
 part de l'année d'ancrage : la base la porte chaque année à celle de la série
 du COR que le dépôt porte, de
 <!--chiffre:cellule(data/reference/macro/part_droits_derives.csv:part*100?annee=2024)-->10,4<!--/--> % de la masse versée en 2024 à <!--chiffre:cellule(data/reference/macro/part_droits_derives.csv:part*100?annee=2070)-->5,7<!--/--> % en 2070, et à celle de 2010
 avant, faute de série (`AvenirAnnuel.facteur_reversion`). Il ne garde plus non
-plus la structure de la grille : les poids des cas types sont calés sur la
-dépense que le COR donne à chacun de ses six groupes de régimes l'année où il
-les publie tous, réversion comprise, faute de droits directs par groupe, et
-tous les systèmes en héritent (`_poids_par_groupe`). Le RAFP, que le COR laisse
+plus la structure de la grille : les poids des cas types se règlent chaque année
+sur ce que chaque groupe de régimes coûte cette année-là, et tous les systèmes
+en héritent (`_poids_par_groupe`, action 197 ; ce que ce réglage suppose est
+écrit plus bas). Le RAFP, que le COR laisse
 hors de son champ, n'est pas dans la pension du scénario 1, qui écarte les
 régimes hors répartition. Un test tient le pire écart
 depuis 2000 sous un cliquet, qui ne doit que descendre jusqu'à quelques pour
@@ -138,34 +143,31 @@ route, qui en était le chantier, s'est close sur un écart déclaré (ci-dessou
 de la DREES compte, depuis 2004, les personnes qui touchent un droit direct,
 tous régimes réunis, et la masse de la réversion ; l'écart de la reconstitution
 en est le produit de trois (`Avenir.reconstitution_decomposee`). En 2009, le
-pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−5,6<!--/--> % de têtes,
-<!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->−4,3<!--/--> % de pension de droit direct par tête,
+pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−6,0<!--/--> % de têtes,
+<!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->−0,3<!--/--> % de pension de droit direct par tête,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=reversion)-->−0,1<!--/--> % de réversion ; en 2004,
-<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->0,5<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->−2,9<!--/--> % et
+<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,7<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+1,5<!--/--> % et
 <!--chiffre:mesure(reconstitution?annee=2004&facteur=reversion)-->−1,9<!--/--> %. Les têtes suivent l'enquête en 2004,
 s'en écartent jusqu'en 2009 et y reviennent ensuite : le dessin des départs
 anticipés pour carrière longue, de 2004 à 2008, que la grille ne connaît pas,
 ses cas types partant à l'âge du taux plein ; c'est lui qui fait de 2009 le
 pire. La réversion, dont la part est celle de 2010 avant 2010, ne pèse qu'en
-début de fenêtre. Le gros de l'écart est la pension par tête, qui croît plus
-vite dans le modèle que dans les comptes : le défaut que la décomposition du
-COR situe aussi dans l'avenir. Une part en revenait aux revalorisations
-servies, que le scénario 1 a suivies par les prix jusqu'au 14 octobre 2026 :
-il sert depuis celles que son droit a servies jusqu'au dernier barème
+début de fenêtre. La pension par tête suit l'enquête à deux pour cent près
+chaque année : c'est ce que l'action 197 a changé, en donnant à chaque groupe
+de régimes le poids de l'année et à chaque fonctionnaire le traitement de
+l'année de son départ, quand elle croissait plus vite dans le modèle que dans
+les comptes. Elle porte aussi les revalorisations que le droit a servies
+jusqu'au dernier barème, et non les prix
 (`RevalorisationServie.coefficient_historique`) — les coefficients de la Cnav,
 gels de 2014 à 2018 compris, la péréquation puis les décrets de la fonction
-publique, la valeur de service des régimes en points —, ce qui rapproche 2009
-de deux points et demi, mais relève d'autant la dérive de l'horizon : le stock
-érodé pèse moins dans l'ancrage de 2024, et la masse du modèle remonte sur
-celle du COR quand il s'éteint. La tranche de 2020 y est celle du milieu, et
-les majorations forfaitaires de 1972 à 1982 n'y sont pas. Le reste
-tient aux pensions que la grille sert aux générations anciennes. Un test garde
-l'identité et chacun des trois
+publique, la valeur de service des régimes en points. La tranche de 2020 y est
+celle du milieu, et les majorations forfaitaires de 1972 à 1982 n'y sont pas.
+Un test garde l'identité et chacun des trois
 facteurs sous un cliquet
 (`test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion`).
 
-**Le contrôle par la décomposition du COR : les retraités se suivent, la
-pension moyenne non.** La masse des pensions de droit direct est un nombre de
+**Le contrôle par la décomposition du COR : les retraités se suivent, et la
+pension moyenne à trois points près.** La masse des pensions de droit direct est un nombre de
 retraités multiplié par une pension moyenne. Le COR publie les deux facteurs —
 le rythme des effectifs de retraités sous-période par sous-période (tableau
 2.1 du rapport de juin 2026) et la pension moyenne de l'ensemble des retraités
@@ -175,18 +177,21 @@ le 5 octobre 2026 dans `decomposition_depense_retraite.csv` et
 (`Avenir.decomposition`). De 2025 à 2070, le COR compte
 <!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070&source=cor)-->27,6<!--/--> % de
 retraités de plus, le modèle
-<!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070)-->29,9<!--/--> % : ce n'est pas par
+<!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070)-->29,7<!--/--> % : ce n'est pas par
 les têtes que la trajectoire s'écarte. La pension moyenne relative, elle, recule
 de <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070&source=cor)-->−17,2<!--/--> %
 chez le COR et de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070)-->−13,7<!--/--> % seulement
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070)-->−14,5<!--/--> % seulement
 dans le modèle ; et sur le passé, de 2005 à 2025, elle a crû de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025&source=cor)-->8,9<!--/--> %
 quand le modèle la fait croître de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->7,9<!--/--> %. L'écart
-de 2070 et celui de la reconstitution sont donc un seul et même défaut : la
-pension que la grille sert à chaque retraité progresse, d'une génération à
-l'autre, plus vite que la pension moyenne réelle. Deux tests le tiennent,
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->4,0<!--/--> %. Les
+deux écarts n'ont pas la même cause. Celui du passé n'est pas dans la pension,
+qui suit l'enquête de la DREES (ci-dessus), mais dans ce à quoi on la rapporte :
+le revenu d'activité moyen du COR, non-salariés compris, a crû moins vite depuis
+2005 que le salaire moyen du modèle. Celui de 2070 est dans la pension : celle
+que la grille sert à chaque retraité recule un peu moins que celle du COR. Deux
+tests le tiennent,
 `test_la_projection_compte_les_retraites_du_cor` et, sous un cliquet,
 `test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor`.
 
@@ -215,21 +220,23 @@ retraite », et gardent la part des primes de chaque carrière ; une bulle, à c
 des chiffres de chaque page, dit laquelle s'applique. La seconde ne vaut que pour
 les cas types, dont le modèle garde la rémunération totale :
 le décrochage du salaire total des fonctionnaires en 2026 et 2027, que la même
-note écrit, n'y est pas. Depuis l'étape 9 de l'action 147, elle porte aussi le
-décrochage déjà fait : le traitement indiciaire moyen rapporté au revenu moyen
-d'activité, que la figure 1.14 du même rapport publie de 2019 à 2024, le
-premier point reconduit avant lui, quand le point
-d'indice a perdu le tiers de sa valeur sur le salaire moyen depuis 2000 : le
-décrochage d'avant 2019 manque encore. La même étape fait suivre aux caisses
+note écrit, n'y est pas. Elle porte aussi le décrochage déjà fait, mesuré chaque
+année depuis 2000 et caisse par caisse (action 197) : l'indice moyen des
+pensions que la caisse met en paiement dans l'année, fois la valeur du point,
+rapportés au salaire moyen. Depuis 2000, le point a perdu plus du tiers de sa
+valeur sur le salaire moyen ; le traitement sur lequel la pension se calcule en
+a perdu un cinquième chez les civils de l'État et à la CNRACL, un quart chez
+les militaires, parce que l'indice des partants a monté. L'étape 9 de l'action
+147 fait suivre aux caisses
 de la fonction publique, au-delà de la dernière enquête de la DREES, les
 retraités que le COR leur projette, rapportés à ceux de tous les régimes
 (`EffectifsRetraites.CAISSES_PROJETEES`) : reconduire la répartition de 2024
 faisait croître les retraités de l'État comme ceux de tous les régimes, quand
-le COR les tient stables. La Cnav du modèle suit celle du COR ; la fonction publique
-de l'État du modèle recule de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=fpe&de=2025&a=2070)-->−32,3<!--/--> %,
-moins que la sienne, et l'Agirc-Arrco de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2070)-->−27,6<!--/--> %.
+le COR les tient stables. La Cnav du modèle suit celle du COR, et la fonction
+publique de l'État aussi, qui y recule de
+<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=fpe&de=2025&a=2070)-->−36,9<!--/--> % ;
+l'Agirc-Arrco, elle, ne recule que de
+<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2070)-->−27,3<!--/--> %.
 Ce qui reste de ce dernier écart tient aux têtes : le COR fait croître les
 retraités de l'Agirc-Arrco plus vite que ceux de la Cnav, ce que la grille,
 dont chaque carrière du privé a les deux, ne peut pas faire. La dépense des
@@ -298,23 +305,21 @@ privaient le salariat privé. Ces trois caisses suivent désormais, comme
 celles de la fonction publique, les retraités que le COR leur projette, et ce
 qu'elles perdent, les autres caisses de la grille se le partagent au prorata
 de leur effectif de 2024 (`EffectifsRetraites.CAISSES_PROJETEES`,
-`CAISSES_DE_LA_GRILLE`) : LURA suit le COR à deux points près jusqu'en 2060, et
-les non-salariés, qui doublaient sa dépense, ne s'en écartent plus que d'un
-dixième au plus. Pas la Cnav, l'Ircantec, le RCI ni la CNAVPL, dont le COR
+`CAISSES_DE_LA_GRILLE`). Depuis l'action 197, qui règle chaque année la dépense
+de chaque groupe sur celle du COR, ces effectifs ne commandent plus que le
+partage entre les caisses d'un même groupe. Pas la Cnav, l'Ircantec, le RCI ni la CNAVPL, dont le COR
 multiplie les retraités plus vite que les personnes, à mesure que les
 polypensionnés se multiplient. La même étape compare la dépense de chaque
 groupe réversion comprise des deux côtés : le modèle n'en comptait que les
 droits directs, quand la réversion recule dans la dépense du COR, ce qui lui
-prêtait deux points de plus en 2050. Il reste aux complémentaires quelques
-points de dépense sous le COR au milieu de la période : les polypensionnés,
-qu'une grille de carrières à un seul régime ne représente pas — le
-fonctionnaire ou l'indépendant passé par le privé, le contractuel de la
-fonction publique, dont le COR fait croître les retraités de l'Ircantec bien
-plus vite que les personnes —, quand la complémentaire des libéraux croît,
-elle, plus vite que la sienne. La grille par pas de cinq générations, enfin,
-place mal les changements d'âge de la réforme de 2023, et les années de
-l'ancrage et du calage en font partie : une grille annuelle, qui a ses propres
-creux, ne déplace l'écart que d'un point et demi en 2050, pour quatre fois
+prêtait deux points de plus en 2050. Il manque aux complémentaires les
+polypensionnés, qu'une grille de carrières à un seul régime ne représente
+pas — le fonctionnaire ou l'indépendant passé par le privé, le contractuel de
+la fonction publique, dont le COR fait croître les retraités de l'Ircantec bien
+plus vite que les personnes. La grille par pas de cinq générations, enfin,
+place mal les changements d'âge de la réforme de 2023, et l'année de l'ancrage
+en fait partie : une grille annuelle, qui a ses propres
+creux, ne déplaçait l'écart que d'un point et demi en 2050, pour quatre fois
 plus de calcul ; la grille reste à cinq ans.
 
 **Les carrières incomplètes des natifs (action 147, étape 14).** La grille
@@ -336,34 +341,34 @@ dixièmes près. C'est une borne, la pension y étant proportionnelle à la
 durée : la décote coûte davantage, la complémentaire juste autant. Elle ôte au
 modèle ce qu'il avait de trop à l'horizon ; au milieu de la période, où les
 générations aux carrières longues de l'après-guerre cèdent la place, elle
-l'abaisse d'un point, et le privé y reste sous le COR — les complémentaires
-surtout, les polypensionnés manquant à la grille. Le passé, où vivaient les
-générations aux carrières les plus courtes, en recule, et la reconstitution
-avec lui.
+l'abaisse d'un point. Le passé, où vivaient les générations aux carrières les
+plus courtes, en recule, et la reconstitution avec lui.
 
 **Le privé au milieu de la période : un écart de têtes à l'Agirc-Arrco
 (action 147, étape 17).** Ce qui manque aux complémentaires n'est pas une
 pension par tête : celle que la grille sert à un retraité de l'Agirc-Arrco,
 rapportée au revenu d'activité moyen, recule de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050)-->−18,2<!--/--> % d'ici 2050, moins que chez le COR
+<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050)-->−17,3<!--/--> % d'ici 2050, moins que chez le COR
 (<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->−27,1<!--/--> %). Ce sont ses retraités : le classeur par régime du COR de
 juin 2024 les fait croître de <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->44,6<!--/--> % d'ici 2050, bien plus vite que ceux de
-la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->25,5<!--/--> % de plus.
+la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->26,6<!--/--> % de plus.
 Chez le COR, la part des retraités qui touchent une pension de l'Agirc-Arrco
 monte ; dans la grille, chaque carrière du privé a les deux régimes et aucune
 autre n'a l'Agirc-Arrco, si bien que cette part reste celle d'aujourd'hui.
-Pour que la dépense suive, les retraités qui manquent à la grille devraient
+La dépense, elle, suit celle du COR depuis que les poids se règlent chaque
+année (action 197) : la grille y arrive avec moins de retraités, mieux servis.
+Pour qu'elle y arrive avec les siens, ceux qui manquent à la grille devraient
 toucher presque la pension moyenne qu'elle sert à l'Agirc-Arrco au début de
 la période, et de moins en moins ensuite : des carrières du privé presque
 entières d'abord — vraisemblablement celles des femmes des générations de
 l'après-guerre, dont les années validées sans cotisation, l'assurance
 vieillesse des parents au foyer et les majorations pour enfants, comptent à
 la Cnav et non à l'Agirc-Arrco —, des passages de plus en plus courts
-ensuite, ceux des polypensionnés. Les poids n'y peuvent rien : prolonger la
+ensuite, ceux des polypensionnés. Les poids ne donnent pas ces têtes :
+prolonger la
 Cnav ou l'Ircantec par le COR, ou donner aux contractuels, aux artisans, aux
 libéraux et aux fonctionnaires des années de salariat du privé, laisse
-l'écart où il est ou le creuse, les retraités de l'Agirc-Arrco n'y gagnant
-rien. Il y faudrait des carrières dont la part passée au privé change d'une
+l'écart de têtes où il est ou le creuse. Il y faudrait des carrières dont la part passée au privé change d'une
 génération à l'autre, que la grille ne porte pas.
 
 **La fourchette, tant que l'écart dure (action 147, étape 3).** La page ne
@@ -377,11 +382,11 @@ vigueur que la grille sert autrement que le COR —, la masse des systèmes
 notionnels est juste et seule celle du système actuel est fausse : le rapport
 doit être multiplié par la dérive de l'année, la croissance de la masse du
 modèle rapportée à celle de la dépense du COR depuis la première année
-projetée, <!--chiffre:mesure(derive_cor?annee=2050)-->+2<!--/--> % en 2050, <!--chiffre:mesure(derive_cor?annee=2070)-->+5<!--/--> % à l'horizon
-(`rapport_derive`, `Cout.solde_derive`, `Cout.dette_derive`). La proposition coûte alors <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,4<!--/--> % du PIB en 2070
-(<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,0<!--/--> dans la première lecture), son solde moyen 2026-2070 est de <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->+0,06<!--/--> %
-(<!--chiffre:mesure(solde_moyen?scenario=6)-->+0,29<!--/-->), son coefficient d'équilibre de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,16<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,22<!--/-->), et sa dette en
-2070 de <!--chiffre:mesure(dette?scenario=6&borne=haute)-->2<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->-13<!--/-->). Le système actuel ne bouge dans aucune
+projetée, <!--chiffre:mesure(derive_cor?annee=2050)-->+1<!--/--> % en 2050, <!--chiffre:mesure(derive_cor?annee=2070)-->+4<!--/--> % à l'horizon
+(`rapport_derive`, `Cout.solde_derive`, `Cout.dette_derive`). La proposition coûte alors <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,3<!--/--> % du PIB en 2070
+(<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,0<!--/--> dans la première lecture), son solde moyen 2026-2070 est de <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->+0,08<!--/--> %
+(<!--chiffre:mesure(solde_moyen?scenario=6)-->+0,23<!--/-->), son coefficient d'équilibre de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,17<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,22<!--/-->), et sa dette en
+2070 de <!--chiffre:mesure(dette?scenario=6&borne=haute)-->1<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->-8<!--/-->). Le système actuel ne bouge dans aucune
 des deux lectures, ni la garantie vieillesse, lue sur la distribution des
 pensions. La page Coût donne les deux lectures côte à côte. La seconde a été la
 borne haute de la proposition jusqu'à l'étape 11 de l'action 147 ; la dérive
@@ -389,7 +394,9 @@ passant sous un de 2031 à l'horizon, elle l'a allégée de l'étape 14 à l'ét
 18 ; elle l'est redevenue à l'étape 19, la dérive ne passant plus sous un qu'en
 2027, puis en 2026 seulement depuis que chaque cohorte de la grille part
 l'année que le droit de sa génération lui donne (action 138, étape 3, 18
-octobre 2026), et la fourchette s'est élargie d'autant.
+octobre 2026), et la fourchette s'est élargie d'autant. L'action 197 l'a
+resserrée d'un tiers le 26 décembre 2026 : réglée sur chaque année, la grille
+s'écarte moins du COR à l'horizon.
 
 Ce que le dépôt sait de la part qui revient à chaque lecture est mince, et il
 faut le dire. Le COR attribue la baisse de sa pension moyenne relative à des
@@ -405,12 +412,50 @@ tardives : ce qui reste de l'écart est petit, et de signe changeant.
 
 **L'écart déclaré, à reprendre plus tard.** L'action 147 s'est close le
 14 octobre 2026, par décision du propriétaire, sur l'écart tel qu'il est, et
-non sur sa cible de quelques pour cent. Trois restes demeurent déclarés, que
-rien ne corrige encore. À l'horizon, la pension par tête que la grille sert
-recule moins que chez le COR, à la fonction publique de l'État comme à
-l'Agirc-Arrco (la figure 2.7, plus haut) : c'est la dérive du rapport de
-masses, que la fourchette encadre. Au passé, les départs anticipés pour
+non sur sa cible de quelques pour cent. L'action 197 en a repris une part, le
+26 décembre 2026 : la pension des fonctionnaires, au passé comme à l'horizon,
+et le poids de chaque groupe de régimes. Trois restes demeurent déclarés. À
+l'horizon, la pension par tête que la grille sert recule moins que chez le COR,
+à l'Agirc-Arrco surtout (la figure 2.7, plus haut) : c'est la dérive du rapport
+de masses, que la fourchette encadre. Au passé, les départs anticipés pour
 carrière longue de 2004 à 2008, que la grille ne connaît pas, font de 2009 le
-pire écart de la reconstitution ; l'action 152 de la feuille de route les
-reprend. Et ce qui reste de l'écart du passé tient aux pensions que la grille
-sert aux générations anciennes, que nulle action ne reprend encore.
+pire écart de la reconstitution depuis 2000 ; l'action 152 de la feuille de
+route les reprend. Et avant 1995, le modèle sert moins que ce qui a été
+dépensé, sans qu'aucune enquête dise si ce sont les têtes ou les pensions qui
+manquent : celle de la DREES commence en 2004.
+
+**Ce que suppose le réglage de chaque année (action 197).** Jusqu'au
+26 décembre 2026, les poids de la grille se réglaient sur la seule année 2025 et
+servaient à toutes les autres : en 2070, la dépense de l'État dans le modèle
+dépassait d'un cinquième celle que le COR lui projette. Chaque année a
+maintenant les siens, et l'écart de chaque groupe au COR n'est plus que la
+dérive commune à tous. Sept conventions y restent.
+
+- *La cible est une dépense, réversion comprise*, faute de droits directs par
+  groupe. Régler la dépense ne règle ni la pension moyenne ni le nombre de
+  retraités. La pension que la grille sert à un retraité de la CNRACL reste
+  d'un cinquième à un quart sous celle que la DREES relève, chaque année de 2011
+  à 2024 : la grille lui compte donc plus de retraités qu'elle n'en a.
+- *Avant 2025, le niveau vient du COR et l'évolution des comptes de la DREES.*
+  Les deux ne rangent pas les mêmes caisses ensemble : la CNRACL et les régimes
+  spéciaux font un seul poste des comptes, et gardent entre eux le partage que
+  le COR leur donne en 2025. Avant 1990, que la DREES ne ventile pas, le réglage
+  de 1990 est reconduit.
+- *Le traitement des fonctionnaires se lit sur les départs de l'année*, par
+  l'indice moyen des pensions mises en paiement. Cet indice porte donc aussi qui
+  part : il baisse en 2011, où les parents de trois enfants sont partis en
+  nombre avant la fermeture de leur dispositif.
+- *Depuis 2013, l'indice publié pour l'État laisse de côté les pensions au
+  minimum garanti*, que le dépôt lui rend pour que toutes les années aient le
+  même champ. Leur part se publie chaque année ; leur indice, en 2025
+  seulement, et son rapport à celui des autres est tenu constant.
+- *Avant 2000, la première année mesurée est reconduite.* Le jaune pensions
+  annexé au PLF 2027 donne l'indice de 1992, sans en dire le champ ; le prendre
+  ferait croître de 2010 à 2024 la pension moyenne des civils de l'État, que la
+  DREES voit reculer.
+- *Après 2025, les trois caisses suivent la convention du COR*, la même pour
+  toutes, à partir de leur traitement de 2025 : ce que le traitement perd, les
+  primes le gagnent, et la rémunération totale ne bouge pas.
+- *Avant 2025, les primes suivent le salaire moyen*, faute d'une série qui les
+  mesure, et la rémunération est la somme des deux : un civil de l'État gagnait
+  ainsi en 2005 un dixième de plus qu'aujourd'hui, rapporté au salaire moyen.

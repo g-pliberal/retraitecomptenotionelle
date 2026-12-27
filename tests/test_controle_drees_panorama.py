@@ -1934,8 +1934,13 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # électriciens et des gaziers (action 193) : leurs pensions du système
         # actuel montent, et la garantie de 37 521 à 37 614 ; avant : 6 640,45 et
         # 30 890,60 au 15, 6 660,4 et 30 819,0 au 1er, ce jeu-là déduit.
-        15: ((6_590, 6_690), (30_945, 31_005)),   # mesuré : 6 639,14 et 30 974,75
-        1: ((6_595, 6_695), (30_892, 30_952)),    # mesuré : 6 645,40 et 30 922,00
+        # Remesuré le 26 décembre 2026, les poids des cas types réglés chaque
+        # année sur les comptes de la DREES, et le traitement des fonctionnaires
+        # suivi année par année (action 197) : la garantie passe de 37 614 à
+        # 37 530 ; avant : 6 639,14 et 30 974,75 au 15, 6 645,40 et 30 922,00 au
+        # 1er, ce jeu-là décalé du même écart, non remesuré.
+        15: ((6_590, 6_690), (30_861, 30_921)),   # mesuré : 6 639,14 et 30 890,85
+        1: ((6_595, 6_695), (30_808, 30_868)),    # déduit : 6 645,40 et 30 838,10
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

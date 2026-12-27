@@ -1,0 +1,116 @@
+# L'indice auquel se liquident les pensions de la fonction publique, chaque année
+# source_id: dgafp_series_longues, sre_jaune_pensions_2027
+# unite: indice majoré
+# fiabilite:
+#   certifiee (2000-2015) : DGAFP, séries longues, figure 5.3-2, lue par
+#             scripts/fetch/dgafp_series_longues.py ;
+#   certifiee (2016-2025) : jaune pensions annexé au PLF 2027, tableau
+#             B-14. Les deux documents se recoupent de 2016 à 2020, à
+#             l'arrondi près, à 1 % près chez les militaires.
+#
+# CE QUE C'EST
+# -------------
+# L'indice moyen des pensions de droit direct ENTRÉES EN PAIEMENT dans
+# l'année : le flux, et non les pensions en cours. Fois la valeur du
+# point (legislation/point_indice_fonction_publique.csv), c'est le
+# traitement sur lequel ces pensions se calculent. Les civils de l'État
+# comptent La Poste et Orange, la CNRACL ses deux versants.
+#
+# LES RUPTURES
+# -------------
+# 2013, l'État : l'indice ne compte plus les pensions portées au minimum
+# garanti (jaune, tableau 97, note 1, et tableau B-14, note 5). Le
+# modèle les y remet, par leur part de l'année
+# (part_minimum_garanti_fonction_publique.csv) et leur indice. Sans
+# cela, il croirait le traitement des militaires monté d'un dixième en
+# un an. La CNRACL compte toujours toutes ses pensions.
+# 2011 : les parents de trois enfants, partis en nombre avant la fin de
+# leur départ anticipé, tirent l'indice des civils de 612 à 599. Rien
+# ne le corrige : ce sont bien les pensions de l'année.
+# 2013, les militaires : les soldes de réserve entrent dans le champ.
+#
+# À QUOI CE FICHIER SERT : au traitement des cas types de fonctionnaires
+# de la page Coût, rapporté au salaire moyen, chaque année passée
+# (DonneesMacro.traitement_indiciaire_relatif ; action 197).
+#
+# Ne pas modifier à la main : les valeurs seraient écrasées au prochain
+# scripts/verifier_donnees.py --appliquer.
+annee,caisse,indice,fiabilite
+2000,cnracl,389.0,certifiee
+2000,fonction_publique_etat_civile,568.0,certifiee
+2000,fonction_publique_etat_militaire,480.0,certifiee
+2001,cnracl,396.0,certifiee
+2001,fonction_publique_etat_civile,571.0,certifiee
+2001,fonction_publique_etat_militaire,479.0,certifiee
+2002,cnracl,404.0,certifiee
+2002,fonction_publique_etat_civile,577.0,certifiee
+2002,fonction_publique_etat_militaire,483.0,certifiee
+2003,cnracl,412.0,certifiee
+2003,fonction_publique_etat_civile,579.0,certifiee
+2003,fonction_publique_etat_militaire,482.0,certifiee
+2004,cnracl,415.0,certifiee
+2004,fonction_publique_etat_civile,575.0,certifiee
+2004,fonction_publique_etat_militaire,489.0,certifiee
+2005,cnracl,417.0,certifiee
+2005,fonction_publique_etat_civile,580.0,certifiee
+2005,fonction_publique_etat_militaire,492.0,certifiee
+2006,cnracl,417.0,certifiee
+2006,fonction_publique_etat_civile,582.0,certifiee
+2006,fonction_publique_etat_militaire,482.0,certifiee
+2007,cnracl,426.0,certifiee
+2007,fonction_publique_etat_civile,593.0,certifiee
+2007,fonction_publique_etat_militaire,477.0,certifiee
+2008,cnracl,432.0,certifiee
+2008,fonction_publique_etat_civile,598.0,certifiee
+2008,fonction_publique_etat_militaire,478.0,certifiee
+2009,cnracl,438.0,certifiee
+2009,fonction_publique_etat_civile,608.0,certifiee
+2009,fonction_publique_etat_militaire,481.2,certifiee
+2010,cnracl,440.0,certifiee
+2010,fonction_publique_etat_civile,612.0,certifiee
+2010,fonction_publique_etat_militaire,489.0,certifiee
+2011,cnracl,437.2,certifiee
+2011,fonction_publique_etat_civile,598.9,certifiee
+2011,fonction_publique_etat_militaire,491.0,certifiee
+2012,cnracl,442.5,certifiee
+2012,fonction_publique_etat_civile,633.0,certifiee
+2012,fonction_publique_etat_militaire,488.8,certifiee
+2013,cnracl,446.1,certifiee
+2013,fonction_publique_etat_civile,644.8,certifiee
+2013,fonction_publique_etat_militaire,545.2,certifiee
+2014,cnracl,451.7,certifiee
+2014,fonction_publique_etat_civile,645.6,certifiee
+2014,fonction_publique_etat_militaire,554.8,certifiee
+2015,cnracl,453.8,certifiee
+2015,fonction_publique_etat_civile,645.5,certifiee
+2015,fonction_publique_etat_militaire,565.0,certifiee
+2016,cnracl,457.0,certifiee
+2016,fonction_publique_etat_civile,648.0,certifiee
+2016,fonction_publique_etat_militaire,567.0,certifiee
+2017,cnracl,464.0,certifiee
+2017,fonction_publique_etat_civile,649.0,certifiee
+2017,fonction_publique_etat_militaire,562.0,certifiee
+2018,cnracl,466.0,certifiee
+2018,fonction_publique_etat_civile,653.0,certifiee
+2018,fonction_publique_etat_militaire,556.0,certifiee
+2019,cnracl,469.0,certifiee
+2019,fonction_publique_etat_civile,661.0,certifiee
+2019,fonction_publique_etat_militaire,557.0,certifiee
+2020,cnracl,472.0,certifiee
+2020,fonction_publique_etat_civile,675.0,certifiee
+2020,fonction_publique_etat_militaire,567.0,certifiee
+2021,cnracl,475.0,certifiee
+2021,fonction_publique_etat_civile,687.0,certifiee
+2021,fonction_publique_etat_militaire,568.0,certifiee
+2022,cnracl,482.0,certifiee
+2022,fonction_publique_etat_civile,698.0,certifiee
+2022,fonction_publique_etat_militaire,565.0,certifiee
+2023,cnracl,485.0,certifiee
+2023,fonction_publique_etat_civile,705.0,certifiee
+2023,fonction_publique_etat_militaire,565.0,certifiee
+2024,cnracl,486.0,certifiee
+2024,fonction_publique_etat_civile,716.0,certifiee
+2024,fonction_publique_etat_militaire,581.0,certifiee
+2025,cnracl,484.0,certifiee
+2025,fonction_publique_etat_civile,726.0,certifiee
+2025,fonction_publique_etat_militaire,600.0,certifiee

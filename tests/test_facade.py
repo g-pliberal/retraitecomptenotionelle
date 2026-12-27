@@ -346,10 +346,11 @@ def test_le_depart_que_la_proposition_reporte_revient_avec_sa_carriere(simulateu
 
 
 def test_les_primes_des_cas_types_se_projettent_sur_la_carriere_du_pont(simulateur):
-    """Sous les conventions du COR, la part des primes d'une fonctionnaire se
-    projette sur la carrière que le pont rend, sous le type nu : chaque ligne
-    à primes porte ``1 - (1 - part) * traitement indiciaire relatif`` de son
-    année, le reste de la carrière inchangé."""
+    """Sous les conventions du COR, la paie d'une fonctionnaire se projette sur
+    la carrière que le pont rend, sous le type nu : chaque ligne à primes porte
+    le traitement du cas type, fois le traitement relatif de son année, et des
+    primes qui ne tombent pas sous les siennes ; le reste de la carrière
+    inchangé (``tests/test_indice_liquidation.py`` pour la règle)."""
     from retraite_notionnelle import castypes
 
     carriere = simulateur.carriere_simple(
@@ -359,11 +360,18 @@ def test_les_primes_des_cas_types_se_projettent_sur_la_carriere_du_pont(simulate
     macro = simulateur.macro
     projetee = castypes.primes_projetees(carriere, macro)
     assert type(projetee) is CarriereNue
-    assert any(macro.traitement_indiciaire_relatif(l.annee) != 1.0 for l in carriere.lignes)
+    vus = set()
     for avant, apres in zip(carriere.lignes, projetee.lignes, strict=True):
-        relatif = macro.traitement_indiciaire_relatif(avant.annee)
-        assert apres.part_primes == (1.0 - (1.0 - 0.2) * relatif if relatif != 1.0 else 0.2)
-        assert dataclasses.replace(apres, part_primes=avant.part_primes) == avant
+        relatif = macro.traitement_indiciaire_relatif("fonction_publique_etat_civile", avant.annee)
+        traitement = 0.8 * relatif
+        paie = max(1.0, traitement + 0.2)
+        assert (apres.revenu, apres.part_primes) == (
+            (avant.revenu, 0.2) if relatif == 1.0
+            else (avant.revenu * paie, 1.0 - traitement / paie))
+        assert dataclasses.replace(apres, revenu=avant.revenu,
+                                   part_primes=avant.part_primes) == avant
+        vus.add((relatif > 1.0) - (relatif < 1.0))
+    assert vus == {-1, 0, 1}
     assert projetee.chronologie is carriere.chronologie
     assert projetee.dates_entree == carriere.dates_entree
 

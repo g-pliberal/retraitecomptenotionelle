@@ -4869,10 +4869,12 @@ function financements(contexte, comparaison) {
  * servirait davantage, et la différence est tout ce qui sépare un fait d'une
  * promesse.
  */
-function gloseFinancement(finance) {
+export function gloseFinancement(finance) {
   if (finance === null || finance === undefined) return "";
   if (finance.manque > 0) {
-    return ` · les recettes du système n'en paient que ${g.pourcentage(finance.coefficient, false, 0)}`;
+    const decimales = decimalesHorsDeUn(finance.coefficient) - 2;
+    return ` · les recettes du système n'en paient que ${
+      g.pourcentage(finance.coefficient, false, decimales)}`;
   }
   // « 163 % de marge » ne dit rien à personne ; « couvert 2,6 fois », si.
   return ` · les recettes du système couvrent ce montant ${g.nombre(finance.coefficient, 1)} fois`;
@@ -12331,6 +12333,22 @@ ce modèle.</div>
 `, "cout-transferts");
 }
 
+/**
+ * Des années en plages : « en 2026 », « de 2026 à 2028 et en 2032 ». Une plage
+ * ne réunit que des années qui se suivent.
+ */
+export function plagesDAnnees(annees) {
+  const plages = [];
+  for (const annee of annees) {
+    const plage = plages[plages.length - 1];
+    if (plage && plage.fin === annee - 1) plage.fin = annee;
+    else plages.push({ debut: annee, fin: annee });
+  }
+  const mots = plages.map(({ debut, fin }) =>
+    (debut === fin ? `en ${debut}` : `de ${debut} à ${fin}`));
+  return [mots.slice(0, -1).join(", "), mots[mots.length - 1]].filter(Boolean).join(" et ");
+}
+
 /** Les quatre systèmes : ce qu'ils auraient coûté, ce qu'ils coûteraient. */
 /**
  * La fourchette que l'écart du modèle au COR impose aux chiffres de la
@@ -12340,12 +12358,11 @@ ce modèle.</div>
  * toutes les règles laisse le rapport juste, et ce sont les chiffres de la
  * page ; un écart PROPRE au système actuel laisse juste la masse des systèmes
  * notionnels, et leur rapport doit être multiplié par la dérive
- * (`rapportDerive`). Depuis l'étape 19, la dérive ne passe sous un que les
- * toutes premières années : la seconde lecture redevient presque partout la
- * borne haute, et le texte dit les années où elle allège la proposition, et de
- * combien elle s'en écarte. Le tableau donne les
- * deux lectures pour la proposition, le seul système qu'un lecteur vienne
- * chercher.
+ * (`rapportDerive`). Depuis l'étape 19, la dérive ne passe sous un que
+ * quelques années : la seconde lecture est presque partout la borne haute, et
+ * le texte dit les années où elle allège la proposition, et de combien elle
+ * s'en écarte. Le tableau donne les deux lectures pour la proposition, le seul
+ * système qu'un lecteur vienne chercher.
  */
 function coutFourchette(contexte) {
   const c = contexte.cout();
@@ -12358,20 +12375,22 @@ function coutFourchette(contexte) {
   const plusBasse = avenir.projetees().reduce(
     (bas, ligne) => (ligne.derive < bas.derive ? ligne : bas), horizon);
   // Les années où la dérive passe sous un, les seules où la seconde lecture
-  // allège la proposition (2026 à 2028 depuis l'étape 19 de l'action 147,
-  // 2026 seule depuis le 18 octobre 2026, action 138, étape 3).
+  // allège la proposition. Elles ne se suivent pas toujours : 2026 à 2028, puis
+  // 2032, depuis que la grille se règle sur chaque année (action 197).
   const sous = avenir.projetees().filter((ligne) => ligne.derive < 1)
     .map((ligne) => ligne.annee);
-  const allege = sous.length === 1
-    ? `qu'en ${sous[0]}, de ${g.pourcentage(1 - plusBasse.derive, false, 1)}`
-    : `que de ${sous[0]} à ${sous[sous.length - 1]}, de
-${g.pourcentage(1 - plusBasse.derive, false, 1)} au plus en ${plusBasse.annee}`;
+  const plages = plagesDAnnees(sous);
+  const allege = `${plages.startsWith("en") ? "qu'" : "que "}${plages}, de
+${g.pourcentage(1 - plusBasse.derive, false, 1)}${
+  sous.length > 1 ? ` au plus en ${plusBasse.annee}` : ""}`;
+  const dUnTrait = sous[sous.length - 1] === debut + sous.length - 1;
   const phraseSecondeLecture = sous.length === 0
     ? `La seconde lecture borne donc la proposition par le haut : elle
 l'alourdit chaque année, de ${g.pourcentage(horizon.derive - 1, false, 1)} en
 ${fin}.`
     : `La seconde lecture est donc, à peu de chose près, la borne haute de la
-proposition : elle ne l'allège ${allege}, et l'alourdit ensuite, de
+proposition : elle ne l'allège ${allege}, et l'alourdit
+${dUnTrait ? "ensuite" : "les autres années"}, de
 ${g.pourcentage(horizon.derive - 1, false, 1)} en ${fin}.`;
   const scenario = "notionnel_liberal";
   const moyenne = (bilan) => bilan.soldeMoyen(scenario, debut, bilan.derniereAnnee);
@@ -15404,15 +15423,15 @@ function coutDetailPoids(contexte) {
       g.pourcentage(1 / casTypesDeLaGrille.length, false, 1),
     ]);
   return g.depliant("Ce que chaque carrière type pèse dans ces chiffres", `
-<p><strong>Deux pondérations se composent.</strong> Celle de la génération est
-démographique, et vient de l'INSEE. Celle du <strong>cas type</strong> est
-sociologique. Dans les <strong>dépenses</strong>, il pèse sa part des départs :
+<p><strong>Deux pondérations se composent.</strong> Celle de la génération
+vient de l'INSEE. Le <strong>cas type</strong> a deux poids. Dans les
+<strong>dépenses</strong>, il pèse sa part des départs :
 les retraités de sa caisse, publiés par la DREES, divisés par les têtes que la
-pyramide donne aux cas types de la caisse, puis calés d'un même coefficient
-chaque année pour que chaque groupe de régimes pèse dans la masse la part que
-le COR donne à sa dépense en 2025. Dans les <strong>recettes</strong>, il pèse
-ses cotisants, publiés et projetés par le COR. La colonne de droite rappelle ce
-que valait la convention antérieure, qui les pesait à égalité.</p>
+pyramide donne aux cas types de la caisse, puis réglés chaque année pour que
+chaque groupe de régimes pèse ce qu'il coûte cette année-là, selon les comptes
+de la DREES jusqu'en ${derniere}, selon le COR ensuite. Dans les
+<strong>recettes</strong>, il pèse ses cotisants, publiés et projetés par le
+COR. À droite, la convention antérieure, qui les pesait à égalité.</p>
 
 ${g.tableau(
     ["Cas type", "Caisse dont il porte les effectifs",
@@ -18901,11 +18920,11 @@ export const MESURES_BLOCAGES = {
   // jour, les civils de l'État pesés sur leurs départs actifs, super-actifs
   // et sédentaires (même étape) ont porté sa dette à 73 %, et le coût des
   // 18 % à 2,2 points.
-  solde_moyen_proposition: 0.3,
+  solde_moyen_proposition: 0.2,
   solde_moyen_actuel: -1.1,
-  dette_2070_proposition: -13,
+  dette_2070_proposition: -8,
   dette_2070_actuel: 66,
-  coefficient_minimum: 0.97,
+  coefficient_minimum: 0.96,
   decennie_coefficient_minimum: 2020,
   coefficient_2070: 1.22,
   // donnees/tva.py : ce que la TVA à taux unique rapporte de plus que les

@@ -808,6 +808,7 @@ def grille_ponderee(parametres) -> tuple[list, object, Callable[[int], dict[str,
     from . import cout as module
     from . import memoire
     from .castypes import GRILLE_DU_COUT
+    from .donnees.depenses import DepensesRetraite
     from .donnees.equilibre import ComptesRetraite, variante_du_scenario
     from .donnees.population import Population
     from .donnees.simulateur import SimulateurDeDonnees
@@ -833,7 +834,8 @@ def grille_ponderee(parametres) -> tuple[list, object, Callable[[int], dict[str,
         module._ponderation(simulateur, "effectifs", grille,
                             tetes=module._tetes_par_poids(pensionnes, population)),
         pensionnes, population,
-        revalorisation, ComptesRetraite(racine, variante=variante).decomposition)
+        revalorisation, ComptesRetraite(racine, variante=variante).decomposition,
+        DepensesRetraite(racine))
     return pensionnes, population, poids
 
 

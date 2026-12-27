@@ -62,9 +62,9 @@
  *   primes}` — chaque cas type de la grille, ce que sa règle de départ lit et
  *   les options de sa carrière d'un seul statut sans l'âge
  *   (`CasType.pour_le_portage` de `castypes.py`), daté par le pilote du
- *   portage (`ageDeDepart`) sous les paramètres de la demande, sa part des
- *   primes projetée comme le COR la projette quand `primes` porte le
- *   traitement relatif de chaque année : l'âge de son départ.
+ *   portage (`ageDeDepart`) sous les paramètres de la demande, sa paie et ses
+ *   primes projetées quand `primes` porte le traitement relatif de chaque
+ *   statut, chaque année (`primesProjetees`) : l'âge de son départ.
  * - `carrieres_de_la_grille` : `{cas: [{cle, regle, options, entree, rendre}],
  *   parametres, variante, primes}` — chaque case de la grille du coût, datée
  *   comme `ages_de_depart` la date, et bâtie : d'un seul statut, ou de deux
@@ -544,25 +544,33 @@ function grilleDuCout({
 }
 
 /**
- * La carrière d'un cas type de fonctionnaire, sa part des primes portée comme
- * le COR la projette (`primes_projetees` de `castypes.py`) : à rémunération
- * égale, le traitement d'une année vaut ce qu'il valait, fois le traitement
- * relatif — `relatif`, année par année, que le Python lit
- * (`primes_projetees_en_donnees`). Une ligne sans primes, ou d'une année où le
- * traitement suit le salaire moyen, reste la même, et la carrière aussi quand
- * aucune ne change.
+ * La carrière d'un cas type de fonctionnaire, son traitement et ses primes
+ * portés comme ils ont évolué, puis comme le COR les projette
+ * (`primes_projetees` de `castypes.py`) : le traitement d'une année est celui
+ * du cas type, fois le traitement relatif — `relatif`, statut par statut et
+ * année par année, que le Python lit (`primes_projetees_en_donnees`) — ; la
+ * paie est sa somme avec les primes du cas type, sans tomber sous la paie du
+ * cas type. Une ligne sans primes, ou d'une année où le traitement suit le
+ * salaire moyen, reste la même, et la carrière aussi quand aucune ne change.
  */
 function primesProjetees(carriere, relatif) {
   const lignes = carriere.lignes.map((ligne) => {
     if (!(ligne.part_primes > 0)) {
       return ligne;
     }
-    const rapport = relatif[ligne.annee];
+    const rapport = relatif[ligne.affiliation]?.[ligne.annee];
     if (rapport === undefined) {
-      throw new RangeError(`traitement relatif absent de la demande : ${ligne.annee}`);
+      throw new RangeError(
+        `traitement relatif absent de la demande : ${ligne.affiliation}, ${ligne.annee}`);
     }
-    return rapport === 1 ? ligne
-      : new AnneeCarriere({ ...ligne, part_primes: 1 - (1 - ligne.part_primes) * rapport });
+    if (rapport === 1) {
+      return ligne;
+    }
+    const traitement = (1 - ligne.part_primes) * rapport;
+    const paie = Math.max(1, traitement + ligne.part_primes);
+    return new AnneeCarriere({
+      ...ligne, revenu: ligne.revenu * paie, part_primes: 1 - traitement / paie,
+    });
   });
   return lignes.every((ligne, rang) => ligne === carriere.lignes[rang])
     ? carriere : carriere.avecLignes(lignes);
@@ -571,8 +579,8 @@ function primesProjetees(carriere, relatif) {
 /**
  * La carrière d'un seul statut d'un cas type, liquidée à l'âge qu'on lui
  * demande (`CasType._carriere` de `castypes.py`) : ses options, sans l'âge,
- * et, quand `primes` porte le traitement relatif de chaque année — sous les
- * conventions du COR —, ses primes projetées. Ou, pour un cas type de la
+ * et, quand `primes` porte le traitement relatif de chaque statut — sous les
+ * conventions du COR —, sa paie et ses primes projetées. Ou, pour un cas type de la
  * grille élargie qui en décrit un (`CasTypeLarge._carriere` de
  * `scripts/grille_large.py`, action 161, étape 7), son parcours : ses
  * métiers bout à bout, son temps partiel, sans primes projetées.
