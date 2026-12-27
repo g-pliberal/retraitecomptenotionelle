@@ -118,7 +118,7 @@ publiée, le coût du système actuel est la masse de pensions des cas types, mi
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
 dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->+0,2<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−6,3<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,2<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,7<!--/--> % en 1990. Jusqu'au
+<!--chiffre:mesure(reconstitution?annee=2009)-->−6,3<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,2<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,6<!--/--> % en 1990. Jusqu'au
 26 décembre 2026, la masse du modèle croissait plus vite que la dépense réelle,
 et l'ancrage reportait cette dérive sur l'avenir. Elle la suit désormais à
 quelques pour cent près depuis 1995, sans pente : l'écart se creuse de 2004 à
@@ -146,7 +146,7 @@ en est le produit de trois (`Avenir.reconstitution_decomposee`). En 2009, le
 pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−6,0<!--/--> % de têtes,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->−0,3<!--/--> % de pension de droit direct par tête,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=reversion)-->−0,1<!--/--> % de réversion ; en 2004,
-<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,7<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+1,5<!--/--> % et
+<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,7<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+1,6<!--/--> % et
 <!--chiffre:mesure(reconstitution?annee=2004&facteur=reversion)-->−1,9<!--/--> %. Les têtes suivent l'enquête en 2004,
 s'en écartent jusqu'en 2009 et y reviennent ensuite : le dessin des départs
 anticipés pour carrière longue, de 2004 à 2008, que la grille ne connaît pas,

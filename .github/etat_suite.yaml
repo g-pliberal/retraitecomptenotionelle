@@ -1,21 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: fe0a620c5be961e6dea58e61738c13ba56e26d0f
-date: 2026-12-27T01:10:34Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52035280329
+sources: c0d1ad0cdaa95fa25f972da0ef2b0ab63848a3b7
+date: 2026-12-27T01:58:42Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52039224923
 presomptions: vert
 durees:
-  fabrique: 247
-  suite: 403
-  tranche_1: 403
-  tranche_2: 232
-  tranche_3: 314
-  tranche_4: 148
-  tranche_5: 245
-  tranche_6: 243
-  tranche_7: 225
-  tranche_8: 121
-  garde: 263
+  fabrique: 583
+  suite: 486
+  tranche_1: 362
+  tranche_2: 445
+  tranche_3: 283
+  tranche_4: 288
+  tranche_5: 386
+  tranche_6: 355
+  tranche_7: 486
+  tranche_8: 212
+  garde: 384
 bouge:
-  temoins: 0 sur 1035
+  temoins: 1 sur 1040
+  plus_grand_ecart: "ieg_services_sedentaires, scénario 1 : 27 588 € → 21 075 € par an (−23,61 %)"
