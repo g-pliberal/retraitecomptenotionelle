@@ -1728,14 +1728,15 @@ class DecoteRegimesSpeciaux(DecoteFonctionPublique):
 
 
 class MaximumDesCultes:
-    """Le maximum de la pension du régime des cultes, l'année demandée.
+    """Le maximum de la pension du régime des cultes, le mois demandé.
 
     La fraction de pension des périodes d'avant 1998 ne dépend d'aucun
     salaire : c'est ce maximum, au prorata de la durée (D. 721-7 du code de
     1985 ; fiche ``cultes_fractions_de_pension``). Des arrêtés le fixent
-    chaque année de 1979 à 1997 ; depuis, il suit les revalorisations des
-    pensions du régime général (L. 382-27 ; décret n° 2006-1325, art. 2,
-    VIII), jusqu'au montant que la caisse publie pour 2026, puis les prix.
+    chaque année de 1979 à 1997 ; depuis, il suit à leur date les
+    revalorisations des pensions du régime général (L. 382-27 ; décret
+    n° 2006-1325, art. 2, VIII), jusqu'au montant que la caisse publie pour
+    2026, puis les prix.
     Le fichier en garde les ancres : ``legislation/cultes_maximum_pension.csv``.
     """
 
@@ -1758,9 +1759,9 @@ class MaximumDesCultes:
                     Fiabilite.depuis_texte(ligne["fiabilite"]),
                 )
 
-    def valeur(self, annee: int) -> tuple[float, Fiabilite] | None:
-        """Le montant annuel en vigueur au 1er janvier de l'année, ou ``None``
-        avant la création du régime.
+    def valeur(self, annee: int, mois: int = 1) -> tuple[float, Fiabilite] | None:
+        """Le montant annuel en vigueur au 1er du mois, ou ``None`` avant la
+        création du régime.
 
         Une ancre passe avant tout calcul. Entre le dernier arrêté et l'ancre
         suivante, le montant de 1997 suit les coefficients de L. 161-23-1 —
@@ -1776,7 +1777,7 @@ class MaximumDesCultes:
         valeur, fiabilite = self._table[ancre]
         if ancre <= self.DERNIER_ARRETE:
             coefficient, fiabilite_revalorisations = self.revalorisations.generale(
-                date(ancre, 1, 1), date(annee, 1, 1), False, valeur / 12)
+                date(ancre, 1, 1), date(annee, mois, 1), False, valeur / 12)
             return valeur * coefficient, min(fiabilite, fiabilite_revalorisations)
         return valeur * self.macro.coefficient_prix(ancre, annee), fiabilite
 

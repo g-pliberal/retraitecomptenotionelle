@@ -8487,7 +8487,7 @@ réversion), d'avant 1973 (appel) ; plafond du minimum contributif (première
 note) ; caisse des mines (deuxième) ; minimum garanti (troisième) ; clercs,
 enfants des marins et de l'Opéra (quatrième) ; année d'un changement
 d'emploi, réforme SNCF et RATP (cinquième) ; carrière longue (septième) ;
-enfants SNCF et RATP, revalorisation en double, exploitants (huitième) ;
+enfants SNCF et RATP, exploitants (huitième) ; revalorisation (neuvième) ;
 IEG : garantie, chômage, foyer ; invalidité des régimes spéciaux (dernière) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches à une seule année ; pensions moyennes hors DREES ; port
@@ -8501,6 +8501,7 @@ de la CNRACL ; listes de la Cnav. Notes :
 `193/2026-12-27-le-depart-des-meres-aux-ieg.md`,
 `193/2026-12-27-la-surcote-des-parents.md`,
 `193/2026-12-27-le-jour-ou-la-majoration-pour-enfants-commence.md`,
+`193/2026-12-27-la-revalorisation-du-jour-du-depart.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,

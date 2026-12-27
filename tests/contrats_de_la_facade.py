@@ -713,7 +713,7 @@ class _Table_majorations_enfants_points:
 
 class _Table_maximum_des_cultes:
     """``MaximumDesCultes``."""
-    def valeur(self, annee) -> tuple[float, Fiabilite] | None: ...
+    def valeur(self, annee, mois=1) -> tuple[float, Fiabilite] | None: ...
 
 
 class _Table_minimum_contributif:

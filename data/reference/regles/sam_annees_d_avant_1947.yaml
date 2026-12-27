@@ -82,12 +82,16 @@ versions:
     Cnav : aucune pension chiffrée sur des cotisations d'avant 1945
 approximations:
 - ecart: >-
-    pour 1945 et 1946, la caisse publie aussi des coefficients de cotisations, et non
-    de salaires ; le modèle, qui porte des salaires, prolonge sa colonne par son
-    approximation « les salaires jusqu'en 1986, les prix depuis » (macro.js,
-    coefficientRevalorisationParRapport). La colonne de 1946 leur donne 1,000, et la
-    circulaire n° 151 un salaire de 1946 non revalorisé
-  effet: non mesuré
+    pour 1945 et 1946, la caisse publie, avant octobre 2017, des coefficients de
+    cotisations, et non de salaires ; le modèle, qui porte des salaires, prolonge sa colonne
+    par le rapport de deux valeurs de celle d'octobre 2017, l'année du salaire et celle du
+    départ (macro.js, coefficientRevalorisationParRapport). Le salaire de l'année du départ
+    n'y a pas la hausse de cette année-là : ceux de 1945 et de 1946 ont donc une hausse
+    d'avance sur la colonne en vigueur. La colonne de 1946 leur donne 1,000, et la circulaire
+    n° 151 un salaire de 1946 non revalorisé
+  effet: >-
+    de 1955 à 1982, 5 % à 22 % de trop sur ces deux salaires pour un départ de décembre, et
+    davantage avant la hausse de l'année
 - ecart: >-
     de 1930 à 1944, le modèle part du salaire, non de la cotisation : il lit le
     rapport d'une colonne à celle de 1946, que le multiplicateur qui convertit la

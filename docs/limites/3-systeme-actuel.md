@@ -1189,10 +1189,13 @@ de votre départ à aujourd'hui » le dit au retraité concerné.
 
 **Ce qui est lu.** Le régime général et les régimes alignés : chaque date
 d'effet depuis 1949, les cinq tranches de 2020 comprises, dans le barème de la
-Cnav. Les régimes en points : la valeur de service de l'année, le long des
-fusions et des changements d'échelle — le point Arrco d'avant 1999 est converti
-à l'échelle de l'année. La fonction publique depuis 2004 : un décret par an
-jusqu'en 2008, puis l'article L. 161-23-1. La majoration pour enfants suit,
+Cnav. Les salaires des pensions qui commencent ont leurs coefficients à la même
+date (loi n° 2008-1330, article 6) : la pension prise ce jour-là, ou plus tard
+dans l'année, a déjà cette hausse, et ne reçoit que les suivantes. Les régimes
+en points : la valeur de service de l'année, le long des fusions et des
+changements d'échelle — le point Arrco d'avant 1999 est converti à l'échelle de
+l'année. La fonction publique depuis 2004 : un décret par an jusqu'en 2008, puis
+l'article L. 161-23-1. La majoration pour enfants suit,
 part par part, le régime qui la porte ; la part de l'enfant qui n'a pas au
 départ l'âge que ce régime demande commence quand il l'a, et celle des enfants
 à charge de la complémentaire cesse à leurs dix-huit ans ; la majoration pour
@@ -1234,11 +1237,13 @@ retravaille ou par une pension modifiée après coup.
   de base des libéraux en 2026 — suivent la règle générale, comme ceux dont le
   dépôt ne porte pas la série des valeurs de service, la complémentaire de la
   Cipav par exemple ; la fiabilité affichée le dit.
-- *La revalorisation du jour du départ, dans la fonction publique depuis
-  2009.* Les décrets de 2004 à 2007 la servaient aux pensions « dont la date
-  d'effet est au plus tard » ce jour-là ; aucun texte lu ne le redit sous
-  l'article L. 161-23-1, et le modèle prolonge la règle. Un départ au
-  1er janvier 2024 reçoit ainsi la revalorisation de ce jour-là.
+- *La revalorisation du jour du départ, sur un dernier traitement depuis
+  2009.* Les décrets de 2004 à 2007 la servaient aux pensions de l'État « dont
+  la date d'effet est au plus tard » ce jour-là ; aucun texte lu ne le redit
+  sous l'article L. 161-23-1, et le modèle prolonge la règle, dans la fonction
+  publique comme dans les régimes spéciaux qui calculent sur le dernier
+  traitement. Un départ au 1er janvier 2024 y reçoit ainsi la revalorisation de
+  ce jour-là, jusque sur le minimum garanti, qui la contient déjà.
 - *La tranche de 2020 d'une pension de la fonction publique prise le
   1er janvier 2020.* L'article 81 de la loi n° 2019-1446 choisit le
   coefficient sur la retraite totale reçue le mois précédent, nulle ici : le

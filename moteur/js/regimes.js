@@ -1833,11 +1833,11 @@ MinimumVieillesse.AGE_OUVERTURE = 65;
 MinimumVieillesse.DERNIERE_ANNEE_A_DEUX_ETAGES = 2006;
 
 /**
- * Le maximum de la pension du régime des cultes, l'année demandée : la
- * fraction de pension des périodes d'avant 1998 le proratise. Les arrêtés le
- * fixent de 1979 à 1997 ; depuis, il suit les revalorisations des pensions du
- * régime général, jusqu'à l'ancre que publie la caisse, puis les prix. Voir
- * `MaximumDesCultes` dans scenarios/actuel.py.
+ * Le maximum de la pension du régime des cultes, le mois demandé : la fraction
+ * de pension des périodes d'avant 1998 le proratise. Les arrêtés le fixent de
+ * 1979 à 1997, pour l'année ; depuis, il suit à leur date les revalorisations
+ * des pensions du régime général, jusqu'à l'ancre que publie la caisse, puis
+ * les prix. Voir `MaximumDesCultes` dans donnees/tables_du_droit.py.
  */
 export class MaximumDesCultes {
   constructor(paquet, macro, revalorisations) {
@@ -1848,10 +1848,10 @@ export class MaximumDesCultes {
   }
 
   /**
-   * Le montant annuel en vigueur au 1er janvier de l'année, et sa fiabilité,
-   * ou `null` avant la création du régime.
+   * Le montant annuel en vigueur au 1er du mois, et sa fiabilité, ou `null`
+   * avant la création du régime.
    */
-  valeur(annee) {
+  valeur(annee, mois = 1) {
     if (this._table[String(annee)] !== undefined) {
       return this._table[String(annee)];
     }
@@ -1863,7 +1863,7 @@ export class MaximumDesCultes {
     const [valeur, fiabilite] = this._table[String(ancre)];
     if (ancre <= MaximumDesCultes.DERNIER_ARRETE) {
       const [coefficient, fiabiliteRevalorisations] = this.revalorisations.generale(
-        `${ancre}-01-01`, `${annee}-01-01`, false, valeur / 12);
+        `${ancre}-01-01`, `${annee}-${String(mois).padStart(2, "0")}-01`, false, valeur / 12);
       return [valeur * coefficient, Math.min(fiabilite, fiabiliteRevalorisations)];
     }
     return [valeur * this.macro.coefficientPrix(ancre, annee), fiabilite];

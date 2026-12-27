@@ -351,8 +351,9 @@ def test_les_six_pour_cent_de_1982_ne_relevent_pas_la_pension_minimum(simulateur
         return next(r.aujourd_hui for r in vivante.regimes if r.regime == "regime_general")
 
     def revalorisee(annee: int) -> float:
+        """Les revalorisations d'après la date d'effet, que celle de ce jour-là précède."""
         return simulateur.scenario_actuel.revalorisations_pensions.generale(
-            date(1970, 1, 1), date(annee, 12, 31), False, None)[0]
+            date(1970, 4, 1), date(annee, 12, 31), False, None)[0]
 
     assert servie(1981) == pytest.approx(general.montant * revalorisee(1981))
     assert servie(1983) == pytest.approx(general.montant * revalorisee(1983))

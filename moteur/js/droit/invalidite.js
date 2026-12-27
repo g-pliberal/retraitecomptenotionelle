@@ -393,11 +393,11 @@ export function regimeDeLaPensionDInvalidite(moteur, carriere) {
 }
 
 /**
- * La pension d'invalidité que ce régime servait au mois `effet`, en euros par
- * an, et la fiabilité de sa revalorisation : `taux` du salaire annuel moyen de
- * ses `annees` années d'avant celle où elle commence, formé au 1er janvier de
- * cette année par la règle de la pension de vieillesse, puis revalorisé comme
- * les pensions. Voir `pension_d_invalidite_servie` du Python.
+ * La pension d'invalidité que ce régime servait au mois `effet`, celui de la
+ * liquidation, en euros par an, et la fiabilité de sa revalorisation : `taux`
+ * du salaire annuel moyen de ses `annees` années d'avant celle où elle
+ * commence, formé par la règle de la pension de vieillesse, puis revalorisé
+ * comme les pensions. Voir `pension_d_invalidite_servie` du Python.
  *
  * @returns {[number, number]}
  */
@@ -413,8 +413,12 @@ export function pensionDInvaliditeServie(moteur, carriere, regime, taux, annees,
     debut.rang >= depuisLe.rang ? premiere : null, annees);
   const premier = (annee, mois) => `${String(annee).padStart(4, "0")}-`
     + `${String(mois).padStart(2, "0")}-01`;
+  // Le salaire moyen a ses coefficients du 1er janvier, ou du mois de la
+  // liquidation quand la pension commence la même année (`salaireDeReference`) :
+  // les revalorisations servies sont celles d'après.
+  const moisDuSalaire = debut.annee === effet.annee ? effet.mois : 1;
   const [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
-    premier(debut.annee, 1), premier(effet.annee, effet.mois), false, Infinity);
+    premier(debut.annee, moisDuSalaire), premier(effet.annee, effet.mois), false, Infinity);
   return [taux * salaire * coefficient, fiabilite];
 }
 

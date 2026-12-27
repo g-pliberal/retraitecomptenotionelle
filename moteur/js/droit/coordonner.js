@@ -134,11 +134,15 @@ export function coordinationDesRegimesSpeciaux(moteur, carriere) {
 export const REGIMES_FERMES_AU_DROIT_COMMUN = new Map([
   ["cci_paris", "salarie_prive_non_cadre"],
 ]);
-/** Le régime est-il de ceux que le droit commun a repris, à la date de cette pension ? */
-export function reprisAuDroitCommun(moteur, code, carriere) {
+/** Le régime est-il de ceux que le droit commun a repris, pour une pension de cette année ? */
+export function fermeAuDroitCommun(moteur, code, annee) {
   const extinction = REGIMES_FERMES_AU_DROIT_COMMUN.has(code)
     ? moteur.catalogue.obtenir(code).extinction : null;
-  return extinction !== null && carriere.anneeLiquidation >= extinction;
+  return extinction !== null && annee >= extinction;
+}
+/** Le régime est-il de ceux que le droit commun a repris, à la date de cette pension ? */
+export function reprisAuDroitCommun(moteur, code, carriere) {
+  return fermeAuDroitCommun(moteur, code, carriere.anneeLiquidation);
 }
 /**
  * Pour qui a quitté son régime après le 28 janvier 1950 (décret n° 50-133) ;

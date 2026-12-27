@@ -424,8 +424,7 @@ approximations:
 - version: [regime_forfaitaire, alignement_de_1998, decret_de_2006, decret_de_2010]
   ecart: >-
     Le maximum de 1998 à 2025 est revalorisé sans l'arrondi de la caisse, à deux
-    centimes par mois près en 2026. Le modèle prend le maximum et le minimum
-    contributif de l'année de la date d'effet.
+    centimes par mois près en 2026.
   effet: non mesuré
 - version: [regime_forfaitaire, alignement_de_1998]
   ecart: >-
@@ -553,9 +552,11 @@ code:
     `fractions_des_cultes` : la pension de la CAVIMAC est la somme de deux fractions
     (`droit/cultes.py`). Celle d'après 1997 est celle du régime général, sur le salaire
     annuel moyen des seules années d'après 1997 et leur durée, enfants compris ; elle seule
-    porte le minimum contributif. Celle d'avant 1998 est le maximum de l'année au prorata
-    des trimestres d'avant 1998 — cent cinquante jusqu'au 31 octobre 2006, la durée de
-    R. 351-6 ensuite —, décotée comme l'autre quand le taux n'est pas plein, surcotée et
+    porte le minimum contributif. Celle d'avant 1998 est le maximum en vigueur à la date
+    d'effet — un arrêté par an jusqu'en 1997, puis chaque revalorisation des pensions à sa
+    date — au prorata des trimestres d'avant 1998 — cent cinquante jusqu'au 31 octobre
+    2006, la durée de R. 351-6 ensuite —, décotée comme l'autre quand le taux n'est pas
+    plein, surcotée et
     majorée jusqu'au minimum contributif quand il l'est : le majoré pour les trimestres
     cotisés de 1979 à 1997, au seuil de cotisés que la fiche minimum_contributif porte
     à la date d'effet, aucun jusqu'au 31 mars 2009, cent vingt ensuite.

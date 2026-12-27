@@ -100,7 +100,7 @@ export function fractionDAvant1998(moteur, carriere, duree, proratisation, tauxP
     return null;
   }
   const annee = carriere.anneeLiquidation;
-  const lu = moteur.maximumDesCultes.valeur(annee);
+  const lu = moteur.maximumDesCultes.valeur(annee, carriere.moisLiquidation);
   if (lu === null) {
     return null;
   }

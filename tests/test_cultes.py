@@ -76,6 +76,28 @@ def test_le_maximum_suit_les_arretes_puis_les_pensions(simulateur):
         452.15 * 12 * simulateur.macro.coefficient_prix(2026, 2030), rel=1e-12)
 
 
+def test_le_maximum_est_celui_du_mois_du_depart(simulateur):
+    """Depuis 1998, les revalorisations des pensions portent le maximum (décret
+    n° 2006-1325, art. 2, VIII) à leur date, qui n'est pas toujours le 1er
+    janvier : le 1er avril en 2013, de 1,3 %. Un député le dit de « 382,83 euros /
+    mois pour 160 trimestres » avant la revalorisation d'octobre 2015 (question
+    n° 90525, Journal officiel du 27 octobre 2015, p. 7991) ; la caisse arrondit
+    le trimestre. Né en mars 1949, ministre du culte depuis ses vingt ans, parti
+    à soixante-quatre ans, le 1er avril 2013 : sa fraction d'avant 1998 est au
+    maximum de ce jour, et celle de qui part un mois plus tôt, à celui d'avant."""
+    maximum = simulateur.scenario_actuel.maximum_des_cultes
+    avril, mars = maximum.valeur(2013, 4)[0], maximum.valeur(2013, 3)[0]
+    assert avril / 12 == pytest.approx(382.83, abs=0.05)
+    assert avril == pytest.approx(mars * 1.013, rel=1e-12)
+    assert maximum.valeur(2015, 9)[0] == pytest.approx(avril, rel=1e-12)
+    # Un arrêté le fixe pour l'année entière, jusqu'en 1997.
+    assert maximum.valeur(1990, 7) == maximum.valeur(1990)
+    for mois_plus_tot, montant in ((0, avril), (1, mars)):
+        pension = _cavimac(simulateur.scenario_actuel.calculer(_carriere(
+            simulateur, 1949, 20, 64 - mois_plus_tot / 12, mois_naissance=3)))
+        assert f"avant 1998, maximum {montant:,.2f} € × " in pension.detail
+
+
 def test_la_part_de_l_ecart_monte_avec_la_generation():
     """Le V du décret n° 2006-1325 : rien avant 1939, 20 % de l'écart né en
     1939, autant de plus chaque année, l'écart entier depuis 1943."""

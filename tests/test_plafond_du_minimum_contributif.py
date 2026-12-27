@@ -284,15 +284,15 @@ def test_la_pension_servie_a_son_plancher_y_compte_a_ce_plancher(
 
 def test_l_autre_regime_sert_alors_ce_qui_reste_sous_le_plafond(simulateur):
     """Dix-sept ans à l'État, six dans le privé puis salariée agricole, retraite progressive à
-    soixante-trois ans, départ à soixante-cinq en mai 2014. Le minimum réduit laisserait le régime
-    général 42,95 € sous la pension provisoire de 2012 : il sert celle-ci, revalorisée de 2,1 % et
-    de 1,3 %, avec ses 13,75 % de surcote, et le minimum des salariés agricoles amène le total au
-    plafond."""
+    soixante-trois ans, départ à soixante-cinq en mai 2014. Le minimum réduit laisserait au régime
+    général 8,24 € de moins que la pension provisoire de mai 2012, dont les salaires ont déjà les
+    2,1 % d'avril : il sert celle-ci, revalorisée de 1,3 % en 2013, avec ses 13,75 % de surcote,
+    et le minimum des salariés agricoles amène le total au plafond."""
     servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.2), (PRIVE, 36.0, 0.2),
                      ("salarie_agricole", 42.0, 0.2), mois=5,
                      progressive={"age": 63.0, "quotite": 0.8})
     surcote = (0.2125 * (23530.14 * 0.75 * 67 + 6732.77 * 0.50 * 88)
-               + 1.021 * 1.013 * 0.1375 * 6492.75 * 0.50 * 24) / 161
+               + 1.013 * 0.1375 * 6492.75 * 0.50 * 24) / 161
     assert servi.total == pytest.approx(PLAFOND_2014 + surcote, abs=0.02)
 
 

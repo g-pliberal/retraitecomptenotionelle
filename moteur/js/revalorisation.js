@@ -351,7 +351,6 @@ export class PensionServie {
   coefficient(pension, anneeLiquidation, depart, jusqua, mensuel2019) {
     const code = pension.regime;
     const regime = this.catalogue.obtenir(code);
-    const debutAnnee = dateIso(anneeLiquidation, 1, 1);
     if (pension.points_de_la_grille) {
       // LA GRILLE DE L'EXERCICE (ASV, L. 645-5) : la pension servie vaut ses
       // points à la valeur de chaque exercice, que la date de liquidation
@@ -411,16 +410,20 @@ export class PensionServie {
     if (propre !== null) {
       return propre;
     }
+    // Ce que le montant du départ contient déjà ne s'y ajoute plus : la hausse du jour même est
+    // dans les salaires que ce jour a revalorisés (`departDesRevalorisations`).
+    const [depuis, compris] = liquider.departDesRevalorisations(
+      this.actuel, pension, moisDuJour(depart));
     if (regime.famille === "special") {
       const [coefficient, fiabiliteSerie] = this.revalorisations.generale(
-        depart, jusqua, true, mensuel2019,
+        depuis, jusqua, compris, mensuel2019,
       );
       const fiabilite = depart < DEBUT_REGLE_GENERALE_PUBLIC ? Fiabilite.ESTIMEE : fiabiliteSerie;
       return [coefficient, REGLE_REGIME_SPECIAL, fiabilite];
     }
     const [generale, fiabilite] = code === REGIME_DE_MAYOTTE
-      ? this._mayotte(debutAnnee, depart, jusqua, mensuel2019)
-      : this.revalorisations.generale(debutAnnee, jusqua, false, mensuel2019);
+      ? this._mayotte(depuis, jusqua, mensuel2019)
+      : this.revalorisations.generale(depuis, jusqua, compris, mensuel2019);
     // Les majorations forfaitaires de 1972 à 1982 venues jusqu'à l'échéance.
     let coefficient = generale;
     for (const [jour, taux] of majorationsForfaitaires(this.actuel, pension, depart)) {
@@ -466,21 +469,21 @@ export class PensionServie {
    * dans ses salaires (`coefficientRevalorisationDeMayotte`). Avant et après,
    * le régime général (article 13 récrit le 19 décembre 2012 : L. 161-23-1).
    */
-  _mayotte(debutAnnee, depart, jusqua, mensuel2019) {
+  _mayotte(depuis, jusqua, mensuel2019) {
     const arretes = (this.actuel.macro?._revalorisationDeMayotte ?? [])
       .map(([annee, mois, valeur]) => [dateIso(annee, mois, 1), valeur]);
     if (arretes.length === 0) {
-      return this.revalorisations.generale(debutAnnee, jusqua, false, mensuel2019);
+      return this.revalorisations.generale(depuis, jusqua, false, mensuel2019);
     }
     const premiere = arretes[0][0];
     const derniere = arretes[arretes.length - 1][0];
     const horsArretes = this.revalorisations.generalesJusqua(jusqua)
       .filter((ligne) => ligne.date_effet < premiere || ligne.date_effet > derniere);
     let [coefficient, fiabilite] = produit(RevalorisationsPensions.retenues(
-      horsArretes, debutAnnee, jusqua, false, mensuel2019,
+      horsArretes, depuis, jusqua, false, mensuel2019,
     ));
     for (const [date, valeur] of arretes) {
-      if (date > depart && date <= jusqua) {
+      if (date > depuis && date <= jusqua) {
         coefficient *= valeur;
         // Lus au Journal officiel : « haute » (`mayotte_revalorisation.csv`).
         fiabilite = Math.min(fiabilite, Fiabilite.HAUTE);
@@ -664,6 +667,11 @@ export function bonificationAuPlafondALEcheance(moteur, servie, pension, anneeLi
   const [aLaVeille] = servie.coefficient(pension, anneeLiquidation, debut,
     precedent(depuis), mensuel2019);
   return (part * plafond.valeur(derniere) / aLaVeille - auDepart) * coefficient;
+}
+
+/** Le mois (DateMois) du jour `jour` (AAAA-MM-JJ). */
+function moisDuJour(jour) {
+  return new DateMois(Number(jour.slice(0, 4)), Number(jour.slice(5, 7)));
 }
 
 /** Le jour qui précède `jour` (AAAA-MM-JJ). */

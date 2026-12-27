@@ -606,6 +606,24 @@ def test_la_pension_d_invalidite_d_avant_juin_1983_reste_un_plancher(simulateur)
         simulateur, premiere, 1982, (2002, 4), 0.3) < servie.montant < attendue
 
 
+def test_la_pension_d_invalidite_de_l_annee_du_depart_n_est_revalorisee_qu_une_fois(simulateur):
+    """Né le 15 juin 1918, salarié depuis ses trente-cinq ans, invalide en janvier 1978,
+    substitué le 1er juillet : la pension d'invalidité de janvier a reçu la revalorisation du
+    1er juillet 1978, une fois, et ses 50 % du salaire annuel moyen restent au-dessus d'une
+    pension de vieillesse de cent trimestres (L. 341-6, L. 341-15). Le modèle lit le salaire au
+    mois du départ, dont le coefficient a déjà cette revalorisation, à son arrondi près."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1918, mois_naissance=6, jour_naissance=15, sexe="H",
+        metiers=[Metier("salarie_prive_non_cadre", 35.0)],
+        age_liquidation=60.0, macro=simulateur.macro, interruptions={1978: "invalidite"})
+    assert facade.fait(carriere, "pension_d_invalidite").debut == DateMois(1978, 1)
+    assert carriere.date_liquidation == DateMois(1978, 7)
+    _, general = _general(simulateur, carriere)
+    assert "plancher de la pension substituée" in general.detail
+    assert general.montant == pytest.approx(
+        _pension_d_invalidite_a_la_main(simulateur, carriere, 1978, (1978, 7), 0.5), rel=1e-4)
+
+
 def test_la_categorie_se_declare_ou_se_presume(simulateur):
     """La catégorie de la pension d'invalidité fixe son taux : « 1°) invalides
     capables d'exercer une activité rémunérée ; 2°) invalides absolument
@@ -692,13 +710,14 @@ def _servie(simulateur, carriere, resultat, annee: int) -> float:
     return next(r.aujourd_hui for r in vivante.regimes if r.regime == "regime_general")
 
 
-def _revalorisee(simulateur, annee_d_effet: int, annee: int) -> float:
+def _revalorisee(simulateur, effet: DateMois, annee: int) -> float:
     """Ce que les revalorisations des pensions du régime général, seules, font
-    d'un montant de l'année d'effet, au 31 décembre de ``annee``."""
+    d'une pension prise au mois ``effet``, au 31 décembre de ``annee`` : celles
+    d'après ce mois, dont ses salaires et son minimum ont déjà le montant."""
     from datetime import date
 
     return simulateur.scenario_actuel.revalorisations_pensions.generale(
-        date(annee_d_effet, 1, 1), date(annee, 12, 31), False, None)[0]
+        date(effet.annee, effet.mois, 1), date(annee, 12, 31), False, None)[0]
 
 
 def _sur_la_duree_maximum(request) -> Simulateur:
@@ -748,9 +767,9 @@ def test_les_majorations_de_1972_a_1977_ne_relevent_pas_la_pension_d_invalidite(
     assert general.sur_la_duree_maximum
     assert base * trois < general.montant
     assert _servie(simulateur, carriere, resultat, 1978) == pytest.approx(
-        general.montant * _revalorisee(simulateur, 1969, 1978))
+        general.montant * _revalorisee(simulateur, DateMois(1969, 4), 1978))
     assert _servie(simulateur, carriere, resultat, 1983) == pytest.approx(
-        general.montant * 1.06 * _revalorisee(simulateur, 1969, 1983))
+        general.montant * 1.06 * _revalorisee(simulateur, DateMois(1969, 4), 1983))
 
     premiere = _ex_invalide(simulateur, 1909, 36.0, 0.3, range(1960, 1970), 60.0,
                             declaree={"pension": 50 + 10 / 12, "categorie": 1})
@@ -758,7 +777,7 @@ def test_les_majorations_de_1972_a_1977_ne_relevent_pas_la_pension_d_invalidite(
     assert "plancher" not in servie.detail
     assert servie.sur_la_duree_maximum
     assert _servie(simulateur, premiere, resultat, 1983) == pytest.approx(
-        servie.montant * trois * 1.06 * _revalorisee(simulateur, 1969, 1983))
+        servie.montant * trois * 1.06 * _revalorisee(simulateur, DateMois(1969, 4), 1983))
 
 
 def test_les_six_pour_cent_de_1982_ne_relevent_pas_l_avts_de_l_ex_invalide(simulateur):
@@ -784,9 +803,9 @@ def test_les_six_pour_cent_de_1982_ne_relevent_pas_l_avts_de_l_ex_invalide(simul
     assert max(general.montant - minimum.montant,
                plancher.pension_d_invalidite) * 1.06 < avts
     assert _servie(simulateur, carriere, resultat, 1981) == pytest.approx(
-        avts * _revalorisee(simulateur, 1969, 1981))
+        avts * _revalorisee(simulateur, DateMois(1969, 4), 1981))
     assert _servie(simulateur, carriere, resultat, 1983) == pytest.approx(
-        avts * _revalorisee(simulateur, 1969, 1983))
+        avts * _revalorisee(simulateur, DateMois(1969, 4), 1983))
 
 
 #: Ce que les requêtes du plancher ne disent pas : les réglages des témoins.

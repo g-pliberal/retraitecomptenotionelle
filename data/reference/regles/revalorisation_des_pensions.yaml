@@ -28,7 +28,11 @@ effet: >-
   dans toute pension servie avant le départ déclaré, à venir compris : jusqu'au
   24 décembre 2026, elle s'arrêtait au coefficient de janvier 2026, et la pension d'un
   militaire né en 1980, servie dès quarante ans, valait à son départ du privé, à
-  soixante-quatre ans, 973 € par mois au lieu de 1 330, en euros de 2026. La LFSS 2026
+  soixante-quatre ans, 973 € par mois au lieu de 1 330, en euros de 2026. Jusqu'au
+  27 décembre 2026 encore, une pension prise un jour de revalorisation en cours d'année,
+  ou plus tard dans l'année, la recevait deux fois, dans ses salaires et sur son montant :
+  le salarié du privé né en janvier 1957, parti en juillet 2022 avec 22 487 € par an, en
+  avait 23 386 en décembre. La LFSS 2026
   n'a pas dérogé à L. 161-25 pour 2026 : la recherche dans l'index LEGI ne trouve
   aucune version dérogatoire, et la circulaire Cnav applique la règle ordinaire.
 sources:
@@ -98,6 +102,19 @@ sources:
       L. 161-23-1, version en vigueur au 1er janvier 2026 (LEGIARTI000051289722),
       lue dans l'index LEGI du dépôt
     date: 2026-01-01
+  - type: legifrance
+    reference: >-
+      Le même coefficient, le même jour, pour les pensions servies et pour les salaires de
+      celles qui commencent : loi n° 2008-1330 du 17 décembre 2008, article 6
+      (JORFARTI000019943000), « les pensions mentionnées à ces articles, liquidées avec
+      entrée en jouissance antérieure au 1er septembre 2008, les cotisations et salaires
+      [...] qui servent de base au calcul des pensions dont l'entrée en jouissance est
+      postérieure à cette même date [...] sont revalorisés au 1er septembre 2008 du
+      coefficient de 1,008 » ; loi n° 2022-1158 du 16 août 2022, article 9, I
+      (JORFARTI000046186749), « les montants des prestations, allocations ou aides
+      individuelles ainsi que les éléments intervenant dans leur calcul [...] sont
+      revalorisés, le 1er juillet 2022, par application d'un coefficient égal à 1,04 »
+    date: 2026-12-27
   - type: autre
     reference: >-
       Cnav, base de législation, barème « Coefficients de revalorisation des retraites
@@ -129,7 +146,8 @@ textes_a_rattacher:
     L. 16 CPCMR, trois rédactions (LEGIARTI000006362709, LEGIARTI000006362710, LEGIARTI000019959484)
 - reference: >-
     décrets n° 2003-1304, 2005-166, 2006-316 et 2007-60 ; loi n° 2008-1330, art.
-    6
+    6 (JORFARTI000019943000)
+- reference: loi n° 2022-1158, art. 9 (JORFARTI000046186749)
 code:
   moteur: >-
     `RevalorisationsPensions` lit les coefficients des pensions servies, date par date,
@@ -142,24 +160,32 @@ code:
     de son point, publiée puis projetée, pour un régime en points qui en publie une ;
     pour la fonction publique, la péréquation par le point d'indice jusqu'en 2003, les
     décrets de 2004 à 2008, puis L. 161-23-1
-    (`PensionServie._fonction_publique`) ; L. 161-23-1 depuis le départ pour un régime
-    spécial ; depuis le 1er janvier de l'année du départ, majorations forfaitaires de
-    1972 à 1982 comprises, pour les autres, que le texte rattache à L. 161-23-1
-    (`REGIMES_REGLE_GENERALE`) ou non. `faire_vivre` mène ainsi la pension de départ
-    jusqu'à l'année demandée, et `pension_aujourd_hui` sert au simulateur la pension
+    (`PensionServie._fonction_publique`) ; L. 161-23-1 pour les autres, majorations
+    forfaitaires de 1972 à 1982 comprises, que le texte les y rattache
+    (`REGIMES_REGLE_GENERALE`) ou non. Les revalorisations que le montant du départ contient
+    déjà ne s'y ajoutent plus (`departDesRevalorisations`) : des salaires portés au compte,
+    celles que la colonne en vigueur leur a données ; d'une valeur que la caisse date du
+    mois, celle du jour. Au régime spécial, tout autre montant reçoit ensuite celle du jour :
+    un dernier traitement, une valeur lue à l'année, des salaires que le modèle ne revalorise
+    pas jusqu'au départ (clercs partis avant février 1977, chambre de commerce de Paris depuis
+    2006). Ailleurs, un dernier traitement ne reçoit que celles d'après le départ, et un
+    montant lu à l'année, celles d'après le 1er janvier. `faire_vivre` mène ainsi la pension
+    de départ jusqu'à l'année demandée, et `pension_aujourd_hui` sert au simulateur la pension
     d'aujourd'hui.
   javascript: >-
     moteur/js/revalorisation.js : RevalorisationsPensions,
     RevalorisationsPensions.generale, RevalorisationsPensions.generalesJusqua,
     PensionServie, PensionServie.coefficient,
     PensionServie._fonctionPublique, REGIMES_REGLE_GENERALE, REGIMES_FONCTION_PUBLIQUE,
-    faireVivre, pensionAujourdhui
+    faireVivre, pensionAujourdhui ; moteur/js/droit/liquider.js : departDesRevalorisations,
+    salairesPortesAuCompte
   parametres: >-
     legislation/revalorisation_pensions.csv : date_effet, coefficient,
     mensuel_superieur_a, mensuel_au_plus ;
     legislation/revalorisation_pensions_fonction_publique.csv : date_effet, coefficient
   tests:
   - tests/test_revalorisation.py
+  - tests/test_revalorisation_du_jour.py
   - tests/test_reversion.py
   - tests/test_departs.py
   - tests/test_invalidite.py

@@ -3824,6 +3824,64 @@ function detailDeLaCoordination(moteur, carriere, [siens, ...speciales]) {
     + ` (${texte})`;
 }
 
+/**
+ * Les salaires que la période liquide sont-ils PORTÉS AU COMPTE, et revalorisés par les
+ * coefficients des arrêtés jusqu'au mois de la date d'effet ? Un régime qui liquide sur le
+ * dernier traitement ne porte rien à un compte : lui appliquer ceux du régime général serait
+ * une erreur de catégorie.
+ */
+function salairesPortesAuCompte(periode) {
+  return periode.salaire_reference !== "derniers_6_mois"
+    && periode.salaire_reference !== "dernier_salaire";
+}
+
+/**
+ * Le jour après lequel les revalorisations s'ajoutent au montant de cette pension, qui commence
+ * le mois `effet` (DateMois), et si celle de ce jour s'y ajoute aussi : `[jour, compris]`. Le
+ * même coefficient porte les pensions « liquidées avec entrée en jouissance antérieure » et les
+ * salaires de celles qui commencent (loi n° 2008-1330, article 6) : ce que le montant du départ
+ * contient déjà ne s'y ajoute plus.
+ *
+ * - Des salaires portés au compte s'arrêtent à la colonne que la caisse leur oppose : une hausse
+ *   que les colonnes publiées n'ont pas, comme celle d'avril 1958, s'ajoute donc ensuite.
+ * - Des salaires que le modèle ne revalorise pas jusqu'au départ reçoivent la hausse du jour
+ *   même : ceux des clercs partis avant février 1977 (décret n° 51-721, article 22 : « le salaire
+ *   annuel moyen réellement perçu »), et ceux de la chambre de commerce de Paris, laissés aux
+ *   euros de 2005 depuis 2006 (`cci_paris_transfert_2006`).
+ * - Une valeur que la caisse date du mois contient celle du jour : le trimestre des mines, et la
+ *   fraction d'autres pensions du régime additionnel des maîtres (R. 914-140 du code de
+ *   l'éducation). Lue à l'année, elle vaut au 1er janvier.
+ * - Un dernier traitement ne reçoit rien d'avant le départ.
+ * - Au régime spécial, la hausse du jour même s'ajoute aux deux derniers.
+ */
+export function departDesRevalorisations(moteur, pension, effet) {
+  const code = pension.regime;
+  const jour = dateIso(effet.annee, effet.mois, 1);
+  if (code === retrep.REGIME_ADDITIONNEL || code === REGIME_DE_MAYOTTE) {
+    return [jour, false];
+  }
+  const regime = moteur.catalogue.obtenir(code);
+  const special = regime.famille === "special";
+  const periode = periodeDeLiquidation(regime, effet);
+  if (periode?.bareme_trimestre
+      && moteur.baremesTrimestre.valeurs(periode.bareme_trimestre, effet) !== null) {
+    return [jour, false];
+  }
+  if (periode === null || pension.type_calcul !== "annuites"
+      || periode.salaire_reference === "sans_objet") {
+    return special ? [jour, true] : [dateIso(effet.annee, 1, 1), false];
+  }
+  if (!salairesPortesAuCompte(periode)) {
+    return [jour, special];
+  }
+  if (periode.salaires_reellement_percus
+      || coordonner.fermeAuDroitCommun(moteur, code, effet.annee)) {
+    return [jour, true];
+  }
+  const colonne = moteur.macro.colonneDeRevalorisationEnVigueur(effet.annee, effet.mois);
+  return [colonne === null ? jour : dateIso(colonne.annee, colonne.mois, 1), false];
+}
+
 export function salaireDeReference(moteur, code, carriere, periode, anneeLiquidation, plafonner,
   generation = null, avpf = true, membres = null, enfantsMajores = 0,
   depuis = null, anneesRetenues = null, plancher = false, affilieAvant2016 = false,
@@ -3852,13 +3910,10 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     || (membres ?? []).some((membre) => porteLesParentsAuFoyer(
       moteur, membre, carriere.dateLiquidation)));
   // Les coefficients des arrêtés ne valent que pour un salaire PORTÉ AU
-  // COMPTE. Un régime qui liquide sur le dernier traitement ne porte rien à
-  // un compte : lui appliquer les coefficients du régime général serait une
-  // erreur de catégorie. Le traitement d'un FONCTIONNAIRE suit le point
-  // d'indice — l'agent garde son indice — ; les autres régimes à dernier
-  // salaire restent sur les prix, avec la réserve de `docs/limites.md`.
-  const porteAuCompte = periode.salaire_reference !== "derniers_6_mois"
-    && periode.salaire_reference !== "dernier_salaire";
+  // COMPTE (`salairesPortesAuCompte`). Le traitement d'un FONCTIONNAIRE suit
+  // le point d'indice — l'agent garde son indice — ; les autres régimes à
+  // dernier salaire restent sur les prix, avec la réserve de `docs/limites.md`.
+  const porteAuCompte = salairesPortesAuCompte(periode);
   const suitLePoint = !porteAuCompte
     && moteur.catalogue.contient(code)
     && moteur.catalogue.obtenir(code).famille === "fonction_publique";
