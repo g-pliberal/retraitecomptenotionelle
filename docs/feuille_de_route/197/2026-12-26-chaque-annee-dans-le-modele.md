@@ -61,7 +61,10 @@ DREES relève à chaque caisse (`pensions_moyennes.csv`) : le modèle sert aux c
 militaires la leur à 3 % près, chaque année de 2010 à 2024, quand il était un huitième à un
 cinquième trop bas en 2010. Celle de la Cnav a pris la bonne pente : +9,4 % de 2004 à 2018, prix
 déduits, +9,8 % dans le modèle, contre +15,7 % quand tout pesait comme en 2025. Le jaune : les
-pensions en cours en 2016, de 10 à 16 % trop basses, sont à 3,5 % près (tableau A-4).
+pensions en cours en 2016, de 10 à 16 % trop basses, sont à 3,5 % près (tableau A-4). Cinq
+confrontations au panorama de la DREES ont rougi `main` à l'envoi, que ni les tests rapides ni le
+filet ne jouent : remesurées le 27 décembre. L'une disait la pension de l'État civil de 5 % trop
+basse en 2024 ; elle est la publiée, à 1 % près.
 
 **Trois phrases du site** que ces chiffres rendaient fausses ont été corrigées, leur test d'abord :
 la page « Coût » disait les poids réglés sur 2025 ; elle disait « de 2026 à 2032 » d'années qui ne se
@@ -76,7 +79,8 @@ suivent pas ; et le simulateur, « n'en paient que 100 % » quand il manque 6 �
   1 325 en moyenne. Il a pourtant leurs services et leur indice moyens. La piste : un seul agent ne
   rend pas leur diversité. Plus d'un quart de ces pensions sont portées au minimum garanti, plus
   d'un quart ont une surcote, de 154 à 213 € par mois, et les services vont de 90 trimestres aux
-  sédentaires ordinaires à 116 aux carrières longues.
+  sédentaires ordinaires à 116 aux carrières longues. Des retraités nés en 1953, 22 % ont le minimum
+  garanti à la CNRACL (panorama de 2026, fiche 8, tableau 2) ; aucun dans la grille.
 - Quatre pensions moyennes n'ont pas la pente de la DREES, prix déduits : la complémentaire des
   indépendants (−6 % de 2013 à 2024, +49 % dans le modèle), celle des exploitants agricoles (+72 %
   de 2014 à 2024, +10 %), leur retraite de base (+5 % de 2004 à 2024, +14 %) et la SNCF (+16 %,

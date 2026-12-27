@@ -118,7 +118,10 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   exemples d'OpenFisca et des caisses passent au pont, fonction par fonction,
   par `pont.droit` (action 161). Le
   coût et ses confrontations (`test_cout.py`, `test_facteurs_depense.py`,
-  `test_affirmations.py` : huit minutes sans mémoire) restent à GitHub.
+  `test_affirmations.py` : huit minutes sans mémoire) restent à GitHub, sauf
+  pour qui change la grille ou ses poids : il les joue, avec ses contrôles
+  contre la DREES, une minute, `test_controle_drees_panorama.py`,
+  `test_controle_ancetre.py` et `test_controle_eacr.py`.
 - **Une fonction écrite des deux côtés** (`scripts/jumeaux_gardees.yaml`) :
   la liste nomme, pour chacune, le fichier Python qui la lit et le test qui
   confronte ses deux exemplaires (`tests/test_jumeaux_au_bit.py`) ; une
