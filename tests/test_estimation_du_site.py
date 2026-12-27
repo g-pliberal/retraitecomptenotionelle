@@ -704,7 +704,7 @@ CONDUCTEUR = {"naissance": "1975-05-15", "statut": "agent_sncf", "debut": "1997-
               "metier2_debut": "2010-06", "metier2_statut": "profession_liberale",
               "liquidation": "2039-06"}
 CONDUCTEUR_DE_1968 = {**CONDUCTEUR, "naissance": "1968-05-15", "debut": "1990-06",
-                      "metier2_debut": "2003-06", "liquidation": "2032-06"}
+                      "liquidation": "2032-06"}
 MILITAIRE = {**CONDUCTEUR, "naissance": "1980-05-15", "statut": "militaire",
              "debut": "2002-06", "metier2_debut": "2020-06", "liquidation": "2044-06"}
 
@@ -781,6 +781,17 @@ def test_un_regime_dont_les_ages_sont_passes_ne_tait_pas_les_autres():
     assert _par_regime(MILITAIRE) == [
         (64.0, "2044-06", [("cnavpl", "legal", "taux_plein")]),
         (67.0, "2047-06", [("cnavpl", "automatique")])]
+
+
+def test_l_agent_sans_pension_de_son_regime_a_les_ages_du_regime_general():
+    """Le même agent de conduite, parti en juin 2003 après treize ans : il en fallait quinze
+    (SNCF, décret n° 2008-639, article 3). Ses années valent une pension de coordination, aux
+    règles du régime général (code de la sécurité sociale, D. 173-2) ; ses âges et sa durée sont
+    ceux de la CNAVPL, et aucun régime n'est à nommer."""
+    departs, = _departs_du_portage([{**CONDUCTEUR_DE_1968, "metier2_debut": "2003-06"}])
+    assert [(depart.quoi, pytest.approx(depart.age), depart.par_regime) for depart in departs] == [
+        (("legal",), 63.75, None), (("taux_plein",), 65 + 1 / 12, None),
+        (("automatique",), 67.0, None)]
 
 
 def test_des_regimes_qui_ont_les_memes_ages_font_les_memes_departs():
