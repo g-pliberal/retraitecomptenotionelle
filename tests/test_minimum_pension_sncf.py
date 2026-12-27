@@ -239,13 +239,26 @@ def test_ce_minimum_ne_se_perd_pas_a_l_age_de_la_conduite(
 def test_la_majoration_pour_enfants_se_calcule_sur_le_minimum(simulateur):
     """« Les pensionnés ayant élevé trois enfants [...] bénéficient d'une
     majoration de 10 % de leur pension » (article 16) : de la pension portée au
-    minimum."""
-    _, resultat, _, minimum = _liquider(simulateur, 1955, 55.0, _agent(20.0), enfants=3)
+    minimum, tant que le salaire de l'agent la dépasse d'un dixième."""
+    _, resultat, _, minimum = _liquider(
+        simulateur, 1955, 55.0, _agent(20.0, salaire=0.45), enfants=3)
     assert minimum is not None
     majoration = next(a for a in resultat.avantages_appliques
                       if a.code == "majoration_enfants")
     assert dict(majoration.par_regime)["sncf"] == pytest.approx(
         0.10 * MINIMUM_FEVRIER_2010, abs=0.01)
+
+
+def test_le_minimum_au_dela_du_salaire_n_est_pas_majore(simulateur):
+    """La majoration « ne peut, en s'ajoutant à la pension, porter le montant de
+    celle-ci au-delà de la rémunération servant de base au calcul de la pension »
+    (article 16) : le minimum passe déjà le salaire de l'agent payé au tiers du
+    salaire moyen, et ses trois enfants n'y ajoutent rien."""
+    _, resultat, pensions, minimum = _liquider(
+        simulateur, 1955, 55.0, _agent(20.0), enfants=3)
+    assert minimum is not None
+    assert pensions["sncf"].montant == pytest.approx(MINIMUM_FEVRIER_2010, abs=0.01)
+    assert not [a for a in resultat.avantages_appliques if a.code == "majoration_enfants"]
 
 
 #: Les mêmes carrières, au formulaire : l'agent présumé né le 15 du mois.
