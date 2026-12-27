@@ -2,37 +2,87 @@ schema_version: 1
 id: chomage_non_indemnise
 intitule: >-
   Avant 1980, le chômage involontaire constaté valide un trimestre par cinquante
-  jours, quatre par an, sans autre limite ; depuis, la première période, continue ou non, vaut quatre trimestres au plus pour les périodes d'avant
-  2011 et six depuis ; chaque période ultérieure ne compte que si elle suit sans
-  interruption un chômage indemnisé, quatre trimestres au plus, vingt pour l'assuré
-  de cinquante-cinq ans qui a vingt ans de cotisations et ne relève plus d'aucun
-  régime.
+  jours, quatre par an, sans autre limite ; depuis, la période qui suit sans
+  interruption un chômage indemnisé vaut quatre trimestres au plus, vingt pour l'assuré
+  qui a cinquante-cinq ans à la fin de son indemnisation et vingt ans de cotisations,
+  jusqu'à ce qu'il retravaille ; et la première période de qui n'était pas indemnisé,
+  continue ou non, quatre au plus pour les périodes d'avant 2011, six depuis ; rien à
+  partir de l'âge du taux plein.
 regimes: [msa_salaries, regime_general]
 etat: transcrite
 effet: >-
   Carrières coupées de chômage non indemnisé. Le modèle validait quatre trimestres
   par année ainsi déclarée, sans limite : huit ans en faisaient trente-deux, là
   où le droit en compte six au plus. Les trimestres qu'un relevé de carrière porte
-  font foi et ne sont pas limités. Il ne validait rien avant 1980, où le b de
+  font foi : ils ne sont pas limités, et entrent dans la limite des années qui les
+  suivent. Il ne validait rien avant 1980, où le b de
   R. 351-12, 4°, valide le chômage involontaire constaté sans les limites du d
   (écart relevé le 22 novembre 2026 au parcours chômage d'Info Retraite, tranché
-  au texte). `test_le_chomage_non_indemnise_ne_valide_que_dans_les_limites_de_r_351_12`
-  et son double JavaScript tiennent les sept cas.
+  au texte). Depuis le 27 décembre 2026 (action 193), le chômeur en fin de droits
+  valide un an, cinq après cinquante-cinq ans, même quand c'est son premier chômage
+  sans indemnité, comme la Cnav le fait : le modèle lui comptait la première période,
+  six trimestres depuis 2011, sans l'extension de cinq ans. Il lisait aussi les
+  cinquante-cinq ans un an trop tôt, comptait les vingt ans de cotisations sans
+  s'arrêter à quatre trimestres par an, ramenait à un an le senior qui retravaille
+  ensuite, quand il garde les trimestres d'avant sa reprise, et validait encore après
+  l'âge du taux plein.
+  `test_le_chomage_non_indemnise_ne_valide_que_dans_les_limites_de_r_351_12`
+  et son double JavaScript tiennent les cas.
 sources:
   lu_le: 2026-09-23
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    Trois approximations. Les périodes se lisent à l'année civile, une série d'années
-    consécutives faisant une période. La condition d'âge — être plus jeune que l'âge
-    du taux plein de L. 351-8, 1° — n'est pas appliquée, les carrières du modèle
-    s'arrêtant avant. Et une première période qui suit un chômage indemnisé garde
-    la limite de la première période, sans l'extension de cinq ans que le texte
-    réserve aux périodes ultérieures. Avant 1980, le chômage « constaté » du b
+    Quatre approximations. Les périodes se lisent à l'année civile, une série d'années
+    consécutives faisant une période : une année de maladie entre deux années de
+    chômage la ferme, comme une année de travail. La première période s'ouvre aussi à
+    qui a été indemnisé, a retravaillé, puis s'est trouvé sans indemnité : la lettre du
+    texte ne l'écarte pas, la circulaire réserve ce cas à qui « n'a jamais été
+    indemnisé ». L'activité ouverte pendant l'indemnisation et gardée ensuite vaut
+    reprise, et ne laisse rien valider : la circulaire ne le dit que de celle que l'assuré
+    « reprend […] avant l'expiration de ces délais », et la lettre du décret, qui n'attache
+    qu'aux cinq ans la condition de ne pas relever « à nouveau d'un régime obligatoire »,
+    laisserait un an ; celle qu'il avait avant son chômage et le mandat d'un élu
+    n'arrêtent rien. Avant 1980, le chômage « constaté » du b
     (l'inscription comme demandeur d'emploi) est pris tel que l'assuré le déclare.
-    Chercher la circulaire Cnav d'application
-    de 2011 et son exemple.
+  - >-
+    La lettre du texte ouvrirait la première période, six trimestres, à qui vient de
+    perdre son indemnisation pour la première fois, et réserverait les cinq ans aux
+    périodes « ultérieure[s] » ; c'est la lecture de l'étude d'impact de 2020, dont la
+    carrière heurtée reste « un an et demi » au chômage non indemnisé après l'ASS. La
+    caisse distingue, elle, qui « n'a jamais été indemnisé » de qui « a cessé d'être
+    indemnisé », et le site service-public.fr la suit : le modèle fait comme elle.
+    Chercher la circulaire Cnav de 2011 et celle du 10 avril 1980 (n° 39-80) : ce que
+    garde le senior qui retravaille avant cinq ans, que la fiche de 2017 dit en une
+    phrase (« il cesse alors de bénéficier des trimestres assimilés »).
   lectures:
+  - type: circulaire_cnav
+    reference: >-
+      circulaire n° 2017-1 du 13 janvier 2017, fiche 3.3, point 2, dans la copie du Gisti, le
+      site de la Cnav étant en maintenance : « Le chômeur n'a
+      jamais été indemnisé (première période de chômage non indemnisé). Cette validation
+      peut intervenir une seule fois dans la carrière si l'intéressé n'a pas obtenu
+      auparavant la validation d'une période de chômage non indemnisé faisant suite à une
+      période de chômage indemnisé » ; « Le chômeur a cessé d'être indemnisé. Les périodes
+      de chômage non indemnisé qui font suite, sans interruption, à une période de chômage
+      indemnisé sont prises en compte : dans la limite d'un an suivant la date de cessation
+      de l'indemnisation ; dans la limite de cinq ans si l'assuré : a au moins 55 ans à la
+      date de cessation de l'indemnisation ; et justifie d'une durée de cotisations tous
+      régimes de base confondus d'au moins 20 années (80 trimestres) ; et ne relèvent pas à
+      nouveau d'un régime obligatoire d'assurance vieillesse. Si l'assuré reprend une
+      activité avant l'expiration de ces délais, il cesse alors de bénéficier des
+      trimestres assimilés »
+    url: https://www.gisti.org/IMG/pdf/circulaire_cnav_2017_01_13012017_fiche_3_3.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      service-public.fr, fiche F31249, « Retraite dans le secteur privé : prise en compte
+      des périodes de chômage » : la première période pour qui n'a jamais été indemnisé ;
+      « Les périodes de chômage non indemnisé qui suivent directement une période de
+      chômage indemnisé sont prises en compte [...] dans la limite d'un an », ou « de 5
+      ans » aux trois mêmes conditions
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F31249
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       R. 351-12, 4°, b, CSS, de la codification (LEGIARTI000006750025, 1985) à la
@@ -76,19 +126,24 @@ code:
   moteur: >-
     `limiter_chomage_non_indemnise` borne, dans l'ordre des années, les trimestres que
     valident les lignes de chômage non indemnisé : avant 1980, ceux de l'année (le b),
-    sans toucher aux enveloppes ; la première
-    période — la première série d'années, et ce qui reste de son enveloppe pour une
-    série qui ne suit pas un chômage indemnisé — quatre trimestres pour une année
-    d'avant 2011, six depuis (`CHOMAGE_NON_INDEMNISE_PREMIERE`) ; une série qui suit
-    sans interruption une année de chômage indemnisé ou de solidarité, quatre, vingt
-    pour l'assuré de cinquante-cinq ans qui a quatre-vingts trimestres cotisés et ne
-    retravaille plus (`CHOMAGE_NON_INDEMNISE_ULTERIEURE`). Une année dont un relevé
-    porte les trimestres reste telle quelle. `_lignes_du_releve` et
+    sans toucher aux enveloppes ; une série qui suit sans interruption une année de
+    chômage indemnisé ou de solidarité, ou de préretraite du FNE
+    (`INDEMNISATIONS_DU_CHOMAGE`), quatre, vingt pour l'assuré qui a cinquante-cinq
+    ans à la fin de cette année et quatre-vingts trimestres cotisés, quatre par an au plus
+    (`CHOMAGE_NON_INDEMNISE_APRES_INDEMNISATION`) ; une autre, ce qui reste de l'enveloppe
+    de la première période, quatre trimestres pour une année d'avant 2011, six depuis
+    (`CHOMAGE_NON_INDEMNISE_PREMIERE`), et rien si la suite d'une indemnisation a déjà
+    validé. Rien non plus depuis le mois où l'assuré atteint l'âge du taux plein
+    (`moisDuTauxPlein`), ni, dans une fin de droits, depuis celui où s'ouvre une activité
+    cumulée : dès le premier jour, si elle s'est ouverte pendant l'indemnisation et
+    court encore à sa fin. Une année dont un relevé porte les trimestres reste telle
+    quelle, et entre dans la limite. `_lignes_du_releve` et
     `_lignes_du_parcours` l'appliquent aux lignes qu'elles bâtissent ; la table des
     périodes non travaillées donne quatre trimestres à l'année déclarée.
   javascript: >-
     moteur/js/carriere.js : limiterChomageNonIndemnise, CHOMAGE_NON_INDEMNISE_PREMIERE,
-    CHOMAGE_NON_INDEMNISE_ULTERIEURE, lignesDuReleve, lignesDuParcours
+    CHOMAGE_NON_INDEMNISE_APRES_INDEMNISATION, INDEMNISATIONS_DU_CHOMAGE, moisDuTauxPlein,
+    lignesDuReleve, lignesDuParcours
   parametres: >-
     legislation/periodes_non_travaillees.csv : chomage_non_indemnise,
     trimestres_assimiles
@@ -96,7 +151,12 @@ code:
   - >-
     tests/test_simulateur.py,
     test_le_chomage_non_indemnise_ne_valide_que_dans_les_limites_de_r_351_12, et son
-    double de tests/js/moteur.test.js, sur les sept cas
+    double de tests/js/moteur.test.js ; dans le même fichier,
+    test_les_trimestres_que_le_releve_porte_entrent_dans_la_limite,
+    test_le_chomage_ne_valide_plus_apres_l_age_du_taux_plein,
+    test_les_vingt_ans_de_cotisations_se_comptent_a_quatre_trimestres_par_an,
+    test_la_preretraite_du_fne_est_une_indemnisation,
+    test_l_activite_reprise_arrete_la_fin_de_droits
   - tests/test_moteur.py, où la carrière heurtée valide ce que le droit donne au chômage
   - >-
     tests/temoins/simulations.json, que le portage rejoue (tests/js/moteur.test.js) :

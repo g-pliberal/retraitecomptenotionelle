@@ -55,6 +55,16 @@ export function periodeDeLiquidation(regime, date) {
 }
 
 /**
+ * Ce régime porte-t-il à ses comptes, pour une pension prise à cette date, le salaire que la CNAF
+ * cotise pour le parent au foyer (L. 381-1) ?
+ */
+export function porteLesParentsAuFoyer(moteur, code, date) {
+  return moteur.catalogue.contient(code) && Boolean(
+    periodeDeLiquidation(moteur.catalogue.obtenir(code), date)
+      ?.avantages_non_contributifs.includes("avpf"));
+}
+
+/**
  * Ces trimestres, sous le plafond que la période oppose à la pension liquidée avant un âge.
  * L'article R. 13 du code des pensions de retraite des marins : « le maximum des annuités
  * liquidables dans les pensions d'ancienneté dont la liquidation est demandée avant

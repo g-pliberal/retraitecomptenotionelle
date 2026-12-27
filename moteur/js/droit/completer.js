@@ -422,9 +422,12 @@ export function pensionMajoree(moteur, carriere, eligible, pension, ressources,
     return null;
   }
   const duree = eligible.duree + (regle.majorations_de_duree ? eligible.enfants : 0);
-  // Les trimestres des enfants comptent toujours pour la durée exigée, « sauf en
-  // ce qui concerne la majoration [...] prévue à l'article L. 351-4 » (D. 732-109).
-  if (eligible.duree + (eligible.enfants ?? 0) < (regle.duree_minimale ?? 0)) {
+  // Les trimestres des enfants que le régime porte comptent toujours pour la durée exigée, « sauf
+  // en ce qui concerne la majoration [...] prévue à l'article L. 351-4 » (D. 732-109) ; ceux des
+  // années au foyer, et des enfants que le régime général porte avec elles, à celle des seules
+  // pensions prises avant 2002 (même article, 1°).
+  const auFoyer = tauxPleinRequis ? 0 : eligible.auFoyer ?? 0;
+  if (eligible.duree + (eligible.enfants ?? 0) + auFoyer < (regle.duree_minimale ?? 0)) {
     return null;
   }
   const annee = quand === null ? carriere.anneeLiquidation : quand.annee;

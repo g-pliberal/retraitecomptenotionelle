@@ -187,7 +187,7 @@ sans_date:
   "moteur/js/droit/liquider.js : JOUR": {classe: hors, raison: technique}
   "moteur/js/calendrier.js : MOIS_PAR_AN": {classe: hors, raison: technique}
   "moteur/js/capitalisation.js : MATURITE_MAXIMALE": {classe: hors, raison: reglage}
-  "moteur/js/carriere.js : CHOMAGE_NON_INDEMNISE_ULTERIEURE": {classe: droit, fiches: [chomage_non_indemnise]}
+  "moteur/js/carriere.js : CHOMAGE_NON_INDEMNISE_APRES_INDEMNISATION": {classe: droit, fiches: [chomage_non_indemnise]}
   "moteur/js/carriere.js : CONJOINT_COLLABORATEUR_FORFAIT": {classe: droit, fiches: []}
   "moteur/js/carriere.js : TRANCHES_CATEGORIE": {classe: hors, raison: projection}
   "moteur/js/chronologie.js : CATEGORIES_D_INVALIDITE": {classe: hors, raison: technique}

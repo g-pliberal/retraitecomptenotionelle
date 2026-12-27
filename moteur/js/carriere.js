@@ -16,7 +16,7 @@
 
 import * as chrono from "./chronologie.js";
 import { preparer } from "./droit/preparer.js";
-import { FichesDatees } from "./regimes.js";
+import { AgesAnnulationDecote, FichesDatees } from "./regimes.js";
 import { ANNEE_AVPF_DES_HOMMES, DEPARTEMENTS_D_OUTRE_MER } from "./macro.js";
 import {
   MOIS_PAR_AN,
@@ -681,84 +681,123 @@ export function montantAssietteMinimale(regle, pass, smicHoraire, part) {
  * Article R. 351-12, 4° : avant 1980, le b valide le « chômage involontaire
  * constaté », un trimestre par cinquante jours, sans autre limite que les
  * quatre trimestres de l'année ; depuis, le d le borne ; la limite de la première période est
- * choisie par l'année de la PÉRIODE (décret n° 2011-934, article 2). Portage
- * de `CHOMAGE_NON_INDEMNISE_PREMIERE` et `CHOMAGE_NON_INDEMNISE_ULTERIEURE`
- * de `carriere.py`, qui citent le texte.
+ * choisie par l'année de la PÉRIODE (décret n° 2011-934, article 2), et celle de la période qui
+ * suit un chômage indemnisé, par l'âge et les cotisations à la fin de l'indemnisation. La fiche
+ * `chomage_non_indemnise` cite le texte et la circulaire.
  */
 const CHOMAGE_NON_INDEMNISE_PREMIERE = {
   valideDepuis: 1980, trimestres: 6, trimestresAvant: 4, periodesDepuis: 2011,
 };
-const CHOMAGE_NON_INDEMNISE_ULTERIEURE = {
+const CHOMAGE_NON_INDEMNISE_APRES_INDEMNISATION = {
   trimestres: 4, trimestresSenior: 20, ageSenior: 55, cotisesSenior: 80,
 };
 
 /**
- * Les trimestres que le chômage non indemnisé valide VRAIMENT — portage de
- * `limiter_chomage_non_indemnise` : avant 1980, l'année telle quelle (le b),
- * puis la première période
- * prend l'enveloppe de la première période (quatre trimestres pour une année
- * d'avant 2011, six depuis), une série qui suit un chômage indemnisé en prend
- * quatre (vingt pour le senior qui ne retravaille pas), les années dont un
- * relevé porte les trimestres sont laissées telles quelles.
+ * Ce qui ouvre la limite de la fin de droits : « l'un des revenus de remplacement ou […] l'une des
+ * allocations susmentionnés » (R. 351-12, 4°, c et d), la préretraite du FNE comprise.
+ */
+const INDEMNISATIONS_DU_CHOMAGE = new Set([
+  "chomage_indemnise", "chomage_solidarite", "preretraite_fne"]);
+
+/** Les trimestres de cinquante jours que l'année compte avant ce mois (DateMois), quatre au plus. */
+const trimestresDAvant = (mois, annee) => Math.min(4, Math.floor(
+  Math.max(0, mois.rang - new DateMois(annee, 1).rang) * (365 / MOIS_PAR_AN) / 50));
+
+/**
+ * Les activités cumulées, de leur ouverture à leur clôture : les morceaux que la chronologie coupe
+ * au 1er janvier, quand une dispense ou un département change, y sont recollés ; le mandat d'un élu
+ * n'est pas une activité professionnelle.
+ */
+function activitesCumulees(cumuls, paquet) {
+  const activites = [];
+  for (const { metier: { affiliation }, ouverture, cloture } of cumuls) {
+    const coupee = activites.find((activite) => activite.affiliation === affiliation
+      && activite.cloture.rang === ouverture.rang);
+    if (coupee !== undefined) {
+      coupee.cloture = cloture;
+    } else if (propre(paquet.affiliations, affiliation)?.famille !== "elus") {
+      activites.push({ affiliation, ouverture, cloture });
+    }
+  }
+  return activites;
+}
+
+/**
+ * Les trimestres que le chômage non indemnisé valide VRAIMENT : avant 1980,
+ * l'année telle quelle (le b) ; depuis, une série qui suit un chômage
+ * indemnisé en prend quatre, vingt pour le senior ; une autre, ce qui reste de
+ * l'enveloppe de la première période (quatre trimestres pour une année d'avant
+ * 2011, six depuis), que la caisse n'ouvre plus à qui a déjà validé la suite
+ * d'une indemnisation ; rien depuis l'âge du taux plein (`ageDuTauxPlein`, le mois où
+ * l'assuré l'atteint), ni, dans une fin de droits, depuis celui où il reprend une activité : la
+ * première des activités cumulées (`activites`) ouvertes depuis l'année de son dernier emploi qui
+ * court encore à la fin de l'indemnisation, ou s'ouvre ensuite. Les années dont un relevé porte
+ * les trimestres (`declarees`) sont laissées telles quelles, et comptent dans la même limite.
  */
 export function limiterChomageNonIndemnise(lignes, anneeNaissance,
-  declarees = new Set()) {
+  { declarees = new Set(), activites = [], ageDuTauxPlein = () => null } = {}) {
+  const ordre = lignes.map((_, i) => i)
+    .filter((i) => lignes[i].type_periode === "chomage_non_indemnise")
+    .sort((a, b) => lignes[a].annee - lignes[b].annee);
+  if (ordre.length === 0) {
+    return lignes;
+  }
   const premiere = CHOMAGE_NON_INDEMNISE_PREMIERE;
-  const ulterieure = CHOMAGE_NON_INDEMNISE_ULTERIEURE;
-  const ordre = lignes.map((_, i) => i).sort((a, b) => lignes[a].annee - lignes[b].annee);
+  const suite = CHOMAGE_NON_INDEMNISE_APRES_INDEMNISATION;
+  const annees = (filtre) => new Set(lignes.filter(filtre).map((ligne) => ligne.annee));
+  const indemnisees = annees((ligne) => INDEMNISATIONS_DU_CHOMAGE.has(ligne.type_periode));
+  const travaillees = annees((ligne) => ligne.cotisations_versees);
+  const cotisesAu = (fin) => [...travaillees].filter((annee) => annee <= fin)
+    .reduce((somme, annee) => somme + Math.min(4, lignes
+      .filter((ligne) => ligne.annee === annee && ligne.cotisations_versees)
+      .reduce((total, ligne) => total + ligne.trimestres_valides, 0)), 0);
+  const repriseApres = (fin) => {
+    const emploi = Math.max(...[...travaillees].filter((annee) => annee <= fin));
+    return activites.filter(({ ouverture, cloture }) => ouverture.annee > emploi
+      && cloture.rang > new DateMois(fin + 1, 1).rang)
+      .map(({ ouverture }) => ouverture).sort((a, b) => a.rang - b.rang)[0] ?? null;
+  };
+  const limiteDAge = ageDuTauxPlein();
   const resultat = lignes.slice();
-  let cotises = 0;
   let precedente = null;
-  let premiereVue = false;
   let prisPremiere = 0;
   let resteSerie = 0;
-  let seriePremiere = true;
-  ordre.forEach((indice, rang) => {
+  let suitIndemnise = false;
+  let suiteValidee = false;
+  let reprise = null;
+  for (const indice of ordre) {
     const ligne = lignes[indice];
-    if (ligne.type_periode !== "chomage_non_indemnise" || declarees.has(ligne.annee)) {
-      if (ligne.cotisations_versees) {
-        cotises += ligne.trimestres_valides;
-      }
-      precedente = ligne;
-      return;
+    const { annee } = ligne;
+    if (precedente !== annee - 1 || travaillees.has(annee)) {
+      const fin = indemnisees.has(annee) ? annee : annee - 1;
+      suitIndemnise = indemnisees.has(fin) && (fin === annee || !travaillees.has(annee));
+      resteSerie = fin - anneeNaissance >= suite.ageSenior && cotisesAu(fin) >= suite.cotisesSenior
+        ? suite.trimestresSenior : suite.trimestres;
+      reprise = suitIndemnise ? repriseApres(fin) : null;
     }
-    const debutSerie = precedente === null
-      || precedente.type_periode !== "chomage_non_indemnise"
-      || precedente.annee !== ligne.annee - 1;
-    if (debutSerie) {
-      const suitIndemnise = precedente !== null
-        && (precedente.type_periode === "chomage_indemnise"
-          || precedente.type_periode === "chomage_solidarite")
-        && precedente.annee === ligne.annee - 1;
-      seriePremiere = !premiereVue || !suitIndemnise;
-      if (!seriePremiere) {
-        const retravaille = ordre.slice(rang + 1)
-          .some((j) => lignes[j].cotisations_versees);
-        const senior = ligne.annee - anneeNaissance >= ulterieure.ageSenior
-          && cotises >= ulterieure.cotisesSenior && !retravaille;
-        resteSerie = senior ? ulterieure.trimestresSenior : ulterieure.trimestres;
-      }
+    precedente = annee;
+    // Le b : « chômage involontaire constaté » d'avant 1980, un trimestre par cinquante jours,
+    // quatre par an, hors des limites du d.
+    if (annee < premiere.valideDepuis) {
+      continue;
     }
-    let accordes;
-    if (ligne.annee < premiere.valideDepuis) {
-      // Le b : « chômage involontaire constaté » d'avant 1980, un trimestre
-      // par cinquante jours, quatre par an, hors des limites du d.
-      accordes = ligne.trimestres_valides;
-    } else if (seriePremiere) {
-      premiereVue = true;
-      const plafond = ligne.annee >= premiere.periodesDepuis
-        ? premiere.trimestres : premiere.trimestresAvant;
-      accordes = Math.min(ligne.trimestres_valides, Math.max(0, plafond - prisPremiere));
-      prisPremiere += accordes;
+    const reste = suitIndemnise ? resteSerie : suiteValidee ? 0 : Math.max(0, (
+      annee >= premiere.periodesDepuis ? premiere.trimestres : premiere.trimestresAvant)
+      - prisPremiere);
+    const accordes = declarees.has(annee) ? ligne.trimestres_valides
+      : Math.min(ligne.trimestres_valides, reste,
+        ...[limiteDAge, reprise].filter((mois) => mois !== null)
+          .map((mois) => trimestresDAvant(mois, annee)));
+    if (suitIndemnise) {
+      resteSerie = Math.max(0, resteSerie - accordes);
+      suiteValidee ||= accordes > 0;
     } else {
-      accordes = Math.min(ligne.trimestres_valides, resteSerie);
-      resteSerie -= accordes;
+      prisPremiere += accordes;
     }
     if (accordes !== ligne.trimestres_valides) {
       resultat[indice] = new AnneeCarriere({ ...ligne, trimestres_valides: accordes });
     }
-    precedente = ligne;
-  });
+  }
   return resultat;
 }
 
@@ -857,6 +896,14 @@ export const FICHE_DES_TRIMESTRES_AU_REVENU = "trimestres_au_revenu";
 
 const fichesParPaquet = new WeakMap();
 
+/** Les fiches datées de ce paquet, préparées une fois. */
+function fichesDuPaquet(paquet) {
+  if (!fichesParPaquet.has(paquet)) {
+    fichesParPaquet.set(paquet, new FichesDatees(paquet));
+  }
+  return fichesParPaquet.get(paquet);
+}
+
 /**
  * Les trimestres qu'une année d'emploi sous `affiliation` peut valider, qui
  * a travaillé `mois` mois de l'année et part en `depart` : quatre, au régime
@@ -879,10 +926,7 @@ function valideAuSalaire(paquet, affiliation, annee) {
   // Un statut dont le régime de l'année dépend de l'entrée (la Banque de
   // France, la RATP, les IEG en 2023) garde ses mois s'il en est un qui ne
   // valide pas au salaire.
-  if (!fichesParPaquet.has(paquet)) {
-    fichesParPaquet.set(paquet, new FichesDatees(paquet));
-  }
-  const version = fichesParPaquet.get(paquet).versionAuxDates(
+  const version = fichesDuPaquet(paquet).versionAuxDates(
     FICHE_DES_TRIMESTRES_AU_REVENU, { "revenu.annee": `${annee}-01-01` });
   if (version === null) {
     throw new Error(`${FICHE_DES_TRIMESTRES_AU_REVENU} : la fiche manque au paquet `
@@ -2944,11 +2988,18 @@ function lignesDuReleve(dateNaissance, periodes, fin, macro, identifiant,
       sexe,
     });
   });
-  return limiterChomageNonIndemnise(
-    lues, dateNaissance.annee,
-    new Set(periodes.filter((p) => p.attributs.trimestres !== null)
+  return limiterChomageNonIndemnise(lues, dateNaissance.annee, {
+    declarees: new Set(periodes.filter((p) => p.attributs.trimestres !== null)
       .map((p) => chrono.anneeDe(p.debut))),
-  );
+    ageDuTauxPlein: () => moisDuTauxPlein(dateNaissance, macro),
+  });
+}
+
+/** Le mois où cette personne atteint l'âge du taux plein (L. 351-8, 1°). */
+function moisDuTauxPlein(dateNaissance, macro) {
+  const atteint = new AgesAnnulationDecote(macro.paquet, fichesDuPaquet(macro.paquet)).age(
+    Math.round((dateNaissance.annee + (dateNaissance.mois - 1) / MOIS_PAR_AN) * 1000) / 1000);
+  return atteint === null ? null : dateNaissance.plusMois(enMois(atteint[0]));
 }
 
 /**
@@ -3135,7 +3186,10 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
       sexe,
     }));
   }
-  const limitees = limiterChomageNonIndemnise(lignes, anneeNaissance);
+  const limitees = limiterChomageNonIndemnise(lignes, anneeNaissance, {
+    activites: activitesCumulees(cumuls, macro.paquet),
+    ageDuTauxPlein: () => moisDuTauxPlein(dateNaissance, macro),
+  });
 
   // LES ACTIVITÉS CUMULÉES, chacune sur ses propres mois. Elles ne
   // déplacent rien de l'activité principale : une ligne de plus par année
@@ -3154,8 +3208,8 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
           ouverture, cloture, dateNaissance)
         : revenuAnnuel(macro, metier, annee - anneeNaissance, annee, salaireMoyen)
           * (mois / MOIS_PAR_AN);
-      // Après la limite du chômage non indemnisé, qui ne regarde que
-      // l'activité principale — comme en Python.
+      // Après la limite du chômage non indemnisé, qui ne regarde de ces
+      // activités que leur ouverture et leur clôture.
       limitees.push(ligneAnnuelle({
         annee,
         revenu,

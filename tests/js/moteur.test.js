@@ -634,8 +634,8 @@ test("le minimum se calcule comme les circulaires de 2005 et 2009", () => {
  * Python `test_le_chomage_non_indemnise_ne_valide_que_dans_les_limites_de_r_351_12` :
  * avant 1980, quatre trimestres par an (le b : chômage involontaire
  * constaté), puis la première période à quatre trimestres avant 2011 et six
- * depuis, une période ultérieure à un an après un chômage indemnisé, cinq ans
- * pour le senior qui ne retravaille pas. Le témoin `fin_activite_chomage_non_indemnise`
+ * depuis, celle qui suit un chômage indemnisé à un an, cinq pour le senior
+ * jusqu'à ce qu'il retravaille. Le témoin `fin_activite_chomage_non_indemnise`
  * n'atteint que la première période.
  */
 test("le chômage non indemnisé ne valide que dans les limites de R. 351-12", () => {
@@ -669,13 +669,19 @@ test("le chômage non indemnisé ne valide que dans les limites de R. 351-12", (
   assert.deepEqual(carriere(1975, 1995, 2039, {
     2003: "chomage_non_indemnise", 2008: "chomage_indemnise", ...nonIndemnise(2009, 2011),
   }), { 2003: 4, 2008: 4, 2009: 4, 2010: 0, 2011: 0 });
-  const senior = {
-    1990: "chomage_non_indemnise", 2012: "chomage_indemnise", ...nonIndemnise(2013, 2016),
-  };
-  const ulterieures = (valides) => [2013, 2014, 2015, 2016]
+  assert.deepEqual(carriere(1975, 1995, 2039, {
+    2012: "chomage_indemnise", ...nonIndemnise(2013, 2015), 2018: "chomage_non_indemnise",
+  }), { 2012: 4, 2013: 4, 2014: 0, 2015: 0, 2018: 0 });
+  const senior = { 2012: "chomage_indemnise", ...nonIndemnise(2013, 2017) };
+  const suivantes = (valides) => [2013, 2014, 2015, 2016, 2017]
     .reduce((total, annee) => total + valides[annee], 0);
-  assert.equal(ulterieures(carriere(1955, 1975, 2016, senior)), 16);
-  assert.equal(ulterieures(carriere(1965, 1985, 2016, senior)), 4);
+  for (const avant of [{}, { 1990: "chomage_non_indemnise" }]) {
+    assert.equal(suivantes(carriere(1957, 1977, 2017, { ...avant, ...senior })), 20);
+    assert.equal(suivantes(carriere(1958, 1978, 2017, { ...avant, ...senior })), 4);
+  }
+  assert.deepEqual(carriere(1955, 1975, 2018,
+    { 2012: "chomage_indemnise", ...nonIndemnise(2013, 2014) }),
+  { 2012: 4, 2013: 4, 2014: 4 });
 });
 
 /**

@@ -126,12 +126,12 @@ def test_la_carriere_heurtee_valide_ce_que_le_droit_donne_au_chomage(portage):
     jusqu'au départ.
 
     Le droit lui valide quatre trimestres par année d'ARE et d'ASS (R. 351-12,
-    4°, c, du code de la sécurité sociale) ; pour la première période de
-    chômage non indemnisé, six au plus si elle suit le 31 décembre 2010, quatre
-    avant (R. 351-12, 4°, d ; décret n° 2011-934, art. 2) ; rien pour
-    l'inactivité. Avec cent deux trimestres au plus, il part au taux plein par
-    l'âge (L. 351-8, 1°, fiche ``age_annulation_decote``) : soixante-sept ans,
-    né en 1955 ou après, soixante-cinq, né en 1950.
+    4°, c, du code de la sécurité sociale) ; pour le chômage non indemnisé qui
+    suit l'indemnisation, avant cinquante-cinq ans, un an (R. 351-12, 4°, d ;
+    circulaire Cnav n° 2017-1, fiche 3.3, point 2) ; rien pour l'inactivité.
+    Avec cent trimestres, il part au taux plein par l'âge (L. 351-8, 1°, fiche
+    ``age_annulation_decote``) : soixante-sept ans, né en 1955 ou après,
+    soixante-cinq, né en 1950.
     """
     from retraite_notionnelle.castypes import CARRIERE_HEURTEE as cas
 
@@ -139,8 +139,7 @@ def test_la_carriere_heurtee_valide_ce_que_le_droit_donne_au_chomage(portage):
         "salarie_prive_non_cadre", 22, ("cnav",))
     assert cas.niveau_salaire == pytest.approx(30_000 / 38_000, abs=0.01)
     carrieres = _carrieres(portage, cas, (1950, 1960, 1980))
-    for generation, depart, non_indemnise in ((1950, 65, 4), (1960, 67, 4),
-                                              (1980, 67, 6)):
+    for generation, depart in ((1950, 65), (1960, 67), (1980, 67)):
         carriere = carrieres[generation]
         assert carriere.age_liquidation == depart, generation
         par_periode: dict[str, list[int]] = {}
@@ -160,7 +159,7 @@ def test_la_carriere_heurtee_valide_ce_que_le_droit_donne_au_chomage(portage):
         assert par_periode["inactivite"] == list(range(48, derniere + 1))
         assert trimestres == {"emploi": 80, "chomage_indemnise": 8,
                               "chomage_solidarite": 8,
-                              "chomage_non_indemnise": non_indemnise,
+                              "chomage_non_indemnise": 4,
                               "inactivite": 0}, generation
 
 

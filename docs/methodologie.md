@@ -633,10 +633,11 @@ distinguer, et ils ne suivent pas la même règle :
   proratisation, mais n'ajoutent aucun salaire au compte, donc rien au salaire
   de référence. Le scénario 1 les conserve, les scénarios notionnels les
   suppriment. Le chômage NON indemnisé n'en ouvre que sous les limites de
-  l'article R. 351-12 : rien avant 1980, la première période à un an — un an et
-  demi pour les périodes postérieures à 2010 —, chaque période ultérieure à un
-  an si elle suit un chômage indemnisé, cinq ans pour l'assuré de cinquante-cinq
-  ans qui a vingt ans de cotisations, et rien sinon ;
+  l'article R. 351-12 : sans autre limite que l'année avant 1980 ; depuis, un an à
+  la fin d'une indemnisation, cinq pour l'assuré de cinquante-cinq ans qui a
+  vingt ans de cotisations, jusqu'à ce qu'il retravaille, et, une seule fois, un
+  an — un an et demi pour les périodes postérieures à 2010 — à qui n'était pas
+  indemnisé ; rien à partir de l'âge du taux plein ;
 - les **points complémentaires** ne sont pas tous de la même nature, et c'est
   qui les paie qui les sépare. Pendant un chômage indemnisé, l'Agirc-Arrco
   attribue ses points sur le salaire journalier de référence, borné à quatre

@@ -929,8 +929,31 @@ function retablirEnDetail(moteur, carriere) {
 function retablirRangee(moteur, carriere) {
   const { carriere: retablie, retablissements } = retablirSeul(moteur, carriere);
   return {
-    carriere: rangerLeChomage(moteur, ecarterLesAccessoires(moteur, retablie)), retablissements,
+    carriere: rangerLesParentsAuFoyer(moteur,
+      rangerLeChomage(moteur, ecarterLesAccessoires(moteur, retablie))),
+    retablissements,
   };
+}
+
+/** Les familles de régimes, et le régime des cultes, qui ne comptent pas l'année du parent au foyer. */
+const SANS_PARENTS_AU_FOYER = new Set(["non_salarie", "liberal", "agricole", "cavimac"]);
+
+/**
+ * La carrière, chaque année que la CNAF cotise pour un parent au foyer rangée au régime général
+ * (`validee_par`), dont il relève quel que soit son métier (L. 381-1) : artisan, avocat,
+ * exploitant, salarié agricole ou ministre du culte. L'agent public et celui d'un régime spécial
+ * gardent la leur : la loi écarte l'affiliation quand leur régime compte la période.
+ */
+function rangerLesParentsAuFoyer(moteur, carriere) {
+  const { affiliations, catalogue } = moteur;
+  const auRegimeGeneral = (ligne) => ligne.revenu_avpf > 0
+    && regimesDe(moteur, ligne, ligne.annee,
+      affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee))
+      .some((code) => SANS_PARENTS_AU_FOYER.has(code) || (catalogue.contient(code)
+        && SANS_PARENTS_AU_FOYER.has(catalogue.obtenir(code).famille)));
+  return !carriere.lignes.some(auRegimeGeneral) ? carriere
+    : carriere.avecLignes(carriere.lignes.map((ligne) => (auRegimeGeneral(ligne)
+      ? new AnneeCarriere({ ...ligne, validee_par: "regime_general" }) : ligne)));
 }
 
 /**

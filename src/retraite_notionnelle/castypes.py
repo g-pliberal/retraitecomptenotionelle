@@ -825,8 +825,9 @@ GRILLE_DU_COUT: tuple[CasType, ...] = CAS_TYPES + (
 #: le non-cadre au salaire moyen du tiers inférieur à chaque âge, environ
 #: 30 000 € par an quand le salaire moyen en fait 38 000, qui perd son emploi à
 #: quarante-deux ans. L'ARE deux ans, l'ASS deux ans, puis un an et demi de
-#: chômage non indemnisé, que deux années portent : le droit n'en valide de
-#: toute façon pas plus de six trimestres. Inactif ensuite, jusqu'au départ.
+#: chômage non indemnisé, que deux années portent : le droit n'en valide que
+#: quatre trimestres, un an après la fin de l'indemnisation. Inactif ensuite,
+#: jusqu'au départ.
 #:
 #: Elle n'est d'AUCUNE des deux grilles, et c'est au propriétaire d'en décider
 #: (action 138, étape 19, 18 octobre 2026) : partie au taux plein par l'âge,
@@ -848,7 +849,7 @@ CARRIERE_HEURTEE = CasType(
         + tuple((decalage, "inactivite") for decalage in range(26, 49))),
     commentaire=(
         "Vingt ans d'emploi, puis le chômage et l'inactivité. Le système "
-        "actuel valide les trimestres de l'ARE, de l'ASS et d'un an et demi "
+        "actuel valide les trimestres de l'ARE, de l'ASS et d'un an "
         "de chômage non indemnisé, et l'Agirc-Arrco donne des points "
         "pendant l'indemnisation ; le compte notionnel ne porte de ces "
         "années que ce que l'Unédic et l'État versent aux complémentaires. "

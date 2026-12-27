@@ -445,14 +445,15 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   la guerre, régime spécial d'abord, dernier régime salarié avant le
   chômage — : l'année d'interruption reste au métier qui l'occupe le plus
   (`carriere.py`, `_lignes_du_parcours`), et la saisie ne déclare une période
-  sans emploi qu'après un premier métier. Deux règles sont lues : le service
+  sans emploi qu'après un premier métier. Trois règles sont lues : le service
   national d'un agent public ou d'un régime spécial (fiches
   `services_et_duree_fonction_publique` et `service_national_regimes_speciaux`),
-  et le chômage de l'agent public, que le régime général valide à qui en a relevé
-  avant et que nul ne valide aux autres (fiche `chomage_apres_un_regime_special`).
-  Le chômage non indemnisé qui suit cinquante-cinq ans et vingt ans de cotisations
-  devrait valider jusqu'à cinq ans (R. 351-12, 4°, d) ; le modèle s'arrête à six
-  trimestres.
+  le chômage de l'agent public, que le régime général valide à qui en a relevé
+  avant et que nul ne valide aux autres (fiche `chomage_apres_un_regime_special`),
+  et l'année au foyer de l'indépendant, du libéral, de l'agriculteur et du
+  ministre du culte, que le régime général porte (fiche `avpf`) ; celle de l'agent
+  public ou d'un régime spécial reste à son régime, même au-delà de ce qu'il en
+  compte.
 - **majorations de durée d'assurance** — le modèle sert, au régime général et
   dans les régimes alignés, la majoration pour enfants de L. 351-4 dans sa
   rédaction de la date d'effet — depuis avril 2010, quatre trimestres de
@@ -521,9 +522,8 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   présomption », circulaire Cnav 2020/25). Le chômage involontaire d'avant
   1980 est assimilé, indemnisé ou non : « des périodes antérieures au 1er
   janvier 1980 durant lesquelles l'assuré était en situation de chômage
-  involontaire constaté » (R. 351-12, 4°, b) ; le modèle n'en valide aucun
-  trimestre quand la saisie le dit non indemnisé (fiche
-  `chomage_non_indemnise`, qui ne lit que le d du 4°).
+  involontaire constaté » (R. 351-12, 4°, b), et le modèle le valide comme la
+  saisie le dit (fiche `chomage_non_indemnise`).
 - **avantages de survivant** — le modèle sert la réversion (fiche
   `reversion`), et aucun des autres avantages que la caisse sert au décès de
   l'assuré : l'allocation de veuvage, temporaire, au conjoint survivant qui

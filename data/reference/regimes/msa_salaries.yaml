@@ -195,7 +195,7 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
-    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees]
+    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, reversion, periodes_assimilees]
     textes:
       decote_par_generation: {id: LEGIARTI000006774002, depuis: "1983-04-01"}
     notes: >-
@@ -219,7 +219,7 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
-    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees]
+    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, reversion, periodes_assimilees]
     notes: >-
       Mêmes règles que le régime général sur 1994-2003 : la MSA les applique à l'identique.
   - du: 2004-01-01
@@ -241,7 +241,7 @@ liquidation:
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
     duree_majoree_tous_regimes: majoration_duree_apres_65_ans
     surcote_bareme: surcote_regime_general
-    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees, carriere_longue]
+    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, reversion, periodes_assimilees, carriere_longue]
     textes:
       duree_majoree_tous_regimes: {id: JORFARTI000002055400, depuis: "2004-01-01"}
       surcote_bareme: {id: LEGIARTI000006585724, depuis: "2004-01-01"}
@@ -266,7 +266,7 @@ liquidation:
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
     duree_majoree_tous_regimes: majoration_duree_apres_65_ans
     surcote_bareme: surcote_regime_general
-    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees, carriere_longue]
+    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, reversion, periodes_assimilees, carriere_longue]
     notes: >-
       Mêmes règles que le régime général sur 2009-2010 : la MSA les applique à l'identique.
   - du: 2011-07-01
@@ -288,7 +288,7 @@ liquidation:
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
     duree_majoree_tous_regimes: majoration_duree_apres_65_ans
     surcote_bareme: surcote_regime_general
-    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees, carriere_longue, penibilite]
+    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, reversion, periodes_assimilees, carriere_longue, penibilite]
     notes: >-
       AU 1er JUILLET 2011, et non au 1er janvier : les articles 18 à 40
       et 79 de la loi n° 2010-1330 « sont applicables aux pensions
@@ -313,7 +313,7 @@ liquidation:
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
     duree_majoree_tous_regimes: majoration_duree_apres_65_ans
     surcote_bareme: surcote_regime_general
-    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees, carriere_longue, penibilite, surcote_parentale]
+    avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, reversion, periodes_assimilees, carriere_longue, penibilite, surcote_parentale]
     notes: >-
       AU 1er SEPTEMBRE 2023, et non au 1er janvier : la loi n° 2023-270
       s'applique « aux pensions prenant effet à compter du 1er septembre
@@ -401,7 +401,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "34aceed62be7"}
+  relue: {le: 2026-12-27, regle: "6d5547fcd676"}
   ident: msa_salaries
   rang: 240
   famille: agricole

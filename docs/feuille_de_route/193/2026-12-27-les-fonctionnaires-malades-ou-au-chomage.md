@@ -39,8 +39,9 @@ janvier 1960, prises à 64 ans, au salaire moyen :
   avoir été fonctionnaires (dernière ligne du tableau).
 - **Elle prend aussi le salaire que la CNAF cotise pour le parent au foyer** (même article, 3°), quand la
   caisse des indépendants la calcule. Le modèle n'en gardait que les trimestres, ou rien : trois enfants, au
-  foyer de 1985 à 2004, artisane de 2005 à 2015 à 25 000 € par an, partie à 67 ans, 5 709 € avant,
-  12 593 € après ; la même, salariée du privé en 1984, 16 338 € avant, 13 438 € après.
+  foyer de 1985 à 2004, artisane de 2005 à 2015 à 25 000 € par an, partie à 67 ans, 6 132 € avant,
+  13 705 € après, la majoration pour trois enfants comprise ; la même, salariée du privé en 1984, 17 824 €
+  avant, 14 633 € après.
 - **Aucun point de complémentaire** ne va à ce chômage : l'Ircantec veut qu'il soit indemnisé au titre d'un
   emploi de son champ, l'Agirc-Arrco que l'employeur public ait passé convention.
 - **La page de résultats** nomme les années de chômage que nul régime ne compte, dit pourquoi, et qu'un
@@ -58,12 +59,6 @@ janvier 1960, prises à 64 ans, au salaire moyen :
   les clercs de notaire, la Comédie-Française et l'Opéra (circulaire n° 2017-1) et, depuis le 3 décembre
   2020, les IEG (annexe 3 de leur statut, article 5, II). Leur code s'ajoute à la fiche
   (`sans_chomage`), une fois lu ce que chaque règlement en dit ;
-- l'assurance vieillesse des parents au foyer : seule, elle n'ouvre aucune pension du régime général ; saisie
-  sous un autre statut que le privé, elle reste à la caisse de ce statut ; et la part du minimum de la salariée
-  agricole l'ignore (`porteAvpf`, `moteur/js/droit/liquider.js`) ;
 - la maladie ou la maternité d'après le départ, sans emploi repris : le modèle la compte encore en services ;
-- le chômeur de plus de cinquante-cinq ans dont l'allocation s'arrête : le régime général lui valide jusqu'à
-  cinq ans sans allocation, s'il a vingt ans de cotisations (circulaire n° 2017-1, fiche 3.3, point 2) ; le
-  modèle, six trimestres (fiche `chomage_non_indemnise`), au privé comme ici ;
 - la lettre de la Cnav du 8 janvier 1991 et ses circulaires n° 2015-34, 2020-18 et 2020-25, connues par des
   extraits : à relire quand sa base rouvrira.

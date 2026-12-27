@@ -16,7 +16,9 @@ import {
 } from "../carriere.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { primesSoumises } from "../primes.js";
-import { SANS_DATE_D_EFFET, dateDEffet, periodeDeLiquidation } from "./commun.js";
+import {
+  SANS_DATE_D_EFFET, dateDEffet, periodeDeLiquidation, porteLesParentsAuFoyer,
+} from "./commun.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
@@ -1189,6 +1191,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   const derniereAnneeParRegime = new Map();
   // Les régimes dont une année n'ouvre que la retraite forfaitaire.
   const forfaitairesSeuls = new Set();
+  // Ceux que la CNAF cotise pour le parent au foyer : ce salaire ouvre une pension à lui seul.
+  const parentsAuFoyer = new Set();
   // Le chômage aux régimes complémentaires : voir acquerir.py.
   const chomage = chomageComplementaires(moteur.macro.paquet);
   // La date que les lignes ne disent pas : convention ou rupture.
@@ -1219,6 +1223,14 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     const partDeLaLigne = carriere.partCotiseeLigne(ligne);
     if (partDeLaLigne <= 0) {
       return;
+    }
+    if (ligne.revenu_avpf > 0) {
+      for (const code of coordination.regimes[i].filter((c) => (
+        porteLesParentsAuFoyer(moteur, c, carriere.dateLiquidation)))) {
+        parentsAuFoyer.add(code);
+        derniereAnneeParRegime.set(
+          code, Math.max(derniereAnneeParRegime.get(code) ?? 0, ligne.annee));
+      }
     }
     const auxMines = coordination.regimes[i].includes("mines")
       && compter.compteAuxMines(moteur, ligne, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
@@ -1781,8 +1793,9 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     cumulCotisations.set(code, (cumulCotisations.get(code) ?? 0.0) + montant);
   }
   // Le régime où une année n'ouvre que la retraite forfaitaire se liquide
-  // quand même, sur sa seule durée : `sansRetraiteProportionnelle`.
-  for (const code of forfaitairesSeuls) {
+  // quand même, sur sa seule durée : `sansRetraiteProportionnelle` ; et celui
+  // où la CNAF cotise pour le parent au foyer, sur ce seul salaire.
+  for (const code of [...forfaitairesSeuls, ...parentsAuFoyer]) {
     if (!cumulCotisations.has(code)) {
       cumulCotisations.set(code, 0.0);
     }

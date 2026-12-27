@@ -880,6 +880,42 @@ def test_la_pmr_d_une_pension_d_avant_2002_ne_veut_pas_le_taux_plein(simulateur)
 
 
 
+def test_les_annees_au_foyer_ouvrent_la_pmr_d_une_pension_d_avant_2002(simulateur):
+    """Dix-sept ans d'exploitation, de 1984 à 2000, quand il en faut dix-sept et demi depuis 2011 : cinq
+    ans au foyer les complètent, « sont également prises en compte les périodes d'affiliation
+    obligatoire à l'assurance vieillesse du régime général en application de l'article L. 381-1 »
+    (D. 732-109, 1° et dernier alinéa), sans entrer au prorata ; à la pension prise en 2004, non."""
+    def vivante(naissance, foyer, annee):
+        absences = {**{an: "sans_activite" for an in range(naissance + 33, naissance + 44)},
+                    **{an: "education_enfant" for an in foyer}}
+        carriere = _chef(simulateur, naissance, 60, debut=33.0, sexe="F", interruptions=absences)
+        resultat, _, _ = _resultat(simulateur, carriere)
+        return (faire_vivre(simulateur, carriere, resultat, annee),
+                resultat.exploitant_agricole.eligible)
+
+    servie, eligible = vivante(1940, range(1973, 1978), 2011)
+    assert eligible.duree == 68
+    assert _base(servie).aujourd_hui == pytest.approx(
+        servie.exploitant.pmr_entiere * 68 / eligible.reference, rel=1e-12)
+    for naissance, foyer, annee in ((1940, range(1973, 1978), 2010), (1940, (), 2011),
+                                    (1944, range(1977, 1982), 2026)):
+        assert vivante(naissance, foyer, annee)[0].exploitant is None
+
+
+def test_les_enfants_de_la_mere_au_foyer_comptent_a_la_pmr_d_une_pension_d_avant_2002(simulateur):
+    """Quatorze ans d'exploitation et trois au foyer n'en font que dix-sept ; les trois enfants en ajoutent
+    six, que le régime général porte, l'ayant affiliée : quatre trimestres au plus par année, « sauf en ce
+    qui concerne la majoration de durée d'assurance prévue à l'article L. 351-4 » (D. 732-109)."""
+    absences = {**{an: "education_enfant" for an in range(1973, 1976)},
+                **{an: "sans_activite" for an in range(1976, 1987)}}
+    for enfants, ouverte in ((3, True), (0, False)):
+        carriere = _chef(simulateur, 1940, 60, debut=33.0, sexe="F", interruptions=absences,
+                         nombre_enfants=enfants)
+        resultat, _, _ = _resultat(simulateur, carriere)
+        assert resultat.exploitant_agricole.eligible.duree == 56
+        assert (faire_vivre(simulateur, carriere, resultat, 2011).exploitant is not None) is ouverte
+
+
 def test_la_pmr_unique_de_2022_se_sert_aux_pensions_prises_depuis_2009(simulateur):
     """Une conjointe collaboratrice partie en 2016 à PMR2, et vingt ans de
     collaborateur puis vingt-quatre de chef partis en 2019 : leur majoration,

@@ -286,6 +286,10 @@ class EligibleAgricole:
     #: aux travaux, que les plans de revalorisation de 1998 à 2008 portent à un
     #: minimum de points (D. 732-123, D. 732-145) ; ``chef`` ne la compte pas.
     conjoint_avant_1999: int = 0
+    #: Les trimestres des années au foyer que le régime général compte (L. 381-1), et ceux des
+    #: enfants qu'il porte alors : la PMR d'une pension prise avant 2002 les ajoute à la durée
+    #: exigée (D. 732-109, 1° et dernier alinéa).
+    au_foyer: int = 0
     #: Ce que les points des trimestres d'enfants valent dans la pension, avant
     #: surcote (D. 732-74), que la moyenne des plans de revalorisation de 1997
     #: à 2008 ne lit pas (D. 732-113).

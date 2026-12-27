@@ -26,7 +26,7 @@ import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS, ageLegalDeLAssure, dateDEffet,
-  derniereAnnee, moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge,
+  derniereAnnee, moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge, porteLesParentsAuFoyer,
 } from "./commun.js";
 import {
   FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne, moisDeLAnnee,
@@ -2393,6 +2393,14 @@ export function eligibleAgricole(moteur, periode, carriere, releve, membres, tri
     trimestresSansForfait += nombre;
   }
   const enfants = Math.max(0, toutes - annees);
+  // Les années au foyer, que le régime général compte (L. 381-1), à quatre trimestres par an au
+  // plus avec ceux du régime ; et ceux des enfants, qu'il porte alors et que ce plafond excepte.
+  const foyer = new Set(carriere.lignes.filter((ligne) => ligne.revenu_avpf > 0)
+    .map((ligne) => ligne.annee));
+  const auFoyer = foyer.size === 0 ? 0
+    : durees.cumulPlafonne("assurance", [...membres, "regime_general"], (annee) => foyer.has(annee))
+      - durees.cumulPlafonne("assurance", membres, (annee) => foyer.has(annee))
+      + (durees.horsAnnee.assurance.get("regime_general") ?? 0);
   return {
     indice,
     tauxPlein: trimestres >= requis
@@ -2407,6 +2415,7 @@ export function eligibleAgricole(moteur, periode, carriere, releve, membres, tri
     reference: Math.max(150, proratisation),
     collaborateurRegularise: regularise,
     conjointAvant1999: avant1999,
+    auFoyer,
     pensionDesEnfants,
     horsForfait: trimestresSansForfait + enfants,
     anneesHorsForfait: horsForfait.size,
@@ -3698,10 +3707,9 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   const anneesDesAssurancesSociales = new Set();
   // Ce que la CNAF verse au régime général pour le parent au foyer (L. 381-1) entre à la moyenne
   // de toute caisse qui liquide avec lui, celle des indépendants comprise (L. 173-1-2, I, 3°).
-  const avpfOuvert = avpf && [periode, ...(membres ?? []).filter((membre) => membre !== code)
-    .map((membre) => periodeDeLiquidation(
-      moteur.catalogue.obtenir(membre), carriere.dateLiquidation))]
-    .some((lue) => lue !== null && lue.avantages_non_contributifs.includes("avpf"));
+  const avpfOuvert = avpf && (periode.avantages_non_contributifs.includes("avpf")
+    || (membres ?? []).some((membre) => porteLesParentsAuFoyer(
+      moteur, membre, carriere.dateLiquidation)));
   // Les coefficients des arrêtés ne valent que pour un salaire PORTÉ AU
   // COMPTE. Un régime qui liquide sur le dernier traitement ne porte rien à
   // un compte : lui appliquer les coefficients du régime général serait une

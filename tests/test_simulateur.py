@@ -597,9 +597,11 @@ def test_le_chomage_non_indemnise_ne_valide_que_dans_les_limites_de_r_351_12(
     quatre trimestres de l'année. La première période, « qu'elle soit continue ou non »,
     vaut un an et demi et six trimestres au plus — un an pour les périodes
     d'avant 2011, le décret n° 2011-934 ne visant que celles « postérieures au
-    31 décembre 2010 ». Chaque période ultérieure ne compte que si elle suit
-    sans interruption un chômage indemnisé, un an au plus, cinq ans pour qui a
-    cinquante-cinq ans, vingt ans de cotisations et ne retravaille pas.
+    31 décembre 2010 ». Celle qui suit sans interruption un chômage indemnisé
+    vaut un an au plus, cinq pour qui a cinquante-cinq ans à la fin de son
+    indemnisation et vingt ans de cotisations, jusqu'à ce qu'il retravaille,
+    et il n'y a plus de première période ensuite (circulaire Cnav n° 2017-1,
+    fiche 3.3, point 2).
     """
     def valides(annee_naissance, interruptions, age_liquidation=64):
         carriere = simulateur.carriere_simple(
@@ -632,15 +634,109 @@ def test_le_chomage_non_indemnise_ne_valide_que_dans_les_limites_de_r_351_12(
     assert valides(1975, {2003: "chomage_non_indemnise", 2008: "chomage_indemnise",
                           **non_indemnise(2009, 2011)}) == {
         2003: 4, 2008: 4, 2009: 4, 2010: 0, 2011: 0}
-    # … et cinq pour l'assuré de 55 ans qui a vingt ans de cotisations — et
-    # ne retravaille pas : né en janvier 1955, le 15 faute de jour dit, il
-    # part au 1er février 2017, et reste au chômage jusque-là.
-    senior = {1990: "chomage_non_indemnise", 2012: "chomage_indemnise",
-              **non_indemnise(2013, 2017)}
-    assert sum(valides(1955, senior, age_liquidation=62)[a]
-               for a in range(2013, 2017)) == 16
-    assert sum(valides(1965, senior, age_liquidation=62)[a]
-               for a in range(2013, 2017)) == 4
+    # … même quand c'est son premier chômage sans indemnité, et il n'a plus la
+    # première période ensuite : « si l'intéressé n'a pas obtenu auparavant la
+    # validation d'une période de chômage non indemnisé faisant suite à une
+    # période de chômage indemnisé ».
+    assert valides(1975, {2012: "chomage_indemnise", **non_indemnise(2013, 2015),
+                          2018: "chomage_non_indemnise"}) == {
+        2012: 4, 2013: 4, 2014: 0, 2015: 0, 2018: 0}
+    # … et cinq pour l'assuré de 55 ans qui a vingt ans de cotisations : né en
+    # janvier 1955, le 15 faute de jour dit, il part au 1er février 2017, et
+    # reste au chômage jusque-là.
+    senior = {2012: "chomage_indemnise", **non_indemnise(2013, 2017)}
+    for avant in ({}, {1990: "chomage_non_indemnise"}):
+        assert sum(valides(1955, {**avant, **senior}, age_liquidation=62)[a]
+                   for a in range(2013, 2017)) == 16
+        assert sum(valides(1965, {**avant, **senior}, age_liquidation=62)[a]
+                   for a in range(2013, 2017)) == 4
+    # Cinquante-cinq ans « à la date de cessation de l'indemnisation », ici le
+    # 31 décembre 2012 : né en 1957, il les a ; né en 1958, non.
+    assert sum(valides(1957, senior)[a] for a in range(2013, 2018)) == 20
+    assert sum(valides(1958, senior)[a] for a in range(2013, 2018)) == 4
+    # Qui reprend un travail « cesse alors de bénéficier des trimestres
+    # assimilés » : il garde ceux d'avant.
+    assert valides(1955, {2012: "chomage_indemnise", **non_indemnise(2013, 2014)}) == {
+        2012: 4, 2013: 4, 2014: 4}
+
+
+def _fin_de_droits(simulateur, naissance, depuis, emploi=(1987, 2011), indemnite="chomage_indemnise",
+                   depart=64.0, second=(), mois=1):
+    """Les trimestres de chaque année sans indemnité d'un relevé : au privé, puis une année indemnisée, puis
+    `depuis`, ce que le relevé dit des trimestres de chaque année qui suit ; `second`, les années où un commerce
+    double l'emploi."""
+    prive, fin = "salarie_prive_non_cadre", emploi[1] + 1
+    ligne = {"affiliation": prive, "revenu": 0.0}
+    travail = {**ligne, "type_periode": "emploi", "trimestres": 4, "revenu": 15000.0}
+    releve = [{**travail, "annee": an, "affiliation": statut} for an in range(emploi[0], fin)
+              for statut in ([prive, "commercant"] if an in second else [prive])]
+    releve.append({**ligne, "annee": fin, "type_periode": indemnite, "trimestres": 4})
+    releve += [{**ligne, "annee": fin + rang, "type_periode": "chomage_non_indemnise",
+                **({} if dit is None else {"trimestres": dit})} for rang, dit in enumerate(depuis, 1)]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=naissance, mois_naissance=mois, sexe="H", jour_naissance=15,
+        macro=simulateur.macro, age_liquidation=depart, releve=releve)
+    return [ligne.trimestres_valides for ligne in carriere.lignes
+            if ligne.type_periode == "chomage_non_indemnise"]
+
+
+def test_les_trimestres_que_le_releve_porte_entrent_dans_la_limite(simulateur):
+    """2013 est au relevé, avec ses trimestres ; la suite, à venir, n'en a pas : c'est la même période, qui
+    suit la même indemnisation, et la même limite, un an, ou cinq à cinquante-cinq ans."""
+    assert _fin_de_droits(simulateur, 1970, [4, None, None, None]) == [4, 0, 0, 0]
+    assert _fin_de_droits(simulateur, 1970, [1, None, None, None]) == [1, 3, 0, 0]
+    assert _fin_de_droits(simulateur, 1957, [4, *[None] * 5]) == [4, 4, 4, 4, 4, 0]
+
+
+def test_le_chomage_ne_valide_plus_apres_l_age_du_taux_plein(simulateur):
+    """« L'assuré dont l'âge est inférieur à celui prévu au 1° de l'article L. 351-8 » (R. 351-12, 4°, d) :
+    soixante-sept ans, en janvier ou en juillet 2024, cent quatre-vingt-quinze jours et trois trimestres."""
+    for mois, atteints in ((1, 0), (7, 3)):
+        assert _fin_de_droits(simulateur, 1957, [None] * 5, emploi=(1995, 2020), depart=70.0,
+                              mois=mois) == [4, 4, atteints, 0, 0]
+
+
+def test_les_vingt_ans_de_cotisations_se_comptent_a_quatre_trimestres_par_an(simulateur):
+    """« Au moins 20 années (80 trimestres) » : quinze ans d'emploi, dont dix à deux, n'en font que soixante."""
+    assert _fin_de_droits(simulateur, 1957, [None] * 3, emploi=(1997, 2011),
+                          second=range(2002, 2012)) == [4, 0, 0]
+    assert _fin_de_droits(simulateur, 1957, [None] * 3, emploi=(1992, 2011)) == [4, 4, 4]
+
+
+def test_la_preretraite_du_fne_est_une_indemnisation(simulateur):
+    """Elle est l'une des allocations du c (R. 351-12, 4°) : le chômage sans indemnité qui la suit vaut jusqu'à
+    cinq ans, et non la première période."""
+    assert _fin_de_droits(simulateur, 1950, [None] * 3, emploi=(1970, 2007),
+                          indemnite="preretraite_fne") == [4, 4, 4]
+
+
+def test_l_activite_reprise_arrete_la_fin_de_droits(simulateur):
+    """« Si l'assuré reprend une activité avant l'expiration de ces délais, il cesse alors de bénéficier des
+    trimestres assimilés, et ce même si l'activité professionnelle retrouvée est insuffisante pour lui
+    permettre de valider un trimestre » (circulaire Cnav n° 2017-1, fiche 3.3) : une activité cumulée ouverte
+    en 2014, au 1er janvier, au 1er juillet, ou deux, dans un ordre ou dans l'autre ; ouverte en juillet 2012,
+    pendant l'indemnisation, même si une maladie la coupe, et gardée ensuite, elle ne laisse rien. Celle qui
+    s'arrête avec l'indemnisation, celle d'avant le chômage, qu'une dispense de cotisation coupe ou non, et le
+    mandat d'un élu n'arrêtent rien."""
+    def suite(*activites, statuts=("artisan", "commercant"), avant=None, **options):
+        carriere = simulateur.carriere_parcours(
+            annee_naissance=1957, sexe="H", age_liquidation=65, metiers=[
+                Metier("salarie_prive_non_cadre", 30.0),
+                *[Metier(statut, debut, niveau_salaire=0.05, cumul=True, age_fin=fin)
+                  for statut, (debut, fin) in zip(statuts, activites)]],
+            interruptions={**(avant or {}), 2012: "chomage_indemnise",
+                           **{an: "chomage_non_indemnise" for an in range(2013, 2022)}}, **options)
+        return [ligne.trimestres_valides for ligne in carriere.lignes
+                if ligne.type_periode == "chomage_non_indemnise"][:5]
+
+    assert suite((57.0, None)) == [4, 0, 0, 0, 0]
+    assert suite((57.5, None)) == [4, 3, 0, 0, 0]
+    assert suite((57.5, None), (57.25, 58.0)) == suite((57.25, 58.0), (57.5, None)) == [4, 1, 0, 0, 0]
+    assert suite((55.5, None)) == [0, 0, 0, 0, 0]
+    assert suite((53.5, None), avant={2010: "chomage_indemnise", 2011: "maladie"}) == [0, 0, 0, 0, 0]
+    for sans_reprise in (suite((55.5, 56.0)), suite((50.0, None)), suite((57.0, None), statuts=["elu_local"]),
+                         suite((50.0, None), dispenses={2014: "rsa", 2015: "rsa"})):
+        assert sans_reprise == [4, 4, 4, 4, 4]
 
 
 def test_un_temps_tres_partiel_ne_valide_pas_quatre_trimestres(simulateur):
