@@ -467,6 +467,27 @@ def test_le_plancher_se_compare_a_la_pension_qui_porte_la_surcote_parentale(simu
     assert relevee.total == pytest.approx(libre.total + 1000.0)
 
 
+def test_une_pension_deja_servie_ne_garde_rien_d_une_provisoire(simulateur):
+    """Le plancher est le « montant entier ayant servi de base au calcul de la
+    fraction » (D. 161-2-24-7) : une pension servie avant la demande n'a pas eu
+    de fraction. L'agent des industries électriques et gazières né le 15 avril
+    1962 touche la sienne depuis mai 2032, à la limite d'âge de soixante-dix
+    ans ; la retraite progressive qu'il demande à soixante-dix ans et demi n'y
+    change rien. Le moteur la relevait à ce que la même carrière aurait donné
+    six mois plus tard."""
+    def pension(demande):
+        resultat = simulateur.scenario_actuel.calculer(_carriere(
+            simulateur, [Metier("agent_ieg", 28.0)], naissance=1962, liquidation=73,
+            mois_naissance=4, retraite_progressive=demande))
+        [servie] = [p for p in resultat.pensions_par_regime if p.regime == "ieg"]
+        assert servie.date_effet == "2032-05-01"
+        return servie
+
+    seule, avec = pension(None), pension({"age": 70.5, "quotite": 0.5})
+    assert "porté à la pension provisoire revalorisée" not in avec.detail
+    assert avec.montant == pytest.approx(seule.montant)
+
+
 def test_avant_2006_la_pension_complete_est_la_provisoire(simulateur):
     """Avant le décret du 8 juin 2006, la pension complète ne se recalcule
     pas : le temps partiel n'y ajoute rien."""

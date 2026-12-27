@@ -921,7 +921,8 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
     }
     let initiales = [];
     let recalcul = true;
-    if (progressive !== null) {
+    // Une pension servie avant la demande n'a pas eu de pension provisoire.
+    if (progressive !== null && progressive[0].date.rang < depart.date.rang) {
       const [ouverte, provisoire] = progressive;
       initiales = lesProgressives.initiales(moteur, ouverte, provisoire, depart.date,
         depart.unique ? null : depart.regimes);

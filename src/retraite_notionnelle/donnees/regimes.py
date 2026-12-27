@@ -586,6 +586,10 @@ class PeriodeRegime:
     #: surcote d'un régime spécial réformé en 2008 : 160 (fiche
     #: ``surcote_regimes_speciaux``). ``None`` : la durée requise.
     surcote_seuil_minimal: int | None
+    #: Part du salaire de référence que la surcote ne fait pas dépasser à la
+    #: pension : 1 aux IEG, dont la caisse l'arrête à « 100 % du salaire de
+    #: l'agent » (même fiche). ``None`` : aucune borne.
+    pension_surcotee_maximum: float | None
     #: Barème d'abattement des régimes en points. ``decote_du_regime_de_base``
     #: applique le coefficient de minoration ci-dessus ; ``agirc_arrco``
     #: applique les coefficients d'anticipation propres à ce régime.
@@ -2675,6 +2679,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "surcote_seuil_minimal": lambda p, lieu: (
         None if p.get("surcote_seuil_minimal") is None
         else int(p["surcote_seuil_minimal"])
+    ),
+    "pension_surcotee_maximum": lambda p, lieu: (
+        None if p.get("pension_surcotee_maximum") is None
+        else float(p["pension_surcotee_maximum"])
     ),
     "abattement_points": lambda p, lieu: p.get("abattement_points", "decote_du_regime_de_base"),
     "bareme_anticipation": lambda p, lieu: p.get("bareme_anticipation"),

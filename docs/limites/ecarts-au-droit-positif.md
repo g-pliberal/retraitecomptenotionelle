@@ -851,16 +851,24 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   porte, n'est pas lue : la pension de ce temps-là n'est pas bornée.
 - **Le même plafond dans les régimes spéciaux.** Depuis le 27 décembre 2026, la
   pension majorée pour enfants ne passe pas non plus le salaire qui l'a
-  liquidée à la SEITA, à l'Opéra, à la Comédie-Française, à la Banque de France,
-  chez les députés (fiche `majoration_enfants_plafond_regimes_speciaux`) et chez
-  les clercs de notaire (fiche `majoration_enfants_plafond_crpcen`). La surcote
-  de l'Opéra, de la Comédie-Française et de la Banque de France compte dans la
-  pension qu'on compare au salaire, à la lettre de leurs règlements ; la décision
-  du Conseil d'État qui l'en sort ne porte que sur le code des pensions.
-  L'article 97 du décret n° 90-1215, lui, nomme les
+  liquidée à la SNCF, à la RATP, dans les industries électriques et gazières, à
+  la SEITA, à l'Opéra, à la Comédie-Française, à la Banque de France, chez les
+  députés (fiche `majoration_enfants_plafond_regimes_speciaux`) et chez les
+  clercs de notaire (fiche `majoration_enfants_plafond_crpcen`). La surcote
+  compte dans la pension qu'on compare au salaire, à la lettre de ces règlements
+  et comme la caisse des électriciens et gaziers la compte ; la décision du
+  Conseil d'État qui l'en sort ne porte que sur le code des pensions. Cette
+  caisse et celle de la SNCF réduisent la pension et la majoration en
+  proportion ; le modèle ne réduit que la majoration, et le total est le même,
+  tant que la surcote ne porte pas seule la pension au-delà du salaire.
+  Aux IEG, la surcote seule s'arrête aussi au salaire, à tout agent, comme la
+  caisse l'écrit (fiche `surcote_regimes_speciaux`) ; ailleurs, aucun texte lu ne
+  l'arrête, et le modèle sert entière la pension que vingt-sept trimestres de
+  surcote portent au-delà. L'article 97 du décret n° 90-1215, lui, nomme les
   majorations des clercs qu'il borne, sans la surcote : le modèle la laisse
-  au-delà, en attendant de lire la caisse. Restent sans plafond la SNCF, la RATP
-  et les IEG, dont les textes l'écrivent aussi, et la pension sans enfant des
+  au-delà, en attendant de lire la caisse. Restent sans plafond les agents de la
+  SNCF et de la RATP partis avant juillet 2008, dont le règlement d'alors n'est
+  pas lu, et la pension sans enfant des
   clercs, que le même article paraît borner. Le modèle ne sait pas la catégorie
   de l'agent de la SEITA, dont la pension se calcule sur une part du traitement,
   plus forte pour les ouvriers que pour les cadres : il compte chacun comme un

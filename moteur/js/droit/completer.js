@@ -394,6 +394,22 @@ export function majorationSousLeTraitement(montant, majoration, traitement, surc
 }
 
 /**
+ * La majoration pour enfants que `code` sert à cette pension au départ, sous le
+ * salaire qui l'a liquidée quand son règlement la borne (`plafondsDeLaMajoration`).
+ */
+function majorationBornee(moteur, carriere, code, montant, [traitement, surcote]) {
+  const regime = moteur.catalogue.obtenir(code);
+  const periode = periodeDeLiquidation(regime, carriere.dateLiquidation);
+  if (!periode?.avantages_non_contributifs.includes("majoration_enfants")) {
+    return 0.0;
+  }
+  const majoration = montant * tauxDeSesEnfants(regime, carriere, periode);
+  const plafond = plafondsDeLaMajoration(moteur, carriere).find((p) => p.regimes.includes(code));
+  return plafond ? majorationSousLeTraitement(montant, majoration, traitement, surcote,
+    plafond.surcote === "hors_du_plafond") : majoration;
+}
+
+/**
  * Ce que la réversion du régime des non-salariés agricoles sert par an à
  * l'assuré au mois `mois` (DateMois) : son montant de départ, déclaré,
  * revalorisé comme les pensions de base, hors la revalorisation du jour où elle
@@ -1815,19 +1831,22 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     && majorationEnfants !== null && !ignorerPenaliteAge)
     ? moteur.surcoteParentale.parametres(anneeLiquidation)
     : null;
-  // Les trimestres de surcote parentale, par indice de la pension.
+  // Les trimestres de surcote parentale, par indice de la pension, et ce que la
+  // pension surcotée ne passe pas.
   const parentaux = new Map();
+  const maximums = new Map();
   let tauxParental = 0.0;
   let fiabiliteParentale = Fiabilite.CERTIFIEE;
   if (parametresParentale !== null) {
     let ageLegalMinimal;
     let maximum;
     [ageLegalMinimal, tauxParental, maximum, fiabiliteParentale] = parametresParentale;
-    for (const { indice, duree, seuil } of liquidees.surcotes) {
+    for (const { indice, duree, seuil, maximum: plusHaut = Infinity } of liquidees.surcotes) {
       const acquis = trimestresDeSurcoteParentale(
         moteur, releve, pensions[indice].regime, duree, seuil, ageLegalMinimal, maximum);
       if (acquis > 0) {
         parentaux.set(indice, acquis);
+        maximums.set(indice, plusHaut);
       }
     }
   }
@@ -1861,9 +1880,11 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     }
     return pension.montant - (pension.surcote ?? 0.0) - majoration;
   };
-  // La surcote parentale de cette pension.
+  // La surcote parentale de cette pension ; aux IEG, elle s'arrête au salaire comme
+  // l'autre, avec laquelle elle fait un seul coefficient (`pension_surcotee_maximum`).
   const surcoteParentale = (indice, pension) => (parentaux.has(indice)
-    ? avantLaSurcote(indice, pension) * tauxParental * parentaux.get(indice) : 0.0);
+    ? Math.min(avantLaSurcote(indice, pension) * tauxParental * parentaux.get(indice),
+      Math.max(0.0, maximums.get(indice) - pension.montant)) : 0.0);
 
   if (avantagesNonContributifs && eligiblesGaranti.length > 0) {
     // Le minimum garanti n'est pas un minimum proratisé mais un BARÈME sur la
@@ -2015,22 +2036,37 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
   // elle ne peut être inférieure à la pension provisoire, revalorisée ; avant
   // le décret du 8 juin 2006, elle l'était. Le plancher se compare à la
   // pension qui porte sa surcote parentale, et l'efface quand il l'emporte :
-  // voir le Python, qui cite la circulaire Cnav 2018/31.
+  // voir le Python, qui cite la circulaire Cnav 2018/31. La caisse compare les
+  // deux avec leur majoration pour enfants : au même taux, elle ne départage que
+  // des pensions dont le salaire borne la majoration, chacune sous le sien.
   let plancherProgressive = 0.0;
-  for (const [regime, initiale, sienne = 0.0] of planchers ? initiales : []) {
+  // Le salaire qui a liquidé chaque pension, celui de la provisoire pour celle qui la rejoint.
+  const traitements = new Map(
+    (liquidees.plafonds ?? []).map((eligible) => [eligible.indice, eligible.traitement]));
+  for (const [regime, initiale, sienne = 0.0, sousPlafond = null] of planchers ? initiales : []) {
     pensions.forEach((pension, indice) => {
       if (pension.regime !== regime) {
         return;
       }
       const parentale = surcoteParentale(indice, pension);
       const normale = pension.montant + parentale;
-      if (recalcul && normale >= initiale) {
+      const bornee = avantagesNonContributifs && sousPlafond !== null && traitements.has(indice);
+      const deLaComplete = bornee ? majorationBornee(moteur, carriere, regime, normale,
+        [traitements.get(indice), surcotesL18.get(indice) + parentale]) : 0.0;
+      const deLaProvisoire = bornee
+        ? majorationBornee(moteur, carriere, regime, initiale, sousPlafond) : 0.0;
+      // Au centime : le minimum garanti donne deux fois la même pension.
+      if (recalcul && normale + deLaComplete > initiale + deLaProvisoire - 0.005) {
         return;
       }
       const ecart = initiale - pension.montant;
       plancherProgressive += ecart;
       total += ecart;
       aLeurPlancher.add(indice);
+      if (sousPlafond !== null) {
+        traitements.set(indice, sousPlafond[0]);
+        surcotesL18.set(indice, sousPlafond[1]);
+      }
       pensions[indice] = {
         ...pension,
         montant: initiale,
@@ -2040,7 +2076,10 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
             + (parentale
               ? `${formatFixe(normale, 2, true)} € avec la surcote parentale, `
               : "")
-            + `porté à la pension provisoire revalorisée par + ${formatFixe(ecart, 2, true)} €`
+            + (initiale - normale > 0.005
+              ? `porté à la pension provisoire revalorisée par + ${formatFixe(ecart, 2, true)} €`
+              : `remplacé par la pension provisoire revalorisée, ${formatFixe(initiale, 2, true)} €, `
+                + "plus forte avec sa majoration pour enfants")
           : "la pension provisoire de la retraite progressive, revalorisée : "
             + `${formatFixe(initiale, 2, true)} €, qui ne se recalcule pas avant le `
             + "8 juin 2006",
@@ -2066,13 +2105,17 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     for (const [indice, trimestres] of parentaux) {
       const pension = pensions[indice];
       const avantSurcote = avantLaSurcote(indice, pension);
-      const supplement = avantSurcote * tauxParental * trimestres;
+      const supplement = surcoteParentale(indice, pension);
+      const arrete = avantSurcote * tauxParental * trimestres - supplement;
       pensions[indice] = {
         ...pension,
         montant: pension.montant + supplement,
+        // Les derniers trimestres cèdent les premiers, ceux d'après l'âge légal.
+        hors_ecretement: Math.max(0.0, (pension.hors_ecretement ?? 0.0) - arrete),
         detail: `${pension.detail}, surcote parentale `
           + `${formatPourcentage(tauxParental * trimestres, 2)} de `
-          + `${formatFixe(avantSurcote, 2, true)} €`,
+          + `${formatFixe(avantSurcote, 2, true)} €`
+          + (arrete > 0.0 ? ", arrêtée au salaire" : ""),
       };
       if (liquidees.agricole?.indice === indice) {
         surcoteDeLExploitante = tauxParental * trimestres;
@@ -2115,8 +2158,6 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     // Le plafond de L. 18, au traitement qui a liquidé la pension de chaque
     // régime du code des pensions, et celui des régimes spéciaux qui l'écrivent.
     const plafonds = plafondsDeLaMajoration(moteur, carriere);
-    const traitements = new Map(
-      (liquidees.plafonds ?? []).map((eligible) => [eligible.indice, eligible.traitement]));
     // La pension proportionnelle du code de 1948 n'est pas majorée (art. 18, V).
     const proportionnelles = new Set((liquidees.plafonds ?? [])
       .filter((eligible) => eligible.proportionnelle).map((eligible) => eligible.indice));

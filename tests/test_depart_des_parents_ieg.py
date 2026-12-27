@@ -493,12 +493,13 @@ def test_la_mere_de_trois_enfants_part_a_cinquante_ans_en_1998(simulateur):
 
 # -- la majoration de la pension, où l'enfant invalide compte pour deux -------------------------------
 
-def _majoration(simulateur, enfants, invalides, depart=(2030, 1), **options) -> float | None:
+def _majoration(simulateur, enfants, invalides, depart=(2030, 1), entree=(1990, 1),
+                **options) -> float | None:
     """La majoration pour enfants que les IEG servent, rapportée à leur pension : l'agente née en
     janvier 1966, entrée en janvier 1990, mère de tant d'`enfants`, dont les premiers sont `invalides`,
     chacun depuis le jour dit, ou sa naissance."""
     naissances = [f"{1992 + 2 * rang}-05-10" for rang in range(enfants)]
-    carriere, _ = _mere(simulateur, (1966, 1), (1990, 1), naissances, depart=depart,
+    carriere, _ = _mere(simulateur, (1966, 1), entree, naissances, depart=depart,
                         enfants_invalides=[{"enfant": rang + 1, "depuis": depuis}
                                            for rang, depuis in enumerate(invalides)], **options)
     resultat = simulateur.scenario_actuel.calculer(carriere)
@@ -518,8 +519,11 @@ def test_les_douze_exemples_de_la_caisse_pour_la_majoration(simulateur, enfants,
     """« L'enfant atteint d'une incapacité égale ou supérieure à 80 % est compté pour deux enfants » ;
     « Pour les pensions liquidées à compter du 1er juillet 2008, la majoration de pension est également
     servie, à hauteur de 10 %, aux parents d'un enfant unique » qui l'est (annexe 3, article 21, I ;
-    CNIEG, circulaire n° 2024/02 du 13 mars 2024, § 1, exemples de Monsieur A à Monsieur L)."""
-    assert _majoration(simulateur, enfants, [None] * invalides) == pytest.approx(taux)
+    CNIEG, circulaire n° 2024/02 du 13 mars 2024, § 1, exemples de Monsieur A à Monsieur L).
+    L'agente n'entre qu'en janvier 2000 : sa pension majorée reste sous son dernier salaire, que le § 5
+    ne laisse pas passer (`test_plafond_pension_majoree_regimes_speciaux.py`)."""
+    assert _majoration(simulateur, enfants, [None] * invalides,
+                       entree=(2000, 1)) == pytest.approx(taux)
 
 
 @pytest.mark.parametrize("enfants, invalides, options, taux", [

@@ -1,14 +1,15 @@
 schema_version: 1
 id: majoration_enfants_plafond_regimes_speciaux
 intitule: >-
-  Dans cinq régimes, la pension majorée pour enfants ne peut excéder le salaire qui l'a
-  liquidée : SEITA (décret n° 62-766, article 118), Opéra (décret n° 68-382, article 18),
+  Dans huit régimes, la pension majorée pour enfants ne peut excéder le salaire qui l'a
+  liquidée : industries électriques et gazières (décret n° 46-1541, annexe 3, article 5, puis
+  21), SEITA (décret n° 62-766, article 118), Opéra (décret n° 68-382, article 18),
   Comédie-Française (décret n° 68-960, article 16), Banque de France (décret n° 2007-262,
-  annexe, article 35, IV), députés (règlement de leur caisse, article 25). Au-delà, la
-  majoration cède, la pension reste entière ; la surcote compte dans la pension qu'on compare
-  au salaire.
+  annexe, article 35, IV), SNCF (décret n° 2008-639, article 16), RATP (décret n° 2008-637,
+  article 25), députés (règlement de leur caisse, article 25). Au-delà, la majoration cède, la
+  pension reste entière ; la surcote compte dans la pension qu'on compare au salaire.
 domaine: enfants
-regimes: [seita, opera_de_paris, comedie_francaise, banque_de_france, assemblees_parlementaires]
+regimes: [ieg, seita, opera_de_paris, comedie_francaise, banque_de_france, sncf, ratp, assemblees_parlementaires]
 etape: completer_tous_regimes
 face: droit
 etat: approchee
@@ -31,7 +32,7 @@ dates_qui_decident:
 # règlement à celles d'avant. Les clercs de notaires, dont le texte est autre, ont la fiche
 # `majoration_enfants_plafond_crpcen`.
 versions:
-- id: avant_les_tabacs_de_1962
+- id: avant_l_electricite_de_1946
   statut: supposee
   hypothese: >-
     le règlement de la Caisse de pensions des députés, publié au Journal officiel du 4 janvier
@@ -40,12 +41,12 @@ versions:
     5 % par enfant au-delà du troisième, sans que le montant de la pension majorée puisse excéder
     le montant défini au 1 de l'article 37 » (article 25, 5, JORFARTI000036376125), « l'indemnité
     parlementaire d'un député en activité, augmentée de l'indemnité de résidence et de l'indemnité
-    de fonction » (article 37, JORFARTI000036376146) ; les règlements plus anciens des quatre autres
+    de fonction » (article 37, JORFARTI000036376146) ; les règlements plus anciens des autres
     régimes ne sont pas lus, et aucun plafond ne leur est prêté
   fiabilite: faible
   textes: []
   bornes:
-    liquidation.date_effet: [null, 1962-08-01]
+    liquidation.date_effet: [null, 1946-06-01]
   contenu:
     droit: >-
       la pension d'un ancien député, majorée pour ses enfants, ne dépasse pas l'indemnité d'un
@@ -61,6 +62,32 @@ versions:
     le 27 décembre 2026, au règlement publié en janvier 2018 et par un moteur de recherche
     (majoration pour enfants, pension de député) : des questions parlementaires sur le régime général
     et le code des pensions, aucun calcul de la caisse de l'Assemblée
+- id: electricite_et_gaz_de_1946
+  statut: lue
+  textes:
+  - id: LEGIARTI000006632496
+    article: décret n° 46-1541, annexe 3, article 5, paragraphe 1
+    en_vigueur: 1946-06-01
+    citation: >-
+      « Ces majorations ne pourront porter la prestation pension au-delà du montant total du
+      salaire ou traitement de l'échelle et échelon auquel le bénéficiaire appartenait. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000006632496
+  bornes:
+    liquidation.date_effet: [1946-06-01, 1962-08-01]
+  contenu:
+    droit: >-
+      la même règle aux industries électriques et gazières, au salaire de l'échelon de l'agent
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires, ieg]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux circulaires de la CNIEG (n° 2021/05, n° 2024/02) et par un moteur de
+    recherche : les calculs de la caisse sont tous sous l'article 21, d'après juillet 2008
 - id: tabacs_de_1962
   statut: lue
   textes:
@@ -80,7 +107,7 @@ versions:
       (article 108)
     parametres:
       existe: true
-      regimes: [assemblees_parlementaires, seita]
+      regimes: [assemblees_parlementaires, ieg, seita]
       plafond: traitement
       surcote: dans_le_plafond
       fiabilite: moyenne
@@ -110,7 +137,7 @@ versions:
     droit: la même règle à l'Opéra, aux émoluments de base de la pension
     parametres:
       existe: true
-      regimes: [assemblees_parlementaires, seita, opera_de_paris]
+      regimes: [assemblees_parlementaires, ieg, seita, opera_de_paris]
       plafond: traitement
       surcote: dans_le_plafond
       fiabilite: moyenne
@@ -138,7 +165,7 @@ versions:
     droit: la même règle à la Comédie-Française, aux émoluments de base de la pension
     parametres:
       existe: true
-      regimes: [assemblees_parlementaires, seita, opera_de_paris, comedie_francaise]
+      regimes: [assemblees_parlementaires, ieg, seita, opera_de_paris, comedie_francaise]
       plafond: traitement
       surcote: dans_le_plafond
       fiabilite: moyenne
@@ -161,14 +188,12 @@ versions:
   - {id: LEGIARTI000047909725, article: "décret n° 2007-262, annexe, article 35, IV, rédaction en vigueur : la même phrase", en_vigueur: 2025-01-01, lu_le: 2026-12-27}
   nee_de: LEGIARTI000006778516
   bornes:
-    liquidation.date_effet: [2007-04-01, null]
+    liquidation.date_effet: [2007-04-01, 2008-07-01]
   contenu:
-    droit: >-
-      la même règle à la Banque de France, à la rémunération cotisable de la pension ; la
-      surcote que ces règlements donnent depuis 2008 est dans « le montant de la pension »
+    droit: la même règle à la Banque de France, à la rémunération cotisable de la pension
     parametres:
       existe: true
-      regimes: [assemblees_parlementaires, seita, opera_de_paris, comedie_francaise, banque_de_france]
+      regimes: [assemblees_parlementaires, ieg, seita, opera_de_paris, comedie_francaise, banque_de_france]
       plafond: traitement
       surcote: dans_le_plafond
       fiabilite: moyenne
@@ -176,13 +201,83 @@ versions:
   exemples_cherches: >-
     le 27 décembre 2026, sur les pages de la Caisse des dépôts pour la Banque de France, fermées
     jusqu'au 28 : leurs extraits, lus par un moteur de recherche, disent le plafond sans le
-    chiffrer. La caisse des industries électriques et gazières, dont le statut a le même, en
-    chiffre un, « Monsieur C » (circulaire n° 2024-04, § 4), dont
-    tests/test_plafond_pension_majoree_regimes_speciaux.py reprend le total ; elle réduit la pension
-    et la majoration en proportion, 90,90 % et 9,10 % du salaire, là où le modèle ne réduit que la
-    majoration
+    chiffrer
+- id: sncf_et_ratp_de_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000019108321
+    article: décret n° 2008-639 (SNCF), article 16
+    en_vigueur: 2008-07-01
+    citation: >-
+      « La majoration peut avoir pour effet de faire dépasser les maxima de pension prévus par le
+      présent règlement, mais elle ne peut, en s'ajoutant à la pension, porter le montant de
+      celle-ci au-delà de la rémunération servant de base au calcul de la pension. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000029165241, article: "décret n° 2008-639, article 16 : la même phrase", en_vigueur: 2014-06-29, lu_le: 2026-12-27}
+  - {id: LEGIARTI000048240189, article: "décret n° 2008-639, article 16 : la même phrase", en_vigueur: 2023-10-22, lu_le: 2026-12-27}
+  - id: LEGIARTI000019104837
+    article: décret n° 2008-637 (RATP), article 25
+    en_vigueur: 2008-07-01
+    citation: >-
+      « sans que le total de la pension majorée ne puisse excéder le montant des éléments de
+      rémunération déterminés à l'article 22 »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000029137525, article: "décret n° 2008-637, article 25, I : la même phrase", en_vigueur: 2014-06-26, lu_le: 2026-12-27}
+  - {id: LEGIARTI000047910443, article: "décret n° 2008-637, article 25, I : la même phrase", en_vigueur: 2023-09-01, lu_le: 2026-12-27}
+  - id: LEGIARTI000019226006
+    article: décret n° 46-1541, annexe 3, article 21, II
+    en_vigueur: 2008-06-30
+    citation: >-
+      « La majoration visée au présent article ne peut porter les pensions visées à la présente
+      annexe au-delà du salaire de référence tel que défini à l'article 18. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000052046924, article: "décret n° 46-1541, annexe 3, article 21, II, rédaction en vigueur : la même phrase", en_vigueur: 2025-08-06, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000019108321
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      la même règle à la SNCF et à la RATP, à la rémunération qui sert de base à la pension ; la
+      surcote que ces règlements donnent depuis juillet 2008 est dans la pension que le plafond
+      compare au salaire
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires, ieg, seita, opera_de_paris, comedie_francaise, banque_de_france, sncf, ratp]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux circulaires de la CNIEG, qui chiffrent deux agents sans date ni
+    carrière : « Monsieur Z », 75 % et 35 % de majoration, « 101.25 % […] ramené à 100 % »
+    (n° 2024/02, § 5), et « Monsieur C », 75 %, 25 % de surcote et 10 % de majoration, 103,125 %
+    ramenés de même (n° 2024/04, § 4) ; tests/test_plafond_pension_majoree_regimes_speciaux.py en
+    reprend les totaux. Les pages de la caisse de la SNCF et de celle de la RATP écrivent le
+    plafond sans le chiffrer
 approximations:
-- version: [avant_les_tabacs_de_1962, tabacs_de_1962, opera_de_1968, comedie_francaise_de_1968, banque_de_france_de_2007]
+- version: [electricite_et_gaz_de_1946, tabacs_de_1962, opera_de_1968, comedie_francaise_de_1968, banque_de_france_de_2007, sncf_et_ratp_de_2008]
+  ecart: >-
+    Au-delà du salaire, les caisses des industries électriques et gazières et de la SNCF réduisent
+    « la pension et […] la majoration pour enfants » en proportion ; le modèle garde la pension
+    entière et ne réduit que la majoration, comme l'écrivent leurs règlements. Le total est le même,
+    sauf quand la surcote porte à elle seule la pension au-delà du salaire, à partir de vingt-sept
+    trimestres. Aux IEG, la caisse l'arrête, et le modèle aussi (fiche `surcote_regimes_speciaux`). À
+    la SNCF, le décret ne borne que la majoration ; la page de la caisse, qui ne parle que de la
+    pension majorée, ramènerait au salaire celle du père de trois enfants, et ne dit rien de l'agent
+    sans enfant : le modèle leur laisse à tous deux la pension entière.
+  effet: >-
+    nul sur le total, hors ce dernier cas : 52 005 € au lieu de 49 090 € à l'agent de la SNCF né en
+    janvier 1958, entré à vingt ans, parti à soixante-neuf, père de trois enfants ; la part de la
+    majoration, 6,25 % du salaire au lieu de 9,09 % pour « Monsieur C », ne change que le partage
+    affiché
+- version: [electricite_et_gaz_de_1946, tabacs_de_1962, opera_de_1968, comedie_francaise_de_1968, banque_de_france_de_2007]
+  ecart: >-
+    Aux IEG, avant juillet 2008, le plafond est le « salaire ou traitement de l'échelle et échelon »
+    de l'agent ; le modèle y lit le salaire de sa pension, gratification de fin d'année comprise
+    (même annexe, article 2, paragraphe 1).
+  effet: >-
+    non mesuré ; les seuls agents de huit enfants et plus, faute de surcote avant 2008
+- version: [avant_l_electricite_de_1946, electricite_et_gaz_de_1946, tabacs_de_1962, opera_de_1968, comedie_francaise_de_1968, banque_de_france_de_2007, sncf_et_ratp_de_2008]
   ecart: >-
     Le salaire qui a liquidé la pension tient lieu de l'indemnité d'un député en activité.
   effet: >-
@@ -193,6 +288,12 @@ approximations:
     Les pensions que l'Opéra et la Comédie-Française servaient déjà ont été revisées à la date des
     décrets de 1968 (articles 52 et 48) : le modèle leur laisse la règle de leur date d'effet.
   effet: non mesuré ; les seules pensions prises avant 1968
+- version: [avant_l_electricite_de_1946, electricite_et_gaz_de_1946, tabacs_de_1962, opera_de_1968, comedie_francaise_de_1968, banque_de_france_de_2007]
+  ecart: >-
+    Les règlements de la SNCF et de la RATP d'avant juillet 2008 ne sont pas dans les index du
+    dépôt : la fiche de chacun leur prête la majoration de 2008, et celle-ci aucun plafond.
+  effet: >-
+    non mesuré ; sans surcote avant 2008, les seuls agents de huit enfants et plus
 sources:
   lu_le: 2026-12-27
   prochaine_relecture: 2026-12-28
@@ -203,22 +304,18 @@ sources:
     `majoration_enfants_plafond_fonction_publique`). La décision ne porte que sur L. 18, et rien
     de ce qui a été lu ne dit qu'une caisse de ces régimes la suive ; celle des industries
     électriques et gazières compte encore la surcote dans son plafond en 2024 (circulaire
-    n° 2024-04, § 4). Le modèle garde la lettre des règlements de l'Opéra, de la Comédie-Française
-    et de la Banque de France, qui bornent « le montant de la pension majorée » ; la SEITA et les
-    députés n'ont pas de surcote.
+    n° 2024/04, § 4). Le modèle garde la lettre des règlements de la SNCF, de la RATP, de l'Opéra,
+    de la Comédie-Française et de la Banque de France, qui bornent la pension ainsi majorée ; la
+    SEITA et les députés n'ont pas de surcote.
   a_relire:
-  - >-
-    La SNCF (décret n° 2008-639, article 16), la RATP (décret n° 2008-637, article 25, I) et les
-    industries électriques et gazières (annexe 3 du statut, article 21, II) ont le même plafond,
-    que le modèle ne leur oppose pas encore.
   - >-
     La page « Calcul retraite » de la Caisse des dépôts pour la Banque de France, fermée du 25 au
     27 décembre 2026 : ce qu'elle dit de la surcote sous le plafond.
   - >-
     Les règlements de l'Opéra et de la Comédie-Française d'avant 1968, de la SEITA d'avant 1962,
-    de la Banque de France d'avant avril 2007 et des députés d'avant 2018. Le CESE a le même
-    plafond (règlement de sa caisse, article 18), que sa pension, 82,5 % au plus et 10 % pour les
-    enfants, n'atteint pas.
+    de la Banque de France d'avant avril 2007, de la SNCF et de la RATP d'avant juillet 2008, et des
+    députés d'avant 2018. Le CESE a le même plafond (règlement de sa caisse, article 18), que sa
+    pension, 82,5 % au plus et 10 % pour les enfants, n'atteint pas.
   lectures:
   - type: legifrance
     reference: >-
@@ -239,25 +336,61 @@ sources:
       le traitement servant au calcul de la retraite
     url: https://politiques-sociales.caissedesdepots.fr/retraite-banquedefrance/calcul-retraite
     date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      décret n° 2008-639, article 16, et décret n° 2008-637, article 25, chaque rédaction ; annexe 3
+      du statut des industries électriques et gazières, article 5 (1946) et article 21, II, chaque
+      rédaction de 2008 à 2025 : la même phrase, dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Caisse de prévoyance et de retraite du personnel ferroviaire, « Mes enfants et ma retraite » :
+      « La pension augmentée de la majoration pour enfants ne peut pas dépasser la rémunération de
+      base. Dans le cas d'un dépassement, une réduction proportionnelle de la pension et de la
+      majoration pour enfants est opérée afin que l'ensemble des deux éléments ne dépasse pas le
+      montant de la rémunération de base. »
+    url: https://www.cprpf.fr/actifs/preparer-ma-retraite/preparer-ma-retraite-rs/mes-enfants-et-ma-retraite/
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Caisse de retraites du personnel de la RATP, lettre d'information n° 15, par les extraits d'un
+      moteur de recherche, le site refusant la lecture directe : le total de la pension et de la
+      majoration ne peut excéder 100 % de la dernière rémunération soumise à cotisation
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/02 du 13 mars 2024, « Majoration de pension pour enfants élevés »,
+      § 5 : « Le droit à majoration pour enfants élevés ne peut conduire à porter la pension servie
+      au-delà de 100 % du dernier salaire brut. » ; circulaire n° 2024/04, § 4, pour la surcote et le
+      partage entre la pension et la majoration
+    date: 2026-12-27
 effet: >-
   Les pensions que la majoration pour enfants porterait au-delà du salaire : dès trois enfants avec
   une forte surcote ; sans surcote, à partir de huit enfants pour une pension de 75 % du salaire, de
   neuf à la Banque de France, dont les taux sont plus bas, de sept quand les bonifications d'une mère
   portent sa pension à 80 %, de cinq chez les députés.
   L'agent de la Banque de France né en janvier 1960, trois enfants, parti en janvier 2027, reçoit
-  3 249 € de majoration par an, et non 4 143 €.
+  3 249 € de majoration par an, et non 4 143 €. L'agent de la SNCF ou de la RATP né en janvier 1955,
+  entré à vingt ans et parti à soixante-cinq, au salaire moyen, trois enfants, reçoit 2 558 € de
+  majoration par an, et non 3 837 €.
 code:
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/completer.js :
-    plafondsDeLaMajoration, majorationSousLeTraitement, completer
+    plafondsDeLaMajoration, majorationSousLeTraitement, completer ;
+    moteur/js/droit/progressive.js : initiales
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, plafond, surcote, fiabilite
   tests: [tests/test_plafond_pension_majoree_regimes_speciaux.py]
   moteur: >-
     L'étape qui liquide écrit le salaire et la surcote de chaque pension d'un régime que la version
     nomme (`plafond_enfants`) ; l'étape qui complète y borne la majoration pour enfants, par le
-    code du plafond de L. 18, et l'écrit à la ligne de la pension quand il n'en reste rien.
+    code du plafond de L. 18, et l'écrit à la ligne de la pension quand il n'en reste rien. La
+    pension qu'une retraite progressive porte au niveau de la provisoire se compare au salaire qui a
+    liquidé celle-ci, revalorisé comme elle.
 historique:
 - >-
   2026-12-27 — née du reste de la note du même jour sur la surcote des parents (action 193).
+- >-
+  2026-12-27 — le même plafond aux industries électriques et gazières depuis juin 1946, à la SNCF et
+  à la RATP depuis juillet 2008 (action 193).
 reformes: []

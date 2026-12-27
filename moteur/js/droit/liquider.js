@@ -1558,6 +1558,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         indice: indicePension,
         duree: surcoteParmiLesDerniers(periode) ? dureeDeLaSurcote : trimestres - horsSurcote,
         seuil,
+        maximum: periode.pension_surcotee_maximum == null ? Infinity
+          : periode.pension_surcotee_maximum * salaireReference,
       });
       const surcoteDe = (age, auDela) => coefficientDeSurcote(moteur, periode, carriere, {
         duree: dureeDeLaSurcote, trimestres: trimestres - horsSurcote,
@@ -1632,9 +1634,21 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (anneesDe1873 !== null) {
       taux = tauxDuBaremeDe1873(anneesDe1873);
     }
-    tauxRetenu = Math.max(tauxRetenu, taux);
     const prorata = anneesDe1873 !== null
       ? 1.0 : Math.min(trimestresRegime / proratisation, rapportMaximum);
+    // LA SURCOTE S'ARRÊTE AU SALAIRE aux IEG : elle « ne peut pas avoir pour
+    // effet de porter le coefficient total de la pension au-delà de 100 % du
+    // salaire de l'agent » (circulaire de la CNIEG n° 2024/04, § 4). Ses derniers
+    // trimestres cèdent les premiers.
+    const maximumSurcote = periode.pension_surcotee_maximum ?? Infinity;
+    const surcoteArretee = coefficientSurcote > 1.0 && taux * prorata > maximumSurcote;
+    if (surcoteArretee) {
+      const arrete = Math.max(1.0, coefficientSurcote * maximumSurcote / (taux * prorata));
+      surcoteEcartee = Math.max(0.0, surcoteEcartee - (coefficientSurcote - arrete));
+      taux *= arrete / coefficientSurcote;
+      coefficientSurcote = arrete;
+    }
+    tauxRetenu = Math.max(tauxRetenu, taux);
     let montant = salaireReference * taux * prorata;
     // L'ÉCRÊTEMENT ET LE MINIMUM DES CHEMINS DE FER SECONDAIRES (loi du
     // 22 juillet 1922, articles 13 et 17 bis). Voir `ecreteeEtRelevee`.
@@ -1916,6 +1930,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + (anneesDe1873 === null && trimestresRegime / proratisation > rapportMaximum
           ? `, taux maximum ${formatPourcentage(periode.taux_maximum_bonifie, 0)} atteint`
           : "")
+        + (surcoteArretee ? ", la surcote s'arrête au salaire" : "")
         + (rameneeAuMaximum
           ? `, ramenée au maximum des pensions, ${formatFixe(plafondMaximum, 2, true)} €`
           : "")

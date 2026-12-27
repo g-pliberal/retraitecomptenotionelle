@@ -22,6 +22,19 @@ borne la pension ainsi majorée au salaire qui l'a liquidée :
   excéder le montant défini au 1 de l'article 37 », l'indemnité d'un député en
   activité (règlement de leur caisse, article 25, JO du 4 janvier 2018,
   JORFARTI000036376125) ;
+- industries électriques et gazières : « Ces majorations ne pourront porter la
+  prestation pension au-delà du montant total du salaire ou traitement » (statut
+  de 1946, annexe 3, article 5, LEGIARTI000006632496) ; « La majoration visée au
+  présent article ne peut porter les pensions visées à la présente annexe
+  au-delà du salaire de référence » (même annexe, article 21, depuis juillet
+  2008, LEGIARTI000019226006 à LEGIARTI000052046924) ;
+- SNCF, depuis juillet 2008 : « elle ne peut, en s'ajoutant à la pension, porter
+  le montant de celle-ci au-delà de la rémunération servant de base au calcul de
+  la pension » (décret n° 2008-639, article 16, LEGIARTI000019108321 à
+  LEGIARTI000048240189) ;
+- RATP, depuis juillet 2008 : « sans que le total de la pension majorée ne puisse
+  excéder le montant des éléments de rémunération déterminés à l'article 22 »
+  (décret n° 2008-637, article 25, LEGIARTI000019104837 à LEGIARTI000047910443) ;
 - clercs de notaires : « sans que le total de la pension majorée puisse excéder
   le montant du salaire annuel de base déterminé à l'article 22 » (décret
   n° 51-721 du 8 juin 1951, article 25, JO du 9 juin 1951, lu sur fac-similé,
@@ -32,9 +45,13 @@ borne la pension ainsi majorée au salaire qui l'a liquidée :
   LEGIARTI000024573582).
 
 La pension que le plafond compare au salaire porte sa surcote. La caisse des
-industries électriques et gazières, dont le statut a le même plafond, le chiffre
-(circulaire n° 2024-04, § 4, « Monsieur C ») : 75 % de taux, 25 % de surcote, 10 %
-pour trois enfants, soit 103,125 %, « ramené à 100 % ». Chez les clercs de
+industries électriques et gazières le chiffre (circulaire n° 2024/04, § 4,
+« Monsieur C ») : 75 % de taux, 25 % de surcote, 10 % pour trois enfants, soit
+103,125 %, « ramené à 100 % ». Celle de la SNCF l'écrit : « La pension augmentée
+de la majoration pour enfants ne peut pas dépasser la rémunération de base. Dans
+le cas d'un dépassement, une réduction proportionnelle de la pension et de la
+majoration pour enfants est opérée ». Le modèle rend le même total, la pension
+entière et la majoration réduite. Chez les clercs de
 notaires, l'article 97 nomme les majorations qu'il borne, sans la surcote de
 l'article 85-1 : le modèle la laisse au-delà, en attendant la caisse.
 
@@ -61,13 +78,13 @@ def simulateur() -> Simulateur:
 
 
 def _parts(simulateur: Simulateur, statut: str, naissance: int, entree: float, depart: float,
-           enfants: int, jour: int = 1) -> tuple[float, float, str]:
+           enfants: int, jour: int = 1, **faits) -> tuple[float, float, str]:
     """La pension du père né en janvier, puis sa majoration pour enfants, en
     parts du salaire qui l'a liquidée ; et ce que le détail dit de la majoration."""
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, mois_naissance=1, jour_naissance=jour, sexe="H",
         metiers=[Metier(statut, entree, 1.0)], age_liquidation=depart,
-        macro=simulateur.macro, nombre_enfants=enfants)
+        macro=simulateur.macro, nombre_enfants=enfants, **faits)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     pension = resultat.pensions_par_regime[0]
     # Le salaire et la pension aux mêmes euros : elle est servie au départ demandé.
@@ -90,7 +107,17 @@ def _parts(simulateur: Simulateur, statut: str, naissance: int, entree: float, d
     # soixante-cinq ans, 93,75 % aussi.
     ("personnel_opera", 1950, 20, 65, 3, 1, 0.9375),
     ("personnel_comedie_francaise", 1950, 20, 65, 3, 1, 0.9375),
+    # La SNCF, la RATP et les industries électriques et gazières, partis en janvier
+    # 2020, aussi : le « Monsieur C » de la circulaire.
+    ("agent_sncf", 1955, 20, 65, 3, 1, 0.9375),
+    ("agent_ratp", 1955, 20, 65, 3, 1, 0.9375),
+    ("agent_ieg", 1955, 20, 65, 3, 1, 0.9375),
     # Sans surcote, 75 % : huit enfants, 35 %, la porteraient à 101,25 %.
+    ("agent_sncf", 1950, 20, 60, 8, 1, 0.75),
+    ("agent_ratp", 1950, 20, 60, 8, 1, 0.75),
+    ("agent_ieg", 1955, 20, 60, 8, 1, 0.75),
+    # Le même agent des IEG en janvier 1990, sous le statut de 1946.
+    ("agent_ieg", 1935, 20, 55, 8, 1, 0.75),
     ("personnel_opera", 1930, 20, 60, 8, 1, 0.75),
     ("personnel_comedie_francaise", 1930, 20, 60, 8, 1, 0.75),
     # Le clerc parti à soixante ans en février 2010, sans surcote, aussi.
@@ -105,6 +132,111 @@ def test_la_pension_majoree_ne_depasse_pas_le_salaire(
     assert part == pytest.approx(pension, abs=1e-5)
     assert majoration == pytest.approx(1.0 - pension, abs=1e-5)
     assert "bornée au salaire de la pension dans un régime spécial" in detail
+
+
+@pytest.mark.parametrize("statut", ["agent_sncf", "agent_ratp"])
+def test_a_la_sncf_et_a_la_ratp_le_plafond_commence_en_juillet_2008(simulateur, statut):
+    """Nés en juin et en juillet 1948, entrés à vingt ans et partis à soixante, le 1er juin et le
+    1er juillet 2008, pères de huit enfants : 75 % et 35 % de majoration, 101,25 % du salaire au
+    premier, dont le règlement n'est pas lu ; le second s'arrête au salaire. Sept enfants, 30 %,
+    ne l'atteignent pas : 97,5 %."""
+    def total(mois: int, enfants: int) -> float:
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1948, mois_naissance=mois, jour_naissance=1, sexe="H",
+            metiers=[Metier(statut, 20, 1.0)], age_liquidation=60, macro=simulateur.macro,
+            nombre_enfants=enfants)
+        resultat = simulateur.scenario_actuel.calculer(carriere)
+        [pension] = resultat.pensions_par_regime
+        salaire = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+        return resultat.pension_annuelle / salaire
+
+    assert total(6, 8) == pytest.approx(1.0125, abs=1e-5)
+    assert total(7, 8) == pytest.approx(1.0, abs=1e-5)
+    assert total(7, 7) == pytest.approx(0.975, abs=1e-5)
+
+
+def test_le_monsieur_z_de_la_caisse_des_ieg(simulateur):
+    """« Monsieur Z bénéficie d'une pension au taux maximum de 75 %. Il a 7 enfants
+    dont un handicapé. Il bénéficie d'une majoration de pension pour enfants élevés
+    de 35 %. Son taux de pension avant plafonnement serait de […] 101.25 %. Après
+    plafonnement, son taux de pension sera ramené à 100 %. » (circulaire n° 2024/02,
+    § 5). Elle ne dit ni sa naissance ni sa carrière : né ici en janvier 1955, entré
+    à vingt ans et parti à soixante."""
+    part, majoration, detail = _parts(
+        simulateur, "agent_ieg", 1955, 20, 60, 7, naissances_enfants=tuple(range(1980, 1987)),
+        enfants_invalides=[{"enfant": 1, "depuis": None}])
+    assert part == pytest.approx(0.75, abs=1e-5)
+    assert majoration == pytest.approx(0.25, abs=1e-5)
+    assert "35" in detail and "bornée" in detail
+
+
+@pytest.mark.parametrize("enfants", [3, 8])
+@pytest.mark.parametrize("statut", ["agent_ieg", "personnel_opera"])
+def test_la_pension_provisoire_garde_le_salaire_qui_l_a_liquidee(simulateur, statut, enfants):
+    """Né en janvier 1961 et en retraite progressive à soixante-deux ans et neuf mois, puis payé
+    moitié moins, il part à soixante-sept ans : sa pension complète, plus faible, est portée à la
+    provisoire, « servant de base » au plafond avec le salaire qui l'a liquidée, revalorisés l'un
+    et l'autre. Trois enfants : 10 % de cette pension, que ce salaire laisse passer. Huit
+    enfants : ce qui y manque. Comparée au dernier salaire, la majoration n'était plus servie."""
+    provisoire, _, _ = _parts(simulateur, statut, 1961, 20, 62.75, 0)
+    assert 0.75 < provisoire < 0.85
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1961, mois_naissance=1, jour_naissance=1, sexe="H",
+        metiers=[Metier(statut, 20, 1.0), Metier(statut, 62.75, 0.5)], age_liquidation=67,
+        macro=simulateur.macro, nombre_enfants=enfants,
+        retraite_progressive={"age": 62.75, "quotite": 0.5})
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    [pension] = resultat.pensions_par_regime
+    assert "porté à la pension provisoire revalorisée" in pension.detail
+    [majoration] = [a.montant for a in resultat.avantages_appliques if a.code == "majoration_enfants"]
+    assert majoration / pension.montant == pytest.approx(
+        0.10 if enfants == 3 else 1.0 / provisoire - 1.0, abs=1e-5)
+
+
+def _apres_la_demande(simulateur, statut, naissance, niveaux, coupe, depart, demande=True):
+    """L'agent né en janvier, entré à vingt ans, père de trois enfants, payé `niveaux[0]` fois le
+    salaire moyen, puis `niveaux[1]` à partir de l'âge de `coupe`, où il a demandé ou non la
+    retraite progressive."""
+    return simulateur.scenario_actuel.calculer(Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe="H",
+        metiers=[Metier(statut, 20, niveaux[0]), Metier(statut, coupe, niveaux[1])],
+        age_liquidation=depart, macro=simulateur.macro, nombre_enfants=3,
+        naissances_enfants=(1986, 1988, 1991),
+        retraite_progressive={"age": coupe, "quotite": 0.5} if demande else None))
+
+
+@pytest.mark.parametrize("apres, gagne", [(0.7, "provisoire"), (0.8, "provisoire"), (0.9, "complete")])
+def test_la_provisoire_et_la_complete_se_comparent_avec_leur_majoration(simulateur, apres, gagne):
+    """La caisse compare « le montant entier ayant servi de base au calcul de la fraction de
+    retraite, revalorisé, soit : le montant calculé […] ; la majoration pour enfants (10 %) ; la
+    surcote […] à la somme de ces éléments calculés à la date d'effet de la retraite définitive »
+    (circulaire Cnav 2018/31, 8.2). L'électricien né en 1961 gagne moins après sa demande. La
+    provisoire garde ses 10 % ; le dernier salaire n'en laisse que la moitié à la complète. À 80 %
+    de son salaire, la complète est plus forte seule, la provisoire avec ses 10 %."""
+    def calculer(niveau, demande):
+        return _apres_la_demande(simulateur, "agent_ieg", 1961, (1.0, niveau), 62.75, 67, demande)
+
+    # Payé moitié moins, il a sa provisoire à coup sûr : ce qui la mène du départ de la demande à
+    # celui de la complète.
+    moitie = calculer(0.5, True)
+    revalorisation = moitie.pension_annuelle / moitie.retraite_progressive.montant_provisoire
+    avec = calculer(apres, True)
+    sommes = {"complete": calculer(apres, False).pension_annuelle,
+              "provisoire": avec.retraite_progressive.montant_provisoire * revalorisation}
+    assert max(sommes, key=sommes.get) == gagne
+    assert avec.pension_annuelle == pytest.approx(sommes[gagne], abs=0.01)
+
+
+def test_a_pension_egale_la_complete_garde_son_salaire(simulateur):
+    """Le minimum garanti de l'Opéra donne la même pension à la demande et au départ. La complète
+    n'est pas « inférieure » (D. 161-2-24-7) : c'est son salaire qui borne sa majoration, et la
+    retraite progressive ne change rien au total."""
+    sans, avec = (_apres_la_demande(simulateur, "personnel_opera", 1966, (0.35, 0.35), 62.5, 64.5,
+                                    demande) for demande in (False, True))
+    [pension] = avec.pensions_par_regime
+    assert "minimum garanti" in pension.detail
+    assert "provisoire" not in pension.detail
+    assert avec.pension_annuelle == pytest.approx(sans.pension_annuelle)
 
 
 def test_a_la_banque_de_france_aussi(simulateur):
@@ -334,16 +466,20 @@ def test_avant_juillet_1951_cinq_enfants_ne_valent_que_dix_pour_cent(simulateur,
 
 
 @pytest.mark.parametrize("date_effet, regimes", [
-    ("1962-07-01", {"assemblees_parlementaires"}),
-    ("1962-08-01", {"assemblees_parlementaires", "seita"}),
-    ("1968-05-01", {"assemblees_parlementaires", "seita", "opera_de_paris"}),
-    ("1968-12-01", {"assemblees_parlementaires", "seita", "opera_de_paris",
+    ("1946-05-01", {"assemblees_parlementaires"}),
+    ("1946-06-01", {"assemblees_parlementaires", "ieg"}),
+    ("1962-08-01", {"assemblees_parlementaires", "ieg", "seita"}),
+    ("1968-05-01", {"assemblees_parlementaires", "ieg", "seita", "opera_de_paris"}),
+    ("1968-12-01", {"assemblees_parlementaires", "ieg", "seita", "opera_de_paris",
                     "comedie_francaise"}),
-    ("2007-04-01", {"assemblees_parlementaires", "seita", "opera_de_paris",
+    ("2007-04-01", {"assemblees_parlementaires", "ieg", "seita", "opera_de_paris",
                     "comedie_francaise", "banque_de_france"}),
+    ("2008-07-01", {"assemblees_parlementaires", "ieg", "seita", "opera_de_paris",
+                    "comedie_francaise", "banque_de_france", "sncf", "ratp"}),
 ])
 def test_chaque_reglement_a_sa_date(simulateur, date_effet, regimes):
-    """Le plafond part du règlement où il est lu ; celui des députés, lu dans leur
+    """Le plafond part du règlement où il est lu, juillet 2008 à la SNCF et à la RATP,
+    dont les règlements d'avant ne le sont pas ; celui des députés, lu dans leur
     règlement de 2018, est prêté aux dates d'avant, comme le reste de ce règlement."""
     regle = simulateur.scenario_actuel.fiches_datees.regle(FICHE, date_effet)
     assert set(regle["regimes"]) == regimes

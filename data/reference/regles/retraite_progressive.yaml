@@ -603,6 +603,14 @@ approximations:
     d'un revenu d'au moins 40 % du SMIC (D. 161-2-24-1, 1°)
   effet: non mesuré
 - ecart: >-
+    la demande faite après qu'un régime a servi sa pension, à la limite d'âge de la RATP
+    par exemple, compte encore cette pension dans la provisoire, donc dans la fraction ;
+    la pension complète, elle, n'en garde rien. Reste à lire si une pension déjà servie
+    laisse demander la retraite progressive dans un autre régime
+  effet: >-
+    l'agente de la RATP née en janvier 1957, pensionnée par elle en juin 2022, artisane ensuite, en
+    retraite progressive de moitié en août 2027 : 28 122 € de fraction par an au lieu de 2 323 €
+- ecart: >-
     la décote de la pension provisoire, bornée à 25 % du 18 décembre 2014 au 1er
     septembre 2023 (R. 351-41), n'a pas de code : chaque régime borne déjà sa décote à
     vingt trimestres, et les générations qui pouvaient alors la demander, nées après
@@ -639,9 +647,10 @@ approximations:
 - ecart: >-
     le plancher de la pension complète se compare régime par régime, à la pension
     provisoire revalorisée par la revalorisation de chaque régime, surcote parentale
-    comprise, mais avant la majoration pour enfants, que la caisse met des deux côtés
-    (circulaire Cnav 2018/31, 8.2) : le plus élevé est le même tant que les deux pensions
-    la portent au même taux, les 10 % du régime général ; avant le 8 juin 2006, la
+    comprise. La caisse met des deux côtés la majoration pour enfants (circulaire Cnav
+    2018/31, 8.2) : le moteur aussi là où le salaire la borne, chaque pension sous le sien
+    (fiche `majoration_enfants_plafond_regimes_speciaux`) ; ailleurs elle est au même taux
+    des deux côtés, et le plus élevé est le même sans elle. Avant le 8 juin 2006, la
     pension complète est la provisoire dans les régimes de base, les complémentaires se
     recalculant
   effet: non mesuré

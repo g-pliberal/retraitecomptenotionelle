@@ -445,6 +445,63 @@ def test_un_mois_ne_compte_qu_une_fois_dans_la_surcote(simulateur, statut, regim
         TAUX_PLEIN * (1.0 + 0.0075 * a_0_75 + 0.0125 * a_1_25), abs=5e-4 + 1e-9)
 
 
+def _agent_des_ieg(simulateur, naissance: int, sexe: str, age: float, enfants: int, naissances=()):
+    """Sa carrière, entrée aux IEG à vingt ans comme sédentaire, et son résultat."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe=sexe,
+        metiers=[Metier(affiliation="agent_ieg", age_debut=20.0)], age_liquidation=age,
+        macro=simulateur.macro, nombre_enfants=enfants, naissances_enfants=naissances,
+        invalidite={"services_actifs_ieg": 0})
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    [pension] = resultat.pensions_par_regime
+    salaire = float(re.match(r"SR ([\d,]+\.\d\d) €", pension.detail).group(1).replace(",", ""))
+    return resultat, pension, salaire
+
+
+@pytest.mark.parametrize("age, part", [(67.75, 0.99375), (68.0, 1.0), (69.0, 1.0)])
+def test_aux_ieg_la_surcote_ne_porte_pas_la_pension_au_dela_du_salaire(simulateur, age, part):
+    """« Le coefficient de surcote ajouté au coefficient principal de la pension ne peut pas
+    avoir pour effet de porter le coefficient total de la pension au-delà de 100 % du salaire
+    de l'agent » (circulaire de la CNIEG n° 2024/04, § 4). Né en janvier 1958 et entré en
+    janvier 1978, il a en avril 2019 les 165 trimestres exigés à la date de ses soixante ans
+    (annexe 3, article 9-1) : vingt-six de plus à soixante-sept ans et neuf mois, 75 % × 1,325 ; vingt-sept à
+    soixante-huit ans, 75 % × 1,3375, que la caisse ramène au salaire. Parti à soixante-neuf ans,
+    il recevait 104,06 % de ce salaire. Trois enfants n'y ajoutent plus rien."""
+    resultat, pension, salaire = _agent_des_ieg(simulateur, 1958, "H", age, 0)
+    assert pension.montant / salaire == pytest.approx(part, abs=1e-6), pension.detail
+    assert f"× taux {part * 100:.3f}% ×" in pension.detail
+    if part == 1.0:
+        assert "la surcote s'arrête au salaire" in pension.detail
+        resultat, pension, salaire = _agent_des_ieg(simulateur, 1958, "H", age, 3)
+        assert resultat.pension_annuelle == pytest.approx(salaire, abs=0.01)
+
+
+def test_le_salaire_arrete_d_abord_les_derniers_trimestres_de_surcote(simulateur):
+    """Le même, parti à soixante-neuf ans : trente et un trimestres de surcote, dont vingt-huit
+    après les soixante-deux ans du régime général et ses 167 trimestres. Le plafond du minimum
+    contributif ne compte pas ces vingt-huit-là (R. 173-7 du code de la sécurité sociale), et
+    compte les trois autres : 75 % × 1,0375 du salaire. Le salaire n'arrête que les derniers."""
+    _, pension, salaire = _agent_des_ieg(simulateur, 1958, "H", 69.0, 0)
+    assert (pension.montant - pension.hors_ecretement) / salaire == pytest.approx(
+        0.75 * 1.0375, abs=1e-6)
+
+
+@pytest.mark.parametrize("age, part", [(69.5, 0.99375), (69.75, 1.0), (70.0, 1.0)])
+def test_la_surcote_des_parents_s_arrete_aussi_au_salaire_aux_ieg(simulateur, age, part):
+    """« Il convient de cumuler les périodes pour déterminer le coefficient de surcote retenu »
+    (même circulaire, § 5). Née en janvier 1971, mère de deux enfants : quatre trimestres de
+    soixante-trois à soixante-quatre ans, puis vingt-deux à soixante-neuf ans et demi, 75 % ×
+    1,325 ; vingt-trois trois mois plus tard la porteraient au-delà du salaire."""
+    resultat, pension, salaire = _agent_des_ieg(
+        simulateur, 1971, "F", age, 2, naissances=(2009, 2011))
+    assert pension.montant / salaire == pytest.approx(part, abs=1e-6), pension.detail
+    assert resultat.pension_annuelle == pytest.approx(pension.montant, abs=0.01)
+    # Les derniers trimestres cèdent les premiers : le plafond du minimum contributif, qui ne
+    # compte pas ceux d'après l'âge légal, compte toujours les quatre des parents.
+    assert (pension.montant - pension.hors_ecretement) / salaire == pytest.approx(
+        0.75 * 1.05, abs=1e-6)
+
+
 def test_cent_soixante_trimestres_aux_six_reglements_et_a_eux_seuls(simulateur):
     """« Sans être inférieure à cent soixante trimestres » : l'index LEGI, interrogé le 26 décembre
     2026, n'a cette phrase qu'aux six règlements, dans chacune de leurs rédactions depuis le

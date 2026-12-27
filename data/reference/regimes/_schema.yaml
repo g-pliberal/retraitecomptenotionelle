@@ -1131,6 +1131,16 @@ champs_periode:
       se compte au-delà de la durée requise.
     defaut: null
 
+  pension_surcotee_maximum:
+    description: >-
+      Part du salaire de référence que la surcote, celle des parents comprise,
+      ne fait pas dépasser à la pension. IEG : 1, « Le coefficient de surcote
+      ajouté au coefficient principal de la pension ne peut pas avoir pour effet
+      de porter le coefficient total de la pension au-delà de 100 % du salaire
+      de l'agent » (circulaire de la CNIEG n° 2024/04, § 4, fiche
+      `surcote_regimes_speciaux`). `null` : rien ne l'arrête.
+    defaut: null
+
   abattement_points:
     description: >-
       Barème d'abattement d'un régime EN POINTS liquidé avant le taux plein.

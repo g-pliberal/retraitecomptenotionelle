@@ -287,18 +287,25 @@ export function recalculee(moteur, date) {
 
 /**
  * La pension provisoire de chaque régime de base de la retraite progressive,
- * entière, menée jusqu'à `date` : `[[régime, montant, surcote], …]`, ce que la
- * pension complète ne peut descendre sous — hors des régimes que la fiche dit sans
+ * entière, menée jusqu'à `date` : `[[régime, montant, surcote, plafond], …]`, ce que
+ * la pension complète ne peut descendre sous — hors des régimes que la fiche dit sans
  * plancher à cette date, ceux de la fonction publique. `surcote` est ce que le
- * plafond du minimum contributif n'en compte pas. `regimes` borne ceux qu'un
- * départ liquide.
+ * plafond du minimum contributif n'en compte pas ; `plafond`, le salaire qui l'a
+ * liquidée et toute sa surcote, quand son règlement borne la pension majorée pour
+ * enfants, ou null. `regimes` borne ceux qu'un départ liquide.
  */
 export function initiales(moteur, progressive, provisoire, date, regimes = null) {
   const sansPlancher = new Set(regle(moteur, date).pension_complete_sans_plancher ?? []);
+  const plafonds = new Map(provisoire.pensions.plafonds.map(
+    (eligible) => [provisoire.regimes[eligible.indice], eligible]));
   const pensions = provisoire.regimes.filter((p) => progressive.bases.has(p.regime)
     && !sansPlancher.has(p.regime)
     && (regimes === null || regimes.has(p.regime)));
   const menees = menerAuMois(moteur, pensions, progressive.date, date);
-  return pensions.map((p, i) => [p.regime, menees[i],
-    p.montant > 0.0 ? menees[i] * (p.hors_ecretement ?? 0.0) / p.montant : 0.0]);
+  return pensions.map((p, i) => {
+    const mener = (montant) => (p.montant > 0.0 ? menees[i] * montant / p.montant : 0.0);
+    const plafond = plafonds.get(p);
+    return [p.regime, menees[i], mener(p.hors_ecretement ?? 0.0),
+      plafond === undefined ? null : [mener(plafond.traitement), mener(plafond.surcote)]];
+  });
 }

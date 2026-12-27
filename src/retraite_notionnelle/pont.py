@@ -2718,7 +2718,8 @@ LECTURES_DE_LA_FACADE = {
     "liquidation.liquider": liquidation_des_donnees,
     "progressive.liquider": liquidation_des_donnees,
     "progressive.initiales": lambda lu: lu_strictement(
-        tuple[tuple[str, float, float], ...], lu, "progressive.initiales"),
+        tuple[tuple[str, float, float, tuple[float, float] | None], ...], lu,
+        "progressive.initiales"),
     "liquidation.demande_de_depart": demande_des_donnees,
     "departs.liquider_les_departs": departs_liquides_des_donnees,
     "coordonner.coordonner": coordination_des_donnees,

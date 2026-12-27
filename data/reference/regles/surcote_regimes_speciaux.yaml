@@ -58,7 +58,9 @@ effet: >-
   août 1948 et entré à vingt ans, il en a deux, et non un.
   Le 27 décembre 2026, l'âge de la surcote des IEG : l'agent dont le droit s'est ouvert avant 2025
   garde les soixante-deux ans, comme la CNIEG l'écrit. Né en janvier 1967, entré à dix-huit ans,
-  actif et parti à soixante-quatre, il a huit trimestres de surcote, et non trois.
+  actif et parti à soixante-quatre, il a huit trimestres de surcote, et non trois. Le même jour,
+  la surcote des IEG s'arrête à 100 % du salaire, comme leur caisse l'arrête : l'agent né en janvier
+  1958, entré à vingt ans et parti à soixante-neuf, reçoit 51 848 € par an, et non 54 926 €.
 sources:
   lu_le: 2026-12-26
   prochaine_relecture: 2027-03-31
@@ -109,11 +111,21 @@ sources:
     1968 a deux trimestres de surcote au 1er janvier 2009, et un seul au 1er février. L'écart est d'un
     trimestre à 0,75 % au plus.
   - >-
-    Aux IEG, borner la pension surcotée, majoration pour enfants comprise, au salaire de
-    référence : « Ce taux sera donc ramené à 100 % » (circulaire de la CNIEG n° 2024-04, § 4). Le
-    modèle ne le fait pas : l'agent né en 1958, entré à vingt ans et parti à soixante-neuf, reçoit
-    105,9 % de ce salaire. Voir aussi `majoration_enfants_regimes_speciaux`.
+    Si la SNCF, la RATP, la CRPCEN, la Comédie-Française et l'Opéra arrêtent aussi au salaire la
+    surcote, seule, comme les IEG. Quatre de leurs décrets ne bornent que la pension majorée pour
+    enfants, et la page de la caisse de la SNCF ne parle que d'elle ; celui des clercs de notaire
+    borne aussi, avec elle, leurs 5 % par an d'après soixante-sept ans (article 97), sans nommer la
+    surcote. À la SNCF, l'agent né en janvier 1958, entré à vingt ans et parti à soixante-neuf, reçoit
+    ainsi 105,94 % de son salaire.
   lectures:
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/04 du 13 mars 2024, « La surcote », § 4 : « Le coefficient de surcote
+      ajouté au coefficient principal de la pension ne peut pas avoir pour effet de porter le
+      coefficient total de la pension au-delà de 100 % du salaire de l'agent. » ; § 5, la surcote des
+      parents et l'autre : « il convient de cumuler les périodes pour déterminer le coefficient de
+      surcote retenu »
+    date: 2026-12-27
   - type: legifrance
     reference: >-
       décret n° 2008-639 (SNCF), article 13, II, rédaction du 7 août 2026
@@ -332,6 +344,10 @@ code:
     de `legislation/surcote_baremes.csv` donne à leur date, 0,75 % ; au plus
     `surcote_trimestres_maximum`, ceux de 2009 d'abord, que portent les périodes des six
     régimes jusqu'au 31 décembre 2016.
+    `pension_surcotee_maximum`, que posent les périodes des IEG depuis 2017 : la part du salaire que
+    la surcote ne fait pas dépasser à la pension, celle des parents comprise. Ses derniers trimestres
+    cèdent les premiers, ceux que le plafond du minimum contributif ne compte pas. Avant 2017, vingt
+    trimestres au plus n'y menaient pas.
     `age_surcote_regimes_speciaux`, que posent les périodes de la CRPCEN depuis 2008 : l'âge
     de la surcote se lit dans `legislation/age_surcote_regimes_speciaux.csv`, le calendrier
     du b et du c de l'article 84, soixante ans avant 1957, soixante-quatre ans à compter de
@@ -347,13 +363,14 @@ code:
     BAREMES_REGIMES_SPECIAUX, trimestresCotisesAuMois ; moteur/js/droit/compter.js :
     trimestresDesLignesEntre ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun ;
+    moteur/js/droit/completer.js : completerAvecLeMinimum ;
     moteur/js/droit/ieg.js : ageDeLaSurcote ; moteur/js/regimes.js :
     AgesSurcoteRegimesSpeciaux, AgesSurcoteRegimes
   parametres: >-
     regimes/comedie_francaise.yaml, regimes/crpcen.yaml, regimes/ieg.yaml,
     regimes/opera_de_paris.yaml, regimes/ratp.yaml, regimes/sncf.yaml :
     surcote_par_trimestre, surcote_trimestres_maximum, surcote_seuil_minimal,
-    duree_requise_trimestres, age_ouverture ;
+    pension_surcotee_maximum, duree_requise_trimestres, age_ouverture ;
     legislation/age_surcote_regimes_speciaux.csv : age ; legislation/ages_surcote_regimes.csv :
     age ; legislation/surcote_baremes.csv :
     fonction_publique
