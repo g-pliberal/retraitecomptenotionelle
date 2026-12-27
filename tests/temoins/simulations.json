@@ -42199,6 +42199,388 @@
    }
   }
  },
+ "enfants_banque_de_france_trois_enfants": {
+  "appels_liquider": 4,
+  "requete": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "30",
+   "emploi": "cor_2026",
+   "enfants": "3",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1975",
+   "naissances": "2005,2007-02,2010",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "F",
+   "statut": "agent_banque_de_france",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "resultat": {
+   "age_reference": {
+    "age": 65.0,
+    "anticipe": true,
+    "ecart_annees": 1.0
+   },
+   "assure": {
+    "affiliations": [
+     "agent_banque_de_france"
+    ],
+    "age_liquidation": 64.0,
+    "annee_liquidation": 2039,
+    "annee_naissance": 1975,
+    "annees_cotisees": 35,
+    "identifiant": "assuré",
+    "mois_liquidation": 2,
+    "mois_naissance": 1,
+    "sexe": "F",
+    "trimestres_actuels": 136
+   },
+   "aujourd_hui": null,
+   "contribution_employeur": {
+    "agent": 151143.65780905535,
+    "annees_par_origine": {
+     "repli": 21
+    },
+    "employeur": 236119.83155744622,
+    "part": 0.6097136395266666,
+    "total": 387263.48936650157
+   },
+   "conversion": {
+    "diviseur": 25.96075150135952,
+    "esperance_residuelle": 25.96075150135952,
+    "table": "unisexe_generation_niveau_de_vie_v15"
+   },
+   "fiabilite": "estimee",
+   "liquidation_liberal": {
+    "age_legal": 65.0,
+    "age_liquidation": 65.0,
+    "annee_liquidation": 2040,
+    "coefficient_euros_constants": 0.7843648972973394,
+    "mois_liquidation": 2,
+    "reportee": true
+   },
+   "regime_fusionne": {
+    "age_ouverture": 65.0,
+    "age_taux_plein": 67.0,
+    "annee_bascule": 2026,
+    "duree_requise_trimestres": 172,
+    "origines": {
+     "age_ouverture": "regle_de_fusion",
+     "age_taux_plein": "regime_general",
+     "duree_requise_trimestres": "regime_general",
+     "salaire_reference": "cps_polynesie_tranche_b",
+     "taux_cotisation_retraite": "somme regime_general 17.96% + agirc_arrco 7.87%"
+    },
+    "regimes_fusionnes": [
+     "agirc_arrco",
+     "arrco_cultes",
+     "assemblees_parlementaires",
+     "asv_auxiliaires_medicaux",
+     "asv_chirurgiens_dentistes",
+     "asv_conventionnes",
+     "asv_directeurs_laboratoire",
+     "asv_sages_femmes",
+     "banque_de_france",
+     "cafat_nouvelle_caledonie",
+     "cancava_avant_1973",
+     "canssm_personnel",
+     "carcdsf_complementaire",
+     "carcom",
+     "carmf_complementaire",
+     "carpimko_complementaire",
+     "carpv_complementaire",
+     "cavamac_complementaire",
+     "cavec_complementaire",
+     "cavimac",
+     "cavom_complementaire",
+     "cavp_complementaire",
+     "cese_membres",
+     "cipav_complementaire",
+     "cnavpl",
+     "cnbf",
+     "cnbf_complementaire",
+     "cnracl",
+     "comedie_francaise",
+     "cprn_colmar_metz",
+     "cprn_complementaire",
+     "cprn_section_b",
+     "cps_polynesie",
+     "cps_polynesie_tranche_b",
+     "cps_saint_pierre_et_miquelon",
+     "crpcen",
+     "crpnpac",
+     "crpnpac_tranche_2",
+     "cssm_mayotte",
+     "cultes_alsace_moselle",
+     "enseignants_prive_additionnel",
+     "fonction_publique_etat",
+     "fonctionnaires_pacifique",
+     "fspoeie",
+     "gerants_debits_tabac",
+     "ieg",
+     "ircantec",
+     "ircec_raap",
+     "ircec_raap_taux_amenage",
+     "ircec_racd",
+     "ircec_racl",
+     "marins",
+     "mines",
+     "msa_non_salaries",
+     "msa_rco",
+     "msa_salaries",
+     "opera_de_paris",
+     "organic_avant_1973",
+     "port_strasbourg",
+     "ratp",
+     "rci",
+     "regime_general",
+     "seita",
+     "senateurs",
+     "sncf",
+     "wallis_et_futuna"
+    ],
+    "taux_cotisation": 0.25830000000000003
+   },
+   "scenarios": {
+    "actuel": {
+     "age_ouverture_opposable": 64.0,
+     "avantages_appliques": [
+      {
+       "code": "majoration_duree_assurance",
+       "detail": "10 trimestres pour 3 enfants, au titre du régime « banque_de_france »",
+       "libelle": "Trimestres pour enfants de la Banque de France",
+       "montant": 2075.1668880687066
+      },
+      {
+       "code": "majoration_enfants",
+       "detail": "jusqu'à 8.5% selon le régime",
+       "libelle": "Majoration pour trois enfants et plus",
+       "montant": 3175.0053387451153
+      }
+     ],
+     "liquidation_ouverte": true,
+     "minimum_applique": false,
+     "motif_ouverture": "age_legal",
+     "par_regime": [
+      {
+       "detail": "SR 69,986.02 € × taux 63.750% × 144/172",
+       "montant": 37353.003985236646,
+       "regime": "banque_de_france"
+      }
+     ],
+     "pension_annuelle": 40528.009323981765,
+     "pension_annuelle_euros_constants": 32345.050958814307,
+     "pension_hors_repartition": 0.0,
+     "pension_mensuelle": 3377.334110331814,
+     "taux_remplacement": 0.5790872093023256,
+     "total_contributif": 35277.83709716794
+    },
+    "notionnel_liberal": {
+     "annees_part_employeur": {
+      "repli": 21
+     },
+     "capital_droits_acquis": 0.0,
+     "capital_notionnel": 372615.9439079967,
+     "capital_par_regime": {
+      "banque_de_france": 216368.55805349737,
+      "regime_unifie": 156247.38585449936
+     },
+     "capitalisation": {
+      "annee_ouverture": 2026,
+      "annees_cotisees": 15,
+      "capital": 103036.09076722605,
+      "capital_hors_frais": 109411.02411370042,
+      "capital_volontaire": 51518.045383613025,
+      "cout_des_frais": 6374.933346474369,
+      "diviseur": 25.113801824995708,
+      "esperance_capital_transmis": 2727.8013953683485,
+      "facteur_encours_rente": 0.9489386018070948,
+      "fiabilite": "estimee",
+      "frais_arrerages": 0.005,
+      "frais_encours_rente": 0.0037,
+      "frais_preleves": 5288.113033230954,
+      "interets": 25676.366643162237,
+      "probabilite_deces_avant_liquidation": 0.05378031574783737,
+      "rendement_cumule": 1.2466882898717422,
+      "rente_annuelle": 3873.8081142278593,
+      "rente_mensuelle": 322.8173428523216,
+      "rente_volontaire": 1936.9040571139296,
+      "taux_cotisation": 0.1,
+      "taux_cotisation_volontaire": 0.05,
+      "taux_rendement_annuel": 0.03097840084650671,
+      "versements": 82647.83715729478
+     },
+     "cotisations_employeur": 119793.29951595252,
+     "cotisations_versees": 340664.52998026484,
+     "droits_acquis": null,
+     "fiabilite": "estimee",
+     "garantie_vieillesse": {
+      "age_atteint": true,
+      "annee_ouverture": 2040,
+      "base_annuelle": 12239.201464877391,
+      "coefficient_prix": 1.2749168192580616,
+      "complement": 2692.5107837758314,
+      "differee": false,
+      "isolement_annuel": 3824.7504577741847,
+      "pension_contributive": 14837.098202197842,
+      "plancher_annuel": 16063.951922651577,
+      "rente_capitalisee": 3873.8081142278593,
+      "ressources": 18710.906316425702,
+      "situation": "seul"
+     },
+     "pension_annuelle": 17529.608985973675,
+     "pension_annuelle_euros_constants": 13749.609951945758,
+     "pension_mensuelle": 1460.8007488311396,
+     "pension_totale": 21403.417100201536,
+     "pension_totale_euros_constants": 16788.089055611694,
+     "pension_totale_mensuelle": 1783.6180916834612,
+     "rendement_cumule": 1.0937914314988497,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 3873.8081142278593,
+     "rente_capitalisation_volontaire": 1936.9040571139296,
+     "taux_remplacement": 0.2444831689835393,
+     "variation_vs_actuel": -0.5749083849194285
+    },
+    "notionnel_prospectif": {
+     "annees_part_employeur": {},
+     "capital_droits_acquis": 457032.87211868854,
+     "capital_notionnel": 539788.4874008264,
+     "capital_par_regime": {
+      "regime_unifie": 82755.61528213788
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 0.0,
+     "cotisations_versees": 79038.53422787348,
+     "droits_acquis": {
+      "age_conversion": 65.0,
+      "capital": 457032.87211868854,
+      "capital_a_la_bascule": 417411.41409619816,
+      "coefficient_revalorisation": 1.094921836548914,
+      "diviseur": 23.77573556986227,
+      "pension_figee": 17556.193492717928
+     },
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 20792.483121012832,
+     "pension_annuelle_euros_constants": 16594.299530805867,
+     "pension_mensuelle": 1732.7069267510694,
+     "pension_totale": 20792.483121012832,
+     "pension_totale_euros_constants": 16594.299530805867,
+     "pension_totale_mensuelle": 1732.7069267510694,
+     "rendement_cumule": 1.0470287194793846,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.29709480494735707,
+     "variation_vs_actuel": -0.4869601673549451
+    },
+    "notionnel_prospectif_employeur": {
+     "annees_part_employeur": {},
+     "capital_droits_acquis": 457032.87211868854,
+     "capital_notionnel": 661585.7072857093,
+     "capital_par_regime": {
+      "regime_unifie": 204552.83516702076
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 116326.53204149375,
+     "cotisations_versees": 195365.06626936723,
+     "droits_acquis": {
+      "age_conversion": 65.0,
+      "capital": 457032.87211868854,
+      "capital_a_la_bascule": 417411.41409619816,
+      "coefficient_revalorisation": 1.094921836548914,
+      "diviseur": 23.77573556986227,
+      "pension_figee": 17556.193492717928
+     },
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 25484.07380468409,
+     "pension_annuelle_euros_constants": 20338.61715884811,
+     "pension_mensuelle": 2123.6728170570073,
+     "pension_totale": 25484.07380468409,
+     "pension_totale_euros_constants": 20338.61715884811,
+     "pension_totale_mensuelle": 2123.6728170570073,
+     "rendement_cumule": 1.047028719479385,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.3641309165529753,
+     "variation_vs_actuel": -0.3711984815004393
+    },
+    "notionnel_retroactif": {
+     "annees_part_employeur": {},
+     "capital_droits_acquis": 0.0,
+     "capital_notionnel": 163459.26022350753,
+     "capital_par_regime": {
+      "banque_de_france": 80703.64494136964,
+      "regime_unifie": 82755.61528213788
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 0.0,
+     "cotisations_versees": 151143.6578090552,
+     "droits_acquis": null,
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 6296.399401802658,
+     "pension_annuelle_euros_constants": 5025.101476865386,
+     "pension_mensuelle": 524.6999501502215,
+     "pension_totale": 6296.399401802658,
+     "pension_totale_euros_constants": 5025.101476865386,
+     "pension_totale_mensuelle": 524.6999501502215,
+     "rendement_cumule": 1.081482760130174,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.08996652979166132,
+     "variation_vs_actuel": -0.844640792705383
+    },
+    "notionnel_retroactif_employeur": {
+     "annees_part_employeur": {
+      "repli": 21
+     },
+     "capital_droits_acquis": 0.0,
+     "capital_notionnel": 419417.34167496243,
+     "capital_par_regime": {
+      "banque_de_france": 214864.5065079418,
+      "regime_unifie": 204552.83516702076
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 236119.83155744622,
+     "cotisations_versees": 387263.48936650157,
+     "droits_acquis": null,
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 16155.824366370836,
+     "pension_annuelle_euros_constants": 12893.822596480255,
+     "pension_mensuelle": 1346.3186971975697,
+     "pension_totale": 16155.824366370836,
+     "pension_totale_euros_constants": 12893.822596480255,
+     "pension_totale_mensuelle": 1346.3186971975697,
+     "rendement_cumule": 1.08302835973786,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.23084359193443443,
+     "variation_vs_actuel": -0.6013664466660369
+    }
+   },
+   "unite": {
+    "coefficient": 0.7980912830000428,
+    "euros_constants_de": 2026,
+    "hypothese_esperance_vie": "centrale",
+    "scenario_projection": "cor_reference",
+    "trajectoire_emploi": "cor_2026"
+   }
+  }
+ },
  "enfants_carriere_incomplete": {
   "appels_liquider": 4,
   "requete": {
@@ -42584,6 +42966,388 @@
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.2365278237759985,
      "variation_vs_actuel": -0.5406775590495102
+    }
+   },
+   "unite": {
+    "coefficient": 0.7980912830000428,
+    "euros_constants_de": 2026,
+    "hypothese_esperance_vie": "centrale",
+    "scenario_projection": "cor_reference",
+    "trajectoire_emploi": "cor_2026"
+   }
+  }
+ },
+ "enfants_comedie_francaise_trois_enfants": {
+  "appels_liquider": 4,
+  "requete": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "30",
+   "emploi": "cor_2026",
+   "enfants": "3",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1975",
+   "naissances": "2005,2008-03,2010",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "F",
+   "statut": "personnel_comedie_francaise",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "resultat": {
+   "age_reference": {
+    "age": 65.0,
+    "anticipe": true,
+    "ecart_annees": 1.0
+   },
+   "assure": {
+    "affiliations": [
+     "personnel_comedie_francaise"
+    ],
+    "age_liquidation": 64.0,
+    "annee_liquidation": 2039,
+    "annee_naissance": 1975,
+    "annees_cotisees": 35,
+    "identifiant": "assuré",
+    "mois_liquidation": 2,
+    "mois_naissance": 1,
+    "sexe": "F",
+    "trimestres_actuels": 136
+   },
+   "aujourd_hui": null,
+   "contribution_employeur": {
+    "agent": 141840.34361155165,
+    "annees_par_origine": {
+     "appelee": 21
+    },
+    "employeur": 179703.469714615,
+    "part": 0.5588770869378473,
+    "total": 321543.81332616665
+   },
+   "conversion": {
+    "diviseur": 25.750129770805728,
+    "esperance_residuelle": 25.750129770805728,
+    "table": "unisexe_generation_niveau_de_vie_v14"
+   },
+   "fiabilite": "estimee",
+   "liquidation_liberal": {
+    "age_legal": 65.0,
+    "age_liquidation": 65.0,
+    "annee_liquidation": 2040,
+    "coefficient_euros_constants": 0.7843648972973394,
+    "mois_liquidation": 2,
+    "reportee": true
+   },
+   "regime_fusionne": {
+    "age_ouverture": 65.0,
+    "age_taux_plein": 67.0,
+    "annee_bascule": 2026,
+    "duree_requise_trimestres": 172,
+    "origines": {
+     "age_ouverture": "regle_de_fusion",
+     "age_taux_plein": "regime_general",
+     "duree_requise_trimestres": "regime_general",
+     "salaire_reference": "cps_polynesie_tranche_b",
+     "taux_cotisation_retraite": "somme regime_general 17.96% + agirc_arrco 7.87%"
+    },
+    "regimes_fusionnes": [
+     "agirc_arrco",
+     "arrco_cultes",
+     "assemblees_parlementaires",
+     "asv_auxiliaires_medicaux",
+     "asv_chirurgiens_dentistes",
+     "asv_conventionnes",
+     "asv_directeurs_laboratoire",
+     "asv_sages_femmes",
+     "banque_de_france",
+     "cafat_nouvelle_caledonie",
+     "cancava_avant_1973",
+     "canssm_personnel",
+     "carcdsf_complementaire",
+     "carcom",
+     "carmf_complementaire",
+     "carpimko_complementaire",
+     "carpv_complementaire",
+     "cavamac_complementaire",
+     "cavec_complementaire",
+     "cavimac",
+     "cavom_complementaire",
+     "cavp_complementaire",
+     "cese_membres",
+     "cipav_complementaire",
+     "cnavpl",
+     "cnbf",
+     "cnbf_complementaire",
+     "cnracl",
+     "comedie_francaise",
+     "cprn_colmar_metz",
+     "cprn_complementaire",
+     "cprn_section_b",
+     "cps_polynesie",
+     "cps_polynesie_tranche_b",
+     "cps_saint_pierre_et_miquelon",
+     "crpcen",
+     "crpnpac",
+     "crpnpac_tranche_2",
+     "cssm_mayotte",
+     "cultes_alsace_moselle",
+     "enseignants_prive_additionnel",
+     "fonction_publique_etat",
+     "fonctionnaires_pacifique",
+     "fspoeie",
+     "gerants_debits_tabac",
+     "ieg",
+     "ircantec",
+     "ircec_raap",
+     "ircec_raap_taux_amenage",
+     "ircec_racd",
+     "ircec_racl",
+     "marins",
+     "mines",
+     "msa_non_salaries",
+     "msa_rco",
+     "msa_salaries",
+     "opera_de_paris",
+     "organic_avant_1973",
+     "port_strasbourg",
+     "ratp",
+     "rci",
+     "regime_general",
+     "seita",
+     "senateurs",
+     "sncf",
+     "wallis_et_futuna"
+    ],
+    "taux_cotisation": 0.25830000000000003
+   },
+   "scenarios": {
+    "actuel": {
+     "age_ouverture_opposable": 62.0,
+     "avantages_appliques": [
+      {
+       "code": "majoration_duree_assurance",
+       "detail": "10 trimestres pour 3 enfants, au titre du régime « comedie_francaise »",
+       "libelle": "Trimestres pour enfants de la Comédie-Française",
+       "montant": 1976.779832871347
+      },
+      {
+       "code": "majoration_enfants",
+       "detail": "jusqu'à 10% selon le régime",
+       "libelle": "Majoration pour trois enfants et plus",
+       "montant": 3558.2036991684104
+      }
+     ],
+     "liquidation_ouverte": true,
+     "minimum_applique": false,
+     "motif_ouverture": "age_legal",
+     "par_regime": [
+      {
+       "detail": "SR 66,667.87 € × taux 63.750% × 144/172",
+       "montant": 35582.0369916841,
+       "regime": "comedie_francaise"
+      }
+     ],
+     "pension_annuelle": 39140.24069085251,
+     "pension_annuelle_euros_constants": 31237.484909892963,
+     "pension_hors_repartition": 0.0,
+     "pension_mensuelle": 3261.686724237709,
+     "taux_remplacement": 0.5870930232558139,
+     "total_contributif": 33605.257158812754
+    },
+    "notionnel_liberal": {
+     "annees_part_employeur": {
+      "appelee": 21
+     },
+     "capital_droits_acquis": 0.0,
+     "capital_notionnel": 301098.3304808572,
+     "capital_par_regime": {
+      "comedie_francaise": 151303.34047202035,
+      "regime_unifie": 149794.99000883687
+     },
+     "capitalisation": {
+      "annee_ouverture": 2026,
+      "annees_cotisees": 15,
+      "capital": 98823.37568669286,
+      "capital_hors_frais": 104956.55273144804,
+      "capital_volontaire": 49411.68784334643,
+      "cout_des_frais": 6133.177044755183,
+      "diviseur": 24.90627427954643,
+      "esperance_capital_transmis": 2697.165972501163,
+      "facteur_encours_rente": 0.9492758829917948,
+      "fiabilite": "estimee",
+      "frais_arrerages": 0.005,
+      "frais_encours_rente": 0.0037,
+      "frais_preleves": 5086.23743996304,
+      "interets": 24686.21579700907,
+      "probabilite_deces_avant_liquidation": 0.05533102174603033,
+      "rendement_cumule": 1.247401386682408,
+      "rente_annuelle": 3747.7140471304165,
+      "rente_mensuelle": 312.3095039275347,
+      "rente_volontaire": 1873.8570235652082,
+      "taux_cotisation": 0.1,
+      "taux_cotisation_volontaire": 0.05,
+      "taux_rendement_annuel": 0.030970086567831467,
+      "versements": 79223.39732964685
+     },
+     "cotisations_employeur": 68132.35184695352,
+     "cotisations_versees": 276767.36188102723,
+     "droits_acquis": null,
+     "fiabilite": "estimee",
+     "garantie_vieillesse": {
+      "age_atteint": true,
+      "annee_ouverture": 2040,
+      "base_annuelle": 12239.201464877391,
+      "coefficient_prix": 1.2749168192580616,
+      "complement": 4129.478823884949,
+      "differee": false,
+      "isolement_annuel": 3824.7504577741847,
+      "pension_contributive": 12089.25618907705,
+      "plancher_annuel": 16063.951922651577,
+      "rente_capitalisee": 3747.7140471304165,
+      "ressources": 15836.970236207468,
+      "situation": "seul"
+     },
+     "pension_annuelle": 16218.735012961999,
+     "pension_annuelle_euros_constants": 12721.4064227347,
+     "pension_mensuelle": 1351.5612510801666,
+     "pension_totale": 19966.449060092415,
+     "pension_totale_euros_constants": 15660.981766411946,
+     "pension_totale_mensuelle": 1663.8707550077013,
+     "rendement_cumule": 1.0879112639383002,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 3747.7140471304165,
+     "rente_capitalisation_volontaire": 1873.8570235652082,
+     "taux_remplacement": 0.23745889522945746,
+     "variation_vs_actuel": -0.5927518985785629
+    },
+    "notionnel_prospectif": {
+     "annees_part_employeur": {},
+     "capital_droits_acquis": 445600.9013017871,
+     "capital_notionnel": 524983.8302233218,
+     "capital_par_regime": {
+      "regime_unifie": 79382.92892153467
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 0.0,
+     "cotisations_versees": 75807.44877084218,
+     "droits_acquis": {
+      "age_conversion": 65.0,
+      "capital": 445600.9013017871,
+      "capital_a_la_bascule": 406970.512805076,
+      "coefficient_revalorisation": 1.094921836548914,
+      "diviseur": 23.563197503395017,
+      "pension_figee": 17271.446829168206
+     },
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 20387.618815751503,
+     "pension_annuelle_euros_constants": 16271.18085797893,
+     "pension_mensuelle": 1698.9682346459585,
+     "pension_totale": 20387.618815751503,
+     "pension_totale_euros_constants": 16271.18085797893,
+     "pension_totale_mensuelle": 1698.9682346459585,
+     "rendement_cumule": 1.0471652879587174,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.305808767556303,
+     "variation_vs_actuel": -0.47911360645985224
+    },
+    "notionnel_prospectif_employeur": {
+     "annees_part_employeur": {},
+     "capital_droits_acquis": 445600.9013017871,
+     "capital_notionnel": 641817.2319930875,
+     "capital_par_regime": {
+      "regime_unifie": 196216.33069130036
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 111571.11786766152,
+     "cotisations_versees": 187378.56663850366,
+     "droits_acquis": {
+      "age_conversion": 65.0,
+      "capital": 445600.9013017871,
+      "capital_a_la_bascule": 406970.512805076,
+      "coefficient_revalorisation": 1.094921836548914,
+      "diviseur": 23.563197503395017,
+      "pension_figee": 17271.446829168206
+     },
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 24924.815436105077,
+     "pension_annuelle_euros_constants": 19892.277929940374,
+     "pension_mensuelle": 2077.0679530087564,
+     "pension_totale": 24924.815436105077,
+     "pension_totale_euros_constants": 19892.277929940374,
+     "pension_totale_mensuelle": 2077.0679530087564,
+     "rendement_cumule": 1.0471652879587172,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.37386548958795845,
+     "variation_vs_actuel": -0.3631920755681436
+    },
+    "notionnel_retroactif": {
+     "annees_part_employeur": {},
+     "capital_droits_acquis": 0.0,
+     "capital_notionnel": 153328.91337854136,
+     "capital_par_regime": {
+      "comedie_francaise": 73945.9844570067,
+      "regime_unifie": 79382.92892153467
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 0.0,
+     "cotisations_versees": 141840.3436115515,
+     "droits_acquis": null,
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 5954.490899396491,
+     "pension_annuelle_euros_constants": 4752.227281511425,
+     "pension_mensuelle": 496.2075749497076,
+     "pension_totale": 5954.490899396491,
+     "pension_totale_euros_constants": 4752.227281511425,
+     "pension_totale_mensuelle": 496.2075749497076,
+     "rendement_cumule": 1.0809964885480876,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.08931575285107869,
+     "variation_vs_actuel": -0.8478678006497768
+    },
+    "notionnel_retroactif_employeur": {
+     "annees_part_employeur": {
+      "appelee": 21
+     },
+     "capital_droits_acquis": 0.0,
+     "capital_notionnel": 346467.91010740807,
+     "capital_par_regime": {
+      "comedie_francaise": 150251.57941610762,
+      "regime_unifie": 196216.33069130036
+     },
+     "capitalisation": null,
+     "cotisations_employeur": 179703.469714615,
+     "cotisations_versees": 321543.81332616665,
+     "droits_acquis": null,
+     "fiabilite": "estimee",
+     "garantie_vieillesse": null,
+     "pension_annuelle": 13454.996661811658,
+     "pension_annuelle_euros_constants": 10738.315548586559,
+     "pension_mensuelle": 1121.2497218176381,
+     "pension_totale": 13454.996661811658,
+     "pension_totale_euros_constants": 10738.315548586559,
+     "pension_totale_mensuelle": 1121.2497218176381,
+     "rendement_cumule": 1.0775138433652864,
+     "rente_capitalisation": 0.0,
+     "rente_capitalisation_obligatoire": 0.0,
+     "rente_capitalisation_volontaire": 0.0,
+     "taux_remplacement": 0.20182131046337815,
+     "variation_vs_actuel": -0.6562362309397798
     }
    },
    "unite": {
@@ -99236,7 +100000,7 @@
      "par_regime": [
       {
        "date_effet": "2005-02-01",
-       "detail": "SR 31,827.05 € × taux 75.000% × 150/150 ; servie depuis le 1er février 2005, 23,870.29 € à cette date, 25,009.47 € au départ",
+       "detail": "SR 31,827.05 € × taux 75.000% × 166.67/166.67 ; servie depuis le 1er février 2005, 23,870.29 € à cette date, 25,009.47 € au départ",
        "montant": 25009.465887022852,
        "montant_a_l_effet": 23870.290548340527,
        "regime": "seita"
@@ -127957,7 +128721,7 @@
      "par_regime": [
       {
        "date_effet": "2016-02-01",
-       "detail": "SR 39,324.04 € × taux 97.500% × 162/150, taux maximum 80% atteint ; servie depuis le 1er février 2016, 40,897.01 € à cette date, 40,897.01 € au départ",
+       "detail": "SR 39,324.04 € × taux 97.500% × 162/150, taux maximum 80% atteint ; pas de majoration pour enfants, la pension atteint déjà le salaire ; servie depuis le 1er février 2016, 40,897.01 € à cette date, 40,897.01 € au départ",
        "montant": 40897.006022973146,
        "montant_a_l_effet": 40897.006022973146,
        "regime": "fonction_publique_etat"
@@ -204089,7 +204853,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 20,342.55 € × taux 75.000% × 150/150",
+       "detail": "SR 20,342.55 € × taux 75.000% × 166.67/166.67",
        "montant": 15256.911624098742,
        "regime": "seita"
       }
@@ -204485,7 +205249,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 26,941.46 € × taux 75.000% × 150/150",
+       "detail": "SR 26,941.46 € × taux 75.000% × 166.67/166.67",
        "montant": 20206.09792714021,
        "regime": "seita"
       }
@@ -204881,7 +205645,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 34,682.78 € × taux 75.000% × 150/150",
+       "detail": "SR 34,682.78 € × taux 75.000% × 166.67/166.67",
        "montant": 26012.083870930062,
        "regime": "seita"
       }
@@ -205277,7 +206041,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 41,121.22 € × taux 75.000% × 150/150",
+       "detail": "SR 41,121.22 € × taux 75.000% × 166.67/166.67",
        "montant": 30840.912426198418,
        "regime": "seita"
       }
@@ -205630,7 +206394,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 52,335.57 € × taux 75.000% × 150/150",
+       "detail": "SR 52,335.57 € × taux 75.000% × 166.67/166.67",
        "montant": 39251.67629216132,
        "regime": "seita"
       }

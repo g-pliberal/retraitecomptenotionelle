@@ -342,8 +342,10 @@ approximations:
 - ecart: >-
     les régimes spéciaux sans fiche propre reçoivent les conditions de la fonction
     publique ; la SNCF, la RATP et les IEG ont la leur depuis le 5 octobre 2026
-    (enfants_sncf, enfants_ratp, enfants_ieg). Le COR (séance du 19 octobre 2023,
-    document n° 2) n'en connaît aucune aux mines ni aux marins
+    (enfants_sncf, enfants_ratp, enfants_ieg), la Comédie-Française et la Banque de
+    France depuis le 27 décembre 2026, pour leurs pensions depuis mars 2008 et avril
+    2007 (enfants_comedie_francaise, enfants_banque_de_france). Le COR (séance du 19
+    octobre 2023, document n° 2) n'en connaît aucune aux mines ni aux marins
   effet: non mesuré
 presomptions:
   naissance_des_enfants: >-
@@ -374,6 +376,16 @@ sources:
   - >-
     L'adoption n'est pas portée : L. 12 b vaut aussi pour les enfants adoptés avant
     2004, et la chronologie ne connaît encore que des naissances.
+  - >-
+    L'Opéra de Paris depuis le 1er septembre 2026. L'article 12 du décret n° 68-382
+    (LEGIARTI000024468777) nomme « la bonification prévue aux b et b bis de l'article L.
+    12 » et la majoration de L. 12 bis, non le b ter ; mais L. 12 bis dit depuis 2026
+    qu'un de ses deux trimestres « est pris en compte au titre de la bonification prévue
+    au b ter ». La fiche le sert ; à la lettre de l'article 12, la caisse pourrait ne pas
+    le servir. R. 173-3-2 du code de la sécurité sociale penche de ce côté : il compte
+    moins d'années de salaire au régime général pour les parents, sauf ceux de l'État, de
+    ses ouvriers et de la CNRACL, qui ont le b ter (R. 351-2-1, 1°, 11° et 12°), et n'en
+    excepte pas l'Opéra (son 10°).
   lectures:
   - type: autre
     reference: >-

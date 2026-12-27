@@ -1916,6 +1916,16 @@ def _cas() -> list[dict]:
         **enfants, "statut": "clerc_de_notaire", "naissance": "1972",
         "naissances": "2003,2006-09,2009",
     }))
+    # La Comédie-Française coupe au 1er juillet 2008, la Banque de France au 1er
+    # avril 2007 : une année de services avant, deux trimestres de durée ensuite.
+    cas.append(("enfants_comedie_francaise_trois_enfants", {
+        **enfants, "statut": "personnel_comedie_francaise", "naissance": "1975",
+        "naissances": "2005,2008-03,2010",
+    }))
+    cas.append(("enfants_banque_de_france_trois_enfants", {
+        **enfants, "statut": "agent_banque_de_france", "naissance": "1975",
+        "naissances": "2005,2007-02,2010",
+    }))
     # LES ENFANTS À CHARGE de l'Agirc-Arrco (action 138, étape 17) : le salarié
     # parti en 2022 avec deux enfants de moins de dix-huit ans voit sa
     # complémentaire majorée de 10 %, puis de 5 % depuis janvier 2026, quand

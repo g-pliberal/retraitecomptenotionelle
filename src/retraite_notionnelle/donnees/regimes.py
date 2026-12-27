@@ -392,8 +392,10 @@ class PeriodeRegime:
     #: Une durée de PRORATISATION écrite à la période, sous la durée requise :
     #: la retraite forfaitaire des exploitants agricoles de 1986 à 1989, sur
     #: trente-trois années et demie à trente-six et demie (décret n° 80-808,
-    #: article 1er, version du 14 mars 1986). ``None`` ailleurs.
-    duree_proratisation_trimestres: int | None
+    #: article 1er, version du 14 mars 1986) ; ou au-dessus : la SEITA, dont les
+    #: annuités courent jusqu'aux trois quarts du traitement, quarante et une et
+    #: deux tiers (décret n° 62-766, article 118). ``None`` ailleurs.
+    duree_proratisation_trimestres: float | None
     #: Le nombre d'années retenues au salaire de référence suit-il la
     #: génération ? Vrai depuis la loi Balladur (dix à vingt-cinq années) ;
     #: ``"independants"`` pour les artisans et les commerçants, dont la table

@@ -6,7 +6,8 @@
  * son écrêtement (`complementMinimum`), le minimum garanti de la fonction
  * publique, la surcote parentale, la majoration pour enfants, plafonnée en
  * euros à la complémentaire (`plafondMajoration`) et au traitement dans les
- * régimes du code des pensions (`majorationSousLeTraitement`), les deux minima des
+ * régimes du code des pensions et des régimes spéciaux
+ * (`majorationSousLeTraitement`), les deux minima des
  * exploitants agricoles (`pensionMajoree`, `complementDifferentiel`), les
  * versements uniques enfin, qui remplacent les petites pensions par un capital
  * (`verserEnCapital`). L'ASPA n'en est pas :
@@ -16,7 +17,7 @@
 
 import { DateMois, MOIS_PAR_AN } from "../calendrier.js";
 import { AFFILIATIONS_AGRICOLES } from "../carriere.js";
-import { formatFixe, formatPourcentage } from "../format.js";
+import { formatFixe, formatG, formatPourcentage } from "../format.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   MAJORATION_ENFANTS, dateDEffet, derniereAnnee, ligneCotisee, majorationDuConjoint,
@@ -60,15 +61,15 @@ export const POINTS_D_UNE_CARRIERE_COMPLETE = 3750;
 
 /**
  * La fiche du plafond de L. 18, que `FichesDatees` lit à la date d'effet
- * (`plafondDeLArticleL18`).
+ * (`plafondsDeLaMajoration`).
  */
 export const FICHE_DU_PLAFOND_L18 = "majoration_enfants_plafond_fonction_publique";
 
-/** Les plafonds qu'une version de cette fiche peut nommer : le traitement. */
+/** Les plafonds qu'une version de ces fiches peut nommer : le traitement. */
 export const PLAFONDS_DE_L18 = ["traitement"];
 
 /**
- * Ce qu'elle peut dire de la surcote : comptée dans la pension qu'on compare au
+ * Ce qu'elles peuvent dire de la surcote : comptée dans la pension qu'on compare au
  * traitement, ou laissée hors du plafond et servie au-delà (Conseil d'État,
  * 29 décembre 2020, n° 428626).
  */
@@ -348,33 +349,43 @@ export function majorationDesConjointsCommercants(moteur, carriere, dateEffet, p
 }
 
 /**
- * La version du plafond de L. 18 qui vaut à la date d'effet de la pension ;
- * null quand aucun plafond ne la borne. Un plafond ou une surcote que le moteur
- * ne connaît pas l'arrête. Voir `plafond_de_l_article_l18` du Python.
+ * Les plafonds de la pension majorée pour enfants qui valent à la date d'effet :
+ * celui de L. 18, aux régimes du code des pensions, et celui que d'autres
+ * règlements spéciaux écrivent de même ; chacun, ses paramètres, qui nomment les
+ * régimes qu'il borne, et ce que le détail en dit. Un plafond ou une surcote que
+ * le moteur ne connaît pas l'arrête.
  */
-export function plafondDeLArticleL18(moteur, carriere) {
-  const version = moteur.fichesDatees.version(
-    FICHE_DU_PLAFOND_L18, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
-  if (version === null || !version.parametres.existe) {
-    return null;
+export function plafondsDeLaMajoration(moteur, carriere) {
+  const plafonds = [];
+  for (const [fiche, borne] of [
+    [FICHE_DU_PLAFOND_L18, "bornée au traitement dans la fonction publique"],
+    ...liquider.FICHES_DU_PLAFOND_DES_REGIMES_SPECIAUX.map(
+      (fiche) => [fiche, "bornée au salaire de la pension dans un régime spécial"]),
+  ]) {
+    const version = moteur.fichesDatees.version(
+      fiche, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+    if (version === null || !version.parametres.existe) {
+      continue;
+    }
+    const parametres = version.parametres;
+    if (!PLAFONDS_DE_L18.includes(parametres.plafond)) {
+      throw new Error(`${fiche}.${version.id} : plafond inconnu, `
+        + `${JSON.stringify(parametres.plafond)}`);
+    }
+    if (!SURCOTES_DE_L18.includes(parametres.surcote)) {
+      throw new Error(`${fiche}.${version.id} : surcote inconnue, `
+        + `${JSON.stringify(parametres.surcote)}`);
+    }
+    plafonds.push({ ...parametres, borne });
   }
-  const parametres = version.parametres;
-  if (!PLAFONDS_DE_L18.includes(parametres.plafond)) {
-    throw new Error(`${FICHE_DU_PLAFOND_L18}.${version.id} : plafond inconnu, `
-      + `${JSON.stringify(parametres.plafond)}`);
-  }
-  if (!SURCOTES_DE_L18.includes(parametres.surcote)) {
-    throw new Error(`${FICHE_DU_PLAFOND_L18}.${version.id} : surcote inconnue, `
-      + `${JSON.stringify(parametres.surcote)}`);
-  }
-  return version;
+  return plafonds;
 }
 
 /**
- * La majoration pour enfants d'une pension du code des pensions, sous le
- * plafond de L. 18, V : elle cède seule, la pension jamais ; hors du plafond,
- * la pension se compare au traitement sans sa surcote, servie au-delà. Voir
- * `majoration_sous_le_traitement` du Python.
+ * La majoration pour enfants d'une pension du code des pensions ou d'un régime
+ * spécial, sous son plafond (L. 18, V) : elle cède seule, la pension jamais ;
+ * hors du plafond, la pension se compare au traitement sans sa surcote, servie
+ * au-delà. Voir `majoration_sous_le_traitement` du Python.
  */
 export function majorationSousLeTraitement(montant, majoration, traitement, surcote,
   horsDuPlafond) {
@@ -1442,9 +1453,9 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   const pensions = [...liquidees.regimes];
   const eligiblesMinimum = liquidees.minimum;
   const eligiblesGaranti = liquidees.garanti;
-  // Ce que la surcote ajoute à chaque pension que le plafond de L. 18 borne : le
-  // minimum garanti l'efface, la surcote parentale s'y ajoute, quand il ne
-  // l'efface pas aussi.
+  // Ce que la surcote ajoute à chaque pension que le plafond de L. 18, ou celui d'un
+  // régime spécial, borne : le minimum garanti l'efface, la surcote parentale s'y
+  // ajoute, quand il ne l'efface pas aussi.
   const surcotesL18 = new Map(
     (liquidees.plafonds ?? []).map((eligible) => [eligible.indice, eligible.surcote]));
   let total = pensions.reduce((somme, p) => somme + p.montant, 0.0);
@@ -2056,8 +2067,8 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     // [régime, part, seau ou null], dans l'ordre des pensions.
     const parts = [];
     // Le plafond de L. 18, au traitement qui a liquidé la pension de chaque
-    // régime du code des pensions.
-    const plafondL18 = plafondDeLArticleL18(moteur, carriere);
+    // régime du code des pensions, et celui des régimes spéciaux qui l'écrivent.
+    const plafonds = plafondsDeLaMajoration(moteur, carriere);
     const traitements = new Map(
       (liquidees.plafonds ?? []).map((eligible) => [eligible.indice, eligible.traitement]));
     // La pension proportionnelle du code de 1948 n'est pas majorée (art. 18, V).
@@ -2069,7 +2080,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       proportionnelles.add(indice);
     }
     const de1922 = new Map(liquidees.pensionsDe1922 ?? []);
-    let borneeAuTraitement = false;
+    const bornes = new Set();
     // SANS LE COEFFICIENT D'ANTICIPATION, là où la caisse la calcule ainsi :
     // la majoration se pose sur l'allocation que le coefficient n'a pas
     // réduite, et le plafond la borne ensuite. Voir le Python.
@@ -2128,19 +2139,25 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           continue;
         }
       }
-      if (plafondL18 !== null && traitements.has(indice)
-          && plafondL18.parametres.regimes.includes(pension.regime)) {
+      const plafondDuTraitement = plafonds.find((p) => p.regimes.includes(pension.regime));
+      if (plafondDuTraitement && traitements.has(indice)) {
         const sous = majorationSousLeTraitement(
           pension.montant, part, traitements.get(indice), surcotesL18.get(indice),
-          plafondL18.parametres.surcote === "hors_du_plafond");
+          plafondDuTraitement.surcote === "hors_du_plafond");
         if (sous < part) {
-          borneeAuTraitement = true;
           fiabiliteGlobale = Math.min(fiabiliteGlobale,
-            fiabiliteDepuisTexte(plafondL18.parametres.fiabilite));
+            fiabiliteDepuisTexte(plafondDuTraitement.fiabilite));
           part = sous;
-          if (part <= 0.0) {
+          // Au centime : 80 % du salaire et 25 % de surcote en font tout juste le tout.
+          if (part < 0.005) {
+            pensions[indice] = {
+              ...pension,
+              detail: `${pension.detail} ; pas de majoration pour enfants, la pension `
+                + "atteint déjà le salaire",
+            };
             continue;
           }
+          bornes.add(plafondDuTraitement.borne);
         }
       }
       let auDela = 0.0;
@@ -2193,12 +2210,13 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     }
     if (majoration > 0) {
       total += majoration;
-      let detail = `jusqu'à ${formatPourcentage(tauxCite, 0)} selon le régime`;
+      // Les taux de la Banque de France ne sont pas ronds : 8,5 %, puis 4,25 %.
+      let detail = `jusqu'à ${formatG(tauxCite * 100, 4)}% selon le régime`;
       if (plafonnee) {
         detail += ", plafonnée en euros à la complémentaire";
       }
-      if (borneeAuTraitement) {
-        detail += ", bornée au traitement dans la fonction publique";
+      for (const borne of bornes) {
+        detail += `, ${borne}`;
       }
       avantages.push({
         code: "majoration_enfants",

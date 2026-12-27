@@ -2913,9 +2913,11 @@ inventaire:
         \ SEITA, article 63", id: LEGIARTI000006325837}
     manque: >-
       Le départ à cinquante-cinq ans des ouvrières qui ont trente ans de services (décret
-      n° 62-766, article 110) n'est pas porté ; les émoluments de base, le traitement
-      le plus élevé de trois années consécutives (article 117), sont ceux des six derniers
-      mois, comme dans la fonction publique.
+      n° 62-766, article 110) n'est pas porté. La pension se calcule sur une fraction
+      du traitement le plus élevé de trois années consécutives, comptée pour moitié
+      au-delà d'un plafond (article 117) : le modèle prend pour tous neuf dixièmes du
+      traitement des six derniers mois, la fraction des ouvriers, quand les catégories
+      au-dessus ont 88, 80 ou 75 %, et il ignore ce plafond.
 
   - code: chemins_fer_secondaires
     nom: >-

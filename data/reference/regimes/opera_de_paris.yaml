@@ -47,6 +47,7 @@ liquidation:
     age_taux_plein: 45
     duree_requise_trimestres: 150
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     decote_par_trimestre: null
     surcote_par_trimestre: null
@@ -59,7 +60,14 @@ liquidation:
       base […] le maximum des annuités liquidables, dans la pension, est
       fixé à trente-sept annuités et demie ». La fiche portait 100
       trimestres : elle servait 75 % du traitement après vingt-cinq ans de
-      maison, là où le régime en demande trente-sept et demi.
+      maison, là où le régime en demande trente-sept et demi. La phrase se
+      poursuit, dès le Journal officiel du 30 avril 1968, lu au fac-similé le
+      27 décembre 2026 : « et peut être porté à quarante annuités, du chef des
+      bonifications prévues à l'article 12 ci-dessus », dont celles des mères,
+      soit 80 % (`taux_maximum_bonifie`), juillet 2008 compris ; depuis, seuls
+      les bénéfices de campagne, que le modèle ne porte pas, donnent cinq
+      points de plus. Avant 1968, le règlement n'est pas lu : la période prête
+      celui-ci à ces départs.
       CINQ ÂGES, ET DEUX POUR LA SEULE DANSE. L'article 6, dans sa
       rédaction en vigueur jusqu'en 2002, ouvre le droit « à quarante ans
       d'âge, pour le personnel féminin de la danse ; à quarante-cinq ans
@@ -79,6 +87,7 @@ liquidation:
     age_taux_plein: 40
     duree_requise_trimestres: 150
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     decote_par_trimestre: null
     surcote_par_trimestre: null
@@ -100,10 +109,42 @@ liquidation:
       opposer quarante ans, celle d'avant quarante-cinq, quelle que soit la
       génération (`tests/test_regle_de_chacun.py`, `A_L_ANNEE_D_EFFET`).
   - du: 2008-07-01
-    au: 2014-01-01
+    au: 2008-08-01
     # Le règlement de 2008 vaut pour les pensions prenant effet à compter du
     # 1er juillet 2008 (SNCF, décret n° 2008-639, article 13 et 35, rédactions
     # du 1er juillet 2008 ; RATP, IEG, Opéra, Comédie-Française de même).
+    age_ouverture: 40
+    age_taux_plein: 42
+    duree_requise_trimestres: 160
+    duree_requise_par_generation: duree_requise_par_generation
+    duree_requise_calendrier: regimes_speciaux_2008
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    bareme_decote: decote_opera_de_paris
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0125
+    # « sans être inférieure à cent soixante trimestres » (décret n° 68-382, article 14, III ; fiche `surcote_regimes_speciaux`)
+    surcote_seuil_minimal: 160
+    # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
+    age_surcote_table: opera_de_paris
+    # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
+    surcote_trimestres_maximum: 20
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
+      bareme_decote: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
+    notes: >-
+      UN MOIS À PART. L'article 14 en vigueur du 1er au 5 juillet 2008
+      (LEGIARTI000018253858) dit encore, des 75 % : « il peut être porté à 80 %
+      du chef des bonifications prévues à l'article 12 », où les mères ont la
+      leur ; le décret n° 2008-659 du 2 juillet, au Journal officiel du 4,
+      supprime la phrase et réserve les cinq points aux bénéfices de campagne.
+      Le reste est celui de la période suivante, qui l'explique, valeur de repli
+      de la durée requise comprise, 160 : leur cliquet monte d'une ligne.
+  - du: 2008-08-01
+    au: 2014-01-01
     age_ouverture: 40
     age_taux_plein: 42
     duree_requise_trimestres: 160

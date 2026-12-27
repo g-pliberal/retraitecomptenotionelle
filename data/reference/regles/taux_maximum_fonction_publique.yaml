@@ -1,10 +1,11 @@
 schema_version: 1
 id: taux_maximum_fonction_publique
 intitule: >-
-  Pourcentage maximum de la pension civile, et de celle de la Banque de France : 75 % du
-  traitement, que les bonifications seules peuvent porter jusqu'à 80 % ; les services restent
-  plafonnés à la durée requise.
-regimes: [banque_de_france, cnracl, fonction_publique_etat, fspoeie]
+  Pourcentage maximum de la pension civile, de celles de la Banque de France et de la
+  Comédie-Française et, jusqu'en juillet 2008, de celle de l'Opéra : 75 % du traitement, que les
+  bonifications seules peuvent porter jusqu'à 80 % ; les services restent plafonnés à la durée
+  requise.
+regimes: [banque_de_france, cnracl, comedie_francaise, fonction_publique_etat, fspoeie, opera_de_paris]
 etat: conforme
 effet: >-
   Fonctionnaires dont les services et les bonifications dépassent la durée requise,
@@ -18,15 +19,18 @@ effet: >-
   enfants a 171 trimestres de services et 8 de bonification pour 171 requis, 41 094,71 € par an au
   lieu de 39 258,08 € ; à trois enfants, elle atteint les 80 %, 41 875,28 € avant sa majoration.
   `test_les_bonifications_d_enfants_portent_la_pension_de_la_banque_de_france_a_80_pour_cent` tient la
-  règle.
+  règle. L'Opéra et la Comédie-Française y restaient aussi : née en janvier 1940, entrée à vingt ans et
+  partie en janvier 2000, la mère de deux enfants a trente-neuf annuités et demie, 79 % de son
+  traitement et non 75 % ; à la Comédie-Française, née en janvier 1950 et partie en janvier 2010,
+  78,9 %, 154 trimestres et 8 de bonification pour 154 requis.
 sources:
   lu_le: 2026-12-27
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    À la SNCF, à la RATP et aux IEG, les cinq points de plus ne viennent que des bénéfices de campagne
-    (« du chef de ces bénéfices »), que le modèle ne porte pas ; l'Opéra et la Comédie-Française ont une
-    clause, dont les bonifications ne sont pas modélisées. Leurs fiches ne portent donc pas le champ.
+    À la SNCF, à la RATP et aux IEG, comme à l'Opéra depuis août 2008, les cinq points de plus ne
+    viennent que des bénéfices de campagne (« du chef de ces bénéfices »), que le modèle ne porte pas :
+    leurs fiches ne portent donc pas le champ.
   lectures:
   - type: legifrance
     reference: >-
@@ -46,6 +50,27 @@ sources:
       toutes ses rédactions depuis le 1er avril 2007 (fiche `surcote_banque_de_france`, qui les liste) ;
       l'article 12 donne aux mères un an par enfant né avant avril 2007
     date: 2026-12-27
+  - type: legifrance
+    reference: >-
+      Opéra, décret n° 68-382, article 14, LEGIARTI000006765559 (1980) et LEGIARTI000006765560 (1995 à
+      juin 2008) : « Le maximum des annuités liquidables, dans la pension, est fixé à trente-sept
+      annuités et demie et peut être porté à quarante annuités, du chef des bonifications prévues à
+      l'article 12 », où « les femmes tributaires bénéficient des bonifications accordées aux femmes
+      fonctionnaires pour leurs enfants » (LEGIARTI000006765553) ; Comédie-Française, décret n° 68-960,
+      articles 12 et 11, LEGIARTI000006765442 et LEGIARTI000006765441 : les mêmes mots. À l'Opéra,
+      depuis le 5 juillet 2008, « cinq points du chef des bénéfices de campagne » seulement
+      (LEGIARTI000019138612) ; à la Comédie-Française, cinq points « du chef de ces bonifications »,
+      celles de campagne, à l'article 11 (LEGIARTI000019122568), et cinq points « du chef des
+      bonifications prévues au présent article », celles des enfants, à l'article 11 bis
+      (LEGIARTI000019122570, puis LEGIARTI000024579841, en vigueur)
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      Journal officiel du 30 avril 1968, décret n° 68-382, articles 12 et 14, lu au fac-similé du projet
+      (JORF_19680430_101.pdf) : la clause des quarante annuités y est déjà, avec les bonifications des
+      « femmes tributaires » ; avant ce décret, et avant celui de novembre 1968 à la Comédie-Française,
+      aucun règlement n'est lu, et les fiches prêtent ceux-ci aux départs plus anciens
+    date: 2026-12-27
   - type: autre
     reference: >-
       Service des retraites de l'État, « La formule de calcul » : « le pourcentage
@@ -59,7 +84,47 @@ textes_a_rattacher:
 - reference: décret n° 2003-1306, article 15 III (CNRACL)
 - reference: décret n° 2004-1056, article 12 II (FSPOEIE)
 - reference: décret n° 2007-262, règlement annexé, article 31, I (Banque de France)
+- reference: décret n° 68-382, article 14 (Opéra)
+- reference: décret n° 68-960, articles 11 bis et 12 (Comédie-Française)
 textes_sans_effet:
+- id: LEGIARTI000029135161
+  article: décret n° 68-382, article 14 (Opéra)
+  en_vigueur: 2017-01-01
+  motif: >-
+    « Le pourcentage maximum de la pension est fixé à 75 %. » : depuis le 1er juillet 2008, l'article ne
+    porte plus la clause des quarante annuités, que l'article 12 remplace par celle des bénéfices de
+    campagne. La rédaction du 1er au 5 juillet 2008 (LEGIARTI000018253858) disait encore : « Il peut
+    être porté à 80 % du chef des bonifications prévues à l'article 12 » ; les 80 % des mères
+    s'arrêtent donc aux pensions de juillet 2008, une période d'un mois à la fiche du régime
+- id: LEGIARTI000024468777
+  article: décret n° 68-382, article 12 (Opéra)
+  en_vigueur: 2011-08-13
+  motif: >-
+    « Le pourcentage maximum fixé au troisième alinéa du I de l'article 14 peut être augmenté de cinq
+    points du chef des bénéfices de campagne », que le modèle ne porte pas ; les bonifications des
+    enfants, que le même article donne, n'augmentent pas ce maximum
+- id: LEGIARTI000029134341
+  article: décret n° 68-960, article 12 (Comédie-Française)
+  en_vigueur: 2017-01-01
+  motif: >-
+    « Le pourcentage maximum de la pension est fixé à 75 %. » : la clause des 80 %, que la rédaction du
+    1er au 5 juillet 2008 (LEGIARTI000018253625) portait encore, est depuis à l'article 11 pour les
+    bénéfices de campagne et à l'article 11 bis pour les enfants
+- id: LEGIARTI000024579839
+  article: décret n° 68-960, article 11 (Comédie-Française)
+  en_vigueur: 2017-01-01
+  motif: >-
+    « Le pourcentage maximum mentionné au troisième alinéa du I de l'article 12 peut être augmenté de
+    cinq points du chef de ces bonifications », celles de campagne du même alinéa, que le modèle ne
+    porte pas
+- id: LEGIARTI000024579841
+  article: décret n° 68-960, article 11 bis (Comédie-Française)
+  en_vigueur: 2011-09-23
+  motif: >-
+    « Le pourcentage maximum mentionné au troisième alinéa du I de l'article 12 peut être augmenté de
+    cinq points du chef des bonifications prévues au présent article » : la phrase que la fiche du régime
+    porte (`taux_maximum_bonifie`), mot pour mot celle du 5 juillet 2008 ; la rédaction ne change que les
+    conditions d'interruption ou de réduction d'activité
 - id: LEGIARTI000054978195
   article: décret n° 2003-1306, article 15
   en_vigueur: 2026-10-14
@@ -102,9 +167,11 @@ code:
     moteur/js/droit/compter.js : compter, Durees, Durees.bonificationsDesEmplois,
     TrimestresEmploi ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
-    regimes/banque_de_france.yaml, regimes/cnracl.yaml, regimes/fonction_publique_etat.yaml,
-    regimes/fspoeie.yaml : taux_maximum_bonifie, taux_plein
+    regimes/banque_de_france.yaml, regimes/cnracl.yaml, regimes/comedie_francaise.yaml,
+    regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml, regimes/opera_de_paris.yaml :
+    taux_maximum_bonifie, taux_plein
   tests: [tests/test_services_fonction_publique.py,
     tests/test_bonifications_emplois.py, tests/test_plafond_majoration_enfants.py,
+    tests/test_plafond_pension_majoree_regimes_speciaux.py,
     tests/test_simulateur.py, tests/test_trajectoire.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

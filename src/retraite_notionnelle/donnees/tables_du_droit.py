@@ -798,8 +798,9 @@ class FichesDatees:
     les régimes dont la surcote écarte ces bonifications, que
     ``bonificationsHorsSurcote`` du portage lit à la date d'effet de la pension,
     et le départ anticipé des parents de trois enfants, que
-    ``ouvrir.depart_parent_trois_enfants`` lit, et le plafond de L. 18, que
-    ``completer.plafond_de_l_article_l18`` lit, et la majoration exceptionnelle
+    ``ouvrir.depart_parent_trois_enfants`` lit, et le plafond de L. 18 et ceux
+    des régimes spéciaux qui l'écrivent, que ``plafondsDeLaMajoration``
+    (``completer.js``) lit, et la majoration exceptionnelle
     des petites pensions de septembre 2023, que
     ``revalorisation.majorer_les_petites_pensions`` lit, et le relèvement des
     exploitants de la même date, que ``revalorisation.relever_les_exploitants`` lit,
@@ -906,6 +907,8 @@ class FichesDatees:
             "surcote_sans_bonifications",
             "depart_anticipe_parents_trois_enfants",
             "majoration_enfants_plafond_fonction_publique",
+            "majoration_enfants_plafond_regimes_speciaux",
+            "majoration_enfants_plafond_crpcen",
             "majoration_exceptionnelle_2023", "relevement_des_exploitants_2023",
             "versement_forfaitaire_unique", "versement_unique_agirc_arrco",
             "versement_unique_ircantec", "versement_unique_rci", "versement_unique_ircec",
@@ -1089,6 +1092,8 @@ class MajorationsPourEnfants:
         "enfants_ratp": "enfants_ratp",
         "enfants_ieg": "enfants_ieg",
         "enfants_crpcen": "enfants_crpcen",
+        "enfants_comedie_francaise": "enfants_comedie_francaise",
+        "enfants_banque_de_france": "enfants_banque_de_france",
         "enfants_cci_paris": "cci_paris_enfants",
         "enfants_mayotte": "enfants_mayotte",
     }

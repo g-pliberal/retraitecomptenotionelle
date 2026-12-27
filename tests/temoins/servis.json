@@ -9835,7 +9835,7 @@
      {
       "a_charge": [],
       "code": "majoration_enfants",
-      "detail": "jusqu'à 8% selon le régime, plafonnée en euros à la complémentaire",
+      "detail": "jusqu'à 7.576% selon le régime, plafonnée en euros à la complémentaire",
       "montant": 79.10820644256607,
       "par_regime": [
        [
@@ -24193,7 +24193,7 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 10,277.58 € × taux 75.000% × 112/166 = 5,200.71 €, porté au minimum garanti par + 6,506.36 €",
+      "detail": "SR 10,277.58 € × taux 75.000% × 112/166 = 5,200.71 €, porté au minimum garanti par + 6,506.36 € ; pas de majoration pour enfants, la pension atteint déjà le salaire",
       "montant": 11707.062680568879,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"

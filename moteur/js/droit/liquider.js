@@ -20,6 +20,7 @@ import {
 import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
 import { REGIME_DE_MAYOTTE, REGIME_DE_POLYNESIE } from "../macro.js";
+import { MinimumGaranti } from "../regimes.js";
 import { FIN_PEREQUATION, coefficientTraitementDiffere, dateIso } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
@@ -200,7 +201,9 @@ export const FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE = "minimum_garanti_banque_de
  * condition et le c sous quinze ans, à la pension d'avant 2016 et à l'agent
  * qui avait l'âge de la sauvegarde avant sa date (décret n° 2012-701, article
  * 41, IV) ; sinon, `minoration`, les trimestres ôtés à l'âge d'annulation de
- * la décote selon l'année où l'âge d'ouverture est atteint (article 72, III).
+ * la décote selon l'année où l'âge d'ouverture est atteint (article 72, III) ;
+ * et `bonifications`, les trimestres de bonification qu'il compte au plus en
+ * sus des services effectifs, selon l'année de la pension (article 71, II).
  */
 export function regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverture) {
   const effet = dateDEffet(carriere);
@@ -210,8 +213,11 @@ export function regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverture) {
     throw new Error(`${FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE} : aucune version au ${effet}`);
   }
   const parametres = version.parametres;
+  const deLAnnee = (lignes, annee) => (
+    lignes.find((ligne) => ligne.annee === annee)?.trimestres ?? 0);
+  const bonifications = deLAnnee(parametres.bonifications, Number(effet.slice(0, 4)));
   if (parametres.sans_condition) {
-    return { ancienDroit: true, minoration: 0 };
+    return { ancienDroit: true, minoration: 0, bonifications };
   }
   const sauvegarde = parametres.sauvegarde;
   if (sauvegarde !== null) {
@@ -219,12 +225,26 @@ export function regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverture) {
     const atteint = carriere.moisDeLAnniversaire(age);
     const [annee, mois] = sauvegarde.avant.split("-").map(Number);
     if (atteint.annee * 12 + atteint.mois < annee * 12 + mois) {
-      return { ancienDroit: true, minoration: 0 };
+      return { ancienDroit: true, minoration: 0, bonifications };
     }
   }
   const anneeOuverture = carriere.moisDeLAnniversaire(ageOuverture).annee;
-  const ligne = (parametres.minoration ?? []).find((l) => l.annee === anneeOuverture);
-  return { ancienDroit: false, minoration: ligne ? ligne.trimestres : 0 };
+  return {
+    ancienDroit: false, minoration: deLAnnee(parametres.minoration, anneeOuverture),
+    bonifications,
+  };
+}
+
+/**
+ * Les trimestres que compte le minimum garanti des services effectifs. Celui de
+ * la Banque de France y ajoute ses `bonifications`, au plus, pour « le décompte
+ * des années de services mentionné au b » (règlement, article 71, II) : le c,
+ * sous quinze ans, n'en compte aucune.
+ */
+function trimestresDuMinimumGaranti(durees, membres, bonifications) {
+  const effectifs = durees.servicesEffectifs(membres);
+  const bonifies = Math.min(durees.servicesLiquidables(membres), effectifs + bonifications);
+  return bonifies >= MinimumGaranti.SEUIL_BAS ? bonifies : effectifs;
 }
 
 /**
@@ -232,6 +252,14 @@ export function regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverture) {
  * à la date d'effet (`pensionMaximale`).
  */
 export const FICHE_DE_LA_PENSION_MAXIMALE = "pension_maximale_regime_general";
+
+/**
+ * Les fiches du plafond de la pension majorée pour enfants hors du code des
+ * pensions : les régimes qu'elles nomment ont leur pension comparée à son
+ * salaire, comme celle de L. 18 (`completer.plafondsDeLaMajoration`).
+ */
+export const FICHES_DU_PLAFOND_DES_REGIMES_SPECIAUX = [
+  "majoration_enfants_plafond_regimes_speciaux", "majoration_enfants_plafond_crpcen"];
 
 /**
  * LA RÉFORME AGRICOLE DE 2026 COUPE LA CARRIÈRE AU 1ER JANVIER 2016 : les
@@ -270,8 +298,9 @@ export class Pensions {
      */
     this.agricole = agricole;
     /**
-     * Les pensions du code des pensions, que le plafond de L. 18 borne : le
-     * traitement qui les a liquidées, et ce que la surcote leur ajoute.
+     * Les pensions du code des pensions, que le plafond de L. 18 borne, et celles
+     * des régimes spéciaux qui l'écrivent : le traitement ou le salaire qui les a
+     * liquidées, et ce que la surcote leur ajoute.
      */
     this.plafonds = plafonds;
     /**
@@ -449,8 +478,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const eligiblesMinimumDePension = [];
   // Les pensions de Mayotte que leur minimum relève : `{indice, minimum}`.
   const eligiblesMinimumDeMayotte = [];
-  // Les pensions du code des pensions, que le plafond de L. 18 borne.
+  // Les pensions du code des pensions, que le plafond de L. 18 borne, et celles des
+  // régimes spéciaux que leurs fiches nomment.
   const eligiblesPlafond = [];
+  const auPlafond = FICHES_DU_PLAFOND_DES_REGIMES_SPECIAUX.flatMap((fiche) => (
+    moteur.fichesDatees.regle(
+      fiche, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET)?.regimes ?? []));
   // Les pensions proportionnelles du code de 1948, que l'article 18, V, ne
   // majore pas pour enfants.
   const proportionnelles = [];
@@ -1734,7 +1767,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         indice: indicePension,
         trimestresServices: auJour
           && durees.decompteDe(membres).parametres.minimum_garanti === "services_effectifs"
-          ? durees.servicesEffectifs(membres)
+          ? trimestresDuMinimumGaranti(durees, membres, banque ? regleBanque.bonifications : 0)
           : (auJour ? numerateur : cumulPlafonne("services", membres)),
         // La pension liquidée pour invalidité a le minimum garanti sans
         // condition de taux plein, et le c de L. 17 sous quinze ans ; celle
@@ -1778,9 +1811,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         eligiblesMinimumDeMayotte.push({ indice: indicePension, minimum });
       }
     }
-    if (REGIMES_CODE_DES_PENSIONS.has(code) && !forfaitaire) {
-      // LE PLAFOND DE L. 18 : la pension majorée pour enfants ne peut excéder
-      // le traitement ou la solde qui l'a liquidée. Voir le Python.
+    if ((REGIMES_CODE_DES_PENSIONS.has(code) || auPlafond.includes(code)) && !forfaitaire) {
+      // LE PLAFOND DE L. 18, et celui des régimes spéciaux qui l'écrivent : la
+      // pension majorée pour enfants ne peut excéder le traitement, la solde ou
+      // le salaire qui l'a liquidée. Voir le Python.
       eligiblesPlafond.push({
         indice: indicePension, traitement: salaireReference,
         surcote: Math.min(surcoteDuMontant, montant),
@@ -1809,7 +1843,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + `× taux ${formatPourcentage(taux, 3)}`
         + (anneesDe1873 !== null
           ? ` (barème de 1873, ${anneesDe1873} années entières de services)`
-          : ` × ${sansZerosInutiles(trimestresRegime, 4)}/${proratisation}`)
+          : ` × ${Number.isInteger(proratisation)
+            ? `${sansZerosInutiles(trimestresRegime, 4)}/${proratisation}`
+            : `${sansZerosInutiles(trimestresRegime, 2)}/${formatFixe(proratisation, 2)}`}`)
         + (anneesDe1873 === null && trimestresRegime / proratisation > rapportMaximum
           ? `, taux maximum ${formatPourcentage(periode.taux_maximum_bonifie, 0)} atteint`
           : "")
@@ -4913,9 +4949,12 @@ export function sousLeSeuilDuForfait(moteur, periode, carriere, trimestres) {
 export function dureeProratisation(moteur, periode, carriere, requis) {
   // La durée que la période écrit : la retraite forfaitaire des exploitants
   // agricoles de 1981 à 1989 (vingt-cinq ans, puis la transition de 1986).
+  // Écrite au-delà de la durée requise, elle la passe : la SEITA paie des
+  // annuités jusqu'aux trois quarts du traitement, quarante et une et deux tiers.
   const ecrite = periode.duree_proratisation_trimestres ?? null;
   if (ecrite !== null) {
-    return [Math.min(ecrite, requis), null];
+    const auDela = ecrite > (periode.duree_requise_trimestres ?? ecrite);
+    return [auDela ? ecrite : Math.min(ecrite, requis), null];
   }
   // La table est celle du CODE DE LA SÉCURITÉ SOCIALE, et la fiche dit qui la
   // suit : le régime général et les régimes alignés. La fonction publique et

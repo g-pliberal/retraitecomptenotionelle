@@ -654,13 +654,17 @@ class Mesure:
 @dataclass(frozen=True)
 class EligiblePlafondEnfants:
     """La pension d'un régime du code des pensions, dont le plafond de L. 18,
-    V, borne la majoration pour enfants au traitement qui l'a liquidée
-    (:func:`~.completer.majoration_sous_le_traitement`, fiche
-    ``majoration_enfants_plafond_fonction_publique``)."""
+    V, borne la majoration pour enfants au traitement qui l'a liquidée, ou
+    celle d'un régime spécial dont le règlement écrit le même plafond
+    (:func:`~.completer.majoration_sous_le_traitement`, fiches
+    ``majoration_enfants_plafond_fonction_publique``,
+    ``majoration_enfants_plafond_regimes_speciaux`` et
+    ``majoration_enfants_plafond_crpcen``)."""
 
     #: Indice de la pension dans :attr:`Pensions.regimes`.
     indice: int
-    #: Le traitement ou la solde de L. 15, en euros par an à la date d'effet.
+    #: Le traitement ou la solde de L. 15, ou le salaire de référence du régime
+    #: spécial, en euros par an à la date d'effet.
     traitement: float
     #: La part du montant que la surcote de L. 14, III, y ajoute, en euros :
     #: depuis la décision du Conseil d'État du 29 décembre 2020, la pension se
@@ -1119,7 +1123,8 @@ class TrimestresEnfant:
     regime: str
     #: Dispositif qui les accorde : ``mda``, ``bonifications``, ou celui d'un
     #: régime spécial qui a sa fiche (``enfants_sncf``, ``enfants_ratp``,
-    #: ``enfants_ieg``, ``enfants_crpcen``), ou celui de Mayotte
+    #: ``enfants_ieg``, ``enfants_crpcen``, ``enfants_comedie_francaise``,
+    #: ``enfants_banque_de_france``), ou celui de Mayotte
     #: (``enfants_mayotte``).
     dispositif: str
     #: La fiche et la version appliquées, et le texte qui fait naître celle-ci.

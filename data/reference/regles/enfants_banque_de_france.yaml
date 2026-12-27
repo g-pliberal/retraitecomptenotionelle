@@ -1,0 +1,203 @@
+schema_version: 1
+id: enfants_banque_de_france
+intitule: >-
+  Trimestres des enfants à la Banque de France, pensions depuis le 1er avril 2007 : une
+  bonification d'une année par enfant né avant ce jour, en services et en durée, à l'agent
+  qui a interrompu deux mois son activité à la Banque ; pour les enfants nés depuis, à la
+  femme qui a accouché après son recrutement, une majoration de durée d'assurance de deux
+  trimestres, qui n'entre pas dans les services.
+domaine: enfants
+regimes:
+- banque_de_france
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- enfant.naissance
+- le sexe de l'assurée, qui accouche
+- recrutement
+- radiation
+ecrit:
+- les trimestres de chaque enfant, en durée d'assurance et en services, dans le régime
+  que la priorité entre régimes désigne (priorite_majorations_enfants)
+dates_qui_decident:
+- enfant.naissance
+# Les articles 12 et 16 partagent les enfants au 1er avril 2007, et leur naissance décide
+# seule (§ 4.1). La date d'effet ne choisit que la fiche : les périodes du régime lisent
+# celle-ci depuis le 1er avril 2007, où le règlement commence ; avant, elles lisent celle
+# de la fonction publique (enfants_fonction_publique), que l'on prête à l'ancien
+# règlement, qui n'est pas lu. `contenu.parametres` est ce que le moteur lit
+# (MajorationsPourEnfants).
+versions:
+- id: bonification_article_12
+  statut: lue
+  textes:
+  - id: LEGIARTI000006778516
+    article: décret n° 2007-262, annexe, article 12
+    en_vigueur: 2007-02-28
+    citation: >-
+      « Sous réserve qu'ils aient interrompu leur activité à la Banque de France dans les
+      conditions prévues aux I et II de l'article 13, les agents ont droit, pour la
+      liquidation de la retraite, à une bonification de service d'un an pour chacun de
+      leurs enfants nés antérieurement au 1er avril 2007 »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000006778516
+    article: décret n° 2007-262, annexe, article 13
+    en_vigueur: 2007-02-28
+    citation: >-
+      « L'interruption d'activité prévue à l'article 12 doit dans tous les cas avoir eu une
+      durée continue au moins égale à deux mois. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000025882187
+    article: décret n° 2007-262, annexe, article 12
+    en_vigueur: 2012-05-09
+    citation: >-
+      « Sous réserve qu'ils aient interrompu ou réduit leur activité à la Banque de France
+      dans les conditions prévues aux I et II de l'article 13 »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000047909725
+    article: décret n° 2007-262, annexe, article 31, I
+    en_vigueur: 2025-01-01
+    citation: >-
+      « Ce pourcentage maximum est fixé à 75 % du traitement mentionné à l'article 30. Il
+      peut être porté à 80 % du chef des bonifications prévues à l'article 12. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000006778516
+  bornes:
+    enfant.naissance: [null, 2007-04-01]
+  contenu:
+    droit: >-
+      4 trimestres par enfant, en services et en durée, qui peuvent porter la pension de
+      75 à 80 % du traitement (`taux_maximum_bonifie` du régime)
+    beneficiaire: >-
+      l'agent, homme ou femme, qui a interrompu son activité à la Banque au moins deux mois
+      de suite dans un congé de maternité, d'adoption, de paternité, parental ou de présence
+      parentale, ou en disponibilité pour élever un enfant de moins de huit ans ; depuis le
+      9 mai 2012, qui l'a réduite plus longtemps
+    conditions: >-
+      l'enfant naît avant le 1er avril 2007, entre le recrutement et la fin des services
+    parametres:
+      trimestres_par_enfant: 4
+      services_par_enfant: 4
+      beneficiaire: mere
+      condition: ne_en_service
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (Banque de France, bonification, enfant
+    né avant le 1er avril 2007) : la règle est redite, sans calcul ; le site de la caisse,
+    fermé jusqu'au 28 décembre, n'est pas lu
+- id: majoration_article_16
+  statut: lue
+  textes:
+  - id: LEGIARTI000006778516
+    article: décret n° 2007-262, annexe, article 16
+    en_vigueur: 2007-02-28
+    citation: >-
+      « Pour chacun de leurs enfants nés à compter du 1er avril 2007, les agents féminins
+      ayant accouché postérieurement à leur recrutement bénéficient d'une majoration de
+      durée d'assurance fixée à deux trimestres. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000047909725
+    article: "décret n° 2007-262, annexe, article 16, rédaction en vigueur : la même phrase"
+    en_vigueur: 2025-01-01
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000006778516
+  bornes:
+    enfant.naissance: [2007-04-01, null]
+  contenu:
+    droit: >-
+      2 trimestres de durée d'assurance par enfant, aucun en services
+    beneficiaire: la femme qui a accouché après son recrutement
+    conditions: >-
+      l'enfant naît après le recrutement ; la majoration ne se cumule pas avec six mois et
+      plus des congés que l'article 9 compte comme services
+    parametres:
+      trimestres_par_enfant: 2
+      services_par_enfant: 0
+      beneficiaire: mere
+      condition: accouchement_apres_recrutement
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par la même recherche : aucun calcul
+approximations:
+- version: [bonification_article_12]
+  ecart: >-
+    la bonification va à la mère, dont l'interruption d'activité est présumée par son congé
+    de maternité ; le père qui a pris deux mois de congé n'en reçoit pas
+  effet: non mesuré
+- version: [bonification_article_12]
+  ecart: >-
+    le second alinéa de l'article 12 n'est pas porté : la bonification de la femme qui a
+    accouché pendant ses études, recrutée dans les deux ans de son diplôme ; la carrière ne
+    dit ni les études ni le diplôme
+  effet: non mesuré
+- version: [bonification_article_12, majoration_article_16]
+  ecart: >-
+    la naissance de l'enfant se compare au recrutement et à la fin des services à l'année
+    près
+  effet: non mesuré
+- version: [majoration_article_16]
+  ecart: >-
+    les congés parentaux que l'article 9 compte comme services ne sont pas portés, la
+    carrière ne les disant pas ; ni la majoration de l'article 17 pour l'enfant invalide
+  effet: non mesuré
+presomptions:
+  naissance_des_enfants: >-
+    la naissance de chaque enfant dont la date n'est pas déclarée, qui choisit entre la
+    bonification et la majoration et se compare au recrutement et à la fin des services
+  interruption_d_activite_par_la_mere: >-
+    la condition d'interruption d'activité de la bonification, remplie par le congé de
+    maternité
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    La page de la Caisse des dépôts sur le régime de la Banque de France
+    (politiques-sociales.caissedesdepots.fr), qui rouvre le 28 décembre 2026 : l'enfant né
+    avant le recrutement, et les deux trimestres depuis 2007.
+  - >-
+    Le règlement d'avant le 1er avril 2007, que ni l'index LEGI ni celui du JORF ne
+    portent : sa bonification pour enfants et ses conditions.
+  lectures:
+  - type: legifrance
+    reference: >-
+      règlement annexé au décret n° 2007-262, articles 12, 13, 15, 16 et 31, dans ses
+      quatorze rédactions de l'index LEGI (LEGIARTI000006778516 à LEGIARTI000047909725) :
+      l'article 16 n'a jamais changé ; l'article 12 admet la réduction d'activité depuis le
+      9 mai 2012 (décret n° 2012-701), et l'article 13 en fixe les durées
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      COR, séance plénière du 19 octobre 2023, document n° 2 « Droits familiaux », tableau
+      des majorations de durée : à la Banque de France, « enfants nés après le 1er avril
+      2007 », « 2 trimestres » ; aucune majoration pour les enfants nés avant, qui ont la
+      bonification
+    date: 2023-10-19
+    url: https://www.cor-retraites.fr/sites/default/files/2023-10/Doc_02_Droits_familiaux_0.pdf
+code:
+  javascript: >-
+    moteur/js/regimes.js : MajorationsPourEnfants ; moteur/js/droit/compter.js : majorationPourEnfants,
+    bonificationOuverte
+  parametres: >-
+    contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
+    beneficiaire, condition, fiabilite
+  tests: [tests/test_priorite_enfants.py, tests/test_plafond_pension_majoree_regimes_speciaux.py]
+  moteur: >-
+    MajorationsPourEnfants lit les versions de cette fiche pour les pensions prenant effet
+    depuis le 1er avril 2007, où les périodes de regimes/banque_de_france.yaml déclarent
+    `enfants_banque_de_france`. Le paquet du site porte ses versions.
+historique:
+- >-
+  2026-12-27 — la fiche naît (action 193) : le régime recevait la règle de la fonction
+  publique, coupée au 1er janvier 2004 et non au 1er avril 2007, ouverte depuis 2011 à
+  l'enfant né avant le recrutement, et, depuis le 1er septembre 2026, un trimestre de
+  services par enfant né depuis 2004, que seuls le code des pensions, la CNRACL et le
+  FSPOEIE accordent.
+effet: >-
+  Les mères de la Banque de France : une année de services, et non deux trimestres de
+  durée, par enfant né de 2004 à mars 2007 ; aucun trimestre de services pour les enfants
+  nés depuis, même après août 2026 ; l'enfant né avant le recrutement relève du régime
+  général.

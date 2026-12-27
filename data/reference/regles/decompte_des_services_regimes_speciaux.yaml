@@ -97,7 +97,7 @@ versions:
       seuil_jours: 45
       duree_au_jour: true
       decote_ecartee_au_maximum: false
-      minimum_garanti: liquidation
+      minimum_garanti: services_effectifs
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -156,7 +156,7 @@ versions:
       seuil_jours: 45
       duree_au_jour: true
       decote_ecartee_au_maximum: false
-      minimum_garanti: liquidation
+      minimum_garanti: services_effectifs
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -264,6 +264,11 @@ historique:
   métiers (fiche `un_statut_par_annee`) : né en janvier 1950, entré en janvier 1971,
   commerçant aussi depuis 2005 et parti en juillet 2012, l'agent de la SNCF a 166
   trimestres, et non 168.
+- >-
+  2026-12-27 — le minimum garanti, que le modèle ne sert parmi ces régimes qu'à la Banque
+  de France, compte ses services effectifs, et des années des enfants une part, de 2007 à
+  2011 seulement (règlement, articles 34 et 71, II ; fiche
+  minimum_garanti_banque_de_france).
 reformes:
 - banque_de_france_2007
 - regimes_speciaux_2008

@@ -47,6 +47,11 @@ inventaire:
     (Assemblée nationale, « Alignement sur le droit commun du régime de
     retraite des députés », page archivée le 31 décembre 2019), n'est pas
     porté.
+# MAJORATION POUR ENFANTS, lue le 27 décembre 2026 au Journal officiel du
+# 4 janvier 2018 — règlement de la caisse, article 25, 5 (JORFARTI000036376125) :
+# 10 % pour les trois premiers enfants et 5 % par enfant au-delà du troisième.
+# Barème `taux_majoration_enfants` de chaque période ; le plafond de la pension
+# majorée est à la fiche `majoration_enfants_plafond_regimes_speciaux`.
 structure:
   type_calcul: annuites
 liquidation:
@@ -59,6 +64,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
@@ -97,6 +103,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
@@ -153,6 +160,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
@@ -207,6 +215,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
@@ -260,6 +269,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
@@ -312,6 +322,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
@@ -490,7 +501,7 @@ cotisation:
     taux_cotisation_retraite: 0.3255
     part_salariale: 0.333333
 caisse:
-  relue: {le: 2026-12-23, regle: "a9692c4db490"}
+  relue: {le: 2026-12-27, regle: "6f2cd4ba5f6f"}
   ident: deputes
   rang: 377
   famille: elus

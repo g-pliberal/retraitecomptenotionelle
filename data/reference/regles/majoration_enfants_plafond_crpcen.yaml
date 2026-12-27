@@ -1,0 +1,197 @@
+schema_version: 1
+id: majoration_enfants_plafond_crpcen
+intitule: >-
+  La pension d'un clerc de notaire, avec ses 5 % par année d'après soixante-cinq, puis
+  soixante-sept ans, et sa majoration pour enfants, ne peut excéder son salaire annuel de base
+  (décret n° 51-721, article 25, puis décret n° 90-1215, article 97). Au-delà, la majoration
+  cède ; la surcote, née en juillet 2008, reste hors du plafond, en attendant de savoir ce que
+  la caisse en fait.
+domaine: enfants
+regimes: [crpcen]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- la pension du régime à l'étape qui complète, majoration d'après soixante-sept ans comprise
+- le salaire annuel de base qui l'a liquidée, et ce que la surcote y ajoute
+  (src/retraite_notionnelle/types_du_pont/droit.py, EligiblePlafondEnfants)
+- le taux de la majoration pour enfants, à la fiche `majoration_enfants_regimes_speciaux`
+- liquidation.date_effet
+ecrit:
+- la majoration pour enfants de la pension, bornée à ce qui la porte au salaire
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux de la fiche `majoration_enfants_plafond_fonction_publique`, que le
+# même code lit : `existe` ; `regimes` ; `plafond`, `traitement` seul connu, ici le salaire
+# annuel de base ; `surcote`, `dans_le_plafond` ou `hors_du_plafond` ; `fiabilite`, que le
+# résultat prend quand le plafond mord.
+versions:
+- id: avant_le_decret_de_1951
+  statut: lue
+  textes:
+  - id: JORFTEXT000000664989
+    article: décret du 30 juin 1939, article 28, fac-similé du JO du 2 juillet 1939
+    en_vigueur: 1939-07-01
+    publie_le: 1939-07-02
+    lu_le: 2026-12-27
+  bornes:
+    liquidation.date_effet: [null, 1951-07-01]
+  contenu:
+    droit: >-
+      le règlement de 1939 majore de 10 % la pension du clerc de trois enfants, et ne la borne pas
+    parametres:
+      existe: false
+      regimes: []
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, au fac-similé du décret : il ne chiffre aucune pension, et la version ne
+    pose aucun plafond
+- id: decret_de_1951
+  statut: lue
+  textes:
+  - id: JORFTEXT000000317886
+    article: décret n° 51-721 du 8 juin 1951, article 25, fac-similé du JO du 9 juin 1951
+    en_vigueur: 1951-07-01
+    publie_le: 1951-06-09
+    citation: >-
+      « la pension est augmentée de 10 p. 100 de son montant pour les trois premiers enfants et
+      de 5 p. 100 par enfant au delà du troisième, sans que le total de la pension majorée
+      puisse excéder le montant, du salaire annuel de base déterminé à l'article 22 ci-dessus. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006773234, article: "décret n° 51-721, article 25, rédaction de 1985 : la même phrase", en_vigueur: 1985-10-12, lu_le: 2026-12-27}
+  - id: LEGIARTI000006775262
+    article: décret n° 90-1215, article 97
+    en_vigueur: 1990-12-30
+    citation: >-
+      « Le montant total de la pension et des majorations visées aux articles 85, deuxième
+      alinéa, et 94 ne peut être supérieur au montant du salaire annuel de base déterminé à
+      l'article 89. »
+    lu_le: 2026-12-27
+  nee_de: JORFTEXT000000317886
+  bornes:
+    liquidation.date_effet: [1951-07-01, 2008-07-01]
+  contenu:
+    droit: >-
+      la pension du clerc de notaire, avec les 5 % par année d'après soixante-cinq ans et la
+      majoration pour enfants, ne dépasse pas son salaire annuel de base
+    parametres:
+      existe: true
+      regimes: [crpcen]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux fac-similés des deux décrets et dans les extraits des pages de la
+    CRPCEN, fermées jusqu'au 28 : ils disent le plafond sans le chiffrer
+- id: surcote_de_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000024573582
+    article: décret n° 90-1215, article 97
+    en_vigueur: 2011-09-19
+    citation: >-
+      « Le montant total de la pension et des majorations visées aux articles 85, troisième
+      alinéa, et 94 ne peut être supérieur au montant du salaire annuel de base déterminé à
+      l'article 89. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000018129112
+    article: décret n° 90-1215, article 85-1, II
+    en_vigueur: 2008-07-01
+    citation: >-
+      « un coefficient de majoration s'applique au montant de la pension calculée en application du I
+      de l'article 85 ci-dessus. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000047909834, article: "décret n° 90-1215, article 85-1, II, rédaction en vigueur : la même phrase", en_vigueur: 2025-01-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000018129112
+  bornes:
+    liquidation.date_effet: [2008-07-01, null]
+  contenu:
+    droit: >-
+      l'article 97 nomme les majorations qu'il borne, les 5 % par année et celle des enfants, et
+      non le coefficient de majoration de l'article 85-1, la surcote : la pension se compare au
+      salaire sans elle, qui s'y ajoute
+    parametres:
+      existe: true
+      regimes: [crpcen]
+      plafond: traitement
+      surcote: hors_du_plafond
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les pages de la CRPCEN, fermées jusqu'au 28 : leurs extraits, lus
+    par un moteur de recherche, disent que la pension augmentée de la majoration pour enfants ne
+    peut dépasser le salaire annuel moyen, sans parler de la surcote
+approximations:
+- version: [surcote_de_2008]
+  ecart: >-
+    Deux lectures de l'article 97 sont possibles. La surcote est « un coefficient de majoration »
+    qui « s'applique au montant de la pension » (article 85-1, II) : ou elle fait partie de « la
+    pension », et le total s'arrête au salaire, la pension elle-même cédant quand elle le dépasse ;
+    ou elle est une majoration que l'article ne nomme pas, et s'ajoute au-delà. Le modèle prend la
+    seconde, la plus favorable au clerc, jusqu'à ce que la caisse soit lue.
+    Il calcule la majoration des enfants sur la pension surcotée, quand l'article 94 la calcule
+    « sur la pension principale y compris la majoration prévue au troisième alinéa du I de
+    l'article 85 », sans nommer la surcote.
+  effet: >-
+    le clerc né en janvier 1955, entré en janvier 1975 et parti à soixante-sept ans, trois enfants :
+    49 985,56 € par an servis pour un salaire de base de 40 800,37 € ; 40 800,37 € dans la première
+    lecture, 48 807 € dans la seconde si la majoration ne porte pas sur la surcote. Sans enfant,
+    45 441,41 € servis, et 40 800,37 € dans la première lecture
+- version: [decret_de_1951]
+  ecart: >-
+    Les pensions déjà servies le 1er juillet 1951 « feront l'objet, avec effet de cette même date,
+    d'une revision » (décret n° 51-721, article 48) : le modèle leur laisse la majoration de leur
+    date d'effet, sans plafond ni supplément au-delà de trois enfants.
+  effet: non mesuré ; les seules pensions prises avant juillet 1951
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2026-12-28
+  lectures_divergentes:
+  - >-
+    L'État et la CNRACL servent la surcote au-delà du plafond de L. 18 depuis la décision du
+    Conseil d'État du 29 décembre 2020 (n° 428626, fiche
+    `majoration_enfants_plafond_fonction_publique`) ; la caisse des industries électriques et
+    gazières la compte dans le sien (circulaire n° 2024-04, § 4). Ni l'une ni l'autre ne lit
+    l'article 97.
+  a_relire:
+  - >-
+    Les pages « Le montant de votre pension » et « La surcote » de la CRPCEN, et son document « Les
+    majorations de pension » de mars 2024, fermés du 25 au 27 décembre 2026 : la surcote
+    est-elle dans le plafond, et la pension de qui n'a pas d'enfant est-elle bornée ?
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 51-721, article 25, et décret n° 90-1215, articles 85, 85-1, 89, 94 et 97, dans
+      toutes leurs rédactions, dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      décret n° 51-721 du 8 juin 1951, articles 22 à 25 et 48, et décret du 30 juin 1939, articles 24
+      à 28, lus aux fac-similés du projet (JORF_19510609_135.pdf, JORF_19390702_155.pdf)
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CRPCEN, « Le montant de votre pension », par les extraits d'un moteur de recherche, le site
+      étant fermé : la pension augmentée de la majoration pour enfants ne peut pas dépasser le salaire
+      annuel moyen
+    url: https://www.crpcen.fr/affilies/le-montant-de-votre-pension
+    date: 2026-12-27
+effet: >-
+  Le clerc de trois enfants que ses années d'après soixante-cinq ans portent à 93,75 % de son
+  salaire : né en janvier 1930, entré en 1950 et parti en février 2000, il reçoit 1 630 € de
+  majoration par an, et non 2 446 €. Sans ces années, les familles de huit enfants et plus.
+code:
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/completer.js :
+    plafondsDeLaMajoration, majorationSousLeTraitement, completer
+  parametres: >-
+    contenu.parametres de chaque version : existe, regimes, plafond, surcote, fiabilite
+  tests: [tests/test_plafond_pension_majoree_regimes_speciaux.py]
+  moteur: >-
+    L'étape qui liquide écrit le salaire et la surcote de la pension (`plafond_enfants`) ;
+    l'étape qui complète y borne la majoration pour enfants, par le code du plafond de L. 18.
+historique:
+- >-
+  2026-12-27 — née du reste de la note du même jour sur la surcote des parents (action 193).
+reformes: []

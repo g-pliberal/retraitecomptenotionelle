@@ -321,6 +321,83 @@ def test_la_crpcen_coupe_au_1er_juillet_2006(simulateur):
     assert (seul.trimestres, seul.services) == (2, 0)
 
 
+def test_la_comedie_francaise_coupe_au_1er_juillet_2008(simulateur):
+    """Décret n° 68-960, article 11 bis (LEGIARTI000024579841) : une « bonification
+    de services liquidables » d'un an pour chaque enfant né avant le 1er juillet 2008,
+    après « un congé de maternité » du code du travail (I) ; pour les enfants nés
+    depuis, « une majoration de durée d'assurance de deux trimestres » (III), que la
+    décote et la surcote sont seules à compter (V). Le modèle lui prêtait la règle de
+    l'État : la coupure de 2004, et depuis septembre 2026 un trimestre de services par
+    enfant né après elle."""
+    metiers = [("salarie_prive_non_cadre", 22), ("personnel_comedie_francaise", 25)]
+    deux = _majoration(simulateur, 1975, metiers, 64,
+                       naissances=("2005-03-01", "2009-06-01"))
+    assert (_seul(deux.regimes), _seul(deux.dispositifs)) == (
+        "comedie_francaise", "enfants_comedie_francaise")
+    assert [(e.trimestres, e.services) for e in deux.enfants] == [(4, 4), (2, 0)]
+    # Le congé de maternité du code du travail est aussi celui d'un premier
+    # employeur : l'enfant né en 1999, avant l'engagement de 2000, a son année.
+    avant = _majoration(simulateur, 1975, metiers, 64, naissances=("1999-03-01", "2008-06-30"))
+    assert _seul(avant.regimes) == "comedie_francaise"
+    assert (avant.trimestres, avant.services) == (8, 8)
+    # La majoration, elle, va à celles « qui ont accouché postérieurement à leur
+    # affiliation » : engagée en 2010, la mère d'un enfant de 2009 l'a du privé.
+    tard = _majoration(simulateur, 1975, [
+        ("salarie_prive_non_cadre", 22), ("personnel_comedie_francaise", 35)], 64,
+        enfants=1, naissances=("2009-06-01",))
+    assert _seul(tard.regimes) == "regime_general"
+
+
+def test_la_comedie_francaise_d_avant_juillet_2008_suit_l_etat(simulateur):
+    """« De même, les femmes tributaires bénéficient des bonifications accordées aux
+    femmes fonctionnaires pour leurs enfants » (décret n° 68-960, article 11,
+    LEGIARTI000006765441, jusqu'au 1er juillet 2008)."""
+    majoration = _majoration(simulateur, 1945, [("personnel_comedie_francaise", 22)], 60)
+    assert (_seul(majoration.regimes), _seul(majoration.dispositifs)) == (
+        "comedie_francaise", "bonifications")
+    assert (majoration.trimestres, majoration.services) == (8, 8)
+
+
+def test_l_article_11_bis_vaut_des_sa_publication(simulateur):
+    """Le décret n° 2008-239 attend le 1er juillet 2008, « à l'exception des 7° et 13° de
+    l'article 1er qui entrent en vigueur immédiatement » (son article 2, au JO du 9 mars
+    2008) ; le 7° est l'article 11 bis. Partie en avril 2008, la mère d'un enfant né avant
+    son engagement a déjà sa bonification ; partie en mars, elle a celle de l'État, qui la
+    réserve depuis 2004 aux enfants nés en service."""
+    def part(mois: int):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1948, mois_naissance=mois, jour_naissance=1, sexe="F",
+            metiers=[Metier("salarie_prive_non_cadre", 20), Metier("personnel_comedie_francaise", 30)],
+            age_liquidation=60, macro=simulateur.macro, nombre_enfants=1,
+            naissances_enfants=("1975-03-01",))
+        return _seul(compter.majoration_pour_enfants(
+            simulateur.scenario_actuel, carriere, _regimes(simulateur, carriere),
+            carriere.annee_liquidation).enfants)
+    assert (part(3).regime, part(4).regime) == ("regime_general", "comedie_francaise")
+    assert (part(4).trimestres, part(4).services) == (4, 4)
+
+
+def test_la_banque_de_france_coupe_au_1er_avril_2007(simulateur):
+    """Règlement annexé au décret n° 2007-262 : « une bonification de service d'un an
+    pour chacun de leurs enfants nés antérieurement au 1er avril 2007 », à qui a
+    « interrompu [son] activité à la Banque de France » (article 12) ; pour les enfants
+    nés depuis, « une majoration de durée d'assurance fixée à deux trimestres »
+    (article 16). Le modèle lui prêtait la coupure de 2004 de l'État, et depuis
+    septembre 2026 un trimestre de services par enfant né après elle."""
+    metiers = [("salarie_prive_non_cadre", 22), ("agent_banque_de_france", 25)]
+    deux = _majoration(simulateur, 1975, metiers, 64,
+                       naissances=("2007-03-31", "2007-04-01"))
+    assert (_seul(deux.regimes), _seul(deux.dispositifs)) == (
+        "banque_de_france", "enfants_banque_de_france")
+    assert [(e.trimestres, e.services) for e in deux.enfants] == [(4, 4), (2, 0)]
+    # Né en 1999, avant le recrutement de 2000, l'aîné n'a pas interrompu une
+    # activité « à la Banque de France » : ses trimestres sont ceux du privé.
+    avant = _majoration(simulateur, 1975, metiers, 64, naissances=("1999-03-01", "2005-06-01"))
+    aine, cadet = avant.enfants
+    assert (aine.regime, aine.trimestres) == ("regime_general", 8)
+    assert (cadet.regime, cadet.trimestres, cadet.services) == ("banque_de_france", 4, 4)
+
+
 @pytest.mark.parametrize("statut, naissance, debut, depart, naissances, liquides", [
     # CRPCEN, départ en 1991 : « une majoration de leur durée d'assurance d'une
     # année pour chacun de leurs enfants » (décret n° 90-1215, article 92).

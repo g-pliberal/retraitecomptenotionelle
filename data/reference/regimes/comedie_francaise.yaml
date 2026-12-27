@@ -41,6 +41,7 @@ liquidation:
     age_taux_plein: 55
     duree_requise_trimestres: 150
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     decote_par_trimestre: null
     surcote_par_trimestre: null
@@ -51,7 +52,15 @@ liquidation:
       portait vingt-cinq : l'article 12 du décret n° 68-960 du 11 octobre 1968
       rémunère « chaque annuité liquidable à raison de 2 % des émoluments de
       base » et fixe « le maximum des annuités liquidables dans la pension à
-      trente-sept annuités et demie ».
+      trente-sept annuités et demie » ; il « peut être porté à quarante
+      annuités, du chef des bonifications prévues à l'article 11 », dont celles
+      des mères (LEGIARTI000006765442, rédaction de 1980, lue le 27 décembre
+      2026), soit 80 % (`taux_maximum_bonifie`). L'article 12 le dit encore du 1er
+      au 5 juillet 2008 (LEGIARTI000018253625), puis l'article 11 bis, et toujours :
+      « le pourcentage maximum […] peut être augmenté de cinq points du chef des
+      bonifications prévues au présent article », celles des enfants nés avant le 1er
+      juillet 2008 (LEGIARTI000019122570, puis LEGIARTI000024579841). Avant novembre
+      1968, le règlement n'est pas lu : la période prête celui-ci à ces départs.
       L'ÂGE A CHANGÉ TROIS FOIS, et la fiche n'en portait qu'un — soixante ans,
       celui de 1993, appliqué depuis 1930. Avant le décret du 25 mars 1993, le
       droit à pension s'ouvrait « à cinquante ans d'âge, pour le personnel
@@ -60,11 +69,12 @@ liquidation:
       période, c'est celui des hommes qui est retenu : une comédienne partie en
       1970 se voit donc opposer cinq ans de plus que son droit.
   - du: 1993-01-01
-    au: 2008-07-01
+    au: 2008-03-09
     age_ouverture: 60
     age_taux_plein: 60
     duree_requise_trimestres: 150
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     decote_par_trimestre: null
     surcote_par_trimestre: null
@@ -76,6 +86,25 @@ liquidation:
       à traitement fixe […] 2° à l'âge de cinquante-cinq ans, pour les
       machinistes, les électriciens, les régisseurs ayant la responsabilité du
       spectacle et les pompiers civils ». La fiche retient le premier cas.
+  - du: 2008-03-09
+    au: 2008-07-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [enfants_comedie_francaise, majoration_enfants, reversion]
+    notes: >-
+      La période d'avant, aux trimestres des enfants près : l'article 11 bis du
+      décret n° 68-960 (fiche `enfants_comedie_francaise`) est entré en vigueur
+      dès sa publication, le 9 mars 2008, quand le reste du décret n° 2008-239,
+      son 13° excepté, attend le 1er juillet (son article 2,
+      JORFARTI000018230061). L'article 11, jusque-là, renvoyait aux
+      bonifications des femmes fonctionnaires.
   - du: 2008-07-01
     au: 2012-01-01
     # Le règlement de 2008 vaut pour les pensions prenant effet à compter du
@@ -87,6 +116,7 @@ liquidation:
     duree_requise_par_generation: duree_requise_par_generation
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
@@ -96,7 +126,7 @@ liquidation:
     # « dans la limite de vingt trimestres » (décret n° 68-960, article 12, III), jusqu'au 31 décembre 2016 (décret n° 2011-1134, article 13)
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_comedie_francaise, majoration_enfants, reversion]
     textes:
       duree_requise_par_generation: {id: LEGIARTI000018253625, depuis: "2008-07-01"}
       bareme_decote: {id: LEGIARTI000018253625, depuis: "2008-07-01"}
@@ -130,6 +160,7 @@ liquidation:
     duree_requise_table: [comedie_francaise_2014, comedie_francaise_calendrier_a_60]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
@@ -138,7 +169,7 @@ liquidation:
     # « dans la limite de vingt trimestres » (décret n° 68-960, article 12, III), jusqu'au 31 décembre 2016 (décret n° 2011-1134, article 13)
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_comedie_francaise, majoration_enfants, reversion]
     notes: >-
       Décret n° 2011-1134 du 21 septembre 2011 : « le droit à pension est
       acquis 1° à l'âge de soixante-deux ans, pour les artistes aux
@@ -187,13 +218,14 @@ liquidation:
     duree_requise_table: [comedie_francaise_2014, comedie_francaise_calendrier_a_60]
     duree_requise_calendrier: regimes_speciaux_2008
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
     surcote_seuil_minimal: 160
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_comedie_francaise, majoration_enfants, reversion]
     notes: >-
       La période d'avant, sans la limite de vingt trimestres de surcote, que le
       décret n° 2011-1134 supprime (article 7, 2°, c) des « pensions prenant
@@ -330,7 +362,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "29a3cb099747"}
+  relue: {le: 2026-12-27, regle: "174513fbee79"}
   ident: comedie_francaise
   rang: 340
   famille: special

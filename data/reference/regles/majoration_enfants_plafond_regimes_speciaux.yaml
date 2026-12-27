@@ -1,0 +1,263 @@
+schema_version: 1
+id: majoration_enfants_plafond_regimes_speciaux
+intitule: >-
+  Dans cinq régimes, la pension majorée pour enfants ne peut excéder le salaire qui l'a
+  liquidée : SEITA (décret n° 62-766, article 118), Opéra (décret n° 68-382, article 18),
+  Comédie-Française (décret n° 68-960, article 16), Banque de France (décret n° 2007-262,
+  annexe, article 35, IV), députés (règlement de leur caisse, article 25). Au-delà, la
+  majoration cède, la pension reste entière ; la surcote compte dans la pension qu'on compare
+  au salaire.
+domaine: enfants
+regimes: [seita, opera_de_paris, comedie_francaise, banque_de_france, assemblees_parlementaires]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- la pension du régime à l'étape qui complète, surcote, minimum garanti et surcote parentale
+  comprises
+- le salaire qui l'a liquidée (src/retraite_notionnelle/types_du_pont/droit.py,
+  EligiblePlafondEnfants)
+- le taux de la majoration pour enfants, à la fiche `majoration_enfants_regimes_speciaux`
+- liquidation.date_effet
+ecrit:
+- la majoration pour enfants de la pension, bornée à ce qui la porte au salaire
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux de la fiche `majoration_enfants_plafond_fonction_publique`, que
+# le même code lit : `existe` ; `regimes`, ceux dont la pension est bornée ; `plafond`,
+# `traitement` seul connu, ici le salaire de référence de la pension ; `surcote`,
+# `dans_le_plafond` (la pension surcotée se compare au salaire) ou `hors_du_plafond` ;
+# `fiabilite`, que le résultat prend quand le plafond mord. Chaque version ajoute un
+# règlement à celles d'avant. Les clercs de notaires, dont le texte est autre, ont la fiche
+# `majoration_enfants_plafond_crpcen`.
+versions:
+- id: avant_les_tabacs_de_1962
+  statut: supposee
+  hypothese: >-
+    le règlement de la Caisse de pensions des députés, publié au Journal officiel du 4 janvier
+    2018, est prêté aux dates d'avant, comme la fiche de leur régime le fait de tout ce règlement :
+    « Le taux de la majoration est fixé à 10 % de son montant pour les trois premiers enfants et à
+    5 % par enfant au-delà du troisième, sans que le montant de la pension majorée puisse excéder
+    le montant défini au 1 de l'article 37 » (article 25, 5, JORFARTI000036376125), « l'indemnité
+    parlementaire d'un député en activité, augmentée de l'indemnité de résidence et de l'indemnité
+    de fonction » (article 37, JORFARTI000036376146) ; les règlements plus anciens des quatre autres
+    régimes ne sont pas lus, et aucun plafond ne leur est prêté
+  fiabilite: faible
+  textes: []
+  bornes:
+    liquidation.date_effet: [null, 1962-08-01]
+  contenu:
+    droit: >-
+      la pension d'un ancien député, majorée pour ses enfants, ne dépasse pas l'indemnité d'un
+      député en activité
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, au règlement publié en janvier 2018 et par un moteur de recherche
+    (majoration pour enfants, pension de député) : des questions parlementaires sur le régime général
+    et le code des pensions, aucun calcul de la caisse de l'Assemblée
+- id: tabacs_de_1962
+  statut: lue
+  textes:
+  - id: LEGIARTI000006324645
+    article: décret n° 62-766, article 118
+    en_vigueur: 1962-07-11
+    citation: >-
+      « Le total de la pension et des majorations pour enfants ne peut excéder le montant des
+      émoluments soumis à retenue. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000006324645
+  bornes:
+    liquidation.date_effet: [1962-08-01, 1968-05-01]
+  contenu:
+    droit: >-
+      la même règle à la SEITA, aux émoluments soumis à retenue, le traitement statutaire entier
+      (article 108)
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires, seita]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (pension d'un ancien agent de la SEITA,
+    majoration pour enfants) : aucune page ne chiffre ce plafond pour elle ; celles qui sortent ne
+    traitent que du code des pensions
+- id: opera_de_1968
+  statut: lue
+  textes:
+  - id: LEGIARTI000006765568
+    article: décret n° 68-382, article 18
+    en_vigueur: 1968-04-30
+    citation: >-
+      « Le taux de la majoration de pension est fixé à 10 % de son montant pour les trois
+      premiers enfants, et à 5 % par enfant au-delà du troisième, sans que le montant de la
+      pension majorée puisse excéder le montant des émoluments de base déterminés à
+      l'article 15. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006765569, article: "décret n° 68-382, article 18 : la même phrase", en_vigueur: 1995-09-01, lu_le: 2026-12-27}
+  - {id: LEGIARTI000019138600, article: "décret n° 68-382, article 18 : la même phrase", en_vigueur: 2008-07-05, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006765568
+  bornes:
+    liquidation.date_effet: [1968-05-01, 1968-12-01]
+  contenu:
+    droit: la même règle à l'Opéra, aux émoluments de base de la pension
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires, seita, opera_de_paris]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites de l'Opéra, majoration
+    pour enfants) : aucune page de la caisse ne sort, et aucun calcul
+- id: comedie_francaise_de_1968
+  statut: lue
+  textes:
+  - id: LEGIARTI000006765449
+    article: décret n° 68-960, article 16, VI
+    en_vigueur: 1968-11-07
+    citation: >-
+      « Le taux de la majoration de la pension est fixé à 10 % du montant, pour les trois
+      premiers enfants, et à 5 % par enfant au-delà du troisième, sans que le montant de la
+      pension majorée puisse excéder le montant des émoluments de base déterminé à
+      l'article 13. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000006765450, article: "décret n° 68-960, article 16, VI : la même phrase", en_vigueur: 1993-03-25, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006765449
+  bornes:
+    liquidation.date_effet: [1968-12-01, 2007-04-01]
+  contenu:
+    droit: la même règle à la Comédie-Française, aux émoluments de base de la pension
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires, seita, opera_de_paris, comedie_francaise]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de la Comédie-Française, majoration
+    pour enfants, décret n° 68-960) : aucune page de la caisse ne sort, et aucun calcul
+- id: banque_de_france_de_2007
+  statut: lue
+  textes:
+  - id: LEGIARTI000006778516
+    article: décret n° 2007-262, annexe, article 35, IV
+    en_vigueur: 2007-02-28
+    citation: >-
+      « Le taux de la majoration de la pension est fixé à 8,5 % de son montant pour les trois
+      premiers enfants et à 4,25 % par enfant au-delà du troisième, sans que le montant de la
+      pension majorée puisse excéder celui la rémunération cotisable déterminée à
+      l'article 30. »
+    lu_le: 2026-12-27
+  - {id: LEGIARTI000047909725, article: "décret n° 2007-262, annexe, article 35, IV, rédaction en vigueur : la même phrase", en_vigueur: 2025-01-01, lu_le: 2026-12-27}
+  nee_de: LEGIARTI000006778516
+  bornes:
+    liquidation.date_effet: [2007-04-01, null]
+  contenu:
+    droit: >-
+      la même règle à la Banque de France, à la rémunération cotisable de la pension ; la
+      surcote que ces règlements donnent depuis 2008 est dans « le montant de la pension »
+    parametres:
+      existe: true
+      regimes: [assemblees_parlementaires, seita, opera_de_paris, comedie_francaise, banque_de_france]
+      plafond: traitement
+      surcote: dans_le_plafond
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, sur les pages de la Caisse des dépôts pour la Banque de France, fermées
+    jusqu'au 28 : leurs extraits, lus par un moteur de recherche, disent le plafond sans le
+    chiffrer. La caisse des industries électriques et gazières, dont le statut a le même, en
+    chiffre un, « Monsieur C » (circulaire n° 2024-04, § 4), dont
+    tests/test_plafond_pension_majoree_regimes_speciaux.py reprend le total ; elle réduit la pension
+    et la majoration en proportion, 90,90 % et 9,10 % du salaire, là où le modèle ne réduit que la
+    majoration
+approximations:
+- version: [avant_les_tabacs_de_1962, tabacs_de_1962, opera_de_1968, comedie_francaise_de_1968, banque_de_france_de_2007]
+  ecart: >-
+    Le salaire qui a liquidé la pension tient lieu de l'indemnité d'un député en activité.
+  effet: >-
+    non mesuré ; les seuls anciens députés de cinq enfants et plus, dont la pension entière est de
+    84,4 % des sommes soumises à retenue
+- version: [opera_de_1968, comedie_francaise_de_1968]
+  ecart: >-
+    Les pensions que l'Opéra et la Comédie-Française servaient déjà ont été revisées à la date des
+    décrets de 1968 (articles 52 et 48) : le modèle leur laisse la règle de leur date d'effet.
+  effet: non mesuré ; les seules pensions prises avant 1968
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2026-12-28
+  lectures_divergentes:
+  - >-
+    Depuis la décision du Conseil d'État du 29 décembre 2020 (n° 428626), l'État et la CNRACL
+    servent la surcote au-delà du plafond de L. 18, écrit dans les mêmes mots (fiche
+    `majoration_enfants_plafond_fonction_publique`). La décision ne porte que sur L. 18, et rien
+    de ce qui a été lu ne dit qu'une caisse de ces régimes la suive ; celle des industries
+    électriques et gazières compte encore la surcote dans son plafond en 2024 (circulaire
+    n° 2024-04, § 4). Le modèle garde la lettre des règlements de l'Opéra, de la Comédie-Française
+    et de la Banque de France, qui bornent « le montant de la pension majorée » ; la SEITA et les
+    députés n'ont pas de surcote.
+  a_relire:
+  - >-
+    La SNCF (décret n° 2008-639, article 16), la RATP (décret n° 2008-637, article 25, I) et les
+    industries électriques et gazières (annexe 3 du statut, article 21, II) ont le même plafond,
+    que le modèle ne leur oppose pas encore.
+  - >-
+    La page « Calcul retraite » de la Caisse des dépôts pour la Banque de France, fermée du 25 au
+    27 décembre 2026 : ce qu'elle dit de la surcote sous le plafond.
+  - >-
+    Les règlements de l'Opéra et de la Comédie-Française d'avant 1968, de la SEITA d'avant 1962,
+    de la Banque de France d'avant avril 2007 et des députés d'avant 2018. Le CESE a le même
+    plafond (règlement de sa caisse, article 18), que sa pension, 82,5 % au plus et 10 % pour les
+    enfants, n'atteint pas.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2007-262, annexe, article 35, IV, ses quatorze rédactions de 2007 à 2025 : la même
+      phrase, au mot près ; décrets n° 62-766, n° 68-382 et n° 68-960, chaque rédaction des articles
+      cités, dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      règlement de la Caisse de pensions des députés et des anciens députés, articles 21 à 25 et 37,
+      Journal officiel du 4 janvier 2018 (JORFARTI000036376125 et JORFARTI000036376146), dans l'index
+      du dépôt
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      Caisse des dépôts, « Calcul retraite » de la Banque de France, par les extraits d'un moteur de
+      recherche, le site étant fermé : le total de la pension et de la majoration ne peut pas dépasser
+      le traitement servant au calcul de la retraite
+    url: https://politiques-sociales.caissedesdepots.fr/retraite-banquedefrance/calcul-retraite
+    date: 2026-12-27
+effet: >-
+  Les pensions que la majoration pour enfants porterait au-delà du salaire : dès trois enfants avec
+  une forte surcote ; sans surcote, à partir de huit enfants pour une pension de 75 % du salaire, de
+  neuf à la Banque de France, dont les taux sont plus bas, de sept quand les bonifications d'une mère
+  portent sa pension à 80 %, de cinq chez les députés.
+  L'agent de la Banque de France né en janvier 1960, trois enfants, parti en janvier 2027, reçoit
+  3 249 € de majoration par an, et non 4 143 €.
+code:
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/completer.js :
+    plafondsDeLaMajoration, majorationSousLeTraitement, completer
+  parametres: >-
+    contenu.parametres de chaque version : existe, regimes, plafond, surcote, fiabilite
+  tests: [tests/test_plafond_pension_majoree_regimes_speciaux.py]
+  moteur: >-
+    L'étape qui liquide écrit le salaire et la surcote de chaque pension d'un régime que la version
+    nomme (`plafond_enfants`) ; l'étape qui complète y borne la majoration pour enfants, par le
+    code du plafond de L. 18, et l'écrit à la ligne de la pension quand il n'en reste rien.
+historique:
+- >-
+  2026-12-27 — née du reste de la note du même jour sur la surcote des parents (action 193).
+reformes: []

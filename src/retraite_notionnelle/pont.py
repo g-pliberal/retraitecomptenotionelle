@@ -1344,7 +1344,7 @@ LECTURES_DU_DROIT = {
     "ouvrir.age_legal_a_l_effet": float,
     "ouvrir.duree_requise": tuple[int, Fiabilite | None],
     "periode.capital_seuil_points": float | None,
-    "liquider.duree_proratisation": tuple[int, Fiabilite | None],
+    "liquider.duree_proratisation": tuple[float, Fiabilite | None],
     "liquider.annuites_au_taux_de_leur_annee": float,
     "liquider.majoration_rafp": float,
     "liquider.mois_apres_le_depart": int,

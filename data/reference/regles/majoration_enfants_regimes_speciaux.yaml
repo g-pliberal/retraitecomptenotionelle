@@ -2,10 +2,11 @@ schema_version: 1
 id: majoration_enfants_regimes_speciaux
 intitule: >-
   Majoration pour enfants des régimes spéciaux : 10 % pour trois enfants et 5 %
-  par enfant au-delà à la SNCF, à la RATP, aux IEG, à la CRPCEN, au SEITA, à l'Opéra
-  et à la Comédie-Française ; 8,5 % puis 4,25 % à la Banque de France ; un dixième,
-  sans supplément, aux mines. Aux IEG, l'enfant invalide à 80 % compte pour deux.
+  par enfant au-delà à la SNCF, à la RATP, aux IEG, à la CRPCEN, au SEITA, à l'Opéra,
+  à la Comédie-Française et aux députés ; 8,5 % puis 4,25 % à la Banque de France ; un
+  dixième, sans supplément, aux mines. Aux IEG, l'enfant invalide à 80 % compte pour deux.
 regimes:
+- assemblees_parlementaires
 - banque_de_france
 - comedie_francaise
 - crpcen
@@ -25,16 +26,22 @@ effet: >-
   Aux IEG, depuis juillet 2008, la mère d'un enfant unique invalide à 80 %, née en mars 1966,
   entrée en janvier 1992 et partie en avril 2024, reçoit 34 891,96 euros par an au lieu de 31 719,96 :
   10 % de plus, que le modèle ne servait pas ; avec un second enfant, 36 990,72 au lieu de 33 627,93.
+  Jusqu'au 27 décembre 2026, le député de quatre enfants n'avait que 10 %, et 15 % lui
+  sont dus (`test_les_deputes_ont_cinq_pour_cent_par_enfant_au_dela_du_troisieme`).
 sources:
   lu_le: 2026-09-23
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
     Les règlements d'avant les textes lus — SNCF et RATP avant juillet 2008, Banque
-    de France avant février 2007, CRPCEN avant 1990 — ne sont pas dans l'index LEGI
-    : le même barème leur est prêté. Le plafond de la pension majorée au traitement
-    ou à la rémunération n'est pas appliqué, comme dans la fonction publique. Le
-    CESE et les assemblées gardent 10 % sans supplément, faute de texte lu.
+    de France avant février 2007 — ne sont pas dans l'index LEGI : le même barème
+    leur est prêté, comme aux députés celui de leur règlement de 2018. Le plafond de
+    la pension majorée au salaire est aux fiches
+    `majoration_enfants_plafond_regimes_speciaux` et `majoration_enfants_plafond_crpcen` ;
+    la SNCF, la RATP et les IEG l'écrivent aussi, et le modèle ne le leur oppose pas
+    encore. Le CESE ne donne que 10 % (article 18 de son règlement, fiche
+    `cese_pension_des_membres`) ; les sénateurs gardent 10 % sans supplément, faute de
+    texte lu.
   - >-
     Le jour où la majoration commence. Le modèle la sert dès le départ, quand le parent ne
     l'a qu'aux seize ans de l'enfant à la SNCF (article 16) et à la RATP (article 25, IV),
@@ -50,6 +57,13 @@ sources:
     La carte d'invalidité établie entre les vingt et les vingt-cinq ans de l'enfant compte aussi,
     quand le handicap a été constaté avant ses vingt ans (même circulaire, § 3) : le modèle ne la
     compte pas, et il faut lui dire le mois du constat, non celui de la carte.
+  - >-
+    De 1939 à octobre 1985, la CRPCEN ne majorait qu'une pension d'un couple de clercs :
+    « Lorsque le père et la mère ont droit en même temps à cette majoration, il n'est
+    attribué que celle portant sur la pension dont le montant est le plus élevé »
+    (décret du 30 juin 1939, article 28, puis décret n° 51-721, article 25 ; la phrase a
+    disparu de la rédaction du 12 octobre 1985, LEGIARTI000006773234). Le modèle, qui ne
+    sait pas si le conjoint est clerc, majore les deux.
   lectures:
   - type: legifrance
     reference: >-
@@ -71,38 +85,53 @@ sources:
       la majoration commence (§ 4) ; son plafond, « 100 % du dernier salaire brut » (§ 5)
     date: 2026-12-27
     url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_02_Majo_pension_enfants.pdf
+  - type: jorf
+    reference: >-
+      CRPCEN avant 1990, sur fac-similé : 10 % « pour tout assuré […] ayant élevé au moins trois
+      enfants », sans supplément (décret du 30 juin 1939, article 28, JO du 2 juillet 1939), puis
+      10 % et 5 % par enfant au-delà du troisième depuis le 1er juillet 1951 (décret n° 51-721 du
+      8 juin 1951, article 25, JO du 9 juin 1951)
+    date: 2026-12-27
+  - type: jorf
+    reference: >-
+      Députés, règlement de leur caisse, article 25, 5, JO du 4 janvier 2018 (JORFARTI000036376125) :
+      « 10 % de son montant pour les trois premiers enfants et […] 5 % par enfant au-delà du troisième »
+    date: 2026-12-27
 textes_a_rattacher:
 - reference: décret n° 2008-639, article 16
 - reference: décret n° 2008-637, article 25
 - reference: statut national des IEG, annexe 3, article 21
 - reference: décret n° 90-1215, article 94
+- reference: décret n° 51-721, article 25 (JORFTEXT000000317886), et décret du 30 juin 1939, article 28 (JORFTEXT000000664989)
 - reference: décret n° 62-766, article 118
 - reference: décret n° 68-382, article 18
 - reference: décret n° 68-960, article 16
 - reference: décret n° 2007-262, annexe, article 35
 - reference: décret n° 46-2769, article 139
+- reference: règlement de la Caisse de pensions des députés et des anciens députés, article 25 (JORFARTI000036376125)
 code:
   moteur: >-
     Les périodes de la SNCF, de la RATP, des IEG, de la CRPCEN, du SEITA, de l'Opéra, de
-    la Comédie-Française et de la Banque de France portent leur barème
+    la Comédie-Française, des députés et de la Banque de France portent leur barème
     (`taux_majoration_enfants`), par nombre d'enfants, le dernier taux valant au-delà :
     10 % à trois enfants et 5 % de plus par enfant, 8,5 % puis 4,25 % à la Banque de
     France. `_taux_majoration_enfants` le lit avant le barème commun, que les mines
     gardent, 10 % dès trois enfants sans supplément ; aux IEG depuis juillet 2008,
     `majoration_enfant_invalide` compte pour deux l'enfant invalide à 80 % avant ses vingt ans,
     et donne 10 % au parent d'un enfant unique qui l'est ; `completer` sert la majoration de
-    chaque pension dont la période déclare `majoration_enfants`, sans la borner au
-    traitement, que le plafond de L. 18 (fiche
-    `majoration_enfants_plafond_fonction_publique`) ne vise pas.
+    chaque pension dont la période déclare `majoration_enfants`, bornée au salaire aux
+    régimes que nomment les fiches `majoration_enfants_plafond_regimes_speciaux` et
+    `majoration_enfants_plafond_crpcen`.
   javascript: >-
     moteur/js/droit/completer.js : completer, tauxDeSesEnfants, tauxMajorationEnfants ;
     moteur/js/carriere.js : enfantsInvalidesAvant
   parametres: >-
-    regimes/banque_de_france.yaml, regimes/comedie_francaise.yaml, regimes/crpcen.yaml,
-    regimes/ieg.yaml, regimes/opera_de_paris.yaml, regimes/ratp.yaml,
+    regimes/assemblees_parlementaires.yaml, regimes/banque_de_france.yaml,
+    regimes/comedie_francaise.yaml, regimes/crpcen.yaml, regimes/ieg.yaml, regimes/opera_de_paris.yaml, regimes/ratp.yaml,
     regimes/seita.yaml, regimes/sncf.yaml : taux_majoration_enfants,
     avantages_non_contributifs ; regimes/ieg.yaml : majoration_enfant_invalide ;
     regimes/mines.yaml : avantages_non_contributifs
   tests:
   - tests/test_simulateur.py
   - tests/test_depart_des_parents_ieg.py
+  - tests/test_plafond_pension_majoree_regimes_speciaux.py

@@ -25,7 +25,8 @@ lit:
 ecrit:
 - >-
   si le minimum garanti est ouvert sans condition, et si le d vaut sous quinze ans ; la
-  minoration de l'âge qui l'ouvre sans la durée
+  minoration de l'âge qui l'ouvre sans la durée ; les bonifications qu'il compte au plus
+  en sus des services effectifs
 dates_qui_decident:
 - liquidation.date_effet
 versions:
@@ -73,6 +74,7 @@ versions:
       sans_condition: true
       sauvegarde: null
       minoration: []
+      bonifications: []
     droit: >-
       aucun minimum garanti au modèle : le régime ne le déclare pas avant le 1er avril
       2007
@@ -93,12 +95,24 @@ versions:
       sans_condition: true
       sauvegarde: null
       minoration: []
+      # Ce que le minimum compte des bonifications, en trimestres, selon l'année de
+      # la pension (article 71, II) ; rien les autres années.
+      bonifications:
+      - {annee: 2007, trimestres: 20}
+      - {annee: 2008, trimestres: 16}
+      - {annee: 2009, trimestres: 12}
+      - {annee: 2010, trimestres: 8}
+      - {annee: 2011, trimestres: 4}
     droit: >-
       article 34, rédaction d'origine : « Aux fins de liquidation de la pension, le montant
       de celle-ci ne peut, sous réserve des dispositions transitoires de l'article 71, être
       inférieur : a) […] b) […] c) Lorsque la pension rémunère moins de quinze années de
       services effectifs, à un quinzième du montant défini à l'alinéa précédent pour cette
-      durée de quinze ans, par année de services effectifs. »
+      durée de quinze ans, par année de services effectifs. » ; article 71, II : « le
+      décompte des années de services mentionné au b de l'article 34 prend en compte les
+      bonifications prévues à l'article 12 dans la limite de : - 5 ans de bonification en
+      2007 ; - 4 ans de bonification en 2008 ; - 3 ans de bonification en 2009 ; - 2 ans
+      de bonification en 2010 ; - 1 an de bonification en 2011. »
   exemples: aucun trouvé
   exemples_cherches: >-
     un cas chiffré du minimum garanti de la Banque de France, le 4 décembre 2026 : les
@@ -129,6 +143,7 @@ versions:
       - {annee: 2018, trimestres: 5}
       - {annee: 2019, trimestres: 3}
       - {annee: 2020, trimestres: 1}
+      bonifications: []
     droit: >-
       article 34, rédaction du décret n° 2012-701 : « Si le nombre de trimestres de durée
       d'assurance […] est égal au nombre de trimestres nécessaire pour obtenir le
@@ -159,6 +174,14 @@ versions:
     textes du Journal officiel qui citent le règlement, dans l'index du dépôt, et la notice
     du décret n° 2012-701 n'en donnent pas
 approximations:
+- version: [article_34_d_origine, article_34_de_2012]
+  ecart: >-
+    le barème et la référence sont ceux de la fonction publique (fiche
+    `minimum_garanti`). Le règlement a les siens : le a vaut « la valeur au 1er avril 2007
+    de l'indice 182 » de la Banque, que le dépôt n'a pas ; et, jusqu'en 2016, un tableau
+    plus haut (article 71, II) : à vingt-cinq ans de services, 94,6 % en 2010, où le
+    modèle sert 86,4 %
+  effet: non mesuré
 - version: [article_34_de_2012]
   ecart: >-
     depuis le 1er septembre 2023, le a de l'article 34, d'où se lisent le b et le d, est
@@ -213,6 +236,13 @@ historique:
 - >-
   2026-12-04 — née de l'écart A5 (action 191) : le minimum de la Banque suivait la date
   de la fonction publique, 2011, sans la minoration ni le d.
+- >-
+  2026-12-27 — le minimum compte les services effectifs, et des bonifications pour
+  enfants ce que l'article 71, II, en garde jusqu'en 2011 (action 193) ; il les comptait
+  toutes, à toute date. L'agente née en janvier 1961, dans le privé depuis ses dix-huit
+  ans, à la Banque depuis janvier 2002 à 35 % du salaire moyen, mère de deux enfants nés
+  en 2002 et en 2003, partie en janvier 2024, avait 80 % de la référence que le modèle lui
+  prête, 12 720,10 €, et non 75 %, 11 925,09 €.
 reformes: []
 code:
   moteur: >-
@@ -220,9 +250,13 @@ code:
     choisit la date d'effet : sans condition, le minimum est ouvert et sert le c ; sinon,
     l'agent qui avait l'âge de la sauvegarde avant sa date le garde, les autres ont la
     condition du taux plein, l'âge d'annulation de la décote minoré selon l'année où
-    l'âge d'ouverture est atteint, et le d.
+    l'âge d'ouverture est atteint, et le d. Il compte les services effectifs, que la fiche
+    decompte_des_services_regimes_speciaux arrondit, et, quand elles les portent à quinze
+    ans au moins, les bonifications dans la limite de l'année.
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumBanqueDeFrance
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, regleDuMinimumBanqueDeFrance,
+    trimestresDuMinimumGaranti
   parametres: >-
-    contenu.parametres de chaque version : sans_condition, sauvegarde, minoration
+    contenu.parametres de chaque version : sans_condition, sauvegarde, minoration,
+    bonifications
   tests: [tests/test_minimum_garanti_banque_de_france.py]

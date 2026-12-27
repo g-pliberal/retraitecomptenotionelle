@@ -1,0 +1,223 @@
+schema_version: 1
+id: enfants_comedie_francaise
+intitule: >-
+  Trimestres des enfants à la Comédie-Française : une bonification d'une année par
+  enfant né avant le 1er juillet 2008, en services et en durée, à l'assuré qui a
+  interrompu son activité deux mois dans un congé du code du travail ; pour les enfants
+  nés depuis, à la femme qui a accouché après son affiliation, une majoration de durée
+  d'assurance de deux trimestres, comptée pour la décote et la surcote seulement.
+domaine: enfants
+regimes:
+- comedie_francaise
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- enfant.naissance
+- le sexe de l'assurée, qui accouche
+- recrutement
+- radiation
+ecrit:
+- les trimestres de chaque enfant, en durée d'assurance et en services, dans le régime
+  que la priorité entre régimes désigne (priorite_majorations_enfants)
+dates_qui_decident:
+- enfant.naissance
+# L'article 11 bis partage les enfants au 1er juillet 2008, et leur naissance décide
+# seule (§ 4.1). La date d'effet ne choisit que la fiche : les périodes du régime lisent
+# celle-ci depuis le 9 mars 2008, où l'article est né ; avant, elles lisent celle de la
+# fonction publique (enfants_fonction_publique), à laquelle l'article 11 renvoyait.
+# `contenu.parametres` est ce que le moteur lit (MajorationsPourEnfants).
+versions:
+- id: bonification_article_11_bis
+  statut: lue
+  textes:
+  - id: LEGIARTI000018253603
+    article: décret n° 68-960, article 11 bis, I
+    en_vigueur: 2008-03-09
+    citation: >-
+      « les tributaires bénéficient d'une bonification de services liquidables dans les
+      conditions prévues à l'article L. 12 b du même code. Le bénéfice de ces
+      dispositions est subordonné à une interruption d'activité d'une durée continue au
+      moins égale à deux mois dans le cadre d'un congé de maternité ou d'adoption, d'un
+      congé parental d'éducation ou de présence parentale prévus aux articles L. 122-26,
+      L. 122-28-1 et L. 122-28-9 du code du travail. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000019122570
+    article: décret n° 68-960, article 11 bis, I
+    en_vigueur: 2008-07-05
+    citation: >-
+      « Le pourcentage maximum mentionné au troisième alinéa du I de l'article 12 peut
+      être augmenté de cinq points du chef des bonifications prévues au présent article. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000024579841
+    article: décret n° 68-960, article 11 bis, I
+    en_vigueur: 2011-09-23
+    citation: >-
+      « Pour chacun de leurs enfants nés avant le 1er juillet 2008, pour chacun de leurs
+      enfants dont l'adoption est antérieure au 1er juillet 2008 et, sous réserve qu'ils
+      aient été élevés pendant neuf ans au moins avant leur vingt et unième anniversaire,
+      pour chacun des autres enfants énumérés au II de l'article L. 18 du code des
+      pensions civiles et militaires de retraite dont la prise en charge a débuté
+      antérieurement au 1er juillet 2008, les tributaires bénéficient d'une bonification
+      de services liquidables dans les conditions prévues au b de l'article L. 12 du même
+      code. » ; « 2° Soit à une réduction d'activité prévue au 2° de l'article L. 1225-47
+      du code du travail. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000018253603
+  bornes:
+    enfant.naissance: [null, 2008-07-01]
+  contenu:
+    droit: >-
+      4 trimestres par enfant, en services et en durée, qui peuvent porter la pension de
+      75 à 80 % du salaire (`taux_maximum_bonifie` du régime)
+    beneficiaire: >-
+      l'assuré, homme ou femme, qui a interrompu son activité au moins deux mois de
+      suite dans un congé de maternité, d'adoption, parental ou de présence parentale du
+      code du travail ou, depuis le 23 septembre 2011, l'a réduite d'autant
+    conditions: >-
+      tout enfant né avant le 1er juillet 2008 et avant la fin des services : le congé du
+      code du travail est aussi celui d'un premier employeur
+    parametres:
+      trimestres_par_enfant: 4
+      services_par_enfant: 4
+      beneficiaire: mere
+      condition: ne_avant_radiation
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par un moteur de recherche (caisse de retraites du personnel de
+    la Comédie-Française, bonification, enfants nés avant le 1er juillet 2008) : aucune
+    page de la caisse ne sort, et aucun calcul
+- id: majoration_article_11_bis
+  statut: lue
+  textes:
+  - id: LEGIARTI000018253603
+    article: décret n° 68-960, article 11 bis, III
+    en_vigueur: 2008-03-09
+    citation: >-
+      « III.-Pour chacun de leurs enfants nés à compter du 1er juillet 2008, les femmes
+      qui ont accouché postérieurement à leur affiliation à la caisse de retraite du
+      personnel de la Comédie-Française bénéficient d'une majoration de durée d'assurance
+      de deux trimestres. »
+    lu_le: 2026-12-27
+  - id: LEGIARTI000024579841
+    article: décret n° 68-960, article 11 bis, V
+    en_vigueur: 2011-09-23
+    citation: >-
+      « V.-Les majorations mentionnées aux III et IV ne sont prises en compte que pour
+      l'application des dispositions des II et III de l'article 12. »
+    lu_le: 2026-12-27
+  nee_de: LEGIARTI000018253603
+  bornes:
+    enfant.naissance: [2008-07-01, null]
+  contenu:
+    droit: >-
+      2 trimestres de durée d'assurance par enfant, pour la décote et la surcote
+      (article 12, II et III), aucun en services
+    beneficiaire: la femme qui a accouché après son affiliation à la caisse
+    conditions: >-
+      l'enfant naît après l'affiliation ; la majoration ne se cumule pas avec les congés
+      que le II compte comme services
+    parametres:
+      trimestres_par_enfant: 2
+      services_par_enfant: 0
+      beneficiaire: mere
+      condition: accouchement_apres_recrutement
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, par la même recherche : aucun calcul
+textes_sans_effet:
+- id: LEGIARTI000024579839
+  article: décret n° 68-960, article 11
+  en_vigueur: 2017-01-01
+  motif: >-
+    l'article ne parle plus des enfants, que l'article 11 bis règle depuis 2008 : il compte
+    « les services militaires » et « des bénéfices de campagne »
+- id: LEGIARTI000054589209
+  article: code de la sécurité sociale, article D. 351-1-2-1
+  en_vigueur: 2026-08-01
+  motif: >-
+    il dit seulement que la durée cotisée du départ anticipé pour carrière longue compte,
+    « dans la limite de deux trimestres », ceux « accordé[s] au titre des I et III de
+    l'article 11 bis » ; leur nombre et la date de naissance restent ceux de cet article
+approximations:
+- version: [bonification_article_11_bis]
+  ecart: >-
+    la bonification va à la mère, dont l'interruption d'activité est présumée par son
+    congé de maternité ; le père qui a pris deux mois de congé n'en reçoit pas, et la
+    mère sans emploi à la naissance, qui n'a pas eu de congé, en reçoit
+  effet: non mesuré
+- version: [bonification_article_11_bis, majoration_article_11_bis]
+  ecart: >-
+    la naissance de l'enfant se compare au recrutement et à la fin des services à l'année
+    près
+  effet: non mesuré
+- version: [majoration_article_11_bis]
+  ecart: >-
+    les congés parentaux et le temps partiel de droit que le II compte comme services,
+    trois ans par enfant au plus, ne sont pas portés, la carrière ne les disant pas ; ni
+    la majoration du IV pour l'enfant invalide
+  effet: non mesuré
+presomptions:
+  naissance_des_enfants: >-
+    la naissance de chaque enfant dont la date n'est pas déclarée, qui choisit entre la
+    bonification et la majoration et se compare au recrutement et à la fin des services
+  interruption_d_activite_par_la_mere: >-
+    la condition d'interruption d'activité de la bonification, remplie par le congé de
+    maternité
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Une page de la caisse de retraites du personnel de la Comédie-Française : aucune n'a
+    été trouvée, et la pratique de la caisse n'est pas vérifiée. D'abord sur l'enfant né
+    avant l'affiliation : à la lettre de l'article 11 bis, un congé de maternité chez un
+    premier employeur ouvre la bonification. La mère peut y perdre, l'année de la
+    Comédie-Française remplaçant les huit trimestres du régime général.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 68-960, article 11 bis, ses trois rédactions dans l'index LEGI
+      (LEGIARTI000018253603, LEGIARTI000019122570, LEGIARTI000024579841) ; article 11,
+      LEGIARTI000006765441, jusqu'au 1er juillet 2008 : « les femmes tributaires
+      bénéficient des bonifications accordées aux femmes fonctionnaires pour leurs
+      enfants »
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      décret n° 2008-239 du 6 mars 2008, article 2 (JORFARTI000018230061) : il entre en
+      vigueur le 1er juillet 2008, « à l'exception des 7° et 13° de l'article 1er qui
+      entrent en vigueur immédiatement » ; le 7° est l'article 11 bis
+    date: 2008-03-09
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, article D. 351-1-2-1, 8° (décret n° 2026-700,
+      LEGIARTI000054589209) : la carrière longue compte « les majorations de durée
+      d'assurance et les bonifications accordées au titre des I et III de l'article 11 bis
+      du décret n° 68-960 » ; le régime n'a pas repris le trimestre de services du b ter
+      de l'article L. 12 du code des pensions
+    date: 2026-08-01
+code:
+  javascript: >-
+    moteur/js/regimes.js : MajorationsPourEnfants ; moteur/js/droit/compter.js : majorationPourEnfants,
+    bonificationOuverte
+  parametres: >-
+    contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
+    beneficiaire, condition, fiabilite
+  tests: [tests/test_priorite_enfants.py, tests/test_plafond_pension_majoree_regimes_speciaux.py]
+  moteur: >-
+    MajorationsPourEnfants lit les versions de cette fiche pour les pensions prenant effet
+    depuis le 9 mars 2008, où les périodes de regimes/comedie_francaise.yaml déclarent
+    `enfants_comedie_francaise`. Le paquet du site porte ses versions.
+historique:
+- >-
+  2026-12-27 — la fiche naît (action 193) : le régime recevait la règle de la fonction
+  publique, coupée au 1er janvier 2004 et non au 1er juillet 2008, et, depuis le 1er
+  septembre 2026, un trimestre de services par enfant né depuis 2004, que seuls le code des
+  pensions, la CNRACL et le FSPOEIE accordent.
+effet: >-
+  Les mères de la Comédie-Française : une année de services, et non deux trimestres de
+  durée, par enfant né de 2004 à juin 2008 ; pour les enfants nés depuis, aucun trimestre
+  de services, même après août 2026.

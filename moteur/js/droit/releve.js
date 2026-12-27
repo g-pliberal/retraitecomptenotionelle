@@ -34,6 +34,8 @@ export const PRESOMPTIONS_ENFANTS = {
   enfants_ratp: ["interruption_d_activite_par_la_mere"],
   enfants_ieg: ["interruption_d_activite_par_la_mere"],
   enfants_crpcen: ["interruption_d_activite_par_la_mere"],
+  enfants_comedie_francaise: ["interruption_d_activite_par_la_mere"],
+  enfants_banque_de_france: ["interruption_d_activite_par_la_mere"],
   enfants_cci_paris: ["enfant_eleve_neuf_ans"],
   enfants_mayotte: ["pas_d_accord_des_parents", "enfant_eleve_neuf_ans"],
 };

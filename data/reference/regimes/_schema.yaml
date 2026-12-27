@@ -2141,7 +2141,8 @@ champs_periode:
       reconstitution du scénario « système actuel ». `mda` et `bonifications`
       se lisent dans les versions des fiches `regles/majoration_duree_assurance_enfants.yaml`
       et `regles/enfants_fonction_publique.yaml`, enfant par enfant, et
-      `enfants_sncf`, `enfants_ratp`, `enfants_ieg` et `enfants_crpcen` dans
+      `enfants_sncf`, `enfants_ratp`, `enfants_ieg`, `enfants_crpcen`,
+      `enfants_comedie_francaise` et `enfants_banque_de_france` dans
       les fiches du même nom, `enfants_cci_paris` dans `regles/cci_paris_enfants.yaml`,
       `enfants_mayotte` dans `regles/enfants_mayotte.yaml` ; une fiche
       EN POINTS ne sert que `mda`, qui ne joue que sur la durée d'assurance
@@ -2150,7 +2151,8 @@ champs_periode:
     valeurs_usuelles: ["minimum_contributif", "minimum_garanti", "aspa",
                        "majoration_enfants", "mda", "avpf", "bonifications",
                        "enfants_sncf", "enfants_ratp", "enfants_ieg",
-                       "enfants_crpcen", "enfants_cci_paris", "enfants_mayotte",
+                       "enfants_crpcen", "enfants_comedie_francaise",
+                       "enfants_banque_de_france", "enfants_cci_paris", "enfants_mayotte",
                        "periodes_assimilees", "categorie_active", "reversion"]
 
   textes_des_renvois: >-

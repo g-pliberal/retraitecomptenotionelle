@@ -30,9 +30,11 @@ inventaire:
   couverture: partiel
   manque: >-
     Le départ à cinquante-cinq ans des ouvrières qui ont trente ans de services
-    (décret n° 62-766, article 110) n'est pas porté ; les émoluments de base, le
-    traitement le plus élevé de trois années consécutives (article 117), sont
-    ceux des six derniers mois, comme dans la fonction publique.
+    (décret n° 62-766, article 110) n'est pas porté. La pension se calcule sur une
+    fraction du traitement le plus élevé de trois années consécutives, comptée pour
+    moitié au-delà d'un plafond (article 117) : le modèle prend pour tous neuf
+    dixièmes du traitement des six derniers mois, la fraction des ouvriers, quand
+    les catégories au-dessus ont 88, 80 ou 75 %, et il ignore ce plafond.
   statuts: [agent_seita]
   textes:
     - {reference: "ordonnance n° 59-80 du 7 janvier 1959, article 3", id: null}
@@ -51,6 +53,7 @@ liquidation:
     age_ouverture: 60
     age_taux_plein: 60
     duree_requise_trimestres: 150
+    duree_proratisation_trimestres: 166.6667   # 75 % à 1,8 % l'annuité
     taux_plein: 0.75
     salaire_reference: derniers_6_mois
     decote_par_trimestre: null
@@ -77,16 +80,26 @@ liquidation:
       de droit commun, et l'anticipation féminine reste hors du modèle.
       C'est la rédaction ENCORE EN VIGUEUR : ni 2010, ni 2014, ni 2023 n'ont
       touché cet article — un agent de la SEITA garde soixante ans.
-      DEUX POUR CENT PAR ANNUITÉ, SOIXANTE-QUINZE POUR CENT AU PLUS
-      (article 118), et une majoration pour enfants que la fiche ignorait :
+      DEUX POUR CENT PAR ANNUITÉ DES ÉMOLUMENTS DE BASE, SOIXANTE-QUINZE POUR
+      CENT DU TRAITEMENT STATUTAIRE AU PLUS (article 118), et une majoration
+      pour enfants que la fiche ignorait :
       « pour les titulaires ayant élevé au moins trois enfants jusqu'à l'âge
       de seize ans, la pension est majorée de 10 % pour les trois premiers
       enfants et de 5 % par enfant au-delà du troisième ».
       LES ÉMOLUMENTS DE BASE NE SONT PAS LES SIX DERNIERS MOIS mais « une
       fraction du traitement statutaire LE PLUS ÉLEVÉ acquis par l'agent au
-      cours d'une durée consécutive de trois ans » (article 117). Le moteur
-      ne sait pas exprimer cette règle ; il lui oppose celle de la fonction
-      publique, qui en est proche et légèrement plus favorable.
+      cours d'une durée consécutive de trois ans » (article 117,
+      LEGIARTI000006324635). LA FRACTION, relue le 27 décembre 2026, est de
+      « 90 p. 100 » pour les ouvriers et agents de service, 88 pour les
+      catégories suivantes jusqu'à la catégorie N, 80 jusqu'à la catégorie P, 75
+      au-delà : la fiche l'oubliait, et servait 75 % du traitement dès
+      trente-sept annuités et demie. Elle prend celle des ouvriers, la plus
+      forte, faute de connaître la catégorie : 1,8 % du traitement par
+      annuité, et les 75 % au bout de quarante et une annuités et deux tiers, soit
+      166,6667 trimestres (`duree_proratisation_trimestres`). Le traitement est
+      celui des six derniers mois, règle de la fonction publique, que le moteur
+      sait lire. LA DURÉE REQUISE reste de 150 trimestres : le régime n'en demande
+      aucune, et les autres liraient la sienne dans la durée de toute la carrière.
       LE TAUX DE RETENUE EST DATÉ, et la fiche en portait un seul.
       L'article 108 du décret n° 62-766 le fixe à 7,7 % au 1er janvier
       1984, à 7,9 % au 1er juillet 1987, à 8,9 % au 30 décembre 1988, puis
@@ -414,7 +427,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "56a153ba60d8"}
+  relue: {le: 2026-12-27, regle: "653a027847a0"}
   ident: seita
   rang: 350
   famille: special
@@ -424,8 +437,9 @@ caisse:
   mode: annuités
   droits: Des années de service, jusqu'au départ des agents recrutés avant juillet 1980.
   calcul: >-
-    Pension = traitement de base × 2 % par année de service, {regle.liquidation.1.taux_plein} % au plus ; 10
-    % de plus pour trois enfants élevés.
+    Pension = traitement × 1,8 % par année de service pour un ouvrier, moins pour les
+    catégories au-dessus, {regle.liquidation.1.taux_plein} % au plus ; 10 % de plus pour trois enfants élevés, et
+    5 % par enfant suivant.
   argent: >-
     Plus aucune cotisation. L'État payait les pensions sur son budget, au
     programme 195, jusqu'en 2024. Depuis 2025, la Cnav équilibre les comptes, et
@@ -435,7 +449,8 @@ caisse:
     Fermé aux recrutements en juillet 1980 : aucun cotisant, {retraites} bénéficiaires en
     {annee}.
   simulateur: >-
-    Le départ à 55 ans des ouvrières n'y est pas. Il prend le salaire des six
-    derniers mois, quand le texte retient le plus élevé de trois années de suite.
+    Le départ à 55 ans des ouvrières n'y est pas. Il compte tous les agents comme
+    des ouvriers, et prend le salaire des six derniers mois, quand le texte retient
+    le plus élevé de trois années de suite.
   exemple: {naissance: 1955, age: 62}
   chiffres: {suivi: ccss}

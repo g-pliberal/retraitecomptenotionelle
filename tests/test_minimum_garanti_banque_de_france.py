@@ -22,6 +22,14 @@ attendus sont posés à la main : la limite d'âge du premier semestre 1956,
 65 ans et 3 mois (fiche `limite_age_banque_de_france`), moins sept
 trimestres (article 70), donne 63 ans et demi ; minorée de neuf trimestres,
 61 ans et 3 mois.
+
+Le minimum compte des « années de services effectifs » (article 34). Les années
+des enfants, bonifications de l'article 12, n'y entrent que « dans la limite de :
+- 5 ans de bonification en 2007 ; - 4 ans de bonification en 2008 ; - 3 ans de
+bonification en 2009 ; - 2 ans de bonification en 2010 ; - 1 an de bonification en
+2011 » (article 71, II, dans les rédactions de 2007 et de 2009). Le dépôt les y
+comptait toutes, à toute date. Son barème reste celui de la fonction publique, que
+ces tests lisent au modèle : ils ne tiennent que la durée comptée.
 """
 
 from __future__ import annotations
@@ -121,3 +129,67 @@ def test_sous_quinze_ans_l_ancien_droit_garde_le_c(simulateur):
     assert services < 60
     assert "porté au minimum garanti" in pension.detail
     assert pension.montant == pytest.approx(reference * 0.575 * services / 60, rel=1e-6)
+
+
+def _mere(simulateur: Simulateur, naissance: int, entree: int, depart: int,
+          enfants: tuple[str, ...], salaire: float = 0.2, quotite: float | None = None):
+    """Née le 1er janvier, au privé depuis ses dix-huit ans, à la Banque de France
+    du 1er janvier de ses ``entree`` ans au 1er janvier de ses ``depart`` ans, à la
+    ``quotite`` d'un temps plein."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=1, sexe="F",
+        metiers=[Metier("salarie_prive_non_cadre", 18, 0.3),
+                 Metier("agent_banque_de_france", entree, salaire)],
+        age_liquidation=depart, macro=simulateur.macro, part_primes=0.0,
+        nombre_enfants=len(enfants), naissances_enfants=enfants,
+        temps_partiel=quotite and dict.fromkeys(
+            range(naissance + entree, naissance + depart), quotite))
+    pension = {p.regime: p for p in simulateur.scenario_actuel.calculer(
+        carriere).pensions_par_regime}["banque_de_france"]
+    assert "porté au minimum garanti" in pension.detail, pension.detail
+    return pension
+
+
+@pytest.mark.parametrize("naissance, entree, annees", [(1961, 41, 22), (1965, 34, 30)])
+def test_les_annees_des_enfants_n_entrent_pas_au_minimum(
+        simulateur, naissance, entree, annees):
+    """Deux enfants nés en mars 2005 et en mars 2006 bonifient la pension de deux ans
+    (article 12), pas son minimum : vingt-deux années de services effectifs, en janvier
+    2024, en donnent 57,5 % et sept fois 2,5 points, 75 % ; trente, en janvier 2029,
+    95 %. Le modèle en servait 80 et 96 %."""
+    depart = entree + annees
+    pension = _mere(simulateur, naissance, entree, depart, ("2005-03-01", "2006-03-01"),
+                    salaire=0.35)
+    reference = simulateur.scenario_actuel.minimum_garanti.reference(naissance + depart)[0]
+    part = 0.575 + 0.025 * (annees - 15)
+    assert pension.montant == pytest.approx(reference * part, rel=1e-6)
+
+
+@pytest.mark.parametrize("annee, bonifications", [
+    (2008, 4), (2009, 3), (2010, 2), (2011, 1), (2012, 0)])
+def test_jusqu_en_2011_le_minimum_compte_des_bonifications_bornees(
+        simulateur, annee, bonifications):
+    """Dix-neuf années de services et six enfants, un chaque mois de mars à compter de
+    l'année qui suit l'entrée : le b compte les bonifications dans la limite de l'année
+    (article 71, II), et plus aucune en 2012."""
+    entree = annee - 19
+    pension = _mere(simulateur, annee - 60, 41, 60,
+                    tuple(f"{entree + rang}-03-01" for rang in range(1, 7)))
+    attendu, _ = simulateur.scenario_actuel.minimum_garanti.montant(
+        annee, 4 * (19 + bonifications))
+    assert pension.montant == pytest.approx(attendu, rel=1e-6)
+
+
+@pytest.mark.parametrize("entree, comptes", [(35, 50), (31, 58 + 8)])
+def test_a_mi_temps_les_annees_des_enfants_n_ouvrent_que_le_b(
+        simulateur, entree, comptes):
+    """Née en janvier 1950, à mi-temps à la Banque jusqu'en janvier 2010, deux enfants.
+    Vingt-cinq ans comptent « pour la totalité de leur durée » au droit à pension
+    (article 8), et pour douze ans et demi au minimum (article 34) : quatorze et demi
+    avec les enfants, sous les quinze ans du b, seul à compter des bonifications (article
+    71, II). Le c reste « par année de services effectifs ». Entrée quatre ans plus tôt,
+    elle a seize ans et demi avec ses enfants, et le b."""
+    pension = _mere(simulateur, 1950, entree, 60, ("1987-03-01", "1989-03-01"),
+                    quotite=0.5)
+    attendu, _ = simulateur.scenario_actuel.minimum_garanti.montant(2010, comptes)
+    assert pension.montant == pytest.approx(attendu, rel=1e-6)

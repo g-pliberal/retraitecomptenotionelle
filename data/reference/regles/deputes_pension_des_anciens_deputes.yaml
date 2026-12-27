@@ -7,8 +7,8 @@ intitule: >-
   pourcentage des sommes soumises à retenue (l'indemnité parlementaire, de résidence et
   de fonction), de 2,11 % pour quarante annuités au plus jusqu'à la génération 1948, à
   1,9628 % pour quarante-trois annuités après 2028, sans décote ni surcote, majorée de
-  10 % pour trois enfants ; la caisse est financée par une retenue sur l'indemnité et
-  une subvention de l'Assemblée égale au double de cette retenue.
+  10 % pour trois enfants et de 5 % par enfant au-delà ; la caisse est financée par une
+  retenue sur l'indemnité et une subvention de l'Assemblée égale au double de cette retenue.
 domaine: duree
 regimes: [assemblees_parlementaires]
 etape: liquider_chaque_regime
@@ -183,9 +183,9 @@ approximations:
   ecart: >-
     Ni la bonification de deux trimestres par enfant né pendant le mandat d'une femme
     députée, ni la majoration d'annuités pour un enfant invalide, ni l'arrondi au
-    trimestre supérieur de toute fraction de trimestre, ni le plafond de la pension
-    majorée à l'indemnité, ni la retenue sur l'allocation de retour à l'emploi depuis
-    2022 ne sont portés.
+    trimestre supérieur de toute fraction de trimestre, ni la retenue sur l'allocation
+    de retour à l'emploi depuis 2022 ne sont portés. Le plafond de la pension majorée
+    est à la fiche `majoration_enfants_plafond_regimes_speciaux`.
   effet: non mesuré ; quelques trimestres pour les députées mères pendant leur mandat
 sources:
   lu_le: 2026-10-14
@@ -226,7 +226,8 @@ code:
     liquiderChaqueRegime
   parametres: >-
     regimes/assemblees_parlementaires.yaml : taux_plein, duree_requise_trimestres,
-    taux_cotisation_retraite, part_salariale ; legislation/ages_regimes.csv,
+    taux_majoration_enfants, taux_cotisation_retraite, part_salariale ;
+    legislation/ages_regimes.csv,
     legislation/duree_requise_calendriers.csv
   tests: >-
     tests/temoins/simulations.json, les carrières du statut parlementaire, que le
@@ -247,6 +248,10 @@ historique:
   2026-12-23 — les sénateurs quittent la fiche : ils ont leur caisse, leur règlement, et
   désormais leur régime (`senateurs`) et leur fiche
   (`senateurs_pension_des_anciens_senateurs`). Aucun chiffre ne change.
+- >-
+  2026-12-27 — les 5 % par enfant au-delà du troisième (article 25, 5), que le modèle ne
+  servait pas, et leur plafond (action 193). Né en janvier 1945, parti en janvier 2008
+  après quarante ans de mandat, le député de quatre enfants a 15 % de majoration, et non 10.
 effet: >-
   Les anciens députés : leur pension est
   simulée au droit lu ; leur cotisation porte, depuis 2018, la part de l'Assemblée,

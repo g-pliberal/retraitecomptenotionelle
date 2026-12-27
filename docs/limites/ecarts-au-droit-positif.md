@@ -670,6 +670,16 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   limite de vingt-quatre trimestres (R. 31-1) ; le modèle, qui ne les distingue
   pas dans une carrière de fonctionnaire, sous-estime le minimum de qui en a
   (fiche `minimum_garanti`).
+- **Le minimum garanti manque à trois régimes spéciaux.** L'Opéra (décret
+  n° 68-382, article 16), la Comédie-Française (décret n° 68-960, article 14) et
+  la RATP (décret n° 2008-637, article 27) prennent celui de l'État ; le modèle
+  ne le leur sert pas, et sous-estime leurs petites pensions. À la Banque de
+  France, il sert le barème de l'État, quand le règlement a les siens : un
+  tableau plus haut jusqu'en 2016 (article 71, II), et une référence à elle, un
+  indice de sa grille, puis le SMIC net depuis le 1er septembre 2023 (fiche
+  `minimum_garanti_banque_de_france`). Chez les fonctionnaires partis de 2004 à
+  2008, il ignore les années d'enfants que la loi du 21 août 2003 y laisse
+  compter (article 66, V).
 - **La date d'effet suit l'anniversaire, et le jour se présume.** La pension
   prend effet le premier jour du mois qui suit celui où l'âge est atteint, ou
   le jour même pour qui est né un 1er (R. 351-37 ; L. 90 du code des
@@ -761,8 +771,10 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   se compare garde le coefficient d'anticipation que la caisse ne lui applique
   pas.
 - **Les trimestres des enfants dans les régimes spéciaux.** La SNCF, la RATP,
-  les IEG et la CRPCEN ont leur fiche, lue article par article
-  (`enfants_sncf`, `enfants_ratp`, `enfants_ieg`, `enfants_crpcen`). À la
+  les IEG, la CRPCEN, la Banque de France et la Comédie-Française ont leur
+  fiche, lue article par article (`enfants_sncf`, `enfants_ratp`,
+  `enfants_ieg`, `enfants_crpcen`, `enfants_banque_de_france`,
+  `enfants_comedie_francaise`). À la
   SNCF, deux trimestres de durée par enfant né après le recrutement, aucun aux
   services, et rien avant le 1er juillet 2008 ; à la RATP et aux IEG, une
   année de services par enfant né avant le 1er juillet 2008 — deux pour le
@@ -770,7 +782,9 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   le premier enfant de la fratrie et quatre pour chacun des suivants ; à la
   CRPCEN, quatre trimestres au taux par enfant né avant le 1er juillet 2006,
   puis deux et quatre trimestres de durée pour l'enfant né pendant
-  l'affiliation. Les autres régimes spéciaux suivent encore le calendrier de
+  l'affiliation ; à la Banque de France et à la Comédie-Française, une année de
+  services par enfant né avant le 1er avril 2007 et le 1er juillet 2008, puis
+  deux trimestres de durée. Les autres régimes spéciaux suivent encore le calendrier de
   la fonction publique — un an par enfant né avant 2004, deux trimestres
   ensuite —, que le COR dément pour les mines et les marins, à qui il n'en
   connaît aucun (séance du 19 octobre 2023, document n° 2). Les congés pris
@@ -805,6 +819,22 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   la décision, quand le Conseil d'État date la différence de traitement de la
   loi du 9 novembre 2010 ; et la rédaction d'avant 1964, qu'aucun index ne
   porte, n'est pas lue : la pension de ce temps-là n'est pas bornée.
+- **Le même plafond dans les régimes spéciaux.** Depuis le 27 décembre 2026, la
+  pension majorée pour enfants ne passe pas non plus le salaire qui l'a
+  liquidée à la SEITA, à l'Opéra, à la Comédie-Française, à la Banque de France,
+  chez les députés (fiche `majoration_enfants_plafond_regimes_speciaux`) et chez
+  les clercs de notaire (fiche `majoration_enfants_plafond_crpcen`). La surcote
+  de l'Opéra, de la Comédie-Française et de la Banque de France compte dans la
+  pension qu'on compare au salaire, à la lettre de leurs règlements ; la décision
+  du Conseil d'État qui l'en sort ne porte que sur le code des pensions.
+  L'article 97 du décret n° 90-1215, lui, nomme les
+  majorations des clercs qu'il borne, sans la surcote : le modèle la laisse
+  au-delà, en attendant de lire la caisse. Restent sans plafond la SNCF, la RATP
+  et les IEG, dont les textes l'écrivent aussi, et la pension sans enfant des
+  clercs, que le même article paraît borner. Le modèle ne sait pas la catégorie
+  de l'agent de la SEITA, dont la pension se calcule sur une part du traitement,
+  plus forte pour les ouvriers que pour les cadres : il compte chacun comme un
+  ouvrier.
 - **Le minimum de pension des IEG.** Depuis le 1er juillet 2008, la CNIEG
   porte au minimum — huit cents, neuf cents ou mille euros de 2008, selon
   quinze, trente ou trente-cinq ans de services, revalorisés depuis — la

@@ -35,6 +35,14 @@ fiches:
   role: >-
     les majorations de la CRPCEN, que la CRPCEN accorde en priorité aux mêmes
     conditions
+- fiche: enfants_comedie_francaise
+  role: >-
+    la bonification et la majoration de la Comédie-Française, qu'elle accorde en
+    priorité aux mêmes conditions
+- fiche: enfants_banque_de_france
+  role: >-
+    la bonification et la majoration de la Banque de France, qu'elle accorde en
+    priorité aux mêmes conditions
 - fiche: cci_paris_enfants
   role: >-
     la bonification des mères de la CCI de Paris, au titre A seulement, que la

@@ -42,7 +42,7 @@ objets:
       minimum: {porte: "ce que le minimum contributif lit de ce régime, quand il le porte", type: objet, objet: minimum, defaut: null}
       garanti: {porte: "ce que le minimum garanti lit de ce régime, quand il le porte", type: objet, objet: garanti, defaut: null}
       agricole: {porte: "ce que la pension majorée de référence et le complément différentiel de la RCO lisent de la pension de base des non-salariés agricoles, quand elle porte la PMR", type: objet, objet: agricole, defaut: null}
-      plafond_enfants: {porte: "ce que le plafond de L. 18 lit de la pension d'un régime du code des pensions, qui borne sa majoration pour enfants au traitement", type: objet, objet: plafond_enfants, defaut: null}
+      plafond_enfants: {porte: "ce que le plafond de L. 18 lit de la pension d'un régime du code des pensions, ou celui d'un régime spécial qui l'écrit, qui borne sa majoration pour enfants au traitement", type: objet, objet: plafond_enfants, defaut: null}
       supplement: {porte: "le supplément de pension qu'une prime soumise à retenue ouvre, que l'étape suivante ajoute après le minimum garanti et les majorations", type: objet, objet: supplement, defaut: null}
       minimum_de_pension: {porte: "ce que le minimum de pension de la SNCF lit de ce régime, quand la version de la date d'effet en sert un", type: objet, objet: minimum_de_pension, defaut: null}
       minimum_de_mayotte: {porte: "le minimum de pension des salariés de Mayotte que la pension au taux plein ouvre, que l'étape suivante lui oppose", type: objet, objet: minimum_de_mayotte, defaut: null}
@@ -91,6 +91,6 @@ objets:
 
   plafond_enfants:
     champs:
-      traitement: {porte: "le traitement ou la solde de L. 15 qui a liquidé la pension, en euros par an à la date d'effet", type: nombre, obligatoire: true}
+      traitement: {porte: "le traitement ou la solde de L. 15, ou le salaire de référence du régime spécial, qui a liquidé la pension, en euros par an à la date d'effet", type: nombre, obligatoire: true}
       surcote: {porte: "ce que la surcote ajoute au montant, en euros, que le plafond laisse hors de la pension qu'il compare au traitement depuis le 29 décembre 2020", type: nombre, obligatoire: true}
       proportionnelle: {porte: "la pension est-elle la pension proportionnelle du code de 1948, que son article 18, V, ne majore pas pour enfants", type: booleen, defaut: false}

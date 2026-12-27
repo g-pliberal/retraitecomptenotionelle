@@ -1964,6 +1964,8 @@ MajorationsPourEnfants.FICHES = Object.freeze({
   enfants_ratp: "enfants_ratp",
   enfants_ieg: "enfants_ieg",
   enfants_crpcen: "enfants_crpcen",
+  enfants_comedie_francaise: "enfants_comedie_francaise",
+  enfants_banque_de_france: "enfants_banque_de_france",
   enfants_cci_paris: "cci_paris_enfants",
   enfants_mayotte: "enfants_mayotte",
 });

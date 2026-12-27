@@ -88,7 +88,7 @@ liquidation:
     surcote_bareme: surcote_banque_de_france
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.085, 0.1275, 0.17, 0.2125, 0.255, 0.2975, 0.34, 0.3825, 0.425, 0.4675]
     avantages_non_contributifs:
-      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
+      [enfants_banque_de_france, categorie_active, majoration_enfants, reversion, minimum_garanti]
     textes:
       surcote_bareme: {id: LEGIARTI000006778516, depuis: "2007-04-01"}
     notes: >-
@@ -105,6 +105,11 @@ liquidation:
       à aucune fiche de génération : pour une pension de 2007, le règlement
       écrit lui-même soixante ans, la limite d'âge de soixante-cinq ans et le
       calendrier de sa durée.
+      LES TRIMESTRES DES ENFANTS SONT CEUX DU RÈGLEMENT (articles 12 et 16 ;
+      fiche `enfants_banque_de_france`, 27 décembre 2026) : une année par
+      enfant né avant le 1er avril 2007, deux trimestres de durée ensuite. Les
+      périodes d'avant lisent encore la fiche de la fonction publique, prêtée à
+      l'ancien règlement, qui n'est pas lu.
       LA SURCOTE EST CELLE DE L'ARTICLE 33 (fiche `surcote_banque_de_france`,
       19 novembre 2026) : les seuls trimestres « effectués après le 1er avril
       2007, au-delà de l'âge de soixante ans » et en sus de la durée, deux au
@@ -127,7 +132,7 @@ liquidation:
     surcote_bareme: surcote_banque_de_france
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.085, 0.1275, 0.17, 0.2125, 0.255, 0.2975, 0.34, 0.3825, 0.425, 0.4675]
     avantages_non_contributifs:
-      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
+      [enfants_banque_de_france, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       ALIGNÉ SUR LE CODE DES PENSIONS CIVILES À COMPTER DE 2007, et la fiche
       s'arrêtait là. Elle portait une seule période ouverte en 2008, avec l'âge
@@ -206,7 +211,7 @@ liquidation:
     surcote_bareme: surcote_banque_de_france
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.085, 0.1275, 0.17, 0.2125, 0.255, 0.2975, 0.34, 0.3825, 0.425, 0.4675]
     avantages_non_contributifs:
-      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
+      [enfants_banque_de_france, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       La surcote passe de 0,75 % à 1,25 % par trimestre au 1er janvier 2009,
       pour les seuls trimestres « cotisés et effectués à compter » de ce jour
@@ -232,7 +237,7 @@ liquidation:
     surcote_bareme: surcote_banque_de_france
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.085, 0.1275, 0.17, 0.2125, 0.255, 0.2975, 0.34, 0.3825, 0.425, 0.4675]
     avantages_non_contributifs:
-      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
+      [enfants_banque_de_france, categorie_active, majoration_enfants, reversion, minimum_garanti]
     notes: >-
       LOI DE 2010 : bornes d'âge reportées de deux ans (règlement annexé
       au décret n° 2007-262, article 72, table par génération), retenue
@@ -269,7 +274,7 @@ liquidation:
     # d'ouverture des droits » d'avant (article 69, VI ; fiche `surcote_banque_de_france`)
     age_surcote_droit_ouvert_avant: {jour: 2025-01-01, age: 62}
     avantages_non_contributifs:
-      [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti, surcote_parentale]
+      [enfants_banque_de_france, categorie_active, majoration_enfants, reversion, minimum_garanti, surcote_parentale]
     textes:
       age_ouverture_par_generation: {id: LEGIARTI000047909725, depuis: "2025-01-01"}
     notes: >-
@@ -543,7 +548,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-27, regle: "3f16c1f6d44f"}
+  relue: {le: 2026-12-27, regle: "79d29acdc7b9"}
   ident: banque_de_france
   rang: 290
   famille: special
