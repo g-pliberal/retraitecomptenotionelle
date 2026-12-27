@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 8e4fbe01fb235a62ec2162cc7d8e4aea8a8904d9
-date: 2026-12-27T04:21:56Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52054848724
+sources: 91f4654b8b8b29c6c6c14e38e7835f6e904e5a4c
+date: 2026-12-27T06:02:04Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52063637775
 presomptions: vert
 durees:
-  fabrique: 669
-  suite: 550
-  tranche_1: 483
-  tranche_2: 494
-  tranche_3: 344
-  tranche_4: 500
-  tranche_5: 295
-  tranche_6: 550
-  tranche_7: 434
-  tranche_8: 413
-  garde: 310
+  fabrique: 1032
+  suite: 404
+  tranche_1: 324
+  tranche_2: 313
+  tranche_3: 240
+  tranche_4: 404
+  tranche_5: 294
+  tranche_6: 395
+  tranche_7: 222
+  tranche_8: 354
+  garde: 328
 bouge:
-  temoins: 3 sur 1040
-  plus_grand_ecart: "enfants_exploitante_agricole, scénario 1 : 17 784 € → 22 802 € par an (+28,22 %)"
+  temoins: 2 sur 1040
+  plus_grand_ecart: "statut_agent_ratp_ne_le_20_septembre_1968, scénario 1 : 42 886 € → 44 978 € par an (+4,88 %)"
