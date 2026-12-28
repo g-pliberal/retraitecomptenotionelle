@@ -905,12 +905,15 @@ code:
     premier engagement ; radieParLimiteDAge liquide dès la radiation à la limite d'âge du
     grade (fiche limite_age_militaires), sans la durée. Le régime qui pensionne l'ancien
     militaire au titre d'un emploi civil repris après l'armée ne lui oppose rien de tout
-    cela (L. 77, pensionneAuTitreCivil). Il lit aujourd'hui
+    cela (L. 77) ; à qui finit sous l'uniforme, il compte ses services civils avec ceux de
+    l'armée pour l'âge, lu au premier mois où il les réunit sous l'uniforme
+    (ageSousLUniforme), et l'armée seule pour la décote (L. 14, II).
+    Il lit aujourd'hui
     duree_services_militaires.csv, age_jouissance_militaire.csv et
     services_ouvrant_pension.csv ; à l'intégration, les tables des versions
     (contenu.table)
   javascript: >-
-    moteur/js/droit/ouvrir.js : droitMilitaire, pensionneAuTitreCivil ;
+    moteur/js/droit/ouvrir.js : droitMilitaire, ageSousLUniforme ;
     moteur/js/droit/coordonner.js : droitAPension
   parametres: >-
     contenu.parametres de chaque version : age,
@@ -944,6 +947,10 @@ historique:
   parti dix-sept ans plus tard pour un emploi privé, le non-officier attendait
   cinquante-quatre ans, l'année de son départ allant entière à cet emploi ; il touche sa
   pension à trente-sept ans.
+- >-
+  2026-12-28 — à qui finit sous l'uniforme, les « services effectifs » de L. 24, II, et de
+  L. 25 comptent ses emplois civils publics (action 193, fiche
+  `interpenetration_fonction_publique`) : le moteur ne lisait que l'armée.
 effet: >-
   Au scénario 1, le militaire radié à la limite d'âge de son grade sans la durée de L. 24,
   II, liquide dès sa radiation : le non-officier né le 15 janvier 1968, engagé en 2014 à

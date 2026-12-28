@@ -499,7 +499,8 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   celle des militaires. L'ancien militaire devenu fonctionnaire de l'État reçoit
   une pension unique, ouverte et décotée comme celle d'un civil, comme s'il
   avait renoncé à la sienne ; s'il la garde, le droit lui en sert deux (L. 77 du
-  code des pensions).
+  code des pensions). S'il n'y est resté que moins d'un an, il la garde, et ces
+  mois vont au régime général, faute d'une seconde pension.
 - **Les minima des exploitants agricoles, en partie.** La pension majorée de
   référence est servie depuis le 7 octobre 2026 aux pensions de non-salarié
   agricole qui prennent effet depuis 2009, au taux plein, au prorata de la

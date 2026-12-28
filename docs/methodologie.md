@@ -647,8 +647,9 @@ distinguer, et ils ne suivent pas la même règle :
   l'allocation de solidarité et pour la préretraite du FNE, celle-ci garantie
   minimale de points comprise et sur deux plafonds au plus, et rien avant le
   1er octobre 1967. L'indemnisation cesse à l'âge d'annulation de la décote, et
-  depuis le 1er avril 1983 à l'âge légal pour qui a la durée requise (L. 5421-4
-  du code du travail) : une année de chômage d'après ne vaut plus rien. Ces points, on
+  depuis le 1er avril 1983 à l'âge légal pour qui a la durée requise, ceux du
+  régime général, à Mayotte ceux de sa caisse (L. 5421-4 et L. 5524-2 du code du
+  travail) : une année de chômage d'après ne vaut plus rien. Ces points, on
   les paie en partie : l'Unédic cotise sur
   <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.part_cotisation*100)-->60<!--/--> % du salaire de référence, au taux
   d'appel, et reverse <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.participation_reversee*100)-->0,8<!--/--> % de ce
@@ -985,7 +986,9 @@ n° 2011-2103). C'est le départ le plus précoce du système : un engagé à
 dix-huit ans liquide à trente-cinq. Qui n'atteint pas cette durée mais a quinze
 ans de services attend l'âge de jouissance différée de l'article L. 25
 (`legislation/age_jouissance_militaire.csv`) ; en deçà de quinze ans, il n'y a
-pas de pension militaire et c'est l'âge légal qui vaut.
+pas de pension militaire et c'est l'âge légal qui vaut : ces années vont au
+régime général et à l'Ircantec, ou font une seule pension avec un emploi civil
+public (L. 5, 2°, et L. 6).
 
 Deux règles suivent le militaire. Il n'a **pas de surcote** — le III de
 l'article L. 14 ne la donne qu'au « fonctionnaire civil ». Et sa **décote** est

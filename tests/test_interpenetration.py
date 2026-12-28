@@ -111,6 +111,22 @@ def test_le_militaire_garde_sa_pension_militaire(simulateur):
     assert "caisses liquidées ensemble" not in pensions["cnracl"].detail
 
 
+@pytest.mark.parametrize("civil, regime", [
+    ("fonctionnaire_territorial_hospitalier", "cnracl"), ("ouvrier_etat", "fspoeie")])
+def test_le_militaire_sans_pension_a_ses_services_dans_la_pension_civile(simulateur, civil, regime):
+    """Dix ans sous l'uniforme n'ouvrent pas de pension à qui s'est engagé avant 2014 (L. 6, 1° :
+    quinze ans). « Les services militaires » comptent alors dans celle de l'emploi civil qui les
+    suit (L. 5, 2° ; décret n° 2003-1306, article 8 ; n° 2004-1056, article 4), et le
+    rétablissement au régime général est annulé. Né en janvier 1960, engagé à vingt-trois ans,
+    civil à trente-trois et parti à soixante-deux : trente-neuf ans font 156 trimestres sur 167, et
+    les onze qui manquent ôtent 13,75 % à 75 %. Le modèle servait trois pensions : régime
+    général, Ircantec, et la civile sur 116 trimestres."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 23), (civil, 33)], 1960, 62))
+    assert set(pensions) <= {regime, "rafp"}
+    assert "taux 64.688% × 156/167" in pensions[regime].detail
+
+
 def test_un_fonctionnaire_civil_de_l_etat_est_reuni_meme_ancien_militaire(simulateur):
     """Des services civils à l'État suffisent : la pension de l'État, que le
     catalogue ne scinde pas entre services civils et militaires, rejoint la

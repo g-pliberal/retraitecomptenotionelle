@@ -34,7 +34,7 @@ import { finDeLaTranche, ligneArretee, moisDeLaDuree } from "../carriere.js";
 import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import { servicesActifsRequis } from "./compter.js";
-import { rangerLeServiceNational, regimesInterpenetres, statutsRoutesVers } from "./coordonner.js";
+import { droitAPension, rangerLeServiceNational, statutsRoutesVers } from "./coordonner.js";
 import { moisDesServicesClasses } from "./ieg.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 
@@ -682,9 +682,8 @@ function servicesDeLEmploi(moteur, carriere, { services, nom }) {
 /**
  * Les régimes dont la limite d'âge de cet emploi ouvre la pension. La pension
  * militaire et la pension civile sont deux pensions (L. 77 du code des
- * pensions) : la limite d'âge de l'une n'ouvre pas l'autre. Celle de l'État est
- * militaire tant qu'aucune année n'y vient d'un emploi civil
- * (`regimesInterpenetres`).
+ * pensions) : la limite d'âge de l'une n'ouvre pas l'autre. La `cle` du droit
+ * (`droitAPension`) dit laquelle est celle de l'État.
  */
 function regimesDeLEmploi(moteur, carriere, emploi) {
   const codeDesPensions = FICHES_DU_CODE_DES_PENSIONS.has(emploi.nom);
@@ -699,8 +698,9 @@ function regimesDeLEmploi(moteur, carriere, emploi) {
       }
     }
   }
-  if (!militaire(emploi.classe)
-      && !regimesInterpenetres(moteur, carriere).has("fonction_publique_etat")) {
+  const pension = droitAPension(
+    moteur, "fonction_publique_etat", carriere, carriere.anneeLiquidation);
+  if (militaire(emploi.classe) !== (pension?.cle === "militaires")) {
     regimes.delete("fonction_publique_etat");
   }
   return regimes;

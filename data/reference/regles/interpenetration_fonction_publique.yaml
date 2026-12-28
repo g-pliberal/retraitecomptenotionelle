@@ -1,17 +1,196 @@
 schema_version: 1
 id: interpenetration_fonction_publique
 intitule: >-
-  Les régimes de l'État, de la CNRACL et des ouvriers de l'État sont interpénétrés
-  : chacun compte, pour la constitution du droit comme pour la liquidation, les
-  services accomplis dans les deux autres, hors les services militaires déjà rémunérés
-  par une pension. Le régime de la dernière affiliation sert une pension unique,
-  sur le traitement détenu six mois à la fin de la carrière publique et sur tous
-  ses services. Le rétablissement au régime général de qui était parti sans droit
-  est annulé quand il revient dans un régime interpénétré. Le militaire titulaire
-  d'une pension militaire la garde, sauf renonciation (L. 77).
+  Les régimes de l'État, de la CNRACL et des ouvriers de l'État sont interpénétrés : chacun
+  compte, pour la constitution du droit comme pour la liquidation, les services accomplis
+  dans les deux autres ; ceux que rémunère déjà une pension militaire, pour la seule
+  constitution. Le régime de la dernière affiliation sert une pension unique, sur le
+  traitement détenu six mois à la fin de la carrière publique et sur tous ses services. Le
+  rétablissement au régime général de qui était parti sans droit est annulé quand il revient
+  dans un régime interpénétré. Le militaire titulaire d'une pension militaire la garde, sauf
+  renonciation (L. 77) ; les services de celui à qui l'armée seule n'en doit pas font une
+  seule pension avec ses emplois civils.
 regimes: [cnracl, fonction_publique_etat, fspoeie, pensions_civiles_1853]
 etat: transcrite
 etape: coordonner_les_affiliations
+versions:
+- id: quinze_ans_de_services
+  statut: lue
+  textes:
+  - id: LEGIARTI000006362667
+    article: code des pensions civiles et militaires de retraite, L. 4
+    en_vigueur: 1964-12-01
+    lu_le: 2026-12-28
+    citation: "« Aux fonctionnaires après quinze années accomplies de services civils et militaires effectifs »"
+  - id: LEGIARTI000006362668
+    article: code des pensions civiles et militaires de retraite, L. 5
+    en_vigueur: 1982-04-02
+    lu_le: 2026-12-28
+    citation: >-
+      « Les services pris en compte dans la constitution du droit à pension sont : [...] 2° Les
+      services militaires [...] ; 3° Les services accomplis dans les établissements industriels de
+      l'Etat [...] ; 4° Les services accomplis dans les cadres permanents des administrations des
+      départements, des communes »
+  - {id: LEGIARTI000006362669, article: "L. 5, mêmes 2° à 4°", en_vigueur: 1991-07-27, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006362670, article: "L. 5, 1° à 3°", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000006362671
+    article: code des pensions civiles et militaires de retraite, L. 6
+    en_vigueur: 1972-07-14
+    lu_le: 2026-12-28
+    citation: "« quinze ans de services civils et militaires effectifs »"
+  - id: LEGIARTI000006362691
+    article: code des pensions civiles et militaires de retraite, L. 11
+    en_vigueur: 1982-04-02
+    lu_le: 2026-12-28
+    citation: >-
+      « les services énumérés à l'article L. 5, exception faite des services militaires visés au 2°
+      s'ils ont été rémunérés soit par une pension, soit par une solde de réforme, sous réserve de la
+      renonciation prévue à l'article L. 77 [...] ; 2° Pour les militaires, les services énumérés aux
+      articles L. 5 et L. 8 »
+  - {id: LEGIARTI000006362692, article: "L. 11, mêmes mots", en_vigueur: 1990-07-11, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006362693, article: "L. 11, mêmes mots", en_vigueur: 1991-07-27, lu_le: 2026-12-28}
+  - id: LEGIARTI000006362835
+    article: code des pensions civiles et militaires de retraite, L. 77
+    en_vigueur: 1964-12-01
+    lu_le: 2026-12-28
+    citation: >-
+      « Les militaires retraités qui n'exercent pas la faculté de renonciation ci-dessus acquièrent
+      des droits à pension civile au titre de leur nouvel emploi. »
+  - id: LEGIARTI000006368184
+    article: décret n° 65-773, article 6 (CNRACL)
+    en_vigueur: 1985-11-19
+    lu_le: 2026-12-28
+    citation: "« Aux agents après quinze années accomplies de services civils et militaires effectifs »"
+  - id: LEGIARTI000006368193
+    article: décret n° 65-773, article 8
+    en_vigueur: 1985-11-19
+    lu_le: 2026-12-28
+    citation: >-
+      « 4° Les services militaires [...] ; 5° Les services visés à l'article L. 5 (1°, 3°, 5°, 6°, 7°
+      et dernier alinéa) du code des pensions civiles et militaires de retraite »
+  - id: LEGIARTI000006766741
+    article: décret n° 65-836, article 3 (FSPOEIE)
+    en_vigueur: 1965-10-02
+    lu_le: 2026-12-28
+    citation: "« Aux agents après quinze années accomplies de services civils et militaires effectifs »"
+  - id: LEGIARTI000006766742
+    article: décret n° 65-836, article 4
+    en_vigueur: 1982-07-28
+    lu_le: 2026-12-28
+    citation: >-
+      « 3° Les services militaires [...] ; 4° Les services accomplis dans les cadres permanents des
+      administrations de l'Etat, des départements, des communes »
+  - {id: LEGIARTI000006766743, article: "décret n° 65-836, article 4, mêmes mots", en_vigueur: 1984-07-25, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006766744, article: "décret n° 65-836, article 4, mêmes mots", en_vigueur: 1986-12-20, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006766745, article: "décret n° 65-836, article 4, mêmes mots", en_vigueur: 2002-01-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000006766747
+    article: décret n° 65-836, article 5
+    en_vigueur: 1984-07-25
+    lu_le: 2026-12-28
+    citation: >-
+      « exception faite de ceux visés au paragraphe 1er (3°) s'ils sont déjà rémunérés soit par une
+      pension, soit par une solde de réforme »
+  - {id: LEGIARTI000006766746, article: "décret n° 65-836, article 5, mêmes mots", en_vigueur: 1977-03-17, lu_le: 2026-12-28}
+  - id: LEGIARTI000006400865
+    article: décret n° 2003-1306, article 7 (CNRACL)
+    en_vigueur: 2004-01-01
+    lu_le: 2026-12-28
+    citation: "« Aux fonctionnaires après quinze années accomplies de services civils et militaires effectifs »"
+  - {id: LEGIARTI000006400866, article: "décret n° 2003-1306, article 8, 1°, qui renvoie à L. 5", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000006400874
+    article: décret n° 2003-1306, article 13
+    en_vigueur: 2004-01-01
+    lu_le: 2026-12-28
+    citation: >-
+      « à l'exception des services militaires mentionnés au 2° de l'article L. 5 [...] s'ils ont été
+      rémunérés soit par une pension, soit par une solde de réforme »
+  - id: LEGIARTI000006400936
+    article: décret n° 2003-1306, article 64
+    en_vigueur: 2004-01-01
+    lu_le: 2026-09-24
+  - {id: LEGIARTI000006781471, article: "décret n° 2004-1056, article 3 (FSPOEIE), quinze ans", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006781472, article: "décret n° 2004-1056, article 4, 2°, qui renvoie à L. 5", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006781479, article: "décret n° 2004-1056, article 10, mêmes mots que l'article 13 de 2003", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  bornes:
+    cessation_d_activite: [null, 2011-01-01]
+  contenu:
+    droit: >-
+      Les services des trois régimes, et les services militaires, comptent ensemble dans les quinze ans
+      qui ouvrent la pension ; ceux que rémunère déjà une pension militaire ne sont pas liquidés avec.
+    parametres: aucun
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 septembre 2026, chez la CNRACL, et le 28 décembre 2026, dans l'index LEGI : la règle, sans
+    carrière chiffrée
+- id: deux_ans_de_services
+  statut: lue
+  textes:
+  - id: LEGIARTI000023096809
+    article: code des pensions civiles et militaires de retraite, L. 4
+    en_vigueur: 2010-11-11
+    lu_le: 2026-12-28
+    citation: "« Aux fonctionnaires après une durée fixée par décret en Conseil d'Etat »"
+  - id: LEGIARTI000023388607
+    article: code des pensions civiles et militaires de retraite, R. 4-1
+    en_vigueur: 2011-01-01
+    lu_le: 2026-12-28
+    citation: "« La durée prévue au 1° de l'article L. 4 est fixée à deux années de services civils et militaires effectifs. »"
+  - {id: LEGIARTI000023096801, article: "L. 5, 1° à 3°", en_vigueur: 2010-11-11, lu_le: 2026-12-28}
+  - {id: LEGIARTI000029408396, article: "L. 5, 1° à 3°", en_vigueur: 2014-09-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000047453644
+    article: code des pensions civiles et militaires de retraite, L. 5
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-28
+    citation: "« 2° Les services militaires »"
+  - {id: LEGIARTI000006362693, article: "L. 11, mêmes mots", en_vigueur: 1991-07-27, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006400874, article: "décret n° 2003-1306, article 13, mêmes mots", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006781479, article: "décret n° 2004-1056, article 10, mêmes mots", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000006362672
+    article: code des pensions civiles et militaires de retraite, L. 6
+    en_vigueur: 2005-07-01
+    lu_le: 2026-12-28
+    citation: >-
+      « Aux officiers et aux militaires non officiers qui ont accompli quinze ans de services civils et
+      militaires effectifs » : jusqu'au 1er janvier 2014, et depuis à qui s'est engagé avant (loi
+      n° 2014-40, article 42, II)
+  - {id: LEGIARTI000028498970, article: "L. 6, la durée de R. 4-1", en_vigueur: 2014-01-22, lu_le: 2026-12-28}
+  - id: LEGIARTI000047453636
+    article: code des pensions civiles et militaires de retraite, L. 11
+    en_vigueur: 2023-09-01
+    lu_le: 2026-12-28
+    citation: >-
+      « exception faite des services militaires visés au 2° s'ils ont été rémunérés soit par une
+      pension, soit par une solde de réforme »
+  - id: LEGIARTI000023414028
+    article: décret n° 2003-1306, article 7
+    en_vigueur: 2011-01-01
+    lu_le: 2026-12-28
+    citation: "« Aux fonctionnaires après deux années accomplies de services civils et militaires effectifs »"
+  - {id: LEGIARTI000023414039, article: "décret n° 2003-1306, article 8, 1°", en_vigueur: 2011-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000029134991, article: "décret n° 2003-1306, article 8, 1°", en_vigueur: 2014-06-26, lu_le: 2026-12-28}
+  - {id: LEGIARTI000033038152, article: "décret n° 2003-1306, article 8, 1°", en_vigueur: 2016-08-14, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047633135, article: "décret n° 2003-1306, article 8, 1°", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047633115, article: "décret n° 2003-1306, article 13, mêmes mots qu'en 2004", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000023414025
+    article: décret n° 2004-1056, article 3
+    en_vigueur: 2011-01-01
+    lu_le: 2026-12-28
+    citation: "« Aux agents après deux années accomplies de services civils et militaires effectifs »"
+  - {id: LEGIARTI000051969283, article: "décret n° 2004-1056, article 3, mêmes mots", en_vigueur: 2025-10-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000023414029, article: "décret n° 2004-1056, article 4, 2°", en_vigueur: 2011-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000042596504, article: "décret n° 2004-1056, article 4, 2°", en_vigueur: 2020-12-03, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047633211, article: "décret n° 2004-1056, article 4, 2°", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047633200, article: "décret n° 2004-1056, article 10, mêmes mots qu'en 2004", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  bornes:
+    cessation_d_activite: [2011-01-01, null]
+  contenu:
+    droit: >-
+      La même règle, deux ans suffisant à qui est radié des cadres depuis le 1er janvier 2011, et au
+      militaire engagé depuis 2014 ; l'autre en doit toujours quinze.
+    parametres: aucun
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026, dans l'index LEGI : la règle, sans carrière chiffrée
 effet: >-
   Tout fonctionnaire passé d'un des trois régimes à un autre. Jusqu'au 24 septembre
   2026, le modèle liquidait chaque régime sur ses seules années et son propre traitement
@@ -25,24 +204,23 @@ sources:
   a_relire:
   - >-
     Aucun exemple chiffré publié n'a été trouvé. La dernière affiliation se lit au mois ;
-    quand deux régimes du groupe finissent le même, le modèle retient celui
-    que la chaîne des successions désigne. Il ne scinde pas la pension de l'État
-    entre services civils et militaires : un militaire devenu fonctionnaire civil
-    reçoit une pension unique, comme s'il avait renoncé à sa pension militaire.
-    Acquise « au titre dudit emploi » (L. 77, fiche `ouverture_pension_militaire`), elle
-    s'ouvre, se décote et se surcote comme celle d'un civil. Qui ne renonce pas a deux
-    pensions, la militaire dès sa radiation et la civile à l'âge de son emploi : les
-    servir demande de scinder le régime de l'État. Un emploi civil de l'État de
-    moins d'un an laisse sa pension militaire, sa date et son montant, à qui n'a servi
-    l'État avec lui que sous l'uniforme ; ses mois comptent à la CNRACL ou au FSPOEIE quand
-    l'assuré y passe, et sont sinon rétablis au régime général et à l'Ircantec (L. 65, dernier
-    alinéa) ; le militaire parti
-    sans pension y perd le droit que L. 4 ouvre au fonctionnaire après deux ans de
-    services, armée comprise. Qui a servi l'État comme civil avant l'armée touche sa
-    pension militaire à son départ déclaré, et non à sa sortie de l'armée.
-    Le rétablissement de qui n'a pas la durée minimale est fait depuis le 24 septembre
-    2026 (`retablissement_fonction_publique`), et c'est la même lecture des trois
-    régimes ensemble qui l'annule au retour dans l'un d'eux.
+    quand deux régimes du groupe finissent le même, le modèle retient celui que la chaîne
+    des successions désigne. Il ne scinde pas la pension de l'État entre services civils et
+    militaires : un militaire devenu fonctionnaire civil reçoit une pension unique, comme
+    s'il avait renoncé à sa pension militaire. Acquise « au titre dudit emploi » (L. 77,
+    fiche `ouverture_pension_militaire`), elle s'ouvre, se décote et se surcote comme celle
+    d'un civil. Qui ne renonce pas a deux pensions, la militaire dès sa radiation et la
+    civile à l'âge de son emploi : les servir demande de scinder le régime de l'État. Un
+    emploi civil de l'État de moins d'un an laisse sa pension militaire, sa date et son
+    montant, à qui n'a servi l'État avec lui que sous l'uniforme ; ses mois comptent à la
+    CNRACL ou au FSPOEIE quand l'assuré y passe, et sont sinon rétablis au régime général et
+    à l'Ircantec, quand le droit leur ouvrirait une pension civile, à part. La pension
+    militaire qui compte des services civils est servie au départ déclaré, et non à la
+    sortie de l'armée. L'agent de la CNRACL ou l'ouvrier de l'État devenu militaire, et que
+    l'armée seule pensionne, garde deux pensions, ou son rétablissement, quand L. 11, 2°, et
+    L. 77 n'en font qu'une. Le rétablissement de qui n'a pas la durée minimale est fait
+    depuis le 24 septembre 2026 (`retablissement_fonction_publique`), et c'est la même
+    lecture des trois régimes ensemble qui l'annule au retour dans l'un d'eux.
   lectures:
   - type: legifrance
     reference: >-
@@ -72,42 +250,36 @@ sources:
       https://www.juris-cnracl.retraites.fr/pension-normale/les-trimestres-liquidables/regles-de-coordination-avec-les-autres-regimes
 textes_a_rattacher:
 - reference: >-
-    L. 5 du code des pensions civiles et militaires, versions de 1964 (LEGIARTI000006362668,
-    4° : « services accomplis dans les cadres permanents des administrations des
-    départements, des communes ») à 2023 (LEGIARTI000047453644, 1° : fonctionnaires
-    de l'article 2 de la loi n° 83-634) ; L. 11 (LEGIARTI000047453636)
-- reference: >-
-    décret n° 65-773, article 8 (LEGIARTI000006368193, 5° : services de L. 5, 1°
-    et 3°) ; décret n° 2003-1306, articles 8 (LEGIARTI000047633135), 13 (LEGIARTI000047633115)
-    et 64 (LEGIARTI000006400936)
-- reference: >-
-    décret n° 65-836, article 5 (LEGIARTI000006766746) ; décret n° 2004-1056, articles
-    4 (LEGIARTI000047633211) et 10 (LEGIARTI000047633200)
-- reference: >-
     L. 24 du code des pensions (LEGIARTI000047452804) et article 25 du décret n°
     2003-1306 (LEGIARTI000050941689) : dix-sept ans de services actifs « accomplis
     indifféremment dans de tels emplois »
 code:
   moteur: >-
-    `regimes_interpenetres` dit les régimes du code des pensions qu'une carrière
-    réunit (`REGIMES_CODE_DES_PENSIONS`) : les trois, ou la CNRACL et le FSPOEIE seuls
-    quand l'assuré n'a servi l'État que sous l'uniforme, ou n'y a eu avec cela qu'un
-    emploi civil de moins d'un an, et garde sa pension militaire (L. 77). Les mois de cet
-    emploi, tenu depuis l'armée (`emploiCivilDuMilitaire`), prennent le statut de celui de la
-    CNRACL ou d'ouvrier de l'État qui les suit (`avecLEmploiCivilDuMilitaire`), sédentaire ou
-    actif comme ils l'étaient (`EMPLOIS_SEDENTAIRE_ET_ACTIF`), ou sont rétablis. `groupes_de_succession` les range sous une même tête
-    (`REGIMES_INTERPENETRES_TETE`), et le régime de la dernière période les liquide
-    ensemble (`liquider_chaque_regime`) : un traitement, celui de la fin de la carrière
-    publique, et une proratisation sur tous leurs services. `droit_a_pension` compte
-    sur les trois ensemble, pensions civiles d'avant 1948 comprises, la durée qui
-    ouvre la pension : le retour dans l'un d'eux annule ainsi le rétablissement. La
-    pension de l'État n'est pas scindée entre services civils et militaires.
+    `regimes_interpenetres` dit les régimes du code des pensions qu'une carrière réunit
+    (`REGIMES_CODE_DES_PENSIONS`) : les trois, ou la CNRACL et le FSPOEIE seuls quand
+    l'assuré n'a servi l'État que sous l'uniforme, ou n'y a eu avec cela qu'un emploi civil
+    de moins d'un an, et garde la pension que l'armée lui doit à sa sortie
+    (`pensionneParLArmee`, L. 77). `servicesMilitairesAPart` compte ces années dans la durée
+    qui ouvre la pension civile. Les mois de cet emploi, tenu depuis l'armée
+    (`emploiCivilDuMilitaire`), prennent le statut de celui de la CNRACL ou d'ouvrier de
+    l'État qui les suit (`avecLEmploiCivilDuMilitaire`), sédentaire ou actif comme ils
+    l'étaient (`EMPLOIS_SEDENTAIRE_ET_ACTIF`), ou sont rétablis. `groupes_de_succession` les
+    range sous une même tête (`REGIMES_INTERPENETRES_TETE`), et le régime de la dernière
+    période les liquide ensemble (`liquider_chaque_regime`) : un traitement, celui de la fin
+    de la carrière publique, et une proratisation sur tous leurs services. `droit_a_pension`
+    compte sur les trois ensemble, pensions civiles d'avant 1948 comprises, la durée qui
+    ouvre la pension : le retour dans l'un d'eux annule ainsi le rétablissement. À qui finit
+    sous l'uniforme, c'est la durée du militaire (L. 6) ; sans elle, il garde la pension que
+    sa radiation civile d'avant lui a ouverte, et l'armée seule est rétablie
+    (`armeeSansPension`). La pension de l'État n'est pas scindée entre services civils et
+    militaires.
   javascript: >-
-    moteur/js/droit/coordonner.js : regimesInterpenetres, emploiCivilDuMilitaire,
+    moteur/js/droit/coordonner.js : regimesInterpenetres, pensionneParLArmee,
+    servicesMilitairesAPart, armeeSansPension, emploiCivilDuMilitaire,
     avecLEmploiCivilDuMilitaire, EMPLOIS_SEDENTAIRE_ET_ACTIF, groupesDeSuccession,
     droitAPension, REGIMES_CODE_DES_PENSIONS, REGIMES_INTERPENETRES_TETE ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime ;
-    moteur/js/droit/ouvrir.js : pensionneAuTitreCivil, droitMilitaire
+    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/ouvrir.js :
+    droitMilitaire ; moteur/js/droit/limite_age.js : regimesDeLEmploi
   parametres: >-
     aucun : les trois régimes sont nommés dans le code (`REGIMES_CODE_DES_PENSIONS`),
     et le traitement comme la durée sont ceux de leurs fiches
@@ -145,3 +317,11 @@ historique:
   1962, militaire depuis 1985, à l'État de septembre 2000 à mai 2001, puis dans une commune et
   parti en janvier 2024, l'assuré a 93 trimestres à la CNRACL et 15 171,16 € par an, au lieu
   de 90 et 14 681,77 € : aucune pension ne prenait ces neuf mois.
+- >-
+  2026-12-28 — les années d'armée sans pension militaire comptent dans la pension civile (action
+  193) : né en janvier 1962, dix ans militaire depuis 1985, puis dans une commune et parti en
+  juillet 2024, l'assuré a 158 trimestres à la CNRACL et 27 011,25 € par an ; le modèle rétablissait
+  ces dix ans au régime général et à l'Ircantec, 24 104,25 € en trois pensions. L'ancien militaire
+  pensionné a la pension civile d'un emploi trop court pour l'ouvrir à lui seul. Et qui finit sous
+  l'uniforme a la pension du militaire, sur tous ses services : sa durée, son âge, sans surcote ;
+  sans cette durée, celle que son emploi civil lui avait ouverte.

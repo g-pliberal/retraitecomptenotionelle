@@ -30,6 +30,7 @@ import {
 import * as compter from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { borneCarriere, REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
+import { OUTRE_MER } from "./cumul.js";
 import * as etranger from "./etranger.js";
 import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
@@ -956,23 +957,19 @@ function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension,
 }
 
 /**
- * Ce régime pensionne-t-il l'ancien militaire au titre d'un emploi civil, repris
- * après l'armée ? La « pension unique rémunérant la totalité de la carrière »
- * est acquise « au titre dudit emploi » (L. 77 du code des pensions) : elle
- * s'ouvre, se décote et se surcote comme celle d'un civil. Qui garde sa pension
- * militaire en a deux, que le modèle ne scinde pas (fiche
- * `interpenetration_fonction_publique`) ; il la laisse à qui n'a tenu l'emploi
- * civil que moins d'un an (`coordonner.regimesInterpenetres`).
+ * L'âge du premier départ que l'assuré peut prendre sous l'uniforme une fois ses services dans
+ * ces `statuts` portés à tant d'`annees` (`Carriere.ageDeService`) ; `null` s'ils ne le sont pas.
  */
-function pensionneAuTitreCivil(moteur, periode, carriere) {
-  const militaires = Object.keys(moteur.affiliations.categoriesMilitaires);
-  const civils = moteur.affiliations.codes.filter((code) => !militaires.includes(code)
-    && coordonner.regimesRoutes(moteur, [code]).has(periode.regime));
-  const borne = borneCarriere(carriere);
-  const civiles = carriere.bornesDeService(civils, borne);
-  return civiles !== null
-    && coordonner.regimesInterpenetres(moteur, carriere).has("fonction_publique_etat")
-    && civiles[1] > (carriere.bornesDeService(militaires, borne)?.[1] ?? -Infinity);
+function ageSousLUniforme(moteur, carriere, statuts, annees) {
+  const atteinte = carriere.dateDeService(statuts, annees);
+  const sousLUniforme = atteinte === null ? undefined : carriere.tranchesDeService((statut) => (
+    Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut)))
+    .find((tranche) => finDeLaTranche(tranche).rang > atteinte.rang);
+  if (sousLUniforme === undefined) {
+    return null;
+  }
+  const debut = new DateMois(sousLUniforme.annee, sousLUniforme.debut);
+  return carriere.ageAu((debut.rang > atteinte.rang ? debut : atteinte).plusMois(1));
 }
 
 /**
@@ -985,6 +982,12 @@ function pensionneAuTitreCivil(moteur, periode, carriere) {
  * de services attend l'âge de jouissance différée de l'article L. 25 ; qui a
  * moins de quinze ans et n'est pas radié à sa limite n'a pas de pension
  * militaire.
+ *
+ * Rien non plus à qui l'État ou la CNRACL pensionne au titre d'un emploi civil : la « pension
+ * unique rémunérant la totalité de la carrière » est acquise « au titre dudit emploi » (L. 77),
+ * et s'ouvre, se décote et se surcote comme celle d'un civil. À qui finit sous l'uniforme, elle
+ * est militaire, et réunit ses « services effectifs », civils et militaires
+ * (`coordonner.droitAPension`, dont la `cle` dit laquelle c'est).
  */
 export function droitMilitaire(moteur, periode, carriere) {
   if (!periode.avantages_non_contributifs.includes("categorie_active")) {
@@ -997,15 +1000,21 @@ export function droitMilitaire(moteur, periode, carriere) {
   }
   const statuts = Object.keys(categories)
     .filter((code) => categories[code] === categorie);
-  if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)
-      || pensionneAuTitreCivil(moteur, periode, carriere)) {
+  if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)) {
+    return null;
+  }
+  const droit = coordonner.droitAPension(
+    moteur, periode.regime, carriere, carriere.anneeLiquidation);
+  if (droit?.cle !== "militaires") {
     return null;
   }
   const base = moteur.dureesServicesMilitaires.dureeDeBase(categorie);
   if (base === null) {
     return null;
   }
-  const dateBase = carriere.dateDeService(statuts, base);
+  const comptes = droit.regimes.has("cnracl")
+    ? coordonner.statutsRoutesVers(moteur, [...droit.regimes]) : statuts;
+  const dateBase = carriere.dateDeService(comptes, base);
   const anneeBase = dateBase === null
     ? 9999.0
     : dateBase.annee + (dateBase.mois - 1) / 12;
@@ -1015,14 +1024,14 @@ export function droitMilitaire(moteur, periode, carriere) {
   }
   const [anneesRequises] = requises;
   let fiabilite = requises[1];
-  const servies = carriere.dureeDeService(statuts, borneCarriere(carriere));
-  const ageRequis = carriere.ageDeService(statuts, anneesRequises);
+  const servies = carriere.dureeDeService(comptes, borneCarriere(carriere));
+  const ageRequis = ageSousLUniforme(moteur, carriere, comptes, anneesRequises);
   let ageOuverture;
   let differee;
   // La radiation des cadres, le mois qui suit le dernier mois servi : la
   // décote se choisit à l'âge où le militaire est « mis à la retraite » (L. 14,
   // II), non à celui où sa pension différée entre en jouissance.
-  const dernier = carriere.dateDeService(statuts, servies);
+  const dernier = carriere.dateDeService(comptes, servies);
   const radiation = dernier === null ? null : dernier.plusMois(1);
   const parLimite = servies + 1e-9 >= anneesRequises && ageRequis !== null
     ? null : radieParLimiteDAge(moteur, carriere);
@@ -1055,7 +1064,8 @@ export function droitMilitaire(moteur, periode, carriere) {
     categorie,
     radiation,
     ageOuverture,
-    trimestresServis: servies * 4,
+    // « La durée de services militaires effectifs » (L. 14, II).
+    trimestresServis: carriere.dureeDeService(statuts, borneCarriere(carriere)) * 4,
     trimestresCible: Math.round(anneesRequises * 4) + TRIMESTRES_DECOTE_MILITAIRE,
     jouissanceDifferee: differee,
     fiabilite,
@@ -2631,23 +2641,38 @@ export function ageAnnulationDroit(moteur, carriereSaisie, regimes = null) {
   return Math.min(...retenues.map(([, periode]) => ageTauxPlein(moteur, periode, carriere)));
 }
 
+/** Le chômage que l'Unédic ou l'État indemnise cette année-là. */
+const indemnisee = (moteur) => (ligne) => !ligne.cotise
+  && chomageComplementaires(moteur.macro.paquet).nature(ligne.type_periode, ligne.annee) !== null;
+
 /**
- * L'âge où le chômage cesse d'être indemnisé : l'âge du 1° de L. 351-8 du
- * code de la sécurité sociale, que l'article L. 5421-4 du code du travail
- * nomme (de 2011 à 2023, il écrit l'âge de L. 161-17-2 augmenté de cinq
- * ans : le même âge, celui du régime général). Le règlement de la Banque de France, dont l'âge du taux plein est
- * le sien (`ageAnnulationBanqueDeFrance`), n'y change rien : l'agent garde
- * l'âge du régime général. Les autres régimes lisent encore leur propre âge
- * du taux plein (`ageTauxPlein`).
+ * Les périodes dont le revenu de remplacement lit les âges et la durée : celle du régime général,
+ * que vise le code du travail (L. 161-17-2, L. 351-1 et L. 351-8 du code de la sécurité sociale),
+ * pour qui a un autre régime aussi ; outre-mer, celles du régime du dernier emploi perdu, comme à
+ * Mayotte (L. 5524-2). Avant 1945, le régime général n'en a pas : celles du départ.
  */
-function ageDuChomage(moteur, periode, carriere) {
-  if (periode.bareme_decote === BAREME_BANQUE_DE_FRANCE) {
-    const commun = ageDuTauxPleinDeLaPension(moteur, carriere);
-    if (commun !== null) {
-      return commun[0];
-    }
+function periodesDeLIndemnisation(moteur, carriere, duDepart) {
+  const perdu = carriere.lignes.filter(indemnisee(moteur)).at(-1);
+  const siens = coordonner.regimesRoutes(moteur, perdu === undefined ? [] : [perdu.affiliation]);
+  const outreMer = duDepart.retenues.filter(([code]) => OUTRE_MER.has(code) && siens.has(code));
+  if (outreMer.length > 0) {
+    return { retenues: outreMer, opposent: outreMer };
   }
-  return ageTauxPlein(moteur, periode, carriere);
+  const periode = periodeDeLiquidation(
+    moteur.catalogue.obtenir("regime_general"), carriere.dateLiquidation);
+  const general = [["regime_general", periode]];
+  return periode === null ? duDepart : { retenues: general, opposent: general };
+}
+
+/**
+ * L'âge où le revenu de remplacement cesse sans condition de durée : au régime général, celui du 1°
+ * de L. 351-8, « l'âge prévu à l'article L. 161-17-2 augmenté de cinq ans » de 2011 à 2023, sans les
+ * soixante-cinq ans que des parents gardent pour leur pension (`ageTauxPlein`).
+ */
+function ageDuTauxPleinDuChomage(moteur, periode, carriere) {
+  const commun = periode.regime === "regime_general"
+    ? ageDuTauxPleinDeLaPension(moteur, carriere) : null;
+  return commun === null ? ageTauxPlein(moteur, periode, carriere) : commun[0];
 }
 
 /**
@@ -2661,19 +2686,20 @@ function ageDuChomage(moteur, periode, carriere) {
 export function finIndemnisation(moteur, carriereSaisie) {
   const chomage = chomageComplementaires(moteur.macro.paquet);
   const carriere = coordonner.retablir(moteur, carriereSaisie);
-  const { retenues, opposent } = periodesDuDepart(moteur, carriere);
-  if (retenues.length === 0) {
+  const duDepart = periodesDuDepart(moteur, carriere);
+  if (duDepart.retenues.length === 0) {
     return null;
   }
+  const { retenues, opposent } = periodesDeLIndemnisation(moteur, carriere, duDepart);
   const annulation = carriere.dateDeLAge(Math.min(
-    ...retenues.map(([, periode]) => ageDuChomage(moteur, periode, carriere)),
+    ...retenues.map(([, periode]) => ageDuTauxPleinDuChomage(moteur, periode, carriere)),
   ));
   if (chomage.finIndemnisationDureeDepuis === null) {
     return annulation;
   }
   const depuis = new DateMois(...chomage.finIndemnisationDureeDepuis);
   const ouverture = carriere.dateDeLAge(Math.min(
-    ...retenues.map(([, periode]) => ageOuverture(moteur, periode, carriere)),
+    ...retenues.map(([, periode]) => ageOuvertureDeDroitCommun(moteur, periode, carriere)),
   ));
   const requis = plusLongueDuree(moteur, carriere, opposent);
   let atteinte = new DateMois(1, 1);
@@ -2687,7 +2713,7 @@ export function finIndemnisation(moteur, carriereSaisie) {
       acquis += trimestres;
     }
     const majoration = compter.majorationPourEnfants(moteur,
-      carriere, new Map(opposent.map(([code]) => [code, acquis])), anneeLiquidation,
+      carriere, new Map(duDepart.opposent.map(([code]) => [code, acquis])), anneeLiquidation,
     );
     const manque = requis - (majoration !== null ? majoration.trimestres : 0);
     atteinte = null;
@@ -2720,10 +2746,8 @@ export function finIndemnisation(moteur, carriereSaisie) {
  * ne change. Voir `indemnisation_bornee` (ouvrir.py).
  */
 export function indemnisationBornee(moteur, carriere) {
-  const chomage = chomageComplementaires(moteur.macro.paquet);
-  const indemnisee = (ligne) => !ligne.cotise
-    && chomage.nature(ligne.type_periode, ligne.annee) !== null;
-  if (carriere.age_liquidation === null || !carriere.lignes.some(indemnisee)) {
+  const allouee = indemnisee(moteur);
+  if (carriere.age_liquidation === null || !carriere.lignes.some(allouee)) {
     return carriere;
   }
   const coupure = finIndemnisation(moteur, carriere);
@@ -2731,9 +2755,9 @@ export function indemnisationBornee(moteur, carriere) {
     return carriere;
   }
   const declarees = carriere.anneesDeclarees;
-  const bornee = (ligne) => indemnisee(ligne) && !declarees.has(ligne.annee)
+  const bornee = (ligne) => allouee(ligne) && !declarees.has(ligne.annee)
     && new DateMois(ligne.annee, 1).rang >= coupure.rang;
-  const coupee = (ligne) => indemnisee(ligne) && !declarees.has(ligne.annee)
+  const coupee = (ligne) => allouee(ligne) && !declarees.has(ligne.annee)
     && ligne.annee === coupure.annee && coupure.mois > 1
     && Math.round(ligne.fraction_annee * MOIS_PAR_AN) === MOIS_PAR_AN;
   if (!carriere.lignes.some((ligne) => bornee(ligne) || coupee(ligne))) {

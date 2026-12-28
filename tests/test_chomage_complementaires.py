@@ -14,6 +14,7 @@ import pytest
 
 from retraite_notionnelle.config import RACINE_DONNEES, PartCotisation
 from retraite_notionnelle.donnees.chargement import charger_chomage_complementaires
+from retraite_notionnelle.types_du_pont.carriere import Metier
 
 import facade
 from facade import Carriere, ConstructeurCompte, Simulateur, ouvrir
@@ -361,6 +362,64 @@ def test_la_coupure_d_avant_1984(simulateur):
     assert ancien.age_au(fin_indemnisation(moteur, ancien)) == 65
     # Soixante ans en 1981 et la durée : la coupure attend le 1er avril 1983.
     assert fin_indemnisation(moteur, carriere(1921, range(1980, 1987), 65)) == DateMois(1983, 4)
+
+
+@pytest.mark.parametrize("naissance, metiers, depart, chomage, options, age", [
+    pytest.param((1941, 8), [("personnel_navigant", 1975, 4)], (1998, 7), [1997], {}, 65,
+                 id="navigant"),
+    pytest.param((1958, 1), [("agent_sncf", 1978, 1), ("salarie_prive_non_cadre", 1995, 1)],
+                 (2022, 1), range(2014, 2021), {}, 62, id="ancien_cheminot"),
+    pytest.param((1962, 1), [("salarie_prive_non_cadre", 1980, 1)], (2026, 1), range(2022, 2026),
+                 {"invalidite": {"inaptitude": True}}, 62.5, id="inapte"),
+    # Le parent garde le taux plein à soixante-cinq ans (loi n° 2010-1330, article 20, IV) ;
+    # l'allocation, l'âge « de l'article L. 161-17-2 augmenté de cinq ans », soixante-sept.
+    pytest.param((1955, 1), [("agent_banque_de_france", 1985, 1)], (2022, 1), range(2016, 2022),
+                 {"sexe": "F", "nombre_enfants": 3,
+                  "naissances_enfants": ["1988-03", "1990-03", "1992-03"],
+                  "interruptions": {a: "sans_activite" for a in range(1988, 1995)}}, 67,
+                 id="mere_de_trois_enfants"),
+    # Vingt et un ans en Polynésie et douze à son compte font cent trente-deux trimestres ; les
+    # trente-quatre qui manquent à cent soixante-six viennent au 1er juillet 2020. L'âge et la durée
+    # sont ceux du régime général, non ceux de la caisse polynésienne.
+    pytest.param((1955, 1), [("salarie_polynesie", 1979, 1), ("profession_liberale", 2000, 1)],
+                 (2022, 1), range(2012, 2022), {}, 65.5, id="liberal_passe_par_la_polynesie"),
+    # Mayotte a son texte (L. 327-4 de son code du travail ; L. 5524-2 depuis 2018) : soixante ans
+    # avant 1956 et cent vingt trimestres (ordonnance n° 2002-411, article 6), une année en métropole
+    # n'y change rien.
+    pytest.param((1955, 1), [("salarie_prive_non_cadre", 1979, 1), ("salarie_mayotte", 1980, 1)],
+                 (2022, 1), range(2010, 2022), {}, 60, id="mahorais"),
+])
+def test_l_age_ou_elle_cesse_est_celui_du_regime_general(
+        simulateur, naissance, metiers, depart, chomage, options, age):
+    """« L'âge prévu à l'article L. 161-17-2 » avec la durée, celui du 1° de L. 351-8 sans elle
+    (L. 5421-4 du code du travail ; soixante et soixante-cinq ans à l'ancien L. 351-19) : ceux du
+    régime général, à qui en a un autre aussi. Le modèle coupait à cinquante ans les allocations du
+    navigant, à l'âge de la SNCF celles de l'ancien cheminot, et à soixante-deux ans celles de
+    l'inapte, qui peut partir dès cet âge (L. 351-1-5) sans que rien l'y oblige."""
+    annee, mois = naissance
+    options = {"sexe": "H", **options}
+
+    def age_en(annee_, mois_):
+        return annee_ - annee + (mois_ - mois) / 12
+
+    interruptions = {**options.pop("interruptions", {}), **{a: "chomage_indemnise" for a in chomage}}
+    chomeur = Carriere.depuis_parcours(
+        annee_naissance=annee, mois_naissance=mois, jour_naissance=1,
+        age_liquidation=age_en(*depart), macro=simulateur.macro,
+        metiers=[Metier(statut, age_en(*debut)) for statut, *debut in metiers],
+        interruptions=interruptions, **options)
+    moteur = simulateur.scenario_actuel
+    assert chomeur.age_au(ouvrir.fin_indemnisation(moteur, chomeur)) == age
+
+
+def test_un_depart_d_avant_1945_n_a_pas_le_regime_general(simulateur):
+    """Le régime général n'a ni âge ni durée avant 1945 : le militaire né en 1900 parti en décembre
+    1944 garde ses deux années de chômage, que rien ne coupe avant soixante-cinq ans."""
+    parti = Carriere.depuis_parcours(
+        annee_naissance=1900, mois_naissance=1, jour_naissance=1, sexe="H",
+        age_liquidation=44 + 11 / 12, macro=simulateur.macro, metiers=[Metier("militaire", 20)],
+        interruptions={1942: "chomage_indemnise", 1943: "chomage_indemnise"})
+    assert ouvrir.indemnisation_bornee(simulateur.scenario_actuel, parti) is parti
 
 
 def test_l_arrco_suit_la_date_de_la_rupture(simulateur):

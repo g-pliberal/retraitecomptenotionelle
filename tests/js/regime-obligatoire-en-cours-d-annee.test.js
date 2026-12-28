@@ -82,3 +82,19 @@ test("qui cesse avant juillet ne doit rien ; après, ses mois depuis juillet", (
   assert.equal(depuisJuillet(5, true, false), 0); // jusqu'en mai
   assert.equal(depuisJuillet(9, true, false), 3); // jusqu'en septembre
 });
+
+test("entre deux emplois salariés, les mois comptent à leur date", () => {
+  const asv = { obligatoire_depuis: "1972-07-01" };
+  // Médecin de mars à août 1972 : juillet et août sont dus, deux mois sur six.
+  const ligne = (annee, affiliation, mois_des_statuts, fraction_annee = 1) => new AnneeCarriere({
+    annee, affiliation, trimestres_valides: 4, revenu: 60_000, fraction_annee, mois_des_statuts });
+  const carriere = new Carriere({ sexe: "H", annee_naissance: 1940, jour_naissance: 1,
+    age_liquidation: 65, lignes: [ligne(1971, "salarie_prive_non_cadre", []),
+      ligne(1972, "salarie_prive_non_cadre",
+        [["salarie_prive_non_cadre", 1, 2], ["salarie_prive_non_cadre", 9, 4]], 0.5),
+      ligne(1972, "medecin_liberal", [["medecin_liberal", 3, 6]], 0.5),
+      ligne(1973, "salarie_prive_non_cadre", [])] });
+  const medecin = carriere.lignes.find(({ affiliation }) => affiliation === "medecin_liberal");
+  assert.ok(Math.abs(partObligatoire(asv, 1972, carriere, medecin) - 2 / 6) < 1e-9,
+    `${partObligatoire(asv, 1972, carriere, medecin)}`);
+});

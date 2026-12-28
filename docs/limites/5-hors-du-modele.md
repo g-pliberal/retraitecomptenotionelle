@@ -251,7 +251,8 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   rien avant le 1er avril 1974, le salarié calédonien jamais rien, la CAFAT et
   non l'Unédic indemnisant son chômage ; et l'indemnisation cesse à l'âge d'annulation
   de la décote, et depuis le 1er avril 1983 à l'âge légal pour qui a la durée
-  requise (L. 5421-4 du code du travail) : les années de chômage d'après ne
+  requise, ceux du régime général, à Mayotte ceux de sa caisse (L. 5421-4 et
+  L. 5524-2 du code du travail) : les années de chômage d'après ne
   valent plus rien, et celle de la coupure s'arrête au mois qui la précède
   quand elle couvre l'année entière. Les lignes ne disent ni la date de la
   rupture, que l'Arrco regarde pour la solidarité, ni celle de la convention

@@ -200,7 +200,8 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
  * garde ses mois. Et sauf LA PREMIÈRE ET LA DERNIÈRE ANNÉE AU TRIMESTRE CIVIL
  * (`prorata_au_trimestre_civil`, la CARPV) : `partAuTrimestreCivil`. Et sauf
  * L'ANNÉE OÙ LE RÉGIME DEVIENT OBLIGATOIRE (`obligatoire_depuis`, l'ASV des
- * médecins en 1972) : `partDepuis`. Les points (`acquerirLesDroits`) et le compte
+ * médecins en 1972) : ses mois depuis ce jour, à leur date quand un métier y succède à un
+ * autre, sinon `partDepuis`. Les points (`acquerirLesDroits`) et le compte
  * (`ConstructeurCompte`) la lisent tous deux.
  *
  * @returns {number}
@@ -212,6 +213,10 @@ export function partDeLExercice(periode, carriere, ligne, part) {
   if (!ligne.cotise || part <= 0.0
       || (obligation === null && ((!depuis && !auTrimestre) || part >= 1.0))) {
     return part;
+  }
+  const avantLObligation = obligation === null ? null : partAvantLeMois(ligne, obligation);
+  if (avantLObligation !== null) {
+    return part * (1 - avantLObligation);
   }
   const exerce = (annee) => carriere.lignesDe(annee).some(
     (autre) => autre.affiliation === ligne.affiliation && autre.cotise
