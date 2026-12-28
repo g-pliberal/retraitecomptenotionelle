@@ -1180,10 +1180,13 @@ def test_le_chemin_de_la_pension_dit_ce_que_le_minimum_contributif_cede():
      "Retraite complémentaire obligatoire des non-salariés agricoles",
      "complément différentiel, refait depuis sur l'ensemble de vos pensions",
      "la révision du complément différentiel"),
+    # Depuis le 1er décembre 2026, elle cède moins : son plafond suit le SMIC (code rural,
+    # D. 732-113, II). Celui du complément suit les prix (D. 732-166-5-2), et le complément,
+    # qui se calcule après elle, cède à son tour.
     ("pension majorée de référence", "1960-01-15", "38", "0,18", "64", "1995-03,1998-07,2015-04",
      "Régime des non-salariés agricoles",
      "pension majorée de référence, refaite depuis sur l'ensemble de vos pensions",
-     "la pension majorée de référence refaite depuis"),
+     "la pension majorée de référence refaite depuis ni la révision du complément différentiel"),
 ])
 def test_le_chemin_de_la_pension_dit_ce_que_la_garantie_agricole_cede(
         nom, naissance, debut, salaire, depart, naissances, regime, refait, hors):
@@ -1191,7 +1194,7 @@ def test_le_chemin_de_la_pension_dit_ce_que_la_garantie_agricole_cede(
     neuf ans de son troisième enfant, et ce que le régime agricole lui garantit se refait
     (code rural, D. 732-114 pour la pension majorée de référence, D. 732-166-5-2 pour le
     complément différentiel). La ligne nomme ce qui cède, et non le minimum contributif, de
-    sorte qu'elle tombe juste ; la phrase sur les prix n'y compte aucun des deux."""
+    sorte qu'elle tombe juste ; la phrase sur les prix n'y compte rien de ce qui a cédé."""
     texte, cellules = _chemin_de_la_pension(
         {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": naissance,
          "statut": "agent_ieg", "debut": "20", "salaire": "0,4", "liquidation": depart,
@@ -1210,8 +1213,10 @@ def test_le_chemin_de_la_pension_dit_ce_que_la_garantie_agricole_cede(
     menee = re.search(rf"sans la majoration commencée depuis ni {re.escape(hors)}, "
                       r"est de ([\d\s]+,\d+)\s€", texte)
     assert menee is not None, texte
+    cedes = sum(float(m.replace(",", ".")) for c in cellules
+                for m in re.findall(r"\(moins ([\d,]+)\s€ de ", c[-1]))
     assert float(re.sub(r"\s", "", menee.group(1)).replace(",", ".")) == pytest.approx(
-        _nombres(total[3])[0] - _nombres(commencee[3])[0] + cede, abs=0.02), nom
+        _nombres(total[3])[0] - _nombres(commencee[3])[0] + cedes, abs=0.03), nom
 
 
 @pytest.mark.parametrize("troisieme, points", [
