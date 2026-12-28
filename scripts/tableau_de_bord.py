@@ -50,9 +50,8 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-import yaml
-
 from retraite_notionnelle.somme import somme_ordonnee
+from retraite_notionnelle.donnees.chargement import charger_yaml
 from retraite_notionnelle.donnees.regimes import INTERRUPTEURS, fiches_de_regimes
 from retraite_notionnelle.noyau import carte, justesse, textes, vocabulaire
 from retraite_notionnelle.noyau import univers as univers_de_droit
@@ -152,7 +151,7 @@ MOTEUR_PYTHON = ("src/retraite_notionnelle/droit/", "src/retraite_notionnelle/sc
 
 
 def lire_yaml(chemin: str):
-    return yaml.safe_load((RACINE / chemin).read_text(encoding="utf-8"))
+    return charger_yaml(RACINE / chemin)
 
 
 def lire_csv(chemin: str) -> list[dict]:

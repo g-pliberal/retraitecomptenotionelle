@@ -66,7 +66,7 @@ FEUILLE = "docs/feuille_de_route.md"
 
 sys.path.insert(0, str(RACINE / "scripts"))
 from verifier_prose import (  # noqa: E402
-    Zonage, _blocs_de_code, consigne, consignes, decouper, lignes_produites,
+    _LECTEUR, Zonage, _blocs_de_code, consigne, consignes, decouper, lignes_produites,
     paragraphes_geles)
 from reprise import CLOS  # noqa: E402
 
@@ -252,6 +252,11 @@ def _vivantes(texte: str) -> set[int]:
     return vivantes
 
 
+def _yaml(texte: str | None) -> dict:
+    """Un registre, par le lecteur de libyaml : dix-huit cents fichiers y passent."""
+    return yaml.load(texte or "", Loader=_LECTEUR) or {}
+
+
 def geles(arbre: Arbre) -> dict[str, dict[str, list[str]]]:
     """Les paragraphes qui ne doivent plus bouger, par document et par section.
 
@@ -269,7 +274,7 @@ def geles(arbre: Arbre) -> dict[str, dict[str, list[str]]]:
     qu'elle enclave de récit (``paragraphes_recit``) reste gelé, et un
     dossier gelé en entier le reste, quoi que ``zones.yaml`` en dise.
     """
-    zonage = Zonage(yaml.safe_load(arbre.lire(ZONES) or "") or {})
+    zonage = Zonage(_yaml(arbre.lire(ZONES)))
     sortie: dict[str, dict[str, list[str]]] = {}
     for chemin in arbre.documents():
         texte = arbre.lire(chemin)
@@ -367,7 +372,7 @@ def veille_depuis_la_carte(arbre: Arbre) -> list[dict]:
     for chemin in arbre.fichiers(CARTE):
         if not chemin.endswith(".yaml"):
             continue
-        fiche = yaml.safe_load(arbre.lire(chemin) or "") or {}
+        fiche = _yaml(arbre.lire(chemin))
         sources = fiche.get("sources") or {}
         a_relire = sources.get("a_relire") or []
         lignes.append({
@@ -390,7 +395,7 @@ def journal_de_veille(arbre: Arbre) -> list[dict]:
     """Les entrées du journal de veille, sorties de ``veille.yaml`` le
     6 octobre 2026 (action 148) : une par fichier, chacune à l'identique,
     sous la même clé, la date et la session."""
-    return [yaml.safe_load(arbre.lire(chemin) or "") or {}
+    return [_yaml(arbre.lire(chemin))
             for chemin in arbre.fichiers(JOURNAL_DE_VEILLE) if chemin.endswith(".yaml")]
 
 
@@ -411,7 +416,7 @@ def entrees(arbre: Arbre) -> dict[str, dict[str, str]]:
             texte = arbre.lire(lieu)
             if texte is None:
                 continue
-            donnees = yaml.safe_load(texte) or {}
+            donnees = _yaml(texte)
             for section, champs in sections.items():
                 contenu = _descendre(donnees, section)
                 if contenu is None:
