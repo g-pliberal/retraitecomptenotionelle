@@ -128,10 +128,11 @@ def test_medecin_ne_en_1925_parti_en_1990(s):
 
 
 def _pension_au_mois(s, statut, entree, naissance, mois, depart, regime):
+    """Née le 15 du mois : partie le premier du mois qui suit son anniversaire."""
     c = Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="F",
         metiers=[Metier(statut, float(entree), 1.0)], age_liquidation=float(depart),
-        macro=s.macro, mois_naissance=mois)
+        macro=s.macro, mois_naissance=mois, jour_naissance=15)
     r = s.scenario_actuel.calculer(c)
     return next(p for p in r.pensions_par_regime if p.regime == regime)
 
@@ -200,7 +201,7 @@ def test_au_premier_semestre_2007_le_directeur_de_laboratoire_garde_une_valeur_u
 def test_le_medecin_parti_au_premier_semestre_2012_a_15_55_euros(s, mois, valeur):
     """« 15,55 euros pour le premier semestre de l'exercice 2012 ; 13 euros à
     compter du second semestre de l'exercice 2012 » (décret n° 2011-1644,
-    article 4, II, 2° et III, LEGIARTI000024853556). Qui a soixante-cinq ans en
-    juin part le 1er juillet."""
+    article 4, II, 2° et III, LEGIARTI000024853556). Qui a soixante-cinq ans le
+    15 juin part le 1er juillet."""
     p = _pension_au_mois(s, "medecin_liberal", 31, 1947, mois, 65, "asv_conventionnes")
     assert _points_et_service(p.detail)[1] == pytest.approx(valeur)
