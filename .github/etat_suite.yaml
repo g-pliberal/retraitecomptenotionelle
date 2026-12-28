@@ -1,24 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 68fb24912bc182530e07ca48098841221b0e84c5
-date: 2026-12-28T20:27:13Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52374819184
-echecs:
-  - "FAILED tests/test_web.py::test_le_chemin_de_la_pension_dit_ce_que_la_garantie_agricole_cede[pension major\xe9e de r\xe9f\xe9rence-1960-01-15-38-0,18-64-1995-03,1998-07,2015-04-R\xe9gime des non-salari\xe9s agricoles-pension major\xe9e de r\xe9f\xe9rence, refaite depuis sur l'ensemble de vos pensions-la pension major\xe9e de r\xe9f\xe9rence refaite depuis] - AssertionError: id=\"resultats-aujourdhui\"> Votre pension, de votre départ à aujourd'hui Votre pension a pris effet en février 2024. Ce que vous touchez aujourd'hui, c'est elle, revalorisée chaque année par le texte de chaque régime — et non par les prix —, plus la majoration pour enfants commencée depuis. Le tableau refait le chemin. Système 1, de votre départ à aujourd'hui : montants bruts mensuels Régime Au départ, en euros de 2024 Revalorisation En 2026 Règle suivie Régime des industries électriques et gazières (CNIEG) 485,95 € ×1,0312 501,11 € taux des fonctionnaires depuis 2009 Régime des non-salariés agricoles (MSA) 454,89 € ×1,0312 464,37 € coefficients de l'article L. 161-23-1, date après date (moins 4,72 € de pension majorée de référence, refaite depuis sur l'ensemble de vos pensions) Retraite complémentaire obligatoire des non-salariés agricoles (RCO) gestion : MSA 165,77 € ×1,0310 154,83 € valeur de service du point, année après année (moins 16,08 € de complément différentiel, refait depuis sur l'ensemble de vos pensions) + Majoration pour enfants 42,01 € ×1,0312 43,32 € celle des régimes qui la portent + Majoration pour enfants, depuis le départ 0,00 € — 50,11 € commencée quand un enfant a rempli la condition du régime Pension du système actuel 1 148,62 € — 1 213,74 € Ramenée en euros de 2026 par l'indice des prix, votre pension de départ vaudrait 1 179,74 € bruts par mois : c'est ce que vous toucheriez si elle avait suivi l'inflation. Celle que vous touchez, sans la majoration commencée depuis ni la pension majorée de référence refaite depuis ni la révision du complément différentiel, est de 1 184,43 €, soit +0,4 % . Aucune revalorisation n'est une indexation sur les prix au jour près, et certaines années n'en ont connu aucune. Les systèmes 2 à 4 ne sont pas le droit : leur pension servie suit la règle que le modèle prête aux comptes notionnels — la règle d'indexation réglée plus haut jusqu'à la bascule de 2026, puis les prix, comme sur la page Coût. Depuis votre départ, elle y a varié de +1,4 % en pouvoir d'achat. La garantie vieillesse de la proposition se calcule sur votre pension d'aujourd'hui : elle vous sert 509,93 € bruts par mois. "
+etat: vert
+sources: b24292ae3e1f65874da810578d8f07059a37ebd0
+date: 2026-12-28T20:54:14Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52380816648
 presomptions: vert
 durees:
-  fabrique: 760
-  suite: 492
-  tranche_1: 375
-  tranche_2: 270
-  tranche_3: 492
-  tranche_4: 454
-  tranche_5: 355
-  tranche_6: 300
-  tranche_7: 273
-  tranche_8: 309
-  garde: 553
+  fabrique: 761
+  suite: 747
+  tranche_1: 388
+  tranche_2: 307
+  tranche_3: 294
+  tranche_4: 508
+  tranche_5: 747
+  tranche_6: 542
+  tranche_7: 358
+  tranche_8: 442
+  garde: 718
 bouge:
   temoins: 9 sur 1064
   plus_grand_ecart: "statut_membre_congregation_ne_le_20_septembre_1968, scénario 1 : 12 716 € → 12 742 € par an (+0,20 %)"
