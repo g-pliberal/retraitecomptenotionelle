@@ -19,12 +19,13 @@
 
 import { premierJanvier } from "../axes.js";
 import { DateMois, enMois, premierMoisDepuis } from "../calendrier.js";
+import { finDeLaTranche } from "../carriere.js";
 import { formatFixe } from "../format.js";
 import { Fiabilite } from "../serie.js";
 import {
   ageDuTauxPleinDeLAssure, ageLegalDeLAssure, dateDEffet, ligneCotisee,
 } from "./commun.js";
-import { REGIMES_ALIGNES, luraApplicable } from "./coordonner.js";
+import { REGIMES_ALIGNES, luraApplicable, regimesRoutes } from "./coordonner.js";
 import * as liquider from "./liquider.js";
 
 /** L'âge d'une version qui le lit à la génération : celui de L. 161-17-2. */
@@ -85,6 +86,25 @@ export function incapaciteReconnue(carriere, version, cle) {
 }
 
 /**
+ * L'assuré est-il pensionné comme invalide par ce régime à la veille de sa retraite ? L'emploi
+ * que l'invalidité interrompt, le premier de ses affiliations, y menait, et l'assuré n'a pas
+ * travaillé depuis : la pension « est supprimé[e] ou suspendu[e] en cas de reprise d'une
+ * activité professionnelle » (code de la sécurité sociale, R. 723-55, puis R. 723-56 et
+ * R. 653-22, pour l'avocat). La ligne de l'année où elle commence couvre l'année entière :
+ * elle ne dit cette reprise que si elle mène au départ.
+ */
+export function invalideDuRegime(moteur, regime, carriere) {
+  const pension = carriere.pensionDInvalidite;
+  const travaille = (ligne) => ligneCotisee(moteur, carriere, ligne)
+    && carriere.tranchesDeLaLigne(ligne).map(finDeLaTranche).some((fin) => (
+      ligne.annee > pension.debut.annee
+      || (fin.rang > pension.debut.rang && fin.rang >= carriere.dateLiquidation.rang)));
+  return pension !== null
+    && regimesRoutes(moteur, pension.affiliations.slice(0, 1)).has(regime)
+    && !carriere.lignes.some(travaille);
+}
+
+/**
  * L'âge auquel ce régime ouvre le droit à l'inapte, au taux plein, pour une
  * pension qui prend effet à la date de liquidation de `carriere` ; `null`
  * quand l'assuré n'est pas inapte, que le régime n'applique pas la fiche ou
@@ -103,10 +123,14 @@ export function ageDInaptitude(moteur, regime, carriere) {
   // reconnu, et depuis sa date : la CNAVPL, « Reconnus inaptes au travail dans
   // les conditions prévues à l'article L. 643-5 » (L. 643-4, 2°, a), depuis le
   // 1er janvier 2004 ; ni l'ex-invalide ni l'incapacité permanente, que
-  // L. 643-4 ne nomme pas.
+  // L. 643-4 ne nomme pas. L'avocat est dispensé de réduction par son
+  // « incapacité physique d'exercer [sa] profession » (L. 723-10-2, 2°) :
+  // l'invalide de sa caisse l'a (`invalide_du_regime_inapte`).
   const depuis = (version.parametres.inapte_declare_seul_depuis ?? {})[regime];
   if (depuis !== undefined) {
-    if (date < String(depuis) || !carriere.inaptitude) {
+    const invalide = (version.parametres.invalide_du_regime_inapte ?? []).includes(regime)
+      && invalideDuRegime(moteur, regime, carriere);
+    if (date < String(depuis) || !(carriere.inaptitude || invalide)) {
       return null;
     }
   } else if (!reconnuInapte(carriere, version)) {

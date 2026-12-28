@@ -54,6 +54,63 @@
    "reversion": null
   }
  },
+ "007273f858146a76": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "guerre": "8",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "64",
+    "naissance": "1955-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1955-01-01|64|guerre=8",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 28640.131130865564,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "cotisations revalorisées 360,515 € × rendement 5.04%",
+      "montant": 18169.95607832175,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "18,129.07 points × valeur de service 0.569 € × coefficient de majoration 1.0150",
+      "montant": 10470.175052543813,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 168
+   },
+   "annee_liquidation": 2019,
+   "coefficient_euros_constants": 1.1807298347455704,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "0152b7bf19946b2e": {
   "cas": {
    "requete": {
@@ -1861,7 +1918,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25579.074687755623,
+    "pension_annuelle": 26304.874722284876,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1871,8 +1928,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,061.59 points × valeur de service 0.5672 € × coefficient d'anticipation 0.9250",
-      "montant": 8951.53375919409,
+      "detail": "17,061.59 points × valeur de service 0.5672 €",
+      "montant": 9677.33379372334,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4098,7 +4155,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34571.94161752942,
+    "pension_annuelle": 35681.65525301828,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4108,8 +4165,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
-      "montant": 11572.72791295527,
+      "detail": "18,888.19 points × valeur de service 0.671448 €",
+      "montant": 12682.441548444132,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -6925,7 +6982,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30538.78255352352,
+    "pension_annuelle": 31633.024348925854,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -6935,8 +6992,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,009.25 points × valeur de service 0.6076 € × coefficient d'anticipation 0.9000",
-      "montant": 9848.176158621005,
+      "detail": "18,009.25 points × valeur de service 0.6076 €",
+      "montant": 10942.417954023338,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7973,7 +8030,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32190.778896269894,
+    "pension_annuelle": 33213.46835849162,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7983,8 +8040,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,265.17 points × valeur de service 0.6399 € × coefficient d'anticipation 0.9125",
-      "montant": 10665.190106026577,
+      "detail": "18,265.17 points × valeur de service 0.6399 €",
+      "montant": 11687.879568248305,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -8732,6 +8789,62 @@
      }
     ]
    }
+  }
+ },
+ "4b381bec7b1802b1": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "64",
+    "naissance": "1955-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1955-01-01|64|",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 25914.6377191173,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "cotisations revalorisées 360,515 € × rendement 5.04% × coefficient d'anticipation 0.8500",
+      "montant": 15444.462666573487,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "18,129.07 points × valeur de service 0.569 € × coefficient de majoration 1.0150",
+      "montant": 10470.175052543813,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 168
+   },
+   "annee_liquidation": 2019,
+   "coefficient_euros_constants": 1.1807298347455704,
+   "mois_liquidation": 1,
+   "reversion": null
   }
  },
  "4bb0d045f28594d4": {
@@ -16998,7 +17111,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34571.94161752942,
+    "pension_annuelle": 35681.65525301828,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17008,8 +17121,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
-      "montant": 11572.72791295527,
+      "detail": "18,888.19 points × valeur de service 0.671448 €",
+      "montant": 12682.441548444132,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -23668,6 +23781,63 @@
    "reversion": null
   }
  },
+ "ddfea47e1f78a0c2": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "guerre": "29",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "62",
+    "naissance": "1955-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1955-01-01|62|guerre=29",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 21422.18945561524,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "cotisations revalorisées 329,912 € × rendement 5.04% × coefficient d'anticipation 0.7500",
+      "montant": 12470.655696421152,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "17,061.59 points × valeur de service 0.5672 € × coefficient d'anticipation 0.9250",
+      "montant": 8951.53375919409,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 160
+   },
+   "annee_liquidation": 2017,
+   "coefficient_euros_constants": 1.2158379841309352,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "de25bcc5bee72cd4": {
   "cas": {
    "requete": {
@@ -25570,6 +25740,63 @@
    "annee_liquidation": 2019,
    "coefficient_euros_constants": 1.1807298347455704,
    "mois_liquidation": 10,
+   "reversion": null
+  }
+ },
+ "ed1b5ec6eb8dfad1": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "guerre": "30",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "62",
+    "naissance": "1955-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1955-01-01|62|guerre=30",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 26304.874722284876,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "cotisations revalorisées 329,912 € × rendement 5.04%",
+      "montant": 16627.540928561535,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "17,061.59 points × valeur de service 0.5672 €",
+      "montant": 9677.33379372334,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 160
+   },
+   "annee_liquidation": 2017,
+   "coefficient_euros_constants": 1.2158379841309352,
+   "mois_liquidation": 1,
    "reversion": null
   }
  },

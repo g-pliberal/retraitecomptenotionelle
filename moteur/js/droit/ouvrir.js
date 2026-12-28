@@ -1396,8 +1396,7 @@ export function ageOuverture(moteur, periode, carriere, invaliditeComprise = tru
   // 1987 à 2002 (décret n° 87-175, articles 6, 27 et 28). Le régime qui arrête à un âge
   // la pension de ses invalides leur ouvre alors la retraite (`age_ouverture_de_l_invalide`) :
   // l'avocat, à soixante ans (R. 723-55). Voir le Python.
-  const metier = carriere.pensionDInvalidite?.affiliations.slice(0, 1) ?? [];
-  const invalide = coordonner.regimesRoutes(moteur, metier).has(periode.regime);
+  const invalide = invalidite.invalideDuRegime(moteur, periode.regime, carriere);
   const ageDeLInapte = (carriere.inaptitude ? periode.age_ouverture_de_l_inapte : null)
     ?? (invalide ? periode.age_ouverture_de_l_invalide : null) ?? null;
   const prisonnier = ageDeLAncienCombattant(moteur, periode, carriere);
@@ -1439,7 +1438,7 @@ export function ageDeLAncienCombattant(moteur, periode, carriere) {
   // Les paliers seuls : le plancher de l'année est celui de la table, non
   // celui que la version de 1974 écrit pour le régime général.
   const palier = categories.ageDesAnciensCombattants(moteur,
-    { ...regle, age_minimum: undefined }, carriere, carriere.moisDeGuerre);
+    { ...regle, age_minimum: undefined }, carriere, carriere.moisDeGuerre, periode.regime);
   if (palier === null) {
     return null;
   }

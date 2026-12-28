@@ -602,7 +602,8 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   prisonnier de guerre selon ses mois de captivité et de services ont le taux
   plein sans la durée requise, au régime général et chez les salariés
   agricoles, aux artisans et aux commerçants pour le premier et le dernier, et
-  leurs complémentaires sans coefficient (fiches `taux_plein_*`). Le chômeur
+  leurs complémentaires sans coefficient (fiches `taux_plein_*`) ; ces deux-là,
+  depuis 2004, à la base des libéraux et aux deux régimes des avocats. Le chômeur
   inscrit comme demandeur d'emploi au 1er février 1982 et chômeur à la date
   d'effet, qui part du 1er juillet 1982 au 1er mars 1983, à soixante ans au
   moins et avec quarante trimestres, a le taux de soixante-cinq ans au régime

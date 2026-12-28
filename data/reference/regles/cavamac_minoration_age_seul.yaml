@@ -155,7 +155,7 @@ versions:
       age_ouverture_par_generation: true
       age_taux_plein_par_generation: true
       age_sans_coefficient_de_l_inapte: age_legal_par_generation
-      categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
+      categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     droit: >-
       taux plein à l'âge de L. 161-17-2 augmenté de cinq ans, 65 ans pour les
       générations d'avant juillet 1951, 67 ans depuis celle de 1955 ; liquidation dès
@@ -399,16 +399,13 @@ approximations:
     statuts de 2011, article 15, c à e ; arrêté du 4 août 2023, annexe, 6°, b ;
     règlement de 2026, article 4
   ecart: >-
-    L'inapte et l'ancien déporté ou interné sont servis sans minoration depuis le 14
-    novembre 2026, et l'ancien combattant ou prisonnier de guerre depuis l'article 15
-    du 1er septembre 2023 (historique). Restent minorés comme les autres : l'ancien
-    prisonnier ou combattant de 2011 au 31 août 2023 — les statuts de 2011 le servent
-    « aux âges
-    et conditions de durée de captivité ou services fixés » par le décret n° 74-436 du
+    L'inapte, l'ancien déporté ou interné et l'ancien combattant ou prisonnier de guerre
+    sont servis sans minoration (historique) ; le dernier, de 2011 au 31 août 2023, « aux
+    âges et conditions de durée de captivité ou services fixés » par le décret n° 74-436 du
     15 mai 1974, dont l'article 1er, de soixante ans pour cinquante-quatre mois à
     soixante-quatre ans pour six (LEGIARTI000006764071), est abrogé depuis le 21
-    décembre 1985, et la fiche `taux_plein_anciens_combattants_prisonniers` sert sur ces
-    années les âges décalés de la pratique de la Cnav, que ces statuts ne nomment pas — ;
+    décembre 1985 : la fiche `taux_plein_anciens_combattants_prisonniers` a les mêmes âges,
+    ceux de D. 351-2. Restent minorés comme les autres :
     le grand invalide et l'invalide professionnel à 66 %, que nulle saisie ne dit ; le
     travailleur handicapé du 3° de L. 643-4, depuis le 1er septembre 2023 :
     `abattement_regime_de_base` ne l'exonère que dans les régimes que nomme la fiche du
@@ -578,9 +575,8 @@ sources:
     génération : la minoration est corrigée, l'ouverture non ; lire L. 643-5, et ce que
     D. 351-1-14 laisse des autres catégories du 2° de L. 643-4.
   - >-
-    Servir l'ancien combattant de 2011 au 31 août 2023 aux âges du décret n° 74-436, le grand
-    invalide, l'invalide professionnel à 66 % et le travailleur handicapé, qui gardent
-    la minoration.
+    Servir le grand invalide, l'invalide professionnel à 66 % et le travailleur handicapé,
+    qui gardent la minoration.
   lectures:
   - type: jorf
     reference: >-
@@ -724,6 +720,13 @@ historique:
   cheminot de dix-huit à trente ans né en mai 1966, agent général ensuite, parti à 62 ans
   et 3 mois, a 0,85 et non 0,7625, soit 947 € par mois au lieu de 849 €, en euros de 2026.
   Le motif du régime le plus précoce valait pour tous (`Ouverture.motifDe`).
+- >-
+  2026-12-28 — l'ancien combattant ou prisonnier de guerre du 1er juillet 2011 au 31 août
+  2023 (action 193 ; statuts de 2011, article 15, c) : la fiche des anciens combattants, qui
+  donnait à tous les deux ans de plus de la pratique de la Cnav, ne les garde qu'à ses
+  régimes, et rend ici les âges du décret. Né le 1er janvier 1955, huit mois de guerre,
+  agent général depuis ses vingt-deux ans au double du salaire moyen, parti à
+  soixante-quatre ans le 1er janvier 2019 : 18 169,96 € par an au lieu de 15 444,46 €.
 code:
   interrupteurs:
     abattement_points: cavom

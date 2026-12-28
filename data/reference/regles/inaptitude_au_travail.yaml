@@ -13,10 +13,12 @@ intitule: >-
   régime de base des libéraux, depuis le 1er janvier 2004, l'inapte reconnu seul a le
   même taux plein, à l'âge légal, puis à soixante-deux ans depuis le 1er septembre
   2023 (L. 643-4, 2°, a ; D. 643-14) ; la Cipav, depuis 2022, au taux plein de sa
-  base.
+  base. L'avocat atteint d'une incapacité physique d'exercer sa profession, de même depuis
+  le 1er janvier 2004, base et complémentaire (L. 723-10-2, puis L. 653-4) ; le modèle y
+  compte celui que sa caisse pensionne pour invalidité et qui n'exerce plus.
 domaine: age
 regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi, assurances_sociales, cnavpl,
-  cipav_complementaire]
+  cipav_complementaire, cnbf, cnbf_complementaire]
 etape: ouvrir_le_droit
 face: droit
 etat: approchee
@@ -52,7 +54,8 @@ versions:
     parametres:
       age: 60
       taux: taux_de_soixante_cinq_ans
-      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cnbf: "2004-01-01",
+        cnbf_complementaire: "2004-01-01", cipav_complementaire: "2022-01-01"}
       inapte_presume:
         regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
           statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
@@ -89,7 +92,8 @@ versions:
     parametres:
       age: 60
       taux: taux_de_soixante_cinq_ans
-      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cnbf: "2004-01-01",
+        cnbf_complementaire: "2004-01-01", cipav_complementaire: "2022-01-01"}
       inapte_presume:
         regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
           statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
@@ -147,6 +151,13 @@ versions:
   - {id: LEGIARTI000006743789, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
   - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006744101, article: "L. 723-10-2 CSS (avocats)", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744102, article: "L. 723-10-2 CSS (avocats)", en_vigueur: 2005-08-03, lu_le: 2026-12-28}
+  - {id: LEGIARTI000019959501, article: "L. 723-10-2 CSS (avocats)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744104, article: "L. 723-10-4 CSS (avocats)", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744105, article: "L. 723-10-4 CSS (avocats)", en_vigueur: 2005-08-03, lu_le: 2026-12-28}
+  - {id: JORFARTI000018557895, article: "règlement de la complémentaire des avocats, articles 11 et 11-1",
+     publie_le: 2008-04-03, lu_le: 2026-12-28}
   nee_de: JORFTEXT000000888522
   bornes:
     liquidation.date_effet: [1983-04-01, 2011-07-01]
@@ -167,11 +178,24 @@ versions:
     aspa: >-
       l'âge de l'allocation « est fixé à soixante-cinq ans. Il est abaissé à soixante
       ans pour les personnes mentionnées aux 2° à 5° de l'article L. 351-8 » (R. 815-1)
+    avocats: >-
+      depuis le 1er janvier 2004, « Sont liquidées sans coefficient de réduction, même
+      s'ils ne justifient pas de la durée d'assurance [...], les pensions de retraite :
+      [...] 2° Des avocats ayant atteint l'âge prévu au premier alinéa de l'article
+      L. 723-10-1 et relevant de l'une des catégories suivantes : - reconnus atteints
+      d'une incapacité physique d'exercer leur profession » (L. 723-10-2), qui « n'est plus
+      en mesure d'exercer cette activité professionnelle » (L. 723-10-4) ; « le montant de
+      la retraite complémentaire est réduit dans les mêmes conditions et limites que celles
+      prévues pour le régime de retraite de base par le troisième alinéa de l'article
+      L. 723-10-1 et ses dispositions d'application » (règlement, article 11-1, devenu 16) :
+      « servie au même âge et au même taux que la retraite de base », dit la caisse
     parametres:
       age: 60
       taux: taux_plein
       age_aspa: 60
-      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cnbf: "2004-01-01",
+        cnbf_complementaire: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      invalide_du_regime_inapte: [cnbf, cnbf_complementaire]
       inapte_presume:
         regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
           statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
@@ -213,6 +237,8 @@ versions:
   - {id: LEGIARTI000023035054, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2010-11-11, lu_le: 2026-12-05}
   - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
   - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
+  - {id: LEGIARTI000019959501, article: "L. 723-10-2 CSS (avocats)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744105, article: "L. 723-10-4 CSS (avocats)", en_vigueur: 2005-08-03, lu_le: 2026-12-28}
   nee_de: LEGIARTI000023030950
   bornes:
     liquidation.date_effet: [2011-07-01, 2015-01-01]
@@ -229,7 +255,9 @@ versions:
       age: age_legal_par_generation
       taux: taux_plein
       age_aspa: age_legal_par_generation
-      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cnbf: "2004-01-01",
+        cnbf_complementaire: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      invalide_du_regime_inapte: [cnbf, cnbf_complementaire]
       inapte_presume:
         regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
           statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
@@ -265,6 +293,10 @@ versions:
   - {id: LEGIARTI000023035054, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2010-11-11, lu_le: 2026-12-05}
   - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
   - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
+  - {id: LEGIARTI000019959501, article: "L. 723-10-2 CSS (avocats)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744105, article: "L. 723-10-4 CSS (avocats)", en_vigueur: 2005-08-03, lu_le: 2026-12-28}
+  - {id: LEGIARTI000037057614, article: "L. 653-4 CSS (avocats)", en_vigueur: 2018-06-14, lu_le: 2026-12-28}
+  - {id: LEGIARTI000037057622, article: "L. 653-6 CSS (avocats)", en_vigueur: 2018-06-14, lu_le: 2026-12-28}
   nee_de: LEGIARTI000030058882
   bornes:
     liquidation.date_effet: [2015-01-01, 2023-09-01]
@@ -282,7 +314,9 @@ versions:
       taux: taux_plein
       age_aspa: age_legal_par_generation
       incapacite_permanente: 50
-      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cnbf: "2004-01-01",
+        cnbf_complementaire: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      invalide_du_regime_inapte: [cnbf, cnbf_complementaire]
       inapte_presume:
         regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
           statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
@@ -360,6 +394,10 @@ versions:
   - {id: LEGIARTI000047453031, article: "L. 643-3 CSS (base des libéraux, IV)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000047634694, article: "D. 643-14 CSS (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
   - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
+  - {id: LEGIARTI000047453166, article: "L. 653-4 CSS (avocats)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047453090, article: "L. 653-2 CSS (avocats, IV)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047634730, article: "D. 653-8 CSS (avocats)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000037057622, article: "L. 653-6 CSS (avocats)", en_vigueur: 2018-06-14, lu_le: 2026-12-28}
   nee_de: LEGIARTI000047449233
   bornes:
     liquidation.date_effet: [2023-09-01, null]
@@ -380,12 +418,20 @@ versions:
       dispositions du 2° de l'article L. 351-8 les assurés dont l'incapacité
       permanente est supérieure ou égale au pourcentage prévu pour l'application de
       l'article L. 821-2 » (R. 351-24-3), 50 %
+    avocats: >-
+      « La condition d'âge prévue au premier alinéa du I du présent article est abaissée
+      [...] pour les assurés relevant des 2° et 3° de l'article L. 653-4 » (L. 653-2, IV) :
+      « L'âge prévu au IV de l'article L. 653-2 est celui prévu à l'article D. 351-1-14 »
+      (D. 653-8), soixante-deux ans, celui où cesse aussi la pension d'invalidité de
+      l'avocat (R. 653-22, qui nomme L. 351-1-5)
     parametres:
       age: 62
       taux: taux_plein
       age_aspa: 62
       incapacite_permanente: 50
-      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cnbf: "2004-01-01",
+        cnbf_complementaire: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      invalide_du_regime_inapte: [cnbf, cnbf_complementaire]
       inapte_presume:
         regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
           statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
@@ -401,11 +447,31 @@ approximations:
 - ecart: >-
     les régimes que la fiche ne nomme pas gardent leur décote ou leur coefficient pour
     l'inapte : la base des libéraux avant 2004 (son
-    allocation, fiche cnavpl_allocation_avant_2004), les avocats, les régimes spéciaux, et les complémentaires des indépendants, dont les textes ne sont
+    allocation, fiche cnavpl_allocation_avant_2004), les régimes spéciaux, et les complémentaires des indépendants, dont les textes ne sont
     pas lus ; l'Agirc et l'Arrco d'avant 1983 aussi, dont les règlements d'alors ne le
-    sont pas
+    sont pas. L'avocat inapte d'avant 2004 a son âge à la fiche de son régime
+    (`age_ouverture_de_l_inapte`, regimes/cnbf.yaml)
   effet: >-
     la pension des inaptes de ces régimes, sous-estimée ; non mesuré
+- version: [taux_plein_1983, age_legal_2011, incapacite_permanente_2015, soixante_deux_ans_2023]
+  ecart: >-
+    l'avocat que son invalidité arrête est tenu pour inapte sans qu'il le déclare
+    (`invalide_du_regime_inapte`) : sa caisse pensionne « les avocats en état d'incapacité
+    permanente d'exercer leur profession » (R. 723-56, puis R. 653-22) jusqu'à l'âge de la
+    retraite, depuis septembre 2023 celui de l'inapte, et L. 653-4 dispense de réduction
+    ceux que L. 653-6 dit hors « mesure d'exercer cette activité professionnelle » ; aucun
+    texte lu n'écrit que l'un vaut l'autre. Les trois ans d'allocation temporaire qui
+    précèdent cette pension comptent comme elle, la saisie ne les en distinguant pas.
+    L'invalide qui a repris une activité garde sa réduction, sa pension « supprimé[e] ou
+    suspendu[e] » (R. 653-22), et celui qu'un autre régime pensionne, et qui a été avocat,
+    de même, s'il ne se déclare pas inapte. Une carrière se déclarant par années, qui
+    exerce l'année où sa pension commence et part avant d'avoir cessé une autre année est
+    tenu pour avoir repris. De 2006 à mars
+    2008, le règlement de la complémentaire des avocats, publié au seul Bulletin officiel,
+    n'est pas lu : la minoration y est supposée celle de l'arrêté du 31 janvier 2008
+  effet: >-
+    un quart de la pension, au plus, de l'avocat invalide que sa caisse n'aurait pas
+    reconnu inapte
 - ecart: >-
     seuls l'inaptitude déclarée, l'ex-invalide et, depuis le 1er janvier 2015,
     l'incapacité permanente d'au moins 50 % que la saisie date la font reconnaître ;
@@ -430,8 +496,8 @@ approximations:
   effet: non mesuré
 code:
   javascript: >-
-    moteur/js/droit/invalidite.js : reconnuInapte, ageDInaptitude, tauxPleinDeLInapte,
-    ageDeLAspa, inaptePresume, ageDuPresume ; moteur/js/carriere.js : _affiliationsAutour ;
+    moteur/js/droit/invalidite.js : reconnuInapte, ageDInaptitude, invalideDuRegime,
+    tauxPleinDeLInapte, ageDeLAspa, inaptePresume, ageDuPresume ; moteur/js/carriere.js : _affiliationsAutour ;
     moteur/js/droit/retrep.js : ageDeLInapte,
     ageDeLaFin ; moteur/js/scenario-actuel.js : resultatDesDeparts,
     ScenarioActuel._sousLeDroit ; moteur/js/echeancier.js : Echeancier._traiter,
@@ -442,16 +508,19 @@ code:
     Invalidites
   parametres: >-
     contenu.parametres de chaque version : age, taux, age_aspa, incapacite_permanente,
-    inapte_declare_seul_depuis, inapte_presume
+    inapte_declare_seul_depuis, invalide_du_regime_inapte, inapte_presume
   tests: >-
-    tests/test_invalidite.py ; tests/test_cnavpl_inaptitude.py ; les témoins
+    tests/test_invalidite.py ; tests/test_cnavpl_inaptitude.py ;
+    tests/test_avocats_depuis_2004.py ; les témoins
     inaptitude_* et invalidite_* des simulations, dans les deux moteurs
   moteur: >-
     L'ASPA de l'inapte s'ouvre à l'âge que dit age_de_l_aspa, partout où le foyer se
     calcule : au départ, à chaque échéance, pour la pension d'aujourd'hui. La décote et
     le minimum contributif de l'inapte se jouent dans liquider_chaque_regime. Un régime
     que `inapte_declare_seul_depuis` nomme (la CNAVPL) ne sert que l'inapte déclaré, et
-    depuis la date qu'il porte (`ageDInaptitude`).
+    depuis la date qu'il porte (`ageDInaptitude`) ; celui que
+    `invalide_du_regime_inapte` nomme (la CNBF) sert de même l'assuré dont l'invalidité a
+    interrompu un emploi qui y menait, sans qu'aucun ne l'ait suivie (`invalideDuRegime`).
 sources:
   lu_le: 2026-10-05
   prochaine_relecture: 2027-03-31
@@ -471,7 +540,7 @@ sources:
     rédaction de l'article 70-1 du décret de 1945 applicable en 1972, que l'index ne
     porte qu'à compter du 1er janvier 1973 ; l'article de la loi n° 2010-1330 qui fait
     suivre l'âge légal aux inaptes ; les règles propres à l'allocation des libéraux d'avant 2004 (L. 643-2 de
-    1985, l'âge de l'inapte fixé par décret), aux avocats et aux régimes spéciaux, que
+    1985, l'âge de l'inapte fixé par décret) et aux régimes spéciaux, que
     la fiche ne couvre pas ; l'inaptitude des régimes des assurances
     sociales d'avant 1945.
   - >-
@@ -540,6 +609,23 @@ sources:
       L. 643-2 de 1985 (LEGIARTI000006743786), l'âge de l'allocation de l'inapte fixé
       par décret, non lu ; index LEGI du dépôt à jour au 30 novembre 2026
     date: 2026-12-05
+  - type: legifrance
+    reference: >-
+      Avocats : L. 723-10-2 dans ses rédactions de 2004, 2005 et 2008, puis L. 653-4 (2018,
+      2023) ; L. 723-10-4, puis L. 653-6, l'incapacité d'exercer la profession ; L. 653-2,
+      IV, et D. 653-8, l'âge depuis le 1er septembre 2023 ; R. 723-56 (2004 à 2011), puis
+      R. 653-22 (2019, 2023), la pension d'invalidité ; index LEGI du dépôt
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      Caisse nationale des barreaux français, page « Demande de liquidation, calcul des
+      droits » : « La retraite complémentaire est servie au même âge et au même taux que la
+      retraite de base » ; page « L'invalidité-décès » : « La pension pour invalidité
+      permanente peut être versée jusqu'à 62 ans » ; fiche « Réforme des retraites 2023, âge
+      et durée d'assurance » : « Dans certains cas précisément définis, la retraite peut être
+      liquidée avant l'âge légal (carrières longues, handicap, invalidité, incapacité) »
+    url: https://www.cnbf.fr/espace-avocats/les-droits/demande-de-liquidation-calcul-des-droits/
+    date: 2026-12-28
   - type: autre
     reference: >-
       Cipav : arrêté du 16 décembre 2021 (JORFARTI000044554134), statuts, article 3.13
@@ -594,6 +680,8 @@ sources:
     url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=circulaire_cnav_2012_27_16032012.aspx
     date: 2026-10-01
 textes_sans_effet:
+- {id: LEGIARTI000053280412, article: "L. 653-2 CSS", en_vigueur: 2025-12-31,
+   motif: "loi n° 2025-1403, pour les pensions depuis le 1er septembre 2026 : la carrière longue du II récrite ; le IV, « abaissée, dans des conditions fixées par décret, pour les assurés relevant des 2° et 3° de l'article L. 653-4 », inchangé"}
 - {id: LEGIARTI000053280388, article: "L. 643-3 CSS", en_vigueur: 2025-12-31,
    motif: "loi n° 2025-1403, pour les pensions depuis le 1er septembre 2026 : la carrière longue du II récrite ; le IV, « abaissée, dans des conditions fixées par décret, pour les assurés relevant des 2° et 3° de l'article L. 643-4 », inchangé"}
 - {id: LEGIARTI000036687904, article: "L. 643-2 CSS", en_vigueur: 2018-09-01,
@@ -642,6 +730,12 @@ historique:
   principal de l'année où elle tombe : né en janvier 1955, maître depuis 1985, radié pour
   invalidité et salarié du privé au 1er janvier 2011, parti en janvier 2017, l'assuré est
   présumé inapte, et touche 21 164,55 € par an au lieu de 16 115,50 €.
+- >-
+  2026-12-28 — les avocats nommés, base et complémentaire, depuis le 1er janvier 2004
+  (L. 723-10-2, puis L. 653-4) : né le 15 mars 1948, inscrit à vingt-cinq ans, inapte,
+  parti à soixante ans le 1er avril 2008, l'avocat reçoit 13 498,95 € par an de base et, au
+  double du salaire moyen, 10 347,70 € de complémentaire, au lieu de 10 124,21 € et
+  7 760,78 €.
 effet: >-
   Les retraités partis au taux plein pour inaptitude : 1,36 million fin 2016 (DREES,
   EIR), et avec les ex-invalides 19 % des nouveaux retraités du régime général en 2024

@@ -59,6 +59,11 @@ versions:
   bornes:
     liquidation.date_effet: [2004-01-01, 2011-06-03]
   contenu:
+    droit: >-
+      les avocats que nomme L. 723-10-2, puis L. 653-4, n'ont aucune réduction : l'inapte,
+      l'ancien déporté ou interné, l'ancien combattant ou prisonnier (fiches
+      `inaptitude_au_travail`, `taux_plein_anciens_deportes_internes` et
+      `taux_plein_anciens_combattants_prisonniers`)
     parametres: {taux_par_trimestre: 0.0125, plafond_trimestres: 20, age_d_annulation: 65}
   exemples: aucun trouvé
 - id: loi_de_2010

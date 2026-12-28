@@ -7,9 +7,11 @@ intitule: >-
   (L. 351-8, 5° ; D. 351-2) : de soixante-quatre ans pour six à dix-sept mois à soixante
   ans pour cinquante-quatre mois depuis 1974, deux ans de plus dans la pratique de la
   caisse depuis le recul de l'âge légal de 2010, et, depuis le 8 juillet 2024, de
-  soixante-six ans à l'âge légal.
+  soixante-six ans à l'âge légal ; la base des libéraux et celle des avocats, et la
+  complémentaire de ceux-ci, depuis le 1er janvier 2004.
 domaine: decote_surcote
-regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
+regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi, cnavpl, cnbf,
+  cnbf_complementaire]
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
@@ -32,7 +34,7 @@ dates_qui_decident:
 # (`avant_l_age_du_taux_plein`), et les générations dès lesquelles c'est l'âge
 # légal (`age_legal_des_la_generation`) — ; `age_minimum`, sous lequel aucun
 # palier ne descend ; `decalage_age_legal`, ce que la caisse ajoute à chaque âge,
-# l'écart de l'âge légal à soixante ans, `au_plus` deux ans.
+# l'écart de l'âge légal à soixante ans, `au_plus` deux ans, dans ses seuls `regimes`.
 versions:
 - id: avant_la_loi_du_21_novembre_1973
   statut: supposee
@@ -199,7 +201,7 @@ versions:
       conditions fixées par décret. »
   nee_de: LEGIARTI000006736530
   bornes:
-    liquidation.date_effet: [1985-12-21, 2011-07-01]
+    liquidation.date_effet: [1985-12-21, 2004-01-01]
   contenu:
     droit: >-
       « Bénéficient du " taux plein " même s'ils ne justifient pas de la durée requise
@@ -218,6 +220,60 @@ versions:
       - {des_mois: 42, age: 61}
       - {des_mois: 54, age: 60}
   exemples: aucun trouvé
+- id: liberaux_et_avocats_2004
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006736530, article: D. 351-2, en_vigueur: 1985-12-21, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006742633, article: L. 351-8, en_vigueur: 2003-08-22, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006743792, article: "L. 643-4 (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000019959512, article: "L. 643-4 (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744101, article: "L. 723-10-2 (avocats)", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006744102, article: "L. 723-10-2 (avocats)", en_vigueur: 2005-08-03, lu_le: 2026-12-28}
+  - {id: LEGIARTI000019959501, article: "L. 723-10-2 (avocats)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: JORFARTI000018557895, article: "règlement de la complémentaire des avocats, article 11-1",
+     publie_le: 2008-04-03, lu_le: 2026-12-28}
+  - reference: >-
+      réponse du ministre de la santé et des solidarités à la question écrite n° 58667,
+      Journal officiel de l'Assemblée nationale du 24 avril 2007, p. 3987
+    citation: >-
+      « Le bénéfice d'une pension de retraite du régime général (et des régimes des salariés
+      agricoles, artisans, commerçants et professions libérales) est accordé à taux plein
+      (50 %) dès soixante ans dès lors que l'intéressé justifie d'une durée de service
+      militaire et de captivité en temps de guerre d'au moins cinquante-quatre mois »
+    lu_le: 2026-12-28
+  nee_de: LEGIARTI000006743792
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2011-07-01]
+  contenu:
+    droit: >-
+      les paliers de D. 351-2, inchangés, que la base des libéraux et celle des avocats
+      servent aussi : « Sont liquidées sans coefficient de réduction, même s'ils ne
+      justifient pas de la durée d'assurance […] les pensions de retraite : […] 2° Des
+      assurés ayant atteint l'âge prévu au premier alinéa du I de l'article L. 643-3 et
+      relevant de l'une des catégories suivantes : […] d) Personnes mentionnées au 5° de
+      l'article L. 351-8 » (L. 643-4) ; « personnes mentionnées au 5° de l'article
+      L. 351-8 » (L. 723-10-2, 2°) ; « le montant de la retraite complémentaire est réduit
+      dans les mêmes conditions et limites que celles prévues pour le régime de retraite de
+      base par le troisième alinéa de l'article L. 723-10-1 et ses dispositions
+      d'application » (règlement des avocats, article 11-1, devenu 16) : « servie au même
+      âge et au même taux que la retraite de base », dit la caisse
+    beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
+    parametres:
+      existe: true
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi, cnavpl,
+        cnbf, cnbf_complementaire]
+      paliers:
+      - {des_mois: 6, age: 64}
+      - {des_mois: 18, age: 63}
+      - {des_mois: 30, age: 62}
+      - {des_mois: 42, age: 61}
+      - {des_mois: 54, age: 60}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la règle des libéraux se lit dans la réponse du ministre à
+    la question écrite n° 58667 (JO Assemblée nationale du 24 avril 2007, p. 3987) et au
+    rapport du directeur de la CARMF (2012, p. 46) ; rien au site de la CNBF (« Demande de
+    liquidation, calcul des droits »), lu le 28 décembre 2026
 - id: pratique_de_la_caisse_depuis_2011
   statut: lue
   textes:
@@ -261,25 +317,40 @@ versions:
       AC/PG prévu à l'article D351-2 CSS deux années de plus (exemple 62 ans au lieu de 60
       ans pour ceux dont la durée de captivité et des services militaires en temps de
       guerre a été d'au moins cinquante-quatre mois […]) »
-  nee_de: LEGIARTI000006736530
+  - {id: LEGIARTI000019959512, article: "L. 643-4 (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047453026, article: "L. 643-4 (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000019959501, article: "L. 723-10-2 (avocats)", en_vigueur: 2008-12-19, lu_le: 2026-12-28}
+  - {id: LEGIARTI000037057614, article: "L. 653-4 (avocats)", en_vigueur: 2018-06-14, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047453166, article: "L. 653-4 (avocats)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - id: LEGIARTI000023030935
+    article: L. 161-17-2
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-28
+    citation: >-
+      « L'âge d'ouverture du droit à une pension de retraite mentionné au premier alinéa de
+      l'article L. 351-1 du présent code [...] est fixé à soixante-deux ans »
+  nee_de: LEGIARTI000023030935
   bornes:
     liquidation.date_effet: [2011-07-01, 2024-07-08]
   contenu:
     droit: >-
       les âges de D. 351-2, que le décret de 2023 ne change pas, deux ans plus tard, comme
       l'âge légal ; le modèle ajoute l'écart de l'âge légal de la génération à soixante
-      ans, deux ans au plus : rien aux générations d'avant juillet 1951, deux ans dès 1955
+      ans, deux ans au plus : rien aux générations d'avant juillet 1951, deux ans dès 1955 ;
+      les âges du décret, sans cet ajout, aux libéraux et aux avocats
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi, cnavpl,
+        cnbf, cnbf_complementaire]
       paliers:
       - {des_mois: 6, age: 64}
       - {des_mois: 18, age: 63}
       - {des_mois: 30, age: 62}
       - {des_mois: 42, age: 61}
       - {des_mois: 54, age: 60}
-      decalage_age_legal: {au_plus: 2}
+      decalage_age_legal: {au_plus: 2, regimes: [regime_general, msa_salaries, msa_non_salaries,
+          cancava, organic, rsi]}
   exemples: aucun trouvé
 - id: decret_du_7_juillet_2024
   statut: lue
@@ -293,6 +364,8 @@ versions:
       d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
       autres régimes obligatoires : 1° Les assurés qui atteignent l'âge prévu au premier
       alinéa de l'article L. 161-17-2 augmenté de trois années ; »
+  - {id: LEGIARTI000047453026, article: "L. 643-4 (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000047453166, article: "L. 653-4 (avocats)", en_vigueur: 2023-09-01, lu_le: 2026-12-28}
   nee_de: LEGIARTI000049917724
   bornes:
     liquidation.date_effet: [2024-07-08, null]
@@ -313,7 +386,8 @@ versions:
     beneficiaire: l'ancien prisonnier de guerre ou l'ancien combattant titulaire de la carte
     parametres:
       existe: true
-      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi]
+      regimes: [regime_general, msa_salaries, msa_non_salaries, cancava, organic, rsi, cnavpl,
+        cnbf, cnbf_complementaire]
       paliers:
       - {des_mois: 6, avant_l_age_du_taux_plein: 1}
       - {des_mois: 18, avant_l_age_du_taux_plein: 2}
@@ -322,7 +396,7 @@ versions:
       - {des_mois: 54, age: age_legal_par_generation}
   exemples: aucun trouvé
 approximations:
-- version: [premiere_annee_1974, decret_du_23_janvier_1974, article_d_351_2, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
+- version: [premiere_annee_1974, decret_du_23_janvier_1974, article_d_351_2, liberaux_et_avocats_2004, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
   ecart: >-
     L'ancien prisonnier de guerre évadé après six mois de captivité, ou rapatrié pour
     maladie, a le taux plein à l'âge du dernier palier quelle que soit sa durée : la
@@ -334,7 +408,7 @@ approximations:
     générations de 1951 à 1954, dont l'âge légal montait par mois : le modèle leur ajoute
     l'écart de leur âge légal à soixante ans.
   effet: non mesuré ; les seuls anciens combattants de ces générations
-- version: [premiere_annee_1974, decret_du_23_janvier_1974, article_d_351_2, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
+- version: [premiere_annee_1974, decret_du_23_janvier_1974, article_d_351_2, liberaux_et_avocats_2004, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
   ecart: >-
     Le modèle sert la règle du régime général aux salariés agricoles, aux artisans et aux
     commerçants aux mêmes dates : lus au fac-similé le 7 décembre 2026, leurs textes la
@@ -354,6 +428,55 @@ approximations:
     agricole ancien combattant parti de 1974 à 1989 avant l'âge du régime, servi depuis
     le 7 décembre 2026 (né en mars 1926, cinquante-quatre mois de guerre : sa retraite
     au 1er avril 1986, à soixante ans, et non au 1er avril 1988)
+- version: [liberaux_et_avocats_2004, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
+  ecart: >-
+    Les libéraux et les avocats ont les âges de D. 351-2, par le renvoi au 5° de L. 351-8 que
+    le ministère lit ainsi pour les libéraux en 2007, et sans les deux ans que la Cnav
+    ajoutait depuis 2010, sa pratique. La CARMF résume autrement : sa pension de base sans
+    minoration « à partir de l'âge légal de départ à la retraite » à l'« ancien combattant
+    ou ancien prisonnier de guerre » (rapport du directeur, 2012, p. 46), sans dire de mois.
+  effet: >-
+    1,25 % de la pension par trimestre jusqu'à l'âge du décret, à l'ancien combattant de
+    moins de cinquante-quatre mois, si une caisse suivait l'âge légal
+- version: [pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
+  textes: >-
+    L. 643-4 et L. 653-4 (LEGIARTI000047453026, LEGIARTI000047453166) ; L. 643-3, IV, et
+    L. 653-2, IV ; D. 643-14 et D. 653-8 (LEGIARTI000047634694, LEGIARTI000047634730) ;
+    statuts de la CARPIMKO (JORFARTI000048880643) et règlement de la CARMF
+    (JORFARTI000054435859)
+  ecart: >-
+    Depuis septembre 2023, l'ancien combattant libéral ou avocat est de ceux qui ont
+    « atteint l'âge prévu au IV », soixante-deux ans, avant l'âge légal de sa génération ;
+    les complémentaires de la CARPIMKO, de la CARCDSF, de la CAVAMAC et de la CARMF
+    l'écrivent aussi. D. 351-2, où L. 351-8 renvoie pour ses mois, dit au contraire « l'âge
+    prévu à l'article L. 161-17-2 » depuis le 8 juillet 2024. Le modèle attend l'âge légal :
+    trop tard jusqu'à ce jour, où le décret portait encore soixante à soixante-deux ans pour
+    trente mois et plus, et depuis selon une lecture sur deux.
+  effet: >-
+    la pension refusée de soixante-deux ans à l'âge légal de la génération, trois mois à
+    deux ans, à qui a au moins cinquante-quatre mois, et jusqu'au 7 juillet 2024 au moins
+    trente
+- version: [liberaux_et_avocats_2004, pratique_de_la_caisse_depuis_2011]
+  ecart: >-
+    Jusqu'au 7 juillet 2024, D. 351-2 donne ses âges à la pension « liquidée avant l'âge de
+    soixante-cinq ans », qui était celui du taux plein. Les libéraux et les avocats les
+    gardent ici après soixante-cinq ans, l'âge du taux plein étant passé à soixante-sept
+    ans : à la lettre, la pension entière à soixante-quatre ans serait réduite à
+    soixante-cinq.
+  effet: >-
+    né le 15 mars 1955, huit mois, inscrit au barreau à trente ans, au double du salaire
+    moyen, parti à soixante-cinq ans en avril 2020 : 14 479,88 € de base et 14 340,99 € de
+    complémentaire, au lieu de 13 031,89 € et 12 906,89 € à la lettre
+- version: [liberaux_et_avocats_2004, pratique_de_la_caisse_depuis_2011, decret_du_7_juillet_2024]
+  ecart: >-
+    Les grands invalides de guerre des mêmes articles ne se déclarent pas. Les
+    complémentaires des libéraux ont chacune leur règle (`categories_sans_coefficient` de
+    leur fiche) : celles de la CARPIMKO depuis octobre 2015, de la Cipav depuis 2022 et de la
+    CARMF, qui suivent la base ou nomment l'ancien combattant, le réduisent encore. Avant
+    2004, l'âge que R. 643-9 ouvre à l'ancien combattant libéral n'est pas servi.
+  effet: >-
+    né le 15 mars 1963, cinquante-quatre mois, parti à soixante-deux ans et neuf mois après
+    trente-cinq ans, la complémentaire de la Cipav à 0,7875 de sa valeur
 - ecart: >-
     La réduction de la durée requise des appelés d'Afrique du Nord (L. 351-7-1, R. 351-45,
     IV, loi n° 95-5 du 3 janvier 1995) n'est pas servie : un trimestre de moins pour les
@@ -414,6 +537,31 @@ sources:
       n° 74-191, article 1er (LEGIARTI000006762031), le même droit aux assurés de
       l'ex-régime local d'Alsace-Moselle ; lus dans l'index LEGI le 8 octobre 2026
     date: 2024-07-09
+  - type: legifrance
+    reference: >-
+      L. 643-4 (libéraux ; 2004, 2008, 2023), L. 723-10-2 (avocats ; 2004, 2005, 2008), puis
+      L. 653-4 (2018, 2023) ; R. 643-9 et D. 643-1 (1985 à 2003), les âges de l'ancien
+      combattant libéral d'avant 2004, que le modèle ne sert pas ; index LEGI du dépôt
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      réponse à la question écrite n° 58667 (JO Assemblée nationale du 24 avril 2007,
+      p. 3987) : les cinq âges, « professions libérales » comprises ; et à la question
+      n° 28134 (4 octobre 1999, p. 5759) : « La plupart des statuts de ces régimes
+      complémentaires contiennent des dispositions en faveur des anciens combattants
+      analogues à celles prévues pour le régime d'assurance vieillesse de base »
+    url: https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE58667
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      Caisse nationale des barreaux français, page « Demande de liquidation, calcul des
+      droits » : « La retraite complémentaire est servie au même âge et au même taux que la
+      retraite de base » ; CARMF, rapport du directeur, 2012, p. 46 : « Le médecin peut
+      également bénéficier d'une pension sans minoration quelle que soit la durée
+      d'assurance, à partir de l'âge légal de départ à la retraite s'il justifie être [...]
+      ancien combattant ou ancien prisonnier de guerre »
+    url: https://www.cnbf.fr/espace-avocats/les-droits/demande-de-liquidation-calcul-des-droits/
+    date: 2026-12-28
   - type: circulaire_cnav
     reference: >-
       circulaire Cnav n° 20/74 du 13 février 1974, point III : la loi et le décret «
@@ -433,6 +581,13 @@ sources:
     url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2024_29_30102024.pdf
     date: 2024-10-30
 textes_sans_effet:
+- id: LEGIARTI000053280889
+  article: L. 161-17-2
+  en_vigueur: 2025-12-31
+  motif: >-
+    l'âge légal de chaque génération, « fixé à soixante-quatre ans pour les assurés nés à
+    compter du 1 er janvier 1969 », que la version de 2024 lit par renvoi, à la fiche
+    `age_legal_par_generation`
 - id: LEGIARTI000006762032
   article: décret n° 74-191, article 1er
   en_vigueur: 1985-12-21
@@ -445,12 +600,13 @@ textes_sans_effet:
 code:
   javascript: >-
     moteur/js/droit/categories.js : tauxPleinParCategorie, ageDesAnciensCombattants ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
+    abattementRegimeDeBase ;
     moteur/js/carriere.js : Carriere.moisDeGuerre
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, paliers, age_minimum,
     decalage_age_legal
-  tests: [tests/test_taux_plein_par_categorie.py]
+  tests: [tests/test_taux_plein_par_categorie.py, tests/test_avocats_depuis_2004.py]
   moteur: >-
     Le paquet du site porte ses versions.
 referents:
@@ -463,8 +619,13 @@ historique:
 - >-
   2026-10-08 — écrite à l'étape 17 de l'action 138, sur le point d'OpenFisca-France-Pension
   au registre (chantier 138.17) et la liste de la fiche decote_avant_1983.
+- >-
+  2026-12-28 — les libéraux et les avocats nommés depuis le 1er janvier 2004 (action 193) :
+  né le 15 mars 1941, inscrit à trente ans, vingt-sept mois en Algérie, parti à
+  soixante-trois ans le 1er avril 2004, l'avocat reçoit 11 783,97 € par an de base au lieu
+  de 10 605,57 €.
 effet: >-
   L'ancien prisonnier ou combattant qui n'a pas la durée requise reçoit le taux plein
   avant l'âge du taux plein, d'autant plus tôt que sa captivité et ses services de guerre
   ont été longs : de 1975 à 2011, dès soixante ans à cinquante-quatre mois ; depuis août
-  2024, de soixante-six ans à l'âge légal.
+  2024, de soixante-six ans à l'âge légal. Les libéraux et les avocats l'ont depuis 2004.

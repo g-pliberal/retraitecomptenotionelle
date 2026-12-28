@@ -186,6 +186,15 @@ CAVAMAC_SANS_MINORATION = {
     ("1955-01-01", "62", ""): (12_470.66, 0.75),
     ("1955-01-01", "62", "inaptitude"): (16_627.54, 1.0),
     ("1955-01-01", "62", "deporte"): (16_627.54, 1.0),
+    # Article 15, c, des mêmes statuts : « les personnes, anciens prisonniers de guerre et
+    # anciens combattants, visées par le décret n° 74-436 du 15 mai 1974, aux âges et
+    # conditions de durée de captivité ou services fixés par ledit décret » — soixante-deux
+    # ans pour trente mois, soixante-quatre pour six (LEGIARTI000006764071), sans les deux
+    # ans que la Cnav ajoutait. À 64 ans, trois années avant 67 ans, 15 %.
+    ("1955-01-01", "62", "guerre=30"): (16_627.54, 1.0),
+    ("1955-01-01", "62", "guerre=29"): (12_470.66, 0.75),
+    ("1955-01-01", "64", ""): (15_444.46, 0.85),
+    ("1955-01-01", "64", "guerre=8"): (18_169.96, 1.0),
     # Né le 1er janvier 1958, inapte, pension au 1er janvier 2020, à 62 ans :
     # 17 702,55 €, au lieu de 17 702,5513 × 0,75 = 13 276,91 €.
     ("1958-01-01", "62", "inaptitude"): (17_702.55, 1.0),
@@ -265,10 +274,11 @@ def test_la_cavamac_sert_sans_minoration_l_inapte_et_les_categories_de_ses_statu
     (JORFARTI000054436046). L'inapte et l'ancien déporté ou interné sont servis
     « sans application d'un coefficient de minoration » dès l'âge de
     L. 161-17-2, l'inapte dès 62 ans depuis le 1er septembre 2023 ; l'ancien
-    combattant ou prisonnier de guerre du 5° de L. 351-8, aux âges de D. 351-2,
-    depuis les statuts de 2024. Le modèle leur opposait la minoration de
-    l'assuré valide, 25 % à 62 ans (corrigé le 14 novembre 2026). Servi par le
-    portage, confronté au témoin des servis."""
+    combattant ou prisonnier de guerre, aux âges du décret n° 74-436 (article
+    15, c), puis du 5° de L. 351-8 et de D. 351-2 depuis septembre 2023. Le
+    modèle leur opposait la minoration de l'assuré valide, 25 % à 62 ans
+    (corrigé le 14 novembre 2026 ; l'ancien combattant de 2011 à 2023, le 28
+    décembre). Servi par le portage, confronté au témoin des servis."""
     assert _ecarts_de_la_cavamac(CAVAMAC_SANS_MINORATION) == {}
 
 

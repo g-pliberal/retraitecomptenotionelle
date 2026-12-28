@@ -344,6 +344,17 @@ def test_l_invalide_part_a_soixante_ans():
     assert not parti("1928-03-15", "59", "38", interruptions="1982:1987:invalidite")["liquidation_ouverte"]
 
 
+@pytest.mark.parametrize("naissance, liquidation, pensionne", [
+    ("1928-03-15", "60", "1982-04"),
+    # Le 1er janvier 2003, après avoir plaidé toute l'année où sa pension a commencé.
+    ("1941-12-15", "61", "2002-01"),
+])
+def test_l_invalide_revenu_au_barreau_attend_soixante_cinq_ans(naissance, liquidation, pensionne):
+    """« Le service de la pension d'invalidité est supprimé ou suspendu en cas de reprise
+    d'une activité professionnelle » (R. 723-55) : il a plaidé jusqu'au départ qu'il demande."""
+    assert not parti(naissance, liquidation, "30", invalidite=pensionne)["liquidation_ouverte"]
+
+
 def test_l_invalide_d_un_autre_regime_attend_l_age_de_l_avocat_valide():
     """R. 723-55 est la pension d'invalidité des « avocats ». Avocat de vingt-cinq à
     quarante-sept ans, puis salarié, invalide à cinquante-trois ans : la sienne est du régime

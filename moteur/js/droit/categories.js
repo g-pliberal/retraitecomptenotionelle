@@ -50,12 +50,13 @@ export function ageDuTauxPlein(moteur, carriere) {
 }
 
 /**
- * L'âge dès lequel l'ancien combattant ou prisonnier de guerre a le taux plein,
- * selon les mois de sa captivité et de ses services militaires en temps de
- * guerre ; `null` sous le premier palier. Voir `age_des_anciens_combattants`
- * du Python.
+ * L'âge dès lequel l'ancien combattant ou prisonnier de guerre a le taux plein
+ * dans `regime`, selon les mois de sa captivité et de ses services militaires en
+ * temps de guerre ; `null` sous le premier palier. L'écart de l'âge légal à
+ * soixante ans ne s'y ajoute que dans les régimes que la version nomme : la
+ * pratique d'une caisse, que le décret n'écrit pas.
  */
-export function ageDesAnciensCombattants(moteur, regle, carriere, mois) {
+export function ageDesAnciensCombattants(moteur, regle, carriere, mois, regime = null) {
   let retenu = null;
   for (const palier of regle.paliers) {
     if (mois >= Math.trunc(Number(palier.des_mois))) {
@@ -76,7 +77,7 @@ export function ageDesAnciensCombattants(moteur, regle, carriere, mois) {
     age = ageDuTauxPlein(moteur, carriere) - Number(retenu.avant_l_age_du_taux_plein);
   }
   const decalage = regle.decalage_age_legal ?? null;
-  if (decalage !== null) {
+  if (decalage !== null && decalage.regimes.includes(regime)) {
     age += Math.max(0.0, Math.min(ageLegal(moteur, carriere) - 60.0, Number(decalage.au_plus)));
   }
   return Math.max(age, Number(regle.age_minimum ?? 0.0));
@@ -119,9 +120,9 @@ export function chomeurAuxDatesDeLaVersion(carriere, chomage) {
 
 /**
  * L'assuré remplit-il, à la date d'effet, les conditions que la version de la
- * fiche `nom` écrit ? Voir `remplit` du Python.
+ * fiche `nom` écrit, dans ce `regime` ? Voir `remplit` du Python.
  */
-export function remplit(moteur, nom, regle, carriere, durees, ageLiquidation) {
+export function remplit(moteur, nom, regle, carriere, durees, ageLiquidation, regime = null) {
   if (nom === FICHE_DES_CHOMEURS_DE_1982) {
     // « une durée d'assurance au moins égale à quarante trimestres » « dans le
     // régime général ou dans ce régime et un ou plusieurs autres régimes
@@ -138,7 +139,7 @@ export function remplit(moteur, nom, regle, carriere, durees, ageLiquidation) {
     if (!mois) {
       return false;
     }
-    const age = ageDesAnciensCombattants(moteur, regle, carriere, mois);
+    const age = ageDesAnciensCombattants(moteur, regle, carriere, mois, regime);
     return age !== null && ageLiquidation + 1e-9 >= age;
   }
   const travail = carriere.travailManuel;
@@ -396,7 +397,7 @@ export function tauxPleinParCategorie(moteur, regime, carriere, durees, ageLiqui
   for (const nom of noms) {
     const regle = moteur.fichesDatees.regle(nom, date);
     if (regle && regle.existe && regle.regimes.includes(regime)
-        && remplit(moteur, nom, regle, carriere, durees, ageLiquidation)) {
+        && remplit(moteur, nom, regle, carriere, durees, ageLiquidation, regime)) {
       return nom;
     }
   }

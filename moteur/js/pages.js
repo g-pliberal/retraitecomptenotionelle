@@ -1531,7 +1531,7 @@ function invaliditeFormulaire(saisie) {
       "titulaire de la carte", {},
       "Le taux plein quelle que soit votre durée d'assurance, à l'âge légal, à "
       + "soixante ans avant 1983, au régime général, chez les salariés agricoles, les "
-      + "artisans et les commerçants."),
+      + "artisans, les commerçants et, depuis 2004, les libéraux et les avocats."),
     g.champ("guerre", "Captivité ou services de guerre",
       saisie.mois_de_guerre === null ? "" : String(saisie.mois_de_guerre),
       "en mois", "number", { min: "1", max: String(MOIS_DE_GUERRE_MAXIMUM), step: "1" },

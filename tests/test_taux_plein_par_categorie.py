@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from retraite_notionnelle.types_du_pont.carriere import Metier
-from retraite_notionnelle.web.site import ErreurSite
+from retraite_notionnelle.web.site import ErreurSite, rendre
 
 from facade import Carriere, Simulateur, categories, commun
 
@@ -72,13 +72,14 @@ def test_les_fiches_datent_chaque_categorie(simulateur):
     assert _regle(simulateur, combattants, "1974-06-01")["age_minimum"] == 63
 
 
-def _age_combattant(simulateur, date: str, naissance: int, mois: int) -> float | None:
+def _age_combattant(simulateur, date: str, naissance: int, mois: int,
+                    regime: str = "regime_general") -> float | None:
     carriere = simulateur.carriere_simple(
         annee_naissance=naissance, sexe="H", affiliation="salarie_prive_non_cadre",
         age_debut=20, age_liquidation=62)
     regle = _regle(simulateur, categories.FICHE_DES_ANCIENS_COMBATTANTS, date)
     return categories.age_des_anciens_combattants(
-        simulateur.scenario_actuel, regle, carriere, mois)
+        simulateur.scenario_actuel, regle, carriere, mois, regime)
 
 
 @pytest.mark.parametrize("mois, age", [(5, None), (6, 64), (17, 64), (18, 63), (30, 62),
@@ -98,6 +99,13 @@ def test_les_paliers_du_decret_de_1974(simulateur, mois, age):
 ])
 def test_la_caisse_ajoutait_deux_ans_depuis_2010(simulateur, naissance, mois, age):
     assert _age_combattant(simulateur, "2020-01-01", naissance, mois) == pytest.approx(age)
+
+
+def test_les_deux_ans_ne_sont_que_de_la_cnav(simulateur):
+    """La circulaire dit la pratique de la caisse des salariés ; D. 351-2 ne l'écrit pas :
+    l'avocat et le libéral ont l'âge du décret."""
+    for regime in ("cnavpl", "cnbf", "cnbf_complementaire"):
+        assert _age_combattant(simulateur, "2020-01-01", 1955, 6, regime) == 64
 
 
 @pytest.mark.parametrize("naissance, mois, age", [
@@ -427,6 +435,15 @@ def test_la_saisie_porte_les_trois_titres_et_les_reecrit():
     assert saisie.invalidite_declaree()["mois_de_guerre"] == 30
     with pytest.raises(ErreurSite, match=refus_de_la_saisie("")):
         saisie_du_portage({"naissance": "1940", "liquidation": "62", "guerre": "0"})
+
+
+def test_l_aide_du_deporte_nomme_aussi_les_liberaux_et_les_avocats():
+    """L. 643-4 et L. 723-10-2 du code de la sécurité sociale, depuis le 1er janvier 2004 :
+    « Anciens déportés et internés titulaires de la carte de déporté ou interné » parmi les
+    pensions « liquidées sans coefficient de réduction »."""
+    aide = " ".join(rendre("/simuler", {})[1].split())
+    assert ("les artisans, les commerçants et, depuis 2004, les libéraux et les avocats"
+            in aide)
 
 
 # -- les deux moteurs -----------------------------------------------------------

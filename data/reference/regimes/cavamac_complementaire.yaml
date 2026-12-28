@@ -136,11 +136,12 @@ liquidation:
       (premier alinéa : `surcote_points`, vingt trimestres comptés par
       années pleines). « Majoré de 10 % au profit de l'adhérent ayant eu au
       moins trois enfants » (article 18). SANS MINORATION dès l'âge de
-      L. 161-17-2 (article 15, a et b) : l'inapte
-      (`age_sans_coefficient_de_l_inapte`) et l'ancien déporté ou interné
-      (`categories_sans_coefficient`). RESTENT MINORÉS, faute de saisie :
-      l'ancien combattant du décret n° 74-436 (article 15, c), le grand
-      invalide (d), l'invalide professionnel à 66 % (e). NON PORTÉES : la
+      L. 161-17-2 (article 15, a à c) : l'inapte
+      (`age_sans_coefficient_de_l_inapte`), l'ancien déporté ou interné et,
+      aux âges du décret n° 74-436, l'ancien combattant ou prisonnier de
+      guerre (`categories_sans_coefficient`). RESTENT MINORÉS, faute de
+      saisie : le grand invalide (d), l'invalide professionnel à 66 % (e).
+      NON PORTÉES : la
       majoration de 5 % par enfant handicapé à charge (article 19) ; la
       LONGUE CARRIÈRE de la base n'ouvre rien ici avant l'âge de
       L. 161-17-2, quand le modèle sert la complémentaire dès que la base
@@ -170,7 +171,7 @@ liquidation:
     surcote_pas_trimestres: 4
     surcote_trimestres_maximum: 20
     age_sans_coefficient_de_l_inapte: age_legal_par_generation
-    categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion, majoration_enfants]
   - du: 2023-09-01
     au: 2024-01-01

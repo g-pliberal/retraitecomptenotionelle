@@ -59,7 +59,8 @@ class _Regles_carriere:
 class _Regles_categories:
     """``droit.categories``."""
     @staticmethod
-    def age_des_anciens_combattants(moteur, regle, carriere, mois) -> float | None: ...
+    def age_des_anciens_combattants(
+            moteur, regle, carriere, mois, regime=None) -> float | None: ...
     @staticmethod
     def age_legal(moteur, carriere) -> float: ...
 
