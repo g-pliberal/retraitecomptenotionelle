@@ -1,12 +1,12 @@
 """Rassemble ce que les travaux d'une course de GitHub ont laissé.
 
 La course (`.github/workflows/tests.yml`) joue la suite en tranches, chacune
-sur sa machine, et la garde des présomptions sur une autre (action 135). Le
+sur sa machine, et la garde des présomptions de même (action 135). Le
 dernier travail reçoit de chacun un dossier — `tranche-1`, `tranche-2`…,
-`garde` — où il a écrit son issue et sa durée (`issue.txt` : le code de
+`garde-1`… — où il a écrit son issue et sa durée (`issue.txt` : le code de
 sortie de pytest, puis les secondes), sa sortie (`suite.txt`, `garde.txt`)
-et, pour une tranche, ses durées test par test (`durees.xml`). Ce script en
-tire ce que `scripts/publier_fabrique.sh` attend :
+et, pour une tranche de la suite, ses durées test par test (`durees.xml`). Ce
+script en tire ce que `scripts/publier_fabrique.sh` attend :
 
     python3 scripts/rassembler_course.py <dossier> >> "$GITHUB_OUTPUT"
 
@@ -14,14 +14,15 @@ tire ce que `scripts/publier_fabrique.sh` attend :
   sinon — une tranche qui n'a rien rendu n'a pas joué ses tests —, `skipped`
   si la fabrique a échoué ; `garde`, de même ;
 - `durees` : ce que la fabrique, la suite — sa tranche la plus longue —,
-  chaque tranche et la garde ont duré, en secondes ;
+  chacune de ses tranches et la garde — sa plus longue — ont duré, en
+  secondes ;
 - `durees_suite` : le tableau des durées par fichier de tests
   (`scripts/durees_suite.py`), écrit quand chaque tranche a rendu les siennes :
   la course en refait une colonne, sans mémoire des calculs ou avec ;
 - `<dossier>/suite.txt` et `<dossier>/garde.txt` : les sorties, bout à bout.
 
-Entrées, par l'environnement : TRANCHES, le nombre de tranches ; FABRICATION,
-l'issue de la fabrique ; DUREE_FABRIQUE, ses secondes ; MEMOIRE, la clé de la
+Entrées, par l'environnement : TRANCHES et TRANCHES_DE_LA_GARDE, les nombres de
+tranches ; FABRICATION, l'issue de la fabrique ; DUREE_FABRIQUE, ses secondes ; MEMOIRE, la clé de la
 mémoire des calculs reprise, vide si la course est partie sans.
 
 Il tourne sous le Python de la machine, sans le paquet ni PyYAML.
@@ -50,31 +51,38 @@ def _issue(dossier: Path) -> tuple[bool, str] | None:
     return code == "0", secondes
 
 
-def rassembler(dossier: Path, tranches: int, fabrication: str, duree_fabrique: str,
-               memoire: str, avant: str = "") -> dict[str, str]:
+def _reunir(dossier: Path, prefixe: str, nom: str, tranches: int) -> tuple[bool, dict[int, str]]:
+    """Les tranches de la suite (``tranche``), ou de la garde : vertes, toutes,
+    et ce que chacune a duré ; leurs sorties, bout à bout, dans ``<nom>.txt``."""
+    sortie, issues = [], {}
+    for rang in range(1, tranches + 1):
+        tranche = dossier / f"{prefixe}-{rang}"
+        issue = _issue(tranche)
+        if issue is None:
+            sortie.append(f"ERROR la tranche {rang} de la {nom} n'a rien rendu\n")
+            continue
+        issues[rang] = issue
+        if (tranche / f"{nom}.txt").is_file():
+            sortie.append((tranche / f"{nom}.txt").read_text(encoding="utf-8"))
+    (dossier / f"{nom}.txt").write_text("".join(sortie), encoding="utf-8")
+    vertes = len(issues) == tranches and all(verte for verte, _ in issues.values())
+    return vertes, {rang: secondes for rang, (_, secondes) in issues.items()}
+
+
+def rassembler(dossier: Path, tranches: int, tranches_de_la_garde: int, fabrication: str,
+               duree_fabrique: str, memoire: str, avant: str = "") -> dict[str, str]:
     durees = [f"fabrique={duree_fabrique}"] if duree_fabrique else []
     if fabrication != "success":
         return {"suite": "skipped", "garde": "skipped", "durees": " ".join(durees),
                 "durees_suite": ""}
     dossier.mkdir(parents=True, exist_ok=True)
-    sortie, issues = [], {}
-    for rang in range(1, tranches + 1):
-        tranche = dossier / f"tranche-{rang}"
-        issues[rang] = _issue(tranche)
-        if issues[rang] is None:
-            sortie.append(f"ERROR la tranche {rang} de la suite n'a rien rendu\n")
-        elif (tranche / "suite.txt").is_file():
-            sortie.append((tranche / "suite.txt").read_text(encoding="utf-8"))
-    (dossier / "suite.txt").write_text("".join(sortie), encoding="utf-8")
-    rendues = {rang: issue for rang, issue in issues.items() if issue}
-    if rendues:
-        durees.append(f"suite={max(int(secondes) for _, secondes in rendues.values())}")
-    durees += [f"tranche_{rang}={secondes}" for rang, (_, secondes) in rendues.items()]
-    garde = _issue(dossier / "garde")
-    if garde:
-        durees.append(f"garde={garde[1]}")
-        (dossier / "garde.txt").write_text(
-            (dossier / "garde" / "garde.txt").read_text(encoding="utf-8"), encoding="utf-8")
+    suite, de_la_suite = _reunir(dossier, "tranche", "suite", tranches)
+    garde, de_la_garde = _reunir(dossier, "garde", "garde", tranches_de_la_garde)
+    if de_la_suite:
+        durees.append(f"suite={max(map(int, de_la_suite.values()))}")
+    durees += [f"tranche_{rang}={secondes}" for rang, secondes in de_la_suite.items()]
+    if de_la_garde:
+        durees.append(f"garde={max(map(int, de_la_garde.values()))}")
     tableau = ""
     releves = [dossier / f"tranche-{rang}" / "durees.xml" for rang in range(1, tranches + 1)]
     if all(releve.is_file() for releve in releves):
@@ -83,9 +91,8 @@ def rassembler(dossier: Path, tranches: int, fabrication: str, duree_fabrique: s
                                                       avec_memoire=bool(memoire)),
                                  encoding="utf-8")
     return {
-        "suite": "success" if len(rendues) == tranches
-                 and all(verte for verte, _ in rendues.values()) else "failure",
-        "garde": "success" if garde and garde[0] else "failure",
+        "suite": "success" if suite else "failure",
+        "garde": "success" if garde else "failure",
         "durees": " ".join(durees),
         "durees_suite": tableau,
     }
@@ -93,6 +100,7 @@ def rassembler(dossier: Path, tranches: int, fabrication: str, duree_fabrique: s
 
 if __name__ == "__main__":
     rendu = rassembler(Path(sys.argv[1]), int(os.environ["TRANCHES"]),
+                       int(os.environ["TRANCHES_DE_LA_GARDE"]),
                        os.environ.get("FABRICATION", ""),
                        os.environ.get("DUREE_FABRIQUE", ""), os.environ.get("MEMOIRE", ""),
                        TABLEAU.read_text(encoding="utf-8") if TABLEAU.is_file() else "")

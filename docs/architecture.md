@@ -1798,14 +1798,16 @@ ligne au journal des verdicts, `.github/verdicts.tsv`) : une session ne passe
 avant d'envoyer que les tests de ce qui vient de changer
 (`.claude/rules/tests.md`), le premier niveau quand c'est le calcul. Une
 course lancée par un envoi reprend la mémoire des calculs (`.cache/calculs`, `memoire.py`) de la
-dernière course verte faite sur le même modèle, et elle seule : sa clé est
-l'empreinte sous laquelle la mémoire garde chaque calcul, et, le modèle
+dernière course faite sur le même modèle, verte ou rouge, et elle seule : sa
+clé est l'empreinte sous laquelle la mémoire garde chaque calcul, et, le modèle
 retouché, la course part sans mémoire, comme toute course lancée à la main
-(action 135). La course se partage entre plusieurs machines : la fabrique
-d'abord ; puis la suite, en tranches de fichiers entiers (`--tranche`,
-`pytest_parallele.py`), et la garde des présomptions, chacune sur la sienne,
-sur le commit, les fichiers et les calculs de la fabrique ; puis le travail
-qui publie (`scripts/rassembler_course.py`, `scripts/publier_fabrique.sh`).
+(action 135). La course se partage entre plusieurs machines : de front, la
+fabrique, la suite, en tranches de fichiers entiers (`--tranche`,
+`pytest_parallele.py`), et la garde des présomptions, en tranches elle aussi ;
+si la fabrique a refait un fichier, la suite et la garde se rejouent sur le
+commit, les fichiers et les calculs de la fabrique, et la suite sur ceux des
+tranches parties de front ; puis le travail qui publie
+(`scripts/rassembler_course.py`, `scripts/publier_fabrique.sh`).
 Le verdict porte ce que chaque travail a duré, et se publie même si une
 session a envoyé pendant la course : seul alors, sur la nouvelle tête, les
 fichiers refaits attendant la course suivante ; le hook d'ouverture compte

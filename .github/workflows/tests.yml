@@ -12,9 +12,9 @@
 #    chiffres ancrés de la prose ;
 # 2. la suite complète, `python -m pytest`, les joue, en tranches, chacune sur
 #    sa machine, pendant que la garde des présomptions rejoue les tests rapides
-#    sous d'autres présomptions, sur une autre (action 135) : sur une seule
-#    machine, la course sans mémoire tenait 47 minutes le 14 novembre 2026,
-#    dont 36 pour la suite. Chaque travail reprend le commit que la fabrique a
+#    sous d'autres présomptions, en tranches elle aussi (action 135) : sur une
+#    seule machine, la course sans mémoire tenait 47 minutes le 14 novembre
+#    2026, dont 36 pour la suite. Chaque travail reprend le commit que la fabrique a
 #    refait, ses fichiers et ses calculs, non la tête du moment ;
 # 3. `scripts/publier_fabrique.sh` commite, sous l'identité noreply du robot,
 #    le verdict (`.github/etat_suite.yaml`, que le hook SessionStart affiche à
@@ -37,9 +37,10 @@
 # la place à la sienne, qui vérifie tout (`relevee`).
 #
 # Une course lancée par un envoi reprend la mémoire des calculs
-# (`.cache/calculs`) de la dernière course verte faite sur le même modèle
-# (action 135) : la fabrique et la suite y passent de dix-neuf minutes à neuf.
-# Que le modèle bouge, et elle part sans mémoire. Chaque course écrit ce que
+# (`.cache/calculs`) de la dernière course faite sur le même modèle, verte ou
+# rouge (action 135) : la fabrique et la suite y passent de dix-neuf minutes à
+# neuf. Que le modèle bouge, et elle part sans mémoire ; ce que la suite partie
+# de front calcule alors, celle qui rejoue le reprend. Chaque course écrit ce que
 # chaque fichier de tests a duré (`.github/durees_suite.tsv`), sans mémoire ou
 # avec, où les tranches de la suivante se pèsent (`--tranche`,
 # `pytest_parallele.py`).
@@ -65,9 +66,11 @@ permissions:
   pages: read
 
 # Le nombre de tranches de la suite : celui des machines qui la jouent
-# (`matrix.tranche`, plus bas ; `tests/test_outillage.py` tient les deux).
+# (`matrix.tranche`, plus bas ; `tests/test_outillage.py` tient les deux), et
+# celui de la garde.
 env:
   TRANCHES: 8
+  TRANCHES_DE_LA_GARDE: 2
 
 jobs:
   # Le commit de la course, celui de l'envoi, que chaque travail reprend. Si une
@@ -144,8 +147,8 @@ jobs:
       # Seuls les calculs gardés se reprennent : ni la mémoire de la fabrique
       # (`.cache/fabrique.json`), ni les réussites des tests (`.cache/tests`),
       # qui feraient sauter des étapes et des tests. La mémoire ne s'écrit
-      # qu'au bout d'une course verte, et d'un envoi sur main, par le travail
-      # qui publie : lancée à la main, la course ne reprend ni ne garde rien.
+      # qu'au bout de la course d'un envoi sur main, par le travail qui
+      # publie : lancée à la main, la course ne reprend ni ne garde rien.
       - name: La mémoire des calculs
         id: memoire
         if: github.event_name == 'push'
@@ -248,7 +251,7 @@ jobs:
         run: pip install -e '.[dev]'
 
       # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
-      # la dernière course verte sur le même modèle.
+      # la dernière course sur le même modèle.
       - name: L'empreinte du modèle
         id: empreinte
         if: env.PREFIXE != ''
@@ -265,18 +268,31 @@ jobs:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
 
+      # Les calculs que les tranches parties de front ont faits, sur le même
+      # modèle : la suite qui rejoue les refaisait tous.
+      - &calculs_de_front
+        uses: actions/download-artifact@v7
+        if: env.PREFIXE == ''
+        continue-on-error: true
+        with:
+          pattern: front-tranche-*
+          path: ${{ runner.temp }}/front
+
       # Les fichiers que la fabrique a refaits, la mémoire de ses calculs et
-      # la sienne ;
+      # la sienne, et les calculs partis de front ;
       # le témoin `reprise` date ce qui se calcule après.
-      - name: Reprendre la fabrique
+      - &reprendre
+        name: Reprendre la fabrique
         id: reprendre
         run: |
           if [ -s "$RUNNER_TEMP/fabrique/fabrique.patch" ]; then
             git apply --index "$RUNNER_TEMP/fabrique/fabrique.patch"
           fi
-          if [ -f "$RUNNER_TEMP/fabrique/calculs.tar" ]; then
-            tar -xf "$RUNNER_TEMP/fabrique/calculs.tar"
-          fi
+          for calculs in "$RUNNER_TEMP"/fabrique/calculs.tar "$RUNNER_TEMP"/front/*/calculs.tar; do
+            if [ -f "$calculs" ]; then
+              tar -xf "$calculs"
+            fi
+          done
           if [ -f "$RUNNER_TEMP/fabrique/fabrique.json" ]; then
             mkdir -p .cache
             cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
@@ -342,11 +358,13 @@ jobs:
         if: steps.suite.outcome != 'success'
         run: exit 1
 
+  # Après la fabrique, et la suite partie de front, dont elle reprend les
+  # calculs ; la nuit, rien n'est parti de front.
   suite:
-    needs: [depart, fabrique]
+    needs: [depart, fabrique, suite_de_front]
     if: >-
-      needs.fabrique.outputs.issue == 'success'
-      && (github.event_name != 'push' || needs.fabrique.outputs.refait == 'oui')
+      ${{ !cancelled() && needs.fabrique.outputs.issue == 'success'
+      && (github.event_name != 'push' || needs.fabrique.outputs.refait == 'oui') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -360,7 +378,8 @@ jobs:
   # jour de naissance, l'année des enfants ou du mariage — y tombe dès sa
   # naissance. Son verdict s'écrit à part dans `.github/etat_suite.yaml` : il
   # ne retient pas les fichiers fabriqués, justes si la suite est verte, mais
-  # rend la course rouge.
+  # rend la course rouge. En tranches, comme la suite : seule sur sa machine,
+  # elle finissait la dernière.
   garde_de_front:
     needs: depart
     if: github.event_name == 'push' && needs.depart.outputs.relevee != 'oui'
@@ -371,6 +390,10 @@ jobs:
     env:
       PREFIXE: front-
       FABRIQUE_DE_FRONT: "1"
+    strategy: &tranches_de_la_garde
+      fail-fast: false
+      matrix:
+        tranche: [1, 2]
     steps: &garde
       - uses: actions/checkout@v7
         with:
@@ -390,7 +413,7 @@ jobs:
         run: pip install -e '.[dev]'
 
       # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
-      # la dernière course verte sur le même modèle.
+      # la dernière course sur le même modèle.
       - name: L'empreinte du modèle
         id: empreinte
         if: env.PREFIXE != ''
@@ -407,32 +430,18 @@ jobs:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
 
-      # Les fichiers que la fabrique a refaits, la mémoire de ses calculs et
-      # la sienne ;
-      # le témoin `reprise` date ce qui se calcule après.
-      - name: Reprendre la fabrique
-        id: reprendre
-        run: |
-          if [ -s "$RUNNER_TEMP/fabrique/fabrique.patch" ]; then
-            git apply --index "$RUNNER_TEMP/fabrique/fabrique.patch"
-          fi
-          if [ -f "$RUNNER_TEMP/fabrique/calculs.tar" ]; then
-            tar -xf "$RUNNER_TEMP/fabrique/calculs.tar"
-          fi
-          if [ -f "$RUNNER_TEMP/fabrique/fabrique.json" ]; then
-            mkdir -p .cache
-            cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
-          fi
-          touch "$RUNNER_TEMP/reprise"
+      - *reprendre
 
       - name: La garde des présomptions
         id: garde
         continue-on-error: true
         shell: bash
+        env:
+          TRANCHE: ${{ matrix.tranche }}
         run: |
           mkdir -p "$RUNNER_TEMP/garde"
           trap 'echo "$? $SECONDS" > "$RUNNER_TEMP/garde/issue.txt"' EXIT
-          PRESOMPTIONS_DECALEES=1 python -m pytest -m rapide -rfE 2>&1 | tee "$RUNNER_TEMP/garde/garde.txt"
+          PRESOMPTIONS_DECALEES=1 python -m pytest -m rapide --tranche "$TRANCHE/$TRANCHES_DE_LA_GARDE" -rfE --durations=25 2>&1 | tee "$RUNNER_TEMP/garde/garde.txt"
 
       # Les calculs faits ici en plus de ceux de la fabrique : le travail qui
       # publie les réunit, pour la mémoire de la course suivante.
@@ -447,7 +456,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: ${{ env.PREFIXE }}garde
+          name: ${{ env.PREFIXE }}garde-${{ matrix.tranche }}
           path: ${{ runner.temp }}/garde
           retention-days: 1
 
@@ -458,12 +467,13 @@ jobs:
   garde:
     needs: [depart, fabrique]
     if: >-
-      needs.fabrique.outputs.issue == 'success'
-      && (github.event_name != 'push' || needs.fabrique.outputs.refait == 'oui')
+      ${{ !cancelled() && needs.fabrique.outputs.issue == 'success'
+      && (github.event_name != 'push' || needs.fabrique.outputs.refait == 'oui') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       PREFIXE: ""
+    strategy: *tranches_de_la_garde
     steps: *garde
 
   # Le verdict, les fichiers refaits, la mémoire des calculs et le site : ce
@@ -495,6 +505,8 @@ jobs:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
 
+      - *calculs_de_front
+
       - uses: actions/download-artifact@v7
         continue-on-error: true
         with:
@@ -504,33 +516,20 @@ jobs:
       - uses: actions/download-artifact@v7
         continue-on-error: true
         with:
-          name: ${{ env.PREFIXE }}garde
-          path: ${{ runner.temp }}/course/garde
+          pattern: ${{ env.PREFIXE }}garde-*
+          path: ${{ runner.temp }}/course
 
       - name: Les tranches sous leur nom
         id: nommer
         if: env.PREFIXE != ''
         run: |
-          for tranche in "$RUNNER_TEMP/course/$PREFIXE"tranche-*; do
+          for tranche in "$RUNNER_TEMP/course/$PREFIXE"*; do
             if [ -d "$tranche" ]; then
               mv "$tranche" "$RUNNER_TEMP/course/${tranche##*/"$PREFIXE"}"
             fi
           done
 
-      - name: Reprendre la fabrique
-        id: reprendre
-        run: |
-          if [ -s "$RUNNER_TEMP/fabrique/fabrique.patch" ]; then
-            git apply --index "$RUNNER_TEMP/fabrique/fabrique.patch"
-          fi
-          if [ -f "$RUNNER_TEMP/fabrique/calculs.tar" ]; then
-            tar -xf "$RUNNER_TEMP/fabrique/calculs.tar"
-          fi
-          if [ -f "$RUNNER_TEMP/fabrique/fabrique.json" ]; then
-            mkdir -p .cache
-            cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
-          fi
-          touch "$RUNNER_TEMP/reprise"
+      - *reprendre
 
       - name: Réunir les calculs de la course
         id: calculs
@@ -551,8 +550,10 @@ jobs:
           MEMOIRE: ${{ needs.fabrique.outputs.memoire }}
         run: python scripts/rassembler_course.py "$RUNNER_TEMP/course" >> "$GITHUB_OUTPUT"
 
+      # Verte ou rouge : chaque calcul est rangé sous l'empreinte du modèle qui
+      # l'a fait, et la réparation d'un test ou d'un texte les reprend.
       - name: Garder la mémoire des calculs
-        if: github.event_name == 'push' && steps.course.outputs.suite == 'success' && steps.course.outputs.garde == 'success'
+        if: github.event_name == 'push' && needs.fabrique.outputs.modele != ''
         uses: actions/cache/save@v6
         with:
           path: .cache/calculs

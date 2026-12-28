@@ -25,6 +25,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+import pytest
+
 from .somme import somme_ordonnee
 
 #: Le poids, en octets, au-delà duquel des fichiers visés se répartissent eux
@@ -51,8 +53,6 @@ def pytest_addoption(parser):
 
 def lire_tranche(choix: str) -> tuple[int, int]:
     """``2/4`` : la deuxième de quatre tranches."""
-    import pytest
-
     try:
         rang, nombre = (int(partie) for partie in choix.split("/"))
     except ValueError:
@@ -97,9 +97,11 @@ def repartir(fichiers, durees, tranches: int) -> dict[str, int]:
     return partage
 
 
+@pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(config, items):
     """Sous ``--tranche``, n'en garde que les tests ; les autres sont écartés,
-    et comptés comme tels."""
+    et comptés comme tels. En dernier, pour partager ce que ``-m`` a choisi :
+    les tranches de la garde des présomptions, qui joue ``-m rapide``."""
     choix = config.getoption("tranche", None)
     if not choix:
         return

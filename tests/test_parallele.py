@@ -6,6 +6,10 @@ travail de la course de GitHub (``--tranche 2/4``, action 135)."""
 
 from __future__ import annotations
 
+import re
+import subprocess
+import sys
+
 import pytest
 
 from retraite_notionnelle import pytest_parallele as greffon
@@ -117,3 +121,26 @@ def test_chaque_test_se_joue_dans_une_tranche_et_une_seule(tmp_path):
     config = _Config(tmp_path, None)
     greffon.pytest_collection_modifyitems(config, tests)
     assert len(tests) == len(noms) and not config.ecartes
+
+
+def test_les_tranches_de_la_garde_se_partagent_les_seuls_tests_rapides(tmp_path):
+    """La garde des présomptions joue ``-m rapide`` en tranches : le partage se
+    fait entre les tests que ``-m`` a choisis. Fait avant ce choix, il
+    donnerait ici les deux fichiers rapides à la même machine : a, lent, vaut
+    10 secondes, et b et c, rapides, 5 et 4."""
+    (tmp_path / ".github").mkdir()
+    (tmp_path / greffon.DUREES).write_text(
+        "test_a.py\t10\ntest_b.py\t5\ntest_c.py\t4\n", encoding="utf-8")
+    (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers =\n    rapide\n", encoding="utf-8")
+    for nom, marque in {"a": "", "b": "@pytest.mark.rapide\n",
+                        "c": "@pytest.mark.rapide\n"}.items():
+        (tmp_path / f"test_{nom}.py").write_text(
+            f"import pytest\n\n{marque}def test_{nom}():\n    pass\n", encoding="utf-8")
+    joues = []
+    for rang in (1, 2):
+        sortie = subprocess.run(
+            [sys.executable, "-m", "pytest", "-p", "retraite_notionnelle.pytest_parallele",
+             "-p", "no:cacheprovider", "-n0", "-m", "rapide", "--tranche", f"{rang}/2", "-v"],
+            cwd=tmp_path, capture_output=True, text=True, check=True).stdout
+        joues.append(re.findall(r"test_\w\.py::test_\w", sortie))
+    assert joues == [["test_b.py::test_b"], ["test_c.py::test_c"]]
