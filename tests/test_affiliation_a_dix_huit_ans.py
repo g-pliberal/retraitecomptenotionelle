@@ -99,6 +99,15 @@ def test_ses_services_partent_du_mois_de_l_affiliation(simulateur, statut, naiss
     assert date_entree(carriere, statut) == DateMois(*admission)
 
 
+def test_l_annee_de_ses_dix_huit_ans_se_partage_au_mois(simulateur):
+    """Né en juillet 1955, admis à dix-sept ans, parti à cinquante-cinq en juillet 2010 : à la
+    SNCF, trente-sept ans, 148 trimestres ; au régime général, ses six mois de 1972 et ses six
+    mois de 1973, au salaire moyen, en valident quatre chaque année (R. 351-9)."""
+    pensions = _pensions(simulateur, (1955, 7), (CHEMINOT, (1972, 7)), depart=(2010, 7))
+    assert _trimestres(pensions["sncf"]) == 37 * 4
+    assert _trimestres(pensions["regime_general"]) == 2 * 4
+
+
 def test_la_date_d_admission_reste_la_sienne(simulateur):
     """Admis en juin 2008, à dix-sept ans, affilié à dix-huit, en février 2009 : son admission,
     « prononcée avant le 1er janvier 2009 », lui garde la bonification de conduite (décret

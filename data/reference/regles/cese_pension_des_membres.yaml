@@ -413,10 +413,12 @@ code:
     membre_cese route les membres entrés depuis le 1er septembre 2023 au régime général
     et à l'Ircantec ; en deçà de vingt trimestres au
     régime, le paramètre `allocation_viagere` de la dernière période de liquidation
-    réduit de moitié les annuités de 2016 et suivantes (articles 8 et 20).
+    réduit de moitié les annuités de 2016 et suivantes (articles 8 et 20). L'assiette est la
+    moyenne de celles du mandat, revalorisées, où une année pèse les mois qu'elle a servis
+    (`salaireDeReference`).
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee, enAllocationViagere ;
+    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee, enAllocationViagere, salaireDeReference ;
     moteur/js/droit/completer.js : completer ; moteur/js/droit/reversion.js :
     reversionDuCese
   parametres: >-
@@ -461,6 +463,10 @@ historique:
   trimestres qui mesurent l'annuité devenaient la durée du taux plein des autres
   régimes de la carrière. Né en 1970, libéral de 24 à 64 ans : 172 trimestres au lieu
   de 165, la CNAVPL sert 10 619 € par an au lieu de 11 712. Relu sur Opus 5.6.
+- >-
+  2026-12-28 — une année partielle de mandat ne pèse plus comme une entière dans l'assiette
+  moyenne (action 193, comme les députés) : membre de juillet 2002 à juin 2017, né en janvier 1950
+  et parti en janvier 2018, 16 384,71 € par an au lieu de 16 208,33 €.
 effet: >-
   Les anciens membres du CESE désignés avant le 1er septembre 2023 : leurs annuités
   d'avant 2014 se liquident désormais à leur pourcentage, aux coupures de l'année

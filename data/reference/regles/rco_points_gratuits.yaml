@@ -59,6 +59,11 @@ historique:
 - >-
   2026-10-04 — les points du V et du VI de L. 732-56, 66 par an et dix-sept
   annuités au plus, lus : fiche `rco_points_gratuits_66`, non modélisée.
+- >-
+  2026-12-28 — la qualité de l'année est celle du 1er janvier (code rural, R. 731-57 ; action
+  193) : le statut de collaborateur pris dans l'année où l'assuré quitte la terre, et tenu plus
+  longtemps que celui de chef, l'ôtait. Né en novembre 1963, chef d'exploitation d'avril 1979 à
+  février 1999, collaborateur jusqu'en juillet puis salarié : 2 025 points, au lieu de 1 975.
 textes_a_rattacher:
 - reference: >-
     code rural, D. 732-154, trois versions (LEGIARTI000006597590 de 2005, LEGIARTI000047961251
@@ -87,8 +92,8 @@ code:
     plein du régime de base. `acquerir` les ajoute aux points cotisés ; la cascade les
     isole dans leur ligne, sous le nom de la fiche (`FICHE_POINTS_GRATUITS`).
   javascript: >-
-    moteur/js/droit/acquerir.js : pointsGratuits, acquerir ; moteur/js/droit/releve.js :
-    FICHE_POINTS_GRATUITS
+    moteur/js/droit/acquerir.js : pointsGratuits, acquerir ; moteur/js/carriere.js :
+    qualiteAgricole ; moteur/js/droit/releve.js : FICHE_POINTS_GRATUITS
   parametres: >-
     regimes/msa_rco.yaml : points_gratuits
   tests:
@@ -96,6 +101,7 @@ code:
     tests/test_simulateur.py,
     test_le_chef_d_exploitation_recoit_ses_points_gratuits_de_rco, et son pendant de
     tests/js/moteur.test.js
+  - tests/test_annee_du_changement.py
   - tests/test_droit.py
   - tests/test_liquidation.py
   - tests/test_minima_agricoles.py

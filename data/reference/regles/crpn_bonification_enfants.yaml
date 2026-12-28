@@ -30,7 +30,7 @@ effet: >-
 approximations:
 - version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
   ecart: >-
-    les annuités sont celles que le modèle compte à la caisse, au trimestre, cotisées ou
+    les annuités sont celles que le modèle compte à la caisse, au mois, cotisées ou
     rachetées ; le texte compte jusqu'au 31 octobre 2023 toute annuité validée, gratuite
     comprise, que la saisie ne distingue pas
   effet: non mesuré ; ne joue que sous vingt-cinq annuités

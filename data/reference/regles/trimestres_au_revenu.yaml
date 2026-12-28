@@ -237,17 +237,23 @@ sources:
     date: 2026-11-21
 code:
   javascript: >-
-    moteur/js/carriere.js : plafondDeLAnneeDEmploi, FICHE_DES_TRIMESTRES_AU_REVENU,
-    lignesDuParcours, Carriere.trimestresEcoules, Carriere.plafondTrimestres ;
+    moteur/js/carriere.js : plafondDeLAnneeDEmploi, auRevenuDeLAnnee,
+    FICHE_DES_TRIMESTRES_AU_REVENU, lignesDuParcours, Carriere.trimestresEcoules, Carriere.plafondTrimestres ;
     moteur/js/regimes.js : FichesDatees
   moteur: >-
     `plafondDeLAnneeDEmploi` lit la version de l'année de la ligne : si tous les régimes
     de base du statut cette année-là sont de ses `regimes`, la ligne d'emploi vaut au plus
     quatre trimestres, et l'année du départ les trimestres civils écoulés avant la date
     d'effet ; sinon, les trimestres civils de ses mois. `trimestresEcoules` et
-    `plafondTrimestres` ne rognent plus une année antérieure au départ.
+    `plafondTrimestres` ne rognent plus une année antérieure au départ. L'année que
+    plusieurs emplois se partagent (fiche `un_statut_par_annee`), `auRevenuDeLAnnee` compte
+    les trimestres sur la somme de leurs salaires à ces régimes, « le salaire annuel ».
   parametres: "contenu.parametres de chaque version : regimes"
   tests:
   - >-
     tests/js/mois.test.js, « l'année d'entrée valide ce que son salaire vaut, au plus
     quatre (R. 351-9) » : entré au SMIC le 1er octobre 2015, trois trimestres
+  - >-
+    tests/test_annee_du_changement.py,
+    test_les_salaires_de_l_annee_se_reunissent_au_regime_general : deux emplois à temps
+    très partiel en 2005, un trimestre et demi chacun, trois trimestres

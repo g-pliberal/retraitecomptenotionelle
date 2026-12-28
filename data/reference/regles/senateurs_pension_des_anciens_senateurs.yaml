@@ -132,10 +132,12 @@ code:
     `annuites_au_taux_de_leur_annee` : les trimestres de chaque ligne de cotisation pèsent
     la durée de la liquidation (celle des députés, 100 % de l'indemnité) sur la durée requise
     de leurs annuités, 74,30 jusqu'en 2026 et 90,81 depuis ; le taux plein borne la somme.
+    L'indemnité est la moyenne de celles du mandat, revalorisées, où une année pèse les mois
+    qu'elle a servis (`salaireDeReference`).
     L'âge se lit à la génération (`age_table: assemblee_nationale`)
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee
+    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee, salaireDeReference
   parametres: >-
     regimes/senateurs.yaml : taux_plein, duree_requise_trimestres, duree_requise_calendrier,
     duree_requise_des_annuites, taux_cotisation_retraite, part_salariale
@@ -147,6 +149,9 @@ historique:
 - >-
   2026-12-23 — le propriétaire choisit d'estimer la pension d'après les montants publiés,
   au lieu des règles des députés, qui en servaient environ un tiers.
+- >-
+  2026-12-28 — une année partielle de mandat ne pèse plus comme une entière dans l'indemnité
+  moyenne (action 193, comme les députés).
 effet: >-
   Les anciens sénateurs : un mandat de six ans donne environ 2 200 euros nets par mois,
   1 800 à partir de 2027, au lieu d'environ 800 aux règles des députés.

@@ -30,7 +30,7 @@
  */
 
 import { DateMois } from "../calendrier.js";
-import { AnneeCarriere, dureeServie, finDeLaTranche, moisDeLaDuree } from "../carriere.js";
+import { finDeLaTranche, ligneArretee, moisDeLaDuree } from "../carriere.js";
 import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import { servicesActifsRequis } from "./compter.js";
@@ -968,10 +968,8 @@ export function radier(moteur, carriere) {
 
 /**
  * La carrière sans les services d'un emploi après sa radiation. Les années
- * d'après n'ont plus de ligne de cet emploi, même celle où un autre métier
- * commence sans l'emporter sur lui, et celle de l'autre métier n'a plus ses
- * mois ; l'année de la radiation garde sa ligne, et ses mois jusqu'à elle, s'il
- * en a.
+ * d'après n'ont plus de ligne de cet emploi ; celle de la radiation n'en garde
+ * que les mois servis, leur traitement et leurs trimestres (`ligneArretee`).
  */
 function arreter(moteur, carriere, radiee) {
   const derniere = radiee.date.annee - (radiee.date.mois === 1 ? 1 : 0);
@@ -981,18 +979,19 @@ function arreter(moteur, carriere, radiee) {
     return emploi !== null && memes.has(emploi[0]);
   };
   const arretee = (ligne) => {
-    const tranches = ligne.cotise ? carriere.tranchesDeLaLigne(ligne) : [];
-    const servies = tranches.map((tranche) => (deLEmploi(tranche.statut, tranche.annee)
-      ? { ...tranche, mois: Math.min(tranche.mois,
-        radiee.date.rang - new DateMois(tranche.annee, tranche.debut).rang) }
-      : tranche)).filter(({ mois }) => mois > 0);
-    if (dureeServie(servies) === dureeServie(tranches)) {
+    if (!ligne.cotise || !deLEmploi(ligne.affiliation, ligne.annee)) {
       return [ligne];
     }
-    return servies.length === 0 ? [] : [new AnneeCarriere({
-      ...ligne,
-      mois_des_statuts: servies.map(({ statut, debut, mois }) => [statut, debut, mois]),
-    })];
+    const tranches = carriere.tranchesDeLaLigne(ligne);
+    const servies = tranches.map((tranche) => ({ ...tranche, mois: Math.min(tranche.mois,
+      radiee.date.rang - new DateMois(tranche.annee, tranche.debut).rang) }))
+      .filter(({ mois }) => mois > 0);
+    const mois = (suite) => suite.reduce((somme, tranche) => somme + tranche.mois, 0);
+    if (mois(servies) === mois(tranches)) {
+      return [ligne];
+    }
+    return servies.length === 0 ? [] : [ligneArretee(moteur.macro, ligne,
+      servies.map(({ statut, debut, mois: nombre }) => [statut, debut, nombre]))];
   };
   const lignes = carriere.lignes.filter((ligne) => ligne.annee <= derniere
     || !deLEmploi(ligne.affiliation, ligne.annee)).flatMap(arretee);

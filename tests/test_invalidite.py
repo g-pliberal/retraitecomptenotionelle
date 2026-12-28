@@ -204,10 +204,30 @@ def test_la_chronologie_porte_deux_decisions_medicales_et_une_radiation(simulate
     assert facade.fait(carriere, "inaptitude")
     radiation = facade.fait(carriere, "radiation_pour_invalidite")
     assert radiation.date == DateMois(2015, 6)
-    # Juin 2015 : l'année du changement d'emploi va au salarié, qui en
-    # occupe sept mois ; l'emploi que la radiation clôt porte 2014.
-    assert radiation.affiliations == ("salarie_prive_non_cadre", "fonctionnaire_etat")
+    # Juin 2015 : l'emploi qu'elle clôt, tenu jusqu'en mai, vient avant
+    # celui qui le suit, même s'il occupe moins de mois de l'année.
+    assert radiation.affiliations == ("fonctionnaire_etat", "salarie_prive_non_cadre")
     assert radiation.taux == 70
+
+
+@pytest.mark.parametrize("mois", [7, 8])
+def test_la_decision_clot_l_emploi_tenu_la_veille(simulateur, mois):
+    """Maître de l'enseignement privé, il est radié pour invalidité un 1er janvier, ou un
+    1er février, et salarié du privé de ce jour. L'emploi que la radiation clôt est celui de la
+    veille : la circulaire Cnav n° 2025-9 (point 3.2) lui présume l'inaptitude, et le taux plein à
+    soixante-deux ans. En janvier, le modèle lisait l'emploi de l'année qui commence."""
+    age = 45 + mois / 12
+    carriere = _carriere(
+        simulateur, [Metier("maitre_enseignement_prive", 22.0),
+                     Metier("salarie_prive_non_cadre", age)],
+        invalidite={"pension": age, "radiation": {"age": age, "taux": 70}})
+    for nom, date in (("radiation_pour_invalidite", "date"), ("pension_d_invalidite", "debut")):
+        decision = facade.fait(carriere, nom)
+        assert getattr(decision, date) == DateMois(2011, mois - 6)
+        assert decision.affiliations == ("maitre_enseignement_prive", "salarie_prive_non_cadre")
+    generale = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                    if p.regime == "regime_general")
+    assert "× taux 50.000%" in generale.detail
 
 
 def test_une_carriere_qui_finit_en_invalidite_presume_la_pension(simulateur):
@@ -1147,6 +1167,17 @@ def test_les_annees_a_temps_partiel_comptent_entieres_a_la_majoration_du_fonctio
         temps_partiel=dict.fromkeys(range(2000, 2020), 0.5))
     assert "× 80/167, majoration des assurés handicapés 0.50" in pension.detail
     assert pension.montant == pytest.approx(traitement * 0.75 * 80 / 167 * 1.5, abs=0.02)
+
+
+def test_la_majoration_du_fonctionnaire_compte_ses_services_du_mois_de_l_incapacite(simulateur):
+    """« La durée des services accomplis […] durant laquelle l'intéressé était atteint d'une
+    incapacité permanente » (R. 33 bis). Vingt ans à l'État, de 1985 à 2004, handicapé depuis juillet
+    1989 : quinze ans et demi, et le tiers de 62/80, 0,26. Le modèle comptait 1989 entière : 0,27."""
+    pension, traitement = _fonctionnaire_handicape(
+        simulateur, 1960, [Metier("fonctionnaire_etat", 25.0), Metier("salarie_prive_non_cadre", 45.0)],
+        62.0, 29.5)
+    assert "× 80/167, majoration des assurés handicapés 0.26" in pension.detail
+    assert pension.montant == pytest.approx(traitement * 0.75 * 80 / 167 * 1.26, abs=0.02)
 
 
 def test_le_conge_d_un_enfant_compte_trois_ans_a_la_majoration_du_fonctionnaire(simulateur):

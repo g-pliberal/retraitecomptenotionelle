@@ -15,7 +15,8 @@
 import { premierDuMois } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, moisTravailles } from "../calendrier.js";
 import {
-  abattementOutreMer, dureeServie, revenuCotise, salaireMoyenAnnuel,
+  abattementOutreMer, dernierMoisDe, dureeServie, enFinDAnnee, finDeLaLigne, partCouverte,
+  revenuCotise, salaireMoyenAnnuel,
 } from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
@@ -1742,14 +1743,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     let majorationHandicap = 0.0;
     let detailHandicap = "";
     if (majoreDuHandicap) {
-      const enSituation = (annee) => invalidite.anneeEnSituationDeHandicap(carriere, annee);
       // Au numérateur, les services qui ouvrent le droit, où le temps partiel est entier
       // (L. 5) ; au dénominateur, ceux que la pension rémunère, où il compte pour sa fraction
       // (L. 11). Les uns et les autres négligent la même fraction de trimestre (R. 26).
       const accomplis = FAMILLES_DES_SERVICES.has(moteur.catalogue.obtenir(code).famille)
-        ? arrondirLesServices(durees.joursDeServices(membres, "constitution", enSituation),
+        ? arrondirLesServices(durees.joursDeServices(membres, "constitution",
+          (annee) => partEnSituationDeHandicap(releve, membres, annee)),
           durees.parametresDuDecompte(membres))
-        : durees.cumulPlafonne("cotises", membres, enSituation);
+        : durees.cumulPlafonne("cotises", membres,
+          (annee) => invalidite.anneeEnSituationDeHandicap(carriere, annee));
       const coefficient = invalidite.coefficientDeMajoration(
         invalidite.versionDuHandicap(moteur, code, carriere), accomplis, trimestresRegime);
       // La surcote ne majore que la pension de L. 13 (L. 14, III), et la majoration ne se
@@ -2119,7 +2121,8 @@ function releverAuTalon(moteur, carriere, anneeLiquidation, pensions, navigants)
   const complement = (talon - avantDecote) * premiere.facteurDecote;
   pension.montant += complement;
   pension.detail += `, relevée au talon de ${formatFixe(talon, 2, true)} € avant décote `
-    + `(${premiere.trimestres / 4} annuités, R. 6527-47) : + ${formatFixe(complement, 2, true)} €`;
+    + `(${sansZerosInutiles(premiere.trimestres / 4, 2)} annuités, R. 6527-47) : `
+    + `+ ${formatFixe(complement, 2, true)} €`;
   // Une valeur de l'année estimée, faute de source, ou une année au-delà de
   // la dernière publiée, qui en garde la valeur (`approximations` de la
   // fiche) : la pension relevée l'est aussi.
@@ -2199,8 +2202,8 @@ function bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navig
   }
   pension.detail += `, bonifiée pour ${carriere.nombre_enfants} enfants`
     + (parTranche ? " (2,5 % de la première tranche, R. 426-16-1)"
-      : ` (0,12 % du plafond mensuel par annuité, ${Math.min(premiere.trimestres / 4,
-        Number(regle.annuites_maximum))} annuités, ${article})`)
+      : ` (0,12 % du plafond mensuel par annuité, ${sansZerosInutiles(Math.min(
+        premiere.trimestres / 4, Number(regle.annuites_maximum)), 2)} annuités, ${article})`)
     + ` : + ${formatFixe(bonification, 2, true)} €`;
 }
 
@@ -4012,7 +4015,10 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     if (carriere.statutPrisApresLe1erJanvier(ligne)) {
       continue;
     }
-    const fractionLigne = entiere ? carriere.partCotiseeLigne(ligne) : ligne.fraction_annee;
+    // L'exploitant qui prend un autre métier cotise de même, dans son statut du 1er janvier,
+    // jusqu'à ce qu'il quitte la terre (`moisAvantLaCessationAgricole`).
+    const autresMois = entiere || carriere.moisAvantLaCessationAgricole(ligne) !== null;
+    const fractionLigne = autresMois ? carriere.partCotiseeLigne(ligne) : ligne.fraction_annee;
     if (depuis !== null && ligne.annee < depuis) {
       continue;
     }
@@ -4046,8 +4052,8 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     } else {
       revenu = Math.max(assietteDeReference(moteur, periode, ligne),
         acquerir.assietteMinimale(moteur, [...codesAdmis], ligne));
-      if (entiere && ligne.fraction_annee > 0) {
-        // Le revenu de ses mois, porté à sa part des douze, comme à `acquerir`.
+      if (autresMois && ligne.fraction_annee > 0) {
+        // Le revenu de ses mois, porté à la part qu'elle cotise, comme à `acquerir`.
         revenu *= fractionLigne / ligne.fraction_annee;
       }
       if (affilieAvant2016 && ligne.affiliation === "exploitant_agricole"
@@ -4085,10 +4091,10 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     if (borneBasse > 0) {
       revenu = Math.max(0.0, Math.min(revenu, borneHaute || revenu) - borneBasse);
     }
-    const [somme, fraction, plein] = parAnnee.get(ligne.annee) ?? [0.0, 0.0, 0.0];
-    parAnnee.set(ligne.annee,
-      [somme + revenu, Math.max(fraction, entiere ? 1.0 : fractionLigne),
-        plein + revenu / ligne.quotite]);
+    const [somme, , parts] = parAnnee.get(ligne.annee) ?? [0.0, 0.0, new Map()];
+    parts.set(ligne, [entiere ? 1.0 : fractionLigne, revenu / ligne.quotite]);
+    parAnnee.set(ligne.annee, [somme + revenu,
+      Math.min(1.0, partCouverte([...parts.keys()], (sienne) => parts.get(sienne)[0])), parts]);
   }
 
   // Le plafond de Mayotte : celui de sa caisse (décret n° 2003-589, art. 7).
@@ -4201,8 +4207,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     return moyenneDesMeilleuresConsecutives(retenusAuCompte,
       anneesDesRevenus.map((annee) => parAnnee.get(annee)[1]), 10);
   }
-  if (reference === "carriere_entiere" && periode.salaires_reellement_percus) {
-    return nominaux.reduce((total, valeur) => total + valeur, 0.0) / nominaux.length;
+  if (reference === "carriere_entiere" && anneesRetenues === null) {
+    // « La somme des salaires indexés » se divise « par le nombre d'annuités validées » (navigants,
+    // code des transports, R. 6527-36) : une année y pèse les mois qu'elle a cotisés.
+    const annuites = anneesDesRevenus.reduce((total, an) => total + parAnnee.get(an)[1], 0.0);
+    return retenusAuCompte.reduce((total, valeur) => total + valeur, 0.0)
+      / (annuites > 0 ? annuites : retenusAuCompte.length);
   }
   const dernieres = dernieresAnnees(reference);
   if (dernieres !== null && anneesRetenues === null) {
@@ -4237,13 +4247,13 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // on l'annualise plutôt que de reculer d'un an.
     // La ligne du régime, et non l'activité principale : un fonctionnaire
     // qui cumule une activité libérale liquide son traitement.
-    const derniere = carriere.lignesDe(anneeLiquidation).find(
-      (ligne) => coordonner.regimesDe(moteur, 
+    const [derniere = null] = enFinDAnnee(carriere.lignesDe(anneeLiquidation).filter(
+      (ligne) => coordonner.regimesDe(moteur,
         ligne, anneeLiquidation,
         moteur.affiliations.dateEntree(carriere, ligne.affiliation, anneeLiquidation),
         ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation))
         .some((c) => codesAdmis.has(c)),
-    ) ?? null;
+    ));
     if (derniere !== null && derniere.cotise && derniere.fraction_annee > 0) {
       // À temps plein : le traitement indiciaire du grade, que le temps
       // partiel d'une retraite progressive réduit sans le changer.
@@ -4262,14 +4272,18 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // départ d'un 1er janvier, la pension différée (L. 15, I du code des
     // pensions). Voir le Python.
     const derniereAnnee = anneesDesRevenus[anneesDesRevenus.length - 1];
-    const [, fractionDerniere, plein] = parAnnee.get(derniereAnnee);
+    const [, , parts] = parAnnee.get(derniereAnnee);
+    const enDernier = enFinDAnnee([...parts.keys()]);
+    const fractionDerniere = partCouverte(enDernier, (ligne) => parts.get(ligne)[0]);
+    const plein = enDernier.reduce((total, ligne) => total + parts.get(ligne)[1], 0.0);
     const traitement = borner(
       fractionDerniere > 0 ? plein / fractionDerniere : plein, derniereAnnee, 1.0);
     // LA PENSION DIFFÉRÉE : le traitement de l'agent radié suit les
     // revalorisations des pensions de la radiation à la mise en paiement
     // (L. 25 du code des pensions), et non le point d'indice. Voir le Python.
     if (REGIMES_CODE_DES_PENSIONS.has(code)) {
-      const radiation = dateIso(derniereAnnee + 1, 1, 1);
+      const lendemain = DateMois.depuisRang(Math.max(...enDernier.map(finDeLaLigne)) + 1);
+      const radiation = dateIso(lendemain.annee, lendemain.mois, 1);
       const paiement = dateIso(anneeLiquidation, moisLiquidation, 1);
       if (radiation < paiement && paiement >= FIN_PEREQUATION) {
         const coefficient = coefficientTraitementDiffere(
@@ -4308,7 +4322,7 @@ export function pensionDe1922(moteur, periode, carriere, membres, trimestresRegi
   let derniere = null;
   for (const ligne of carriere.lignes) {
     if (!ligne.cotise || ligne.annee > carriere.anneeLiquidation
-        || (derniere !== null && ligne.annee <= derniere.annee)) {
+        || (ligne.annee === derniere?.annee && ligne.mois_des_statuts.length === 0)) {
       continue;
     }
     const routes = coordonner.regimesDe(moteur, ligne, ligne.annee,
@@ -4325,7 +4339,7 @@ export function pensionDe1922(moteur, periode, carriere, membres, trimestresRegi
     // Le dernier jour de service : la veille de la date d'effet quand la
     // dernière année est celle du départ ; sinon la fin de la dernière année,
     // ou du dernier mois qu'elle compte si elle est incomplète.
-    const mois = Math.min(12, Math.max(1, Math.round((derniere.fraction_annee ?? 1) * 12)));
+    const mois = Math.max(1, dernierMoisDe(derniere));
     cessation = derniere.annee >= declare.annee
       ? new Date(Date.UTC(declare.annee, declare.mois - 1, 0)).toISOString().slice(0, 10)
       : new Date(Date.UTC(derniere.annee, mois, 0)).toISOString().slice(0, 10);
@@ -5310,6 +5324,21 @@ function dureeAuMois(carriere, auJour = null) {
 }
 
 /**
+ * La part des services de l'année, à ces régimes, « durant laquelle l'intéressé était atteint »
+ * de son incapacité (R. 33 bis) : l'année de la reconnaissance, ceux de ce mois et d'après.
+ */
+function partEnSituationDeHandicap({ carriere, coordination }, membres, annee) {
+  if (!invalidite.anneeEnSituationDeHandicap(carriere, annee)) {
+    return 0;
+  }
+  const lignes = carriere.lignes.filter((ligne, i) => ligne.annee === annee
+    && coordination.regimes[i].some((code) => membres.includes(code)));
+  const [mois, atteint] = moisDeLAnneeEntre(carriere, annee,
+    carriere.incapacitePermanente.debut, new DateMois(annee + 1, 1), lignes);
+  return mois > 0 ? atteint / mois : 0;
+}
+
+/**
  * Les lignes sans cotisation que la durée d'assurance des régimes spéciaux
  * compte au jour, comme `compter` : le chômage et les congés de leurs agents,
  * même au-delà des trimestres qu'ils valident ; pas l'année sans activité.
@@ -5411,15 +5440,15 @@ function trimestresCotisesAuMois(carriere, debut, fin, retenue = null) {
     if (!ligne.cotise || (retenue !== null && !retenue(ligne))) {
       continue;
     }
-    const [mois, couverts] = moisDeLAnneeEntre(carriere, ligne.annee, debut, fin);
+    const [mois, couverts] = moisDeLAnneeEntre(carriere, ligne.annee, debut, fin, [ligne]);
     if (couverts <= 0) {
       continue;
     }
     const retenus = carriere.trimestresEcoules(ligne);
-    const tous = couverts / 3.0;
     const siens = retenus < Math.floor(mois / 3)
-      ? trimestresDesLignesEntre(carriere, [ligne], debut, fin) : tous;
-    parAnnee.set(ligne.annee, Math.min(tous, (parAnnee.get(ligne.annee) ?? 0.0) + siens));
+      ? trimestresDesLignesEntre(carriere, [ligne], debut, fin) : couverts / 3.0;
+    const [, tous] = moisDeLAnneeEntre(carriere, ligne.annee, debut, fin);
+    parAnnee.set(ligne.annee, Math.min(tous / 3.0, (parAnnee.get(ligne.annee) ?? 0.0) + siens));
   }
   let total = 0.0;
   for (const trimestres of parAnnee.values()) {
@@ -7468,31 +7497,33 @@ function trimestreCivilSuivant(carriere, age) {
  * Les trimestres civils ENTIERS d'exercice au régime `code`, du premier jour
  * de trimestre civil `debut` à la date `fin`, exclue : ceux dont une ligne
  * cotisée au régime couvre les trois mois. Les mois d'une ligne sont les
- * premiers de l'année, sauf l'année d'entrée (`moisDeLAnnee`).
+ * premiers de l'année, sauf l'année d'entrée (`moisDeLAnnee`), et les siens quand
+ * un métier y succède à un autre (`mois_des_statuts`).
  * `code` nul : toute ligne cotisée.
  */
 export function trimestresCivilsDExercice(moteur, carriere, code, debut, fin) {
+  const auRegime = (ligne) => code === null || coordonner.regimesDe(
+    moteur, ligne, ligne.annee,
+    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+    ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
+  ).includes(code);
   let nombre = 0;
   for (let courant = debut; courant.rang + 3 <= fin.rang; courant = courant.plusMois(3)) {
-    for (const ligne of carriere.lignesDe(courant.annee)) {
+    const lignes = carriere.lignesDe(courant.annee).filter((ligne) => ligne.cotise);
+    const successives = lignes.filter((ligne) => ligne.mois_des_statuts.length > 0
+      && auRegime(ligne));
+    const couvre = (ligne) => {
       const mois = Math.round(carriere.partRetenueLigne(ligne) * 12);
-      if (!ligne.cotise || mois <= 0) {
-        continue;
-      }
       const premier = (mois === 12 || ligne.annee === carriere.anneeLiquidation)
         ? new DateMois(ligne.annee, 1)
         : new DateMois(ligne.annee, 13 - mois);
-      if (premier.rang > courant.rang || courant.rang + 3 > premier.rang + mois) {
-        continue;
-      }
-      if (code === null || coordonner.regimesDe(
-        moteur, ligne, ligne.annee,
-        moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-        ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
-      ).includes(code)) {
-        nombre += 1;
-        break;
-      }
+      return ligne.mois_des_statuts.length === 0 && mois > 0
+        && premier.rang <= courant.rang && courant.rang + 3 <= premier.rang + mois;
+    };
+    if ((successives.length > 0 && moisDeLAnneeEntre(carriere, courant.annee, courant,
+      courant.plusMois(3), successives)[1] === 3)
+        || lignes.some((ligne) => couvre(ligne) && auRegime(ligne))) {
+      nombre += 1;
     }
   }
   return nombre;
@@ -7502,10 +7533,10 @@ export function trimestresCivilsDExercice(moteur, carriere, code, debut, fin) {
  * Les années d'exercice dans le régime `code`, de date à date : les mois des
  * périodes d'activité déclarées dont le statut y cotise, jusqu'à la date
  * d'effet. C'est ce que lit la durée minimale de l'ASV
- * (`exercice_minimum_annees`). Les lignes n'en disent rien : l'année d'un
- * changement de métier va entière à celui qui en occupe le plus de mois, et
- * neuf mois d'exercice y font une année. Une carrière posée ligne à ligne,
- * sans période déclarée, n'a qu'elles : la somme de leurs fractions d'année.
+ * (`exercice_minimum_annees`). Les lignes ne le disent pas toutes : l'année où
+ * une période sans emploi commence ou finit n'en a qu'une. Une carrière posée
+ * ligne à ligne, sans période déclarée, n'a qu'elles : la somme de leurs
+ * fractions d'année.
  *
  * Avec `depuis` (`exercice_compte_depuis`), une année d'avant la première où
  * le métier cotise au régime compte aussi, depuis ce jour : l'ASV, dont les
@@ -7652,16 +7683,19 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
   // La pension des points acquis à l'âge : l'année de l'anniversaire au
   // prorata des mois qui le précèdent.
   // Les mois travaillés de l'année d'entrée sont ses derniers, ceux des
-  // autres années ses premiers ; le mois de l'anniversaire compte « autant de
+  // autres années ses premiers, sauf ceux d'un métier qui en suit ou en précède un
+  // autre, placés ; le mois de l'anniversaire compte « autant de
   // 30e […] que de jours entre le 1er de ce mois et la date anniversaire ».
   const anniversaire = carriere.moisDeLAnniversaire(age);
-  const travaille = Math.min(1.0, lignesDuRegime(anniversaire.annee)
-    .reduce((somme, ligne) => somme + ligne.fraction_annee, 0.0));
+  const siennes = lignesDuRegime(anniversaire.annee);
+  const travaille = Math.min(1.0, siennes.reduce((somme, ligne) => somme + ligne.fraction_annee, 0.0));
   const avant = anniversaire.mois - 1 + ((carriere.jourDeNaissance ?? 1) - 1) / 30;
   const moisTravailles = MOIS_PAR_AN * travaille;
-  const avantTravailles = anniversaire.annee === carriere.premiereAnnee
-    ? Math.max(0.0, avant - (MOIS_PAR_AN - moisTravailles))
-    : Math.min(avant, moisTravailles);
+  const places = siennes.flatMap((ligne) => ligne.mois_des_statuts);
+  const premier = anniversaire.annee === carriere.premiereAnnee ? MOIS_PAR_AN - moisTravailles : 0.0;
+  const avantTravailles = (places.length > 0
+    ? places.map(([, debut, mois]) => [debut - 1, mois]) : [[premier, moisTravailles]])
+    .reduce((somme, [debut, mois]) => somme + Math.max(0.0, Math.min(mois, avant - debut)), 0.0);
   const partDeLAnnee = (annee) => {
     if (annee < anniversaire.annee) {
       return 1.0;

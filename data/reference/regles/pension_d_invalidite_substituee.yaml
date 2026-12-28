@@ -443,9 +443,9 @@ approximations:
     le régime qui sert la pension d'invalidité ne date pas la substitution : elle se fait
     dans le régime général et les régimes alignés de la carrière, quel qu'il soit ; les
     salariés agricoles la font par renvoi au code de la sécurité sociale, non lu. Le
-    plancher, lui, se compare à la pension du régime que les affiliations de l'année où
-    la pension d'invalidité commence désignent, le régime général ou les salariés
-    agricoles
+    plancher, lui, se compare à la pension du régime de l'emploi tenu la veille du jour où
+    la pension d'invalidité commence, à défaut d'un autre de cette année ou de celle
+    d'avant : le régime général ou les salariés agricoles
   effet: non mesuré
 presomptions:
   pension_d_invalidite_de_la_periode: >-

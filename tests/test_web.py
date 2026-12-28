@@ -252,10 +252,8 @@ def test_la_fermeture_se_lit_au_mois_et_sur_la_date_d_entree(saisies):
     """La loi ferme la RATP « aux recrutés à compter du 1er septembre 2023 ».
 
     Né en décembre 2001, entré à vingt et un ans : décembre 2022, avant la
-    fermeture, régime spécial. Un métier commencé en octobre 2022 n'a sa
-    première LIGNE qu'en 2023 — l'année d'un changement revient au métier qui
-    en occupe le plus de mois — et n'est pas recruté après la fermeture pour
-    autant : c'est la date d'entrée qui décide, non la première ligne.
+    fermeture, régime spécial. Un second métier commencé en octobre 2022 l'est
+    aussi ; en octobre 2023, il est recruté après la fermeture.
     """
     def regimes(champs):
         return {p.regime for p in saisies.simuler(champs).actuel.pensions_par_regime}
@@ -1077,10 +1075,11 @@ def _chemin_de_la_pension(champs: dict[str, str]) -> tuple[str, list[list[str]]]
 
 
 @pytest.mark.parametrize("nom, champs, au_depart, en_2026, ecart", [
-    # 10 617,07 + 1 090,66 € servis au départ, ×1,0090 ; les prix, ×1,0175.
+    # 10 641,65 + 1 093,18 € servis au départ, ×1,0090 ; les prix, ×1,0175. Le mois de
+    # janvier 2025, volé avant le départ du 1er février, est le 433e.
     ("navigant parti en 2025, son régime général à venir",
      {"naissance": "1965", "statut": "personnel_navigant", "debut": "24",
-      "liquidation": "60", "salaire": "5"}, 11707.73, 11813.10, "-0,8"),
+      "liquidation": "60", "salaire": "5"}, 11734.83, 11840.45, "-0,8"),
     # Une seule pension servie, ×1,0312 ; les prix, ×1,0271.
     ("mineur parti en 2024, sa complémentaire à venir",
      {"naissance": "1968", "statut": "mineur", "debut": "20", "liquidation": "56",

@@ -398,12 +398,12 @@ approximations:
 - version: [loi_du_20_septembre_1948, code_de_1964_regime_transitoire, code_de_1964,
     loi_du_21_aout_2003]
   ecart: >-
-    L'année où un métier succède à un autre se liquide entière dans celui qui en occupe le
-    plus de mois : ses services, sa paie, ses trimestres. Les durées que le droit oppose —
-    à la pension, à l'âge minoré, à une bonification — se comptent, elles, au mois de
-    chaque métier, à ses deux bouts.
+    L'année où une période sans emploi commence ou finit se liquide entière selon ce qui en
+    occupe le plus de mois : ses services, sa paie, ses trimestres. Les durées que le droit
+    oppose — à la pension, à l'âge minoré, à une bonification — se comptent, elles, au mois
+    de chaque métier, à ses deux bouts.
   effet: >-
-    six mois de services au plus, en plus ou en moins, à chaque changement ; non mesuré
+    six mois de services au plus, en plus ou en moins, à chaque bord ; non mesuré
 - version: [code_de_1964_regime_transitoire, code_de_1964]
   ecart: >-
     Le statut du personnel de la caisse des mines n'est publié que dans sa rédaction du 21
@@ -586,6 +586,12 @@ historique:
   (action 193) : le modèle comptait ses services en trimestres civils, et son temps partiel en
   entier. Né en mars 1950, à la caisse de mars 1990 à mars 2015, à mi-temps, il a cinquante
   trimestres, et non 99.
+- >-
+  2026-12-28 — l'année où un métier succède à un autre se partage au mois, services et paie
+  (action 193, fiche `un_statut_par_annee`) : né en janvier 1960, fonctionnaire de l'État
+  d'octobre 1982 à avril 2005, puis salarié et parti en janvier 2022, l'assuré a 90
+  trimestres au traitement de 2005, et non 89 à celui de 2004 : 11 444,34 € par an de
+  l'État, au lieu de 10 781,54 €.
 reformes:
 - fillon_2003
 effet: >-

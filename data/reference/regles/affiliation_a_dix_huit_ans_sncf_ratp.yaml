@@ -144,12 +144,10 @@ approximations:
   effet: quatre années de services au plus, si la caisse les comptait depuis l'admission
 - version: affilie_a_dix_huit_ans
   ecart: >-
-    L'année des dix-huit ans va entière à la pension du régime qui en a le plus de mois, avec son salaire
-    (fiche `un_statut_par_annee`). La durée qui ouvre le droit, elle, part du mois de l'anniversaire, dont le
-    jour n'est pas compté.
+    L'affiliation part du mois de l'anniversaire, dont le jour n'est pas compté : l'année des dix-huit ans se
+    partage au mois entre le régime général et le régime spécial.
   effet: >-
-    deux trimestres au plus, gagnés ou perdus : 146 au lieu de 148 pour l'agent de la SNCF né en juillet 1955,
-    admis à dix-sept ans et parti à cinquante-cinq
+    moins d'un mois de services, un trimestre au plus quand il fait passer l'arrondi
 - version: affilie_a_dix_huit_ans
   ecart: >-
     Un relevé de carrière est cru tel quel : ses années d'avant dix-huit ans restent sous le statut
@@ -195,6 +193,10 @@ historique:
 - >-
   2026-12-27 — née du minimum de pension de la RATP (action 193) : le modèle comptait au régime spécial
   les années d'avant dix-huit ans.
+- >-
+  2026-12-28 — l'année des dix-huit ans se partage au mois (action 193, fiche `un_statut_par_annee`), au lieu
+  d'aller entière au régime qui en avait le plus : l'agent de la SNCF né en juillet 1955, admis à dix-sept ans
+  et parti à cinquante-cinq, a 148 trimestres, et non 146.
 reformes: []
 code:
   moteur: >-

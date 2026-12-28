@@ -13,7 +13,10 @@
  * `Durees`, suit son schéma, `data/reference/etapes/compter_les_durees.yaml`.
  */
 
-import { DateMois, MOIS_PAR_AN, premierMoisDepuis, trimestresCivils } from "../calendrier.js";
+import {
+  DateMois, MOIS_PAR_AN, moisDeSuite, premierMoisDepuis, trimestresCivils,
+} from "../calendrier.js";
+import { moisDesStatutsJusqua, trimestresAcheves } from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { fiabiliteDepuisTexte, nomFiabilite, Fiabilite } from "../serie.js";
 import {
@@ -492,21 +495,19 @@ export class Durees {
   /**
    * Les jours de services de ces régimes, sommés année par année, trois cent
    * soixante au plus par année ; ou, au compte `constitution`, ceux que lisent les
-   * durées qui ouvrent un droit, où le temps partiel est entier. `annees` ne garde
-   * que les années qu'il accepte.
+   * durées qui ouvrent un droit, où le temps partiel est entier. `part` dit ce
+   * qu'il en retient de chaque année, tout sans elle.
    */
-  joursDeServices(membres, compte = "services", annees = null) {
+  joursDeServices(membres, compte = "services", part = null) {
     const sommes = new Map();
     for (const membre of membres) {
       for (const [annee, jours] of this.joursDe(membres)[compte].get(membre) ?? []) {
-        if (annees === null || annees(annee)) {
-          sommes.set(annee, (sommes.get(annee) ?? 0.0) + jours);
-        }
+        sommes.set(annee, (sommes.get(annee) ?? 0.0) + jours);
       }
     }
     let total = 0;
-    for (const jours of sommes.values()) {
-      total += Math.min(JOURS_PAR_AN, jours);
+    for (const [annee, jours] of sommes) {
+      total += Math.min(JOURS_PAR_AN, jours) * (part?.(annee) ?? 1);
     }
     return total;
   }
@@ -616,9 +617,13 @@ export class Durees {
    * le trimestre civil de l'effet, même sans ligne de carrière (R. 351-1 ;
    * circulaire Cnav n° 2004/29, point 2121). Celui des `membres` : l'année où
    * l'exploitant agricole cesse, quatre, sauf pour les régimes alignés
-   * (`plafondDeLAnnee`). Voir `Durees.plafond` du Python.
+   * (`plafondDeLAnnee`) ; pour la caisse qui compte des jours, tous ses mois.
+   * Voir `Durees.plafond` du Python.
    */
   plafond(table, annee, membres = []) {
+    if (comptentLesJours(membres)) {
+      return this.carriere.moisCouverts(annee) / 3;
+    }
     let plafond = this.carriere.plafondTrimestres(annee);
     if (table === "assurance") {
       plafond = Math.max(plafond, this.plafondsAssimilees.get(annee) ?? 0);
@@ -648,7 +653,7 @@ export class Durees {
     for (const [annee, somme] of sommes) {
       total += Math.min(somme, this.plafond(table, annee, membres));
     }
-    return total;
+    return comptentLesJours(membres) ? Math.round(total * 3) / 3 : total;
   }
 
   /** Les durées, telles que leur schéma les décrit. */
@@ -701,6 +706,34 @@ export class Durees {
 }
 
 /**
+ * Deux métiers du même régime qui se succèdent dans l'année et valident au mois y font ensemble
+ * leurs trimestres civils : le second achève celui que le premier a entamé. Rend la fonction qui le
+ * compte à ce régime (`code`), pour chaque ligne de la carrière prise à son tour.
+ */
+export function trimestresQueLaLigneAcheve(carriere) {
+  const moisComptes = new Map();
+  return (ligne, code) => {
+    if (!ligne.trimestres_au_mois) {
+      return 0;
+    }
+    const cle = `${code} ${ligne.annee}`;
+    const deja = moisComptes.get(cle) ?? 0;
+    const mois = carriere.moisRetenus(ligne);
+    moisComptes.set(cle, deja + mois);
+    return trimestresAcheves([deja, mois]);
+  };
+}
+
+/**
+ * La caisse des navigants, dont les services sont « exprimés en jours, dans la limite de 360 jours
+ * pour une année complète » (code des transports, R. 6527-28), quand le régime général, dont ils
+ * relèvent aussi, valide les trimestres de l'année sur leur salaire.
+ */
+const REGIMES_AUX_JOURS_COTISES = new Set(["crpnpac", "crpnpac_tranche_2"]);
+const comptentLesJours = (membres) => membres
+  .some((membre) => REGIMES_AUX_JOURS_COTISES.has(membre));
+
+/**
  * L'étape : les trimestres de chaque compte, puis ceux des enfants.
  * `avantagesNonContributifs` à faux retire ces derniers. Voir `compter` dans
  * le Python.
@@ -730,6 +763,7 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     const annees = comptes[table].get(code);
     annees.set(annee, (annees.get(annee) ?? 0) + nombre);
   };
+  const acheverLesTrimestres = trimestresQueLaLigneAcheve(carriere);
   // LES SERVICES DU CODE DES PENSIONS AU JOUR, à côté des trimestres : le
   // décompte final les arrondit une seule fois (R. 26), et la durée que la
   // décote lit ne les arrondit pas (L. 14, I). Voir `compter` du Python.
@@ -762,6 +796,10 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
   const autresParAnneeSpecial = new Map();
   carriere.lignes.forEach((ligne, i) => {
     const retenusLigne = carriere.trimestresRetenus(ligne);
+    // Au jour, les mois d'un métier qui succède à un autre comptent aussi pour leur fraction.
+    const ailleurs = ligne.trimestres_au_mois
+      ? Math.max(retenusLigne, carriere.moisRetenus(ligne) / 3)
+      : retenusLigne > 0 ? retenusLigne + ligne.trimestres_du_tabac : 0;
     const comptesAuJour = decompte === null ? [] : coordination.regimes[i]
       .filter((code) => decompte.parametres.regimes.includes(code)
         || (moteur.catalogue.contient(code)
@@ -792,10 +830,9 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
         joursParAnneeSpecial.set(ligne.annee,
           (joursParAnneeSpecial.get(ligne.annee) ?? 0.0) + dureeJours);
       }
-    } else if (retenusLigne > 0) {
+    } else if (ailleurs > 0) {
       autresParAnneeSpecial.set(ligne.annee,
-        (autresParAnneeSpecial.get(ligne.annee) ?? 0) + retenusLigne
-          + ligne.trimestres_du_tabac);
+        (autresParAnneeSpecial.get(ligne.annee) ?? 0) + ailleurs);
     }
     if (comptesAuJour.length > 0 && ligne.services_fonction_publique) {
       // Une ligne de services se compte au jour même quand elle ne valide
@@ -821,11 +858,13 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
         }
         joursParAnnee.set(ligne.annee, (joursParAnnee.get(ligne.annee) ?? 0.0) + dureeJours);
       }
-    } else if (retenusLigne > 0) {
-      autresParAnnee.set(ligne.annee, (autresParAnnee.get(ligne.annee) ?? 0) + retenusLigne
-        + ligne.trimestres_du_tabac);
+    } else if (ailleurs > 0) {
+      autresParAnnee.set(ligne.annee, (autresParAnnee.get(ligne.annee) ?? 0) + ailleurs);
     }
-    if (retenusLigne <= 0) {
+    const auxJours = (code) => comptentLesJours([code])
+      && (ligne.cotise || ligne.familles_cotisantes.length > 0);
+    if (retenusLigne <= 0 && !ligne.trimestres_au_mois
+        && !coordination.regimes[i].some(auxJours)) {
       return;
     }
     let servicesLigne = ligne.services_fonction_publique
@@ -842,20 +881,29 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     // cotisés (`ligneCotisee`).
     const cotisee = ligneCotisee(moteur, carriere, ligne);
     if (ligne.coordonne_par) {
-      for (const compte of cotisee ? ["assurance", "cotises"] : ["assurance"]) {
-        crediterTrimestres(compte, ligne.coordonne_par, ligne.annee, retenusLigne, coordonnes);
+      const siens = retenusLigne
+        + acheverLesTrimestres(ligne, `coordination ${ligne.coordonne_par}`);
+      for (const compte of siens <= 0 ? [] : cotisee ? ["assurance", "cotises"] : ["assurance"]) {
+        crediterTrimestres(compte, ligne.coordonne_par, ligne.annee, siens, coordonnes);
       }
     }
     for (const code of coordination.regimes[i]) {
       if (!moteur.catalogue.contient(code)) {
         continue;
       }
-      crediterTrimestres("assurance", code, ligne.annee, retenusLigne);
-      if (servicesLigne > 0) {
-        crediterTrimestres("services", code, ligne.annee, servicesLigne);
+      const acheves = acheverLesTrimestres(ligne, code);
+      const retenus = auxJours(code) ? carriere.moisRetenus(ligne) / 3 : retenusLigne + acheves;
+      if (retenus <= 0) {
+        continue;
+      }
+      crediterTrimestres("assurance", code, ligne.annee, retenus);
+      const services = acheves > 0 && ligne.services_fonction_publique
+        ? servicesATempsPartiel(retenus, ligne.quotite) : servicesLigne;
+      if (services > 0) {
+        crediterTrimestres("services", code, ligne.annee, services);
       }
       if (cotisee) {
-        crediterTrimestres("cotises", code, ligne.annee, retenusLigne);
+        crediterTrimestres("cotises", code, ligne.annee, retenus);
       }
     }
   });
@@ -1473,8 +1521,7 @@ function ecartDesAnneesAuJour(carriere, decompte, jours, autres) {
   let ecart = 0.0;
   for (const annee of [...jours.keys()].sort((a, b) => a - b)) {
     const lignes = carriere.lignesDe(annee);
-    const plafond = Math.max(carriere.plafondTrimestres(annee),
-      ...lignes.map((ligne) => Math.round(carriere.partRetenueLigne(ligne) * 12) / 3.0));
+    const plafond = Math.max(carriere.plafondTrimestres(annee), carriere.moisCouverts(annee) / 3.0);
     const entiers = carriere.trimestresParAnnee(lignes).get(annee) ?? 0;
     ecart += Math.min(plafond,
       (autres.get(annee) ?? 0) + jours.get(annee) / JOURS_PAR_TRIMESTRE) - entiers;
@@ -1690,8 +1737,8 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version, avant = In
   if (!CONDITIONS_DES_EMPLOIS.includes(condition)) {
     throw new Error(`${fiche}.${version.id} : condition inconnue, ${JSON.stringify(condition)}`);
   }
-  const statuts = [...parametres.statuts];
   const regime = parametres.regime;
+  const statuts = coordonner.statutsDeLaPension(moteur, regime, carriere, parametres.statuts);
   if (!moteur.catalogue.contient(regime)
       || !coordonner.regimesRoutes(moteur, statuts).has(regime)) {
     return null;
@@ -1896,7 +1943,8 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
     }
     if (parametres.en_fonction) {
       const borne = coordonner.borneCarriere(carriere);
-      const comptes = carriere.bornesDeService([...parametres.services_comptes], borne);
+      const comptes = carriere.bornesDeService(coordonner.statutsDeLaPension(
+        moteur, parametres.regime, carriere, parametres.services_comptes), borne);
       const dansLEmploi = carriere.bornesDeService([...parametres.statuts], borne);
       if (comptes === null || dansLEmploi === null || dansLEmploi[1] < comptes[1]) {
         return null;
@@ -2292,14 +2340,13 @@ export function trimestresSousLeMaximum(periode, carriere, lignes) {
 
 /**
  * Le premier mois de l'année que la carrière couvre, et le nombre de ses
- * mois, ceux de son activité la plus longue : un second métier continue quand
+ * mois (`Carriere.moisCouverts`) : un second métier continue quand
  * l'indemnisation du chômage s'arrête (`indemnisationBornee`). Depuis janvier,
  * sauf l'année d'entrée, qui finit en décembre ; `null` quand elle n'en couvre
  * aucun.
  */
 export function moisDeLAnnee(carriere, annee) {
-  const nombre = Math.round(12 * Math.max(
-    0, ...carriere.lignesDe(annee).map((ligne) => carriere.partRetenueLigne(ligne))));
+  const nombre = carriere.moisCouverts(annee);
   if (nombre <= 0) {
     return null;
   }
@@ -2308,31 +2355,46 @@ export function moisDeLAnnee(carriere, annee) {
 }
 
 /**
- * Le nombre de mois de l'année que la carrière couvre (`moisDeLAnnee`), et de
- * ceux d'entre eux qui tombent entre deux dates, `fin` exclue.
+ * Les rangs des mois que ces lignes d'une même année couvrent : les leurs, à qui y succède
+ * à un autre métier (`mois_des_statuts`) ; sinon ceux de l'année (`moisDeLAnnee`).
  */
-export function moisDeLAnneeEntre(carriere, annee, debut, fin) {
-  const [premier, nombre] = moisDeLAnnee(carriere, annee) ?? [debut, 0];
-  return [nombre, Math.max(
-    0, Math.min(fin.rang, premier.rang + nombre) - Math.max(debut.rang, premier.rang))];
+function moisDesLignes(carriere, annee, lignes) {
+  if (lignes.length === 0 || lignes.some((ligne) => ligne.mois_des_statuts.length === 0)) {
+    const [premier, nombre] = moisDeLAnnee(carriere, annee) ?? [null, 0];
+    return nombre === 0 ? [] : moisDeSuite(premier.rang, nombre);
+  }
+  const dernier = carriere.dernierMoisRetenu(annee);
+  return lignes.flatMap((ligne) => moisDesStatutsJusqua(ligne, dernier))
+    .flatMap(([, debut, mois]) => moisDeSuite(new DateMois(annee, debut).rang, mois));
+}
+
+/**
+ * Le nombre de mois de l'année que ces lignes couvrent (`moisDesLignes`), toute la carrière
+ * sans elles, et de ceux d'entre eux qui tombent entre deux dates, `fin` exclue.
+ */
+export function moisDeLAnneeEntre(carriere, annee, debut, fin, lignes = []) {
+  const rangs = moisDesLignes(carriere, annee, lignes);
+  return [rangs.length, rangs.filter((rang) => debut.rang <= rang && rang < fin.rang).length];
 }
 
 /**
  * Trimestres que ces lignes valident entre deux dates, `fin` exclue : ceux de
  * chaque année civile, quatre au plus quel que soit le nombre d'activités
- * (R. 351-5, `Carriere.trimestresParAnnee`), répartis sur les mois que la
- * carrière en couvre. L'année du départ ne valide que des trimestres civils
- * entiers (`trimestresCivils`) : les mois d'après le dernier n'en portent pas.
+ * (R. 351-5, `Carriere.trimestresParAnnee`), répartis sur les mois qu'elles
+ * en couvrent. L'année du départ ne valide que des trimestres civils
+ * entiers (`trimestresCivils`) : les mois d'après le dernier n'en portent pas,
+ * à moins qu'elles n'en couvrent pas d'autres.
  */
 export function trimestresDesLignesEntre(carriere, lignes, debut, fin) {
   let total = 0.0;
   for (const [annee, valides] of carriere.trimestresParAnnee(lignes, true)) {
-    const [premier, nombre] = moisDeLAnnee(carriere, annee);
-    const mois = premier.mois === 1 ? 3 * trimestresCivils(nombre) : nombre;
-    const couverts = Math.min(fin.rang, premier.rang + mois) - Math.max(debut.rang, premier.rang);
-    if (couverts > 0) {
-      total += valides * couverts / mois;
-    }
+    const rangs = moisDesLignes(carriere, annee, lignes.filter((ligne) => ligne.annee === annee));
+    const janvier = new DateMois(annee, 1).rang;
+    const borne = janvier + 3 * trimestresCivils(Math.max(...rangs) - janvier + 1);
+    const entiers = rangs.filter((rang) => rang < borne);
+    const mois = entiers.length > 0 ? entiers : rangs;
+    total += valides * mois.filter((rang) => debut.rang <= rang && rang < fin.rang).length
+      / mois.length;
   }
   return total;
 }

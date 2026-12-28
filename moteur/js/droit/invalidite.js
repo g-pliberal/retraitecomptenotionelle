@@ -137,8 +137,8 @@ export function inaptePresume(carriere, version, regime, date) {
   const statuts = new Set(presomption.statuts);
   const radiee = `${String(radiation.date.annee).padStart(4, "0")}-`
     + `${String(radiation.date.mois).padStart(2, "0")}-01`;
-  // L'emploi que la radiation clôt, l'activité principale de son année, est
-  // celui du maître : le maître devenu fonctionnaire n'est pas présumé.
+  // L'emploi que la radiation clôt, le premier de ses affiliations, est celui
+  // du maître : le maître devenu fonctionnaire n'est pas présumé.
   return radiee >= String(presomption.radie_depuis)
     && statuts.has(radiation.affiliations[0]);
 }

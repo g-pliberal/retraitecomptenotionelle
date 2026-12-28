@@ -3926,9 +3926,10 @@ exemples:
       lui faut les vingt-six annuités de sa génération (décret n° 2011-1500,
       article 26, III, 6°, rédaction du décret n° 2021-1637). La naissance
       s'écrit en juillet : né avant avril 1967, l'affilié aurait soixante ans
-      à la date d'effet, et R. 6527-23 n'appliquerait aucune décote. Taux :
+      à la date d'effet, et R. 6527-23 n'appliquerait aucune décote. Les
+      vingt-deux annuités, d'avril 2005 à mars 2027. Taux :
       55,5 % × (1 − 0,20) = 44,4 %.
-    carriere: {naissance: "1967-07", sexe: H, affiliation: personnel_navigant, liquidation: "2027-04", trimestres_valides: 88}
+    carriere: {naissance: "1967-07", sexe: H, affiliation: personnel_navigant, liquidation: "2027-04", debut: "2005-04"}
     attendu: {liquidation_ouverte: true, taux_des_regimes: {crpnpac: 0.444}}
 
   - id: crpn_decote_ne_en_1972_vingt_et_une_annuites
@@ -3937,8 +3938,9 @@ exemples:
       « Un affilié est né en 1972 et fait liquider sa pension au 1er avril
       2027. Sa durée CRPN est de 21 annuités. Calcul de la décote : [ 30 – 21 ]
       x 5% = 45% » : né après 1970, il lui faut trente annuités (R. 6527-22).
-      Taux : 55,5 % × (1 − 0,45) = 30,525 %.
-    carriere: {naissance: "1972-07", sexe: H, affiliation: personnel_navigant, liquidation: "2027-04", trimestres_valides: 84}
+      Vingt et une annuités, d'avril 2006 à mars 2027. Taux : 55,5 % ×
+      (1 − 0,45) = 30,525 %.
+    carriere: {naissance: "1972-07", sexe: H, affiliation: personnel_navigant, liquidation: "2027-04", debut: "2006-04"}
     attendu: {liquidation_ouverte: true, taux_des_regimes: {crpnpac: 0.30525}}
 
   - id: crpn_talon_2026_neuf_mille_jours
@@ -3947,11 +3949,11 @@ exemples:
       Le talon de 2026 : 0,21364 € par mois et par jour cotisé, 9 000 jours
       au moins (R. 6527-47 du code des transports). Pour 9 000 jours, 1 922,76 €
       par mois, 23 073,12 € par an. La carrière d'exemple : un navigant né en
-      janvier 1966, vingt-cinq annuités à la moitié du salaire moyen, parti à
-      soixante ans en mars 2026, sans décote (R. 6527-23) ; sa pension
+      janvier 1966, vingt-cinq annuités à la moitié du salaire moyen, de mars
+      2001 à son départ à soixante ans, en mars 2026, sans décote (R. 6527-23) ; sa pension
       calculée, 9 532,25 € par an, est sous le talon, et sa seconde tranche
       est nulle.
-    carriere: {naissance: "1966-01", sexe: H, affiliation: personnel_navigant, liquidation: "2026-03", trimestres_valides: 100, niveau_salaire: 0.5}
+    carriere: {naissance: "1966-01", sexe: H, affiliation: personnel_navigant, liquidation: "2026-03", debut: "2001-03", niveau_salaire: 0.5}
     attendu: {liquidation_ouverte: true, pensions_annuelles_des_regimes: {crpnpac: 23073.12, crpnpac_tranche_2: 0.0}}
 
   - id: crpn_talon_2025_neuf_mille_jours
@@ -3959,9 +3961,9 @@ exemples:
     enonce: >-
       « Talon 2025 pour 9 000 jours = 0,21184 X 9 000 : 1 906,56 euros brut
       mensuel », 22 878,72 € par an. La carrière d'exemple : un navigant né en
-      janvier 1965, vingt-cinq annuités à la moitié du salaire moyen, parti à
-      soixante ans en mars 2025.
-    carriere: {naissance: "1965-01", sexe: H, affiliation: personnel_navigant, liquidation: "2025-03", trimestres_valides: 100, niveau_salaire: 0.5}
+      janvier 1965, vingt-cinq annuités à la moitié du salaire moyen, de mars
+      2000 à son départ à soixante ans, en mars 2025.
+    carriere: {naissance: "1965-01", sexe: H, affiliation: personnel_navigant, liquidation: "2025-03", debut: "2000-03", niveau_salaire: 0.5}
     attendu: {liquidation_ouverte: true, pensions_annuelles_des_regimes: {crpnpac: 22878.72, crpnpac_tranche_2: 0.0}}
 
   # Les grandeurs de la section B des notaires — `cotisation_section_b` (la

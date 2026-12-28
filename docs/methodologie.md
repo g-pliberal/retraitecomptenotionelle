@@ -2678,14 +2678,13 @@ Deux conventions le bornent, l'une et l'autre imposées par la maille des donné
   la carrière de l'assuré, si bien que travailler plus longtemps rabaissait
   rétroactivement ses propres salaires passés. Les trois réserves qui restent
   sont au §1 de `limites.md` ;
-* **une année civile n'a qu'un statut.** Le moteur ne connaît qu'une ligne par
-  année — un salaire est déclaré à l'année, les régimes liquident à l'année. L'année
-  d'un changement revient donc au métier qui en occupe le plus de mois, et à
-  égalité à celui qui l'ouvre ; le **revenu**, lui, reste la somme de ce que les
-  deux métiers ont réellement payé, au prorata des mois. C'est la seule
-  approximation du découpage, et elle ne porte que sur une année par changement :
-  ses cotisations sont calculées au barème d'un régime plutôt qu'au barème
-  partagé des deux ;
+* **l'année d'un changement se partage au mois.** Elle a une ligne par
+  métier : ses mois, ce qu'il a payé au prorata, et son régime, qui en compte les
+  services, les points et les trimestres. Les régimes qui valident au revenu lisent
+  les salaires de l'année, tous emplois réunis (R. 351-9). L'année où une période
+  sans emploi commence ou finit n'en a qu'une, et c'est la seule approximation du
+  découpage : elle revient à ce qui en occupe le plus de mois, à égalité à ce qui
+  l'ouvre, avec le revenu que le reste a payé ;
 * **deux activités à la fois se DÉCLARENT, et chacune a sa ligne.** Le
   salarié qui exerce aussi en libéral, le fonctionnaire qui a une activité
   accessoire : un métier marqué `cumul` s'ajoute à l'activité principale au

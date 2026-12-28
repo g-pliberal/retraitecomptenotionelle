@@ -135,12 +135,13 @@ def test_avant_2008_ces_deux_mois_n_ouvrent_pas_le_droit(simulateur):
     """Les quinze ans se comptent sur les services « non majorés » (annexe 3 de 1946, article
     1er, paragraphe 5) : appelé en 1965, agent de 1966 à octobre 1979, quatorze ans et dix
     mois, quinze ans avec la majoration. Parti en février 2006, l'année reste au régime
-    général : vingt-neuf ans, 116 des 154 trimestres, et les IEG paient les 38 autres."""
+    général : trente ans, 1979 comprise, dont deux mois au salaire moyen valident les quatre
+    trimestres (R. 351-9) ; 120 des 154 trimestres, et les IEG paient les 34 autres."""
     pensions = _pensions(simulateur, [(PRIVE, 1963), ("agent_ieg", 1966),
                                       (PRIVE, 1979 + 10 / 12)], {1965: APPEL},
                          naissance=1945, liquidation=61.0)
     assert "ieg" not in pensions
-    assert "× 154/154, dont 38 trimestres en pension de coordination" in pensions["regime_general"]
+    assert "× 154/154, dont 34 trimestres en pension de coordination" in pensions["regime_general"]
 
 
 def test_depuis_2008_un_an_aux_ieg_suffit_meme_a_qui_est_parti_avant(simulateur):
@@ -646,19 +647,21 @@ def test_le_clerc_malade_reste_dans_la_profession(simulateur):
 
 
 @pytest.mark.parametrize("regime, metiers, appel, options, trimestres", [
-    # Clerc jusqu'en août 1968, salarié à l'appel, clerc de 1971 à 1989 : vingt-deux ans.
+    # Clerc jusqu'en août 1968, salarié à l'appel, clerc de 1971 à 1989, parti en juillet 2008 :
+    # vingt et un ans et huit mois, 86 trimestres et soixante jours, qui en font un de plus.
     ("crpcen", [("clerc_de_notaire", 1966), (PRIVE, 1968 + 8 / 12), ("clerc_de_notaire", 1971),
-                (PRIVE, 1990)], 1969, {"naissance": 1948, "liquidation": 60.4}, 88),
-    # Mineur jusqu'en août 1954, salarié à l'appel, mineur de 1957 à 1967 : quatorze ans.
+                (PRIVE, 1990)], 1969, {"naissance": 1948, "liquidation": 60.4}, 87),
+    # Mineur jusqu'en août 1954, deux trimestres, salarié à l'appel, mineur de 1957 à 1967.
     ("mines", [("mineur", 1952), (PRIVE, 1954 + 8 / 12), ("mineur", 1957), (PRIVE, 1968)], 1955,
-     {"naissance": 1935, "liquidation": 55.0}, 56),
-    # Salarié quatre mois à son retour, puis clerc de mai 1967 à 1999.
+     {"naissance": 1935, "liquidation": 55.0}, 54),
+    # Salarié quatre mois à son retour, puis clerc de mai 1967, deux trimestres, à 1999.
     ("crpcen", [(PRIVE, 1964), ("clerc_de_notaire", 1967 + 4 / 12), (PRIVE, 2000)], 1966,
-     {"naissance": 1946, "liquidation": 61.4}, 132),
-    # Clerc quatre mois à son retour, salarié jusqu'en décembre, clerc de 1968 à 1999, et l'appel.
+     {"naissance": 1946, "liquidation": 61.4}, 130),
+    # Clerc quatre mois à son retour, un trimestre, salarié jusqu'en décembre, clerc de 1968 à
+    # 1999, et l'appel.
     ("crpcen", [(PRIVE, 1964), ("clerc_de_notaire", 1967), (PRIVE, 1967 + 4 / 12),
                 ("clerc_de_notaire", 1968), (PRIVE, 2000)], 1966,
-     {"naissance": 1946, "liquidation": 61.4}, 132)])
+     {"naissance": 1946, "liquidation": 61.4}, 133)])
 def test_le_metier_se_lit_au_mois_de_l_appel_et_du_retour(
         simulateur, regime, metiers, appel, options, trimestres):
     """« Affilié à la C.R.P.C.E.N. au moment de son appel », ou « au titre de sa première
@@ -711,10 +714,11 @@ def test_le_marin_compte_le_service_des_avril_1968(simulateur):
 def test_depuis_2008_l_annee_n_ouvre_plus_le_droit_a_l_opera(simulateur):
     """« Un an de services effectifs au théâtre » (décret n° 68-382, article 6, II), les
     services militaires n'étant assimilés que « pour le calcul de la pension » (III) : entré à
-    l'Opéra en mai 2010, sorti en décembre, il n'y a pas droit."""
+    l'Opéra en mai 2010, sorti en décembre, il n'y a pas droit. Ses huit mois, deux trimestres et
+    soixante jours, en font trois."""
     pensions = _pensions(simulateur, [(PRIVE, 1981), ("personnel_opera", 2010 + 4 / 12),
                                       (PRIVE, 2011)], {1983: APPEL})
-    assert _trimestres(pensions["opera_de_paris"]) == 4
+    assert _trimestres(pensions["opera_de_paris"]) == 3
 
 
 # -- l'année rendue au droit commun à la date de sa pension ---------------------------------

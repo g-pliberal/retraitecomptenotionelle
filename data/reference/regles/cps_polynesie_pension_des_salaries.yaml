@@ -712,7 +712,7 @@ approximations:
     La fiche de régime proposée liquide ces pensions en annuités, la structure d'un
     fichier de régime n'étant pas datée : 70 % pour 165 trimestres, soit 1,697 % par
     année au lieu de 1,7 %, sur la moyenne de la carrière entière revalorisée par les
-    coefficients du moteur, et non sur le SMIG puis le salaire horaire de référence ;
+    coefficients du moteur, où une année pèse ses mois, et non sur le SMIG puis le salaire horaire de référence ;
     l'abattement de 1,25 % par trimestre dès 55 ans est porté, non la majoration de 1 %
     par trimestre au-delà de 60 ans, vingt pour cent au plus (art. 4). La délibération
     de 1987 recalcule ces pensions en annuités dès le 1er janvier 1987 (art. 37).

@@ -384,7 +384,9 @@ approximations:
     militaire de dix-sept ans devenu fonctionnaire civil touche au droit sa pension
     militaire dès sa radiation, bonification comprise, à moins d'y renoncer pour la
     fondre dans sa pension civile ; le modèle ne liquide qu'une pension du code, à son
-    départ, et la lui retire donc. Le policier devenu militaire, qui jusqu'alors ne
+    départ, et la lui retire donc, sauf quand l'emploi civil de l'État dure moins d'un an
+    et laisse sa pension militaire à part (fiche interpenetration_fonction_publique). Le
+    policier devenu militaire, qui jusqu'alors ne
     cumule pas les deux bonifications, garde la sienne et reçoit l'autre.
   effet: non mesuré ; touche le militaire devenu fonctionnaire civil de l'État
 - version: [loi_de_finances_pour_1972, loi_du_30_octobre_1975, redaction_du_14_juillet_1982,
@@ -512,6 +514,7 @@ code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
     trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, servicesAuDela ;
+    moteur/js/droit/coordonner.js : statutsDeLaPension ;
     moteur/js/carriere.js : dureeDeServiceAvant ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime
   parametres: >-
@@ -519,7 +522,8 @@ code:
     services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
     en_fonction, age_de_reduction, reduction_par_annee_entiere, age_de_suppression,
     au_dela_du_maximum, au_minimum_garanti, cumul_maximum_trimestres, fiabilite
-  tests: [tests/test_bonifications_emplois.py, tests/test_oracle.py]
+  tests: [tests/test_bonifications_emplois.py, tests/test_services_au_mois.py,
+    tests/test_oracle.py]
   moteur: >-
     liquider_chaque_regime ajoute la bonification aux services au-delà du maximum ; le
     coût la neutralise (NEUTRALISATIONS), sans jumeau. Le paquet du
@@ -541,6 +545,10 @@ historique:
   2026-12-24 — elle se compte avant celle du policier (action 193) : l'ancien militaire
   radié policier à sa limite d'âge y perdait la sienne, et les points qui portent sa
   pension au-delà de 75 %.
+- >-
+  2026-12-28 — l'emploi civil de quelques mois à l'État, qui laisse la pension militaire à
+  part, y laisse aussi la bonification (action 193) : ses mois ont depuis ce jour leur propre
+  ligne dans la carrière, et les derniers services du code ne sont plus alors ceux de l'armée.
 effet: >-
   Le militaire qui réunit dix-sept ans de services, quinze avant juillet 2011 : vingt
   trimestres à qui en a servi vingt-cinq, soit un cinquième de pension en plus au

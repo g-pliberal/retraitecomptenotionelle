@@ -16,7 +16,7 @@
  * même de compter les cinq années de cotisations manquantes.
  */
 
-import { salaireMoyenAnnuel } from "./carriere.js";
+import { partCouverte, salaireMoyenAnnuel } from "./carriere.js";
 import {
   POPULATION_PAR_NIVEAU_DE_VIE, RATTACHEMENT_PENSION, TableConversion,
 } from "./config.js";
@@ -29,20 +29,19 @@ import { pow } from "./libm.js";
  */
 export function niveauRelatif(carriere, macro) {
   let revenus = 0.0;
-  // Une année de deux activités ne compte qu'une fois au dénominateur, pour la
-  // plus longue des deux : c'est son revenu TOTAL qu'on rapporte.
-  const fractions = new Map();
+  // Une année de deux activités ne compte qu'une fois au dénominateur, pour ce
+  // qu'elles en couvrent (`partCouverte`) : c'est son revenu TOTAL qu'on rapporte.
+  const annees = new Map();
   for (const ligne of carriere.lignes) {
     if (!ligne.cotise) {
       continue;
     }
     revenus += ligne.revenu;
-    fractions.set(ligne.annee,
-      Math.max(fractions.get(ligne.annee) ?? 0.0, ligne.fraction_annee));
+    annees.set(ligne.annee, [...(annees.get(ligne.annee) ?? []), ligne]);
   }
   let references = 0.0;
-  for (const [annee, fraction] of fractions) {
-    references += salaireMoyenAnnuel(macro, annee) * fraction;
+  for (const [annee, lignes] of annees) {
+    references += salaireMoyenAnnuel(macro, annee) * partCouverte(lignes);
   }
   return references > 0.0 ? revenus / references : 1.0;
 }

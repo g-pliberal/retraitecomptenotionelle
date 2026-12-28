@@ -116,6 +116,11 @@ export function moisTravailles(annee, debut, fin) {
   return Math.max(0, Math.min(dernier, fin.rang) - Math.max(premier, debut.rang));
 }
 
+/** `nombre` mois de suite à partir de `premier`, qu'il soit un mois de l'année ou un rang. */
+export function moisDeSuite(premier, nombre) {
+  return Array.from({ length: nombre }, (_, i) => premier + i);
+}
+
 /** Part de l'année civile réellement couverte par la carrière. */
 export function fractionAnnee(annee, debut, fin) {
   return moisTravailles(annee, debut, fin) / MOIS_PAR_AN;

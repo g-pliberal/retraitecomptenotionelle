@@ -140,8 +140,12 @@ effet: >-
   de son année de chef, et non 16,43 que ses deux lignes se partageaient. Depuis le
   19 octobre 2026, l'année du décès du chef, qu'il cotise au prorata depuis 2009
   (L. 731-10-1), ne lui vaut que les points d'une année au prorata, comme celle de
-  R. 731-83, dans la pension qu'il « eût obtenue » : mort le 15 août 2024 à 12 000 € par
-  an, sa carrière arrêtée au 1er juillet, 9,5 points, et non 30. Depuis le 3 novembre
+  R. 731-83, dans la pension qu'il « eût obtenue » ; depuis le 28 décembre 2026 (action
+  193), le barème de ces deux années se lit sur le revenu de l'année entière, et non sur
+  celui de leurs mois : mort le 15 août 2024 à 12 000 € par an, sa carrière arrêtée au 1er
+  juillet, il a 15 points, la moitié des 30 de l'année, et non 9,5 ; et l'année où il prend
+  un autre métier après avoir changé de statut agricole se cotise dans celui du 1er janvier
+  jusqu'à ce qu'il quitte la terre (R. 731-83). Depuis le 3 novembre
   2026 (action 131), les points de chef de 1952 à 1972 des pensions prises du 1er juillet
   1986 au 31 décembre 2025 se majorent : 5 % de 15 à 19,51 points annuels moyens,
   3,19 P - 57,23 % jusqu'à 27,34, 1,93 P - 22,74 % au-delà, 45 % au plus, rien sous
@@ -166,7 +170,7 @@ effet: >-
   avec deux enfants, 236 points de plus, et le taux plein, 10 309,04 € par an au lieu de
   8 303,80 €. La retraite forfaitaire, au « nombre d'années » d'activité, ne bouge pas.
 sources:
-  lu_le: 2026-12-27
+  lu_le: 2026-12-28
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -290,8 +294,9 @@ sources:
     suit la cessation, qui quitte l'agriculture pour un autre métier : R. 732-70 et
     R. 732-71 en donnent les points « pour l'année au titre de laquelle [les cotisations]
     sont dues », en fonction des revenus professionnels, sans dire l'année au prorata.
-    Le moteur les compte sur le revenu de ses mois, pour ses mois. La pratique de la MSA
-    n'est pas lue (relu le 18 octobre 2026) : une source à demander à la caisse. De même
+    Le moteur lit le barème sur le revenu de l'année entière, et n'en compte que la part de
+    ses mois. La pratique de la MSA, qui pourrait donner les points de l'année, n'est pas lue
+    (relu le 28 décembre 2026) : une source à demander à la caisse. De même
     l'année du décès du chef, que L. 731-10-1 fait cotiser au prorata depuis 2009 : la
     réponse à la question écrite n° 96453 (2016) laisse au conjoint survivant l'option
     pour l'année entière « afin de préserver les avantages » de retraite, sans dire ce que
@@ -791,7 +796,8 @@ code:
     valeur_point_annee, pension_forfaitaire_annuelle, pension_forfaitaire_annee ;
     legislation/pension_minimum_avant_1983.csv : date, valeur ;
     legislation/minimum_contributif.csv : montant_base
-  tests: [tests/test_enfants_exploitants_et_cultes.py, tests/test_simulateur.py,
+  tests: [tests/test_annee_du_changement.py,
+    tests/test_enfants_exploitants_et_cultes.py, tests/test_simulateur.py,
     tests/test_pension_minimum_avant_1983.py,
     tests/test_minima_agricoles.py, tests/js/moteur.test.js,
     tests/test_famille_agricole_d_avant_1994.py,

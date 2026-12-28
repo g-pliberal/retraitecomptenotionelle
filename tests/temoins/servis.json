@@ -1327,12 +1327,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17981.530130682928,
+    "pension_annuelle": 18130.950659174057,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,543.34 points × valeur de service 2.037533 €",
-      "montant": 11294.735113182927,
+      "detail": "5,616.67 points × valeur de service 2.037533 €",
+      "montant": 11444.155641674059,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -1466,12 +1466,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 48077.97683876244,
+    "pension_annuelle": 48193.20959093584,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 383,423 € × rendement 8.33% × coefficient de majoration 1.0075",
-      "montant": 32178.71104300125,
+      "detail": "cotisations revalorisées 384,796 € × rendement 8.33% × coefficient de majoration 1.0075",
+      "montant": 32293.94379517465,
       "regime": "cavec_complementaire",
       "type_calcul": "points"
      },
@@ -1918,12 +1918,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 29498.63670035742,
+    "pension_annuelle": 29771.312950357424,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(6,016.67 points × valeur de service 3.1163 € + cotisations revalorisées 94,458 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 18397.94482388538,
+      "detail": "(6,133.33 points × valeur de service 3.1163 € + cotisations revalorisées 94,458 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 18670.621073885384,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -3017,18 +3017,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11752.918003080258,
+    "pension_annuelle": 11705.336001851909,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "3,960.91 points × valeur de service 0.279287 €",
-      "montant": 1106.231425340616,
+      "detail": "3,981.74 points × valeur de service 0.279287 €",
+      "montant": 1112.0492697179343,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "263.25 points × valeur de service 0.279287 €",
-      "montant": 73.52314170621536,
+      "detail": "266.74 points × valeur de service 0.279287 €",
+      "montant": 74.49588906721456,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -3045,14 +3045,14 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20.4787 points × valeur de service 66.77 €",
-      "montant": 1367.3603500058457,
+      "detail": "20.1453 points × valeur de service 66.77 €",
+      "montant": 1345.103683339179,
       "regime": "carmf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "20/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
-      "montant": 642.318526,
+      "detail": "19/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
+      "montant": 610.2025997000001,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -3119,7 +3119,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35199.97277542592,
+    "pension_annuelle": 35169.37201392848,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3129,8 +3129,8 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "203.81 points × valeur de service 1.2841 €",
-      "montant": 261.71848651710684,
+      "detail": "203.81 points × valeur de service 1.2841 € × coefficient d'anticipation 0.9700",
+      "montant": 253.86693192159362,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -3141,15 +3141,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 10,130.98 € × taux 50.000% × 20/167",
-      "montant": 606.6455173847993,
+      "detail": "SR 10,130.98 € × taux 48.125% × 20/167",
+      "montant": 583.8963104828694,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
     ],
-    "taux_liquidation": 0.5,
+    "taux_liquidation": 0.48125,
     "trimestres_requis": 167,
-    "trimestres_valides": 168
+    "trimestres_valides": 164
    },
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,
@@ -3203,12 +3203,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 47896.839288659765,
+    "pension_annuelle": 47990.62602062879,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 60,681.01 € × taux 55.500% × 132/120",
-      "montant": 37045.759127761594,
+      "detail": "SR 60,834.64 € × taux 55.500% × 132/120",
+      "montant": 37139.54585973062,
       "regime": "crpnpac",
       "type_calcul": "annuites"
      },
@@ -3748,12 +3748,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 31589.94127075008,
+    "pension_annuelle": 31895.638632251845,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(5,176.67 points × valeur de service 3.493641 € + cotisations revalorisées 132,672 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 19653.693003307897,
+      "detail": "(5,293.33 points × valeur de service 3.493641 € + cotisations revalorisées 132,672 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 19959.39036480966,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -4234,12 +4234,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36606.37208321296,
+    "pension_annuelle": 36918.005061328404,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,926.66 points × valeur de service 3.1163 € + cotisations revalorisées 71,719 € × rendement 6.12%",
-      "montant": 25974.7618868567,
+      "detail": "7,026.66 points × valeur de service 3.1163 € + cotisations revalorisées 71,719 € × rendement 6.12%",
+      "montant": 26286.394864972142,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -4290,12 +4290,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14588.1802317451,
+    "pension_annuelle": 14666.258917231517,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "4,246.67 points × valeur de service 1.951967 €",
-      "montant": 8289.3679617451,
+      "detail": "4,286.67 points × valeur de service 1.951967 €",
+      "montant": 8367.446647231516,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -4976,7 +4976,7 @@
     ],
     "taux_liquidation": 0.5,
     "trimestres_requis": 150,
-    "trimestres_valides": 156
+    "trimestres_valides": 152
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -5092,7 +5092,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 29260.94855907583,
+    "pension_annuelle": 29361.28063601228,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5102,8 +5102,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "(6,183.33 points × valeur de service 3.1163 € + cotisations revalorisées 90,997 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er janvier 2025, 18,628.61 € de 2025, soit 18,454.58 € de 2024",
-      "montant": 18454.5792089467,
+      "detail": "(6,226.67 points × valeur de service 3.1163 € + cotisations revalorisées 90,997 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er janvier 2025, 18,729.88 € de 2025, soit 18,554.91 € de 2024",
+      "montant": 18554.91128588315,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      }
@@ -6269,12 +6269,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13131.851361831585,
+    "pension_annuelle": 13204.648137149612,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "3,966.67 points × valeur de service 1.915684 € × coefficient d'anticipation 0.9500",
-      "montant": 7218.944721956585,
+      "detail": "4,006.67 points × valeur de service 1.915684 € × coefficient d'anticipation 0.9500",
+      "montant": 7291.741497274613,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -6407,7 +6407,7 @@
     ],
     "taux_liquidation": 0.0,
     "trimestres_requis": 150,
-    "trimestres_valides": 156
+    "trimestres_valides": 152
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -6471,7 +6471,7 @@
     ],
     "taux_liquidation": 0.0,
     "trimestres_requis": 150,
-    "trimestres_valides": 156
+    "trimestres_valides": 152
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -7126,7 +7126,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « cnavpl »",
-      "montant": 1168.8652845603938,
+      "montant": 1168.8652845603865,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -7134,11 +7134,11 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 4886.0795017712035,
+      "montant": 4905.3465052794845,
       "par_regime": [
        [
         "cipav_complementaire",
-        3389.282567931375
+        3408.549571439656
        ],
        [
         "cnavpl",
@@ -7148,7 +7148,7 @@
       "par_regime_sans_anticipation": [
        [
         "cipav_complementaire",
-        3389.282567931375
+        3408.549571439656
        ],
        [
         "cnavpl",
@@ -7160,12 +7160,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 53746.87451948324,
+    "pension_annuelle": 53958.811558074325,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "11,727.62 points × valeur de service 2.89 €",
-      "montant": 33892.82567931375,
+      "detail": "11,794.29 points × valeur de service 2.89 €",
+      "montant": 34085.49571439656,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -8257,7 +8257,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12580.11140327301,
+    "pension_annuelle": 12575.748124867223,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8267,8 +8267,8 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "390.57 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9700",
-      "montant": 105.80950134031393,
+      "detail": "390.57 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9300",
+      "montant": 101.44622293452778,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -8281,7 +8281,7 @@
     ],
     "taux_liquidation": 0.0,
     "trimestres_requis": 150,
-    "trimestres_valides": 147
+    "trimestres_valides": 143
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -8319,12 +8319,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 8820.223993537507,
+    "pension_annuelle": 8877.958252458575,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "3,126.67 points × valeur de service 1.804203 € × coefficient d'anticipation 0.8000",
-      "montant": 4512.919296844173,
+      "detail": "3,166.67 points × valeur de service 1.804203 € × coefficient d'anticipation 0.8000",
+      "montant": 4570.653555765241,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -8988,7 +8988,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « cnavpl »",
-      "montant": 735.6345459846052,
+      "montant": 735.6345459845979,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -8996,11 +8996,11 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 4695.087438208263,
+      "montant": 4706.6679008956635,
       "par_regime": [
        [
         "cavec_complementaire",
-        3246.2072237255443
+        3257.7876864129453
        ],
        [
         "cnavpl",
@@ -9010,7 +9010,7 @@
       "par_regime_sans_anticipation": [
        [
         "cavec_complementaire",
-        3246.2072237255443
+        3257.7876864129453
        ],
        [
         "cnavpl",
@@ -9022,12 +9022,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 51645.96182029089,
+    "pension_annuelle": 51773.3469098523,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 384,890 € × rendement 8.33% × coefficient de majoration 1.0125",
-      "montant": 32462.07223725544,
+      "detail": "cotisations revalorisées 386,263 € × rendement 8.33% × coefficient de majoration 1.0125",
+      "montant": 32577.876864129452,
       "regime": "cavec_complementaire",
       "type_calcul": "points"
      },
@@ -9416,12 +9416,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31598.465964004452,
+    "pension_annuelle": 31738.465964004452,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,376.66 points × valeur de service 2.8 € + cotisations revalorisées 28,551 € × rendement 6.12%",
-      "montant": 22401.993006210527,
+      "detail": "7,426.66 points × valeur de service 2.8 € + cotisations revalorisées 28,551 € × rendement 6.12%",
+      "montant": 22541.993006210527,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -10732,12 +10732,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 32706.691546601047,
+    "pension_annuelle": 32842.32860789174,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(4,696.66 points × valeur de service 3.616988 € + cotisations revalorisées 160,643 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 20114.36950542335,
+      "detail": "(4,746.66 points × valeur de service 3.616988 € + cotisations revalorisées 160,643 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 20250.006566714037,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -11450,12 +11450,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19986.5319366192,
+    "pension_annuelle": 20059.659126348088,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 223,156 € × rendement 8.33% × coefficient d'anticipation 0.7500",
-      "montant": 13941.674664076621,
+      "detail": "cotisations revalorisées 224,327 € × rendement 8.33% × coefficient d'anticipation 0.7500",
+      "montant": 14014.801853805508,
       "regime": "cavec_complementaire",
       "type_calcul": "points"
      },
@@ -13514,12 +13514,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10137.623328003607,
+    "pension_annuelle": 10200.37625408412,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "3,406.67 points × valeur de service 1.845681 € × coefficient d'anticipation 0.8500",
-      "montant": 5344.48393934694,
+      "detail": "3,446.67 points × valeur de service 1.845681 € × coefficient d'anticipation 0.8500",
+      "montant": 5407.236865427454,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -14491,12 +14491,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24436.44935678121,
+    "pension_annuelle": 24632.876233931438,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(6,919.99 points × valeur de service 2.91 € + cotisations revalorisées 46,928 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 17256.890497385364,
+      "detail": "(7,009.99 points × valeur de service 2.91 € + cotisations revalorisées 46,928 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 17453.317374535593,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -15081,17 +15081,17 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 38359.419862710274,
+    "pension_annuelle": 38538.44076072166,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 57,888.03 € × taux 55.500% × 112/120",
-      "montant": 29986.000416907536,
+      "detail": "SR 58,060.83 € × taux 55.500% × 112.3333/120",
+      "montant": 30165.021314918926,
       "regime": "crpnpac",
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 0.00 € × taux 42.000% × 112/120",
+      "detail": "SR 0.00 € × taux 42.000% × 112.3333/120",
       "montant": 0.0,
       "regime": "crpnpac_tranche_2",
       "type_calcul": "annuites"
@@ -15144,12 +15144,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32444.4025055118,
+    "pension_annuelle": 32735.405286475103,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,926.66 points × valeur de service 2.91 € + cotisations revalorisées 46,928 € × rendement 6.12%",
-      "montant": 23028.58760794348,
+      "detail": "7,026.66 points × valeur de service 2.91 € + cotisations revalorisées 46,928 € × rendement 6.12%",
+      "montant": 23319.59038890678,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -15317,12 +15317,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22983.41012220038,
+    "pension_annuelle": 23088.41012220038,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(7,376.66 points × valeur de service 2.8 € + cotisations revalorisées 19,517 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 16386.79690832997,
+      "detail": "(7,426.66 points × valeur de service 2.8 € + cotisations revalorisées 19,517 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 16491.79690832997,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -15961,12 +15961,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11634.77051667013,
+    "pension_annuelle": 11702.615527448672,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "3,686.67 points × valeur de service 1.88457 € × coefficient d'anticipation 0.9000",
-      "montant": 6253.00768764013,
+      "detail": "3,726.67 points × valeur de service 1.88457 € × coefficient d'anticipation 0.9000",
+      "montant": 6320.852698418671,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -17118,7 +17118,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12547.61419632556,
+    "pension_annuelle": 12540.719369757366,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17128,21 +17128,21 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 4,694.36 € × taux 46.250% × 4/150 ; 57.90 € par an, sous le seuil de 89.64 € : remplacée par un versement forfaitaire unique de 868.46 €, 15 fois la pension annuelle",
-      "montant": 57.89713742958739,
+      "detail": "SR 4,694.36 € × taux 41.250% × 4/150 ; 51.64 € par an, sous le seuil de 89.64 € : remplacée par un versement forfaitaire unique de 774.57 €, 15 fois la pension annuelle",
+      "montant": 51.63798743719956,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
      {
-      "detail": "56.90 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9700",
-      "montant": 15.41515696327723,
+      "detail": "56.90 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9300",
+      "montant": 14.779480387471983,
       "regime": "unirs",
       "type_calcul": "points"
      }
     ],
-    "taux_liquidation": 0.4625,
+    "taux_liquidation": 0.4125,
     "trimestres_requis": 150,
-    "trimestres_valides": 147
+    "trimestres_valides": 143
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -17445,12 +17445,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31248.31139818547,
+    "pension_annuelle": 31513.199429583594,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(6,926.66 points × valeur de service 3.1163 € + cotisations revalorisées 71,719 € × rendement 6.12%) × coefficient d'anticipation 0.8500",
-      "montant": 22078.547603828196,
+      "detail": "(7,026.66 points × valeur de service 3.1163 € + cotisations revalorisées 71,719 € × rendement 6.12%) × coefficient d'anticipation 0.8500",
+      "montant": 22343.43563522632,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -17838,12 +17838,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 32035.021020013573,
+    "pension_annuelle": 32346.064240008593,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(4,896.66 points × valeur de service 3.55478 € + cotisations revalorisées 146,398 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 19774.5814750444,
+      "detail": "(5,013.33 points × valeur de service 3.55478 € + cotisations revalorisées 146,398 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 20085.62469503942,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -17961,7 +17961,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12489.762912033162,
+    "pension_annuelle": 12489.12534460634,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17971,15 +17971,15 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "57.07 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9700",
-      "montant": 15.461010100468117,
+      "detail": "57.07 points × valeur de service 0.279287 € × coefficient d'anticipation 0.9300",
+      "montant": 14.823442673644688,
       "regime": "unirs",
       "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.0,
     "trimestres_requis": 150,
-    "trimestres_valides": 147
+    "trimestres_valides": 143
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -18830,12 +18830,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 6825.922304263772,
+    "pension_annuelle": 6876.628254219564,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,566.67 points × valeur de service 1.690198 € × coefficient d'anticipation 0.7500",
-      "montant": 3253.641651176272,
+      "detail": "2,606.67 points × valeur de service 1.690198 € × coefficient d'anticipation 0.7500",
+      "montant": 3304.3476011320636,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -19669,12 +19669,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24450.999565353453,
+    "pension_annuelle": 24669.25165107593,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(6,926.66 points × valeur de service 2.91 € + cotisations revalorisées 46,928 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 17271.440705957608,
+      "detail": "(7,026.66 points × valeur de service 2.91 € + cotisations revalorisées 46,928 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 17489.692791680085,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -19740,7 +19740,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24314.817459604168,
+    "pension_annuelle": 24489.41912818215,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -19750,8 +19750,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "(6,913.33 points × valeur de service 2.91 € + cotisations revalorisées 47,679 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er juillet 2021, 17,276.82 € de 2021, soit 17,276.82 € de 2021",
-      "montant": 17276.819978380146,
+      "detail": "(6,993.33 points × valeur de service 2.91 € + cotisations revalorisées 47,679 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er juillet 2021, 17,451.42 € de 2021, soit 17,451.42 € de 2021",
+      "montant": 17451.42164695813,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      }
@@ -20389,7 +20389,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30769.493315584496,
+    "pension_annuelle": 30689.85412194235,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20399,8 +20399,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "4,297.18 points × valeur de service 1.4386 €",
-      "montant": 6181.927977838932,
+      "detail": "4,330.03 points × valeur de service 1.4386 €",
+      "montant": 6229.176444658158,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -20417,14 +20417,14 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2.4581 points × valeur de service 76.15 € × coefficient de majoration 1.1375",
-      "montant": 212.91871192877645,
+      "detail": "1.7954 points × valeur de service 76.15 € × coefficient de majoration 1.1375",
+      "montant": 155.5185514674054,
       "regime": "carmf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "400.00 points × valeur de service 0.654 € × coefficient de majoration 1.0625",
-      "montant": 277.95000000000005,
+      "detail": "300.00 points × valeur de service 0.654 € × coefficient de majoration 1.0625",
+      "montant": 208.4625,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -20476,12 +20476,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 29737.764633609746,
+    "pension_annuelle": 29788.40373782073,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(6,181.67 points × valeur de service 3.1163 € + cotisations revalorisées 91,857 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 18664.187058278505,
+      "detail": "(6,203.33 points × valeur de service 3.1163 € + cotisations revalorisées 91,857 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 18714.826162489488,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -21845,12 +21845,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31041.97734662614,
+    "pension_annuelle": 31230.977344447467,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,707.49 points × valeur de service 2.8 €",
-      "montant": 21580.966725009435,
+      "detail": "7,774.99 points × valeur de service 2.8 €",
+      "montant": 21769.966722830763,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -22700,12 +22700,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 29558.611036306625,
+    "pension_annuelle": 29694.24809759731,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(4,696.66 points × valeur de service 3.616988 € + cotisations revalorisées 160,643 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 20114.36950542335,
+      "detail": "(4,746.66 points × valeur de service 3.616988 € + cotisations revalorisées 160,643 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 20250.006566714037,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -22834,12 +22834,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 7537.642849251537,
+    "pension_annuelle": 7590.057445610717,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,846.67 points × valeur de service 1.747175 € × coefficient d'anticipation 0.7500",
-      "montant": 3730.2286439390364,
+      "detail": "2,886.67 points × valeur de service 1.747175 € × coefficient d'anticipation 0.7500",
+      "montant": 3782.643240298217,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -23262,12 +23262,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 31154.1532597197,
+    "pension_annuelle": 31454.591154460708,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(5,456.67 points × valeur de service 3.433554 € + cotisations revalorisées 119,450 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 19534.571441030133,
+      "detail": "(5,573.34 points × valeur de service 3.433554 € + cotisations revalorisées 119,450 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 19835.00933577114,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -23395,7 +23395,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24368.41595721898,
+    "pension_annuelle": 24543.01762579696,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23405,8 +23405,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "(6,913.33 points × valeur de service 2.91 € + cotisations revalorisées 48,431 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er juillet 2021, 17,311.30 € de 2021, soit 17,311.30 € de 2021",
-      "montant": 17311.299667947176,
+      "detail": "(6,993.33 points × valeur de service 2.91 € + cotisations revalorisées 48,431 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er juillet 2021, 17,485.90 € de 2021, soit 17,485.90 € de 2021",
+      "montant": 17485.90133652516,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      }
@@ -23503,18 +23503,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11751.56731139412,
+    "pension_annuelle": 11872.633575632148,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,447.08 points × valeur de service 0.262212 €",
-      "montant": 641.652794685052,
+      "detail": "2,506.82 points × valeur de service 0.262212 €",
+      "montant": 657.3173348110633,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "83.76 points × valeur de service 0.262212 €",
-      "montant": 21.963477882666826,
+      "detail": "91.32 points × valeur de service 0.262212 €",
+      "montant": 23.944485633965392,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -23531,20 +23531,20 @@
       "type_calcul": "points"
      },
      {
-      "detail": "40.0749 points × valeur de service 64.64 €",
-      "montant": 2590.4432833147903,
+      "detail": "39.0749 points × valeur de service 64.64 €",
+      "montant": 2525.80328331479,
       "regime": "carmf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "40/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
-      "montant": 1215.5268306666667,
+      "detail": "39/60 de l'allocation aux vieux travailleurs salariés 1,823.29 €",
+      "montant": 1185.1386599,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
      {
-      "detail": "SR 14,883.67 € × taux 50.000% × 132/150",
-      "montant": 6548.813275203709,
+      "detail": "SR 14,883.67 € × taux 50.000% × 136/150",
+      "montant": 6747.262162331093,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
@@ -24046,17 +24046,17 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 76818.14836843805,
+    "pension_annuelle": 77048.27431112586,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 74,483.74 € × taux 55.500% × 164/120",
-      "montant": 56495.918929860396,
+      "detail": "SR 74,635.44 € × taux 55.500% × 164.3333/120",
+      "montant": 56726.04487254821,
       "regime": "crpnpac",
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 0.00 € × taux 42.000% × 164/120",
+      "detail": "SR 0.00 € × taux 42.000% × 164.3333/120",
       "montant": 0.0,
       "regime": "crpnpac_tranche_2",
       "type_calcul": "annuites"
@@ -24691,12 +24691,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22878.09387624808,
+    "pension_annuelle": 22933.508468557186,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 259,754 € × rendement 8.33% × coefficient d'anticipation 0.7500",
-      "montant": 16228.148907649454,
+      "detail": "cotisations revalorisées 260,641 € × rendement 8.33% × coefficient d'anticipation 0.7500",
+      "montant": 16283.563499958558,
       "regime": "cavec_complementaire",
       "type_calcul": "points"
      },
@@ -25046,7 +25046,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24279.703381519037,
+    "pension_annuelle": 24497.955467241514,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25056,8 +25056,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "(6,926.66 points × valeur de service 2.91 € + cotisations revalorisées 46,177 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er avril 2021, 17,236.96 € de 2021, soit 17,236.96 € de 2021",
-      "montant": 17236.961016390578,
+      "detail": "(7,026.66 points × valeur de service 2.91 € + cotisations revalorisées 46,177 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er avril 2021, 17,455.21 € de 2021, soit 17,455.21 € de 2021",
+      "montant": 17455.213102113055,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      }
@@ -25660,18 +25660,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13384.829258472562,
+    "pension_annuelle": 13256.784667504211,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "3,960.91 points × valeur de service 0.279287 €",
-      "montant": 1106.231425340616,
+      "detail": "3,981.74 points × valeur de service 0.279287 €",
+      "montant": 1112.0492697179343,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "263.25 points × valeur de service 0.279287 €",
-      "montant": 73.52314170621536,
+      "detail": "266.74 points × valeur de service 0.279287 €",
+      "montant": 74.49588906721456,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -25682,20 +25682,20 @@
       "type_calcul": "points"
      },
      {
-      "detail": "150.80 points × valeur de service 10.671431 €",
-      "montant": 1609.251794800006,
+      "detail": "143.26 points × valeur de service 10.671431 €",
+      "montant": 1528.7892050600049,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
      {
-      "detail": "20.8180 points × valeur de service 66.77 €",
-      "montant": 1390.019810598143,
+      "detail": "20.4847 points × valeur de service 66.77 €",
+      "montant": 1367.7631439314764,
       "regime": "carmf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "20/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
-      "montant": 642.318526,
+      "detail": "19/60 de l'allocation aux vieux travailleurs salariés 1,926.96 €",
+      "montant": 610.2025997000001,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -26000,12 +26000,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30866.90080178241,
+    "pension_annuelle": 31051.000801782415,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,482.67 points × valeur de service 2.63 € × coefficient de majoration 1.0500",
-      "montant": 23424.879930581115,
+      "detail": "8,549.33 points × valeur de service 2.63 € × coefficient de majoration 1.0500",
+      "montant": 23608.979930581118,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -26057,12 +26057,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 35505.64368027994,
+    "pension_annuelle": 35775.71890273852,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,186.67 points × valeur de service 3.1163 € + cotisations revalorisées 88,443 € × rendement 6.12%",
-      "montant": 24692.21624290314,
+      "detail": "6,273.33 points × valeur de service 3.1163 € + cotisations revalorisées 88,443 € × rendement 6.12%",
+      "montant": 24962.29146536171,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -26714,12 +26714,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 28249.25780504731,
+    "pension_annuelle": 28549.695699788317,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(5,456.67 points × valeur de service 3.433554 € + cotisations revalorisées 119,450 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 19534.571441030133,
+      "detail": "(5,573.34 points × valeur de service 3.433554 € + cotisations revalorisées 119,450 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 19835.00933577114,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },
@@ -27323,12 +27323,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27066.896312454788,
+    "pension_annuelle": 27339.572562454792,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(6,016.67 points × valeur de service 3.1163 € + cotisations revalorisées 94,458 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
-      "montant": 18397.94482388538,
+      "detail": "(6,133.33 points × valeur de service 3.1163 € + cotisations revalorisées 94,458 € × rendement 6.12%) × coefficient d'anticipation 0.7500",
+      "montant": 18670.621073885384,
       "regime": "cavom_complementaire",
       "type_calcul": "points"
      },

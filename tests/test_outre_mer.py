@@ -99,7 +99,7 @@ def test_le_parcours_le_porte_et_l_annee_d_un_depart_le_garde_depuis_1972(simula
     métropole. L'année 1982, trois mois à La Réunion et neuf en métropole,
     prend le seuil de La Réunion (R. 351-9, « tout ou partie » de l'année) ; en
     1950, où R. 351-9 ne dit pas cela, l'année suit le métier qui en occupe le
-    plus de mois, comme son statut."""
+    plus de mois."""
     macro = simulateur.macro
     reunion = Metier(affiliation=STATUT, age_debut=20.0, niveau_salaire=0.045)
     metropole = Metier(affiliation=STATUT, age_debut=27.25, niveau_salaire=0.045)

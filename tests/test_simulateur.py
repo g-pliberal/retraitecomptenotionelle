@@ -153,13 +153,11 @@ def test_chaque_metier_couvre_ses_annees(simulateur):
     )
 
 
-def test_l_annee_du_changement_additionne_les_deux_revenus(simulateur):
-    """Un an à deux métiers paie ce que les deux ont versé, au prorata des mois.
-
-    Le moteur ne connaît qu'une ligne par année civile : le STATUT de l'année
-    est celui qui l'occupe le plus longtemps, mais le REVENU reste la somme.
-    Rattacher l'année entière au nouveau métier ferait apparaître un salaire
-    qui n'a jamais été perçu.
+def test_l_annee_du_changement_laisse_a_chacun_son_revenu(simulateur):
+    """Un an à deux métiers a deux lignes : chacune, ce que le sien a versé, au
+    prorata des mois. L'activité principale, première de l'année, est celle qui
+    l'occupe le plus longtemps. L'année allait entière à celle-là, au revenu
+    des deux.
     """
     commun = dict(annee_naissance=1975, sexe="H", mois_naissance=5,
                   age_liquidation=64, profil_carriere="plat")
@@ -174,19 +172,18 @@ def test_l_annee_du_changement_additionne_les_deux_revenus(simulateur):
         metiers=[Metier("salarie_prive_non_cadre", 21, 1.0)], **commun)
     second = simulateur.carriere_parcours(
         metiers=[Metier("artisan", 21, 3.0)], **commun)
-    attendu = (premier.ligne(2017).revenu * 4 / 12
-               + second.ligne(2017).revenu * 8 / 12)
+    artisan, salarie = carriere.lignes_de(2017)
 
-    assert carriere.ligne(2017).revenu == pytest.approx(attendu)
-    assert carriere.ligne(2017).affiliation == "artisan"
-    assert carriere.ligne(2017).fraction_annee == 1.0
+    assert (artisan.affiliation, salarie.affiliation) == ("artisan", "salarie_prive_non_cadre")
+    assert artisan.revenu == pytest.approx(second.ligne(2017).revenu * 8 / 12)
+    assert salarie.revenu == pytest.approx(premier.ligne(2017).revenu * 4 / 12)
+    assert (artisan.fraction_annee, salarie.fraction_annee) == pytest.approx((8 / 12, 4 / 12))
 
 
-def test_l_annee_partagee_en_deux_revient_au_metier_qui_l_ouvre(simulateur):
-    """Six mois contre six mois : l'égalité va au métier qui commence l'année.
-
-    Il faut bien trancher — une année n'a qu'un statut —, et la convention est
-    écrite ici pour qu'elle ne se découvre pas par surprise.
+def test_a_egalite_de_mois_l_activite_principale_est_celle_qui_ouvre_l_annee(simulateur):
+    """Six mois contre six mois : chacun sa ligne, et la première est celle du
+    métier qui commence l'année. La fiche de paie, qui n'en montre qu'une, lit
+    celle-là.
     """
     carriere = simulateur.carriere_parcours(
         annee_naissance=1975, sexe="H", mois_naissance=7, age_liquidation=64,
@@ -6351,9 +6348,9 @@ def test_l_annee_du_deces_du_chef_d_exploitation_se_cotise_au_prorata(simulateur
     décès (exposé de la Cnav, « Retraite de l'assuré décédé »), cotise les six
     mois de 2024, et non douze ; ses trimestres, ceux de ses mois, deux et non
     quatre ; ses points, ceux d'une année au prorata : à la proportionnelle,
-    les 19 points du 2° de R. 732-71 pour les 6 000 € de ses six mois (entre
-    400 et 800 SMIC horaires à 11,65 €), comptés pour six mois, 9,5 au lieu
-    de 30 ; à la RCO, le « nombre annuel de points » de D. 732-155, les 133 de
+    les 30 points du 3° de R. 732-71 pour les 12 000 € de son année (entre
+    800 SMIC horaires à 11,65 € et deux fois le minimum contributif), comptés
+    pour six mois, 15 ; à la RCO, le « nombre annuel de points » de D. 732-155, les 133 de
     l'assiette minimale. Mort en août 2005, avant la loi, il cotise l'année
     entière ; le collaborateur mort en août 2024 aussi : le prorata est celui
     du décès du chef. Dans les deux moteurs."""
@@ -6380,7 +6377,7 @@ def test_l_annee_du_deces_du_chef_d_exploitation_se_cotise_au_prorata(simulateur
                         _annee_agricole_en_deux_moteurs(simulateur, naissance, lignes, annee))
     assert obtenus["chef 2024"] == (None, {
         "parts": [0.5], "trimestres": [2], "qualite": "chef",
-        "points": {"msa_non_salaries": 9.5, "msa_rco": 133.0}})
+        "points": {"msa_non_salaries": 15.0, "msa_rco": 133.0}})
     cessation, annee_2005 = obtenus["chef 2005"]
     assert (cessation, annee_2005["parts"], annee_2005["trimestres"]) == (2005, [1.0], [4])
     assert obtenus["collaborateur 2024"] == (2024, {
@@ -9447,9 +9444,9 @@ process.stdout.write(JSON.stringify(JSON.parse(process.argv[1]).map((construite)
 
 def _trimestres_cotises(carriere) -> int:
     """Les trimestres que les lignes cotisées de ``carriere`` font entrer dans
-    la durée d'assurance, ligne par ligne, retenus par le portage."""
-    retenus = facade.trimestres_retenus(carriere)
-    return sum(n for ligne, n in zip(carriere.lignes, retenus, strict=True) if ligne.cotise)
+    la durée d'assurance, par le portage."""
+    return facade.trimestres_cumules(
+        carriere, [ligne for ligne in carriere.lignes if ligne.cotise])
 
 
 def test_le_debut_d_activite_compte_les_periodes_assimilees(simulateur):

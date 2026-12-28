@@ -880,9 +880,8 @@ export function lireReleve(lignes, anneeMaximale = null, revenuDesPoints = null)
     if (trimestres !== null) {
       cumul.trimestres = Math.min(TRIMESTRES_PAR_AN, (cumul.trimestres ?? 0) + trimestres);
     }
-    // Le statut de l'année est celui du régime qui y a porté le plus : l'année
-    // d'un changement de métier relève d'un seul régime, et c'est la
-    // convention que le modèle applique partout ailleurs.
+    // Le statut de l'année est celui du régime qui y a porté le plus : un relevé
+    // saisi n'a qu'une ligne par année, même celle d'un changement de métier.
     if (montant >= cumul.revenuDuStatut || !cumul.statut) {
       cumul.statut = statut;
       cumul.revenuDuStatut = montant;

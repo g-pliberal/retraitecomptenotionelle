@@ -24,17 +24,19 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Aucun exemple chiffré publié n'a été trouvé. Quand deux régimes du groupe finissent
-    la même année, le modèle, qui ne date pas les lignes au mois, retient celui
+    Aucun exemple chiffré publié n'a été trouvé. La dernière affiliation se lit au mois ;
+    quand deux régimes du groupe finissent le même, le modèle retient celui
     que la chaîne des successions désigne. Il ne scinde pas la pension de l'État
     entre services civils et militaires : un militaire devenu fonctionnaire civil
     reçoit une pension unique, comme s'il avait renoncé à sa pension militaire.
     Acquise « au titre dudit emploi » (L. 77, fiche `ouverture_pension_militaire`), elle
     s'ouvre, se décote et se surcote comme celle d'un civil. Qui ne renonce pas a deux
     pensions, la militaire dès sa radiation et la civile à l'âge de son emploi : les
-    servir demande de scinder le régime de l'État. Un emploi civil de quelques mois, si
-    bref qu'aucune année de la carrière ne lui revient, laisse sa pension militaire, sa
-    date et son montant, à qui n'a servi l'État que sous l'uniforme ; le militaire parti
+    servir demande de scinder le régime de l'État. Un emploi civil de l'État de
+    moins d'un an laisse sa pension militaire, sa date et son montant, à qui n'a servi
+    l'État avec lui que sous l'uniforme ; ses mois comptent à la CNRACL ou au FSPOEIE quand
+    l'assuré y passe, et sont sinon rétablis au régime général et à l'Ircantec (L. 65, dernier
+    alinéa) ; le militaire parti
     sans pension y perd le droit que L. 4 ouvre au fonctionnaire après deux ans de
     services, armée comprise. Qui a servi l'État comme civil avant l'armée touche sa
     pension militaire à son départ déclaré, et non à sa sortie de l'armée.
@@ -89,8 +91,11 @@ code:
   moteur: >-
     `regimes_interpenetres` dit les régimes du code des pensions qu'une carrière
     réunit (`REGIMES_CODE_DES_PENSIONS`) : les trois, ou la CNRACL et le FSPOEIE seuls
-    quand l'assuré n'a servi l'État que sous l'uniforme, et garde sa pension militaire
-    (L. 77). `groupes_de_succession` les range sous une même tête
+    quand l'assuré n'a servi l'État que sous l'uniforme, ou n'y a eu avec cela qu'un
+    emploi civil de moins d'un an, et garde sa pension militaire (L. 77). Les mois de cet
+    emploi, tenu depuis l'armée (`emploiCivilDuMilitaire`), prennent le statut de celui de la
+    CNRACL ou d'ouvrier de l'État qui les suit (`avecLEmploiCivilDuMilitaire`), sédentaire ou
+    actif comme ils l'étaient (`EMPLOIS_SEDENTAIRE_ET_ACTIF`), ou sont rétablis. `groupes_de_succession` les range sous une même tête
     (`REGIMES_INTERPENETRES_TETE`), et le régime de la dernière période les liquide
     ensemble (`liquider_chaque_regime`) : un traitement, celui de la fin de la carrière
     publique, et une proratisation sur tous leurs services. `droit_a_pension` compte
@@ -98,7 +103,8 @@ code:
     ouvre la pension : le retour dans l'un d'eux annule ainsi le rétablissement. La
     pension de l'État n'est pas scindée entre services civils et militaires.
   javascript: >-
-    moteur/js/droit/coordonner.js : regimesInterpenetres, groupesDeSuccession,
+    moteur/js/droit/coordonner.js : regimesInterpenetres, emploiCivilDuMilitaire,
+    avecLEmploiCivilDuMilitaire, EMPLOIS_SEDENTAIRE_ET_ACTIF, groupesDeSuccession,
     droitAPension, REGIMES_CODE_DES_PENSIONS, REGIMES_INTERPENETRES_TETE ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime ;
     moteur/js/droit/ouvrir.js : pensionneAuTitreCivil, droitMilitaire
@@ -107,6 +113,7 @@ code:
     et le traitement comme la durée sont ceux de leurs fiches
   tests:
   - tests/test_interpenetration.py
+  - tests/test_services_au_mois.py
   - >-
     tests/test_retablissement.py, où le retour dans un régime interpénétré annule le
     rétablissement
@@ -127,3 +134,14 @@ historique:
   trente-huit, son droit s'ouvrait à trente-six ans et onze mois au lieu de soixante-trois
   ans et un mois, sa carrière longue, et l'estimation lui disait un taux plein à
   cinquante-huit ans. À soixante-sept ans, sa pension passe de 69 243 € à 79 630 € par an.
+- >-
+  2026-12-28 — la dernière affiliation se lit au mois (action 193, fiche
+  `un_statut_par_annee`) : né en janvier 1960, à l'État depuis 1980, dans une commune de
+  juin à août 2000, puis salarié et parti en janvier 2024, l'assuré tient sa pension de la
+  CNRACL, 83 trimestres et 12 814,21 € par an, et non de l'État, 84 trimestres et
+  13 174,39 €.
+- >-
+  2026-12-28 — l'emploi civil de moins d'un an n'est plus perdu (action 193) : né en janvier
+  1962, militaire depuis 1985, à l'État de septembre 2000 à mai 2001, puis dans une commune et
+  parti en janvier 2024, l'assuré a 93 trimestres à la CNRACL et 15 171,16 € par an, au lieu
+  de 90 et 14 681,77 € : aucune pension ne prenait ces neuf mois.

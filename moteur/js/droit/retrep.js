@@ -101,7 +101,7 @@ import {
   periodeDeLiquidation, ageLegalDeLAssure, dateDEffet, partsDeLaMajoration,
   MAJORATION_ENFANTS,
 } from "./commun.js";
-import { AnneeCarriere } from "../carriere.js";
+import { AnneeCarriere, enFinDAnnee, reunies } from "../carriere.js";
 import { DateMois, premierMoisDepuis } from "../calendrier.js";
 import * as liquidation from "./liquidation.js";
 import { construire } from "./releve.js";
@@ -593,7 +593,7 @@ function sousContratAuDepart(carriere) {
     return false;
   }
   const derniere = Math.max(...lignes.map((ligne) => ligne.annee));
-  return lignes.some((ligne) => ligne.annee === derniere && duMaitre(ligne));
+  return enFinDAnnee(lignes.filter((ligne) => ligne.annee === derniere)).some(duMaitre);
 }
 
 /**
@@ -654,13 +654,13 @@ function enseignantDuPublic(carriere, echelle) {
     [STATUT_DE_L_INSTITUTEUR]: echelle ? INSTITUTEUR_DU_PUBLIC : ENSEIGNANT_DU_PUBLIC,
   };
   const emploi = (statut) => emplois[statut] ?? statut;
-  return carriere.avecLignes(carriere.lignes.map((ligne) => (
+  return carriere.avecLignes(reunies(carriere.lignes.map((ligne) => (
     ligne.affiliation in emplois || ligne.mois_des_statuts.length > 0
       ? new AnneeCarriere({
         ...ligne, affiliation: emploi(ligne.affiliation),
         mois_des_statuts: ligne.mois_des_statuts
           .map(([statut, ...mois]) => [emploi(statut), ...mois]),
-      }) : ligne)));
+      }) : ligne))));
 }
 
 /** La période du régime des fonctionnaires de l'État au départ ; null sans elle. */
@@ -1201,8 +1201,8 @@ function traitementDeLInvalide(moteur, carriere) {
   const table = primesSoumises(moteur.macro.paquet);
   for (let annee = carriere.anneeLiquidation; annee >= carriere.anneeLiquidation - 10;
     annee -= 1) {
-    const ligne = carriere.lignesDe(annee).filter((l) => statuts.has(l.affiliation)
-      && l.cotise && l.fraction_annee > 0 && l.revenu > 0).at(-1);
+    const ligne = enFinDAnnee(carriere.lignesDe(annee).filter((l) => statuts.has(l.affiliation)
+      && l.cotise && l.fraction_annee > 0 && l.revenu > 0)).at(-1);
     if (ligne !== undefined) {
       const part = table.parts(ligne.affiliation, annee, ligne.part_primes ?? 0.0).traitement;
       return ligne.revenu * part / (ligne.fraction_annee * (ligne.quotite || 1.0));

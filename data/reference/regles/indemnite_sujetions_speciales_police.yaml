@@ -155,12 +155,14 @@ sources:
 code:
   javascript: >-
     moteur/js/primes.js : PrimesSoumises ; moteur/js/droit/primes.js : primeDeLaPension
-    ; moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/compte.js :
+    ; moteur/js/droit/coordonner.js : statutsDeLaPension ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/compte.js :
     ConstructeurCompte._cotisationLigne ; moteur/js/remuneration.js : blocDroitEnVigueur
   parametres: >-
     contenu.parametres de chaque version : existe, statuts, regime, nature, prorata,
     condition, plafond, fiabilite ; legislation/primes_soumises_a_retenue.yaml
-  tests: [tests/test_primes_soumises_a_retenue.py, tests/test_trajectoire.py]
+  tests: [tests/test_primes_soumises_a_retenue.py, tests/test_services_au_mois.py,
+    tests/test_trajectoire.py]
   moteur: >-
     Le paquet du site porte ses versions.
 referents:
@@ -179,6 +181,11 @@ historique:
   2026-10-10 — née de l'étape 17 de l'action 138, douzième partie, avec le statut
   policier : le dépôt rangeait le policier au statut super-actif de l'État, sans
   l'indemnité ni ses retenues supplémentaires.
+- >-
+  2026-12-28 — l'emploi de police tenu moins d'un an par un ancien militaire, à côté duquel sa
+  pension militaire reste à part (L. 77), ne la porte plus à celle-ci (action 193). Né en juillet
+  1960, militaire de décembre 1983 à avril 2002, policier onze mois puis artisan :
+  14 654,38 € par an, au lieu de 17 878,35 €.
 effet: >-
   Le policier : sa retenue pour pension passe de 11,10 à 13,30 % de son traitement et
   de son indemnité ; sa pension, liquidée sur l'un et l'autre, ne change que pour un

@@ -50,12 +50,11 @@ def _cas_5(simulateur: Simulateur, depart: float = 52.0) -> Carriere:
 def test_le_cas_5_part_a_cinquante_deux_ans_avec_sa_bonification(simulateur):
     """Quinze ans de services actifs atteints en 2011, avant le 1er juillet :
     la durée reste de quinze ans (décret n° 2011-2103, article 6), et l'âge
-    minoré de la génération 1966, cinquante-deux ans, est ouvert. La carrière
-    par âges compte l'année de ses trente ans entière : vingt-deux ans et
-    quatre mois d'ICNA, 89 trimestres. Un cinquième, 4,47 ans, dix-huit
-    trimestres (un demi-trimestre et plus comptant pour un), sans les vingt-sept
-    ans que la police exige : 107 trimestres liquidables (106 au cas 5, qui part
-    du 1er avril 1996). La durée requise est celle de l'année de ses
+    minoré de la génération 1966, cinquante-deux ans, est ouvert. Vingt-deux ans
+    d'ICNA, 88 trimestres. Un cinquième, 4,4 ans, dix-huit trimestres (un
+    demi-trimestre et plus comptant pour un), sans les vingt-sept ans que la
+    police exige : 106 trimestres liquidables, ceux que le guide publie. La durée
+    requise est celle de l'année de ses
     cinquante-deux ans, 2018 : 167 trimestres (L. 13, III), et non les 169 de
     sa génération. Décote : l'âge d'annulation est la limite d'âge,
     cinquante-neuf ans, moins deux trimestres en 2018 (L. 14, I) ; vingt-six
@@ -69,7 +68,7 @@ def test_le_cas_5_part_a_cinquante_deux_ans_avec_sa_bonification(simulateur):
     resultat = simulateur.scenario_actuel.calculer(carriere)
     assert resultat.age_ouverture_opposable == pytest.approx(52.0)
     etat = {p.regime: p for p in resultat.pensions_par_regime}["fonction_publique_etat"]
-    assert "taux 56.250% × 107/167" in etat.detail
+    assert "taux 56.250% × 106/167" in etat.detail
 
 
 def test_sous_le_statut_de_la_police_le_meme_cas_n_a_rien(simulateur):

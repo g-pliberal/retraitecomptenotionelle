@@ -1001,10 +1001,9 @@ def test_l_age_cherche_mois_par_mois_ouvre_le_depart_qu_il_date():
 def test_les_services_d_un_metier_pris_en_cours_d_annee_courent_de_son_mois():
     """Aide-soignant depuis juin 2018, l'ancien salarié né en mai 1975 a ses
     dix-sept ans de services actifs à la fin de mai 2035, et part à soixante ans
-    (décret n° 2003-1306, article 25, I, 1°). L'année du changement va entière
-    au métier qui en occupe le plus de mois : les services s'y comptaient depuis
-    janvier 2018, et l'estimation, au mois près, le disait parti à 59 ans et
-    7 mois."""
+    (décret n° 2003-1306, article 25, I, 1°). Ses services se comptaient depuis
+    janvier 2018, l'année du changement tout entière, et l'estimation, au mois
+    près, le disait parti à 59 ans et 7 mois."""
     premier, *_ = _par_regime({
         "naissance": "1975-05-15", "statut": "salarie_prive_non_cadre", "debut": "1997-06",
         "metier2_debut": "2018-06", "metier2_statut": "aide_soignant",

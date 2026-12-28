@@ -268,7 +268,7 @@ def test_la_pension_complete_d_une_retraite_progressive_l_atteint(simulateur):
 @pytest.mark.parametrize("naissance, depart, metiers, options, agricole", [
     (1947, 66.0, ((PRIVE, 20.0, 0.18), ("personnel_opera", 36.0, 1.05),
                   ("salarie_agricole", 44.0, 0.35)),
-     {"mois": 4, "progressive": {"age": 63.0, "quotite": 0.8}}, 12238.89 * 0.63125 * 89 / 158),
+     {"mois": 4, "progressive": {"age": 63.0, "quotite": 0.8}}, 11916.41 * 0.63125 * 89 / 158),
     (1955, 62.0, (("salarie_agricole", 20.0, 0.26), ("commercant", 25.0, 1.03),
                   (PRIVE, 54.0, 0.19)),
      {"etats": {annee: "invalidite" for annee in range(2011, 2018)}}, 5363.65 * 0.50 * 20 / 166)])
@@ -283,31 +283,31 @@ def test_la_pension_servie_a_son_plancher_y_compte_a_ce_plancher(
 
 
 def test_l_autre_regime_sert_alors_ce_qui_reste_sous_le_plafond(simulateur):
-    """Dix-sept ans à l'État, six dans le privé puis salariée agricole, retraite progressive à
-    soixante-trois ans, départ à soixante-cinq en mai 2014. Le minimum réduit laisserait au régime
-    général 8,24 € de moins que la pension provisoire de mai 2012, dont les salaires ont déjà les
-    2,1 % d'avril : il sert celle-ci, revalorisée de 1,3 % en 2013, avec ses 13,75 % de surcote,
-    et le minimum des salariés agricoles amène le total au plafond."""
-    servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.2), (PRIVE, 36.0, 0.2),
-                     ("salarie_agricole", 42.0, 0.2), mois=5,
+    """Dix-sept ans à l'État, six dans le privé depuis janvier 1985 puis salariée agricole, retraite
+    progressive à soixante-trois ans, départ à soixante-cinq en mai 2014. Le minimum réduit
+    laisserait au régime général moins que la pension provisoire de mai 2012, dont les salaires
+    ont déjà les 2,1 % d'avril : il sert celle-ci, revalorisée de 1,3 % en 2013, avec ses 13,75 %
+    de surcote, et le minimum des salariés agricoles amène le total au plafond."""
+    servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.2), (PRIVE, 35 + 8 / 12, 0.2),
+                     ("salarie_agricole", 41 + 8 / 12, 0.2), mois=5,
                      progressive={"age": 63.0, "quotite": 0.8})
     surcote = (0.2125 * (23530.14 * 0.75 * 67 + 6732.77 * 0.50 * 88)
-               + 1.013 * 0.1375 * 6492.75 * 0.50 * 24) / 161
+               + 1.013 * 0.1375 * 5383.02 * 0.50 * 24) / 161
     assert servi.total == pytest.approx(PLAFOND_2014 + surcote, abs=0.02)
 
 
 def test_la_pension_provisoire_y_compte_sans_sa_propre_surcote(simulateur):
     """Seize ans dans le privé, huit à l'Opéra puis salariée agricole, retraite progressive à
     soixante-trois ans, départ à soixante-six en avril 2013. Le régime général sert la pension
-    provisoire d'avril 2010, revalorisée : 2 977,13 €, dont 11,25 % de surcote sur 779,39 €. C'est
+    provisoire d'avril 2010, revalorisée : 3 006,78 €, dont 11,25 % de surcote sur 791,57 €. C'est
     elle que le plafond ne compte pas, et non les 26,25 % de la pension complète, qui n'est pas
     servie."""
     servi = _liquide(simulateur, 1947, 66.0, (PRIVE, 20.0, 0.18), ("personnel_opera", 36.0, 0.5),
                      ("salarie_agricole", 44.0, 0.35), mois=4,
                      progressive={"age": 63.0, "quotite": 0.8})
-    provisoire = 0.1125 * 3848.24 * 0.50 * 64 / 158 / 2977.13
+    provisoire = 0.1125 * 3848.24 * 0.50 * 65 / 158 / 3006.78
     surcote = (servi.pensions["regime_general"] * provisoire
-               + 0.2625 * 11948.70 * 0.50 * 89 / 158)
+               + 0.2625 * 11916.41 * 0.50 * 89 / 158)
     assert servi.total == pytest.approx(PLAFOND_2013 + surcote, abs=0.02)
 
 
@@ -326,9 +326,9 @@ def test_la_revision_ne_retire_rien_a_la_pension_servie_a_son_plancher():
         "pension_etrangere1_debut": "2015-01"})
     agricole = next(
         p for p in revisee.actuel.pensions_par_regime if p.regime == "msa_salaries").montant
-    minimum = agricole - 1.2625 * 11948.70 * 0.50 * 89 / 158
+    minimum = agricole - 1.2625 * 11916.41 * 0.50 * 89 / 158
     servies = {r.regime: r for r in revisee.aujourd_hui.actuel.regimes}
-    assert minimum > 60
+    assert minimum > 40
     assert servies["msa_salaries"].revision == pytest.approx(
         minimum * servies["msa_salaries"].coefficient, abs=0.02)
     assert servies["regime_general"].revision == 0.0

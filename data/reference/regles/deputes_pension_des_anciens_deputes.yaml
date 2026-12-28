@@ -220,10 +220,12 @@ code:
   moteur: >-
     une fiche de régime en annuités, dont l'âge se lit à la génération (`age_table:
     assemblee_nationale`) et la durée au mois de l'âge d'ouverture
-    (`duree_requise_calendrier: assemblee_nationale`)
+    (`duree_requise_calendrier: assemblee_nationale`) ; l'indemnité de référence est la
+    moyenne de celles du mandat, revalorisées, où une année pèse les mois qu'elle a servis
+    (`salaireDeReference`)
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    liquiderChaqueRegime, salaireDeReference
   parametres: >-
     regimes/assemblees_parlementaires.yaml : taux_plein, duree_requise_trimestres,
     taux_majoration_enfants, taux_cotisation_retraite, part_salariale ;
@@ -252,6 +254,10 @@ historique:
   2026-12-27 — les 5 % par enfant au-delà du troisième (article 25, 5), que le modèle ne
   servait pas, et leur plafond (action 193). Né en janvier 1945, parti en janvier 2008
   après quarante ans de mandat, le député de quatre enfants a 15 % de majoration, et non 10.
+- >-
+  2026-12-28 — une année partielle de mandat ne pèse plus comme une entière dans l'indemnité
+  moyenne (action 193) : né en janvier 1950, député de juillet 2002 à juin 2017 et parti en
+  janvier 2018, 34 811,06 € par an au lieu de 34 190,02 €.
 effet: >-
   Les anciens députés : leur pension est
   simulée au droit lu ; leur cotisation porte, depuis 2018, la part de l'Assemblée,

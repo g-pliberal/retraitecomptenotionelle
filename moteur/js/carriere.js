@@ -23,6 +23,7 @@ import {
   DateMois,
   enMois,
   fractionAnnee,
+  moisDeSuite,
   moisTravailles,
   origineDesAges,
   trimestresCivils,
@@ -267,13 +268,14 @@ export class AnneeCarriere {
     //: 21 décembre 1985). Seul le scénario 1 la marque, sur sa propre copie de
     //: la carrière (`coordonner.retablir`). Voir carriere.py.
     accessoire_d_un_regime_special = false,
-    //: LES MOIS DE CHAQUE STATUT l'année où un métier succède à un autre, et
-    //: celle où une limite d'âge arrête les services (`limite_age.radier`) :
-    //: `[statut, premier mois, nombre de mois]`, dans l'ordre ; vide ailleurs.
-    //: La ligne va entière à celui qui en occupe le plus (`lignesDuParcours`) ;
-    //: les services que le droit oppose se comptent au mois
-    //: (`Carriere.tranchesDeService`).
+    //: LES MOIS DE LA LIGNE l'année où un métier succède à un autre sous un autre
+    //: statut — elle en a une par statut (`lignesDuParcours`) —, et celle où une
+    //: limite d'âge arrête les services (`limite_age.radier`) : `[statut, premier
+    //: mois, nombre de mois]`, dans l'ordre ; vide ailleurs.
     mois_des_statuts = [],
+    //: SES TRIMESTRES SONT CEUX DE SES MOIS, l'année où un métier succède à un autre : ils se
+    //: comptent alors sur ses mois et ceux de l'autre ensemble (`Carriere.trimestresParAnnee`).
+    trimestres_au_mois = false,
     //: L'ANNÉE MAINTENUE À SON RÉGIME FERMÉ : la liquidation fictive qui chiffre
     //: les droits acquis au régime avant sa fin la garde à lui, au lieu de la
     //: rétablir au droit commun (`liquidation.prestationDuRegimeFerme`). Seul le
@@ -306,7 +308,8 @@ export class AnneeCarriere {
       reputes_cotises_nature,
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, retabli_sous, coordonne_par, jours_de_services, micro, forfait_conjoint,
-      cumulee, accessoire_d_un_regime_special, mois_des_statuts, au_regime_ferme,
+      cumulee, accessoire_d_un_regime_special, mois_des_statuts, trimestres_au_mois,
+      au_regime_ferme,
       service_compte_sous, service_au_regime, validee_par, trimestres_du_tabac,
     });
   }
@@ -381,9 +384,9 @@ export function moisDeLaDuree(tranches, annees) {
 
 /**
  * Les mois de chaque statut d'une année où un métier succède à un autre sous un autre
- * statut, `[[statut, debut, mois], …]` (`mois_des_statuts`) ; vide quand un seul statut
- * l'occupe. `metiers` : le statut, le mois d'ouverture et les mois travaillés cette
- * année-là de chaque métier principal, dans l'ordre.
+ * statut, `[[statut, debut, mois], …]`, que ses lignes se partagent (`mois_des_statuts`) ;
+ * vide quand un seul statut l'occupe. `metiers` : le statut, le mois d'ouverture et les mois
+ * travaillés cette année-là de chaque métier principal, dans l'ordre.
  */
 export function moisDesStatutsDeLAnnee(annee, metiers) {
   const occupes = metiers.filter(({ mois }) => mois > 0)
@@ -391,6 +394,87 @@ export function moisDesStatutsDeLAnnee(annee, metiers) {
       statut, ouverture.annee === annee ? ouverture.mois : 1, mois]);
   return new Set(occupes.map(([statut]) => statut)).size > 1 ? occupes : [];
 }
+
+/**
+ * La part de l'année que ces lignes couvrent ensemble : des métiers qui s'y succèdent, la somme ;
+ * d'activités menées de front, la plus longue. `part` lit celle d'une ligne.
+ */
+export function partCouverte(lignes, part = (ligne) => ligne.fraction_annee) {
+  let successifs = 0.0;
+  let deFront = 0.0;
+  for (const ligne of lignes) {
+    if (ligne.mois_des_statuts.length > 0) {
+      successifs += part(ligne);
+    } else {
+      deFront = Math.max(deFront, part(ligne));
+    }
+  }
+  return Math.max(successifs, deFront);
+}
+
+/** Ces lignes d'une même année, sans les métiers qu'un autre y a remplacés. */
+export function enFinDAnnee(lignes) {
+  const debut = (ligne) => ligne.mois_des_statuts.at(-1)[1];
+  const dernier = lignes.filter((ligne) => ligne.mois_des_statuts.length > 0)
+    .reduce((a, b) => (a === null || debut(b) > debut(a) ? b : a), null);
+  return lignes.filter((ligne) => ligne === dernier || ligne.mois_des_statuts.length === 0);
+}
+
+/**
+ * Ces lignes, celles d'une même année et d'un même statut réunies en une : deux métiers qui
+ * s'y succédaient sous deux statuts, et que l'on tient pour le même emploi. Au mois, le second
+ * achève le trimestre que le premier a entamé (`trimestresAcheves`).
+ */
+export function reunies(lignes) {
+  const parEmploi = new Map();
+  const mois = (ligne) => Math.round(ligne.fraction_annee * MOIS_PAR_AN);
+  for (const ligne of lignes) {
+    const cle = `${ligne.annee}:${ligne.affiliation}`;
+    const autre = parEmploi.get(cle);
+    parEmploi.set(cle, autre === undefined ? ligne : new AnneeCarriere({
+      ...autre, revenu: autre.revenu + ligne.revenu,
+      fraction_annee: autre.fraction_annee + ligne.fraction_annee,
+      trimestres_valides: Math.min(4, autre.trimestres_valides + ligne.trimestres_valides
+        + (ligne.trimestres_au_mois ? trimestresAcheves([mois(autre), mois(ligne)]) : 0)),
+      mois_des_statuts: [...autre.mois_des_statuts, ...ligne.mois_des_statuts]
+        .sort(([, a], [, b]) => a - b),
+    }));
+  }
+  return [...parEmploi.values()];
+}
+
+/** Combien de ses mois (`mois_des_statuts`) la ligne garde jusqu'au mois `dernier` compris. */
+const moisJusqua = (ligne, dernier) => moisDesStatutsJusqua(ligne, dernier)
+  .reduce((somme, [, , mois]) => somme + mois, 0);
+
+/**
+ * La part de la ligne d'avant le mois `mois` de son année, quand un métier y succède à un
+ * autre : ses mois y sont placés ; `null` à la ligne que rien ne place.
+ */
+export function partAvantLeMois(ligne, mois) {
+  return ligne.mois_des_statuts.length === 0 ? null
+    : moisJusqua(ligne, mois - 1) / moisJusqua(ligne, MOIS_PAR_AN);
+}
+
+/** Le dernier mois de son année que la ligne atteint, arrêtée au mois `dernier`. */
+export function dernierMoisDe(ligne, dernier = MOIS_PAR_AN) {
+  if (ligne.mois_des_statuts.length === 0) {
+    return Math.min(dernier, Math.round(ligne.fraction_annee * MOIS_PAR_AN));
+  }
+  const [, debut, mois] = moisDesStatutsJusqua(ligne, dernier).at(-1) ?? [null, 1, 0];
+  return debut + mois - 1;
+}
+
+/** Le rang (`DateMois.rang`) du dernier mois de la ligne ; décembre à celle que rien ne place. */
+export const finDeLaLigne = (ligne) => new DateMois(ligne.annee,
+  ligne.mois_des_statuts.length > 0 ? dernierMoisDe(ligne) : MOIS_PAR_AN).rang;
+
+/**
+ * La ligne d'un métier pris ou quitté dans l'année, au régime général : l'année du départ en
+ * compte les trimestres civils écoulés depuis janvier, qu'elle n'a pas tous travaillés (R. 351-1).
+ */
+const valideAuRevenuDeLAnnee = (ligne) => ligne.mois_des_statuts.length > 0
+  && !ligne.trimestres_au_mois;
 
 /** Les mois de chaque statut (`mois_des_statuts`), arrêtés au mois `dernier` compris. */
 export function moisDesStatutsJusqua(ligne, dernier) {
@@ -924,7 +1008,11 @@ export function plafondDeLAnneeDEmploi(paquet, affiliation, annee, mois, depart)
   return annee < depart.annee ? 4 : trimestresCivils(depart.mois - 1);
 }
 
-function valideAuSalaire(paquet, affiliation, annee) {
+const valideAuSalaire = (paquet, affiliation, annee) =>
+  regimeAuRevenu(paquet, affiliation, annee) !== null;
+
+/** Le régime où ce statut valide au revenu cette année-là (`FICHE_DES_TRIMESTRES_AU_REVENU`), ou null. */
+function regimeAuRevenu(paquet, affiliation, annee) {
   const profil = propre(paquet.affiliations ?? {}, affiliation);
   const periodes = (profil?.periodes ?? []).filter(
     (p) => p.debut <= annee && (p.fin === null || p.fin === undefined || annee <= p.fin));
@@ -938,8 +1026,96 @@ function valideAuSalaire(paquet, affiliation, annee) {
       + `(fiches_datees), ou n'a pas de version pour ${annee}`);
   }
   const auRevenu = new Set(version.parametres.regimes);
-  return periodes.length > 0 && periodes.every(
-    (p) => (p.regimes ?? []).some((r) => auRevenu.has(r)));
+  const lus = periodes.map((p) => (p.regimes ?? []).find((r) => auRevenu.has(r)) ?? null);
+  return lus.length > 0 && !lus.includes(null) ? lus[0] : null;
+}
+
+/**
+ * Le revenu de cette ligne qui valide ses trimestres : ce que le micro-entrepreneur cotise, ce
+ * que l'abattement d'outre-mer laisse à l'indépendant, au moins son assiette minimale.
+ */
+function revenuValidant(macro, {
+  annee, affiliation, revenu, micro, outre_mer: outreMer, fraction_annee: part,
+  assiette_minimale_base: minimale,
+}) {
+  const cotise = micro ? revenuCotise(macro, revenu, micro, annee, part)
+    : revenu * (1 - (outreMer ? abattementOutreMer(macro.paquet, affiliation, annee) : 0.0));
+  return Math.max(cotise, minimale);
+}
+
+/** Les trimestres que vaut la somme des revenus de ces lignes d'une année au même régime. */
+function trimestresAuRevenu(macro, lignes) {
+  const { annee, affiliation, outre_mer: outreMer } = lignes.at(-1);
+  const somme = (lire) => lignes.reduce((total, ligne) => total + lire(ligne), 0.0);
+  return macro.trimestresValides(somme((ligne) => revenuValidant(macro, ligne)), annee, outreMer,
+    Math.min(1.0, somme((ligne) => ligne.fraction_annee)),
+    macro.statutsAssuresSociaux.has(affiliation), macro.statutsDeMayotte.has(affiliation));
+}
+
+/**
+ * La ligne d'un emploi qui s'arrête dans l'année, réduite aux mois qu'il y a servis
+ * (`moisDesStatuts`) : ce qu'ils portent de son revenu, et les trimestres que valent ces mois, ou
+ * ce revenu là où c'est lui qui les donne : ses mois se placent alors, pour qu'il les donne aussi
+ * l'année du départ (`valideAuRevenuDeLAnnee`), sauf à l'activité menée de front, qui ne succède à
+ * aucune autre.
+ */
+export function ligneArretee(macro, ligne, moisDesStatuts) {
+  const mois = moisDesStatuts.reduce((somme, [, , nombre]) => somme + nombre, 0);
+  const auSalaire = valideAuSalaire(macro.paquet, ligne.affiliation, ligne.annee);
+  const placee = ligne.mois_des_statuts.length > 0 || (auSalaire && !ligne.cumulee);
+  const arretee = ligneReduite(ligne, mois, placee ? moisDesStatuts : [], trimestresCivils(mois));
+  return !auSalaire ? arretee
+    : new AnneeCarriere({
+      ...arretee,
+      trimestres_valides: Math.min(ligne.trimestres_valides, trimestresAuRevenu(macro, [arretee])),
+    });
+}
+
+/** La ligne réduite à `mois` de ses mois, à leur part de son revenu et à `trimestres` au plus. */
+function ligneReduite(ligne, mois, moisDesStatuts, trimestres) {
+  const part = mois / Math.round(ligne.fraction_annee * MOIS_PAR_AN);
+  return new AnneeCarriere({
+    ...ligne, fraction_annee: mois / MOIS_PAR_AN, revenu: ligne.revenu * part,
+    mois_des_statuts: moisDesStatuts,
+    revenu_reference: ligne.revenu_reference * part,
+    revenu_avpf: ligne.revenu_avpf * part, revenu_retabli: ligne.revenu_retabli * part,
+    trimestres_valides: Math.min(ligne.trimestres_valides, trimestres),
+  });
+}
+
+/**
+ * LE SALAIRE D'UNE ANNÉE est celui de tous ses emplois au même régime, qu'ils s'y suivent ou s'y
+ * doublent : « autant de trimestres que le salaire annuel [...] représente de fois » le seuil
+ * (R. 351-9 ; D. 634-1 pour le revenu de l'artisan et du commerçant). Ceux que leur somme vaut
+ * de plus que chacun vont au dernier.
+ */
+function auRevenuDeLAnnee(lignes, macro, fin) {
+  const ensemble = new Map();
+  lignes.forEach((ligne, rang) => {
+    const code = ligne.cotisations_versees && !ligne.micro
+      ? regimeAuRevenu(macro.paquet, ligne.affiliation, ligne.annee) : null;
+    if (code !== null) {
+      const { sans_employeur: aSonCompte } = macro.paquet.affiliations[ligne.affiliation];
+      const cle = `${ligne.annee}:${code}:${aSonCompte}`;
+      ensemble.set(cle, [...(ensemble.get(cle) ?? []), rang]);
+    }
+  });
+  const completes = [...lignes];
+  for (const rangs of ensemble.values()) {
+    const siennes = rangs.map((rang) => lignes[rang]);
+    const { annee, affiliation } = siennes.at(-1);
+    const manque = siennes.length < 2 ? 0 : Math.min(
+      plafondDeLAnneeDEmploi(macro.paquet, affiliation, annee, MOIS_PAR_AN, fin),
+      trimestresAuRevenu(macro, siennes),
+    ) - siennes.reduce((total, ligne) => total + ligne.trimestres_valides, 0);
+    if (manque > 0) {
+      const derniere = siennes.at(-1);
+      completes[rangs.at(-1)] = new AnneeCarriere({
+        ...derniere, trimestres_valides: derniere.trimestres_valides + manque,
+      });
+    }
+  }
+  return completes;
 }
 
 /**
@@ -1063,13 +1239,6 @@ function ligneAnnuelle({
   if (exoneree) {
     minimale = 0.0;
   }
-  // L'ABATTEMENT DES INDÉPENDANTS D'OUTRE-MER (décret n° 75-1098, articles 3 et
-  // 10) : le commerçant de la Martinique qui déclare 40 000 F en 1977 cotise au
-  // régime de base sur 20 000 F, qui valident ses trimestres et que liquide ce
-  // régime (`assietteDeReference`) ; la ligne garde le revenu déclaré, sur
-  // lequel cotise la complémentaire.
-  const abattement = cotise && outreMer && !micro && !exoneree
-    ? abattementOutreMer(macro.paquet, affiliation, annee) : 0.0;
   // Une fraction ne se déclare que des services de la fonction publique et du
   // personnel de la caisse des mines, au jour (`jours_de_services`) ; la durée en trimestres
   // entiers que les autres régimes lisent l'arrondit au mois et demi.
@@ -1086,11 +1255,17 @@ function ligneAnnuelle({
   // Martinique en valaient moins.
   const sansBase = cotise && sansRegimeDeBase(macro.paquet, affiliation, annee, revenu,
     macro.plafond_securite_sociale.valeur(annee));
+  // L'ABATTEMENT DES INDÉPENDANTS D'OUTRE-MER (décret n° 75-1098, articles 3 et
+  // 10) : le commerçant de la Martinique qui déclare 40 000 F en 1977 cotise au
+  // régime de base sur 20 000 F, qui valident ses trimestres (`revenuValidant`) et que
+  // liquide ce régime (`assietteDeReference`) ; la ligne garde le revenu déclaré, sur
+  // lequel cotise la complémentaire.
   const trimestres = trimestresDeclares === null
     ? (publies !== null ? publies : exoneree || sansBase ? 0 : cotise ? macro.trimestresValides(
-      Math.max(micro ? revenuCotise(macro, revenu, micro, annee, part)
-        : revenu * (1 - abattement), minimale),
-      annee, outreMer, part, macro.statutsAssuresSociaux.has(affiliation),
+      revenuValidant(macro, {
+        annee, affiliation, revenu, micro, outre_mer: outreMer, fraction_annee: part,
+        assiette_minimale_base: minimale,
+      }), annee, outreMer, part, macro.statutsAssuresSociaux.has(affiliation),
       macro.statutsDeMayotte.has(affiliation))
       : (regle !== null ? regle[0] : 4))
     : Math.floor(trimestresDeclares + 0.5);
@@ -1140,7 +1315,18 @@ function ligneAnnuelle({
       ? null : Math.floor(trimestresDeclares * 90 + 0.5),
     cumulee,
     mois_des_statuts: moisDesStatuts,
+    trimestres_au_mois: cotise && moisDesStatuts.length > 0
+      && !valideAuSalaire(macro.paquet, affiliation, annee) && trimestres >= trimestresMaximum,
   });
+}
+
+/**
+ * Les trimestres civils que ces durées, en mois, n'achèvent qu'ensemble : un pour quatre mois
+ * et huit, qui en font quatre, trois à part.
+ */
+export function trimestresAcheves(mois) {
+  const somme = (nombres) => nombres.reduce((total, nombre) => total + nombre, 0);
+  return trimestresCivils(somme(mois)) - somme(mois.map(trimestresCivils));
 }
 
 /**
@@ -1173,9 +1359,8 @@ export function anneeDEntree(lignes, ...affiliations) {
  * ne sont séparés que d'années entières dont chacune porte une interruption de
  * l'un d'eux qui le suspend. Une année d'emploi court de janvier à décembre,
  * sauf celle où un métier succède à un autre, où chaque statut a ses mois
- * (`mois_des_statuts`), à quelque statut qu'aille sa ligne. Un seul statut,
- * d'ordinaire ; deux quand on passe de l'un à l'autre sans rompre son contrat
- * (`Affiliations.statutsDuContrat`).
+ * (`mois_des_statuts`). Un seul statut, d'ordinaire ; deux quand on passe de l'un
+ * à l'autre sans rompre son contrat (`Affiliations.statutsDuContrat`).
  */
 export function retoursAuStatut(lignes, affiliations) {
   const emplois = [];
@@ -1220,11 +1405,12 @@ const RETOURS_PAR_CARRIERE = new WeakMap();
  * Carrière complète d'un assuré.
  *
  * **Une ligne par année ET PAR ACTIVITÉ.** Une année ne porte d'ordinaire
- * qu'une ligne ; celle où l'assuré a exercé deux activités à la fois en porte
- * une par statut, et deux lignes de la même année ne partagent jamais leur
- * statut. La première ligne d'une année est l'activité PRINCIPALE, et c'est
- * elle que {@link ligne} rend. Ce que le droit compte TOUS RÉGIMES ne dépasse
- * jamais quatre trimestres par année civile : {@link trimestresCumules}.
+ * qu'une ligne ; celle où l'assuré a exercé deux activités, à la fois ou l'une
+ * après l'autre (`mois_des_statuts`), en porte une par statut, et deux lignes de
+ * la même année ne partagent jamais leur statut. L'activité PRINCIPALE — celle
+ * du parcours qui occupe le plus de mois, ou la première du relevé — est celle
+ * que {@link ligne} rend. Ce que le droit compte TOUS RÉGIMES ne dépasse jamais
+ * quatre trimestres par année civile : {@link trimestresCumules}.
  * Portage de `carriere.py`, qui porte les sources.
  */
 export class Carriere {
@@ -1288,12 +1474,9 @@ export class Carriere {
     this.nombre_enfants = nombre_enfants;
     this.naissances_enfants = [...naissances_enfants];
     this.identifiant = identifiant;
-    // Mois d'entrée dans chaque statut, tel que le parcours le date. Les
-    // lignes ne connaissent que l'année, et l'année d'un changement de métier
-    // revient au métier qui en occupe le plus de mois : l'agent recruté à la
-    // RATP en octobre 2022 n'y a sa première LIGNE qu'en 2023, quand le régime
-    // est fermé aux recrutés depuis septembre 2023. C'est la date qui décide
-    // de la clause du grand-père, pas la première ligne.
+    // Mois d'entrée dans chaque statut, tel que le parcours le date : les lignes ne
+    // disent que l'année, et la RATP ferme son régime aux recrutés depuis septembre
+    // 2023. C'est la date qui décide de la clause du grand-père, pas la première ligne.
     this.dates_entree = dates_entree;
     // Tri STABLE : l'activité principale, donnée la première, reste en tête.
     this._parAnnee = new Map();
@@ -1312,6 +1495,13 @@ export class Carriere {
         this._parAnnee.set(ligne.annee, []);
       }
       this._parAnnee.get(ligne.annee).push(ligne);
+    }
+    // Des métiers qui s'y succèdent, celui qui occupe le plus de mois, le premier à égalité.
+    const occupee = (ligne) => (ligne.cumulee ? 0.0 : ligne.fraction_annee);
+    for (const siennes of this._parAnnee.values()) {
+      if (siennes.some((ligne) => ligne.mois_des_statuts.length > 0)) {
+        siennes.sort((a, b) => occupee(b) - occupee(a));
+      }
     }
     this._plafonds = null;
     this._statutsAu1erJanvier = undefined;
@@ -1461,7 +1651,8 @@ export class Carriere {
         this._pensionDInvalidite = debut === null ? null : Object.freeze({
           debut,
           presomption: "pension_d_invalidite_de_la_periode",
-          affiliations: this._affiliationsAutour(debut),
+          // La période porte l'emploi qu'elle interrompt : le statut de son premier mois.
+          affiliations: this._affiliationsAutour(debut.plusMois(1)),
           categorie: null,
         });
       }
@@ -1470,12 +1661,16 @@ export class Carriere {
   }
 
   /**
-   * Les affiliations de l'année de ce mois puis de l'année d'avant,
-   * l'activité principale de chacune en tête, sans doublon. Voir
-   * `_affiliations_autour` du Python.
+   * Les affiliations de l'année de ce mois et de l'année d'avant, sans doublon, de l'emploi tenu
+   * le plus tard avant ce mois au plus ancien : une décision qui prend effet un 1er du mois clôt
+   * celui de la veille. Deux emplois tenus jusque-là vont dans l'ordre des lignes.
    */
   _affiliationsAutour(date) {
-    const lignes = [...this.lignesDe(date.annee), ...this.lignesDe(date.annee - 1)];
+    const tenuJusquAu = (ligne) => Math.max(0, ...this.tranchesDeLaLigne(ligne)
+      .filter(({ annee, debut }) => new DateMois(annee, debut).rang < date.rang)
+      .map((tranche) => Math.min(date.rang, finDeLaTranche(tranche).rang)));
+    const lignes = [date.annee, date.annee - 1].flatMap((annee) => this.lignesDe(annee))
+      .sort((a, b) => tenuJusquAu(b) - tenuJusquAu(a));
     return Object.freeze([...new Set(lignes.map((ligne) => ligne.affiliation))]);
   }
 
@@ -1980,20 +2175,17 @@ export class Carriere {
     if (liquideeLe !== null) {
       const mois = date.mois - 1;
       lignes = lignes
-        .filter((ligne) => ligne.annee < date.annee || (ligne.annee === date.annee && mois > 0))
+        .filter((ligne) => ligne.annee < date.annee || (ligne.annee === date.annee && mois > 0
+          && (ligne.mois_des_statuts.length === 0 || moisJusqua(ligne, mois) > 0)))
         .map((ligne) => {
           const avant = Math.round(ligne.fraction_annee * MOIS_PAR_AN);
-          if (ligne.annee < date.annee || avant <= mois) {
+          const gardes = ligne.mois_des_statuts.length > 0 ? moisJusqua(ligne, mois) : mois;
+          if (ligne.annee < date.annee
+              || (avant <= gardes && !valideAuRevenuDeLAnnee(ligne))) {
             return ligne;
           }
-          const part = mois / avant;
-          return new AnneeCarriere({
-            ...ligne, fraction_annee: mois / MOIS_PAR_AN, revenu: ligne.revenu * part,
-            mois_des_statuts: moisDesStatutsJusqua(ligne, mois),
-            revenu_reference: ligne.revenu_reference * part,
-            revenu_avpf: ligne.revenu_avpf * part, revenu_retabli: ligne.revenu_retabli * part,
-            trimestres_valides: Math.min(ligne.trimestres_valides, trimestresCivils(mois)),
-          });
+          return ligneReduite(ligne, gardes, moisDesStatutsJusqua(ligne, mois),
+            trimestresCivils(valideAuRevenuDeLAnnee(ligne) ? mois : gardes));
         });
     }
     return new Carriere({
@@ -2039,13 +2231,12 @@ export class Carriere {
     const initiale = this.dateLiquidation;
     const fin = this.dateDeLAge(ageLiquidation);
     const derniereAnnee = this.lignes[this.lignes.length - 1].annee;
-    const finales = this.lignesDe(derniereAnnee);
+    const finales = enFinDAnnee(this.lignesDe(derniereAnnee));
     const principale = finales[0];
     const veille = new Set(this.lignesDe(derniereAnnee - 1).map((l) => l.affiliation));
     // L'activité de cette ligne court-elle encore au départ initial ?
     const poursuivie = (ligne) => ligne === principale
-      || Math.round(ligne.fraction_annee * MOIS_PAR_AN)
-        >= Math.round(principale.fraction_annee * MOIS_PAR_AN)
+      || dernierMoisDe(ligne) >= dernierMoisDe(principale)
       || !veille.has(ligne.affiliation);
     const reference = salaireMoyenAnnuel(macro, derniereAnnee);
 
@@ -2071,7 +2262,9 @@ export class Carriere {
         macro,
         part: mois / MOIS_PAR_AN,
         part_primes: source.part_primes,
-        trimestresMaximum: trimestresCivils(mois),
+        trimestresMaximum: source.type_periode === "emploi"
+          ? plafondDeLAnneeDEmploi(macro.paquet, source.affiliation, annee, mois, fin)
+          : trimestresCivils(mois),
         micro: source.micro,
         lodeom: source.lodeom,
         outreMer: source.outre_mer,
@@ -2247,17 +2440,32 @@ export class Carriere {
   _tranchesServies() {
     let lues = TRANCHES_PAR_CARRIERE.get(this);
     if (lues === undefined) {
-      lues = this.lignes.filter((ligne) => ligne.cotise || ligne.service_au_regime)
-        .map((ligne) => this.tranchesDeLaLigne(ligne));
+      lues = [];
+      const successives = new Map();
+      for (const ligne of this.lignes) {
+        if (!ligne.cotise && !ligne.service_au_regime) {
+          continue;
+        }
+        const tranches = this.tranchesDeLaLigne(ligne);
+        if (ligne.mois_des_statuts.length === 0) {
+          lues.push(tranches);
+        } else if (successives.has(ligne.annee)) {
+          // Des métiers qui se succèdent dans l'année ne font qu'une activité.
+          successives.get(ligne.annee).push(...tranches);
+          successives.get(ligne.annee).sort((a, b) => a.debut - b.debut);
+        } else {
+          successives.set(ligne.annee, tranches);
+          lues.push(tranches);
+        }
+      }
       TRANCHES_PAR_CARRIERE.set(this, lues);
     }
     return lues;
   }
 
   /**
-   * Les tranches d'une année : les mois de chaque statut, quand un métier y
-   * succède à un autre (`mois_des_statuts`), à quelque statut qu'aille sa
-   * ligne ; sinon une seule. CONVENTION DE PLACEMENT : elle part du mois
+   * Les tranches d'une ligne : ses mois, quand un métier y succède à un autre
+   * (`mois_des_statuts`) ; sinon une seule. CONVENTION DE PLACEMENT : elle part du mois
    * d'entrée dans le statut, l'année de cette entrée, et de janvier les autres
    * — l'année de liquidation étant tronquée par la fin.
    */
@@ -2323,16 +2531,6 @@ export class Carriere {
     return [lignes[0].annee, lignes[lignes.length - 1].annee];
   }
 
-  /**
-   * Les années de services que la pension liquide dans ces statuts : celles de
-   * leurs lignes, l'année de deux métiers allant entière à celui qui en occupe
-   * le plus. C'est d'elles qu'une pension fait la part d'un corps.
-   */
-  servicesLiquides(affiliations, jusquA = null) {
-    return this._lignesDeService(affiliations, jusquA)
-      .reduce((total, ligne) => total + ligne.fraction_annee, 0);
-  }
-
   /** Mois où la durée de service demandée est atteinte, null sinon. */
   dateDeService(affiliations, annees, jusquA = null) {
     return moisDeLaDuree(this._tranchesDe(affiliations, jusquA), annees);
@@ -2391,20 +2589,31 @@ export class Carriere {
    * quatre au plus par année civile, quel que soit le nombre d'activités
    * (R. 351-5, et le 2° de R. 173-4-4-1 pour les régimes alignés). Une année
    * d'une seule ligne n'est pas touchée. Ceux du régime des débits de tabac y
-   * sont (`trimestres_du_tabac`).
+   * sont (`trimestres_du_tabac`). Deux métiers qui s'y succèdent et valident au mois y font
+   * ensemble leurs trimestres civils : quatre mois et huit, quatre trimestres.
    */
   trimestresParAnnee(lignes, ecoules = false) {
     const sommes = new Map();
+    const auMois = new Map();
     for (const ligne of lignes) {
+      if (ligne.trimestres_au_mois) {
+        auMois.set(ligne.annee, [...(auMois.get(ligne.annee) ?? []), this.moisRetenus(ligne)]);
+      }
       const retenus = ligne.trimestres_du_tabac
         + (ecoules ? this.trimestresEcoules(ligne) : this.trimestresRetenus(ligne));
       if (retenus > 0) {
         sommes.set(ligne.annee, (sommes.get(ligne.annee) ?? 0) + retenus);
       }
     }
+    for (const [annee, mois] of auMois) {
+      const acheves = trimestresAcheves(mois);
+      if (acheves > 0) {
+        sommes.set(annee, (sommes.get(annee) ?? 0) + acheves);
+      }
+    }
     const resultat = new Map();
-    for (const [annee, somme] of sommes) {
-      resultat.set(annee, Math.min(somme, this.plafondTrimestres(annee)));
+    for (const [annee, trimestres] of sommes) {
+      resultat.set(annee, Math.min(trimestres, this.plafondTrimestres(annee)));
     }
     return resultat;
   }
@@ -2432,7 +2641,7 @@ export class Carriere {
         this._plafonds.set(ligne.annee, Math.max(
           this._plafonds.get(ligne.annee) ?? 0,
           this.anneeEntiereAgricole(ligne) || (part > 0 && this.avantLeDepart(ligne)) ? 4
-            : part > 0 ? trimestresCivils(Math.round(part * 12)) : 0,
+            : trimestresCivils(this.moisCouverts(ligne.annee)),
         ));
       }
     }
@@ -2446,7 +2655,9 @@ export class Carriere {
    * 1er janvier, sauf à prendre un autre métier (R. 731-83) ; rien pour le
    * statut pris en cours d'année ; un ensemble vide l'année où il s'installe ;
    * les statuts de l'année, à se partager, avant 1985 ou quand celui du
-   * 1er janvier ne se lit pas (L. 731-10-1 du code rural, R. 731-57). Sauf
+   * 1er janvier ne se lit pas (L. 731-10-1 du code rural, R. 731-57). Les
+   * métiers qui s'y succèdent disent le leur par leurs mois (`mois_des_statuts`) ;
+   * à une année d'un seul statut, il se lit aux années voisines. Sauf
    * l'année du décès du chef d'exploitation, dans la carrière arrêtée au
    * décès (`au_deces`), cotisée au prorata depuis 2009 (L. 731-10-1), qui
    * garde ses mois. Voir le Python.
@@ -2455,9 +2666,13 @@ export class Carriere {
     if (this._statutsAu1erJanvier === undefined) {
       const agricoles = new Map();
       const autres = new Set();
+      const places = new Map();
       for (const ligne of this.lignes) {
         if (!ligne.cotise || this.partRetenueLigne(ligne) <= 0) {
           continue;
+        }
+        if (ligne.mois_des_statuts.length > 0) {
+          places.set(ligne.annee, [...(places.get(ligne.annee) ?? []), ligne]);
         }
         if (Object.hasOwn(AFFILIATIONS_AGRICOLES, ligne.affiliation)) {
           agricoles.set(ligne.annee, [...(agricoles.get(ligne.annee) ?? []), ligne]);
@@ -2472,6 +2687,17 @@ export class Carriere {
         const couverture = lignes.reduce(
           (somme, ligne) => somme + this.partRetenueLigne(ligne), 0.0);
         const incomplete = couverture < 1.0 - 1e-9;
+        if (annee >= COTISATIONS_AU_1ER_JANVIER_DEPUIS
+            && lignes.some((ligne) => ligne.mois_des_statuts.length > 0)) {
+          const successives = places.get(annee);
+          const au1er = successives.find((ligne) => ligne.mois_des_statuts[0][1] === 1);
+          if (!lignes.includes(au1er)) {
+            statuts.set(annee, new Set());
+          } else if (successives.every((ligne) => lignes.includes(ligne))) {
+            statuts.set(annee, new Set([au1er.affiliation]));
+          }
+          continue;
+        }
         if (!agricoles.has(annee - 1)) {
           if (annee >= COTISATIONS_AU_1ER_JANVIER_DEPUIS && incomplete
               && agricoles.has(annee + 1)) {
@@ -2549,22 +2775,55 @@ export class Carriere {
    * points, ni revenu, ni trimestres. Voir le Python.
    */
   statutPrisApresLe1erJanvier(ligne) {
+    if (!ligne.cotise || !Object.hasOwn(AFFILIATIONS_AGRICOLES, ligne.affiliation)) {
+      return false;
+    }
     const statuts = this.statutsAu1erJanvier.get(ligne.annee);
-    return statuts !== undefined && ligne.cotise
-      && Object.hasOwn(AFFILIATIONS_AGRICOLES, ligne.affiliation)
-      && !statuts.has(ligne.affiliation);
+    return statuts !== undefined ? !statuts.has(ligne.affiliation)
+      : ligne.annee >= COTISATIONS_AU_1ER_JANVIER_DEPUIS && ligne.mois_des_statuts.length > 0
+        && ligne.mois_des_statuts[0][1] > 1;
+  }
+
+  /**
+   * Les mois que l'exploitant qui prend un autre métier dans l'année cotise dans son statut du
+   * 1er janvier : ceux d'avant « la date de cessation de l'activité agricole non salariée »
+   * (R. 731-83 du code rural). Le statut agricole qu'il prend entre-temps n'y met pas fin, un
+   * retour à la terre n'y ajoute rien. `null` à toute ligne qui cotise ses propres mois.
+   */
+  moisAvantLaCessationAgricole(ligne) {
+    const siens = Math.round(this.partRetenueLigne(ligne) * MOIS_PAR_AN);
+    if (siens <= 0 || !ligne.cotise || ligne.annee < COTISATIONS_AU_1ER_JANVIER_DEPUIS
+        || !Object.hasOwn(AFFILIATIONS_AGRICOLES, ligne.affiliation)
+        || ligne.mois_des_statuts[0]?.[1] !== 1 || this.statutsAu1erJanvier.has(ligne.annee)) {
+      return null;
+    }
+    const tenus = new Set(this.lignesDe(ligne.annee)
+      .filter(({ cotise, affiliation }) => cotise
+        && Object.hasOwn(AFFILIATIONS_AGRICOLES, affiliation))
+      .flatMap((autre) => moisDesStatutsJusqua(autre, this.dernierMoisRetenu(ligne.annee)))
+      .flatMap(([, debut, mois]) => moisDeSuite(debut, mois)));
+    let cotises = 0;
+    while (tenus.has(cotises + 1)) {
+      cotises += 1;
+    }
+    return cotises === siens ? null : cotises;
   }
 
   /**
    * La part de l'année que cotise une ligne : `partRetenueLigne`, sauf l'année
    * où l'exploitant agricole cesse, cotisée entière dans le statut du
    * 1er janvier — ses statuts s'en partagent les douze mois au prorata des
-   * leurs quand celui-ci ne se lit pas —, et sauf le statut pris après le
+   * leurs quand celui-ci ne se lit pas —, ou jusqu'à ce qu'il prenne un autre
+   * métier (`moisAvantLaCessationAgricole`), et sauf le statut pris après le
    * 1er janvier, qui ne cotise rien. Voir le Python.
    */
   partCotiseeLigne(ligne) {
     if (this.statutPrisApresLe1erJanvier(ligne)) {
       return 0.0;
+    }
+    const avantLaCessation = this.moisAvantLaCessationAgricole(ligne);
+    if (avantLaCessation !== null) {
+      return avantLaCessation / MOIS_PAR_AN;
     }
     const part = this.partRetenueLigne(ligne);
     if (!this.anneeEntiereAgricole(ligne)) {
@@ -2595,18 +2854,21 @@ export class Carriere {
    * une autre activité la précède, "collaborateur" pour le conjoint
    * collaborateur ou l'aide familial, null hors du régime (D. 732-110,
    * D. 732-154, D. 732-166-1). L'année que cotise tout entière le statut du
-   * 1er janvier est la sienne, quelle que soit sa ligne en tête.
+   * 1er janvier est la sienne, quelle que soit sa ligne en tête ; le statut
+   * pris après n'en fait aucune (`statutPrisApresLe1erJanvier`).
    */
   qualiteAgricole(annee) {
     const statuts = this.statutsAu1erJanvier.get(annee);
     if (statuts !== undefined && statuts.size === 1) {
       return AFFILIATIONS_AGRICOLES[[...statuts][0]];
     }
-    const lignes = this.lignesDe(annee);
-    if (lignes.length === 0) return null;
-    const principale = lignes[0].affiliation;
-    if (Object.hasOwn(AFFILIATIONS_AGRICOLES, principale)) {
-      return AFFILIATIONS_AGRICOLES[principale];
+    const lignes = this.lignesDe(annee)
+      .filter((ligne) => !this.statutPrisApresLe1erJanvier(ligne));
+    // Un métier qui succède à un autre ne se mène pas avec lui (L. 732-28).
+    const exclusive = lignes.find((ligne, rang) => (rang === 0 || ligne.mois_des_statuts.length > 0)
+      && Object.hasOwn(AFFILIATIONS_AGRICOLES, ligne.affiliation));
+    if (exclusive !== undefined) {
+      return AFFILIATIONS_AGRICOLES[exclusive.affiliation];
     }
     if (lignes.slice(1).some((ligne) => ligne.affiliation === "exploitant_agricole")) {
       return "chef_secondaire";
@@ -2645,7 +2907,31 @@ export class Carriere {
     if (annee < liquidation) {
       return ligne.fraction_annee;
     }
-    return Math.min(ligne.fraction_annee, this.fractionAnneeLiquidation);
+    return Math.min(ligne.fraction_annee, ligne.mois_des_statuts.length > 0
+      ? moisJusqua(ligne, this.dernierMoisRetenu(annee)) / MOIS_PAR_AN
+      : this.fractionAnneeLiquidation);
+  }
+
+  /** Le dernier mois de l'année que la carrière retient : celui d'avant le départ, ou décembre. */
+  dernierMoisRetenu(annee) {
+    return this.age_liquidation !== null && this.age_liquidation !== undefined
+      && annee === this.anneeLiquidation ? this.dateLiquidation.mois - 1 : MOIS_PAR_AN;
+  }
+
+  /**
+   * Les mois de l'année que la ligne couvre avant le départ ; aucun du statut agricole pris
+   * après le 1er janvier, qui n'en valide pas ; à celui du 1er janvier, ceux qu'il cotise
+   * (`moisAvantLaCessationAgricole`).
+   */
+  moisRetenus(ligne) {
+    return this.statutPrisApresLe1erJanvier(ligne) ? 0 : this.moisAvantLaCessationAgricole(ligne)
+      ?? Math.round(this.partRetenueLigne(ligne) * MOIS_PAR_AN);
+  }
+
+  /** Les mois de l'année que ses activités couvrent avant le départ (`partCouverte`). */
+  moisCouverts(annee) {
+    return Math.round(MOIS_PAR_AN
+      * partCouverte(this.lignesDe(annee), (ligne) => this.partRetenueLigne(ligne)));
   }
 
   /**
@@ -2672,14 +2958,18 @@ export class Carriere {
     if (part <= 0 || this.statutPrisApresLe1erJanvier(ligne)) {
       return 0;
     }
+    const avantLaCessation = this.moisAvantLaCessationAgricole(ligne);
+    if (avantLaCessation !== null) {
+      return trimestresCivils(avantLaCessation);
+    }
     // Avant l'année du départ, la ligne porte déjà sa borne : quatre au
     // régime général, que son revenu remplit (R. 351-9), les trimestres
     // civils de ses mois ailleurs (`plafondDeLAnneeDEmploi`).
     if (this.avantLeDepart(ligne)) {
       return ligne.trimestres_valides;
     }
-    return Math.min(ligne.trimestres_valides,
-                    trimestresCivils(Math.round(part * 12)));
+    return Math.min(ligne.trimestres_valides, trimestresCivils(
+      valideAuRevenuDeLAnnee(ligne) ? this.dateLiquidation.mois - 1 : this.moisRetenus(ligne)));
   }
 
   /** La ligne est-elle d'une année antérieure à celle du départ ? */
@@ -3183,68 +3473,57 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
 
   const lignes = [];
   for (const annee of annees) {
-    const part = fractionAnnee(annee, debut, fin);
-    const moisDeLAnnee = moisTravailles(annee, debut, fin);
     // Le profil se lit MÉTIER PAR MÉTIER : l'affiliation peut changer en
     // cours de carrière, et c'est elle qui le choisit.
     const ageAnnee = annee - anneeNaissance;
     // Ce que chaque métier a occupé de l'année. La somme vaut les mois
     // travaillés de l'année : les périodes la découpent sans reste.
-    const moisParMetier = periodes.map(
-      ({ ouverture, cloture }) => moisTravailles(annee, ouverture, cloture),
-    );
-    // Le moteur ne connaît qu'une ligne, donc qu'un statut, par année civile :
-    // les régimes liquident à l'année. L'année d'un changement de métier est
-    // donc rattachée à celui qui en occupe le plus de mois — et, à égalité, à
-    // celui qui l'ouvre. Le revenu, lui, reste la somme de ce que les deux ont
-    // réellement payé.
-    let dominant = 0;
-    moisParMetier.forEach((mois, i) => {
-      if (mois > moisParMetier[dominant]) {
-        dominant = i;
-      }
-    });
-    const principal = periodes[dominant].metier;
-    // Le temps partiel se déclare par années entières, et la chronologie coupe
-    // les périodes au 1er janvier : toutes celles qui touchent l'année portent
-    // sa quotité, que la dominante dit donc pour elles.
-    const quotite = quotiteDeLAnnee(annee, debut, fin, progressive, principal.quotite ?? 1.0);
-    let revenu = 0;
-    periodes.forEach(({ metier }, i) => {
-      if (moisParMetier[i] > 0) {
-        revenu += revenuAnnuel(macro, metier, ageAnnee, annee, salaireMoyen)
-          * (moisParMetier[i] / MOIS_PAR_AN);
-      }
-    });
-    revenu *= quotite;
-    const moisDesStatuts = plages.has(annee) ? [] : moisDesStatutsDeLAnnee(annee,
-      periodes.map(({ metier, ouverture }, i) => (
-        { statut: metier.affiliation, ouverture, mois: moisParMetier[i] })));
-
-    lignes.push(ligneAnnuelle({
-      annee,
-      revenu,
-      affiliation: principal.affiliation,
-      type_periode: plages.get(annee) ?? "emploi",
-      macro,
-      part,
-      part_primes: principal.part_primes,
-      // Une année d'emploi vaut ce que son salaire vaut, au plus quatre
-      // trimestres (R. 351-9) ; une interruption, ses trimestres civils.
-      trimestresMaximum: plages.has(annee) ? trimestresCivils(moisDeLAnnee)
-        : plafondDeLAnneeDEmploi(macro.paquet, principal.affiliation, annee, moisDeLAnnee, fin),
-      quotite,
-      micro: principal.micro ?? "",
-      maladieHorsRsi: principal.maladie_hors_rsi ?? false,
-      // Coupée au 1er janvier comme la quotité, la dominante la dit.
-      dispense: principal.dispense_assiette_minimale ?? "",
-      lodeom: principal.lodeom ?? "",
-      outreMer: departementDeLAnnee(annee, principal,
-        periodes.filter((_, i) => moisParMetier[i] > 0).map(({ metier }) => metier)),
-      moisDesStatuts,
-      sexe,
-    }));
+    const occupes = periodes.map(({ metier, ouverture, cloture }) => ({
+      metier, ouverture, statut: metier.affiliation,
+      mois: moisTravailles(annee, ouverture, cloture),
+    })).filter(({ mois }) => mois > 0);
+    // UNE LIGNE PAR STATUT l'année où un métier succède à un autre sous un autre
+    // statut : chacune ses mois, son salaire et son régime (`mois_des_statuts`).
+    // L'année d'interruption n'en a qu'une, au métier qui en occupe le plus.
+    const successifs = plages.has(annee) ? [] : moisDesStatutsDeLAnnee(annee, occupes);
+    const parStatut = successifs.length === 0 ? [occupes]
+      : [...new Set(successifs.map(([statut]) => statut))].map(
+        (statut) => occupes.filter((occupe) => occupe.statut === statut));
+    for (const siens of parStatut) {
+      const principal = siens.reduce((a, b) => (b.mois > a.mois ? b : a)).metier;
+      const mois = siens.reduce((somme, sien) => somme + sien.mois, 0);
+      // Le temps partiel se déclare par années entières, et la chronologie coupe
+      // les périodes au 1er janvier : toutes celles qui touchent l'année portent
+      // sa quotité, que la dominante dit donc pour elles.
+      const quotite = quotiteDeLAnnee(annee, debut, fin, progressive, principal.quotite ?? 1.0);
+      const revenu = quotite * siens.reduce((somme, sien) => somme
+        + revenuAnnuel(macro, sien.metier, ageAnnee, annee, salaireMoyen)
+          * (sien.mois / MOIS_PAR_AN), 0);
+      lignes.push(ligneAnnuelle({
+        annee,
+        revenu,
+        affiliation: principal.affiliation,
+        type_periode: plages.get(annee) ?? "emploi",
+        macro,
+        part: mois / MOIS_PAR_AN,
+        part_primes: principal.part_primes,
+        // Une année d'emploi vaut ce que son salaire vaut, au plus quatre
+        // trimestres (R. 351-9) ; une interruption, ses trimestres civils.
+        trimestresMaximum: plages.has(annee) ? trimestresCivils(mois)
+          : plafondDeLAnneeDEmploi(macro.paquet, principal.affiliation, annee, mois, fin),
+        quotite,
+        micro: principal.micro ?? "",
+        maladieHorsRsi: principal.maladie_hors_rsi ?? false,
+        // Coupée au 1er janvier comme la quotité, la dominante la dit.
+        dispense: principal.dispense_assiette_minimale ?? "",
+        lodeom: principal.lodeom ?? "",
+        outreMer: departementDeLAnnee(annee, principal, siens.map(({ metier }) => metier)),
+        moisDesStatuts: successifs.filter(([statut]) => statut === principal.affiliation),
+        sexe,
+      }));
+    }
   }
+
   const limitees = limiterChomageNonIndemnise(lignes, anneeNaissance, {
     activites: activitesCumulees(cumuls, macro.paquet),
     ageDuTauxPlein: () => moisDuTauxPlein(dateNaissance, macro),
@@ -3267,24 +3546,34 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
           ouverture, cloture, dateNaissance)
         : revenuAnnuel(macro, metier, annee - anneeNaissance, annee, salaireMoyen)
           * (mois / MOIS_PAR_AN);
+      // Du statut que l'activité principale prend ou quitte dans l'année, elle ne fait
+      // qu'une ligne avec elle, dont le revenu est la somme.
+      const meme = limitees.findIndex((ligne) => ligne.annee === annee
+        && ligne.affiliation === metier.affiliation && ligne.mois_des_statuts.length > 0);
+      const principale = meme < 0 ? null : limitees.splice(meme, 1)[0];
+      const occupes = new Set([
+        ["", ouverture.annee === annee ? ouverture.mois : 1, mois],
+        ...(principale?.mois_des_statuts ?? []),
+      ].flatMap(([, premier, nombre]) => moisDeSuite(premier, nombre)));
       // Après la limite du chômage non indemnisé, qui ne regarde de ces
       // activités que leur ouverture et leur clôture.
       limitees.push(ligneAnnuelle({
         annee,
-        revenu,
+        revenu: revenu + (principale?.revenu ?? 0.0),
         affiliation: metier.affiliation,
         type_periode: "emploi",
         macro,
-        part: fractionAnnee(annee, ouverture, cloture),
+        part: occupes.size / MOIS_PAR_AN,
         part_primes: metier.part_primes,
         trimestresMaximum: plafondDeLAnneeDEmploi(macro.paquet, metier.affiliation, annee,
-          mois, fin),
+          occupes.size, fin),
+        quotite: principale?.quotite ?? 1.0,
         micro: metier.micro ?? "",
         maladieHorsRsi: metier.maladie_hors_rsi ?? false,
         dispense: metier.dispense_assiette_minimale ?? "",
         lodeom: metier.lodeom ?? "",
         outreMer: metier.outre_mer ?? "",
-        cumulee: true,
+        cumulee: principale === null,
       }));
     }
   }
@@ -3300,7 +3589,7 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
       }
     }
   }
-  return [limitees, datesEntree];
+  return [auRevenuDeLAnnee(limitees, macro, fin), datesEntree];
 }
 
 /**

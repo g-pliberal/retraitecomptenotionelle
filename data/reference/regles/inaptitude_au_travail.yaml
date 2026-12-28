@@ -431,7 +431,8 @@ approximations:
 code:
   javascript: >-
     moteur/js/droit/invalidite.js : reconnuInapte, ageDInaptitude, tauxPleinDeLInapte,
-    ageDeLAspa, inaptePresume, ageDuPresume ; moteur/js/droit/retrep.js : ageDeLInapte,
+    ageDeLAspa, inaptePresume, ageDuPresume ; moteur/js/carriere.js : _affiliationsAutour ;
+    moteur/js/droit/retrep.js : ageDeLInapte,
     ageDeLaFin ; moteur/js/scenario-actuel.js : resultatDesDeparts,
     ScenarioActuel._sousLeDroit ; moteur/js/echeancier.js : Echeancier._traiter,
     Echeancier._partir ; moteur/js/revalorisation.js : foyerALEcheance ;
@@ -636,6 +637,11 @@ historique:
   général pour les pensions qui prennent effet après la lettre ministérielle du 29 avril
   2013 (`inapte_presume` ; circulaire Cnav n° 2025-9, point 3.2 ; lot du 4 décembre,
   Q23, lecture déclarée) : l'emploi que la radiation clôt est celui du maître.
+- >-
+  2026-12-28 — l'emploi que la radiation clôt est celui de la veille (action 193), et non le
+  principal de l'année où elle tombe : né en janvier 1955, maître depuis 1985, radié pour
+  invalidité et salarié du privé au 1er janvier 2011, parti en janvier 2017, l'assuré est
+  présumé inapte, et touche 21 164,55 € par an au lieu de 16 115,50 €.
 effet: >-
   Les retraités partis au taux plein pour inaptitude : 1,36 million fin 2016 (DREES,
   EIR), et avec les ex-invalides 19 % des nouveaux retraités du régime général en 2024

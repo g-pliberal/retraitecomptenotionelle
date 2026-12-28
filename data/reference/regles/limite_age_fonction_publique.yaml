@@ -453,9 +453,9 @@ sources:
     date: 2026-01-01
 code:
   javascript: >-
-    moteur/js/droit/limite_age.js : radiation, radier, emploiDe, classeDe, limiteDe,
-    morceaux, ageDeLaVersion, dernierEmploi ; moteur/js/droit/departs.js :
-    departsEtDemandes ;
+    moteur/js/droit/limite_age.js : radiation, radier, arreter, emploiDe, classeDe, limiteDe,
+    morceaux, ageDeLaVersion, dernierEmploi ; moteur/js/carriere.js : ligneArretee ;
+    moteur/js/droit/departs.js : departsEtDemandes ;
     moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
   parametres: >-
@@ -479,6 +479,14 @@ historique:
   2026-12-24 — la limite d'âge ouvre la pension, sans les services actifs, et en annule la
   décote : la règle a sa fiche, `pension_a_la_limite_d_age`. Elle n'ouvre pas la pension
   militaire (L. 77 du code des pensions, fiche `limite_age_militaires`).
+- >-
+  2026-12-28 — l'année de la radiation n'a plus que les mois servis, leur traitement et leurs
+  trimestres, dans tous les emplois qu'une limite d'âge arrête (action 193) : elle gardait
+  douze mois et quatre trimestres dans la durée tous régimes, et dans ce que le régime général
+  rétablit. Né en janvier 1955, salarié en 1973 puis agent de la Banque de France, radié en
+  octobre 2019 et parti en mars 2020 : 187 trimestres, et non 188 ; l'officier né en janvier
+  1956, entré en janvier 2002 et radié en mars 2014, qui n'a pas droit à pension : 48
+  trimestres rétablis, et non 52.
 effet: >-
   Tout fonctionnaire civil dont le départ saisi passe sa limite d'âge est radié des cadres
   à la limite reculée et prolongée par les exceptions que ce départ demande, et sa pension

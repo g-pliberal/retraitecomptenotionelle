@@ -67,10 +67,11 @@ sources:
     de points », 100 puis 133 « par an » au minimum, P = N × RP / 1 820 SMIC au-delà,
     jusqu'aux périodes de 2025 (LEGIARTI000006597593, LEGIARTI000034578860), et le tire
     de « la cotisation acquittée par l'assuré pour l'année considérée » depuis 2026, P =
-    C / [(1 820 SMIC × T) / N] (LEGIARTI000049904715) : une année au prorata n'en aurait
-    plus que ses mois. Le moteur garde au chef les points d'une année, et au
-    collaborateur ceux de ses mois ; la pratique de la MSA n'est pas lue (relu le 18
-    octobre 2026). De même l'année du décès du chef, que L. 731-10-1 fait cotiser au
+    C / [(1 820 SMIC × T) / N] (LEGIARTI000049904715) : une année au prorata n'en a
+    plus que ses mois. Le moteur garde au chef les points d'une année jusqu'en 2025,
+    ceux de ses mois depuis (fiche `cotisation_rco_agricole_2026`), et au
+    collaborateur ceux de ses mois ; la pratique de la MSA n'est pas lue (relu le 28
+    décembre 2026). De même l'année du décès du chef, que L. 731-10-1 fait cotiser au
     prorata depuis 2009 (relu le 19 octobre 2026).
   - >-
     L'AVI du collaborateur et de l'aide familial : jusqu'en 2025, L. 731-42, 1°, la doit «

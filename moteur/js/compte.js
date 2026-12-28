@@ -865,7 +865,7 @@ export class ConstructeurCompte {
         // ENTIER de l'année, et le montant est proratisé comme un forfait pour
         // une année incomplète.
         const classe = this._cotisationParClasses(
-          code, periode, base, annee, carriere, ligne.affiliation);
+          code, periode, base / partDeLaLigne, annee, carriere, ligne.affiliation);
         if (classe !== null) {
           fiabilite = Math.min(fiabilite, classe[1]);
         } else if (assiette <= 0 && forfait <= 0) {

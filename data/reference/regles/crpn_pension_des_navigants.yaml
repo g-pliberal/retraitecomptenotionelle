@@ -669,6 +669,18 @@ approximations:
     le texte donne, par annuité, 3,5 × 1,85 % + 0,5 × 1,4 % = 7,175 % du plafond en 2010,
     le modèle 4 × 1,85 % = 7,4 % (+3,1 %) ; en 2005, 6,77 % contre 7,4 % (+9,3 %) ; les
     salaires sous la limite du texte ne changent pas
+- version: [vingt_cinq_annuites, indice_de_revalorisation_de_1990, valeur_n_du_fonds,
+    tranches_en_plafonds_de_2005, salaire_moyen_majore, salaire_brut_reconstitue,
+    jours_cotises_2027]
+  ecart: >-
+    Les années sans vol comptées sont celles du régime général. Le chômage non indemnisé et
+    l'invalidité y entrent, quand le texte ne nomme que « les périodes de chômage ayant donné
+    lieu à versement des prestations » et celles « d'incapacité médicale temporaire »
+    (R. 426-13, puis R. 6527-28).
+  effet: >-
+    mesuré par le portage le 28 décembre 2026 : né en janvier 1970, navigant depuis janvier
+    1996, sans emploi ni indemnité en 2005 et parti en janvier 2025, 29 annuités et
+    63 176,51 € par an avant l'âge du régime général, au lieu de 28 et 57 948,11 €
 reformes:
 - navigants_1984
 - navigants_1995
@@ -685,10 +697,14 @@ code:
     (55,5 % et 42 %), sur la carrière entière ; le moteur lit dans les versions la
     limite des annuités (`annuites_maximum`, puis « a » par année d'effet, sans
     descendre sous trente : limiteDesAnnuitesDesNavigants), non TV, k ni les vingt-cinq
-    meilleures annuités.
+    meilleures annuités. Les annuités sont les mois de services de l'année, trente jours
+    chacun, jusqu'à celui du départ (`REGIMES_AUX_JOURS_COTISES`), ceux de maladie, de
+    maternité et de chômage compris, et le salaire moyen la somme des salaires divisée par
+    elles (`salaireDeReference`).
   javascript: >-
-    moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, limiteDesAnnuitesDesNavigants
+    moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/compter.js : compter,
+    Durees.plafond, REGIMES_AUX_JOURS_COTISES ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
+    limiteDesAnnuitesDesNavigants, salaireDeReference
   parametres: >-
     contenu.parametres de chaque version : taux_premiere_tranche, taux_deuxieme_tranche,
     annuites_maximum, meilleures_annuites, limite_de_la_premiere_tranche_en_1962,
@@ -698,6 +714,7 @@ code:
     : taux_plein, duree_requise_trimestres, salaire_reference, assiette
   tests:
   - tests/test_crpn_par_version.py
+  - tests/test_annee_du_changement.py
   - tests/js/crpn-limite-des-annuites.test.js, joué par tests/test_crpn_limite_des_annuites.py
   - >-
     tests/temoins/simulations.json, les carrières du statut personnel_navigant, que le
@@ -724,3 +741,12 @@ historique:
   « et de l'Agirc-Arrco », dont le navigant ne relève pas (L. 921-1 du code de la sécurité
   sociale ; affiliations.yaml, statut personnel_navigant). Le régime part du 1er janvier
   1952, et non de 1963. Le calcul de la pension ne change pas.
+- >-
+  2026-12-28 — les annuités et le salaire moyen se comptent au mois (action 193) : une année
+  où l'assuré n'est navigant que quelques mois, à l'embauche ou en changeant de métier, valait
+  une annuité entière, et son salaire partiel pesait dans la moyenne comme celui d'une année.
+  Né en janvier 1968, salarié depuis 1990, navigant depuis octobre 2000 et parti en janvier
+  2024 : 23,25 annuités et 14 235,26 € par an, au lieu de 24 et 14 892,28 €. L'année du
+  départ, le modèle n'en gardait que les trimestres civils : né en janvier 1975, navigant
+  depuis janvier 1996 et parti en décembre 2025, 29 annuités et onze mois, 27 264,13 € par an
+  avant l'âge du régime général, au lieu de 29,75 et 26 885,36 €.

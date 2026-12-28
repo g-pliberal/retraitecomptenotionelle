@@ -1,9 +1,7 @@
 """Les services se comptent au mois, l'année d'un changement de métier comprise.
 
-La ligne d'une année va entière au statut qui en occupe le plus de mois : les
-régimes liquident à l'année. Ses mois, eux, restent à chacun
-(``AnneeCarriere.mois_des_statuts``), parce que le code des pensions oppose des
-durées de services : dix-sept ans pour l'âge anticipé et pour la pension du
+Chaque métier y garde les siens (``AnneeCarriere.mois_des_statuts``) : le code
+des pensions oppose des durées de services : dix-sept ans pour l'âge anticipé et pour la pension du
 militaire non officier (L. 24, I, 1°, et II, 2°), quinze pour le droit à pension
 de qui s'est engagé avant 2014 (L. 6). Une année donnée tout entière à l'un ou à
 l'autre les faisait manquer, ou franchir.
@@ -80,8 +78,8 @@ def test_les_services_d_un_retour_a_l_armee_s_ajoutent_au_mois(simulateur):
 
 
 def test_quelques_mois_d_armee_ne_font_pas_une_pension_militaire(simulateur):
-    """Quatre mois d'armée, puis l'État jusqu'à soixante-quatre ans : aucune année
-    n'est militaire, et la pension est celle du fonctionnaire (L. 77)."""
+    """Quatre mois d'armée, puis l'État jusqu'à soixante-quatre ans : quatre mois
+    n'ouvrent aucun droit, et la pension est celle du fonctionnaire (L. 77)."""
     carriere = _carriere(simulateur, [("militaire", 2000, 1), ("fonctionnaire_etat", 2000, 5)])
     resultat = simulateur.scenario_actuel.calculer(carriere)
     assert resultat.liquidation_ouverte
@@ -105,10 +103,85 @@ def test_le_premier_engagement_date_la_duree_exigee_du_militaire(simulateur, ava
 def test_trois_mois_d_emploi_civil_laissent_la_pension_militaire(simulateur, statut):
     """Vingt ans d'armée, puis trois mois d'un emploi civil : à qui n'y renonce
     pas, L. 77 laisse la pension militaire, due depuis la sortie de l'armée
-    (L. 24, II, et L. 90), et trois mois n'ouvrent aucun droit à une autre."""
+    (L. 24, II, et L. 90), et trois mois n'ouvrent aucun droit à une autre. Elle
+    garde sa « bonification du cinquième du temps de service accompli »
+    (L. 12, i) : quatre-vingts trimestres, et seize."""
     carriere = _carriere(simulateur, [
         ("militaire", 2002, 1), (statut, 2022, 1), (PRIVE, 2022, 4)], naissance=1982)
-    assert _pensions(simulateur, carriere)["fonction_publique_etat"].date_effet == "2022-01-01"
+    pension = _pensions(simulateur, carriere)["fonction_publique_etat"]
+    assert pension.date_effet == "2022-01-01"
+    assert "× 96/" in pension.detail
+
+
+@pytest.mark.parametrize("emploi", ["policier", "icna"])
+def test_ces_mois_civils_n_ajoutent_rien_a_la_pension_militaire(simulateur, emploi):
+    """Militaire de décembre 1983 à avril 2002, puis onze mois policier ou contrôleur aérien : la
+    pension militaire, liquidée à part (L. 77), n'a ni la prime de sujétions des « personnels des
+    services actifs de police » (loi n° 57-444, article 6 bis), ni le cinquième de ces onze mois.
+    Elle est celle du militaire qui les a passés sous contrat."""
+    def pension(statut) -> float:
+        return _pensions(simulateur, _carriere(simulateur, [
+            ("militaire", 1983, 12), (statut, 2002, 5), ("artisan", 2003, 4)],
+            naissance=1960, liquidation=66.0))["fonction_publique_etat"].montant
+
+    assert pension(emploi) == pytest.approx(pension("contractuel_public"))
+
+
+def test_ces_mois_civils_comptent_au_regime_public_qui_les_suit(simulateur):
+    """Quinze ans et huit mois d'armée, neuf mois à l'État, puis une commune de juin 2001 à
+    janvier 2026 : les droits « à pension civile au titre de leur nouvel emploi » que L. 77 donne
+    au militaire retraité comptent les services de l'État (L. 5, 1° ; décret n° 2003-1306,
+    article 8). Depuis septembre 2000, 101 trimestres et soixante jours, comptés pour 102
+    (R. 26)."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 1985, 1), ("fonctionnaire_etat", 2000, 9),
+        ("fonctionnaire_territorial_hospitalier", 2001, 6)], naissance=1962))
+    assert "× 102/" in pensions["cnracl"].detail
+    assert pensions["fonction_publique_etat"].date_effet == "2000-09-01"
+
+
+@pytest.mark.parametrize("etat, depart", [
+    ("fonctionnaire_etat", "2023-02-01"), ("fonctionnaire_etat_actif", "2018-03-01")])
+def test_ces_mois_civils_gardent_leur_classement(simulateur, etat, depart):
+    """Neuf mois à l'État, puis dans une commune un emploi de la catégorie active de juin 2001 à
+    février 2018, seize ans et neuf mois : il faut « dix-sept ans de services » dans des emplois
+    ainsi classés pour liquider à cinquante-sept ans (L. 24, I, 1°). Les neuf mois en sont à qui
+    les a faits dans un tel emploi ; sinon la pension attend soixante-deux ans."""
+    pension = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 1985, 1), (etat, 2000, 9),
+        ("fonctionnaire_territorial_hospitalier_actif", 2001, 6)],
+        naissance=1961, liquidation=57 + 1 / 12))["cnracl"]
+    assert pension.date_effet == depart
+
+
+def test_ces_mois_civils_et_ceux_qui_les_suivent_font_les_trimestres_de_l_annee(simulateur):
+    """Le même, qui quitte la commune en décembre 2009, sans les quinze ans d'une pension civile :
+    cinq mois de 2001 à l'État et sept à la commune font une année, quatre trimestres rétablis au
+    régime général, et non un et deux. Il en a autant que s'il avait servi la commune dès
+    septembre 2000."""
+    def trimestres(*emplois) -> int:
+        pensions = _pensions(simulateur, _carriere(simulateur, [
+            ("militaire", 1985, 1), *emplois, (PRIVE, 2010, 1)], naissance=1962))
+        return int(pensions["regime_general"].detail.split("/")[0].split("× ")[-1])
+
+    commune = "fonctionnaire_territorial_hospitalier"
+    assert (trimestres(("fonctionnaire_etat", 2000, 9), (commune, 2001, 6))
+            == trimestres((commune, 2000, 9)))
+
+
+def test_sans_pension_civile_ces_mois_vont_au_regime_general(simulateur):
+    """Vingt ans et un mois d'armée, onze mois à l'État, puis le privé dès janvier 2006 : repris
+    « après avoir quitté le service », sans « pension [...] au titre dudit emploi », ces onze
+    mois sont rétablis au régime général et à l'Ircantec (L. 65) : trois trimestres de plus, la
+    période y entrant en compte « quel qu'ait été le montant de sa rémunération » (code de la
+    sécurité sociale, D. 173-16)."""
+    def trimestres(*civil) -> int:
+        pensions = _pensions(simulateur, _carriere(simulateur, [
+            ("militaire", 1985, 1), *civil, (PRIVE, 2006, 1)], naissance=1962))
+        assert ("ircantec" in pensions) == bool(civil)
+        return int(pensions["regime_general"].detail.split("/")[0].split("× ")[-1])
+
+    assert trimestres(("fonctionnaire_etat", 2005, 2)) == trimestres() + 3
 
 
 def test_un_retour_la_meme_annee_date_la_fin_des_services_de_la_derniere_tranche(simulateur):

@@ -1685,16 +1685,33 @@ def _(m: Modele):
         saisie_du_portage({"naissance": "1975", "enfants": "999"})
 
 
-@controle("annee_civile_un_seul_statut")
-def _(m: Modele):
+def _mois_par_statut(m: Modele, **metiers) -> dict[tuple[int, str, str], int]:
+    """Les mois de chaque ligne de la carrière, par année, statut et motif."""
     comparaison = m.simuler_requete(
-        naissance="1962-03-15", debut="1984-09", liquidation="2026-07",
-        metier2_debut="2019-04", metier2_statut="artisan")
-    par_annee = {l.annee: l.affiliation for l in comparaison.carriere.lignes}
-    assert len(par_annee) == len(comparaison.carriere.lignes)
-    assert par_annee[2018] == "salarie_prive_non_cadre"
-    # Avril : neuf mois d'artisan contre trois de salarié, l'année est à l'artisan.
-    assert par_annee[2019] == "artisan"
+        naissance="1962-03-15", debut="1984-09", liquidation="2026-07", **metiers)
+    return {(l.annee, l.affiliation, l.type_periode): round(l.fraction_annee * 12)
+            for l in comparaison.carriere.lignes}
+
+
+@controle("annee_du_changement_au_mois")
+def _(m: Modele):
+    mois = _mois_par_statut(m, metier2_debut="2019-04", metier2_statut="artisan")
+    assert mois[2018, "salarie_prive_non_cadre", "emploi"] == 12
+    # Avril : trois mois de salarié, puis neuf d'artisan.
+    assert mois[2019, "salarie_prive_non_cadre", "emploi"] == 3
+    assert mois[2019, "artisan", "emploi"] == 9
+    assert mois[2020, "artisan", "emploi"] == 12
+
+
+@controle("periode_sans_emploi_par_annees")
+def _(m: Modele):
+    # Neuf mois de chômage en 2019, l'année est au chômage ; trois en 2020, à l'emploi.
+    mois = _mois_par_statut(m, metier2_debut="2019-04", metier2_statut="chomage_indemnise",
+                            metier3_debut="2020-04", metier3_statut="salarie_prive_non_cadre")
+    statut = "salarie_prive_non_cadre"
+    assert {cle: n for cle, n in mois.items() if cle[0] in (2018, 2019, 2020)} == {
+        (2018, statut, "emploi"): 12, (2019, statut, "chomage_indemnise"): 12,
+        (2020, statut, "emploi"): 12}
 
 
 @controle("statut_ferme_apres_son_recrutement")

@@ -79,8 +79,8 @@ def test_le_peintre_parti_en_1970_a_l_allocation_entiere(simulateur):
 
 
 def test_sans_la_duree_d_exercice_il_n_y_a_pas_d_allocation(simulateur):
-    """Dix années en 1953, quinze en 1970 et en 1982 ; en 1983, trente
-    trimestres, de 1976 à juin 1983, font trente soixantièmes de 11 750 F."""
+    """Dix années en 1953, quinze en 1970 et en 1982 ; en 1983, vingt-huit
+    trimestres, de juillet 1976 à juin 1983, font autant de soixantièmes de 11 750 F."""
     salarie = ("salarie_prive_non_cadre", 25.0)
     assert _base(simulateur, 1888, [salarie, (LIBERAL, 54.0)]) == pytest.approx(
         282.0 / FRANC, abs=0.01)
@@ -88,7 +88,7 @@ def test_sans_la_duree_d_exercice_il_n_y_a_pas_d_allocation(simulateur):
     assert _base(simulateur, 1905, [salarie, (LIBERAL, 54.0)]) == 0.0
     assert _base(simulateur, 1917, [salarie, (LIBERAL, 58.0)]) == 0.0
     assert _base(simulateur, 1918, [salarie, (LIBERAL, 58.0)]) == pytest.approx(
-        11750.0 * 30 / 60 / FRANC, abs=0.01)
+        11750.0 * 28 / 60 / FRANC, abs=0.01)
 
 
 @pytest.mark.parametrize("naissance, trimestres, avts, taux", [

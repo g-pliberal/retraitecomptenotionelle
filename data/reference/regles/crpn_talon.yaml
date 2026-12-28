@@ -40,7 +40,7 @@ approximations:
     du talon, moins de 900 € par an pour vingt-cinq annuités
 - version: [deux_pour_cent_du_plafond, sept_cent_quatre_vingt_quinze_euros]
   ecart: >-
-    les annuités sont celles que le modèle compte à la caisse, au trimestre ; la caisse
+    les annuités sont celles que le modèle compte à la caisse, au mois ; la caisse
     compte les jours cotisés ou rachetés, et en écarte les jours validés à titre gratuit,
     que la saisie ne distingue pas
   effet: non mesuré ; ne joue qu'autour du seuil des vingt-cinq annuités

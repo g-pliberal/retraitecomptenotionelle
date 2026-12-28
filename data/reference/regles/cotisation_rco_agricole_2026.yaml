@@ -126,7 +126,9 @@ versions:
       à 40 % du plafond de la sécurité sociale, de 1 % à 1,3 % jusqu'à 60 %, de 1,3 % à
       1,8 % jusqu'au plafond, de 1,8 % à 3 % jusqu'à deux plafonds, et reste à 3 %
       au-delà ; les points de l'année sont la cotisation des deux parts, divisée par ce
-      que coûte un point au minimum, 4 % de 1 820 SMIC pour 133 points
+      que coûte un point au minimum, 4 % de 1 820 SMIC pour 133 points ; une année cotisée
+      au prorata — celle où le chef prend un autre métier (R. 731-83), celle de son décès
+      (L. 731-10-1) — n'a que ceux de ses mois
     conditions: >-
       être chef d'exploitation ou d'entreprise agricole (premier alinéa du I de L.
       732-56) ; le préretraité, l'assuré volontaire et l'invalide des alinéas suivants
@@ -140,17 +142,6 @@ approximations:
     Le texte ne dit pas comment s'arrondit le nombre de points ; le modèle le garde avec
     ses décimales, comme avant 2026. La pratique de la MSA n'est pas lue.
   effet: moins d'un point par année cotisée
-- version: [deux_parts_2026]
-  textes: >-
-    code rural et de la pêche maritime, D. 732-155, I, rédaction du décret n° 2024-688 ;
-    L. 731-10-1 ; R. 731-83
-  ecart: >-
-    Les points étant ceux de « la cotisation acquittée par l'assuré pour l'année
-    considérée », une année cotisée au prorata — celle du décès du chef, celle de R.
-    731-83 — n'en aurait que ses mois ; le modèle en garde au chef les points d'une
-    année, seconde part comprise, comme avant 2026, où le texte les comptait « par an ».
-    La pratique de la MSA n'est pas lue.
-  effet: non mesuré ; la seule année du décès ou du changement de métier, depuis 2026
 - version: [deux_parts_2026]
   textes: code rural et de la pêche maritime, D. 732-165, II, rédaction du décret n° 2024-688
   ecart: >-
@@ -177,15 +168,18 @@ effet: >-
   cotisation et non 875,06 €, 144,39 points et non 133. À un plafond de la sécurité
   sociale, 48 060 € : 2 787,48 € et non 1 922,40 €, 423,67 points et non 292,19. À deux
   plafonds et demi : 8 410,50 € et non 4 806 €, 1 278,31 points et non 730,47. Les années
-  d'avant 2026, le collaborateur et l'aide familial ne changent pas.
+  d'avant 2026, le collaborateur et l'aide familial ne changent pas. Depuis le 28 décembre
+  2026 (action 193), une année cotisée au prorata n'a que les points de ses mois : à
+  12 000 €, l'exploitant qui prend un autre métier le 1er juin 2026 en a 144,39 × 5 / 12 =
+  60,16, et non 144,39.
 sources:
   lu_le: 2026-11-12
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Comment la MSA arrondit les points de l'année, et ce qu'elle porte au compte du chef
-    l'année cotisée au prorata (son décès, R. 731-83) depuis que les points se tirent de
-    la cotisation acquittée : ni le barème de 2026 ni la page « RCO : comment est-elle
+    Comment la MSA arrondit les points de l'année, et ceux qu'elle porte au compte du chef
+    l'année cotisée au prorata (son décès, R. 731-83), que le modèle tire du texte seul :
+    ni le barème de 2026 ni la page « RCO : comment est-elle
     calculée ? », qui s'en tient aux cent points d'avant 2017, ne le disent.
   - >-
     Les taux de cotisation de la RCO peuvent être arrêtés par les ministres sur
@@ -235,11 +229,11 @@ code:
     constant au-delà du dernier, appliqué à l'assiette d'avant le minimum ; le plafond
     est celui des mois de la ligne. `acquerir` en tire les points, `points_maximum` × la
     part / (le repère × `taux_cotisation_retraite`), qu'il ajoute à ceux de la première
-    part ; `ConstructeurCompte._cotisation_ligne` l'ajoute à la cotisation que le compte
+    part, et ne garde des deux que la part de l'année cotisée (`rcoEnDeuxParts`) ; `ConstructeurCompte._cotisation_ligne` l'ajoute à la cotisation que le compte
     du droit en vigueur reçoit. Le régime fusionné de la proposition, après la bascule,
     ne la prélève pas.
   javascript: >-
-    moteur/js/droit/acquerir.js : secondePartDeRco, acquerir ; moteur/js/compte.js :
+    moteur/js/droit/acquerir.js : secondePartDeRco, rcoEnDeuxParts, acquerir ; moteur/js/compte.js :
     ConstructeurCompte._cotisationLigne ; moteur/js/regimes.js : FichesDatees
   parametres: >-
     contenu.parametres de chaque version : existe, seuils_en_plafonds, taux_aux_seuils ;
@@ -250,3 +244,6 @@ code:
     cinq revenus posés à la main, un par pente du taux, la cotisation au compte et les
     points au scénario 1, dans les deux moteurs ;
     test_la_seconde_part_de_rco_ne_touche_ni_les_annees_d_avant_ni_le_collaborateur
+  - >-
+    tests/test_annee_du_changement.py,
+    test_les_points_de_la_rco_suivent_la_cotisation_de_ses_mois

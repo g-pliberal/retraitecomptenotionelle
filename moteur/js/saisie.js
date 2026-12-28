@@ -1681,11 +1681,11 @@ export class Saisie {
   /**
    * Les années des métiers, `{annee, affiliation, type_periode,
    * mois_des_statuts}`, comme la carrière les portera (`lignesDuParcours`),
-   * sans leur revenu : chacune au métier principal qui en occupe le plus de
-   * mois — à égalité, à celui qui l'ouvre —, de la nature qu'une interruption
-   * lui donne (`interruptionsDeCarriere`), avec les mois de chaque statut quand
-   * un métier y succède à un autre ; puis une de plus, d'emploi, par année
-   * qu'une activité ajoutée touche, sous son affiliation.
+   * sans leur revenu : une par statut, avec ses mois, l'année où un métier
+   * principal succède à un autre ; l'année d'une interruption, de la nature
+   * qu'elle lui donne (`interruptionsDeCarriere`), au métier qui en occupe le
+   * plus de mois — à égalité, à celui qui l'ouvre ; puis une de plus, d'emploi,
+   * par année qu'une activité ajoutée touche, sous son affiliation.
    */
   anneesDesMetiers() {
     const fin = this.dateLiquidation;
@@ -1702,13 +1702,16 @@ export class Saisie {
     for (let annee = debut.annee; annee <= fin.annee; annee += 1) {
       if (moisTravailles(annee, debut, fin) <= 0) continue;
       const mois = bornes.map(([ouverture, cloture]) => moisTravailles(annee, ouverture, cloture));
-      annees.push({
-        annee,
-        affiliation: statuts[mois.indexOf(Math.max(...mois))],
-        type_periode: interruptions.get(annee) ?? "emploi",
-        mois_des_statuts: interruptions.has(annee) ? [] : moisDesStatutsDeLAnnee(annee,
-          bornes.map(([ouverture], i) => ({ statut: statuts[i], ouverture, mois: mois[i] }))),
-      });
+      const successifs = interruptions.has(annee) ? [] : moisDesStatutsDeLAnnee(annee,
+        bornes.map(([ouverture], i) => ({ statut: statuts[i], ouverture, mois: mois[i] })));
+      const affiliations = successifs.length > 0 ? new Set(successifs.map(([statut]) => statut))
+        : [statuts[mois.indexOf(Math.max(...mois))]];
+      for (const affiliation of affiliations) {
+        annees.push({
+          annee, affiliation, type_periode: interruptions.get(annee) ?? "emploi",
+          mois_des_statuts: successifs.filter(([statut]) => statut === affiliation),
+        });
+      }
     }
     for (const ligne of metiers.filter((metier) => metier.cumul)) {
       const ouverture = this.dateDe(ligne.debut);
@@ -1782,10 +1785,9 @@ export class Saisie {
    * Les années non cotisées : celles des lignes, et celles du champ.
    *
    * Une période sans emploi est bornée au MOIS sur le formulaire ; le modèle,
-   * lui, ne connaît qu'un statut par année civile — les régimes liquident à
-   * l'année. L'année où l'activité s'arrête revient donc à ce qui en occupe le
-   * plus de mois, exactement comme l'année d'un changement de métier revient au
-   * métier qui en occupe le plus ; à égalité, elle reste travaillée.
+   * lui, ne la porte que par années entières. L'année où l'activité s'arrête ou
+   * reprend revient donc à ce qui en occupe le plus de mois ; à égalité, elle
+   * reste travaillée.
    *
    * Une période passée hors de France en est une aussi, de motif
    * `sans_activite` : la carrière française n'y voit aucune activité, et ce que

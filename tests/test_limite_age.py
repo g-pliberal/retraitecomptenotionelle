@@ -719,6 +719,52 @@ def test_le_releve_presume_radie_qui_change_de_metier_l_annee_de_sa_limite(simul
     assert "taux 75.000%" in detail
 
 
+@pytest.mark.parametrize("depart", [58.8, 59.4], ids=["la_meme_annee", "l_annee_suivante"])
+def test_l_annee_de_la_radiation_n_a_que_les_mois_servis(simulateur, depart):
+    """Officier depuis janvier 2002, né le 15 janvier 1956, il atteint sa limite d'âge,
+    cinquante-huit ans et deux mois, en mars 2014, avant les quinze ans d'une pension militaire :
+    ses services et sa solde s'arrêtent là, et le rétablissement au régime général et à l'Ircantec
+    (L. 65) les lui compte comme à qui a quitté l'armée ce jour-là, quand sa carrière l'y montre
+    encore jusqu'en novembre 2014, ou en juin 2015."""
+    def droits(*ensuite) -> dict:
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1956, mois_naissance=1, jour_naissance=15, sexe="H",
+            age_liquidation=depart, macro=simulateur.macro,
+            metiers=[Metier("militaire_officier", 46.0), *ensuite])
+        return {p.regime: p.detail.split(" × coefficient")[0] for p
+                in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime}
+
+    assert droits() == droits(Metier("sans_activite", 58 + 3 / 12))
+
+
+def test_le_contractuel_radie_valide_l_annee_sur_son_salaire(simulateur):
+    """Cheminot, puis contractuel depuis janvier 1990 et artisan à côté, né en mars 1948, il est
+    radié à soixante-cinq ans, en mars 2013, et part en décembre. Son salaire de janvier et
+    février, 7 122 €, vaut trois trimestres, un par 1 886 €, deux cents heures de salaire minimum
+    à 9,43 € (R. 351-9 du code de la sécurité sociale), et non aucun pour ces deux mois : 95
+    trimestres depuis 1990."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1948, mois_naissance=3, jour_naissance=1, sexe="H",
+        age_liquidation=65 + 9 / 12, macro=simulateur.macro,
+        metiers=[Metier("agent_sncf", 19 + 10 / 12), Metier("contractuel_public", 41 + 10 / 12),
+                 Metier("artisan", 46 + 10 / 12, 0.5, cumul=True)])
+    generale = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                    if p.regime == "regime_general")
+    assert "× 95/160" in generale.detail
+
+
+def test_deux_emplois_radies_ensemble_ne_se_suivent_pas(simulateur):
+    """Contractuel depuis juillet 1987, titulaire d'un second emploi, de front, depuis juin 1988, né
+    en août 1952 : radié de l'un et de l'autre, il part en novembre 2020. Les mêmes dix mois font
+    trois trimestres, et non trois par emploi : quatre en 1987, trente-deux années, 135."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1952, mois_naissance=8, jour_naissance=1, sexe="H",
+        age_liquidation=69 + 4 / 12, macro=simulateur.macro,
+        metiers=[Metier("contractuel_public", 34 + 11 / 12, 0.8), Metier(
+            "fonctionnaire_territorial_hospitalier", 35 + 10 / 12, 0.2, cumul=True)])
+    assert simulateur.scenario_actuel.calculer(carriere).trimestres_valides == 135
+
+
 def test_radier_est_idempotent(simulateur):
     moteur = simulateur.scenario_actuel
     carriere = _simple(simulateur, "fonctionnaire_etat", 1990, 80,

@@ -895,8 +895,7 @@ function ageDuClassement(moteur, carriere, classement, statuts, { durees }) {
 function* agesMinores(moteur, carriere, actifs, pension, regles) {
   const classements = moteur.affiliations.classementsActifs;
   const { en_fonction: enFonction, age_minore: minores } = regles;
-  const exerces = new Set(carriere.lignes.flatMap((ligne) => [
-    ligne.affiliation, ...ligne.mois_des_statuts.map(([statut]) => statut)]));
+  const exerces = new Set(carriere.affiliationsUtilisees());
   const durees = new Map(actifs
     .filter((statut) => exerces.has(statut) && classements[statut] in minores)
     .map((statut) => [statut, carriere.dureeDeService([statut], borneCarriere(carriere))]));
@@ -963,7 +962,7 @@ function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension,
  * s'ouvre, se décote et se surcote comme celle d'un civil. Qui garde sa pension
  * militaire en a deux, que le modèle ne scinde pas (fiche
  * `interpenetration_fonction_publique`) ; il la laisse à qui n'a tenu l'emploi
- * civil que quelques mois, dont la pension ne liquide aucune année.
+ * civil que moins d'un an (`coordonner.regimesInterpenetres`).
  */
 function pensionneAuTitreCivil(moteur, periode, carriere) {
   const militaires = Object.keys(moteur.affiliations.categoriesMilitaires);
@@ -972,6 +971,7 @@ function pensionneAuTitreCivil(moteur, periode, carriere) {
   const borne = borneCarriere(carriere);
   const civiles = carriere.bornesDeService(civils, borne);
   return civiles !== null
+    && coordonner.regimesInterpenetres(moteur, carriere).has("fonction_publique_etat")
     && civiles[1] > (carriere.bornesDeService(militaires, borne)?.[1] ?? -Infinity);
 }
 
@@ -1733,10 +1733,10 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
 
 /**
  * L'âge où commence la pension d'invalidité de deuxième ou troisième catégorie
- * que la saisie déclare, quand elle commence à la chambre (l'activité
- * principale de son année, ou de l'année d'avant quand son année n'en a pas,
- * est l'un des `statuts` du régime) et que la version
- * (`invalidite_categories_2_et_3`) ouvre la pension immédiate ; `null` sinon.
+ * que la saisie déclare, quand elle commence à la chambre (l'emploi tenu
+ * alors, le premier de ses affiliations, est l'un des `statuts` du régime) et
+ * que la version (`invalidite_categories_2_et_3`) ouvre la pension immédiate ;
+ * `null` sinon.
  * La catégorie est celle que la saisie dit : la présomption
  * `categorie_de_la_pension_d_invalidite` juge le travail à l'âge de la
  * substitution, que la pension immédiate devance.
@@ -2390,16 +2390,10 @@ export function sauvegardeDe2023(moteur, carriere, periodes) {
  * `CarriereLongue.entreePrecoce`). Voir `trimestres_agricoles` du Python.
  */
 export function trimestresAgricoles(moteur, carriere) {
-  const parAnnee = new Map();
-  for (const ligne of carriere.lignes) {
-    if (ligne.trimestres_valides > 0 && coordonner.regimesDe(
-      moteur, ligne, ligne.annee,
-      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-    ).includes(coordonner.REGIME_DES_NON_SALARIES_AGRICOLES)) {
-      parAnnee.set(ligne.annee, (parAnnee.get(ligne.annee) ?? 0) + ligne.trimestres_valides);
-    }
-  }
-  return parAnnee;
+  return carriere.trimestresParAnnee(carriere.lignes.filter((ligne) => coordonner.regimesDe(
+    moteur, ligne, ligne.annee,
+    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+  ).includes(coordonner.REGIME_DES_NON_SALARIES_AGRICOLES)));
 }
 
 /**

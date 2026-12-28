@@ -30,8 +30,8 @@ class PensionDInvalidite:
     debut: DateMois
     #: La présomption qui la pose, quand elle n'est pas déclarée.
     presomption: str | None = None
-    #: Les affiliations de l'année où elle commence puis de l'année d'avant,
-    #: l'activité principale de chacune en tête : le régime qui la sert est
+    #: Les affiliations de l'année où elle commence et de l'année d'avant, de
+    #: l'emploi tenu la veille au plus ancien : le régime qui la sert est
     #: celui dont la personne relevait quand l'invalidité est survenue.
     affiliations: tuple[str, ...] = ()
     #: Sa catégorie, quand elle se déclare (L. 341-4) ; sinon, le plancher de
@@ -46,10 +46,8 @@ class RadiationPourInvalidite:
 
     #: Le mois où elle tombe : celui où la pension prend effet.
     date: DateMois
-    #: Les affiliations de l'année où elle tombe puis de l'année d'avant,
-    #: l'activité principale de chacune en tête : l'emploi qu'elle clôt est
-    #: le premier de fonctionnaire civil qu'elles portent. Radié en juin, et
-    #: salarié ensuite, l'emploi clos ne porte plus que l'année d'avant.
+    #: Les affiliations de l'année où elle tombe et de l'année d'avant, de
+    #: l'emploi tenu la veille, celui qu'elle clôt, au plus ancien.
     affiliations: tuple[str, ...] = ()
     #: L'invalidité est-elle imputable au service (L. 27, L. 28) ?
     imputable: bool = False
@@ -330,12 +328,13 @@ class AnneeCarriere:
     #: Les trimestres que le régime des débits de tabac ajoute à ceux du commerce, pour une
     #: pension d'avant 2018 : voir carriere.js.
     trimestres_du_tabac: int = 0
-    #: LES MOIS DE CHAQUE STATUT l'année où un métier succède à un autre, et
-    #: celle où la limite d'âge radie l'agent : (statut, premier mois, nombre
-    #: de mois), dans l'ordre ; vide ailleurs. La ligne va entière à celui qui
-    #: en occupe le plus ; les durées de services que le droit oppose se
-    #: comptent au mois (``tranchesDeService`` de ``moteur/js/carriere.js``).
+    #: LES MOIS DE LA LIGNE l'année où un métier succède à un autre sous un autre
+    #: statut — elle en a une par statut —, et celle où la limite d'âge radie l'agent :
+    #: (statut, premier mois, nombre de mois), dans l'ordre ; vide ailleurs.
     mois_des_statuts: tuple[tuple[str, int, int], ...] = ()
+    #: Ses trimestres sont ceux de ses mois, que cette année-là compte avec ceux de
+    #: l'autre métier : voir carriere.js.
+    trimestres_au_mois: bool = False
     #: L'année maintenue à son régime fermé, que la liquidation fictive des
     #: droits acquis avant sa fin garde à lui (``prestationDuRegimeFerme`` de
     #: ``moteur/js/droit/liquidation.js``). Seul le scénario 1 la marque.
@@ -364,10 +363,11 @@ class Carriere:
     """Carrière complète d'un assuré.
 
     **Une ligne par année ET PAR ACTIVITÉ.** Une année ne porte d'ordinaire
-    qu'une ligne ; celle où l'assuré a exercé deux activités à la fois en porte
-    une par statut, et deux lignes de la même année ne partagent jamais leur
-    statut. La première ligne d'une année est l'activité PRINCIPALE — celle du
-    parcours, ou la première du relevé —, et c'est elle que :meth:`ligne` rend.
+    qu'une ligne ; celle où l'assuré a exercé deux activités, à la fois ou l'une
+    après l'autre, en porte une par statut, et deux lignes de la même année ne
+    partagent jamais leur statut. L'activité PRINCIPALE — celle du parcours qui
+    occupe le plus de mois, ou la première du relevé — est celle que
+    :meth:`ligne` rend.
     Ce que le droit compte par régime se lit ligne par ligne ; ce qu'il compte
     TOUS RÉGIMES — la durée d'assurance, la durée cotisée — ne dépasse jamais
     quatre trimestres par année civile, et se lit par :meth:`trimestres_cumules`.
@@ -401,11 +401,9 @@ class Carriere:
     naissances_enfants: tuple[str, ...] = ()
     identifiant: str = "assuré"
     #: Mois d'entrée dans chaque statut, tel que le parcours le date. Les
-    #: lignes ne connaissent que l'année, et l'année d'un changement de métier
-    #: revient au métier qui en occupe le plus de mois : l'agent recruté à la
-    #: RATP en octobre 2022 n'y a sa première LIGNE qu'en 2023, quand le régime
-    #: est fermé aux recrutés depuis septembre 2023. C'est la date qui décide
-    #: de la clause du grand-père, pas la première ligne.
+    #: lignes ne disent que l'année, et la RATP ferme son régime aux recrutés
+    #: depuis septembre 2023. C'est la date qui décide de la clause du
+    #: grand-père, pas la première ligne.
     dates_entree: dict[str, DateMois] = field(default_factory=dict)
     #: La chronologie dont la carrière est la vue, complétée par les
     #: présomptions (:mod:`chronologie`). Une carrière construite ligne à ligne
@@ -582,6 +580,10 @@ class Carriere:
         par_annee: dict[int, list[AnneeCarriere]] = {}
         for ligne in self.lignes:
             par_annee.setdefault(ligne.annee, []).append(ligne)
+        # Des métiers qui s'y succèdent, celui qui occupe le plus de mois, le premier à égalité.
+        for lignes in par_annee.values():
+            if any(ligne.mois_des_statuts for ligne in lignes):
+                lignes.sort(key=lambda ligne: 0.0 if ligne.cumulee else -ligne.fraction_annee)
         return {annee: tuple(lignes) for annee, lignes in par_annee.items()}
 
     def lignes_de(self, annee: int) -> tuple[AnneeCarriere, ...]:

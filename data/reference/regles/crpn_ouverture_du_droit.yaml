@@ -465,13 +465,9 @@ approximations:
   ecart: >-
     Les annuités de l'ouverture sont les années de services dans la caisse, au mois
     près : ni les périodes validées sans cotisation, ni les rachats, que R. 426-13 range
-    parmi les services valables ; et la pension, la décote et la majoration temporaire
-    comptent les mêmes annuités au trimestre, parfois plus haut.
-  effet: >-
-    Relu sur Fable 5.2 le 4 décembre 2026 : né le 1er janvier 1960, navigant de
-    trente-six ans et demi à cinquante-deux ans, effet en janvier 2012 : quinze annuités
-    et demie de services, départ refusé, quand la pension en compterait seize, le seuil
-    de 2012 ; 342 carrières sur 5 200 balayées sont dans ce cas
+    parmi les services valables. La pension, la décote et la majoration temporaire comptent
+    les mêmes annuités, au mois depuis le 28 décembre 2026.
+  effet: non mesuré
 reformes:
 - navigants_1984
 - navigants_1995

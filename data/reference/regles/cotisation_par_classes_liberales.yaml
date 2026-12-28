@@ -1135,6 +1135,17 @@ approximations:
     avant les statuts lus (Cipav avant 2016, CAVEC avant 2008), l'année de revenu qui
     range l'assuré n'est pas lue : le modèle prend l'année même
   effet: non mesuré
+- version: [avant_1979, cipav_de_1979, cavec_de_1980, cavec_de_1987, carpv_de_1998, cavec_de_2008, cavec_de_2012, classes_de_2013, carpv_de_2014, statuts_de_2016, cavec_de_2019, cipav_de_2021, carpv_de_2022, sans_la_cipav_2023, reglements_de_2026]
+  ecart: >-
+    le revenu d'une année incomplète, l'année du début, de la fin ou d'un changement de métier,
+    est rapporté à l'année entière pour ranger l'assuré, et sa cotisation suit les mois : la
+    règle est celle que le code de la sécurité sociale écrit pour les cotisations
+    provisionnelles des indépendants, depuis avril 2012 seulement (D. 131-2, puis R. 131-3-1) ;
+    ni les décrets ni les statuts lus ne l'écrivent pour les classes, et rien ne la dit des
+    années d'avant
+  effet: >-
+    à la Cipav, neuf mois de 2010 au salaire moyen ouvrent 60 points, les trois quarts des 80 de
+    l'année ; rangés sur les neuf mois de revenu, ils en ouvraient 30
 - version: [cavec_de_2008, cavec_de_2012, carpv_de_2014, cavec_de_2019, cipav_de_2021]
   ecart: >-
     les statuts qui valent en cours d'année sont servis dès l'exercice de leur année (CAVEC
@@ -1746,5 +1757,6 @@ code:
     cavec_complementaire.epoques, cavec_complementaire.bornes,
     carpv_complementaire.epoques, carpv_complementaire.montants,
     carpv_complementaire.bornes, regles
-  tests: [tests/test_sections_liberales.py, tests/test_fiche_des_liberaux.py,
+  tests: [tests/test_annee_du_changement.py, tests/test_sections_liberales.py,
+    tests/test_fiche_des_liberaux.py,
     tests/test_univers.py, tests/js/moteur.test.js, tests/temoins/simulations.json]

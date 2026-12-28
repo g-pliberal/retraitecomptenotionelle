@@ -413,14 +413,17 @@ def test_l_inapte_de_la_cavom_recoit_un_tiers_de_plus_que_le_valide_de_62_ans(
         inaptes_de_la_cavom):
     """Né le 10 mars 1959, parti à 62 ans le 1er avril 2021 : le valide reçoit
     ses points × 0,75, l'inapte ses points entiers — la pension du premier
-    divisée par 0,75, un tiers de plus (17 271,44 € et 23 028,59 € par an au
-    cas posé, en euros de 2026 : 5 757,15 € de plus ; les points des classes
-    de 1979 à 2015 comptés depuis le 2 décembre 2026)."""
+    divisée par 0,75, un tiers de plus (17 489,69 € et 23 319,59 € par an au
+    cas posé, en euros de 2026 : 5 829,90 € de plus ; les points des classes
+    de 1979 à 2015 comptés depuis le 2 décembre 2026, et depuis le 28 la
+    classe de l'année d'entrée lue sur le revenu rapporté à douze mois : deux
+    cents points et non quatre-vingts pour 1984, dont les dix mois de mars à
+    décembre, cent points de plus à 2,91 € × 0,75)."""
     valide = inaptes_de_la_cavom["1959-03-10|62|non"]["cavom_complementaire"]["montant"]
     inapte = inaptes_de_la_cavom["1959-03-10|62|oui"]["cavom_complementaire"]["montant"]
-    assert valide == pytest.approx(17_271.44, abs=0.005)
+    assert valide == pytest.approx(17_489.69, abs=0.005)
     assert inapte == pytest.approx(valide / 0.75, abs=0.005)
-    assert inapte - valide == pytest.approx(5_757.15, abs=0.005)
+    assert inapte - valide == pytest.approx(5_829.90, abs=0.005)
 
 
 #: (naissance, âge demandé, inapte) : le jour où la CAVOM sert sa pension, posé
@@ -502,14 +505,14 @@ def test_la_cavom_ouvre_l_inapte_a_62_ans_depuis_2025(
 def test_l_inapte_de_la_cavom_ne_en_1965_gagne_six_mois_de_pension(
         ouvertures_de_l_inapte_de_la_cavom):
     """Né le 10 mars 1965, inapte : servi le 1er avril 2027 et non le
-    1er octobre, six mois de sa pension de 19 534,57 € par an, 9 767,29 €
+    1er octobre, six mois de sa pension de 19 835,01 € par an, 9 917,50 €
     (euros de 2026)."""
     actuel = ouvertures_de_l_inapte_de_la_cavom["1965-03-10|62|oui"]["actuel"]
     assert actuel["liquidation_ouverte"]
     (cavom,) = [p for p in actuel["pensions_par_regime"]
                 if p["regime"] == "cavom_complementaire"]
-    assert cavom["montant"] == pytest.approx(19_534.57, abs=0.005)
-    assert cavom["montant"] / 2 == pytest.approx(9_767.29, abs=0.005)
+    assert cavom["montant"] == pytest.approx(19_835.01, abs=0.005)
+    assert cavom["montant"] / 2 == pytest.approx(9_917.50, abs=0.005)
 
 
 # -- la CPRN -------------------------------------------------------------------

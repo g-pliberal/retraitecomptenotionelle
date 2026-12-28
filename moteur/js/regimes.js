@@ -2767,14 +2767,8 @@ export class CarriereLongue {
     agricoles = null) {
     // Quatre trimestres au plus par année civile, activités cumulées comprises.
     // Cotisée ou assimilée, toute ligne qui valide des trimestres compte.
-    const parAnnee = new Map();
-    for (const ligne of carriere.lignes) {
-      if (ligne.trimestres_valides > 0 && ligne.annee <= carriere.annee_naissance + ageMax
-          && ligne.annee < anneeLiquidation) {
-        parAnnee.set(ligne.annee, (parAnnee.get(ligne.annee) ?? 0) + ligne.trimestres_valides
-          + ligne.trimestres_du_tabac);
-      }
-    }
+    const parAnnee = carriere.trimestresParAnnee(carriere.lignes.filter((ligne) => (
+      ligne.annee <= carriere.annee_naissance + ageMax && ligne.annee < anneeLiquidation)));
     for (const [annee, trimestres] of etrangers ?? []) {
       if (annee <= carriere.annee_naissance + ageMax && annee < anneeLiquidation) {
         parAnnee.set(annee, (parAnnee.get(annee) ?? 0) + trimestres);
@@ -4084,7 +4078,10 @@ export class ClassesCotisation {
 
   /**
    * Le revenu sur lequel l'exercice range l'assuré, et la classe que le début
-   * d'activité impose.
+   * d'activité impose. `revenu`, celui de l'année même, est comme celui d'une autre
+   * rapporté à l'année entière, et seule la cotisation suit les mois : la règle que le
+   * code écrit depuis 2012 pour les cotisations provisionnelles des indépendants
+   * (D. 131-2, puis R. 131-3-1).
    * @returns {[number, number|null]}
    */
   revenuRetenu(regime, annee, revenu, carriere, affiliation) {
@@ -4110,7 +4107,7 @@ export class ClassesCotisation {
     let total = 0;
     for (const l of carriere.lignesDe(annee - decalage.decalage)) {
       if (l.affiliation === affiliation && l.cotise) {
-        total += l.revenu;
+        total += l.revenuAnnualise;
       }
     }
     return [total, null];

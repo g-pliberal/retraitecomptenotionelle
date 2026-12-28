@@ -67,7 +67,8 @@ function ligneDeReference(moteur, code, carriere, anneeLiquidation) {
     const regimes = moteur.affiliations.regimes(
       ligne.affiliation, ligne.annee,
       moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee));
-    if (regimes.includes(code)) return ligne;
+    if (regimes.includes(code) && coordonner.statutsDeLaPension(
+      moteur, code, carriere, [ligne.affiliation]).length > 0) return ligne;
   }
   return null;
 }
@@ -132,7 +133,7 @@ export function proratiser(moteur, carriere, code, parametres, durees, proratisa
     const premiere = carriere.bornesDeService(statuts, borne);
     if (premiere !== null && premiere[0] < 2004) return 1.0;
   }
-  const servies = carriere.servicesLiquides(statuts, borne);
+  const servies = carriere.dureeDeService(statuts, borne);
   if (regle === "services_du_statut_hors_maximum") {
     let bonification = 0;
     for (const e of durees.emplois) {

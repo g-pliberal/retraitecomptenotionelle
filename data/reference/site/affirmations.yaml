@@ -2129,23 +2129,30 @@ affirmations:
   - id: methode.suite_de_metiers
     page: /methode
     extrait: "suite de métiers"
-    porte: une carrière se décrit métier par métier, chaque année à un statut
+    porte: une carrière se décrit métier par métier, chacun avec son statut
     etat: verifiee
-    controle: annee_civile_un_seul_statut
+    controle: annee_du_changement_au_mois
 
   - id: methode.profil_de_carriere
     page: /methode
     extrait: "profil de carrière"
     porte: le profil vaut pour la vie active entière
     etat: verifiee
-    controle: annee_civile_un_seul_statut
+    controle: annee_du_changement_au_mois
 
-  - id: methode.annee_civile_un_statut
+  - id: methode.annee_d_un_changement
     page: /methode
-    extrait: "année civile n'a qu'un statut"
-    porte: l'année d'un changement revient au métier qui en occupe le plus de mois
+    extrait: "année d'un changement"
+    porte: l'année d'un changement se partage au mois, chaque métier gardant son régime
     etat: verifiee
-    controle: annee_civile_un_seul_statut
+    controle: annee_du_changement_au_mois
+
+  - id: methode.periode_sans_emploi
+    page: /methode
+    extrait: "période sans emploi"
+    porte: l'année où elle commence ou finit revient entière à ce qui en occupe le plus de mois
+    etat: verifiee
+    controle: periode_sans_emploi_par_annees
 
   - id: methode.dates_de_recrutement
     page: /methode

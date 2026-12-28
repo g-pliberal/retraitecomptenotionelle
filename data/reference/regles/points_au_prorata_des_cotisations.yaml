@@ -370,8 +370,8 @@ sources:
     (LEGIARTI000006597593, LEGIARTI000034578860) ; depuis 2026, il les tire de « la
     cotisation acquittée par l'assuré pour l'année considérée », P = C / [(1 820 SMIC ×
     T) / N] (LEGIARTI000049904715). Une année que R. 731-83 fait cotiser au prorata en
-    garderait les points d'une année avant 2026, et n'en aurait que ses mois depuis : la
-    pratique de la MSA n'est pas lue. Le RAAP des artistes-auteurs (six points par an
+    garde les points d'une année avant 2026, et n'en a que ses mois depuis (fiche
+    `cotisation_rco_agricole_2026`) : la pratique de la MSA n'est pas lue. Le RAAP des artistes-auteurs (six points par an
     de la classe spéciale), l'ORGANIC et la CANCAVA d'avant 1973 : aucun texte lu sur
     l'année incomplète.
   - >-
@@ -435,6 +435,11 @@ historique:
   25 de 2015 à 2024 ; 557 et 25 depuis 2025 —, que les périodes de `regimes/cnavpl.yaml`
   portent toutes. Approchée : l'arrondi au dixième, et le prorata au mois plutôt qu'au
   trimestre d'affiliation.
+- >-
+  2026-12-28 — deux professions libérales qui se suivent dans l'année (action 193) :
+  médecin jusqu'en avril 1990, puis auxiliaire médical, quatre mois et huit font quatre
+  trimestres, donc quatre cents points de 1990, et non trois cents. De même à l'ASV du
+  médecin qui passe en secteur 2.
 code:
   interrupteurs:
     points_au_prorata_des_cotisations: true
@@ -446,13 +451,15 @@ code:
     rend le taux d'une année : sans l'interrupteur, une ligne de six mois reçoit les
     points d'une année entière. Les quatorze périodes en points de la CNAVPL, de 2004 à
     aujourd'hui, renvoient à cette fiche ; celle d'avant 2004 porte cent points par
-    trimestre validé (`points_par_trimestre_valide`).
+    trimestre validé (`points_par_trimestre_valide`), celui que deux professions libérales
+    qui se suivent dans l'année n'achèvent qu'ensemble compris
+    (`trimestresQueLaLigneAcheve`).
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir ; moteur/js/regimes.js :
-    PeriodeRegime.repereAssiette
+    moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/compter.js :
+    trimestresQueLaLigneAcheve ; moteur/js/regimes.js : PeriodeRegime.repereAssiette
   parametres: >-
     contenu.parametres de chaque version : points_par_trimestre_valide,
     points_au_plafond, tranches_en_plafonds ; regimes/cnavpl.yaml : points_maximum,
     assiette, points_par_trimestre_valide, points_au_prorata_des_cotisations
   tests: [tests/test_sections_liberales.py, tests/js/moteur.test.js,
-    tests/temoins/simulations.json]
+    tests/test_annee_du_changement.py, tests/temoins/simulations.json]

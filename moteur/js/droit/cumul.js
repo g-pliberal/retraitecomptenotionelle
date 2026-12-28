@@ -23,6 +23,7 @@
  */
 
 import { DateMois } from "../calendrier.js";
+import { enFinDAnnee, partCouverte } from "../carriere.js";
 import { ageDuTauxPleinDeLAssure, periodeDeLiquidation } from "./commun.js";
 import { REGIMES_ALIGNES } from "./coordonner.js";
 import * as lesDeparts from "./departs.js";
@@ -492,8 +493,8 @@ class Calcul {
     const emplois = this.emplois();
     if (emplois.length === 0) return null;
     const annee = Math.max(...emplois.map((l) => l.annee));
-    const derniere = emplois.filter((l) => l.annee === annee);
-    const mois = Math.max(1, Math.round(Math.max(...derniere.map((l) => l.fraction_annee)) * 12));
+    const derniere = enFinDAnnee(emplois.filter((l) => l.annee === annee));
+    const mois = Math.max(1, Math.round(partCouverte(derniere) * 12));
     const brut = derniere.reduce((total, l) => total
       + l.revenu / (l.quotite > 0 && l.quotite < 1 ? l.quotite : 1.0), 0.0);
     return [brut / mois, annee];
@@ -510,7 +511,7 @@ class Calcul {
       const lignes = emplois.filter((l) => l.annee === annee);
       total += lignes.reduce((somme, l) => somme + l.revenu, 0.0)
         * macro.coefficientPrix(annee, this.declare.annee);
-      mois += Math.max(...lignes.map((l) => l.fraction_annee)) * 12;
+      mois += partCouverte(lignes) * 12;
     }
     return [mois ? total / mois : 0.0, this.declare.annee];
   }

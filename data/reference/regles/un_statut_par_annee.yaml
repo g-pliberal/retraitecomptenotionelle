@@ -2,9 +2,10 @@ schema_version: 1
 id: un_statut_par_annee
 intitule: >-
   Une ligne de carrière par année et par ACTIVITÉ : l'activité principale d'abord,
-  puis chaque activité que l'assuré déclare cumulée, sous un autre statut. Trimestres
-  validés par le revenu (150 heures de SMIC), plafonnés aux trimestres civils de
-  l'année, et quatre au plus par année civile tous régimes confondus. L'activité
+  puis chaque activité que l'assuré déclare cumulée, sous un autre statut ; l'année où
+  un métier succède à un autre sous un autre statut, une ligne à chacun, sur ses mois et
+  son revenu. Trimestres validés par le revenu (150 heures de SMIC), plafonnés aux
+  trimestres civils de l'année, et quatre au plus par année civile tous régimes confondus. L'activité
   accessoire de l'agent d'un régime spécial n'ouvrait, jusqu'au 18 juillet 2015, aucun
   droit au régime général.
 regimes: [banque_de_france, cancava, chemins_fer_secondaires, cnracl, comedie_francaise,
@@ -278,9 +279,11 @@ effet: >-
   un groupe liquidé ensemble, la durée du groupe sont bornées à quatre trimestres
   par année civile. Rien n'est supposé : une activité n'est cumulée que si elle
   le déclare (`Metier.cumul`). Le formulaire du site le propose : un menu « remplace
-  / s'ajoute », réglé sur « remplace ». Reste une approximation : l'année d'un CHANGEMENT
-  de métier principal relève d'un seul régime, celui qui en occupe le plus de mois
-  ; limites.md le mesure. DEPUIS LE 6 NOVEMBRE 2026, l'activité accessoire de l'agent
+  / s'ajoute », réglé sur « remplace ». DEPUIS LE 28 DÉCEMBRE 2026, l'année d'un CHANGEMENT
+  de métier principal se partage au mois, au lieu d'aller entière, salaire et services, à
+  celui qui en occupait le plus : né en janvier 1960, salarié du privé embauché aux IEG en
+  septembre 1985 et parti en janvier 2022, l'agent en a 157 trimestres, et non 155, et
+  36 078,94 € par an de tous ses régimes, au lieu de 35 757,01 €. DEPUIS LE 6 NOVEMBRE 2026, l'activité accessoire de l'agent
   d'un régime de R. 711-1 ne valide plus, de 1981 à 2014, ni trimestre ni salaire au
   régime général (D. 171-2 et D. 171-4, rédactions de 1985), et DEPUIS LE 1er DÉCEMBRE
   2026 dès 1951, le militaire compris jusqu'en 1985 (décret n° 50-1080 ; correction
@@ -583,8 +586,17 @@ approximations:
     qui ne compterait que l'activité d'un employeur les garderait au régime général.
     L'activité principale est la ligne en tête de l'année, celle qui en couvre le plus de
     mois, exercée : l'année d'un changement, ou d'une interruption de l'activité
-    principale, se lit à cette ligne.
+    principale, l'activité cumulée se lit tout entière à cette ligne.
   effet: non mesuré ; rare
+- ecart: >-
+    L'ANNÉE OÙ UNE PÉRIODE SANS EMPLOI COMMENCE OU FINIT n'a qu'une ligne : elle va entière
+    à ce qui en occupe le plus de mois, avec le revenu que le reste a payé. L'agent public
+    ou d'un régime spécial que le chômage ou un congé arrête en cours d'année y gagne ou y
+    perd jusqu'à six mois de services. Un relevé saisi n'a de même qu'un régime par année,
+    celui qui y a porté le plus, même l'année d'un changement de métier.
+  effet: >-
+    non mesuré ; une année au plus à chaque bord d'une interruption, et une par changement
+    de métier sur un relevé saisi
 - ecart: >-
     CE QUE LA RÈGLE NE TOUCHE PAS : la complémentaire de l'activité accessoire (D. 171-4
     ne dispense que de la cotisation de L. 241-3), que le modèle laisse à l'Arrco, non
@@ -625,10 +637,14 @@ approximations:
     salarié agricole (candidats de la note du 6 novembre 2026)
 code:
   moteur: >-
-    `_lignes_du_parcours` bâtit une ligne par année et par activité : celle de
-    l'activité principale, la plus longue l'année d'un changement, puis une par activité
-    que l'assuré déclare cumulée (`Metier`, son champ `cumul`), sur ses propres mois,
-    marquée `cumulee`. `coordonner.ecarter_les_accessoires`, au bout de
+    `lignesDuParcours` bâtit une ligne par année et par activité : celle de
+    l'activité principale, puis une par activité que l'assuré déclare cumulée (`Metier`,
+    son champ `cumul`), sur ses propres mois, marquée `cumulee`. L'année où un métier
+    succède à un autre sous un autre statut, chacun a sa ligne, son revenu et ses mois
+    (`mois_des_statuts`) ; deux métiers du même statut n'en font qu'une. Ses trimestres sont
+    ceux de ses mois (`trimestres_au_mois`), que `trimestresAcheves` réunit à l'année : quatre
+    mois puis huit en font quatre ; un régime qui valide au revenu lit la somme des
+    salaires que l'année y a portés (`auRevenuDeLAnnee`, R. 351-9). `coordonner.ecarter_les_accessoires`, au bout de
     `coordonner.retablir`, ôte au régime général l'activité accessoire de l'agent d'un
     régime spécial, de 1951 à 2014, le militaire jusqu'en 1985 (`accessoire_d_un_regime_special`, que
     `coordonner.regimes_de` lit).
@@ -645,9 +661,9 @@ code:
     les régimes spéciaux comptent au jour a la même borne, au jour
     (`compter.js`, `ecartDesAnneesAuJour`).
   javascript: >-
-    moteur/js/carriere.js : lignesDuParcours, plafondDeLAnneeDEmploi,
-    FICHE_DES_TRIMESTRES_AU_REVENU, Carriere.trimestresParAnnee,
-    Carriere.trimestresCumules, Carriere.trimestresEcoules ; moteur/js/macro.js :
+    moteur/js/carriere.js : lignesDuParcours, plafondDeLAnneeDEmploi, trimestresAcheves,
+    auRevenuDeLAnnee, FICHE_DES_TRIMESTRES_AU_REVENU, Carriere.trimestresParAnnee,
+    Carriere.trimestresCumules, Carriere.trimestresEcoules, Carriere.moisRetenus ; moteur/js/macro.js :
     DonneesMacro.trimestresValides, DonneesMacro.seuilDUnTrimestre ;
     moteur/js/droit/coordonner.js : ecarterLesAccessoires, regimesDe,
     militaireDeLaDispense, FICHE_DE_L_ACTIVITE_ACCESSOIRE

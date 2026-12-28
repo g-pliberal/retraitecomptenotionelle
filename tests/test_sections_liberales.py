@@ -1867,13 +1867,17 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     médical, 5 662,51 / 1,025 × 1,0375 = 5 731,57 €.
     Depuis le 2 décembre 2026, le pharmacien compte ses 183 trimestres à la
     valeur du trimestre, 328,80 / 4 € en 2026 ramenés aux prix de 2027
-    (83,6385 €) : 15 305,85 € au lieu de 14 548,91 €."""
+    (83,6385 €) : 15 305,85 € au lieu de 14 548,91 €.
+    Depuis le 28 décembre 2026, la classe de l'officier ministériel, l'année
+    de son entrée, se lit sur le revenu rapporté à douze mois : deux cents
+    points et non quatre-vingts pour 1984, dont les huit mois de mai à
+    décembre, 17 311,30 + 120 × 8/12 × 2,91 × 0,75 = 17 485,90 €."""
     def montant(cle, regime):
         pensions = effets_des_liberaux[cle]["pensions_par_regime"]
         return {p["regime"]: p for p in pensions}[regime]["montant"]
 
     assert montant("officier_ministeriel|1959-05-10|25|62",
-                   "cavom_complementaire") == pytest.approx(17_311.30, abs=0.01)
+                   "cavom_complementaire") == pytest.approx(17_485.90, abs=0.01)
     assert montant("pharmacien|1960-05-10|21|67",
                    "cavp_complementaire") == pytest.approx(183 * 83.6385, abs=0.01)
     assert montant("medecin_liberal|1964-05-10|22|63",

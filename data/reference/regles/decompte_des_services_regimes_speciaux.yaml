@@ -493,6 +493,11 @@ historique:
   2026-12-27 — la RATP compte de même avant juillet 2008, les années que l'emploi ajoute avec
   les autres. Entré en septembre 1974 et parti en mars 2007, l'agent sédentaire né en 1946 a
   130 trimestres, et non 129 ; à mi-temps pendant dix ans sur trente, 100, et non 120.
+- >-
+  2026-12-28 — l'année où un métier succède à un autre se partage au mois (action 193, fiche
+  `un_statut_par_annee`) : né en janvier 1960, salarié embauché aux IEG en septembre 1985 et
+  parti en janvier 2022, l'agent a 157 trimestres, et non 155 : 34 048,17 € par an des IEG,
+  au lieu de 33 614,43 €.
 reformes:
 - banque_de_france_2007
 - regimes_speciaux_2008

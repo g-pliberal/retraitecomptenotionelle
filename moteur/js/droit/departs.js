@@ -22,6 +22,7 @@
  */
 
 import { DateMois, premierMoisDepuis } from "../calendrier.js";
+import { finDeLaLigne } from "../carriere.js";
 import { FICHE_DE_L_AGE_LEGAL } from "../regimes.js";
 import { menerAuMois } from "../revalorisation.js";
 import {
@@ -190,14 +191,14 @@ function acquiert(moteur, code, routes) {
  * liquider ensemble réunis, dans l'ordre de leur premier membre.
  */
 function unitesDe(moteur, carriere, bases, routes) {
-  const derniere = new Map();
+  const fin = new Map();
   for (const [ligne, regimes] of routes) {
     for (const code of regimes) {
-      derniere.set(code, Math.max(derniere.get(code) ?? ligne.annee, ligne.annee));
+      fin.set(code, Math.max(fin.get(code) ?? 0, finDeLaLigne(ligne)));
     }
   }
   const groupes = coordonner.groupesDeSuccession(
-    moteur, bases, carriere.anneeLiquidation, derniere, carriere);
+    moteur, bases, carriere.anneeLiquidation, fin, carriere);
   const unites = [];
   const vus = new Set();
   for (const code of bases) {

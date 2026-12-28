@@ -12,7 +12,7 @@
 import { premierDuMois, premierJanvier } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, trimestresCivils } from "../calendrier.js";
 import {
-  AnneeCarriere, INTERRUPTIONS_DE_RUPTURE, dureeServie, finDeLaTranche,
+  AnneeCarriere, INTERRUPTIONS_DE_RUPTURE, dureeServie, finDeLaLigne, finDeLaTranche, reunies,
 } from "../carriere.js";
 import { moisDe } from "../chronologie.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
@@ -254,25 +254,34 @@ export function statutsRoutesVers(moteur, regimes, statuts = moteur.affiliations
 /**
  * Les régimes du code des pensions que cette carrière réunit en une pension
  * unique : les trois, sauf l'État quand l'assuré n'y a servi que sous
- * l'uniforme — le militaire garde sa pension militaire, et n'y renonce que
- * par un choix exprès (L. 77). Voir `regimes_interpenetres` du Python.
+ * l'uniforme, ou n'y a tenu avec cela un emploi civil que moins d'un an — le
+ * militaire garde sa pension militaire, et n'y renonce que par un choix exprès (L. 77).
  *
  * @returns {Set<string>}
  */
 export function regimesInterpenetres(moteur, carriere) {
   const militaires = moteur.affiliations.categoriesMilitaires;
-  const civil = carriere.lignes.some((ligne) => {
-    if (!ligne.cotise || Object.prototype.hasOwnProperty.call(militaires, ligne.affiliation)) {
-      return false;
-    }
-    const routes = regimesRoutes(moteur, [ligne.affiliation]);
+  const services = carriere.tranchesDeService((statut) => {
+    const routes = regimesRoutes(moteur, [statut]);
     return routes.has("fonction_publique_etat") || routes.has("pensions_civiles_1853");
-  });
+  }).filter(({ motif }) => !motif);
+  const civils = services.filter(({ statut }) => !Object.hasOwn(militaires, statut));
   const regimes = new Set(REGIMES_CODE_DES_PENSIONS);
-  if (!civil) {
+  if (civils.length === 0
+      || (civils.length < services.length && dureeServie(civils) < 1.0 - 1e-9)) {
     regimes.delete("fonction_publique_etat");
   }
   return regimes;
+}
+
+/**
+ * Ceux de ces statuts que compte la pension de ce régime : tous, sauf les emplois civils de l'État
+ * à côté desquels l'ancien militaire garde la sienne (`regimesInterpenetres`).
+ */
+export function statutsDeLaPension(moteur, regime, carriere, statuts) {
+  return regime !== "fonction_publique_etat"
+    || regimesInterpenetres(moteur, carriere).has(regime) ? [...statuts]
+    : statuts.filter((statut) => Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut));
 }
 
 /**
@@ -464,7 +473,8 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
       continue;
     }
     const retenue = parAnnee.get(ligne.annee);
-    if (retenue === undefined || ligne.fraction_annee > retenue.fraction_annee) {
+    if (retenue === undefined || ligne.mois_des_statuts.length > 0
+        || ligne.fraction_annee > retenue.fraction_annee) {
       parAnnee.set(ligne.annee, ligne);
     }
   }
@@ -627,18 +637,23 @@ function droitAvecLeService(moteur, code, carriere) {
  */
 function reglementAdmetLeService(carriere, { regimes, services, regimesDuStatut }, annee,
   conditions) {
-  // `rang` : le premier métier de l'année, 0, ou le dernier, -1, quand ils se succèdent.
-  const duRegime = (ligne, rang = 0) => regimesDuStatut(
-    ligne.mois_des_statuts.at(rang)?.[0] ?? ligne.affiliation, ligne.annee)
+  const duRegime = (ligne) => regimesDuStatut(ligne.affiliation, ligne.annee)
     .some((code) => regimes.has(code));
+  // `rang` : le premier métier de l'année, 0, ou le dernier, -1, quand ils se succèdent.
+  const emploiDuRegime = (cetteAnnee, rang) => {
+    const emplois = carriere.lignes.filter((l) => l.annee === cetteAnnee && l.cotise);
+    const auBord = emplois.filter((l) => l.mois_des_statuts.length > 0)
+      .sort((a, b) => a.mois_des_statuts[0][1] - b.mois_des_statuts[0][1]).at(rang);
+    return emplois.some((l) => (l === auBord || l.mois_des_statuts.length === 0) && duRegime(l));
+  };
   const enConge = (ligne) => CONGES_EN_ACTIVITE.has(ligne.type_periode) && duRegime(ligne);
   let veille = annee - 1;
   while (carriere.lignes.some((l) => l.annee === veille && l.type_periode === SERVICE_NATIONAL)) {
     veille -= 1;
   }
   if (conditions.affiliation_prealable ? services[0].annee < annee
-    : carriere.lignes.some((l) => l.annee === veille
-      && (enConge(l) || (l.cotise && duRegime(l, -1))))) {
+    : carriere.lignes.some((l) => l.annee === veille && enConge(l))
+      || emploiDuRegime(veille, -1)) {
     return true;
   }
   const travail = dureeServie(services.filter(({ motif }) => !motif));
@@ -654,8 +669,7 @@ function reglementAdmetLeService(carriere, { regimes, services, regimesDuStatut 
     return true;
   }
   const suivantes = carriere.lignes.filter((l) => l.cotise && l.annee > annee);
-  const premiere = Math.min(...suivantes.map((l) => l.annee));
-  return suivantes.some((l) => l.annee === premiere && duRegime(l));
+  return emploiDuRegime(Math.min(...suivantes.map((l) => l.annee)), 0);
 }
 
 /** Le mois où commencent ces services, en rang. */
@@ -1030,16 +1044,13 @@ function rangerLeChomage(moteur, carriere) {
   if (chomees.size === 0) {
     return carriere;
   }
-  // Ce que l'assuré a cotisé, de la fin au début : l'année où un métier succède à un autre va
-  // entière au plus long, mais chacun y a cotisé ses mois.
-  const cotisees = carriere.lignes.filter(({ cotise }) => cotise).flatMap((ligne) => (
-    ligne.mois_des_statuts.length > 0 ? ligne.mois_des_statuts : [[ligne.affiliation, 1]]
-  ).map(([statut, mois]) => ({
-    rang: new DateMois(ligne.annee, mois).rang,
-    codes: statut === ligne.affiliation
-      ? regimesDe(moteur, ligne, ligne.annee, entree(statut, ligne.annee))
-      : affiliations.regimes(statut, ligne.annee, entree(statut, ligne.annee)),
-  }))).sort((a, b) => b.rang - a.rang);
+  // Ce que l'assuré a cotisé, de la fin au début, chaque métier au mois où il y commence.
+  const cotisees = carriere.lignes.filter(({ cotise }) => cotise).flatMap((ligne) => {
+    const codes = regimesDe(moteur, ligne, ligne.annee, entree(ligne.affiliation, ligne.annee));
+    const debuts = ligne.mois_des_statuts.map(([, debut]) => debut);
+    return (debuts.length > 0 ? debuts : [1])
+      .map((debut) => ({ rang: new DateMois(ligne.annee, debut).rang, codes }));
+  }).sort((a, b) => b.rang - a.rang);
   const donneLaQualite = (code) => Object.hasOwn(qualite, code);
   const validePar = (annee) => {
     // La qualité s'apprécie avant la période : l'emploi qui suit son début ne la donne pas.
@@ -1139,11 +1150,64 @@ function anneeRetablie(ligne, code, traitement, coordonne) {
   };
 }
 
-/** Le rétablissement seul, et la coordination. Voir `_retablir` dans le Python. */
-function retablirSeul(moteur, carriere) {
-  if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
-    return { carriere, retablissements: [] };
+/**
+ * Les années de l'emploi civil que l'ancien militaire a tenu à l'État depuis l'armée, et que la
+ * pension qu'il en garde ne compte pas (`regimesInterpenetres`).
+ */
+function emploiCivilDuMilitaire(moteur, carriere) {
+  const militaires = moteur.affiliations.categoriesMilitaires;
+  const sortie = carriere.finDeService((statut) => Object.hasOwn(militaires, statut));
+  if (sortie === null
+      || regimesInterpenetres(moteur, carriere).has("fonction_publique_etat")) {
+    return [];
   }
+  return carriere.lignes.filter((ligne) => finDeLaLigne(ligne) >= sortie.rang
+    && !Object.hasOwn(militaires, ligne.affiliation)
+    && regimesRoutes(moteur, [ligne.affiliation]).has("fonction_publique_etat"));
+}
+
+/** L'emploi sédentaire et l'emploi de la catégorie active de ces régimes. */
+const EMPLOIS_SEDENTAIRE_ET_ACTIF = Object.freeze({
+  cnracl: ["fonctionnaire_territorial_hospitalier", "fonctionnaire_territorial_hospitalier_actif"],
+  fspoeie: ["ouvrier_etat", "ouvrier_etat_actif"],
+});
+
+/**
+ * La carrière, ces années-là au régime de l'emploi de la CNRACL ou d'ouvrier de l'État qui les
+ * suit, ou à défaut les précède, dans leur classement : l'ancien militaire y acquiert « des droits
+ * à pension civile au titre de [son] nouvel emploi » (L. 77 du code des pensions), et ces régimes
+ * comptent les services de l'État avec les leurs. Rendue telle quelle à qui n'en a pas eu de tel.
+ */
+function avecLEmploiCivilDuMilitaire(moteur, carriere) {
+  const civiles = new Set(emploiCivilDuMilitaire(moteur, carriere));
+  const regimeDe = ({ affiliation }) => Object.keys(EMPLOIS_SEDENTAIRE_ET_ACTIF)
+    .find((code) => regimesRoutes(moteur, [affiliation]).has(code));
+  const suivis = civiles.size === 0 ? []
+    : carriere.lignes.filter((ligne) => ligne.cotise && regimeDe(ligne) !== undefined);
+  if (suivis.length === 0) {
+    return carriere;
+  }
+  return carriere.avecLignes(reunies(carriere.lignes.map((ligne) => {
+    if (!civiles.has(ligne)) {
+      return ligne;
+    }
+    const suivi = suivis.find(({ annee }) => annee >= ligne.annee) ?? suivis.at(-1);
+    const [sedentaire, actif] = EMPLOIS_SEDENTAIRE_ET_ACTIF[regimeDe(suivi)];
+    const affiliation = moteur.affiliations.categorieActive(ligne.affiliation) === null
+      ? sedentaire : actif;
+    return new AnneeCarriere({
+      ...ligne, affiliation,
+      mois_des_statuts: ligne.mois_des_statuts.map(([, ...mois]) => [affiliation, ...mois]),
+    });
+  })));
+}
+
+/** Le rétablissement seul, et la coordination. Voir `_retablir` dans le Python. */
+function retablirSeul(moteur, declaree) {
+  if (declaree.age_liquidation === null || declaree.age_liquidation === undefined) {
+    return { carriere: declaree, retablissements: [] };
+  }
+  const carriere = avecLEmploiCivilDuMilitaire(moteur, declaree);
   const anneeLiquidation = carriere.anneeLiquidation;
   const vus = new Set();
   const retablies = new Map();
@@ -1171,6 +1235,25 @@ function retablirSeul(moteur, carriere) {
         if (retablie !== null) {
           retablies.set(ligne, retablie);
         }
+      }
+    }
+  }
+  // Trop court pour une pension « au titre dudit emploi », celui que l'ancien militaire reprend
+  // va au régime général de même (L. 65 du code des pensions, dernier alinéa).
+  const civiles = emploiCivilDuMilitaire(moteur, carriere)
+    .filter((ligne) => ligne.annee <= anneeLiquidation && !retablies.has(ligne));
+  const derniere = civiles.findLast(({ cotise }) => cotise);
+  if (derniere !== undefined
+      && premierDuMois(DateMois.depuisRang(finDeLaLigne(derniere) + 1)) >= RETABLISSEMENT_DEPUIS) {
+    const traitement = derniere.revenuAnnualise * (1.0 - derniere.part_primes);
+    faits.push([{
+      regimes: new Set(["fonction_publique_etat"]), coordonne: null,
+      radiation: premierDuMois(DateMois.depuisRang(finDeLaLigne(derniere) + 1)),
+    }, traitement]);
+    for (const ligne of civiles) {
+      const retablie = anneeRetablie(ligne, "fonction_publique_etat", traitement, null);
+      if (retablie !== null) {
+        retablies.set(ligne, retablie);
       }
     }
   }
@@ -1400,7 +1483,7 @@ export function chaineDepuis(moteur, membres) {
  *
  * @returns {Map<string, string[]>}
  */
-export function groupesDeSuccession(moteur, codes, anneeLiquidation, derniereAnneeParRegime,
+export function groupesDeSuccession(moteur, codes, anneeLiquidation, finParRegime,
   carriere = null, validants = []) {
   const parTete = new Map();
   const lura = carriere !== null && luraApplicable(carriere);
@@ -1433,8 +1516,8 @@ export function groupesDeSuccession(moteur, codes, anneeLiquidation, derniereAnn
     const rang = new Map(chaineDepuis(moteur, membres).map((code, i) => [code, i]));
     let liquidateur = membres[0];
     for (const code of membres) {
-      const derniere = derniereAnneeParRegime.get(code) ?? 0;
-      const reference = derniereAnneeParRegime.get(liquidateur) ?? 0;
+      const derniere = finParRegime.get(code) ?? 0;
+      const reference = finParRegime.get(liquidateur) ?? 0;
       if (derniere > reference
           || (derniere === reference && rang.get(code) > rang.get(liquidateur))) {
         liquidateur = code;

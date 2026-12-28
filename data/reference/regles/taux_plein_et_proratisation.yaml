@@ -482,6 +482,14 @@ code:
     pas, l'année où il cesse se partage entre ses statuts au prorata de leurs mois.
 
 
+    Depuis le 28 décembre 2026 (action 193), de même l'année où il prend un autre métier,
+    cotisée « au prorata de la fraction de l'année » d'avant la cessation (R. 731-83) : le
+    statut du 1er janvier y garde tous les mois passés à la terre
+    (`Carriere.moisAvantLaCessationAgricole`), eût-il changé entre-temps, et un retour à la
+    terre n'y ajoute rien. Exploitant jusqu'en mars 2000, collaborateur jusqu'en août, puis
+    salarié, il a huit mois d'exploitant : deux trimestres.
+
+
     Sauf l'année du décès du chef d'exploitation, depuis le 19 octobre 2026 : ses
     cotisations sont « calculées au prorata de la fraction de l'année considérée comprise
     entre le 1er janvier et la date du décès » (L. 731-10-1), et la carrière arrêtée au
@@ -498,11 +506,12 @@ code:
     dureeDuRegimeAligne ; moteur/js/droit/compter.js : Durees.plafond,
     Durees.cumulPlafonne ; moteur/js/carriere.js : Carriere.anneeEntiereAgricole,
     Carriere.anneeDeCessationAgricole, Carriere.trimestresEcoules,
-    Carriere.partCotiseeLigne, Carriere.statutPrisApresLe1erJanvier,
+    Carriere.partCotiseeLigne, Carriere.moisAvantLaCessationAgricole,
+    Carriere.statutPrisApresLe1erJanvier,
     Carriere.statutsAu1erJanvier, Carriere.qualiteAgricole, Carriere.arreteeAuDeces,
     COTISATIONS_AU_PRORATA_DU_DECES_DEPUIS ; moteur/js/regimes.js : DureesProratisation
   parametres: >-
     contenu.parametres de chaque version : taux_plein, trimestres ;
     legislation/duree_proratisation.csv : generation, trimestres
-  tests: [tests/test_simulateur.py, tests/test_donnees.py, tests/test_oracle.py,
-    tests/js/moteur.test.js, tests/temoins/simulations.json]
+  tests: [tests/test_simulateur.py, tests/test_annee_du_changement.py, tests/test_donnees.py,
+    tests/test_oracle.py, tests/js/moteur.test.js, tests/temoins/simulations.json]

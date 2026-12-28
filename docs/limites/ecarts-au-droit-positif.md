@@ -782,11 +782,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   sauf dans les régimes qui le valident, dont les IEG depuis décembre 2020.
   Dans la fonction publique elle-même, la maladie et la maternité d'après le
   départ, quand l'agent n'a pas repris d'emploi, comptent encore en services.
-- **L'année d'un changement d'emploi.** Elle va entière, salaire et services, au
-  métier qui en a le plus de mois. L'agent public ou d'un régime spécial qui y entre ou
-  en sort en cours d'année, un autre emploi avant ou après, y gagne ou y perd jusqu'à
-  six mois de services dans sa pension. La durée qui ouvre le droit, elle, se compte au
-  mois.
+- **L'année où une période sans emploi commence ou finit.** Elle va entière à ce qui en a
+  le plus de mois. L'agent public ou d'un régime spécial que le chômage ou un congé arrête
+  en cours d'année y gagne ou y perd jusqu'à six mois de services dans sa pension. L'année
+  d'un changement d'emploi, elle, se partage au mois, sauf sur un relevé saisi, qui n'a
+  qu'un régime par année.
 - **Montée en charge propre aux régimes spéciaux.** La décote créée par la
   réforme de 2008 y monte en charge comme celle de la fonction publique, mais
   selon un calendrier qui lui est propre, régime par régime. Le modèle applique

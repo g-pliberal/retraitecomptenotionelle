@@ -38,6 +38,7 @@
  */
 
 import { DateMois } from "../calendrier.js";
+import { dernierMoisDe } from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
@@ -796,13 +797,12 @@ function cessationDe1922(carriere, deces) {
   for (const ligne of carriere.lignes) {
     if (ligne.cotise && STATUTS_DE_1922.includes(ligne.affiliation)
         && ligne.annee <= carriere.anneeLiquidation
-        && (derniere === null || ligne.annee > derniere.annee)) {
+        && (ligne.annee !== derniere?.annee || ligne.mois_des_statuts.length > 0)) {
       derniere = ligne;
     }
   }
   const declare = carriere.dateLiquidation;
-  const mois = derniere === null ? 0
-    : Math.min(12, Math.max(1, Math.round((derniere.fraction_annee ?? 1) * 12)));
+  const mois = derniere === null ? 0 : Math.max(1, dernierMoisDe(derniere));
   const fin = derniere === null || derniere.annee >= declare.annee
     ? new Date(Date.UTC(declare.annee, declare.mois - 1, 0)).toISOString().slice(0, 10)
     : new Date(Date.UTC(derniere.annee, mois, 0)).toISOString().slice(0, 10);

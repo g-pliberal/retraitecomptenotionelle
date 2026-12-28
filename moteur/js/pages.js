@@ -2827,16 +2827,18 @@ function resumeParcours(contexte, saisie, controle = []) {
       + "régime ; la durée d'assurance ne compte jamais plus de quatre "
       + "trimestres par année, toutes activités confondues."
     : "";
-  const convention = lignes.some((ligne) => ligne.sans_emploi)
-    ? "L'année d'un changement revient à ce qui en occupe le plus de mois "
-      + "— les régimes liquident à l'année, et une année n'a qu'une activité principale — "
-      + "mais le revenu porté au compte reste la somme de ce qui a été payé."
-    : "L'année d'un changement revient au métier qui en occupe le plus de "
-      + "mois — les régimes liquident à l'année, et une année n'a qu'une "
-      + "activité principale — mais le revenu porté au compte reste la somme de ce que les "
-      + "deux ont payé.";
+  const principales = lignes.filter((ligne) => !ligne.cumul);
+  const changement = principales.some((ligne, rang) => rang > 0 && !ligne.sans_emploi
+    && !principales[rang - 1].sans_emploi)
+    ? " L'année d'un changement de métier se partage au mois : chacun y garde son revenu, "
+      + "ses trimestres et son régime."
+    : "";
+  const interruption = lignes.some((ligne) => ligne.sans_emploi)
+    ? " L'année où une période sans emploi commence ou finit revient entière à ce qui en "
+      + "occupe le plus de mois, avec le revenu que les autres ont payé."
+    : "";
   return `<p class="discret">Carrière en ${lignes.length} périodes : `
-    + phrase + ". " + convention + ajoutees + "</p>";
+    + phrase + "." + changement + interruption + ajoutees + "</p>";
 }
 
 /**
@@ -17362,13 +17364,14 @@ jusqu'au début du suivant. Chaque changement fait passer d'un régime à un
 autre, donc d'un taux, d'une assiette et d'un barème à un autre. Les
 rachats de trimestres et les versements pour la retraite ne se saisissent pas,
 et le calcul les ignore.</p>
-<p>Deux conventions le bornent, imposées par la maille des données. Le
-<strong>profil de carrière</strong> vaut pour la vie active entière : c'est une
-progression de carrière, quel que soit l'emploi, et le niveau propre à chaque métier s'y
-superpose au lieu de la remettre à zéro. Et une <strong>année civile n'a qu'un
-statut</strong> : l'année d'un changement revient au métier qui en occupe le
-plus de mois, et à égalité à celui qui l'ouvre, tandis que le revenu porté au
-compte reste la somme de ce que les deux ont réellement payé.</p>
+<p>L'<strong>année d'un changement</strong> se partage au mois : chaque métier y
+garde son revenu, ses trimestres et son régime.</p>
+<p>Deux conventions la bornent. Le <strong>profil de carrière</strong> vaut pour
+la vie active entière : c'est une progression de carrière, quel que soit
+l'emploi, et le niveau propre à chaque métier s'y superpose au lieu de la
+remettre à zéro. Et une <strong>période sans emploi</strong> compte par années
+entières : celle où elle commence ou finit revient à ce qui en occupe le plus de
+mois, et à égalité à ce qui l'ouvre, avec le revenu que le reste a payé.</p>
 <p>Un statut ne se déclare qu'<strong>aux dates où son régime recrutait</strong>.
 Le menu date chacun (« depuis 1949 » pour l'artiste-auteur, « recrutés avant
 septembre 2010 » pour le mineur) et grise ceux que l'entrée saisie ferme. La

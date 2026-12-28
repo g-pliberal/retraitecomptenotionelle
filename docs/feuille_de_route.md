@@ -8485,10 +8485,11 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 clercs ; artisans d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ;
 plafond du minimum contributif (première note) ; mines (deuxième) ; minimum
 garanti (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
-année d'un changement d'emploi, réforme SNCF et RATP (cinquième) ; carrière
-longue (septième) ; enfants SNCF et RATP, exploitants (huitième) ;
-revalorisation (neuvième et dixième) ; avocats d'avant 2004 (onzième) ; IEG :
-garantie, chômage, foyer ; invalidité des régimes spéciaux (dernière) ;
+réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
+RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; avocats
+d'avant 2004 (onzième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
+spéciaux (avant-dernière) ; militaire devenu communal, navigant chômeur
+(dernière) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches à une seule année ; pensions moyennes hors DREES ; port
 de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles de la CNRACL ;
@@ -8508,7 +8509,8 @@ listes de la Cnav. Notes :
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,
 `193/2026-12-27-l-analyse-de-muse-ember.md`,
-`193/2026-12-27-le-handicap-et-l-invalidite-des-theatres.md`.
+`193/2026-12-27-le-handicap-et-l-invalidite-des-theatres.md`,
+`193/2026-12-28-l-annee-du-changement-d-emploi.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

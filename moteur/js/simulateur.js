@@ -6,7 +6,7 @@
  * carrières que voulu.
  */
 
-import { Carriere, salaireMoyenAnnuel } from "./carriere.js";
+import { Carriere, enFinDAnnee, salaireMoyenAnnuel } from "./carriere.js";
 import { ContributionEtat, PARAMETRES_DEFAUT, PartCotisation } from "./config.js";
 import { ConstructeurCompte } from "./compte.js";
 import { Convertisseur } from "./conversion.js";
@@ -570,7 +570,7 @@ function dernierRevenuAnnualise(carriere, macro) {
   // Toutes les activités de la dernière année cotisée : c'est le revenu
   // d'activité que la pension remplace, et non celui d'une seule d'entre elles.
   const annee = derniers[derniers.length - 1].annee;
-  const revenu = derniers.filter((ligne) => ligne.annee === annee)
+  const revenu = enFinDAnnee(derniers.filter((ligne) => ligne.annee === annee))
     .reduce((total, ligne) => total + ligne.revenuAnnualise, 0);
   const reference = salaireMoyenAnnuel(macro, annee);
   if (reference <= 0) return revenu;

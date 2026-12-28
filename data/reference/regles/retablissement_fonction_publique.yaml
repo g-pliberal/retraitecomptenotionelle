@@ -14,7 +14,8 @@ intitule: >-
   général porte au compte, chaque année, le dernier traitement soumis à retenue,
   dans la limite du plafond ; l'Ircantec valide les services suivant sa propre réglementation
   ; les primes restent au RAFP. Pour qui a quitté son régime après le 28 janvier
-  1950. Le retour dans un régime interpénétré annule le rétablissement.
+  1950. Le retour dans un régime interpénétré annule le rétablissement. L'emploi civil que
+  l'ancien militaire reprend à l'État, trop court pour une pension, se rétablit de même.
 regimes: [assurances_sociales, cnracl, fonction_publique_etat, fspoeie, igrante, ipacte,
   ircantec, pensions_civiles_1853, regime_general, seita]
 etat: transcrite
@@ -150,13 +151,16 @@ code:
     quinze ans pour qui est radié avant 2011, deux depuis, le militaire à son premier
     engagement (`ServicesOuvrantPension.annees`). Sans elle, et radié après le 28 janvier 1950
     (`RETABLISSEMENT_DEPUIS`), chacune de ses années reçoit son dernier traitement,
-    hors primes (`revenu_retabli`) : `regimes_de` la route où va le contractuel du
+    hors primes (`revenu_retabli`), et de même celles de l'emploi civil de moins d'un an que
+    l'ancien militaire a repris à l'État (`emploiCivilDuMilitaire`), à moins qu'il ne passe
+    ensuite à la CNRACL ou au FSPOEIE : `regimes_de` la route où va le contractuel du
     public, le régime général et l'Ircantec ou ses devancières, les assurances
     sociales du salarié avant 1945 (`STATUTS_DU_RETABLISSEMENT`), et lui garde le
     RAFP ; `assiette_de_reference` porte ce traitement au compte du régime général, et
     `acquerir` valide à l'Ircantec celui de l'année.
   javascript: >-
-    moteur/js/droit/coordonner.js : retablir, retablirEnDetail, droitAPension,
+    moteur/js/droit/coordonner.js : retablir, retablirEnDetail, retablirSeul,
+    emploiCivilDuMilitaire, droitAPension,
     dansLesCadres, regimesDe, REGIMES_RETABLIS, RETABLISSEMENT_DEPUIS,
     STATUTS_DU_RETABLISSEMENT ;
     moteur/js/regimes.js : ServicesOuvrantPension, ServicesOuvrantPension.annees ;
@@ -170,6 +174,7 @@ code:
     affiliations.salarie_prive_non_cadre.periodes
   tests:
   - tests/test_retablissement.py
+  - tests/test_services_au_mois.py
   - tests/test_chomage_et_conge_des_fonctionnaires.py
   - tests/test_code_des_pensions_de_1964.py
   - tests/test_droit.py

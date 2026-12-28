@@ -1751,8 +1751,8 @@ def test_la_fin_d_activite_retire_les_annees_qu_elle_couvre(saisies):
 def test_l_annee_ou_l_activite_s_arrete_revient_au_plus_grand_nombre_de_mois(
     debut, premiere_annee_creuse,
 ):
-    """La même convention que pour un changement de métier : le moteur ne
-    connaît qu'un statut par année civile, et c'est le plus long qui l'emporte."""
+    """L'année où une période sans emploi commence ne se partage pas, au contraire
+    de celle d'un changement de métier : c'est le plus long qui l'emporte."""
     saisie = saisie_du_portage({
         "naissance": "1962-01-01", "debut": "1984-09", "liquidation": "2026-07",
         "metier2_debut": debut, "metier2_statut": "sans_activite",
@@ -2446,9 +2446,8 @@ def test_la_bascule_traduit_le_retour_par_la_fiche_d_un_nouvel_entrant():
                  ("agent_ieg", "2025-01")),
     _carriere_de(("agent_ieg", "2005-01"), ("education_enfant", "2024-01"),
                  ("agent_ieg", "2026-01")),
-    # L'année du retour revient à ce qui en occupe le plus de mois, à égalité à
-    # celui qui l'ouvre ; le clerc revenu en juillet 2025 n'en revient pas moins ce
-    # mois-là.
+    # L'année du retour se partage : le clerc revenu en juillet 2025 a deux lignes la même
+    # année que le privé, 2023 et 2025.
     _carriere_de(("clerc_de_notaire", "2010-01"), ("salarie_prive_non_cadre", "2023-10"),
                  ("clerc_de_notaire", "2025-07")),
     _carriere_de(("maitre_enseignement_prive", "2000-09"),

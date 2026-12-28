@@ -11,8 +11,9 @@
 
 import { DateMois, trimestresCivils } from "../calendrier.js";
 import {
-  assietteMinimale as assietteMinimaleDe, chomageComplementaires, CONJOINTS_COLLABORATEURS,
-  dispenseLesComplementaires, forfaitMicro, montantAssietteMinimale, salaireMoyenAnnuel,
+  CONJOINTS_COLLABORATEURS, assietteMinimale as assietteMinimaleDe, chomageComplementaires,
+  dispenseLesComplementaires, finDeLaLigne, forfaitMicro, montantAssietteMinimale,
+  partAvantLeMois, salaireMoyenAnnuel,
 } from "../carriere.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { primesSoumises } from "../primes.js";
@@ -481,7 +482,7 @@ function partJusquALAge(periode, carriere, ligne) {
     return 0.0;
   }
   const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
-  return Math.min(1.0, (fin.mois - 1) / moisDeLaLigne);
+  return partAvantLeMois(ligne, fin.mois) ?? Math.min(1.0, (fin.mois - 1) / moisDeLaLigne);
 }
 
 function partDepuisLAge(periode, carriere, ligne) {
@@ -496,12 +497,19 @@ function partDepuisLAge(periode, carriere, ligne) {
   if (ligne.annee > anniversaire.annee) {
     return 1.0;
   }
-  // Les mois de la ligne sont présumés les derniers de l'année, comme ceux
-  // d'une première embauche : une ligne de six mois commencée le mois des
-  // 21 ans est entière. La ligne porte déjà sa part de l'année.
-  const moisAffilies = 13 - anniversaire.mois;
+  return partDepuisLeMois(ligne, anniversaire.mois);
+}
+
+/**
+ * La part de la ligne depuis le mois `mois` de son année : la sienne quand ses mois sont
+ * placés (`partAvantLeMois`) ; sinon ils sont présumés les derniers de l'année, comme ceux
+ * d'une première embauche : une ligne de six mois commencée le mois des 21 ans est entière.
+ * La ligne porte déjà sa part de l'année.
+ */
+function partDepuisLeMois(ligne, mois) {
+  const avant = partAvantLeMois(ligne, mois);
   const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
-  return Math.min(1.0, moisAffilies / moisDeLaLigne);
+  return avant === null ? Math.min(1.0, (13 - mois) / moisDeLaLigne) : 1.0 - avant;
 }
 
 /**
@@ -541,8 +549,7 @@ export function partDesServicesPasses(moteur, regime, carriere, ligne) {
   if (ligne.annee > anniversaire.annee) {
     return 1.0;
   }
-  const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
-  const apres = Math.min(1.0, (13 - anniversaire.mois) / moisDeLaLigne);
+  const apres = partDepuisLeMois(ligne, anniversaire.mois);
   return apres + coefficient * (1.0 - apres);
 }
 
@@ -836,6 +843,21 @@ export function assietteDuCollaborateur(code, ligne) {
 export const FICHE_DE_LA_COTISATION_RCO = "cotisation_rco_agricole_2026";
 
 /**
+ * La version de cette fiche qui donne deux parts à la cotisation de la ligne, et
+ * ses points à « la cotisation acquittée par l'assuré pour l'année considérée »
+ * (D. 732-155, I), ou `null` : hors de la RCO, avant 2026, et pour le collaborateur
+ * et l'aide familial, au forfait (D. 732-165, IV).
+ */
+function rcoEnDeuxParts(fichesDatees, code, ligne) {
+  if (code !== "msa_rco" || assietteDuCollaborateur(code, ligne) !== null) {
+    return null;
+  }
+  const version = fichesDatees.versionAuxDates(FICHE_DE_LA_COTISATION_RCO,
+    { "revenu.annee": `${ligne.annee}-01-01` });
+  return version?.parametres.existe ? version : null;
+}
+
+/**
  * La SECONDE PART de la cotisation de retraite complémentaire du chef
  * d'exploitation agricole, en euros, pour les périodes courant depuis le
  * 1er janvier 2026 (D. 732-165, I, 2°, rédaction du décret n° 2024-688) : une
@@ -844,18 +866,13 @@ export const FICHE_DE_LA_COTISATION_RCO = "cotisation_rco_agricole_2026";
  * la sécurité sociale, de 1 % à 1,3 % jusqu'à 60 %, de 1,3 % à 1,8 % jusqu'au
  * plafond, de 1,8 % à 3 % jusqu'à deux plafonds, 3 % au-delà. Les seuils et
  * les taux sont ceux de la version de la fiche que choisit l'année de la
- * cotisation ; `plafond` est celui des mois de la ligne. Nulle hors de la
- * RCO, sans version qui l'ouvre, et pour le collaborateur et l'aide familial,
- * au forfait (D. 732-165, IV). Voir acquerir.py.
+ * cotisation ; `plafond` est celui des mois de la ligne. Nulle où la
+ * cotisation n'a pas deux parts : `rcoEnDeuxParts`. Voir acquerir.py.
  */
 export function secondePartDeRco(fichesDatees, code, ligne, assiette, plafond) {
-  if (code !== "msa_rco" || assietteDuCollaborateur(code, ligne) !== null
-      || !(assiette > 0) || !(plafond > 0)) {
-    return 0.0;
-  }
-  const version = fichesDatees.versionAuxDates(FICHE_DE_LA_COTISATION_RCO,
-    { "revenu.annee": `${ligne.annee}-01-01` });
-  if (version === null || !version.parametres.existe) {
+  const version = assiette > 0 && plafond > 0
+    ? rcoEnDeuxParts(fichesDatees, code, ligne) : null;
+  if (version === null) {
     return 0.0;
   }
   const seuils = version.parametres.seuils_en_plafonds;
@@ -1147,7 +1164,7 @@ export function pointsDInvalidite(moteur, coordination, credits) {
  */
 export class Droits {
   constructor({ carriere, points, cotisations, plafonds, gratuits, abattus = [],
-    derniereAnneeParRegime, fiabilitePoints, pointsAcquis, majorationPoints, pointsMajores,
+    finParRegime, fiabilitePoints, pointsAcquis, majorationPoints, pointsMajores,
     cumulCotisations, pointsAbattus = new Map() }) {
     this.carriere = carriere;
     /** Les points crédités, dans l'ordre : [régime, année, points, taux]. */
@@ -1164,7 +1181,7 @@ export class Droits {
      */
     this.abattus = abattus;
     /** La dernière année qui verse à chaque régime. */
-    this.derniereAnneeParRegime = derniereAnneeParRegime;
+    this.finParRegime = finParRegime;
     /** La fiabilité des points de chaque régime qui en crédite. */
     this.fiabilitePoints = fiabilitePoints;
     /** Les comptes que la liquidation lit. */
@@ -1186,8 +1203,8 @@ export class Droits {
     return {
       schema_version: SCHEMA_VERSION,
       personne: this.carriere.personne,
-      regimes: [...this.derniereAnneeParRegime].map(([regime, annee]) => ({
-        regime, derniere_annee: annee,
+      regimes: [...this.finParRegime].map(([regime, fin]) => ({
+        regime, derniere_annee: DateMois.depuisRang(fin).annee,
         fiabilite: this.fiabilitePoints.has(regime)
           ? nomFiabilite(this.fiabilitePoints.get(regime)) : null,
       })),
@@ -1234,9 +1251,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   const fiabilitePoints = new Map();
   // Les lignes dont un régime à la durée crédite les trimestres, sous son plafond.
   const trimestresPlafonnables = new Map();
-  // Dernière année cotisée dans chaque régime : elle désigne, dans une
+  const acheverLesTrimestres = compter.trimestresQueLaLigneAcheve(carriere);
+  // Le dernier mois cotisé dans chaque régime (`finDeLaLigne`) : il désigne, dans une
   // chaîne de succession, la caisse qui liquide.
-  const derniereAnneeParRegime = new Map();
+  const finParRegime = new Map();
+  const finir = (code, rang) => {
+    finParRegime.set(code, Math.max(finParRegime.get(code) ?? 0, rang));
+  };
   // Les régimes dont une année n'ouvre que la retraite forfaitaire.
   const forfaitairesSeuls = new Set();
   // Ceux que la CNAF cotise pour le parent au foyer : ce salaire ouvre une pension à lui seul.
@@ -1276,8 +1297,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
       for (const code of coordination.regimes[i].filter((c) => (
         porteLesParentsAuFoyer(moteur, c, carriere.dateLiquidation)))) {
         parentsAuFoyer.add(code);
-        derniereAnneeParRegime.set(
-          code, Math.max(derniereAnneeParRegime.get(code) ?? 0, ligne.annee));
+        finir(code, finDeLaLigne(ligne));
       }
     }
     const auxMines = coordination.regimes[i].includes("mines")
@@ -1351,9 +1371,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           continue;
         }
       }
-      derniereAnneeParRegime.set(
-        code, Math.max(derniereAnneeParRegime.get(code) ?? 0, ligne.annee),
-      );
+      finir(code, finDeLaLigne(ligne));
       // Le conjoint et l'aide familial d'avant 1994 : la retraite
       // forfaitaire seule. Voir `sansRetraiteProportionnelle`.
       if (sansRetraiteProportionnelle(moteur.fichesDatees, code, ligne)) {
@@ -1534,7 +1552,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // Le revenu de l'année que le texte désigne, et la classe du début
           // d'activité : `revenuRetenu`.
           const [revenuClasse, rang] = moteur.classes.revenuRetenu(
-            code, ligne.annee, base, carriere, ligne.affiliation);
+            code, ligne.annee, base / partDeLaLigne, carriere, ligne.affiliation);
           const parClasse = reference <= 0 ? null : moteur.classes.cotisation(
             code, ligne.annee, revenuClasse,
             moteur.macro.plafond_securite_sociale.valeur(ligne.annee) / reference,
@@ -1586,11 +1604,14 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         if (periode.bareme_points === "msa_proportionnelle") {
           // BARÈME NOMMÉ : R. 732-71 écrit l'escalier, `pointsMsa` le sert.
           // C'est l'ASSIETTE qui y entre : la cotisation est due sur six
-          // cents SMIC horaires au moins et sur un plafond au plus.
+          // cents SMIC horaires au moins et sur un plafond au plus. Celle de
+          // l'année, portée à douze mois comme plus bas le revenu cadastral ;
+          // les points suivent la part de l'année.
           const [echelleMsa, fiabiliteEchelleMsa] = moteur.conversionsPoints
             .echelle(bareme, ligne.annee, anneeLiquidation);
           crediter(code, ligne.annee,
-            pointsMsaRetenus(pointsMsa(moteur, periode, ligne.annee, assiette),
+            pointsMsaRetenus(
+              pointsMsa(moteur, periode, ligne.annee, part > 0 ? assiette / part : 0.0),
               anneeLiquidation) * part * echelleMsa,
             Boolean(periode.points_abattus_a_l_age));
           fiabilitePoints.set(code, Math.min(
@@ -1637,7 +1658,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // d'avant 2004.
           const [echelleTrim, fiabiliteEchelleTrim] = moteur.conversionsPoints
             .echelle(bareme, ligne.annee, anneeLiquidation);
-          let trimestres = carriere.trimestresRetenus(ligne);
+          let trimestres = carriere.trimestresRetenus(ligne) + acheverLesTrimestres(ligne, code);
           if (moisDObligation(periode, ligne.annee) !== null) {
             trimestres = Math.min(trimestres, trimestresCivils(Math.round(part * 12)));
           }
@@ -1702,10 +1723,12 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // Les points du collaborateur sont ceux que le texte écrit, entiers :
           // 66, 77 et 88 (D. 732-155, II).
           // Les points de la cotisation ANNUELLE au repère : une année
-          // incomplète n'en a que la part de ses mois (D. 643-1).
+          // incomplète n'en a que la part de ses mois (D. 643-1), à la RCO depuis
+          // que ses points sont ceux de la cotisation acquittée.
+          const auProrata = periode.points_au_prorata_des_cotisations
+            || rcoEnDeuxParts(moteur.fichesDatees, code, ligne) !== null ? part : 1;
           let pointsAnnee = forfaitCollaborateur === null
-            ? periode.points_maximum * assiette / repere
-              * (periode.points_au_prorata_des_cotisations ? part : 1)
+            ? periode.points_maximum * assiette / repere * auProrata
             : Math.floor(periode.points_maximum * forfaitCollaborateur
               / periode.assiette_repere_smic + 0.5) * part;
           // LA SECONDE PART DE LA RCO du chef d'exploitation, depuis 2026 : les
@@ -1716,7 +1739,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             moteur.fichesDatees, code, ligne, assietteSansMinimum, pass);
           if (secondePart > 0) {
             pointsAnnee += periode.points_maximum * secondePart
-              / (repere * periode.taux_cotisation_retraite);
+              / (repere * periode.taux_cotisation_retraite) * auProrata;
           }
           crediter(code, ligne.annee, pointsAnnee * echelleBareme,
             Boolean(periode.points_abattus_a_l_age));
@@ -1821,7 +1844,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   for (const [code, annee, points, fiabilite] of pointsDInvalidite(
     moteur, coordination, credits)) {
     crediter(code, annee, points);
-    derniereAnneeParRegime.set(code, Math.max(derniereAnneeParRegime.get(code) ?? 0, annee));
+    finir(code, new DateMois(annee, 12).rang);
     fiabilitePoints.set(code, Math.min(
       fiabilitePoints.get(code) ?? Fiabilite.CERTIFIEE, fiabilite));
   }
@@ -1919,7 +1942,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   }
   return new Droits({
     carriere, points: credits, cotisations, plafonds, gratuits: gratuitsAttribues, abattus,
-    derniereAnneeParRegime, fiabilitePoints, pointsAcquis, majorationPoints, pointsMajores,
+    finParRegime, fiabilitePoints, pointsAcquis, majorationPoints, pointsMajores,
     cumulCotisations, pointsAbattus,
   });
 }
