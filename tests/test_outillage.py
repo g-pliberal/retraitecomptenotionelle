@@ -67,7 +67,7 @@ def test_une_suite_rouge_n_est_pas_publiee_verte(tmp_path, identifiant):
     donnerait, pytest remplacé par un échec, et doit échouer ; de même la
     garde des présomptions (action 135, levier 2). Chacune, dans son travail,
     laisse son issue et sa durée au travail qui publie (``issue.txt``), même
-    en échec."""
+    en échec, et l'arbre qu'elle a joué."""
     import yaml
 
     flux = yaml.safe_load((RACINE / ".github" / "workflows" / "tests.yml")
@@ -79,6 +79,7 @@ def test_une_suite_rouge_n_est_pas_publiee_verte(tmp_path, identifiant):
              if etape.get("shell") == "bash" else ["bash", "-e", "-c"])
     script = etape["run"].replace("python -m pytest", "false")
     assert script != etape["run"], "l'étape ne lance plus `python -m pytest`"
+    (tmp_path / "arbre").write_text("a1\n", encoding="utf-8")
     issue = subprocess.run([*shell, script], capture_output=True,
                            env={**os.environ, "RUNNER_TEMP": str(tmp_path),
                                 "TRANCHE": "1", "TRANCHES": "2"})
@@ -86,6 +87,7 @@ def test_une_suite_rouge_n_est_pas_publiee_verte(tmp_path, identifiant):
     dossier = tmp_path / ("tranche" if identifiant == "suite" else "garde")
     code, secondes = (dossier / "issue.txt").read_text(encoding="utf-8").split()
     assert code == "1" and int(secondes) >= 0
+    assert (dossier / "arbre").read_text(encoding="utf-8") == "a1\n"
     reussie = subprocess.run([*shell, etape["run"].replace("python -m pytest", "true")],
                              capture_output=True,
                              env={**os.environ, "RUNNER_TEMP": str(tmp_path),
@@ -365,10 +367,14 @@ def test_les_durees_de_la_suite_se_publient_avec_le_verdict(tmp_path, bouge):
 def _course(dossier: Path, tranches: dict[int, tuple[str, str]], garde: dict[int, str]) -> Path:
     """Ce que les travaux d'une course laissent au dernier : par tranche, son
     issue et sa durée (``issue.txt``), sa sortie et ses durées, test par test ;
-    de même chaque tranche de la garde, son issue et sa sortie."""
+    de même chaque tranche de la garde, son issue et sa sortie ; et chacune,
+    l'arbre qu'elle a joué, celui de la fabrique."""
+    (dossier.parent / "fabrique").mkdir(exist_ok=True)
+    (dossier.parent / "fabrique" / "arbre").write_text("a1\n", encoding="utf-8")
     for rang, (issue, sortie) in tranches.items():
         tranche = dossier / f"tranche-{rang}"
         tranche.mkdir(parents=True)
+        (tranche / "arbre").write_text("a1\n", encoding="utf-8")
         (tranche / "issue.txt").write_text(issue + "\n", encoding="utf-8")
         (tranche / "suite.txt").write_text(sortie, encoding="utf-8")
         (tranche / "durees.xml").write_text(
@@ -378,6 +384,7 @@ def _course(dossier: Path, tranches: dict[int, tuple[str, str]], garde: dict[int
     for rang, issue in garde.items():
         tranche = dossier / f"garde-{rang}"
         tranche.mkdir(parents=True)
+        (tranche / "arbre").write_text("a1\n", encoding="utf-8")
         (tranche / "issue.txt").write_text(issue + "\n", encoding="utf-8")
         (tranche / "garde.txt").write_text(f"{rang} passed\n", encoding="utf-8")
     return dossier
@@ -420,7 +427,7 @@ def test_une_tranche_qui_ne_rend_rien_rougit_la_suite(tmp_path):
     garde qui n'a rien rendu."""
     import rassembler_course
 
-    dossier = _course(tmp_path, {1: ("0 300", "1 passed\n")}, {2: "0 90"})
+    dossier = _course(tmp_path / "course", {1: ("0 300", "1 passed\n")}, {2: "0 90"})
     rendu = rassembler_course.rassembler(dossier, tranches=2, tranches_de_la_garde=2,
                                          fabrication="success", duree_fabrique="470", memoire="")
     assert rendu == {"suite": "failure", "garde": "failure",
@@ -429,6 +436,33 @@ def test_une_tranche_qui_ne_rend_rien_rougit_la_suite(tmp_path):
     assert "tranche 2 de la suite" in (dossier / "suite.txt").read_text(encoding="utf-8")
     assert "tranche 1 de la garde" in (dossier / "garde.txt").read_text(encoding="utf-8")
     assert not (dossier / "durees.tsv").exists()
+
+
+def test_une_tranche_qui_n_a_pas_joue_l_arbre_publie_rougit_la_suite(tmp_path):
+    """Chaque tranche partie de front refait les petits chiffres de son côté :
+    l'arbre qu'elle a joué doit être, à l'octet, celui que la fabrique rend et
+    qui se publie. Un script qui ne rendrait pas partout la même chose, un
+    artefact de la fabrique perdu en route, et personne ne l'a vérifié."""
+    import rassembler_course
+
+    def rassembler() -> dict[str, str]:
+        return rassembler_course.rassembler(
+            dossier, tranches=2, tranches_de_la_garde=2, fabrication="success",
+            duree_fabrique="80", memoire="")
+
+    dossier = _course(tmp_path / "course", {1: ("0 30", "a\n"), 2: ("0 20", "b\n")},
+                      {1: "0 9", 2: "0 8"})
+    assert (rassembler()["suite"], rassembler()["garde"]) == ("success", "success")
+    (dossier / "tranche-2" / "arbre").write_text("a2\n", encoding="utf-8")
+    (dossier / "garde-1" / "arbre").unlink()
+    rendu = rassembler()
+    assert (rendu["suite"], rendu["garde"]) == ("failure", "failure")
+    assert "tranche_2=20" in rendu["durees"]
+    assert (dossier / "suite.txt").read_text(encoding="utf-8") == (
+        "a\nERROR la tranche 2 de la suite n'a pas joué l'arbre que la fabrique rend\nb\n")
+    assert "ERROR la tranche 1 de la garde" in (dossier / "garde.txt").read_text(encoding="utf-8")
+    (tmp_path / "fabrique" / "arbre").unlink()
+    assert rassembler()["suite"] == "failure"
 
 
 def test_une_course_partie_avec_sa_memoire_garde_les_durees_sans_elle(tmp_path):
@@ -811,6 +845,30 @@ def test_la_suite_va_de_front_avec_la_fabrique_et_ne_compte_que_si_rien_n_est_re
                     "${{ env.PREFIXE }}garde-*"]
 
 
+def test_les_petits_chiffres_se_refont_avant_de_jouer_la_suite():
+    """En décembre 2026, quatre secondes vagues de tests sur dix ne suivaient que
+    des poids de fichiers, des décomptes et le tableau de bord, que la fabrique
+    corrigeait : la suite rejouait tout, six minutes. La fabrique et chaque
+    tranche partie de front les refont maintenant d'abord, en quelques secondes ;
+    seul ce que la fabrique refait de plus fait rejouer. Avant l'empreinte du
+    modèle, que l'inventaire refait peut changer ; pour la suite, pendant que les
+    textes officiels se récupèrent. Un échec ne retient rien : la fabrique, qui
+    les refait à son tour, dira pourquoi."""
+    commande = "python scripts/regenerer.py --legers || echo \"::warning::"
+    travaux = _flux_des_tests()["jobs"]
+    for nom in ("fabrique", "suite", "garde"):
+        etapes = travaux[nom]["steps"]
+        (rang,) = [i for i, e in enumerate(etapes) if commande in e.get("run", "")]
+        installer = next(i for i, e in enumerate(etapes) if "pip install" in e.get("run", ""))
+        assert installer < rang < next(
+            i for i, e in enumerate(etapes) if e.get("id") == "empreinte"), nom
+        if nom == "suite":
+            assert "--recuperer" in etapes[rang]["run"]
+            assert 'if [ -n "$PREFIXE" ]; then\n  ' + commande in etapes[rang]["run"]
+        elif nom == "garde":
+            assert etapes[rang]["if"] == "env.PREFIXE != ''"
+
+
 def test_la_suite_reprend_les_calculs_des_tranches_parties_de_front():
     """Le 28 décembre 2026, un envoi qui changeait le calcul faisait deux fois
     les mêmes : la suite partie de front, puis celle qui rejoue sur les fichiers
@@ -956,7 +1014,7 @@ def test_chaque_tranche_recupere_les_textes_et_les_fichiers_de_la_drees():
                      "scripts/fetch/dila_index.py jorf --recuperer",
                      "scripts/fetch/source_locale.py --recuperer"):
         assert commande in recuperer["run"], commande
-    assert recuperer["run"].count("|| echo \"::warning::") == 4
+    assert recuperer["run"].count("|| echo \"::warning::") == 4 + 1  # les petits chiffres
     assert not any("data/brut" in str(e.get("with", {}).get("path", ""))
                    for e in etapes if e.get("uses", "").startswith("actions/cache"))
 
@@ -968,7 +1026,9 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
     travail les reprend sur le même commit, et retrouve le même arbre ; une
     tranche rend les calculs qu'elle a faits de plus, et eux seuls ; le
     travail qui publie les réunit tous, pour la mémoire de la course suivante.
-    Une fabrique qui n'a rien refait passe quand même la main."""
+    Une fabrique qui n'a rien refait que les petits chiffres passe quand même la
+    main, et ne fait rien rejouer : partie de front, la suite les a refaits
+    aussi, et a joué l'arbre même qui se publie."""
     travaux = _flux_des_tests()["jobs"]
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
@@ -991,8 +1051,11 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
     origine = tmp_path / "origine"
     origine.mkdir()
     git("init", "-q", "-b", "main", cwd=origine)
-    for nom, contenu in {"change": b"avant\n", "part": b"x\n", "reste": b"y\n",
-                         "binaire": bytes(range(256)), ".gitignore": b".cache/\n"}.items():
+    (origine / "scripts").mkdir()
+    for nom, contenu in {
+            "change": b"avant\n", "part": b"x\n", "reste": b"y\n", "poids": b"12 Ko\n",
+            "binaire": bytes(range(256)), ".gitignore": b".cache/\n",
+            "scripts/regenerer.py": b"open('poids', 'w').write('13 Ko\\n')\n"}.items():
         (origine / nom).write_bytes(contenu)
     git("add", "-A", cwd=origine)
     git("commit", "-q", "-m", "a", cwd=origine)
@@ -1003,12 +1066,20 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
 
     # La fabrique : rien de refait d'abord, puis trois fichiers et un calcul.
     fabrique = cloner("fabrique")
+    jouer("fabrique", "petits_chiffres", fabrique, tmp_path / "t0")
     jouer("fabrique", "passer", fabrique, tmp_path / "t0")
     assert (tmp_path / "t0" / "sortie").read_text() == "refait=non\n"
-    vide = cloner("vide")
-    (tmp_path / "t0" / "tranche").mkdir()
-    jouer("suite", "reprendre", vide, tmp_path / "t0")
-    assert arbre(vide) == arbre(origine)
+    rendu = (tmp_path / "t0" / "fabrique" / "arbre").read_text()
+    assert rendu == git("write-tree", cwd=fabrique)
+    # Partie de front, une tranche les refait de même, sans rien de la fabrique :
+    # c'est le même arbre. Le travail qui publie le reprend de la fabrique.
+    de_front, vide = cloner("de-front"), cloner("vide")
+    jouer("garde", "petits_chiffres", de_front, tmp_path / "t-front")
+    jouer("suite", "reprendre", de_front, tmp_path / "t-front")
+    jouer("publier", "reprendre", vide, tmp_path / "t0")
+    assert arbre(vide) == arbre(de_front) != arbre(origine)
+    for temp in ("t-front", "t0"):
+        assert (tmp_path / temp / "arbre").read_text() == rendu
     (fabrique / "change").write_bytes(b"apr\xc3\xa8s\n")
     (fabrique / "binaire").write_bytes(bytes(reversed(range(256))))
     (fabrique / "part").unlink()
@@ -1017,11 +1088,11 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
     (fabrique / ".cache" / "calculs" / "e1").mkdir(parents=True)
     (fabrique / ".cache" / "calculs" / "e1" / "fabrique").write_bytes(b"f")
     (fabrique / ".cache" / "fabrique.json").write_bytes(b'{"t\xc3\xa9moins": "e1"}\n')
-    jouer("fabrique", "passer", fabrique, tmp_path / "t1")
-    assert (tmp_path / "t1" / "sortie").read_text() == "refait=oui\n"
-    artefact = tmp_path / "t1" / "fabrique"
+    jouer("fabrique", "passer", fabrique, tmp_path / "t0")
+    assert (tmp_path / "t0" / "sortie").read_text() == "refait=non\nrefait=oui\n"
+    artefact = tmp_path / "t0" / "fabrique"
     assert sorted(c.name for c in artefact.iterdir()) == [
-        "calculs.tar", "fabrique.json", "fabrique.patch"]
+        "arbre", "calculs.tar", "fabrique.json", "fabrique.patch"]
 
     # Chaque travail la reprend, par la même étape.
     reprises = {nom: next(e for e in travaux[nom]["steps"] if e.get("id") == "reprendre")["run"]
@@ -1056,6 +1127,7 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
             fabrique / ".cache" / "fabrique.json").read_bytes()
         assert git("status", "--porcelain", cwd=tranche).split() == git(
             "status", "--porcelain", cwd=fabrique).split()
+        assert (temp / "arbre").read_text() == (artefact / "arbre").read_text()
         # La tranche fait un calcul de plus, et le rend seul.
         calcul = tranche / ".cache" / "calculs" / "e1" / f"tranche-{rang}"
         calcul.write_bytes(b"t")
@@ -1480,6 +1552,24 @@ def test_l_ordre_suit_ce_que_chaque_etape_lit():
                         regenerer.CONSERVATION),)
     assert regenerer.etapes(regenerer.TEMPS_PROSE) == [
         regenerer.TABLEAU_DE_BORD, regenerer.PROSE, regenerer.CONSERVATION]
+
+
+def test_les_petits_chiffres_viennent_des_seules_etapes_qui_ne_calculent_rien(
+        monkeypatch, capsys):
+    """``--legers`` relance ce qui se refait en quelques secondes, dans l'ordre de
+    la régénération, sans rien calculer d'avance. Les chiffres ancrés qui se
+    lisent y ont leur étape à elle : la mémoire des fabrications ne doit pas
+    croire le contrôle entier de la prose passé."""
+    legers = regenerer.etapes(regenerer.TEMPS_LEGERS)
+    calculent = {regenerer.PAQUET, regenerer.ACCUEIL, regenerer.TEMOINS, regenerer.CHIFFRAGE}
+    entieres = [e for e in regenerer.etapes() if e not in calculent | {regenerer.CONSERVATION}]
+    assert [e.script for e in legers] == [e.script for e in entieres]
+    assert legers[-1].ecrire == ("--legers",) and entieres[-1] is regenerer.PROSE
+    assert legers[-1].nom not in regenerer.fabrique.ETAPES
+    lancees = _simuler(monkeypatch, set())
+    monkeypatch.setattr(regenerer, "calculs_d_avance", lambda: pytest.fail("un calcul"))
+    assert regenerer.main(["--legers"]) == 0
+    assert sorted(nom for nom, _ in lancees) == sorted(e.nom for e in legers)
 
 
 def _simuler(monkeypatch, echecs: set[str]) -> list[tuple[str, bool]]:
@@ -2552,6 +2642,32 @@ def test_le_controle_de_la_prose_ouvre_une_campagne_de_ses_mesures(monkeypatch, 
     assert reecrits == ["doc.md"]
     assert "-->12<!--/--> %" in (tmp_path / "doc.md").read_text(encoding="utf-8")
     assert [a.genre for a in anomalies] == ["derive"]
+
+
+def test_les_petits_chiffres_se_corrigent_sans_rien_calculer(monkeypatch, tmp_path):
+    """``--legers`` corrige ce qui se lit — un décompte, un poids, les nombres que
+    le portage confronte, comptés dans son témoin — et laisse à la fabrique ce
+    que le modèle mesure et ce qu'une zone refuse. En décembre 2026, quatre
+    secondes vagues de tests sur dix ne suivaient que de tels chiffres."""
+    monkeypatch.setattr(verifier_prose, "RACINE", tmp_path)
+    monkeypatch.setattr(verifier_prose, "_mesures", lambda: pytest.fail("le modèle"))
+    monkeypatch.setattr(verifier_prose.subprocess, "run", lambda *_, **__: pytest.fail("node"))
+    temoins = tmp_path / "tests" / "temoins"
+    temoins.mkdir(parents=True)
+    (temoins / "simulations.json").write_text(
+        '{"a": {"resultat": {"x": [1, 2.5, null, true, "3"], "y": -4}}, "b": {"erreur": "non"}}',
+        encoding="utf-8")
+    avant = ("# Doc\n\n<!--chiffre:lignes(doc.md)-->99<!--/--> lignes et "
+             "<!--chiffre:portage(valeurs)-->7<!--/--> nombres, dont "
+             "<!--chiffre:portage(identiques)-->98<!--/--> % au bit près,\n"
+             "<!--chiffre:mesure(reste)-->11<!--/--> % et 12 €.\n")
+    (tmp_path / "doc.md").write_text(avant, encoding="utf-8")
+    monkeypatch.setattr(verifier_prose, "charger_zonage", lambda: verifier_prose.Zonage(
+        {"fichiers": {"doc.md": {"defaut": "etat"}, "absent.md": {"defaut": "etat"}}}))
+    monkeypatch.setattr(sys, "argv", ["verifier_prose.py", "--legers"])
+    assert verifier_prose.main() == 0
+    assert (tmp_path / "doc.md").read_text(encoding="utf-8") == avant.replace(
+        "-->99<", "-->4<").replace("-->7<", "-->3<")
 
 
 # -- la mesure Lighthouse (action 174) ------------------------------------------

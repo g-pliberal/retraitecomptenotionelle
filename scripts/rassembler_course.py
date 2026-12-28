@@ -55,16 +55,30 @@ def _issue(dossier: Path) -> tuple[bool, str] | None:
     return code == "0", secondes
 
 
+def _arbre(dossier: Path) -> str | None:
+    """L'arbre de git qu'une tranche a joué, ou que la fabrique rend."""
+    try:
+        return (dossier / "arbre").read_text(encoding="utf-8")
+    except OSError:
+        return None
+
+
 def _reunir(dossier: Path, prefixe: str, nom: str, tranches: int) -> tuple[bool, dict[int, str]]:
     """Les tranches de la suite (``tranche``), ou de la garde : vertes, toutes,
-    et ce que chacune a duré ; leurs sorties, bout à bout, dans ``<nom>.txt``."""
+    et ce que chacune a duré ; leurs sorties, bout à bout, dans ``<nom>.txt``.
+    Une tranche verte sur un autre arbre que celui de la fabrique ne l'est pas."""
     sortie, issues = [], {}
+    publie = _arbre(dossier.parent / "fabrique")
     for rang in range(1, tranches + 1):
         tranche = dossier / f"{prefixe}-{rang}"
         issue = _issue(tranche)
         if issue is None:
             sortie.append(f"ERROR la tranche {rang} de la {nom} n'a rien rendu\n")
             continue
+        if publie is None or _arbre(tranche) != publie:
+            sortie.append(f"ERROR la tranche {rang} de la {nom} n'a pas joué l'arbre "
+                          "que la fabrique rend\n")
+            issue = (False, issue[1])
         issues[rang] = issue
         if (tranche / f"{nom}.txt").is_file():
             sortie.append((tranche / f"{nom}.txt").read_text(encoding="utf-8"))

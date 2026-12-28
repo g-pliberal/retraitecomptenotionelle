@@ -5,7 +5,9 @@
 # Le dépôt pousse directement sur main, sans pull request (CLAUDE.md). Les
 # sessions ne régénèrent plus les fichiers fabriqués avant d'envoyer, ni ne
 # lancent la suite complète : c'est ici que tout se refait, sur l'arbre envoyé,
-# dans cet ordre, 1 et 2 allant de front tant que 1 ne refait aucun fichier :
+# dans cet ordre, 1 et 2 allant de front tant que 1 ne refait que les petits
+# chiffres, ce qui se refait en quelques secondes (`regenerer.py --legers`), et
+# que 2 refait aussi avant de jouer :
 #
 # 1. `scripts/regenerer.py` refait le paquet, les mesures que l'accueil cite,
 #    les témoins, le chiffrage, les tableaux, le tableau de bord et les
@@ -132,6 +134,17 @@ jobs:
       - name: Installer le paquet et ses outils de test
         run: pip install -e '.[dev]'
 
+      # D'abord ce qui se refait en quelques secondes, sans rien calculer : les
+      # poids, les décomptes, le tableau de bord, les pages toutes faites.
+      # Chaque tranche partie de front le refait aussi avant de jouer : quand
+      # rien d'autre n'était périmé, elle a joué l'arbre qui se publie.
+      - name: Les petits chiffres
+        id: petits_chiffres
+        run: |
+          python scripts/regenerer.py --legers || echo "::warning::les petits chiffres ne se refont pas : la fabrique dira pourquoi"
+          git add -u
+          git write-tree > "$RUNNER_TEMP/arbre"
+
       # La mémoire des calculs, d'une course à l'autre (action 135). Sa clé est
       # l'empreinte sous laquelle `memoire.py` garde lui-même chaque calcul —
       # le modèle, ses données et le portage, octet par octet, Python et node —
@@ -172,6 +185,7 @@ jobs:
       # des calculs, celle reprise et ceux que la fabrique vient de faire, et
       # celle de la fabrique, de cette course seule (`.cache/fabrique.json`) :
       # la suite ne refabrique pas ce qu'elle vient d'écrire.
+      # `refait` : la fabrique a-t-elle refait plus que les petits chiffres ?
       - name: Passer la main
         id: passer
         if: steps.fabriquer.outcome == 'success'
@@ -179,8 +193,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/fabrique" .cache/calculs
           git add -A
           git diff --cached --binary HEAD > "$RUNNER_TEMP/fabrique/fabrique.patch"
-          refait=non
-          if [ -s "$RUNNER_TEMP/fabrique/fabrique.patch" ]; then refait=oui; fi
+          git write-tree > "$RUNNER_TEMP/fabrique/arbre"
+          refait=oui
+          if cmp -s "$RUNNER_TEMP/arbre" "$RUNNER_TEMP/fabrique/arbre"; then refait=non; fi
           tar -cf "$RUNNER_TEMP/fabrique/calculs.tar" .cache/calculs
           if [ -f .cache/fabrique.json ]; then
             cp .cache/fabrique.json "$RUNNER_TEMP/fabrique/fabrique.json"
@@ -207,9 +222,9 @@ jobs:
           retention-days: 1
 
   # La suite et la garde jouent deux fois au plus (action 135). DE FRONT, dès le
-  # départ, sur l'arbre envoyé tel quel, pendant que la fabrique travaille : si
-  # elle ne refait aucun fichier, cet arbre est celui qui se publie, et leur
-  # verdict vaut. Si elle en refait un, ils ne comptent pas, et APRÈS elle la
+  # départ, sur l'arbre envoyé, les petits chiffres refaits, pendant que la
+  # fabrique travaille : si elle ne refait rien de plus, cet arbre est celui qui
+  # se publie, et leur verdict vaut. Sinon, il ne compte pas, et APRÈS elle la
   # suite et la garde rejouent sur ses fichiers. De front, les tests qui
   # refabriquent un fichier pour le comparer se sautent (`FABRIQUE_DE_FRONT`) :
   # la fabrique fait cette comparaison même. Chaque nuit, et à la main, rien ne
@@ -223,7 +238,7 @@ jobs:
     if: github.event_name == 'push' && needs.depart.outputs.relevee != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # Son rouge ne compte que si la fabrique ne refait rien : `publier` le dit.
+    # Son rouge ne compte que si la fabrique ne fait rien rejouer : `publier` le dit.
     continue-on-error: true
     env:
       PREFIXE: front-
@@ -249,6 +264,31 @@ jobs:
 
       - name: Installer le paquet et ses outils de test
         run: pip install -e '.[dev]'
+
+      # Soixante-dix tests relisent nos valeurs dans les textes officiels, par
+      # l'index LEGI et JORF de la DILA, ou dans les fichiers de la DREES, que
+      # `pdftotext` lit : faute d'eux, ils se sautaient ici (tri des tests du
+      # 21 novembre 2026, accord du propriétaire). Ce qui manque ne fait pas
+      # tomber la tranche : ses tests se sautent comme avant, et un
+      # avertissement le dit. Pas de cache : près de quatre gigaoctets en
+      # chasseraient la mémoire des calculs. `tests/test_outillage.py` le tient.
+      # Pendant ce temps, de front, les petits chiffres, comme la fabrique.
+      - name: Les textes officiels, les fichiers de la DREES et les petits chiffres
+        run: |
+          # Tout à la fois : les quatre premiers n'attendent que le réseau.
+          { sudo apt-get update -q \
+              && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends poppler-utils; } \
+            || echo "::warning::pdftotext n'est pas installé : les tests des PDF se sautent" &
+          python scripts/fetch/dila_index.py legi --recuperer \
+            || echo "::warning::l'index LEGI n'est pas récupéré : ses tests se sautent" &
+          python scripts/fetch/dila_index.py jorf --recuperer \
+            || echo "::warning::l'index JORF n'est pas récupéré : ses tests se sautent" &
+          python scripts/fetch/source_locale.py --recuperer \
+            || echo "::warning::des fichiers de data/brut manquent : leurs tests se sautent" &
+          if [ -n "$PREFIXE" ]; then
+            python scripts/regenerer.py --legers || echo "::warning::les petits chiffres ne se refont pas : la fabrique dira pourquoi" &
+          fi
+          wait
 
       # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
       # la dernière course sur le même modèle.
@@ -279,8 +319,9 @@ jobs:
           path: ${{ runner.temp }}/front
 
       # Les fichiers que la fabrique a refaits, la mémoire de ses calculs et
-      # la sienne, et les calculs partis de front ;
-      # le témoin `reprise` date ce qui se calcule après.
+      # la sienne, et les calculs partis de front ; le témoin `reprise` date ce
+      # qui se calcule après, et `arbre` dit ce que la tranche joue : à l'octet,
+      # ce que la fabrique rend, ou la course est rouge (`rassembler_course.py`).
       - &reprendre
         name: Reprendre la fabrique
         id: reprendre
@@ -298,27 +339,8 @@ jobs:
             cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
           fi
           touch "$RUNNER_TEMP/reprise"
-
-      # Soixante-dix tests relisent nos valeurs dans les textes officiels, par
-      # l'index LEGI et JORF de la DILA, ou dans les fichiers de la DREES, que
-      # `pdftotext` lit : faute d'eux, ils se sautaient ici (tri des tests du
-      # 21 novembre 2026, accord du propriétaire). Ce qui manque ne fait pas
-      # tomber la tranche : ses tests se sautent comme avant, et un
-      # avertissement le dit. Pas de cache : près de quatre gigaoctets en
-      # chasseraient la mémoire des calculs. `tests/test_outillage.py` le tient.
-      - name: Les textes officiels et les fichiers de la DREES
-        run: |
-          # Les quatre à la fois : ils n'attendent que le réseau.
-          { sudo apt-get update -q \
-              && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends poppler-utils; } \
-            || echo "::warning::pdftotext n'est pas installé : les tests des PDF se sautent" &
-          python scripts/fetch/dila_index.py legi --recuperer \
-            || echo "::warning::l'index LEGI n'est pas récupéré : ses tests se sautent" &
-          python scripts/fetch/dila_index.py jorf --recuperer \
-            || echo "::warning::l'index JORF n'est pas récupéré : ses tests se sautent" &
-          python scripts/fetch/source_locale.py --recuperer \
-            || echo "::warning::des fichiers de data/brut manquent : leurs tests se sautent" &
-          wait
+          git add -u
+          git write-tree > "$RUNNER_TEMP/arbre"
 
       # `shell: bash` lance l'étape sous `bash -eo pipefail` : sans lui, GitHub
       # prend `bash -e`, l'issue du tube est celle de `tee`, toujours réussie,
@@ -335,6 +357,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/tranche"
           trap 'echo "$? $SECONDS" > "$RUNNER_TEMP/tranche/issue.txt"' EXIT
+          cp "$RUNNER_TEMP/arbre" "$RUNNER_TEMP/tranche/arbre"
           python -m pytest --tranche "$TRANCHE/$TRANCHES" -rfE --durations=25 --junitxml="$RUNNER_TEMP/tranche/durees.xml" 2>&1 | tee "$RUNNER_TEMP/tranche/suite.txt"
 
       # Les calculs faits ici en plus de ceux de la fabrique : le travail qui
@@ -385,7 +408,7 @@ jobs:
     if: github.event_name == 'push' && needs.depart.outputs.relevee != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Son rouge ne compte que si la fabrique ne refait rien : `publier` le dit.
+    # Son rouge ne compte que si la fabrique ne fait rien rejouer : `publier` le dit.
     continue-on-error: true
     env:
       PREFIXE: front-
@@ -411,6 +434,12 @@ jobs:
 
       - name: Installer le paquet et ses outils de test
         run: pip install -e '.[dev]'
+
+      - name: Les petits chiffres
+        id: petits_chiffres
+        if: env.PREFIXE != ''
+        run: |
+          python scripts/regenerer.py --legers || echo "::warning::les petits chiffres ne se refont pas : la fabrique dira pourquoi"
 
       # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
       # la dernière course sur le même modèle.
@@ -441,6 +470,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/garde"
           trap 'echo "$? $SECONDS" > "$RUNNER_TEMP/garde/issue.txt"' EXIT
+          cp "$RUNNER_TEMP/arbre" "$RUNNER_TEMP/garde/arbre"
           PRESOMPTIONS_DECALEES=1 python -m pytest -m rapide --tranche "$TRANCHE/$TRANCHES_DE_LA_GARDE" -rfE --durations=25 2>&1 | tee "$RUNNER_TEMP/garde/garde.txt"
 
       # Les calculs faits ici en plus de ceux de la fabrique : le travail qui
@@ -483,7 +513,8 @@ jobs:
     if: ${{ !cancelled() && needs.depart.outputs.relevee != 'oui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Ceux qui comptent : partis de front, si la fabrique dit n'avoir rien refait.
+    # Ceux qui comptent : partis de front, si la fabrique n'a refait que les
+    # petits chiffres.
     env:
       PREFIXE: ${{ github.event_name == 'push' && needs.fabrique.outputs.refait == 'non' && 'front-' || '' }}
     outputs:

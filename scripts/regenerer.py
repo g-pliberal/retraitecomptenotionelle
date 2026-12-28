@@ -4,6 +4,7 @@
     python scripts/regenerer.py              # réécrit tout, et dit ce que chaque étape a pris
     python scripts/regenerer.py --verifier   # n'écrit rien : dit tout ce qui est périmé
     python scripts/regenerer.py --prose      # le tableau de bord et les chiffres ancrés seuls
+    python scripts/regenerer.py --legers     # ce qui se refait en quelques secondes, sans calcul
     python scripts/regenerer.py --etapes     # les étapes, sans rien lancer
 
 POURQUOI
@@ -45,6 +46,12 @@ qu'ils lisent et écrivent (``retraite_notionnelle/fabrique.py``) : une
 retouche du site ne refait ni le paquet ni le chiffrage, et ``--verifier``,
 juste après une régénération, ne refait rien. ``FABRIQUE_SANS_MEMOIRE=1``
 relance tout.
+
+LES PETITS CHIFFRES D'ABORD. Un poids de fichier, un décompte, le tableau de
+bord et les pages toutes faites se refont en quelques secondes, sans le modèle
+(``--legers``). GitHub les refait avant de jouer la suite : s'ils étaient seuls
+périmés — quatre fois sur dix quand la fabrique refaisait un fichier, en
+décembre 2026 —, la suite a joué l'arbre qui se publie, et n'a pas à rejouer.
 
 Le contrôle de conservation (``conservation.py``) vient à la fin, et ne fait
 que contrôler : refiger sa référence est un geste délibéré, qui se dit dans le
@@ -128,6 +135,16 @@ TEMPS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
     ((INVENTAIRE, REGIMES),),
     ((PAQUET, ACCUEIL, TEMOINS), (CHIFFRAGE,), (TABLEAUX,), (CLIQUETS,)),
     ((PAGES, TABLEAU_DE_BORD, PROSE, CONSERVATION),),
+)
+#: Les chiffres ancrés qui se lisent, un poids, un décompte. Sous un nom à eux :
+#: le contrôle entier de la prose reste à passer.
+PETITS_CHIFFRES = Etape("petits chiffres", "verifier_prose.py", ("--legers",), (),
+                        "les chiffres ancrés qui se lisent sans rien calculer")
+#: Ce que ``--legers`` relance : ce qui se refait en quelques secondes.
+TEMPS_LEGERS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
+    ((INVENTAIRE, REGIMES),),
+    ((TABLEAUX,), (CLIQUETS,), (PAGES,)),
+    ((TABLEAU_DE_BORD, PETITS_CHIFFRES),),
 )
 #: Ce que ``--prose`` relance : ce qui ne lit que les documents et les registres.
 TEMPS_PROSE: tuple[tuple[tuple[Etape, ...], ...], ...] = (
@@ -262,19 +279,23 @@ def main(argv: list[str] | None = None) -> int:
     analyseur.add_argument("--prose", action="store_true",
                            help="le tableau de bord et les chiffres ancrés seuls, "
                                 "quand seuls les documents ou les registres ont changé")
+    analyseur.add_argument("--legers", action="store_true",
+                           help="ce qui se refait en quelques secondes, sans rien calculer : "
+                                "GitHub le passe avant de jouer la suite")
     analyseur.add_argument("--sequentiel", action="store_true",
                            help="enchaîne les branches au lieu de les lancer ensemble")
     analyseur.add_argument("--etapes", action="store_true",
                            help="les étapes et ce qu'elles écrivent, sans rien lancer")
     arguments = analyseur.parse_args(argv)
-    temps = TEMPS_PROSE if arguments.prose else TEMPS
+    temps = (TEMPS_LEGERS if arguments.legers else TEMPS_PROSE if arguments.prose
+             else TEMPS)
     if arguments.etapes:
         for rang, branches in enumerate(temps, 1):
             for suite in branches:
                 print(f"{rang}. " + " → ".join(
                     f"{e.nom} ({e.script} : {e.ecrit})" for e in suite))
         return 0
-    if arguments.prose or arguments.sequentiel:
+    if arguments.prose or arguments.legers or arguments.sequentiel:
         return regenerer(temps, verifier=arguments.verifier, sequentiel=arguments.sequentiel)
     with calculs_d_avance():
         return regenerer(temps, verifier=arguments.verifier)

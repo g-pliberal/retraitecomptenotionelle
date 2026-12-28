@@ -1006,8 +1006,11 @@ def _ecrire_en_lettres(valeur: float, ecrit: str, mots: re.Match) -> str:
     return ecrit[:mots.start()] + lettres + reste
 
 
-def verifier_ancres(fichier: str, texte: str) -> tuple[str, list[Anomalie]]:
-    """Recalcule chaque chiffre ancré ; rend le texte corrigé et les écarts."""
+def verifier_ancres(fichier: str, texte: str, sondes: dict | None = None
+                    ) -> tuple[str, list[Anomalie]]:
+    """Recalcule chaque chiffre ancré, par ``sondes`` ou par toutes ; rend le
+    texte corrigé et les écarts."""
+    sondes = sondes or SONDES
     anomalies: list[Anomalie] = []
     citations = _blocs_de_code(texte)
 
@@ -1016,13 +1019,13 @@ def verifier_ancres(fichier: str, texte: str) -> tuple[str, list[Anomalie]]:
         ligne = texte[: trouve.start()].count("\n") + 1
         if ligne in citations:
             return trouve.group(0)
-        if nom not in SONDES:
+        if nom not in sondes:
             anomalies.append(Anomalie(fichier, ligne, "sonde",
                                       f"sonde inconnue « {nom} » ; "
                                       f"vocabulaire : {', '.join(sorted(SONDES))}"))
             return trouve.group(0)
         try:
-            attendu = SONDES[nom](argument)
+            attendu = sondes[nom](argument)
         except Exception as souci:                      # noqa: BLE001
             anomalies.append(Anomalie(fichier, ligne, "sonde",
                                       f"{nom}({argument}) ne répond pas : {souci}"))
@@ -1084,6 +1087,47 @@ def verifier_ancres(fichier: str, texte: str) -> tuple[str, list[Anomalie]]:
 #: Les sondes qui recalculent par le modèle, node ou pytest : ``ancres_muettes``
 #: ne les interroge pas, la fabrique le fait.
 SONDES_DU_MODELE = frozenset({"mesure", "portage", "tests", "difference"})
+
+
+def _valeurs_du_temoin(quoi: str) -> float | None:
+    """``portage(valeurs)`` sans rien simuler : les nombres que ``comparer.mjs``
+    confronte sont ceux du témoin qu'il relit. Le reste attend ``node``."""
+    if quoi != "valeurs":
+        return None
+
+    def nombres(valeur) -> int:
+        if isinstance(valeur, dict):
+            valeur = list(valeur.values())
+        if isinstance(valeur, list):
+            return somme_ordonnee(nombres(v) for v in valeur)
+        return int(isinstance(valeur, (int, float)) and not isinstance(valeur, bool))
+
+    temoins = json.loads((RACINE / "tests" / "temoins" / "simulations.json")
+                         .read_text(encoding="utf-8"))
+    return float(nombres([t["resultat"] for t in temoins.values() if "erreur" not in t]))
+
+
+#: Les mêmes sondes, dont se taisent, comme une illustration, celles qui
+#: calculent ou ne corrigent rien : ce que ``--legers`` recalcule.
+SONDES_LEGERES = {nom: (lambda _: None) if nom in SONDES_DU_MODELE | {"tenu"} else sonde
+                  for nom, sonde in SONDES.items()} | {"portage": _valeurs_du_temoin}
+
+
+def corriger_les_legers(zonage: Zonage) -> list[str]:
+    """Corrige les chiffres ancrés qui se lisent — un poids, un décompte, une
+    cellule —, et rend les documents réécrits. Elle ne refuse rien : le contrôle
+    entier, que la fabrique passe après elle, a le dernier mot."""
+    reecrits = []
+    for fichier in documents(zonage):
+        chemin = RACINE / fichier
+        if not chemin.exists():
+            continue
+        texte = chemin.read_text(encoding="utf-8")
+        corrige, _ = verifier_ancres(fichier, texte, SONDES_LEGERES)
+        if corrige != texte:
+            chemin.write_text(corrige, encoding="utf-8", newline="\n")
+            reecrits.append(fichier)
+    return reecrits
 
 
 def ancres_muettes(fichier: str, texte: str) -> list[Anomalie]:
@@ -1295,6 +1339,9 @@ def main() -> int:
     analyseur = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     analyseur.add_argument("--corriger", action="store_true",
                            help="réécrire les chiffres ancrés qui ont dérivé")
+    analyseur.add_argument("--legers", action="store_true",
+                           help="ne réécrire que les chiffres ancrés qui se lisent, "
+                                "sans rien calculer, ni rien contrôler d'autre")
     analyseur.add_argument("--inventaire", action="store_true",
                            help="lister les sections qui ne sont pas déclarées")
     analyseur.add_argument("--sondes", action="store_true",
@@ -1308,6 +1355,11 @@ def main() -> int:
         return 0
 
     zonage = charger_zonage()
+
+    if arguments.legers:
+        for fichier in corriger_les_legers(zonage):
+            print(f"{fichier} réécrit")
+        return 0
 
     if arguments.inventaire:
         reste = inventorier(zonage)
