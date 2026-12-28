@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: e99df9f5a656fc27d17cf6898f5c0cbb3a3364d4
-date: 2026-12-28T07:34:14Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52246601259
+sources: a643aa552b47d0c6f8979a1ce7006036fe0129af
+date: 2026-12-28T07:53:23Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52247192140
 presomptions: vert
 durees:
-  fabrique: 764
-  suite: 879
-  tranche_1: 428
-  tranche_2: 453
-  tranche_3: 237
-  tranche_4: 472
-  tranche_5: 879
-  tranche_6: 465
-  tranche_7: 354
-  tranche_8: 514
-  garde: 407
+  fabrique: 1116
+  suite: 602
+  tranche_1: 602
+  tranche_2: 280
+  tranche_3: 302
+  tranche_4: 316
+  tranche_5: 494
+  tranche_6: 314
+  tranche_7: 498
+  tranche_8: 462
+  garde: 417
 bouge:
   temoins: 7 sur 1064
   plus_grand_ecart: "statut_personnel_navigant_1945, scénario 1 : 28 227 € → 37 144 € par an (+31,59 %)"
