@@ -121,6 +121,18 @@ attendus:
   source: >-
     Règlement de la section approuvé par l'arrêté du 10 juillet 2026, II, articles 3 et 4
     (JORFARTI000054435915) ; même présomption.
+- propriete: renvoi.asv_sages_femmes.valeur_par_tranche
+  nature: legal
+  titre: >-
+    L'ASV des sages-femmes : la valeur du point que le décret de 2011 fixe depuis le 1er
+    janvier 2012 est aussi celle des pensions déjà liquidées ; la ligne du régime, qui se
+    lit à la date de liquidation, la porte donc avant 2012
+  cas: {date_effet: [null, 2011-12-31]}
+  source: >-
+    Décret n° 2011-2002 du 28 décembre 2011, article 2, II, 1° : « Pour les points liquidés
+    entre le 1er janvier 2006 et le 31 décembre 2011, au même montant que celle fixée en
+    application du I » (LEGIARTI000025075122) ; le I vaut pour les points liquidés avant
+    2006 (L. 645-5, premier alinéa, LEGIARTI000006743830).
 - propriete: renvoi.ircec_raap.abattement_points
   nature: ecart_connu
   titre: >-
