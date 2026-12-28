@@ -15,7 +15,7 @@
   "valeur": "5e9d3c824ea58c96"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/01": {
-  "valeur": "eb1af74de2087fc9"
+  "valeur": "f41329a5572b8041"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/02": {
   "valeur": "8d1cfa821cdc64e0"
@@ -36,7 +36,7 @@
   "valeur": "bf49c072701b8960"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/08": {
-  "valeur": "7e34d404cacf5ad9"
+  "valeur": "c9565c4eae3bd533"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/09": {
   "valeur": "4ee2f124217f5f0a"
@@ -54,7 +54,7 @@
   "valeur": "cece20d11e4e8f82"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/14": {
-  "valeur": "86f78053fa5961df"
+  "valeur": "00f2984cc0e8135c"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/15": {
   "valeur": "f11df0176072d2c6"
@@ -354,7 +354,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/03": {
-  "valeur": "3c23ae29393399fb"
+  "valeur": "0737e3738538bc7b"
  },
  "test_web.py::carrières tirées au hasard/04": {
   "valeur": "9166e3136e49f26b"
@@ -420,7 +420,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/25": {
-  "valeur": "0af576e6e4fc54f2"
+  "valeur": "b1f440f869b30ab5"
  },
  "test_web.py::carrières tirées au hasard/26": {
   "valeur": "bfec6ab74c74280e"
@@ -438,7 +438,7 @@
   "valeur": "c45e4de91348dfd7"
  },
  "test_web.py::carrières tirées au hasard/31": {
-  "valeur": "8b73273fb305f2b7"
+  "valeur": "d181fe8b2b43016f"
  },
  "test_web.py::carrières tirées au hasard/32": {
   "valeur": "9caebc9503aa72c9"
@@ -459,7 +459,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/38": {
-  "valeur": "ac0e030e084965ec"
+  "valeur": "4de52d01d7cac086"
  },
  "test_web.py::carrières tirées au hasard/39": {
   "valeur": "bfec6ab74c74280e"
@@ -501,7 +501,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/52": {
-  "valeur": "32e11e77e4c70532"
+  "valeur": "5f76cf88a8d8e40d"
  },
  "test_web.py::carrières tirées au hasard/53": {
   "valeur": "196793cb2f7994ca"
@@ -510,13 +510,13 @@
   "valeur": "3fe6c7c1e169a81d"
  },
  "test_web.py::carrières tirées au hasard/55": {
-  "valeur": "51a67455e7995fd8"
+  "valeur": "9cce5563315d0991"
  },
  "test_web.py::carrières tirées au hasard/56": {
   "valeur": "13c2063759581f42"
  },
  "test_web.py::carrières tirées au hasard/57": {
-  "valeur": "a508f7802abe636d"
+  "valeur": "0a6b7856942686ce"
  },
  "test_web.py::carrières tirées au hasard/58": {
   "valeur": "bfec6ab74c74280e"
