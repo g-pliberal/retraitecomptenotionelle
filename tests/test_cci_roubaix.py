@@ -34,6 +34,7 @@ from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
 
 from facade import Carriere, Simulateur
+from outils_pont import SCENARIO_ACTUEL_DU_PORTAGE
 
 STATUT = "agent_cci_roubaix"
 REGIME = "cci_roubaix"
@@ -307,6 +308,23 @@ def test_la_pension_d_avant_1998_est_servie_en_rente_au_1er_janvier_1998(
     assert _servie(s, pension, datetime.date(1998, 12, 31)) == pytest.approx(rente, rel=1e-9)
     assert _servie(s, pension, datetime.date(1999, 1, 1)) == pytest.approx(
         rente * 1.012, rel=1e-9)
+
+
+@pytest.mark.parametrize("statut", [STATUT, "agent_compagnie_generale_eaux"])
+def test_l_agent_ne_demande_sa_pension_qu_a_soixante_ans(statut):
+    """[HYPOTHÈSE] La pension d'avant le transfert s'ouvre à l'âge de la rente qui la
+    remplace, soixante ans (décret n° 98-183, art. 5 ; décret n° 91-408, art. 10, à la
+    Compagnie générale des eaux). Né en mars 1920, il n'a rien à demander en 1975."""
+    demande = {"age_reference": "fixe_apres_bascule", "bascule": "2026", "conversion_acquis": "reference",
+               "emploi": "cor_2026", "enfants": "0", "euros": "2026",
+               "indexation": "triple_lock_inverse", "primes": "0", "profil": "plat",
+               "projection": "cor_reference", "salaire": "1", "sexe": "H", "stock": "prix",
+               "table": "unisexe", "statut": statut, "naissance": "1920-03-15", "debut": "25"}
+    servis, refus = SCENARIO_ACTUEL_DU_PORTAGE(
+        [{"cle": age, "requete": {**demande, "liquidation": age}} for age in ("55", "60")], None)
+    assert refus == {}
+    assert not servis["55"]["actuel"]["liquidation_ouverte"]
+    assert servis["60"]["actuel"]["liquidation_ouverte"]
 
 
 def test_avant_1998_la_pension_du_regime_special_suit_les_prix(s, plafonds):

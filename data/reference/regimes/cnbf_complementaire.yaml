@@ -31,10 +31,63 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1979-01-01
+    au: 2004-01-01
+    age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
+    age_ouverture_de_l_invalide: 60
+    age_ouverture_des_anciens_combattants: {1976: 60}
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1979-01-01, null]
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      AVANT 2004, LES ÂGES DE LA PENSION DE BASE, SANS MINORATION : « Le droit
+      à la retraite complémentaire est acquis à tout avocat affilié à la
+      caisse nationale des barreaux français, lorsqu'il remplit les conditions
+      d'âge prévues par la réglementation du régime de base » (règlement
+      annexé au décret n° 79-316, article 11, LEGIARTI000006772063) :
+      soixante-cinq ans, soixante pour l'inapte et l'invalide, de soixante à
+      soixante-quatre pour l'ancien combattant ou prisonnier de guerre
+      (R. 723-33, R. 723-35 et R. 723-55 du code de la sécurité sociale). Le
+      règlement n'a pas de coefficient de minoration. Jusqu'au 28 décembre 2026, la ligne ouvrait la retraite à
+      l'âge légal de la génération, soixante ans, et y opposait la minoration
+      de la loi de 2003 (action 193).
+      ELLE PREND EFFET « le premier jour du trimestre civil suivant celui au
+      cours duquel la demande a été formulée et les justifications produites »
+      (article 12, LEGIARTI000006772064), à toute date
+      (`effet_au_trimestre_civil`).
+      Avant 2016, la CNBF ne met en ligne aucun barème : ces années
+      restent au rendement instantané, sur un taux moyen de 8 %. La grille
+      de 2016 donne 3,20 % à 8,80 % en classe C1 : ce taux moyen est donc
+      celui d'un revenu élevé, et SURESTIME les cotisations d'un revenu
+      modeste. La progressivité par tranches n'est pas reproduite ici.
+  - du: 2004-01-01
+    au: 2006-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1979-01-01, null]
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      EN 2004 ET 2005, L'ÂGE DE LA BASE, TOUJOURS SANS MINORATION. La base
+      s'ouvre depuis le 1er janvier 2004 à l'âge de L. 351-1 (L. 723-10-1, I),
+      et le règlement de 1979 y renvoie (article 11). Il n'a pas de minoration,
+      et le règlement qui lui succède, approuvé par l'arrêté du 30 décembre
+      2005, ne vaut que pour les « pensions prenant effet postérieurement au
+      31 décembre 2005 » (JORFARTI000001683900).
+  - du: 2006-01-01
     au: 2024-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 65
+    age_taux_plein: 67
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -42,21 +95,18 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1979-01-01, null]
     avantages_non_contributifs: [reversion]
+    textes:
+      effet_au_trimestre_civil: {id: LEGIARTI000006772064, depuis: "1979-04-21"}
     notes: >-
-      Avant 2016, la CNBF ne met en ligne aucun barème : ces années
-      restent au rendement instantané, sur un taux moyen de 8 %. La grille
-      de 2016 donne 3,20 % à 8,80 % en classe C1 : ce taux moyen est donc
-      celui d'un revenu élevé, et SURESTIME les cotisations d'un revenu
-      modeste. La progressivité par tranches n'est pas reproduite ici.
-      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
-      (`age_taux_plein`), celui de la pension de base des avocats, que « les
-      conditions d'âge prévues par la réglementation du régime de base »
-      donnent à la complémentaire (règlement annexé au décret n° 79-316,
-      article 11, LEGIARTI000006772063). Soixante-sept ans, l'âge de la loi du
-      9 novembre 2010 que la ligne portait jusqu'au 28 décembre 2026, ôtait
-      jusqu'à 10 % à qui partait à soixante-cinq ans sans la durée d'assurance
-      (action 193).
+      DEPUIS 2006, L'ÂGE ET LA MINORATION DE LA BASE : « le montant de la
+      retraite complémentaire est réduit dans les mêmes conditions et limites
+      que celles prévues pour le régime de retraite de base » (règlement,
+      article 11-1, arrêté du 31 janvier 2008, JORFARTI000018557895). SUPPOSÉ
+      dès 2006 : le règlement que l'arrêté du 30 décembre 2005 approuve pour
+      les pensions prises depuis le 1er janvier 2006 (JORFARTI000001683900)
+      n'est qu'au Bulletin officiel, qui n'est pas lu.
   - du: 2024-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
@@ -68,14 +118,19 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1979-01-01, null]
     avantages_non_contributifs: [reversion, majoration_enfants]
+    textes:
+      effet_au_trimestre_civil: {id: LEGIARTI000006772064, depuis: "1979-04-21"}
     notes: >-
       Première tranche de la grille, classe C1 (barème 2024).
       Depuis 2024, la majoration de 10 % pour trois enfants que l'article
       16-1 du règlement du régime complémentaire, approuvé par l'arrêté du
       11 décembre 2023 (JORFARTI000048567124), attribue « dans les mêmes
       conditions que celles prévues aux articles L. 653-3 et L. 351-12 »
-      pour le régime de base.
+      pour le régime de base. L'article 12 du règlement de 1979, l'effet au
+      trimestre civil, est devenu son article 17 (arrêté du 20 juin 2014,
+      JORFARTI000029175827).
 cotisation:
   - du: 1979-01-01
     au: 2016-01-01
@@ -532,7 +587,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "5707ca195f7c"}
+  relue: {le: 2026-12-28, regle: "768c402447de"}
   ident: cnbf_complementaire
   rang: 110
   famille: independant

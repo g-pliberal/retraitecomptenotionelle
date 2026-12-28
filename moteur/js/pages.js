@@ -51,6 +51,7 @@ import {
 import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
 import { supposeAuxAteliers } from "./droit/compter.js";
 import { coordonner } from "./droit/coordonner.js";
+import { premiereOuverture } from "./droit/departs.js";
 import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
 import { FICHE_DE_L_AGE_D_AFFILIATION } from "./droit/preparer.js";
 import {
@@ -6917,8 +6918,10 @@ commencent que plus tard.</p>` : ""}
 /**
  * L'âge à attendre quand le droit n'ouvre pas le départ demandé, tel que la page le `dite`, et la carrière
  * `poursuivie` jusqu'à lui. C'est celui de la carrière arrêtée à ce départ : le conducteur qui s'arrête ne
- * conduit plus à l'âge des conducteurs, et le droit lui en oppose un autre une fois là. À qui travaille
- * encore, la page dit aussi le premier départ de l'estimation (`departs`), si continuer l'ouvre plus tôt.
+ * conduit plus à l'âge des conducteurs, et le droit lui en oppose un autre une fois là. Un texte postérieur
+ * peut l'ouvrir plus tôt que l'âge opposé au départ demandé (`premiereOuverture`) : l'avocat de soixante ans
+ * en 2003 n'attend pas soixante-cinq ans, mais 2004. À qui travaille encore, la page dit aussi le premier
+ * départ de l'estimation (`departs`), si continuer l'ouvre plus tôt.
  */
 function attenteDuDroit(contexte, saisie, { carriere, actuel }, departs) {
   if (actuel.age_ouverture_opposable === null) {
@@ -6934,7 +6937,10 @@ function attenteDuDroit(contexte, saisie, { carriere, actuel }, departs) {
   // Son âge atteint, et non la seule complémentaire, qui s'ouvre avant la pension de base.
   const ouvre = ({ liquidation_ouverte: ouverte, age_ouverture_opposable: oppose }, quand) => (
     ouverte && (oppose === null || enMois(oppose) <= enMois(quand)));
-  const attendu = confirme(actuel.age_ouverture_opposable);
+  const oppose = confirme(actuel.age_ouverture_opposable);
+  const date = premiereOuverture(scenarioActuel, carriere);
+  const datee = date === null ? Infinity : carriere.ageAu(date);
+  const attendu = datee < oppose - 1e-9 && ouvre(arretee(datee), datee) ? datee : oppose;
   const premier = departs.find(({ quoi }) => quoi.includes("legal"))?.age ?? Infinity;
   if (premier <= carriere.age_liquidation || premier >= attendu - 1e-9) {
     return { dite: ` — il faut attendre ${age(attendu)}`, poursuivie: carriere };

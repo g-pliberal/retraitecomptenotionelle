@@ -6,7 +6,11 @@ intitule: >-
   après quarante ans d'exercice, stage compris, proportionnel aux années après trente
   ans depuis 1955, vingt depuis le 28 novembre 1969, puis quinze ans depuis le 1er
   février 1989, et, de 1992 à 2003, une fraction de
-  l'allocation de L. 643-1 en deçà ; depuis 2004, au prorata des trimestres validés par
+  l'allocation de L. 643-1 en deçà ; l'inapte après vingt ans, sans condition d'âge de
+  1955 à novembre 1976, à soixante ans ensuite ; l'ancien combattant ou prisonnier de
+  guerre dès soixante à soixante-quatre ans depuis novembre 1976, son temps de guerre
+  s'ajoutant depuis 1955 à l'âge et à l'exercice. Depuis 2004, au
+  prorata des trimestres validés par
   la caisse sur cent soixante, puis sur la durée de L. 351-1 depuis le 2 juillet 2010,
   avec, sous soixante trimestres, une fraction de l'AVTS jusqu'aux pensions de 2016.
 domaine: duree
@@ -26,11 +30,22 @@ effet: >-
   modèle ne l'ouvrait qu'en 1959, à vingt ans (né en novembre 1893, trente ans
   d'exercice, pension au 1er janvier 1959 : rien au lieu des 30/40 du forfait ; né en
   juin 1904, vingt-cinq ans, pension au 1er juillet 1969 : 1 460,96 € au lieu de rien).
+  Corrigé le 28 décembre 2026 : l'avocat qui n'avait que ses régimes d'avocat partait à
+  soixante ans avant 2004, l'âge du régime général, quand son droit s'ouvre à
+  soixante-cinq (né en mars 1915, inscrit à vingt-cinq ans, départ demandé au 1er avril
+  1975 : 3 225,39 € par an, au lieu de rien avant 1980) ; l'inapte et l'ancien combattant
+  attendaient soixante-cinq ans quand un autre régime ouvrait leur départ ; l'exercice se
+  comptait en trimestres d'année civile, qui faisaient soixante-dix-neuf de vingt ans (né
+  le 15 février 1915, inscrit à quarante-cinq ans, parti à soixante-cinq : rien, au lieu de
+  3 031,36 €).
 lit:
 - la date d'effet de la pension (fiche `cnbf_date_d_effet`)
 - >-
   avant 2004, les années d'exercice de la profession, stage compris, y compris celles
   d'avant le 12 janvier 1948 (R. 723-36, R. 723-39)
+- >-
+  avant 2004, l'âge à la date d'effet, l'inaptitude déclarée, les mois de captivité ou de
+  services en temps de guerre
 - >-
   depuis 2004, les trimestres validés par la caisse, majoration pour enfants comprise
   (fiche `cnbf_majoration_duree_assurance`), et la durée d'assurance tous régimes
@@ -38,6 +53,7 @@ lit:
 - l'AVTS à la date d'effet (`legislation/pension_minimum_avant_1983.csv`)
 ecrit:
 - le montant de la pension de base avant décote, surcote et majorations
+- l'âge auquel le droit s'ouvre avant 2004
 dates_qui_decident: [liquidation.date_effet]
 versions:
 - id: avant_la_loi_de_1948
@@ -75,17 +91,27 @@ versions:
   statut: lue
   textes:
   - id: JORFTEXT000000868690
-    article: "décret n° 55-413 du 2 avril 1955, articles 30 et 52 (fac-similé du JO du 14 avril 1955, p. 3705 et 3706)"
+    article: "décret n° 55-413 du 2 avril 1955, articles 29, 30, 31 et 52 (fac-similé du JO du 14 avril 1955, p. 3705 et 3706)"
     en_vigueur: 1955-01-01
     publie_le: 1955-04-14
     citation: >-
-      « Art. 30. — Le droit à une pension proportionnelle est acquis aux avocats
+      « Art. 29. — [...] Les avocats qui ont été mobilisés au cours des guerres 1914-1918
+      et 1939-1945 pourront ajouter à leur âge et à leur temps d'inscription le temps
+      qu'ils auront passé dans une unité combattante [...], en captivité ou en
+      déportation. » ; « Art. 30. — Le droit à une pension proportionnelle est acquis aux avocats
       justifiant au moment où ils donnent leur démission de la double condition
       d'avoir atteint l'âge de soixante-cinq ans et d'avoir exercé, au moment de
       cette démission, leur profession pendant trente ans. [...] Le montant de cette
       retraite sera calculé sur celui de la retraite normale, proportionnellement au
       nombre d'années pendant lesquelles le bénéficiaire aura exercé sa profession
-      jusqu'à la date de la liquidation de la pension. » ; article 52 : le décret
+      jusqu'à la date de la liquidation de la pension. » ; « Exceptionnellement, la
+      retraite proportionnelle pourra être accordée sans conditions d'âge : — après
+      vingt ans d'exercice, si l'avocat se trouve atteint d'une maladie ou d'une
+      blessure, dûment constatée par expert désigné par le bureau du conseil
+      d'administration, le rendant définitivement inapte à l'exercice de sa
+      profession » ; « Art. 31. — Pour la liquidation de la pension de retraite il ne sera
+      pas tenu compte des fractions de temps inférieures à six mois. Les fractions de temps
+      égales ou supérieures à six mois compteront pour un an. » ; article 52 : le décret
       « entrera en vigueur le 1er janvier 1955 »
   - id: JORFTEXT000000522389
     article: "décret n° 60-883 du 12 août 1960, article 2 (fac-similé du JO du 23 août 1960, p. 7832)"
@@ -96,7 +122,8 @@ versions:
       profession pendant trente ans » et ajoute : « c) A partir du moment où il
       atteint soixante-cinq ans, à l'avocat ayant démissionné après le 1er janvier
       1959, avant cet âge, à la condition qu'il ait exercé lors de sa démission
-      pendant au moins trente années valables pour la retraite. »
+      pendant au moins trente années valables pour la retraite. » ; le a) garde
+      l'inapte « sans condition d'âge » « Après vingt ans d'exercice »
   - id: JORFTEXT000000504551
     article: "décret n° 62-905 du 3 août 1962, article 3 (fac-similé du JO du 7 août 1962)"
     en_vigueur: 1962-08-09
@@ -114,8 +141,13 @@ versions:
       à soixante-cinq ans, la pension entière après quarante ans d'exercice ; la
       pension proportionnelle après trente, au prorata des années sur quarante ;
       rien en deçà. La date du 1er janvier 1959, que R. 723-35 gardera, n'est que
-      celle du c) de 1960, l'avocat démissionnaire avant soixante-cinq ans
-    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 30}
+      celle du c) de 1960, l'avocat démissionnaire avant soixante-cinq ans. L'inapte a
+      la pension proportionnelle après vingt ans d'exercice, à tout âge. Les mois de
+      guerre et de captivité s'ajoutent à l'âge et aux années d'exercice ; la fraction de
+      six mois et plus compte pour un an, la moindre pour rien
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 30,
+      arrondi_des_annees: six_mois, age_de_l_inapte: 0, annees_de_l_inapte: 20,
+      temps_de_guerre_ajoute: a_tous}
   hypothese: >-
     le rectificatif du JO du 4 mai 1955 (p. 4423), lu au fac-similé, ne corrige que
     deux renvois (« décret du 10 avril 1954 » ; les décrets abrogés par l'article
@@ -132,32 +164,94 @@ versions:
       « A l'article 30 (1er alinéa) du décret susvisé du 2 avril 1955, le délai de
       trente ans est remplacé par le délai de vingt ans. Au c dudit article le délai
       de trente années est remplacé par le délai de vingt années. »
-  - id: JORFTEXT000000306599
-    article: "décret n° 76-1060 du 22 novembre 1976, article 5 (fac-similé du JO du 25 novembre 1976, p. 6755 et 6756)"
-    en_vigueur: 1976-11-27
-    publie_le: 1976-11-25
-    citation: >-
-      « Article 30. Le droit à pension proportionnelle est acquis aux avocats et
-      anciens avocats, âgés de soixante-cinq ans, qui lors de la cessation de leur
-      activité professionnelle, survenue postérieurement au 1er janvier 1959,
-      comptaient vingt ans d'exercice de la profession d'avocat. [...] Le montant de
-      la retraite est calculé sur celui de la retraite normale proportionnellement au
-      nombre d'années pendant lesquelles le bénéficiaire a exercé la profession
-      jusqu'à la date de liquidation de la pension. »
   nee_de: JORFTEXT000000514863
   bornes:
-    liquidation.date_effet: [1969-11-28, 1985-12-21]
+    liquidation.date_effet: [1969-11-28, 1976-11-25]
   contenu:
     droit: >-
       comme la version `decret_de_1955`, la pension proportionnelle dès vingt ans
-      d'exercice, ce que R. 723-35 codifie en 1985
-    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20}
+      d'exercice ; l'inapte, à tout âge
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20,
+      arrondi_des_annees: six_mois, age_de_l_inapte: 0, annees_de_l_inapte: 20,
+      temps_de_guerre_ajoute: a_tous}
   hypothese: >-
     la version s'ouvre au jour de la publication du décret n° 69-1059 : le jour franc
     du décret du 5 novembre 1870, le 30, ne change aucune pension, qui prend effet au
-    premier jour d'un trimestre civil. Le décret n° 76-1060 garde vingt ans, et
-    réserve la pension proportionnelle à la cessation « survenue postérieurement au
-    1er janvier 1959 », que R. 723-35 reprend en 1985
+    premier jour d'un trimestre civil
+  exemples: aucun trouvé
+- id: decrets_de_1976
+  statut: lue
+  textes:
+  - id: JORFTEXT000000306599
+    article: "décret n° 76-1060 du 22 novembre 1976, articles 3, 4, 5, 8 et 9 (fac-similé du JO du 25 novembre 1976, p. 6755 et 6756)"
+    en_vigueur: 1976-11-27
+    publie_le: 1976-11-25
+    citation: >-
+      « Article 29. [...] Les avocats peuvent ajouter à leur âge et à leur temps
+      d'inscription le temps qu'ils ont passé, au cours des guerres 1914-1918, 1939-1945,
+      des opérations d'Indochine et à l'occasion des opérations du maintien de l'ordre en
+      Algérie, dans une unité combattante [...] ainsi que le temps de captivité [...] Cet
+      avantage est accordé aux avocats dont l'inscription à un barreau est postérieure à
+      leur mobilisation, leur déportation ou leur internement à la condition qu'ils
+      n'aient exercé antérieurement aucune activité professionnelle quelle qu'elle
+      soit. » ; « Article 29-1. A condition que les intéressés renoncent au bénéfice de la
+      bonification d'âge prévue à l'avant-dernier alinéa de l'article précédent, la pension
+      des avocats qui sont anciens prisonniers de guerre est calculée compte tenu du taux
+      normalement applicable à soixante-cinq ans » ; « Article 29-2. Les périodes de
+      mobilisation ou de captivité qui sont assimilées à des périodes d'assurance en vertu
+      de l'article 3 de la loi susvisée du 21 novembre 1973 ne peuvent s'ajouter au temps
+      d'inscription en application du cinquième alinéa de l'article 29 du présent
+      décret. » ; « Article 30. Le droit à pension proportionnelle est acquis aux avocats et
+      anciens avocats, âgés de soixante-cinq ans, qui lors de la cessation de leur
+      activité professionnelle, survenue postérieurement au 1er janvier 1959,
+      comptaient vingt ans d'exercice de la profession d'avocat. Toutefois, la retraite
+      proportionnelle peut être accordée dans les cas suivants : 1° A partir de soixante
+      ans et après vingt ans d'exercice professionnel, en cas d'inaptitude permanente à
+      l'exercice de la profession d'avocat par suite de blessure ou maladie, après
+      cessation de l'activité professionnelle ; [...] Le montant de
+      la retraite est calculé sur celui de la retraite normale proportionnellement au
+      nombre d'années pendant lesquelles le bénéficiaire a exercé la profession
+      jusqu'à la date de liquidation de la pension. » ; « Article 38-7. Le bénéficiaire de
+      l'allocation temporaire est considéré comme s'il était en activité pour la
+      liquidation des pensions de vieillesse ou des pensions proportionnelles. » ;
+      « Article 38-8. Les avocats en état d'incapacité permanente d'exercer leur
+      profession qui ne peuvent prétendre au bénéfice d'une pension de retraite
+      bénéficient, [...] jusqu'à l'âge de soixante ans, d'une pension d'invalidité [...].
+      Le temps d'invalidité définitive n'est considéré comme durée d'exercice de la
+      profession que pour parfaire la durée minimale d'exercice donnant droit à une
+      pension de retraite proportionnelle. »
+  - id: JORFTEXT000000688986
+    article: "décret n° 76-1061 du 22 novembre 1976, articles 1er et 2 (fac-similé du JO du 25 novembre 1976, p. 6758)"
+    en_vigueur: 1976-11-27
+    publie_le: 1976-11-25
+    change: >-
+      l'avocat titulaire de la carte du combattant ou ancien prisonnier de guerre part au
+      taux de soixante-cinq ans dès l'âge du palier de ses mois de captivité et de
+      services militaires en temps de guerre : soixante-quatre ans pour six à dix-sept
+      mois, soixante-trois pour dix-huit à vingt-neuf, soixante-deux pour trente à
+      quarante et un, soixante et un pour quarante-deux à cinquante-trois, soixante ans
+      pour cinquante-quatre et plus
+  nee_de: JORFTEXT000000306599
+  bornes:
+    liquidation.date_effet: [1976-11-25, 1985-12-21]
+  contenu:
+    droit: >-
+      comme la version `vingt_ans_de_1969` ; l'inapte ne part plus qu'à soixante ans,
+      après vingt ans d'exercice ; l'ancien combattant ou prisonnier de guerre, de
+      soixante à soixante-quatre ans selon ses mois ; ceux-ci ne s'ajoutent plus à l'âge
+      que de l'avocat inscrit après eux, sans autre activité auparavant, et comptent à son
+      exercice comme périodes d'assurance, sans s'y ajouter une seconde fois (article
+      29-2) : ce que R. 723-32 à R. 723-35 codifient en 1985. L'invalide part à soixante
+      ans comme l'inapte ; son invalidité est de l'exercice quand elle lui fait atteindre
+      les vingt ans, et jusqu'à eux
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20,
+      arrondi_des_annees: six_mois, age_de_l_inapte: 60, annees_de_l_inapte: 20,
+      age_minimum_des_anciens_combattants: 60, temps_de_guerre_ajoute: inscrit_apres_la_guerre}
+  hypothese: >-
+    la version s'ouvre au jour de la publication, comme la précédente : le jour franc, le
+    27, ne change aucune pension. Le décret n° 76-1060 réserve la pension
+    proportionnelle à la cessation « survenue postérieurement au 1er janvier 1959 »,
+    que R. 723-35 reprend en 1985
   exemples: aucun trouvé
 - id: code_de_1985
   statut: lue
@@ -176,15 +270,74 @@ versions:
       « Le droit à pension proportionnelle est acquis aux avocats et anciens avocats
       âgés de soixante-cinq ans qui, lors de la cessation de leur activité
       professionnelle, survenue postérieurement au 1er janvier 1959, comptaient vingt
-      ans d'exercice [...] Le montant de la retraite est calculé sur celui de la
+      ans d'exercice [...] Toutefois, la retraite proportionnelle peut être accordée
+      dans les cas suivants : 1°) à partir de soixante ans et après vingt ans d'exercice
+      professionnel, en cas d'inaptitude permanente à l'exercice de la profession
+      d'avocat par suite de blessure ou maladie, après cessation de l'activité
+      professionnelle ; [...] Le montant de la retraite est calculé sur celui de la
       retraite normale proportionnellement au nombre d'années pendant lesquelles le
       bénéficiaire a exercé la profession »
+  - id: LEGIARTI000006752981
+    article: "code de la sécurité sociale, R. 723-32"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Les avocats peuvent ajouter à leur âge et à leur temps d'inscription : 1°) le temps
+      qu'ils ont passé, au cours des guerres de 1914-1918, de 1939-1945, des opérations
+      d'Indochine et d'Algérie, dans une unité combattante telle qu'elle est définie par les
+      textes en vigueur ; 2°) le temps de captivité ; [...] L'avantage mentionné à l'alinéa
+      précédent est accordé aux avocats dont l'inscription à un barreau est postérieure à
+      leur mobilisation, leur déportation ou leur internement [...] à la condition qu'ils
+      n'aient exercé antérieurement aucune activité professionnelle quelle qu'elle soit. »
+  - id: LEGIARTI000006752982
+    article: "code de la sécurité sociale, R. 723-32"
+    en_vigueur: 1987-09-02
+    citation: >-
+      « Les avocats peuvent également ajouter à leur âge et à leur temps d'inscription la
+      période durant laquelle, entre le 1er septembre 1939 et le 1er juin 1946, ils ont dû
+      interrompre l'exercice de la profession du fait de leur réquisition au titre du
+      service du travail obligatoire. »
+  - id: LEGIARTI000006752419
+    article: "code de la sécurité sociale, R. 723-33"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « la pension des avocats qui sont anciens prisonniers de guerre est calculée compte
+      tenu du taux normalement applicable à soixante-cinq ans lorsque, sur leur demande,
+      leur pension est liquidée à un âge compris entre : 1°) soixante-cinq et
+      soixante-quatre ans pour ceux dont la durée de captivité est inférieure à dix-huit
+      mois mais supérieure à cinq mois ; [...] 5°) soixante et un et soixante ans pour
+      ceux dont la durée de captivité est égale ou supérieure à cinquante-quatre mois.
+      [...] Les dispositions ci-dessus s'appliquent à tous les anciens combattants pour
+      leur durée de service actif passé sous les drapeaux. »
+  - id: LEGIARTI000006752421
+    article: "code de la sécurité sociale, R. 723-34"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Les périodes de mobilisation ou de captivité qui sont assimilées à des périodes
+      d'assurance en vertu de l'article L. 161-19 ne peuvent s'ajouter au temps
+      d'inscription en application du premier alinéa de l'article R. 723-32. »
   - id: LEGIARTI000006752427
     article: "code de la sécurité sociale, R. 723-38"
     en_vigueur: 1985-12-21
     citation: >-
       « il n'est pas tenu compte des fractions de temps inférieures à six mois. Les
       fractions de temps égales ou supérieures à six mois comptent pour un an. »
+  - id: LEGIARTI000006752460
+    article: "code de la sécurité sociale, R. 723-54"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le bénéficiaire de l'allocation temporaire est considéré comme s'il était en
+      activité pour la liquidation des pensions de vieillesse ou des pensions
+      proportionnelles. »
+  - id: LEGIARTI000006752462
+    article: "code de la sécurité sociale, R. 723-55"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Les avocats en état d'incapacité permanente d'exercer leur profession qui ne
+      peuvent prétendre au bénéfice d'une pension de retraite bénéficient, [...] jusqu'à
+      l'âge de soixante ans, d'une pension d'invalidité [...]. Le temps d'invalidité
+      définitive n'est considéré comme durée d'exercice de la profession que pour parfaire
+      la durée minimale d'exercice donnant droit à une pension de retraite
+      proportionnelle. »
   - id: LEGIARTI000006752423
     article: "code de la sécurité sociale, R. 723-36"
     en_vigueur: 1985-12-21
@@ -208,8 +361,13 @@ versions:
       à soixante-cinq ans, la pension entière après quarante années d'exercice, stage
       compris ; la pension proportionnelle après vingt, au prorata des années sur
       quarante ; rien en deçà. Les années comptent depuis l'inscription, avant 1948
-      comme après, une fraction de six mois et plus pour un an
-    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20, arrondi_des_annees: six_mois}
+      comme après, une fraction de six mois et plus pour un an. L'inapte à soixante ans,
+      après vingt, que l'invalidité peut parfaire ; l'ancien combattant ou prisonnier de
+      guerre de soixante à soixante-quatre ans, ses mois ajoutés à l'âge et comptés à
+      l'exercice s'il s'est inscrit après eux, sans autre activité auparavant
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20, arrondi_des_annees: six_mois,
+      age_de_l_inapte: 60, annees_de_l_inapte: 20, age_minimum_des_anciens_combattants: 60,
+      temps_de_guerre_ajoute: inscrit_apres_la_guerre}
   exemples: aucun trouvé
 - id: quinze_ans
   statut: lue
@@ -226,8 +384,11 @@ versions:
   bornes:
     liquidation.date_effet: [1989-02-01, 1992-01-01]
   contenu:
-    droit: comme `code_de_1985`, la pension proportionnelle dès quinze ans
-    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 15}
+    droit: >-
+      comme `code_de_1985`, la pension proportionnelle dès quinze ans, pour l'inapte aussi
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 15,
+      arrondi_des_annees: six_mois, age_de_l_inapte: 60, annees_de_l_inapte: 15,
+      age_minimum_des_anciens_combattants: 60, temps_de_guerre_ajoute: inscrit_apres_la_guerre}
   exemples: aucun trouvé
 - id: fraction_de_l_allocation
   statut: lue
@@ -255,14 +416,43 @@ versions:
       soixante-cinq ans qui, lors de la cessation de leur activité professionnelle, survenue
       postérieurement au 1er janvier 1959, comptaient quinze ans d'exercice de la profession
       d'avocat . »
+  - id: LEGIARTI000006752994
+    article: code de la sécurité sociale, R. 723-56
+    en_vigueur: 1989-02-01
+    citation: >-
+      « Les avocats ne remplissant pas les conditions énumérées aux articles R. 723-30,
+      R. 723-31, R. 723-32 et R. 723-35 reçoivent de la caisse une allocation au moins
+      égale à celle prévue à l'article L. 643-1, à condition : 1°) qu'ils aient au moins
+      l'âge de soixante-cinq ans ou de soixante ans s'ils sont atteints d'une incapacité
+      physique d'exercer la profession [...] »
+  - id: LEGIARTI000006752995
+    article: code de la sécurité sociale, R. 723-56
+    en_vigueur: 1998-08-22
+    citation: >-
+      « [...] reçoivent de la caisse une allocation égale à celle prévue à l'article
+      L. 643-1, à condition : 1°) qu'ils aient au moins l'âge de soixante-cinq ans ou de
+      soixante ans s'ils sont atteints d'une incapacité physique d'exercer la profession ;
+      2°) 3°) qu'ils aient cessé l'exercice de la profession d'avocat. »
+  - id: LEGIARTI000006740717
+    article: code de la sécurité sociale, L. 161-19
+    en_vigueur: 2001-12-26
+    citation: >-
+      « Toute période de service national légal, de mobilisation ou de captivité est, sans
+      condition préalable, assimilée à une période d'assurance pour l'ouverture du droit et
+      la liquidation des avantages vieillesse. »
   nee_de: LEGIARTI000006744359
   bornes:
     liquidation.date_effet: [1992-01-01, 2004-01-01]
   contenu:
     droit: >-
       comme `quinze_ans` ; sous quinze ans d'exercice, une fraction de l'allocation des
-      professions libérales, au plus l'AVTS
-    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 15, sous_le_seuil: fraction_de_l_allocation_l_643_1}
+      professions libérales, au plus l'AVTS, à soixante-cinq ans ou, pour l'inapte et
+      l'invalide, à soixante ; le service national est de l'exercice pour les pensions qui
+      prennent effet depuis le 26 décembre 2001
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 15,
+      arrondi_des_annees: six_mois, sous_le_seuil: fraction_de_l_allocation_l_643_1,
+      age_de_l_inapte: 60, annees_de_l_inapte: 15, age_minimum_des_anciens_combattants: 60,
+      temps_de_guerre_ajoute: inscrit_apres_la_guerre}
   hypothese: >-
     la fraction elle-même : ni le décret n° 92-887 (LEGITEXT000006079827) ni le code ne
     la disent ; la version sert l'AVTS au prorata des années sur quinze, borne haute
@@ -414,11 +604,14 @@ versions:
     parametres: {denominateur: duree_requise_de_la_generation, seuil_trimestres: null}
   exemples: aucun trouvé
 approximations:
-- version: [loi_de_1948, decret_de_1955, vingt_ans_de_1969, code_de_1985, quinze_ans, fraction_de_l_allocation]
+- version: [decret_de_1955, vingt_ans_de_1969, decrets_de_1976, code_de_1985, quinze_ans, fraction_de_l_allocation]
   ecart: >-
-    l'année d'exercice se compte au trimestre, non à l'année arrondie à six mois
-    (R. 723-38) : au plus un an de durée d'écart
-  effet: au plus 2,5 % de la pension
+    les années d'exercice que demande le droit sont lues accomplies, au mois près : la
+    fraction de six mois ne « compte pour un an » que « lors de la liquidation »
+    (R. 723-38), et aucun texte lu ne dit si elle ouvre aussi le droit
+  effet: >-
+    seul l'avocat à moins de six mois du seuil : dix-neuf ans et neuf mois en 1985, aucune
+    pension au modèle, la moitié du forfait si l'arrondi vaut pour le droit
 - version: [loi_de_2003, duree_de_l_article_l_351_1]
   ecart: >-
     le III de l'article 4 du décret n° 2004-1449 (les modalités d'avant 2004, et la
@@ -437,13 +630,88 @@ approximations:
   ecart: >-
     le modèle date la démission par le départ : l'avocat qui a démissionné avant
     soixante-cinq ans et avant le 1er janvier 1959 (que le c) de 1960 n'ouvre pas)
-    et liquide à soixante-cinq ans est servi au prorata ; la pension proportionnelle
-    « sans condition d'âge » de l'inapte après vingt ans (a) et de l'avocat que le
-    gouvernement de fait a radié de 1940 à 1944 après trente-cinq ans (b) n'est pas
-    servie ; la pension prend effet au trimestre civil (article 35), non « du jour de
-    la demande » (article 30)
+    et liquide à soixante-cinq ans est servi au prorata ; la pension prend effet au
+    trimestre civil (article 35), non « du jour de la demande » (article 30)
+  effet: cohortes nées de 1889 à 1918 environ pour la démission
+- version: [decret_de_1955, vingt_ans_de_1969, decrets_de_1976, code_de_1985, quinze_ans, fraction_de_l_allocation]
+  ecart: >-
+    l'exercice, année par année : la maladie, la maternité et l'accident du travail y
+    comptent en entier, supposés sans omission du tableau ; le chômage, la préretraite et
+    l'éducation d'un enfant n'y comptent pas, supposés des interruptions de l'inscription,
+    dont le temps « n'est pas compris dans le calcul de l'ancienneté » (R. 723-30), et le
+    service national non plus avant le 26 décembre 2001. L'invalidité de la saisie est
+    tenue pour définitive dès son premier jour : les trois ans d'allocation temporaire qui
+    la précèdent, où l'avocat « est considéré comme s'il était en activité » (R. 723-54),
+    se saisissent en maladie. Avant le 25 novembre 1976, où le décret n° 76-1060 institue
+    la pension d'invalidité, elle ne compte pas, et l'invalide qui ne se dit pas inapte
+    attend l'âge de chacun
+  effet: non mesuré ; un quarantième du forfait par année
+- version: [decret_de_1955, vingt_ans_de_1969, decrets_de_1976, code_de_1985, quinze_ans, fraction_de_l_allocation]
+  ecart: >-
+    deux départs que la saisie ne déclare pas ne sont pas servis : « sans condition
+    d'âge, après trente-cinq ans d'exercice professionnel », l'avocat omis du tableau de
+    1940 à 1944 « en application des actes du gouvernement de fait » (R. 723-35, 2°) ; à
+    soixante ans et trente-cinq ans d'exercice, la pension complète de qui a « reçu une
+    blessure de guerre ayant entraîné une incapacité d'au moins 85 p. 100 » (décret
+    n° 55-413, article 29), puis du grand mutilé ou du grand invalide de guerre
+    (R. 723-31). L'inapte de la saisie est tenu pour inapte à l'exercice de la profession
+    d'avocat, et sa profession cessée
   effet: >-
-    cohortes nées de 1889 à 1918 environ pour la démission ; non mesuré pour (a) et (b)
+    non mesuré ; né en mars 1915, trente-cinq ans d'exercice, blessé de guerre à 85 %
+    parti le 1er avril 1975 : la pension entière au texte, rien au modèle avant 1980
+- version: [decret_de_1955, vingt_ans_de_1969, decrets_de_1976, code_de_1985, quinze_ans, fraction_de_l_allocation]
+  ecart: >-
+    le temps de guerre ajouté à l'âge et à l'exercice : la saisie en demande les mois,
+    non les dates. Depuis novembre 1976, le modèle les présume d'avant l'inscription quand
+    le barreau est la première activité, commencée en 1945 ou après, et ne les compte pas
+    sinon ; il ne vérifie pas qu'ils tiennent avant elle. Le salarié d'avant la guerre,
+    avocat aussitôt après, les a pourtant à son exercice, que le décret n° 76-1061, article
+    2, ouvre à qui a « ensuite exercé, en premier lieu, une activité libérale relevant de
+    la caisse nationale des barreaux français » ; ses « allocations de vieillesse » sont
+    supposées comprendre la pension. La saisie demande les « services de guerre », quand
+    l'ajout à l'âge ne vise que l'unité combattante et la captivité. Le temps de
+    déportation, d'internement, du réfractaire ou du requis au travail obligatoire, dont
+    elle ne demande pas les mois, n'est pas ajouté
+  effet: >-
+    un quarantième de la pension par année de guerre, et autant d'années d'âge ; salarié à
+    vingt ans, avocat à trente en 1945 après soixante mois de captivité, parti à
+    soixante-cinq ans en avril 1980 : 35/40 du forfait au modèle, 40/40 au texte
+- version: [decret_de_1955, vingt_ans_de_1969, decrets_de_1976, code_de_1985, quinze_ans, fraction_de_l_allocation]
+  ecart: >-
+    jusqu'en 1991, sans les années d'exercice de la pension proportionnelle, l'inapte et
+    l'ancien combattant attendent soixante-cinq ans : R. 723-35, 1°, l'écrit pour
+    l'inapte ; supposé pour l'ancien combattant, et pour leur complémentaire, dont le
+    règlement ne reprend que « les conditions d'âge » de la base. De 1992 à 2003, seul
+    l'ancien combattant attend encore : l'allocation s'ouvre à soixante-cinq ans ou, pour
+    l'inapte, soixante (R. 723-56, 1°), âges que les mois de guerre ajoutés à celui de
+    l'avocat (R. 723-32) sont supposés avancer
+  effet: >-
+    non mesuré ; né en mars 1930, dix ans d'exercice, vingt-quatre mois de guerre avant
+    eux : l'allocation à soixante-trois ans, en avril 1993
+- version: [fraction_de_l_allocation]
+  ecart: >-
+    de 1992 au 21 août 1998, R. 723-56, 4° et 5°, réserve l'allocation à l'avocat sans
+    autre avantage de vieillesse, dont les ressources sont inférieures « à un montant fixé
+    par les statuts » : le modèle suit la loi, qui donne depuis 1992 « droit à une fraction
+    de l'allocation » sans ces conditions (L. 723-11)
+  effet: >-
+    né en mars 1930, salarié puis avocat à cinquante-cinq ans, parti en avril 1995 :
+    1 679,68 € par an au modèle, rien si le décret l'emportait
+- version: [decrets_de_1976, code_de_1985, quinze_ans]
+  ecart: >-
+    l'allocation « au moins égale à celle prévue à l'article L. 643-1 » de l'avocat sans
+    pension d'avocat ni autre avantage de vieillesse, dont les ressources sont inférieures
+    « à un montant fixé par les statuts », après quinze ans d'exercice jusqu'en janvier
+    1989 (R. 723-56 ; décret n° 55-413, article 40), n'est pas servie
+  effet: non mesuré ; une allocation aux vieux travailleurs salariés au moins
+- version: [decret_de_1955]
+  ecart: >-
+    de 1955 à août 1962, l'avocat « qui, après l'entrée en vigueur du présent décret,
+    quitte le barreau et s'y inscrit ensuite à nouveau, ne peut bénéficier d'une retraite
+    proportionnelle que si, à la date où il cesse d'exercer, cinq ans au moins se sont
+    écoulés depuis sa dernière inscription » (article 30, deuxième alinéa, que le décret
+    n° 62-905 ne reprend pas) : le modèle ne le vérifie pas
+  effet: non mesuré (avocat réinscrit après 1955 et parti avant août 1962)
 - version: [decret_de_1955, vingt_ans_de_1969]
   ecart: >-
     le modèle liquide une fois, à la date d'effet : l'avocat parti à soixante-cinq ans
@@ -452,9 +720,7 @@ approximations:
     demande » (article 30), dès le 28 novembre 1969 (R. 723-35 vise les « anciens
     avocats » dont la cessation est « survenue postérieurement au 1er janvier
     1959 ») ; l'allocation sous condition de ressources de l'article 40 (quinze ans
-    d'exercice), les périodes de mobilisation de 1914-1918 et 1939-1945 ajoutées à
-    l'âge et au temps d'inscription, et la pension complète à soixante ans et
-    trente-cinq ans du blessé de guerre à 85 % (article 29) ne sont pas servies
+    d'exercice) n'est pas servie
   effet: >-
     non mesuré ; cohortes nées de 1894 à 1904 pour la pension demandée après 1969
     (né en juin 1904, vingt-cinq ans : 25/40 du forfait dès le 1er janvier 1970 au
@@ -475,18 +741,34 @@ code:
   moteur: >-
     le forfait du bloc `servi` au prorata des trimestres de la caisse sur
     `duree_proratisation_trimestres` (160 jusqu'au 1er juillet 2010) ou la durée de
-    la génération ; sous `seuil_du_forfait`, rien ou l'AVTS au prorata ;
-    l'exercice d'avant 1948 par `exercice_valide_avant`
+    la génération ; sous `seuil_du_forfait`, rien ou l'AVTS au prorata ; avant 2004,
+    l'exercice en années (`exercice_a_l_annee`), celui d'avant 1948 compris
+    (`exercice_valide_avant`), le service national depuis le 26 décembre 2001
+    (`exercice_assimile`), complété par l'invalidité jusqu'au seuil
+    (`invalidite_parfait_l_exercice`), et l'âge d'ouverture du régime, celui de l'inapte
+    (`age_ouverture_de_l_inapte`), de l'invalide (`age_ouverture_de_l_invalide`) et de
+    l'ancien combattant
+    (`age_ouverture_des_anciens_combattants`), que l'avocat seul se voit opposer comme le
+    polypensionné (`references`), le temps de guerre ajouté à l'âge et à l'exercice
+    (`temps_de_guerre_ajoute`)
   javascript: >-
-    moteur/js/droit/liquider.js : sousLeSeuilDuForfait, trimestresDAvantLeRegime,
-    dureeProratisation
+    moteur/js/droit/liquider.js : sousLeSeuilDuForfait, dureeProratisation ;
+    moteur/js/droit/ouvrir.js : references, ageOuverture, ageDeLAncienCombattant,
+    exerceAssezPourLeForfait, trimestresDuForfait, moisDExercice,
+    trimestresDesAnneesDExercice, moisDeGuerreAjoutes
   parametres: >-
-    contenu.parametres de chaque version : age, annees_pension_entiere,
+    contenu.parametres de chaque version : age, age_de_l_inapte,
+    age_minimum_des_anciens_combattants, annees_de_l_inapte, annees_pension_entiere,
     annees_pension_proportionnelle, arrondi_des_annees, denominateur, denominateur_avts,
-    existe, pension_proportionnelle, seuil_trimestres, sous_le_seuil ;
-    regimes/cnbf.yaml : seuil_du_forfait, exercice_valide_avant,
-    duree_proratisation_trimestres, pension_forfaitaire_annuelle
-  tests: [tests/test_avocats_regime_de_base.py]
+    existe, pension_proportionnelle, seuil_trimestres, sous_le_seuil,
+    temps_de_guerre_ajoute ;
+    regimes/cnbf.yaml : seuil_du_forfait, exercice_a_l_annee,
+    invalidite_parfait_l_exercice, exercice_assimile, exercice_valide_avant,
+    duree_proratisation_trimestres, pension_forfaitaire_annuelle,
+    age_ouverture_de_l_inapte, age_ouverture_de_l_invalide,
+    age_ouverture_des_anciens_combattants,
+    temps_de_guerre_ajoute
+  tests: [tests/test_avocats_regime_de_base.py, tests/test_avocats_avant_2004.py]
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -503,3 +785,9 @@ sources:
       pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
       leurs empreintes)
     date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      décrets n° 55-413, 60-883, 62-905, 76-1060 et 76-1061 au fac-similé du Journal
+      officiel (articles 29 à 35 ; l'âge, l'inapte et l'ancien combattant), et R. 723-30
+      à R. 723-35 et R. 723-43 du code de la sécurité sociale
+    date: 2026-12-28

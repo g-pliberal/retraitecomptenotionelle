@@ -932,7 +932,8 @@ code:
     ouvrir, ageTauxPlein, ageOuvertureCommun ; moteur/js/droit/liquider.js :
     decoteOpposable, trimestresDeDecote, surcotePoints, ageDeLaDureeAtteinte,
     moisDeLaDureeRequise ;
-    moteur/js/droit/departs.js : auTrimestreCivil, departsEtDemandes
+    moteur/js/droit/commun.js : auTrimestreCivil ;
+    moteur/js/droit/departs.js : departsEtDemandes
   parametres: >-
     contenu.parametres de chaque version : age_table, decote_par_trimestre,
     surcote_par_trimestre, surcote_trimestres_maximum ;

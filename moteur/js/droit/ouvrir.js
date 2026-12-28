@@ -25,7 +25,8 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as categories from "./categories.js";
 import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_DATE_D_EFFET, SANS_LEUR_BASE,
-  ageDuTauxPleinDeLaPension, ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
+  ageDuTauxPleinDeLaPension, ageLegalDeLAssure, auTrimestreCivil, dateDEffet, ligneCotisee,
+  periodeDeLiquidation,
 } from "./commun.js";
 import * as compter from "./compter.js";
 import * as coordonner from "./coordonner.js";
@@ -163,13 +164,16 @@ export class Ouverture {
  * l'inaptitude — `null` quand aucun n'oppose d'âge ; `propres`, ce dernier
  * régime par régime.
  *
- * DEUX PASSES, ET LA SECONDE NE SERT QU'À QUI N'A QUE DES POINTS. Les régimes
+ * DEUX PASSES, ET LA SECONDE NE SERT QU'À QUI N'A PAS D'ANNUITÉS. Les régimes
  * en annuités commandent ; mais une carrière entière en points n'en a aucun,
  * et l'âge de référence restait nul — aucun âge ne lui était opposé, et un
  * chef d'exploitation pouvait liquider à cinquante ans sans que rien ne le
  * refuse. La durée de référence retombait de son côté sur 160, une durée que
  * plus aucune génération ne doit, et c'est elle que l'abattement du régime en
- * points opposait.
+ * points opposait. Le régime FORFAITAIRE y est avec les points : la CNBF, dont
+ * l'avocat seul partait à soixante ans avant 2004, quand son régime n'ouvrait
+ * qu'à soixante-cinq (R. 723-30 du code de la sécurité sociale), la chambre de
+ * commerce de Roubaix et la Compagnie générale des eaux, à soixante ans.
  */
 function references(moteur, releve, codes) {
   const carriere = releve.carriere;
@@ -183,14 +187,15 @@ function references(moteur, releve, codes) {
   let age = null;
   let sansInvalidite = null;
   const propres = new Map();
-  for (const calculs of [["annuites"], ["points", "mixte"]]) {
+  for (const calculs of [["annuites"], ["points", "mixte", "forfaitaire"]]) {
     const candidates = [];
     for (const code of codes) {
       if ((groupes.get(code) ?? [code])[0] !== code) {
         continue;
       }
       const regime = moteur.catalogue.obtenir(code);
-      const periode = periodeDeLiquidation(regime, carriere.dateLiquidation);
+      const periode = periodeDeLiquidation(regime,
+        auTrimestreCivil(moteur, code, carriere.dateLiquidation));
       if (periode === null || !calculs.includes(periode.type_calcul)) {
         continue;
       }
@@ -211,8 +216,12 @@ function references(moteur, releve, codes) {
     // L. 161-17-2 (L. 643-3, I). Voir le Python.
     const retenues = calculs.includes("points") ? basesDAbord(moteur, candidates) : candidates;
     for (const [code, periode] of retenues) {
-      requis = Math.max(requis, dureeRequise(moteur, periode, carriere)[0]);
-      opposants.push(code);
+      // Les quarante ans de l'avocat d'avant 2004 font sa pension entière, non
+      // un taux plein : le forfait sans décote n'oppose sa durée à personne.
+      if (periode.type_calcul !== "forfaitaire" || periode.decote_par_trimestre !== null) {
+        requis = Math.max(requis, dureeRequise(moteur, periode, carriere)[0]);
+        opposants.push(code);
+      }
       const ageRegime = ageOuverture(moteur, periode, carriere);
       age = age === null ? ageRegime : Math.min(age, ageRegime);
       const sans = ageOuverture(moteur, periode, carriere, false);
@@ -1382,16 +1391,27 @@ export function ageOuverture(moteur, periode, carriere, invaliditeComprise = tru
   // La section qui écrit l'âge de son inapte (`age_ouverture_de_l_inapte`) :
   // « a) 62 ans pour les affiliés relevant du a du 2° de l'article L. 643-4 »,
   // à la CAVOM depuis le 1er janvier 2025 ; cinquante-cinq ans à Mayotte de
-  // 1987 à 2002 (décret n° 87-175, articles 6, 27 et 28). Voir le Python.
-  const ageDeLInapte = periode.age_ouverture_de_l_inapte ?? null;
-  if (ageDeLInapte !== null && carriere.inaptitude) {
-    age = Math.min(age, ageDeLInapte);
-  }
+  // 1987 à 2002 (décret n° 87-175, articles 6, 27 et 28). Le régime qui arrête à un âge
+  // la pension de ses invalides leur ouvre alors la retraite (`age_ouverture_de_l_invalide`) :
+  // l'avocat, à soixante ans (R. 723-55). Voir le Python.
+  const metier = carriere.pensionDInvalidite?.affiliations.slice(0, 1) ?? [];
+  const invalide = coordonner.regimesRoutes(moteur, metier).has(periode.regime);
+  const ageDeLInapte = (carriere.inaptitude ? periode.age_ouverture_de_l_inapte : null)
+    ?? (invalide ? periode.age_ouverture_de_l_invalide : null) ?? null;
   const prisonnier = ageDeLAncienCombattant(moteur, periode, carriere);
-  if (prisonnier !== null) {
-    age = Math.min(age, prisonnier);
+  const moisDeGuerre = moisDeGuerreAjoutes(periode, carriere);
+  if (ageDeLInapte === null && prisonnier === null && moisDeGuerre === 0) {
+    return age;
   }
-  return age;
+  // Sous le seuil de son forfait, rien ne s'ouvre avant l'âge, ou l'allocation seule, que
+  // l'ancien combattant attend : « soixante-cinq ans ou [...] soixante ans s'ils sont atteints
+  // d'une incapacité physique d'exercer la profession » (R. 723-56, 1°).
+  const pension = exerceAssezPourLeForfait(moteur, periode, carriere);
+  if (!pension && periode.seuil_du_forfait.sous_le_seuil === "aucune") {
+    return age;
+  }
+  age = Math.min(age, ageDeLInapte ?? Infinity) - moisDeGuerre / MOIS_PAR_AN;
+  return Math.max(0, pension ? Math.min(age, prisonnier ?? Infinity) : age);
 }
 
 /**
@@ -2393,6 +2413,12 @@ export function sauvegardeDe2023(moteur, carriere, periodes) {
   return carriereLongueAcquise(moteur, carriere.liquideeAu(avant), gardees);
 }
 
+/** Les lignes de la carrière que ce régime reçoit. */
+function lignesDuRegime(moteur, carriere, regime) {
+  return carriere.lignes.filter((ligne) => coordonner.regimesDe(moteur, ligne, ligne.annee,
+    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee)).includes(regime));
+}
+
 /**
  * Les trimestres que le régime des non-salariés agricoles valide, année par
  * année : ceux des lignes qu'il reçoit. Quatre d'entre eux à la fin de l'année
@@ -2400,10 +2426,86 @@ export function sauvegardeDe2023(moteur, carriere, periodes) {
  * `CarriereLongue.entreePrecoce`). Voir `trimestres_agricoles` du Python.
  */
 export function trimestresAgricoles(moteur, carriere) {
-  return carriere.trimestresParAnnee(carriere.lignes.filter((ligne) => coordonner.regimesDe(
-    moteur, ligne, ligne.annee,
-    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-  ).includes(coordonner.REGIME_DES_NON_SALARIES_AGRICOLES)));
+  return carriere.trimestresParAnnee(
+    lignesDuRegime(moteur, carriere, coordonner.REGIME_DES_NON_SALARIES_AGRICOLES));
+}
+
+/**
+ * Les mois de guerre et de captivité que le régime ajoute à l'âge et au temps
+ * d'exercice de l'assuré (`temps_de_guerre_ajoute`) : l'avocat, de 1955 à 2003
+ * (décret n° 55-413, article 29 ; R. 723-32). Depuis novembre 1976, à celui dont
+ * le barreau est la première activité, commencée après la guerre.
+ */
+function moisDeGuerreAjoutes(periode, carriere) {
+  const regle = periode.temps_de_guerre_ajoute ?? null;
+  if (regle === null || carriere.moisDeGuerre === 0) {
+    return 0;
+  }
+  const premiere = carriere.lignes.find(({ type_periode: nature }) => nature === "emploi");
+  return regle.premiere_activite === null || (premiere?.affiliation === regle.premiere_activite
+    && premiere.annee >= regle.commencee_depuis) ? carriere.moisDeGuerre : 0;
+}
+
+/**
+ * Les mois d'exercice de l'assuré dans ce régime : ceux de ses lignes, la maladie, la
+ * maternité et l'accident du travail compris, que la saisie ne dit pas interrompre
+ * l'inscription (R. 723-30) ; ceux des périodes assimilées (`exercice_assimile`), le
+ * service national depuis le 26 décembre 2001 (L. 161-19) ; ceux d'un statut antérieurs
+ * au jour que la période nomme (`exercice_valide_avant`),
+ * l'année du jour exclue — l'avocat compte à la CNBF l'exercice d'avant la loi du
+ * 12 janvier 1948, « stage compris » (R. 723-30, R. 723-36, R. 723-39) — et ceux de son
+ * temps de guerre ({@link moisDeGuerreAjoutes}). L'invalidité définitive n'y entre que
+ * « pour parfaire la durée minimale d'exercice » (`invalidite_parfait_l_exercice`,
+ * R. 723-55) : quand elle la fait atteindre, et jusqu'à elle.
+ */
+export function moisDExercice(moteur, periode, carriere) {
+  const avant = Object.entries(periode.exercice_valide_avant ?? {});
+  const siennes = new Set(lignesDuRegime(moteur, carriere, periode.regime));
+  const moisDes = (retenue) => carriere.lignes
+    .filter((ligne) => retenue(ligne.type_periode) && (siennes.has(ligne)
+      || avant.some(([statut, jour]) => (
+        ligne.affiliation === statut && ligne.annee < Number(String(jour).slice(0, 4))))))
+    .reduce((mois, ligne) => mois + carriere.moisRetenus(ligne), 0);
+  const exercice = moisDeGuerreAjoutes(periode, carriere) + moisDes((nature) => (
+    nature === "emploi" || coordonner.CONGES_EN_ACTIVITE.has(nature)
+      || (periode.exercice_assimile ?? []).includes(nature)));
+  if (!periode.invalidite_parfait_l_exercice) {
+    return exercice;
+  }
+  const minimum = 3 * trimestresDuForfait(periode.seuil_du_forfait, carriere);
+  return exercice < minimum && exercice + moisDes((nature) => nature === "invalidite") >= minimum
+    ? minimum : exercice;
+}
+
+/**
+ * Les trimestres de l'exercice que la pension liquide quand elle le compte en années
+ * (`exercice_a_l_annee`) : la fraction de tant de mois et plus « compte pour un an », une
+ * moindre pour rien (R. 723-38).
+ */
+export function trimestresDesAnneesDExercice(moteur, periode, carriere) {
+  return 4 * Math.floor((moisDExercice(moteur, periode, carriere) + MOIS_PAR_AN
+    - periode.exercice_a_l_annee) / MOIS_PAR_AN);
+}
+
+/**
+ * Les trimestres d'exercice que le régime forfaitaire demande à cet assuré
+ * (`seuil_du_forfait`) : l'inapte a les siens quand le texte lui en donne
+ * (`trimestres_de_l_inapte`), vingt ans quand les autres en doivent trente
+ * (décret n° 55-413, article 30).
+ */
+export function trimestresDuForfait(seuil, carriere) {
+  return carriere.inaptitude
+    ? seuil.trimestres_de_l_inapte ?? seuil.trimestres : seuil.trimestres;
+}
+
+/**
+ * L'exercice atteint-il le seuil sous lequel le régime ne sert plus son forfait ?
+ * L'avocat inapte part « à partir de soixante ans et après vingt ans d'exercice
+ * professionnel » (R. 723-35, 1°). Oui, pour tout régime sans ce seuil.
+ */
+function exerceAssezPourLeForfait(moteur, periode, carriere) {
+  const seuil = periode.seuil_du_forfait;
+  return !seuil || moisDExercice(moteur, periode, carriere) >= 3 * trimestresDuForfait(seuil, carriere);
 }
 
 /**

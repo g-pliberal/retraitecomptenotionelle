@@ -593,8 +593,8 @@ code:
   javascript: >-
     moteur/js/droit/liquider.js : abattementPoints, abattementIrcec, surcotePoints ;
     moteur/js/droit/ouvrir.js : ageTauxPlein ; moteur/js/droit/completer.js : completer,
-    tauxMajorationEnfants ; moteur/js/droit/departs.js : auTrimestreCivil,
-    departsEtDemandes
+    tauxMajorationEnfants ; moteur/js/droit/commun.js : auTrimestreCivil ;
+    moteur/js/droit/departs.js : departsEtDemandes
   parametres: >-
     contenu.parametres de chaque version : age_ouverture_par_generation, age_taux_plein,
     duree_requise_trimestres, decote_par_trimestre, surcote_points,

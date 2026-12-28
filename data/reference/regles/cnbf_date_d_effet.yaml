@@ -1,12 +1,12 @@
 schema_version: 1
 id: cnbf_date_d_effet
 intitule: >-
-  Régime de base des avocats : la pension prend effet au premier jour du trimestre
-  civil qui suit la demande, les conditions remplies ; avant 2004, au premier jour du
-  trimestre civil qui suit celui où les conditions sont remplies et la liquidation
-  demandée.
+  Régimes des avocats, de base et complémentaire : la pension prend effet au premier
+  jour du trimestre civil qui suit la demande, les conditions remplies ; avant 2004, la
+  pension de base au premier jour du trimestre civil qui suit celui où les conditions
+  sont remplies et la liquidation demandée.
 domaine: age
-regimes: [cnbf]
+regimes: [cnbf, cnbf_complementaire]
 etape: ouvrir_le_droit
 face: droit
 etat: conforme
@@ -14,9 +14,13 @@ effet: >-
   Corrigé le 2 décembre 2026. Le modèle servait la pension au premier du mois qui suit,
   comme au régime général : né le 16 mai 1958, parti à 62 ans, l'avocat touche sa
   pension de base le 1er juillet 2020, non le 1er juin ; la majoration pour trois
-  enfants de 2023 vaut donc dès la demande d'août, servie le 1er octobre.
+  enfants de 2023 vaut donc dès la demande d'août, servie le 1er octobre. Corrigé le
+  28 décembre 2026 : la complémentaire partait encore au premier du mois (né le 15 avril
+  1930, parti à 65 ans : le 1er mai 1995, au lieu du 1er juillet) ; le droit s'ouvre
+  sous la règle du jour d'effet, non sous celle du mois demandé (né le 15 octobre 1943,
+  pension demandée pour novembre 2003 : due le 1er janvier 2004, à soixante ans).
 lit: [le jour où les conditions sont remplies]
-ecrit: [la date d'effet de la pension de base]
+ecrit: [la date d'effet de la pension de base et de la pension complémentaire]
 dates_qui_decident: [liquidation.date_effet]
 versions:
 - id: avant_la_loi_de_1948
@@ -30,9 +34,39 @@ versions:
     parametres: {existe: false}
   exemples: aucun trouvé
   exemples_cherches: sans objet, le régime n'existant pas (2 décembre 2026)
+- id: caisse_de_1948
+  statut: supposee
+  textes:
+  - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats", en_vigueur: 1948-01-13, publie_le: 1948-01-13}
+  nee_de: JORFTEXT000000695329
+  bornes:
+    liquidation.date_effet: [1948-01-13, 1955-01-01]
+  contenu:
+    parametres: {effet_au_trimestre_civil: true}
+  hypothese: >-
+    la règle du décret de 1955 ; les décrets de 1948 (n° 48-320 et n° 48-1179), qu'il
+    abroge, ne sont pas lus
+  exemples: aucun trouvé
+  exemples_cherches: aucun trouvé (cherché aux barèmes et fiches pratiques de la caisse)
 - id: trimestre_qui_suit_les_conditions
   statut: lue
   textes:
+  - id: JORFTEXT000000868690
+    article: "décret n° 55-413 du 2 avril 1955, article 35 (fac-similé du JO du 14 avril 1955, p. 3705)"
+    en_vigueur: 1955-01-01
+    publie_le: 1955-04-14
+    citation: >-
+      « La pension est payable à trimestre échu ; les arrérages sont dus à partir du
+      premier jour du trimestre civil qui suit celui au cours duquel l'avocat a rempli
+      les conditions d'attribution de la pension, et a demandé la liquidation de
+      celle-ci. »
+  - id: LEGIARTI000006772064
+    article: "règlement du régime complémentaire des avocats, annexé au décret n° 79-316 du 19 avril 1979, article 12"
+    en_vigueur: 1979-04-21
+    citation: >-
+      « La date de prise en considération pour le service de la retraite est le premier
+      jour du trimestre civil suivant celui au cours duquel la demande a été formulée et
+      les justifications produites. »
   - id: LEGIARTI000006752439
     article: "code de la sécurité sociale, R. 723-43"
     en_vigueur: 1985-12-21
@@ -41,12 +75,14 @@ versions:
       premier jour du trimestre civil qui suit celui au cours duquel l'avocat a rempli
       les conditions d'attribution de la pension et a demandé la liquidation de
       celle-ci. »
-  nee_de: LEGIARTI000006752439
+  nee_de: JORFTEXT000000868690
   bornes:
-    liquidation.date_effet: [1948-01-13, 2004-01-01]
+    liquidation.date_effet: [1955-01-01, 2004-01-01]
   contenu:
+    droit: >-
+      la base et, depuis qu'elle existe, la complémentaire partent au premier jour d'un
+      trimestre civil
     parametres: {effet_au_trimestre_civil: true}
-  hypothese: avant le 21 décembre 1985, par la codification à droit constant
   exemples: aucun trouvé
 - id: trimestre_qui_suit_la_demande
   statut: lue
@@ -75,6 +111,10 @@ versions:
       « L'entrée en jouissance de la pension de retraite est fixée au premier jour du
       trimestre civil qui suit la demande de l'intéressé, sous réserve que les
       conditions d'attribution soient remplies. »
+  - id: JORFARTI000029175827
+    article: "arrêté du 20 juin 2014 portant approbation des modifications apportées au règlement du régime complémentaire des avocats, annexe"
+    publie_le: 2014-07-02
+    change: l'article 12 du règlement, l'effet au trimestre civil, en devient l'article 17
   nee_de: LEGIARTI000006752992
   bornes:
     liquidation.date_effet: [2004-01-01, null]
@@ -88,20 +128,34 @@ versions:
     2023 » et « Ma retraite CNBF : quel montant ? ») : le premier trimestre civil qui
     suit
 approximations:
-- ecart: >-
-    la demande faite d'avance, l'avocat né un 1er janvier, avril, juillet ou octobre
-    peut partir le jour de son anniversaire ; le moteur (`auTrimestreCivil`) reporte
-    la date présumée, le premier du mois qui suit, au trimestre suivant
-  effet: un trimestre de pension, pour un jour de naissance sur quatre-vingt-dix
+- version: [caisse_de_1948, trimestre_qui_suit_les_conditions]
+  ecart: >-
+    l'avocat né un 1er janvier, avril, juillet ou octobre remplit la condition d'âge le
+    premier jour d'un trimestre civil : sa pension de base ne lui est due, avant 2004,
+    que du trimestre suivant ; le moteur la sert dès ce jour, comme la complémentaire et,
+    depuis 2004, la base, dont le trimestre suit la seule demande, faite d'avance
+  effet: >-
+    un trimestre de pension, pour un jour de naissance sur quatre-vingt-dix : né le
+    1er avril 1930, parti à soixante-cinq ans, servi du 1er avril 1995 au lieu du
+    1er juillet
+- version: [trimestre_qui_suit_les_conditions]
+  ecart: >-
+    le droit s'ouvre sous le texte en vigueur au jour d'effet, supposé : le modèle attend
+    soixante ans de l'inapte qui a demandé sa pension entre le 1er octobre et le
+    24 novembre 1976, servie le 1er janvier 1977, quand le texte de sa demande n'avait pas
+    de condition d'âge ; aucune mesure transitoire n'a été lue au décret n° 76-1060
+  effet: non mesuré (l'inapte de moins de soixante ans, près de huit semaines de demandes)
 code:
   moteur: >-
-    `effet_au_trimestre_civil` sur toutes les lignes de liquidation de la CNBF
+    `effet_au_trimestre_civil` sur toutes les lignes de liquidation de la CNBF et de sa
+    complémentaire
   javascript: >-
-    moteur/js/droit/departs.js : auTrimestreCivil
+    moteur/js/droit/commun.js : auTrimestreCivil
   parametres: >-
     contenu.parametres de chaque version : effet_au_trimestre_civil, existe ;
-    regimes/cnbf.yaml : effet_au_trimestre_civil
-  tests: [tests/test_avocats_regime_de_base.py, tests/test_sections_liberales.py, tests/test_frontieres_au_jour.py]
+    regimes/cnbf.yaml : effet_au_trimestre_civil ;
+    regimes/cnbf_complementaire.yaml : effet_au_trimestre_civil
+  tests: [tests/test_avocats_regime_de_base.py, tests/test_sections_liberales.py, tests/test_frontieres_au_jour.py, tests/test_avocats_avant_2004.py]
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24

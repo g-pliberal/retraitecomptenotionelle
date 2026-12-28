@@ -26,7 +26,8 @@ import { finDeLaLigne } from "../carriere.js";
 import { FICHE_DE_L_AGE_LEGAL } from "../regimes.js";
 import { menerAuMois } from "../revalorisation.js";
 import {
-  SANS_LEUR_BASE, ageLegalDeLAssure, derniereAnnee, ligneCotisee, periodeDeLiquidation,
+  SANS_LEUR_BASE, ageLegalDeLAssure, auTrimestreCivil, derniereAnnee, ligneCotisee,
+  periodeDeLiquidation, premierJour,
 } from "./commun.js";
 import { auPlafond } from "./completer.js";
 import * as compter from "./compter.js";
@@ -257,42 +258,20 @@ export function unitesDeLaCarriere(moteur, carriereSaisie) {
 
 /**
  * Les régimes de l'unité et la période de chacun qui liquide une pension
- * prenant effet le 1er du mois `date`. Voir `_periodes_de_l_unite`.
+ * demandée pour le 1er du mois `date`, lue au jour où elle prend effet
+ * ({@link auTrimestreCivil}). Voir `_periodes_de_l_unite`.
  */
 function periodesDeLUnite(moteur, unite, date) {
   const periodes = [];
   for (const code of [...unite].sort()) {
     const periode = moteur.catalogue.contient(code)
-      ? periodeDeLiquidation(moteur.catalogue.obtenir(code), date)
+      ? periodeDeLiquidation(moteur.catalogue.obtenir(code), auTrimestreCivil(moteur, code, date))
       : null;
     if (periode !== null) {
       periodes.push([code, periode]);
     }
   }
   return periodes;
-}
-
-/**
- * Le mois où le régime sert une pension que le modèle présume au 1er du mois
- * `date` : ce mois, ou le premier du trimestre civil qui commence ce jour-là
- * ou après, quand la période qui la liquide la reporte « au premier jour du
- * trimestre civil qui suit » la demande (`effet_au_trimestre_civil`, [début,
- * fin) des dates présumées). Le premier du mois présumé suit déjà le mois de
- * la demande. Voir `_au_trimestre_civil` dans le Python.
- */
-function auTrimestreCivil(moteur, code, date) {
-  const periode = moteur.catalogue.contient(code)
-    ? periodeDeLiquidation(moteur.catalogue.obtenir(code), date)
-    : null;
-  const plage = periode === null ? null : (periode.effet_au_trimestre_civil ?? null);
-  if (plage === null) {
-    return date;
-  }
-  const jour = new Depart(date).dateEffet;
-  if (jour < plage[0] || (plage[1] !== null && jour >= plage[1])) {
-    return date;
-  }
-  return date.plusMois((3 - ((date.mois - 1) % 3)) % 3);
 }
 
 /**
@@ -328,11 +307,6 @@ function ouvertureSous(moteur, carriere, periodes) {
     }
   }
   return carriere.dateDeLAge(age);
-}
-
-/** Le premier jour du mois `date`, AAAA-MM-01. */
-function premierJour(date) {
-  return `${String(date.annee).padStart(4, "0")}-${String(date.mois).padStart(2, "0")}-01`;
 }
 
 /**
@@ -459,6 +433,21 @@ export function ouvertureDe(moteur, carriere, unite) {
     }
   }
   return ouverture;
+}
+
+/**
+ * Le premier mois où commence une pension de base de cette carrière, arrêtée au
+ * départ qu'elle déclare : l'ouverture de chaque unité, portée au trimestre
+ * civil dans les régimes qui la servent ainsi. `null` sans régime de base.
+ */
+export function premiereOuverture(moteur, carriereSaisie) {
+  const carriere = coordonner.retablir(moteur, carriereSaisie);
+  const mois = unitesDeLaCarriere(moteur, carriereSaisie).flatMap(({ regimes }) => {
+    const ouverture = ouvertureDe(moteur, carriere, regimes);
+    return [...regimes].map((code) => auTrimestreCivil(moteur, code, ouverture));
+  });
+  return mois.reduce((premier, date) => (
+    premier === null || date.rang < premier.rang ? date : premier), null);
 }
 
 /**

@@ -195,6 +195,11 @@ A_L_ANNEE_D_EFFET = {
         "loi n° 2003-775, article 97, II (JORFARTI000002429604) : L. 723-10-1, "
         "l'âge de L. 351-1 et la durée du taux plein, « entrent en vigueur le "
         "1er janvier 2004 »")),
+    ("cnbf_complementaire", "age"): (2004, 2004, (
+        "règlement annexé au décret n° 79-316, article 11 (LEGIARTI000006772063) : "
+        "« les conditions d'âge prévues par la réglementation du régime de base », "
+        "soixante-cinq ans jusqu'à la bascule de la CNBF en 2004, ci-dessus "
+        "(action 193, lu le 28 décembre 2026)")),
     ("regime_general", "duree"): (2003, 2003, (
         "R. 351-45, rédactions de 1993 et de 1995 (LEGIARTI000006749449, "
         "LEGIARTI000006749450) : 160 trimestres « aux pensions prenant effet "
@@ -209,7 +214,7 @@ A_L_ANNEE_D_EFFET = {
         "oppose : sa bascule de 2003 (R. 351-45, ci-dessus)"))
        for code in ("cancava", "organic", "organic_conjoints_batiment", "msa_salaries",
                     "cavimac", "ircec_raap", "ircec_racd", "ircec_racl",
-                    "carpimko_complementaire", "cnbf_complementaire",
+                    "carpimko_complementaire",
                     "cavp_complementaire", "carcdsf_complementaire",
                     "cipav_complementaire", "arrco_tranche_2_entreprises_nouvelles")},
     ("cavimac", "age"): (2007, 2007, (

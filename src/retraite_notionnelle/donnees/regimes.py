@@ -267,17 +267,43 @@ def _valeur_point_suit(valeur, lieu: str) -> str | None:
     return valeur
 
 
-def _seuil_du_forfait(seuil, lieu: str) -> tuple[int, str, str | None] | None:
+def _seuil_du_forfait(seuil, lieu: str) -> tuple[int, str, str | None, int | None] | None:
     """Le seuil de durée d'un régime forfaitaire : les trimestres, ce qui est
-    servi en deçà (``aucune``, ``avts``), et le jour où il cesse de valoir
-    pour les pensions qui prennent effet (``None`` : toujours)."""
+    servi en deçà (``aucune``, ``avts``), le jour où il cesse de valoir pour
+    les pensions qui prennent effet (``None`` : toujours), et les trimestres
+    de l'inapte, quand le texte lui en demande moins (``None`` : les mêmes)."""
     if seuil is None:
         return None
     sous = seuil.get("sous_le_seuil")
     if sous not in ("aucune", "avts"):
         raise ValueError(f"{lieu} : `seuil_du_forfait.sous_le_seuil` vaut « aucune » ou "
                          f"« avts », et non {sous!r}")
-    return int(seuil["trimestres"]), sous, _jour_iso(seuil.get("pensions_jusqu_au"))
+    inapte = seuil.get("trimestres_de_l_inapte")
+    return (int(seuil["trimestres"]), sous, _jour_iso(seuil.get("pensions_jusqu_au")),
+            None if inapte is None else int(inapte))
+
+
+def _exercice_a_l_annee(p, lieu: str) -> int | None:
+    """Les mois qui font une année d'exercice. L'exercice d'avant le régime et le temps
+    de guerre ne s'ajoutent qu'à un exercice compté ainsi."""
+    mois = p.get("exercice_a_l_annee")
+    if mois is None and (p.get("exercice_valide_avant") or p.get("temps_de_guerre_ajoute")):
+        raise ValueError(f"{lieu} : `exercice_valide_avant` et `temps_de_guerre_ajoute` "
+                         "s'ajoutent à l'exercice compté en années (`exercice_a_l_annee`)")
+    return mois
+
+
+def _temps_de_guerre_ajoute(regle, lieu: str) -> dict[str, str | int | None] | None:
+    """À qui un régime ajoute son temps de guerre : `premiere_activite`, le statut
+    que sa première activité doit être, et `commencee_depuis`, l'année depuis
+    laquelle elle l'est ; ``None``, l'un et l'autre, à tous."""
+    if regle is None:
+        return None
+    if set(regle) != {"premiere_activite", "commencee_depuis"} or (
+            (regle["premiere_activite"] is None) != (regle["commencee_depuis"] is None)):
+        raise ValueError(f"{lieu} : `temps_de_guerre_ajoute` s'écrit {{premiere_activite, "
+                         f"commencee_depuis}}, dits ensemble ou nuls ensemble, et non {regle!r}")
+    return {cle: regle[cle] for cle in ("premiere_activite", "commencee_depuis")}
 
 
 def _effet_au_trimestre_civil(bornes, lieu: str) -> tuple[str, str | None] | None:
@@ -1062,6 +1088,10 @@ class PeriodeRegime:
     #: L. 643-4 », écrivent les statuts de la CAVOM depuis le 1er janvier 2025
     #: (article 14, 1°). ``None`` : l'inapte attend l'âge de sa génération.
     age_ouverture_de_l_inapte: float | None = None
+    #: L'ÂGE D'OUVERTURE DE L'INVALIDE, quand le régime arrête sa pension d'invalidité à
+    #: cet âge : soixante ans, l'avocat, de novembre 1976 à 2003 (R. 723-55 ; décret
+    #: n° 55-413, article 38-8). ``None`` : celui de chacun.
+    age_ouverture_de_l_invalide: float | None = None
     #: L'ÂGE DE L'ANCIEN PRISONNIER OU COMBATTANT : la section ouvre ses droits
     #: à l'âge du palier de sa captivité (fiche
     #: ``taux_plein_anciens_combattants_prisonniers``), au plus tôt à l'âge que
@@ -1098,15 +1128,35 @@ class PeriodeRegime:
     #: pension forfaitaire n'est pas servie au prorata, mais rien (``aucune``)
     #: ou l'allocation aux vieux travailleurs salariés de la date d'effet au
     #: prorata des trimestres sur le seuil (``avts``), pour les pensions qui
-    #: prennent effet avant le jour dit : la CNBF, vingt ans d'exercice de 1959
-    #: à 1989, quinze ensuite (R. 723-35), une fraction de l'allocation de
-    #: 1992 à 2016 (L. 723-11 ; R. 723-37, 3°). ``None`` : aucun seuil.
-    seuil_du_forfait: tuple[int, str, str | None] | None = None
+    #: prennent effet avant le jour dit : la CNBF, trente ans d'exercice depuis
+    #: 1955, vingt depuis le 28 novembre 1969 et, dès 1955, pour l'inapte (le
+    #: quatrième terme), quinze depuis 1989 (R. 723-35), une fraction de
+    #: l'allocation de 1992 à 2016 (L. 723-11 ; R. 723-37, 3°). ``None`` :
+    #: aucun seuil.
+    seuil_du_forfait: tuple[int, str, str | None, int | None] | None = None
     #: L'EXERCICE QUI COMPTE AVANT LE RÉGIME, statut par statut : les années
     #: d'un statut antérieures au jour dit comptent à la durée du régime, sans
     #: cotisation — l'exercice de la profession d'avocat avant la loi du
     #: 12 janvier 1948 (R. 723-36, R. 723-39). Vide : rien.
     exercice_valide_avant: tuple[tuple[str, str], ...] = ()
+    #: L'EXERCICE COMPTÉ EN ANNÉES : les mois à partir desquels une fraction d'année
+    #: d'exercice « compte pour un an », une moindre pour rien — six pour l'avocat,
+    #: jusqu'en 2003 (décret n° 55-413, article 31 ; R. 723-38). ``None`` : la durée se
+    #: compte en trimestres.
+    exercice_a_l_annee: int | None = None
+    #: L'INVALIDITÉ DÉFINITIVE n'est de l'exercice que « pour parfaire la durée minimale
+    #: d'exercice donnant droit à une pension » (R. 723-55 ; décret n° 55-413, article
+    #: 38-8, depuis novembre 1976) : elle fait atteindre le seuil du forfait, et rien
+    #: au-delà.
+    invalidite_parfait_l_exercice: bool = False
+    #: LES PÉRIODES ASSIMILÉES à l'exercice, par leur nature : le service national de
+    #: l'avocat, depuis le 26 décembre 2001 (L. 161-19). Vide : aucune.
+    exercice_assimile: tuple[str, ...] = ()
+    #: LE TEMPS DE GUERRE AJOUTÉ à l'âge et au temps d'exercice : l'avocat, de 1955 à
+    #: 2003 (décret n° 55-413, article 29 ; R. 723-32) ; depuis novembre 1976, celui
+    #: dont le barreau est la première activité, commencée après la guerre. ``None`` :
+    #: rien ne s'ajoute.
+    temps_de_guerre_ajoute: dict[str, str | int | None] | None = None
     #: LES ANNÉES DE STAGE, qui ne comptent pas à la durée liquidée : la loi du
     #: 22 juillet 1922 n'affilie l'agent des chemins de fer secondaires qu'après
     #: un an de service (article 3). Zéro : toutes comptent.
@@ -2945,6 +2995,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("age_ouverture_de_l_inapte") is None
         else float(p["age_ouverture_de_l_inapte"])
     ),
+    "age_ouverture_de_l_invalide": lambda p, lieu: (
+        None if p.get("age_ouverture_de_l_invalide") is None
+        else float(p["age_ouverture_de_l_invalide"])
+    ),
     "age_ouverture_des_anciens_combattants": lambda p, lieu: (
         None if p.get("age_ouverture_des_anciens_combattants") is None
         else {int(annee): float(age)
@@ -3027,6 +3081,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "exercice_valide_avant": lambda p, lieu: tuple(sorted(
         (str(statut), _jour_iso(jour))
         for statut, jour in (p.get("exercice_valide_avant") or {}).items())),
+    "exercice_a_l_annee": lambda p, lieu: _exercice_a_l_annee(p, lieu),
+    "invalidite_parfait_l_exercice": lambda p, lieu: bool(p.get("invalidite_parfait_l_exercice")),
+    "exercice_assimile": lambda p, lieu: tuple(p.get("exercice_assimile") or ()),
+    "temps_de_guerre_ajoute": lambda p, lieu: _temps_de_guerre_ajoute(
+        p.get("temps_de_guerre_ajoute"), lieu),
     "annees_de_stage": lambda p, lieu: int(p.get("annees_de_stage") or 0),
     "effet_au_trimestre_civil": lambda p, lieu: _effet_au_trimestre_civil(
         p.get("effet_au_trimestre_civil"),

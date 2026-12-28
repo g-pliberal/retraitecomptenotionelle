@@ -48,6 +48,7 @@ liquidation:
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1948-01-01, null]
     seuil_du_forfait: {trimestres: 160, sous_le_seuil: aucune}
+    exercice_a_l_annee: 6
     exercice_valide_avant: {avocat: 1948-01-13}
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -63,8 +64,8 @@ liquidation:
       décrets de 1948 ne sont pas lus (fiche `cnbf_pension_de_base`).
       LA PENSION PREND EFFET au premier jour du trimestre civil qui suit
       celui où les conditions sont remplies et la liquidation demandée
-      (R. 723-43, 1985 ; supposé avant, la codification étant faite à droit
-      constant ; fiche `cnbf_date_d_effet`).
+      (décret n° 55-413, article 35, puis R. 723-43 ; supposé avant 1955 ;
+      fiche `cnbf_date_d_effet`).
       Régime de base FORFAITAIRE : la pension ne dépend pas du revenu mais
       de la durée. Dans un compte notionnel, cette déconnexion disparaît
       entièrement — c'est l'un des régimes les plus transformés par la
@@ -84,6 +85,7 @@ liquidation:
   - du: 1955-01-01
     au: 1969-11-28
     age_ouverture: 65
+    age_ouverture_de_l_inapte: 0
     age_taux_plein: 65
     duree_requise_trimestres: 160
     taux_plein: 1.0
@@ -91,12 +93,17 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1948-01-01, null]
-    seuil_du_forfait: {trimestres: 120, sous_le_seuil: aucune}
+    seuil_du_forfait: {trimestres: 120, trimestres_de_l_inapte: 80, sous_le_seuil: aucune}
+    exercice_a_l_annee: 6
     exercice_valide_avant: {avocat: 1948-01-13}
+    temps_de_guerre_ajoute: {premiere_activite: null, commencee_depuis: null}
     avantages_non_contributifs: [reversion]
     textes:
       seuil_du_forfait: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
+      age_ouverture_de_l_inapte: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
+      exercice_a_l_annee: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
       exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      temps_de_guerre_ajoute: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
       effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
       LA PENSION PROPORTIONNELLE après TRENTE ans d'exercice, au prorata des
@@ -112,9 +119,28 @@ liquidation:
       la date de R. 723-35, que la ligne lisait à tort pour toute pension
       proportionnelle, qu'elle n'ouvrait qu'en 1959, à vingt ans. Pour le
       reste, la ligne précédente.
+      L'INAPTE PART SANS CONDITION D'ÂGE après vingt ans d'exercice
+      (`age_ouverture_de_l_inapte` : 0) : « Exceptionnellement, la retraite
+      proportionnelle pourra être accordée sans conditions d'âge : — après
+      vingt ans d'exercice, si l'avocat se trouve atteint d'une maladie ou
+      d'une blessure, dûment constatée [...], le rendant définitivement inapte
+      à l'exercice de sa profession » (même article). LE TEMPS DE GUERRE
+      S'AJOUTE : « Les avocats qui ont été mobilisés au cours des guerres
+      1914-1918 et 1939-1945 pourront ajouter à leur âge et à leur temps
+      d'inscription le temps qu'ils auront passé dans une unité combattante
+      [...], en captivité ou en déportation » (article 29). L'EXERCICE SE
+      LIQUIDE EN ANNÉES (`exercice_a_l_annee`) : « Les fractions de temps
+      égales ou supérieures à six mois compteront pour un an », les moindres
+      pour rien (article 31, puis R. 723-38) ; les trente ou vingt ans que
+      demande le droit se franchissent au mois. L'EFFET AU
+      TRIMESTRE CIVIL est de l'article 35 : « les arrérages sont dus à partir
+      du premier jour du trimestre civil qui suit celui au cours duquel
+      l'avocat a rempli les conditions d'attribution de la pension, et a
+      demandé la liquidation de celle-ci ».
   - du: 1969-11-28
-    au: 1989-02-01
+    au: 1976-11-25
     age_ouverture: 65
+    age_ouverture_de_l_inapte: 0
     age_taux_plein: 65
     duree_requise_trimestres: 160
     taux_plein: 1.0
@@ -123,11 +149,16 @@ liquidation:
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1948-01-01, null]
     seuil_du_forfait: {trimestres: 80, sous_le_seuil: aucune}
+    exercice_a_l_annee: 6
     exercice_valide_avant: {avocat: 1948-01-13}
+    temps_de_guerre_ajoute: {premiere_activite: null, commencee_depuis: null}
     avantages_non_contributifs: [reversion]
     textes:
       seuil_du_forfait: {id: JORFTEXT000000514863, depuis: "1969-11-28"}
+      age_ouverture_de_l_inapte: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
+      exercice_a_l_annee: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
       exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      temps_de_guerre_ajoute: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
       effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
       LA PENSION PROPORTIONNELLE après VINGT ans d'exercice : le décret
@@ -138,9 +169,70 @@ liquidation:
       le 30, ne change aucune pension, qui prend effet au trimestre civil) ;
       R. 723-35 le codifie en 1985. Rien en deçà. Pour le reste, la ligne
       précédente.
+  - du: 1976-11-25
+    au: 1989-02-01
+    age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
+    age_ouverture_de_l_invalide: 60
+    age_ouverture_des_anciens_combattants: {1976: 60}
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 80, sous_le_seuil: aucune}
+    exercice_a_l_annee: 6
+    invalidite_parfait_l_exercice: true
+    exercice_valide_avant: {avocat: 1948-01-13}
+    temps_de_guerre_ajoute: {premiere_activite: avocat, commencee_depuis: 1945}
+    avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: JORFTEXT000000514863, depuis: "1969-11-28"}
+      age_ouverture_de_l_inapte: {id: JORFTEXT000000306599, depuis: "1976-11-25"}
+      age_ouverture_de_l_invalide: {id: JORFTEXT000000306599, depuis: "1976-11-25"}
+      age_ouverture_des_anciens_combattants: {id: JORFTEXT000000688986, depuis: "1976-11-25"}
+      exercice_a_l_annee: {id: JORFTEXT000000306599, depuis: "1976-11-25"}
+      invalidite_parfait_l_exercice: {id: JORFTEXT000000306599, depuis: "1976-11-25"}
+      exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      temps_de_guerre_ajoute: {id: JORFTEXT000000306599, depuis: "1976-11-25"}
+      effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+    notes: >-
+      L'INAPTE NE PART PLUS QU'À SOIXANTE ANS : le décret n° 76-1060 du
+      22 novembre 1976 (JO du 25 novembre, p. 6755) récrit l'article 30 du
+      décret n° 55-413, « 1° À partir de soixante ans et après vingt ans
+      d'exercice professionnel, en cas d'inaptitude permanente à l'exercice de
+      la profession d'avocat par suite de blessure ou maladie » ; R. 723-35,
+      1°, le codifie en 1985. L'ANCIEN COMBATTANT OU PRISONNIER DE GUERRE part
+      entre soixante et soixante-quatre ans, à l'âge du palier de ses mois : le
+      décret n° 76-1061 du même jour, article 1er (même JO, p. 6758), puis
+      R. 723-33. LE TEMPS DE GUERRE s'ajoute toujours à l'âge, sauf à celui du
+      palier (« la bonification d'âge », article 29-1), mais plus à tous :
+      « Cet avantage est accordé aux avocats dont l'inscription à un barreau
+      est postérieure à leur mobilisation, leur déportation ou leur
+      internement à la condition qu'ils n'aient exercé antérieurement aucune
+      activité professionnelle quelle qu'elle soit » (décret n° 76-1060,
+      article 3, puis R. 723-32). À l'exercice, la mobilisation et la
+      captivité « ne peuvent s'ajouter au temps d'inscription » (article 29-2,
+      puis R. 723-34) : elles y comptent une fois, « assimilées à des périodes
+      d'assurance pour l'ouverture du droit et la liquidation des allocations
+      de vieillesse, sous réserve que les intéressés aient ensuite exercé, en
+      premier lieu, une activité libérale relevant de la caisse nationale des
+      barreaux français » (décret n° 76-1061, article 2). SUPPOSÉ : la saisie
+      ne date pas ces mois, présumés d'avant une première inscription faite
+      depuis 1945 ; la pension est de ces « allocations ». Le salarié d'avant
+      la guerre devenu avocat aussitôt après, à qui l'article 2 les compte,
+      ne les a pas. La ligne s'ouvre au jour de la
+      publication, comme la précédente, que rien d'autre ne change. Ce qu'elle
+      ne sait pas : la pension complète du grand invalide de guerre à soixante
+      ans et trente-cinq ans d'exercice (R. 723-31).
   - du: 1989-02-01
     au: 1992-01-01
     age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
+    age_ouverture_de_l_invalide: 60
+    age_ouverture_des_anciens_combattants: {1976: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 160
     taux_plein: 1.0
@@ -149,17 +241,30 @@ liquidation:
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1948-01-01, null]
     seuil_du_forfait: {trimestres: 60, sous_le_seuil: aucune}
+    exercice_a_l_annee: 6
+    invalidite_parfait_l_exercice: true
     exercice_valide_avant: {avocat: 1948-01-13}
+    temps_de_guerre_ajoute: {premiere_activite: avocat, commencee_depuis: 1945}
     avantages_non_contributifs: [reversion]
     textes:
       seuil_du_forfait: {id: LEGIARTI000006752985, depuis: "1989-02-01"}
+      age_ouverture_de_l_inapte: {id: LEGIARTI000006752985, depuis: "1989-02-01"}
+      age_ouverture_de_l_invalide: {id: LEGIARTI000006752462, depuis: "1985-12-21"}
+      age_ouverture_des_anciens_combattants: {id: LEGIARTI000006752419, depuis: "1985-12-21"}
+      exercice_a_l_annee: {id: LEGIARTI000006752427, depuis: "1985-12-21"}
+      invalidite_parfait_l_exercice: {id: LEGIARTI000006752462, depuis: "1985-12-21"}
       exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      temps_de_guerre_ajoute: {id: LEGIARTI000006752982, depuis: "1987-09-02"}
       effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
-      QUINZE ANS depuis le 1er février 1989 (R. 723-35) ; rien en deçà.
+      QUINZE ANS depuis le 1er février 1989 (R. 723-35), pour l'inapte de
+      soixante ans comme pour l'avocat de soixante-cinq ; rien en deçà.
   - du: 1992-01-01
-    au: 2004-01-01
+    au: 2001-12-26
     age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
+    age_ouverture_de_l_invalide: 60
+    age_ouverture_des_anciens_combattants: {1976: 60}
     age_taux_plein: 65
     duree_requise_trimestres: 160
     taux_plein: 1.0
@@ -168,17 +273,63 @@ liquidation:
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1948-01-01, null]
     seuil_du_forfait: {trimestres: 60, sous_le_seuil: avts}
+    exercice_a_l_annee: 6
+    invalidite_parfait_l_exercice: true
     exercice_valide_avant: {avocat: 1948-01-13}
+    temps_de_guerre_ajoute: {premiere_activite: avocat, commencee_depuis: 1945}
     avantages_non_contributifs: [reversion]
     textes:
       seuil_du_forfait: {id: LEGIARTI000006744359, depuis: "1992-01-01"}
+      age_ouverture_de_l_inapte: {id: LEGIARTI000006752985, depuis: "1989-02-01"}
+      age_ouverture_de_l_invalide: {id: LEGIARTI000006752462, depuis: "1985-12-21"}
+      age_ouverture_des_anciens_combattants: {id: LEGIARTI000006752419, depuis: "1985-12-21"}
+      exercice_a_l_annee: {id: LEGIARTI000006752427, depuis: "1985-12-21"}
+      invalidite_parfait_l_exercice: {id: LEGIARTI000006752462, depuis: "1985-12-21"}
       exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      temps_de_guerre_ajoute: {id: LEGIARTI000006752982, depuis: "1987-09-02"}
       effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
       DE 1992 À 2003, sous quinze ans, « une fraction de l'allocation visée à
       l'article L. 643-1 en fonction de cette durée » (L. 723-11), elle-même
       au plus l'AVTS : SUPPOSÉE l'AVTS au prorata des trimestres sur soixante,
       la règle que la caisse appliquera de 2004 à 2016.
+  - du: 2001-12-26
+    au: 2004-01-01
+    age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
+    age_ouverture_de_l_invalide: 60
+    age_ouverture_des_anciens_combattants: {1976: 60}
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 60, sous_le_seuil: avts}
+    exercice_a_l_annee: 6
+    invalidite_parfait_l_exercice: true
+    exercice_assimile: [service_militaire]
+    exercice_valide_avant: {avocat: 1948-01-13}
+    temps_de_guerre_ajoute: {premiere_activite: avocat, commencee_depuis: 1945}
+    avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: LEGIARTI000006744359, depuis: "1992-01-01"}
+      age_ouverture_de_l_inapte: {id: LEGIARTI000006752985, depuis: "1989-02-01"}
+      age_ouverture_de_l_invalide: {id: LEGIARTI000006752462, depuis: "1985-12-21"}
+      age_ouverture_des_anciens_combattants: {id: LEGIARTI000006752419, depuis: "1985-12-21"}
+      exercice_a_l_annee: {id: LEGIARTI000006752427, depuis: "1985-12-21"}
+      invalidite_parfait_l_exercice: {id: LEGIARTI000006752462, depuis: "1985-12-21"}
+      exercice_assimile: {id: LEGIARTI000006740717, depuis: "2001-12-26"}
+      exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      temps_de_guerre_ajoute: {id: LEGIARTI000006752982, depuis: "1987-09-02"}
+      effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+    notes: >-
+      DEPUIS LE 26 DÉCEMBRE 2001, LE SERVICE NATIONAL EST DE L'EXERCICE :
+      « sans condition préalable », il est assimilé « à une période
+      d'assurance pour l'ouverture du droit et la liquidation des avantages
+      vieillesse » (L. 161-19, LEGIARTI000006740717), quand le texte d'avant
+      ne le disait que de la mobilisation et de la captivité.
   - du: 2004-01-01
     au: 2010-04-01
     age_ouverture: 62

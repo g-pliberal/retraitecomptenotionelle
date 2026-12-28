@@ -680,8 +680,8 @@ code:
     moteur/js/droit/liquider.js : abattementPoints, abattementRegimeDeBase,
     decoteOpposable, trimestresDeDecote ; moteur/js/droit/ouvrir.js : ageTauxPlein ;
     moteur/js/regimes.js : AgesRegimes ; moteur/js/droit/completer.js : completer,
-    tauxMajorationEnfants ; moteur/js/droit/departs.js : auTrimestreCivil,
-    departsEtDemandes ; moteur/js/droit/ouvrir.js : ouvrir, references,
+    tauxMajorationEnfants ; moteur/js/droit/commun.js : auTrimestreCivil ;
+    moteur/js/droit/departs.js : departsEtDemandes ; moteur/js/droit/ouvrir.js : ouvrir, references,
     motifsDesRegimesDevances, Ouverture.motifDe
   parametres: >-
     contenu.parametres de chaque version : age_table, decote_par_trimestre,

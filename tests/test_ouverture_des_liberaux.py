@@ -55,6 +55,7 @@ from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.types_du_pont.carriere import Metier
+from retraite_notionnelle.web.site import rendre
 
 from facade import Carriere, Simulateur, commun, departs, ouvrir
 from outils_pont import dates_et_motifs, servi_et_fige
@@ -314,6 +315,16 @@ def test_l_ancien_salarie_recoit_son_allocation_de_liberal_quand_elle_s_ouvre(si
         "1984-12-01", True, "1985-01-01", 0.75)
     assert _base_du_liberal(simulateur, 1920, 12, 60.0, salarie_d_abord=True) == (
         "1981-01-01", True, "1985-01-01", 0.95)
+
+
+def test_la_page_dit_au_liberal_quand_l_allocation_anticipee_s_ouvre():
+    """Né le 1er avril 1922, le médecin qui s'arrête à cinquante ans, en 1972,
+    n'attend pas soixante-cinq ans, l'âge de cette année-là : le décret du
+    7 décembre 1984 lui ouvre son allocation le 1er janvier 1985, à soixante-deux
+    ans et neuf mois."""
+    page = rendre("/simuler", {**REQUETE, "statut": "medecin_liberal",
+                               "naissance": "1922-04-01", "liquidation": "50"})[1]
+    assert "il faut attendre 62 ans et 9 mois." in page
 
 
 # -- le coefficient des biologistes, jusqu'à l'âge de L. 351-8, 1° ----------------

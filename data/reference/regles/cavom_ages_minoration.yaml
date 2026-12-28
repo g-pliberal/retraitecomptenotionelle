@@ -605,8 +605,8 @@ code:
     moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
     inapteSansCoefficient, trimestresDeDecote,
     surcotePoints ; moteur/js/droit/ouvrir.js : ageOuverture, ageTauxPlein ;
-    moteur/js/regimes.js : AgesRegimes ; moteur/js/droit/departs.js : auTrimestreCivil,
-    departsEtDemandes
+    moteur/js/regimes.js : AgesRegimes ; moteur/js/droit/commun.js : auTrimestreCivil ;
+    moteur/js/droit/departs.js : departsEtDemandes
   parametres: >-
     contenu.parametres de chaque version : abattement_points, age_table,
     surcote_par_trimestre, age_sans_coefficient_de_l_inapte,

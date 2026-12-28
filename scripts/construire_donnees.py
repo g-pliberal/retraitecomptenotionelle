@@ -1136,6 +1136,7 @@ def _regles_des_sections(p) -> dict:
             p.carriere_longue_minoree_depuis_l_age,
         # L'inapte de la CAVOM depuis 2025, ouvert à 62 ans.
         "age_ouverture_de_l_inapte": p.age_ouverture_de_l_inapte,
+        "age_ouverture_de_l_invalide": p.age_ouverture_de_l_invalide,
         "age_ouverture_des_anciens_combattants": (
             None if p.age_ouverture_des_anciens_combattants is None
             else {str(annee): age for annee, age
@@ -1152,11 +1153,17 @@ def _regles_des_sections(p) -> dict:
                                      if p.effet_au_trimestre_civil else None),
         # La CNBF : le seuil de durée de son forfait jusqu'aux pensions de
         # 2016, et l'exercice d'avant le 12 janvier 1948.
-        "seuil_du_forfait": (dict(zip(("trimestres", "sous_le_seuil", "pensions_jusqu_au"),
-                                      p.seuil_du_forfait))
+        "seuil_du_forfait": (dict(zip(("trimestres", "sous_le_seuil", "pensions_jusqu_au",
+                                       "trimestres_de_l_inapte"), p.seuil_du_forfait))
                              if p.seuil_du_forfait else None),
         "exercice_valide_avant": (dict(p.exercice_valide_avant)
                                   if p.exercice_valide_avant else None),
+        # Les mois qui font une année de cet exercice, jusqu'en 2003.
+        "exercice_a_l_annee": p.exercice_a_l_annee,
+        "invalidite_parfait_l_exercice": p.invalidite_parfait_l_exercice or None,
+        "exercice_assimile": list(p.exercice_assimile) or None,
+        # Et le temps de guerre qu'elle ajoute à l'âge et à l'exercice.
+        "temps_de_guerre_ajoute": p.temps_de_guerre_ajoute,
         # Les années de stage, hors de la durée liquidée (loi du 22 juillet
         # 1922, article 3).
         "annees_de_stage": p.annees_de_stage or None,

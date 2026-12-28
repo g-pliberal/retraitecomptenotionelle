@@ -938,9 +938,9 @@ sources:
     date: 2026-12-24
 code:
   javascript: >-
-    moteur/js/droit/departs.js : departs, departsEtDemandes, auTrimestreCivil,
+    moteur/js/droit/departs.js : departs, departsEtDemandes,
     ouvertureSous, DemandeExaminee, liquiderLesDeparts ; moteur/js/droit/commun.js :
-    SANS_LEUR_BASE ; moteur/js/carriere.js : Carriere.demandesDePension ;
+    SANS_LEUR_BASE, auTrimestreCivil ; moteur/js/carriere.js : Carriere.demandesDePension ;
     moteur/js/saisie.js : PREFIXE_DEMANDE, Saisie.partantA ;
     moteur/js/droit/liquidation.js : Demande, Etat ; moteur/js/droit/ouvrir.js : ouvrir,
     motifsDesRegimesDevances, Ouverture.motifDe ; moteur/js/droit/liquider.js :

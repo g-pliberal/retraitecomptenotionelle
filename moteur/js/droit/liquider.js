@@ -1316,11 +1316,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (periode.annees_de_stage) {
       numerateur = Math.max(0, numerateur - 4 * periode.annees_de_stage);
     }
-    // L'EXERCICE D'AVANT LE RÉGIME : celui de l'avocat avant la loi du
-    // 12 janvier 1948, stage compris (R. 723-30, R. 723-36, R. 723-39). Voir
-    // `trimestresDAvantLeRegime`.
-    if (periode.exercice_valide_avant) {
-      numerateur += trimestresDAvantLeRegime(carriere, periode.exercice_valide_avant);
+    // LES ANNÉES D'EXERCICE de l'avocat, jusqu'en 2003, et non ses trimestres.
+    if (periode.exercice_a_l_annee) {
+      numerateur = ouvrir.trimestresDesAnneesDExercice(moteur, periode, carriere);
     }
     // La durée d'assurance que sa décote lit, au jour, sans arrondi (L. 14, I).
     const ecartAuJour = auJour && durees.dureeAuJour(membres)
@@ -5061,6 +5059,54 @@ export function nombreDAnneesRetenues(moteur, periode, carriere, generation,
 }
 
 /**
+ * La pension d'un régime forfaitaire sous son seuil de durée
+ * (`seuil_du_forfait`), pour une pension qui prend effet avant le jour qu'il
+ * dit : rien (`aucune`), ou l'allocation aux vieux travailleurs salariés de la
+ * date d'effet au prorata des trimestres sur le seuil (`avts`) — la CNBF,
+ * « La fraction de l'allocation aux vieux travailleurs salariés est calculée
+ * proportionnellement au nombre de trimestres validés » (R. 723-37, 3°),
+ * « L'AVTS pour 60 trimestres » (barème 2016). L'allocation n'est ni minorée
+ * ni majorée : la décote et la surcote sont celles de la pension (R. 723-38,
+ * R. 723-39). L'inapte a le sien quand le texte lui en donne un
+ * (`trimestres_de_l_inapte`) : vingt ans d'exercice quand les autres en
+ * doivent trente (décret n° 55-413, article 30). L'exercice que la pension
+ * compte en années (`exercice_a_l_annee`) atteint le seuil au mois près :
+ * l'arrondi est celui de la liquidation. `null` au-dessus du seuil, ou sans
+ * seuil.
+ *
+ * @returns {[number, number, string] | null} montant, fiabilité, détail.
+ */
+export function sousLeSeuilDuForfait(moteur, periode, carriere, trimestresRegime) {
+  const seuil = periode.seuil_du_forfait;
+  if (!seuil) {
+    return null;
+  }
+  const requis = ouvrir.trimestresDuForfait(seuil, carriere);
+  const trimestres = periode.exercice_a_l_annee
+    ? Math.floor(ouvrir.moisDExercice(moteur, periode, carriere) / 3) : trimestresRegime;
+  if (trimestres >= requis) {
+    return null;
+  }
+  const effet = dateDEffet(carriere);
+  if (effet !== null && seuil.pensions_jusqu_au && effet >= seuil.pensions_jusqu_au) {
+    return null;
+  }
+  if (seuil.sous_le_seuil === "aucune" || trimestres <= 0) {
+    return [0.0, Fiabilite.CERTIFIEE,
+      `sous le seuil de ${requis} trimestres : aucune pension`];
+  }
+  const date = carriere.dateLiquidation;
+  const lue = moteur.minimumContributif.avts(date.annee, date.mois);
+  if (lue === null) {
+    return [0.0, Fiabilite.ESTIMEE, "AVTS inconnue à la date d'effet"];
+  }
+  const montant = lue[0] * trimestres / requis;
+  return [montant, lue[1],
+    `fraction de l'AVTS ${formatFixe(montant, 2, true)} € `
+    + `(${trimestres}/${requis})`];
+}
+
+/**
  * Dénominateur du coefficient de proratisation, dans ce régime.
  *
  * Il vaut la durée requise partout, sauf pour les générations 1944 à 1948 et
@@ -5071,63 +5117,6 @@ export function nombreDAnneesRetenues(moteur, periode, carriere, generation,
  *
  * @returns {[number, number|null]} durée de proratisation, et fiabilité.
  */
-/**
- * Les trimestres d'un statut antérieurs au jour que la période nomme
- * (`exercice_valide_avant`) : quatre par année entière, au prorata de la part
- * de l'année que la ligne porte, l'année du jour exclue. L'avocat compte à la
- * CNBF l'exercice d'avant la loi du 12 janvier 1948, « stage compris »
- * (R. 723-30), sans cotisation (R. 723-36, R. 723-39).
- */
-export function trimestresDAvantLeRegime(carriere, table) {
-  let trimestres = 0;
-  for (const [statut, jour] of Object.entries(table)) {
-    const annee = Number(String(jour).slice(0, 4));
-    for (const ligne of carriere.lignes) {
-      if (ligne.affiliation === statut && ligne.annee < annee) {
-        trimestres += Math.round(4 * Math.min(1, ligne.fraction_annee));
-      }
-    }
-  }
-  return trimestres;
-}
-
-/**
- * La pension d'un régime forfaitaire sous son seuil de durée
- * (`seuil_du_forfait`), pour une pension qui prend effet avant le jour qu'il
- * dit : rien (`aucune`), ou l'allocation aux vieux travailleurs salariés de la
- * date d'effet au prorata des trimestres sur le seuil (`avts`) — la CNBF,
- * « La fraction de l'allocation aux vieux travailleurs salariés est calculée
- * proportionnellement au nombre de trimestres validés » (R. 723-37, 3°),
- * « L'AVTS pour 60 trimestres » (barème 2016). L'allocation n'est ni minorée
- * ni majorée : la décote et la surcote sont celles de la pension (R. 723-38,
- * R. 723-39). `null` au-dessus du seuil, ou sans seuil.
- *
- * @returns {[number, number, string] | null} montant, fiabilité, détail.
- */
-export function sousLeSeuilDuForfait(moteur, periode, carriere, trimestres) {
-  const seuil = periode.seuil_du_forfait;
-  if (!seuil || trimestres >= seuil.trimestres) {
-    return null;
-  }
-  const effet = dateDEffet(carriere);
-  if (effet !== null && seuil.pensions_jusqu_au && effet >= seuil.pensions_jusqu_au) {
-    return null;
-  }
-  if (seuil.sous_le_seuil === "aucune" || trimestres <= 0) {
-    return [0.0, Fiabilite.CERTIFIEE,
-      `sous le seuil de ${seuil.trimestres} trimestres : aucune pension`];
-  }
-  const date = carriere.dateLiquidation;
-  const lue = moteur.minimumContributif.avts(date.annee, date.mois);
-  if (lue === null) {
-    return [0.0, Fiabilite.ESTIMEE, "AVTS inconnue à la date d'effet"];
-  }
-  const montant = lue[0] * trimestres / seuil.trimestres;
-  return [montant, lue[1],
-    `fraction de l'AVTS ${formatFixe(montant, 2, true)} € `
-    + `(${trimestres}/${seuil.trimestres})`];
-}
-
 export function dureeProratisation(moteur, periode, carriere, requis) {
   // La durée que la période écrit : la retraite forfaitaire des exploitants
   // agricoles de 1981 à 1989 (vingt-cinq ans, puis la transition de 1986).

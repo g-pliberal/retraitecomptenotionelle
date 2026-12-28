@@ -1666,9 +1666,13 @@ TRIMESTRE_CIVIL = {
     "carpimko_complementaire": [("1984-01-01", "1987-06-05"), ("2026-07-18", None)],
     "cavp_complementaire": [("2009-06-07", None)],
     "carmf_complementaire": [("2026-07-18", None)],
-    # La CNBF : « au premier jour du trimestre civil qui suit » (R. 723-43 en
-    # 1985, supposé avant ; R. 723-44 depuis 2004 ; R. 653-8 depuis 2019).
+    # La CNBF : « au premier jour du trimestre civil qui suit » (décret
+    # n° 55-413, article 35, supposé avant 1955 ; R. 723-43 en 1985 ; R. 723-44
+    # depuis 2004 ; R. 653-8 depuis 2019). Sa complémentaire : « le premier jour
+    # du trimestre civil suivant celui au cours duquel la demande a été formulée »
+    # (règlement annexé au décret n° 79-316, article 12, puis 17 depuis 2014).
     "cnbf": [("1948-01-01", None)],
+    "cnbf_complementaire": [("1979-01-01", None)],
     # L'IGRANTE : « Les droits sont liquidés au premier jour du trimestre civil
     # suivant celui au cours duquel la demande a été formulée » (arrêté du 17
     # février 1960, article 11), jusqu'à l'arrêté du 12 janvier 1967, qui les

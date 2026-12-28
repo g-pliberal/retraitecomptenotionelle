@@ -54,6 +54,36 @@ export function periodeDeLiquidation(regime, date) {
   return regime.aLaDate(jourDeLiquidation(regime, date));
 }
 
+/** Le premier jour du mois `date`, AAAA-MM-01. */
+export function premierJour(date) {
+  return `${String(date.annee).padStart(4, "0")}-${String(date.mois).padStart(2, "0")}-01`;
+}
+
+/**
+ * Le mois où le régime sert une pension que le modèle présume au 1er du mois
+ * `date` : ce mois, ou le premier du trimestre civil qui commence ce jour-là
+ * ou après, quand la période qui la liquide la reporte « au premier jour du
+ * trimestre civil qui suit » la demande (`effet_au_trimestre_civil`, [début,
+ * fin) des dates présumées). Le premier du mois présumé suit déjà le mois de
+ * la demande. C'est à ce mois que se lit la règle qui ouvre le droit : la
+ * pension que l'avocat demande en octobre 2003 commence en 2004, sous la loi
+ * de 2003. Voir `_au_trimestre_civil` dans le Python.
+ */
+export function auTrimestreCivil(moteur, code, date) {
+  const periode = moteur.catalogue.contient(code)
+    ? periodeDeLiquidation(moteur.catalogue.obtenir(code), date)
+    : null;
+  const plage = periode === null ? null : (periode.effet_au_trimestre_civil ?? null);
+  if (plage === null) {
+    return date;
+  }
+  const jour = premierJour(date);
+  if (jour < plage[0] || (plage[1] !== null && jour >= plage[1])) {
+    return date;
+  }
+  return date.plusMois((3 - ((date.mois - 1) % 3)) % 3);
+}
+
 /**
  * Ce régime porte-t-il à ses comptes, pour une pension prise à cette date, le salaire que la CNAF
  * cotise pour le parent au foyer (L. 381-1) ?
