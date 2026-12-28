@@ -61,6 +61,7 @@ from __future__ import annotations
 import ast
 import functools
 import hashlib
+import multiprocessing
 import os
 import pickle
 import shutil
@@ -68,9 +69,10 @@ import subprocess
 import sys
 import threading
 import time
+from concurrent.futures import Executor, ProcessPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable, TypeVar
+from typing import Callable, Iterable, TypeVar
 
 from .config import RACINE_DONNEES, RACINE_PROJET, Parametres
 from .donnees.chargement import instantane
@@ -417,6 +419,13 @@ def modele_intact() -> bool:
     return not _MODIFICATIONS
 
 
+def vide() -> bool:
+    """La mémoire sert, et ne garde rien sous l'empreinte du jour : le modèle
+    vient de changer, et tout se recalcule."""
+    empreinte_ = empreinte() if _active() else None
+    return empreinte_ is not None and not any((DOSSIER / empreinte_).glob("*.pickle"))
+
+
 def _relire(empreinte_: str | None, nom_: str) -> bytes | None:
     if empreinte_ is None:
         return None
@@ -596,6 +605,69 @@ def lecture_seule():
         yield
     finally:
         _FIL.lecture_seule -= 1
+
+
+def processus_d_avance() -> int:
+    """Combien de processus des calculs d'avance lancent ici : un par cœur.
+    Aucun à un seul cœur, où rien ne se ferait ensemble ; ni dans un processus
+    qu'un pool a lancé, qui n'en lance pas à son tour ; ni depuis un script lu
+    sur l'entrée standard (``python -``), qu'un processus neuf ne relit pas."""
+    principal = getattr(sys.modules.get("__main__"), "__file__", None)
+    if multiprocessing.parent_process() or (principal and not os.path.exists(principal)):
+        return 0
+    try:
+        coeurs = len(os.sched_getaffinity(0))
+    except AttributeError:       # hors de Linux
+        coeurs = os.cpu_count() or 1
+    return coeurs if coeurs > 1 else 0
+
+
+def _faire(calcul: Callable[[], object]) -> None:
+    """Un calcul d'avance, dans son processus : la mémoire le garde, et rien
+    n'en revient."""
+    calcul()
+
+
+def _manque(calcul: Callable[[], object]) -> bool:
+    """La mémoire n'a pas ce calcul. Une faute avant même de le demander se dira
+    là où il se demande."""
+    try:
+        with lecture_seule():
+            calcul()
+    except Absent:
+        return True
+    except Exception:            # noqa: BLE001
+        pass
+    return False
+
+
+@contextmanager
+def d_avance(calculs: Iterable[Callable[[], object]], executeur: Executor | None = None):
+    """Le temps de ce bloc, ceux de ces calculs que la mémoire n'a pas se font
+    ensemble, un processus par cœur, dans leur ordre : le bloc relit ceux qui
+    sont faits, attend celui qui se fait, et prend le suivant s'il y vient
+    avant eux (:func:`_seul`).
+
+    Chacun est une fonction d'un module et ses arguments
+    (``functools.partial``), que la mémoire garde sous la même clé que le bloc :
+    les processus se lancent à neuf (``spawn``). Un raccourci, et rien d'autre :
+    sans mémoire, rien ne part, et un calcul qui échoue se refait, et dit son
+    erreur, là où il se demande."""
+    processus = processus_d_avance()
+    manquants = ([calcul for calcul in calculs if _manque(calcul)]
+                 if _active() and (executeur or processus) else [])
+    pool = None
+    if manquants and executeur is None:
+        pool = executeur = ProcessPoolExecutor(
+            max_workers=min(processus, len(manquants)),
+            mp_context=multiprocessing.get_context("spawn"))
+    try:
+        for calcul in manquants:
+            executeur.submit(_faire, calcul)
+        yield
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=False, cancel_futures=True)
 
 
 # -- les calculs gardés --------------------------------------------------------

@@ -8,6 +8,7 @@ factices qui se comptent."""
 
 from __future__ import annotations
 
+import functools
 import gzip
 import json
 import multiprocessing
@@ -1493,6 +1494,47 @@ def test_tout_va_bien(monkeypatch, capsys):
     assert retenues == []
 
 
+@pytest.mark.parametrize("arguments, vide, lancees", [
+    ([], True, ["mesures_accueil.py --verifier", "verifier_prose.py"]),
+    (["--verifier"], True, ["mesures_accueil.py --verifier", "verifier_prose.py"]),
+    ([], False, []), (["--sequentiel"], True, []), (["--prose"], True, []),
+    (["--etapes"], True, [])])
+def test_a_memoire_vide_les_calculs_des_dernieres_etapes_partent_au_debut(
+        monkeypatch, capsys, arguments, vide, lancees):
+    """Le modèle a changé, et tout se recalcule : l'accueil et la prose, qui
+    attendaient leur tour pour faire lancer cinq minutes de calculs, se jouent à
+    blanc dès le début, sans rien écrire, et rien n'en reste à la fin."""
+    en_cours, passes = [], []
+
+    class Processus:
+        def __init__(self, commande, **options):
+            # Un groupe à lui, que l'on arrête avec ses calculs ; une session à
+            # lui ferait oublier sa priorité (le partage des cœurs de Linux).
+            assert options["preexec_fn"] is os.setpgrp
+            assert not options.get("start_new_session")
+            self.pid = 100 + len(passes)
+            passes.append(" ".join(Path(mot).name for mot in commande[4:]))
+            assert commande[:2] == ["nice", "-n"] and commande[3] == sys.executable
+            en_cours.append(self.pid)
+
+        def poll(self):
+            return None
+
+        def wait(self):
+            assert self.pid not in en_cours
+
+    def regenere(*_, **__):
+        assert len(en_cours) == len(lancees), "partis avant la première étape"
+        return 0
+
+    monkeypatch.setattr(regenerer.memoire, "vide", lambda: vide)
+    monkeypatch.setattr(regenerer.subprocess, "Popen", Processus)
+    monkeypatch.setattr(regenerer.os, "killpg", lambda groupe, _: en_cours.remove(groupe))
+    monkeypatch.setattr(regenerer, "regenerer", regenere)
+    assert regenerer.main(arguments) == 0
+    assert passes == lancees and en_cours == []
+
+
 # -- le résumé des témoins -----------------------------------------------------
 
 
@@ -1770,6 +1812,22 @@ def test_un_calcul_ne_se_fait_qu_une_fois_a_la_fois(monkeypatch, memoire_isolee)
     assert rendus == [42.0, 42.0]
 
 
+def test_la_memoire_est_vide_tant_que_rien_ne_se_garde_sous_l_empreinte_du_jour(
+        monkeypatch, memoire_isolee):
+    """Et jamais vide quand rien ne s'y garde : il n'y a rien à faire d'avance."""
+    monkeypatch.setattr(memoire_isolee, "empreinte", lambda: "e1")
+    assert memoire_isolee.vide()
+    memoire_isolee.memoriser(("essai", 1), lambda: 1.0)
+    assert not memoire_isolee.vide()
+    monkeypatch.setattr(memoire_isolee, "empreinte", lambda: "e2")
+    assert memoire_isolee.vide()
+    monkeypatch.setenv(memoire_isolee.SANS_MEMOIRE, "1")
+    assert not memoire_isolee.vide()
+    monkeypatch.delenv(memoire_isolee.SANS_MEMOIRE)
+    monkeypatch.setattr(memoire_isolee, "empreinte", lambda: None)
+    assert not memoire_isolee.vide()
+
+
 def test_un_verrou_qui_ne_se_leve_pas_n_empeche_pas_de_calculer(monkeypatch, memoire_isolee):
     """Au-delà de l'attente permise, chacun calcule pour soi, comme avant."""
     monkeypatch.setattr(memoire_isolee, "empreinte", lambda: "e1")
@@ -1784,6 +1842,126 @@ def test_un_verrou_qui_ne_se_leve_pas_n_empeche_pas_de_calculer(monkeypatch, mem
     finally:
         memoire_isolee._deverrouiller(tenu)
         os.close(tenu)
+
+
+class _Executeur(ThreadPoolExecutor):
+    """Des fils au lieu de processus, qui disent les calculs qu'on leur confie."""
+
+    def __init__(self, nombre: int):
+        super().__init__(nombre)
+        self.soumis = []
+
+    def submit(self, fonction, *arguments):
+        self.soumis.append(arguments)
+        return super().submit(fonction, *arguments)
+
+
+def test_des_calculs_se_font_d_avance_et_ensemble(monkeypatch, memoire_isolee):
+    """La fabrique froide faisait l'un après l'autre, sur un seul cœur, des
+    coûts qui ne se lisent pas : sept minutes (mesure du 28 décembre 2026).
+    Sous ``d_avance``, ceux que la mémoire n'a pas partent ensemble, et le bloc
+    relit chacun, ou attend celui qui se fait. Ces deux-ci s'attendent l'un
+    l'autre : l'un après l'autre, ils n'aboutiraient pas."""
+    import threading
+
+    monkeypatch.setattr(memoire_isolee, "empreinte", lambda: "e1")
+    faits, rendez_vous = [], threading.Barrier(2, timeout=20)
+
+    def demander(lettre, attendre=True):
+        def calcul():
+            faits.append(lettre)
+            if attendre:
+                rendez_vous.wait()
+            return lettre.upper()
+        return memoire_isolee.memoriser(("essai", lettre), calcul)
+
+    demander("a", attendre=False)
+    calculs = [functools.partial(demander, lettre) for lettre in "abc"]
+    with _Executeur(2) as pool, memoire_isolee.d_avance(calculs, pool):
+        assert [calcul() for calcul in calculs] == ["A", "B", "C"]
+    assert sorted(faits) == ["a", "b", "c"]
+    assert [calcul for calcul, in pool.soumis] == calculs[1:]
+
+
+def test_un_calcul_d_avance_qui_echoue_se_dit_a_la_demande(monkeypatch, memoire_isolee):
+    """Un raccourci n'échoue pas : l'erreur se dit là où le calcul se demande."""
+    monkeypatch.setattr(memoire_isolee, "empreinte", lambda: "e1")
+
+    def casse():
+        raise ValueError("modèle cassé")
+
+    calcul = functools.partial(memoire_isolee.memoriser, ("essai", 1), casse)
+    with _Executeur(1) as pool, memoire_isolee.d_avance([calcul], pool):
+        assert memoire_isolee.memoriser(("essai", 2), lambda: 2.0) == 2.0
+        with pytest.raises(ValueError, match="modèle cassé"):
+            calcul()
+    assert len(pool.soumis) == 1
+
+
+def test_sans_memoire_rien_ne_se_fait_d_avance(monkeypatch, memoire_isolee):
+    """Ce qu'un autre processus calculerait, celui-ci ne saurait pas le relire :
+    il le referait."""
+    monkeypatch.setenv(memoire_isolee.SANS_MEMOIRE, "1")
+    calcul = functools.partial(memoire_isolee.memoriser, ("essai", 1), lambda: 1.0)
+    with _Executeur(1) as pool, memoire_isolee.d_avance([calcul], pool):
+        assert calcul() == 1.0
+    assert pool.soumis == []
+
+
+def test_un_processus_neuf_sait_faire_un_calcul_d_avance():
+    """Les processus se lancent à neuf (``spawn``) : le calcul leur vient par
+    son nom, et ils n'en rendent rien, la mémoire le garde."""
+    with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
+        assert pool.submit(memoire._faire, functools.partial(memoire.nom, ("essai",))).result(
+            timeout=300) is None
+        # Un processus qu'un pool a lancé n'en lance pas à son tour.
+        assert pool.submit(memoire.processus_d_avance).result(timeout=300) == 0
+
+
+@pytest.fixture
+def calculs_lances(monkeypatch):
+    """Ce qu'un script demande à ``memoire.d_avance``, qui ne lance rien."""
+    lances = []
+
+    @contextmanager
+    def d_avance(calculs, executeur=None):
+        lances.extend(calculs)
+        yield
+
+    monkeypatch.setattr(memoire, "d_avance", d_avance)
+    return lances
+
+
+def test_le_paquet_fait_d_avance_les_couts_qu_il_compare(monkeypatch, calculs_lances):
+    """Le coût central, puis les deux variantes d'espérance de vie, celles de
+    fécondité et de migrations, et les avantages : huit calculs que le bilan et
+    les agrégats lisent, et qui ne se lisent pas."""
+    import construire_donnees
+
+    monkeypatch.setattr(construire_donnees, "sorties", lambda: {})
+    assert construire_donnees.main(["--verifier"]) == 0
+    assert [(calcul.func, calcul.args[0].hypothese_esperance_vie, calcul.keywords)
+            for calcul in calculs_lances] == [
+        (memoire.cout, "centrale", {}), (memoire.avantages, "centrale", {}),
+        (memoire.cout, "basse", {}), (memoire.cout, "haute", {}),
+        *((memoire.cout, "centrale", {"demographie": variante}) for variante in (
+            "fecondite_basse", "fecondite_haute", "migrations_basse", "migrations_haute"))]
+
+
+def test_les_mesures_de_l_accueil_se_font_d_avance(monkeypatch, calculs_lances):
+    """Le coût central, la fusion, la variante prospective et les deux lectures
+    du stock : cinq études, chacune gardée, et qui ne se lisent pas."""
+    import mesures_accueil
+
+    from retraite_notionnelle.config import Parametres
+
+    etudes = mesures_accueil.etudes(Parametres())
+    monkeypatch.setattr(mesures_accueil, "etudes", lambda parametres: {
+        nom: (lambda nom=nom: nom) for nom in etudes})
+    monkeypatch.setattr(mesures_accueil, "lire", lambda parametres, lues: lues)
+    assert mesures_accueil.mesures() == {nom: nom for nom in etudes}
+    assert len(calculs_lances) == len(etudes) == 5
+    pickle.dumps(list(etudes.values()))      # un processus neuf les reçoit
 
 
 def _garder(memoire_, calcul, argument, fichiers_lus=()):

@@ -31,6 +31,14 @@ ancrés, qui prenaient trois minutes, en prennent moins d'une quand le modèle a
 bougé, et un quart sinon : leurs calculs lourds se font en parallèle et se
 gardent sur le disque (``mesures_prose.py`` ; feuille de route, action 135).
 
+LES CALCULS LOURDS N'ATTENDENT PAS LEUR ÉTAPE. Un changement du modèle vide la
+mémoire des calculs (``retraite_notionnelle/memoire.py``), et une vingtaine de
+coûts et d'études se refont, sept minutes d'un cœur, dont aucun ne lit ce que
+les étapes écrivent. Le paquet et l'accueil font les leurs ensemble
+(``memoire.d_avance``) ; l'accueil et la prose se jouent d'abord à blanc, dès le
+début, à basse priorité (:func:`calculs_d_avance`), sur les cœurs que les
+étapes laissent, et chacune, à son tour, relit ce qui est fait.
+
 UNE ÉTAPE INCHANGÉE NE SE RELANCE PAS. Le paquet, les témoins, le chiffrage
 et les chiffres ancrés gardent, à la fin d'une régénération, l'empreinte de ce
 qu'ils lisent et écrivent (``retraite_notionnelle/fabrique.py``) : une
@@ -47,14 +55,17 @@ Ce que les témoins ont bougé se lit ensuite par ``scripts/resumer_temoins.py``
 from __future__ import annotations
 
 import argparse
+import os
+import signal
 import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from retraite_notionnelle import fabrique
+from retraite_notionnelle import fabrique, memoire
 
 RACINE = Path(__file__).resolve().parents[1]
 
@@ -122,6 +133,12 @@ TEMPS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
 TEMPS_PROSE: tuple[tuple[tuple[Etape, ...], ...], ...] = (
     ((TABLEAU_DE_BORD, PROSE, CONSERVATION),),
 )
+
+
+#: Les étapes qui se jouent à blanc dès le début quand la mémoire des calculs
+#: est vide, et leur priorité (``nice``) : l'accueil, que les témoins attendent,
+#: avant la prose, qui vient la dernière.
+A_BLANC = ((ACCUEIL, 5), (PROSE, 10))
 
 
 def etapes(temps=TEMPS) -> list[Etape]:
@@ -210,6 +227,34 @@ def regenerer(temps=TEMPS, verifier: bool = False, sequentiel: bool = False) -> 
     return 0
 
 
+@contextmanager
+def calculs_d_avance():
+    """Le temps d'une régénération à mémoire vide, les étapes d':data:`A_BLANC`
+    se jouent sans rien écrire, pour les seuls calculs lourds qu'elles font et
+    que la mémoire garde : un calcul ne se fait qu'une fois à la fois, et
+    l'étape, à son tour, le relit ou l'attend. Ce qu'elles rendent ne compte
+    pas, les fichiers qu'elles lisent se refaisant sous elles, et ce qu'il en
+    reste à la fin s'arrête."""
+    lancees = []
+    if os.name == "posix" and memoire.vide():
+        for etape, priorite in A_BLANC:
+            lancees.append(subprocess.Popen(
+                ["nice", "-n", str(priorite), sys.executable,
+                 str(RACINE / "scripts" / etape.script), *etape.verifier],
+                cwd=RACINE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                # Un groupe à lui, que l'on arrête avec ses calculs, et non une
+                # session : Linux partage les cœurs entre sessions sans lire
+                # la priorité, et celles-ci en prenaient les deux tiers.
+                preexec_fn=os.setpgrp))
+    try:
+        yield
+    finally:
+        for lancee in lancees:
+            if lancee.poll() is None:
+                os.killpg(lancee.pid, signal.SIGTERM)
+            lancee.wait()
+
+
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     analyseur.add_argument("--verifier", action="store_true",
@@ -229,7 +274,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{rang}. " + " → ".join(
                     f"{e.nom} ({e.script} : {e.ecrit})" for e in suite))
         return 0
-    return regenerer(temps, verifier=arguments.verifier, sequentiel=arguments.sequentiel)
+    if arguments.prose or arguments.sequentiel:
+        return regenerer(temps, verifier=arguments.verifier, sequentiel=arguments.sequentiel)
+    with calculs_d_avance():
+        return regenerer(temps, verifier=arguments.verifier)
 
 
 if __name__ == "__main__":

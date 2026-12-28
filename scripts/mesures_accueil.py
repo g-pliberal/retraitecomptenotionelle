@@ -18,6 +18,7 @@ la précision où l'accueil l'écrit ; ces tests restent, et la tiennent.
 from __future__ import annotations
 
 import argparse
+import functools
 import re
 import sys
 from pathlib import Path
@@ -47,32 +48,51 @@ PRECISIONS = {
 LIGNE = re.compile(r"^(\s+)([a-z_0-9]+): (-?\d+(?:\.\d+)?),$", re.M)
 
 
-def mesures() -> dict[str, float]:
-    """Les mesures, refaites comme leurs tests les refont."""
+def etudes(parametres) -> dict[str, functools.partial]:
+    """Les études que les mesures lisent, une demi-minute chacune : la mémoire
+    les garde, et elles ne se lisent pas l'une l'autre. Le coût central vient le
+    dernier : le paquet et le chiffrage le font au même moment."""
     sys.path.insert(0, str(RACINE / "scripts"))
     import proposition_prospective
     import solde_fusion
     import stock_age_legal
 
-    from retraite_notionnelle import cout as C
     from retraite_notionnelle import memoire
-    from retraite_notionnelle.config import RACINE_DONNEES, Parametres
-    from retraite_notionnelle.donnees.tva import AssietteTva
     from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
+
+    simulateur = SimulateurDeDonnees(parametres).pour_la_projection()
+    return {
+        "fusion": functools.partial(
+            solde_fusion.calculer, solde_fusion.hypotheses(simulateur, 2026)["A"], parametres),
+        "prospective": functools.partial(proposition_prospective.calculer, True, parametres),
+        "age_assure": functools.partial(stock_age_legal.calculer, "reference", parametres),
+        "droit_commun": functools.partial(stock_age_legal.calculer, "droit_commun", parametres),
+        "reference": functools.partial(memoire.cout, parametres),
+    }
+
+
+def mesures() -> dict[str, float]:
+    """Les mesures, refaites comme leurs tests les refont."""
+    from retraite_notionnelle import Parametres, memoire
+
+    parametres = Parametres()
+    a_faire = etudes(parametres)
+    with memoire.d_avance(a_faire.values()):
+        return lire(parametres, {nom: etude() for nom, etude in a_faire.items()})
+
+
+def lire(parametres, etudes_faites: dict) -> dict[str, float]:
+    """Ce que les mesures tirent des études de :func:`etudes`."""
+    from retraite_notionnelle import cout as C
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.tva import AssietteTva
     from retraite_notionnelle.somme import somme_ordonnee
 
     liberal = "notionnel_liberal"
-    parametres = Parametres()
-    reference = memoire.cout(parametres)
-    solde, dette = reference.solde, reference.dette
+    solde, dette = etudes_faites["reference"].solde, etudes_faites["reference"].dette
     plus_bas = min(solde.projetees(), key=lambda ligne: ligne.coefficient(liberal))
-    simulateur = SimulateurDeDonnees(parametres).pour_la_projection()
-    fusion = solde_fusion.calculer(
-        solde_fusion.hypotheses(simulateur, 2026)["A"], parametres)
+    fusion = etudes_faites["fusion"]
     lectures = fusion.lectures[C.CONVENTION_ASSIETTE]
-    prospective = proposition_prospective.calculer(True, parametres)
-    age_assure = stock_age_legal.calculer("reference", parametres)
-    droit_commun = stock_age_legal.calculer("droit_commun", parametres)
     projection = [ligne for ligne in solde.annees if 2026 <= ligne.annee <= C.HORIZON]
     return {
         "taux_regime_unique": fusion.taux_effectif * 100,
@@ -92,9 +112,10 @@ def mesures() -> dict[str, float]:
         "recettes_hors_travail": 100 * somme_ordonnee(
             ligne.recettes_affectees_de(liberal) for ligne in projection) / len(projection),
         "solde_moyen_prospectif":
-            prospective.lectures[proposition_prospective.LIBERAL].solde_moyen * 100,
-        "cout_diviseur_age_legal": (age_assure.lectures[liberal].solde_moyen
-                                    - droit_commun.lectures[liberal].solde_moyen) * 100,
+            etudes_faites["prospective"].lectures[liberal].solde_moyen * 100,
+        "cout_diviseur_age_legal": (
+            etudes_faites["age_assure"].lectures[liberal].solde_moyen
+            - etudes_faites["droit_commun"].lectures[liberal].solde_moyen) * 100,
     }
 
 

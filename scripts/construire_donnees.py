@@ -33,6 +33,7 @@ modification des données — le test ``test_le_paquet_est_a_jour`` y veille.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 from pathlib import Path
@@ -2851,6 +2852,39 @@ def _bilan(contexte=None, paquet: bytes | None = None) -> dict:
     }
 
 
+#: Les hypothèses que la page Coût compare, pour chaque composante de la
+#: projection démographique, dans l'ordre de son tableau.
+HYPOTHESES = ("basse", "centrale", "haute")
+
+
+def _variantes(base) -> dict[tuple[str, str], functools.partial]:
+    """Le coût sous chaque hypothèse que la page Coût compare à celle de
+    ``base`` : l'espérance de vie de l'INSEE (action 138, étape 7), puis la
+    fécondité et les migrations, que le diviseur ne lit pas. Six calculs que
+    ``memoire`` garde, et qui ne se lisent pas l'un l'autre."""
+    from retraite_notionnelle import memoire
+
+    return {
+        **{("esperance_vie", hypothese): functools.partial(
+            memoire.cout, base.avec(hypothese_esperance_vie=hypothese))
+           for hypothese in HYPOTHESES if hypothese != base.hypothese_esperance_vie},
+        **{(composante, hypothese): functools.partial(
+            memoire.cout, base, demographie=f"{composante}_{hypothese}")
+           for composante in ("fecondite", "migrations")
+           for hypothese in HYPOTHESES if hypothese != "centrale"},
+    }
+
+
+def calculs_lourds(base) -> list[functools.partial]:
+    """Ce que le bilan et les agrégats demandent de plus long : le coût central,
+    que presque tout attend, les avantages, puis les variantes. :func:`main` les
+    fait d'avance, ensemble (``memoire.d_avance``)."""
+    from retraite_notionnelle import memoire
+
+    return [functools.partial(memoire.cout, base), functools.partial(memoire.avantages, base),
+            *_variantes(base).values()]
+
+
 def _agregats(contexte=None, paquet: bytes | None = None) -> dict:
     """Ce que les trois pages qui agrègent lisent du modèle, sous la référence.
 
@@ -2929,6 +2963,7 @@ def _agregats(contexte=None, paquet: bytes | None = None) -> dict:
     decalees = {decalage: calculer_dette(cout.solde, cout.avenir, simulateur.courbe_taux,
                                          decalage)
                 for decalage in (-ecart, ecart)}
+    variantes = {cle: calcul() for cle, calcul in _variantes(contexte.base).items()}
     reserves = Reserves.charger(contexte.base.racine_donnees)
     return {
         # LE COÛT AGRÉGÉ : le passé et l'avenir de chaque système, le bilan
@@ -2952,22 +2987,13 @@ def _agregats(contexte=None, paquet: bytes | None = None) -> dict:
         },
         # LE COÛT SOUS LES TROIS HYPOTHÈSES D'ESPÉRANCE DE VIE DE L'INSEE
         # (action 138, étape 7) : la page Coût, calculée sous la centrale,
-        # dit dans un tableau ce que les deux variantes en déplacent.
-        "esperance_vie": figer_variantes(
-            {hypothese: (cout if hypothese == contexte.base.hypothese_esperance_vie
-                         else memoire.cout(contexte.base.avec(
-                             hypothese_esperance_vie=hypothese)))
-             for hypothese in ("basse", "centrale", "haute")},
-            list(pages.SCENARIOS_MONTRES), pages.ANNEES_ESPERANCE_VIE),
-        # ET SOUS LES VARIANTES DE FÉCONDITÉ ET DE MIGRATIONS, que le diviseur
-        # ne lit pas : la même table, de ``memoire.cout(demographie=...)``.
+        # dit dans un tableau ce que les deux variantes en déplacent. Et sous
+        # les variantes de fécondité et de migrations : la même table.
         **{composante: figer_variantes(
-            {hypothese: (cout if hypothese == "centrale"
-                         else memoire.cout(contexte.base,
-                                           demographie=f"{composante}_{hypothese}"))
-             for hypothese in ("basse", "centrale", "haute")},
+            {hypothese: variantes.get((composante, hypothese), cout)
+             for hypothese in HYPOTHESES},
             list(pages.SCENARIOS_MONTRES), pages.ANNEES_ESPERANCE_VIE)
-           for composante in ("fecondite", "migrations")},
+           for composante in ("esperance_vie", "fecondite", "migrations")},
         # LE BILAN DU COMPTE, À LA MANIÈRE SUÉDOISE (action 138, étape 19) : ce
         # que chaque système doit au titre des droits acquis, et ce que ses
         # cotisations et ses réserves peuvent porter, à la dernière année dont
@@ -3196,8 +3222,10 @@ def main(argv: list[str] | None = None) -> int:
         help="ne rien écrire ; échouer si les fichiers versionnés sont périmés",
     )
     arguments = analyseur.parse_args(argv)
+    from retraite_notionnelle import Parametres, memoire
 
-    attendus = sorties()
+    with memoire.d_avance(calculs_lourds(Parametres())):
+        attendus = sorties()
 
     if arguments.verifier:
         for chemin, contenu in attendus.items():

@@ -2091,12 +2091,12 @@ def _lourd(fonction: str, *arguments):
 
 
 def _processus() -> int:
-    if os.environ.get(PROCESSUS):
-        return int(os.environ[PROCESSUS])
-    try:
-        return len(os.sched_getaffinity(0))
-    except AttributeError:       # hors de Linux
-        return os.cpu_count() or 1
+    """Un par cœur, et aucun là où un précalcul n'en lance pas
+    (``memoire.processus_d_avance``) ; :data:`PROCESSUS` en dit un autre nombre."""
+    from retraite_notionnelle import memoire
+
+    possibles = memoire.processus_d_avance()
+    return int(os.environ[PROCESSUS]) if possibles and os.environ.get(PROCESSUS) else possibles
 
 
 def _prechauffer(arguments: list[str], executeur: Executor | None = None) -> None:
@@ -2112,14 +2112,8 @@ def _prechauffer(arguments: list[str], executeur: Executor | None = None) -> Non
     son erreur.
     """
     global _DECOUVERTE
-    principal = getattr(sys.modules.get("__main__"), "__file__", None)
-    if executeur is None and (_processus() <= 1 or multiprocessing.parent_process()
-                              or (principal and not os.path.exists(principal))):
-        # À un processus, rien à faire ensemble ; un processus du précalcul — de
-        # n'importe quel pool — n'en lance pas un à son tour ; et un script lu
-        # sur l'entrée standard (``python -``) ne se relit pas dans un processus
-        # neuf : tout s'y calcule à la demande.
-        return
+    if executeur is None and _processus() <= 1:
+        return                   # rien à faire ensemble : tout se calcule à la demande
     soumis: dict[str, Future] = {}
     recus: set[str] = set()
     pool = None
