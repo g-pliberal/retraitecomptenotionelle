@@ -136,8 +136,8 @@ def test_le_menu_des_statuts_est_groupe_par_famille(page):
 
     second = re.search(r'<select id="metier2_statut".*?</select>', texte, re.S).group(0)
     assert re.findall(r'<optgroup label="([^"]+)">', second)[-1] == "Sans emploi"
-    assert second.startswith('<select id="metier2_statut" name="metier2_statut">'
-                             '<option value="" selected>— aucun —</option><optgroup')
+    assert re.match('<select id="metier2_statut" name="metier2_statut"[^>]*>'
+                    '<option value="" selected>— aucun —</option><optgroup', second)
 
 
 def test_la_page_cas_types_ouvre_sur_la_proposition():
