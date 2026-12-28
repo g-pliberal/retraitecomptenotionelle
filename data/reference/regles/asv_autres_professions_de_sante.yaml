@@ -339,15 +339,6 @@ approximations:
     pour la sage-femme, 229 €, quand le texte d'avant en faisait une fois et demie le
     forfait d'accouchement simple (D. 645-2)
   effet: non mesuré
-- version: [regimes_en_lettres_cles]
-  ecart: >-
-    les points acquis avant 2006 sont servis à la valeur de service des points d'après,
-    la seule que le modèle connaisse par régime, quand les décrets de 2007 et de 2008
-    leur en donnent une par tranche d'années : pour l'auxiliaire médical, de 2,30 € pour
-    les points de 1960 à 1975 à 1,60 € pour ceux de 1998 à 2005, à compter de 2011 ; pour
-    le directeur de laboratoire, de 0,35 à 1,40 € en 2008, plus hautes que celle des
-    points d'après ; pour le chirurgien-dentiste, une grille par année d'acquisition
-  effet: non mesuré
 - version: [regimes_en_lettres_cles, forfaits_en_euros, quatre_forfaits]
   ecart: >-
     le partage du forfait et de l'ajustement avec l'assurance maladie, lu pour 2025 au
@@ -412,9 +403,7 @@ approximations:
 - version: [forfaits_en_euros, quatre_forfaits]
   ecart: >-
     les forfaits et les valeurs de service fixés en euros sont projetés sur les prix entre
-    deux textes ; la valeur de service de la sage-femme, 6,10 € en 2025, est ramenée aux
-    autres années par les prix, quand le décret la fige en euros pour les points liquidés
-    depuis 2012 ; le forfait du directeur de laboratoire, revalorisé depuis 2023 sur le
+    deux textes ; le forfait du directeur de laboratoire, revalorisé depuis 2023 sur le
     coefficient de L. 161-25 majoré de deux points, et sa valeur de service, minorée d'un
     demi-point depuis 2022, suivent les prix
   effet: non mesuré
@@ -523,6 +512,12 @@ code:
     part_assurance_maladie_taux, valeur_point_euros, valeur_point_annee
   tests: [tests/test_pcv_sante.py, tests/temoins/simulations.json]
 historique:
+- >-
+  2026-12-27 — deux approximations levées : la valeur des points d'avant 2006 est aux
+  fiches asv_auxiliaires_medicaux_valeur_de_service,
+  asv_chirurgiens_dentistes_valeur_de_service et
+  asv_directeurs_laboratoire_valeur_de_service depuis l'action 191 ; celle de la
+  sage-femme, 6,10 € en euros courants, à asv_sages_femmes_valeur_de_service (action 193).
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : l'inventaire nomme les cinq
   professions de l'ASV, et la fiche de régime ne porte que les médecins. Les quatre

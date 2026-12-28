@@ -3238,8 +3238,8 @@ export function serviceParTranche(moteur, periode, carriere, credits, code, serv
   if (!periode.valeur_par_tranche || !(points > 0)) {
     return null;
   }
-  const regle = moteur.fichesDatees.regle(
-    periode.valeur_par_tranche, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+  const jour = dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET;
+  const regle = moteur.fichesDatees.regle(periode.valeur_par_tranche, jour);
   if (regle === null) {
     throw new Error(`${periode.valeur_par_tranche} : aucune version à la date d'effet`);
   }
@@ -3247,14 +3247,7 @@ export function serviceParTranche(moteur, periode, carriere, credits, code, serv
   if (tranches.length === 0) {
     return null;
   }
-  let facteur = 1.0;
-  if (regle.revalorisation_des_tranches === "comme_le_point") {
-    facteur = valeurPointFiche(moteur, periode, anneeLiquidation)
-      / valeurPointFiche(moteur, periode, regle.revalorisees_depuis);
-  } else if (regle.revalorisation_des_tranches !== "aucune") {
-    throw new Error(`${periode.valeur_par_tranche} : revalorisation des tranches `
-      + `${regle.revalorisation_des_tranches} inconnue`);
-  }
+  const facteur = facteurDeLaGrille(moteur, periode, periode.valeur_par_tranche, regle, jour);
   const acquis = tranches.map(() => 0.0);
   for (const [regime, annee, credites] of credits) {
     if (regime !== code) {
@@ -3289,6 +3282,30 @@ export function serviceParTranche(moteur, periode, carriere, credits, code, serv
 }
 
 /**
+ * Ce que les valeurs d'une grille ont pris au jour `jour` (AAAA-MM-JJ) depuis
+ * l'année `revalorisees_depuis` qui les a fixées : rien (`aucune`) ; la hausse
+ * du point du régime (`comme_le_point`) ; ou, chaque `revalorisees_chaque`
+ * (mois et jour), les prix de l'année écoulée (`prix_de_l_annee_ecoulee`).
+ */
+function facteurDeLaGrille(moteur, periode, fiche, regle, jour) {
+  const annee = Number(jour.slice(0, 4));
+  switch (regle.revalorisation_des_tranches) {
+    case "aucune":
+      return 1.0;
+    case "comme_le_point":
+      return valeurPointFiche(moteur, periode, annee)
+        / valeurPointFiche(moteur, periode, regle.revalorisees_depuis);
+    case "prix_de_l_annee_ecoulee": {
+      const derniere = jour.slice(5) < regle.revalorisees_chaque ? annee - 1 : annee;
+      return moteur.macro.coefficientPrix(regle.revalorisees_depuis - 1, derniere - 1);
+    }
+    default:
+      throw new Error(`${fiche} : revalorisation des tranches `
+        + `${regle.revalorisation_des_tranches} inconnue`);
+  }
+}
+
+/**
  * La fiche de la valeur de service par tranche du régime (`valeur_par_tranche`
  * de sa dernière période qui en nomme une), que la pension servie suit à
  * chaque exercice ; `null` sans grille.
@@ -3313,10 +3330,10 @@ export function ficheDeLaGrille(regime) {
  * art. 3).
  *
  * La version de la fiche en vigueur au jour donne la grille de l'exercice :
- * `tranches` pour les points liquidés depuis la réforme ;
- * `tranches_des_liquidees_avant` pour une pension liquidée avant
- * `liquidees_avant`, la valeur du I des décrets. Les points hors des tranches
- * ont la valeur de service du régime au jour (`servi`). `points` : tous les
+ * `selon_la_liquidation`, de la plus ancienne classe à la plus récente, les
+ * `tranches` des pensions liquidées avant `liquidees_avant` ; `tranches`,
+ * celles des autres. Les points hors des tranches ont la valeur de service du
+ * régime au jour (`servi`). `points` : tous les
  * points de la pension ; `parAnnee` : `[année, points]` acquis chaque année.
  * Rend null quand le régime n'a pas de période au jour.
  */
@@ -3331,16 +3348,9 @@ export function valeurDeLExercice(moteur, regime, fiche, jour, liquidee, points,
   if (regle === null) {
     throw new Error(`${fiche} : aucune version au ${jour}`);
   }
-  const avant = regle.liquidees_avant ?? null;
-  const tranches = (avant !== null && liquidee < avant
-    ? regle.tranches_des_liquidees_avant : regle.tranches) ?? [];
-  let facteur = 1.0;
-  if (regle.revalorisation_des_tranches === "comme_le_point") {
-    facteur = service / valeurPointFiche(moteur, periode, regle.revalorisees_depuis);
-  } else if ((regle.revalorisation_des_tranches ?? "aucune") !== "aucune") {
-    throw new Error(`${fiche} : revalorisation des tranches `
-      + `${regle.revalorisation_des_tranches} inconnue`);
-  }
+  const classe = (regle.selon_la_liquidation ?? []).find((c) => liquidee < c.liquidees_avant);
+  const tranches = (classe ?? regle).tranches ?? [];
+  const facteur = facteurDeLaGrille(moteur, periode, fiche, regle, jour);
   let montant = 0.0;
   let rangees = 0.0;
   for (const [acquis, credites] of parAnnee) {

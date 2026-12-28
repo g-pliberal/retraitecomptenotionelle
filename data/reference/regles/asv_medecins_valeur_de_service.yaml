@@ -1,0 +1,422 @@
+schema_version: 1
+id: asv_medecins_valeur_de_service
+intitule: >-
+  Prestations complémentaires de vieillesse des médecins : depuis le second semestre de 2012,
+  la valeur du point d'une pension en cours tient à la date de sa liquidation — 14,63 € en
+  2025 pour les points d'avant 2006 liquidés jusqu'en 2010, 13,58 € jusqu'en 2016, 11,82 €
+  depuis — et le décret la fixe exercice par exercice, sans indexation.
+domaine: points
+regimes: [asv_conventionnes]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension, qui choisit la classe de liquidation
+- l'année d'acquisition de chaque point, avant 2006 ou depuis
+- la valeur de service du régime (`servi` de `regimes/asv_conventionnes.yaml`), celle des
+  points liquidés depuis 2017
+- l'exercice de chaque échéance de la pension servie, qui lit la version de ce jour
+ecrit:
+- >-
+  la valeur de service de l'exercice de chaque échéance de la pension servie, selon sa date
+  de liquidation : la revalorisation servie mène la pension par son rapport à la valeur de
+  sa date d'effet ; à la liquidation, la valeur du régime, que cette fiche ne change pas
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: une_valeur_pour_tous_les_points
+  statut: lue
+  textes:
+  - id: LEGIARTI000024853556
+    article: décret n° 2011-1644 du 25 novembre 2011, article 4
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « 15,55 euros pour le premier semestre de l'exercice 2012 » (I ; II, 1° et 2° ; III)
+  bornes:
+    liquidation.date_effet: [null, 2012-07-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+    droit: >-
+      une seule valeur de service pour tous les points, celle du régime au jour (`servi`),
+      quelle que soit la date de liquidation : le tarif de la consultation au 1er janvier
+      jusqu'en 1993, 100 F revalorisés comme les pensions du régime général jusqu'en mars
+      1999, puis 102 F, 15,55 € jusqu'au 30 juin 2012 (décret n° 72-968, article 2, à la
+      fiche asv_medecins_points)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: decret_de_2011_second_semestre_2012
+  statut: lue
+  textes:
+  - id: LEGIARTI000024853556
+    article: décret n° 2011-1644 du 25 novembre 2011, article 4
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « 15,25 euros pour le second semestre de l'exercice 2012 » (I ; II, 1°) ; « 13 euros à
+      compter du second semestre de l'exercice 2012 » (II, 2° ; III)
+  bornes:
+    liquidation.date_effet: [2012-07-01, 2013-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 15.25}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.0}
+    droit: >-
+      15,25 € pour les points d'avant 2006 liquidés jusqu'en 2010, 13 € pour les autres
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: decret_de_2011_exercice_2013
+  statut: lue
+  textes:
+  - id: LEGIARTI000024853556
+    article: décret n° 2011-1644 du 25 novembre 2011, article 4
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « 14,80 euros pour l'exercice 2013 » (I ; II, 1°)
+  bornes:
+    liquidation.date_effet: [2013-01-01, 2014-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.80}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.0}
+    droit: >-
+      14,80 € et 13 €
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: decret_de_2011_exercice_2014
+  statut: lue
+  textes:
+  - id: LEGIARTI000024853556
+    article: décret n° 2011-1644 du 25 novembre 2011, article 4
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « 14,40 euros pour l'exercice 2014 » (I ; II, 1°)
+  bornes:
+    liquidation.date_effet: [2014-01-01, 2015-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.40}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.0}
+    droit: >-
+      14,40 € et 13 €
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: decret_de_2011_exercices_2015_et_2016
+  statut: lue
+  textes:
+  - id: LEGIARTI000024853556
+    article: décret n° 2011-1644 du 25 novembre 2011, article 4
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « 14 euros à compter de l'exercice 2015 » (I ; II, 1°)
+  bornes:
+    liquidation.date_effet: [2015-01-01, 2017-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.0}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.0}
+    droit: >-
+      14 € et 13 €
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: trois_dates_de_liquidation_de_2017_a_2020
+  statut: lue
+  textes:
+  - id: LEGIARTI000033090908
+    article: décret n° 2011-1644, article 4, rédaction du décret n° 2016-1198
+    en_vigueur: 2016-09-05
+    lu_le: 2026-12-27
+    citation: >-
+      « 3° S'agissant des points liquidés à compter du 1er janvier 2017 : 11,31 euros » (II) ;
+      « 1° S'agissant des points liquidés jusqu'au 31 décembre 2016 : […] 13 euros à compter
+      du second semestre de l'exercice 2012 » (III)
+  bornes:
+    liquidation.date_effet: [2017-01-01, 2021-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.0}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.0}
+      - liquidees_avant: "2017-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 13.0}
+    droit: >-
+      14 € et 13 € aux points liquidés jusqu'en 2010, 13 € à ceux de 2011 à 2016 ; depuis, la
+      valeur du régime, 11,31 €
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: trois_dates_de_liquidation_exercice_2021
+  statut: lue
+  textes:
+  - id: LEGIARTI000043529962
+    article: décret n° 2011-1644, article 4, rédaction du décret n° 2021-645
+    en_vigueur: 2021-05-24
+    lu_le: 2026-12-27
+    citation: >-
+      « 14,06 euros à compter de l'exercice 2021 » (I ; II, 1°) ; « 13,05 euros à compter de
+      l'exercice 2021 » (II, 2° ; III, 1°) ; « ces dispositions s'appliquent aux prestations
+      dues au titre des périodes courant à compter du 1er janvier 2021 »
+  bornes:
+    liquidation.date_effet: [2021-01-01, 2022-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.06}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.05}
+      - liquidees_avant: "2017-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 13.05}
+    droit: >-
+      14,06 € et 13,05 €, puis 13,05 € ; 11,36 € à la valeur du régime
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: trois_dates_de_liquidation_exercice_2022
+  statut: lue
+  textes:
+  - id: LEGIARTI000046813878
+    article: décret n° 2011-1644, article 4, rédaction du décret n° 2022-1633
+    en_vigueur: 2022-12-25
+    lu_le: 2026-12-27
+    citation: >-
+      « 14,21 euros à compter de l'exercice 2022 » (I ; II, 1°) ; « 13,19 euros à compter de
+      l'exercice 2022 » (II, 2° ; III, 1°) ; « ces dispositions s'appliquent aux cotisations
+      et aux prestations dues au titre des périodes courant à compter du 1er janvier 2022 »
+  bornes:
+    liquidation.date_effet: [2022-01-01, 2023-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.21}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.19}
+      - liquidees_avant: "2017-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 13.19}
+    droit: >-
+      14,21 € et 13,19 €, puis 13,19 € ; 11,48 € à la valeur du régime
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: trois_dates_de_liquidation_exercices_2023_et_2024
+  statut: lue
+  textes:
+  - id: LEGIARTI000048863518
+    article: décret n° 2011-1644, article 4, rédaction du décret n° 2023-1351
+    en_vigueur: 2023-12-31
+    lu_le: 2026-12-27
+    citation: >-
+      « 14,49 euros à compter de l'exercice 2023 » (I ; II, 1°) ; « 13,45 euros à compter de
+      l'exercice 2023 » (II, 2° ; III, 1°) ; « ces dispositions s'appliquent aux cotisations
+      et aux prestations dues au titre des périodes courant à compter du 1er janvier 2023 »
+  bornes:
+    liquidation.date_effet: [2023-01-01, 2025-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.49}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.45}
+      - liquidees_avant: "2017-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 13.45}
+    droit: >-
+      14,49 € et 13,45 €, puis 13,45 € ; 11,71 € à la valeur du régime
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+- id: trois_dates_de_liquidation_depuis_2025
+  statut: lue
+  textes:
+  - id: LEGIARTI000052567955
+    article: décret n° 2011-1644, article 4, rédaction du décret n° 2025-1076
+    en_vigueur: 2025-11-14
+    lu_le: 2026-12-27
+    citation: >-
+      « 14,63 euros à compter de l'exercice 2025 » (I ; II, 1°) ; « 13,58 euros à compter de
+      l'exercice 2025 » (II, 2° ; III, 1°) ; « s'appliquent aux cotisations et aux prestations
+      dues au titre des périodes courant à compter du 1er janvier 2025 »
+  bornes:
+    liquidation.date_effet: [2025-01-01, null]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: comme_le_point
+      revalorisees_depuis: 2026
+      selon_la_liquidation:
+      - liquidees_avant: "2011-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 14.63}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 13.58}
+      - liquidees_avant: "2017-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 13.58}
+    droit: >-
+      14,63 € et 13,58 €, puis 13,58 € ; 11,82 € à la valeur du régime ; passé 2026, les trois
+      suivent les prix comme elle, une projection et non une règle
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARMF : le rapport du directeur de 2012
+    (p. 83) publie les valeurs de 2012 à 2015 par date de liquidation et d'acquisition, les
+    mêmes que le décret, mais aucun montant de pension ; calculs posés au texte dans
+    `tests/test_asv_pension_servie.py`
+approximations:
+- version: [trois_dates_de_liquidation_depuis_2025]
+  ecart: >-
+    après 2026, les trois valeurs suivent celle du régime, que le modèle porte aux prix,
+    quand le texte laisse 14,63 €, 13,58 € et 11,82 € « à compter de l'exercice 2025 »
+    jusqu'au décret suivant
+  effet: aucun jusqu'en 2026 ; au-delà, la hausse des prix de la projection
+- version: [decret_de_2011_second_semestre_2012, decret_de_2011_exercice_2013,
+    decret_de_2011_exercice_2014, decret_de_2011_exercices_2015_et_2016,
+    trois_dates_de_liquidation_de_2017_a_2020, trois_dates_de_liquidation_exercice_2021,
+    trois_dates_de_liquidation_exercice_2022, trois_dates_de_liquidation_exercices_2023_et_2024,
+    trois_dates_de_liquidation_depuis_2025]
+  ecart: >-
+    « Par dérogation aux dispositions du I de l'article 4, la valeur de service […] est
+    égale, pour les 300 premiers points des pensions de réversion, à 15,55 euros »
+    (article 5, LEGIARTI000024853558) : la réversion d'une pension liquidée avant 2006
+    prend ici la valeur du I pour tous ses points
+  effet: >-
+    jusqu'à 138 € par an de moins en 2026 au conjoint survivant : 300 points × (15,55 € −
+    14,63 €) × 50 %
+textes_sans_effet:
+- id: LEGIARTI000006743830
+  article: L. 645-5 du code de la sécurité sociale
+  en_vigueur: 2006-01-01
+  motif: >-
+    renvoie au décret la valeur de service des pensions liquidées avant 2006, celle des
+    points d'avant 2006 qui ne l'étaient pas, qui « peut varier selon l'année durant laquelle
+    les points ont été acquis et selon l'année de liquidation de la pension », et celle des
+    points acquis depuis ; jusqu'en 2011, le décret n° 72-968 n'en fixe qu'une
+- id: LEGIARTI000026799784
+  article: L. 645-5 du code de la sécurité sociale
+  en_vigueur: 2012-12-19
+  motif: >-
+    ajoute qu'« une valeur de service plus favorable peut être prévue par décret pour les
+    pensions de réversion », celle de l'article 5 du décret (approximations)
+code:
+  interrupteurs:
+    valeur_par_tranche: asv_medecins_valeur_de_service
+  moteur: >-
+    `valeurDeLExercice` (liquider.js) lit la version en vigueur au jour de l'échéance, y
+    choisit la classe de la date de liquidation, et range chaque point dans la tranche de son
+    année d'acquisition ; `serviceParTranche` ne lit que `tranches`, vide, et laisse à la
+    liquidation la valeur du régime
+  javascript: >-
+    moteur/js/droit/liquider.js : valeurDeLExercice, serviceParTranche, facteurDeLaGrille ;
+    moteur/js/revalorisation.js : PensionServie.coefficient
+  parametres: >-
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches,
+    revalorisees_depuis, selon_la_liquidation ; regimes/asv_conventionnes.yaml :
+    valeur_par_tranche, valeur_point_euros, valeur_point_annee
+  tests:
+  - >-
+    tests/test_asv_pension_servie.py, test_la_pension_du_medecin_de_2008_suit_le_decret,
+    test_la_pension_du_medecin_de_2000_suit_le_decret,
+    test_la_pension_du_medecin_liquidee_depuis_2011_suit_le_decret
+  - >-
+    tests/test_asv_tranches.py, test_le_medecin_parti_au_premier_semestre_2012_a_15_55_euros
+historique:
+- >-
+  2026-12-27 — la pension en cours de service suit le décret, et non plus la hausse générale
+  des pensions (action 193).
+effet: >-
+  Médecin né en janvier 1943, 981,2 points dont 54 depuis 2006, parti en 2008 à 15 257,66 €
+  par an : le modèle lui servait 19 411,88 € en 2026, le texte 14 298,26 € (927,2 × 14,63 €
+  + 54 × 13,58 €).
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - l'article 4 à chaque décret qui le récrit, en fin d'année le plus souvent
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2011-1644 du 25 novembre 2011, articles 4 (ses six rédactions) et 5 ;
+      L. 645-5 du code de la sécurité sociale, ses deux rédactions ; dans l'index LEGI du
+      dépôt
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CARMF, rapport du directeur de 2012, p. 82-83 : le tableau des valeurs du point de 2012
+      à 2015 « avant le 1er janvier 2006 », « entre le 1er janvier 2006 et le 31 décembre
+      2010 » et « à compter du 1er janvier 2011 », le même que le décret ; p. 74 : la
+      dérogation des 300 premiers points « vise également les pensions de réversion
+      liquidées après le 1er janvier 2006 mais afférentes à des droits propres liquidés
+      avant cette date »
+    url: https://www.carmf.fr/doc/documents/rapport/rapport-du-directeur-2012.pdf
+    date: 2026-12-27
+reformes: []

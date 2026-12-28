@@ -80,9 +80,10 @@ versions:
       tranches:
       - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 2.60}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2008-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 2.6}
+      selon_la_liquidation:
+      - liquidees_avant: "2008-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 2.6}
     droit: 2,60 € pour tous les points, ceux d'avant 2006 et ceux d'après
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -106,10 +107,11 @@ versions:
       - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.60}
       - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.20}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2008-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.6}
-      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.2}
+      selon_la_liquidation:
+      - liquidees_avant: "2008-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.6}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.2}
     droit: 2,60 € pour les points d'avant 2006, 1,20 € pour les points depuis 2006
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -136,10 +138,11 @@ versions:
       - {acquis_de: 1998, acquis_jusqu_en: 2005, valeur_euros: 2.27}
       - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.20}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2008-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.54}
-      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.2}
+      selon_la_liquidation:
+      - liquidees_avant: "2008-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.54}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.2}
     droit: la valeur de chaque tranche au second semestre 2009, 1,20 € depuis 2006
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -167,9 +170,10 @@ versions:
       - {acquis_de: 1988, acquis_jusqu_en: 1997, valeur_euros: 2.13}
       - {acquis_de: 1998, acquis_jusqu_en: 2005, valeur_euros: 1.93}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2008-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.48}
+      selon_la_liquidation:
+      - liquidees_avant: "2008-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.48}
     droit: >-
       la valeur de chaque tranche pour l'exercice 2010 ; les points depuis 2006 à la valeur
       de service du régime, revalorisée sur les prix
@@ -198,9 +202,10 @@ versions:
       - {acquis_de: 1988, acquis_jusqu_en: 1997, valeur_euros: 1.90}
       - {acquis_de: 1998, acquis_jusqu_en: 2005, valeur_euros: 1.60}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2008-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.42}
+      selon_la_liquidation:
+      - liquidees_avant: "2008-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.42}
     droit: >-
       la valeur de chaque tranche, en euros courants, sans clause de revalorisation : gelée
       depuis 2011 ; les points depuis 2006 à la valeur de service du régime
@@ -259,7 +264,7 @@ code:
   javascript: >-
     moteur/js/droit/liquider.js : serviceParTranche, valeurDeLExercice ; moteur/js/revalorisation.js : PensionServie.coefficient
   parametres: >-
-    contenu.parametres de chaque version : tranches, revalorisation_des_tranches, liquidees_avant, tranches_des_liquidees_avant ; regimes/asv_auxiliaires_medicaux.yaml :
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches, selon_la_liquidation ; regimes/asv_auxiliaires_medicaux.yaml :
     valeur_par_tranche, valeur_point_euros, valeur_point_annee
   tests:
   - >-
@@ -268,6 +273,10 @@ code:
   - >-
     tests/test_asv_pension_servie.py, la pension servie à la valeur de chaque exercice
 historique:
+- >-
+  2026-12-27 — `selon_la_liquidation` remplace `liquidees_avant` et
+  `tranches_des_liquidees_avant`, sans rien changer aux montants : la valeur du point des
+  médecins a trois classes de liquidation, et non deux (action 193).
 - >-
   2026-12-05 — la pension en cours de service suit la grille de chaque exercice, et non
   plus les prix (Q150 du lot du 4 décembre, action 191) : `valeurDeLExercice`

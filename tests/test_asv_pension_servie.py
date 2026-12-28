@@ -191,3 +191,112 @@ def test_la_dentiste_liquidee_en_2022_garde_ses_tranches_gelees(s):
     en_2025 = _servie(s, carriere, resultat, "asv_chirurgiens_dentistes", 2025).aujourd_hui
     assert (en_2025 - 6410.20) / (en_2022 - 6410.20) == pytest.approx(
         s.macro.coefficient_prix(2022, 2025), rel=1e-6)
+
+
+@pytest.fixture(scope="module")
+def medecin_de_2008(s):
+    """Né en 1943, médecin de 31 à 65 ans, parti au 1er janvier 2008 : 20 ×
+    30,16 points de 1974 à 1993, 14 × 27 de 1994 à 2007, soit 981,2 points,
+    dont 54 depuis 2006."""
+    return _carriere(s, "medecin_liberal", 31, 1943, 65)
+
+
+@pytest.mark.parametrize("annee,avant_2006,depuis_2006", [
+    (2010, 15.55, 15.55),
+    (2012, 15.25, 13.0),   # « 15,25 euros pour le second semestre de l'exercice 2012 »
+    (2013, 14.80, 13.0),
+    (2014, 14.40, 13.0),
+    (2015, 14.0, 13.0),
+    (2020, 14.0, 13.0),
+    (2021, 14.06, 13.05),
+    (2022, 14.21, 13.19),
+    (2024, 14.49, 13.45),
+    (2025, 14.63, 13.58),
+    (2026, 14.63, 13.58),
+])
+def test_la_pension_du_medecin_de_2008_suit_le_decret(
+        s, medecin_de_2008, annee, avant_2006, depuis_2006):
+    """Points « liquidés entre le 1er janvier 2006 et le 31 décembre 2010 » : la
+    valeur du II, 1° de l'article 4 du décret n° 2011-1644 pour ceux d'avant
+    2006, celle du III, 1° pour ceux d'après : en 2025, 927,2 × 14,63 + 54 ×
+    13,58 = 14 298,26 €, moins que les 15 257,66 € du départ."""
+    carriere, resultat = medecin_de_2008
+    servie = _servie(s, carriere, resultat, "asv_conventionnes", annee)
+    assert servie.au_depart == pytest.approx(981.2 * 15.55, abs=0.01)
+    assert servie.aujourd_hui == pytest.approx(
+        927.2 * avant_2006 + 54 * depuis_2006, abs=0.02)
+
+
+@pytest.mark.parametrize("naissance,annee,rapport", [
+    (1915, 1981, 46 / 40),            # partie en 1980 : 40 F la consultation
+    (1915, 1985, 70 / 40),
+    (1915, 1993, 100 / 40),
+    (1929, 1995, 1.012 * 1.005),      # partie en 1994 : 100 F le point
+    (1929, 1998, 1.061398),           # × 1,02 × 1,012 × 1,011
+    (1929, 1999, 1.02),               # « La valeur du point de retraite est fixée à 102 F. »
+    (1929, 2011, 1.02),
+])
+def test_la_pension_du_medecin_d_avant_1999_suit_le_point(s, naissance, annee, rapport):
+    """Jusqu'en 2012, une seule valeur pour tous les points, celle du jour, qu'un
+    nouvel exercice donne aux pensions en cours comme aux nouvelles : la
+    consultation au 1er janvier, puis 100 F revalorisés comme les pensions du
+    régime général, puis 102 F (décret n° 72-968, article 2)."""
+    carriere, resultat = _carriere(s, "medecin_liberal", 31, naissance, 65)
+    servie = _servie(s, carriere, resultat, "asv_conventionnes", annee)
+    assert servie.aujourd_hui == pytest.approx(servie.au_depart * rapport, rel=2e-5)
+
+
+@pytest.mark.parametrize("annee,valeur", [(2012, 15.25), (2025, 14.63)])
+def test_la_pension_du_medecin_de_2000_suit_le_decret(s, annee, valeur):
+    """Liquidée avant 2006 : la valeur du I de l'article 4 pour tous ses points,
+    22 × 30,16 + 6 × 27 = 825,52."""
+    carriere, resultat = _carriere(s, "medecin_liberal", 31, 1935, 65)
+    servie = _servie(s, carriere, resultat, "asv_conventionnes", annee)
+    assert servie.aujourd_hui == pytest.approx(825.52 * valeur, abs=0.02)
+
+
+@pytest.mark.parametrize("naissance,depart,annee,rapport", [
+    (1948, 65, 2020, 1.0),            # partie en 2013 : « 13 euros […] jusqu'à l'exercice 2020 »
+    (1948, 65, 2021, 13.05 / 13.0),
+    (1948, 65, 2022, 13.19 / 13.0),
+    (1948, 65, 2024, 13.45 / 13.0),
+    (1948, 65, 2026, 13.58 / 13.0),
+    (1951, 67, 2020, 1.0),            # partie en 2018 : « 11,31 euros jusqu'à l'exercice 2020 »
+    (1951, 67, 2022, 11.48 / 11.31),
+    (1951, 67, 2026, 11.82 / 11.31),
+])
+def test_la_pension_du_medecin_liquidee_depuis_2011_suit_le_decret(
+        s, naissance, depart, annee, rapport):
+    """Une seule valeur pour tous les points, qui tient à la date de liquidation :
+    II, 2° et III, 1° de 2011 à 2016 ; II, 3° et III, 2° depuis 2017."""
+    carriere, resultat = _carriere(s, "medecin_liberal", 31, naissance, depart)
+    servie = _servie(s, carriere, resultat, "asv_conventionnes", annee)
+    assert servie.aujourd_hui == pytest.approx(servie.au_depart * rapport, abs=0.02)
+
+
+@pytest.mark.parametrize("annee,avant_2006", [
+    (2011, 6.10),
+    (2012, 6.10 * 1.021),  # le 1er avril 2012, le coefficient de L. 161-23-1
+    (2024, 7.4955),        # « R1 et R2 = janvier à mars [2025] : 7,4955 € »
+    (2025, 7.6341),        # « R1 et R2 = d'avril à décembre : 7,6341 € »
+    (2026, 7.70),          # « R1 et R2 d'avril à décembre 7,70 € »
+])
+def test_la_pension_de_la_sage_femme_de_2010_suit_le_decret(s, annee, avant_2006):
+    """Née en 1945, sage-femme de 39 à 65 ans : 22 × 18 = 396 points d'avant 2006,
+    revalorisés chaque 1er avril (décret n° 2011-2002, article 2, II, 1°), et
+    4 × 18 = 72 depuis, à 6,10 € (III). Les valeurs de 2024 à 2026 sont celles que
+    la CARCDSF publie (mémento 2025 des sages-femmes, p. 16 ; tableau de valeur du
+    point au 1er janvier 2026)."""
+    carriere, resultat = _carriere(s, "sage_femme", 39, 1945, 65)
+    servie = _servie(s, carriere, resultat, "asv_sages_femmes", annee)
+    assert servie.au_depart == pytest.approx(468 * 6.10, abs=0.01)
+    assert servie.aujourd_hui == pytest.approx(396 * avant_2006 + 72 * 6.10, abs=0.02)
+
+
+@pytest.mark.parametrize("annee", [2015, 2020, 2026])
+def test_la_pension_de_la_sage_femme_de_2015_est_gelee(s, annee):
+    """« 2° Pour les points liquidés à compter du 1er janvier 2012, à 6,10 euros » :
+    31 × 18 = 558 points, 3 403,80 € par an, sans aucune hausse."""
+    carriere, resultat = _carriere(s, "sage_femme", 34, 1950, 65)
+    servie = _servie(s, carriere, resultat, "asv_sages_femmes", annee)
+    assert servie.aujourd_hui == pytest.approx(558 * 6.10, abs=0.01)

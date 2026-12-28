@@ -1,0 +1,306 @@
+schema_version: 1
+id: asv_sages_femmes_valeur_de_service
+intitule: >-
+  Prestations complémentaires de vieillesse des sages-femmes : les points d'avant 2006
+  liquidés jusqu'en 2011 sont revalorisés chaque 1er avril depuis 2012, 7,70 € depuis avril
+  2026 ; tous les autres restent à 6,10 €, sans indexation.
+domaine: points
+regimes: [asv_sages_femmes]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension, qui choisit la classe de liquidation
+- l'année d'acquisition de chaque point, avant 2006 ou depuis
+- la valeur de service du régime (`servi` de `regimes/asv_sages_femmes.yaml`), 6,10 €
+- le jour de chaque échéance de la pension servie, qui lit la version de ce jour
+ecrit:
+- >-
+  la valeur de service au jour de chaque échéance de la pension servie, selon sa date de
+  liquidation : la revalorisation servie mène la pension par son rapport à la valeur de sa
+  date d'effet ; à la liquidation, la valeur du régime, que cette fiche ne change pas
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: une_valeur_pour_tous_les_points
+  statut: lue
+  textes:
+  - id: LEGIARTI000025075122
+    article: décret n° 2011-2002 du 28 décembre 2011, article 2
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « La valeur de service mentionnée au premier alinéa de l'article L. 645-5 du code de la
+      sécurité sociale est fixée à 6,10 euros. » (I)
+  bornes:
+    liquidation.date_effet: [null, 2012-04-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+    droit: >-
+      une seule valeur de service pour tous les points, celle du régime au jour (`servi`) : le
+      forfait d'accouchement, puis 6,10 € depuis le 9 mars 2008
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARCDSF : le mémento 2025 des sages-femmes et
+    le tableau de 2026 publient les valeurs du point (sources), aucun montant de pension ;
+    calculs posés au texte dans `tests/test_asv_pension_servie.py`
+- id: revalorisee_le_1er_avril_2012
+  statut: lue
+  textes:
+  - id: LEGIARTI000025075122
+    article: décret n° 2011-2002 du 28 décembre 2011, article 2
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « Le 1er avril 2012, et au 1er avril de chaque année jusqu'au 31 décembre 2016, elle est
+      revalorisée par application du coefficient mentionné à l'article L. 161-23-1 » (I) ; «
+      1° Pour les points liquidés entre le 1er janvier 2006 et le 31 décembre 2011, au même
+      montant que celle fixée en application du I » (II)
+  bornes:
+    liquidation.date_effet: [2012-04-01, 2013-04-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2012-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 6.2281}
+    droit: >-
+      6,10 € × 1,021, le coefficient du 1er avril 2012, pour les points d'avant 2006 liquidés
+      jusqu'en 2011 ; 6,10 € pour les autres
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARCDSF : le mémento 2025 des sages-femmes et
+    le tableau de 2026 publient les valeurs du point (sources), aucun montant de pension ;
+    calculs posés au texte dans `tests/test_asv_pension_servie.py`
+- id: revalorisee_chaque_1er_avril_de_2013_a_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000025075122
+    article: décret n° 2011-2002 du 28 décembre 2011, article 2
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-27
+    citation: >-
+      « au 1er avril de chaque année jusqu'au 31 décembre 2016, elle est revalorisée » (I), un
+      terme que chaque décret suivant recule ; « 2° Pour les points liquidés à compter du 1er
+      janvier 2012, à 6,10 euros » (II)
+  bornes:
+    liquidation.date_effet: [2013-04-01, 2024-04-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: prix_de_l_annee_ecoulee
+      revalorisees_depuis: 2013
+      revalorisees_chaque: "04-01"
+      selon_la_liquidation:
+      - liquidees_avant: "2012-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 6.3091}
+    droit: >-
+      6,2281 € × 1,013, le coefficient du 1er avril 2013, puis, chaque 1er avril, les prix de
+      l'année écoulée
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARCDSF : le mémento 2025 des sages-femmes et
+    le tableau de 2026 publient les valeurs du point (sources), aucun montant de pension ;
+    calculs posés au texte dans `tests/test_asv_pension_servie.py`
+- id: valeur_publiee_du_1er_avril_2024
+  statut: lue
+  textes:
+  - id: LEGIARTI000050865213
+    article: décret n° 2011-2002, article 2, rédaction du décret n° 2024-1214
+    en_vigueur: 2024-12-30
+    lu_le: 2026-12-27
+    citation: >-
+      « Le 1er avril 2012, et au 1er avril de chaque année jusqu'au 31 décembre 2024, elle est
+      revalorisée » (I)
+  bornes:
+    liquidation.date_effet: [2024-04-01, 2025-04-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2012-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 7.4955}
+    droit: >-
+      7,4955 €, que la CARCDSF publie pour janvier à mars 2025
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARCDSF : le mémento 2025 des sages-femmes et
+    le tableau de 2026 publient les valeurs du point (sources), aucun montant de pension ;
+    calculs posés au texte dans `tests/test_asv_pension_servie.py`
+- id: valeur_publiee_du_1er_avril_2025
+  statut: lue
+  textes:
+  - id: LEGIARTI000052567973
+    article: décret n° 2011-2002, article 2, rédaction du décret n° 2025-1076
+    en_vigueur: 2025-11-14
+    lu_le: 2026-12-27
+    citation: >-
+      « Le 1er avril 2012, et au 1er avril de chaque année jusqu'au 31 décembre 2025, elle est
+      revalorisée » (I)
+  bornes:
+    liquidation.date_effet: [2025-04-01, 2026-04-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+      selon_la_liquidation:
+      - liquidees_avant: "2012-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 7.6341}
+    droit: >-
+      7,6341 €, que la CARCDSF publie pour avril à décembre 2025
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARCDSF : le mémento 2025 des sages-femmes et
+    le tableau de 2026 publient les valeurs du point (sources), aucun montant de pension ;
+    calculs posés au texte dans `tests/test_asv_pension_servie.py`
+- id: valeur_publiee_du_1er_avril_2026
+  statut: lue
+  textes:
+  - id: LEGIARTI000055271403
+    article: décret n° 2011-2002, article 2, rédaction du décret n° 2026-1179
+    en_vigueur: 2026-12-17
+    lu_le: 2026-12-27
+    citation: >-
+      « Le 1er avril 2012, et au 1er avril de chaque année jusqu'au 31 décembre 2026, elle est
+      revalorisée » (I)
+  bornes:
+    liquidation.date_effet: [2026-04-01, null]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: prix_de_l_annee_ecoulee
+      revalorisees_depuis: 2026
+      revalorisees_chaque: "04-01"
+      selon_la_liquidation:
+      - liquidees_avant: "2012-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 7.70}
+    droit: >-
+      7,70 €, que la CARCDSF publie pour avril à décembre 2026 ; puis, chaque 1er avril, les
+      prix de l'année écoulée
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 27 décembre 2026, aux publications de la CARCDSF : le mémento 2025 des sages-femmes et
+    le tableau de 2026 publient les valeurs du point (sources), aucun montant de pension ;
+    calculs posés au texte dans `tests/test_asv_pension_servie.py`
+approximations:
+- version: [revalorisee_chaque_1er_avril_de_2013_a_2023]
+  ecart: >-
+    d'avril 2014 à mars 2024, les valeurs ne sont pas lues. « Le coefficient mentionné à
+    l'article L. 161-23-1 » n'est plus fixé au 1er avril depuis 2014, et la caisse applique
+    en 2025 (7,6341 / 7,4955) et en 2026 la hausse de la moyenne annuelle des prix hors tabac
+    de l'année écoulée (INSEE, série 001763852 : 1,0185 et 1,0089) : le modèle porte 6,3091
+    € par les prix de l'année écoulée, tabac compris, seule série qu'il ait
+  effet: >-
+    en avril 2024, 7,5165 € à cette règle quand la caisse publie 7,4955 € : 0,3 % de trop
+    sur les points d'avant 2006 ; de 2014 à 2023, l'écart n'est pas connu
+- version: [valeur_publiee_du_1er_avril_2026]
+  ecart: >-
+    le décret ne revalorise que « jusqu'au 31 décembre 2026 » ; chaque décret a reculé ce
+    terme d'un an depuis 2017, et le modèle prolonge la règle
+  effet: aucun jusqu'en 2026 ; au-delà, la hausse des prix de la projection
+textes_sans_effet:
+- id: LEGIARTI000036407795
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2017-12-31
+  motif: recule au 31 décembre 2017 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000038031494
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2018-12-31
+  motif: recule au 31 décembre 2018 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000040341090
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2020-01-01
+  motif: recule au 31 décembre 2019 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000042907324
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2020-12-31
+  motif: recule au 31 décembre 2020 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000046835560
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2021-07-18
+  motif: recule au 31 décembre 2021 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000046835584
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2022-12-25
+  motif: recule au 31 décembre 2022 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000048863535
+  article: décret n° 2011-2002, article 2
+  en_vigueur: 2023-12-31
+  motif: recule au 31 décembre 2023 le terme de la revalorisation, rien d'autre
+- id: LEGIARTI000006743830
+  article: L. 645-5 du code de la sécurité sociale
+  en_vigueur: 2006-01-01
+  motif: >-
+    renvoie au décret la valeur de service des pensions liquidées avant 2006, celle des
+    points d'avant 2006 qui ne l'étaient pas et celle des points acquis depuis
+- id: LEGIARTI000026799784
+  article: L. 645-5 du code de la sécurité sociale
+  en_vigueur: 2012-12-19
+  motif: >-
+    ajoute la valeur plus favorable qu'un décret peut donner aux pensions de réversion ;
+    celui des sages-femmes n'en fixe aucune
+code:
+  interrupteurs:
+    valeur_par_tranche: asv_sages_femmes_valeur_de_service
+  moteur: >-
+    `valeurDeLExercice` (liquider.js) lit la version en vigueur au jour de l'échéance, y
+    choisit la classe de la date de liquidation ; les points hors des tranches gardent 6,10 €
+  javascript: >-
+    moteur/js/droit/liquider.js : valeurDeLExercice, serviceParTranche, facteurDeLaGrille ;
+    moteur/js/revalorisation.js : PensionServie.coefficient
+  parametres: >-
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches,
+    revalorisees_depuis, revalorisees_chaque, selon_la_liquidation ;
+    regimes/asv_sages_femmes.yaml : valeur_par_tranche, valeur_point_euros,
+    valeur_point_annee
+  tests:
+  - >-
+    tests/test_asv_pension_servie.py,
+    test_la_pension_de_la_sage_femme_de_2010_suit_le_decret,
+    test_la_pension_de_la_sage_femme_de_2015_est_gelee
+historique:
+- >-
+  2026-12-27 — la pension en cours de service suit le décret, et non plus la hausse générale
+  des pensions (action 193).
+effet: >-
+  Sage-femme née en janvier 1950, 558 points, partie en 2015 à 3 403,80 € par an : le modèle
+  lui servait 4 020,04 € en 2026, le texte 3 403,80 €. Née en 1945, 468 points dont 72 depuis
+  2006, partie en 2010 à 2 854,80 € : 3 592,48 € au modèle en 2026, 3 488,40 € au texte.
+sources:
+  lu_le: 2026-12-27
+  prochaine_relecture: 2027-04-30
+  a_relire:
+  - >-
+    la valeur des points d'avant 2006 que la CARCDSF publie chaque année, et le terme que le
+    décret de l'année donne à leur revalorisation
+  - les valeurs d'avril 2014 à mars 2024, dans les mémentos de ces années
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2011-2002 du 28 décembre 2011, article 2, ses onze rédactions ; L. 645-5 du
+      code de la sécurité sociale, ses deux rédactions ; dans l'index LEGI du dépôt
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CARCDSF, mémento 2025 des sages-femmes, p. 16 : « R1 et R2 = janvier à mars : 7,4955 € »,
+      « R1 et R2 = d'avril à décembre : 7,6341 € », « R3 = 6,10 € », « R4 = 6,10 € » ; R1, les
+      « points liquidés à fin 2006 » ; R2, les « points acquis avant 2006 et liquidés de 2006
+      à 2011 » ; R3, les mêmes « liquidés depuis 2012 » ; R4, les « points acquis depuis 2006 »
+    url: https://www.carcdsf.fr/images/pdf/2025/Memento_SF_WEB.pdf
+    date: 2026-12-27
+  - type: autre
+    reference: >-
+      CARCDSF, « Tableau de valeur du point au 1er janvier 2026 », sages-femmes : R1 et R2,
+      7,63 € de janvier à mars, 7,70 € d'avril à décembre ; R3 et R4, 6,10 €
+    url: https://www.carcdsf.fr/images/pdf/2026/Tableau%20valeur%20du%20point%20SF%202026.pdf
+    date: 2026-12-27
+reformes: []

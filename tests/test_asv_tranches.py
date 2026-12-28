@@ -155,14 +155,34 @@ def test_les_points_neufs_du_laboratoire_a_0_30_euro_au_second_semestre_2007(s):
     assert "acquis depuis 2006 × 0.3 €" in p.detail
 
 
-@pytest.mark.parametrize("naissance,francs", [(1927, (85, 100)), (1932, (100, 102))])
-def test_le_point_des_medecins_entre_ses_ancrages(s, naissance, francs):
-    """85 F au 1er janvier 1990, 100 F au 1er janvier 1994, 102 F au 28 mars
-    1999 (décret n° 72-968, art. 2) : entre deux ancrages, la valeur ne sort
-    pas de leur intervalle (parti en 1992, en 1997)."""
-    p = _pension(s, "medecin_liberal", 40, naissance, 65, "asv_conventionnes")
+#: Le tarif de la consultation au 1er janvier, de 1974 à 1993, en francs.
+CONSULTATION = dict(zip(range(1974, 1994), (
+    22, 27, 30, 32, 34, 38, 40, 46, 55, 60, 65, 70, 75, 80, 85, 85, 85, 90, 90, 100)))
+
+
+@pytest.mark.parametrize("naissance,mois,francs", [
+    *((depart - 65, 1, francs) for depart, francs in CONSULTATION.items()),
+    (1929, 1, 100.0),      # partie en 1994
+    (1930, 1, 101.2),      # au début de 1995 : 100 F × 1,012
+    (1930, 8, 101.706),    # à la fin de 1995 : × 1,005 le 1er juillet
+    (1931, 1, 103.7401),   # en 1996 : × 1,02
+    (1932, 1, 104.985),    # en 1997 : × 1,012
+    (1933, 1, 106.1398),   # en 1998 : × 1,011
+    (1934, 1, 106.1398),   # au début de 1999, « de 106,1 à 102 F » au décret du 26 mars
+    (1934, 8, 102.0),
+])
+def test_le_point_des_medecins_suit_la_consultation_puis_les_pensions(s, naissance, mois, francs):
+    """« Jusqu'au 31 décembre 1993 la valeur du point est égale à la valeur du
+    tarif de la consultation […]. A compter du 1er janvier 1994 la valeur du
+    point est fixée à 100 F. Elle est revalorisée chaque année dans les
+    conditions prévues pour les pensions du régime général » (décret n° 72-968,
+    article 2, LEGIARTI000006765944), puis 102 F depuis le 28 mars 1999
+    (LEGIARTI000006765945). Le tarif au 1er janvier de chaque année est celui que
+    la CARMF publie (rapport du directeur de 2012, p. 76) ; elle dit la
+    valeur de 1999 « en diminution de 3,9 % par rapport à celle de 1998 » (p. 68)."""
+    p = _pension_au_mois(s, "medecin_liberal", 40, naissance, mois, 65, "asv_conventionnes")
     _, service = _points_et_service(p.detail)
-    assert francs[0] / FRANC < service < francs[1] / FRANC
+    assert service == pytest.approx(francs / FRANC, abs=0.0003)  # 102 F s'écrivent 15,55 €
 
 
 def test_au_premier_semestre_2007_le_directeur_de_laboratoire_garde_une_valeur_unique(s):
@@ -174,3 +194,13 @@ def test_au_premier_semestre_2007_le_directeur_de_laboratoire_garde_une_valeur_u
     pension = _pension(s, "biologiste_liberal", 30, 1941, 66, "asv_directeurs_laboratoire")
     assert _points_et_service(pension.detail) == (3340.5, 1.92)
     assert pension.montant == pytest.approx(6413.76, abs=0.01)
+
+
+@pytest.mark.parametrize("mois,valeur", [(1, 15.55), (5, 15.55), (6, 13.0)])
+def test_le_medecin_parti_au_premier_semestre_2012_a_15_55_euros(s, mois, valeur):
+    """« 15,55 euros pour le premier semestre de l'exercice 2012 ; 13 euros à
+    compter du second semestre de l'exercice 2012 » (décret n° 2011-1644,
+    article 4, II, 2° et III, LEGIARTI000024853556). Qui a soixante-cinq ans en
+    juin part le 1er juillet."""
+    p = _pension_au_mois(s, "medecin_liberal", 31, 1947, mois, 65, "asv_conventionnes")
+    assert _points_et_service(p.detail)[1] == pytest.approx(valeur)

@@ -975,6 +975,8 @@ class FichesDatees:
             "asv_auxiliaires_medicaux_valeur_de_service",
             "asv_chirurgiens_dentistes_valeur_de_service",
             "asv_directeurs_laboratoire_valeur_de_service",
+            "asv_medecins_valeur_de_service",
+            "asv_sages_femmes_valeur_de_service",
             "services_passes_unirs", "retrep_avantages_temporaires",
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",

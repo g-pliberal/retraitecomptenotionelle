@@ -1960,6 +1960,8 @@ avantages:
       - asv_auxiliaires_medicaux_valeur_de_service
       - asv_chirurgiens_dentistes_valeur_de_service
       - asv_directeurs_laboratoire_valeur_de_service
+      - asv_medecins_valeur_de_service
+      - asv_sages_femmes_valeur_de_service
       - carmf_asv_minoration_enfants
     creation: 1972
     fin: null

@@ -1676,7 +1676,9 @@ champs_periode:
     renvoi: true
     valeurs: ["asv_auxiliaires_medicaux_valeur_de_service",
               "asv_chirurgiens_dentistes_valeur_de_service",
-              "asv_directeurs_laboratoire_valeur_de_service"]
+              "asv_directeurs_laboratoire_valeur_de_service",
+              "asv_medecins_valeur_de_service",
+              "asv_sages_femmes_valeur_de_service"]
     defaut: null
 
   bareme_de_1873:

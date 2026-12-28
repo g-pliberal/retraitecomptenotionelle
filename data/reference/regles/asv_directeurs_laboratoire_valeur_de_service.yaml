@@ -68,9 +68,10 @@ versions:
       tranches:
       - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 1.92}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 1.92}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 1.92}
     droit: 1,92 € pour tous les points
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -101,10 +102,11 @@ versions:
       - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.35}
       - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 0.30}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.96}
-      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 0.3}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.96}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 0.3}
     droit: >-
       la valeur de chaque tranche ; « 0,30 euros pour le second semestre de l'exercice
       2007 » aux points depuis 2006 (III)
@@ -138,9 +140,10 @@ versions:
       - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.55}
       - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.35}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.96}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.96}
     droit: >-
       la valeur de chaque tranche, fixe jusqu'en 2010 ; les points depuis 2006 à la valeur
       de service du régime (0,30 € au second semestre 2007, puis revalorisée)
@@ -172,9 +175,10 @@ versions:
       - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.5584}
       - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.3553}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.9746}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.9746}
     droit: >-
       les valeurs de 2010, revalorisées des prix de 2010 (1,01522, série des prix du dépôt)
   exemples: aucun trouvé
@@ -204,9 +208,10 @@ versions:
       - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.5702}
       - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.3628}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.9952}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.9952}
     droit: >-
       les valeurs de 2010 revalorisées des prix de 2010 et de 2011 (1,0366614) pour
       l'exercice 2012, puis gelées : l'inflation hors tabac n'a atteint 2 % aucune année de
@@ -239,9 +244,10 @@ versions:
       - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.3628}
       revalorisation_des_tranches: comme_le_point
       revalorisees_depuis: 2021
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.9952}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 0.9952}
     droit: >-
       les valeurs gelées, revalorisées depuis 2022 comme le point du régime, que le modèle
       fait suivre les prix (le texte : L. 161-25 moins 0,5 point)
@@ -261,7 +267,7 @@ approximations:
     (LEGIARTI000042907308) borne la dérogation aux « exercices 2013 à 2020 inclus » : la règle
     générale, les prix hors tabac de 2020, reprend sa lettre en 2021 ; la pratique de la caisse
     n'est pas connue. Vaut pour les tranches et pour la valeur des pensions liquidées avant 2007
-    (`tranches_des_liquidees_avant`), à la liquidation comme en service
+    (`selon_la_liquidation`), à la liquidation comme en service
   effet: au plus l'inflation de 2020 (0,5 %) sur les points d'avant 2006
 - version: [grille_de_2007_premier_semestre, grille_de_2007_second_semestre,
     grille_de_2007_jusqu_en_2010, grille_de_2007_exercice_2011, grille_de_2007_gelee_de_2013_a_2020]
@@ -280,7 +286,7 @@ code:
   javascript: >-
     moteur/js/droit/liquider.js : serviceParTranche, valeurDeLExercice ; moteur/js/revalorisation.js : PensionServie.coefficient
   parametres: >-
-    contenu.parametres de chaque version : tranches, revalorisation_des_tranches, liquidees_avant, tranches_des_liquidees_avant,
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches, selon_la_liquidation,
     revalorisees_depuis ; regimes/asv_directeurs_laboratoire.yaml : valeur_par_tranche,
     valeur_point_euros, valeur_point_annee
   tests:
@@ -291,6 +297,10 @@ code:
   - >-
     tests/test_asv_pension_servie.py, la pension servie à la valeur de chaque exercice
 historique:
+- >-
+  2026-12-27 — `selon_la_liquidation` remplace `liquidees_avant` et
+  `tranches_des_liquidees_avant`, sans rien changer aux montants : la valeur du point des
+  médecins a trois classes de liquidation, et non deux (action 193).
 - >-
   2026-12-05 — la pension en cours de service suit la grille de chaque exercice, et non
   plus les prix (Q150 du lot du 4 décembre, action 191) : `valeurDeLExercice`

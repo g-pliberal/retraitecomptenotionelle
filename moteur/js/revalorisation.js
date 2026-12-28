@@ -357,7 +357,8 @@ export class PensionServie {
       // choisit, et non sa valeur de départ revalorisée (`valeurDeLExercice`).
       // La classe de la pension est celle de sa date d'effet, non celle du
       // jour d'où le coefficient part (`seconde.js` mène une pension datée
-      // depuis le départ déclaré).
+      // depuis le départ déclaré). La valeur est celle d'une fiche, à la
+      // fiabilité que la liquidation lui donne.
       const fiche = liquider.ficheDeLaGrille(regime);
       const liquidee = pension.date_effet ?? depart;
       const [points, parAnnee] = pension.points_de_la_grille;
@@ -366,7 +367,7 @@ export class PensionServie {
       const aLEcheance = fiche === null ? null : liquider.valeurDeLExercice(
         this.actuel, regime, fiche, jusqua, liquidee, points, parAnnee);
       if (auDepart !== null && auDepart > 0 && aLEcheance !== null) {
-        return [aLEcheance / auDepart, REGLE_POINT, regime.fiabilite];
+        return [aLEcheance / auDepart, REGLE_POINT, Fiabilite.MOYENNE];
       }
     }
     if (pension.type_calcul === "points" || pension.type_calcul === "mixte") {

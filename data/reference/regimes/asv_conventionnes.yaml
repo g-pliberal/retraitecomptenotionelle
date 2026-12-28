@@ -94,10 +94,7 @@ liquidation:
       décembre 1993 », « au prorata du nombre de trimestres cotisés »
       (décret n° 72-968, art. 2, LEGIARTI000024871109) — soit 7,54 points
       par trimestre validé, sans égard au revenu. VALEUR DE SERVICE :
-      15,55 € au premier semestre 2012 pour tous les points (décret n°
-      2011-1644, art. 4, LEGIARTI000024853556), prise pour valeur de 2011
-      et ramenée aux prix de l'année de liquidation ; aucune valeur
-      antérieure n'est dans l'index, niveau `estimee`.
+      celle du jour, à `servi`.
   - du: 1981-01-01
     au: 1985-02-15
     age_ouverture: 62
@@ -174,11 +171,8 @@ liquidation:
       entre le 1er juillet 1972 et le 31 décembre 1993 », « au prorata du
       nombre de trimestres cotisés » (décret n° 72-968, art. 2,
       LEGIARTI000024871109) — soit 7,54 points par trimestre validé, sans
-      égard au revenu. VALEUR DE SERVICE : 15,55 € au premier semestre
-      2012 pour tous les points (décret n° 2011-1644, art. 4,
-      LEGIARTI000024853556), prise pour valeur de 2011 et ramenée aux prix
-      de l'année de liquidation ; aucune valeur antérieure n'est dans
-      l'index, niveau `estimee`. DURÉE
+      égard au revenu. VALEUR DE SERVICE :
+      celle du jour, à `servi`. DURÉE
       D'EXERCICE (`exercice_minimum_annees`, sur chaque période depuis
       celle-ci) : la prestation « est attribuée aux médecins ayant exercé,
       pendant au moins un an, leur activité professionnelle non-salariée
@@ -218,6 +212,9 @@ liquidation:
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
     exercice_minimum_annees: 1
     exercice_compte_depuis: "1946-07-01"
+    valeur_par_tranche: asv_medecins_valeur_de_service
+    textes:
+      valeur_par_tranche: {id: LEGIARTI000033090908, depuis: "2017-01-01"}
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       LA FICHE PORTE LA PART DU MÉDECIN SEULE. Le statut `medecin_liberal`
@@ -271,6 +268,7 @@ liquidation:
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
     exercice_minimum_annees: 1
     exercice_compte_depuis: "1946-07-01"
+    valeur_par_tranche: asv_medecins_valeur_de_service
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       LA FICHE PORTE LA PART DU MÉDECIN SEULE. Le statut `medecin_liberal`
@@ -444,11 +442,8 @@ cotisation:
       entre le 1er juillet 1972 et le 31 décembre 1993 », « au prorata du
       nombre de trimestres cotisés » (décret n° 72-968, art. 2,
       LEGIARTI000024871109) — soit 7,54 points par trimestre validé, sans
-      égard au revenu. VALEUR DE SERVICE : 15,55 € au premier semestre
-      2012 pour tous les points (décret n° 2011-1644, art. 4,
-      LEGIARTI000024853556), prise pour valeur de 2011 et ramenée aux prix
-      de l'année de liquidation ; aucune valeur antérieure n'est dans
-      l'index, niveau `estimee`.
+      égard au revenu. VALEUR DE SERVICE :
+      celle du jour, à `servi`.
       LA PART DES CAISSES À L'ÉGALITÉ : du 30 mars 1993 au 8 juillet 1994,
       D. 645-3 fixe la cotisation des caisses « égale à la cotisation
       exigible des bénéficiaires pratiquant les tarifs conventionnels pour
@@ -478,11 +473,8 @@ cotisation:
       consultations partagées par moitié, 343,01 € (action 130). POINTS : « 27 points pour
       les périodes de cotisation postérieures au 31 décembre 1993 »
       (décret n° 72-968, art. 2, LEGIARTI000024871109), au prorata des
-      trimestres — 6,75 par trimestre validé, sans égard au revenu. VALEUR
-      DE SERVICE : 15,55 € au premier semestre 2012 pour tous les points
-      (décret n° 2011-1644, art. 4, LEGIARTI000024853556), prise pour
-      valeur de 2011 et ramenée aux prix de l'année de liquidation ;
-      aucune valeur antérieure n'est dans l'index, niveau `estimee`.
+      trimestres — 6,75 par trimestre validé, sans égard au revenu. VALEUR DE SERVICE :
+      celle du jour, à `servi`.
   - du: 1995-01-01
     au: 1999-01-01
     assiette: plafonnee_5_pass
@@ -513,10 +505,7 @@ cotisation:
       périodes de cotisation postérieures au 31 décembre 1993 » (décret n°
       72-968, art. 2, LEGIARTI000024871109), au prorata des trimestres —
       6,75 par trimestre validé, sans égard au revenu. VALEUR DE SERVICE :
-      15,55 € au premier semestre 2012 pour tous les points (décret n°
-      2011-1644, art. 4, LEGIARTI000024853556), prise pour valeur de 2011
-      et ramenée aux prix de l'année de liquidation ; aucune valeur
-      antérieure n'est dans l'index, niveau `estimee`.
+      celle du jour, à `servi`.
   - du: 1999-01-01
     au: 2004-01-01
     assiette: plafonnee_5_pass
@@ -845,31 +834,61 @@ cotisation:
       art. 8 et 14, LEGIARTI000055271401), depuis le 22 décembre 2026.
 servi:
   - du: 1972-01-01
-    au: 1990-01-01
-    valeur_point_euros: 12.958165
-    valeur_point_annee: 1990
+    au: 1973-01-01
+    valeur_point_euros: 3.048980
+    valeur_point_annee: null
     notes: >-
-      « Jusqu'au 31 décembre 1993 la valeur du point est égale à la valeur
-      du tarif de la consultation » (décret n° 72-968, art. 2,
-      LEGIARTI000006765944) ; la série du tarif n'est pas lue. Trois
-      ancrages : « 85FRS AU 01-01-1990 » (résumé du décret n° 90-1167,
-      JORFTEXT000000160852), 100 F au 1er janvier 1994, « 102 F » au
-      28 mars 1999 (LEGIARTI000006765945). Avant 1990, 85 F de 1990
-      projetés en arrière sur les prix ; de 1990 à 1999, une interpolation
-      géométrique entre les ancrages, en euros courants, depuis le
-      3 décembre 2026 (action 191), au lieu de 15,55 € de 2011 sur les prix.
-  - {du: 1990-01-01, au: 1991-01-01, valeur_point_euros: 12.958166, valeur_point_annee: null}
-  - {du: 1991-01-01, au: 1992-01-01, valeur_point_euros: 13.495495, valeur_point_annee: null}
-  - {du: 1992-01-01, au: 1993-01-01, valeur_point_euros: 14.055105, valeur_point_annee: null}
-  - {du: 1993-01-01, au: 1994-01-01, valeur_point_euros: 14.637920, valeur_point_annee: null}
-  - {du: 1994-01-01, au: 1995-01-01, valeur_point_euros: 15.244902, valeur_point_annee: null}
-  - {du: 1995-01-01, au: 1996-01-01, valeur_point_euros: 15.305399, valeur_point_annee: null}
-  - {du: 1996-01-01, au: 1997-01-01, valeur_point_euros: 15.366137, valeur_point_annee: null}
-  - {du: 1997-01-01, au: 1998-01-01, valeur_point_euros: 15.427116, valeur_point_annee: null}
-  - {du: 1998-01-01, au: 1999-01-01, valeur_point_euros: 15.488336, valeur_point_annee: null}
-  - {du: 1999-01-01, au: 1999-03-28, valeur_point_euros: 15.549800, valeur_point_annee: null}
+      LE TARIF DE LA CONSULTATION, jusqu'au 31 décembre 1993. « Jusqu'au 31
+      décembre 1993 la valeur du point est égale à la valeur du tarif de la
+      consultation visée au 1° de l'article D. 645-2 » (décret n° 72-968,
+      art. 2, LEGIARTI000006765944), au 1er janvier de l'année : la CARMF la
+      dit « égale à compter du 1er janvier 1972, à la valeur du "C" au 1er
+      janvier de l'année considérée » et publie ce tarif chaque année
+      (rapport du directeur de 2012, p. 66 et 76) : 20 F en 1972, 22 F
+      en 1973, 27 F en 1975, 30, 32, 34, 38 et 40 F de 1976 à 1980, 46 F en
+      1981, 55 F en 1982, cinq francs de plus chaque année jusqu'à 85 F en
+      1988, 90 F en 1991, 100 F en 1993. Le décret n° 90-1167 écrit aussi
+      « 85FRS AU 01-01-1990 » (JORFTEXT000000160852). Jusqu'au 28 décembre
+      2026, la fiche portait 85 F de 1990 projetés en arrière sur les prix,
+      puis une interpolation jusqu'à 102 F.
+  - {du: 1973-01-01, au: 1975-01-01, valeur_point_euros: 3.353878, valeur_point_annee: null}
+  - {du: 1975-01-01, au: 1976-01-01, valeur_point_euros: 4.116123, valeur_point_annee: null}
+  - {du: 1976-01-01, au: 1977-01-01, valeur_point_euros: 4.573471, valeur_point_annee: null}
+  - {du: 1977-01-01, au: 1978-01-01, valeur_point_euros: 4.878369, valeur_point_annee: null}
+  - {du: 1978-01-01, au: 1979-01-01, valeur_point_euros: 5.183267, valeur_point_annee: null}
+  - {du: 1979-01-01, au: 1980-01-01, valeur_point_euros: 5.793063, valeur_point_annee: null}
+  - {du: 1980-01-01, au: 1981-01-01, valeur_point_euros: 6.097961, valeur_point_annee: null}
+  - {du: 1981-01-01, au: 1982-01-01, valeur_point_euros: 7.012655, valeur_point_annee: null}
+  - {du: 1982-01-01, au: 1983-01-01, valeur_point_euros: 8.384696, valeur_point_annee: null}
+  - {du: 1983-01-01, au: 1984-01-01, valeur_point_euros: 9.146941, valeur_point_annee: null}
+  - {du: 1984-01-01, au: 1985-01-01, valeur_point_euros: 9.909186, valeur_point_annee: null}
+  - {du: 1985-01-01, au: 1986-01-01, valeur_point_euros: 10.671431, valeur_point_annee: null}
+  - {du: 1986-01-01, au: 1987-01-01, valeur_point_euros: 11.433676, valeur_point_annee: null}
+  - {du: 1987-01-01, au: 1988-01-01, valeur_point_euros: 12.195921, valeur_point_annee: null}
+  - {du: 1988-01-01, au: 1991-01-01, valeur_point_euros: 12.958166, valeur_point_annee: null}
+  - {du: 1991-01-01, au: 1993-01-01, valeur_point_euros: 13.720412, valeur_point_annee: null}
+  - {du: 1993-01-01, au: 1995-01-01, valeur_point_euros: 15.244902, valeur_point_annee: null}
+  - du: 1995-01-01
+    au: 1995-07-01
+    valeur_point_euros: 15.427841
+    valeur_point_annee: null
+    notes: >-
+      LES HAUSSES DES PENSIONS, de 1995 à mars 1999. « A compter du 1er
+      janvier 1994 la valeur du point est fixée à 100 F. Elle est revalorisée
+      chaque année dans les conditions prévues pour les pensions du régime
+      général » (même article) : 1,2 % en janvier et 0,5 % en juillet 1995,
+      2 % en 1996, 1,2 % en 1997, 1,1 % en 1998 (`revalorisation_pensions.csv`),
+      soit 106,14 F. La CARMF dit la valeur de 1999 « en diminution de 3,9 %
+      par rapport à celle de 1998 » (rapport de 2012, p. 68), « de 106,1 à
+      102 F » (réunion de septembre 2008) : le modèle ne porte donc pas la
+      hausse de 1,2 % du 1er janvier 1999 aux trois mois qui précèdent le
+      décret.
+  - {du: 1995-07-01, au: 1996-01-01, valeur_point_euros: 15.504980, valeur_point_annee: null}
+  - {du: 1996-01-01, au: 1997-01-01, valeur_point_euros: 15.815079, valeur_point_annee: null}
+  - {du: 1997-01-01, au: 1998-01-01, valeur_point_euros: 16.004860, valeur_point_annee: null}
+  - {du: 1998-01-01, au: 1999-03-28, valeur_point_euros: 16.180914, valeur_point_annee: null}
   - du: 1999-03-28
-    au: 2012-01-01
+    au: 2012-07-01
     valeur_point_euros: 15.55
     valeur_point_annee: null
     notes: >-
@@ -899,7 +918,7 @@ servi:
       LEGIARTI000024853556) : fixée par le texte, en euros courants, sans
       année d'ancrage (`valeur_point_annee: null`), depuis le 14 novembre
       2026 (action 130).
-  - du: 2012-01-01
+  - du: 2012-07-01
     au: 2017-01-01
     valeur_point_euros: 13.0
     valeur_point_annee: null
@@ -1099,7 +1118,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "5c1b7de6e1cf"}
+  relue: {le: 2026-12-28, regle: "bdb7fc174b6f"}
   ident: asv_conventionnes
   rang: 430
   famille: independant

@@ -67,9 +67,10 @@ versions:
       tranches:
       - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 30.49}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 30.49}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 30.49}
     droit: 30,49 € pour tous les points
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -92,10 +93,11 @@ versions:
       - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 29.0}
       - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 21.90}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 29.0}
-      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 21.9}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 29.0}
+        - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 21.9}
     droit: 29 € pour les points d'avant 2006, 21,90 € pour ceux d'après
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -118,9 +120,10 @@ versions:
       - {acquis_de: null, acquis_jusqu_en: 1994, valeur_euros: 27.0}
       - {acquis_de: 1995, acquis_jusqu_en: 2005, valeur_euros: 28.5}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 28.0}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 28.0}
     droit: >-
       27 € et 28,50 € ; les points depuis 2006 à la valeur de service du régime, revalorisée
       sur les prix depuis 2009
@@ -145,9 +148,10 @@ versions:
       - {acquis_de: null, acquis_jusqu_en: 1994, valeur_euros: 25.0}
       - {acquis_de: 1995, acquis_jusqu_en: 2005, valeur_euros: 28.0}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 27.5}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 27.5}
     droit: 25 € et 28 €
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -171,9 +175,10 @@ versions:
       - {acquis_de: null, acquis_jusqu_en: 1994, valeur_euros: 23.25}
       - {acquis_de: 1995, acquis_jusqu_en: 2005, valeur_euros: 27.5}
       revalorisation_des_tranches: aucune
-      liquidees_avant: "2007-01-01"
-      tranches_des_liquidees_avant:
-      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 27.5}
+      selon_la_liquidation:
+      - liquidees_avant: "2007-01-01"
+        tranches:
+        - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 27.5}
     droit: 23,25 € et 27,50 €, en euros courants, sans clause de revalorisation
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -222,7 +227,7 @@ code:
   javascript: >-
     moteur/js/droit/liquider.js : serviceParTranche, valeurDeLExercice ; moteur/js/revalorisation.js : PensionServie.coefficient
   parametres: >-
-    contenu.parametres de chaque version : tranches, revalorisation_des_tranches, liquidees_avant, tranches_des_liquidees_avant ;
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches, selon_la_liquidation ;
     regimes/asv_chirurgiens_dentistes.yaml : valeur_par_tranche, valeur_point_euros,
     valeur_point_annee
   tests:
@@ -232,6 +237,10 @@ code:
   - >-
     tests/test_asv_pension_servie.py, la pension servie à la valeur de chaque exercice
 historique:
+- >-
+  2026-12-27 — `selon_la_liquidation` remplace `liquidees_avant` et
+  `tranches_des_liquidees_avant`, sans rien changer aux montants : la valeur du point des
+  médecins a trois classes de liquidation, et non deux (action 193).
 - >-
   2026-12-05 — la pension en cours de service suit la grille de chaque exercice, et non
   plus les prix (Q150 du lot du 4 décembre, action 191) : `valeurDeLExercice`
