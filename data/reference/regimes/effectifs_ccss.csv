@@ -21,7 +21,10 @@
 #    (CRCFE) et, depuis le 25 décembre 2026, la préfecture du Haut-Rhin
 #    (PREF HR ; 2025, édition d'octobre 2026, p. 155). Le rapport d'octobre
 #    2024 l'écrit par un zéro, ceux de 2025 et de 2026 laissent la case vide ;
-#    le fichier porte 0.
+#    le fichier porte 0. Les fiches des deux chemins de fer suivent, depuis le
+#    28 décembre 2026, le rapport de leur caisse, qui les compte au 31
+#    décembre depuis 2002 et 2014 (`effectifs_caisses_propres.csv`) ; leurs
+#    lignes d'ici en sont la moyenne de deux 31 décembre, et un test le tient.
 # 3. LES GRANDS RÉGIMES (22 décembre 2026) : les Comptes donnent leurs
 #    COTISANTS de tête sur la page des caisses ; leurs retraités de droit
 #    direct se lisent à la DREES. Les Comptes révisent leurs années passées,

@@ -1434,6 +1434,27 @@ Les pensions de l'air comprimé de Paris sont à la charge de la Ville depuis un
 de la société, comme la fiche l'écrivait
 ([histoire de la société, page 149](http://tristandelabroise.free.fr/IMG/pdf/histoire-de-la-sudac.pdf)).
 
+**Les mêmes fonds, à leurs rapports annuels.** Les sites de la Caisse des dépôts ont rouvert le 28
+décembre, et ses rapports de 2014 à 2025 ont été lus. Ils confirment les nombres du classeur, et
+quatre fiches en ont maintenant toutes les années :
+
+- *contrôleurs aériens* : 1 585 allocataires fin 2017, au plus haut, et 1 074 fin 2025. Leur fonds a
+  payé 25,8 millions d'euros en 2025, et il lui en restait 34,4
+  ([rapports annuels](https://politiques-sociales.caissedesdepots.fr/ATC-ICNA/rapports-annuels)) ;
+- *air comprimé de Paris* : 126 bénéficiaires fin 2014, 64 fin 2025, et 289 000 euros versés par la
+  Ville en 2025
+  ([rapports annuels](https://politiques-sociales.caissedesdepots.fr/SUDAC/rapports-annuels-sudac)) ;
+- *chemins de fer d'outre-mer* : 362 pensionnés fin 2002, 31 fin 2025, dont deux anciens agents et
+  vingt-neuf réversions
+  ([rapport 2025, page 5](https://politiques-sociales.caissedesdepots.fr/sites/default/files/Rapport%20annuel%202025_0.pdf)) ;
+- *chemin de fer franco-éthiopien* : 14 pensionnés fin 2014, 2 fin 2025, tous deux en réversion
+  ([rapport 2025, page 4](https://politiques-sociales.caissedesdepots.fr/sites/default/files/CRCFE_2025.pdf)).
+
+Le personnel de la caisse des mines n'a plus de rapport à lui depuis 2021. Le compte de la retraite
+des mines dit en revanche qui le paie : ses cotisations couvrent un huitième des 9,2 millions
+d'euros de pensions de 2025, et la caisse des mines porte le reste
+([rapport 2025, page 44](https://politiques-sociales.caissedesdepots.fr/sites/default/files/Rapport%20d%27activit%C3%A9%202025.pdf)).
+
 **Ce que le classeur dit de faux, ou de dépassé.** 42 326 retraités en Polynésie : c'est une
 somme de retraités et de réversions, tous régimes réunis. 889 retraités des cultes
 d'Alsace-Moselle : ce sont tous les bénéficiaires, veuves et orphelins compris. 3 570 retraités

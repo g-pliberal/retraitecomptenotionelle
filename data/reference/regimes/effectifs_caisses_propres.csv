@@ -14,6 +14,9 @@
 #            ieom_wallis_et_futuna_2021_2025 (salariés de Wallis-et-Futuna),
 #            cps_saint_pierre_et_miquelon_rapport_2025 (Saint-Pierre-et-Miquelon),
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
+#            cdc_rapports_atc_icna (allocation temporaire des contrôleurs aériens),
+#            cdc_rapports_sudac (anciens agents de l'air comprimé de Paris),
+#            cdc_rapports_chemins_de_fer (régies d'outre-mer, franco-éthiopien),
 #            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
 #            questeurs_assemblee_nationale (Assemblée de l'Union française et Assemblée algérienne),
 #            pap_2027_pouvoirs_publics (fonctionnaires de l'Assemblée nationale),
@@ -230,6 +233,34 @@
 #      droit dérivé ; la caisse, qui divise par les deux, trouve 1,83.
 #      Les six autres caisses de libéraux ne comptent leurs retraités que tous
 #      régimes confondus : leur fiche garde les effectifs de la base.
+# 7. QUATRE FONDS DE LA CAISSE DES DÉPÔTS (28 décembre 2026), à ses rapports
+#    annuels des comptes sur chacun, exercices 2014 à 2025, lus ce jour-là :
+#    - contrôleurs aériens (ATC-ICNA) : « Nombre d'allocataires au
+#      31/12/2025 : 1 074 » (p. 6), la même ligne chaque année. 2013 est au
+#      rapport de 2014 (p. 7) ; 2019 et 2022, aux notes sur le compte de
+#      résultat des rapports de 2019 (p. 16) et de 2023 (p. 18). Ces notes
+#      diffèrent parfois du rapport de gestion, qu'on suit : 1 184 en 2024
+#      (p. 18), pour 1 166 dans son texte et son graphique (p. 6) ; un de plus
+#      en 2013 et en 2020. Aucun ne dit combien paient la retenue ;
+#    - air comprimé de Paris (SUDAC) : ceux que le fonds paie, réversions
+#      comprises. De 2014 à 2018, les pensions payées au quatrième trimestre
+#      (p. 6 et 7 : 126 en 2014, 101 en 2018) ; de 2019 à 2025, le « nombre de
+#      bénéficiaires » de fin d'année, aux notes des comptes (« 70 fin 2024, 64
+#      fin 2025 », p. 12). Les rapports comptent aussi, jusqu'en 2021, les
+#      dossiers dont l'allocation est tombée à zéro (102 en 2021) : ils ne
+#      sont pas ici. Personne ne cotise, la Ville de Paris paie : 0 ;
+#    - régies ferroviaires d'outre-mer (CRRFOM) : tableau « Répartition des
+#      pensions selon la nature du droit », au 31 décembre, de 2002 (rapport
+#      2014, p. 7) à 2025 (rapport 2025, p. 5, une image). Droits directs, puis
+#      dérivés : 130 et 232 en 2002, 59 et 155 en 2010, 9 et 53 en 2020, 2 et
+#      29 en 2025 ;
+#    - chemin de fer franco-éthiopien (CRCFE) : « nombre de pensionnés au 31
+#      décembre » (p. 4, 6 ou 7), 3 droits directs et 11 dérivés en 2014, 2 et
+#      6 en 2019, 1 et 5 en 2020 (le rapport écrit 8, ses parts et ses notes
+#      font 6), des dérivés seuls depuis 2021.
+#    Les Comptes de la Sécurité sociale comptent ces deux-là en moyenne de
+#    l'année, depuis 2023 seulement : celle des deux 31 décembre (46 en 2023
+#    à l'outre-mer, entre 49 et 43).
 #
 # PDF : https://www.ircec.fr/wp-content/uploads/2026/10/rda-ircec-2025-web_rgaa.pdf
 #       https://www.ircec.fr/wp-content/uploads/2025/10/rapport-activite-ircec-2024-rgaa.pdf
@@ -249,6 +280,10 @@
 #       https://retraitesdeletat.gouv.fr/statistiques/autres-regimes.html
 #       https://www.budget.gouv.fr/documentation/file-download/33247
 #       https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
+#       https://politiques-sociales.caissedesdepots.fr/ATC-ICNA/rapports-annuels
+#       https://politiques-sociales.caissedesdepots.fr/SUDAC/rapports-annuels-sudac
+#       https://politiques-sociales.caissedesdepots.fr/sites/default/files/Rapport%20annuel%202025_0.pdf
+#       https://politiques-sociales.caissedesdepots.fr/sites/default/files/CRCFE_2025.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_du_college_des_Questeures_commission_speciale_2025.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_execution_comptes_AN_2024-VD.pdf
@@ -391,3 +426,64 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2023,cps_saint_pierre_et_miquelon,,1825,CPS_SPM,,,,droit_direct,annee
 2024,cps_saint_pierre_et_miquelon,,1880,CPS_SPM,,,,droit_direct,annee
 2025,cps_saint_pierre_et_miquelon,,1955,CPS_SPM,,,264,droit_direct,annee
+2013,atc_icna,,1295,CDC_ICNA,,,,droit_direct,31_decembre
+2014,atc_icna,,1383,CDC_ICNA,,,,droit_direct,31_decembre
+2015,atc_icna,,1471,CDC_ICNA,,,,droit_direct,31_decembre
+2016,atc_icna,,1538,CDC_ICNA,,,,droit_direct,31_decembre
+2017,atc_icna,,1585,CDC_ICNA,,,,droit_direct,31_decembre
+2018,atc_icna,,1575,CDC_ICNA,,,,droit_direct,31_decembre
+2019,atc_icna,,1534,CDC_ICNA,,,,droit_direct,31_decembre
+2020,atc_icna,,1520,CDC_ICNA,,,,droit_direct,31_decembre
+2021,atc_icna,,1373,CDC_ICNA,,,,droit_direct,31_decembre
+2022,atc_icna,,1338,CDC_ICNA,,,,droit_direct,31_decembre
+2023,atc_icna,,1285,CDC_ICNA,,,,droit_direct,31_decembre
+2024,atc_icna,,1166,CDC_ICNA,,,,droit_direct,31_decembre
+2025,atc_icna,,1074,CDC_ICNA,,,,droit_direct,31_decembre
+2014,sudac,0,126,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2015,sudac,0,119,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2016,sudac,0,112,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2017,sudac,0,110,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2018,sudac,0,101,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2019,sudac,0,97,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2020,sudac,0,90,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2021,sudac,0,88,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2022,sudac,0,80,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2023,sudac,0,75,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2024,sudac,0,70,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2025,sudac,0,64,CDC_SUDAC,,,,droit_direct_et_reversion,31_decembre
+2002,regies_ferroviaires_outre_mer,0,362,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2003,regies_ferroviaires_outre_mer,0,338,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2004,regies_ferroviaires_outre_mer,0,321,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2005,regies_ferroviaires_outre_mer,0,300,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2006,regies_ferroviaires_outre_mer,0,277,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2007,regies_ferroviaires_outre_mer,0,263,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2008,regies_ferroviaires_outre_mer,0,243,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2009,regies_ferroviaires_outre_mer,0,228,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2010,regies_ferroviaires_outre_mer,0,214,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2011,regies_ferroviaires_outre_mer,0,199,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2012,regies_ferroviaires_outre_mer,0,183,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2013,regies_ferroviaires_outre_mer,0,162,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2014,regies_ferroviaires_outre_mer,0,151,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2015,regies_ferroviaires_outre_mer,0,139,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2016,regies_ferroviaires_outre_mer,0,120,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2017,regies_ferroviaires_outre_mer,0,100,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2018,regies_ferroviaires_outre_mer,0,87,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2019,regies_ferroviaires_outre_mer,0,73,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2020,regies_ferroviaires_outre_mer,0,62,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2021,regies_ferroviaires_outre_mer,0,53,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2022,regies_ferroviaires_outre_mer,0,49,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2023,regies_ferroviaires_outre_mer,0,43,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2024,regies_ferroviaires_outre_mer,0,37,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2025,regies_ferroviaires_outre_mer,0,31,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2014,chemin_fer_franco_ethiopien,0,14,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2015,chemin_fer_franco_ethiopien,0,12,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2016,chemin_fer_franco_ethiopien,0,10,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2017,chemin_fer_franco_ethiopien,0,9,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2018,chemin_fer_franco_ethiopien,0,9,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2019,chemin_fer_franco_ethiopien,0,8,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2020,chemin_fer_franco_ethiopien,0,6,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2021,chemin_fer_franco_ethiopien,0,4,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2022,chemin_fer_franco_ethiopien,0,4,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2023,chemin_fer_franco_ethiopien,0,3,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2024,chemin_fer_franco_ethiopien,0,2,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2025,chemin_fer_franco_ethiopien,0,2,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre

@@ -344,7 +344,8 @@ def test_chaque_fiche_dit_ou_lire_ses_effectifs_ou_pourquoi_ils_manquent():
     assert not lues["crpcen"].courbe_du_cor
     # Sans code à elle, une caisse prend celui de son régime.
     assert (lues["seita"].suivi, lues["seita"].code) == ("ccss", "seita")
-    assert lues["sudac"].suivi is None
+    assert (lues["sudac"].suivi, lues["sudac"].code) == ("caisse", "sudac")
+    assert lues["retrep"].suivi is None
 
 
 @pytest.mark.parametrize("chiffres", [{"suivi": "insee"}, {"suivi": "cor", "cotisant": "x"}])

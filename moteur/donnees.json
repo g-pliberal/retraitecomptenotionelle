@@ -17814,12 +17814,12 @@ true
 "textes":[["décret n° 84-254 du 5 avril 1984, article 3 : dix-huit points par année","LEGIARTI000025077318"],["décret n° 2011-2002 du 28 décembre 2011 : forfait, valeur de service","LEGIARTI000055271410"]]
 },
 "atc_icna":{
-"argent":"Un fonds que tient la Caisse des dépôts : une retenue de 24,6 % sur l'indemnité spéciale de qualification des contrôleurs en activité, et une part du budget de l'aviation civile. En 2025, 17,7 millions d'euros de retenues et rien de ce budget, pour environ 25,9 millions versés.",
+"argent":"Un fonds que tient la Caisse des dépôts : une retenue de 24,6 % sur l'indemnité spéciale de qualification des contrôleurs en activité, et une part du budget de l'aviation civile. En 2025, 17,7 millions d'euros de retenues et rien de ce budget, pour 25,8 millions versés.",
 "calcul":"Allocation = un pourcentage de l'indemnité, fixé par la loi selon l'année de radiation, pour un temps ; depuis 2016, un complément individuel.",
+"cotisantsManquent":"Source cherchée : le nombre de contrôleurs qui paient la retenue. Ils étaient 4 100 en activité en 2025, selon le Sénat.",
 "court":"Contrôleurs aériens, allocation",
 "decide":"Le Parlement, par la loi de 1989 sur le corps, et le gouvernement, par décret.",
 "droits":"Une part de l'indemnité spéciale de qualification, que la pension de l'État ne compte pas.",
-"effectifsManquent":"Source cherchée : le nombre d'allocataires, au rapport annuel de la Caisse des dépôts sur le fonds. En 2024, 3 996 contrôleurs étaient en activité, selon le Sénat.",
 "fait":"Une prestation temporaire, qui s'ajoute à la pension sans en être une ; la Cour des comptes juge son fonds « financièrement insoutenable ».",
 "famille":"public",
 "gerePar":"Caisse des dépôts",
@@ -17828,7 +17828,7 @@ true
 "pour":"Les ingénieurs du contrôle de la navigation aérienne radiés des cadres, en plus de leur pension de fonctionnaire de l'État.",
 "rang":74,
 "regime":"atc_icna",
-"reserves":"41,2 millions d'euros fin 2024, contre 54,1 fin 2020 ; sans l'aviation civile, elles seraient épuisées en 2032 (Cour des comptes, avril 2026).",
+"reserves":"Ses réserves étaient de 34,4 millions d'euros fin 2025, contre 54,1 fin 2020. Sans l'aviation civile, elles seraient épuisées en 2032 (Cour des comptes, avril 2026).",
 "role":"prestation",
 "simulateur":"Il donne l'allocation période par période, à côté de la pension civile. Manque le complément individuel de 2016.",
 "textes":[["loi n° 89-1007 du 31 décembre 1989, article 6-1 : l'allocation","LEGIARTI000053279787"],["décret n° 2016-1892 du 27 décembre 2016 : le complément individuel temporaire","LEGITEXT000033737524"],["décret n° 98-1096 du 4 décembre 1998 : le fonds de gestion","JORFTEXT000000574356"]]
@@ -17957,7 +17957,7 @@ true
 "textes":[["code de la sécurité sociale, L. 634-3 : les droits d'avant 1973","LEGIARTI000036391704"],["décret n° 64-994 du 17 septembre 1964 : les points","LEGIARTI000006764529"]]
 },
 "canssm_personnel":{
-"argent":"Les retenues des agents et la part de leur employeur, versées au fonds que gère la Caisse des dépôts. En 2023, il a payé 8 millions d'euros de pensions, pour 580 retraités (COR).",
+"argent":"Les retenues des agents et la part de leur employeur ne paient qu'un huitième des pensions : 1,2 million d'euros sur 9,2 en 2025. La caisse des mines porte le reste, 8,1 millions, dans ses comptes.",
 "calcul":"Pension = traitement × un taux par annuité, comme au code des pensions civiles.",
 "court":"Personnel de la caisse des mines",
 "decide":"Le statut de la caisse, approuvé par arrêté ; la Caisse des dépôts gère depuis 2009.",
@@ -17970,6 +17970,7 @@ true
 "pour":"Les agents statutaires de la caisse de sécurité sociale des mines, recrutés jusqu'au 30 avril 2005.",
 "rang":376,
 "regime":"canssm_personnel",
+"reserves":"Pas de réserves : ses déficits accumulés atteignaient 103,6 millions d'euros fin 2025.",
 "simulateur":"Les règles d'avant 1993 et la cotisation d'avant 1991 ne sont pas lues : il prend celles des fonctionnaires de l'État.",
 "textes":[["arrêté du 13 novembre 2009 : le statut annexé reste celui des agents transférés","JORFTEXT000021334669"],["décret n° 46-2769 du 27 novembre 1946, article 79 : le statut du personnel","LEGIARTI000006764858"]]
 },
@@ -18191,15 +18192,16 @@ true
 "court":"Chemin de fer franco-éthiopien",
 "decide":"L'État ; la Caisse des dépôts gère pour lui.",
 "droits":"Des années de service à la compagnie, avant 1977.",
-"fait":"{retraites} pensionnés en {annee} : seules des réversions se liquident encore.",
+"fait":"{retraites_premiere_annee} pensionnés en {premiere_annee}, {retraites} en {annee}. Depuis 2021, il ne paie plus que des réversions.",
 "famille":"special",
 "mode":"annuités",
 "nom":"Régime de retraite du chemin de fer franco-éthiopien (CRCFE)",
 "pour":"Les anciens agents français de la ligne Djibouti - Addis-Abeba, et leurs veuves.",
 "rang":370,
 "regime":"chemin_fer_franco_ethiopien",
+"reserves":"Presque pas de réserves : 3 300 euros fin 2025, pour 7 500 euros de pensions dans l'année.",
 "role":"ferme",
-"simulateur":"Il ne restait que huit pensionnés en 2019 : plus de carrière à simuler.",
+"simulateur":"Il ne paie plus que des réversions : plus de carrière à simuler.",
 "textes":[["loi n° 77-770 du 12 juillet 1977 : l'État paie les pensions des retraités français","JORFTEXT000000704674"]]
 },
 "chemin_fer_la_mure":{
@@ -19453,7 +19455,7 @@ true
 "court":"Chemins de fer d'outre-mer",
 "decide":"L'État, qui a repris la caisse en 1993 ; la Caisse des dépôts la gère pour lui.",
 "droits":"Des années de service dans les chemins de fer d'outre-mer, puis dans la coopération ferroviaire.",
-"fait":"Ses pensionnés s'éteignent : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}.",
+"fait":"Ses pensionnés s'éteignent : {retraites_premiere_annee} en {premiere_annee}, {retraites} en {annee}, dont deux seulement par leur propre travail ; les autres touchent une réversion.",
 "famille":"special",
 "gerePar":"l'État",
 "mode":"annuités",
@@ -19461,6 +19463,7 @@ true
 "pour":"Les anciens agents permanents des chemins de fer français d'outre-mer et de la coopération ferroviaire, et leurs veuves et veufs.",
 "rang":360,
 "regime":"regies_ferroviaires_outre_mer",
+"reserves":"Pas de réserves : la Cnav verse d'avance de quoi payer les pensions.",
 "role":"ferme",
 "simulateur":"Il s'éteint, et son règlement n'est pas publié : plus de carrière à simuler.",
 "textes":[["décret n° 93-1150 du 29 septembre 1993 : la gestion transférée à l'État","JORFTEXT000000332371"],["code de la sécurité sociale, L. 134-3, 3° : la Cnav équilibre le régime","LEGIARTI000051288904"]]
@@ -19603,13 +19606,12 @@ true
 "textes":[["décret n° 2008-639 du 30 juin 2008 relatif au régime spécial de retraite du personnel de la SNCF","JORFTEXT000019107455"],["loi n° 2018-515 du 27 juin 2018 pour un nouveau pacte ferroviaire : plus d'embauche au statut à compter du 1er janvier 2020",null]]
 },
 "sudac":{
-"argent":"La Ville de Paris, qui avait concédé le réseau à la société : un avenant de 1985 a mis ces pensions à sa charge.",
-"calcul":"Allocation = pension statutaire − pensions du régime général et des complémentaires ; elle baisse quand celles-ci montent.",
+"argent":"La Ville de Paris, qui avait concédé le réseau à la société : un avenant de 1985 a mis ces pensions à sa charge. En 2025, elle a versé 289 000 euros, frais de gestion compris.",
+"calcul":"Allocation = ce que la CNRACL aurait versé à un agent titulaire de la Ville − pensions du régime général et des complémentaires ; elle baisse quand celles-ci montent.",
 "court":"Air comprimé de Paris",
 "decide":"Le statut de la société ; la Caisse des dépôts paie par délégation.",
 "droits":"Leur pension statutaire, devenue une allocation différentielle.",
-"effectifsManquent":"Source cherchée : le nombre d'allocataires, au rapport annuel de la Caisse des dépôts sur ce fonds.",
-"fait":"Une pension d'entreprise qui s'efface devant celles de droit commun.",
+"fait":"Une pension d'entreprise qui s'efface devant celles de droit commun. Elle avait {retraites_premiere_annee} bénéficiaires en {premiere_annee}, {retraites} en {annee}.",
 "famille":"special",
 "gerePar":"Caisse des dépôts",
 "mode":"forfait",
@@ -19617,6 +19619,7 @@ true
 "pour":"Les anciens agents de la Société urbaine de distribution d'air comprimé, concessionnaire de la Ville de Paris.",
 "rang":487,
 "regime":"sudac",
+"reserves":"Pas de réserves : la Ville verse chaque trimestre de quoi payer les pensions.",
 "role":"ferme",
 "simulateur":"C'est un avantage d'entreprise, et il ne calcule que les régimes obligatoires.",
 "textes":[["arrêté du 13 novembre 2003 : la Caisse des dépôts verse le complément de pension","JORFARTI000001092999"]]
@@ -20019,7 +20022,19 @@ true
 },
 "asv_directeurs_laboratoire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_sages_femmes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"atc_icna":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"atc_icna":{
+"annee":2025,
+"comptes":null,
+"cotisants":null,
+"demographie":{"annees":[2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"cotisants":[null,null,null,null,null,null,null,null,null,null,null,null,null],"retraites":[1295,1383,1471,1538,1585,1575,1534,1520,1373,1338,1285,1166,1074]},
+"financement":null,
+"historique_reserves":null,
+"pension_moyenne":null,
+"point":null,
+"reserves":null,
+"retraites":1074,
+"source":"CDC_ICNA"
+},
 "banque_de_france":{
 "annee":2024,
 "annee_financement":2023,
@@ -20536,7 +20551,19 @@ true
 },
 "ccpma_retraite_supplementaire":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "cese_membres":{"annee":2025,"comptes":null,"cotisants":153,"demographie":{"annees":[2025],"cotisants":[153],"retraites":[865]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":865,"source":"PAP"},
-"chemin_fer_franco_ethiopien":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[4,3,2]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":2,"source":"CCSS"},
+"chemin_fer_franco_ethiopien":{
+"annee":2025,
+"comptes":null,
+"cotisants":0,
+"demographie":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"cotisants":[0,0,0,0,0,0,0,0,0,0,0,0],"retraites":[14,12,10,9,9,8,6,4,4,3,2,2]},
+"financement":null,
+"historique_reserves":null,
+"pension_moyenne":null,
+"point":null,
+"reserves":null,
+"retraites":2,
+"source":"CDC_FERROVIAIRE"
+},
 "chemin_fer_la_mure":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemins_fer_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "chemins_fer_secondaires":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2025],"cotisants":[0],"retraites":[1242]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":1242,"source":"CNAV_COMPTES"},
@@ -26622,7 +26649,19 @@ true
 "source":"COR",
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
-"regies_ferroviaires_outre_mer":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[46,40,34]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":34,"source":"CCSS"},
+"regies_ferroviaires_outre_mer":{
+"annee":2025,
+"comptes":null,
+"cotisants":0,
+"demographie":{"annees":[2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"cotisants":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"retraites":[362,338,321,300,277,263,243,228,214,199,183,162,151,139,120,100,87,73,62,53,49,43,37,31]},
+"financement":null,
+"historique_reserves":null,
+"pension_moyenne":null,
+"point":null,
+"reserves":null,
+"retraites":31,
+"source":"CDC_FERROVIAIRE"
+},
 "regime_local_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "regimes_professionnels_integres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -27037,7 +27076,19 @@ true
 "source":"COR",
 "sources_de_tete":{"cotisants":"CCSS","retraites":"DREES"}
 },
-"sudac":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"sudac":{
+"annee":2025,
+"comptes":null,
+"cotisants":0,
+"demographie":{"annees":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"cotisants":[0,0,0,0,0,0,0,0,0,0,0,0],"retraites":[126,119,112,110,101,97,90,88,80,75,70,64]},
+"financement":null,
+"historique_reserves":null,
+"pension_moyenne":null,
+"point":null,
+"reserves":null,
+"retraites":64,
+"source":"CDC_SUDAC"
+},
 "transports_lyonnais":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "transports_urbains_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "wallis_et_futuna":{

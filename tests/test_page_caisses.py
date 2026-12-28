@@ -54,7 +54,8 @@ CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
 #: Les régimes fermés, sans cotisant (7 décembre 2026).
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien",
           "prefecture_haut_rhin", "chemins_fer_secondaires", "ortf", "polynesie_milieu_rural",
-          "assemblee_union_francaise", "personnel_union_francaise", "assemblee_algerienne")
+          "assemblee_union_francaise", "personnel_union_francaise", "assemblee_algerienne",
+          "sudac")
 
 #: Un régime en cours où personne ne cotise : l'État paie les ministres des
 #: cultes d'Alsace-Moselle, et leur pension (PAP 2027 du compte « Pensions »,
@@ -64,7 +65,7 @@ SANS_COTISATION = ("cultes_alsace_moselle",)
 #: Les régimes dont la caisse ne publie pas ses cotisants (7 décembre 2026).
 DES_ASSEMBLEES = ("deputes", "senateurs", "personnel_assemblee_nationale", "personnel_senat")
 SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "deputes", "senateurs", "personnel_senat",
-                          "cps_saint_pierre_et_miquelon")
+                          "cps_saint_pierre_et_miquelon", "atc_icna")
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
 UNE_SEULE_ANNEE = ("carco", "chemins_fer_secondaires", "cese_membres",
@@ -1116,8 +1117,6 @@ def test_les_regimes_de_la_commission_des_comptes_ont_leur_fiche(caisses):
         # Les régimes fermés : plus aucun cotisant (zéro en 2023, case vide
         # ensuite, que le fichier porte 0).
         "seita": ((6_955, 0), (6_102, 0), (6_131, 0)),
-        "regies_ferroviaires_outre_mer": ((46, 0), (40, 0), (34, 0)),
-        "chemin_fer_franco_ethiopien": ((4, 0), (3, 0), (2, 0)),
         # La préfecture du Haut-Rhin, « PREF HR », aux mêmes tableaux : octobre
         # 2024, p. 149 ; octobre 2025, p. 143 ; octobre 2026, p. 155.
         "prefecture_haut_rhin": ((2, 0), (1, 0), (1, 0)),
@@ -1175,8 +1174,17 @@ def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
     seita = _texte(_fiche(corps, "seita")).replace("\u00a0", " ").replace("\u202f", " ")
     assert "6 131 bénéficiaires observés en 2025" in seita
     assert "programme 195" in seita
-    regies = _texte(_fiche(corps, "regies_ferroviaires_outre_mer"))
-    assert "Cnav" in regies
+    # Les deux chemins de fer, à leurs rapports annuels de 2025 : deux pensions
+    # d'anciens agents et vingt-neuf réversions à l'outre-mer ; que des
+    # réversions, depuis 2021, au franco-éthiopien.
+    regies = _une_ligne(_fiche(corps, "regies_ferroviaires_outre_mer"))
+    for attendu in ("Pas de réserves : la Cnav", "31 bénéficiaires observés en 2025",
+                    "362 en 2002, 31 en 2025, dont deux seulement"):
+        assert attendu in regies, attendu
+    ethiopien = _une_ligne(_fiche(corps, "chemin_fer_franco_ethiopien"))
+    for attendu in ("2 bénéficiaires observés en 2025", "14 pensionnés en 2014, 2 en 2025",
+                    "Depuis 2021", "Presque pas de réserves : 3 300 euros"):
+        assert attendu in ethiopien, attendu
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1208,13 +1216,22 @@ def test_la_bulle_d_un_petit_regime_compte_ses_retraites_un_a_un():
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_le_graphique_d_un_petit_regime_compte_en_personnes():
-    # Sous mille, en milliers, le chemin de fer franco-éthiopien lisait
-    # « 0,0 » trois années de suite : 4, 3 et 2 bénéficiaires en 2023, 2024
-    # et 2025 au rapport à la Commission des comptes.
+    # En milliers, le chemin de fer franco-éthiopien lisait « 0,0 » trois
+    # années de suite, pour 3, 2 et 2 bénéficiaires fin 2023, 2024 et 2025 ; et
+    # jusqu'à dix mille, une décimale effaçait l'année : « 1,3 » pour les
+    # 1 338 contrôleurs aériens de 2022 et les 1 285 de 2023.
     _, corps = rendre("/regimes")
-    fiche = _texte(_fiche(corps, "chemin_fer_franco_ethiopien"))
-    assert "Bénéficiaires (personnes)" in fiche
-    assert "2023 0 4 2024 0 3 2025 0 2" in fiche
+    for ident, titre, lignes in (
+            ("chemin_fer_franco_ethiopien", "Bénéficiaires (personnes)",
+             "2023 0 3 2024 0 2 2025 0 2"),
+            ("atc_icna", "Allocataires (personnes)",
+             "2022 1 338 2023 1 285 2024 1 166 2025 1 074"),
+            ("seita", "Bénéficiaires (personnes)", "2023 0 6 955 2024 0 6 102 2025 0 6 131")):
+        fiche = _une_ligne(_fiche(corps, ident))
+        assert titre in fiche, ident
+        assert lignes in fiche, ident
+    # Passé dix mille, les milliers se lisent mieux.
+    assert "Cotisants (milliers)" in _une_ligne(_fiche(corps, "crpcen"))
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1350,6 +1367,33 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # étaient mises en paiement, contre 598 au 31 décembre 2020 ».
         "canssm_personnel": ("CDC", {2018: (106, 588), 2019: (101, 567),
                                      2020: (90, 598), 2021: (72, 568)}),
+        # Les contrôleurs aériens, aux rapports annuels de la Caisse des dépôts
+        # sur leur fonds, exercices 2014 à 2025 : « Nombre d'allocataires au
+        # 31/12/2025 : 1 074 » (p. 6), « 1 166 » fin 2024. Celui de 2013 est au
+        # rapport de 2014 ; ceux de 2019 et de 2022, aux notes du compte de
+        # résultat de 2020 et de 2023. Aucun ne dit combien paient la retenue.
+        "atc_icna": ("CDC_ICNA", dict(zip(range(2013, 2026), zip([None] * 13, (
+            1_295, 1_383, 1_471, 1_538, 1_585, 1_575, 1_534, 1_520, 1_373,
+            1_338, 1_285, 1_166, 1_074))))),
+        # L'air comprimé de Paris, aux rapports annuels de la même Caisse sur le
+        # fonds : les pensions payées au quatrième trimestre (« 126 » en 2014,
+        # « 97 » en 2019), hors dossiers à 0 euro, puis le nombre de
+        # bénéficiaires de fin d'année, aux notes des comptes (« 97 fin 2019 »,
+        # « 70 fin 2024, 64 fin 2025 »). Personne ne cotise : la Ville paie.
+        "sudac": ("CDC_SUDAC", dict(zip(range(2014, 2026), zip([0] * 12, (
+            126, 119, 112, 110, 101, 97, 90, 88, 80, 75, 70, 64))))),
+        # Deux chemins de fer fermés, aux rapports annuels de la même Caisse :
+        # le tableau « Répartition des pensions selon la nature du droit » de la
+        # CRRFOM (rapports 2014, p. 7, et 2025, p. 5 : 130 + 232 en 2002, 2 + 29
+        # en 2025) ; à la CRCFE, « 14 au 31 décembre 2014 […] 3 pensions de droit
+        # direct, 11 de droit dérivé », « 2 (droits dérivés) » fin 2025.
+        "regies_ferroviaires_outre_mer": ("CDC_FERROVIAIRE", dict(zip(
+            range(2002, 2026), zip([0] * 24, (
+                362, 338, 321, 300, 277, 263, 243, 228, 214, 199, 183, 162, 151,
+                139, 120, 100, 87, 73, 62, 53, 49, 43, 37, 31))))),
+        "chemin_fer_franco_ethiopien": ("CDC_FERROVIAIRE", dict(zip(
+            range(2014, 2026), zip([0] * 12, (
+                14, 12, 10, 9, 9, 8, 6, 4, 4, 3, 2, 2))))),
         # Les caisses des assemblées, fin 2025. L'Assemblée (rapport de la
         # commission des comptes sur l'exercice 2025, p. 17) : « 1 926
         # pensionnés » anciens députés, et « 1 445 matricules (dont 1 145
@@ -1481,6 +1525,7 @@ def test_la_fiche_d_un_regime_que_compte_sa_caisse_dit_son_rapport_et_sa_source(
                 or "compte général de l'État" in fiche
                 or "chambre territoriale des comptes" in fiche
                 or "IEOM" in fiche or "notice 2026 de la CARCO" in fiche
+                or "rapports annuels de la Caisse des dépôts" in fiche
                 or "états financiers 2025 de la Cnav" in fiche), r.ident
         assert "Infinity" not in fiche and "NaN" not in fiche, r.ident
         assert "projection du COR" not in fiche, r.ident
@@ -1721,7 +1766,7 @@ def test_la_fiche_sans_chiffre_dit_ce_qui_manque_et_ou_le_chercher():
 
 FONCTION_PUBLIQUE_SANS_CHIFFRE = (
     "crfom", "fonctionnaires_algerie_maroc_tunisie", "crfm_mayotte",
-    "caisses_locales_alsace_moselle", "retrep", "atc_icna")
+    "caisses_locales_alsace_moselle", "retrep")
 
 
 def test_la_caisse_locale_de_nouvelle_caledonie_est_comptee_par_la_chambre(caisses):
@@ -1737,7 +1782,7 @@ def test_la_caisse_locale_de_nouvelle_caledonie_est_comptee_par_la_chambre(caiss
 @pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
     _, corps = rendre("/regimes")
-    comptes = ("fonctionnaires_pacifique", "cultes_alsace_moselle")
+    comptes = ("fonctionnaires_pacifique", "cultes_alsace_moselle", "atc_icna")
     for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, *comptes):
         brut = _fiche(corps, ident)
         fiche = _texte(brut).replace("\u00a0", " ").replace("\u202f", " ")
@@ -1764,15 +1809,17 @@ def test_chaque_regime_de_la_fonction_publique_a_sa_fiche():
     # « Le montant de la cotisation au régime temporaire de retraite […]
     # s'élève à 114,5 M€ » (projet annuel de performances pour 2027, p. 192).
     assert "114,5 millions d'euros" in retrep
-    # Le fonds des contrôleurs aériens, à la note de la Cour des comptes sur
-    # l'exécution de 2025 (avril 2026, p. 44 à 46) : prélèvement de 24,6 %,
-    # 17,69 M€ en 2025, sans contribution de l'aviation civile, pour 25,9 M€ de
-    # prestations ; 41,2 M€ de capitaux fin 2024 et 54,1 fin 2020 ; les réserves
-    # épuisées en 2032. Le Sénat compte 3 996 contrôleurs en 2024 (note de
-    # présentation du PLF 2027, transports, p. 77).
+    # Le fonds des contrôleurs aériens, à son rapport annuel de 2025 : 1 074
+    # allocataires au 31 décembre (p. 6) ; 17 690 706 € de retenues, sans
+    # abondement de l'aviation civile (p. 5), pour 25 792 443 € de prestations ;
+    # 34 415 001 € de capitaux propres, contre 54 073 551 fin 2020 (p. 11).
+    # La Cour des comptes voit ses réserves épuisées en 2032 (avril 2026,
+    # p. 46). 4 100 contrôleurs en 2025, en équivalents temps plein travaillé
+    # (rapport annuel de performances de 2025, contrôle aérien, p. 39).
     atc = _une_ligne(_fiche(corps, "atc_icna"))
-    for attendu in ("24,6 %", "17,7 millions", "25,9 millions", "41,2 millions",
-                    "54,1", "2032", "3 996 contrôleurs"):
+    for attendu in ("1 074 allocataires observés en 2025", "ses cotisants ne sont pas publiés",
+                    "24,6 %", "17,7 millions", "25,8 millions", "34,4 millions",
+                    "54,1", "2032", "4 100", "Allocataires, de 2013 à 2025"):
         assert attendu in atc, attendu
     autres = _autres(corps)
     for ident in (*FONCTION_PUBLIQUE_SANS_CHIFFRE, *comptes):
@@ -1846,9 +1893,9 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
     assert "17,4 millions" in spm and "Source cherchée" in spm
     assert "1 955 retraités observés en 2025, et 264 pensions de réversion" in spm
     assert "ses cotisants ne sont pas publiés" in spm
-    # La table du graphique compte en milliers : 1 683, puis 1 955.
+    # La table du graphique compte en personnes sous dix mille.
     assert "Retraités, de 2020 à 2025" in spm
-    assert "2020 1,7" in spm and "2025 2,0" in spm
+    assert "2020 1 683" in spm and "2025 1 955" in spm
     autres = _autres(corps)
     for ident in (*PRIVE_SANS_CHIFFRE, *comptes):
         assert f'data-regime="{ident}"' not in autres, ident
@@ -1871,7 +1918,7 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
 SPECIAUX_SANS_CHIFFRE = (
     "crpnpac_tranche_2", "port_strasbourg",
     "ports_autonomes_titulaires", "crcgmf",
-    "sudac", "elus_locaux_avant_1992", "elus_pacifique", "sapeurs_pompiers_volontaires",
+    "elus_locaux_avant_1992", "elus_pacifique", "sapeurs_pompiers_volontaires",
     # Le 25 décembre 2026. Des chemins de fer et des transports d'Afrique du Nord,
     # le budget de l'État ne publie que des prévisions, 2 554 et 50 pensionnés pour
     # 2023, que la fiche dit telles ; de l'électricité et du gaz, que des euros.
@@ -1947,7 +1994,7 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     _, corps = rendre("/regimes")
     net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     tous = (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE, "canssm_personnel",
-            *DES_ASSEMBLEES)
+            "sudac", *DES_ASSEMBLEES)
     assert len(tous) == 23
     for ident in tous:
         brut = _fiche(corps, ident)
@@ -1955,7 +2002,8 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
         for rang in range(1, 8):
             assert f'<span>{rang}</span>' in brut, (ident, rang)
         assert not re.search(r"\b(NaN|null|undefined|Infinity)\b", fiche), ident
-        assert "Source cherchée" in fiche or ident == "personnel_assemblee_nationale", ident
+        assert "Source cherchée" in fiche or ident in ("personnel_assemblee_nationale",
+                                                      "sudac"), ident
         if ident in (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE):
             assert "ne sont pas publiés à part" in fiche, ident
     # La CANSSM, fin 2021 : 72 cotisants pour 568 pensions, un pour 7,9.
@@ -1963,13 +2011,23 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     assert "72 cotisants, 568 pensions observées en 2021" in canssm
     assert "cotisant pour 7,9 pensions" in canssm and "Caisse des dépôts" in canssm
     # Le COR (fiche sur le régime des mines, juillet 2024, p. 1) : « 580
-    # retraités à fin 2023 et versant 8 M€ de prestations en 2023 ».
-    assert "8 millions d'euros" in canssm and "580 retraités" in canssm
+    # retraités à fin 2023 ». Son compte de 2025, au rapport d'activité de la
+    # retraite des mines (p. 44) : 9 219 721 € de pensions, 1 151 502 € de
+    # prélèvements, un huitième, et 8 068 219 € de déficit, qui s'ajoutent aux
+    # 103 621 629 € « intégrés dans les comptes de la CANSSM ».
+    assert "580 retraités" in canssm and "un huitième" in canssm
+    assert "1,2 million d'euros sur 9,2" in canssm and "103,6 millions d'euros" in canssm
     # Les pensions de la SUDAC sont à la charge de la Ville de Paris, non de la
     # société : l'avenant voté le 18 novembre 1985 les lui transfère (T. de la
-    # Broise, « Histoire de la SUDAC », 1996, p. 149 et 150).
+    # Broise, « Histoire de la SUDAC », 1996, p. 149 et 150). La Caisse des
+    # dépôts lui « adresse trimestriellement […] un appel de fonds » : 288 684 €
+    # en 2025, frais de gestion compris (rapport annuel de 2025, p. 4 et 10).
     sudac = net(_fiche(corps, "sudac"))
     assert "La Ville de Paris" in sudac and "1985" in sudac
+    for attendu in ("aucun cotisant", "64 bénéficiaires observés en 2025",
+                    "289 000 euros", "Pas de réserves : la Ville",
+                    "Cotisants et bénéficiaires, de 2014 à 2025"):
+        assert attendu in sudac, attendu
     # Les caisses des assemblées, fin 2025, chacune pour elle.
     for ident, attendus in {
             "deputes": ("1 926 pensionnés observés en 2025", "577 députés"),

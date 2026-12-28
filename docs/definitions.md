@@ -194,7 +194,7 @@ La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
 | veuves et veufs qui n'ont que la réversion | la même enquête de la DREES | `data/reference/regimes/effectifs_reversions.csv` |
 | pension moyenne d'un régime, chaque année | la même enquête de la DREES, de 2004 à 2024 selon la caisse | `data/reference/regimes/pensions_moyennes.csv` |
 | prix entre deux 31 décembre | INSEE, indice mensuel des prix à la consommation | `data/reference/macro/ipc_decembre.csv` |
-| ce que ni l'une ni l'autre ne compte | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |
+| ce que ni l'une ni l'autre ne compte, ou compte depuis trop peu d'années | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |
 | projections par régime | COR, compléments au rapport annuel | `data/reference/regimes/cotisants.csv`, `data/reference/regimes/retraites_projetes.csv` |
 | liste officielle des régimes de base | annexe 1 du PLFSS, chaque octobre | `data/reference/regimes/_listes_officielles.yaml` |
 | règles et paramètres | les textes, sur Légifrance | `docs/veille_droit.md` |

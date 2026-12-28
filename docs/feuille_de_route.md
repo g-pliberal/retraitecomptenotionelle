@@ -8481,7 +8481,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 109 fiches : 67 ouverts, 25 fermés, 17 annexes. Lire d'abord
-`docs/definitions.md`. Reste : effectifs de la Caisse des dépôts ; artisans
+`docs/definitions.md`. Reste : artisans
 d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ; plafond du
 minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;

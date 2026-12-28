@@ -60,10 +60,13 @@ caisse:
     Plus aucune cotisation. Depuis 2025, la Cnav équilibre la caisse et le budget
     de l'État la rembourse : 0,6 million d'euros prévu en 2026, 0,5 en 2027. La
     SNCF verse une contribution.
+  reserves: >-
+    Pas de réserves : la Cnav verse d'avance de quoi payer les pensions.
   decide: L'État, qui a repris la caisse en 1993 ; la Caisse des dépôts la gère pour lui.
   fait: >-
     Ses pensionnés s'éteignent : {retraites_premiere_annee} en
-    {premiere_annee}, {retraites} en {annee}.
+    {premiere_annee}, {retraites} en {annee}, dont deux seulement par leur propre
+    travail ; les autres touchent une réversion.
   simulateur: >-
     Il s'éteint, et son règlement n'est pas publié : plus de carrière à simuler.
-  chiffres: {suivi: ccss}
+  chiffres: {suivi: caisse}

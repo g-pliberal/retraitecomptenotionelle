@@ -137,6 +137,21 @@ def test_chaque_effectif_des_caisses_dit_ce_qu_il_compte_et_a_quelle_date():
         assert (ligne["compte"] == "cotisants_seuls") == (not ligne["beneficiaires"]), ligne
 
 
+def test_les_chemins_de_fer_fermes_recoupent_les_comptes_de_la_securite_sociale():
+    """Leur gestionnaire compte au 31 décembre, les Comptes en moyenne de
+    l'année : celle des deux 31 décembre retrouve leurs bénéficiaires, 46, 40
+    et 34 à l'outre-mer de 2023 à 2025, 4, 3 et 2 au franco-éthiopien."""
+    def lire_csv(nom, colonne, regime):
+        return {int(l["annee"]): int(l[colonne]) for l in csv.DictReader(
+            x for x in (REGIMES / nom).open(encoding="utf-8") if not x.startswith("#"))
+            if l["regime"] == regime}
+    for regime in ("regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien"):
+        fin = lire_csv("effectifs_caisses_propres.csv", "beneficiaires", regime)
+        comptes = lire_csv("effectifs_ccss.csv", "beneficiaires", regime)
+        assert set(comptes) == {2023, 2024, 2025}, regime
+        assert {a: (fin[a - 1] + fin[a] + 1) // 2 for a in comptes} == comptes, regime
+
+
 # -- La page -------------------------------------------------------------------
 
 pytest_node = pytest.mark.skipif(not disponible(), reason="node absent")

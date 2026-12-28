@@ -47,15 +47,20 @@ caisse:
   mode: forfait
   droits: Leur pension statutaire, devenue une allocation différentielle.
   calcul: >-
-    Allocation = pension statutaire − pensions du régime général et des
-    complémentaires ; elle baisse quand celles-ci montent.
+    Allocation = ce que la CNRACL aurait versé à un agent titulaire de la Ville
+    − pensions du régime général et des complémentaires ; elle baisse quand
+    celles-ci montent.
   argent: >-
     La Ville de Paris, qui avait concédé le réseau à la société : un avenant de
-    1985 a mis ces pensions à sa charge.
-  effectifs_manquent: >-
-    Source cherchée : le nombre d'allocataires, au rapport annuel de la Caisse
-    des dépôts sur ce fonds.
+    1985 a mis ces pensions à sa charge. En 2025, elle a versé 289 000 euros,
+    frais de gestion compris.
+  reserves: >-
+    Pas de réserves : la Ville verse chaque trimestre de quoi payer les pensions.
   decide: Le statut de la société ; la Caisse des dépôts paie par délégation.
-  fait: Une pension d'entreprise qui s'efface devant celles de droit commun.
+  fait: >-
+    Une pension d'entreprise qui s'efface devant celles de droit commun. Elle
+    avait {retraites_premiere_annee} bénéficiaires en {premiere_annee}, {retraites}
+    en {annee}.
   simulateur: >-
     C'est un avantage d'entreprise, et il ne calcule que les régimes obligatoires.
+  chiffres: {suivi: caisse}

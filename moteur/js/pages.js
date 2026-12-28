@@ -3623,6 +3623,9 @@ const MOTS_DES_EFFECTIFS = {
   QUESTEURS: BENEFICIAIRES,
   SENAT: PENSIONNES,
   CDC: { retraite: "pension", retraites: "pensions", un: "une" },
+  CDC_ICNA: ALLOCATAIRES,
+  CDC_SUDAC: BENEFICIAIRES,
+  CDC_FERROVIAIRE: BENEFICIAIRES,
   IEOM: { cotisant: "emploi déclaré", cotisants: "emplois déclarés" },
   rafp: { cotisants: "agents ayant déjà cotisé", retraites: "rentes et capitaux" },
   // Les Comptes n'en donnent que des bénéficiaires, la DREES ses retraités.
@@ -3947,8 +3950,14 @@ const SOURCE_DES_EFFECTIFS = {
     + "l'IEOM, 2021 à 2025, d'après la CPSWF.",
   CDC: "Actifs qui cotisent et pensions en paiement au 31 décembre, au "
     + "rapport d'activité annuel de la Caisse des dépôts sur le fonds, de 2018 "
-    + "à 2021. "
+    + "à 2021. Le COR compte 580 retraités fin 2023. "
     + "Source cherchée pour la suite : un rapport d'après 2021.",
+  CDC_ICNA: "Allocataires au 31 décembre, aux rapports annuels de la Caisse des "
+    + "dépôts sur le fonds, de 2014 à 2025.",
+  CDC_SUDAC: "Bénéficiaires payés en fin d'année, veuves et veufs compris, aux "
+    + "rapports annuels de la Caisse des dépôts sur le fonds, de 2014 à 2025.",
+  CDC_FERROVIAIRE: "Pensionnés au 31 décembre, veuves et veufs compris, aux "
+    + "rapports annuels de la Caisse des dépôts, de 2014 à 2025.",
   ASSEMBLEE_NATIONALE: "Pensionnés au 31 décembre 2025, au rapport de la "
     + "commission des comptes de l'Assemblée nationale.",
   PERSONNEL_AN: "Fonctionnaires en activité au 31 décembre 2025, au projet "
@@ -3977,8 +3986,9 @@ function demographieDeLaCaisse(ident, c) {
   if (!d || d.annees.length < 2) return "";
   const plusGrand = Math.max(...d.cotisants, ...d.retraites);
   const enMillions = plusGrand >= 2e6;
-  // Sous mille, des personnes : en milliers, la CRCFE lisait « 0,0 ».
-  const enPersonnes = plusGrand < 1e3;
+  // Sous dix mille, des personnes : en milliers, la CRCFE lisait « 0,0 », et
+  // deux années voisines des contrôleurs aériens le même « 1,3 ».
+  const enPersonnes = plusGrand < 1e4;
   const echelle = enMillions ? 1e6 : enPersonnes ? 1 : 1e3;
   const decimales = enPersonnes || plusGrand / echelle >= 20 ? 0 : 1;
   const mots = motsDesEffectifs(ident, c);

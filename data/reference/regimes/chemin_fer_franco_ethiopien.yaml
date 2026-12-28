@@ -54,10 +54,13 @@ caisse:
     Plus aucune cotisation : l'État paie, depuis la loi du 12 juillet 1977.
     Depuis 2025, la Cnav équilibre ce régime et le budget de l'État la
     rembourse.
+  reserves: >-
+    Presque pas de réserves : 3 300 euros fin 2025, pour 7 500 euros de pensions
+    dans l'année.
   decide: L'État ; la Caisse des dépôts gère pour lui.
   fait: >-
-    {retraites} pensionnés en {annee} : seules des réversions se liquident
-    encore.
+    {retraites_premiere_annee} pensionnés en {premiere_annee}, {retraites} en
+    {annee}. Depuis 2021, il ne paie plus que des réversions.
   simulateur: >-
-    Il ne restait que huit pensionnés en 2019 : plus de carrière à simuler.
-  chiffres: {suivi: ccss}
+    Il ne paie plus que des réversions : plus de carrière à simuler.
+  chiffres: {suivi: caisse}

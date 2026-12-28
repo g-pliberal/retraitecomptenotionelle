@@ -1353,6 +1353,68 @@ institutions:
           mises en paiement, contre 598 au 31 décembre 2020. » Rapport 2020
           (rapport-canssm2020.pdf) : 90 contre 101, 598 contre 567 ; rapport
           2019 (rapport-statutaires19.pdf) : 101 contre 106, 567 contre 588.
+          Relus le 28 décembre 2026 : le site n'a pas de rapport d'après 2021.
+
+      - id: cdc_rapport_mines_2025
+        titre: >-
+          Caisse des dépôts, rapport d'activité 2025 de la retraite des mines :
+          le compte du régime des statutaires de la CANSSM
+        url: https://politiques-sociales.caissedesdepots.fr/sites/default/files/Rapport%20d%27activit%C3%A9%202025.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/canssm_personnel.yaml
+        note: >-
+          P. 44, lue le 28 décembre 2026 (action 193) : en 2025, 9 219 721 € de
+          pensions, 1 151 502 € de prélèvements, un déficit de 8 068 219 €
+          (7 911 432 en 2024), porté dans les comptes de la CANSSM ; en tout,
+          103 621 629 €. Il ne compte pas les pensionnés.
+
+      - id: cdc_rapports_atc_icna
+        titre: >-
+          Caisse des dépôts, rapports annuels des comptes sur le fonds de
+          l'allocation temporaire complémentaire des contrôleurs aériens,
+          exercices 2014 à 2025 : les allocataires au 31 décembre
+        url: https://politiques-sociales.caissedesdepots.fr/ATC-ICNA/rapports-annuels
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Lus le 28 décembre 2026 (action 193). Rapport 2025, p. 6 :
+          « Nombre d'allocataires au 31/12/2025 : 1 074 » ; p. 5 et 11 à 16 :
+          17 690 706 € de retenues, 25 792 443 € de prestations, 34 415 001 € de
+          capitaux propres (41 163 308 fin 2024, 54 073 551 fin 2020). Rapport
+          2024, p. 6 : 1 166 ; ses notes, p. 18, écrivent 1 184.
+
+      - id: cdc_rapports_sudac
+        titre: >-
+          Caisse des dépôts, rapports annuels des comptes sur les pensions de la
+          SUDAC, exercices 2014 à 2025 : les bénéficiaires et le financement
+        url: https://politiques-sociales.caissedesdepots.fr/SUDAC/rapports-annuels-sudac
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Lus le 28 décembre 2026 (action 193). Rapport 2025, p. 4 : convention
+          du 12 mai 1999 avec la mairie de Paris, à qui la Caisse « adresse
+          trimestriellement […] un appel de fonds » ; le complément est l'écart
+          avec ce que la CNRACL aurait versé à un titulaire de la Ville ; p. 10 :
+          288 684 € de financement ; p. 12 : « 70 fin 2024, 64 fin 2025 ».
+
+      - id: cdc_rapports_chemins_de_fer
+        titre: >-
+          Caisse des dépôts, rapports annuels des comptes sur la CRRFOM et sur la
+          CRCFE, exercices 2014 à 2025 : les pensionnés des régies ferroviaires
+          d'outre-mer et du chemin de fer franco-éthiopien au 31 décembre
+        url: https://politiques-sociales.caissedesdepots.fr/sites/default/files/Rapport%20annuel%202025_0.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Lus le 28 décembre 2026 (action 193). CRRFOM, tableau « Répartition des
+          pensions selon la nature du droit » : 130 droits directs et 232
+          dérivés en 2002 (rapport 2014, p. 7), 2 et 29 en 2025 (p. 5, une
+          image) ; dotation de la Cnav de 2025, 651 246 € (p. 13). CRCFE
+          (CRCFE_2025.pdf, p. 4) : 2 pensionnés, « droits dérivés ».
           Aucun rapport en ligne après 2021. Voulu pour la page des caisses le
           8 décembre 2026 (action 193).
 
