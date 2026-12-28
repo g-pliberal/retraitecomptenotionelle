@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 9dbae95654ec5c8117e6d933698a4b15d00aad85
-date: 2026-12-28T22:29:46Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52396097688
+sources: c8caeaf6662eea5f4d203bdfd888dd21b17e2854
+date: 2026-12-28T22:35:37Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52396524203
 presomptions: vert
 durees:
-  fabrique: 571
-  suite: 481
-  tranche_1: 255
-  tranche_2: 234
-  tranche_3: 425
-  tranche_4: 296
-  tranche_5: 287
-  tranche_6: 299
-  tranche_7: 481
-  tranche_8: 251
-  garde: 537
+  fabrique: 936
+  suite: 349
+  tranche_1: 272
+  tranche_2: 131
+  tranche_3: 331
+  tranche_4: 311
+  tranche_5: 179
+  tranche_6: 349
+  tranche_7: 251
+  tranche_8: 214
+  garde: 320
 bouge:
   temoins: 292 sur 1064
   plus_grand_ecart: "statut_salarie_mayotte, scénario 1 : 20 188 € → 20 677 € par an (+2,43 %)"
