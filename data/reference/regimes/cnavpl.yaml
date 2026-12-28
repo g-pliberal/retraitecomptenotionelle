@@ -360,23 +360,31 @@ liquidation:
 cotisation:
   - du: 1949-01-01
     au: 2004-01-01
+    # Les points du libéral que son incapacité exonère : fiche `cnavpl_points_d_incapacite`.
+    points_invalidite: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6,
+      proportionnels: false, forfait: 100, liquidation_depuis: 1983-01-01, sans_autre_activite: true}
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.085
     points_par_trimestre_valide: 100
   - du: 2004-01-01
     au: 2010-01-01
+    # Les points du libéral que son incapacité exonère : fiche `cnavpl_points_d_incapacite`.
+    points_invalidite: &annee_d_incapacite {par: trimestre_valide, motifs: [invalidite, maladie],
+      maladie_mois: 6, proportionnels: false, forfait: 100, sans_autre_activite: true}
     points_maximum: 450
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee_085_pass
     taux_cotisation_retraite: 0.086
   - du: 2010-01-01
     au: 2012-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 450
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee_085_pass
     taux_cotisation_retraite: 0.086
   - du: 2012-01-01
     au: 2013-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 450
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee_085_pass
@@ -397,6 +405,7 @@ cotisation:
       de l'âge légal et de la durée requise.
   - du: 2013-01-01
     au: 2014-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 450
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee_085_pass
@@ -416,6 +425,7 @@ cotisation:
       de l'âge légal et de la durée requise.
   - du: 2014-01-01
     au: 2015-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 450
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee_085_pass
@@ -528,6 +538,7 @@ cotisation:
       de l'âge légal et de la durée requise.
   - du: 2015-01-01
     au: 2024-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 525
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee
@@ -549,11 +560,13 @@ cotisation:
       de l'âge légal et de la durée requise.
   - du: 2024-01-01
     au: 2025-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 525
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee
     taux_cotisation_retraite: 0.0823
   - du: 2025-01-01
+    points_invalidite: *annee_d_incapacite
     points_maximum: 557
     points_au_prorata_des_cotisations: points_au_prorata_des_cotisations
     assiette: plafonnee
@@ -638,7 +651,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "18e42ff8e0e4"}
+  relue: {le: 2026-12-28, regle: "5a156dc16cd6"}
   ident: cnavpl
   rang: 90
   famille: independant

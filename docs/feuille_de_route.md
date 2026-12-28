@@ -8486,8 +8486,8 @@ d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ; plafond du
 minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
-RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; avocats
-et libéraux (treizième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
+RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; écarts
+connus, recherche en pause (treizième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
 spéciaux (dix-huitième) ; militaires, navigants (deux dernières) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
@@ -8504,7 +8504,7 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-27-la-pension-servie-des-medecins-et-des-sages-femmes.md`,
 `193/2026-12-28-les-liberaux-partis-avant-avril-1983.md`,
 `193/2026-12-28-les-avocats-partis-avant-2004.md`,
-`193/2026-12-28-les-veufs-des-medecins-et-le-plafond-des-clercs.md`,
+`193/2026-12-28-les-ecarts-connus-et-non-corriges.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,

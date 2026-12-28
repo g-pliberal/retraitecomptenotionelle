@@ -382,11 +382,11 @@ sources:
     caisse convertit « à raison de 100 points par trimestre » sans en dire de plafond, et
     le modèle n'en a pas. À lire dans ses statuts ou dans sa pratique.
   - >-
-    Les points que D. 643-1 attribue hors de la cotisation n'ont pas de fiche : 400
-    points par année d'exonération pour incapacité d'exercice de plus de six mois
-    (L. 642-3), 100 points pour le trimestre civil d'un accouchement (L. 643-1),
-    plafonnés à 550 points dans l'année depuis le 1er mars 2012 et 582 depuis 2025, 200
-    points par année d'assistance d'une tierce personne.
+    Les points que D. 643-1 attribue hors de la cotisation : 400 par année
+    d'exonération pour incapacité d'exercice de plus de six mois (fiche
+    `cnavpl_points_d_incapacite`) et 100 pour le trimestre civil d'un accouchement
+    (fiche `cnavpl_points_d_accouchement`) ; les 200 points de l'année d'assistance
+    d'une tierce personne, que la saisie ne déclare pas, restent sans fiche.
   lectures:
   - type: legifrance
     reference: >-

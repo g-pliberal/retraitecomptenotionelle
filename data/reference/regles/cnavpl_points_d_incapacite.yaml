@@ -1,0 +1,274 @@
+schema_version: 1
+id: cnavpl_points_d_incapacite
+intitule: >-
+  Le libéral reconnu incapable d'exercer sa profession pour plus de six mois ne cotise
+  pas à la retraite de base, et l'année lui donne les droits d'une année d'assurance :
+  quatre cents points par an depuis le 1er janvier 2004, cent par trimestre avant, à une
+  pension prise depuis le 1er janvier 1983 ; l'invalide a les mêmes droits que le malade.
+domaine: points
+regimes: [cnavpl]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- les années d'invalidité ou de maladie du libéral (lignes `invalidite` et `maladie` de
+  son statut), et leurs trimestres retenus avant le départ
+- la date d'effet de la pension
+- la règle de chaque année (regimes/cnavpl.yaml, `points_invalidite`)
+ecrit:
+- les points de l'incapacité, crédités au compte de la base l'année où elle court, au
+  scénario 1 ; le compte notionnel n'en porte rien, aucune cotisation ne les ayant achetés
+# L'année d'incapacité choisit les points, la date d'effet dit si la pension les compte.
+dates_qui_decident:
+- periode.debut
+- liquidation.date_effet
+versions:
+- id: avant_la_caisse
+  statut: lue
+  textes:
+  - id: JORFTEXT000000300180
+    article: "décret n° 49-456 du 30 mars 1949, Journal officiel du 2 avril 1949"
+    publie_le: 1949-04-02
+    lu_le: 2026-12-28
+  bornes:
+    periode.debut: [null, 1949-01-01]
+  contenu:
+    droit: aucun
+    raison: >-
+      l'allocation des professions libérales naît le 1er janvier 1949 ; personne n'y cotise
+      avant, ni n'en est exonéré (fiche `cnavpl_allocation_avant_2004`)
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, le régime n'existe pas
+- id: seuls_les_trimestres_verses
+  statut: lue
+  textes:
+  - id: JORFTEXT000000300180
+    article: >-
+      décret n° 49-456 du 30 mars 1949, article 16, § 1er, Journal officiel du 2 avril 1949,
+      page 3429 (fac-similé)
+    publie_le: 1949-04-02
+    citation: >-
+      « Sont exonérées du payement des cotisations, les personnes reconnues atteintes d'une
+      incapacité d'exercice de leur profession pour plus de six mois selon la procédure
+      définie par les statuts de la caisse nationale. »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006764273
+    article: "décret n° 49-456 du 30 mars 1949, article 16, § 1er"
+    en_vigueur: 1950-09-05
+    citation: >-
+      « Sont exonérées du payement des cotisations, les personnes reconnues atteintes d'une
+      incapacité d'exercice de leur profession pour plus de six mois selon la procédure
+      définie par les statuts de la Caisse nationale. »
+    lu_le: 2026-12-28
+  - id: JORFTEXT000000864133
+    article: >-
+      décret n° 78-446 du 20 mars 1978, article 6, Journal officiel du 30 mars 1978, cité
+      par la question écrite n° 6431 (Assemblée nationale, 30 septembre 1978)
+    publie_le: 1978-03-30
+    citation: >-
+      « la majoration est égale à un soixantième du montant minimal de l'allocation, au
+      taux en vigueur au 1er juillet 1978, par trimestre de cotisation versé au-delà du
+      soixantième antérieurement à la date d'effet de l'allocation »
+    lu_le: 2026-12-28
+  - id: JORFTEXT000000859081
+    article: arrêté du 4 mai 1982, titre, Journal officiel du 5 juin 1982
+    publie_le: 1982-06-05
+    citation: >-
+      « MAJORATION DU MONTANT MINIMUM DE L'ALLOCATION POUR LES ASSURES JUSTIFIANT DU
+      VERSEMENT EFFECTIF DE PLUS DE QUINZE ANNEES DE COTISATIONS). (10100FRS A COMPTER DU
+      01-01-1982) »
+    lu_le: 2026-12-28
+  nee_de: JORFTEXT000000300180
+  bornes:
+    periode.debut: [1949-01-01, null]
+    liquidation.date_effet: [null, 1983-01-01]
+  contenu:
+    droit: >-
+      l'année exonérée n'ajoute rien au montant : l'allocation est la même pour tous
+      jusqu'en juin 1978, et sa majoration ne compte ensuite que les trimestres « de
+      cotisation versé[s] » au-delà de quinze ans
+    parametres: {liquidation_depuis: "1983-01-01"}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    voir la fiche `cnavpl_montant_allocation`, mêmes dates : ses sources ne chiffrent aucune
+    année exonérée
+- id: trimestres_exoneres
+  statut: lue
+  textes:
+  - id: LEGIARTI000006764273
+    article: "décret n° 49-456 du 30 mars 1949, article 16, § 1er"
+    en_vigueur: 1950-09-05
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006764250
+    article: "décret n° 49-456 du 30 mars 1949, article 6 ter"
+    en_vigueur: 1983-07-27
+    citation: >-
+      « Sont comptées comme périodes d'assurance : [...] 2° Les périodes ayant donné lieu aux
+      exonérations de cotisations prononcées en application des articles 16 et 16 bis
+      ci-après »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006743775
+    article: "code de la sécurité sociale, L. 642-3"
+    en_vigueur: 1985-12-21
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006743776
+    article: "code de la sécurité sociale, L. 642-3"
+    en_vigueur: 2002-01-18
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006751841
+    article: "code de la sécurité sociale, R. 643-12"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « 2°) les périodes ayant donné lieu aux exonérations de cotisations prononcées en
+      application des articles L. 642-1 et L. 642-3 »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006758646
+    article: "loi n° 2003-775 du 21 août 2003, article 96, II"
+    en_vigueur: 2003-12-19
+    citation: >-
+      « un soixantième de l'allocation visée à l'article L. 811-1 du code de la sécurité
+      sociale vaut 100 points »
+    lu_le: 2026-12-28
+  nee_de: LEGIARTI000006764250
+  bornes:
+    periode.debut: [1949-01-01, 2004-01-01]
+    liquidation.date_effet: [1983-01-01, null]
+  contenu:
+    droit: >-
+      le trimestre exonéré est une période d'assurance : un soixantième de l'allocation à la
+      pension d'avant 2004, cent points à celle d'après
+    parametres: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6, forfait: 100,
+      sans_autre_activite: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    rapports du directeur de la CARMF de 2012 et de 2016 : la conversion des trimestres en
+    points y est dite, sans carrière chiffrée
+- id: quatre_cents_points
+  statut: lue
+  textes:
+  - id: LEGIARTI000006743777
+    article: "code de la sécurité sociale, L. 642-3"
+    en_vigueur: 2004-01-01
+    lu_le: 2026-12-28
+  - id: LEGIARTI000033745702
+    article: "code de la sécurité sociale, L. 642-3"
+    en_vigueur: 2016-12-30
+    citation: >-
+      « Sont exonérées du paiement des cotisations les personnes reconnues atteintes d'une
+      incapacité d'exercice de leur profession pour plus de six mois selon la procédure
+      définie par les statuts de la caisse nationale. »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006743771
+    article: "code de la sécurité sociale, L. 642-1, dernier alinéa"
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Un décret fixe le nombre de points attribué aux personnes exonérées de tout ou partie
+      des cotisations en application de l'article L. 642-3. »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006738137
+    article: "code de la sécurité sociale, D. 643-1"
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le nombre de points attribué en application du dernier alinéa de l'article L. 642-1
+      est de 400. »
+    lu_le: 2026-12-28
+  - {id: LEGIARTI000006738138, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2005-08-24, lu_le: 2026-12-28}
+  - {id: LEGIARTI000023380432, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2010-12-31, lu_le: 2026-12-28}
+  - {id: LEGIARTI000025263086, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2012-03-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000029825121, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2015-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000049904642, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2024-07-07, lu_le: 2026-12-28}
+  - {id: LEGIARTI000025013900, article: "code de la sécurité sociale, L. 642-1, dernier alinéa", en_vigueur: 2011-12-23, lu_le: 2026-12-28}
+  - {id: LEGIARTI000029109141, article: "code de la sécurité sociale, L. 642-1, dernier alinéa", en_vigueur: 2015-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000037062040, article: "code de la sécurité sociale, L. 642-1, dernier alinéa", en_vigueur: 2018-06-14, lu_le: 2026-12-28}
+  - {id: LEGIARTI000051289006, article: "code de la sécurité sociale, L. 642-1, dernier alinéa", en_vigueur: 2026-01-01, lu_le: 2026-12-28}
+  - id: JORFARTI000050659979
+    article: "arrêté du 19 novembre 2024, statuts de la CNAVPL, articles 28 et 36"
+    publie_le: 2024-11-26
+    citation: >-
+      « L'affilié peut être reconnu en incapacité lorsque son état de santé ne lui permet pas
+      d'exercer son activité libérale soit pour une durée continue supérieure à six mois, soit
+      pour une durée totale de six mois au cours de la même année civile. » — « Tout affilié
+      reconnu par la section professionnelle dont il relève comme ayant été atteint d'une
+      invalidité ayant entraîné une incapacité totale et définitive d'exercer sa profession
+      libérale et n'exerçant aucune activité professionnelle l'assujettissant à un quelconque
+      régime d'assurance vieillesse de base bénéficie des mêmes droits au titre de l'assurance
+      vieillesse de base que l'affilié reconnu atteint d'une incapacité telle que définie à
+      l'article 28. »
+    lu_le: 2026-12-28
+  nee_de: LEGIARTI000006738137
+  bornes:
+    periode.debut: [2004-01-01, null]
+    liquidation.date_effet: [1983-01-01, null]
+  contenu:
+    droit: >-
+      quatre cents points pour l'année exonérée, cent par trimestre d'assurance ; rien à
+      l'invalide qui cotise la même année à un autre métier
+    parametres: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6, forfait: 100,
+      sans_autre_activite: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    La CARMF en 2024, en 2025 et en 2026, son colloque du 25 septembre 2025 et les rapports du
+    directeur de 2012 et de 2016 : « 400 points de retraite sont gratuitement attribués », sans
+    pension chiffrée
+textes_sans_effet:
+- id: LEGIARTI000006751842
+  reference: R. 643-12 CSS, rédaction en vigueur depuis le 1er janvier 2004
+  motif: >-
+    un autre objet : « Le silence gardé pendant plus de quatre mois sur la demande de
+    liquidation ou de révision d'une pension de réversion [...] vaut décision de rejet. » ;
+    les périodes d'assurance de la base sont depuis lors à D. 643-2
+approximations:
+- ecart: >-
+    l'exonération est celle de la cotisation annuelle ; le modèle compte cent points par
+    trimestre d'assurance de l'année du départ, quand aucun texte lu ne dit si elle y vaut
+    quatre cents points
+  effet: au plus quatre cents points, 264 € par an au 1er janvier 2026
+- ecart: >-
+    l'année déclarée invalide ou malade du libéral vaut incapacité reconnue par sa section ; sa
+    demande, ses délais et sa radiation ne se déclarent pas ; la condition de n'exercer aucun autre
+    métier, lue aux statuts de 2024, est étendue aux années d'avant
+  effet: non mesuré
+- ecart: >-
+    deux cents points par an vont, depuis 2004, à qui exerce en ayant besoin d'une tierce
+    personne (D. 643-1 ; l'article 16, § 2, du décret de 1949 l'exonérait de la moitié de la
+    cotisation) : la saisie ne le déclare pas
+  effet: 200 points par an, non attribués
+sources:
+  lu_le: 2026-12-28
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Un relevé de points d'un libéral invalide ou malade l'année de son départ : l'exonération
+    y vaut-elle l'année entière ?
+  lectures:
+  - type: autre
+    reference: >-
+      CARMF, rapport du directeur de 2016 : « L'affilié qui bénéficie de la pension d'invalidité
+      et qui a cessé toute activité, est exonéré de 100 % de la cotisation annuelle du régime de
+      base ; il lui est en outre accordé gratuitement 400 points de retraite par an. »
+    url: https://www.carmf.fr/doc/documents/rapport/rapport-du-directeur-2016.pdf
+    date: 2026-12-28
+code:
+  javascript: >-
+    moteur/js/droit/acquerir.js : pointsDInvalidite, trimestresExoneres
+  parametres: >-
+    contenu.parametres de chaque version : par, motifs, maladie_mois, forfait,
+    liquidation_depuis, sans_autre_activite ; regimes/cnavpl.yaml : points_invalidite
+  tests: tests/test_points_des_liberaux_invalides.py
+  moteur: >-
+    Chaque période de régime porte ses points d'invalidité
+    (PeriodeRegime.points_invalidite).
+referents:
+  modele_ti: >-
+    accorde les 400 points de la CNAVPL à l'année d'incapacité du libéral
+historique:
+- >-
+  2026-12-28 — action 193 : le modèle comptait les trimestres de l'année d'incapacité, sans lui
+  donner de points ; ils ne portaient donc que sur la réduction, et jamais sur le montant.
+effet: >-
+  Les libéraux invalides, ou malades plus de six mois, avant leur départ. Un libéral de la Cipav
+  né en mai 1956, installé à trente ans, toujours au double du salaire moyen, invalide depuis 2012
+  et parti en juin 2018 à 62 ans : 2 500 points de plus, et 5 648,90 € de pension de base par an
+  au lieu de 4 585,40 €. Un médecin né en mai 1938, de même carrière, invalide de 1990 à 1997 et
+  parti en juin 2003 à 65 ans : 139 soixantièmes de l'allocation au lieu de 107, 6 602,13 € au
+  lieu de 5 082,21 €.

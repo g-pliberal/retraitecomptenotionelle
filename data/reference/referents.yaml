@@ -7899,9 +7899,7 @@ referents:
       - quoi: >-
           Il accorde les 400 points CNAVPL de l'année d'incapacité
           d'exercice de plus de six mois (et exonère chez lui la
-          complémentaire de la section). Le dépôt n'a ni ces points
-          ni l'exonération : aucune fiche de régime ne porte
-          l'incapacité (cnavpl.yaml, grep).
+          complémentaire de la section).
         preuve: >-
           protection-sociale/retraite-base.publicodes:146-194 ;
           professions-libérales/CNAVPL.publicodes:121-132 ;
@@ -7910,14 +7908,12 @@ referents:
           D. 643-1 (LEGIARTI000049904642) : « Le nombre de points
           attribué en application du dernier alinéa de l'article L.
           642-1 est de 400 » ; guide CNAVPL 2025, p. 26 : ces
-          périodes « sont comptées comme périodes d'assurance »
-        etat: coupe
+          périodes « sont comptées comme périodes d'assurance ».
+          Repris le 28 décembre 2026 (action 193) : le modèle donne
+          ces points à l'année d'invalidité ou de maladie de plus de
+          six mois (fiche `cnavpl_points_d_incapacite`).
+        etat: repris
         chantier: "138.18"
-        raison: >-
-          Léger ou nul, coupé le 14 octobre 2026 : le propriétaire fait le lourd et le
-          moyen de l'action 138 et déclare le reste sans le faire (classement du 9
-          octobre). Les 400 points de l'année d'incapacité d'exercice du libéral.
-        fiche: un_statut_par_annee
       - quoi: >-
           Il porte les grilles de la CAVEC de 2023 à 2026 (2025 :
           782 € jusqu'à 16 190 €, 2 934 € jusqu'à 32 350 €, 4 629 €

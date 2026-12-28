@@ -326,6 +326,12 @@ liquidation:
 cotisation:
   - du: 1972-01-01
     au: 1981-01-01
+    # Les années de l'allocation d'invalidité, « assimilées à des années d'exercice et de
+    # cotisations », et celles du malade, dont la cotisation reste due : fiche
+    # `carmf_points_d_invalidite`.
+    points_invalidite: {par: trimestre_valide, proportionnels: false, forfait: 6.03,
+      liquidation_depuis: 1981-01-01, apres_cotisation: true, jusqu_a_l_age: 62,
+      sans_autre_activite: true, malade_cotise: true}
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -344,6 +350,9 @@ cotisation:
       comptait l'année entière (action 193).
   - du: 1981-01-01
     au: 1985-01-01
+    points_invalidite: &annee_d_invalidite_avant_1994 {par: trimestre_valide, proportionnels: false,
+      forfait: 7.54, apres_cotisation: true, jusqu_a_l_age: 62,
+      sans_autre_activite: true, malade_cotise: true}
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -353,6 +362,7 @@ cotisation:
     points_par_trimestre_valide: 7.54
   - du: 1985-01-01
     au: 1988-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -362,6 +372,7 @@ cotisation:
     points_par_trimestre_valide: 7.54
   - du: 1988-01-01
     au: 1989-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -381,6 +392,7 @@ cotisation:
       130).
   - du: 1989-01-01
     au: 1990-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -397,6 +409,7 @@ cotisation:
       130).
   - du: 1990-01-01
     au: 1991-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -415,6 +428,7 @@ cotisation:
       de 1990. Coupée le 14 novembre 2026 (action 130).
   - du: 1991-01-01
     au: 1992-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -431,6 +445,7 @@ cotisation:
       130).
   - du: 1992-01-01
     au: 1993-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -450,6 +465,7 @@ cotisation:
       14 novembre 2026 (action 130).
   - du: 1993-01-01
     au: 1994-01-01
+    points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.5
@@ -489,6 +505,9 @@ cotisation:
       du total, que la fiche porte sur toute l'année 1993.
   - du: 1994-01-01
     au: 1995-01-01
+    points_invalidite: &annee_d_invalidite {par: trimestre_valide, proportionnels: false,
+      forfait: 6.75, apres_cotisation: true, jusqu_a_l_age: 62,
+      sans_autre_activite: true, malade_cotise: true}
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -515,6 +534,7 @@ cotisation:
       celle du jour, à `servi`.
   - du: 1995-01-01
     au: 1999-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -546,6 +566,7 @@ cotisation:
       celle du jour, à `servi`.
   - du: 1999-01-01
     au: 2004-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -555,6 +576,7 @@ cotisation:
     points_par_trimestre_valide: 6.75
   - du: 2004-01-01
     au: 2012-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
@@ -594,6 +616,7 @@ cotisation:
       le 14 novembre 2026 (action 130).
   - du: 2012-01-01
     au: 2013-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000833
     part_assurance_maladie_forfait: 0.666667
@@ -605,6 +628,7 @@ cotisation:
     points_ajustement_maximum: 9
   - du: 2013-01-01
     au: 2014-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.003000
     part_assurance_maladie_forfait: 0.666667
@@ -633,6 +657,7 @@ cotisation:
       semestre de l'exercice 2012 » (art. 4, LEGIARTI000024853556).
   - du: 2014-01-01
     au: 2015-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.005000
     part_assurance_maladie_forfait: 0.666667
@@ -660,6 +685,7 @@ cotisation:
       LEGIARTI000024853556).
   - du: 2015-01-01
     au: 2016-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.007000
     part_assurance_maladie_forfait: 0.666667
@@ -686,6 +712,7 @@ cotisation:
       second semestre de l'exercice 2012 » (art. 4, LEGIARTI000024853556).
   - du: 2016-01-01
     au: 2017-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.008667
     part_assurance_maladie_forfait: 0.666667
@@ -720,6 +747,7 @@ cotisation:
       et portait jusqu'ici 1,25 % que le moteur ne lisait pas.
   - du: 2017-01-01
     au: 2018-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.009333
     part_assurance_maladie_forfait: 0.666667
@@ -731,6 +759,7 @@ cotisation:
     points_ajustement_maximum: 9
   - du: 2018-01-01
     au: 2019-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.010667
     part_assurance_maladie_forfait: 0.666667
@@ -742,6 +771,7 @@ cotisation:
     points_ajustement_maximum: 9
   - du: 2019-01-01
     au: 2020-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.012000
     part_assurance_maladie_forfait: 0.666667
@@ -777,6 +807,7 @@ cotisation:
       l'âge de 62 ans » ; la fiche retient 62 ans sur toute la période.
   - du: 2020-01-01
     au: 2021-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.012667
     part_assurance_maladie_forfait: 0.666667
@@ -813,6 +844,7 @@ cotisation:
       l'âge de 62 ans » ; la fiche retient 62 ans sur toute la période.
   - du: 2021-01-01
     au: 2022-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.012667
     part_assurance_maladie_forfait: 0.666667
@@ -824,6 +856,7 @@ cotisation:
     points_ajustement_maximum: 9
   - du: 2022-01-01
     au: 2023-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.012667
     part_assurance_maladie_forfait: 0.666667
@@ -835,6 +868,7 @@ cotisation:
     points_ajustement_maximum: 9
   - du: 2023-01-01
     au: 2025-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.012667
     part_assurance_maladie_forfait: 0.666667
@@ -846,6 +880,7 @@ cotisation:
     points_ajustement_maximum: 9
   - du: 2025-01-01
     au: 2026-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.012667
     part_assurance_maladie_forfait: 0.666667
@@ -856,6 +891,7 @@ cotisation:
     points_ajustement_par_forfait: 18
     points_ajustement_maximum: 9
   - du: 2026-01-01
+    points_invalidite: *annee_d_invalidite
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.013333
     part_assurance_maladie_forfait: 0.666667
@@ -1156,7 +1192,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "0c66aafef627"}
+  relue: {le: 2026-12-28, regle: "d79d3cf47f98"}
   ident: asv_conventionnes
   rang: 430
   famille: independant

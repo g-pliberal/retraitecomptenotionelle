@@ -2083,15 +2083,30 @@ champs_periode:
       d'une période d'invalidité que l'année de la période déclare : ceux des
       complémentaires des artisans et des commerçants, servis au titre d'une
       pension d'invalidité totale et définitive ou d'incapacité partielle au
-      métier (règlement du RCI, article 9 et annexe 1, 3). Une table : `par`,
+      métier (règlement du RCI, article 9 et annexe 1, 3), et ceux des régimes
+      des libéraux (fiches `cnavpl_points_d_incapacite` et
+      `carmf_points_d_invalidite`). Une table : `par`,
       `mois` ou `trimestre`, l'unité de l'invalidité et de l'activité ;
       `proportionnels`, vrai quand le nombre par unité est le quotient, à la
       seconde décimale, des points cotisés au régime et à ceux qu'il reprend
       avant l'invalidité par les unités entières d'activité qui les ont
       cotisés ; `forfait`, les points par unité quand rien n'a été cotisé, ou
       toujours sans `proportionnels` ; `forfait_depuis`, « AAAA-MM », le
-      premier mois d'invalidité que le forfait couvre. Portée par une seule
-      période de chaque année. `null` : aucun point d'invalidité.
+      premier mois d'invalidité que le forfait couvre. Avec `par:
+      trimestre_valide`, le `forfait` paie chaque trimestre d'assurance de
+      l'année sans exercice, et sept clés s'y ajoutent, absentes par défaut :
+      `motifs`, les interruptions payées (`invalidite` seule, ou `maladie`
+      aussi) ; `maladie_mois`, les mois que la maladie doit durer dans l'année,
+      ou davantage d'affilée ; `liquidation_depuis`, la première date d'effet de
+      pension qui les compte ; `apres_cotisation`, vrai quand il faut avoir
+      cotisé au régime avant de cesser d'exercer ; `jusqu_a_l_age`, l'âge où
+      l'allocation d'invalidité s'arrête, ou l'âge légal de la génération s'il
+      vient plus tôt ; `sans_autre_activite`, vrai quand l'invalide qui cotise
+      la même année à un autre métier n'a rien ; `malade_cotise`, vrai quand la
+      cotisation reste due du malade, dont l'année compte alors sans les
+      conditions faites à l'invalide. Portée par une seule période de chaque
+      année. `null` :
+      aucun point d'invalidité.
     defaut: null
 
   plafond_primes_traitement:

@@ -18,7 +18,8 @@ import {
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { primesSoumises } from "../primes.js";
 import {
-  SANS_DATE_D_EFFET, dateDEffet, periodeDeLiquidation, porteLesParentsAuFoyer,
+  SANS_DATE_D_EFFET, ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
+  porteLesParentsAuFoyer,
 } from "./commun.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
@@ -1080,32 +1081,73 @@ function partAuForfait(regle, annee) {
 }
 
 /**
- * Les points que les complémentaires des artisans et des commerçants
- * attribuent pour chaque mois d'invalidité : [régime, année, points,
- * fiabilité], dans l'ordre des lignes. Au RCI, le quotient au centième des
- * points cotisés avant l'invalidité par les mois entiers d'activité qui les ont
- * cotisés, deux points par mois à qui n'en a cotisé aucun depuis l'arrêté du
- * 19 juin 2024 (règlement du RCI, article 9) ; avant 2013, seize points par
- * trimestre ou le quotient par trimestre à l'artisan, deux points par mois au
- * commerçant (annexe 1, 3). Voir `points_d_invalidite` dans le Python.
+ * Les trimestres d'une année sans exercice que le régime d'un libéral paie en
+ * points (`par: trimestre_valide`) : ceux que la ligne compte à l'assurance,
+ * jusqu'au trimestre civil qui suit l'âge où l'allocation d'invalidité s'arrête
+ * quand la règle en écrit un, ou l'âge légal de la génération s'il vient plus
+ * tôt. La maladie doit durer les mois que la règle demande dans l'année, ou
+ * davantage d'affilée : ceux des années `depuis` à la sienne que `lignes` porte.
+ */
+function trimestresExoneres(moteur, carriere, regle, ligne, lignes, depuis) {
+  const mois = (concernees) => concernees.reduce(
+    (somme, autre) => somme + carriere.partRetenueLigne(autre) * 12, 0);
+  const requis = regle.maladie_mois ?? null;
+  if (requis !== null && ligne.type_periode === "maladie"
+      && mois([ligne]) < requis - 1e-9
+      && mois(lignes.filter(({ annee }) => annee >= depuis && annee <= ligne.annee))
+        <= requis + 1e-9) {
+    return 0;
+  }
+  const trimestres = carriere.trimestresRetenus(ligne);
+  if (regle.jusqu_a_l_age === undefined) {
+    return trimestres;
+  }
+  const legal = ageLegalDeLAssure(moteur, carriere);
+  const terme = carriere.dateDeLAge(Math.min(regle.jusqu_a_l_age, legal?.[0] ?? Infinity));
+  // `terme` est le premier du mois qui suit l'âge ; deux mois de plus mènent au
+  // moins au trimestre civil suivant, que `trimestresCivils` arrondit.
+  return Math.min(trimestres, trimestresCivils(
+    Math.max(0, Math.min(12, 12 * (terme.annee - ligne.annee) + terme.mois + 1))));
+}
+
+/** Un autre métier cotise-t-il l'année de cette ligne ? */
+function cotiseACote(moteur, carriere, ligne) {
+  return carriere.lignes.some((autre) => autre !== ligne && autre.annee === ligne.annee
+    && ligneCotisee(moteur, carriere, autre));
+}
+
+/**
+ * Les points attribués sans cotisation à l'assuré invalide : [régime, année,
+ * points, fiabilité], dans l'ordre des lignes.
+ *
+ * Aux complémentaires des artisans et des commerçants, pour chaque mois
+ * d'invalidité. Au RCI, le quotient au centième des points cotisés avant
+ * l'invalidité par les mois entiers d'activité qui les ont cotisés, deux points
+ * par mois à qui n'en a cotisé aucun depuis l'arrêté du 19 juin 2024 (règlement
+ * du RCI, article 9) ; avant 2013, seize points par trimestre ou le quotient par
+ * trimestre à l'artisan, deux points par mois au commerçant (annexe 1, 3).
+ *
+ * Aux régimes des libéraux, pour chaque trimestre d'assurance de l'invalide, ou
+ * du malade que son incapacité exonère : cent points à la base (D. 643-1), un à la
+ * complémentaire des médecins (statuts de la CARMF, article 19), et ceux de la
+ * cotisation forfaitaire à l'ASV du médecin affilié avant son invalidité
+ * (règlement du 10 juillet 2026, III, article 4). L'invalide qui travaille à côté
+ * ne les a pas (`sans_autre_activite` ; statuts de la CNAVPL, article 36) ; le
+ * médecin malade les a sans autre condition, sa cotisation restant due
+ * (`malade_cotise`). Voir `PointsInvalidite` dans le Python.
  */
 export function pointsDInvalidite(moteur, coordination, credits) {
   const carriere = coordination.carriere;
   const lignes = carriere.lignes;
-  const invalides = new Set(lignes.filter((l) => l.type_periode === "invalidite")
-    .map((l) => l.annee));
+  const effet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
   const attribues = [];
   lignes.forEach((ligne, i) => {
-    if (ligne.type_periode !== "invalidite") {
+    if (ligne.type_periode !== "invalidite" && ligne.type_periode !== "maladie") {
       return;
     }
     const part = carriere.partRetenueLigne(ligne);
     if (part <= 0) {
       return;
-    }
-    let debut = ligne.annee;
-    while (invalides.has(debut - 1)) {
-      debut -= 1;
     }
     for (const code of coordination.regimes[i]) {
       if (!moteur.catalogue.contient(code)) {
@@ -1119,8 +1161,29 @@ export function pointsDInvalidite(moteur, coordination, credits) {
         continue;
       }
       const regle = porteuse.points_invalidite;
-      const moisParUnite = regle.par === "trimestre" ? 3 : 1;
-      const unites = part * 12 / moisParUnite;
+      const cotise = ligne.type_periode === "maladie" && regle.malade_cotise === true;
+      const motifs = regle.motifs ?? ["invalidite"];
+      if (!cotise && (!motifs.includes(ligne.type_periode)
+          || effet < (regle.liquidation_depuis ?? "")
+          || (regle.sans_autre_activite && ligne.type_periode === "invalidite"
+            && cotiseACote(moteur, carriere, ligne)))) {
+        continue;
+      }
+      const sansExercice = lignes.filter((autre) => motifs.includes(autre.type_periode));
+      let debut = ligne.annee;
+      while (sansExercice.some(({ annee }) => annee === debut - 1)) {
+        debut -= 1;
+      }
+      if (!cotise && regle.apres_cotisation
+          && !credits.some(([credite, annee]) => credite === code && annee < debut)) {
+        continue;
+      }
+      const moisParUnite = regle.par === "mois" ? 1 : 3;
+      let unites = part * 12 / moisParUnite;
+      if (regle.par === "trimestre_valide") {
+        unites = cotise ? carriere.trimestresRetenus(ligne)
+          : trimestresExoneres(moteur, carriere, regle, ligne, sansExercice, debut);
+      }
       let parUnite = 0.0;
       if (regle.proportionnels) {
         // Le régime et ceux qu'il reprend, à leur coefficient.
@@ -1152,8 +1215,10 @@ export function pointsDInvalidite(moteur, coordination, credits) {
       if (parUnite <= 0 && regle.forfait !== null && regle.forfait !== undefined) {
         parUnite = regle.forfait * partAuForfait(regle, ligne.annee);
       }
-      if (parUnite > 0) {
-        attribues.push([code, ligne.annee, parUnite * unites, regime.fiabilite]);
+      if (parUnite * unites > 0) {
+        const [echelle] = moteur.conversionsPoints.echelle(
+          porteuse.points_de ?? code, ligne.annee, carriere.anneeLiquidation);
+        attribues.push([code, ligne.annee, parUnite * unites * echelle, regime.fiabilite]);
       }
     }
   });
@@ -1837,21 +1902,21 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     }
   });
 
-  // LES POINTS DU TRIMESTRE D'UN ACCOUCHEMENT, à la CNAVPL : voir
-  // `pointsDAccouchement`.
-  for (const [code, annee, points] of pointsDAccouchement(
-    moteur.fichesDatees, carriere, credits)) {
-    crediter(code, annee, points);
-  }
-
   // LES POINTS D'INVALIDITÉ des complémentaires des artisans et des
-  // commerçants : voir `pointsDInvalidite`.
+  // commerçants, et des régimes des libéraux : voir `pointsDInvalidite`.
   for (const [code, annee, points, fiabilite] of pointsDInvalidite(
     moteur, coordination, credits)) {
     crediter(code, annee, points);
     finir(code, new DateMois(annee, 12).rang);
     fiabilitePoints.set(code, Math.min(
       fiabilitePoints.get(code) ?? Fiabilite.CERTIFIEE, fiabilite));
+  }
+
+  // LES POINTS DU TRIMESTRE D'UN ACCOUCHEMENT, à la CNAVPL, l'année exonérée
+  // comprise : voir `pointsDAccouchement`.
+  for (const [code, annee, points] of pointsDAccouchement(
+    moteur.fichesDatees, carriere, credits)) {
+    crediter(code, annee, points);
   }
 
   // Le relevé lui-même porte les points arrondis : la pension, le relevé et

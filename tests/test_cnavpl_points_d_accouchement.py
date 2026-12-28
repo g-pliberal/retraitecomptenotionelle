@@ -41,13 +41,15 @@ def simulateur() -> Simulateur:
 
 
 def _points(simulateur, annee, part_du_plafond, naissances, sexe="F",
-            naissance=1975, liquidation=67, affiliation="profession_liberale"):
+            naissance=1975, liquidation=67, affiliation="profession_liberale",
+            type_periode="emploi"):
     """Les points de la CNAVPL de l'année ``annee``, pour une seule année de
     carrière à ``part_du_plafond`` plafonds de la sécurité sociale."""
     carriere = Carriere.depuis_lignes(
         naissance, sexe,
         [AnneeCarriere(annee=annee, affiliation=affiliation,
-                       revenu=part_du_plafond * PASS[annee], trimestres_valides=4)],
+                       revenu=part_du_plafond * PASS[annee], trimestres_valides=4,
+                       type_periode=type_periode)],
         age_liquidation=liquidation, nombre_enfants=len(naissances),
         naissances_enfants=tuple(naissances))
     actuel = simulateur.scenario_actuel
@@ -85,6 +87,14 @@ def test_la_liberale_recoit_cent_points_par_trimestre_d_accouchement(
 
 def test_sans_accouchement_les_points_sont_ceux_de_la_cotisation(simulateur):
     assert _points(simulateur, 2016, 0.5, []) == pytest.approx(265.0, abs=1e-6)
+
+
+@pytest.mark.parametrize("motif", ["maladie", "invalidite"])
+def test_l_accouchement_s_ajoute_aux_points_de_l_annee_exoneree(simulateur, motif):
+    """Malade ou invalide toute l'année : ses quatre cents points (D. 643-1), et les
+    cent de l'accouchement, l'année exonérée étant d'affiliation (L. 643-1)."""
+    assert _points(simulateur, 2016, 0.0, ["2016-05"], type_periode=motif) \
+        == pytest.approx(500.0, abs=1e-6)
 
 
 def test_le_pere_ne_recoit_rien(simulateur):

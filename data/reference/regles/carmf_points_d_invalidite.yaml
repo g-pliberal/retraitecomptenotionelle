@@ -1,0 +1,332 @@
+schema_version: 1
+id: carmf_points_d_invalidite
+intitule: >-
+  Les années que l'invalidité ou une maladie de plus de six mois tient le médecin libéral
+  hors de son cabinet lui donnent quatre points à la complémentaire de la CARMF ; celles de
+  l'allocation d'invalidité comptent aussi à l'ASV des médecins conventionnés comme des années
+  cotisées, 30,16 points par an du 1er juillet 1972 à 1993 et 27 depuis, à une pension prise
+  depuis 1981 par qui y était affilié en cessant d'exercer ; et celles de la maladie, dont la
+  cotisation à l'ASV reste due.
+domaine: points
+regimes: [carmf_complementaire, asv_conventionnes]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- les années d'invalidité ou de maladie du médecin (lignes `invalidite` et `maladie` de son
+  statut), et leurs trimestres retenus avant le départ
+- la date d'effet de la pension, l'âge légal de la génération
+- les points acquis à l'ASV avant l'invalidité
+- la règle de chaque année (regimes/carmf_complementaire.yaml et asv_conventionnes.yaml,
+  `points_invalidite`), l'échelle des points d'avant 1991 et d'avant 1981
+  (regimes/conversions_points.csv)
+ecrit:
+- les points de l'incapacité, crédités au compte de chaque régime l'année où elle court, au
+  scénario 1 ; le compte notionnel n'en porte rien
+# L'année d'incapacité choisit les points, la date d'effet dit si l'ASV les compte.
+dates_qui_decident:
+- periode.debut
+- liquidation.date_effet
+versions:
+- id: avant_la_caisse
+  statut: lue
+  textes:
+  - id: JORFTEXT000000300433
+    article: "décret n° 49-579 du 22 avril 1949, Journal officiel du 24 avril 1949"
+    publie_le: 1949-04-24
+    lu_le: 2026-12-28
+  bornes:
+    periode.debut: [null, 1949-01-01]
+  contenu:
+    droit: aucun
+    raison: >-
+      la complémentaire des médecins naît en 1949 (décret n° 49-579 du 22 avril 1949), l'ASV
+      obligatoire le 1er juillet 1972
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, les deux régimes n'existent pas
+- id: complementaire_seule
+  statut: supposee
+  hypothese: >-
+    les statuts de la complémentaire d'avant 2010 ne sont pas lus : les quatre points qu'ils
+    donnent en 2010 à la cotisation exonérée sont étendus à toutes les années depuis 1949 ;
+    l'ASV, elle, est lue
+  textes:
+  - id: JORFTEXT000000300433
+    article: "décret n° 49-579 du 22 avril 1949, Journal officiel du 24 avril 1949"
+    publie_le: 1949-04-24
+    lu_le: 2026-12-28
+  - id: JORFARTI000054435859
+    article: >-
+      arrêté du 10 juillet 2026, règlement des prestations complémentaires de vieillesse des
+      médecins conventionnés, article 4
+    publie_le: 2026-07-17
+    citation: >-
+      « Pour les prestations complémentaires liquidées avec une date d'effet postérieure au 31
+      décembre 1980, les années durant lesquelles le médecin a bénéficié, au titre du régime
+      d'assurance invalidité-décès géré par la caisse autonome de retraite des médecins de
+      France (CARMF) d'une allocation pour une invalidité totale et définitive sont assimilées
+      à des années d'exercice et de cotisations, sous réserve que l'intéressé ait été affilié
+      au régime des prestations complémentaires de vieillesse des médecins conventionnés à la
+      date de la cessation d'activité suivie de l'invalidité ouvrant droit au bénéfice de
+      ladite allocation. »
+    lu_le: 2026-12-28
+  nee_de: JORFTEXT000000300433
+  bornes:
+    periode.debut: [1949-01-01, null]
+    liquidation.date_effet: [null, 1981-01-01]
+  contenu:
+    droit: >-
+      quatre points par an à la complémentaire ; à l'ASV, rien pour l'invalidité, et les points de
+      la cotisation due pour la maladie
+    parametres:
+      complementaire: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6, forfait: 1,
+        sans_autre_activite: true}
+      asv: {liquidation_depuis: "1981-01-01", malade_cotise: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index du Journal officiel ne porte pas les statuts de la CARMF d'avant 2010 ; les rapports
+    du directeur de 2012 et de 2016 ne chiffrent aucune pension d'invalide
+- id: annees_assimilees
+  statut: supposee
+  hypothese: >-
+    pour la complémentaire, la même extension des statuts de 2010 aux années d'avant ; les
+    points des années d'avant 1991 suivent l'échelle de la réforme, 5,32 par an
+  textes:
+  - id: JORFTEXT000000458248
+    article: >-
+      arrêté du 11 mars 1981, titre, Journal officiel du 27 mars 1981 ; les rapports du directeur de
+      la CARMF en disent le contenu (`sources`)
+    publie_le: 1981-03-27
+    citation: >-
+      « APPROBATION DE MODIFICATIONS APPORTEES AUX ARTICLES 7,10,12-BIS,15 ET 16-BIS DES STATUTS
+      DE LA SECTION PROFESSIONNELLE DES MEDECINS RELATIFS AU REGIME DES PRESTATIONS
+      SUPPLEMENTAIRES DE VIEILLESSE DES MEDECINS CONVENTIONNES »
+    lu_le: 2026-12-28
+  - id: JORFARTI000054435859
+    article: >-
+      arrêté du 10 juillet 2026, règlement des prestations complémentaires de vieillesse des
+      médecins conventionnés, article 4
+    publie_le: 2026-07-17
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006765944
+    article: "décret n° 72-968 du 27 octobre 1972, article 2"
+    en_vigueur: 1994-07-08
+    citation: >-
+      « La cotisation annuellement versée par les organismes d'assurance maladie et par les
+      médecins donne à ces derniers chaque année un total de 37,52 points de retraite pour les
+      périodes de cotisation antérieures au 1er juillet 1972, de 30,16 points de retraite pour
+      les périodes de cotisation comprises entre le 1er juillet 1972 et le 31 décembre 1993, et
+      de 27 points pour les périodes de cotisation postérieures au 31 décembre 1993. Lorsque la
+      période de cotisation est inférieure à une année, les points sont attribués au prorata du
+      nombre de trimestres cotisés. »
+    lu_le: 2026-12-28
+  - {id: LEGIARTI000006765945, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 1999-03-28, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006765946, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2004-01-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006765947, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2006-10-06, lu_le: 2026-12-28}
+  - id: LEGIARTI000006781644
+    article: "décret n° 49-579 du 22 avril 1949, article 4"
+    en_vigueur: 1996-08-27
+    citation: >-
+      « Des exonérations de cotisations peuvent être accordées aux médecins invalides ou
+      atteints d'une incapacité d'exercice de leur profession dans les conditions prévues par
+      les statuts mentionnés à l'article 5 ci-après. »
+    lu_le: 2026-12-28
+  nee_de: JORFTEXT000000458248
+  bornes:
+    periode.debut: [1949-01-01, 2010-01-01]
+    liquidation.date_effet: [1981-01-01, null]
+  contenu:
+    droit: >-
+      quatre points par an à la complémentaire ; à l'ASV, 30,16 points par an d'allocation
+      d'invalidité du 1er juillet 1972 à 1993, puis 27, à qui y avait cotisé, et par an de
+      maladie
+    parametres:
+      complementaire: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6, forfait: 1,
+        sans_autre_activite: true}
+      asv: {par: trimestre_valide, motifs: [invalidite], apres_cotisation: true, jusqu_a_l_age: 62,
+        liquidation_depuis: "1981-01-01", sans_autre_activite: true, malade_cotise: true}
+  exemples: aucun trouvé
+  exemples_cherches: voir la version complementaire_seule
+- id: statuts_de_2010
+  statut: lue
+  textes:
+  - id: JORFARTI000022758875
+    article: "arrêté du 9 août 2010, statuts du régime complémentaire de la CARMF, article 10"
+    publie_le: 2010-09-01
+    citation: >-
+      « Sont exonérés du paiement d'une cotisation annuelle les médecins reconnus atteints d'une
+      incapacité d'exercer une profession quelconque soit pour une durée continue supérieure à
+      six mois, soit pour une durée totale de six mois au cours de la même année civile. » —
+      « 2 ou 4 points gratuits accordés en application des troisième ou quatrième alinéas de
+      l'article 19 des présents statuts »
+    lu_le: 2026-12-28
+  - id: JORFARTI000029623661
+    article: "arrêté du 7 octobre 2014, statuts du régime complémentaire de la CARMF, article 19"
+    publie_le: 2014-10-24
+    citation: >-
+      « Chaque cotisation ayant fait l'objet d'une exonération attribuée dans les conditions
+      visées au premier ou deuxième alinéa de l'article 10 donne droit à attribution de 4
+      points. »
+    lu_le: 2026-12-28
+  - {id: LEGIARTI000006781644, article: "décret n° 49-579 du 22 avril 1949, article 4", en_vigueur: 1996-08-27, lu_le: 2026-12-28}
+  - {id: LEGIARTI000050865157, article: "décret n° 49-579 du 22 avril 1949, article 4", en_vigueur: 2024-12-30, lu_le: 2026-12-28}
+  - {id: LEGIARTI000006765947, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2006-10-06, lu_le: 2026-12-28}
+  - {id: LEGIARTI000024871109, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2012-01-01, lu_le: 2026-12-28}
+  - id: JORFARTI000054435859
+    article: >-
+      arrêté du 10 juillet 2026, règlement des prestations complémentaires de vieillesse des
+      médecins conventionnés, article 4
+    publie_le: 2026-07-17
+    lu_le: 2026-12-28
+  nee_de: JORFARTI000022758875
+  bornes:
+    periode.debut: [2010-01-01, 2026-07-01]
+    liquidation.date_effet: [1981-01-01, null]
+  contenu:
+    droit: >-
+      quatre points par an à la complémentaire, pour l'invalidité comme pour la maladie ; 27 à
+      l'ASV par année d'allocation d'invalidité, à qui y avait cotisé, et par année de maladie,
+      dont la cotisation reste due
+    parametres:
+      complementaire: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6, forfait: 1,
+        sans_autre_activite: true}
+      asv: {par: trimestre_valide, motifs: [invalidite], forfait: 6.75, apres_cotisation: true,
+        jusqu_a_l_age: 62, sans_autre_activite: true, malade_cotise: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    La CARMF en 2024, en 2025 et en 2026, son colloque du 25 septembre 2025 : la règle y est
+    dite des trois régimes, sans pension chiffrée
+- id: decret_de_2026
+  statut: lue
+  textes:
+  - id: LEGIARTI000054168116
+    article: "décret n° 49-579 du 22 avril 1949, article 4-1, I"
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Chaque cotisation ayant fait l'objet d'une exonération attribuée dans les conditions
+      définies au premier ou deuxième alinéa du IV de l'article 4 donne droit à attribution de 4
+      points. [...] Les années durant lesquelles le médecin a perçu l'allocation d'invalidité
+      prévue par le décret n° 55-1390 du 18 octobre 1955 relatif au régime d'assurance
+      invalidité-décès des médecins donnent droit à attribution de 4 points. »
+    lu_le: 2026-12-28
+  - {id: LEGIARTI000054168136, article: "décret n° 49-579 du 22 avril 1949, article 4, IV", en_vigueur: 2026-07-01, lu_le: 2026-12-28}
+  - {id: LEGIARTI000054168410, article: "décret n° 72-968 du 27 octobre 1972, article 2", en_vigueur: 2026-07-01, lu_le: 2026-12-28}
+  - id: JORFARTI000054435859
+    article: >-
+      arrêté du 10 juillet 2026, règlement des prestations complémentaires de vieillesse des
+      médecins conventionnés, article 4
+    publie_le: 2026-07-17
+    lu_le: 2026-12-28
+  nee_de: LEGIARTI000054168116
+  bornes:
+    periode.debut: [2026-07-01, null]
+    liquidation.date_effet: [1981-01-01, null]
+  contenu:
+    droit: >-
+      les mêmes points, que le décret écrit désormais lui-même pour l'année exonérée et pour
+      celle de l'allocation d'invalidité
+    parametres:
+      complementaire: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6, forfait: 1,
+        sans_autre_activite: true}
+      asv: {par: trimestre_valide, motifs: [invalidite], forfait: 6.75, apres_cotisation: true,
+        jusqu_a_l_age: 62, sans_autre_activite: true, malade_cotise: true}
+  exemples: aucun trouvé
+  exemples_cherches: voir la version statuts_de_2010
+approximations:
+- ecart: >-
+    l'exonération de la complémentaire est annuelle, ou semestrielle après quatre-vingt-dix jours
+    d'arrêt : le modèle, qui compte un point par trimestre d'assurance, n'en donne pas à l'arrêt
+    de trois à six mois, et donne les siens par trimestre l'année du départ
+  effet: au plus quatre points, 309 € par an au 1er janvier 2026
+- ecart: >-
+    la cotisation d'ASV du médecin malade « reste due », écrit la CARMF en 2025 et en 2026 : le
+    modèle l'étend aux années d'avant, et n'ôte pas les points de qui obtient, sur un revenu
+    faible, d'en être dispensé ; le compte notionnel, lui, ne porte pas cette cotisation
+  effet: 27 points par année de maladie, 319 € par an au 1er janvier 2026
+- ecart: >-
+    le modèle ôte ces points à l'invalide qui cotise la même année à un autre métier, quel qu'il
+    soit ; l'allocation d'invalidité de la CARMF, dont l'ASV suit les années, ne cesse qu'à la
+    reprise « de toute profession de santé » (règlement du régime invalidité-décès, article 2)
+  effet: >-
+    27 points par an, 319 € au 1er janvier 2026, à qui reprend un métier hors de la santé
+- ecart: >-
+    « affilié au régime [...] à la date de la cessation d'activité » : le modèle se contente d'une
+    cotisation à l'ASV avant l'invalidité, même plusieurs années avant
+  effet: non mesuré ; ne touche que qui avait quitté la médecine libérale puis y est revenu
+- ecart: >-
+    le médecin qui touchait la majoration pour tierce personne « bénéficie d'une majoration de
+    points correspondant au montant de cet avantage » à la complémentaire (règlement de 2026,
+    article 4) : la saisie ne le déclare pas
+  effet: non mesuré
+- ecart: >-
+    les points d'ajustement de l'ASV, neuf par an au plus depuis 2012 et 9,5 depuis 2026, tiennent
+    au revenu ; le modèle n'en donne aucun à l'année d'invalidité, dont les textes ne disent que
+    l'assimilation à « des années d'exercice et de cotisations »
+  effet: neuf points par an au plus, 106 € par an au 1er janvier 2026
+- ecart: >-
+    une année `invalidite` du médecin vaut allocation d'invalidité totale et définitive de la
+    CARMF ; elle s'arrête à l'âge légal de la génération, soixante-deux ans au plus (fiche
+    `carmf_asv_minoration_enfants`), et la complémentaire continue de donner ses points
+    au-delà, au titre de l'incapacité
+  effet: non mesuré
+- ecart: >-
+    les autres sections libérales donnent aussi des points à leurs invalides à la complémentaire
+    (Cipav, vétérinaires, experts-comptables, agents d'assurance, officiers ministériels,
+    auxiliaires médicaux, chirurgiens-dentistes, sages-femmes, pharmaciens) ou au régime
+    conventionné (biologistes), selon les textes en vigueur au 1er juillet 2026 : le modèle n'en
+    donne encore aucun
+  effet: >-
+    non mesuré ; liste des écarts connus,
+    docs/feuille_de_route/193/2026-12-28-les-ecarts-connus-et-non-corriges.md
+sources:
+  lu_le: 2026-12-28
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Les statuts de la CARMF d'avant 2010, article 19 : depuis quand la cotisation exonérée donne-t-elle
+    quatre points ?
+  - >-
+    Depuis quand la cotisation d'ASV reste-t-elle due du médecin malade plus de six mois ? Un relevé
+    de points d'une année de maladie le dirait.
+  lectures:
+  - type: autre
+    reference: >-
+      CARMF, « La CARMF en 2025 » : « Les années durant lesquelles vous avez perçu l'allocation
+      d'invalidité sont assimilées gratuitement à des années de cotisations et sont génératrices de
+      points au titre des trois régimes de retraite (base, complémentaire et ASV). » Et, p. 57,
+      « Les cotisations des régimes assurance supplémentaire vieillesse (ASV) et
+      invalidité-décès [...] restent dues même en cas d'arrêt de travail. »
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CARMF, rapports du directeur de 2012 et de 2016, sur l'arrêté du 11 mars 1981 : « les années
+      d'invalidité sont de plus assimilées à des années d'exercice et de cotisations »
+    url: https://www.carmf.fr/doc/documents/rapport/rapport-du-directeur-2016.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      arrêtés du 28 septembre 2011 (JORFARTI000024612007) et du 10 juillet 2026
+      (JORFARTI000054435859) : l'allocation d'invalidité fait place à la retraite « à partir de l'âge
+      prévu à l'article L. 161-17-2 », puis au IV de L. 643-3, soixante-deux ans
+    date: 2026-12-28
+code:
+  javascript: >-
+    moteur/js/droit/acquerir.js : pointsDInvalidite, trimestresExoneres
+  parametres: >-
+    contenu.parametres de chaque version : complementaire, asv ;
+    regimes/carmf_complementaire.yaml, regimes/asv_conventionnes.yaml : points_invalidite ;
+    regimes/conversions_points.csv
+  tests: tests/test_points_des_liberaux_invalides.py
+  moteur: >-
+    Chaque période de régime porte ses points d'invalidité
+    (PeriodeRegime.points_invalidite).
+historique:
+- >-
+  2026-12-28 — action 193 : le modèle ne donnait aucun point au médecin invalide ou malade.
+effet: >-
+  Les médecins libéraux invalides, ou malades plus de six mois, avant leur départ. Né en mai 1950,
+  installé à trente ans, toujours au double du salaire moyen, invalide de 1995 à 2002 et parti en
+  juin 2015 à 65 ans : sa complémentaire passe de 11 511,87 à 14 020,67 € par an, son ASV de
+  10 063,79 à 12 871,79 €, et ses trois retraites, avec la base, de 28 111,15 à 35 228,27 €. Né en
+  janvier 1960 et parti en février 2025, malade ou invalide de 2010 à 2014 : 38 260,05 € au lieu
+  de 33 535,33 €.

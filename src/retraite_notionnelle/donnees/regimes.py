@@ -177,9 +177,10 @@ def _points_gratuits(fiche: dict | None) -> PointsGratuits | None:
 
 @dataclass(frozen=True)
 class PointsInvalidite:
-    """Points attribués sans cotisation pour chaque mois, ou trimestre,
-    d'invalidité : ceux des complémentaires des artisans et des commerçants,
-    servis au titre d'une pension d'invalidité totale et définitive ou
+    """Points attribués sans cotisation à l'assuré invalide.
+
+    Ceux des complémentaires des artisans et des commerçants, pour chaque mois,
+    ou trimestre, d'une pension d'invalidité totale et définitive ou
     d'incapacité partielle au métier.
 
     Au RCI, depuis 2013, « pour chaque mensualité de pension d'invalidité ou
@@ -191,9 +192,16 @@ class PointsInvalidite:
     l'artisan avait seize points par trimestre, ou le quotient de ses points
     par ses trimestres cotisés, et le commerçant deux points par mois
     (annexe 1, 3). Fiche ``points_invalidite_independants``.
+
+    Ceux des libéraux, pour chaque trimestre d'assurance de l'année où leur
+    incapacité les exonère de cotiser : quatre cents points par an à la base
+    (fiche ``cnavpl_points_d_incapacite``), et, au médecin, quatre à sa
+    complémentaire et ceux de la cotisation forfaitaire à l'ASV (fiche
+    ``carmf_points_d_invalidite``).
     """
 
-    #: « mois » ou « trimestre » : l'unité de l'invalidité et de l'activité.
+    #: « mois » ou « trimestre » : l'unité de l'invalidité et de l'activité ;
+    #: « trimestre_valide » : le trimestre d'assurance de l'année.
     par: str
     #: Le nombre par unité est-il le quotient des points cotisés ?
     proportionnels: bool
@@ -202,10 +210,27 @@ class PointsInvalidite:
     forfait: float | None
     #: Le premier mois d'invalidité, (année, mois), que le forfait couvre.
     forfait_depuis: tuple[int, int] | None
+    #: Les interruptions que la règle paie : l'invalidité, et la maladie quand
+    #: l'incapacité temporaire exonère aussi.
+    motifs: tuple[str, ...] = ("invalidite",)
+    #: Les mois que la maladie doit durer dans l'année, ou davantage d'affilée.
+    maladie_mois: int | None = None
+    #: La première date d'effet de pension qui sert ces points, « AAAA-MM-JJ ».
+    liquidation_depuis: str | None = None
+    #: Faut-il avoir cotisé au régime avant de cesser d'exercer ?
+    apres_cotisation: bool = False
+    #: L'âge où l'allocation d'invalidité s'arrête, ou l'âge légal de la
+    #: génération s'il vient plus tôt ; ``None`` : aucun terme.
+    jusqu_a_l_age: float | None = None
+    #: L'invalide qui cotise la même année à un autre métier n'a-t-il rien ?
+    sans_autre_activite: bool = False
+    #: La cotisation reste-t-elle due du malade ? Son année compte alors comme
+    #: une année cotisée, sans les conditions faites à l'invalide.
+    malade_cotise: bool = False
 
     @property
     def mois_par_unite(self) -> int:
-        return 3 if self.par == "trimestre" else 1
+        return 1 if self.par == "mois" else 3
 
     def part_au_forfait(self, annee: int) -> float:
         """La part des mois de l'année que le forfait couvre : un, zéro, ou
@@ -221,15 +246,27 @@ def _points_invalidite(fiche: dict | None) -> PointsInvalidite | None:
     """La règle écrite dans une fiche, date « AAAA-MM » comprise."""
     if not fiche:
         return None
-    if fiche["par"] not in ("mois", "trimestre"):
+    if fiche["par"] not in ("mois", "trimestre", "trimestre_valide"):
         raise ValueError(f"points_invalidite : unité inconnue « {fiche['par']} »")
+    motifs = tuple(fiche.get("motifs") or ("invalidite",))
+    if not set(motifs) <= {"invalidite", "maladie"}:
+        raise ValueError(f"points_invalidite : motif inconnu dans {motifs}")
     depuis = fiche.get("forfait_depuis")
+    liquidation = fiche.get("liquidation_depuis")
+    terme = fiche.get("jusqu_a_l_age")
     return PointsInvalidite(
         par=str(fiche["par"]),
         proportionnels=bool(fiche["proportionnels"]),
         forfait=None if fiche.get("forfait") is None else float(fiche["forfait"]),
         forfait_depuis=(None if depuis is None
                         else tuple(int(x) for x in str(depuis).split("-"))),
+        motifs=motifs,
+        maladie_mois=fiche.get("maladie_mois"),
+        liquidation_depuis=None if liquidation is None else str(liquidation),
+        apres_cotisation=bool(fiche.get("apres_cotisation", False)),
+        jusqu_a_l_age=None if terme is None else float(terme),
+        sans_autre_activite=bool(fiche.get("sans_autre_activite", False)),
+        malade_cotise=bool(fiche.get("malade_cotise", False)),
     )
 
 def _bornes_par_annee(fiche: dict | None) -> tuple[tuple[int, float], ...]:

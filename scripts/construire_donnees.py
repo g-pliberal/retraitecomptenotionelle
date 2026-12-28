@@ -1341,8 +1341,9 @@ def _plafond_des_primes(p) -> dict:
 
 def _points_invalidite(p) -> dict:
     """Les points d'invalidité des complémentaires des artisans et des
-    commerçants, et seulement là. Même raison que pour les marins ; la date
-    se transmet en (année, mois)."""
+    commerçants, et des régimes des libéraux, et seulement là. Même raison que
+    pour les marins ; la date se transmet en (année, mois). Ce que les seconds
+    ajoutent à la règle ne s'écrit que chez eux."""
     regle = p.points_invalidite
     if regle is None:
         return {}
@@ -1352,6 +1353,15 @@ def _points_invalidite(p) -> dict:
         "forfait": regle.forfait,
         "forfait_depuis": (None if regle.forfait_depuis is None
                            else list(regle.forfait_depuis)),
+        **({"motifs": list(regle.motifs)} if regle.motifs != ("invalidite",) else {}),
+        **({"maladie_mois": regle.maladie_mois} if regle.maladie_mois is not None else {}),
+        **({"liquidation_depuis": regle.liquidation_depuis}
+           if regle.liquidation_depuis is not None else {}),
+        **({"apres_cotisation": True} if regle.apres_cotisation else {}),
+        **({"jusqu_a_l_age": regle.jusqu_a_l_age}
+           if regle.jusqu_a_l_age is not None else {}),
+        **{cle: True for cle in ("sans_autre_activite", "malade_cotise")
+           if getattr(regle, cle)},
     }}
 
 def _points_gratuits(p) -> dict:

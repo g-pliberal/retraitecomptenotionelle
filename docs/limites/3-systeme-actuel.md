@@ -614,6 +614,14 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   jusqu'à la date d'effet, quand la caisse arrête le compte au dernier jour du
   trimestre civil qui la précède. Exposés « Retraite complémentaire des
   indépendants (RCI) » de la base de législation de la Cnav.
+- **libéral invalide ou malade** — le modèle donne à l'année où son
+  incapacité, de plus de six mois, l'exonère de cotiser les points de la
+  retraite de base, et, au médecin, ceux de sa complémentaire et de son ASV
+  (fiches `cnavpl_points_d_incapacite`, `carmf_points_d_invalidite`). Il n'en
+  donne encore aucun aux complémentaires des autres sections, que leurs
+  règlements donnent à leurs invalides, ni ceux que la base ajoute à qui
+  exerce avec l'aide d'une tierce personne ; et le compte notionnel ne porte
+  pas la cotisation que le médecin malade doit encore à l'ASV.
 - **anciennes prestations** — avant l'allocation de solidarité, le modèle sert,
   sur les pensions, les deux étages du minimum vieillesse : la majoration de
   L. 814-2, qui porte la pension au montant de l'allocation aux vieux
