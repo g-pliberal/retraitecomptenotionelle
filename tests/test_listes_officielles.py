@@ -55,9 +55,17 @@ sert chaque employeur : les codes de régime de la déclaration sociale nominati
 Celle de DeepSeek, le 27 décembre 2026, n'en nomme aucun non plus. De ses sources, une seule
 liste n'était pas ici : les régimes complémentaires dont la loi approuve les comptes. Celle de
 Muse Ember, le même jour, n'en nomme aucun, et sa seule liste nouvelle est un tableau de la DREES.
+
+Le 28 décembre 2026, le site de la Cnav répond de nouveau : ses trois listes entrent, lues à la
+source et non plus aux extraits d'un moteur de recherche, qui en cachaient deux lignes. Chaque
+régime en cours y avait sa fiche. Mais l'une d'elles nomme le personnel de l'Assemblée de l'Union
+française, que nous ne connaissions pas : les comptes de l'Assemblée nationale montrent qu'elle
+paie encore les pensions de trois régimes fermés, dont nous n'avions qu'un, mal décrit.
 """
 
 from __future__ import annotations
+
+import re
 
 import pytest
 
@@ -66,7 +74,8 @@ from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.donnees.affiliations import Affiliations, rang_borne
 from retraite_notionnelle.donnees.caisses_du_site import bulles
 from retraite_notionnelle.donnees.chargement import charger_yaml
-from retraite_notionnelle.donnees.regimes import charger_inventaire, fichiers_de_regimes
+from retraite_notionnelle.donnees.regimes import (
+    charger_gestionnaires, charger_inventaire, fichiers_de_regimes)
 
 FICHIER = RACINE_DONNEES / "reference" / "regimes" / "_listes_officielles.yaml"
 
@@ -92,6 +101,18 @@ LISTES = {
     "compte_penibilite_2014": 10,
     # Site de l'Assurance retraite, « Régimes spéciaux de retraite » : ses puces.
     "assurance_retraite": 19,
+    # Base législative de l'Assurance retraite, « Régimes de base obligatoires de sécurité
+    # sociale » : dix régimes, vingt et un « régimes spéciaux », six « intégrés au régime
+    # général ». Elle répète ensuite les supprimés, qui ont leur page.
+    "cnav_regimes_de_base": 10 + 21 + 6,
+    # Même base, « Régimes spéciaux » : treize relèvent de l'article D. 173-1 du code de la
+    # sécurité sociale, cinq sont intégrés au régime général, six relèvent de D. 173-15.
+    "cnav_regimes_speciaux": 13 + 5 + 6,
+    # Même base, le tableau « Régimes spéciaux supprimés » : une date et un décret par ligne.
+    "cnav_regimes_supprimes": 22,
+    # États financiers de l'Assemblée nationale pour 2025, note 15, p. 43 : les neuf lignes
+    # de ses « engagements de pensions et retraites et engagements assimilés ».
+    "assemblee_2025_engagements": 9,
     # BOI-ANNX-000341 : du « I » au « IV - Divers », une ligne par catégorie.
     "impots_france_italie": 42,
     # Budget de 2026, tableau 6 : sept subventions et sept compensations.
@@ -134,10 +155,8 @@ LISTES = {
 
 #: Ce qu'une ligne nomme et qui n'a pas de fiche (``sans_fiche``). Un trou de plus
 #: se déclare ici : il ne s'ouvre pas sans qu'on le voie.
-SANS_FICHE = {
-    "assurance_retraite": ["Chambres de commerce et d'industrie de Colmar, de Strasbourg, "
-                           "de Toulon, de la Moselle"],
-}
+CHAMBRES = "Chambres de commerce et d'industrie de Colmar, de Strasbourg, de Toulon, de la Moselle"
+SANS_FICHE = {"assurance_retraite": [CHAMBRES], "cnav_regimes_speciaux": [CHAMBRES]}
 
 #: Ce qu'étaient devenues, au 31 décembre 2009, les caisses de retraite
 #: d'entreprise ou de métier : combien ont confié leur argent à un assureur, et
@@ -572,6 +591,100 @@ def test_l_allocation_du_combattant_porte_son_nom_de_2023():
                               / "avantages_non_contributifs.yaml")
     libelles = {a["code"]: a["libelle"] for a in inventaire["avantages"]}
     assert "llocation de reconnaissance du combattant" in libelles["retraite_du_combattant"]
+
+
+def test_chaque_regime_special_supprime_a_sa_date_et_son_decret(listes):
+    """La Cnav, « Régimes spéciaux supprimés » : vingt-deux lignes. Quatre sont les ports, que
+    notre fiche ferme les mêmes années ; la Banque de France paie les anciens de la Banque
+    d'Algérie ; les autres n'ont pas de fiche, et chaque ligne dit qui a repris leurs agents.
+    Les extraits d'un moteur de recherche n'en montraient que vingt."""
+    lignes = {ligne["nom"]: ligne for ligne in listes["cnav_regimes_supprimes"]["lignes"]}
+    for nom, ligne in lignes.items():
+        assert re.fullmatch(r"(1er|\d+) [a-zûé]+ 19[456]\d", ligne["supprime"]), nom
+        assert re.search(r"19[4-9]\d$", ligne["decret"]), nom
+        assert "regimes" in ligne or "repris" in ligne["hors"], nom
+    # Les deux que les extraits cachaient.
+    assert lignes["Maîtres auxiliaires de l'État"]["decret"] == "n° 54-983 du 13 septembre 1954"
+    assert lignes["Office scientifique et technique des pêches maritimes"]["decret"] == \
+        "n° 53-31 du 27 janvier 1953"
+    ports = {nom: int(ligne["supprime"][-4:]) for nom, ligne in lignes.items()
+             if ligne.get("regimes") == ["ports_autonomes_titulaires"]}
+    assert ports == {"Port autonome de Bordeaux": 1952, "Chambre de commerce de Marseille": 1959,
+                     "Compagnie des docks et entrepôts de Marseille": 1959,
+                     "Chambre de commerce et port autonome du Havre": 1962}
+    fermeture, = (ligne.fermeture for ligne in charger_inventaire(RACINE_DONNEES)
+                  if ligne.code == "ports_autonomes_titulaires")
+    assert fermeture == max(ports.values())
+
+
+def test_l_assemblee_nationale_paie_encore_trois_regimes_fermes(listes, fiches):
+    """États financiers 2025, note 15, p. 42 : « les pensions des anciens conseillers et
+    retraités de l'Union française (ACUF, RUF) et des anciens délégués de l'Assemblée
+    algérienne (ADAA) ». Rapport des Questeurs sur les comptes de 2025, p. 48 et 86 :
+    « 247 506 € » pour 17 anciens conseillers, « 190 397 € » pour 13 anciens agents, dont
+    onze ayants droit, « 53 792 € » pour les ayants droit de 2 anciens délégués. Le dépôt ne
+    connaissait que les conseillers."""
+    autres, = (ligne for ligne in listes["assemblee_2025_engagements"]["lignes"]
+               if ligne["nom"].startswith("Autres pensions"))
+    verse = {"assemblee_union_francaise": "247 506 €", "personnel_union_francaise": "190 397 €",
+             "assemblee_algerienne": "53 792 €"}
+    assert set(autres["regimes"]) == set(verse)
+    gestionnaires = {ligne.code: ligne.gestionnaires for ligne in charger_inventaire(RACINE_DONNEES)}
+    for regime, euros in verse.items():
+        assert fiches[regime]["role"] == "ferme", regime
+        assert gestionnaires[regime] == ("assemblee_nationale",), regime
+        assert euros in fiches[regime]["argent"], regime
+    # La liste de la Cnav nomme le personnel ; aucune ne nommait les délégués.
+    ligne, = (ligne for ligne in listes["cnav_regimes_de_base"]["lignes"]
+              if "Union française" in ligne["nom"])
+    assert "personnel_union_francaise" in ligne["regimes"]
+
+
+def test_la_caisse_de_l_union_francaise_est_supprimee_depuis_1962(fiches, notes):
+    """Loi n° 62-698 du 27 juin 1962 (texte adopté par le Sénat le 19 juin 1962, n° 95).
+    Article 2 : « Le service de ces pensions continue d'être assuré par la Caisse des
+    retraites des membres de l'Assemblée Nationale ». Article 3 : « La Caisse des retraites
+    des membres de l'Assemblée de l'Union française est supprimée. » La fiche écrivait que la
+    loi « organise leur caisse », et que cette caisse payait toujours."""
+    fiche = fiches["assemblee_union_francaise"]
+    loi, = (reference for reference, ident in fiche["textes"] if ident == "JORFTEXT000000313963")
+    assert "supprimée" in loi and "Assemblée nationale" in loi
+    assert "caisse ne sert plus" not in fiche["fait"]
+    assert "organise leur caisse" not in " ".join(notes["assemblee_union_francaise"]["notes"].split())
+    assert "caisse_union_francaise" not in charger_gestionnaires(RACINE_DONNEES)
+
+
+def test_l_ordonnance_de_1958_maintient_les_caisses_des_deux_assemblees(fiches):
+    """Ordonnance n° 58-1210 du 13 décembre 1958, article 5 (LEGIARTI000006275772), en
+    vigueur : « Les caisses établies par les résolutions de la Chambre des députés en date du
+    23 décembre 1904 et du Sénat en date du 28 janvier 1905 sont maintenues ». Seule une loi
+    organique peut donc les supprimer : aucune des deux fiches ne la citait."""
+    for regime in ("assemblees_parlementaires", "senateurs"):
+        assert "LEGIARTI000006275772" in {ident for _, ident in fiches[regime]["textes"]}, regime
+
+
+def test_le_personnel_de_l_assemblee_cotise_10_85_pour_cent(fiches, notes):
+    """Projet annuel de performances 2027 des pouvoirs publics, p. 25 : un « taux de
+    prélèvement sur les traitements inchangé depuis 2020 (10,85 %) ». Rapport des Questeurs
+    sur les comptes de 2020, p. 79 : l'Assemblée verse une part « réglementairement fixée au
+    double des cotisations prélevées sur les traitements », et le taux « est passé de 9,34 %
+    à compter du 1er juin 2015 jusqu'à 10,85 % ». La fiche disait la retenue inconnue."""
+    assert "10,85 %" in fiches["personnel_assemblee_nationale"]["argent"]
+    manque = " ".join(notes["personnel_assemblee_nationale"]["inventaire"]["manque"].split())
+    assert "ni la retenue" not in manque
+
+
+def test_les_comptes_des_ports_disent_ce_que_leurs_caisses_paient_encore(fiches):
+    """Port du Havre, comptes consolidés de 2025 (11 juin 2026), § 3.4.2.3, p. 27 : la
+    « Caisse de retraite » couvre 19 personnes, pour 230 562 € ; 27 personnes un an plus tôt.
+    Port de Marseille, comptes consolidés de 2025, p. 24 et 32 : « Le GPMM verse tous les
+    mois un complément de retraite aux allocataires qui n'atteignent pas ce montant minimum
+    garanti », et une « Provision caisse de retraite locale » de 623 000 €. La fiche écrivait
+    que ces comptes ne disent rien au public."""
+    fiche = fiches["ports_autonomes_titulaires"]
+    assert "19 personnes" in fiche["fait"] and "2025" in fiche["fait"]
+    assert "623 000 euros" in fiche["effectifsManquent"]
+    assert "ne disent pas au public" not in fiche["effectifsManquent"]
 
 
 def test_chaque_regime_est_nomme_par_une_liste_ou_dit_d_ou_il_vient(listes, fiches):

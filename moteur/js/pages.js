@@ -3620,6 +3620,7 @@ const MOTS_DES_EFFECTIFS = {
   PAP_PENSIONS: ALLOCATAIRES,
   PAP: PENSIONNES,
   ASSEMBLEE_NATIONALE: PENSIONNES,
+  QUESTEURS: BENEFICIAIRES,
   SENAT: PENSIONNES,
   CDC: { retraite: "pension", retraites: "pensions", un: "une" },
   IEOM: { cotisant: "emploi déclaré", cotisants: "emplois déclarés" },
@@ -3953,6 +3954,8 @@ const SOURCE_DES_EFFECTIFS = {
   PERSONNEL_AN: "Fonctionnaires en activité au 31 décembre 2025, au projet "
     + "annuel de performances 2027 des pouvoirs publics ; retraités le même "
     + "jour, au rapport de la commission des comptes de l'Assemblée nationale.",
+  QUESTEURS: "Bénéficiaires, veuves, veufs et orphelins compris, aux rapports des "
+    + "Questeurs sur les comptes de l'Assemblée nationale, jusqu'à celui de 2025.",
   SENAT: "Pensionnés au 31 décembre, au rapport du Sénat sur ses comptes de 2025.",
 };
 

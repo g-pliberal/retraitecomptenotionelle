@@ -53,7 +53,8 @@ CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
 
 #: Les régimes fermés, sans cotisant (7 décembre 2026).
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien",
-          "prefecture_haut_rhin", "chemins_fer_secondaires", "ortf", "polynesie_milieu_rural")
+          "prefecture_haut_rhin", "chemins_fer_secondaires", "ortf", "polynesie_milieu_rural",
+          "assemblee_union_francaise", "personnel_union_francaise", "assemblee_algerienne")
 
 #: Un régime en cours où personne ne cotise : l'État paie les ministres des
 #: cultes d'Alsace-Moselle, et leur pension (PAP 2027 du compte « Pensions »,
@@ -734,8 +735,10 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # retraite supplémentaire, quatre de métier et deux fermées. 107 le 26 : les
     # transports lyonnais, le chemin de fer de La Mure et l'ancien régime local
     # d'Alsace-Moselle entrent ; les cantonniers sortent, dont plus personne ne
-    # verse les pensions.
-    assert fiches == 107
+    # verse les pensions. 109 le 28 : le personnel de l'Assemblée de l'Union
+    # française et les délégués de l'Assemblée algérienne, que l'Assemblée
+    # nationale paie encore.
+    assert fiches == 109
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
@@ -865,7 +868,10 @@ ROLES = {
         "transports_lyonnais", "chemin_fer_la_mure",
         # Le même jour : les titulaires des ports de Bordeaux, du Havre et de
         # Marseille, au régime général depuis 1952, 1962 et 1959.
-        "ports_autonomes_titulaires"},
+        "ports_autonomes_titulaires",
+        # Le 28 décembre 2026 : deux assemblées disparues, dont l'Assemblée
+        # nationale paie encore les anciens agents et les anciens élus.
+        "personnel_union_francaise", "assemblee_algerienne"},
     # Une affiliation : la pension vient d'un autre régime.
     "renvoi": {"caisse_francais_etranger", "micro_entrepreneurs", "elus_locaux_ircantec",
                "parlement_europeen"},
@@ -924,7 +930,7 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("107 fiches : 67 régimes, 23 régimes fermés qui versent leurs "
+    assert titre == ("109 fiches : 67 régimes, 25 régimes fermés qui versent leurs "
                      "dernières pensions et 17 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
@@ -942,10 +948,10 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
                 if ligne.couverture in ("modelise", "partiel")}
     assert (len(en_cours), len(en_cours & calcules)) == (67, 58)
     pages = {chemin: _une_ligne(rendre(chemin)[1]) for chemin in module("pages").TITRES}
-    assert ("Ce site en recense 67 et en calcule 58 ; 23 autres, fermés, versent leurs "
+    assert ("Ce site en recense 67 et en calcule 58 ; 25 autres, fermés, versent leurs "
             "dernières pensions.") in pages["/"]
     assert "et les règles de 67 régimes" in pages["/"]
-    assert ("67 Régimes recensés dont 58 calculés, un par un ; 23 autres, fermés, versent "
+    assert ("67 Régimes recensés dont 58 calculés, un par un ; 25 autres, fermés, versent "
             "leurs dernières pensions") in pages["/methode"]
     # Le seul endroit où les 89 se lisent encore dit de quoi ils sont faits.
     assert ("Le simulateur calcule 58 des 67 régimes en cours. Il garde aussi les règles de "
@@ -953,7 +959,7 @@ def test_chaque_page_du_site_compte_les_memes_regimes():
     # Aucune page n'en compte d'autres : « 89 barèmes », « 86 régimes sur 89 ».
     for chemin, texte in pages.items():
         comptes = set(re.findall(r"(\d+) (?:régimes|barèmes)\b", texte, re.I))
-        assert comptes <= {"67", "58", "24", "23"}, (chemin, comptes)
+        assert comptes <= {"67", "58", "25", "24", "23"}, (chemin, comptes)
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -991,8 +997,9 @@ def test_chaque_fiche_est_dans_une_famille_de_ses_statuts():
     # Sans statut au simulateur, la population de la fiche décide.
     familles = {b["regime"]: b["famille"] for b in bulles(DONNEES).values()}
     for elus in ("parlement_europeen", "elus_locaux_avant_1992", "elus_pacifique",
-                 "assemblee_union_francaise"):
+                 "assemblee_union_francaise", "assemblee_algerienne"):
         assert familles[elus] == "elus", elus
+    assert familles["personnel_union_francaise"] == "public"
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1170,6 +1177,19 @@ def test_la_fiche_d_un_regime_ferme_dit_qu_il_n_a_aucun_cotisant():
     assert "programme 195" in seita
     regies = _texte(_fiche(corps, "regies_ferroviaires_outre_mer"))
     assert "Cnav" in regies
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_les_regimes_que_l_assemblee_paie_encore_comptent_leurs_beneficiaires():
+    # Rapport des Questeurs sur les comptes de 2025, p. 48, 85 et 86. La fiche de
+    # l'Union française écrivait que ses pensions, « aucun rapport ne [les] compte ».
+    _, corps = rendre("/regimes")
+    for ident, nombre in (("assemblee_union_francaise", 17), ("personnel_union_francaise", 13),
+                          ("assemblee_algerienne", 2)):
+        fiche = _une_ligne(_fiche(corps, ident))
+        assert f"{nombre} bénéficiaires observés en 2025" in fiche, ident
+        assert "rapports des Questeurs sur les comptes de l'Assemblée nationale" in fiche, ident
+        assert "Géré par : l'Assemblée nationale" in fiche, ident
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
@@ -1369,6 +1389,17 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
         # de ce dispositif contre 15 en date du 1er juillet 2025 » (2027, p. 78).
         "ortf": ("PAP_PENSIONS", {2022: (0, 29), 2023: (0, 24), 2024: (0, 21),
                                   2025: (0, 15), 2026: (0, 12)}),
+        # Les trois régimes fermés que paie l'Assemblée nationale, aux rapports
+        # des Questeurs sur ses comptes. Les anciens conseillers de l'Union
+        # française : « 21 » en 2024, « 17 » en 2025 (rapport de 2025, p. 48).
+        "assemblee_union_francaise": ("QUESTEURS", {2024: (0, 21), 2025: (0, 17)}),
+        # Son personnel, au 31 décembre : « 33 bénéficiaires au 31 décembre 2019
+        # contre 49 en 2018 » ; en 2025, « 2 titulaires et 11 ayants droit ».
+        "personnel_union_francaise": ("QUESTEURS", {
+            2018: (0, 49), 2019: (0, 33), 2020: (0, 30), 2021: (0, 26), 2022: (0, 19),
+            2023: (0, 16), 2024: (0, 13), 2025: (0, 2 + 11)}),
+        # Les délégués de l'Assemblée algérienne : « 4 ayants droit » en 2024, 2 en 2025.
+        "assemblee_algerienne": ("QUESTEURS", {2024: (0, 4), 2025: (0, 2)}),
     }
     # La tête, quand elle n'est pas de la même source que la courbe : les
     # effectifs du 31 décembre 2023 au rapport annuel 2023 de la CPS (p. 113).
@@ -1840,8 +1871,7 @@ def test_chaque_regime_de_base_et_complementaire_du_prive_a_sa_fiche():
 SPECIAUX_SANS_CHIFFRE = (
     "crpnpac_tranche_2", "port_strasbourg",
     "ports_autonomes_titulaires", "crcgmf",
-    "sudac", "elus_locaux_avant_1992", "elus_pacifique",
-    "assemblee_union_francaise", "sapeurs_pompiers_volontaires",
+    "sudac", "elus_locaux_avant_1992", "elus_pacifique", "sapeurs_pompiers_volontaires",
     # Le 25 décembre 2026. Des chemins de fer et des transports d'Afrique du Nord,
     # le budget de l'État ne publie que des prévisions, 2 554 et 50 pensionnés pour
     # 2023, que la fiche dit telles ; de l'électricité et du gaz, que des euros.
@@ -1918,7 +1948,7 @@ def test_chaque_regime_special_et_de_non_salaries_a_sa_fiche():
     net = lambda t: _texte(t).replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     tous = (*SPECIAUX_SANS_CHIFFRE, *NON_SALARIES_SANS_CHIFFRE, "canssm_personnel",
             *DES_ASSEMBLEES)
-    assert len(tous) == 24
+    assert len(tous) == 23
     for ident in tous:
         brut = _fiche(corps, ident)
         fiche = net(brut)

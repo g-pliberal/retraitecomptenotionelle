@@ -29,6 +29,7 @@ inventaire:
   couverture: partiel
   statuts: [senateur]
   textes:
+    - {reference: "ordonnance n° 58-1210 du 13 décembre 1958 portant loi organique relative à l'indemnité des membres du Parlement, article 5 (« Les caisses établies par les résolutions de la Chambre des députés en date du 23 décembre 1904 et du Sénat en date du 28 janvier 1905 sont maintenues »)", id: LEGIARTI000006275772, fiche: "ordonnance n° 58-1210 du 13 décembre 1958, article 5 : la caisse est maintenue"}
     - {reference: "résolution du Sénat du 28 janvier 1905, qui crée la caisse de retraites des anciens sénateurs (visée par la proposition de résolution n° 372 (2022-2023) du Sénat)", id: null}
     - {reference: "arrêté de Questure du Sénat n° 2010-1329 du 15 décembre 2010, règlement du régime complémentaire par points, que le Sénat n'a pas communiqué (Sauvegarde retraites, étude n° 55, janvier 2017)", id: null}
     - {reference: "Bureau du Sénat du 12 juillet 2023, transposition de la loi du 14 avril 2023 (ordre du jour au Journal officiel du 4 juillet 2023 ; compte rendu sur senat.fr : 62 à 64 ans, 43 annuités)", id: JORFARTI000047782526, fiche: "Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel"}

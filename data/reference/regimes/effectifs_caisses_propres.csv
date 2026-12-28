@@ -15,6 +15,7 @@
 #            cps_saint_pierre_et_miquelon_rapport_2025 (Saint-Pierre-et-Miquelon),
 #            cdc_rapports_statutaires_canssm (personnel statutaire de la CANSSM),
 #            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
+#            questeurs_assemblee_nationale (Assemblée de l'Union française et Assemblée algérienne),
 #            pap_2027_pouvoirs_publics (fonctionnaires de l'Assemblée nationale),
 #            carco_notice_retraite_2026 (employés de commissaires de justice),
 #            cnav_etats_financiers_2025 (chemins de fer secondaires),
@@ -136,6 +137,17 @@
 #    p. 25) ; les contractuels « ne cotisent pas aux régimes autonomes du
 #    personnel » (rapport de la commission des comptes, p. 17). 577 députés et
 #    348 sénateurs siègent.
+#    DEUX ASSEMBLÉES DISPARUES, dont l'Assemblée nationale paie encore les
+#    pensions, sont comptées par les rapports de ses Questeurs sur ses comptes de
+#    2019 à 2025, veuves, veufs et orphelins compris : les anciens conseillers de
+#    l'Union française, 21 en 2024 et 17 en 2025 (rapport de 2025, p. 48) ; ses
+#    anciens agents au 31 décembre, 49 en 2018 et 13 en 2025, dont « 2 titulaires
+#    et 11 ayants droit » (p. 86) ; les ayants droit des anciens délégués de
+#    l'Assemblée algérienne, 4 en 2024 et 2 en 2025 (p. 48). Fin 2019, on suit le
+#    rapport de l'année, 33 agents ; celui de 2020 écrit 32. Avant 2024, les
+#    rapports ne donnent que les euros des conseillers et des délégués. Aucun
+#    cotisant : les deux assemblées ont disparu en 1956 et en 1958 (action 193,
+#    28 décembre 2026).
 # 3 septies. LES EMPLOYÉS DE COMMISSAIRES DE JUSTICE (CARCO) sont comptés par
 #    la notice 2026 que leur caisse remet à chaque affilié, « Quelques chiffres
 #    du régime de retraite (2024) », p. 4 : « + 10.000 participants » qui ont
@@ -238,6 +250,9 @@
 #       https://www.budget.gouv.fr/documentation/file-download/33247
 #       https://politiques-sociales.caissedesdepots.fr/sites/default/files/rapport-canssm2021.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_comptes_2025.pdf
+#       https://www2.assemblee-nationale.fr/static/comptes/Rapport_du_college_des_Questeures_commission_speciale_2025.pdf
+#       https://www2.assemblee-nationale.fr/static/comptes/Rapport_execution_comptes_AN_2024-VD.pdf
+#       https://www.assemblee-nationale.fr/dyn/compte-an (les rapports de 2019 à 2023)
 #       https://www.senat.fr/rap/r25-628/r25-6281.pdf
 #       https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/Tableaux_Annexe_1.xlsx
 #       https://www.statistiques-recherche.lassuranceretraite.fr/app/uploads/2026/02/Les-Principaux-Chiffres-du-Regime-General-au-31-decembre-2025.pdf
@@ -334,6 +349,18 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2025,personnel_assemblee_nationale,839,1145,PERSONNEL_AN,,,300,droit_direct,31_decembre
 2024,personnel_senat,,1215,SENAT,,,,pensionnes,31_decembre
 2025,personnel_senat,,1258,SENAT,,,,pensionnes,31_decembre
+2024,assemblee_union_francaise,0,21,QUESTEURS,,,,droit_direct_et_reversion,annee
+2025,assemblee_union_francaise,0,17,QUESTEURS,,,,droit_direct_et_reversion,annee
+2018,personnel_union_francaise,0,49,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2019,personnel_union_francaise,0,33,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2020,personnel_union_francaise,0,30,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2021,personnel_union_francaise,0,26,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2022,personnel_union_francaise,0,19,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2023,personnel_union_francaise,0,16,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2024,personnel_union_francaise,0,13,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2025,personnel_union_francaise,0,13,QUESTEURS,,,,droit_direct_et_reversion,31_decembre
+2024,assemblee_algerienne,0,4,QUESTEURS,,,,droit_direct_et_reversion,annee
+2025,assemblee_algerienne,0,2,QUESTEURS,,,,droit_direct_et_reversion,annee
 2025,regime_general,21901057,14894844,CNAV,,,672606,droit_direct,31_decembre
 2024,agirc_arrco,20059735,,AGIRC_ARRCO,,,,cotisants_seuls,31_decembre
 2023,cnbf,76731,16056,CNBF,,,3708,droit_direct,31_decembre

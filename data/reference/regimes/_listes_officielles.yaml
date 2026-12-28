@@ -11,7 +11,8 @@
 # Les champs d'une ligne :
 #   nom       ce que la liste écrit ;
 #   regimes   le code des fiches qui la portent ;
-#   hors      sinon, pourquoi ce n'est pas un régime de retraite ;
+#   hors      sinon, pourquoi ce n'est pas un régime de retraite, ou n'en est plus
+#             un : éteint, un autre a repris ses agents ;
 #   ensemble  pourquoi la fiche porte aussi une autre ligne de la même liste,
 #             ou en réunit d'autres (`caisse.reunit`). Sans lui, le test refuse :
 #             la source les compte à part, et la fiche les fusionnerait à tort ;
@@ -22,7 +23,9 @@
 #   devenir, argent  ce qu'une caisse d'entreprise est devenue en 2009, et à
 #             qui elle a confié son argent (rapport de 2010) : le test les
 #             recompte, et retrouve le tableau de la Sécurité sociale ;
-#   texte     la décision qui agrée le fonds, au Journal officiel.
+#   texte     la décision qui agrée le fonds, au Journal officiel ;
+#   supprime, decret  le jour où un régime spécial a cessé, et le décret qui le
+#             dit : le test retrouve les années de nos fiches.
 #
 # `nommes_ailleurs`, au bas du fichier : les régimes en cours ou fermés
 # qu'aucune de ces listes ne nomme, et le texte qui dit d'où ils viennent.
@@ -591,6 +594,138 @@ listes:
       - {nom: "Société nationale des chemins de fer (SNCF)", regimes: [sncf]}
       - {nom: "Théâtre national de l'Opéra de Paris", regimes: [opera_de_paris]}
 
+  - code: cnav_regimes_de_base
+    titre: "Base législative de l'Assurance retraite, « Régimes de base obligatoires de sécurité sociale »"
+    source: "https://legislation.lassuranceretraite.fr/#/bareme?file_leaf_ref=regime_securite_sociale_regime_base_obligatoire_list.aspx"
+    note: >-
+      Fiche « regime_securite_sociale_regime_base_obligatoire_list », lue le 28 décembre
+      2026 : les régimes de base, les régimes spéciaux et ceux que le régime général a
+      intégrés. Elle répète ensuite les vingt-deux régimes spéciaux supprimés, qui ont ici
+      leur liste.
+    lignes:
+      - {nom: "Régime général (salariés et travailleurs indépendants)", regimes: [regime_general]}
+      - {nom: "Régime des salariés agricoles", regimes: [msa_salaries]}
+      - {nom: "Régimes de retraite des professions agricoles non salariées (exploitants agricoles)", regimes: [msa_non_salaries]}
+      - {nom: "Régimes de retraite des professions libérales (Caisse nationale des professions libérales)", regimes: [cnavpl]}
+      - {nom: "Régime de retraite des avocats (Caisse nationale des barreaux français)", regimes: [cnbf]}
+      - {nom: "Régime des cultes (membres des congrégations et collectivités religieuses)", regimes: [cavimac]}
+      - {nom: "Régime des fonctionnaires de l'Assemblée nationale, de l'Union française et du Conseil de la République", regimes: [personnel_assemblee_nationale, personnel_union_francaise, personnel_senat], ensemble: "le Conseil de la République est le nom du Sénat de 1946 à 1958, et son personnel a aussi sa ligne ; l'Assemblée nationale compte à part les retraités de l'Union française"}
+      - {nom: "Régime des fonctionnaires du Sénat", regimes: [personnel_senat]}
+      - {nom: "Régime des députés", regimes: [assemblees_parlementaires]}
+      - {nom: "Régime des sénateurs", regimes: [senateurs]}
+      - {nom: "Banque de France", regimes: [banque_de_france]}
+      - {nom: "Chambre de commerce et d'industrie de Colmar", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Chambre de commerce et d'industrie de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Chambre de commerce et d'industrie de Strasbourg", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Chambre de commerce et d'industrie de Toulon", hors: "plus aucune pension depuis 1984 au plus tard : les décrets de 1984 et de 1990 à 1993, qui nomment chaque caisse jusqu'à sa dernière pension, ne la citent pas, et l'index n'a aucun texte à son nom"}
+      - {nom: "Comédie française", regimes: [comedie_francaise]}
+      - {nom: "Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "Régie autonome des transports parisiens", regimes: [ratp]}
+      - {nom: "Régime de prévoyance des marins français (professionnels du commerce, de la pêche, des cultures marines ou de la plaisance)", regimes: [marins]}
+      - {nom: "Régime de retraites de la Société nationale des chemins de fer", regimes: [sncf]}
+      - {nom: "Régime de retraites des agents des chemins de fer secondaires d'intérêt général et des chemins de fer d'intérêt local et tramways", regimes: [chemins_fer_secondaires]}
+      - {nom: "Régime de retraites des agents des collectivités locales (fonctionnaires territoriaux et hospitaliers)", regimes: [cnracl]}
+      - {nom: "Régime de retraites des agents des industries électriques et gazières", regimes: [ieg]}
+      - {nom: "Régime de retraites des fonctionnaires civils et militaires de l'Etat", regimes: [fonction_publique_etat]}
+      - {nom: "Régime de retraites des ouvriers des établissements industriels de l'Etat", regimes: [fspoeie]}
+      - {nom: "Régime de retraites du personnel de l'imprimerie nationale", regimes: [imprimerie_nationale]}
+      - {nom: "Régime de retraites et de prévoyance des clercs et employés de notaires", regimes: [crpcen]}
+      - {nom: "Régime de sécurité sociale des mineurs", regimes: [mines]}
+      - {nom: "Régimes de retraite de diverses communes et de divers établissements publics des départements du Bas-Rhin, Haut-Rhin et de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Société nationale d'exploitation industrielle des tabacs et allumettes (Seita)", regimes: [seita]}
+      - {nom: "Théâtre national de l'Opéra de Paris", regimes: [opera_de_paris]}
+      - {nom: "Agents de change (Cavom)", hors: "une profession, non un régime : les agents de change étaient à la CAVOM, et le régime général a repris leur retraite de base le 1er janvier 1989 (loi n° 89-18, article 19)"}
+      - {nom: "Chambre de commerce et d'industrie de Paris", regimes: [cci_paris]}
+      - {nom: "Chambre de commerce et d'industrie de Roubaix", regimes: [cci_roubaix]}
+      - {nom: "Compagnie générale des eaux", regimes: [compagnie_generale_eaux]}
+      - {nom: "Crédit foncier de France", regimes: [credit_foncier]}
+      - {nom: "Régimes social des indépendants (professions artisanales, industrielles et commerciales)", regimes: [rsi]}
+
+  - code: cnav_regimes_speciaux
+    titre: "Base législative de l'Assurance retraite, « Régimes spéciaux » : ceux des articles D. 173-1 et D. 173-15 du code de la sécurité sociale"
+    source: "https://legislation.lassuranceretraite.fr/#/bareme?file_leaf_ref=regime_securite_sociale_regime_special_list.aspx"
+    note: >-
+      Fiche « regime_securite_sociale_regime_special_list », lue le 28 décembre 2026 :
+      treize régimes que coordonne l'article D. 173-1, cinq intégrés au régime général,
+      chacun à sa date, et six que coordonne l'article D. 173-15.
+    lignes:
+      - {nom: "Banque de France", regimes: [banque_de_france]}
+      - {nom: "Caisses départementales de retraite des départements du Bas-Rhin, du Haut-Rhin et de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Chambres de commerce et d'industrie de Colmar, de Strasbourg, de Toulon, de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes", sans_fiche: "celle de Toulon : aucun texte de retraite à son nom dans l'index, et les décrets de 1984 et de 1990 à 1993, qui nomment chaque caisse jusqu'à sa dernière pension, ne la citent jamais"}
+      - {nom: "Chemins de fer secondaires d'intérêt général et des chemins de fer d'intérêt local et de tramways", regimes: [chemins_fer_secondaires]}
+      - {nom: "Clercs et employés de notaires", regimes: [crpcen]}
+      - {nom: "Comédie française", regimes: [comedie_francaise]}
+      - {nom: "Marins", regimes: [marins]}
+      - {nom: "Mines", regimes: [mines]}
+      - {nom: "Port autonome de Strasbourg", regimes: [port_strasbourg]}
+      - {nom: "Régie autonome des transports parisiens (RATP)", regimes: [ratp]}
+      - {nom: "Régimes de retraite de diverses communes et de divers établissements publics des départements du Bas-Rhin, Haut-Rhin et de la Moselle", regimes: [caisses_locales_alsace_moselle], ensemble: "un règlement par collectivité, et personne ne publie leurs comptes"}
+      - {nom: "Société nationale des chemins de fer (SNCF)", regimes: [sncf]}
+      - {nom: "Théâtre national de l'Opéra de Paris", regimes: [opera_de_paris]}
+      - {nom: "Agents de change - 01/01/1989", hors: "une profession, non un régime : les agents de change étaient à la CAVOM, dont le régime général a repris pour eux la retraite de base"}
+      - {nom: "Chambre de commerce et d'industrie de Paris - 01/01/2006", regimes: [cci_paris]}
+      - {nom: "Chambre de commerce et d'industrie de Roubaix - 01/01/1998", regimes: [cci_roubaix]}
+      - {nom: "Compagnie générale des eaux - 01/01/1991", regimes: [compagnie_generale_eaux]}
+      - {nom: "Crédit Foncier de France - 01/01/1989", regimes: [credit_foncier]}
+      - {nom: "Collectivités locales", regimes: [cnracl]}
+      - {nom: "Fonctionnaires civils et militaires de l'Etat", regimes: [fonction_publique_etat]}
+      - {nom: "Imprimerie nationale", regimes: [imprimerie_nationale]}
+      - {nom: "Industries électriques et gazières", regimes: [ieg]}
+      - {nom: "Ouvriers des établissements industriels de l'Etat", regimes: [fspoeie]}
+      - {nom: "Société d'exploitation industrielle des tabacs et allumettes (Seita)", regimes: [seita]}
+
+  - code: cnav_regimes_supprimes
+    titre: "Base législative de l'Assurance retraite, « Régimes spéciaux supprimés » : vingt-deux régimes, chacun avec sa date et son décret"
+    source: "https://legislation.lassuranceretraite.fr/#/expose?file_leaf_ref=cotisation_salaire_reversement_cotisation_regime_special_supprime_ex.aspx"
+    note: >-
+      Exposé « cotisation_salaire_reversement_cotisation_regime_special_supprime_ex », lu
+      le 28 décembre 2026. La règle commune, sauf décret contraire : les agents sont
+      rétablis au régime général comme s'ils y avaient cotisé, et leur caisse lui verse un
+      capital (décret du 28 octobre 1935, article 23 ; décret n° 48-1102, article 2). La
+      source écrit « 01/07/956 » pour les caisses d'épargne : 1956, l'année du décret.
+    lignes:
+      - {nom: "Banque d'Algérie", supprime: "1er janvier 1966", decret: "n° 90-280 du 26 mars 1990", regimes: [banque_de_france]}
+      - {nom: "Caisses d'épargne des départements du Haut-Rhin, du Bas-Rhin et de la Moselle", supprime: "1er juillet 1956", decret: "n° 56-538 du 1er juin 1956", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce d'Armentières-Hazebrouck", supprime: "1er janvier 1949", decret: "n° 52-703 du 16 juin 1952", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce de Boulogne-sur-Mer", supprime: "1er juillet 1952", decret: "n° 52-701 du 16 juin 1952", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce de Dunkerque", supprime: "1er janvier 1952", decret: "n° 52-285 du 27 février 1952", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce de Lorient et du Morbihan", supprime: "1er juillet 1953", decret: "du 10 juin 1953", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce de Marseille", supprime: "1er juillet 1959", decret: "n° 59-809 du 4 juillet 1959", regimes: [ports_autonomes_titulaires], ensemble: "un règlement par port, réunis dans une fiche faute de comptes à part"}
+      - {nom: "Chambre de commerce de Nantes", supprime: "1er janvier 1953", decret: "n° 52-1183 du 20 octobre 1952", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce de Nice et des Alpes-Maritimes", supprime: "1er janvier 1954", decret: "du 15 décembre 1953", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce de La Rochelle", supprime: "1er octobre 1954", decret: "du 2 septembre 1954", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Chambre de commerce et port autonome du Havre", supprime: "1er janvier 1962", decret: "n° 62-152 du 18 janvier 1962", regimes: [ports_autonomes_titulaires], ensemble: "un règlement par port, réunis dans une fiche faute de comptes à part"}
+      - {nom: "Compagnie des docks et entrepôts de Marseille", supprime: "1er juillet 1959", decret: "n° 59-809 du 4 juillet 1959", regimes: [ports_autonomes_titulaires], ensemble: "un règlement par port, réunis dans une fiche faute de comptes à part"}
+      - {nom: "Compagnie fermière de Vichy", supprime: "1er juillet 1952", decret: "n° 52-702 du 16 juin 1952", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Employés de la condition des soies de Lyon", supprime: "1er janvier 1959", decret: "du 26 septembre 1958", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Forts des halles", supprime: "1er juin 1958", decret: "n° 58-1239 du 17 décembre 1958", hors: "éteint : la caisse des collectivités locales (CNRACL) a repris ses agents"}
+      - {nom: "Gardes forestiers auxiliaires", supprime: "1er janvier 1963", decret: "n° 62-1512 du 14 décembre 1962", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Institut de France", supprime: "1er janvier 1949", decret: "n° 49-1372 du 5 octobre 1949", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Maîtres auxiliaires de l'État", supprime: "11 février 1954", decret: "n° 54-983 du 13 septembre 1954", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Office scientifique et technique des pêches maritimes", supprime: "1er avril 1953", decret: "n° 53-31 du 27 janvier 1953", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Petit Parisien", supprime: "1er octobre 1948", decret: "n° 48-1102 du 7 juillet 1948", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+      - {nom: "Port autonome de Bordeaux", supprime: "1er janvier 1952", decret: "n° 52-286 du 27 février 1952", regimes: [ports_autonomes_titulaires], ensemble: "un règlement par port, réunis dans une fiche faute de comptes à part"}
+      - {nom: "Portefaix des entrepôts de la Chambre de commerce de Nantes", supprime: "1er janvier 1955", decret: "du 16 novembre 1954", hors: "éteint : le régime général a repris ses agents et ses retraités"}
+
+  - code: assemblee_2025_engagements
+    titre: "États financiers de l'Assemblée nationale pour 2025, note 15, p. 42 et 43 : ses engagements de pensions et retraites et engagements assimilés"
+    source: https://www2.assemblee-nationale.fr/static/comptes/Etats_financiers_et_annexe_2025-signes.pdf
+    note: >-
+      Lus le 28 décembre 2026. « Les pensions des anciens conseillers et retraités de
+      l'Union française (ACUF, RUF) et des anciens délégués de l'Assemblée algérienne
+      (ADAA) » : trois régimes fermés, 2,87 millions d'euros ensemble, que le rapport des
+      Questeurs compte un à un (`effectifs_caisses_propres.csv`).
+    lignes:
+      - {nom: "Caisse de pensions des anciens députés (CPD)", regimes: [assemblees_parlementaires]}
+      - {nom: "Caisse de retraites du personnel de l'Assemblée nationale (CRP)", regimes: [personnel_assemblee_nationale]}
+      - {nom: "Autres pensions (ADAA, ACUF, RUF)", regimes: [assemblee_algerienne, assemblee_union_francaise, personnel_union_francaise]}
+      - {nom: "Fonds de sécurité sociale des députés et du personnel de l'Assemblée nationale (assurance de base)", hors: "l'assurance maladie des députés et du personnel, retraités compris"}
+      - {nom: "Fonds de sécurité sociale des députés et du personnel de l'Assemblée nationale (assurance complémentaire)", hors: "l'assurance maladie complémentaire des députés et du personnel, retraités compris"}
+      - {nom: "Indemnités de départ à la retraite des fonctionnaires en activité", hors: "un capital versé le jour du départ, non une pension"}
+      - {nom: "Congé spécial des fonctionnaires en activité", hors: "un congé payé de fin de carrière, avant la retraite"}
+      - {nom: "Cessation progressive d'activité des fonctionnaires en activité", hors: "un temps partiel de fin de carrière, avant la retraite"}
+      - {nom: "Fonds d'assurance mutuelle différentielle de retour à l'emploi des députés (FAMDRE)", hors: "l'assurance chômage des députés qui ne sont pas réélus"}
+
   - code: impots_france_italie
     titre: "Liste des régimes de retraites reconnus à des fins fiscales, échange de lettres du 20 décembre 2000 entre la France et l'Italie (BOI-ANNX-000341-20130909)"
     source: https://bofip.impots.gouv.fr/export/pdf/5319
@@ -978,7 +1113,6 @@ nommes_ailleurs:
   cprn_colmar_metz: "décret n° 51-310 du 3 mars 1951, article 1er (LEGIARTI000006781257) : le régime spécial et obligatoire des notaires d'Alsace-Moselle, que les listes comptent dans la CPRN"
   pilotes_maritimes: "code des transports, L. 5341-8 : une caisse de retraites complémentaires dans chaque station de pilotage"
   orpesc: "arrêté du 31 janvier 2017, article 2, 6. (LEGIARTI000034027970) : l'organisme de retraite et de prévoyance des employés des sociétés de courses"
-  assemblee_union_francaise: "loi n° 62-698 du 27 juin 1962, la caisse des membres de l'ancienne Assemblée"
   crfm_mayotte: "loi n° 2001-616, article 64-1 : la caisse de retraite des fonctionnaires et agents publics de Mayotte"
   crfom: "loi du 14 avril 1924, article 71 : la caisse intercoloniale de retraites"
   fonctionnaires_algerie_maroc_tunisie: "loi du 30 décembre 1903, qui crée la caisse des retraites de l'Algérie, et les textes du Maroc et de Tunisie"

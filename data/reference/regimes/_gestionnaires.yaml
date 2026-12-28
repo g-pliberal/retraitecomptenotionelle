@@ -284,9 +284,17 @@ gestionnaires:
   caisse_cese:
     creation: {annee: 1957, texte: "Loi n° 57-761 du 10 juillet 1957, qui habilite le Conseil économique à instituer sa caisse de retraite, et décret n° 59-601 du 5 mai 1959"}
     nom: Caisse de retraite des anciens membres du Conseil économique, social et environnemental
-  caisse_union_francaise:
-    dates_de_ses_regimes: "Le texte qui la crée n'est pas au dépôt ; la loi n° 62-698 du 27 juin 1962 règle ses pensions après la fin de l'Assemblée"
-    nom: Caisse de retraite des membres de l'ancienne Assemblée de l'Union française
+  assemblee_nationale:
+    nature: etat
+    dates_de_ses_regimes: "L'Assemblée nationale n'est pas une caisse : elle paie ces pensions sur son budget"
+    nom: L'Assemblée nationale, sur son budget
+    note: >-
+      Trois régimes fermés, qu'elle paie avec ses autres dépenses et compte à part
+      des deux caisses de ses députés et de son personnel : les anciens conseillers
+      de l'Assemblée de l'Union française, dont la loi n° 62-698 du 27 juin 1962 a
+      supprimé la caisse, ses anciens fonctionnaires, et les anciens délégués de
+      l'Assemblée algérienne (rapport des Questeurs sur les comptes de 2025, p. 48,
+      85 et 86).
   assemblees_du_pacifique:
     dates_de_ses_regimes: "Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes"
     nom: >-

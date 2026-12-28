@@ -7,7 +7,9 @@ notes: >-
   l'État, que le Bureau modifie : soixante-quatre ans depuis la génération 1969,
   et une valeur de l'annuité par période, comme pour les députés. Les
   contractuels de l'Assemblée n'y cotisent pas (rapport sur les comptes de 2025,
-  p. 17). L'année où la caisse est née n'est pas lue.
+  p. 17). Depuis 1986, l'Administration le tient pour un régime de base
+  obligatoire, coordonné avec le régime général (circulaires de la Cnav n° 35/86
+  et 65/86). L'année où la caisse est née n'est pas lue.
 creation: null
 fermeture: null
 extinction: null
@@ -23,14 +25,15 @@ inventaire:
     - {reference: "règlement de la Caisse des retraites et de sécurité sociale du personnel de l'Assemblée nationale, connu par les arrêtés du Bureau qui le modifient ; n° 35/XVI du 19 juillet 2023 (articles 10, 11, 28 et 31 : âges et valeur de l'annuité)", id: JORFARTI000047879565, fiche: "arrêté du Bureau n° 35/XVI du 19 juillet 2023, qui modifie le règlement de la caisse du personnel"}
     - {reference: "arrêté du Bureau de l'Assemblée nationale n° 50/XVII du 13 mai 2026 (articles 11, 28 et 31 : suspension de la réforme de 2023)", id: JORFARTI000054113947, fiche: "arrêté du Bureau n° 50/XVII du 13 mai 2026, qui suspend la réforme de 2023"}
     - {reference: "arrêté du Bureau de l'Assemblée nationale n° 119/XIV, Journal officiel du 7 juillet 2016", id: JORFARTI000032852026}
+    - {reference: "Assemblée nationale, rapports du collège des Questeurs sur les comptes de 2020 (p. 79) et de 2025 (p. 141) : une cotisation de 9,34 % en juin 2015, de 10,85 % depuis le 1er janvier 2020, et la contribution de l'Assemblée « réglementairement fixée au double » (hors JORF)", id: null, fiche: "rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, page 141 : la cotisation"}
   manque: >-
-    Le règlement n'est publié que par ses modifications : les âges et les
-    périodes de l'annuité sont lus, mais ni la valeur de l'annuité, ni la
-    retenue, ni la base de calcul, ni les bonifications ne le sont. Aucun statut
+    Le règlement n'est publié que par ses modifications : les âges, les périodes
+    de l'annuité et la cotisation depuis 2015 sont lus, mais ni la valeur de
+    l'annuité, ni la base de calcul, ni les bonifications ne le sont. Aucun statut
     du simulateur n'y mène, et celui de fonctionnaire de l'État le remplace mal.
     Il faudrait le règlement consolidé de la caisse, qui n'a pas été trouvé.
 caisse:
-  relue: {le: 2026-12-23, regle: "dc0e763448c9"}
+  relue: {le: 2026-12-28, regle: "403f5cd2d135"}
   ident: personnel_assemblee_nationale
   rang: 493
   famille: public
@@ -42,8 +45,9 @@ caisse:
     Pension = traitement × un taux par annuité ; 64 ans à partir de la
     génération 1969, comme dans la fonction publique.
   argent: >-
-    Des cotisations et, pour près des trois quarts, une subvention de
-    l'Assemblée : 48,57 millions d'euros en 2025.
+    Une cotisation de 10,85 % du traitement depuis 2020, et le double versé par
+    l'Assemblée. Sa subvention paie le reste, près des trois quarts : 48,57
+    millions d'euros en 2025.
   decide: Le Bureau de l'Assemblée nationale, après avis des syndicats du personnel.
   fait: >-
     {cotisants} fonctionnaires cotisent pour {retraites} retraités : les

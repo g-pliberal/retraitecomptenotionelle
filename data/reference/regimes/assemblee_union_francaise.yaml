@@ -5,11 +5,19 @@ population: >-
   Les anciens conseillers de l'Assemblée de l'Union française, disparue en
   1958, et leurs ayants droit.
 notes: >-
-  Anciens conseillers de l'Assemblée de l'Union française, assemblée
-  consultative de la Constitution de 1946, disparue avec la IVe République :
-  la loi n° 62-698 du 27 juin 1962 organise leur caisse de retraite, les
-  pensions étant « calculées dans les conditions auxquelles sont soumises les
-  pensions des députés » (notice du Journal officiel).
+  L'Assemblée de l'Union française, assemblée consultative de la Constitution de
+  1946, a disparu avec la IVe République. Ses conseillers avaient leur caisse de
+  retraites, que la loi du 6 janvier 1950 reconnaissait et dont « le
+  fonctionnement […] est en tous points identique à celui de la Caisse des
+  Députés » (rapport du Sénat n° 227 de 1962). La loi n° 62-698 du 27 juin 1962
+  la supprime (article 3) : la caisse des députés reçoit son actif et continue de
+  payer ses pensions, avec l'aide du budget quand cet actif ne suffit pas
+  (article 2), calculées comme l'étaient alors celles des députés (article 1er).
+  L'Assemblée nationale les paie aujourd'hui sur son budget, avec les prestations
+  directes des députés (article 6522 de ses comptes). Les fonctionnaires de
+  l'Assemblée de l'Union française ont leur ligne à part
+  (`personnel_union_francaise`). Jusqu'au 28 décembre 2026, la fiche écrivait que
+  la loi de 1962 organisait cette caisse, et que la caisse payait encore.
 creation: null
 fermeture: 1958
 extinction: null
@@ -18,31 +26,37 @@ integre_dans: null
 inventaire:
   section: fonction_publique
   rang: 200
-  gestionnaire: caisse_union_francaise
+  gestionnaire: assemblee_nationale
   couverture: hors_champ
   statuts: []
   textes:
-    - {reference: "loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des membres de l'ancienne Assemblée de l'Union française (notice JORF : pensions calculées comme celles des députés)", id: JORFTEXT000000313963, fiche: "loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée"}
+    - {reference: "loi n° 50-10 du 6 janvier 1950 portant modification et codification des textes relatifs aux pouvoirs publics, articles 26 à 28 (indemnités et retraites des parlementaires ; l'article 28 vaut aussi pour la caisse de l'Assemblée de l'Union française, dit le rapport du Sénat n° 227 de 1962 ; l'index n'en porte que la notice)", id: JORFTEXT000000693140}
+    - {reference: "loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des membres de l'ancienne Assemblée de l'Union française, articles 1er à 3 (l'index n'en porte que la notice ; articles lus dans le texte adopté par le Sénat le 19 juin 1962, n° 95)", id: JORFTEXT000000313963, fiche: "loi n° 62-698 du 27 juin 1962 : la caisse est supprimée, celle de l'Assemblée nationale paie ses pensions"}
+    - {reference: "Sénat, rapport n° 227 (1961-1962), p. 2 : « le fonctionnement de cette Caisse est en tous points identique à celui de la Caisse des Députés » (hors JORF)", id: null}
+    - {reference: "Assemblée nationale, rapport du collège des Questeurs sur les comptes de 2025 (6 mai 2026), p. 48 : 247 506 € aux anciens conseillers de l'Union française, dix-sept bénéficiaires ; 277 239 € à vingt et un en 2024 (hors JORF)", id: null, fiche: "rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, page 48"}
   raison_hors_champ: >-
-    Assemblée disparue avec la IVe République, en 1958 : aucun membre
-    n'a pu y acquérir de droit depuis, et les survivants éventuels,
-    majeurs en 1958, ont plus de quatre-vingt-cinq ans. Le régime suivait celui des députés, que la ligne des assemblées
-    parlementaires décrit.
+    Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y
+    acquérir de droit depuis, et les survivants, majeurs en 1958, ont au moins
+    quatre-vingt-neuf ans. Le régime suivait celui des députés, que leur ligne
+    décrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "24ccc268de7b"}
+  relue: {le: 2026-12-28, regle: "69656af89a8f"}
   ident: assemblee_union_francaise
   rang: 491
   famille: elus
   role: ferme
   court: Union française
+  gere_par: l'Assemblée nationale
   mode: annuités
   droits: Des années de mandat, jusqu'en 1958.
-  calcul: Calculée comme celle des députés (loi du 27 juin 1962).
-  argent: Plus aucun cotisant depuis 1958.
-  effectifs_manquent: >-
-    Source cherchée : les pensions encore servies, qu'aucun rapport ne
-    compte.
+  calcul: Comme l'était celle des députés en juin 1962 (loi du 27 juin 1962, article 1er).
+  argent: >-
+    Plus aucune cotisation depuis 1958 : l'Assemblée nationale paie, sur son
+    budget, 247 506 € en 2025, contre 420 938 € en 2019.
   decide: Le Parlement, par la loi de 1962.
-  fait: Une assemblée disparue, dont la caisse ne sert plus que des pensions résiduelles.
+  fait: >-
+    La loi a supprimé leur caisse en 1962 et confié leurs pensions à celle des
+    députés : l'Assemblée nationale paie encore {retraites} personnes en {annee}.
   simulateur: >-
     L'assemblée a disparu en 1958 : plus personne n'y a acquis de droits depuis.
+  chiffres: {suivi: caisse}

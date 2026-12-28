@@ -1766,6 +1766,10 @@ inventaire:
     couverture: partiel
     statuts: [parlementaire]
     textes:
+    - {reference: "ordonnance n° 58-1210 du 13 décembre 1958 portant loi organique relative\
+        \ à l'indemnité des membres du Parlement, article 5 (« Les caisses établies\
+        \ par les résolutions de la Chambre des députés en date du 23 décembre 1904\
+        \ et du Sénat en date du 28 janvier 1905 sont maintenues »)", id: LEGIARTI000006275772}
     - {reference: "règlement de la Caisse de pensions des députés et des anciens députés,\
         \ consolidé au 1er janvier 2018, publié au Journal officiel du 4 janvier 2018\
         \ (informations parlementaires) et par l'Assemblée nationale", id: JORFARTI000036376107}
@@ -1798,6 +1802,10 @@ inventaire:
     couverture: partiel
     statuts: [senateur]
     textes:
+    - {reference: "ordonnance n° 58-1210 du 13 décembre 1958 portant loi organique relative\
+        \ à l'indemnité des membres du Parlement, article 5 (« Les caisses établies\
+        \ par les résolutions de la Chambre des députés en date du 23 décembre 1904\
+        \ et du Sénat en date du 28 janvier 1905 sont maintenues »)", id: LEGIARTI000006275772}
     - {reference: "résolution du Sénat du 28 janvier 1905, qui crée la caisse de retraites\
         \ des anciens sénateurs (visée par la proposition de résolution n° 372 (2022-2023)\
         \ du Sénat)", id: null}
@@ -1841,12 +1849,16 @@ inventaire:
         \ (articles 11, 28 et 31 : suspension de la réforme de 2023)", id: JORFARTI000054113947}
     - {reference: "arrêté du Bureau de l'Assemblée nationale n° 119/XIV, Journal officiel\
         \ du 7 juillet 2016", id: JORFARTI000032852026}
+    - {reference: "Assemblée nationale, rapports du collège des Questeurs sur les comptes\
+        \ de 2020 (p. 79) et de 2025 (p. 141) : une cotisation de 9,34 % en juin 2015,\
+        \ de 10,85 % depuis le 1er janvier 2020, et la contribution de l'Assemblée «\
+        \ réglementairement fixée au double » (hors JORF)", id: null}
     manque: >-
-      Le règlement n'est publié que par ses modifications : les âges et les périodes
-      de l'annuité sont lus, mais ni la valeur de l'annuité, ni la retenue, ni la base
-      de calcul, ni les bonifications ne le sont. Aucun statut du simulateur n'y mène,
-      et celui de fonctionnaire de l'État le remplace mal. Il faudrait le règlement
-      consolidé de la caisse, qui n'a pas été trouvé.
+      Le règlement n'est publié que par ses modifications : les âges, les périodes de
+      l'annuité et la cotisation depuis 2015 sont lus, mais ni la valeur de l'annuité,
+      ni la base de calcul, ni les bonifications ne le sont. Aucun statut du simulateur
+      n'y mène, et celui de fonctionnaire de l'État le remplace mal. Il faudrait le
+      règlement consolidé de la caisse, qui n'a pas été trouvé.
 
   - code: personnel_senat
     nom: Régime de retraite du personnel du Sénat
@@ -2431,18 +2443,104 @@ inventaire:
     extinction: null
     succede_a: []
     integre_dans: null
-    gestionnaire: caisse_union_francaise
+    gestionnaire: assemblee_nationale
     couverture: hors_champ
     statuts: []
     textes:
+    - {reference: "loi n° 50-10 du 6 janvier 1950 portant modification et codification\
+        \ des textes relatifs aux pouvoirs publics, articles 26 à 28 (indemnités et\
+        \ retraites des parlementaires ; l'article 28 vaut aussi pour la caisse de l'Assemblée\
+        \ de l'Union française, dit le rapport du Sénat n° 227 de 1962 ; l'index n'en\
+        \ porte que la notice)", id: JORFTEXT000000693140}
     - {reference: "loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des\
-        \ membres de l'ancienne Assemblée de l'Union française (notice JORF : pensions\
-        \ calculées comme celles des députés)", id: JORFTEXT000000313963}
+        \ membres de l'ancienne Assemblée de l'Union française, articles 1er à 3 (l'index\
+        \ n'en porte que la notice ; articles lus dans le texte adopté par le Sénat\
+        \ le 19 juin 1962, n° 95)", id: JORFTEXT000000313963}
+    - {reference: "Sénat, rapport n° 227 (1961-1962), p. 2 : « le fonctionnement de\
+        \ cette Caisse est en tous points identique à celui de la Caisse des Députés\
+        \ » (hors JORF)", id: null}
+    - {reference: "Assemblée nationale, rapport du collège des Questeurs sur les comptes\
+        \ de 2025 (6 mai 2026), p. 48 : 247 506 € aux anciens conseillers de l'Union\
+        \ française, dix-sept bénéficiaires ; 277 239 € à vingt et un en 2024 (hors\
+        \ JORF)", id: null}
     raison_hors_champ: >-
       Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y acquérir
-      de droit depuis, et les survivants éventuels, majeurs en 1958, ont plus de quatre-vingt-cinq
-      ans. Le régime suivait celui des députés, que la ligne des assemblées parlementaires
-      décrit.
+      de droit depuis, et les survivants, majeurs en 1958, ont au moins quatre-vingt-neuf
+      ans. Le régime suivait celui des députés, que leur ligne décrit.
+
+  - code: personnel_union_francaise
+    nom: >-
+      Régime de retraite des anciens fonctionnaires de l'Assemblée de l'Union française
+    famille: special
+    population: >-
+      Les anciens fonctionnaires de l'Assemblée de l'Union française, disparue en 1958,
+      et leurs ayants droit.
+    creation: null
+    fermeture: 1959
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: assemblee_nationale
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "décret n° 59-616 du 12 mai 1959 pris en exécution de l'article 7\
+        \ de l'ordonnance n° 58-974 du 17 octobre 1958 (mise à la retraite anticipée\
+        \ de certains personnels de l'ancienne Assemblée de l'Union française ; l'index\
+        \ n'en porte que la notice)", id: JORFTEXT000000857511}
+    - {reference: "décret n° 74-474 du 17 mai 1974 relatif aux pensions servies aux\
+        \ anciens agents de l'Assemblée de l'Union française (il complète l'article\
+        \ 3 du décret de 1959 : « à compter du 1-1-1974 cet abattement sera supprimé\
+        \ dès que le titulaire de la pension atteindra l'âge de 55 ans »)", id: JORFTEXT000000701562}
+    - {reference: "Sénat, rapport n° 227 (1961-1962), p. 3 et 4 : 275 fonctionnaires,\
+        \ dont treize recrutés par l'Assemblée nationale et une dizaine par le Sénat\
+        \ (hors JORF)", id: null}
+    - {reference: "Cnav, circulaire n° 65/86 du 15 septembre 1986, § 2 : la coordination\
+        \ entre le régime général et celui du personnel de l'Assemblée nationale vaut\
+        \ pour les anciens fonctionnaires de l'Assemblée de l'Union française (hors\
+        \ JORF)", id: null}
+    - {reference: "Assemblée nationale, rapport du collège des Questeurs sur les comptes\
+        \ de 2025 (6 mai 2026), p. 85 et 86 : 190 397 € versés à deux titulaires et\
+        \ onze ayants droit ; 733 629 € à 49 bénéficiaires en 2018, au rapport sur les\
+        \ comptes de 2019 (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Un régime fermé en 1959, avec l'assemblée qui l'employait : aucun droit n'y est
+      né depuis, et il reste treize pensions à payer. L'index ne porte que la notice
+      de ses deux décrets.
+
+  - code: assemblee_algerienne
+    nom: Pensions des anciens délégués de l'Assemblée algérienne
+    famille: special
+    population: >-
+      Les anciens délégués de l'Assemblée algérienne, dissoute en 1956, et leurs ayants
+      droit.
+    creation: null
+    fermeture: 1956
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: assemblee_nationale
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "arrêté du 5 février 1980 assimilant certains emplois relevant de\
+        \ l'ex-caisse générale des retraites d'Algérie à des emplois des cadres métropolitains\
+        \ (ancien personnel de l'Assemblée algérienne ; l'index n'en porte que la notice)",
+      id: JORFTEXT000000654005}
+    - {reference: "Sénat, rapport n° 59 (1961-1962) sur le budget de l'Algérie pour\
+        \ 1962, p. 34 : 1,3 million de nouveaux francs pour « des revalorisations des\
+        \ retraites des délégués à l'Assemblée algérienne » (hors JORF)", id: null}
+    - {reference: "Assemblée nationale, rapport du collège des Questeurs sur les comptes\
+        \ de 2025 (6 mai 2026), p. 48 : 53 792 € aux ayants droit d'anciens délégués,\
+        \ deux bénéficiaires ; 95 017 € à quatre en 2024, 169 400 € en 2019 (hors JORF)",
+      id: null}
+    - {reference: "Assemblée nationale, états financiers de 2025, note 15 (p. 42 et\
+        \ 43) : ses engagements de retraite envers les anciens conseillers et retraités\
+        \ de l'Union française et les anciens délégués de l'Assemblée algérienne, 2,87\
+        \ millions d'euros ensemble (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Une assemblée dissoute en 1956 : aucun droit n'y est né depuis, et il ne reste
+      que des ayants droit, deux en 2025. Le règlement de ces pensions n'a pas été trouvé.
 
   # ---------------------------------------------------------------------
   # Régimes spéciaux de salariés
@@ -3840,6 +3938,16 @@ inventaire:
         \ de Marseille, exercices 2009 à 2014, délibéré le 18 juillet 2016, p. 91 et\
         \ 92 : « Le régime est fermé depuis 1959 et l'effectif des personnes concernées,\
         \ 220 aujourd'hui, décroit annuellement » (hors JORF)", id: null}
+    - {reference: "Grand Port fluvio-maritime de l'axe Seine, comptes consolidés de\
+        \ 2025 (11 juin 2026), p. 25 et 27 : la « Caisse de retraite (dispositif en\
+        \ vigueur à la direction territoriale du Havre) » couvre 19 personnes, pour\
+        \ une dette de 230 562 € ; 27 personnes et 359 075 € fin 2024 (hors JORF)",
+      id: null}
+    - {reference: "Grand Port maritime de Marseille, comptes consolidés de 2025, p.\
+        \ 24 et 32 : « Le GPMM verse tous les mois un complément de retraite aux allocataires\
+        \ qui n'atteignent pas ce montant minimum garanti » ; provision de 623 000 €\
+        \ fin 2025, 1 244 000 € fin 2021 ; le port dit le régime « fermé depuis 1992\
+        \ », la Cour des comptes depuis 1959 (hors JORF)", id: null}
     - {reference: "Insee, avis de situation au répertoire Sirene, 26 décembre 2026 :\
         \ l'institution de gestion de retraite supplémentaire du personnel titulaire\
         \ de la chambre de commerce et du port du Havre (454 035 585) est active (hors\

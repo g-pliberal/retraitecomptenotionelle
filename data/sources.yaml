@@ -1456,6 +1456,30 @@ institutions:
           donne pas le nombre de pensionnés. Voulu pour la page des caisses le
           8 décembre 2026 (action 193).
 
+      - id: questeurs_assemblee_nationale
+        titre: >-
+          Rapports du collège des Questeurs sur les comptes de l'Assemblée
+          nationale, de 2019 à 2025 : les pensions de deux assemblées disparues,
+          celle de l'Union française et l'Assemblée algérienne
+        url: https://www2.assemblee-nationale.fr/static/comptes/Rapport_du_college_des_Questeures_commission_speciale_2025.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Rapport sur 2025 (6 mai 2026), p. 48 : 247 506 € aux anciens
+          conseillers de l'Union française, 17 bénéficiaires, et 53 792 € aux
+          ayants droit d'anciens délégués de l'Assemblée algérienne, 2
+          bénéficiaires ; p. 85 et 86, 190 397 € aux retraités de l'Union
+          française, « 2 titulaires et 11 ayants droit ». Sur 2024, p. 60 et
+          102 : 277 239 € à 21, 95 017 € à 4, 258 229 € à 13. Les rapports de
+          2019 à 2023, listés à https://www.assemblee-nationale.fr/dyn/compte-an,
+          comptent les anciens agents seuls : 49 fin 2018, 33, 30, 26, 19 et 16
+          fin 2023. Les états financiers de 2025 (note 15, p. 42 et 43) les
+          nomment ACUF, RUF et ADAA, et chiffrent ces engagements à 2,87
+          millions d'euros. Le rapport sur 2025 donne aussi la cotisation du
+          personnel de l'Assemblée, 10,85 % depuis 2020 (p. 141). Lus le
+          28 décembre 2026 (action 193).
+
       - id: ieom_wallis_et_futuna_2021_2025
         titre: >-
           Rapports annuels économiques de l'IEOM sur Wallis-et-Futuna, 2021 à

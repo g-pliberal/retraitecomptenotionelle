@@ -1,0 +1,63 @@
+code: personnel_union_francaise
+nom: Régime de retraite des anciens fonctionnaires de l'Assemblée de l'Union française
+famille: special
+population: >-
+  Les anciens fonctionnaires de l'Assemblée de l'Union française, disparue en
+  1958, et leurs ayants droit.
+notes: >-
+  L'Assemblée de l'Union française employait 275 fonctionnaires. Treize sont
+  entrés à l'Assemblée nationale et une dizaine au Sénat, en y recommençant leur
+  carrière ; un décret du 12 mai 1959 a mis les autres à la retraite ou les a
+  licenciés, selon leur ancienneté (rapport du Sénat n° 227 de 1962). « La loi a
+  mis à la charge de l'Assemblée nationale » leurs pensions, disent ses comptes,
+  qui les portent à part de celles de son personnel (article 6466) et de celles
+  des anciens conseillers (`assemblee_union_francaise`). Depuis 1986, la Cnav
+  coordonne ce régime avec le régime général, comme celui du personnel de
+  l'Assemblée nationale (circulaire n° 65/86). Le dépôt ne le connaissait pas
+  jusqu'au 28 décembre 2026 : la liste de la Cnav le nomme.
+creation: null
+fermeture: 1959
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: fonction_publique
+  rang: 210
+  gestionnaire: assemblee_nationale
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "décret n° 59-616 du 12 mai 1959 pris en exécution de l'article 7 de l'ordonnance n° 58-974 du 17 octobre 1958 (mise à la retraite anticipée de certains personnels de l'ancienne Assemblée de l'Union française ; l'index n'en porte que la notice)", id: JORFTEXT000000857511, fiche: "décret n° 59-616 du 12 mai 1959 : la retraite anticipée du personnel"}
+    - {reference: "décret n° 74-474 du 17 mai 1974 relatif aux pensions servies aux anciens agents de l'Assemblée de l'Union française (il complète l'article 3 du décret de 1959 : « à compter du 1-1-1974 cet abattement sera supprimé dès que le titulaire de la pension atteindra l'âge de 55 ans »)", id: JORFTEXT000000701562, fiche: "décret n° 74-474 du 17 mai 1974 : plus d'abattement dès cinquante-cinq ans"}
+    - {reference: "Sénat, rapport n° 227 (1961-1962), p. 3 et 4 : 275 fonctionnaires, dont treize recrutés par l'Assemblée nationale et une dizaine par le Sénat (hors JORF)", id: null}
+    - {reference: "Cnav, circulaire n° 65/86 du 15 septembre 1986, § 2 : la coordination entre le régime général et celui du personnel de l'Assemblée nationale vaut pour les anciens fonctionnaires de l'Assemblée de l'Union française (hors JORF)", id: null}
+    - {reference: "Assemblée nationale, rapport du collège des Questeurs sur les comptes de 2025 (6 mai 2026), p. 85 et 86 : 190 397 € versés à deux titulaires et onze ayants droit ; 733 629 € à 49 bénéficiaires en 2018, au rapport sur les comptes de 2019 (hors JORF)", id: null, fiche: "rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, pages 85 et 86"}
+  raison_hors_champ: >-
+    Un régime fermé en 1959, avec l'assemblée qui l'employait : aucun droit n'y
+    est né depuis, et il reste treize pensions à payer. L'index ne porte que la
+    notice de ses deux décrets.
+caisse:
+  relue: {le: 2026-12-28, regle: "7948cc7fd6dd"}
+  ident: personnel_union_francaise
+  rang: 504
+  famille: public
+  role: ferme
+  court: Personnel de l'Union française
+  gere_par: l'Assemblée nationale
+  mode: annuités
+  droits: >-
+    Des années de service à l'Assemblée de l'Union française, jusqu'en 1959.
+  calcul: >-
+    Au décret du 12 mai 1959, dont le texte n'a pas été lu : une retraite
+    anticipée, réduite jusqu'à cinquante-cinq ans.
+  argent: >-
+    Plus aucune cotisation : l'Assemblée nationale paie, sur son budget,
+    190 397 € en 2025, contre 733 629 € en 2018.
+  decide: Le gouvernement, par les décrets de 1959 et de 1974.
+  fait: >-
+    {retraites} personnes touchent encore cette pension en {annee}, dont onze
+    ayants droit d'un agent décédé ; elles étaient 49 en 2018.
+  simulateur: >-
+    L'assemblée a disparu en 1958, et ses fonctionnaires l'ont quittée en 1959 :
+    plus de carrière à simuler.
+  chiffres: {suivi: caisse}

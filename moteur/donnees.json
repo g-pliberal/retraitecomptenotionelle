@@ -17684,15 +17684,37 @@ true
 "simulateur":"Il applique à tous le taux de base ; les huit taux plus élevés que certaines collectivités ont choisis n'y sont pas.",
 "textes":[["code de la sécurité sociale, L. 921-1 : l'affiliation des cultes depuis 2006","LEGIARTI000047452643"]]
 },
+"assemblee_algerienne":{
+"argent":"Plus aucune cotisation : l'Assemblée nationale paie, sur son budget, 53 792 € en 2025, contre 169 400 € en 2019.",
+"calcul":"Le règlement de ces pensions n'a pas été trouvé.",
+"court":"Assemblée algérienne",
+"decide":"Le texte qui charge l'Assemblée nationale de ces pensions n'a pas été trouvé.",
+"droits":"Un mandat de délégué, entre 1948 et 1956.",
+"fait":"{retraites} ayants droit touchent encore une pension en {annee}, d'une assemblée dissoute en 1956 ; ils étaient quatre en 2024.",
+"famille":"elus",
+"gerePar":"l'Assemblée nationale",
+"mode":"années de mandat",
+"nom":"Pensions des anciens délégués de l'Assemblée algérienne",
+"pour":"Les anciens délégués de l'Assemblée algérienne, dissoute en 1956, et leurs ayants droit.",
+"rang":505,
+"regime":"assemblee_algerienne",
+"role":"ferme",
+"simulateur":"L'assemblée a été dissoute en 1956 : plus personne n'y a acquis de droits depuis.",
+"textes":[
+["arrêté du 5 février 1980 : le personnel de l'assemblée relevait, lui, de la caisse des retraites de l'Algérie","JORFTEXT000000654005"],
+["rapport du Sénat sur le budget de l'Algérie pour 1962, page 34 : les retraites des délégués",null],
+["rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, page 48",null]
+]
+},
 "assemblee_union_francaise":{
-"argent":"Plus aucun cotisant depuis 1958.",
-"calcul":"Calculée comme celle des députés (loi du 27 juin 1962).",
+"argent":"Plus aucune cotisation depuis 1958 : l'Assemblée nationale paie, sur son budget, 247 506 € en 2025, contre 420 938 € en 2019.",
+"calcul":"Comme l'était celle des députés en juin 1962 (loi du 27 juin 1962, article 1er).",
 "court":"Union française",
 "decide":"Le Parlement, par la loi de 1962.",
 "droits":"Des années de mandat, jusqu'en 1958.",
-"effectifsManquent":"Source cherchée : les pensions encore servies, qu'aucun rapport ne compte.",
-"fait":"Une assemblée disparue, dont la caisse ne sert plus que des pensions résiduelles.",
+"fait":"La loi a supprimé leur caisse en 1962 et confié leurs pensions à celle des députés : l'Assemblée nationale paie encore {retraites} personnes en {annee}.",
 "famille":"elus",
+"gerePar":"l'Assemblée nationale",
 "mode":"annuités",
 "nom":"Régime de retraite des anciens membres de l'Assemblée de l'Union française",
 "pour":"Les anciens conseillers de l'Assemblée de l'Union française, disparue en 1958, et leurs ayants droit.",
@@ -17700,7 +17722,7 @@ true
 "regime":"assemblee_union_francaise",
 "role":"ferme",
 "simulateur":"L'assemblée a disparu en 1958 : plus personne n'y a acquis de droits depuis.",
-"textes":[["loi n° 62-698 du 27 juin 1962 : la caisse de retraite de l'ancienne Assemblée","JORFTEXT000000313963"]]
+"textes":[["loi n° 62-698 du 27 juin 1962 : la caisse est supprimée, celle de l'Assemblée nationale paie ses pensions","JORFTEXT000000313963"],["rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, page 48",null]]
 },
 "asv_auxiliaires_medicaux":{
 "argent":"Les cotisations des auxiliaires ; l'assurance maladie paie les deux tiers du forfait et 60 % de l'ajustement (guide de la CNAVPL, 2025).",
@@ -18673,7 +18695,7 @@ true
 "rang":377,
 "regime":"assemblees_parlementaires",
 "simulateur":"Il suit le règlement de la caisse. La retraite complémentaire facultative, supprimée en 2018, et la cotisation de l'Assemblée d'avant 2018 manquent.",
-"textes":[["règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018","JORFARTI000036376107"]]
+"textes":[["ordonnance n° 58-1210 du 13 décembre 1958, article 5 : la caisse est maintenue","LEGIARTI000006275772"],["règlement de la Caisse de pensions des députés, Journal officiel du 4 janvier 2018","JORFARTI000036376107"]]
 },
 "electricite_gaz_afrique_nord":{
 "argent":"Plus aucune cotisation : l'État paie. Il garantit toute la pension prise là-bas, ou la part des années de là-bas, et rembourse chaque année la caisse qui verse.",
@@ -19200,7 +19222,7 @@ true
 "textes":[["loi n° 79-563 du 6 juillet 1979, article 6 : l'affiliation au régime général et à l'Ircantec","LEGIARTI000022405517"]]
 },
 "personnel_assemblee_nationale":{
-"argent":"Des cotisations et, pour près des trois quarts, une subvention de l'Assemblée : 48,57 millions d'euros en 2025.",
+"argent":"Une cotisation de 10,85 % du traitement depuis 2020, et le double versé par l'Assemblée. Sa subvention paie le reste, près des trois quarts : 48,57 millions d'euros en 2025.",
 "calcul":"Pension = traitement × un taux par annuité ; 64 ans à partir de la génération 1969, comme dans la fonction publique.",
 "court":"Personnel de l'Assemblée nationale",
 "decide":"Le Bureau de l'Assemblée nationale, après avis des syndicats du personnel.",
@@ -19214,7 +19236,11 @@ true
 "rang":493,
 "regime":"personnel_assemblee_nationale",
 "simulateur":"Aucun métier du simulateur n'y mène : son règlement n'est publié que par morceaux, sans la valeur de l'annuité.",
-"textes":[["arrêté du Bureau n° 35/XVI du 19 juillet 2023, qui modifie le règlement de la caisse du personnel","JORFARTI000047879565"],["arrêté du Bureau n° 50/XVII du 13 mai 2026, qui suspend la réforme de 2023","JORFARTI000054113947"]]
+"textes":[
+["arrêté du Bureau n° 35/XVI du 19 juillet 2023, qui modifie le règlement de la caisse du personnel","JORFARTI000047879565"],
+["arrêté du Bureau n° 50/XVII du 13 mai 2026, qui suspend la réforme de 2023","JORFARTI000054113947"],
+["rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, page 141 : la cotisation",null]
+]
 },
 "personnel_senat":{
 "argent":"En 2025 : 4,93 millions d'euros de cotisations du personnel et 13,58 du Sénat, pour 63,99 de pensions ; les placements de la caisse paient le reste.",
@@ -19234,6 +19260,24 @@ true
 "reserves":"726 millions d'euros de placements fin 2025, face à 1 676 d'engagements de retraite, au rapport du Sénat sur ses comptes.",
 "simulateur":"Aucun métier du simulateur n'y mène, et son règlement n'est pas publié.",
 "textes":[["Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel","JORFARTI000047782526"]]
+},
+"personnel_union_francaise":{
+"argent":"Plus aucune cotisation : l'Assemblée nationale paie, sur son budget, 190 397 € en 2025, contre 733 629 € en 2018.",
+"calcul":"Au décret du 12 mai 1959, dont le texte n'a pas été lu : une retraite anticipée, réduite jusqu'à cinquante-cinq ans.",
+"court":"Personnel de l'Union française",
+"decide":"Le gouvernement, par les décrets de 1959 et de 1974.",
+"droits":"Des années de service à l'Assemblée de l'Union française, jusqu'en 1959.",
+"fait":"{retraites} personnes touchent encore cette pension en {annee}, dont onze ayants droit d'un agent décédé ; elles étaient 49 en 2018.",
+"famille":"public",
+"gerePar":"l'Assemblée nationale",
+"mode":"annuités",
+"nom":"Régime de retraite des anciens fonctionnaires de l'Assemblée de l'Union française",
+"pour":"Les anciens fonctionnaires de l'Assemblée de l'Union française, disparue en 1958, et leurs ayants droit.",
+"rang":504,
+"regime":"personnel_union_francaise",
+"role":"ferme",
+"simulateur":"L'assemblée a disparu en 1958, et ses fonctionnaires l'ont quittée en 1959 : plus de carrière à simuler.",
+"textes":[["décret n° 59-616 du 12 mai 1959 : la retraite anticipée du personnel","JORFTEXT000000857511"],["décret n° 74-474 du 17 mai 1974 : plus d'abattement dès cinquante-cinq ans","JORFTEXT000000701562"],["rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, pages 85 et 86",null]]
 },
 "pilotes_maritimes":{
 "argent":"Une retenue sur les recettes de la station, avant leur partage entre les pilotes.",
@@ -19308,8 +19352,8 @@ true
 "court":"Ports autonomes, titulaires",
 "decide":"L'État : les règlements de Marseille et du Havre sont annexés à ses décrets de 1959 et de 1962.",
 "droits":"Des années de service, pour les agents titulaires avant la fermeture.",
-"effectifsManquent":"Source cherchée : les comptes des caisses de Marseille et du Havre, qui ne disent pas au public combien de personnes elles paient.",
-"fait":"Le régime général a repris Bordeaux en 1952, Marseille en 1959 et Le Havre en 1962. À Marseille et au Havre, les agents d'alors gardent la garantie de leur ancien règlement : 220 personnes à Marseille en 2016, selon la Cour des comptes.",
+"effectifsManquent":"Source cherchée : combien de personnes la caisse de Marseille paie encore. Ses comptes de 2025 ne disent que la somme mise de côté pour elles : 623 000 euros, moitié moins qu'en 2021.",
+"fait":"Le régime général a repris Bordeaux en 1952, Marseille en 1959 et Le Havre en 1962. À Marseille et au Havre, les agents d'alors gardent la garantie de leur ancien règlement : 19 personnes au Havre fin 2025, selon les comptes du port, et 220 à Marseille en 2016, selon la Cour des comptes.",
 "famille":"special",
 "mode":"annuités",
 "nom":"Les retraites des titulaires des ports de Bordeaux, du Havre et de Marseille",
@@ -19325,7 +19369,9 @@ true
 ["décret n° 59-809 du 4 juillet 1959 : Marseille passe au régime général, et garantit l'ancienne pension","JORFTEXT000000299092"],
 ["décret n° 62-152 du 18 janvier 1962 : de même au Havre","JORFTEXT000000299349"],
 ["rapport du Gouvernement au Parlement, octobre 2010 : ce que sont devenues les caisses du Havre et de Marseille",null],
-["Cour des comptes, juillet 2016 : la caisse du port de Marseille paie encore 220 personnes",null]
+["Cour des comptes, juillet 2016 : la caisse du port de Marseille paie encore 220 personnes",null],
+["comptes de 2025 du port du Havre : sa caisse de retraite, page 27",null],
+["comptes de 2025 du port de Marseille : le complément de retraite, page 24",null]
 ]
 },
 "prefecture_haut_rhin":{
@@ -19539,7 +19585,7 @@ true
 "regime":"senateurs",
 "reserves":"643 millions d'euros de placements fin 2025, face à 771 d'engagements de retraite, au rapport du Sénat sur ses comptes.",
 "simulateur":"Le règlement du Sénat n'est pas publié : la pension est estimée d'après les montants connus, environ 2 200 euros nets par mois pour un mandat de six ans, 1 800 pour un mandat commencé après 2026.",
-"textes":[["Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel","JORFARTI000047782526"]]
+"textes":[["ordonnance n° 58-1210 du 13 décembre 1958, article 5 : la caisse est maintenue","LEGIARTI000006275772"],["Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel","JORFARTI000047782526"]]
 },
 "sncf":{
 "argent":"Depuis 2025, l'État ne lui verse plus de subvention : la Cnav équilibre ses comptes, et l'État la rembourse.",
@@ -19953,7 +19999,8 @@ true
 "sources_de_tete":{"cotisants":"AGIRC_ARRCO","retraites":"DREES"}
 },
 "arrco_cultes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
-"assemblee_union_francaise":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"assemblee_algerienne":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2024,2025],"cotisants":[0,0],"retraites":[4,2]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":2,"source":"QUESTEURS"},
+"assemblee_union_francaise":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2024,2025],"cotisants":[0,0],"retraites":[21,17]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":17,"source":"QUESTEURS"},
 "asv_auxiliaires_medicaux":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_chirurgiens_dentistes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "asv_conventionnes":{
@@ -25415,6 +25462,19 @@ true
 "parlement_europeen":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "personnel_assemblee_nationale":{"annee":2025,"comptes":null,"cotisants":839,"demographie":{"annees":[2025],"cotisants":[839],"retraites":[1145]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":1145,"reversions":300,"source":"PERSONNEL_AN"},
 "personnel_senat":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2024,2025],"cotisants":[null,null],"retraites":[1215,1258]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":1258,"source":"SENAT"},
+"personnel_union_francaise":{
+"annee":2025,
+"comptes":null,
+"cotisants":0,
+"demographie":{"annees":[2018,2019,2020,2021,2022,2023,2024,2025],"cotisants":[0,0,0,0,0,0,0,0],"retraites":[49,33,30,26,19,16,13,13]},
+"financement":null,
+"historique_reserves":null,
+"pension_moyenne":null,
+"point":null,
+"reserves":null,
+"retraites":13,
+"source":"QUESTEURS"
+},
 "pilotes_maritimes":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "polynesie_milieu_rural":{
 "annee":2023,
@@ -47890,6 +47950,7 @@ null
 "operateur":null,
 "retraites":null
 },
+"assemblee_nationale":{"creation":null,"dates_de_ses_regimes":"L'Assemblée nationale n'est pas une caisse : elle paie ces pensions sur son budget","fin":null,"nature":"etat","nom":"L'Assemblée nationale, sur son budget","operateur":null,"retraites":null},
 "assemblees_du_pacifique":{
 "creation":null,
 "dates_de_ses_regimes":"Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes",
@@ -47959,15 +48020,6 @@ null
 },
 "caisse_personnel_senat":{"creation":{"annee":1905,"texte":"Rapport du Sénat n° 628 (2025-2026) sur ses comptes de 2025, p. 99 : ses caisses de retraites constituées en 1905"},"dates_de_ses_regimes":null,"fin":null,"nature":"caisse","nom":"Caisse des retraites du personnel du Sénat","operateur":null,"retraites":null},
 "caisse_senateurs":{"creation":{"annee":1905,"texte":"Résolution du Sénat du 28 janvier 1905, que vise la proposition de résolution n° 372 (2022-2023)"},"dates_de_ses_regimes":null,"fin":null,"nature":"caisse","nom":"Caisse des retraites des anciens sénateurs","operateur":null,"retraites":null},
-"caisse_union_francaise":{
-"creation":null,
-"dates_de_ses_regimes":"Le texte qui la crée n'est pas au dépôt ; la loi n° 62-698 du 27 juin 1962 règle ses pensions après la fin de l'Assemblée",
-"fin":null,
-"nature":"caisse",
-"nom":"Caisse de retraite des membres de l'ancienne Assemblée de l'Union française",
-"operateur":null,
-"retraites":null
-},
 "caisses_afrique_du_nord":{
 "creation":null,
 "dates_de_ses_regimes":"Un ensemble de caisses, nées et disparues chacune à sa date : ce sont les dates de ses régimes",
@@ -50488,6 +50540,10 @@ null
 "statuts":["parlementaire"],
 "succede_a":[],
 "textes":[
+{
+"id":"LEGIARTI000006275772",
+"reference":"ordonnance n° 58-1210 du 13 décembre 1958 portant loi organique relative à l'indemnité des membres du Parlement, article 5 (« Les caisses établies par les résolutions de la Chambre des députés en date du 23 décembre 1904 et du Sénat en date du 28 janvier 1905 sont maintenues »)"
+},
 {"id":"JORFARTI000036376107","reference":"règlement de la Caisse de pensions des députés et des anciens députés, consolidé au 1er janvier 2018, publié au Journal officiel du 4 janvier 2018 (informations parlementaires) et par l'Assemblée nationale"},
 {"id":"JORFARTI000054113947","reference":"arrêtés du Bureau de l'Assemblée nationale n° 34/XVI du 19 juillet 2023 et n° 49/XVII du 13 mai 2026, modifiant les articles 8, 21 et 21 ter du règlement"},
 {"id":null,"reference":"arrêté des Questeurs n° 15-043 du 14 avril 2015 relatif au taux de cotisation à la Caisse de pensions (9,34 % en 2015, 10,85 % en 2020)"}
@@ -50509,6 +50565,10 @@ null
 "statuts":["senateur"],
 "succede_a":[],
 "textes":[
+{
+"id":"LEGIARTI000006275772",
+"reference":"ordonnance n° 58-1210 du 13 décembre 1958 portant loi organique relative à l'indemnité des membres du Parlement, article 5 (« Les caisses établies par les résolutions de la Chambre des députés en date du 23 décembre 1904 et du Sénat en date du 28 janvier 1905 sont maintenues »)"
+},
 {"id":null,"reference":"résolution du Sénat du 28 janvier 1905, qui crée la caisse de retraites des anciens sénateurs (visée par la proposition de résolution n° 372 (2022-2023) du Sénat)"},
 {"id":null,"reference":"arrêté de Questure du Sénat n° 2010-1329 du 15 décembre 2010, règlement du régime complémentaire par points, que le Sénat n'a pas communiqué (Sauvegarde retraites, étude n° 55, janvier 2017)"},
 {"id":"JORFARTI000047782526","reference":"Bureau du Sénat du 12 juillet 2023, transposition de la loi du 14 avril 2023 (ordre du jour au Journal officiel du 4 juillet 2023 ; compte rendu sur senat.fr : 62 à 64 ans, 43 annuités)"}
@@ -50523,7 +50583,7 @@ null
 "fermeture":null,
 "gestionnaires":["caisse_personnel_assemblee_nationale"],
 "integre_dans":null,
-"manque":"Le règlement n'est publié que par ses modifications : les âges et les périodes de l'annuité sont lus, mais ni la valeur de l'annuité, ni la retenue, ni la base de calcul, ni les bonifications ne le sont. Aucun statut du simulateur n'y mène, et celui de fonctionnaire de l'État le remplace mal. Il faudrait le règlement consolidé de la caisse, qui n'a pas été trouvé.",
+"manque":"Le règlement n'est publié que par ses modifications : les âges, les périodes de l'annuité et la cotisation depuis 2015 sont lus, mais ni la valeur de l'annuité, ni la base de calcul, ni les bonifications ne le sont. Aucun statut du simulateur n'y mène, et celui de fonctionnaire de l'État le remplace mal. Il faudrait le règlement consolidé de la caisse, qui n'a pas été trouvé.",
 "nom":"Régime de retraite du personnel de l'Assemblée nationale",
 "population":"Les fonctionnaires de l'Assemblée nationale, à la caisse de son personnel.",
 "raison_hors_champ":"",
@@ -50532,7 +50592,8 @@ null
 "textes":[
 {"id":"JORFARTI000047879565","reference":"règlement de la Caisse des retraites et de sécurité sociale du personnel de l'Assemblée nationale, connu par les arrêtés du Bureau qui le modifient ; n° 35/XVI du 19 juillet 2023 (articles 10, 11, 28 et 31 : âges et valeur de l'annuité)"},
 {"id":"JORFARTI000054113947","reference":"arrêté du Bureau de l'Assemblée nationale n° 50/XVII du 13 mai 2026 (articles 11, 28 et 31 : suspension de la réforme de 2023)"},
-{"id":"JORFARTI000032852026","reference":"arrêté du Bureau de l'Assemblée nationale n° 119/XIV, Journal officiel du 7 juillet 2016"}
+{"id":"JORFARTI000032852026","reference":"arrêté du Bureau de l'Assemblée nationale n° 119/XIV, Journal officiel du 7 juillet 2016"},
+{"id":null,"reference":"Assemblée nationale, rapports du collège des Questeurs sur les comptes de 2020 (p. 79) et de 2025 (p. 141) : une cotisation de 9,34 % en juin 2015, de 10,85 % depuis le 1er janvier 2020, et la contribution de l'Assemblée « réglementairement fixée au double » (hors JORF)"}
 ]
 },
 {
@@ -50888,15 +50949,71 @@ null
 "extinction":null,
 "famille":"special",
 "fermeture":1958,
-"gestionnaires":["caisse_union_francaise"],
+"gestionnaires":["assemblee_nationale"],
 "integre_dans":null,
 "manque":"",
 "nom":"Régime de retraite des anciens membres de l'Assemblée de l'Union française",
 "population":"Les anciens conseillers de l'Assemblée de l'Union française, disparue en 1958, et leurs ayants droit.",
-"raison_hors_champ":"Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y acquérir de droit depuis, et les survivants éventuels, majeurs en 1958, ont plus de quatre-vingt-cinq ans. Le régime suivait celui des députés, que la ligne des assemblées parlementaires décrit.",
+"raison_hors_champ":"Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y acquérir de droit depuis, et les survivants, majeurs en 1958, ont au moins quatre-vingt-neuf ans. Le régime suivait celui des députés, que leur ligne décrit.",
 "statuts":[],
 "succede_a":[],
-"textes":[{"id":"JORFTEXT000000313963","reference":"loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des membres de l'ancienne Assemblée de l'Union française (notice JORF : pensions calculées comme celles des députés)"}]
+"textes":[
+{
+"id":"JORFTEXT000000693140",
+"reference":"loi n° 50-10 du 6 janvier 1950 portant modification et codification des textes relatifs aux pouvoirs publics, articles 26 à 28 (indemnités et retraites des parlementaires ; l'article 28 vaut aussi pour la caisse de l'Assemblée de l'Union française, dit le rapport du Sénat n° 227 de 1962 ; l'index n'en porte que la notice)"
+},
+{"id":"JORFTEXT000000313963","reference":"loi n° 62-698 du 27 juin 1962 relative à la caisse de retraite des membres de l'ancienne Assemblée de l'Union française, articles 1er à 3 (l'index n'en porte que la notice ; articles lus dans le texte adopté par le Sénat le 19 juin 1962, n° 95)"},
+{"id":null,"reference":"Sénat, rapport n° 227 (1961-1962), p. 2 : « le fonctionnement de cette Caisse est en tous points identique à celui de la Caisse des Députés » (hors JORF)"},
+{"id":null,"reference":"Assemblée nationale, rapport du collège des Questeurs sur les comptes de 2025 (6 mai 2026), p. 48 : 247 506 € aux anciens conseillers de l'Union française, dix-sept bénéficiaires ; 277 239 € à vingt et un en 2024 (hors JORF)"}
+]
+},
+{
+"code":"personnel_union_francaise",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"special",
+"fermeture":1959,
+"gestionnaires":["assemblee_nationale"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime de retraite des anciens fonctionnaires de l'Assemblée de l'Union française",
+"population":"Les anciens fonctionnaires de l'Assemblée de l'Union française, disparue en 1958, et leurs ayants droit.",
+"raison_hors_champ":"Un régime fermé en 1959, avec l'assemblée qui l'employait : aucun droit n'y est né depuis, et il reste treize pensions à payer. L'index ne porte que la notice de ses deux décrets.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":"JORFTEXT000000857511","reference":"décret n° 59-616 du 12 mai 1959 pris en exécution de l'article 7 de l'ordonnance n° 58-974 du 17 octobre 1958 (mise à la retraite anticipée de certains personnels de l'ancienne Assemblée de l'Union française ; l'index n'en porte que la notice)"},
+{
+"id":"JORFTEXT000000701562",
+"reference":"décret n° 74-474 du 17 mai 1974 relatif aux pensions servies aux anciens agents de l'Assemblée de l'Union française (il complète l'article 3 du décret de 1959 : « à compter du 1-1-1974 cet abattement sera supprimé dès que le titulaire de la pension atteindra l'âge de 55 ans »)"
+},
+{"id":null,"reference":"Sénat, rapport n° 227 (1961-1962), p. 3 et 4 : 275 fonctionnaires, dont treize recrutés par l'Assemblée nationale et une dizaine par le Sénat (hors JORF)"},
+{"id":null,"reference":"Cnav, circulaire n° 65/86 du 15 septembre 1986, § 2 : la coordination entre le régime général et celui du personnel de l'Assemblée nationale vaut pour les anciens fonctionnaires de l'Assemblée de l'Union française (hors JORF)"},
+{"id":null,"reference":"Assemblée nationale, rapport du collège des Questeurs sur les comptes de 2025 (6 mai 2026), p. 85 et 86 : 190 397 € versés à deux titulaires et onze ayants droit ; 733 629 € à 49 bénéficiaires en 2018, au rapport sur les comptes de 2019 (hors JORF)"}
+]
+},
+{
+"code":"assemblee_algerienne",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"special",
+"fermeture":1956,
+"gestionnaires":["assemblee_nationale"],
+"integre_dans":null,
+"manque":"",
+"nom":"Pensions des anciens délégués de l'Assemblée algérienne",
+"population":"Les anciens délégués de l'Assemblée algérienne, dissoute en 1956, et leurs ayants droit.",
+"raison_hors_champ":"Une assemblée dissoute en 1956 : aucun droit n'y est né depuis, et il ne reste que des ayants droit, deux en 2025. Le règlement de ces pensions n'a pas été trouvé.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":"JORFTEXT000000654005","reference":"arrêté du 5 février 1980 assimilant certains emplois relevant de l'ex-caisse générale des retraites d'Algérie à des emplois des cadres métropolitains (ancien personnel de l'Assemblée algérienne ; l'index n'en porte que la notice)"},
+{"id":null,"reference":"Sénat, rapport n° 59 (1961-1962) sur le budget de l'Algérie pour 1962, p. 34 : 1,3 million de nouveaux francs pour « des revalorisations des retraites des délégués à l'Assemblée algérienne » (hors JORF)"},
+{"id":null,"reference":"Assemblée nationale, rapport du collège des Questeurs sur les comptes de 2025 (6 mai 2026), p. 48 : 53 792 € aux ayants droit d'anciens délégués, deux bénéficiaires ; 95 017 € à quatre en 2024, 169 400 € en 2019 (hors JORF)"},
+{"id":null,"reference":"Assemblée nationale, états financiers de 2025, note 15 (p. 42 et 43) : ses engagements de retraite envers les anciens conseillers et retraités de l'Union française et les anciens délégués de l'Assemblée algérienne, 2,87 millions d'euros ensemble (hors JORF)"}
+]
 },
 {
 "code":"sncf",
@@ -51752,6 +51869,14 @@ null
 "reference":"Gouvernement, rapport au Parlement sur la retraite supplémentaire d'entreprise, octobre 2010, annexe 2, p. 34 : les caisses du port du Havre, du port de Marseille et de la chambre de commerce de Marseille, institutions de retraite supplémentaire devenues institutions de gestion (hors JORF)"
 },
 {"id":null,"reference":"Cour des comptes, rapport particulier sur le Grand Port maritime de Marseille, exercices 2009 à 2014, délibéré le 18 juillet 2016, p. 91 et 92 : « Le régime est fermé depuis 1959 et l'effectif des personnes concernées, 220 aujourd'hui, décroit annuellement » (hors JORF)"},
+{
+"id":null,
+"reference":"Grand Port fluvio-maritime de l'axe Seine, comptes consolidés de 2025 (11 juin 2026), p. 25 et 27 : la « Caisse de retraite (dispositif en vigueur à la direction territoriale du Havre) » couvre 19 personnes, pour une dette de 230 562 € ; 27 personnes et 359 075 € fin 2024 (hors JORF)"
+},
+{
+"id":null,
+"reference":"Grand Port maritime de Marseille, comptes consolidés de 2025, p. 24 et 32 : « Le GPMM verse tous les mois un complément de retraite aux allocataires qui n'atteignent pas ce montant minimum garanti » ; provision de 623 000 € fin 2025, 1 244 000 € fin 2021 ; le port dit le régime « fermé depuis 1992 », la Cour des comptes depuis 1959 (hors JORF)"
+},
 {"id":null,"reference":"Insee, avis de situation au répertoire Sirene, 26 décembre 2026 : l'institution de gestion de retraite supplémentaire du personnel titulaire de la chambre de commerce et du port du Havre (454 035 585) est active (hors JORF)"},
 {"id":"JORFTEXT000036127031","reference":"décret n° 2017-1644 du 30 novembre 2017 relatif à l'intégration au régime général du régime spécial d'assurance maladie, maternité et décès du grand port maritime de Bordeaux"}
 ]

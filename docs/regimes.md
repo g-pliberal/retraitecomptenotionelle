@@ -20,9 +20,9 @@ appliquées à travers son histoire. Ce document fait la première moitié ; la
 seconde est l'étape suivante, esquissée en fin de page.
 
 <!-- compte:debut -->
-L'inventaire compte **137 lignes** : 34 régimes modélisés,
+L'inventaire compte **139 lignes** : 34 régimes modélisés,
 56 calculés mais incomplets, 2 prestations servies à côté de la pension, 3 affiliations portées par un statut,
-35 hors champ — 7 à modéliser.
+37 hors champ — 7 à modéliser.
 <!-- compte:fin -->
 
 | Couverture | Ce que cela veut dire |
@@ -121,7 +121,7 @@ entreprise ou d'un métier.
 | Retraite additionnelle de la fonction publique (`rafp`) | additionnel, capitalisé | depuis 2005 | ✅ modélisé | `fonctionnaire_etat`, `fonctionnaire_etat_actif`, `fonctionnaire_etat_super_actif`, `policier`, `icna`, `fonctionnaire_territorial_hospitalier`, `fonctionnaire_territorial_hospitalier_actif`, `fonctionnaire_hospitalier_actif`, `aide_soignant`, `fonctionnaire_territorial_hospitalier_super_actif`, `sapeur_pompier_professionnel`, `militaire`, `militaire_officier` |  |
 | Pensions des anciens députés (`assemblees_parlementaires`) | spécial | depuis 1904 | ◐ partiel | `parlementaire` | La part versée par l'Assemblée, « la subvention inscrite dans la Dotation égale au double des retenues » (article 2, 4°), est portée depuis 2018 : le taux est trois fois la retenue ; avant 2018, son montant n'est pas lu. La retenue d'avant 2015 est estimée. Les âges des générations nées avant 1969 sont fixés par un arrêté des Questeurs non publié : la fiche prend ceux de L. 161-17-2, que le règlement décrit. Le « système de retraite complémentaire facultatif » que les députés avaient jusqu'au 1er janvier 2018, et que l'alignement sur la fonction publique a supprimé (Assemblée nationale, « Alignement sur le droit commun du régime de retraite des députés », page archivée le 31 décembre 2019), n'est pas porté. |
 | Pensions des anciens sénateurs (`senateurs`) | spécial | depuis 1905 | ◐ partiel | `senateur` | Le règlement de la caisse n'est pas publié : le Journal officiel ne porte que l'ordre du jour du Bureau du Sénat, qui a refusé de communiquer celui de son régime par points (Sauvegarde retraites, étude n° 55). La pension est donc estimée d'après deux montants que Public Sénat a donnés le 12 juillet 2023 : 2 200 euros nets par mois pour un mandat de six ans, 1 800 après la réforme, base et complémentaire ensemble. Les sénateurs élus pour la première fois en septembre 2023 ont le barème réduit dès leur élection : la fiche ne le leur applique qu'à partir de 2027, comme aux autres. Les âges sont ceux des députés, suspension de 2026 comprise, sans texte du Sénat pour celle-ci. La part du Sénat d'avant 2012, lue pour 2008 seulement, et la réversion de 60 % ne sont pas portées. |
-| Régime de retraite du personnel de l'Assemblée nationale | spécial | — | ✚ à modéliser | — | Le règlement n'est publié que par ses modifications : les âges et les périodes de l'annuité sont lus, mais ni la valeur de l'annuité, ni la retenue, ni la base de calcul, ni les bonifications ne le sont. Aucun statut du simulateur n'y mène, et celui de fonctionnaire de l'État le remplace mal. Il faudrait le règlement consolidé de la caisse, qui n'a pas été trouvé. |
+| Régime de retraite du personnel de l'Assemblée nationale | spécial | — | ✚ à modéliser | — | Le règlement n'est publié que par ses modifications : les âges, les périodes de l'annuité et la cotisation depuis 2015 sont lus, mais ni la valeur de l'annuité, ni la base de calcul, ni les bonifications ne le sont. Aucun statut du simulateur n'y mène, et celui de fonctionnaire de l'État le remplace mal. Il faudrait le règlement consolidé de la caisse, qui n'a pas été trouvé. |
 | Régime de retraite du personnel du Sénat | spécial | depuis 1905 | ✚ à modéliser | — | Aucun règlement n'est publié : le Journal officiel ne porte que l'ordre du jour du Bureau du Sénat, et le rapport annuel sur les comptes que les montants encaissés et versés. Ni les âges propres au personnel, ni la valeur de l'annuité, ni la retenue ne sont lus, et aucun statut du simulateur n'y mène. Il faudrait le règlement de la caisse, à demander au Sénat. |
 | Régime de retraite des anciens membres du Conseil économique, social et environnemental (`cese_membres`) | spécial | depuis 1957, fermé en 2023 | ◐ partiel | `membre_cese` | La retenue de 3,42 fois celle de la fonction publique est lue ; le Conseil ne verse pas de cotisation à taux mais une subvention d'équilibre (article 3), que la fiche ne porte pas ; l'assiette de référence de 2,06 fois la rémunération et le plafond des trois quarts sont écrits comme un taux plein de 154,5 % de l'indemnité. |
 | Régime de retraite des fonctionnaires de la France d'outre-mer (CRFOM) | fonction publique | depuis 1924, fermé en 1976 | ⊘ hors champ | — | Régime des cadres coloniaux fermé par la loi de finances pour 1976 : ses derniers actifs ont été affiliés d'office aux pensions civiles et militaires au 1er janvier 1976, et ses pensions sont servies par l'État. Le statut `fonctionnaire_etat` porte la carrière, sans la limite d'âge du cadre ni les bonifications de services hors d'Europe que la loi leur garde ; le dépôt n'a pas le règlement du décret n° 50-461 du 21 avril 1950 (fiche `crfom_regime_du_decret_1950`). |
@@ -136,7 +136,9 @@ entreprise ou d'un métier.
 | Allocation temporaire complémentaire des ingénieurs du contrôle de la navigation aérienne (ATC-ICNA) | fonction publique | depuis 1997 | ◷ servie à côté de la pension | — | L'allocation est servie depuis le 4 décembre 2026 au statut `icna` (`moteur/js/droit/temporaire.js`), d'après la fiche `atc_icna_allocation`, version par version à la date de radiation et ligne par ligne au mois de perception, sur l'indemnité spéciale de qualification d'un premier contrôleur (`indemnite_speciale_qualification_icna`, mois par mois de 1998 à 2026). Reste le complément individuel temporaire de 2016 (fiche `atc_icna_complement_individuel`, sa formule lue au fac-similé), que le moteur ne sert pas. |
 | Régime de retraites des cantonniers de l'État et pensions sur fonds spéciaux | fonction publique | 1896-2025 | ⊘ hors champ | — | Éteint au plus tard en 2025. Des rentes viagères constituées avant la sécurité sociale pour des agents des Ponts et Chaussées et de services départementaux : la Caisse des dépôts en gérait les derniers fonds en 2006 et ne les nomme plus dans sa liste d'octobre 2025. Aucun assuré vivant n'y a de carrière à simuler, et l'index n'a des textes de 1896 et 1950 que les titres. |
 | Régimes de retraite par rente des élus locaux constitués avant 1992 | spécial | — | ⊘ hors champ | — | Des régimes supplémentaires par rente, propres à chaque collectivité, fermés en 1992 et dont les droits sont figés au 30 mars 1992 : ils s'ajoutent à l'Ircantec, que les statuts des élus locaux routent depuis 1973 ou 1992, et à la retraite par rente que la loi de 1992 a ouverte (FONPEL, CAREL), facultative. Aucun règlement n'est publié. |
-| Régime de retraite des anciens membres de l'Assemblée de l'Union française | spécial | — | ⊘ hors champ | — | Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y acquérir de droit depuis, et les survivants éventuels, majeurs en 1958, ont plus de quatre-vingt-cinq ans. Le régime suivait celui des députés, que la ligne des assemblées parlementaires décrit. |
+| Régime de retraite des anciens membres de l'Assemblée de l'Union française | spécial | — | ⊘ hors champ | — | Assemblée disparue avec la IVe République, en 1958 : aucun membre n'a pu y acquérir de droit depuis, et les survivants, majeurs en 1958, ont au moins quatre-vingt-neuf ans. Le régime suivait celui des députés, que leur ligne décrit. |
+| Régime de retraite des anciens fonctionnaires de l'Assemblée de l'Union française | spécial | — | ⊘ hors champ | — | Un régime fermé en 1959, avec l'assemblée qui l'employait : aucun droit n'y est né depuis, et il reste treize pensions à payer. L'index ne porte que la notice de ses deux décrets. |
+| Pensions des anciens délégués de l'Assemblée algérienne | spécial | — | ⊘ hors champ | — | Une assemblée dissoute en 1956 : aucun droit n'y est né depuis, et il ne reste que des ayants droit, deux en 2025. Le règlement de ces pensions n'a pas été trouvé. |
 
 ## Régimes spéciaux de salariés
 
@@ -231,7 +233,7 @@ entreprise ou d'un métier.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**69 gestionnaires** gèrent les 107 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 18 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**69 gestionnaires** gèrent les 109 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 18 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
@@ -271,7 +273,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Caisse des retraites et de sécurité sociale du personnel de l'Assemblée nationale | — | Régime de retraite du personnel de l'Assemblée nationale |
 | Caisse des retraites du personnel du Sénat | — | Régime de retraite du personnel du Sénat |
 | Caisse de retraite des anciens membres du Conseil économique, social et environnemental | — | Régime de retraite des anciens membres du Conseil économique, social et environnemental |
-| Caisse de retraite des membres de l'ancienne Assemblée de l'Union française | — | Régime de retraite des anciens membres de l'Assemblée de l'Union française |
+| L'Assemblée nationale, sur son budget | — | Régime de retraite des anciens membres de l'Assemblée de l'Union française ; Régime de retraite des anciens fonctionnaires de l'Assemblée de l'Union française ; Pensions des anciens délégués de l'Assemblée algérienne |
 | Les assemblées de la Polynésie française et de la Nouvelle-Calédonie, et l'assureur auprès duquel chacune a placé son régime | — | Régimes de retraite des élus des assemblées de Polynésie française et de Nouvelle-Calédonie |
 | Les organismes auprès desquels les collectivités ont constitué les régimes de leurs élus avant 1992 | — | Régimes de retraite par rente des élus locaux constitués avant 1992 |
 | Caisse de prévoyance et de retraite du personnel ferroviaire (CPRPF) | — | Régime spécial de retraite du personnel de la SNCF (CPRPF) ; Régimes de retraite des chemins de fer d'Algérie, du Maroc, de Tunisie et du Méditerranée-Niger |
@@ -489,8 +491,9 @@ maritime et financière, la caisse du chemin de fer franco-éthiopien, les
 régimes locaux des collectivités d'Alsace-Moselle (que l'article 66 du décret
 n° 2003-1306 laisse subsister à côté de la CNRACL), les cantonniers de l'État
 et les pensions sur fonds spéciaux, les régimes par rente des élus locaux
-d'avant 1992, la caisse des membres de l'Assemblée de l'Union française, et la
-Caisse nationale des retraites pour la vieillesse de 1850.
+d'avant 1992, le régime des membres de l'Assemblée de l'Union française
+(quatorzième passe, plus bas), et la Caisse nationale des retraites pour la
+vieillesse de 1850.
 
 **Ce qui n'est pas entré, et pourquoi.** Les compléments de pension de la
 Compagnie générale des eaux et de la SEVESC que gère la Caisse des dépôts ne
@@ -1100,8 +1103,10 @@ porte pourtant les deux décrets qui rattachent leurs agents au régime généra
 garantie de leur ancienne pension : à Marseille, 1/50 du traitement par année de service, à
 60 ans ; au Havre, 1/60, à 62 ans. La caisse n'en paie que ce que le régime général et la
 complémentaire ne couvrent pas. Marseille le faisait encore pour 220 personnes en 2016
-([Cour des comptes, pages 91 et 92](https://www.ccomptes.fr/fr/documents/34195)). Bordeaux est
-au régime général depuis 1952
+([Cour des comptes, pages 91 et 92](https://www.ccomptes.fr/fr/documents/34195)), Le Havre pour
+19 personnes fin 2025
+([comptes du port, page 27](https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/organismes_publics/2025_cac_gpfmas_conso.pdf)).
+Bordeaux est au régime général depuis 1952
 ([Sénat, rapport n° 134 (2015-2016), article 18](https://www.senat.fr/rap/l15-134-7/l15-134-75.html) ;
 décret n° 52-286, `JORFTEXT000000886388`).
 
@@ -1193,9 +1198,12 @@ dit n'avoir pas pu vérifier les élus du Pacifique.
 
 Le 26 décembre 2026, le site où la Cnav publie ses textes était en maintenance. Un moteur de
 recherche en a rendu les pages par extraits : la liste des régimes de base obligatoires, celle
-des régimes spéciaux, celle des régimes spéciaux supprimés, et deux circulaires. Chaque nom a
-été cherché dans les fiches, et chaque décret au Journal officiel. Aucun régime en cours ne
-manquait. Deux fiches oubliaient une partie de ceux que leur caisse paie.
+des régimes spéciaux, celle des régimes spéciaux supprimés, et deux circulaires. Les trois
+listes ont été relues à leur source le 28 décembre, et entrent, ligne à ligne, aux listes
+officielles. Chaque nom a été cherché dans les fiches, et chaque décret au Journal officiel.
+Aucun régime en cours ne manquait. Deux fiches oubliaient une partie de ceux que leur caisse
+paie, une troisième était fausse, et deux régimes fermés, qui paient encore, nous étaient
+inconnus.
 
 **La Banque de France paie aussi les anciens de la Banque de l'Algérie.** Un décret de 1974 a
 mis fin à leur régime, et la Banque de France sert depuis leurs pensions, revalorisées comme
@@ -1209,44 +1217,68 @@ de l'Opéra en assume « les droits et obligations » (décret n° 68-382, artic
 59, `LEGIARTI000006765664`) : qui y entrait à vingt ans cette année-là en a cinquante-six. La fiche
 `opera_de_paris` ne nommait que l'Opéra.
 
-**Vingt régimes spéciaux supprimés**, chacun avec sa date et son décret, sont à la
-[liste de la Cnav](https://www.legislation.cnav.fr/Pages/expose.aspx?Nom=cotisation_reversement_cotisation_regime_special_supprime_ex).
+**L'Assemblée nationale paie encore trois régimes fermés.** La Cnav range parmi les régimes de base
+celui des fonctionnaires « de l'Assemblée nationale, de l'Union française et du Conseil de la
+République ». Les comptes de l'Assemblée disent ce qu'il en reste
+([rapport des Questeurs sur 2025, pages 48, 85 et 86](https://www2.assemblee-nationale.fr/static/comptes/Rapport_du_college_des_Questeures_commission_speciale_2025.pdf)) :
+
+| Régime | Bénéficiaires en 2025 | Payé en 2025 | Fiche |
+|---|---|---|---|
+| Conseillers de l'Assemblée de l'Union française | 17 | 247 506 € | `assemblee_union_francaise`, corrigée |
+| Personnel de cette assemblée | 13 | 190 397 € | `personnel_union_francaise`, neuve |
+| Délégués de l'Assemblée algérienne | 2 | 53 792 € | `assemblee_algerienne`, neuve |
+
+La fiche des conseillers disait que la loi du 27 juin 1962 organisait leur caisse. Elle la
+supprime (n° 62-698, article 3), et l'Assemblée nationale paie depuis leurs pensions, calculées
+comme celles des députés d'alors. Le texte qui lui donne aussi les pensions des délégués algériens
+n'a pas été trouvé. Elle verse enfin une allocation viagère à l'ayant droit d'un ancien employé
+temporaire, 2 141 € en 2025 (page 86) : une prestation, non un régime, et elle n'a pas de fiche.
+
+**Les caisses des députés et des sénateurs tiennent à une ordonnance** de 1958 (n° 58-1210,
+article 5, `LEGIARTI000006275772`) : elles « sont maintenues ». Leurs fiches ne la citaient pas.
+
+**Vingt-deux régimes spéciaux supprimés**, chacun avec sa date et son décret, sont à la
+[liste de la Cnav](https://legislation.lassuranceretraite.fr/#/expose?file_leaf_ref=cotisation_salaire_reversement_cotisation_regime_special_supprime_ex.aspx).
 Quatre sont ceux des ports, réunis dans une fiche. Huit étaient déjà nommés plus haut, de la
-Banque de l'Algérie à l'Institut de France. Huit nous étaient inconnus :
+Banque de l'Algérie à l'Institut de France. Dix nous étaient inconnus, dont deux que les extraits
+du 26 décembre n'avaient pas montrés, les maîtres auxiliaires et l'Office des pêches :
 
 | Régime | Supprimé le | Texte |
 |---|---|---|
-| Journal *Le Petit Parisien* | 1er octobre 1948 | [décret n° 48-1102](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_481102_07071948) |
-| Chambre de commerce d'Armentières et d'Hazebrouck | 1er janvier 1949 | décret n° 52-703 |
-| Chambre de commerce de Dunkerque | 1er janvier 1952 | décret n° 52-285 |
-| Chambre de commerce de Boulogne-sur-Mer | 1er juillet 1952 | décret n° 52-701 |
-| Compagnie fermière de Vichy | 1er juillet 1952 | [décret n° 52-702](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_52702_16061952) |
-| Chambre de commerce de Lorient et du Morbihan | 1er juillet 1953 | [décret du 10 juin 1953](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_10061953) |
-| Chambre de commerce de Nice et des Alpes-Maritimes | 1er janvier 1954 | [décret du 15 décembre 1953](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=DEC_15121953) |
+| Journal *Le Petit Parisien* | 1er octobre 1948 | [décret n° 48-1102](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_481102_07071948.aspx) |
+| Chambre de commerce d'Armentières et d'Hazebrouck | 1er janvier 1949 | [décret n° 52-703](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_52703_16061952.aspx) |
+| Chambre de commerce de Dunkerque | 1er janvier 1952 | [décret n° 52-285](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_52285_27021952.aspx) |
+| Chambre de commerce de Boulogne-sur-Mer | 1er juillet 1952 | [décret n° 52-701](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_52701_16061952.aspx) |
+| Compagnie fermière de Vichy | 1er juillet 1952 | [décret n° 52-702](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_52702_16061952.aspx) |
+| Office scientifique et technique des pêches maritimes | 1er avril 1953 | [décret n° 53-31](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_5331_27011953.aspx) |
+| Chambre de commerce de Lorient et du Morbihan | 1er juillet 1953 | [décret du 10 juin 1953](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_10061953.aspx) |
+| Chambre de commerce de Nice et des Alpes-Maritimes | 1er janvier 1954 | [décret du 15 décembre 1953](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=DEC_15121953.aspx) |
+| Maîtres auxiliaires de l'État | 11 février 1954 | décret n° 54-983 (`JORFTEXT000000673688`) |
 | Gardes forestiers auxiliaires | 1er janvier 1963 | décret n° 62-1512 (`JORFTEXT000000849184`) |
 
-Aucun des huit n'a de fiche, parce qu'il n'en reste rien à payer. Les extraits donnent le texte
-de quatre décrets, ceux dont le lien est au tableau, et tous font la même chose : le régime
-général reprend les agents et les retraités, comme s'ils y avaient cotisé depuis juillet 1930,
-et la caisse lui verse un capital.
+Aucun des dix n'a de fiche, parce qu'il n'en reste rien à payer. La Cnav publie le texte de huit
+décrets, ceux dont le lien est au tableau, et tous font la même chose : le régime général reprend
+les agents et les retraités, comme s'ils y avaient cotisé depuis juillet 1930, et reçoit un
+capital.
 
 **Un de plus, que cette liste n'a pas** : les peseurs, jaugeurs et mesureurs jurés de
-Marseille, qu'une [circulaire de 1956](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=CR_MIN_85SS_27071956)
+Marseille, qu'une [circulaire de 1956](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=CR_MIN_85SS_27071956.aspx)
 nomme. Ils sont passés en 1968 à la caisse des collectivités locales (décret n° 68-315,
 `JORFTEXT000000335190`), comme les Forts des Halles dix ans plus tôt.
 
-**Un nom sans texte.** Une [circulaire de 2007](https://www.legislation.cnav.fr/Pages/texte.aspx?Nom=CR_CN_2007008_19012007)
-range parmi les régimes « en voie d'extinction » ceux « des organismes de sécurité sociale du
-Haut-Rhin, du Bas-Rhin et de la Moselle ». L'index du Journal officiel n'en porte aucun texte.
-Ils ne payaient sans doute plus rien dès 1984 : les décrets qui taxaient chaque caisse par
+**Un nom sans texte, clos.** Quatre circulaires de la Cnav, de 2005 à 2013, dont
+[celle de 2007](https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=CR_CN_2007008_19012007.aspx),
+rangent parmi les régimes « en voie d'extinction » ceux « des organismes de sécurité sociale du
+Haut-Rhin, du Bas-Rhin et de la Moselle ». Leur liste n'est donnée qu'« à titre indicatif », celles
+de la Cnav que l'on vient de lire ne les ont pas, et l'index du Journal officiel n'en porte aucun
+texte. Ils ne payaient sans doute plus rien dès 1984 : les décrets qui taxaient chaque caisse par
 pension servie, en 1984 et de 1990 à 1993, ne les nomment jamais (« Les noms en doute », plus
 haut).
 
 **La déclaration des employeurs** entre aux listes officielles : les codes de régime que chaque
 employeur écrit chaque mois, vingt-deux pour la base et huit pour la complémentaire
 ([cahier technique de 2027, pages 194, 195 et 293](https://www.net-entreprises.fr/media/documentation/dsn-cahier-technique-2027.1.pdf)).
-Tous avaient leur fiche, ou leur ligne d'inventaire. La liste des régimes supprimés y entrera
-quand elle aura été lue à sa source.
+Tous avaient leur fiche, ou leur ligne d'inventaire.
 
 ## Ce qu'une quinzième passe a trouvé : l'analyse de DeepSeek
 

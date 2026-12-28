@@ -24,7 +24,7 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->137<!--/--> lignes d'inventaire,
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->139<!--/--> lignes d'inventaire,
 <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->56<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
 `limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
@@ -8480,7 +8480,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Lire d'abord
+(`regimes/`) a 109 fiches : 67 ouverts, 25 fermés, 17 annexes. Lire d'abord
 `docs/definitions.md`. Reste : effectifs de la Caisse des dépôts ; surcote des
 clercs ; artisans d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ;
 plafond du minimum contributif (première note) ; mines (deuxième) ; minimum
@@ -8491,8 +8491,7 @@ et libéraux (treizième) ; IEG : garantie, chômage, foyer ; invalidité, régi
 spéciaux (dix-huitième) ; militaires, navigants (deux dernières) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
-de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL ;
-listes de la Cnav. Notes :
+de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-27-le-plafond-du-minimum-contributif.md`,
 `193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,

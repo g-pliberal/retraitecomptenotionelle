@@ -101,6 +101,13 @@ LUS_AUX_SOURCES = {
     "senateurs": "caisse_senateurs",
     "personnel_assemblee_nationale": "caisse_personnel_assemblee_nationale",
     "personnel_senat": "caisse_personnel_senat",
+    # L'Assemblée nationale paie sur son budget trois régimes fermés, « que la loi
+    # a mis à la charge de l'Assemblée nationale » (rapport des Questeurs sur les
+    # comptes de 2024) : la loi n° 62-698 a supprimé la caisse des conseillers de
+    # l'Union française.
+    "assemblee_union_francaise": "assemblee_nationale",
+    "personnel_union_francaise": "assemblee_nationale",
+    "assemblee_algerienne": "assemblee_nationale",
     "fonctionnaires_pacifique": "clr_nouvelle_caledonie",  # « la fiche est celle de la Caisse locale de retraites »
     "wallis_et_futuna": "cps_wallis_et_futuna",  # « affiliés à la Caisse des prestations sociales »
     "cci_roubaix": "caisse_cci_roubaix",  # « servi par la caisse de retraites des employés de la chambre »
@@ -222,7 +229,7 @@ def test_les_erreurs_de_classement_du_7_decembre_sont_corrigees():
 #: Les organismes qui ne sont pas des caisses (constat du 7 décembre 2026) :
 #: la page les distingue par leur nature, et non plus par leur seul nom.
 NATURES_ATTENDUES = {
-    "etat": "etat",
+    "etat": "etat", "assemblee_nationale": "etat",
     "caisse_des_depots": "operateur",
     "agirc_arrco": "federation", "agirc": "federation", "arrco": "federation",
     "unirs": "federation",

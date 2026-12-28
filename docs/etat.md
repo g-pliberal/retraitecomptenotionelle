@@ -4,7 +4,7 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 137 : 34 modélisés, 56 partiels, 2 prestations servies à côté de la pension, 35 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 139 : 34 modélisés, 56 partiels, 2 prestations servies à côté de la pension, 37 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 
@@ -664,7 +664,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 - **Les textes** : 603 rédactions à rattacher à une version de la fiche qui les cite, 6 372 à examiner, et 8 827 sans statut, que le cliquet tient à 8 827 au plus. Les textes qui en ont le plus : `css` 4 590, `decret_46_2769` 933, `rural` 817, `cpcmr` 539, `decret_90_1215` 305 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 415 qu'elle cite sans y répondre, que le cliquet tient à 0 et 415 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-28 (`majoration_enfants_plafond_crpcen`) ; 2026-12-28 (`majoration_enfants_plafond_regimes_speciaux`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`).
-- **Les régimes hors champ** : 35, chacun avec sa raison dans l'inventaire.
+- **Les régimes hors champ** : 37, chacun avec sa raison dans l'inventaire.
 
 ## 4. Ce que ce tableau ne sait pas encore dire
 

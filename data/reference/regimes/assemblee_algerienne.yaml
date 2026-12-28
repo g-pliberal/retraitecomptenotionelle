@@ -1,0 +1,61 @@
+code: assemblee_algerienne
+nom: Pensions des anciens délégués de l'Assemblée algérienne
+famille: special
+population: >-
+  Les anciens délégués de l'Assemblée algérienne, dissoute en 1956, et leurs
+  ayants droit.
+notes: >-
+  L'Assemblée algérienne, que créait le statut de l'Algérie du 20 septembre 1947,
+  a été élue en 1948 et dissoute en 1956, par le décret n° 56-379 du 12 avril
+  d'après des sources secondaires : l'index du dépôt n'a pas ce texte. Le budget
+  de l'Algérie payait les retraites de ses délégués : en 1962, il les
+  revalorisait encore. L'Assemblée nationale les paie aujourd'hui, avec les
+  prestations directes des députés (article 6522 de ses comptes). Le texte qui
+  l'en charge a été cherché au Journal officiel, au Sénat et dans les archives de
+  l'Assemblée, sans être trouvé. Les agents de l'Assemblée algérienne relevaient,
+  eux, de la caisse générale des retraites de l'Algérie
+  (`fonctionnaires_algerie_maroc_tunisie`). Le dépôt ne connaissait pas ce régime
+  jusqu'au 28 décembre 2026 : aucune liste officielle ne le nomme, seuls les
+  comptes de l'Assemblée nationale le font.
+creation: null
+fermeture: 1956
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: fonction_publique
+  rang: 220
+  gestionnaire: assemblee_nationale
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "arrêté du 5 février 1980 assimilant certains emplois relevant de l'ex-caisse générale des retraites d'Algérie à des emplois des cadres métropolitains (ancien personnel de l'Assemblée algérienne ; l'index n'en porte que la notice)", id: JORFTEXT000000654005, fiche: "arrêté du 5 février 1980 : le personnel de l'assemblée relevait, lui, de la caisse des retraites de l'Algérie"}
+    - {reference: "Sénat, rapport n° 59 (1961-1962) sur le budget de l'Algérie pour 1962, p. 34 : 1,3 million de nouveaux francs pour « des revalorisations des retraites des délégués à l'Assemblée algérienne » (hors JORF)", id: null, fiche: "rapport du Sénat sur le budget de l'Algérie pour 1962, page 34 : les retraites des délégués"}
+    - {reference: "Assemblée nationale, rapport du collège des Questeurs sur les comptes de 2025 (6 mai 2026), p. 48 : 53 792 € aux ayants droit d'anciens délégués, deux bénéficiaires ; 95 017 € à quatre en 2024, 169 400 € en 2019 (hors JORF)", id: null, fiche: "rapport des Questeurs de l'Assemblée nationale sur les comptes de 2025, page 48"}
+    - {reference: "Assemblée nationale, états financiers de 2025, note 15 (p. 42 et 43) : ses engagements de retraite envers les anciens conseillers et retraités de l'Union française et les anciens délégués de l'Assemblée algérienne, 2,87 millions d'euros ensemble (hors JORF)", id: null}
+  raison_hors_champ: >-
+    Une assemblée dissoute en 1956 : aucun droit n'y est né depuis, et il ne
+    reste que des ayants droit, deux en 2025. Le règlement de ces pensions n'a
+    pas été trouvé.
+caisse:
+  relue: {le: 2026-12-28, regle: "4e488e28f60c"}
+  ident: assemblee_algerienne
+  rang: 505
+  famille: elus
+  role: ferme
+  court: Assemblée algérienne
+  gere_par: l'Assemblée nationale
+  mode: années de mandat
+  droits: Un mandat de délégué, entre 1948 et 1956.
+  calcul: Le règlement de ces pensions n'a pas été trouvé.
+  argent: >-
+    Plus aucune cotisation : l'Assemblée nationale paie, sur son budget,
+    53 792 € en 2025, contre 169 400 € en 2019.
+  decide: Le texte qui charge l'Assemblée nationale de ces pensions n'a pas été trouvé.
+  fait: >-
+    {retraites} ayants droit touchent encore une pension en {annee}, d'une
+    assemblée dissoute en 1956 ; ils étaient quatre en 2024.
+  simulateur: >-
+    L'assemblée a été dissoute en 1956 : plus personne n'y a acquis de droits
+    depuis.
+  chiffres: {suivi: caisse}
