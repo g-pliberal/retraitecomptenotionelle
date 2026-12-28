@@ -14,7 +14,7 @@ valeurs_de_repli:
   arrco_tranche_2: 3
   arrco_tranche_2_entreprises_nouvelles: 3
   asv_chirurgiens_dentistes: 6
-  asv_conventionnes: 11
+  asv_conventionnes: 5
   asv_directeurs_laboratoire: 2
   asv_sages_femmes: 4
   banque_de_france: 5
@@ -23,7 +23,7 @@ valeurs_de_repli:
   canssm_personnel: 12
   carcdsf_complementaire: 10
   carcom: 13
-  carmf_complementaire: 10
+  carmf_complementaire: 6
   carpimko_complementaire: 14
   cavamac_complementaire: 7
   cavimac: 9
@@ -75,7 +75,7 @@ renvois_sans_texte:
   arrco_tranche_2: 4
   arrco_tranche_2_entreprises_nouvelles: 4
   asv_chirurgiens_dentistes: 2
-  asv_conventionnes: 6
+  asv_conventionnes: 5
   asv_sages_femmes: 2
   banque_de_france: 2
   cafat_nouvelle_caledonie: 1
@@ -84,7 +84,7 @@ renvois_sans_texte:
   canssm_personnel: 2
   carcdsf_complementaire: 8
   carcom: 4
-  carmf_complementaire: 7
+  carmf_complementaire: 5
   carpimko_complementaire: 6
   carpv_complementaire: 2
   cavamac_complementaire: 4
