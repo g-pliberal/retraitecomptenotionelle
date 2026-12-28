@@ -1,0 +1,84 @@
+# La révision du minimum quand une autre pension change
+
+> Usage de Revision
+
+Les textes ne donnent pas d'exemple : les attendus sont posés à la main.
+
+```catala
+#[test]
+déclaration champ d'application Revisions:
+  c1 champ d'application Revision.RévisionDuMinimum
+  c2 champ d'application Revision.RévisionDuMinimum
+  c3 champ d'application Revision.RévisionDuMinimum
+  c4 champ d'application Revision.RévisionDuMinimum
+  c5 champ d'application Revision.RévisionDuMinimum
+  c6 champ d'application Revision.RévisionDuMinimum
+
+champ d'application Revisions:
+  # Le total reste sous le plafond : 500 + 200 + 600 = 1 300
+  définition c1.pension égal à 500,00€
+  définition c1.complément_avant_plafond égal à 200,00€
+  définition c1.taux_majoration_enfants égal à 0%
+  définition c1.autres_pensions égal à 600,00€
+  définition c1.compléments_des_autres_régimes égal à 0,00€
+  définition c1.plafond_à_l_attribution égal à 1400,00€
+  définition c1.coefficient_de_revalorisation égal à 1,0
+  assertion c1.dépassement = 0,00€
+  assertion c1.complément = 200,00€
+
+  # Une pension étrangère de 150 € commence : 1 450 pour 1 400, 50 € de moins
+  définition c2.pension égal à 500,00€
+  définition c2.complément_avant_plafond égal à 200,00€
+  définition c2.taux_majoration_enfants égal à 0%
+  définition c2.autres_pensions égal à 750,00€
+  définition c2.compléments_des_autres_régimes égal à 0,00€
+  définition c2.plafond_à_l_attribution égal à 1400,00€
+  définition c2.coefficient_de_revalorisation égal à 1,0
+  assertion c2.dépassement = 50,00€
+  assertion c2.complément = 150,00€
+
+  # Le plafond de l'attribution suit les revalorisations : 1 400 × 1,02 = 1 428
+  définition c3.pension égal à 500,00€
+  définition c3.complément_avant_plafond égal à 200,00€
+  définition c3.taux_majoration_enfants égal à 0%
+  définition c3.autres_pensions égal à 750,00€
+  définition c3.compléments_des_autres_régimes égal à 0,00€
+  définition c3.plafond_à_l_attribution égal à 1400,00€
+  définition c3.coefficient_de_revalorisation égal à 1,02
+  assertion c3.dépassement = 22,00€
+  assertion c3.complément = 178,00€
+
+  # Trois enfants : 770 + 685 = 1 455, dont 55 / 1,10 = 50 € au minimum
+  définition c4.pension égal à 500,00€
+  définition c4.complément_avant_plafond égal à 200,00€
+  définition c4.taux_majoration_enfants égal à 10%
+  définition c4.autres_pensions égal à 685,00€
+  définition c4.compléments_des_autres_régimes égal à 0,00€
+  définition c4.plafond_à_l_attribution égal à 1400,00€
+  définition c4.coefficient_de_revalorisation égal à 1,0
+  assertion c4.dépassement = 55,00€
+  assertion c4.complément = 150,00€
+
+  # Deux régimes au minimum, 200 et 100 : chacun à proportion du sien, 45 × 0,6667
+  définition c5.pension égal à 500,00€
+  définition c5.complément_avant_plafond égal à 200,00€
+  définition c5.taux_majoration_enfants égal à 0%
+  définition c5.autres_pensions égal à 745,00€
+  définition c5.compléments_des_autres_régimes égal à 100,00€
+  définition c5.plafond_à_l_attribution égal à 1400,00€
+  définition c5.coefficient_de_revalorisation égal à 1,0
+  assertion c5.dépassement = 45,00€
+  assertion c5.complément = 170,00€
+
+  # Le dépassement passe le minimum : il n'en reste rien, la pension demeure
+  définition c6.pension égal à 500,00€
+  définition c6.complément_avant_plafond égal à 200,00€
+  définition c6.taux_majoration_enfants égal à 0%
+  définition c6.autres_pensions égal à 1200,00€
+  définition c6.compléments_des_autres_régimes égal à 0,00€
+  définition c6.plafond_à_l_attribution égal à 1400,00€
+  définition c6.coefficient_de_revalorisation égal à 1,0
+  assertion c6.complément = 0,00€
+
+```
+

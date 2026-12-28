@@ -466,7 +466,7 @@ def test_les_points_d_avant_1973_sans_minoration():
 #: cultuels de 1979 à 1981 pour activité, a le taux plein à 65 ans ; avant 1998,
 #: 7 615,94 × 11 / 165 = 507,73 € (le maximum, 4 635,65 € × 11/165 = 309,04 €,
 #: et 198,69 € de majoration).
-NON_TRANCHE_CULTES = {"taux": "taux 50.000%", "avant 1998": "= 507.73 €"}
+NON_TRANCHE_CULTES = {"taux": "taux 50.000%", "avant 1998": "= 507.72 €"}
 
 
 def test_l_activite_cultuelle_compte_comme_l_emploi():

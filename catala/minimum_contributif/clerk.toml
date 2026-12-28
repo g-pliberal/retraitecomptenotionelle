@@ -1,0 +1,5 @@
+[project]
+name = "minimum-contributif"
+include_dirs = ["src", "tests"]
+build_dir = "_build"
+target_dir = "_targets"

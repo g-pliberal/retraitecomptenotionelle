@@ -1,0 +1,111 @@
+# La part de pension que paie un régime spécial
+
+> Module Regimes_speciaux
+
+> Usage de Minimum_contributif
+
+Qui a relevé d'un régime spécial sans y gagner de pension a droit, de ce régime, « aux
+avantages dont [il aurait] bénéficié sous le régime général » (D. 173-2,
+LEGIARTI000006735519). « Chaque régime effectue le service de la fraction des avantages
+dont il a la charge », sur ses seules périodes (D. 173-3, LEGIARTI000006735520). Cette
+part est portée au minimum comme une pension du régime général : le module
+Minimum_contributif s'y applique, `trimestres.validés_au_régime` étant la durée que ce
+module-ci limite. Les totaux de tous les régimes, validés et cotisés, perdent les mêmes
+trimestres (circulaire Cnav 2007/3, § 4211 et 42132).
+
+
+```catala-metadata
+## Un régime spécial et les trimestres qu'il a validés aux conditions du régime général.
+déclaration structure PartDuRégime:
+  donnée validés contenu entier
+  donnée cotisés contenu entier
+
+déclaration champ d'application DuréesDesParts:
+  entrée validés_au_régime_général contenu entier
+  entrée durée_maximale contenu entier
+  entrée régimes contenu liste de PartDuRégime
+
+  interne place contenu entier
+  interne total_validé contenu entier
+
+  ## Dans l'ordre des régimes donnés.
+  résultat retenues contenu liste de PartDuRégime
+```
+
+## Circulaire Cnav 79/76 du 7 juillet 1976 ; circulaire Cnav 2007/3, § 33
+
+« Le nombre de trimestres à prendre en compte pour le calcul de la fraction de pension
+mise à la charge du régime spécial doit, le cas échéant, être réduit afin que le total
+des trimestres retenus par le régime général et le régime spécial ne dépasse pas la
+durée maximum susceptible d'être prise en compte pour un assuré ayant toujours relevé du
+régime général. » Entre plusieurs régimes spéciaux, le nombre à retenir pour chacun
+l'est « proportionnellement au nombre de trimestres » validés, au « nombre entier le
+plus proche ».
+
+Deux parts égales d'un reste impair s'arrondiraient toutes deux au trimestre supérieur, et
+le total passerait la durée maximum : le dernier régime s'arrête alors à ce qui reste. La
+circulaire ne dit pas ce cas.
+
+```catala
+champ d'application DuréesDesParts:
+  définition place égal à
+    Entier.max de 0, (durée_maximale - validés_au_régime_général)
+
+  définition total_validé égal à
+    Entier.somme de (transforme chaque r parmi régimes en r.validés)
+
+  étiquette toutes_retenues
+  définition retenues égal à
+    transforme chaque r parmi régimes en
+      PartDuRégime {
+        -- validés: r.validés
+        -- cotisés: Entier.min de r.validés, r.cotisés
+      }
+```
+
+```catala-metadata
+## Les trimestres retenus pour les `rang` premiers régimes. En Catala 1.3.2, `séquence de
+## 1, n` s'arrête à n - 1, contre ce que dit sa documentation.
+déclaration retenus_jusqu_au contenu entier
+  dépend de
+    rang contenu entier,
+    régimes contenu liste de PartDuRégime,
+    place contenu entier,
+    total contenu entier
+  égal à
+    combine tout i parmi (Liste.séquence de 1, (rang + 1))
+      dans retenus initialement 0
+      avec
+        selon (Liste.nième_élément de régimes, i) sous forme
+        -- Présent contenu r :
+          Entier.min de
+            place,
+            (retenus + (entier de (arrondi de (place * r.validés / total))))
+        -- Absent : retenus
+```
+
+## Circulaire Cnav 2007/3, § 412
+
+« Les trimestres cotisés sont ceux visés au point 31 […] dans la limite de la durée
+d'assurance maximum susceptible d'être prise en compte au régime spécial après
+application, le cas échéant, de la règle de limitation du point 33. »
+
+```catala
+champ d'application DuréesDesParts:
+  exception toutes_retenues
+  définition retenues
+    sous condition total_validé > place
+    conséquence égal à
+      transforme chaque i parmi (Liste.séquence de 1, (nombre de régimes + 1)) en
+        soit durée égal à
+          (retenus_jusqu_au de i, régimes, place, total_validé)
+          - (retenus_jusqu_au de (i - 1), régimes, place, total_validé)
+        dans
+        PartDuRégime {
+          -- validés: durée
+          -- cotisés:
+            selon (Liste.nième_élément de régimes, i) sous forme
+            -- Présent contenu r : Entier.min de durée, r.cotisés
+            -- Absent : 0
+        }
+```

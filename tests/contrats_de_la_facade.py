@@ -24,7 +24,7 @@ from retraite_notionnelle.donnees.minimum_vieillesse import DeuxEtages
 from retraite_notionnelle.types_du_pont.carriere import Carriere, LigneRelevee
 from retraite_notionnelle.types_du_pont.droit import (
     ConversionPoint, DemandeExaminee, Depart, DepartParentTroisEnfants, DerogationActive,
-    DureesDesCultes, EligibleMinimum, Foyer, MajorationEnfants, MajorationProportionnelle,
+    DureesDesCultes, Foyer, MajorationEnfants, MajorationProportionnelle,
     PensionMajoree, PlancherDeLaSubstitution, PrestationRafp, Progressive, Radiation,
     RevenuDesPoints, TrimestresAccordes)
 from retraite_notionnelle.types_du_pont.moteur import CompteNotionnel, CotisationAnnuelle
@@ -116,8 +116,6 @@ class _Regles_cultes:
     """``droit.cultes``."""
     @staticmethod
     def durees(releve_durees, membres, enfants) -> DureesDesCultes: ...
-    @staticmethod
-    def part_de_l_ecart(naissance) -> float: ...
 
 
 class _Regles_completer:
@@ -129,25 +127,9 @@ class _Regles_completer:
     @staticmethod
     def avpf_retenue(moteur, carriere, plafond) -> int: ...
     @staticmethod
-    def borne_avec_les_droits_d_avant_1973(
-            plancher,
-            eligible,
-            avant_1973,
-            duree_avant_1973,
-            cotisee_avant_1973,
-            montant_base,
-            montant_majore,
-            majoration,
-            regle,
-    ) -> float: ...
-    @staticmethod
     def coefficient_du_versement(regle, age) -> tuple[float, int]: ...
     @staticmethod
-    def complement_minimum(nue, plancher, coefficient_surcote, date_effet) -> float: ...
-    @staticmethod
     def fins_de_charge(carriere, regle, date_effet) -> list[str]: ...
-    @staticmethod
-    def majoration_ouverte(regle, cotises) -> bool: ...
     @staticmethod
     def majoration_retraite_proportionnelle(
             moteur,
@@ -178,17 +160,7 @@ class _Regles_completer:
             surcote_comprise=False,
     ) -> PensionMajoree | None: ...
     @staticmethod
-    def plancher_du_regime(
-            eligible,
-            montant_base,
-            montant_majore,
-            majoration,
-            tous_regimes,
-    ) -> float: ...
-    @staticmethod
     def points_rco_de_chef(droits, carriere) -> float: ...
-    @staticmethod
-    def selon_la_regle(eligible, regle) -> EligibleMinimum: ...
 
 
 class _Regles_cumul:

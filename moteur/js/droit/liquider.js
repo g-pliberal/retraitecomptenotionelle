@@ -45,6 +45,7 @@ import { familleDuRegime } from "./etranger.js";
 import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
+import { dureesDesParts } from "./minimum.js";
 import {
   REGIMES_DES_NAVIGANTS, anneesSansVol, limiteDesAnnuites, salaireMoyenDeLaTranche,
   salairePlafonne,
@@ -1834,6 +1835,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         avantSurcoteHorsMinimum: fractionCultes?.avantSurcote ?? 0.0,
         horsMinimum: (fractionCultes === null ? 0.0 : fractionCultes.montant)
           + majorationHandicap,
+        // La majoration du handicap, que le minimum absorbe avant le 1er avril 2009.
+        handicap: majorationHandicap,
         // Ce que le minimum d'un polypensionné lit depuis 2004, et l'AVPF que
         // le régime général valide, dans la place que ses propres cotisés laissent.
         dureeTousRegimes: dureeRegime + autresDeBase.reduce(
@@ -1846,7 +1849,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           : trimestresAvpf(carriere, (annee) => durees.cumulPlafonne(
             "cotises", membresDeLaDuree, (autre) => autre === annee)),
         // Les droits d'avant 1973 des artisans et des commerçants, qui bornent
-        // leur minimum (D. 634-6) : voir `EligibleMinimum` du Python.
+        // leur minimum (D. 634-6) : voir `complementAvecAvant1973`.
         borneeAvec,
         borneeAuMinimumEntier,
       };
@@ -3776,23 +3779,14 @@ export function pensionDeCoordination(moteur, carriere, durees, membres, maximum
   const cotises = durees.trimestresCoordonnes("cotises", membres);
   const siens = durees.cumulPlafonne("assurance", membres) - total(coordonnes.values());
   const sien = salaireDe(mode === "commun" ? carriere.lignes : lignesDe(""));
-  // Aucun trimestre à partager quand chaque année du régime spécial est aussi une du régime général.
-  const reduction = Math.min(
-    1, Math.max(0, maximum - siens) / Math.max(1, total(coordonnes.values())));
-  const speciales = [];
-  let exacts = 0.0;
-  let retenus = 0;
-  for (const [regime, bruts] of coordonnes) {
-    exacts += bruts * reduction;
-    const trimestres = Math.round(exacts) - retenus;
-    retenus += trimestres;
-    speciales.push({
-      regime, trimestres, bruts, cotises: Math.min(cotises.get(regime) ?? 0, trimestres),
-      cotisesBruts: cotises.get(regime) ?? 0,
-      salaire: mode === "le_plus_avantageux" || sien <= 0
-        ? Math.max(sien, salaireDe(lignesDe(regime))) : sien,
-    });
-  }
+  const retenues = dureesDesParts(siens, maximum, [...coordonnes].map(
+    ([regime, bruts]) => [bruts, cotises.get(regime) ?? 0]));
+  const speciales = [...coordonnes].map(([regime, bruts], rang) => ({
+    regime, trimestres: retenues[rang][0], bruts, cotises: retenues[rang][1],
+    cotisesBruts: cotises.get(regime) ?? 0,
+    salaire: mode === "le_plus_avantageux" || sien <= 0
+      ? Math.max(sien, salaireDe(lignesDe(regime))) : sien,
+  }));
   // Sans salaire au régime général, les trimestres de ses enfants vont à la part du régime
   // spécial (point 32 de la circulaire) : au même salaire.
   const moyen = (parts) => total(parts.map((part) => part.trimestres * part.salaire))

@@ -851,7 +851,7 @@ def test_les_trimestres_du_tabac_reduisent_le_minimum_contributif(simulateur):
     7 603,41 €, soit 543,10 €."""
     montants = _montants(_servie(simulateur, 1948, 60.0, (SALARIE, 1966, 1995, 9_000.0),
                                  (TABAC, 1996, 2007, 2_000.0)))
-    assert montants["rsi"] == pytest.approx(7_603.41 * 12 / 168, abs=0.01)
+    assert montants["rsi"] == pytest.approx(7_603.41 * 12 / 168, abs=0.02)
 
 
 @pytest.mark.rapide

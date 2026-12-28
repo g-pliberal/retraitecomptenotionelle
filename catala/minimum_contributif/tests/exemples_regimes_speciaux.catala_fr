@@ -1,0 +1,293 @@
+# Les exemples publiés de la part d'un régime spécial
+
+> Usage de Baremes
+> Usage de Minimum_contributif en tant que M
+> Usage de Regimes_speciaux
+
+## Les durées retenues | circulaires Cnav 2007/3, § 41 et 42, et 79/76
+
+```catala
+#[test]
+déclaration champ d'application DuréesRetenues:
+  e1 champ d'application Regimes_speciaux.DuréesDesParts
+  e2 champ d'application Regimes_speciaux.DuréesDesParts
+  e3 champ d'application Regimes_speciaux.DuréesDesParts
+  e4 champ d'application Regimes_speciaux.DuréesDesParts
+  e5 champ d'application Regimes_speciaux.DuréesDesParts
+  e6 champ d'application Regimes_speciaux.DuréesDesParts
+  e8 champ d'application Regimes_speciaux.DuréesDesParts
+  e9 champ d'application Regimes_speciaux.DuréesDesParts
+  m champ d'application Regimes_speciaux.DuréesDesParts
+  n champ d'application Regimes_speciaux.DuréesDesParts
+
+champ d'application DuréesRetenues:
+  # Exemple 1
+  définition e1.validés_au_régime_général égal à 100
+  définition e1.durée_maximale égal à 156
+  définition e1.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 20 -- cotisés: 20 } ]
+  assertion e1.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 20 -- cotisés: 20 } ]
+
+  # Exemple 2
+  définition e2.validés_au_régime_général égal à 144
+  définition e2.durée_maximale égal à 156
+  définition e2.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 36 -- cotisés: 36 } ]
+  assertion e2.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 12 -- cotisés: 12 } ]
+
+  # Exemple 3
+  définition e3.validés_au_régime_général égal à 163
+  définition e3.durée_maximale égal à 156
+  définition e3.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 20 -- cotisés: 20 } ]
+  assertion e3.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 0 -- cotisés: 0 } ]
+
+  # Exemple 4 : la SNCF et la RATP
+  définition e4.validés_au_régime_général égal à 20
+  définition e4.durée_maximale égal à 154
+  définition e4.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 19 -- cotisés: 19 }; Regimes_speciaux.PartDuRégime { -- validés: 132 -- cotisés: 132 } ]
+  assertion e4.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 17 -- cotisés: 17 }; Regimes_speciaux.PartDuRégime { -- validés: 117 -- cotisés: 117 } ]
+
+  # Exemple 5
+  définition e5.validés_au_régime_général égal à 40
+  définition e5.durée_maximale égal à 156
+  définition e5.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 120 -- cotisés: 118 } ]
+  assertion e5.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 116 -- cotisés: 116 } ]
+
+  # Exemple 6
+  définition e6.validés_au_régime_général égal à 120
+  définition e6.durée_maximale égal à 156
+  définition e6.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 42 -- cotisés: 42 } ]
+  assertion e6.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 36 -- cotisés: 36 } ]
+
+  # Exemple 8
+  définition e8.validés_au_régime_général égal à 60
+  définition e8.durée_maximale égal à 156
+  définition e8.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 120 -- cotisés: 118 } ]
+  assertion e8.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 96 -- cotisés: 96 } ]
+
+  # Exemple 9
+  définition e9.validés_au_régime_général égal à 90
+  définition e9.durée_maximale égal à 156
+  définition e9.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 56 -- cotisés: 54 } ]
+  assertion e9.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 56 -- cotisés: 54 } ]
+
+  # Circulaire 79/76 : les mines et les marins
+  définition m.validés_au_régime_général égal à 100
+  définition m.durée_maximale égal à 150
+  définition m.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 40 -- cotisés: 40 }; Regimes_speciaux.PartDuRégime { -- validés: 25 -- cotisés: 25 } ]
+  assertion m.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 31 -- cotisés: 31 }; Regimes_speciaux.PartDuRégime { -- validés: 19 -- cotisés: 19 } ]
+
+  # Circulaire 79/76 : un seul régime spécial
+  définition n.validés_au_régime_général égal à 40
+  définition n.durée_maximale égal à 150
+  définition n.régimes égal à [ Regimes_speciaux.PartDuRégime { -- validés: 120 -- cotisés: 120 } ]
+  assertion n.retenues = [ Regimes_speciaux.PartDuRégime { -- validés: 110 -- cotisés: 110 } ]
+```
+
+## Le minimum de la part | circulaire Cnav 2007/3, § 41 et 42
+
+Né en 1946, inapte, pension du 1er janvier 2006 : 161 trimestres requis dans les
+exemples, pension calculée sur 156, minimum de 6 760,82 €, majoré de 7 172,54 €.
+
+```catala
+#[test]
+déclaration champ d'application MinimumDeLaPart:
+  p1 champ d'application M.MinimumContributif
+  p2 champ d'application M.MinimumContributif
+  p5 champ d'application M.MinimumContributif
+  p5b champ d'application M.MinimumContributif
+  p6 champ d'application M.MinimumContributif
+  p8 champ d'application M.MinimumContributif
+  p9 champ d'application M.MinimumContributif
+
+champ d'application MinimumDeLaPart:
+  # Exemple 1
+  définition p1.date_effet égal à |2006-01-01|
+  définition p1.taux_plein égal à vrai
+  définition p1.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 20 -- validés_tous_régimes: 120
+    -- cotisés_au_régime: 20 -- cotisés_tous_régimes: 120 -- parents_et_aidants: 0
+  }
+  définition p1.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 120 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p1.durée_requise égal à 161
+  définition p1.durée_maximale égal à 156
+  définition p1.pension égal à 0€
+  définition p1.surcote égal à 0€
+  définition p1.majoration_handicap égal à 0€
+  définition p1.trois_enfants égal à faux
+  définition p1.toutes_pensions_demandées égal à vrai
+  définition p1.autres_pensions égal à 0€
+  définition p1.compléments_des_autres_régimes égal à 0€
+  assertion p1.minimum_dû
+    = (M.fraction de 6 760,82€, (20 / 156)) + (M.fraction de 411,72€, (20 / 156))
+  # Exemple 2
+  définition p2.date_effet égal à |2006-01-01|
+  définition p2.taux_plein égal à vrai
+  définition p2.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 12 -- validés_tous_régimes: 156
+    -- cotisés_au_régime: 12 -- cotisés_tous_régimes: 156 -- parents_et_aidants: 0
+  }
+  définition p2.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 156 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p2.durée_requise égal à 161
+  définition p2.durée_maximale égal à 156
+  définition p2.pension égal à 0€
+  définition p2.surcote égal à 0€
+  définition p2.majoration_handicap égal à 0€
+  définition p2.trois_enfants égal à faux
+  définition p2.toutes_pensions_demandées égal à vrai
+  définition p2.autres_pensions égal à 0€
+  définition p2.compléments_des_autres_régimes égal à 0€
+  assertion p2.minimum_dû
+    = (M.fraction de 6 760,82€, (12 / 156)) + (M.fraction de 411,72€, (12 / 156))
+  # Exemple 5
+  définition p5.date_effet égal à |2006-01-01|
+  définition p5.taux_plein égal à vrai
+  définition p5.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 116 -- validés_tous_régimes: 156
+    -- cotisés_au_régime: 116 -- cotisés_tous_régimes: 156 -- parents_et_aidants: 0
+  }
+  définition p5.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 156 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p5.durée_requise égal à 161
+  définition p5.durée_maximale égal à 156
+  définition p5.pension égal à 0€
+  définition p5.surcote égal à 0€
+  définition p5.majoration_handicap égal à 0€
+  définition p5.trois_enfants égal à faux
+  définition p5.toutes_pensions_demandées égal à vrai
+  définition p5.autres_pensions égal à 0€
+  définition p5.compléments_des_autres_régimes égal à 0€
+  assertion p5.minimum_dû
+    = (M.fraction de 6 760,82€, (116 / 156)) + (M.fraction de 411,72€, (116 / 156))
+  # Exemple 5 du § 42121, avec 45 trimestres à l'ORGANIC
+  définition p5b.date_effet égal à |2006-01-01|
+  définition p5b.taux_plein égal à vrai
+  définition p5b.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 56 -- validés_tous_régimes: 125
+    -- cotisés_au_régime: 56 -- cotisés_tous_régimes: 125 -- parents_et_aidants: 0
+  }
+  définition p5b.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 125 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p5b.durée_requise égal à 161
+  définition p5b.durée_maximale égal à 156
+  définition p5b.pension égal à 0€
+  définition p5b.surcote égal à 0€
+  définition p5b.majoration_handicap égal à 0€
+  définition p5b.trois_enfants égal à faux
+  définition p5b.toutes_pensions_demandées égal à vrai
+  définition p5b.autres_pensions égal à 0€
+  définition p5b.compléments_des_autres_régimes égal à 0€
+  assertion p5b.minimum_dû
+    = (M.fraction de 6 760,82€, (56 / 156)) + (M.fraction de 411,72€, (56 / 156))
+  # Exemple 6, avec 15 trimestres artisans
+  définition p6.date_effet égal à |2006-01-01|
+  définition p6.taux_plein égal à vrai
+  définition p6.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 36 -- validés_tous_régimes: 171
+    -- cotisés_au_régime: 36 -- cotisés_tous_régimes: 171 -- parents_et_aidants: 0
+  }
+  définition p6.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 171 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p6.durée_requise égal à 161
+  définition p6.durée_maximale égal à 156
+  définition p6.pension égal à 0€
+  définition p6.surcote égal à 0€
+  définition p6.majoration_handicap égal à 0€
+  définition p6.trois_enfants égal à faux
+  définition p6.toutes_pensions_demandées égal à vrai
+  définition p6.autres_pensions égal à 0€
+  définition p6.compléments_des_autres_régimes égal à 0€
+  assertion p6.minimum_dû
+    = (M.fraction de 6 760,82€, (36 / 171)) + (M.fraction de 411,72€, (36 / 171))
+  # Exemple 8
+  définition p8.date_effet égal à |2006-01-01|
+  définition p8.taux_plein égal à vrai
+  définition p8.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 96 -- validés_tous_régimes: 166
+    -- cotisés_au_régime: 96 -- cotisés_tous_régimes: 164 -- parents_et_aidants: 0
+  }
+  définition p8.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 164 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p8.durée_requise égal à 161
+  définition p8.durée_maximale égal à 156
+  définition p8.pension égal à 0€
+  définition p8.surcote égal à 0€
+  définition p8.majoration_handicap égal à 0€
+  définition p8.trois_enfants égal à faux
+  définition p8.toutes_pensions_demandées égal à vrai
+  définition p8.autres_pensions égal à 0€
+  définition p8.compléments_des_autres_régimes égal à 0€
+  assertion p8.minimum_dû
+    = (M.fraction de 6 760,82€, (96 / 166)) + (M.fraction de 411,72€, (96 / 166))
+  # Exemple 9
+  définition p9.date_effet égal à |2006-01-01|
+  définition p9.taux_plein égal à vrai
+  définition p9.trimestres égal à M.Trimestres {
+    -- validés_au_régime: 56 -- validés_tous_régimes: 164
+    -- cotisés_au_régime: 54 -- cotisés_tous_régimes: 139 -- parents_et_aidants: 0
+  }
+  définition p9.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: 139 -- parents_et_aidants: 0 -- équivalents_fonction_publique: 0
+  }
+  définition p9.durée_requise égal à 161
+  définition p9.durée_maximale égal à 156
+  définition p9.pension égal à 0€
+  définition p9.surcote égal à 0€
+  définition p9.majoration_handicap égal à 0€
+  définition p9.trois_enfants égal à faux
+  définition p9.toutes_pensions_demandées égal à vrai
+  définition p9.autres_pensions égal à 0€
+  définition p9.compléments_des_autres_régimes égal à 0€
+  assertion p9.minimum_dû
+    = (M.fraction de 6 760,82€, (56 / 164)) + (M.fraction de 411,72€, ((139 / 156) * (56 / 164)))
+```
+
+## Deux parts égales d'un reste impair, posé à la main
+
+Cent un trimestres au régime général et deux régimes spéciaux de quarante chacun, pour une
+durée maximale de cent cinquante : quarante-neuf à répartir, et non cinquante.
+
+```catala
+#[test]
+déclaration champ d'application ResteImpair:
+  d champ d'application Regimes_speciaux.DuréesDesParts
+
+champ d'application ResteImpair:
+  définition d.validés_au_régime_général égal à 101
+  définition d.durée_maximale égal à 150
+  définition d.régimes égal à [
+    Regimes_speciaux.PartDuRégime { -- validés: 40 -- cotisés: 40 };
+    Regimes_speciaux.PartDuRégime { -- validés: 40 -- cotisés: 20 }
+  ]
+  assertion d.retenues = [
+    Regimes_speciaux.PartDuRégime { -- validés: 25 -- cotisés: 25 };
+    Regimes_speciaux.PartDuRégime { -- validés: 24 -- cotisés: 20 }
+  ]
+```
+
+## Des trimestres cotisés sans trimestre validé, posé à la main
+
+Un trimestre du régime spécial déjà validé au régime général n'y compte pas deux fois :
+le régime spécial n'en a pas de cotisé non plus.
+
+```catala
+#[test]
+déclaration champ d'application CotisésSansValidés:
+  d champ d'application Regimes_speciaux.DuréesDesParts
+
+champ d'application CotisésSansValidés:
+  définition d.validés_au_régime_général égal à 100
+  définition d.durée_maximale égal à 150
+  définition d.régimes égal à [
+    Regimes_speciaux.PartDuRégime { -- validés: 0 -- cotisés: 24 }
+  ]
+  assertion d.retenues = [
+    Regimes_speciaux.PartDuRégime { -- validés: 0 -- cotisés: 0 }
+  ]
+```

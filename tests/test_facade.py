@@ -31,7 +31,6 @@ from retraite_notionnelle.config import (RACINE_PROJET, ContributionEtat, Neutra
 from retraite_notionnelle.donnees.chargement import DonneeInsuffisante, Fiabilite
 from retraite_notionnelle.types_du_pont.droit import PensionRegime
 from retraite_notionnelle.types_du_pont.droit import EligibleAgricole
-from retraite_notionnelle.types_du_pont.droit import EligibleMinimum
 from retraite_notionnelle.types_du_pont.journal import Journal
 from retraite_notionnelle.remuneration import AnneeComparee, FicheDePaie, RemunerationActif
 from retraite_notionnelle.types_du_pont.resultats import ResultatActuel
@@ -790,8 +789,8 @@ def test_une_regle_que_la_facade_ne_sert_pas_est_refusee(simulateur):
         completer.complement_differentiel
     with pytest.raises(AttributeError, match="liquider._au_trimestre_superieur"):
         liquider._au_trimestre_superieur
-    with pytest.raises(AttributeError, match="liquider.EligibleMinimum"):
-        liquider.EligibleMinimum
+    with pytest.raises(AttributeError, match="liquider.PeriodeRegime"):
+        liquider.PeriodeRegime
     with pytest.raises(AttributeError, match="ouvrir.regle_lunaire"):
         ouvrir.regle_lunaire
     with pytest.raises(ValueError, match="ouvrir.ouvrir"):
@@ -825,37 +824,13 @@ def test_une_regle_ne_recoit_que_ce_que_la_facade_sait_transmettre(simulateur):
         liquider.annees_au_prorata(21, periode, 174)
 
 
-#: Un régime porteur du minimum : 140 trimestres, dont 40 cotisés, sur 152.
-ELIGIBLE = EligibleMinimum(
-    indice=0, prorata_assurance=140 / 152, prorata_cotise=40 / 152, taux_plein=True,
-    duree_regime=140, cotisee_regime=40, proratisation=152, requis=160,
-    duree_tous_regimes=140, cotisee_tous_regimes=40, avpf_du_regime=30,
-    bornee_avec=("cancava_avant_1973",))
-
-
-def test_une_regle_recoit_un_eligible_au_minimum_et_la_regle_de_sa_fiche(simulateur):
-    """Un éligible au minimum passe au portage sous les noms qu'il y porte, et
-    en revient sous son type ; la règle de la fiche, un dictionnaire de valeurs
-    simples, passe telle quelle. De janvier 2004 à juin 2005, la durée cotisée
-    vaut la durée d'assurance (lettre ministérielle du 25 mars 2004)."""
-    sans_distinction = completer.selon_la_regle(ELIGIBLE, {"majoration": "sans_distinction"})
-    assert type(sans_distinction) is EligibleMinimum
-    assert sans_distinction == dataclasses.replace(
-        ELIGIBLE, cotisee_regime=140, prorata_cotise=140 / 152, cotisee_tous_regimes=140)
-    assert completer.plancher_du_regime(sans_distinction, 6511.06, 6706.39, True, True) == (
-        pytest.approx(6706.39 * 140 / 152))
-    seuil = {"majoration": "periodes_cotisees", "seuil_trimestres_cotises": 120}
-    assert completer.majoration_ouverte(seuil, 120) is True
-    assert completer.majoration_ouverte(seuil, 118) is False
-
-
 def test_une_regle_ne_recoit_qu_un_dictionnaire_de_valeurs_simples(simulateur):
     """Un dictionnaire dont une valeur n'est pas simple, ou dont une clé n'est
     pas un texte, n'arriverait pas au portage sous son type : refusé."""
     with pytest.raises(NonTransmissible, match="regle"):
-        completer.majoration_ouverte({"majoration": object()}, 120)
+        completer.coefficient_du_versement({"coefficients": object()}, 62.0)
     with pytest.raises(NonTransmissible, match="regle"):
-        completer.majoration_ouverte({2004: "sans_distinction"}, 120)
+        completer.coefficient_du_versement({2004: "sans_distinction"}, 62.0)
 
 
 def test_le_releve_revient_avec_ses_durees_et_ses_points(simulateur):
@@ -1349,16 +1324,13 @@ def _ministre_de_1940(simulateur):
 
 
 def test_les_regles_des_cultes_se_demandent_au_portage(simulateur):
-    """Le V du décret n° 2006-1325 : rien avant 1939, 20 % de l'écart né en
-    1939, autant de plus chaque année, l'écart entier depuis 1943. Le ministre
+    """Le ministre
     né en 1940 : 76 trimestres d'avant 1979, validés gratuitement (D. 721-11
     du code de 1985), 76 de 1979 à 1997, tous cotisés ; ses durées passent au
     portage, qui les refait du relevé de leur carrière, et la fraction d'avant
     1998 en proratise 152."""
     from retraite_notionnelle.types_du_pont.droit import DureesDesCultes
 
-    assert [facade.cultes.part_de_l_ecart(n) for n in range(1937, 1945)] == [
-        0.0, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.0]
     durees = facade.releve.construire(simulateur.scenario_actuel,
                                       _ministre_de_1940(simulateur)).durees
     duree = facade.cultes.durees(durees, ("cavimac",), enfants=True)

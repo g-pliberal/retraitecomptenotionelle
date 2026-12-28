@@ -206,7 +206,7 @@ def test_sous_le_plafond_le_minimum_est_entier(simulateur):
     """Trente ans dans le privé, douze à la territoriale : le minimum garanti n'y fait que
     4 063 €, et le minimum contributif s'ajoute en entier."""
     servi = _liquide(simulateur, 1957, 62.0, (PRIVE, 20.0, 0.3), (TERRITORIALE, 50.0, 0.3))
-    assert servi.pensions["regime_general"] == pytest.approx(5962.21, abs=0.01)
+    assert servi.pensions["regime_general"] == pytest.approx(5962.21, abs=0.02)
     assert servi.total < PLAFOND_2019
 
 

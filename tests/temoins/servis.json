@@ -4661,11 +4661,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 52.864360742788406,
+      "montant": 52.86,
       "par_regime": [
        [
         "regime_general",
-        52.864360742788406
+        52.86
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -4674,7 +4674,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12329.816282313288,
+    "pension_annuelle": 12329.811921570501,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4685,7 +4685,7 @@
      },
      {
       "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
-      "montant": 115.45586066666667,
+      "montant": 115.45149992387826,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
@@ -4849,11 +4849,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 52.864360742788406,
+      "montant": 52.86,
       "par_regime": [
        [
         "regime_general",
-        52.864360742788406
+        52.86
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -4862,12 +4862,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12884.268117875077,
+    "pension_annuelle": 12884.26375713229,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
-      "montant": 115.45586066666667,
+      "montant": 115.45149992387826,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
@@ -4980,11 +4980,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 52.864360742788406,
+      "montant": 52.86,
       "par_regime": [
        [
         "regime_general",
-        52.864360742788406
+        52.86
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -5009,7 +5009,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13508.123355939,
+    "pension_annuelle": 13508.118995196211,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5020,7 +5020,7 @@
      },
      {
       "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
-      "montant": 115.45586066666667,
+      "montant": 115.45149992387826,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
@@ -9941,7 +9941,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « cavimac »",
-      "montant": 1421.5629483368048,
+      "montant": 1421.5571819993747,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -9967,7 +9967,7 @@
       "a_charge": [],
       "code": "minimum_vieillesse",
       "detail": "allocation différentielle, barème d'une personne seule",
-      "montant": 3477.1558168860165,
+      "montant": 3477.1615832234465,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      }
@@ -9985,8 +9985,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 16,814.56 € × taux 50.000% × 97/165 = 4,942.46 € ; avant 1998, maximum 4,635.65 € × 11/165 + 198.69 € pour 11 trimestres cotisés de 1979 à 1997 (minimum contributif) = 507.73 €",
-      "montant": 5450.191277247475,
+      "detail": "SR 16,814.56 € × taux 50.000% × 97/165 = 4,942.46 € ; avant 1998, maximum 4,635.65 € × 11/165 + 198.68 € pour 11 trimestres cotisés de 1979 à 1997 (minimum contributif) = 507.72 €",
+      "montant": 5450.185510910045,
       "regime": "cavimac",
       "type_calcul": "annuites"
      }
@@ -17405,11 +17405,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 1421.2750864197533,
+      "montant": 1421.27,
       "par_regime": [
        [
         "regime_general",
-        1421.2750864197533
+        1421.27
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -17418,7 +17418,7 @@
       "a_charge": [],
       "code": "minimum_vieillesse",
       "detail": "allocation différentielle, plafond du couple, au plus le montant d'une personne seule",
-      "montant": 6544.0162898104245,
+      "montant": 6544.021376230179,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      }
@@ -17442,8 +17442,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 9,339.76 € × taux 50.000% × 80/162 = 2,306.11 €, porté au minimum contributif par + 1,421.28 €",
-      "montant": 3727.3876543209876,
+      "detail": "SR 9,339.76 € × taux 50.000% × 80/162 = 2,306.11 €, porté au minimum contributif par + 1,421.27 €",
+      "montant": 3727.3825679012343,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -19132,11 +19132,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 1421.2750864197533,
+      "montant": 1421.27,
       "par_regime": [
        [
         "regime_general",
-        1421.2750864197533
+        1421.27
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -19145,7 +19145,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4645.983710189575,
+    "pension_annuelle": 4645.978623769821,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -19161,8 +19161,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 9,339.76 € × taux 50.000% × 80/162 = 2,306.11 €, porté au minimum contributif par + 1,421.28 €",
-      "montant": 3727.3876543209876,
+      "detail": "SR 9,339.76 € × taux 50.000% × 80/162 = 2,306.11 €, porté au minimum contributif par + 1,421.27 €",
+      "montant": 3727.3825679012343,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -24967,11 +24967,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise, majoration des périodes cotisées comprise",
-      "montant": 2292.2594199999985,
+      "montant": 2292.26,
       "par_regime": [
        [
         "regime_general",
-        2292.2594199999985
+        2292.26
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -24980,7 +24980,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10631.90025230168,
+    "pension_annuelle": 10631.900832301682,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24997,7 +24997,7 @@
      },
      {
       "detail": "SR 12,059.74 € × taux 50.000% × 166/166 = 6,029.87 €, porté au minimum contributif par + 2,292.26 €",
-      "montant": 8322.13,
+      "montant": 8322.130580000001,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -25266,11 +25266,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 52.864360742788406,
+      "montant": 52.86,
       "par_regime": [
        [
         "regime_general",
-        52.864360742788406
+        52.86
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -25279,7 +25279,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13990.086593305114,
+    "pension_annuelle": 13990.082232562327,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25290,7 +25290,7 @@
      },
      {
       "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
-      "montant": 115.45586066666667,
+      "montant": 115.45149992387826,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },
@@ -27244,11 +27244,11 @@
       "a_charge": [],
       "code": "minimum_contributif",
       "detail": "porté au plancher, au prorata de la durée acquise",
-      "montant": 52.864360742788406,
+      "montant": 52.86,
       "par_regime": [
        [
         "regime_general",
-        52.864360742788406
+        52.86
        ]
       ],
       "par_regime_sans_anticipation": []
@@ -27257,7 +27257,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13990.086593305114,
+    "pension_annuelle": 13990.082232562327,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -27268,7 +27268,7 @@
      },
      {
       "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
-      "montant": 115.45586066666667,
+      "montant": 115.45149992387826,
       "regime": "regime_general",
       "type_calcul": "annuites"
      },

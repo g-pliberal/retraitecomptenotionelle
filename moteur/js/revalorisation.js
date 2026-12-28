@@ -31,6 +31,7 @@ import * as liquider from "./droit/liquider.js";
 import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { conditionDeResidence, foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
+import { minimumRevise } from "./droit/minimum.js";
 import { complementGarantie } from "./garantie.js";
 import { PENSION_MILITAIRE } from "./pension-militaire.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "./serie.js";
@@ -1029,8 +1030,8 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
 /**
  * Ce que le minimum contributif perd, et la majoration pour enfants qu'il porte avec
  * lui, quand les pensions que son écrêtement compte ont gagné `nouvelles` depuis lui
- * (R. 173-8) : elles s'ajoutent à celles que la marge séparait du plafond, menée comme
- * le minimum ; ce qu'elles en passent retire au minimum, jamais plus que lui, chaque
+ * (R. 173-8, `minimumRevise`) : elles s'ajoutent à celles qui laissaient au minimum sa
+ * place sous le plafond, menée comme lui ; ce qu'elles en passent retire au minimum, jamais plus que lui, chaque
  * régime à proportion du sien. `coefficients`, d'un régime à ce qui mène sa pension ;
  * les nouvelles et les retraits sont aux euros où ils la mènent.
  */
@@ -1047,11 +1048,11 @@ function retraitsDuMinimum(ecrete, coefficients, nouvelles) {
     return new Map();
   }
   // Le coefficient du minimum, celui de ses régimes à proportion de leur part :
-  // le plafond et la marge le suivent.
+  // le plafond et ce qu'il en reste le suivent.
   const mene = servi / somme;
   const poids = ecrete.poids ?? 1.0;
-  const revise = Math.max(0.0, Math.min(ecrete.avant_ecretement * mene,
-    (ecrete.marge * mene - nouvelles) / poids));
+  const revise = minimumRevise({ complement: ecrete.avant_ecretement * mene,
+    tauxEnfants: poids - 1.0, nouvelles, libre: ecrete.marge, coefficient: mene });
   const baisse = Math.max(0.0, servi - revise);
   return new Map(baisse <= 0 ? [] : parts.map(([code, part, coefficient]) => [
     code, part * coefficient / servi * baisse * poids]));

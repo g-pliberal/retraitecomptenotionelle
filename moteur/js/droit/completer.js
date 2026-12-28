@@ -3,7 +3,7 @@
  *
  * Ce que le droit ajoute aux pensions de régime en les regardant
  * toutes ensemble, dans l'ordre où il l'applique — le minimum contributif et
- * son écrêtement (`complementMinimum`), le minimum garanti de la fonction
+ * son écrêtement (`droit/minimum.js`, compilé du Catala), le minimum garanti de la fonction
  * publique, la surcote parentale, la majoration pour enfants, plafonnée en
  * euros à la complémentaire (`plafondMajoration`) et au traitement dans les
  * régimes du code des pensions et des régimes spéciaux
@@ -29,6 +29,7 @@ import { dernieresAnnees, titreDeLaCciParis, trimestresAvpf } from "./compter.js
 import * as etranger from "./etranger.js";
 import { plancherDeLaSubstitution, substitution } from "./invalidite.js";
 import * as liquider from "./liquider.js";
+import * as minimum from "./minimum.js";
 import * as ouvrir from "./ouvrir.js";
 
 /** La version du schéma de l'étape. */
@@ -1240,25 +1241,11 @@ export function complementDifferentiel(moteur, carriere, eligible, base, rco, po
 }
 
 /**
- * Première date d'effet, [année, mois], où la surcote s'AJOUTE au minimum
- * contributif au lieu d'entrer dans la pension qu'on lui compare : décret
- * n° 2008-1509, dernier alinéa de D. 351-2-1.
+ * Première date d'effet, [année, mois], où la surcote s'AJOUTE au minimum contributif au lieu
+ * d'entrer dans la pension qu'il porte : le plafond de L. 173-2 l'écarte de celle-là seule.
+ * Décret n° 2008-1509, dernier alinéa de D. 351-2-1.
  */
 const SURCOTE_AJOUTEE_AU_MINIMUM_DEPUIS = [2009, 4];
-
-/**
- * La majoration au titre des périodes cotisées est-elle due ? Pas avant 2004,
- * sans condition jusqu'en mars 2009, à 120 trimestres cotisés tous régimes
- * depuis — l'AVPF et l'AVA comprises depuis septembre 2023. Voir
- * `majoration_ouverte` du Python.
- */
-export function majorationOuverte(regle, cotises) {
-  if (regle.majoration === "aucune") {
-    return false;
-  }
-  const seuil = regle.seuil_trimestres_cotises;
-  return seuil === null || seuil === undefined || cotises >= seuil;
-}
 
 /**
  * Les trimestres d'AVPF et d'AVA qui comptent parmi les 120 cotisés de la majoration depuis
@@ -1275,191 +1262,13 @@ export function avpfRetenue(moteur, carriere, plafond) {
   return Math.min(plafond, trimestresAvpf(carriere, (annee) => cotises.get(annee) ?? 0));
 }
 
-/**
- * Le minimum auquel la pension d'un régime est portée, majoration comprise :
- * au prorata de la durée du régime, ou, depuis 2004, de la durée tous régimes
- * quand elle dépasse la durée requise. Voir `plancher_du_regime` du Python.
- */
-export function plancherDuRegime(eligible, montantBase, montantMajore, majoration,
-  tousRegimes) {
-  const dureeTotale = eligible.dureeTousRegimes ?? 0;
-  if (tousRegimes && dureeTotale > eligible.requis && dureeTotale > eligible.dureeRegime) {
-    const part = eligible.dureeRegime / dureeTotale;
-    let plancher = montantBase * part;
-    if (majoration) {
-      plancher += (montantMajore - montantBase) * part
-        * Math.min(1.0, eligible.cotiseeTousRegimes / eligible.proratisation);
-    }
-    return plancher;
-  }
-  let plancher = montantBase * Math.min(1.0, eligible.prorataAssurance);
-  if (majoration) {
-    plancher += (montantMajore - montantBase) * Math.min(1.0, eligible.prorataCotise);
-  }
-  return plancher;
-}
-
-/**
- * La pension minimum d'avant le 1er avril 1983 due au régime : le montant de
- * l'AVTS entier à l'ex-invalide et à soixante trimestres dans le régime, en
- * soixantièmes en dessous (décret n° 45-0179, article 70-5, et avant lui
- * l'article 70-2, II, du décret n° 75-109), selon la version de la fiche
- * `minimum_contributif` en vigueur à la date d'effet (`regle`) et le régime
- * de la pension.
- */
-export function plancherDAvant1983(eligible, montant, regle, exInvalide, anneeEffet = null,
-  regime = null) {
-  if (exInvalide && regle.entier_a_l_ex_invalide) {
-    return montant;
-  }
-  // AVANT LE 1er JUILLET 1974, rien en dessous du seuil : seules les pensions
-  // de quinze ans d'assurance au moins sont portées au minimum, de cinq à
-  // quinze ans l'assuré n'a qu'une rente (ordonnance du 19 octobre 1945,
-  // articles 66 et 119, rédaction de la loi n° 48-1306).
-  // De 1945 à 1954, le seuil est abaissé par périodes (article 118) : la
-  // première [année de fin exclue, trimestres] que la date d'effet précède.
-  // DU 1er JUILLET 1974 AU 11 MAI 1976, le régime général réduit déjà le
-  // minimum en soixantièmes (décret n° 75-109, articles 8 et 20) : la règle
-  // présumée ne reste qu'aux régimes dont le texte n'est pas lu, hors de
-  // `soixantiemes_lus_pour`.
-  if (regle.en_dessous === "rien" && !(regle.soixantiemes_lus_pour ?? []).includes(regime)) {
-    const transitoire = (regle.seuils_transitoires ?? [])
-      .find(([fin]) => anneeEffet !== null && anneeEffet < Number(fin));
-    const seuil = transitoire === undefined
-      ? regle.trimestres_du_minimum_entier : Number(transitoire[1]);
-    return eligible.dureeRegime >= seuil ? montant : 0.0;
-  }
-  return montant * Math.min(1.0, eligible.dureeRegime / regle.trimestres_du_minimum_entier);
-}
-
 /** Les catégories de la pension d'invalidité, comme le détail les nomme. */
 export const ORDINAUX_DES_CATEGORIES = Object.freeze({ 1: "première", 2: "deuxième",
   3: "troisième" });
 
-/**
- * Ce que la pension minimum d'avant le 1er avril 1983 ajoute à la pension d'un
- * artisan ou d'un commerçant : le minimum proratisé sur les seuls trimestres
- * d'après 1972, relevant la part de la pension qui leur revient, sans porter le
- * cumul au-delà du minimum entier quand l'assuré a des périodes d'avant 1973
- * (décret n° 73-937, article 7), la pension des droits d'avant 1973 comprise
- * (`DROITS_D_AVANT_1973`). Voir `complement_des_alignes` du Python.
- */
+/** Le régime de chaque pension d'avant 1973 des artisans et des commerçants. */
 export const DROITS_D_AVANT_1973 = new Map([
   ["cancava", "cancava_avant_1973"], ["organic", "organic_avant_1973"]]);
-
-export function complementDesAlignes(pension, eligible, montant, regle, exInvalide,
-  depuis1973, avant1973 = 0.0) {
-  if (!eligible.tauxPlein || pension <= 0.0 || eligible.dureeRegime <= 0) {
-    return 0.0;
-  }
-  const plancher = plancherDAvant1983({ ...eligible, dureeRegime: depuis1973 },
-    montant, { ...regle, en_dessous: undefined }, exInvalide);
-  let complement = Math.max(0.0, plancher - pension * depuis1973 / eligible.dureeRegime);
-  if (depuis1973 < eligible.dureeRegime || avant1973 > 0.0) {
-    complement = Math.min(complement, Math.max(0.0, montant - pension - avant1973));
-  }
-  return complement;
-}
-
-/**
- * Le minimum d'un artisan ou d'un commerçant qui a des années d'avant 1973,
- * borné avec la pension qu'elles lui valent : le total des deux pensions ne
- * passe pas le minimum que le régime calcule sur ses durées augmentées de
- * celles d'avant 1973 (D. 634-6), ni, de 1983 à 1989, le minimum entier
- * (décret n° 73-937, article 7) ; sans années d'avant 1973, rien ne le borne.
- * Voir `borne_avec_les_droits_d_avant_1973` du Python.
- */
-export function borneAvecLesDroitsDAvant1973(plancher, eligible, avant1973, dureeAvant1973,
-  cotiseeAvant1973, montantBase, montantMajore, majoration, regle) {
-  if (dureeAvant1973 <= 0 && avant1973 <= 0.0) {
-    return plancher;
-  }
-  let borne;
-  if (eligible.borneeAuMinimumEntier) {
-    borne = montantBase;
-  } else {
-    const cotisee = eligible.cotiseeRegime + cotiseeAvant1973;
-    const totale = {
-      ...eligible,
-      prorataAssurance: eligible.prorataAssurance + dureeAvant1973 / eligible.proratisation,
-      cotiseeRegime: cotisee,
-      prorataCotise: Math.min(cotisee, eligible.proratisation) / eligible.proratisation,
-    };
-    borne = plancherDuRegime(selonLaRegle(totale, regle), montantBase, montantMajore,
-      majoration, false);
-  }
-  return Math.min(plancher, borne - avant1973);
-}
-
-/**
- * Les durées cotisées de l'éligible, telles que la majoration de cette date les
- * lit : la durée d'assurance de janvier 2004 à juin 2005, l'AVPF et l'AVA en
- * plus au régime général depuis septembre 2023, dans la limite que la règle fixe.
- */
-export function selonLaRegle(eligible, regle) {
-  if (regle.majoration === "sans_distinction") {
-    return {
-      ...eligible, cotiseeRegime: eligible.dureeRegime,
-      prorataCotise: Math.min(1.0, eligible.prorataAssurance),
-      cotiseeTousRegimes: eligible.dureeTousRegimes,
-    };
-  }
-  const avpf = Math.min(eligible.avpfDuRegime ?? 0, regle.plafond_avpf ?? 0);
-  if (avpf > 0) {
-    const cotisee = eligible.cotiseeRegime + avpf;
-    return {
-      ...eligible, cotiseeRegime: cotisee,
-      prorataCotise: Math.min(cotisee, eligible.proratisation) / eligible.proratisation,
-      cotiseeTousRegimes: eligible.cotiseeTousRegimes + avpf,
-    };
-  }
-  return eligible;
-}
-
-/**
- * La limite du cumul des minimums de plusieurs régimes, de décembre 1984 à 2003 : le
- * total des pensions portées au minimum « ne peut excéder » le minimum entier du régime
- * le plus favorable (L. 173-2 d'avant 2004, R. 173-6 à R. 173-14 ; circulaire
- * ministérielle n° 84/22). `pensions`, dans l'ordre des affiliations : `{indice, duree,
- * calculee, complement, entier}`, `entier` étant le minimum de leur régime pour une
- * carrière entière ; celles qu'un départ précédent sert déjà au minimum y sont à leur
- * montant, `servie`, sans complément. Rend, par son indice, le complément de chaque
- * pension que la limite réduit, et d'elle seule.
- *
- * Le régime le plus favorable sert son minimum ; s'ils sont plusieurs, celui de la plus
- * longue durée, le dernier à égalité, qu'il soit de ce départ ou d'un précédent. Les
- * autres se partagent, au prorata de leurs durées, ce qu'il laisse sous la limite, sans
- * passer leur propre minimum ni descendre sous la pension calculée.
- */
-export function limiterLeCumul(pensions) {
-  const total = pensions.reduce((somme, p) => somme + p.calculee + p.complement, 0.0);
-  const limite = Math.max(0.0, ...pensions.map(({ entier }) => entier));
-  const limites = new Map();
-  if (total <= limite) {
-    return limites;
-  }
-  // Porte la pension à `part`, ou à son minimum s'il est plus bas ; rend ce qu'elle sert.
-  const porter = ({ indice, calculee, complement }, part) => {
-    const laisse = Math.max(0.0, part - calculee);
-    if (laisse < complement) {
-      limites.set(indice, laisse);
-    }
-    return calculee + Math.min(laisse, complement);
-  };
-  const premiere = pensions.filter(({ entier }) => entier === limite)
-    .reduce((choisie, pension) => (pension.duree >= choisie.duree ? pension : choisie));
-  let reste = pensions.filter(({ servie }) => servie)
-    .reduce((somme, { calculee }) => somme - calculee, limite);
-  if (!premiere.servie) {
-    reste -= porter(premiere, reste);
-  }
-  const autres = pensions.filter((pension) => !pension.servie && pension !== premiere);
-  const durees = autres.reduce((somme, { duree }) => somme + duree, 0);
-  for (const pension of autres) {
-    porter(pension, durees > 0 ? reste * pension.duree / durees : 0.0);
-  }
-  return limites;
-}
 
 /**
  * Le minimum garanti de la pension d'un régime, à la durée de ses services, ou, à la
@@ -1475,7 +1284,7 @@ function plancherGaranti(moteur, carriere, eligible) {
 }
 
 /**
- * Les pensions d'un départ que la limite du cumul réduit (`limiterLeCumul`), lues dans
+ * Les pensions d'un départ que la limite du cumul réduit (`minimum.limiterLeCumul`), lues dans
  * `pensions`, avant tout minimum : `contributifs`, celles que porte le minimum
  * contributif ; `garantis`, le minimum garanti de chaque pension qui en ouvre le droit,
  * et n'y entre que si elle est au-dessous (« le régime en question n'entre à aucun
@@ -1499,7 +1308,7 @@ function limitesDuCumul(moteur, carriere, pensions, contributifs, garantis, serv
   const dernieres = dernieresAnnees(moteur, carriere, annee);
   const derniere = ({ indice, regime }) => (
     dernieres.get(regime ?? pensions[indice].regime) ?? 0);
-  return limiterLeCumul(
+  return minimum.limiterLeCumul([annee, mois],
     [...dejaLa, ...contributifs.map((pension) => ({ ...pension, regle: "contributif" })),
       ...auGaranti].map((pension) => ({ ...pension, entier: entiers[pension.regle] }))
       .sort((a, b) => derniere(a) - derniere(b)));
@@ -1510,49 +1319,6 @@ function ditLaLimite(complement, entier) {
   const du = `${formatFixe(entier, 2, true)} €`;
   return complement > 0 ? ` au lieu de ${du}, par la limite du cumul des minimums (L. 173-2)`
     : ` ; ${du} de minimum retirés par la limite du cumul des minimums (L. 173-2)`;
-}
-
-/**
- * Le minimum d'une pension proratisée se proratise-t-il sur la durée totale non
- * limitée (fiche `minimum_contributif_international`, depuis 2004) ? Voir
- * `_minimum_international` du Python.
- */
-function minimumInternational(moteur, carriere) {
-  const version = moteur.carrieresHorsDeFrance.version(
-    "minimum", { "liquidation.date_effet": dateDEffet(carriere) });
-  return version !== null
-    && version.parametres.prorata_du_minimum === "duree_totale_non_limitee";
-}
-
-/**
- * Le minimum d'une pension proratisée et sa majoration, théoriques puis
- * proratisés. Voir `plancher_international` du Python.
- */
-export function plancherInternational(eligible, montantBase, montantMajore, dureeTotale,
-  cotiseeTotale, majorationOuverte) {
-  const maximum = eligible.proratisation;
-  const dureeRegime = Math.min(eligible.dureeRegime, maximum);
-  const theorique = montantBase * Math.min(1.0, dureeTotale / maximum);
-  // Jusqu'à la « limite de déclenchement » (la durée requise), la durée
-  // totale est « éventuellement ramenée à la " durée de proratisation " » ;
-  // au-delà, « la répartition s'effectue sur l'ensemble des périodes »
-  // (circulaires Cnav n° 2004/8, point 42, et n° 2005/36, points 331 et 333).
-  const repartition = dureeTotale > eligible.requis ? dureeTotale
-    : Math.min(dureeTotale, maximum);
-  let plancher = theorique * dureeRegime / repartition;
-  if (majorationOuverte) {
-    const majoration = montantMajore - montantBase;
-    if (dureeTotale > eligible.requis) {
-      plancher += majoration * Math.min(1.0, cotiseeTotale / maximum)
-        * dureeRegime / dureeTotale;
-    } else if (cotiseeTotale < maximum) {
-      plancher += majoration * cotiseeTotale / maximum
-        * dureeRegime / Math.min(dureeTotale, maximum);
-    } else {
-      plancher += majoration * Math.min(eligible.cotiseeRegime, maximum) / maximum;
-    }
-  }
-  return plancher;
 }
 
 /** Ce que l'étape « compléter tous régimes » écrit. */
@@ -1634,35 +1400,41 @@ export class Complements {
  * régime sert le sien, le total le compte, et seul le minimum des autres baisse encore.
  */
 export function completer(...etape) {
-  const entier = completerAvecLeMinimum(1.0, {}, ...etape);
+  const entier = completerAvecLeMinimum(null, {}, ...etape);
   if (entier.minimumEcrete === null) {
     return entier;
   }
-  const mesurer = (part, planchers) => completerAvecLeMinimum(
-    part, { mesure: true, planchers }, ...etape).minimumEcrete;
-  let part = 1.0;
-  let mesure = mesurer(part, false);
+  const mesurer = (reduits, planchers) => completerAvecLeMinimum(
+    reduits, { mesure: true, planchers }, ...etape).minimumEcrete;
+  let reduits = null;
+  let mesure = mesurer(reduits, false);
   let planchers;
   do {
     planchers = mesure.planchers;
-    if (mesure.marge < 0.0 && mesure.prise > 0.0) {
-      part = Math.max(0.0, part + mesure.marge / mesure.prise);
+    const { servis, marge } = mesure;
+    const tous = servis.reduce((somme, [, complement]) => somme + complement, 0.0);
+    if (marge < 0.0 && tous > 0.0) {
+      reduits = new Map([...reduits ?? [], ...servis.map(([indice, complement]) => [indice,
+        minimum.reduitAuPlafond(complement, tous - complement, -marge, mesure.taux)])]);
     }
-    mesure = mesurer(part, true);
+    mesure = mesurer(reduits, true);
   } while (mesure.planchers > planchers);
-  const servi = part === 1.0 ? entier : completerAvecLeMinimum(part, {}, ...etape);
+  const servi = reduits === null ? entier : completerAvecLeMinimum(reduits, {}, ...etape);
   const { avant_ecretement, par_regime } = servi.minimumEcrete;
   // Ce que relit la révision du minimum (R. 173-8) : rien, quand chaque pension
-  // qu'il porterait est servie à son plancher.
+  // qu'il porterait est servie à son plancher. `marge` : ce que les autres pensions
+  // laissent sous le plafond au minimum et à la majoration pour enfants qu'il porte.
   servi.minimumEcrete = par_regime.length === 0 ? null : {
-    avant_ecretement, marge: mesure.marge + part * mesure.prise,
-    poids: mesure.prise / avant_ecretement, par_regime,
+    avant_ecretement, poids: 1.0 + mesure.taux, par_regime,
+    marge: mesure.marge + (1.0 + mesure.taux)
+      * mesure.servis.reduce((somme, [, complement]) => somme + complement, 0.0),
   };
   return servi;
 }
 
 /**
- * L'étape, avec la part `partDuMinimum` du minimum contributif, de zéro à un.
+ * L'étape, avec les minimums contributifs que le plafond laisse, `reduits`, par l'indice de
+ * leur pension ; `null`, entiers.
  * `mesure` : pour le seul total de L. 173-2, où les minima des exploitants agricoles
  * que ce même total borne valent zéro ; ils se calculent après lui.
  * `planchers` : avec ceux que la pension rejoint après ce minimum, la pension
@@ -1670,7 +1442,7 @@ export function completer(...etape) {
  * `serviesAuPlafond` : ce que ce total compte des pensions déjà servies, et
  * `pensionsServies`, chacune d'elles, `{regime, montant, minimum}` (`limitesDuCumul`).
  */
-function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = true }, moteur,
+function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, moteur,
   releve, ouverture, liquidees, contexte = null, servies = 0.0, initiales = [], recalcul = true,
   nationales = null, nature = "definitive", premiereRetraite = null, serviesAuPlafond = servies,
   pensionsServies = []) {
@@ -1736,50 +1508,104 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
     // proratise sur la durée cotisée DANS le régime, quand le montant de base
     // se proratise sur sa durée d'assurance. Les montants sont ceux du mois de
     // la date d'effet.
-    let montantBase;
-    let montantMajore;
-    let plafond;
+    let montants;
+    let plafond = 0.0;
     let fiabiliteMinimum;
     let exInvalide = false;
     if (pensionMinimum !== null) {
       // Avant le 1er avril 1983, ni majoration ni écrêtement : le montant de
       // l'AVTS, que les mêmes décrets fixent.
-      [montantBase, fiabiliteMinimum] = moteur.minimumContributif.pensionMinimum(
+      const [avts, fiabiliteAvts] = moteur.minimumContributif.pensionMinimum(
         anneeLiquidation, carriere.moisLiquidation);
-      [montantMajore, plafond] = [montantBase, 0.0];
+      [montants, fiabiliteMinimum] = [[avts, avts], fiabiliteAvts];
       exInvalide = substitution(moteur, carriere) !== null;
     } else {
-      [montantBase, montantMajore, plafond, fiabiliteMinimum] = moteur
-        .minimumContributif.valeurs(anneeLiquidation, carriere.moisLiquidation);
+      const lus = moteur.minimumContributif.valeurs(anneeLiquidation, carriere.moisLiquidation);
+      montants = lus.slice(0, 2);
+      [plafond, fiabiliteMinimum] = lus.slice(2);
     }
     const avpf = avpfRetenue(moteur, carriere, regle.plafond_avpf);
-    const majoree = majorationOuverte(regle, trimestresCotises + avpf);
-    const dateEffet = [anneeLiquidation, carriere.moisLiquidation];
-    // Le minimum se compare à la pension AVANT surcote, et la surcote,
-    // calculée sur cette pension nue, s'ajoute au minimum (D. 351-2-1) : voir
-    // `complementMinimum`, qui porte aussi la règle d'avant 2009. La fraction
-    // d'avant 1998 des cultes a ses propres majorations (`cultes.js`) : le
-    // minimum ne relève que l'autre.
-    const complementDu = (pension, eligible, plancher) => (!eligible.tauxPlein ? 0.0
-      : complementMinimum((pension.montant - (eligible.horsMinimum ?? 0.0)) / eligible.surcote,
-        plancher, eligible.surcote, dateEffet));
-    // Les années d'avant 1973 des artisans et des commerçants bornent leur
-    // minimum : voir `borneAvecLesDroitsDAvant1973`.
-    const borne = (eligible, plancher, majoration) => ((eligible.borneeAvec ?? []).length === 0
-      ? plancher
-      : borneAvecLesDroitsDAvant1973(plancher, eligible,
-        pensions.filter((p) => eligible.borneeAvec.includes(p.regime))
-          .reduce((somme, p) => somme + p.montant, 0.0),
-        eligible.borneeAvec.reduce(
+    const date = [anneeLiquidation, carriere.moisLiquidation];
+    // Ce que la règle compare au minimum : la pension sans la surcote, que le coefficient
+    // de l'éligible y a mise, et la surcote elle-même. La fraction d'avant 1998 des cultes a
+    // ses propres majorations (`cultes.js`) : le minimum ne relève que l'autre.
+    const comparee = (pension, eligible) => {
+      const servie = pension.montant - (eligible.horsMinimum ?? 0.0);
+      const nue = servie / eligible.surcote;
+      return { pension: nue, surcote: servie - nue, handicap: eligible.handicap ?? 0.0 };
+    };
+    // La durée du régime compte la majoration de L. 351-6, au-delà de l'âge du taux plein,
+    // que le total de tous les régimes ignore (circulaire Cnav n° 2005/30, annexe).
+    const dureeMajoree = (eligible) => Math.max(eligible.dureeRegime,
+      Math.round(eligible.prorataAssurance * eligible.proratisation));
+    // Les années d'avant 1973 des artisans et des commerçants bornent leur minimum : au
+    // total des deux pensions, avant la surcote qui s'ajoute au minimum.
+    const borne = (eligible, { pension, surcote, handicap }, majoree, complement) => {
+      const avant1973 = {
+        duree: (eligible.borneeAvec ?? []).reduce(
           (somme, code) => somme + (durees.trimestresParRegime.get(code) ?? 0), 0),
-        eligible.borneeAvec.reduce(
+        cotisee: (eligible.borneeAvec ?? []).reduce(
           (somme, code) => somme + durees.cumulPlafonne("cotises", [code]), 0),
-        montantBase, montantMajore, majoration, regle));
-    const plancherNational = (eligible, majoration, regime) => (pensionMinimum !== null
-      ? plancherDAvant1983(eligible, montantBase, pensionMinimum, exInvalide, anneeLiquidation,
-        regime)
-      : borne(eligible, plancherDuRegime(selonLaRegle(eligible, regle), montantBase,
-        montantMajore, majoration, regle.duree_tous_regimes), majoration));
+        pension: pensions.filter((p) => (eligible.borneeAvec ?? []).includes(p.regime))
+          .reduce((somme, p) => somme + p.montant, 0.0),
+      };
+      return minimum.complementAvecAvant1973({ date, avant1973, majoree, complement, montants,
+        depuis1973: { duree: dureeMajoree(eligible), cotisee: eligible.cotiseeRegime,
+          pension: pension + (surcoteAbsorbee(date) ? surcote + handicap : 0.0) },
+        maximum: eligible.proratisation });
+    };
+    // Ce que le minimum ajoute à une pension, et s'il compte la majoration des périodes
+    // cotisées : `[complément, majorée]`. `cotises` : les trimestres du seuil de 120.
+    const national = (pension, eligible, cotises) => {
+      const aComparer = comparee(pension, eligible);
+      if (!eligible.tauxPlein || aComparer.pension <= 0.0) {
+        return [0.0, false];
+      }
+      if (pensionMinimum !== null) {
+        return [minimum.complementAvant1983({ date, regime: pension.regime, exInvalide,
+          trimestres: eligible.dureeRegime, entier: montants[0],
+          pension: aComparer.pension + aComparer.surcote }), false];
+      }
+      const { complement, majoree } = minimum.minimumContributif({ ...eligible, ...aComparer,
+        date, montants, dureeRegime: dureeMajoree(eligible), cotisesDuSeuil: cotises,
+        maximum: eligible.proratisation, avpfDuSeuil: avpf });
+      return [borne(eligible, aComparer, majoree, complement), majoree];
+    };
+    // Des artisans et des commerçants d'avant le 1er avril 1983, seule la part d'après 1972
+    // de la pension se compare au minimum.
+    const desAlignes = (pension, eligible) => {
+      const servie = pension.montant - (eligible.horsMinimum ?? 0.0);
+      if (!eligible.tauxPlein || servie <= 0.0 || eligible.dureeRegime <= 0) {
+        return 0.0;
+      }
+      const depuis = durees.cumulPlafonne("assurance", [pension.regime], (annee) => annee >= 1973);
+      const avant = DROITS_D_AVANT_1973.get(pension.regime);
+      return minimum.complementAvecAvant1973({ date, montants, majoree: false,
+        avant1973: { cotisee: 0,
+          duree: eligible.dureeRegime - depuis + (durees.trimestresParRegime.get(avant) ?? 0),
+          pension: pensions.filter((p) => p.regime === avant)
+            .reduce((somme, p) => somme + p.montant, 0.0) },
+        depuis1973: { duree: depuis, cotisee: 0, pension: servie },
+        maximum: eligible.proratisation,
+        complement: minimum.complementAvant1983({ date, regime: pension.regime, exInvalide,
+          trimestres: depuis, entier: montants[0],
+          pension: servie * depuis / eligible.dureeRegime }) });
+    };
+    // Le minimum d'une pension proratisée avec des périodes à l'étranger, sur toute la
+    // carrière.
+    const proratise = (pension, eligible, dureeTotale) => {
+      const aComparer = comparee(pension, eligible);
+      if (!eligible.tauxPlein || aComparer.pension <= 0.0) {
+        return [0.0, false];
+      }
+      const { du, majoree } = minimum.minimumProratise({ ...eligible, date, montants,
+        dureeRegime: dureeMajoree(eligible), cotiseeTotale: trimestresCotises, avpfDuSeuil: avpf,
+        dureeTotale: dureeTotale + dureeMajoree(eligible) - eligible.dureeRegime,
+        maximum: eligible.proratisation });
+      const nette = aComparer.pension
+        + (surcoteAbsorbee(date) ? aComparer.surcote + aComparer.handicap : 0.0);
+      return [borne(eligible, aComparer, majoree, Math.max(0.0, du - nette)), majoree];
+    };
     // LA PENSION PRORATISÉE ET LA PENSION NATIONALE : quand un accord les
     // compare, chacune est portée à SON minimum, puis la plus élevée est
     // servie — la proratisée à égalité.
@@ -1788,8 +1614,6 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
       const nationale = nationales.regimes[eligible.indice];
       alternatives.set(nationale.regime, [nationale, eligible]);
     }
-    const international = nationales === null || pensionMinimum !== null ? null
-      : minimumInternational(moteur, carriere);
     let cotisesFrancais = 0;
     let dureeTotale = 0;
     if (nationales !== null) {
@@ -1810,37 +1634,29 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
       }
       const alternative = alternatives.get(pension.regime);
       let complement;
-      let avecMajoration = majoree;
+      let avecMajoration = false;
       if (pensionMinimum !== null
         && (pensionMinimum.alignes_en_1973 ?? []).includes(pension.regime)) {
-        complement = complementDesAlignes(
-          pension.montant - (eligible.horsMinimum ?? 0.0), eligible, montantBase,
-          pensionMinimum, exInvalide,
-          durees.cumulPlafonne("assurance", [pension.regime], (annee) => annee >= 1973),
-          pensions.filter((p) => p.regime === DROITS_D_AVANT_1973.get(pension.regime))
-            .reduce((somme, p) => somme + p.montant, 0.0));
+        complement = desAlignes(pension, eligible);
       } else if (alternative === undefined) {
         // La part que paie un régime spécial au titre de la coordination est portée à son
         // minimum à part de celle du régime général (`partsDuMinimum`, `liquider.js`).
-        complement = (pensionMinimum === null && eligible.parts ? eligible.parts : [{ part: 1.0 }])
-          .reduce((somme, { part, ...propre }) => {
-            const sienne = { ...eligible, ...propre,
-              horsMinimum: (eligible.horsMinimum ?? 0.0) * part };
-            return somme + complementDu({ ...pension, montant: pension.montant * part }, sienne,
-              plancherNational(sienne, majoree, pension.regime));
-          }, 0.0);
+        complement = 0.0;
+        for (const { part, ...propre } of pensionMinimum === null && eligible.parts
+          ? eligible.parts : [{ part: 1.0 }]) {
+          const [sien, majoree] = national({ ...pension, montant: pension.montant * part },
+            { ...eligible, ...propre, horsMinimum: (eligible.horsMinimum ?? 0.0) * part,
+              handicap: (eligible.handicap ?? 0.0) * part }, trimestresCotises);
+          complement += sien;
+          avecMajoration = avecMajoration || majoree;
+        }
       } else {
-        const plancher = international
-          ? borne(eligible, plancherInternational(selonLaRegle(eligible, regle),
-            montantBase, montantMajore, dureeTotale,
-            regle.majoration === "sans_distinction" ? dureeTotale : trimestresCotises + avpf,
-            majoree), majoree)
-          : plancherNational(eligible, majoree, pension.regime);
-        complement = complementDu(pension, eligible, plancher);
+        [complement, avecMajoration] = pensionMinimum === null
+          ? proratise(pension, eligible, dureeTotale)
+          : national(pension, eligible, trimestresCotises);
         const [nationale, eligibleNational] = alternative;
-        const majoreeNationale = majorationOuverte(regle, cotisesFrancais + avpf);
-        const complementNational = complementDu(nationale, eligibleNational,
-          plancherNational(eligibleNational, majoreeNationale, nationale.regime));
+        const [complementNational, majoreeNationale] = national(
+          nationale, eligibleNational, cotisesFrancais);
         const proratisee = pension.montant + complement;
         if (nationale.montant + complementNational > proratisee) {
           pensions[eligible.indice] = {
@@ -1894,14 +1710,14 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
       // date d'effet (R. 173-7), et les pensions étrangères aussi, hors celles
       // des règlements européens et de six conventions.
       const entiers = [...complements];
-      for (const [indice, complement] of entiers) {
-        complements.set(indice, complement * partDuMinimum);
+      for (const [indice, complement] of reduits ?? []) {
+        complements.set(indice, complement);
       }
       minimumEcrete = {
         entiers,
         marge: plafond - serviesAuPlafond - etranger.pensionsALEcretement(moteur, carriere),
       };
-      releveMinimum *= partDuMinimum;
+      releveMinimum = [...complements.values()].reduce((a, b) => a + b, 0.0);
     }
     if (releveMinimum > 0) {
       ajoutsDuMinimum = new Map(complements);
@@ -1917,7 +1733,7 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
         pensions[indice] = {
           ...pensions[indice],
           montant: pensions[indice].montant + complement,
-          ...(complement > 0 && surcoteAbsorbee(dateEffet) ? { hors_ecretement: 0.0 } : {}),
+          ...(complement > 0 && surcoteAbsorbee(date) ? { hors_ecretement: 0.0 } : {}),
           detail: `${pensions[indice].detail} = `
             + `${formatFixe(pensions[indice].montant, 2, true)} €, porté `
             + (pensionMinimum !== null ? "à la pension minimum" : "au minimum contributif")
@@ -2849,22 +2665,25 @@ function completerAvecLeMinimum(partDuMinimum, { mesure = false, planchers = tru
   }
 
   // Ce que toutes les pensions laissent sous le plafond du minimum contributif ;
-  // celle qu'il porte y compte, même versée en capital. Et ce que lui-même y prend,
-  // entier, avec la majoration pour enfants qui se calcule sur lui : celui d'une
-  // pension servie à son plancher n'y prend rien.
+  // celle qu'il porte y compte, même versée en capital. Et lui-même, avec le taux de la
+  // majoration pour enfants qui se calcule sur lui : celui d'une pension servie à son
+  // plancher n'y prend rien.
   if (minimumEcrete !== null) {
     const libres = minimumEcrete.entiers.filter(([indice]) => !aLeurPlancher.has(indice));
+    const servis = libres.map(([indice, complement]) => [indice,
+      reduits?.get(indice) ?? complement]);
+    const entiers = libres.reduce((somme, [, complement]) => somme + complement, 0.0);
     minimumEcrete = {
       planchers: aLeurPlancher.size,
       marge: minimumEcrete.marge - pensions.reduce((somme, pension, indice) => somme
         + auPlafond(regardeesDuMinimum.has(indice) ? { ...pension, capital: null } : pension,
           avantages), 0.0),
-      prise: libres.reduce((somme, [indice, complement]) => somme + complement
-        * (1.0 + majorationDuRegime(avantages, pensions[indice].regime) / pensions[indice].montant),
-      0.0),
-      avant_ecretement: libres.reduce((somme, [, complement]) => somme + complement, 0.0),
-      par_regime: libres.map(([indice, complement]) => [
-        pensions[indice].regime, complement * partDuMinimum]),
+      servis,
+      taux: libres.reduce((somme, [indice, complement]) => somme + complement
+        * majorationDuRegime(avantages, pensions[indice].regime) / pensions[indice].montant,
+      0.0) / Math.max(entiers, 0.01),
+      avant_ecretement: entiers,
+      par_regime: servis.map(([indice, complement]) => [pensions[indice].regime, complement]),
     };
   }
 
@@ -3447,20 +3266,6 @@ export function plafondMajoration(moteur, code, periode, carriere, anneeLiquidat
     return plafond * moteur.macro.coefficientPrix(anneeReference, anneeLiquidation);
   }
   return plafond * servie[0] / publiee[0];
-}
-
-/**
- * Ce que le minimum contributif ajoute à une pension, surcote comprise —
- * portage de `complement_minimum` : depuis avril 2009, `plancher − nue` (la
- * surcote, calculée sur la pension nue, s'ajoute au minimum) ; avant,
- * `max(0, plancher − nue × coefficient)`. Circulaire Cnav 2018-04, 3.4.
- */
-export function complementMinimum(nue, plancher, coefficientSurcote, dateEffet) {
-  if (nue <= 0) {
-    return 0.0;
-  }
-  return Math.max(0.0, plancher
-    - (surcoteAbsorbee(dateEffet) ? nue * coefficientSurcote : nue));
 }
 
 /** Le minimum contributif de `dateEffet` absorbe-t-il la surcote de la pension qu'il relève ? */

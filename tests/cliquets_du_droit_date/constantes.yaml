@@ -51,12 +51,10 @@ constantes:
   "moteur/js/droit/coordonner.js : LURA_PREMIERE_GENERATION": {classe: droit, fiches: [liquidation_unique_regimes_alignes]}
   "moteur/js/droit/coordonner.js : REPARTITION_ENTRE_REGIMES_ALIGNES_DEPUIS": {classe: droit, fiches: []}
   "moteur/js/droit/coordonner.js : RETABLISSEMENT_DEPUIS": {classe: droit, fiches: [retablissement_fonction_publique]}
-  "moteur/js/droit/cultes.js : 1939": {classe: droit, fiches: [], lignes: 1}
   "moteur/js/droit/cultes.js : ALIGNEMENT": {classe: droit, fiches: []}
   "moteur/js/droit/cultes.js : CREATION": {classe: droit, fiches: []}
   "moteur/js/droit/cultes.js : DECRET_DE_2006": {classe: droit, fiches: []}
   "moteur/js/droit/cultes.js : DECRET_DE_2010": {classe: droit, fiches: []}
-  "moteur/js/droit/cultes.js : PART_DE_L_ECART": {classe: droit, fiches: []}
   "moteur/js/droit/cumul.js : AGES_DE_2010": {classe: droit, fiches: []}
   "moteur/js/droit/cumul.js : ARTISANS_1984": {classe: droit, fiches: [cumul_emploi_retraite_et_retraite_progressive]}
   "moteur/js/droit/cumul.js : ASSIETTES_CSG": {classe: droit, fiches: [cumul_emploi_retraite_et_retraite_progressive]}
@@ -185,6 +183,7 @@ constantes:
 # lit ; sans relire les textes, ce que fait l'étape qui migre la règle.
 sans_date:
   "moteur/js/droit/liquider.js : JOUR": {classe: hors, raison: technique}
+  "moteur/js/droit/minimum.js : AVANT_1983": {classe: hors, raison: technique}
   "moteur/js/calendrier.js : MOIS_PAR_AN": {classe: hors, raison: technique}
   "moteur/js/capitalisation.js : MATURITE_MAXIMALE": {classe: hors, raison: reglage}
   "moteur/js/carriere.js : CHOMAGE_NON_INDEMNISE_APRES_INDEMNISATION": {classe: droit, fiches: [chomage_non_indemnise]}

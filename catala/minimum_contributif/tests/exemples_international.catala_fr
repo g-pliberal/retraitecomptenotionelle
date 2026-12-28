@@ -1,0 +1,284 @@
+# Les exemples publiés d'une pension calculée avec des périodes à l'étranger
+
+> Usage de Baremes
+> Usage de Minimum_international en tant que International
+
+La Cnav y donne la fraction du minimum et celle de la majoration ; les essais les
+comparent telles quelles, sans arrondi.
+
+## Circulaire Cnav 2005/36 du 29 juillet 2005
+
+Né en 1945, sauf mention : 160 trimestres requis, pension calculée sur 154.
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2005_36:
+  c1 champ d'application International.MinimumProratisé
+  c2 champ d'application International.MinimumProratisé
+  c3 champ d'application International.MinimumProratisé
+  c4 champ d'application International.MinimumProratisé
+  c5 champ d'application International.MinimumProratisé
+  c6 champ d'application International.MinimumProratisé
+  c7 champ d'application International.MinimumProratisé
+  c8 champ d'application International.MinimumProratisé
+  c9 champ d'application International.MinimumProratisé
+  c10 champ d'application International.MinimumProratisé
+  c11 champ d'application International.MinimumProratisé
+  c12 champ d'application International.MinimumProratisé
+
+champ d'application Circulaire2005_36:
+  # § 331 : 36 trimestres au régime général, 44 agricoles, 96 en Belgique
+  définition c1.date_effet égal à |2005-10-01|
+  définition c1.durée_requise égal à 160
+  définition c1.durée_maximale égal à 154
+  définition c1.total_ramené_à_la_durée_maximale égal à vrai
+  définition c1.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c1.carrière égal à International.Carrière {
+    -- au_régime: 36 -- cotisés_au_régime: 28 -- totale: 176 -- totale_cotisée: 154
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c1.théorique * c1.part_du_régime = 36 / 176
+  assertion c1.part_de_la_majoration = 36 / 176
+
+  # § 332 : 120 au régime général, 60 en Italie
+  définition c2.date_effet égal à |2005-10-01|
+  définition c2.durée_requise égal à 160
+  définition c2.durée_maximale égal à 154
+  définition c2.total_ramené_à_la_durée_maximale égal à vrai
+  définition c2.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c2.carrière égal à International.Carrière {
+    -- au_régime: 120 -- cotisés_au_régime: 80 -- totale: 180 -- totale_cotisée: 130
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c2.théorique * c2.part_du_régime = 120 / 180
+  assertion c2.part_de_la_majoration = (130 / 154) * (120 / 180)
+
+  # § 3331 : 40 au régime général, 60 en Allemagne
+  définition c3.date_effet égal à |2005-10-01|
+  définition c3.durée_requise égal à 160
+  définition c3.durée_maximale égal à 154
+  définition c3.total_ramené_à_la_durée_maximale égal à vrai
+  définition c3.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c3.carrière égal à International.Carrière {
+    -- au_régime: 40 -- cotisés_au_régime: 30 -- totale: 100 -- totale_cotisée: 80
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c3.théorique * c3.part_du_régime = (100 / 154) * (40 / 100)
+  assertion c3.part_de_la_majoration = (80 / 154) * (40 / 100)
+
+  # § 3332 : 135 au régime général, 22 en Allemagne
+  définition c4.date_effet égal à |2005-10-01|
+  définition c4.durée_requise égal à 160
+  définition c4.durée_maximale égal à 154
+  définition c4.total_ramené_à_la_durée_maximale égal à vrai
+  définition c4.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c4.carrière égal à International.Carrière {
+    -- au_régime: 135 -- cotisés_au_régime: 134 -- totale: 157 -- totale_cotisée: 156
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c4.théorique * c4.part_du_régime = 135 / 154
+  assertion c4.part_de_la_majoration = 134 / 154
+
+  # § 35, exemple 1 : 3 trimestres en Allemagne, moins d'un an
+  définition c5.date_effet égal à |2005-10-01|
+  définition c5.durée_requise égal à 160
+  définition c5.durée_maximale égal à 154
+  définition c5.total_ramené_à_la_durée_maximale égal à vrai
+  définition c5.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c5.carrière égal à International.Carrière {
+    -- au_régime: 40 -- cotisés_au_régime: 30 -- totale: 43 -- totale_cotisée: 33
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 3
+  }
+  assertion c5.théorique * c5.part_du_régime = 43 / 154
+  assertion c5.part_de_la_majoration = 33 / 154
+
+  # § 35, exemple 2 : 2 trimestres en Italie, moins d'un an
+  définition c6.date_effet égal à |2005-10-01|
+  définition c6.durée_requise égal à 160
+  définition c6.durée_maximale égal à 154
+  définition c6.total_ramené_à_la_durée_maximale égal à vrai
+  définition c6.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c6.carrière égal à International.Carrière {
+    -- au_régime: 140 -- cotisés_au_régime: 130 -- totale: 168 -- totale_cotisée: 158
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 2
+  }
+  assertion c6.théorique * c6.part_du_régime = 140 / 166
+  assertion c6.part_de_la_majoration = 140 / 166
+
+  # § 36 : 80 trimestres, assurance volontaire comprise, 140 en Allemagne
+  définition c7.date_effet égal à |2005-10-01|
+  définition c7.durée_requise égal à 160
+  définition c7.durée_maximale égal à 154
+  définition c7.total_ramené_à_la_durée_maximale égal à vrai
+  définition c7.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c7.carrière égal à International.Carrière {
+    -- au_régime: 80 -- cotisés_au_régime: 36 -- totale: 176 -- totale_cotisée: 136
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c7.théorique * c7.part_du_régime = 80 / 176
+  assertion c7.part_de_la_majoration = (136 / 154) * (80 / 176)
+
+  # § 37 : né en 1944, 150 au régime général, 26 en Italie
+  définition c8.date_effet égal à |2005-10-01|
+  définition c8.durée_requise égal à 160
+  définition c8.durée_maximale égal à 152
+  définition c8.total_ramené_à_la_durée_maximale égal à vrai
+  définition c8.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c8.carrière égal à International.Carrière {
+    -- au_régime: 150 -- cotisés_au_régime: 120 -- totale: 176 -- totale_cotisée: 140
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c8.théorique * c8.part_du_régime = 150 / 176
+  assertion c8.part_de_la_majoration = (140 / 152) * (150 / 176)
+
+  # § 4424, exemple 1 : 140 au régime général, 8 en Tunisie
+  définition c9.date_effet égal à |2005-10-01|
+  définition c9.durée_requise égal à 160
+  définition c9.durée_maximale égal à 154
+  définition c9.total_ramené_à_la_durée_maximale égal à faux
+  définition c9.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c9.carrière égal à International.Carrière {
+    -- au_régime: 140 -- cotisés_au_régime: 110 -- totale: 148 -- totale_cotisée: 118
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c9.théorique * c9.part_du_régime = (148 / 154) * (140 / 148)
+  assertion c9.part_de_la_majoration = (118 / 154) * (140 / 148)
+
+  # § 4424, exemple 2 : 140 au régime général, 22 en Tunisie
+  définition c10.date_effet égal à |2005-10-01|
+  définition c10.durée_requise égal à 160
+  définition c10.durée_maximale égal à 154
+  définition c10.total_ramené_à_la_durée_maximale égal à faux
+  définition c10.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c10.carrière égal à International.Carrière {
+    -- au_régime: 140 -- cotisés_au_régime: 110 -- totale: 162 -- totale_cotisée: 132
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c10.théorique * c10.part_du_régime = 140 / 162
+  assertion c10.part_de_la_majoration = (132 / 154) * (140 / 162)
+
+  # § 464, exemple 1 : 140 au régime général, 22 non salariés, 10 en Israël
+  définition c11.date_effet égal à |2005-10-01|
+  définition c11.durée_requise égal à 160
+  définition c11.durée_maximale égal à 154
+  définition c11.total_ramené_à_la_durée_maximale égal à faux
+  définition c11.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c11.carrière égal à International.Carrière {
+    -- au_régime: 140 -- cotisés_au_régime: 110 -- totale: 172 -- totale_cotisée: 142
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c11.théorique * c11.part_du_régime = 140 / 172
+  assertion c11.part_de_la_majoration = (142 / 154) * (140 / 172)
+
+  # § 464, exemple 2 : 60 au régime général, 25 au Niger
+  définition c12.date_effet égal à |2005-10-01|
+  définition c12.durée_requise égal à 160
+  définition c12.durée_maximale égal à 154
+  définition c12.total_ramené_à_la_durée_maximale égal à faux
+  définition c12.montants égal à Baremes.montants_au de |2005-10-01|
+  définition c12.carrière égal à International.Carrière {
+    -- au_régime: 60 -- cotisés_au_régime: 40 -- totale: 85 -- totale_cotisée: 65
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c12.théorique * c12.part_du_régime = (85 / 154) * (60 / 85)
+  assertion c12.part_de_la_majoration = (65 / 154) * (60 / 85)
+
+```
+
+## Circulaire Cnav 2004/8 du 12 février 2004, § 424
+
+Né en 1944 : pension calculée sur 152 trimestres.
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2004_8_International:
+  c1 champ d'application International.MinimumProratisé
+  c2 champ d'application International.MinimumProratisé
+  c3 champ d'application International.MinimumProratisé
+  c4 champ d'application International.MinimumProratisé
+
+champ d'application Circulaire2004_8_International:
+  # 140 au régime général, 10 en Allemagne
+  définition c1.date_effet égal à |2004-01-01|
+  définition c1.durée_requise égal à 160
+  définition c1.durée_maximale égal à 152
+  définition c1.total_ramené_à_la_durée_maximale égal à vrai
+  définition c1.montants égal à Baremes.montants_au de |2004-01-01|
+  définition c1.carrière égal à International.Carrière {
+    -- au_régime: 140 -- cotisés_au_régime: 140 -- totale: 150 -- totale_cotisée: 150
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c1.théorique * c1.part_du_régime = (150 / 152) * (140 / 150)
+
+  # 140 au régime général, 15 en Allemagne
+  définition c2.date_effet égal à |2004-01-01|
+  définition c2.durée_requise égal à 160
+  définition c2.durée_maximale égal à 152
+  définition c2.total_ramené_à_la_durée_maximale égal à vrai
+  définition c2.montants égal à Baremes.montants_au de |2004-01-01|
+  définition c2.carrière égal à International.Carrière {
+    -- au_régime: 140 -- cotisés_au_régime: 140 -- totale: 155 -- totale_cotisée: 155
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c2.théorique * c2.part_du_régime = 140 / 152
+
+  # 150 au régime général, 20 en Italie
+  définition c3.date_effet égal à |2004-01-01|
+  définition c3.durée_requise égal à 160
+  définition c3.durée_maximale égal à 152
+  définition c3.total_ramené_à_la_durée_maximale égal à vrai
+  définition c3.montants égal à Baremes.montants_au de |2004-01-01|
+  définition c3.carrière égal à International.Carrière {
+    -- au_régime: 150 -- cotisés_au_régime: 150 -- totale: 170 -- totale_cotisée: 170
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c3.théorique * c3.part_du_régime = 150 / 170
+
+  # 36 au régime général, 44 agricoles, 96 en Belgique
+  définition c4.date_effet égal à |2004-01-01|
+  définition c4.durée_requise égal à 160
+  définition c4.durée_maximale égal à 152
+  définition c4.total_ramené_à_la_durée_maximale égal à vrai
+  définition c4.montants égal à Baremes.montants_au de |2004-01-01|
+  définition c4.carrière égal à International.Carrière {
+    -- au_régime: 36 -- cotisés_au_régime: 36 -- totale: 176 -- totale_cotisée: 176
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c4.théorique * c4.part_du_régime = 36 / 176
+
+```
+
+## La majoration de l'article L. 351-6, posé à la main
+
+Cent quarante trimestres portés à cent cinquante après soixante-cinq ans, et quatre à
+l'étranger : cent cinquante-quatre en tout, ramenés à cent cinquante, et le minimum entier.
+Soixante portés à soixante-dix-huit, et soixante à l'étranger : 78/138 de la durée totale.
+
+```catala
+#[test]
+déclaration champ d'application MajoréAprèsSoixanteCinqAns:
+  c champ d'application International.MinimumProratisé
+  d champ d'application International.MinimumProratisé
+
+champ d'application MajoréAprèsSoixanteCinqAns:
+  définition c.date_effet égal à |2010-05-01|
+  définition c.durée_requise égal à 160
+  définition c.durée_maximale égal à 150
+  définition c.total_ramené_à_la_durée_maximale égal à vrai
+  définition c.montants égal à Baremes.montants_au de |2010-05-01|
+  définition c.carrière égal à International.Carrière {
+    -- au_régime: 150 -- cotisés_au_régime: 100 -- totale: 154 -- totale_cotisée: 104
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion c.théorique * c.part_du_régime = 1,0
+  définition d.date_effet égal à |2026-01-01|
+  définition d.durée_requise égal à 166
+  définition d.durée_maximale égal à 166
+  définition d.total_ramené_à_la_durée_maximale égal à vrai
+  définition d.montants égal à Baremes.montants_au de |2026-01-01|
+  définition d.carrière égal à International.Carrière {
+    -- au_régime: 78 -- cotisés_au_régime: 60 -- totale: 138 -- totale_cotisée: 120
+    -- parents_et_aidants_au_régime: 0 -- parents_et_aidants: 0 -- étrangères_négligées: 0
+  }
+  assertion d.part_du_régime = 78 / 138
+```

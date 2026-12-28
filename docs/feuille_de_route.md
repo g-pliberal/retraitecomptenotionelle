@@ -8610,16 +8610,15 @@ prévisions futures. »
 
 **Reprise, au 28 décembre 2026.** Chaque règle du droit applicable se réécrit en
 Catala, le langage de l'Inria où un calcul s'écrit sous l'article de loi qu'il
-applique. On l'écrit d'après les seuls textes, sans lire notre calcul ; on compare
-les deux sur des milliers de carrières ; on corrige ; puis la version Catala
-remplace l'ancienne. La première règle est le minimum contributif : l'essai est fait,
-et les erreurs qu'il a trouvées dans notre calcul sont corrigées. Reste à le
-remplacer. Commencer par écrire en Catala les cas que l'essai a laissés de côté : les
-pensions d'avant 1983, les carrières à l'étranger, les artisans d'avant 1973, la part
-que paie un régime spécial, les cultes. Le texte Catala et ses outils sont sur la
-branche `attente/catala-minimum-contributif`. Lire
-`198/2026-12-28-le-minimum-contributif-ecrit-en-catala.md` : la méthode, ce qu'elle a
-trouvé et ce qu'elle ne voit pas.
+applique. On l'écrit d'après les seuls textes, sans lire notre calcul ; un autre la
+relit contre eux ; on compare les deux sur des milliers de carrières ; puis la version
+Catala remplace l'ancienne, dont les résultats restent comme tests. La première est
+faite : le minimum contributif du site est celui de `catala/minimum_contributif/`. Le
+propriétaire veut avancer au fil de l'eau : la règle suivante est celle qu'un chantier
+reprend. Commencer par le `LISEZ-MOI.md` de ce dossier, qui dit compiler et tester,
+puis `198/2026-12-28-le-minimum-contributif-remplace.md` : ce qui a changé et ce qui
+reste ouvert. La méthode est dans
+`198/2026-12-28-le-minimum-contributif-ecrit-en-catala.md`.
 
 **D'où elle vient.** Le 28 décembre 2026, après l'essai, le propriétaire : « On remplace
 au fur et à mesure. On remplace ce qu'on regarde. On a bien vu qu'avec catala, on

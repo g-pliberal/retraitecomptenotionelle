@@ -25,7 +25,7 @@ TYPES = {
               "PensionMajoree", "MajorationEnfants", "TrimestresEnfant", "Cumul",
               "TrancheDeCumul", "PensionEnCumul", "DureesDesCultes", "DemandeExaminee", "Depart",
               "Foyer", "Demande", "Mesure", "PlancherDeLaSubstitution", "Radiation", "Recul",
-              "EligiblePlafondEnfants", "EligibleMinimum", "PrestationRafp",
+              "EligiblePlafondEnfants", "PrestationRafp",
               "DepartParentTroisEnfants", "Progressive", "RevenuDesPoints", "Reversion",
               "ReversionRegime", "DroitsApresDepart", "PeriodeDeDroits", "NouvellePension",
               "PensionDeRegimeNouveau", "ConversionPoint", "DerogationActive",
