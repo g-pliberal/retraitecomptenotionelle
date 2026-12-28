@@ -1,0 +1,23 @@
+date: "2026-12-28"
+session: "action 198 : le minimum contributif écrit une seconde fois d'après les textes, en Catala, et comparé au moteur"
+consulte: >-
+  Index LEGI à jour au 27 décembre 2026 : code de la sécurité sociale, L. 173-2 (1985 à 2018), R. 173-6 à R. 173-14 (1985 à 2011),
+  L. 351-10, D. 351-2-1 et D. 351-2-2 ; décret n° 85-1148, articles 3, 6 et 7, toutes leurs rédactions d'avant 2004 ; décret
+  n° 86-166, article 2 ; code des pensions, L. 17 et L. 28 (1964 à 2004) ; décret n° 65-773, article 31. Base de législation de la
+  Cnav : décret n° 84-995, circulaire ministérielle n° 84/22 du 5 décembre 1984, circulaires n° 2005/30, 2009/17, 2024/28, 2026/38
+  du 4 décembre et 2026/43 du 24 décembre 2026. OpenFisca-France 177.1.9, pour le point de la fonction publique d'avant novembre 1985.
+trouve: >-
+  De décembre 1984 à 2003, le total des pensions portées à un minimum ne passe pas le plus élevé des minimums entiers, celui des
+  fonctionnaires compris (L. 173-2 ; R. 173-6 à R. 173-14) : le modèle n'y comptait que les régimes du privé partis le même jour. La
+  circulaire n° 84/22 en publie dix exemples, que la fiche disait introuvables. Avant 2004, le minimum garanti est le traitement
+  d'un indice qui va de 194 à 216 selon la date (décret n° 85-1148, article 7, second alinéa), au point du jour (article 3) : le modèle
+  prenait 216, au point de janvier. Depuis septembre 2023, les trimestres du parent au foyer entrent au calcul de la majoration sans que
+  ceux d'un autre régime leur ôtent leur place (circulaire n° 2005/30, points 511 à 513). Le plafond du 1er décembre 2026 est de
+  1 468 € par mois, les minimums du 1er janvier 2027 de 9 445,78 € et de 11 289,78 € par an. La rente du fonctionnaire invalide
+  d'avant 2004 s'arrête à dix fois l'indice 100 (L. 28), et non à dix fois son triple. Détail :
+  docs/feuille_de_route/198/2026-12-28-le-minimum-contributif-ecrit-en-catala.md.
+reste: >-
+  Au Journal officiel : le décret de février 1986 qui récrit l'article 7 du décret n° 85-1148, et les décrets d'avant 1985 (n° 74-652 et
+  ses modificatifs), pour l'indice du minimum garanti d'avant 1983. Ce que la Cnav fait des trimestres du parent au foyer au calcul
+  d'une pension proratisée avec l'étranger. Le minimum que la SNCF servait avant 2008. Le SMIC de décembre 2026 et les autres
+  barèmes de janvier 2027.

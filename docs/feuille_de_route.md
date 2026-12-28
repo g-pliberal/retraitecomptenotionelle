@@ -8605,3 +8605,39 @@ prévisions futures. »
    le traitement des fonctionnaires relevé chaque année depuis 2000, et les
    garde-fous du passé resserrés (faite le 26 décembre) ;
 3. les autres chiffres qui ne tiennent qu'à une année, un par un.
+
+### 198. Les règles du scénario 1 écrites en Catala, une à une — `en cours`
+
+**Reprise, au 28 décembre 2026.** Chaque règle du droit applicable se réécrit en
+Catala, le langage de l'Inria où un calcul s'écrit sous l'article de loi qu'il
+applique. On l'écrit d'après les seuls textes, sans lire notre calcul ; on compare
+les deux sur des milliers de carrières ; on corrige ; puis la version Catala
+remplace l'ancienne. La première règle est le minimum contributif : l'essai est fait,
+et les erreurs qu'il a trouvées dans notre calcul sont corrigées. Reste à le
+remplacer. Commencer par écrire en Catala les cas que l'essai a laissés de côté : les
+pensions d'avant 1983, les carrières à l'étranger, les artisans d'avant 1973, la part
+que paie un régime spécial, les cultes. Le texte Catala et ses outils sont sur la
+branche `attente/catala-minimum-contributif`. Lire
+`198/2026-12-28-le-minimum-contributif-ecrit-en-catala.md` : la méthode, ce qu'elle a
+trouvé et ce qu'elle ne voit pas.
+
+**D'où elle vient.** Le 28 décembre 2026, après l'essai, le propriétaire : « On remplace
+au fur et à mesure. On remplace ce qu'on regarde. On a bien vu qu'avec catala, on
+corrigeait des erreurs à chaque fois. J'ai l'impression que c'est la meilleure méthode
+pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le même jour :
+
+- l'ancien calcul ne part que quand la version Catala couvre tous ses cas, sans écart
+  inexpliqué ;
+- avant de le supprimer, ses résultats sur des milliers de carrières et les exemples
+  publiés deviennent des tests permanents ;
+- entre deux règles, celle qui touche le plus de monde passe d'abord, et les simples
+  tableaux de chiffres restent comme ils sont.
+
+**Les étapes :**
+
+1. le minimum contributif écrit en Catala, comparé au moteur, et le moteur corrigé (faite
+   le 28 décembre 2026) ;
+2. les cas que l'essai a laissés de côté ;
+3. le remplacement : les résultats de l'ancien calcul gardés comme tests, la version
+   Catala branchée sur le site, l'ancienne supprimée ;
+4. la règle suivante, par la même méthode.
